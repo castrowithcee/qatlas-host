@@ -107,6 +107,7 @@ first-setup    scenario_tui_rules
 first-setup    scenario_tui_backup
 first-setup    scenario_tui_check
 selfupdate     scenario_selfupdate
+control        scenario_control_pairing
 uninstall      scenario_uninstall
 old-release    scenario_old_update
 old-release    scenario_old_reboot
@@ -135,6 +136,7 @@ source-git     source-local
 tui-proposals  deploy
 first-setup    window sources
 selfupdate     deploy
+control        selfupdate
 uninstall      selfupdate rootless
 old-release
 '

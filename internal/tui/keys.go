@@ -244,7 +244,7 @@ func keyTable(areas ...int) []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(cancelKeys(), append(vaultKeys(), append(storageKeys(), append(networkKeys(), append(serviceKeys(), updatesKeys()...)...)...)...)...)...)...)...)...)...)))
+	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(cancelKeys(), append(vaultKeys(), append(storageKeys(), append(networkKeys(), append(serviceKeys(), append(updatesKeys(), stationKeys()...)...)...)...)...)...)...)...)...)...)...)))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.

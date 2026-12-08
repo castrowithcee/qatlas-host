@@ -1,0 +1,88 @@
+package pairtoken
+
+import (
+	"encoding/base64"
+	"strings"
+	"testing"
+	"time"
+)
+
+func demo() Token {
+	return Token{Address: "host.example.test", Port: 2222, HostKeyType: "ssh-ed25519",
+		HostKeyFingerprint: "SHA256:demoDemoDemo", ID: "office", Role: RoleRead,
+		Expires: time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC), Key: "demo private key text"}
+}
+
+func TestRoundTrip(t *testing.T) {
+	s, err := Encode(demo())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(s, Prefix) || strings.ContainsAny(s, " \n") {
+		t.Fatalf("token %q is not one line with the prefix", s)
+	}
+	got, err := Decode("  " + s + "\n")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := demo()
+	want.Format = Format
+	if got != want {
+		t.Fatalf("got %+v, want %+v", got, want)
+	}
+}
+
+func encodeRaw(json string) string {
+	return Prefix + base64.RawURLEncoding.EncodeToString([]byte(json))
+}
+
+func TestDecodeRefusals(t *testing.T) {
+	good, _ := Encode(demo())
+	body := `"address":"a.example.test","port":22,"host_key_type":"ssh-ed25519","host_key_fingerprint":"SHA256:x","id":"o","role":"read","expires":"2030-01-02T03:04:05Z","key":"k"`
+	cases := map[string]string{
+		"no prefix":       strings.TrimPrefix(good, Prefix),
+		"not base64":      Prefix + "!!!",
+		"unknown field":   encodeRaw(`{"v":1,"extra":1,` + body + `}`),
+		"other format":    encodeRaw(`{"v":2,` + body + `}`),
+		"no format":       encodeRaw(`{` + body + `}`),
+		"trailing data":   encodeRaw(`{"v":1,` + body + `} {}`),
+		"too large":       Prefix + strings.Repeat("A", MaxSize),
+		"wrong role":      encodeRaw(`{"v":1,` + strings.Replace(body, `"read"`, `"admin"`, 1) + `}`),
+		"incomplete":      encodeRaw(`{"v":1}`),
+		"not json object": encodeRaw(`[]`),
+	}
+	for name, s := range cases {
+		if _, err := Decode(s); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+	if _, err := Decode(encodeRaw(`{"v":1,` + body + `}`)); err != nil {
+		t.Fatalf("the control case is refused: %v", err)
+	}
+}
+
+func TestEncodeRefusesIncompleteAndOversize(t *testing.T) {
+	bad := demo()
+	bad.Role = "write"
+	if _, err := Encode(bad); err == nil {
+		t.Fatal("a token with another role was encoded")
+	}
+	big := demo()
+	big.Key = strings.Repeat("k", MaxSize)
+	if _, err := Encode(big); err == nil {
+		t.Fatal("an oversize token was encoded")
+	}
+}
+
+func TestExpired(t *testing.T) {
+	tok := demo()
+	for now, want := range map[time.Time]bool{
+		tok.Expires.Add(-time.Second): false,
+		tok.Expires:                   true,
+		tok.Expires.Add(time.Hour):    true,
+	} {
+		if got := tok.Expired(now); got != want {
+			t.Errorf("Expired(%v) = %v, want %v", now, got, want)
+		}
+	}
+}

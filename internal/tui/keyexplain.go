@@ -95,6 +95,7 @@ var keyNotes = []keyNote{
 	{actStorageClean, "Deletes the data every store has kept longer than its retention and gives the space back, after asking.", "Löscht die Daten, die ein Speicher länger als seine Aufbewahrung hält, und gibt den Platz zurück, nach Rückfrage."},
 	{actFetch, "Reads the repository of the stack again right away.", "Liest das Repository des Stacks sofort neu ein."},
 	{actTest, "Sends a test message through the chosen channel.", "Sendet eine Testnachricht über den gewählten Kanal."},
+	{actPair, "Pairs this host with another one: the token that host made is pasted and traded for a permanent key.", "Koppelt diesen Host mit einem anderen: Das Token jenes Hosts wird eingefügt und gegen einen dauerhaften Schlüssel getauscht."},
 	{actInstance, "Chooses the deploy service these settings belong to.", "Wählt den Deploy-Dienst, zu dem diese Einstellungen gehören."},
 	{actBackup, "Opens the backup settings of the stack.", "Öffnet die Sicherungseinstellungen des Stacks."},
 	{actCompose, "Opens the compose file settings of the stack.", "Öffnet die Compose-Einstellungen des Stacks."},

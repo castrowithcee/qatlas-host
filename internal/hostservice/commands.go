@@ -1,6 +1,7 @@
 package hostservice
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -23,6 +24,8 @@ type call struct {
 	change     *auditlog.Host
 	changeUID  uint32
 	changeCode string
+	// station names the control station an entry belongs to, when a handler knows its id.
+	station string
 	// local names the local function of the class root that a host.local request reports.
 	local string
 
@@ -103,10 +106,10 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		}
 	}
 	// The CPU measurement waits briefly, so it follows the context of the request.
-	if err := add(control.HostUsageCommand, auditlog.OperationUsageRead, control.ClassRead, s.readUsage); err != nil {
-		return nil, nil, err
-	}
-	if err := add(control.HostUsageHistoryCommand, auditlog.OperationUsageRead, control.ClassRead, s.usageHistory); err != nil {
+	if err := cmp.Or(
+		add(control.HostUsageCommand, auditlog.OperationUsageRead, control.ClassRead, s.readUsage),
+		add(control.HostUsageHistoryCommand, auditlog.OperationUsageRead, control.ClassRead, s.usageHistory),
+		add(control.ControlRedeemCommand, auditlog.OperationControlRedeem, control.ClassChange, handler(s.controlRedeem))); err != nil {
 		return nil, nil, err
 	}
 	if err := proposalCommands(add, store, s.commandSwitch.Enabled); err != nil {

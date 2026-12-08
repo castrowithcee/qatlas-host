@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe 4 Einstellungen 5 Container 6 Vorschläge[7 System]       
+  ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
+────────────────────────────────────────────────────────────────────────────────
+                [ d entfernen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
+  KENNUN╔═ Host ändern ════════════════════════════════════════════════╗RIFF    
+  ──────║ ⚠ Eine Leitstelle einladen (Kennung: camp, gültig für 1h)?   ║────────
+> office║                                                              ║09:30:00
+  lab   ║ Dieser Host erzeugt einen Einmal-Schlüssel und trägt dessen  ║        
+        ║ öffentlichen Teil in /var/lib/qhost-                         ║        
+        ║ control/.ssh/authorized_keys ein, mit einer Endzeit, die SSH ║        
+        ║ durchsetzt, und einem Befehl, der nur den dauerhaften        ║        
+        ║ Schlüssel der Leitstelle anmelden kann. Das Token mit dem    ║        
+        ║ privaten Teil erscheint einmal auf dem nächsten Bildschirm   ║        
+        ║ und wird nirgends gespeichert. Der Reiter Änderungen nimmt   ║        
+        ║ die Einladung zurück.                                        ║        
+        ║ $ sudo qhost control invite --confirm --output json          ║        
+        ║   --expires=1h --id=camp                                     ║        
+        ║                                                              ║        
+        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+? Hilfe  k Aktionen                                                          1/2
