@@ -24,6 +24,7 @@ var notFunctions = map[string]string{
 	"deploy-service prepare": "is the start step of the deploy service unit, which runs its transitions before it opens its channel",
 	"deploy-service started": "is the step after the start of the deploy service unit, which removes the account of earlier releases",
 	"control serve":          "is the forced command of the control station account, which answers its questions on standard input and output",
+	"control invite":         "gives a person a token to couple a control station; an agent never gets access to who may reach the host",
 	"root-helper":            "runs one task of the root helper on the connection its socket unit hands over",
 }
 

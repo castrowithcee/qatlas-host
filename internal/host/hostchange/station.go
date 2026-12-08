@@ -53,7 +53,10 @@ func removeStationLines(content []byte, id string) (kept []byte, removed int) {
 
 func registerStationActions(r *Registry) error {
 	// The undo is the one of file.write: the previous content goes back in place while the file is unchanged.
-	return r.Register(Definition{ID: ActionControlRemove, Plan: planStationRemove, Inverse: inverseFileWrite})
+	if err := r.Register(Definition{ID: ActionControlRemove, Plan: planStationRemove, Inverse: inverseFileWrite}); err != nil {
+		return err
+	}
+	return r.Register(Definition{ID: ActionControlInvite, Plan: planStationInvite, Inverse: inverseFileWrite})
 }
 
 func planStationRemove(args []string, _ []byte) (Plan, error) {
@@ -91,13 +94,13 @@ func planStationRemove(args []string, _ []byte) (Plan, error) {
 			state.After = &after
 			return json.Marshal(state)
 		},
-		Check: func(context.Context) error { return checkStationRemoved(state, want) },
+		Check: func(context.Context) error { return checkStationRewritten(state, want) },
 	}, nil
 }
 
-// checkStationRemoved confirms the new file holds exactly the old one without the lines of the station, with the
+// checkStationRewritten confirms the new file holds exactly the expected content, with the
 // owner, group and permissions of the old one. The inode differs, since the file was renamed over.
-func checkStationRemoved(state fileState, want string) error {
+func checkStationRewritten(state fileState, want string) error {
 	a := state.After
 	switch {
 	case a == nil || !a.Exists || a.Meta == nil:
@@ -111,10 +114,22 @@ func checkStationRemoved(state fileState, want string) error {
 }
 
 func runStationRemove(id string, ops fileOps) error {
-	path := stationKeysFile
 	if !stationIDPattern.MatchString(id) {
 		return errors.New("the id of the control station is not valid")
 	}
+	return rewriteStationKeys(ops, func(old []byte) ([]byte, error) {
+		kept, n := removeStationLines(old, id)
+		if n == 0 {
+			return nil, fmt.Errorf("no control station %s is in %s", id, stationKeysFile)
+		}
+		return kept, nil
+	})
+}
+
+// rewriteStationKeys replaces the key file by the content transform makes of it, through a new file with the owner
+// and permissions of the old one and a rename, only while the file is the one that was read.
+func rewriteStationKeys(ops fileOps, transform func(old []byte) ([]byte, error)) error {
+	path := stationKeysFile
 	if err := checkFilePath(path); err != nil {
 		return err
 	}
@@ -132,9 +147,9 @@ func runStationRemove(id string, ops fileOps) error {
 	if err != nil {
 		return fmt.Errorf("read %s: %w", path, err)
 	}
-	kept, n := removeStationLines(old, id)
-	if n == 0 {
-		return fmt.Errorf("no control station %s is in %s", id, path)
+	kept, err := transform(old)
+	if err != nil {
+		return err
 	}
 	var suffix [6]byte
 	if _, err := rand.Read(suffix[:]); err != nil {
