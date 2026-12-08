@@ -26,6 +26,8 @@ RUN set -eu; \
 		echo "$sum  $dist/$file" | sha256sum -c --quiet; \
 		mkdir -p "$dist/${file%/*}/by-hash/SHA256"; cp "$dist/$file" "$dist/${file%/*}/by-hash/SHA256/$sum"; \
 	done; \
+	# curl --create-dirs makes folders 0750, which the sandbox user of apt cannot enter.
+	chmod -R a+rX "$m"; \
 	cp crowdsec/crowdsec/gpgkey /tmp/crowdsec.asc; \
 	rm -f /etc/apt/sources.list /etc/apt/sources.list.d/*; \
 	echo "deb [signed-by=/tmp/crowdsec.asc] file:$m/$repo bookworm main" >/etc/apt/sources.list.d/crowdsec.list; \
@@ -45,7 +47,8 @@ RUN set -eu; \
 	sed -n 's/^[[:space:]-]*source_url:[[:space:]]*//p' /tmp/hub-items | sort -u | while read -r url; do \
 		case $url in https://hub-data.crowdsec.net/*) ;; *) echo "a data file outside hub-data.crowdsec.net: $url" >&2; exit 1 ;; esac; \
 		curl -fsSL --create-dirs -o "${url#https://hub-data.crowdsec.net/}" "$url"; \
-	done
+	done; \
+	chmod -R a+rX "$m"
 
 # Simulated Linux host: systemd as init, Docker CE, and the tools an administrator expects.
 FROM debian:12 AS host
