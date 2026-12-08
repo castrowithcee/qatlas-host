@@ -1114,9 +1114,9 @@ fs_hook_count() {
 		grep -F "\"X-Qhost-Event\":\"$1\"" | grep -F '"X-Qhost-Signature":"' | grep -cF -- "\\\"unit\\\":\\\"$2\\\"" || true
 }
 
-# fs_overview_clear succeeds when the screen of the interface no longer names the failed services.
+# fs_overview_clear succeeds when the screen of the interface no longer names the service $1.
 fs_overview_clear() {
-	! tui_has 'Failed services'
+	! tui_has "$1"
 }
 
 # scenario_tui_service_failed proves the report of a failed system service. A channel of the host that selected the
@@ -1156,7 +1156,8 @@ $hook_signing_value
 		fail "cannot start $fs_unit again"
 	[ "$(docker exec "$host" systemctl is-failed "$fs_unit" || true)" != failed ] || fail "$fs_unit is still failed"
 	wait_for 'the webhook for the recovered service' 90 hook_has /notify service-recovered "\\\"unit\\\":\\\"$fs_unit\\\""
-	tui_wait 'Failed services' 60 fs_overview_clear
+	# Other services of the simulated host may stay failed, so only the line of the test service must go.
+	tui_wait "$fs_unit" 60 fs_overview_clear
 	# Each failure is reported once, however often the host service looked.
 	[ "$(fs_hook_count service-failed "$fs_unit")" = 1 ] || fail "the failure was reported $(fs_hook_count service-failed "$fs_unit") times"
 	[ "$(fs_hook_count service-recovered "$fs_unit")" = 1 ] || fail "the recovery was reported $(fs_hook_count service-recovered "$fs_unit") times"
