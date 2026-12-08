@@ -1261,7 +1261,7 @@ $hook_signing_value
 # tries any: "none" is the one method that always fails and makes the server list what it accepts.
 ssh_methods() {
 	as_admin "ssh -o PreferredAuthentications=none -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-		-o LogLevel=DEBUG1 $admin@127.0.0.1 true 2>&1 | sed -n 's/.*Authentications that can continue: //p' | head -n 1"
+		-o LogLevel=DEBUG1 $admin@127.0.0.1 true 2>&1 | sed -n 's/.*Authentications that can continue: //p' | head -n 1" | tr -d '\r '
 }
 
 # ssh_password_offered succeeds when the server offers the password.
