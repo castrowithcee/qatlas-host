@@ -3,9 +3,9 @@ package hostchange
 // The endings of refusals. Each names the way out through qhost, or the reason when there is none.
 const (
 	wayOtherAdmin = "; first make another user an administrator with 'qhost host apply user.set-admin <name> on' " +
-		"(System > Users in the terminal interface)"
+		"(Host > Users in the terminal interface)"
 	wayOtherAdminActs = "; another administrator can do that, so first make another user an administrator with " +
-		"'qhost host apply user.set-admin <name> on' (System > Users in the terminal interface) if there is none"
+		"'qhost host apply user.set-admin <name> on' (Host > Users in the terminal interface) if there is none"
 	wayOtherName = "; choose another name"
 
 	wayOtherGroup  = "; choose another group"
