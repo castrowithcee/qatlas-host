@@ -138,6 +138,24 @@ func (r Recipe) RequireSecrets(secret map[string]string) error {
 	return nil
 }
 
+// CheckSecrets validates secret values that are about to be stored: each key is a secret setting of the recipe
+// and each value fits its kind. Unlike RequireSecrets it does not ask for the required ones.
+func (r Recipe) CheckSecrets(secret map[string]string) error {
+	for k, v := range secret {
+		i := slices.IndexFunc(r.Settings, func(s Setting) bool { return s.Key == k && s.Secret() })
+		if i < 0 {
+			return fmt.Errorf("%s has no secret setting %q", r.Name, k)
+		}
+		if v == "" {
+			return fmt.Errorf("the setting %s is empty", k)
+		}
+		if err := r.Settings[i].check(v); err != nil {
+			return fmt.Errorf("the setting %s: %w", k, err)
+		}
+	}
+	return nil
+}
+
 // SplitSecrets separates the secret values, for the vault, from the rest, for the state file.
 func (r Recipe) SplitSecrets(values map[string]string) (plain, secret map[string]string) {
 	plain, secret = map[string]string{}, map[string]string{}

@@ -12,12 +12,13 @@ const softwareShort = `A recipe installs and sets up one tool from fixed steps b
 - sudo qhost software install|configure|remove|take-over <recipe> [key=value...] --confirm changes the host. Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
 - A tool that is already there stays as it is until you take it over; remove deletes only the packages qhost installed.
 - Every change is a journal entry: sudo qhost host journal lists them, sudo qhost host undo <journal-id> --confirm takes one back.
-- Secret settings cannot be given on the command line yet.
+- A secret setting is never an argument: pipe it as a JSON object on standard input with --secrets-stdin; qhost hands it to the vault of the host service before the change runs.
 
 Examples:
 - qhost software list
 - sudo qhost software install example-tool mode=quiet
 - sudo qhost software install example-tool mode=quiet --confirm
+- echo '{"key":"value"}' | sudo qhost software configure example-tool --secrets-stdin --confirm
 
 The complete text is in the manual: man qhost.`
 
@@ -41,4 +42,4 @@ install installs only the packages that are missing and leaves the ones that are
 
 Every change is the action recipe.install, recipe.configure, recipe.remove or recipe.take-over of sudo qhost host apply, with a journal entry and, where possible, an undo (sudo qhost host undo <journal-id>). Upgrading a package that was already installed cannot be undone. Package commands run without questions and wait for the lock of the package manager. An agent may propose install, configure and remove (see qhost help proposals) and never take-over.
 
-Settings are checked before anything runs; a value that does not fit its kind is refused with the name of the setting. Secret settings are stored only in the vault of the host service, never in an argument, the journal, the state file or an output; they cannot be given on the command line yet.`
+Settings are checked before anything runs; a value that does not fit its kind is refused with the name of the setting. Secret settings are stored only in the vault of the host service, never in an argument, the journal, the state file or an output; with --secrets-stdin (a JSON object of setting key and value on standard input, never from a terminal) install, configure and take-over first hand them to the host service, which checks them and stores them under the name of the recipe and the setting. Only root may do that, and no agent may: an agent has no way to give or propose a secret setting. If the change fails after the secret was stored, the secret stays in the vault and the next attempt replaces it.`

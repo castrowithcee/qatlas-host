@@ -262,6 +262,9 @@ var entries = []Entry{
 	hostCmd("notify.follow.allowed", ClassRead, "List the rootless instances, by user, that may follow the notification channels of the host.", none),
 	hostCmd("notify.follow.allow", ClassChange, "Put a rootless instance on the list of those that may follow the notification channels of the host, or take it off. The host service reads the events of such an instance only while it is on the list.",
 		object([]string{"user", "allowed"}, props{"user": str(), "allowed": boolean()})),
+	hostCmd("software.secrets.set", ClassChange, "Store secret settings of a software recipe in the vault of the host service. Only the secret settings of registered recipes; "+
+		"the values come from a person on standard input of qhost software install or configure, never from an agent.",
+		object([]string{"recipe", "secrets"}, props{"recipe": str(), "secrets": anyObject()})),
 	hostCmd("vault.status", ClassRead, "Show whether the credentials of the host service lie in a vault, whether it is open or locked and why, "+
 		"whether it opens only by a person, and how many credentials lie unencrypted.", none, "vault status"),
 	hostCmd("vault.setup", ClassChange, "Set up the vault of the host service with the passphrase a person typed, take the credentials of the host "+
@@ -310,7 +313,7 @@ var entries = []Entry{
 		object(nil, props{"action": str(), "args": strList(), "proposal": str(), "fingerprint": str()}), "host apply"),
 	local("proposal.run", ClassRoot, ScopeHost, "Run the commands of an open proposal of free commands as root, after review.",
 		object([]string{"id"}, props{"id": str(), "fingerprint": str(), "timeout": str()}), "proposal run"),
-	local("software.install", ClassRoot, ScopeHost, "Install the tool of a recipe and set it up, as the action recipe.install of host.apply. Settings are key=value; a secret setting is not given here.",
+	local("software.install", ClassRoot, ScopeHost, "Install the tool of a recipe and set it up, as the action recipe.install of host.apply. Settings are key=value; a secret setting is never given here, a person pipes it to the command line.",
 		recipeArg, "software install"),
 	local("software.configure", ClassRoot, ScopeHost, "Write the files of a recipe again with new settings, as the action recipe.configure of host.apply.",
 		recipeArg, "software configure"),

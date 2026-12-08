@@ -1,10 +1,12 @@
 package cli
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"os"
 	"slices"
@@ -16,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
@@ -72,7 +75,7 @@ func init() {
 	})
 }
 
-func newSoftwareCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "software",
 		Short: "List, install, set up, remove and take over the tools of the recipes",
@@ -82,20 +85,21 @@ func newSoftwareCommand(program *cobracli.Program, secrets *redact.Redactor) *co
 			"without --confirm (exit code 2), and each is a journal entry that 'sudo qhost host undo' takes back.\n" +
 			"install installs only the missing packages, configure writes the files again with new settings, remove\n" +
 			"removes only the packages qhost installed, and take-over only records that qhost leads a tool that is\n" +
-			"already there. A tool that is there stays as it is until you take it over. A secret setting cannot be\n" +
-			"given on the command line yet. Only root and the administrators of the group qhost may use these\n" +
+			"already there. A tool that is there stays as it is until you take it over. A secret setting is never an\n" +
+			"argument: install, configure and take-over read it with --secrets-stdin as a JSON object on standard\n" +
+			"input and hand it to the vault of the host service first. Only root and the administrators of the group qhost may use these\n" +
 			"commands. See 'qhost help software-recipes'.",
 		PersistentPreRunE: func(_ *cobra.Command, _ []string) error { return hostEnv.requireAdmin() },
 		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	cmd.AddCommand(newSoftwareListCommand(program), newSoftwareShowCommand(program),
-		newSoftwareChangeCommand(program, secrets, "install", hostchange.ActionRecipeInstall, true,
+		newSoftwareChangeCommand(program, state, secrets, "install", hostchange.ActionRecipeInstall, true,
 			"Install the tool of a recipe and set it up (needs root)"),
-		newSoftwareChangeCommand(program, secrets, "configure", hostchange.ActionRecipeConfigure, true,
+		newSoftwareChangeCommand(program, state, secrets, "configure", hostchange.ActionRecipeConfigure, true,
 			"Change the settings of a tool that qhost leads (needs root)"),
-		newSoftwareChangeCommand(program, secrets, "remove", hostchange.ActionRecipeRemove, false,
+		newSoftwareChangeCommand(program, state, secrets, "remove", hostchange.ActionRecipeRemove, false,
 			"Remove a tool that qhost leads (needs root)"),
-		newSoftwareChangeCommand(program, secrets, "take-over", hostchange.ActionRecipeTakeOver, true,
+		newSoftwareChangeCommand(program, state, secrets, "take-over", hostchange.ActionRecipeTakeOver, true,
 			"Hand a tool that is already there to qhost (needs root)"))
 	return cmd
 }
@@ -219,12 +223,16 @@ func settingLines(rec recipe.Recipe, stored map[string]string) []string {
 }
 
 // newSoftwareChangeCommand is a command that runs one recipe action as 'host apply' does: sentence, commands,
-// confirmation and journal. Secret settings are not passed here: nothing reaches the vault from the command line.
-func newSoftwareChangeCommand(program *cobracli.Program, secrets *redact.Redactor, verb, action string, settings bool, short string) *cobra.Command {
+// confirmation and journal. With --secrets-stdin it first hands the secret settings to the host service, which
+// stores them in its vault; a failure there stops the action. A secret that is stored stays when the action
+// then fails: no state refers to it, the next attempt replaces it, and removing it could take away the value a
+// working setup still uses.
+func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor, verb, action string, settings bool, short string) *cobra.Command {
 	var gate *cobracli.Gate
+	var secretsStdin bool
 	use, args := verb+" <recipe>", exactlyOne("recipe name")
 	if settings {
-		use = verb + " <recipe> [key=value...]"
+		use = verb + " <recipe> [key=value...] [--secrets-stdin]"
 		args = cobra.MinimumNArgs(1)
 	}
 	cmd := &cobra.Command{
@@ -238,16 +246,72 @@ func newSoftwareChangeCommand(program *cobracli.Program, secrets *redact.Redacto
 			if err := refuseSecretSettings(args); err != nil {
 				return err
 			}
+			var secret map[string]string
+			if secretsStdin {
+				var err error
+				if secret, err = readSoftwareSecrets(secrets); err != nil {
+					return err
+				}
+			}
+			if rec, ok := softwareEnv.recipes().Get(args[0]); ok && settings {
+				check := rec.CheckSecrets
+				if verb == "install" {
+					check = rec.RequireSecrets
+				}
+				if err := check(secret); err != nil {
+					return usageFailure(err.Error(), "Give the secret settings as a JSON object on standard input with --secrets-stdin.")
+				}
+			}
 			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
+			if unconfirmed == nil && len(secret) > 0 {
+				c.SetContext(withEngine(c.Context(), engineTarget{host: true}))
+				a := control.SoftwareSecretsSetArgs{Recipe: args[0], Secrets: secret}
+				if err := vaultCall(c, state, control.SoftwareSecretsSetCommand, a, nil); err != nil {
+					return err
+				}
+			}
 			return applyChange(c, program, secrets, append([]string{action}, args...), unconfirmed)
 		},
+	}
+	if settings {
+		cmd.Flags().BoolVar(&secretsStdin, "secrets-stdin", false,
+			"read the secret settings from standard input as a JSON object of key and value, for the vault of the host service")
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
 }
 
-// refuseSecretSettings stops a key=value for a secret setting before it is echoed anywhere. The recipe action
-// refuses it too; this says what is missing instead of pointing at a vault the command line cannot reach.
+// readSoftwareSecrets reads the secret settings as one JSON object from standard input, never from a terminal,
+// where they would show, and adds every value to the redactor.
+func readSoftwareSecrets(secrets *redact.Redactor) (map[string]string, error) {
+	in := stdinStream()
+	if f, ok := in.(*os.File); ok && isTerminal(f) {
+		return nil, usageFailure("--secrets-stdin reads standard input, which is a terminal",
+			`Pipe the secret settings as a JSON object, for example {"key":"value"}, on standard input.`)
+	}
+	raw, err := readChangeSecret(in)
+	if err != nil {
+		return nil, err
+	}
+	defer clear(raw)
+	secrets.Add(string(raw))
+	fix := `Pipe the secret settings as a JSON object, for example {"key":"value"}, on standard input.`
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	var out map[string]string
+	if err := dec.Decode(&out); err != nil || len(out) == 0 {
+		return nil, usageFailure("standard input must hold the secret settings as a JSON object of strings", fix)
+	}
+	if _, err := dec.Token(); !errors.Is(err, io.EOF) {
+		return nil, usageFailure("standard input has data after the JSON object", fix)
+	}
+	for _, v := range out {
+		secrets.Add(v)
+	}
+	return out, nil
+}
+
+// refuseSecretSettings stops a key=value for a secret setting before it is echoed anywhere: a secret never is
+// an argument.
 func refuseSecretSettings(args []string) error {
 	rec, ok := softwareEnv.recipes().Get(args[0])
 	if !ok {
@@ -257,8 +321,8 @@ func refuseSecretSettings(args []string) error {
 		key, _, _ := strings.Cut(kv, "=")
 		for _, s := range rec.Settings {
 			if s.Key == key && s.Secret() {
-				return usageFailure(fmt.Sprintf("the setting %s is secret and cannot be given on the command line", key),
-					"Leave it out; secret settings have no way in yet.")
+				return usageFailure(fmt.Sprintf("the setting %s is secret and cannot be given as an argument", key),
+					"Leave it out and pipe it as a JSON object on standard input with --secrets-stdin.")
 			}
 		}
 	}

@@ -2,12 +2,14 @@ package cli
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"strings"
 	"testing"
 	"testing/fstest"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
@@ -91,5 +93,79 @@ func TestSoftwareChangesNeedRoot(t *testing.T) {
 	useSoftwareEnv(t, nil, recipe.NewState())
 	if code, _, errOut := run(t, "software", "remove", "test-tool", "--confirm"); code == 0 || !strings.Contains(errOut, "must run as root") {
 		t.Errorf("code %d, stderr %q", code, errOut)
+	}
+}
+
+// useRecipeActions makes the recipe actions of the test recipe the actions of the change commands.
+func useRecipeActions(t *testing.T) *changeFixture {
+	t.Helper()
+	f := newChangeFixture(t, 0)
+	useSoftwareEnv(t, nil, recipe.NewState())
+	reg := hostchange.NewRegistry()
+	if err := hostchange.RegisterRecipeActions(reg, hostchange.RecipeHost{Env: softwareEnv.pkg(), Services: hostservices.Reader{}, Recipes: softwareEnv.recipes()}); err != nil {
+		t.Fatal(err)
+	}
+	changeEnv.registry = func() *hostchange.Registry { return reg }
+	return f
+}
+
+func TestSoftwareSecretsFromStdinReachTheHostServiceBeforeTheAction(t *testing.T) {
+	f := useRecipeActions(t)
+	var sent []json.RawMessage
+	var ranBefore []int
+	startFakeHostService(t, fakeHandlers{control.SoftwareSecretsSetCommand: func(raw json.RawMessage) any {
+		sent = append(sent, raw)
+		ranBefore = append(ranBefore, len(f.w.calls))
+		return struct{}{}
+	}})
+	const value = "plain-x"
+	body := `{"token":"` + value + `"}`
+	// Without --confirm nothing is stored.
+	code, out, errOut := runWithStdin(t, body, "software", "install", "test-tool", "--secrets-stdin")
+	if code != 2 || len(sent) != 0 || strings.Contains(out+errOut, value) {
+		t.Fatalf("preview: code %d, sent %d, out %q, stderr %q", code, len(sent), out, errOut)
+	}
+	code, out, errOut = runWithStdin(t, body, "software", "install", "test-tool", "--secrets-stdin", "--confirm")
+	if len(sent) != 1 || ranBefore[0] != 0 || len(f.w.calls) == 0 {
+		t.Fatalf("code %d: sent %d, commands before %v, after %d, stderr %q", code, len(sent), ranBefore, len(f.w.calls), errOut)
+	}
+	var a control.SoftwareSecretsSetArgs
+	if err := json.Unmarshal(sent[0], &a); err != nil || a.Recipe != "test-tool" || a.Secrets["token"] != value {
+		t.Fatalf("sent %s, %v", sent[0], err)
+	}
+	if strings.Contains(out+errOut, value) {
+		t.Errorf("the secret is shown: %q %q", out, errOut)
+	}
+	for _, c := range f.w.calls {
+		if strings.Contains(c, value) {
+			t.Errorf("the secret is in a command: %q", c)
+		}
+	}
+}
+
+func TestSoftwareSecretsRefusedInputOrServiceStopsTheAction(t *testing.T) {
+	f := useRecipeActions(t)
+	var sent int
+	startFakeHostService(t, fakeHandlers{control.SoftwareSecretsSetCommand: func(json.RawMessage) any {
+		sent++
+		return &control.Error{Code: control.CodeVaultLocked, Message: "the vault is locked"}
+	}})
+	for _, tc := range []struct{ stdin, want string }{
+		{`{"mode":"loud"}`, "no secret setting"},
+		{`{"token":"plain-x"}`, "locked"},
+		{`not json`, "JSON object"},
+		{`{"token":"plain-x"} {}`, "after the JSON object"},
+	} {
+		code, _, errOut := runWithStdin(t, tc.stdin, "software", "configure", "test-tool", "--secrets-stdin", "--confirm")
+		if code == 0 || !strings.Contains(errOut, tc.want) || strings.Contains(errOut, "plain-x") {
+			t.Errorf("%s: code %d, stderr %q", tc.stdin, code, errOut)
+		}
+	}
+	useTerminalStdin(t, `{"token":"plain-x"}`)
+	if code, _, errOut := run(t, "software", "configure", "test-tool", "--secrets-stdin", "--confirm"); code == 0 || !strings.Contains(errOut, "terminal") {
+		t.Errorf("terminal: code %d, stderr %q", code, errOut)
+	}
+	if len(f.w.calls) != 0 || len(f.audited) != 0 || sent != 1 {
+		t.Errorf("no action may run: %v %v, service asked %d times", f.w.calls, f.audited, sent)
 	}
 }
