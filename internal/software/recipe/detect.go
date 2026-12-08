@@ -46,6 +46,9 @@ type Detection struct {
 // Detect reads the host and the state: all packages there and an entry means qhost leads the tool, all there
 // without an entry is a foreign tool, only some of them is partial, none is missing.
 func Detect(ctx context.Context, rd Reader, r Recipe, st State) (Detection, error) {
+	if _, container := r.Stack(); container {
+		return detectContainer(r, st), nil
+	}
 	names := r.Packages()
 	versions, err := rd.Installed(ctx, slices.Concat(append([][]string{names}, r.Others...)...))
 	if err != nil {
@@ -80,6 +83,16 @@ func Detect(ctx context.Context, rd Reader, r Recipe, st State) (Detection, erro
 		d.Status = Foreign
 	}
 	return d, nil
+}
+
+// detectContainer is the finding for a container recipe: it has no package, so only the state file tells that
+// qhost leads it. A stack folder that qhost did not write is refused when installing, not detected here.
+func detectContainer(r Recipe, st State) Detection {
+	d := Detection{Status: Missing}
+	if e, ok := st.Recipes[r.Name]; ok {
+		d.Entry, d.Status = &e, Status(e.Origin)
+	}
+	return d
 }
 
 // hasOther says all packages of one of the other builds are installed.
