@@ -115,7 +115,7 @@ func changeFailed(err error) error {
 const hostApplyLong = "Runs one registered action as root: records the previous state in the journal, runs the commands,\n" +
 	"checks the result and restores the previous state when the change or its check fails, then reports it\n" +
 	"to the action log of the host service. A secret input (a password, an SSH key) is read from standard\n" +
-	"input only, never from an argument; file.write takes its content, up to 1 MiB, the same way. A protection\n" +
+	"input only, never from an argument; file.write and recipe.tmux-config take their content, up to 1 MiB, the same way. A protection\n" +
 	"rule refuses a change before anything runs. It first shows the sentence and the commands on standard\n" +
 	"error; without --confirm it stops there with exit code 2 and changes nothing, and a secret input is not\n" +
 	"read. With --confirm there is no question. See 'qhost help host-admin' for the actions.\n\n" +
@@ -236,7 +236,7 @@ func applyChangeWith(c *cobra.Command, program *cobracli.Program, secrets *redac
 	var secret []byte
 	if def.WantsSecret {
 		read := readChangeSecret
-		if def.ID == hostchange.ActionFileWrite {
+		if def.ID == hostchange.ActionFileWrite || def.ID == hostchange.ActionRecipeTmuxConfig {
 			read = readFileContent
 		}
 		var err error
