@@ -47,7 +47,7 @@ func NewRegistry(testPackage string) (*recipe.Registry, error) {
 
 // NewRegistryWith is NewRegistry that also adds the container test recipe for testImage when it is not empty.
 func NewRegistryWith(testPackage, testImage string) (*recipe.Registry, error) {
-	list := []recipe.Recipe{DockerRecipe(), TmuxRecipe(), Restic(), Borg(), tailscaleRecipe(), netbirdRecipe(), FZF(), MC(), Micro()}
+	list := []recipe.Recipe{DockerRecipe(), Fail2ban(), TmuxRecipe(), Restic(), Borg(), tailscaleRecipe(), netbirdRecipe(), FZF(), MC(), Micro()}
 	if testPackage != "" {
 		list = append(list, TestRecipe(testPackage))
 	}
