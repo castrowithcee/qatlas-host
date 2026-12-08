@@ -20,7 +20,7 @@ func TestTestRecipeIsValidAndUsableWhenAsked(t *testing.T) {
 	if !ok || rec.Packages()[0] != "demo-package" {
 		t.Fatal("the test recipe is missing")
 	}
-	files, err := rec.Files(map[string]string{"greeting": "hi", "mode": "loud"})
+	files, err := rec.Files("apt", map[string]string{"greeting": "hi", "mode": "loud"})
 	if err != nil || len(files) != 1 || string(files[0].Content) != "# Written by qhost.\ngreeting = hi\nmode = loud\n" {
 		t.Fatalf("%v %v", files, err)
 	}

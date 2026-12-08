@@ -3,6 +3,7 @@ package hostchange
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"sort"
 	"strings"
@@ -156,14 +157,14 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		p, err := a.pkgInstallPart(st.Names, run)
 		return []recipePart{p}, err
 	case recipe.Source:
-		files, err := fileParts(rec, s, values, true)
+		files, err := fileParts(rec, s, pkgmgr.BackendName(a.env), values, true)
 		if err != nil {
 			return nil, err
 		}
 		refresh, err := a.refreshPart()
 		return append(files, refresh), err
 	case recipe.File:
-		return fileParts(rec, s, values, true)
+		return fileParts(rec, s, pkgmgr.BackendName(a.env), values, true)
 	case recipe.Service:
 		p, err := a.serviceUpPart(st.Unit)
 		return []recipePart{p}, err
@@ -175,10 +176,13 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 
 // fileParts writes the files of one step; for an install a file that exists already is refused, because it
 // belongs to a tool qhost does not lead yet.
-func fileParts(rec recipe.Recipe, s recipe.Step, values map[string]string, refuseExisting bool) ([]recipePart, error) {
+func fileParts(rec recipe.Recipe, s recipe.Step, backend string, values map[string]string, refuseExisting bool) ([]recipePart, error) {
 	var render recipe.Recipe
 	render.Name, render.Templates, render.Settings, render.Steps = rec.Name, rec.Templates, rec.Settings, []recipe.Step{s}
-	files, err := render.Files(values)
+	files, err := render.Files(backend, values)
+	if errors.Is(err, recipe.ErrNoSource) {
+		return nil, Refusef("%s has no package source for %s", rec.Name, backend)
+	}
 	if err != nil {
 		return nil, Argf("%v", err)
 	}
@@ -230,7 +234,7 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 	for _, s := range rec.Steps {
 		switch st := s.(type) {
 		case recipe.File:
-			ps, err := fileParts(rec, s, values, false)
+			ps, err := fileParts(rec, s, pkgmgr.BackendName(a.env), values, false)
 			if err != nil {
 				return Plan{}, err
 			}

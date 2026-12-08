@@ -107,13 +107,49 @@ func TestSecretsGoToTheVaultOnly(t *testing.T) {
 	}
 }
 
+func TestSourceRendersRepoFileWithTheKeyAndRefusesBadInput(t *testing.T) {
+	key := "-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nQUJD\n-----END PGP PUBLIC KEY BLOCK-----\n"
+	s := Source{Name: "demo", RPMBaseURL: "https://repo.example.test/el/$releasever/$basearch", RPMKey: key}
+	if err := s.validate(); err != nil {
+		t.Fatal(err)
+	}
+	files, err := s.render(Recipe{}, "dnf", nil)
+	if err != nil || len(files) != 2 || files[0].Path != "/etc/yum.repos.d/qhost-demo.repo" || files[1].Path != "/etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-demo" {
+		t.Fatalf("%v %v", files, err)
+	}
+	want := "[qhost-demo]\nname=qhost demo\nbaseurl=https://repo.example.test/el/$releasever/$basearch\nenabled=1\ngpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-demo\n"
+	if string(files[0].Content) != want || string(files[1].Content) != key {
+		t.Fatalf("%q", files[0].Content)
+	}
+	if _, err := s.render(Recipe{}, "apt", nil); !errors.Is(err, ErrNoSource) {
+		t.Errorf("a dnf-only source rendered for apt: %v", err)
+	}
+	for name, edit := range map[string]func(*Source){
+		"credentials": func(s *Source) { s.RPMBaseURL = "https://user:pw@localhost/el" },
+		"extra line":  func(s *Source) { s.RPMBaseURL = "https://repo.example.test/x\ngpgcheck=0" },
+		"carriage":    func(s *Source) { s.RPMBaseURL = "https://repo.example.test/x\rgpgcheck=0" },
+		"no key":      func(s *Source) { s.RPMKey = "" },
+		"bad key":     func(s *Source) { s.RPMKey = key + "rm -rf /\n" },
+		"bad name":    func(s *Source) { s.Name = "a\nb" },
+	} {
+		bad := s
+		edit(&bad)
+		if bad.validate() == nil {
+			t.Errorf("%s was accepted", name)
+		}
+	}
+	if err := (Source{Name: "demo"}).validate(); err == nil {
+		t.Error("an empty source was accepted")
+	}
+}
+
 func TestSourceRendersDeb822WithTheKeyAndRefusesBadInput(t *testing.T) {
 	key := "-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nQUJD\n-----END PGP PUBLIC KEY BLOCK-----\n"
 	s := Source{Name: "demo", URIs: []string{"https://repo.example.test/debian"}, Suites: []string{"bookworm"}, Components: []string{"stable"}, Key: key}
 	if err := s.validate(); err != nil {
 		t.Fatal(err)
 	}
-	files, err := s.render(Recipe{}, nil)
+	files, err := s.render(Recipe{}, "apt", nil)
 	if err != nil || len(files) != 2 || files[0].Path != "/etc/apt/sources.list.d/qhost-demo.sources" || files[1].Path != "/etc/apt/keyrings/qhost-demo.asc" {
 		t.Fatalf("%v %v", files, err)
 	}
