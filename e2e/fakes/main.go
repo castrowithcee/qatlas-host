@@ -10,7 +10,7 @@ import (
 	"os"
 )
 
-const usage = "usage: fakes releases|webhook|mail|demoapp|healthcheck|htpasswd"
+const usage = "usage: fakes releases|webhook|mail|demoapp|healthcheck|htpasswd|files"
 
 func main() {
 	if len(os.Args) < 2 {
@@ -31,6 +31,8 @@ func main() {
 		err = runHealthcheck()
 	case "htpasswd":
 		err = runHTPasswd()
+	case "files":
+		err = runFiles(os.Args[2:])
 	default:
 		fmt.Fprintln(os.Stderr, usage)
 		os.Exit(2)

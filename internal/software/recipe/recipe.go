@@ -9,11 +9,14 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"regexp"
 	"slices"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
 // Text is a screen text in both languages of the interface.
@@ -37,6 +40,11 @@ type Recipe struct {
 	Summary Text
 	// Settings are the fields of the form of the recipe, in the kinds of the kit.
 	Settings []Setting
+	// Others are package sets of other builds of the same tool, for example the distribution's own package, or the
+	// core of Packages without its plugins (a set may share packages with Packages). A host that has all packages
+	// of one set, and not all of Packages, has the tool: it is Foreign, and qhost takes it over without replacing
+	// a package.
+	Others [][]string
 	// Steps run in this order to install and again, minus the package and source steps, to configure.
 	Steps []Step
 	// Backends lists the package managers ("apt", "dnf") whose package sources of the distribution have the
@@ -91,12 +99,12 @@ func (r Recipe) Validate() error {
 	if len(r.Packages()) == 0 {
 		return fmt.Errorf("recipe %s installs no package, so it cannot be detected", r.Name)
 	}
-	if err := r.checkMinVersions(); err != nil {
+	if err := r.validateOthers(); err != nil {
 		return err
 	}
 	paths := map[string]bool{}
 	for i, s := range r.Steps {
-		if err := s.validate(); err != nil {
+		if err := validateStep(r, s); err != nil {
 			return fmt.Errorf("recipe %s: step %d: %w", r.Name, i+1, err)
 		}
 		for _, f := range s.files() {
@@ -107,6 +115,36 @@ func (r Recipe) Validate() error {
 		}
 	}
 	return r.checkTemplates()
+}
+
+// validateOthers checks the other builds and the minimum versions, which both name packages of the recipe.
+func (r Recipe) validateOthers() error {
+	if err := r.checkMinVersions(); err != nil {
+		return err
+	}
+	for _, set := range r.Others {
+		for _, n := range set {
+			if err := pkgmgr.ValidPackage(n); err != nil {
+				return fmt.Errorf("recipe %s: %w", r.Name, err)
+			}
+		}
+		// A set that holds every package of the recipe would never be told from the recipe itself.
+		if len(set) == 0 || !slices.ContainsFunc(r.Packages(), func(n string) bool { return !slices.Contains(set, n) }) {
+			return fmt.Errorf("recipe %s: a set of another build is empty or holds every package of the recipe", r.Name)
+		}
+	}
+	return nil
+}
+
+// validateStep checks the step alone and, for a step that names settings of the recipe, against them.
+func validateStep(r Recipe, s Step) error {
+	if err := s.validate(); err != nil {
+		return err
+	}
+	if c, ok := s.(interface{ check(Recipe) error }); ok {
+		return c.check(r)
+	}
+	return nil
 }
 
 func (r Recipe) checkMinVersions() error {
@@ -145,6 +183,7 @@ func (r Recipe) defaults() map[string]string {
 			}
 		}
 	}
+	maps.Copy(v, standInHost)
 	return v
 }
 
