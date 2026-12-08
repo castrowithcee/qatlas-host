@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security  [◷ Monitoring]  ▤ Deployment   ⚙ Platform  
+────────────────────────────────────────────────────────────────────────────────
+  Filter the system log                                                         
+                                                                                
+The entries are read with sudo qhost logs --full and these values; an empty     
+field limits nothing.                                                           
+                                                                                
+           ╔═══════════════════════════════════════════════════════════════════╗
+> Service  ║ demo-failing.service_                                             ║
+           ╚═══════════════════════════════════════════════════════════════════╝
+           the systemd unit, such as ssh.service or ssh; empty for all services 
+           ╭───────────────────────────────────────────────────────────────────╮
+  Severity │ all                                                             ▾ │
+           ╰───────────────────────────────────────────────────────────────────╯
+           ╭───────────────────────────────────────────────────────────────────╮
+  Since    │ empty                                                             │
+           ╰───────────────────────────────────────────────────────────────────╯
+  …                                                                             
+                                                                                
+                                                                                
+                                                                                
+[ F2 save ]  [ esc discard ]                                                    
+F2 save  esc discard  F9 help  F4 actions                         tab next field

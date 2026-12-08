@@ -4,11 +4,11 @@
 ────────────────────────────║ > go übersicht      Den Bereich Übersicht öffnen             ║────────────────────────────
                             ║   go host           Den Bereich Host öffnen                  ║ ] [ u update ] [ a deploy ]
       STACK        VERSION  ║   go sicherheit     Den Bereich Sicherheit öffnen            ║                BEFUNDE     
-      ──────────────────────║   go deployment     Den Bereich Deployment öffnen            ║─────────────────────────── 
-> [ ] demo-stack   1.4.2    ║   go plattform      Den Bereich Plattform öffnen             ║02              1 Warnung   
-  [ ] mail-relay   3.1      ║   go host benutzer  Die Seite Benutzer des Bereichs Host ö…  ║10              keine       
-  [ ] old-tool     -        ║   go host gruppen   Die Seite Gruppen des Bereichs Host öf…  ║                keine       
-  [ ] photo-album  2.0.1    ║ 1-7 von 107                                                  ║en 10-29 03:10  1 Fehler    
+      ──────────────────────║   go überwachung    Den Bereich Überwachung öffnen           ║─────────────────────────── 
+> [ ] demo-stack   1.4.2    ║   go deployment     Den Bereich Deployment öffnen            ║02              1 Warnung   
+  [ ] mail-relay   3.1      ║   go plattform      Den Bereich Plattform öffnen             ║10              keine       
+  [ ] old-tool     -        ║   go host benutzer  Die Seite Benutzer des Bereichs Host ö…  ║                keine       
+  [ ] photo-album  2.0.1    ║ 1-7 von 109                                                  ║en 10-29 03:10  1 Fehler    
   [ ] web-shop     5.2.0, 16║                                                              ║2:00            keine       
   [ ] wiki         1.41.0   ║ enter Öffnen oder bestätigen  esc Zurück                     ║10              2 Warnungen 
 enter Details  / Suchen  spa╚══════════════════════════════════════════════════════════════╝lfe  k Aktionen          1/6

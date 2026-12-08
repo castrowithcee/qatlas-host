@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security  [◷ Monitoring]  ▤ Deployment   ⚙ Platform                                          
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                            [ N next page ] [ f filter ]
+  Page 1 of 2, 2 entries match. Service: demo-failing.service, severity: all, since: 24h, until: now, text: -.          
+  Read with: sudo qhost logs --full --service=demo-failing.service --page=1 --page-size=100 --output json               
+                                                                                                                        
+  TIME                 LEVEL  SERVICE               MESSAGE                                                             
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> 2026-03-02 09:00:00  error  demo-failing.service  demo-failing.service: Failed with result 'exit-code'.               
+  2026-03-02 08:00:00  error  demo-failing.service  demo-failing.service: Main process exited, code=exited, status=1/FA…
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+╭─ demo-failing.service ───────────────────────────────────────────────────────────────────────── 2026-03-02 09:00:00 ─╮
+│ error: demo-failing.service: Failed with result 'exit-code'.                                                         │
+│                                                                                                                      │
+│ A service failed                                                                                                     │
+│ systemd started or ran a service, and it ended with an error. The result in the message tells how: exit-code (the    │
+│ program quit with an error), signal (it was killed), timeout (it did not answer in time) or start-limit-hit (it      │
+│ failed repeatedly and systemd stopped retrying). Read the log of the service for the cause with `journalctl -u       │
+│ <service>`, and see `systemctl status <service>`.                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+esc summary  / search  m menu  R reload  q quit  ? help  k actions                                       ↑/↓ choose  1/2

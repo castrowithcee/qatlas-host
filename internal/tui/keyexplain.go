@@ -54,6 +54,8 @@ var keyNotes = []keyNote{
 	{actServiceDisable, "Stops the marked service from starting at boot.", "Hält den markierten Dienst davon ab, beim Hochfahren zu starten."},
 	{actUpdatesRefresh, "Asks the package sources which updates exist; nothing is installed.", "Fragt die Paketquellen, welche Updates es gibt. Es wird nichts installiert."},
 	{actUpdatesInstall, "Installs all available updates, after you confirm.", "Spielt alle verfügbaren Updates ein, nachdem du bestätigt hast."},
+	{actLogsNext, "Reads the next page of older entries of the system log.", "Liest die nächste Seite älterer Einträge des Systemprotokolls."},
+	{actLogsPrev, "Reads the previous page of newer entries of the system log.", "Liest die vorige Seite neuerer Einträge des Systemprotokolls."},
 	{actUpdatesSecurity, "Installs only the security updates, after you confirm.", "Spielt nur die Sicherheitsupdates ein, nachdem du bestätigt hast."},
 	{actStackStart, "Starts all containers of the stack.", "Startet alle Container des Stacks."},
 	{actStackStop, "Stops all containers of the stack.", "Stoppt alle Container des Stacks."},

@@ -27,6 +27,8 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitStationInvite(f, v)
 	case formStationPair:
 		return m.submitStationPair(f, v)
+	case formLogsFilter:
+		return m.submitLogsFilter(f, v)
 	case formRekey:
 		return m.submitRekey(f, strings.TrimSpace(v["fingerprint"].Text))
 	}

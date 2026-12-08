@@ -27,6 +27,7 @@ const (
 	onUpdates       = onHost + string(pageUpdates)
 	onServices      = onHost + string(pageServices)
 	onFolders       = onHost + string(pageFolders)
+	onLogs          = string(areaMonitoring) + "/" + string(pageLogs)
 )
 
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
@@ -106,6 +107,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},
 	// The update actions act on Host > Updates only.
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
+	// The pages of entries act in the full view of Monitoring > Logs only.
+	actLogsNext: {onLogs}, actLogsPrev: {onLogs},
 }
 
 // withPages ties the actions of table to their pages.

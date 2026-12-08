@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [◷ Überwachung]  ▤ Deployment   ⚙ Plattform                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Das Systemprotokoll (das Journal) hält die Meldungen dieses Hosts und seiner Dienste. Alles darin darf nur root lesen,
+  darum liest diese Seite nichts von selbst: R liest es mit sudo qhost logs, und sudo fragt nach deinem Passwort. sudo  
+  vergisst das Passwort nach 5 min ohne Eingabe (Plattform > Allgemein), dann leert sich diese Seite, und R liest neu.  
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                                                     

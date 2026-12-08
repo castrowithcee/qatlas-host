@@ -284,7 +284,6 @@ func newModel(c config) (*Model, error) {
 	if m.now = c.now; m.now == nil {
 		m.now = time.Now
 	}
-	m.startArea(c.start)
 	if m.list, err = m.newStackList(text); err != nil {
 		return nil, err
 	}
@@ -303,6 +302,7 @@ func newModel(c config) (*Model, error) {
 	if m.sys, err = newSystem(keys, text); err != nil {
 		return nil, err
 	}
+	m.startArea(c.start)
 	if m.area == areaSettings {
 		m.showPage(false)
 	}
@@ -728,6 +728,9 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 				m.toggleStackOnly()
 				return nil
 			}
+			if m.area == areaSystem {
+				return m.pageActionOnly(id)
+			}
 		case actContainerLogs:
 			if cmd, ok := m.openContainerLogs(); ok {
 				return cmd
@@ -741,7 +744,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 				return nil
 			}
 		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStorageClean, actHostReboot, actACL, actPair,
-			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity:
+			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actLogsNext, actLogsPrev:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
 			}
@@ -968,8 +971,8 @@ func (m *Model) enter(area kittui.AreaID) tea.Cmd {
 	return nil
 }
 
-// zones are the focus zones of the screen in their fixed order: the tab line and the content.
-func (m *Model) zones() []kittui.FocusZone {
+// screenZones are the focus zones of the screen in their fixed order: the tab line and the content.
+func (m *Model) screenZones() []kittui.FocusZone {
 	switch {
 	case m.formShown() && m.set.form.isPage():
 		// A page is its form, and the focus can leave it for the lines above.

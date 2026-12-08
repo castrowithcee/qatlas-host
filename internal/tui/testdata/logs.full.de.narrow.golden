@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit  [Überwachung]  Deployment   Plattform         
+────────────────────────────────────────────────────────────────────────────────
+                                                [ N nächste Seite ] [ f Filter ]
+  Seite 1 von 2, 2 Einträge passen. Dienst: demo-failing.service, Schwere: alle,
+  seit: 24h, bis: jetzt, Text: -.                                               
+  Gelesen mit: sudo qhost logs --full --service=demo-failing.service --page=1 --
+  page-size=100 --output json                                                   
+                                                                                
+  ZEIT                 STUFE   DIENST                MELDUNG                    
+  ──────────────────────────────────────────────────────────────────────────────
+> 2026-03-02 09:00:00  Fehler  demo-failing.service  demo-failing.service: Fail…
+  2026-03-02 08:00:00  Fehler  demo-failing.service  demo-failing.service: Main…
+                                                                                
+╭─ demo-failing.service ───────────────────────────────── 2026-03-02 09:00:00 ─╮
+│ Fehler: demo-failing.service: Failed with result 'exit-code'.                │
+│                                                                              │
+│ Ein Dienst ist fehlgeschlagen                                                │
+│ systemd hat einen Dienst gestartet oder ausgeführt, und er endete mit einem  │
+│ Fehler. Das Ergebnis in der Meldung sagt, wie: exit-code (das Programm brach │
+│ mit Fehler ab), signal (es wurde beendet), timeout (es antwortete nicht      │
+│ rechtzeitig) oder start-limit-hit (es scheiterte wiederholt, und systemd     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+esc Zusammenfassung  / Suchen  R Neu laden  q Beenden  ? Hilfe  k Aktionen      

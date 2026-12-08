@@ -34,7 +34,7 @@ func TestHiddenDeploymentTakesItsScreensOutAndTouchesNothing(t *testing.T) {
 	if m.area != areaOverview {
 		t.Fatalf("the interface starts on the hidden area %q", m.area)
 	}
-	want := []kittui.AreaID{areaOverview, areaHost, areaSecurity, areaPlatform}
+	want := []kittui.AreaID{areaOverview, areaHost, areaSecurity, areaMonitoring, areaPlatform}
 	if got := areaIDs(m); !slices.Equal(got, want) {
 		t.Fatalf("areas %v, want %v", got, want)
 	}

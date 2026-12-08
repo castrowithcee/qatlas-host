@@ -1,5 +1,5 @@
 ◆ qhost                                                                       ⠋ Run web-shop 0:42  v1.2.3  ● uncommitted
-   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+   ◉ Overview   ◎ Host   ▣ Security   ◷ Monitoring  [▤ Deployment]  ⚙ Platform                                          
   (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                               [ K check all ] [ G check registries ] [ p pause ] [ N changes ] [ u update ] [ a deploy ]

@@ -55,6 +55,9 @@ func (m *Model) startArea(id kittui.AreaID) {
 		case a.ID != id:
 		case len(a.Tabs) > 0:
 			m.area = screenOf(id, a.Tabs[0].ID)
+			if m.area == areaSystem {
+				m.sys.page = systemPage(a.Tabs[0].ID) // Host and Monitoring share the screen
+			}
 		default:
 			m.area = id
 		}

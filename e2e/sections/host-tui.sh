@@ -16,7 +16,9 @@
 # apply: systemd then reports the days and the time of the place Updates of the host, and Changes undoes the setup,
 # which restores the files and the timers as they were. A restart marker of the host shows on the Overview and on
 # Host > Updates, and the question of B is cancelled. A test service of systemd that fails is reported to a channel
-# of the host at once and named on the Overview, and its recovery is reported too. The recipe tailscale installs a stand-in
+# of the host at once and named on the Overview, and its recovery is reported too. A transient unit that ends with
+# exit 1 shows on Monitoring > Logs, read through sudo qhost logs, grouped with the explanation of a failed service,
+# and enter on it shows only its entries. The recipe tailscale installs a stand-in
 # for the client from the local package source and the main point Network shows it unsigned and signed in, and not at all after
 # the removal. sudo qhost host apply ssh.harden
 # with a deadline leaves the SSH server with keys only, a key still logs in, and the root helper takes the hardening back
@@ -1235,6 +1237,57 @@ $hook_signing_value
 	docker exec "$host" sh -ec "{ systemctl stop '$fs_unit' >/dev/null 2>&1 || true; }; rm -f '/etc/systemd/system/$fs_unit'; systemctl daemon-reload; systemctl reset-failed '$fs_unit' >/dev/null 2>&1 || true"
 	out=$(qd notify remove "$fs_channel" --yes) || fail "notify remove $fs_channel failed: $out"
 	log "scenario: $fs_unit failed and the channel of the host and the Overview heard of it once, then of its recovery"
+}
+
+# tl_failed succeeds when the journal holds the failure of the transient unit $tl_unit.
+tl_failed() {
+	docker exec "$host" journalctl --no-pager -q -u "$tl_unit" | grep -q 'Failed with result'
+}
+
+# tl_only_unit succeeds when every entry row of the full view, a row with a time to the second, names $tl_unit,
+# and there is at least one.
+tl_only_unit() {
+	tl_rows=$(tui_screen | grep -E '20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}')
+	[ -n "$tl_rows" ] && ! printf '%s\n' "$tl_rows" | grep -vqF -- "$tl_unit"
+}
+
+# scenario_tui_logs proves the page Logs of Monitoring. A transient unit with an invented name ends with exit 1 at
+# once, so the journal holds its failure. The interface without sudo shows nothing of the journal before R, which
+# reads it through sudo qhost logs. The summary groups the failure under the unit with the explanation of a failed
+# service, and enter on its row shows the full view filtered to the unit, whose rows all name it.
+scenario_tui_logs() {
+	tui_log=$work/tui-logs-screens.log
+	: >"$tui_log"
+	tl_unit=e2e-logs-failing.service
+	docker exec "$host" sh -c "systemctl reset-failed '$tl_unit' >/dev/null 2>&1; systemd-run -q --unit='$tl_unit' /bin/false" || true
+	wait_for "the failure of $tl_unit in the journal" 30 tl_failed
+
+	step 'Monitoring > Logs reads the system log only on R, through sudo qhost logs, and explains the failed unit'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area monitoring/logs
+	tui_wait 'sudo qhost logs' 10
+	tui_has "$tl_unit" && fail "the page shows the journal before R: $(tui_screen)"
+	tui_send R
+	tui_wait "$tl_unit" 60
+	tui_send /
+	tui_type "$tl_unit"
+	tui_send Enter
+	tui_wait 'A service failed' 10
+	tui_has 'systemd started or ran a service' || fail "the page does not explain the failed service: $(tui_screen)"
+
+	step 'enter shows the full view filtered to the unit, and every entry names it'
+	tui_send Enter
+	tui_wait "--service=$tl_unit" 60
+	tui_wait 'the entries of the unit only' 10 tl_only_unit
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" systemctl reset-failed "$tl_unit" >/dev/null 2>&1 || true
+	log "scenario: the failure of $tl_unit showed on Monitoring > Logs with its explanation, and its filter showed only it"
 }
 
 # tn_tab_has_network succeeds when the tab line of the interface offers the Network area.

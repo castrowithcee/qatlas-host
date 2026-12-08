@@ -55,8 +55,8 @@ func newTUICommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "tui",
 		Short: "Open the terminal interface",
-		Long: "tui opens the terminal interface. Its main points are Overview, Host, Security, Network (only where a\n" +
-			"Tailscale client is found), Deployment and Platform, switched with the left and right keys on the tab line,\n" +
+		Long: "tui opens the terminal interface. Its main points are Overview, Host, Security, Monitoring, Network (only\n" +
+			"where a Tailscale client is found), Deployment and Platform, switched with the left and right keys on the tab line,\n" +
 			"where the interface starts, or with the menu (m) or the command line (:). It starts by default in\n" +
 			"Overview (Platform > General changes the start point). Down or enter lead into the content; up in the first\n" +
 			"row or at the top of a text, and esc in a list, lead back to the tab line. Tab moves the focus between the two as well. " + tuiLongOverview +
@@ -124,6 +124,9 @@ func newTUICommand() *cobra.Command {
 			"accounts, groups and paths in red, and A approves through sudo qhost host apply --proposal, N rejects.\n" +
 			"Log shows the action log of the host service with the result of\n" +
 			"the check of its chain of hashes; it is read when the page opens for the first time, after a change and on r.\n\n" +
+			"Monitoring > Logs shows the system log of the host: a summary of the errors and warnings per service with\n" +
+			"explanations of known patterns, and all entries with filters (see qhost help host-tui). Only root may read it,\n" +
+			"so without sudo the page reads nothing before R, which runs sudo qhost logs.\n\n" +
 			"The mouse works too: click a tab, a key in the header or footer, or a row, and turn the wheel to scroll.\n" +
 			"A click does what the key does, so every action still asks first. The mouse is on by default; with it\n" +
 			"on, hold Shift to select text. Platform > General switches it off.\n\n" +

@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [◷ Überwachung]  ▤ Deployment   ⚙ Plattform                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                            [ f Filter ]
+  Fehler: 2, Warnungen: 1, von 2026-03-01 10:00 bis 2026-03-02 10:00, nach Dienst gruppiert. enter zeigt alle Einträge  
+  des markierten Dienstes.                                                                                              
+  Gelesen mit: sudo qhost logs --output json                                                                            
+                                                                                                                        
+  DIENST                FEHLER  WARNUNGEN  ZULETZT           BEDEUTUNG                                                  
+  ────────────────────────────────────────────────────────────────────────────────────────                              
+> demo-failing.service       2          0  2026-03-02 09:00  Ein Dienst ist fehlgeschlagen                              
+  demo-tool                  0          1  2026-03-01 12:00  -                                                          
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+╭─ demo-failing.service ───────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Zuerst um 2026-03-02 08:00:00, zuletzt um 2026-03-02 09:00:00.                                                       │
+│ Beispiel (Fehler): demo-failing.service: Failed with result 'exit-code'.                                             │
+│                                                                                                                      │
+│ Ein Dienst ist fehlgeschlagen                                                                                        │
+│ systemd hat einen Dienst gestartet oder ausgeführt, und er endete mit einem Fehler. Das Ergebnis in der Meldung      │
+│ sagt, wie: exit-code (das Programm brach mit Fehler ab), signal (es wurde beendet), timeout (es antwortete nicht     │
+│ rechtzeitig) oder start-limit-hit (es scheiterte wiederholt, und systemd versucht es nicht mehr). Die Ursache steht  │
+│ im Log des Dienstes: `journalctl -u <Dienst>`, dazu `systemctl status <Dienst>`.                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+enter Einträge  / Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                         ↑/↓ Auswählen  1/2
