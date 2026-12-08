@@ -1354,7 +1354,8 @@ scenario_tui_netbird() {
 	out=$(as_admin "printf '{\"setup-key\":\"%s\"}' '$nb_key' | sudo qhost software configure netbird --secrets-stdin --confirm 2>&1") ||
 		fail "software configure netbird failed: $out"
 	printf '%s' "$out" | grep -q "$nb_key" && fail 'the setup key is in the output of configure'
-	docker exec "$host" grep -qx "SETUP_KEY=$nb_key" "$nb_dir/secrets.env" || fail 'the setup key did not reach secrets.env of the stack'
+	# the deploy service writes a value in single quotes, as Compose reads it verbatim
+	docker exec "$host" grep -qx "SETUP_KEY='$nb_key'" "$nb_dir/secrets.env" || fail 'the setup key did not reach secrets.env of the stack'
 	docker exec "$host" git -C /srv/qhost/stacks log -p | grep -q "$nb_key" && fail 'the setup key is in the history of the stack source'
 	docker exec "$host" grep -rq "$nb_key" /var/log/qhost 2>/dev/null && fail 'the setup key is in a log of qhost'
 	wait_for 'the NetBird client container to run again' 180 nb_running
