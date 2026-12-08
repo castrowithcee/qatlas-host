@@ -100,6 +100,8 @@ type Config struct {
 	// time.NewTicker. Tests set them.
 	usage  *usage.Source
 	ticker func(time.Duration) (<-chan time.Time, func())
+	// inviteTicker is the clock of the sweep of expired invitations; nil means time.NewTicker. Tests set it.
+	inviteTicker func(time.Duration) (<-chan time.Time, func())
 	// sampler returns a sampler of network and GPUs; nil means the one of the kit. Tests set it.
 	sampler func() sampler
 	// notifySender replaces the senders of the notification kit. Tests set it.
@@ -148,9 +150,11 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	histDone := make(chan struct{})
 	go func() { defer close(histDone); hist.run(ctx) }()
 	log.Info("host service started")
+	sweepDone := s.startSweep(ctx)
 	stationsDone := s.serveStations(ctx, cfg.StationEndpoint)
 	s.serve(ctx, l, false)
 	stationsDone()
+	sweepDone()
 	<-histDone
 	log.Info("host service stopped")
 	return nil
@@ -165,7 +169,7 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 	s := &server{
 		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
 		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
-		ticker: cfg.ticker, newSampler: cfg.sampler,
+		ticker: cfg.ticker, inviteTicker: cfg.inviteTicker, newSampler: cfg.sampler,
 		db:          admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
 		conns:       map[net.Conn]bool{},
 		stationHome: cmp.Or(cfg.stationHome, control.StationHome), stationOwner: cfg.stationOwner,
@@ -176,6 +180,9 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 	}
 	if s.ticker == nil {
 		s.ticker = realTicker
+	}
+	if s.inviteTicker == nil {
+		s.inviteTicker = realTicker
 	}
 	if s.newSampler == nil {
 		s.newSampler = newKitSampler
@@ -207,8 +214,10 @@ type server struct {
 	// storageFree is the free-space check before the history database is compacted; nil means the real one.
 	storageFree usagehistory.FreeFunc
 	ticker      func(time.Duration) (<-chan time.Time, func())
-	newSampler  func() sampler
-	hub         usageHub
+	// inviteTicker is the clock of the sweep of expired invitations of control stations.
+	inviteTicker func(time.Duration) (<-chan time.Time, func())
+	newSampler   func() sampler
+	hub          usageHub
 	// history and now are set before the first request; history is nil only in tests that never read it.
 	history *collector
 	now     func() time.Time

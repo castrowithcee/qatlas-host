@@ -2,15 +2,12 @@ package hostchange
 
 import (
 	"context"
-	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"regexp"
 	"strings"
 	"time"
-
-	"golang.org/x/crypto/ssh"
 )
 
 // ActionControlInvite appends the invitation line of a single-use key to the key file of the control station
@@ -60,12 +57,8 @@ func parseInviteArgs(args []string) (expiry time.Time, err error) {
 	if expiry, err = time.Parse(inviteExpiryLayout, args[1]); err != nil {
 		return time.Time{}, Argf("the expiry is not a valid time")
 	}
-	blob, err := base64.StdEncoding.DecodeString(args[2])
-	if err != nil {
-		return time.Time{}, Argf("the key is not base64")
-	}
-	if pub, err := ssh.ParsePublicKey(blob); err != nil || pub.Type() != ssh.KeyAlgoED25519 {
-		return time.Time{}, Argf("the key is no ssh-ed25519 public key")
+	if !validEd25519(args[2]) {
+		return time.Time{}, Argf("the key is no ssh-ed25519 public key in base64")
 	}
 	return expiry, nil
 }

@@ -1,8 +1,11 @@
 package stationkeys
 
 import (
+	"encoding/base64"
 	"strings"
 	"time"
+
+	"golang.org/x/crypto/ssh"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -55,4 +58,21 @@ func ParseInvitation(line string) (Invitation, bool) {
 		return Invitation{}, false
 	}
 	return Invitation{ID: id, Expires: expires, Key: key}, true
+}
+
+// maxBlob bounds the base64 blob of a key a station registers; an ssh-ed25519 key has 68 characters.
+const maxBlob = 128
+
+// ValidEd25519 reports whether blob is the base64 blob of an ssh-ed25519 public key in its canonical form, the only
+// key a control station registers in exchange for its invitation.
+func ValidEd25519(blob string) bool {
+	if len(blob) > maxBlob || !keyPattern.MatchString(blob) {
+		return false
+	}
+	raw, err := base64.StdEncoding.DecodeString(blob)
+	if err != nil {
+		return false
+	}
+	pub, err := ssh.ParsePublicKey(raw)
+	return err == nil && pub.Type() == ssh.KeyAlgoED25519 && base64.StdEncoding.EncodeToString(pub.Marshal()) == blob
 }

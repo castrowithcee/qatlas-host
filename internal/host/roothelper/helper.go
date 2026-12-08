@@ -31,6 +31,8 @@ type Helper struct {
 	Peer func(conn net.Conn) (uint32, error)
 	// Allowed are the user IDs that may order a task besides root.
 	Allowed []uint32
+	// Stations changes the key file of the control stations; nil means the tasks on it fail.
+	Stations StationKeys
 }
 
 // New returns a Helper for the real host that logs to log and serves root and the users in allowed.
@@ -43,9 +45,14 @@ type task func(h *Helper, ctx context.Context, args json.RawMessage) (any, error
 
 // tasks is the fixed list of the helper.
 var tasks = map[string]task{
-	TaskAuthEvents: (*Helper).authEvents,
-	TaskSSHKeys:    (*Helper).sshKeys,
+	TaskAuthEvents:   (*Helper).authEvents,
+	TaskSSHKeys:      (*Helper).sshKeys,
+	TaskStationPair:  (*Helper).stationPair,
+	TaskStationSweep: (*Helper).stationSweep,
 }
+
+// refusalCodes are the errors of a task that answer with their own code instead of CodeFailed.
+var refusalCodes = map[error]string{errInvalid: CodeInvalidRequest, ErrNoInvitation: CodeNoInvitation, ErrKeyInUse: CodeKeyInUse}
 
 // ServeConn is Serve for a connection of the helper socket, after it has checked that root or an allowed user is
 // on the other end. This is a second border next to the rights of the socket. A refused caller gets no task run.
@@ -117,8 +124,10 @@ func (h *Helper) answer(ctx context.Context, in io.Reader) (string, Response) {
 		return req.Task, Response{Error: CodeFailed}
 	}
 	result, err := run(h, ctx, req.Args)
-	if errors.Is(err, errInvalid) {
-		return req.Task, Response{Error: CodeInvalidRequest}
+	for refusal, code := range refusalCodes {
+		if errors.Is(err, refusal) {
+			return req.Task, Response{Error: code}
+		}
 	}
 	if err != nil {
 		h.logf("task %s failed: %v", req.Task, err)
