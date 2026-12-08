@@ -122,6 +122,10 @@ func TestRefusedProposals(t *testing.T) {
 	}{
 		"set-admin":                      {hostchange.ActionUserSetAdmin, []string{"demo-user", "on"}, nil, "cannot be proposed"},
 		"set-password":                   {hostchange.ActionUserSetPassword, []string{"demo-user"}, nil, "cannot be proposed"},
+		"backup add target":              {hostchange.ActionBackupAddTarget, []string{"disk", "local", "path=/srv/backup"}, nil, "cannot be proposed"},
+		"backup show key":                {hostchange.ActionBackupShowKey, []string{"disk"}, nil, "cannot be proposed"},
+		"backup check target":            {hostchange.ActionBackupCheckTarget, []string{"disk"}, nil, "cannot be proposed"},
+		"backup remove target":           {hostchange.ActionBackupRemoveTarget, []string{"disk"}, nil, "cannot be proposed"},
 		"end-processes":                  {hostchange.ActionUserEndProcesses, []string{"demo-user"}, nil, "cannot be proposed"},
 		"file write":                     {hostchange.ActionFileWrite, []string{"/srv/demo/app.conf"}, nil, "cannot be proposed"},
 		"file create folder":             {hostchange.ActionFileCreateFolder, []string{"/srv/demo/data"}, nil, "cannot be proposed"},

@@ -1,0 +1,200 @@
+package cli
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"slices"
+	"strings"
+
+	"github.com/spf13/cobra"
+
+	"github.com/castrowithcee/qatlas-kit/cli"
+	"github.com/castrowithcee/qatlas-kit/cobracli"
+	"github.com/castrowithcee/qatlas-kit/output"
+	"github.com/castrowithcee/qatlas-kit/redact"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/tools"
+)
+
+// backupTargetsFile is the list of the backup targets; tests replace it.
+var backupTargetsFile = func() string { return backuptarget.FilePath }
+
+const backupLong = "The backups of the host go to targets off the host with restic. A target is a folder on the host or an extra disk,\n" +
+	"an SFTP server, an S3 bucket or a restic REST server. Its list holds no secret and is the file " + backuptarget.FilePath + "\n" +
+	"(root:qhost, 0640). The key of the backups and the access to the target are encrypted with systemd-creds below\n" +
+	backuptarget.CredentialDir + " and are never written in plain text; restic runs in a transient systemd unit that\n" +
+	"decrypts them into its private credential folder in memory. Setting up a target shows its key once and sets up\n" +
+	"nothing until you confirm that you saved it: without the key the backups cannot be read once the host is lost.\n" +
+	"Only root and the administrators of the group qhost may use these commands. Backups of a stack before an update\n" +
+	"are a different thing, see 'qhost stack backup'."
+
+const backupTargetLong = "list reads the list of the targets and needs no sudo for an administrator in the group qhost. add, check,\n" +
+	"show-key and remove run the actions backup.add-target, backup.check-target, backup.show-key and backup.remove-target\n" +
+	"of 'sudo qhost host apply' as root: each first shows the sentence and the exact commands on standard error and\n" +
+	"without --confirm stops there with exit code 2. Each run is a journal entry and reaches the action log, never\n" +
+	"with the key or the access. An agent cannot propose any of them. See 'qhost help host-admin'."
+
+func init() {
+	tools.Register("backup.target.list", func(_ context.Context, _ json.RawMessage) (json.RawMessage, error) {
+		if err := hostEnv.requireAdmin(); err != nil {
+			return nil, err
+		}
+		r, err := backupTargetList()
+		return encodeResult(r, err)
+	})
+}
+
+func newHostBackupCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+	group := &cobra.Command{
+		Use:               "backup",
+		Short:             "Set up the targets of the backups of the host",
+		Long:              backupLong,
+		PersistentPreRunE: func(_ *cobra.Command, _ []string) error { return hostEnv.requireAdmin() },
+		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
+	}
+	target := &cobra.Command{
+		Use:   "target",
+		Short: "List, set up, check and remove the targets of the backups",
+		Long:  backupTargetLong,
+		RunE:  func(c *cobra.Command, _ []string) error { return c.Help() },
+	}
+	target.AddCommand(newBackupTargetListCommand(program), newBackupTargetAddCommand(program, secrets),
+		newBackupTargetCheckCommand(program, secrets), newBackupTargetShowKeyCommand(program, secrets),
+		newBackupTargetRemoveCommand(program, secrets))
+	group.AddCommand(target)
+	return group
+}
+
+func newBackupTargetListCommand(program *cobracli.Program) *cobra.Command {
+	return &cobra.Command{
+		Use:   "list",
+		Short: "List the targets of the backups (reads only)",
+		Long: "list prints each target with its kind, the repository of restic without credentials, how it logs in and the\n" +
+			"files of its encrypted key and access. It reads " + backuptarget.FilePath + "; a missing file means no target.",
+		Args: cobra.NoArgs,
+		RunE: func(c *cobra.Command, _ []string) error {
+			result, err := backupTargetList()
+			if err != nil {
+				return err
+			}
+			return output.Encode(c.OutOrStdout(), program.Format(), result)
+		},
+	}
+}
+
+func backupTargetList() (output.Collection, error) {
+	st, err := backuptarget.Read(backupTargetsFile())
+	if err != nil {
+		return output.Collection{}, &cli.Failure{Code: output.CodeRuntime, Message: "the backup targets cannot be read: " + err.Error(), Cause: err,
+			NextStep: "Run the command as an administrator in the group qhost or with sudo; a damaged file is never changed, move it aside."}
+	}
+	result := output.Collection{Columns: []string{"name", "kind", "repository", "login", "key_file", "access_file"}}
+	names := make([]string, 0, len(st.Targets))
+	for name := range st.Targets {
+		names = append(names, name)
+	}
+	slices.Sort(names)
+	for _, name := range names {
+		t := st.Targets[name]
+		access := ""
+		if t.NeedsAccess() {
+			access = backuptarget.CredentialPath(backuptarget.AccessCredential(name))
+		}
+		result.Rows = append(result.Rows, output.Row{
+			"name": name, "kind": string(t.Kind), "repository": t.Repository(), "login": backupLogin(t),
+			"key_file": backuptarget.CredentialPath(backuptarget.KeyCredential(name)), "access_file": access,
+		})
+	}
+	return result, nil
+}
+
+// backupLogin says in a word how the target is reached.
+func backupLogin(t backuptarget.Target) string {
+	switch {
+	case t.Kind == backuptarget.KindSFTP:
+		return "ssh-" + t.Auth
+	case t.Kind == backuptarget.KindS3:
+		return "access-key"
+	case t.NeedsAccess():
+		return "password"
+	}
+	return "none"
+}
+
+func newBackupTargetCheckCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+	var gate *cobracli.Gate
+	cmd := &cobra.Command{
+		Use:   "check <name>",
+		Short: "Check that a target is reachable, its space and that its repository opens (needs root)",
+		Long: "check runs the action backup.check-target as root. For a folder it shows the free space with df, for an SFTP\n" +
+			"server with the df of sftp; S3 and a REST server report none. Then restic opens the repository with the key\n" +
+			"(restic cat config), which shows that the target is reachable and the key fits. The output of both appears on\n" +
+			"standard error while they run. The check changes nothing.",
+		Args: exactlyOne("target name"),
+		RunE: func(c *cobra.Command, args []string) error {
+			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupCheckTarget, args[0], changeRun{live: c.ErrOrStderr()})
+		},
+	}
+	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	return cmd
+}
+
+func newBackupTargetShowKeyCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+	var gate *cobracli.Gate
+	cmd := &cobra.Command{
+		Use:   "show-key <name>",
+		Short: "Show the key of the backups of a target again (needs root)",
+		Long: "show-key runs the action backup.show-key as root: systemd-creds decrypt reads the encrypted key and the report\n" +
+			"shows it in the field key. The journal and the action log record that it was shown, never the key. An agent\n" +
+			"cannot run it.",
+		Args: exactlyOne("target name"),
+		RunE: func(c *cobra.Command, args []string) error {
+			if program.Agent() {
+				return &cli.Failure{Code: output.CodePermission, Message: "the key of the backups is shown to a person, not to an agent",
+					NextStep: "Ask the person who runs the host to run 'sudo qhost backup target show-key " + args[0] + "'."}
+			}
+			var out bytes.Buffer
+			fields := func() []output.Field {
+				key := strings.TrimSpace(out.String())
+				secrets.Add(key)
+				return []output.Field{{Name: "key", Value: key}}
+			}
+			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupShowKey, args[0], changeRun{live: &out, fields: fields})
+		},
+	}
+	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	return cmd
+}
+
+func newBackupTargetRemoveCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+	var gate *cobracli.Gate
+	cmd := &cobra.Command{
+		Use:   "remove <name>",
+		Short: "Remove a target and its encrypted key from the host (needs root)",
+		Long: "remove runs the action backup.remove-target as root: it deletes the encrypted key and access of the target and\n" +
+			"takes it off the list. The repository at the target stays with its backups; from then on only the key you\n" +
+			"saved opens it. The change cannot be undone.",
+		Args: exactlyOne("target name"),
+		RunE: func(c *cobra.Command, args []string) error {
+			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupRemoveTarget, args[0], changeRun{live: c.ErrOrStderr()})
+		},
+	}
+	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	return cmd
+}
+
+// runBackupAction runs an action on one target as root, the way 'host apply' does.
+func runBackupAction(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, gate *cobracli.Gate, action, name string,
+	run changeRun) error {
+	if err := requireRoot("backup target " + c.Name()); err != nil {
+		return err
+	}
+	if run.fields == nil {
+		run.fields = func() []output.Field { return nil }
+	}
+	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
+	return applyChangeTo(c, program, secrets, []string{action, name}, 0, unconfirmed, run)
+}

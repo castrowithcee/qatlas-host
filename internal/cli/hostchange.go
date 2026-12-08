@@ -1,9 +1,7 @@
 package cli
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -226,6 +224,21 @@ func applyChange(c *cobra.Command, program *cobracli.Program, secrets *redact.Re
 // applyChangeWith is applyChange with fields that join the report only if the change stands.
 func applyChangeWith(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, args []string, revertAfter time.Duration,
 	unconfirmed error, standing []output.Field) error {
+	return applyChangeTo(c, program, secrets, args, revertAfter, unconfirmed,
+		changeRun{live: c.ErrOrStderr(), fields: func() []output.Field { return standing }})
+}
+
+// changeRun is how applyChangeTo runs a change: where the output of a plan that shows it goes, the secret input when
+// the command has it already (nil reads it from standard input), and the fields, built once the change ran, that
+// join the report only if the change stands.
+type changeRun struct {
+	live   io.Writer
+	secret []byte
+	fields func() []output.Field
+}
+
+func applyChangeTo(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, args []string, revertAfter time.Duration,
+	unconfirmed error, run changeRun) error {
 	def, ok := changeEnv.registry().Lookup(args[0])
 	if !ok {
 		return usageFailure(fmt.Sprintf("unknown action %q", args[0]), "Use an action id that 'qhost help host-admin' lists.")
@@ -233,27 +246,18 @@ func applyChangeWith(c *cobra.Command, program *cobracli.Program, secrets *redac
 	if unconfirmed != nil {
 		return previewChange(c, program, def, args, revertAfter, unconfirmed)
 	}
-	var secret []byte
-	if def.WantsSecret {
-		read := readChangeSecret
-		if def.ID == hostchange.ActionFileWrite || def.ID == hostchange.ActionRecipeTmuxConfig {
-			read = readFileContent
-		}
+	secret := run.secret
+	if def.WantsSecret && secret == nil {
 		var err error
-		if secret, err = read(stdinStream()); err != nil {
+		if secret, err = readActionSecret(def.ID, secrets); err != nil {
 			return err
-		}
-		secrets.Add(string(secret))
-		var in hostchange.CreateInput
-		if json.Unmarshal(secret, &in) == nil && in.Password != "" {
-			secrets.Add(in.Password)
 		}
 	}
 	journal, err := changeEnv.openJournal()
 	if err != nil {
 		return changeFailed(fmt.Errorf("host apply: %w", err))
 	}
-	runner := changeEnv.liveRunner(journal, c.ErrOrStderr())
+	runner := changeEnv.liveRunner(journal, run.live)
 	runner.RevertAfter = revertAfter
 	res, err := runner.Apply(c.Context(), args[0], args[1:], secret)
 	if err != nil {
@@ -266,8 +270,9 @@ func applyChangeWith(c *cobra.Command, program *cobracli.Program, secrets *redac
 		}
 		return changeFailed(fmt.Errorf("host apply: %w", err))
 	}
-	if res.Entry.Result != hostchange.ResultApplied {
-		standing = nil
+	var standing []output.Field
+	if res.Entry.Result == hostchange.ResultApplied {
+		standing = run.fields()
 	}
 	return finishChange(c, program, res, standing...)
 }
@@ -465,33 +470,4 @@ func timeField(t time.Time) string {
 		return ""
 	}
 	return t.UTC().Format(time.RFC3339)
-}
-
-func readChangeSecret(in io.Reader) ([]byte, error) {
-	data, err := io.ReadAll(io.LimitReader(in, maxSecretInput+1))
-	if err != nil {
-		return nil, err
-	}
-	if len(data) > maxSecretInput {
-		return nil, usageFailure("the secret input on standard input is too long", "Provide a shorter secret on standard input.")
-	}
-	data = bytes.TrimSuffix(data, []byte("\n"))
-	if len(data) == 0 {
-		return nil, usageFailure("this action reads its secret from standard input, which is empty", "Provide the secret on standard input.")
-	}
-	return data, nil
-}
-
-// readFileContent reads the content of file.write exactly as given: no newline is trimmed, and an empty input
-// writes an empty file.
-func readFileContent(in io.Reader) ([]byte, error) {
-	data, err := io.ReadAll(io.LimitReader(in, hostchange.MaxFileContent+1))
-	if err != nil {
-		return nil, err
-	}
-	if len(data) > hostchange.MaxFileContent {
-		return nil, usageFailure(fmt.Sprintf("the content on standard input is larger than %d bytes", hostchange.MaxFileContent),
-			"Write a text file of at most 1 MiB.")
-	}
-	return data, nil
 }

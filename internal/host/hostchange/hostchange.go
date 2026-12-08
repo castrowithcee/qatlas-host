@@ -3,8 +3,8 @@
 // changes anything, checks the result, and restores the previous state when the change or its check fails.
 // Default registers the production actions: the user actions of users.go, the folder action of folder.go and
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
-// actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go and the
-// restart of reboot.go.
+// actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the
+// restart of reboot.go and the backup target actions of backup_targets.go.
 package hostchange
 
 import (
@@ -282,6 +282,9 @@ func Default() *Registry {
 		panic(err)
 	}
 	if err := RegisterSSHActions(r, DefaultSSHHost()); err != nil {
+		panic(err)
+	}
+	if err := registerBackupActions(r); err != nil {
 		panic(err)
 	}
 	return r
