@@ -119,13 +119,13 @@ func TestOverviewIsTheStartAreaUnlessAnotherIsSaved(t *testing.T) {
 		}
 	}
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	send(m, "1")
+	send(m, "go:overview")
 	if m.area != areaOverview {
-		t.Fatalf("1: area %s", m.area)
+		t.Fatalf("overview: area %s", m.area)
 	}
-	send(m, "2")
+	send(m, "go:stacks")
 	if m.area != areaStacks {
-		t.Fatalf("2: area %s", m.area)
+		t.Fatalf("stacks: area %s", m.area)
 	}
 }
 
@@ -137,7 +137,7 @@ func TestTheStreamRunsOnlyWhileTheOverviewIsShown(t *testing.T) {
 	if n, _ := f.counts(); n != 0 {
 		t.Fatalf("%d streams opened outside the overview", n)
 	}
-	send(m, "1")
+	send(m, "go:overview")
 	waitFor(t, f.started, "the stream to open")
 	f.emit <- sample()
 	take(t, m, sent)
@@ -147,9 +147,9 @@ func TestTheStreamRunsOnlyWhileTheOverviewIsShown(t *testing.T) {
 			t.Errorf("the screen lacks %q:\n%s", want, screen)
 		}
 	}
-	send(m, "2")
+	send(m, "go:stacks")
 	waitFor(t, f.stopped, "the stream to close")
-	send(m, "1")
+	send(m, "go:overview")
 	waitFor(t, f.started, "the stream to open again")
 	// Leaving the interface closes it as well.
 	press(m, "q")
@@ -165,7 +165,7 @@ func TestAServiceWithoutTheStreamOrWithItsLimitIsReadEveryRefresh(t *testing.T) 
 			f := newFakeUsage()
 			f.streamErr, f.read = control.NewError(code, "refused"), sample()
 			m, sent := ovUsageModel(t, f)
-			send(m, "1")
+			send(m, "go:overview")
 			take(t, m, sent) // the end of the stream: the single read follows at once
 			if _, r := f.counts(); r != 1 {
 				t.Fatalf("%d single reads after the stream ended", r)
@@ -191,7 +191,7 @@ func TestAServiceWithoutTheStreamOrWithItsLimitIsReadEveryRefresh(t *testing.T) 
 func TestMissingValuesAreEmptyAndAnUnreachableServiceIsShown(t *testing.T) {
 	f := newFakeUsage()
 	m, sent := ovUsageModel(t, f)
-	send(m, "1")
+	send(m, "go:overview")
 	waitFor(t, f.started, "the stream to open")
 	f.emit <- control.HostUsageResult{Memory: sample().Memory}
 	take(t, m, sent)
@@ -203,7 +203,7 @@ func TestMissingValuesAreEmptyAndAnUnreachableServiceIsShown(t *testing.T) {
 	down := newFakeUsage()
 	down.streamErr = errors.New("connection refused")
 	m, sent = ovUsageModel(t, down)
-	send(m, "1")
+	send(m, "go:overview")
 	take(t, m, sent)
 	if screen := m.render(); !strings.Contains(screen, "cannot be reached") {
 		t.Fatalf("no sign that the host service is down:\n%s", screen)
@@ -220,7 +220,7 @@ func goldenOverview(t *testing.T, prefix string, set func(*ovUsageState)) {
 		for size, width := range goldenSizes {
 			t.Run(name+"."+size, func(t *testing.T) {
 				m := newTestModel(t, lang, demoBackend(), width, goldenRows)
-				send(m, "1")
+				send(m, "go:overview")
 				m.ov.usage.shown = true
 				set(&m.ov.usage)
 				screen := m.render()

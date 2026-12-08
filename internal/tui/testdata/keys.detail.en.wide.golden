@@ -1,5 +1,5 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
   (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                           [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
@@ -40,7 +40,7 @@
 │ No grants for this║ Everywhere                                                                   ║                   │
 ╰───────────────────║   ?/F9       help                Opens the help with topics and the keys of  ║───────────────────╯
 ╭─ Backups ─────────║                                  this screen.                                ║───────────────────╮
-│ 20261030T140100Z-0║ 1-18 of 26                                                                   ║                   │
+│ 20261030T140100Z-0║ 1-18 of 25                                                                   ║                   │
 │   10-30 14:01  12.║                                                                              ║                   │
 │ 20261023T031000Z-4║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │   10-23 03:10  11.╚══════════════════════════════════════════════════════════════════════════════╝                   │

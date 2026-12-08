@@ -8,7 +8,7 @@ import (
 )
 
 func TestModeCellShowsTheCeilingAndWarnsOnAutomaticMajor(t *testing.T) {
-	keys, err := newKeymaps(kittui.CharsetUnicode, len(areaKeys))
+	keys, err := newKeymaps(kittui.CharsetUnicode)
 	if err != nil {
 		t.Fatal(err)
 	}

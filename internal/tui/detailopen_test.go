@@ -40,9 +40,6 @@ func TestTheTabLineHasNoStackDetail(t *testing.T) {
 	if slices.ContainsFunc(areas(), func(a kittui.Area) bool { return a.ID == areaDetail }) {
 		t.Fatal("the stack detail is an area of the tab line")
 	}
-	if len(areaKeys) != len(areas()) {
-		t.Fatalf("%d area keys for %d areas", len(areaKeys), len(areas()))
-	}
 }
 
 func TestEnterInStacksOpensTheDetailAndEscReturnsWithTheMark(t *testing.T) {
@@ -61,7 +58,7 @@ func TestEnterInStacksOpensTheDetailAndEscReturnsWithTheMark(t *testing.T) {
 
 func TestTheKeyInContainersOpensTheStackOfTheEngine(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoEnginesStackContainers(), ctWide, ctWideRows)
-	send(m, "5")
+	send(m, "go:containers")
 	selectIn(t, m, ctAlice, "wiki-app-2")
 	marked, _ := m.ctList.Selected()
 	send(m, "a")
@@ -81,7 +78,7 @@ func TestTheKeyInContainersOpensTheStackOfTheEngine(t *testing.T) {
 
 func TestTheKeyInContainersNeedsAContainerOfAStack(t *testing.T) {
 	m := newTestModel(t, i18n.English, containersBackend(), ctWide, ctWideRows)
-	send(m, "5")
+	send(m, "go:containers")
 	for _, name := range []string{"legacy-blog-web-1", "example-cache"} {
 		selectIn(t, m, "", name)
 		if hints := m.stackDetailHints(); len(hints) != 0 {
@@ -102,7 +99,7 @@ func TestTheKeyInContainersNeedsAContainerOfAStack(t *testing.T) {
 
 func TestTheKeyInRunsOpensTheStackOfTheMarkedRun(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoEnginesBackend(), wideWidth, detailRows)
-	send(m, "3", "home")
+	send(m, "go:runs", "home")
 	for range 5 {
 		if r, ok := m.selectedRun(); ok && r.engine == ctAlice {
 			break
@@ -123,7 +120,7 @@ func TestTheKeyInRunsOpensTheStackOfTheMarkedRun(t *testing.T) {
 
 func TestEscClosesAChoiceBeforeItLeavesTheDetail(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, detailRows)
-	send(m, "3", "home")
+	send(m, "go:runs", "home")
 	for range 10 {
 		if r, ok := m.selectedRun(); ok && r.stack == "demo-stack" {
 			break

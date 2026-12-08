@@ -119,8 +119,6 @@ type Model struct {
 	notSetUp bool
 	// choice is the choice to show Deployment, read again with every refresh.
 	choice AreaInfo
-	// keyAreas is the number of areas the digit keys are bound for.
-	keyAreas int
 	// keys is the key table with the pages of its actions.
 	keys *kittui.Keymap
 	text kittui.Translator
@@ -266,7 +264,7 @@ type Model struct {
 }
 
 func newModel(c config) (*Model, error) {
-	keys, err := newKeymaps(c.charset, shownCount(c.deploy))
+	keys, err := newKeymaps(c.charset)
 	if err != nil {
 		return nil, err
 	}
@@ -280,7 +278,7 @@ func newModel(c config) (*Model, error) {
 	}
 	m := &Model{ctx: c.ctx, backend: c.backend, folders: c.folders, deploy: c.deploy, keys: keys, text: text, lang: c.lang,
 		prefs: c.prefs, savePrefs: c.savePrefs,
-		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, keyAreas: shownCount(c.deploy), area: areaOverview,
+		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaOverview,
 		tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]stackRow{},
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
@@ -1055,12 +1053,6 @@ func (m *Model) setZone(z kittui.FocusZone) {
 // navKey handles the keys that switch the area or the focus zone, for every screen alike. The zone keys
 // leave text input and forms to their own handling.
 func (m *Model) navKey(id kittui.ActionID, msg tea.KeyPressMsg, focus kittui.InputFocus) (tea.Cmd, bool) {
-	if id == actArea {
-		if shown, i := m.shownAreas(), slices.Index(areaKeys, kittui.KeyName(msg)); i >= 0 && i < len(shown) {
-			return m.enter(shown[i].ID), true
-		}
-		return nil, true
-	}
 	if focus != kittui.InputNavigation {
 		return nil, false
 	}
@@ -1085,7 +1077,6 @@ func (m *Model) footer() []kittui.Hint {
 	}
 	common := []kittui.Hint{
 		{Action: actReload, Label: kittui.TextKeyReload, Priority: 2},
-		{Action: actArea, Label: textKeyArea, Priority: 3},
 		{Action: actQuit, Label: kittui.TextKeyQuit, Priority: 1},
 	}
 	common = m.navCommon(common)

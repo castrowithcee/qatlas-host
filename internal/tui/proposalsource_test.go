@@ -146,7 +146,7 @@ func TestSourceChangesGoldens(t *testing.T) {
 			for size, dim := range goldenFormSizes {
 				t.Run(c.prefix+"."+name+"."+size, func(t *testing.T) {
 					m := proposalModel(t, lang, sourceBackend(c.action, commitA), c.root, dim[0], dim[1])
-					send(m, "6", "enter")
+					send(m, "go:proposals", "enter")
 					screen := m.render()
 					checkScreen(t, screen, dim[0], dim[1])
 					checkGolden(t, c.prefix+"."+name+"."+size+".golden", screen+"\n")

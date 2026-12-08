@@ -1,5 +1,5 @@
 ◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
+  Overview[Stacks]Runs Settings Containers Proposals +1›
 ────────────────────────────────────────────────────────
                    [ p pause ] [ u update ] [ a deploy ]
   ╔═ Actions ════════════════════════════════════════╗  
@@ -40,7 +40,7 @@
   ║              Keeps the stack on its current      ║  
   ║              version.                            ║  
   ║   Y          unpin                               ║  
-  ║ 1-11 of 25                                       ║  
+  ║ 1-11 of 24                                       ║  
   ║                                                  ║  
   ║ enter run  / search  esc/k close    ↑ up  ↓ down ║  
   ╚══════════════════════════════════════════════════╝  

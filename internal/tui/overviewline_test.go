@@ -94,7 +94,7 @@ func TestNoRowShowsABarAndTheValueCarriesTheWarning(t *testing.T) {
 func TestTheOverviewReadsNoHistoryAndTheLineFillsFromTheStream(t *testing.T) {
 	f := newFakeUsage()
 	m, sent := ovUsageModel(t, f)
-	send(m, "1")
+	send(m, "go:overview")
 	waitFor(t, f.started, "the stream to open")
 	for i := range 3 {
 		r := sample()
@@ -106,9 +106,9 @@ func TestTheOverviewReadsNoHistoryAndTheLineFillsFromTheStream(t *testing.T) {
 		t.Fatalf("points %v", got)
 	}
 	// A new visit starts with an empty line.
-	send(m, "2")
+	send(m, "go:stacks")
 	waitFor(t, f.stopped, "the stream to close")
-	send(m, "1")
+	send(m, "go:overview")
 	waitFor(t, f.started, "the stream to open again")
 	if len(m.ov.usage.lines) != 0 {
 		t.Fatalf("points of the last visit: %v", m.ov.usage.lines)
@@ -121,7 +121,7 @@ func goldenLines(t *testing.T, name string, charset kittui.CharsetMode) {
 	for size, width := range goldenSizes {
 		t.Run(size, func(t *testing.T) {
 			m := newTestModelIn(t, i18n.English, demoBackend(), width, goldenRows, charset)
-			send(m, "1")
+			send(m, "go:overview")
 			m.ov.usage.shown = true
 			s := sample()
 			m.ov.usage.cur, m.ov.usage.lines = &s, lineState{}

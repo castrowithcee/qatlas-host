@@ -130,8 +130,8 @@ scenario_tui_setup() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 2
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area stacks
 	tui_wait 'No stack folders yet' 30
 
 	step 'Stacks: adding the clone stops at the missing deploy key; the key is generated and its public part shown'
@@ -259,7 +259,7 @@ scenario_tui_setup() {
 	prepare_tui_local
 	dir_before=$(docker exec "$host" stat -c '%U:%G %a' "$local_dir")
 	secret_before=$(docker exec "$host" stat -c '%U:%G %a' "$local_dir/demo-tui-local/secrets.env")
-	tui_send 2
+	tui_area stacks
 	tui_wait 'No stack folders yet' 10
 	tui_send n
 	tui_wait 'Add a stack folder' 10
@@ -304,12 +304,12 @@ scenario_tui_setup() {
 	log "scenario: stack folder cloned through the interface, host key $expected confirmed"
 
 	step 'the Stacks area lists the stacks of the new repository'
-	tui_send 2
+	tui_area stacks
 	tui_wait 'demo-echo' 60
 	wait_for 'the first run of demo-echo' 180 stack_idle demo-echo
 
 	step 'Stacks: the local repository is added as the second stack folder; the Stacks area lists both folders'
-	tui_send 2
+	tui_area stacks
 	tui_wait '/opt/stacks' 10
 	tui_send n
 	tui_wait 'Add a stack folder' 10
@@ -323,7 +323,7 @@ scenario_tui_setup() {
 	list_has_path "$local_dir" || fail "source list does not show the local folder: $(qd --output json source list)"
 	docker exec "$host" grep -qx "ReadWritePaths=-$local_dir" /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf ||
 		fail 'the drop-in does not grant the local folder'
-	tui_send 2
+	tui_area stacks
 	tui_wait_stack_folder demo-echo /opt/stacks
 	tui_wait_stack_folder demo-tui-local "$local_dir"
 	log 'scenario: the Stacks area lists demo-echo under /opt/stacks and demo-tui-local under the local folder:'
@@ -399,7 +399,7 @@ scenario_tui_setup() {
 	out=$(qd --output json stack backup create demo-echo) || fail "backup create failed: $out"
 	newest=$(printf '%s\n' "$out" | sed -n 's/.*"backup": *"\([^"]*\)".*/\1/p')
 	[ -n "$older" ] && [ "$older" != "$newest" ] || fail "no two backups: $older, $newest"
-	tui_send 2
+	tui_area stacks
 	tui_wait 'CURRENT' 10
 	tui_cursor_to demo-echo
 	tui_send Enter
@@ -431,7 +431,7 @@ scenario_tui_setup() {
 
 	step 'Stacks: x releases the local stack folder only after its question is answered with yes'
 	tui_send Escape
-	tui_send 2
+	tui_area stacks
 	tui_folder_to "$local_dir"
 	tui_wait_action 'd release' 10
 	tui_send d
@@ -445,7 +445,7 @@ scenario_tui_setup() {
 
 	step 'q ends the interface with exit code 0'
 	tui_send Escape
-	tui_send 2
+	tui_area stacks
 	sleep 0.3
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
@@ -520,8 +520,8 @@ EOF2
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 2
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area stacks
 	tui_wait "$rules_stack" 60
 	tui_click_row "$rules_stack"
 	tui_send Enter
@@ -550,7 +550,7 @@ EOF2
 	tui_wait "Update rules of the stack $rules_stack saved." 60
 	tui_send Enter
 	tui_send Escape
-	tui_send 2
+	tui_area stacks
 	sleep 0.3
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
@@ -675,8 +675,8 @@ EOF2
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 2
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area stacks
 	tui_wait "$vol_stack" 60
 	tui_click_row "$vol_stack"
 	tui_send Enter
@@ -698,7 +698,7 @@ EOF2
 	tui_wait "Backup of the stack $vol_stack saved." 60
 	tui_send Enter
 	tui_send Escape
-	tui_send 2
+	tui_area stacks
 	sleep 0.3
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
@@ -766,8 +766,8 @@ scenario_tui_check() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 2
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area stacks
 	tui_wait "$check_stack" 60
 	tui_click_row "$check_stack"
 	tui_send Enter
@@ -848,7 +848,7 @@ scenario_tui_check() {
 		fail "area show does not say off after hiding: $(qd area show)"
 	[ "$(docker exec "$host" systemctl is-active qhost-deploy)" = active ] || fail 'hiding Deployment stopped the deploy service'
 	service_serving || fail 'the services do not answer after hiding Deployment'
-	if tui_screen | grep -Eq '[0-9] [^ ]+ Stacks'; then fail "the tab line still shows Stacks: $(tui_screen)"; fi
+	if tui_screen | grep -qF "$tui_icon_stacks Stacks"; then fail "the tab line still shows Stacks: $(tui_screen)"; fi
 	tui_send e
 	tui_wait 'Show Deployment?' 10
 	tui_send y
@@ -856,10 +856,10 @@ scenario_tui_check() {
 	tui_send Enter
 	qd_stdout --output json area show | jq -e '.deploy == "on" and .deploy_source == "file"' >/dev/null ||
 		fail "area show does not say on after showing: $(qd area show)"
-	tui_screen | grep -Eq '[0-9] [^ ]+ Stacks' || fail "the tab line does not show Stacks again: $(tui_screen)"
+	tui_screen | grep -qF "$tui_icon_stacks Stacks" || fail "the tab line does not show Stacks again: $(tui_screen)"
 	docker exec "$host" rm -f /etc/qhost/areas.json
 	log 'scenario: Deployment hidden and shown through the interface; the deploy service kept running'
-	tui_send 2
+	tui_area stacks
 	sleep 0.3
 	tui_send q
 	tui_wait 'qhost-exit=0' 10

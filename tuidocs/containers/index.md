@@ -14,7 +14,7 @@ The list shows every container of the host, grouped as own stack, foreign projec
 - {stackstart}, {stackstop} and {stackrestart} start, stop or restart the marked container after a question, where cancel is the default answer. Without root the question shows the command that runs through sudo.
 - {new} takes over the foreign project of the marked row, see the page on adopting a project.
 - {stackdetail} opens the detail of the own stack of the marked container or group.
-- {reload} reads the list now, {area} switches the area.
+- {reload} reads the list now, {menu} switches the area.
 
 A group marked as a conflict has the name of a stack but another folder.
 An engine without a deploy service is read-only: no key acts on its containers, and without root it is not listed.

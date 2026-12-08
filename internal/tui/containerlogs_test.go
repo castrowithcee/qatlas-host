@@ -39,7 +39,7 @@ func clogBackend() *fakeBackend {
 func openAppLog(t *testing.T, b *fakeBackend) *Model {
 	t.Helper()
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "5", "down", "down", "down", "down", "down", "o")
+	send(m, "go:containers", "down", "down", "down", "down", "down", "o")
 	if !m.clog.open || m.clog.name != clogApp {
 		t.Fatalf("clog = %+v", m.clog)
 	}
@@ -149,7 +149,7 @@ func TestContainerLogFilterReloadsWithTheBounds(t *testing.T) {
 	}
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
 	m.now = func() time.Time { return filterNow }
-	send(m, "5", "down", "down", "down", "down", "down", "o")
+	send(m, "go:containers", "down", "down", "down", "down", "down", "o")
 	if m.clog.view.Len() != 3 {
 		t.Fatalf("lines %d", m.clog.view.Len())
 	}
@@ -216,25 +216,25 @@ func TestStackLogShowsTheSourceOfEveryLine(t *testing.T) {
 
 func TestContainerLogKeyIsListedInTheFooter(t *testing.T) {
 	m := newTestModel(t, i18n.English, clogBackend(), ctWide, ctWideRows)
-	send(m, "5")
+	send(m, "go:containers")
 	contains(t, m, "o log")
 	send(m, "enter")
 	contains(t, m, "o log")
-	send(m, "esc", "2", "enter")
+	send(m, "esc", "go:stacks", "enter")
 	contains(t, m, "o log")
 }
 
 func TestContainerLogDoesNotOpenOnAGroupRow(t *testing.T) {
 	b := clogBackend()
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "5", "home", "o")
+	send(m, "go:containers", "home", "o")
 	if m.clog.open || len(b.ctLogArgs) != 0 {
 		t.Fatalf("a log opened on %v", m.clog)
 	}
 }
 
 func TestGoldenContainerLog(t *testing.T) {
-	goldenContainers(t, "containers.log", clogBackend, "5", "down", "down", "down", "down", "down", "o")
+	goldenContainers(t, "containers.log", clogBackend, "go:containers", "down", "down", "down", "down", "down", "o")
 }
 
 func TestGoldenStackLog(t *testing.T) {
@@ -246,7 +246,7 @@ func TestGoldenContainerLogError(t *testing.T) {
 		b := clogBackend()
 		b.errs["containerlogs:"+clogApp] = control.NewError(control.CodeDockerUnreachable, "engine message that is not shown")
 		return b
-	}, "5", "down", "down", "down", "down", "down", "o")
+	}, "go:containers", "down", "down", "down", "down", "down", "o")
 }
 
 func chosenStack(m *Model) string {

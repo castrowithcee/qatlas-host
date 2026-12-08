@@ -92,7 +92,7 @@ func TestRemoveViewWarnsForTheLastChannelAndOtherCredentials(t *testing.T) {
 func TestRemoveViewIsGermanWithItsWarning(t *testing.T) {
 	b := removeBackend()
 	m := proposalModel(t, i18n.German, b, true, wideWidth, 40)
-	send(m, "6", "down", "down", "down", "enter")
+	send(m, "go:proposals", "down", "down", "down", "enter")
 	containsFlat(t, m, "Kanal entfernen", "WARNUNG: Danach erreichen diese Ereignisse keinen Kanal mehr: failed.")
 }
 

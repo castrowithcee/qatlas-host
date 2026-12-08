@@ -12,7 +12,7 @@ Proposals are changes that people without root submitted for you to review. Noth
 - {enter} opens the proposal to read its content and effect.
 - {search} filters the rows by what you type. {back} clears the filter.
 - {reload} reads the list again.
-- {area} switches to another area and {quit} leaves.
+- {menu} switches to another area and {quit} leaves.
 
 Each row shows the kind, who submitted it, when, when it expires and its state: open, approving, applied, failed, rejected, withdrawn or expired. Only open proposals can be decided.
 After the start, a notice tells you how many open proposals wait.

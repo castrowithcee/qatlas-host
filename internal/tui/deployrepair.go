@@ -54,11 +54,11 @@ func (m *Model) clearOutage() {
 
 // refreshed takes a refresh and returns what follows it: a read that was asked for meanwhile.
 func (m *Model) refreshed(msg refreshMsg) tea.Cmd {
-	rekeyed := m.readChoice()
+	m.readChoice()
 	before := m.hostItems()
 	m.apply(msg)
 	m.noteHostEnds(before)
-	edge := tea.Batch(m.armWindowEdge(), rekeyed)
+	edge := m.armWindowEdge()
 	if m.stale {
 		m.stale = false
 		return tea.Batch(edge, m.reload())

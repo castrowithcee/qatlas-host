@@ -72,8 +72,8 @@ scenario_tui_system() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 7
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area system
 	tui_wait 'DOCKER' 15
 	tui_system_tab Groups
 	tui_wait 'MEMBERS' 10
@@ -162,8 +162,8 @@ scenario_tui_changes() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 7
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area system
 	tui_wait 'DOCKER' 15
 	tui_system_tab Folders
 	tui_wait 'etc/' 10
@@ -253,8 +253,8 @@ scenario_tui_acl() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 7
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area system
 	tui_wait 'DOCKER' 15
 	tui_system_tab Folders
 	tui_wait 'etc/' 10
@@ -334,8 +334,8 @@ scenario_tui_end_processes() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 7
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area system
 	tui_wait 'DOCKER' 15
 	tui_click "$te_user"
 	i=0
@@ -396,8 +396,8 @@ scenario_tui_files() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 7
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area system
 	tui_wait 'DOCKER' 15
 	tui_system_tab Folders
 	tui_wait 'etc/' 10
@@ -459,8 +459,8 @@ scenario_tui_services() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 7
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area system
 	tui_wait 'DOCKER' 15
 	tui_system_tab Services
 	tui_wait 'AT BOOT' 15
@@ -548,8 +548,8 @@ scenario_tui_updates() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 7
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area system
 	tui_wait 'DOCKER' 15
 	tui_system_tab Updates
 	tui_wait 'qhost-e2e-security' 30
@@ -634,8 +634,8 @@ scenario_tui_auto_updates() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 7
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area system
 	tui_wait 'DOCKER' 15
 	tui_system_tab Updates
 	tui_wait 'Automatic updates' 30
@@ -752,8 +752,8 @@ scenario_tui_file_edit() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 VISUAL=$fe_editor sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 7
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area system
 	tui_wait 'DOCKER' 15
 	tui_system_tab Folders
 	tui_wait 'etc/' 10
@@ -806,8 +806,8 @@ scenario_tui_file_edit() {
 	step 'in a folder of the administrator a file is created, renamed and removed, each after its question'
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 VISUAL=$fe_editor sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 7
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area system
 	tui_wait 'DOCKER' 15
 	tui_system_tab Folders
 	tui_wait 'etc/' 10
@@ -955,8 +955,8 @@ scenario_tui_host_proposal() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 7
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area system
 	tui_wait 'DOCKER' 15
 	tui_system_tab Proposals
 	tui_wait "$hp_id" 15
@@ -1167,10 +1167,10 @@ scenario_tui_reboot_needed() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_wait "$tui_icon_overview Overview" 30
 	tui_wait "Host restart" 15
 	tui_has "$rn_pkg" || fail "the Overview does not name $rn_pkg: $(tui_screen)"
-	tui_send 7
+	tui_area system
 	tui_wait 'DOCKER' 15
 	tui_system_tab Updates
 	tui_wait "Asked for by: $rn_pkg" 15
@@ -1231,7 +1231,7 @@ $hook_signing_value
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_wait "$tui_icon_overview Overview" 30
 	wait_for 'the webhook for the failed service' 90 hook_has /notify service-failed "\\\"unit\\\":\\\"$fs_unit\\\""
 	tui_wait 'Failed services' 45
 	tui_has "$fs_unit" || fail "the Overview does not name $fs_unit: $(tui_screen)"

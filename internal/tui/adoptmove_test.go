@@ -75,7 +75,7 @@ func moveModel(t *testing.T, lang i18n.Lang, b *fakeBackend, root bool, width, r
 
 // toMoveChoice marks the foreign project and opens the takeover, which asks where it goes.
 func toMoveChoice(m *Model) {
-	send(m, "5")
+	send(m, "go:containers")
 	m.ctList.Select(kittui.ItemID("legacy-blog-db-1"))
 	send(m, "n")
 }
@@ -249,7 +249,7 @@ func TestMovePreviewMarksTheLeftOutFilesThatCanBeChosen(t *testing.T) {
 func TestAdoptAsksWhereEvenWithoutATargetAndSaysWhy(t *testing.T) {
 	b := adoptBackend(localResult(foreignStack()))
 	m := newTestModel(t, i18n.English, b, wideWidth, 40)
-	send(m, "5", "n")
+	send(m, "go:containers", "n")
 	form := m.set.form
 	if form == nil || form.kind != formAdoptTarget || string(form.form.Values()["target"].Choice) != moveOwn {
 		t.Fatalf("form %+v\n%s", form, m.render())

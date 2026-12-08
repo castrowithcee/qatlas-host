@@ -10,7 +10,7 @@ Vorschläge sind Änderungen, die Menschen ohne Root zur Prüfung eingereicht ha
 - {enter} öffnet den Vorschlag, damit du Inhalt und Wirkung liest.
 - {search} filtert die Zeilen nach deiner Eingabe. {back} hebt den Filter auf.
 - {reload} liest die Liste neu.
-- {area} wechselt in einen anderen Bereich und {quit} beendet.
+- {menu} wechselt in einen anderen Bereich und {quit} beendet.
 
 Jede Zeile zeigt die Art, wer ihn eingereicht hat, wann, wann er abläuft und seinen Zustand: offen, wird freigegeben, angewendet, gescheitert, abgelehnt, zurückgezogen oder abgelaufen. Nur offene Vorschläge lassen sich entscheiden.
 Nach dem Start weist ein Hinweis darauf, wie viele offene Vorschläge warten.

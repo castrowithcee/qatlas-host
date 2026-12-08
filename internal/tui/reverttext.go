@@ -35,7 +35,7 @@ func revertEnglish() map[kittui.TextID]string {
 		textRevertDone:    "The change stays. It will not be taken back.",
 		textRevertTooLate: "The deadline has passed: this change is being taken back now, so there is nothing left to confirm.",
 		textRevertNotice: "A change to this host is taken back at %s unless you confirm it from a new SSH login (not tmux or screen). " +
-			"The Overview (%s) shows it.",
+			"Open the Overview from the menu (m) to see it.",
 		textRevertNoticeNow: "A change to this host was not confirmed in time and is being taken back now.",
 	}
 }
@@ -57,7 +57,7 @@ func revertGerman() map[kittui.TextID]string {
 		textRevertDone:    "Die Änderung bleibt. Sie wird nicht zurückgenommen.",
 		textRevertTooLate: "Die Frist ist abgelaufen: Die Änderung wird gerade zurückgenommen, es gibt nichts mehr zu bestätigen.",
 		textRevertNotice: "Eine Änderung an diesem Host wird um %s zurückgenommen, wenn du sie nicht in einer neuen SSH-Anmeldung bestätigst (nicht in tmux oder screen). " +
-			"Die Übersicht (%s) zeigt sie.",
+			"Öffne die Übersicht im Menü (m), um sie zu sehen.",
 		textRevertNoticeNow: "Eine Änderung an diesem Host wurde nicht rechtzeitig bestätigt und wird gerade zurückgenommen.",
 	}
 }

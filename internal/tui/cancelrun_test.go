@@ -19,7 +19,7 @@ func toActiveStack(m *Model) {
 // toActiveRun moves the cursor of the Runs list to the active run.
 func toActiveRun(t *testing.T, m *Model) {
 	t.Helper()
-	send(m, "3")
+	send(m, "go:runs")
 	for range 20 {
 		if r, ok := m.selectedRun(); ok && r.active {
 			return
@@ -56,7 +56,7 @@ func TestCancelRunIsOfferedOnlyWithAnActiveRun(t *testing.T) {
 		t.Fatal("the key opened a question in the detail of a stack without an active run")
 	}
 	send(m, "esc")
-	send(m, "3")
+	send(m, "go:runs")
 	for r, ok := m.selectedRun(); ok && r.active; r, ok = m.selectedRun() {
 		send(m, "down")
 	}

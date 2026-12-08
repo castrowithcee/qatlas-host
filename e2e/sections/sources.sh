@@ -258,8 +258,8 @@ scenario_key_set() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 2
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area stacks
 	tui_folder_to /opt/stacks3
 	tui_send e
 	tui_wait 'stack folder: /opt/stacks3' 10

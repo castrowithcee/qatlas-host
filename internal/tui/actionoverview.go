@@ -37,15 +37,12 @@ func (m *Model) openActionOverview() {
 
 // helpAnswer runs what the open help or action overview answered. The line of the help to the action overview yields
 // its action, which opens the overview. A row of the overview runs as its key does on the screen: msg is the key
-// press that chose it, nil for a click. The row of the area choice stands for every digit, so only a digit runs it.
+// press that chose it, nil for a click.
 func (m *Model) helpAnswer(act kittui.ActionID, msg *tea.KeyPressMsg) tea.Cmd {
 	if act == "" {
 		return nil
 	}
 	overview := m.actionOv != nil
-	if overview && act == actArea && (msg == nil || !m.pageKeys().Is(*msg, act, m.input())) {
-		return nil
-	}
 	m.helpOpen, m.actionOv = false, nil
 	switch {
 	case !overview && act == kittui.ActionActions:

@@ -42,7 +42,7 @@ func TestRemoveHookViewSaysWhichStackLosesWhichWebhook(t *testing.T) {
 		"WARNING: The secret address of this webhook stops working for the stack demo. Other webhooks of the stack that stay: 1.")
 	b := removeHookBackend(false)
 	m := proposalModel(t, i18n.German, b, true, wideWidth, 40)
-	send(m, "6", "down", "down", "down", "enter")
+	send(m, "go:proposals", "down", "down", "down", "enter")
 	containsFlat(t, m, "Webhook entfernen", "WARNUNG: Der Stack demo hat keinen weiteren Webhook.")
 	noProposalChange(t, b)
 }

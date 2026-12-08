@@ -21,4 +21,4 @@ A small terminal gives up parts in a fixed order: first the recent runs, then th
 
 - {enter} on a card opens its area. On a stack or a run it opens the stack detail. {back} leads from there to the overview again, on the same line, and in an area that you opened from a card at the point where it would lead to the tab line. Changing the area in any other way forgets where you came from.
 - {up}, {down}, {left}, {right}, {first} and {last} move the selection, which is marked with ">" and a frame. {up} on the first line leads to the tab line, and {down} or {enter} from the tab line to the content. A click selects a card or line, and a click on the selected one opens it.
-- {reload} reads the service again, {area} switches the area.
+- {reload} reads the service again, {menu} switches the area.

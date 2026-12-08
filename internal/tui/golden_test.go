@@ -149,16 +149,27 @@ func load(t *testing.T, m *Model) {
 func press(m *Model, keys ...string) tea.Cmd {
 	var last tea.Cmd
 	for _, k := range keys {
-		_, last = m.Update(keyMsg(k))
+		last = pressKey(m, k)
 	}
 	return last
+}
+
+// pressKey presses one key. "go:<area>" stands for the choice of that area from the menu: it shows the area as
+// the menu does, without the keys that lead there.
+func pressKey(m *Model, k string) tea.Cmd {
+	if area, ok := strings.CutPrefix(k, "go:"); ok {
+		cmd := m.enter(kittui.AreaID(area))
+		_, after := m.Update(nil) // what every key press does after it: the syncs of the screen
+		return tea.Batch(cmd, after)
+	}
+	_, cmd := m.Update(keyMsg(k))
+	return cmd
 }
 
 // send presses keys and runs every command they lead to.
 func send(m *Model, keys ...string) {
 	for _, k := range keys {
-		_, cmd := m.Update(keyMsg(k))
-		drain(m, cmd)
+		drain(m, pressKey(m, k))
 		m.render() // a key such as page down reads the size of the last drawing
 	}
 }

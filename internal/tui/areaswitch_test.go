@@ -43,10 +43,11 @@ func TestHiddenDeploymentTakesItsScreensOutAndTouchesNothing(t *testing.T) {
 			t.Errorf("the page %s is shown", page)
 		}
 	}
-	// The digit keys follow the areas that are shown.
-	send(m, "2")
+	// The arrow keys follow the areas that are shown.
+	m.setZone(kittui.ZoneTabs)
+	send(m, "right")
 	if m.area != areaSettings {
-		t.Fatalf("key 2 opens %q", m.area)
+		t.Fatalf("right opens %q", m.area)
 	}
 	screen := m.render()
 	for _, hidden := range []string{"Stacks", "Runs", "Containers", "Credentials", "Webhooks", "Backups"} {
@@ -176,33 +177,6 @@ func TestGoldenAreas(t *testing.T) {
 				checkGolden(t, "area.page."+name+"."+size+".golden", page+"\n")
 			})
 		}
-	}
-}
-
-func TestDigitKeysAreBoundForTheAreasThatAreShown(t *testing.T) {
-	d := instanceDeploy()
-	d.installed = true
-	m, _ := deployModel(t, i18n.English, d, 0, wideWidth, goldenRows, true)
-	m.enter(areaOverview)
-	contains(t, m, "1-7 area")
-	toAreasPage(t, m)
-	send(m, "e", "y")
-	m.enter(areaOverview)
-	contains(t, m, "1-4 area")
-	if strings.Contains(m.render(), "1-7 area") {
-		t.Fatalf("the footer still names seven areas:\n%s", m.render())
-	}
-	if got := m.keys.Keys(actArea); !slices.Equal(got, areaKeys[:4]) {
-		t.Fatalf("keys of the areas %v", got)
-	}
-	send(m, "5")
-	if m.area != areaOverview {
-		t.Fatalf("key 5 opened %q", m.area)
-	}
-	toAreasPage(t, m)
-	send(m, "e", "y")
-	if got := m.keys.Keys(actArea); !slices.Equal(got, areaKeys) {
-		t.Fatalf("keys of the areas after showing %v", got)
 	}
 }
 

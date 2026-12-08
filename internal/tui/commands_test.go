@@ -24,28 +24,28 @@ func commandStates() []commandState {
 		{"stacks", foldersBackend, []string{"down"}, false}, {"stack folder", foldersBackend, []string{"end"}, false},
 		{"detail", detailGrantBackend, []string{"down", "enter"}, false}, {"detail form", detailGrantBackend, []string{"down", "enter", "b"}, false},
 		{"detail text field", detailGrantBackend, []string{"down", "enter", "n"}, true},
-		{"runs", svcBackend, []string{"3"}, false}, {"run log", svcBackend, []string{"3", "enter"}, false},
-		{"service log", svcBackend, []string{"3", "v"}, false},
-		{"containers", containersBackend, []string{"5"}, false}, {"container", containersBackend, []string{"5", "enter"}, false},
-		{"container log", clogBackend, []string{"5", "o"}, false},
-		{"proposals", proposalBackend, []string{"6"}, false}, {"proposal", proposalBackend, []string{"6", "enter"}, false},
+		{"runs", svcBackend, []string{"go:runs"}, false}, {"run log", svcBackend, []string{"go:runs", "enter"}, false},
+		{"service log", svcBackend, []string{"go:runs", "v"}, false},
+		{"containers", containersBackend, []string{"go:containers"}, false}, {"container", containersBackend, []string{"go:containers", "enter"}, false},
+		{"container log", clogBackend, []string{"go:containers", "o"}, false},
+		{"proposals", proposalBackend, []string{"go:proposals"}, false}, {"proposal", proposalBackend, []string{"go:proposals", "enter"}, false},
 	}
 	// The tab line and the sub-tab line have the focus.
 	states = append(states, commandState{"stacks tabs", foldersBackend, []string{"up"}, false},
-		commandState{"runs tabs", svcBackend, []string{"3", "up"}, false},
-		commandState{"system sub-tabs", demoBackend, []string{"7", "up"}, false},
-		commandState{"system tabs", demoBackend, []string{"7", "up", "up"}, false},
-		commandState{"settings sub-tabs", settingsBackend, []string{"4", "up", "right"}, false})
-	for area, backend := range map[string]func() *fakeBackend{"4": settingsBackend, "7": demoBackend} {
+		commandState{"runs tabs", svcBackend, []string{"go:runs", "up"}, false},
+		commandState{"system sub-tabs", demoBackend, []string{"go:system", "up"}, false},
+		commandState{"system tabs", demoBackend, []string{"go:system", "up", "up"}, false},
+		commandState{"settings sub-tabs", settingsBackend, []string{"go:settings", "up", "right"}, false})
+	for area, backend := range map[string]func() *fakeBackend{"settings": settingsBackend, "system": demoBackend} {
 		for _, page := range []int{1, 2} {
-			keys := append([]string{area, "up"}, slices.Repeat([]string{"right"}, page)...)
+			keys := append([]string{"go:" + area, "up"}, slices.Repeat([]string{"right"}, page)...)
 			// The window page of Settings is a form: down gives it the text focus.
-			text := area == "4" && page == 2
+			text := area == "settings" && page == 2
 			states = append(states, commandState{"page " + area + "/" + string(rune('0'+page)), backend, append(keys, "down"), text})
 		}
 	}
 	// The file browser of System > Folders and the preview of a text file, over the invented tree.
-	browser := []string{"7", "esc", "right", "right", "down"}
+	browser := []string{"go:system", "esc", "right", "right", "down"}
 	preview := slices.Clone(browser)
 	for _, name := range []string{"etc", "demo-app", "app.yaml"} {
 		preview = append(append(append(preview, "/"), typed(name)...), "enter", "enter")

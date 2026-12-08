@@ -5,7 +5,7 @@
 # The terminal interface is driven in a tmux pane of the administrator, 120 columns by 40 rows. The command
 # keeps the pane after qhost ends, so the exit code can be read from the screen.
 # The icons of the tab line in the default setting (unicode), which the pane's UTF-8 locale draws; an icon
-# stands between the digit and the name.
+# stands before the name.
 tui_icon_overview='◉'
 tui_icon_stacks='▤'
 tui_icon_runs='▶'
@@ -15,13 +15,81 @@ tui_icon_containers='▦'
 # tui_subtab_click clicks the text $1 on the sub-tab line, the line under the area tab line; the usage line may
 # stand between the header and the tab line. $2 names the line in the failure. Columns count as in tui_click.
 tui_subtab_click() {
-	cell=$(tui_screen | LC_ALL=C awk -v t="$1" -v tab="1 $tui_icon_overview " '
+	cell=$(tui_screen | LC_ALL=C awk -v t="$1" -v tab="$tui_icon_overview " '
 		under { if (i = index($0, t)) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR }; exit }
 		index($0, tab) { under = 1 }')
 	[ -n "$cell" ] || fail "cannot click the $2 '$1', it is not on the sub-tab line: $(tui_screen)"
 	set -- $cell
 	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
 	sleep 0.4
+}
+
+# tui_area_marked tells whether the marked row of the open menu holds the area title matched by the pattern $1; the
+# menu draws in a frame (│, or ║ in other charsets), a marked row starts with '>' and an area with pages shows a
+# triangle before its title.
+tui_area_marked() {
+	grep -qE "[│║] > *(▾ |▸ )?($1) *[│║]"
+}
+
+# tui_area_folded tells whether the marked row of the open menu is the area title matched by the pattern $1 with a
+# triangle, that is with pages.
+tui_area_folded() {
+	grep -qE "[│║] > *(▾|▸) ($1) *[│║]"
+}
+
+# tui_menu_open tells whether the menu of all areas is on the screen, by its title in either language.
+tui_menu_open() {
+	tui_screen | grep -qE 'All areas|Alle Bereiche'
+}
+
+# tui_area opens the area $1 (overview, stacks, runs, settings, containers, proposals or system) from the menu: m
+# opens it with the mark on the open area, Home goes to its first row and Down walks to the title, in English or
+# German. Enter on an area with pages would only fold it, so there the mark moves on to its first page, which the
+# menu shows unfolded, and Enter opens that page. In the stack detail the menu shows the area the detail was opened
+# from with the pages of the detail, and choosing one of them stays in the detail. So an area without pages of its own
+# that shows a triangle is reached by leaving the detail with Escape and walking to it again. The menu must be gone
+# afterwards, and the focus ends in the content.
+tui_area() {
+	case $1 in
+	overview) ta_title='Overview|Übersicht' ta_pages= ;;
+	stacks) ta_title='Stacks' ta_pages= ;;
+	runs) ta_title='Runs|Läufe' ta_pages= ;;
+	settings) ta_title='Settings|Einstellungen' ta_pages=1 ;;
+	containers) ta_title='Containers|Container' ta_pages= ;;
+	proposals) ta_title='Proposals|Vorschläge' ta_pages= ;;
+	system) ta_title='System' ta_pages=1 ;;
+	*) fail "tui_area: unknown area '$1'" ;;
+	esac
+	tui_send m
+	tui_wait 'the menu' 10 tui_menu_open
+	tui_send Home
+	sleep 0.3
+	tui_walk_down "the area $1 in the menu" tui_area_marked "$ta_title"
+	if [ -z "$ta_pages" ] && tui_screen | tui_area_folded "$ta_title"; then
+		tui_send Escape
+		sleep 0.5
+		tui_send Escape
+		sleep 0.5
+		tui_send m
+		tui_wait 'the menu' 10 tui_menu_open
+		tui_send Home
+		sleep 0.3
+		tui_walk_down "the area $1 in the menu after leaving the detail" tui_area_marked "$ta_title"
+	fi
+	[ -z "$ta_pages" ] || {
+		tui_send Down
+		sleep 0.3
+	}
+	tui_send Enter
+	i=0
+	while tui_menu_open; do
+		i=$((i + 1))
+		[ "$i" -lt 20 ] || fail "the menu stays open after the choice of the area $1: $(tui_screen)"
+		sleep 0.25
+	done
+	# The choice leaves the focus on the tab line or the sub-tab line; down leads it into the content.
+	tui_send Down
+	sleep 0.3
 }
 
 # tui_system_tab clicks the sub-tab $1 of the System area and leads the focus into its content.
@@ -235,7 +303,7 @@ prop_tui() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_wait "$tui_icon_overview Overview" 30
 	tui_wait '1 open proposal waits for you' 30
 }
 
@@ -265,10 +333,10 @@ tui_detail_tab() {
 }
 
 # tui_subtab opens the sub-tab of the Settings area that is named $1, whatever page was open, and leads the focus
-# into its content. The digit shows the area with the focus in the content, so the sub-tab line is not focused and
+# into its content. Opening the area puts the focus in the content, so the sub-tab line is not focused and
 # draws no mark before its first tab. The name is clicked, as the page stands where only spaces precede it.
 tui_subtab() {
-	tui_send 4
+	tui_area settings
 	sleep 0.4
 	tui_subtab_click "$1" sub-tab
 	tui_send Down

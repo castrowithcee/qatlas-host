@@ -123,7 +123,7 @@ func TestGoldenProposalsViewStackKinds(t *testing.T) {
 			for i, kind := range []string{"promote", "datadir"} {
 				t.Run(name+"."+size+"."+kind, func(t *testing.T) {
 					m := proposalModel(t, lang, stackKindBackend(), true, dim[0], dim[1])
-					send(m, "6")
+					send(m, "go:proposals")
 					for range stackKindFirstRow + i {
 						send(m, "down")
 					}

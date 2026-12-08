@@ -1,5 +1,5 @@
 ◆ qhost                     ╔═ Befehle ════════════════════════════════════════════════════╗⠋ Lauf web-shop 0:42  v1.2.3
-   1 ◉ Übersicht  [2 ▤ Stack║ : res_                                                       ║ge   7 ◎ System             
+   ◉ Übersicht  [▤ Stacks]  ║ : res_                                                       ║m                           
 ────────────────────────────║                                                              ║────────────────────────────
                             ║ > do wiederaufnehmen    Die markierten oder angehakt…      g ║ ] [ u update ] [ a deploy ]
       STACK        VERSION  ║   do stack neu starten  Die Container der markierten… ctrl+r ║                BEFUNDE     
@@ -11,4 +11,4 @@
   [ ] web-shop     5.2.0, 16╚══════════════════════════════════════════════════════════════╝2:00            keine       
   [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt   erfolgreich 10-27 03:10              2 Warnungen 
                                                                                                                         
-enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen
+enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen          1/6

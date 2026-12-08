@@ -61,7 +61,7 @@ func TestFollowWithoutRootRunsTheCommandThroughSudoForTheChosenInstance(t *testi
 	b := twoEnginesBackend()
 	m, f := sudoStackModel(t, i18n.English, b, wideWidth, settingsRows)
 	f.reports = func([]string) string { return `{"follow_host":true}` }
-	send(m, "4", "up", "right", "right", "right", "right", "down", "I", "F")
+	send(m, "go:settings", "up", "right", "right", "right", "right", "down", "I", "F")
 	if !shows(m.render(), "sudo qhost notify follow on --output json --engine rootless:alice") {
 		t.Fatalf("the question lacks the command:\n%s", m.render())
 	}

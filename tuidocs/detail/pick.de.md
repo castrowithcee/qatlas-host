@@ -10,4 +10,4 @@ Diese Liste enthält die Einträge, auf die sich eine Änderung des Stacks bezie
 - {enter} wählt den Eintrag unter dem Cursor und öffnet die Frage.
 - {back} verlässt die Liste ohne Änderung.
 - {reload} liest den Stack neu.
-- {area} wechselt in einen anderen Bereich.
+- {menu} wechselt in einen anderen Bereich.
