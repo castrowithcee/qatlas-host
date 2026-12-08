@@ -128,12 +128,22 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 	}
 	run := &recipeRun{}
 	var parts []recipePart
+	wroteFile := false
 	for _, s := range rec.Steps {
 		ps, err := a.installParts(rec, s, values, run)
 		if err != nil {
 			return Plan{}, err
 		}
 		parts = append(parts, ps...)
+		switch st := s.(type) {
+		case recipe.File:
+			wroteFile = true
+		case recipe.Service:
+			// A package may start its service while it installs, and enable --now leaves a running one as it is.
+			if wroteFile {
+				parts = append(parts, restartPart(st.Unit))
+			}
+		}
 	}
 	state, err := statePlan(stateSet, rec.Name, rec.Packages()[0], func(ctx context.Context) recipeStateInput {
 		return recipeStateInput{Origin: recipe.OriginInstalled, Packages: run.installed, Journal: EntryID(ctx), Settings: values}

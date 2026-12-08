@@ -506,3 +506,30 @@ func TestRecipeEntryCarriesTheJournalIDsOfItsWriters(t *testing.T) {
 		t.Fatalf("after take-over %v, want %s", got, take.Entry.ID)
 	}
 }
+
+func TestRecipeInstallRestartsTheServiceAfterItsFiles(t *testing.T) {
+	w := newRecipeWorld(t)
+	plan, err := w.runner.Registry.Describe(ActionRecipeInstall, []string{"demo-tool"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var verbs []string
+	for _, c := range plan.Commands {
+		switch {
+		case c.Builtin && c.Argv[0] == stepFileWrite:
+			verbs = append(verbs, "write")
+		case c.Argv[0] == "systemctl":
+			verbs = append(verbs, c.Argv[1])
+		}
+	}
+	if got := strings.Join(verbs, " "); got != "write enable try-restart" {
+		t.Fatalf("steps %q", got)
+	}
+	res := w.mustApply(ActionRecipeInstall, "demo-tool")
+	if _, err := w.runner.Undo(context.Background(), res.Entry.ID); err != nil {
+		t.Fatalf("undo with the restart part: %v", err)
+	}
+	if len(w.installed) != 0 || len(w.sd.units) != 0 {
+		t.Fatalf("host after undo: %v %v", w.installed, w.sd.units)
+	}
+}
