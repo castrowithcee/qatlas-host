@@ -1328,6 +1328,12 @@ scenario_tui_netbird() {
 	: >"$tui_log"
 	nb_dir=/srv/qhost/stacks/netbird
 	docker exec "$host" sh -c "rm -f /etc/qhost/recipes.json; ip link del wt0 2>/dev/null || true"
+	# binding /srv/qhost/stacks writes the stack folders drop-in of the deploy service, and source remove keeps the
+	# folder in it; the unit puts it back as it found it, so later sections see the host as before
+	nb_dropin=/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf
+	nb_dropin_saved=$work/netbird-stack-folders.conf
+	rm -f "$nb_dropin_saved"
+	if docker exec "$host" test -e "$nb_dropin"; then docker exec "$host" cat "$nb_dropin" >"$nb_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
 
 	step 'on a host without NetBird the interface has no Network area'
 	tn_start
@@ -1386,6 +1392,12 @@ scenario_tui_netbird() {
 	docker exec "$host" docker compose -p netbird down --remove-orphans -v >/dev/null 2>&1 || true
 	out=$(qd --output json source remove /srv/qhost/stacks --yes) || fail "source remove of /srv/qhost/stacks failed: $out"
 	docker exec "$host" sh -c "rm -rf /srv/qhost; rm -f /etc/qhost/recipes.json"
+	if [ -e "$nb_dropin_saved" ]; then
+		docker exec -i "$host" sh -c "cat >'$nb_dropin'" <"$nb_dropin_saved" || fail 'cannot put the stack folders drop-in back'
+	else
+		docker exec "$host" rm -f "$nb_dropin" || fail 'cannot remove the stack folders drop-in'
+	fi
+	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
 	log 'scenario: the recipe netbird ran the stand-in client, the Network area showed it unconnected and connected, and the key stayed in secrets.env'
 }
 
