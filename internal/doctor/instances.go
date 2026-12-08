@@ -139,7 +139,7 @@ func (e Env) checkGroups(user string) ([]kit.Finding, error) {
 	}
 	return []kit.Finding{{Severity: kit.SeverityError, Subject: user + " in group " + strings.Join(in, ", "),
 		Cause:    "the instance runs with the groups of its user, so it would reach the host service or the system engine",
-		NextStep: "Remove " + user + " from the group in the area System; qhost does not change the groups of a user."}}, nil
+		NextStep: "Remove " + user + " from the group in Host > Groups; qhost does not change the groups of a user."}}, nil
 }
 
 // checkEngine connects to the socket of the rootless engine and sends nothing.
