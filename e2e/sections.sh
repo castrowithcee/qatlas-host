@@ -66,6 +66,8 @@ tui-sudo       scenario_tui_stack_files
 tui-sudo       scenario_tui_stack_changes
 tui-sudo       scenario_tui_stack_network
 tui-sudo       scenario_tui_folder_sudo
+backups        scenario_backup_target_tui
+backups        scenario_backup_target_sftp
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates
@@ -133,6 +135,7 @@ deploy         base instance
 proxy-network  deploy
 access         deploy
 tui-sudo       deploy
+backups        install
 heal           deploy
 update         deploy
 window         update

@@ -25,6 +25,7 @@
 # socket and lock left to them: /etc/qhost-deploy is root:root 755, nothing outside the data folder carries the
 # numbers any more, the file in the data folder keeps them, the deploy service runs, status shows no pending
 # transition, the terminal interface answers, window set succeeds, and stack check reports the default backup of old-demo, which has no backup section but a data folder.
+# stack backup then saves old-demo as before the updates, and no list of backup targets exists.
 # The unit qhost-heavy-turn@.service of the sources is installed by that update, which no earlier self-update
 # knows, and runs as qhost.
 # A channel added by $old_release for the event failed has the events not-ready and ready after the update
@@ -401,6 +402,13 @@ $hook_signing_value
 		systemctl daemon-reload
 		systemctl restart qhost-deploy' || fail 'cannot write the drop-in of the new release'
 	wait_service
+
+	step 'after the updates stack backup saves old-demo as before, and the host has no list of backup targets'
+	out=$(qd --output json stack backup create old-demo) || fail "backup create of old-demo failed after the updates: $out"
+	or_backup=$(printf '%s\n' "$out" | sed -n 's/.*"backup": *"\([^"]*\)".*/\1/p')
+	[ -n "$or_backup" ] || fail "backup create reported no id: $out"
+	backup_ids old-demo | grep -qx "$or_backup" || fail "backup list does not show $or_backup: $(qd stack backup list old-demo)"
+	if docker exec "$host" test -e /etc/qhost/backup.json; then fail 'the updates wrote the list of backup targets'; fi
 
 	step 'the terminal interface starts and shows the stacks of the deploy service'
 	tui_tmux kill-server >/dev/null 2>&1 || true
