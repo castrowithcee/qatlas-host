@@ -7,6 +7,9 @@ signature_asset=checksums.txt.sig
 # instance_service names the deploy service instances, and release_template is their template unit in packaging/.
 instance_service=qhost-deploy
 release_template=$instance_service@.service
+# test_recipe_package is the package of the test recipe in the local package source (see base.Dockerfile). The test
+# release carries the recipe for it; no other build does.
+test_recipe_package=qhost-e2e-recipe
 
 known_hosts_sum() {
 	docker exec "$host" sh -c 'sha256sum /var/lib/qhost-deploy/known_hosts 2>/dev/null || echo none'
@@ -28,15 +31,17 @@ release_build() {
 	if [ ! -f "$overlay" ]; then
 		mkdir -p "$dir"
 		release_trust "$root" "$dir"
+		release_test_recipe "$root" "$dir"
 		sed "s|\"targets\": .*|\"targets\": [\"linux/$(host_arch)\"],|" "$root/release.json" >"$dir/release.json"
 	fi
 	if [ "${2:-}" = changed-template ]; then
 		overlay=$dir/overlay-template.json
 		{ cat "$root/packaging/$release_template" && printf '# Changed by the self-update test of the template.\n'; } >"$dir/$release_template"
 		transition_source >"$dir/transitions.go"
-		printf '{"Replace":{"%s":"%s","%s":"%s","%s":"%s"}}' "$root/internal/release/release.go" "$dir/release.go" \
+		printf '{"Replace":{"%s":"%s","%s":"%s","%s":"%s","%s":"%s"}}' "$root/internal/release/release.go" "$dir/release.go" \
 			"$root/packaging/$release_template" "$dir/$release_template" \
-			"$root/internal/cli/selfmigrate_transitions.go" "$dir/transitions.go" >"$overlay"
+			"$root/internal/cli/selfmigrate_transitions.go" "$dir/transitions.go" \
+			"$root/internal/software/recipes/recipes.go" "$dir/recipes.go" >"$overlay"
 	fi
 	release_make "$root" "$dir/release.json" "$overlay" "$tag"
 }
@@ -53,6 +58,17 @@ release_trust() {
 		"$1/internal/release/release.go" >"$2/release.go"
 	grep -q '^var extraKeyLines = "ssh-ed25519 ' "$2/release.go" || fail "cannot add the test key to the release key list of $1"
 	printf '{"Replace":{"%s":"%s"}}' "$1/internal/release/release.go" "$2/release.go" >"$2/overlay.json"
+}
+
+# release_test_recipe adds the test recipe to the release build of the source tree $1: recipes.go with the package
+# of test_recipe_package in the directory $2, and the overlay.json of release_trust extended by it. Only the test
+# releases of the end-to-end tests carry it, never a real release.
+release_test_recipe() {
+	sed "s|^var testPackage string\$|var testPackage = \"$test_recipe_package\"|" \
+		"$1/internal/software/recipes/recipes.go" >"$2/recipes.go"
+	grep -q "^var testPackage = \"$test_recipe_package\"\$" "$2/recipes.go" || fail "cannot add the test recipe to the build of $1"
+	printf '{"Replace":{"%s":"%s","%s":"%s"}}' "$1/internal/release/release.go" "$2/release.go" \
+		"$1/internal/software/recipes/recipes.go" "$2/recipes.go" >"$2/overlay.json"
 }
 
 # release_make builds the release $4 from the source tree $1 with the configuration $2 and the overlay $3 into

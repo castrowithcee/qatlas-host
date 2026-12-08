@@ -65,6 +65,9 @@ type Backend interface {
 	// ListUpdated returns when the package list was refreshed, or the zero time when unknown.
 	ListUpdated(env Env) time.Time
 	Reboot(env Env) (Reboot, error)
+	// Installed returns the installed version of each named package that is installed; others are missing from
+	// the map. Names are validated already.
+	Installed(ctx context.Context, env Env, names []string) (map[string]string, error)
 	// Commands returns the command lines, as argument lists, that run the operation as root. They must not
 	// ask anything and must wait for the lock of the package manager; packages are validated already.
 	Commands(op Operation, packages []string) ([][]string, error)
@@ -169,4 +172,19 @@ func osReleaseIDs(fsys fs.FS) []string {
 		}
 	}
 	return ids
+}
+
+// Installed returns the installed version of each named package that is installed, as the backend of the host
+// sees it. A host without a backend is ErrUnsupported.
+func Installed(ctx context.Context, env Env, names []string) (map[string]string, error) {
+	be := Detect(env)
+	if be == nil {
+		return nil, ErrUnsupported
+	}
+	for _, n := range names {
+		if err := ValidPackage(n); err != nil {
+			return nil, err
+		}
+	}
+	return be.Installed(ctx, env, names)
 }
