@@ -13,6 +13,7 @@ import (
 var notFunctions = map[string]string{
 	"tui":                    "opens the terminal interface, which calls the same functions itself",
 	"manpage":                "writes the manual pages of the program",
+	"logs":                   "reads the system log of the host with the rights of an admin; agents never read it through this command",
 	"profile check":          "reads a profile file or text locally and answers from the text alone, no service is asked",
 	"profile template":       "prints a text of the program that reads no service",
 	"version":                "prints the version of the program",
