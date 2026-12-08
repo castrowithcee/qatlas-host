@@ -25,9 +25,10 @@ tui_subtab_click() {
 }
 
 # tui_area_marked tells whether the marked row of the open menu holds the area title matched by the pattern $1; the
-# menu draws on a double frame, a marked row starts with '>' and an area with pages shows a triangle before its title.
+# menu draws in a frame (│, or ║ in other charsets), a marked row starts with '>' and an area with pages shows a
+# triangle before its title.
 tui_area_marked() {
-	grep -qE "║ > *(▾ |▸ )?($1) *║"
+	grep -qE "[│║] > *(▾ |▸ )?($1) *[│║]"
 }
 
 # tui_menu_open tells whether the menu of all areas is on the screen, by its title in either language.
