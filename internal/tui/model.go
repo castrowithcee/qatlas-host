@@ -741,7 +741,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStorageClean,
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStorageClean, actPair,
 			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable:
 			switch m.area {
 			case areaSystem:

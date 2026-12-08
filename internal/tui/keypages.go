@@ -85,6 +85,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actMoveDown:       {onDetail},
 	actApprove:        {onProposals, onHostProposals},
 	actReject:         {onProposals, onHostProposals},
+	// Pairing acts on System > Control stations only.
+	actPair: {onStations},
 	// The pages that choose an instance ask for it before a test as well.
 	actInstance: {onCreds, onWindow, onNotify, onHostLog},
 	actTest:     {onCreds, onWindow, onNotify, onHostNotify},

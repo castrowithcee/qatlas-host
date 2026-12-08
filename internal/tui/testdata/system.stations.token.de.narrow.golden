@@ -1,0 +1,24 @@
+◆ qhost                                             ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+1 2 Stacks 3 Läufe 4 Einstellungen 5 Container 6 Vorschläge[7 System]       
+  ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
+────────────────────────────────────────────────────────────────────────────────
+                [ d entfernen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
+  Token für die Leitstelle office                                               
+                                                                                
+  qhost-pair-eyJ2IjoxLCJhZGRyZXNzIjoiMjAzLjAuMTEzLjciLCJwb3J0IjoyMiwiaG9zdF9rZXl
+  fdHlwZSI6InNzaC1lZDI1NTE5IiwiaG9zdF9rZXlfZmluZ2VycHJpbnQiOiJTSEEyNTY6ZGVtb0Rlb
+  W9EZW1vIiwiaWQiOiJvZmZpY2UiLCJyb2xlIjoicmVhZCIsImV4cGlyZXMiOiIyMDI2LTEwLTMwVDE
+  2OjAwOjQyWiIsImtleSI6ImRlbW8tc2luZ2xlLXVzZS1rZXkifQ                           
+                                                                                
+  Es erscheint nur jetzt und nicht wieder. Kopiere es vor dem Schließen und füge
+  es dann auf dem anderen Host unter Mit Host koppeln oder in 'sudo qhost       
+  control redeem' ein.                                                          
+  Es gilt einmal und endet um 2026-10-30 16:00:42 UTC. Die Leitstelle verbindet 
+  sich mit 203.0.113.7, Port 22.                                                
+  Im Hintergrund: Der Einmal-Schlüssel ist das Einzige im Token, das diesen Host
+  öffnet. Er kann nur eines, den dauerhaften Schlüssel der Leitstelle anmelden, 
+  und SSH weist ihn nach der Endzeit ab. Die Leitstelle prüft den Host-Schlüssel
+  im Token und tauscht dann den Einmal-Schlüssel gegen ihren eigenen.           
+                                                                                
+                                                                                
+n/esc/enter schließen  k Aktionen                                               
