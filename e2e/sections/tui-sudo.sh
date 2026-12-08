@@ -1008,6 +1008,84 @@ scenario_tui_stack_changes() {
 		fail 'the files of demo-stack differ from before the scenario'
 }
 
+# scenario_tui_stack_network proves that the stack detail joins a service to the proxy network and ends the join in
+# the interface started without sudo. The detail of demo-stack shows no join, + chooses its only service app, the
+# question names the command, the real sudo asks for the password, and the file of the join is there while show says
+# file; the question that offers the rollout is answered with later, so no network is created. E ends the join through
+# sudo the same way, shows the lines for the compose file, and show says none again. The password is locked again and
+# demo-stack has no join, file or network afterwards, as before.
+scenario_tui_stack_network() {
+	tui_log=$work/tui-stack-network-screens.log
+	: >"$tui_log"
+	sn_login=E2e-admin-Login-7744
+	sn_net=qhost-proxy-demo-stack
+	printf '%s:%s\n' "$admin" "$sn_login" | docker exec -i "$host" chpasswd || fail "cannot give $admin a password"
+	wait_for 'demo-stack idle' 120 stack_idle demo-stack
+	out=$(qd --output json stack network show demo-stack) || fail "stack network show failed: $out"
+	printf '%s' "$out" | jq -e '.state == "none"' >/dev/null || fail "demo-stack has a join before the scenario: $out"
+
+	step 'the stack detail joins the service app through sudo; show says file, the rollout is declined and no network appears'
+	docker exec -u "$admin" "$host" sudo -K || fail "cannot remove the sudo timestamp of $admin"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_send Right
+	tui_wait '[ ] demo-stack' 30
+	tui_send Home
+	tui_cursor_to demo-stack
+	tui_send Enter
+	tui_wait 'No join' 15
+	tui_send +
+	tui_wait 'Join the proxy network' 10
+	tui_send Enter
+	tui_wait 'Join the service app' 10
+	tui_has 'sudo qhost stack network join' || fail "the question does not show the command: $(tui_screen)"
+	tui_excerpt 'Join the service app' 12
+	tui_send y
+	tui_wait "[sudo] password for $admin" 30
+	tui_type "$sn_login"
+	tui_send Enter
+	tui_wait 'deploy now' 60
+	tui_send n
+	tui_wait 'qhost file' 15
+	out=$(qd --output json stack network show demo-stack) || fail "stack network show failed: $out"
+	printf '%s' "$out" | jq -e '.state == "file" and .services == ["app"]' >/dev/null || fail "show does not say file for app: $out"
+	sn_file=$(printf '%s' "$out" | jq -r '.file // empty')
+	docker exec "$host" test -f "$sn_file" || fail "the file of the join is not there: $out"
+	if docker exec "$host" docker network ls --format '{{.Name}}' | grep -qxF "$sn_net"; then fail "the declined rollout created the network $sn_net"; fi
+	log "scenario: the interface joined app of demo-stack through sudo with $sn_file and declined the rollout"
+
+	step 'the stack detail ends the join through sudo, shows the lines for the compose file, and show says none'
+	docker exec -u "$admin" "$host" sudo -K || fail "cannot remove the sudo timestamp of $admin"
+	tui_send E
+	tui_wait 'End the join of the stack' 10
+	tui_has 'sudo qhost stack network leave' || fail "the question does not show the command: $(tui_screen)"
+	tui_excerpt 'End the join of the stack' 12
+	tui_send y
+	tui_wait "[sudo] password for $admin" 30
+	tui_type "$sn_login"
+	tui_send Enter
+	tui_wait 'close' 60
+	tui_has 'external: true' || fail "the result does not show the lines for the compose file: $(tui_screen)"
+	tui_send Enter
+	tui_wait 'No join' 15
+	out=$(qd --output json stack network show demo-stack) || fail "stack network show failed: $out"
+	printf '%s' "$out" | jq -e '.state == "none"' >/dev/null || fail "show does not say none after the end of the join: $out"
+	if docker exec "$host" test -e "$sn_file"; then fail "the file $sn_file is still there after the end of the join"; fi
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	if grep -qF -- "$sn_login" "$tui_log"; then fail 'the password shows on a captured screen'; fi
+	log 'scenario: the interface ended the join of demo-stack through sudo and showed the lines for the compose file'
+
+	step 'the password and the sudo timestamp are put back'
+	docker exec "$host" usermod -p '!' "$admin" || fail "cannot lock the password of $admin again"
+	docker exec -u "$admin" "$host" sudo -K || fail "cannot remove the sudo timestamp of $admin"
+	docker exec -u "$admin" "$host" sudo -n true >/dev/null 2>&1 || fail "sudo of $admin asks for a password after the scenario"
+}
+
 # fs_password hands the terminal password to the sudo prompt that follows an answer of the interface.
 fs_password() {
 	tui_wait "[sudo] password for $admin" 30
