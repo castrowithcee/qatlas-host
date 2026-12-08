@@ -138,7 +138,17 @@ scenario_grant_proposal() {
 	as_user e2e-grantee 'qhost stack restart demo-stack --yes 2>&1' >/dev/null || fail 'stack restart under the approved grant failed'
 	stack_healthy demo-stack || fail 'demo-stack is not healthy after the restart under the approved grant'
 
-	as_admin "sudo qhost grant remove $grant_id --confirm 2>&1 </dev/null" >/dev/null || fail "grant remove failed for $grant_id"
+	step 'a removal of the grant is proposed, root approves it, and e2e-grantee needs sudo again'
+	gr_id=$(prop_admin_submit grant-remove "{\"id\":\"$grant_id\"}") || fail "proposal submit --kind grant-remove failed: $gr_id"
+	[ -n "$gr_id" ] || fail 'proposal submit printed no id for the grant removal'
+	as_user e2e-grantee 'qhost --output json grant list 2>&1' | jq -e --arg id "$grant_id" 'any(.[]; .id == $id)' >/dev/null || fail 'submitting the removal removed the grant'
+	out=$(prop_approve "$gr_id") || fail "proposal approve of the grant removal failed: $out"
+	printf '%s' "$out" | jq -e --arg p "$gr_id" --arg g "$grant_id" '.proposal == $p and .id == $g and .removed == true' >/dev/null ||
+		fail "the result of proposal approve is not the removal of $grant_id: $out"
+	prop_is "$gr_id" applied || fail "the proposal is $(prop_state "$gr_id"), want applied"
+	if as_user e2e-grantee 'qhost stack restart demo-stack --yes 2>&1'; then fail 'the restart worked after the grant was removed'; fi
+	out=$(as_admin "sudo qhost --agent grant remove $grant_id --yes 2>&1 </dev/null") && fail "grant remove with --agent as root succeeded: $out"
+	printf '%s' "$out" | grep -q -- '--kind grant-remove' || fail "the refusal does not name the kind grant-remove: $out"
 	as_admin "rm -rf $gp_dir"
-	log "scenario: $gp_id was approved as the grant $grant_id and e2e-grantee restarted demo-stack without sudo"
+	log "scenario: $gp_id was approved as the grant $grant_id and e2e-grantee restarted demo-stack without sudo until its removal was approved"
 }

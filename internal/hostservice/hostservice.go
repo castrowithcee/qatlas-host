@@ -84,6 +84,9 @@ type Config struct {
 	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
 	// read; nil means it is not.
 	HookSetUp func() bool
+	// Hooks lists the webhooks the receiver has, as ID, stack and instance without any hash, from its configuration,
+	// which everybody may read; nil means it has none.
+	Hooks func() ([]control.ProposalHookRemove, error)
 
 	// stationHome and stationOwner are the home of the control station account and the owner of its key file;
 	// empty and 0 mean control.StationHome and root. Tests set them.
@@ -127,7 +130,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 		now = time.Now
 	}
 	s := newServer(cfg, log, audit, now)
-	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown, cfg.HookSetUp),
+	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown, cfg.HookSetUp, cfg.Hooks),
 		proposals.IDPrefix(control.HostProposalIDPrefix))
 	if s.commands, s.actions, err = s.registry(store); err != nil {
 		return err

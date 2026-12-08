@@ -1,0 +1,40 @@
+◆ qhost                                                                                               v1.2.3  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                              [ N reject ] [ A approve ]
+  grant removal                                                                                                   p-0051
+                                                                                                                        
+  from       ana (1001)                                                                                                 
+  submitted  10-30 14:00                                                                                                
+  expires    11-13 14:00                                                                                                
+  state      open                                                                                                       
+                                                                                                                        
+  Proposed                                                                                                              
+    grant g-0123abcd: user ana, action stack.restart, stack demo                                                        
+                                                                                                                        
+  Effect if applied now                                                                                                 
+    The grant g-0123abcd is removed. User ana can no longer take the action stack.restart for the stack demo without    
+    sudo. A person can grant it again.                                                                                  
+    WARNING: Afterwards ana needs sudo for the action stack.restart on the stack demo, in the terminal interface, on the
+    command line and over MCP. The same holds for every agent under this account.                                       
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+esc back  m menu  R reload  1-7 area  q quit  ? help  k actions                                               ↑/↓ scroll

@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                              [ N reject ] [ A approve ]
+  webhook removal                                                                                                 h-0060
+                                                                                                                        
+  from       ana (1001)                                                                                                 
+  submitted  10-30 15:00                                                                                                
+  expires    11-13 15:00                                                                                                
+  state      open                                                                                                       
+                                                                                                                        
+  Proposed                                                                                                              
+    webhook h-0a1b2c3d: stack demo, instance system                                                                     
+                                                                                                                        
+  Effect if applied now                                                                                                 
+    The webhook h-0a1b2c3d of the stack demo is removed from the webhook receiver. Its secret address then gets 404     
+    within ten seconds and cannot be brought back. A person can add a new webhook.                                      
+    WARNING: The secret address of this webhook stops working for the stack demo. Other webhooks of the stack that stay:
+    1.                                                                                                                  
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+esc back  m menu  R reload  1-7 area  q quit  ? help  k actions                                               ↑/↓ scroll

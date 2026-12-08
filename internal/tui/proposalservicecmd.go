@@ -15,21 +15,21 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// The kinds stack-backup, notify-test, host-notify-test, window-reset, storage-clean, host-storage-clean and
-// hook-service-refresh each propose one command that otherwise
+// The kinds stack-backup, notify-test, host-notify-test, window-reset, storage-clean, host-storage-clean,
+// hook-service-refresh, notify-remove, host-notify-remove, grant-remove, credential-delete and hook-remove each propose one command that otherwise
 // takes sudo. They are approved through `sudo qhost proposal approve` like a move: the question shows what the
 // command does now, and the command reads the proposal and the effect again before it acts.
 
 // isServiceCmdKind says the kind proposes one command of a service.
 func isServiceCmdKind(kind string) bool {
 	return kind == control.ProposalKindStackBackup || kind == control.ProposalKindNotifyTest ||
-		kind == control.ProposalKindHostNotifyTest || kind == control.ProposalKindWindowReset || isCleanKind(kind)
+		kind == control.ProposalKindHostNotifyTest || kind == control.ProposalKindWindowReset || isCleanKind(kind) || isRemoveKind(kind)
 }
 
 // isHostChannelKind says the host service keeps the proposal and it is shown with the channels of the host.
 func isHostChannelKind(kind string) bool {
 	return kind == control.ProposalKindHostNotifyChannel || kind == control.ProposalKindHostNotifyTest ||
-		kind == control.ProposalKindHostStorageClean || kind == control.ProposalKindHookRefresh
+		kind == control.ProposalKindHostStorageClean || kind == control.ProposalKindHookRefresh || kind == control.ProposalKindHostNotifyRemove || kind == control.ProposalKindHookRemove
 }
 
 // serviceCmdEffect is what an action kind finds now: the backups of the stack, the channel to test or the own window.
@@ -39,6 +39,7 @@ type serviceCmdEffect struct {
 	channel control.NotifyChannelInfo
 	window  control.WindowResult
 	hook    HookServiceInfo
+	rm      removeEffect
 }
 
 // errServiceCmdGone says what the proposal names does not exist any more or has nothing to change.
@@ -75,6 +76,9 @@ func serviceCmdKindContent(eff *kindEffect, content json.RawMessage) ([]byte, bo
 // being none, stops the approval. The values read go into changes, so the signature of the effect follows them.
 // It only reads.
 func serviceCmdKindEffect(ctx context.Context, b Backend, eff *kindEffect) error {
+	if isRemoveKind(eff.kind) {
+		return removeKindEffect(ctx, b, eff)
+	}
 	switch eff.kind {
 	case control.ProposalKindStackBackup:
 		list, err := b.Backups(ctx, eff.stack)
@@ -127,6 +131,9 @@ func windowText(w control.WindowResult) string {
 // serviceCmdContentLines is what the proposal holds, in full.
 func (m *Model) serviceCmdContentLines(eff *kindEffect, width int) []string {
 	t := m.text
+	if isRemoveKind(eff.kind) {
+		return m.removeContentLines(eff, width)
+	}
 	switch eff.kind {
 	case control.ProposalKindStackBackup:
 		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropStack, eff.stack), width)
@@ -141,6 +148,9 @@ func (m *Model) serviceCmdContentLines(eff *kindEffect, width int) []string {
 // serviceCmdEffectLines says in plain words what approving does and, where it removes something, that it does.
 func (m *Model) serviceCmdEffectLines(eff *kindEffect, width int) []string {
 	t, a := m.text, eff.act
+	if isRemoveKind(eff.kind) {
+		return m.removeEffectLines(eff, width)
+	}
 	switch eff.kind {
 	case control.ProposalKindStackBackup:
 		lines := m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropActBackup, eff.stack), width)
@@ -174,6 +184,9 @@ func (m *Model) serviceCmdKindWord(kind string) (string, bool) {
 	if c, found := cleanTexts[kind]; found {
 		return m.text.Lookup(c.word), true
 	}
+	if r, found := removeTexts[kind]; found {
+		return m.text.Lookup(r.word), true
+	}
 	return m.text.Lookup(id), ok
 }
 
@@ -183,6 +196,9 @@ func (m *Model) askServiceCmdSudo(eff *kindEffect, shown *proposalCtx) {
 	question := t.Lookup(textAskPropReset, id)
 	if c, ok := cleanTexts[eff.kind]; ok {
 		question = t.Lookup(c.ask, id)
+	}
+	if r, ok := removeTexts[eff.kind]; ok {
+		question = t.Lookup(r.ask, id, kittui.Escape(eff.act.name))
 	}
 	switch eff.kind {
 	case control.ProposalKindStackBackup:
@@ -206,6 +222,10 @@ func (m *Model) approveHostChannel(eff *kindEffect, shown *proposalCtx) tea.Cmd 
 // serviceCmdDone says what an applied action proposal came to.
 func (m *Model) serviceCmdDone(res kindApplied, done func(text string, details ...string)) []tea.Cmd {
 	t, eff := m.text, res.eff
+	if r, ok := removeTexts[eff.kind]; ok {
+		done(t.Lookup(r.done, eff.act.name))
+		return []tea.Cmd{m.reloadNow()}
+	}
 	switch eff.kind {
 	case control.ProposalKindStackBackup:
 		done(t.Lookup(textDonePropBackup, eff.stack))

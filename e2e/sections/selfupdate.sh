@@ -179,6 +179,22 @@ scenario_hook() {
 	[ "$(stack_run_count demo-stack)" = "$runs_before" ] || fail 'a wrong secret started a run'
 	stack_free demo-stack || fail 'a wrong secret started a run or left the stack held'
 
+	step 'a removal proposed without sudo deletes a second hook when root approves it, and the first one stays'
+	out=$(qd --output json hook add demo-stack) || fail "the second hook add failed: $out"
+	hook2_id=$(printf '%s' "$out" | sed -n 's/.*"id": *"\(h-[0-9a-f]\{8\}\)".*/\1/p')
+	[ -n "$hook2_id" ] || fail "the second hook add printed no id: $out"
+	hr_id=$(prop_admin_submit hook-remove "{\"id\":\"$hook2_id\"}") || fail "proposal submit --kind hook-remove failed: $hr_id"
+	[ -n "$hr_id" ] || fail 'proposal submit printed no id for the hook removal'
+	qd hook list | grep -q "$hook2_id" || fail 'submitting the removal removed the hook'
+	out=$(prop_approve "$hr_id") || fail "proposal approve of the hook removal failed: $out"
+	printf '%s' "$out" | jq -e --arg p "$hr_id" --arg i "$hook2_id" '.proposal == $p and .id == $i and .removed == true' >/dev/null ||
+		fail "the result of proposal approve is not the removal of $hook2_id: $out"
+	if qd hook list | grep -q "$hook2_id"; then fail 'the hook is listed after the approved removal'; fi
+	qd hook list | grep -q "$hook_id" || fail 'the approved removal took the first hook with it'
+	prop_is "$hr_id" applied || fail "the proposal is $(prop_state "$hr_id"), want applied"
+	out=$(qd_fails --agent hook remove "$hook_id" --yes) || fail "hook remove with --agent as root succeeded: $out"
+	printf '%s' "$out" | grep -q -- '--kind hook-remove' || fail "the refusal does not name the kind hook-remove: $out"
+
 	step 'hook remove needs root, refuses an unknown id and then the old secret gets 404'
 	if out=$(as_admin "qhost hook remove $hook_id --yes 2>&1"); then fail "hook remove without root succeeded: $out"; fi
 	if out=$(qd hook remove h-00000000 --yes); then fail "hook remove of an unknown id succeeded: $out"; fi

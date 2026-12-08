@@ -175,6 +175,11 @@ var proposalApprovers = map[string]func(c *cobra.Command, program *cobracli.Prog
 	control.ProposalKindStorageClean:      approveStorageClean,
 	control.ProposalKindHostStorageClean:  approveStorageClean,
 	control.ProposalKindHookRefresh:       approveHookRefresh,
+	control.ProposalKindNotifyRemove:      approveNotifyRemove,
+	control.ProposalKindHostNotifyRemove:  approveNotifyRemove,
+	control.ProposalKindGrantRemove:       approveGrantRemove,
+	control.ProposalKindCredentialDelete:  approveCredentialDelete,
+	control.ProposalKindHookRemove:        approveHookRemove,
 }
 
 func runProposalApprove(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor, id string, o approveOptions) error {
@@ -190,7 +195,7 @@ func runProposalApprove(c *cobra.Command, program *cobracli.Program, state *notR
 		switch {
 		case err == nil && shown.Kind == control.ProposalKindCommand:
 			return runInstead(id)
-		case err == nil && (shown.Kind == control.ProposalKindHostNotifyChannel || shown.Kind == control.ProposalKindHostNotifyTest || hostServiceCmdKind(shown.Kind)):
+		case err == nil && (shown.Kind == control.ProposalKindHostNotifyChannel || shown.Kind == control.ProposalKindHostNotifyTest || shown.Kind == control.ProposalKindHostNotifyRemove || hostServiceCmdKind(shown.Kind)):
 			// The commands of this approval go to the host service, which also keeps the proposal.
 			c.SetContext(withEngine(c.Context(), engineTarget{host: true}))
 			return applyOpenProposal(c, program, state, secrets, id, o)

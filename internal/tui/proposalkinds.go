@@ -186,6 +186,11 @@ var kindParsers = map[string]func(eff *kindEffect, content json.RawMessage) ([]b
 	control.ProposalKindStorageClean:     serviceCmdKindContent,
 	control.ProposalKindHostStorageClean: serviceCmdKindContent,
 	control.ProposalKindHookRefresh:      serviceCmdKindContent,
+	control.ProposalKindNotifyRemove:     removeKindContent,
+	control.ProposalKindHostNotifyRemove: removeKindContent,
+	control.ProposalKindGrantRemove:      removeKindContent,
+	control.ProposalKindCredentialDelete: removeKindContent,
+	control.ProposalKindHookRemove:       removeKindContent,
 }
 
 // grantKindContent reads the content of a grant proposal.
@@ -227,7 +232,9 @@ func kindEffectOf(ctx context.Context, b Backend, eff *kindEffect) error {
 	case control.ProposalKindStackDatadir:
 		return datadirKindEffect(ctx, b, eff)
 	case control.ProposalKindStackBackup, control.ProposalKindNotifyTest, control.ProposalKindHostNotifyTest, control.ProposalKindWindowReset,
-		control.ProposalKindStorageClean, control.ProposalKindHostStorageClean, control.ProposalKindHookRefresh:
+		control.ProposalKindStorageClean, control.ProposalKindHostStorageClean, control.ProposalKindHookRefresh,
+		control.ProposalKindNotifyRemove, control.ProposalKindHostNotifyRemove, control.ProposalKindGrantRemove, control.ProposalKindCredentialDelete,
+		control.ProposalKindHookRemove:
 		return serviceCmdKindEffect(ctx, b, eff)
 	case control.ProposalKindSourceMove:
 		// The preview of the move needs the host side: the approval works it out again and binds it to the proposal.
