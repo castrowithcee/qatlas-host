@@ -34,7 +34,7 @@ func Default() *recipe.Registry {
 // NewRegistry returns the registry of the production recipes and, when testPackage is not empty, the test
 // recipe for that package.
 func NewRegistry(testPackage string) (*recipe.Registry, error) {
-	list := []recipe.Recipe{DockerRecipe(), TmuxRecipe(), Restic(), Borg(), tailscaleRecipe(), FZF(), MC(), Micro()}
+	list := []recipe.Recipe{DockerRecipe(), TmuxRecipe(), Restic(), Borg(), tailscaleRecipe(), crowdsecRecipe(), FZF(), MC(), Micro()}
 	if testPackage != "" {
 		list = append(list, TestRecipe(testPackage))
 	}
