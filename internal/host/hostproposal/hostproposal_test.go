@@ -158,3 +158,14 @@ func TestPlanCarriesThePasswordAndTheProposedKeys(t *testing.T) {
 		t.Fatal("NeedsPassword")
 	}
 }
+
+// On a system whose admin group is wheel, a proposal that changes its members is refused, and sudo is an ordinary group.
+func TestProposalRefusesTheAdminGroupOfTheSystem(t *testing.T) {
+	old := hostadmin.GroupAdmin
+	hostadmin.GroupAdmin = "wheel"
+	t.Cleanup(func() { hostadmin.GroupAdmin = old })
+	_, err := checker(t).Check(hostchange.ActionGroupSetMembers, []string{"wheel", "+demo-user"}, nil)
+	if err == nil || !strings.Contains(err.Error(), "members of wheel") {
+		t.Errorf("wheel members: %v", err)
+	}
+}
