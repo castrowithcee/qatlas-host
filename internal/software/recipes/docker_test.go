@@ -76,8 +76,41 @@ func TestDockerSourceUsesTheReleaseOfTheHostAndTheKeyIsPinned(t *testing.T) {
 	if _, err := rec.Files("apt", nil); !errors.Is(err, recipe.ErrUnknownRelease) {
 		t.Errorf("a host without release facts got a source: %v", err)
 	}
-	if _, err := rec.Files("dnf", nil); !errors.Is(err, recipe.ErrNoSource) {
-		t.Errorf("dnf: %v", err)
+}
+
+func TestDockerSourceOnRHELUsesTheRepositoryOfRHELAndItsOwnPinnedKey(t *testing.T) {
+	rec := DockerRecipe()
+	files, err := rec.Files("dnf", nil)
+	if err != nil || len(files) != 3 {
+		t.Fatalf("%v %v", files, err)
+	}
+	want := "[qhost-docker]\nname=qhost docker\nbaseurl=https://download.docker.com/linux/rhel/$releasever/$basearch/stable\n" +
+		"enabled=1\ngpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-docker\n"
+	if files[0].Path != "/etc/yum.repos.d/qhost-docker.repo" || string(files[0].Content) != want {
+		t.Errorf("%s: %q", files[0].Path, files[0].Content)
+	}
+	sum := sha256.Sum256(files[1].Content)
+	// The public release key of Docker for RPMs, fingerprint 060A61C51B558A7F742B77AAC52FEB6B621E9F35: not the key of
+	// the packages of Debian.
+	if got := hex.EncodeToString(sum[:]); files[1].Path != "/etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-docker" ||
+		got != "e6c650e0700b1bf4868b693b30761b926844befc8a0acb7ac0dd9b1faf1b7423" {
+		t.Errorf("the key of the repository is not the pinned RPM key: %s %s", files[1].Path, got)
+	}
+}
+
+func TestDockerReportsPodmanInBothLanguagesAndKeepsTheStatus(t *testing.T) {
+	rec := DockerRecipe()
+	for _, pkg := range []string{"podman", "podman-docker"} {
+		d, err := recipe.Detect(context.Background(), installed{pkg: "5.0"}, rec, recipe.NewState())
+		if err != nil || d.Status != recipe.Missing || len(d.Versions) != 0 || len(d.Notices) != 1 {
+			t.Fatalf("%s: %+v %v", pkg, d, err)
+		}
+		if n := d.Notices[0]; !strings.Contains(n.EN, "Podman") || !strings.Contains(n.DE, "Podman") || n.EN == n.DE {
+			t.Errorf("%s: %+v", pkg, n)
+		}
+	}
+	if d, _ := recipe.Detect(context.Background(), installed{}, rec, recipe.NewState()); len(d.Notices) != 0 {
+		t.Errorf("a notice without Podman: %+v", d.Notices)
 	}
 }
 
