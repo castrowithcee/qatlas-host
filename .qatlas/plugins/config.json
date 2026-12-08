@@ -96,6 +96,21 @@
         "file": "internal/host/pkgmgr/auto_test.go",
         "rule": "email",
         "hash": "d60d217b3b84e4b4"
+      },
+      {
+        "file": "internal/host/hostchange/recipe_login_test.go",
+        "rule": "email",
+        "hash": "345e1df8f84fd958"
+      },
+      {
+        "file": "internal/software/recipe/tailscaleup_test.go",
+        "rule": "email",
+        "hash": "ca0b6a38626427ef"
+      },
+      {
+        "file": "internal/software/recipes/recipes_test.go",
+        "rule": "email",
+        "hash": "62d5f8e09130a569"
       }
     ]
   }

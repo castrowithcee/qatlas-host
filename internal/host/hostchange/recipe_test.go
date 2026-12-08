@@ -413,13 +413,16 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 	check(w.runner.Registry, w.recipe.Name)
 }
 
-// isBlockCommand reports whether c is what a block of a recipe runs: a file or state step of qhost, a systemctl
+// isBlockCommand reports whether c is what a block of a recipe runs: a file, state or sign-out step of qhost, the sign-in of the TailscaleUp block, a systemctl
 // verb for a service block, or the non-interactive apt-get line of the package manager layer.
 func isBlockCommand(c Command) bool {
 	const aptHead = "env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get"
 	switch {
 	case c.Builtin:
-		return c.Argv[0] == stepFileWrite || c.Argv[0] == stepRecipeState
+		return c.Argv[0] == stepFileWrite || c.Argv[0] == stepRecipeState || c.Argv[0] == stepTailscaleLogout
+	case c.Argv[0] == "tailscale":
+		// the TailscaleUp block: the key comes on standard input, never as an argument
+		return strings.Join(c.Argv[:3], " ") == "tailscale up --auth-key=file:/dev/stdin" && len(c.Secret) > 0
 	case c.Argv[0] == "systemctl":
 		return slicesContains([]string{"enable", "disable", "try-restart"}, c.Argv[1])
 	}

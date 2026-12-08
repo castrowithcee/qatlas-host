@@ -180,6 +180,8 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		return []recipePart{p}, err
 	case recipe.Verify:
 		return []recipePart{a.verifyPart(st)}, nil
+	case recipe.TailscaleUp:
+		return []recipePart{loginPart(st, values, false)}, nil
 	}
 	return nil, fmt.Errorf("recipe %s has a step of an unknown kind", rec.Name)
 }
@@ -254,6 +256,8 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 			parts = append(parts, ps...)
 		case recipe.Service:
 			restarts = append(restarts, restartPart(st.Unit))
+		case recipe.TailscaleUp:
+			restarts = append(restarts, loginPart(st, values, true))
 		}
 	}
 	run := &recipeRun{}
@@ -288,6 +292,11 @@ func (a recipeActions) planRemove(args []string) (Plan, error) {
 	}
 	run := &recipeRun{}
 	var parts []recipePart
+	for _, s := range rec.Steps {
+		if _, ok := s.(recipe.TailscaleUp); ok {
+			parts = append(parts, logoutPart(run))
+		}
+	}
 	units := rec.Units()
 	for i := len(units) - 1; i >= 0; i-- {
 		p, err := a.serviceDownPart(units[i], run)
