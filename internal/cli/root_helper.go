@@ -31,8 +31,9 @@ func newRootHelperCommand() *cobra.Command {
 			"with the connection as standard input and output. It reads one request, runs exactly one task of its fixed list\n" +
 			"(auth-events: login attempts over SSH since a point in time; oom-events: the processes the kernel ended for\n" +
 			"lack of memory since a point in time, with time, program and service; ssh-keys: the fingerprints in the authorized_keys\n" +
-			"files of all local users; station-pair: the line of a control station with its key in place of its valid\n" +
-			"invitation in " + control.StationKeysFile + "; station-sweep: the removal of the expired invitations there),\n" +
+			"files of all local users; fail2ban-bans: the jail, address and times of the bans of fail2ban; station-pair:\n" +
+			"the line of a control station with its key in place of its valid invitation in " + control.StationKeysFile + ";\n" +
+			"station-sweep: the removal of the expired invitations there),\n" +
 			"writes the answer and ends. It refuses an unknown task and every input outside the\n" +
 			"schema of its task, and its answer holds only the named fields, never a log line or a key. It first checks that root\n" +
 			"or the host service's user is on the other end of the connection and lowers its capabilities to those of the\n" +

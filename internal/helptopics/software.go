@@ -8,7 +8,7 @@ func init() {
 
 const softwareShort = `A recipe installs and sets up one tool from fixed steps built into qhost: packages, files from a template, a service and a check. A recipe runs no script. Reading changes nothing; changing needs root.
 
-- qhost software list and show read the host live and need no sudo for root and the administrators of the group qhost. On a host that never used a recipe they write nothing.
+- qhost software list, show and bans read the host live and need no sudo for root and the administrators of the group qhost. On a host that never used a recipe they write nothing.
 - sudo qhost software install|configure|remove|take-over <recipe> [key=value...] --confirm changes the host. Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
 - A tool that is already there stays as it is until you take it over; remove deletes only the packages qhost installed.
 - Every change is a journal entry: sudo qhost host journal lists them, sudo qhost host undo <journal-id> --confirm takes one back.
@@ -29,8 +29,9 @@ Steps: install packages, add a package source with its key, write a file from a 
 Reading (root and the administrators of the group qhost, no sudo):
   qhost software list
   qhost software show <recipe>
+  qhost software bans
 
-list shows each recipe with what is on the host, read live: missing (no package of the tool is installed), partial (only some of its packages, for example a library other tools share), foreign (the tool is there but qhost did not set it up and does not lead it), installed (qhost installed it and leads it) or taken-over (it was there and you handed it to qhost). show adds the packages, the files, the services and the settings with their kind and stored value; a secret setting never shows a value. Neither command writes anything: the state file /etc/qhost/recipes.json is created by the first change only.
+list shows each recipe with what is on the host, read live: missing (no package of the tool is installed), partial (only some of its packages, for example a library other tools share), foreign (the tool is there but qhost did not set it up and does not lead it), installed (qhost installed it and leads it) or taken-over (it was there and you handed it to qhost). show adds the packages, the files, the services and the settings with their kind and stored value; a secret setting never shows a value. bans lists the addresses the blocking tools block now, today only fail2ban, with tool, jail, address, the start of the ban and its end (empty for a ban without an end). The socket of fail2ban is open to root only, so the host service asks the root helper (task fail2ban-bans), which gives back only these fields, never a line of fail2ban; each run is an entry in the action log (qhost audit). A tool that is not installed or not running is named in a warning. None of these commands writes anything: the state file /etc/qhost/recipes.json is created by the first change only.
 
 Changing (root; each shows the sentence and the exact commands first and needs --confirm):
   sudo qhost software install <recipe> [key=value...]

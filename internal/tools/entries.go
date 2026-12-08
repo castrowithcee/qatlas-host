@@ -253,6 +253,8 @@ var entries = []Entry{
 		"time, program and the system service it ran in. Does not ask the root helper; never a log line.", none),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
+	hostCmd("software.bans", ClassRead, "List the addresses the blocking tools of the recipes block, now fail2ban: tool, jail, address, since and until. "+
+		"Read by the root helper; never a log line. Answers per tool whether it is installed and running.", none, "software bans"),
 	hostCmd("usage.stream", ClassRead, "Stream the load of the host as host.usage reads it: one request answers with one measurement right away "+
 		"and one per interval (2 to 60 seconds, default 5) until the connection closes.",
 		object(nil, props{"interval_seconds": integer()})),

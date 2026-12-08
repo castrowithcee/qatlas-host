@@ -80,7 +80,7 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 		Use:   "software",
 		Short: "List, install, set up, remove and take over the tools of the recipes",
 		Long: "A recipe installs and sets up one tool from fixed steps: packages, files from a template, a service and a\n" +
-			"check. The commands list and show read the host live and change nothing; install, configure, remove and\n" +
+			"check. The commands list, show and bans read the host live and change nothing; install, configure, remove and\n" +
 			"take-over change it as root. Each shows the sentence and the exact commands first and changes nothing\n" +
 			"without --confirm (exit code 2), and each is a journal entry that 'sudo qhost host undo' takes back.\n" +
 			"install installs only the missing packages, configure writes the files again with new settings, remove\n" +
@@ -92,7 +92,7 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 		PersistentPreRunE: func(_ *cobra.Command, _ []string) error { return hostEnv.requireAdmin() },
 		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
-	cmd.AddCommand(newSoftwareListCommand(program), newSoftwareShowCommand(program),
+	cmd.AddCommand(newSoftwareListCommand(program), newSoftwareShowCommand(program), newSoftwareBansCommand(program, state),
 		newSoftwareChangeCommand(program, state, secrets, "install", hostchange.ActionRecipeInstall, true,
 			"Install the tool of a recipe and set it up (needs root)"),
 		newSoftwareChangeCommand(program, state, secrets, "configure", hostchange.ActionRecipeConfigure, true,

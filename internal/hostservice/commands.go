@@ -100,6 +100,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, st.cleanup},
 		{control.HostAuthEventsCommand, auditlog.OperationHelperAuthEvents, control.ClassRead, s.authEvents},
 		{control.HostAlertsCommand, auditlog.OperationAlertsRead, control.ClassRead, s.alertsRead},
+		{control.HostSoftwareBansCommand, auditlog.OperationHelperFail2banBans, control.ClassRead, s.softwareBans},
 		{control.HostSSHKeysCommand, auditlog.OperationHelperSSHKeys, control.ClassRead, s.sshKeys},
 	} {
 		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
