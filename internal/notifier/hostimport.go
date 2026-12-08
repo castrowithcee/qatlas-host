@@ -154,7 +154,7 @@ func (s *Settings) Import(list []Channel) error {
 		if len(d.Channels) > 0 {
 			return d, ErrExists
 		}
-		d.Schema, d.Channels = s.schema, withRebootRequired(list)
+		d.Schema, d.Channels = s.schema, withChangeTakenBack(withRebootRequired(list))
 		slices.SortFunc(d.Channels, func(a, b Channel) int { return strings.Compare(a.Name, b.Name) })
 		return d, nil
 	})

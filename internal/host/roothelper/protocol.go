@@ -22,6 +22,8 @@ const DefaultSocket = "/run/qhost-helper.sock"
 const (
 	TaskAuthEvents = "auth-events"
 	TaskSSHKeys    = "ssh-keys"
+	// TaskRevert is not offered on the socket: only the order of a change starts it, see Helper.Revert.
+	TaskRevert = "revert"
 	// TaskStationPair swaps the valid invitation of a control station for the line of its permanent key.
 	TaskStationPair = "station-pair"
 	// TaskStationSweep removes the expired invitations of the control stations.

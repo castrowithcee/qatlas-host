@@ -13,12 +13,12 @@ import (
 const (
 	// HostSettingsFile is the file of the channels of the host in the state directory of the host service.
 	HostSettingsFile = "notify-channels.json"
-	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event and is
-	// still read, see upgradeHostDoc; only the newest is written.
-	hostSettingsSchema = 2
+	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event and
+	// number 2 no change-taken-back event. Both are still read, see upgradeHostDoc; only the newest is written.
+	hostSettingsSchema = 3
 )
 
-var hostFileOlder = []int{1}
+var hostFileOlder = []int{1, 2}
 
 // OpenHostSettings prepares the file of the channels of the host in stateDir. A channel of the host has the
 // settings of a channel of an instance, in a file and format of its own, so neither format holds the other
@@ -56,10 +56,13 @@ func CheckHostFormat(stateDir string) error {
 	return formatnum.CheckFile(filepath.Join(stateDir, HostSettingsFile), "schema", hostSettingsSchema, hostFileOlder...)
 }
 
-// upgradeHostDoc turns format 1 into the newest, see withRebootRequired.
+// upgradeHostDoc turns format 1 and 2 into the newest, see withRebootRequired and withChangeTakenBack.
 func upgradeHostDoc(d settingsDoc) settingsDoc {
 	if d.Schema == 1 {
-		d.Channels, d.Schema = withRebootRequired(d.Channels), 2
+		d.Channels = withRebootRequired(d.Channels)
+	}
+	if d.Schema <= 2 {
+		d.Channels, d.Schema = withChangeTakenBack(d.Channels), 3
 	}
 	return d
 }
@@ -73,6 +76,22 @@ func withRebootRequired(list []Channel) []Channel {
 			continue
 		}
 		if ev, err := NormalizeHostEvents(append(slices.Clone(c.Events), EventRebootRequired)); err == nil {
+			list[i].Events = ev
+		}
+	}
+	return list
+}
+
+// withChangeTakenBack gives change-taken-back to every channel that selected every event there was before it, the
+// same way as withRebootRequired.
+func withChangeTakenBack(list []Channel) []Channel {
+	list = slices.Clone(list)
+	before := append(slices.Clone(AllEvents), EventRebootRequired)
+	for i, c := range list {
+		if slices.ContainsFunc(before, func(e string) bool { return !c.Subscribes(e) }) {
+			continue
+		}
+		if ev, err := NormalizeHostEvents(append(slices.Clone(c.Events), EventChangeTakenBack)); err == nil {
 			list[i].Events = ev
 		}
 	}

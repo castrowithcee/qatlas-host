@@ -58,6 +58,8 @@ type Options struct {
 	HostUsage HostUsage
 	// HostStorage reads the stores of the host service for Settings; nil leaves them out.
 	HostStorage HostStorage
+	// Orders reads the changes that wait for a confirmation before their deadline; nil leaves the notice out.
+	Orders OpenOrders
 }
 
 // PrefsSchema is what the preferences file of the interface may hold.
@@ -89,7 +91,7 @@ func Run(opts Options) error {
 	m, err := newModel(config{ctx: ctx, backend: opts.Backend, folders: opts.Folders, deploy: opts.Deploy, lang: uiprefs.Language(opts.Prefs.Language),
 		theme: opts.Prefs.Theme, profile: profile, charset: kittui.DetectCharsetMode(env),
 		start: kittui.AreaID(opts.Prefs.Start), loc: time.Local, warnings: opts.PrefsWarnings, mouse: opts.Prefs.MouseEnabled,
-		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage, sudo: opts.Sudo})
+		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage, orders: opts.Orders, sudo: opts.Sudo})
 	if err != nil {
 		return err
 	}

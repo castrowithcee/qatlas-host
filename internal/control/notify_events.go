@@ -10,4 +10,6 @@ const (
 	NotifyEventPatchAvailable = "patch-available"
 	// NotifyEventRebootRequired is the host asking for a restart that finishes its updates.
 	NotifyEventRebootRequired = "reboot-required"
+	// NotifyEventChangeTakenBack is a change of the host that was taken back after its deadline.
+	NotifyEventChangeTakenBack = "change-taken-back"
 )

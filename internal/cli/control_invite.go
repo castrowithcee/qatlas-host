@@ -204,5 +204,5 @@ func invite(c *cobra.Command, program *cobracli.Program, secrets *redact.Redacto
 	if unconfirmed == nil {
 		_, _ = fmt.Fprintln(c.ErrOrStderr(), "The token is shown only once and cannot be read again.")
 	}
-	return applyChangeWith(c, program, secrets, args, unconfirmed, []output.Field{{Name: "token", Value: token}})
+	return applyChangeWith(c, program, secrets, args, 0, unconfirmed, []output.Field{{Name: "token", Value: token}})
 }

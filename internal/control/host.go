@@ -181,4 +181,9 @@ type HostRecordArgs struct {
 	UndoOf    string `json:"undo_of,omitempty"`
 	// ProposalID is set for the run of a proposal of free commands.
 	ProposalID string `json:"proposal_id,omitempty"`
+	// Deadline is set for the take-back of a change whose deadline passed, with UndoOf naming that change. The host
+	// service sends the message change-taken-back for it; TakenBack is the sentence of the change for that message
+	// only and is never written to the action log.
+	Deadline  bool   `json:"deadline,omitempty"`
+	TakenBack string `json:"taken_back,omitempty"`
 }

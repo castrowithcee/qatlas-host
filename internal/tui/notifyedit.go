@@ -55,11 +55,16 @@ func notifyEditGerman() map[kittui.TextID]string {
 func (m *Model) channelEvents() []string {
 	var out []string
 	for _, e := range notifyEvents {
-		if e.id != control.NotifyEventRebootRequired || m.set.page == pageHostNotify {
+		if !hostOnlyEvent(e.id) || m.set.page == pageHostNotify {
 			out = append(out, e.id)
 		}
 	}
 	return out
+}
+
+// hostOnlyEvent tells whether only the channels of the host can select the event.
+func hostOnlyEvent(id string) bool {
+	return id == control.NotifyEventRebootRequired || id == control.NotifyEventChangeTakenBack
 }
 
 func (m *Model) eventChoices() []kittui.Choice {

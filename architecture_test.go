@@ -170,8 +170,9 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "root-helper-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/roothelper"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostadmin"),
-			Hint:  "the root helper runs as root and reaches the host only through the read model, so its reach stays the fixed task list",
+			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostchange"),
+			Hint: "the root helper runs as root and reaches the host only through the read model and, for its task revert, the undo " +
+				"of a journaled change, so its reach stays the fixed task list",
 		},
 		{
 			Name:  "hostchange-sees-hostadmin-only",

@@ -103,7 +103,7 @@ type fakeHost struct {
 }
 
 func (f *fakeHost) host() Host {
-	return Host{Root: f.root, Run: func(_ context.Context, name string, args ...string) error {
+	return Host{Root: f.root, JournalOwner: os.Getuid(), Run: func(_ context.Context, name string, args ...string) error {
 		f.mu.Lock()
 		defer f.mu.Unlock()
 		f.ran = append(f.ran, name+" "+strings.Join(args, " "))
@@ -166,6 +166,7 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 	write("/var/lib/qhost/credentials/notify.ops.key", "invented")
 	write("/var/lib/qhost-deploy/secrets", "invented")
 	write("/var/lib/qhost-host/journal/1.json", "invented")
+	closeJournal(t, f.root)
 	write("/var/lib/qhost-host/vault/machine-key", "invented")
 	write("/var/lib/qhost/vault/document", "invented")
 	write("/etc/passwd", "root:x:0:0::/root:/bin/sh\nqhost:x:997:997::/var/lib/qhost:/usr/sbin/nologin\nqhost-deploy:x:996:996::/x:/usr/sbin/nologin\nqhost-hook:x:995:995::/nonexistent:/usr/sbin/nologin\nqhost-control:x:994:994::/var/lib/qhost-control:/usr/local/bin/qhost-control-shell\n")
@@ -658,6 +659,14 @@ func writeStation(t *testing.T, root string, write func(p, content string)) {
 	t.Helper()
 	write(control.StationKeysFile, "invented")
 	if err := os.Symlink(control.StationProgram, filepath.Join(root, control.StationShell)); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// closeJournal gives the journal folder below root the mode the journal demands, which the plain write left open.
+func closeJournal(t *testing.T, root string) {
+	t.Helper()
+	if err := os.Chmod(filepath.Join(root, hostchange.DefaultJournalDir), 0o700); err != nil {
 		t.Fatal(err)
 	}
 }
