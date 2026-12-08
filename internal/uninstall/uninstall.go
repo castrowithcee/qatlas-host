@@ -69,6 +69,8 @@ type Host struct {
 	Root string
 	// Run starts a program with an argument list and no shell; nil starts the real one.
 	Run func(ctx context.Context, name string, args ...string) error
+	// JournalOwner is the user id that owns the journal; 0 in production, tests pass their own user.
+	JournalOwner int
 }
 
 func (h Host) path(p string) string {
@@ -160,7 +162,7 @@ func (p Plan) Sentence() string {
 		}
 	}
 	if len(p.Orders) > 0 {
-		s += " The timers that would take back the changes " + strings.Join(p.Orders, ", ") + " of the journal after their deadline are stopped and deleted, so these changes stay as they are."
+		s += " The timers that would take back the changes " + strings.Join(p.Orders, ", ") + " of the journal after their deadline are stopped and deleted. These changes stay as they are and are not taken back any more; their journal entries note that the deadline ended."
 	}
 	return s + keep + " The stack folders, their data and the containers, and the users, their homes and rootless engines are not touched."
 }

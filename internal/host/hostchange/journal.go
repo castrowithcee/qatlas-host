@@ -85,12 +85,16 @@ type Entry struct {
 	RevertOrderedAt time.Time `json:"revert_ordered_at,omitzero"`
 	// ConfirmedAt is when a new login confirmed the change, so that it is not taken back; zero means not confirmed.
 	ConfirmedAt time.Time `json:"confirmed_at,omitzero"`
+	// RevertEndedAt is when the deadline ended without a take-back because the order was removed with the program;
+	// zero means it was not. The change stays as it is.
+	RevertEndedAt time.Time `json:"revert_ended_at,omitzero"`
 }
 
-// RevertOpen reports whether the change still waits for its deadline: it stands, has one and is neither confirmed nor
-// undone.
+// RevertOpen reports whether the change still waits for its deadline: it stands, has one and is neither confirmed,
+// undone nor ended.
 func (e Entry) RevertOpen() bool {
-	return !e.RevertAt.IsZero() && e.Result == ResultApplied && e.UndoneBy == "" && e.ConfirmedAt.IsZero()
+	return !e.RevertAt.IsZero() && e.Result == ResultApplied && e.UndoneBy == "" && e.ConfirmedAt.IsZero() &&
+		e.RevertEndedAt.IsZero()
 }
 
 var entryID = regexp.MustCompile(`^[0-9]{8}T[0-9]{6}\.[0-9]{6}Z-[0-9a-f]{6}$`)

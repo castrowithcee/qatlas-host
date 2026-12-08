@@ -8,19 +8,23 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 )
 
 // planOrders adds, for each order that would take a change back after its deadline, the stop of its timer and the
 // removal of its files, so that no timer starts the program after it is gone. The changes then stay as they are; their
-// journal entries stay with the journal.
+// journal entries stay with the journal and note that the deadline ended, so that no one waits for a take-back.
 func (h Host) planOrders(plan *Plan, exists func(string) (bool, error), file func(string) error) error {
 	ids, err := h.orderIDs()
 	if err != nil {
 		return err
 	}
 	for _, id := range ids {
+		plan.Steps = append(plan.Steps, Step{Command: "mark the deadline of journal entry " + id + " as ended",
+			do: func(context.Context) error { return h.endRevert(id) }})
 		paths := roothelper.OrderFiles(id)
 		link, timer := paths[0], paths[1]
 		if ok, err := exists(timer); err != nil {
@@ -41,6 +45,35 @@ func (h Host) planOrders(plan *Plan, exists func(string) (bool, error), file fun
 	}
 	plan.Orders = ids
 	return nil
+}
+
+// endRevert notes in the journal entry of a change that its deadline ended without a take-back. It runs before the
+// files of the order go, so that a removal that stopped here still finds the order. No journal, no entry, or an entry
+// without an open deadline needs nothing.
+func (h Host) endRevert(id string) error {
+	dir := h.path(hostchange.DefaultJournalDir)
+	if _, err := os.Stat(dir); errors.Is(err, fs.ErrNotExist) {
+		return nil
+	} else if err != nil {
+		return err
+	}
+	j, err := hostchange.OpenJournal(dir, h.JournalOwner)
+	if err != nil {
+		return err
+	}
+	unlock, err := j.Lock()
+	if err != nil {
+		return err
+	}
+	defer unlock()
+	e, err := j.Get(id)
+	if errors.Is(err, hostchange.ErrNoEntry) || err == nil && !e.RevertOpen() {
+		return nil
+	} else if err != nil {
+		return err
+	}
+	e.RevertEndedAt = time.Now().UTC()
+	return j.Write(e)
 }
 
 // orderIDs are the journal ids of the orders that have a unit file or a timer stamp on the host, sorted.

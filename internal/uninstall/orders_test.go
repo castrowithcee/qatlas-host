@@ -6,7 +6,9 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 )
 
@@ -61,5 +63,36 @@ func TestUninstallRemovesTheOpenOrders(t *testing.T) {
 		if !exists(f.root, p) {
 			t.Errorf("%s was removed", p)
 		}
+	}
+}
+
+func TestUninstallEndsTheDeadlineOfTheOpenEntries(t *testing.T) {
+	f, _, _ := newHost(t)
+	j, err := hostchange.OpenJournal(filepath.Join(f.root, hostchange.DefaultJournalDir), os.Getuid())
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UTC()
+	open := hostchange.Entry{ID: "20300102T030405.000000Z-abcdef", Time: now, Result: hostchange.ResultApplied, RevertAt: now.Add(time.Hour)}
+	confirmed := hostchange.Entry{ID: "20300102T030406.000000Z-123456", Time: now, Result: hostchange.ResultApplied, RevertAt: now.Add(time.Hour), ConfirmedAt: now}
+	for _, e := range []hostchange.Entry{open, confirmed} {
+		if err := j.Write(e); err != nil {
+			t.Fatal(err)
+		}
+		writeOrder(t, f.root, false, roothelper.OrderFiles(e.ID)[1:3]...)
+	}
+	// An order whose entry is gone needs nothing.
+	writeOrder(t, f.root, false, roothelper.OrderFiles("20300102T030407.000000Z-654321")[1:3]...)
+
+	plan := apply(t, f, false)
+	if !strings.Contains(plan.Sentence(), "not taken back any more") {
+		t.Errorf("sentence %q", plan.Sentence())
+	}
+	got, err := j.Get(open.ID)
+	if err != nil || got.RevertEndedAt.IsZero() || got.RevertOpen() {
+		t.Errorf("open entry %+v, err %v", got, err)
+	}
+	if got, err := j.Get(confirmed.ID); err != nil || !got.RevertEndedAt.IsZero() {
+		t.Errorf("confirmed entry %+v, err %v", got, err)
 	}
 }
