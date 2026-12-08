@@ -261,7 +261,11 @@ const deploySetupLong = "setup creates what the deploy service needs and starts 
 	"/etc/tmpfiles.d/qhost-deploy-<user>.conf) and the engine at /run/user/<uid>/docker.sock, and lingering\n" +
 	"is enabled for the user when it is off. The user needs a rootless engine and entries in /etc/subuid and\n" +
 	"/etc/subgid, and setup refuses a user in the group qhost or docker; it warns about an administrator. It\n" +
-	"never creates a user and changes no group but the leftover qhost-deploy. Setting up needs root.\n" +
+	"never creates a user and changes no group but the leftover qhost-deploy. Where SELinux is active (enforcing or\n" +
+	"permissive), both install before the start the SELinux policy module qhost where it is missing or differs\n" +
+	"(semodule --install, from a copy in a new temporary folder): the service runs with NoNewPrivileges, and the\n" +
+	"module lets it start the docker client in the type container_runtime_t, nothing more; whether it is installed\n" +
+	"can only be read as root, else that is a warning of the plan. Setting up needs root.\n" +
 	"It first shows what it will do and the exact commands; without --confirm it stops there and changes\n" +
 	"nothing. With --confirm it asks for confirmation on a terminal, and --yes answers the question. Only the\n" +
 	"steps still needed run, so a repeated setup changes nothing, and a setup that stopped at a step continues\n" +
