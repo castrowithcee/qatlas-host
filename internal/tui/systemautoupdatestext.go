@@ -8,6 +8,7 @@ const (
 
 	textAutoHead      kittui.TextID = "autoupdates.head"
 	textAutoFailed    kittui.TextID = "autoupdates.failed"
+	textAutoNone      kittui.TextID = "autoupdates.unsupported"
 	textAutoOwn       kittui.TextID = "autoupdates.own"
 	textAutoOwnOff    kittui.TextID = "autoupdates.ownoff"
 	textAutoMissing   kittui.TextID = "autoupdates.missing"
@@ -45,6 +46,7 @@ func autoUpdatesEnglish() map[kittui.TextID]string {
 
 		textAutoHead:      "Automatic updates",
 		textAutoFailed:    "The setting of the automatic updates cannot be read: %s",
+		textAutoNone:      "qhost cannot set up automatic updates on this system yet.",
 		textAutoOwn:       "Set up by qhost. They install %s, and the host %s.",
 		textAutoOwnOff:    "Set up by qhost, but not running: the system's switch for them is off or its timer is stopped. Setting them up again turns them on. They would install %s, and the host %s.",
 		textAutoMissing:   "Not set up. The system's service for them, %s, is not installed. Setting them up installs it, after you confirm.",
@@ -83,6 +85,7 @@ func autoUpdatesGerman() map[kittui.TextID]string {
 
 		textAutoHead:      "Automatische Updates",
 		textAutoFailed:    "Die Einstellung der automatischen Updates lässt sich nicht lesen: %s",
+		textAutoNone:      "Automatische Updates kann qhost auf diesem System noch nicht einrichten.",
 		textAutoOwn:       "Von qhost eingerichtet. Sie installieren %s, und der Host %s.",
 		textAutoOwnOff:    "Von qhost eingerichtet, aber nicht aktiv: Der Schalter des Systems dafür ist aus oder sein Timer steht. Erneutes Einrichten schaltet sie ein. Sie würden %s installieren, und der Host %s.",
 		textAutoMissing:   "Nicht eingerichtet. Der Dienst des Systems dafür, %s, ist nicht installiert. Das Einrichten installiert ihn nach deiner Bestätigung.",

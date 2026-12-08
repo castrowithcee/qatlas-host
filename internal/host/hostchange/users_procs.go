@@ -85,6 +85,11 @@ func listProcesses(proc string, uid int) ([]Process, error) {
 	return found, nil
 }
 
+// ProcessesOf lists the processes of the process table proc with the UID as real or effective UID.
+func ProcessesOf(proc string, uid int) ([]Process, error) {
+	return listProcesses(proc, uid)
+}
+
 // UserProcesses lists the running processes of a local user for the preview of user.end-processes.
 func UserProcesses(h UserHost, name string) ([]Process, error) {
 	usr, err := userActions{h}.target(name, anyUID)

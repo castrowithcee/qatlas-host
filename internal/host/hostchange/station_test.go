@@ -22,8 +22,11 @@ func stationLine(id, key string) string { return StationLinePrefix(id) + key + "
 type stationWorld struct{ *fileWorld }
 
 func (w stationWorld) Run(ctx context.Context, c Command) ([]byte, error) {
-	if c.Argv[0] == stepStationRemove {
+	switch c.Argv[0] {
+	case stepStationRemove:
 		return nil, runStationRemove(c.Argv[1], w.ops())
+	case stepStationInvite:
+		return nil, runStationInvite(c.Argv[1], c.Argv[2], c.Argv[3], w.ops())
 	}
 	return w.fileWorld.Run(ctx, c)
 }

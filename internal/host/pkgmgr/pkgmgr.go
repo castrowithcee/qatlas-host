@@ -1,6 +1,6 @@
-// Package pkgmgr is a read-only view of the software updates of the host behind a replaceable package
-// manager backend. It never installs, refreshes or changes anything and needs no root. For the changes it
-// only says which commands and files they use (AutoSpec); the host change framework runs them.
+// Package pkgmgr is a view of the software updates of the host behind a replaceable package manager backend.
+// It reads without root and changes nothing itself: Commands and AutoSpec only name the command lines and files
+// that root runs and writes through the host change framework.
 package pkgmgr
 
 import (
@@ -11,6 +11,7 @@ import (
 	"io/fs"
 	"os"
 	"os/exec"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -61,14 +62,23 @@ type Overview struct {
 // Backend reads the state of one package manager. A new package manager is one more Backend in backends.
 type Backend interface {
 	Name() string
+	// PackageName is the form of a package name of this package manager. It never lets a name start with a dash.
+	PackageName() *regexp.Regexp
 	// Updates returns the packages with a newer version available, in no particular order.
 	Updates(ctx context.Context, env Env) ([]Update, error)
 	// ListUpdated returns when the package list was refreshed, or the zero time when unknown.
 	ListUpdated(env Env) time.Time
 	Reboot(env Env) (Reboot, error)
-	// AutoSpec says how the backend sets up automatic updates; AutoUpdates reads what is set up.
+	// AutoSpec says how the backend sets up automatic updates; AutoUpdates reads what is set up. A backend
+	// without automatic updates returns the zero AutoSpec.
 	AutoSpec() AutoSpec
 	AutoUpdates(ctx context.Context, env Env) (AutoUpdates, error)
+	// Installed returns the installed version of each named package that is installed; others are missing from
+	// the map. Names are validated already.
+	Installed(ctx context.Context, env Env, names []string) (map[string]string, error)
+	// Commands returns the command lines, as argument lists, that run the operation as root. They must not
+	// ask anything and must wait for the lock of the package manager; packages are validated already.
+	Commands(op Operation, packages []string) ([][]string, error)
 }
 
 // Env is what a backend reads from the host. Tests replace both parts.
@@ -101,6 +111,7 @@ func runSystem(ctx context.Context, name string, args ...string) ([]byte, error)
 // ID and ID_LIKE words of os-release.
 var backends = []func(osID []string) Backend{
 	newApt,
+	newDnf,
 }
 
 // Detect returns the backend for the host, or nil when none is supported.
@@ -112,6 +123,14 @@ func Detect(env Env) Backend {
 		}
 	}
 	return nil
+}
+
+// BackendName is the name of the backend of the host, or empty when there is none.
+func BackendName(env Env) string {
+	if be := Detect(env); be != nil {
+		return be.Name()
+	}
+	return ""
 }
 
 // Read returns the overview of the host. A host without a backend yields Supported false and no error.
@@ -170,4 +189,19 @@ func osReleaseIDs(fsys fs.FS) []string {
 		}
 	}
 	return ids
+}
+
+// Installed returns the installed version of each named package that is installed, as the backend of the host
+// sees it. A host without a backend is ErrUnsupported.
+func Installed(ctx context.Context, env Env, names []string) (map[string]string, error) {
+	be := Detect(env)
+	if be == nil {
+		return nil, ErrUnsupported
+	}
+	for _, n := range names {
+		if err := validName(be.PackageName(), n); err != nil {
+			return nil, err
+		}
+	}
+	return be.Installed(ctx, env, names)
 }

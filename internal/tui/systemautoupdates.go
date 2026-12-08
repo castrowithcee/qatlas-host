@@ -18,7 +18,7 @@ import (
 // installed only when the person confirmed that question.
 
 // formAutoUpdates is the form that chooses the updates and the restart.
-const formAutoUpdates formKind = formUserLock + 1
+const formAutoUpdates formKind = formStationPair + 1
 
 const (
 	fieldAutoSelect = "select"
@@ -102,6 +102,10 @@ func (m *Model) autoLines(width int) []string {
 		add(kittui.StyleFail, textAutoFailed, p.err.Error())
 		return append(out, "")
 	}
+	if !a.Supported {
+		add(kittui.StyleText, textAutoNone)
+		return append(out, "")
+	}
 	own := a.Own != nil
 	switch {
 	case own && a.Active:
@@ -154,24 +158,21 @@ func (m *Model) timerWord(s pkgmgr.TimerState) string {
 	return s.Active
 }
 
-// otherPageAction is the action of a key on the pages that have none of their own cases in systemAction; nil for a
-// key that is none there.
-func (m *Model) otherPageAction(id kittui.ActionID) func() tea.Cmd {
-	switch m.sys.page {
-	case pageServices:
-		return m.serviceAction(id)
-	case pageUpdates:
-		return m.updatesAction(id)
-	}
-	return nil
-}
-
-// updatesAction is e on the updates page.
-func (m *Model) updatesAction(id kittui.ActionID) func() tea.Cmd {
+// autoAction is e on the updates page, the setup of the automatic updates; nil for another key or while they
+// cannot be set up.
+func (m *Model) autoAction(id kittui.ActionID) func() tea.Cmd {
 	if id != actEdit || !m.autoReady() {
 		return nil
 	}
 	return m.openAutoForm
+}
+
+// autoBarActions is the button of the setup of the automatic updates, while they can be set up.
+func (m *Model) autoBarActions() []kittui.BarAction {
+	if m.autoReady() {
+		return []kittui.BarAction{barButton(actEdit, textKeyAutoUpdates)}
+	}
+	return nil
 }
 
 // openAutoForm opens the form with what is set now, or with the safe start: security updates, no restart.

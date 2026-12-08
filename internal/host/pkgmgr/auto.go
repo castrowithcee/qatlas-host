@@ -87,9 +87,18 @@ func AutoPaths() []string {
 // ErrNoAuto marks a host without a backend for automatic updates.
 var ErrNoAuto = errors.New("this host has no supported package manager for automatic updates")
 
-// ReadAuto returns the automatic update setup of the host. A host without a backend yields Supported false.
+// DetectAuto returns the backend of the host when it sets up automatic updates, or nil.
+func DetectAuto(env Env) Backend {
+	if be := Detect(env); be != nil && be.AutoSpec().Package != "" {
+		return be
+	}
+	return nil
+}
+
+// ReadAuto returns the automatic update setup of the host. A host without a backend for automatic updates
+// yields Supported false.
 func ReadAuto(ctx context.Context, env Env) (AutoUpdates, error) {
-	be := Detect(env)
+	be := DetectAuto(env)
 	if be == nil {
 		return AutoUpdates{Timers: []TimerState{}}, nil
 	}

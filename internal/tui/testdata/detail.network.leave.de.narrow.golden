@@ -1,0 +1,24 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
+────────────────────────────────────────────────────────
+     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
+  demo-stack                                            
+                                                        
+  Modus    automatisch                                  
+  ╔═ Beitritt beenden ═══════════════════════════════╗  
+  ║ ⚠ Den Beitritt des Stacks demo-stack zu seinem   ║  
+  ║   Proxy-Netz beenden?                            ║  
+╭─║                                                  ║─╮
+│ ║ Die laufenden Container des Stacks werden sofort ║ │
+│ ║ vom Netz getrennt, und das Netz wird entfernt.   ║ │
+╰─║ Der Dienst behält seine anderen Netze.           ║─╯
+╭─║                                                  ║─╮
+│ ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ │
+╰─║ y ja, ausführen  n/esc/enter abbrechen           ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+│ qhost-proxy-demo-stack  Datei von qhost              │
+│ Dienste: app                                         │
+│ Datei: /var/lib/qhost/join/demo-stack.yaml           │
+│ Um den Beitritt stattdessen in der Compose-Datei zu  │
+? Hilfe  k Aktionen                                18/83

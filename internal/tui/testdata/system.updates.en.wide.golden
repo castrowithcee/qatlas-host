@@ -2,7 +2,7 @@
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                 [ e automatic updates ]
+                  [ e automatic updates ] [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
   Automatic updates                                                                                                     
   Already running here without qhost, through the system's service unattended-upgrades. Taking them over keeps that     
   service and adds qhost's own settings on top. Files of the system are not changed.                                    
@@ -11,8 +11,8 @@
   backup and the deployment.                                                                                            
                                                                                                                         
   The list of packages was refreshed 2 days ago. Updates that came out since are not shown.                             
-  This host needs a restart to use software that is already installed. qhost does not restart it. Asked for by: linux-  
-  image-demo.                                                                                                           
+  This host needs a restart to use software that is already installed. Until then the old versions keep running. qhost  
+  restarts it by itself only when the automatic updates are set up to. Asked for by: linux-image-demo.                  
                                                                                                                         
   PACKAGE      INSTALLED  AVAILABLE  STATUS                                                                             
   ──────────────────────────────────────────────────────────────────                                                    

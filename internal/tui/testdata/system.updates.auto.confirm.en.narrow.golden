@@ -2,7 +2,7 @@
   1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals[7 System]      
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-                                                         [ e automatic updates ]
+  [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
   Automa╔═ Change the host ════════════════════════════════════════════╗        
   Not se║ ⚠ Set up automatic updates for only security updates? The    ║        
   instal║   host restarts by itself when an update needs it.           ║        
@@ -11,14 +11,14 @@
         ║ A late update run can hit the window of the deployment while ║        
   The li║ it is still running. Runs with sudo, goes into the journal   ║ince are
   not sh║ and can be undone.                                           ║        
-  This h║ They start sun at 05:00 (UTC), in the place "Updates of the  ║host    
-  does n║ host" of the schedule.                                       ║        
-        ║ qhost writes three files of its own. Files of the system,    ║        
-  PACKAG║ such as the settings of the package, stay as they are:       ║        
-  ──────║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║        
-> libdem║ lines 1-5 of 30                                              ║        
-  demo-t║                                                              ║        
-  demo-s║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+  This h║ They start sun at 05:00 (UTC), in the place "Updates of the  ║ntil    
+  then t║ host" of the schedule.                                       ║hen the 
+  automa║ qhost writes three files of its own. Files of the system,    ║        
+        ║ such as the settings of the package, stay as they are:       ║        
+  PACKAG║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║        
+  ──────║ lines 1-5 of 30                                              ║        
+> libdem║                                                              ║        
+  demo-t║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+  demo-s║ y yes, with sudo  n/esc/enter cancel                         ║        
         ╚══════════════════════════════════════════════════════════════╝        
 ? help  k actions                                                            1/3

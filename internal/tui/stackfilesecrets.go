@@ -80,6 +80,11 @@ func (m *Model) offerSecretsDeploy(p string) {
 			Consequence: t.Lookup(textWhatDeploySecrets), Answers: []kittui.Answer{{Action: actYes, Label: textAnswerDeployNow},
 				{Action: actNo, Label: textAnswerLater}}}, func() tea.Cmd { return m.deployNow(stack, engine) }, func() {})
 	}
+	m.afterResult(ask)
+}
+
+// afterResult runs ask once the dialog that shows the result of a write is closed, at once where none is open.
+func (m *Model) afterResult(ask func()) {
 	md := m.modal
 	if md == nil {
 		ask()

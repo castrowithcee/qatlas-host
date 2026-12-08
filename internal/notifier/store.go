@@ -88,7 +88,10 @@ func OpenSettings(stateDir string) (*Settings, error) {
 }
 
 // validChannels checks the channels of a settings document.
-func validChannels(list []Channel) error {
+func validChannels(list []Channel) error { return validChannelsFor(list, AllEvents) }
+
+// validChannelsFor checks the channels against the events a channel of its kind can select.
+func validChannelsFor(list []Channel, all []string) error {
 	if len(list) > MaxChannels {
 		return errors.New("unsupported settings")
 	}
@@ -98,6 +101,7 @@ func validChannels(list []Channel) error {
 			return errors.New("channel named twice")
 		}
 		seen[c.Name] = true
+		c.host = slices.Equal(all, HostEvents)
 		if _, err := Validate(c, nil); err != nil {
 			return errors.New("invalid channel")
 		}

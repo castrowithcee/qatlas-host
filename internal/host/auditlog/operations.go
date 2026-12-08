@@ -11,6 +11,13 @@ const (
 	OperationControlRequest = "control.request"
 	OperationControlRefuse  = "control.refuse"
 	OperationControlStatus  = "control.status"
+	// OperationControlPair is the pairing of a control station: its permanent key took the place of its invitation,
+	// or the root helper failed. A pairing without a valid invitation or with a key that is not accepted is
+	// OperationControlRefuse. Both name the station, never the key.
+	OperationControlPair = "control.pair"
+	// OperationControlRedeem is the redemption of a token on the control station: the result and the id of the
+	// station, never the token or a key.
+	OperationControlRedeem = "control.redeem"
 
 	// OperationHostChange is a change of the host that root made with a registered action. Its entry names
 	// the human behind sudo as the client and the action in Host, never an argument.
@@ -49,11 +56,16 @@ const (
 	// cleanup of expired data.
 	OperationStorageRead    = "storage.read"
 	OperationStorageCleanup = "storage.cleanup"
+	// OperationAlertsRead is the read of the kills for lack of memory the host service saw, for the Overview.
+	OperationAlertsRead = "alerts.read"
 
 	// OperationHelperAuthEvents and OperationHelperSSHKeys are one run of the root helper for the task of that
 	// name. The entry holds the result and its error code, never the arguments or the answer.
 	OperationHelperAuthEvents = "helper.auth-events"
 	OperationHelperSSHKeys    = "helper.ssh-keys"
+	// OperationHelperStationSweep is the removal of an expired invitation of a control station by the root helper,
+	// one entry for each station, or one without a station for a failed run.
+	OperationHelperStationSweep = "helper.station-sweep"
 )
 
 // knownOperations is every action Validate accepts, so a new one is added here.
@@ -63,8 +75,9 @@ var knownOperations = map[string]bool{
 	OperationProposalApprove: true, OperationProposalReject: true, OperationProposalResult: true, OperationProposalCommands: true, OperationUsageRead: true,
 	OperationUsageHistorySettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
-	OperationStorageRead: true, OperationStorageCleanup: true,
-	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true,
+	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
+	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperStationSweep: true, OperationControlPair: true,
+	OperationControlRedeem: true,
 }
 
 // KnownOperation reports whether action is one of the Operation constants.

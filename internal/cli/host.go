@@ -74,7 +74,7 @@ func newHostCommand(program *cobracli.Program, state *notRunning, secrets *redac
 	cmd.AddCommand(newHostUsersCommand(program), newHostUserCommand(program), newHostGroupsCommand(program),
 		newHostGroupCommand(program), newHostUpdatesCommand(program), newHostFolderCommand(program), newHostFileCommand(program),
 		newHostServicesCommand(program), newHostServiceCommand(program),
-		newHostApplyCommand(program, state, secrets), newHostUndoCommand(program), newHostJournalCommand(program),
+		newHostApplyCommand(program, state, secrets), newHostUndoCommand(program), newHostJournalCommand(program), newHostConfirmCommand(program),
 		newHostUsageCommand(program, state), newHostUsageHistoryCommand(program, state),
 		newHostUsageHistorySettingsCommand(program, state), newHostAuthEventsCommand(program, state), newHostSSHKeysCommand(program, state))
 	return cmd
@@ -252,6 +252,9 @@ func folderResult(format output.Format, path string) (output.Object, error) {
 		{Name: "group_access", Value: string(f.GroupAcc)},
 		{Name: "others_access", Value: string(f.OthersAcc)},
 		{Name: "acl", Value: triState(format, f.ACL)},
+		{Name: "acl_access", Value: listValue(format, aclLines(f.AccessACL))},
+		{Name: "acl_default", Value: listValue(format, aclLines(f.DefaultACL))},
+		{Name: "group_is_mask", Value: f.GroupIsMask},
 		{Name: "setuid", Value: f.Setuid},
 		{Name: "setgid", Value: f.Setgid},
 		{Name: "sticky", Value: f.Sticky},

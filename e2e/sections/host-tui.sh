@@ -9,9 +9,14 @@
 # from the interface without sudo through the chain lock, end the processes, delete, which the journal holds as
 # three changes. System > Services stops, starts and switches off and on at boot a test service of systemd through
 # sudo qhost host apply, shows its view with the log, refuses a service of qhost, and Changes undoes the last switch;
-# qhost host services lists the service. System > Updates sets up the automatic updates of the system through sudo
-# qhost host apply: systemd then reports the days and the time of the place Updates of the host, and Changes undoes
-# the setup, which restores the files and the timers as they were.
+# qhost host services lists the service. The access list of a folder gives a test user read through a form, Changes
+# undoes it, and getfacl and the access of the user show both. System > Updates installs the security update of a
+# dummy package and then the rest from the local package source through sudo qhost host apply, and the action log
+# names the administrator. System > Updates also sets up the automatic updates of the system through sudo qhost host
+# apply: systemd then reports the days and the time of the place Updates of the host, and Changes undoes the setup,
+# which restores the files and the timers as they were. A restart marker of the host shows on the Overview and on
+# System > Updates, and the question of B is cancelled. A test service of systemd that fails is reported to a channel
+# of the host at once and named on the Overview, and its recovery is reported too.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -227,6 +232,82 @@ scenario_tui_changes() {
 	out=$(as_admin 'qhost audit verify 2>&1') || fail "qhost audit verify failed after the changes from the interface: $out"
 	as_admin "rm -rf '$tc_dir'"
 	log "scenario: the interface without sudo changed $tc_dir to 750, listed the change on Changes and undid it back to $tc_before"
+}
+
+# scenario_tui_acl proves the access list of System > Folders of the interface started without sudo. A test user outside
+# every group of a test folder cannot open it. The interface gives that user read through the form, after a question
+# that shows the entry as it is now and as it becomes and the exact command; as the user, the folder opens, and
+# getfacl shows the entry. Changes undoes it, and the user cannot open the folder again. The rule of $admin lets sudo
+# run a command without the password, so none is asked here.
+scenario_tui_acl() {
+	tui_log=$work/tui-acl-screens.log
+	: >"$tui_log"
+	ta_user=e2e-acl-guest
+	ta_dir=/var/tmp/e2e-tui-acl
+	ensure_user "$ta_user"
+	docker exec "$host" sh -ec "rm -rf '$ta_dir' && mkdir '$ta_dir' && touch '$ta_dir/note.txt' && chown -R '$admin:$admin' '$ta_dir' && chmod 0750 '$ta_dir'" ||
+		fail 'cannot make the test folder'
+	if as_user "$ta_user" "ls '$ta_dir'" >/dev/null 2>&1; then fail "$ta_user opens $ta_dir before any ACL"; fi
+
+	step 'the interface without sudo gives the test user read through the access list after a question with old and new'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
+	tui_wait 'DOCKER' 15
+	tui_system_tab Folders
+	tui_wait 'etc/' 10
+	tui_browse_to "var/tmp"
+	tui_browse_mark "${ta_dir##*/}"
+	tui_send i
+	tui_wait "Owner $admin may: read and write" 10
+	tui_send a
+	tui_wait 'User or group' 10
+	# Down moves to the field of the user or group; Right steps through the accounts until the test user shows.
+	tui_send Down
+	i=0
+	until tui_screen | grep -q "user $ta_user"; do
+		i=$((i + 1))
+		[ "$i" -lt 100 ] || fail "the form does not offer $ta_user: $(tui_screen)"
+		tui_send Right
+		sleep 0.1
+	done
+	tui_send F2
+	tui_wait 'Now: no entry' 10
+	tui_has 'folder-acl-edit' || fail "the question does not show the command: $(tui_screen)"
+	tui_has "user $ta_user" || fail "the question does not name $ta_user: $(tui_screen)"
+	tui_send y
+	tui_wait "Done: Change who may use $ta_dir" 60
+	tui_send Enter
+	as_user "$ta_user" "ls '$ta_dir'" >/dev/null 2>&1 || fail "$ta_user cannot open $ta_dir after the ACL"
+	docker exec "$host" getfacl -p "$ta_dir" | grep -q "^user:$ta_user:r-x" || fail "getfacl does not show the entry of $ta_user: $(docker exec "$host" getfacl -p "$ta_dir")"
+
+	step 'System > Folders shows the entry, and Changes undoes it'
+	tui_wait "User $ta_user may: read, execute (r-x)" 10
+	tui_system_tab Changes
+	tui_wait 'only root can read' 10
+	tui_send R
+	tui_wait "Change the ACLs of $ta_dir" 60
+	i=0
+	until tui_screen | grep "^> " | grep -q "Change the ACLs of $ta_dir"; do
+		i=$((i + 1))
+		[ "$i" -lt 20 ] || fail "the newest change is not the ACL change under the cursor: $(tui_screen)"
+		sleep 0.25
+	done
+	tui_send Enter
+	tui_wait 'Undo the change: Change the ACLs' 10
+	tui_send y
+	tui_wait 'Done: Undo the change' 60
+	tui_send Enter
+	if as_user "$ta_user" "ls '$ta_dir'" >/dev/null 2>&1; then fail "$ta_user still opens $ta_dir after the undo"; fi
+	if docker exec "$host" getfacl -p "$ta_dir" | grep -q "^user:$ta_user:"; then fail "the entry of $ta_user is still there after the undo"; fi
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" sh -c "rm -rf '$ta_dir'; userdel -r '$ta_user' >/dev/null 2>&1; true"
+	log "scenario: the interface without sudo gave $ta_user read on $ta_dir through the access list and Changes took it back"
 }
 
 # scenario_tui_end_processes proves the delete of a user with a running process from the interface started without
@@ -449,6 +530,85 @@ scenario_tui_services() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	docker exec "$host" sh -ec "{ systemctl disable --now '$tv_unit' >/dev/null 2>&1 || true; }; rm -f '/etc/systemd/system/$tv_unit'; systemctl daemon-reload"
 	log "scenario: the interface without sudo stopped, started and switched $tv_unit at boot through sudo and undid the last switch"
+}
+
+# scenario_tui_updates proves System > Updates of the interface started without sudo with the two dummy packages of the
+# local package source (packages_provide_updates; the host has no internet, so the refresh against the Debian sources
+# is not tried here). The page lists both. l asks to refresh the list and n drops the question. s installs only the
+# security update after a question that names it, through sudo qhost host apply, and the regular one stays upgradable.
+# I installs the rest. After each run the page reads again and no longer lists what was installed, apt does not list
+# it as upgradable, and the action log names the administrator behind sudo. The rule of $admin lets sudo run a command
+# without the password, so none is asked here. The package source is reset at the end.
+scenario_tui_updates() {
+	tui_log=$work/tui-updates-screens.log
+	: >"$tui_log"
+	packages_provide_updates || fail 'cannot refresh the local package source'
+
+	step 'the interface without sudo lists the security update and the regular one'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
+	tui_wait 'DOCKER' 15
+	tui_system_tab Updates
+	tui_wait 'qhost-e2e-security' 30
+	tui_has 'qhost-e2e-regular' || fail "the page does not list qhost-e2e-regular: $(tui_screen)"
+
+	step 'l asks to refresh the package list with the command, and n drops the question'
+	tui_send l
+	tui_wait 'Refresh the list of available packages?' 10
+	tui_has 'apt-get' || fail "the question does not show the command: $(tui_screen)"
+	tui_send n
+	tui_wait 'qhost-e2e-security' 10
+
+	step 's installs only the security update after a question that names it'
+	tui_send s
+	tui_wait 'security updates listed below?' 10
+	tui_has '- qhost-e2e-security' || fail "the question does not name qhost-e2e-security: $(tui_screen)"
+	if tui_has '- qhost-e2e-regular'; then fail "the security question names qhost-e2e-regular: $(tui_screen)"; fi
+	tui_send y
+	tui_wait 'Done: Install the' 180
+	tui_send Enter
+	[ "$(docker exec "$host" dpkg-query -W -f '${Version}' qhost-e2e-security)" = 1.1 ] || fail 'qhost-e2e-security was not updated'
+	[ "$(docker exec "$host" dpkg-query -W -f '${Version}' qhost-e2e-regular)" = 1.0 ] || fail 'the security update installed qhost-e2e-regular'
+	tui_updates_gone qhost-e2e-security
+	tui_has 'qhost-e2e-regular' || fail "the page lost qhost-e2e-regular: $(tui_screen)"
+
+	step 'I installs the remaining updates, and the dummy packages are no longer upgradable'
+	tui_send I
+	tui_wait 'available updates, as listed below?' 10
+	tui_has '- qhost-e2e-regular' || fail "the question does not name qhost-e2e-regular: $(tui_screen)"
+	tui_send y
+	tui_wait 'Done: Install all' 180
+	tui_send Enter
+	[ "$(docker exec "$host" dpkg-query -W -f '${Version}' qhost-e2e-regular)" = 1.1 ] || fail 'qhost-e2e-regular was not updated'
+	[ -z "$(docker exec "$host" apt list --upgradable 2>/dev/null | grep '^qhost-e2e')" ] || fail 'a dummy package is still upgradable'
+	tui_updates_gone qhost-e2e-regular
+
+	step 'the action log names the administrator behind sudo for both runs'
+	rows=$(host_audit_rows)
+	for ta_action in packages\\.upgrade-security packages\\.upgrade; do
+		printf '%s' "$rows" | grep -q "\"client_uid\":$admin_uid,\"action\":\"host.change\",\"result\":\"success\"[^}]*\"change\":\"$ta_action[0-9][^}]*\"sudo_uid\":$admin_uid" ||
+			fail "the action log does not record $ta_action for uid $admin_uid: $rows"
+	done
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	packages_reset_updates || fail 'cannot reset the package source'
+	log 'scenario: the interface without sudo installed the security update and then the rest through sudo, and the action log names the administrator'
+}
+
+# tui_updates_gone waits up to 30 seconds until the package $1 is no longer on the screen of System > Updates, which
+# reads again after a run.
+tui_updates_gone() {
+	i=0
+	while tui_has "$1"; do
+		i=$((i + 1))
+		[ "$i" -lt 120 ] || fail "the updates page still lists $1 after the run: $(tui_screen)"
+		sleep 0.25
+	done
 }
 
 # scenario_tui_auto_updates sets up the automatic updates on System > Updates of the interface without sudo. The host
@@ -984,4 +1144,106 @@ scenario_free_command_proposal() {
 	as_admin "qhost proposal withdraw $fc_id2 >/dev/null 2>&1" || true
 	docker exec "$host" rm -rf "$fc_dir" "$fc_out"
 	log "scenario: $fc_id ran as $fc_journal behind the switch and cannot be undone"
+}
+
+# scenario_tui_reboot_needed proves the hint of a restart the host needs. With /run/reboot-required and a package
+# list in place the Overview names the package and System > Updates shows it with the button B; B asks with the
+# command and the answer n ends it without a restart. The files are removed at the end, so no later step differs.
+scenario_tui_reboot_needed() {
+	tui_log=$work/tui-reboot-needed-screens.log
+	: >"$tui_log"
+	rn_pkg=e2e-demo-kernel
+	docker exec "$host" sh -ec "printf '*** System restart required ***\n' >/run/reboot-required; printf '%s\n' '$rn_pkg' >/run/reboot-required.pkgs" ||
+		fail 'cannot make the restart marker'
+
+	step 'the Overview names the restart and its package, System > Updates shows the package and the button'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_wait "Host restart" 15
+	tui_has "$rn_pkg" || fail "the Overview does not name $rn_pkg: $(tui_screen)"
+	tui_send 7
+	tui_wait 'DOCKER' 15
+	tui_system_tab Updates
+	tui_wait "Asked for by: $rn_pkg" 15
+	tui_wait_action 'B restart host' 10
+
+	step 'B asks with the command and n ends it without a restart'
+	tui_send B
+	tui_wait 'Restart the host?' 10
+	tui_has 'shutdown' || fail "the question does not show the command: $(tui_screen)"
+	tui_send n
+	tui_wait_action 'B restart host' 10
+	docker exec "$host" test ! -e /run/systemd/shutdown/scheduled || fail 'a restart was scheduled'
+
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" rm -f /run/reboot-required /run/reboot-required.pkgs
+	log "scenario: the interface showed the restart of $rn_pkg on the Overview and on Updates and cancelled the question of B"
+}
+
+# fs_hook_count prints how many signed requests the webhook receiver recorded for the event $1 about the test service
+# $2.
+fs_hook_count() {
+	docker exec "$prefix-hooks" cat /data/requests.jsonl 2>/dev/null | grep -F '"path":"/notify"' |
+		grep -F "\"X-Qhost-Event\":\"$1\"" | grep -F '"X-Qhost-Signature":"' | grep -cF -- "\\\"unit\\\":\\\"$2\\\"" || true
+}
+
+# fs_overview_clear succeeds when the screen of the interface no longer names the service $1.
+fs_overview_clear() {
+	! tui_has "$1"
+}
+
+# scenario_tui_service_failed proves the report of a failed system service. A channel of the host that selected the
+# events of the host hears service-failed at once, once for the failure, and the Overview names the service without
+# any deployment. After the service starts again and runs, the channel hears service-recovered and the line leaves
+# the Overview. A process ended for lack of memory is not made here: the simulated host is a container whose
+# kernel log the root helper cannot read, and the section runs before the root helper is set up, so that case is proven
+# by the unit tests with test data.
+scenario_tui_service_failed() {
+	tui_log=$work/tui-service-failed-screens.log
+	: >"$tui_log"
+	fs_unit=e2e-failing.service fs_channel=alerts
+	docker exec "$host" sh -ec "{ systemctl stop '$fs_unit' >/dev/null 2>&1 || true; }; rm -f '/etc/systemd/system/$fs_unit'
+		printf '[Unit]\nDescription=E2e failing test service\n[Service]\nType=oneshot\nExecStart=/bin/false\n' >'/etc/systemd/system/$fs_unit'
+		systemctl daemon-reload" || fail "cannot make the test service $fs_unit"
+
+	step 'a channel of the host selects the events of the host, and the host service does not report anything yet'
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add "$fs_channel" --type webhook --events oom-killed,service-failed,service-recovered) || fail "notify add $fs_channel failed: $out"
+	qd notify list | grep -q "^$fs_channel .*service-failed" || fail "notify list does not show the events: $(qd notify list)"
+	[ "$(fs_hook_count service-failed "$fs_unit")" = 0 ] || fail 'the failure was reported before it happened'
+
+	step 'a service that fails is reported at once and named on the Overview'
+	docker exec "$host" systemctl start "$fs_unit" >/dev/null 2>&1 || true
+	[ "$(docker exec "$host" systemctl is-failed "$fs_unit")" = failed ] || fail "the test service $fs_unit is not failed"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "1 $tui_icon_overview Overview" 30
+	wait_for 'the webhook for the failed service' 90 hook_has /notify service-failed "\\\"unit\\\":\\\"$fs_unit\\\""
+	tui_wait 'Failed services' 45
+	tui_has "$fs_unit" || fail "the Overview does not name $fs_unit: $(tui_screen)"
+
+	step 'the service runs again: the channel hears the recovery and the Overview drops the line'
+	docker exec "$host" sh -ec "sed -i 's|/bin/false|/bin/true|' '/etc/systemd/system/$fs_unit' && systemctl daemon-reload && systemctl start '$fs_unit'" ||
+		fail "cannot start $fs_unit again"
+	[ "$(docker exec "$host" systemctl is-failed "$fs_unit" || true)" != failed ] || fail "$fs_unit is still failed"
+	wait_for 'the webhook for the recovered service' 90 hook_has /notify service-recovered "\\\"unit\\\":\\\"$fs_unit\\\""
+	# Other services of the simulated host may stay failed, so only the line of the test service must go.
+	tui_wait "$fs_unit" 60 fs_overview_clear
+	# Each failure is reported once, however often the host service looked.
+	[ "$(fs_hook_count service-failed "$fs_unit")" = 1 ] || fail "the failure was reported $(fs_hook_count service-failed "$fs_unit") times"
+	[ "$(fs_hook_count service-recovered "$fs_unit")" = 1 ] || fail "the recovery was reported $(fs_hook_count service-recovered "$fs_unit") times"
+
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" sh -ec "{ systemctl stop '$fs_unit' >/dev/null 2>&1 || true; }; rm -f '/etc/systemd/system/$fs_unit'; systemctl daemon-reload; systemctl reset-failed '$fs_unit' >/dev/null 2>&1 || true"
+	out=$(qd notify remove "$fs_channel" --yes) || fail "notify remove $fs_channel failed: $out"
+	log "scenario: $fs_unit failed and the channel of the host and the Overview heard of it once, then of its recovery"
 }

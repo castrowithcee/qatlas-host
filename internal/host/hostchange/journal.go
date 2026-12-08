@@ -77,6 +77,24 @@ type Entry struct {
 	// UndoOf names the entry an undo reverts; UndoneBy names the undo that reverted this entry.
 	UndoOf   string `json:"undo_of,omitempty"`
 	UndoneBy string `json:"undone_by,omitempty"`
+	// RevertAt is the deadline after which the root helper takes the change back; zero means none. Earlier entries
+	// have no such field and read as before.
+	RevertAt time.Time `json:"revert_at,omitzero"`
+	// RevertOrderedAt is when the change stood and its deadline was ordered; a login that confirms the change must
+	// begin after it.
+	RevertOrderedAt time.Time `json:"revert_ordered_at,omitzero"`
+	// ConfirmedAt is when a new login confirmed the change, so that it is not taken back; zero means not confirmed.
+	ConfirmedAt time.Time `json:"confirmed_at,omitzero"`
+	// RevertEndedAt is when the deadline ended without a take-back because the order was removed with the program;
+	// zero means it was not. The change stays as it is.
+	RevertEndedAt time.Time `json:"revert_ended_at,omitzero"`
+}
+
+// RevertOpen reports whether the change still waits for its deadline: it stands, has one and is neither confirmed,
+// undone nor ended.
+func (e Entry) RevertOpen() bool {
+	return !e.RevertAt.IsZero() && e.Result == ResultApplied && e.UndoneBy == "" && e.ConfirmedAt.IsZero() &&
+		e.RevertEndedAt.IsZero()
 }
 
 var entryID = regexp.MustCompile(`^[0-9]{8}T[0-9]{6}\.[0-9]{6}Z-[0-9a-f]{6}$`)
@@ -294,7 +312,7 @@ func (j *Journal) List() ([]Entry, error) {
 }
 
 // Prune removes the oldest entries beyond keep. An entry with a format number this version does not read stays
-// and counts toward keep.
+// and counts toward keep, as does one whose deadline is open, because the root helper still needs it.
 func (j *Journal) Prune(keep int) error {
 	ids, err := j.ids()
 	if err != nil {
@@ -306,6 +324,9 @@ func (j *Journal) Prune(keep int) error {
 			break
 		}
 		if j.checkExisting(j.path(id)) != nil {
+			continue
+		}
+		if e, err := j.Get(id); err == nil && e.RevertOpen() {
 			continue
 		}
 		if err := os.Remove(j.path(id)); err != nil {

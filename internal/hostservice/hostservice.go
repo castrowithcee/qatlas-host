@@ -34,8 +34,9 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
-	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // DefaultStateDir is the state directory of the host service under systemd's StateDirectory convention.
@@ -54,60 +55,6 @@ const noUID = ^uint32(0)
 type StatusResult struct {
 	Version   string    `json:"version"`
 	StartedAt time.Time `json:"started_at"`
-}
-
-// Config is what Run needs from its caller.
-type Config struct {
-	// Version is reported by the status command.
-	Version string
-	// Endpoint is the channel to listen on; control.HostEndpoint() in production.
-	Endpoint localipc.ServiceEndpoint
-	// StationEndpoint is the channel of the control stations; nil means none. control.StationEndpoint() in
-	// production.
-	StationEndpoint *localipc.ServiceEndpoint
-	// StateDir is the state directory; it is created when missing. DefaultStateDir in production.
-	StateDir string
-	// GroupFile and PasswdFile are the group database of the administrator check; empty means /etc/group and
-	// /etc/passwd.
-	GroupFile, PasswdFile string
-	// Now returns the current time; nil means the system clock.
-	Now func() time.Time
-	// History is the configuration of the usage history; nil means the settings file in the state directory,
-	// which falls back to usagehistory.DefaultConfig() when it is missing.
-	History *usagehistory.Config
-	// CredentialsDir is the folder of the credentials systemd passes, $CREDENTIALS_DIRECTORY; empty means none.
-	CredentialsDir string
-	// InstanceEvents holds the drop folders of the deploy instances, whose events go to the channels of the host;
-	// empty turns the pickup off. eventdrop.DefaultRoot in production.
-	InstanceEvents string
-
-	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
-	// read; nil means it is not.
-	HookSetUp func() bool
-	// Hooks lists the webhooks the receiver has, as ID, stack and instance without any hash, from its configuration,
-	// which everybody may read; nil means it has none.
-	Hooks func() ([]control.ProposalHookRemove, error)
-
-	// stationHome and stationOwner are the home of the control station account and the owner of its key file;
-	// empty and 0 mean control.StationHome and root. Tests set them.
-	stationHome  string
-	stationOwner uint32
-	// peerUID returns the user of a peer; nil means the user the kernel reports. Tests set it.
-	peerUID func(net.Conn) (uint32, error)
-	// history replaces the clock-driven parts of the usage history. Tests set it.
-	history historyHooks
-	// usage is where the load of the host is read and ticker the clock of a stream; nil means the machine and
-	// time.NewTicker. Tests set them.
-	usage  *usage.Source
-	ticker func(time.Duration) (<-chan time.Time, func())
-	// sampler returns a sampler of network and GPUs; nil means the one of the kit. Tests set it.
-	sampler func() sampler
-	// notifySender replaces the senders of the notification kit. Tests set it.
-	notifySender notifier.Sender
-	// helperSocket is the socket of the root helper; empty means roothelper.DefaultSocket. Tests set it.
-	helperSocket string
-	// vaultWorkFactor lowers the cost of a new passphrase of the vault; 0 is the default of the kit. Tests set it.
-	vaultWorkFactor int
 }
 
 // Run serves the channel until ctx ends.
@@ -148,9 +95,11 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	histDone := make(chan struct{})
 	go func() { defer close(histDone); hist.run(ctx) }()
 	log.Info("host service started")
+	sweepDone := s.startSweep(ctx)
 	stationsDone := s.serveStations(ctx, cfg.StationEndpoint)
 	s.serve(ctx, l, false)
 	stationsDone()
+	sweepDone()
 	<-histDone
 	log.Info("host service stopped")
 	return nil
@@ -165,11 +114,12 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 	s := &server{
 		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
 		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
-		ticker: cfg.ticker, newSampler: cfg.sampler,
+		ticker: cfg.ticker, inviteTicker: cfg.inviteTicker, newSampler: cfg.sampler,
 		db:          admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
 		conns:       map[net.Conn]bool{},
 		stationHome: cmp.Or(cfg.stationHome, control.StationHome), stationOwner: cfg.stationOwner,
 	}
+	s.recipes = cmp.Or(cfg.recipes, recipes.Default())
 	s.helper = roothelper.Client{Socket: cfg.helperSocket}
 	if cfg.usage != nil {
 		s.usageSource = *cfg.usage
@@ -205,10 +155,10 @@ type server struct {
 	// helper asks the root helper for what only root can read.
 	helper roothelper.Client
 	// storageFree is the free-space check before the history database is compacted; nil means the real one.
-	storageFree usagehistory.FreeFunc
-	ticker      func(time.Duration) (<-chan time.Time, func())
-	newSampler  func() sampler
-	hub         usageHub
+	storageFree          usagehistory.FreeFunc
+	ticker, inviteTicker func(time.Duration) (<-chan time.Time, func())
+	newSampler           func() sampler
+	hub                  usageHub
 	// history and now are set before the first request; history is nil only in tests that never read it.
 	history *collector
 	now     func() time.Time
@@ -220,7 +170,12 @@ type server struct {
 	actions      map[string]string
 	// notify is nil while the channels of the host cannot be used, vault while the credential store cannot.
 	notify *hostNotify
+	// alerts is the watch for failed services and kills for lack of memory; nil while it does not run.
+	alerts *alertWatch
 	vault  *hostvault.Store
+	redeem redeemState
+	// recipes are the recipes whose secret settings the vault takes.
+	recipes *recipe.Registry
 
 	mu sync.Mutex
 	// conns maps every open connection to whether it serves a stream; stationConns counts those of the channel
@@ -412,7 +367,9 @@ func (s *server) dispatch(uid uint32, raw []byte) (fields auditlog.Fields, code 
 	}
 	fields.Action = s.actions[req.Command]
 	c := &call{uid: uid, args: req.Args}
-	if resp = s.run(cmd, c); resp.Error != nil {
+	resp = s.run(cmd, c)
+	fields.Station = c.station
+	if resp.Error != nil {
 		return fields, resp.Error.Code, resp, true, c.stream
 	}
 	if c.change != nil {

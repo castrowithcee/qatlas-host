@@ -1,0 +1,116 @@
+package hostchange
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"time"
+)
+
+// Bounds of the deadline after which a change is taken back. The lower one leaves time to log in anew; the upper one
+// keeps a forgotten order from acting on a host that has long moved on.
+const (
+	MinRevertAfter = time.Minute
+	MaxRevertAfter = 24 * time.Hour
+)
+
+// Refusals of RevertDue and Confirm.
+var (
+	ErrNoOpenRevert = errors.New("the change has no open deadline")
+	ErrRevertNotDue = errors.New("the deadline of the change has not passed yet")
+	ErrNoNewLogin   = errors.New("only a login that began after the change can confirm it")
+)
+
+// CheckRevertAfter refuses a deadline outside the bounds and one on a change that cannot be undone exactly.
+func CheckRevertAfter(p Plan) error {
+	switch {
+	case p.RevertAfter == 0:
+		return nil
+	case p.RevertAfter < MinRevertAfter || p.RevertAfter > MaxRevertAfter:
+		return Argf("the deadline to take the change back must be between %s and %s", MinRevertAfter, MaxRevertAfter)
+	case p.NotReversible != "":
+		return Argf("this change cannot be taken back after a deadline: %s", p.NotReversible)
+	}
+	return nil
+}
+
+// revertTime is the deadline in whole seconds, never earlier than after, because the order names it to the second.
+func revertTime(now time.Time, after time.Duration) time.Time {
+	return now.UTC().Add(after + time.Second - 1).Truncate(time.Second)
+}
+
+// RevertDue takes back the change of a journal entry whose deadline has passed and that was neither confirmed nor
+// undone, the same way as Undo. It refuses an entry without an open deadline and one whose deadline lies ahead.
+func (r *Runner) RevertDue(ctx context.Context, journalID string) (Result, error) {
+	unlock, err := r.Journal.Lock()
+	if err != nil {
+		return Result{}, err
+	}
+	defer unlock()
+	e, err := r.Journal.Get(journalID)
+	switch {
+	case errors.Is(err, ErrNoEntry) || err == nil && !e.RevertOpen():
+		return Result{}, ErrNoOpenRevert
+	case err != nil:
+		return Result{}, err
+	case r.Now().Before(e.RevertAt):
+		return Result{}, ErrRevertNotDue
+	}
+	res, err := r.undoLocked(ctx, journalID, true)
+	if err != nil {
+		r.recordRevertError(e)
+	}
+	return res, err
+}
+
+// recordRevertError reports a take-back that failed before it left an entry of its own, so that the admin hears of
+// it. The audit entry carries no text of the error; that stays in the log of the root helper.
+func (r *Runner) recordRevertError(e Entry) {
+	if r.Record == nil {
+		return
+	}
+	id, err := newID(r.Now().UTC())
+	if err != nil {
+		return
+	}
+	_ = r.Record(AuditEntry{ID: id, Time: r.Now().UTC(), Action: e.Action, Result: ResultFailed, SudoUID: r.SudoUID,
+		UndoOf: e.ID, Deadline: true, TakenBack: e.Sentence})
+}
+
+// Confirm marks the open deadline of a journal entry as confirmed, so that the root helper no longer takes the change
+// back. loginStart tells when the login of the caller began; it must lie after the moment the change stood, because
+// only a new login shows that logging in still works. It refuses an entry without an open deadline, and with
+// ErrNoNewLogin a login that began earlier or cannot be found.
+func (r *Runner) Confirm(journalID string, loginStart func() (time.Time, error)) (Entry, error) {
+	unlock, err := r.Journal.Lock()
+	if err != nil {
+		return Entry{}, err
+	}
+	defer unlock()
+	e, err := r.Journal.Get(journalID)
+	switch {
+	case errors.Is(err, ErrNoEntry) || err == nil && !e.RevertOpen():
+		return Entry{}, ErrNoOpenRevert
+	case err != nil:
+		return Entry{}, err
+	case loginStart == nil:
+		return Entry{}, fmt.Errorf("%w: there is no way to find the login", ErrNoNewLogin)
+	}
+	began, err := loginStart()
+	if err != nil {
+		return Entry{}, fmt.Errorf("%w: %w", ErrNoNewLogin, err)
+	}
+	stood := e.RevertOrderedAt
+	if stood.Before(e.Time) {
+		stood = e.Time
+	}
+	if !began.After(stood) {
+		return Entry{}, fmt.Errorf("%w: this login began at %s, the change stood at %s", ErrNoNewLogin,
+			began.UTC().Format(time.RFC3339), stood.UTC().Format(time.RFC3339))
+	}
+	e.ConfirmedAt = r.Now().UTC()
+	if err := r.Journal.Write(e); err != nil {
+		return Entry{}, err
+	}
+	return e, nil
+}

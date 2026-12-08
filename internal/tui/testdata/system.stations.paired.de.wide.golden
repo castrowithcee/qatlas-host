@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge  [7 ◎ System]            
+   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                        [ d entfernen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
+  KENNUNG  ROLLE  FINGERABDRUCK DES SCHLÜSSELS                        LETZTER ZUGRIFF                                   
+  ───────────────────────────────────────────────────────────────────────────────────────                               
+> office   read   SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  2026-10-28 09:30:00                               
+  lab      read   SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  nie                                               
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Host ═══════════════════════════════════════════════════════╗                            
+                            ║ Gekoppelt mit 203.0.113.7, Port 22                           ║                            
+                            ║                                                              ║                            
+                            ║ Der andere Host kennt diesen als Leitstelle office mit der   ║                            
+                            ║ Rolle read.                                                  ║                            
+                            ║ Geprüfter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo    ║                            
+                            ║ Das Token gilt nicht mehr.                                   ║                            
+                            ║                                                              ║                            
+                            ║ [ enter schließen ]                                          ║                            
+                            ║ n/esc/enter schließen                                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? Hilfe  k Aktionen                                                                                                  1/2

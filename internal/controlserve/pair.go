@@ -1,0 +1,92 @@
+package controlserve
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"strings"
+	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/stationkeys"
+)
+
+// PairTimeout bounds the answer of the host service to a pairing, which waits for a run of the root helper.
+const PairTimeout = 3 * time.Minute
+
+// PairRequest is the one line a control station sends to the forced command of its invitation, such as
+// {"v":1,"key":"ssh-ed25519 AAAA..."}: its permanent public key as a line of authorized_keys writes it, without a
+// comment. The answer is one line too: {"v":1,"ok":true,"result":{"id":"<id>"}} or {"v":1,"error":{...}}.
+type PairRequest struct {
+	V   int    `json:"v"`
+	Key string `json:"key"`
+}
+
+// Register hands the base64 blob of the ssh-ed25519 key of the station to the host service and returns its result.
+// A refusal of the service is a *control.Error.
+type Register func(ctx context.Context, key string) (json.RawMessage, error)
+
+// Pair reads one PairRequest from in, registers its key and writes one answer to out. It returns only an error of
+// writing out.
+func Pair(ctx context.Context, in io.Reader, out io.Writer, register Register) error {
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+	lines := make(chan line, 1)
+	go read(ctx, in, lines)
+	idle := time.NewTimer(IdleTimeout)
+	defer idle.Stop()
+	var l line
+	select {
+	case <-ctx.Done():
+		return write(out, failure(CodeLimit, "the session ended before a key arrived"))
+	case <-idle.C:
+		return write(out, failure(CodeLimit, "no key arrived in time"))
+	case l = <-lines:
+	}
+	switch {
+	case errors.Is(l.err, control.ErrTooLarge):
+		return write(out, failure(control.CodeTooLarge, "the request is too large"))
+	case l.err != nil:
+		return write(out, failure(control.CodeBadRequest, "the request is incomplete"))
+	}
+	return write(out, pairAnswer(ctx, l.raw, register))
+}
+
+// pairAnswer answers one request line of a pairing.
+func pairAnswer(ctx context.Context, raw []byte, register Register) control.Response {
+	var req PairRequest
+	if control.DecodeStrict(raw, &req) != nil {
+		return failure(control.CodeBadRequest, "the request is not a valid pairing")
+	}
+	if req.V != control.Version {
+		return failure(control.CodeVersion, fmt.Sprintf("the protocol version is not supported; this host speaks version %d", control.Version))
+	}
+	blob, ok := strings.CutPrefix(req.Key, "ssh-ed25519 ")
+	if !ok || !stationkeys.ValidEd25519(blob) {
+		return failure(control.CodeBadKey, control.ErrBadKey().Message)
+	}
+	ctx, cancel := context.WithTimeout(ctx, PairTimeout)
+	defer cancel()
+	result, err := register(ctx, blob)
+	var refused *control.Error
+	switch {
+	case errors.As(err, &refused):
+		// Only the fixed code passes; the message is ours.
+		return failure(codeOf(refused.Code), pairMessage(refused.Code))
+	case err != nil:
+		return failure(CodeUnavailable, "the host service is not available")
+	}
+	return control.Response{V: control.Version, OK: true, Result: result}
+}
+
+func pairMessage(code string) string {
+	switch code {
+	case control.CodeNoInvitation:
+		return control.ErrNoInvitation().Message
+	case control.CodeBadKey:
+		return control.ErrBadKey().Message
+	}
+	return "the host could not register the key"
+}

@@ -49,6 +49,7 @@ type detailState struct {
 	origin originState
 	sec    part
 	sizes  sizeState
+	net    networkState
 	hooks  HookListResult
 	hk     part
 	grants control.GrantListResult
@@ -89,7 +90,7 @@ func (m *Model) loadDetail(force bool) tea.Cmd {
 			return changelogMsg{stack: stack, gen: gen, res: res, err: err}
 		})
 	}
-	return tea.Batch(append(cmds, m.readMajorNotes(), m.readBackups(), m.readOrigin(), m.readSecrets(), m.readHooks(), m.readGrants(), m.readSizes())...)
+	return tea.Batch(append(cmds, m.readMajorNotes(), m.readBackups(), m.readOrigin(), m.readSecrets(), m.readHooks(), m.readGrants(), m.readSizes(), m.readNetwork())...)
 }
 
 func (m *Model) applyChangelog(msg changelogMsg) {
@@ -217,6 +218,7 @@ func (m *Model) detailLines(r stackRow, width int) []string {
 		section(textDetailImages, func(w int) []string { return m.imageLines(images, w) })
 	}
 	section(textDetailContainers, func(w int) []string { return m.stackContainerLines(r.engine, r.name, w) })
+	lines = append(lines, m.networkSection(width)...)
 	section(textDetailChangelog, m.changelogLines)
 	if m.majorShown() {
 		section(textDetailMajor, m.majorLines)

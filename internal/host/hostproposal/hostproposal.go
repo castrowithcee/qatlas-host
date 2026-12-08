@@ -33,12 +33,15 @@ var notProposable = map[string]string{
 	hostchange.ActionServiceEnable:    "starting a service at boot is decided by a person, not proposed",
 	hostchange.ActionServiceDisable:   "a service that no longer starts at boot is decided by a person, not proposed",
 	hostchange.ActionStateAside:       "a stored state file is set aside by a person, through qhost doctor --fix",
+	hostchange.ActionHostReboot:       "restarting the host stops every service and stack and is decided by a person; it cannot be undone",
+	hostchange.ActionRecipeTakeOver:   "taking over a tool that is already there is decided by a person; it changes who leads that tool",
 	hostchange.ActionControlRemove:    "the access of a control station is ended by a person; a proposal never touches who may reach the host",
+	hostchange.ActionControlInvite:    "the access of a control station is given by a person; a proposal never touches who may reach the host",
 }
 
 // accessGroups are the groups whose members a proposal may not change: being in both is administrator access to
 // the host and to qhost, which is what user.set-admin gives.
-var accessGroups = []string{hostadmin.GroupAdmin, hostadmin.GroupQhost}
+func accessGroups() []string { return []string{hostadmin.GroupAdmin, hostadmin.GroupQhost} }
 
 // Checker checks proposals against the actions of one registry.
 type Checker struct{ r *hostchange.Registry }
@@ -89,7 +92,7 @@ func refuseByArgs(action string, args []string) error {
 	case slices.Contains(args, hostchange.OptionPermanent):
 		return fmt.Errorf("%s cannot be proposed with the option %s: only a person as root skips the checks of an exact undo",
 			action, hostchange.OptionPermanent)
-	case action == hostchange.ActionGroupSetMembers && len(args) > 0 && slices.Contains(accessGroups, args[0]):
+	case action == hostchange.ActionGroupSetMembers && len(args) > 0 && slices.Contains(accessGroups(), args[0]):
 		return fmt.Errorf("the members of %s cannot be proposed: membership in %s and %s is administrator access, given by a person",
 			args[0], hostadmin.GroupAdmin, hostadmin.GroupQhost)
 	}

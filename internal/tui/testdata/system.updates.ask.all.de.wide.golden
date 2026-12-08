@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge  [7 ◎ System]            
+   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                        [ B Host neu starten ] [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
+  Automatische Updates                                                                                                  
+  Laufen hier schon ohne qhost, über den Dienst des Systems unattended-upgrades. Beim Übernehmen bleibt dieser Dienst in
+  Gebrauch, und qhost legt seine eigenen Einstellungen darüber. Dateien des Systems bleiben unverändert.                
+  Vor qhost eingestellt: Der tägliche Lauf ist eingeschaltet, der Timer apt-daily-upgrade.timer ist active.             
+  Nach dem Einrichten starten sie so um 05:00 (UTC), im Platz „Updates des Hosts“ des Zeitplans, der nach dem Backup und
+  dem Deployment kommt.                                                                                                 
+                            ╔═ Host ändern ════════════════════════════════════════════════╗                            
+  Die Paketliste wurde vor 2║ ⚠ Alle unten aufgeführten Updates einspielen?                ║n hier.                     
+  Dieser Host braucht einen ║                                                              ║laufen noch die alten       
+  Versionen. qhost startet i║ Die Updates werden jetzt eingespielt. Das kann mehrere       ║ngerichtet sind. Verlangt   
+  von: linux-image-demo.    ║ Minuten dauern, und die bisherigen Versionen bleiben nicht   ║                            
+                            ║ erhalten, deshalb lässt es sich nicht rückgängig machen.     ║                            
+  PAKET        INSTALLIERT  ║ Programme, die aktualisiert werden, starten eventuell neu.   ║                            
+  ──────────────────────────║ Manche Updates wirken erst nach einem Neustart des Hosts,    ║                            
+> libdemo1     1.2.3-1      ║ das sagt diese Seite danach. Zurückgehaltene Pakete bleiben, ║                            
+  demo-tools   2.0-1        ║ wie sie sind. Die Ausgabe der Paketverwaltung erscheint      ║                            
+  demo-server  3.1-2        ║ hier, während sie läuft. Läuft gerade ein anderes Update,    ║                            
+                            ║ wartet sie bis zu 10 Minuten darauf.                         ║                            
+                            ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║                            
+                            ║ - demo-tools  2.0-1 -> 2.1-1                                 ║                            
+                            ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
+                            ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║                            
+                            ║   Dpkg::Options::=--force-confdef -o                         ║                            
+                            ║   Dpkg::Options::=--force-confold upgrade                    ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? Hilfe  k Aktionen                                                                                                  1/3

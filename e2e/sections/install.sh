@@ -8,7 +8,10 @@
 # group without sudo not-admin, turns away a user outside the group and a revoked administrator, and the check of its
 # action log reports a changed line. Changes of the host follow: sudo qhost host apply changes the permissions of a
 # folder, the journal shows it, the undo restores them and the action log names the person behind sudo; a user is
-# created, put in a group, locked and deleted, and the protection rules refuse the rest.
+# created, put in a group, locked and deleted, and the protection rules refuse the rest. Two SSH keys are added
+# with a deadline of one minute: the root helper takes back the one nobody confirmed and tells a channel of the
+# host, the one confirmed with sudo qhost host confirm in a new SSH login stays, and the session that was already
+# open cannot confirm.
 # Needs no other section: nothing here uses the stacks repository or a container of base.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -23,10 +26,29 @@ host_log_rewrite() {
 	docker exec "$host" sh -ec 'sed -E "$1" "$2" >/tmp/qhost-log.jsonl && cat /tmp/qhost-log.jsonl >"$2" && rm -f /tmp/qhost-log.jsonl' sh "$1" "$2"
 }
 
+# admin_group prints the group of the administrators: wheel on the RHEL family, sudo on Debian.
+admin_group() {
+	case $host_os in rocky*) echo wheel ;; *) echo sudo ;; esac
+}
+
 # scenario_host_service proves the access to the host service and its action log: an administrator of the group qhost
 # reads the state of the host service and the log without sudo, a user of the group without sudo is told not-admin, a
 # user outside the group is turned away at the channel, a revoked administrator is refused at the next request, and
 # the check of the log reports a changed line. It runs right after the setup.
+# revert_key_present succeeds when the authorized_keys file of the user $1 holds the key $2, given as its base64 part.
+revert_key_present() {
+	docker exec "$host" grep -qF "$2" "/home/$1/.ssh/authorized_keys"
+}
+
+# revert_apply adds the public key file $2 of the folder $1 to the user e2e-hostrev with a deadline of one minute and
+# prints the report as JSON.
+revert_apply() {
+	as_admin "sudo qhost --output json host apply user.add-key e2e-hostrev --revert-after 1m --confirm <'$1/$2.pub' 2>&1"
+}
+
+# revert_gone succeeds when the authorized_keys file of the user $1 no longer holds the key $2.
+revert_gone() { ! revert_key_present "$@"; }
+
 scenario_host_service() {
 	step 'an administrator of the group qhost reads the state of the host service and its action log without sudo'
 	out=$(as_admin 'qhost --output json status 2>&1') || fail "qhost status without sudo failed: $out"
@@ -59,13 +81,13 @@ scenario_host_service() {
 
 	step 'a revoked administrator is refused by the host service at the next request'
 	ensure_user e2e-hostadmin
-	docker exec "$host" usermod -aG qhost,sudo e2e-hostadmin || fail 'cannot make e2e-hostadmin an administrator of the group qhost'
+	docker exec "$host" usermod -aG "qhost,$(admin_group)" e2e-hostadmin || fail 'cannot make e2e-hostadmin an administrator of the group qhost'
 	out=$(as_user e2e-hostadmin 'qhost audit verify 2>&1') || fail "qhost audit verify failed for the administrator e2e-hostadmin: $out"
-	docker exec "$host" gpasswd -d e2e-hostadmin sudo >/dev/null || fail 'cannot remove e2e-hostadmin from the group sudo'
+	docker exec "$host" gpasswd -d e2e-hostadmin "$(admin_group)" >/dev/null || fail "cannot remove e2e-hostadmin from the group $(admin_group)"
 	if out=$(as_user e2e-hostadmin 'qhost audit verify 2>&1'); then fail "qhost audit verify succeeded after the revocation: $out"; fi
 	printf '%s' "$out" | grep -q 'qhost is reserved for administrators (sudo)' || fail "unexpected refusal after the revocation: $out"
-	docker exec "$host" id -nG e2e-hostadmin | tr ' ' '\n' | grep -qx qhost || fail 'e2e-hostadmin lost the group qhost, so the refusal proves nothing about sudo'
-	log 'scenario: e2e-hostadmin read the log as an administrator and was refused after leaving the group sudo'
+	docker exec "$host" id -nG e2e-hostadmin | tr ' ' '\n' | grep -qx qhost || fail 'e2e-hostadmin lost the group qhost, so the refusal proves nothing about the admin group'
+	log 'scenario: e2e-hostadmin read the log as an administrator and was refused after leaving the group '"$(admin_group)"
 
 	step 'the check of the action log reports a changed line and passes again once the line is back'
 	out=$(as_admin 'qhost audit verify 2>&1') || fail "qhost audit verify failed on the untouched log: $out"
@@ -91,7 +113,7 @@ scenario_host_service() {
 # qhost host apply, the journal lists the change with what its undo does, the undo brings the permissions back, and
 # the action log names the journal entry and the person behind sudo for both. A user is created with its password on
 # standard input only, put in a group, locked and deleted, with the group deleted after it. The protection rules
-# refuse changing one's own account and the group sudo, a change needs root and --confirm, and neither the
+# refuse changing one's own account and the admin group, a change needs root and --confirm, and neither the
 # password nor anything else secret reaches the journal or the action log. It runs after the setup, when the host
 # service keeps the action log.
 scenario_host_changes() {
@@ -253,10 +275,10 @@ scenario_host_changes() {
 	[ "$(docker exec "$host" sha256sum "$entry")" = "$sum" ] || fail 'the refused file.remove changed the journal file'
 	[ "$(docker exec "$host" sh -c 'ls /var/lib/qhost-host/journal | wc -l')" = "$before" ] || fail 'the refused file.remove changed the number of journal entries'
 
-	step 'the protection rules refuse changing the own account, the group sudo and a system path, and leave no journal entry'
+	step 'the protection rules refuse changing the own account, the admin group and a system path, and leave no journal entry'
 	before=$(docker exec "$host" sh -c 'ls /var/lib/qhost-host/journal | wc -l')
 	for refused in "user.lock $admin|first make another user an administrator" "user.delete $admin|first make another user an administrator" \
-		"user.set-admin $admin off|qhost host apply user.set-admin" "group.delete sudo|never deleted" "group.delete qhost|never deleted" "folder.set-permissions /etc $admin $grp read-write read nothing|system path"; do
+		"user.set-admin $admin off|qhost host apply user.set-admin" "group.delete $(admin_group)|never deleted" "group.delete qhost|never deleted" "folder.set-permissions /etc $admin $grp read-write read nothing|system path"; do
 		args=${refused%%|*}
 		want=${refused#*|}
 		if out=$(as_admin "sudo qhost --output json host apply $args --confirm 2>&1"); then fail "the rule did not refuse 'host apply $args': $out"; fi
@@ -265,7 +287,7 @@ scenario_host_changes() {
 	done
 	[ "$(docker exec "$host" sh -c 'ls /var/lib/qhost-host/journal | wc -l')" = "$before" ] || fail 'a refused change wrote a journal entry'
 	[ "$(docker exec "$host" stat -c %a /etc)" = 755 ] || fail 'a refused change touched /etc'
-	docker exec "$host" getent group sudo >/dev/null || fail 'the group sudo is gone'
+	docker exec "$host" getent group "$(admin_group)" >/dev/null || fail "the group $(admin_group) is gone"
 
 	step 'a user is created with the password on standard input, put in a group, locked and deleted'
 	pw=E2e-demo-Pw-7731
@@ -296,6 +318,15 @@ scenario_host_changes() {
 	if docker exec "$host" getent group e2e-hostgroup >/dev/null; then fail 'the group e2e-hostgroup exists after group.delete'; fi
 	docker exec "$host" rm -rf /home/e2e-hostuser
 
+	step 'a user created as administrator is in the admin group and in qhost'
+	out=$(printf '{"password":"%s"}' "$pw" | docker exec -i -u "$admin" "$host" sudo qhost --output json host apply user.create e2e-hostboss admin --confirm 2>&1) ||
+		fail "host apply user.create with admin failed: $out"
+	groups_of=$(docker exec "$host" id -nG e2e-hostboss | tr ' ' '\n')
+	printf '%s\n' "$groups_of" | grep -qx "$(admin_group)" || fail "the administrator e2e-hostboss is not in $(admin_group): $groups_of"
+	printf '%s\n' "$groups_of" | grep -qx qhost || fail "the administrator e2e-hostboss is not in qhost: $groups_of"
+	out=$(as_admin 'sudo qhost --output json host apply user.delete e2e-hostboss --confirm 2>&1') || fail "host apply user.delete of the administrator failed: $out"
+	docker exec "$host" rm -rf /home/e2e-hostboss
+
 	step 'the action log lists every change of the user, and no secret reaches the journal or the action log'
 	rows=$(host_audit_rows)
 	for action in user.create group.create user.add-groups user.lock user.delete group.delete; do
@@ -305,4 +336,59 @@ scenario_host_changes() {
 	if docker exec "$host" grep -rqF "$pw" /var/lib/qhost-host /var/lib/qhost; then fail 'the password reached the journal or the action log'; fi
 	out=$(as_admin 'qhost audit verify 2>&1') || fail "qhost audit verify failed after the user changes: $out"
 	log 'scenario: user e2e-hostuser created, put in e2e-hostgroup, locked and deleted; every change is in the action log with uid '"$admin_uid"
+
+	step 'two keys are added with a deadline of one minute, and a channel of the host listens for a change taken back'
+	rv_user=e2e-hostrev
+	rv_dir=/home/$admin/.e2e-revert
+	docker exec "$host" sh -c 'id e2e-hostrev >/dev/null 2>&1 && userdel -r e2e-hostrev; rm -rf /home/e2e-hostrev; true'
+	out=$(printf '{"password":"%s"}' "$pw" | docker exec -i -u "$admin" "$host" sudo qhost --output json host apply user.create $rv_user --confirm 2>&1) ||
+		fail "host apply user.create of $rv_user failed: $out"
+	# The keys are made on the host; the login key is the one the new SSH session below uses.
+	as_admin "rm -rf '$rv_dir' && mkdir '$rv_dir' && for k in a b login; do ssh-keygen -q -t ed25519 -N '' -C e2e-revert-\$k -f '$rv_dir'/\$k; done &&
+		cat '$rv_dir/login.pub' >>~/.ssh/authorized_keys" || fail 'cannot make the keys'
+	rv_blob_a=$(as_admin "cut -d ' ' -f 2 '$rv_dir/a.pub'")
+	rv_blob_b=$(as_admin "cut -d ' ' -f 2 '$rv_dir/b.pub'")
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add e2e-revert --type webhook --events change-taken-back) || fail "notify add e2e-revert failed: $out"
+	out=$(revert_apply "$rv_dir" a) || fail "host apply user.add-key a failed: $out"
+	rv_a=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	out=$(revert_apply "$rv_dir" b) || fail "host apply user.add-key b failed: $out"
+	rv_b=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$rv_a" ] && [ -n "$rv_b" ] || fail 'host apply reports no journal entry for a key with a deadline'
+	printf '%s' "$out" | tr -d ' \n' | grep -q '"revert_at":"20' || fail "host apply reports no deadline: $out"
+	revert_key_present $rv_user "$rv_blob_a" && revert_key_present $rv_user "$rv_blob_b" || fail 'a key is missing right after its change'
+	for id in $rv_a $rv_b; do
+		docker exec "$host" test -f "/etc/systemd/system/qhost-revert-$id.timer" || fail "the change $id has no timer"
+	done
+
+	step 'the session that was already open cannot confirm, a new SSH login confirms the second key'
+	# script gives the confirmation a terminal, so that only the missing SSH login refuses it.
+	if out=$(as_admin "script -qec 'sudo qhost host confirm $rv_a' /dev/null"); then fail "the open session confirmed a change: $out"; fi
+	printf '%s' "$out" | grep -q 'login' || fail "the refusal of the open session does not name the login: $out"
+	sleep 2
+	out=$(docker exec -u "$admin" "$host" ssh -tt -i "$rv_dir/login" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR "$admin@127.0.0.1" "sudo qhost --output json host confirm $rv_b" </dev/null 2>&1) ||
+		fail "the confirmation in a new SSH login failed: $out"
+	printf '%s' "$out" | tr -d ' \r\n' | grep -q "\"journal_id\":\"$rv_b\"" || fail "the confirmation does not name $rv_b: $out"
+	if docker exec "$host" test -e "/etc/systemd/system/qhost-revert-$rv_b.timer"; then fail "the confirmed change $rv_b still has its timer"; fi
+
+	step 'the root helper takes back the unconfirmed key at its deadline, tells the channel, and the confirmed key stays'
+	wait_for 'the unconfirmed key to be taken back' 150 revert_gone "$rv_user" "$rv_blob_a"
+	wait_for 'the channel of the host to hear of the take-back' 60 hook_has /notify change-taken-back "\\\"journal_id\\\":\\\"$rv_a\\\"" '\"action\":\"user.add-key\"'
+	sleep 5
+	revert_key_present $rv_user "$rv_blob_b" || fail 'the confirmed key was taken back'
+	if hook_has /notify change-taken-back "\\\"journal_id\\\":\\\"$rv_b\\\""; then fail 'the channel heard of the take-back of the confirmed change'; fi
+	if docker exec "$host" test -e "/etc/systemd/system/qhost-revert-$rv_a.timer"; then fail "the order of $rv_a is left after the take-back"; fi
+	out=$(as_admin 'sudo qhost --output json host journal 2>&1') || fail "sudo qhost host journal failed: $out"
+	printf '%s' "$out" | jq -e --arg id "$rv_a" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null ||
+		fail "the journal does not show $rv_a as undone: $out"
+	printf '%s' "$out" | jq -e --arg id "$rv_b" '[.. | objects | select(.id? == $id)][0] | .result == "applied" and ((.confirmed_at // "") != "")' >/dev/null ||
+		fail "the journal does not show $rv_b as applied and confirmed: $out"
+	out=$(as_admin 'qhost audit verify 2>&1') || fail "qhost audit verify failed after the take-back: $out"
+	out=$(qd notify remove e2e-revert --yes) || fail "notify remove e2e-revert failed: $out"
+	as_admin "sed -i '/e2e-revert-login/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$rv_dir'"
+	as_admin "sudo qhost host apply user.delete $rv_user --confirm" >/dev/null || fail "host apply user.delete of $rv_user failed"
+	docker exec "$host" rm -rf /home/$rv_user
+	log "scenario: $rv_a was taken back after its deadline and reported, $rv_b stays after the confirmation in a new SSH login"
 }

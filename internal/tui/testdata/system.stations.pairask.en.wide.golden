@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
+   Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                [ d remove ] [ p pair with a host ] [ n invite station ]
+  STATION  ROLE  KEY FINGERPRINT                                     LAST ACCESS                                        
+  ──────────────────────────────────────────────────────────────────────────────────────                                
+> office   read  SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  2026-10-28 09:30:00                                
+  lab      read  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  never                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Change the host ════════════════════════════════════════════╗                            
+                            ║ ⚠ Pair with the host at 203.0.113.7, port 22, as its control ║                            
+                            ║   station office?                                            ║                            
+                            ║                                                              ║                            
+                            ║ This host connects over SSH with the single-use key of the   ║                            
+                            ║ token and accepts only a host with exactly the key above,    ║                            
+                            ║ otherwise it stops before it sends anything. It then sends   ║                            
+                            ║ the public half of its own permanent key, made on first use, ║                            
+                            ║ and keeps the address, port, host key, id and role if the    ║                            
+                            ║ other host accepts it. No secret is kept. The token works    ║                            
+                            ║ once.                                                        ║                            
+                            ║ Expected host key: ssh-ed25519 SHA256:demoDemoDemo           ║                            
+                            ║ The token ends at 2026-10-30 16:00:42 UTC.                   ║                            
+                            ║ $ sudo qhost control redeem --stdin --output json            ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? help  k actions                                                                                                    1/2

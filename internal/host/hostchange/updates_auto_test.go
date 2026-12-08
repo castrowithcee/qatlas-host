@@ -352,6 +352,18 @@ func TestAutoSetupRefusesMissingPackageWithoutInstall(t *testing.T) {
 	}
 }
 
+func TestAutoSetupRefusesOnADnfHost(t *testing.T) {
+	f := newAutoFixture(t, true)
+	f.write(t, "/etc/os-release", "ID=rocky\nID_LIKE=\"rhel centos fedora\"\n")
+	res, err := f.runner.Apply(t.Context(), ActionUpdatesAutoSetup, AutoSetupArgs(weekdays), nil)
+	if err == nil && res.Entry.Result == ResultApplied {
+		t.Fatalf("applied on a dnf host: %+v", res.Entry)
+	}
+	if len(f.calls) != 0 {
+		t.Errorf("commands ran: %q", f.calls)
+	}
+}
+
 func TestAutoSetupIsTakenBackWhenTheTimeDidNotTake(t *testing.T) {
 	f := newAutoFixture(t, true)
 	f.calendar = "*-*-* 06:00:00" // systemd still reports the default time

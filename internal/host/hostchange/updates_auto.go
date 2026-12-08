@@ -123,7 +123,7 @@ type autoState struct {
 }
 
 func (h AutoHost) backend() (pkgmgr.Backend, error) {
-	be := pkgmgr.Detect(h.Env)
+	be := pkgmgr.DetectAuto(h.Env)
 	if be == nil {
 		return nil, Refusef("%v", pkgmgr.ErrNoAuto)
 	}

@@ -34,9 +34,7 @@ func (m *Model) systemBarActions() []kittui.BarAction {
 	case pageServices:
 		return m.serviceBarActions()
 	case pageUpdates:
-		if m.autoReady() {
-			return []kittui.BarAction{barButton(actEdit, textKeyAutoUpdates)}
-		}
+		return m.updatesBarActions()
 	case pageChanges:
 		return m.changeBarActions()
 	case pageLog:
@@ -58,7 +56,7 @@ func (m *Model) systemBarOpen() bool {
 
 func (m *Model) folderBarActions() []kittui.BarAction {
 	if _, ok := m.changeableFolder(); ok && m.sys.fold.asked != "" {
-		return []kittui.BarAction{barButton(actEdit, textKeyChange)}
+		return []kittui.BarAction{barButton(actEdit, textKeyChange), barButton(actACL, textKeyACL)}
 	}
 	return nil
 }

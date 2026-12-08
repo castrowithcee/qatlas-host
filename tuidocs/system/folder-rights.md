@@ -6,9 +6,10 @@ screens: ["system/folders/rights", "title:title.changefolder"]
 ---
 # Permissions of a folder
 
-The page shows what was read for the marked entry: the real path behind a link, the type, what the owner, the group and everyone else may do, the mode, a note on ACLs and on special bits.
+The page shows what was read for the marked entry: the real path behind a link, the type, what the owner, the group and everyone else may do, the mode, the ACL entries with what each really grants and the default for new files, and a note on special bits. With an ACL, the group level is the upper limit of every entry.
 
 - {edit} opens the form to change a folder. A file cannot be changed here, and nothing inside a .git folder.
+- {acl} opens the form for the access list of the folder.
 - {reload} reads the permissions again.
 - {back} returns to the browser.
 

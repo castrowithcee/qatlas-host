@@ -69,6 +69,8 @@ type Host struct {
 	Root string
 	// Run starts a program with an argument list and no shell; nil starts the real one.
 	Run func(ctx context.Context, name string, args ...string) error
+	// JournalOwner is the user id that owns the journal; 0 in production, tests pass their own user.
+	JournalOwner int
 }
 
 func (h Host) path(p string) string {
@@ -104,6 +106,8 @@ type Plan struct {
 	Instances []string
 	// Leftover are the units of instances removed earlier whose state or configuration the purge deletes.
 	Leftover []string
+	// Orders are the journal ids of the changes whose order to take them back after a deadline the removal deletes.
+	Orders []string
 }
 
 // Empty reports whether nothing is left to do.
@@ -145,7 +149,7 @@ func (p Plan) Sentence() string {
 		s += " The state and configuration of the instances " + strings.Join(p.Leftover, ", ") + " removed earlier are deleted too."
 	}
 	if p.Stations {
-		s += " The system user and group qhost-control of the control stations are deleted, with its home /var/lib/qhost-control that holds " +
+		s += " The open sessions of the control stations are ended, and the system user and group qhost-control of the control stations are deleted, with its home /var/lib/qhost-control that holds " +
 			"their keys, its login entry /usr/local/bin/qhost-control-shell and the rule and directory of its channel /run/qhost-control, " +
 			"so control stations lose their access."
 	}
@@ -156,6 +160,9 @@ func (p Plan) Sentence() string {
 		} else {
 			s += " Its configuration, the user and the group qhost-hook stay."
 		}
+	}
+	if len(p.Orders) > 0 {
+		s += " The timers that would take back the changes " + strings.Join(p.Orders, ", ") + " of the journal after their deadline are stopped and deleted. These changes stay as they are and are not taken back any more; their journal entries note that the deadline ended."
 	}
 	return s + keep + " The stack folders, their data and the containers, and the users, their homes and rootless engines are not touched."
 }
@@ -172,7 +179,8 @@ func (p Plan) Apply(ctx context.Context) error {
 }
 
 // Targets lists every path the removal can delete on a host that has everything, for pages the manpages of
-// the program. It is the only list of what is deleted.
+// the program. With the files of the orders that take a change back after a deadline, which the removal finds by
+// name (roothelper.OrderFiles), it is the only list of what is deleted.
 // instances are the instances of the host; their paths come from deploysetup.
 func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []string {
 	out := append([]string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir}, autoTargets()...)
@@ -319,17 +327,15 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 			reload = true
 		}
 	}
+	if err := h.planOrders(&plan, exists, file); err != nil {
+		return Plan{}, err
+	}
 	for _, p := range []string{hostUnitPath, deployUnitPath, deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath()} {
 		if err := file(p); err != nil {
 			return Plan{}, err
 		}
 	}
-	if found, err := h.planDropIns(&plan, exists, file); err != nil {
-		return Plan{}, err
-	} else if found {
-		reload = true
-	}
-	if err := h.planAutoUpdates(&plan, &reload, exists, file); err != nil {
+	if err := h.planDropIns(&plan, &reload, exists, file); err != nil {
 		return Plan{}, err
 	}
 	if err := file(tmpfilesPath); err != nil {
@@ -370,29 +376,8 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 	if err := file(deploysetup.TemplatePath()); err != nil {
 		return Plan{}, err
 	}
-	var found []string
-	for _, page := range validPages(pages) {
-		p := manDir + "/" + page
-		ok, err := exists(p)
-		if err != nil {
-			return Plan{}, err
-		}
-		if ok {
-			if info, err := os.Lstat(h.path(p)); err != nil || !info.Mode().IsRegular() {
-				return Plan{}, fmt.Errorf("%s is not a regular file; nothing was changed", p)
-			}
-			found = append(found, p)
-		}
-	}
-	if len(found) > 0 {
-		add(fmt.Sprintf("rm the %d manpages qhost.1 and qhost-<command>.1 in %s", len(found), manDir), func(context.Context) error {
-			for _, p := range found {
-				if err := h.removeFile(p); err != nil {
-					return err
-				}
-			}
-			return nil
-		})
+	if err := h.planPages(&plan, pages, exists); err != nil {
+		return Plan{}, err
 	}
 	if err := file(binaryPath); err != nil {
 		return Plan{}, err

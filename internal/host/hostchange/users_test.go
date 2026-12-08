@@ -10,6 +10,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 )
 
 const marker = "hunter-demo-42"
@@ -32,7 +34,7 @@ func sameList(t *testing.T, what string, got, want []string) {
 
 func TestDefaultRegistersTheUserActions(t *testing.T) {
 	sameList(t, "ids", Default().IDs(), []string{
-		"control.remove", "file.copy", "file.create-folder", "file.remove", "file.rename", "file.replace", "file.write", "folder.set-permissions", "group.create", "group.delete", "group.rename", "group.set-members", "service.disable", "service.enable", "service.restart", "service.start", "service.stop", "state.set-aside", "updates.auto-setup", "user.add-groups", "user.add-key", "user.create", "user.create-service", "user.delete", "user.enable", "user.end-processes", "user.lock", "user.remove-groups", "user.remove-key",
+		"control.invite", "control.remove", "file.copy", "file.create-folder", "file.remove", "file.rename", "file.replace", "file.write", "folder.set-acl", "folder.set-permissions", "group.create", "group.delete", "group.rename", "group.set-members", "host.reboot", "packages.refresh", "packages.upgrade", "packages.upgrade-security", "recipe.configure", "recipe.install", "recipe.remove", "recipe.take-over", "service.disable", "service.enable", "service.restart", "service.start", "service.stop", "state.set-aside", "updates.auto-setup", "user.add-groups", "user.add-key", "user.create", "user.create-service", "user.delete", "user.enable", "user.end-processes", "user.lock", "user.remove-groups", "user.remove-key",
 		"user.set-admin", "user.set-docker", "user.set-password", "user.unlock",
 	})
 }
@@ -692,5 +694,44 @@ func TestInversesRefuseANegativeRecordedUID(t *testing.T) {
 		if _, err := def.Inverse(json.RawMessage(state)); err == nil || !strings.Contains(err.Error(), "recorded") || strings.Contains(err.Error(), "cannot be read") {
 			t.Errorf("%s: err %v, want a refusal of the recorded state", id, err)
 		}
+	}
+}
+
+// On the RHEL family the admin group is wheel: the switch adds to and removes from it, and the sentence names it.
+func TestSetAdminUsesTheAdminGroupOfTheSystem(t *testing.T) {
+	old := hostadmin.GroupAdmin
+	hostadmin.GroupAdmin = "wheel"
+	t.Cleanup(func() { hostadmin.GroupAdmin = old })
+	f := newUserFixture(t, 1000)
+	f.group("sudo").name, f.group("sudo").gid = "wheel", 10 // a system group, as on RHEL
+	f.flush()
+	res := f.apply(t, ActionUserSetAdmin, "", "demo-user", "on")
+	sameList(t, "executed", f.calls, []string{"usermod -aG wheel,qhost demo-user"})
+	if !f.member("demo-user", "wheel") || !strings.Contains(res.Entry.Sentence, "groups wheel and qhost") {
+		t.Errorf("%+v", res.Entry)
+	}
+	f.calls = nil
+	f.apply(t, ActionUserSetAdmin, "", "demo-user", "off")
+	sameList(t, "executed", f.calls, []string{"gpasswd -d demo-user wheel", "gpasswd -d demo-user qhost"})
+}
+
+// The admin group of a RHEL system is a system group, yet user.create with the admin switch may use it, and as a
+// further group it stays refused.
+func TestCreateAdminUsesTheAdminGroupOfTheSystem(t *testing.T) {
+	old := hostadmin.GroupAdmin
+	hostadmin.GroupAdmin = "wheel"
+	t.Cleanup(func() { hostadmin.GroupAdmin = old })
+	f := newUserFixture(t, 1000)
+	f.group("sudo").name, f.group("sudo").gid = "wheel", 10
+	f.flush()
+	f.apply(t, ActionUserCreate, createInput(t, marker), "demo-new", "admin")
+	for _, g := range []string{"wheel", "qhost"} {
+		if !f.member("demo-new", g) {
+			t.Errorf("not in %s", g)
+		}
+	}
+	_, err := f.runner.Apply(context.Background(), ActionUserCreate, []string{"demo-two", "group=wheel"}, []byte(createInput(t, marker)))
+	if err == nil || !strings.Contains(err.Error(), "own switch") {
+		t.Errorf("wheel as further group: %v", err)
 	}
 }

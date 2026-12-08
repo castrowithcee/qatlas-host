@@ -2,7 +2,7 @@
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                 [ e automatic updates ]
+                  [ e automatic updates ] [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
   Automatic updates         ╔═ Change the host ════════════════════════════════════════════╗                            
   Not set up. The system's s║ ⚠ Set up automatic updates for only security updates? The    ║them up installs it, after  
   you confirm.              ║   host restarts by itself when an update needs it.           ║                            
@@ -10,8 +10,8 @@
   backup and the deployment.║ The restart stops all services and all stacks of this host.  ║                            
                             ║ A late update run can hit the window of the deployment while ║                            
   The list of packages was r║ it is still running. Runs with sudo, goes into the journal   ║                            
-  This host needs a restart ║ and can be undone.                                           ║t it. Asked for by: linux-  
-  image-demo.               ║ They start sun at 05:00 (UTC), in the place "Updates of the  ║                            
+  This host needs a restart ║ and can be undone.                                           ║rsions keep running. qhost  
+  restarts it by itself only║ They start sun at 05:00 (UTC), in the place "Updates of the  ║mage-demo.                  
                             ║ host" of the schedule.                                       ║                            
   PACKAGE      INSTALLED  AV║ qhost writes three files of its own. Files of the system,    ║                            
   ──────────────────────────║ such as the settings of the package, stay as they are:       ║                            

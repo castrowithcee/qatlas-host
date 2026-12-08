@@ -180,6 +180,7 @@ const (
 	opVault
 	opNotifyFollow
 	opAreas
+	opNetwork
 )
 
 // settingMsg carries the answer of a write. A write answers with the name it concerned, never with a value.
@@ -431,6 +432,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		return nil
 	}
 	s.finish()
+	defer m.noteLabelWarning(s.add)
 	var decided *proposalDone
 	if d, ok := msg.res.(proposalDone); ok {
 		// The answer of approving a proposal is that of the change it applied, with what became of the proposal.

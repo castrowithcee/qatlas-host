@@ -157,8 +157,10 @@ func TestReadAutoWithoutPackageOrBackend(t *testing.T) {
 	if a, err := ReadAuto(context.Background(), env); err != nil || a.Installed || a.Active || !a.Supported {
 		t.Fatalf("%+v, %v", a, err)
 	}
-	env.FS = fstest.MapFS{"etc/os-release": {Data: []byte("ID=arch\n")}}
-	if a, err := ReadAuto(context.Background(), env); err != nil || a.Supported {
-		t.Fatalf("%+v, %v", a, err)
+	for _, osr := range []string{"ID=arch\n", rockyRelease} {
+		env.FS = fstest.MapFS{"etc/os-release": {Data: []byte(osr)}}
+		if a, err := ReadAuto(context.Background(), env); err != nil || a.Supported {
+			t.Fatalf("%s: %+v, %v", osr, a, err)
+		}
 	}
 }

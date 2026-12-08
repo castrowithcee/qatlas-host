@@ -2,7 +2,7 @@
    1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge  [7 ◎ System]            
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                              [ e automatische Updates ]
+                        [ B Host neu starten ] [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
   Automatische Updates                                                                                                  
   Laufen hier schon ohne qhost, über den Dienst des Systems unattended-upgrades. Beim Übernehmen bleibt dieser Dienst in
   Gebrauch, und qhost legt seine eigenen Einstellungen darüber. Dateien des Systems bleiben unverändert.                
@@ -11,7 +11,8 @@
   dem Deployment kommt.                                                                                                 
                                                                                                                         
   Die Paketliste wurde vor 2 Tagen aufgefrischt. Updates, die seitdem erschienen sind, fehlen hier.                     
-  Dieser Host braucht einen Neustart, um bereits installierte Software zu nutzen. qhost startet ihn nicht neu. Verlangt 
+  Dieser Host braucht einen Neustart, um bereits installierte Software zu nutzen. Bis dahin laufen noch die alten       
+  Versionen. qhost startet ihn nur dann von allein neu, wenn die automatischen Updates so eingerichtet sind. Verlangt   
   von: linux-image-demo.                                                                                                
                                                                                                                         
   PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                                           
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-/ Suchen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen                            ↑/↓ Auswählen  1/3
+/ Suchen  e automatische Updates  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen    ↑/↓ Auswählen  1/3

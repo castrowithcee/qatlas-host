@@ -182,3 +182,17 @@ func TestGoldenSystemAutoUpdatesConfirm(t *testing.T) {
 		send(m, "e", "down", "right", "f2")
 	})
 }
+
+// A host whose package manager has no automatic updates yet (dnf) lists its updates and says so, without the setup.
+func TestAutoUpdatesSayUnsupportedOnAPackageManagerWithoutThem(t *testing.T) {
+	m, _ := systemModel(t, i18n.English, wideWidth, 40)
+	m.autoSrc = autoSource(pkgmgr.AutoUpdates{Timers: []pkgmgr.TimerState{}}, nil)
+	toUpdatesPage(t, m, demoUpdates(), nil)
+	if screen := flat(m.render()); !strings.Contains(screen, "cannot set up automatic updates on this system yet") {
+		t.Errorf("the page does not say so:\n%s", screen)
+	}
+	send(m, "e")
+	if m.set.form != nil {
+		t.Error("a form opened on a host without automatic updates")
+	}
+}
