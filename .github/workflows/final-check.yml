@@ -32,8 +32,9 @@ jobs:
       matrix:
         # Every section of scenario_register in e2e/sections.sh must be in a part; TestFinalCheckCoverage
         # enforces it. Cut by local run time: first-setup ~15 min, heal ~12, the others up to 9; proxy-network
-        # has a part of its own so that no other part grows. A part with host runs on the simulated Rocky Linux
-        # host of that release and only sections of scenario_rhel; the test needs every one of them on both
+        # has a part of its own so that no other part grows. crowdsec, a few minutes, joins docker as the other
+        # recipe from a vendor package source that the fakes serve. A part with host runs on the simulated Rocky
+        # Linux host of that release and only sections of scenario_rhel; the test needs every one of them on both
         # releases.
         include:
           - part: unit
@@ -44,7 +45,7 @@ jobs:
           - part: e2e-tui
             sections: tui-sudo access host-key host-tui software packages
           - part: e2e-docker
-            sections: docker
+            sections: docker crowdsec
           - part: e2e-rootless
             sections: rootless tui-proposals
           - part: e2e-sources

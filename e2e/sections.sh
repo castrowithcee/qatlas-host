@@ -34,6 +34,7 @@ host-tui       scenario_ssh_harden
 software       scenario_software
 docker         scenario_docker
 docker         scenario_software_stack
+crowdsec       scenario_crowdsec
 instance       scenario_rootless_instance
 instance       scenario_service_log
 deploy         bind_source
@@ -128,6 +129,7 @@ packages       install
 host-tui       install
 software       install
 docker         install
+crowdsec       install
 instance       install
 deploy         base instance
 proxy-network  deploy
