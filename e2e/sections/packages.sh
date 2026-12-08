@@ -45,7 +45,7 @@ scenario_package_updates() {
 	out=$(as_admin 'sudo qhost --output json host apply packages.upgrade --confirm 2>&1') || fail "packages.upgrade failed: $out"
 	[ "$(package_version qhost-e2e-regular)" = 1.1 ] || fail 'qhost-e2e-regular was not updated'
 	flat=$(packages_listed)
-	printf '%s' "$flat" | grep -q '"updates":\[\]' || fail "host updates still lists updates: $flat"
+	if printf '%s' "$flat" | grep -q '"package":'; then fail "host updates still lists updates: $flat"; fi
 
 	step 'the journal and the action log name both changes and the person behind sudo'
 	out=$(as_admin 'sudo qhost --output json host journal 2>&1') || fail "sudo qhost host journal failed: $out"
