@@ -22,6 +22,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/hookservice"
 	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
+	"github.com/castrowithcee/qatlas-host/internal/selinux"
 	"github.com/castrowithcee/qatlas-host/packaging"
 )
 
@@ -58,6 +59,9 @@ type Host struct {
 	Lstat func(path string) (os.FileInfo, error)
 	// Foreign reports whether a file owner is not the service; nil means any user but the one running the setup.
 	Foreign func(uid uint32) bool
+	// SELinux reads the mode of SELinux and the policy module and installs it; its Root is replaced by Root. The zero
+	// value is the real host.
+	SELinux selinux.Host
 }
 
 // UnitPath is the path of the installed unit on the host.
@@ -182,7 +186,7 @@ func (h Host) Plan(ctx context.Context) (Plan, error) {
 		add("write "+UnitPath()+" (mode 0644)", func(context.Context) error { return h.write(UnitPath(), packaging.DeployUnit) })
 		command("systemctl", "daemon-reload")
 	}
-	if err := h.planFolders(ctx, &plan, hookservice.SystemInstance); err != nil {
+	if err := h.planBeforeStart(ctx, &plan, hookservice.SystemInstance); err != nil {
 		return Plan{}, err
 	}
 	if unitChanged || h.run(ctx, "systemctl", "is-enabled", "--quiet", Service) != nil ||

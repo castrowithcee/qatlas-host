@@ -1,9 +1,14 @@
 #!/bin/sh
 # SELinux check of qhost in a virtual machine: boots the official Rocky Linux cloud image (GenericCloud) of the release
 # $1 (9 or 10) with SELinux enforcing under KVM, installs qhost from a signed test release with its installer, checks
-# that the host service and the deploy service start, updates both with the self-update to a second signed test release,
-# and fails on every SELinux denial of the audit log since the boot. The VM runs the GitHub releases fake of e2e/fakes
-# itself and resolves github.com and api.github.com to it; Docker CE comes from its RHEL repository, as on a real host.
+# that the host service and the deploy service start, binds a stack folder whose stack writes into a bound folder from a
+# container that SELinux confines, updates both services with the self-update to a second signed test release, checks
+# the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
+# of 'qhost doctor' and a login of a control station over SSH, and fails on every SELinux denial of the audit log since
+# the boot. The VM runs the GitHub releases fake of e2e/fakes
+# itself and resolves github.com and api.github.com to it; Docker CE comes from its RHEL repository, as on a real host,
+# with its SELinux support switched on, so that containers run confined (container_t); git comes from the
+# distribution. semanage is not installed by the job: the run shows whether the image with Docker CE has it.
 # Everything runs as root over SSH, so no check depends on the admin group of the distribution.
 #
 #   e2e/selinux-vm.sh 9|10
@@ -19,6 +24,10 @@ root=$(cd "$here/.." && pwd)
 avc_types=AVC,USER_AVC,SELINUX_ERR,USER_SELINUX_ERR
 # Names the test release key that lib/host.sh makes.
 prefix=qhost-selinux-vm
+# The stack folder of the run with its stack web, whose container writes into its bound data folder. The image comes
+# from the public mirror of the Docker library on ECR, whose anonymous pulls are not limited like those of Docker Hub.
+stacks=/srv/stacks
+stack_image=public.ecr.aws/docker/library/busybox:1.36
 
 fail() {
 	printf 'selinux-vm: %s\n' "$*" >&2
@@ -164,13 +173,20 @@ prepare_vm() {
 	[ "$(vm systemctl is-active auditd)" = active ] || fail 'the audit daemon does not run in the VM'
 	log 'installing Docker CE in the VM'
 	vm 'curl -fsSL -o /etc/yum.repos.d/docker-ce.repo https://download.docker.com/linux/rhel/docker-ce.repo &&
-		dnf -y -q install docker-ce docker-ce-cli containerd.io && systemctl enable docker' ||
+		dnf -y -q install docker-ce docker-ce-cli containerd.io git-core &&
+		mkdir -p /etc/docker && printf "{\"selinux-enabled\": true}\n" >/etc/docker/daemon.json && systemctl enable docker' ||
 		fail 'cannot install Docker CE in the VM'
 	if ! vm 'systemctl start docker' 2>/dev/null; then
 		# Docker CE can pull in a newer kernel with the modules it needs, which the running kernel then lacks.
 		log 'Docker does not start on the running kernel; rebooting into the installed one'
 		reboot_vm
 		vm 'systemctl start docker' || fail "Docker does not start in the VM: $(vm 'journalctl --no-pager -n 30 -u docker' 2>&1)"
+	fi
+	vm 'docker info --format "{{.SecurityOptions}}"' | grep -q selinux || fail "Docker runs without its SELinux support: $(vm 'docker info --format "{{.SecurityOptions}}"' 2>&1)"
+	if vm 'command -v semanage' >/dev/null 2>&1; then
+		log "semanage is on the image: $(vm 'rpm -qf "$(command -v semanage)"' 2>&1)"
+	else
+		log 'semanage is not on the image with Docker CE (package policycoreutils-python-utils is not installed)'
 	fi
 	vm 'mkdir -p /certs /srv/releases' || fail 'cannot prepare the releases fake'
 	scp -q -F "$work/ssh_config" "$work/certs/server.crt" "$work/certs/server.key" vm:/certs/ &&
@@ -235,6 +251,7 @@ install_qhost() {
 	printf '%s' "$out" | grep -q '"host_version": *"v0.1.0"' || fail "qhost status does not show the version v0.1.0: $out"
 
 	out=$(vm 'qhost --output json deploy-service setup --confirm --yes 2>&1') || fail "the setup of the deploy service failed: $out"
+	printf '%s' "$out" | grep -q 'semodule --install qhost.cil' || fail "the setup of the deploy service did not install the policy module: $out"
 	printf '%s' "$out" | grep -q '"changed": *true' || fail "the setup of the deploy service reported no change: $out"
 	wait_vm 'the deploy service channel' 30 'ls /run/qhost-deploy | grep -q sock'
 	[ "$(vm systemctl is-active qhost-deploy)" = active ] || fail 'the deploy service is not active'
@@ -258,6 +275,81 @@ self_update() {
 	[ "$(vm systemctl show -p MainPID --value qhost)" != "$hpid" ] || fail 'the update did not restart the host service'
 	[ "$(vm systemctl show -p MainPID --value qhost-deploy)" != "$dpid" ] || fail 'the update did not restart the deploy service'
 	log 'both services run v0.2.0 after the self-update'
+}
+
+# label_type prints the SELinux type of the path $1 in the VM.
+label_type() {
+	vm "stat -c %C '$1'" | cut -d: -f3
+}
+
+# bind_stack binds the stack folder with qhost source add, as an administrator does with sudo: a folder of files with
+# the stack web, whose container writes into its data folder. Under SELinux the preview names the label and the add
+# sets it, so the container, which Docker runs confined, may write there.
+bind_stack() {
+	vm "mkdir -p $stacks/web/data && printf '%s\n' 'services:' '  web:' '    image: $stack_image' \
+		'    command: [\"sh\", \"-c\", \"echo written >/data/written && exec sleep 2147483647\"]' \
+		'    volumes:' '      - ./data:/data' >$stacks/web/compose.yaml" || fail 'cannot write the stack folder'
+	log "stack folder before the add: $(vm "ls -Zd $stacks $stacks/web/data" | tr '\n' ';')"
+	out=$(vm "qhost --output json source add $stacks --yes 2>&1") || fail "source add failed: $out"
+	printf '%s' "$out" | grep -q 'SELinux is enforcing' || fail "the preview of source add does not name SELinux: $out"
+	printf '%s' "$out" | grep -q 'Set the SELinux label of the stack folder: semanage fcontext' ||
+		fail "source add did not set the SELinux label of the stack folder: $out"
+	wait_vm 'the stack to write into its bound folder' 240 "test -s $stacks/web/data/written"
+	label=$(vm 'docker inspect --format "{{.ProcessLabel}}" $(docker ps -q --filter label=com.docker.compose.service=web)') ||
+		fail 'cannot read the label of the container of web'
+	case $label in *:container_t:*) ;; *) fail "the container of web does not run confined as container_t: $label" ;; esac
+	log "the stack web writes into its bound folder from a container labelled $label"
+}
+
+# check_labels requires the policy module qhost, which lets the deploy services start the docker client under
+# NoNewPrivileges, and the permanent rules and the types of the key folder of the control stations, which the update
+# made, and of the stack folder after the update, the files the container made included.
+check_labels() {
+	vm 'command -v semanage' >/dev/null 2>&1 ||
+		fail 'semanage is missing on the image with Docker CE (package policycoreutils-python-utils), so no permanent rule can be set'
+	modules=$(vm 'semodule -l 2>&1') || fail "cannot list the policy modules: $modules"
+	printf '%s\n' "$modules" | grep -qx 'qhost' || fail "the policy module qhost is not loaded: $modules"
+	rules=$(vm 'semanage fcontext -l -C 2>&1') || fail "cannot list the local rules: $rules"
+	printf '%s\n' "$rules" | grep -F '/var/lib/qhost-control/\.ssh(/.*)?' | grep -q ssh_home_t ||
+		fail "the rule of the key folder of the control stations is missing: $rules"
+	printf '%s\n' "$rules" | grep -F "$stacks(/.*)?" | grep -q container_file_t || fail "the rule of the stack folder is missing: $rules"
+	for p in /var/lib/qhost-control/.ssh /var/lib/qhost-control/.ssh/authorized_keys; do
+		[ "$(label_type "$p")" = ssh_home_t ] || fail "$p is not ssh_home_t: $(vm "ls -Zd $p")"
+	done
+	for p in $stacks $stacks/.git $stacks/web $stacks/web/compose.yaml $stacks/web/data $stacks/web/data/written; do
+		[ "$(label_type "$p")" = container_file_t ] || fail "$p is not container_file_t: $(vm "ls -Zd $p")"
+	done
+	log "rules after the update: $(printf '%s\n' "$rules" | grep -e qhost-control -e "$stacks" | tr -s ' ' | tr '\n' ';')"
+}
+
+# check_doctor requires the mode enforcing and no SELinux finding other than ok or info in qhost doctor, for the
+# qhost paths and for the stack folders.
+check_doctor() {
+	vm 'qhost --output json doctor 2>/dev/null; true' >"$work/doctor.json" || fail 'cannot run qhost doctor'
+	python3 -c '
+import json, sys
+rows = json.load(open(sys.argv[1]))
+mine = [r for r in rows if "selinux" in r["id"]]
+bad = [r for r in mine if r["severity"] not in ("ok", "info")]
+mode = [r for r in mine if r["id"] == "selinux.mode" and "enforcing" in (r.get("cause") or "")]
+if bad or not mode or not any(r["id"].startswith("folders-") for r in mine):
+    sys.exit("SELinux findings of qhost doctor: " + json.dumps(mine))
+' "$work/doctor.json" || fail 'qhost doctor does not show SELinux enforcing without findings'
+	log 'qhost doctor shows SELinux enforcing and no SELinux finding'
+}
+
+# check_station_login adds a control station by hand, as long as there is no pairing, and requires that it logs in
+# over SSH as qhost-control and reads the status, so sshd reads its key from the key folder under SELinux.
+check_station_login() {
+	wait_vm 'the channel of the control stations' 30 'ls /run/qhost-control | grep -q sock'
+	vm 'rm -f /root/station /root/station.pub && ssh-keygen -q -t ed25519 -N "" -C qhost-selinux-vm-station -f /root/station &&
+		printf "restrict,command=\"/usr/local/bin/qhost control serve selinux-vm\" %s\n" "$(cut -d " " -f 1,2 /root/station.pub)" \
+		>>/var/lib/qhost-control/.ssh/authorized_keys' || fail 'cannot add the station'
+	out=$(vm 'printf "{\"v\":1,\"question\":\"status\"}\n" | ssh -i /root/station -o BatchMode=yes -o IdentitiesOnly=yes \
+		-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10 qhost-control@127.0.0.1 2>&1') ||
+		fail "the station cannot log in over SSH: $out"
+	printf '%s' "$out" | tr -d ' \n' | grep -q '"ok":true' || fail "the station does not read the status over SSH: $out"
+	log 'a control station logs in over SSH as qhost-control and reads the status'
 }
 
 check_avc() {
@@ -311,5 +403,9 @@ boot
 prepare_vm
 check_avc_detection
 install_qhost
+bind_stack
 self_update
+check_labels
+check_doctor
+check_station_login
 check_avc
