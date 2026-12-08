@@ -4,7 +4,7 @@ keywords: [Stack-Details, Versionen, Backups, Webhooks, Freigaben, Update-Regeln
 ---
 # Stack-Details
 
-Die Details sind die Ansicht eines Stacks, kein Bereich. Sie zeigen den Stack, den du in Stacks mit {enter} oder in Container und Läufe mit {stackdetail} gewählt hast: seinen Modus, Zustand und seine Befunde, dann je ein Feld für Image-Versionen, Container, Changelog, Major, Secrets, Webhooks, Freigaben, Backups, Größe, Letzte Läufe und Funktionen. Markierungen über den Feldern zeigen, solange sie zutreffen, einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung und übersprungene Versionen. Die Zeile Letztes Fenster nennt das Ergebnis des letzten Wartungsfensters für den Stack mit Zeit, dem Grund eines Überspringens und den Fenstern in Folge, die übersprungen wurden. Sie fehlt, bis ein Fenster dem Stack ein Ergebnis gegeben hat.
+Die Details sind die Ansicht eines Stacks, kein Bereich. Sie zeigen den Stack, den du in Stacks mit {enter} oder in Container und Läufe mit {stackdetail} gewählt hast: seinen Modus, Zustand und seine Befunde, dann je ein Feld für Image-Versionen, Container, Netz, Changelog, Major, Secrets, Webhooks, Freigaben, Backups, Größe, Letzte Läufe und Funktionen. Markierungen über den Feldern zeigen, solange sie zutreffen, einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung und übersprungene Versionen. Die Zeile Letztes Fenster nennt das Ergebnis des letzten Wartungsfensters für den Stack mit Zeit, dem Grund eines Überspringens und den Fenstern in Folge, die übersprungen wurden. Sie fehlt, bis ein Fenster dem Stack ein Ergebnis gegeben hat.
 
 - {up}, {down}, {pageup}, {pagedown}, {first} und {last} blättern, und {up} ganz oben führt zur Unterreiter-Zeile. {reload} liest alles neu. {back} führt zurück in den Bereich, aus dem du sie geöffnet hast.
 
@@ -22,6 +22,7 @@ In der Übersicht öffnen diese Tasten ein Formular, eine Liste oder eine Frage.
 - {cancelrun} bricht den laufenden Lauf des Stacks nach einer Frage ab. Es wird nur angeboten, solange ein Lauf läuft.
 - {rollback} geht auf den Stand vor dem letzten Update zurück. Es braucht einen erfolgreichen Update-Lauf.
 - {promote} übernimmt die Versionen eines anderen Stacks.
+- {netjoin}, {netleave} und {netadopt} verwalten den Beitritt eines Dienstes zum Proxy-Netz. Sie wirken, wo das Feld Netz einen Zustand zeigt, auf den sie wirken.
 - {hookadd} und {hookremove} verwalten Webhooks. Sie wirken, sobald ein Webhook-Empfänger eingerichtet ist.
 - {grantadd} und {grantremove} verwalten Freigaben.
 - {containerlogs} öffnet das Log der Container und {files} die Dateien des Stack-Ordners.

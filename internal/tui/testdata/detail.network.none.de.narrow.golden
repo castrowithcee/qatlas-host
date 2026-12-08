@@ -1,0 +1,47 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
+────────────────────────────────────────────────────────
+     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
+  demo-stack                                            
+                                                        
+  Modus    automatisch                                  
+  Zustand  deployt                                      
+  Befunde  1 Warnung                                    
+                                                        
+╭─ Image-Versionen ────────────────────────────────────╮
+│ APP_VERSION  example/app                             │
+│   1.4.2 -> 1.5.0  Update verfügbar                   │
+╰──────────────────────────────────────────────────────╯
+╭─ Container ──────────────────────────────────────────╮
+│ Keine Container dieses Stacks.                       │
+╰──────────────────────────────────────────────────────╯
+╭─ Netz ───────────────────────────────────────────────╮
+│ Kein Beitritt: Kein Dienst dieses Stacks teilt ein   │
+│ Netz mit dem Reverse-Proxy.                          │
+╰──────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.0                          │
+│   Quelle example/app                                 │
+│   1.5.0  Spring release  2026-10-29                  │
+│     Adds a dark theme.                               │
+│                                                      │
+│     - faster start                                   │
+│     - fixes the upload limit                         │
+│   1.4.3  2026-10-20                                  │
+│     Fixes a crash on empty input.                    │
+│   mehr unter https://example.invalid/app/releases    │
+╰──────────────────────────────────────────────────────╯
+╭─ Geheimnisse ────────────────────────────────────────╮
+│ API_SIGNING_KEY                                      │
+│ DB_PASSWORD                                          │
+╰──────────────────────────────────────────────────────╯
+╭─ Webhooks ───────────────────────────────────────────╮
+│ Kein Webhook-Empfänger eingerichtet. Richte ihn      │
+│ unter Einstellungen, Webhooks ein.                   │
+╰──────────────────────────────────────────────────────╯
+╭─ Freigaben ──────────────────────────────────────────╮
+│ Eine Freigabe gilt für den Benutzer und für jeden    │
+│ Agenten, der unter seinem Konto arbeitet.            │
+│ Keine Freigaben für diesen Stack.                    │
+R Neu laden  q Beenden  ? Hilfe  k Aktionen             

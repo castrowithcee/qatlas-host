@@ -180,6 +180,7 @@ const (
 	opVault
 	opNotifyFollow
 	opAreas
+	opNetwork
 )
 
 // settingMsg carries the answer of a write. A write answers with the name it concerned, never with a value.
