@@ -270,7 +270,7 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 					return err
 				}
 			}
-			return applyChange(c, program, secrets, append([]string{action}, args...), unconfirmed)
+			return applyChange(c, program, secrets, append([]string{action}, args...), 0, unconfirmed)
 		},
 	}
 	if settings {

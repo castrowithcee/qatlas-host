@@ -51,6 +51,8 @@ type alertsRead struct {
 type alertState struct {
 	alertsRead
 	reading bool
+	// src reads them; nil reads nothing, as in tests.
+	src func(context.Context) alertsRead
 }
 
 type alertsMsg struct{ alertsRead }
@@ -73,7 +75,7 @@ func readAlertsFrom(alerts HostAlerts) func(context.Context) alertsRead {
 
 // readAlerts reads both off the event loop; it stays idle where no source is set or a read is under way.
 func (m *Model) readAlerts() tea.Cmd {
-	src, ctx := m.alertsSrc, m.ctx
+	src, ctx := m.alerts.src, m.ctx
 	if src == nil || m.alerts.reading {
 		return nil
 	}

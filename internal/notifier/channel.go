@@ -52,6 +52,10 @@ const (
 	// EventRebootRequired is the host asking for a restart that finishes its updates. Only the channels of the host
 	// select it, see HostEvents; it comes from the host service once for each time the host starts.
 	EventRebootRequired = "reboot-required"
+	// EventChangeTakenBack is a change of the host that the root helper took back because nobody confirmed it before
+	// its deadline, or tried to and failed (CauseRevertFailed). Only the channels of the host select it; it comes
+	// at once from the host service when the root helper reports the take-back.
+	EventChangeTakenBack = "change-taken-back"
 	// EventOOMKilled is a process the kernel ended because the memory was full, EventServiceFailed a system service
 	// that went into the failed state and EventServiceRecovered one that is no longer failed. They are events of
 	// the host as well, sent at once, see urgentEvents.
@@ -80,6 +84,8 @@ const (
 	// CauseKernel is a reboot-required event whose reason is a newer installed kernel than the running one, with no
 	// package named.
 	CauseKernel = "kernel"
+	// CauseRevertFailed is a change-taken-back event whose take-back did not succeed: the change may still stand.
+	CauseRevertFailed = "revert-failed"
 )
 
 // AllEvents lists every event in the order settings and answers show them.
@@ -87,7 +93,7 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
-var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventOOMKilled, EventServiceFailed, EventServiceRecovered)
+var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered)
 
 // The security of an SMTP channel.
 const (
@@ -184,7 +190,7 @@ func KeyName(channel string) string { return "notify." + channel + ".key" }
 // means all.
 func NormalizeEvents(events []string) ([]string, error) { return normalizeEvents(events, AllEvents) }
 
-// NormalizeHostEvents is NormalizeEvents for a channel of the host, which can also select the events of the host.
+// NormalizeHostEvents is NormalizeEvents for a channel of the host, which can also select the events of the host itself.
 func NormalizeHostEvents(events []string) ([]string, error) {
 	return normalizeEvents(events, HostEvents)
 }

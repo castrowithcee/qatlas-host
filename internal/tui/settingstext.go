@@ -156,6 +156,7 @@ const (
 	textEventCheckFailed      kittui.TextID = "event.checkfailed"
 	textEventPatchAvailable   kittui.TextID = "event.patchavailable"
 	textEventRebootRequired   kittui.TextID = "event.rebootrequired"
+	textEventChangeTakenBack  kittui.TextID = "event.changetakenback"
 	textEventOOMKilled        kittui.TextID = "event.oomkilled"
 	textEventServiceFailed    kittui.TextID = "event.servicefailed"
 	textEventServiceRecovered kittui.TextID = "event.servicerecovered"
@@ -464,6 +465,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventCheckFailed:      "check-failed",
 		textEventPatchAvailable:   "patch-available",
 		textEventRebootRequired:   "reboot-required",
+		textEventChangeTakenBack:  "change-taken-back",
 		textEventOOMKilled:        "oom-killed",
 		textEventServiceFailed:    "service-failed",
 		textEventServiceRecovered: "service-recovered",
@@ -775,6 +777,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventCheckFailed:      "check-failed",
 		textEventPatchAvailable:   "patch-available",
 		textEventRebootRequired:   "reboot-required (Neustart nötig)",
+		textEventChangeTakenBack:  "change-taken-back (Änderung zurückgenommen)",
 		textEventOOMKilled:        "oom-killed (Speicher voll, Programm beendet)",
 		textEventServiceFailed:    "service-failed (Dienst fehlgeschlagen)",
 		textEventServiceRecovered: "service-recovered (Dienst läuft wieder)",

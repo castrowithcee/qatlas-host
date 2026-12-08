@@ -60,6 +60,8 @@ type Options struct {
 	HostStorage HostStorage
 	// HostAlerts reads the processes the kernel ended for lack of memory for the Overview; nil leaves them out.
 	HostAlerts HostAlerts
+	// Orders reads the changes that wait for a confirmation before their deadline; nil leaves the notice out.
+	Orders OpenOrders
 }
 
 // PrefsSchema is what the preferences file of the interface may hold.
@@ -91,7 +93,7 @@ func Run(opts Options) error {
 	m, err := newModel(config{ctx: ctx, backend: opts.Backend, folders: opts.Folders, deploy: opts.Deploy, lang: uiprefs.Language(opts.Prefs.Language),
 		theme: opts.Prefs.Theme, profile: profile, charset: kittui.DetectCharsetMode(env),
 		start: kittui.AreaID(opts.Prefs.Start), loc: time.Local, warnings: opts.PrefsWarnings, mouse: opts.Prefs.MouseEnabled,
-		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage, sudo: opts.Sudo})
+		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage, orders: opts.Orders, sudo: opts.Sudo})
 	if err != nil {
 		return err
 	}
@@ -100,7 +102,7 @@ func Run(opts Options) error {
 		m.usage.sample = s.Sample
 	}
 	m.rebootSrc = readRebootNeeded
-	m.alertsSrc = readAlertsFrom(opts.HostAlerts)
+	m.alerts.src = readAlertsFrom(opts.HostAlerts)
 	if opts.In != nil {
 		// A command that takes the screen over, such as sudo asking for the password, reads the real terminal.
 		m.root.in = opts.In

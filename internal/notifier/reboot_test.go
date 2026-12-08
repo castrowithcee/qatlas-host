@@ -47,10 +47,10 @@ func TestHostChannelWithAllEventsGetsRebootRequiredOnUpdate(t *testing.T) {
 	}
 }
 
-func TestHostChannelOfFormat2GetsTheAlertEventsOnUpdate(t *testing.T) {
+func TestHostChannelOfFormat3GetsTheAlertEventsOnUpdate(t *testing.T) {
 	dir := t.TempDir()
-	old := strings.Replace(oldAll, "]", `,"reboot-required"]`, 1)
-	doc := strings.Replace(channelsDoc("2"), oldAll, old, 1)
+	old := strings.Replace(oldAll, "]", `,"reboot-required","change-taken-back"]`, 1)
+	doc := strings.Replace(channelsDoc("3"), oldAll, old, 1)
 	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(doc), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -67,7 +67,7 @@ func TestHostChannelOfFormat2GetsTheAlertEventsOnUpdate(t *testing.T) {
 }
 
 func TestAlertEventsAreUrgentAndOnlyForChannelsOfTheHost(t *testing.T) {
-	for _, e := range alertEvents {
+	for _, e := range format4Events {
 		if !slices.Contains(urgentEvents, e) || slices.Contains(AllEvents, e) || !slices.Contains(HostEvents, e) {
 			t.Errorf("%s: urgent %v, instance %v, host %v", e, slices.Contains(urgentEvents, e), slices.Contains(AllEvents, e), slices.Contains(HostEvents, e))
 		}
@@ -131,7 +131,7 @@ func TestHostSettingsWithRebootRequiredAreRefusedByTheFormerFormat(t *testing.T)
 	var doc struct {
 		Schema int `json:"schema"`
 	}
-	if err := json.Unmarshal(raw, &doc); err != nil || doc.Schema != 3 || !strings.Contains(string(raw), EventRebootRequired) {
+	if err := json.Unmarshal(raw, &doc); err != nil || doc.Schema != 4 || !strings.Contains(string(raw), EventRebootRequired) {
 		t.Fatalf("schema %d, %v, %s", doc.Schema, err, raw)
 	}
 	// The former release read format 1 only.

@@ -37,6 +37,7 @@ type ovData struct {
 	cards    []ovCard
 	services []ovLine
 	hints    []ovLine
+	reverts  []ovLine
 	runs     []ovLine
 }
 
@@ -132,6 +133,7 @@ func (m *Model) overviewData() ovData {
 	d.services = m.overviewServices()
 	d.hints = m.overviewHints(rows)
 	d.runs = m.overviewRunLines()
+	d.reverts = m.revertLines()
 	return d
 }
 

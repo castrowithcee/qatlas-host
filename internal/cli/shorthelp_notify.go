@@ -23,7 +23,7 @@ Example:
 	"notify add": `add stores a channel. A name has 1 to 32 characters: lowercase letters, digits or '-', starting with a letter.
 
 - --type is webhook, slack, telegram or smtp. Webhook and slack take no settings; telegram takes --chat-id and optionally --base-url; smtp takes --host, --from and --to, optionally --port, --security and --user.
-- --events takes a comma list of succeeded, failed, rolled-back, rollback-failed, not-ready, ready, container-failed, recovered, recovery-failed, update-available, patch-available and check-failed, and for a channel of the host also reboot-required, oom-killed, service-failed and service-recovered; without it the channel receives all of them.
+- --events takes a comma list of succeeded, failed, rolled-back, rollback-failed, not-ready, ready, container-failed, recovered, recovery-failed, update-available, patch-available and check-failed, and for a channel of the host also reboot-required, change-taken-back, oom-killed, service-failed and service-recovered; without it the channel receives all of them.
 - --immediate-events sets events the channel gets at once, in addition to rollback-failed and recovery-failed, which always go at once; the channel collects its other events for 5 minutes from the first one and sends them as one table (a webhook gets each event at once). --digest-wait is accepted and ignored. list shows the immediate events.
 - --send-logs adds the last 10 log lines of each container that was not ready to rolled-back and rollback-failed. WARNING: a password or token the application prints itself is not replaced and leaves the host. Without it no log line is sent.
 - Secret parts are never an argument: they are asked for without echo, or piped on standard input.

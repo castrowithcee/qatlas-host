@@ -17,7 +17,7 @@ func TestHostChannelsFileOfANewerFormatIsAFindingWithoutARepair(t *testing.T) {
 
 	f.write(channelsFile, []byte(`{"schema":99,"channels":[]}`), 0o600)
 	got := f.want("host-stored.var-lib-qhost-notify-channels-json", kit.SeverityError)
-	if got.Subject != channelsFile || !strings.Contains(got.Cause, "format number 99") || !strings.Contains(got.Cause, "reads 3") {
+	if got.Subject != channelsFile || !strings.Contains(got.Cause, "format number 99") || !strings.Contains(got.Cause, "reads 4") {
 		t.Errorf("finding %+v", got)
 	}
 	// The action that sets a state file aside does not reach the state directory of the host service.
@@ -31,7 +31,7 @@ func TestHostChannelsFileIsReadThroughTheServiceWithoutRoot(t *testing.T) {
 	a := f.asAdmin()
 	a.answers["host state.check"] = func(result any) error {
 		*result.(*control.StateCheckResult) = control.StateCheckResult{Refusals: []control.StateRefusal{
-			{File: channelsFile, Kind: control.StateRefusalFormat, Field: "schema", Found: 99, Present: true, Expected: 3}}}
+			{File: channelsFile, Kind: control.StateRefusalFormat, Field: "schema", Found: 99, Present: true, Expected: 4}}}
 		return nil
 	}
 	got := f.want("host-stored.var-lib-qhost-notify-channels-json", kit.SeverityError)

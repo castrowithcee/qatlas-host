@@ -29,6 +29,9 @@ type Event struct {
 	Items []Item
 	// Patches are the services with a patch, for EventPatchAvailable.
 	Patches []PatchItem
+	// Action, Sentence and JournalID name the change of the host for EventChangeTakenBack: the action, the sentence
+	// of the change that was taken back and its journal ID. Time is when the take-back ended.
+	Action, Sentence, JournalID string
 	// Packages are the packages that ask for the restart, for EventRebootRequired, when the system names them.
 	Packages []string
 	// Unit is the system service of EventServiceFailed, EventServiceRecovered and, when the kernel names it,
@@ -92,6 +95,10 @@ type body struct {
 	Items        []Item `json:"items,omitempty"`
 	// Patches is set on patch-available.
 	Patches []PatchItem `json:"patches,omitempty"`
+	// Action, Sentence and JournalID are set on change-taken-back.
+	Action    string `json:"action,omitempty"`
+	Sentence  string `json:"sentence,omitempty"`
+	JournalID string `json:"journal_id,omitempty"`
 	// Packages is set on reboot-required.
 	Packages []string `json:"packages,omitempty"`
 	// Unit and Program are set on oom-killed, service-failed and service-recovered.
@@ -275,6 +282,8 @@ func webhookBody(ev Event) body {
 	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Instance: ev.Instance, Items: ev.Items, Patches: ev.Patches, Packages: ev.Packages, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
 		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction}
 	switch ev.Type {
+	case EventChangeTakenBack:
+		b.Action, b.Sentence, b.JournalID, b.At = ev.Action, ev.Sentence, ev.JournalID, utc(ev.Time)
 	case EventOOMKilled, EventServiceFailed, EventServiceRecovered:
 		b.Unit, b.Program = ev.Unit, ev.Program
 		if !ev.Since.IsZero() {

@@ -2,6 +2,7 @@ package tui
 
 import (
 	"slices"
+	"strings"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -13,7 +14,7 @@ import (
 func (m *Model) syncOverview() tea.Cmd {
 	var cmds []tea.Cmd
 	if show := m.area == areaOverview; show && !m.ov.visible {
-		cmds = append(cmds, m.readContainers(), m.readHostProposalsOnce(), m.readAlerts())
+		cmds = append(cmds, m.readContainers(), m.readHostProposalsOnce(), m.readAlerts(), m.readRevert())
 		m.ov.visible = true
 	} else if !show {
 		m.ov.visible = false
@@ -36,9 +37,9 @@ func (m *Model) overviewTick() tea.Cmd {
 		return nil
 	}
 	if m.pushing() {
-		return tea.Batch(m.readHostProposalsOnce(), m.readAlerts())
+		return tea.Batch(m.readHostProposalsOnce(), m.readAlerts(), m.readRevert())
 	}
-	return tea.Batch(m.readContainers(), m.readHostProposalsOnce(), m.readAlerts())
+	return tea.Batch(m.readContainers(), m.readHostProposalsOnce(), m.readAlerts(), m.readRevert())
 }
 
 // neighbour is the item next to the selected one in the direction (dx, dy), or -1: the nearest row for a vertical
@@ -100,6 +101,9 @@ func (m *Model) overviewKey(id kittui.ActionID) (tea.Cmd, bool) {
 // for the overview again.
 func (m *Model) overviewOpen() tea.Cmd {
 	it := m.ov.items[m.ov.idx]
+	if id, ok := strings.CutPrefix(it.key, "revert:"); ok {
+		return m.revertOpen(id)
+	}
 	if it.stack.name != "" {
 		if id, ok := m.stackOf(it.stack.engine, it.stack.name); ok {
 			return m.open(id)

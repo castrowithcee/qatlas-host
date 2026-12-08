@@ -73,7 +73,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.HostLogListCommand, auditlog.OperationLogRead, control.ClassRead, s.logList},
 		{control.HostLogVerifyCommand, auditlog.OperationLogRead, control.ClassRead, s.logVerify},
 		// The sudo call that made the change is the proof, so only root may report one.
-		{control.HostRecordCommand, auditlog.OperationHostChange, control.ClassChange, hostRecord},
+		{control.HostRecordCommand, auditlog.OperationHostChange, control.ClassChange, s.hostRecord},
 		{control.HostLocalCommand, auditlog.OperationHostLocal, control.ClassChange, hostLocal},
 		{control.HostCommandsSetCommand, auditlog.OperationProposalCommands, control.ClassChange, s.commandsSet},
 		{control.HostCommandsStatusCommand, auditlog.OperationProposalRead, control.ClassRead, s.commandsStatus},
@@ -181,13 +181,13 @@ const (
 // hostRecord turns a host.record request into the entry it leaves: the human behind sudo as its client, the
 // change, and the error code of a change that did not stand. Everything it takes is a fixed word or an
 // identifier checked against its form.
-func hostRecord(c *call) (any, error) {
+func (s *server) hostRecord(c *call) (any, error) {
 	var a control.HostRecordArgs
 	if err := json.Unmarshal(c.args, &a); err != nil {
 		return nil, badRequest()
 	}
 	change := auditlog.Host{ActionID: a.Action, JournalID: a.JournalID, UndoOf: a.UndoOf, ProposalID: a.ProposalID}
-	if change.Validate() != nil {
+	if change.Validate() != nil || a.Deadline && a.UndoOf == "" {
 		return nil, badRequest()
 	}
 	var code string
@@ -202,6 +202,9 @@ func hostRecord(c *call) (any, error) {
 	}
 	// The request is served either way; the entry of a change that did not stand carries the code.
 	c.change, c.changeUID, c.changeCode = &change, a.SudoUID, code
+	if a.Deadline {
+		s.reportTakeBack(a)
+	}
 	return struct{}{}, nil
 }
 
