@@ -34,10 +34,17 @@ RUN apt-get update \
 # tailscale, stands in for the client of Tailscale, whose package source cannot be reached: a script that answers
 # 'status --json' from a state file (NeedsLogin unless the file says Running) with made-up values, and a unit that
 # only sleeps. It is not installed either; the recipe tailscale installs it.
+# The packages of the recipe fail2ban sit there too, not installed: only those the image lacks are downloaded, so
+# no installed package gets an update, and with the recommendations, as apt installs them.
 RUN set -eu; \
 	arch=$(dpkg --print-architecture); \
 	repo=/srv/e2e-apt; old=/var/lib/qhost-e2e/old; \
 	mkdir -p "$repo/pool/security" "$repo/pool/updates" "$old"; \
+	cache=/tmp/qhost-e2e-debs; mkdir -p "$cache/partial"; chown _apt "$cache/partial"; \
+	apt-get update -qq; \
+	apt-get install -qq -y --download-only -o "Dir::Cache::archives=$cache" fail2ban python3-systemd nftables >/dev/null; \
+	mv "$cache"/*.deb "$repo/pool/updates/"; \
+	rm -rf "$cache" /var/lib/apt/lists/*; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
 		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates" "qhost-e2e-recipe 1.0 $repo/pool/updates" \
 		"restic 0.14.0 $repo/pool/updates" "borgbackup 1.2.4 $repo/pool/updates" \

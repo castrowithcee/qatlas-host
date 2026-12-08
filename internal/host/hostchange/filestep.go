@@ -110,7 +110,7 @@ func openDirNoFollow(path string) (int, error) {
 		next, err := openDirAt(fd, part, cur)
 		unix.Close(fd)
 		if errors.Is(err, errNoEntry) {
-			return -1, Refusef("the folder %s does not exist", cur)
+			return -1, missingFolderError{&RefusedError{Msg: fmt.Sprintf("the folder %s does not exist", cur)}}
 		}
 		if err != nil {
 			return -1, err
@@ -119,6 +119,11 @@ func openDirNoFollow(path string) (int, error) {
 	}
 	return fd, nil
 }
+
+// missingFolderError is the refusal for an absent folder, told apart so that a caller can treat it as an absent file.
+type missingFolderError struct{ *RefusedError }
+
+func (e missingFolderError) Unwrap() error { return e.RefusedError }
 
 func openDirAt(dir int, name, path string) (int, error) {
 	var st unix.Stat_t

@@ -1,0 +1,11 @@
+# Written by qhost. Changes here are overwritten the next time qhost applies its settings.
+# Other files and jails of fail2ban are not touched by qhost.
+
+[sshd]
+enabled = {{if eq .sshd "on"}}true{{else}}false{{end}}
+banaction = nftables-multiport
+backend = systemd
+bantime = {{.bantime}}
+findtime = {{.findtime}}
+maxretry = {{.maxretry}}
+ignoreip = 127.0.0.1/8 ::1{{with index . "ignoreip"}} {{.}}{{end}}
