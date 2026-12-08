@@ -99,9 +99,10 @@ func slicesIndex(s []string, v string) int {
 
 func demoRecipe(root string) recipe.Recipe {
 	return recipe.Recipe{
-		Name:    "demo-tool",
-		Title:   recipe.Text{EN: "Demo tool", DE: "Demo-Werkzeug"},
-		Summary: recipe.Text{EN: "A demo.", DE: "Ein Demo."},
+		Name:     "demo-tool",
+		Title:    recipe.Text{EN: "Demo tool", DE: "Demo-Werkzeug"},
+		Summary:  recipe.Text{EN: "A demo.", DE: "Ein Demo."},
+		Backends: []string{"apt"},
 		Settings: []recipe.Setting{
 			{Key: "mode", Kind: tui.FieldChoice, Choices: []string{"quiet", "loud"}, Default: "quiet",
 				Label: recipe.Text{EN: "Mode", DE: "Modus"}, Help: recipe.Text{EN: "Mode.", DE: "Modus."}},
@@ -143,6 +144,13 @@ func newRecipeWorld(t *testing.T) *recipeWorld {
 	env := pkgmgr.Env{
 		FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}},
 		Run: func(_ context.Context, name string, args ...string) ([]byte, error) {
+			if name == "rpm" {
+				var out string
+				for p, v := range w.installed {
+					out += p + " " + v + "\n"
+				}
+				return []byte(out), nil
+			}
 			pkg := args[len(args)-1]
 			if v, ok := w.installed[pkg]; ok {
 				return []byte("install ok installed\t" + v), nil
@@ -382,7 +390,7 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 	}
 	w := newRecipeWorld(t)
 	r := NewRegistry()
-	env := pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}
+	env := pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\nVERSION_CODENAME=bookworm\n")}}}
 	if err := RegisterRecipeActions(r, RecipeHost{Env: env, Recipes: shipped}); err != nil {
 		t.Fatal(err)
 	}
@@ -405,13 +413,16 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 	check(w.runner.Registry, w.recipe.Name)
 }
 
-// isBlockCommand reports whether c is what a block of a recipe runs: a file or state step of qhost, a systemctl
+// isBlockCommand reports whether c is what a block of a recipe runs: a file, state or sign-out step of qhost, the sign-in of the TailscaleUp block, a systemctl
 // verb for a service block, or the non-interactive apt-get line of the package manager layer.
 func isBlockCommand(c Command) bool {
 	const aptHead = "env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get"
 	switch {
 	case c.Builtin:
-		return c.Argv[0] == stepFileWrite || c.Argv[0] == stepRecipeState
+		return c.Argv[0] == stepFileWrite || c.Argv[0] == stepRecipeState || c.Argv[0] == stepTailscaleLogout
+	case c.Argv[0] == "tailscale":
+		// the TailscaleUp block: the key comes on standard input, never as an argument
+		return strings.Join(c.Argv[:3], " ") == "tailscale up --auth-key=file:/dev/stdin" && len(c.Secret) > 0
 	case c.Argv[0] == "systemctl":
 		return slicesContains([]string{"enable", "disable", "try-restart"}, c.Argv[1])
 	}
@@ -504,5 +515,34 @@ func TestRecipeEntryCarriesTheJournalIDsOfItsWriters(t *testing.T) {
 	take := w2.mustApply(ActionRecipeTakeOver, "demo-tool")
 	if got := w2.state().Recipes["demo-tool"].Journal; len(got) != 1 || got[0] != take.Entry.ID {
 		t.Fatalf("after take-over %v, want %s", got, take.Entry.ID)
+	}
+}
+
+// onRocky turns the invented host into one of the RHEL family: the package manager is dnf and rpm lists
+// what is installed.
+func (w *recipeWorld) onRocky() {
+	w.env.FS.(fstest.MapFS)["etc/os-release"] = &fstest.MapFile{Data: []byte("ID=rocky\nID_LIKE=\"rhel centos fedora\"\n")}
+}
+
+func TestRecipeInstallIsRefusedOnDnfBeforeAnyChange(t *testing.T) {
+	w := newRecipeWorld(t)
+	w.onRocky()
+	_, err := w.apply(ActionRecipeInstall, "demo-tool")
+	if err == nil || !strings.Contains(err.Error(), "not in the package sources of this system") || !strings.Contains(err.Error(), "EPEL") {
+		t.Fatalf("install on dnf: %v", err)
+	}
+	if len(w.calls) != 0 || len(w.installed) != 0 {
+		t.Fatalf("install on dnf changed something: %v %v", w.calls, w.installed)
+	}
+}
+
+func TestRecipeTakeOverStaysPossibleOnDnf(t *testing.T) {
+	w := newRecipeWorld(t)
+	w.onRocky()
+	w.installed["demo-tool"], w.installed["demo-lib"] = "0.9-1", "0.9-1"
+	w.sd.units[demoUnit] = [2]string{"active", "enabled"}
+	w.mustApply(ActionRecipeTakeOver, "demo-tool")
+	if e := w.state().Recipes["demo-tool"]; e.Origin != recipe.OriginTakenOver {
+		t.Fatalf("%+v", e)
 	}
 }

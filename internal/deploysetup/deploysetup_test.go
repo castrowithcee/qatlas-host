@@ -248,7 +248,7 @@ func TestSetupRestartsNothingForAnUnchangedRunningService(t *testing.T) {
 func TestSetupNeedsTheGroupDocker(t *testing.T) {
 	f := newFakeHost(t, "root:x:0:\nqhost:x:997:\n", basePasswd)
 	_, err := f.host.Plan(context.Background())
-	if err == nil || !strings.Contains(err.Error(), "group docker") {
+	if err == nil || !strings.Contains(err.Error(), "group docker") || !strings.Contains(err.Error(), "qhost software install docker") {
 		t.Fatalf("err = %v", err)
 	}
 	if len(f.calls) != 0 {

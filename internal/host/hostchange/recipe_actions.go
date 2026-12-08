@@ -126,6 +126,11 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
+	if be := pkgmgr.BackendName(a.env); be != "" && !rec.InstallableOn(be) {
+		return Plan{}, Refusef("%s cannot be installed on this system: its package is not in the package sources of this system "+
+			"(on RHEL, Rocky Linux and AlmaLinux it is only in EPEL, which qhost does not set up). "+
+			"Install it yourself, then take it over with qhost software take-over %s", rec.Name, rec.Name)
+	}
 	run := &recipeRun{}
 	var parts []recipePart
 	for _, s := range rec.Steps {
@@ -146,6 +151,9 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 		if d.Entry != nil && !d.Stale {
 			return Refusef("%s is led by qhost already", rec.Name)
 		}
+		if d.Status == recipe.Foreign {
+			return Refusef("%s is there already: take it over instead of installing it again", rec.Name)
+		}
 		return nil
 	})
 	return composePlan(describe(rec, "Install", values, "", parts), guard, parts), nil
@@ -157,7 +165,7 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		p, err := a.pkgInstallPart(st.Names, run)
 		return []recipePart{p}, err
 	case recipe.Source:
-		files, err := fileParts(rec, s, pkgmgr.BackendName(a.env), values, true)
+		files, err := fileParts(rec, s, pkgmgr.BackendName(a.env), a.withHost(values), true)
 		if err != nil {
 			return nil, err
 		}
@@ -165,11 +173,15 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		return append(files, refresh), err
 	case recipe.File:
 		return fileParts(rec, s, pkgmgr.BackendName(a.env), values, true)
+	case recipe.Merge:
+		return nil, nil // only a take-over merges
 	case recipe.Service:
 		p, err := a.serviceUpPart(st.Unit)
 		return []recipePart{p}, err
 	case recipe.Verify:
 		return []recipePart{a.verifyPart(st)}, nil
+	case recipe.TailscaleUp:
+		return []recipePart{loginPart(st, values, false)}, nil
 	}
 	return nil, fmt.Errorf("recipe %s has a step of an unknown kind", rec.Name)
 }
@@ -182,6 +194,9 @@ func fileParts(rec recipe.Recipe, s recipe.Step, backend string, values map[stri
 	files, err := render.Files(backend, values)
 	if errors.Is(err, recipe.ErrNoSource) {
 		return nil, Refusef("%s has no package source for %s", rec.Name, backend)
+	}
+	if errors.Is(err, recipe.ErrUnknownRelease) {
+		return nil, Refusef("%s needs a Debian or Ubuntu release that /etc/os-release names; this host does not", rec.Name)
 	}
 	if err != nil {
 		return nil, Argf("%v", err)
@@ -241,6 +256,8 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 			parts = append(parts, ps...)
 		case recipe.Service:
 			restarts = append(restarts, restartPart(st.Unit))
+		case recipe.TailscaleUp:
+			restarts = append(restarts, loginPart(st, values, true))
 		}
 	}
 	run := &recipeRun{}
@@ -275,6 +292,11 @@ func (a recipeActions) planRemove(args []string) (Plan, error) {
 	}
 	run := &recipeRun{}
 	var parts []recipePart
+	for _, s := range rec.Steps {
+		if _, ok := s.(recipe.TailscaleUp); ok {
+			parts = append(parts, logoutPart(run))
+		}
+	}
 	units := rec.Units()
 	for i := len(units) - 1; i >= 0; i-- {
 		p, err := a.serviceDownPart(units[i], run)
@@ -308,7 +330,19 @@ func (a recipeActions) planTakeOver(args []string) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
-	parts := []recipePart{{partState, state}}
+	var parts []recipePart
+	tail := "Nothing of the tool itself changes: qhost only records that it leads it from now on."
+	for _, step := range rec.Steps {
+		if m, ok := step.(recipe.Merge); ok {
+			ps, err := mergeParts(rec, m, pkgmgr.BackendName(a.env), values)
+			if err != nil {
+				return Plan{}, err
+			}
+			parts = append(parts, ps...)
+			tail = "No package changes and no restart: qhost merges its settings into the configuration file, which they reach at the next restart, and records that it leads the tool from now on."
+		}
+	}
+	parts = append(parts, recipePart{partState, state})
 	guard := a.guard(rec, &recipeRun{}, func(d recipe.Detection) error {
 		switch {
 		case d.Entry != nil && !d.Stale:
@@ -318,7 +352,6 @@ func (a recipeActions) planTakeOver(args []string) (Plan, error) {
 		}
 		return nil
 	})
-	tail := "Nothing of the tool itself changes: qhost only records that it leads it from now on."
 	return composePlan(describe(rec, "Take over", values, tail, parts), guard, parts), nil
 }
 

@@ -252,3 +252,52 @@ func TestDetectReadsLive(t *testing.T) {
 		}
 	}
 }
+
+func TestDetectKnowsAnotherBuildOfTheTool(t *testing.T) {
+	r := Recipe{Name: "demo-tool", Steps: []Step{Package{Names: []string{"demo-ce", "demo-cli"}}}, Others: [][]string{{"demo-distro"}}}
+	for name, c := range map[string]struct {
+		have map[string]string
+		want Status
+	}{
+		"missing":        {nil, Missing},
+		"other build":    {map[string]string{"demo-distro": "1"}, Foreign},
+		"own build":      {map[string]string{"demo-ce": "1", "demo-cli": "1"}, Foreign},
+		"part of own":    {map[string]string{"demo-ce": "1"}, Partial},
+		"other and part": {map[string]string{"demo-distro": "1", "demo-ce": "1"}, Foreign},
+	} {
+		if d, err := Detect(context.Background(), fakeReader(c.have), r, NewState()); err != nil || d.Status != c.want {
+			t.Errorf("%s: %+v %v", name, d, err)
+		}
+	}
+	st := NewState().With("demo-tool", &Entry{Origin: OriginTakenOver})
+	if d, _ := Detect(context.Background(), fakeReader{"demo-distro": "1"}, r, st); d.Status != TakenOver {
+		t.Errorf("taken over: %+v", d)
+	}
+}
+
+func TestMinVersionIsDetected(t *testing.T) {
+	r := Recipe{Name: "demo", Steps: []Step{Package{Names: []string{"demo"}}}, MinVersions: map[string]string{"demo": "0.12.0"}}
+	for ver, old := range map[string]bool{
+		"0.14.0-1": false, "0.12.0": false, "0.11.9-3": true, "1:0.16.4-2ubuntu0.24.04.3": false,
+		"0.9": true, "1.0": false, "0.12": false, "garbage": true, "": true, "99999999999999999999.1": false,
+		"0.12.0~rc1": false, "0:0.11.0-1": true,
+	} {
+		d, err := Detect(context.Background(), fakeReader{"demo": ver}, r, NewState())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, got := d.TooOld["demo"]; got != old {
+			t.Errorf("version %q: too old is %v, want %v", ver, got, old)
+		}
+	}
+	ok := Recipe{Name: "demo", Title: Text{"D", "D"}, Summary: Text{"D", "D"}, Steps: r.Steps, MinVersions: r.MinVersions}
+	if err := ok.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	for _, bad := range []map[string]string{{"other": "1.0"}, {"demo": "1.x"}, {"demo": ""}} {
+		ok.MinVersions = bad
+		if err := ok.Validate(); err == nil {
+			t.Errorf("minimum %v was accepted", bad)
+		}
+	}
+}

@@ -42,7 +42,7 @@ tui_menu_open() {
 	tui_screen | grep -qE 'All areas|Alle Bereiche'
 }
 
-# tui_area opens the area $1 (overview, stacks, runs, settings, containers, proposals or system) from the menu: m
+# tui_area opens the area $1 (overview, stacks, runs, settings, containers, proposals, network or system) from the menu: m
 # opens it with the mark on the open area, Home goes to its first row and Down walks to the title, in English or
 # German. Enter on an area with pages would only fold it, so there the mark moves on to its first page, which the
 # menu shows unfolded, and Enter opens that page. In the stack detail the menu shows the area the detail was opened
@@ -57,6 +57,7 @@ tui_area() {
 	settings) ta_title='Settings|Einstellungen' ta_pages=1 ;;
 	containers) ta_title='Containers|Container' ta_pages= ;;
 	proposals) ta_title='Proposals|Vorschläge' ta_pages= ;;
+	network) ta_title='Network|Netzwerk' ta_pages= ;;
 	system) ta_title='System' ta_pages=1 ;;
 	*) fail "tui_area: unknown area '$1'" ;;
 	esac
