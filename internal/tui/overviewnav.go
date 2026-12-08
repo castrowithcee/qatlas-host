@@ -109,6 +109,9 @@ func (m *Model) overviewOpen() tea.Cmd {
 			return m.open(id)
 		}
 	}
+	if it.key == rebootKey {
+		m.sys.page = pageUpdates
+	}
 	cmd := m.enter(it.area)
 	m.ov.from = it.area
 	return cmd

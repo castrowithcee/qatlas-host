@@ -3,6 +3,7 @@ package notifier
 import (
 	"encoding/json"
 	"path/filepath"
+	"slices"
 
 	"github.com/castrowithcee/qatlas-kit/configfile"
 
@@ -12,9 +13,12 @@ import (
 const (
 	// HostSettingsFile is the file of the channels of the host in the state directory of the host service.
 	HostSettingsFile = "notify-channels.json"
-	// hostSettingsSchema is the format number of notify-channels.json.
-	hostSettingsSchema = 1
+	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event and is
+	// still read, see upgradeHostDoc; only the newest is written.
+	hostSettingsSchema = 2
 )
+
+var hostFileOlder = []int{1}
 
 // OpenHostSettings prepares the file of the channels of the host in stateDir. A channel of the host has the
 // settings of a channel of an instance, in a file and format of its own, so neither format holds the other
@@ -23,18 +27,21 @@ func OpenHostSettings(stateDir string) (*Settings, error) {
 	path := filepath.Join(stateDir, HostSettingsFile)
 	st, err := configfile.NewStore(path, configfile.Codec[settingsDoc]{
 		Validate: func(d settingsDoc) error {
-			if err := formatnum.Check(path, "schema", d.Schema, hostSettingsSchema); err != nil {
+			if err := formatnum.Check(path, "schema", d.Schema, hostSettingsSchema, hostFileOlder...); err != nil {
 				return err
 			}
-			return validChannels(d.Channels)
+			return validChannelsFor(d.Channels, HostEvents)
 		},
 		Encode: func(d settingsDoc) ([]byte, error) { return json.MarshalIndent(d, "", "  ") },
 		Decode: func(b []byte) (settingsDoc, error) {
 			var d settingsDoc
-			if err := formatnum.CheckJSON(path, "schema", b, hostSettingsSchema); err != nil {
+			if err := formatnum.CheckJSON(path, "schema", b, hostSettingsSchema, hostFileOlder...); err != nil {
 				return d, err
 			}
-			return d, strictDecode(b, &d)
+			if err := strictDecode(b, &d); err != nil {
+				return d, err
+			}
+			return upgradeHostDoc(d), nil
 		},
 	})
 	if err != nil {
@@ -46,5 +53,28 @@ func OpenHostSettings(stateDir string) (*Settings, error) {
 // CheckHostFormat reads the file of the channels of the host in stateDir and checks its format number,
 // changing nothing. A file that does not exist passes.
 func CheckHostFormat(stateDir string) error {
-	return formatnum.CheckFile(filepath.Join(stateDir, HostSettingsFile), "schema", hostSettingsSchema)
+	return formatnum.CheckFile(filepath.Join(stateDir, HostSettingsFile), "schema", hostSettingsSchema, hostFileOlder...)
+}
+
+// upgradeHostDoc turns format 1 into the newest, see withRebootRequired.
+func upgradeHostDoc(d settingsDoc) settingsDoc {
+	if d.Schema == 1 {
+		d.Channels, d.Schema = withRebootRequired(d.Channels), 2
+	}
+	return d
+}
+
+// withRebootRequired gives reboot-required to every channel that selected every event there was before it, which
+// is what a channel added without events holds. A channel with a chosen subset is left as it is.
+func withRebootRequired(list []Channel) []Channel {
+	list = slices.Clone(list)
+	for i, c := range list {
+		if slices.ContainsFunc(AllEvents, func(e string) bool { return !c.Subscribes(e) }) {
+			continue
+		}
+		if ev, err := NormalizeHostEvents(append(slices.Clone(c.Events), EventRebootRequired)); err == nil {
+			list[i].Events = ev
+		}
+	}
+	return list
 }

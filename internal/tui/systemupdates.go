@@ -14,7 +14,7 @@ import (
 
 // System > Updates lists the software updates the host offers. It reads them directly like the other System
 // pages, as the user of the interface and without sudo. Refreshing the list and installing updates run as root
-// actions (systemupdatesapply.go); restarting the host is not done here.
+// actions (systemupdatesapply.go), and so does the restart of the host after a confirmation (systemreboot.go).
 
 // updatesPage is what the updates page holds. gen separates the answer of a read that was overtaken; read says an
 // overview is held, err that the last read failed.
@@ -80,6 +80,7 @@ func (m *Model) applyUpdates(msg updatesMsg) {
 		return
 	}
 	p.ov, p.read = msg.ov, true
+	m.reboot = rebootState{r: msg.ov.Reboot, read: msg.ov.Supported}
 	m.fillUpdates()
 }
 
@@ -150,8 +151,11 @@ func (m *Model) updatesHead(width int) []string {
 	head := m.wrapped(detailMargin, kittui.StyleText, age, width)
 	if r := p.ov.Reboot; r.Required {
 		note := t.Lookup(textUpdReboot)
-		if len(r.Packages) > 0 {
+		switch {
+		case len(r.Packages) > 0:
 			note += " " + t.Lookup(textUpdRebootBy, strings.Join(r.Packages, ", "))
+		case r.Reason == "kernel":
+			note += " " + t.Lookup(textUpdRebootKernel)
 		}
 		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, note, width)...)
 	}
@@ -198,6 +202,9 @@ func (m *Model) updatesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
 	}
 	own = append(append(own, updatesHints()...), kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
+	if m.reboot.read && m.reboot.r.Required {
+		own = append(own, kittui.Hint{Action: actHostReboot, Label: textKeyHostReboot, Priority: 3})
+	}
 	if l.Query() != "" {
 		own = append(own, kittui.Hint{Action: actBack, Label: textFilterClear})
 	}

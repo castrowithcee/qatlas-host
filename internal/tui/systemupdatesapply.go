@@ -29,6 +29,9 @@ func isUpdatesAction(id kittui.ActionID) bool {
 
 // updatesAction is the action of a key on the updates page; nil for a key that is none there.
 func (m *Model) updatesAction(id kittui.ActionID) func() tea.Cmd {
+	if a := m.rebootAction(id); a != nil {
+		return a
+	}
 	if !isUpdatesAction(id) || m.sys.updatesList() == nil {
 		return nil
 	}
@@ -94,12 +97,11 @@ func updatesHints() []kittui.Hint {
 
 // updatesBarActions are the buttons of the updates page.
 func (m *Model) updatesBarActions() []kittui.BarAction {
-	if m.sys.updatesList() == nil {
-		return nil
-	}
 	var out []kittui.BarAction
-	for _, h := range updatesHints() {
-		out = append(out, barButton(h.Action, h.Label))
+	if m.sys.updatesList() != nil {
+		for _, h := range updatesHints() {
+			out = append(out, barButton(h.Action, h.Label))
+		}
 	}
-	return out
+	return append(out, m.rebootBarActions()...)
 }

@@ -128,13 +128,11 @@ var notifyEvents = []struct {
 	{control.NotifyEventPatchAvailable, textEventPatchAvailable},
 	{control.NotifyEventNotReady, textEventNotReady}, {control.NotifyEventReady, textEventReady},
 	{control.NotifyEventCheckFailed, textEventCheckFailed},
+	{control.NotifyEventRebootRequired, textEventRebootRequired},
 }
 
 func (m *Model) notifyBasicsForm() *settingsForm {
-	var events []kittui.Choice
-	for _, e := range notifyEvents {
-		events = append(events, choice(e.id, e.text))
-	}
+	events := m.eventChoices()
 	return m.newSettingsForm(formNotifyBasics, textTitleNotify, []kittui.FormField{
 		textField("name", textFieldName, textHintName, ""),
 		{ID: "type", Kind: kittui.FieldChoice, Label: textFieldType, Hint: textHintType, Choices: []kittui.Choice{
@@ -179,7 +177,7 @@ func (m *Model) notifyDetailForm(basics control.NotifyAddArgs) *settingsForm {
 			textField("user", textFieldUser, textHintUser, ""), notifySecretFields(basics.Type)[0],
 			textField("from", textFieldFrom, textHintFrom, ""), textField("to", textFieldTo, textHintTo, "")}
 	}
-	f := m.newSettingsForm(formNotifyDetail, textTitleNotifyDetail, append(append(fields, immediateFields(basics.Type, nil, textHintImmediateAdd)...), notifyLogsField()))
+	f := m.newSettingsForm(formNotifyDetail, textTitleNotifyDetail, append(append(fields, m.immediateFields(basics.Type, nil, textHintImmediateAdd)...), notifyLogsField()))
 	if f != nil {
 		f.notify = basics
 	}

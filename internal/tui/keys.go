@@ -88,6 +88,8 @@ const (
 	actRights = kittui.ActionInfo
 	// actDiagnose writes the diagnostic package from the service log.
 	actDiagnose kittui.ActionID = "diagnose"
+	// actHostReboot restarts the host from System > Updates.
+	actHostReboot kittui.ActionID = "hostreboot"
 	// actSaveLog saves the lines a log view holds as a file.
 	actSaveLog kittui.ActionID = "savelog"
 	// actBackup and actCompose open the backup and the compose file forms in the stack detail.
@@ -307,9 +309,11 @@ func serviceKeys() []kittui.Action {
 }
 
 // updatesKeys are the actions of the updates page. The letters follow the names: r, R and i belong to the standard
-// actions rename, reload and info, so refresh list takes l, install all I and install security s.
+// actions rename, reload and info, so refresh list takes l, install all I and install security s, and the restart
+// of the host takes B for boot.
 func updatesKeys() []kittui.Action {
 	return []kittui.Action{act(actUpdatesRefresh, kittui.LevelLetter, textKeyUpdRefresh, "l"),
 		act(actUpdatesInstall, kittui.LevelLetter, textKeyUpdInstall, "I"),
-		act(actUpdatesSecurity, kittui.LevelLetter, textKeyUpdSecurity, "s")}
+		act(actUpdatesSecurity, kittui.LevelLetter, textKeyUpdSecurity, "s"),
+		act(actHostReboot, kittui.LevelLetter, textKeyHostReboot, "B")}
 }

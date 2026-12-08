@@ -49,8 +49,11 @@ func (m *Model) overviewLayout(d ovData, width, height int, sel string) ovBlock 
 	// a confirmation comes first with all its lines: it has a deadline.
 	sizes := [5][2]int{{min(revFull, room), revFull}, {2, hintFull}, {cardH, cardH}, {svcH, svcH}, {2, runFull}}
 	if !m.deployShown() {
-		// What needs attention and the runs are about stacks; a host without Deployment has neither.
-		sizes[1], sizes[4] = [2]int{}, [2]int{}
+		// The runs are about stacks, and so is what needs attention, except a restart of the host.
+		sizes[4] = [2]int{}
+		if len(d.hints) == 0 {
+			sizes[1] = [2]int{}
+		}
 	}
 	var got [5]int
 	for i, s := range sizes {

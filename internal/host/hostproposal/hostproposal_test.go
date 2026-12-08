@@ -121,6 +121,7 @@ func TestRefusedProposals(t *testing.T) {
 		"folder acl with permanent":  {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x", "permanent"}, nil, "option permanent"},
 		"folder acl with a key":      {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x"}, []string{key}, "takes no SSH key"},
 		"service stop":               {hostchange.ActionServiceStop, []string{"demo-web.service"}, nil, "cannot be proposed"},
+		"host reboot":                {hostchange.ActionHostReboot, nil, nil, "cannot be proposed"},
 		"service enable":             {hostchange.ActionServiceEnable, []string{"demo-web.service"}, nil, "cannot be proposed"},
 		"service disable":            {hostchange.ActionServiceDisable, []string{"demo-web.service"}, nil, "cannot be proposed"},
 		"recipe take-over":           {hostchange.ActionRecipeTakeOver, []string{"test-tool"}, nil, "cannot be proposed"},

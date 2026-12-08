@@ -229,12 +229,17 @@ func (m *Model) overviewServices() []ovLine {
 	return out
 }
 
-// overviewHints lists the stacks that need attention, and a missing or silent deploy service first.
+// overviewHints lists what needs attention: a restart of the host first, then a missing or silent deploy service
+// and the stacks that need it.
 func (m *Model) overviewHints(rows []stackRow) []ovLine {
 	t := m.text
 	var out []ovLine
+	// The restart of the host is no matter of Deployment, so it comes before the check of it.
+	if h, ok := m.rebootHint(); ok {
+		out = append(out, h)
+	}
 	if !m.deployShown() {
-		return nil
+		return out
 	}
 	if m.notSetUp || m.down != downNone {
 		word := textOvStateMissing

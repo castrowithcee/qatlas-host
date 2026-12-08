@@ -29,6 +29,8 @@ type Event struct {
 	Items []Item
 	// Patches are the services with a patch, for EventPatchAvailable.
 	Patches []PatchItem
+	// Packages are the packages that ask for the restart, for EventRebootRequired, when the system names them.
+	Packages []string
 	// Kind, Container and Since describe a container failure, for EventContainerFailed, EventRecovered and
 	// EventRecoveryFailed; on a recovery Kind is the kind of the ended failure. Time is when the transition was
 	// found.
@@ -86,6 +88,8 @@ type body struct {
 	Items        []Item `json:"items,omitempty"`
 	// Patches is set on patch-available.
 	Patches []PatchItem `json:"patches,omitempty"`
+	// Packages is set on reboot-required.
+	Packages []string `json:"packages,omitempty"`
 	// The fields of a container failure; since and at are RFC 3339 times in UTC.
 	Kind      string `json:"kind,omitempty"`
 	Container string `json:"container,omitempty"`
@@ -261,7 +265,7 @@ func TestMessage() kitnotify.Message {
 
 // webhookBody is the JSON body of an event.
 func webhookBody(ev Event) body {
-	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Instance: ev.Instance, Items: ev.Items, Patches: ev.Patches, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
+	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Instance: ev.Instance, Items: ev.Items, Patches: ev.Patches, Packages: ev.Packages, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
 		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction}
 	switch ev.Type {
 	case EventRolledBack, EventRollbackFailed:
