@@ -2,12 +2,12 @@
    Overview   Stacks   Runs   Settings   Containers   Proposals  [System]       
   Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
 ────────────────────────────────────────────────────────────────────────────────
+                                     [ p pair with a host ] [ n invite station ]
   No control station is set up. A control station may ask this host read-only   
-  questions over SSH. Pairing is not built yet: for now a line for the station  
-  goes by hand into /var/lib/qhost-control/.ssh/authorized_keys, which only root
-  can write.                                                                    
-                                                                                
-                                                                                
+  questions over SSH. Press n to invite one: this host makes a token that the   
+  other machine pastes to pair, or press p to pair this host with another one.  
+  The lines of stations are in /var/lib/qhost-control/.ssh/authorized_keys,     
+  which only root can write.                                                    
                                                                                 
                                                                                 
                                                                                 

@@ -1,0 +1,4 @@
+openssl-libs 1:3.2.2-6.el10 x86_64\n
+openssl 1:3.2.2-6.el10 x86_64\n
+bash 5.2.26-4.el10 x86_64\n
+Demo_Tool 2.1-1.el10 noarch\n

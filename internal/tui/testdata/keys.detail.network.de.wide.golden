@@ -1,0 +1,47 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+               [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
+  demo-stack        ╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗                    
+                    ║ / suchen…                                                                    ║                    
+  Modus    automatis║                                                                              ║                    
+  Zustand  deployt  ║ Dieser Bildschirm                                                            ║                    
+  Befunde  1 Warnung║ > u          update              Setzt den Stack auf die neuesten Versionen, ║                    
+                    ║ >                                die seine Regeln erlauben.                  ║                    
+╭─ Image-Versionen ─║   G          Registries prüfen   Sucht in den Registries nach neueren Images ║───────────────────╮
+│ APP_VERSION  examp║                                  des Stacks.                                 ║                   │
+│   1.4.2 -> 1.5.0  ║   B          zurück auf Stand …  Setzt den Stack auf den Stand vor seinem    ║                   │
+╰───────────────────║                                  letzten Update zurück.                      ║───────────────────╯
+╭─ Container ───────║   e          ändern              Bearbeitet den gewählten Eintrag.           ║───────────────────╮
+│ Keine Container di║   b          Backup              Öffnet die Sicherungseinstellungen des      ║                   │
+╰───────────────────║                                  Stacks.                                     ║───────────────────╯
+╭─ Netz ────────────║   p          Compose             Öffnet die Compose-Einstellungen des        ║───────────────────╮
+│ qhost-proxy-demo-s║                                  Stacks.                                     ║                   │
+│ Dienste: app      ║   H          Prüfung             Öffnet die Prüfungen, die entscheiden, ob   ║                   │
+│ Datei: /var/lib/qh║                                  der Stack gut läuft.                        ║                   │
+│ Um den Beitritt st║   s          Einstellungen ent…  Entfernt alle Einstellungen des Stacks,     ║                   │
+│   services:       ║                                  nach Rückfrage.                             ║                   │
+│     app:          ║   o          Log                 Zeigt die Ausgabe des Containers oder des   ║                   │
+│       networks:   ║                                  ganzen Stacks.                              ║                   │
+│         - qhost-pr║   I          Dateien             Öffnet die Dateien des Stack-Ordners.       ║                   │
+╰───────────────────║   n          hinzufügen          Legt einen neuen Eintrag an.                ║───────────────────╯
+╭─ Changelog ───────║   d          entfernen           Löscht den gewählten Eintrag nach einer     ║───────────────────╮
+│ APP_VERSION  1.4.2║                                  Rückfrage.                                  ║                   │
+│   Quelle example/a║   l          Backup einspielen   Stellt die Daten einer Sicherung des Stacks ║                   │
+│   1.5.0  Spring re║                                  wieder her.                                 ║                   │
+│     Adds a dark th║   z          freigeben           Erlaubt einem Benutzer, eine Aktion auf dem ║                   │
+│                   ║                                  Stack auszuführen.                          ║                   │
+│     - faster start║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des   ║                   │
+│     - fixes the up║                                  Bildschirms.                                ║                   │
+│   1.4.3  2026-10-2║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des    ║                   │
+│     Fixes a crash ║                                  Bildschirms.                                ║                   │
+│   mehr unter https║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║                   │
+╰───────────────────║                                  Stacks in diesen.                           ║───────────────────╯
+╭─ Geheimnisse ─────║   Netz                                                                       ║───────────────────╮
+│ API_SIGNING_KEY   ║   +          Netz beitreten      Lässt einen Dienst des Stacks seinem Netz   ║                   │
+│ DB_PASSWORD       ║ 1-17 von 27                                                                  ║                   │
+╰───────────────────║                                                                              ║───────────────────╯
+╭─ Webhooks ────────║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║───────────────────╮
+│ Kein Webhook-Empfä╚══════════════════════════════════════════════════════════════════════════════╝                   │
+e Update-Regeln  b Backup  p Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                   

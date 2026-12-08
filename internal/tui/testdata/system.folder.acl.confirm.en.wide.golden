@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals  [◎ System]                                 
+   Users   Groups  (Folders)  Proposals   Changes   Log   Updates   Control stations   Services                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                          [ a access list ] [ e change ]
+╭─ /srv/media ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Type: folder                                                                                                         │
+│ Owner cleo may: read and write                                                                                       │
+│ Group media may: read                                                                                                │
+│ Everyone else may: nothing                                                                                           │
+│ Mode: 0750                                                                                                           │
+│ Extra rights (ACL) for single users and groups:                                                                      │
+│ User ben is given read, write, execute (rwx), but the group level limits this to: read, execute (r-x)                │
+│ Group dev may: read, execute (r-x)                                                                                   │
+│ New files and folders inside get these extra rights:                                                                 │
+│ User ada may: read, execut╔═ Change the host ════════════════════════════════════════════╗                           │
+│ With an ACL, the group lev║ ⚠ Change who may use /srv/media: for this folder, user ben.  ║he group level, and the    │
+│ group itself is held to it║   Now: read, write, execute (rwx). Afterwards: nothing (---  ║                           │
+╰───────────────────────────║   ).                                                         ║───────────────────────────╯
+                            ║                                                              ║                            
+                            ║ If the entry needs more than the group level allows now, the ║                            
+                            ║ group level is raised to match; it is never lowered. Runs    ║                            
+                            ║ with sudo, goes into the journal and can be undone.          ║                            
+                            ║ $ [builtin] folder-acl-edit /srv/media once                  ║                            
+                            ║   access:user:ben=---                                        ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? help  k actions                                                                                                       

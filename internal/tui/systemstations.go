@@ -17,7 +17,7 @@ import (
 // System > Control stations lists the control stations that may ask this host read-only questions over SSH, with
 // the fingerprint of their key and the time of their latest request. It reads them from the host service like the
 // log page does, so it needs no sudo. Removing a station runs the root action control.remove through sudo with
-// the same confirmation as every other change.
+// the same confirmation as every other change; pairing is in systemstationpair.go.
 
 // HostStations reads the control stations of the host service.
 type HostStations interface {
@@ -187,6 +187,7 @@ func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	if p.list.Searching() {
 		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
 	}
+	own = append(own, kittui.Hint{Action: actAdd, Label: textKeyInvite, Priority: 3}, kittui.Hint{Action: actPair, Label: textKeyPair, Priority: 3})
 	if len(p.items) == 0 {
 		return append(own, common...)
 	}
@@ -201,10 +202,11 @@ func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 }
 
 func (m *Model) stationBarActions() []kittui.BarAction {
+	out := []kittui.BarAction{barButton(actAdd, textKeyInvite), barButton(actPair, textKeyPair)}
 	if _, ok := m.selectedStation(); ok {
-		return []kittui.BarAction{{Action: actRemove, Label: textKeyRemove, Kind: kittui.ButtonDanger}}
+		out = append(out, kittui.BarAction{Action: actRemove, Label: textKeyRemove, Kind: kittui.ButtonDanger})
 	}
-	return nil
+	return out
 }
 
 // askStationRemove asks to remove the station under the cursor. The undo of the journal brings it back, so the

@@ -1,0 +1,24 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+               [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
+  demo-stack                                                                                                            
+                                                                                                                        
+  Modus    automatisch                                                                                                  
+  Zustand  deployt          ╔═ Beitritt beenden ═══════════════════════════════════════════╗                            
+  Befunde  1 Warnung        ║ ⚠ Den Beitritt des Stacks demo-stack zu seinem Proxy-Netz    ║                            
+                            ║   beenden?                                                   ║                            
+╭─ Image-Versionen ─────────║                                                              ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ Die laufenden Container des Stacks werden sofort vom Netz    ║                           │
+│   1.4.2 -> 1.5.0  Update v║ getrennt, und das Netz wird entfernt. Der Dienst behält      ║                           │
+╰───────────────────────────║ seine anderen Netze.                                         ║───────────────────────────╯
+╭─ Container ───────────────║                                                              ║───────────────────────────╮
+│ Keine Container dieses Sta║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
+╰───────────────────────────║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╯
+╭─ Netz ────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│ qhost-proxy-demo-stack  Datei von qhost                                                                              │
+│ Dienste: app                                                                                                         │
+│ Datei: /var/lib/qhost/join/demo-stack.yaml                                                                           │
+│ Um den Beitritt stattdessen in der Compose-Datei zu halten, diese Zeilen dort einfügen:                              │
+? Hilfe  k Aktionen                                                                                                18/76

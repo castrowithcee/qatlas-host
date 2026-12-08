@@ -3,6 +3,7 @@ package hostservice
 import (
 	"bufio"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -22,14 +23,17 @@ import (
 // own count, so control stations never take the place of an administrator.
 const maxStationConns = 2
 
-// stationMaxRequest bounds one request of the control station account; a question carries no arguments.
+// stationMaxRequest bounds one request of the control station account; a question carries no arguments, a pairing
+// one key.
 const stationMaxRequest = 1 << 10
 
 // stationRequest is everything a request of the control station account may hold; any other field refuses it.
+// Only control.StationPairCommand carries arguments.
 type stationRequest struct {
-	V       int    `json:"v"`
-	Command string `json:"command"`
-	Station string `json:"station"`
+	V       int             `json:"v"`
+	Command string          `json:"command"`
+	Args    json.RawMessage `json:"args,omitempty"`
+	Station string          `json:"station"`
 }
 
 // isStation reports whether uid is the control station account, control.StationUser, per the passwd file as it is
@@ -135,17 +139,21 @@ func (s *server) serveStation(ctx context.Context, conn net.Conn, uid uint32) {
 
 // dispatchStation answers one request of the control station account and returns the fields of its log entry,
 // which name the control station once its id has a valid form, and its error code, empty for success. A question
-// outside the list is refused alike whether the service knows the command or not.
+// outside the list is refused alike whether the service knows the command or not; a pairing goes to stationPair.
 func (s *server) dispatchStation(uid uint32, raw []byte) (fields auditlog.Fields, code string, resp control.Response, keep bool) {
 	fields = auditlog.Fields{ClientUID: uid, Action: auditlog.OperationControlRequest}
 	fail := func(e *control.Error, keep bool) (auditlog.Fields, string, control.Response, bool) {
 		return fields, e.Code, failure(e), keep
 	}
 	var req stationRequest
-	if control.DecodeStrict(raw, &req) != nil || !control.ValidStationID(req.Station) {
+	if control.DecodeStrict(raw, &req) != nil || !control.ValidStationID(req.Station) ||
+		(len(req.Args) > 0 && req.Command != control.StationPairCommand) {
 		return fail(control.NewError(control.CodeBadRequest, "request is not a valid question"), false)
 	}
 	fields.Station = req.Station
+	if req.Command == control.StationPairCommand {
+		return s.stationPair(fields, req)
+	}
 	if !s.stationListed(req.Station) {
 		fields.Action = auditlog.OperationControlRefuse
 		return fail(control.ErrNotAllowed(), false)

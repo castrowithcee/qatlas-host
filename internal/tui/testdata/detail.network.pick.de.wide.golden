@@ -1,0 +1,24 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Dem Proxy-Netz beitreten                                                                                              
+                                                                                                                        
+  DIENST   HINWEIS                                                                                                      
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> app                                                                                                                   
+  sniffer  Kann nicht beitreten: service sniffer of stack demo-stack uses network_mode: host, so it has no network of i…
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+enter wählen  esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                              ↑/↓ Auswählen

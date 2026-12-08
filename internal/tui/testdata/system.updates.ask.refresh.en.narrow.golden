@@ -2,18 +2,18 @@
    Overview   Stacks   Runs   Settings   Containers   Proposals  [System]       
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-                     [ s install security ] [ I install all ] [ l refresh list ]
+  [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
   The list of packages was refreshed 2 days ago. Updates that came out since are
   not shown.                                                                    
-  This h╔═ Change the host ════════════════════════════════════════════╗host    
-  does n║ ⚠ Refresh the list of available packages?                    ║        
-        ║                                                              ║        
-  PACKAG║ The package manager asks the package sources, over the       ║        
-  ──────║ network, which updates exist. Nothing is installed. Its      ║        
-> libdem║ output shows here while it runs. If another update is        ║        
-  demo-t║ running, it waits up to 10 minutes for it to finish.         ║        
-  demo-s║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
-        ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
+  This h╔═ Change the host ════════════════════════════════════════════╗ntil    
+  then t║ ⚠ Refresh the list of available packages?                    ║f. Asked
+  for by║                                                              ║        
+        ║ The package manager asks the package sources, over the       ║        
+  PACKAG║ network, which updates exist. Nothing is installed. Its      ║        
+  ──────║ output shows here while it runs. If another update is        ║        
+> libdem║ running, it waits up to 10 minutes for it to finish.         ║        
+  demo-t║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+  demo-s║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
         ║                                                              ║        
         ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
         ║ y yes, with sudo  n/esc/enter cancel                         ║        

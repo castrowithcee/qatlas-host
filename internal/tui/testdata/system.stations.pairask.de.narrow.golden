@@ -1,0 +1,24 @@
+◆ qhost                                             ⠋ Lauf web-shop 0:42  v1.2.3
+   Übersicht   Stacks   Läufe   Einstellungen   Container   Vorschläge  [System]
+  ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
+────────────────────────────────────────────────────────────────────────────────
+                [ d entfernen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
+  ⚠ Mit dem Host unter 203.0.113.7, Port 22, als seine Leitstelle office        
+    koppeln?                                                                    
+                                                                                
+  Dieser Host verbindet sich per SSH mit dem Einmal-Schlüssel des Tokens und    
+  nimmt nur einen Host mit genau dem Schlüssel oben an, sonst bricht er ab,     
+  bevor er etwas sendet. Dann sendet er den öffentlichen Teil seines eigenen    
+  dauerhaften Schlüssels, der beim ersten Mal entsteht, und behält Adresse,     
+  Port, Host-Schlüssel, Kennung und Rolle, wenn der andere Host ihn annimmt. Es 
+  bleibt kein Geheimnis zurück. Das Token gilt einmal.                          
+  Erwarteter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo                    
+  Das Token endet um 2026-10-30 16:00:42 UTC.                                   
+  $ sudo qhost control redeem --stdin --output json                             
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+y ja, mit sudo  n/esc/enter abbrechen  k Aktionen                               

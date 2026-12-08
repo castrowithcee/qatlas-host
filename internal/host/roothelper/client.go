@@ -24,10 +24,31 @@ func (c Client) AuthEvents(ctx context.Context, since time.Time) (AuthEvents, er
 	return res, err
 }
 
+// OOMEvents asks for the processes the kernel ended because the memory was full, since a point in time.
+func (c Client) OOMEvents(ctx context.Context, since time.Time) (OOMEvents, error) {
+	var res OOMEvents
+	s := since.Unix()
+	err := c.call(ctx, TaskOOMEvents, oomEventsArgs{Since: &s}, &res)
+	return res, err
+}
+
 // SSHKeys asks for the fingerprints in the authorized_keys files of all local users.
 func (c Client) SSHKeys(ctx context.Context) (SSHKeys, error) {
 	var res SSHKeys
 	err := c.call(ctx, TaskSSHKeys, nil, &res)
+	return res, err
+}
+
+// PairStation asks to swap the valid invitation of the control station id for its ssh-ed25519 public key blob.
+func (c Client) PairStation(ctx context.Context, id, key string) error {
+	var res struct{}
+	return c.call(ctx, TaskStationPair, stationPairArgs{ID: id, Key: key}, &res)
+}
+
+// SweepInvitations asks to remove the expired invitations of the control stations.
+func (c Client) SweepInvitations(ctx context.Context) (StationSweep, error) {
+	var res StationSweep
+	err := c.call(ctx, TaskStationSweep, nil, &res)
 	return res, err
 }
 

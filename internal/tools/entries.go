@@ -28,6 +28,7 @@ var (
 	idArg       = object([]string{"id"}, props{"id": str()})
 	pathArg     = object([]string{"path"}, props{"path": str()})
 	proposalArg = idArg
+	recipeArg   = object([]string{"recipe"}, props{"recipe": str(), "settings": strList()})
 	promoteArg  = object([]string{"stack", "source"}, props{"stack": str(), "source": anyObject(), "commit": str()})
 	returnArg   = object([]string{"stack", "run", "data"}, props{"stack": str(), "run": str(), "data": str()})
 	// The channels of an instance and those of the host take the same arguments.
@@ -239,12 +240,17 @@ var entries = []Entry{
 		"host usage-history-settings set"),
 	hostCmd("usage.history.settings", ClassRead, "Show whether the history of the host load is on and how long each resolution is kept.", none,
 		"host usage-history-settings show"),
+	hostCmd("control.redeem", ClassChange, "Couple this host as a control station to the host that made the token a person pasted: check its host key "+
+		"against the token, hand over the public key of this instance and keep the pairing. Answers address, port, id, role and host key.",
+		object([]string{"token"}, props{"token": str()}), "control redeem"),
 	hostCmd("station.list", ClassRead, "List the control stations that may reach this host over SSH: id, role, fingerprint of the key and time of the latest access in the action log.", none, "control list"),
 	hostCmd("storage", ClassRead, "Show every store of the host service: its size, its oldest entry and how long it keeps its data.", none, "storage show"),
 	hostCmd("storage.cleanup", ClassChange, "Apply the retention of every store of the host service at once and compact the history database. Deletes only what the retention would delete anyway.", none, "storage clean"),
 	hostCmd("auth.events", ClassRead, "Read the SSH login attempts of the host since a time (RFC 3339, default 24 hours back, at most 31 days): time, user, "+
 		"address, key fingerprint, success and whether the login was for root. Read by the root helper; never a log line or a key.",
 		object(nil, props{"since": timestamp()}), "host auth-events"),
+	hostCmd("alerts.read", ClassRead, "Read the processes the kernel ended because the memory was full in the last 24 hours, as the host service saw them: "+
+		"time, program and the system service it ran in. Does not ask the root helper; never a log line.", none),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
 	hostCmd("usage.stream", ClassRead, "Stream the load of the host as host.usage reads it: one request answers with one measurement right away "+
@@ -261,6 +267,9 @@ var entries = []Entry{
 	hostCmd("notify.follow.allowed", ClassRead, "List the rootless instances, by user, that may follow the notification channels of the host.", none),
 	hostCmd("notify.follow.allow", ClassChange, "Put a rootless instance on the list of those that may follow the notification channels of the host, or take it off. The host service reads the events of such an instance only while it is on the list.",
 		object([]string{"user", "allowed"}, props{"user": str(), "allowed": boolean()})),
+	hostCmd("software.secrets.set", ClassChange, "Store secret settings of a software recipe in the vault of the host service. Only the secret settings of registered recipes; "+
+		"the values come from a person on standard input of qhost software install or configure, never from an agent.",
+		object([]string{"recipe", "secrets"}, props{"recipe": str(), "secrets": anyObject()})),
 	hostCmd("vault.status", ClassRead, "Show whether the credentials of the host service lie in a vault, whether it is open or locked and why, "+
 		"whether it opens only by a person, and how many credentials lie unencrypted.", none, "vault status"),
 	hostCmd("vault.setup", ClassChange, "Set up the vault of the host service with the passphrase a person typed, take the credentials of the host "+
@@ -293,6 +302,8 @@ var entries = []Entry{
 	local("host.groups.list", ClassRead, ScopeHost, "List the local groups.", none, "host groups"),
 	local("host.groups.show", ClassRead, ScopeHost, "Show one local group.", nameArg, "host group"),
 	local("host.updates.list", ClassRead, ScopeHost, "List the available software updates, security updates first, with held-back packages, the age of the package list and whether a restart is needed.", none, "host updates"),
+	local("software.list", ClassRead, ScopeHost, "List the software recipes with what is on this host: missing, partly there, foreign (there but not led by qhost), installed or taken over, and the installed versions.", none, "software list"),
+	local("software.show", ClassRead, ScopeHost, "Show one software recipe with its packages, files, services, settings and what is on this host. A secret setting never shows a value.", nameArg, "software show"),
 	local("host.folder.show", ClassRead, ScopeHost, "Show owner, group and permissions of a folder or file.", pathArg, "host folder"),
 	local("host.file.read", ClassRead, ScopeHost, "List a folder or show a file of the host.", pathArg, "host file"),
 	local("host.services.list", ClassRead, ScopeHost, "List the services of the host with their state and whether they start at boot, failed ones first.", none, "host services"),
@@ -307,9 +318,19 @@ var entries = []Entry{
 		object(nil, props{"action": str(), "args": strList(), "proposal": str(), "fingerprint": str()}), "host apply"),
 	local("proposal.run", ClassRoot, ScopeHost, "Run the commands of an open proposal of free commands as root, after review.",
 		object([]string{"id"}, props{"id": str(), "fingerprint": str(), "timeout": str()}), "proposal run"),
+	local("software.install", ClassRoot, ScopeHost, "Install the tool of a recipe and set it up, as the action recipe.install of host.apply. Settings are key=value; a secret setting is never given here, a person pipes it to the command line.",
+		recipeArg, "software install"),
+	local("software.configure", ClassRoot, ScopeHost, "Write the files of a recipe again with new settings, as the action recipe.configure of host.apply.",
+		recipeArg, "software configure"),
+	local("software.remove", ClassRoot, ScopeHost, "Remove the packages qhost installed for a recipe, as the action recipe.remove of host.apply.",
+		object([]string{"recipe"}, props{"recipe": str()}), "software remove"),
+	local("software.take-over", ClassRoot, ScopeHost, "Record that qhost leads a tool that is already there, as the action recipe.take-over of host.apply.",
+		recipeArg, "software take-over"),
 	local("host.undo", ClassRoot, ScopeHost, "Undo a journaled change of the host.",
 		object([]string{"journal_id"}, props{"journal_id": str()}), "host undo"),
 	local("host.journal", ClassRoot, ScopeHost, "List the latest changes of the host.", none, "host journal"),
+	local("host.confirm", ClassRoot, ScopeHost, "Confirm a change with a deadline from a new SSH login, so the root helper does not take it back. Only a person at a terminal.",
+		object([]string{"journal_id"}, props{"journal_id": str()}), "host confirm"),
 	local("host.file.write", ClassRoot, ScopeHost, "Write, create, copy, move or remove files and folders of the host, as the file actions of host.apply.",
 		object([]string{"action"}, props{"action": str(), "args": strList()}), "host apply"),
 	local("host.doctor.fix", ClassRoot, ScopeHost, "Repair the findings of the doctor that offer a repair, after the plan and a confirmation.",

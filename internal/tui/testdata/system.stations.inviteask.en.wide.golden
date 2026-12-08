@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals  [◎ System]                                 
+   Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                [ d remove ] [ p pair with a host ] [ n invite station ]
+  STATION  ROLE  KEY FINGERPRINT                                     LAST ACCESS                                        
+  ──────────────────────────────────────────────────────────────────────────────────────                                
+> office   read  SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  2026-10-28 09:30:00                                
+  lab      read  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  never                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Change the host ════════════════════════════════════════════╗                            
+                            ║ ⚠ Invite a control station (id: camp, valid for 1h)?         ║                            
+                            ║                                                              ║                            
+                            ║ This host makes a single-use key and adds its public half to ║                            
+                            ║ /var/lib/qhost-control/.ssh/authorized_keys, with an end     ║                            
+                            ║ time that SSH enforces and a command that can only register  ║                            
+                            ║ the permanent key of the station. The token with the private ║                            
+                            ║ half is shown once on the next screen and kept nowhere. The  ║                            
+                            ║ Changes tab takes the invitation back.                       ║                            
+                            ║ $ sudo qhost control invite --confirm --output json          ║                            
+                            ║   --expires=1h --id=camp                                     ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? help  k actions                                                                                                    1/2

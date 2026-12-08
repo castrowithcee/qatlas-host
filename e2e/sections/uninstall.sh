@@ -2,7 +2,8 @@
 # Section uninstall: the deploy service is put back and sudo qhost uninstall removes both services, the webhook
 # receiver and the rootless instance: the containers of the stacks keep running, the stack folders stay unchanged,
 # the units, the instance, its template and the program are gone, an account qhost-deploy of an earlier setup is
-# removed, and the state, the other users and the group stay; sudo
+# removed, an open order that takes a change back after its deadline is removed and its change stays, and the state,
+# the other users and the group stay; sudo
 # qhost uninstall --purge then removes the state folders, the state and configuration of the instance, the users and
 # the groups. The test user, its home, its rootless engine and its container stay. Only old-release follows, which
 # installs an earlier release afresh.
@@ -119,6 +120,15 @@ scenario_uninstall() {
 	# empty drop-in folder can go with the instance.
 	docker exec "$host" sh -ec "rm -f /etc/systemd/system/$un_unit.d/15-e2e-run-gap.conf && systemctl daemon-reload" ||
 		fail "cannot remove the test drop-in of $un_unit"
+	# A change with a deadline of a day is open: its order must not outlive the program.
+	un_dir=/home/$admin/e2e-uninstall-order
+	un_grp=$(as_admin 'id -gn')
+	as_admin "rm -rf '$un_dir' && mkdir '$un_dir' && chmod 0755 '$un_dir'" || fail 'cannot make the folder of the open change'
+	out=$(as_admin "sudo qhost --output json host apply folder.set-permissions '$un_dir' $admin $un_grp read-write read nothing --revert-after 24h --confirm 2>&1") ||
+		fail "host apply with a deadline failed: $out"
+	un_order=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$un_order" ] || fail "host apply reports no journal entry: $out"
+	docker exec "$host" test -f "/etc/systemd/system/qhost-revert-$un_order.timer" || fail 'the change with a deadline has no timer'
 	out=$(as_admin 'sudo qhost uninstall --yes --confirm 2>&1') || fail "uninstall failed: $out"
 	for want in "systemctl disable --now $un_unit" "rm $un_rule" "rm $un_template"; do
 		printf '%s' "$out" | grep -qF -- "$want" || fail "the steps of the uninstall do not show '$want': $out"
@@ -160,6 +170,13 @@ scenario_uninstall() {
 		fail 'uninstall left the user or the group qhost-deploy of an earlier setup'
 	fi
 	control_station_files gone
+	if [ -n "$(docker exec "$host" find /etc/systemd/system /var/lib/systemd/timers -name 'qhost-revert-*' -o -name 'stamp-qhost-revert-*')" ]; then
+		fail 'uninstall left a file of the order of the open change'
+	fi
+	if docker exec "$host" systemctl cat "qhost-revert-$un_order.timer" >/dev/null 2>&1; then fail 'systemd still knows the timer of the open change'; fi
+	[ "$(as_admin "stat -c %a '$un_dir'")" = 750 ] || fail 'uninstall took the open change back'
+	docker exec "$host" grep -q '"revert_ended_at"' "/var/lib/qhost-host/journal/$un_order.json" || fail 'the journal entry of the open change does not note that its deadline ended'
+	as_admin "rm -rf '$un_dir'"
 	log "scenario: uninstalled both services, the containers and stack folders are unchanged: $out"
 
 	step 'sudo qhost uninstall --purge removes the three state folders, the configuration of the deploy services and of the receiver, the state and configuration of the instance, the users and the group'

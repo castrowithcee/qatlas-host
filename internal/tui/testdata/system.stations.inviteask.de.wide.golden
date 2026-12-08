@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge  [◎ System]                          
+   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                        [ d entfernen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
+  KENNUNG  ROLLE  FINGERABDRUCK DES SCHLÜSSELS                        LETZTER ZUGRIFF                                   
+  ───────────────────────────────────────────────────────────────────────────────────────                               
+> office   read   SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  2026-10-28 09:30:00                               
+  lab      read   SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  nie                                               
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Host ändern ════════════════════════════════════════════════╗                            
+                            ║ ⚠ Eine Leitstelle einladen (Kennung: camp, gültig für 1h)?   ║                            
+                            ║                                                              ║                            
+                            ║ Dieser Host erzeugt einen Einmal-Schlüssel und trägt dessen  ║                            
+                            ║ öffentlichen Teil in /var/lib/qhost-                         ║                            
+                            ║ control/.ssh/authorized_keys ein, mit einer Endzeit, die SSH ║                            
+                            ║ durchsetzt, und einem Befehl, der nur den dauerhaften        ║                            
+                            ║ Schlüssel der Leitstelle anmelden kann. Das Token mit dem    ║                            
+                            ║ privaten Teil erscheint einmal auf dem nächsten Bildschirm   ║                            
+                            ║ und wird nirgends gespeichert. Der Reiter Änderungen nimmt   ║                            
+                            ║ die Einladung zurück.                                        ║                            
+                            ║ $ sudo qhost control invite --confirm --output json          ║                            
+                            ║   --expires=1h --id=camp                                     ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? Hilfe  k Aktionen                                                                                                  1/2

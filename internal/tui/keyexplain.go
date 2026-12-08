@@ -46,6 +46,7 @@ var keyNotes = []keyNote{
 	{actPromote, "Takes the versions of another stack over into this one.", "Übernimmt die Versionen eines anderen Stacks in diesen."},
 	{actDataDirs, "Creates the data directories the stack is missing.", "Legt die Datenverzeichnisse an, die dem Stack fehlen."},
 
+	{actHostReboot, "Restarts the whole host after you confirm. Every service and stack stops while it restarts.", "Startet den ganzen Host nach Ihrer Bestätigung neu. Alle Dienste und Stacks stoppen, während er neu startet."},
 	{actServiceStart, "Starts the marked service now.", "Startet den markierten Dienst jetzt."},
 	{actServiceStop, "Stops the marked service now.", "Stoppt den markierten Dienst jetzt."},
 	{actServiceRestart, "Stops the marked service and starts it again.", "Stoppt den markierten Dienst und startet ihn neu."},
@@ -93,6 +94,7 @@ var keyNotes = []keyNote{
 	{actStorageClean, "Deletes the data every store has kept longer than its retention and gives the space back, after asking.", "Löscht die Daten, die ein Speicher länger als seine Aufbewahrung hält, und gibt den Platz zurück, nach Rückfrage."},
 	{actFetch, "Reads the repository of the stack again right away.", "Liest das Repository des Stacks sofort neu ein."},
 	{actTest, "Sends a test message through the chosen channel.", "Sendet eine Testnachricht über den gewählten Kanal."},
+	{actPair, "Pairs this host with another one: the token that host made is pasted and traded for a permanent key.", "Koppelt diesen Host mit einem anderen: Das Token jenes Hosts wird eingefügt und gegen einen dauerhaften Schlüssel getauscht."},
 	{actInstance, "Chooses the deploy service these settings belong to.", "Wählt den Deploy-Dienst, zu dem diese Einstellungen gehören."},
 	{actBackup, "Opens the backup settings of the stack.", "Öffnet die Sicherungseinstellungen des Stacks."},
 	{actCompose, "Opens the compose file settings of the stack.", "Öffnet die Compose-Einstellungen des Stacks."},
@@ -100,10 +102,14 @@ var keyNotes = []keyNote{
 	{actCheckProbe, "Asks the container of the stack once for the chosen suggested check and shows only the status and whether the texts were found.", "Fragt den Container des Stacks einmal mit der gewählten vorgeschlagenen Prüfung ab und zeigt nur den Status und ob die Texte gefunden wurden."},
 	{actRemoveSettings, "Removes all settings of the stack after asking.", "Entfernt alle Einstellungen des Stacks, nach Rückfrage."},
 	{actVault, "Sets up the vault that encrypts the credentials of the host, opens a locked one or changes it.", "Richtet den Tresor ein, der die Zugangsdaten des Hosts verschlüsselt, öffnet einen gesperrten oder ändert ihn."},
+	{actACL, "Gives one more user or group rights to the folder, changes them or removes them.", "Gibt einem weiteren Benutzer oder einer Gruppe Rechte am Ordner, ändert sie oder entfernt sie."},
 	{actHookAdd, "Adds a command that runs at a step of the stack's update.", "Fügt einen Befehl hinzu, der bei einem Schritt des Stack-Updates läuft."},
 	{actHookRemove, "Removes the chosen command.", "Entfernt den gewählten Befehl."},
 	{actGrantAdd, "Allows a user to run an action on the stack.", "Erlaubt einem Benutzer, eine Aktion auf dem Stack auszuführen."},
 	{actGrantRemove, "Withdraws the permission of a user.", "Nimmt die Erlaubnis eines Benutzers zurück."},
+	{actNetJoin, "Lets a service of the stack join its network with the reverse proxy, after asking.", "Lässt einen Dienst des Stacks seinem Netz mit dem Reverse-Proxy beitreten, nach Rückfrage."},
+	{actNetLeave, "Ends the join at once and disconnects the running containers from the network, after asking.", "Beendet den Beitritt sofort und trennt die laufenden Container vom Netz, nach Rückfrage."},
+	{actNetAdopt, "Keeps a join of the compose file as the file of qhost as well, after asking.", "Hält einen Beitritt der Compose-Datei zusätzlich als Datei von qhost, nach Rückfrage."},
 	{actMoveUp, "Moves the chosen entry one place up.", "Verschiebt den gewählten Eintrag um eine Stelle nach oben."},
 	{actMoveDown, "Moves the chosen entry one place down.", "Verschiebt den gewählten Eintrag um eine Stelle nach unten."},
 	{actSetupDeploy, "Sets up the deploy service that rolls out the stacks.", "Richtet den Deploy-Dienst ein, der die Stacks ausrollt."},
@@ -143,6 +149,7 @@ const (
 	sectionFolderRow  kittui.TextID = "keysection.folder"
 	sectionStackRow   kittui.TextID = "keysection.stack"
 	sectionTicked     kittui.TextID = "keysection.ticked"
+	sectionNetwork    kittui.TextID = "keysection.network"
 	explainTickFolder kittui.TextID = "explain.toggle.folder"
 )
 
@@ -150,6 +157,7 @@ var overviewTexts = map[kittui.TextID][2]string{
 	sectionFolderRow:  {"Folder row", "Ordnerzeile"},
 	sectionStackRow:   {"Stack row", "Stackzeile"},
 	sectionTicked:     {"Ticked stacks", "Angehakte Stacks"},
+	sectionNetwork:    {"Network", "Netz"},
 	explainTickFolder: {"Ticks or unticks all stacks of the folder.", "Setzt oder entfernt das Häkchen an allen Stacks des Ordners."},
 }
 

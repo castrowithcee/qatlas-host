@@ -5,7 +5,7 @@ var hostAdminShortHelp = map[string]string{
 	"host": `The host commands read the local users, groups and folder permissions, read files as root, change the host through registered actions and read the load of the host.
 
 - users, user, groups, group and folder change nothing; only root and the administrators of the group qhost may use them. Whether an account is locked or expired and its SSH keys are shown only to root.
-- file reads a folder or file as root. apply, undo and journal change the host or read its journal and need root; apply --proposal applies a proposal after a person reviewed it.
+- file reads a folder or file as root. apply, undo, confirm and journal change the host or read its journal and need root; apply --proposal applies a proposal after a person reviewed it, and confirm keeps a change with a deadline from a new login.
 - auth-events and ssh-keys read the SSH login attempts and the fingerprints of the SSH keys through the root helper; they need no sudo.
 - services lists the services of the host and service shows one with its log; both change nothing.
 - usage reads the current load, usage-history its history, usage-history-settings turns the history on or off and sets how long it is kept.
@@ -38,6 +38,14 @@ Example:
 
 Example:
   sudo qhost host journal`,
+
+	"host confirm": `confirm keeps a change that 'host apply --revert-after' made, so the root helper does not take it back at its deadline.
+
+- It must run in an SSH login that began after the change: a login that was already open, tmux, screen and the console are refused.
+- Only a person at a terminal may confirm; --agent and a process without a terminal are refused.
+
+Example:
+  sudo qhost host confirm <journal-id>`,
 
 	"host file": `file reads a folder or file as root and changes nothing.
 

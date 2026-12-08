@@ -1,0 +1,47 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
+────────────────────────────────────────────────────────
+     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
+  ╔═ Aktionen ═══════════════════════════════════════╗  
+  ║ / suchen…                                        ║  
+  ║                                                  ║  
+  ║ Dieser Bildschirm                                ║  
+  ║ > u          update                              ║  
+  ║ >            Setzt den Stack auf die neuesten    ║  
+╭─║ >            Versionen, die seine Regeln         ║─╮
+│ ║ >            erlauben.                           ║ │
+│ ║   G          Registries prüfen                   ║ │
+╰─║              Sucht in den Registries nach        ║─╯
+╭─║              neueren Images des Stacks.          ║─╮
+│ ║   B          zurück auf Stand …                  ║ │
+╰─║              Setzt den Stack auf den Stand vor   ║─╯
+╭─║              seinem letzten Update zurück.       ║─╮
+│ ║   e          ändern                              ║ │
+│ ║              Bearbeitet den gewählten Eintrag.   ║ │
+│ ║   b          Backup                              ║ │
+│ ║              Öffnet die Sicherungseinstellungen  ║ │
+│ ║              des Stacks.                         ║ │
+│ ║   p          Compose                             ║ │
+│ ║              Öffnet die Compose-Einstellungen    ║ │
+│ ║              des Stacks.                         ║ │
+│ ║   H          Prüfung                             ║ │
+╰─║              Öffnet die Prüfungen, die           ║─╯
+╭─║              entscheiden, ob der Stack gut       ║─╮
+│ ║              läuft.                              ║ │
+│ ║   s          Einstellungen ent…                  ║ │
+│ ║              Entfernt alle Einstellungen des     ║ │
+│ ║              Stacks, nach Rückfrage.             ║ │
+│ ║   o          Log                                 ║ │
+│ ║              Zeigt die Ausgabe des Containers    ║ │
+│ ║              oder des ganzen Stacks.             ║ │
+│ ║   I          Dateien                             ║ │
+│ ║              Öffnet die Dateien des              ║ │
+│ ║              Stack-Ordners.                      ║ │
+╰─║   n          hinzufügen                          ║─╯
+╭─║              Legt einen neuen Eintrag an.        ║─╮
+│ ║ 1-11 von 27                                      ║ │
+│ ║                                                  ║ │
+╰─║ enter ausführen  / Suchen  esc/k Schließen       ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+R Neu laden  q Beenden  ? Hilfe  k Aktionen             

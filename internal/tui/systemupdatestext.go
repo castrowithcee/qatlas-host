@@ -25,6 +25,14 @@ const (
 	textUpdAgeDays     kittui.TextID = "updates.age.days"
 	textUpdReboot      kittui.TextID = "updates.reboot"
 	textUpdRebootBy    kittui.TextID = "updates.rebootby"
+
+	textUpdRebootKernel kittui.TextID = "updates.rebootkernel"
+	textKeyHostReboot   kittui.TextID = "key.hostreboot"
+	textAskHostReboot   kittui.TextID = "ask.hostreboot"
+	textHostRebootFinal kittui.TextID = "host.rebootfinal"
+	textOvRebootLabel   kittui.TextID = "overview.rebootlabel"
+	textOvRebootNeeded  kittui.TextID = "overview.rebootneeded"
+	textOvRebootMore    kittui.TextID = "overview.rebootmore"
 )
 
 func updatesEnglish() map[kittui.TextID]string {
@@ -48,8 +56,16 @@ func updatesEnglish() map[kittui.TextID]string {
 		textUpdAgeMinutes:  "%d minutes ago",
 		textUpdAgeHours:    "%d hours ago",
 		textUpdAgeDays:     "%d days ago",
-		textUpdReboot:      "This host needs a restart to use software that is already installed. qhost does not restart it.",
+		textUpdReboot:      "This host needs a restart to use software that is already installed. Until then the old versions keep running. qhost does not restart it by itself.",
 		textUpdRebootBy:    "Asked for by: %s.",
+
+		textUpdRebootKernel: "A newer system kernel is installed than the one that runs.",
+		textKeyHostReboot:   "restart host",
+		textAskHostReboot:   "Restart the host? Every service and every stack stops for a short time while it restarts, and everyone who is logged in is disconnected. They start again by themselves when the host is up.",
+		textHostRebootFinal: "Runs with sudo. The host restarts one minute after you confirm; as root, 'shutdown -c' cancels it before. This cannot be undone.",
+		textOvRebootLabel:   "Host restart",
+		textOvRebootNeeded:  "needed",
+		textOvRebootMore:    "%s and %d more",
 	}
 }
 
@@ -74,7 +90,15 @@ func updatesGerman() map[kittui.TextID]string {
 		textUpdAgeMinutes:  "vor %d Minuten",
 		textUpdAgeHours:    "vor %d Stunden",
 		textUpdAgeDays:     "vor %d Tagen",
-		textUpdReboot:      "Dieser Host braucht einen Neustart, um bereits installierte Software zu nutzen. qhost startet ihn nicht neu.",
+		textUpdReboot:      "Dieser Host braucht einen Neustart, um bereits installierte Software zu nutzen. Bis dahin laufen noch die alten Versionen. qhost startet ihn nicht von allein neu.",
 		textUpdRebootBy:    "Verlangt von: %s.",
+
+		textUpdRebootKernel: "Es ist ein neuerer System-Kernel installiert, als gerade läuft.",
+		textKeyHostReboot:   "Host neu starten",
+		textAskHostReboot:   "Den Host neu starten? Alle Dienste und alle Stacks stoppen kurz, solange er neu startet, und alle angemeldeten Personen werden getrennt. Sie starten von allein wieder, sobald der Host oben ist.",
+		textHostRebootFinal: "Läuft mit sudo. Der Host startet eine Minute nach Ihrer Bestätigung neu. Als root bricht 'shutdown -c' ihn vorher ab. Das lässt sich nicht rückgängig machen.",
+		textOvRebootLabel:   "Neustart des Hosts",
+		textOvRebootNeeded:  "nötig",
+		textOvRebootMore:    "%s und %d weitere",
 	}
 }

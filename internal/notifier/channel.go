@@ -49,6 +49,19 @@ const (
 	EventReady    = "ready"
 	// EventCheckFailed is a stack whose registry check still failed when the repeats of the maintenance window ended.
 	EventCheckFailed = "check-failed"
+	// EventRebootRequired is the host asking for a restart that finishes its updates. Only the channels of the host
+	// select it, see HostEvents; it comes from the host service once for each time the host starts.
+	EventRebootRequired = "reboot-required"
+	// EventChangeTakenBack is a change of the host that the root helper took back because nobody confirmed it before
+	// its deadline, or tried to and failed (CauseRevertFailed). Only the channels of the host select it; it comes
+	// at once from the host service when the root helper reports the take-back.
+	EventChangeTakenBack = "change-taken-back"
+	// EventOOMKilled is a process the kernel ended because the memory was full, EventServiceFailed a system service
+	// that went into the failed state and EventServiceRecovered one that is no longer failed. They are events of
+	// the host as well, sent at once, see urgentEvents.
+	EventOOMKilled        = "oom-killed"
+	EventServiceFailed    = "service-failed"
+	EventServiceRecovered = "service-recovered"
 )
 
 // The causes an event carries in addition to its type.
@@ -68,11 +81,19 @@ const (
 	CauseCancelled = "cancelled"
 	// CauseOOM is a container-failed whose container was killed for lack of memory shortly before.
 	CauseOOM = "oom"
+	// CauseKernel is a reboot-required event whose reason is a newer installed kernel than the running one, with no
+	// package named.
+	CauseKernel = "kernel"
+	// CauseRevertFailed is a change-taken-back event whose take-back did not succeed: the change may still stand.
+	CauseRevertFailed = "revert-failed"
 )
 
 // AllEvents lists every event in the order settings and answers show them.
 var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRollbackFailed, EventContainerFailed, EventRecovered,
 	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed}
+
+// HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
+var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered)
 
 // The security of an SMTP channel.
 const (
@@ -114,6 +135,8 @@ type Channel struct {
 	SendLogs bool `json:"send_logs,omitempty"`
 	// ImmediateEvents are the events the channel sends at once in addition to the urgent ones.
 	ImmediateEvents []string `json:"immediate_events,omitempty"`
+	// host is set while a channel of the host is validated; it is never stored.
+	host bool
 }
 
 // UnmarshalJSON reads a channel strictly, except that it accepts and drops digest_wait, the quiet time files of
@@ -165,19 +188,26 @@ func KeyName(channel string) string { return "notify." + channel + ".key" }
 
 // NormalizeEvents checks the selected events and returns them in canonical order without repeats; none selected
 // means all.
-func NormalizeEvents(events []string) ([]string, error) {
+func NormalizeEvents(events []string) ([]string, error) { return normalizeEvents(events, AllEvents) }
+
+// NormalizeHostEvents is NormalizeEvents for a channel of the host, which can also select the events of the host itself.
+func NormalizeHostEvents(events []string) ([]string, error) {
+	return normalizeEvents(events, HostEvents)
+}
+
+func normalizeEvents(events, all []string) ([]string, error) {
 	if len(events) == 0 {
-		return slices.Clone(AllEvents), nil
+		return slices.Clone(all), nil
 	}
 	var out []string
-	for _, e := range AllEvents {
+	for _, e := range all {
 		if slices.Contains(events, e) {
 			out = append(out, e)
 		}
 	}
 	for _, e := range events {
-		if !slices.Contains(AllEvents, e) {
-			return nil, invalid("an event is not one of succeeded, failed, rolled-back, rollback-failed, container-failed, recovered, recovery-failed, update-available, patch-available, not-ready, ready, check-failed")
+		if !slices.Contains(all, e) {
+			return nil, invalid("an event is not one of " + strings.Join(all, ", "))
 		}
 	}
 	return out, nil
@@ -186,13 +216,29 @@ func NormalizeEvents(events []string) ([]string, error) {
 // Subscribes tells whether the channel selected the event.
 func (c Channel) Subscribes(event string) bool { return slices.Contains(c.Events, event) }
 
+// ValidateHost is Validate for a channel of the host, which can also select the events of HostEvents.
+func ValidateHost(c Channel, s *Secrets) (Channel, error) {
+	c.host = true
+	c, err := Validate(c, s)
+	c.host = false
+	return c, err
+}
+
+// universe is the events the channel can select.
+func (c Channel) universe() []string {
+	if c.host {
+		return HostEvents
+	}
+	return AllEvents
+}
+
 // Validate checks the setting of a channel, with its secrets when they are given (add), and fills the defaults
 // of the type. It never echoes a value.
 func Validate(c Channel, s *Secrets) (Channel, error) {
 	if !ValidName(c.Name) {
 		return c, invalid("the channel name must be 1 to 32 characters: lowercase letters, digits or '-', starting with a letter")
 	}
-	events, err := NormalizeEvents(c.Events)
+	events, err := normalizeEvents(c.Events, c.universe())
 	if err != nil {
 		return c, err
 	}

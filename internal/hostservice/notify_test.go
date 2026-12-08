@@ -181,7 +181,7 @@ func TestOnlyRootChangesTheChannelsOfTheHost(t *testing.T) {
 	}
 	peer.Store(0)
 	var list control.NotifyListResult
-	if err := e.do(control.NotifyListCommand, nil, &list); err != nil || len(list.Channels) != 1 || len(list.Channels[0].Events) != len(notifier.AllEvents) {
+	if err := e.do(control.NotifyListCommand, nil, &list); err != nil || len(list.Channels) != 1 || len(list.Channels[0].Events) != len(notifier.HostEvents) {
 		t.Fatalf("list = %+v, %v", list, err)
 	}
 	if len(sender.messages()) != 0 {
@@ -307,5 +307,19 @@ func TestTheServiceGoesOnWhenTheChannelsOfTheHostCannotBeUsed(t *testing.T) {
 	wantCode(t, e.do(control.NotifyAddCommand, inventedWebhook("ops"), nil), control.CodeInternal)
 	if !strings.Contains(e.logs.String(), "the notification channels of the host cannot be used") {
 		t.Fatalf("the log does not say why: %s", e.logs)
+	}
+}
+
+func TestChannelOfTheHostTakesRebootRequiredOnlyThere(t *testing.T) {
+	var peer atomic.Uint32
+	e := startNotify(t, &peer, &fakeSender{})
+	a := inventedWebhook("ops")
+	a.Events = []string{notifier.EventRebootRequired}
+	var added control.NotifyChannelInfo
+	if err := e.do(control.NotifyAddCommand, a, &added); err != nil || len(added.Events) != 1 || added.Events[0] != notifier.EventRebootRequired {
+		t.Fatalf("add = %+v, %v", added, err)
+	}
+	if _, err := notifier.NormalizeEvents([]string{notifier.EventRebootRequired}); err == nil {
+		t.Fatal("a channel of a deploy service accepted reboot-required")
 	}
 }

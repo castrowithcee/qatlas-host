@@ -33,7 +33,10 @@ var notProposable = map[string]string{
 	hostchange.ActionServiceEnable:    "starting a service at boot is decided by a person, not proposed",
 	hostchange.ActionServiceDisable:   "a service that no longer starts at boot is decided by a person, not proposed",
 	hostchange.ActionStateAside:       "a stored state file is set aside by a person, through qhost doctor --fix",
+	hostchange.ActionHostReboot:       "restarting the host stops every service and stack and is decided by a person; it cannot be undone",
+	hostchange.ActionRecipeTakeOver:   "taking over a tool that is already there is decided by a person; it changes who leads that tool",
 	hostchange.ActionControlRemove:    "the access of a control station is ended by a person; a proposal never touches who may reach the host",
+	hostchange.ActionControlInvite:    "the access of a control station is given by a person; a proposal never touches who may reach the host",
 }
 
 // accessGroups are the groups whose members a proposal may not change: being in both is administrator access to

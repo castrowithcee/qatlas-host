@@ -2,7 +2,7 @@
    ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals  [◎ System]                                 
    Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                            [ d remove ]
+                                                                [ d remove ] [ p pair with a host ] [ n invite station ]
   STATION  ROLE  KEY FINGERPRINT                                     LAST ACCESS                                        
   ──────────────────────────────────────────────────────────────────────────────────────                                
 > office   read  SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  2026-10-28 09:30:00                                

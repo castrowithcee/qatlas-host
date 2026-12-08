@@ -2,7 +2,7 @@
    Overview   Stacks   Runs   Settings   Containers   Proposals  [System]       
   Users Groups(Folders)Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-                                                                    [ e change ]
+                                                  [ a access list ] [ e change ]
 ╭─ /etc/demo ──────────────────────────────────────────────────────────────────╮
 │ Type: folder                                                                 │
 │ Owner ╔═ Change the host ════════════════════════════════════════════╗       │
@@ -14,11 +14,11 @@
         ║ goes into the journal and can be undone.                     ║        
         ║ $ chown -- cleo:media /etc/demo                              ║        
         ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║        
+        ║ $ [builtin] folder-acl-group /etc/demo once                  ║        
         ║                                                              ║        
         ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
         ║ y yes, with sudo  n/esc/enter cancel                         ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
                                                                                 
                                                                                 
 ? help  k actions                                                               

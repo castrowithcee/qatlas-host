@@ -110,8 +110,8 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "host-proposal-check-sees-the-actions-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostproposal"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostchange", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/pkgmgr"),
-			Hint:  "the check of host proposals builds plans of the actions and imports no other package of the module, so the host service can use it without the runner",
+			Check: archtest.AllowImports("internal/host/hostchange", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/pkgmgr", "internal/software/recipes"),
+			Hint:  "the check of host proposals builds plans of the actions and imports no other package of the module, so the host service can use it without the runner; only its tests build the recipes of the recipe actions",
 		},
 		{
 			Name:  "formatnum-imports-nothing-of-the-module",
@@ -170,14 +170,15 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "root-helper-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/roothelper"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostadmin"),
-			Hint:  "the root helper runs as root and reaches the host only through the read model, so its reach stays the fixed task list",
+			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostchange"),
+			Hint: "the root helper runs as root and reaches the host only through the read model and, for its task revert, the undo " +
+				"of a journaled change, so its reach stays the fixed task list",
 		},
 		{
 			Name:  "hostchange-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostchange"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/formatnum", "internal/formatnum/formatnumtest"),
-			Hint:  "the host changes read the host through hostadmin, hostservices and pkgmgr and import no other package of the module",
+			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/software/recipe", "internal/software/recipes", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Hint:  "the host changes read the host through hostadmin, hostservices and pkgmgr, turn the recipes of internal/software into actions and import no other package of the module",
 		},
 		{
 			Name:  "host-service-reads-the-tool-table-in-tests-only",
@@ -206,8 +207,14 @@ func hostRules() []archtest.Rule {
 		{
 			Name:  "host-part-imports-only-its-own-packages",
 			Files: archtest.Files{Under: []string{"internal/host"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/...", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
-			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part",
+			Check: archtest.AllowImports("internal/host/...", "internal/software/recipe", "internal/software/recipes", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
+			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part; the software recipes are the one package family it reads, to turn them into actions",
+		},
+		{
+			Name:  "software-recipes-sit-below-the-host-changes",
+			Files: archtest.Files{Under: []string{"internal/software"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/software/...", "internal/host/pkgmgr", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Hint:  "recipes are plain data that the host changes turn into actions: they know the package name check and the format number refusal and no host change, service or command surface",
 		},
 		{
 			Name:  "host-part-does-not-touch-the-container-engine",
@@ -220,9 +227,11 @@ func hostRules() []archtest.Rule {
 			Files: archtest.Files{Under: []string{"internal/hostservice"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/control", "internal/client", "internal/channeltest", "internal/admins", "internal/host/auditlog",
 				"internal/logview", "internal/proposals", "internal/host/hostproposal", "internal/host/usage", "internal/host/usagehistory", "internal/tools", "internal/notifier", "internal/credentials",
-				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/host/roothelper", "internal/stationkeys", "internal/testwait"),
+				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/host/roothelper", "internal/host/hostservices", "internal/stationkeys", "internal/testwait",
+				"internal/software/recipe", "internal/software/recipes",
+				"internal/pairclient", "internal/pairclient/pairclienttest", "internal/pairings", "internal/pairtoken"),
 			Hint: "the host service knows the wire protocol, the administrator check, the action log with its shared log views, the shared proposal store, the check of host proposals, the usage history store, " +
-				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, the client of the root helper, the key file of the control stations, and nothing else of the deploy part or the command surface; " +
+				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, the client of the root helper, the reader of the system services, the key file of the control stations, the software recipes whose secret settings its vault takes, the pairing with another host and its records, and nothing else of the deploy part or the command surface; " +
 				"it reaches the actions of the host only through that check, never the runner",
 		},
 		{

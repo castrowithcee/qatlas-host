@@ -41,7 +41,7 @@ type hostImportDoc struct {
 
 // check refuses channels that are not valid and credentials of no listed channel.
 func (imp HostImport) check() error {
-	if err := validChannels(imp.Channels); err != nil {
+	if err := validChannelsFor(imp.Channels, HostEvents); err != nil {
 		return err
 	}
 	for name := range imp.Credentials {
@@ -147,14 +147,14 @@ func RemoveHostImport(stateDir string) error {
 
 // Import stores list as the channels of a settings file that has none yet; ErrExists when it has some.
 func (s *Settings) Import(list []Channel) error {
-	if err := validChannels(list); err != nil {
+	if err := validChannelsFor(list, HostEvents); err != nil {
 		return err
 	}
 	_, err := s.store.Update(func(d settingsDoc) (settingsDoc, error) {
 		if len(d.Channels) > 0 {
 			return d, ErrExists
 		}
-		d.Schema, d.Channels = s.schema, slices.Clone(list)
+		d.Schema, d.Channels = s.schema, withHostEvents(list, AllEvents, HostEvents[len(AllEvents):]...)
 		slices.SortFunc(d.Channels, func(a, b Channel) int { return strings.Compare(a.Name, b.Name) })
 		return d, nil
 	})

@@ -21,6 +21,10 @@ func subjectOf(ev Event) Subject {
 		return ev.Subject
 	}
 	switch ev.Type {
+	case EventRebootRequired:
+		return Subject{Area: "host", Name: "restart"}
+	case EventChangeTakenBack:
+		return Subject{Area: "host", Name: "change " + ev.JournalID}
 	case EventContainerFailed, EventRecovered, EventRecoveryFailed:
 		return Subject{Area: strings.ToLower(noun(ev.Kind)), Name: strings.TrimPrefix(ev.Container+" of stack "+originStack(ev), " ")}
 	}

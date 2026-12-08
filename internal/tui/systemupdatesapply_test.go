@@ -81,3 +81,15 @@ func TestGoldenSystemUpdatesAskSecurity(t *testing.T) {
 func TestGoldenSystemUpdatesAskRefresh(t *testing.T) {
 	goldenSystem(t, "system.updates.ask.refresh", func(t *testing.T, m *Model) { toUpdatesPage(t, m, demoUpdates(), nil); send(m, "l") })
 }
+
+func TestUpdatesQuestionDoesNotBoundTheWaitOnDnf(t *testing.T) {
+	m, _ := systemModel(t, i18n.English, wideWidth, 40)
+	ov := demoUpdates()
+	ov.Backend = "dnf"
+	toUpdatesPage(t, m, ov, nil)
+	send(m, "I")
+	screen := flat(m.render())
+	if strings.Contains(screen, "up to 10 minutes") || !strings.Contains(screen, "however long that takes") {
+		t.Errorf("the wait on dnf is bounded:\n%s", screen)
+	}
+}

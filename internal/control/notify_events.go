@@ -8,4 +8,12 @@ const (
 	NotifyEventCheckFailed = "check-failed"
 	// NotifyEventPatchAvailable is a patch of a fixed tag the registry has and no update takes.
 	NotifyEventPatchAvailable = "patch-available"
+	// NotifyEventRebootRequired is the host asking for a restart that finishes its updates.
+	NotifyEventRebootRequired = "reboot-required"
+	// NotifyEventChangeTakenBack is a change of the host that was taken back after its deadline.
+	NotifyEventChangeTakenBack = "change-taken-back"
+	// The events of a process the kernel ended for lack of memory and of a system service that failed or is fine again.
+	NotifyEventOOMKilled        = "oom-killed"
+	NotifyEventServiceFailed    = "service-failed"
+	NotifyEventServiceRecovered = "service-recovered"
 )

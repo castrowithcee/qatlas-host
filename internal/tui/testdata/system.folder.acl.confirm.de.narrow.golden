@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Stacks   Läufe   Einstellungen   Container   Vorschläge  [System]
+  Benutzer Gruppen(Ordner)Vorschläge Änderungen Protokoll Updates +2›           
+────────────────────────────────────────────────────────────────────────────────
+                                                [ a Zugriffsliste ] [ e ändern ]
+╭─ /srv/media ─────────────────────────────────────────────────────────────────╮
+│ Art: O╔═ Host ändern ════════════════════════════════════════════════╗       │
+│ Besitz║ ⚠ Ändern, wer /srv/media nutzen darf: für diesen Ordner,     ║       │
+│ Gruppe║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║       │
+│ Alle a║   Danach: nichts (---).                                      ║       │
+│ Modus:║                                                              ║       │
+│ Zusätz║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║       │
+│ Benutz║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║ruppe  │
+│ begren║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║       │
+│ Gruppe║ rückgängig machen.                                           ║       │
+│ Neue D║ $ [builtin] folder-acl-edit /srv/media once                  ║       │
+│ Benutz║   access:user:ben=---                                        ║       │
+│ Mit ei║                                                              ║ag     │
+│ hier k║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║t ist  │
+│ ebenfa║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
+╰───────╚══════════════════════════════════════════════════════════════╝───────╯
+                                                                                
+                                                                                
+? Hilfe  k Aktionen                                                             

@@ -94,6 +94,30 @@ func Parse(line string) (Key, bool) {
 // file belongs to somebody else, so it is read without following a link, as a regular file of at most MaxSize
 // owned by owner and writable by nobody else; anything else, a missing file included, is an error.
 func Read(home string, owner uint32) ([]Key, error) {
+	keys, _, err := ReadAll(home, owner)
+	return keys, err
+}
+
+// ReadAll is Read that also returns the invitations of the key file, in file order.
+func ReadAll(home string, owner uint32) ([]Key, []Invitation, error) {
+	data, err := readFile(home, owner)
+	if err != nil {
+		return nil, nil, err
+	}
+	var keys []Key
+	var invs []Invitation
+	for _, line := range strings.Split(string(data), "\n") {
+		if k, ok := Parse(line); ok {
+			keys = append(keys, k)
+		} else if inv, ok := ParseInvitation(line); ok {
+			invs = append(invs, inv)
+		}
+	}
+	return keys, invs, nil
+}
+
+// readFile reads the key file below home the way Read describes.
+func readFile(home string, owner uint32) ([]byte, error) {
 	dir, err := nofollow.Open(home, ".ssh")
 	if err != nil {
 		return nil, err
@@ -124,11 +148,5 @@ func Read(home string, owner uint32) ([]Key, error) {
 	if err != nil || len(data) > MaxSize {
 		return nil, errors.New("the key file cannot be read")
 	}
-	var keys []Key
-	for _, line := range strings.Split(string(data), "\n") {
-		if k, ok := Parse(line); ok {
-			keys = append(keys, k)
-		}
-	}
-	return keys, nil
+	return data, nil
 }

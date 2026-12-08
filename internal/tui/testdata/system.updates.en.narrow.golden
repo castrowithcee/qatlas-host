@@ -2,18 +2,18 @@
    Overview   Stacks   Runs   Settings   Containers   Proposals  [System]       
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-                     [ s install security ] [ I install all ] [ l refresh list ]
+  [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
   The list of packages was refreshed 2 days ago. Updates that came out since are
   not shown.                                                                    
-  This host needs a restart to use software that is already installed. qhost    
-  does not restart it. Asked for by: linux-image-demo.                          
+  This host needs a restart to use software that is already installed. Until    
+  then the old versions keep running. qhost does not restart it by itself. Asked
+  for by: linux-image-demo.                                                     
                                                                                 
   PACKAGE      INSTALLED  AVAILABLE  STATUS                                     
   ──────────────────────────────────────────────────────────────────            
 > libdemo1     1.2.3-1    1.2.4-1    security                                   
   demo-tools   2.0-1      2.1-1      update                                     
   demo-server  3.1-2      3.2-1      held back: rolled out in stages            
-                                                                                
                                                                                 
                                                                                 
                                                                                 

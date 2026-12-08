@@ -33,7 +33,8 @@ func stationEnglish() map[kittui.TextID]string {
 		textColFingerprint: "key fingerprint",
 		textColLastAccess:  "last access",
 		textStationsEmpty: "No control station is set up. A control station may ask this host read-only questions over SSH. " +
-			"Pairing is not built yet: for now a line for the station goes by hand into " + control.StationKeysFile + ", which only root can write.",
+			"Press {new} to invite one: this host makes a token that the other machine pastes to pair, or press {pair} to pair this host with another one. " +
+			"The lines of stations are in " + control.StationKeysFile + ", which only root can write.",
 		textStationReading:   "Reading the control stations from the host service...",
 		textStationFailed:    "The control stations cannot be read: %s",
 		textStationNoChannel: "The control stations cannot be read here: the interface does not reach the host service.",
@@ -51,7 +52,8 @@ func stationGerman() map[kittui.TextID]string {
 		textColFingerprint: "Fingerabdruck des Schlüssels",
 		textColLastAccess:  "letzter Zugriff",
 		textStationsEmpty: "Keine Leitstelle eingerichtet. Eine Leitstelle darf diesem Host über SSH nur lesende Fragen stellen. " +
-			"Das Koppeln gibt es noch nicht: Vorerst kommt eine Zeile für die Leitstelle von Hand in " + control.StationKeysFile + ", die nur root schreiben kann.",
+			"Drücke {new}, um eine einzuladen: Dieser Host erzeugt ein Token, das die andere Maschine zum Koppeln einfügt, oder drücke {pair}, um diesen Host mit einem anderen zu koppeln. " +
+			"Die Zeilen der Leitstellen stehen in " + control.StationKeysFile + ", die nur root schreiben kann.",
 		textStationReading:   "Die Leitstellen werden vom Host-Dienst gelesen...",
 		textStationFailed:    "Die Leitstellen lassen sich nicht lesen: %s",
 		textStationNoChannel: "Die Leitstellen lassen sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",

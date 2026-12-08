@@ -35,7 +35,7 @@ const (
 	StationProgram = "/usr/local/bin/qhost"
 	// StationShell is the login shell of the account: a link to StationProgram that the program knows by its name.
 	// sshd starts a forced command as '<shell> -c "<command>"', so the account needs a shell, and this one
-	// accepts nothing but StationCommand.
+	// accepts nothing but StationCommand and StationInvitationCommand.
 	StationShell = "/usr/local/bin/" + StationShellName
 	// StationShellName is the name that makes the program act as the login shell of the account.
 	StationShellName = "qhost-control-shell"
@@ -43,20 +43,27 @@ const (
 	StationTmpfilesConf = "/etc/tmpfiles.d/qhost-control.conf"
 )
 
-const stationServe = " control serve "
-
 // StationCommand is the forced command of the station id, the one the key file holds and the shell accepts.
-func StationCommand(id string) string { return StationProgram + stationServe + id }
+func StationCommand(id string) string { return StationProgram + " control serve " + id }
 
-// StationShellID returns the id of the station if args, the arguments sshd gives the login shell, are exactly
-// '-c' and the StationCommand of a valid id. Anything else, interactive use, another command, further arguments or
-// shell characters, is not accepted; the id has no character a shell would act on.
-func StationShellID(args []string) (string, bool) {
+// StationInvitationCommand is the forced command of the invitation of the station id: it can only register the
+// permanent key of the station.
+func StationInvitationCommand(id string) string { return StationProgram + " control pair " + id }
+
+// StationShellArgs returns the arguments of the program if args, the arguments sshd gives the login shell, are
+// exactly '-c' and the StationCommand or StationInvitationCommand of a valid id. Anything else, interactive use,
+// another command, further arguments or shell characters, is not accepted; the id has no character a shell would
+// act on.
+func StationShellArgs(args []string) ([]string, bool) {
 	if len(args) != 2 || args[0] != "-c" {
-		return "", false
+		return nil, false
 	}
-	id, ok := strings.CutPrefix(args[1], StationProgram+stationServe)
-	return id, ok && ValidStationID(id)
+	for _, verb := range []string{"serve", "pair"} {
+		if id, ok := strings.CutPrefix(args[1], StationProgram+" control "+verb+" "); ok && ValidStationID(id) {
+			return []string{"control", verb, id}, true
+		}
+	}
+	return nil, false
 }
 
 // StationEndpoint returns the channel of the host service for StationUser. The host service listens on it as
@@ -100,6 +107,40 @@ type StationInfo struct {
 // StationListResult answers StationListCommand in the order of the key file.
 type StationListResult struct {
 	Stations []StationInfo `json:"stations"`
+}
+
+// StationPairCommand registers the permanent key of the control station that the request names, in exchange for
+// its invitation; only the control station account may send it, and only on behalf of the forced command of an
+// invitation. Its arguments are StationPairArgs.
+const StationPairCommand = "station.pair"
+
+// StationPairArgs carries the base64 blob of the ssh-ed25519 public key of the station.
+type StationPairArgs struct {
+	Key string `json:"key"`
+}
+
+// StationPairResult answers StationPairCommand with the id the key is registered under.
+type StationPairResult struct {
+	ID string `json:"id"`
+}
+
+// The codes of a refused pairing.
+const (
+	// CodeNoInvitation: the key file holds no valid invitation of the station.
+	CodeNoInvitation = "no-invitation"
+	// CodeBadKey: the key is no ssh-ed25519 public key, or the key file holds it already.
+	CodeBadKey = "bad-key"
+)
+
+// ErrNoInvitation is the answer of CodeNoInvitation.
+func ErrNoInvitation() *Error {
+	return NewError(CodeNoInvitation, "this host holds no valid invitation for the control station: it was used, "+
+		"has expired or was taken back; a new token is needed")
+}
+
+// ErrBadKey is the answer of CodeBadKey.
+func ErrBadKey() *Error {
+	return NewError(CodeBadKey, "the key is not accepted: it must be an ssh-ed25519 public key that this host does not hold yet")
 }
 
 // CodeNotAllowed answers a control station that asks a question outside StationQuestion. The answer names no

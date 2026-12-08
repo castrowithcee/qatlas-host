@@ -2,19 +2,19 @@
    Übersicht   Stacks   Läufe   Einstellungen   Container   Vorschläge  [System]
   Benutzer Gruppen(Ordner)Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
-                                                                    [ e ändern ]
+                                                [ a Zugriffsliste ] [ e ändern ]
 ╭─ /srv/media ─────────────────────────────────────────────────────────────────╮
-│ Art: Ordner                                                                  │
-│ Besitz╔═ Host ändern ════════════════════════════════════════════════╗       │
-│ Gruppe║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║       │
-│ Alle a║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║       │
-│ Modus:║   Gruppe lesen, alle anderen nichts.                         ║       │
-╰───────║                                                              ║───────╯
-        ║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║        
+│ Art: O╔═ Host ändern ════════════════════════════════════════════════╗       │
+│ Besitz║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║       │
+│ Gruppe║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║       │
+│ Alle a║   Gruppe lesen, alle anderen nichts.                         ║       │
+│ Modus:║                                                              ║       │
+╰───────║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║───────╯
         ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
         ║ machen.                                                      ║        
         ║ $ chown -R -h -- cleo:media /srv/media                       ║        
         ║ $ chmod -R -- u=rwX,g=rX,o= /srv/media                       ║        
+        ║ $ [builtin] folder-acl-group /srv/media recursive            ║        
         ║                                                              ║        
         ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
         ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        

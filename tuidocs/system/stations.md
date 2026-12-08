@@ -1,7 +1,7 @@
 ---
 title: Control stations
 order: 13
-keywords: [control station, control stations, SSH, remove, access, fingerprint]
+keywords: [control station, control stations, SSH, invite, pair, token, remove, access, fingerprint]
 screens: [system/stations]
 ---
 # Control stations
@@ -10,9 +10,9 @@ A control station is another machine that may ask this host read-only questions 
 
 - {up} and {down} mark a station, {search} filters the list. {back} clears the filter.
 - {delete} asks to remove the marked station. The question shows the exact commands. {yes} runs them with sudo and {no} drops the change.
+- {new} invites a station: it makes a token for the other machine. {pair} pairs this host with another one by a token. Both are explained on the page Pairing.
 - {reload} reads the list again.
 
 Removing deletes the line of the station from the key file of the account qhost-control. Its key is not accepted any more and a session that is open ends. The Changes tab lists the change and takes it back.
-Pairing a station is not built yet: for now its line goes into that key file by hand, which only root can do.
 
 Details: `qhost help host-tui`, `qhost control --help`.

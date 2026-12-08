@@ -31,6 +31,8 @@ const (
 	pickHook
 	pickGrant
 	pickPromote
+	pickNetJoin
+	pickNetAdopt
 )
 
 // picker is the list a person chooses one secret or one backup from.
@@ -77,6 +79,8 @@ func (m *Model) detailAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.askHookAdd(), true
 	case actHookRemove:
 		return m.openHookPick(), true
+	case actNetJoin, actNetLeave, actNetAdopt:
+		return m.networkAction(id)
 	case actGrantAdd, actGrantRemove:
 		return m.grantAction(id), true
 	case actRollback, actPromote:
@@ -238,6 +242,10 @@ func (m *Model) picked(id kittui.ItemID) tea.Cmd {
 		m.askGrantRemove(stack, key)
 	case pickPromote:
 		return m.previewPromote(stack, key)
+	case pickNetJoin:
+		m.pickedNetworkJoin(stack, key)
+	case pickNetAdopt:
+		m.askNetworkAdopt(stack, key)
 	case pickBackup:
 		b := p.backups[id]
 		details := []string{b.Created.In(m.loc).Format(lastRunLayout), humanSize(b.Size)}
@@ -356,5 +364,5 @@ func (m *Model) detailHints() []kittui.Hint {
 			hints = append(hints, kittui.Hint{Action: actGrantRemove, Label: textKeyGrantRemove, Priority: 4})
 		}
 	}
-	return hints
+	return append(hints, m.networkHints()...)
 }

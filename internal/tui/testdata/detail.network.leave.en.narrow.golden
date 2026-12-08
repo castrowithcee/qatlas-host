@@ -1,0 +1,24 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview[Stacks]Runs Settings Containers Proposals +1›
+  (Overview)  Update rules   Backup   Compose   Check   
+────────────────────────────────────────────────────────
+      [ B back to before update ] [ u update ] [ o log ]
+  demo-stack                                            
+                                                        
+  mode      automatic                                   
+  ╔═ End the join ═══════════════════════════════════╗  
+  ║ ⚠ End the join of the stack demo-stack to its    ║  
+  ║   proxy network?                                 ║  
+╭─║                                                  ║─╮
+│ ║ The running containers of the stack are          ║ │
+│ ║ disconnected from the network immediately, and   ║ │
+╰─║ the network is removed. The service keeps its    ║─╯
+╭─║ other networks.                                  ║─╮
+│ ║                                                  ║ │
+╰─║ [ yes, do it ]  [ enter cancel ]                 ║─╯
+╭─║ y yes, do it  n/esc/enter cancel                 ║─╮
+│ ╚══════════════════════════════════════════════════╝ │
+│ Services: app                                        │
+│ File: /var/lib/qhost/join/demo-stack.yaml            │
+│ To keep the join in the compose file instead, merge  │
+? help  k actions                                  18/83
