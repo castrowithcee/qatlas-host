@@ -1,5 +1,5 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Stacks]Runs Settings Containers Proposals +1›
+  Overview[Stacks]Runs Settings Containers Proposals +2›
 ────────────────────────────────────────────────────────
   222222222222 Update the app image                     
   diff --git a/demo-stack/compose.yaml b/demo-stack/com…

@@ -284,5 +284,8 @@ func Default() *Registry {
 	if err := RegisterAutoUpdateActions(r, DefaultAutoHost()); err != nil {
 		panic(err)
 	}
+	if err := RegisterSSHActions(r, DefaultSSHHost()); err != nil {
+		panic(err)
+	}
 	return r
 }

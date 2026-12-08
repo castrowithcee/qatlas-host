@@ -26,9 +26,8 @@ type Setting struct {
 	// Choices are the allowed values of a FieldChoice.
 	Choices  []string
 	Required bool
-	// Valid is an extra check for a value that goes into a file with a strict syntax. Its error never holds the
-	// value.
-	Valid func(v string) error
+	// Valid, when set, is a further check of a non-empty value. Its error text must not hold the value.
+	Valid func(string) error
 }
 
 // Secret reports whether the value is kept in the vault.

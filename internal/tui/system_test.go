@@ -188,7 +188,7 @@ func pickChangeRow(t *testing.T, m *Model, id string) {
 
 func TestSystemIsTheLastAreaAndTheOtherKeysStay(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	for i, want := range []kittui.AreaID{areaOverview, areaStacks, areaRuns, areaSettings, areaContainers, areaProposals, areaSystem} {
+	for i, want := range []kittui.AreaID{areaOverview, areaStacks, areaRuns, areaSettings, areaContainers, areaProposals, areaSystem, areaSecurity} {
 		m.setZone(kittui.ZoneTabs)
 		send(m, "go:"+string(want))
 		if m.area != want {

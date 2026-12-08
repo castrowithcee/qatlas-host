@@ -50,7 +50,9 @@ func areas() []kittui.Area {
 		{ID: areaSettings, Title: textAreaSettings, Tabs: settingsTabs()},
 		{ID: areaContainers, Title: textAreaContainers},
 		{ID: areaProposals, Title: textAreaProposals},
+		{ID: areaNetwork, Title: textAreaNetwork},
 		{ID: areaSystem, Title: textAreaSystem, Tabs: systemTabs()},
+		{ID: areaSecurity, Title: textAreaSecurity},
 	}
 }
 
@@ -227,7 +229,9 @@ type Model struct {
 	autoSrc    func(context.Context) (pkgmgr.AutoUpdates, error) // the automatic updates of the host; nil reads the real ones
 	rebootSrc  func() (pkgmgr.Reboot, error)                     // whether the host needs a restart, for the Overview; nil in tests
 	reboot     rebootState
-	alerts     alertState // the failed services and the kills for lack of memory for the Overview
+	sec        securityState // the SSH settings of the Security area
+	alerts     alertState    // the failed services and the kills for lack of memory for the Overview
+	ts         tailscaleState
 	human      func() int
 	// hostLog reads the action log of the host service; nil when the interface cannot reach it.
 	hostLog HostLog
@@ -355,12 +359,15 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) Init() tea.Cmd {
-	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm(), m.readRevert()}
+	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm(), m.readRevert(), m.readTailscale()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.startContainers())
 	}
 	if m.area == areaSystem {
 		cmds = append(cmds, m.loadSystem(false), m.showSystemPage())
+	}
+	if m.area == areaSecurity {
+		cmds = append(cmds, m.showSecurity())
 	}
 	if m.themes.AsksTerminalColors(m.theme, m.profile) {
 		cmds = append(cmds, tea.RequestForegroundColor, tea.RequestBackgroundColor)
@@ -748,39 +755,8 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			}
 		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStorageClean, actHostReboot, actACL, actPair,
 			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity:
-			switch m.area {
-			case areaSystem:
-				if cmd, handled := m.systemAction(id); handled {
-					return cmd
-				}
-			case areaProposals:
-				if m.pv.open {
-					if cmd, handled := m.proposalAction(id); handled {
-						return cmd
-					}
-				}
-			case areaSettings:
-				if cmd, handled := m.settingsAction(id); handled {
-					return cmd
-				}
-			case areaDetail:
-				if cmd, handled := m.detailAction(id); handled {
-					return cmd
-				}
-			case areaRuns:
-				if cmd, handled := m.runsAction(id); handled {
-					return cmd
-				}
-			case areaContainers:
-				if id == actAdd {
-					if cmd, ok := m.adoptAction(); ok {
-						return cmd
-					}
-				}
-			case areaStacks:
-				if cmd, handled := m.stacksAction(id); handled {
-					return cmd
-				}
+			if cmd, handled := m.pageAction(id); handled {
+				return cmd
 			}
 		case actUpdate, actDeploy, actPause, actUnpause, actPin, actUnpin, actResume, actCheck, actCheckAll,
 			actStackStart, actStackStop, actStackRestart:
@@ -947,6 +923,10 @@ func (m *Model) reloadAll() tea.Cmd {
 		cmds = append(cmds, m.loadPage(true))
 	case m.area == areaSystem:
 		cmds = append(cmds, m.loadSystem(true), m.reloadSystemPage())
+	case m.area == areaNetwork:
+		cmds = append(cmds, m.readTailscale())
+	case m.area == areaSecurity:
+		cmds = append(cmds, m.readSSH())
 	case m.area == areaRuns && m.log.open && !m.log.busy:
 		m.log.busy = true
 		cmds = append(cmds, m.readLog())
@@ -983,6 +963,10 @@ func (m *Model) enter(area kittui.AreaID) tea.Cmd {
 		return m.showPage(false)
 	case areaSystem:
 		return tea.Batch(m.loadSystem(true), m.showSystemPage())
+	case areaNetwork:
+		return m.readTailscale()
+	case areaSecurity:
+		return m.showSecurity()
 	}
 	return nil
 }
@@ -1124,6 +1108,8 @@ func (m *Model) footer() []kittui.Hint {
 		return m.stacksFooter(common, nav)
 	case m.area == areaSystem:
 		return m.systemFooter(common, nav)
+	case m.area == areaSecurity:
+		return m.securityFooter(common, nav)
 	}
 	return m.overviewFooter(common, nav)
 }

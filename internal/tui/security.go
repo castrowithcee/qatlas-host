@@ -1,0 +1,145 @@
+package tui
+
+import (
+	"bytes"
+	"encoding/json"
+	"strings"
+
+	tea "charm.land/bubbletea/v2"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+)
+
+// areaSecurity holds what protects the host from the outside. Its first function is SSH: how people may log in, and
+// the button that allows keys only. It is the last area so the keys of the others stay.
+const areaSecurity kittui.AreaID = "security"
+
+// sshRevertAfter is the time to log in anew and confirm before the root helper takes the hardening back.
+const sshRevertAfter = "10m"
+
+// securityState is what the area holds: the settings read as root, once read.
+type securityState struct {
+	eff     hostadmin.SSHEffective
+	read    bool
+	reading bool
+}
+
+// showSecurity reads the settings when the area opens. Reading needs root: an interface that runs as root reads on its
+// own (once a way to run commands is there), any other waits for r, which asks for the sudo password.
+func (m *Model) showSecurity() tea.Cmd {
+	if m.euid() == 0 && m.root.run != nil && !m.sec.read {
+		return m.readSSH()
+	}
+	return nil
+}
+
+// readSSH reads the settings the SSH server uses with `host ssh`.
+func (m *Model) readSSH() tea.Cmd {
+	s := &m.sec
+	if s.reading {
+		return nil
+	}
+	s.reading = true
+	return m.runHost(HostRequest{Args: []string{"host", "ssh", "--output", "json"}}, func(out []byte, err error) tea.Cmd {
+		s.reading = false
+		var v struct {
+			Password string `json:"password_authentication"`
+			Kbd      string `json:"kbd_interactive_authentication"`
+			Root     string `json:"permit_root_login"`
+			Pubkey   string `json:"pubkey_authentication"`
+		}
+		if err != nil || json.Unmarshal(bytes.TrimSpace(out), &v) != nil {
+			m.hostFailed(out, err, false)
+			return nil
+		}
+		s.eff = hostadmin.SSHEffective{PasswordAuthentication: v.Password, KbdInteractiveAuthentication: v.Kbd,
+			PermitRootLogin: v.Root, PubkeyAuthentication: v.Pubkey}
+		s.read = true
+		return nil
+	})
+}
+
+// sshHardenable says whether the button is offered: not once the settings were read and are hardened already.
+func (m *Model) sshHardenable() bool { return !(m.sec.read && m.sec.eff.Hardened()) }
+
+// securityView draws the SSH settings and what the button does.
+func (m *Model) securityView(width, height int) string {
+	t, s := m.text, m.sec
+	state, style := t.Lookup(textSecNotRead), kittui.StyleWarn
+	switch {
+	case s.reading:
+		state = t.Lookup(textSecReading)
+	case s.read && s.eff.Hardened():
+		state, style = t.Lookup(textSecHardened), kittui.StyleText
+	case s.read:
+		state = t.Lookup(textSecOpen)
+	}
+	rows := []struct {
+		label kittui.TextID
+		value string
+	}{
+		{textSecPassword, s.eff.PasswordAuthentication}, {textSecKbd, s.eff.KbdInteractiveAuthentication},
+		{textSecRoot, s.eff.PermitRootLogin}, {textSecPubkey, s.eff.PubkeyAuthentication},
+	}
+	lines := m.framed(t.Lookup(textPageSSH), state, width, 0, func(w int) []string {
+		var out []string
+		for _, r := range rows {
+			value := r.value
+			if !s.read {
+				value = t.Lookup(textNoValue)
+			}
+			out = append(out, strings.Repeat(" ", detailIndent)+kittui.Escape(t.Lookup(r.label))+": "+m.styles.Render(style, kittui.Escape(value)))
+		}
+		return out
+	})
+	explain := m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textSecExplain, sshRevertAfter), width)
+	if m.euid() != 0 && !s.read && !s.reading {
+		explain = append(explain, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textSecNeedRoot), width)...)
+	}
+	lines = append(append(lines, ""), explain...)
+	return strings.Join(lines[:min(len(lines), height)], "\n")
+}
+
+// securityHints are the keys of the area: the hardening, while it is offered.
+func (m *Model) securityHints() []kittui.Hint {
+	if !m.sshHardenable() {
+		return nil
+	}
+	return []kittui.Hint{{Action: actEdit, Label: textKeySSHHarden, Priority: 3}}
+}
+
+func (m *Model) securityFooter(common, nav []kittui.Hint) []kittui.Hint {
+	return append(append(m.securityHints(), common...), nav...)
+}
+
+func (m *Model) securityBarActions() []kittui.BarAction {
+	if !m.sshHardenable() {
+		return nil
+	}
+	return []kittui.BarAction{barButton(actEdit, textKeySSHHarden)}
+}
+
+// securityAction is e in the area, the hardening; nil for another key.
+func (m *Model) securityAction(id kittui.ActionID) func() tea.Cmd {
+	if id != actEdit || !m.sshHardenable() {
+		return nil
+	}
+	return m.askSSHHarden
+}
+
+// askSSHHarden asks to harden SSH. The question says what is written and that the change is taken back unless a new
+// login confirms it, since a wrong key setup would lock everyone out.
+func (m *Model) askSSHHarden() tea.Cmd {
+	t := m.text
+	lead := []kittui.DialogLine{{Text: t.Lookup(textAskSSHFile, hostchange.SSHDropIn)}}
+	for _, l := range []string{"PasswordAuthentication no", "KbdInteractiveAuthentication no", "PermitRootLogin no", "PubkeyAuthentication yes"} {
+		lead = append(lead, kittui.DialogLine{Prefix: "  ", Text: l, Style: kittui.StyleHint})
+	}
+	lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskSSHBack, sshRevertAfter), Style: kittui.StyleWarn})
+	m.askHost(hostAsk{id: hostchange.ActionSSHHarden, question: t.Lookup(textAskSSH), lead: lead, revertAfter: sshRevertAfter,
+		then: func(bool) tea.Cmd { return tea.Batch(m.readSSH(), m.readRevert()) }}, nil)
+	return nil
+}

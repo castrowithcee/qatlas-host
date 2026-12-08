@@ -148,30 +148,27 @@ func (h AutoHost) planSetup(args []string, _ []byte) (Plan, error) {
 		return Plan{}, err
 	}
 	spec := be.AutoSpec()
+	variants := h.runningVariants(be, spec)
 	calendar, _ := pkgmgr.OnCalendar(req.Days, req.Start, req.Zone)
 	files := h.files(spec, pkgmgr.AutoSettings{Select: req.Select, Reboot: req.Reboot}, calendar)
 	var cmds []Command
-	var redact [][]byte
 	if req.Install {
 		cmds = append(cmds, Command{Argv: spec.Install})
 	}
-	for _, dir := range uniqueDirs(files) {
-		cmds = append(cmds, Command{Argv: []string{"mkdir", "-p", "--", dir}})
+	write, redact, err := writeCommands(files)
+	if err != nil {
+		return Plan{}, err
 	}
-	for _, f := range files {
-		input, err := json.Marshal(writeInput{Content: []byte(f.Content)})
-		if err != nil {
-			return Plan{}, err
-		}
-		cmds = append(cmds, Command{Argv: []string{stepFileWrite, f.Path}, Builtin: true, Secret: input, SecretLabel: contentLabel})
-		redact = append(redact, []byte(f.Content))
+	cmds = append(cmds, write...)
+	cmds = append(cmds, Command{Argv: []string{"systemctl", "daemon-reload"}})
+	if len(variants) > 0 {
+		cmds = append(cmds, Command{Argv: append([]string{"systemctl", "disable", "--now", "--"}, variants...)})
 	}
-	cmds = append(cmds, Command{Argv: []string{"systemctl", "daemon-reload"}},
-		Command{Argv: append([]string{"systemctl", "enable", "--now", "--"}, spec.Timers...)},
+	cmds = append(cmds, Command{Argv: append([]string{"systemctl", "enable", "--now", "--"}, spec.Timers...)},
 		Command{Argv: []string{"systemctl", "restart", "--", spec.RunTimer}})
 	var state autoState
 	return Plan{
-		Sentence:     autoSentence(req, spec, calendar),
+		Sentence:     autoSentence(req, spec, calendar, variants),
 		Commands:     cmds,
 		PartialSteps: true,
 		Redact:       redact,
@@ -197,6 +194,40 @@ func (h AutoHost) planSetup(args []string, _ []byte) (Plan, error) {
 	}, nil
 }
 
+// runningVariants names the variant timers of the system's service that run now; the preview shows what the
+// setup stops. A backend without variants is not asked.
+func (h AutoHost) runningVariants(be pkgmgr.Backend, spec pkgmgr.AutoSpec) []string {
+	if len(spec.Variants) == 0 {
+		return nil
+	}
+	cur, err := be.AutoUpdates(context.Background(), h.Env)
+	if err != nil {
+		return nil
+	}
+	var units []string
+	for _, t := range activeVariants(cur) {
+		units = append(units, t.Unit)
+	}
+	return units
+}
+
+// writeCommands are the steps that create the folders and write the files, and the content to hide from the
+// preview.
+func writeCommands(files []pkgmgr.AutoFile) (cmds []Command, redact [][]byte, err error) {
+	for _, dir := range uniqueDirs(files) {
+		cmds = append(cmds, Command{Argv: []string{"mkdir", "-p", "--", dir}})
+	}
+	for _, f := range files {
+		input, err := json.Marshal(writeInput{Content: []byte(f.Content)})
+		if err != nil {
+			return nil, nil, err
+		}
+		cmds = append(cmds, Command{Argv: []string{stepFileWrite, f.Path}, Builtin: true, Secret: input, SecretLabel: contentLabel})
+		redact = append(redact, []byte(f.Content))
+	}
+	return cmds, redact, nil
+}
+
 func uniqueDirs(files []pkgmgr.AutoFile) []string {
 	var dirs []string
 	for _, f := range files {
@@ -207,7 +238,7 @@ func uniqueDirs(files []pkgmgr.AutoFile) []string {
 	return dirs
 }
 
-func autoSentence(req AutoSetupRequest, spec pkgmgr.AutoSpec, calendar string) string {
+func autoSentence(req AutoSetupRequest, spec pkgmgr.AutoSpec, calendar string, variants []string) string {
 	what := "all updates"
 	if req.Select == pkgmgr.SelectSecurity {
 		what = "only security updates"
@@ -218,10 +249,25 @@ func autoSentence(req AutoSetupRequest, spec pkgmgr.AutoSpec, calendar string) s
 	}
 	s := fmt.Sprintf("Set up automatic updates with the system's service %s: %s are installed at %s (systemd time). %s "+
 		"qhost writes its own files for this and leaves the files of the system as they are.", spec.Package, what, calendar, reboot)
+	if len(variants) > 0 {
+		s += fmt.Sprintf(" The timer %s of %s runs here as well; it is stopped and switched off so that the updates are not installed twice, and an undo switches it back on.",
+			strings.Join(variants, ", "), spec.Package)
+	}
 	if req.Install {
 		s = fmt.Sprintf("Install the package %s if it is missing. ", spec.Package) + s
 	}
 	return s
+}
+
+// activeVariants are the variant timers that are active or enabled.
+func activeVariants(a pkgmgr.AutoUpdates) []pkgmgr.TimerState {
+	var on []pkgmgr.TimerState
+	for _, t := range a.Variants {
+		if t.Active == "active" || t.Enabled == "enabled" {
+			on = append(on, t)
+		}
+	}
+	return on
 }
 
 // capture reads everything the setup changes. A missing package without the install option refuses the setup.
@@ -235,7 +281,7 @@ func (h AutoHost) capture(ctx context.Context, be pkgmgr.Backend, files []pkgmgr
 		return st, Refusef("%s is not installed; set up with the install option to install it", cur.Package)
 	}
 	st.Installed = !cur.Installed
-	st.Timers = cur.Timers
+	st.Timers = append(slices.Clone(cur.Timers), activeVariants(cur)...)
 	for _, dir := range uniqueDirs(files) {
 		switch _, err := os.Lstat(dir); {
 		case errors.Is(err, fs.ErrNotExist):
@@ -285,6 +331,9 @@ func (h AutoHost) check(ctx context.Context, be pkgmgr.Backend, files []pkgmgr.A
 	}
 	if !now.Active {
 		return fmt.Errorf("the automatic updates are not running after the change: %s", spec.RunTimer)
+	}
+	if on := activeVariants(now); len(on) > 0 {
+		return fmt.Errorf("%s still runs after the change, so the updates would be installed twice", on[0].Unit)
 	}
 	return nil
 }
@@ -358,7 +407,7 @@ func (h AutoHost) undoCommands(spec pkgmgr.AutoSpec, st autoState) ([]Command, e
 func restoreTimers(spec pkgmgr.AutoSpec, timers []pkgmgr.TimerState) ([]Command, error) {
 	var boot, run []Command
 	for _, t := range timers {
-		if !slices.Contains(spec.Timers, t.Unit) {
+		if !slices.Contains(spec.Timers, t.Unit) && !slices.Contains(spec.Variants, t.Unit) {
 			return nil, errors.New("unknown timer")
 		}
 		switch t.Enabled {

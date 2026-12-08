@@ -46,6 +46,7 @@ const (
 	textAskAutoFiles   kittui.TextID = "ask.autoupdates.files"
 	textAskAutoInstall kittui.TextID = "ask.autoupdates.install"
 	textAskAutoKeep    kittui.TextID = "ask.autoupdates.keep"
+	textAskAutoVariant kittui.TextID = "ask.autoupdates.variant"
 	textRiskAutoReboot kittui.TextID = "risk.autoupdates.reboot"
 )
 
@@ -93,6 +94,7 @@ func autoUpdatesEnglish() map[kittui.TextID]string {
 		textAskAutoFiles:   "qhost writes three files of its own. Files of the system, such as the settings of the package, stay as they are:",
 		textAskAutoInstall: "The package %s is not installed. It is installed now, from the package sources of this host.",
 		textAskAutoKeep:    "%s is already in use here. It stays in use, and qhost adds its own settings on top.",
+		textAskAutoVariant: "The timer %s runs the updates here as well. It is stopped and switched off, so that they are not installed twice. Undo switches it back on.",
 		textRiskAutoReboot: "The restart stops all services and all stacks of this host. A late update run can hit the window of the deployment while it is still running.",
 	}
 }
@@ -141,6 +143,7 @@ func autoUpdatesGerman() map[kittui.TextID]string {
 		textAskAutoFiles:   "qhost schreibt drei eigene Dateien. Dateien des Systems, etwa die Einstellungen des Pakets, bleiben unverändert:",
 		textAskAutoInstall: "Das Paket %s ist nicht installiert. Es wird jetzt aus den Paketquellen dieses Hosts installiert.",
 		textAskAutoKeep:    "%s ist hier schon in Gebrauch. Es bleibt in Gebrauch, und qhost legt seine eigenen Einstellungen darüber.",
+		textAskAutoVariant: "Der Timer %s führt die Updates hier ebenfalls aus. Er wird angehalten und ausgeschaltet, damit sie nicht doppelt installiert werden. Rückgängig schaltet ihn wieder ein.",
 		textRiskAutoReboot: "Der Neustart hält alle Dienste und alle Stacks dieses Hosts an. Ein verspäteter Lauf der Updates kann in das Fenster des Deployments fallen, solange es noch läuft.",
 	}
 }

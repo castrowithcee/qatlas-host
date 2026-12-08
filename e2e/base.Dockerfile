@@ -30,9 +30,12 @@ RUN apt-get update \
 # adds the source to apt and resets it. The files are trusted by the source entry, so no key is needed. A third
 # dummy package, qhost-e2e-recipe, is not installed in the image: it is the package of the test recipe and sits in
 # the regular suite only. So are dummy packages restic and borgbackup, for the recipes of these tools: the real
-# packages and their dependencies cannot be fetched without the internet. The Rocky source below has none. The
-# packages of the recipe fail2ban sit there too, not installed: only those the image lacks are downloaded, so no
-# installed package gets an update, and with the recommendations, as apt installs them.
+# packages and their dependencies cannot be fetched without the internet. The Rocky source below has none. Another,
+# tailscale, stands in for the client of Tailscale, whose package source cannot be reached: a script that answers
+# 'status --json' from a state file (NeedsLogin unless the file says Running) with made-up values, and a unit that
+# only sleeps. It is not installed either; the recipe tailscale installs it.
+# The packages of the recipe fail2ban sit there too, not installed: only those the image lacks are downloaded, so
+# no installed package gets an update, and with the recommendations, as apt installs them.
 RUN set -eu; \
 	arch=$(dpkg --print-architecture); \
 	repo=/srv/e2e-apt; old=/var/lib/qhost-e2e/old; \
@@ -44,12 +47,23 @@ RUN set -eu; \
 	rm -rf "$cache" /var/lib/apt/lists/*; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
 		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates" "qhost-e2e-recipe 1.0 $repo/pool/updates" \
-		"restic 0.14.0 $repo/pool/updates" "borgbackup 1.2.4 $repo/pool/updates"; do \
+		"restic 0.14.0 $repo/pool/updates" "borgbackup 1.2.4 $repo/pool/updates" \
+		"fzf 1.0 $repo/pool/updates" "micro 1.0 $repo/pool/updates"; do \
 		set -- $spec; \
 		pkg=$(mktemp -d); mkdir "$pkg/DEBIAN"; \
 		printf 'Package: %s\nVersion: %s\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e dummy package\n' "$1" "$2" >"$pkg/DEBIAN/control"; \
 		dpkg-deb --build "$pkg" "$3/$1_$2_all.deb" >/dev/null; rm -rf "$pkg"; \
 	done; \
+	pkg=$(mktemp -d); mkdir -p "$pkg/DEBIAN" "$pkg/usr/bin" "$pkg/lib/systemd/system"; \
+	printf 'Package: tailscale\nVersion: 1.0\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e stand-in for the Tailscale client\n' >"$pkg/DEBIAN/control"; \
+	printf '%s\n' '#!/bin/sh' '[ "$1 $2" = "status --json" ] || exit 1' \
+		'case $(cat /var/lib/qhost-e2e/tailscale-state 2>/dev/null) in' \
+		'Running) printf "%s\n" '"'"'{"Version":"1.0.0-e2e","BackendState":"Running","TailscaleIPs":["100.64.0.1"],"Self":{"DNSName":"e2e-host.example.ts.net.","TailscaleIPs":["100.64.0.1"]},"CurrentTailnet":{"Name":"example.ts.net"}}'"'"' ;;' \
+		'*) printf "%s\n" '"'"'{"Version":"1.0.0-e2e","BackendState":"NeedsLogin","TailscaleIPs":null,"Self":null,"CurrentTailnet":null}'"'"' ;;' \
+		'esac' >"$pkg/usr/bin/tailscale"; \
+	chmod 0755 "$pkg/usr/bin/tailscale"; \
+	printf '[Unit]\nDescription=e2e stand-in for tailscaled\n[Service]\nExecStart=/bin/sleep infinity\n[Install]\nWantedBy=multi-user.target\n' >"$pkg/lib/systemd/system/tailscaled.service"; \
+	dpkg-deb --build "$pkg" "$repo/pool/updates/tailscale_1.0_all.deb" >/dev/null; rm -rf "$pkg"; \
 	dpkg -i "$old"/*.deb >/dev/null; \
 	cd "$repo"; \
 	for suite in security updates; do \
@@ -87,6 +101,29 @@ RUN useradd --create-home --uid 1001 --shell /bin/bash e2e-rootless \
 STOPSIGNAL SIGRTMIN+3
 CMD ["/bin/sh", "-c", "mount --make-rshared / && exec /sbin/init"]
 
+# Simulated host without Docker, for the recipe Docker: the host above with Docker CE taken out again and the group
+# docker gone. The five packages of the recipe stay on disk, as the package source of Docker that the recipe writes:
+# /srv/e2e-docker/linux/debian, served for download.docker.com by the section docker. Their dependencies are in
+# the image already. The source is not signed, so this image lets apt use it; the recipe still writes the real key.
+FROM host AS host-nodocker
+
+RUN set -eu; \
+	arch=$(dpkg --print-architecture); \
+	repo=/srv/e2e-docker/linux/debian; \
+	mkdir -p "$repo/pool" "$repo/dists/bookworm/stable/binary-$arch"; \
+	apt-get update -qq; \
+	(cd "$repo/pool" && apt-get download docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin); \
+	cd "$repo"; \
+	apt-ftparchive packages pool >"dists/bookworm/stable/binary-$arch/Packages"; \
+	apt-ftparchive -o APT::FTPArchive::Release::Codename=bookworm -o APT::FTPArchive::Release::Suite=bookworm \
+		-o "APT::FTPArchive::Release::Architectures=$arch" -o APT::FTPArchive::Release::Components=stable \
+		release dists/bookworm >dists/bookworm/Release; \
+	apt-get purge -y docker-ce docker-ce-cli containerd.io docker-compose-plugin docker-ce-rootless-extras; \
+	rm -rf /var/lib/docker /var/lib/containerd /etc/docker /var/lib/apt/lists/* /etc/apt/sources.list /etc/apt/sources.list.d/* \
+		/etc/apt/keyrings/docker.asc; \
+	(getent group docker >/dev/null && groupdel docker || true); \
+	printf 'Acquire::AllowInsecureRepositories "true";\nAPT::Get::AllowUnauthenticated "true";\n' >/etc/apt/apt.conf.d/99e2e-unsigned
+
 # Simulated host of the RHEL family, built per release with --build-arg ROCKY=9 or 10: the same as the target host
 # on Rocky Linux. The administrator is in the group wheel, which RHEL grants sudo.
 FROM rockylinux/rockylinux:${ROCKY} AS host-rocky
@@ -108,6 +145,10 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # dummy here: on this family they are only in EPEL, and the recipes refuse to install. e2e/lib writes the .repo file,
 # so the source is off until a test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
 RUN dnf install -y rpm-build createrepo_c && dnf clean all
+
+# The service of the automatic updates, installed with its timer off like unattended-upgrades on Debian: the host
+# reaches no package source of the internet when the tests run.
+RUN dnf install -y dnf-automatic && dnf clean all
 RUN set -eu; \
 	repo=/srv/e2e-rpm; old=/var/lib/qhost-e2e/old; top=$(mktemp -d); \
 	mkdir -p "$repo" "$old"; \
