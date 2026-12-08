@@ -137,12 +137,22 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 	}
 	run := &recipeRun{enableDeploy: enable}
 	var parts []recipePart
+	wroteFile := false
 	for _, s := range rec.Steps {
 		ps, err := a.installParts(rec, s, values, run)
 		if err != nil {
 			return Plan{}, err
 		}
 		parts = append(parts, ps...)
+		switch st := s.(type) {
+		case recipe.File:
+			wroteFile = true
+		case recipe.Service:
+			// A package may start its service while it installs, and enable --now leaves a running one as it is.
+			if wroteFile {
+				parts = append(parts, restartPart(st.Unit))
+			}
+		}
 	}
 	state, err := statePlan(stateSet, rec.Name, versionPackage(rec), func(ctx context.Context) recipeStateInput {
 		return recipeStateInput{Origin: recipe.OriginInstalled, Packages: run.installed, Journal: EntryID(ctx), Settings: values}
@@ -231,7 +241,7 @@ func fileParts(rec recipe.Recipe, s recipe.Step, backend string, values map[stri
 	}
 	var parts []recipePart
 	for _, f := range files {
-		plan, err := planFileWrite(FileArgs(f.Path), f.Content)
+		plan, err := planFileWriteWith(FileArgs(f.Path), f.Content, captureFileOrMissingFolder)
 		if err != nil {
 			return nil, err
 		}
@@ -239,7 +249,7 @@ func fileParts(rec recipe.Recipe, s recipe.Step, backend string, values map[stri
 		if refuseExisting {
 			capture, path := plan.Capture, f.Path
 			plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
-				if st, err := captureFile(path); err != nil {
+				if st, err := captureFileOrMissingFolder(path); err != nil {
 					return nil, err
 				} else if st.Existed {
 					return nil, Refusef("%s exists already; it belongs to a tool qhost does not lead, so take that over instead", path)
