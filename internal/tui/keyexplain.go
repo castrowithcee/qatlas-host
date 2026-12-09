@@ -98,6 +98,9 @@ var keyNotes = []keyNote{
 
 	{actBackupCheck, "Checks the marked backup target as root: its free space where it reports one, and that its repository opens with its key.", "Prüft das markierte Backup-Ziel als root: seinen freien Platz, wo es ihn meldet, und dass sich sein Repository mit seinem Schlüssel öffnen lässt."},
 	{actBackupShowKey, "Shows the key of the backups of the marked target again, after the sudo password.", "Zeigt den Schlüssel der Backups des markierten Ziels erneut, nach dem sudo-Passwort."},
+	{actBackupOn, "Chooses a target and switches the regular backup of the host on to it, after asking; pressed again it changes the target.", "Wählt ein Ziel und schaltet das regelmäßige Backup des Hosts darauf ein, nach einer Rückfrage. Nochmals gedrückt wechselt es das Ziel."},
+	{actBackupOff, "Switches the regular backup of the host off, after asking. Targets, snapshots and settings stay.", "Schaltet das regelmäßige Backup des Hosts aus, nach einer Rückfrage. Ziele, Stände und Einstellungen bleiben."},
+	{actBackupNow, "Starts a backup now, out of the schedule, after asking. It runs in the background.", "Startet jetzt ein Backup, außer der Reihe, nach einer Rückfrage. Es läuft im Hintergrund."},
 	{actStorageClean, "Deletes the data every store has kept longer than its retention and gives the space back, after asking.", "Löscht die Daten, die ein Speicher länger als seine Aufbewahrung hält, und gibt den Platz zurück, nach Rückfrage."},
 	{actFetch, "Reads the repository of the stack again right away.", "Liest das Repository des Stacks sofort neu ein."},
 	{actTest, "Sends a test message through the chosen channel.", "Sendet eine Testnachricht über den gewählten Kanal."},

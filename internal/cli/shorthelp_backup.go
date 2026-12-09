@@ -7,6 +7,8 @@ var backupShortHelp = map[string]string{
 - The list of the targets holds no secret: /etc/qhost/backup.json, readable by the group qhost.
 - The key of the backups and the access are encrypted with systemd-creds below /etc/credstore.encrypted, never in plain text.
 - Setting up a target shows its key once and sets up nothing until you confirm that you saved it.
+- enable, disable, run and settings lead the regular backup, which a timer of systemd runs; status and snapshots show its last run.
+- The machine key of the vault is never in a backup: an /etc restored with the drop-in 20-vault-machine-key.conf but without the key file keeps the host service from starting.
 - Backups of a stack before an update are 'qhost stack backup'.
 
 Example:
@@ -57,4 +59,50 @@ Example:
 
 Example:
   sudo qhost backup target remove offsite --confirm`,
+
+	"backup enable": `enable switches the regular backup on to a target, at the backup place of the schedule.
+
+- It writes a service and a timer of systemd; the system runs restic, not qhost.
+- The run reads every file, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target.
+- It saves /etc, /home, /root, /srv, /opt, the Docker volumes, the state of qhost and the package list.
+
+Example:
+  sudo qhost backup enable offsite --confirm`,
+
+	"backup disable": `disable stops the timer of the regular backup and deletes the timer and the service.
+
+- A running backup still ends. Settings, targets and snapshots stay.
+
+Example:
+  sudo qhost backup disable --confirm`,
+
+	"backup run": `run starts the regular backup now, out of its place, in the background.
+
+- It waits for its turn among the heavy tasks of the host like a backup at its place.
+
+Example:
+  sudo qhost backup run --confirm`,
+
+	"backup settings": `settings changes what the regular backup saves and leaves out and how many snapshots it keeps.
+
+- --include and --exclude are repeatable; a given list replaces the one before.
+- --keep-daily, --keep-weekly and --keep-monthly start at 7, 4 and 12.
+
+Example:
+  sudo qhost backup settings --exclude '/home/*/Downloads' --confirm`,
+
+	"backup status": `status shows whether the regular backup is on, its target and schedule and the result of its last run.
+
+- It reads through the host service, without sudo: when the last run ended, how long it took, size, new data, the failed step and the error.
+- notice is missing, failed or stale while the backup is on; the Overview shows the same.
+
+Example:
+  qhost backup status`,
+
+	"backup snapshots": `snapshots lists the snapshots of the regular backup, newest first.
+
+- Only the backup unit can open the repository, so the list is the one the last run saved; a warning says why a run could not refresh it.
+
+Example:
+  qhost backup snapshots`,
 }

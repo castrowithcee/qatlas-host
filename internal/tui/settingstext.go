@@ -165,6 +165,8 @@ const (
 	textEventAdminAdded       kittui.TextID = "event.adminadded"
 	textEventSSHKeyAdded      kittui.TextID = "event.sshkeyadded"
 	textEventPortOpened       kittui.TextID = "event.portopened"
+	textEventBackupFailed     kittui.TextID = "event.backupfailed"
+	textEventBackupDone       kittui.TextID = "event.backupdone"
 	textFieldName             kittui.TextID = "field.name"
 	textHintName              kittui.TextID = "hint.name"
 	textFieldType             kittui.TextID = "field.type"
@@ -479,6 +481,8 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventAdminAdded:       "admin-added",
 		textEventSSHKeyAdded:      "ssh-key-added",
 		textEventPortOpened:       "port-opened",
+		textEventBackupFailed:     "backup-failed",
+		textEventBackupDone:       "backup-done",
 		textFieldName:             "Name",
 		textHintName:              "lowercase letters, digits and -, starting with a letter, up to 32",
 		textFieldType:             "Type",
@@ -796,6 +800,8 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventAdminAdded:       "admin-added (neuer Administrator)",
 		textEventSSHKeyAdded:      "ssh-key-added (neuer SSH-Schlüssel)",
 		textEventPortOpened:       "port-opened (neuer offener Port)",
+		textEventBackupFailed:     "backup-failed (Backup fehlgeschlagen)",
+		textEventBackupDone:       "backup-done (Backup erledigt)",
 		textFieldName:             "Name",
 		textHintName:              "Kleinbuchstaben, Ziffern und -, mit einem Buchstaben beginnend, bis 32",
 		textFieldType:             "Typ",

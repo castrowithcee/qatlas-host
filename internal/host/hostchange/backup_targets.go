@@ -62,7 +62,7 @@ func registerBackupActions(r *Registry) error {
 			return err
 		}
 	}
-	return nil
+	return RegisterBackupRunActions(r, DefaultBackupHost())
 }
 
 // planBackupAdd sets up a target: <name> <kind> [key=value]..., the input as backuptarget.Input. A key that was not

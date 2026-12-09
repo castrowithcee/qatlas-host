@@ -29,7 +29,8 @@ const (
 	onFolders       = onHost + string(pageFolders)
 	onAnomalies     = string(areaSecurity) + "/" + string(secAnomalies)
 	onLogs          = string(areaMonitoring) + "/" + string(pageLogs)
-	onBackups       = string(areaBackups) + "/" + string(areaBackups)
+	onBackups       = string(areaBackups) + "/" + string(bkTargets)
+	onBackupRegular = string(areaBackups) + "/" + string(bkRegular)
 	onAssess        = string(areaSecurity) + "/" + string(secAssess)
 )
 
@@ -116,6 +117,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actLogsNext: {onLogs}, actLogsPrev: {onLogs},
 	// Checking a backup target and showing its key act on the Backups area only.
 	actBackupCheck: {onBackups}, actBackupShowKey: {onBackups},
+	// Switching the regular backup on and off and running it act on its page only.
+	actBackupOn: {onBackupRegular}, actBackupOff: {onBackupRegular}, actBackupNow: {onBackupRegular},
 	// The recipe actions act on Software only.
 	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware},
 	// The fix and accept actions act on Security > Assessment only.

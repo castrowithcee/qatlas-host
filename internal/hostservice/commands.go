@@ -121,7 +121,7 @@ func (s *server) commandSpecs(st storage) []commandSpec {
 		{control.StorageCommand, auditlog.OperationStorageRead, control.ClassRead, st.overview},
 		{control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, st.cleanup},
 		{control.HostAuthEventsCommand, auditlog.OperationHelperAuthEvents, control.ClassRead, s.authEvents},
-		{control.HostAlertsCommand, auditlog.OperationAlertsRead, control.ClassRead, s.alertsRead},
+		{control.HostAlertsCommand, auditlog.OperationAlertsRead, control.ClassRead, s.alertsRead}, {control.HostBackupCommand, auditlog.OperationBackupRead, control.ClassRead, s.backupRead},
 		{control.HostSoftwareBansCommand, auditlog.OperationHelperFail2banBans, control.ClassRead, s.softwareBans},
 		{control.HostSSHKeysCommand, auditlog.OperationHelperSSHKeys, control.ClassRead, s.sshKeys},
 	}

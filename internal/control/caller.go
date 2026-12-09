@@ -52,13 +52,15 @@ const (
 	LocalSourceMove = "source.move"
 	// LocalScheduleUpdates moves the timer of the automatic updates to the new time of their place in the schedule.
 	LocalScheduleUpdates = "schedule.updates"
+	// LocalScheduleBackup moves the timer of the regular backup to the new time of its place in the schedule.
+	LocalScheduleBackup = "schedule.backup"
 )
 
 // ValidLocalAction reports whether action is one of the Local constants.
 func ValidLocalAction(action string) bool {
 	switch action {
 	case LocalHookAdd, LocalHookRemove, LocalHookServiceSetup, LocalDeployServiceSetup, LocalBackupHost, LocalAreaSwitch,
-		LocalUpdateInstall, LocalFolderGrant, LocalFolderPermissions, LocalSourceMove, LocalScheduleUpdates:
+		LocalUpdateInstall, LocalFolderGrant, LocalFolderPermissions, LocalSourceMove, LocalScheduleUpdates, LocalScheduleBackup:
 		return true
 	}
 	return false

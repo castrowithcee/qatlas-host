@@ -16,6 +16,8 @@ func laterMessage(ev Event) (string, []string) {
 		return hostAlertMessage(ev)
 	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened:
 		return securityMessage(ev)
+	case EventBackupFailed, EventBackupDone:
+		return backupMessage(ev)
 	case EventCheckFailed:
 	default:
 		return readinessMessage(ev)

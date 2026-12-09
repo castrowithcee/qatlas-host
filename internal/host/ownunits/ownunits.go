@@ -12,7 +12,16 @@ const (
 	Deploy = "qhost-deploy"
 	// Hook is the webhook receiver.
 	Hook = "qhost-hook"
+	// HeavyTurn is the template that holds a turn in the line of heavy tasks for a service of the system; its
+	// instance is the kind of the task.
+	HeavyTurn = "qhost-heavy-turn"
 )
+
+// Template is the file name of the template unit name, as systemd names it.
+func Template(name string) string { return name + "@" + suffix }
+
+// Instance is the instance of the template unit name for instance.
+func Instance(name, instance string) string { return name + "@" + instance + suffix }
 
 const suffix = ".service"
 
