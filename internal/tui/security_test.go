@@ -25,7 +25,7 @@ func securityModel(t *testing.T, lang i18n.Lang, read string) (*Model, *fakeRoot
 		return appliedReport(hostchange.ActionSSHHarden)
 	}
 	m.root = f.hook()
-	send(m, "go:security")
+	send(m, "tab:security/ssh")
 	return m, f
 }
 

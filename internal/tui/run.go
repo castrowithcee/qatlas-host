@@ -138,6 +138,7 @@ func Run(opts Options) error {
 	m.sw.src = readSoftwareSystem
 	m.nb.src = readNetbirdSystem
 	m.sec.fw.src = readFirewallSystem
+	m.sec.as.src = readAssessSystem
 	if opts.In != nil {
 		// A command that takes the screen over, such as sudo asking for the password, reads the real terminal.
 		m.root.in = opts.In
