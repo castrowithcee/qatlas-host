@@ -1,7 +1,8 @@
 #!/bin/sh
 # Section access: the action log of the deploy service, standing grants and the proposal of a grant. qhost host
 # firewall names the firewall of the host and lists a port that a container publishes with its engine, for root and for
-# the administrator without sudo.
+# the administrator without sudo. host apply firewall.open and firewall.close change ufw, which the section turns on
+# itself and puts back off, without rules, before it checks anything.
 # Needs deploy: demo-stack and demo-cache deployed and running.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -156,7 +157,7 @@ scenario_grant_proposal() {
 }
 
 # scenario_firewall_ports proves qhost host firewall on the simulated host: it names a firewall kind (none is a valid
-# answer, the image installs no ufw) and lists the port a container publishes with the origin container and its
+# answer, ufw is installed but off) and lists the port a container publishes with the origin container and its
 # engine, for root and for the administrator without sudo, and the text output names the container as well. The
 # container is removed before the answers are checked, so a failed check leaves nothing behind.
 scenario_firewall_ports() {
@@ -182,4 +183,69 @@ scenario_firewall_ports() {
 	done
 	printf '%s' "$text_out" | grep -q "$fw_port/tcp .*container $fw_ct (system)" || fail "the text of host firewall does not name $fw_ct: $text_out"
 	log "scenario: host firewall named $(printf '%s' "$root_json" | jq -r .kind) and listed the port $fw_port of $fw_ct as a container port, as root and as the administrator"
+}
+
+# fwp_restore puts ufw back to what the image has: off, without rules and without the backups a reset leaves, and the
+# list of open ports gone.
+fwp_restore() {
+	docker exec "$host" sh -c 'ufw --force reset >/dev/null 2>&1; ufw --force disable >/dev/null 2>&1
+		rm -f /etc/ufw/*.rules.[0-9]* /etc/qhost-deploy/firewall-ports.json'
+}
+
+# scenario_firewall_open proves the actions firewall.open and firewall.close on the simulated host with ufw turned on:
+# an opening without a reason is refused, an opening with a reason makes a ufw rule whose comment shows in ufw status
+# and in user.rules (hex-encoded there) and writes the list of open ports, the SSH port is not closed, a closing removes the rule and
+# the port from the list, and undo of the opening takes the rule back. ufw is turned off and reset before anything is
+# checked, so a failed check leaves no active firewall to the later sections.
+scenario_firewall_open() {
+	step 'ufw is turned on and a port is opened with a reason, closed, and the opening undone'
+	fwp_port=18082 fwp_reason='e2e demo web port'
+	fwp_restore
+	en_rc=0 none_rc=0 open_rc=0 ssh_rc=0 close_rc=0 undo_rc=0
+	docker exec "$host" ufw --force enable >/dev/null 2>&1 || en_rc=$?
+	none_out=$(as_admin "sudo qhost host apply firewall.open $fwp_port tcp '' --confirm 2>&1") || none_rc=$?
+	open_out=$(as_admin "sudo qhost --output json host apply firewall.open $fwp_port tcp '$fwp_reason' --confirm 2>&1") || open_rc=$?
+	status_out=$(docker exec "$host" ufw status 2>&1)
+	rules_out=$(docker exec "$host" cat /etc/ufw/user.rules 2>&1)
+	list_open=$(docker exec "$host" cat /etc/qhost-deploy/firewall-ports.json 2>&1)
+	ssh_open=$(as_admin "sudo qhost host apply firewall.open 22 tcp 'e2e ssh port' --confirm 2>&1") || ssh_rc=$?
+	ssh_out=$(as_admin 'sudo qhost host apply firewall.close 22 tcp --confirm 2>&1') || ssh_rc=$?
+	close_out=$(as_admin "sudo qhost --output json host apply firewall.close $fwp_port tcp --confirm 2>&1") || close_rc=$?
+	status_closed=$(docker exec "$host" ufw status 2>&1)
+	list_closed=$(docker exec "$host" cat /etc/qhost-deploy/firewall-ports.json 2>&1)
+	fwp_close_id=$(json_value "$(printf '%s' "$close_out" | tr -d ' \n')" journal_id)
+	fwp_open_id=$(json_value "$(printf '%s' "$open_out" | tr -d ' \n')" journal_id)
+	undo_out=$(as_admin "sudo qhost --output json host undo $fwp_close_id --confirm 2>&1") || undo_rc=$?
+	status_undo=$(docker exec "$host" ufw status 2>&1)
+	list_undo=$(docker exec "$host" cat /etc/qhost-deploy/firewall-ports.json 2>&1)
+	undo_open_out=$(as_admin "sudo qhost --output json host undo $fwp_open_id --confirm 2>&1") || undo_open_rc=$?
+	list_after=$(docker exec "$host" cat /etc/qhost-deploy/firewall-ports.json 2>&1)
+	status_after=$(docker exec "$host" ufw status 2>&1)
+	fwp_restore
+	ufw_state=$(docker exec "$host" sh -c 'ufw status | head -n 1')
+
+	[ "$en_rc" -eq 0 ] || fail 'ufw could not be turned on on the simulated host'
+	[ "$none_rc" -ne 0 ] && printf '%s' "$none_out" | grep -q 'reason is required' || fail "firewall.open without a reason was not refused: $none_out"
+	[ "$open_rc" -eq 0 ] || fail "firewall.open failed: $open_out"
+	printf '%s' "$open_out" | grep -q '"result": *"applied"' || fail "firewall.open was not applied: $open_out"
+	printf '%s' "$status_out" | grep -F "$fwp_port/tcp" | grep -qF "$fwp_reason" || fail "ufw status does not show the reason as the comment: $status_out"
+	# ufw keeps the comment in user.rules as hex.
+	fwp_hex=$(printf '%s' "$fwp_reason" | od -An -tx1 | tr -d ' \n')
+	printf '%s' "$rules_out" | grep -q "tcp $fwp_port .*comment=$fwp_hex" || fail "user.rules does not hold the reason as the comment of the rule: $rules_out"
+	printf '%s' "$list_open" | jq -e --argjson p "$fwp_port" --arg r "$fwp_reason" \
+		'.format == 1 and ([.ports[] | select(.port == $p and .protocol == "tcp" and .reason == $r)] | length == 1)' >/dev/null ||
+		fail "the list of open ports does not hold the port with its reason: $list_open"
+	[ "$ssh_rc" -ne 0 ] && printf '%s' "$ssh_out" | grep -q 'SSH' || fail "closing the SSH port was not refused: $ssh_out"
+	[ "$close_rc" -eq 0 ] || fail "firewall.close failed: $close_out"
+	printf '%s' "$status_closed" | grep -qF "$fwp_port/tcp" && fail "ufw still lists $fwp_port after the closing: $status_closed"
+	printf '%s' "$list_closed" | jq -e --argjson p "$fwp_port" '[.ports[] | select(.port == $p)] | length == 0' >/dev/null ||
+		fail "the list still holds the closed port: $list_closed"
+	[ "$undo_rc" -eq 0 ] || fail "undo of the closing failed: $undo_out"
+	printf '%s' "$status_undo" | grep -F "$fwp_port/tcp" | grep -qF "$fwp_reason" || fail "undo of the closing did not bring the rule back with its reason: $status_undo"
+	printf '%s' "$list_undo" | jq -e --argjson p "$fwp_port" '[.ports[] | select(.port == $p)] | length == 1' >/dev/null || fail "undo of the closing did not restore the list: $list_undo"
+	[ "${undo_open_rc:-0}" -eq 0 ] || fail "undo of the opening failed: $undo_open_out"
+	printf '%s' "$status_after" | grep -qF "$fwp_port/tcp" && fail "undo of the opening left the rule: $status_after"
+	printf '%s' "$list_after" | jq -e --argjson p "$fwp_port" '[.ports[] | select(.port == $p)] | length == 0' >/dev/null || fail "undo of the opening left the port in the list: $list_after"
+	[ "$ufw_state" = 'Status: inactive' ] || fail "ufw was not put back off: $ufw_state"
+	log "scenario: firewall.open put $fwp_port in ufw with its reason as the comment and in the list, the SSH port stayed open, and the closing and the undo restored both"
 }

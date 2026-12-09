@@ -2,6 +2,7 @@
   Übersicht Host[Sicherheit]Backups Überwachung Software Deployment Plattform   
 >  SSH  (Firewall)                                                              
 ────────────────────────────────────────────────────────────────────────────────
+                                                               [ n Port öffnen ]
 ╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                │
 │ Wer sie führt: qhost kann sie führen                                         │
@@ -17,8 +18,7 @@
   selbst in einem anderen Terminal ausführen. Er liest nur, es wird nichts      
   geändert.                                                                     
 ╭─ Erreichbare Ports ────────────────────────────────────────────────────── 2 ─╮
-│ 22/tcp    0.0.0.0         Host: sshd (root)  unbekannt                       │
-│ 8080/tcp  0.0.0.0         Container web (docker)  unbekannt                  │
+│ und 2 weitere, qhost host firewall listet alle auf                           │
 ╰──────────────────────────────────────────────────────────────────────────────╯
                                                                                 
 m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen

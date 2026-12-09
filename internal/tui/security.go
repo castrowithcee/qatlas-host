@@ -151,6 +151,9 @@ func (m *Model) securityView(width, height int) string {
 
 // securityHints are the keys of the area: the hardening, while it is offered.
 func (m *Model) securityHints() []kittui.Hint {
+	if m.sec.page == secFirewall {
+		return m.firewallHints()
+	}
 	if !m.sshHardenable() {
 		return nil
 	}
@@ -162,6 +165,9 @@ func (m *Model) securityFooter(common, nav []kittui.Hint) []kittui.Hint {
 }
 
 func (m *Model) securityBarActions() []kittui.BarAction {
+	if m.sec.page == secFirewall {
+		return m.firewallBarActions()
+	}
 	if !m.sshHardenable() {
 		return nil
 	}
@@ -170,6 +176,9 @@ func (m *Model) securityBarActions() []kittui.BarAction {
 
 // securityAction is e in the area, the hardening; nil for another key.
 func (m *Model) securityAction(id kittui.ActionID) func() tea.Cmd {
+	if m.sec.page == secFirewall {
+		return m.firewallAction(id)
+	}
 	if id != actEdit || !m.sshHardenable() {
 		return nil
 	}
