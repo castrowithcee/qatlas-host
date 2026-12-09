@@ -126,12 +126,13 @@ tui_page_shown() {
 	esac
 }
 
-# tui_main_shown tells whether the main point $1 (host, deployment or platform; any other has no sub-tabs) is
+# tui_main_shown tells whether the main point $1 (host, security, deployment or platform; any other has no sub-tabs) is
 # shown, by the line under the main point line: the sub-tab line of that main point, which names its first two
 # pages, or the rule under the main point line where the main point has no sub-tabs.
 tui_main_shown() {
 	case $1 in
 	host) tm_want='(Users|Benutzer) .*(Groups|Gruppen)' ;;
+	security) tm_want='SSH .*Firewall' ;;
 	deployment) tm_want='Stacks .*(Runs|Läufe)' ;;
 	platform) tm_want='(General|Allgemein) .*(Schedule|Zeitplan)' ;;
 	*) tm_want='^─' ;;
