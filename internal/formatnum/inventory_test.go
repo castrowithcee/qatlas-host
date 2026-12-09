@@ -74,7 +74,7 @@ var stores = []store{
 	{"auditlog", "host/auditlog/log.go", "<state>/audit/<day>.jsonl (every line)", "format", true, number{Const: "EntryFormat", Current: 1}},
 	{"deploylog", "deploylog/deploylog.go", "<state>/audit/<day>.jsonl (every line)", "format", true, number{Const: "EntryFormat", Current: 1}},
 	{"stacksize", "stacksize/store.go", "sizes.json", "schema", true, number{Const: "fileSchema", Current: 1}},
-	{"usagehistory", "host/usagehistory/store.go", "metrics.db (SQLite: application_id, then the migration history)", "schema_migrations", true, number{Const: "schemaVersion", Current: 1}},
+	{"usagehistory", "host/usagehistory/store.go", "metrics.db (SQLite: application_id, then the migration history)", "schema_migrations", true, number{Const: "schemaVersion", Current: 2, Older: []int{1}, Via: "Open", Tests: map[int]string{1: "TestSchema1FileMigratesAndKeepsOldValues"}}},
 	{"usagehistory", "host/usagehistory/settings.go", "usage-history.json", "schema", true, number{Const: "settingsSchema", Current: 1}},
 	{"appnet", "appnet/appnet.go", "networks/<source>/<stack>.yml (a compose file; the number is its top-level field)", "x-qhost-format", true, number{Const: "fileFormat", Current: 1}},
 	{"pairings", "pairings/store.go", "control-pairings.json", "schema", true, number{Const: "fileSchema", Current: 1}},
