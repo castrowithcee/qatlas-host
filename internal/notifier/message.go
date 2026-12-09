@@ -42,6 +42,8 @@ type Event struct {
 	// key fingerprint or the protocol and port, and the failed attempts of EventLoginFailures.
 	User, Address, Detail string
 	Count                 int
+	// Backup describes the run of EventBackupFailed and EventBackupDone; its error text is Error.
+	Backup *BackupInfo
 	// Kind, Container and Since describe a container failure, for EventContainerFailed, EventRecovered and
 	// EventRecoveryFailed; on a recovery Kind is the kind of the ended failure. Time is when the transition was
 	// found.
@@ -117,6 +119,8 @@ type body struct {
 	Address string `json:"address,omitempty"`
 	Detail  string `json:"detail,omitempty"`
 	Count   int    `json:"count,omitempty"`
+	// Backup is set on backup-failed and backup-done.
+	Backup *BackupInfo `json:"backup,omitempty"`
 	// The fields of a container failure; since and at are RFC 3339 times in UTC.
 	Kind      string `json:"kind,omitempty"`
 	Container string `json:"container,omitempty"`
@@ -296,7 +300,7 @@ func TestMessage() kitnotify.Message {
 // webhookBody is the JSON body of an event.
 func webhookBody(ev Event) body {
 	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Instance: ev.Instance, Items: ev.Items, Patches: ev.Patches, Packages: ev.Packages, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
-		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction}
+		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction, Backup: ev.Backup}
 	switch ev.Type {
 	case EventChangeTakenBack:
 		b.Action, b.Sentence, b.JournalID, b.At = ev.Action, ev.Sentence, ev.JournalID, utc(ev.Time)

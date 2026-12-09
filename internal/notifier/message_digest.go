@@ -22,6 +22,7 @@ var states = map[string]string{
 	EventLoginNewOrigin: "login from a new address", EventLoginRoot: "root login", EventLoginFailures: "failed logins",
 	EventAdminAdded: "new administrator", EventSSHKeyAdded: "new SSH key", EventPortOpened: "new open port",
 	EventSecurityAlert: "critical security finding", EventSecurityFinding: "security finding",
+	EventBackupFailed: "backup failed", EventBackupDone: "backup done",
 }
 
 // digestMessage writes the notification of collected events as a table with one row per event, in the order

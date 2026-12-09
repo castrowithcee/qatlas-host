@@ -44,6 +44,9 @@ type backupState struct {
 	err  error
 	list *kittui.List
 	lang i18n.Lang
+	// page is the sub-tab shown; reg is the regular backup.
+	page backupPage
+	reg  regularBackup
 }
 
 // backupTargetsMsg carries a read of the list.
@@ -150,8 +153,8 @@ func (m *Model) selectedBackupTarget() (string, backuptarget.Target, bool) {
 	return string(id), t, ok && found
 }
 
-// backupsView draws the area: what the targets are, the state of the read and the list.
-func (m *Model) backupsView(width, height int) string {
+// backupTargetsView draws the area: what the targets are, the state of the read and the list.
+func (m *Model) backupTargetsView(width, height int) string {
 	b, t := &m.bk, m.text
 	head := m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textBkExplain), width)
 	switch {
@@ -170,8 +173,8 @@ func (m *Model) backupsView(width, height int) string {
 	return strings.Join(append(head, m.listView(l, width, max(height-len(head), 1), len(head))), "\n")
 }
 
-// backupsKey moves through the list; up from its first row and esc lead to the tab line.
-func (m *Model) backupsKey(id kittui.ActionID) (tea.Cmd, bool) {
+// backupTargetsKey moves through the list; up from its first row and esc lead to the tab line.
+func (m *Model) backupTargetsKey(id kittui.ActionID) (tea.Cmd, bool) {
 	if l := m.backupList(); l != nil {
 		if _, handled := l.Act(id); handled {
 			return nil, true
@@ -184,7 +187,7 @@ func (m *Model) backupsKey(id kittui.ActionID) (tea.Cmd, bool) {
 	return m.tabKey(id)
 }
 
-func (m *Model) backupsFooter(common, nav []kittui.Hint) []kittui.Hint {
+func (m *Model) backupTargetsFooter(common, nav []kittui.Hint) []kittui.Hint {
 	own := []kittui.Hint{{Action: actAdd, Label: textKeyBkAdd, Priority: 3}}
 	if _, _, ok := m.selectedBackupTarget(); ok {
 		own = append(own, kittui.Hint{Action: actBackupCheck, Label: textKeyBkCheck, Priority: 3},
@@ -194,7 +197,7 @@ func (m *Model) backupsFooter(common, nav []kittui.Hint) []kittui.Hint {
 	return append(append(own, common...), nav...)
 }
 
-func (m *Model) backupsBarActions() []kittui.BarAction {
+func (m *Model) backupTargetsBarActions() []kittui.BarAction {
 	out := []kittui.BarAction{barButton(actAdd, textKeyBkAdd)}
 	if _, _, ok := m.selectedBackupTarget(); ok {
 		out = append(out, barButton(actBackupCheck, textKeyBkCheck), barButton(actBackupShowKey, textKeyBkShowKey),
@@ -203,8 +206,8 @@ func (m *Model) backupsBarActions() []kittui.BarAction {
 	return out
 }
 
-// backupsAction runs a key of the area; handled is false for a key it has no action for.
-func (m *Model) backupsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
+// backupTargetsAction runs a key of the area; handled is false for a key it has no action for.
+func (m *Model) backupTargetsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if id == actAdd {
 		return m.openForm(m.backupTargetForm()), true
 	}

@@ -58,6 +58,9 @@ func checker(t *testing.T) Checker {
 	if err := hostchange.RegisterAutoUpdateActions(r, hostchange.AutoHost{Env: debian}); err != nil {
 		t.Fatal(err)
 	}
+	if err := hostchange.RegisterBackupRunActions(r, hostchange.BackupHost{Root: missing, Env: debian}); err != nil {
+		t.Fatal(err)
+	}
 	return New(r)
 }
 
@@ -107,6 +110,8 @@ func TestProposableActionsPass(t *testing.T) {
 		"tailscale install":                 {hostchange.ActionRecipeInstall, []string{"tailscale", "login-server=https://headscale.example.org"}, nil},
 		"crowdsec collections":              {hostchange.ActionRecipeConfigure, []string{"crowdsec", "collections=ssh"}, nil},
 		"automatic updates without restart": {hostchange.ActionUpdatesAutoSetup, []string{"security", "no-reboot", "mon,tue", "03:00", "local", "install"}, nil},
+		"regular backup on":                 {hostchange.ActionBackupEnable, []string{"disk", "mon,tue", "01:00", "local"}, nil},
+		"regular backup now":                {hostchange.ActionBackupRun, nil, nil},
 	} {
 		keys, err := c.Check(tc.action, tc.args, tc.keys)
 		if err != nil {
@@ -174,6 +179,23 @@ func TestRefusedProposals(t *testing.T) {
 	} {
 		_, err := c.Check(tc.action, tc.args, tc.keys)
 		if err == nil || !strings.Contains(err.Error(), tc.want) {
+			t.Errorf("%s: err %v, want %q", name, err, tc.want)
+		}
+	}
+}
+
+func TestRefusedRegularBackupProposals(t *testing.T) {
+	c := checker(t)
+	for name, tc := range map[string]struct {
+		action string
+		args   []string
+		want   string
+	}{
+		"settings": {hostchange.ActionBackupSettings, []string{"include=/data", "keep-daily=7", "keep-weekly=4", "keep-monthly=12"}, "cannot be proposed"},
+		"off":      {hostchange.ActionBackupDisable, nil, "cannot be proposed"},
+		"bad time": {hostchange.ActionBackupEnable, []string{"disk", "mon", "25:00", "local"}, "do not fit"},
+	} {
+		if _, err := c.Check(tc.action, tc.args, nil); err == nil || !strings.Contains(err.Error(), tc.want) {
 			t.Errorf("%s: err %v, want %q", name, err, tc.want)
 		}
 	}

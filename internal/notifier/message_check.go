@@ -20,6 +20,8 @@ func laterMessage(ev Event) (string, []string) {
 		return securityFindingMessage(ev)
 	case EventSecurityReport:
 		return securityReportMessage(ev)
+	case EventBackupFailed, EventBackupDone:
+		return backupMessage(ev)
 	case EventCheckFailed:
 	default:
 		return readinessMessage(ev)

@@ -264,10 +264,10 @@ cx internal/tui/enginesections.go:Model.fillSections 18
 cx internal/tui/enginesections.go:Model.stackUpdate 19
 cx internal/tui/hostask.go:Model.hostFailed 19
 cx internal/tui/model.go:Model.dispatch 45
-cx internal/tui/model.go:Model.footer 34
+cx internal/tui/model.go:Model.footer 27
 cx internal/tui/model.go:Model.input 20
 cx internal/tui/model.go:Model.key 97
-cx internal/tui/model.go:Model.render 29
+cx internal/tui/model.go:Model.render 23
 cx internal/tui/model_test.go:TestRowsShowTheMostPressingState 17
 cx internal/tui/mouse.go:Model.mouse 26
 cx internal/tui/pty_test.go:TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile 19
@@ -313,7 +313,7 @@ file internal/tui/backend.go 542
 file internal/tui/detail.go 585
 file internal/tui/fakebackend_test.go 1191
 file internal/tui/folders.go 757
-file internal/tui/model.go 1405
+file internal/tui/model.go 1388
 file internal/tui/settings.go 848
 file internal/tui/settingstext.go permanent: text catalog of the terminal interface, pure data
 file internal/tui/systemproposals.go 611
@@ -462,7 +462,7 @@ len internal/tui/detailtext.go:detailEnglish permanent: text catalog of the term
 len internal/tui/detailtext.go:detailGerman permanent: text catalog of the terminal interface, pure data
 len internal/tui/enginesections.go:Model.fillSections 68
 len internal/tui/fakebackend_test.go:demoBackend 94
-len internal/tui/general.go:Model.relocalize 76
+len internal/tui/general.go:Model.relocalize 68
 len internal/tui/keys.go:keyTable 73
 len internal/tui/model.go:Model.dispatch 97
 len internal/tui/model.go:Model.footer 66

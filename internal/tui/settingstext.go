@@ -168,6 +168,8 @@ const (
 	textEventPortOpened       kittui.TextID = "event.portopened"
 	textEventSecurityAlert    kittui.TextID = "event.securityalert"
 	textEventSecurityFinding  kittui.TextID = "event.securityfinding"
+	textEventBackupFailed     kittui.TextID = "event.backupfailed"
+	textEventBackupDone       kittui.TextID = "event.backupdone"
 	textFieldName             kittui.TextID = "field.name"
 	textHintName              kittui.TextID = "hint.name"
 	textFieldType             kittui.TextID = "field.type"
@@ -485,6 +487,8 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventPortOpened:       "port-opened",
 		textEventSecurityAlert:    "security-alert",
 		textEventSecurityFinding:  "security-finding",
+		textEventBackupFailed:     "backup-failed",
+		textEventBackupDone:       "backup-done",
 		textFieldName:             "Name",
 		textHintName:              "lowercase letters, digits and -, starting with a letter, up to 32",
 		textFieldType:             "Type",
@@ -805,6 +809,8 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventPortOpened:       "port-opened (neuer offener Port)",
 		textEventSecurityAlert:    "security-alert (neuer kritischer Befund, sofort)",
 		textEventSecurityFinding:  "security-finding (neuer wichtiger Befund oder Hinweis)",
+		textEventBackupFailed:     "backup-failed (Backup fehlgeschlagen)",
+		textEventBackupDone:       "backup-done (Backup erledigt)",
 		textFieldName:             "Name",
 		textHintName:              "Kleinbuchstaben, Ziffern und -, mit einem Buchstaben beginnend, bis 32",
 		textFieldType:             "Typ",

@@ -78,6 +78,9 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 		now = time.Now
 	}
 	s := newServer(cfg, log, audit, now)
+	if cfg.Backup != nil {
+		s.backup = &backupWatch{cfg: *cfg.Backup, now: now, state: cfg.StateDir, log: log}
+	}
 	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown, cfg.HookSetUp, cfg.Hooks),
 		proposals.IDPrefix(control.HostProposalIDPrefix))
 	if s.commands, s.actions, err = s.registry(store); err != nil {
@@ -182,6 +185,8 @@ type server struct {
 	notify *hostNotify
 	// alerts is the watch for failed services and kills for lack of memory; nil while it does not run.
 	alerts *alertWatch
+	// backup watches the result of the regular backup; nil without Config.Backup.
+	backup *backupWatch
 	// security is the watch for anomalies; nil while it is off.
 	security *securityWatch
 	vault    *hostvault.Store

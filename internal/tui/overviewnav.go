@@ -115,6 +115,9 @@ func (m *Model) overviewOpen() tea.Cmd {
 	if it.area == areaSecurity {
 		m.sec.page = secAssess
 	}
+	if it.key == backupKey {
+		m.bk.page = bkRegular
+	}
 	cmd := m.enter(it.area)
 	m.ov.from = it.area
 	return cmd
