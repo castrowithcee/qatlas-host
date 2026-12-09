@@ -198,13 +198,14 @@ func routeSpec(n netip.Prefix) []string {
 	return []string{"route", "allow", "in", "on", vpnhub.Interface, "out", "on", vpnhub.Interface, "from", n.String(), "to", n.String()}
 }
 
-// routePart adds (add) or deletes the one ufw rule that forwards inside the network of the VPN, with its comment.
+// routePart adds (add) or deletes the one ufw rule that forwards inside the network of the VPN, with its comment. ufw
+// deletes a route rule as "ufw route delete allow ...": "ufw delete route ..." is invalid syntax there.
 func (h VPNHost) routePart(n netip.Prefix, add bool) Plan {
 	argv := append([]string{"ufw"}, routeSpec(n)...)
 	if add {
 		argv = append(argv, "comment", vpnhub.RouteComment)
 	} else {
-		argv = append([]string{"ufw", "--force", "delete"}, routeSpec(n)...)
+		argv = append([]string{"ufw", "route", "delete"}, routeSpec(n)[1:]...)
 	}
 	return Plan{
 		Commands: []Command{{Argv: argv}},

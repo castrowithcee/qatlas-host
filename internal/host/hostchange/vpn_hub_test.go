@@ -51,10 +51,10 @@ func (w *vpnWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 			return nil, os.MkdirAll(iface, 0o755)
 		}
 		return nil, os.RemoveAll(iface)
+	case c.Argv[0] == "ufw" && c.Argv[1] == "route" && c.Argv[2] == "delete":
+		w.setRoute(false, append([]string{"route"}, c.Argv[3:]...))
 	case c.Argv[0] == "ufw" && c.Argv[1] == "route":
 		w.setRoute(true, c.Argv[1:])
-	case c.Argv[0] == "ufw" && c.Argv[1] == "--force" && c.Argv[3] == "route":
-		w.setRoute(false, c.Argv[3:])
 	default:
 		return w.fw.Run(ctx, c)
 	}
@@ -406,7 +406,9 @@ func TestVPNHubRemovePlanNamesTheRecordedHub(t *testing.T) {
 		shown = append(shown, c.Display())
 	}
 	all := strings.Join(shown, "\n")
-	for _, want := range []string{"51999/udp", "192.168.77.0/24", "disable --now"} {
+	// The syntax of ufw 0.36 (Debian 12): a route rule is deleted with "route delete", not "delete route".
+	for _, want := range []string{"51999/udp", "disable --now",
+		"ufw route delete allow in on qhost0 out on qhost0 from 192.168.77.0/24 to 192.168.77.0/24"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("plan lacks %q:\n%s", want, all)
 		}

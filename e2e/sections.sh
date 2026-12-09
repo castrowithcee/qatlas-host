@@ -39,6 +39,7 @@ docker         scenario_docker
 docker-stack   scenario_software_stack
 fail2ban       scenario_fail2ban
 crowdsec       scenario_crowdsec
+vpn            scenario_vpn_hub
 instance       scenario_rootless_instance
 instance       scenario_service_log
 deploy         bind_source
@@ -140,6 +141,7 @@ docker         install
 docker-stack   install
 fail2ban       install
 crowdsec       install
+vpn            install
 instance       install
 deploy         base instance
 proxy-network  deploy
