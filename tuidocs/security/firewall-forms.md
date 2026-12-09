@@ -14,6 +14,6 @@ Enter the port (1 to 65535), choose tcp or udp, and give a reason: one line, at 
 
 ## Close a port
 
-Choose one of the ports the firewall lets through. qhost deletes the ufw rule that opens it. The port of the SSH server is never closed.
+Choose one of the ports the firewall lets through, also one that nothing listens on. qhost deletes the ufw rule that opens it. The port of the SSH server is never closed.
 
 Undo on Host > Changes reverses either change.

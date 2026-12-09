@@ -21,6 +21,7 @@ const (
 	textFwOriginHost      kittui.TextID = "fw.originhost"
 	textFwOriginHostUser  kittui.TextID = "fw.originhostuser"
 	textFwOriginContainer kittui.TextID = "fw.origincontainer"
+	textFwOriginFirewall  kittui.TextID = "fw.originfirewall"
 	textFwKind            kittui.TextID = "fw.kind."
 	textFwControlPrefix   kittui.TextID = "fw.control."
 	textFwRulesPrefix     kittui.TextID = "fw.rules."
@@ -47,6 +48,7 @@ func firewallEnglish() map[kittui.TextID]string {
 		textFwOriginHost:      "host: %s",
 		textFwOriginHostUser:  "host: %s",
 		textFwOriginContainer: "container %s (%s)",
+		textFwOriginFirewall:  "open in the firewall, nothing listens",
 		textFwKind + "ufw":    "ufw", textFwKind + "firewalld": "firewalld", textFwKind + "nftables": "nftables",
 		textFwKind + "iptables": "iptables", textFwKind + "plesk": "Plesk firewall", textFwKind + "none": "none found",
 		textFwControlPrefix + "can-lead":    "qhost can lead it",
@@ -95,6 +97,7 @@ func firewallGerman() map[kittui.TextID]string {
 		textFwOriginHost:      "Host: %s",
 		textFwOriginHostUser:  "Host: %s",
 		textFwOriginContainer: "Container %s (%s)",
+		textFwOriginFirewall:  "in der Firewall offen, nichts lauscht",
 		textFwKind + "ufw":    "ufw", textFwKind + "firewalld": "firewalld", textFwKind + "nftables": "nftables",
 		textFwKind + "iptables": "iptables", textFwKind + "plesk": "Plesk-Firewall", textFwKind + "none": "keine gefunden",
 		textFwControlPrefix + "can-lead":    "qhost kann sie führen",

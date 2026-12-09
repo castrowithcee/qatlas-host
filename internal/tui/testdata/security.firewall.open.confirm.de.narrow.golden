@@ -9,12 +9,12 @@
 │ Regeln║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║       │
 │ Docker║   Grund: demo blog                                           ║       │
 ╰───────║                                                              ║───────╯
-╭─ Errei║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║─── 3 ─╮
+╭─ Errei║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║─── 4 ─╮
 │ 22/tcp║ machen.                                                      ║       │
 │ 8443/t║ $ ufw allow 8080/tcp comment 'demo blog'                     ║web se │
 │ 5432/t║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║       │
-╰───────║   < <content>                                                ║───────╯
-        ║                                                              ║        
+│ 9090/t║   < <content>                                                ║gelass │
+╰───────║                                                              ║───────╯
         ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
         ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
         ╚══════════════════════════════════════════════════════════════╝        

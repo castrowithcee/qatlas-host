@@ -12,6 +12,6 @@ Gib den Port (1 bis 65535) ein, wähle tcp oder udp und nenne einen Grund: eine 
 
 ## Port schließen
 
-Wähle einen der Ports, die die Firewall durchlässt. qhost löscht die ufw-Regel, die ihn öffnet. Der Port des SSH-Servers wird nie geschlossen.
+Wähle einen der Ports, die die Firewall durchlässt, auch einen, auf dem nichts lauscht. qhost löscht die ufw-Regel, die ihn öffnet. Der Port des SSH-Servers wird nie geschlossen.
 
 Rückgängig unter Host > Änderungen nimmt jede der beiden Änderungen zurück.

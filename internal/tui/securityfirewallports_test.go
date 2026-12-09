@@ -17,7 +17,8 @@ const fwReasonJSON = `{"kind":"ufw","control":"can-lead","active":true,"rules":"
 "ports":[
 {"protocol":"tcp","address":"0.0.0.0","port":22,"origin":"host","service":"sshd","user":"root","reach":"open"},
 {"protocol":"tcp","address":"0.0.0.0","port":8443,"origin":"host","service":"demo-web","user":"www","reach":"open","reason":"web server of the demo shop"},
-{"protocol":"tcp","address":"192.0.2.10","port":5432,"origin":"host","service":"postgres","user":"postgres","reach":"blocked"}]}`
+{"protocol":"tcp","address":"192.0.2.10","port":5432,"origin":"host","service":"postgres","user":"postgres","reach":"blocked"},
+{"protocol":"tcp","address":"any","port":9090,"origin":"firewall","reach":"open","reason":"demo cache, not running yet"}]}`
 
 const fwForeignJSON = `{"kind":"plesk","control":"foreign","active":true,"rules":"unsupported","notes":[],"ports":[
 {"protocol":"tcp","address":"0.0.0.0","port":8443,"origin":"host","service":"demo-web","user":"www","reach":"open"}]}`
@@ -35,7 +36,7 @@ func askedApply(f *fakeRoot, action string) bool {
 
 func TestFirewallPageShowsTheReasonOfAPort(t *testing.T) {
 	m, _ := fwOpenForm(t, i18n.English, fwReasonJSON)
-	if s := flat(m.render()); !strings.Contains(s, "why: web server of the demo shop") || !strings.Contains(s, "open port") {
+	if s := flat(m.render()); !strings.Contains(s, "open in the firewall, nothing listens") || !strings.Contains(s, "why: web server of the demo shop") || !strings.Contains(s, "open port") {
 		t.Fatalf("no reason or button:\n%s", s)
 	}
 }
@@ -77,6 +78,17 @@ func TestFirewallCloseFormOffersTheOpenPortsWithoutSSH(t *testing.T) {
 	send(m, "f2")
 	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Close port 8443 (tcp)") || !strings.Contains(s, "delete allow 8443/tcp") {
 		t.Fatalf("no question:\n%s", s)
+	}
+	send(m, "y")
+	if !askedApply(f, hostchange.ActionFirewallClose) {
+		t.Fatalf("no apply request: %v", f.reqs)
+	}
+}
+
+func TestFirewallCloseFormOffersAPortNothingListensOn(t *testing.T) {
+	m, f := fwOpenForm(t, i18n.English, fwReasonJSON, "d", "right", "f2")
+	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Close port 9090 (tcp)") {
+		t.Fatalf("the open-only port is not offered:\n%s", s)
 	}
 	send(m, "y")
 	if !askedApply(f, hostchange.ActionFirewallClose) {

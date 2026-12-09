@@ -199,8 +199,11 @@ func (m *Model) portLines(ports []firewall.Port, width, room int) []string {
 		if p.Service == "" {
 			origin = t.Lookup(textFwOriginHostUser, kittui.Escape(p.User))
 		}
-		if p.Origin == firewall.OriginContainer {
+		switch p.Origin {
+		case firewall.OriginContainer:
 			origin = t.Lookup(textFwOriginContainer, kittui.Escape(p.Container), kittui.Escape(p.Engine))
+		case firewall.OriginFirewall:
+			origin = t.Lookup(textFwOriginFirewall)
 		}
 		style := kittui.StyleText
 		if p.Reach == firewall.ReachUnknown {

@@ -9,12 +9,12 @@
 │ Regeln: gelesen                                                                                                      │
 │ Docker nutzt: Docker ist nicht installiert                                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────────────────────────────────── 3 ─╮
+╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────────────────────────────────── 4 ─╮
 │ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                                                           │
 │ 8443/tcp  0.0.0.0         Host: demo-web (www)  durchgelassen  Grund: web server of the demo shop                    │
 │ 5432/tcp  192.0.2.10      Host: postgres (postgres)  gesperrt                                                        │
-╰───────────────────────────╔═ Host ändern ════════════════════════════════════════════════╗───────────────────────────╯
-                            ║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║                            
+│ 9090/tcp  any             ╔═ Host ändern ════════════════════════════════════════════════╗o cache, not running yet   │
+╰───────────────────────────║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║───────────────────────────╯
                             ║   Grund: demo blog                                           ║                            
                             ║                                                              ║                            
                             ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            

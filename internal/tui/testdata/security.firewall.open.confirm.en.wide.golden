@@ -9,12 +9,12 @@
 │ Rules: read                                                                                                          │
 │ Docker uses: Docker is not installed                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Ports that can be reached ────────────────────────────────────────────────────────────────────────────────────── 3 ─╮
+╭─ Ports that can be reached ────────────────────────────────────────────────────────────────────────────────────── 4 ─╮
 │ 22/tcp    0.0.0.0         host: sshd (root)  let through                                                             │
 │ 8443/tcp  0.0.0.0         host: demo-web (www)  let through  why: web server of the demo shop                        │
 │ 5432/tcp  192.0.2.10      host: postgres (postgres)  blocked                                                         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                            ╔═ Change the host ════════════════════════════════════════════╗                            
+│ 9090/tcp  any             open in the firewall, nothing listens  let through  why: demo cache, not running yet       │
+╰───────────────────────────╔═ Change the host ════════════════════════════════════════════╗───────────────────────────╯
                             ║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║                            
                             ║   Reason: demo blog                                          ║                            
                             ║                                                              ║                            

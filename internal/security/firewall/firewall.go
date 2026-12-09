@@ -10,6 +10,7 @@ package firewall
 
 import (
 	"context"
+	"slices"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -67,6 +68,8 @@ const (
 const (
 	OriginHost      = "host"
 	OriginContainer = "container"
+	// OriginFirewall is a port that a ufw rule opens for everyone while nothing listens on it or publishes it.
+	OriginFirewall = "firewall"
 )
 
 // Env is everything the report reads from outside.
@@ -83,7 +86,7 @@ type Container struct {
 	Ports  []control.ContainerPort
 }
 
-// Port is one listening or published port. Origin is OriginHost or OriginContainer. For a host port Service is the
+// Port is one listening or published port. Origin is OriginHost, OriginContainer or OriginFirewall. For a host port Service is the
 // program that listens, as far as it can be seen, and User the account it runs as; for a container port Engine and
 // Container say where it comes from. Reach is the verdict of the firewall and ReachNote says why it is what it is.
 type Port struct {
@@ -156,6 +159,7 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 	for i := range ports {
 		ports[i].Reason = hostfirewall.ReasonFor(reasons, ports[i].Protocol, ports[i].Port)
 	}
+	ports = append(ports, openOnlyPorts(ports, reasons)...)
 	sortPorts(ports)
 	r.Ports = ports
 	return r
@@ -173,4 +177,18 @@ func controlOf(k Kind) Control {
 
 func trimLines(b []byte) []string {
 	return strings.Split(strings.ReplaceAll(strings.TrimSpace(string(b)), "\r", ""), "\n")
+}
+
+// openOnlyPorts are the ports ufw opens for everyone, the same single ports as the list of open ports holds, that
+// no listed port covers: a port opened for a service that does not run yet. They carry the reason of the rule.
+func openOnlyPorts(ports []Port, rules []hostfirewall.UFWRule) []Port {
+	var out []Port
+	for _, o := range hostfirewall.OpenPorts(rules) {
+		if slices.ContainsFunc(ports, func(p Port) bool { return p.Port == o.Port && p.Protocol == o.Protocol }) {
+			continue
+		}
+		out = append(out, Port{Protocol: o.Protocol, Address: "any", Port: o.Port, Origin: OriginFirewall, Reach: ReachOpen,
+			ReachNote: "ufw opens it, nothing listens on it", Reason: o.Reason})
+	}
+	return out
 }

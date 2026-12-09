@@ -87,6 +87,8 @@ func firewallPortsText(ports []firewall.Port) string {
 		switch {
 		case p.Origin == firewall.OriginContainer:
 			origin = "container " + p.Container + " (" + p.Engine + ")"
+		case p.Origin == firewall.OriginFirewall:
+			origin = "open in the firewall, nothing listens"
 		case origin == "":
 			origin = "host, " + p.User
 		default:

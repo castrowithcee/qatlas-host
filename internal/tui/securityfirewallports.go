@@ -34,14 +34,14 @@ func (m *Model) firewallLed() bool {
 	return m.sec.fw.read && r.Kind == firewall.KindUFW && r.Control == firewall.ControlCanLead
 }
 
-// closablePorts are the ports of the report the firewall lets through for a host program, one per port and
-// protocol. The SSH port is left out: qhost never closes it.
+// closablePorts are the ports of the report the firewall lets through for a host program or without any, one per
+// port and protocol. The SSH port is left out: qhost never closes it.
 func (m *Model) closablePorts() []firewall.Port {
 	var out []firewall.Port
 	seen := map[string]bool{}
 	for _, p := range m.sec.fw.rep.Ports {
 		key := fmt.Sprintf("%d/%s", p.Port, p.Protocol)
-		if p.Origin != firewall.OriginHost || p.Service == "sshd" || seen[key] || p.Reach != firewall.ReachOpen && p.Reason == "" {
+		if p.Origin == firewall.OriginContainer || p.Service == "sshd" || seen[key] || p.Reach != firewall.ReachOpen && p.Reason == "" {
 			continue
 		}
 		seen[key] = true
