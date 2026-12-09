@@ -28,7 +28,7 @@ type securityState struct {
 }
 
 // showSecurity reads the settings when the area opens. Reading needs root: an interface that runs as root reads on its
-// own (once a way to run commands is there), any other waits for r, which asks for the sudo password.
+// own (once a way to run commands is there), any other waits for R, which asks for the sudo password.
 func (m *Model) showSecurity() tea.Cmd {
 	if m.euid() == 0 && m.root.run != nil && !m.sec.read {
 		return m.readSSH()
