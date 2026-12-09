@@ -1,6 +1,7 @@
 // Package hostfirewall is what the host changes and the firewall report share about the firewall of the host: how
-// the host is read (Env), whether ufw leads the firewall, the rules of ufw with their comments and the list of open
-// ports that the deploy instances read. It only reads; the host change actions of hostchange change the firewall.
+// the host is read (Env), whether ufw leads the firewall, the rules of ufw with their comments, the list of open
+// ports that the deploy instances read and the block of the firewall for containers. It only reads and builds text;
+// the host change actions of hostchange change the firewall.
 // Everything it reads from the system goes through Env, so tests run from test data.
 package hostfirewall
 

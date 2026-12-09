@@ -28,7 +28,7 @@ func TestHostSettingsUnknownFormatNumberIsRefusedAndKept(t *testing.T) {
 	}
 }
 
-// The file of the host has its own number: a document of the instance format is not read as one of the host.
+// The file of the host is written under its own name and number, never in the file of an instance.
 func TestHostSettingsAreWrittenInTheirOwnFormat(t *testing.T) {
 	dir := t.TempDir()
 	s, err := OpenHostSettings(dir)
@@ -55,7 +55,7 @@ func TestHostSettingsAreWrittenInTheirOwnFormat(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(dir, settingsFile)); !os.IsNotExist(err) {
 		t.Fatalf("the file of an instance was written: %v", err)
 	}
-	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(`{"schema":8,"channels":[]}`), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(`{"schema":9,"channels":[]}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := s.List(); err == nil {

@@ -60,6 +60,9 @@ type hostAsk struct {
 	// revertAfter, when set, is the deadline (such as 10m) after which the root helper takes the change back unless a new
 	// login confirms it.
 	revertAfter string
+	// doneBack, when set, is the note of the result of a change with a deadline, given the journal ID, in place of the
+	// standard one.
+	doneBack func(journalID string) string
 }
 
 // wipe overwrites the secret of the change.
@@ -219,6 +222,9 @@ func (m *Model) hostResult(r hostReport, a hostAsk) {
 			note = kittui.DialogLine{Text: t.Lookup(textHostDoneFinal), Style: kittui.StyleHint}
 		case a.revertAfter != "":
 			note = kittui.DialogLine{Text: t.Lookup(textHostDoneBack, r.JournalID, a.revertAfter), Style: kittui.StyleWarn}
+			if a.doneBack != nil {
+				note.Text = a.doneBack(r.JournalID)
+			}
 		}
 	case hostchange.ResultRefused:
 		title, note = t.Lookup(textHostRefused, r.Error), kittui.DialogLine{Text: t.Lookup(textHostRefusedNote), Style: kittui.StyleWarn}

@@ -33,21 +33,56 @@ func LoginStart(proc string, pid int) (time.Time, error) {
 	if err != nil {
 		return time.Time{}, err
 	}
+	_, ticks, err := sshLogin(proc, pid)
+	if err != nil {
+		return time.Time{}, err
+	}
+	return boot.Add(time.Duration(ticks) * time.Second / clockTicks), nil
+}
+
+// LoginPort returns the port of the host that the SSH login of the process pid came in on, as sshd told the
+// program it started for the connection in SSH_CONNECTION. It finds the login the same way as LoginStart.
+func LoginPort(proc string, pid int) (int, error) {
+	below, _, err := sshLogin(proc, pid)
+	if err != nil {
+		return 0, err
+	}
+	env, err := os.ReadFile(filepath.Join(proc, strconv.Itoa(below), "environ"))
+	if err != nil {
+		return 0, fmt.Errorf("process %d: %w", below, err)
+	}
+	for _, v := range strings.Split(string(env), "\x00") {
+		if conn, ok := strings.CutPrefix(v, "SSH_CONNECTION="); ok {
+			// client address, client port, server address, server port
+			if f := strings.Fields(conn); len(f) == 4 {
+				if port, err := strconv.Atoi(f[3]); err == nil {
+					return port, nil
+				}
+			}
+		}
+	}
+	return 0, errors.New("the SSH login does not say which port it came in on")
+}
+
+// sshLogin walks up from pid to the nearest sshd process and returns the process just below it, which sshd
+// started for the login, and the start of the sshd process in clock ticks after boot.
+func sshLogin(proc string, pid int) (below int, ticks int64, err error) {
+	below = pid
 	for range maxLoginDepth {
 		if pid <= 1 {
 			break
 		}
-		ppid, ticks, err := processStart(proc, pid)
+		ppid, start, err := processStart(proc, pid)
 		if err != nil {
-			return time.Time{}, err
+			return 0, 0, err
 		}
 		exe, _ := os.Readlink(filepath.Join(proc, strconv.Itoa(pid), "exe"))
 		if sshPrograms[filepath.Base(strings.TrimSuffix(exe, " (deleted)"))] {
-			return boot.Add(time.Duration(ticks) * time.Second / clockTicks), nil
+			return below, start, nil
 		}
-		pid = ppid
+		below, pid = pid, ppid
 	}
-	return time.Time{}, ErrNoSSHLogin
+	return 0, 0, ErrNoSSHLogin
 }
 
 // bootTime reads the boot time of the host from the btime line of stat in the proc tree.

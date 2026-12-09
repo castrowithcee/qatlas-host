@@ -1,16 +1,16 @@
 ---
 title: Monitoring
 order: 12
-keywords: [monitoring, logs, journal, system log, errors, warnings]
+keywords: [monitoring, logs, journal, system log, errors, warnings, alerts, disk, memory, load, forecast, thresholds]
 screens: [monitoring]
 ---
 # Monitoring
 
-Monitoring watches the host. Its page Logs shows the system log of the host, the journal, in plain words: the errors and warnings of a period grouped by service, with explanations of known patterns, and all entries with filters.
+Monitoring watches the host. Its page Logs shows the system log of the host, the journal, in plain words: the errors and warnings of a period grouped by service, with explanations of known patterns, and all entries with filters. Its page Alerts sets when the host service warns that disk space, inodes, memory or CPU load run short.
 
 - {left} and {right} step through the main points on the tab line, and {down} enters the page.
 - {reload} reads the page again.
 
-Monitoring only reads. It changes nothing on the host.
+Logs only reads. Alerts changes the settings of the host service, and only through `sudo`, after a question that shows the command.
 
-Details: `qhost help host-tui`, `qhost logs --help`.
+Details: `qhost help host-tui`, `qhost logs --help`, `qhost host resource-alert-settings --help`.

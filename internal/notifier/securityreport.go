@@ -5,6 +5,25 @@ import (
 	"time"
 )
 
+// The events of the security assessment of the host service.
+const (
+	// EventSecurityAlert is a new open critical finding of the security assessment, sent at once, see urgentEvents.
+	// EventSecurityFinding is a new open finding that is important or a note, collected. Only the channels of the
+	// host select them.
+	EventSecurityAlert   = "security-alert"
+	EventSecurityFinding = "security-finding"
+	// EventSecurityReport is the periodic security report. No channel selects it: it goes at once to every channel
+	// of the host whose Report setting names the period of the report, see Dispatcher.Submit.
+	EventSecurityReport = "security-report"
+)
+
+// The values of the Report setting of a channel of the host, which is also the period of a report.
+const (
+	ReportOff    = "off"
+	ReportDaily  = "daily"
+	ReportWeekly = "weekly"
+)
+
 // SecurityFinding is one finding of the security assessment as an alert, a collected finding or a line of the
 // report. Urgency is critical, important or note. The JSON names are stable.
 type SecurityFinding struct {

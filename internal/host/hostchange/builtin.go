@@ -37,7 +37,7 @@ var builtinSteps = map[string]bool{
 	stepFileRename: true, stepFileCopy: true, stepFileRemove: true, stepFileRemoveCopy: true, stepFileRestoreTree: true,
 	stepStationRemove: true, stepStationInvite: true, stepEndProcesses: true, stepFolderACLEdit: true, stepFolderACLRestore: true,
 	stepFolderACLGroup: true, stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true, stepStackSecrets: true, stepStackRelease: true,
-	stepBackupTarget: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true,
+	stepBackupTarget: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
 }
 
 // accountLookup resolves the user a built-in step works for.
@@ -56,6 +56,8 @@ func runBuiltin(c Command, lookup accountLookup) error {
 		return runRecipeStep(c)
 	case aclSteps[c.Argv[0]]:
 		return runACLStep(c)
+	case c.Argv[0] == stepContainerBlock:
+		return runContainerBlockStep(c, systemFileOps)
 	case c.Argv[0] == stepBackupTarget:
 		return runBackupTargetStep(c, systemFileOps)
 	case c.Argv[0] == stepStationRemove || c.Argv[0] == stepStationInvite:

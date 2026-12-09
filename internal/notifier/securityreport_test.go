@@ -11,11 +11,11 @@ import (
 	kitnotify "github.com/castrowithcee/qatlas-kit/notify"
 )
 
-func TestHostChannelOfFormat6GetsTheSecurityAlertsAndReportWeekly(t *testing.T) {
+func TestHostChannelOfFormat7GetsTheSecurityAlertsAndReportWeekly(t *testing.T) {
 	dir := t.TempDir()
 	prior := strings.Replace(oldAll, "]", `,"reboot-required","change-taken-back","oom-killed","service-failed","service-recovered",`+
-		`"login-new-origin","login-root","login-failures","admin-added","ssh-key-added","port-opened","backup-failed","backup-done"]`, 1)
-	doc := strings.Replace(channelsDoc("6"), oldAll, prior, 1)
+		`"login-new-origin","login-root","login-failures","admin-added","ssh-key-added","port-opened","backup-failed","backup-done","resource-warning","resource-critical","resource-resolved"]`, 1)
+	doc := strings.Replace(channelsDoc("7"), oldAll, prior, 1)
 	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(doc), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -41,7 +41,7 @@ func TestHostChannelOfFormat6GetsTheSecurityAlertsAndReportWeekly(t *testing.T) 
 }
 
 func TestOlderFormatsLoadWithTheReportSettingWeekly(t *testing.T) {
-	for _, schema := range []string{"1", "2", "3", "4", "5"} {
+	for _, schema := range []string{"1", "2", "3", "4", "5", "6"} {
 		dir := t.TempDir()
 		if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(channelsDoc(schema)), 0o600); err != nil {
 			t.Fatal(err)

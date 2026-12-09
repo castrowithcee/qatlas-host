@@ -9,7 +9,7 @@ var hostAdminShortHelp = map[string]string{
 - auth-events and ssh-keys read the SSH login attempts and the fingerprints of the SSH keys through the root helper; they need no sudo.
 - firewall shows the firewall and the ports that can be reached from outside; it needs no sudo but reads the rules only as root.
 - services lists the services of the host and service shows one with its log; both change nothing.
-- usage reads the current load, usage-history its history, usage-history-settings turns the history on or off and sets how long it is kept.
+- usage reads the current load, usage-history its history, usage-history-settings turns the history on or off and sets how long it is kept; resource-alerts shows scarce disk, inodes, memory or load, resource-alert-settings sets the thresholds.
 - security lists what the security watch found, newest first, and marks a login origin as known (needs sudo).
 - Every change is recorded in the action log ('qhost audit'). See 'qhost help host-admin'.
 
@@ -44,6 +44,7 @@ Example:
 	"host ssh": `ssh shows the settings with which the SSH server lets people log in and whether they amount to keys only and no login as root.
 
 - It reads them with sshd -T, which needs root, and changes nothing. The action ssh.harden of 'host apply' changes them.
+- ports lists the ports SSH listens on, port_changed says that they differ from 22, and suggested_port is a random free port between 10000 and 32767 that is no well-known port, ufw_leads says that qhost leads the firewall (ufw), and login_port is the port this SSH login came in on (0 when unknown). The actions ssh.port and ssh.port-finish move SSH to another port (qhost help host-admin).
 
 Example:
   sudo qhost host ssh`,
@@ -147,4 +148,23 @@ Example:
 
 Example:
   qhost host usage-history-settings show`,
+
+	"host resource-alerts": `resource-alerts shows the scarce resources the host service reports as active now and changes nothing.
+
+- Disk space and inodes per file system, memory with swap and the CPU load, each at warning or critical; and a disk forecast to fill up within the horizon.
+- Each line has the kind, the mount, the level, since when it stands, the last value (percent; times the cores for the load; days until full for a forecast) and the threshold of its level.
+- When the settings file cannot be used, the watch does not run and the command says so. It needs no sudo for an administrator in the group qhost.
+
+Example:
+  qhost host resource-alerts`,
+
+	"host resource-alert-settings": `The host service measures every 10 seconds and reports disk space and inodes per file system, memory with swap and the CPU load against a warning and a critical threshold.
+
+- A value must stay beyond a threshold for the hold time before the level applies, and below it for as long before it ends. Defaults: disk and inodes 85% and 95% for 5m, memory 90% and 95% for 10m, load 1.5 and 2 times the cores for 15m.
+- Critical goes at once to every channel of the host, a warning through the collection of the channels, and the end of a situation removes the earlier messages from a collection not yet sent.
+- The disk forecast reads the hourly history and warns when a disk is estimated to be full in fewer days than the horizon (default 7, 1 to 90); it needs two days of history and does nothing while the history is off.
+- set needs sudo; show needs no sudo for an administrator in the group qhost. The running service follows a change at once.
+
+Example:
+  qhost host resource-alert-settings show`,
 }

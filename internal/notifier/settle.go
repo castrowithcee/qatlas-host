@@ -41,6 +41,8 @@ func subjectOf(ev Event) Subject {
 var settles = map[string][]string{
 	EventReady:     {EventNotReady},
 	EventRecovered: {EventContainerFailed},
+	// A resolved resource ends the warning and the critical message of its subject.
+	EventResourceResolved: {EventResourceWarning, EventResourceCritical},
 }
 
 // settled marks the events of a collection that drop out: an event that settles at least one earlier event

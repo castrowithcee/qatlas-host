@@ -170,6 +170,9 @@ const (
 	textEventSecurityFinding  kittui.TextID = "event.securityfinding"
 	textEventBackupFailed     kittui.TextID = "event.backupfailed"
 	textEventBackupDone       kittui.TextID = "event.backupdone"
+	textEventResourceWarning  kittui.TextID = "event.resourcewarning"
+	textEventResourceCritical kittui.TextID = "event.resourcecritical"
+	textEventResourceResolved kittui.TextID = "event.resourceresolved"
 	textFieldName             kittui.TextID = "field.name"
 	textHintName              kittui.TextID = "hint.name"
 	textFieldType             kittui.TextID = "field.type"
@@ -489,6 +492,9 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventSecurityFinding:  "security-finding",
 		textEventBackupFailed:     "backup-failed",
 		textEventBackupDone:       "backup-done",
+		textEventResourceWarning:  "resource-warning",
+		textEventResourceCritical: "resource-critical",
+		textEventResourceResolved: "resource-resolved",
 		textFieldName:             "Name",
 		textHintName:              "lowercase letters, digits and -, starting with a letter, up to 32",
 		textFieldType:             "Type",
@@ -811,6 +817,9 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventSecurityFinding:  "security-finding (neuer wichtiger Befund oder Hinweis)",
 		textEventBackupFailed:     "backup-failed (Backup fehlgeschlagen)",
 		textEventBackupDone:       "backup-done (Backup erledigt)",
+		textEventResourceWarning:  "resource-warning (Platz, Speicher oder Last wird knapp)",
+		textEventResourceCritical: "resource-critical (Platz, Speicher oder Last ist kritisch)",
+		textEventResourceResolved: "resource-resolved (Lage ist vorbei)",
 		textFieldName:             "Name",
 		textHintName:              "Kleinbuchstaben, Ziffern und -, mit einem Buchstaben beginnend, bis 32",
 		textFieldType:             "Typ",

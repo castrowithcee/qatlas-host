@@ -2,23 +2,47 @@ package cli
 
 import (
 	"context"
+	"os"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
 func TestHostSSHShowsTheEffectiveValues(t *testing.T) {
-	useHostFixture(t, 0)
-	old := sshEffective
-	t.Cleanup(func() { sshEffective = old })
+	f := newChangeFixture(t, 0)
+	j, err := hostchange.OpenJournal(f.dir, os.Getuid())
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The newer change of ssh.port waits; the older one was confirmed, and another action's deadline does not count.
+	at := time.Date(2030, 1, 2, 3, 0, 0, 0, time.UTC)
+	for _, e := range []hostchange.Entry{
+		{ID: "20300102T020000.000000Z-aaaaaa", Action: hostchange.ActionSSHPort, Args: []string{"21111"}, Result: hostchange.ResultApplied, RevertAt: at, ConfirmedAt: at},
+		{ID: "20300102T021000.000000Z-bbbbbb", Action: hostchange.ActionSSHPort, Args: []string{"23456"}, Result: hostchange.ResultApplied, RevertAt: at},
+		{ID: "20300102T022000.000000Z-cccccc", Action: "user.add-key", Args: []string{"demo-user"}, Result: hostchange.ResultApplied, RevertAt: at},
+	} {
+		if err := j.Write(e); err != nil {
+			t.Fatal(err)
+		}
+	}
+	old, oldSuggest, oldUFW := sshEffective, suggestSSHPort, sshUFWLeads
+	t.Cleanup(func() { sshEffective, suggestSSHPort, sshUFWLeads = old, oldSuggest, oldUFW })
+	sshUFWLeads = func(context.Context) bool { return true }
 	sshEffective = func(context.Context) (hostadmin.SSHEffective, error) {
 		return hostadmin.SSHEffective{PasswordAuthentication: "no", KbdInteractiveAuthentication: "no",
-			PermitRootLogin: "no", PubkeyAuthentication: "yes"}, nil
+			PermitRootLogin: "no", PubkeyAuthentication: "yes", Ports: []int{22, 23456}}, nil
 	}
+	suggestSSHPort = func() (int, error) { return 17171, nil }
 	code, out, errOut := run(t, "host", "ssh", "--output", "json")
-	if code != 0 || errOut != "" || !strings.Contains(out, `"hardened":true`) && !strings.Contains(out, `"hardened": true`) {
-		t.Fatalf("code %d, stdout %q, stderr %q", code, out, errOut)
+	compact := strings.ReplaceAll(out, " ", "")
+	for _, want := range []string{`"hardened":true`, `"ports":["22","23456"]`, `"port_changed":true`, `"suggested_port":17171`, `"ufw_leads":true`, `"login_port":0`,
+		`"port_trial_id":"20300102T021000.000000Z-bbbbbb"`, `"port_trial":23456`} {
+		if code != 0 || errOut != "" || !strings.Contains(compact, want) {
+			t.Fatalf("code %d, stdout %q, stderr %q, want %s", code, out, errOut, want)
+		}
 	}
 }
 

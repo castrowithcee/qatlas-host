@@ -74,21 +74,12 @@ const (
 	// that did, collected with the other events. Both come from the host service, once for each result.
 	EventBackupFailed = "backup-failed"
 	EventBackupDone   = "backup-done"
-	// EventSecurityAlert is a new open critical finding of the security assessment, sent at once, see urgentEvents.
-	// EventSecurityFinding is a new open finding that is important or a note, collected. Only the channels of the
-	// host select them.
-	EventSecurityAlert   = "security-alert"
-	EventSecurityFinding = "security-finding"
-	// EventSecurityReport is the periodic security report. No channel selects it: it goes at once to every channel
-	// of the host whose Report setting names the period of the report, see Dispatcher.Submit.
-	EventSecurityReport = "security-report"
-)
-
-// The values of the Report setting of a channel of the host, which is also the period of a report.
-const (
-	ReportOff    = "off"
-	ReportDaily  = "daily"
-	ReportWeekly = "weekly"
+	// EventResourceWarning is a resource of the host that ran low for its hold time, or a disk forecast to fill up
+	// soon, and EventResourceCritical one that ran critically low. EventResourceResolved ends the situation of its
+	// subject. A critical one is sent at once, see urgentEvents; the others are collected.
+	EventResourceWarning  = "resource-warning"
+	EventResourceCritical = "resource-critical"
+	EventResourceResolved = "resource-resolved"
 )
 
 // The causes an event carries in addition to its type.
@@ -113,6 +104,11 @@ const (
 	CauseKernel = "kernel"
 	// CauseRevertFailed is a change-taken-back event whose take-back did not succeed: the change may still stand.
 	CauseRevertFailed = "revert-failed"
+	// CauseEased is a resource-warning that follows a critical level: the value fell below the critical threshold
+	// and is still above the warning one.
+	CauseEased = "eased"
+	// CauseGone is a resource-resolved whose subject, a file system, is no longer measured.
+	CauseGone = "gone"
 )
 
 // AllEvents lists every event in the order settings and answers show them.
@@ -120,7 +116,9 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
-var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered, EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBackupFailed, EventBackupDone, EventSecurityAlert, EventSecurityFinding)
+var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
+	EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBackupFailed, EventBackupDone,
+	EventResourceWarning, EventResourceCritical, EventResourceResolved, EventSecurityAlert, EventSecurityFinding)
 
 // The security of an SMTP channel.
 const (
