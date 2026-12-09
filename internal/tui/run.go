@@ -60,6 +60,10 @@ type Options struct {
 	HostStorage HostStorage
 	// HostAlerts reads the processes the kernel ended for lack of memory for the Overview; nil leaves them out.
 	HostAlerts HostAlerts
+	// HostsReader reads the coupled hosts for the Control area; nil shows that they cannot be read.
+	HostsReader HostsReader
+	// ControlArea reads whether the purpose area control is on; nil keeps the area hidden.
+	ControlArea func() bool
 	// Orders reads the changes that wait for a confirmation before their deadline; nil leaves the notice out.
 	Orders OpenOrders
 }
@@ -123,7 +127,7 @@ func Run(opts Options) error {
 	m, err := newModel(config{ctx: ctx, backend: opts.Backend, folders: opts.Folders, deploy: opts.Deploy, lang: uiprefs.Language(opts.Prefs.Language),
 		theme: opts.Prefs.Theme, profile: profile, charset: kittui.DetectCharsetMode(env),
 		start: kittui.AreaID(opts.Prefs.Start), loc: time.Local, warnings: opts.PrefsWarnings, mouse: opts.Prefs.MouseEnabled,
-		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage, orders: opts.Orders, sudo: opts.Sudo})
+		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, hosts: opts.HostsReader, controlArea: opts.ControlArea, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage, orders: opts.Orders, sudo: opts.Sudo})
 	if err != nil {
 		return err
 	}
