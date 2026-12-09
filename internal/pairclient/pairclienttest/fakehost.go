@@ -21,6 +21,10 @@ import (
 type Options struct {
 	// Invite is the one public key that may log in. Nil accepts no key.
 	Invite ssh.PublicKey
+	// Accepts, when set, decides instead of Invite which key may log in.
+	Accepts func(ssh.PublicKey) bool
+	// Down, when set and true, makes the host close each connection before the handshake.
+	Down func() bool
 	// Answer returns the bytes the forced command writes for the request line. Nil from it makes the host stay
 	// silent until the test ends.
 	Answer func(line string) []byte
@@ -73,7 +77,11 @@ func Start(t testing.TB, o Options) *Host {
 	h := &Host{Address: addr.IP.String(), Port: addr.Port, Fingerprint: ssh.FingerprintSHA256(hostKey.PublicKey()),
 		KeyType: hostKey.PublicKey().Type(), Lines: make(chan string, 8)}
 	cfg := &ssh.ServerConfig{PublicKeyCallback: func(c ssh.ConnMetadata, k ssh.PublicKey) (*ssh.Permissions, error) {
-		if o.Invite != nil && c.User() == control.StationUser && string(k.Marshal()) == string(o.Invite.Marshal()) {
+		accepted := o.Invite != nil && string(k.Marshal()) == string(o.Invite.Marshal())
+		if o.Accepts != nil {
+			accepted = o.Accepts(k)
+		}
+		if accepted && c.User() == control.StationUser {
 			return &ssh.Permissions{}, nil
 		}
 		return nil, ssh.ErrNoAuth
@@ -86,6 +94,10 @@ func Start(t testing.TB, o Options) *Host {
 			conn, err := l.Accept()
 			if err != nil {
 				return
+			}
+			if o.Down != nil && o.Down() {
+				_ = conn.Close()
+				continue
 			}
 			go serve(conn, cfg, o, h, done)
 		}

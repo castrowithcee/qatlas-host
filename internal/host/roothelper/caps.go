@@ -19,6 +19,7 @@ var taskCaps = map[string][]int{
 	// The key file and its folder belong to root, so their owner writes them without a capability; the owner of
 	// the new file stays root, which needs no capability either.
 	TaskStationPair:  nil,
+	TaskStationRekey: nil,
 	TaskStationSweep: nil,
 }
 

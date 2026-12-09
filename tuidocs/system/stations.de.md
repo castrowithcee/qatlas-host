@@ -8,7 +8,7 @@ Eine Leitstelle ist ein anderer Rechner, der diesem Host über SSH nur lesende F
 
 - {up} und {down} markieren eine Leitstelle, {search} filtert die Liste. {back} hebt den Filter auf.
 - {delete} fragt, ob die markierte Leitstelle entfernt werden soll. Die Frage zeigt die genauen Befehle. {yes} führt sie mit sudo aus, {no} verwirft die Änderung.
-- {new} lädt eine Leitstelle ein: Es erzeugt ein Token für die andere Maschine. {pair} koppelt diesen Host per Token mit einem anderen. Beides steht auf der Seite Koppeln.
+- {new} lädt eine Leitstelle ein: Es erzeugt ein Token für die andere Maschine. {pair} koppelt diesen Host per Token mit einem anderen. Beides steht auf der Seite Koppeln. {rekeystation} ersetzt den Schlüssel dieses Hosts als Leitstelle auf jedem gekoppelten Host, ohne neu zu koppeln, ebenfalls dort erklärt.
 - {reload} liest die Liste neu.
 
 Das Entfernen löscht die Zeile der Leitstelle aus der Schlüsseldatei des Kontos qhost-control. Ihr Schlüssel wird nicht mehr angenommen und eine offene Sitzung endet. Der Reiter Änderungen listet die Änderung und nimmt sie zurück.
