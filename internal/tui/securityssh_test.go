@@ -14,13 +14,19 @@ import (
 
 // sshPortJSON is `host ssh` of an invented host: SSH on the given ports, the suggestion 24680 and the login on login.
 func sshPortJSON(ports string, ufw bool, login int) string {
+	return sshTrialJSON(ports, ufw, login, "")
+}
+
+// sshTrialJSON is sshPortJSON with the change trial of ssh.port to 40222 waiting, unless trial is empty.
+func sshTrialJSON(ports string, ufw bool, login int, trial string) string {
 	u := "false"
 	if ufw {
 		u = "true"
 	}
 	return `{"password_authentication":"no","kbd_interactive_authentication":"no","permit_root_login":"no","pubkey_authentication":"yes","hardened":true,` +
 		`"ports":[` + ports + `],"port_changed":` + map[bool]string{true: "true", false: "false"}[ports != `"22"`] + `,"suggested_port":24680,"ufw_leads":` + u +
-		`,"login_port":` + map[bool]string{true: "40222", false: "0"}[login != 0] + `}`
+		`,"login_port":` + map[bool]string{true: "40222", false: "0"}[login != 0] +
+		`,"port_trial_id":"` + trial + `","port_trial":` + map[bool]string{true: "40222", false: "0"}[trial != ""] + `}`
 }
 
 // sshPortModel is the page SSH, read, with the orders the source gives.
@@ -98,9 +104,9 @@ func TestSSHPortWithoutUFWWarnsAndOnlyMovesSSH(t *testing.T) {
 
 func TestSSHPortWaitingShowsTimeAndCommandAndConfirmsWithTheOverview(t *testing.T) {
 	orders := []roothelper.OpenOrder{{ID: revertID, Made: testNow, At: testNow.Add(7 * time.Minute)}}
-	m, f := sshPortModel(t, i18n.English, sshPortJSON(`"22","40222"`, true, 0), orders)
+	m, f := sshPortModel(t, i18n.English, sshTrialJSON(`"22","40222"`, true, 0, revertID), orders)
 	s := flat(m.render())
-	for _, w := range []string{"change waits for confirmation", "Time left: 7 min left", "sudo qhost host confirm " + revertID, "confirm port change"} {
+	for _, w := range []string{"change waits for confirmation", "Time left: 7 min left", "sudo qhost host confirm " + revertID, "confirm port change", "ssh -p 40222"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("page lacks %q:\n%s", w, s)
 		}
@@ -141,8 +147,32 @@ func TestSSHPortFinishIsNotOfferedFromAnotherLoginOrWhileWaiting(t *testing.T) {
 		t.Fatalf("finish offered from a login on no listed port:\n%s", s)
 	}
 	orders := []roothelper.OpenOrder{{ID: revertID, Made: testNow, At: testNow.Add(7 * time.Minute)}}
-	m, _ = sshPortModel(t, i18n.English, sshPortJSON(`"22","40222"`, true, 40222), orders)
+	m, _ = sshPortModel(t, i18n.English, sshTrialJSON(`"22","40222"`, true, 40222, revertID), orders)
 	if s := flat(m.render()); strings.Contains(s, "finish port change") {
 		t.Fatalf("finish offered while a change waits:\n%s", s)
+	}
+}
+
+func TestSSHPortWaitsOnlyForTheChangeOfSSHPort(t *testing.T) {
+	// Another change waits for its confirmation, the one of ssh.port was confirmed: the move goes on.
+	orders := []roothelper.OpenOrder{{ID: revertID, Made: testNow, At: testNow.Add(7 * time.Minute)}}
+	m, _ := sshPortModel(t, i18n.English, sshPortJSON(`"22","40222"`, true, 40222), orders)
+	if s := flat(m.render()); !strings.Contains(s, "finish port change") || strings.Contains(s, "confirm port change") {
+		t.Fatalf("another change counts as the one of the port:\n%s", s)
+	}
+	// The deadline of the change of ssh.port passed: the page names its port and asks for no confirmation.
+	orders = []roothelper.OpenOrder{{ID: revertID, Made: testNow.Add(-11 * time.Minute), At: testNow.Add(-time.Minute)}}
+	m, _ = sshPortModel(t, i18n.English, sshTrialJSON(`"22","40222"`, true, 0, revertID), orders)
+	if s := flat(m.render()); !strings.Contains(s, "being taken back now") || !strings.Contains(s, "ssh -p 40222") {
+		t.Fatalf("no late note with the port of the change:\n%s", s)
+	}
+	send(m, "n")
+	if m.modal != nil {
+		t.Fatalf("a confirmation is asked for a change that is being taken back:\n%s", flat(m.render()))
+	}
+	// Its order is gone, as after a confirmation: the change no longer waits.
+	m, _ = sshPortModel(t, i18n.English, sshTrialJSON(`"22","40222"`, true, 40222, revertID), nil)
+	if s := flat(m.render()); !strings.Contains(s, "finish port change") {
+		t.Fatalf("the change still waits without its order:\n%s", s)
 	}
 }

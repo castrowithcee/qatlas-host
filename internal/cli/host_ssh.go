@@ -35,6 +35,8 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 		Long: "Shows the settings the SSH server uses to let people log in, as 'sshd -T' reports them, and whether they\n" +
 			"amount to keys only and no login as root. It also shows the ports SSH listens on, whether they differ from\n" +
 			"port 22, whether qhost leads the firewall (ufw), the port this SSH login came in on (0 when unknown), and a free port between 10000 and 32767 to move SSH to, chosen at random and no well-known port.\n" +
+			"A change of ssh.port that waits for its confirmation shows with its journal id and new port (port_trial_id,\n" +
+			"port_trial; empty and 0 when none waits).\n" +
 			"Reading them needs root. It changes nothing; the actions ssh.harden, ssh.port and ssh.port-finish of\n" +
 			"'qhost host apply' change them (see 'qhost help host-admin').",
 		Args: cobra.NoArgs,
@@ -52,6 +54,7 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 			}
 			suggested, _ := suggestSSHPort()
 			loginPort, _ := callerLoginPort()
+			trialID, trial := sshPortTrial()
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
 				{Name: "password_authentication", Value: e.PasswordAuthentication},
 				{Name: "kbd_interactive_authentication", Value: e.KbdInteractiveAuthentication},
@@ -63,7 +66,31 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 				{Name: "suggested_port", Value: suggested},
 				{Name: "ufw_leads", Value: sshUFWLeads(c.Context())},
 				{Name: "login_port", Value: loginPort},
+				{Name: "port_trial_id", Value: trialID},
+				{Name: "port_trial", Value: trial},
 			}})
 		},
 	}
+}
+
+// sshPortTrial is the change of ssh.port in the journal that waits for its confirmation: its journal id and new port,
+// empty and 0 when none waits or the journal cannot be read.
+func sshPortTrial() (string, int) {
+	j, err := changeEnv.openJournal()
+	if err != nil {
+		return "", 0
+	}
+	entries, err := j.List()
+	if err != nil {
+		return "", 0
+	}
+	e, ok := hostchange.PortTrial(entries)
+	if !ok || len(e.Args) != 1 {
+		return "", 0
+	}
+	port, err := strconv.Atoi(e.Args[0])
+	if err != nil {
+		return "", 0
+	}
+	return e.ID, port
 }

@@ -213,11 +213,9 @@ func (c *sshPortChange) finishTarget(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	for _, e := range entries {
-		if e.Action == ActionSSHPort && e.RevertOpen() {
-			return Refusef("the change %s of the SSH port still waits for its confirmation; confirm it first with "+
-				"'sudo qhost host confirm %s' from a new login on port %d", e.ID, e.ID, p)
-		}
+	if e, ok := PortTrial(entries); ok {
+		return Refusef("the change %s of the SSH port still waits for its confirmation; confirm it first with "+
+			"'sudo qhost host confirm %s' from a new login on port %d", e.ID, e.ID, p)
 	}
 	got, err := c.h.LoginPort()
 	switch {
@@ -228,6 +226,15 @@ func (c *sshPortChange) finishTarget(ctx context.Context) error {
 	}
 	c.want = []int{p}
 	return nil
+}
+
+// PortTrial is the change of ssh.port in entries that still waits for its confirmation or its deadline.
+func PortTrial(entries []Entry) (Entry, bool) {
+	i := slices.IndexFunc(entries, func(e Entry) bool { return e.Action == ActionSSHPort && e.RevertOpen() })
+	if i < 0 {
+		return Entry{}, false
+	}
+	return entries[i], true
 }
 
 // captureFiles builds the drop-ins for the ports wanted and records both as they are.

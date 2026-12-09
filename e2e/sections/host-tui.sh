@@ -25,7 +25,9 @@
 # recipe through its form and the question of the interface, and the list shows the state each time.
 # sudo qhost host apply ssh.harden
 # with a deadline leaves the SSH server with keys only, a key still logs in, and the root helper takes the hardening back
-# at the deadline when nobody confirms.
+# at the deadline when nobody confirms. With ufw turned on, ssh.port moves SSH to the port host ssh suggests: without a
+# confirmation the root helper takes it back at the deadline, a confirmation from a new login on the new port keeps it,
+# ssh.port-finish there leaves only the new port, and firewall.close closes port 22 in ufw.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -1570,4 +1572,99 @@ scenario_ssh_harden() {
 
 	as_admin "sed -i '/e2e-ssh-harden/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$sh_dir'"
 	log "scenario: ssh.harden left keys only, the key logged in, and $sh_id was taken back at its deadline without a confirmation"
+}
+
+# ssh_port_listens succeeds when something on the host listens on the TCP port $1, ssh_port_closed when nothing does.
+ssh_port_listens() { docker exec "$host" ss -Hltn "sport = :$1" | grep -q .; }
+ssh_port_closed() { ! ssh_port_listens "$1"; }
+
+# ssh_port_ufw_has succeeds when ufw status lists a rule for the TCP port $1.
+ssh_port_ufw_has() { docker exec "$host" ufw status | grep -Eq "^$1/tcp[[:space:]]"; }
+
+# ssh_port_login runs the command $3 with a terminal in a new SSH login of the administrator with the key $1 on the
+# port $2 and prints what it wrote.
+ssh_port_login() {
+	docker exec -u "$admin" "$host" ssh -tt -p "$2" -i "$1" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR "$admin@127.0.0.1" "$3" </dev/null 2>&1
+}
+
+# ssh_port_undone succeeds when the journal shows the change $1 as undone.
+ssh_port_undone() {
+	as_admin 'sudo qhost --output json host journal' | jq -e --arg id "$1" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null
+}
+
+# scenario_ssh_port proves the move of SSH to another port on Debian, where ssh.service runs SSH, with ufw turned on:
+# qhost host ssh suggests a port, firewall.open lets it and port 22 in, and ssh.port with a deadline of one minute lets
+# SSH listen on both. Nobody confirms, so the root helper takes the change back at the deadline: only port 22 listens
+# and the drop-in is gone. A second ssh.port shows in host ssh as the change that waits; a new login on port 22 cannot
+# confirm it, one on the new port confirms it and runs ssh.port-finish, after which only the new port listens, and
+# firewall.close closes port 22 in ufw. The scenario drives the host with docker exec, so losing port 22 cuts off no
+# step; it puts SSH back on port 22, closes the new port and turns ufw off again.
+scenario_ssh_port() {
+	sp_dir=/home/$admin/.e2e-ssh-port sp_conf=/etc/ssh/sshd_config.d/00-qhost-port.conf
+	as_admin "rm -rf '$sp_dir' && mkdir '$sp_dir' && ssh-keygen -q -t ed25519 -N '' -C e2e-ssh-port -f '$sp_dir/key' &&
+		mkdir -p ~/.ssh && cat '$sp_dir/key.pub' >>~/.ssh/authorized_keys" || fail 'cannot make the login key'
+	sp_ufw_was=$(docker exec "$host" sh -c 'ufw status | head -n 1')
+	docker exec "$host" ufw --force enable >/dev/null 2>&1 || fail 'ufw could not be turned on on the simulated host'
+
+	step 'host ssh suggests a free port, and firewall.open lets it and port 22 in through ufw'
+	out=$(as_admin 'sudo qhost --output json host ssh 2>&1') || fail "host ssh failed: $out"
+	printf '%s' "$out" | jq -e '.ports == ["22"] and .ufw_leads == true and .port_trial == 0' >/dev/null ||
+		fail "host ssh does not report SSH on port 22 alone, ufw leading and no change waiting: $out"
+	sp_port=$(printf '%s' "$out" | jq -r .suggested_port)
+	[ "$sp_port" -ge 10000 ] && [ "$sp_port" -le 32767 ] || fail "host ssh suggests no port between 10000 and 32767: $out"
+	for p in 22 "$sp_port"; do
+		out=$(as_admin "sudo qhost host apply firewall.open $p tcp 'SSH server' --confirm 2>&1") || fail "firewall.open $p failed: $out"
+	done
+
+	step "ssh.port $sp_port with a deadline of one minute lets SSH listen on port 22 and $sp_port"
+	out=$(as_admin "sudo qhost --output json host apply ssh.port $sp_port --revert-after 1m --confirm 2>&1") || fail "host apply ssh.port failed: $out"
+	flat=$(printf '%s' "$out" | tr -d ' \n')
+	sp_id=$(json_value "$flat" journal_id)
+	[ -n "$sp_id" ] || fail "host apply reports no journal entry: $out"
+	printf '%s' "$flat" | grep -q '"revert_at":"20' || fail "ssh.port reports no deadline: $out"
+	docker exec "$host" grep -qx "Port $sp_port" "$sp_conf" || fail "the drop-in lacks Port $sp_port"
+	wait_for "SSH to listen on port $sp_port" 10 ssh_port_listens "$sp_port"
+	ssh_port_listens 22 || fail 'SSH no longer listens on port 22 during the trial'
+
+	step 'nobody confirms: the root helper takes the change back at the deadline, and only port 22 listens'
+	wait_for 'the change of the port to be taken back' 150 ssh_port_closed "$sp_port"
+	wait_for "the journal to show $sp_id as undone" 30 ssh_port_undone "$sp_id"
+	ssh_port_listens 22 || fail 'SSH does not listen on port 22 after the take-back'
+	if docker exec "$host" test -e "$sp_conf"; then fail "the take-back left $sp_conf"; fi
+
+	step 'a second ssh.port waits for its confirmation, which a new login on port 22 cannot give'
+	out=$(as_admin "sudo qhost --output json host apply ssh.port $sp_port --revert-after 5m --confirm 2>&1") || fail "the second ssh.port failed: $out"
+	sp_id=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$sp_id" ] || fail "host apply reports no journal entry: $out"
+	wait_for "SSH to listen on port $sp_port" 10 ssh_port_listens "$sp_port"
+	out=$(as_admin 'sudo qhost --output json host ssh 2>&1') || fail "host ssh failed: $out"
+	printf '%s' "$out" | jq -e --arg id "$sp_id" --argjson p "$sp_port" '(.ports | length) == 2 and .port_trial == $p and .port_trial_id == $id' >/dev/null ||
+		fail "host ssh does not report both ports and $sp_id as the change that waits: $out"
+	# The confirmation needs a login that began after the change; the start of a login is known to the second.
+	sleep 2
+	if out=$(ssh_port_login "$sp_dir/key" 22 "sudo qhost host confirm $sp_id"); then fail "a login on port 22 confirmed the change of the port: $out"; fi
+	printf '%s' "$out" | tr '\r\n' '  ' | tr -s ' ' | grep -q 'came in on port 22' || fail "the refusal does not name the port of the login: $out"
+
+	step "a new login on port $sp_port confirms the change and finishes the move there"
+	out=$(ssh_port_login "$sp_dir/key" "$sp_port" "sudo qhost --output json host confirm $sp_id && sudo qhost --output json host apply ssh.port-finish $sp_port --confirm") ||
+		fail "the confirmation and ssh.port-finish in a login on port $sp_port failed: $out"
+	printf '%s' "$out" | tr -d ' \r\n' | grep -q "\"journal_id\":\"$sp_id\"" || fail "the confirmation does not name $sp_id: $out"
+	wait_for 'SSH to leave port 22' 10 ssh_port_closed 22
+	ssh_port_listens "$sp_port" || fail "SSH does not listen on port $sp_port after ssh.port-finish"
+	docker exec "$host" grep -qx "Port $sp_port" "$sp_conf" || fail "the drop-in lacks Port $sp_port after ssh.port-finish"
+	if docker exec "$host" grep -qx 'Port 22' "$sp_conf"; then fail 'the drop-in still names port 22 after ssh.port-finish'; fi
+
+	step "firewall.close closes port 22 in ufw, and the key still logs in on port $sp_port"
+	out=$(as_admin 'sudo qhost host apply firewall.close 22 tcp --confirm 2>&1') || fail "firewall.close 22 failed: $out"
+	if ssh_port_ufw_has 22; then fail "ufw still lets port 22 in: $(docker exec "$host" ufw status)"; fi
+	ssh_port_ufw_has "$sp_port" || fail "ufw no longer lets port $sp_port in: $(docker exec "$host" ufw status)"
+	out=$(ssh_port_login "$sp_dir/key" "$sp_port" true) || fail "the key does not log in on port $sp_port: $out"
+
+	docker exec "$host" sh -c "rm -f '$sp_conf' && systemctl reload ssh" || fail 'cannot put SSH back on port 22'
+	wait_for 'SSH to listen on port 22 again' 10 ssh_port_listens 22
+	out=$(as_admin "sudo qhost host apply firewall.close $sp_port tcp --confirm 2>&1") || fail "firewall.close $sp_port failed: $out"
+	if [ "$sp_ufw_was" != 'Status: active' ]; then docker exec "$host" ufw --force disable >/dev/null 2>&1 || fail 'ufw could not be turned off'; fi
+	as_admin "sed -i '/e2e-ssh-port/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$sp_dir'"
+	log "scenario: $sp_id moved SSH to port $sp_port after a login there confirmed it, the first change was taken back at its deadline, and ufw closed port 22"
 }

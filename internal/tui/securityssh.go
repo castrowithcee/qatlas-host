@@ -10,6 +10,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 )
 
 // The SSH port is moved in steps the page leads through, so that nobody needs to know the action IDs: n opens the form
@@ -29,15 +30,16 @@ type sshPortState struct {
 	suggested int
 	ufwLeads  bool
 	loginPort int
-	// to is the port chosen in this interface, to name it in the instructions.
-	to string
+	// trialID and trial are the change of ssh.port that waits for its confirmation and its new port, from the journal.
+	trialID string
+	trial   int
 }
 
 type sshPortStep int
 
 const (
 	portIdle      sshPortStep = iota // one port: a change may start
-	portWaiting                      // both ports listen and a change waits for its confirmation
+	portWaiting                      // both ports listen and the change of ssh.port waits for its confirmation
 	portConfirmed                    // both ports listen, confirmed, and this login is on one of them
 	portElsewhere                    // several ports and none of the above
 )
@@ -48,12 +50,22 @@ func (m *Model) portStep() sshPortStep {
 	switch {
 	case len(p.ports) < 2:
 		return portIdle
-	case len(m.rev.list) > 0:
+	case p.trialID != "" && m.portOrder() != nil:
 		return portWaiting
 	case m.orders != nil && slices.Contains(p.ports, p.loginPort):
 		return portConfirmed
 	}
 	return portElsewhere
+}
+
+// portOrder is the order that takes the waiting change of ssh.port back. It is gone, so the change no longer waits,
+// once a confirmation or the root helper removed it, even before the page is read again.
+func (m *Model) portOrder() *roothelper.OpenOrder {
+	i := slices.IndexFunc(m.rev.list, func(o roothelper.OpenOrder) bool { return o.ID == m.sec.port.trialID })
+	if i < 0 {
+		return nil
+	}
+	return &m.rev.list[i]
 }
 
 // sshPortOffered says the key n has a step to offer; the page was read, which needs root.
@@ -75,7 +87,7 @@ func (m *Model) sshPortLabel() kittui.TextID {
 func (m *Model) sshPortAction() tea.Cmd {
 	switch m.portStep() {
 	case portWaiting:
-		return m.revertOpen(m.rev.list[0].ID)
+		return m.revertOpen(m.sec.port.trialID)
 	case portConfirmed:
 		return m.askSSHFinish()
 	}
@@ -124,7 +136,6 @@ func (m *Model) submitSSHPort(f *settingsForm, v map[kittui.FieldID]kittui.FormV
 		f.problems(kittui.FormProblem{Field: fieldSSHPort, Cause: refusal, NextStep: t.Lookup(textFormFix)})
 		return nil
 	}
-	m.sec.port.to = port
 	if m.askHost(ask, f) {
 		m.dropForm()
 	}
@@ -184,18 +195,12 @@ func (m *Model) sshPortLines(width int) []string {
 		}
 		hint(t.Lookup(textSecPortIdle, sshRevertAfter), kittui.StyleHint)
 	case portWaiting:
-		o := m.rev.list[0]
-		to := p.to
-		if to == "" {
-			to = "<new port>"
-		}
-		left := m.revertLeft(o)
-		if left == "" {
+		if left := m.revertLeft(*m.portOrder()); left == "" {
 			hint(t.Lookup(textSecPortLate), kittui.StyleWarn)
 		} else {
 			hint(t.Lookup(textSecPortLeft, left), kittui.StyleWarn)
 		}
-		hint(t.Lookup(textSecPortWaiting, to, o.ID), kittui.StyleText)
+		hint(t.Lookup(textSecPortWaiting, strconv.Itoa(p.trial), p.trialID), kittui.StyleText)
 	case portConfirmed:
 		hint(t.Lookup(textSecPortConfirmed, strconv.Itoa(p.loginPort)), kittui.StyleText)
 	default:
