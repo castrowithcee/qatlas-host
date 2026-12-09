@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"math/rand/v2"
 	"os"
 	"strconv"
@@ -12,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
 
 // sshEffective reads the settings sshd uses, and suggestSSHPort picks a free port for SSH. Tests replace them so no
@@ -19,6 +21,11 @@ import (
 var (
 	sshEffective   = hostadmin.ReadSSHEffective
 	suggestSSHPort = func() (int, error) { return hostchange.SuggestSSHPort(os.DirFS("/"), rand.IntN) }
+	// sshUFWLeads says qhost leads the firewall of the host (ufw, not led by Plesk), as firewall.open and firewall.close do.
+	sshUFWLeads = func(ctx context.Context) bool {
+		env := hostfirewall.SystemEnv()
+		return !hostfirewall.PleskLeads(env.FS) && hostfirewall.UFWEnabled(ctx, env)
+	}
 )
 
 func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
@@ -27,7 +34,7 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 		Short: "Show how the SSH server lets people log in and its ports (needs root)",
 		Long: "Shows the settings the SSH server uses to let people log in, as 'sshd -T' reports them, and whether they\n" +
 			"amount to keys only and no login as root. It also shows the ports SSH listens on, whether they differ from\n" +
-			"port 22, and a free port between 10000 and 32767 to move SSH to, chosen at random and no well-known port.\n" +
+			"port 22, whether qhost leads the firewall (ufw), the port this SSH login came in on (0 when unknown), and a free port between 10000 and 32767 to move SSH to, chosen at random and no well-known port.\n" +
 			"Reading them needs root. It changes nothing; the actions ssh.harden, ssh.port and ssh.port-finish of\n" +
 			"'qhost host apply' change them (see 'qhost help host-admin').",
 		Args: cobra.NoArgs,
@@ -44,6 +51,7 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 				ports[i] = strconv.Itoa(p)
 			}
 			suggested, _ := suggestSSHPort()
+			loginPort, _ := callerLoginPort()
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
 				{Name: "password_authentication", Value: e.PasswordAuthentication},
 				{Name: "kbd_interactive_authentication", Value: e.KbdInteractiveAuthentication},
@@ -53,6 +61,8 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 				{Name: "ports", Value: listValue(program.Format(), ports)},
 				{Name: "port_changed", Value: e.PortChanged()},
 				{Name: "suggested_port", Value: suggested},
+				{Name: "ufw_leads", Value: sshUFWLeads(c.Context())},
+				{Name: "login_port", Value: loginPort},
 			}})
 		},
 	}

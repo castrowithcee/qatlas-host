@@ -3,6 +3,7 @@ package tui
 import (
 	"bytes"
 	"encoding/json"
+	"strconv"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -43,6 +44,7 @@ type securityState struct {
 	reading bool
 	fw      firewallState
 	an      anomalyState
+	port    sshPortState
 }
 
 // securityTab is the page of a sub-tab; an unknown tab leaves the page shown.
@@ -95,10 +97,15 @@ func (m *Model) readSSH() tea.Cmd {
 	return m.runHost(HostRequest{Args: []string{"host", "ssh", "--output", "json"}}, func(out []byte, err error) tea.Cmd {
 		s.reading = false
 		var v struct {
-			Password string `json:"password_authentication"`
-			Kbd      string `json:"kbd_interactive_authentication"`
-			Root     string `json:"permit_root_login"`
-			Pubkey   string `json:"pubkey_authentication"`
+			Password string   `json:"password_authentication"`
+			Kbd      string   `json:"kbd_interactive_authentication"`
+			Root     string   `json:"permit_root_login"`
+			Pubkey   string   `json:"pubkey_authentication"`
+			Ports    []string `json:"ports"`
+			Changed  bool     `json:"port_changed"`
+			Suggest  int      `json:"suggested_port"`
+			UFWLeads bool     `json:"ufw_leads"`
+			Login    int      `json:"login_port"`
 		}
 		if err != nil || json.Unmarshal(bytes.TrimSpace(out), &v) != nil {
 			m.hostFailed(out, err, false)
@@ -106,8 +113,14 @@ func (m *Model) readSSH() tea.Cmd {
 		}
 		s.eff = hostadmin.SSHEffective{PasswordAuthentication: v.Password, KbdInteractiveAuthentication: v.Kbd,
 			PermitRootLogin: v.Root, PubkeyAuthentication: v.Pubkey}
+		s.port = sshPortState{changed: v.Changed, suggested: v.Suggest, ufwLeads: v.UFWLeads, loginPort: v.Login, to: s.port.to}
+		for _, p := range v.Ports {
+			if n, err := strconv.Atoi(p); err == nil {
+				s.port.ports = append(s.port.ports, n)
+			}
+		}
 		s.read = true
-		return nil
+		return m.readRevert()
 	})
 }
 
@@ -156,6 +169,9 @@ func (m *Model) securityView(width, height int) string {
 	if m.euid() != 0 && !s.read && !s.reading {
 		explain = append(explain, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textSecNeedRoot), width)...)
 	}
+	if s.read {
+		lines = append(append(lines, ""), m.sshPortLines(width)...)
+	}
 	lines = append(append(lines, ""), explain...)
 	return strings.Join(lines[:min(len(lines), height)], "\n")
 }
@@ -165,10 +181,14 @@ func (m *Model) securityHints() []kittui.Hint {
 	if m.sec.page == secFirewall {
 		return m.firewallHints()
 	}
-	if !m.sshHardenable() {
-		return nil
+	var hints []kittui.Hint
+	if m.sshHardenable() {
+		hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeySSHHarden, Priority: 3})
 	}
-	return []kittui.Hint{{Action: actEdit, Label: textKeySSHHarden, Priority: 3}}
+	if m.sshPortOffered() {
+		hints = append(hints, kittui.Hint{Action: actAdd, Label: m.sshPortLabel(), Priority: 3})
+	}
+	return hints
 }
 
 func (m *Model) securityFooter(common, nav []kittui.Hint) []kittui.Hint {
@@ -188,10 +208,14 @@ func (m *Model) securityBarActions() []kittui.BarAction {
 	if m.sec.page == secFirewall {
 		return m.firewallBarActions()
 	}
-	if !m.sshHardenable() {
-		return nil
+	var out []kittui.BarAction
+	if m.sshHardenable() {
+		out = append(out, barButton(actEdit, textKeySSHHarden))
 	}
-	return []kittui.BarAction{barButton(actEdit, textKeySSHHarden)}
+	if m.sshPortOffered() {
+		out = append(out, barButton(actAdd, m.sshPortLabel()))
+	}
+	return out
 }
 
 // securityAction is e in the area, the hardening; nil for another key.
@@ -201,6 +225,9 @@ func (m *Model) securityAction(id kittui.ActionID) func() tea.Cmd {
 	}
 	if m.sec.page == secFirewall {
 		return m.firewallAction(id)
+	}
+	if id == actAdd && m.sshPortOffered() {
+		return m.sshPortAction
 	}
 	if id != actEdit || !m.sshHardenable() {
 		return nil

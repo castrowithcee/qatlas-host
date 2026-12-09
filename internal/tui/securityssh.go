@@ -1,0 +1,211 @@
+package tui
+
+import (
+	"slices"
+	"strconv"
+	"strings"
+
+	tea "charm.land/bubbletea/v2"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+)
+
+// The SSH port is moved in steps the page leads through, so that nobody needs to know the action IDs: n opens the form
+// (which opens the port in ufw, where qhost leads it, and lets SSH listen on both ports for a trial), then n confirms
+// the waiting change with the confirmation of the Overview, then n finishes (SSH on the new port only, the old port
+// closed in ufw). The finish is offered only once the confirmation is there and this login came in on the new port;
+// the actions refuse in every other case, and their refusal is shown.
+
+const formSSHPort formKind = formFwClose + 1
+
+const fieldSSHPort = "port"
+
+// sshPortState is what `host ssh` told about the port.
+type sshPortState struct {
+	ports     []int
+	changed   bool
+	suggested int
+	ufwLeads  bool
+	loginPort int
+	// to is the port chosen in this interface, to name it in the instructions.
+	to string
+}
+
+type sshPortStep int
+
+const (
+	portIdle      sshPortStep = iota // one port: a change may start
+	portWaiting                      // both ports listen and a change waits for its confirmation
+	portConfirmed                    // both ports listen, confirmed, and this login is on one of them
+	portElsewhere                    // several ports and none of the above
+)
+
+// portStep is the step the move is in.
+func (m *Model) portStep() sshPortStep {
+	p := m.sec.port
+	switch {
+	case len(p.ports) < 2:
+		return portIdle
+	case len(m.rev.list) > 0:
+		return portWaiting
+	case m.orders != nil && slices.Contains(p.ports, p.loginPort):
+		return portConfirmed
+	}
+	return portElsewhere
+}
+
+// sshPortOffered says the key n has a step to offer; the page was read, which needs root.
+func (m *Model) sshPortOffered() bool {
+	return m.sec.page == secSSH && m.sec.read && m.portStep() != portElsewhere
+}
+
+func (m *Model) sshPortLabel() kittui.TextID {
+	switch m.portStep() {
+	case portWaiting:
+		return textKeySSHConfirm
+	case portConfirmed:
+		return textKeySSHFinish
+	}
+	return textKeySSHPort
+}
+
+// sshPortAction is the step of n.
+func (m *Model) sshPortAction() tea.Cmd {
+	switch m.portStep() {
+	case portWaiting:
+		return m.revertOpen(m.rev.list[0].ID)
+	case portConfirmed:
+		return m.askSSHFinish()
+	}
+	suggested := ""
+	if m.sec.port.suggested > 0 {
+		suggested = strconv.Itoa(m.sec.port.suggested)
+	}
+	f := m.newSettingsForm(formSSHPort, textTitleSSHPort, []kittui.FormField{textField(fieldSSHPort, textFieldSSHPort, textHintSSHPort, suggested)})
+	if f != nil {
+		lead := textLeadSSHPortForeig
+		if m.sec.port.ufwLeads {
+			lead = textLeadSSHPortUFW
+		}
+		f.form.SetLead(lead)
+	}
+	return m.openForm(f)
+}
+
+func (m *Model) submitSSHPort(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	t := m.text
+	port := strings.TrimSpace(v[fieldSSHPort].Text)
+	if n, err := strconv.Atoi(port); err != nil || n < 1 || n > 65535 || strconv.Itoa(n) != port {
+		f.problems(m.bad(fieldSSHPort, textProblemSSHPort))
+		return nil
+	}
+	move := hostAsk{id: hostchange.ActionSSHPort, args: []string{port}, question: t.Lookup(textAskSSHPort, port), revertAfter: sshRevertAfter,
+		doneBack: func(id string) string { return t.Lookup(textHostDoneBackPort, id, sshRevertAfter, port) },
+		then:     func(bool) tea.Cmd { return tea.Batch(m.readSSH(), m.readRevert()) }}
+	move.lead = []kittui.DialogLine{{Text: t.Lookup(textAskSSHPortBack, port, sshRevertAfter), Style: kittui.StyleWarn}}
+	ask := move
+	if m.sec.port.ufwLeads {
+		plan, refusal := m.planHost(move)
+		if refusal != "" {
+			f.problems(kittui.FormProblem{Field: fieldSSHPort, Cause: refusal, NextStep: t.Lookup(textFormFix)})
+			return nil
+		}
+		ask = hostAsk{id: hostchange.ActionFirewallOpen, args: []string{port, "tcp", hostchange.SSHPortReason}, question: t.Lookup(textAskSSHPortOpen, port), next: &move,
+			lead: []kittui.DialogLine{{Text: t.Lookup(textAskSSHPortThen)}}}
+		for _, c := range plan.commands {
+			ask.lead = append(ask.lead, kittui.DialogLine{Prefix: "$ ", Text: c, Style: kittui.StyleHint})
+		}
+		ask.lead = append(ask.lead, move.lead...)
+	}
+	// The action checks the port; its refusal belongs to the field.
+	if _, refusal := m.planHost(ask); refusal != "" {
+		f.problems(kittui.FormProblem{Field: fieldSSHPort, Cause: refusal, NextStep: t.Lookup(textFormFix)})
+		return nil
+	}
+	m.sec.port.to = port
+	if m.askHost(ask, f) {
+		m.dropForm()
+	}
+	return nil
+}
+
+// askSSHFinish asks to let SSH listen on this login's port only; where qhost leads ufw it then closes the old port.
+func (m *Model) askSSHFinish() tea.Cmd {
+	t, p := m.text, m.sec.port
+	port := strconv.Itoa(p.loginPort)
+	var old []string
+	for _, o := range p.ports {
+		if o != p.loginPort {
+			old = append(old, strconv.Itoa(o))
+		}
+	}
+	finish := hostAsk{id: hostchange.ActionSSHPortFinish, args: []string{port}, question: t.Lookup(textAskSSHFinish, port),
+		then: func(bool) tea.Cmd { return m.readSSH() }}
+	finish.lead = []kittui.DialogLine{{Text: t.Lookup(textAskSSHFinishWhat, port)}}
+	switch {
+	case p.ufwLeads && len(old) == 1:
+		finish.next = &hostAsk{id: hostchange.ActionFirewallClose, args: []string{old[0], "tcp"}, danger: true, question: t.Lookup(textAskSSHClose, old[0]),
+			then: func(bool) tea.Cmd { return m.readSSH() }}
+		finish.lead = append(finish.lead, kittui.DialogLine{Text: t.Lookup(textAskSSHFinishUFW, old[0]), Style: kittui.StyleWarn})
+	default:
+		finish.lead = append(finish.lead, kittui.DialogLine{Text: t.Lookup(textAskSSHFinishOther), Style: kittui.StyleWarn})
+	}
+	m.askHost(finish, nil)
+	return nil
+}
+
+// sshPortLines is the section of the page about the port: where SSH listens, what to do next and what to know first.
+func (m *Model) sshPortLines(width int) []string {
+	t, p := m.text, m.sec.port
+	step := m.portStep()
+	state := t.Lookup(textSecPortStd)
+	if p.changed {
+		state = t.Lookup(textSecPortMoved)
+	}
+	if step != portIdle {
+		state = t.Lookup(textSecPortTrial)
+	}
+	ports := make([]string, len(p.ports))
+	for i, n := range p.ports {
+		ports[i] = strconv.Itoa(n)
+	}
+	lines := m.framed(t.Lookup(textSecPortTitle), state, width, 0, func(w int) []string {
+		return []string{strings.Repeat(" ", detailIndent) + kittui.Escape(t.Lookup(textSecPortListens)) + ": " + kittui.Escape(strings.Join(ports, ", "))}
+	})
+	hint := func(text string, style kittui.TextStyle) {
+		lines = append(append(lines, ""), m.wrapped(detailMargin, style, text, width)...)
+	}
+	switch step {
+	case portIdle:
+		if p.suggested > 0 {
+			hint(t.Lookup(textSecPortSuggest, p.suggested), kittui.StyleText)
+		}
+		hint(t.Lookup(textSecPortIdle, sshRevertAfter), kittui.StyleHint)
+	case portWaiting:
+		o := m.rev.list[0]
+		to := p.to
+		if to == "" {
+			to = "<new port>"
+		}
+		left := m.revertLeft(o)
+		if left == "" {
+			hint(t.Lookup(textSecPortLate), kittui.StyleWarn)
+		} else {
+			hint(t.Lookup(textSecPortLeft, left), kittui.StyleWarn)
+		}
+		hint(t.Lookup(textSecPortWaiting, to, o.ID), kittui.StyleText)
+	case portConfirmed:
+		hint(t.Lookup(textSecPortConfirmed, strconv.Itoa(p.loginPort)), kittui.StyleText)
+	default:
+		hint(t.Lookup(textSecPortElsewhere), kittui.StyleHint)
+	}
+	if step != portConfirmed {
+		hint(t.Lookup(textSecPortProvider), kittui.StyleWarn)
+		if !p.ufwLeads {
+			hint(t.Lookup(textSecPortForeignFW), kittui.StyleWarn)
+		}
+	}
+	return lines
+}
