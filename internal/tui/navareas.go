@@ -29,7 +29,7 @@ func areas() []kittui.Area {
 		{ID: areaBackups, Title: textAreaBackups},
 		{ID: areaMonitoring, Title: textAreaMonitoring, Tabs: systemTabs(true)},
 		{ID: areaSoftware, Title: textAreaSoftware},
-		{ID: areaNetwork, Title: textAreaNetwork},
+		{ID: areaNetwork, Title: textAreaNetwork, Tabs: []kittui.Tab{{ID: kittui.TabID(areaNetwork), Title: textNetTabVPN}}},
 		{ID: areaDeployment, Title: textAreaDeployment, Tabs: deploymentTabs()},
 		{ID: areaControl, Title: textAreaControl},
 		{ID: areaPlatform, Title: textAreaPlatform, Tabs: platformTabs()},

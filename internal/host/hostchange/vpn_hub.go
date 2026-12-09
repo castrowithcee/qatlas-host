@@ -9,8 +9,10 @@ import (
 	"net/netip"
 	"os"
 	"os/exec"
+	"slices"
 	"strings"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
 )
@@ -270,6 +272,49 @@ func (h VPNHost) serviceUpPart() (Plan, error) {
 	return p.plan, nil
 }
 
+// portCloseOrSkip closes the port of the hub like the firewall action, but passes over a rule that is not there any
+// more, as after a rule taken away by hand: nothing is closed then and no other rule is touched.
+func (h VPNHost) portCloseOrSkip(port int) Plan {
+	p := h.Firewall.plan("", false, &firewallState{Port: port, Protocol: "udp"})
+	capture, resolve, seal, check := p.Capture, p.Resolve, p.Seal, p.Check
+	missing := false
+	p.Capture = func(ctx context.Context) (json.RawMessage, error) {
+		be, err := h.Firewall.backend(ctx)
+		if err != nil {
+			return nil, err
+		}
+		ports, err := be.openPorts()
+		if err != nil {
+			return nil, Refusef("the rules of the firewall cannot be read: %v", err)
+		}
+		if !slices.ContainsFunc(ports, func(o hostfirewall.OpenPort) bool { return o.Port == port && o.Protocol == "udp" }) {
+			missing = true
+			return json.RawMessage(noFileState), nil
+		}
+		missing = false
+		return capture(ctx)
+	}
+	p.Resolve = func(ctx context.Context) ([]Command, error) {
+		if missing {
+			return nil, nil
+		}
+		return resolve(ctx)
+	}
+	p.Seal = func(ctx context.Context) (json.RawMessage, error) {
+		if missing {
+			return json.RawMessage(noFileState), nil
+		}
+		return seal(ctx)
+	}
+	p.Check = func(ctx context.Context) error {
+		if missing {
+			return nil
+		}
+		return check(ctx)
+	}
+	return p
+}
+
 // inverse takes a setup back: the inverse of every part, last part first.
 func (h VPNHost) inverse(prev json.RawMessage) (Plan, error) {
 	var js recipeJournalState
@@ -385,7 +430,7 @@ func (h VPNHost) planRemove(args []string, _ []byte) (Plan, error) {
 			return fmt.Errorf("%s still runs after it was turned off", vpnhub.Unit)
 		},
 	}
-	port := h.Firewall.plan("", false, &firewallState{Port: s.Port, Protocol: "udp"})
+	port := h.portCloseOrSkip(s.Port)
 	gone := func(kind string, notReversible string) Plan {
 		path, _ := vpnFilePath(kind)
 		return Plan{Commands: []Command{removeFileCommand(kind)}, NotReversible: notReversible,

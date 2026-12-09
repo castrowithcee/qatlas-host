@@ -344,6 +344,38 @@ func TestVPNHubRemove(t *testing.T) {
 	}
 }
 
+func TestVPNHubRemovePassesOverAPortRuleTakenAwayByHand(t *testing.T) {
+	w, r := newVPNFixture(t)
+	if _, err := r.Apply(t.Context(), ActionVPNHubSetup, setupArgs, nil); err != nil {
+		t.Fatal(err)
+	}
+	// Another rule stays; only the rule of the hub is removed by hand.
+	other, err := r.Apply(t.Context(), ActionFirewallOpen, []string{"8443", "tcp", "Demo"}, nil)
+	if err != nil || other.Entry.Result != ResultApplied {
+		t.Fatalf("%v %+v", err, other.Entry)
+	}
+	if _, err := r.Apply(t.Context(), ActionFirewallClose, []string{"51820", "udp"}, nil); err != nil {
+		t.Fatal(err)
+	}
+	rulesBefore := w.read(t, "etc/ufw/user.rules")
+	w.calls = nil
+	res, err := r.Apply(t.Context(), ActionVPNHubRemove, nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Entry.Result != ResultApplied || res.Entry.Check != CheckPassed || w.exists(vpnhub.StatePath) {
+		t.Errorf("%+v", res.Entry)
+	}
+	for _, c := range w.calls {
+		if strings.Contains(c, "ufw delete") || strings.Contains(c, "ufw --force delete 51820") {
+			t.Errorf("a port rule was deleted: %s", c)
+		}
+	}
+	if got := w.read(t, "etc/ufw/user.rules"); strings.Contains(rulesBefore, "8443") && !strings.Contains(got, "8443") {
+		t.Errorf("another rule was touched:\n%s", got)
+	}
+}
+
 func TestVPNHubSetupAfterRemoveMakesANewKey(t *testing.T) {
 	w, r := newVPNFixture(t)
 	for _, action := range []string{ActionVPNHubSetup, ActionVPNHubRemove, ActionVPNHubSetup} {

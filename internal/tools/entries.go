@@ -320,6 +320,7 @@ var entries = []Entry{
 	local("host.groups.show", ClassRead, ScopeHost, "Show one local group.", nameArg, "host group"),
 	local("host.updates.list", ClassRead, ScopeHost, "List the available software updates, security updates first, with held-back packages, the age of the package list and whether a restart is needed.", none, "host updates"),
 	local("host.firewall", ClassRead, ScopeHost, "Show the firewall of the host, whether qhost can lead it or only assesses it, and the listening and Docker-published ports with their origin and whether the firewall lets them through. The rules need root; without root the answer says so.", none, "host firewall"),
+	local("vpn.hub.show", ClassRead, ScopeHost, "Show whether this host is the hub of the own WireGuard network: its DNS name, network, address, port and interface, and whether the interface exists and the unit is active. No key is shown.", none, "vpn hub show"),
 	local("software.list", ClassRead, ScopeHost, "List the software recipes with what is on this host: missing, partly there, foreign (there but not led by qhost), installed or taken over, and the installed versions.", none, "software list"),
 	local("software.show", ClassRead, ScopeHost, "Show one software recipe with its packages, files, services, settings and what is on this host. A secret setting never shows a value.", nameArg, "software show"),
 	local("host.folder.show", ClassRead, ScopeHost, "Show owner, group and permissions of a folder or file.", pathArg, "host folder"),

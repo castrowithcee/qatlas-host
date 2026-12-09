@@ -1,12 +1,24 @@
 ---
 title: Network
 order: 9
-keywords: [network, tailscale, netbird, headscale, vpn, setup key, management server, sign-in, auth key, approval, address]
-screens: [network]
+keywords: [network, vpn, wireguard, hub, dns name, tailscale, netbird, headscale, vpn, setup key, management server, sign-in, auth key, approval, address]
+screens: [network, network/network, title:title.vpnsetup]
 ---
 # Network
 
-Shows how Tailscale and NetBird are doing on this host, one panel for each. The area appears as soon as one of them is there, and it only reads: it changes nothing and starts nothing. It reads Tailscale the way `tailscale status` does for any user, so it needs no root, and it reads again every few seconds and with {reload}.
+The tab VPN shows your own WireGuard network and the VPN clients of this host: first the hub, then one panel each for Tailscale and NetBird where they are there. The area is always shown, since the hub is set up here. Reading changes nothing and needs no root; the page reads again every few seconds and with {reload}.
+
+## Your own VPN (WireGuard hub)
+
+A hub is the host that your other hosts and devices connect to; through it they reach each other. It has a DNS name, so a move of the hub to another host does not touch the devices. Nothing changes on a host until you set the hub up.
+
+Without a hub the panel says **not set up** and explains what setting up does. {new} opens the form: the DNS name of the hub (required, for example `vpn.example.org`, it must already point to this host: qhost sets no DNS record), the network (default `10.99.0.0/24`, a private network from /16 to /29 that this host does not use yet) and the port (default 51820, UDP). Each wrong entry is refused at its field. Then you see the question with every command, and only `y` runs it with sudo. If WireGuard is missing, one question covers both steps: installing `wireguard-tools` first, then setting up the hub.
+
+Behind the question, qhost makes the private key of the hub on this host and keeps it only in `/etc/wireguard/qhost0.conf`, readable by root only. It is never shown or logged and is not part of a proposal. qhost turns on forwarding of IPv4, adds one ufw rule that forwards traffic only inside the VPN network, opens the port in ufw with the reason WireGuard, starts the interface `qhost0` now and at every boot, and writes `/etc/qhost/vpn.json` without any key. It changes the firewall only where ufw leads it and refuses otherwise. The journal can undo the setup.
+
+With a hub the panel shows **running** or **not running**, the DNS name, network, the address of the hub, the port and whether the interface `qhost0` exists. **not running** means the interface is not up: look at `sudo systemctl status wg-quick@qhost0`. {delete} removes the hub after a question: it stops the interface, deletes the ufw rule, closes the port and deletes the configuration with the private key. That cannot be undone, and a new hub makes a new key that every member has to learn. Forwarding stays on and WireGuard stays installed.
+
+The same on the command line: `qhost vpn hub setup|show|remove`; see `qhost help vpn`.
 
 ## Tailscale
 
