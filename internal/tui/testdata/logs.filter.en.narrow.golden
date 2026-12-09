@@ -1,5 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   Overview Host Security Backups[Monitoring]Software Deployment Platform        
+  (Logs)  Alerts                                                                
 ────────────────────────────────────────────────────────────────────────────────
   Filter the system log                                                         
                                                                                 
@@ -17,7 +18,6 @@ field limits nothing.
   Since    │ empty                                                             │
            ╰───────────────────────────────────────────────────────────────────╯
   …                                                                             
-                                                                                
                                                                                 
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    

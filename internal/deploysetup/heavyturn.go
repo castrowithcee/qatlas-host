@@ -5,11 +5,12 @@ import (
 	"fmt"
 	"path"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 	"github.com/castrowithcee/qatlas-host/packaging"
 )
 
 // HeavyTurnUnitName is the template unit that holds a turn in the line of heavy tasks for a service of the system.
-const HeavyTurnUnitName = "qhost-heavy-turn@.service"
+var HeavyTurnUnitName = ownunits.Template(ownunits.HeavyTurn)
 
 // HeavyTurnUnitPath is the path of the installed template unit of the turn.
 func HeavyTurnUnitPath() string { return path.Join(path.Dir(UnitPath()), HeavyTurnUnitName) }

@@ -23,7 +23,7 @@ import (
 // since the first hub is set up here.
 
 // formVPNSetup is the form of the settings of the hub.
-const formVPNSetup formKind = 913
+const formVPNSetup formKind = 915
 
 const (
 	fieldVPNDNS     = "dns"
@@ -244,4 +244,12 @@ func (m *Model) submitVPNSetup(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		m.dropForm()
 	}
 	return nil
+}
+
+// submitSoftwareForm submits the forms that set up software of the host: a recipe and the hub of the own VPN.
+func (m *Model) submitSoftwareForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind == formVPNSetup {
+		return m.submitVPNSetup(f, v)
+	}
+	return m.submitRecipe(f, v)
 }

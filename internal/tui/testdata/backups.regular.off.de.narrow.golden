@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+  Übersicht Host Sicherheit[Backups]Überwachung Software Deployment Plattform   
+   Ziele  (Regelmäßiges Backup)                                                 
+────────────────────────────────────────────────────────────────────────────────
+                                                               [ E einschalten ]
+╭─ Regelmäßiges Backup ──────────────────────────────────────── ausgeschaltet ─╮
+│ Ziel: noch keines gewählt                                                    │
+│ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                       │
+│ Letzter Lauf: noch keiner                                                    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                
+  Umfang, Ausnahmen und Aufbewahrung (zunächst 7 tägliche, 4 wöchentliche und 12
+  monatliche Stände) ändern sich mit: sudo qhost backup settings --help.        
+  Noch kein Stand gelistet. Die Liste füllt sich nach einem Lauf.               
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen

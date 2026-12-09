@@ -270,6 +270,7 @@ func Default() *Registry {
 		func(r *Registry) error { return RegisterSSHActions(r, DefaultSSHHost()) },
 		func(r *Registry) error { return RegisterFirewallActions(r, DefaultFirewallHost()) },
 		func(r *Registry) error { return RegisterFirewallReasonActions(r, DefaultFirewallHost()) },
+		func(r *Registry) error { return RegisterSecurityActions(r, DefaultSecurityHost()) },
 		registerBackupActions,
 		func(r *Registry) error { return RegisterVPNActions(r, DefaultVPNHost()) },
 	} {

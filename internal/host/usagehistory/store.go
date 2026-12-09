@@ -22,7 +22,7 @@ import (
 var migrationFiles embed.FS
 
 // schemaVersion is the number of embedded migrations and so the format number of the file.
-const schemaVersion = 1
+const schemaVersion = 2
 
 // Measurement is the load at one moment. Time is stored in UTC at whole seconds.
 type Measurement struct {

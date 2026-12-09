@@ -16,6 +16,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
 )
 
@@ -28,8 +29,13 @@ const backupLong = "The backups of the host go to targets off the host with rest
 	backuptarget.CredentialDir + " and are never written in plain text; restic runs in a transient systemd unit that\n" +
 	"decrypts them into its private credential folder in memory. Setting up a target shows its key once and sets up\n" +
 	"nothing until you confirm that you saved it: without the key the backups cannot be read once the host is lost.\n" +
-	"Only root and the administrators of the group qhost may use these commands. Backups of a stack before an update\n" +
-	"are a different thing, see 'qhost stack backup'."
+	"enable switches the regular backup on to a target, at the backup place of the schedule: a timer and a service of\n" +
+	"systemd run it, qhost does not; disable, run and settings switch it off, start it now and change its scope and\n" +
+	"retention; status and snapshots show the last result and the snapshots of the last run. The machine key of the vault\n" +
+	"is never in a backup. Restoring an /etc that holds the drop-in " + hostvault.DropInPath + "\n" +
+	"without the key file " + hostvault.MachineKeyPath + " stops the host service from starting: remove that\n" +
+	"drop-in after restoring /etc and before the host service starts.\n" +
+	"Only root and the administrators of the group qhost may use these commands. Backups of a stack before an update are a different thing, see 'qhost stack backup'."
 
 const backupTargetLong = "list reads the list of the targets and needs no sudo for an administrator in the group qhost. add, check,\n" +
 	"show-key and remove run the actions backup.add-target, backup.check-target, backup.show-key and backup.remove-target\n" +
@@ -47,10 +53,10 @@ func init() {
 	})
 }
 
-func newHostBackupCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+func newHostBackupCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
 	group := &cobra.Command{
 		Use:               "backup",
-		Short:             "Set up the targets of the backups of the host",
+		Short:             "Set up the regular backup of the host and its targets",
 		Long:              backupLong,
 		PersistentPreRunE: func(_ *cobra.Command, _ []string) error { return hostEnv.requireAdmin() },
 		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
@@ -65,6 +71,7 @@ func newHostBackupCommand(program *cobracli.Program, secrets *redact.Redactor) *
 		newBackupTargetCheckCommand(program, secrets), newBackupTargetShowKeyCommand(program, secrets),
 		newBackupTargetRemoveCommand(program, secrets))
 	group.AddCommand(target)
+	group.AddCommand(newBackupRegularCommands(program, state, secrets)...)
 	return group
 }
 

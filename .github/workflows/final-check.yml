@@ -43,7 +43,7 @@ jobs:
           - part: e2e-heal
             sections: heal
           - part: e2e-tui
-            sections: tui-sudo access host-key host-tui software packages backups
+            sections: tui-sudo access host-key host-tui host-resources software packages backups
           - part: e2e-docker
             sections: docker docker-stack crowdsec
           - part: e2e-rootless

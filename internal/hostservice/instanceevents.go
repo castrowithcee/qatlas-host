@@ -80,6 +80,10 @@ func (s *server) startNotify(ctx context.Context, cfg Config, secrets *redact.Re
 		s.alerts = w
 		wg.Go(func() { w.run(ctx) })
 	}
+	if s.backup != nil {
+		s.backup.submit = s.notify.submit
+		wg.Go(func() { s.backup.run(ctx) })
+	}
 	wg.Go(func() {
 		if cfg.InstanceEvents != "" {
 			follow, err := notifier.OpenFollowAllow(cfg.StateDir)

@@ -108,6 +108,8 @@ type Plan struct {
 	Leftover []string
 	// Orders are the journal ids of the changes whose order to take them back after a deadline the removal deletes.
 	Orders []string
+	// ContainerFirewall reports that the files of ufw hold the block of the firewall for containers, which goes.
+	ContainerFirewall bool
 	// afterReload are steps that need the units read again first; they follow the daemon-reload.
 	afterReload []Step
 }
@@ -127,7 +129,7 @@ func (p Plan) Commands() []string {
 // Sentence says in plain words what the removal does and what stays.
 func (p Plan) Sentence() string {
 	s := "Remove qhost and the deploy service from this host: both services are stopped and disabled, and the program, " +
-		"the units, the drop-ins of the deploy unit and of the vault key, the files of the automatic updates where set up, the rule of its channel, its drop folder for events and the manpages are deleted."
+		"the units, the drop-ins of the deploy unit and of the vault key, the files of the automatic updates and the timer and service of the regular backup where set up, the rule of its channel, its drop folder for events and the manpages are deleted."
 	deploy := p.removesDeployAccount()
 	if deploy && !p.Purge {
 		s += " The system user and group qhost-deploy of an earlier setup are deleted too."
@@ -166,7 +168,11 @@ func (p Plan) Sentence() string {
 	if len(p.Orders) > 0 {
 		s += " The timers that would take back the changes " + strings.Join(p.Orders, ", ") + " of the journal after their deadline are stopped and deleted. These changes stay as they are and are not taken back any more; their journal entries note that the deadline ended."
 	}
-	return s + keep + " The stack folders, their data and the containers, and the users, their homes and rootless engines are not touched."
+	if p.ContainerFirewall {
+		s += " The rules of the firewall for containers are removed from /etc/ufw/after.rules and /etc/ufw/after6.rules, ufw is reloaded and the chain DOCKER-USER is emptied, so ports that containers publish are reached in front of the rules of ufw again; the ports opened in ufw stay open."
+	}
+	return s + keep + " The backup targets, the settings of the regular backup and the snapshots at the targets stay. " +
+		"The stack folders, their data and the containers, and the users, their homes and rootless engines are not touched."
 }
 
 // Apply carries out the steps in order and stops at the first failure; what ran stays in place, and a repeated
@@ -185,7 +191,7 @@ func (p Plan) Apply(ctx context.Context) error {
 // name (roothelper.OrderFiles), it is the only list of what is deleted.
 // instances are the instances of the host; their paths come from deploysetup.
 func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []string {
-	out := append([]string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir}, autoTargets()...)
+	out := append(append([]string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir}, autoTargets()...), backupUnits()...)
 	out = append(out, tmpfilesPath, channelDir,
 		deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
 		deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
@@ -337,20 +343,17 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 			return Plan{}, err
 		}
 	}
-	if err := h.planDropIns(&plan, &reload, exists, file); err != nil {
-		return Plan{}, err
-	}
-	if err := file(tmpfilesPath); err != nil {
-		return Plan{}, err
-	}
-	if err := h.dir(&plan, channelDir, "rm -r "+channelDir, exists); err != nil {
-		return Plan{}, err
-	}
-	if err := h.planFolders(&plan, instances, exists, file); err != nil {
-		return Plan{}, err
-	}
-	if err := h.planStations(&plan, exists, file); err != nil {
-		return Plan{}, err
+	for _, part := range []func() error{
+		func() error { return h.planDropIns(&plan, &reload, exists, file) },
+		func() error { return file(tmpfilesPath) },
+		func() error { return h.dir(&plan, channelDir, "rm -r "+channelDir, exists) },
+		func() error { return h.planFolders(&plan, instances, exists, file) },
+		func() error { return h.planStations(&plan, exists, file) },
+		func() error { return h.planFirewall(&plan, exists) },
+	} {
+		if err := part(); err != nil {
+			return Plan{}, err
+		}
 	}
 	if len(instances) > 0 {
 		reload = true

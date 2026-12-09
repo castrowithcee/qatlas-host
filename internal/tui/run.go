@@ -64,6 +64,8 @@ type Options struct {
 	HostsReader HostsReader
 	// ControlArea reads whether the purpose area control is on; nil keeps the area hidden.
 	ControlArea func() bool
+	// HostBackups reads the regular backup for the Backups area; nil shows that it cannot be read.
+	HostBackups HostBackupReader
 	// Orders reads the changes that wait for a confirmation before their deadline; nil leaves the notice out.
 	Orders OpenOrders
 }
@@ -137,12 +139,14 @@ func Run(opts Options) error {
 	}
 	m.rebootSrc = readRebootNeeded
 	m.alerts.src = readAlertsFrom(opts.HostAlerts)
+	m.bk.reg.src = readBackupRegularFrom(opts.HostBackups)
 	m.ts.src = readTailscaleSystem
 	m.bk.src = readBackupTargetsSystem
 	m.sw.src = readSoftwareSystem
 	m.nb.src = readNetbirdSystem
 	m.ts.vpn.src = readVPNSystem
 	m.sec.fw.src = readFirewallSystem
+	m.sec.as.src = readAssessSystem
 	if opts.In != nil {
 		// A command that takes the screen over, such as sudo asking for the password, reads the real terminal.
 		m.root.in = opts.In
