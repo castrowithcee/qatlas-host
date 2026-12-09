@@ -184,10 +184,11 @@ const (
 	usageFailAt = 90
 )
 
+// usageSection is the lines of the load, without a title: the section of the overview has it.
 func (m *Model) usageSection(width int) []string {
 	u := &m.ov.usage
 	t := m.text
-	lines := []string{"  " + m.styles.Render(kittui.StyleTitle, t.Lookup(textUsageTitle))}
+	var lines []string
 	switch {
 	case u.cur == nil && u.err != nil:
 		return append(lines, m.wrapped(2, kittui.StyleWarn, t.Lookup(textUsageUnreachable, m.errorText(u.err)), width)...)

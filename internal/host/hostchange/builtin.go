@@ -37,7 +37,7 @@ var builtinSteps = map[string]bool{
 	stepFileRename: true, stepFileCopy: true, stepFileRemove: true, stepFileRemoveCopy: true, stepFileRestoreTree: true,
 	stepStationRemove: true, stepStationInvite: true, stepEndProcesses: true, stepFolderACLEdit: true, stepFolderACLRestore: true,
 	stepFolderACLGroup: true, stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true, stepStackSecrets: true, stepStackRelease: true,
-	stepBackupTarget: true,
+	stepBackupTarget: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true,
 }
 
 // accountLookup resolves the user a built-in step works for.

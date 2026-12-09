@@ -137,12 +137,22 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 	}
 	run := &recipeRun{enableDeploy: enable}
 	var parts []recipePart
+	wroteFile := false
 	for _, s := range rec.Steps {
 		ps, err := a.installParts(rec, s, values, run)
 		if err != nil {
 			return Plan{}, err
 		}
 		parts = append(parts, ps...)
+		switch st := s.(type) {
+		case recipe.File:
+			wroteFile = true
+		case recipe.Service:
+			// A package may start its service while it installs, and enable --now leaves a running one as it is.
+			if wroteFile {
+				parts = append(parts, restartPart(st.Unit))
+			}
+		}
 	}
 	state, err := statePlan(stateSet, rec.Name, versionPackage(rec), func(ctx context.Context) recipeStateInput {
 		return recipeStateInput{Origin: recipe.OriginInstalled, Packages: run.installed, Journal: EntryID(ctx), Settings: values}
@@ -160,7 +170,21 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 		}
 		return nil
 	})
-	return composePlan(describe(rec, "Install", values, "", parts), guard, parts), nil
+	return composePlan(describe(rec, "Install", values, a.clashTail(rec), parts), guard, parts), nil
+}
+
+// clashTail is the notice of the tools that clash with the recipe and are installed, such as Podman next to Docker,
+// shown in the sentence the admin confirms. Nothing is removed. A host that cannot be read shows no notice.
+func (a recipeActions) clashTail(rec recipe.Recipe) string {
+	if a.env.Run == nil {
+		return ""
+	}
+	notices, _ := rec.ClashNotices(context.Background(), pkgReader{a.env})
+	var out []string
+	for _, n := range notices {
+		out = append(out, "Note: "+n.EN)
+	}
+	return strings.Join(out, " ")
 }
 
 func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map[string]string, run *recipeRun) ([]recipePart, error) {
@@ -188,6 +212,10 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		return []recipePart{loginPart(st, values, false)}, nil
 	case recipe.Stack:
 		return a.stackInstallParts(rec, values, run.enableDeploy)
+	case recipe.CrowdSecReader:
+		return []recipePart{readerPart(rec)}, nil
+	case recipe.CrowdSecCollections:
+		return []recipePart{collectionsPart(st, values, true)}, nil
 	}
 	return nil, fmt.Errorf("recipe %s has a step of an unknown kind", rec.Name)
 }
@@ -217,7 +245,7 @@ func fileParts(rec recipe.Recipe, s recipe.Step, backend string, values map[stri
 	}
 	var parts []recipePart
 	for _, f := range files {
-		plan, err := planFileWrite(FileArgs(f.Path), f.Content)
+		plan, err := planFileWriteWith(FileArgs(f.Path), f.Content, captureFileOrMissingFolder)
 		if err != nil {
 			return nil, err
 		}
@@ -225,7 +253,7 @@ func fileParts(rec recipe.Recipe, s recipe.Step, backend string, values map[stri
 		if refuseExisting {
 			capture, path := plan.Capture, f.Path
 			plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
-				if st, err := captureFile(path); err != nil {
+				if st, err := captureFileOrMissingFolder(path); err != nil {
 					return nil, err
 				} else if st.Existed {
 					return nil, Refusef("%s exists already; it belongs to a tool qhost does not lead, so take that over instead", path)
@@ -278,6 +306,8 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 				return Plan{}, err
 			}
 			parts = append(parts, ps...)
+		case recipe.CrowdSecCollections:
+			restarts = append(restarts, collectionsPart(st, values, false))
 		}
 	}
 	run := &recipeRun{}
@@ -330,8 +360,11 @@ func (a recipeActions) removeParts(rec recipe.Recipe, run *recipeRun) ([]recipeP
 	}
 	var parts []recipePart
 	for _, s := range rec.Steps {
-		if _, ok := s.(recipe.TailscaleUp); ok {
+		switch s.(type) {
+		case recipe.TailscaleUp:
 			parts = append(parts, logoutPart(run))
+		case recipe.CrowdSecReader:
+			parts = append(parts, readerRemovePart(rec))
 		}
 	}
 	units := rec.Units()
@@ -365,13 +398,18 @@ func (a recipeActions) planTakeOver(args []string) (Plan, error) {
 	var parts []recipePart
 	tail := "Nothing of the tool itself changes: qhost only records that it leads it from now on."
 	for _, step := range rec.Steps {
-		if m, ok := step.(recipe.Merge); ok {
-			ps, err := mergeParts(rec, m, pkgmgr.BackendName(a.env), values)
+		switch st := step.(type) {
+		case recipe.Merge:
+			ps, err := mergeParts(rec, st, pkgmgr.BackendName(a.env), values)
 			if err != nil {
 				return Plan{}, err
 			}
 			parts = append(parts, ps...)
 			tail = "No package changes and no restart: qhost merges its settings into the configuration file, which they reach at the next restart, and records that it leads the tool from now on."
+		case recipe.CrowdSecReader:
+			// The person hands the tool to qhost, so qhost gets the same read access as after an install.
+			parts = append(parts, readerPart(rec))
+			tail = "Apart from this read access, nothing of the tool itself changes: qhost records that it leads it from now on."
 		}
 	}
 	parts = append(parts, recipePart{partState, state})

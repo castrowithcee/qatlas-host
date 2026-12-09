@@ -253,6 +253,9 @@ var entries = []Entry{
 		"time, program and the system service it ran in. Does not ask the root helper; never a log line.", none),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
+	hostCmd("software.bans", ClassRead, "List the addresses the blocking tools of the recipes block, fail2ban and CrowdSec: tool, jail, address, since and until. "+
+		"fail2ban is read by the root helper, never a log line; CrowdSec from its local API with the read key of qhost, its jail is the scenario or cscli and it has no since. "+
+		"Answers per tool its state: ok, not-installed, not-running, no-read-key or vault-locked.", none, "software bans"),
 	hostCmd("usage.stream", ClassRead, "Stream the load of the host as host.usage reads it: one request answers with one measurement right away "+
 		"and one per interval (2 to 60 seconds, default 5) until the connection closes.",
 		object(nil, props{"interval_seconds": integer()})),
@@ -267,9 +270,13 @@ var entries = []Entry{
 	hostCmd("notify.follow.allowed", ClassRead, "List the rootless instances, by user, that may follow the notification channels of the host.", none),
 	hostCmd("notify.follow.allow", ClassChange, "Put a rootless instance on the list of those that may follow the notification channels of the host, or take it off. The host service reads the events of such an instance only while it is on the list.",
 		object([]string{"user", "allowed"}, props{"user": str(), "allowed": boolean()})),
-	hostCmd("software.secrets.set", ClassChange, "Store secret settings of a software recipe in the vault of the host service. Only the secret settings of registered recipes; "+
-		"the values come from a person on standard input of qhost software install or configure, never from an agent.",
+	hostCmd("software.secrets.set", ClassChange, "Store secrets of a software recipe in the vault of the host service. Only the secret settings of registered recipes, "+
+		"whose values come from a person on standard input of qhost software install or configure, never from an agent, and the keys that a step "+
+		"of a recipe makes on the host as root, such as the read key of CrowdSec.",
 		object([]string{"recipe", "secrets"}, props{"recipe": str(), "secrets": anyObject()})),
+	hostCmd("software.secrets.delete", ClassChange, "Remove secrets of a software recipe from the vault of the host service, by the keys that "+
+		"software.secrets.set takes; one that is not there counts as removed. Removing a recipe and its undo run it as root.",
+		object([]string{"recipe", "keys"}, props{"recipe": str(), "keys": strList()})),
 	hostCmd("vault.status", ClassRead, "Show whether the credentials of the host service lie in a vault, whether it is open or locked and why, "+
 		"whether it opens only by a person, and how many credentials lie unencrypted.", none, "vault status"),
 	hostCmd("vault.setup", ClassChange, "Set up the vault of the host service with the passphrase a person typed, take the credentials of the host "+
@@ -302,6 +309,7 @@ var entries = []Entry{
 	local("host.groups.list", ClassRead, ScopeHost, "List the local groups.", none, "host groups"),
 	local("host.groups.show", ClassRead, ScopeHost, "Show one local group.", nameArg, "host group"),
 	local("host.updates.list", ClassRead, ScopeHost, "List the available software updates, security updates first, with held-back packages, the age of the package list and whether a restart is needed.", none, "host updates"),
+	local("host.firewall", ClassRead, ScopeHost, "Show the firewall of the host, whether qhost can lead it or only assesses it, and the listening and Docker-published ports with their origin and whether the firewall lets them through. The rules need root; without root the answer says so.", none, "host firewall"),
 	local("software.list", ClassRead, ScopeHost, "List the software recipes with what is on this host: missing, partly there, foreign (there but not led by qhost), installed or taken over, and the installed versions.", none, "software list"),
 	local("software.show", ClassRead, ScopeHost, "Show one software recipe with its packages, files, services, settings and what is on this host. A secret setting never shows a value.", nameArg, "software show"),
 	local("host.folder.show", ClassRead, ScopeHost, "Show owner, group and permissions of a folder or file.", pathArg, "host folder"),
@@ -326,6 +334,9 @@ var entries = []Entry{
 		object([]string{"recipe"}, props{"recipe": str()}), "software remove"),
 	local("software.take-over", ClassRoot, ScopeHost, "Record that qhost leads a tool that is already there, as the action recipe.take-over of host.apply.",
 		recipeArg, "software take-over"),
+	local("software.unban", ClassRoot, ScopeHost, "Lift the ban of one address in fail2ban (with the jail, as the action fail2ban.unban of host.apply) or in CrowdSec "+
+		"(without a jail, as the action crowdsec.unban; a single address, not a range). Tool, jail and address as shown by software.bans.",
+		object([]string{"tool", "address"}, props{"tool": str(), "jail": str(), "address": str()}), "software unban"),
 	local("backup.target.list", ClassRead, ScopeHost, "List the targets of the backups of the host with kind, repository and the files of their encrypted key and access. It holds no secret.", none, "backup target list"),
 	local("backup.target.check", ClassRoot, ScopeHost, "Check a backup target, as the action backup.check-target of host.apply: free space where the target has one, and that restic opens the repository with its key.",
 		nameArg, "backup target check"),

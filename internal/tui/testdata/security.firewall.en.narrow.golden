@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ▤ Deployment   ⚙ Platform     
+>  SSH  (Firewall)                                                              
+────────────────────────────────────────────────────────────────────────────────
+╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
+│ Firewall: ufw                                                                │
+│ Who leads it: qhost can lead it                                              │
+│ Rules: not read, they need root                                              │
+│ Docker uses: iptables                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  The deploy service of the rootless:alice engine could not be asked (connection
+  refused), so its container ports are not shown.                               
+  Containers of Docker engines without a deploy service are not read.           
+  Whether the firewall lets a port through is unknown: its rules can be read as 
+  root only. Press r, qhost shows the exact command, sudo qhost host firewall,  
+  and runs it only after you confirm. You can run it yourself in another        
+  terminal as well. It only reads, nothing is changed.                          
+╭─ Ports that can be reached ────────────────────────────────────────────── 2 ─╮
+│ 22/tcp    0.0.0.0         host: sshd (root)  unknown                         │
+│ 8080/tcp  0.0.0.0         container web (docker)  unknown                    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                
+                                                                                
+m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose

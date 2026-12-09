@@ -89,8 +89,8 @@ base_from='debian:12 debian:12-slim registry:2'
 # the Rocky hosts, which need their own deps run.
 host_os=${E2E_HOST:-debian}
 case $host_os in
-debian) host_target=host host_target_args= ca_dir=/usr/local/share/ca-certificates ca_update=update-ca-certificates ;;
-rocky9 | rocky10) host_target=host-rocky host_target_args="--build-arg ROCKY=${host_os#rocky}" ca_dir=/etc/pki/ca-trust/source/anchors ca_update=update-ca-trust ;;
+debian) host_target=host nodocker_target=host-nodocker host_target_args= ca_dir=/usr/local/share/ca-certificates ca_update=update-ca-certificates ;;
+rocky9 | rocky10) host_target=host-rocky nodocker_target=host-rocky-nodocker host_target_args="--build-arg ROCKY=${host_os#rocky}" ca_dir=/etc/pki/ca-trust/source/anchors ca_update=update-ca-trust ;;
 *) printf 'e2e: unknown E2E_HOST %s; use debian, rocky9 or rocky10\n' "$host_os" >&2; exit 1 ;;
 esac
 case $host_os in rocky*) base_from="$base_from rockylinux/rockylinux:${host_os#rocky}" ;; esac
@@ -244,11 +244,9 @@ deps() {
 	# deps builds the host of E2E_HOST only, so a part of the final check pays for the host it runs on.
 	docker build -q --target "$host_target" $host_target_args -t "$(host_image)" - <"$here/base.Dockerfile" >/dev/null ||
 		fail "building the base image of the host $host_os failed"
-	# The host without Docker is made for the section docker, which runs on the Debian host only.
-	if [ "$host_os" = debian ]; then
-		docker build -q --target host-nodocker -t "$(base_image debian-nodocker)" - <"$here/base.Dockerfile" >/dev/null ||
-			fail 'building the base image of the host without Docker failed'
-	fi
+	# The host without Docker is made for the section docker.
+	docker build -q --target "$nodocker_target" $host_target_args -t "$(base_image "$host_os-nodocker")" - <"$here/base.Dockerfile" >/dev/null ||
+		fail 'building the base image of the host without Docker failed'
 	for target in git skopeo; do
 		docker build -q --target "$target" -t "$(base_image "$target")" - <"$here/base.Dockerfile" >/dev/null ||
 			fail "building the base image $target failed"
@@ -271,9 +269,7 @@ old_modules() {
 }
 
 require_base() {
-	nodocker=
-	[ "$host_os" != debian ] || nodocker=$(base_image debian-nodocker)
-	for image in $base_from $(host_image) $nodocker $(base_image git) $(base_image skopeo); do
+	for image in $base_from $(host_image) $(base_image "$host_os-nodocker") $(base_image git) $(base_image skopeo); do
 		docker image inspect "$image" >/dev/null 2>&1 || fail "the base image $image is missing; run: e2e/run.sh deps"
 	done
 }
@@ -299,7 +295,7 @@ make_keys_and_certs() {
 	openssl req -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
 		-subj "/CN=$prefix helper services" -keyout "$ca/server.key" -out "$work/keys/server.csr" 2>/dev/null
 	cat >"$work/keys/server.ext" <<EXT
-subjectAltName = DNS:registry.$domain, DNS:private.$domain, DNS:hooks.$domain, DNS:mail.$domain, DNS:releases.$domain, DNS:api.github.com, DNS:github.com, DNS:download.docker.com
+subjectAltName = DNS:registry.$domain, DNS:private.$domain, DNS:hooks.$domain, DNS:mail.$domain, DNS:releases.$domain, DNS:api.github.com, DNS:github.com, DNS:download.docker.com, DNS:packagecloud.io, DNS:cdn-hub.crowdsec.net, DNS:hub-data.crowdsec.net, DNS:version.crowdsec.net
 extendedKeyUsage = serverAuth
 EXT
 	openssl x509 -req -in "$work/keys/server.csr" -CA "$ca/ca.crt" -CAkey "$work/keys/ca.key" -CAcreateserial \

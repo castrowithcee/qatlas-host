@@ -33,7 +33,9 @@ host-tui       scenario_tui_network
 host-tui       scenario_ssh_harden
 software       scenario_software
 docker         scenario_docker
-docker         scenario_software_stack
+docker-stack   scenario_software_stack
+fail2ban       scenario_fail2ban
+crowdsec       scenario_crowdsec
 instance       scenario_rootless_instance
 instance       scenario_service_log
 deploy         bind_source
@@ -56,6 +58,7 @@ heal           scenario_repair_attempt
 heal           scenario_container_monitor
 heal           scenario_repair_second
 access         scenario_deploy_audit
+access         scenario_firewall_ports
 access         scenario_grants
 access         scenario_grant_proposal
 tui-sudo       scenario_tui_sudo
@@ -130,6 +133,9 @@ packages       install
 host-tui       install
 software       install
 docker         install
+docker-stack   install
+fail2ban       install
+crowdsec       install
 instance       install
 deploy         base instance
 proxy-network  deploy
@@ -159,6 +165,7 @@ scenario_rhel='
 install
 packages
 software
+docker
 '
 
 # scenario_sections prints the names of all sections.

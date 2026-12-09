@@ -193,6 +193,11 @@ type fileState struct {
 }
 
 func planFileWrite(args []string, content []byte) (Plan, error) {
+	return planFileWriteWith(args, content, captureFile)
+}
+
+// planFileWriteWith plans a write whose before-state comes from capture.
+func planFileWriteWith(args []string, content []byte, capture func(string) (fileState, error)) (Plan, error) {
 	path, system, err := fileTarget(ActionFileWrite, args, "a wrong file there can stop services or keep the host from starting")
 	if err != nil {
 		return Plan{}, err
@@ -220,7 +225,7 @@ func planFileWrite(args []string, content []byte) (Plan, error) {
 		PartialSteps: true,
 		Redact:       [][]byte{content},
 		Capture: func(context.Context) (json.RawMessage, error) {
-			st, err := captureFile(path)
+			st, err := capture(path)
 			if err != nil {
 				return nil, err
 			}
@@ -266,6 +271,16 @@ func captureFile(path string) (fileState, error) {
 		return fileState{}, Refusef("%s holds binary content and is not written here", path)
 	}
 	return fileState{Path: path, Existed: true, Content: data, Meta: &meta}, nil
+}
+
+// captureFileOrMissingFolder is captureFile where an absent folder means an absent file: an earlier part of
+// the same plan may still create the folder, and the write itself fails if it does not exist by then.
+func captureFileOrMissingFolder(path string) (fileState, error) {
+	st, err := captureFile(path)
+	if errors.As(err, new(missingFolderError)) {
+		return fileState{Path: path}, nil
+	}
+	return st, err
 }
 
 // resultOf reads the file as it is now.

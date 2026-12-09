@@ -45,6 +45,7 @@ var commandClasses = map[string]control.Class{
 	control.HostAuthEventsCommand:           control.ClassRead,
 	control.HostAlertsCommand:               control.ClassRead,
 	control.HostSSHKeysCommand:              control.ClassRead,
+	control.HostSoftwareBansCommand:         control.ClassRead,
 	control.ProposalApproveCommand:          control.ClassChange,
 	control.ProposalRejectCommand:           control.ClassChange,
 	control.ProposalResultCommand:           control.ClassChange,
@@ -63,6 +64,7 @@ var commandClasses = map[string]control.Class{
 	control.VaultPassphraseCommand:          control.ClassChange,
 	control.VaultRecoveryCommand:            control.ClassChange,
 	control.SoftwareSecretsSetCommand:       control.ClassChange,
+	control.SoftwareSecretsDeleteCommand:    control.ClassChange,
 }
 
 func TestEveryCommandIsClassifiedWithTheHostScope(t *testing.T) {

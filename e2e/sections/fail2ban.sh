@@ -1,0 +1,152 @@
+#!/bin/sh
+# Section fail2ban: the recipe fail2ban with the packages of the local package source (see base.Dockerfile). A
+# fail2ban installed by hand is foreign: software list and show name it so, software bans reads it, and software
+# install refuses it and leaves /etc/fail2ban as it was. Installed with sudo, fail2ban runs with the file of qhost,
+# and failed SSH logins from a second container of the test network get its address banned in the nftables table of
+# fail2ban and in no other rule; a login from the host itself would never count (ignoreip and ignoreself). qhost
+# software bans lists the ban without sudo; sudo qhost software unban fail2ban changes nothing without --confirm, lifts the
+# ban with it as a journal entry, and the undo bans the address again. Removing the recipe ends the section, and
+# what the packages leave is purged, so the host has the packages it had before.
+# Debian only: on the RHEL family fail2ban comes from EPEL, which the local package source does not hold.
+# Needs install: the host service, the release and the journal of the host changes. The root helper, which alone
+# reads the bans, comes with an update only; the section sets it up with the repair of the doctor. It uses the
+# helpers of the section software.
+# Sourced by run.sh; defines only functions and constants.
+
+# f2b_known prints the packages that dpkg knows on the host, installed or with configuration files left, sorted.
+f2b_known() {
+	docker exec "$host" dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | awk '$1 != "un" { print $2 }' | sort
+}
+
+# f2b_purge purges every package that dpkg knows now but did not at the start of the section, and the files of
+# fail2ban that no package owns.
+f2b_purge() {
+	f2b_extra=$(f2b_known | comm -13 "$work/fail2ban-packages" -)
+	if [ -n "$f2b_extra" ]; then
+		# The names go unquoted on purpose: one argument per package.
+		docker exec "$host" env DEBIAN_FRONTEND=noninteractive apt-get purge -y -q $f2b_extra >/dev/null || return 1
+	fi
+	docker exec "$host" rm -rf /etc/fail2ban /var/lib/fail2ban
+}
+
+# f2b_etc_sum prints one checksum over the names, modes and contents of everything in /etc/fail2ban.
+f2b_etc_sum() {
+	docker exec "$host" sh -c 'cd /etc/fail2ban && find . -printf "%p %m\n" | sort && find . -type f -exec sha256sum {} + | sort' |
+		sha256sum | cut -d ' ' -f 1
+}
+
+# f2b_failed_login makes one SSH login from the client container fail: an unknown user without a key, which sshd
+# logs as "Invalid user ... from <address>", a line the filter sshd of fail2ban counts.
+f2b_failed_login() {
+	docker exec "$f2b_client" ssh -o BatchMode=yes -o PubkeyAuthentication=no -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 "e2e-f2b-nobody@$host" true >/dev/null 2>&1 || true
+}
+
+# f2b_banned succeeds when fail2ban itself bans the address $1 in the jail sshd.
+f2b_banned() {
+	docker exec "$host" fail2ban-client get sshd banip | grep -qFw "$1"
+}
+
+# f2b_bans prints the bans that qhost software bans reads without sudo, as JSON with every space and line break removed.
+f2b_bans() {
+	out=$(as_admin 'qhost --output json software bans 2>&1') || fail "qhost software bans failed: $out"
+	printf '%s' "$out" | tr -d ' \n'
+}
+
+# f2b_lists succeeds when the bans $1, as f2b_bans prints them, hold the address $2 as a ban of fail2ban in the jail
+# sshd. The bans are read by the caller, so that a failed read ends the section and never passes as no ban.
+f2b_lists() {
+	printf '%s' "$1" | grep -qF "\"tool\":\"fail2ban\",\"jail\":\"sshd\",\"address\":\"$2\""
+}
+
+# scenario_fail2ban runs the section; see its head.
+scenario_fail2ban() {
+	f2b_client=$prefix-fail2ban-client
+	step 'the root helper is set up the way an update sets it up, and sshd runs'
+	out=$(as_admin 'sudo qhost doctor --fix helper-unit.content --confirm --yes 2>&1') || true
+	[ "$(docker exec "$host" systemctl is-active qhost-helper.socket)" = active ] || fail "the doctor did not set up the root helper: $out"
+	wait_for 'sshd to run' 30 docker exec "$host" systemctl is-active --quiet ssh
+	f2b_known >"$work/fail2ban-packages"
+	packages_provide_updates || fail 'cannot refresh the local package source'
+
+	step 'a fail2ban installed by hand is foreign: list and show name it so, bans reads it, install refuses it and changes nothing'
+	docker exec "$host" env DEBIAN_FRONTEND=noninteractive apt-get install -y -q fail2ban python3-systemd nftables >/dev/null ||
+		fail 'cannot install fail2ban by hand from the local package source'
+	f2b_sum=$(f2b_etc_sum)
+	[ "$(software_status fail2ban)" = foreign ] || fail "software list shows $(software_status fail2ban) for a fail2ban that qhost did not install, want foreign"
+	out=$(as_admin 'qhost --output json software show fail2ban 2>&1') || fail "qhost software show fail2ban failed: $out"
+	[ "$(json_value "$(printf '%s' "$out" | tr -d ' \n')" status)" = foreign ] || fail "software show does not name fail2ban foreign: $out"
+	out=$(as_admin 'qhost --output json software bans 2>&1') || fail "qhost software bans failed with a foreign fail2ban: $out"
+	if out=$(as_admin 'sudo qhost software install fail2ban --confirm 2>&1'); then fail "software install took over a foreign fail2ban: $out"; fi
+	printf '%s' "$out" | grep -q 'take it over' || fail "the refused software install does not point to take-over: $out"
+	[ "$(f2b_etc_sum)" = "$f2b_sum" ] || fail 'the refused software install changed /etc/fail2ban'
+	docker exec "$host" test ! -e /etc/qhost/recipes.json || fail 'the refused software install wrote the state file'
+	f2b_purge || fail 'cannot purge the fail2ban installed by hand'
+
+	step 'sudo qhost software install runs fail2ban with the file of qhost: the nftables action and the journal of the system'
+	flat=$(software_apply install fail2ban maxretry=3 bantime=5m)
+	[ -n "$(json_value "$flat" journal_id)" ] || fail "software install reports no journal entry: $flat"
+	[ "$(docker exec "$host" systemctl is-active fail2ban)" = active ] || fail 'fail2ban does not run after software install'
+	conf=$(docker exec "$host" cat /etc/fail2ban/jail.d/qhost.local) || fail 'software install did not write jail.d/qhost.local'
+	for want in '[sshd]' 'enabled = true' 'banaction = nftables-multiport' 'backend = systemd' 'bantime = 5m' 'maxretry = 3' \
+		'ignoreip = 127.0.0.1/8 ::1'; do
+		printf '%s\n' "$conf" | grep -qxF "$want" || fail "jail.d/qhost.local lacks the line '$want': $conf"
+	done
+	[ "$(software_status fail2ban)" = installed ] || fail "software list shows $(software_status fail2ban) after software install, want installed"
+	wait_for 'the jail sshd' 30 docker exec "$host" fail2ban-client status sshd
+	out=$(docker exec "$host" fail2ban-client get sshd actions 2>&1)
+	printf '%s\n' "$out" | grep -qx 'nftables-multiport' || fail "the jail sshd does not ban with nftables-multiport: $out"
+	[ "$(docker exec "$host" fail2ban-client get sshd maxretry)" = 3 ] || fail 'the jail sshd does not take maxretry from the file of qhost'
+
+	step 'failed SSH logins from another container of the test network get its address banned'
+	docker run -d --name "$f2b_client" --label "$label" --network "$net" "$(host_image)" sleep infinity >/dev/null ||
+		fail 'cannot start the client container'
+	f2b_ip=$(docker inspect -f "{{(index .NetworkSettings.Networks \"$net\").IPAddress}}" "$f2b_client")
+	[ -n "$f2b_ip" ] || fail 'the client container has no address in the test network'
+	for _ in 1 2 3; do f2b_failed_login; done
+	if ! (wait_for "the ban of $f2b_ip" 30 f2b_banned "$f2b_ip"); then
+		fail "fail2ban did not ban $f2b_ip: $(docker exec "$host" sh -c 'fail2ban-client status sshd; journalctl _COMM=sshd -n 10 --no-pager -o cat' 2>&1)"
+	fi
+
+	step 'qhost software bans lists the ban without sudo, and it stands in the nftables table of fail2ban only'
+	flat=$(f2b_bans)
+	f2b_lists "$flat" "$f2b_ip" || fail "qhost software bans does not list $f2b_ip in the jail sshd: $flat"
+	rules=$(docker exec "$host" nft list ruleset) || fail 'cannot read the nftables rules'
+	printf '%s\n' "$rules" | awk '/^table inet f2b-table /,/^}/' | grep -qFw "$f2b_ip" ||
+		fail "the nftables table f2b-table does not hold $f2b_ip: $rules"
+	if printf '%s\n' "$rules" | awk '/^table inet f2b-table /{ skip = 1 } !skip; /^}/{ skip = 0 }' | grep -qFw "$f2b_ip"; then
+		fail "an nftables rule outside the table f2b-table names $f2b_ip: $rules"
+	fi
+	if docker exec "$host" iptables-save 2>/dev/null | grep -qFw "$f2b_ip"; then fail "an iptables rule names $f2b_ip"; fi
+
+	step 'sudo qhost software unban fail2ban changes nothing without --confirm, lifts the ban with it, and the undo bans the address again'
+	if out=$(as_admin "sudo qhost software unban fail2ban sshd $f2b_ip 2>&1"); then
+		fail "software unban without --confirm succeeded: $out"
+	else
+		rc=$?
+		[ "$rc" -eq 2 ] || fail "software unban without --confirm ended with the code $rc, want 2: $out"
+	fi
+	f2b_banned "$f2b_ip" || fail 'software unban without --confirm lifted the ban'
+	flat=$(software_apply unban fail2ban sshd "$f2b_ip")
+	unban_id=$(json_value "$flat" journal_id)
+	[ -n "$unban_id" ] || fail "software unban reports no journal entry: $flat"
+	software_journal_has "$unban_id" fail2ban.unban
+	flat=$(f2b_bans)
+	if f2b_lists "$flat" "$f2b_ip"; then fail "qhost software bans still lists $f2b_ip after the unban: $flat"; fi
+	out=$(as_admin "sudo qhost --output json host undo $unban_id --confirm 2>&1") || fail "undo of software unban failed: $out"
+	flat=$(f2b_bans)
+	f2b_lists "$flat" "$f2b_ip" || fail "the undo of software unban did not ban $f2b_ip again: $flat"
+	software_apply unban fail2ban sshd "$f2b_ip" >/dev/null
+	if f2b_banned "$f2b_ip"; then fail "$f2b_ip is still banned after the second unban"; fi
+
+	step 'sudo qhost software remove removes the packages qhost installed'
+	software_apply remove fail2ban >/dev/null
+	for pkg in fail2ban python3-systemd nftables; do
+		grep -qx "$pkg" "$work/fail2ban-packages" || [ -z "$(package_version "$pkg")" ] || fail "$pkg is still installed after software remove"
+	done
+	docker rm -f "$f2b_client" >/dev/null || fail 'cannot remove the client container'
+	f2b_purge || fail 'cannot purge what the packages of fail2ban left'
+	docker exec "$host" rm -f /etc/qhost/recipes.json
+	packages_reset_updates || fail 'cannot reset the package source'
+	log "scenario: fail2ban banned $f2b_ip after failed SSH logins; the unban $unban_id and its undo are journaled"
+}

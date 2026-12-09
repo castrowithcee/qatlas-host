@@ -32,9 +32,10 @@ jobs:
       matrix:
         # Every section of scenario_register in e2e/sections.sh must be in a part; TestFinalCheckCoverage
         # enforces it. Cut by local run time: first-setup ~15 min, heal ~12, the others up to 9; proxy-network
-        # has a part of its own so that no other part grows. A part with host runs on the simulated Rocky Linux
-        # host of that release and only sections of scenario_rhel; the test needs every one of them on both
-        # releases.
+        # has a part of its own so that no other part grows, and fail2ban, which needs only install, joins it.
+        # crowdsec, a few minutes, joins docker as the other recipe from a vendor package source that the fakes
+        # serve. A part with host runs on the simulated Rocky Linux host of that release and only sections of
+        # scenario_rhel; the test needs every one of them on both releases.
         include:
           - part: unit
           - part: e2e-first-setup
@@ -44,23 +45,23 @@ jobs:
           - part: e2e-tui
             sections: tui-sudo access host-key host-tui software packages backups
           - part: e2e-docker
-            sections: docker
+            sections: docker docker-stack crowdsec
           - part: e2e-rootless
             sections: rootless tui-proposals
           - part: e2e-sources
             sections: source-git
           - part: e2e-proxy-network
-            sections: proxy-network
+            sections: proxy-network fail2ban
           - part: e2e-selfupdate
             sections: selfupdate control uninstall
           - part: e2e-old-release
             sections: old-release
           - part: e2e-rocky9
             host: rocky9
-            sections: install packages software
+            sections: install packages software docker
           - part: e2e-rocky10
             host: rocky10
-            sections: install packages software
+            sections: install packages software docker
           - part: acceptance
     steps:
       # Full history: deps and the section old-release build the old releases from their tags.

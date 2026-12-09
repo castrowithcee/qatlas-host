@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
@@ -135,5 +136,39 @@ func TestAuthEventsRefuseABadTimeAndCutLongLists(t *testing.T) {
 	}
 	if err := e.do(control.HostAuthEventsCommand, nil, &res); err != nil || len(res.Events) != maxHelperEvents || !res.Truncated {
 		t.Errorf("events = %d truncated %v, %v", len(res.Events), res.Truncated, err)
+	}
+}
+
+func TestSoftwareBansGoThroughTheHelperAndAreLoggedUnderTheirTask(t *testing.T) {
+	socket, seen := fakeHelper(t, result(t, roothelper.Fail2banBans{State: roothelper.Fail2banOK, Skipped: 1, Bans: []roothelper.Ban{
+		{Jail: "sshd", Address: "198.51.100.2", Since: time.Unix(1767312000, 0).UTC()},
+		{Jail: "demo\x1b[31m", Address: "192.0.2.7", Since: time.Unix(1767312000, 0).UTC()}}}))
+	e := startHelper(t, socket)
+	var res control.SoftwareBansResult
+	if err := e.do(control.HostSoftwareBansCommand, nil, &res); err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Tools) != 2 || res.Tools[0] != (control.SoftwareBanTool{Tool: "fail2ban", State: control.BanStateOK}) ||
+		res.Tools[1] != (control.SoftwareBanTool{Tool: "crowdsec", State: control.BanStateNotInstalled}) ||
+		len(res.Bans) != 2 || res.Bans[0].Jail != "demo?[31m" || res.Bans[1].Address != "198.51.100.2" || res.Bans[1].Tool != "fail2ban" || res.Skipped != 1 {
+		t.Fatalf("result = %+v", res)
+	}
+	if req := <-seen; req.Task != roothelper.TaskFail2banBans {
+		t.Errorf("request = %s", req.Task)
+	}
+	if got := e.entries(t); len(got) != 1 || got[0].Entry.Action != auditlog.OperationHelperFail2banBans {
+		t.Fatalf("log = %+v", got)
+	}
+	if err := e.do(control.HostSoftwareBansCommand, map[string]string{"jail": "sshd"}, &res); err == nil {
+		t.Error("arguments were accepted")
+	}
+}
+
+func TestSoftwareBansNameAToolThatIsNotThere(t *testing.T) {
+	socket, _ := fakeHelper(t, result(t, roothelper.Fail2banBans{State: roothelper.Fail2banNotInstalled}))
+	e := startHelper(t, socket)
+	var res control.SoftwareBansResult
+	if err := e.do(control.HostSoftwareBansCommand, nil, &res); err != nil || res.Tools[0].State != control.BanStateNotInstalled || len(res.Bans) != 0 {
+		t.Errorf("result = %+v, %v", res, err)
 	}
 }

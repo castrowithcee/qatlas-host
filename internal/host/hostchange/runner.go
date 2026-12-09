@@ -55,6 +55,9 @@ type Runner struct {
 	// OrderRevert sets up the order that takes back the change of a journal id at the given time; a change with a
 	// deadline is refused without it.
 	OrderRevert func(ctx context.Context, journalID string, at time.Time) error
+	// Vault is the vault of the host service for the secrets that recipe steps make on the host; nil where this
+	// program cannot reach the host service, and a step that needs it then refuses.
+	Vault RecipeVault
 	// Live receives the output of the commands of a plan that asks for it (Plan.Live) while they run; nil
 	// keeps the output out of sight, as for every other plan.
 	Live io.Writer
@@ -212,7 +215,7 @@ func (r *Runner) run(ctx context.Context, j job) (Result, error) {
 }
 
 func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
-	ctx = withActor(ctx, r.SudoUID)
+	ctx = withRecipeVault(withActor(ctx, r.SudoUID), r.Vault)
 	for _, c := range j.plan.Commands {
 		if err := validateCommand(c); err != nil {
 			return Result{}, err

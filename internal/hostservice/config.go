@@ -77,4 +77,7 @@ type Config struct {
 	vaultWorkFactor int
 	// recipes replaces the recipes of this build. Tests set it.
 	recipes *recipe.Registry
+	// recipeState and cscliPath are the state file of the recipes and the program cscli, whose presence tells a
+	// CrowdSec that qhost does not lead; empty means recipe.StatePath and /usr/bin/cscli. Tests set them.
+	recipeState, cscliPath string
 }

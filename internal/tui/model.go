@@ -216,7 +216,7 @@ type Model struct {
 	autoSrc    func(context.Context) (pkgmgr.AutoUpdates, error) // the automatic updates of the host; nil reads the real ones
 	rebootSrc  func() (pkgmgr.Reboot, error)                     // whether the host needs a restart, for the Overview; nil in tests
 	reboot     rebootState
-	sec        securityState // the SSH settings of the Security area
+	sec        securityState // the pages of the Security area
 	alerts     alertState    // the failed services and the kills for lack of memory for the Overview
 	ts         tailscaleState
 	bk         backupState // the targets of the Backups area
@@ -270,7 +270,7 @@ func newModel(c config) (*Model, error) {
 	}
 	m := &Model{ctx: c.ctx, backend: c.backend, folders: c.folders, deploy: c.deploy, keys: keys, text: text, lang: c.lang,
 		prefs: c.prefs, savePrefs: c.savePrefs,
-		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaOverview,
+		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaOverview, sec: securityState{page: secSSH},
 		tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]stackRow{},
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
@@ -977,7 +977,7 @@ func (m *Model) zones() []kittui.FocusZone {
 		return m.set.form.pageZones()
 	case m.formShown():
 		return []kittui.FocusZone{kittui.ZoneForm}
-	case m.area == areaOverview, m.area == areaSecurity, m.area == areaNetwork, m.area == areaBackups:
+	case m.area == areaOverview, m.area == areaNetwork, m.area == areaBackups:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
 	case m.clogShown(), m.doctorShown():
 	case m.area == areaDetail && m.pick == nil:
@@ -1254,7 +1254,7 @@ func (m *Model) render() string {
 		// answers of its footer.
 		targets = nil
 		if m.modal.sheet() {
-			targets = answerTargets(m.modal.dialog, frameTargets)
+			targets = answerTargets(m.modal.dialog.Hints(), frameTargets)
 		}
 	}
 	if m.modal != nil && !m.modal.sheet() {
@@ -1271,7 +1271,7 @@ func (m *Model) render() string {
 			spec.Workspace, wt = m.modal.dialog.View(m.styles, room.Width, room.Height)
 			var ft []kittui.Target
 			view, ft = m.frame().Render(m.styles, spec)
-			targets = append(kittui.OffsetTargets(wt, room.X, room.Y), answerTargets(m.modal.dialog, ft)...)
+			targets = append(kittui.OffsetTargets(wt, room.X, room.Y), answerTargets(m.modal.dialog.Hints(), ft)...)
 		}
 	}
 	if lv := m.filteringLogView(); lv != nil {
@@ -1285,8 +1285,9 @@ func (m *Model) render() string {
 			room = m.frame().Workspace(spec)
 			var wt []kittui.Target
 			spec.Workspace, wt = m.helpPart().View(m.styles, room.Width, room.Height)
-			view, _ = m.frame().Render(m.styles, spec)
-			targets = kittui.OffsetTargets(wt, room.X, room.Y)
+			var ft []kittui.Target
+			view, ft = m.frame().Render(m.styles, spec)
+			targets = append(kittui.OffsetTargets(wt, room.X, room.Y), answerTargets(m.helpPart().Hints(), ft)...)
 		}
 	}
 	if m.modal == nil && m.filteringLogView() == nil && !m.helpOpen {
@@ -1376,6 +1377,8 @@ func (m *Model) activeTab() kittui.TabID {
 		return kittui.TabID(areaStacks)
 	case areaSettings:
 		return kittui.TabID(m.set.page)
+	case areaSecurity:
+		return kittui.TabID(m.sec.page)
 	case areaOverview:
 		return ""
 	}

@@ -31,7 +31,7 @@ const codeChangeRefused output.Code = "change-refused"
 // replace it so that no real change is made.
 var changeEnv = changeEnvironment{
 	registry: hostchange.Default, exec: hostchange.SystemExecutor{},
-	journalDir: hostchange.DefaultJournalDir, now: time.Now, sudoUID: sudoUID, record: recordChange,
+	journalDir: hostchange.DefaultJournalDir, now: time.Now, sudoUID: sudoUID, record: recordChange, vault: hostRecipeVault{},
 	unitDir: roothelper.DefaultUnitDir, stampDir: roothelper.DefaultStampDir, loginStart: callerLoginStart,
 }
 
@@ -46,6 +46,8 @@ type changeEnvironment struct {
 	sudoUID func() int
 	// record hands a finished change to the action log of the host service.
 	record hostchange.Recorder
+	// vault takes the secrets that recipe steps make on the host to the vault of the host service.
+	vault hostchange.RecipeVault
 	// shell runs the free commands of 'proposal run'; nil means the system shell.
 	shell hostchange.ShellExecutor
 	// unitDir holds the orders that take a change back after its deadline, stampDir the stamps of their timers.
@@ -80,7 +82,7 @@ func (e changeEnvironment) liveRunner(j *hostchange.Journal, w io.Writer) *hostc
 
 func (e changeEnvironment) runner(j *hostchange.Journal) *hostchange.Runner {
 	return &hostchange.Runner{
-		Registry: e.registry(), Journal: j, Exec: e.exec, Now: e.now, SudoUID: e.sudoUID(), Record: e.record,
+		Registry: e.registry(), Journal: j, Exec: e.exec, Now: e.now, SudoUID: e.sudoUID(), Record: e.record, Vault: e.vault,
 		OrderRevert: e.orders().Add,
 	}
 }

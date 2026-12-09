@@ -3,8 +3,8 @@
 // changes anything, checks the result, and restores the previous state when the change or its check fails.
 // Default registers the production actions: the user actions of users.go, the folder action of folder.go and
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
-// actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the
-// restart of reboot.go and the backup target actions of backup_targets.go.
+// actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the ban
+// action of fail2ban.go, the restart of reboot.go and the backup target actions of backup_targets.go.
 package hostchange
 
 import (
@@ -273,6 +273,12 @@ func Default() *Registry {
 		panic(err)
 	}
 	if err := registerTmuxConfigAction(r, DefaultUserHost().Accounts); err != nil {
+		panic(err)
+	}
+	if err := registerFail2banActions(r); err != nil {
+		panic(err)
+	}
+	if err := registerCrowdSecActions(r); err != nil {
 		panic(err)
 	}
 	if err := registerRebootAction(r); err != nil {

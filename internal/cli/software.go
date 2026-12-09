@@ -80,8 +80,8 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 		Use:   "software",
 		Short: "List, install, set up, remove and take over the tools of the recipes",
 		Long: "A recipe installs and sets up one tool from fixed steps: packages, files from a template, a service and a\n" +
-			"check. The commands list and show read the host live and change nothing; install, configure, remove and\n" +
-			"take-over change it as root. Each shows the sentence and the exact commands first and changes nothing\n" +
+			"check. The commands list, show and bans read the host live and change nothing; install, configure, remove,\n" +
+			"take-over and unban change it as root. Each shows the sentence and the exact commands first and changes nothing\n" +
 			"without --confirm (exit code 2), and each is a journal entry that 'sudo qhost host undo' takes back.\n" +
 			"install installs only the missing packages, configure writes the files again with new settings, remove\n" +
 			"removes only the packages qhost installed, and take-over only records that qhost leads a tool that is\n" +
@@ -92,7 +92,8 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 		PersistentPreRunE: func(_ *cobra.Command, _ []string) error { return hostEnv.requireAdmin() },
 		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
-	cmd.AddCommand(newSoftwareListCommand(program), newSoftwareShowCommand(program),
+	cmd.AddCommand(newSoftwareListCommand(program), newSoftwareShowCommand(program), newSoftwareBansCommand(program, state),
+		newSoftwareUnbanCommand(program, secrets),
 		newSoftwareChangeCommand(program, state, secrets, "install", hostchange.ActionRecipeInstall, true,
 			"Install the tool of a recipe and set it up (needs root)"),
 		newSoftwareChangeCommand(program, state, secrets, "configure", hostchange.ActionRecipeConfigure, true,
@@ -151,6 +152,14 @@ func versionList(d recipe.Detection) []string {
 	return out
 }
 
+func noticeList(d recipe.Detection) []string {
+	out := make([]string, 0, len(d.Notices))
+	for _, n := range d.Notices {
+		out = append(out, n.EN)
+	}
+	return out
+}
+
 func newSoftwareShowCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{
 		Use:   "show <recipe>",
@@ -195,6 +204,7 @@ func softwareShow(ctx context.Context, f output.Format, name string) (output.Obj
 		{Name: "packages", Value: listValue(f, rec.Packages())},
 		{Name: "installable", Value: be == "" || rec.InstallableOn(be)},
 		{Name: "versions", Value: listValueSep(f, versionList(d), ", ")},
+		{Name: "notices", Value: listValueSep(f, noticeList(d), " ")},
 		{Name: "files", Value: listValue(f, recipeFiles(rec, be))},
 		{Name: "services", Value: listValue(f, rec.Units())},
 		{Name: "settings", Value: listValueSep(f, settingLines(rec, settings), "; ")},

@@ -24,6 +24,8 @@ const (
 	TaskSSHKeys    = "ssh-keys"
 	// TaskOOMEvents lists the processes the kernel ended because the memory was full.
 	TaskOOMEvents = "oom-events"
+	// TaskFail2banBans lists the addresses fail2ban blocks, by jail.
+	TaskFail2banBans = "fail2ban-bans"
 	// TaskRevert is not offered on the socket: only the order of a change starts it, see Helper.Revert.
 	TaskRevert = "revert"
 	// TaskStationPair swaps the valid invitation of a control station for the line of its permanent key.

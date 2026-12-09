@@ -17,7 +17,7 @@ func TestOverviewNamesFailedServicesAndKillsAlsoWithoutDeployment(t *testing.T) 
 	m.loc = time.UTC
 	now := time.Date(2026, 3, 4, 12, 0, 0, 0, time.UTC)
 	m.now = func() time.Time { return now }
-	if hints := m.overviewHints(nil); len(hints) != 0 {
+	if hints := m.hostHints(); len(hints) != 0 {
 		t.Fatalf("hints without an alert: %+v", hints)
 	}
 	msg := alertsMsg{alertsRead{failedRead: true, oomRead: true,
@@ -28,7 +28,7 @@ func TestOverviewNamesFailedServicesAndKillsAlsoWithoutDeployment(t *testing.T) 
 			{Time: now.Add(-3 * time.Hour), Program: "first", Service: "first.service"},
 			{Time: now.Add(-time.Hour), Program: "demo", Service: "demo-app.service"}}}}
 	msg.applyTo(m)
-	hints := m.overviewHints(nil)
+	hints := m.hostHints()
 	if len(hints) != 2 || hints[0].key != failedKey || hints[1].key != oomKey {
 		t.Fatalf("hints: %+v", hints)
 	}
@@ -45,12 +45,12 @@ func TestOverviewNamesFailedServicesAndKillsAlsoWithoutDeployment(t *testing.T) 
 	// The service runs again, and the kill is older than the window.
 	alertsMsg{alertsRead{failedRead: true}}.applyTo(m)
 	now = now.Add(23 * time.Hour)
-	hints = m.overviewHints(nil)
+	hints = m.hostHints()
 	if len(hints) != 1 || hints[0].key != oomKey || strings.Contains(hints[0].word, "more") {
 		t.Fatalf("hints: %+v", hints)
 	}
 	now = now.Add(2 * time.Hour)
-	if hints = m.overviewHints(nil); len(hints) != 0 {
+	if hints = m.hostHints(); len(hints) != 0 {
 		t.Fatalf("an old kill is still named: %+v", hints)
 	}
 }
@@ -59,7 +59,7 @@ func TestAnUnreadPartKeepsWhatWasKnown(t *testing.T) {
 	m := overviewModel(t, i18n.German, wideWidth, overviewRows)
 	alertsMsg{alertsRead{failedRead: true, failed: []hostservices.Service{{Unit: "demo-a.service"}}}}.applyTo(m)
 	alertsMsg{alertsRead{oomRead: true}}.applyTo(m)
-	hints := m.overviewHints(nil)
+	hints := m.hostHints()
 	if len(hints) != 1 || hints[0].label != "Fehlgeschlagene Dienste" {
 		t.Fatalf("hints: %+v", hints)
 	}

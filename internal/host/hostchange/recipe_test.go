@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -31,7 +32,8 @@ type recipeWorld struct {
 	installed map[string]string
 	sd        *systemd
 	calls     []string
-	failApt   bool
+	failApt   bool   // the install fails, a removal of what is not there passes as with apt
+	pkgDir    string // a folder the package install creates
 	runner    *Runner
 	recipe    recipe.Recipe
 	env       pkgmgr.Env
@@ -75,7 +77,7 @@ func slicesContains(s []string, v string) bool {
 }
 
 func (w *recipeWorld) apt(argv []string) error {
-	if w.failApt {
+	if w.failApt && slicesContains(argv, "install") {
 		return errors.New("apt-get: exit status 100")
 	}
 	dash := slicesIndex(argv, "--")
@@ -83,6 +85,11 @@ func (w *recipeWorld) apt(argv []string) error {
 		switch {
 		case slicesContains(argv, "install"):
 			w.installed[p] = "1.0-1"
+			if w.pkgDir != "" {
+				if err := os.MkdirAll(w.pkgDir, 0o750); err != nil {
+					return err
+				}
+			}
 			// a service comes with the package
 			if _, ok := w.sd.units[demoUnit]; !ok {
 				w.sd.units[demoUnit] = [2]string{"inactive", "disabled"}
@@ -125,7 +132,7 @@ func demoRecipe(root string) recipe.Recipe {
 	}
 }
 
-func newRecipeWorld(t *testing.T) *recipeWorld {
+func newRecipeWorld(t *testing.T, edit ...func(*recipe.Recipe)) *recipeWorld {
 	t.Helper()
 	dir, err := filepath.EvalSymlinks(t.TempDir())
 	if err != nil {
@@ -144,6 +151,9 @@ func newRecipeWorld(t *testing.T) *recipeWorld {
 
 	w := &recipeWorld{t: t, root: dir, installed: map[string]string{}, sd: &systemd{units: map[string][2]string{}}}
 	w.recipe = demoRecipe(dir)
+	for _, e := range edit {
+		e(&w.recipe)
+	}
 	reg, err := recipe.NewRegistry(w.recipe)
 	if err != nil {
 		t.Fatal(err)
@@ -277,6 +287,39 @@ func TestRecipeFailedInstallIsTakenBack(t *testing.T) {
 	}
 	if w.file("etc/demo-tool.conf") != "" || len(w.installed) != 0 {
 		t.Fatal("a failed install left its file behind")
+	}
+}
+
+func TestRecipeFailedInstallTurnsOffOnlyAUnitThatAppeared(t *testing.T) {
+	// a recipe of packages and a service, on a host with a state file, as the docker recipe on a used host
+	world := func() *recipeWorld {
+		w := newRecipeWorld(t, func(r *recipe.Recipe) {
+			r.Steps = slices.DeleteFunc(r.Steps, func(s recipe.Step) bool { _, ok := s.(recipe.File); return ok })
+		})
+		data, err := recipe.NewState().Marshal()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(recipeStatePath, data, 0o640); err != nil {
+			t.Fatal(err)
+		}
+		return w
+	}
+	disabled := func(w *recipeWorld) bool {
+		return slices.Contains(w.calls, "systemctl disable --now -- "+demoUnit)
+	}
+	w := world()
+	w.failApt = true
+	res, err := w.apply(ActionRecipeInstall, "demo-tool")
+	if err != nil || res.Entry.Result != ResultRestored || disabled(w) {
+		t.Fatalf("failed before the packages: %v %+v %v", err, res.Entry, w.calls)
+	}
+
+	w = world()
+	w.sd.stuck = true
+	res, err = w.apply(ActionRecipeInstall, "demo-tool")
+	if err != nil || res.Entry.Result != ResultRestored || !disabled(w) {
+		t.Fatalf("failed after the packages: %v %+v %v", err, res.Entry, w.calls)
 	}
 }
 
@@ -420,11 +463,13 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 	check(w.runner.Registry, w.recipe.Name)
 }
 
-// isBlockCommand reports whether c is what a block of a recipe runs: a file, state or sign-out step of qhost, the sign-in of the TailscaleUp block, a systemctl
-// verb for a service block, or the non-interactive apt-get line of the package manager layer.
+// isBlockCommand reports whether c is what a block of a recipe runs: a file, state, sign-out or CrowdSec reader step of qhost, the sign-in of the TailscaleUp
+// block, cscli with collections of the fixed table, a systemctl verb for a service block, or the non-interactive apt-get line of the package manager layer.
 func isBlockCommand(c Command) bool {
 	const aptHead = "env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get"
 	switch {
+	case c.Builtin && (c.Argv[0] == stepCrowdSecReaderAdd || c.Argv[0] == stepCrowdSecReaderDelete), c.Argv[0] == "cscli":
+		return isCrowdSecBlockCommand(c)
 	case c.Builtin:
 		return slicesContains(stackStepNames, c.Argv[0]) ||
 			slicesContains([]string{stepFileWrite, stepFileRemove, stepFolderCreate, stepRecipeState, stepTailscaleLogout}, c.Argv[0])
@@ -435,9 +480,23 @@ func isBlockCommand(c Command) bool {
 		// the TailscaleUp block: the key comes on standard input, never as an argument
 		return strings.Join(c.Argv[:3], " ") == "tailscale up --auth-key=file:/dev/stdin" && len(c.Secret) > 0
 	case c.Argv[0] == "systemctl":
-		return slicesContains([]string{"enable", "disable", "try-restart"}, c.Argv[1])
+		return slicesContains([]string{"enable", "disable", "try-restart", "try-reload-or-restart"}, c.Argv[1])
 	}
 	return len(c.Argv) > 4 && strings.Join(c.Argv[:4], " ") == aptHead
+}
+
+// isCrowdSecBlockCommand reports whether c is a reader step with its fixed cscli command or cscli with collections
+// of the fixed table.
+func isCrowdSecBlockCommand(c Command) bool {
+	if c.Builtin {
+		want := readerAddArgv
+		if c.Argv[0] == stepCrowdSecReaderDelete {
+			want = readerDeleteArgv
+		}
+		return len(c.Argv) > 2 && recipe.NamePattern.MatchString(c.Argv[1]) && slices.Equal(c.Argv[2:], want)
+	}
+	return len(c.Argv) > 3 && c.Argv[1] == "collections" && (c.Argv[2] == "install" || c.Argv[2] == "remove") &&
+		!slices.ContainsFunc(c.Argv[3:], func(n string) bool { return !recipe.IsCrowdSecCollection(n) })
 }
 
 func (w *recipeWorld) aptCalls() []string {
@@ -555,5 +614,88 @@ func TestRecipeTakeOverStaysPossibleOnDnf(t *testing.T) {
 	w.mustApply(ActionRecipeTakeOver, "demo-tool")
 	if e := w.state().Recipes["demo-tool"]; e.Origin != recipe.OriginTakenOver {
 		t.Fatalf("%+v", e)
+	}
+}
+
+func TestRecipeInstallSentenceNotesPodmanAndOnlyThen(t *testing.T) {
+	rocky := fstest.MapFS{"etc/os-release": {Data: []byte("ID=rocky\nID_LIKE=\"rhel fedora\"\n")}}
+	for rpm, want := range map[string]bool{"podman-docker 0:1.0-1\n": true, "bash 0:5.1-1\n": false} {
+		env := pkgmgr.Env{FS: rocky, Run: func(context.Context, string, ...string) ([]byte, error) { return []byte(rpm), nil }}
+		reg, err := recipe.NewRegistry(recipes.DockerRecipe())
+		if err != nil {
+			t.Fatal(err)
+		}
+		plan, err := recipeActions{env: env, recipes: reg}.planInstall([]string{"docker"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := strings.Contains(plan.Sentence, "Note: Podman is installed"); got != want {
+			t.Errorf("%q: notice shown %v, want %v: %q", rpm, got, want, plan.Sentence)
+		}
+	}
+}
+
+func TestRecipeInstallRestartsTheServiceAfterItsFiles(t *testing.T) {
+	w := newRecipeWorld(t)
+	plan, err := w.runner.Registry.Describe(ActionRecipeInstall, []string{"demo-tool"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var verbs []string
+	for _, c := range plan.Commands {
+		switch {
+		case c.Builtin && c.Argv[0] == stepFileWrite:
+			verbs = append(verbs, "write")
+		case c.Argv[0] == "systemctl":
+			verbs = append(verbs, c.Argv[1])
+		}
+	}
+	if got := strings.Join(verbs, " "); got != "write enable try-restart" {
+		t.Fatalf("steps %q", got)
+	}
+	res := w.mustApply(ActionRecipeInstall, "demo-tool")
+	if _, err := w.runner.Undo(context.Background(), res.Entry.ID); err != nil {
+		t.Fatalf("undo with the restart part: %v", err)
+	}
+	if len(w.installed) != 0 || len(w.sd.units) != 0 {
+		t.Fatalf("host after undo: %v %v", w.installed, w.sd.units)
+	}
+}
+
+func TestRecipeFileInAFolderThePackageCreates(t *testing.T) {
+	w := newRecipeWorld(t)
+	w.pkgDir = filepath.Join(w.root, "etc/demo.d")
+	for i, st := range w.recipe.Steps {
+		if f, ok := st.(recipe.File); ok {
+			f.Path = w.pkgDir + "/demo-tool.conf"
+			w.recipe.Steps[i] = f
+		}
+	}
+	reg, err := recipe.NewRegistry(w.recipe)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := NewRegistry()
+	if err := RegisterRecipeActions(r, RecipeHost{Env: w.env, Services: hostservices.Reader{Exec: w.sd.show}, Recipes: reg}); err != nil {
+		t.Fatal(err)
+	}
+	w.runner.Registry = r
+	res := w.mustApply(ActionRecipeInstall, "demo-tool", "mode=loud")
+	if w.file("etc/demo.d/demo-tool.conf") != "mode = loud\n" {
+		t.Fatal("the file was not written")
+	}
+	if _, err := w.runner.Undo(context.Background(), res.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	if len(w.installed) != 0 || w.file("etc/demo.d/demo-tool.conf") != "" {
+		t.Fatalf("host after undo: %v %q", w.installed, w.file("etc/demo.d/demo-tool.conf"))
+	}
+}
+
+func TestFileWriteStillRefusesAMissingFolder(t *testing.T) {
+	_, err := captureFile(filepath.Join(t.TempDir(), "gone", "x.conf"))
+	var r *RefusedError
+	if !errors.As(err, &r) || !strings.Contains(err.Error(), "does not exist") {
+		t.Fatalf("capture: %v", err)
 	}
 }
