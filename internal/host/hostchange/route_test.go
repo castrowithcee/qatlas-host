@@ -84,6 +84,8 @@ func (w *routeWorld) has(path string) bool {
 const (
 	appFile = "traefik/dynamic/qhost-app.example.org.yml"
 	appHost = "app.example.org"
+
+	overrideFile = "traefik/compose.override.yaml"
 )
 
 func TestRouteAddWritesListAndProxyFileAndCommitsBoth(t *testing.T) {
@@ -93,10 +95,10 @@ func TestRouteAddWritesListAndProxyFileAndCommitsBoth(t *testing.T) {
 		t.Fatalf("list or file missing")
 	}
 	data, _ := os.ReadFile(filepath.Join(w.f.root, appFile))
-	if !strings.Contains(string(data), `url: "http://web:8080"`) || !strings.HasPrefix(string(data), "# Written by qhost") {
+	if !strings.Contains(string(data), `url: "http://web.shop.qhost:8080"`) || !strings.HasPrefix(string(data), "# Written by qhost") {
 		t.Errorf("file:\n%s", data)
 	}
-	if len(w.f.commits) != 1 || strings.Join(w.f.commits[0], " ") != routeListRel+" "+appFile {
+	if len(w.f.commits) != 1 || strings.Join(w.f.commits[0], " ") != routeListRel+" "+appFile+" "+overrideFile {
 		t.Errorf("commits %v", w.f.commits)
 	}
 	if _, committed := w.f.committed[appFile]; !committed {
@@ -208,7 +210,7 @@ func TestRouteAddRefusesADuplicateAndKeepsTheFiles(t *testing.T) {
 		t.Fatal("a second route for the domain was accepted")
 	}
 	data, _ := os.ReadFile(filepath.Join(w.f.root, appFile))
-	if !strings.Contains(string(data), "http://web:8080") {
+	if !strings.Contains(string(data), "http://web.shop.qhost:8080") {
 		t.Errorf("the file changed:\n%s", data)
 	}
 }
@@ -219,5 +221,75 @@ func TestRouteStepRefusesWrongArguments(t *testing.T) {
 		if err := runRouteStep(Command{Argv: argv, Builtin: true}); err == nil {
 			t.Errorf("%v accepted", argv)
 		}
+	}
+}
+
+func TestRouteToAStackJoinsItAndTheProxyLeavesWithTheLastRoute(t *testing.T) {
+	w := newRouteWorld(t, true)
+	w.mustApply(ActionRouteAdd, appHost, "acme", "stack", "shop", "web", "8080")
+	w.mustApply(ActionRouteAdd, "b.example.org", "acme", "stack", "blog", "web", "80")
+	w.mustApply(ActionRouteAdd, "c.example.org", "acme", "stack", "shop", "api", "80")
+	if got := strings.Join(w.f.joins, " "); got != "shop/web blog/web shop/api" {
+		t.Fatalf("joins %q", got)
+	}
+	data, _ := os.ReadFile(filepath.Join(w.f.root, overrideFile))
+	if !strings.Contains(string(data), "- qhost-proxy-blog") || !strings.Contains(string(data), "- qhost-proxy-shop") {
+		t.Fatalf("override:\n%s", data)
+	}
+	w.mustApply(ActionRouteRemove, appHost)
+	if !strings.Contains(readRoute(w, overrideFile), "qhost-proxy-shop") {
+		t.Error("the proxy left a network that a route still uses")
+	}
+	w.mustApply(ActionRouteRemove, "c.example.org")
+	if got := readRoute(w, overrideFile); strings.Contains(got, "qhost-proxy-shop") || !strings.Contains(got, "qhost-proxy-blog") {
+		t.Errorf("after the last route to shop:\n%s", got)
+	}
+	w.mustApply(ActionRouteRemove, "b.example.org")
+	if w.has(overrideFile) {
+		t.Error("the override file stayed without a route")
+	}
+	if _, ok := w.f.committed[overrideFile]; ok {
+		t.Error("the removal of the override file is not committed")
+	}
+}
+
+func readRoute(w *routeWorld, path string) string {
+	b, _ := os.ReadFile(filepath.Join(w.f.root, path))
+	return string(b)
+}
+
+func TestRouteToAHostJoinsNothingAndWritesNoOverride(t *testing.T) {
+	w := newRouteWorld(t, true)
+	SetRouteGateway(func() (string, error) { return "172.30.0.1", nil })
+	w.mustApply(ActionRouteAdd, appHost, "internal", "host", "3000")
+	if len(w.f.joins) != 0 || w.has(overrideFile) {
+		t.Errorf("joins %v, override %v", w.f.joins, w.has(overrideFile))
+	}
+}
+
+func TestRouteAddChangesNothingWhenTheJoinFails(t *testing.T) {
+	for name, set := range map[string]func(*fakeStacks){
+		"service refuses": func(f *fakeStacks) { f.joinErr = errors.New("no such service") },
+		"held in compose": func(f *fakeStacks) { f.joinState = "compose" },
+	} {
+		w := newRouteWorld(t, true)
+		set(w.f)
+		err := w.refused(ActionRouteAdd, appHost, "acme", "stack", "shop", "web", "8080")
+		if err == nil || w.has(routeListRel) || w.has(appFile) || w.has(overrideFile) {
+			t.Errorf("%s: err %v, files written", name, err)
+		}
+	}
+}
+
+func TestRouteAddRefusesAnOverrideFileThatQhostDidNotWrite(t *testing.T) {
+	w := newRouteWorld(t, true)
+	if err := os.WriteFile(filepath.Join(w.f.root, overrideFile), []byte("services: {}\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := w.refused(ActionRouteAdd, appHost, "acme", "stack", "shop", "web", "8080"); err == nil {
+		t.Fatal("the user's override file was replaced")
+	}
+	if readRoute(w, overrideFile) != "services: {}\n" {
+		t.Error("the user's override file changed")
 	}
 }

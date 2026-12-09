@@ -9,6 +9,10 @@ import (
 	"path/filepath"
 )
 
+// ListRel is the list file below the stack root. The folder starts with a dot, so the deploy service does not read it
+// as a stack.
+const ListRel = ".qhost/routes.json"
+
 // maxFileBytes bounds the list file that is read.
 const maxFileBytes = 1 << 20
 

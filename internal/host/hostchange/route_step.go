@@ -11,11 +11,9 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 )
 
-// routeListRel is the list file below the stack root. The folder starts with a dot, so the deploy service does not
-// read it as a stack.
 const (
 	routeListDir = ".qhost"
-	routeListRel = routeListDir + "/routes.json"
+	routeListRel = routes.ListRel
 	// routeDynamicDir is the folder of the proxy stack that holds the files for the routes.
 	routeDynamicDir = "dynamic"
 )
@@ -34,6 +32,9 @@ func routeFiles() []string {
 		if n := e.Name(); strings.HasPrefix(n, "qhost-") && strings.HasSuffix(n, ".yml") {
 			files = append(files, recipe.TraefikRecipeName+"/dynamic/"+n)
 		}
+	}
+	if _, err := os.Lstat(filepath.Join(proxyStackDir(), routes.OverrideFile)); err == nil {
+		files = append(files, recipe.TraefikRecipeName+"/"+routes.OverrideFile)
 	}
 	return files
 }
@@ -63,16 +64,57 @@ func runRouteStep(c Command) error {
 			return next, true, err
 		})
 	case c.Argv[0] == stepRouteApply && len(c.Argv) > 2 && c.Argv[1] == "add":
-		r, err := parseRoute(c.Argv[2:])
-		if err != nil {
-			return err
-		}
-		return applyRoutes(ctx, func(l routes.List) (routes.List, bool, error) {
-			next, err := l.With(r)
-			return next, true, err
-		})
+		return addRoute(ctx, c.Argv[2:])
 	}
 	return bad
+}
+
+// addRoute adds the route of args; a route to a stack first has its service join the network with the proxy.
+func addRoute(ctx context.Context, args []string) error {
+	r, err := parseRoute(args)
+	if err != nil {
+		return err
+	}
+	return applyRoutes(ctx, func(l routes.List) (routes.List, bool, error) {
+		next, err := l.With(r)
+		if err == nil && r.Target.Kind == routes.KindStack {
+			err = joinProxyNetwork(ctx, r.Target)
+		}
+		return next, true, err
+	})
+}
+
+// JoinHeldInCompose is the state JoinProxyNetwork answers when the compose files of the stack hold the join; it is
+// the value of control.NetworkStateCompose, which this package may not import.
+const JoinHeldInCompose = "compose"
+
+// joinProxyNetwork has the service of a stack target join the network of its stack with the proxy, before any file
+// is written. A join that the compose files of the stack hold themselves is refused: it has no alias, and the route
+// reaches the service by its alias, which no other stack shares.
+func joinProxyNetwork(ctx context.Context, t routes.Target) error {
+	state, err := stackService.JoinProxyNetwork(ctx, t.Stack, t.Service)
+	if err != nil {
+		return err
+	}
+	if state == JoinHeldInCompose {
+		return fmt.Errorf("the compose files of the stack %s join the network of the proxy themselves, without the alias %s that the route needs. "+
+			"Add the alias to that network of the service, or remove those lines and let qhost keep the join ('qhost stack network show %s' prints them)",
+			t.Stack, routes.Alias(t.Stack, t.Service), t.Stack)
+	}
+	return nil
+}
+
+// syncProxyNetworks writes the file that joins the proxy to the network of each stack the list leads to, and adds
+// it to files when it changed. Like the files of the routes it needs the stack of the proxy.
+func syncProxyNetworks(l routes.List, files *[]string) error {
+	if info, err := os.Lstat(proxyStackDir()); err != nil || !info.IsDir() {
+		return nil
+	}
+	changed, err := routes.SyncOverride(proxyStackDir(), recipe.TraefikRecipeName, l)
+	if changed {
+		*files = append(*files, recipe.TraefikRecipeName+"/"+routes.OverrideFile)
+	}
+	return err
 }
 
 // applyRoutes makes the new list from the one on the host. exists false removes the list file.
@@ -103,6 +145,9 @@ func applyRoutes(ctx context.Context, change func(routes.List) (routes.List, boo
 		for _, n := range changed {
 			files = append(files, recipe.TraefikRecipeName+"/dynamic/"+n)
 		}
+	}
+	if err := syncProxyNetworks(next, &files); err != nil {
+		return err
 	}
 	if exists {
 		err = routes.WriteFile(routeListPath(), next)

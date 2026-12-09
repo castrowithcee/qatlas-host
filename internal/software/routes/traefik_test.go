@@ -38,7 +38,7 @@ func TestRenderIsValidYAMLWithTheValues(t *testing.T) {
 		len(r.EntryPoints) != 1 || r.EntryPoints[0] != "websecure" {
 		t.Errorf("router: %+v", r)
 	}
-	if got := doc.HTTP.Services["qhost-app.example.org"].LoadBalancer.Servers[0].URL; got != "http://web:8080" {
+	if got := doc.HTTP.Services["qhost-app.example.org"].LoadBalancer.Servers[0].URL; got != "http://web.shop.qhost:8080" {
 		t.Errorf("url %q", got)
 	}
 	if strings.Contains(string(b), "docker") {

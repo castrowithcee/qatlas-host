@@ -139,3 +139,11 @@ func (stackService) Deploy(ctx context.Context, stack string) error {
 		return stackCall(ctx, remoteCallLimit, control.DeployCommand, control.DeployArgs{Stack: stack}, &control.DeployResult{})
 	})
 }
+
+// JoinProxyNetwork joins the service to the network of its stack with the proxy, through the command of the
+// service, and says where the join is held.
+func (stackService) JoinProxyNetwork(ctx context.Context, stack, service string) (string, error) {
+	var res control.StackNetworkResult
+	err := stackCall(ctx, client.CallTimeout, control.StackNetworkJoinCommand, control.StackNetworkArgs{Stack: stack, Service: service}, &res)
+	return res.State, err
+}

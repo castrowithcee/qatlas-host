@@ -33,11 +33,12 @@ func NoGateway() (string, error) { return "", ErrNoGateway }
 // domain itself, which is validated and so plain.
 func FileName(domain string) string { return filePrefix + domain + fileSuffix }
 
-// upstream is the address the proxy sends the requests to.
+// upstream is the address the proxy sends the requests to. A stack service is named by its alias in the network of
+// its stack, which no other stack shares.
 func upstream(t Target, gateway Gateway) (string, error) {
 	port := strconv.Itoa(t.Port)
 	if t.Kind == KindStack {
-		return "http://" + t.Service + ":" + port, nil
+		return "http://" + Alias(t.Stack, t.Service) + ":" + port, nil
 	}
 	addr, err := gateway()
 	if err != nil {

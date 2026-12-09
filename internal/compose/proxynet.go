@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/appnet"
@@ -37,28 +38,57 @@ func (x *Executor) networkExists(ctx context.Context, st stacks.Stack, log Logge
 	return false, nil
 }
 
-// EnsureProxyNetwork makes the external network of the proxy join of st when st has one and the engine lacks
-// the network, which Compose does not create for an external network. A stack without a join, or whose file
-// cannot join any more, causes no call at all.
+// EnsureProxyNetwork makes the external networks of the proxy that st needs and the engine lacks, which Compose does
+// not create for an external network: the one of its own join, and, for the proxy stack itself, the network of each
+// stack its compose files join (the file qhost writes for the routes). A stack that needs none causes no call at all.
 func (x *Executor) EnsureProxyNetwork(ctx context.Context, st stacks.Stack, log Logger) error {
 	if x.Joins == nil || st.Err != nil {
 		return nil
 	}
-	status, err := x.Joins.Status(st)
+	owners, err := x.proxyNetworkOwners(st)
 	if err != nil {
-		return fmt.Errorf("stack %s: %w", st.Name, err)
-	}
-	if status.State == appnet.StateNone || status.Problem != "" {
-		return nil
-	}
-	ok, err := x.networkExists(ctx, st, log, status.Network)
-	if err != nil || ok {
 		return err
 	}
-	log.Printf("creating the network %s that joins the proxy and stack %s", status.Network, st.Name)
-	c := x.networkCall(st, "create", "--label", proxyNetworkLabel+"="+st.Name, status.Network)
-	_, err = x.runNamed(ctx, log, c, orDefault(x.PSTimeout, DefaultPSTimeout), "docker network create")
-	return err
+	for _, owner := range owners {
+		name := appnet.NetworkName(owner)
+		ok, err := x.networkExists(ctx, st, log, name)
+		if err != nil || ok {
+			if err != nil {
+				return err
+			}
+			continue
+		}
+		log.Printf("creating the network %s that joins the proxy and stack %s", name, owner)
+		c := x.networkCall(st, "create", "--label", proxyNetworkLabel+"="+owner, name)
+		if _, err = x.runNamed(ctx, log, c, orDefault(x.PSTimeout, DefaultPSTimeout), "docker network create"); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// proxyNetworkOwners names the stacks whose proxy network st needs: its own when it has a join that works, and
+// every one its compose files declare as an external network.
+func (x *Executor) proxyNetworkOwners(st stacks.Stack) ([]string, error) {
+	status, err := x.Joins.Status(st)
+	if err != nil {
+		return nil, fmt.Errorf("stack %s: %w", st.Name, err)
+	}
+	var owners []string
+	if status.State != appnet.StateNone && status.Problem == "" {
+		owners = append(owners, st.Name)
+	}
+	view, err := stacks.ReadNetworks(st.Dir, st.ComposeFiles)
+	if err != nil {
+		return nil, fmt.Errorf("stack %s: %w", st.Name, err)
+	}
+	for _, name := range view.External {
+		if owner, ok := strings.CutPrefix(name, appnet.NetworkName("")); ok && owner != "" && !slices.Contains(owners, owner) {
+			owners = append(owners, owner)
+		}
+	}
+	slices.Sort(owners)
+	return owners, nil
 }
 
 // ProxyNetworkExists tells whether the engine has the proxy network of st.

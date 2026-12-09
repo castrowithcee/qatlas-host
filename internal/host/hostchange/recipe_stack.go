@@ -57,6 +57,9 @@ type StackService interface {
 	// Release unbinds the source at root; no file is touched.
 	Release(ctx context.Context, root string) error
 	Deploy(ctx context.Context, stack string) error
+	// JoinProxyNetwork sets the join of a service of the stack to its network with the proxy and returns where the
+	// join is held (the State of control.StackNetworkResult). The join takes effect at the next rollout of the stack.
+	JoinProxyNetwork(ctx context.Context, stack, service string) (string, error)
 }
 
 type noStackService struct{}
@@ -72,7 +75,10 @@ func (noStackService) Stop(context.Context, string) error             { return e
 func (noStackService) SetSecret(context.Context, string, string, string) error {
 	return errNoStackService
 }
-func (noStackService) Deploy(context.Context, string) error  { return errNoStackService }
+func (noStackService) Deploy(context.Context, string) error { return errNoStackService }
+func (noStackService) JoinProxyNetwork(context.Context, string, string) (string, error) {
+	return "", errNoStackService
+}
 func (noStackService) Release(context.Context, string) error { return errNoStackService }
 
 var stackService StackService = noStackService{}

@@ -26,6 +26,10 @@ type fakeStacks struct {
 	boundErr   error
 	secrets    map[string]string
 	deployed   []string
+	// joins records "stack/service" of each JoinProxyNetwork; joinState is the state it answers, "file" when empty.
+	joins     []string
+	joinState string
+	joinErr   error
 }
 
 var currentFake *fakeStacks
@@ -45,6 +49,17 @@ func (f *fakeStacks) Bound(context.Context, string) (bool, error) { return f.bou
 func (f *fakeStacks) SetSecret(_ context.Context, _, key, value string) error {
 	f.secrets[key] = value
 	return nil
+}
+
+func (f *fakeStacks) JoinProxyNetwork(_ context.Context, stack, service string) (string, error) {
+	if f.joinErr != nil {
+		return "", f.joinErr
+	}
+	f.joins = append(f.joins, stack+"/"+service)
+	if f.joinState == "" {
+		return "file", nil
+	}
+	return f.joinState, nil
 }
 
 func (f *fakeStacks) Deploy(_ context.Context, name string) error {

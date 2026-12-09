@@ -9,6 +9,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 )
 
 // traefikImage is the image of the Traefik recipe: a version and the digest of its multi-platform manifest, never
@@ -61,11 +62,12 @@ func traefikRecipe() recipe.Recipe {
 					DE: "An diese Adresse schreibt Let's Encrypt, wenn ein Zertifikat abläuft und nicht erneuert wurde. Sie ist kein Geheimnis und steht in traefik.yml des Stacks. Leer lassen, um ohne Adresse zu registrieren.",
 				}},
 		},
-		// data holds the certificates, dynamic/ the files of the routes; neither is the recipe's to delete.
+		// data holds the certificates, dynamic/ the files of the routes and the override file the networks of the
+		// stacks that routes lead to; none is the recipe's to delete.
 		Steps: []recipe.Step{recipe.Stack{Files: []recipe.StackFile{
 			{Name: "compose.yaml", Template: "traefik.compose.yaml.tmpl"},
 			{Name: "traefik.yml", Template: "traefik.yml.tmpl"},
-		}, Keep: []string{"data", "dynamic"}}},
+		}, Keep: []string{"data", "dynamic", routes.OverrideFile}}},
 		Templates: traefikFS{sub},
 	}
 }

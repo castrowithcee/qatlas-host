@@ -94,13 +94,16 @@ func planRouteAdd(args []string) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
-	what := fmt.Sprintf("port %d on the host", r.Target.Port)
+	what, join := fmt.Sprintf("port %d on the host", r.Target.Port), ""
 	if r.Target.Kind == routes.KindStack {
 		what = fmt.Sprintf("service %s of the stack %s, port %d", r.Target.Service, r.Target.Stack, r.Target.Port)
+		join = fmt.Sprintf(" The service joins a network of its own with the proxy, %s, which no other stack is in, and the proxy joins "+
+			"that network through the file %s of its stack. The join takes effect when %s is next rolled out ('qhost stack deploy %s'), "+
+			"the proxy's when its stack is.", routes.NetworkName(r.Target.Stack), routes.OverrideFile, r.Target.Stack, r.Target.Stack)
 	}
 	return routePlan(fmt.Sprintf("Add the route from %s to %s (certificate: %s) to the list of routes in the stack repository, "+
 		"write its file for Traefik in the folder dynamic/ of the proxy, and let the deploy service commit both. Traefik "+
-		"reads the file by itself. Nothing in the firewall or in your Compose files changes.", r.Domain, what, r.Cert),
+		"reads the file by itself.%s Nothing in the firewall or in your Compose files changes.", r.Domain, what, r.Cert, join),
 		append([]string{"add"}, args...)), nil
 }
 
@@ -113,7 +116,8 @@ func planRouteRemove(args []string) (Plan, error) {
 		return Plan{}, Argf("%v", err)
 	}
 	return routePlan(fmt.Sprintf("Remove the route for %s from the list of routes, remove its file for Traefik that qhost wrote, "+
-		"and let the deploy service commit both. The app and its network stay.", d), []string{"remove", d}), nil
+		"and let the deploy service commit both. When it was the last route to its stack, the proxy leaves the network of that stack. "+
+		"The app and its network stay.", d), []string{"remove", d}), nil
 }
 
 func planRouteSync(args []string) (Plan, error) {

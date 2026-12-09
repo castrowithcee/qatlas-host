@@ -261,3 +261,43 @@ func TestProductionDeployerReadsTheJoinsOfItsStateDirectory(t *testing.T) {
 		t.Fatal("the production executor has no joins")
 	}
 }
+
+func TestProxyStackMakesTheNetworkOfEachStackItsComposeFilesJoin(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "traefik")
+	if err := os.Mkdir(dir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	files := map[string]string{
+		"compose.yaml": "services:\n  traefik:\n    image: traefik\n",
+		"compose.override.yaml": "services:\n  traefik:\n    networks: [default, qhost-proxy-shop, qhost-proxy-blog]\n" +
+			"networks:\n  qhost-proxy-shop:\n    external: true\n  qhost-proxy-blog:\n    external: true\n",
+	}
+	for n, c := range files {
+		if err := os.WriteFile(filepath.Join(dir, n), []byte(c), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	st := stacks.Stack{Name: "traefik", Folder: "traefik", Dir: dir, ComposeFiles: []string{"compose.yaml", "compose.override.yaml"}}
+	have := map[string]bool{"qhost-proxy-blog": true}
+	var created []string
+	r := funcRunner(func(c Command) (Result, error) {
+		switch {
+		case slices.Equal(c.Args[:2], []string{"network", "ls"}):
+			for n := range have {
+				if slices.Contains(c.Args, "name=^"+n+"$") {
+					return Result{Output: []byte(n + "\n")}, nil
+				}
+			}
+		case slices.Equal(c.Args[:2], []string{"network", "create"}):
+			created = append(created, strings.Join(c.Args[2:], " "))
+		}
+		return Result{}, nil
+	})
+	x := &Executor{Runner: r, Env: []string{"PATH=/bin"}, Joins: appnet.Open(t.TempDir())}
+	if err := x.EnsureProxyNetwork(context.Background(), st, &fakeLog{}); err != nil {
+		t.Fatal(err)
+	}
+	if len(created) != 1 || created[0] != "--label io.qhost.proxy-network=shop qhost-proxy-shop" {
+		t.Fatalf("created %q", created)
+	}
+}
