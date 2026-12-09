@@ -130,6 +130,8 @@ func (m *Model) zoneKey(id kittui.ActionID) (tea.Cmd, bool) {
 	case id == actMenu:
 		m.openNav((*kittui.PathNav).OpenOverview)
 		return nil, true
+	case m.area == areaBackups && m.focus() == kittui.ZoneRows:
+		return m.backupsKey(id)
 	case m.pathForm() && (m.onNavLine() || id == actNext || id == actPrev):
 		return m.pathLineKey(id)
 	case m.choiceForm() && m.focus() == kittui.ZoneTabs && id == actEnter:

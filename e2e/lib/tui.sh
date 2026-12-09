@@ -9,6 +9,7 @@
 tui_icon_overview='◉'
 tui_icon_host='◎'
 tui_icon_security='▣'
+tui_icon_backups='◈'
 tui_icon_software='▦'
 tui_icon_network='◌'
 tui_icon_deployment='▤'
@@ -51,10 +52,10 @@ tui_menu_open() {
 }
 
 # tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, security,
-# security/anomalies, software, network or main/page: host/
-# users, groups, folders, proposals, changes, log, updates, stations or services; deployment/ stacks, runs,
-# containers, proposals, creds, window, notify, hooks or backups; platform/ general, schedule, hostnotify, storage
-# or areas. The titles are those of the language on the screen: the main point line shows Übersicht in German.
+# security/anomalies, backups, software, network or main/page: host/ users, groups, folders, proposals, changes, log,
+# updates, stations or services; deployment/ stacks, runs, containers, proposals, creds, window, notify, hooks or
+# backups; platform/ general, schedule, hostnotify, storage or areas. The titles are those of the language on the
+# screen: the main point line shows Übersicht in German.
 tui_place() {
 	tp_de=
 	tui_has "$tui_icon_overview Übersicht" && tp_de=1
@@ -63,6 +64,7 @@ tui_place() {
 	overview) tp_icon=$tui_icon_overview tp_title='Overview|Übersicht' tp_page= ;;
 	security) tp_icon=$tui_icon_security tp_title='Security|Sicherheit' tp_page= ;;
 	security/anomalies) tp_icon=$tui_icon_security tp_title='Security|Sicherheit' ;;
+	backups) tp_icon=$tui_icon_backups tp_title=Backups tp_page= ;;
 	software) tp_icon=$tui_icon_software tp_title=Software tp_page= ;;
 	network) tp_icon=$tui_icon_network tp_title='Network|Netzwerk' tp_page= ;;
 	host/*) tp_icon=$tui_icon_host tp_title=Host ;;
@@ -94,7 +96,7 @@ tui_place() {
 	platform/storage) tp_sub='Storage|Speicher' ;;
 	platform/areas) tp_sub='Areas|Bereiche' ;;
 	security/anomalies) tp_sub='Unusual activity|Auffälligkeiten' ;;
-	overview | security | software | network) tp_sub= ;;
+	overview | security | backups | software | network) tp_sub= ;;
 	*) fail "tui_place: unknown place '$1'" ;;
 	esac
 	# The text to click: the title of the language on the screen.

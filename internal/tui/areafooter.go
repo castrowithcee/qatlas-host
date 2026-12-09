@@ -2,6 +2,14 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
+// ownAreaFooter is the key line of an area that is a screen of its own with keys: Security and Backups.
+func (m *Model) ownAreaFooter(common, nav []kittui.Hint) []kittui.Hint {
+	if m.area == areaBackups {
+		return m.backupsFooter(common, nav)
+	}
+	return m.securityFooter(common, nav)
+}
+
 // listAreaFooter is the key line of the Containers, Proposals and Software areas, each a list that opens a detail.
 func (m *Model) listAreaFooter(common, nav []kittui.Hint) []kittui.Hint {
 	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}

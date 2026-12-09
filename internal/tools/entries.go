@@ -344,6 +344,11 @@ var entries = []Entry{
 	local("software.unban", ClassRoot, ScopeHost, "Lift the ban of one address in fail2ban (with the jail, as the action fail2ban.unban of host.apply) or in CrowdSec "+
 		"(without a jail, as the action crowdsec.unban; a single address, not a range). Tool, jail and address as shown by software.bans.",
 		object([]string{"tool", "address"}, props{"tool": str(), "jail": str(), "address": str()}), "software unban"),
+	local("backup.target.list", ClassRead, ScopeHost, "List the targets of the backups of the host with kind, repository and the files of their encrypted key and access. It holds no secret.", none, "backup target list"),
+	local("backup.target.check", ClassRoot, ScopeHost, "Check a backup target, as the action backup.check-target of host.apply: free space where the target has one, and that restic opens the repository with its key.",
+		nameArg, "backup target check"),
+	local("backup.target.remove", ClassRoot, ScopeHost, "Remove a backup target and its encrypted key and access from the host, as the action backup.remove-target of host.apply. The repository at the target stays.",
+		nameArg, "backup target remove"),
 	local("host.undo", ClassRoot, ScopeHost, "Undo a journaled change of the host.",
 		object([]string{"journal_id"}, props{"journal_id": str()}), "host undo"),
 	local("host.journal", ClassRoot, ScopeHost, "List the latest changes of the host.", none, "host journal"),

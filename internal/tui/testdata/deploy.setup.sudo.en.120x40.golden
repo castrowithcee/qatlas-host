@@ -1,5 +1,5 @@
 ◆ qhost                                                                                                                 
-   ◉ Overview   ◎ Host   ▣ Security   ▦ Software  [▤ Deployment]  ⚙ Platform                                            
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ▦ Software  [▤ Deployment]  ⚙ Platform                                
   (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   The deploy service is not set up yet. It rolls out and updates your stacks and runs as its own system user, apart from

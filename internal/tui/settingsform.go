@@ -64,6 +64,8 @@ type settingsForm struct {
 	setup *grantSetup
 	// csug is the suggested HTTP check of a check form.
 	csug *checkSuggest
+	// bk is what the forms of a new backup target collected.
+	bk *backupDraft
 	// rcp is the recipe a form of Software sets up.
 	rcp *recipeForm
 }

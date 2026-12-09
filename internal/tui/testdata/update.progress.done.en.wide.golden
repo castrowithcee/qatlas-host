@@ -1,5 +1,5 @@
 ◆ qhost                                        ⠋ Run web-shop 19:00:30  ● Update 2 stacks: succeeded  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ▦ Software  [▤ Deployment]  ⚙ Platform                                            
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ▦ Software  [▤ Deployment]  ⚙ Platform                                
   (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update of 2 stacks                                                                            finished: 2 ok, 0 failed

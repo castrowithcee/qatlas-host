@@ -89,12 +89,12 @@ func markRecipe(t *testing.T, m *Model, name string) {
 	}
 }
 
-func TestSoftwareStandsBetweenSecurityAndNetwork(t *testing.T) {
+func TestSoftwareStandsBetweenBackupsAndNetwork(t *testing.T) {
 	m, _ := softwareModel(t, i18n.English, wideWidth, 30)
 	tailscaleMsg{st: recipe.TailscaleStatus{State: recipe.TailscaleConnected}}.applyTo(m)
 	ids := areaIDs(m)
 	i := slices.Index(ids, areaSoftware)
-	if i < 1 || i+1 >= len(ids) || ids[i-1] != areaSecurity || ids[i+1] != areaNetwork {
+	if i < 1 || i+1 >= len(ids) || ids[i-1] != areaBackups || ids[i+1] != areaNetwork {
 		t.Fatalf("areas %v", ids)
 	}
 }

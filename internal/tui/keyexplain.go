@@ -94,6 +94,8 @@ var keyNotes = []keyNote{
 	{kittui.ActionTextNumbers, "Shows or hides the line numbers.", "Zeigt oder verbirgt die Zeilennummern."},
 	{kittui.ActionTextReveal, "Reveals or masks the hidden values.", "Deckt die verborgenen Werte auf oder maskiert sie."},
 
+	{actBackupCheck, "Checks the marked backup target as root: its free space where it reports one, and that its repository opens with its key.", "Prüft das markierte Backup-Ziel als root: seinen freien Platz, wo es ihn meldet, und dass sich sein Repository mit seinem Schlüssel öffnen lässt."},
+	{actBackupShowKey, "Shows the key of the backups of the marked target again, after the sudo password.", "Zeigt den Schlüssel der Backups des markierten Ziels erneut, nach dem sudo-Passwort."},
 	{actStorageClean, "Deletes the data every store has kept longer than its retention and gives the space back, after asking.", "Löscht die Daten, die ein Speicher länger als seine Aufbewahrung hält, und gibt den Platz zurück, nach Rückfrage."},
 	{actFetch, "Reads the repository of the stack again right away.", "Liest das Repository des Stacks sofort neu ein."},
 	{actTest, "Sends a test message through the chosen channel.", "Sendet eine Testnachricht über den gewählten Kanal."},
