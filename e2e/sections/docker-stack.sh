@@ -107,6 +107,6 @@ scenario_software_stack() {
 	step 'the source and the leftovers of the stack are taken away, so later sections see the host as before'
 	docker exec "$host" docker compose -p test-stack down --remove-orphans >/dev/null 2>&1 || true
 	out=$(qd --output json source remove /srv/qhost/stacks --yes) || fail "source remove of /srv/qhost/stacks failed: $out"
-	docker exec "$host" rm -rf /srv/qhost
+	docker exec "$host" rm -rf /srv/qhost /etc/qhost/recipes.json
 	log "scenario: container recipe installed as $install_id and removed as $remove_id; the commit of each stands in /srv/qhost/stacks"
 }
