@@ -3,7 +3,9 @@ package hostservice
 import (
 	"context"
 	"errors"
+	"io/fs"
 	"log/slog"
+	"slices"
 	"sync"
 	"time"
 
@@ -32,6 +34,10 @@ type hostWatch struct {
 	areaFile string
 	log      *slog.Logger
 	newTick  func(time.Duration) (<-chan time.Time, func())
+	// keyMu is the lock of the server over the keys and pairings; swapped records a host the round moved to the
+	// current key.
+	keyMu   *sync.Mutex
+	swapped func(pairings.Pairing, time.Time)
 
 	ctx context.Context
 	wg  sync.WaitGroup
@@ -103,34 +109,56 @@ func (w *hostWatch) list() ([]pairings.Pairing, error) {
 	return store.List()
 }
 
-// round asks every pairing. With the area off, or without pairings, it opens no connection and makes no key.
-func (w *hostWatch) round() {
+// prepare returns the pairings and the keys of this instance, after it moved each pairing with an open swap to the
+// current key. With the area off, or without pairings, it makes no key.
+func (w *hostWatch) prepare() ([]pairings.Pairing, pairings.Keys, error) {
+	w.keyMu.Lock()
+	defer w.keyMu.Unlock()
 	list, err := w.list()
+	if err != nil || len(list) == 0 {
+		return nil, pairings.Keys{}, err
+	}
+	if _, err := pairings.LoadOrCreateKey(w.stateDir); err != nil {
+		return nil, pairings.Keys{}, err
+	}
+	keys, err := pairings.LoadKeys(w.stateDir)
+	if err != nil || !slices.ContainsFunc(list, keys.SwapOpen) {
+		return list, keys, err
+	}
+	swapOpen(w.ctx, w.stateDir, keys, list, w.swapped, w.log)
+	if list, err = w.list(); err != nil {
+		return nil, pairings.Keys{}, err
+	}
+	keys, err = pairings.LoadKeys(w.stateDir)
+	return list, keys, err
+}
+
+// round asks every pairing with the key it holds. With the area off, or without pairings, it opens no connection.
+func (w *hostWatch) round() {
+	list, keys, err := w.prepare()
 	if err != nil {
-		w.log.Warn("the list of pairings cannot be used", "error", err.Error())
+		w.log.Error("the pairings or the keys of this instance cannot be used", "error", err.Error())
+		return
 	}
 	next := make(map[string]stationquery.Result, len(list))
-	if len(list) > 0 {
-		signer, err := pairings.LoadOrCreateKey(w.stateDir)
-		if err != nil {
-			w.log.Error("the key of this instance cannot be used", "error", err.Error())
-			return
-		}
-		var mu sync.Mutex
-		var wg sync.WaitGroup
-		slots := make(chan struct{}, hostsParallel)
-		for _, p := range list {
-			slots <- struct{}{}
-			wg.Go(func() {
-				defer func() { <-slots }()
-				res := stationquery.Query(w.ctx, p, signer)
-				mu.Lock()
-				next[hostKey(p)] = res
-				mu.Unlock()
-			})
-		}
-		wg.Wait()
+	var mu sync.Mutex
+	var wg sync.WaitGroup
+	slots := make(chan struct{}, hostsParallel)
+	for _, p := range list {
+		slots <- struct{}{}
+		wg.Go(func() {
+			defer func() { <-slots }()
+			signer := keys.Find(p.KeyFingerprint)
+			if signer == nil {
+				signer = keys.Current
+			}
+			res := stationquery.Query(w.ctx, p, signer)
+			mu.Lock()
+			next[hostKey(p)] = res
+			mu.Unlock()
+		})
 	}
+	wg.Wait()
 	if w.ctx.Err() != nil {
 		return
 	}
@@ -161,11 +189,18 @@ func (s *server) controlHosts(c *call) (any, error) {
 		s.log.Warn("the list of pairings cannot be read", "error", err.Error())
 		return nil, errors.New("the list of pairings cannot be read")
 	}
+	keys, err := pairings.LoadKeys(s.stateDir)
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		s.log.Warn("the keys of this instance cannot be read", "error", err.Error())
+		return nil, errors.New("the keys of this instance cannot be read")
+	}
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	for _, p := range list {
 		r, ok := w.results[hostKey(p)]
-		res.Hosts = append(res.Hosts, hostEntry(p, r, ok))
+		e := hostEntry(p, r, ok)
+		e.KeySwapOpen = keys.SwapOpen(p)
+		res.Hosts = append(res.Hosts, e)
 	}
 	return res, nil
 }

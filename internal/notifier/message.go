@@ -38,6 +38,10 @@ type Event struct {
 	// EventOOMKilled; Program is the process the kernel ended, for EventOOMKilled. Since is when a service failed,
 	// zero when systemd does not tell, and the time of the kill for EventOOMKilled.
 	Unit, Program string
+	// User, Address, Detail and Count describe a security event: the account and the client address of a login, the
+	// key fingerprint or the protocol and port, and the failed attempts of EventLoginFailures.
+	User, Address, Detail string
+	Count                 int
 	// Kind, Container and Since describe a container failure, for EventContainerFailed, EventRecovered and
 	// EventRecoveryFailed; on a recovery Kind is the kind of the ended failure. Time is when the transition was
 	// found.
@@ -104,6 +108,11 @@ type body struct {
 	// Unit and Program are set on oom-killed, service-failed and service-recovered.
 	Unit    string `json:"unit,omitempty"`
 	Program string `json:"program,omitempty"`
+	// The fields of a security event.
+	User    string `json:"user,omitempty"`
+	Address string `json:"address,omitempty"`
+	Detail  string `json:"detail,omitempty"`
+	Count   int    `json:"count,omitempty"`
 	// The fields of a container failure; since and at are RFC 3339 times in UTC.
 	Kind      string `json:"kind,omitempty"`
 	Container string `json:"container,omitempty"`
@@ -292,6 +301,8 @@ func webhookBody(ev Event) body {
 		if ev.Type == EventServiceRecovered {
 			b.At = utc(ev.Time)
 		}
+	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened:
+		b.User, b.Address, b.Detail, b.Count, b.At = ev.User, ev.Address, ev.Detail, ev.Count, utc(ev.Time)
 	case EventRolledBack, EventRollbackFailed:
 		b.Findings, b.FindingsMore = safeFindings(ev), ev.FindingsMore
 	case EventContainerFailed, EventRecovered, EventRecoveryFailed:

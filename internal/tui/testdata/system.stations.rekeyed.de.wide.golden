@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht  [◎ Host]  ▣ Sicherheit   ◈ Backups   ◷ Überwachung   ▦ Software   ▤ Deployment   ⚙ Plattform            
+   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                               [ d entfernen ] [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
+  KENNUNG  ROLLE  FINGERABDRUCK DES SCHLÜSSELS                        LETZTER ZUGRIFF                                   
+  ───────────────────────────────────────────────────────────────────────────────────────                               
+> office   read   SHA256:AbC╔═ Host ═══════════════════════════════════════════════════════╗                            
+  lab      read   SHA256:ZyX║ Schlüssel ersetzt                                            ║                            
+                            ║                                                              ║                            
+                            ║ Der neue Schlüssel ist auf 1 von 3 gekoppelten Hosts.        ║                            
+                            ║                                                              ║                            
+                            ║ 2 Hosts nehmen noch nur den älteren Schlüssel an, den dieser ║                            
+                            ║ Host für sie behält:                                         ║                            
+                            ║                                                              ║                            
+                            ║ db.example.org:2222 (Leitstelle office): Keine Verbindung    ║                            
+                            ║ zum Host.                                                    ║                            
+                            ║ Nächster Schritt: Er wird beim nächsten Kontakt nachgezogen, ║                            
+                            ║ solange der Zweckbereich Leitstelle an ist, oder beim        ║                            
+                            ║ nächsten Tausch des Schlüssels.                              ║                            
+                            ║                                                              ║                            
+                            ║ old.example.org (Leitstelle office): Der Host hat den Tausch ║                            
+                            ║ abgelehnt.                                                   ║                            
+                            ║ Nächster Schritt: Die Schlüsseldatei dort enthält die Zeile  ║                            
+                            ║ dieser Leitstelle mehrfach oder in anderer Form. Ein Admin   ║                            
+                            ║ dieses Hosts entfernt die Leitstelle, danach koppelst du mit ║                            
+                            ║ einem neuen Token neu.                                       ║                            
+                            ║                                                              ║                            
+                            ║ Bei Verlust des Schlüssels oder Verdacht auf fremde Hände    ║                            
+                            ║ hilft der Tausch nicht, denn wer den alten Schlüssel hat,    ║                            
+                            ║ könnte ihn ebenfalls tauschen. Entferne dann diese           ║                            
+                            ║ Leitstelle auf jedem gekoppelten Host und koppele jeden mit  ║                            
+                            ║ einem neuen Token neu.                                       ║                            
+                            ║                                                              ║                            
+                            ║ [ enter schließen ]                                          ║                            
+                            ║ n/esc/enter schließen                                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+? Hilfe  k Aktionen                                                                                                  1/2

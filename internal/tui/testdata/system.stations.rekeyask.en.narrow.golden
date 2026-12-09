@@ -1,0 +1,24 @@
+◆ qhost                                              ⠋ Run web-shop 0:42  v1.2.3
+  Overview[Host]Security Backups Monitoring Software Deployment Platform        
+  Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
+────────────────────────────────────────────────────────────────────────────────
+      [ d remove ] [ u replace key ] [ p pair with a host ] [ n invite station ]
+  ⚠ Replace the key of this host as a control station on every coupled host?    
+                                                                                
+  This host makes a new key and saves it first, keeping the old one. Then it    
+  logs in to each coupled host with the old key over the usual connection,      
+  checks the host key against the pairing and sends the public half of the new  
+  key, nothing else. The host replaces the old key with the new one in the line 
+  of this station, and this host confirms it by logging in with the new key. A  
+  host that cannot be reached keeps the old key, which still works there, until 
+  it is moved at its next contact while the purpose area control is on, or by   
+  the next replacement. No new token is needed. This can take several minutes if
+  a host hangs.                                                                 
+  If the key is lost or may be in other hands, replacing it does not help,      
+  because whoever holds the old key could replace it too. Then remove this      
+  control station on every coupled host and pair again with a new token from    
+  each.                                                                         
+  $ sudo qhost control rekey --confirm --output json                            
+                                                                                
+                                                                                
+y yes, with sudo  n/esc/enter cancel  k actions                                 

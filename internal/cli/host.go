@@ -66,7 +66,7 @@ func newHostCommand(program *cobracli.Program, state *notRunning, secrets *redac
 			"is locked or expired and which SSH keys it has are shown only to root; otherwise they are unknown.\n" +
 			"The command file reads a folder or file as root. The commands apply, undo and journal change the host or\n" +
 			"read its journal and need root; apply --proposal applies a proposal of the host after a person reviewed\n" +
-			"it. The commands auth-events and ssh-keys read the SSH logins and the fingerprints of the SSH keys through the root helper; they need no sudo. The command usage reads the current load of the host from the host service, usage-history its history, usage-history-settings turns the history on or off and sets how long it is kept. Every change is recorded in the action log ('qhost audit'). See 'qhost help host-admin'.",
+			"it. The commands auth-events and ssh-keys read the SSH logins and the fingerprints of the SSH keys through the root helper; they need no sudo. The command usage reads the current load of the host from the host service, usage-history its history, usage-history-settings turns the history on or off and sets how long it is kept. The command security lists what the security watch of the host service found and marks a login origin as known. Every change is recorded in the action log ('qhost audit'). See 'qhost help host-admin'.",
 		// The caller is checked after the command line is, so a mistyped command line shows its usage first.
 		PersistentPreRunE: func(_ *cobra.Command, _ []string) error { return hostEnv.requireAdmin() },
 		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
@@ -76,7 +76,7 @@ func newHostCommand(program *cobracli.Program, state *notRunning, secrets *redac
 		newHostServicesCommand(program), newHostServiceCommand(program),
 		newHostApplyCommand(program, state, secrets), newHostUndoCommand(program), newHostJournalCommand(program), newHostConfirmCommand(program), newHostSSHCommand(program), newHostFirewallCommand(program),
 		newHostUsageCommand(program, state), newHostUsageHistoryCommand(program, state),
-		newHostUsageHistorySettingsCommand(program, state), newHostAuthEventsCommand(program, state), newHostSSHKeysCommand(program, state))
+		newHostUsageHistorySettingsCommand(program, state), newHostAuthEventsCommand(program, state), newHostSSHKeysCommand(program, state), newHostSecurityCommand(program, state))
 	return cmd
 }
 

@@ -1,0 +1,102 @@
+package pairclienttest
+
+import (
+	"encoding/json"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"testing"
+
+	"golang.org/x/crypto/ssh"
+)
+
+// The answers of a coupled host to the read questions.
+const (
+	StatusAnswer = `{"v":1,"ok":true,"result":{"version":"1.2.3","started_at":"2026-01-01T00:00:00Z"}}` + "\n"
+	UsageAnswer  = `{"v":1,"ok":true,"result":{"cpu_percent":12.5,"cores":4,"memory":{"total_bytes":100,"used_bytes":40,"available_bytes":60}}}` + "\n"
+)
+
+// Station is a fake coupled host: it accepts one key of the station, answers the read questions and swaps the key
+// on station.rekey as the forced command does.
+type Station struct {
+	*Host
+	// Down makes the host close each connection before the handshake.
+	Down atomic.Bool
+
+	id    string
+	mu    sync.Mutex
+	key   ssh.PublicKey
+	lines []string
+	// rekey, when set, answers a swap to key instead; with swap the host takes key anyway.
+	rekey func(key string) (answer string, swap bool)
+}
+
+// StartStation runs a coupled host that holds key for the station id until the test ends. rekey may replace the
+// answer to a swap; nil swaps and answers as a host does.
+func StartStation(t testing.TB, key ssh.PublicKey, id string, rekey func(key string) (answer string, swap bool)) *Station {
+	t.Helper()
+	s := &Station{id: id, key: key, rekey: rekey}
+	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, MaxLines: 2, Answer: s.answer})
+	done := make(chan struct{})
+	t.Cleanup(func() { close(done) })
+	go func() {
+		for {
+			select {
+			case l := <-s.Lines:
+				s.mu.Lock()
+				s.lines = append(s.lines, l)
+				s.mu.Unlock()
+			case <-done:
+				return
+			}
+		}
+	}()
+	return s
+}
+
+// Holds reports whether the host accepts k.
+func (s *Station) Holds(k ssh.PublicKey) bool { return s.accepts(k) }
+
+// Read returns the request lines the host read so far.
+func (s *Station) Read() []string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return append([]string(nil), s.lines...)
+}
+
+func (s *Station) accepts(k ssh.PublicKey) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return string(k.Marshal()) == string(s.key.Marshal())
+}
+
+func (s *Station) answer(line string) []byte {
+	switch {
+	case strings.Contains(line, `"station.rekey"`):
+		return []byte(s.swap(line))
+	case strings.Contains(line, `"status"`):
+		return []byte(StatusAnswer)
+	case line == "":
+		return []byte("\n")
+	}
+	return []byte(UsageAnswer)
+}
+
+func (s *Station) swap(line string) string {
+	var req struct{ Key string }
+	_ = json.Unmarshal([]byte(line), &req)
+	k, _, _, _, err := ssh.ParseAuthorizedKey([]byte(req.Key))
+	if err != nil {
+		return `{"v":1,"error":{"code":"bad-key","message":"x"}}` + "\n"
+	}
+	answer, swap := `{"v":1,"ok":true,"result":{"id":"`+s.id+`","fingerprint":"`+ssh.FingerprintSHA256(k)+`"}}`+"\n", true
+	if s.rekey != nil {
+		answer, swap = s.rekey(req.Key)
+	}
+	if swap {
+		s.mu.Lock()
+		s.key = k
+		s.mu.Unlock()
+	}
+	return answer
+}

@@ -52,7 +52,9 @@ func notifyEditGerman() map[kittui.TextID]string {
 
 // hostOnlyEvents are the events only a channel of the host can select.
 var hostOnlyEvents = map[string]bool{control.NotifyEventRebootRequired: true, control.NotifyEventChangeTakenBack: true,
-	control.NotifyEventOOMKilled: true, control.NotifyEventServiceFailed: true, control.NotifyEventServiceRecovered: true}
+	control.NotifyEventOOMKilled: true, control.NotifyEventServiceFailed: true, control.NotifyEventServiceRecovered: true,
+	control.NotifyEventLoginNewOrigin: true, control.NotifyEventLoginRoot: true, control.NotifyEventLoginFailures: true,
+	control.NotifyEventAdminAdded: true, control.NotifyEventSSHKeyAdded: true, control.NotifyEventPortOpened: true}
 
 // channelEvents are the events the channels of the page shown can receive, in the order of the notifier. Only the
 // channels of the host get the events of the host itself.
