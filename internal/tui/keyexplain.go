@@ -54,6 +54,7 @@ var keyNotes = []keyNote{
 	{actServiceDisable, "Stops the marked service from starting at boot.", "Hält den markierten Dienst davon ab, beim Hochfahren zu starten."},
 	{actUpdatesRefresh, "Asks the package sources which updates exist; nothing is installed.", "Fragt die Paketquellen, welche Updates es gibt. Es wird nichts installiert."},
 	{actUpdatesInstall, "Installs all available updates, after you confirm.", "Spielt alle verfügbaren Updates ein, nachdem du bestätigt hast."},
+	{actKnown, "Marks the place of the marked entry as known, after asking, so a later login from there is no longer reported as new.", "Markiert den Ort des markierten Eintrags nach Rückfrage als bekannt, damit eine spätere Anmeldung von dort nicht mehr als neu gemeldet wird."},
 	{actLogsNext, "Reads the next page of older entries of the system log.", "Liest die nächste Seite älterer Einträge des Systemprotokolls."},
 	{actLogsPrev, "Reads the previous page of newer entries of the system log.", "Liest die vorige Seite neuerer Einträge des Systemprotokolls."},
 	{actRecipeInstall, "Installs the marked tool from its recipe, after the form of its settings and your confirmation.", "Installiert das markierte Werkzeug aus seinem Rezept, nach dem Formular seiner Einstellungen und deiner Bestätigung."},

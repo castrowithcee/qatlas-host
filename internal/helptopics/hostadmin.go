@@ -18,6 +18,7 @@ Reading:
   sudo qhost host file <path>
   qhost host auth-events [--since <duration or time>]
   qhost host ssh-keys
+  qhost host security show [--limit <n>]
   qhost host firewall
   qhost host services
   qhost host service <unit> [--lines <n>]
@@ -25,6 +26,8 @@ Reading:
 host updates lists the packages with a newer version, security updates first, and the packages the system holds back with the reason. It also shows how old the package list is and whether a restart is needed. It only reads, and on a system without a supported package manager it says so.
 
 host firewall shows which firewall leads the host (ufw, firewalld, nftables, iptables, Plesk or none), whether qhost can lead it (ufw) or only assesses it (the others; Plesk leads its own and is foreign), which Docker firewall backend is set, and the ports that can be reached: the listening ports of the host with protocol, address and, as far as it can be seen without root, the service, and the ports of running containers that Docker publishes, with their engine. Each port says whether the firewall lets it through: open, blocked, limited (some senders only), local (the host itself only) or unknown. The rules of the firewall can be read only as root, so without sudo every port that is not local is unknown and the output says so. Docker publishes ports in front of the input rules of the firewall, so only the chain DOCKER-USER can filter them; with rules in it, or with the nftables backend of Docker, they are unknown. It only reads and keeps no state.
+
+host security show lists what the security watch of the host service found, newest first, with time, kind, user, address, detail and whether the origin of a login from a new address is known now; --limit takes 1 to 1000. host security known <address> marks a client address as a known origin and needs sudo. See qhost help notifications for the kinds.
 
 A user or group is a system user or group when its ID lies outside 1000 to 60000, so root and nobody count as system accounts. A user is an admin in the admin group (sudo on Debian and Ubuntu, wheel on RHEL, Rocky Linux and AlmaLinux), a docker user in the group docker, and enabled in the group qhost. A group lists the users whose primary group it is as members.
 

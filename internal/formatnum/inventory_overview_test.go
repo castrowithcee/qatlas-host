@@ -39,6 +39,7 @@ var overview = map[string]struct {
 	"notify-channels.json (host service)":     {Service: "host", Key: "notify-channels.json", Dirs: []string{"notifier"}},
 	"usage-history.json":                      {Service: "host", Key: "usage-history.json", Dirs: []string{"hostservice", "host/usagehistory"}},
 	"metrics.db (SQLite: application_id, then the migration history)": {Service: "host", Key: "metrics.db", Dirs: []string{"hostservice"}},
+	"security.db (SQLite: the migration history)":                     {Service: "host", Key: "security.db", Dirs: []string{"hostservice", "host/securitystore"}},
 
 	"/etc/qhost-deploy/window.json":                                                     {Reason: "a file below /etc, which no service keeps data in"},
 	"/etc/qhost-deploy/backup.json":                                                     {Reason: "a file below /etc, which no service keeps data in"},

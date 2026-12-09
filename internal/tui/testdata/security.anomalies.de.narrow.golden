@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht Host[Sicherheit]Backups Überwachung Software Deployment Plattform   
+   SSH   Firewall  (Auffälligkeiten)                                            
+────────────────────────────────────────────────────────────────────────────────
+                                                     [ M als bekannt markieren ]
+  ZEIT              WAS GESCHAH         BENUTZER  VON ODER DETAIL  BEKANNTER ORT
+  ──────────────────────────────────────────────────────────────────────────────
+> 2026-10-30 09:05  viele fehlgeschla…            203.0.113.9 12…  nein         
+  2026-10-30 08:40  Anmeldung von ein…  ben       198.51.100.7     nein         
+  2026-10-29 17:02  neuer offener Port            tcp/8443                      
+  2026-10-28 07:30  Anmeldung von ein…  alice     192.0.2.44       ja           
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+  qhost sucht jede Minute nach Auffälligem auf diesem Host: einer Anmeldung von 
+  einem Ort, den es noch nicht kennt, vielen fehlgeschlagenen Anmeldungen, einer
+  Anmeldung als root, einem neuen Administrator, einem neuen SSH-Schlüssel oder 
+  einem neu geöffneten Port. Jeder Fund steht hier und geht an deine            
+  Benachrichtigungskanäle. Beim ersten Blick lernt qhost nur, was normal ist,   
+  und meldet nichts.                                                            
+/ Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                1/4
