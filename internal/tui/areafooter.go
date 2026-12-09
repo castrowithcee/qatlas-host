@@ -2,10 +2,12 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// listAreaFooter is the key line of the Containers and Proposals areas, each a list that opens a detail.
+// listAreaFooter is the key line of the Containers, Proposals and Software areas, each a list that opens a detail.
 func (m *Model) listAreaFooter(common, nav []kittui.Hint) []kittui.Hint {
 	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 	switch {
+	case m.area == areaSoftware:
+		return m.softwareFooter(common, nav)
 	case m.area == areaContainers && m.ctv.open:
 		return append(append(append([]kittui.Hint{back, containerLogsHint()},
 			append(append(containerActionHints(), m.adoptHints()...), m.stackDetailHints()...)...), common...), scrollHints()...)

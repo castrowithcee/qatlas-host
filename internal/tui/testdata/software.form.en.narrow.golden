@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security  [▦ Software]  ▤ Deployment   ⚙ Platform    
+────────────────────────────────────────────────────────────────────────────────
+  Settings of Test tool                                                         
+                                                                                
+Test tool is set up with these settings. Saving shows what changes and the exact
+commands before anything runs. A secret is never shown: leave its field empty to
+keep what the vault holds.                                                      
+                                                                                
+           ╔═══════════════════════════════════════════════════════════════════╗
+> Greeting ║ hello_                                                            ║
+           ╚═══════════════════════════════════════════════════════════════════╝
+           A word the tool shows.                                               
+           ╭───────────────────────────────────────────────────────────────────╮
+  Mode     │ quiet                                                           ▾ │
+           ╰───────────────────────────────────────────────────────────────────╯
+           ╭───────────────────────────────────────────────────────────────────╮
+  Token    │ empty                                                             │
+           ╰───────────────────────────────────────────────────────────────────╯
+                                                                                
+                                                                                
+                                                                                
+[ F2 save ]  [ esc discard ]                                                    
+F2 save  esc discard  F9 help  F4 actions                         tab next field
