@@ -117,6 +117,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"service/dockerconfig.go", "the Docker client configuration, Docker's format"},
 	{"stationkeys/stationkeys.go", "only reads the key file of the control stations, in OpenSSH format; opening its folder is all it does"},
 	{"stacks/secretswrite.go", "secrets.env, an env file read by Docker Compose"},
+	{"uninstall/firewall.go", "removes qhost's block from after.rules and after6.rules of ufw, files in the format of ufw"},
 }
 
 var fileWriters = map[string]map[string]bool{
