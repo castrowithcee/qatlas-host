@@ -175,7 +175,17 @@ func (a recipeActions) stackInstallParts(rec recipe.Recipe, values map[string]st
 	if err != nil {
 		return nil, err
 	}
-	parts := []recipePart{stackAddPart(rec.Name, names, run, enable), folder}
+	head := stackAddPart(rec.Name, names, run, enable)
+	if st, _ := rec.Stack(); st.Conflict != nil {
+		capture := head.plan.Capture
+		head.plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
+			if err := st.Conflict(); err != nil {
+				return nil, Refusef("%v. qhost changed nothing", err)
+			}
+			return capture(ctx)
+		}
+	}
+	parts := []recipePart{head, folder}
 	for _, f := range files {
 		p, err := stackFilePart(f)
 		if err != nil {

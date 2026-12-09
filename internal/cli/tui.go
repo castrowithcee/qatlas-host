@@ -23,6 +23,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
 	"github.com/castrowithcee/qatlas-host/internal/admins"
+	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
@@ -56,7 +57,7 @@ func newTUICommand() *cobra.Command {
 		Use:   "tui",
 		Short: "Open the terminal interface",
 		Long: "tui opens the terminal interface. Its main points are Overview, Host, Security, Network (only where a\n" +
-			"Tailscale client is found), Deployment and Platform, switched with the left and right keys on the tab line,\n" +
+			"Tailscale or NetBird client is found), Deployment and Platform, switched with the left and right keys on the tab line,\n" +
 			"where the interface starts, or with the menu (m) or the command line (:). It starts by default in\n" +
 			"Overview (Platform > General changes the start point). Down or enter lead into the content; up in the first\n" +
 			"row or at the top of a text, and esc in a list, lead back to the tab line. Tab moves the focus between the two as well. " + tuiLongOverview +
@@ -163,7 +164,7 @@ func newTUICommand() *cobra.Command {
 			}
 			hostChannel := tui.NewHostChannel(hostEndpoint())
 			opts := tui.Options{Backend: backend, Folders: tuiFolders{}, Deploy: tuiDeploySetup{}, In: in, Out: out, HostRun: hostRunner,
-				HostLog: hostChannel, HostStations: hostChannel, HostProposals: hostChannel, HostUsage: hostChannel, HostStorage: hostChannel, HostAlerts: hostChannel, Orders: func() ([]roothelper.OpenOrder, error) { return roothelper.ReadOrders("") }, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck, Version: version, NoReleaseCheck: os.Getenv("QHOST_NO_UPDATE_CHECK") == "1"}
+				HostLog: hostChannel, HostStations: hostChannel, HostsReader: hostChannel, ControlArea: func() bool { return readAreaState(areas.Control).On }, HostProposals: hostChannel, HostUsage: hostChannel, HostStorage: hostChannel, HostAlerts: hostChannel, Orders: func() ([]roothelper.OpenOrder, error) { return roothelper.ReadOrders("") }, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck, Version: version, NoReleaseCheck: os.Getenv("QHOST_NO_UPDATE_CHECK") == "1"}
 			schema, err := tui.PrefsSchema()
 			if err != nil {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface cannot start: " + err.Error(),

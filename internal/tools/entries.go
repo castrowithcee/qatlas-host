@@ -244,6 +244,9 @@ var entries = []Entry{
 		"against the token, hand over the public key of this instance and keep the pairing. Answers address, port, id, role and host key.",
 		object([]string{"token"}, props{"token": str()}), "control redeem"),
 	hostCmd("station.list", ClassRead, "List the control stations that may reach this host over SSH: id, role, fingerprint of the key and time of the latest access in the action log.", none, "control list"),
+	hostCmd("control.hosts", ClassRead, "Show the hosts this host is coupled to as a control station, with the result of the latest query: reachable or not "+
+		"(and why), version, load, and whether alerts, last backup and open updates are available (they are not yet). Needs the purpose area control; "+
+		"refresh asks the hosts now. With the area off it answers that and lists no host.", object(nil, props{"refresh": boolean()}), "control hosts"),
 	hostCmd("storage", ClassRead, "Show every store of the host service: its size, its oldest entry and how long it keeps its data.", none, "storage show"),
 	hostCmd("storage.cleanup", ClassChange, "Apply the retention of every store of the host service at once and compact the history database. Deletes only what the retention would delete anyway.", none, "storage clean"),
 	hostCmd("auth.events", ClassRead, "Read the SSH login attempts of the host since a time (RFC 3339, default 24 hours back, at most 31 days): time, user, "+
@@ -337,6 +340,11 @@ var entries = []Entry{
 	local("software.unban", ClassRoot, ScopeHost, "Lift the ban of one address in fail2ban (with the jail, as the action fail2ban.unban of host.apply) or in CrowdSec "+
 		"(without a jail, as the action crowdsec.unban; a single address, not a range). Tool, jail and address as shown by software.bans.",
 		object([]string{"tool", "address"}, props{"tool": str(), "jail": str(), "address": str()}), "software unban"),
+	local("backup.target.list", ClassRead, ScopeHost, "List the targets of the backups of the host with kind, repository and the files of their encrypted key and access. It holds no secret.", none, "backup target list"),
+	local("backup.target.check", ClassRoot, ScopeHost, "Check a backup target, as the action backup.check-target of host.apply: free space where the target has one, and that restic opens the repository with its key.",
+		nameArg, "backup target check"),
+	local("backup.target.remove", ClassRoot, ScopeHost, "Remove a backup target and its encrypted key and access from the host, as the action backup.remove-target of host.apply. The repository at the target stays.",
+		nameArg, "backup target remove"),
 	local("host.undo", ClassRoot, ScopeHost, "Undo a journaled change of the host.",
 		object([]string{"journal_id"}, props{"journal_id": str()}), "host undo"),
 	local("host.journal", ClassRoot, ScopeHost, "List the latest changes of the host.", none, "host journal"),

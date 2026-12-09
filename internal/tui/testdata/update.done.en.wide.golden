@@ -1,5 +1,5 @@
 ◆ qhost                                                    ⠋ Run web-shop 19:00:30  ● Update 2 stacks: succeeded  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ▦ Software  [▤ Deployment]  ⚙ Platform                                
   (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            

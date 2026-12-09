@@ -207,15 +207,7 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 	// The lists of the sections hold the old translator; they are built again from what was read.
 	m.secs, m.secLists, m.baseList = nil, nil, nil
 	m.ct.secs, m.ct.lists, m.ct.base = nil, nil, nil
-	if m.loaded {
-		m.fillStacks()
-	}
-	if m.ct.loaded {
-		m.fillContainers()
-	}
-	if m.prop.loaded {
-		m.fillProposals()
-	}
+	m.refillLists()
 	m.setCredentials(s.credRead)
 	m.setChannels(s.notifyRead)
 	if m.sys.loaded {

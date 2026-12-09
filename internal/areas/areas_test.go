@@ -120,3 +120,13 @@ func TestFolderOthersCanWriteIsRefusedAndUnknownAreaToo(t *testing.T) {
 		t.Fatal("an unknown area was accepted")
 	}
 }
+
+func TestControlIsOffWithoutChoiceAndOnAfterIt(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "areas.json")
+	if on, chosen, err := Enabled(path, Control, func() bool { return false }); err != nil || on || chosen {
+		t.Fatalf("Enabled = %v %v %v, want off by default", on, chosen, err)
+	}
+	if !IsKnown(Control) || Known[0] != Deploy || Known[1] != Control {
+		t.Fatalf("Known = %v", Known)
+	}
+}

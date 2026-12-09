@@ -54,6 +54,8 @@ var keyNotes = []keyNote{
 	{actServiceDisable, "Stops the marked service from starting at boot.", "Hält den markierten Dienst davon ab, beim Hochfahren zu starten."},
 	{actUpdatesRefresh, "Asks the package sources which updates exist; nothing is installed.", "Fragt die Paketquellen, welche Updates es gibt. Es wird nichts installiert."},
 	{actUpdatesInstall, "Installs all available updates, after you confirm.", "Spielt alle verfügbaren Updates ein, nachdem du bestätigt hast."},
+	{actRecipeInstall, "Installs the marked tool from its recipe, after the form of its settings and your confirmation.", "Installiert das markierte Werkzeug aus seinem Rezept, nach dem Formular seiner Einstellungen und deiner Bestätigung."},
+	{actRecipeTakeOver, "Hands the marked tool, which is here without qhost, to qhost without changing a package.", "Übergibt das markierte Werkzeug, das ohne qhost da ist, an qhost, ohne ein Paket zu ändern."},
 	{actUpdatesSecurity, "Installs only the security updates, after you confirm.", "Spielt nur die Sicherheitsupdates ein, nachdem du bestätigt hast."},
 	{actStackStart, "Starts all containers of the stack.", "Startet alle Container des Stacks."},
 	{actStackStop, "Stops all containers of the stack.", "Stoppt alle Container des Stacks."},
@@ -91,6 +93,8 @@ var keyNotes = []keyNote{
 	{kittui.ActionTextNumbers, "Shows or hides the line numbers.", "Zeigt oder verbirgt die Zeilennummern."},
 	{kittui.ActionTextReveal, "Reveals or masks the hidden values.", "Deckt die verborgenen Werte auf oder maskiert sie."},
 
+	{actBackupCheck, "Checks the marked backup target as root: its free space where it reports one, and that its repository opens with its key.", "Prüft das markierte Backup-Ziel als root: seinen freien Platz, wo es ihn meldet, und dass sich sein Repository mit seinem Schlüssel öffnen lässt."},
+	{actBackupShowKey, "Shows the key of the backups of the marked target again, after the sudo password.", "Zeigt den Schlüssel der Backups des markierten Ziels erneut, nach dem sudo-Passwort."},
 	{actStorageClean, "Deletes the data every store has kept longer than its retention and gives the space back, after asking.", "Löscht die Daten, die ein Speicher länger als seine Aufbewahrung hält, und gibt den Platz zurück, nach Rückfrage."},
 	{actFetch, "Reads the repository of the stack again right away.", "Liest das Repository des Stacks sofort neu ein."},
 	{actTest, "Sends a test message through the chosen channel.", "Sendet eine Testnachricht über den gewählten Kanal."},

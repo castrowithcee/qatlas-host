@@ -24,7 +24,12 @@ type StackFile struct {
 // Stack makes the recipe a Compose stack of the deployment: its files go to StackDir(recipe name), and the deploy
 // service commits and rolls them out. A recipe with a Stack step is a container recipe: it has no other step, so
 // it installs no package and the host needs Docker. Only non-secret settings reach its templates.
-type Stack struct{ Files []StackFile }
+type Stack struct {
+	Files []StackFile
+	// Conflict, when set, is asked before an install changes anything; an error refuses the install, for a tool of
+	// the same kind that runs on the host already and that qhost does not touch.
+	Conflict func() error
+}
 
 // stackFileName is the form of a file name of a stack: no path and no leading dot, so nothing of Git or of the
 // settings folder of a stack can be named; only .env, the variables of Compose, may start with one.

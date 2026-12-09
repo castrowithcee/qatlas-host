@@ -1,0 +1,152 @@
+package tui
+
+import (
+	"fmt"
+	"strings"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/usage"
+)
+
+// controlHostView draws the view of the opened host, scrolled to the first shown line.
+func (m *Model) controlHostView(width, height int) string {
+	c := &m.ctl
+	lines := m.controlHostLines(width)
+	c.total, c.rows = len(lines), height
+	c.top = max(min(c.top, c.total-c.rows), 0)
+	if c.total > c.rows {
+		m.scrollNote = fmt.Sprintf("%d/%d", c.top+c.rows, c.total)
+	}
+	m.textPart(func(steps int) { c.top = wheeled(c.top, c.total, c.rows, steps) }, width, height, 0)
+	return strings.Join(lines[c.top:min(c.top+height, len(lines))], "\n")
+}
+
+// controlHostLines is the whole view of a host: its state with the cause and the next step, what it reported, and
+// the pairing. The texts come from another host and are drawn as text only.
+func (m *Model) controlHostLines(width int) []string {
+	t := m.text
+	h, ok := m.ctl.byID[m.ctl.openID]
+	if !ok {
+		return m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlGone), width)
+	}
+	lines := []string{"  " + m.styles.TitleLine(h.Name, "", max(width-2, 1)), ""}
+	panel := func(title kittui.TextID, build func(width int) []string) {
+		lines = append(lines, m.framed(t.Lookup(title), "", width, 0, build)...)
+	}
+	panel(textCtlPanelState, func(w int) []string { return m.controlStateLines(h, w) })
+	panel(textCtlPanelReading, func(w int) []string { return m.controlReadingLines(h, w) })
+	if h.Usage.Available && len(h.Usage.Value.Filesystems) > 0 {
+		panel(textCtlPanelDisks, func(w int) []string { return m.controlDiskLines(h.Usage.Value.Filesystems, w) })
+	}
+	panel(textCtlPanelPairing, func(w int) []string { return m.controlPairingLines(h, w) })
+	return lines
+}
+
+func (m *Model) controlStateLines(h control.HostEntry, w int) []string {
+	t := m.text
+	tone := kittui.StyleWarn
+	switch h.State {
+	case control.HostReachable:
+		tone = kittui.StyleOK
+	case control.HostUnreachable:
+		tone = kittui.StyleFail
+	}
+	word := m.controlWord(h)
+	if h.State == control.HostUnreachable {
+		word = t.Lookup(textCtlUnreachable)
+	}
+	out := m.panelFields([]field{{t.Lookup(textCtlFState), word, tone}, {t.Lookup(textCtlFChecked), m.controlChecked(h), kittui.StyleText}}, w)
+	if h.State != control.HostUnreachable {
+		return out
+	}
+	_, why, next := controlReason(h.Reason)
+	reason := t.Lookup(why)
+	if why == textCtlWhyOther {
+		reason = t.Lookup(why, kittui.Escape(h.Reason))
+	}
+	out = append(out, "")
+	out = append(out, m.wrapped(detailIndent, kittui.StyleText, reason, w)...)
+	return append(append(out, ""), m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textCtlNextStep, t.Lookup(next)), w)...)
+}
+
+func (m *Model) controlReadingLines(h control.HostEntry, w int) []string {
+	t := m.text
+	none, na := t.Lookup(textNoValue), t.Lookup(textCtlNotAvail)
+	version := none
+	if h.Version.Available {
+		version = h.Version.Value
+	}
+	fields := []field{{t.Lookup(textColCtlVersion), version, kittui.StyleText}}
+	if h.Usage.Available {
+		fields = append(fields, m.hostLoadFields(h.Usage.Value, none)...)
+	} else {
+		fields = append(fields, field{t.Lookup(textColCtlCPU), none, kittui.StyleText})
+	}
+	fields = append(fields, field{t.Lookup(textColCtlAlerts), na, kittui.StyleHint}, field{t.Lookup(textColCtlBackup), na, kittui.StyleHint},
+		field{t.Lookup(textColCtlUpdates), na, kittui.StyleHint})
+	out := m.panelFields(fields, w)
+	if !h.Usage.Available {
+		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlNoReadings), w)...)
+	}
+	return out
+}
+
+// usageFields are the readings of the load of a host that it gave.
+func (m *Model) hostLoadFields(u control.HostUsageResult, none string) []field {
+	t := m.text
+	cpu, _, _ := usedShares(u, none)
+	fields := []field{{t.Lookup(textColCtlCPU), cpu, kittui.StyleText}}
+	if u.Cores > 0 {
+		fields = append(fields, field{t.Lookup(textCtlFCores), fmt.Sprint(u.Cores), kittui.StyleText})
+	}
+	if l := u.Load; l != nil {
+		fields = append(fields, field{t.Lookup(textCtlFLoad), fmt.Sprintf("%.2f / %.2f / %.2f", l.One, l.Five, l.Fifteen), kittui.StyleText})
+	}
+	return append(fields, field{t.Lookup(textColCtlMemory), memoryText(u.Memory, none), kittui.StyleText},
+		field{t.Lookup(textCtlFSwap), memoryText(u.Swap, none), kittui.StyleText})
+}
+
+func memoryText(mem *usage.Memory, none string) string {
+	if mem == nil || mem.TotalBytes == 0 {
+		return none
+	}
+	return fmt.Sprintf("%s / %s  %d %%", humanSize(int64(mem.UsedBytes)), humanSize(int64(mem.TotalBytes)), 100*mem.UsedBytes/mem.TotalBytes)
+}
+
+func (m *Model) controlDiskLines(fs []usage.Filesystem, w int) []string {
+	fields := make([]field, 0, len(fs))
+	for _, f := range fs {
+		text := m.text.Lookup(textNoValue)
+		if f.TotalBytes > 0 {
+			text = fmt.Sprintf("%s / %s  %d %%", humanSize(int64(f.UsedBytes)), humanSize(int64(f.TotalBytes)), 100*f.UsedBytes/f.TotalBytes)
+		}
+		fields = append(fields, field{f.Mount, text, kittui.StyleText})
+	}
+	return m.panelFields(fields, w)
+}
+
+func (m *Model) controlPairingLines(h control.HostEntry, w int) []string {
+	t := m.text
+	paired := t.Lookup(textNoValue)
+	if !h.PairedAt.IsZero() {
+		paired = h.PairedAt.In(m.loc).Format("2006-01-02 15:04:05")
+	}
+	out := m.panelFields([]field{
+		{t.Lookup(textCtlFAddress), h.Address, kittui.StyleText}, {t.Lookup(textCtlFPort), fmt.Sprint(h.Port), kittui.StyleText},
+		{t.Lookup(textCtlFKeyType), h.KeyType, kittui.StyleText}, {t.Lookup(textCtlFStation), h.StationID, kittui.StyleText},
+		{t.Lookup(textCtlFRole), h.Role, kittui.StyleText}, {t.Lookup(textCtlFPaired), paired, kittui.StyleText}}, w)
+	// The fingerprint is long and decides whether the key is the right one, so it wraps instead of being cut.
+	out = append(out, m.line(detailIndent, kittui.StyleHint, t.Lookup(textCtlFPrint), w))
+	return append(out, m.wrapped(detailIndent, kittui.StyleText, h.Fingerprint, w)...)
+}
+
+// panelFields are fieldLines inside a panel, whose builders indent by detailIndent and get that much more width.
+func (m *Model) panelFields(fields []field, w int) []string {
+	lines := m.fieldLines(fields, w-2)
+	for i := range lines {
+		lines[i] = "  " + lines[i]
+	}
+	return lines
+}

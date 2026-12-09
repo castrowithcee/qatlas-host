@@ -1,0 +1,231 @@
+package hostchange
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
+)
+
+// The backup actions set up, check and remove a target of the backups of the host (internal/host/backuptarget) and show
+// its key again. The first argument is the name of the target. None of them can be proposed: they handle the key of
+// the backups and the access to the target.
+const (
+	ActionBackupAddTarget    = "backup.add-target"
+	ActionBackupCheckTarget  = "backup.check-target"
+	ActionBackupRemoveTarget = "backup.remove-target"
+	ActionBackupShowKey      = "backup.show-key"
+)
+
+// The list of the targets and the folder of their credentials; tests point them at a temporary tree.
+var (
+	backupTargetsPath   = backuptarget.FilePath
+	backupCredentialDir = backuptarget.CredentialDir
+)
+
+const (
+	backupKeyLabel    = "<key of the backups>"
+	backupAccessLabel = "<access to the target>"
+)
+
+// backupPreviewSecret stands in for the input of backup.add-target where its plan is only shown: a key with its
+// confirmation and every field of the access, so that the plan of each kind can be built.
+var backupPreviewSecret = []byte(`{"key":"preview-only-backup-key","confirm":"key",` +
+	`"access":{"password":"preview","private_key":"preview","key_id":"preview","secret_key":"preview"}}`)
+
+// backupTargetState is the journaled state of backup.add-target: the target it set up.
+type backupTargetState struct {
+	Name string `json:"name"`
+}
+
+func registerBackupActions(r *Registry) error {
+	byName := func(plan func(string) (Plan, error)) func([]string, []byte) (Plan, error) {
+		return func(args []string, _ []byte) (Plan, error) {
+			if len(args) != 1 || !backuptarget.ValidName(args[0]) {
+				return Plan{}, Argf("the action takes the name of a backup target: 1 to 32 lowercase letters, digits and dashes")
+			}
+			return plan(args[0])
+		}
+	}
+	for _, d := range []Definition{
+		{ID: ActionBackupAddTarget, WantsSecret: true, PreviewSecret: backupPreviewSecret, Plan: planBackupAdd, Inverse: inverseBackupAdd},
+		{ID: ActionBackupCheckTarget, Plan: byName(planBackupCheck)},
+		{ID: ActionBackupRemoveTarget, Plan: byName(planBackupRemove)},
+		{ID: ActionBackupShowKey, Plan: byName(planBackupShowKey)},
+	} {
+		if err := r.Register(d); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// planBackupAdd sets up a target: <name> <kind> [key=value]..., the input as backuptarget.Input. A key that was not
+// confirmed refuses the plan, so nothing is set up without the confirmation.
+func planBackupAdd(args []string, secret []byte) (Plan, error) {
+	if len(args) < 2 || !backuptarget.ValidName(args[0]) {
+		return Plan{}, Argf("%s takes the name of the target (1 to 32 lowercase letters, digits and dashes), its kind and its settings", ActionBackupAddTarget)
+	}
+	name := args[0]
+	t, err := backuptarget.ParseArgs(args[1], args[2:])
+	if err != nil {
+		return Plan{}, Argf("%v", err)
+	}
+	in, err := backuptarget.ParseInput(secret)
+	if err != nil {
+		return Plan{}, Argf("%v", err)
+	}
+	access, err := backuptarget.AccessContent(t, in.Access)
+	if err != nil {
+		return Plan{}, Argf("%v", err)
+	}
+	keyCred := backuptarget.KeyCredential(name)
+	cmds := []Command{
+		{Argv: []string{"mkdir", "-p", "-m", "0700", backuptarget.CredentialDir}},
+		{Argv: backuptarget.EncryptArgv(keyCred), Secret: []byte(in.Key), SecretLabel: backupKeyLabel},
+	}
+	what := "the key of the backups"
+	if access != nil {
+		cmds = append(cmds, Command{Argv: backuptarget.EncryptArgv(backuptarget.AccessCredential(name)), Secret: access, SecretLabel: backupAccessLabel})
+		what += " and the access to the target"
+	}
+	cmds = append(cmds,
+		Command{Argv: backuptarget.ResticArgv(name, t, "init", "init")},
+		Command{Argv: append([]string{stepBackupTarget, backupTargetSet, name}, t.Args()...), Builtin: true})
+	return Plan{
+		Sentence: fmt.Sprintf("Set up the backup target %s at %s: encrypt %s with systemd-creds into %s, create the restic "+
+			"repository at the target with restic init and add the target to %s. Nothing secret is written in plain text.",
+			name, t.Repository(), what, backuptarget.CredentialDir, backuptarget.FilePath),
+		Commands: cmds,
+		Redact:   append(in.Secrets(), access),
+		Capture: func(context.Context) (json.RawMessage, error) {
+			if err := refuseTakenTarget(name); err != nil {
+				return nil, err
+			}
+			return json.Marshal(backupTargetState{Name: name})
+		},
+		Check: func(context.Context) error { return checkBackupTarget(name, true) },
+	}, nil
+}
+
+// refuseTakenTarget refuses a name that the list holds or whose credential files exist: an existing credential is
+// never overwritten, since it may be the only key of a repository.
+func refuseTakenTarget(name string) error {
+	st, err := readBackupTargets()
+	if err != nil {
+		return err
+	}
+	if _, ok := st.Targets[name]; ok {
+		return Refusef("the backup target %s is set up already", name)
+	}
+	for _, cred := range []string{backuptarget.KeyCredential(name), backuptarget.AccessCredential(name)} {
+		if _, err := os.Lstat(filepath.Join(backupCredentialDir, cred)); !errors.Is(err, fs.ErrNotExist) {
+			return Refusef("%s exists already and is not overwritten; move it away or choose another name", backuptarget.CredentialPath(cred))
+		}
+	}
+	return nil
+}
+
+// checkBackupTarget checks that the list holds the target and its key exists, or, with present false, that both are gone.
+func checkBackupTarget(name string, present bool) error {
+	st, err := readBackupTargets()
+	if err != nil {
+		return err
+	}
+	_, listed := st.Targets[name]
+	_, statErr := os.Lstat(filepath.Join(backupCredentialDir, backuptarget.KeyCredential(name)))
+	switch {
+	case present && (!listed || statErr != nil):
+		return fmt.Errorf("the backup target %s is not listed with its key after the change", name)
+	case !present && (listed || !errors.Is(statErr, fs.ErrNotExist)):
+		return fmt.Errorf("the backup target %s or its key is still there after the change", name)
+	}
+	return nil
+}
+
+func inverseBackupAdd(prev json.RawMessage) (Plan, error) {
+	var st backupTargetState
+	if err := decodeState(prev, &st); err != nil {
+		return Plan{}, err
+	}
+	if !backuptarget.ValidName(st.Name) {
+		return Plan{}, errors.New("the recorded state of the backup target is not usable")
+	}
+	return Plan{
+		Sentence: fmt.Sprintf("Remove the backup target %s again: delete its encrypted key and access and take it off the list. "+
+			"A repository that restic created at the target stays there.", st.Name),
+		Commands: removeBackupCommands(st.Name),
+		Check:    func(context.Context) error { return checkBackupTarget(st.Name, false) },
+	}, nil
+}
+
+func removeBackupCommands(name string) []Command {
+	return []Command{
+		{Argv: []string{"rm", "-f", backuptarget.CredentialPath(backuptarget.KeyCredential(name)),
+			backuptarget.CredentialPath(backuptarget.AccessCredential(name))}},
+		{Argv: []string{stepBackupTarget, backupTargetDelete, name}, Builtin: true},
+	}
+}
+
+func planBackupRemove(name string) (Plan, error) {
+	return Plan{
+		Sentence: fmt.Sprintf("Remove the backup target %s: delete its encrypted key and access from %s and take it off %s. "+
+			"The repository at the target stays; only the key you saved opens it from now on.",
+			name, backuptarget.CredentialDir, backuptarget.FilePath),
+		Commands: removeBackupCommands(name),
+		NotReversible: "the encrypted key and access are deleted from the host and not kept; the repository at the target stays " +
+			"and opens with the key you saved",
+		Capture: func(context.Context) (json.RawMessage, error) { return nil, requireListedTarget(name) },
+		Check:   func(context.Context) error { return checkBackupTarget(name, false) },
+	}, nil
+}
+
+// planBackupShowKey writes the key to the output of the change, never to the journal or the action log.
+func planBackupShowKey(name string) (Plan, error) {
+	return Plan{
+		Sentence: fmt.Sprintf("Show the key of the backups of the target %s: decrypt it with systemd-creds and write it to the output only.", name),
+		Commands: []Command{{Argv: backuptarget.DecryptArgv(backuptarget.KeyCredential(name))}},
+		Live:     true, NotReversible: "it only shows the key and changes nothing",
+		Capture: func(context.Context) (json.RawMessage, error) { return nil, requireListedTarget(name) },
+	}, nil
+}
+
+// planBackupCheck reads the list to build the commands of the target; the list is readable by the group qhost, so
+// the terminal interface builds the plan without root.
+func planBackupCheck(name string) (Plan, error) {
+	st, err := backuptarget.Read(backupTargetsPath)
+	if err != nil {
+		return Plan{}, fmt.Errorf("read the backup targets: %w", err)
+	}
+	t, ok := st.Targets[name]
+	if !ok {
+		return Plan{}, Argf("there is no backup target %s", name)
+	}
+	var cmds []Command
+	what := "whether the repository opens with its key"
+	if space := backuptarget.SpaceArgv(name, t); space != nil {
+		cmds = append(cmds, Command{Argv: space})
+		what = "the free space and " + what
+	}
+	cmds = append(cmds, Command{Argv: backuptarget.ResticArgv(name, t, "check", "cat", "config")})
+	return Plan{
+		Sentence: fmt.Sprintf("Check the backup target %s at %s: show %s.", name, t.Repository(), what),
+		Commands: cmds, Live: true, NotReversible: "it only reads the target and changes nothing",
+	}, nil
+}
+
+func requireListedTarget(name string) error {
+	st, err := readBackupTargets()
+	if err != nil {
+		return err
+	}
+	if _, ok := st.Targets[name]; !ok {
+		return Refusef("there is no backup target %s", name)
+	}
+	return nil
+}

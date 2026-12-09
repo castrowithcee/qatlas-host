@@ -37,7 +37,7 @@ const maxShown = 200
 // was sent is certain, one after it (CodePairUnclear) leaves the other host possibly paired.
 func Redeem(ctx context.Context, tok pairtoken.Token, key ssh.PublicKey, limit time.Duration) (string, error) {
 	signer, err := ssh.ParsePrivateKey([]byte(tok.Key))
-	algs, known := hostKeyAlgorithms(tok.HostKeyType)
+	algs, known := HostKeyAlgorithms(tok.HostKeyType)
 	if err != nil || key.Type() != ssh.KeyAlgoED25519 || !known {
 		return "", control.NewError(control.CodeTokenInvalid, "the token holds a key or a host key type this program cannot use")
 	}
@@ -51,8 +51,8 @@ func Redeem(ctx context.Context, tok pairtoken.Token, key ssh.PublicKey, limit t
 	return exchange(client, tok, key)
 }
 
-// hostKeyAlgorithms returns the one algorithm family the station accepts for the host key type of the token.
-func hostKeyAlgorithms(keyType string) ([]string, bool) {
+// HostKeyAlgorithms returns the one algorithm family the station accepts for the host key type of the token.
+func HostKeyAlgorithms(keyType string) ([]string, bool) {
 	switch {
 	case keyType == ssh.KeyAlgoRSA:
 		return []string{ssh.KeyAlgoRSASHA512, ssh.KeyAlgoRSASHA256}, true
@@ -167,11 +167,11 @@ func refusal(code, message string) error {
 		return control.NewError(control.CodeNoInvitation,
 			"the host has no valid invitation for this token: it was used already, it expired or it was taken back")
 	}
-	return control.NewError(control.CodePairRefused, fmt.Sprintf("the host refused the pairing (%s): %s", clean(code), clean(message)))
+	return control.NewError(control.CodePairRefused, fmt.Sprintf("the host refused the pairing (%s): %s", Clean(code), Clean(message)))
 }
 
-// clean makes text of the other host safe to show: no control or unprintable character, at most maxShown.
-func clean(s string) string {
+// Clean makes text of the other host safe to show: no control or unprintable character, at most maxShown.
+func Clean(s string) string {
 	var b strings.Builder
 	n := 0
 	for _, r := range s {
