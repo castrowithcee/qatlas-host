@@ -219,6 +219,7 @@ type Model struct {
 	sec        securityState // the pages of the Security area
 	alerts     alertState    // the failed services and the kills for lack of memory for the Overview
 	ts         tailscaleState
+	nb         netbirdState
 	human      func() int
 	// hostLog reads the action log of the host service; nil when the interface cannot reach it.
 	hostLog HostLog
