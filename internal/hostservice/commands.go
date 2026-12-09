@@ -67,8 +67,27 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		actions[name] = action
 		return reg.Register(name, control.Command{Class: class, Scope: control.ScopeHost, Handle: h})
 	}
-	st := storage{s: s, props: store}
-	for _, c := range []commandSpec{
+	for _, c := range s.commandSpecs(storage{s: s, props: store}) {
+		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
+			return nil, nil, err
+		}
+	}
+	// The CPU measurement waits briefly, so it follows the context of the request.
+	if err := cmp.Or(
+		add(control.HostUsageCommand, auditlog.OperationUsageRead, control.ClassRead, s.readUsage),
+		add(control.HostUsageHistoryCommand, auditlog.OperationUsageRead, control.ClassRead, s.usageHistory),
+		add(control.ControlRedeemCommand, auditlog.OperationControlRedeem, control.ClassChange, handler(s.controlRedeem))); err != nil {
+		return nil, nil, err
+	}
+	if err := proposalCommands(add, store, s.commandSwitch.Enabled); err != nil {
+		return nil, nil, err
+	}
+	return reg, actions, nil
+}
+
+// commandSpecs are the commands of the registry whose handler needs no context of its own.
+func (s *server) commandSpecs(st storage) []commandSpec {
+	return []commandSpec{
 		{control.StatusCommand, auditlog.OperationControlStatus, control.ClassRead, s.status},
 		{control.HostLogListCommand, auditlog.OperationLogRead, control.ClassRead, s.logList},
 		{control.HostLogVerifyCommand, auditlog.OperationLogRead, control.ClassRead, s.logVerify},
@@ -104,22 +123,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.HostAlertsCommand, auditlog.OperationAlertsRead, control.ClassRead, s.alertsRead},
 		{control.HostSoftwareBansCommand, auditlog.OperationHelperFail2banBans, control.ClassRead, s.softwareBans},
 		{control.HostSSHKeysCommand, auditlog.OperationHelperSSHKeys, control.ClassRead, s.sshKeys},
-	} {
-		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
-			return nil, nil, err
-		}
 	}
-	// The CPU measurement waits briefly, so it follows the context of the request.
-	if err := cmp.Or(
-		add(control.HostUsageCommand, auditlog.OperationUsageRead, control.ClassRead, s.readUsage),
-		add(control.HostUsageHistoryCommand, auditlog.OperationUsageRead, control.ClassRead, s.usageHistory),
-		add(control.ControlRedeemCommand, auditlog.OperationControlRedeem, control.ClassChange, handler(s.controlRedeem))); err != nil {
-		return nil, nil, err
-	}
-	if err := proposalCommands(add, store, s.commandSwitch.Enabled); err != nil {
-		return nil, nil, err
-	}
-	return reg, actions, nil
 }
 
 func badRequest() *control.Error {
