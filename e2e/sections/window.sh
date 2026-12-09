@@ -818,7 +818,8 @@ scenario_tui() {
 	tui_wait 'Deutsch' 10
 	tui_send F2
 	tui_wait 'Die Einstellungen sind gespeichert.' 10
-	tui_wait "$tui_icon_platform Plattform" 10
+	# The German main point line drops its icons when it is too wide, so the active area is told by its closing bracket.
+	tui_wait 'Plattform]' 10
 	tui_send Escape
 	tui_wait 'Zeitplan' 10
 	tui_area deployment/stacks
@@ -831,7 +832,7 @@ scenario_tui() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Übersicht" 30
+	tui_wait Übersicht 30
 	tui_wait 'Überwachung' 30
 	tui_wait 'q Beenden' 10
 	tui_area platform/general
