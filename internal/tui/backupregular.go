@@ -1,0 +1,239 @@
+package tui
+
+import (
+	"context"
+	"strings"
+	"time"
+
+	tea "charm.land/bubbletea/v2"
+
+	"github.com/castrowithcee/qatlas-kit/i18n"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/control"
+)
+
+// The regular backup of the host is the second page of the Backups area. It shows the result the host service reads
+// from the files the backup unit leaves, and starts the changes of the unit and the timer as root through sudo.
+
+// HostBackupReader reads the regular backup from the host service; nil leaves the page without a reading.
+type HostBackupReader interface {
+	Backup(ctx context.Context) (control.HostBackupResult, error)
+}
+
+// Backup implements HostBackupReader.
+func (h *HostChannel) Backup(ctx context.Context) (res control.HostBackupResult, err error) {
+	err = client.Do(ctx, h.endpoint, client.CallTimeout, control.HostBackupCommand, nil, &res)
+	return res, err
+}
+
+// regularBackup is the page as read last, and the list of the snapshots of the language it was built for.
+type regularBackup struct {
+	// src reads the regular backup; nil reads nothing, as in tests.
+	src   func(context.Context) (control.HostBackupResult, error)
+	res   control.HostBackupResult
+	place SchedulePlace
+	zone  string
+	// placeProblem is why the time of the backup place is unknown.
+	placeProblem string
+	gen          int
+	read         bool
+	err          error
+	list         *kittui.List
+	lang         i18n.Lang
+}
+
+type backupRegularMsg struct {
+	gen   int
+	res   control.HostBackupResult
+	err   error
+	sched ScheduleInfo
+}
+
+// readBackupRegular reads the regular backup and the schedule off the event loop.
+func (m *Model) readBackupRegular() tea.Cmd {
+	r := &m.bk.reg
+	if r.src == nil {
+		return nil
+	}
+	r.gen++
+	gen, src, ctx, b := r.gen, r.src, m.ctx, m.backend
+	return func() tea.Msg {
+		res, err := src(ctx)
+		return backupRegularMsg{gen: gen, res: res, err: err, sched: readSchedule(ctx, b)}
+	}
+}
+
+// applyTo takes a reading; a failed one keeps what was read before.
+func (msg backupRegularMsg) applyTo(m *Model) {
+	r := &m.bk.reg
+	if msg.gen != r.gen {
+		return
+	}
+	r.read, r.err = true, msg.err
+	if msg.err == nil {
+		r.res = msg.res
+	}
+	r.place, r.zone, r.placeProblem = SchedulePlace{}, msg.sched.Zone, msg.sched.Problem
+	for _, p := range msg.sched.Places {
+		if p.Name == placeBackup {
+			r.place = p
+		}
+	}
+	if r.place.Name == "" && r.placeProblem == "" {
+		r.placeProblem = "no backup place"
+	}
+	m.fillBackupSnapshots()
+}
+
+// backupSnapshotList is the list of the snapshots, built again when the language changed; nil where the kit refused it.
+func (m *Model) backupSnapshotList() *kittui.List {
+	r := &m.bk.reg
+	if r.list != nil && r.lang == m.lang {
+		return r.list
+	}
+	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColBkrSnapshot}, {Title: textColBkrTime, Flex: true},
+		{Title: textColBkrSize}, {Title: textColBkrAdded}}, Keys: listKeys(), Search: kittui.SearchNone, Empty: textBkrSnapEmpty}, m.keys, m.text)
+	if err != nil {
+		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		return nil
+	}
+	r.list, r.lang = l, m.lang
+	m.fillBackupSnapshots()
+	return l
+}
+
+func (m *Model) fillBackupSnapshots() {
+	l := m.backupSnapshotList()
+	if l == nil {
+		return
+	}
+	items := make([]kittui.ListItem, len(m.bk.reg.res.Snapshots))
+	for i, s := range m.bk.reg.res.Snapshots {
+		items[i] = kittui.ListItem{ID: kittui.ItemID(s.ID), Cells: []string{kittui.Escape(s.ID), m.alertTime(s.Time), sizeCell(s.Bytes), sizeCell(s.Added)}}
+	}
+	if err := l.SetItems(items); err != nil {
+		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+	}
+}
+
+// sizeCell is a size, or a dash where restic did not report one.
+func sizeCell(n int64) string {
+	if n <= 0 {
+		return "-"
+	}
+	return humanSize(n)
+}
+
+// backupPlaceText is the weekdays and time of the backup place, as 'qhost schedule show' prints them.
+func (r *regularBackup) placeText() string {
+	if r.placeProblem != "" {
+		return ""
+	}
+	return strings.Join(r.place.Days, ",") + " " + r.place.Start + " " + r.zone
+}
+
+// backupRegularView draws the state of the regular backup and the list of its snapshots.
+func (m *Model) backupRegularView(width, height int) string {
+	r, t := &m.bk.reg, m.text
+	state, style := t.Lookup(textBkrOff), kittui.StyleText
+	switch {
+	case r.err != nil:
+		state, style = t.Lookup(textBkrUnreadState), kittui.StyleWarn
+	case !r.read:
+		state = t.Lookup(textBkrReadingState)
+	case r.res.Enabled:
+		state = t.Lookup(textBkrOn)
+	}
+	head := m.framed(t.Lookup(textBkrTitle), state, width, 0, func(w int) []string { return m.regularLines(w, style) })
+	l := m.backupSnapshotList()
+	head = append(head, m.regularSnapshotHead(width)...)
+	head = head[:min(len(head), max(height-minListRows, 0))]
+	if l == nil {
+		return strings.Join(head, "\n")
+	}
+	l.SetFocused(m.focus() == kittui.ZoneRows)
+	return strings.Join(append(head, m.listView(l, width, max(height-len(head), 1), len(head))), "\n")
+}
+
+// regularLines are the lines of the panel: target, time, the last run and what the Overview warns about.
+func (m *Model) regularLines(width int, style kittui.TextStyle) []string {
+	r, t := &m.bk.reg, m.text
+	if r.err != nil {
+		return m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrUnread, r.err.Error()), width)
+	}
+	if !r.read {
+		return []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textBkrReading), width)}
+	}
+	target, when := t.Lookup(textBkrNoTarget), t.Lookup(textBkrNoPlace)
+	if r.res.Target != "" {
+		target = r.res.Target
+	}
+	if p := r.placeText(); p != "" {
+		when = p
+	}
+	out := m.wrapped(detailIndent, style, t.Lookup(textBkrTarget, target), width)
+	out = append(out, m.wrapped(detailIndent, style, t.Lookup(textBkrTime, when), width)...)
+	out = append(out, m.lastRunLines(width)...)
+	if n, ok := backupNoticeTexts[r.res.Notice]; ok && r.res.Enabled {
+		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, m.styles.Glyph(kittui.GlyphWarning)+" "+t.Lookup(n), width)...)
+	}
+	return out
+}
+
+// lastRunLines tell the last result: when it ended, how long it took, how much it read and added, or what failed.
+func (m *Model) lastRunLines(width int) []string {
+	r, t := &m.bk.reg, m.text
+	last := r.res.Last
+	if last == nil {
+		if r.res.ResultError != "" {
+			return m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textBkrResultError, r.res.ResultError), width)
+		}
+		return []string{m.line(detailIndent, kittui.StyleText, t.Lookup(textBkrLastNone), width)}
+	}
+	took := t.Lookup(textNoValue)
+	if last.Seconds > 0 {
+		took = formatDuration(time.Duration(last.Seconds) * time.Second)
+	}
+	at := m.alertTime(last.Finished)
+	if last.OK {
+		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrLastOK, at, took, sizeCell(last.Bytes), sizeCell(last.Added)), width)
+	}
+	step := last.FailedStep
+	if step == "" {
+		step = last.ServiceResult
+	}
+	out := m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrLastFailed, at, took, step), width)
+	if last.Error != "" {
+		out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrLastError, last.Error), width)...)
+	}
+	return out
+}
+
+// regularSnapshotHead is the line above the list: how old the list is, why it was not refreshed and how many are left out.
+func (m *Model) regularSnapshotHead(width int) []string {
+	r, t := &m.bk.reg, m.text
+	out := []string{""}
+	if r.res.SnapshotsAt != nil {
+		out = append(out, m.line(detailMargin, kittui.StyleHint, t.Lookup(textBkrSnapAt, m.alertTime(*r.res.SnapshotsAt)), width))
+	}
+	if r.res.SnapshotsError != "" {
+		out = append(out, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textBkrSnapError, r.res.SnapshotsError), width)...)
+	}
+	if r.res.SnapshotsMore > 0 {
+		out = append(out, m.line(detailMargin, kittui.StyleWarn, t.Lookup(textBkrSnapMore, r.res.SnapshotsMore), width))
+	}
+	if r.read && r.err == nil {
+		out = append(out, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textBkrSettings), width)...)
+	}
+	return out
+}
+
+// readBackupRegularFrom is the source of the page: the host service.
+func readBackupRegularFrom(h HostBackupReader) func(context.Context) (control.HostBackupResult, error) {
+	if h == nil {
+		return nil
+	}
+	return h.Backup
+}

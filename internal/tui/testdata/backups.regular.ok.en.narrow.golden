@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+   Overview   Host   Security  [Backups]  Software   Deployment   Platform      
+   Targets  (Regular backup)                                                    
+────────────────────────────────────────────────────────────────────────────────
+                                  [ D switch off ] [ B run now ] [ E switch on ]
+╭─ Regular backup ─────────────────────────────────────────────── switched on ─╮
+│ Target: disk                                                                 │
+│ Time: sun 01:00 UTC (the backup place of the schedule)                       │
+│ Last run: ended well at 2026-03-04 01:00, took 12m34s, read 48.0 GiB, 312.0  │
+│ MiB of it new data                                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                
+  Snapshots as the last run saw them, at 2026-03-04 01:00                       
+  Scope, exceptions and retention (7 daily, 4 weekly and 12 monthly snapshots at
+  first) change with: sudo qhost backup settings --help.                        
+  SNAPSHOT  TIME              SIZE      NEW DATA                                
+  ───────────────────────────────────────────────                               
+> a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                               
+  e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                 
+  c9d0e1f2  2026-03-02 01:00  -         -                                       
+                                                                                
+                                                                                
+                                                                                
+m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose

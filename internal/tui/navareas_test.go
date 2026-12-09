@@ -47,6 +47,7 @@ var pagePlaces = map[kittui.AreaID][]kittui.TabID{
 		"backups"},
 	areaPlatform: {"general", "schedule", "hostnotifications", "storage", "areas"},
 	areaSecurity: {"ssh", "firewall"},
+	areaBackups:  {"targets", "regular"},
 }
 
 func TestEveryPageStandsUnderItsArea(t *testing.T) {

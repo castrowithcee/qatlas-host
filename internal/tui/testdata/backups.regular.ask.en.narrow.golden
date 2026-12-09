@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+   Overview   Host   Security  [Backups]  Software   Deployment   Platform      
+   Targets  (Regular backup)                                                    
+────────────────────────────────────────────────────────────────────────────────
+                                  [ D switch off ] [ B run now ] [ E switch on ]
+╭─ Regular backup ─────────────────────────────────────────────── switched on ─╮
+│ Target: disk                                                                 │
+│ Time: ╔═ Change the host ════════════════════════════════════════════╗       │
+│ Last r║ ⚠ Start a backup to the target disk now, out of the          ║312.0  │
+│ MiB of║   schedule?                                                  ║       │
+╰───────║                                                              ║───────╯
+        ║ The system starts the backup unit in the background. It      ║        
+  Snapsh║ waits for its turn among the heavy tasks of the host, so it  ║        
+  Scope,║ may begin later. It adds a snapshot and removes the          ║shots at
+  first)║ snapshots beyond the retention. Its result shows on this     ║        
+  SNAPSH║ page once it has ended; reload the page to read it again.    ║        
+  ──────║ $ systemctl start --no-block -- qhost-backup.service         ║        
+> a1b2c3║                                                              ║        
+  e5f6a7║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+  c9d0e1║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+                                                                                
+? help  k actions                                                               

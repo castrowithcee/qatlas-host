@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ▦ Software   ▤ Deployment   ⚙ Platform                                
+   Targets  (Regular backup)                                                                                            
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         [ E switch on ]
+╭─ Regular backup ────────────────────────────────────────────────────────────────────────────────────── switched off ─╮
+│ Target: none chosen yet                                                                                              │
+│ Time: sun 01:00 UTC (the backup place of the schedule)                                                               │
+│ Last run: none yet                                                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+  Scope, exceptions and retention (7 daily, 4 weekly and 12 monthly snapshots at first) change with: sudo qhost backup  
+  settings --help.                                                                                                      
+  No snapshot listed yet. The list fills after a run.                                                                   
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+m menu  R reload  q quit  ? help  k actions                                                                   ↑/↓ choose

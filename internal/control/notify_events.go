@@ -16,4 +16,7 @@ const (
 	NotifyEventOOMKilled        = "oom-killed"
 	NotifyEventServiceFailed    = "service-failed"
 	NotifyEventServiceRecovered = "service-recovered"
+	// The events of a run of the regular backup that did not end well, sent at once, and of one that did, collected.
+	NotifyEventBackupFailed = "backup-failed"
+	NotifyEventBackupDone   = "backup-done"
 )

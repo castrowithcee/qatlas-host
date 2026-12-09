@@ -136,6 +136,7 @@ var notifyEvents = []struct {
 	{control.NotifyEventChangeTakenBack, textEventChangeTakenBack},
 	{control.NotifyEventOOMKilled, textEventOOMKilled}, {control.NotifyEventServiceFailed, textEventServiceFailed},
 	{control.NotifyEventServiceRecovered, textEventServiceRecovered},
+	{control.NotifyEventBackupFailed, textEventBackupFailed}, {control.NotifyEventBackupDone, textEventBackupDone},
 }
 
 func (m *Model) notifyBasicsForm() *settingsForm {

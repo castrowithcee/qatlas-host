@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host   ▣ Sicherheit  [◈ Backups]  ▦ Software   ▤ Deployment   ⚙ Plattform                            
+  (Ziele)  Regelmäßiges Backup                                                                                          
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                [ d entfernen ] [ s Schlüssel zeigen ] [ h prüfen ] [ n Ziel hinzufügen ]
   Die Backups dieses Hosts gehen mit restic an diese Ziele. Beim Einrichten eines Ziels entsteht dort sein Repository,  
@@ -12,7 +13,6 @@
   ───────────────────────────────────────────────────────                                                               
 > disk     Ordner  /mnt/backup/restic           keine                                                                   
   offsite  SFTP    sftp:u100@192.0.2.10:restic  Passwort                                                                
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

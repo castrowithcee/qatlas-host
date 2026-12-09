@@ -112,6 +112,9 @@ func (m *Model) overviewOpen() tea.Cmd {
 	if it.key == rebootKey {
 		m.sys.page = pageUpdates
 	}
+	if it.key == backupKey {
+		m.bk.page = bkRegular
+	}
 	cmd := m.enter(it.area)
 	m.ov.from = it.area
 	return cmd

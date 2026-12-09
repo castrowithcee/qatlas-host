@@ -1,0 +1,19 @@
+---
+title: Regelmäßiges Backup
+keywords: [regelmäßiges Backup, Timer, systemd, restic, Stände, Aufbewahrung, Zeitplan, jetzt sichern, einschalten, ausschalten, Wiederherstellen, Vault, Maschinenschlüssel]
+---
+# Regelmäßiges Backup
+
+Die zweite Seite von Backups. Das Feld zeigt, ob das regelmäßige Backup eingeschaltet ist, sein Ziel, die Zeit und den letzten Lauf: wann er endete, wie lange er dauerte, wie viel er las und wie viel davon neue Daten waren. Ein fehlgeschlagener Lauf zeigt den gescheiterten Schritt und das Ende seiner Fehlermeldung. Darunter listet die Liste die Stände, die der letzte Lauf sah, den neuesten zuerst.
+
+Ist es eingeschaltet, startet systemd restic als root zum Platz „Backup“ des Zeitplans. restic läuft in einer Sandbox, die jede Datei liest, nur ihren Cache und ihr Ergebnis schreibt und nur das Ziel erreicht. Es wartet auf seinen Platz unter den schweren Aufgaben des Hosts, sichert den Umfang und entfernt dann alte Stände nach der Aufbewahrung. qhost führt das Backup nicht aus: Es richtet es nur ein, liest das Ergebnis und meldet es. Der Umfang ist `/etc`, `/home`, `/root`, `/srv`, `/opt`, die Docker-Volumes und der Zustand von qhost, dazu die Liste der installierten Pakete.
+
+- {bkon} wählt ein Ziel und schaltet das Backup ein. Nochmals gedrückt wechselt es das Ziel. Jede Änderung fragt mit den genauen Befehlen, bevor sudo sie ausführt.
+- {bknow} startet jetzt ein Backup, außer der Reihe. Es läuft im Hintergrund, lade die Seite nach dem Ende neu.
+- {bkoff} schaltet das Backup aus. Ziele, Stände und Einstellungen bleiben.
+
+Die Übersicht warnt, solange das Backup eingeschaltet ist und kein Ergebnis vorliegt, der letzte Lauf fehlschlug oder er älter ist, als der Zeitplan erlaubt. Ein fehlgeschlagener Lauf sendet auch sofort das Ereignis backup-failed, ein guter Lauf backup-done mit den gesammelten. Umfang, Ausnahmen und Aufbewahrung (7 tägliche, 4 wöchentliche, 12 monatliche) ändern sich mit `sudo qhost backup settings`.
+
+Wiederherstellen: Die Stände holst du mit restic und dem Schlüssel des Ziels zurück. Der Maschinenschlüssel des Vaults ist nie gesichert. Stellst du `/etc` mit dem Drop-in `20-vault-machine-key.conf`, aber ohne die Schlüsseldatei wieder her, startet der Host-Dienst nicht. Lege die Datei zurück oder entferne zuerst das Drop-in.
+
+Details: `qhost backup --help`, `qhost backup status`.

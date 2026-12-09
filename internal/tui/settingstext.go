@@ -159,6 +159,8 @@ const (
 	textEventOOMKilled        kittui.TextID = "event.oomkilled"
 	textEventServiceFailed    kittui.TextID = "event.servicefailed"
 	textEventServiceRecovered kittui.TextID = "event.servicerecovered"
+	textEventBackupFailed     kittui.TextID = "event.backupfailed"
+	textEventBackupDone       kittui.TextID = "event.backupdone"
 	textFieldName             kittui.TextID = "field.name"
 	textHintName              kittui.TextID = "hint.name"
 	textFieldType             kittui.TextID = "field.type"
@@ -467,6 +469,8 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventOOMKilled:        "oom-killed",
 		textEventServiceFailed:    "service-failed",
 		textEventServiceRecovered: "service-recovered",
+		textEventBackupFailed:     "backup-failed",
+		textEventBackupDone:       "backup-done",
 		textFieldName:             "Name",
 		textHintName:              "lowercase letters, digits and -, starting with a letter, up to 32",
 		textFieldType:             "Type",
@@ -778,6 +782,8 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventOOMKilled:        "oom-killed (Speicher voll, Programm beendet)",
 		textEventServiceFailed:    "service-failed (Dienst fehlgeschlagen)",
 		textEventServiceRecovered: "service-recovered (Dienst läuft wieder)",
+		textEventBackupFailed:     "backup-failed (Backup fehlgeschlagen)",
+		textEventBackupDone:       "backup-done (Backup erledigt)",
 		textFieldName:             "Name",
 		textHintName:              "Kleinbuchstaben, Ziffern und -, mit einem Buchstaben beginnend, bis 32",
 		textFieldType:             "Typ",

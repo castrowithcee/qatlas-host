@@ -60,6 +60,8 @@ type Options struct {
 	HostStorage HostStorage
 	// HostAlerts reads the processes the kernel ended for lack of memory for the Overview; nil leaves them out.
 	HostAlerts HostAlerts
+	// HostBackups reads the regular backup for the Backups area; nil shows that it cannot be read.
+	HostBackups HostBackupReader
 	// Orders reads the changes that wait for a confirmation before their deadline; nil leaves the notice out.
 	Orders OpenOrders
 }
@@ -133,6 +135,7 @@ func Run(opts Options) error {
 	}
 	m.rebootSrc = readRebootNeeded
 	m.alerts.src = readAlertsFrom(opts.HostAlerts)
+	m.bk.reg.src = readBackupRegularFrom(opts.HostBackups)
 	m.ts.src = readTailscaleSystem
 	m.bk.src = readBackupTargetsSystem
 	m.sw.src = readSoftwareSystem
