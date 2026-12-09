@@ -1,0 +1,20 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Deployment  [Leitstelle]  Plattform               
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  HOST                 ZUSTAND                              VERSION   CPU  SPEICHER  PLATTE /  ABGEFRAGT                
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────      
+> web.example.org      erreichbar                           v1.4.0   12 %      25 %      40 %  2026-10-28 09:30:00      
+  db.example.org:2222  nicht erreichbar: Host-Key geändert  -           -         -         -  2026-10-28 09:30:00      
+  new.example.org      noch nicht abgefragt                 -           -         -         -  nie                      
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+  Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur
+  feste Lesefragen: Version und Auslastung. Er ändert nichts auf den Hosts. Mit R fragst du sie sofort ab.              
+enter Details  / Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                          ↑/↓ Auswählen  1/3

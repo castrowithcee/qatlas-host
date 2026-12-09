@@ -1,5 +1,5 @@
 ◆ qhost                                                                         ⠋ Deploy 1/2: demo-stack 0:00 +1  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ◷ Monitoring  [▤ Deployment]  ⚙ Platform                                          
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software  [▤ Deployment]  ⚙ Platform                 
   (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            

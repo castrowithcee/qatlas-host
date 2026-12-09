@@ -1,0 +1,288 @@
+#!/bin/sh
+# Section backups: the targets of the backups of the host. A host without a target has neither the list of targets
+# nor an encrypted credential. restic comes from the package of the distribution through its recipe. The terminal
+# interface started without sudo sets up a target in a folder in its area Backups: the key shows once, a wrong last
+# group sets up nothing, the right one asks with the commands, sudo -v asks for the password and restic init creates
+# the repository. The interface then checks the target, shows the same key again through sudo and removes the target,
+# whose repository stays. The command line in a terminal sets up an SFTP target on the git platform with an SSH key
+# made for the scenario the same way; show-key needs sudo, check shows the free space and opens the repository, and
+# remove keeps the repository. Neither the key nor the access stands in plain text in the list, below the encrypted
+# credentials, in the system journal or in a log or the state of qhost.
+# Needs install: the host service and the administrator in the group qhost. The git platform of the environment serves
+# SFTP as e2e-backup (git.Dockerfile).
+# Sourced by run.sh; defines only functions and constants.
+
+# bt_list is the list of the targets, bt_creds the folder of their encrypted credentials; bt_local is the folder of the
+# target the interface sets up, bt_sftp_path the folder on the git platform, bt_ssh_key the private key of root that
+# reaches it.
+bt_list=/etc/qhost/backup.json
+bt_creds=/etc/credstore.encrypted
+bt_local=/srv/e2e-backups/local
+bt_sftp_path=/srv/git/e2e-backups
+bt_ssh_key=/root/e2e-backup-target-key
+
+# bt_key_on_screen prints the key of the backups the screen shows: eight groups of four lowercase letters and digits.
+bt_key_on_screen() {
+	tui_screen | grep -oE '[a-z2-7]{4}(-[a-z2-7]{4}){7}' | head -n 1
+}
+
+# bt_listed prints the row of the target $1 as qhost backup target list shows it to the administrator without sudo,
+# as compact JSON, or nothing when the list does not hold it.
+bt_listed() {
+	bt_out=$(as_admin 'qhost --output json backup target list 2>&1') || fail "qhost backup target list without sudo failed: $bt_out"
+	printf '%s' "$bt_out" | jq -c --arg n "$1" '[.. | objects | select(.name? == $n)][0] // empty'
+}
+
+# bt_creds_of prints the encrypted credential files of the target $1.
+bt_creds_of() {
+	docker exec "$host" sh -c "ls $bt_creds/qhost-backup-$1.* 2>/dev/null" || true
+}
+
+# bt_nothing_set_up fails when the target $1 is listed or has a credential.
+bt_nothing_set_up() {
+	[ -z "$(bt_listed "$1")" ] || fail "the target $1 is listed although nothing was to be set up: $(bt_listed "$1")"
+	[ -z "$(bt_creds_of "$1")" ] || fail "the target $1 has credentials although nothing was to be set up: $(bt_creds_of "$1")"
+}
+
+# bt_secret_absent fails when the value $1, which $2 names, stands in plain text in the list, below the encrypted
+# credentials, in the system journal or in a log or the state of qhost.
+bt_secret_absent() {
+	if printf '%s\n' "$1" | docker exec -i "$host" sh -c "grep -rqF -f - $bt_list $bt_creds 2>/dev/null"; then
+		fail "$2 stands in plain text in $bt_list or below $bt_creds"
+	fi
+	if docker exec "$host" sh -c 'journalctl --no-pager -q 2>/dev/null' | grep -qF -- "$1"; then fail "$2 reached the system journal"; fi
+	if printf '%s\n' "$1" | docker exec -i "$host" sh -c 'grep -rqF -f - /var/log /var/lib/qhost-host /var/lib/qhost 2>/dev/null'; then
+		fail "$2 reached a log or the state of qhost"
+	fi
+}
+
+# bt_has_after_sudo tells whether the screen of the interface shows the text $1; while it does not, it types the
+# password of $admin once if sudo asks for it.
+bt_has_after_sudo() {
+	tui_has "$1" && return 0
+	if [ -z "$bt_typed" ] && tui_has "[sudo] password for $admin"; then
+		# sudo turns the echo off after its prompt shows.
+		sleep 0.5
+		tui_type "$bt_login"
+		tui_send Enter
+		bt_typed=1
+	fi
+	return 1
+}
+
+# bt_tui_wait waits up to $2 seconds for the text $1 on the screen of the interface and types the password of $admin
+# once if sudo asks for it on the way.
+bt_tui_wait() {
+	bt_typed=
+	tui_wait "$1" "$2" bt_has_after_sudo
+}
+
+# bt_tui_target leads the focus of the interface into the list of the targets and waits for its cursor row, so the
+# keys act on the marked target.
+bt_tui_target() {
+	tui_area backups
+	tui_cursor_shown
+}
+
+# scenario_backup_target_tui proves the area Backups with a target in a folder; see the head of the section. The
+# password of $admin is set for the scenario and locked again at the end.
+scenario_backup_target_tui() {
+	tui_log=$work/backup-targets-screens.log
+	: >"$tui_log"
+	bt_login=E2e-admin-Login-7243
+
+	step 'a host without a target has no list of targets and no encrypted credential of a target'
+	if docker exec "$host" test -e "$bt_list"; then fail "$bt_list exists before the first target"; fi
+	[ -z "$(bt_creds_of '*')" ] || fail "credentials of a target exist before the first target: $(bt_creds_of '*')"
+
+	step 'the recipe restic installs the restic of the distribution'
+	packages_provide_updates || fail 'cannot refresh the local package source'
+	out=$(as_admin 'sudo qhost --output json software install restic --confirm 2>&1') || fail "software install restic failed: $out"
+	packages_reset_updates || fail 'cannot reset the package source'
+	out=$(docker exec "$host" restic version 2>&1) || fail "restic does not run on the host: $out"
+	log "scenario: $out"
+
+	step 'Backups in the interface without sudo: a new target in a folder shows its key once, and a wrong last group sets up nothing'
+	printf '%s:%s\n' "$admin" "$bt_login" | docker exec -i "$host" chpasswd || fail "cannot give $admin a password"
+	docker exec -u "$admin" "$host" sudo -K || fail "cannot remove the sudo timestamp of $admin"
+	docker exec "$host" rm -rf "${bt_local%/*}"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area backups
+	tui_wait 'No target yet. Add one to start.' 15
+	tui_send n
+	tui_wait 'New backup target' 10
+	tui_type e2e-local
+	tui_send F2
+	tui_wait 'Backup target e2e-local' 10
+	tui_type "$bt_local"
+	tui_send F2
+	tui_wait 'Key of the backups of e2e-local' 15
+	tui_wait 'Last group' 10
+	bt_key=$(bt_key_on_screen)
+	[ -n "$bt_key" ] || fail "the form shows no key of the backups: $(tui_screen)"
+	tui_type 0000
+	tui_send F2
+	tui_wait 'This is not the last group' 10
+	bt_nothing_set_up e2e-local
+	if docker exec "$host" test -e "$bt_list"; then fail 'a wrong last group wrote the list of targets'; fi
+	if docker exec "$host" test -e "$bt_local"; then fail 'a wrong last group created the repository'; fi
+
+	step 'the right last group asks with the commands, sudo -v asks for the password and the target is set up; the key leaves the screen'
+	tui_clear
+	tui_type "${bt_key##*-}"
+	tui_send F2
+	tui_wait 'Set up the backup target e2e-local' 15
+	tui_has 'systemd-creds encrypt' || fail "the question does not show the commands: $(tui_screen)"
+	tui_has "$bt_key" && fail "the question shows the key: $(tui_screen)"
+	tui_excerpt 'Set up the backup target e2e-local' 14
+	tui_send y
+	tui_wait "[sudo] password for $admin" 30
+	sleep 0.5
+	tui_type "$bt_login"
+	tui_send Enter
+	tui_wait 'Done: Set up the backup target e2e-local' 120
+	tui_send Enter
+	tui_wait 'e2e-local' 15
+	tui_has "$bt_key" && fail "the key stays on the screen after the setup: $(tui_screen)"
+
+	step 'the list shows the target without a secret, the list file is root:qhost 0640 with its format, the key is encrypted and the repository exists'
+	bt_row=$(bt_listed e2e-local)
+	printf '%s' "$bt_row" | jq -e --arg r "$bt_local" '.kind == "local" and .repository == $r and .login == "none"' >/dev/null ||
+		fail "backup target list does not show e2e-local as a folder without login: $bt_row"
+	[ "$(docker exec "$host" stat -c %U:%G:%a "$bt_list")" = root:qhost:640 ] ||
+		fail "$bt_list is $(docker exec "$host" stat -c %U:%G:%a "$bt_list"), want root:qhost:640"
+	docker exec "$host" cat "$bt_list" | jq -e '.format == 1 and .targets["e2e-local"].kind == "local"' >/dev/null ||
+		fail "$bt_list does not hold e2e-local with format 1: $(docker exec "$host" cat "$bt_list")"
+	[ "$(docker exec "$host" stat -c %U:%a "$bt_creds")" = root:700 ] ||
+		fail "$bt_creds is $(docker exec "$host" stat -c %U:%a "$bt_creds"), want root:700"
+	[ "$(bt_creds_of e2e-local)" = "$bt_creds/qhost-backup-e2e-local.key" ] || fail "the credentials of e2e-local are not its key alone: $(bt_creds_of e2e-local)"
+	docker exec "$host" test -f "$bt_local/config" || fail "restic init created no repository in $bt_local"
+	bt_secret_absent "$bt_key" 'the key of e2e-local'
+
+	step 'the interface checks the target through sudo: the repository opens with its key'
+	bt_tui_target
+	tui_send h
+	tui_wait 'Check the backup target e2e-local' 15
+	tui_send y
+	bt_tui_wait 'Done: Check the backup target e2e-local' 120
+	tui_send Enter
+
+	step 'the interface shows the same key again through sudo, until the message is closed'
+	bt_tui_target
+	tui_send s
+	tui_wait 'Show the key of the backups' 15
+	tui_send y
+	bt_tui_wait 'The key of the backups of the target' 60
+	tui_has "$bt_key" || fail "the interface does not show the key of the setup again: $(tui_screen)"
+	tui_send Enter
+	sleep 0.5
+	tui_has "$bt_key" && fail "the key stays on the screen after the message is closed: $(tui_screen)"
+
+	step 'the interface removes the target: its encrypted key and its entry are gone, the repository stays'
+	bt_tui_target
+	tui_send d
+	tui_wait 'Remove the backup target e2e-local' 15
+	tui_send y
+	bt_tui_wait 'Done: Remove the backup target e2e-local' 60
+	tui_send Enter
+	tui_wait 'No target yet. Add one to start.' 15
+	bt_nothing_set_up e2e-local
+	docker exec "$host" test -f "$bt_local/config" || fail "removing the target deleted the repository in $bt_local"
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	bt_secret_absent "$bt_key" 'the key of e2e-local'
+
+	step 'the repository, the password and the sudo timestamp are put back'
+	docker exec "$host" rm -rf "${bt_local%/*}"
+	docker exec "$host" usermod -p '!' "$admin" || fail "cannot lock the password of $admin again"
+	docker exec -u "$admin" "$host" sudo -K || fail "cannot remove the sudo timestamp of $admin"
+	log "scenario: the interface set up, checked, showed and removed the target e2e-local"
+}
+
+# bt_sftp_add starts backup target add of the SFTP target with sudo in a fresh terminal of the administrator, which
+# keeps the exit code on the screen.
+bt_sftp_add() {
+	bt_cmd="sudo qhost backup target add e2e-sftp sftp host=git.$domain user=e2e-backup auth=key path=$bt_sftp_path"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c '$bt_cmd --ssh-key-file $bt_ssh_key --confirm; echo add-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for backup target add'
+	tui_wait 'Type the last group of the key' 30
+}
+
+# scenario_backup_target_sftp proves the command line with an SFTP target on the git platform; see the head of the
+# section. The SSH key is made for the scenario and its public key taken off the git platform again at the end.
+scenario_backup_target_sftp() {
+	tui_log=$work/backup-targets-sftp-screens.log
+	: >"$tui_log"
+
+	step 'an SSH key made for the scenario reaches the git platform as e2e-backup over SFTP'
+	docker exec "$host" sh -ec "rm -f $bt_ssh_key $bt_ssh_key.pub; ssh-keygen -q -t ed25519 -N '' -C e2e-backup-target -f $bt_ssh_key" ||
+		fail 'cannot make the SSH key of the SFTP target'
+	docker exec "$host" cat "$bt_ssh_key.pub" | docker exec -i "$prefix-git" sh -c 'cat >>/srv/git/.ssh/authorized_keys' ||
+		fail 'cannot add the SSH key to the git platform'
+	docker exec "$prefix-git" rm -rf "$bt_sftp_path"
+	out=$(printf 'pwd\n' | docker exec -i "$host" sftp -q -b - -i "$bt_ssh_key" -o BatchMode=yes -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null "e2e-backup@git.$domain" 2>&1) || fail "the git platform does not serve SFTP to e2e-backup: $out"
+
+	step 'backup target add in a terminal shows the key once, and a wrong last group sets up nothing'
+	bt_sftp_add
+	bt_key=$(bt_key_on_screen)
+	[ -n "$bt_key" ] || fail "backup target add shows no key of the backups: $(tui_screen)"
+	tui_type 0000
+	tui_send Enter
+	tui_wait 'add-exit=' 30
+	tui_has 'add-exit=0' && fail "backup target add with a wrong last group succeeded: $(tui_screen)"
+	tui_has 'the key was not confirmed' || fail "backup target add does not say that the key was not confirmed: $(tui_screen)"
+	bt_nothing_set_up e2e-sftp
+	if docker exec "$prefix-git" test -e "$bt_sftp_path"; then fail 'a wrong last group created the repository on the git platform'; fi
+
+	step 'with the right last group of a new key, restic init creates the repository over SFTP and root keeps the host key of the server'
+	bt_sftp_add
+	bt_key2=$(bt_key_on_screen)
+	[ -n "$bt_key2" ] || fail "backup target add shows no key of the backups: $(tui_screen)"
+	[ "$bt_key2" != "$bt_key" ] || fail 'backup target add shows the key of the refused run again'
+	tui_type "${bt_key2##*-}"
+	tui_send Enter
+	tui_wait 'add-exit=' 180
+	tui_has 'add-exit=0' || fail "backup target add failed: $(tui_screen)"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	bt_row=$(bt_listed e2e-sftp)
+	printf '%s' "$bt_row" | jq -e --arg r "sftp:e2e-backup@git.$domain:$bt_sftp_path" --arg a "$bt_creds/qhost-backup-e2e-sftp.access" \
+		'.kind == "sftp" and .repository == $r and .login == "ssh-key" and .access_file == $a' >/dev/null ||
+		fail "backup target list does not show e2e-sftp with its repository and key login: $bt_row"
+	[ "$(bt_creds_of e2e-sftp | tr '\n' ' ')" = "$bt_creds/qhost-backup-e2e-sftp.access $bt_creds/qhost-backup-e2e-sftp.key " ] ||
+		fail "the credentials of e2e-sftp are not its access and key: $(bt_creds_of e2e-sftp)"
+	docker exec "$prefix-git" test -f "$bt_sftp_path/config" || fail "restic init created no repository at $bt_sftp_path on the git platform"
+	docker exec "$host" ssh-keygen -F "git.$domain" -f /root/.ssh/known_hosts >/dev/null ||
+		fail 'the known hosts of root do not hold the host key of the git platform'
+	bt_secret_absent "$bt_key2" 'the key of e2e-sftp'
+	bt_secret_absent "$(docker exec "$host" sed -n 2p "$bt_ssh_key")" 'the private SSH key of e2e-sftp'
+
+	step 'show-key without sudo is refused without the key, with sudo it shows the key of the setup'
+	if out=$(as_admin 'qhost --output json backup target show-key e2e-sftp --confirm 2>&1'); then fail "show-key without sudo succeeded: $out"; fi
+	case $out in *"$bt_key2"*) fail 'show-key without sudo shows the key' ;; esac
+	out=$(as_admin 'sudo qhost --output json backup target show-key e2e-sftp --confirm 2>/dev/null') || fail "show-key with sudo failed: $out"
+	[ "$(printf '%s' "$out" | jq -r .key)" = "$bt_key2" ] || fail "show-key with sudo does not show the key of the setup: $out"
+
+	step 'check shows the free space over SFTP and opens the repository with its key'
+	out=$(as_admin 'sudo qhost backup target check e2e-sftp --confirm 2>&1') || fail "backup target check failed: $out"
+	printf '%s' "$out" | grep -q Avail || fail "backup target check does not show the free space: $out"
+	printf '%s' "$out" | grep -q chunker_polynomial || fail "backup target check does not show the configuration of the repository: $out"
+
+	step 'remove deletes the encrypted key and access and the entry; the repository on the server stays'
+	out=$(as_admin 'sudo qhost backup target remove e2e-sftp --confirm 2>&1') || fail "backup target remove failed: $out"
+	bt_nothing_set_up e2e-sftp
+	docker exec "$prefix-git" test -f "$bt_sftp_path/config" || fail 'removing the target deleted the repository on the git platform'
+	bt_secret_absent "$bt_key2" 'the key of e2e-sftp'
+
+	step 'the SSH key, the repository and the host key in the known hosts of root are put back'
+	docker exec "$prefix-git" sh -ec "k=/srv/git/.ssh/authorized_keys; grep -v ' e2e-backup-target\$' \$k >/tmp/k; cat /tmp/k >\$k; rm -f /tmp/k; rm -rf $bt_sftp_path" ||
+		fail 'cannot take the SSH key off the git platform'
+	docker exec "$host" sh -c "rm -f $bt_ssh_key $bt_ssh_key.pub; ssh-keygen -R git.$domain -f /root/.ssh/known_hosts >/dev/null 2>&1; true"
+	log "scenario: the command line set up, checked, showed and removed the SFTP target e2e-sftp"
+}

@@ -26,6 +26,8 @@ var notFunctions = map[string]string{
 	"deploy-service started": "is the step after the start of the deploy service unit, which removes the account of earlier releases",
 	"control serve":          "is the forced command of the control station account, which answers its questions on standard input and output",
 	"control invite":         "gives a person a token to couple a control station; an agent never gets access to who may reach the host",
+	"backup target add":      "a person sets up a backup target and confirms that the key shown once is saved; an agent never sees the key",
+	"backup target show-key": "shows the key of the backups to a person; an agent never sees it",
 	"control pair":           "is the forced command of an invitation, which registers the key of a control station read on standard input",
 	"root-helper":            "runs one task of the root helper on the connection its socket unit hands over",
 	"root-helper revert":     "is what the order of a change with a deadline starts when the deadline has passed",

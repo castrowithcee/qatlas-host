@@ -380,9 +380,7 @@ func restoreFile(st fileState, ops fileOps) error {
 }
 
 func removeCreatedFile(dir int, name string, st fileState) error {
-	if st.After == nil {
-		return fmt.Errorf("the state of %s after the change is unknown; it is left in place", st.Path)
-	}
+	// A missing file leaves nothing to take back, even when the change failed before it recorded a state.
 	fd, _, err := openFileAt(dir, name, st.Path, unix.O_RDONLY)
 	if errors.Is(err, errNoEntry) {
 		return nil
@@ -391,6 +389,9 @@ func removeCreatedFile(dir int, name string, st fileState) error {
 		return err
 	}
 	defer unix.Close(fd)
+	if st.After == nil {
+		return fmt.Errorf("the state of %s after the change is unknown; it is left in place", st.Path)
+	}
 	if !st.After.Exists {
 		return fmt.Errorf("%s was not made by the change; it is left in place", st.Path)
 	}

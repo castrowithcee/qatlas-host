@@ -10,7 +10,7 @@ import (
 )
 
 // formLogsFilter is the form of the filter of the full view on the page Logs.
-const formLogsFilter formKind = formAutoUpdates + 1
+const formLogsFilter formKind = formRecipe + 1
 
 // The actions of the full view: the next and the previous page of entries.
 const (

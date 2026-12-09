@@ -31,6 +31,7 @@ host-tui       scenario_tui_reboot_needed
 host-tui       scenario_tui_service_failed
 host-tui       scenario_tui_logs
 host-tui       scenario_tui_network
+host-tui       scenario_tui_software
 host-tui       scenario_tui_netbird
 host-tui       scenario_ssh_harden
 software       scenario_software
@@ -71,6 +72,8 @@ tui-sudo       scenario_tui_stack_files
 tui-sudo       scenario_tui_stack_changes
 tui-sudo       scenario_tui_stack_network
 tui-sudo       scenario_tui_folder_sudo
+backups        scenario_backup_target_tui
+backups        scenario_backup_target_sftp
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates
@@ -141,6 +144,7 @@ deploy         base instance
 proxy-network  deploy
 access         deploy
 tui-sudo       deploy
+backups        install
 heal           deploy
 update         deploy
 window         update

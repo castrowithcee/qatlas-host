@@ -37,7 +37,7 @@ var builtinSteps = map[string]bool{
 	stepFileRename: true, stepFileCopy: true, stepFileRemove: true, stepFileRemoveCopy: true, stepFileRestoreTree: true,
 	stepStationRemove: true, stepStationInvite: true, stepEndProcesses: true, stepFolderACLEdit: true, stepFolderACLRestore: true,
 	stepFolderACLGroup: true, stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true, stepStackSecrets: true, stepStackRelease: true,
-	stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true,
+	stepBackupTarget: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true,
 }
 
 // accountLookup resolves the user a built-in step works for.
@@ -54,12 +54,10 @@ func runBuiltin(c Command, lookup accountLookup) error {
 		return runFileStep(c, systemFileOps)
 	case recipeSteps[c.Argv[0]]:
 		return runRecipeStep(c)
-	case c.Argv[0] == stepFolderACLEdit:
-		return runACLEdit(c, aclOps{}.orSystem(), hostadmin.NewHost(false))
-	case c.Argv[0] == stepFolderACLGroup:
-		return runACLGroup(c, aclOps{}.orSystem())
-	case c.Argv[0] == stepFolderACLRestore:
-		return runACLRestore(c, aclOps{}.orSystem())
+	case aclSteps[c.Argv[0]]:
+		return runACLStep(c)
+	case c.Argv[0] == stepBackupTarget:
+		return runBackupTargetStep(c, systemFileOps)
 	case c.Argv[0] == stepStationRemove || c.Argv[0] == stepStationInvite:
 		return runStationStep(c)
 	case c.Argv[0] == stepEndProcesses:
@@ -78,6 +76,20 @@ func runBuiltin(c Command, lookup accountLookup) error {
 		return removeKeyLines(acc, c.Argv[2:])
 	}
 	return fmt.Errorf("built-in step %s has the wrong arguments", c.Argv[0])
+}
+
+// aclSteps are the steps that runACLStep runs.
+var aclSteps = map[string]bool{stepFolderACLEdit: true, stepFolderACLGroup: true, stepFolderACLRestore: true}
+
+// runACLStep runs one of the ACL steps of folder.set-acl and folder.set-permissions.
+func runACLStep(c Command) error {
+	switch c.Argv[0] {
+	case stepFolderACLEdit:
+		return runACLEdit(c, aclOps{}.orSystem(), hostadmin.NewHost(false))
+	case stepFolderACLGroup:
+		return runACLGroup(c, aclOps{}.orSystem())
+	}
+	return runACLRestore(c, aclOps{}.orSystem())
 }
 
 // errNoSSHDir marks a home without .ssh.

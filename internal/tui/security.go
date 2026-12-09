@@ -57,7 +57,7 @@ func (m *Model) selectSecurityTab(tab kittui.TabID) tea.Cmd {
 	return m.showSecurity()
 }
 
-// readSecurity reads the page shown again, as on r.
+// readSecurity reads the page shown again, as on R.
 func (m *Model) readSecurity() tea.Cmd {
 	if m.sec.page == secFirewall {
 		return m.reloadFirewall()
@@ -66,7 +66,7 @@ func (m *Model) readSecurity() tea.Cmd {
 }
 
 // showSecurity reads the settings when the area opens. Reading needs root: an interface that runs as root reads on its
-// own (once a way to run commands is there), any other waits for r, which asks for the sudo password.
+// own (once a way to run commands is there), any other waits for R, which asks for the sudo password.
 func (m *Model) showSecurity() tea.Cmd {
 	switch {
 	case m.sec.page == secFirewall:
