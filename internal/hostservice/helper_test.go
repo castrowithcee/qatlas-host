@@ -148,7 +148,8 @@ func TestSoftwareBansGoThroughTheHelperAndAreLoggedUnderTheirTask(t *testing.T) 
 	if err := e.do(control.HostSoftwareBansCommand, nil, &res); err != nil {
 		t.Fatal(err)
 	}
-	if len(res.Tools) != 1 || res.Tools[0] != (control.SoftwareBanTool{Tool: "fail2ban", State: control.BanStateOK}) ||
+	if len(res.Tools) != 2 || res.Tools[0] != (control.SoftwareBanTool{Tool: "fail2ban", State: control.BanStateOK}) ||
+		res.Tools[1] != (control.SoftwareBanTool{Tool: "crowdsec", State: control.BanStateNotInstalled}) ||
 		len(res.Bans) != 2 || res.Bans[0].Jail != "demo?[31m" || res.Bans[1].Address != "198.51.100.2" || res.Bans[1].Tool != "fail2ban" || res.Skipped != 1 {
 		t.Fatalf("result = %+v", res)
 	}

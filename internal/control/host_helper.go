@@ -9,7 +9,7 @@ const (
 	HostAuthEventsCommand = "auth.events"
 	// HostSSHKeysCommand reads the fingerprints of the SSH keys in the authorized_keys files of the local users.
 	HostSSHKeysCommand = "ssh.keys"
-	// HostSoftwareBansCommand reads the addresses the blocking tools of the recipes block, now only fail2ban.
+	// HostSoftwareBansCommand reads the addresses the blocking tools of the recipes, fail2ban and CrowdSec, block.
 	HostSoftwareBansCommand = "software.bans"
 	// HostAlertsCommand reads the processes the kernel ended because the memory was full in the last 24 hours, as
 	// the host service saw them. It does not ask the root helper.
