@@ -10,12 +10,16 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 )
 
 // stackService lets the Stack block of the recipe actions reach the deploy service of the system engine.
 type stackService struct{}
 
-func init() { hostchange.SetStackService(stackService{}) }
+func init() {
+	hostchange.SetStackService(stackService{})
+	hostchange.SetRouteGateway(routes.ProxyGateway)
+}
 
 func stackCall(ctx context.Context, limit time.Duration, command string, args, result any) error {
 	err := callFor(ctx, limit, serviceEndpoint(), command, args, result)

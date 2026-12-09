@@ -3,6 +3,7 @@ package hostchange
 import (
 	"context"
 	"errors"
+	"net"
 	"os"
 	"path/filepath"
 	"strings"
@@ -12,10 +13,16 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
-type routeExec struct{ runs int }
+type routeExec struct {
+	runs int
+	ufw  *routeUfw
+}
 
 func (e *routeExec) Run(_ context.Context, c Command) ([]byte, error) {
 	e.runs++
+	if !c.Builtin {
+		return nil, e.ufw.run(c)
+	}
 	return nil, runRouteStep(c)
 }
 
@@ -23,6 +30,7 @@ type routeWorld struct {
 	t      *testing.T
 	f      *fakeStacks
 	runner *Runner
+	ufw    *routeUfw
 }
 
 // newRouteWorld is a stack root below a temporary folder, with the stack of the proxy in it when withProxy is set.
@@ -38,9 +46,13 @@ func newRouteWorld(t *testing.T, withProxy bool) *routeWorld {
 			t.Fatal(err)
 		}
 	}
-	oldRoot, oldSvc, oldGw := recipe.StackRoot, stackService, routeGateway
+	oldRoot, oldSvc, oldGw, oldFw, oldAddrs := recipe.StackRoot, stackService, routeGateway, routeFirewall, hostAddrs
 	recipe.StackRoot, stackService = f.root, f
-	t.Cleanup(func() { recipe.StackRoot, stackService, routeGateway = oldRoot, oldSvc, oldGw })
+	ufw := newRouteUfw(t, dir)
+	routeFirewall, hostAddrs = ufw.host, func() ([]net.Addr, error) { return nil, nil }
+	t.Cleanup(func() {
+		recipe.StackRoot, stackService, routeGateway, routeFirewall, hostAddrs = oldRoot, oldSvc, oldGw, oldFw, oldAddrs
+	})
 	r := NewRegistry()
 	if err := RegisterRouteActions(r); err != nil {
 		t.Fatal(err)
@@ -50,7 +62,7 @@ func newRouteWorld(t *testing.T, withProxy bool) *routeWorld {
 		t.Fatal(err)
 	}
 	clock := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
-	return &routeWorld{t: t, f: f, runner: &Runner{Registry: r, Journal: j, Exec: &routeExec{}, SudoUID: 1000,
+	return &routeWorld{t: t, f: f, ufw: ufw, runner: &Runner{Registry: r, Journal: j, Exec: &routeExec{ufw: ufw}, SudoUID: 1000,
 		Now: func() time.Time { clock = clock.Add(time.Second); return clock }}}
 }
 

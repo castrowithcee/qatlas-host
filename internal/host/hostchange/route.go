@@ -59,6 +59,8 @@ func RegisterRouteActions(r *Registry) error {
 type routeState struct {
 	Existed bool   `json:"existed"`
 	Content string `json:"content"`
+	// Firewall is the rule for the proxy that the action opened or deleted, nil when it left the firewall as it was.
+	Firewall *routeRule `json:"firewall,omitempty"`
 }
 
 func parseRoute(args []string) (routes.Route, error) {
@@ -101,10 +103,21 @@ func planRouteAdd(args []string) (Plan, error) {
 			"that network through the file %s of its stack. The join takes effect when %s is next rolled out ('qhost stack deploy %s'), "+
 			"the proxy's when its stack is.", routes.NetworkName(r.Target.Stack), routes.OverrideFile, r.Target.Stack, r.Target.Stack)
 	}
-	return routePlan(fmt.Sprintf("Add the route from %s to %s (certificate: %s) to the list of routes in the stack repository, "+
+	fw := " Nothing in the firewall or in your Compose files changes."
+	if r.Target.Kind == routes.KindHost {
+		gw, _ := routes.ProxyGateway()
+		join = fmt.Sprintf(" The proxy reaches the service on %s, the host as seen from the network %s of the proxy stack.", gw, routes.ProxySubnet)
+		fw = fmt.Sprintf(" qhost also opens port %d (tcp) in ufw for the network %s only (ufw allow from, with the comment %q), "+
+			"so that nothing else can reach the port from outside. Your Compose files do not change.", r.Target.Port, routes.ProxySubnet, routeReason(r.Domain))
+	}
+	p := routePlan(fmt.Sprintf("Add the route from %s to %s (certificate: %s) to the list of routes in the stack repository, "+
 		"write its file for Traefik in the folder dynamic/ of the proxy, and let the deploy service commit both. Traefik "+
-		"reads the file by itself.%s Nothing in the firewall or in your Compose files changes.", r.Domain, what, r.Cert, join),
-		append([]string{"add"}, args...)), nil
+		"reads the file by itself.%s%s", r.Domain, what, r.Cert, join, fw),
+		append([]string{"add"}, args...))
+	if r.Target.Kind == routes.KindHost {
+		p = (&routeHost{h: routeFirewall(), domain: r.Domain, port: r.Target.Port}).wrap(p)
+	}
+	return p, nil
 }
 
 func planRouteRemove(args []string) (Plan, error) {
@@ -115,9 +128,11 @@ func planRouteRemove(args []string) (Plan, error) {
 	if err != nil {
 		return Plan{}, Argf("%v", err)
 	}
-	return routePlan(fmt.Sprintf("Remove the route for %s from the list of routes, remove its file for Traefik that qhost wrote, "+
+	p := routePlan(fmt.Sprintf("Remove the route for %s from the list of routes, remove its file for Traefik that qhost wrote, "+
 		"and let the deploy service commit both. When it was the last route to its stack, the proxy leaves the network of that stack. "+
-		"The app and its network stay.", d), []string{"remove", d}), nil
+		"The app and its network stay. When it led to a port on the host and no other route uses that port, qhost also deletes the ufw "+
+		"rule that opened the port for the proxy network (ufw --force delete allow from, shown when the command runs).", d), []string{"remove", d})
+	return (&routeHost{h: routeFirewall(), remove: true, domain: d}).wrap(p), nil
 }
 
 func planRouteSync(args []string) (Plan, error) {
@@ -154,10 +169,20 @@ func inverseRoute(prev json.RawMessage) (Plan, error) {
 	if _, err := routes.Decode([]byte(st.Content)); err != nil {
 		return Plan{}, fmt.Errorf("the recorded list of routes is not usable: %w", err)
 	}
+	rule, ruleCheck, err := st.undoRule(routeFirewall())
+	if err != nil {
+		return Plan{}, err
+	}
 	return Plan{
-		Sentence: "Put the list of routes back as it was, write the files for Traefik from it, and let the deploy service commit them.",
-		Commands: []Command{{Argv: []string{stepRouteRestore}, Builtin: true, Secret: prev, SecretLabel: "<previous list of routes>"}},
-		Check:    func(ctx context.Context) error { return checkRoutesCommitted(ctx) },
+		Sentence: "Put the list of routes back as it was, write the files for Traefik from it, and let the deploy service commit them. " +
+			"If the route changed the firewall rule for the proxy network, that is taken back too.",
+		Commands: append([]Command{{Argv: []string{stepRouteRestore}, Builtin: true, Secret: prev, SecretLabel: "<previous list of routes>"}}, rule...),
+		Check: func(ctx context.Context) error {
+			if err := checkRoutesCommitted(ctx); err != nil || ruleCheck == nil {
+				return err
+			}
+			return ruleCheck(ctx)
+		},
 	}, nil
 }
 

@@ -8,6 +8,7 @@ import (
 	"go.yaml.in/yaml/v3"
 
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 )
 
 func traefikRendered(t *testing.T, email string) (compose, static string) {
@@ -43,9 +44,21 @@ func TestTraefikRecipePinsTheImageAndGivesNoDockerAccess(t *testing.T) {
 			t.Errorf("the compose file lacks %q", want)
 		}
 	}
-	var doc map[string]any
+	var doc struct {
+		Networks struct {
+			Default struct {
+				IPAM struct {
+					Config []struct{ Subnet, Gateway string }
+				}
+			}
+		}
+	}
 	if err := yaml.Unmarshal([]byte(compose), &doc); err != nil {
 		t.Fatalf("compose: %v", err)
+	}
+	gw, _ := routes.ProxyGateway()
+	if c := doc.Networks.Default.IPAM.Config; len(c) != 1 || c[0].Subnet != routes.ProxySubnet || c[0].Gateway != gw {
+		t.Errorf("the network of the proxy is not fixed to %s via %s:\n%s", routes.ProxySubnet, gw, compose)
 	}
 }
 

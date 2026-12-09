@@ -57,7 +57,7 @@ func TestRoutesAddsARouteThroughTheFormAndHostApply(t *testing.T) {
 	m, f := routesModel(t, i18n.English, wideWidth, 40)
 	send(m, "n")
 	contains(t, m, "Add a route", "Domain", "Stack", "Service", "Port", "Certificate")
-	send(m, seq(typed("new.example.org"), keys("tab"), typed("shop"), keys("tab"), typed("api"), keys("tab"), typed("3000"), keys("f2"))...)
+	send(m, seq(typed("new.example.org"), keys("tab", "tab"), typed("shop"), keys("tab"), typed("api"), keys("tab"), typed("3000"), keys("f2"))...)
 	screen := flat(m.render())
 	for _, want := range []string{"Send the requests for new.example.org", "stack shop, port 3000?", "qhost-proxy-shop",
 		"next rollout", "Nothing in your compose files or the firewall changes"} {
@@ -70,17 +70,33 @@ func TestRoutesAddsARouteThroughTheFormAndHostApply(t *testing.T) {
 		routes.KindStack, "shop", "api", "3000")
 }
 
+func TestRoutesAddsARouteToThePortOnTheHost(t *testing.T) {
+	m, f := routesModel(t, i18n.English, wideWidth, 40)
+	send(m, "n")
+	send(m, seq(typed("admin.example.org"), keys("tab", "right", "tab", "tab", "tab"), typed("9000"), keys("f2"))...)
+	screen := flat(m.render())
+	for _, want := range []string{"Send the requests for admin.example.org to port 9000", "10.213.42.1", "10.213.42.0/24 only",
+		"reverse proxy route to <domain>"} {
+		if !strings.Contains(screen, want) {
+			t.Errorf("the question lacks %q:\n%s", want, screen)
+		}
+	}
+	send(m, "y")
+	requestWith(t, f, "host", "apply", "--confirm", "--output", "json", "--", hostchange.ActionRouteAdd, "admin.example.org", routes.CertACME,
+		routes.KindHost, "9000")
+}
+
 func TestRoutesRefusesABadPortAndABadDomainInTheForm(t *testing.T) {
 	m, f := routesModel(t, i18n.English, wideWidth, 40)
 	send(m, "n")
-	send(m, seq(typed("x.example.org"), keys("tab"), typed("shop"), keys("tab"), typed("web"), keys("tab"), typed("0"), keys("f2"))...)
+	send(m, seq(typed("x.example.org"), keys("tab", "tab"), typed("shop"), keys("tab"), typed("web"), keys("tab"), typed("0"), keys("f2"))...)
 	contains(t, m, "Enter a port number from 1 to 65535")
 	if m.set.form == nil || len(f.reqs) != 0 {
 		t.Fatalf("a refused form ran %v", f.reqs)
 	}
 	m, f = routesModel(t, i18n.English, wideWidth, 40)
 	send(m, "n")
-	send(m, seq(typed("*.example.org"), keys("tab"), typed("shop"), keys("tab"), typed("web"), keys("tab"), typed("80"), keys("f2"))...)
+	send(m, seq(typed("*.example.org"), keys("tab", "tab"), typed("shop"), keys("tab"), typed("web"), keys("tab"), typed("80"), keys("f2"))...)
 	if m.modal != nil || m.set.form == nil || len(f.reqs) != 0 {
 		t.Fatalf("a wildcard domain went on:\n%s", m.render())
 	}

@@ -4,13 +4,17 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Add a route                                                                                                           
                                                                                                                         
-This sends the requests for the domain over HTTPS to one service of one stack. The service gets a network of its own    
-with the proxy, so no other app can reach it through the proxy. The domain must point at this host.                     
+This sends the requests for the domain over HTTPS to one service of one stack, or to a port on this host. A stack       
+service gets a network of its own with the proxy, so no other app can reach it through the proxy. The domain must point 
+at this host.                                                                                                           
                                                                                                                         
               ╔════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Domain      ║ _                                                                                                      ║
               ╚════════════════════════════════════════════════════════════════════════════════════════════════════════╝
               For example app.example.org. Plain ASCII, no wildcard.                                                    
+              ╭────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Goes to     │ a service of a stack                                                                                 ▾ │
+              ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯
               ╭────────────────────────────────────────────────────────────────────────────────────────────────────────╮
   Stack       │ empty                                                                                                  │
               ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -23,10 +27,6 @@ with the proxy, so no other app can reach it through the proxy. The domain must 
               ╭────────────────────────────────────────────────────────────────────────────────────────────────────────╮
   Certificate │ Let's Encrypt                                                                                        ▾ │
               ╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

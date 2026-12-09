@@ -54,6 +54,7 @@ const formRoute formKind = formFwClose + 1
 
 const (
 	fieldRtDomain  = "domain"
+	fieldRtTarget  = "target"
 	fieldRtCert    = "cert"
 	fieldRtStack   = "stack"
 	fieldRtService = "service"
@@ -273,6 +274,8 @@ func (m *Model) routeAction(id kittui.ActionID) (tea.Cmd, bool) {
 func (m *Model) routeForm() *settingsForm {
 	f := m.newSettingsForm(formRoute, textTitleRoute, []kittui.FormField{
 		textField(fieldRtDomain, textFieldRtDomain, textHintRtDomain, ""),
+		{ID: fieldRtTarget, Kind: kittui.FieldChoice, Label: textFieldRtTarget, Hint: textHintRtTarget,
+			Choices: []kittui.Choice{choice(routes.KindStack, textRtChoiceStack), choice(routes.KindHost, textRtChoiceHost)}},
 		textField(fieldRtStack, textFieldRtStack, textHintRtStack, ""),
 		textField(fieldRtService, textFieldRtService, textHintRtService, ""),
 		textField(fieldRtPort, textFieldRtPort, textHintRtPort, ""),
@@ -295,6 +298,12 @@ func (m *Model) submitRoute(f *settingsForm, v map[kittui.FieldID]kittui.FormVal
 	}
 	a := hostAsk{id: hostchange.ActionRouteAdd, args: []string{domain, cert, routes.KindStack, stack, service, port},
 		question: t.Lookup(textAskRtAdd, domain, service, stack, port), lead: m.routeLead(stack, textRtAddNote), then: m.routesDone}
+	if string(v[fieldRtTarget].Choice) == routes.KindHost {
+		gw, _ := routes.ProxyGateway()
+		a.args = []string{domain, cert, routes.KindHost, port}
+		a.question = t.Lookup(textAskRtAddHost, domain, port)
+		a.lead = []kittui.DialogLine{{Text: t.Lookup(textRtAddHostNote, gw, routes.ProxySubnet, port)}}
+	}
 	if m.askHost(a, f) {
 		m.dropForm()
 	}
@@ -304,6 +313,9 @@ func (m *Model) submitRoute(f *settingsForm, v map[kittui.FieldID]kittui.FormVal
 func (m *Model) askRouteRemove(r routes.Route) {
 	a := hostAsk{id: hostchange.ActionRouteRemove, args: []string{r.Domain}, danger: true, question: m.text.Lookup(textAskRtRemove, r.Domain),
 		lead: m.routeLead(r.Target.Stack, textRtRemoveNote), then: m.routesDone}
+	if r.Target.Kind == routes.KindHost {
+		a.lead = []kittui.DialogLine{{Text: m.text.Lookup(textRtRemoveHostNote, routes.ProxySubnet, r.Target.Port)}}
+	}
 	m.askHost(a, nil)
 }
 

@@ -37,6 +37,9 @@ type traefikFS struct{ fs.FS }
 func (f traefikFS) ReadFile(name string) ([]byte, error) {
 	b, err := fs.ReadFile(f.FS, name)
 	b = bytes.ReplaceAll(b, []byte("TRAEFIK_IMAGE"), []byte(traefikImage))
+	b = bytes.ReplaceAll(b, []byte("PROXY_SUBNET"), []byte(routes.ProxySubnet))
+	gateway, _ := routes.ProxyGateway()
+	b = bytes.ReplaceAll(b, []byte("PROXY_GATEWAY"), []byte(gateway))
 	return bytes.ReplaceAll(b, []byte("ACME_CA_SERVER"), []byte(traefikACMEServer)), err
 }
 

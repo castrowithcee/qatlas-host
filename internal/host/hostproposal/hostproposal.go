@@ -43,6 +43,7 @@ var notProposable = map[string]string{
 	hostchange.ActionBackupAddTarget:    "a backup target is set up by a person, who saves its key and gives its access",
 	hostchange.ActionBackupShowKey:      "the key of the backups is shown to a person only",
 	hostchange.ActionBackupCheckTarget:  "checking a backup target decrypts its key and access, which only a person lets happen",
+	hostchange.ActionFirewallOpenFrom:   "the reason of the rule is free text; a route to a port on the host opens it with a fixed reason instead",
 	hostchange.ActionBackupRemoveTarget: "removing a backup target deletes its key from the host and is decided by a person",
 }
 

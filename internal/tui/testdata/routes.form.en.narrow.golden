@@ -4,21 +4,21 @@
 ────────────────────────────────────────────────────────────────────────────────
   Add a route                                                                   
                                                                                 
-This sends the requests for the domain over HTTPS to one service of one stack.  
-The service gets a network of its own with the proxy, so no other app can reach 
-it through the proxy. The domain must point at this host.                       
+This sends the requests for the domain over HTTPS to one service of one stack,  
+or to a port on this host. A stack service gets a network of its own with the   
+proxy, so no other app can reach it through the proxy. The domain must point at 
+this host.                                                                      
                                                                                 
               ╔════════════════════════════════════════════════════════════════╗
 > Domain      ║ _                                                              ║
               ╚════════════════════════════════════════════════════════════════╝
               For example app.example.org. Plain ASCII, no wildcard.            
               ╭────────────────────────────────────────────────────────────────╮
-  Stack       │ empty                                                          │
-              ╰────────────────────────────────────────────────────────────────╯
-              ╭────────────────────────────────────────────────────────────────╮
-  Service     │ empty                                                          │
+  Goes to     │ a service of a stack                                         ▾ │
               ╰────────────────────────────────────────────────────────────────╯
   …                                                                             
+                                                                                
+                                                                                
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    
 F2 save  esc discard  F9 help  F4 actions                         tab next field

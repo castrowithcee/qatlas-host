@@ -117,6 +117,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"service/dockerconfig.go", "the Docker client configuration, Docker's format"},
 	{"stationkeys/stationkeys.go", "only reads the key file of the control stations, in OpenSSH format; opening its folder is all it does"},
 	{"stacks/secretswrite.go", "secrets.env, an env file read by Docker Compose"},
+	{"software/routes/traefik.go", "the route files of Traefik in its own format, and the list of routes in the stacks repository, whose version field Decode in routes.go checks"},
 }
 
 var fileWriters = map[string]map[string]bool{

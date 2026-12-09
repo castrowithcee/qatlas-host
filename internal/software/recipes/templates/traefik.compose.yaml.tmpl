@@ -12,3 +12,11 @@ services:
       - ./dynamic:/etc/traefik/dynamic:ro
       # Certificates of the ACME server: the data folder of the stack, which Git never holds.
       - ./data:/data
+# The subnet is fixed so that the firewall rule for services on the host, which lets in only this network, stays right
+# when the network is made again. The gateway is the host, as the proxy reaches it.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: PROXY_SUBNET
+          gateway: PROXY_GATEWAY

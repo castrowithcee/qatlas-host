@@ -4,45 +4,52 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 // The texts of the Routes page of the Software area.
 const (
-	textPageRecipes    kittui.TextID = "page.recipes"
-	textPageRoutes     kittui.TextID = "page.routes"
-	textColRtDomain    kittui.TextID = "routes.col.domain"
-	textColRtTarget    kittui.TextID = "routes.col.target"
-	textColRtCert      kittui.TextID = "routes.col.cert"
-	textRtEmpty        kittui.TextID = "routes.empty"
-	textRtReading      kittui.TextID = "routes.reading"
-	textRtFailed       kittui.TextID = "routes.failed"
-	textRtCertACME     kittui.TextID = "routes.cert.acme"
-	textRtCertInternal kittui.TextID = "routes.cert.internal"
-	textRtTargetStack  kittui.TextID = "routes.target.stack"
-	textRtTargetHost   kittui.TextID = "routes.target.host"
-	textRtFoundTitle   kittui.TextID = "routes.found.title"
-	textRtFoundNote    kittui.TextID = "routes.found.note"
-	textRtFoundRule    kittui.TextID = "routes.found.rule"
-	textRtFoundEnable  kittui.TextID = "routes.found.enable"
-	textRtInCompose    kittui.TextID = "routes.in.compose"
-	textRtInContainer  kittui.TextID = "routes.in.container"
-	textRtInBoth       kittui.TextID = "routes.in.both"
-	textRtExplain      kittui.TextID = "routes.explain"
-	textKeyRtAdd       kittui.TextID = "key.rtadd"
-	textKeyRtRemove    kittui.TextID = "key.rtremove"
-	textTitleRoute     kittui.TextID = "title.route"
-	textLeadRoute      kittui.TextID = "lead.route"
-	textFieldRtDomain  kittui.TextID = "field.rtdomain"
-	textHintRtDomain   kittui.TextID = "hint.rtdomain"
-	textFieldRtStack   kittui.TextID = "field.rtstack"
-	textHintRtStack    kittui.TextID = "hint.rtstack"
-	textFieldRtService kittui.TextID = "field.rtservice"
-	textHintRtService  kittui.TextID = "hint.rtservice"
-	textFieldRtPort    kittui.TextID = "field.rtport"
-	textHintRtPort     kittui.TextID = "hint.rtport"
-	textFieldRtCert    kittui.TextID = "field.rtcert"
-	textHintRtCert     kittui.TextID = "hint.rtcert"
-	textProblemRtPort  kittui.TextID = "problem.rtport"
-	textAskRtAdd       kittui.TextID = "ask.rtadd"
-	textAskRtRemove    kittui.TextID = "ask.rtremove"
-	textRtAddNote      kittui.TextID = "routes.note.add"
-	textRtRemoveNote   kittui.TextID = "routes.note.remove"
+	textPageRecipes      kittui.TextID = "page.recipes"
+	textPageRoutes       kittui.TextID = "page.routes"
+	textColRtDomain      kittui.TextID = "routes.col.domain"
+	textColRtTarget      kittui.TextID = "routes.col.target"
+	textColRtCert        kittui.TextID = "routes.col.cert"
+	textRtEmpty          kittui.TextID = "routes.empty"
+	textRtReading        kittui.TextID = "routes.reading"
+	textRtFailed         kittui.TextID = "routes.failed"
+	textRtCertACME       kittui.TextID = "routes.cert.acme"
+	textRtCertInternal   kittui.TextID = "routes.cert.internal"
+	textRtTargetStack    kittui.TextID = "routes.target.stack"
+	textRtTargetHost     kittui.TextID = "routes.target.host"
+	textRtFoundTitle     kittui.TextID = "routes.found.title"
+	textRtFoundNote      kittui.TextID = "routes.found.note"
+	textRtFoundRule      kittui.TextID = "routes.found.rule"
+	textRtFoundEnable    kittui.TextID = "routes.found.enable"
+	textRtInCompose      kittui.TextID = "routes.in.compose"
+	textRtInContainer    kittui.TextID = "routes.in.container"
+	textRtInBoth         kittui.TextID = "routes.in.both"
+	textRtExplain        kittui.TextID = "routes.explain"
+	textKeyRtAdd         kittui.TextID = "key.rtadd"
+	textKeyRtRemove      kittui.TextID = "key.rtremove"
+	textTitleRoute       kittui.TextID = "title.route"
+	textLeadRoute        kittui.TextID = "lead.route"
+	textFieldRtDomain    kittui.TextID = "field.rtdomain"
+	textHintRtDomain     kittui.TextID = "hint.rtdomain"
+	textFieldRtTarget    kittui.TextID = "field.rttarget"
+	textHintRtTarget     kittui.TextID = "hint.rttarget"
+	textRtChoiceStack    kittui.TextID = "routes.choice.stack"
+	textRtChoiceHost     kittui.TextID = "routes.choice.host"
+	textAskRtAddHost     kittui.TextID = "ask.rtaddhost"
+	textRtAddHostNote    kittui.TextID = "routes.note.addhost"
+	textRtRemoveHostNote kittui.TextID = "routes.note.removehost"
+	textFieldRtStack     kittui.TextID = "field.rtstack"
+	textHintRtStack      kittui.TextID = "hint.rtstack"
+	textFieldRtService   kittui.TextID = "field.rtservice"
+	textHintRtService    kittui.TextID = "hint.rtservice"
+	textFieldRtPort      kittui.TextID = "field.rtport"
+	textHintRtPort       kittui.TextID = "hint.rtport"
+	textFieldRtCert      kittui.TextID = "field.rtcert"
+	textHintRtCert       kittui.TextID = "hint.rtcert"
+	textProblemRtPort    kittui.TextID = "problem.rtport"
+	textAskRtAdd         kittui.TextID = "ask.rtadd"
+	textAskRtRemove      kittui.TextID = "ask.rtremove"
+	textRtAddNote        kittui.TextID = "routes.note.add"
+	textRtRemoveNote     kittui.TextID = "routes.note.remove"
 )
 
 func routesEnglish() map[kittui.TextID]string {
@@ -72,10 +79,20 @@ func routesEnglish() map[kittui.TextID]string {
 		textKeyRtAdd:    "add route",
 		textKeyRtRemove: "remove route",
 		textTitleRoute:  "Add a route",
-		textLeadRoute: "This sends the requests for the domain over HTTPS to one service of one stack. The service gets a network of its own with the proxy, " +
+		textLeadRoute: "This sends the requests for the domain over HTTPS to one service of one stack, or to a port on this host. A stack service gets a network of its own with the proxy, " +
 			"so no other app can reach it through the proxy. The domain must point at this host.",
-		textFieldRtDomain:  "Domain",
-		textHintRtDomain:   "For example app.example.org. Plain ASCII, no wildcard.",
+		textFieldRtDomain: "Domain",
+		textHintRtDomain:  "For example app.example.org. Plain ASCII, no wildcard.",
+		textFieldRtTarget: "Goes to",
+		textHintRtTarget:  "A service of a stack, or a program that runs on this host itself. For the host, stack and service stay empty.",
+		textRtChoiceStack: "a service of a stack",
+		textRtChoiceHost:  "a port on this host",
+		textAskRtAddHost:  "Send the requests for %s to port %s on this host?",
+		textRtAddHostNote: "qhost adds the route to its list, writes the file for Traefik and lets the deploy service commit both. The proxy reaches the host on %[1]s, " +
+			"the address of the host in the network %[2]s of the proxy stack. For that qhost opens port %[3]s (tcp) in ufw for the network %[2]s only, " +
+			"with the reason \"reverse proxy route to <domain>\", so the port stays closed to everyone else. It needs ufw to be turned on, and the program must listen on that address or on all addresses.",
+		textRtRemoveHostNote: "qhost removes the route from its list and the file it wrote for Traefik. When no other route uses port %[2]d on the host, " +
+			"it also deletes the ufw rule that let the network %[1]s in on that port.",
 		textFieldRtStack:   "Stack",
 		textHintRtStack:    "The name of the stack, as in the list of stacks.",
 		textFieldRtService: "Service",
@@ -121,10 +138,20 @@ func routesGerman() map[kittui.TextID]string {
 		textKeyRtAdd:    "Route anlegen",
 		textKeyRtRemove: "Route entfernen",
 		textTitleRoute:  "Route anlegen",
-		textLeadRoute: "Die Anfragen für die Domain gehen über HTTPS an einen Dienst eines Stacks. Der Dienst bekommt ein eigenes Netz mit dem Proxy, " +
+		textLeadRoute: "Die Anfragen für die Domain gehen über HTTPS an einen Dienst eines Stacks oder an einen Port auf diesem Host. Ein Dienst eines Stacks bekommt ein eigenes Netz mit dem Proxy, " +
 			"damit keine andere App ihn über den Proxy erreicht. Die Domain muss auf diesen Host zeigen.",
-		textFieldRtDomain:  "Domain",
-		textHintRtDomain:   "Zum Beispiel app.example.org. Nur ASCII, kein Platzhalter.",
+		textFieldRtDomain: "Domain",
+		textHintRtDomain:  "Zum Beispiel app.example.org. Nur ASCII, kein Platzhalter.",
+		textFieldRtTarget: "Ziel",
+		textHintRtTarget:  "Ein Dienst eines Stacks oder ein Programm, das auf diesem Host selbst läuft. Beim Host bleiben Stack und Dienst leer.",
+		textRtChoiceStack: "ein Dienst eines Stacks",
+		textRtChoiceHost:  "ein Port auf diesem Host",
+		textAskRtAddHost:  "Die Anfragen für %s an Port %s auf diesem Host schicken?",
+		textRtAddHostNote: "qhost nimmt die Route in seine Liste auf, schreibt die Datei für Traefik und lässt den Deploy-Dienst beides committen. Der Proxy erreicht den Host unter %[1]s, " +
+			"der Adresse des Hosts im Netz %[2]s des Proxy-Stacks. Dafür öffnet qhost Port %[3]s (tcp) in ufw nur für das Netz %[2]s, " +
+			"mit der Begründung „reverse proxy route to <Domain>“, der Port bleibt für alle anderen zu. ufw muss eingeschaltet sein, und das Programm muss auf dieser Adresse oder auf allen Adressen lauschen.",
+		textRtRemoveHostNote: "qhost entfernt die Route aus seiner Liste und die Datei, die es für Traefik geschrieben hat. Nutzt keine andere Route Port %[2]d auf dem Host, " +
+			"löscht es auch die ufw-Regel, die das Netz %[1]s auf diesem Port eingelassen hat.",
 		textFieldRtStack:   "Stack",
 		textHintRtStack:    "Der Name des Stacks, wie in der Liste der Stacks.",
 		textFieldRtService: "Dienst",
