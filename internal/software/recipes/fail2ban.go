@@ -29,6 +29,10 @@ func Fail2ban() recipe.Recipe {
 			DE: "Sperrt Adressen, die immer wieder falsche Anmeldungen versuchen. Die Sperren seines SSH-Schutzes stehen in einer eigenen nftables-Tabelle, nicht zwischen den ufw-Regeln. Jails und Dateien eines vorhandenen fail2ban bleiben, qhost ergänzt nur seine eigene Datei.",
 		},
 		Backends: []string{"apt"}, // RHEL family: EPEL only
+		Clashes: []recipe.Clash{{Packages: []string{"crowdsec"}, Notice: recipe.Text{
+			EN: "CrowdSec is installed on this host. fail2ban and CrowdSec both read the logins of this host, so with both running an address can be blocked twice, and lifting the block in one leaves the block of the other. qhost changes neither of them because of the other.",
+			DE: "CrowdSec ist auf diesem Host installiert. fail2ban und CrowdSec werten beide die Anmeldungen dieses Hosts aus. Laufen beide, kann eine Adresse doppelt gesperrt werden, und wer die Sperre im einen aufhebt, lässt die Sperre im anderen stehen. qhost ändert keines der beiden wegen des anderen.",
+		}}},
 		Settings: []recipe.Setting{
 			{Key: "sshd", Kind: tui.FieldChoice, Choices: []string{"on", "off"}, Default: "on",
 				Label: recipe.Text{EN: "Protect SSH", DE: "SSH schützen"},

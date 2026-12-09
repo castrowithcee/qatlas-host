@@ -256,8 +256,9 @@ var entries = []Entry{
 		"time, program and the system service it ran in. Does not ask the root helper; never a log line.", none),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
-	hostCmd("software.bans", ClassRead, "List the addresses the blocking tools of the recipes block, now fail2ban: tool, jail, address, since and until. "+
-		"Read by the root helper; never a log line. Answers per tool whether it is installed and running.", none, "software bans"),
+	hostCmd("software.bans", ClassRead, "List the addresses the blocking tools of the recipes block, fail2ban and CrowdSec: tool, jail, address, since and until. "+
+		"fail2ban is read by the root helper, never a log line; CrowdSec from its local API with the read key of qhost, its jail is the scenario or cscli and it has no since. "+
+		"Answers per tool its state: ok, not-installed, not-running, no-read-key or vault-locked.", none, "software bans"),
 	hostCmd("usage.stream", ClassRead, "Stream the load of the host as host.usage reads it: one request answers with one measurement right away "+
 		"and one per interval (2 to 60 seconds, default 5) until the connection closes.",
 		object(nil, props{"interval_seconds": integer()})),
@@ -272,9 +273,13 @@ var entries = []Entry{
 	hostCmd("notify.follow.allowed", ClassRead, "List the rootless instances, by user, that may follow the notification channels of the host.", none),
 	hostCmd("notify.follow.allow", ClassChange, "Put a rootless instance on the list of those that may follow the notification channels of the host, or take it off. The host service reads the events of such an instance only while it is on the list.",
 		object([]string{"user", "allowed"}, props{"user": str(), "allowed": boolean()})),
-	hostCmd("software.secrets.set", ClassChange, "Store secret settings of a software recipe in the vault of the host service. Only the secret settings of registered recipes; "+
-		"the values come from a person on standard input of qhost software install or configure, never from an agent.",
+	hostCmd("software.secrets.set", ClassChange, "Store secrets of a software recipe in the vault of the host service. Only the secret settings of registered recipes, "+
+		"whose values come from a person on standard input of qhost software install or configure, never from an agent, and the keys that a step "+
+		"of a recipe makes on the host as root, such as the read key of CrowdSec.",
 		object([]string{"recipe", "secrets"}, props{"recipe": str(), "secrets": anyObject()})),
+	hostCmd("software.secrets.delete", ClassChange, "Remove secrets of a software recipe from the vault of the host service, by the keys that "+
+		"software.secrets.set takes; one that is not there counts as removed. Removing a recipe and its undo run it as root.",
+		object([]string{"recipe", "keys"}, props{"recipe": str(), "keys": strList()})),
 	hostCmd("vault.status", ClassRead, "Show whether the credentials of the host service lie in a vault, whether it is open or locked and why, "+
 		"whether it opens only by a person, and how many credentials lie unencrypted.", none, "vault status"),
 	hostCmd("vault.setup", ClassChange, "Set up the vault of the host service with the passphrase a person typed, take the credentials of the host "+
@@ -331,8 +336,9 @@ var entries = []Entry{
 		object([]string{"recipe"}, props{"recipe": str()}), "software remove"),
 	local("software.take-over", ClassRoot, ScopeHost, "Record that qhost leads a tool that is already there, as the action recipe.take-over of host.apply.",
 		recipeArg, "software take-over"),
-	local("software.unban", ClassRoot, ScopeHost, "Lift the ban of one address in one jail of fail2ban, as the action fail2ban.unban of host.apply. Jail and address as shown by software.bans.",
-		object([]string{"jail", "address"}, props{"jail": str(), "address": str()}), "software unban"),
+	local("software.unban", ClassRoot, ScopeHost, "Lift the ban of one address in fail2ban (with the jail, as the action fail2ban.unban of host.apply) or in CrowdSec "+
+		"(without a jail, as the action crowdsec.unban; a single address, not a range). Tool, jail and address as shown by software.bans.",
+		object([]string{"tool", "address"}, props{"tool": str(), "jail": str(), "address": str()}), "software unban"),
 	local("host.undo", ClassRoot, ScopeHost, "Undo a journaled change of the host.",
 		object([]string{"journal_id"}, props{"journal_id": str()}), "host undo"),
 	local("host.journal", ClassRoot, ScopeHost, "List the latest changes of the host.", none, "host journal"),

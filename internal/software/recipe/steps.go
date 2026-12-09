@@ -221,7 +221,7 @@ func (f File) render(r Recipe, _ string, values map[string]string) ([]RenderedFi
 	if err != nil {
 		return nil, err
 	}
-	t, err := template.New(f.Template).Option("missingkey=error").Parse(raw)
+	t, err := template.New(f.Template).Funcs(templateFuncs).Option("missingkey=error").Parse(raw)
 	if err != nil {
 		return nil, fmt.Errorf("template %s: %w", f.Template, err)
 	}

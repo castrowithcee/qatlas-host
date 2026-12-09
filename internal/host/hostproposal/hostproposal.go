@@ -12,6 +12,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // viewPassword stands in for the initial password of user.create where a plan is built to check or show a
@@ -93,11 +94,19 @@ func refuseByArgs(action string, args []string) error {
 	case slices.Contains(args, hostchange.OptionPermanent):
 		return fmt.Errorf("%s cannot be proposed with the option %s: only a person as root skips the checks of an exact undo",
 			action, hostchange.OptionPermanent)
+	case (action == hostchange.ActionRecipeInstall || action == hostchange.ActionRecipeRemove) && len(args) > 0 && makesSecret(args[0]):
+		return fmt.Errorf("%s of %s cannot be proposed: it makes or deletes a key in the vault of the host service, which a person does", action, args[0])
 	case action == hostchange.ActionGroupSetMembers && len(args) > 0 && slices.Contains(accessGroups(), args[0]):
 		return fmt.Errorf("the members of %s cannot be proposed: membership in %s and %s is administrator access, given by a person",
 			args[0], hostadmin.GroupAdmin, hostadmin.GroupQhost)
 	}
 	return nil
+}
+
+// makesSecret says the recipe has a step that makes a secret on the host; configure never touches it.
+func makesSecret(name string) bool {
+	rec, ok := recipes.Default().Get(name)
+	return ok && len(rec.MadeSecrets()) > 0
 }
 
 // View is the plan of a proposal as the person sees it before approving: the sentence and the commands, the
