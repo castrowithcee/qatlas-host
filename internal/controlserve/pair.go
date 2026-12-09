@@ -13,7 +13,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stationkeys"
 )
 
-// PairTimeout bounds the answer of the host service to a pairing, which waits for a run of the root helper.
+// PairTimeout bounds the answer of the host service to a pairing or a swap of the key, which waits for a run of the
+// root helper.
 const PairTimeout = 3 * time.Minute
 
 // PairRequest is the one line a control station sends to the forced command of its invitation, such as
@@ -63,7 +64,13 @@ func pairAnswer(ctx context.Context, raw []byte, register Register) control.Resp
 	if req.V != control.Version {
 		return failure(control.CodeVersion, fmt.Sprintf("the protocol version is not supported; this host speaks version %d", control.Version))
 	}
-	blob, ok := strings.CutPrefix(req.Key, "ssh-ed25519 ")
+	return registerKey(ctx, req.Key, register, pairMessage)
+}
+
+// registerKey hands the blob of key, an ssh-ed25519 public key without a comment, to register and answers with its
+// result, or with the code of its refusal and the message of that code.
+func registerKey(ctx context.Context, key string, register Register, message func(code string) string) control.Response {
+	blob, ok := strings.CutPrefix(key, "ssh-ed25519 ")
 	if !ok || !stationkeys.ValidEd25519(blob) {
 		return failure(control.CodeBadKey, control.ErrBadKey().Message)
 	}
@@ -74,7 +81,7 @@ func pairAnswer(ctx context.Context, raw []byte, register Register) control.Resp
 	switch {
 	case errors.As(err, &refused):
 		// Only the fixed code passes; the message is ours.
-		return failure(codeOf(refused.Code), pairMessage(refused.Code))
+		return failure(codeOf(refused.Code), message(refused.Code))
 	case err != nil:
 		return failure(CodeUnavailable, "the host service is not available")
 	}

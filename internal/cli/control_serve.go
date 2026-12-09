@@ -50,7 +50,7 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 		newControlInviteCommand(program, state, secrets), newControlPairCommand(), newControlRedeemCommand(program, state, secrets), newControlHostsCommand(program, state))
 	group.AddCommand(&cobra.Command{
 		Use:    "serve <station-id>",
-		Short:  "Answer the read questions of a control station as JSON lines on standard input and output",
+		Short:  "Answer the read questions of a control station, or swap its key, as JSON lines on standard input and output",
 		Hidden: true,
 		Args:   cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
@@ -63,7 +63,13 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 				err := client.Do(client.WithStation(ctx, id), stationEndpoint(), controlserve.AskTimeout, command, nil, &out)
 				return out, err
 			}
-			return controlserve.Serve(c.Context(), c.InOrStdin(), c.OutOrStdout(), ask)
+			rekey := func(ctx context.Context, key string) (json.RawMessage, error) {
+				var out json.RawMessage
+				err := client.Do(client.WithStation(ctx, id), stationEndpoint(), controlserve.PairTimeout, control.StationRekeyCommand,
+					control.StationRekeyArgs{Key: key}, &out)
+				return out, err
+			}
+			return controlserve.Serve(c.Context(), c.InOrStdin(), c.OutOrStdout(), ask, rekey)
 		},
 	})
 	return group
