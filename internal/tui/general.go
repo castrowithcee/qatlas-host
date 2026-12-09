@@ -239,6 +239,7 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 // text it holds; a container log is read again from the service, as the view alone holds its lines.
 func (m *Model) relocalizeLogs() tea.Cmd {
 	m.fillLogs()
+	m.fillResources()
 	if l := &m.log; l.open && l.view != nil {
 		if view, err := m.newLogView(l.view.Filter()); err == nil {
 			l.view = view

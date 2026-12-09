@@ -1,12 +1,12 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   Overview Host Security Backups[Monitoring]Software Deployment Platform        
+  (Logs)  Alerts                                                                
 ────────────────────────────────────────────────────────────────────────────────
   The system log (the journal) holds the messages of this host and its services.
   Only root may read all of it, so this page reads nothing on its own: R reads  
   it with sudo qhost logs, and sudo asks for your password. sudo forgets the    
   password after 5 min without input (Platform > General); then this page       
   empties itself, and R reads again.                                            
-                                                                                
                                                                                 
                                                                                 
                                                                                 

@@ -318,12 +318,8 @@ func (h AutoHost) check(ctx context.Context, be pkgmgr.Backend, files []pkgmgr.A
 			return fmt.Errorf("%s does not hold the new content after the change", f.Path)
 		}
 	}
-	out, err := h.Env.Run(ctx, "systemctl", "show", "-p", "TimersCalendar", "--", spec.RunTimer)
-	if err != nil {
+	if err := timerAt(ctx, h.Env, spec.RunTimer, calendar); err != nil {
 		return err
-	}
-	if got := pkgmgr.TimersCalendar(string(out)); len(got) != 1 || !pkgmgr.SameCalendar(got[0], calendar) {
-		return fmt.Errorf("%s runs at %q, not at %q as set", spec.RunTimer, got, calendar)
 	}
 	now, err := be.AutoUpdates(ctx, h.Env)
 	if err != nil {

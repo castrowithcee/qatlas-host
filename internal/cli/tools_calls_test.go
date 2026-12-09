@@ -59,6 +59,8 @@ func TestCallsAnswerWhatTheCommandsPrint(t *testing.T) {
 	sameAsCommand(t, "host.updates.list", `{}`, "host", "updates")
 	useFirewallEnv(t, true)
 	sameAsCommand(t, "host.firewall", `{}`, "host", "firewall")
+	useSecurityEnv(t, true)
+	sameAsCommand(t, "security.assess", `{}`, "security", "assess")
 	useSoftwareEnv(t, nil, recipe.NewState())
 	sameAsCommand(t, "software.list", `{}`, "software", "list")
 	sameAsCommand(t, "software.show", `{"name":"test-tool"}`, "software", "show", "test-tool")
@@ -125,7 +127,9 @@ func TestCallsKeepTheRequirementsOfTheCommands(t *testing.T) {
 		"host.groups.show": `{"name":"sudo"}`, "host.folder.show": `{"path":"/"}`, "host.file.read": `{"path":"/"}`,
 	}
 	calls["host.firewall"] = `{}`
+	calls["security.assess"] = `{}`
 	useFirewallEnv(t, false)
+	useSecurityEnv(t, false)
 	// Not an administrator: nothing is answered.
 	useHostFixture(t, 1001)
 	for name, args := range calls {

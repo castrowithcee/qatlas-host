@@ -10,7 +10,7 @@ A control station is another machine that may ask this host read-only questions 
 
 - {up} and {down} mark a station, {search} filters the list. {back} clears the filter.
 - {delete} asks to remove the marked station. The question shows the exact commands. {yes} runs them with sudo and {no} drops the change.
-- {new} invites a station: it makes a token for the other machine. {pair} pairs this host with another one by a token. Both are explained on the page Pairing.
+- {new} invites a station: it makes a token for the other machine. {pair} pairs this host with another one by a token. Both are explained on the page Pairing. {rekeystation} replaces the key of this host as a control station on every coupled host without pairing again, also explained there.
 - {reload} reads the list again.
 
 Removing deletes the line of the station from the key file of the account qhost-control. Its key is not accepted any more and a session that is open ends. The Changes tab lists the change and takes it back.

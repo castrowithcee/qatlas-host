@@ -17,7 +17,7 @@ import (
 // StationUser is the system account of the control stations, which reach the host over SSH. Its keys allow only
 // the forced command that asks the host service; it has no shell and is in no group of qhost but its own,
 // StationGroup. The host service tells a request of this account by its user ID alone and grants it the
-// questions of StationQuestion and nothing else.
+// questions of StationQuestion and the swap of its own key, StationRekeyCommand, and nothing else.
 const StationUser = "qhost-control"
 
 // StationGroup is the own group of StationUser and the group of StationEndpoint. Nobody else belongs to it, so
@@ -124,13 +124,40 @@ type StationPairResult struct {
 	ID string `json:"id"`
 }
 
-// The codes of a refused pairing.
+// StationRekeyCommand swaps the key in the line of the control station that the request names for a new one. Only
+// the control station account may send it, on behalf of the forced command of a station with a line in the key
+// file, and it is the last request of its connection, since the station logs in with the new key from then on.
+// Its arguments are StationRekeyArgs.
+const StationRekeyCommand = "station.rekey"
+
+// StationRekeyArgs carries the base64 blob of the new ssh-ed25519 public key of the station.
+type StationRekeyArgs struct {
+	Key string `json:"key"`
+}
+
+// StationRekeyResult answers StationRekeyCommand with the id of the station and the SHA256 fingerprint of the key
+// its line holds now.
+type StationRekeyResult struct {
+	ID          string `json:"id"`
+	Fingerprint string `json:"fingerprint"`
+}
+
+// The codes of a refused pairing or swap of a key.
 const (
 	// CodeNoInvitation: the key file holds no valid invitation of the station.
 	CodeNoInvitation = "no-invitation"
 	// CodeBadKey: the key is no ssh-ed25519 public key, or the key file holds it already.
 	CodeBadKey = "bad-key"
+	// CodeNotRekeyable: the key file holds the line of the station more than once or in a form the host does not
+	// write, so the host does not swap its key by itself.
+	CodeNotRekeyable = "not-rekeyable"
 )
+
+// ErrNotRekeyable is the answer of CodeNotRekeyable.
+func ErrNotRekeyable() *Error {
+	return NewError(CodeNotRekeyable, "this host does not swap the key of the control station by itself: its key file holds "+
+		"the line of the station more than once or in another form; an administrator of the host has to change it")
+}
 
 // ErrNoInvitation is the answer of CodeNoInvitation.
 func ErrNoInvitation() *Error {

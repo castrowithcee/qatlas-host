@@ -44,6 +44,8 @@ var notProposable = map[string]string{
 	hostchange.ActionBackupShowKey:      "the key of the backups is shown to a person only",
 	hostchange.ActionBackupCheckTarget:  "checking a backup target decrypts its key and access, which only a person lets happen",
 	hostchange.ActionBackupRemoveTarget: "removing a backup target deletes its key from the host and is decided by a person",
+	hostchange.ActionBackupSettings:     "the paths the backup saves and leaves out are free content, which a person chooses",
+	hostchange.ActionBackupDisable:      "switching the regular backup off leaves the host without backups and is decided by a person",
 }
 
 // NotProposable returns the actions a proposal may not name, sorted, for the help that lists them.

@@ -100,8 +100,8 @@ type Port struct {
 	Container string `json:"container,omitempty"`
 	Reach     Reach  `json:"reach"`
 	ReachNote string `json:"reach_note,omitempty"`
-	// Reason is the comment of the ufw rule that opens the port, the reason the port is open. It is empty when ufw
-	// leads no rule with a comment for it or the rule files could not be read.
+	// Reason is the reason the port is open: the comment of the ufw rule, or with another firewall the entry of
+	// hostfirewall.ReasonsFile. It is empty when there is none or it could not be read.
 	Reason string `json:"reason,omitempty"`
 }
 
@@ -150,6 +150,12 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 	if d.kind == KindUFW && env.Root() {
 		reasons, _ = hostfirewall.ReadUFWRules(env.FS)
 	}
+	// A firewall that qhost does not lead has no comment per rule: its reasons are in a file of qhost. Whoever may not
+	// read the file sees none, without an error.
+	var kept []hostfirewall.PortReason
+	if d.kind != KindUFW && d.kind != KindNone {
+		kept, _, _ = hostfirewall.ReadReasons(env.FS)
+	}
 	var user dockerUser
 	if docker != "" && len(containers) > 0 {
 		user = readDockerUser(ctx, env, docker)
@@ -160,6 +166,9 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 	}
 	for i := range ports {
 		ports[i].Reason = hostfirewall.ReasonFor(reasons, ports[i].Protocol, ports[i].Port)
+		if ports[i].Reason == "" {
+			ports[i].Reason = hostfirewall.ReasonOf(kept, ports[i].Protocol, ports[i].Port)
+		}
 	}
 	ports = append(ports, openOnlyPorts(ports, reasons)...)
 	sortPorts(ports)

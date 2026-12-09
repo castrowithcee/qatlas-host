@@ -1,5 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   Overview Host Security Backups[Monitoring]Software Deployment Platform        
+  (Logs)  Alerts                                                                
 ────────────────────────────────────────────────────────────────────────────────
                                                     [ N next page ] [ f filter ]
   Page 1 of 2, 2 entries match. Service: demo-failing.service, severity: all,   
@@ -19,6 +20,5 @@
 │ systemd started or ran a service, and it ended with an error. The result in  │
 │ the message tells how: exit-code (the program quit with an error), signal    │
 │ (it was killed), timeout (it did not answer in time) or start-limit-hit (it  │
-│ failed repeatedly and systemd stopped retrying). Read the log of the service │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 esc summary  / search  m menu  R reload  q quit  ? help  k actions           1/2

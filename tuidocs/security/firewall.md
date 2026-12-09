@@ -19,7 +19,9 @@ The page reads when it opens, without root: the firewall, who leads it, Docker a
 - {delete} closes a port that the firewall lets through. The port of the SSH server is never closed.
 - {edit} turns on the firewall for containers, while it is off (see below).
 
-The buttons for ports appear only where ufw is the firewall and qhost leads it. Otherwise the page only reads and says so. Each change asks first, shows the exact `sudo qhost host apply` command and can be undone on Host > Changes. After every change qhost writes the list of open ports to `/etc/qhost-deploy/firewall-ports.json` for the deploy instances. The page then reads the firewall again with sudo.
+- {edit} saves the reason for a port that the page lists, where qhost does not lead the firewall (firewalld, nftables, iptables, Plesk). Such a firewall has no note on a rule, so qhost keeps the reason in its own file, `/etc/qhost/port-reasons.json`, and changes nothing in the firewall. The list shows it next to the port, as for ufw.
+
+The buttons to open and close appear only where ufw is the firewall and qhost leads it. Where it does not, the page only reads, except for the reason, and says so. Each change asks first, shows the exact `sudo qhost host apply` command and can be undone on Host > Changes. After every change qhost writes the list of open ports to `/etc/qhost-deploy/firewall-ports.json` for the deploy instances. The page then reads the firewall again with sudo.
 
 ## Firewall for containers
 

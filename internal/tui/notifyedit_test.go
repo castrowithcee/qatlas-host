@@ -5,6 +5,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-kit/i18n"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -97,5 +99,22 @@ func TestNotifySetCommandCarriesNoSecret(t *testing.T) {
 		"--port", "25", "--host", "mail.example.test", "--output", "json", "--", "ops-mail"}
 	if !slices.Equal(got, want) {
 		t.Fatalf("argv = %q, want %q", got, want)
+	}
+}
+
+func TestOnlyChannelsOfTheHostOfferTheResourceEvents(t *testing.T) {
+	events := []string{control.NotifyEventResourceWarning, control.NotifyEventResourceCritical, control.NotifyEventResourceResolved}
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 40)
+	m.set.page = pageNotify
+	for _, e := range events {
+		if slices.Contains(m.channelEvents(), e) {
+			t.Errorf("a deploy service channel offers %s", e)
+		}
+	}
+	m.set.page = pageHostNotify
+	for _, e := range events {
+		if !slices.Contains(m.channelEvents(), e) {
+			t.Errorf("a channel of the host lacks %s", e)
+		}
 	}
 }

@@ -41,7 +41,7 @@ func TestTheKeyIsNeverWrittenOverALink(t *testing.T) {
 }
 
 func TestAFileOfAnotherFormatNumberIsRefusedAndKept(t *testing.T) {
-	for name, content := range map[string]string{"higher": `{"schema":2,"private_key":"x"}`, "missing": `{"private_key":"x"}`} {
+	for name, content := range map[string]string{"higher": `{"schema":3,"private_key":"x"}`, "missing": `{"private_key":"x"}`} {
 		dir := t.TempDir()
 		path := filepath.Join(dir, KeyFile)
 		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
@@ -51,7 +51,7 @@ func TestAFileOfAnotherFormatNumberIsRefusedAndKept(t *testing.T) {
 			t.Fatalf("%s key: %v", name, err)
 		}
 		pairs := filepath.Join(dir, File)
-		doc := `{"schema":2,"pairings":[]}`
+		doc := `{"schema":3,"pairings":[]}`
 		if name == "missing" {
 			doc = `{"pairings":[]}`
 		}
@@ -81,7 +81,12 @@ func TestAFileOfAnotherFormatNumberIsRefusedAndKept(t *testing.T) {
 }
 
 func TestAPairingOfTheSameHostReplacesItsEntry(t *testing.T) {
-	s, err := Open(t.TempDir())
+	dir := t.TempDir()
+	s, err := Open(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	key, err := LoadOrCreateKey(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -100,7 +105,7 @@ func TestAPairingOfTheSameHostReplacesItsEntry(t *testing.T) {
 		}
 	}
 	l, err := s.List()
-	if err != nil || len(l) != 2 || l[0].ID != "c" || l[1].ID != "d" {
+	if err != nil || len(l) != 2 || l[0].ID != "c" || l[1].ID != "d" || l[1].KeyFingerprint != Fingerprint(key) {
 		t.Fatalf("list = %+v, %v", l, err)
 	}
 }

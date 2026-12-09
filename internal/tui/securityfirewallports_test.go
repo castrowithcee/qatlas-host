@@ -97,14 +97,51 @@ func TestFirewallCloseFormOffersAPortNothingListensOn(t *testing.T) {
 }
 
 func TestFirewallPageOffersNoButtonsWhenQhostDoesNotLeadAndSaysWhy(t *testing.T) {
-	m, _ := fwOpenForm(t, i18n.English, fwForeignJSON)
+	m, _ := fwOpenForm(t, i18n.English, strings.Replace(fwForeignJSON, `"kind":"plesk","control":"foreign"`, `"kind":"none","control":"can-lead"`, 1))
 	s := flat(m.render())
 	if strings.Contains(s, "open port") || !strings.Contains(s, "only in ufw, and only where it leads the firewall") {
 		t.Fatalf("buttons or no reason:\n%s", s)
 	}
-	send(m, "n", "d")
+	send(m, "n", "d", "e")
 	if m.set.form != nil {
 		t.Fatal("a form opened")
+	}
+}
+
+func TestFirewallPageOffersTheReasonFormWhereQhostDoesNotLead(t *testing.T) {
+	m, f := fwOpenForm(t, i18n.English, fwForeignJSON)
+	s := flat(m.render())
+	if !strings.Contains(s, "port reason") || !strings.Contains(s, "qhost does not lead this firewall") || strings.Contains(s, "open port") {
+		t.Fatalf("wrong buttons or text:\n%s", s)
+	}
+	send(m, "n", "d")
+	if m.set.form != nil {
+		t.Fatal("a form of ufw opened")
+	}
+	send(m, seq(keys("e"), keys("tab"), typed("panel of the demo host"), keys("f2"))...)
+	s = flat(m.render())
+	for _, w := range []string{"Save the reason for port 8443 (tcp)? Reason: panel of the demo host", "file-write /etc/qhost/port-reasons.json"} {
+		if m.modal == nil || !strings.Contains(s, w) {
+			t.Fatalf("question lacks %q:\n%s", w, s)
+		}
+	}
+	send(m, "y")
+	if !askedApply(f, hostchange.ActionFirewallReasonSet) {
+		t.Fatalf("no apply request: %v", f.reqs)
+	}
+}
+
+func TestFirewallReasonFormRefusesAMissingReasonAtTheField(t *testing.T) {
+	m, _ := fwOpenForm(t, i18n.English, fwForeignJSON, "e", "f2")
+	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "a reason is required") {
+		t.Fatalf("a missing reason was not refused:\n%s", s)
+	}
+}
+
+func TestFirewallPageShowsTheKeptReasonAndSpeaksGerman(t *testing.T) {
+	m, _ := fwOpenForm(t, i18n.German, strings.Replace(fwForeignJSON, `"reach":"open"`, `"reach":"open","reason":"Panel des Demo-Hosts"`, 1))
+	if s := flat(m.render()); !strings.Contains(s, "Grund: Panel des Demo-Hosts") || !strings.Contains(s, "Port-Grund") {
+		t.Fatalf("no reason or button:\n%s", s)
 	}
 }
 

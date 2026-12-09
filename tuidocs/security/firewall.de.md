@@ -17,7 +17,9 @@ Die Seite liest beim Öffnen ohne root: die Firewall, wer sie führt, Docker und
 - {delete} schließt einen Port, den die Firewall durchlässt. Der Port des SSH-Servers wird nie geschlossen.
 - {edit} schaltet die Firewall für Container ein, solange sie aus ist (siehe unten).
 
-Die Knöpfe für Ports erscheinen nur, wo ufw die Firewall ist und qhost sie führt. Sonst liest die Seite nur und sagt das. Jede Änderung fragt vorher, zeigt den genauen Befehl `sudo qhost host apply` und lässt sich unter Host > Änderungen rückgängig machen. Nach jeder Änderung schreibt qhost die Liste offener Ports nach `/etc/qhost-deploy/firewall-ports.json` für die Deploy-Instanzen. Die Seite liest die Firewall danach mit sudo neu.
+- {edit} speichert den Grund für einen Port, den die Seite auflistet, wo qhost die Firewall nicht führt (firewalld, nftables, iptables, Plesk). Eine solche Firewall hat keine Notiz an einer Regel, darum bewahrt qhost den Grund in seiner eigenen Datei `/etc/qhost/port-reasons.json` auf und ändert nichts an der Firewall. Die Liste zeigt ihn neben dem Port, wie bei ufw.
+
+Die Knöpfe zum Öffnen und Schließen erscheinen nur, wo ufw die Firewall ist und qhost sie führt. Sonst liest die Seite nur, außer beim Grund, und sagt das. Jede Änderung fragt vorher, zeigt den genauen Befehl `sudo qhost host apply` und lässt sich unter Host > Änderungen rückgängig machen. Nach jeder Änderung schreibt qhost die Liste offener Ports nach `/etc/qhost-deploy/firewall-ports.json` für die Deploy-Instanzen. Die Seite liest die Firewall danach mit sudo neu.
 
 ## Firewall für Container
 

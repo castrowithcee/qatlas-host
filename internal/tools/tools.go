@@ -163,9 +163,17 @@ func object(required []string, p props) json.RawMessage {
 	return raw
 }
 
-func str() map[string]any              { return map[string]any{"type": "string"} }
-func integer() map[string]any          { return map[string]any{"type": "integer"} }
-func boolean() map[string]any          { return map[string]any{"type": "boolean"} }
+func str() map[string]any     { return map[string]any{"type": "string"} }
+func integer() map[string]any { return map[string]any{"type": "integer"} }
+func boolean() map[string]any { return map[string]any{"type": "boolean"} }
+func number() map[string]any  { return map[string]any{"type": "number"} }
+
+// ruleChange is the change of one rule of the resource alerts; every part is optional.
+func ruleChange() map[string]any {
+	return map[string]any{"type": "object", "additionalProperties": false,
+		"properties": props{"warning": number(), "critical": number(), "duration_seconds": integer()}}
+}
+
 func anyObject() map[string]any        { return map[string]any{"type": "object"} }
 func strList() map[string]any          { return map[string]any{"type": "array", "items": str()} }
 func timestamp() map[string]any        { return map[string]any{"type": "string", "format": "date-time"} }

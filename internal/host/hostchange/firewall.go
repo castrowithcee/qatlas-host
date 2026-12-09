@@ -98,10 +98,15 @@ func parseFirewallPort(port, proto string) (int, string, error) {
 // checkFirewallReason trims the reason and refuses one that is empty, long, not printable or starting with a dash.
 // It is one argument of a program, never part of a shell line, and the limits keep the comment of the rule readable.
 func checkFirewallReason(s string) (string, error) {
+	return checkReason(s, "a reason is required: say why this port must be open, for example 'web server of the demo shop'")
+}
+
+// checkReason is the check of checkFirewallReason with the sentence for a missing reason.
+func checkReason(s, missing string) (string, error) {
 	s = trimSpaceASCII(s)
 	switch {
 	case s == "":
-		return "", Argf("a reason is required: say why this port must be open, for example 'web server of the demo shop'")
+		return "", Argf("%s", missing)
 	case !utf8.ValidString(s) || utf8.RuneCountInString(s) > MaxFirewallReason:
 		return "", Argf("the reason must be valid text of at most %d characters", MaxFirewallReason)
 	case s[0] == '-':

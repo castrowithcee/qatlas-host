@@ -49,6 +49,8 @@ type Config struct {
 	// SecurityWatch turns the security watch on: logins from unknown origins, failed logins, new administrators, SSH
 	// keys and open ports, with its store in the state directory.
 	SecurityWatch bool
+	// Backup says where the regular backup leaves its files; nil turns the watch and the read of it off.
+	Backup *BackupConfig
 	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
 	// read; nil means it is not.
 	HookSetUp func() bool
@@ -76,6 +78,8 @@ type Config struct {
 	sampler func() sampler
 	// notifySender replaces the senders of the notification kit. Tests set it.
 	notifySender notifier.Sender
+	// resourceTicker is the clock of the resource watch; nil means time.NewTicker. Tests set it.
+	resourceTicker func(time.Duration) (<-chan time.Time, func())
 	// oomEvents replaces the read of the kills for lack of memory through the root helper. Tests set it.
 	oomEvents func(context.Context, time.Time) (roothelper.OOMEvents, error)
 	// security replaces the sources of the security watch and turns it on. Tests set it.
@@ -89,4 +93,13 @@ type Config struct {
 	// recipeState and cscliPath are the state file of the recipes and the program cscli, whose presence tells a
 	// CrowdSec that qhost does not lead; empty means recipe.StatePath and /usr/bin/cscli. Tests set them.
 	recipeState, cscliPath string
+}
+
+// BackupConfig tells the host service where the regular backup leaves what it reads: the result and the list of the
+// snapshots of its last run, which the unit of the backup writes, the service unit whose presence means the backup is
+// switched on, and its settings. StaleAfter is how old a result may be, from the weekdays of the backup place of the
+// schedule; nil or an error means a week and a day.
+type BackupConfig struct {
+	ResultPath, SnapshotsPath, ServicePath, SettingsPath string
+	StaleAfter                                           func() (time.Duration, error)
 }

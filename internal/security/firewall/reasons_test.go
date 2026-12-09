@@ -57,3 +57,44 @@ func TestReportListsAnOpenPortNothingListensOn(t *testing.T) {
 		}
 	}
 }
+
+func TestReportShowsTheKeptReasonOfAForeignFirewall(t *testing.T) {
+	kept := `{"format": 1, "reasons": [{"port": 80, "protocol": "tcp", "reason": "demo web"}]}`
+	for name, tc := range map[string]struct{ root, want bool }{"without root": {false, true}, "with root": {true, true}} {
+		f := pleskHost(tc.root)
+		f.files["etc/qhost/port-reasons.json"] = &fstest.MapFile{Data: []byte(kept)}
+		r := Read(t.Context(), f.env(), nil)
+		if r.Control != ControlForeign {
+			t.Fatalf("%s: control %v", name, r.Control)
+		}
+		if p := find(t, r, "tcp", "0.0.0.0", 80); p.Reason != "demo web" {
+			t.Errorf("%s: reason %q", name, p.Reason)
+		}
+		if p := find(t, r, "tcp", "0.0.0.0", 22); p.Reason != "" {
+			t.Errorf("%s: a port without an entry has no reason: %q", name, p.Reason)
+		}
+	}
+	// A damaged file, a file of another format and a missing file give no reason and no failure.
+	for _, data := range []string{`{`, `{"format": 99, "reasons": []}`, ""} {
+		f := pleskHost(false)
+		if data != "" {
+			f.files["etc/qhost/port-reasons.json"] = &fstest.MapFile{Data: []byte(data)}
+		}
+		if p := find(t, Read(t.Context(), f.env(), nil), "tcp", "0.0.0.0", 80); p.Reason != "" {
+			t.Errorf("reason %q from %q", p.Reason, data)
+		}
+	}
+	// ufw takes the reason from the comment of the rule only.
+	f := ufwHost(true)
+	f.files["etc/qhost/port-reasons.json"] = &fstest.MapFile{Data: []byte(kept)}
+	if p := find(t, Read(t.Context(), f.env(), nil), "tcp", "0.0.0.0", 80); p.Reason != "" {
+		t.Errorf("ufw used the file: %q", p.Reason)
+	}
+}
+
+func pleskHost(root bool) *fake {
+	f := ufwHost(root)
+	f.files["usr/local/psa/version"] = &fstest.MapFile{Data: []byte("18.0\n")}
+	f.files["opt/psa/var/modules/firewall/firewall-active.sh"] = &fstest.MapFile{}
+	return f
+}

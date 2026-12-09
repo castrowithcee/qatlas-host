@@ -48,8 +48,12 @@ func insertRaw(ctx context.Context, tx *sql.Tx, ts int64, m Measurement) error {
 		return fmt.Errorf("store a raw value: %w", err)
 	}
 	for _, fsys := range m.Filesystems {
-		if _, err := tx.ExecContext(ctx, `INSERT OR IGNORE INTO raw_fs (ts, mount, used, total) VALUES (?, ?, ?, ?)`,
-			ts, fsys.Mount, fsys.UsedBytes, fsys.TotalBytes); err != nil {
+		var inodesUsed, inodesTotal any
+		if fsys.InodesTotal > 0 {
+			inodesUsed, inodesTotal = fsys.InodesUsed, fsys.InodesTotal
+		}
+		if _, err := tx.ExecContext(ctx, `INSERT OR IGNORE INTO raw_fs (ts, mount, used, total, inodes_used, inodes_total)
+			VALUES (?, ?, ?, ?, ?, ?)`, ts, fsys.Mount, fsys.UsedBytes, fsys.TotalBytes, inodesUsed, inodesTotal); err != nil {
 			return fmt.Errorf("store a file system value: %w", err)
 		}
 	}
@@ -79,9 +83,9 @@ func rollUp(ctx context.Context, tx *sql.Tx, newest int64) error {
 		if _, err := tx.ExecContext(ctx, q, limit); err != nil {
 			return fmt.Errorf("close the %ss: %w", st.to, err)
 		}
-		fsCols := "AVG(used), MAX(used), MAX(total)"
+		fsCols := "AVG(used), MAX(used), MAX(total), AVG(inodes_used), MAX(inodes_used), MAX(inodes_total)"
 		if st.from != "raw" {
-			fsCols = "AVG(used_avg), MAX(used_max), MAX(total)"
+			fsCols = "AVG(used_avg), MAX(used_max), MAX(total), AVG(inodes_used_avg), MAX(inodes_used_max), MAX(inodes_total)"
 		}
 		q = fmt.Sprintf(`INSERT OR IGNORE INTO %s_fs SELECT ts / %d * %d, mount, %s FROM %s_fs WHERE ts < ? GROUP BY ts / %d, mount`,
 			st.to, st.width, st.width, fsCols, st.from, st.width)

@@ -2,7 +2,8 @@
 // permanent key of this instance, checks the host key against the pairing, asks the fixed questions of the
 // forced command and returns what the host answered. The host is not trusted: every answer line is bounded,
 // decoded strictly and checked, its texts are cleaned and its numbers limited before anything is shown. The
-// station only sends questions, never anything about itself or another host.
+// station only sends questions and, to swap its key, the public half of its new key, never anything else about
+// itself or another host.
 package stationquery
 
 import (
@@ -117,9 +118,21 @@ func reasonOf(ctx context.Context, err error) Reason {
 }
 
 func ask(ctx context.Context, p pairings.Pairing, signer ssh.Signer, res *Result) error {
+	client, done, err := dial(ctx, p, signer)
+	if err != nil {
+		return err
+	}
+	defer done()
+	return converse(client, res)
+}
+
+// dial logs in to the host of p with signer and accepts only the host key of the pairing, so nothing is sent to
+// another host. The deadline and the end of ctx close the connection, so no step on it can wait longer; done
+// closes it.
+func dial(ctx context.Context, p pairings.Pairing, signer ssh.Signer) (client *ssh.Client, done func(), err error) {
 	algs, ok := pairclient.HostKeyAlgorithms(p.HostKeyType)
 	if !ok {
-		return reasonError(ReasonHostKey)
+		return nil, nil, reasonError(ReasonHostKey)
 	}
 	var mismatch bool
 	cfg := &ssh.ClientConfig{
@@ -137,50 +150,71 @@ func ask(ctx context.Context, p pairings.Pairing, signer ssh.Signer, res *Result
 	addr := net.JoinHostPort(p.Address, strconv.Itoa(p.Port))
 	conn, err := (&net.Dialer{}).DialContext(ctx, "tcp", addr)
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
-	defer func() { _ = conn.Close() }()
-	// The deadline and the end of ctx close the connection, so no step below can wait longer than the limit.
 	if dl, ok := ctx.Deadline(); ok {
 		_ = conn.SetDeadline(dl)
 	}
 	stop := context.AfterFunc(ctx, func() { _ = conn.Close() })
-	defer stop()
 	sc, chans, reqs, err := ssh.NewClientConn(conn, addr, cfg)
+	if err != nil {
+		stop()
+		_ = conn.Close()
+	}
 	switch {
 	case mismatch:
-		return reasonError(ReasonHostKey)
+		return nil, nil, reasonError(ReasonHostKey)
 	case err != nil && strings.Contains(err.Error(), "unable to authenticate"):
-		return reasonError(ReasonRejected)
+		return nil, nil, reasonError(ReasonRejected)
 	case err != nil:
-		return err
+		return nil, nil, err
 	}
-	client := ssh.NewClient(sc, chans, reqs)
-	defer func() { _ = client.Close() }()
-	return converse(client, res)
+	client = ssh.NewClient(sc, chans, reqs)
+	return client, func() { stop(); _ = client.Close() }, nil
+}
+
+// shell is one session of the forced command, with its input and a reader of its output.
+type shell struct {
+	sess *ssh.Session
+	in   io.WriteCloser
+	br   *bufio.Reader
+}
+
+func openShell(client *ssh.Client) (*shell, error) {
+	sess, err := client.NewSession()
+	if err != nil {
+		return nil, err
+	}
+	sh := &shell{sess: sess}
+	out, err := sess.StdoutPipe()
+	if err == nil {
+		sh.in, err = sess.StdinPipe()
+	}
+	if err == nil {
+		err = sess.Shell()
+	}
+	if err != nil {
+		_ = sess.Close()
+		return nil, err
+	}
+	sh.br = bufio.NewReaderSize(out, 4096)
+	return sh, nil
+}
+
+func (sh *shell) close() {
+	_ = sh.in.Close()
+	_ = sh.sess.Close()
 }
 
 // converse asks the questions one after the other in one session. An answer that is no valid answer ends the
 // session: after it nothing the host says can be tied to a question.
 func converse(client *ssh.Client, res *Result) error {
-	sess, err := client.NewSession()
+	sh, err := openShell(client)
 	if err != nil {
 		return err
 	}
-	defer func() { _ = sess.Close() }()
-	in, err := sess.StdinPipe()
-	if err != nil {
-		return err
-	}
-	out, err := sess.StdoutPipe()
-	if err != nil {
-		return err
-	}
-	if err := sess.Shell(); err != nil {
-		return err
-	}
-	br := bufio.NewReaderSize(out, 4096)
-	defer func() { _ = in.Close() }()
+	defer sh.close()
+	in, br := sh.in, sh.br
 
 	status, err := roundTrip(in, br, control.StatusCommand)
 	if err != nil {
@@ -214,26 +248,12 @@ func converse(client *ssh.Client, res *Result) error {
 
 // roundTrip sends one question and reads its answer line. A nil result with no error is a refusal of the host.
 func roundTrip(in io.Writer, br *bufio.Reader, question string) (json.RawMessage, error) {
-	if br.Buffered() > 0 {
-		return nil, reasonError(ReasonInvalidAnswer)
-	}
-	line, err := json.Marshal(struct {
+	resp, err := exchange(in, br, struct {
 		V        int    `json:"v"`
 		Question string `json:"question"`
 	}{control.Version, question})
 	if err != nil {
 		return nil, err
-	}
-	if _, err := in.Write(append(line, '\n')); err != nil {
-		return nil, err
-	}
-	raw, err := control.ReadFrame(br, maxAnswer)
-	if err != nil {
-		return nil, reasonError(ReasonInvalidAnswer)
-	}
-	var resp control.Response
-	if control.DecodeStrict(raw, &resp) != nil || resp.V != control.Version {
-		return nil, reasonError(ReasonInvalidAnswer)
 	}
 	switch {
 	case resp.OK && resp.Error == nil && len(resp.Result) > 0:
@@ -242,4 +262,27 @@ func roundTrip(in io.Writer, br *bufio.Reader, question string) (json.RawMessage
 		return nil, nil
 	}
 	return nil, reasonError(ReasonInvalidAnswer)
+}
+
+// exchange sends the request line req and reads one answer line, bounded and strictly decoded.
+func exchange(in io.Writer, br *bufio.Reader, req any) (control.Response, error) {
+	var resp control.Response
+	if br.Buffered() > 0 {
+		return resp, reasonError(ReasonInvalidAnswer)
+	}
+	line, err := json.Marshal(req)
+	if err != nil {
+		return resp, err
+	}
+	if _, err := in.Write(append(line, '\n')); err != nil {
+		return resp, err
+	}
+	raw, err := control.ReadFrame(br, maxAnswer)
+	if err != nil {
+		return resp, reasonError(ReasonInvalidAnswer)
+	}
+	if control.DecodeStrict(raw, &resp) != nil || resp.V != control.Version {
+		return resp, reasonError(ReasonInvalidAnswer)
+	}
+	return resp, nil
 }

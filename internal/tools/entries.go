@@ -240,13 +240,25 @@ var entries = []Entry{
 		"host usage-history-settings set"),
 	hostCmd("usage.history.settings", ClassRead, "Show whether the history of the host load is on and how long each resolution is kept.", none,
 		"host usage-history-settings show"),
+	hostCmd("resource.alerts", ClassRead, "Show the scarce resources that are active now: disk space or inodes of a file system, memory with swap, CPU load, and disks forecast to fill up, each with level, since when, last value and threshold.", none,
+		"host resource-alerts"),
+	hostCmd("resource.alerts.settings", ClassRead, "Show the thresholds and hold times of the resource alerts and the disk forecast.", none,
+		"host resource-alert-settings show"),
+	hostCmd("resource.alerts.set", ClassChange, "Change the warning and critical thresholds and hold times (seconds, 0 to 86400) of disk, inodes, memory and load, and turn the disk forecast on or off and set its horizon (1 to 90 days). Absent fields keep their value.",
+		object(nil, props{"disk": ruleChange(), "inodes": ruleChange(), "memory": ruleChange(), "load": ruleChange(),
+			"forecast_enabled": boolean(), "forecast_horizon_days": integer()}),
+		"host resource-alert-settings set"),
 	hostCmd("control.redeem", ClassChange, "Couple this host as a control station to the host that made the token a person pasted: check its host key "+
 		"against the token, hand over the public key of this instance and keep the pairing. Answers address, port, id, role and host key.",
 		object([]string{"token"}, props{"token": str()}), "control redeem"),
 	hostCmd("station.list", ClassRead, "List the control stations that may reach this host over SSH: id, role, fingerprint of the key and time of the latest access in the action log.", none, "control list"),
 	hostCmd("control.hosts", ClassRead, "Show the hosts this host is coupled to as a control station, with the result of the latest query: reachable or not "+
 		"(and why), version, load, and whether alerts, last backup and open updates are available (they are not yet). Needs the purpose area control; "+
-		"refresh asks the hosts now. With the area off it answers that and lists no host.", object(nil, props{"refresh": boolean()}), "control hosts"),
+		"refresh asks the hosts now. With the area off it answers that and lists no host. key_swap_open marks a host that does not hold the current key yet.",
+		object(nil, props{"refresh": boolean()}), "control hosts"),
+	hostCmd("control.rekey", ClassChange, "Swap the key of this host as a control station: make a new key, keep it with the older keys a coupled host still holds, "+
+		"and have each coupled host take it in place of the old one. Answers the new fingerprint and, per host, swapped or the reason it stays open.",
+		none, "control rekey"),
 	hostCmd("storage", ClassRead, "Show every store of the host service: its size, its oldest entry and how long it keeps its data.", none, "storage show"),
 	hostCmd("storage.cleanup", ClassChange, "Apply the retention of every store of the host service at once and compact the history database. Deletes only what the retention would delete anyway.", none, "storage clean"),
 	hostCmd("auth.events", ClassRead, "Read the SSH login attempts of the host since a time (RFC 3339, default 24 hours back, at most 31 days): time, user, "+
@@ -261,6 +273,10 @@ var entries = []Entry{
 	hostCmd("security.known", ClassChange, "Mark a client address as a known origin of SSH logins, so that a login from it is no longer a new origin. "+
 		"Only the host service writes the list of known origins.",
 		object([]string{"address"}, props{"address": str()}), "host security known"),
+	hostCmd("backup.read", ClassRead, "Read the regular backup of the host: whether it is switched on, its target, the result of its last run (time, duration, "+
+		"size, new data, failed step and error text) and the snapshots that run listed (short ID, time, size, new data). Read from the files the backup unit leaves; "+
+		"never the repository, a key or a path. Switching it on, off and starting it are the host actions backup.enable, backup.disable and backup.run.",
+		none, "backup status", "backup snapshots"),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
 	hostCmd("software.bans", ClassRead, "List the addresses the blocking tools of the recipes block, fail2ban and CrowdSec: tool, jail, address, since and until. "+
@@ -320,6 +336,7 @@ var entries = []Entry{
 	local("host.groups.show", ClassRead, ScopeHost, "Show one local group.", nameArg, "host group"),
 	local("host.updates.list", ClassRead, ScopeHost, "List the available software updates, security updates first, with held-back packages, the age of the package list and whether a restart is needed.", none, "host updates"),
 	local("host.firewall", ClassRead, ScopeHost, "Show the firewall of the host, whether qhost can lead it or only assesses it, and the listening and Docker-published ports with their origin and whether the firewall lets them through. The rules need root; without root the answer says so.", none, "host firewall"),
+	local("security.assess", ClassRead, ScopeHost, "Assess the security of the host: findings by urgency (critical, important, note), each with why it matters and, where qhost can fix it, the action to propose, the accepted findings with their reasons, the score and the open findings per urgency. A check that needs root says so without root and the result says whether and when root checked. Nothing is changed; the score never stands without the list.", none, "security assess"),
 	local("software.list", ClassRead, ScopeHost, "List the software recipes with what is on this host: missing, partly there, foreign (there but not led by qhost), installed or taken over, and the installed versions.", none, "software list"),
 	local("software.show", ClassRead, ScopeHost, "Show one software recipe with its packages, files, services, settings and what is on this host. A secret setting never shows a value.", nameArg, "software show"),
 	local("host.folder.show", ClassRead, ScopeHost, "Show owner, group and permissions of a folder or file.", pathArg, "host folder"),
@@ -352,6 +369,13 @@ var entries = []Entry{
 		nameArg, "backup target check"),
 	local("backup.target.remove", ClassRoot, ScopeHost, "Remove a backup target and its encrypted key and access from the host, as the action backup.remove-target of host.apply. The repository at the target stays.",
 		nameArg, "backup target remove"),
+	local("backup.enable", ClassRoot, ScopeHost, "Switch the regular backup of the host on to a backup target at the backup place of the schedule, as the action backup.enable of host.apply: the system runs restic from a timer and a sandboxed service, not qhost.",
+		object([]string{"target"}, props{"target": str()}), "backup enable"),
+	local("backup.disable", ClassRoot, ScopeHost, "Switch the regular backup of the host off, as the action backup.disable of host.apply. Settings, targets and snapshots stay.",
+		none, "backup disable"),
+	local("backup.run", ClassRoot, ScopeHost, "Start the regular backup of the host now, out of its place, as the action backup.run of host.apply.", none, "backup run"),
+	local("backup.settings", ClassRoot, ScopeHost, "Change the paths the regular backup saves besides its scope and leaves out, and how many daily, weekly and monthly snapshots it keeps, as the action backup.settings of host.apply.",
+		object(nil, props{"include": strList(), "exclude": strList(), "keep_daily": integer(), "keep_weekly": integer(), "keep_monthly": integer()}), "backup settings"),
 	local("host.undo", ClassRoot, ScopeHost, "Undo a journaled change of the host.",
 		object([]string{"journal_id"}, props{"journal_id": str()}), "host undo"),
 	local("host.journal", ClassRoot, ScopeHost, "List the latest changes of the host.", none, "host journal"),
