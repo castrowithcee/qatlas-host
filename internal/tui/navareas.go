@@ -10,10 +10,11 @@ import (
 
 // The tab line shows the Overview, one area for each part of qhost that has a page, and the Platform. The screens
 // of the interface (Model.area) stand under them as sub-tabs: Stacks, Runs, Containers, Proposals and the Settings
-// pages of the deploy service instances under Deployment, the System pages under Host and the other Settings pages
-// under Platform. The Security screen has the sub-tabs SSH and Firewall, which are its pages, not screens of their own.
-// The Overview, Backups, Software, Network and Control are a screen and an area alike; the stack detail stands under Deployment > Stacks
-// with its pages as sections, whichever screen it was opened from.
+// pages of the deploy service instances under Deployment, the System pages under Host, but those of monitorPages
+// under Monitoring, and the other Settings pages under Platform. The Security screen has the sub-tabs SSH and Firewall,
+// which are its pages, not screens of their own. The Overview, Backups, Software, Network and Control are a screen and
+// an area alike; the stack detail stands under Deployment > Stacks with its pages as sections, whichever screen it was
+// opened from.
 const (
 	areaHost       kittui.AreaID = "host"
 	areaDeployment kittui.AreaID = "deployment"
@@ -23,9 +24,10 @@ const (
 func areas() []kittui.Area {
 	return []kittui.Area{
 		{ID: areaOverview, Title: textAreaOverview},
-		{ID: areaHost, Title: textAreaHost, Tabs: systemTabs()},
+		{ID: areaHost, Title: textAreaHost, Tabs: systemTabs(false)},
 		{ID: areaSecurity, Title: textAreaSecurity, Tabs: securityTabs()},
 		{ID: areaBackups, Title: textAreaBackups},
+		{ID: areaMonitoring, Title: textAreaMonitoring, Tabs: systemTabs(true)},
 		{ID: areaSoftware, Title: textAreaSoftware},
 		{ID: areaNetwork, Title: textAreaNetwork},
 		{ID: areaDeployment, Title: textAreaDeployment, Tabs: deploymentTabs()},
@@ -80,6 +82,9 @@ func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 	case areaOverview, areaSecurity, areaBackups, areaSoftware, areaNetwork, areaControl:
 		return screen
 	case areaSystem:
+		if slices.Contains(monitorPages, m.sys.page) {
+			return areaMonitoring
+		}
 		return areaHost
 	case areaSettings:
 		if slices.Contains(deployPages, m.set.page) {
@@ -93,7 +98,7 @@ func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 // screenOf is the screen that shows the sub-tab tab of area.
 func screenOf(area kittui.AreaID, tab kittui.TabID) kittui.AreaID {
 	switch area {
-	case areaHost:
+	case areaHost, areaMonitoring:
 		return areaSystem
 	case areaPlatform:
 		return areaSettings
@@ -154,7 +159,9 @@ func (m *Model) enterArea(id kittui.AreaID) tea.Cmd {
 // changes of the open form are asked about first.
 func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
 	switch screen := screenOf(area, tab); {
-	case m.area == areaSettings && screen == areaSettings && area == m.tabArea():
+	case area != m.tabArea():
+		// Host and Monitoring share a screen, as Deployment and Platform do: another area changes the page below.
+	case m.area == areaSettings && screen == areaSettings:
 		return m.selectTab(tab)
 	case m.area == areaSystem && screen == areaSystem:
 		return m.selectSystemTab(tab)
@@ -199,4 +206,16 @@ func (m *Model) stepTab(step int) tea.Cmd {
 		}
 	}
 	return nil
+}
+
+// zones are the focus zones of the screen in their fixed order. An area with a single sub-tab has no sub-tab line in
+// the frame, so the focus skips it.
+func (m *Model) zones() []kittui.FocusZone {
+	zones := m.screenZones()
+	for _, a := range m.shownAreas() {
+		if a.ID == m.tabArea() && len(a.Tabs) == 1 {
+			return slices.DeleteFunc(slices.Clone(zones), func(z kittui.FocusZone) bool { return z == kittui.ZoneSubtabs })
+		}
+	}
+	return zones
 }

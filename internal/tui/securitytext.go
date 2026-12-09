@@ -39,7 +39,7 @@ func securityEnglish() map[kittui.TextID]string {
 		textSecExplain: "These are the settings the SSH server uses now. Hardening lets people in with an SSH key only and keeps root from logging in. " +
 			"qhost writes one small file, checks the settings, and tells SSH to read them; open sessions stay open. " +
 			"If nobody logs in anew and confirms within %s, the host takes it back by itself.",
-		textSecNeedRoot: "Reading them needs root: press r and give your sudo password.",
+		textSecNeedRoot: "Reading them needs root: press R and give your sudo password.",
 		textAskSSH:      "Harden SSH: keys only, no login as root?",
 		textAskSSHFile:  "qhost writes %s with:",
 		textAskSSHBack: "Before you close this session, log in anew with your key from another terminal and run sudo qhost host confirm. " +
@@ -64,7 +64,7 @@ func securityGerman() map[kittui.TextID]string {
 		textSecExplain: "Das sind die Einstellungen, die der SSH-Server jetzt benutzt. Das Härten lässt nur noch Anmeldungen mit einem SSH-Schlüssel zu " +
 			"und verbietet root die Anmeldung. qhost schreibt eine kleine Datei, prüft die Einstellungen und sagt SSH, sie neu zu lesen. " +
 			"Offene Sitzungen bleiben offen. Meldet sich innerhalb von %s niemand neu an und bestätigt, nimmt der Host es von selbst zurück.",
-		textSecNeedRoot: "Zum Lesen ist root nötig: Drücke r und gib dein sudo-Passwort ein.",
+		textSecNeedRoot: "Zum Lesen ist root nötig: Drücke R und gib dein sudo-Passwort ein.",
 		textAskSSH:      "SSH härten: nur Schlüssel, keine Anmeldung als root?",
 		textAskSSHFile:  "qhost schreibt %s mit:",
 		textAskSSHBack: "Melde dich vor dem Schließen dieser Sitzung mit deinem Schlüssel aus einem anderen Terminal neu an und führe sudo qhost host confirm aus. " +

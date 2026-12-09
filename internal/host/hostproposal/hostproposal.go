@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
@@ -44,6 +45,9 @@ var notProposable = map[string]string{
 	hostchange.ActionBackupCheckTarget:  "checking a backup target decrypts its key and access, which only a person lets happen",
 	hostchange.ActionBackupRemoveTarget: "removing a backup target deletes its key from the host and is decided by a person",
 }
+
+// NotProposable returns the actions a proposal may not name, sorted, for the help that lists them.
+func NotProposable() []string { return slices.Sorted(maps.Keys(notProposable)) }
 
 // accessGroups are the groups whose members a proposal may not change: being in both is administrator access to
 // the host and to qhost, which is what user.set-admin gives.

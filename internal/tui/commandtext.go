@@ -112,6 +112,8 @@ var commandRows = []commandRow{
 		"Die letzten Commits des Stack-Ordners zeigen"},
 	{actShowCommit, areaStacks, "commit diff", "Show the diff of the marked commit", "commit-diff|commit diff",
 		"Den Diff des markierten Commits zeigen"},
+	{actKnown, areaSecurity, "mark known", "Mark the place of the marked unusual login as known", "als bekannt markieren|mark known",
+		"Den Ort der markierten auffälligen Anmeldung als bekannt markieren"},
 	{actRights, areaSystem, "permissions", "Show the permissions of the marked entry", "rechte|permissions", "Die Rechte des markierten Eintrags zeigen"},
 	{kittui.ActionTextNumbers, "", "line numbers", "Show or hide the line numbers of the text", "zeilennummern|line numbers", "Die Zeilennummern des Textes zeigen oder ausblenden"},
 	{kittui.ActionTextReveal, "", "reveal", "Show or hide the masked values of the text", "aufdecken|reveal", "Die maskierten Werte des Textes zeigen oder verbergen"},

@@ -131,7 +131,7 @@ func TestHostSettingsWithRebootRequiredAreRefusedByTheFormerFormat(t *testing.T)
 	var doc struct {
 		Schema int `json:"schema"`
 	}
-	if err := json.Unmarshal(raw, &doc); err != nil || doc.Schema != 4 || !strings.Contains(string(raw), EventRebootRequired) {
+	if err := json.Unmarshal(raw, &doc); err != nil || doc.Schema != hostSettingsSchema || !strings.Contains(string(raw), EventRebootRequired) {
 		t.Fatalf("schema %d, %v, %s", doc.Schema, err, raw)
 	}
 	// The former release read format 1 only.

@@ -149,6 +149,9 @@ func (m *Model) firewallView(width, height int) string {
 			lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, m.noteText(n), width)...)
 		}
 	}
+	if !m.firewallLed() {
+		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFwCannotChange), width)...)
+	}
 	if r.Rules == firewall.RulesNeedRoot {
 		lines = append(lines, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textFwNeedRoot), width)...)
 	}
@@ -196,15 +199,22 @@ func (m *Model) portLines(ports []firewall.Port, width, room int) []string {
 		if p.Service == "" {
 			origin = t.Lookup(textFwOriginHostUser, kittui.Escape(p.User))
 		}
-		if p.Origin == firewall.OriginContainer {
+		switch p.Origin {
+		case firewall.OriginContainer:
 			origin = t.Lookup(textFwOriginContainer, kittui.Escape(p.Container), kittui.Escape(p.Engine))
+		case firewall.OriginFirewall:
+			origin = t.Lookup(textFwOriginFirewall)
 		}
 		style := kittui.StyleText
 		if p.Reach == firewall.ReachUnknown {
 			style = kittui.StyleHint
 		}
 		row := fmt.Sprintf("%-9s %-15s %s  ", fmt.Sprintf("%d/%s", p.Port, p.Protocol), kittui.Escape(p.Address), origin)
-		out = append(out, strings.Repeat(" ", detailIndent)+row+m.styles.Render(style, t.Lookup(textFwReach+kittui.TextID(p.Reach))))
+		row += m.styles.Render(style, t.Lookup(textFwReach+kittui.TextID(p.Reach)))
+		if p.Reason != "" {
+			row += "  " + m.styles.Render(kittui.StyleHint, t.Lookup(textFwWhy, kittui.Escape(p.Reason)))
+		}
+		out = append(out, strings.Repeat(" ", detailIndent)+row)
 	}
 	if len(shown) < len(ports) {
 		out = append(out, strings.Repeat(" ", detailIndent)+m.styles.Render(kittui.StyleHint, t.Lookup(textFwMore, len(ports)-len(shown))))

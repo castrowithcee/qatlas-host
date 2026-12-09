@@ -63,6 +63,10 @@ const (
 	OperationStorageCleanup = "storage.cleanup"
 	// OperationAlertsRead is the read of the kills for lack of memory the host service saw, for the Overview.
 	OperationAlertsRead = "alerts.read"
+	// OperationSecurityRead is the read of the anomalies of the security watch; OperationSecurityChange marks an
+	// origin as known.
+	OperationSecurityRead   = "security.read"
+	OperationSecurityChange = "security.change"
 
 	// OperationHelperAuthEvents and OperationHelperSSHKeys are one run of the root helper for the task of that
 	// name. The entry holds the result and its error code, never the arguments or the answer.
@@ -83,6 +87,7 @@ var knownOperations = map[string]bool{
 	OperationUsageHistorySettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
+	OperationSecurityRead: true, OperationSecurityChange: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
 	OperationControlRedeem: true, OperationControlRekey: true,
 }

@@ -258,6 +258,13 @@ var entries = []Entry{
 		object(nil, props{"since": timestamp()}), "host auth-events"),
 	hostCmd("alerts.read", ClassRead, "Read the processes the kernel ended because the memory was full in the last 24 hours, as the host service saw them: "+
 		"time, program and the system service it ran in. Does not ask the root helper; never a log line.", none),
+	hostCmd("security.read", ClassRead, "Read the anomalies the security watch of the host service found, newest first (limit 1 to 1000, default 200): "+
+		"login-new-origin, login-root, login-failures, admin-added, ssh-key-added and port-opened, each with time, account, address, detail "+
+		"(key fingerprint, or protocol and port) and count. Whether the origin of a login-new-origin is known now is part of it. Does not ask the root helper; never a log line or a key.",
+		object(nil, props{"limit": integer()}), "host security show"),
+	hostCmd("security.known", ClassChange, "Mark a client address as a known origin of SSH logins, so that a login from it is no longer a new origin. "+
+		"Only the host service writes the list of known origins.",
+		object([]string{"address"}, props{"address": str()}), "host security known"),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
 	hostCmd("software.bans", ClassRead, "List the addresses the blocking tools of the recipes block, fail2ban and CrowdSec: tool, jail, address, since and until. "+

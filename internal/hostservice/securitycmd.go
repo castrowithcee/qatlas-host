@@ -1,0 +1,152 @@
+package hostservice
+
+import (
+	"cmp"
+	"context"
+	"net/netip"
+	"os"
+	"path/filepath"
+	"sync"
+	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
+	"github.com/castrowithcee/qatlas-host/internal/host/securitystore"
+	"github.com/castrowithcee/qatlas-host/internal/security/firewall"
+)
+
+var errSecurityOff = control.NewError(control.CodeInternal,
+	"the security watch is off; see the log of the host service")
+
+// startSecurity opens the security store and starts the watch, when cfg turns it on. A store that cannot be
+// opened leaves the watch off with the reason in the log, and the service goes on. The returned function waits for
+// the watch to end with ctx and closes the store.
+func (s *server) startSecurity(ctx context.Context, cfg Config, now func() time.Time) func() {
+	if !cfg.SecurityWatch && cfg.security == nil {
+		return func() {}
+	}
+	store, err := securitystore.Open(filepath.Join(cfg.StateDir, securitystore.File))
+	if err != nil {
+		s.log.Error("the security store cannot be opened, the service goes on without the security watch", "error", err)
+		return func() {}
+	}
+	hooks := securityHooks{Auth: s.helper.AuthEvents, Keys: s.helper.SSHKeys, Admins: adminNames, Ports: listeningPorts}
+	if cfg.security != nil {
+		hooks = *cfg.security
+	}
+	w := &securityWatch{store: store, hooks: hooks, now: now, log: s.log}
+	if s.notify != nil {
+		w.submit = s.notify.submit
+	}
+	s.security = w
+	var wg sync.WaitGroup
+	wg.Go(func() { w.run(ctx) })
+	return func() { wg.Wait(); _ = store.Close() }
+}
+
+// adminNames lists the accounts in the administrator group, read without root.
+func adminNames() ([]string, error) {
+	users, err := hostadmin.NewHost(false).Users()
+	if err != nil {
+		return nil, err
+	}
+	var names []string
+	for _, u := range users {
+		if u.Admin {
+			names = append(names, u.Name)
+		}
+	}
+	return names, nil
+}
+
+func listeningPorts() []securityPort {
+	var out []securityPort
+	for _, p := range firewall.Listening(os.DirFS("/")) {
+		out = append(out, securityPort{Proto: p.Protocol, Address: p.Address, Port: p.Port})
+	}
+	return out
+}
+
+// securityCommands registers the commands of the watch with the add of the registry.
+func (s *server) securityCommands(add func(name, action string, class control.Class, h control.Handler) error) error {
+	return cmp.Or(
+		add(control.HostSecurityCommand, auditlog.OperationSecurityRead, control.ClassRead, handler(s.securityRead)),
+		add(control.HostSecurityKnownCommand, auditlog.OperationSecurityChange, control.ClassChange, handler(s.securityKnown)))
+}
+
+// securityRead answers with the anomalies of the watch, newest first. It never asks the root helper.
+func (s *server) securityRead(c *call) (any, error) {
+	var a control.HostSecurityArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	if a.Limit < 0 || a.Limit > control.HostSecurityMaxLimit {
+		return nil, badRequest()
+	}
+	if a.Limit == 0 {
+		a.Limit = control.HostSecurityDefaultLimit
+	}
+	if s.security == nil {
+		return nil, errSecurityOff
+	}
+	list, err := s.security.store.Recent(context.Background(), a.Limit)
+	if err != nil {
+		s.log.Error("the anomalies cannot be read", "error", err)
+		return nil, control.NewError(control.CodeInternal, "internal error")
+	}
+	res := control.HostSecurityResult{Anomalies: make([]control.HostAnomaly, 0, len(list))}
+	for _, x := range list {
+		res.Anomalies = append(res.Anomalies, control.HostAnomaly{ID: x.ID, Time: x.Time, Kind: x.Kind, User: maskText(x.User),
+			Address: maskText(x.Address), Detail: maskText(x.Detail), Count: x.Count, Known: x.Known})
+	}
+	return res, nil
+}
+
+// securityKnown marks a client address as a known origin. Only a request of the class change reaches it, so the
+// access decision before it is the check for the administrator right; this is the only writer of the list.
+func (s *server) securityKnown(c *call) (any, error) {
+	var a control.HostSecurityKnownArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	key, ok := originKey(a.Address)
+	if !ok {
+		return nil, control.NewError(control.CodeInvalid, "the address is not an IP address")
+	}
+	if s.security == nil {
+		return nil, errSecurityOff
+	}
+	changed, err := s.security.store.MarkKnown(context.Background(), key, s.now())
+	if err != nil {
+		s.log.Error("the origin cannot be marked as known", "error", err)
+		return nil, control.NewError(control.CodeInternal, "internal error")
+	}
+	return control.HostSecurityKnownResult{Address: key, Changed: changed}, nil
+}
+
+// originKey is the form an address is stored in, so that the spellings of one IPv6 address are one origin. An
+// address that is no IP address, which sshd does not print, is not an origin.
+func originKey(from string) (string, bool) {
+	addr, err := netip.ParseAddr(from)
+	if err != nil {
+		return "", false
+	}
+	return addr.Unmap().String(), true
+}
+
+// storageInfo is the entry of the store in the storage overview.
+func (w *securityWatch) storageInfo(ctx context.Context) (control.StorageInfo, error) {
+	size, err := w.store.Size()
+	if err != nil {
+		return control.StorageInfo{}, err
+	}
+	info := control.StorageInfo{Key: storeSecurity, Name: "Security anomalies and known origins", SizeBytes: size,
+		Retention: control.StorageRetention{Seconds: int64(securitystore.Retention / time.Second), Detail: "anomalies only; known origins, administrators, keys and ports are kept"}}
+	if t, ok, err := w.store.Oldest(ctx); err != nil {
+		return info, err
+	} else if ok {
+		info.Oldest = &t
+	}
+	return info, nil
+}

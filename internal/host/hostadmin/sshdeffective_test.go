@@ -17,3 +17,10 @@ func TestParseSSHEffective(t *testing.T) {
 		t.Error("empty output counted as hardened")
 	}
 }
+
+func TestParseSSHEffectivePorts(t *testing.T) {
+	e := ParseSSHEffective([]byte("port 22\nport 2222\nport nonsense\nlistenaddress 0.0.0.0:22\n"))
+	if len(e.Ports) != 2 || e.Ports[0] != 22 || e.Ports[1] != 2222 {
+		t.Fatalf("ports %v", e.Ports)
+	}
+}

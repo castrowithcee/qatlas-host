@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"os/exec"
+	"strconv"
 	"strings"
 )
 
@@ -16,6 +17,8 @@ type SSHEffective struct {
 	KbdInteractiveAuthentication string
 	PermitRootLogin              string
 	PubkeyAuthentication         string
+	// Ports are the ports the server listens on, one line "port N" each.
+	Ports []int
 }
 
 // Hardened reports whether only keys log in and root does not.
@@ -39,6 +42,10 @@ func ParseSSHEffective(out []byte) SSHEffective {
 			e.PermitRootLogin = value
 		case "pubkeyauthentication":
 			e.PubkeyAuthentication = value
+		case "port":
+			if n, err := strconv.Atoi(strings.TrimSpace(value)); err == nil {
+				e.Ports = append(e.Ports, n)
+			}
 		}
 	}
 	return e
