@@ -100,6 +100,7 @@ func TestProposableActionsPass(t *testing.T) {
 		"ssh hardening":                     {hostchange.ActionSSHHarden, nil, nil},
 		"netbird install":                   {hostchange.ActionRecipeInstall, []string{"netbird", "management-url=https://netbird.example.org"}, nil},
 		"tailscale install":                 {hostchange.ActionRecipeInstall, []string{"tailscale", "login-server=https://headscale.example.org"}, nil},
+		"crowdsec collections":              {hostchange.ActionRecipeConfigure, []string{"crowdsec", "collections=ssh"}, nil},
 		"automatic updates without restart": {hostchange.ActionUpdatesAutoSetup, []string{"security", "no-reboot", "mon,tue", "03:00", "local", "install"}, nil},
 	} {
 		keys, err := c.Check(tc.action, tc.args, tc.keys)
@@ -183,6 +184,8 @@ func TestRefusedRecipeProposals(t *testing.T) {
 		"recipe unknown":              {hostchange.ActionRecipeInstall, []string{"no-such-recipe"}, "not a recipe"},
 		"recipe bad choice":           {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=--force"}, "do not fit"},
 		"recipe remove with setting":  {hostchange.ActionRecipeRemove, []string{"test-tool", "mode=loud"}, "do not fit"},
+		"crowdsec install":            {hostchange.ActionRecipeInstall, []string{"crowdsec"}, "key in the vault"},
+		"crowdsec remove":             {hostchange.ActionRecipeRemove, []string{"crowdsec"}, "key in the vault"},
 	} {
 		_, err := c.Check(tc.action, tc.args, nil)
 		if err == nil || !strings.Contains(err.Error(), tc.want) {

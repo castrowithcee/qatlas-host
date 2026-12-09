@@ -4,6 +4,52 @@
 # Release of the Rocky Linux host target; a global argument must precede the first FROM.
 ARG ROCKY=9
 
+# A copy of what installing CrowdSec fetches from the internet, for the section crowdsec, which serves it on the
+# simulated host under the real names. The package source of CrowdSec on packagecloud.io keeps its index as packagecloud
+# signed it, so that the key of the recipe verifies it, with the newest crowdsec and crowdsec-firewall-bouncer-nftables;
+# apt reads the copy once here, which checks the signature and every file. Of the CrowdSec Hub there are the latest
+# version, by which cscli chooses the branch of the hub, the index of that branch with the content of every item, so
+# that cscli downloads no item file, and the data files of the items that 'cscli setup unattended' installs on the
+# simulated host: the collection crowdsecurity/linux, which holds crowdsecurity/sshd, and the parser
+# crowdsecurity/whitelists.
+FROM debian:12 AS crowdsec-mirror
+
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl jq
+RUN set -eu; \
+	arch=$(dpkg --print-architecture); m=/srv/e2e-crowdsec; repo=crowdsec/crowdsec/debian; dist=$repo/dists/bookworm; \
+	mkdir -p "$m/$dist"; cd "$m"; \
+	curl -fsSL -o crowdsec/crowdsec/gpgkey https://packagecloud.io/crowdsec/crowdsec/gpgkey; \
+	curl -fsSL -o "$dist/InRelease" "https://packagecloud.io/$dist/InRelease"; \
+	sed -n '/^SHA256:/,/^[^ ]/p' "$dist/InRelease" | awk -v d="main/binary-$arch/" 'index($3, d) == 1 { print $1, $3 }' | \
+	while read -r sum file; do \
+		curl -fsSL --create-dirs -o "$dist/$file" "https://packagecloud.io/$dist/$file"; \
+		echo "$sum  $dist/$file" | sha256sum -c --quiet; \
+		mkdir -p "$dist/${file%/*}/by-hash/SHA256"; cp "$dist/$file" "$dist/${file%/*}/by-hash/SHA256/$sum"; \
+	done; \
+	# curl --create-dirs makes folders 0750, which the sandbox user of apt cannot enter.
+	chmod -R a+rX "$m"; \
+	cp crowdsec/crowdsec/gpgkey /tmp/crowdsec.asc; \
+	rm -f /etc/apt/sources.list /etc/apt/sources.list.d/*; \
+	echo "deb [signed-by=/tmp/crowdsec.asc] file:$m/$repo bookworm main" >/etc/apt/sources.list.d/crowdsec.list; \
+	apt-get update -qq; \
+	for pkg in crowdsec crowdsec-firewall-bouncer-nftables; do \
+		file=$(apt-cache show --no-all-versions "$pkg" | sed -n 's/^Filename: //p'); \
+		curl -fsSL --create-dirs -o "$repo/$file" "https://packagecloud.io/$repo/$file"; \
+	done; \
+	(cd /tmp && apt-get download -qq crowdsec crowdsec-firewall-bouncer-nftables && rm -f ./*.deb); \
+	ver=$(apt-cache show --no-all-versions crowdsec | sed -n 's/^Version: //p'); \
+	curl -fsSL -o latest https://version.crowdsec.net/latest; \
+	branch=master; \
+	[ "$(printf '%s\n' "$(jq -r .name latest)" "v$ver" | sort -V | tail -n 1)" = "v$ver" ] || branch=v$ver; \
+	index=crowdsecurity/$branch/.index.json; \
+	curl -fsSL --create-dirs -o "$index" "https://cdn-hub.crowdsec.net/$index?with_content=true"; \
+	jq -r '. as $idx | def items($t; $n): [$t, $n], ($idx[$t][$n] as $i | ("parsers", "postoverflows", "scenarios", "contexts", "appsec-configs", "appsec-rules", "collections") as $k | ($i[$k] // [])[] as $s | items($k; $s)); [items("collections"; "crowdsecurity/linux"), items("parsers"; "crowdsecurity/whitelists")] | unique[] as [$t, $n] | $idx[$t][$n].content' "$index" >/tmp/hub-items; \
+	sed -n 's/^[[:space:]-]*source_url:[[:space:]]*//p' /tmp/hub-items | sort -u | while read -r url; do \
+		case $url in https://hub-data.crowdsec.net/*) ;; *) echo "a data file outside hub-data.crowdsec.net: $url" >&2; exit 1 ;; esac; \
+		curl -fsSL --create-dirs -o "${url#https://hub-data.crowdsec.net/}" "$url"; \
+	done; \
+	chmod -R a+rX "$m"
+
 # Simulated Linux host: systemd as init, Docker CE, and the tools an administrator expects.
 FROM debian:12 AS host
 
@@ -34,15 +80,16 @@ RUN apt-get update \
 # tailscale, stands in for the client of Tailscale, whose package source cannot be reached: a script that answers
 # 'status --json' from a state file (NeedsLogin unless the file says Running) with made-up values, and a unit that
 # only sleeps. It is not installed either; the recipe tailscale installs it.
-# The packages of the recipe fail2ban sit there too, not installed: only those the image lacks are downloaded, so
-# no installed package gets an update, and with the recommendations, as apt installs them.
+# The packages of the recipe fail2ban and those of Debian that the firewall bouncer of CrowdSec depends on sit there
+# too, not installed: only those the image lacks are downloaded, so no installed package gets an update, and with
+# the recommendations, as apt installs them.
 RUN set -eu; \
 	arch=$(dpkg --print-architecture); \
 	repo=/srv/e2e-apt; old=/var/lib/qhost-e2e/old; \
 	mkdir -p "$repo/pool/security" "$repo/pool/updates" "$old"; \
 	cache=/tmp/qhost-e2e-debs; mkdir -p "$cache/partial"; chown _apt "$cache/partial"; \
 	apt-get update -qq; \
-	apt-get install -qq -y --download-only -o "Dir::Cache::archives=$cache" fail2ban python3-systemd nftables >/dev/null; \
+	apt-get install -qq -y --download-only -o "Dir::Cache::archives=$cache" fail2ban python3-systemd nftables gettext-base >/dev/null; \
 	mv "$cache"/*.deb "$repo/pool/updates/"; \
 	rm -rf "$cache" /var/lib/apt/lists/*; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
@@ -76,6 +123,10 @@ RUN set -eu; \
 			-o "APT::FTPArchive::Release::Architectures=$arch" -o APT::FTPArchive::Release::Components=main \
 			release "$dist" >"$dist/Release"; \
 	done
+
+# The copy of the package source of CrowdSec and of the CrowdSec Hub (stage crowdsec-mirror), which the section
+# crowdsec serves on this host.
+COPY --from=crowdsec-mirror /srv/e2e-crowdsec /srv/e2e-crowdsec
 
 # The test registry mirrors Docker Hub for the images the stacks and qhost pull by their Hub names (the backup
 # helper busybox by digest); the host has no other way to reach Docker Hub.

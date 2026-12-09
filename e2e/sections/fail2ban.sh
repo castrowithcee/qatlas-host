@@ -4,7 +4,7 @@
 # install refuses it and leaves /etc/fail2ban as it was. Installed with sudo, fail2ban runs with the file of qhost,
 # and failed SSH logins from a second container of the test network get its address banned in the nftables table of
 # fail2ban and in no other rule; a login from the host itself would never count (ignoreip and ignoreself). qhost
-# software bans lists the ban without sudo; sudo qhost software unban changes nothing without --confirm, lifts the
+# software bans lists the ban without sudo; sudo qhost software unban fail2ban changes nothing without --confirm, lifts the
 # ban with it as a journal entry, and the undo bans the address again. Removing the recipe ends the section, and
 # what the packages leave is purged, so the host has the packages it had before.
 # Debian only: on the RHEL family fail2ban comes from EPEL, which the local package source does not hold.
@@ -119,15 +119,15 @@ scenario_fail2ban() {
 	fi
 	if docker exec "$host" iptables-save 2>/dev/null | grep -qFw "$f2b_ip"; then fail "an iptables rule names $f2b_ip"; fi
 
-	step 'sudo qhost software unban changes nothing without --confirm, lifts the ban with it, and the undo bans the address again'
-	if out=$(as_admin "sudo qhost software unban sshd $f2b_ip 2>&1"); then
+	step 'sudo qhost software unban fail2ban changes nothing without --confirm, lifts the ban with it, and the undo bans the address again'
+	if out=$(as_admin "sudo qhost software unban fail2ban sshd $f2b_ip 2>&1"); then
 		fail "software unban without --confirm succeeded: $out"
 	else
 		rc=$?
 		[ "$rc" -eq 2 ] || fail "software unban without --confirm ended with the code $rc, want 2: $out"
 	fi
 	f2b_banned "$f2b_ip" || fail 'software unban without --confirm lifted the ban'
-	flat=$(software_apply unban sshd "$f2b_ip")
+	flat=$(software_apply unban fail2ban sshd "$f2b_ip")
 	unban_id=$(json_value "$flat" journal_id)
 	[ -n "$unban_id" ] || fail "software unban reports no journal entry: $flat"
 	software_journal_has "$unban_id" fail2ban.unban
@@ -136,7 +136,7 @@ scenario_fail2ban() {
 	out=$(as_admin "sudo qhost --output json host undo $unban_id --confirm 2>&1") || fail "undo of software unban failed: $out"
 	flat=$(f2b_bans)
 	f2b_lists "$flat" "$f2b_ip" || fail "the undo of software unban did not ban $f2b_ip again: $flat"
-	software_apply unban sshd "$f2b_ip" >/dev/null
+	software_apply unban fail2ban sshd "$f2b_ip" >/dev/null
 	if f2b_banned "$f2b_ip"; then fail "$f2b_ip is still banned after the second unban"; fi
 
 	step 'sudo qhost software remove removes the packages qhost installed'
