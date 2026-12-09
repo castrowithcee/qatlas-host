@@ -92,6 +92,7 @@ func (sudoIdleMsg) step(m *Model) tea.Cmd {
 		return m.sudoArm()
 	}
 	m.sudo.forgotten = true
+	m.dropLogs() // the system log was read under the password sudo now forgets
 	forget := m.sudo.Forget
 	return func() tea.Msg {
 		_ = forget() // a failure leaves the password to sudo's own timeout

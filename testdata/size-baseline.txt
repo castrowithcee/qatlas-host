@@ -262,14 +262,12 @@ cx internal/tui/containersections.go:Model.ctUpdate 19
 cx internal/tui/detailhook_test.go:holds 25
 cx internal/tui/enginesections.go:Model.fillSections 18
 cx internal/tui/enginesections.go:Model.stackUpdate 19
-cx internal/tui/general.go:Model.relocalize 18
 cx internal/tui/hostask.go:Model.hostFailed 19
 cx internal/tui/model.go:Model.dispatch 45
 cx internal/tui/model.go:Model.footer 34
 cx internal/tui/model.go:Model.input 20
-cx internal/tui/model.go:Model.key 91
+cx internal/tui/model.go:Model.key 97
 cx internal/tui/model.go:Model.render 29
-cx internal/tui/model.go:newModel 16
 cx internal/tui/model_test.go:TestRowsShowTheMostPressingState 17
 cx internal/tui/mouse.go:Model.mouse 26
 cx internal/tui/pty_test.go:TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile 19
@@ -315,7 +313,7 @@ file internal/tui/backend.go 542
 file internal/tui/detail.go 585
 file internal/tui/fakebackend_test.go 1191
 file internal/tui/folders.go 757
-file internal/tui/model.go 1389
+file internal/tui/model.go 1405
 file internal/tui/settings.go 848
 file internal/tui/settingstext.go permanent: text catalog of the terminal interface, pure data
 file internal/tui/systemproposals.go 611
@@ -360,7 +358,7 @@ len internal/cli/source_move_run_test.go:startMove 109
 len internal/cli/source_remote.go:compareFields 83
 len internal/cli/stack_datadir.go:runDatadir 66
 len internal/cli/tools_calls.go:init 79
-len internal/cli/tui.go:newTUICommand 127
+len internal/cli/tui.go:newTUICommand 130
 len internal/cli/window.go:newWindowCommand 116
 len internal/compose/datadirs.go:Executor.MissingDataDirs 84
 len internal/compose/exec_linux.go:ExecRunner.Run 62
@@ -468,9 +466,8 @@ len internal/tui/general.go:Model.relocalize 76
 len internal/tui/keys.go:keyTable 73
 len internal/tui/model.go:Model.dispatch 97
 len internal/tui/model.go:Model.footer 66
-len internal/tui/model.go:Model.key 205
+len internal/tui/model.go:Model.key 219
 len internal/tui/model.go:Model.render 80
-len internal/tui/model.go:newModel 61
 len internal/tui/pty_test.go:TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile 72
 len internal/tui/settings.go:Model.applySetting 197
 len internal/tui/settingsform.go:Model.submitForm 63

@@ -100,7 +100,7 @@ func (m *Model) readFolder(path string) tea.Cmd {
 	}
 }
 
-// rereadFolder reads the folder shown again, as after a change or on r.
+// rereadFolder reads the folder shown again, as after a change or on R.
 func (m *Model) rereadFolder() tea.Cmd {
 	if path := m.sys.fold.asked; filepath.IsAbs(path) {
 		return m.readFolder(path)

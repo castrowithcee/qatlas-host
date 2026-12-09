@@ -17,7 +17,7 @@ import (
 // form that closes one. Both end in the question of a root action, as every change of the host does.
 
 const (
-	formFwOpen  formKind = formRecipe + 1
+	formFwOpen  formKind = formLogsFilter + 1
 	formFwClose formKind = formFwOpen + 1
 )
 

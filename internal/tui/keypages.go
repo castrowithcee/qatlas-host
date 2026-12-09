@@ -27,6 +27,7 @@ const (
 	onUpdates       = onHost + string(pageUpdates)
 	onServices      = onHost + string(pageServices)
 	onFolders       = onHost + string(pageFolders)
+	onLogs          = string(areaMonitoring) + "/" + string(pageLogs)
 	onBackups       = string(areaBackups) + "/" + string(areaBackups)
 )
 
@@ -107,6 +108,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},
 	// The update actions act on Host > Updates only.
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
+	// The pages of entries act in the full view of Monitoring > Logs only.
+	actLogsNext: {onLogs}, actLogsPrev: {onLogs},
 	// Checking a backup target and showing its key act on the Backups area only.
 	actBackupCheck: {onBackups}, actBackupShowKey: {onBackups},
 	// The recipe actions act on Software only.

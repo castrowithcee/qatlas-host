@@ -1,5 +1,5 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ▦ Software   ▤ Deployment   ⚙ Platform                                
+   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ▤ Deployment   ⚙ Platform                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                 [ d remove ] [ s show key ] [ h check ] [ n add target ]
   The backups of this host go to these targets with restic. Setting up a target creates its repository there and shows  

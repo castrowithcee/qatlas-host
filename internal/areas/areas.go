@@ -1,5 +1,5 @@
 // Package areas stores which purpose areas of qhost are shown on the host. An area is a part of the product that
-// only some hosts need; today the only one is deploy. The choice is a display choice: it starts and stops no
+// only some hosts need: deploy and control. The choice is a display choice: it starts and stops no
 // service and removes nothing. It lives in one file in the configuration folder of the host service, read by the
 // host service and by the administrators in its group, written only by the client running under sudo.
 package areas
@@ -26,13 +26,16 @@ const (
 	FilePath = "/etc/qhost/areas.json"
 	// Deploy is the area of the deploy service: stacks, runs, containers and the settings of the instances.
 	Deploy = "deploy"
+	// Control is the area of the control station: the hosts this instance is coupled to, with their state. It is
+	// never detected: it is on only after an explicit choice.
+	Control = "control"
 
 	fileSchema = 1
 	fileMode   = 0o644
 )
 
 // Known lists the areas this version offers, in the order they are shown.
-var Known = []string{Deploy}
+var Known = []string{Deploy, Control}
 
 // ErrFile is a file that cannot be used: its content is malformed. A format number this version does not read
 // is refused with the error of the formatnum package. The file is never changed because of either.
