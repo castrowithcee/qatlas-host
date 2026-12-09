@@ -33,7 +33,8 @@ func newRootHelperCommand() *cobra.Command {
 			"lack of memory since a point in time, with time, program and service; ssh-keys: the fingerprints in the authorized_keys\n" +
 			"files of all local users; fail2ban-bans: the jail, address and times of the bans of fail2ban; station-pair:\n" +
 			"the line of a control station with its key in place of its valid invitation in " + control.StationKeysFile + ";\n" +
-			"station-sweep: the removal of the expired invitations there),\n" +
+			"station-rekey: the new key of a control station in place of the old one in its only line there, nothing else\n" +
+			"of the line or the file changed; station-sweep: the removal of the expired invitations there),\n" +
 			"writes the answer and ends. It refuses an unknown task and every input outside the\n" +
 			"schema of its task, and its answer holds only the named fields, never a log line or a key. It first checks that root\n" +
 			"or the host service's user is on the other end of the connection and lowers its capabilities to those of the\n" +
@@ -118,6 +119,17 @@ func (helperStations) Pair(id, key string, now time.Time) error {
 	switch {
 	case errors.Is(err, hostchange.ErrNoInvitation):
 		return roothelper.ErrNoInvitation
+	case errors.Is(err, hostchange.ErrKeyInUse):
+		return roothelper.ErrKeyInUse
+	}
+	return err
+}
+
+func (helperStations) Rekey(id, key string) error {
+	err := hostchange.RekeyStation(id, key)
+	switch {
+	case errors.Is(err, hostchange.ErrNotRekeyable):
+		return roothelper.ErrNoStation
 	case errors.Is(err, hostchange.ErrKeyInUse):
 		return roothelper.ErrKeyInUse
 	}

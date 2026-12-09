@@ -41,6 +41,7 @@ var commandClasses = map[string]control.Class{
 	control.StationListCommand:              control.ClassRead,
 	control.HostsCommand:                    control.ClassRead,
 	control.ControlRedeemCommand:            control.ClassChange,
+	control.ControlRekeyCommand:             control.ClassChange,
 	control.StorageCommand:                  control.ClassRead,
 	control.StorageCleanupCommand:           control.ClassChange,
 	control.HostAuthEventsCommand:           control.ClassRead,

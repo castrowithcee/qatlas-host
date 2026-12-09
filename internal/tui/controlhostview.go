@@ -139,7 +139,13 @@ func (m *Model) controlPairingLines(h control.HostEntry, w int) []string {
 		{t.Lookup(textCtlFRole), h.Role, kittui.StyleText}, {t.Lookup(textCtlFPaired), paired, kittui.StyleText}}, w)
 	// The fingerprint is long and decides whether the key is the right one, so it wraps instead of being cut.
 	out = append(out, m.line(detailIndent, kittui.StyleHint, t.Lookup(textCtlFPrint), w))
-	return append(out, m.wrapped(detailIndent, kittui.StyleText, h.Fingerprint, w)...)
+	out = append(out, m.wrapped(detailIndent, kittui.StyleText, h.Fingerprint, w)...)
+	if h.KeySwapOpen {
+		out = append(out, "")
+		out = append(out, m.panelFields([]field{{t.Lookup(textCtlFKeySwap), t.Lookup(textCtlSwapOpen), kittui.StyleWarn}}, w)...)
+		out = append(out, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textCtlSwapNote), w)...)
+	}
+	return out
 }
 
 // panelFields are fieldLines inside a panel, whose builders indent by detailIndent and get that much more width.

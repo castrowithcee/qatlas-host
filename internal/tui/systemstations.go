@@ -187,7 +187,8 @@ func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	if p.list.Searching() {
 		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
 	}
-	own = append(own, kittui.Hint{Action: actAdd, Label: textKeyInvite, Priority: 3}, kittui.Hint{Action: actPair, Label: textKeyPair, Priority: 3})
+	own = append(own, kittui.Hint{Action: actAdd, Label: textKeyInvite, Priority: 3}, kittui.Hint{Action: actPair, Label: textKeyPair, Priority: 3},
+		kittui.Hint{Action: actStationRekey, Label: textKeyStationRekey, Priority: 3})
 	if len(p.items) == 0 {
 		return append(own, common...)
 	}
@@ -202,7 +203,7 @@ func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 }
 
 func (m *Model) stationBarActions() []kittui.BarAction {
-	out := []kittui.BarAction{barButton(actAdd, textKeyInvite), barButton(actPair, textKeyPair)}
+	out := []kittui.BarAction{barButton(actAdd, textKeyInvite), barButton(actPair, textKeyPair), barButton(actStationRekey, textKeyStationRekey)}
 	if _, ok := m.selectedStation(); ok {
 		out = append(out, kittui.BarAction{Action: actRemove, Label: textKeyRemove, Kind: kittui.ButtonDanger})
 	}

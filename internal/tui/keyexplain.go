@@ -102,6 +102,7 @@ var keyNotes = []keyNote{
 	{actFetch, "Reads the repository of the stack again right away.", "Liest das Repository des Stacks sofort neu ein."},
 	{actTest, "Sends a test message through the chosen channel.", "Sendet eine Testnachricht über den gewählten Kanal."},
 	{actPair, "Pairs this host with another one: the token that host made is pasted and traded for a permanent key.", "Koppelt diesen Host mit einem anderen: Das Token jenes Hosts wird eingefügt und gegen einen dauerhaften Schlüssel getauscht."},
+	{actStationRekey, "Replaces the key this host uses as a control station on every coupled host, without pairing again.", "Ersetzt den Schlüssel, mit dem dieser Host als Leitstelle auftritt, auf jedem gekoppelten Host, ohne neu zu koppeln."},
 	{actInstance, "Chooses the deploy service these settings belong to.", "Wählt den Deploy-Dienst, zu dem diese Einstellungen gehören."},
 	{actBackup, "Opens the backup settings of the stack.", "Öffnet die Sicherungseinstellungen des Stacks."},
 	{actCompose, "Opens the compose file settings of the stack.", "Öffnet die Compose-Einstellungen des Stacks."},

@@ -149,7 +149,10 @@ func (m *Model) firewallView(width, height int) string {
 			lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, m.noteText(n), width)...)
 		}
 	}
-	if !m.firewallLed() {
+	switch {
+	case m.reasonsKept():
+		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFwReadsOnlyRules), width)...)
+	case !m.firewallLed():
 		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFwCannotChange), width)...)
 	}
 	if r.Rules == firewall.RulesNeedRoot {

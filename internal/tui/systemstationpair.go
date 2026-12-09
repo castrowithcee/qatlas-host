@@ -23,9 +23,12 @@ import (
 // actPair opens the form that pairs this host with another one, on the control stations page.
 const actPair kittui.ActionID = "pair"
 
+// actStationRekey opens the question that replaces the key of this host as a control station.
+const actStationRekey kittui.ActionID = "rekeystation"
+
 // stationKeys are the actions of the control stations page beyond the standard ones.
 func stationKeys() []kittui.Action {
-	return []kittui.Action{act(actPair, kittui.LevelLetter, textKeyPair, "p")}
+	return []kittui.Action{act(actPair, kittui.LevelLetter, textKeyPair, "p"), act(actStationRekey, kittui.LevelLetter, textKeyStationRekey, "u")}
 }
 
 const (
