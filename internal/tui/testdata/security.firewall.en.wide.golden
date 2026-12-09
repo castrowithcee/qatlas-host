@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▣ Security]  ▤ Deployment   ⚙ Platform                                                         
->  SSH  (Firewall)                                                                                                      
+>  SSH  (Firewall)  Unusual activity                                                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                                                        │

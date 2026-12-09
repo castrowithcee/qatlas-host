@@ -1,6 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▣ Sicherheit]  ▤ Deployment   ⚙ Plattform             
->  SSH  (Firewall)                                                              
+>  SSH  (Firewall)  Auffälligkeiten                                             
 ────────────────────────────────────────────────────────────────────────────────
 ╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                │

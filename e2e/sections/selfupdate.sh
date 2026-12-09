@@ -15,7 +15,9 @@
 # After the first update it proves the root helper: socket, refused tasks, a login read through it, the log entries and
 # the sandbox of its unit.
 #
-# After the repeated transitions the account of the control stations is proved (scenario_control_station).
+# After the repeated transitions the account of the control stations is proved (scenario_control_station), then the
+# security watch: a login from an address that never logged in before is reported once, listed by host security
+# show and on Security > Unusual activity, and the page marks its origin as known through sudo.
 # Needs deploy: the running rootless instance and the bound /opt/stacks with demo-stack for the webhook.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -413,6 +415,7 @@ scenario_selfupdate() {
 
 	scenario_root_helper
 	scenario_control_station
+	scenario_security_watch
 
 	step 'a release with a tampered checksums.txt is refused and changes nothing'
 	release_build v0.3.0
@@ -587,6 +590,80 @@ helper_raw() {
 login_listed() {
 	as_admin 'qhost --output json host auth-events --since 10m' |
 		jq -e --arg u "$1" --arg fp "$2" '[.[] | select(.user == $u and .success == true and .root == false and .fingerprint == $fp)] | length >= 1' >/dev/null
+}
+
+# sw_event_listed succeeds when host security show, run without root, lists a login-new-origin of the user $1 from the
+# address $2 whose origin is known now when $3 is true, else not known.
+sw_event_listed() {
+	as_admin 'qhost --output json host security show' |
+		jq -e --arg u "$1" --arg a "$2" --argjson k "${3:-false}" \
+			'[.[] | select(.kind == "login-new-origin" and .user == $u and .address == $a and .known == $k)] | length == 1' >/dev/null
+}
+
+# scenario_security_watch proves the security watch of the host service after the update. The watch looks once a
+# minute, and its first look only learns the logins there are, so a login that falls into that look raises nothing:
+# each try logs in from another address of the loopback range (a login from there is no reason to leave it out) and
+# waits for the report, and the third try without one fails. The report shows in host security show without root and
+# on the page Unusual activity, whose key marks the origin as known after the question with the exact sudo command.
+scenario_security_watch() {
+	sw_user=e2e-watchprobe
+	step 'host security show answers without root'
+	wait_for 'host security show to answer' 60 as_admin 'qhost host security show'
+
+	step 'a login from an address that never logged in before is reported by the watch'
+	ensure_user "$sw_user"
+	docker exec "$host" usermod -p '*' "$sw_user" || fail "cannot unlock the account $sw_user for a key login"
+	pub=$(as_admin "ssh-keygen -y -f /home/$admin/.ssh/id_ed25519") || fail "cannot read the public key of $admin: $pub"
+	printf '%s\n' "$pub" | docker exec -i "$host" sh -ec "
+		install -d -m 700 -o $sw_user -g $sw_user /home/$sw_user/.ssh
+		cat >/home/$sw_user/.ssh/authorized_keys
+		chown $sw_user:$sw_user /home/$sw_user/.ssh/authorized_keys
+		chmod 600 /home/$sw_user/.ssh/authorized_keys" || fail "cannot write authorized_keys of $sw_user"
+	sw_try=1 sw_addr=
+	while :; do
+		sw_addr=127.0.0.$((sw_try + 1))
+		as_admin "ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o IdentitiesOnly=yes -i /home/$admin/.ssh/id_ed25519 $sw_user@$sw_addr true" ||
+			fail "the SSH login of $sw_user from $sw_addr failed"
+		# A subshell: wait_for ends the shell it runs in when the report stays away.
+		if (wait_for "the report of the login from $sw_addr" 75 sw_event_listed "$sw_user" "$sw_addr") 2>/dev/null; then
+			break
+		fi
+		[ "$sw_try" -lt 3 ] || fail "the watch did not report the login of $sw_user from $sw_addr: $(as_admin 'qhost --output json host security show 2>&1')"
+		sw_try=$((sw_try + 1))
+	done
+	out=$(as_admin 'qhost --output json host security show 2>&1') || fail "host security show failed: $out"
+	printf '%s' "$out" | jq -e --arg a "$sw_addr" '[.[] | select(.kind == "login-new-origin" and .address == $a)] | length == 1' >/dev/null ||
+		fail "the login from $sw_addr is not reported exactly once: $out"
+	if as_admin "qhost host security known $sw_addr 2>&1"; then fail 'host security known worked without sudo'; fi
+
+	step 'the page Unusual activity lists the login, and its key marks the origin as known after the question with the command'
+	tui_log=$work/tui-security-watch-screens.log
+	: >"$tui_log"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area security/anomalies
+	tui_wait 'login from a new place' 15
+	tui_wait "$sw_addr" 15
+	tui_send /
+	tui_type "$sw_addr"
+	tui_send Enter
+	tui_wait_action 'M mark known' 10
+	tui_send M
+	tui_wait 'Mark as known' 10
+	tui_has "sudo qhost host security known $sw_addr --output json" || fail "the question does not show the command: $(tui_screen)"
+	tui_send y
+	tui_wait "$sw_addr is a known place now." 30
+	wait_for "host security show to list $sw_addr as known" 30 sw_event_listed "$sw_user" "$sw_addr" true
+	out=$(as_admin 'qhost --output json audit --action security.change --limit 20 2>&1') || fail "qhost audit for security.change failed: $out"
+	printf '%s' "$out" | jq -e '[.[] | select(.result == "success")] | length >= 1' >/dev/null || fail "the action log lacks the marking of the origin: $out"
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" userdel -r "$sw_user" >/dev/null 2>&1 || true
+	log "scenario: the watch reported the login of $sw_user from $sw_addr (try $sw_try), the page listed it and marked its origin as known through sudo"
 }
 
 # probe_unit is the temporary probe instance of the helper unit.

@@ -1,14 +1,15 @@
 ---
 title: Sicherheit
-keywords: [Sicherheit, SSH, Firewall, Ports, härten, Anmeldung, Host]
+keywords: [Sicherheit, SSH, Firewall, Auffälligkeiten, Ports, härten, Anmeldung, Host]
 ---
 # Sicherheit
 
-Der Hauptpunkt für das, was den Host nach außen schützt. Er hat zwei Seiten, als Reiter unter dem Hauptpunkt:
+Der Hauptpunkt für das, was den Host nach außen schützt. Er hat drei Seiten, als Reiter unter dem Hauptpunkt:
 
 - **SSH:** wie sich Menschen an diesem Host anmelden dürfen, und der Knopf, der nur noch SSH-Schlüssel zulässt.
 - **Firewall:** welche Firewall den Host führt und welche Ports von außen erreichbar sind. Diese Seite liest nur.
+- **Auffälligkeiten:** was der Sicherheitswächter gefunden hat: Anmeldungen von neuen Orten, viele fehlgeschlagene Anmeldungen, Anmeldungen als root, neue Administratoren, neue SSH-Schlüssel und neu geöffnete Ports. Ein Administrator kann einen Ort als bekannt markieren.
 
-SSH braucht zum Lesen root. Die Seite Firewall liest ohne root, was jeder Benutzer sehen kann, und braucht root nur für die Regeln der Firewall. Läuft die Oberfläche nicht als root, fragt {reload} vorher und zeigt den genauen `sudo`-Befehl. Vor deiner Bestätigung läuft nichts.
+SSH braucht zum Lesen root. Die Seite Firewall liest ohne root, was jeder Benutzer sehen kann, und braucht root nur für die Regeln der Firewall. Auffälligkeiten liest ebenfalls ohne root, das Markieren eines Orts als bekannt führt `sudo qhost host security known` aus. Läuft die Oberfläche nicht als root, fragt {reload} vorher und zeigt den genauen `sudo`-Befehl. Vor deiner Bestätigung läuft nichts.
 
 Details: `qhost help host-tui`, `qhost help host-admin`.

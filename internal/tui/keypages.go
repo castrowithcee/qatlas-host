@@ -27,6 +27,7 @@ const (
 	onUpdates       = onHost + string(pageUpdates)
 	onServices      = onHost + string(pageServices)
 	onFolders       = onHost + string(pageFolders)
+	onAnomalies     = string(areaSecurity) + "/" + string(secAnomalies)
 )
 
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
@@ -106,6 +107,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},
 	// The update actions act on Host > Updates only.
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
+	// Marking an origin as known acts on Security > Unusual activity only.
+	actKnown: {onAnomalies},
 }
 
 // withPages ties the actions of table to their pages.
