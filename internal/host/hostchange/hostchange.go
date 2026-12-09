@@ -278,6 +278,9 @@ func Default() *Registry {
 	if err := registerFail2banActions(r); err != nil {
 		panic(err)
 	}
+	if err := registerCrowdSecActions(r); err != nil {
+		panic(err)
+	}
 	if err := registerRebootAction(r); err != nil {
 		panic(err)
 	}
