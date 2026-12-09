@@ -26,6 +26,9 @@ const (
 	StateDir = "/var/lib/qhost-backup"
 	// ResultPath is the result of the last run: root:qhost, 0640, readable by the host service.
 	ResultPath = StateDir + "/result"
+	// SnapshotsPath is the list of the snapshots of the regular backup as the last run saw it, with the rights of the
+	// result: restic needs the keys of the target, which only the unit has.
+	SnapshotsPath = StateDir + "/snapshots"
 
 	// snapshotTag marks the snapshots of the regular backup; forget touches no other snapshot.
 	snapshotTag = "qhost"
@@ -90,7 +93,7 @@ func (l layout) service(s Settings, t backuptarget.Target, packages []string) (s
 }
 
 // steps writes the commands of a run: the start, the package list, the copy of the history database, the list of
-// the paths that exist, the backup and the retention, and at the end, whatever happened, the result.
+// the paths that exist, the backup, the retention and the list of the snapshots, and at the end, whatever happened, the result.
 func (l layout) steps(w *unitWriter, s Settings, restic, packages []string) {
 	sh := []string{"/bin/sh", "-c"}
 	capture := func(step, out string) []string { return append(sh, l.captureScript(), step, out) }
@@ -109,6 +112,8 @@ func (l layout) steps(w *unitWriter, s Settings, restic, packages []string) {
 	w.exec("ExecStart=", append(forget, "forget", "--prune", "--tag", snapshotTag, "--group-by", "host",
 		"--keep-daily", strconv.Itoa(s.Keep.Daily), "--keep-weekly", strconv.Itoa(s.Keep.Weekly),
 		"--keep-monthly", strconv.Itoa(s.Keep.Monthly))...)
+	list := append(append(sh, l.snapshotsScript(), stepSnapshots, snapshotFields), restic...)
+	w.exec("ExecStart=-", append(list, "snapshots", "--json", "--tag", snapshotTag)...)
 	w.exec("ExecStopPost=", append(sh, l.resultScript(), "result", s.Target)...)
 }
 

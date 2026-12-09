@@ -2,11 +2,7 @@ package backuprun
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
-	"io"
-	"io/fs"
-	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -39,6 +35,9 @@ type Result struct {
 	Summary *Summary
 	// Error is the end of the errors of the failed step, as one line of printable characters.
 	Error string
+	// SnapshotsError is why the list of the snapshots could not be refreshed, in the form of Error. It does not
+	// make the run fail: the backup and the retention are what OK tells.
+	SnapshotsError string
 }
 
 // Summary is the summary restic backup --json prints. The size of the run is TotalBytesProcessed, the new data
@@ -101,13 +100,14 @@ func ParseResult(data []byte) (Result, error) {
 
 // resultKeys reads each key of a result into r; an empty value is no value.
 var resultKeys = map[string]func(r *Result, v string) error{
-	"target":         func(r *Result, v string) error { r.Target = v; return nil },
-	"started":        func(r *Result, v string) error { return unixTime(&r.Started, v) },
-	"finished":       func(r *Result, v string) error { return unixTime(&r.Finished, v) },
-	"service_result": func(r *Result, v string) error { r.ServiceResult = v; return nil },
-	"exit_status":    func(r *Result, v string) error { r.ExitStatus = v; return nil },
-	"failed_step":    func(r *Result, v string) error { r.FailedStep = v; return nil },
-	"error":          func(r *Result, v string) error { r.Error = strings.TrimSpace(v); return nil },
+	"target":          func(r *Result, v string) error { r.Target = v; return nil },
+	"started":         func(r *Result, v string) error { return unixTime(&r.Started, v) },
+	"finished":        func(r *Result, v string) error { return unixTime(&r.Finished, v) },
+	"service_result":  func(r *Result, v string) error { r.ServiceResult = v; return nil },
+	"exit_status":     func(r *Result, v string) error { r.ExitStatus = v; return nil },
+	"failed_step":     func(r *Result, v string) error { r.FailedStep = v; return nil },
+	"error":           func(r *Result, v string) error { r.Error = strings.TrimSpace(v); return nil },
+	"snapshots_error": func(r *Result, v string) error { r.SnapshotsError = strings.TrimSpace(v); return nil },
 	"summary": func(r *Result, v string) error {
 		if v == "" {
 			return nil
@@ -129,22 +129,11 @@ func unixTime(t *time.Time, v string) error {
 	return nil
 }
 
-// ReadResult reads the result at p; false when no run has left one yet.
+// ReadResult reads the result at p as foreign data (see readForeign); false when no run has left one yet.
 func ReadResult(p string) (Result, bool, error) {
-	f, err := os.Open(p)
-	if errors.Is(err, fs.ErrNotExist) {
-		return Result{}, false, nil
-	}
-	if err != nil {
+	data, ok, err := readForeign(p, maxResult)
+	if err != nil || !ok {
 		return Result{}, false, err
-	}
-	defer f.Close()
-	data, err := io.ReadAll(io.LimitReader(f, maxResult+1))
-	if err != nil {
-		return Result{}, false, err
-	}
-	if len(data) > maxResult {
-		return Result{}, false, fmt.Errorf("%s is larger than %d bytes", p, maxResult)
 	}
 	r, err := ParseResult(data)
 	return r, err == nil, err

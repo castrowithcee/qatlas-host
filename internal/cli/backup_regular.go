@@ -31,7 +31,7 @@ var backupEnableLong = "enable runs the action backup.enable as root: it switche
 	"of the stacks before an update and caches are always left out. 'qhost backup settings' extends the scope, leaves\n" +
 	"out more and sets the retention. Without --confirm it shows the sentence and the commands and exits with code 2."
 
-func newBackupRegularCommands(program *cobracli.Program, secrets *redact.Redactor) []*cobra.Command {
+func newBackupRegularCommands(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) []*cobra.Command {
 	enable := backupChangeCommand(program, secrets, &cobra.Command{
 		Use:   "enable <target>",
 		Short: "Switch the regular backup of the host on to a target, at the backup place of the schedule (needs root)",
@@ -54,7 +54,7 @@ func newBackupRegularCommands(program *cobracli.Program, secrets *redact.Redacto
 			"the background; its result appears in " + backuprun.ResultPath + ". The regular backup must be switched on.",
 		Args: cobra.NoArgs,
 	}, func([]string) ([]string, error) { return []string{hostchange.ActionBackupRun}, nil })
-	return []*cobra.Command{enable, disable, run, newBackupSettingsCommand(program, secrets)}
+	return append([]*cobra.Command{enable, disable, run, newBackupSettingsCommand(program, secrets)}, newBackupReadCommands(program, state)...)
 }
 
 // backupChangeCommand makes cmd run the action whose arguments args builds, as root, like 'host apply'.

@@ -67,13 +67,13 @@ func TestServiceRunsTheStepsWithTheScopeTheExclusionsAndTheRetention(t *testing.
 	for _, l := range strings.Split(unit, "\n") {
 		if strings.HasPrefix(l, "ExecStart") || strings.HasPrefix(l, "ExecStopPost=") {
 			execs++
-			if !strings.HasPrefix(l[strings.Index(l, "=")+1:], "/bin/sh -c '") {
+			if !strings.HasPrefix(strings.TrimPrefix(l[strings.Index(l, "=")+1:], "-"), "/bin/sh -c '") {
 				t.Errorf("a step does not start with the shell: %q", l)
 			}
 		}
 	}
-	if execs != 7 {
-		t.Errorf("%d steps, want init, packages, metrics, include, backup, forget and the result:\n%s", execs, unit)
+	if execs != 8 {
+		t.Errorf("%d steps, want init, packages, metrics, include, backup, forget, snapshots and the result:\n%s", execs, unit)
 	}
 	for _, want := range []string{
 		" packages /var/cache/qhost-backup/host/packages.txt dpkg --get-selections\n",
@@ -84,6 +84,9 @@ func TestServiceRunsTheStepsWithTheScopeTheExclusionsAndTheRetention(t *testing.
 		" restic --cache-dir /var/cache/qhost-backup/restic --password-file /run/credentials/qhost-backup.service/qhost-backup-disk.key --repo /srv/backup ",
 		" forget --prune --tag qhost --group-by host --keep-daily 3 --keep-weekly 2 --keep-monthly 1\n",
 		" result disk\n",
+		"ExecStart=-/bin/sh -c ",
+		" snapshots '" + snapshotFields + "' restic --cache-dir ",
+		" snapshots --json --tag qhost\n",
 	} {
 		if !strings.Contains(unit, want) {
 			t.Errorf("the unit lacks %q:\n%s", want, unit)

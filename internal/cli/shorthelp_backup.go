@@ -7,7 +7,8 @@ var backupShortHelp = map[string]string{
 - The list of the targets holds no secret: /etc/qhost/backup.json, readable by the group qhost.
 - The key of the backups and the access are encrypted with systemd-creds below /etc/credstore.encrypted, never in plain text.
 - Setting up a target shows its key once and sets up nothing until you confirm that you saved it.
-- enable, disable, run and settings lead the regular backup, which a timer of systemd runs.
+- enable, disable, run and settings lead the regular backup, which a timer of systemd runs; status and snapshots show its last run.
+- The machine key of the vault is never in a backup: an /etc restored with the drop-in 20-vault-machine-key.conf but without the key file keeps the host service from starting.
 - Backups of a stack before an update are 'qhost stack backup'.
 
 Example:
@@ -89,4 +90,19 @@ Example:
 
 Example:
   sudo qhost backup settings --exclude '/home/*/Downloads' --confirm`,
+
+	"backup status": `status shows whether the regular backup is on, its target and schedule and the result of its last run.
+
+- It reads through the host service, without sudo: when the last run ended, how long it took, size, new data, the failed step and the error.
+- notice is missing, failed or stale while the backup is on; the Overview shows the same.
+
+Example:
+  qhost backup status`,
+
+	"backup snapshots": `snapshots lists the snapshots of the regular backup, newest first.
+
+- Only the backup unit can open the repository, so the list is the one the last run saved; a warning says why a run could not refresh it.
+
+Example:
+  qhost backup snapshots`,
 }

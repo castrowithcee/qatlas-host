@@ -251,6 +251,10 @@ var entries = []Entry{
 		object(nil, props{"since": timestamp()}), "host auth-events"),
 	hostCmd("alerts.read", ClassRead, "Read the processes the kernel ended because the memory was full in the last 24 hours, as the host service saw them: "+
 		"time, program and the system service it ran in. Does not ask the root helper; never a log line.", none),
+	hostCmd("backup.read", ClassRead, "Read the regular backup of the host: whether it is switched on, its target, the result of its last run (time, duration, "+
+		"size, new data, failed step and error text) and the snapshots that run listed (short ID, time, size, new data). Read from the files the backup unit leaves; "+
+		"never the repository, a key or a path. Switching it on, off and starting it are the host actions backup.enable, backup.disable and backup.run.",
+		none, "backup status", "backup snapshots"),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
 	hostCmd("software.bans", ClassRead, "List the addresses the blocking tools of the recipes block, fail2ban and CrowdSec: tool, jail, address, since and until. "+

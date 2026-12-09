@@ -12,6 +12,9 @@ const (
 	stepInclude  = "include"
 	stepBackup   = "backup"
 	stepForget   = "forget"
+	// stepSnapshots lists the snapshots for the host service. It never fails the run: its error is the
+	// snapshots_error of the result.
+	stepSnapshots = "snapshots"
 )
 
 // layout names what the scripts of the unit read and write. Tests run the scripts below a temporary folder.
@@ -32,6 +35,8 @@ func (l layout) run() string { return l.cache + "/run" }
 func (l layout) staging() string { return l.cache + "/host" }
 
 func (l layout) result() string { return l.state + "/result" }
+
+func (l layout) snapshots() string { return l.state + "/snapshots" }
 
 // The scripts below are plain POSIX sh without single quotes and backslashes, so each fits into one quoted word of
 // a unit file (unitWord). Values reach them as arguments, never as part of the text.
@@ -81,8 +86,23 @@ func (l layout) resultScript() string {
 		`echo "summary=$(grep -h message_type.:.summary ` + r + `/backup.out 2>/dev/null | tail -n 1)"`,
 		`if [ -n "$failed" ]; then echo "error=$(tail -n 5 ` + r + `/"$failed".err | tr -c "[:print:]" " " | cut -c 1-` +
 			strconv.Itoa(maxError) + `)"; else echo "error="; fi`,
+		`if [ -e ` + r + `/snapshots.failed ]; then echo "snapshots_error=$(tail -n 5 ` + r + `/snapshots.err | tr -c "[:print:]" " " | cut -c 1-` +
+			strconv.Itoa(maxError) + `)"; else echo "snapshots_error="; fi`,
 	}
 	return `failed=$(cat ` + r + `/failed 2>/dev/null); { ` + strings.Join(lines, "; ") + `; } > ` + tmp +
 		` && chgrp ` + l.group + ` ` + tmp + ` && chmod 0640 ` + tmp + ` && mv -f ` + tmp + ` ` + l.result() +
 		`; rc=$?; rm -rf ` + r + `; exit "$rc"`
+}
+
+// snapshotsScript saves the snapshots of the regular backup for the host service, which cannot open the repository: $0
+// names the step, $1 is the sed command that drops the paths and exclusions of each snapshot, and the rest is the
+// restic command that lists them. The list is written to a new file and renamed, like the result, with a format
+// number and its time. The step always ends well; a failure leaves the old list and its error in the files of the
+// run, where the result step reads it.
+func (l layout) snapshotsScript() string {
+	r, j, e, tmp := l.run(), l.run()+"/snapshots.json", l.run()+"/snapshots.err", l.snapshots()+".tmp"
+	return `s=$1; shift; if "$@" > ` + j + ` 2> ` + e + ` && [ "$(wc -c < ` + j + `)" -le ` + strconv.Itoa(maxSnapshots) + ` ] && ` +
+		`{ echo "format=` + strconv.Itoa(SnapshotsFormat) + `"; echo "generated=$(date +%s)"; echo "snapshots=$(sed "$s" ` + j + `)"; } > ` + tmp +
+		` && chgrp ` + l.group + ` ` + tmp + ` && chmod 0640 ` + tmp + ` && mv -f ` + tmp + ` ` + l.snapshots() + `; then :; else ` +
+		`echo "the list of the snapshots could not be made or saved" >> ` + e + `; : > ` + r + `/snapshots.failed; fi; cat ` + e + ` >&2; exit 0`
 }

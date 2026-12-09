@@ -19,6 +19,7 @@ var states = map[string]string{
 	EventRollbackFailed: "rollback failed", EventRecovered: "fine again", EventRecoveryFailed: "not repaired",
 	EventUpdateAvailable: "update available", EventPatchAvailable: "patch available", EventNotReady: "not ready",
 	EventReady: "ready", EventCheckFailed: "registry check failed", EventRebootRequired: "restart needed", EventChangeTakenBack: "change taken back",
+	EventBackupFailed: "backup failed", EventBackupDone: "backup done",
 }
 
 // digestMessage writes the notification of collected events as a table with one row per event, in the order
