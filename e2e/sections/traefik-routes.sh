@@ -113,9 +113,21 @@ rt_cleanup() {
 	done
 	qd --output json source remove /srv/qhost/stacks --yes >/dev/null 2>&1 || true
 	docker exec "$host" rm -rf /srv/qhost
+	if [ -e "$rt_dropin_saved" ]; then
+		docker exec -i "$host" sh -c "cat >'$rt_dropin'" <"$rt_dropin_saved" || fail 'cannot put the stack folders drop-in back'
+	else
+		docker exec "$host" rm -f "$rt_dropin" || fail 'cannot remove the stack folders drop-in'
+	fi
+	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
 }
 
 scenario_traefik_routes() {
+	# binding /srv/qhost/stacks writes the stack folders drop-in of the deploy service, and source remove keeps the
+	# folder in it; the cleanup puts it back as it found it, so later sections see the host as before
+	rt_dropin=/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf
+	rt_dropin_saved=$work/traefik-routes-stack-folders.conf
+	rm -f "$rt_dropin_saved"
+	if docker exec "$host" test -e "$rt_dropin"; then docker exec "$host" cat "$rt_dropin" >"$rt_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
 	trap 'rt_diagnose; rt_cleanup' EXIT
 	rt_started=1
 	[ "$(software_status traefik)" = missing ] || fail "software list shows $(software_status traefik) for traefik, want missing"
