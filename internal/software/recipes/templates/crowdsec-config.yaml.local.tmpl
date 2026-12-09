@@ -1,0 +1,5 @@
+# Written by qhost. The address of the local API of CrowdSec; local_api_credentials.yaml.local and
+# bouncers/crowdsec-firewall-bouncer.yaml.local name the same address.
+api:
+  server:
+    listen_uri: "{{index . "lapi-address"}}"

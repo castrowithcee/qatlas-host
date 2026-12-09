@@ -212,6 +212,10 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		return []recipePart{loginPart(st, values, false)}, nil
 	case recipe.Stack:
 		return a.stackInstallParts(rec, values, run.enableDeploy)
+	case recipe.CrowdSecReader:
+		return []recipePart{readerPart(rec)}, nil
+	case recipe.CrowdSecCollections:
+		return []recipePart{collectionsPart(st, values, true)}, nil
 	}
 	return nil, fmt.Errorf("recipe %s has a step of an unknown kind", rec.Name)
 }
@@ -302,6 +306,8 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 				return Plan{}, err
 			}
 			parts = append(parts, ps...)
+		case recipe.CrowdSecCollections:
+			restarts = append(restarts, collectionsPart(st, values, false))
 		}
 	}
 	run := &recipeRun{}
@@ -354,8 +360,11 @@ func (a recipeActions) removeParts(rec recipe.Recipe, run *recipeRun) ([]recipeP
 	}
 	var parts []recipePart
 	for _, s := range rec.Steps {
-		if _, ok := s.(recipe.TailscaleUp); ok {
+		switch s.(type) {
+		case recipe.TailscaleUp:
 			parts = append(parts, logoutPart(run))
+		case recipe.CrowdSecReader:
+			parts = append(parts, readerRemovePart(rec))
 		}
 	}
 	units := rec.Units()
@@ -389,13 +398,18 @@ func (a recipeActions) planTakeOver(args []string) (Plan, error) {
 	var parts []recipePart
 	tail := "Nothing of the tool itself changes: qhost only records that it leads it from now on."
 	for _, step := range rec.Steps {
-		if m, ok := step.(recipe.Merge); ok {
-			ps, err := mergeParts(rec, m, pkgmgr.BackendName(a.env), values)
+		switch st := step.(type) {
+		case recipe.Merge:
+			ps, err := mergeParts(rec, st, pkgmgr.BackendName(a.env), values)
 			if err != nil {
 				return Plan{}, err
 			}
 			parts = append(parts, ps...)
 			tail = "No package changes and no restart: qhost merges its settings into the configuration file, which they reach at the next restart, and records that it leads the tool from now on."
+		case recipe.CrowdSecReader:
+			// The person hands the tool to qhost, so qhost gets the same read access as after an install.
+			parts = append(parts, readerPart(rec))
+			tail = "Apart from this read access, nothing of the tool itself changes: qhost records that it leads it from now on."
 		}
 	}
 	parts = append(parts, recipePart{partState, state})
