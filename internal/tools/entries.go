@@ -246,7 +246,11 @@ var entries = []Entry{
 	hostCmd("station.list", ClassRead, "List the control stations that may reach this host over SSH: id, role, fingerprint of the key and time of the latest access in the action log.", none, "control list"),
 	hostCmd("control.hosts", ClassRead, "Show the hosts this host is coupled to as a control station, with the result of the latest query: reachable or not "+
 		"(and why), version, load, and whether alerts, last backup and open updates are available (they are not yet). Needs the purpose area control; "+
-		"refresh asks the hosts now. With the area off it answers that and lists no host.", object(nil, props{"refresh": boolean()}), "control hosts"),
+		"refresh asks the hosts now. With the area off it answers that and lists no host. key_swap_open marks a host that does not hold the current key yet.",
+		object(nil, props{"refresh": boolean()}), "control hosts"),
+	hostCmd("control.rekey", ClassChange, "Swap the key of this host as a control station: make a new key, keep it with the older keys a coupled host still holds, "+
+		"and have each coupled host take it in place of the old one. Answers the new fingerprint and, per host, swapped or the reason it stays open.",
+		none, "control rekey"),
 	hostCmd("storage", ClassRead, "Show every store of the host service: its size, its oldest entry and how long it keeps its data.", none, "storage show"),
 	hostCmd("storage.cleanup", ClassChange, "Apply the retention of every store of the host service at once and compact the history database. Deletes only what the retention would delete anyway.", none, "storage clean"),
 	hostCmd("auth.events", ClassRead, "Read the SSH login attempts of the host since a time (RFC 3339, default 24 hours back, at most 31 days): time, user, "+
@@ -254,6 +258,13 @@ var entries = []Entry{
 		object(nil, props{"since": timestamp()}), "host auth-events"),
 	hostCmd("alerts.read", ClassRead, "Read the processes the kernel ended because the memory was full in the last 24 hours, as the host service saw them: "+
 		"time, program and the system service it ran in. Does not ask the root helper; never a log line.", none),
+	hostCmd("security.read", ClassRead, "Read the anomalies the security watch of the host service found, newest first (limit 1 to 1000, default 200): "+
+		"login-new-origin, login-root, login-failures, admin-added, ssh-key-added and port-opened, each with time, account, address, detail "+
+		"(key fingerprint, or protocol and port) and count. Whether the origin of a login-new-origin is known now is part of it. Does not ask the root helper; never a log line or a key.",
+		object(nil, props{"limit": integer()}), "host security show"),
+	hostCmd("security.known", ClassChange, "Mark a client address as a known origin of SSH logins, so that a login from it is no longer a new origin. "+
+		"Only the host service writes the list of known origins.",
+		object([]string{"address"}, props{"address": str()}), "host security known"),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
 	hostCmd("software.bans", ClassRead, "List the addresses the blocking tools of the recipes block, fail2ban and CrowdSec: tool, jail, address, since and until. "+

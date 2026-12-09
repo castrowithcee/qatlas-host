@@ -55,10 +55,10 @@ func TestHostSettingsAreWrittenInTheirOwnFormat(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(dir, settingsFile)); !os.IsNotExist(err) {
 		t.Fatalf("the file of an instance was written: %v", err)
 	}
-	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(`{"schema":5,"channels":[]}`), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(`{"schema":6,"channels":[]}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := s.List(); err == nil {
-		t.Fatal("a document in the format of an instance was read")
+		t.Fatal("a document of a newer format was read")
 	}
 }

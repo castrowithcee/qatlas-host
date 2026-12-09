@@ -1,7 +1,7 @@
 ---
 title: Pairing
 order: 15
-keywords: [pairing, token, invite, control station, couple, expires, single-use key, host key]
+keywords: [pairing, token, invite, control station, couple, expires, single-use key, host key, replace key, rekey, key swap]
 screens: ["title:title.stationinvite", "title:title.stationpair", "title:title.stationtoken"]
 ---
 # Pairing
@@ -26,4 +26,17 @@ In the background:
 - It then sends the public half of its own permanent key. The host replaces the single-use line by the line of the station. The token no longer works.
 - The token is kept nowhere and appears in no log. A token that was lost or has ended is replaced by a new one. The Changes tab takes an invitation back.
 
-Details: `qhost control invite --help`, `qhost control redeem --help`.
+## Replacing the key
+
+On the control station, {rekeystation} replaces the key of this host without pairing again. The question names what happens and shows the exact command, `sudo qhost control rekey --confirm --output json`. After {yes} the result lists the hosts that took the new key and, for every host that did not, the cause and the next step.
+
+In the background:
+
+- This host makes a new key and saves it first, keeping the old one. Then it logs in to each coupled host with the old key over the usual connection and checks the host key against the pairing. If it differs, nothing is sent.
+- It sends only the public half of the new key. The host replaces the old key with the new one in the line of this station and changes nothing else. This host logs in with the new key to confirm it.
+- A host that is not reached, refuses or gives no clear answer stays open and keeps accepting the old key. Control shows it in the column Key swap. It is moved at its next contact while the purpose area control is on, or by the next replacement. An old key is deleted once no host holds it.
+- Both sides record each swap with the id of the station, never a key.
+
+If the key is lost or may be in other hands, replacing it does not help: whoever holds the old key could replace it too. On each host remove this control station under Host > Control stations and pair again with a new token.
+
+Details: `qhost control invite --help`, `qhost control redeem --help`, `qhost control rekey --help`.

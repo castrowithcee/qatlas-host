@@ -141,6 +141,8 @@ const (
 	actUpdatesRefresh  kittui.ActionID = "updatesrefresh"
 	actUpdatesInstall  kittui.ActionID = "updatesinstall"
 	actUpdatesSecurity kittui.ActionID = "updatessecurity"
+	// actKnown marks the origin of the entry marked on Security > Unusual activity as known.
+	actKnown kittui.ActionID = "known"
 )
 
 func act(id kittui.ActionID, level kittui.KeyLevel, help kittui.TextID, keys ...string) kittui.Action {
@@ -230,7 +232,7 @@ func keyTable() []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(cancelKeys(), append(vaultKeys(), append(storageKeys(), append(networkKeys(), append(serviceKeys(), append(updatesKeys(), append(stationKeys(), append(recipeKeys(), append(backupKeys(), logsKeys()...)...)...)...)...)...)...)...)...)...)...)...)...)...)))
+	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(cancelKeys(), append(vaultKeys(), append(storageKeys(), append(networkKeys(), append(serviceKeys(), append(updatesKeys(), append(stationKeys(), append(recipeKeys(), append(backupKeys(), append(logsKeys(), knownKeys()...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.
@@ -292,6 +294,11 @@ func serviceKeys() []kittui.Action {
 		act(actServiceRestart, kittui.LevelCtrl, textKeyRestart, "ctrl+r"),
 		act(actServiceEnable, kittui.LevelLetter, textKeyBootOn, "E"),
 		act(actServiceDisable, kittui.LevelLetter, textKeyBootOff, "D")}
+}
+
+// knownKeys is the action of the unusual activity page: m is the menu and k the action overview, so mark known takes M.
+func knownKeys() []kittui.Action {
+	return []kittui.Action{act(actKnown, kittui.LevelLetter, textKeyKnown, "M")}
 }
 
 // updatesKeys are the actions of the updates page. The letters follow the names: r, R and i belong to the standard

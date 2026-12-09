@@ -602,8 +602,8 @@ func (m *Model) input() kittui.InputFocus {
 		}
 	case areaSettings:
 		return m.settingsInput()
-	case areaSystem:
-		return m.systemInput()
+	case areaSystem, areaSecurity:
+		return m.sectionInput()
 	case areaStacks:
 		switch {
 		case m.set.form != nil:
@@ -646,8 +646,8 @@ func (m *Model) typed(msg tea.KeyPressMsg) (cmd tea.Cmd, handled bool) {
 		return m.stacksTyped(msg)
 	case m.area == areaSettings:
 		return m.settingsTyped(msg)
-	case m.area == areaSystem:
-		return m.systemTyped(msg)
+	case m.onSystemLists():
+		return m.sectionTyped(msg)
 	case m.area == areaDetail && m.pick != nil:
 		open, handled := m.pick.list.Update(msg)
 		return m.picked(open), handled
@@ -738,8 +738,8 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStorageClean, actHostReboot, actACL, actPair,
-			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupShowKey, actLogsNext, actLogsPrev:
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStorageClean, actHostReboot, actACL, actPair, actStationRekey,
+			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupShowKey, actLogsNext, actLogsPrev, actKnown:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
 			}
@@ -763,8 +763,8 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 					}
 				}
 				return nil
-			case areaSystem:
-				return m.systemBack(msg)
+			case areaSystem, areaSecurity:
+				return m.sectionBack(msg)
 			case areaStacks:
 				if m.set.keyOpen {
 					m.closeKeyView()
@@ -866,8 +866,8 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		cmd, handled := m.settingsTyped(msg)
 		m.topEdge(handled, msg)
 		return cmd
-	case m.area == areaSystem && m.focus() != kittui.ZoneTabs && m.focus() != kittui.ZoneSubtabs:
-		cmd, handled := m.systemTyped(msg)
+	case m.onSystemLists() && m.focus() != kittui.ZoneTabs && m.focus() != kittui.ZoneSubtabs:
+		cmd, handled := m.sectionTyped(msg)
 		m.topEdge(handled, msg)
 		return cmd
 	case m.area == areaDetail && m.pick != nil:
@@ -1019,7 +1019,7 @@ func (m *Model) focus() kittui.FocusZone {
 // setZone moves the focus; a list shows its marked row as focused only outside the tab and sub-tab lines.
 func (m *Model) setZone(z kittui.FocusZone) {
 	m.zone = z
-	lists := append(m.stackLists(), m.runsList, m.ctList, m.propList, m.ctl.list)
+	lists := append(m.stackLists(), m.runsList, m.ctList, m.propList, m.ctl.list, m.sec.an.list)
 	if m.set != nil {
 		lists = append(lists, m.set.credList, m.set.notifyList)
 	}
@@ -1202,8 +1202,8 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 	case m.pageFormArea() && m.set.form != nil,
 		m.area == areaStacks && m.set.keyOpen:
 		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
-	case m.area == areaSystem:
-		spec.Position = m.systemPosition()
+	case m.onSystemLists():
+		spec.Position = m.sectionPosition()
 		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
 	case m.area == areaStacks:
 		spec.Position, spec.Back = m.stacksPosition()

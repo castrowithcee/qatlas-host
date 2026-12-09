@@ -121,23 +121,6 @@ func (m *Model) credentialForm() *settingsForm {
 	})
 }
 
-var notifyEvents = []struct {
-	id   string
-	text kittui.TextID
-}{
-	{control.NotifyEventSucceeded, textEventSucceeded}, {control.NotifyEventFailed, textEventFailed},
-	{control.NotifyEventRolledBack, textEventRolledBack}, {control.NotifyEventRollbackFailed, textEventRollbackFailed},
-	{control.NotifyEventContainerFailed, textEventContainerFailed}, {control.NotifyEventRecovered, textEventRecovered},
-	{control.NotifyEventRecoveryFailed, textEventRecoveryFailed}, {control.NotifyEventUpdateAvailable, textEventUpdateAvailable},
-	{control.NotifyEventPatchAvailable, textEventPatchAvailable},
-	{control.NotifyEventNotReady, textEventNotReady}, {control.NotifyEventReady, textEventReady},
-	{control.NotifyEventCheckFailed, textEventCheckFailed},
-	{control.NotifyEventRebootRequired, textEventRebootRequired},
-	{control.NotifyEventChangeTakenBack, textEventChangeTakenBack},
-	{control.NotifyEventOOMKilled, textEventOOMKilled}, {control.NotifyEventServiceFailed, textEventServiceFailed},
-	{control.NotifyEventServiceRecovered, textEventServiceRecovered},
-}
-
 func (m *Model) notifyBasicsForm() *settingsForm {
 	events := m.eventChoices()
 	return m.newSettingsForm(formNotifyBasics, textTitleNotify, []kittui.FormField{
