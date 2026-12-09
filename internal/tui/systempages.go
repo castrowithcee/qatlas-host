@@ -21,6 +21,8 @@ func (s *systemState) readList() (l *kittui.List, ok bool) {
 		return s.updatesList(), true
 	case s.page == pageServices:
 		return s.svc.activeList(), true
+	case s.page == pageLogs:
+		return s.logs.shown(), true
 	}
 	return nil, false
 }
@@ -75,6 +77,8 @@ func (m *Model) showSystemPage() tea.Cmd {
 		return m.showServices()
 	case pageFolders:
 		return m.showFolders()
+	case pageLogs:
+		return m.showLogs()
 	}
 	return nil
 }
@@ -131,6 +135,8 @@ func (m *Model) reloadSystemPage() tea.Cmd {
 		return m.reloadServices()
 	case pageFolders:
 		return m.reloadFolders()
+	case pageLogs:
+		return m.readLogs()
 	}
 	return nil
 }
