@@ -31,8 +31,9 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 		Short: "List, invite and remove the control stations that may reach this host over SSH, or couple this host to one",
 		Long: "A control station reaches this host over SSH as the system account " + control.StationUser + ", which has no shell: its\n" +
 			"key in the key file of the account allows one forced command only, which answers a fixed list of read\n" +
-			"questions (status and load of this host) and nothing else. The host service records every request with the\n" +
-			"id of the station in the action log ('qhost audit'). list shows the stations of the key file with the\n" +
+			"questions (status and load of this host) and can swap the key of that station for a new one it sends, in its own\n" +
+			"line and nothing else. The host service records every request with the id of the station in the action log\n" +
+			"('qhost audit'). list shows the stations of the key file with the\n" +
 			"fingerprint of their key and the time of their latest request; it needs no sudo for an administrator.\n" +
 			"invite prints a token, once, that a control station pastes to couple with this host: it holds a single-use\n" +
 			"key that is valid for 1 hour by default and can only register the permanent key of the station. When the\n" +
@@ -43,11 +44,13 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"changes of the host with the sentence, the commands, a confirmation, the journal and undo of 'qhost host\n" +
 			"apply' (actions control.invite and control.remove). redeem is the other side: it takes the token of another host,\n" +
 			"checks its host key against the token and couples this host to it (needs sudo). hosts shows the coupled hosts with the\n" +
-			"latest result of the host service (state, version, load) while the purpose area control is on. See 'qhost help host-admin'.",
+			"latest result of the host service (state, version, load) while the purpose area control is on. rekey swaps the key\n" +
+			"of this host on every coupled host without a new token (needs sudo). See 'qhost help host-admin'.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(newControlListCommand(program, state), newControlRemoveCommand(program, state, secrets),
-		newControlInviteCommand(program, state, secrets), newControlPairCommand(), newControlRedeemCommand(program, state, secrets), newControlHostsCommand(program, state))
+		newControlInviteCommand(program, state, secrets), newControlPairCommand(), newControlRedeemCommand(program, state, secrets), newControlHostsCommand(program, state),
+		newControlRekeyCommand(program, state))
 	group.AddCommand(&cobra.Command{
 		Use:    "serve <station-id>",
 		Short:  "Answer the read questions of a control station, or swap its key, as JSON lines on standard input and output",

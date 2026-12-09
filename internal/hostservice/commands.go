@@ -117,6 +117,7 @@ func (s *server) commandSpecs(st storage) []commandSpec {
 		{control.SoftwareSecretsDeleteCommand, auditlog.OperationVaultChange, control.ClassChange, s.softwareSecretsDelete},
 		{control.StationListCommand, auditlog.OperationControlStatus, control.ClassRead, s.stationList},
 		{control.HostsCommand, auditlog.OperationControlStatus, control.ClassRead, s.controlHosts},
+		{control.ControlRekeyCommand, auditlog.OperationControlRekey, control.ClassChange, s.controlRekey},
 		{control.StorageCommand, auditlog.OperationStorageRead, control.ClassRead, st.overview},
 		{control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, st.cleanup},
 		{control.HostAuthEventsCommand, auditlog.OperationHelperAuthEvents, control.ClassRead, s.authEvents},

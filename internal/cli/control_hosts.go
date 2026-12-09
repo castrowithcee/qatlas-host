@@ -35,7 +35,9 @@ func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra
 			"Alerts, the last backup and open updates are shown as '" + notAvailable + "': the hosts have no question for them yet.\n" +
 			"The host service logs in to each host over SSH every 5 minutes, but only while the purpose area control is on\n" +
 			"('sudo qhost area on control'), and sends it the fixed read questions only. --refresh asks the hosts now and waits\n" +
-			"up to 30 seconds for the answers. The host service answers; an administrator in the group qhost needs no sudo.",
+			"up to 30 seconds for the answers. key_swap is open for a host that does not hold the current key of this host yet after\n" +
+			"'sudo qhost control rekey'; the host service moves it at its next contact. The host service answers; an administrator\n" +
+			"in the group qhost needs no sudo.",
 		Args:    cobra.NoArgs,
 		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -60,10 +62,13 @@ func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra
 }
 
 func hostsCollection(hosts []control.HostEntry) output.Collection {
-	out := output.Collection{Columns: []string{"name", "state", "reason", "version", "cpu", "memory", "disk", "alerts", "last_backup", "open_updates", "checked"}}
+	out := output.Collection{Columns: []string{"name", "state", "reason", "version", "cpu", "memory", "disk", "alerts", "last_backup", "open_updates", "checked", "key_swap"}}
 	for _, h := range hosts {
 		row := output.Row{"name": h.Name, "state": h.State, "reason": "", "version": notAvailable, "cpu": notAvailable, "memory": notAvailable,
-			"disk": notAvailable, "alerts": notAvailable, "last_backup": notAvailable, "open_updates": notAvailable, "checked": "never"}
+			"disk": notAvailable, "alerts": notAvailable, "last_backup": notAvailable, "open_updates": notAvailable, "checked": "never", "key_swap": ""}
+		if h.KeySwapOpen {
+			row["key_swap"] = "open"
+		}
 		switch h.State {
 		case control.HostNotChecked:
 			row["state"] = "not checked yet"
