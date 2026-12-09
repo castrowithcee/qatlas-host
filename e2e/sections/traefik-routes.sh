@@ -35,7 +35,8 @@ rt_diagnose() {
 	log "scenario: journal of the deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 40 --no-pager 2>&1)"
 }
 
-# rt_commit writes the compose file $2 (standard input) of the stack $1 into the source and commits it.
+# rt_commit writes the compose file $2 (standard input) of the stack $1 into the source and commits it with git, as
+# root may: the deploy service reads the new head only at its next poll, and route add must commit all the same.
 rt_commit() {
 	docker exec -i "$host" sh -ec "mkdir -p /srv/qhost/stacks/$1 && cat >/srv/qhost/stacks/$1/compose.yaml" || fail "cannot write the stack $1"
 	rt_git add "$1" >/dev/null
@@ -74,9 +75,10 @@ rt_unanswered() {
 	[ "$(rt_get "$1" | tail -n 1)" != 200 ]
 }
 
-# rt_git_clean succeeds when the source has nothing uncommitted: the deploy service committed what qhost wrote.
+# rt_git_clean succeeds when the source has nothing uncommitted: the deploy service committed what qhost wrote. The
+# data folder of the proxy is the host's own, which Git never holds: Traefik keeps its certificates there.
 rt_git_clean() {
-	[ -z "$(rt_git status --porcelain --untracked-files=all)" ]
+	[ -z "$(rt_git status --porcelain --untracked-files=all -- . ':(exclude)traefik/data')" ]
 }
 
 # rt_networks prints the networks of the running container of the Compose project $1.
@@ -144,6 +146,8 @@ scenario_traefik_routes() {
 
 	step 'after the rollout of route-a and of the proxy the route answers over HTTPS with route-a, and route-b stays out of reach'
 	rt_deploy route-a
+	# The commit of the route started a run of the proxy; a manual run while it is active would be refused.
+	wait_for 'the run of the proxy that the commit started' 240 stack_free traefik
 	rt_deploy traefik
 	wait_for 'the proxy to answer for a.routes.test with route-a' 90 rt_answers a.$rt_domain 'route-a 1.0.0'
 	rt_networks traefik | grep -qw qhost-proxy-route-a || fail "the proxy is not in the network of route-a: $(rt_networks traefik)"

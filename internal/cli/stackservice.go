@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"regexp"
 	"slices"
 	"time"
 
@@ -59,12 +58,10 @@ func (stackService) Changed(ctx context.Context, root string, files []string) ([
 	return out, nil
 }
 
-// fullCommitID is the form of the head that source.commit takes.
-var fullCommitID = regexp.MustCompile(`^[0-9a-f]{40,64}$`)
-
-// Commit commits the changed ones of the files, as the person behind sudo; with none changed it does nothing. A
-// source that was bound a moment ago has no head in the list until the service has read it, so the call waits for
-// one, and asks again when the head moved meanwhile.
+// Commit commits the changed ones of the files, as the person behind sudo; with none changed it does nothing. The
+// head it commits at is the one the working copy has now, read through repo.fetch: the head of the source list is
+// the one of the last poll, which a commit made with git outside the service leaves behind for a whole interval.
+// It asks again when the head moved meanwhile.
 func (s stackService) Commit(ctx context.Context, root string, files []string) error {
 	return whenReady(ctx, func() error {
 		src, err := s.source(ctx, root)
@@ -74,14 +71,15 @@ func (s stackService) Commit(ctx context.Context, root string, files []string) e
 		if src == nil {
 			return fmt.Errorf("%s is not a source of the deploy service", root)
 		}
+		var head control.RepoFetchResult
+		if err := stackCall(ctx, client.CallTimeout, control.RepoFetchCommand, control.RepoFetchArgs{Dir: root}, &head); err != nil {
+			return err
+		}
 		want, err := s.Changed(ctx, root, files)
 		if err != nil || len(want) == 0 {
 			return err
 		}
-		if !fullCommitID.MatchString(src.Head) {
-			return control.NewError(control.CodeBusy, "the deploy service has not read the head of "+root+" yet")
-		}
-		a := control.SourceCommitArgs{Path: root, Files: want, Head: src.Head, SudoUID: uint32(changeEnv.sudoUID())}
+		a := control.SourceCommitArgs{Path: root, Files: want, Head: head.Head, SudoUID: uint32(changeEnv.sudoUID())}
 		return stackCall(ctx, remoteCallLimit, control.SourceCommitCommand, a, &control.SourceCommitResult{})
 	})
 }

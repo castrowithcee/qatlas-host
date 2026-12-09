@@ -21,6 +21,9 @@ func stackHandlers(changes []control.SourceChange, committed *control.SourceComm
 		control.SourceListCommand: func(json.RawMessage) any {
 			return control.SourceListResult{Sources: []control.SourceStatus{{Path: "/other"}, {Path: stackRootForTest, Head: fullHead}}}
 		},
+		control.RepoFetchCommand: func(json.RawMessage) any {
+			return control.RepoFetchResult{Dir: stackRootForTest, Head: fullHead}
+		},
 		control.SourceChangesCommand: func(json.RawMessage) any {
 			return control.SourceChangesResult{Path: stackRootForTest, Changes: changes}
 		},
@@ -91,24 +94,38 @@ func TestStackServiceWaitsForTheStackBeforeItWritesASecretAndStartsARun(t *testi
 	}
 }
 
-func TestStackServiceWaitsForTheHeadOfASourceThatWasBoundJustNow(t *testing.T) {
+func TestStackServiceCommitsAtTheHeadOfTheWorkingCopyAndReadsItAgainWhenItMoved(t *testing.T) {
 	old := stackRetryEvery
 	stackRetryEvery = time.Millisecond
 	t.Cleanup(func() { stackRetryEvery = old })
-	lists := 0
+	// The list keeps the head of the last poll, as after a commit made with git outside the service.
+	stale := "fedcba9876543210fedcba9876543210fedcba98"
+	moved := "89abcdef0123456789abcdef0123456789abcdef"
+	fetches, commits := 0, 0
 	var got control.SourceCommitArgs
 	h := stackHandlers([]control.SourceChange{{Path: "box/compose.yaml"}}, &got)
 	h[control.SourceListCommand] = func(json.RawMessage) any {
-		// The service has no head in the list until it has read the new source, as after 'source add'.
-		head := ""
-		if lists++; lists > 2 {
-			head = fullHead
+		return control.SourceListResult{Sources: []control.SourceStatus{{Path: stackRootForTest, Head: stale}}}
+	}
+	h[control.RepoFetchCommand] = func(raw json.RawMessage) any {
+		var a control.RepoFetchArgs
+		_ = json.Unmarshal(raw, &a)
+		head := fullHead
+		if fetches++; fetches > 1 {
+			head = moved
 		}
-		return control.SourceListResult{Sources: []control.SourceStatus{{Path: stackRootForTest, Head: head}}}
+		return control.RepoFetchResult{Dir: a.Dir, Head: head, Sources: []control.RepoFetchSource{{Dir: a.Dir, Head: head}}}
+	}
+	h[control.SourceCommitCommand] = func(raw json.RawMessage) any {
+		_ = json.Unmarshal(raw, &got)
+		if commits++; got.Head != moved {
+			return control.NewError(control.CodeHeadMoved, "the branch moved since the changes were read")
+		}
+		return control.SourceCommitResult{Path: stackRootForTest, Commit: "def"}
 	}
 	startFakeService(t, h)
-	if err := (stackService{}).Commit(context.Background(), stackRootForTest, []string{"box/compose.yaml"}); err != nil || got.Head != fullHead {
-		t.Fatalf("err %v, commit args %+v after %d lists", err, got, lists)
+	if err := (stackService{}).Commit(context.Background(), stackRootForTest, []string{"box/compose.yaml"}); err != nil || got.Head != moved || commits != 2 {
+		t.Fatalf("err %v, commit args %+v after %d commits and %d fetches", err, got, commits, fetches)
 	}
 }
 
