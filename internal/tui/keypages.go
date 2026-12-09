@@ -28,6 +28,7 @@ const (
 	onServices      = onHost + string(pageServices)
 	onFolders       = onHost + string(pageFolders)
 	onLogs          = string(areaMonitoring) + "/" + string(pageLogs)
+	onResources     = string(areaMonitoring) + "/" + string(pageResources)
 	onBackups       = string(areaBackups) + "/" + string(areaBackups)
 )
 

@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/resourcealert"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 )
 
@@ -45,6 +46,9 @@ type alertsRead struct {
 	failed              []hostservices.Service
 	oom                 []roothelper.OOMEvent
 	failedRead, oomRead bool
+	// resources are the situations of the watch for scarce resources; resRead is false where they were not read.
+	resources []resourcealert.Alert
+	resRead   bool
 }
 
 // alertState is what the interface knows of both; reading is true while a read is under way.
@@ -69,6 +73,11 @@ func readAlertsFrom(alerts HostAlerts) func(context.Context) alertsRead {
 				a.oom, a.oomRead = res.OOM, true
 			}
 		}
+		if r, ok := alerts.(ResourceAlerts); ok {
+			if res, err := r.ResourceAlerts(ctx); err == nil {
+				a.resources, a.resRead = res.Active, true
+			}
+		}
 		return a
 	}
 }
@@ -90,6 +99,9 @@ func (msg alertsMsg) applyTo(m *Model) {
 	}
 	if msg.oomRead {
 		m.alerts.oom, m.alerts.oomRead = msg.oom, true
+	}
+	if msg.resRead {
+		m.alerts.resources, m.alerts.resRead = msg.resources, true
 	}
 }
 
@@ -127,7 +139,7 @@ func (m *Model) alertHints() []ovLine {
 		out = append(out, ovLine{key: oomKey, label: t.Lookup(textOvOOMLabel), word: m.styles.Glyph(kittui.GlyphWarning) + " " + kittui.Escape(word),
 			tone: kittui.StyleWarn, area: areaSystem})
 	}
-	return out
+	return append(out, m.resourceHint()...)
 }
 
 func (m *Model) alertTime(t time.Time) string { return t.In(m.loc).Format("2006-01-02 15:04") }

@@ -109,8 +109,11 @@ func (m *Model) overviewOpen() tea.Cmd {
 			return m.open(id)
 		}
 	}
-	if it.key == rebootKey {
+	switch {
+	case it.key == rebootKey:
 		m.sys.page = pageUpdates
+	case strings.HasPrefix(it.key, resourcesKey):
+		m.sys.page = pageResources
 	}
 	cmd := m.enter(it.area)
 	m.ov.from = it.area

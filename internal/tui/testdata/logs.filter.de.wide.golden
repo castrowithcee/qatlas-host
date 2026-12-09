@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups  [◷ Überwachung]  ▦ Software   ▤ Deployment   ⚙ Plattform            
+  (Logs)  Alarme                                                                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Systemprotokoll filtern                                                                                               
                                                                                                                         
@@ -21,7 +22,6 @@ Die Einträge werden mit sudo qhost logs --full und diesen Werten gelesen. Ein l
           ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
   Text    │ leer                                                                                                       │
           ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
