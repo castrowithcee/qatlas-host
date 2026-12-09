@@ -66,6 +66,8 @@ type settingsForm struct {
 	csug *checkSuggest
 	// bk is what the forms of a new backup target collected.
 	bk *backupDraft
+	// rcp is the recipe a form of Software sets up.
+	rcp *recipeForm
 }
 
 // input is the input focus of the form, or of the editor that is open in it.

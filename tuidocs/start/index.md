@@ -5,12 +5,12 @@ keywords: [areas, help, search]
 ---
 # Welcome
 
-The interface has the main points Overview, Host, Security, Network, Deployment and Platform. Network appears only where a Tailscale client is found, Deployment only where it is switched on.
+The interface has the main points Overview, Host, Security, Network, Deployment and Platform. Network appears only where a Tailscale or NetBird client is found, Deployment only where it is switched on.
 
 - Overview shows how the host is doing.
 - Host manages the machine: Users, Groups, Folders, Proposals, Changes, Log, Updates, Control stations and Services.
 - Security shows how people may log in over SSH and allows SSH keys only.
-- Network shows the state of Tailscale on this host.
+- Network shows the state of Tailscale and NetBird on this host.
 - Deployment holds the stacks: Stacks, Runs, Containers and Proposals, then the settings of the deploy service instances: Credentials, Maintenance window, Notifications, Webhooks and Backups.
 - Platform holds what applies to the whole host and this device: General, Schedule, Host channels, Storage and Areas.
 

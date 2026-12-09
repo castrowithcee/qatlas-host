@@ -62,14 +62,14 @@ func TestTabCyclesTheZonesOfEachKindOfView(t *testing.T) {
 func TestLeftAndRightStepThroughAllAreasWithWrapAround(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, "tab")
-	for _, want := range []kittui.AreaID{areaPlatform, areaOverview, areaHost, areaSecurity, areaBackups, areaDeployment} {
+	for _, want := range []kittui.AreaID{areaPlatform, areaOverview, areaHost, areaSecurity, areaBackups, areaSoftware, areaDeployment} {
 		send(m, "right")
 		if m.tabArea() != want {
 			t.Fatalf("right: area %s, want %s", m.tabArea(), want)
 		}
 		wantZone(t, m, kittui.ZoneTabs)
 	}
-	send(m, "left", "left", "left", "left", "left")
+	send(m, "left", "left", "left", "left", "left", "left")
 	if m.tabArea() != areaPlatform {
 		t.Fatalf("left from the first area: %s", m.tabArea())
 	}
@@ -83,7 +83,7 @@ func TestLeftAndRightLeaveAnOpenLog(t *testing.T) {
 	}
 	m = openAppLog(t, clogBackend())
 	send(m, "tab", "left")
-	if m.tabArea() != areaBackups || m.clog.open {
+	if m.tabArea() != areaSoftware || m.clog.open {
 		t.Fatalf("area %s, log open %v", m.tabArea(), m.clog.open)
 	}
 	// The log of a whole stack opens from the stack detail.

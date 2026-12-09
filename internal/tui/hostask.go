@@ -44,8 +44,8 @@ type hostAsk struct {
 	danger bool
 	// self is set where the change gives the person behind the interface the group qhost.
 	self bool
-	// apply, when set, replaces the arguments of host apply, as for a proposal: the root command takes the change
-	// from the proposal, so id and args only describe it here.
+	// apply, when set, replaces the command after qhost, as for a proposal, where the root command takes the change
+	// from the proposal, or a recipe with secret settings: id and args only describe the change here.
 	apply []string
 	// undo marks the undo of a journal entry, whose report names the new entry, which is not undone in turn.
 	undo bool
@@ -193,7 +193,7 @@ func (m *Model) runHostChange(a hostAsk) tea.Cmd {
 // hostApplyArgs are the arguments of the host apply that runs the change.
 func hostApplyArgs(a hostAsk) []string {
 	if a.apply != nil {
-		return append([]string{"host"}, a.apply...)
+		return a.apply
 	}
 	argv := []string{"host", "apply", "--confirm", "--output", "json"}
 	if a.revertAfter != "" {

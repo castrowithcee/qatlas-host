@@ -1,5 +1,5 @@
 ◆ qhost                                                                         
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups  [▤ Deployment]  ⚙ Plattform 
+   Übersicht   Host   Sicherheit   Backups   Software  [Deployment]  Plattform  
  (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   Der Deploy-Dienst ist noch nicht eingerichtet. Er rollt deine Stacks aus und  

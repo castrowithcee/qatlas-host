@@ -21,7 +21,7 @@ const areaNetwork kittui.AreaID = "network"
 const tailscaleReadTimeout = 10 * time.Second
 
 // tailscaleState is what the interface knows of Tailscale. The area stays hidden until a read has worked and found a
-// client.
+// client of Tailscale or of NetBird.
 type tailscaleState struct {
 	// src reads the client; nil reads nothing, as in tests.
 	src     func(context.Context) (recipe.TailscaleStatus, error)
@@ -44,8 +44,13 @@ func readTailscaleSystem(ctx context.Context) (recipe.TailscaleStatus, error) {
 	return recipe.ReadTailscale(ctx, pkgmgr.SystemEnv().Run)
 }
 
-// readTailscale reads the client off the event loop; it stays idle where no source is set or a read is under way.
+// readTailscale reads the clients of the Network area, Tailscale and NetBird, off the event loop; each stays idle where
+// no source is set or a read is under way.
 func (m *Model) readTailscale() tea.Cmd {
+	return tea.Batch(m.readTailscaleOnly(), m.readNetbird())
+}
+
+func (m *Model) readTailscaleOnly() tea.Cmd {
 	src, ctx := m.ts.src, m.ctx
 	if src == nil || m.ts.reading {
 		return nil
@@ -84,8 +89,24 @@ var tailscaleStateTexts = map[recipe.TailscaleState][2]kittui.TextID{
 	recipe.TailscaleUnknown:       {textNetStUnknown, textNetUnknown},
 }
 
-// tailscaleView draws the page: one panel with the state, what it means and what the client reports.
+// tailscaleView draws the Network page: a panel for each client the host has, Tailscale first. It keeps the name of
+// the first panel because the area calls it by that name.
 func (m *Model) tailscaleView(width, height int) string {
+	var lines []string
+	if m.tailscaleShown() {
+		lines = m.tailscalePanel(width)
+	}
+	if m.netbirdShown() {
+		if len(lines) > 0 {
+			lines = append(lines, "")
+		}
+		lines = append(lines, m.netbirdPanel(width)...)
+	}
+	return strings.Join(lines[:min(len(lines), height)], "\n")
+}
+
+// tailscalePanel is the panel with the state of Tailscale, what it means and what the client reports.
+func (m *Model) tailscalePanel(width int) []string {
 	t, s := m.text, m.ts.st
 	ids := tailscaleStateTexts[s.State]
 	lines := m.framed(t.Lookup(textNetTailscale), t.Lookup(ids[0]), width, 0, func(w int) []string {
@@ -112,5 +133,5 @@ func (m *Model) tailscaleView(width, height int) string {
 		}
 		return out
 	})
-	return strings.Join(lines[:min(len(lines), height)], "\n")
+	return lines
 }

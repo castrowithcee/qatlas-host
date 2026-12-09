@@ -63,14 +63,16 @@ release_trust() {
 }
 
 # release_test_recipe adds the test recipes to the release build of the source tree $1: recipes.go with the package
-# of test_recipe_package and the image of test_stack_image in the directory $2, and the overlay.json of
+# of test_recipe_package and the image of test_stack_image, also as the client image of the NetBird recipe, in the directory $2, and the overlay.json of
 # release_trust extended by it. Only the test releases of the end-to-end tests carry them, never a real release.
 release_test_recipe() {
 	sed -e "s|^var testPackage string\$|var testPackage = \"$test_recipe_package\"|" \
 		-e "s|^var testImage string\$|var testImage = \"$test_stack_image\"|" \
+		-e "s|^var netbirdImage = .*\$|var netbirdImage = \"$test_stack_image\"|" \
 		"$1/internal/software/recipes/recipes.go" >"$2/recipes.go"
 	grep -q "^var testPackage = \"$test_recipe_package\"\$" "$2/recipes.go" || fail "cannot add the test recipe to the build of $1"
 	grep -q "^var testImage = \"$test_stack_image\"\$" "$2/recipes.go" || fail "cannot add the container test recipe to the build of $1"
+	grep -q "^var netbirdImage = \"$test_stack_image\"\$" "$2/recipes.go" || fail "cannot set the image of the NetBird recipe in the build of $1"
 	printf '{"Replace":{"%s":"%s","%s":"%s"}}' "$1/internal/release/release.go" "$2/release.go" \
 		"$1/internal/software/recipes/recipes.go" "$2/recipes.go" >"$2/overlay.json"
 }

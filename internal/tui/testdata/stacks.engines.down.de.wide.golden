@@ -1,5 +1,5 @@
 ◆ qhost                                                                                                           v1.2.3
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups  [▤ Deployment]  ⚙ Plattform                                         
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ▦ Software  [▤ Deployment]  ⚙ Plattform                            
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                          [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]

@@ -5,10 +5,10 @@
                             ║   go host        Open the area Host                          ║ ] [ u update ] [ a deploy ]
       STACK        CURRENT  ║   go security    Open the area Security                      ║        FINDINGS            
       ──────────────────────║   go backups     Open the area Backups                       ║──────────────────          
-> [ ] demo-stack   1.4.2    ║   go deployment  Open the area Deployment                    ║        1 warning           
-  [ ] mail-relay   3.1      ║   go platform    Open the area Platform                      ║        none                
-  [ ] old-tool     -        ║   go host users  Open the page Users of the area Host        ║        none                
-  [ ] photo-album  2.0.1    ║ 1-7 of 110                                                   ║ 03:10  1 error             
+> [ ] demo-stack   1.4.2    ║   go software    Open the area Software                      ║        1 warning           
+  [ ] mail-relay   3.1      ║   go deployment  Open the area Deployment                    ║        none                
+  [ ] old-tool     -        ║   go platform    Open the area Platform                      ║        none                
+  [ ] photo-album  2.0.1    ║ 1-7 of 111                                                   ║ 03:10  1 error             
   [ ] web-shop     5.2.0, 16║                                                              ║00      none                
   [ ] wiki         1.41.0   ║ enter open or confirm  esc back                              ║        2 warnings          
 enter details  / search  spa╚══════════════════════════════════════════════════════════════╝             ↑/↓ choose  1/6

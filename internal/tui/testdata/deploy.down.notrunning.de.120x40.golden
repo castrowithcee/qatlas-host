@@ -1,5 +1,5 @@
 ◆ qhost                                                                                             ⠋ Lauf web-shop 0:42
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups  [▤ Deployment]  ⚙ Plattform                                         
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ▦ Software  [▤ Deployment]  ⚙ Plattform                            
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Der Deploy-Dienst ist eingerichtet, läuft aber nicht.                                                                 

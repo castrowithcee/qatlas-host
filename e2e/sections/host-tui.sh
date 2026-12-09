@@ -18,7 +18,10 @@
 # Host > Updates, and the question of B is cancelled. A test service of systemd that fails is reported to a channel
 # of the host at once and named on the Overview, and its recovery is reported too. The recipe tailscale installs a stand-in
 # for the client from the local package source and the main point Network shows it unsigned and signed in, and not at all after
-# the removal. sudo qhost host apply ssh.harden
+# the removal. The recipe netbird runs a stand-in client from the test registry as a stack and the same area shows it
+# unconnected, with the key kept in secrets.env, and connected. The main point Software installs and removes the test
+# recipe through its form and the question of the interface, and the list shows the state each time.
+# sudo qhost host apply ssh.harden
 # with a deadline leaves the SSH server with keys only, a key still logs in, and the root helper takes the hardening back
 # at the deadline when nobody confirms.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
@@ -1314,6 +1317,149 @@ scenario_tui_network() {
 	packages_reset_updates || fail 'cannot reset the package source'
 	log 'scenario: the recipe tailscale installed the stand-in client and the Network area showed it unsigned and signed in'
 }
+
+# tsw_row_has succeeds when the row of the test recipe in the list of Software shows the state $1.
+tsw_row_has() {
+	tui_screen | grep -F -- 'Test tool' | grep -qF -- "$1"
+}
+
+# scenario_tui_software proves the main point Software with the test recipe: the list shows it as missing, I opens
+# the form of its settings, F2 the question with the settings and the commands, y runs the install through the root
+# hook and the row then shows it as installed. d asks to remove it, and the row shows it as missing again. The token,
+# a secret, stays empty, since it needs the vault.
+scenario_tui_software() {
+	tui_log=$work/tui-software-screens.log
+	: >"$tui_log"
+	docker exec "$host" sh -c 'rm -f /etc/qhost/recipes.json /etc/default/qhost-test-tool'
+	packages_provide_updates || fail 'cannot refresh the local package source'
+
+	step 'the main point Software lists the test recipe as missing'
+	tn_start
+	tui_area software
+	tui_wait 'Test tool' 15
+	tui_walk_down 'the row of the test recipe' grep -Eq '(^|[│║] )> Test tool '
+	tui_wait missing 10 tsw_row_has
+
+	step 'I opens the settings, F2 asks with the settings and the commands, y installs the package'
+	tui_send I
+	tui_wait 'Settings of Test tool' 10
+	tui_has 'Greeting' || fail "the form lacks the greeting: $(tui_screen)"
+	tui_send F2
+	tui_wait 'Install Test tool?' 10
+	tui_has 'greeting=hello' || fail "the question does not show the greeting: $(tui_screen)"
+	tui_has 'mode=quiet' || fail "the question does not show the mode: $(tui_screen)"
+	tui_send y
+	tui_wait 'Done: Install Test tool?' 60
+	tui_send Enter
+	tui_wait installed 15 tsw_row_has
+	[ -n "$(package_version "$test_recipe_package")" ] || fail "$test_recipe_package is not installed after the install of the interface"
+	docker exec "$host" grep -qx 'greeting = hello' /etc/default/qhost-test-tool || fail 'the settings file lacks the greeting of the form'
+	[ "$(software_status)" = installed ] || fail "software list shows $(software_status) after the install of the interface, want installed"
+
+	step 'd asks to remove the recipe, y removes the package and the row shows it as missing'
+	tui_send d
+	tui_wait 'Remove Test tool?' 10
+	tui_send y
+	tui_wait 'Done: Remove Test tool?' 60
+	tui_send Enter
+	tui_wait missing 15 tsw_row_has
+	[ -z "$(package_version "$test_recipe_package")" ] || fail "$test_recipe_package is still installed after the removal of the interface"
+	[ "$(software_status)" = missing ] || fail "software list shows $(software_status) after the removal of the interface, want missing"
+	tn_stop
+
+	docker exec "$host" sh -c 'rm -f /etc/qhost/recipes.json /etc/default/qhost-test-tool'
+	packages_reset_updates || fail 'cannot reset the package source'
+	log 'scenario: the main point Software installed and removed the test recipe through its form and the question'
+}
+
+# scenario_tui_netbird proves the recipe netbird and its panel of the Network area. The build of the test release has the
+# image of the test stack in place of the NetBird client, so no real client is pulled and there is no management server:
+# the container only runs. The recipe installs the stack without a setup key. The page then says in words that the host
+# has no address in the NetBird network yet and names the command that gives the key, with the default management server.
+# The key, made at run time, goes to secrets.env of the stack through configure and is neither in Git nor on the screen.
+# A dummy interface wt0 with a made-up address stands in for the connection, and the page shows the address; a recipe that
+# is installed again while the interface has an address is refused. Removing the stack and the interface takes the area away.
+scenario_tui_netbird() {
+	tui_log=$work/tui-netbird-screens.log
+	: >"$tui_log"
+	nb_dir=/srv/qhost/stacks/netbird
+	docker exec "$host" sh -c "rm -f /etc/qhost/recipes.json; ip link del wt0 2>/dev/null || true"
+	# binding /srv/qhost/stacks writes the stack folders drop-in of the deploy service, and source remove keeps the
+	# folder in it; the unit puts it back as it found it, so later sections see the host as before
+	nb_dropin=/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf
+	nb_dropin_saved=$work/netbird-stack-folders.conf
+	rm -f "$nb_dropin_saved"
+	if docker exec "$host" test -e "$nb_dropin"; then docker exec "$host" cat "$nb_dropin" >"$nb_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
+
+	step 'on a host without NetBird the interface has no Network area'
+	tn_start
+	tn_tab_no_network || fail "the tab line offers Network on a host without a client: $(tui_screen)"
+	tn_stop
+
+	step 'software install netbird writes the stack without a key and the client container starts'
+	out=$(as_admin 'sudo qhost software install netbird --confirm 2>&1') || fail "software install netbird failed: $out"
+	docker exec "$host" grep -q '^MANAGEMENT_URL=https://api.netbird.io$' "$nb_dir/.env" || fail 'the default management server is not in the .env of the stack'
+	docker exec "$host" grep -q 'network_mode: host' "$nb_dir/compose.yaml" || fail 'the stack does not use the network of the host'
+	wait_for 'the NetBird client container to run' 180 nb_running
+
+	step 'the Network area says that the host is not connected and names the command that gives the setup key'
+	tn_start
+	tui_wait 'Network' 15 tn_tab_has_network
+	tui_area network
+	tui_wait 'not connected' 15
+	tui_wait 'sudo qhost software configure netbird --secrets-stdin' 5
+	tui_has 'https://api.netbird.io' || fail "the page does not name the management server: $(tui_screen)"
+	tn_stop
+
+	step 'the setup key reaches secrets.env of the stack, never Git and never the screen'
+	nb_key=e2e-setup-key-$(date +%s)
+	out=$(as_admin "printf '{\"setup-key\":\"%s\"}' '$nb_key' | sudo qhost software configure netbird --secrets-stdin --confirm 2>&1") ||
+		fail "software configure netbird failed: $out"
+	printf '%s' "$out" | grep -q "$nb_key" && fail 'the setup key is in the output of configure'
+	# the deploy service writes a value in single quotes, as Compose reads it verbatim
+	docker exec "$host" grep -qx "SETUP_KEY='$nb_key'" "$nb_dir/secrets.env" || fail 'the setup key did not reach secrets.env of the stack'
+	docker exec "$host" git -C /srv/qhost/stacks log -p | grep -q "$nb_key" && fail 'the setup key is in the history of the stack source'
+	docker exec "$host" grep -rq "$nb_key" /var/log/qhost 2>/dev/null && fail 'the setup key is in a log of qhost'
+	wait_for 'the NetBird client container to run again' 180 nb_running
+	tn_start
+	tui_area network
+	tui_wait 'not connected' 15
+	tui_has "$nb_key" && fail 'the setup key is on the screen'
+
+	step 'with an address on the interface the page shows it and a second install is refused'
+	docker exec "$host" sh -c 'ip link add wt0 type dummy && ip addr add 100.64.0.7/32 dev wt0 && ip link set wt0 up' || fail 'cannot make the stand-in interface'
+	tui_send R
+	tui_wait '100.64.0.7' 15
+	tui_has 'connected' || fail "the page does not say connected: $(tui_screen)"
+	tn_stop
+	if out=$(as_admin 'sudo qhost software install netbird --confirm 2>&1'); then fail "a second install succeeded: $out"; fi
+
+	step 'software remove stops the stack, and with the interface gone the Network area goes too'
+	# the configure above rolled the stack out again, and a stop waits for no run
+	wait_for 'the run of the stack netbird to end' 180 stack_free netbird
+	out=$(as_admin 'sudo qhost software remove netbird --confirm 2>&1') || fail "software remove netbird failed: $out"
+	docker exec "$host" sh -c 'ip link del wt0'
+	wait_for 'no NetBird client container to run' 120 nb_stopped
+	docker exec "$host" test -e "$nb_dir/secrets.env" || fail 'the removal deleted secrets.env, which is data of the stack'
+	tn_start
+	tn_tab_no_network || fail "the tab line still offers Network after the removal: $(tui_screen)"
+	tn_stop
+
+	docker exec "$host" docker compose -p netbird down --remove-orphans -v >/dev/null 2>&1 || true
+	out=$(qd --output json source remove /srv/qhost/stacks --yes) || fail "source remove of /srv/qhost/stacks failed: $out"
+	docker exec "$host" sh -c "rm -rf /srv/qhost; rm -f /etc/qhost/recipes.json"
+	if [ -e "$nb_dropin_saved" ]; then
+		docker exec -i "$host" sh -c "cat >'$nb_dropin'" <"$nb_dropin_saved" || fail 'cannot put the stack folders drop-in back'
+	else
+		docker exec "$host" rm -f "$nb_dropin" || fail 'cannot remove the stack folders drop-in'
+	fi
+	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
+	log 'scenario: the recipe netbird ran the stand-in client, the Network area showed it unconnected and connected, and the key stayed in secrets.env'
+}
+
+# nb_running succeeds when a container of the stack netbird runs, nb_stopped when none does.
+nb_running() { [ -n "$(docker exec "$host" docker ps -q --filter label=com.docker.compose.project=netbird)" ]; }
+nb_stopped() { ! nb_running; }
 
 # ssh_methods prints the login methods the SSH server offers the administrator, as the client sees them before it
 # tries any: "none" is the one method that always fails and makes the server list what it accepts.

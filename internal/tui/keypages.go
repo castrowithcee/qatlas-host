@@ -109,6 +109,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
 	// Checking a backup target and showing its key act on the Backups area only.
 	actBackupCheck: {onBackups}, actBackupShowKey: {onBackups},
+	// The recipe actions act on Software only.
+	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware},
 }
 
 // withPages ties the actions of table to their pages.

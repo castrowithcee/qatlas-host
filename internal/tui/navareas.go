@@ -12,7 +12,7 @@ import (
 // of the interface (Model.area) stand under them as sub-tabs: Stacks, Runs, Containers, Proposals and the Settings
 // pages of the deploy service instances under Deployment, the System pages under Host and the other Settings pages
 // under Platform. The Security screen has the sub-tabs SSH and Firewall, which are its pages, not screens of their own.
-// The Overview, Backups and Network are a screen and an area alike; the stack detail stands under Deployment > Stacks
+// The Overview, Backups, Software and Network are a screen and an area alike; the stack detail stands under Deployment > Stacks
 // with its pages as sections, whichever screen it was opened from.
 const (
 	areaHost       kittui.AreaID = "host"
@@ -26,6 +26,7 @@ func areas() []kittui.Area {
 		{ID: areaHost, Title: textAreaHost, Tabs: systemTabs()},
 		{ID: areaSecurity, Title: textAreaSecurity, Tabs: securityTabs()},
 		{ID: areaBackups, Title: textAreaBackups},
+		{ID: areaSoftware, Title: textAreaSoftware},
 		{ID: areaNetwork, Title: textAreaNetwork},
 		{ID: areaDeployment, Title: textAreaDeployment, Tabs: deploymentTabs()},
 		{ID: areaPlatform, Title: textAreaPlatform, Tabs: platformTabs()},
@@ -75,7 +76,7 @@ func (m *Model) place(area, page kittui.TextID) string {
 // areaOf is the area of the tab line the screen stands under.
 func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 	switch screen {
-	case areaOverview, areaSecurity, areaBackups, areaNetwork:
+	case areaOverview, areaSecurity, areaBackups, areaSoftware, areaNetwork:
 		return screen
 	case areaSystem:
 		return areaHost
@@ -111,6 +112,8 @@ func (m *Model) readOwnArea() tea.Cmd {
 		return m.readTailscale()
 	case areaSecurity:
 		return m.readSecurity()
+	case areaSoftware:
+		return m.readSoftware()
 	}
 	return m.readBackupTargets()
 }

@@ -38,6 +38,8 @@ func (m *Model) independentView(width, height int) (string, bool) {
 		return m.tailscaleView(width, height), true
 	case areaBackups:
 		return m.backupsView(width, height), true
+	case areaSoftware:
+		return m.softwareView(width, height), true
 	}
 	return "", false
 }
