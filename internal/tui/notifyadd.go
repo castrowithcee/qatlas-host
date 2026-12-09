@@ -66,6 +66,9 @@ func notifyAddCommand(a control.NotifyAddArgs) []string {
 	if a.SendLogs {
 		argv = append(argv, "--send-logs")
 	}
+	if a.Report != "" {
+		argv = append(argv, "--report", a.Report)
+	}
 	if a.Port != 0 {
 		argv = append(argv, "--port", strconv.Itoa(a.Port))
 	}

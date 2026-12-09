@@ -22,6 +22,7 @@ var states = map[string]string{
 	EventResourceWarning: "running low", EventResourceCritical: "critically low", EventResourceResolved: "fine again",
 	EventLoginNewOrigin: "login from a new address", EventLoginRoot: "root login", EventLoginFailures: "failed logins",
 	EventAdminAdded: "new administrator", EventSSHKeyAdded: "new SSH key", EventPortOpened: "new open port",
+	EventSecurityAlert: "critical security finding", EventSecurityFinding: "security finding",
 	EventBackupFailed: "backup failed", EventBackupDone: "backup done",
 }
 

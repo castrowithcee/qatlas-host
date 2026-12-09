@@ -8,9 +8,14 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/heavy"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/securitystore"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/schedule"
+	"github.com/castrowithcee/qatlas-host/internal/security/assess"
 )
 
 const (
@@ -47,6 +52,15 @@ type securityHooks struct {
 	Admins func() ([]string, error)
 	// Ports lists the protocol and port of every socket that waits for connections, with its address.
 	Ports func() []securityPort
+	// Assess makes the security assessment; nil turns the assessment and the report off. Schedule reads the
+	// schedule of the host; nil turns the report off.
+	Assess   func(ctx context.Context) assess.Report
+	Schedule func() (schedule.Schedule, error)
+	// Bans reads the blocked addresses and Updates the pending updates for the report; nil leaves them out.
+	Bans    func(ctx context.Context) (control.SoftwareBansResult, error)
+	Updates func(ctx context.Context) (pkgmgr.Overview, error)
+	// Line is the line of heavy tasks the report takes its turn in; nil takes none.
+	Line *heavy.Line
 }
 
 type securityPort struct {
@@ -96,16 +110,21 @@ func (w *securityWatch) look(ctx context.Context) {
 
 // warn logs a condition once until it is over.
 func (w *securityWatch) warn(key, msg string, err error) {
-	if err == nil {
-		delete(w.warned, key)
-		return
-	}
 	if w.warned == nil {
 		w.warned = map[string]bool{}
 	}
-	if !w.warned[key] {
-		w.warned[key] = true
-		w.log.Warn(msg, "error", err)
+	warnOnce(w.log, w.warned, key, msg, err)
+}
+
+// warnOnce logs a condition once until it is over; warned holds the conditions logged.
+func warnOnce(log *slog.Logger, warned map[string]bool, key, msg string, err error) {
+	if err == nil {
+		delete(warned, key)
+		return
+	}
+	if !warned[key] {
+		warned[key] = true
+		log.Warn(msg, "error", err)
 	}
 }
 

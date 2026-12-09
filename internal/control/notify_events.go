@@ -31,4 +31,15 @@ const (
 	NotifyEventResourceWarning  = "resource-warning"
 	NotifyEventResourceCritical = "resource-critical"
 	NotifyEventResourceResolved = "resource-resolved"
+	// The events of the security assessment of the host service: a new critical finding, at once, and a new
+	// important finding or note, collected.
+	NotifyEventSecurityAlert   = "security-alert"
+	NotifyEventSecurityFinding = "security-finding"
+)
+
+// The values of the report setting of a channel of the host.
+const (
+	NotifyReportOff    = "off"
+	NotifyReportDaily  = "daily"
+	NotifyReportWeekly = "weekly"
 )

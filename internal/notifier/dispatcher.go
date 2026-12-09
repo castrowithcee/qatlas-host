@@ -122,16 +122,7 @@ func (d *Dispatcher) Submit(ev Event) bool {
 		d.cfg.Log.Warn("notification not sent: the channel settings cannot be read", "event", ev.Type, "stack", ev.Stack)
 		return false
 	}
-	var now, later []Channel
-	for _, c := range list {
-		switch {
-		case !c.Subscribes(ev.Type):
-		case waits(c, ev.Type):
-			later = append(later, c)
-		default:
-			now = append(now, c)
-		}
-	}
+	now, later := route(list, ev)
 	d.mu.Lock()
 	defer d.mu.Unlock()
 	if d.closed {
@@ -158,6 +149,25 @@ func (d *Dispatcher) Submit(ev Event) bool {
 		d.add(later, p)
 	}
 	return true
+}
+
+// route splits the channels into those that get the event at once and those that collect it. The report is no
+// selectable event: the setting of the channel decides, and it is never collected.
+func route(list []Channel, ev Event) (now, later []Channel) {
+	for _, c := range list {
+		switch {
+		case ev.Type == EventSecurityReport:
+			if ev.Report != nil && c.Report == ev.Report.Period {
+				now = append(now, c)
+			}
+		case !c.Subscribes(ev.Type):
+		case waits(c, ev.Type):
+			later = append(later, c)
+		default:
+			now = append(now, c)
+		}
+	}
+	return now, later
 }
 
 // enqueue hands a job to the delivery goroutine; a full queue drops it with a warning. d.mu is held.
@@ -273,6 +283,8 @@ func messageFor(c Channel, ps []pending, settled int, host string) kitnotify.Mes
 	}
 	switch {
 	case c.Type != TypeSMTP:
+	case !digest && ps[0].ev.Type == EventSecurityReport:
+		m.HTML = reportHTML(m, ps[0].ev)
 	case digest:
 		m.HTML = digestHTML(m, ps, shown, settled, host)
 	default:

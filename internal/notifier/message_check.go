@@ -18,6 +18,10 @@ func laterMessage(ev Event) (string, []string) {
 		return resourceMessage(ev)
 	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened:
 		return securityMessage(ev)
+	case EventSecurityAlert, EventSecurityFinding:
+		return securityFindingMessage(ev)
+	case EventSecurityReport:
+		return securityReportMessage(ev)
 	case EventBackupFailed, EventBackupDone:
 		return backupMessage(ev)
 	case EventCheckFailed:
