@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
@@ -49,6 +50,9 @@ type Config struct {
 	// SecurityWatch turns the security watch on: logins from unknown origins, failed logins, new administrators, SSH
 	// keys and open ports, with its store in the state directory.
 	SecurityWatch bool
+	// Schedule are the files of the schedule of the host, whose place for the updates of the host sets the time of
+	// the security report; zero means the default schedule.
+	Schedule schedule.Paths
 	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
 	// read; nil means it is not.
 	HookSetUp func() bool

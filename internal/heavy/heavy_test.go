@@ -196,3 +196,15 @@ func TestUnusableLineRunsUnordered(t *testing.T) {
 		t.Fatalf("note = %q", turn.Note())
 	}
 }
+
+func TestTheReportIsNamedToWaitersButIsNoKindOfAUnit(t *testing.T) {
+	l := testLine(t)
+	take(t, l, Report, testwait.Deadline(time.Minute))
+	late := take(t, l, Backup, time.Now())
+	if len(late.For) != 1 || late.For[0] != Report || !strings.Contains(late.Note(), "the security report") {
+		t.Fatalf("for %v, note %q", late.For, late.Note())
+	}
+	if _, ok := ParseKind(string(Report)); ok {
+		t.Fatal("the report is no kind a unit of the system holds")
+	}
+}

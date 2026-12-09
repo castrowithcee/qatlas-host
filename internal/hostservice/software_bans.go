@@ -2,6 +2,7 @@ package hostservice
 
 import (
 	"cmp"
+	"context"
 	"slices"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -16,26 +17,36 @@ func (s *server) softwareBans(c *call) (any, error) {
 	}
 	ctx, cancel := helperContext()
 	defer cancel()
-	res, err := s.helper.Fail2banBans(ctx)
+	out, err := s.readBans(ctx)
 	if err != nil {
 		return nil, s.helperError(err)
 	}
-	state := control.BanStateOK
-	switch res.State {
-	case roothelper.Fail2banNotInstalled:
-		state = control.BanStateNotInstalled
-	case roothelper.Fail2banNotRunning:
-		state = control.BanStateNotRunning
-	}
-	if len(res.Bans) > maxHelperBans {
-		res.Bans, res.Truncated = res.Bans[:maxHelperBans], true
-	}
-	out := control.SoftwareBansResult{Tools: []control.SoftwareBanTool{{Tool: control.BanToolFail2ban, State: state}},
-		Bans: []control.SoftwareBan{}, Skipped: res.Skipped, Truncated: res.Truncated}
-	for _, b := range res.Bans {
-		since := b.Since
-		out.Bans = append(out.Bans, control.SoftwareBan{Tool: control.BanToolFail2ban, Jail: maskText(b.Jail),
-			Address: maskText(b.Address), Since: &since, Until: b.Until})
+	return out, nil
+}
+
+// readBans reads the bans of every tool. An error of the root helper leaves fail2ban out and is returned with what
+// CrowdSec has.
+func (s *server) readBans(ctx context.Context) (control.SoftwareBansResult, error) {
+	out := control.SoftwareBansResult{Tools: []control.SoftwareBanTool{}, Bans: []control.SoftwareBan{}}
+	res, err := s.helper.Fail2banBans(ctx)
+	if err == nil {
+		state := control.BanStateOK
+		switch res.State {
+		case roothelper.Fail2banNotInstalled:
+			state = control.BanStateNotInstalled
+		case roothelper.Fail2banNotRunning:
+			state = control.BanStateNotRunning
+		}
+		if len(res.Bans) > maxHelperBans {
+			res.Bans, res.Truncated = res.Bans[:maxHelperBans], true
+		}
+		out.Tools = append(out.Tools, control.SoftwareBanTool{Tool: control.BanToolFail2ban, State: state})
+		out.Skipped, out.Truncated = res.Skipped, res.Truncated
+		for _, b := range res.Bans {
+			since := b.Since
+			out.Bans = append(out.Bans, control.SoftwareBan{Tool: control.BanToolFail2ban, Jail: maskText(b.Jail),
+				Address: maskText(b.Address), Since: &since, Until: b.Until})
+		}
 	}
 	cs := s.crowdsecBans(maxHelperBans - len(out.Bans))
 	out.Tools = append(out.Tools, control.SoftwareBanTool{Tool: control.BanToolCrowdSec, State: cs.state})
@@ -45,5 +56,5 @@ func (s *server) softwareBans(c *call) (any, error) {
 	slices.SortStableFunc(out.Bans, func(a, b control.SoftwareBan) int {
 		return cmp.Or(cmp.Compare(a.Tool, b.Tool), cmp.Compare(a.Jail, b.Jail), cmp.Compare(a.Address, b.Address))
 	})
-	return out, nil
+	return out, err
 }

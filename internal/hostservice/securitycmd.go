@@ -10,9 +10,11 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/securitystore"
+	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/security/firewall"
 )
 
@@ -31,18 +33,31 @@ func (s *server) startSecurity(ctx context.Context, cfg Config, now func() time.
 		s.log.Error("the security store cannot be opened, the service goes on without the security watch", "error", err)
 		return func() {}
 	}
-	hooks := securityHooks{Auth: s.helper.AuthEvents, Keys: s.helper.SSHKeys, Admins: adminNames, Ports: listeningPorts}
+	hooks := securityHooks{Auth: s.helper.AuthEvents, Keys: s.helper.SSHKeys, Admins: adminNames, Ports: listeningPorts,
+		Assess: assessHost, Schedule: readSchedule(cfg.Schedule), Bans: s.readBans, Updates: readUpdates, Line: &heavy.Line{}}
 	if cfg.security != nil {
 		hooks = *cfg.security
 	}
 	w := &securityWatch{store: store, hooks: hooks, now: now, log: s.log}
+	a := &securityAssessor{store: store, hooks: hooks, now: now, log: s.log, warned: map[string]bool{}}
 	if s.notify != nil {
-		w.submit = s.notify.submit
+		w.submit, a.submit = s.notify.submit, s.notify.submit
 	}
 	s.security = w
 	var wg sync.WaitGroup
 	wg.Go(func() { w.run(ctx) })
+	if hooks.Assess != nil {
+		wg.Go(func() { a.run(ctx) })
+	}
 	return func() { wg.Wait(); _ = store.Close() }
+}
+
+// readSchedule returns the read of the schedule of the host from its files.
+func readSchedule(p schedule.Paths) func() (schedule.Schedule, error) {
+	return func() (schedule.Schedule, error) {
+		s, _, err := schedule.Read(p)
+		return s, err
+	}
 }
 
 // adminNames lists the accounts in the administrator group, read without root.
@@ -141,8 +156,9 @@ func (w *securityWatch) storageInfo(ctx context.Context) (control.StorageInfo, e
 	if err != nil {
 		return control.StorageInfo{}, err
 	}
-	info := control.StorageInfo{Key: storeSecurity, Name: "Security anomalies and known origins", SizeBytes: size,
-		Retention: control.StorageRetention{Seconds: int64(securitystore.Retention / time.Second), Detail: "anomalies only; known origins, administrators, keys and ports are kept"}}
+	info := control.StorageInfo{Key: storeSecurity, Name: "Security anomalies, findings and known origins", SizeBytes: size,
+		Retention: control.StorageRetention{Seconds: int64(securitystore.Retention / time.Second),
+			Detail: "anomalies, fixed findings and the score history; known origins, administrators, keys, ports and open findings are kept"}}
 	if t, ok, err := w.store.Oldest(ctx); err != nil {
 		return info, err
 	} else if ok {
