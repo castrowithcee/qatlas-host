@@ -6,7 +6,7 @@ screens: [security/firewall]
 ---
 # Firewall
 
-Shows which firewall leads the host and which ports can be reached from outside. The page only reads: it changes no rule and starts nothing.
+Shows which firewall leads the host and which ports can be reached from outside. Where qhost leads the firewall, you can also open and close ports here.
 
 The first panel names the firewall (ufw, firewalld, nftables, iptables, the firewall of Plesk, or none found), who leads it, whether the rules were read, and whether Docker works through iptables or nftables. Who leads it is one of three: qhost can lead it, qhost only assesses it, or another tool such as Plesk leads it. In the last two qhost never changes a rule. A firewall outside the host, such as one in the panel of your provider, cannot be seen from here.
 
@@ -15,5 +15,9 @@ The second panel lists every port that listens or that Docker publishes: port an
 The page reads when it opens, without root: the firewall, who leads it, Docker and the ports with their origin. Only the rules of the firewall need root. Without them the page cannot say whether a port is let through, shows it as unknown and says so. {reload} then asks first: the question shows the exact command, `sudo qhost host firewall --output json`, and {yes} runs it with sudo. sudo asks for your password on the terminal itself, the interface never sees it. The command only reads. You can also run `sudo qhost host firewall` yourself in another terminal. Where the interface runs as root, it reads the rules at once.
 
 - {reload} reads the firewall and the ports again.
+- {new} opens a port: you enter the port, the protocol and a reason. The reason is required and becomes the comment of the ufw rule, so anyone who reads the firewall later sees why the port is open. The list shows it next to the port.
+- {delete} closes a port that the firewall lets through. The port of the SSH server is never closed.
+
+Both buttons appear only where ufw is the firewall and qhost leads it. Otherwise the page only reads and says so. Each change asks first, shows the exact `sudo qhost host apply` command and can be undone on Host > Changes. After every change qhost writes the list of open ports to `/etc/qhost-deploy/firewall-ports.json` for the deploy instances. The page then reads the firewall again with sudo.
 
 Details: `qhost host firewall --help`, `qhost help host-admin`.

@@ -2,6 +2,7 @@
    ◉ Overview   ◎ Host  [▣ Security]  ▤ Deployment   ⚙ Platform                 
 >  SSH  (Firewall)                                                              
 ────────────────────────────────────────────────────────────────────────────────
+                                                                 [ n open port ]
 ╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                │
 │ Who leads it: qhost can lead it                                              │
@@ -19,6 +20,5 @@
 │ 22/tcp    0.0.0.0         host: sshd (root)  unknown                         │
 │ 8080/tcp  0.0.0.0         container web (docker)  unknown                    │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                                
                                                                                 
 m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose

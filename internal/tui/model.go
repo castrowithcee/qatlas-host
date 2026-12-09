@@ -1077,7 +1077,7 @@ func (m *Model) footer() []kittui.Hint {
 		return append(m.clog.view.Hints(), append([]kittui.Hint{saveLogHint()}, common...)...)
 	case m.area == areaSettings:
 		return m.settingsFooter(common, nav)
-	case (m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals || m.area == areaSystem) && m.formFocused():
+	case (m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals || m.area == areaSystem || m.area == areaSecurity) && m.formFocused():
 		if e := m.set.form.editor; e != nil {
 			return m.editorHints(e)
 		}
@@ -1180,7 +1180,7 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 	switch {
 	case m.clogShown(), m.doctorShown():
 		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
-	case (m.area == areaStacks || m.area == areaContainers || m.area == areaProposals || m.area == areaSystem) && m.set.form != nil,
+	case m.pageFormArea() && m.set.form != nil,
 		m.area == areaStacks && m.set.keyOpen:
 		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
 	case m.area == areaSystem:

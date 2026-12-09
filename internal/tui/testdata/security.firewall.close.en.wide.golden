@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host  [▣ Security]  ▤ Deployment   ⚙ Platform                                                         
+   SSH  (Firewall)                                                                                                      
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Close a port                                                                                                          
+                                                                                                                        
+This deletes the ufw rule that lets everyone reach the port. The port of the SSH server is never closed.                
+                                                                                                                        
+                ╔══════════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Port to close ║ 8443/tcp: web server of the demo shop                                                              ▾ ║
+                ╚══════════════════════════════════════════════════════════════════════════════════════════════════════╝
+                Ports that the firewall lets through, with their reason.                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+enter choose  F2 save  esc discard  ? help  k actions                           tab next field  shift+tab previous field

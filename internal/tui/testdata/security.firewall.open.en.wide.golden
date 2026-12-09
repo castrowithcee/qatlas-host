@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host  [▣ Security]  ▤ Deployment   ⚙ Platform                                                         
+   SSH  (Firewall)                                                                                                      
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Open a port                                                                                                           
+                                                                                                                        
+This adds a rule to the firewall (ufw) that lets everyone on the internet reach the port. Whatever listens on it becomes
+reachable. The reason is stored as the comment of the rule, so anyone who reads the firewall later sees why the port is 
+open.                                                                                                                   
+                                                                                                                        
+           ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Port     │ 8080                                                                                                      │
+           ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+           ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Protocol │ tcp                                                                                                     ▾ │
+           ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+           ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Reason   ║ demo blog_                                                                                                ║
+           ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+           Required: one line, at most 120 characters, for example: web server of the demo shop.                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+F2 save  esc discard  F9 help  F4 actions                                       tab next field  shift+tab previous field
