@@ -33,6 +33,8 @@ func (m *Model) pageAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		if run := m.securityAction(id); run != nil {
 			return run(), true
 		}
+	case areaBackups:
+		return m.backupsAction(id)
 	}
 	return nil, false
 }

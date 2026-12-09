@@ -27,7 +27,7 @@ func (m *Model) setMouse(targets []kittui.Target) {
 // formShown reports whether a form of the Settings, Stacks, Proposals or System area or of the detail is open.
 func (m *Model) formShown() bool {
 	return (m.area == areaSettings || m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals ||
-		m.area == areaSystem || m.area == areaSoftware) && m.set.form != nil
+		m.area == areaSystem || m.area == areaBackups || m.area == areaSoftware) && m.set.form != nil
 }
 
 // formFocused reports whether the open form takes the keys. A page form shares the screen with the tab lines and

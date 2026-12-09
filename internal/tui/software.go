@@ -142,14 +142,6 @@ func (m *Model) showSoftware() tea.Cmd {
 	return m.readSoftware()
 }
 
-// readShownArea reads again what Network or Software shows.
-func (m *Model) readShownArea() tea.Cmd {
-	if m.area == areaSoftware {
-		return m.readSoftware()
-	}
-	return m.readTailscale()
-}
-
 // fillSoftware sets the rows of the list from what was read last, in the language of the interface. A list of
 // another language is built again on the marked recipe.
 func (m *Model) fillSoftware() {

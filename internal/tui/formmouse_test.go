@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"strings"
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
@@ -211,7 +212,10 @@ func TestASubTabClickAsksBeforeClosingAChangedForm(t *testing.T) {
 	m := newFormMouseModel(t, seq(toNotify, keys("n"), typed("deploy-hook"))...)
 	form := m.set.form
 	values := form.form.Values()
-	clickOn(t, m, "Backups")
+	// The sub-tab Backups of Deployment, not the main point Backups of the tab line above it.
+	_, y := cellOf(t, m, "Webhooks")
+	line := strings.Split(m.render(), "\n")[y]
+	clickAt(m, len([]rune(line[:strings.Index(line, "Backups")])), y)
 	m.render()
 	if m.modal == nil || m.set.form != form || !equalValues(values, form.form.Values()) {
 		t.Fatal("a changed form was dropped without asking, or the click reached a field")

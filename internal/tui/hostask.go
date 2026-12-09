@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
+	"github.com/charmbracelet/x/ansi"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
@@ -53,6 +54,9 @@ type hostAsk struct {
 	then func(applied bool) tea.Cmd
 	// live lets the progress of the command show in the terminal while it runs, as for a package update.
 	live bool
+	// output, with live, keeps what the command writes while it runs; the result shows its last lines, as the
+	// findings of a check that would vanish with the terminal.
+	output *bytes.Buffer
 	// revertAfter, when set, is the deadline (such as 10m) after which the root helper takes the change back unless a new
 	// login confirms it.
 	revertAfter string
@@ -154,15 +158,10 @@ func (m *Model) askCommands(title kittui.TextID, question, consequence string, i
 // runHostChange runs host apply and shows what it reported. The lists are read again afterwards: the host may
 // have changed even when the run failed and was restored.
 func (m *Model) runHostChange(a hostAsk) tea.Cmd {
-	argv := []string{"host", "apply", "--confirm", "--output", "json"}
-	if a.revertAfter != "" {
-		argv = append(argv, "--revert-after", a.revertAfter)
+	req := HostRequest{Args: hostApplyArgs(a), Secret: a.secret, EmptyInput: a.emptyInput, Live: a.live}
+	if a.output != nil {
+		req.Output = a.output
 	}
-	argv = append(append(argv, "--", a.id), a.args...)
-	if a.apply != nil {
-		argv = a.apply
-	}
-	req := HostRequest{Args: argv, Secret: a.secret, EmptyInput: a.emptyInput, Live: a.live}
 	after := func(out []byte, err error) tea.Cmd {
 		report, ok := parseReport(out)
 		if ok && m.offerPermanent(a, report) {
@@ -191,6 +190,18 @@ func (m *Model) runHostChange(a hostAsk) tea.Cmd {
 	return m.runHost(req, after)
 }
 
+// hostApplyArgs are the arguments of the host apply that runs the change.
+func hostApplyArgs(a hostAsk) []string {
+	if a.apply != nil {
+		return a.apply
+	}
+	argv := []string{"host", "apply", "--confirm", "--output", "json"}
+	if a.revertAfter != "" {
+		argv = append(argv, "--revert-after", a.revertAfter)
+	}
+	return append(append(argv, "--", a.id), a.args...)
+}
+
 // hostResult shows the report of a change. A failure is no red button: red stays with the confirming button of a
 // destructive question.
 func (m *Model) hostResult(r hostReport, a hostAsk) {
@@ -217,6 +228,16 @@ func (m *Model) hostResult(r hostReport, a hostAsk) {
 	default:
 		title, note = t.Lookup(textHostFailed, a.question), kittui.DialogLine{Text: t.Lookup(textHostFailedNote), Style: kittui.StyleWarn}
 	}
+	details := []kittui.DialogLine{note}
+	if more := m.resultMore(r, a); len(more) > 0 {
+		details = append(append(details, kittui.DialogLine{}), more...)
+	}
+	m.hostNotice(title, details)
+}
+
+// resultMore are the lines of a result below its note: the error, the check, a warning and the output kept.
+func (m *Model) resultMore(r hostReport, a hostAsk) []kittui.DialogLine {
+	t := m.text
 	var more []kittui.DialogLine
 	if r.Error != "" {
 		more = append(more, kittui.DialogLine{Text: r.Error, Style: kittui.StyleWarn})
@@ -233,11 +254,24 @@ func (m *Model) hostResult(r hostReport, a hostAsk) {
 	if a.self && r.Result == hostchange.ResultApplied && m.euid() != 0 {
 		more = append(more, kittui.DialogLine{Text: t.Lookup(textHostRegroup), Style: kittui.StyleWarn})
 	}
-	details := []kittui.DialogLine{note}
-	if len(more) > 0 {
-		details = append(append(details, kittui.DialogLine{}), more...)
+	if a.output != nil {
+		more = append(more, outputLines(a.output.String())...)
 	}
-	m.hostNotice(title, details)
+	return more
+}
+
+// maxOutputLines bounds the lines of the output a result shows: the last ones, where a command reports its findings.
+const maxOutputLines = 12
+
+// outputLines are the last lines of what a command wrote, without colours and control characters, cut to fit a dialog.
+func outputLines(out string) []kittui.DialogLine {
+	var lines []kittui.DialogLine
+	for _, l := range strings.Split(out, "\n") {
+		if l = strings.TrimRight(ansi.Strip(l), " \r"); strings.TrimSpace(l) != "" {
+			lines = append(lines, kittui.DialogLine{Prefix: "  ", Text: kittui.Escape(ansi.Truncate(l, 200, "…")), Style: kittui.StyleHint})
+		}
+	}
+	return lines[max(len(lines)-maxOutputLines, 0):]
 }
 
 // hostNotice shows a calm message about a run through sudo.
