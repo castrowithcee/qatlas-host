@@ -602,7 +602,8 @@ sw_event_listed() {
 
 # scenario_security_watch proves the security watch of the host service after the update. The watch looks once a
 # minute, and its first look only learns the logins there are, so a login that falls into that look raises nothing:
-# each try logs in from another address of the loopback range (a login from there is no reason to leave it out) and
+# each try logs in from another address of the loopback range, bound with -b since the kernel would pick 127.0.0.1 as
+# the source (a login from loopback is no reason to leave it out), and
 # waits for the report, and the third try without one fails. The report shows in host security show without root and
 # on the page Unusual activity, whose key marks the origin as known after the question with the exact sudo command.
 scenario_security_watch() {
@@ -622,7 +623,7 @@ scenario_security_watch() {
 	sw_try=1 sw_addr=
 	while :; do
 		sw_addr=127.0.0.$((sw_try + 1))
-		as_admin "ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o IdentitiesOnly=yes -i /home/$admin/.ssh/id_ed25519 $sw_user@$sw_addr true" ||
+		as_admin "ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o IdentitiesOnly=yes -b $sw_addr -i /home/$admin/.ssh/id_ed25519 $sw_user@$sw_addr true" ||
 			fail "the SSH login of $sw_user from $sw_addr failed"
 		# A subshell: wait_for ends the shell it runs in when the report stays away.
 		if (wait_for "the report of the login from $sw_addr" 75 sw_event_listed "$sw_user" "$sw_addr") 2>/dev/null; then
