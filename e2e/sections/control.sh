@@ -7,6 +7,8 @@
 # time and a token past its end fail with a clear message and add no pairing. After a restart of the host service
 # the expired invitation is gone from the key file, written by the root helper in the sandbox of its unit. Both
 # action logs name the id, and neither they nor the journals ever hold the token or a key.
+# The station swaps its key with sudo qhost control rekey: the first host reports it swapped, rejects the old key,
+# answers with the new one, and both action logs name the id without a key.
 # The other way round, the first host is the control station: the second host invites, the first redeems the token,
 # lists nothing while the purpose area control is off, turns it on and lists the second host as reachable with its
 # version and the readings it has no question for as not available. After the second host removed the station, the
@@ -16,10 +18,10 @@
 # The second host runs only for this section, without the volumes of the first host.
 # Sourced by run.sh; defines only functions and constants.
 
-# station_ssh runs ssh on the second host with the permanent key of its instance, to the first host, and reads the
-# question from standard input.
+# station_ssh runs ssh on the second host with the permanent key of its instance, or the key file $station_key, to
+# the first host, and reads the question from standard input.
 station_ssh() {
-	docker exec -i "$cp_station" ssh -i /tmp/e2e-instance-key -o BatchMode=yes -o IdentitiesOnly=yes \
+	docker exec -i "$cp_station" ssh -i "${station_key:-/tmp/e2e-instance-key}" -o BatchMode=yes -o IdentitiesOnly=yes \
 		-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10 "qhost-control@$host" "$@"
 }
 
@@ -150,6 +152,33 @@ scenario_control_pairing() {
 		if station_leak "$c"; then fail "the log or the journal of $c holds a token or a key"; fi
 	done
 
+	step 'the second host swaps its key: the first host is swapped, rejects the old key and answers with the new one'
+	docker exec "$cp_station" cp -p /tmp/e2e-instance-key /tmp/e2e-old-key || fail 'cannot keep the old key of the second host'
+	out=$(docker exec -u "$admin" "$cp_station" sh -c 'sudo qhost control rekey --confirm --output json 2>"$0"' "/tmp/e2e-rekey.err") ||
+		fail "the key swap failed: $out $(docker exec "$cp_station" cat /tmp/e2e-rekey.err)"
+	[ "$(printf '%s' "$out" | jq -r --arg id "$cp_id" '[.. | objects | select(.station? == $id)] | first | .result')" = swapped ] ||
+		fail "the key swap does not report the first host as swapped: $out"
+	out=$(printf '{"v":1,"question":"status"}\n' | (station_key=/tmp/e2e-old-key; station_ssh) 2>&1) && fail "the first host accepted the old key: $out"
+	printf '%s' "$out" | grep -q 'Permission denied' || fail "the first host did not reject the old key: $out"
+	docker exec "$cp_station" cat /var/lib/qhost/control-key.json | jq -r .private_key |
+		docker exec -i "$cp_station" sh -ec 'umask 077; cat >/tmp/e2e-instance-key' || fail 'cannot read the new key of the second host'
+	new_pub=$(docker exec "$cp_station" ssh-keygen -yf /tmp/e2e-instance-key | cut -d ' ' -f 2)
+	[ -n "$new_pub" ] && [ "$new_pub" != "$station_pub" ] || fail 'the second host kept its key'
+	printf '%s\n' "$new_pub" >>"$work/control-secrets"
+	wait_for 'the first host to answer the second with the new key' 20 station_runs status
+	station_lines | grep -qF "control serve $cp_id\" ssh-ed25519 $new_pub" || fail 'the line of the station lacks the new key'
+	if station_lines | grep -qF "$station_pub"; then fail 'the key file still holds the old key'; fi
+	station_fp=$(docker exec "$cp_station" ssh-keygen -yf /tmp/e2e-instance-key | docker exec -i "$cp_station" ssh-keygen -lf - | cut -d ' ' -f 2)
+	out=$(as_admin 'qhost --output json control list' | tr -d ' \n')
+	printf '%s' "$out" | grep -qF "\"fingerprint\":\"$station_fp\"" || fail "the list lacks the new fingerprint $station_fp: $out"
+	as_admin 'qhost --output json audit --action control.rekey --limit 100' | tr -d ' \n' | grep -q "\"station\":\"$cp_id\"" ||
+		fail 'the action log of the first host does not name the key swap'
+	docker exec "$cp_station" qhost --output json audit --action control.rekey --limit 100 | tr -d ' \n' | grep -q "\"station\":\"$cp_id\"" ||
+		fail 'the action log of the second host does not name the key swap'
+	for c in "$cp_station" "$host"; do
+		if station_leak "$c"; then fail "the log or the journal of $c holds a key after the swap"; fi
+	done
+
 	step 'with the area control off the first host lists nothing, the second host invites and the first redeems the token'
 	cs_id=e2e-hosts
 	out=$(docker exec -u "$admin" "$host" sh -c 'qhost control hosts --output json 2>&1') || fail "control hosts failed: $out"
@@ -190,5 +219,5 @@ scenario_control_pairing() {
 	out=$(as_admin "sudo qhost control remove $cp_id --confirm 2>&1") || fail "remove failed: $out"
 	rm -f "$work/control-secrets" "$work/invite.err"
 	docker exec "$host" systemctl stop qhost
-	log "scenario: the station $cp_id paired once by token, asked over SSH, a second and an expired token failed, the sweep cleared the expired line"
+	log "scenario: the station $cp_id paired once by token, asked over SSH, swapped its key, a second and an expired token failed, the sweep cleared the expired line"
 }

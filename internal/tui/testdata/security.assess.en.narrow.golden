@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host[Security]Backups Monitoring Software Deployment Platform        
+  (Assessment)  SSH   Firewall   Unusual activity                               
+────────────────────────────────────────────────────────────────────────────────
+                                                       [ a accept ] [ F fix it ]
+╭─ Assessment ─────────────────────────────────────────────── score 50 of 100 ─╮
+│ Open: 1 critical, 1 important, 0 notes                                       │
+│ Checked 2026-01-02 10:05, with root                                          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+      FINDING                    FIX OR REASON                                  
+      ──────────────────────────────────────────────────────                    
+  ▾ Critical                                                                    
+>     SSH login with a password  can be fixed here                              
+  ▾ Important                                                                   
+      restart needed             can be fixed here                              
+  ▾ Accepted                                                                    
+      nothing bans attackers     demo host sits behind a VPN                    
+╭─ SSH login with a password ─────────────────────────────────────── critical ─╮
+│ Anyone on the internet can try passwords against your SSH login day and      │
+│ night. Keys cannot be guessed that way.                                      │
+│ Fix: qhost runs the host change ssh.harden with sudo, after you confirm. You │
+│ can undo it in Host > Changes.                                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose

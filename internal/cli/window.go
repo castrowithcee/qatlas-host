@@ -193,13 +193,10 @@ func changeHostWindow(ctx context.Context, a control.WindowSetArgs) (window.Wind
 		return window.Window{}, &cli.Failure{Code: output.CodeRuntime, Message: "the host window was not changed: " + err.Error(),
 			NextStep: hostWindowNextStep(err, "run the command again"), Cause: err}
 	}
-	// The deployment place moved the whole schedule, so the timer of the automatic updates moves with it.
+	// The deployment place moved the whole schedule, so the timers of the backup and the automatic updates move with it.
 	s, _, err := schedule.Read(schedulePaths())
 	if err == nil {
-		var attempted bool
-		if attempted, err = moveHostUpdates(ctx, s); attempted {
-			_ = recordLocalCtx(ctx, control.LocalScheduleUpdates, err)
-		}
+		err = moveTimers(ctx, s, func(action string, err error) { _ = recordLocalCtx(ctx, action, err) })
 	}
 	if err != nil {
 		return window.Window{}, &cli.Failure{Code: output.CodeRuntime, Message: err.Error(),

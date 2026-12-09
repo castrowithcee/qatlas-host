@@ -70,6 +70,10 @@ const (
 	EventAdminAdded     = "admin-added"
 	EventSSHKeyAdded    = "ssh-key-added"
 	EventPortOpened     = "port-opened"
+	// EventBackupFailed is a run of the regular backup that did not end well, sent at once. EventBackupDone is one
+	// that did, collected with the other events. Both come from the host service, once for each result.
+	EventBackupFailed = "backup-failed"
+	EventBackupDone   = "backup-done"
 	// EventResourceWarning is a resource of the host that ran low for its hold time, or a disk forecast to fill up
 	// soon, and EventResourceCritical one that ran critically low. EventResourceResolved ends the situation of its
 	// subject. A critical one is sent at once, see urgentEvents; the others are collected.
@@ -113,7 +117,7 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
 var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
-	EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened,
+	EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBackupFailed, EventBackupDone,
 	EventResourceWarning, EventResourceCritical, EventResourceResolved)
 
 // The security of an SMTP channel.

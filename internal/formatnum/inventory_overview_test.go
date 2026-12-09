@@ -53,6 +53,7 @@ var overview = map[string]struct {
 	".qatlas/qhost/<stack>.yaml (format 1, read and upgraded)":                          {Reason: "the settings of a stack live in its stack folder, not in a state folder"},
 	"reboot-notified (host service)":                                                    {Reason: "one boot ID, a marker that holds no data to size or trim"},
 	"host-alerts.json (host service)":                                                   {Reason: "the services reported as failed and the second of the last kill, a few lines that no list or storage view shows"},
+	"backup-notified.json (host service)":                                               {Reason: "the end of the last backup result reported, one number that no list or storage view shows"},
 	"resource-alerts.json":                                                              {Reason: "the thresholds of the resource alerts, a few numbers that the commands show, not a store to size or trim"},
 	"resource-alerts-state.json":                                                        {Reason: "the situations already reported, a few lines that no list or storage view shows"},
 	"journal/<id>.json":                                                                 {Reason: "the journal is below /var/lib/qhost-host, root 0700, which no service may read"},

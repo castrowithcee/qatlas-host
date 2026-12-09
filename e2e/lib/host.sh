@@ -11,7 +11,8 @@ release_template=$instance_service@.service
 # release carries the recipe for it; no other build does.
 test_recipe_package=qhost-e2e-recipe
 # test_stack_image is the image of the container test recipe: a small one from the registry of the environment.
-test_stack_image=registry.$domain/demo/app:1.0.0
+# selinux-vm.sh sources this file without $domain and installs no recipe, so there it names no reachable registry.
+test_stack_image=registry.${domain:-}/demo/app:1.0.0
 
 known_hosts_sum() {
 	docker exec "$host" sh -c 'sha256sum /var/lib/qhost-deploy/known_hosts 2>/dev/null || echo none'

@@ -9,11 +9,11 @@ import (
 	"time"
 )
 
-func TestHostChannelOfFormat5GetsTheResourceEventsOnUpdate(t *testing.T) {
+func TestHostChannelOfFormat6GetsTheResourceEventsOnUpdate(t *testing.T) {
 	dir := t.TempDir()
 	old := strings.Replace(oldAll, "]", `,"reboot-required","change-taken-back","oom-killed","service-failed","service-recovered",`+
-		`"login-new-origin","login-root","login-failures","admin-added","ssh-key-added","port-opened"]`, 1)
-	doc := strings.Replace(channelsDoc("5"), oldAll, old, 1)
+		`"login-new-origin","login-root","login-failures","admin-added","ssh-key-added","port-opened","backup-failed","backup-done"]`, 1)
+	doc := strings.Replace(channelsDoc("6"), oldAll, old, 1)
 	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(doc), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -30,7 +30,7 @@ func TestHostChannelOfFormat5GetsTheResourceEventsOnUpdate(t *testing.T) {
 }
 
 func TestOnlyCriticalResourceEventsAreUrgentAndOnlyForChannelsOfTheHost(t *testing.T) {
-	for _, e := range format6Events {
+	for _, e := range format7Events {
 		if slices.Contains(urgentEvents, e) != (e == EventResourceCritical) || slices.Contains(AllEvents, e) || !slices.Contains(HostEvents, e) {
 			t.Errorf("%s: urgent %v, instance %v, host %v", e, slices.Contains(urgentEvents, e), slices.Contains(AllEvents, e), slices.Contains(HostEvents, e))
 		}

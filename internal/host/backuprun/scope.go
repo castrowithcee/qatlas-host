@@ -1,0 +1,49 @@
+package backuprun
+
+import "slices"
+
+// DefaultInclude is what every regular backup saves: enough to build the host again on a fresh server, whose
+// system comes from its installation. The state of qhost is its own state, that of every deploy service (with *,
+// so a rootless instance added later is saved too) and the journal of the changes of the host; its configuration
+// lies in /etc. A path that does not exist on the host is left out of the run.
+var DefaultInclude = []string{
+	"/etc", "/home", "/root", "/srv", "/opt", "/var/lib/docker/volumes",
+	"/var/lib/qhost", "/var/lib/qhost-deploy*", "/var/lib/qhost-host/journal",
+}
+
+// metricsDB is the history database of the host service, written while the backup runs. The backup leaves the
+// live file out and saves a copy that the service unit makes first (see the scripts). It is hostservice.MetricsFile
+// in the state folder of the host service.
+const metricsDB = "/var/lib/qhost/metrics.db"
+
+// machineKey is the machine key of the vault (hostvault.MachineKeyPath, which the host part cannot import; a test of
+// the command surface holds them together).
+const machineKey = "/var/lib/qhost-host/vault/machine-key"
+
+// FixedExclude is left out of every regular backup, whatever a person adds: the machine key of the vault, which
+// must not leave the host next to the vault it opens, the backups of the stacks before an update, which stay local,
+// the live history database, of which a consistent copy is saved, and the caches of the users. Folders marked
+// with a CACHEDIR.TAG are left out as well (restic --exclude-caches).
+var FixedExclude = []string{
+	machineKey,
+	"/var/lib/qhost-deploy*/backups",
+	metricsDB, metricsDB + "-wal", metricsDB + "-shm",
+	"/home/*/.cache", "/root/.cache",
+}
+
+// IncludeAll is everything the backup saves: the default scope and the paths a person added.
+func (s Settings) IncludeAll() []string { return append(slices.Clone(DefaultInclude), s.Include...) }
+
+// ExcludeAll is everything the backup leaves out: the fixed exclusions and the patterns a person added.
+func (s Settings) ExcludeAll() []string { return append(slices.Clone(FixedExclude), s.Exclude...) }
+
+// packageLists are the commands that print the installed packages, by package manager (pkgmgr): the list goes into
+// every backup, so the packages can be installed again on a fresh server. dpkg --set-selections reads the first.
+var packageLists = map[string][]string{
+	"apt": {"dpkg", "--get-selections"},
+	"dnf": {"rpm", "--query", "--all"},
+}
+
+// PackageList is the command that lists the installed packages with the package manager of that name, nil when
+// there is none for it.
+func PackageList(backend string) []string { return slices.Clone(packageLists[backend]) }

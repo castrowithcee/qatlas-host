@@ -13,7 +13,7 @@ import (
 )
 
 // formResources is the form of one rule of the page Alerts, or of the forecast.
-const formResources formKind = formFwClose + 1
+const formResources formKind = formAssessReason + 1
 
 const (
 	fieldResWarning  = "warning"

@@ -165,6 +165,8 @@ const (
 	textEventAdminAdded       kittui.TextID = "event.adminadded"
 	textEventSSHKeyAdded      kittui.TextID = "event.sshkeyadded"
 	textEventPortOpened       kittui.TextID = "event.portopened"
+	textEventBackupFailed     kittui.TextID = "event.backupfailed"
+	textEventBackupDone       kittui.TextID = "event.backupdone"
 	textEventResourceWarning  kittui.TextID = "event.resourcewarning"
 	textEventResourceCritical kittui.TextID = "event.resourcecritical"
 	textEventResourceResolved kittui.TextID = "event.resourceresolved"
@@ -482,6 +484,8 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventAdminAdded:       "admin-added",
 		textEventSSHKeyAdded:      "ssh-key-added",
 		textEventPortOpened:       "port-opened",
+		textEventBackupFailed:     "backup-failed",
+		textEventBackupDone:       "backup-done",
 		textEventResourceWarning:  "resource-warning",
 		textEventResourceCritical: "resource-critical",
 		textEventResourceResolved: "resource-resolved",
@@ -802,6 +806,8 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventAdminAdded:       "admin-added (neuer Administrator)",
 		textEventSSHKeyAdded:      "ssh-key-added (neuer SSH-Schlüssel)",
 		textEventPortOpened:       "port-opened (neuer offener Port)",
+		textEventBackupFailed:     "backup-failed (Backup fehlgeschlagen)",
+		textEventBackupDone:       "backup-done (Backup erledigt)",
 		textEventResourceWarning:  "resource-warning (Platz, Speicher oder Last wird knapp)",
 		textEventResourceCritical: "resource-critical (Platz, Speicher oder Last ist kritisch)",
 		textEventResourceResolved: "resource-resolved (Lage ist vorbei)",

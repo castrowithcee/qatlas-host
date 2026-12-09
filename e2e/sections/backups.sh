@@ -80,7 +80,7 @@ bt_tui_wait() {
 # bt_tui_target leads the focus of the interface into the list of the targets and waits for its cursor row, so the
 # keys act on the marked target.
 bt_tui_target() {
-	tui_area backups
+	tui_area backups/targets
 	tui_cursor_shown
 }
 
@@ -110,7 +110,7 @@ scenario_backup_target_tui() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area backups
+	tui_area backups/targets
 	tui_wait 'No target yet. Add one to start.' 15
 	tui_send n
 	tui_wait 'New backup target' 10
@@ -214,6 +214,26 @@ bt_sftp_add() {
 	tui_wait 'Type the last group of the key' 30
 }
 
+# bt_sftp_key_make makes the SSH key of root for the SFTP target on the git platform, adds its public key there and
+# checks that e2e-backup reaches the platform over SFTP; the folder bt_sftp_path starts empty.
+bt_sftp_key_make() {
+	docker exec "$host" sh -ec "rm -f $bt_ssh_key $bt_ssh_key.pub; ssh-keygen -q -t ed25519 -N '' -C e2e-backup-target -f $bt_ssh_key" ||
+		fail 'cannot make the SSH key of the SFTP target'
+	docker exec "$host" cat "$bt_ssh_key.pub" | docker exec -i "$prefix-git" sh -c 'cat >>/srv/git/.ssh/authorized_keys' ||
+		fail 'cannot add the SSH key to the git platform'
+	docker exec "$prefix-git" rm -rf "$bt_sftp_path" "$bt_sftp_path.gone"
+	out=$(printf 'pwd\n' | docker exec -i "$host" sftp -q -b - -i "$bt_ssh_key" -o BatchMode=yes -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null "e2e-backup@git.$domain" 2>&1) || fail "the git platform does not serve SFTP to e2e-backup: $out"
+}
+
+# bt_sftp_key_drop takes the public key and the repository off the git platform and the key and the host key of the
+# git platform off the host.
+bt_sftp_key_drop() {
+	docker exec "$prefix-git" sh -ec "k=/srv/git/.ssh/authorized_keys; grep -v ' e2e-backup-target\$' \$k >/tmp/k; cat /tmp/k >\$k; rm -f /tmp/k; rm -rf $bt_sftp_path $bt_sftp_path.gone" ||
+		fail 'cannot take the SSH key off the git platform'
+	docker exec "$host" sh -c "rm -f $bt_ssh_key $bt_ssh_key.pub; ssh-keygen -R git.$domain -f /root/.ssh/known_hosts >/dev/null 2>&1; true"
+}
+
 # scenario_backup_target_sftp proves the command line with an SFTP target on the git platform; see the head of the
 # section. The SSH key is made for the scenario and its public key taken off the git platform again at the end.
 scenario_backup_target_sftp() {
@@ -221,13 +241,7 @@ scenario_backup_target_sftp() {
 	: >"$tui_log"
 
 	step 'an SSH key made for the scenario reaches the git platform as e2e-backup over SFTP'
-	docker exec "$host" sh -ec "rm -f $bt_ssh_key $bt_ssh_key.pub; ssh-keygen -q -t ed25519 -N '' -C e2e-backup-target -f $bt_ssh_key" ||
-		fail 'cannot make the SSH key of the SFTP target'
-	docker exec "$host" cat "$bt_ssh_key.pub" | docker exec -i "$prefix-git" sh -c 'cat >>/srv/git/.ssh/authorized_keys' ||
-		fail 'cannot add the SSH key to the git platform'
-	docker exec "$prefix-git" rm -rf "$bt_sftp_path"
-	out=$(printf 'pwd\n' | docker exec -i "$host" sftp -q -b - -i "$bt_ssh_key" -o BatchMode=yes -o StrictHostKeyChecking=no \
-		-o UserKnownHostsFile=/dev/null "e2e-backup@git.$domain" 2>&1) || fail "the git platform does not serve SFTP to e2e-backup: $out"
+	bt_sftp_key_make
 
 	step 'backup target add in a terminal shows the key once, and a wrong last group sets up nothing'
 	bt_sftp_add
@@ -281,8 +295,120 @@ scenario_backup_target_sftp() {
 	bt_secret_absent "$bt_key2" 'the key of e2e-sftp'
 
 	step 'the SSH key, the repository and the host key in the known hosts of root are put back'
-	docker exec "$prefix-git" sh -ec "k=/srv/git/.ssh/authorized_keys; grep -v ' e2e-backup-target\$' \$k >/tmp/k; cat /tmp/k >\$k; rm -f /tmp/k; rm -rf $bt_sftp_path" ||
-		fail 'cannot take the SSH key off the git platform'
-	docker exec "$host" sh -c "rm -f $bt_ssh_key $bt_ssh_key.pub; ssh-keygen -R git.$domain -f /root/.ssh/known_hosts >/dev/null 2>&1; true"
+	bt_sftp_key_drop
 	log "scenario: the command line set up, checked, showed and removed the SFTP target e2e-sftp"
+}
+
+# br_repo is the folder of the local target of the regular backup, outside the scope of the backup, so the backup
+# does not save its own repository.
+br_repo=/mnt/e2e-backups-regular
+
+# br_marker_etc and br_marker_stack are files the run of the regular backup must save and leave out: one in /etc and
+# one in a folder backups of a deploy state, which stays local.
+br_marker_etc=/etc/e2e-regular-backup-marker
+br_marker_stack=/var/lib/qhost-deploy/backups/e2e-regular-backup-marker
+
+# br_status prints the state of the regular backup as qhost backup status shows it to the administrator without sudo,
+# as compact JSON.
+br_status() {
+	as_admin 'qhost --output json backup status 2>/dev/null' | jq -c '[.. | objects | select(has("last_result"))][0] // empty'
+}
+
+# br_result_is succeeds when the last result of the regular backup is $1 (ok or failed) and ended at another time than
+# $2.
+br_result_is() {
+	br_st=$(br_status) && [ "$(printf '%s' "$br_st" | jq -r .last_result)" = "$1" ] &&
+		[ "$(printf '%s' "$br_st" | jq -r .last_finished)" != "$2" ]
+}
+
+# br_finished prints when the last run of the regular backup ended, or nothing.
+br_finished() {
+	br_status | jq -r '.last_finished // empty'
+}
+
+# br_run starts the regular backup out of its place with sudo and waits up to $2 seconds for a new result $1.
+br_run() {
+	br_before=$(br_finished)
+	out=$(as_admin 'sudo qhost backup run --confirm 2>&1') || fail "backup run failed: $out"
+	wait_for "a new $1 result of the regular backup" "$2" br_result_is "$1" "$br_before"
+}
+
+# br_in_snapshot succeeds when the newest snapshot of the regular backup holds the path $1. restic runs as root on the
+# host with the key $br_key, which the scenario saved when it set the target up.
+br_in_snapshot() {
+	docker exec -e RESTIC_PASSWORD="$br_key" "$host" restic --no-cache -r "$br_repo" ls --tag qhost latest 2>/dev/null | grep -qxF -- "$1"
+}
+
+# scenario_backup_regular proves the regular backup with a folder on the host as target. backup enable writes the timer
+# and the unit, backup run starts the unit, and its result shows as a snapshot with a file of /etc in it and without the
+# machine key of the vault and the files below a folder backups of a deploy state. A repository that is gone fails the
+# next run, whose result the webhook receiver hears of at once as backup-failed. With the repository back a run ends
+# well again, so the state the sections after this one see is a regular backup that works and no warning. The backup
+# stays switched on and its target stays: the section uninstall proves that the removal takes the timer and keeps the
+# repository, and puts the rest of this back.
+scenario_backup_regular() {
+	tui_log=$work/backup-regular-screens.log
+	: >"$tui_log"
+
+	step 'a target in a folder on the host is set up in a terminal with its key'
+	docker exec "$host" restic version >/dev/null 2>&1 || fail 'restic is not installed; scenario_backup_target_tui installs it'
+	docker exec "$host" rm -rf "$br_repo" "$br_repo.gone"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost backup target add e2e-regular local path=$br_repo --confirm; echo add-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for backup target add'
+	tui_wait 'Type the last group of the key' 30
+	br_key=$(bt_key_on_screen)
+	[ -n "$br_key" ] || fail "backup target add shows no key of the backups: $(tui_screen)"
+	tui_type "${br_key##*-}"
+	tui_send Enter
+	tui_wait 'add-exit=' 120
+	tui_has 'add-exit=0' || fail "backup target add failed: $(tui_screen)"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" test -f "$br_repo/config" || fail "restic init created no repository in $br_repo"
+
+	step 'without sudo or --confirm backup enable changes nothing, with both it writes the timer and the unit'
+	if as_admin 'qhost backup enable e2e-regular --confirm 2>&1'; then fail 'backup enable without sudo succeeded'; fi
+	out=$(as_admin 'sudo qhost backup enable e2e-regular 2>&1') && fail "backup enable without --confirm succeeded: $out"
+	docker exec "$host" test ! -e /etc/systemd/system/qhost-backup.timer || fail 'a refused backup enable wrote the timer'
+	out=$(as_admin 'sudo qhost backup enable e2e-regular --confirm 2>&1') || fail "backup enable failed: $out"
+	for f in qhost-backup.service qhost-backup.timer; do
+		docker exec "$host" test -f "/etc/systemd/system/$f" || fail "backup enable wrote no $f: $out"
+	done
+	docker exec "$host" grep -qx "ReadWritePaths=-$br_repo" /etc/systemd/system/qhost-backup.service || fail "the unit does not let the run write $br_repo"
+	docker exec "$host" systemctl is-enabled --quiet qhost-backup.timer || fail 'the timer of the regular backup is not enabled'
+	[ "$(docker exec "$host" systemctl is-active qhost-backup.timer)" = active ] || fail 'the timer of the regular backup is not active'
+	[ "$(docker exec "$host" stat -c %U:%G:%a /etc/qhost/backup-regular.json)" = root:qhost:640 ] || fail 'the settings of the regular backup are not root:qhost 640'
+	br_status | jq -e '.enabled == true and .target == "e2e-regular"' >/dev/null || fail "backup status does not show the backup on for e2e-regular: $(br_status)"
+
+	step 'a channel of the host hears of both events of the backup'
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add br-hook --type webhook --events backup-failed,backup-done) || fail "notify add br-hook failed: $out"
+
+	step 'backup run saves the scope: the result and a snapshot show, a file of /etc is in it, the excluded paths are not'
+	docker exec "$host" sh -ec "printf 'saved\n' >$br_marker_etc; mkdir -p ${br_marker_stack%/*}; printf 'left out\n' >$br_marker_stack" ||
+		fail 'cannot make the files of the scenario'
+	br_run ok 240
+	br_status | jq -e '.last_result == "ok" and .last_failed_step == ""' >/dev/null || fail "backup status does not show a run that ended well: $(br_status)"
+	out=$(as_admin 'qhost --output json backup snapshots 2>/dev/null') || fail "backup snapshots failed: $out"
+	[ "$(printf '%s' "$out" | jq '[.. | objects | select(has("id"))] | length')" -ge 1 ] || fail "backup snapshots shows no snapshot: $out"
+	br_in_snapshot "$br_marker_etc" || fail "the snapshot does not hold $br_marker_etc"
+	br_in_snapshot /etc/hostname || fail 'the snapshot does not hold /etc/hostname'
+	br_in_snapshot /var/lib/qhost-host/vault/machine-key && fail 'the snapshot holds the machine key of the vault'
+	br_in_snapshot "$br_marker_stack" && fail "the snapshot holds $br_marker_stack, below a folder backups"
+	br_in_snapshot /var/lib/qhost/metrics.db && fail 'the snapshot holds the live history database'
+	docker exec "$host" sh -c "rm -f $br_marker_etc $br_marker_stack; rmdir ${br_marker_stack%/*} ${br_marker_stack%/*/*} 2>/dev/null; true"
+
+	step 'a repository that is gone fails the next run, which the receiver hears of at once as backup-failed'
+	docker exec "$host" mv "$br_repo" "$br_repo.gone" || fail 'cannot move the repository away'
+	br_run failed 180
+	br_status | jq -e '.last_result == "failed" and .last_failed_step == "backup"' >/dev/null || fail "backup status does not show the failed step backup: $(br_status)"
+	wait_for 'the webhook for the failed backup' 150 hook_has /notify backup-failed '\"target\":\"e2e-regular\"'
+
+	step 'with the repository back a run ends well again and the Overview has no warning left'
+	docker exec "$host" sh -c "test ! -e $br_repo && mv $br_repo.gone $br_repo" || fail 'cannot move the repository back'
+	br_run ok 240
+	br_status | jq -e '.notice == ""' >/dev/null || fail "backup status warns after a good run: $(br_status)"
+	out=$(qd notify remove br-hook --yes) || fail "notify remove br-hook failed: $out"
+	log 'scenario: the regular backup saved the scope to e2e-regular without the excluded paths, a lost repository made backup-failed, and it works and stays switched on'
 }
