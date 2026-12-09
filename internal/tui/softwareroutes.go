@@ -58,7 +58,7 @@ func (m *Model) submitSoftwareForm(f *settingsForm, v map[kittui.FieldID]kittui.
 func (m *Model) routesShown() bool { return m.area == areaSoftware && m.sw.page == swRoutes }
 
 // formRoute is the form that adds a route.
-const formRoute formKind = formAssessReason + 1
+const formRoute formKind = formResources + 1
 
 const (
 	fieldRtDomain  = "domain"

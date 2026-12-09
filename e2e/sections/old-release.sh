@@ -251,7 +251,7 @@ $hook_signing_value
 " notify add oldupdates --type webhook --events update-available) || fail "notify add oldupdates of $old_release failed: $out"
 	qd notify list | grep -q '^oldupdates ' || fail "notify list of $old_release does not show oldupdates: $(qd notify list)"
 
-	step "$old_release gets a webhook channel without events, which the update must give the events of the host, the backup events too"
+	step "$old_release gets a webhook channel without events, which the update must give the events of the host, the backup and security events too"
 	out=$(qd_in "$hook_url
 $hook_signing_value
 " notify add oldall --type webhook) || fail "notify add oldall of $old_release failed: $out"
@@ -529,9 +529,12 @@ or_notify_host() {
 		printf '%s\n' "$out" | grep -q "^$name " || fail "the host has no channel $name after the update: $out"
 	done
 	printf '%s\n' "$out" | grep '^oldhook ' | grep -q 'failed' || fail "the channel oldhook of the host lost failed: $out"
-	for ev in backup-failed backup-done; do
+	for ev in backup-failed backup-done security-alert security-finding; do
 		printf '%s\n' "$out" | grep '^oldall ' | grep -q -- "$ev" || fail "the channel oldall of the host, which had every event, has no $ev after the update: $out"
 		if printf '%s\n' "$out" | grep '^oldhook ' | grep -q -- "$ev"; then fail "the channel oldhook of the host, which chose failed, got $ev: $out"; fi
+	done
+	for name in oldhook oldall; do
+		printf '%s\n' "$out" | grep "^$name " | grep -qw weekly || fail "the channel $name of the host has no weekly security report after the update: $out"
 	done
 	# oldall has the address of oldhook; it goes now, so the later not-ready check sees one delivery.
 	qd notify remove oldall --yes >/dev/null || fail 'notify remove oldall of the host failed'

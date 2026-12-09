@@ -38,7 +38,7 @@ var (
 	// digest_wait stays in the schema of set because older callers send it; the service ignores it.
 	notifySetArg = object([]string{"name"}, props{"name": str(), "events": strList(), "host": str(), "port": integer(), "security": str(),
 		"user": str(), "from": str(), "to": strList(), "chat_id": str(), "base_url": str(), "send_logs": boolean(),
-		"digest_wait": integer(), "immediate_events": strList()})
+		"digest_wait": integer(), "immediate_events": strList(), "report": str()})
 )
 
 var entries = []Entry{
@@ -240,6 +240,14 @@ var entries = []Entry{
 		"host usage-history-settings set"),
 	hostCmd("usage.history.settings", ClassRead, "Show whether the history of the host load is on and how long each resolution is kept.", none,
 		"host usage-history-settings show"),
+	hostCmd("resource.alerts", ClassRead, "Show the scarce resources that are active now: disk space or inodes of a file system, memory with swap, CPU load, and disks forecast to fill up, each with level, since when, last value and threshold.", none,
+		"host resource-alerts"),
+	hostCmd("resource.alerts.settings", ClassRead, "Show the thresholds and hold times of the resource alerts and the disk forecast.", none,
+		"host resource-alert-settings show"),
+	hostCmd("resource.alerts.set", ClassChange, "Change the warning and critical thresholds and hold times (seconds, 0 to 86400) of disk, inodes, memory and load, and turn the disk forecast on or off and set its horizon (1 to 90 days). Absent fields keep their value.",
+		object(nil, props{"disk": ruleChange(), "inodes": ruleChange(), "memory": ruleChange(), "load": ruleChange(),
+			"forecast_enabled": boolean(), "forecast_horizon_days": integer()}),
+		"host resource-alert-settings set"),
 	hostCmd("control.redeem", ClassChange, "Couple this host as a control station to the host that made the token a person pasted: check its host key "+
 		"against the token, hand over the public key of this instance and keep the pairing. Answers address, port, id, role and host key.",
 		object([]string{"token"}, props{"token": str()}), "control redeem"),

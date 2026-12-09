@@ -58,6 +58,9 @@ type Runner struct {
 	// Vault is the vault of the host service for the secrets that recipe steps make on the host; nil where this
 	// program cannot reach the host service, and a step that needs it then refuses.
 	Vault RecipeVault
+	// LoginPort tells the port of the host that the SSH login of the caller came in on; Confirm needs it for a change
+	// of the SSH port only, and nil means it cannot be found.
+	LoginPort func() (int, error)
 	// Live receives the output of the commands of a plan that asks for it (Plan.Live) while they run; nil
 	// keeps the output out of sight, as for every other plan.
 	Live io.Writer

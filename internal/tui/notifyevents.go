@@ -26,4 +26,7 @@ var notifyEvents = []struct {
 	{control.NotifyEventLoginFailures, textEventLoginFailures}, {control.NotifyEventAdminAdded, textEventAdminAdded},
 	{control.NotifyEventSSHKeyAdded, textEventSSHKeyAdded}, {control.NotifyEventPortOpened, textEventPortOpened},
 	{control.NotifyEventBackupFailed, textEventBackupFailed}, {control.NotifyEventBackupDone, textEventBackupDone},
+	{control.NotifyEventResourceWarning, textEventResourceWarning}, {control.NotifyEventResourceCritical, textEventResourceCritical},
+	{control.NotifyEventResourceResolved, textEventResourceResolved},
+	{control.NotifyEventSecurityAlert, textEventSecurityAlert}, {control.NotifyEventSecurityFinding, textEventSecurityFinding},
 }

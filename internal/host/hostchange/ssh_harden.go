@@ -40,16 +40,37 @@ type SSHHost struct {
 	Env pkgmgr.Env
 	// Accounts must be privileged: it reads the authorized_keys files.
 	Accounts *hostadmin.Host
+	// LoginPort tells the port the SSH login of the caller came in on.
+	LoginPort func() (int, error)
+	// Changes lists the journal, where a change of the port may still wait for its confirmation.
+	Changes func() ([]Entry, error)
 }
 
 // DefaultSSHHost is the real host.
 func DefaultSSHHost() SSHHost {
-	return SSHHost{Env: pkgmgr.SystemEnv(), Accounts: hostadmin.NewHost(true)}
+	return SSHHost{Env: pkgmgr.SystemEnv(), Accounts: hostadmin.NewHost(true),
+		LoginPort: func() (int, error) { return LoginPort("/proc", os.Getpid()) },
+		Changes: func() ([]Entry, error) {
+			j, err := OpenJournal(DefaultJournalDir, 0)
+			if err != nil {
+				return nil, err
+			}
+			return j.List()
+		}}
 }
 
-// RegisterSSHActions adds the SSH action, reading the host through h.
+// RegisterSSHActions adds the SSH actions, reading the host through h.
 func RegisterSSHActions(r *Registry, h SSHHost) error {
-	return r.Register(Definition{ID: ActionSSHHarden, Plan: h.planHarden, Inverse: h.inverseHarden})
+	for _, d := range []Definition{
+		{ID: ActionSSHHarden, Plan: h.planHarden, Inverse: h.inverseHarden},
+		{ID: ActionSSHPort, Plan: h.planPort(false), Inverse: h.inversePort},
+		{ID: ActionSSHPortFinish, Plan: h.planPort(true), Inverse: h.inversePort},
+	} {
+		if err := r.Register(d); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // sshState is the journaled state: the drop-in before the change.
@@ -119,15 +140,8 @@ func (h SSHHost) planHarden(args []string, _ []byte) (Plan, error) {
 
 // refuseUnsafe refuses when the drop-in would not count or the admin who runs this could lock themselves out.
 func (h SSHHost) refuseUnsafe(ctx context.Context) error {
-	if _, err := os.Stat(h.Root + sshDropInDir); err != nil {
-		return Refusef("%s does not exist; qhost does not create it", sshDropInDir)
-	}
-	conf, err := os.ReadFile(h.Root + sshConfig)
-	if err != nil {
-		return Refusef("%s cannot be read: %v", sshConfig, err)
-	}
-	if !includesDropIn(string(conf)) {
-		return Refusef("%s does not include %s, so a drop-in there would have no effect", sshConfig, sshDropInDir)
+	if err := h.refuseNoDropIn(SSHDropIn); err != nil {
+		return err
 	}
 	actor := ActingUID(ctx)
 	if actor == 0 {
@@ -151,8 +165,24 @@ func (h SSHHost) refuseUnsafe(ctx context.Context) error {
 	return Refusef("the account that runs this (UID %d) is not a local user", actor)
 }
 
-// includesDropIn reports whether an Include line of the configuration covers the drop-in file.
-func includesDropIn(conf string) bool {
+// refuseNoDropIn refuses when the drop-in file at path would not count: its folder is missing or sshd_config does not
+// include it.
+func (h SSHHost) refuseNoDropIn(path string) error {
+	if _, err := os.Stat(h.Root + sshDropInDir); err != nil {
+		return Refusef("%s does not exist; qhost does not create it", sshDropInDir)
+	}
+	conf, err := os.ReadFile(h.Root + sshConfig)
+	if err != nil {
+		return Refusef("%s cannot be read: %v", sshConfig, err)
+	}
+	if !includesDropIn(string(conf), path) {
+		return Refusef("%s does not include %s, so a drop-in there would have no effect", sshConfig, sshDropInDir)
+	}
+	return nil
+}
+
+// includesDropIn reports whether an Include line of the configuration covers the drop-in file at path.
+func includesDropIn(conf, path string) bool {
 	for _, line := range strings.Split(conf, "\n") {
 		f := strings.Fields(line)
 		if len(f) < 2 || !strings.EqualFold(f[0], "Include") {
@@ -162,7 +192,7 @@ func includesDropIn(conf string) bool {
 			if !filepath.IsAbs(pattern) {
 				pattern = "/etc/ssh/" + pattern
 			}
-			if ok, _ := filepath.Match(pattern, SSHDropIn); ok {
+			if ok, _ := filepath.Match(pattern, path); ok {
 				return true
 			}
 		}

@@ -16,14 +16,13 @@ func newNotifySet(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var engine string
 	var sendLogs bool
 	cmd := &cobra.Command{
-		Use:   "set <name> [--events <list>] [--immediate-events <list>] [--send-logs[=false]] [type settings]",
+		Use:   "set <name> [--events <list>] [--immediate-events <list>] [--send-logs[=false]] [--report off|daily|weekly] [type settings]",
 		Short: "Change the settings of a notification channel; its secret parts stay as they are",
-		Long: "set changes the settings of an existing channel that are not secret: --events, --immediate-events,\n" +
-			"--send-logs and the settings of its type (smtp: --host, --port, --security, --from,\n" +
-			"--to and --user; telegram: --chat-id and --base-url). Only the flags given change something; a list\n" +
-			"replaces the whole stored list, and a setting cannot be cleared, only replaced. The result is checked like\n" +
-			"a new channel. When --events narrows the events and --immediate-events is not given, the immediate events\n" +
-			"the channel no longer receives are dropped.\n\n" +
+		Long: "set changes the settings of an existing channel that are not secret: --events, --immediate-events, --send-logs,\n" +
+			"--report (a channel of the host only) and the settings of its type (smtp: --host, --port, --security, --from, --to and\n" +
+			"--user; telegram: --chat-id and --base-url). Only the flags given change something; a list replaces the whole stored\n" +
+			"list, and a setting cannot be cleared, only replaced. The result is checked like a new channel. When --events narrows\n" +
+			"the events and --immediate-events is not given, the immediate events the channel no longer receives are dropped.\n\n" +
 			"The name, the type and the secret parts cannot be changed, and a user cannot be added to an smtp channel\n" +
 			"that has none, because its password cannot be set here: remove the channel and add it again.\n" +
 			"--send-logs=false turns the log lines off; see the warning in 'qhost notify add --help'.",
@@ -68,6 +67,7 @@ func newNotifySet(program *cobracli.Program, state *notRunning) *cobra.Command {
 	deprecatedDigestWait(f, &a.DigestWait)
 	f.StringSliceVar(&a.ImmediateEvents, "immediate-events", nil, "events sent at once, comma separated, among the events of the channel; replaces the list")
 	f.BoolVar(&sendLogs, "send-logs", false, "add the last container log lines to rolled-back and rollback-failed; --send-logs=false turns it off")
+	f.StringVar(&a.Report, "report", "", "host channels: how often the security report is sent, off, daily or weekly")
 	addEngineFlag(cmd, &engine, notifyEngineUsage, notifyEngineNote)
 	return cmd
 }
@@ -75,7 +75,7 @@ func newNotifySet(program *cobracli.Program, state *notRunning) *cobra.Command {
 // settingGiven tells whether any flag that changes a setting was given.
 func settingGiven(c *cobra.Command) bool {
 	for _, name := range []string{"events", "host", "port", "security", "user", "from", "to", "chat-id", "base-url",
-		"digest-wait", "immediate-events", "send-logs"} {
+		"digest-wait", "immediate-events", "send-logs", "report"} {
 		if c.Flags().Changed(name) {
 			return true
 		}

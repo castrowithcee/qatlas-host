@@ -4,9 +4,9 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                            [ $ vault ] [ d remove ] [ s send test ] [ e edit ] [ n add ]
     Vault: open. It encrypts the credentials of the host and opens by itself after a restart.                           
-  NAME       TYPE     EVENTS  TARGET                                                                                    
-  ──────────────────────────────────                                                                                    
-> host-hook  webhook  failed  -                                                                                         
+  NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
+  ──────────────────────────────────────────                                                                            
+> host-hook  webhook  failed  daily   -                                                                                 
                                                                                                                         
                                                                                                                         
                                                                                                                         

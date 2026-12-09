@@ -72,7 +72,7 @@ func newUninstallCommand(program *cobracli.Program) *cobra.Command {
 			"Each open order that would take a change of the journal back after its deadline has its timer qhost-revert-<id>.timer stopped, and that\n" +
 			"timer, its service, its link in timers.target.wants and its stamp in /var/lib/systemd/timers are deleted; these changes then stay.\n" +
 			"Where the webhook receiver is set up, it is stopped and disabled too, and its unit, /etc/tmpfiles.d/qhost-hook.conf and\n" +
-			"/run/qhost-hook are deleted; with --purge also /etc/qhost-hook and the user and group qhost-hook.",
+			"/run/qhost-hook are deleted; with --purge also /etc/qhost-hook and the user and group qhost-hook.\n" + uninstallFirewallHelp,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if uninstaller.euid() != 0 {
@@ -131,3 +131,7 @@ func emitUninstall(c *cobra.Command, program *cobracli.Program, purge bool, step
 		{Name: "steps", Value: steps},
 	}})
 }
+
+// uninstallFirewallHelp is the part of the help on the firewall for containers.
+const uninstallFirewallHelp = "Where the firewall for containers is on (see 'qhost help host-admin'), its block goes from /etc/ufw/after.rules and\n" +
+	"/etc/ufw/after6.rules, ufw is reloaded and the chain DOCKER-USER is emptied; the ports opened in ufw stay open."

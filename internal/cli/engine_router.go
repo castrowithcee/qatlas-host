@@ -358,6 +358,9 @@ func routeNotify(c *cobra.Command, engine string) error {
 		c.SetContext(withEngine(c.Context(), engineTarget{host: true}))
 		return nil
 	}
+	if err := reportNeedsHost(c); err != nil {
+		return err
+	}
 	return routeInstance(c, engine)
 }
 

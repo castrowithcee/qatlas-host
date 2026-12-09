@@ -114,9 +114,11 @@ type Report struct {
 	Active        bool       `json:"active"`
 	Rules         RulesState `json:"rules"`
 	DockerBackend string     `json:"docker_backend,omitempty"`
-	Ports         []Port     `json:"ports"`
-	Notes         []string   `json:"notes"`
-	Items         []Note     `json:"note_items"`
+	// ContainerFirewall is ContainersOn, ContainersOff or ContainersUnknown; empty when Docker is not installed.
+	ContainerFirewall string   `json:"container_firewall,omitempty"`
+	Ports             []Port   `json:"ports"`
+	Notes             []string `json:"notes"`
+	Items             []Note   `json:"note_items"`
 }
 
 // Read builds the report. containers are the running containers of the deploy services; nil when none could be
@@ -138,8 +140,8 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 	case RulesFailed:
 		r.AddNotes(Note{Code: NoteRulesFailed})
 	}
-	docker := dockerBackend(env.FS)
-	r.DockerBackend = docker
+	docker := hostfirewall.DockerBackend(env.FS)
+	r.DockerBackend, r.ContainerFirewall = docker, containerFirewall(env, d.kind, docker)
 	ports := hostPorts(env.FS, containers)
 	for i := range ports {
 		ports[i].Reach, ports[i].ReachNote = hostReach(ports[i], rs)
@@ -154,7 +156,7 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 	if d.kind != KindUFW && d.kind != KindNone {
 		kept, _, _ = hostfirewall.ReadReasons(env.FS)
 	}
-	var user userChain
+	var user dockerUser
 	if docker != "" && len(containers) > 0 {
 		user = readDockerUser(ctx, env, docker)
 	}

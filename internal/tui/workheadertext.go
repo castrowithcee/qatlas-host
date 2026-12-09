@@ -13,6 +13,7 @@ const (
 	textHeavyWindow    kittui.TextID = "heavy.window"
 	textHeavyBackup    kittui.TextID = "heavy.backup"
 	textHeavyUpdate    kittui.TextID = "heavy.host-update"
+	textHeavyReport    kittui.TextID = "heavy.report"
 	textHeavyOther     kittui.TextID = "heavy.other"
 	textWorkCount      kittui.TextID = "work.count"
 	textWorkNone       kittui.TextID = "work.none"
@@ -35,6 +36,7 @@ func hostWorkEnglish() map[kittui.TextID]string {
 		textHeavyWindow:    "another window",
 		textHeavyBackup:    "a backup",
 		textHeavyUpdate:    "a host update",
+		textHeavyReport:    "the security report",
 		textHeavyOther:     "another heavy task",
 		textWorkCount:      "%d running",
 		textWorkNone:       "Nothing is running.",
@@ -58,6 +60,7 @@ func hostWorkGerman() map[kittui.TextID]string {
 		textHeavyWindow:    "ein anderes Fenster",
 		textHeavyBackup:    "ein Backup",
 		textHeavyUpdate:    "ein Host-Update",
+		textHeavyReport:    "den Sicherheitsbericht",
 		textHeavyOther:     "eine andere aufwendige Aufgabe",
 		textWorkCount:      "%d laufend",
 		textWorkNone:       "Es läuft nichts.",

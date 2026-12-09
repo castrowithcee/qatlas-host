@@ -45,8 +45,10 @@ type number struct {
 // with this package's error and leave the file byte-identical, except the four that existed without a number.
 var stores = []store{
 	{"notifier", "notifier/store.go", "notify.json", "schema", false, number{Const: "settingsSchema", Current: 5, Older: []int{1, 2, 3, 4}, Tests: map[int]string{1: "TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents", 2: "TestSettingsInFormat2GiveUpdateAvailableChannelsCheckFailed", 3: "TestSettingsInFormat3HaveContainerLogsOffAndFormat4RoundTrips", 4: "TestSettingsInFormat4LoadWithoutImmediateEvents"}}},
-	{"notifier", "notifier/hoststore.go", "notify-channels.json (host service)", "schema", true, number{Const: "hostSettingsSchema", Current: 6, Older: []int{1, 2, 3, 4, 5}, Tests: map[int]string{4: "TestHostChannelOfFormat4GetsTheSecurityEventsOnUpdate", 1: "TestHostChannelWithAllEventsGetsRebootRequiredOnUpdate", 2: "TestHostChannelFormat2GetsChangeTakenBack", 3: "TestHostChannelOfFormat3GetsTheAlertEventsOnUpdate", 5: "TestHostChannelOfFormat5GetsTheBackupEventsOnUpdate"}}},
+	{"notifier", "notifier/hoststore.go", "notify-channels.json (host service)", "schema", true, number{Const: "hostSettingsSchema", Current: 8, Older: []int{1, 2, 3, 4, 5, 6, 7}, Tests: map[int]string{1: "TestHostChannelWithAllEventsGetsRebootRequiredOnUpdate", 2: "TestHostChannelFormat2GetsChangeTakenBack", 3: "TestHostChannelOfFormat3GetsTheAlertEventsOnUpdate", 4: "TestHostChannelOfFormat4GetsTheSecurityEventsOnUpdate", 5: "TestHostChannelOfFormat5GetsTheBackupEventsOnUpdate", 6: "TestHostChannelOfFormat6GetsTheResourceEventsOnUpdate", 7: "TestHostChannelOfFormat7GetsTheSecurityAlertsAndReportWeekly"}}},
 	{"hostservice", "hostservice/rebootwatch.go", "reboot-notified (host service)", "schema", true, number{Const: "rebootSeenSchema", Current: 1}},
+	{"hostservice", "hostservice/resource_settings.go", "resource-alerts.json", "schema", true, number{Const: "resourceSettingsSchema", Current: 1}},
+	{"hostservice", "hostservice/resource_watch.go", "resource-alerts-state.json", "schema", true, number{Const: "resourceStateSchema", Current: 1}},
 	{"hostservice", "hostservice/alertwatch.go", "host-alerts.json (host service)", "schema", true, number{Const: "alertSchema", Current: 1}},
 	{"hostservice", "hostservice/backupwatch.go", "backup-notified.json (host service)", "schema", true, number{Const: "backupSeenSchema", Current: 1}},
 	{"notifier", "notifier/follow.go", "notify-follow.json", "schema", true, number{Const: "followSchema", Current: 1}},
@@ -75,8 +77,8 @@ var stores = []store{
 	{"auditlog", "host/auditlog/log.go", "<state>/audit/<day>.jsonl (every line)", "format", true, number{Const: "EntryFormat", Current: 1}},
 	{"deploylog", "deploylog/deploylog.go", "<state>/audit/<day>.jsonl (every line)", "format", true, number{Const: "EntryFormat", Current: 1}},
 	{"stacksize", "stacksize/store.go", "sizes.json", "schema", true, number{Const: "fileSchema", Current: 1}},
-	{"usagehistory", "host/usagehistory/store.go", "metrics.db (SQLite: application_id, then the migration history)", "schema_migrations", true, number{Const: "schemaVersion", Current: 1}},
-	{"securitystore", "host/securitystore/store.go", "security.db (SQLite: the migration history)", "schema_migrations", true, number{Const: "schemaVersion", Current: 1}},
+	{"usagehistory", "host/usagehistory/store.go", "metrics.db (SQLite: application_id, then the migration history)", "schema_migrations", true, number{Const: "schemaVersion", Current: 2, Older: []int{1}, Via: "Open", Tests: map[int]string{1: "TestSchema1FileMigratesAndKeepsOldValues"}}},
+	{"securitystore", "host/securitystore/store.go", "security.db (SQLite: the migration history)", "schema_migrations", true, number{Const: "schemaVersion", Current: 2, Older: []int{1}, Via: "Open", Tests: map[int]string{1: "TestDatabaseOfTheFirstFormatIsMigrated"}}},
 	{"usagehistory", "host/usagehistory/settings.go", "usage-history.json", "schema", true, number{Const: "settingsSchema", Current: 1}},
 	{"appnet", "appnet/appnet.go", "networks/<source>/<stack>.yml (a compose file; the number is its top-level field)", "x-qhost-format", true, number{Const: "fileFormat", Current: 1}},
 	{"pairings", "pairings/store.go", "control-pairings.json", "schema", true, number{Const: "fileSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap"}}},
@@ -118,6 +120,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"service/dockerconfig.go", "the Docker client configuration, Docker's format"},
 	{"stationkeys/stationkeys.go", "only reads the key file of the control stations, in OpenSSH format; opening its folder is all it does"},
 	{"stacks/secretswrite.go", "secrets.env, an env file read by Docker Compose"},
+	{"uninstall/firewall.go", "removes qhost's block from after.rules and after6.rules of ufw, files in the format of ufw"},
 	{"software/routes/traefik.go", "the route files of Traefik in its own format, and the list of routes in the stacks repository, whose version field Decode in routes.go checks"},
 }
 

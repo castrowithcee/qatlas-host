@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
@@ -49,6 +50,9 @@ type Config struct {
 	// SecurityWatch turns the security watch on: logins from unknown origins, failed logins, new administrators, SSH
 	// keys and open ports, with its store in the state directory.
 	SecurityWatch bool
+	// Schedule are the files of the schedule of the host, whose place for the updates of the host sets the time of
+	// the security report; zero means the default schedule.
+	Schedule schedule.Paths
 	// Backup says where the regular backup leaves its files; nil turns the watch and the read of it off.
 	Backup *BackupConfig
 	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
@@ -78,6 +82,8 @@ type Config struct {
 	sampler func() sampler
 	// notifySender replaces the senders of the notification kit. Tests set it.
 	notifySender notifier.Sender
+	// resourceTicker is the clock of the resource watch; nil means time.NewTicker. Tests set it.
+	resourceTicker func(time.Duration) (<-chan time.Time, func())
 	// oomEvents replaces the read of the kills for lack of memory through the root helper. Tests set it.
 	oomEvents func(context.Context, time.Time) (roothelper.OOMEvents, error)
 	// security replaces the sources of the security watch and turns it on. Tests set it.

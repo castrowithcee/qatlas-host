@@ -249,3 +249,68 @@ scenario_firewall_open() {
 	[ "$ufw_state" = 'Status: inactive' ] || fail "ufw was not put back off: $ufw_state"
 	log "scenario: firewall.open put $fwp_port in ufw with its reason as the comment and in the list, the SSH port stayed open, and the closing and the undo restored both"
 }
+
+# fwc_reach is true when a TCP connection to port $1 of the simulated host succeeds from the client container, a
+# container of the test network outside the simulated host, so the packets pass the chains of the host like those of
+# the internet.
+fwc_reach() {
+	docker exec "$fwc_client" timeout 4 bash -c "exec 3<>/dev/tcp/$fwc_ip/$1" 2>/dev/null
+}
+
+# fwc_restore removes the containers of scenario_firewall_containers, the block and ufw's rules, so that a failed check
+# leaves nothing to the later sections.
+fwc_restore() {
+	docker rm -f "$fwc_client" >/dev/null 2>&1 || true
+	docker exec "$host" sh -c "docker rm -f $fwc_ct_a $fwc_ct_b >/dev/null 2>&1; true"
+	docker exec "$host" sh -c 'for f in /etc/ufw/after.rules /etc/ufw/after6.rules; do
+			sed -i "/^# BEGIN qhost firewall for containers/,/^# END qhost firewall for containers/d" "$f"; done
+		iptables -F DOCKER-USER >/dev/null 2>&1; ip6tables -F DOCKER-USER >/dev/null 2>&1; true'
+	fwp_restore
+}
+
+# scenario_firewall_containers proves the action firewall.containers on the simulated host with ufw turned on: a port
+# that a container publishes is reachable from a container outside the host, it stays reachable after the setup and
+# has a ufw rule with the reason "published by Docker", a container started later with another port is not reachable
+# until firewall.open opens it, and the undo of the setup takes the block away. The containers and the rules are
+# removed before anything is checked, so a failed check leaves nothing to the later sections.
+scenario_firewall_containers() {
+	step 'firewall.containers keeps the published port reachable, keeps a new one closed until it is opened, and the undo removes the block'
+	image=registry.$domain/demo/app:1.0.0
+	fwc_client=$prefix-fwc-client fwc_ct_a=$prefix-fwc-a fwc_ct_b=$prefix-fwc-b fwc_a=18083 fwc_b=18084 fwc_reason=published\ by\ Docker
+	fwc_restore
+	docker run -d --name "$fwc_client" --label "$label" --network "$net" "$(host_image)" sleep infinity >/dev/null || fail 'cannot start the client container'
+	fwc_ip=$(docker inspect -f "{{(index .NetworkSettings.Networks \"$net\").IPAddress}}" "$host")
+	[ -n "$fwc_ip" ] || { fwc_restore; fail 'the simulated host has no address in the test network'; }
+	setup_rc=0 open_rc=0 undo_rc=0
+	docker exec "$host" ufw --force enable >/dev/null 2>&1 || { fwc_restore; fail 'ufw could not be turned on on the simulated host'; }
+	docker exec "$host" docker run -d --name "$fwc_ct_a" -p "$fwc_a:8080" "$image" >/dev/null || { fwc_restore; fail 'cannot start the container that publishes the first port'; }
+	a_before=0 a_after=0 b_blocked=0 b_open=0
+	fwc_reach "$fwc_a" && a_before=1
+	setup_out=$(as_admin 'sudo qhost --output json host apply firewall.containers --confirm 2>&1') || setup_rc=$?
+	fwc_reach "$fwc_a" && a_after=1
+	status_out=$(docker exec "$host" ufw status 2>&1)
+	block_v4=$(docker exec "$host" grep -c 'BEGIN qhost firewall for containers' /etc/ufw/after.rules 2>&1 || true)
+	block_v6=$(docker exec "$host" grep -c 'BEGIN qhost firewall for containers' /etc/ufw/after6.rules 2>&1 || true)
+	docker exec "$host" docker run -d --name "$fwc_ct_b" -p "$fwc_b:8080" "$image" >/dev/null || { fwc_restore; fail 'cannot start the container that publishes the second port'; }
+	fwc_reach "$fwc_b" || b_blocked=1
+	open_out=$(as_admin "sudo qhost --output json host apply firewall.open $fwc_b tcp 'e2e second container port' --confirm 2>&1") || open_rc=$?
+	fwc_reach "$fwc_b" && b_open=1
+	setup_id=$(json_value "$(printf '%s' "$setup_out" | tr -d ' \n')" journal_id)
+	undo_out=$(as_admin "sudo qhost --output json host undo $setup_id --confirm 2>&1") || undo_rc=$?
+	block_after=$(docker exec "$host" grep -c 'qhost firewall for containers' /etc/ufw/after.rules /etc/ufw/after6.rules 2>&1 || true)
+	fwc_restore
+
+	[ "$a_before" -eq 1 ] || fail "the published port $fwc_a was not reachable from outside before the setup"
+	[ "$setup_rc" -eq 0 ] || fail "firewall.containers failed: $setup_out"
+	printf '%s' "$setup_out" | grep -q '"result": *"applied"' || fail "firewall.containers was not applied: $setup_out"
+	[ "$a_after" -eq 1 ] || fail "the published port $fwc_a is not reachable from outside after the setup"
+	printf '%s' "$status_out" | grep -F "$fwc_a/tcp" | grep -qF "$fwc_reason" || fail "ufw status has no rule for $fwc_a with the reason: $status_out"
+	[ "$block_v4" = 1 ] && [ "$block_v6" = 1 ] || fail "the block is not in both files of ufw (after.rules $block_v4, after6.rules $block_v6)"
+	[ "$b_blocked" -eq 1 ] || fail "the port $fwc_b of a container started later was reachable without an opening"
+	[ "$open_rc" -eq 0 ] || fail "firewall.open for the second port failed: $open_out"
+	[ "$b_open" -eq 1 ] || fail "the port $fwc_b is not reachable after firewall.open"
+	[ -n "$setup_id" ] || fail "firewall.containers reports no journal entry: $setup_out"
+	[ "$undo_rc" -eq 0 ] || fail "undo of firewall.containers failed: $undo_out"
+	printf '%s' "$block_after" | grep -vq ':0$' && fail "the undo left the block in the files of ufw: $block_after"
+	log "scenario: firewall.containers kept $fwc_a reachable with a ufw rule, kept $fwc_b closed until firewall.open, and the undo removed the block"
+}

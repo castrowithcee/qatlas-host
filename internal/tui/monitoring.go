@@ -12,13 +12,14 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostlogs"
 )
 
-// areaMonitoring watches the host. Its first page is Logs, the system log of the host (the journal). Its pages are
+// areaMonitoring watches the host. Its first page is Logs, the system log of the host (the journal), its second Alerts,
+// the settings of the watch for scarce resources. Its pages are
 // pages of the System screen, as the Settings pages stand under Deployment or Platform: they read, act and draw as
 // the pages of Host do.
 const areaMonitoring kittui.AreaID = "monitoring"
 
 // monitorPages are the System pages that stand under Monitoring rather than Host.
-var monitorPages = []systemPage{pageLogs}
+var monitorPages = []systemPage{pageLogs, pageResources}
 
 // logsPageSize is the number of entries one page of the full view reads.
 const logsPageSize = 100
