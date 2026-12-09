@@ -2,6 +2,7 @@
    ◉ Übersicht   ◎ Host  [▣ Sicherheit]  ◈ Backups   ◷ Überwachung   ▦ Software   ▤ Deployment   ⚙ Plattform            
 >  SSH  (Firewall)                                                                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       [ n Port öffnen ]
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                                                        │
 │ Wer sie führt: qhost kann sie führen                                                                                 │
@@ -18,7 +19,6 @@
 │ 22/tcp    0.0.0.0         Host: sshd (root)  unbekannt                                                               │
 │ 8080/tcp  0.0.0.0         Container web (docker)  unbekannt                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

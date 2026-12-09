@@ -95,7 +95,7 @@ func (rs rulesets) reach(addr netip.Addr, proto string, port int) (Reach, string
 
 // readRules reads the rules of the firewall, as root only.
 func readRules(ctx context.Context, env Env, kind Kind) (*rulesets, RulesState) {
-	if !env.root() {
+	if !env.Root() {
 		return nil, RulesNeedRoot
 	}
 	var (
