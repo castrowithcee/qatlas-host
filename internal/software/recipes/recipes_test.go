@@ -2,8 +2,12 @@ package recipes
 
 import (
 	"bytes"
+	"net/url"
+	"regexp"
+	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
@@ -131,6 +135,71 @@ func TestBackupToolRecipes(t *testing.T) {
 		rec, ok := reg.Get(name)
 		if !ok || len(rec.Packages()) != 1 || rec.Packages()[0] != pkg || rec.MinVersions[pkg] == "" || len(rec.Settings) != 0 || rec.InstallableOn("dnf") || !rec.InstallableOn("apt") {
 			t.Errorf("recipe %s is wrong: %+v", name, rec)
+		}
+	}
+}
+
+func netbirdRendered(t *testing.T) (recipe.Recipe, []recipe.RenderedFile) {
+	t.Helper()
+	rec, ok := Default().Get(recipe.NetbirdRecipeName)
+	if !ok {
+		t.Fatal("the NetBird recipe is missing")
+	}
+	values, err := rec.Check(map[string]string{"management-url": "https://netbird.example.org"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	files, err := rec.Files("apt", values)
+	if err != nil || len(files) != 2 {
+		t.Fatalf("%+v %v", files, err)
+	}
+	return rec, files
+}
+
+func TestNetbirdRecipePinsTheImageAndUsesTheHostNetwork(t *testing.T) {
+	_, files := netbirdRendered(t)
+	compose, env := string(files[0].Content), string(files[1].Content)
+	image := regexp.MustCompile(`(?m)^    image: netbirdio/netbird:[0-9]+\.[0-9]+\.[0-9]+@sha256:[0-9a-f]{64}$`)
+	if !image.MatchString(compose) || strings.Contains(compose, "latest") {
+		t.Fatalf("the image is not pinned to a version and a digest:\n%s", compose)
+	}
+	for _, want := range []string{"network_mode: host", "NET_ADMIN", "NB_SETUP_KEY: ${SETUP_KEY:-}", "NB_MANAGEMENT_URL: ${MANAGEMENT_URL}"} {
+		if !strings.Contains(compose, want) {
+			t.Errorf("the compose file lacks %q", want)
+		}
+	}
+	if !strings.Contains(env, "MANAGEMENT_URL=https://netbird.example.org\n") || strings.Contains(env, "SETUP_KEY=") {
+		t.Fatalf("env:\n%s", env)
+	}
+}
+
+func TestNetbirdSetupKeyIsASecretAndNeverInAStackFile(t *testing.T) {
+	rec, files := netbirdRendered(t)
+	key := "example-" + strconv.FormatInt(time.Now().UnixNano(), 36) + "-setup"
+	if err := rec.CheckSecrets(map[string]string{"setup-key": key}); err != nil {
+		t.Fatal(err)
+	}
+	if _, secret := rec.SplitSecrets(map[string]string{"setup-key": key}); secret["setup-key"] != key {
+		t.Fatal("the setup key is not kept apart as a secret")
+	}
+	for _, f := range files {
+		if bytes.Contains(f.Content, []byte(key)) {
+			t.Fatal("the setup key is in a file of the stack")
+		}
+	}
+}
+
+func TestNetbirdRecipeRefusesBadValues(t *testing.T) {
+	rec, _ := netbirdRendered(t)
+	for _, bad := range []string{"has space in it 1234", "short", "key=with;shell-chars-1234"} {
+		if rec.CheckSecrets(map[string]string{"setup-key": bad}) == nil {
+			t.Errorf("setup key %q was accepted", bad)
+		}
+	}
+	withLogin := url.URL{Scheme: "https", User: url.UserPassword("u", "p"), Host: "netbird.example.org"}
+	for _, bad := range []string{"http://netbird.example.org", withLogin.String(), "https://netbird.example.org/a?b=1"} {
+		if _, err := rec.Check(map[string]string{"management-url": bad}); err == nil {
+			t.Errorf("management server %q was accepted", bad)
 		}
 	}
 }

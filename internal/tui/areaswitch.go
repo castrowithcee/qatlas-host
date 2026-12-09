@@ -24,7 +24,7 @@ func (m *Model) deployShown() bool { return m.deploy == nil || m.choice.On }
 
 func (m *Model) areaHidden(id kittui.AreaID) bool {
 	if id == areaNetwork {
-		return !m.tailscaleShown()
+		return !m.tailscaleShown() && !m.netbirdShown()
 	}
 	return !m.deployShown() && slices.Contains(deployAreas, id)
 }

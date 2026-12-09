@@ -134,6 +134,7 @@ func Run(opts Options) error {
 	m.rebootSrc = readRebootNeeded
 	m.alerts.src = readAlertsFrom(opts.HostAlerts)
 	m.ts.src = readTailscaleSystem
+	m.nb.src = readNetbirdSystem
 	m.sec.fw.src = readFirewallSystem
 	if opts.In != nil {
 		// A command that takes the screen over, such as sudo asking for the password, reads the real terminal.

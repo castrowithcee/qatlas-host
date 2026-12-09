@@ -121,6 +121,9 @@ func (w *recipeWorld) qhostCall(argv []string) error {
 
 const demoStack = "demo-box"
 
+// stackConflict is what the Conflict check of the demo box answers.
+var stackConflict error
+
 // newStackWorld is a recipeWorld that also knows the container recipe demo-box, with a stack root below its tree.
 func newStackWorld(t *testing.T) (*recipeWorld, *fakeStacks) {
 	t.Helper()
@@ -131,7 +134,8 @@ func newStackWorld(t *testing.T) (*recipeWorld, *fakeStacks) {
 			{Key: "greet", Kind: tui.FieldText, Default: "1", Label: recipe.Text{EN: "Greet", DE: "Gruß"}, Help: recipe.Text{EN: "Greet.", DE: "Gruß."}},
 			{Key: "box-token", Kind: tui.FieldMasked, Label: recipe.Text{EN: "Token", DE: "Token"}, Help: recipe.Text{EN: "Secret.", DE: "Geheim."}},
 		},
-		Steps:     []recipe.Step{recipe.Stack{Files: []recipe.StackFile{{Name: "compose.yaml", Template: "c"}, {Name: "box.env", Template: "e"}}}},
+		Steps: []recipe.Step{recipe.Stack{Files: []recipe.StackFile{{Name: "compose.yaml", Template: "c"}, {Name: "box.env", Template: "e"}},
+			Conflict: func() error { return stackConflict }}},
 		Templates: fstest.MapFS{"c": {Data: []byte("name: demo-box\n")}, "e": {Data: []byte("X={{.greet}}\n")}},
 	}
 	reg, err := recipe.NewRegistry(w.recipe, box)
@@ -171,6 +175,20 @@ func TestStackInstallCreatesTheSourceWritesTheFilesAndCommits(t *testing.T) {
 	}
 	if len(f.stopped) != 0 {
 		t.Fatalf("an install stopped %v", f.stopped)
+	}
+}
+
+func TestStackInstallRefusesWhenTheConflictCheckSaysAToolIsThere(t *testing.T) {
+	w, f := newStackWorld(t)
+	stackConflict = errors.New("a client is running already")
+	t.Cleanup(func() { stackConflict = nil })
+	_, err := w.apply(ActionRecipeInstall, demoStack)
+	var refused *RefusedError
+	if !errors.As(err, &refused) || !strings.Contains(err.Error(), "a client is running already") || f.bound || len(w.calls) != 0 {
+		t.Fatalf("err %v, bound %v, calls %v", err, f.bound, w.calls)
+	}
+	if _, statErr := os.Stat(f.root); statErr == nil {
+		t.Fatal("the source folder was made")
 	}
 }
 
