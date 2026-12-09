@@ -30,6 +30,8 @@ const (
 	TaskRevert = "revert"
 	// TaskStationPair swaps the valid invitation of a control station for the line of its permanent key.
 	TaskStationPair = "station-pair"
+	// TaskStationRekey swaps the key in the line of a control station for its new one.
+	TaskStationRekey = "station-rekey"
 	// TaskStationSweep removes the expired invitations of the control stations.
 	TaskStationSweep = "station-sweep"
 )
@@ -52,6 +54,8 @@ const (
 	// CodeNoInvitation and CodeKeyInUse are the refusals of station-pair; see ErrNoInvitation and ErrKeyInUse.
 	CodeNoInvitation = "no-invitation"
 	CodeKeyInUse     = "key-in-use"
+	// CodeNoStation is the refusal of station-rekey besides CodeKeyInUse; see ErrNoStation.
+	CodeNoStation = "no-station"
 )
 
 // Request is one order to the helper. Args follow the schema of the task.

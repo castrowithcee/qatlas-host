@@ -14,14 +14,19 @@ type StationKeys interface {
 	// Pair replaces the invitation of the station id by its line with the ssh-ed25519 public key blob, while the
 	// invitation is valid at now. It returns ErrNoInvitation or ErrKeyInUse for a refusal.
 	Pair(id, key string, now time.Time) error
+	// Rekey swaps the key in the one line of the station id for the ssh-ed25519 public key blob. It returns
+	// ErrNoStation or ErrKeyInUse for a refusal.
+	Rekey(id, key string) error
 	// Sweep removes the invitations that have expired at now and returns the ids of their stations.
 	Sweep(now time.Time) ([]string, error)
 }
 
-// The refusals of station-pair; nothing is changed after either.
+// The refusals of station-pair and station-rekey; nothing is changed after any.
 var (
 	ErrNoInvitation = errors.New("no valid invitation of the control station")
 	ErrKeyInUse     = errors.New("the key file holds the key already")
+	// ErrNoStation: the key file holds no single line of the station in the form the host writes.
+	ErrNoStation = errors.New("no single line of the control station")
 )
 
 // StationSweep is the result of station-sweep.
@@ -30,7 +35,8 @@ type StationSweep struct {
 	Removed []string `json:"removed"`
 }
 
-type stationPairArgs struct {
+// stationArgs are the arguments of station-pair and station-rekey.
+type stationArgs struct {
 	ID  string `json:"id"`
 	Key string `json:"key"`
 }
@@ -46,17 +52,37 @@ var (
 const maxSwept = 1000
 
 func (h *Helper) stationPair(_ context.Context, raw json.RawMessage) (any, error) {
-	var a stationPairArgs
-	if decodeStrict(raw, &a) != nil || !stationIDPattern.MatchString(a.ID) || !ed25519Pattern.MatchString(a.Key) {
-		return nil, errInvalid
-	}
-	if h.Stations == nil {
-		return nil, errors.New("no way to change the key file of the control stations")
+	a, err := h.stationArgs(raw)
+	if err != nil {
+		return nil, err
 	}
 	if err := h.Stations.Pair(a.ID, a.Key, h.Now()); err != nil {
 		return nil, err
 	}
 	return struct{}{}, nil
+}
+
+func (h *Helper) stationRekey(_ context.Context, raw json.RawMessage) (any, error) {
+	a, err := h.stationArgs(raw)
+	if err != nil {
+		return nil, err
+	}
+	if err := h.Stations.Rekey(a.ID, a.Key); err != nil {
+		return nil, err
+	}
+	return struct{}{}, nil
+}
+
+// stationArgs decodes the arguments of a task that writes the key of one station.
+func (h *Helper) stationArgs(raw json.RawMessage) (stationArgs, error) {
+	var a stationArgs
+	if decodeStrict(raw, &a) != nil || !stationIDPattern.MatchString(a.ID) || !ed25519Pattern.MatchString(a.Key) {
+		return a, errInvalid
+	}
+	if h.Stations == nil {
+		return a, errors.New("no way to change the key file of the control stations")
+	}
+	return a, nil
 }
 
 func (h *Helper) stationSweep(_ context.Context, raw json.RawMessage) (any, error) {

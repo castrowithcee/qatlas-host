@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht[Host]Sicherheit Backups Überwachung Software Deployment Plattform   
+  ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
+────────────────────────────────────────────────────────────────────────────────
+       [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
+  KENNUN╔═ Host ═══════════════════════════════════════════════════════╗RIFF    
+  ──────║ Schlüssel ersetzt                                            ║────────
+> office║                                                              ║09:30:00
+  lab   ║ Der neue Schlüssel ist auf 1 von 3 gekoppelten Hosts.        ║        
+        ║                                                              ║        
+        ║ 2 Hosts nehmen noch nur den älteren Schlüssel an, den dieser ║        
+        ║ Host für sie behält:                                         ║        
+        ║                                                              ║        
+        ║ db.example.org:2222 (Leitstelle office): Keine Verbindung    ║        
+        ║ zum Host.                                                    ║        
+        ║ Nächster Schritt: Er wird beim nächsten Kontakt nachgezogen, ║        
+        ║ solange der Zweckbereich Leitstelle an ist, oder beim        ║        
+        ║ nächsten Tausch des Schlüssels.                              ║        
+        ║ Zeilen 1-10 von 23                                           ║        
+        ║                                                              ║        
+        ║ [ enter schließen ]                                          ║        
+        ║ n/esc/enter schließen                                        ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+? Hilfe  k Aktionen                                                          1/2

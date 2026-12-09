@@ -19,7 +19,7 @@ import (
 // closed in ufw). The finish is offered only once the confirmation is there and this login came in on the new port;
 // the actions refuse in every other case, and their refusal is shown.
 
-const formSSHPort formKind = formFwClose + 1
+const formSSHPort formKind = 914
 
 const fieldSSHPort = "port"
 
