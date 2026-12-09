@@ -49,7 +49,13 @@ func (c Client) SSHKeys(ctx context.Context) (SSHKeys, error) {
 // PairStation asks to swap the valid invitation of the control station id for its ssh-ed25519 public key blob.
 func (c Client) PairStation(ctx context.Context, id, key string) error {
 	var res struct{}
-	return c.call(ctx, TaskStationPair, stationPairArgs{ID: id, Key: key}, &res)
+	return c.call(ctx, TaskStationPair, stationArgs{ID: id, Key: key}, &res)
+}
+
+// RekeyStation asks to swap the key in the line of the control station id for its new ssh-ed25519 public key blob.
+func (c Client) RekeyStation(ctx context.Context, id, key string) error {
+	var res struct{}
+	return c.call(ctx, TaskStationRekey, stationArgs{ID: id, Key: key}, &res)
 }
 
 // SweepInvitations asks to remove the expired invitations of the control stations.

@@ -16,6 +16,7 @@ import (
 // fakeStations records what the tasks ask of the key file and answers with err and removed.
 type fakeStations struct {
 	pairs   []string
+	rekeys  []string
 	sweeps  []time.Time
 	err     error
 	removed []string
@@ -23,6 +24,11 @@ type fakeStations struct {
 
 func (s *fakeStations) Pair(id, key string, now time.Time) error {
 	s.pairs = append(s.pairs, id+" "+key+" "+now.Format(time.RFC3339))
+	return s.err
+}
+
+func (s *fakeStations) Rekey(id, key string) error {
+	s.rekeys = append(s.rekeys, id+" "+key)
 	return s.err
 }
 
@@ -47,8 +53,10 @@ func stationFixture(t *testing.T) (*fixture, *fakeStations, string) {
 	return f, st, base64.StdEncoding.EncodeToString(k.Marshal())
 }
 
-func pairRequest(id, key string) string {
-	data, _ := json.Marshal(Request{Task: TaskStationPair, Args: json.RawMessage(`{"id":"` + id + `","key":"` + key + `"}`)})
+func pairRequest(id, key string) string { return stationRequest(TaskStationPair, id, key) }
+
+func stationRequest(task, id, key string) string {
+	data, _ := json.Marshal(Request{Task: task, Args: json.RawMessage(`{"id":"` + id + `","key":"` + key + `"}`)})
 	return string(data)
 }
 
@@ -116,5 +124,53 @@ func TestStationSweepReturnsValidIDsOnly(t *testing.T) {
 	}
 	if len(f.kept) != 2 || f.kept[0] != nil || f.kept[1] != nil {
 		t.Fatalf("capabilities kept = %v", f.kept)
+	}
+}
+
+func TestStationRekeyTakesAnIDAndAnEd25519KeyOnly(t *testing.T) {
+	f, st, key := stationFixture(t)
+	if resp, _ := f.serve(t, stationRequest(TaskStationRekey, "office", key)); resp.Error != "" || string(resp.Result) != "{}" {
+		t.Fatalf("answer = %+v", resp)
+	}
+	if len(st.rekeys) != 1 || st.rekeys[0] != "office "+key {
+		t.Fatalf("rekeys = %v", st.rekeys)
+	}
+	for name, req := range map[string]string{
+		"bad id":    stationRequest(TaskStationRekey, "Office", key),
+		"short key": stationRequest(TaskStationRekey, "office", key[:20]),
+		"with type": stationRequest(TaskStationRekey, "office", "ssh-ed25519 "+key),
+		"old key":   `{"task":"station-rekey","args":{"id":"office","key":"` + key + `","old":"` + key + `"}}`,
+		"no args":   `{"task":"station-rekey"}`,
+	} {
+		if resp, _ := f.serve(t, req); resp.Error != CodeInvalidRequest {
+			t.Errorf("%s: answer %+v", name, resp)
+		}
+	}
+	if len(st.rekeys) != 1 || len(st.pairs) != 0 {
+		t.Fatalf("a refused request reached the key file: %v %v", st.rekeys, st.pairs)
+	}
+	if strings.Contains(f.log.String(), key) {
+		t.Fatalf("the log holds the key: %s", f.log.String())
+	}
+	for _, kept := range f.kept {
+		if kept != nil {
+			t.Fatalf("capabilities kept = %v", f.kept)
+		}
+	}
+}
+
+func TestStationRekeyPassesItsRefusalsOnAndFailsWithoutTheKeyFile(t *testing.T) {
+	f, st, key := stationFixture(t)
+	for err, code := range map[error]string{
+		ErrNoStation: CodeNoStation, ErrKeyInUse: CodeKeyInUse, errors.New("disk full"): CodeFailed,
+	} {
+		st.err = err
+		if resp, _ := f.serve(t, stationRequest(TaskStationRekey, "office", key)); resp.Error != code {
+			t.Errorf("%v: answer %+v", err, resp)
+		}
+	}
+	f.helper.Stations = nil
+	if resp, _ := f.serve(t, stationRequest(TaskStationRekey, "office", key)); resp.Error != CodeFailed {
+		t.Fatalf("without the key file: %+v", resp)
 	}
 }

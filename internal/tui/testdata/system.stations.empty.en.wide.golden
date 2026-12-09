@@ -2,7 +2,7 @@
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ▤ Deployment   ⚙ Platform                 
    Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                             [ p pair with a host ] [ n invite station ]
+                                                           [ u replace key ] [ p pair with a host ] [ n invite station ]
   No control station is set up. A control station may ask this host read-only questions over SSH. Press n to invite one:
   this host makes a token that the other machine pastes to pair, or press p to pair this host with another one. The     
   lines of stations are in /var/lib/qhost-control/.ssh/authorized_keys, which only root can write.                      

@@ -42,6 +42,9 @@ func TestPlacesFollowTheAnchorAndKeepTheWindowDuration(t *testing.T) {
 	if ps := s.Places(); ps[0].Set || !ps[1].Set || ps[2].Set {
 		t.Fatalf("only the deployment has a task: %+v", ps)
 	}
+	if ps := s.PlacesWith(true, false); !ps[0].Set || ps[0].Name != PlaceBackup || ps[0].Start != 60 || ps[2].Set {
+		t.Fatalf("the backup is set up: %+v", ps)
+	}
 }
 
 func TestPlacesAfterMidnightFallOnTheNextWeekday(t *testing.T) {

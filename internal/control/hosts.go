@@ -30,7 +30,9 @@ type HostsResult struct {
 }
 
 // HostEntry is one pairing with the result of its latest query. State is one of the Host constants; Reason is the
-// fixed word of the cause, set only when State is HostUnreachable. The readings are available only when the host
+// fixed word of the cause, set only when State is HostUnreachable. KeySwapOpen is true while the host does not hold
+// the current key of this instance: the host service moves it at its next contact while the purpose area control
+// is on. The readings are available only when the host
 // answered them; the three that follow have no question yet and are never available.
 type HostEntry struct {
 	Name        string    `json:"name"`
@@ -41,6 +43,7 @@ type HostEntry struct {
 	StationID   string    `json:"station_id"`
 	Role        string    `json:"role"`
 	PairedAt    time.Time `json:"paired_at"`
+	KeySwapOpen bool      `json:"key_swap_open"`
 
 	State     string     `json:"state"`
 	Reason    string     `json:"reason,omitempty"`

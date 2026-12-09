@@ -47,10 +47,18 @@ func (m *Model) screenTab() kittui.TabID {
 	return kittui.TabID(m.area)
 }
 
+// submitSoftwareForm submits the forms of Software: a recipe and a route.
+func (m *Model) submitSoftwareForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind == formRoute {
+		return m.submitRoute(f, v)
+	}
+	return m.submitRecipe(f, v)
+}
+
 func (m *Model) routesShown() bool { return m.area == areaSoftware && m.sw.page == swRoutes }
 
 // formRoute is the form that adds a route.
-const formRoute formKind = formFwClose + 1
+const formRoute formKind = formAssessReason + 1
 
 const (
 	fieldRtDomain  = "domain"

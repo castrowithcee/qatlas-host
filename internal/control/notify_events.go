@@ -24,4 +24,7 @@ const (
 	NotifyEventAdminAdded     = "admin-added"
 	NotifyEventSSHKeyAdded    = "ssh-key-added"
 	NotifyEventPortOpened     = "port-opened"
+	// The events of a run of the regular backup that did not end well, sent at once, and of one that did, collected.
+	NotifyEventBackupFailed = "backup-failed"
+	NotifyEventBackupDone   = "backup-done"
 )

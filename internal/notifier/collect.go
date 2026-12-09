@@ -12,7 +12,7 @@ const CollectWindow = 5 * time.Minute
 
 // urgentEvents go out at once on every channel. Every other event is collected by the channels that can.
 var urgentEvents = []string{EventRollbackFailed, EventRecoveryFailed, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
-	EventLoginNewOrigin, EventLoginRoot, EventAdminAdded, EventSSHKeyAdded}
+	EventLoginNewOrigin, EventLoginRoot, EventAdminAdded, EventSSHKeyAdded, EventBackupFailed}
 
 // Clock is the time of the collection; the clock of the engine is one.
 type Clock interface {

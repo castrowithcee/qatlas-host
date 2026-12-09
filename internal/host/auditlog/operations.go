@@ -15,6 +15,11 @@ const (
 	// or the root helper failed. A pairing without a valid invitation or with a key that is not accepted is
 	// OperationControlRefuse. Both name the station, never the key.
 	OperationControlPair = "control.pair"
+	// OperationControlRekey is the swap of the key of a control station for a new one it sent, or a failed run of
+	// the root helper for it. A swap the host does not allow is OperationControlRefuse. Both name the station,
+	// never a key. On the control station it is the request to swap its key and, for each host that took the new
+	// key, an entry with the id of the station there.
+	OperationControlRekey = "control.rekey"
 	// OperationControlRedeem is the redemption of a token on the control station: the result and the id of the
 	// station, never the token or a key.
 	OperationControlRedeem = "control.redeem"
@@ -62,6 +67,8 @@ const (
 	// origin as known.
 	OperationSecurityRead   = "security.read"
 	OperationSecurityChange = "security.change"
+	// OperationBackupRead is the read of the result and the snapshots of the regular backup.
+	OperationBackupRead = "backup.read"
 
 	// OperationHelperAuthEvents and OperationHelperSSHKeys are one run of the root helper for the task of that
 	// name. The entry holds the result and its error code, never the arguments or the answer.
@@ -82,9 +89,9 @@ var knownOperations = map[string]bool{
 	OperationUsageHistorySettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
-	OperationSecurityRead: true, OperationSecurityChange: true,
+	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
-	OperationControlRedeem: true,
+	OperationControlRedeem: true, OperationControlRekey: true,
 }
 
 // KnownOperation reports whether action is one of the Operation constants.

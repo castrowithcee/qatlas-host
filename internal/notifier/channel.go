@@ -70,6 +70,10 @@ const (
 	EventAdminAdded     = "admin-added"
 	EventSSHKeyAdded    = "ssh-key-added"
 	EventPortOpened     = "port-opened"
+	// EventBackupFailed is a run of the regular backup that did not end well, sent at once. EventBackupDone is one
+	// that did, collected with the other events. Both come from the host service, once for each result.
+	EventBackupFailed = "backup-failed"
+	EventBackupDone   = "backup-done"
 )
 
 // The causes an event carries in addition to its type.
@@ -101,7 +105,7 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
-var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered, EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened)
+var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered, EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBackupFailed, EventBackupDone)
 
 // The security of an SMTP channel.
 const (

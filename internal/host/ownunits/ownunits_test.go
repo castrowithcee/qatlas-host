@@ -16,3 +16,12 @@ func TestIs(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateAndInstance(t *testing.T) {
+	if got := Template(HeavyTurn); got != "qhost-heavy-turn"+at+".service" {
+		t.Errorf("Template = %q", got)
+	}
+	if got := Instance(HeavyTurn, "backup"); got != "qhost-heavy-turn"+at+"backup.service" || !Is(got) {
+		t.Errorf("Instance = %q", got)
+	}
+}

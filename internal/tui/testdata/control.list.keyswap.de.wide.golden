@@ -1,0 +1,20 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Deployment  [Leitstelle]  Plattform               
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Schlüsseltausch offen: Ein Host nimmt noch nur einen älteren Schlüssel dieser Leitstelle an. Er wird beim nächsten    
+  Kontakt nachgezogen, solange der Zweckbereich Leitstelle an ist, oder beim nächsten Tausch des Schlüssels unter Host >
+  Leitstellen.                                                                                                          
+                                                                                                                        
+  HOST                 ZUSTAND                              SCHLÜSSELTAUSCH  VERSION   CPU  SPEICHER  PLATTE /          
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────          
+> web.example.org      erreichbar                           offen            v1.4.0   12 %      25 %      40 %          
+  db.example.org:2222  nicht erreichbar: Host-Key geändert  -                -           -         -         -          
+  new.example.org      noch nicht abgefragt                 -                -           -         -         -          
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+  Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur
+  feste Lesefragen: Version und Auslastung. Er ändert nichts auf den Hosts. Mit R fragst du sie sofort ab.              
+enter Details  / Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                          ↑/↓ Auswählen  1/3

@@ -68,6 +68,7 @@ type settingsForm struct {
 	bk *backupDraft
 	// rcp is the recipe a form of Software sets up.
 	rcp *recipeForm
+	as  *assessForm // the finding a reason form of the Assessment page is about
 }
 
 // input is the input focus of the form, or of the editor that is open in it.

@@ -11,10 +11,10 @@ import (
 // The tab line shows the Overview, one area for each part of qhost that has a page, and the Platform. The screens
 // of the interface (Model.area) stand under them as sub-tabs: Stacks, Runs, Containers, Proposals and the Settings
 // pages of the deploy service instances under Deployment, the System pages under Host, but those of monitorPages
-// under Monitoring, and the other Settings pages under Platform. The Security screen has the sub-tabs SSH and Firewall,
-// which are its pages, not screens of their own. The Overview, Backups, Software, Network and Control are a screen and
-// an area alike; the stack detail stands under Deployment > Stacks with its pages as sections, whichever screen it was
-// opened from.
+// under Monitoring, and the other Settings pages under Platform. The Security screen has the sub-tabs SSH and Firewall
+// and the Backups screen the sub-tabs Targets and Regular backup, which are their pages, not screens of their own. The
+// Overview, Software, Network and Control are a screen and an area alike; the stack detail stands under Deployment >
+// Stacks with its pages as sections, whichever screen it was opened from.
 const (
 	areaHost       kittui.AreaID = "host"
 	areaDeployment kittui.AreaID = "deployment"
@@ -26,7 +26,7 @@ func areas() []kittui.Area {
 		{ID: areaOverview, Title: textAreaOverview},
 		{ID: areaHost, Title: textAreaHost, Tabs: systemTabs(false)},
 		{ID: areaSecurity, Title: textAreaSecurity, Tabs: securityTabs()},
-		{ID: areaBackups, Title: textAreaBackups},
+		{ID: areaBackups, Title: textAreaBackups, Tabs: backupTabs()},
 		{ID: areaMonitoring, Title: textAreaMonitoring, Tabs: systemTabs(true)},
 		{ID: areaSoftware, Title: textAreaSoftware, Tabs: softwareTabs()},
 		{ID: areaNetwork, Title: textAreaNetwork},
@@ -124,7 +124,7 @@ func (m *Model) readOwnArea() tea.Cmd {
 		}
 		return m.readSoftware()
 	}
-	return m.readBackupTargets()
+	return m.readBackupsPage()
 }
 
 // keepTab notes the sub-tab shown, before the screen changes, so its area opens on it again.
@@ -172,6 +172,8 @@ func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
 		return m.selectSecurityTab(tab)
 	case m.area == areaSoftware && screen == areaSoftware:
 		return m.selectSoftwareTab(tab)
+	case m.area == areaBackups && screen == areaBackups:
+		return m.selectBackupTab(tab)
 	case m.area == screen && screen != areaSettings:
 		m.setZone(kittui.ZoneSubtabs)
 		return nil
@@ -196,6 +198,8 @@ func (m *Model) showTab(area kittui.AreaID, tab kittui.TabID, onTab bool) tea.Cm
 			m.sec.page = m.securityTab(tab)
 		case screen == areaSoftware:
 			m.sw.page = softwarePageOf(tab)
+		case screen == areaBackups:
+			m.bk.page = m.backupTab(tab)
 		}
 		cmd := m.enter(screen)
 		if onTab {
