@@ -1,0 +1,82 @@
+package tui
+
+import (
+	tea "charm.land/bubbletea/v2"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+)
+
+// backupPage is a sub-tab of the Backups area: its tab ID. The targets are the first page, the regular backup of the
+// host the second.
+type backupPage string
+
+const (
+	bkTargets backupPage = "targets"
+	bkRegular backupPage = "regular"
+)
+
+// backupTabs are the sub-tabs of the area.
+func backupTabs() []kittui.Tab {
+	return []kittui.Tab{{ID: kittui.TabID(bkTargets), Title: textPageBkTargets}, {ID: kittui.TabID(bkRegular), Title: textPageBkRegular}}
+}
+
+// backupTab is the page of a sub-tab; an unknown tab leaves the page shown.
+func (m *Model) backupTab(tab kittui.TabID) backupPage {
+	if p := backupPage(tab); p == bkTargets || p == bkRegular {
+		return p
+	}
+	return m.bk.page
+}
+
+// selectBackupTab shows the page of a sub-tab and reads what it shows.
+func (m *Model) selectBackupTab(tab kittui.TabID) tea.Cmd {
+	m.bk.page = m.backupTab(tab)
+	m.setZone(kittui.ZoneSubtabs)
+	return m.readBackupsPage()
+}
+
+// readBackupsPage reads what the page shown needs; the targets are read on either page, since the regular backup chooses
+// one of them.
+func (m *Model) readBackupsPage() tea.Cmd {
+	if m.bk.page == bkRegular {
+		return tea.Batch(m.readBackupTargets(), m.readBackupRegular())
+	}
+	return m.readBackupTargets()
+}
+
+// backupsView draws the page shown.
+func (m *Model) backupsView(width, height int) string {
+	if m.bk.page == bkRegular {
+		return m.backupRegularView(width, height)
+	}
+	return m.backupTargetsView(width, height)
+}
+
+func (m *Model) backupsKey(id kittui.ActionID) (tea.Cmd, bool) {
+	if m.bk.page == bkRegular {
+		return m.backupRegularKey(id)
+	}
+	return m.backupTargetsKey(id)
+}
+
+func (m *Model) backupsFooter(common, nav []kittui.Hint) []kittui.Hint {
+	if m.bk.page == bkRegular {
+		return m.backupRegularFooter(common, nav)
+	}
+	return m.backupTargetsFooter(common, nav)
+}
+
+func (m *Model) backupsBarActions() []kittui.BarAction {
+	if m.bk.page == bkRegular {
+		return m.backupRegularBarActions()
+	}
+	return m.backupTargetsBarActions()
+}
+
+// backupsAction runs a key of the page shown; handled is false for a key it has no action for.
+func (m *Model) backupsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
+	if m.bk.page == bkRegular {
+		return m.backupRegularAction(id)
+	}
+	return m.backupTargetsAction(id)
+}

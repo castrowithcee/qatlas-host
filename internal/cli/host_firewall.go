@@ -53,10 +53,17 @@ func newHostFirewallCommand(program *cobracli.Program) *cobra.Command {
 	}
 }
 
-func firewallResult(ctx context.Context, f output.Format) output.Object {
+// firewallReport reads the firewall with the containers of the deploy services, as 'host firewall' and the
+// security assessment show it.
+func firewallReport(ctx context.Context) firewall.Report {
 	containers, notes := firewallContainers(ctx)
 	r := firewall.Read(ctx, firewallEnv(), containers)
 	r.AddNotes(notes...)
+	return r
+}
+
+func firewallResult(ctx context.Context, f output.Format) output.Object {
+	r := firewallReport(ctx)
 	ports := any(r.Ports)
 	if f != output.FormatJSON {
 		ports = firewallPortsText(r.Ports)

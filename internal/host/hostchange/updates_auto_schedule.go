@@ -51,20 +51,31 @@ func (h AutoHost) Reschedule(ctx context.Context, days []string, start int, zone
 	if _, err := os.Lstat(drop.Path); err != nil {
 		return false, nil
 	}
-	if err := rewriteFile(drop.Path, drop.Content); err != nil {
-		return true, err
+	return true, retime(ctx, h.Env, drop.Path, drop.Content, spec.RunTimer, calendar)
+}
+
+// retime writes the timer file at path that qhost wrote with content, reloads systemd, restarts the timer unit,
+// so that it takes the new time, and checks that it runs at calendar. It runs as root.
+func retime(ctx context.Context, env pkgmgr.Env, path, content, unit, calendar string) error {
+	if err := rewriteFile(path, content); err != nil {
+		return err
 	}
-	for _, argv := range [][]string{{"daemon-reload"}, {"restart", "--", spec.RunTimer}} {
-		if _, err := h.Env.Run(ctx, "systemctl", argv...); err != nil {
-			return true, err
+	for _, argv := range [][]string{{"daemon-reload"}, {"restart", "--", unit}} {
+		if _, err := env.Run(ctx, "systemctl", argv...); err != nil {
+			return err
 		}
 	}
-	out, err := h.Env.Run(ctx, "systemctl", "show", "-p", "TimersCalendar", "--", spec.RunTimer)
+	return timerAt(ctx, env, unit, calendar)
+}
+
+// timerAt checks that systemd runs the timer unit at calendar.
+func timerAt(ctx context.Context, env pkgmgr.Env, unit, calendar string) error {
+	out, err := env.Run(ctx, "systemctl", "show", "-p", "TimersCalendar", "--", unit)
 	if err != nil {
-		return true, err
+		return err
 	}
 	if got := pkgmgr.TimersCalendar(string(out)); len(got) != 1 || !pkgmgr.SameCalendar(got[0], calendar) {
-		return true, fmt.Errorf("%s runs at %q, not at %q as set", spec.RunTimer, got, calendar)
+		return fmt.Errorf("%s runs at %q, not at %q as set", unit, got, calendar)
 	}
-	return true, nil
+	return nil
 }

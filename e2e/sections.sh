@@ -34,6 +34,7 @@ host-tui       scenario_tui_network
 host-tui       scenario_tui_software
 host-tui       scenario_tui_netbird
 host-tui       scenario_ssh_harden
+host-tui       scenario_security_assess
 software       scenario_software
 docker         scenario_docker
 docker-stack   scenario_software_stack
@@ -75,6 +76,7 @@ tui-sudo       scenario_tui_stack_network
 tui-sudo       scenario_tui_folder_sudo
 backups        scenario_backup_target_tui
 backups        scenario_backup_target_sftp
+backups        scenario_backup_regular
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates
@@ -158,7 +160,7 @@ tui-proposals  deploy
 first-setup    window sources
 selfupdate     deploy
 control        selfupdate
-uninstall      selfupdate rootless
+uninstall      selfupdate rootless backups
 old-release
 '
 

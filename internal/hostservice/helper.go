@@ -110,6 +110,9 @@ func (s *server) alertsRead(*call) (any, error) {
 		res.OOM = s.alerts.recentKills()
 		maskOOM(res.OOM)
 	}
+	if s.backup != nil {
+		res.BackupNotice = s.backup.view().Notice
+	}
 	return res, nil
 }
 

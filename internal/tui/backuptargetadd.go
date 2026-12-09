@@ -121,6 +121,8 @@ func (m *Model) submitBackupForm(f *settingsForm, v map[kittui.FieldID]kittui.Fo
 		return m.submitBackupTarget(f, v)
 	case formBackupAccess:
 		return m.submitBackupAccess(f, v)
+	case formBackupEnable:
+		return m.submitBackupEnable(f, v)
 	}
 	return m.submitBackupKey(f, v)
 }

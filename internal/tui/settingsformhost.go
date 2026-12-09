@@ -15,6 +15,8 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitAccountForm(f, v)
 	case formFwOpen, formFwClose, formFwReason:
 		return m.submitFirewall(f, v)
+	case formAssessReason:
+		return m.submitAssessReason(f, v)
 	case formHostFolder:
 		return m.submitFolderChange(f, v)
 	case formHostACL:
@@ -33,7 +35,7 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitStationPair(f, v)
 	case formLogsFilter:
 		return m.submitLogsFilter(f, v)
-	case formBackupTarget, formBackupAccess, formBackupKey:
+	case formBackupTarget, formBackupAccess, formBackupKey, formBackupEnable:
 		return m.submitBackupForm(f, v)
 	case formRekey:
 		return m.submitRekey(f, strings.TrimSpace(v["fingerprint"].Text))
