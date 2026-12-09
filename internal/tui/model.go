@@ -949,6 +949,11 @@ func (m *Model) enter(area kittui.AreaID) tea.Cmd {
 	}
 	m.area, m.ov.from = area, ""
 	m.set.keyOpen, m.set.keyFor = false, ""
+	return m.readArea(area)
+}
+
+// readArea starts what an area reads on its own when it is shown.
+func (m *Model) readArea(area kittui.AreaID) tea.Cmd {
 	switch area {
 	case areaDetail:
 		return tea.Batch(m.loadDetail(false), m.readContainers())
