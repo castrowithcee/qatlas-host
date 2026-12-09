@@ -112,7 +112,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 	if err := cmp.Or(
 		add(control.HostUsageCommand, auditlog.OperationUsageRead, control.ClassRead, s.readUsage),
 		add(control.HostUsageHistoryCommand, auditlog.OperationUsageRead, control.ClassRead, s.usageHistory),
-		add(control.ControlRedeemCommand, auditlog.OperationControlRedeem, control.ClassChange, handler(s.controlRedeem))); err != nil {
+		add(control.ControlRedeemCommand, auditlog.OperationControlRedeem, control.ClassChange, handler(s.controlRedeem)), s.securityCommands(add)); err != nil {
 		return nil, nil, err
 	}
 	if err := proposalCommands(add, store, s.commandSwitch.Enabled); err != nil {

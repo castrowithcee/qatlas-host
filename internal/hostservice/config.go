@@ -46,6 +46,9 @@ type Config struct {
 	// FailedServices lists the system services in the failed state; nil turns the watch for failed services and for
 	// processes the kernel ended for lack of memory off.
 	FailedServices func(context.Context) ([]hostservices.Service, error)
+	// SecurityWatch turns the security watch on: logins from unknown origins, failed logins, new administrators, SSH
+	// keys and open ports, with its store in the state directory.
+	SecurityWatch bool
 	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
 	// read; nil means it is not.
 	HookSetUp func() bool
@@ -71,6 +74,8 @@ type Config struct {
 	notifySender notifier.Sender
 	// oomEvents replaces the read of the kills for lack of memory through the root helper. Tests set it.
 	oomEvents func(context.Context, time.Time) (roothelper.OOMEvents, error)
+	// security replaces the sources of the security watch and turns it on. Tests set it.
+	security *securityHooks
 	// helperSocket is the socket of the root helper; empty means roothelper.DefaultSocket. Tests set it.
 	helperSocket string
 	// vaultWorkFactor lowers the cost of a new passphrase of the vault; 0 is the default of the kit. Tests set it.

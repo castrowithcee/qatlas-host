@@ -94,12 +94,14 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	s.history, s.now = hist, now
 	histDone := make(chan struct{})
 	go func() { defer close(histDone); hist.run(ctx) }()
+	secDone := s.startSecurity(ctx, cfg, now)
 	log.Info("host service started")
 	sweepDone := s.startSweep(ctx)
 	stationsDone := s.serveStations(ctx, cfg.StationEndpoint)
 	s.serve(ctx, l, false)
 	stationsDone()
 	sweepDone()
+	secDone()
 	<-histDone
 	log.Info("host service stopped")
 	return nil
@@ -173,8 +175,10 @@ type server struct {
 	notify *hostNotify
 	// alerts is the watch for failed services and kills for lack of memory; nil while it does not run.
 	alerts *alertWatch
-	vault  *hostvault.Store
-	redeem redeemState
+	// security is the watch for anomalies; nil while it is off.
+	security *securityWatch
+	vault    *hostvault.Store
+	redeem   redeemState
 	// recipes are the recipes whose secret settings the vault takes.
 	recipes *recipe.Registry
 	// recipeState and cscliPath are where the list of bans looks for CrowdSec.
