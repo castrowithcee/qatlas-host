@@ -10,15 +10,19 @@ import (
 
 func TestHostSSHShowsTheEffectiveValues(t *testing.T) {
 	useHostFixture(t, 0)
-	old := sshEffective
-	t.Cleanup(func() { sshEffective = old })
+	old, oldSuggest := sshEffective, suggestSSHPort
+	t.Cleanup(func() { sshEffective, suggestSSHPort = old, oldSuggest })
 	sshEffective = func(context.Context) (hostadmin.SSHEffective, error) {
 		return hostadmin.SSHEffective{PasswordAuthentication: "no", KbdInteractiveAuthentication: "no",
-			PermitRootLogin: "no", PubkeyAuthentication: "yes"}, nil
+			PermitRootLogin: "no", PubkeyAuthentication: "yes", Ports: []int{22, 23456}}, nil
 	}
+	suggestSSHPort = func() (int, error) { return 17171, nil }
 	code, out, errOut := run(t, "host", "ssh", "--output", "json")
-	if code != 0 || errOut != "" || !strings.Contains(out, `"hardened":true`) && !strings.Contains(out, `"hardened": true`) {
-		t.Fatalf("code %d, stdout %q, stderr %q", code, out, errOut)
+	compact := strings.ReplaceAll(out, " ", "")
+	for _, want := range []string{`"hardened":true`, `"ports":["22","23456"]`, `"port_changed":true`, `"suggested_port":17171`} {
+		if code != 0 || errOut != "" || !strings.Contains(compact, want) {
+			t.Fatalf("code %d, stdout %q, stderr %q, want %s", code, out, errOut, want)
+		}
 	}
 }
 

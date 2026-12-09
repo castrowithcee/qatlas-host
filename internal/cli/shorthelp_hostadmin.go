@@ -44,6 +44,7 @@ Example:
 	"host ssh": `ssh shows the settings with which the SSH server lets people log in and whether they amount to keys only and no login as root.
 
 - It reads them with sshd -T, which needs root, and changes nothing. The action ssh.harden of 'host apply' changes them.
+- ports lists the ports SSH listens on, port_changed says that they differ from 22, and suggested_port is a random free port between 10000 and 32767 that is no well-known port. The actions ssh.port and ssh.port-finish move SSH to another port (qhost help host-admin).
 
 Example:
   sudo qhost host ssh`,
