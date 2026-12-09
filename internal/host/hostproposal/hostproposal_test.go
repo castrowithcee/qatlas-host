@@ -242,3 +242,13 @@ func TestProposalRefusesTheAdminGroupOfTheSystem(t *testing.T) {
 		t.Errorf("wheel members: %v", err)
 	}
 }
+
+func TestSecurityAcceptActionsCanBeProposed(t *testing.T) {
+	c := Default()
+	if _, err := c.Check(hostchange.ActionSecurityAccept, []string{"ssh.password", "demo host is behind a VPN"}, nil); err != nil {
+		t.Error(err)
+	}
+	if _, err := c.Check(hostchange.ActionSecurityUnaccept, []string{"ssh.password"}, nil); err != nil {
+		t.Error(err)
+	}
+}

@@ -122,6 +122,8 @@ var keyNotes = []keyNote{
 	{actMoveDown, "Moves the chosen entry one place down.", "Verschiebt den gewählten Eintrag um eine Stelle nach unten."},
 	{actSetupDeploy, "Sets up the deploy service that rolls out the stacks.", "Richtet den Deploy-Dienst ein, der die Stacks ausrollt."},
 
+	{actAssessFix, "Applies the fix of the marked finding as root, after you confirm. The question shows the exact command.", "Wendet die Behebung des markierten Befunds als root an, nachdem du bestätigt hast. Die Rückfrage zeigt den genauen Befehl."},
+	{actAssessAccept, "Marks the finding as accepted on purpose, with a reason you write. It stays listed and no longer counts for the score.", "Markiert den Befund bewusst als akzeptiert, mit einem Grund, den du schreibst. Er bleibt aufgelistet und zählt nicht mehr für die Punktzahl."},
 	{actApprove, "Accepts the proposal so it is carried out.", "Nimmt den Vorschlag an, damit er ausgeführt wird."},
 	{actReject, "Turns the proposal down.", "Lehnt den Vorschlag ab."},
 
@@ -148,6 +150,7 @@ var labelNotes = []struct {
 	{actNext, kittui.TextKeyComplete, "Completes the path typed in the field.", "Ergänzt den im Feld getippten Pfad."},
 	{actToggle, textKeyExpand, "Shows the whole content of the proposal instead of its differences.", "Zeigt den ganzen Inhalt des Vorschlags statt seiner Unterschiede."},
 	{actToggle, textKeyCollapse, "Shows the differences of the proposal instead of its whole content.", "Zeigt die Unterschiede des Vorschlags statt seines ganzen Inhalts."},
+	{actRemove, textKeyAsWithdraw, "Withdraws the acceptance of the marked finding, so that it counts again, after asking.", "Nimmt die Akzeptanz des markierten Befunds zurück, damit er wieder zählt, nach Rückfrage."},
 	{actEdit, textKeyEditConflict, "Edits the marked conflict file in the editor, then settles it with the result, after asking.", "Bearbeitet die markierte Konfliktdatei im Editor und löst sie dann mit dem Ergebnis, nach Rückfrage."},
 }
 

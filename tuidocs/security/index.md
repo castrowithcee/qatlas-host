@@ -1,13 +1,14 @@
 ---
 title: Security
 order: 11
-keywords: [security, ssh, firewall, unusual activity, ports, harden, login, host]
+keywords: [security, assessment, score, ssh, firewall, unusual activity, ports, harden, login, host]
 screens: [security]
 ---
 # Security
 
-The main point for what protects the host from the outside. It has three pages, as tabs below the main point:
+The main point for what protects the host from the outside. It has four pages, as tabs below the main point:
 
+- **Assessment:** what needs attention on the host, most urgent first, with a score above the list. Findings can be fixed where qhost can, or accepted with a reason.
 - **SSH:** how people may log in to this host, and the button that allows SSH keys only.
 - **Firewall:** which firewall leads the host and which ports can be reached from outside. Opening and closing ports needs a reason and a confirmation.
 - **Unusual activity:** what the security watch found: logins from new places, many failed logins, logins as root, new administrators, new SSH keys and newly opened ports. An administrator can mark a place as known.
