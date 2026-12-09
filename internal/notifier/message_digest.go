@@ -20,6 +20,8 @@ var states = map[string]string{
 	EventUpdateAvailable: "update available", EventPatchAvailable: "patch available", EventNotReady: "not ready",
 	EventReady: "ready", EventCheckFailed: "registry check failed", EventRebootRequired: "restart needed", EventChangeTakenBack: "change taken back",
 	EventResourceWarning: "running low", EventResourceCritical: "critically low", EventResourceResolved: "fine again",
+	EventLoginNewOrigin: "login from a new address", EventLoginRoot: "root login", EventLoginFailures: "failed logins",
+	EventAdminAdded: "new administrator", EventSSHKeyAdded: "new SSH key", EventPortOpened: "new open port",
 }
 
 // digestMessage writes the notification of collected events as a table with one row per event, in the order

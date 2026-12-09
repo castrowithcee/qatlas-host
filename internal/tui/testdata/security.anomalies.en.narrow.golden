@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host[Security]Backups Monitoring Software Deployment Platform        
+   SSH   Firewall  (Unusual activity)                                           
+────────────────────────────────────────────────────────────────────────────────
+                                                                [ M mark known ]
+  TIME              WHAT HAPPENED           USER   FROM OR DETAIL    KNOWN PLACE
+  ──────────────────────────────────────────────────────────────────────────────
+> 2026-10-30 09:05  many failed logins             203.0.113.9 12 …  no         
+  2026-10-30 08:40  login from a new place  ben    198.51.100.7      no         
+  2026-10-29 17:02  new open port                  tcp/8443                     
+  2026-10-28 07:30  login from a new place  alice  192.0.2.44        yes        
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+  Every minute qhost looks for unusual activity on this host: a login from a    
+  place it has not seen before, many failed logins, a login as root, a new      
+  administrator, a new SSH key or a newly opened port. Each finding is listed   
+  here and sent to your notification channels. The first look only learns what  
+  is normal and reports nothing.                                                
+/ search  m menu  R reload  q quit  ? help  k actions            ↑/↓ choose  1/4

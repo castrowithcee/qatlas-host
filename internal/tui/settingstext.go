@@ -159,6 +159,12 @@ const (
 	textEventOOMKilled        kittui.TextID = "event.oomkilled"
 	textEventServiceFailed    kittui.TextID = "event.servicefailed"
 	textEventServiceRecovered kittui.TextID = "event.servicerecovered"
+	textEventLoginNewOrigin   kittui.TextID = "event.loginneworigin"
+	textEventLoginRoot        kittui.TextID = "event.loginroot"
+	textEventLoginFailures    kittui.TextID = "event.loginfailures"
+	textEventAdminAdded       kittui.TextID = "event.adminadded"
+	textEventSSHKeyAdded      kittui.TextID = "event.sshkeyadded"
+	textEventPortOpened       kittui.TextID = "event.portopened"
 	textEventResourceWarning  kittui.TextID = "event.resourcewarning"
 	textEventResourceCritical kittui.TextID = "event.resourcecritical"
 	textEventResourceResolved kittui.TextID = "event.resourceresolved"
@@ -470,6 +476,12 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventOOMKilled:        "oom-killed",
 		textEventServiceFailed:    "service-failed",
 		textEventServiceRecovered: "service-recovered",
+		textEventLoginNewOrigin:   "login-new-origin",
+		textEventLoginRoot:        "login-root",
+		textEventLoginFailures:    "login-failures",
+		textEventAdminAdded:       "admin-added",
+		textEventSSHKeyAdded:      "ssh-key-added",
+		textEventPortOpened:       "port-opened",
 		textEventResourceWarning:  "resource-warning",
 		textEventResourceCritical: "resource-critical",
 		textEventResourceResolved: "resource-resolved",
@@ -784,6 +796,12 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventOOMKilled:        "oom-killed (Speicher voll, Programm beendet)",
 		textEventServiceFailed:    "service-failed (Dienst fehlgeschlagen)",
 		textEventServiceRecovered: "service-recovered (Dienst läuft wieder)",
+		textEventLoginNewOrigin:   "login-new-origin (Anmeldung von neuem Ort)",
+		textEventLoginRoot:        "login-root (Anmeldung als root)",
+		textEventLoginFailures:    "login-failures (viele fehlgeschlagene Anmeldungen)",
+		textEventAdminAdded:       "admin-added (neuer Administrator)",
+		textEventSSHKeyAdded:      "ssh-key-added (neuer SSH-Schlüssel)",
+		textEventPortOpened:       "port-opened (neuer offener Port)",
 		textEventResourceWarning:  "resource-warning (Platz, Speicher oder Last wird knapp)",
 		textEventResourceCritical: "resource-critical (Platz, Speicher oder Last ist kritisch)",
 		textEventResourceResolved: "resource-resolved (Lage ist vorbei)",

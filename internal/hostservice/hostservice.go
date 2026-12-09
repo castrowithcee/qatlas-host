@@ -95,6 +95,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	s.history, s.now = hist, now
 	histDone := make(chan struct{})
 	go func() { defer close(histDone); hist.run(ctx) }()
+	secDone := s.startSecurity(ctx, cfg, now)
 	defer s.startResources(ctx, cfg, now)()
 	log.Info("host service started")
 	sweepDone := s.startSweep(ctx)
@@ -107,6 +108,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	s.serve(ctx, l, false)
 	stationsDone()
 	sweepDone()
+	secDone()
 	hostsDone()
 	<-histDone
 	log.Info("host service stopped")
@@ -184,8 +186,10 @@ type server struct {
 	// resourceCfg is the settings file of the resource watch; resources is the watch, nil until it starts.
 	resourceCfg *resourceSettings
 	resources   *resourceWatch
-	vault       *hostvault.Store
-	redeem      redeemState
+	// security is the watch for anomalies; nil while it is off.
+	security *securityWatch
+	vault    *hostvault.Store
+	redeem   redeemState
 	// hosts asks the hosts this instance is coupled to; set before the first request.
 	hosts *hostWatch
 	// recipes are the recipes whose secret settings the vault takes.

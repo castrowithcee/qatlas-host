@@ -1,0 +1,73 @@
+package notifier
+
+import (
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestHostChannelOfFormat4GetsTheSecurityEventsOnUpdate(t *testing.T) {
+	dir := t.TempDir()
+	old := strings.Replace(oldAll, "]", `,"reboot-required","change-taken-back","oom-killed","service-failed","service-recovered"]`, 1)
+	doc := strings.Replace(channelsDoc("4"), oldAll, old, 1)
+	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(doc), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s, err := OpenHostSettings(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := eventsOf(t, s, "all"); !slices.Equal(got, HostEvents) {
+		t.Fatalf("all = %v", got)
+	}
+	if got := eventsOf(t, s, "some"); !slices.Equal(got, []string{"failed", "ready"}) {
+		t.Fatalf("some = %v", got)
+	}
+}
+
+func TestSecurityEventsAreForTheHostOnlyAndRootLoginsGoAtOnce(t *testing.T) {
+	urgent := []string{EventLoginNewOrigin, EventLoginRoot, EventAdminAdded, EventSSHKeyAdded}
+	for _, e := range format5Events {
+		if slices.Contains(AllEvents, e) || !slices.Contains(HostEvents, e) {
+			t.Errorf("%s: instance %v, host %v", e, slices.Contains(AllEvents, e), slices.Contains(HostEvents, e))
+		}
+		if got := !waits(Channel{Type: TypeSMTP}, e); got != slices.Contains(urgent, e) {
+			t.Errorf("%s goes at once: %v", e, got)
+		}
+	}
+}
+
+func TestSecurityMessages(t *testing.T) {
+	at := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	for _, tc := range []struct {
+		ev      Event
+		subject string
+		text    []string
+		json    []string
+	}{
+		{Event{Type: EventLoginNewOrigin, User: "demo", Address: "192.0.2.7", Time: at}, "new address 192.0.2.7", []string{"demo", "192.0.2.7", "mark the address as known"}, []string{`"address":"192.0.2.7"`, `"user":"demo"`}},
+		{Event{Type: EventLoginRoot, User: "root", Address: "192.0.2.7", Time: at}, "as root from 192.0.2.7", []string{"2026-01-02T03:04:05Z"}, []string{`"at":"2026-01-02T03:04:05Z"`}},
+		{Event{Type: EventLoginFailures, Address: "192.0.2.7", Count: 12, Time: at}, "12 failed SSH logins from 192.0.2.7", []string{"12 SSH logins"}, []string{`"count":12`}},
+		{Event{Type: EventAdminAdded, User: "demo", Time: at}, "new administrator demo", []string{"administrator group"}, []string{`"user":"demo"`}},
+		{Event{Type: EventSSHKeyAdded, User: "demo", Detail: "SHA256:example", Time: at}, "new SSH key for demo", []string{"Fingerprint: SHA256:example"}, []string{`"detail":"SHA256:example"`}},
+		{Event{Type: EventPortOpened, Detail: "tcp/8080", Time: at}, "new open port tcp/8080", []string{"listens on tcp/8080"}, []string{`"detail":"tcp/8080"`}},
+	} {
+		m := Message(tc.ev)
+		if m.Event != tc.ev.Type || !strings.Contains(m.Subject, tc.subject) {
+			t.Errorf("%s: subject %q", tc.ev.Type, m.Subject)
+		}
+		for _, want := range tc.text {
+			if !strings.Contains(m.Text, want) {
+				t.Errorf("%s: text %q lacks %q", tc.ev.Type, m.Text, want)
+			}
+		}
+		for _, want := range tc.json {
+			if !strings.Contains(string(m.JSON), want) {
+				t.Errorf("%s: json %s lacks %q", tc.ev.Type, m.JSON, want)
+			}
+		}
+	}
+}

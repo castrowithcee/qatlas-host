@@ -62,6 +62,14 @@ const (
 	EventOOMKilled        = "oom-killed"
 	EventServiceFailed    = "service-failed"
 	EventServiceRecovered = "service-recovered"
+	// The anomalies the security watch of the host service reports, see security.go. Only the channels of the host
+	// select them. The first four go out at once, see urgentEvents; failed logins and new ports are collected.
+	EventLoginNewOrigin = "login-new-origin"
+	EventLoginRoot      = "login-root"
+	EventLoginFailures  = "login-failures"
+	EventAdminAdded     = "admin-added"
+	EventSSHKeyAdded    = "ssh-key-added"
+	EventPortOpened     = "port-opened"
 	// EventResourceWarning is a resource of the host that ran low for its hold time, or a disk forecast to fill up
 	// soon, and EventResourceCritical one that ran critically low. EventResourceResolved ends the situation of its
 	// subject. A critical one is sent at once, see urgentEvents; the others are collected.
@@ -105,6 +113,7 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
 var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
+	EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened,
 	EventResourceWarning, EventResourceCritical, EventResourceResolved)
 
 // The security of an SMTP channel.

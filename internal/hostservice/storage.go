@@ -11,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/securitystore"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
@@ -21,6 +22,7 @@ const (
 	storeMetrics         = MetricsFile
 	storeUsageSettings   = usagehistory.SettingsFile
 	storeActionLog       = "logs"
+	storeSecurity        = securitystore.File
 	storeProposals       = "proposals"
 	storeProposalCommand = "proposal-commands.json"
 	storeHostChannels    = notifier.HostSettingsFile
@@ -98,6 +100,13 @@ func (st storage) overview(c *call) (any, error) {
 	if err != nil {
 		return nil, err
 	}
+	if sec := st.s.security; sec != nil {
+		info, err := sec.storageInfo(ctx)
+		if err != nil {
+			return nil, fmt.Errorf("measure the security store: %w", err)
+		}
+		out.Stores = append(out.Stores, info)
+	}
 	for _, f := range []struct{ key, name string }{
 		{storeUsageSettings, "Usage history settings"}, {storeProposalCommand, "Switch for proposals of free commands"},
 		{storeHostChannels, "Notification channels of the host"}, {storeFollowAllow, "Users whose instance may follow the host channels"},
@@ -157,6 +166,14 @@ func (st storage) cleanup(*call) (any, error) {
 	})
 	if err != nil {
 		return nil, err
+	}
+	if sec := st.s.security; sec != nil {
+		freed, err := sec.store.Compact(ctx, st.s.now())
+		r := control.StorageCleanupInfo{Key: storeSecurity, FreedBytes: max(freed, 0)}
+		if err != nil {
+			r.Code, r.Message = control.CodeInternal, fmt.Sprintf("The security store could not be cleaned up: %v", err)
+		}
+		out.Stores = append(out.Stores, r)
 	}
 	// The log applies its retention when it appends the entry of this very request, so the files it will
 	// remove are counted now.

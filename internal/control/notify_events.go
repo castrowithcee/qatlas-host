@@ -16,6 +16,14 @@ const (
 	NotifyEventOOMKilled        = "oom-killed"
 	NotifyEventServiceFailed    = "service-failed"
 	NotifyEventServiceRecovered = "service-recovered"
+	// The events of the security watch: a login from a new address, a login as root, failed logins from one address,
+	// a new administrator, a new SSH key and a new open port.
+	NotifyEventLoginNewOrigin = "login-new-origin"
+	NotifyEventLoginRoot      = "login-root"
+	NotifyEventLoginFailures  = "login-failures"
+	NotifyEventAdminAdded     = "admin-added"
+	NotifyEventSSHKeyAdded    = "ssh-key-added"
+	NotifyEventPortOpened     = "port-opened"
 	// The events of a resource of the host that runs low or critically low, and of its situation ending.
 	NotifyEventResourceWarning  = "resource-warning"
 	NotifyEventResourceCritical = "resource-critical"

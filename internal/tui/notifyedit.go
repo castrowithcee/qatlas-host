@@ -50,28 +50,11 @@ func notifyEditGerman() map[kittui.TextID]string {
 	}
 }
 
-var notifyEvents = []struct {
-	id   string
-	text kittui.TextID
-}{
-	{control.NotifyEventSucceeded, textEventSucceeded}, {control.NotifyEventFailed, textEventFailed},
-	{control.NotifyEventRolledBack, textEventRolledBack}, {control.NotifyEventRollbackFailed, textEventRollbackFailed},
-	{control.NotifyEventContainerFailed, textEventContainerFailed}, {control.NotifyEventRecovered, textEventRecovered},
-	{control.NotifyEventRecoveryFailed, textEventRecoveryFailed}, {control.NotifyEventUpdateAvailable, textEventUpdateAvailable},
-	{control.NotifyEventPatchAvailable, textEventPatchAvailable},
-	{control.NotifyEventNotReady, textEventNotReady}, {control.NotifyEventReady, textEventReady},
-	{control.NotifyEventCheckFailed, textEventCheckFailed},
-	{control.NotifyEventRebootRequired, textEventRebootRequired},
-	{control.NotifyEventChangeTakenBack, textEventChangeTakenBack},
-	{control.NotifyEventOOMKilled, textEventOOMKilled}, {control.NotifyEventServiceFailed, textEventServiceFailed},
-	{control.NotifyEventServiceRecovered, textEventServiceRecovered},
-	{control.NotifyEventResourceWarning, textEventResourceWarning}, {control.NotifyEventResourceCritical, textEventResourceCritical},
-	{control.NotifyEventResourceResolved, textEventResourceResolved},
-}
-
 // hostOnlyEvents are the events only a channel of the host can select.
 var hostOnlyEvents = map[string]bool{control.NotifyEventRebootRequired: true, control.NotifyEventChangeTakenBack: true,
 	control.NotifyEventOOMKilled: true, control.NotifyEventServiceFailed: true, control.NotifyEventServiceRecovered: true,
+	control.NotifyEventLoginNewOrigin: true, control.NotifyEventLoginRoot: true, control.NotifyEventLoginFailures: true,
+	control.NotifyEventAdminAdded: true, control.NotifyEventSSHKeyAdded: true, control.NotifyEventPortOpened: true,
 	control.NotifyEventResourceWarning: true, control.NotifyEventResourceCritical: true, control.NotifyEventResourceResolved: true}
 
 // channelEvents are the events the channels of the page shown can receive, in the order of the notifier. Only the

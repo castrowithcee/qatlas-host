@@ -181,3 +181,15 @@ func hostReach(p Port, rs *rulesets) (Reach, string) {
 	}
 	return rs.reach(addr, p.Protocol, p.Port)
 }
+
+// Listening lists the listening sockets of the host as they are, without the program that owns them, the verdict
+// of the firewall or the ports of containers, which keeps it cheap enough to run every minute. A socket on a port
+// that Docker publishes shows as the proxy of its engine.
+func Listening(fsys fs.FS) []Port {
+	var out []Port
+	for _, l := range readListeners(fsys) {
+		out = append(out, Port{Protocol: l.proto, Address: l.addr.String(), Port: l.port, Origin: OriginHost})
+	}
+	sortPorts(out)
+	return out
+}
