@@ -35,10 +35,12 @@ rs_clean() {
 		rm -rf /run/e2e-small.loop '$rs_img' '$rs_mnt'" || true
 }
 
-# rs_fill fills the file system up to $1 percent, at the lowest, with one file.
+# rs_fill fills the file system up to $1 percent, at the lowest, with one file. ext4 reuses the blocks of a removed
+# file only after the journal committed, so sync runs before the free blocks are counted.
 rs_fill() {
 	docker exec "$host" sh -ec "
 		rm -f '$rs_mnt/fill'
+		sync
 		set -- \$(stat -f -c '%b %f %S' '$rs_mnt')
 		want=\$((\$1 * $1 + 99))
 		want=\$((want / 100))
