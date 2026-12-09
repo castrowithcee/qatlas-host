@@ -93,14 +93,17 @@ func (stackService) Release(ctx context.Context, root string) error {
 	return stackCall(ctx, client.CallTimeout, control.SourceRemoveCommand, control.SourceRemoveArgs{Path: root}, &control.SourceRemoveResult{})
 }
 
-// Stop stops the stack; a stack the service does not know is already not running.
+// Stop stops the stack; a stack the service does not know is already not running. It waits for a run that is
+// active, such as the one a commit of the routes starts.
 func (stackService) Stop(ctx context.Context, name string) error {
-	err := stackCall(ctx, control.StackActionTimeout, control.StackStopCommand, control.StackActionArgs{Stack: name}, &control.StackActionResult{})
-	var remote *control.Error
-	if errors.As(err, &remote) && remote.Code == control.CodeNoSuchStack {
-		return nil
-	}
-	return err
+	return whenReady(ctx, func() error {
+		err := stackCall(ctx, control.StackActionTimeout, control.StackStopCommand, control.StackActionArgs{Stack: name}, &control.StackActionResult{})
+		var remote *control.Error
+		if errors.As(err, &remote) && remote.Code == control.CodeNoSuchStack {
+			return nil
+		}
+		return err
+	})
 }
 
 // stackRetryEvery and stackRetryFor bound how long a call that needs the stack waits for its first run: right after

@@ -316,6 +316,42 @@ func TestStackRemoveStopsTheStackRemovesItsFilesAndKeepsItsData(t *testing.T) {
 	}
 }
 
+// A proxy stack holds more than the recipe wrote: committed route files and an override with networks, the
+// certificates in data and the list of routes at the root. Its removal takes only the recipe's files away.
+func TestStackRemoveOfAProxyKeepsItsRoutesOverrideAndData(t *testing.T) {
+	w, f := newStackWorld(t)
+	w.mustApply(ActionRecipeInstall, demoStack)
+	kept := map[string]string{
+		demoStack + "/dynamic/qhost-a.example.test.yml": "http: {}\n",
+		demoStack + "/compose.override.yaml":            "services: {}\n",
+		".qhost/routes.json":                            "{}\n",
+		demoStack + "/data/acme.json":                   "certs",
+	}
+	for p, content := range kept {
+		if err := os.MkdirAll(filepath.Dir(filepath.Join(f.root, p)), 0o750); err != nil {
+			t.Fatal(err)
+		}
+		writeBlob(t, filepath.Join(f.root, p), []byte(content), 0o640)
+		f.committed[p] = content
+	}
+	delete(f.committed, demoStack+"/data/acme.json") // the service leaves data out of Git
+	w.mustApply(ActionRecipeRemove, demoStack)
+	if w.stackFile("compose.yaml") != "" || w.stackFile("box.env") != "" || len(f.committed) != 3 {
+		t.Fatalf("after remove: %q %q, committed %v", w.stackFile("compose.yaml"), w.stackFile("box.env"), f.committed)
+	}
+	for p, content := range kept {
+		if now, _ := f.content(p); now != content {
+			t.Fatalf("%s after remove: %q", p, now)
+		}
+	}
+	if len(f.stopped) != 1 || len(f.commits) != 2 || strings.Join(f.commits[1], " ") != demoStack+"/compose.yaml "+demoStack+"/box.env" {
+		t.Fatalf("stopped %v commits %v", f.stopped, f.commits)
+	}
+	if _, ok := w.state().Recipes[demoStack]; ok {
+		t.Fatal("the state lists the recipe")
+	}
+}
+
 func TestStackRemoveToleratesAFileThatIsGone(t *testing.T) {
 	w, f := newStackWorld(t)
 	w.mustApply(ActionRecipeInstall, demoStack)

@@ -96,9 +96,14 @@ rt_cleanup() {
 	log 'scenario: removing what the section traefik-routes started'
 	as_admin "sudo qhost route remove a.$rt_domain --confirm" >/dev/null 2>&1 || true
 	as_admin "sudo qhost route remove h.$rt_domain --confirm" >/dev/null 2>&1 || true
+	# The way of an admin comes before the hard cleanup, which would hide why it failed.
+	if [ "$(software_status traefik)" != missing ]; then
+		out=$(as_admin 'sudo qhost --output json software remove traefik --confirm 2>&1') ||
+			log "scenario: software remove traefik failed: $out"
+	fi
 	docker exec "$host" docker rm -f "$rt_hostsvc" >/dev/null 2>&1 || true
 	docker rm -f "$prefix-rt-outside" >/dev/null 2>&1 || true
-	docker exec "$host" sh -c 'ufw --force reset >/dev/null 2>&1; ufw --force disable >/dev/null 2>&1; rm -f /etc/ufw/*.rules.[0-9]*' >/dev/null 2>&1 || true
+	fwp_restore >/dev/null 2>&1 || true
 	for name in route-a route-b route-l; do
 		qd stack network leave "$name" >/dev/null 2>&1 || true
 	done
@@ -106,7 +111,6 @@ rt_cleanup() {
 		docker exec "$host" docker compose -p "$name" down --remove-orphans >/dev/null 2>&1 || true
 		docker exec "$host" docker network rm "qhost-proxy-$name" >/dev/null 2>&1 || true
 	done
-	as_admin 'sudo qhost software remove traefik --confirm' >/dev/null 2>&1 || true
 	qd --output json source remove /srv/qhost/stacks --yes >/dev/null 2>&1 || true
 	docker exec "$host" rm -rf /srv/qhost
 }
@@ -219,7 +223,7 @@ rt_host_route() {
 	! rt_ufw_8080 >/dev/null || fail "ufw still has a rule for port 8080: $(rt_ufw_8080)"
 	docker exec "$host" docker rm -f "$rt_hostsvc" >/dev/null
 	docker rm -f "$prefix-rt-outside" >/dev/null
-	docker exec "$host" sh -c 'ufw --force reset >/dev/null 2>&1; ufw --force disable >/dev/null 2>&1; rm -f /etc/ufw/*.rules.[0-9]*'
+	fwp_restore
 	log 'scenario: h.routes.test answered with the service on the host, ufw let in the proxy network only, and the removal closed the port'
 }
 

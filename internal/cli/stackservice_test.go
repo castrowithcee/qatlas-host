@@ -69,6 +69,24 @@ func TestStackServiceKnowsWhetherTheRootIsBoundAndStopsAnUnknownStackQuietly(t *
 	}
 }
 
+func TestStackServiceStopWaitsForTheRunThatIsActive(t *testing.T) {
+	old := stackRetryEvery
+	stackRetryEvery = time.Millisecond
+	t.Cleanup(func() { stackRetryEvery = old })
+	asked := 0
+	startFakeService(t, fakeHandlers{
+		control.StackStopCommand: func(json.RawMessage) any {
+			if asked++; asked < 3 {
+				return control.NewError(control.CodeRunActive, "a run of the stack is active")
+			}
+			return control.StackActionResult{Stack: "traefik", Action: "stop", Stopped: true}
+		},
+	})
+	if err := (stackService{}).Stop(context.Background(), "traefik"); err != nil || asked != 3 {
+		t.Fatalf("err %v asked %d", err, asked)
+	}
+}
+
 func TestStackServiceWaitsForTheStackBeforeItWritesASecretAndStartsARun(t *testing.T) {
 	old := stackRetryEvery
 	stackRetryEvery = time.Millisecond
