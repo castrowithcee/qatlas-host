@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups  [Software]  Deployment   Plattform  
+────────────────────────────────────────────────────────────────────────────────
+                                             [ d entfernen ] [ e Einstellungen ]
+╭─ Teststack ──────────────────────────────────────────────────── installiert ─╮
+│ Betreibt einen Testcontainer als Stack. Nur für Tests.                       │
+│                                                                              │
+│ Läuft als Stack /srv/qhost/stacks/test-stack und wird von qhost geführt.     │
+│ Entfernen stoppt den Stack, seine Volumes und Daten bleiben.                 │
+│                                                                              │
+│ Dateien: /srv/qhost/stacks/test-stack/compose.yaml, /srv/qhost/stacks/test-  │
+│ stack/.env                                                                   │
+│                                                                              │
+│ Einstellungen                                                                │
+│ Image (image): registry.example/demo:1 (Standard)                            │
+│ Begrüßung (greeting): hi                                                     │
+│ Token (token): geheim, im Tresor und nie angezeigt                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen    ↑/↓ Auswählen

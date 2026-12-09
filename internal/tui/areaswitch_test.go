@@ -34,7 +34,7 @@ func TestHiddenDeploymentTakesItsScreensOutAndTouchesNothing(t *testing.T) {
 	if m.area != areaOverview {
 		t.Fatalf("the interface starts on the hidden area %q", m.area)
 	}
-	want := []kittui.AreaID{areaOverview, areaHost, areaSecurity, areaPlatform}
+	want := []kittui.AreaID{areaOverview, areaHost, areaSecurity, areaBackups, areaSoftware, areaPlatform}
 	if got := areaIDs(m); !slices.Equal(got, want) {
 		t.Fatalf("areas %v, want %v", got, want)
 	}
@@ -54,7 +54,7 @@ func TestHiddenDeploymentTakesItsScreensOutAndTouchesNothing(t *testing.T) {
 		t.Fatalf("right opens %q", m.area)
 	}
 	screen := m.render()
-	for _, hidden := range []string{"Deployment", "Stacks", "Runs", "Containers", "Credentials", "Webhooks", "Backups"} {
+	for _, hidden := range []string{"Deployment", "Stacks", "Runs", "Containers", "Credentials", "Webhooks", "Maintenance window"} {
 		if strings.Contains(screen, hidden) {
 			t.Errorf("the screen shows %q:\n%s", hidden, screen)
 		}

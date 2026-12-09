@@ -35,7 +35,7 @@ func (m *Model) pageFormArea() bool {
 
 func (m *Model) formShown() bool {
 	return (m.area == areaSettings || m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals ||
-		m.area == areaSystem || m.area == areaSecurity) && m.set.form != nil
+		m.area == areaSystem || m.area == areaBackups || m.area == areaSoftware || m.area == areaSecurity) && m.set.form != nil
 }
 
 // formFocused reports whether the open form takes the keys. A page form shares the screen with the tab lines and

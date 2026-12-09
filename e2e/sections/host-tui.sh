@@ -19,7 +19,9 @@
 # of the host at once and named on the Overview, and its recovery is reported too. The recipe tailscale installs a stand-in
 # for the client from the local package source and the main point Network shows it unsigned and signed in, and not at all after
 # the removal. The recipe netbird runs a stand-in client from the test registry as a stack and the same area shows it
-# unconnected, with the key kept in secrets.env, and connected. sudo qhost host apply ssh.harden
+# unconnected, with the key kept in secrets.env, and connected. The main point Software installs and removes the test
+# recipe through its form and the question of the interface, and the list shows the state each time.
+# sudo qhost host apply ssh.harden
 # with a deadline leaves the SSH server with keys only, a key still logs in, and the root helper takes the hardening back
 # at the deadline when nobody confirms.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
@@ -1314,6 +1316,60 @@ scenario_tui_network() {
 	docker exec "$host" sh -c "rm -f '$tn_state' /etc/qhost/recipes.json"
 	packages_reset_updates || fail 'cannot reset the package source'
 	log 'scenario: the recipe tailscale installed the stand-in client and the Network area showed it unsigned and signed in'
+}
+
+# tsw_row_has succeeds when the row of the test recipe in the list of Software shows the state $1.
+tsw_row_has() {
+	tui_screen | grep -F -- 'Test tool' | grep -qF -- "$1"
+}
+
+# scenario_tui_software proves the main point Software with the test recipe: the list shows it as missing, I opens
+# the form of its settings, F2 the question with the settings and the commands, y runs the install through the root
+# hook and the row then shows it as installed. d asks to remove it, and the row shows it as missing again. The token,
+# a secret, stays empty, since it needs the vault.
+scenario_tui_software() {
+	tui_log=$work/tui-software-screens.log
+	: >"$tui_log"
+	docker exec "$host" sh -c 'rm -f /etc/qhost/recipes.json /etc/default/qhost-test-tool'
+	packages_provide_updates || fail 'cannot refresh the local package source'
+
+	step 'the main point Software lists the test recipe as missing'
+	tn_start
+	tui_area software
+	tui_wait 'Test tool' 15
+	tui_walk_down 'the row of the test recipe' grep -Eq '(^|[│║] )> Test tool '
+	tui_wait missing 10 tsw_row_has
+
+	step 'I opens the settings, F2 asks with the settings and the commands, y installs the package'
+	tui_send I
+	tui_wait 'Settings of Test tool' 10
+	tui_has 'Greeting' || fail "the form lacks the greeting: $(tui_screen)"
+	tui_send F2
+	tui_wait 'Install Test tool?' 10
+	tui_has 'greeting=hello' || fail "the question does not show the greeting: $(tui_screen)"
+	tui_has 'mode=quiet' || fail "the question does not show the mode: $(tui_screen)"
+	tui_send y
+	tui_wait 'Done: Install Test tool?' 60
+	tui_send Enter
+	tui_wait installed 15 tsw_row_has
+	[ -n "$(package_version "$test_recipe_package")" ] || fail "$test_recipe_package is not installed after the install of the interface"
+	docker exec "$host" grep -qx 'greeting = hello' /etc/default/qhost-test-tool || fail 'the settings file lacks the greeting of the form'
+	[ "$(software_status)" = installed ] || fail "software list shows $(software_status) after the install of the interface, want installed"
+
+	step 'd asks to remove the recipe, y removes the package and the row shows it as missing'
+	tui_send d
+	tui_wait 'Remove Test tool?' 10
+	tui_send y
+	tui_wait 'Done: Remove Test tool?' 60
+	tui_send Enter
+	tui_wait missing 15 tsw_row_has
+	[ -z "$(package_version "$test_recipe_package")" ] || fail "$test_recipe_package is still installed after the removal of the interface"
+	[ "$(software_status)" = missing ] || fail "software list shows $(software_status) after the removal of the interface, want missing"
+	tn_stop
+
+	docker exec "$host" sh -c 'rm -f /etc/qhost/recipes.json /etc/default/qhost-test-tool'
+	packages_reset_updates || fail 'cannot reset the package source'
+	log 'scenario: the main point Software installed and removed the test recipe through its form and the question'
 }
 
 # scenario_tui_netbird proves the recipe netbird and its panel of the Network area. The build of the test release has the

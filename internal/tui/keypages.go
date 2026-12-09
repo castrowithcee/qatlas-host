@@ -27,6 +27,7 @@ const (
 	onUpdates       = onHost + string(pageUpdates)
 	onServices      = onHost + string(pageServices)
 	onFolders       = onHost + string(pageFolders)
+	onBackups       = string(areaBackups) + "/" + string(areaBackups)
 )
 
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
@@ -106,6 +107,10 @@ var actionPages = map[kittui.ActionID][]string{
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},
 	// The update actions act on Host > Updates only.
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
+	// Checking a backup target and showing its key act on the Backups area only.
+	actBackupCheck: {onBackups}, actBackupShowKey: {onBackups},
+	// The recipe actions act on Software only.
+	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware},
 }
 
 // withPages ties the actions of table to their pages.
