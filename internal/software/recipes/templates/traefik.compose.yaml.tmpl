@@ -1,0 +1,14 @@
+# Written by qhost.
+name: traefik
+services:
+  traefik:
+    image: TRAEFIK_IMAGE
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./dynamic:/etc/traefik/dynamic:ro
+      # Certificates of the ACME server: the data folder of the stack, which Git never holds.
+      - ./data:/data

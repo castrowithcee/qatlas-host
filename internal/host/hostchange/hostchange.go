@@ -270,6 +270,7 @@ func Default() *Registry {
 		func(r *Registry) error { return RegisterSSHActions(r, DefaultSSHHost()) },
 		func(r *Registry) error { return RegisterFirewallActions(r, DefaultFirewallHost()) },
 		registerBackupActions,
+		RegisterRouteActions,
 	} {
 		if err := register(r); err != nil {
 			panic(err)

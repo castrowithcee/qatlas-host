@@ -1,0 +1,223 @@
+package hostchange
+
+import (
+	"context"
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+)
+
+type routeExec struct{ runs int }
+
+func (e *routeExec) Run(_ context.Context, c Command) ([]byte, error) {
+	e.runs++
+	return nil, runRouteStep(c)
+}
+
+type routeWorld struct {
+	t      *testing.T
+	f      *fakeStacks
+	runner *Runner
+}
+
+// newRouteWorld is a stack root below a temporary folder, with the stack of the proxy in it when withProxy is set.
+func newRouteWorld(t *testing.T, withProxy bool) *routeWorld {
+	t.Helper()
+	dir := t.TempDir()
+	f := &fakeStacks{root: filepath.Join(dir, "srv", "stacks"), committed: map[string]string{}, secrets: map[string]string{}}
+	if err := f.add(); err != nil {
+		t.Fatal(err)
+	}
+	if withProxy {
+		if err := os.MkdirAll(filepath.Join(f.root, "traefik"), 0o750); err != nil {
+			t.Fatal(err)
+		}
+	}
+	oldRoot, oldSvc, oldGw := recipe.StackRoot, stackService, routeGateway
+	recipe.StackRoot, stackService = f.root, f
+	t.Cleanup(func() { recipe.StackRoot, stackService, routeGateway = oldRoot, oldSvc, oldGw })
+	r := NewRegistry()
+	if err := RegisterRouteActions(r); err != nil {
+		t.Fatal(err)
+	}
+	j, err := OpenJournal(filepath.Join(dir, "host", "journal"), os.Getuid())
+	if err != nil {
+		t.Fatal(err)
+	}
+	clock := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
+	return &routeWorld{t: t, f: f, runner: &Runner{Registry: r, Journal: j, Exec: &routeExec{}, SudoUID: 1000,
+		Now: func() time.Time { clock = clock.Add(time.Second); return clock }}}
+}
+
+func (w *routeWorld) apply(action string, args ...string) (Result, error) {
+	return w.runner.Apply(context.Background(), action, args, nil)
+}
+
+// refused says the action did not change anything: it returned an error or ended in a result other than applied.
+func (w *routeWorld) refused(action string, args ...string) error {
+	res, err := w.apply(action, args...)
+	if err == nil && res.Entry.Result != ResultApplied {
+		err = errors.New(res.Entry.Error)
+	}
+	return err
+}
+
+func (w *routeWorld) mustApply(action string, args ...string) Result {
+	w.t.Helper()
+	res, err := w.apply(action, args...)
+	if err != nil || res.Entry.Result != ResultApplied || res.Entry.Check != CheckPassed {
+		w.t.Fatalf("%s: %v %+v", action, err, res.Entry)
+	}
+	return res
+}
+
+func (w *routeWorld) has(path string) bool {
+	_, err := os.Stat(filepath.Join(w.f.root, path))
+	return err == nil
+}
+
+const (
+	appFile = "traefik/dynamic/qhost-app.example.org.yml"
+	appHost = "app.example.org"
+)
+
+func TestRouteAddWritesListAndProxyFileAndCommitsBoth(t *testing.T) {
+	w := newRouteWorld(t, true)
+	w.mustApply(ActionRouteAdd, appHost, "acme", "stack", "shop", "web", "8080")
+	if !w.has(routeListRel) || !w.has(appFile) {
+		t.Fatalf("list or file missing")
+	}
+	data, _ := os.ReadFile(filepath.Join(w.f.root, appFile))
+	if !strings.Contains(string(data), `url: "http://web:8080"`) || !strings.HasPrefix(string(data), "# Written by qhost") {
+		t.Errorf("file:\n%s", data)
+	}
+	if len(w.f.commits) != 1 || strings.Join(w.f.commits[0], " ") != routeListRel+" "+appFile {
+		t.Errorf("commits %v", w.f.commits)
+	}
+	if _, committed := w.f.committed[appFile]; !committed {
+		t.Error("the proxy file is not committed")
+	}
+}
+
+func TestRouteRemoveDeletesOnlyTheFileOfTheRoute(t *testing.T) {
+	w := newRouteWorld(t, true)
+	w.mustApply(ActionRouteAdd, appHost, "acme", "stack", "shop", "web", "8080")
+	w.mustApply(ActionRouteAdd, "b.example.org", "internal", "stack", "blog", "app", "80")
+	hand := filepath.Join(w.f.root, "traefik/dynamic/mine.yml")
+	if err := os.WriteFile(hand, []byte("x: 1\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	w.mustApply(ActionRouteRemove, appHost)
+	if w.has(appFile) || !w.has("traefik/dynamic/qhost-b.example.org.yml") || !w.has("traefik/dynamic/mine.yml") {
+		t.Fatal("wrong files left")
+	}
+	if _, ok := w.f.committed[appFile]; ok {
+		t.Error("the removal is not committed")
+	}
+	if err := w.refused(ActionRouteRemove, appHost); err == nil {
+		t.Error("removing a route that is not there succeeded")
+	}
+}
+
+func TestRouteUndoPutsTheListAndFilesBack(t *testing.T) {
+	w := newRouteWorld(t, true)
+	first := w.mustApply(ActionRouteAdd, appHost, "acme", "stack", "shop", "web", "8080")
+	second := w.mustApply(ActionRouteAdd, "b.example.org", "acme", "stack", "blog", "app", "80")
+	if _, err := w.runner.Undo(context.Background(), second.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	if w.has("traefik/dynamic/qhost-b.example.org.yml") || !w.has(appFile) {
+		t.Fatal("undo of the second route left the wrong files")
+	}
+	if _, err := w.runner.Undo(context.Background(), first.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	if w.has(routeListRel) || w.has(appFile) {
+		t.Fatal("undo of the first route left a file")
+	}
+	if left, _ := w.f.Changed(context.Background(), w.f.root, []string{routeListRel, appFile}); len(left) != 0 {
+		t.Errorf("not committed after undo: %v", left)
+	}
+}
+
+func TestRouteWithoutProxyKeepsTheListAndSyncWritesTheFilesLater(t *testing.T) {
+	w := newRouteWorld(t, false)
+	w.mustApply(ActionRouteAdd, appHost, "acme", "stack", "shop", "web", "8080")
+	if !w.has(routeListRel) || w.has("traefik") {
+		t.Fatal("the proxy folder was made or the list is missing")
+	}
+	if err := os.MkdirAll(filepath.Join(w.f.root, "traefik"), 0o750); err != nil {
+		t.Fatal(err)
+	}
+	w.mustApply(ActionRouteSync)
+	if !w.has(appFile) {
+		t.Fatal("sync wrote no file")
+	}
+}
+
+func TestRouteToTheHostNeedsTheGateway(t *testing.T) {
+	w := newRouteWorld(t, true)
+	if err := w.refused(ActionRouteAdd, appHost, "internal", "host", "3000"); err == nil || !strings.Contains(err.Error(), "gateway") {
+		t.Fatalf("without a gateway: %v", err)
+	}
+	if w.has(routeListRel) || w.has(appFile) {
+		t.Fatal("a failed add left files")
+	}
+	SetRouteGateway(func() (string, error) { return "172.30.0.1", nil })
+	w.mustApply(ActionRouteAdd, appHost, "internal", "host", "3000")
+	data, _ := os.ReadFile(filepath.Join(w.f.root, appFile))
+	if !strings.Contains(string(data), "http://172.30.0.1:3000") {
+		t.Errorf("file:\n%s", data)
+	}
+}
+
+func TestRouteActionsRefuseBadArguments(t *testing.T) {
+	w := newRouteWorld(t, true)
+	for name, args := range map[string][]string{
+		"wildcard":     {"*.example.org", "acme", "host", "80"},
+		"idn":          {"bücher.example.org", "acme", "host", "80"},
+		"cert":         {appHost, "none", "host", "80"},
+		"port":         {appHost, "acme", "host", "99999"},
+		"port text":    {appHost, "acme", "host", "http"},
+		"injection":    {appHost, "acme", "stack", "shop", "web\n- url: http://evil", "80"},
+		"stack path":   {appHost, "acme", "stack", "../x", "web", "80"},
+		"missing part": {appHost, "acme", "stack", "shop", "80"},
+		"extra":        {appHost, "acme", "host", "80", "more"},
+	} {
+		if err := w.refused(ActionRouteAdd, args...); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+	if err := w.refused(ActionRouteRemove, "bad domain"); err == nil {
+		t.Error("remove accepted a bad domain")
+	}
+	if w.has(routeListRel) {
+		t.Error("a refused change wrote the list")
+	}
+}
+
+func TestRouteAddRefusesADuplicateAndKeepsTheFiles(t *testing.T) {
+	w := newRouteWorld(t, true)
+	w.mustApply(ActionRouteAdd, appHost, "acme", "stack", "shop", "web", "8080")
+	if err := w.refused(ActionRouteAdd, "APP.example.org", "acme", "stack", "other", "web", "80"); err == nil {
+		t.Fatal("a second route for the domain was accepted")
+	}
+	data, _ := os.ReadFile(filepath.Join(w.f.root, appFile))
+	if !strings.Contains(string(data), "http://web:8080") {
+		t.Errorf("the file changed:\n%s", data)
+	}
+}
+
+func TestRouteStepRefusesWrongArguments(t *testing.T) {
+	newRouteWorld(t, true)
+	for _, argv := range [][]string{{stepRouteApply}, {stepRouteApply, "add"}, {stepRouteApply, "remove"}, {stepRouteApply, "drop", "x"}, {stepRouteRestore, "x"}} {
+		if err := runRouteStep(Command{Argv: argv, Builtin: true}); err == nil {
+			t.Errorf("%v accepted", argv)
+		}
+	}
+}
