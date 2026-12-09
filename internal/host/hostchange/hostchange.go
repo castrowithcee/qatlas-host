@@ -4,8 +4,8 @@
 // Default registers the production actions: the user actions of users.go, the folder action of folder.go and
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
 // actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the ban
-// action of fail2ban.go, the firewall actions of firewall.go, the restart of reboot.go and the backup target actions of
-// backup_targets.go.
+// action of fail2ban.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go and
+// the backup target actions of backup_targets.go.
 package hostchange
 
 import (
@@ -107,6 +107,9 @@ type Plan struct {
 	// RevertAfter, when set, is the deadline after which the root helper takes the change back unless it is
 	// confirmed; the runner orders this only once the change stands. Only a reversible change can have one.
 	RevertAfter time.Duration
+	// NeedsRevertAfter refuses the change without a deadline: it is safe only when the root helper takes it back
+	// unless a new login confirms it.
+	NeedsRevertAfter bool
 	// Redact lists further values that must never appear in an error text, beyond the command secrets: a
 	// password inside a larger standard input, for example.
 	Redact [][]byte
@@ -270,6 +273,9 @@ func Default() *Registry {
 		func(r *Registry) error { return RegisterSSHActions(r, DefaultSSHHost()) },
 		func(r *Registry) error { return RegisterFirewallActions(r, DefaultFirewallHost()) },
 		func(r *Registry) error { return RegisterFirewallReasonActions(r, DefaultFirewallHost()) },
+		func(r *Registry) error {
+			return RegisterFirewallTakeoverActions(r, TakeoverHost{FirewallHost: DefaultFirewallHost()})
+		},
 		registerBackupActions,
 	} {
 		if err := register(r); err != nil {
