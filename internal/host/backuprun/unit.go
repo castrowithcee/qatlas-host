@@ -48,7 +48,7 @@ func Timer(calendar string) string {
 
 // Service is the service unit of the regular backup with the settings s to their target t; packages is the
 // command that lists the installed packages (PackageList). It runs restic as root in a sandbox that reads
-// everything, writes only its cache and state folders and reaches only the target as far as systemd can express
+// everything, writes only its cache and state folders (and the folder of a local target) and reaches only the target as far as systemd can express
 // it. The credentials of the target reach restic only through LoadCredentialEncrypted=.
 func Service(s Settings, t backuptarget.Target, packages []string) (string, error) {
 	return hostLayout.service(s, t, packages)
@@ -88,6 +88,12 @@ func (l layout) service(s Settings, t backuptarget.Target, packages []string) (s
 		"UMask=0077", "Nice=10", "IOSchedulingClass=idle")
 	l.steps(w, s, backuptarget.Restic(s.Target, t, dir, l.cache+"/restic"), packages)
 	w.line(sandbox...)
+	// ProtectSystem=strict makes a folder on the host read-only, so the repository of a local target is the one
+	// more path the run may write. The dash lets a missing folder fail in restic, which the result then reports,
+	// instead of at the start of the unit, which would leave no result.
+	if t.Kind == backuptarget.KindLocal {
+		w.line("ReadWritePaths=-" + t.Path)
+	}
 	w.line(limits.lines...)
 	return w.text()
 }

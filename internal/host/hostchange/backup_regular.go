@@ -98,7 +98,7 @@ func (h BackupHost) planEnable(args []string, _ []byte) (Plan, error) {
 	return Plan{
 		Sentence: fmt.Sprintf("Switch on the regular backup of the host to the backup target %s at %s (systemd time): write the "+
 			"service %s and the timer %s and start the timer. The system then runs restic as root in a sandbox that reads "+
-			"everything, writes only its cache and its result %s and reaches only the target; qhost does not run the backup. "+
+			"everything, writes only its cache, its result %s and, for a folder on the host, the folder of the target, and reaches only the target; qhost does not run the backup. "+
 			"The choice of the target is kept in %s.", target, calendar, backuprun.ServicePath, backuprun.TimerPath,
 			backuprun.ResultPath, backuprun.SettingsPath),
 		Commands:      h.enableCommands(h.preview(backuprun.ServicePath, backuprun.TimerPath, backuprun.SettingsPath)),

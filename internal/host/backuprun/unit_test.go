@@ -48,7 +48,10 @@ func TestServiceReadsEverythingWritesOnlyCacheAndResultAndWaitsForItsTurn(t *tes
 			t.Errorf("the unit lacks %q:\n%s", want, unit)
 		}
 	}
-	for _, never := range []string{"PrivateNetwork", "ReadWritePaths", "qhost-backup-disk.access", "/usr/local/bin/qhost", "network-online"} {
+	if !got["ReadWritePaths=-/srv/backup"] {
+		t.Errorf("a local target is not writable for the unit:\n%s", unit)
+	}
+	for _, never := range []string{"PrivateNetwork", "qhost-backup-disk.access", "/usr/local/bin/qhost", "network-online"} {
 		if strings.Contains(unit, never) {
 			t.Errorf("the unit holds %q:\n%s", never, unit)
 		}
@@ -102,13 +105,13 @@ func TestServiceReachesOnlyTheTargetAsFarAsSystemdCanTell(t *testing.T) {
 		want, not []string
 	}{
 		"sftp by address": {target(t, "sftp", "host=192.0.2.10", "user=u100", "auth=key", "path=/srv/b"),
-			[]string{"IPAddressAllow=192.0.2.10", "IPAddressDeny=any", "RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6", "Wants=network-online.target"}, nil},
+			[]string{"IPAddressAllow=192.0.2.10", "IPAddressDeny=any", "RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6", "Wants=network-online.target"}, []string{"ReadWritePaths"}},
 		"s3 by name": {target(t, "s3", "endpoint=https://s3.example.org", "bucket=demo-bucket"),
 			[]string{"IPAddressDeny=link-local multicast", "RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6",
 				"Environment=AWS_SHARED_CREDENTIALS_FILE=/run/credentials/qhost-backup.service/qhost-backup-far.access",
-				"LoadCredentialEncrypted=qhost-backup-far.access:/etc/credstore.encrypted/qhost-backup-far.access"}, []string{"IPAddressAllow"}},
+				"LoadCredentialEncrypted=qhost-backup-far.access:/etc/credstore.encrypted/qhost-backup-far.access"}, []string{"IPAddressAllow", "ReadWritePaths"}},
 		"rest by address with port": {target(t, "rest", "url=http://198.51.100.7:8000/repo"),
-			[]string{"IPAddressAllow=198.51.100.7", "IPAddressDeny=any"}, nil},
+			[]string{"IPAddressAllow=198.51.100.7", "IPAddressDeny=any"}, []string{"ReadWritePaths"}},
 	} {
 		got := lines(service(t, s, tc.target))
 		for _, w := range tc.want {

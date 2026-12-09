@@ -151,8 +151,8 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 		"Das regelmäßige Backup an das Ziel %s (%s) einschalten, zur Zeit %s?",
 	},
 	textWhatBkEnable: {
-		"qhost writes a service and a timer of systemd. From then on the system runs restic as root in a sandbox that reads everything, writes only its cache and its result and reaches only the target; qhost does not run the backup. Switch it off again with the key on this page.",
-		"qhost schreibt einen Dienst und einen Timer von systemd. Danach führt das System restic als root in einer Sandbox aus, die alles liest, nur ihren Cache und ihr Ergebnis schreibt und nur das Ziel erreicht. qhost führt das Backup nicht aus. Mit der Taste dieser Seite schaltest du es wieder aus.",
+		"qhost writes a service and a timer of systemd. From then on the system runs restic as root in a sandbox that reads everything, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target; qhost does not run the backup. Switch it off again with the key on this page.",
+		"qhost schreibt einen Dienst und einen Timer von systemd. Danach führt das System restic als root in einer Sandbox aus, die alles liest, nur ihren Cache, ihr Ergebnis und bei einem Ordner auf dem Host den Ordner des Ziels schreibt und nur das Ziel erreicht. qhost führt das Backup nicht aus. Mit der Taste dieser Seite schaltest du es wieder aus.",
 	},
 	textAskBkOff: {
 		"Switch off the regular backup (target %s)?",

@@ -63,7 +63,7 @@ Example:
 	"backup enable": `enable switches the regular backup on to a target, at the backup place of the schedule.
 
 - It writes a service and a timer of systemd; the system runs restic, not qhost.
-- The run reads every file, writes only its cache and result and reaches only the target.
+- The run reads every file, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target.
 - It saves /etc, /home, /root, /srv, /opt, the Docker volumes, the state of qhost and the package list.
 
 Example:

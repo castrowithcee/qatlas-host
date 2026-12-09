@@ -22,7 +22,7 @@ var backupEnableLong = "enable runs the action backup.enable as root: it switche
 	"the time of the backup place of the schedule ('qhost schedule show'). It writes the service " + backuprun.ServicePath + "\n" +
 	"and the timer " + backuprun.TimerPath + " and starts the timer; switching it on again replaces them, with another\n" +
 	"target too. The system runs each backup: restic as root in a sandbox that reads every file, writes only its cache\n" +
-	backuprun.CacheDir + " and its result " + backuprun.ResultPath + " and reaches only the target, with the key and\n" +
+	backuprun.CacheDir + ", its result " + backuprun.ResultPath + " and, for a folder on the host, the folder of the target, and reaches only the target, with the key and\n" +
 	"the access of the target through LoadCredentialEncrypted=. It waits for its turn among the heavy tasks of the host\n" +
 	"(" + backuprun.HeavyTurn + "), saves the list of the installed packages, a consistent copy of the history\n" +
 	"database of the host service and the scope, and then removes the snapshots beyond the retention with restic\n" +
