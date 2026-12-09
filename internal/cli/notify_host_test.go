@@ -50,7 +50,7 @@ func (h *hostChannelsFake) handlers() fakeHandlers {
 			h.mu.Lock()
 			defer h.mu.Unlock()
 			h.added = append(h.added, a)
-			info := control.NotifyChannelInfo{Name: a.Name, Type: a.Type, Events: a.Events}
+			info := control.NotifyChannelInfo{Name: a.Name, Type: a.Type, Events: a.Events, Report: a.Report}
 			h.channels = append(h.channels, info)
 			return info
 		},
@@ -62,6 +62,9 @@ func (h *hostChannelsFake) handlers() fakeHandlers {
 			h.set = append(h.set, a)
 			for i := range h.channels {
 				if h.channels[i].Name == a.Name {
+					if a.Report != "" {
+						h.channels[i].Report = a.Report
+					}
 					return h.channels[i]
 				}
 			}
@@ -210,5 +213,42 @@ func TestHostNotifyChannelProposalIsApprovedAtTheHostService(t *testing.T) {
 		if strings.Contains(text, url) || strings.Contains(text, key) {
 			t.Fatalf("a secret part appears in the output or the result: %q", text)
 		}
+	}
+}
+
+func TestNotifyReportIsSetAndShown(t *testing.T) {
+	h := &hostChannelsFake{}
+	startFakeHostService(t, h.handlers())
+	useDeploySetupDone(t)
+	url, key := inventedWebhookSecrets()
+	if code, out, errOut := runWithStdin(t, url+"\n"+key+"\n", "notify", "add", "ops-hook", "--type", "webhook", "--report", "daily"); code != 0 || !strings.Contains(out, "daily") {
+		t.Fatalf("add: code %d, stdout %q, stderr %q", code, out, errOut)
+	}
+	if code, out, errOut := run(t, "notify", "set", "ops-hook", "--report", "off"); code != 0 || !strings.Contains(out, "off") {
+		t.Fatalf("set: code %d, stdout %q, stderr %q", code, out, errOut)
+	}
+	if len(h.added) != 1 || h.added[0].Report != "daily" || len(h.set) != 1 || h.set[0].Report != "off" {
+		t.Fatalf("the host got added %+v, set %+v", h.added, h.set)
+	}
+	if code, out, _ := run(t, "notify", "list"); code != 0 || !strings.Contains(out, "REPORT") || !strings.Contains(out, "off") {
+		t.Fatalf("list: code %d, stdout %q", code, out)
+	}
+	if code, out, _ := run(t, "notify", "list", "--output", "json"); code != 0 || !strings.Contains(out, `"report"`) {
+		t.Fatalf("list json: code %d, stdout %q", code, out)
+	}
+}
+
+func TestNotifyReportIsRefusedForAnInstance(t *testing.T) {
+	h := &hostChannelsFake{}
+	startFakeHostService(t, h.handlers())
+	useDeploySetupDone(t)
+	for _, args := range [][]string{{"notify", "set", "ops-hook", "--report", "daily", "--engine", "system"},
+		{"notify", "add", "x", "--type", "slack", "--report", "daily", "--engine", "system"}} {
+		if code, _, errOut := run(t, args...); code == 0 || !strings.Contains(errOut, "--report belongs to the channels of the host") {
+			t.Errorf("%v: code %d, stderr %q", args, code, errOut)
+		}
+	}
+	if len(h.set) != 0 || len(h.added) != 0 {
+		t.Fatalf("a refused call reached the host: %+v %+v", h.set, h.added)
 	}
 }

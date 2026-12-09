@@ -122,7 +122,7 @@ func (m *Model) hostItems() []workItem {
 // windowWorkLabel names the work of the maintenance window and, while it waits for its turn among the heavy tasks of
 // the host, what it waits for. An unknown kind counts as other.
 func (m *Model) windowWorkLabel(waiting string) string {
-	kinds := map[string]kittui.TextID{"window": textHeavyWindow, "backup": textHeavyBackup, "host-update": textHeavyUpdate}
+	kinds := map[string]kittui.TextID{"window": textHeavyWindow, "backup": textHeavyBackup, "host-update": textHeavyUpdate, "report": textHeavyReport}
 	switch kind, ok := kinds[waiting]; {
 	case waiting == "":
 		return m.text.Lookup(textWorkWindow)

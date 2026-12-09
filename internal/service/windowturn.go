@@ -42,7 +42,7 @@ func (w *windowService) takeTurn(ctx context.Context) (release func(), ok bool) 
 	}, true
 }
 
-// waiting is what the run waits for in the line of heavy tasks: window, backup, host-update or other; empty
+// waiting is what the run waits for in the line of heavy tasks: window, backup, host-update, report or other; empty
 // while it does not wait.
 func (w *windowService) waiting() string {
 	switch k := w.waitingFor.Load(); {

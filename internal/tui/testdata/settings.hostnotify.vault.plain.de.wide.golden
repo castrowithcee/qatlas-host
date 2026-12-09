@@ -5,9 +5,9 @@
                                             [ $ Tresor ] [ d entfernen ] [ s Test senden ] [ e ändern ] [ n hinzufügen ]
     Zugangsdaten ohne Tresor: 2 Zugangsdaten des Hosts liegen unverschlüsselt. $ richtet einen Tresor ein, der sie      
     verschlüsselt.                                                                                                      
-  NAME       TYP      EREIGNISSE  ZIEL                                                                                  
-  ────────────────────────────────────                                                                                  
-> host-hook  webhook  failed      -                                                                                     
+  NAME       TYP      EREIGNISSE  BERICHT  ZIEL                                                                         
+  ─────────────────────────────────────────────                                                                         
+> host-hook  webhook  failed      täglich  -                                                                            
                                                                                                                         
                                                                                                                         
                                                                                                                         

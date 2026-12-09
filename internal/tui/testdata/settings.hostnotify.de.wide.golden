@@ -4,9 +4,9 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                             [ $ Tresor ] [ d entfernen ] [ s Test senden ] [ e ändern ] [ n hinzufügen ]
     Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich nach einem Neustart selbst.              
-  NAME       TYP      EREIGNISSE  ZIEL                                                                                  
-  ────────────────────────────────────                                                                                  
-> host-hook  webhook  failed      -                                                                                     
+  NAME       TYP      EREIGNISSE  BERICHT  ZIEL                                                                         
+  ─────────────────────────────────────────────                                                                         
+> host-hook  webhook  failed      täglich  -                                                                            
                                                                                                                         
                                                                                                                         
                                                                                                                         

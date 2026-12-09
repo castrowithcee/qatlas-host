@@ -33,6 +33,7 @@ const (
 	textColType               kittui.TextID = "col.type"
 	textColEvents             kittui.TextID = "col.events"
 	textColTarget             kittui.TextID = "col.target"
+	textColReport             kittui.TextID = "col.report"
 	textKeyPrevPage           kittui.TextID = "key.prevpage"
 	textKeyNextPage           kittui.TextID = "key.nextpage"
 	textPageGeneral           kittui.TextID = "page.general"
@@ -165,6 +166,8 @@ const (
 	textEventAdminAdded       kittui.TextID = "event.adminadded"
 	textEventSSHKeyAdded      kittui.TextID = "event.sshkeyadded"
 	textEventPortOpened       kittui.TextID = "event.portopened"
+	textEventSecurityAlert    kittui.TextID = "event.securityalert"
+	textEventSecurityFinding  kittui.TextID = "event.securityfinding"
 	textFieldName             kittui.TextID = "field.name"
 	textHintName              kittui.TextID = "hint.name"
 	textFieldType             kittui.TextID = "field.type"
@@ -347,6 +350,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textColType:               "type",
 		textColEvents:             "events",
 		textColTarget:             "target",
+		textColReport:             "report",
 		textPageCreds:             "Credentials",
 		textPageWindow:            "Maintenance window",
 		textPageNotify:            "Notifications",
@@ -479,6 +483,8 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventAdminAdded:       "admin-added",
 		textEventSSHKeyAdded:      "ssh-key-added",
 		textEventPortOpened:       "port-opened",
+		textEventSecurityAlert:    "security-alert",
+		textEventSecurityFinding:  "security-finding",
 		textFieldName:             "Name",
 		textHintName:              "lowercase letters, digits and -, starting with a letter, up to 32",
 		textFieldType:             "Type",
@@ -664,6 +670,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textColType:               "Typ",
 		textColEvents:             "Ereignisse",
 		textColTarget:             "Ziel",
+		textColReport:             "Bericht",
 		textPageCreds:             "Zugangsdaten",
 		textPageWindow:            "Wartungsfenster",
 		textPageNotify:            "Benachrichtigungen",
@@ -796,6 +803,8 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventAdminAdded:       "admin-added (neuer Administrator)",
 		textEventSSHKeyAdded:      "ssh-key-added (neuer SSH-Schlüssel)",
 		textEventPortOpened:       "port-opened (neuer offener Port)",
+		textEventSecurityAlert:    "security-alert (neuer kritischer Befund, sofort)",
+		textEventSecurityFinding:  "security-finding (neuer wichtiger Befund oder Hinweis)",
 		textFieldName:             "Name",
 		textHintName:              "Kleinbuchstaben, Ziffern und -, mit einem Buchstaben beginnend, bis 32",
 		textFieldType:             "Typ",
