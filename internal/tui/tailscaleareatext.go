@@ -27,8 +27,9 @@ const (
 	textNetUnknown         kittui.TextID = "network.text.unknown"
 )
 
+// tailscaleEnglish is the English text of the Network area, with the panel of NetBird.
 func tailscaleEnglish() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return joinTexts(netbirdEnglish(), map[kittui.TextID]string{
 		textAreaNetwork:        "Network",
 		textNetTailscale:       "Tailscale",
 		textNetName:            "Name",
@@ -59,11 +60,11 @@ func tailscaleEnglish() map[kittui.TextID]string {
 		textNetStarting:  "Tailscale is starting and has not connected yet. This usually takes a few seconds.",
 		textNetConnected: "This host is connected to its private network and can be reached under the addresses below by the other hosts and devices of that network.",
 		textNetUnknown:   "Tailscale reports a state that this version of qhost does not know. Run 'tailscale status' on the host to see what it says.",
-	}
+	})
 }
 
 func tailscaleGerman() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return joinTexts(netbirdGerman(), map[kittui.TextID]string{
 		textAreaNetwork:        "Netzwerk",
 		textNetTailscale:       "Tailscale",
 		textNetName:            "Name",
@@ -94,5 +95,5 @@ func tailscaleGerman() map[kittui.TextID]string {
 		textNetStarting:  "Tailscale startet und ist noch nicht verbunden. Das dauert meist wenige Sekunden.",
 		textNetConnected: "Dieser Host ist mit seinem privaten Netz verbunden und für die anderen Hosts und Geräte dieses Netzes unter den Adressen unten erreichbar.",
 		textNetUnknown:   "Tailscale meldet einen Zustand, den diese qhost-Version nicht kennt. Führe 'tailscale status' auf dem Host aus, um zu sehen, was es sagt.",
-	}
+	})
 }

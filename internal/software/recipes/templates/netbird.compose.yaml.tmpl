@@ -1,0 +1,18 @@
+# Written by qhost.
+name: netbird
+services:
+  netbird:
+    image: NETBIRD_IMAGE
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+      - SYS_RESOURCE
+    environment:
+      NB_MANAGEMENT_URL: ${MANAGEMENT_URL}
+      NB_SETUP_KEY: ${SETUP_KEY:-}
+    volumes:
+      - netbird-client:/var/lib/netbird
+volumes:
+  netbird-client:
