@@ -30,7 +30,7 @@ func (SystemExecutor) Run(ctx context.Context, c Command) ([]byte, error) {
 		return nil, err
 	}
 	if c.Builtin {
-		return nil, runBuiltin(c, systemAccount)
+		return nil, runSystemBuiltin(ctx, c)
 	}
 	return systemCommand(ctx, c).CombinedOutput()
 }
@@ -41,11 +41,19 @@ func (SystemExecutor) RunLive(ctx context.Context, c Command, w io.Writer) error
 		return err
 	}
 	if c.Builtin {
-		return runBuiltin(c, systemAccount)
+		return runSystemBuiltin(ctx, c)
 	}
 	cmd := systemCommand(ctx, c)
 	cmd.Stdout, cmd.Stderr = w, w
 	return cmd.Run()
+}
+
+// runSystemBuiltin runs a built-in step on the host; the reader steps of CrowdSec need the context for the vault.
+func runSystemBuiltin(ctx context.Context, c Command) error {
+	if c.Argv[0] == stepCrowdSecReaderAdd || c.Argv[0] == stepCrowdSecReaderDelete {
+		return runCrowdSecStep(ctx, c)
+	}
+	return runBuiltin(c, systemAccount)
 }
 
 func systemCommand(ctx context.Context, c Command) *exec.Cmd {

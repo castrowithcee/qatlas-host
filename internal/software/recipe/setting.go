@@ -2,6 +2,7 @@ package recipe
 
 import (
 	"fmt"
+	"maps"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -189,12 +190,12 @@ type SecretStore interface {
 // SecretName is the name under which the secret setting key of the recipe lives in the vault.
 func SecretName(recipe, key string) string { return "recipe-" + recipe + "-" + key }
 
-// StoreSecrets writes the secret values into the vault; the values appear in no error.
+// StoreSecrets writes the secret settings and made secrets into the vault; the values appear in no error.
 func (r Recipe) StoreSecrets(store SecretStore, secret map[string]string) error {
-	for _, s := range r.Settings {
-		if v, ok := secret[s.Key]; ok && s.Secret() {
-			if err := store.Set(SecretName(r.Name, s.Key), v); err != nil {
-				return fmt.Errorf("store the secret setting %s: %w", s.Key, err)
+	for _, k := range slices.Sorted(maps.Keys(secret)) {
+		if r.IsVaultKey(k) {
+			if err := store.Set(SecretName(r.Name, k), secret[k]); err != nil {
+				return fmt.Errorf("store the secret %s: %w", k, err)
 			}
 		}
 	}
