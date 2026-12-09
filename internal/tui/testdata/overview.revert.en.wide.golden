@@ -1,14 +1,14 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   [◉ Overview]  ◎ Host   ▣ Security   ◷ Monitoring   ▤ Deployment   ⚙ Platform                                          
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Usage                                                                                                                 
-  The load of the host cannot be read.                                                                                  
+  Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Waiting for your confirmation                                                                                         
   If nobody confirms, the host takes the change back by itself at the deadline. Confirming shows that you can still log 
   in, so it works only from a new SSH login opened after the change, not from tmux, screen, the console or the session  
   that made the change.                                                                                                 
 > Change 10-30 14:50  8 min left  enter: confirm                                                                        
-  Attention                                                                                                             
-  photo-album  rollback                                                                                                 
-  demo-stack   ⚠ warnings                                                                                               
+  Monitoring ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+  The load of the host cannot be read.                                                                                  
+                                                                                                                        
+                                                                                                                        
 enter open  esc back  m menu  R reload  q quit  ? help  k actions                                             ↑/↓ choose
