@@ -115,7 +115,7 @@ func TestTabsOpenTheMenuAndEnterGoesDown(t *testing.T) {
 func TestMenuChoiceSwitchesTheAreaOnTabs(t *testing.T) {
 	// Rows more than the golden size: the action bar of Stacks, the Overview, the four pages of Security, the two of
 	// Backups, Monitoring with its page and Software with its two pages take them from the menu.
-	m := formModelRows(t, uiprefs.NavigationTabs, goldenRows+13)
+	m := formModelRows(t, uiprefs.NavigationTabs, goldenRows+15)
 	send(m, "m")
 	// The overlay shows the pages around the current one; a page of another area switches to that area.
 	x, y := cellOf(t, m, "Control stations")
