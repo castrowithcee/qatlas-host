@@ -83,6 +83,7 @@ Actions (a secret input is marked with stdin):
   firewall.close <port> <tcp|udp>  (closes a port that firewall.open or ufw allow opened; never the port of the SSH server)
   firewall.reason-set <port> <tcp|udp> <reason>  (saves why a port is open, for a firewall that qhost does not lead; refused where qhost leads ufw)
   firewall.reason-remove <port> <tcp|udp>  (removes that reason)
+  security.accept <finding-id> <reason>, security.unaccept <finding-id>  (accepts a finding of the security assessment on purpose, or counts it again; see 'qhost help security-assessment')
   state.set-aside <file> <file>.aside-<UTC time stamp>  (only stored state files of the deploy service and the webhook receiver; run by qhost doctor --fix)
   backup.add-target <name> <kind> [key=value]...  (stdin: JSON {"key": "...", "confirm": "<last group of the key>", "access": {...}}; run by qhost backup target add)
   backup.check-target <name>, backup.show-key <name>, backup.remove-target <name>  (run by qhost backup target check, show-key and remove)
