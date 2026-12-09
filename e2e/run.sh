@@ -85,6 +85,9 @@ tmp_base=${TMPDIR:-/tmp}
 # Base images of deps, tagged by the content of their Dockerfile, so a change there needs deps again.
 base_tag=$(sha256sum "$here/base.Dockerfile" | cut -c 1-12)
 base_from='debian:12 debian:12-slim registry:2'
+# The real image of the Traefik recipe: deps pulls it, up pushes it to the registry of the environment as
+# registry.$domain/$traefik_test_path, which the test release names in place of it (traefik_test_image in lib/host.sh).
+traefik_test_path=e2e/traefik:test
 # The simulated host: debian (default), rocky9 or rocky10. Only the sections of scenario_rhel in sections.sh run on
 # the Rocky hosts, which need their own deps run.
 host_os=${E2E_HOST:-debian}
@@ -236,9 +239,16 @@ host_image() {
 	base_image "$host_os"
 }
 
+# traefik_ref prints the image of the Traefik recipe, as the source names it.
+traefik_ref() {
+	ref=$(sed -n 's/^var traefikImage = "\(traefik:[^"]*\)"$/\1/p' "$root/internal/software/recipes/traefik.go")
+	[ -n "$ref" ] || fail 'the image of the Traefik recipe is not found in internal/software/recipes/traefik.go'
+	printf '%s\n' "$ref"
+}
+
 deps() {
 	log 'pulling and building the base images (needs the internet)'
-	for image in $base_from; do
+	for image in $base_from $(traefik_ref); do
 		docker pull -q "$image" >/dev/null || fail "pulling $image failed"
 	done
 	# deps builds the host of E2E_HOST only, so a part of the final check pays for the host it runs on.
@@ -269,7 +279,7 @@ old_modules() {
 }
 
 require_base() {
-	for image in $base_from $(host_image) $(base_image "$host_os-nodocker") $(base_image git) $(base_image skopeo); do
+	for image in $base_from $(traefik_ref) $(host_image) $(base_image "$host_os-nodocker") $(base_image git) $(base_image skopeo); do
 		docker image inspect "$image" >/dev/null 2>&1 || fail "the base image $image is missing; run: e2e/run.sh deps"
 	done
 }
@@ -491,6 +501,19 @@ push_private_images() {
 		rm -rf /tmp/private-image /tmp/private-docker" || fail 'pushing the images to the private registry failed'
 }
 
+# push_traefik_image copies the Traefik image, which deps pulled, into the registry of the environment through the
+# host, so that the host needs no internet to run the Traefik recipe. The image is addressed by its ID: a pull by
+# digest leaves it without a tag.
+push_traefik_image() {
+	traefik_pushed=$(traefik_ref)
+	log "pushing the Traefik image $traefik_pushed as registry.$domain/$traefik_test_path"
+	traefik_id=$(docker image inspect -f '{{.Id}}' "$traefik_pushed") || fail "the image $traefik_pushed is missing; run: e2e/run.sh deps"
+	docker save "$traefik_id" | docker exec -i "$host" docker load -q >/dev/null
+	docker exec "$host" sh -ec "docker tag '$traefik_id' registry.$domain/$traefik_test_path
+		docker push -q registry.$domain/$traefik_test_path >/dev/null
+		docker rmi registry.$domain/$traefik_test_path >/dev/null" || fail 'pushing the Traefik image to the registry failed'
+}
+
 # backup_helper_ref prints the default helper image of backups and the namespace check, name and digest.
 backup_helper_ref() {
 	ref=$(sed -n 's/^\tHelperImage = "\(busybox@sha256:[0-9a-f]*\)"$/\1/p' "$root/internal/compose/datadirs.go")
@@ -646,6 +669,7 @@ up() {
 	prepare_rootless
 	push_images
 	push_private_images
+	push_traefik_image
 	load_backup_helper
 	check_services
 	done_=1

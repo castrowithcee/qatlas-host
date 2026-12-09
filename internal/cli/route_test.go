@@ -1,13 +1,17 @@
 package cli
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/spf13/cobra"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/routefound"
 )
 
 const demoRoutes = `{"version":1,"routes":[
@@ -87,4 +91,31 @@ func TestRouteListCallAnswersWhatTheCommandPrints(t *testing.T) {
 	useHostFixture(t, 0)
 	useRouteList(t, demoRoutes)
 	sameAsCommand(t, "route.list", `{}`, "route", "list")
+}
+
+type labelsSource struct{}
+
+func (labelsSource) Stacks(context.Context) ([]control.StacksResult, error) { return nil, nil }
+func (labelsSource) Containers(context.Context) ([]control.ContainerGroup, error) {
+	return []control.ContainerGroup{{Containers: []control.ContainerSummary{{Name: "demo-web-1", EngineState: "running"}}}}, nil
+}
+func (labelsSource) Container(context.Context, string) (control.ContainerDetail, error) {
+	return control.ContainerDetail{ContainerSummary: control.ContainerSummary{Name: "demo-web-1"}, Project: "demo", Labels: map[string]string{"com.docker.compose.service": "web",
+		"traefik.enable": "true", "traefik.http.routers.web.rule": "Host(`old.example.org`)"}}, nil
+}
+
+func TestRouteListTableShowsFoundLabelsAndJSONStaysTheRoutes(t *testing.T) {
+	useHostFixture(t, 1000)
+	useRouteList(t, demoRoutes)
+	old := routeFoundSource
+	routeFoundSource = func(*cobra.Command, *notRunning) routefound.Source { return labelsSource{} }
+	t.Cleanup(func() { routeFoundSource = old })
+	code, out, errOut := run(t, "route", "list")
+	if code != 0 || !strings.Contains(out, "Found labels") || !strings.Contains(out, "Host(`old.example.org`)") ||
+		!strings.Contains(out, "never changes") || !strings.Contains(out, "running container demo-web-1") {
+		t.Fatalf("code %d, stdout %q, stderr %q", code, out, errOut)
+	}
+	if _, out, _ := run(t, "route", "list", "--output", "json"); strings.Contains(out, "old.example.org") {
+		t.Errorf("json holds found labels: %s", out)
+	}
 }

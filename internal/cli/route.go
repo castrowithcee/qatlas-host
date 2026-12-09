@@ -35,7 +35,7 @@ const routeNote = "A route sends the requests for a domain over HTTPS to one app
 	"from it. A route to a stack gives that stack's service a network of its own with the proxy, and the proxy joins only the\n" +
 	"networks of the stacks a route leads to, so apps cannot reach each other through it. Your compose files are never changed."
 
-func newRouteCommand(program *cobracli.Program, _ *notRunning, secrets *redact.Redactor) *cobra.Command {
+func newRouteCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:               "route",
 		Short:             "List, add and remove the routes from a domain to an app",
@@ -43,24 +43,29 @@ func newRouteCommand(program *cobracli.Program, _ *notRunning, secrets *redact.R
 		PersistentPreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
 		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
-	cmd.AddCommand(newRouteListCommand(program), newRouteAddCommand(program, secrets), newRouteRemoveCommand(program, secrets))
+	cmd.AddCommand(newRouteListCommand(program, state), newRouteAddCommand(program, secrets), newRouteRemoveCommand(program, secrets))
 	return cmd
 }
 
-func newRouteListCommand(program *cobracli.Program) *cobra.Command {
+func newRouteListCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	return &cobra.Command{
 		Use:   "list",
 		Short: "List the routes from a domain to an app (reads only)",
 		Long: "list prints each route: the domain, the certificate (acme from Let's Encrypt, or internal made by the proxy itself), and\n" +
 			"the target, a service of a stack with its port, or a port on the host. It reads the list in the stacks repository and\n" +
-			"changes nothing. It needs no sudo for an administrator of the group qhost.\n\n" + routeNote,
+			"changes nothing. In the table it also lists the Traefik labels (traefik.enable and the rule of each router) that compose\n" +
+			"files of stacks and running containers already carry, as found labels: qhost only shows them and never replaces or\n" +
+			"changes them. It needs no sudo for an administrator of the group qhost.\n\n" + routeNote,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			r, err := routeList()
 			if err != nil {
 				return err
 			}
-			return output.Encode(c.OutOrStdout(), program.Format(), r)
+			if err := output.Encode(c.OutOrStdout(), program.Format(), r); err != nil {
+				return err
+			}
+			return printFoundRoutes(c, state, program.Format())
 		},
 	}
 }

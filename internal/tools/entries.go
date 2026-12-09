@@ -343,6 +343,10 @@ var entries = []Entry{
 		recipeArg, "software configure"),
 	local("software.remove", ClassRoot, ScopeHost, "Remove the packages qhost installed for a recipe, as the action recipe.remove of host.apply.",
 		object([]string{"recipe"}, props{"recipe": str()}), "software remove"),
+	local("route.add", ClassRoot, ScopeHost, "Add a route from a domain to a service of a stack, as the action route.add of host.apply: the list of routes, the file for the proxy and the network between the proxy and the stack change; a person gives it with sudo.",
+		object([]string{"domain", "stack", "service", "port"}, props{"domain": str(), "stack": str(), "service": str(), "port": integer(), "cert": str()}), "route add"),
+	local("route.remove", ClassRoot, ScopeHost, "Remove the route of a domain, as the action route.remove of host.apply.",
+		object([]string{"domain"}, props{"domain": str()}), "route remove"),
 	local("software.take-over", ClassRoot, ScopeHost, "Record that qhost leads a tool that is already there, as the action recipe.take-over of host.apply.",
 		recipeArg, "software take-over"),
 	local("software.unban", ClassRoot, ScopeHost, "Lift the ban of one address in fail2ban (with the jail, as the action fail2ban.unban of host.apply) or in CrowdSec "+

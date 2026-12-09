@@ -143,6 +143,7 @@ tui_main_shown() {
 	security) tm_want='SSH .*Firewall' ;;
 	deployment) tm_want='Stacks .*(Runs|Läufe)' ;;
 	platform) tm_want='(General|Allgemein) .*(Schedule|Zeitplan)' ;;
+	software) tm_want='(Recipes|Rezepte) .*(Routes|Routen)' ;;
 	*) tm_want='^─' ;;
 	esac
 	tui_screen | awk -v tab="$tui_icon_overview " '!n && index($0, tab) { n = NR; next } n { print; exit }' |

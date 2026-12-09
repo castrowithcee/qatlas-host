@@ -34,6 +34,9 @@ func (m *Model) pageAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case areaStacks:
 		return m.stacksAction(id)
 	case areaSoftware:
+		if m.sw.page == swRoutes {
+			return m.routeAction(id)
+		}
 		return m.softwareAction(id)
 	case areaSecurity:
 		if run := m.securityAction(id); run != nil {

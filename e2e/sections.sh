@@ -37,6 +37,8 @@ host-tui       scenario_ssh_harden
 software       scenario_software
 docker         scenario_docker
 docker-stack   scenario_software_stack
+traefik-routes scenario_traefik_routes
+traefik-routes scenario_traefik_labels
 fail2ban       scenario_fail2ban
 crowdsec       scenario_crowdsec
 instance       scenario_rootless_instance
@@ -138,6 +140,7 @@ host-tui       install
 software       install
 docker         install
 docker-stack   install
+traefik-routes install
 fail2ban       install
 crowdsec       install
 instance       install

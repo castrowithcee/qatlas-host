@@ -15,7 +15,8 @@ import (
 const networkNote = "The join is a compose file that the deploy service keeps in its own state, outside the stacks repository; the\n" +
 	"compose files of the stack are never changed. Docker compose gets it as its last file at every call, so it\n" +
 	"survives update, rollback and redeploy. The network is qhost-proxy-<stack> and joins the reverse proxy with\n" +
-	"this one stack and nothing else. join and adopt take effect at the next rollout of the stack, which these commands do not\n" +
+	"this one stack and nothing else. The service has the alias <service>.<stack>.qhost in it, by which the proxy reaches it. The\n" +
+	"proxy joins the network by itself once a route leads to the stack ('qhost route add'), at its own next rollout. join and adopt take effect at the next rollout of the stack, which these commands do not\n" +
 	"start; leave ends the join at once, because a network cannot be removed while containers are still connected to it."
 
 // networkStates names the state of a join for people.
