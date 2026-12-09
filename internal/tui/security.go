@@ -60,7 +60,7 @@ func (m *Model) selectSecurityTab(tab kittui.TabID) tea.Cmd {
 	return m.showSecurity()
 }
 
-// readSecurity reads the page shown again, as on r.
+// readSecurity reads the page shown again, as on R.
 func (m *Model) readSecurity() tea.Cmd {
 	switch m.sec.page {
 	case secFirewall:
@@ -72,7 +72,7 @@ func (m *Model) readSecurity() tea.Cmd {
 }
 
 // showSecurity reads the settings when the area opens. Reading needs root: an interface that runs as root reads on its
-// own (once a way to run commands is there), any other waits for r, which asks for the sudo password.
+// own (once a way to run commands is there), any other waits for R, which asks for the sudo password.
 func (m *Model) showSecurity() tea.Cmd {
 	switch {
 	case m.sec.page == secFirewall:
@@ -162,6 +162,9 @@ func (m *Model) securityView(width, height int) string {
 
 // securityHints are the keys of the area: the hardening, while it is offered.
 func (m *Model) securityHints() []kittui.Hint {
+	if m.sec.page == secFirewall {
+		return m.firewallHints()
+	}
 	if !m.sshHardenable() {
 		return nil
 	}
@@ -182,6 +185,9 @@ func (m *Model) securityBarActions() []kittui.BarAction {
 		}
 		return nil
 	}
+	if m.sec.page == secFirewall {
+		return m.firewallBarActions()
+	}
 	if !m.sshHardenable() {
 		return nil
 	}
@@ -192,6 +198,9 @@ func (m *Model) securityBarActions() []kittui.BarAction {
 func (m *Model) securityAction(id kittui.ActionID) func() tea.Cmd {
 	if id == actKnown && m.sec.page == secAnomalies {
 		return m.askKnown
+	}
+	if m.sec.page == secFirewall {
+		return m.firewallAction(id)
 	}
 	if id != actEdit || !m.sshHardenable() {
 		return nil

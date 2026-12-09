@@ -9,6 +9,7 @@ import (
 	"crypto/rand"
 	"encoding/pem"
 	"net"
+	"strings"
 	"testing"
 
 	"golang.org/x/crypto/ssh"
@@ -25,6 +26,8 @@ type Options struct {
 	Answer func(line string) []byte
 	// HostKey is the key the server presents; nil makes a new ed25519 key.
 	HostKey ssh.Signer
+	// MaxLines is the number of request lines one session answers before it ends; 0 means one.
+	MaxLines int
 }
 
 // Host is a running fake host.
@@ -119,17 +122,18 @@ func session(ch ssh.Channel, reqs <-chan *ssh.Request, o Options, h *Host, done 
 			continue
 		}
 		_ = r.Reply(true, nil)
-		line, _ := bufio.NewReaderSize(ch, 4096).ReadString('\n')
-		if len(line) > 0 {
-			line = line[:len(line)-1]
+		br := bufio.NewReaderSize(ch, 4096)
+		for range max(o.MaxLines, 1) {
+			line, _ := br.ReadString('\n')
+			line = strings.TrimSuffix(line, "\n")
+			h.Lines <- line
+			out := o.Answer(line)
+			if out == nil {
+				<-done
+				return
+			}
+			_, _ = ch.Write(out)
 		}
-		h.Lines <- line
-		out := o.Answer(line)
-		if out == nil {
-			<-done
-			return
-		}
-		_, _ = ch.Write(out)
 		_, _ = ch.SendRequest("exit-status", false, []byte{0, 0, 0, 0})
 		_ = ch.Close()
 		return

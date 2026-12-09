@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht   ◎ Host  [▣ Sicherheit]  ◈ Backups   ◷ Überwachung   ▦ Software   ▤ Deployment   ⚙ Plattform            
+>  SSH  (Firewall)  Auffälligkeiten                                                                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                  [ d Port schließen ] [ n Port öffnen ]
+╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
+│ Firewall: ufw                                                                                                        │
+│ Wer sie führt: qhost kann sie führen                                                                                 │
+│ Regeln: gelesen                                                                                                      │
+│ Docker nutzt: Docker ist nicht installiert                                                                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────────────────────────────────── 4 ─╮
+│ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                                                           │
+│ 8443/tcp  0.0.0.0         Host: demo-web (www)  durchgelassen  Grund: web server of the demo shop                    │
+│ 5432/tcp  192.0.2.10      Host: postgres (postgres)  gesperrt                                                        │
+│ 9090/tcp  any             ╔═ Host ändern ════════════════════════════════════════════════╗o cache, not running yet   │
+╰───────────────────────────║ ⚠ Port 8080 (tcp) in der Firewall (ufw) für alle öffnen?     ║───────────────────────────╯
+                            ║   Grund: demo blog                                           ║                            
+                            ║                                                              ║                            
+                            ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
+                            ║ machen.                                                      ║                            
+                            ║ $ ufw allow 8080/tcp comment 'demo blog'                     ║                            
+                            ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║                            
+                            ║   < <content>                                                ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? Hilfe  k Aktionen                                                                                                     

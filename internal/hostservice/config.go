@@ -60,6 +60,10 @@ type Config struct {
 	// empty and 0 mean control.StationHome and root. Tests set them.
 	stationHome  string
 	stationOwner uint32
+	// areaFile is the file of the purpose areas; empty means areas.FilePath. hostsTicker is the clock of the rounds
+	// that ask the coupled hosts; nil means time.NewTicker. Tests set them.
+	areaFile    string
+	hostsTicker func(time.Duration) (<-chan time.Time, func())
 	// peerUID returns the user of a peer; nil means the user the kernel reports. Tests set it.
 	peerUID func(net.Conn) (uint32, error)
 	// history replaces the clock-driven parts of the usage history. Tests set it.

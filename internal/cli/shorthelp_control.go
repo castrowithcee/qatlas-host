@@ -8,6 +8,7 @@ var controlShortHelp = map[string]string{
 - invite prints a token, once, that a control station pastes to couple with this host; it needs root.
 - remove ends the access of a station at once and needs root.
 - redeem takes the token of another host and couples this host to it; it needs root and asks for the token without echo.
+- hosts shows the hosts this host is coupled to with state, version and load; it needs the purpose area control (sudo qhost area on control) and no sudo for administrators.
 - Every request is in the action log with the id of the station.
 
 Examples:
@@ -29,6 +30,16 @@ Example:
 
 Example:
   sudo qhost control invite --id office --expires 30m --confirm`,
+
+	"control hosts": `hosts shows each host this host is coupled to: its state (reachable, unreachable with the reason, or not checked yet), version, CPU, memory and disk of / in percent, and the time of the latest query. Alerts, last backup and open updates show as not available, because the hosts have no question for them yet.
+
+- While the purpose area control is on, the host service logs in to each host over SSH every 5 minutes and sends the fixed read questions only. With the area off it asks nobody.
+- --refresh asks the hosts now and waits up to 30 seconds.
+- The host key must match the pairing; a changed key stops the query before anything is sent.
+
+Examples:
+  qhost control hosts
+  qhost control hosts --refresh --output json`,
 
 	"control redeem": `redeem couples this host to the host that made a token. Paste the token at the prompt (not shown), or pipe it in with --stdin; it is never an argument. The host service checks the form and the end of the token, then connects as qhost-control with the single-use key of the token and accepts only the host key named in the token. If the key differs, nothing is sent and both fingerprints are shown. Otherwise it sends the public key of this host, and only when the other host registered it, it keeps the pairing (address, port, host key, id, role, time; no secret).
 

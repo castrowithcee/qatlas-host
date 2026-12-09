@@ -1,5 +1,5 @@
 ◆ qhost                                                                                                                 
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ▦ Software  [▤ Deployment]  ⚙ Plattform                            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ◷ Überwachung   ▦ Software  [▤ Deployment]  ⚙ Plattform            
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Der Deploy-Dienst ist noch nicht eingerichtet. Er rollt deine Stacks aus und hält sie aktuell, läuft als eigener      

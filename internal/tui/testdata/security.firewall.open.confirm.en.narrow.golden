@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host[Security]Backups Monitoring Software Deployment Platform        
+>  SSH  (Firewall)  Unusual activity                                            
+────────────────────────────────────────────────────────────────────────────────
+                                                [ d close port ] [ n open port ]
+╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
+│ Firewall: ufw                                                                │
+│ Who leads it: qhost can lead it                                              │
+│ Rules:╔═ Change the host ════════════════════════════════════════════╗       │
+│ Docker║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║       │
+╰───────║   Reason: demo blog                                          ║───────╯
+╭─ Ports║                                                              ║─── 4 ─╮
+│ 22/tcp║ Runs with sudo, goes into the journal and can be undone.     ║       │
+│ 8443/t║ $ ufw allow 8080/tcp comment 'demo blog'                     ║server │
+│ 5432/t║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║       │
+│ 9090/t║   < <content>                                                ║hrough │
+╰───────║                                                              ║───────╯
+        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+                                                                                
+                                                                                
+? help  k actions                                                               

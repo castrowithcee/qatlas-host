@@ -28,6 +28,7 @@ const (
 	onServices      = onHost + string(pageServices)
 	onFolders       = onHost + string(pageFolders)
 	onAnomalies     = string(areaSecurity) + "/" + string(secAnomalies)
+	onLogs          = string(areaMonitoring) + "/" + string(pageLogs)
 	onBackups       = string(areaBackups) + "/" + string(areaBackups)
 )
 
@@ -110,6 +111,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
 	// Marking an origin as known acts on Security > Unusual activity only.
 	actKnown: {onAnomalies},
+	// The pages of entries act in the full view of Monitoring > Logs only.
+	actLogsNext: {onLogs}, actLogsPrev: {onLogs},
 	// Checking a backup target and showing its key act on the Backups area only.
 	actBackupCheck: {onBackups}, actBackupShowKey: {onBackups},
 	// The recipe actions act on Software only.

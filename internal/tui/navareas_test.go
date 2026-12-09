@@ -42,7 +42,8 @@ func TestTheTabLineShowsTheAreasInTheirOrder(t *testing.T) {
 
 // pagePlaces are the pages of the interface by the area and sub-tab they stand under.
 var pagePlaces = map[kittui.AreaID][]kittui.TabID{
-	areaHost: {"users", "groups", "folders", "proposals", "changes", "log", "updates", "stations", "services"},
+	areaHost:       {"users", "groups", "folders", "proposals", "changes", "log", "updates", "stations", "services"},
+	areaMonitoring: {"logs"},
 	areaDeployment: {"stacks", "runs", "containers", "proposals", "credentials", "window", "notifications", "webhooks",
 		"backups"},
 	areaPlatform: {"general", "schedule", "hostnotifications", "storage", "areas"},
@@ -63,7 +64,7 @@ func TestEveryPageStandsUnderItsArea(t *testing.T) {
 	}
 	// Every page of System and Settings and every list of Deployment has its place.
 	for _, p := range systemPages {
-		if !slices.Contains(pagePlaces[areaHost], kittui.TabID(p.page)) {
+		if !slices.Contains(all, kittui.TabID(p.page)) {
 			t.Errorf("the System page %s has no place", p.page)
 		}
 	}
