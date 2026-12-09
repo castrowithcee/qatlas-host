@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups  [◷ Überwachung]  ▦ Software   ▤ Deployment   ⚙ Plattform            
+  (Logs)  Alarme                                                                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                         [ N nächste Seite ] [ f Filter ]
   Seite 1 von 2, 2 Einträge passen. Dienst: demo-failing.service, Schwere: alle, seit: 24h, bis: jetzt, Text: -.        
@@ -9,7 +10,6 @@
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 > 2026-03-02 09:00:00  Fehler  demo-failing.service  demo-failing.service: Failed with result 'exit-code'.              
   2026-03-02 08:00:00  Fehler  demo-failing.service  demo-failing.service: Main process exited, code=exited, status=1/F…
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

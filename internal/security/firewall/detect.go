@@ -3,7 +3,6 @@ package firewall
 import (
 	"context"
 	"io/fs"
-	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
@@ -27,7 +26,7 @@ func detect(ctx context.Context, env Env) detection {
 		return detection{kind: KindUFW}
 	}
 	var notes []Note
-	if packageInstalled(env.FS, "ufw") {
+	if hostfirewall.PackageInstalled(env.FS, "ufw") {
 		notes = append(notes, Note{Code: NoteUFWOff})
 	}
 	if hostfirewall.ServiceActive(ctx, env, "firewalld") {
@@ -48,20 +47,6 @@ func detect(ctx context.Context, env Env) detection {
 func exists(fsys fs.FS, name string) bool {
 	_, err := fs.Stat(fsys, name)
 	return err == nil
-}
-
-// packageInstalled reads the package database of dpkg.
-func packageInstalled(fsys fs.FS, name string) bool {
-	data, err := fs.ReadFile(fsys, "var/lib/dpkg/status")
-	if err != nil {
-		return false
-	}
-	for _, block := range strings.Split(string(data), "\n\n") {
-		if strings.HasPrefix(block, "Package: "+name+"\n") && strings.Contains(block, "\nStatus: install ok installed") {
-			return true
-		}
-	}
-	return false
 }
 
 // handLoaded looks, as root, for nftables or iptables rules on the input path that do something.

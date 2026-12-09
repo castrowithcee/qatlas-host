@@ -4,7 +4,6 @@ import (
 	"context"
 	"strings"
 
-	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/tui"
 	"github.com/castrowithcee/qatlas-host/internal/window"
@@ -33,11 +32,8 @@ func (b *engineBackend) ScheduleSet(ctx context.Context, a tui.ScheduleSetArgs) 
 	if err != nil {
 		return tui.ScheduleInfo{}, routeFailure(scheduleFailure(err, "the schedule was not changed: "))
 	}
-	if attempted, err := moveHostUpdates(ctx, s); err != nil {
-		_ = recordLocalCtx(ctx, control.LocalScheduleUpdates, err)
+	if err := moveTimers(ctx, s, func(action string, err error) { _ = recordLocalCtx(ctx, action, err) }); err != nil {
 		return tui.ScheduleInfo{}, routeFailure(scheduleFailure(err, ""))
-	} else if attempted {
-		_ = recordLocalCtx(ctx, control.LocalScheduleUpdates, nil)
 	}
 	return scheduleInfo(s), nil
 }

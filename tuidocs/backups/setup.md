@@ -1,6 +1,6 @@
 ---
 title: Set up a backup target
-order: 1
+order: 2
 keywords: [backup target, set up, key, confirm, last group, sftp, ssh key, password, s3, access key, rest server, restic init]
 screens: [title:title.bktarget, title:title.bkaccess, title:title.bkkey]
 ---

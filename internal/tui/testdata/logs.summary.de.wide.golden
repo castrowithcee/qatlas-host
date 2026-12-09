@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups  [◷ Überwachung]  ▦ Software   ▤ Deployment   ⚙ Plattform            
+  (Logs)  Alarme                                                                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                             [ f Filter ]
   Fehler: 2, Warnungen: 1, von 2026-03-01 10:00 bis 2026-03-02 10:00, nach Dienst gruppiert. enter zeigt alle Einträge  
@@ -10,7 +11,6 @@
   ────────────────────────────────────────────────────────────────────────────────────────                              
 > demo-failing.service       2          0  2026-03-02 09:00  Ein Dienst ist fehlgeschlagen                              
   demo-tool                  0          1  2026-03-01 12:00  -                                                          
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

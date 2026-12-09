@@ -17,7 +17,8 @@ import (
 // The firewall actions open and close one port in the firewall that qhost leads, as root. Opening needs a reason,
 // which becomes the comment of the rule, so that anyone who reads the firewall later sees why the port is open.
 // After every change, also an undo, qhost writes the list of open ports to hostfirewall.PortsFile for the deploy
-// instances. The port of the SSH server is never closed.
+// instances and, while the firewall for containers is on (firewall_containers.go), writes its block again and reloads
+// ufw. The port of the SSH server is never closed.
 const (
 	// ActionFirewallOpen is "firewall.open <port> <tcp|udp> <reason>".
 	ActionFirewallOpen = "firewall.open"
@@ -65,15 +66,20 @@ func RegisterFirewallActions(r *Registry, h FirewallHost) error {
 	if err := r.Register(Definition{ID: ActionFirewallOpen, Plan: h.planOpen, Inverse: h.inverse(true)}); err != nil {
 		return err
 	}
-	return r.Register(Definition{ID: ActionFirewallClose, Plan: h.planClose, Inverse: h.inverse(false)})
+	if err := r.Register(Definition{ID: ActionFirewallClose, Plan: h.planClose, Inverse: h.inverse(false)}); err != nil {
+		return err
+	}
+	return r.Register(Definition{ID: ActionFirewallContainers, Plan: h.planContainers, Inverse: h.inverseContainers})
 }
 
-// firewallState is the journaled state: the port, the reason it carries and the list file before the change.
+// firewallState is the journaled state: the port, the reason it carries and the list file before the change, and the
+// files of the block of the firewall for containers before the change while it is on.
 type firewallState struct {
-	Port     int       `json:"port"`
-	Protocol string    `json:"protocol"`
-	Reason   string    `json:"reason,omitempty"`
-	File     fileState `json:"file"`
+	Port     int         `json:"port"`
+	Protocol string      `json:"protocol"`
+	Reason   string      `json:"reason,omitempty"`
+	File     fileState   `json:"file"`
+	Rules    []fileState `json:"rules,omitempty"`
 }
 
 func (h FirewallHost) listPath() string { return h.Root + hostfirewall.PortsFile }
@@ -92,10 +98,15 @@ func parseFirewallPort(port, proto string) (int, string, error) {
 // checkFirewallReason trims the reason and refuses one that is empty, long, not printable or starting with a dash.
 // It is one argument of a program, never part of a shell line, and the limits keep the comment of the rule readable.
 func checkFirewallReason(s string) (string, error) {
+	return checkReason(s, "a reason is required: say why this port must be open, for example 'web server of the demo shop'")
+}
+
+// checkReason is the check of checkFirewallReason with the sentence for a missing reason.
+func checkReason(s, missing string) (string, error) {
 	s = trimSpaceASCII(s)
 	switch {
 	case s == "":
-		return "", Argf("a reason is required: say why this port must be open, for example 'web server of the demo shop'")
+		return "", Argf("%s", missing)
 	case !utf8.ValidString(s) || utf8.RuneCountInString(s) > MaxFirewallReason:
 		return "", Argf("the reason must be valid text of at most %d characters", MaxFirewallReason)
 	case s[0] == '-':
@@ -134,7 +145,7 @@ func (h FirewallHost) planOpen(args []string, _ []byte) (Plan, error) {
 	sentence := fmt.Sprintf("Open port %d (%s) in the firewall for everyone. qhost runs ufw allow with the comment %q, so that the "+
 		"firewall itself says why the port is open, and then writes the list of open ports to %s. Whatever listens on this port "+
 		"can be reached from the internet afterwards. Undo closes the port again.", port, proto, reason, hostfirewall.PortsFile)
-	return h.plan(sentence, true, &firewallState{Port: port, Protocol: proto, Reason: reason}), nil
+	return h.withBlock(h.plan(sentence, true, &firewallState{Port: port, Protocol: proto, Reason: reason})), nil
 }
 
 func (h FirewallHost) planClose(args []string, _ []byte) (Plan, error) {
@@ -148,7 +159,7 @@ func (h FirewallHost) planClose(args []string, _ []byte) (Plan, error) {
 	sentence := fmt.Sprintf("Close port %d (%s) in the firewall: qhost deletes the ufw rule that lets everyone in on it, and then "+
 		"writes the list of open ports to %s. Whatever listens on this port can no longer be reached from the internet. The port of "+
 		"the SSH server is never closed. Undo opens the port again with the same reason.", port, proto, hostfirewall.PortsFile)
-	return h.plan(sentence, false, &firewallState{Port: port, Protocol: proto}), nil
+	return h.withBlock(h.plan(sentence, false, &firewallState{Port: port, Protocol: proto})), nil
 }
 
 // inverse builds the undo of an open (wasOpen true: close the port) or of a close (open it again).
@@ -169,17 +180,27 @@ func (h FirewallHost) inverse(wasOpen bool) func(json.RawMessage) (Plan, error) 
 		if err := checkFileState(st.File); err != nil || st.File.Path != h.listPath() {
 			return Plan{}, fmt.Errorf("the recorded state of %s is not usable", hostfirewall.PortsFile)
 		}
+		if err := h.checkRecordedRules(st.Rules); err != nil {
+			return Plan{}, err
+		}
 		sentence := fmt.Sprintf("Take the change back: close port %d (%s) again and write the list of open ports.", st.Port, st.Protocol)
 		if !wasOpen {
 			sentence = fmt.Sprintf("Take the change back: open port %d (%s) again with its reason and write the list of open ports.", st.Port, st.Protocol)
 		}
 		p := h.plan(sentence, !wasOpen, &st)
-		// If the undo is the way back from a failed change, nothing resolves the list: the recorded file comes back.
-		restore, err := json.Marshal(st.File)
+		// If the undo is the way back from a failed change, nothing resolves the list: the recorded files come back.
+		list, err := restoreCommand(st.File)
 		if err != nil {
 			return Plan{}, err
 		}
-		p.Commands[1] = Command{Argv: []string{stepFileRestore, st.File.Path}, Builtin: true, Secret: restore, SecretLabel: previousContentLabel}
+		p.Commands = []Command{p.Commands[0], list}
+		if len(st.Rules) > 0 {
+			rules, err := restoreRules(st.Rules)
+			if err != nil {
+				return Plan{}, err
+			}
+			p.Commands = append(p.Commands, rules...)
+		}
 		p.Seal = nil
 		return p, nil
 	}
@@ -214,6 +235,18 @@ func (h FirewallHost) plan(sentence string, open bool, st *firewallState) Plan {
 	}
 }
 
+// withBlock names in the preview and the sentence what Resolve adds while the firewall for containers is on: the block
+// is written again and ufw reloaded. Without the block the plan stays as it is.
+func (h FirewallHost) withBlock(p Plan) Plan {
+	if _, on, err := h.readBlockFiles(); err != nil || !on {
+		return p
+	}
+	p.Sentence += " The firewall for containers is on, so qhost also writes its rules for the chain " + dockerUserChain +
+		" into the files of ufw again and reloads ufw."
+	p.Commands = append(p.Commands, h.blockCommands(blockWrite)...)
+	return p
+}
+
 func (c *firewallChange) commands(content []byte) []Command {
 	be := ufwPorts{c.h.Env}
 	in, _ := json.Marshal(writeInput{Content: content})
@@ -221,7 +254,11 @@ func (c *firewallChange) commands(content []byte) []Command {
 	if c.open {
 		cmd = be.openCommand(c.st.Port, c.st.Protocol, c.st.Reason)
 	}
-	return []Command{cmd, {Argv: []string{stepFileWrite, c.h.listPath()}, Builtin: true, Secret: in, SecretLabel: contentLabel}}
+	cmds := []Command{cmd, {Argv: []string{stepFileWrite, c.h.listPath()}, Builtin: true, Secret: in, SecretLabel: contentLabel}}
+	if len(c.st.Rules) > 0 {
+		cmds = append(cmds, c.h.blockCommands(blockWrite)...)
+	}
+	return cmds
 }
 
 func (c *firewallChange) indexIn(ports []hostfirewall.OpenPort) int {
@@ -250,6 +287,14 @@ func (c *firewallChange) capture(ctx context.Context) (json.RawMessage, error) {
 	}
 	if c.st.File, err = captureFile(c.h.listPath()); err != nil {
 		return nil, err
+	}
+	files, on, err := c.h.readBlockFiles()
+	if err != nil {
+		return nil, err
+	}
+	c.st.Rules = nil
+	if on {
+		c.st.Rules = files
 	}
 	return json.Marshal(c.st)
 }
@@ -295,6 +340,9 @@ func (c *firewallChange) check(ctx context.Context) error {
 	}
 	if got, err := os.ReadFile(c.h.listPath()); err != nil || string(got) != string(c.want) {
 		return fmt.Errorf("%s does not hold the list of open ports after the change", hostfirewall.PortsFile)
+	}
+	if len(c.st.Rules) > 0 {
+		return c.h.checkBlockFiles()
 	}
 	return nil
 }

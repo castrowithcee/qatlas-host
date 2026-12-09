@@ -35,6 +35,8 @@ func (m *Model) systemTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 		return m.openService(), true
 	case s.page == pageLogs:
 		return m.logsOpen(), true
+	case s.page == pageResources:
+		return m.resourcesOpen(), true
 	}
 	return nil, handled
 }
@@ -61,6 +63,8 @@ func (m *Model) systemAction(id kittui.ActionID) (tea.Cmd, bool) {
 		act = m.updatesAction(id)
 	case s.page == pageLogs:
 		act = m.logsAction(id)
+	case s.page == pageResources:
+		act = m.resourcesAction(id)
 	default:
 		return nil, false
 	}
@@ -171,6 +175,8 @@ func (m *Model) readPageFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 		return m.servicesFooter(own, common, nav)
 	case pageLogs:
 		return m.logsFooter(own, common, nav)
+	case pageResources:
+		return m.resourcesFooter(own, common, nav)
 	}
 	return append(own, common...)
 }

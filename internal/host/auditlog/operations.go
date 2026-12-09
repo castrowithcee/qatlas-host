@@ -47,6 +47,9 @@ const (
 	OperationProposalCommands = "proposal.commands"
 	// OperationUsageHistorySettings is a change of the settings of the usage history.
 	OperationUsageHistorySettings = "usage.history.settings"
+	// OperationResourceAlertsSettings is a change of the thresholds, hold times and forecast of the watch for
+	// scarce resources.
+	OperationResourceAlertsSettings = "resource.alerts.settings"
 	// OperationNotifyRead is a read of the notification channels of the host, OperationNotifyChange a change of
 	// one and OperationNotifyTest a test message over one.
 	OperationNotifyRead   = "notify.read"
@@ -67,6 +70,8 @@ const (
 	// origin as known.
 	OperationSecurityRead   = "security.read"
 	OperationSecurityChange = "security.change"
+	// OperationBackupRead is the read of the result and the snapshots of the regular backup.
+	OperationBackupRead = "backup.read"
 
 	// OperationHelperAuthEvents and OperationHelperSSHKeys are one run of the root helper for the task of that
 	// name. The entry holds the result and its error code, never the arguments or the answer.
@@ -84,10 +89,10 @@ var knownOperations = map[string]bool{
 	OperationLogRead: true, OperationControlRequest: true, OperationControlRefuse: true, OperationControlStatus: true,
 	OperationHostChange: true, OperationHostLocal: true, OperationProposalSubmit: true, OperationProposalWithdraw: true, OperationProposalRead: true,
 	OperationProposalApprove: true, OperationProposalReject: true, OperationProposalResult: true, OperationProposalCommands: true, OperationUsageRead: true,
-	OperationUsageHistorySettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
+	OperationUsageHistorySettings: true, OperationResourceAlertsSettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
-	OperationSecurityRead: true, OperationSecurityChange: true,
+	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
 	OperationControlRedeem: true, OperationControlRekey: true,
 }

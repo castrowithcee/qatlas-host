@@ -214,3 +214,11 @@ func (m *Model) sshPortLines(width int) []string {
 	}
 	return lines
 }
+
+// submitSecurityForm submits the forms of Security: the reason of an accepted finding and the new port of SSH.
+func (m *Model) submitSecurityForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind == formSSHPort {
+		return m.submitSSHPort(f, v)
+	}
+	return m.submitAssessReason(f, v)
+}

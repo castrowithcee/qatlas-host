@@ -28,6 +28,8 @@
 # at the deadline when nobody confirms. With ufw turned on, ssh.port moves SSH to the port host ssh suggests: without a
 # confirmation the root helper takes it back at the deadline, a confirmation from a new login on the new port keeps it,
 # ssh.port-finish there leaves only the new port, and firewall.close closes port 22 in ufw.
+# The assessment of Security > Assessment lists SSH with a password as critical after the question with the exact sudo command,
+# ssh.harden removes the finding, security.accept moves it to the accepted ones with its reason, and the undos bring it back.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -1667,4 +1669,77 @@ scenario_ssh_port() {
 	if [ "$sp_ufw_was" != 'Status: active' ]; then docker exec "$host" ufw --force disable >/dev/null 2>&1 || fail 'ufw could not be turned off'; fi
 	as_admin "sed -i '/e2e-ssh-port/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$sp_dir'"
 	log "scenario: $sp_id moved SSH to port $sp_port after a login there confirmed it, the first change was taken back at its deadline, and ufw closed port 22"
+}
+
+# sa_report prints the assessment of the host read with root, as JSON.
+sa_report() { as_admin 'sudo qhost --output json security assess 2>&1'; }
+
+# sa_open succeeds when the finding $1 is among the open findings of the assessment.
+sa_open() { sa_report | jq -e --arg id "$1" '[(.findings // [])[] | select(.id == $id)] | length == 1' >/dev/null; }
+
+# sa_closed succeeds when the finding $1 is not among the open findings.
+sa_closed() { ! sa_open "$1"; }
+
+# scenario_security_assess proves the assessment of Security > Assessment. The administrator opens the page without
+# root, presses R, and the question shows the exact sudo command; after y the page lists the finding about SSH with a
+# password as critical and says it checked with root. ssh.harden then makes that finding go, and its undo brings it
+# back. security.accept with a reason moves the finding to the accepted ones without counting it, the page lists it
+# with the reason, and the undo of the acceptance counts it again. The host is left as it was found.
+scenario_security_assess() {
+	tui_log=$work/tui-security-assess-screens.log
+	: >"$tui_log"
+	step 'the assessment with root lists SSH with a password as critical, with a fix'
+	out=$(sa_report) || fail "sudo qhost security assess failed: $out"
+	printf '%s' "$out" | jq -e '.checked_with_root == true and .score < 100' >/dev/null || fail "the assessment was not made with root or scores 100: $out"
+	printf '%s' "$out" | jq -e '[.findings[] | select(.id == "ssh.password")][0] | .urgency == "critical" and .fix.action == "ssh.harden" and (.why | length > 0)' >/dev/null ||
+		fail "no critical finding ssh.password with its fix: $out"
+
+	step 'the page opens without root, R asks with the exact command, and y lists the finding as checked with root'
+	tn_start
+	tui_area security
+	tui_wait 'needs root' 15
+	tui_send R
+	tui_wait 'sudo qhost security assess --output json' 10
+	tui_send y
+	tui_wait 'SSH login with a password' 30
+	tui_has 'with root' || fail "the page does not say it checked with root: $(tui_screen)"
+	tui_has 'Critical' || fail "the page has no group of critical findings: $(tui_screen)"
+	tn_stop
+
+	step 'ssh.harden makes the finding go, and its undo brings it back'
+	# the hardening refuses an administrator without a key, so one is made for the test and removed at the end
+	sa_dir=/home/$admin/.e2e-security-assess
+	as_admin "rm -rf '$sa_dir' && mkdir '$sa_dir' && ssh-keygen -q -t ed25519 -N '' -C e2e-security-assess -f '$sa_dir/key' &&
+		mkdir -p ~/.ssh && cat '$sa_dir/key.pub' >>~/.ssh/authorized_keys" || fail 'cannot make the login key'
+	out=$(as_admin 'sudo qhost --output json host apply ssh.harden --confirm 2>&1') || fail "host apply ssh.harden failed: $out"
+	sa_id=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$sa_id" ] || fail "host apply reports no journal entry: $out"
+	wait_for 'the finding about SSH to be gone after the hardening' 30 sa_closed ssh.password
+	out=$(as_admin "sudo qhost --output json host undo $sa_id --confirm 2>&1") || fail "host undo of ssh.harden failed: $out"
+	wait_for 'the finding about SSH to be back after the undo' 30 sa_open ssh.password
+	wait_for 'the server to offer the password again' 30 ssh_password_offered
+	as_admin "sed -i '/e2e-security-assess/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$sa_dir'"
+
+	step 'security.accept needs a reason, then lists the finding as accepted and no longer counts it'
+	if out=$(as_admin 'sudo qhost host apply security.accept ssh.password --confirm 2>&1'); then fail "security.accept without a reason succeeded: $out"; fi
+	sa_reason='e2e demo host is only reached over the lab network'
+	out=$(as_admin "sudo qhost --output json host apply security.accept ssh.password '$sa_reason' --confirm 2>&1") || fail "host apply security.accept failed: $out"
+	sa_accept=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$sa_accept" ] || fail "host apply reports no journal entry: $out"
+	out=$(sa_report) || fail "sudo qhost security assess failed: $out"
+	printf '%s' "$out" | jq -e --arg r "$sa_reason" '(([(.findings // [])[] | select(.id == "ssh.password")] | length) == 0) and (([(.accepted // [])[] | select(.id == "ssh.password" and .accepted.reason == $r)] | length) == 1)' >/dev/null ||
+		fail "the finding is not accepted with its reason: $out"
+	tn_start
+	tui_area security
+	tui_send R
+	tui_wait 'sudo qhost security assess --output json' 10
+	tui_send y
+	tui_wait 'Accepted' 30
+	tui_has "$sa_reason" || fail "the page does not show the reason of the acceptance: $(tui_screen)"
+	tn_stop
+
+	step 'the undo of the acceptance counts the finding again'
+	out=$(as_admin "sudo qhost --output json host undo $sa_accept --confirm 2>&1") || fail "host undo of security.accept failed: $out"
+	wait_for 'the finding about SSH to count again' 30 sa_open ssh.password
+	log "scenario: the assessment listed SSH with a password as critical, ssh.harden removed it, security.accept moved it to the accepted findings with its reason, and both undos put the host back"
 }

@@ -14,8 +14,9 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-// areaSecurity holds what protects the host from the outside: SSH (how people may log in, and the button that allows keys
-// only), the firewall and the unusual activity the security watch found. It stands between Host and Network.
+// areaSecurity holds what protects the host from the outside: the assessment, SSH (how people may log in, and the
+// button that allows keys only), the firewall and the unusual activity the security watch found. It stands between Host
+// and Network.
 const areaSecurity kittui.AreaID = "security"
 
 // sshRevertAfter is the time to log in anew and confirm before the root helper takes the hardening back.
@@ -32,8 +33,8 @@ const (
 
 // securityTabs are the sub-tabs of the area.
 func securityTabs() []kittui.Tab {
-	return []kittui.Tab{{ID: kittui.TabID(secSSH), Title: textPageSSH}, {ID: kittui.TabID(secFirewall), Title: textPageFirewall},
-		{ID: kittui.TabID(secAnomalies), Title: textPageAnomalies}}
+	return []kittui.Tab{{ID: kittui.TabID(secAssess), Title: textPageAssess}, {ID: kittui.TabID(secSSH), Title: textPageSSH},
+		{ID: kittui.TabID(secFirewall), Title: textPageFirewall}, {ID: kittui.TabID(secAnomalies), Title: textPageAnomalies}}
 }
 
 // securityState is what the area holds: the page shown, the settings read as root, once read, and the firewall.
@@ -43,13 +44,14 @@ type securityState struct {
 	read    bool
 	reading bool
 	fw      firewallState
+	as      assessState
 	an      anomalyState
 	port    sshPortState
 }
 
 // securityTab is the page of a sub-tab; an unknown tab leaves the page shown.
 func (m *Model) securityTab(tab kittui.TabID) securityPage {
-	if p := securityPage(tab); p == secSSH || p == secFirewall || p == secAnomalies {
+	if p := securityPage(tab); p == secAssess || p == secSSH || p == secFirewall || p == secAnomalies {
 		return p
 	}
 	return m.sec.page
@@ -65,6 +67,8 @@ func (m *Model) selectSecurityTab(tab kittui.TabID) tea.Cmd {
 // readSecurity reads the page shown again, as on R.
 func (m *Model) readSecurity() tea.Cmd {
 	switch m.sec.page {
+	case secAssess:
+		return m.reloadAssess()
 	case secFirewall:
 		return m.reloadFirewall()
 	case secAnomalies:
@@ -77,6 +81,8 @@ func (m *Model) readSecurity() tea.Cmd {
 // own (once a way to run commands is there), any other waits for R, which asks for the sudo password.
 func (m *Model) showSecurity() tea.Cmd {
 	switch {
+	case m.sec.page == secAssess:
+		return m.showAssess()
 	case m.sec.page == secFirewall:
 		return m.showFirewall()
 	case m.sec.page == secAnomalies:
@@ -134,6 +140,8 @@ func (m *Model) sshHardenable() bool {
 // securityView draws the SSH settings and what the button does.
 func (m *Model) securityView(width, height int) string {
 	switch m.sec.page {
+	case secAssess:
+		return m.assessView(width, height)
 	case secFirewall:
 		return m.firewallView(width, height)
 	case secAnomalies:
@@ -180,7 +188,10 @@ func (m *Model) securityView(width, height int) string {
 
 // securityHints are the keys of the area: the hardening, while it is offered.
 func (m *Model) securityHints() []kittui.Hint {
-	if m.sec.page == secFirewall {
+	switch m.sec.page {
+	case secAssess:
+		return m.assessHints()
+	case secFirewall:
 		return m.firewallHints()
 	}
 	var hints []kittui.Hint
@@ -201,13 +212,15 @@ func (m *Model) securityFooter(common, nav []kittui.Hint) []kittui.Hint {
 }
 
 func (m *Model) securityBarActions() []kittui.BarAction {
-	if m.sec.page == secAnomalies {
+	switch m.sec.page {
+	case secAssess:
+		return m.assessBarActions()
+	case secAnomalies:
 		if m.knownOffered() {
 			return []kittui.BarAction{barButton(actKnown, textKeyKnown)}
 		}
 		return nil
-	}
-	if m.sec.page == secFirewall {
+	case secFirewall:
 		return m.firewallBarActions()
 	}
 	var out []kittui.BarAction
@@ -222,10 +235,14 @@ func (m *Model) securityBarActions() []kittui.BarAction {
 
 // securityAction is e in the area, the hardening; nil for another key.
 func (m *Model) securityAction(id kittui.ActionID) func() tea.Cmd {
-	if id == actKnown && m.sec.page == secAnomalies {
-		return m.askKnown
-	}
-	if m.sec.page == secFirewall {
+	switch m.sec.page {
+	case secAssess:
+		return m.assessAction(id)
+	case secAnomalies:
+		if id == actKnown {
+			return m.askKnown
+		}
+	case secFirewall:
 		return m.firewallAction(id)
 	}
 	if id == actAdd && m.sshPortOffered() {
