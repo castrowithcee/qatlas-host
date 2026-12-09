@@ -20,17 +20,58 @@ const areaSecurity kittui.AreaID = "security"
 // sshRevertAfter is the time to log in anew and confirm before the root helper takes the hardening back.
 const sshRevertAfter = "10m"
 
-// securityState is what the area holds: the settings read as root, once read.
+// securityPage is a sub-tab of the area: its tab ID.
+type securityPage string
+
+const (
+	secSSH      securityPage = "ssh"
+	secFirewall securityPage = "firewall"
+)
+
+// securityTabs are the sub-tabs of the area.
+func securityTabs() []kittui.Tab {
+	return []kittui.Tab{{ID: kittui.TabID(secSSH), Title: textPageSSH}, {ID: kittui.TabID(secFirewall), Title: textPageFirewall}}
+}
+
+// securityState is what the area holds: the page shown, the settings read as root, once read, and the firewall.
 type securityState struct {
+	page    securityPage
 	eff     hostadmin.SSHEffective
 	read    bool
 	reading bool
+	fw      firewallState
+}
+
+// securityTab is the page of a sub-tab; an unknown tab leaves the page shown.
+func (m *Model) securityTab(tab kittui.TabID) securityPage {
+	if p := securityPage(tab); p == secSSH || p == secFirewall {
+		return p
+	}
+	return m.sec.page
+}
+
+// selectSecurityTab shows the page of a sub-tab and starts what it reads on its own.
+func (m *Model) selectSecurityTab(tab kittui.TabID) tea.Cmd {
+	m.sec.page = m.securityTab(tab)
+	m.setZone(kittui.ZoneSubtabs)
+	return m.showSecurity()
+}
+
+// readSecurity reads the page shown again, as on r.
+func (m *Model) readSecurity() tea.Cmd {
+	if m.sec.page == secFirewall {
+		return m.reloadFirewall()
+	}
+	return m.readSSH()
 }
 
 // showSecurity reads the settings when the area opens. Reading needs root: an interface that runs as root reads on its
 // own (once a way to run commands is there), any other waits for R, which asks for the sudo password.
 func (m *Model) showSecurity() tea.Cmd {
-	if m.euid() == 0 && m.root.run != nil && !m.sec.read {
+	switch {
+	case m.sec.page == secFirewall:
+		return m.showFirewall()
+	case m.euid() == 0 && m.root.run != nil && !m.sec.read:
 		return m.readSSH()
 	}
 	return nil
@@ -63,10 +104,15 @@ func (m *Model) readSSH() tea.Cmd {
 }
 
 // sshHardenable says whether the button is offered: not once the settings were read and are hardened already.
-func (m *Model) sshHardenable() bool { return !(m.sec.read && m.sec.eff.Hardened()) }
+func (m *Model) sshHardenable() bool {
+	return m.sec.page != secFirewall && !(m.sec.read && m.sec.eff.Hardened())
+}
 
 // securityView draws the SSH settings and what the button does.
 func (m *Model) securityView(width, height int) string {
+	if m.sec.page == secFirewall {
+		return m.firewallView(width, height)
+	}
 	t, s := m.text, m.sec
 	state, style := t.Lookup(textSecNotRead), kittui.StyleWarn
 	switch {
