@@ -7,6 +7,7 @@ var hostAdminShortHelp = map[string]string{
 - users, user, groups, group and folder change nothing; only root and the administrators of the group qhost may use them. Whether an account is locked or expired and its SSH keys are shown only to root.
 - file reads a folder or file as root. apply, undo, confirm and journal change the host or read its journal and need root; apply --proposal applies a proposal after a person reviewed it, and confirm keeps a change with a deadline from a new login.
 - auth-events and ssh-keys read the SSH login attempts and the fingerprints of the SSH keys through the root helper; they need no sudo.
+- firewall shows the firewall and the ports that can be reached from outside; it needs no sudo but reads the rules only as root.
 - services lists the services of the host and service shows one with its log; both change nothing.
 - usage reads the current load, usage-history its history, usage-history-settings turns the history on or off and sets how long it is kept.
 - Every change is recorded in the action log ('qhost audit'). See 'qhost help host-admin'.
@@ -45,6 +46,15 @@ Example:
 
 Example:
   sudo qhost host ssh`,
+
+	"host firewall": `firewall shows which firewall leads the host and which ports can be reached from outside, and changes nothing.
+
+- The firewall is ufw, firewalld, nftables, iptables, the one of Plesk, or none. It also says whether qhost can lead it (ufw) or only assesses it; a firewall that Plesk leads is foreign and is not changed.
+- The ports are the ones the host listens on and the ones Docker publishes, each with protocol, address, origin (a service of the host, or a container with its engine) and whether the firewall lets it through: open, blocked, limited, local or unknown.
+- The rules of the firewall need root. Without root the command shows what can be seen without them, says so, and reports every port that is not on the host itself as unknown. Docker publishes ports in front of the input rules of the firewall.
+
+Example:
+  sudo qhost host firewall`,
 
 	"host confirm": `confirm keeps a change that 'host apply --revert-after' made, so the root helper does not take it back at its deadline.
 

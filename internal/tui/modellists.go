@@ -44,7 +44,7 @@ func (m *Model) reloadPlain() tea.Cmd {
 	case areaNetwork:
 		return m.readTailscale()
 	case areaSecurity:
-		return m.readSSH()
+		return m.readSecurity()
 	case areaControl:
 		return m.readHosts(true)
 	}
