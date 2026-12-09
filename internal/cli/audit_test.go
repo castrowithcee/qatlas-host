@@ -3,6 +3,7 @@ package cli
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"net"
 	"os"
 	"os/user"
@@ -62,24 +63,46 @@ func TestAuditVerifyReportsAChangedLine(t *testing.T) {
 	if code != 0 || !strings.Contains(stdout, "intact") || strings.Contains(stdout, "broken") {
 		t.Fatalf("intact log: code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
-	files, _ := filepath.Glob(filepath.Join(hostservice.LogDir(state), "*.jsonl"))
-	if len(files) != 1 {
-		t.Fatalf("log files = %v", files)
-	}
-	data, err := os.ReadFile(files[0])
-	if err != nil {
-		t.Fatal(err)
-	}
-	lines := bytes.SplitAfter(data, []byte("\n"))
-	lines[1] = bytes.Replace(lines[1], []byte(`"action":"log.read"`), []byte(`"action":"control.status"`), 1)
-	if err := os.WriteFile(files[0], bytes.Join(lines, nil), 0o600); err != nil {
-		t.Fatal(err)
-	}
+	want := changeALoggedRead(t, hostservice.LogDir(state))
 	code, stdout, stderr = run(t, "audit", "verify")
-	if code != 1 || !strings.Contains(stdout, "broken") || !strings.Contains(stdout, "entry with sequence 3 (line 3) does not chain") ||
+	if code != 1 || !strings.Contains(stdout, "broken") || !strings.Contains(stdout, want) ||
 		!strings.Contains(stderr, "the action log of the host service is broken") {
 		t.Fatalf("changed log: code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
+}
+
+// changeALoggedRead changes the action of a log.read entry that another entry follows in the same day file and
+// returns the problem verify reports for the entry after it. The entries may fall on two days when the test
+// runs at midnight UTC.
+func changeALoggedRead(t *testing.T, dir string) string {
+	t.Helper()
+	files, _ := filepath.Glob(filepath.Join(dir, "*.jsonl"))
+	for _, file := range files {
+		data, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		lines := bytes.SplitAfter(data, []byte("\n"))
+		for i := 0; i+1 < len(lines) && len(lines[i+1]) > 0; i++ {
+			changed := bytes.Replace(lines[i], []byte(`"action":"log.read"`), []byte(`"action":"control.status"`), 1)
+			if bytes.Equal(changed, lines[i]) {
+				continue
+			}
+			var next struct {
+				Seq uint64 `json:"seq"`
+			}
+			if err := json.Unmarshal(lines[i+1], &next); err != nil {
+				t.Fatal(err)
+			}
+			lines[i] = changed
+			if err := os.WriteFile(file, bytes.Join(lines, nil), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			return fmt.Sprintf("entry with sequence %d (line %d) does not chain", next.Seq, i+2)
+		}
+	}
+	t.Fatalf("no log.read entry with an entry after it in %v", files)
+	return ""
 }
 
 func TestAuditIsReservedForAdministrators(t *testing.T) {
