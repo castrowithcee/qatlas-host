@@ -38,6 +38,12 @@ type Event struct {
 	// EventOOMKilled; Program is the process the kernel ended, for EventOOMKilled. Since is when a service failed,
 	// zero when systemd does not tell, and the time of the kill for EventOOMKilled.
 	Unit, Program string
+	// Resource is the kind of a resource event (the Resource constants) and Mount the file system of a disk, inodes
+	// or forecast. Value and Threshold are percent, a multiple of the cores for the load, or days for a forecast;
+	// Hold is the time the value must stay beyond a threshold. For a resolved event Since is when the situation began.
+	Resource, Mount  string
+	Value, Threshold float64
+	Hold             time.Duration
 	// Kind, Container and Since describe a container failure, for EventContainerFailed, EventRecovered and
 	// EventRecoveryFailed; on a recovery Kind is the kind of the ended failure. Time is when the transition was
 	// found.
@@ -104,6 +110,13 @@ type body struct {
 	// Unit and Program are set on oom-killed, service-failed and service-recovered.
 	Unit    string `json:"unit,omitempty"`
 	Program string `json:"program,omitempty"`
+	// Resource, Mount, Value, Threshold and HoldSeconds are set on the resource events; Value and Threshold are
+	// percent, a multiple of the cores for the load or days for the forecast.
+	Resource    string   `json:"resource,omitempty"`
+	Mount       string   `json:"mount,omitempty"`
+	Value       *float64 `json:"value,omitempty"`
+	Threshold   *float64 `json:"threshold,omitempty"`
+	HoldSeconds int64    `json:"hold_seconds,omitempty"`
 	// The fields of a container failure; since and at are RFC 3339 times in UTC.
 	Kind      string `json:"kind,omitempty"`
 	Container string `json:"container,omitempty"`
@@ -292,6 +305,8 @@ func webhookBody(ev Event) body {
 		if ev.Type == EventServiceRecovered {
 			b.At = utc(ev.Time)
 		}
+	case EventResourceWarning, EventResourceCritical, EventResourceResolved:
+		resourceBody(&b, ev)
 	case EventRolledBack, EventRollbackFailed:
 		b.Findings, b.FindingsMore = safeFindings(ev), ev.FindingsMore
 	case EventContainerFailed, EventRecovered, EventRecoveryFailed:

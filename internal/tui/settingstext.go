@@ -159,6 +159,9 @@ const (
 	textEventOOMKilled        kittui.TextID = "event.oomkilled"
 	textEventServiceFailed    kittui.TextID = "event.servicefailed"
 	textEventServiceRecovered kittui.TextID = "event.servicerecovered"
+	textEventResourceWarning  kittui.TextID = "event.resourcewarning"
+	textEventResourceCritical kittui.TextID = "event.resourcecritical"
+	textEventResourceResolved kittui.TextID = "event.resourceresolved"
 	textFieldName             kittui.TextID = "field.name"
 	textHintName              kittui.TextID = "hint.name"
 	textFieldType             kittui.TextID = "field.type"
@@ -467,6 +470,9 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventOOMKilled:        "oom-killed",
 		textEventServiceFailed:    "service-failed",
 		textEventServiceRecovered: "service-recovered",
+		textEventResourceWarning:  "resource-warning",
+		textEventResourceCritical: "resource-critical",
+		textEventResourceResolved: "resource-resolved",
 		textFieldName:             "Name",
 		textHintName:              "lowercase letters, digits and -, starting with a letter, up to 32",
 		textFieldType:             "Type",
@@ -778,6 +784,9 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventOOMKilled:        "oom-killed (Speicher voll, Programm beendet)",
 		textEventServiceFailed:    "service-failed (Dienst fehlgeschlagen)",
 		textEventServiceRecovered: "service-recovered (Dienst läuft wieder)",
+		textEventResourceWarning:  "resource-warning (Platz, Speicher oder Last wird knapp)",
+		textEventResourceCritical: "resource-critical (Platz, Speicher oder Last ist kritisch)",
+		textEventResourceResolved: "resource-resolved (Lage ist vorbei)",
 		textFieldName:             "Name",
 		textHintName:              "Kleinbuchstaben, Ziffern und -, mit einem Buchstaben beginnend, bis 32",
 		textFieldType:             "Typ",

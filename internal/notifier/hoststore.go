@@ -13,18 +13,19 @@ import (
 const (
 	// HostSettingsFile is the file of the channels of the host in the state directory of the host service.
 	HostSettingsFile = "notify-channels.json"
-	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event and
-	// number 2 no change-taken-back and number 3 no oom-killed, service-failed and service-recovered; all are still
-	// read, see upgradeHostDoc, and only the newest is written.
-	hostSettingsSchema = 4
+	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event,
+	// number 2 no change-taken-back, number 3 no oom-killed, service-failed and service-recovered and number 4 no
+	// resource events; all are still read, see upgradeHostDoc, and only the newest is written.
+	hostSettingsSchema = 5
 )
 
-var hostFileOlder = []int{1, 2, 3}
+var hostFileOlder = []int{1, 2, 3, 4}
 
 // The events each format added to the channels of the host.
 var (
 	format3Events = []string{EventChangeTakenBack}
 	format4Events = []string{EventOOMKilled, EventServiceFailed, EventServiceRecovered}
+	format5Events = []string{EventResourceWarning, EventResourceCritical, EventResourceResolved}
 )
 
 // OpenHostSettings prepares the file of the channels of the host in stateDir. A channel of the host has the
@@ -76,6 +77,10 @@ func upgradeHostDoc(d settingsDoc) settingsDoc {
 	had = append(had, format3Events...)
 	if d.Schema == 3 {
 		d.Channels, d.Schema = withHostEvents(d.Channels, had, format4Events...), 4
+	}
+	had = append(had, format4Events...)
+	if d.Schema == 4 {
+		d.Channels, d.Schema = withHostEvents(d.Channels, had, format5Events...), 5
 	}
 	return d
 }

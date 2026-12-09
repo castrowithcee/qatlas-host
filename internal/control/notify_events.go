@@ -16,4 +16,8 @@ const (
 	NotifyEventOOMKilled        = "oom-killed"
 	NotifyEventServiceFailed    = "service-failed"
 	NotifyEventServiceRecovered = "service-recovered"
+	// The events of a resource of the host that runs low or critically low, and of its situation ending.
+	NotifyEventResourceWarning  = "resource-warning"
+	NotifyEventResourceCritical = "resource-critical"
+	NotifyEventResourceResolved = "resource-resolved"
 )

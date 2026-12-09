@@ -62,6 +62,12 @@ const (
 	EventOOMKilled        = "oom-killed"
 	EventServiceFailed    = "service-failed"
 	EventServiceRecovered = "service-recovered"
+	// EventResourceWarning is a resource of the host that ran low for its hold time, or a disk forecast to fill up
+	// soon, and EventResourceCritical one that ran critically low. EventResourceResolved ends the situation of its
+	// subject. A critical one is sent at once, see urgentEvents; the others are collected.
+	EventResourceWarning  = "resource-warning"
+	EventResourceCritical = "resource-critical"
+	EventResourceResolved = "resource-resolved"
 )
 
 // The causes an event carries in addition to its type.
@@ -86,6 +92,11 @@ const (
 	CauseKernel = "kernel"
 	// CauseRevertFailed is a change-taken-back event whose take-back did not succeed: the change may still stand.
 	CauseRevertFailed = "revert-failed"
+	// CauseEased is a resource-warning that follows a critical level: the value fell below the critical threshold
+	// and is still above the warning one.
+	CauseEased = "eased"
+	// CauseGone is a resource-resolved whose subject, a file system, is no longer measured.
+	CauseGone = "gone"
 )
 
 // AllEvents lists every event in the order settings and answers show them.
@@ -93,7 +104,8 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
-var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered)
+var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
+	EventResourceWarning, EventResourceCritical, EventResourceResolved)
 
 // The security of an SMTP channel.
 const (

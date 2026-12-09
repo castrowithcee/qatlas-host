@@ -42,6 +42,9 @@ const (
 	OperationProposalCommands = "proposal.commands"
 	// OperationUsageHistorySettings is a change of the settings of the usage history.
 	OperationUsageHistorySettings = "usage.history.settings"
+	// OperationResourceAlertsSettings is a change of the thresholds, hold times and forecast of the watch for
+	// scarce resources.
+	OperationResourceAlertsSettings = "resource.alerts.settings"
 	// OperationNotifyRead is a read of the notification channels of the host, OperationNotifyChange a change of
 	// one and OperationNotifyTest a test message over one.
 	OperationNotifyRead   = "notify.read"
@@ -75,7 +78,7 @@ var knownOperations = map[string]bool{
 	OperationLogRead: true, OperationControlRequest: true, OperationControlRefuse: true, OperationControlStatus: true,
 	OperationHostChange: true, OperationHostLocal: true, OperationProposalSubmit: true, OperationProposalWithdraw: true, OperationProposalRead: true,
 	OperationProposalApprove: true, OperationProposalReject: true, OperationProposalResult: true, OperationProposalCommands: true, OperationUsageRead: true,
-	OperationUsageHistorySettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
+	OperationUsageHistorySettings: true, OperationResourceAlertsSettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
