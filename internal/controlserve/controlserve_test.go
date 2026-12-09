@@ -12,10 +12,11 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// fakeHost answers every question with its name and records what it was asked.
+// fakeHost answers every question with its name and records what it was asked, the keys of a swap included.
 type fakeHost struct {
-	asked []string
-	err   error
+	asked  []string
+	err    error
+	rekeys []string
 }
 
 func (h *fakeHost) ask(_ context.Context, command string) (json.RawMessage, error) {
@@ -26,11 +27,19 @@ func (h *fakeHost) ask(_ context.Context, command string) (json.RawMessage, erro
 	return json.RawMessage(`{"asked":"` + command + `"}`), nil
 }
 
+func (h *fakeHost) rekey(_ context.Context, key string) (json.RawMessage, error) {
+	h.rekeys = append(h.rekeys, key)
+	if h.err != nil {
+		return nil, h.err
+	}
+	return json.RawMessage(`{"id":"office","fingerprint":"SHA256:example"}`), nil
+}
+
 // serve runs a session over the lines of input and returns its answers.
 func serve(t *testing.T, h *fakeHost, input string) []control.Response {
 	t.Helper()
 	var out bytes.Buffer
-	if err := Serve(context.Background(), strings.NewReader(input), &out, h.ask); err != nil {
+	if err := Serve(context.Background(), strings.NewReader(input), &out, h.ask, h.rekey); err != nil {
 		t.Fatal(err)
 	}
 	var answers []control.Response
@@ -121,7 +130,8 @@ func TestASessionThatRunsOutOfTimeIsToldSo(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 	var out bytes.Buffer
-	if err := Serve(ctx, r, &out, (&fakeHost{}).ask); err != nil {
+	h := &fakeHost{}
+	if err := Serve(ctx, r, &out, h.ask, h.rekey); err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(out.String(), `"code":"`+CodeLimit+`"`) {

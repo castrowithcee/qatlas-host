@@ -10,12 +10,11 @@ package firewall
 
 import (
 	"context"
-	"io/fs"
-	"os"
-	"os/exec"
+	"slices"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
 
 // NeedsRootNote is the sentence of a report whose rules could not be read for lack of root.
@@ -69,31 +68,15 @@ const (
 const (
 	OriginHost      = "host"
 	OriginContainer = "container"
+	// OriginFirewall is a port that a ufw rule opens for everyone while nothing listens on it or publishes it.
+	OriginFirewall = "firewall"
 )
 
 // Env is everything the report reads from outside.
-type Env struct {
-	// FS is the root file system; paths carry no leading slash.
-	FS fs.FS
-	// Run runs a program and returns its standard output. A program that fails may still return its output
-	// together with the error.
-	Run func(ctx context.Context, name string, args ...string) ([]byte, error)
-	// IsRoot reports whether the process has root. Nil means no.
-	IsRoot func() bool
-}
+type Env = hostfirewall.Env
 
 // SystemEnv reads the real host.
-func SystemEnv() Env {
-	return Env{FS: os.DirFS("/"), Run: runSystem, IsRoot: func() bool { return os.Geteuid() == 0 }}
-}
-
-func runSystem(ctx context.Context, name string, args ...string) ([]byte, error) {
-	cmd := exec.CommandContext(ctx, name, args...)
-	cmd.Env = []string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL=C"}
-	return cmd.Output()
-}
-
-func (e Env) root() bool { return e.IsRoot != nil && e.IsRoot() }
+func SystemEnv() Env { return hostfirewall.SystemEnv() }
 
 // Container is a running container with the ports its engine reports, as the deploy service of that engine
 // answers them. Engine is named as in control.ContainerGroup.Engine.
@@ -103,7 +86,7 @@ type Container struct {
 	Ports  []control.ContainerPort
 }
 
-// Port is one listening or published port. Origin is OriginHost or OriginContainer. For a host port Service is the
+// Port is one listening or published port. Origin is OriginHost, OriginContainer or OriginFirewall. For a host port Service is the
 // program that listens, as far as it can be seen, and User the account it runs as; for a container port Engine and
 // Container say where it comes from. Reach is the verdict of the firewall and ReachNote says why it is what it is.
 type Port struct {
@@ -117,6 +100,9 @@ type Port struct {
 	Container string `json:"container,omitempty"`
 	Reach     Reach  `json:"reach"`
 	ReachNote string `json:"reach_note,omitempty"`
+	// Reason is the reason the port is open: the comment of the ufw rule, or with another firewall the entry of
+	// hostfirewall.ReasonsFile. It is empty when there is none or it could not be read.
+	Reason string `json:"reason,omitempty"`
 }
 
 // Report is the firewall of the host with its ports. Active is false for KindNone. DockerBackend is empty when
@@ -158,6 +144,16 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 	for i := range ports {
 		ports[i].Reach, ports[i].ReachNote = hostReach(ports[i], rs)
 	}
+	var reasons []hostfirewall.UFWRule
+	if d.kind == KindUFW && env.Root() {
+		reasons, _ = hostfirewall.ReadUFWRules(env.FS)
+	}
+	// A firewall that qhost does not lead has no comment per rule: its reasons are in a file of qhost. Whoever may not
+	// read the file sees none, without an error.
+	var kept []hostfirewall.PortReason
+	if d.kind != KindUFW && d.kind != KindNone {
+		kept, _, _ = hostfirewall.ReadReasons(env.FS)
+	}
 	var user userChain
 	if docker != "" && len(containers) > 0 {
 		user = readDockerUser(ctx, env, docker)
@@ -166,6 +162,13 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 		p.Reach, p.ReachNote = containerReach(p, docker, user)
 		ports = append(ports, p)
 	}
+	for i := range ports {
+		ports[i].Reason = hostfirewall.ReasonFor(reasons, ports[i].Protocol, ports[i].Port)
+		if ports[i].Reason == "" {
+			ports[i].Reason = hostfirewall.ReasonOf(kept, ports[i].Protocol, ports[i].Port)
+		}
+	}
+	ports = append(ports, openOnlyPorts(ports, reasons)...)
 	sortPorts(ports)
 	r.Ports = ports
 	return r
@@ -183,4 +186,18 @@ func controlOf(k Kind) Control {
 
 func trimLines(b []byte) []string {
 	return strings.Split(strings.ReplaceAll(strings.TrimSpace(string(b)), "\r", ""), "\n")
+}
+
+// openOnlyPorts are the ports ufw opens for everyone, the same single ports as the list of open ports holds, that
+// no listed port covers: a port opened for a service that does not run yet. They carry the reason of the rule.
+func openOnlyPorts(ports []Port, rules []hostfirewall.UFWRule) []Port {
+	var out []Port
+	for _, o := range hostfirewall.OpenPorts(rules) {
+		if slices.ContainsFunc(ports, func(p Port) bool { return p.Port == o.Port && p.Protocol == o.Protocol }) {
+			continue
+		}
+		out = append(out, Port{Protocol: o.Protocol, Address: "any", Port: o.Port, Origin: OriginFirewall, Reach: ReachOpen,
+			ReachNote: "ufw opens it, nothing listens on it", Reason: o.Reason})
+	}
+	return out
 }

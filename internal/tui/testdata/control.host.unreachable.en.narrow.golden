@@ -1,0 +1,44 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+4 Monitoring Software Deployment[Control]Platform   
+────────────────────────────────────────────────────────
+  db.example.org:2222                                   
+                                                        
+╭─ State ──────────────────────────────────────────────╮
+│ State         unreachable                            │
+│ Last checked  2026-10-28 09:30:00                    │
+│                                                      │
+│ The host key the host showed is not the one saved    │
+│ when it was paired. Nothing was sent: the connection │
+│ ended before this host logged in. The host may have  │
+│ been reinstalled, or someone sits in between.        │
+│                                                      │
+│ Next step: Find out why the key changed. If you      │
+│ trust the change, pair the host again under Host >   │
+│ Control stations. If not, do not use the host until  │
+│ you know.                                            │
+╰──────────────────────────────────────────────────────╯
+╭─ Readings ───────────────────────────────────────────╮
+│ Version       -                                      │
+│ CPU           -                                      │
+│ Alerts        not available                          │
+│ Last backup   not available                          │
+│ Open updates  not available                          │
+│                                                      │
+│ The host has not answered yet, so there are no       │
+│ readings.                                            │
+╰──────────────────────────────────────────────────────╯
+╭─ Pairing ────────────────────────────────────────────╮
+│ Address                         db.example.org       │
+│ Port                            2222                 │
+│ Host key type                   ssh-ed25519          │
+│ ID of this station on the host  office               │
+│ Role                            read                 │
+│ Paired since                    2026-10-20 08:00:00  │
+│ Host key fingerprint                                 │
+│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
+╰──────────────────────────────────────────────────────╯
+                                                        
+                                                        
+                                                        
+                                                        
+esc back  m menu  R reload  q quit  ? help  k actions   

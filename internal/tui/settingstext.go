@@ -159,6 +159,12 @@ const (
 	textEventOOMKilled        kittui.TextID = "event.oomkilled"
 	textEventServiceFailed    kittui.TextID = "event.servicefailed"
 	textEventServiceRecovered kittui.TextID = "event.servicerecovered"
+	textEventLoginNewOrigin   kittui.TextID = "event.loginneworigin"
+	textEventLoginRoot        kittui.TextID = "event.loginroot"
+	textEventLoginFailures    kittui.TextID = "event.loginfailures"
+	textEventAdminAdded       kittui.TextID = "event.adminadded"
+	textEventSSHKeyAdded      kittui.TextID = "event.sshkeyadded"
+	textEventPortOpened       kittui.TextID = "event.portopened"
 	textEventBackupFailed     kittui.TextID = "event.backupfailed"
 	textEventBackupDone       kittui.TextID = "event.backupdone"
 	textFieldName             kittui.TextID = "field.name"
@@ -469,6 +475,12 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventOOMKilled:        "oom-killed",
 		textEventServiceFailed:    "service-failed",
 		textEventServiceRecovered: "service-recovered",
+		textEventLoginNewOrigin:   "login-new-origin",
+		textEventLoginRoot:        "login-root",
+		textEventLoginFailures:    "login-failures",
+		textEventAdminAdded:       "admin-added",
+		textEventSSHKeyAdded:      "ssh-key-added",
+		textEventPortOpened:       "port-opened",
 		textEventBackupFailed:     "backup-failed",
 		textEventBackupDone:       "backup-done",
 		textFieldName:             "Name",
@@ -782,6 +794,12 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventOOMKilled:        "oom-killed (Speicher voll, Programm beendet)",
 		textEventServiceFailed:    "service-failed (Dienst fehlgeschlagen)",
 		textEventServiceRecovered: "service-recovered (Dienst läuft wieder)",
+		textEventLoginNewOrigin:   "login-new-origin (Anmeldung von neuem Ort)",
+		textEventLoginRoot:        "login-root (Anmeldung als root)",
+		textEventLoginFailures:    "login-failures (viele fehlgeschlagene Anmeldungen)",
+		textEventAdminAdded:       "admin-added (neuer Administrator)",
+		textEventSSHKeyAdded:      "ssh-key-added (neuer SSH-Schlüssel)",
+		textEventPortOpened:       "port-opened (neuer offener Port)",
 		textEventBackupFailed:     "backup-failed (Backup fehlgeschlagen)",
 		textEventBackupDone:       "backup-done (Backup erledigt)",
 		textFieldName:             "Name",

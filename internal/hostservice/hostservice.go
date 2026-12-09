@@ -27,6 +27,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/admins"
+	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
@@ -97,12 +98,20 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	s.history, s.now = hist, now
 	histDone := make(chan struct{})
 	go func() { defer close(histDone); hist.run(ctx) }()
+	secDone := s.startSecurity(ctx, cfg, now)
 	log.Info("host service started")
 	sweepDone := s.startSweep(ctx)
+	s.hosts = &hostWatch{stateDir: cfg.StateDir, areaFile: cmp.Or(cfg.areaFile, areas.FilePath), log: log, keyMu: &s.keyMu, swapped: s.recordSwap}
+	if s.hosts.newTick = cfg.hostsTicker; s.hosts.newTick == nil {
+		s.hosts.newTick = realTicker
+	}
+	hostsDone := s.hosts.start(ctx)
 	stationsDone := s.serveStations(ctx, cfg.StationEndpoint)
 	s.serve(ctx, l, false)
 	stationsDone()
 	sweepDone()
+	secDone()
+	hostsDone()
 	<-histDone
 	log.Info("host service stopped")
 	return nil
@@ -178,8 +187,14 @@ type server struct {
 	alerts *alertWatch
 	// backup watches the result of the regular backup; nil without Config.Backup.
 	backup *backupWatch
-	vault  *hostvault.Store
-	redeem redeemState
+	// security is the watch for anomalies; nil while it is off.
+	security *securityWatch
+	vault    *hostvault.Store
+	// keyMu lets one redemption, swap of the key or catch-up of a round change the keys and pairings of this
+	// instance at a time. It is held over network work and never together with hostWatch.mu.
+	keyMu sync.Mutex
+	// hosts asks the hosts this instance is coupled to; set before the first request.
+	hosts *hostWatch
 	// recipes are the recipes whose secret settings the vault takes.
 	recipes *recipe.Registry
 	// recipeState and cscliPath are where the list of bans looks for CrowdSec.

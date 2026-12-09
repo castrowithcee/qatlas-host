@@ -9,10 +9,11 @@ import (
 	"time"
 )
 
-func TestHostChannelOfFormat4GetsTheBackupEventsOnUpdate(t *testing.T) {
+func TestHostChannelOfFormat5GetsTheBackupEventsOnUpdate(t *testing.T) {
 	dir := t.TempDir()
-	old := strings.Replace(oldAll, "]", `,"reboot-required","change-taken-back","oom-killed","service-failed","service-recovered"]`, 1)
-	doc := strings.Replace(channelsDoc("4"), oldAll, old, 1)
+	old := strings.Replace(oldAll, "]", `,"reboot-required","change-taken-back","oom-killed","service-failed","service-recovered",`+
+		`"login-new-origin","login-root","login-failures","admin-added","ssh-key-added","port-opened"]`, 1)
+	doc := strings.Replace(channelsDoc("5"), oldAll, old, 1)
 	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(doc), 0o600); err != nil {
 		t.Fatal(err)
 	}

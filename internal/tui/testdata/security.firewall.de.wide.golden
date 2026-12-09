@@ -1,7 +1,8 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ◎ Host  [▣ Sicherheit]  ◈ Backups   ▦ Software   ▤ Deployment   ⚙ Plattform                            
->  SSH  (Firewall)                                                                                                      
+   ◉ Übersicht   ◎ Host  [▣ Sicherheit]  ◈ Backups   ◷ Überwachung   ▦ Software   ▤ Deployment   ⚙ Plattform            
+>  Bewertung   SSH  (Firewall)  Auffälligkeiten                                                                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                       [ n Port öffnen ]
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                                                        │
 │ Wer sie führt: qhost kann sie führen                                                                                 │
@@ -11,14 +12,13 @@
   Der Deploy-Dienst der Engine rootless:alice konnte nicht gefragt werden (connection refused), darum fehlen die Ports  
   seiner Container.                                                                                                     
   Container von Docker-Engines ohne Deploy-Dienst werden nicht gelesen.                                                 
-  Ob die Firewall einen Port durchlässt, ist unbekannt: Ihre Regeln darf nur root lesen. Drücke r, qhost zeigt den      
+  Ob die Firewall einen Port durchlässt, ist unbekannt: Ihre Regeln darf nur root lesen. Drücke R, qhost zeigt den      
   genauen Befehl, sudo qhost host firewall, und führt ihn erst nach deiner Bestätigung aus. Du kannst ihn auch selbst in
   einem anderen Terminal ausführen. Er liest nur, es wird nichts geändert.                                              
 ╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────────────────────────────────── 2 ─╮
 │ 22/tcp    0.0.0.0         Host: sshd (root)  unbekannt                                                               │
 │ 8080/tcp  0.0.0.0         Container web (docker)  unbekannt                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -10,6 +10,7 @@ var hostAdminShortHelp = map[string]string{
 - firewall shows the firewall and the ports that can be reached from outside; it needs no sudo but reads the rules only as root.
 - services lists the services of the host and service shows one with its log; both change nothing.
 - usage reads the current load, usage-history its history, usage-history-settings turns the history on or off and sets how long it is kept.
+- security lists what the security watch found, newest first, and marks a login origin as known (needs sudo).
 - Every change is recorded in the action log ('qhost audit'). See 'qhost help host-admin'.
 
 Example:
@@ -108,6 +109,15 @@ Example:
 
 Example:
   qhost host ssh-keys`,
+
+	"host security": `The host service looks every minute for logins from an address it does not know, bursts of failed logins, logins as root, new administrators, new SSH keys and newly opened ports.
+
+- The first look on a host only learns what is there and raises no alarm.
+- show lists what was found, newest first, with time, kind, user, address, detail and whether the origin of a login from a new address is known now; --limit takes 1 to 1000.
+- known <address> marks a client address as a known origin, so that a later login from it is no longer a new origin. It needs sudo; show needs no sudo for an administrator in the group qhost.
+
+Example:
+  qhost host security show --limit 20`,
 
 	"host usage": `usage asks the host service for the current load and changes nothing.
 

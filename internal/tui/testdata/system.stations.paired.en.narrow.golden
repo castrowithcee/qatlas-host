@@ -1,8 +1,8 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   Overview  [Host]  Security   Backups   Software   Deployment   Platform      
+  Overview[Host]Security Backups Monitoring Software Deployment Platform        
   Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
 ────────────────────────────────────────────────────────────────────────────────
-                        [ d remove ] [ p pair with a host ] [ n invite station ]
+      [ d remove ] [ u replace key ] [ p pair with a host ] [ n invite station ]
   STATION  ROLE  KEY FINGERPRINT                             LAST ACCESS        
   ──────────────────────────────────────────────────────────────────────────────
 > office   read  SHA256:AbCdEf0123456789AbCdEf0123456789Ab…  2026-10-28 09:30:00

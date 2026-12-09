@@ -1,0 +1,68 @@
+package control
+
+import (
+	"time"
+)
+
+// HostsCommand answers what this control station learned about the hosts it is coupled to. The host service asks
+// them in fixed intervals; Refresh asks them now and answers when that round ended. It is no question of
+// StationQuestions: a station never reads the hosts of another.
+const HostsCommand = "control.hosts"
+
+// HostsArgs are the arguments of HostsCommand.
+type HostsArgs struct {
+	Refresh bool `json:"refresh,omitempty"`
+}
+
+// The states of a coupled host.
+const (
+	// HostNotChecked: no query has finished since the host service started.
+	HostNotChecked  = "not-checked"
+	HostReachable   = "reachable"
+	HostUnreachable = "unreachable"
+)
+
+// HostsResult answers HostsCommand. AreaOn is false when the purpose area control is off: the host service then
+// asks no host and Hosts is empty.
+type HostsResult struct {
+	AreaOn bool        `json:"area_on"`
+	Hosts  []HostEntry `json:"hosts"`
+}
+
+// HostEntry is one pairing with the result of its latest query. State is one of the Host constants; Reason is the
+// fixed word of the cause, set only when State is HostUnreachable. KeySwapOpen is true while the host does not hold
+// the current key of this instance: the host service moves it at its next contact while the purpose area control
+// is on. The readings are available only when the host
+// answered them; the three that follow have no question yet and are never available.
+type HostEntry struct {
+	Name        string    `json:"name"`
+	Address     string    `json:"address"`
+	Port        int       `json:"port"`
+	KeyType     string    `json:"host_key_type"`
+	Fingerprint string    `json:"host_key_fingerprint"`
+	StationID   string    `json:"station_id"`
+	Role        string    `json:"role"`
+	PairedAt    time.Time `json:"paired_at"`
+	KeySwapOpen bool      `json:"key_swap_open"`
+
+	State     string     `json:"state"`
+	Reason    string     `json:"reason,omitempty"`
+	CheckedAt *time.Time `json:"checked_at,omitempty"`
+
+	Version HostReading[string]          `json:"version"`
+	Usage   HostReading[HostUsageResult] `json:"usage"`
+
+	AlertsAvailable      bool `json:"alerts_available"`
+	LastBackupAvailable  bool `json:"last_backup_available"`
+	OpenUpdatesAvailable bool `json:"open_updates_available"`
+}
+
+// HostReading is one piece of information of a host; Available is false when the host does not give it.
+type HostReading[T any] struct {
+	Available bool `json:"available"`
+	Value     T    `json:"value,omitempty"`
+}
+
+// HostsTimeout is how long a client should wait for HostsCommand with Refresh: the host service answers after
+// one query limit and a short margin at the latest, with what it has.
+const HostsTimeout = 45 * time.Second

@@ -1,0 +1,31 @@
+---
+title: Control
+order: 10
+keywords: [control, control station, hosts, coupled, paired, reachable, unreachable, host key, fingerprint, load, alerts]
+screens: [control]
+---
+# Control
+
+The main point for the hosts this host is coupled to. It appears only while the purpose area control is on (`sudo qhost area on control`). The area only reads. The one thing the host service sends besides read questions is the new key of an open key swap (see below).
+
+The list has one line per host: its name (the address, with the port when it is not 22), its state, the version of qhost, the load as a share of CPU, memory and the disk `/`, and the time of the last query. Alerts, the last backup and open updates show "not available": the hosts have no question for them yet.
+
+- **reachable**: the last query got an answer.
+- **not checked yet**: no query has finished since the host service started.
+- **unreachable**, with the cause: no connection, host key changed, access refused, invalid answer or no answer in time.
+
+The host service asks each host over SSH every 5 minutes, with the key of this host, and sends only fixed read questions: the version and the load. Before it logs in, it compares the host key with the one saved when the host was paired. If the key differs, nothing is sent.
+
+The column Key swap is empty while every host holds the current key of this station, and shows "open" for a host that still accepts only an older one, after a key replacement that could not reach it. The list then says so above it, and the view of the host repeats it in the panel Pairing. The host service moves such a host at its next contact, while the purpose area control is on, by sending only the public half of the new key over the forced command of the pairing. The next replacement of the key under Host > Control stations ({rekeystation}) moves it as well. Both sides record each swap with the id of the station, never a key.
+
+If the key is lost or may be in other hands, replacing it does not help: whoever holds the old key could replace it too. On each host remove this control station under Host > Control stations and pair again with a new token.
+
+- {enter} opens the view of the marked host: the state with the cause and the next step, the readings (cores, load, memory, swap, file systems), and the pairing with address, port, host key type and fingerprint, the ID of this station on the host, the role and the time of pairing.
+- {reload} asks the hosts now and waits for their answers. The list stays usable meanwhile.
+- {search} filters the list, {back} closes the view or clears the filter.
+
+An empty list means no host is coupled yet. Couple one under Host > Control stations with "pair with a host": the host gives you an invitation to paste there.
+
+{menu} switches to another area and {quit} leaves.
+
+Details: `qhost help areas`, `qhost control hosts --help`.

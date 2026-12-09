@@ -59,11 +59,13 @@ var tasks = map[string]task{
 	TaskOOMEvents:    (*Helper).oomEvents,
 	TaskSSHKeys:      (*Helper).sshKeys,
 	TaskStationPair:  (*Helper).stationPair,
+	TaskStationRekey: (*Helper).stationRekey,
 	TaskStationSweep: (*Helper).stationSweep,
 }
 
 // refusalCodes are the errors of a task that answer with their own code instead of CodeFailed.
-var refusalCodes = map[error]string{errInvalid: CodeInvalidRequest, ErrNoInvitation: CodeNoInvitation, ErrKeyInUse: CodeKeyInUse}
+var refusalCodes = map[error]string{errInvalid: CodeInvalidRequest, ErrNoInvitation: CodeNoInvitation, ErrKeyInUse: CodeKeyInUse,
+	ErrNoStation: CodeNoStation}
 
 // ServeConn is Serve for a connection of the helper socket, after it has checked that root or an allowed user is
 // on the other end. This is a second border next to the rights of the socket. A refused caller gets no task run.

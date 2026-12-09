@@ -29,10 +29,12 @@ host-tui       scenario_tui_host_proposal
 host-tui       scenario_free_command_proposal
 host-tui       scenario_tui_reboot_needed
 host-tui       scenario_tui_service_failed
+host-tui       scenario_tui_logs
 host-tui       scenario_tui_network
 host-tui       scenario_tui_software
 host-tui       scenario_tui_netbird
 host-tui       scenario_ssh_harden
+host-tui       scenario_security_assess
 software       scenario_software
 docker         scenario_docker
 docker-stack   scenario_software_stack
@@ -61,6 +63,7 @@ heal           scenario_container_monitor
 heal           scenario_repair_second
 access         scenario_deploy_audit
 access         scenario_firewall_ports
+access         scenario_firewall_open
 access         scenario_grants
 access         scenario_grant_proposal
 tui-sudo       scenario_tui_sudo

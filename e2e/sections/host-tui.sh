@@ -16,7 +16,9 @@
 # apply: systemd then reports the days and the time of the place Updates of the host, and Changes undoes the setup,
 # which restores the files and the timers as they were. A restart marker of the host shows on the Overview and on
 # Host > Updates, and the question of B is cancelled. A test service of systemd that fails is reported to a channel
-# of the host at once and named on the Overview, and its recovery is reported too. The recipe tailscale installs a stand-in
+# of the host at once and named on the Overview, and its recovery is reported too. A transient unit that ends with
+# exit 1 shows on Monitoring > Logs, read through sudo qhost logs, grouped with the explanation of a failed service,
+# and enter on it shows only its entries. The recipe tailscale installs a stand-in
 # for the client from the local package source and the main point Network shows it unsigned and signed in, and not at all after
 # the removal. The recipe netbird runs a stand-in client from the test registry as a stack and the same area shows it
 # unconnected, with the key kept in secrets.env, and connected. The main point Software installs and removes the test
@@ -24,6 +26,8 @@
 # sudo qhost host apply ssh.harden
 # with a deadline leaves the SSH server with keys only, a key still logs in, and the root helper takes the hardening back
 # at the deadline when nobody confirms.
+# The assessment of Security > Assessment lists SSH with a password as critical after the question with the exact sudo command,
+# ssh.harden removes the finding, security.accept moves it to the accepted ones with its reason, and the undos bring it back.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -1240,6 +1244,57 @@ $hook_signing_value
 	log "scenario: $fs_unit failed and the channel of the host and the Overview heard of it once, then of its recovery"
 }
 
+# tl_failed succeeds when the journal holds the failure of the transient unit $tl_unit.
+tl_failed() {
+	docker exec "$host" journalctl --no-pager -q -u "$tl_unit" | grep -q 'Failed with result'
+}
+
+# tl_only_unit succeeds when every entry row of the full view, a row with a time to the second, names $tl_unit,
+# and there is at least one.
+tl_only_unit() {
+	tl_rows=$(tui_screen | grep -E '20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}')
+	[ -n "$tl_rows" ] && ! printf '%s\n' "$tl_rows" | grep -vqF -- "$tl_unit"
+}
+
+# scenario_tui_logs proves the page Logs of Monitoring. A transient unit with an invented name ends with exit 1 at
+# once, so the journal holds its failure. The interface without sudo shows nothing of the journal before R, which
+# reads it through sudo qhost logs. The summary groups the failure under the unit with the explanation of a failed
+# service, and enter on its row shows the full view filtered to the unit, whose rows all name it.
+scenario_tui_logs() {
+	tui_log=$work/tui-logs-screens.log
+	: >"$tui_log"
+	tl_unit=e2e-logs-failing.service
+	docker exec "$host" sh -c "systemctl reset-failed '$tl_unit' >/dev/null 2>&1; systemd-run -q --unit='$tl_unit' /bin/false" || true
+	wait_for "the failure of $tl_unit in the journal" 30 tl_failed
+
+	step 'Monitoring > Logs reads the system log only on R, through sudo qhost logs, and explains the failed unit'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area monitoring/logs
+	tui_wait 'sudo qhost logs' 10
+	tui_has "$tl_unit" && fail "the page shows the journal before R: $(tui_screen)"
+	tui_send R
+	tui_wait "$tl_unit" 60
+	tui_send /
+	tui_type "$tl_unit"
+	tui_send Enter
+	tui_wait 'A service failed' 10
+	tui_has 'systemd started or ran a service' || fail "the page does not explain the failed service: $(tui_screen)"
+
+	step 'enter shows the full view filtered to the unit, and every entry names it'
+	tui_send Enter
+	tui_wait "--service=$tl_unit" 60
+	tui_wait 'the entries of the unit only' 10 tl_only_unit
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" systemctl reset-failed "$tl_unit" >/dev/null 2>&1 || true
+	log "scenario: the failure of $tl_unit showed on Monitoring > Logs with its explanation, and its filter showed only it"
+}
+
 # tn_tab_has_network succeeds when the tab line of the interface offers the Network area.
 tn_tab_has_network() {
 	tui_screen | grep -F -- "$tui_icon_overview Overview" | grep -qF -- Network
@@ -1517,4 +1572,77 @@ scenario_ssh_harden() {
 
 	as_admin "sed -i '/e2e-ssh-harden/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$sh_dir'"
 	log "scenario: ssh.harden left keys only, the key logged in, and $sh_id was taken back at its deadline without a confirmation"
+}
+
+# sa_report prints the assessment of the host read with root, as JSON.
+sa_report() { as_admin 'sudo qhost --output json security assess 2>&1'; }
+
+# sa_open succeeds when the finding $1 is among the open findings of the assessment.
+sa_open() { sa_report | jq -e --arg id "$1" '[(.findings // [])[] | select(.id == $id)] | length == 1' >/dev/null; }
+
+# sa_closed succeeds when the finding $1 is not among the open findings.
+sa_closed() { ! sa_open "$1"; }
+
+# scenario_security_assess proves the assessment of Security > Assessment. The administrator opens the page without
+# root, presses R, and the question shows the exact sudo command; after y the page lists the finding about SSH with a
+# password as critical and says it checked with root. ssh.harden then makes that finding go, and its undo brings it
+# back. security.accept with a reason moves the finding to the accepted ones without counting it, the page lists it
+# with the reason, and the undo of the acceptance counts it again. The host is left as it was found.
+scenario_security_assess() {
+	tui_log=$work/tui-security-assess-screens.log
+	: >"$tui_log"
+	step 'the assessment with root lists SSH with a password as critical, with a fix'
+	out=$(sa_report) || fail "sudo qhost security assess failed: $out"
+	printf '%s' "$out" | jq -e '.checked_with_root == true and .score < 100' >/dev/null || fail "the assessment was not made with root or scores 100: $out"
+	printf '%s' "$out" | jq -e '[.findings[] | select(.id == "ssh.password")][0] | .urgency == "critical" and .fix.action == "ssh.harden" and (.why | length > 0)' >/dev/null ||
+		fail "no critical finding ssh.password with its fix: $out"
+
+	step 'the page opens without root, R asks with the exact command, and y lists the finding as checked with root'
+	tn_start
+	tui_area security
+	tui_wait 'needs root' 15
+	tui_send R
+	tui_wait 'sudo qhost security assess --output json' 10
+	tui_send y
+	tui_wait 'SSH login with a password' 30
+	tui_has 'with root' || fail "the page does not say it checked with root: $(tui_screen)"
+	tui_has 'Critical' || fail "the page has no group of critical findings: $(tui_screen)"
+	tn_stop
+
+	step 'ssh.harden makes the finding go, and its undo brings it back'
+	# the hardening refuses an administrator without a key, so one is made for the test and removed at the end
+	sa_dir=/home/$admin/.e2e-security-assess
+	as_admin "rm -rf '$sa_dir' && mkdir '$sa_dir' && ssh-keygen -q -t ed25519 -N '' -C e2e-security-assess -f '$sa_dir/key' &&
+		mkdir -p ~/.ssh && cat '$sa_dir/key.pub' >>~/.ssh/authorized_keys" || fail 'cannot make the login key'
+	out=$(as_admin 'sudo qhost --output json host apply ssh.harden --confirm 2>&1') || fail "host apply ssh.harden failed: $out"
+	sa_id=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$sa_id" ] || fail "host apply reports no journal entry: $out"
+	wait_for 'the finding about SSH to be gone after the hardening' 30 sa_closed ssh.password
+	out=$(as_admin "sudo qhost --output json host undo $sa_id --confirm 2>&1") || fail "host undo of ssh.harden failed: $out"
+	wait_for 'the finding about SSH to be back after the undo' 30 sa_open ssh.password
+	wait_for 'the server to offer the password again' 30 ssh_password_offered
+	as_admin "sed -i '/e2e-security-assess/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$sa_dir'"
+
+	step 'security.accept needs a reason, then lists the finding as accepted and no longer counts it'
+	if out=$(as_admin 'sudo qhost host apply security.accept ssh.password --confirm 2>&1'); then fail "security.accept without a reason succeeded: $out"; fi
+	sa_reason='e2e demo host is only reached over the lab network'
+	out=$(as_admin "sudo qhost --output json host apply security.accept ssh.password '$sa_reason' --confirm 2>&1") || fail "host apply security.accept failed: $out"
+	sa_accept=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$sa_accept" ] || fail "host apply reports no journal entry: $out"
+	out=$(sa_report) || fail "sudo qhost security assess failed: $out"
+	printf '%s' "$out" | jq -e --arg r "$sa_reason" '(([(.findings // [])[] | select(.id == "ssh.password")] | length) == 0) and (([(.accepted // [])[] | select(.id == "ssh.password" and .accepted.reason == $r)] | length) == 1)' >/dev/null ||
+		fail "the finding is not accepted with its reason: $out"
+	tn_start
+	tui_area security
+	tui_send R
+	tui_wait 'sudo qhost security assess --output json' 10
+	tui_send y
+	tui_wait 'Accepted' 30
+	tui_has "$sa_reason" || fail "the page does not show the reason of the acceptance: $(tui_screen)"
+	tn_stop
+
+	step 'the undo of the acceptance counts the finding again'
+	out=$(as_admin "sudo qhost --output json host undo $sa_accept --confirm 2>&1") || fail "host undo of security.accept failed: $out"
+	wait_for 'the finding about SSH to count again' 30 sa_open ssh.password
+	log "scenario: the assessment listed SSH with a password as critical, ssh.harden removed it, security.accept moved it to the accepted findings with its reason, and both undos put the host back"
 }

@@ -46,6 +46,9 @@ type Config struct {
 	// FailedServices lists the system services in the failed state; nil turns the watch for failed services and for
 	// processes the kernel ended for lack of memory off.
 	FailedServices func(context.Context) ([]hostservices.Service, error)
+	// SecurityWatch turns the security watch on: logins from unknown origins, failed logins, new administrators, SSH
+	// keys and open ports, with its store in the state directory.
+	SecurityWatch bool
 	// Backup says where the regular backup leaves its files; nil turns the watch and the read of it off.
 	Backup *BackupConfig
 	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
@@ -59,6 +62,10 @@ type Config struct {
 	// empty and 0 mean control.StationHome and root. Tests set them.
 	stationHome  string
 	stationOwner uint32
+	// areaFile is the file of the purpose areas; empty means areas.FilePath. hostsTicker is the clock of the rounds
+	// that ask the coupled hosts; nil means time.NewTicker. Tests set them.
+	areaFile    string
+	hostsTicker func(time.Duration) (<-chan time.Time, func())
 	// peerUID returns the user of a peer; nil means the user the kernel reports. Tests set it.
 	peerUID func(net.Conn) (uint32, error)
 	// history replaces the clock-driven parts of the usage history. Tests set it.
@@ -73,6 +80,8 @@ type Config struct {
 	notifySender notifier.Sender
 	// oomEvents replaces the read of the kills for lack of memory through the root helper. Tests set it.
 	oomEvents func(context.Context, time.Time) (roothelper.OOMEvents, error)
+	// security replaces the sources of the security watch and turns it on. Tests set it.
+	security *securityHooks
 	// helperSocket is the socket of the root helper; empty means roothelper.DefaultSocket. Tests set it.
 	helperSocket string
 	// vaultWorkFactor lowers the cost of a new passphrase of the vault; 0 is the default of the kit. Tests set it.

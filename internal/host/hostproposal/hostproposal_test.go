@@ -41,6 +41,9 @@ func checker(t *testing.T) Checker {
 	if err := hostchange.RegisterSSHActions(r, hostchange.SSHHost{Accounts: accounts}); err != nil {
 		t.Fatal(err)
 	}
+	if err := hostchange.RegisterFirewallActions(r, hostchange.FirewallHost{}); err != nil {
+		t.Fatal(err)
+	}
 	debian := pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}
 	if err := hostchange.RegisterPackageActions(r, debian); err != nil {
 		t.Fatal(err)
@@ -101,6 +104,8 @@ func TestProposableActionsPass(t *testing.T) {
 		"recipe configure":                  {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=quiet"}, nil},
 		"recipe remove":                     {hostchange.ActionRecipeRemove, []string{"test-tool"}, nil},
 		"ssh hardening":                     {hostchange.ActionSSHHarden, nil, nil},
+		"firewall open":                     {hostchange.ActionFirewallOpen, []string{"8080", "tcp", "web server of the demo shop"}, nil},
+		"firewall close":                    {hostchange.ActionFirewallClose, []string{"8080", "tcp"}, nil},
 		"netbird install":                   {hostchange.ActionRecipeInstall, []string{"netbird", "management-url=https://netbird.example.org"}, nil},
 		"tailscale install":                 {hostchange.ActionRecipeInstall, []string{"tailscale", "login-server=https://headscale.example.org"}, nil},
 		"crowdsec collections":              {hostchange.ActionRecipeConfigure, []string{"crowdsec", "collections=ssh"}, nil},
@@ -127,15 +132,14 @@ func TestRefusedProposals(t *testing.T) {
 		args, keys []string
 		want       string
 	}{
+		"firewall open without a reason": {hostchange.ActionFirewallOpen, []string{"8080", "tcp"}, nil, "needs a port, a protocol"},
+		"firewall open blank reason":     {hostchange.ActionFirewallOpen, []string{"8080", "tcp", " "}, nil, "reason is required"},
 		"set-admin":                      {hostchange.ActionUserSetAdmin, []string{"demo-user", "on"}, nil, "cannot be proposed"},
 		"set-password":                   {hostchange.ActionUserSetPassword, []string{"demo-user"}, nil, "cannot be proposed"},
 		"backup add target":              {hostchange.ActionBackupAddTarget, []string{"disk", "local", "path=/srv/backup"}, nil, "cannot be proposed"},
 		"backup show key":                {hostchange.ActionBackupShowKey, []string{"disk"}, nil, "cannot be proposed"},
 		"backup check target":            {hostchange.ActionBackupCheckTarget, []string{"disk"}, nil, "cannot be proposed"},
 		"backup remove target":           {hostchange.ActionBackupRemoveTarget, []string{"disk"}, nil, "cannot be proposed"},
-		"regular backup settings":        {hostchange.ActionBackupSettings, []string{"include=/data", "keep-daily=7", "keep-weekly=4", "keep-monthly=12"}, nil, "cannot be proposed"},
-		"regular backup off":             {hostchange.ActionBackupDisable, nil, nil, "cannot be proposed"},
-		"regular backup bad time":        {hostchange.ActionBackupEnable, []string{"disk", "mon", "25:00", "local"}, nil, "do not fit"},
 		"end-processes":                  {hostchange.ActionUserEndProcesses, []string{"demo-user"}, nil, "cannot be proposed"},
 		"file write":                     {hostchange.ActionFileWrite, []string{"/srv/demo/app.conf"}, nil, "cannot be proposed"},
 		"file create folder":             {hostchange.ActionFileCreateFolder, []string{"/srv/demo/data"}, nil, "cannot be proposed"},
@@ -175,6 +179,23 @@ func TestRefusedProposals(t *testing.T) {
 	} {
 		_, err := c.Check(tc.action, tc.args, tc.keys)
 		if err == nil || !strings.Contains(err.Error(), tc.want) {
+			t.Errorf("%s: err %v, want %q", name, err, tc.want)
+		}
+	}
+}
+
+func TestRefusedRegularBackupProposals(t *testing.T) {
+	c := checker(t)
+	for name, tc := range map[string]struct {
+		action string
+		args   []string
+		want   string
+	}{
+		"settings": {hostchange.ActionBackupSettings, []string{"include=/data", "keep-daily=7", "keep-weekly=4", "keep-monthly=12"}, "cannot be proposed"},
+		"off":      {hostchange.ActionBackupDisable, nil, "cannot be proposed"},
+		"bad time": {hostchange.ActionBackupEnable, []string{"disk", "mon", "25:00", "local"}, "do not fit"},
+	} {
+		if _, err := c.Check(tc.action, tc.args, nil); err == nil || !strings.Contains(err.Error(), tc.want) {
 			t.Errorf("%s: err %v, want %q", name, err, tc.want)
 		}
 	}
@@ -241,5 +262,15 @@ func TestProposalRefusesTheAdminGroupOfTheSystem(t *testing.T) {
 	_, err := checker(t).Check(hostchange.ActionGroupSetMembers, []string{"wheel", "+demo-user"}, nil)
 	if err == nil || !strings.Contains(err.Error(), "members of wheel") {
 		t.Errorf("wheel members: %v", err)
+	}
+}
+
+func TestSecurityAcceptActionsCanBeProposed(t *testing.T) {
+	c := Default()
+	if _, err := c.Check(hostchange.ActionSecurityAccept, []string{"ssh.password", "demo host is behind a VPN"}, nil); err != nil {
+		t.Error(err)
+	}
+	if _, err := c.Check(hostchange.ActionSecurityUnaccept, []string{"ssh.password"}, nil); err != nil {
+		t.Error(err)
 	}
 }

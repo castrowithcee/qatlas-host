@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"encoding/hex"
 	"encoding/json"
 	"strings"
 	"testing"
@@ -21,7 +22,9 @@ func useFirewallEnv(t *testing.T, root bool) {
 		"proc/net/tcp": {Data: []byte("  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode\n" +
 			"   0: 00000000:0016 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 1 1 0000000000000000 100 0 0 10 0\n")},
 		"etc/ufw/ufw.conf": {Data: []byte("ENABLED=yes\n")},
-		"etc/passwd":       {Data: []byte("root:x:0:0::/root:/bin/sh\n")},
+		"etc/ufw/user.rules": {Data: []byte("### tuple ### allow tcp 22 0.0.0.0/0 any 0.0.0.0/0 in comment=" +
+			hex.EncodeToString([]byte("demo remote login")) + "\n")},
+		"etc/passwd": {Data: []byte("root:x:0:0::/root:/bin/sh\n")},
 	}
 	firewallEnv = func() firewall.Env {
 		return firewall.Env{FS: files, IsRoot: func() bool { return root },
@@ -67,6 +70,19 @@ func TestHostFirewallPrintsTheReportAsJSON(t *testing.T) {
 	}
 	if p := got.Ports[1]; p.Port != 8080 || p.Origin != firewall.OriginContainer || p.Container != "demo-web" {
 		t.Errorf("container %+v", p)
+	}
+}
+
+func TestHostFirewallShowsTheReasonOfAPort(t *testing.T) {
+	useHostFixture(t, 0)
+	useFirewallEnv(t, true)
+	_, out, _ := run(t, "host", "firewall")
+	if !strings.Contains(out, "reason: demo remote login") {
+		t.Errorf("output lacks the reason:\n%s", out)
+	}
+	_, out, _ = run(t, "host", "firewall", "--output", "json")
+	if !strings.Contains(out, `"reason":"demo remote login"`) {
+		t.Errorf("JSON lacks the reason:\n%s", out)
 	}
 }
 

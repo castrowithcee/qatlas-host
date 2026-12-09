@@ -68,6 +68,7 @@ type settingsForm struct {
 	bk *backupDraft
 	// rcp is the recipe a form of Software sets up.
 	rcp *recipeForm
+	as  *assessForm // the finding a reason form of the Assessment page is about
 }
 
 // input is the input focus of the form, or of the editor that is open in it.
@@ -119,24 +120,6 @@ func (m *Model) credentialForm() *settingsForm {
 		textField("user", textFieldRegistryUser, textHintRegistryUser, ""),
 		maskedField("token", textFieldToken, textHintToken),
 	})
-}
-
-var notifyEvents = []struct {
-	id   string
-	text kittui.TextID
-}{
-	{control.NotifyEventSucceeded, textEventSucceeded}, {control.NotifyEventFailed, textEventFailed},
-	{control.NotifyEventRolledBack, textEventRolledBack}, {control.NotifyEventRollbackFailed, textEventRollbackFailed},
-	{control.NotifyEventContainerFailed, textEventContainerFailed}, {control.NotifyEventRecovered, textEventRecovered},
-	{control.NotifyEventRecoveryFailed, textEventRecoveryFailed}, {control.NotifyEventUpdateAvailable, textEventUpdateAvailable},
-	{control.NotifyEventPatchAvailable, textEventPatchAvailable},
-	{control.NotifyEventNotReady, textEventNotReady}, {control.NotifyEventReady, textEventReady},
-	{control.NotifyEventCheckFailed, textEventCheckFailed},
-	{control.NotifyEventRebootRequired, textEventRebootRequired},
-	{control.NotifyEventChangeTakenBack, textEventChangeTakenBack},
-	{control.NotifyEventOOMKilled, textEventOOMKilled}, {control.NotifyEventServiceFailed, textEventServiceFailed},
-	{control.NotifyEventServiceRecovered, textEventServiceRecovered},
-	{control.NotifyEventBackupFailed, textEventBackupFailed}, {control.NotifyEventBackupDone, textEventBackupDone},
 }
 
 func (m *Model) notifyBasicsForm() *settingsForm {

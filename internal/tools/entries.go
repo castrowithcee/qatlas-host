@@ -244,6 +244,13 @@ var entries = []Entry{
 		"against the token, hand over the public key of this instance and keep the pairing. Answers address, port, id, role and host key.",
 		object([]string{"token"}, props{"token": str()}), "control redeem"),
 	hostCmd("station.list", ClassRead, "List the control stations that may reach this host over SSH: id, role, fingerprint of the key and time of the latest access in the action log.", none, "control list"),
+	hostCmd("control.hosts", ClassRead, "Show the hosts this host is coupled to as a control station, with the result of the latest query: reachable or not "+
+		"(and why), version, load, and whether alerts, last backup and open updates are available (they are not yet). Needs the purpose area control; "+
+		"refresh asks the hosts now. With the area off it answers that and lists no host. key_swap_open marks a host that does not hold the current key yet.",
+		object(nil, props{"refresh": boolean()}), "control hosts"),
+	hostCmd("control.rekey", ClassChange, "Swap the key of this host as a control station: make a new key, keep it with the older keys a coupled host still holds, "+
+		"and have each coupled host take it in place of the old one. Answers the new fingerprint and, per host, swapped or the reason it stays open.",
+		none, "control rekey"),
 	hostCmd("storage", ClassRead, "Show every store of the host service: its size, its oldest entry and how long it keeps its data.", none, "storage show"),
 	hostCmd("storage.cleanup", ClassChange, "Apply the retention of every store of the host service at once and compact the history database. Deletes only what the retention would delete anyway.", none, "storage clean"),
 	hostCmd("auth.events", ClassRead, "Read the SSH login attempts of the host since a time (RFC 3339, default 24 hours back, at most 31 days): time, user, "+
@@ -251,6 +258,13 @@ var entries = []Entry{
 		object(nil, props{"since": timestamp()}), "host auth-events"),
 	hostCmd("alerts.read", ClassRead, "Read the processes the kernel ended because the memory was full in the last 24 hours, as the host service saw them: "+
 		"time, program and the system service it ran in. Does not ask the root helper; never a log line.", none),
+	hostCmd("security.read", ClassRead, "Read the anomalies the security watch of the host service found, newest first (limit 1 to 1000, default 200): "+
+		"login-new-origin, login-root, login-failures, admin-added, ssh-key-added and port-opened, each with time, account, address, detail "+
+		"(key fingerprint, or protocol and port) and count. Whether the origin of a login-new-origin is known now is part of it. Does not ask the root helper; never a log line or a key.",
+		object(nil, props{"limit": integer()}), "host security show"),
+	hostCmd("security.known", ClassChange, "Mark a client address as a known origin of SSH logins, so that a login from it is no longer a new origin. "+
+		"Only the host service writes the list of known origins.",
+		object([]string{"address"}, props{"address": str()}), "host security known"),
 	hostCmd("backup.read", ClassRead, "Read the regular backup of the host: whether it is switched on, its target, the result of its last run (time, duration, "+
 		"size, new data, failed step and error text) and the snapshots that run listed (short ID, time, size, new data). Read from the files the backup unit leaves; "+
 		"never the repository, a key or a path. Switching it on, off and starting it are the host actions backup.enable, backup.disable and backup.run.",
@@ -314,6 +328,7 @@ var entries = []Entry{
 	local("host.groups.show", ClassRead, ScopeHost, "Show one local group.", nameArg, "host group"),
 	local("host.updates.list", ClassRead, ScopeHost, "List the available software updates, security updates first, with held-back packages, the age of the package list and whether a restart is needed.", none, "host updates"),
 	local("host.firewall", ClassRead, ScopeHost, "Show the firewall of the host, whether qhost can lead it or only assesses it, and the listening and Docker-published ports with their origin and whether the firewall lets them through. The rules need root; without root the answer says so.", none, "host firewall"),
+	local("security.assess", ClassRead, ScopeHost, "Assess the security of the host: findings by urgency (critical, important, note), each with why it matters and, where qhost can fix it, the action to propose, the accepted findings with their reasons, the score and the open findings per urgency. A check that needs root says so without root and the result says whether and when root checked. Nothing is changed; the score never stands without the list.", none, "security assess"),
 	local("software.list", ClassRead, ScopeHost, "List the software recipes with what is on this host: missing, partly there, foreign (there but not led by qhost), installed or taken over, and the installed versions.", none, "software list"),
 	local("software.show", ClassRead, ScopeHost, "Show one software recipe with its packages, files, services, settings and what is on this host. A secret setting never shows a value.", nameArg, "software show"),
 	local("host.folder.show", ClassRead, ScopeHost, "Show owner, group and permissions of a folder or file.", pathArg, "host folder"),

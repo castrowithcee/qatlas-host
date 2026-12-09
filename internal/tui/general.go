@@ -207,15 +207,7 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 	// The lists of the sections hold the old translator; they are built again from what was read.
 	m.secs, m.secLists, m.baseList = nil, nil, nil
 	m.ct.secs, m.ct.lists, m.ct.base = nil, nil, nil
-	if m.loaded {
-		m.fillStacks()
-	}
-	if m.ct.loaded {
-		m.fillContainers()
-	}
-	if m.prop.loaded {
-		m.fillProposals()
-	}
+	m.refillLists()
 	m.setCredentials(s.credRead)
 	m.setChannels(s.notifyRead)
 	if m.sys.loaded {
@@ -243,9 +235,10 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 	return m.relocalizeLogs()
 }
 
-// relocalizeLogs builds the open log views again. A run log is filled from the text it holds; a container log
-// is read again from the service, as the view alone holds its lines.
+// relocalizeLogs builds the open log views and the lists of Monitoring > Logs again. A run log is filled from the
+// text it holds; a container log is read again from the service, as the view alone holds its lines.
 func (m *Model) relocalizeLogs() tea.Cmd {
+	m.fillLogs()
 	if l := &m.log; l.open && l.view != nil {
 		if view, err := m.newLogView(l.view.Filter()); err == nil {
 			l.view = view

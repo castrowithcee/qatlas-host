@@ -2,12 +2,14 @@ package cli
 
 // controlShortHelp is the short form of the commands about control stations.
 var controlShortHelp = map[string]string{
-	"control": `A control station reaches this host over SSH as the account qhost-control, which has no shell. Its key allows one forced command that answers a fixed list of read questions and nothing else.
+	"control": `A control station reaches this host over SSH as the account qhost-control, which has no shell. Its key allows one forced command that answers a fixed list of read questions and can swap the key of that station in its own line, nothing else.
 
 - list shows the stations of the key file and their latest request; it needs no sudo for administrators.
 - invite prints a token, once, that a control station pastes to couple with this host; it needs root.
 - remove ends the access of a station at once and needs root.
 - redeem takes the token of another host and couples this host to it; it needs root and asks for the token without echo.
+- hosts shows the hosts this host is coupled to with state, version and load; it needs the purpose area control (sudo qhost area on control) and no sudo for administrators.
+- rekey swaps the key of this host on every coupled host without a new token; it needs root.
 - Every request is in the action log with the id of the station.
 
 Examples:
@@ -30,6 +32,17 @@ Example:
 Example:
   sudo qhost control invite --id office --expires 30m --confirm`,
 
+	"control hosts": `hosts shows each host this host is coupled to: its state (reachable, unreachable with the reason, or not checked yet), version, CPU, memory and disk of / in percent, and the time of the latest query. Alerts, last backup and open updates show as not available, because the hosts have no question for them yet.
+
+- While the purpose area control is on, the host service logs in to each host over SSH every 5 minutes and sends the fixed read questions only. With the area off it asks nobody.
+- --refresh asks the hosts now and waits up to 30 seconds.
+- key_swap is open for a host that does not hold the current key of this host yet; the host service moves it at its next contact.
+- The host key must match the pairing; a changed key stops the query before anything is sent.
+
+Examples:
+  qhost control hosts
+  qhost control hosts --refresh --output json`,
+
 	"control redeem": `redeem couples this host to the host that made a token. Paste the token at the prompt (not shown), or pipe it in with --stdin; it is never an argument. The host service checks the form and the end of the token, then connects as qhost-control with the single-use key of the token and accepts only the host key named in the token. If the key differs, nothing is sent and both fingerprints are shown. Otherwise it sends the public key of this host, and only when the other host registered it, it keeps the pairing (address, port, host key, id, role, time; no secret).
 
 - The token works once and for a short time: after use, expiry or removal, make a new one on the other host.
@@ -48,4 +61,15 @@ Example:
 
 Example:
   sudo qhost control remove office --confirm`,
+
+	"control rekey": `rekey makes a new SSH key for this host as a control station, saves it first and keeps the old one. It then logs in to each coupled host with the old key, checks the host key against the pairing and sends only the public half of the new key. The host puts the new key in place of the old one in the line of this station; this host confirms with a login with the new key.
+
+- A host that is not reached or does not confirm stays open and keeps accepting the old key until it is moved: at its next contact while the purpose area control is on, or by the next rekey.
+- The output names each host with its result, the reason and the next step.
+- An old key is deleted once no host holds it. Both sides log the swap with the id of the station, never a key.
+- Without --confirm it shows what it will do and changes nothing (exit code 2).
+- Lost key or someone else may have it: rekey does not help, since whoever has the old key could swap it too. On each host remove the station with sudo qhost control remove <id>, make a new token there with sudo qhost control invite and redeem it here.
+
+Example:
+  sudo qhost control rekey --confirm`,
 }

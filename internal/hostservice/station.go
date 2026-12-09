@@ -24,11 +24,11 @@ import (
 const maxStationConns = 2
 
 // stationMaxRequest bounds one request of the control station account; a question carries no arguments, a pairing
-// one key.
+// or a swap of the key one key.
 const stationMaxRequest = 1 << 10
 
 // stationRequest is everything a request of the control station account may hold; any other field refuses it.
-// Only control.StationPairCommand carries arguments.
+// Only control.StationPairCommand and control.StationRekeyCommand carry arguments.
 type stationRequest struct {
 	V       int             `json:"v"`
 	Command string          `json:"command"`
@@ -106,7 +106,8 @@ func (s *server) serveStations(ctx context.Context, ep *localipc.ServiceEndpoint
 }
 
 // serveStation answers the requests of the control station account uid, one per line, until the peer ends, a
-// request fails to read or the account is gone. It grants the questions of control.StationQuestion only.
+// request fails to read or the account is gone. It grants the questions of control.StationQuestion and the swap of
+// the own key only.
 func (s *server) serveStation(ctx context.Context, conn net.Conn, uid uint32) {
 	br := bufio.NewReaderSize(conn, 4096)
 	for first := true; ; first = false {
@@ -139,7 +140,8 @@ func (s *server) serveStation(ctx context.Context, conn net.Conn, uid uint32) {
 
 // dispatchStation answers one request of the control station account and returns the fields of its log entry,
 // which name the control station once its id has a valid form, and its error code, empty for success. A question
-// outside the list is refused alike whether the service knows the command or not; a pairing goes to stationPair.
+// outside the list is refused alike whether the service knows the command or not; a pairing goes to stationPair, a
+// swap of the key to stationRekey.
 func (s *server) dispatchStation(uid uint32, raw []byte) (fields auditlog.Fields, code string, resp control.Response, keep bool) {
 	fields = auditlog.Fields{ClientUID: uid, Action: auditlog.OperationControlRequest}
 	fail := func(e *control.Error, keep bool) (auditlog.Fields, string, control.Response, bool) {
@@ -147,7 +149,7 @@ func (s *server) dispatchStation(uid uint32, raw []byte) (fields auditlog.Fields
 	}
 	var req stationRequest
 	if control.DecodeStrict(raw, &req) != nil || !control.ValidStationID(req.Station) ||
-		(len(req.Args) > 0 && req.Command != control.StationPairCommand) {
+		(len(req.Args) > 0 && req.Command != control.StationPairCommand && req.Command != control.StationRekeyCommand) {
 		return fail(control.NewError(control.CodeBadRequest, "request is not a valid question"), false)
 	}
 	fields.Station = req.Station
@@ -157,6 +159,9 @@ func (s *server) dispatchStation(uid uint32, raw []byte) (fields auditlog.Fields
 	if !s.stationListed(req.Station) {
 		fields.Action = auditlog.OperationControlRefuse
 		return fail(control.ErrNotAllowed(), false)
+	}
+	if req.Command == control.StationRekeyCommand {
+		return s.stationRekey(fields, req)
 	}
 	if req.V != control.Version {
 		return fail(control.NewError(control.CodeVersion,

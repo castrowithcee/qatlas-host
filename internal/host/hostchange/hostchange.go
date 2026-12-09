@@ -4,7 +4,8 @@
 // Default registers the production actions: the user actions of users.go, the folder action of folder.go and
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
 // actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the ban
-// action of fail2ban.go, the restart of reboot.go and the backup target actions of backup_targets.go.
+// action of fail2ban.go, the firewall actions of firewall.go, the restart of reboot.go and the backup target actions of
+// backup_targets.go.
 package hostchange
 
 import (
@@ -251,47 +252,30 @@ func (r *Registry) Describe(id string, args []string, secret []byte) (Plan, erro
 // Default is the registry of the production actions.
 func Default() *Registry {
 	r := NewRegistry()
-	if err := RegisterUserActions(r, DefaultUserHost()); err != nil {
-		panic(err)
-	}
-	if err := RegisterFolderActions(r, DefaultFolderHost()); err != nil {
-		panic(err)
-	}
-	if err := RegisterFileActions(r); err != nil {
-		panic(err)
-	}
-	if err := registerStationActions(r); err != nil {
-		panic(err)
-	}
-	if err := RegisterServiceActions(r, hostservices.Reader{}); err != nil {
-		panic(err)
-	}
-	if err := RegisterPackageActions(r, pkgmgr.SystemEnv()); err != nil {
-		panic(err)
-	}
-	if err := RegisterRecipeActions(r, RecipeHost{Env: pkgmgr.SystemEnv(), Services: hostservices.Reader{}, Recipes: recipes.Default()}); err != nil {
-		panic(err)
-	}
-	if err := registerTmuxConfigAction(r, DefaultUserHost().Accounts); err != nil {
-		panic(err)
-	}
-	if err := registerFail2banActions(r); err != nil {
-		panic(err)
-	}
-	if err := registerCrowdSecActions(r); err != nil {
-		panic(err)
-	}
-	if err := registerRebootAction(r); err != nil {
-		panic(err)
-	}
-	if err := RegisterAutoUpdateActions(r, DefaultAutoHost()); err != nil {
-		panic(err)
-	}
-	if err := RegisterSSHActions(r, DefaultSSHHost()); err != nil {
-		panic(err)
-	}
-	if err := registerBackupActions(r); err != nil {
-		panic(err)
+	for _, register := range []func(*Registry) error{
+		func(r *Registry) error { return RegisterUserActions(r, DefaultUserHost()) },
+		func(r *Registry) error { return RegisterFolderActions(r, DefaultFolderHost()) },
+		RegisterFileActions,
+		registerStationActions,
+		func(r *Registry) error { return RegisterServiceActions(r, hostservices.Reader{}) },
+		func(r *Registry) error { return RegisterPackageActions(r, pkgmgr.SystemEnv()) },
+		func(r *Registry) error {
+			return RegisterRecipeActions(r, RecipeHost{Env: pkgmgr.SystemEnv(), Services: hostservices.Reader{}, Recipes: recipes.Default()})
+		},
+		func(r *Registry) error { return registerTmuxConfigAction(r, DefaultUserHost().Accounts) },
+		registerFail2banActions,
+		registerCrowdSecActions,
+		registerRebootAction,
+		func(r *Registry) error { return RegisterAutoUpdateActions(r, DefaultAutoHost()) },
+		func(r *Registry) error { return RegisterSSHActions(r, DefaultSSHHost()) },
+		func(r *Registry) error { return RegisterFirewallActions(r, DefaultFirewallHost()) },
+		func(r *Registry) error { return RegisterFirewallReasonActions(r, DefaultFirewallHost()) },
+		func(r *Registry) error { return RegisterSecurityActions(r, DefaultSecurityHost()) },
+		registerBackupActions,
+	} {
+		if err := register(r); err != nil {
+			panic(err)
+		}
 	}
 	return r
 }

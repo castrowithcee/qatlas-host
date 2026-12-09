@@ -14,7 +14,7 @@ import (
 func (m *Model) syncOverview() tea.Cmd {
 	var cmds []tea.Cmd
 	if show := m.area == areaOverview; show && !m.ov.visible {
-		cmds = append(cmds, m.readContainers(), m.readHostProposalsOnce(), m.readAlerts(), m.readRevert())
+		cmds = append(cmds, m.readContainers(), m.readHostProposalsOnce(), m.readAlerts(), m.readRevert(), m.showAssess())
 		m.ov.visible = true
 	} else if !show {
 		m.ov.visible = false
@@ -111,6 +111,9 @@ func (m *Model) overviewOpen() tea.Cmd {
 	}
 	if it.key == rebootKey {
 		m.sys.page = pageUpdates
+	}
+	if it.area == areaSecurity {
+		m.sec.page = secAssess
 	}
 	if it.key == backupKey {
 		m.bk.page = bkRegular

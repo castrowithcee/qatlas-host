@@ -14,11 +14,11 @@ type iconSet struct {
 
 var (
 	unicodeIcons = iconSet{logo: "◆", areas: map[kittui.AreaID]string{
-		areaOverview: "◉", areaHost: "◎", areaSecurity: "▣", areaBackups: "◈", areaSoftware: "▦", areaNetwork: "◌", areaDeployment: "▤", areaPlatform: "⚙",
+		areaOverview: "◉", areaHost: "◎", areaSecurity: "▣", areaBackups: "◈", areaMonitoring: "◷", areaSoftware: "▦", areaNetwork: "◌", areaDeployment: "▤", areaControl: "⌖", areaPlatform: "⚙",
 	}}
 	// The nerd font glyphs are Font Awesome code points of the patched fonts.
 	nerdFontIcons = iconSet{logo: "", areas: map[kittui.AreaID]string{
-		areaOverview: "\uf0e4", areaHost: "\uf0c0", areaSecurity: "\uf132", areaBackups: "\uf187", areaSoftware: "\uf1b2", areaNetwork: "\uf0ac", areaDeployment: "", areaPlatform: "",
+		areaOverview: "\uf0e4", areaHost: "\uf0c0", areaSecurity: "\uf132", areaBackups: "\uf187", areaMonitoring: "\uf201", areaSoftware: "\uf1b2", areaNetwork: "\uf0ac", areaDeployment: "", areaControl: "\uf233", areaPlatform: "",
 	}}
 )
 

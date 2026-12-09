@@ -1,0 +1,28 @@
+package hostchange
+
+import (
+	"strconv"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
+)
+
+// ufwPorts is the one place that knows the command line of ufw. The comment of a rule is how ufw keeps the reason.
+type ufwPorts struct{ env hostfirewall.Env }
+
+func (ufwPorts) openCommand(port int, proto, reason string) Command {
+	argv := []string{"ufw", "allow", strconv.Itoa(port) + "/" + proto}
+	if reason != "" {
+		argv = append(argv, "comment", reason)
+	}
+	return Command{Argv: argv}
+}
+
+// closeCommand needs --force: without it ufw asks "Proceed with operation (y|n)?" and stops without a terminal.
+func (ufwPorts) closeCommand(port int, proto string) Command {
+	return Command{Argv: []string{"ufw", "--force", "delete", "allow", strconv.Itoa(port) + "/" + proto}}
+}
+
+func (u ufwPorts) openPorts() ([]hostfirewall.OpenPort, error) {
+	rules, err := hostfirewall.ReadUFWRules(u.env.FS)
+	return hostfirewall.OpenPorts(rules), err
+}

@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht   ◎ Host  [▣ Sicherheit]  ◈ Backups   ◷ Überwachung   ▦ Software   ▤ Deployment   ⚙ Plattform            
+   Bewertung   SSH  (Firewall)  Auffälligkeiten                                                                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Port öffnen                                                                                                           
+                                                                                                                        
+Das fügt der Firewall (ufw) eine Regel hinzu, die jedem im Internet den Zugriff auf den Port erlaubt. Was dort lauscht, 
+wird erreichbar. Der Grund wird als Kommentar der Regel gespeichert, so sieht jeder, der die Firewall später liest,     
+warum der Port offen ist.                                                                                               
+                                                                                                                        
+            ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Port      │ 8080                                                                                                     │
+            ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+            ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Protokoll │ tcp                                                                                                    ▾ │
+            ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+            ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Grund     ║ demo blog_                                                                                               ║
+            ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+            Pflicht: eine Zeile, höchstens 120 Zeichen, zum Beispiel: Webserver des Demo-Shops.                         
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen                             tab Nächstes Feld  shift+tab Voriges Feld

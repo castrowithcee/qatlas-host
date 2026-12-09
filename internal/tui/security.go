@@ -13,8 +13,9 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-// areaSecurity holds what protects the host from the outside. Its first function is SSH: how people may log in, and
-// the button that allows keys only. It stands between Host and Network.
+// areaSecurity holds what protects the host from the outside: the assessment, SSH (how people may log in, and the
+// button that allows keys only), the firewall and the unusual activity the security watch found. It stands between Host
+// and Network.
 const areaSecurity kittui.AreaID = "security"
 
 // sshRevertAfter is the time to log in anew and confirm before the root helper takes the hardening back.
@@ -24,13 +25,15 @@ const sshRevertAfter = "10m"
 type securityPage string
 
 const (
-	secSSH      securityPage = "ssh"
-	secFirewall securityPage = "firewall"
+	secSSH       securityPage = "ssh"
+	secFirewall  securityPage = "firewall"
+	secAnomalies securityPage = "anomalies"
 )
 
 // securityTabs are the sub-tabs of the area.
 func securityTabs() []kittui.Tab {
-	return []kittui.Tab{{ID: kittui.TabID(secSSH), Title: textPageSSH}, {ID: kittui.TabID(secFirewall), Title: textPageFirewall}}
+	return []kittui.Tab{{ID: kittui.TabID(secAssess), Title: textPageAssess}, {ID: kittui.TabID(secSSH), Title: textPageSSH},
+		{ID: kittui.TabID(secFirewall), Title: textPageFirewall}, {ID: kittui.TabID(secAnomalies), Title: textPageAnomalies}}
 }
 
 // securityState is what the area holds: the page shown, the settings read as root, once read, and the firewall.
@@ -40,11 +43,13 @@ type securityState struct {
 	read    bool
 	reading bool
 	fw      firewallState
+	as      assessState
+	an      anomalyState
 }
 
 // securityTab is the page of a sub-tab; an unknown tab leaves the page shown.
 func (m *Model) securityTab(tab kittui.TabID) securityPage {
-	if p := securityPage(tab); p == secSSH || p == secFirewall {
+	if p := securityPage(tab); p == secAssess || p == secSSH || p == secFirewall || p == secAnomalies {
 		return p
 	}
 	return m.sec.page
@@ -57,20 +62,29 @@ func (m *Model) selectSecurityTab(tab kittui.TabID) tea.Cmd {
 	return m.showSecurity()
 }
 
-// readSecurity reads the page shown again, as on r.
+// readSecurity reads the page shown again, as on R.
 func (m *Model) readSecurity() tea.Cmd {
-	if m.sec.page == secFirewall {
+	switch m.sec.page {
+	case secAssess:
+		return m.reloadAssess()
+	case secFirewall:
 		return m.reloadFirewall()
+	case secAnomalies:
+		return m.readAnomalies()
 	}
 	return m.readSSH()
 }
 
 // showSecurity reads the settings when the area opens. Reading needs root: an interface that runs as root reads on its
-// own (once a way to run commands is there), any other waits for r, which asks for the sudo password.
+// own (once a way to run commands is there), any other waits for R, which asks for the sudo password.
 func (m *Model) showSecurity() tea.Cmd {
 	switch {
+	case m.sec.page == secAssess:
+		return m.showAssess()
 	case m.sec.page == secFirewall:
 		return m.showFirewall()
+	case m.sec.page == secAnomalies:
+		return m.showAnomalies()
 	case m.euid() == 0 && m.root.run != nil && !m.sec.read:
 		return m.readSSH()
 	}
@@ -105,13 +119,18 @@ func (m *Model) readSSH() tea.Cmd {
 
 // sshHardenable says whether the button is offered: not once the settings were read and are hardened already.
 func (m *Model) sshHardenable() bool {
-	return m.sec.page != secFirewall && !(m.sec.read && m.sec.eff.Hardened())
+	return m.sec.page == secSSH && !(m.sec.read && m.sec.eff.Hardened())
 }
 
 // securityView draws the SSH settings and what the button does.
 func (m *Model) securityView(width, height int) string {
-	if m.sec.page == secFirewall {
+	switch m.sec.page {
+	case secAssess:
+		return m.assessView(width, height)
+	case secFirewall:
 		return m.firewallView(width, height)
+	case secAnomalies:
+		return m.anomaliesView(width, height)
 	}
 	t, s := m.text, m.sec
 	state, style := t.Lookup(textSecNotRead), kittui.StyleWarn
@@ -151,6 +170,12 @@ func (m *Model) securityView(width, height int) string {
 
 // securityHints are the keys of the area: the hardening, while it is offered.
 func (m *Model) securityHints() []kittui.Hint {
+	switch m.sec.page {
+	case secAssess:
+		return m.assessHints()
+	case secFirewall:
+		return m.firewallHints()
+	}
 	if !m.sshHardenable() {
 		return nil
 	}
@@ -158,10 +183,24 @@ func (m *Model) securityHints() []kittui.Hint {
 }
 
 func (m *Model) securityFooter(common, nav []kittui.Hint) []kittui.Hint {
+	if m.sec.page == secAnomalies {
+		return m.anomaliesFooter(common, nav)
+	}
 	return append(append(m.securityHints(), common...), nav...)
 }
 
 func (m *Model) securityBarActions() []kittui.BarAction {
+	switch m.sec.page {
+	case secAssess:
+		return m.assessBarActions()
+	case secAnomalies:
+		if m.knownOffered() {
+			return []kittui.BarAction{barButton(actKnown, textKeyKnown)}
+		}
+		return nil
+	case secFirewall:
+		return m.firewallBarActions()
+	}
 	if !m.sshHardenable() {
 		return nil
 	}
@@ -170,6 +209,16 @@ func (m *Model) securityBarActions() []kittui.BarAction {
 
 // securityAction is e in the area, the hardening; nil for another key.
 func (m *Model) securityAction(id kittui.ActionID) func() tea.Cmd {
+	switch m.sec.page {
+	case secAssess:
+		return m.assessAction(id)
+	case secAnomalies:
+		if id == actKnown {
+			return m.askKnown
+		}
+	case secFirewall:
+		return m.firewallAction(id)
+	}
 	if id != actEdit || !m.sshHardenable() {
 		return nil
 	}

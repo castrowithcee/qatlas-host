@@ -1,6 +1,6 @@
 ---
 title: Koppeln
-keywords: [Koppeln, Token, einladen, Leitstelle, Ablauf, Einmal-Schlüssel, Host-Schlüssel]
+keywords: [Koppeln, Token, einladen, Leitstelle, Ablauf, Einmal-Schlüssel, Host-Schlüssel, Schlüssel ersetzen, Schlüsseltausch]
 ---
 # Koppeln
 
@@ -24,4 +24,17 @@ Im Hintergrund:
 - Dann sendet sie den öffentlichen Teil ihres eigenen dauerhaften Schlüssels. Der Host ersetzt die Einmal-Zeile durch die Zeile der Leitstelle. Das Token gilt nicht mehr.
 - Das Token wird nirgends gespeichert und steht in keinem Protokoll. Ein verlorenes oder abgelaufenes Token ersetzt ein neues. Der Reiter Änderungen nimmt eine Einladung zurück.
 
-Details: `qhost control invite --help`, `qhost control redeem --help`.
+## Schlüssel ersetzen
+
+Auf der Leitstelle ersetzt {rekeystation} den Schlüssel dieses Hosts, ohne neu zu koppeln. Die Frage nennt, was passiert, und zeigt den genauen Befehl, `sudo qhost control rekey --confirm --output json`. Nach {yes} listet das Ergebnis die Hosts, die den neuen Schlüssel genommen haben, und zu jedem Host, der es nicht getan hat, Ursache und nächsten Schritt.
+
+Im Hintergrund:
+
+- Dieser Host erzeugt einen neuen Schlüssel und speichert ihn zuerst, den alten behält er. Dann meldet er sich bei jedem gekoppelten Host mit dem alten Schlüssel über die gewohnte Verbindung an und prüft den Host-Schlüssel gegen die Kopplung. Weicht er ab, wird nichts gesendet.
+- Er sendet nur den öffentlichen Teil des neuen Schlüssels. Der Host ersetzt in der Zeile dieser Leitstelle den alten Schlüssel durch den neuen und ändert sonst nichts. Dieser Host meldet sich mit dem neuen Schlüssel an und bestätigt so den Tausch.
+- Ein Host, der nicht erreicht wird, ablehnt oder keine klare Antwort gibt, bleibt offen und nimmt weiter den alten Schlüssel an. Die Leitstelle zeigt ihn in der Spalte Schlüsseltausch. Er wird beim nächsten Kontakt nachgezogen, solange der Zweckbereich control an ist, oder beim nächsten Tausch. Ein alter Schlüssel wird gelöscht, sobald ihn kein Host mehr hält.
+- Beide Seiten halten jeden Tausch mit der Kennung der Leitstelle im Aktionslog fest, nie einen Schlüssel.
+
+Bei Verlust des Schlüssels oder Verdacht auf fremde Hände hilft der Tausch nicht, denn wer den alten Schlüssel hat, könnte ihn ebenfalls tauschen. Entferne auf jedem Host diese Leitstelle unter Host > Leitstellen und koppele mit einem neuen Token neu.
+
+Details: `qhost control invite --help`, `qhost control redeem --help`, `qhost control rekey --help`.

@@ -1,0 +1,20 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ▤ Deployment  [⌖ Control]  ⚙ Platform     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  HOST                 STATE                          KEY SWAP  VERSION   CPU  MEMORY  DISK /  CHECKED                  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────      
+> web.example.org      reachable                      -         v1.4.0   12 %    25 %    40 %  2026-10-28 09:30:00      
+  db.example.org:2222  unreachable: host key changed  -         -           -       -       -  2026-10-28 09:30:00      
+  new.example.org      not checked yet                -         -           -       -       -  never                    
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+  This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read         
+  questions: version and load. It changes nothing on the hosts. Press R to ask them now.                                
+enter details  / search  m menu  R reload  q quit  ? help  k actions                                     ↑/↓ choose  1/3
