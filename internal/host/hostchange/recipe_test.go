@@ -281,8 +281,9 @@ func TestRecipeInstallUndoRestoresTheHost(t *testing.T) {
 func TestRecipeFailedInstallIsTakenBack(t *testing.T) {
 	w := newRecipeWorld(t)
 	w.failApt = true
+	// the first recipe on a host without a state file, failing before its files are created
 	res, err := w.apply(ActionRecipeInstall, "demo-tool")
-	if err != nil || res.Entry.Result == ResultApplied {
+	if err != nil || res.Entry.Result != ResultRestored {
 		t.Fatalf("%v %+v", err, res.Entry)
 	}
 	if w.file("etc/demo-tool.conf") != "" || len(w.installed) != 0 {
@@ -446,6 +447,11 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 	}
 	check := func(reg *Registry, name string) {
 		for _, id := range []string{ActionRecipeInstall, ActionRecipeConfigure, ActionRecipeRemove, ActionRecipeTakeOver} {
+			if rec, ok := shipped.Get(name); ok && id == ActionRecipeTakeOver {
+				if _, container := rec.Stack(); container {
+					continue // a container recipe is not taken over, which its own test proves
+				}
+			}
 			plan, err := reg.Describe(id, []string{name}, nil)
 			if err != nil {
 				t.Fatalf("%s %s: %v", id, name, err)

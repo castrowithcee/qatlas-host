@@ -576,7 +576,7 @@ func (m *Model) confirmHostProposal(d hostProposalDetail, password string) strin
 	a := hostAsk{id: d.change.Action, args: d.change.Args, secret: stdin, mask: mask,
 		question: m.text.Lookup(textAskHostProposal, proposalShort(id), plan.Sentence),
 		risk:     m.hostProposalRisk(d.change.Action, d.change.Args),
-		apply:    []string{"apply", "--proposal", id, "--fingerprint", d.info.Fingerprint, "--confirm", "--output", "json"}}
+		apply:    []string{"host", "apply", "--proposal", id, "--fingerprint", d.info.Fingerprint, "--confirm", "--output", "json"}}
 	m.confirmHost(hostPlanned{ask: a, commands: commands, notReversible: plan.NotReversible})
 	return ""
 }

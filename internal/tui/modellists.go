@@ -38,11 +38,12 @@ func (m *Model) refillLists() {
 	m.refillHosts()
 }
 
-// reloadPlain starts the reads of the areas that only read: Network, Security and Control, which asks the hosts now.
+// reloadPlain starts the reads of the areas that only read: Network, Software, Security and Control, which asks the
+// hosts now.
 func (m *Model) reloadPlain() tea.Cmd {
 	switch m.area {
-	case areaNetwork:
-		return m.readTailscale()
+	case areaNetwork, areaSoftware:
+		return m.readShownArea()
 	case areaSecurity:
 		return m.readSecurity()
 	case areaControl:

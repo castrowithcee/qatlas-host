@@ -57,7 +57,7 @@ func newTUICommand() *cobra.Command {
 		Use:   "tui",
 		Short: "Open the terminal interface",
 		Long: "tui opens the terminal interface. Its main points are Overview, Host, Security, Network (only where a\n" +
-			"Tailscale client is found), Deployment and Platform, switched with the left and right keys on the tab line,\n" +
+			"Tailscale or NetBird client is found), Deployment and Platform, switched with the left and right keys on the tab line,\n" +
 			"where the interface starts, or with the menu (m) or the command line (:). It starts by default in\n" +
 			"Overview (Platform > General changes the start point). Down or enter lead into the content; up in the first\n" +
 			"row or at the top of a text, and esc in a list, lead back to the tab line. Tab moves the focus between the two as well. " + tuiLongOverview +

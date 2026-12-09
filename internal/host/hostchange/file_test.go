@@ -327,6 +327,24 @@ func TestFileFailedChangeIsTakenBack(t *testing.T) {
 	}
 }
 
+func TestFileImmediateRestoreOfANewFile(t *testing.T) {
+	// Without After the restore follows a change that failed, maybe before it created the file.
+	path := filepath.Join(t.TempDir(), "new.conf")
+	if err := restoreFile(fileState{Path: path}, fileOps{}); err != nil {
+		t.Fatalf("a file the change never created: %v", err)
+	}
+	if err := os.WriteFile(path, []byte("left by the failed change\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	err := restoreFile(fileState{Path: path}, fileOps{})
+	if err == nil || !strings.Contains(err.Error(), "left in place") {
+		t.Fatalf("a file in an unknown state: %v", err)
+	}
+	if content(t, path) != "left by the failed change\n" {
+		t.Error("a file in an unknown state was changed")
+	}
+}
+
 func TestFileStepsRefuseLinks(t *testing.T) {
 	f := newFileFixture(t)
 	outsideDir := t.TempDir()

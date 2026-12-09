@@ -222,6 +222,8 @@ type Model struct {
 	sec        securityState // the pages of the Security area
 	alerts     alertState    // the failed services and the kills for lack of memory for the Overview
 	ts         tailscaleState
+	sw         softwareState // the recipes of the Software area
+	nb         netbirdState
 	human      func() int
 	// hostLog reads the action log of the host service; nil when the interface cannot reach it.
 	hostLog HostLog
@@ -343,7 +345,7 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) Init() tea.Cmd {
-	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm(), m.readRevert(), m.readTailscale()}
+	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm(), m.readRevert(), m.readTailscale(), m.showSoftware()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.startContainers())
 	}
@@ -589,7 +591,7 @@ func (m *Model) input() kittui.InputFocus {
 		return focus
 	}
 	switch m.area {
-	case areaDetail:
+	case areaDetail, areaSoftware:
 		switch {
 		case m.set.form != nil:
 			return m.formInput()
@@ -732,7 +734,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 				return nil
 			}
 		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStorageClean, actHostReboot, actACL, actPair,
-			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity:
+			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
 			}
@@ -962,6 +964,8 @@ func (m *Model) enter(area kittui.AreaID) tea.Cmd {
 		return m.readTailscale()
 	case areaSecurity:
 		return m.showSecurity()
+	case areaSoftware:
+		return m.readSoftware()
 	case areaControl:
 		m.closeHost()
 		return m.showControl()
@@ -979,7 +983,7 @@ func (m *Model) zones() []kittui.FocusZone {
 		return []kittui.FocusZone{kittui.ZoneForm}
 	case m.area == areaControl && m.ctl.open:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneDetail}
-	case m.area == areaOverview, m.area == areaNetwork, m.area == areaControl:
+	case m.area == areaOverview, m.area == areaNetwork, m.area == areaSoftware, m.area == areaControl:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
 	case m.clogShown(), m.doctorShown():
 	case m.area == areaDetail && m.pick == nil:
@@ -1033,14 +1037,17 @@ func (m *Model) setZone(z kittui.FocusZone) {
 	}
 }
 
-// navKey handles the keys that switch the area or the focus zone, for every screen alike. The zone keys
-// leave text input and forms to their own handling.
+// navKey handles the keys that switch the area or the focus zone, for every screen alike, once the list of Software
+// had its moves. The zone keys leave text input and forms to their own handling.
 func (m *Model) navKey(id kittui.ActionID, msg tea.KeyPressMsg, focus kittui.InputFocus) (tea.Cmd, bool) {
 	if focus != kittui.InputNavigation {
 		return nil, false
 	}
 	if id == actStackDetail {
 		return m.stackDetailKey()
+	}
+	if cmd, handled := m.softwareKey(id, msg); handled {
+		return cmd, true
 	}
 	return m.zoneKey(id)
 }
@@ -1079,7 +1086,7 @@ func (m *Model) footer() []kittui.Hint {
 		return append(m.clog.view.Hints(), append([]kittui.Hint{saveLogHint()}, common...)...)
 	case m.area == areaSettings:
 		return m.settingsFooter(common, nav)
-	case (m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals || m.area == areaSystem) && m.formFocused():
+	case m.formFocused():
 		if e := m.set.form.editor; e != nil {
 			return m.editorHints(e)
 		}
@@ -1092,7 +1099,7 @@ func (m *Model) footer() []kittui.Hint {
 			common...), nav...)
 	case m.area == areaDetail:
 		return m.detailFooter(common)
-	case m.area == areaContainers || m.area == areaProposals:
+	case m.area == areaContainers, m.area == areaProposals, m.area == areaSoftware:
 		return m.listAreaFooter(common, nav)
 	case m.area == areaRuns && m.log.open:
 		if m.log.view.Searching() || m.log.view.FilterOpen() {
