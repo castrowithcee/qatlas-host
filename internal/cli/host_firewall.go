@@ -44,7 +44,7 @@ func newHostFirewallCommand(program *cobracli.Program) *cobra.Command {
 		Long: "Shows which firewall leads the host (ufw, firewalld, nftables, iptables, Plesk or none), whether qhost can lead it\n" +
 			"or only assesses it, and the listening ports of the host and the ports Docker publishes, each with its protocol,\n" +
 			"address, origin, whether the firewall lets it through and, for a port that ufw opens, the reason given when it was\n" +
-			"opened (the comment of the ufw rule). The rules of the firewall can be read only as root;\n" +
+			"opened (the comment of the ufw rule, or with another firewall the reason kept in /etc/qhost/port-reasons.json). The rules of the firewall can be read only as root;\n" +
 			"without root the report says so and shows what can be seen without them. It changes nothing.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
