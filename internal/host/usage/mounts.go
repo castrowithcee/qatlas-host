@@ -39,12 +39,17 @@ func (s Source) filesystems() []Filesystem {
 			continue
 		}
 		seen[f[0]] = true
-		out = append(out, Filesystem{
+		fsys := Filesystem{
 			Mount: mount, Device: unescapeMount(f[0]), Type: f[2],
 			TotalBytes: st.Blocks * st.BlockSize,
 			UsedBytes:  (st.Blocks - min(st.Free, st.Blocks)) * st.BlockSize,
 			FreeBytes:  st.Available * st.BlockSize,
-		})
+		}
+		if st.Files > 0 {
+			fsys.InodesTotal, fsys.InodesFree = st.Files, min(st.Ffree, st.Files)
+			fsys.InodesUsed = st.Files - fsys.InodesFree
+		}
+		out = append(out, fsys)
 	}
 	return out
 }

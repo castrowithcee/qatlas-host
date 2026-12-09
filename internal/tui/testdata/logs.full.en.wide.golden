@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ▤ Deployment   ⚙ Platform                 
+  (Logs)  Alerts                                                                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                             [ N next page ] [ f filter ]
   Page 1 of 2, 2 entries match. Service: demo-failing.service, severity: all, since: 24h, until: now, text: -.          
@@ -9,7 +10,6 @@
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 > 2026-03-02 09:00:00  error  demo-failing.service  demo-failing.service: Failed with result 'exit-code'.               
   2026-03-02 08:00:00  error  demo-failing.service  demo-failing.service: Main process exited, code=exited, status=1/FA…
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

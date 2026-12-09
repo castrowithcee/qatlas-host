@@ -27,4 +27,8 @@ const (
 	// The events of a run of the regular backup that did not end well, sent at once, and of one that did, collected.
 	NotifyEventBackupFailed = "backup-failed"
 	NotifyEventBackupDone   = "backup-done"
+	// The events of a resource of the host that runs low or critically low, and of its situation ending.
+	NotifyEventResourceWarning  = "resource-warning"
+	NotifyEventResourceCritical = "resource-critical"
+	NotifyEventResourceResolved = "resource-resolved"
 )

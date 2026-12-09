@@ -78,6 +78,8 @@ type Config struct {
 	sampler func() sampler
 	// notifySender replaces the senders of the notification kit. Tests set it.
 	notifySender notifier.Sender
+	// resourceTicker is the clock of the resource watch; nil means time.NewTicker. Tests set it.
+	resourceTicker func(time.Duration) (<-chan time.Time, func())
 	// oomEvents replaces the read of the kills for lack of memory through the root helper. Tests set it.
 	oomEvents func(context.Context, time.Time) (roothelper.OOMEvents, error)
 	// security replaces the sources of the security watch and turns it on. Tests set it.

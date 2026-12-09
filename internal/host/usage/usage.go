@@ -47,11 +47,18 @@ type Filesystem struct {
 	TotalBytes uint64 `json:"total_bytes"`
 	UsedBytes  uint64 `json:"used_bytes"`
 	FreeBytes  uint64 `json:"free_bytes"`
+	// The inode fields stay empty for a file system without an inode count (such as btrfs) and in answers of
+	// older services.
+	InodesTotal uint64 `json:"inodes_total,omitempty"`
+	InodesUsed  uint64 `json:"inodes_used,omitempty"`
+	InodesFree  uint64 `json:"inodes_free,omitempty"`
 }
 
 // FSStat is the part of statfs the reader needs.
 type FSStat struct {
 	BlockSize, Blocks, Free, Available uint64
+	// Files and Ffree are the inode count and the free inodes; Files is 0 where the file system has none.
+	Files, Ffree uint64
 }
 
 // Source is where a Reader reads from; tests and later users replace its fields.
@@ -90,7 +97,8 @@ func statfs(path string) (FSStat, error) {
 	if err := syscall.Statfs(path, &st); err != nil {
 		return FSStat{}, err
 	}
-	return FSStat{BlockSize: uint64(st.Bsize), Blocks: st.Blocks, Free: st.Bfree, Available: st.Bavail}, nil
+	return FSStat{BlockSize: uint64(st.Bsize), Blocks: st.Blocks, Free: st.Bfree, Available: st.Bavail,
+		Files: st.Files, Ffree: st.Ffree}, nil
 }
 
 // Read measures the host now. It fails only when ctx ends during the CPU measurement.

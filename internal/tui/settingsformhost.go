@@ -33,14 +33,22 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitRecipe(f, v)
 	case formStationPair:
 		return m.submitStationPair(f, v)
-	case formLogsFilter:
-		return m.submitLogsFilter(f, v)
+	case formLogsFilter, formResources:
+		return m.submitMonitoringForm(f, v)
 	case formBackupTarget, formBackupAccess, formBackupKey, formBackupEnable:
 		return m.submitBackupForm(f, v)
 	case formRekey:
 		return m.submitRekey(f, strings.TrimSpace(v["fingerprint"].Text))
 	}
 	return m.submitVault(f, v)
+}
+
+// submitMonitoringForm submits the forms of the pages of Monitoring.
+func (m *Model) submitMonitoringForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind == formResources {
+		return m.submitResources(f, v)
+	}
+	return m.submitLogsFilter(f, v)
 }
 
 // submitAccountForm submits the forms of the users and groups of System.

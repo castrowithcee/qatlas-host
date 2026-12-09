@@ -35,6 +35,7 @@ host-tui       scenario_tui_software
 host-tui       scenario_tui_netbird
 host-tui       scenario_ssh_harden
 host-tui       scenario_security_assess
+host-resources scenario_host_resources
 software       scenario_software
 docker         scenario_docker
 docker-stack   scenario_software_stack
@@ -137,6 +138,7 @@ base
 install
 packages       install
 host-tui       install
+host-resources install
 software       install
 docker         install
 docker-stack   install

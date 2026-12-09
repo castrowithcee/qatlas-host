@@ -29,6 +29,7 @@ const (
 	onFolders       = onHost + string(pageFolders)
 	onAnomalies     = string(areaSecurity) + "/" + string(secAnomalies)
 	onLogs          = string(areaMonitoring) + "/" + string(pageLogs)
+	onResources     = string(areaMonitoring) + "/" + string(pageResources)
 	onBackups       = string(areaBackups) + "/" + string(bkTargets)
 	onBackupRegular = string(areaBackups) + "/" + string(bkRegular)
 	onAssess        = string(areaSecurity) + "/" + string(secAssess)

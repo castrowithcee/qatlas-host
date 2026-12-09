@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/resourcealert"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 )
 
@@ -46,6 +47,9 @@ type alertsRead struct {
 	failed              []hostservices.Service
 	oom                 []roothelper.OOMEvent
 	failedRead, oomRead bool
+	// resources are the situations of the watch for scarce resources; resRead is false where they were not read.
+	resources []resourcealert.Alert
+	resRead   bool
 	// backup is the notice of the regular backup, empty when all is well; it is known where the kills are.
 	backup string
 }
@@ -72,6 +76,11 @@ func readAlertsFrom(alerts HostAlerts) func(context.Context) alertsRead {
 				a.oom, a.oomRead, a.backup = res.OOM, true, res.BackupNotice
 			}
 		}
+		if r, ok := alerts.(ResourceAlerts); ok {
+			if res, err := r.ResourceAlerts(ctx); err == nil {
+				a.resources, a.resRead = res.Active, true
+			}
+		}
 		return a
 	}
 }
@@ -93,6 +102,9 @@ func (msg alertsMsg) applyTo(m *Model) {
 	}
 	if msg.oomRead {
 		m.alerts.oom, m.alerts.oomRead, m.alerts.backup = msg.oom, true, msg.backup
+	}
+	if msg.resRead {
+		m.alerts.resources, m.alerts.resRead = msg.resources, true
 	}
 }
 
@@ -138,7 +150,7 @@ func (m *Model) alertHints() []ovLine {
 		out = append(out, ovLine{key: backupKey, label: t.Lookup(textOvBackupLabel), word: m.styles.Glyph(kittui.GlyphWarning) + " " + t.Lookup(word),
 			tone: tone, area: areaBackups})
 	}
-	return out
+	return append(out, m.resourceHint()...)
 }
 
 func (m *Model) alertTime(t time.Time) string { return t.In(m.loc).Format("2006-01-02 15:04") }
