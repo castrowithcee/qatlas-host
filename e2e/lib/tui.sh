@@ -51,8 +51,8 @@ tui_menu_open() {
 	tui_screen | grep -qE 'All areas|Alle Bereiche'
 }
 
-# tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, security, backups,
-# software, network or main/page: host/ users, groups, folders, proposals, changes, log, updates, stations or services;
+# tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, security, software, network
+# or main/page: backups/ targets or regular; host/ users, groups, folders, proposals, changes, log, updates, stations or services;
 # deployment/ stacks, runs, containers, proposals, creds, window, notify, hooks or backups; platform/ general,
 # schedule, hostnotify, storage or areas. The titles are those of the language on the screen: the main point line shows Übersicht in German.
 tui_place() {
@@ -62,7 +62,7 @@ tui_place() {
 	case $1 in
 	overview) tp_icon=$tui_icon_overview tp_title='Overview|Übersicht' tp_page= ;;
 	security) tp_icon=$tui_icon_security tp_title='Security|Sicherheit' tp_page= ;;
-	backups) tp_icon=$tui_icon_backups tp_title=Backups tp_page= ;;
+	backups/*) tp_icon=$tui_icon_backups tp_title=Backups ;;
 	software) tp_icon=$tui_icon_software tp_title=Software tp_page= ;;
 	network) tp_icon=$tui_icon_network tp_title='Network|Netzwerk' tp_page= ;;
 	host/*) tp_icon=$tui_icon_host tp_title=Host ;;
@@ -88,12 +88,14 @@ tui_place() {
 	deployment/notify) tp_sub='Notifications|Benachrichtigungen' ;;
 	deployment/hooks) tp_sub=Webhooks ;;
 	deployment/backups) tp_sub=Backups ;;
+	backups/targets) tp_sub='Targets|Ziele' ;;
+	backups/regular) tp_sub='Regular backup|Regelmäßiges Backup' ;;
 	platform/general) tp_sub='General|Allgemein' ;;
 	platform/schedule) tp_sub='Schedule|Zeitplan' ;;
 	platform/hostnotify) tp_sub='Host channels|Host-Kanäle' ;;
 	platform/storage) tp_sub='Storage|Speicher' ;;
 	platform/areas) tp_sub='Areas|Bereiche' ;;
-	overview | security | backups | software | network) tp_sub= ;;
+	overview | security | software | network) tp_sub= ;;
 	*) fail "tui_place: unknown place '$1'" ;;
 	esac
 	# The text to click: the title of the language on the screen.
@@ -127,7 +129,7 @@ tui_page_shown() {
 	esac
 }
 
-# tui_main_shown tells whether the main point $1 (host, security, deployment or platform; any other has no sub-tabs) is
+# tui_main_shown tells whether the main point $1 (host, security, deployment, backups or platform; any other has no sub-tabs) is
 # shown, by the line under the main point line: the sub-tab line of that main point, which names its first two
 # pages, or the rule under the main point line where the main point has no sub-tabs.
 tui_main_shown() {
@@ -135,6 +137,7 @@ tui_main_shown() {
 	host) tm_want='(Users|Benutzer) .*(Groups|Gruppen)' ;;
 	security) tm_want='SSH .*Firewall' ;;
 	deployment) tm_want='Stacks .*(Runs|Läufe)' ;;
+	backups) tm_want='(Targets|Ziele) .*(Regular backup|Regelmäßiges Backup)' ;;
 	platform) tm_want='(General|Allgemein) .*(Schedule|Zeitplan)' ;;
 	*) tm_want='^─' ;;
 	esac

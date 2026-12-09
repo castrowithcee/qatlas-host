@@ -251,6 +251,12 @@ $hook_signing_value
 " notify add oldupdates --type webhook --events update-available) || fail "notify add oldupdates of $old_release failed: $out"
 	qd notify list | grep -q '^oldupdates ' || fail "notify list of $old_release does not show oldupdates: $(qd notify list)"
 
+	step "$old_release gets a webhook channel without events, which the update must give the events of the host, the backup events too"
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add oldall --type webhook) || fail "notify add oldall of $old_release failed: $out"
+	qd notify list | grep -q '^oldall ' || fail "notify list of $old_release does not show oldall: $(qd notify list)"
+
 	step "$old_release gets a host window at 05:30, which no update may move; it is set while /etc/qhost-deploy still belongs to root"
 	as_admin 'sudo qhost window set --days daily --zone UTC --start 05:30 --duration 5m' >/dev/null 2>&1 ||
 		fail "window set of $old_release failed: $(as_admin 'sudo qhost window set --days daily --zone UTC --start 05:30 --duration 5m 2>&1' || true)"
@@ -523,6 +529,13 @@ or_notify_host() {
 		printf '%s\n' "$out" | grep -q "^$name " || fail "the host has no channel $name after the update: $out"
 	done
 	printf '%s\n' "$out" | grep '^oldhook ' | grep -q 'failed' || fail "the channel oldhook of the host lost failed: $out"
+	for ev in backup-failed backup-done; do
+		printf '%s\n' "$out" | grep '^oldall ' | grep -q -- "$ev" || fail "the channel oldall of the host, which had every event, has no $ev after the update: $out"
+		if printf '%s\n' "$out" | grep '^oldhook ' | grep -q -- "$ev"; then fail "the channel oldhook of the host, which chose failed, got $ev: $out"; fi
+	done
+	# oldall has the address of oldhook; it goes now, so the later not-ready check sees one delivery.
+	qd notify remove oldall --yes >/dev/null || fail 'notify remove oldall of the host failed'
+	qd notify remove --engine system oldall --yes >/dev/null || fail 'notify remove oldall of the system instance failed'
 	# The receiver keeps the requests of earlier sections, so the test message shows as one more.
 	tests=$(or_test_count)
 	out=$(qd notify test oldhook) || fail "the channel oldhook of the host cannot send with the credentials it took over: $out"

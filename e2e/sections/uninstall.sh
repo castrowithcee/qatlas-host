@@ -9,7 +9,9 @@
 # installs an earlier release afresh.
 # The account of the control stations that selfupdate made goes with it. Needs selfupdate: the deploy unit it put
 # aside, the webhook receiver and that account. Needs rootless: the drop-in of the
-# instance with its stack folder.
+# instance with its stack folder. Needs backups: the regular backup it leaves switched on with its target in a folder
+# on the host. The uninstall removes its timer and unit and leaves its settings, the target, its encrypted key and the
+# repository in the folder; the scenario then puts them back.
 # Sourced by run.sh; defines only functions and constants.
 
 # stack_folder_listing prints names, types, modes and numeric owners of everything in the stack folders named in
@@ -83,6 +85,9 @@ scenario_uninstall() {
 	containers=$(all_running_containers)
 	[ -n "$containers" ] || fail 'no container runs before the uninstall'
 	[ "$(docker exec "$host" systemctl is-active "$un_unit")" = active ] || fail "the instance $un_unit does not run before the uninstall"
+	for p in /etc/systemd/system/qhost-backup.timer /etc/systemd/system/qhost-backup.service /etc/qhost/backup.json "$br_repo/config"; do
+		docker exec "$host" test -e "$p" || fail "$p of the regular backup is missing before the uninstall"
+	done
 	for p in "$un_template" "$un_rule" "$un_channel" "$un_state" "$un_config" "$un_dropin" /usr/local/lib/systemd/system/qhost-hook.service \
 		/etc/tmpfiles.d/qhost-hook.conf /run/qhost-hook /etc/qhost-hook /etc/qhost-deploy/window.json /etc/qhost/areas.json \
 		/usr/local/lib/systemd/system/qhost-helper.socket /usr/local/lib/systemd/system/qhost-helper@.service /run/qhost-helper.sock; do
@@ -130,7 +135,7 @@ scenario_uninstall() {
 	[ -n "$un_order" ] || fail "host apply reports no journal entry: $out"
 	docker exec "$host" test -f "/etc/systemd/system/qhost-revert-$un_order.timer" || fail 'the change with a deadline has no timer'
 	out=$(as_admin 'sudo qhost uninstall --yes --confirm 2>&1') || fail "uninstall failed: $out"
-	for want in "systemctl disable --now $un_unit" "rm $un_rule" "rm $un_template"; do
+	for want in "systemctl disable --now $un_unit" "rm $un_rule" "rm $un_template" 'qhost-backup.timer' 'rm /etc/systemd/system/qhost-backup.service'; do
 		printf '%s' "$out" | grep -qF -- "$want" || fail "the steps of the uninstall do not show '$want': $out"
 	done
 	for p in "$un_template" "$un_rule" "$un_channel" "$un_dropin" "${un_dropin%/*}"; do
@@ -163,6 +168,15 @@ scenario_uninstall() {
 		docker exec "$host" test -d "$p" || fail "uninstall without --purge removed $p"
 	done
 	docker exec "$host" test -f /etc/qhost-deploy/window.json || fail 'uninstall without --purge removed the host window file'
+	for p in /etc/systemd/system/qhost-backup.timer /etc/systemd/system/qhost-backup.service; do
+		if docker exec "$host" test -e "$p" || docker exec "$host" test -L "$p"; then fail "uninstall left $p of the regular backup: $out"; fi
+	done
+	if docker exec "$host" systemctl cat qhost-backup.timer >/dev/null 2>&1; then fail 'systemd still knows the timer of the regular backup after the uninstall'; fi
+	if docker exec "$host" systemctl is-enabled --quiet qhost-backup.timer 2>/dev/null; then fail 'the timer of the regular backup is still enabled after the uninstall'; fi
+	[ "$(docker exec "$host" systemctl is-active qhost-backup.timer || true)" != active ] || fail 'the timer of the regular backup still runs after the uninstall'
+	docker exec "$host" sh -ec 'test -f /etc/qhost/backup.json && test -f /etc/qhost/backup-regular.json && ls /etc/credstore.encrypted/qhost-backup-e2e-regular.* >/dev/null' ||
+		fail 'uninstall without --purge removed the settings, the target or the encrypted key of the regular backup'
+	docker exec "$host" test -f "$br_repo/config" || fail 'uninstall deleted the repository of the regular backup at its target'
 	docker exec "$host" test -f /etc/qhost/areas.json || fail 'uninstall without --purge removed the choice of the purpose areas'
 	docker exec "$host" sh -ec 'id qhost && id qhost-hook && getent group qhost && getent group qhost-hook' >/dev/null ||
 		fail 'uninstall without --purge removed a user or a group'
@@ -193,5 +207,7 @@ scenario_uninstall() {
 	rootless_kept || fail "the purge changed the test user, its home, its rootless engine or its container"
 	docker exec "$host" docker rm -f "$prefix-uninstall-probe" >/dev/null 2>&1 || true
 	as_rootless "docker rm -f $un_ct" >/dev/null 2>&1 || true
+	# The regular backup of the section backups: its files, which stay without --purge, and its target are put back.
+	docker exec "$host" sh -c 'rm -rf /etc/qhost/backup.json /etc/qhost/backup-regular.json /etc/credstore.encrypted/qhost-backup-e2e-regular.* /var/lib/qhost-backup /var/cache/qhost-backup '"$br_repo"
 	log "scenario: purged the state, the users and the group, the containers and stack folders are unchanged: $out"
 }
