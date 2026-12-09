@@ -41,6 +41,9 @@ func checker(t *testing.T) Checker {
 	if err := hostchange.RegisterSSHActions(r, hostchange.SSHHost{Accounts: accounts}); err != nil {
 		t.Fatal(err)
 	}
+	if err := hostchange.RegisterFirewallActions(r, hostchange.FirewallHost{}); err != nil {
+		t.Fatal(err)
+	}
 	debian := pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}
 	if err := hostchange.RegisterPackageActions(r, debian); err != nil {
 		t.Fatal(err)
@@ -98,6 +101,8 @@ func TestProposableActionsPass(t *testing.T) {
 		"recipe configure":                  {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=quiet"}, nil},
 		"recipe remove":                     {hostchange.ActionRecipeRemove, []string{"test-tool"}, nil},
 		"ssh hardening":                     {hostchange.ActionSSHHarden, nil, nil},
+		"firewall open":                     {hostchange.ActionFirewallOpen, []string{"8080", "tcp", "web server of the demo shop"}, nil},
+		"firewall close":                    {hostchange.ActionFirewallClose, []string{"8080", "tcp"}, nil},
 		"netbird install":                   {hostchange.ActionRecipeInstall, []string{"netbird", "management-url=https://netbird.example.org"}, nil},
 		"tailscale install":                 {hostchange.ActionRecipeInstall, []string{"tailscale", "login-server=https://headscale.example.org"}, nil},
 		"crowdsec collections":              {hostchange.ActionRecipeConfigure, []string{"crowdsec", "collections=ssh"}, nil},
@@ -122,6 +127,8 @@ func TestRefusedProposals(t *testing.T) {
 		args, keys []string
 		want       string
 	}{
+		"firewall open without a reason": {hostchange.ActionFirewallOpen, []string{"8080", "tcp"}, nil, "needs a port, a protocol"},
+		"firewall open blank reason":     {hostchange.ActionFirewallOpen, []string{"8080", "tcp", " "}, nil, "reason is required"},
 		"set-admin":                      {hostchange.ActionUserSetAdmin, []string{"demo-user", "on"}, nil, "cannot be proposed"},
 		"set-password":                   {hostchange.ActionUserSetPassword, []string{"demo-user"}, nil, "cannot be proposed"},
 		"end-processes":                  {hostchange.ActionUserEndProcesses, []string{"demo-user"}, nil, "cannot be proposed"},

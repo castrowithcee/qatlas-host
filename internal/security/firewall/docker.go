@@ -45,7 +45,7 @@ type userChain struct {
 }
 
 func readDockerUser(ctx context.Context, env Env, backend string) userChain {
-	if backend != DockerIptables || !env.root() || env.Run == nil {
+	if backend != DockerIptables || !env.Root() || env.Run == nil {
 		return userChain{}
 	}
 	out, err := env.Run(ctx, "iptables", "-S", "DOCKER-USER")

@@ -10,12 +10,10 @@ package firewall
 
 import (
 	"context"
-	"io/fs"
-	"os"
-	"os/exec"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
 
 // NeedsRootNote is the sentence of a report whose rules could not be read for lack of root.
@@ -72,28 +70,10 @@ const (
 )
 
 // Env is everything the report reads from outside.
-type Env struct {
-	// FS is the root file system; paths carry no leading slash.
-	FS fs.FS
-	// Run runs a program and returns its standard output. A program that fails may still return its output
-	// together with the error.
-	Run func(ctx context.Context, name string, args ...string) ([]byte, error)
-	// IsRoot reports whether the process has root. Nil means no.
-	IsRoot func() bool
-}
+type Env = hostfirewall.Env
 
 // SystemEnv reads the real host.
-func SystemEnv() Env {
-	return Env{FS: os.DirFS("/"), Run: runSystem, IsRoot: func() bool { return os.Geteuid() == 0 }}
-}
-
-func runSystem(ctx context.Context, name string, args ...string) ([]byte, error) {
-	cmd := exec.CommandContext(ctx, name, args...)
-	cmd.Env = []string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL=C"}
-	return cmd.Output()
-}
-
-func (e Env) root() bool { return e.IsRoot != nil && e.IsRoot() }
+func SystemEnv() Env { return hostfirewall.SystemEnv() }
 
 // Container is a running container with the ports its engine reports, as the deploy service of that engine
 // answers them. Engine is named as in control.ContainerGroup.Engine.
@@ -117,6 +97,9 @@ type Port struct {
 	Container string `json:"container,omitempty"`
 	Reach     Reach  `json:"reach"`
 	ReachNote string `json:"reach_note,omitempty"`
+	// Reason is the comment of the ufw rule that opens the port, the reason the port is open. It is empty when ufw
+	// leads no rule with a comment for it or the rule files could not be read.
+	Reason string `json:"reason,omitempty"`
 }
 
 // Report is the firewall of the host with its ports. Active is false for KindNone. DockerBackend is empty when
@@ -158,6 +141,10 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 	for i := range ports {
 		ports[i].Reach, ports[i].ReachNote = hostReach(ports[i], rs)
 	}
+	var reasons []hostfirewall.UFWRule
+	if d.kind == KindUFW && env.Root() {
+		reasons, _ = hostfirewall.ReadUFWRules(env.FS)
+	}
 	var user userChain
 	if docker != "" && len(containers) > 0 {
 		user = readDockerUser(ctx, env, docker)
@@ -165,6 +152,9 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 	for _, p := range containerPorts(containers) {
 		p.Reach, p.ReachNote = containerReach(p, docker, user)
 		ports = append(ports, p)
+	}
+	for i := range ports {
+		ports[i].Reason = hostfirewall.ReasonFor(reasons, ports[i].Protocol, ports[i].Port)
 	}
 	sortPorts(ports)
 	r.Ports = ports

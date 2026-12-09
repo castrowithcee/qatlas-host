@@ -43,7 +43,8 @@ func newHostFirewallCommand(program *cobracli.Program) *cobra.Command {
 		Short: "Show the firewall and the ports that can be reached from outside",
 		Long: "Shows which firewall leads the host (ufw, firewalld, nftables, iptables, Plesk or none), whether qhost can lead it\n" +
 			"or only assesses it, and the listening ports of the host and the ports Docker publishes, each with its protocol,\n" +
-			"address, origin and whether the firewall lets it through. The rules of the firewall can be read only as root;\n" +
+			"address, origin, whether the firewall lets it through and, for a port that ufw opens, the reason given when it was\n" +
+			"opened (the comment of the ufw rule). The rules of the firewall can be read only as root;\n" +
 			"without root the report says so and shows what can be seen without them. It changes nothing.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -92,6 +93,9 @@ func firewallPortsText(ports []firewall.Port) string {
 			origin = "host, " + origin + " (" + p.User + ")"
 		}
 		lines[i] = fmt.Sprintf("%d/%s %s  %s  %s", p.Port, p.Protocol, p.Address, origin, p.Reach)
+		if p.Reason != "" {
+			lines[i] += "  reason: " + p.Reason
+		}
 	}
 	return strings.Join(lines, "\n")
 }
