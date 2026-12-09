@@ -335,7 +335,7 @@ scenario_tui() {
 	out=$(qd --output json stack changelog demo-cache --major) || fail "changelog --major failed: $out"
 	printf '%s' "$out" | jq -e 'length > 0 and all(.[]; .kind == "major")' >/dev/null || fail "changelog --major shows more than the major notes: $out"
 
-	step 'sudo qhost opens the interface on the overview, and Right four times on the tab line lists the demo stacks under Deployment'
+	step 'sudo qhost opens the interface on the overview, and Right five times on the tab line lists the demo stacks under Deployment'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
@@ -346,6 +346,9 @@ scenario_tui() {
 	tui_wait host 10 tui_main_shown
 	tui_send Right
 	tui_wait security 10 tui_main_shown
+	# Backups and Software stand between Security and Deployment; Network is not shown on a host without a client.
+	tui_send Right
+	tui_wait 'The backups of this host go to these targets' 10
 	tui_send Right
 	tui_wait software 10 tui_main_shown
 	tui_send Right

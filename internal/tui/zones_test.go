@@ -62,14 +62,14 @@ func TestTabCyclesTheZonesOfEachKindOfView(t *testing.T) {
 func TestLeftAndRightStepThroughAllAreasWithWrapAround(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, "tab")
-	for _, want := range []kittui.AreaID{areaPlatform, areaOverview, areaHost, areaSecurity, areaSoftware, areaDeployment} {
+	for _, want := range []kittui.AreaID{areaPlatform, areaOverview, areaHost, areaSecurity, areaBackups, areaSoftware, areaDeployment} {
 		send(m, "right")
 		if m.tabArea() != want {
 			t.Fatalf("right: area %s, want %s", m.tabArea(), want)
 		}
 		wantZone(t, m, kittui.ZoneTabs)
 	}
-	send(m, "left", "left", "left", "left", "left")
+	send(m, "left", "left", "left", "left", "left", "left")
 	if m.tabArea() != areaPlatform {
 		t.Fatalf("left from the first area: %s", m.tabArea())
 	}

@@ -1,5 +1,5 @@
 ◆ qhost          ⠋ Run web-shop 0:42  ● Restart demo-stack-app-1: failed  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security   ▦ Software  [▤ Deployment]  ⚙ Platform    
+   Overview   Host   Security   Backups   Software  [Deployment]  Platform      
   Stacks Runs(Containers)Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
   restart finished: 0 ok, 1 failed                                              

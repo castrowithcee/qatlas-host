@@ -38,15 +38,9 @@ func (m *Model) refillLists() {
 	m.refillHosts()
 }
 
-// reloadPlain starts the reads of the areas that only read: Network, Software, Security and Control, which asks the
-// hosts now.
+// reloadPlain asks the coupled hosts now when Control is shown.
 func (m *Model) reloadPlain() tea.Cmd {
-	switch m.area {
-	case areaNetwork, areaSoftware:
-		return m.readShownArea()
-	case areaSecurity:
-		return m.readSecurity()
-	case areaControl:
+	if m.area == areaControl {
 		return m.readHosts(true)
 	}
 	return nil

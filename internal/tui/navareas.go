@@ -12,7 +12,7 @@ import (
 // of the interface (Model.area) stand under them as sub-tabs: Stacks, Runs, Containers, Proposals and the Settings
 // pages of the deploy service instances under Deployment, the System pages under Host and the other Settings pages
 // under Platform. The Security screen has the sub-tabs SSH and Firewall, which are its pages, not screens of their own.
-// The Overview, Software, Network and Control are a screen and an area alike; the stack detail stands under Deployment > Stacks
+// The Overview, Backups, Software, Network and Control are a screen and an area alike; the stack detail stands under Deployment > Stacks
 // with its pages as sections, whichever screen it was opened from.
 const (
 	areaHost       kittui.AreaID = "host"
@@ -25,6 +25,7 @@ func areas() []kittui.Area {
 		{ID: areaOverview, Title: textAreaOverview},
 		{ID: areaHost, Title: textAreaHost, Tabs: systemTabs()},
 		{ID: areaSecurity, Title: textAreaSecurity, Tabs: securityTabs()},
+		{ID: areaBackups, Title: textAreaBackups},
 		{ID: areaSoftware, Title: textAreaSoftware},
 		{ID: areaNetwork, Title: textAreaNetwork},
 		{ID: areaDeployment, Title: textAreaDeployment, Tabs: deploymentTabs()},
@@ -76,7 +77,7 @@ func (m *Model) place(area, page kittui.TextID) string {
 // areaOf is the area of the tab line the screen stands under.
 func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 	switch screen {
-	case areaOverview, areaSecurity, areaSoftware, areaNetwork, areaControl:
+	case areaOverview, areaSecurity, areaBackups, areaSoftware, areaNetwork, areaControl:
 		return screen
 	case areaSystem:
 		return areaHost
@@ -103,6 +104,19 @@ func screenOf(area kittui.AreaID, tab kittui.TabID) kittui.AreaID {
 		return areaSettings
 	}
 	return area
+}
+
+// readOwnArea reads again what an area that is a screen of its own shows.
+func (m *Model) readOwnArea() tea.Cmd {
+	switch m.area {
+	case areaNetwork:
+		return m.readTailscale()
+	case areaSecurity:
+		return m.readSecurity()
+	case areaSoftware:
+		return m.readSoftware()
+	}
+	return m.readBackupTargets()
 }
 
 // keepTab notes the sub-tab shown, before the screen changes, so its area opens on it again.

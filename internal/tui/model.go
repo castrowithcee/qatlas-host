@@ -222,6 +222,7 @@ type Model struct {
 	sec        securityState // the pages of the Security area
 	alerts     alertState    // the failed services and the kills for lack of memory for the Overview
 	ts         tailscaleState
+	bk         backupState   // the targets of the Backups area
 	sw         softwareState // the recipes of the Software area
 	nb         netbirdState
 	human      func() int
@@ -345,7 +346,7 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) Init() tea.Cmd {
-	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm(), m.readRevert(), m.readTailscale(), m.showSoftware()}
+	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm(), m.readRevert(), m.readTailscale(), m.showSoftware(), m.readBackupTargets()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.startContainers())
 	}
@@ -734,7 +735,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 				return nil
 			}
 		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStorageClean, actHostReboot, actACL, actPair,
-			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver:
+			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupShowKey:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
 			}
@@ -923,6 +924,8 @@ func (m *Model) reloadAll() tea.Cmd {
 		cmds = append(cmds, m.loadPage(true))
 	case m.area == areaSystem:
 		cmds = append(cmds, m.loadSystem(true), m.reloadSystemPage())
+	case m.area == areaNetwork, m.area == areaSecurity, m.area == areaBackups, m.area == areaSoftware:
+		cmds = append(cmds, m.readOwnArea())
 	case m.area == areaRuns && m.log.open && !m.log.busy:
 		m.log.busy = true
 		cmds = append(cmds, m.readLog())
@@ -965,12 +968,10 @@ func (m *Model) readArea(area kittui.AreaID) tea.Cmd {
 		return m.showPage(false)
 	case areaSystem:
 		return tea.Batch(m.loadSystem(true), m.showSystemPage())
-	case areaNetwork:
-		return m.readTailscale()
 	case areaSecurity:
 		return m.showSecurity()
-	case areaSoftware:
-		return m.readSoftware()
+	case areaNetwork, areaBackups, areaSoftware:
+		return m.readOwnArea()
 	case areaControl:
 		m.closeHost()
 		return m.showControl()
@@ -988,7 +989,7 @@ func (m *Model) zones() []kittui.FocusZone {
 		return []kittui.FocusZone{kittui.ZoneForm}
 	case m.area == areaControl && m.ctl.open:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneDetail}
-	case m.area == areaOverview, m.area == areaNetwork, m.area == areaSoftware, m.area == areaControl:
+	case m.area == areaOverview, m.area == areaNetwork, m.area == areaBackups, m.area == areaSoftware, m.area == areaControl:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
 	case m.clogShown(), m.doctorShown():
 	case m.area == areaDetail && m.pick == nil:
@@ -1119,10 +1120,8 @@ func (m *Model) footer() []kittui.Hint {
 		return m.stacksFooter(common, nav)
 	case m.area == areaSystem:
 		return m.systemFooter(common, nav)
-	case m.area == areaSecurity:
-		return m.securityFooter(common, nav)
-	case m.area == areaControl:
-		return m.controlFooter(common, nav)
+	case m.area == areaSecurity, m.area == areaBackups, m.area == areaControl:
+		return m.ownAreaFooter(common, nav)
 	}
 	return m.overviewFooter(common, nav)
 }
