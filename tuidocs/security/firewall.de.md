@@ -15,7 +15,16 @@ Die Seite liest beim Öffnen ohne root: die Firewall, wer sie führt, Docker und
 - {reload} liest die Firewall und die Ports neu.
 - {new} öffnet einen Port: Du gibst Port, Protokoll und einen Grund ein. Der Grund ist Pflicht und wird zum Kommentar der ufw-Regel, so sieht jeder, der die Firewall später liest, warum der Port offen ist. Die Liste zeigt ihn neben dem Port.
 - {delete} schließt einen Port, den die Firewall durchlässt. Der Port des SSH-Servers wird nie geschlossen.
+- {edit} schaltet die Firewall für Container ein, solange sie aus ist (siehe unten).
 
-Beide Knöpfe erscheinen nur, wo ufw die Firewall ist und qhost sie führt. Sonst liest die Seite nur und sagt das. Jede Änderung fragt vorher, zeigt den genauen Befehl `sudo qhost host apply` und lässt sich unter Host > Änderungen rückgängig machen. Nach jeder Änderung schreibt qhost die Liste offener Ports nach `/etc/qhost-deploy/firewall-ports.json` für die Deploy-Instanzen. Die Seite liest die Firewall danach mit sudo neu.
+Die Knöpfe für Ports erscheinen nur, wo ufw die Firewall ist und qhost sie führt. Sonst liest die Seite nur und sagt das. Jede Änderung fragt vorher, zeigt den genauen Befehl `sudo qhost host apply` und lässt sich unter Host > Änderungen rückgängig machen. Nach jeder Änderung schreibt qhost die Liste offener Ports nach `/etc/qhost-deploy/firewall-ports.json` für die Deploy-Instanzen. Die Seite liest die Firewall danach mit sudo neu.
+
+## Firewall für Container
+
+Docker veröffentlicht die Ports seiner Container an den Regeln von ufw vorbei, darum ist ein Port, den ein Container veröffentlicht, aus dem Internet erreichbar, auch wenn ufw ihn nicht erlaubt. Die Zeile „Firewall für Container“ sagt, ob sich das geändert hat: an, aus oder nicht bekannt (die Dateien von ufw darf nur root lesen).
+
+{edit} schaltet sie ein. qhost öffnet dann jeden Port, den Container in diesem Moment veröffentlichen, in ufw mit dem Grund „published by Docker“, damit alles, was läuft, erreichbar bleibt. Es schreibt Regeln für die Kette `DOCKER-USER` nach `/etc/ufw/after.rules` und `/etc/ufw/after6.rules` (auch für IPv6) und lädt ufw neu. Die Regeln lassen bestehende Verbindungen weiterlaufen und lassen eine neue Verbindung nur zu einem Port eines Containers durch, den ufw erlaubt. Ein Port, den ein Container später veröffentlicht, bleibt danach zu, bis du ihn mit {new} öffnest, wie jeden anderen Port. Nach jedem Öffnen oder Schließen eines Ports schreibt qhost die Regeln neu und lädt ufw neu. Die Frage zeigt die genauen Befehle, und die Änderung lässt sich unter Host > Änderungen rückgängig machen: Rückgängig entfernt die Regeln und schließt die Ports, die sie geöffnet hat. Auch die Deinstallation von qhost entfernt die Regeln.
+
+Grenzen: Es gilt für die Docker-Engine, die als Dienst des Systems läuft und ihre Regeln mit iptables schreibt. Wo Docker nftables nutzt oder keine Firewall-Regeln schreiben soll, bewertet qhost die Ports nur und sagt das, und die Taste erscheint nicht. Rootless Docker braucht nichts, seine Ports laufen schon über ufw. qhost schaltet sie nicht ein, wo `DOCKER-USER` Regeln eines anderen Werkzeugs enthält.
 
 Details: `qhost host firewall --help`, `qhost help host-admin`.

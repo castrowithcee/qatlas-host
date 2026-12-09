@@ -391,3 +391,25 @@ func TestPublishedPortsSkipLoopbackAndOtherProtocols(t *testing.T) {
 func (w *fwWorld) write(name, content string) {
 	_ = os.WriteFile(w.path(name), []byte(content), 0o640)
 }
+
+func TestFirewallOpenPreviewNamesTheBlockOnlyWhileItIsOn(t *testing.T) {
+	_, r := newContainerFixture(t)
+	args := []string{"9090", "tcp", "demo metrics"}
+	off, err := r.Registry.Preview(ActionFirewallOpen, args)
+	if err != nil || len(off.Commands) != 2 || strings.Contains(off.Sentence, "DOCKER-USER") {
+		t.Fatalf("%v %q %s", err, off.Commands, off.Sentence)
+	}
+	if _, err := r.Apply(t.Context(), ActionFirewallContainers, nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	for _, id := range []string{ActionFirewallOpen, ActionFirewallClose} {
+		a := args
+		if id == ActionFirewallClose {
+			a = []string{"9443", "tcp"}
+		}
+		on, err := r.Registry.Preview(id, a)
+		if err != nil || len(on.Commands) != 5 || on.Commands[4].Display() != "ufw reload" || !strings.Contains(on.Sentence, "DOCKER-USER") {
+			t.Fatalf("%s: %v %q %s", id, err, on.Commands, on.Sentence)
+		}
+	}
+}

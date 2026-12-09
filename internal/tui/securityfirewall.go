@@ -137,6 +137,7 @@ func (m *Model) firewallView(width, height int) string {
 		{t.Lookup(textFwRules), t.Lookup(textFwRulesPrefix + kittui.TextID(r.Rules))},
 		{t.Lookup(textFwDocker), dockerBackend(t, r.DockerBackend)},
 	}
+	rows = append(rows, m.containersRow()...)
 	lines = m.framed(t.Lookup(textPageFirewall), state, width, 0, func(int) []string {
 		var out []string
 		for _, row := range rows {
@@ -149,6 +150,7 @@ func (m *Model) firewallView(width, height int) string {
 			lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, m.noteText(n), width)...)
 		}
 	}
+	lines = append(lines, m.containersLines(width)...)
 	if !m.firewallLed() {
 		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFwCannotChange), width)...)
 	}

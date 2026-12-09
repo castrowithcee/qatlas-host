@@ -140,7 +140,7 @@ func (h FirewallHost) planOpen(args []string, _ []byte) (Plan, error) {
 	sentence := fmt.Sprintf("Open port %d (%s) in the firewall for everyone. qhost runs ufw allow with the comment %q, so that the "+
 		"firewall itself says why the port is open, and then writes the list of open ports to %s. Whatever listens on this port "+
 		"can be reached from the internet afterwards. Undo closes the port again.", port, proto, reason, hostfirewall.PortsFile)
-	return h.plan(sentence, true, &firewallState{Port: port, Protocol: proto, Reason: reason}), nil
+	return h.withBlock(h.plan(sentence, true, &firewallState{Port: port, Protocol: proto, Reason: reason})), nil
 }
 
 func (h FirewallHost) planClose(args []string, _ []byte) (Plan, error) {
@@ -154,7 +154,7 @@ func (h FirewallHost) planClose(args []string, _ []byte) (Plan, error) {
 	sentence := fmt.Sprintf("Close port %d (%s) in the firewall: qhost deletes the ufw rule that lets everyone in on it, and then "+
 		"writes the list of open ports to %s. Whatever listens on this port can no longer be reached from the internet. The port of "+
 		"the SSH server is never closed. Undo opens the port again with the same reason.", port, proto, hostfirewall.PortsFile)
-	return h.plan(sentence, false, &firewallState{Port: port, Protocol: proto}), nil
+	return h.withBlock(h.plan(sentence, false, &firewallState{Port: port, Protocol: proto})), nil
 }
 
 // inverse builds the undo of an open (wasOpen true: close the port) or of a close (open it again).
@@ -228,6 +228,18 @@ func (h FirewallHost) plan(sentence string, open bool, st *firewallState) Plan {
 		},
 		Check: c.check,
 	}
+}
+
+// withBlock names in the preview and the sentence what Resolve adds while the firewall for containers is on: the block
+// is written again and ufw reloaded. Without the block the plan stays as it is.
+func (h FirewallHost) withBlock(p Plan) Plan {
+	if _, on, err := h.readBlockFiles(); err != nil || !on {
+		return p
+	}
+	p.Sentence += " The firewall for containers is on, so qhost also writes its rules for the chain " + dockerUserChain +
+		" into the files of ufw again and reloads ufw."
+	p.Commands = append(p.Commands, h.blockCommands(blockWrite)...)
+	return p
 }
 
 func (c *firewallChange) commands(content []byte) []Command {

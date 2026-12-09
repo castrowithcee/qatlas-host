@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht   ◎ Host  [▣ Sicherheit]  ◈ Backups   ◷ Überwachung   ▦ Software   ▤ Deployment   ⚙ Plattform            
+>  SSH  (Firewall)  Auffälligkeiten                                                                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                          [ e Firewall für Container ] [ n Port öffnen ]
+╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
+│ Firewall: ufw                                                                                                        │
+│ Wer sie führt: qhost kann sie führen                                                                                 │
+│ Regeln: gelesen                                                                                                      │
+│ Docker nutzt: iptables                                                                                               │
+│ Firewall für Container: aus: Docker lässt Container-Ports an ufw vorbei durch                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  Docker veröffentlicht die Ports von Containern an den Regeln von ufw vorbei, darum schützt ufw sie nicht. Drücke E, um
+  das zu ändern: Jeder Port, den Container jetzt veröffentlichen, wird in ufw mit dem Grund "published by Docker"       
+  geöffnet, damit nichts ausfällt, und Regeln für die Kette DOCKER-USER lassen neue Verbindungen nur zu einem Port eines
+  Containers durch, den ufw erlaubt. Ein Port, den ein Container später veröffentlicht, bleibt zu, bis du ihn öffnest.  
+  Mit Rückgängig machst du das wieder rückgängig.                                                                       
+╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────────────────────────────────── 2 ─╮
+│ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                                                           │
+│ 8080/tcp  0.0.0.0         Container web (docker)  durchgelassen                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                                        ↑/↓ Auswählen

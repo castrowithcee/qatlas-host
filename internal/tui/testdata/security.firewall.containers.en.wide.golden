@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ▤ Deployment   ⚙ Platform                 
+>  SSH  (Firewall)  Unusual activity                                                                                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                           [ e firewall for containers ] [ n open port ]
+╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
+│ Firewall: ufw                                                                                                        │
+│ Who leads it: qhost can lead it                                                                                      │
+│ Rules: read                                                                                                          │
+│ Docker uses: iptables                                                                                                │
+│ Firewall for containers: off: Docker lets container ports through past ufw                                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  Docker publishes the ports of containers past the rules of ufw, so ufw does not protect them. Press E to change that: 
+  every port that containers publish now is opened in ufw with the reason "published by Docker", so nothing stops       
+  working, and rules for the chain DOCKER-USER let new connections reach a container only on a port that ufw allows. A  
+  port that a container publishes later stays closed until you open it. You can take this back with undo.               
+╭─ Ports that can be reached ────────────────────────────────────────────────────────────────────────────────────── 2 ─╮
+│ 22/tcp    0.0.0.0         host: sshd (root)  let through                                                             │
+│ 8080/tcp  0.0.0.0         container web (docker)  let through                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+m menu  R reload  q quit  ? help  k actions                                                                   ↑/↓ choose
