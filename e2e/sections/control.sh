@@ -7,6 +7,10 @@
 # time and a token past its end fail with a clear message and add no pairing. After a restart of the host service
 # the expired invitation is gone from the key file, written by the root helper in the sandbox of its unit. Both
 # action logs name the id, and neither they nor the journals ever hold the token or a key.
+# The other way round, the first host is the control station: the second host invites, the first redeems the token,
+# lists nothing while the purpose area control is off, turns it on and lists the second host as reachable with its
+# version and the readings it has no question for as not available. After the second host removed the station, the
+# list shows it as unreachable with the reason that its key is rejected.
 # Needs selfupdate: the host was updated, so the root helper and the account of the control stations exist, and the
 # last published release is the one the second host installs. It starts the host service the section left stopped.
 # The second host runs only for this section, without the volumes of the first host.
@@ -46,6 +50,23 @@ station_lines() {
 # the file of secrets.
 station_leak() {
 	docker exec "$1" sh -c 'qhost --output json audit --limit 100; journalctl -u qhost --no-pager -o cat' | grep -qF -f "$work/control-secrets"
+}
+
+# hosts_field prints the field $1 of the one host in the list of qhost control hosts of the first host, which asks
+# the hosts now. The list has one host in this section.
+hosts_field() {
+	docker exec -u "$admin" "$host" sh -c 'qhost control hosts --refresh --output json' |
+		jq -r "[.. | objects | select(has(\"state\"))] | first | .$1"
+}
+
+# hosts_reachable succeeds when the first host lists the second as reachable.
+hosts_reachable() {
+	[ "$(hosts_field state)" = reachable ]
+}
+
+# hosts_unreachable succeeds when the first host lists the second as unreachable.
+hosts_unreachable() {
+	[ "$(hosts_field state)" = unreachable ]
 }
 
 scenario_control_pairing() {
@@ -127,6 +148,41 @@ scenario_control_pairing() {
 	printf '%s' "$log_out" | grep -q '"result":"failure"' || fail 'the action log of the second host lacks the failed redeems'
 	for c in "$cp_station" "$host"; do
 		if station_leak "$c"; then fail "the log or the journal of $c holds a token or a key"; fi
+	done
+
+	step 'with the area control off the first host lists nothing, the second host invites and the first redeems the token'
+	cs_id=e2e-hosts
+	out=$(docker exec -u "$admin" "$host" sh -c 'qhost control hosts --output json 2>&1') || fail "control hosts failed: $out"
+	printf '%s' "$out" | tr -d ' \n' | grep -q '"area_control":"off"' || fail "the list does not say that the area control is off: $out"
+	# The installer sets up neither the root helper nor the account of the control stations; the transitions of
+	# the release do, and the host service opens the channel of the account at its next start.
+	out=$(docker exec -u "$admin" "$cp_station" sh -c 'sudo qhost update migrate 2>&1') || fail "the transitions failed on the second host: $out"
+	docker exec "$cp_station" systemctl restart qhost || fail 'cannot restart the host service of the second host'
+	wait_for 'the host service of the second host to serve again' 30 docker exec "$cp_station" sh -c 'qhost --output json status | grep -q "\"host_service\": *\"running\""'
+	cs_token=$(docker exec -u "$admin" "$cp_station" sudo qhost control invite --confirm --output json --address "$cp_station" --id "$cs_id" \
+		2>"$work/invite.err" | jq -r '.token // empty') || fail "the invitation of the second host failed: $(cat "$work/invite.err")"
+	[ -n "$cs_token" ] || fail "the invitation of the second host printed no token: $(cat "$work/invite.err")"
+	printf '%s\n' "$cs_token" >>"$work/control-secrets"
+	out=$(printf '%s\n' "$cs_token" | docker exec -i -u "$admin" "$host" sh -c 'sudo qhost control redeem --stdin --output json 2>&1') ||
+		fail "the first host could not redeem the token of the second: $out"
+	as_admin 'sudo qhost area on control' >/dev/null || fail 'cannot turn on the area control on the first host'
+
+	step 'the list of the first host shows the second as reachable with its version and not available for the rest'
+	wait_for 'the second host to be listed as reachable' 60 hosts_reachable
+	v=$(hosts_field version)
+	{ [ -n "$v" ] && [ "$v" != null ] && [ "$v" != 'not available' ]; } || fail "the list shows no version of the second host: '$v'"
+	for f in alerts last_backup open_updates; do
+		[ "$(hosts_field $f)" = 'not available' ] || fail "the list does not show $f of the second host as not available"
+	done
+
+	step 'the second host removes the first as its station and the list shows the second as unreachable, key rejected'
+	docker exec -u "$admin" "$cp_station" sudo qhost control remove "$cs_id" --confirm >"$work/invite.err" 2>&1 ||
+		fail "remove failed on the second host: $(cat "$work/invite.err")"
+	wait_for 'the second host to be listed as unreachable' 60 hosts_unreachable
+	hosts_field reason | grep -q 'does not accept the key' || fail "the list does not give the rejected key as the reason: $(hosts_field reason)"
+	as_admin 'sudo qhost area off control' >/dev/null || fail 'cannot turn off the area control on the first host'
+	for c in "$cp_station" "$host"; do
+		if station_leak "$c"; then fail "the log or the journal of $c holds a token or a key of the second invitation"; fi
 	done
 
 	step 'the second host is removed again and the station line goes with sudo qhost control remove'

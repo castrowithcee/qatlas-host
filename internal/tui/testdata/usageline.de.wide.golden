@@ -1,6 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
                                                                       CPU  12%   RAM  83%⚠  Disk  96%✗  Net ↓2.0K ↑100B 
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ▦ Software  [▤ Deployment]  ⚙ Plattform                            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ◷ Überwachung   ▦ Software  [▤ Deployment]  ⚙ Plattform            
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                          [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]

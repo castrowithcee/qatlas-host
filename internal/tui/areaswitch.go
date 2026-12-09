@@ -23,8 +23,11 @@ var (
 func (m *Model) deployShown() bool { return m.deploy == nil || m.choice.On }
 
 func (m *Model) areaHidden(id kittui.AreaID) bool {
-	if id == areaNetwork {
+	switch id {
+	case areaNetwork:
 		return !m.tailscaleShown() && !m.netbirdShown()
+	case areaControl:
+		return !m.ctl.on
 	}
 	return !m.deployShown() && slices.Contains(deployAreas, id)
 }
@@ -35,10 +38,10 @@ func (m *Model) pageHidden(p settingsPage) bool {
 
 // readChoice reads the choice again. A screen that became hidden is left for the first one that is not.
 func (m *Model) readChoice() {
-	if m.deploy == nil {
-		return
+	m.readControlArea()
+	if m.deploy != nil {
+		m.choice = m.deploy.Area()
 	}
-	m.choice = m.deploy.Area()
 	if m.areaHidden(m.area) {
 		m.area, m.ov.from = areaOverview, ""
 	}
@@ -55,6 +58,9 @@ func (m *Model) startArea(id kittui.AreaID) {
 		case a.ID != id:
 		case len(a.Tabs) > 0:
 			m.area = screenOf(id, a.Tabs[0].ID)
+			if m.area == areaSystem {
+				m.sys.page = systemPage(a.Tabs[0].ID) // Host and Monitoring share the screen
+			}
 		default:
 			m.area = id
 		}

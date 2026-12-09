@@ -39,6 +39,8 @@ func (m *Model) systemBarActions() []kittui.BarAction {
 		return m.changeBarActions()
 	case pageLog:
 		return m.logBarActions()
+	case pageLogs:
+		return m.logsBarActions()
 	}
 	return nil
 }
