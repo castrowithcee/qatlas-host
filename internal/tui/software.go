@@ -54,6 +54,10 @@ type softwareState struct {
 	list    *kittui.List
 	lang    i18n.Lang
 	open    string
+	// page is the sub-tab shown; the zero value is the recipes.
+	page softwarePage
+	// rt is the Routes page.
+	rt routeState
 }
 
 type softwareMsg struct {
@@ -139,7 +143,7 @@ func (m *Model) showSoftware() tea.Cmd {
 	if m.area != areaSoftware {
 		return nil
 	}
-	return m.readSoftware()
+	return m.readOwnArea()
 }
 
 // fillSoftware sets the rows of the list from what was read last, in the language of the interface. A list of
@@ -248,6 +252,9 @@ func (m *Model) softwareKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, b
 	if m.area != areaSoftware || m.focus() != kittui.ZoneRows || m.formShown() {
 		return nil, false
 	}
+	if p.page == swRoutes {
+		return m.routesKey(id, msg)
+	}
 	switch {
 	case p.open != "" && id == actBack:
 		p.open = ""
@@ -272,6 +279,9 @@ func (m *Model) softwareKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, b
 
 // softwareFooter is the key line of the area.
 func (m *Model) softwareFooter(common, nav []kittui.Hint) []kittui.Hint {
+	if m.sw.page == swRoutes {
+		return append(append(m.routeHints(), common...), nav...)
+	}
 	own := m.recipeHints()
 	switch {
 	case m.sw.open != "":
@@ -283,6 +293,9 @@ func (m *Model) softwareFooter(common, nav []kittui.Hint) []kittui.Hint {
 }
 
 func (m *Model) softwareBarActions() []kittui.BarAction {
+	if m.sw.page == swRoutes {
+		return m.routeBarActions()
+	}
 	var out []kittui.BarAction
 	for _, h := range m.recipeHints() {
 		out = append(out, barButton(h.Action, h.Label))
@@ -292,6 +305,9 @@ func (m *Model) softwareBarActions() []kittui.BarAction {
 
 // softwareView draws the list, or the view of one recipe.
 func (m *Model) softwareView(width, height int) string {
+	if m.sw.page == swRoutes {
+		return m.routesView(width, height)
+	}
 	p, t := &m.sw, m.text
 	if p.read && p.lang != m.lang {
 		m.fillSoftware()

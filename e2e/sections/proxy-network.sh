@@ -105,7 +105,7 @@ scenario_proxy_join() {
 	out=$(qd --output json stack network show demo-stack) || fail "stack network show failed: $out"
 	printf '%s' "$out" | jq -e --arg n "$pnet" '.state == "none" and .network == $n' >/dev/null || fail "demo-stack has a join before join: $out"
 	if pnet_exists; then fail "the network $pnet exists before the join"; fi
-	pnet_lines=$(printf 'services:\n  app:\n    networks:\n      - default\n      - %s\nnetworks:\n  %s:\n    external: true' "$pnet" "$pnet")
+	pnet_lines=$(printf 'services:\n  app:\n    networks:\n      default: {}\n      %s:\n        aliases:\n          - app.demo-stack.qhost\nnetworks:\n  %s:\n    external: true' "$pnet" "$pnet")
 	out=$(qd --output json stack network join demo-stack app) || fail "stack network join failed: $out"
 	printf '%s' "$out" | jq -e --arg l "$pnet_lines" '.state == "file" and .changed == true and .services == ["app"] and (.lines | rtrimstr("\n")) == $l' >/dev/null ||
 		fail "unexpected answer of the join: $out"
@@ -116,7 +116,7 @@ scenario_proxy_join() {
 	[ -z "$dirty" ] || fail "the join changed the working copy: $dirty"
 	[ -z "$(pnet_members demo-stack)" ] || fail 'demo-stack is in the network before its rollout'
 	out=$(qd_stdout stack network show demo-stack) || fail "stack network show failed: $(qd stack network show demo-stack)"
-	printf '%s' "$out" | grep -q 'merge these lines' && printf '%s' "$out" | grep -qF "      - $pnet" ||
+	printf '%s' "$out" | grep -q 'merge these lines' && printf '%s' "$out" | grep -qF "      $pnet:" && printf '%s' "$out" | grep -qF -- '- app.demo-stack.qhost' ||
 		fail "show does not print the lines to put into the compose file: $out"
 
 	step 'the next deploy creates the network first and gives docker compose the file last; only demo-stack is in it'

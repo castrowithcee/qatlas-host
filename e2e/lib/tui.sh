@@ -147,6 +147,7 @@ tui_main_shown() {
 	deployment) tm_want='Stacks .*(Runs|Läufe)' ;;
 	backups) tm_want='(Targets|Ziele) .*(Regular backup|Regelmäßiges Backup)' ;;
 	platform) tm_want='(General|Allgemein) .*(Schedule|Zeitplan)' ;;
+	software) tm_want='(Recipes|Rezepte) .*(Routes|Routen)' ;;
 	*) tm_want='^─' ;;
 	esac
 	tui_screen | awk -v tab="$tui_icon_overview " '!n && index($0, tab) { n = NR; next } n { print; exit }' |

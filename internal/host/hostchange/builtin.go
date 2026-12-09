@@ -38,6 +38,7 @@ var builtinSteps = map[string]bool{
 	stepStationRemove: true, stepStationInvite: true, stepEndProcesses: true, stepFolderACLEdit: true, stepFolderACLRestore: true,
 	stepFolderACLGroup: true, stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true, stepStackSecrets: true, stepStackRelease: true,
 	stepBackupTarget: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
+	stepRouteApply: true, stepRouteRestore: true,
 }
 
 // accountLookup resolves the user a built-in step works for.
@@ -58,12 +59,21 @@ func runBuiltin(c Command, lookup accountLookup) error {
 		return runACLStep(c)
 	case c.Argv[0] == stepContainerBlock:
 		return runContainerBlockStep(c, systemFileOps)
+	case routeSteps[c.Argv[0]]:
+		return runRouteStep(c)
 	case c.Argv[0] == stepBackupTarget:
 		return runBackupTargetStep(c, systemFileOps)
 	case c.Argv[0] == stepStationRemove || c.Argv[0] == stepStationInvite:
 		return runStationStep(c)
 	case c.Argv[0] == stepEndProcesses:
 		return runEndProcesses(c, lookup, systemEndOps)
+	}
+	return runKeyStep(c, lookup)
+}
+
+// runKeyStep adds or removes lines of the SSH keys of an account.
+func runKeyStep(c Command, lookup accountLookup) error {
+	switch {
 	case c.Argv[0] == stepKeysAdd && len(c.Argv) == 2:
 		acc, err := lookup(c.Argv[1])
 		if err != nil {

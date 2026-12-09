@@ -28,7 +28,7 @@ func areas() []kittui.Area {
 		{ID: areaSecurity, Title: textAreaSecurity, Tabs: securityTabs()},
 		{ID: areaBackups, Title: textAreaBackups, Tabs: backupTabs()},
 		{ID: areaMonitoring, Title: textAreaMonitoring, Tabs: systemTabs(true)},
-		{ID: areaSoftware, Title: textAreaSoftware},
+		{ID: areaSoftware, Title: textAreaSoftware, Tabs: softwareTabs()},
 		{ID: areaNetwork, Title: textAreaNetwork},
 		{ID: areaDeployment, Title: textAreaDeployment, Tabs: deploymentTabs()},
 		{ID: areaControl, Title: textAreaControl},
@@ -119,6 +119,9 @@ func (m *Model) readOwnArea() tea.Cmd {
 	case areaSecurity:
 		return m.readSecurity()
 	case areaSoftware:
+		if m.sw.page == swRoutes {
+			return m.readRoutes()
+		}
 		return m.readSoftware()
 	}
 	return m.readBackupsPage()
@@ -167,6 +170,8 @@ func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
 		return m.selectSystemTab(tab)
 	case m.area == areaSecurity && screen == areaSecurity:
 		return m.selectSecurityTab(tab)
+	case m.area == areaSoftware && screen == areaSoftware:
+		return m.selectSoftwareTab(tab)
 	case m.area == areaBackups && screen == areaBackups:
 		return m.selectBackupTab(tab)
 	case m.area == screen && screen != areaSettings:
@@ -191,6 +196,8 @@ func (m *Model) showTab(area kittui.AreaID, tab kittui.TabID, onTab bool) tea.Cm
 			m.sys.page, m.sys.changes = systemPage(tab), nil
 		case screen == areaSecurity:
 			m.sec.page = m.securityTab(tab)
+		case screen == areaSoftware:
+			m.sw.page = softwarePageOf(tab)
 		case screen == areaBackups:
 			m.bk.page = m.backupTab(tab)
 		}

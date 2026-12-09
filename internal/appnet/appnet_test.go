@@ -80,7 +80,7 @@ func TestSetWritesThePrivateFileAndWithPassesItLast(t *testing.T) {
 	}
 	checkStatus(t, s, st)
 	data, _ := os.ReadFile(path)
-	want := "x-qhost-format: 1\nservices:\n  web:\n    networks:\n      - default\n      - qhost-proxy-demo\nnetworks:\n  qhost-proxy-demo:\n    external: true\n"
+	want := "x-qhost-format: 1\nservices:\n  web:\n    networks:\n      default: {}\n      qhost-proxy-demo:\n        aliases:\n          - web.demo.qhost\nnetworks:\n  qhost-proxy-demo:\n    external: true\n"
 	if !strings.HasSuffix(string(data), want) {
 		t.Fatalf("file:\n%s", data)
 	}
@@ -106,10 +106,10 @@ func TestDefaultIsNamedOnlyForAServiceWithoutNetworks(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if has := strings.Contains(lines, "- default"); has != c.want {
+			if has := strings.Contains(lines, "default: {}"); has != c.want {
 				t.Fatalf("default in the lines = %v:\n%s", has, lines)
 			}
-			if !strings.Contains(lines, "- qhost-proxy-demo") || !strings.Contains(lines, "external: true") {
+			if !strings.Contains(lines, "qhost-proxy-demo:\n        aliases:\n          - web.demo.qhost") || !strings.Contains(lines, "external: true") {
 				t.Fatalf("lines:\n%s", lines)
 			}
 		})
@@ -130,7 +130,7 @@ func TestFileFollowsTheComposeFilesWhenTheNetworksOfTheServiceChange(t *testing.
 		t.Fatal(err)
 	}
 	data, _ := os.ReadFile(got.ExtraComposeFiles[0])
-	if strings.Contains(string(data), "- default") {
+	if strings.Contains(string(data), "default: {}") {
 		t.Fatalf("the file still names default:\n%s", data)
 	}
 }
@@ -188,7 +188,7 @@ func TestJoinInTheComposeFilesIsRecognisedAndCanBeTakenOver(t *testing.T) {
 	}
 	got, _ := s.With(st)
 	data, _ := os.ReadFile(got.ExtraComposeFiles[0])
-	if !strings.Contains(string(data), "- default") {
+	if !strings.Contains(string(data), "default: {}") {
 		t.Fatalf("the file lacks default for a service without networks:\n%s", data)
 	}
 }
@@ -317,6 +317,9 @@ func TestMergeWithDockerComposeKeepsTheNetworksOfTheService(t *testing.T) {
 				if _, ok := have[strings.TrimSuffix(w, ":")]; !ok {
 					t.Errorf("web lacks the network %s: %v", w, have)
 				}
+			}
+			if a, _ := json.Marshal(have["qhost-proxy-demo"]); !strings.Contains(string(a), Alias("demo", "web")) {
+				t.Errorf("the proxy network gives web no alias: %s", a)
 			}
 			if _, ok := have[strings.TrimSuffix(c.not, ":")]; c.not != "" && ok {
 				t.Errorf("web got the network %s: %v", c.not, have)

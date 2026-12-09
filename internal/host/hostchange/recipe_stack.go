@@ -57,6 +57,9 @@ type StackService interface {
 	// Release unbinds the source at root; no file is touched.
 	Release(ctx context.Context, root string) error
 	Deploy(ctx context.Context, stack string) error
+	// JoinProxyNetwork sets the join of a service of the stack to its network with the proxy and returns where the
+	// join is held (the State of control.StackNetworkResult). The join takes effect at the next rollout of the stack.
+	JoinProxyNetwork(ctx context.Context, stack, service string) (string, error)
 }
 
 type noStackService struct{}
@@ -72,7 +75,10 @@ func (noStackService) Stop(context.Context, string) error             { return e
 func (noStackService) SetSecret(context.Context, string, string, string) error {
 	return errNoStackService
 }
-func (noStackService) Deploy(context.Context, string) error  { return errNoStackService }
+func (noStackService) Deploy(context.Context, string) error { return errNoStackService }
+func (noStackService) JoinProxyNetwork(context.Context, string, string) (string, error) {
+	return "", errNoStackService
+}
 func (noStackService) Release(context.Context, string) error { return errNoStackService }
 
 var stackService StackService = noStackService{}
@@ -100,6 +106,8 @@ type stackRun struct {
 	needSetup bool
 	needAdd   bool
 	dirExists bool
+	// keep are the entries of the stack folder, besides secrets.env, that may stay from an earlier install.
+	keep []string
 	// existing are the files of the stack that are on the host, for a removal.
 	existing []string
 }
@@ -170,13 +178,14 @@ func (a recipeActions) stackInstallParts(rec recipe.Recipe, values map[string]st
 	if err != nil {
 		return nil, err
 	}
-	run := &stackRun{}
+	st, _ := rec.Stack()
+	run := &stackRun{keep: st.Keep}
 	folder, err := stackFolderPart(rec.Name, run)
 	if err != nil {
 		return nil, err
 	}
 	head := stackAddPart(rec.Name, names, run, enable)
-	if st, _ := rec.Stack(); st.Conflict != nil {
+	if st.Conflict != nil {
 		capture := head.plan.Capture
 		head.plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
 			if err := st.Conflict(); err != nil {
@@ -315,45 +324,6 @@ func (run *stackRun) inspectRoot(ctx context.Context, name string, enable bool) 
 			"move that away, then try again. qhost changed nothing", root)
 	}
 	run.needAdd = !bound || run.needSetup
-	return nil
-}
-
-// holdsOnlyStacks says the folder is a Git repository with nothing but folders in it, which is how qhost leaves it.
-func holdsOnlyStacks(root string, entries []fs.DirEntry) bool {
-	git := false
-	for _, e := range entries {
-		if !e.IsDir() {
-			return false
-		}
-		if e.Name() == ".git" {
-			git = true
-		} else if !recipe.NamePattern.MatchString(e.Name()) {
-			return false
-		}
-	}
-	info, err := os.Lstat(filepath.Join(root, ".git"))
-	return git && err == nil && info.IsDir()
-}
-
-// inspectDir refuses a stack folder that holds anything but secrets.env; an empty one is used.
-func (run *stackRun) inspectDir(name string) error {
-	dir := recipe.StackDir(name)
-	info, err := os.Lstat(dir)
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil
-	}
-	if err != nil {
-		return fmt.Errorf("read %s: %w", dir, err)
-	}
-	if !info.IsDir() {
-		return Refusef("%s exists and is not a folder; move it away, then try again", dir)
-	}
-	// secrets.env stays when a stack is removed, because it is data; a new install of the stack reuses it.
-	if entries, err := os.ReadDir(dir); err != nil || len(entries) > 1 || (len(entries) == 1 && entries[0].Name() != secretsFile) {
-		return Refusef("%s exists and is not empty, so it belongs to a stack qhost does not lead; "+
-			"move it away or remove it, then try again", dir)
-	}
-	run.dirExists = true
 	return nil
 }
 

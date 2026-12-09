@@ -29,6 +29,9 @@ type Stack struct {
 	// Conflict, when set, is asked before an install changes anything; an error refuses the install, for a tool of
 	// the same kind that runs on the host already and that qhost does not touch.
 	Conflict func() error
+	// Keep names the entries of the stack folder, besides secrets.env, that stay when the stack is removed because they
+	// are data of the stack or files written for it later, and that a new install of the stack may find there.
+	Keep []string
 }
 
 // stackFileName is the form of a file name of a stack: no path and no leading dot, so nothing of Git or of the

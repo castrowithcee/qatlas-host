@@ -993,7 +993,7 @@ func (m *Model) screenZones() []kittui.FocusZone {
 		return []kittui.FocusZone{kittui.ZoneForm}
 	case m.area == areaControl && m.ctl.open:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneDetail}
-	case m.area == areaOverview, m.area == areaNetwork, m.area == areaSoftware, m.area == areaControl:
+	case m.area == areaOverview, m.area == areaNetwork, m.area == areaControl:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
 	case m.clogShown(), m.doctorShown():
 	case m.area == areaDetail && m.pick == nil:

@@ -4,19 +4,22 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"regexp"
 	"slices"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 )
 
 // stackService lets the Stack block of the recipe actions reach the deploy service of the system engine.
 type stackService struct{}
 
-func init() { hostchange.SetStackService(stackService{}) }
+func init() {
+	hostchange.SetStackService(stackService{})
+	hostchange.SetRouteGateway(routes.ProxyGateway)
+}
 
 func stackCall(ctx context.Context, limit time.Duration, command string, args, result any) error {
 	err := callFor(ctx, limit, serviceEndpoint(), command, args, result)
@@ -59,12 +62,10 @@ func (stackService) Changed(ctx context.Context, root string, files []string) ([
 	return out, nil
 }
 
-// fullCommitID is the form of the head that source.commit takes.
-var fullCommitID = regexp.MustCompile(`^[0-9a-f]{40,64}$`)
-
-// Commit commits the changed ones of the files, as the person behind sudo; with none changed it does nothing. A
-// source that was bound a moment ago has no head in the list until the service has read it, so the call waits for
-// one, and asks again when the head moved meanwhile.
+// Commit commits the changed ones of the files, as the person behind sudo; with none changed it does nothing. The
+// head it commits at is the one the working copy has now, read through repo.fetch: the head of the source list is
+// the one of the last poll, which a commit made with git outside the service leaves behind for a whole interval.
+// It asks again when the head moved meanwhile.
 func (s stackService) Commit(ctx context.Context, root string, files []string) error {
 	return whenReady(ctx, func() error {
 		src, err := s.source(ctx, root)
@@ -74,14 +75,15 @@ func (s stackService) Commit(ctx context.Context, root string, files []string) e
 		if src == nil {
 			return fmt.Errorf("%s is not a source of the deploy service", root)
 		}
+		var head control.RepoFetchResult
+		if err := stackCall(ctx, client.CallTimeout, control.RepoFetchCommand, control.RepoFetchArgs{Dir: root}, &head); err != nil {
+			return err
+		}
 		want, err := s.Changed(ctx, root, files)
 		if err != nil || len(want) == 0 {
 			return err
 		}
-		if !fullCommitID.MatchString(src.Head) {
-			return control.NewError(control.CodeBusy, "the deploy service has not read the head of "+root+" yet")
-		}
-		a := control.SourceCommitArgs{Path: root, Files: want, Head: src.Head, SudoUID: uint32(changeEnv.sudoUID())}
+		a := control.SourceCommitArgs{Path: root, Files: want, Head: head.Head, SudoUID: uint32(changeEnv.sudoUID())}
 		return stackCall(ctx, remoteCallLimit, control.SourceCommitCommand, a, &control.SourceCommitResult{})
 	})
 }
@@ -91,14 +93,17 @@ func (stackService) Release(ctx context.Context, root string) error {
 	return stackCall(ctx, client.CallTimeout, control.SourceRemoveCommand, control.SourceRemoveArgs{Path: root}, &control.SourceRemoveResult{})
 }
 
-// Stop stops the stack; a stack the service does not know is already not running.
+// Stop stops the stack; a stack the service does not know is already not running. It waits for a run that is
+// active, such as the one a commit of the routes starts.
 func (stackService) Stop(ctx context.Context, name string) error {
-	err := stackCall(ctx, control.StackActionTimeout, control.StackStopCommand, control.StackActionArgs{Stack: name}, &control.StackActionResult{})
-	var remote *control.Error
-	if errors.As(err, &remote) && remote.Code == control.CodeNoSuchStack {
-		return nil
-	}
-	return err
+	return whenReady(ctx, func() error {
+		err := stackCall(ctx, control.StackActionTimeout, control.StackStopCommand, control.StackActionArgs{Stack: name}, &control.StackActionResult{})
+		var remote *control.Error
+		if errors.As(err, &remote) && remote.Code == control.CodeNoSuchStack {
+			return nil
+		}
+		return err
+	})
 }
 
 // stackRetryEvery and stackRetryFor bound how long a call that needs the stack waits for its first run: right after
@@ -138,4 +143,12 @@ func (stackService) Deploy(ctx context.Context, stack string) error {
 	return whenReady(ctx, func() error {
 		return stackCall(ctx, remoteCallLimit, control.DeployCommand, control.DeployArgs{Stack: stack}, &control.DeployResult{})
 	})
+}
+
+// JoinProxyNetwork joins the service to the network of its stack with the proxy, through the command of the
+// service, and says where the join is held.
+func (stackService) JoinProxyNetwork(ctx context.Context, stack, service string) (string, error) {
+	var res control.StackNetworkResult
+	err := stackCall(ctx, client.CallTimeout, control.StackNetworkJoinCommand, control.StackNetworkArgs{Stack: stack, Service: service}, &res)
+	return res.State, err
 }
