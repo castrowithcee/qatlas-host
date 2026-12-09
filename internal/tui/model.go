@@ -216,7 +216,7 @@ type Model struct {
 	autoSrc    func(context.Context) (pkgmgr.AutoUpdates, error) // the automatic updates of the host; nil reads the real ones
 	rebootSrc  func() (pkgmgr.Reboot, error)                     // whether the host needs a restart, for the Overview; nil in tests
 	reboot     rebootState
-	sec        securityState // the SSH settings of the Security area
+	sec        securityState // the pages of the Security area
 	alerts     alertState    // the failed services and the kills for lack of memory for the Overview
 	ts         tailscaleState
 	human      func() int
@@ -269,7 +269,7 @@ func newModel(c config) (*Model, error) {
 	}
 	m := &Model{ctx: c.ctx, backend: c.backend, folders: c.folders, deploy: c.deploy, keys: keys, text: text, lang: c.lang,
 		prefs: c.prefs, savePrefs: c.savePrefs,
-		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaOverview,
+		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaOverview, sec: securityState{page: secSSH},
 		tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]stackRow{},
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
@@ -925,7 +925,7 @@ func (m *Model) reloadAll() tea.Cmd {
 	case m.area == areaNetwork:
 		cmds = append(cmds, m.readTailscale())
 	case m.area == areaSecurity:
-		cmds = append(cmds, m.readSSH())
+		cmds = append(cmds, m.readSecurity())
 	case m.area == areaRuns && m.log.open && !m.log.busy:
 		m.log.busy = true
 		cmds = append(cmds, m.readLog())
@@ -979,7 +979,7 @@ func (m *Model) screenZones() []kittui.FocusZone {
 		return m.set.form.pageZones()
 	case m.formShown():
 		return []kittui.FocusZone{kittui.ZoneForm}
-	case m.area == areaOverview, m.area == areaSecurity, m.area == areaNetwork:
+	case m.area == areaOverview, m.area == areaNetwork:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
 	case m.clogShown(), m.doctorShown():
 	case m.area == areaDetail && m.pick == nil:
@@ -1379,6 +1379,8 @@ func (m *Model) activeTab() kittui.TabID {
 		return kittui.TabID(areaStacks)
 	case areaSettings:
 		return kittui.TabID(m.set.page)
+	case areaSecurity:
+		return kittui.TabID(m.sec.page)
 	case areaOverview:
 		return ""
 	}

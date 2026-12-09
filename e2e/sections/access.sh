@@ -1,5 +1,7 @@
 #!/bin/sh
-# Section access: the action log of the deploy service, standing grants and the proposal of a grant.
+# Section access: the action log of the deploy service, standing grants and the proposal of a grant. qhost host
+# firewall names the firewall of the host and lists a port that a container publishes with its engine, for root and for
+# the administrator without sudo.
 # Needs deploy: demo-stack and demo-cache deployed and running.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -151,4 +153,33 @@ scenario_grant_proposal() {
 	printf '%s' "$out" | grep -q -- '--kind grant-remove' || fail "the refusal does not name the kind grant-remove: $out"
 	as_admin "rm -rf $gp_dir"
 	log "scenario: $gp_id was approved as the grant $grant_id and e2e-grantee restarted demo-stack without sudo until its removal was approved"
+}
+
+# scenario_firewall_ports proves qhost host firewall on the simulated host: it names a firewall kind (none is a valid
+# answer, the image installs no ufw) and lists the port a container publishes with the origin container and its
+# engine, for root and for the administrator without sudo, and the text output names the container as well. The
+# container is removed before the answers are checked, so a failed check leaves nothing behind.
+scenario_firewall_ports() {
+	step 'host firewall names the firewall and the port a container publishes'
+	image=registry.$domain/demo/app:1.0.0
+	fw_ct=$prefix-fw-port fw_port=18081
+	docker exec "$host" docker rm -f "$fw_ct" >/dev/null 2>&1 || true
+	docker exec "$host" docker run -d --name "$fw_ct" -p "$fw_port:8080" "$image" >/dev/null || fail 'cannot start the container that publishes a port'
+	root_rc=0 admin_rc=0 text_rc=0
+	root_json=$(qd --output json host firewall) || root_rc=$?
+	admin_json=$(as_admin 'qhost --output json host firewall 2>&1') || admin_rc=$?
+	text_out=$(qd host firewall) || text_rc=$?
+	docker exec "$host" docker rm -f "$fw_ct" >/dev/null 2>&1
+
+	[ "$root_rc" -eq 0 ] || fail "host firewall as root failed: $root_json"
+	[ "$admin_rc" -eq 0 ] || fail "host firewall without sudo failed: $admin_json"
+	[ "$text_rc" -eq 0 ] || fail "host firewall (text) failed: $text_out"
+	for json in "$root_json" "$admin_json"; do
+		printf '%s' "$json" | jq -e '.kind | IN("ufw", "firewalld", "nftables", "iptables", "plesk", "none")' >/dev/null || fail "host firewall names no firewall kind: $json"
+		printf '%s' "$json" | jq -e --arg c "$fw_ct" --argjson p "$fw_port" \
+			'[.ports[] | select(.port == $p and .origin == "container" and .container == $c and .engine == "system")] | length >= 1' >/dev/null ||
+			fail "host firewall does not list the port $fw_port of $fw_ct with the origin container: $json"
+	done
+	printf '%s' "$text_out" | grep -q "$fw_port/tcp .*container $fw_ct (system)" || fail "the text of host firewall does not name $fw_ct: $text_out"
+	log "scenario: host firewall named $(printf '%s' "$root_json" | jq -r .kind) and listed the port $fw_port of $fw_ct as a container port, as root and as the administrator"
 }
