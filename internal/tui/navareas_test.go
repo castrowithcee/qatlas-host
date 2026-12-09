@@ -43,7 +43,7 @@ func TestTheTabLineShowsTheAreasInTheirOrder(t *testing.T) {
 // pagePlaces are the pages of the interface by the area and sub-tab they stand under.
 var pagePlaces = map[kittui.AreaID][]kittui.TabID{
 	areaHost:       {"users", "groups", "folders", "proposals", "changes", "log", "updates", "stations", "services"},
-	areaMonitoring: {"logs"},
+	areaMonitoring: {"logs", "resources"},
 	areaDeployment: {"stacks", "runs", "containers", "proposals", "credentials", "window", "notifications", "webhooks",
 		"backups"},
 	areaPlatform: {"general", "schedule", "hostnotifications", "storage", "areas"},
