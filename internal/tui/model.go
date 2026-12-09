@@ -78,6 +78,9 @@ type config struct {
 	hostLog HostLog
 	// hostStations reads the control stations of the host service; nil when the interface cannot reach it.
 	hostStations HostStations
+	// hosts reads the coupled hosts of the control station; controlArea reads the choice of the purpose area control.
+	hosts       HostsReader
+	controlArea func() bool
 	// hostProps reads the proposals of the host service; nil when the interface cannot reach it.
 	hostProps HostProposals
 	// doctor runs the checks of the findings view; nil when the interface has none.
@@ -227,6 +230,9 @@ type Model struct {
 	hostLog HostLog
 	// hostStations reads the control stations of the host service; nil when the interface cannot reach it.
 	hostStations HostStations
+	// The Control area: its hosts are read through hosts.
+	hosts HostsReader
+	ctl   controlState
 	// hostProps reads the proposals of the host service; nil when the interface cannot reach it.
 	hostProps HostProposals
 	orders    OpenOrders  // reads the changes that wait for a confirmation
@@ -277,7 +283,7 @@ func newModel(c config) (*Model, error) {
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
-		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, orders: c.orders}
+		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, hosts: c.hosts, ctl: controlState{areaSrc: c.controlArea}, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, orders: c.orders}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}
@@ -288,16 +294,7 @@ func newModel(c config) (*Model, error) {
 		m.now = time.Now
 	}
 	m.startArea(c.start)
-	if m.list, err = m.newStackList(text); err != nil {
-		return nil, err
-	}
-	if m.runsList, err = m.newRunsList(text); err != nil {
-		return nil, err
-	}
-	if m.ctList, err = m.newContainerList(text); err != nil {
-		return nil, err
-	}
-	if m.propList, err = m.newProposalList(text); err != nil {
+	if err = m.newLists(text); err != nil {
 		return nil, err
 	}
 	if m.set, err = newSettings(keys, text); err != nil {
@@ -358,6 +355,9 @@ func (m *Model) Init() tea.Cmd {
 	}
 	if m.area == areaSecurity {
 		cmds = append(cmds, m.showSecurity())
+	}
+	if m.area == areaControl {
+		cmds = append(cmds, m.showControl())
 	}
 	if m.themes.AsksTerminalColors(m.theme, m.profile) {
 		cmds = append(cmds, tea.RequestForegroundColor, tea.RequestBackgroundColor)
@@ -647,22 +647,13 @@ func (m *Model) typed(msg tea.KeyPressMsg) (cmd tea.Cmd, handled bool) {
 		return m.settingsTyped(msg)
 	case m.area == areaSystem:
 		return m.systemTyped(msg)
-	case m.area == areaContainers && !m.ctv.open:
-		open, handled := m.ctUpdate(msg)
-		return m.openContainer(open), handled
 	case m.area == areaDetail && m.pick != nil:
 		open, handled := m.pick.list.Update(msg)
 		return m.picked(open), handled
 	case m.area == areaRuns && m.log.open:
 		return nil, m.log.view.Update(msg)
-	case m.area == areaRuns:
-		open, handled := m.runsList.Update(msg)
-		return m.openLog(open), handled
-	case m.area == areaProposals && !m.pv.open:
-		open, handled := m.propList.Update(msg)
-		return m.openProposal(open), handled
 	}
-	return nil, false
+	return m.listTyped(msg)
 }
 
 func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
@@ -808,6 +799,9 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 				}
 				m.back(m.propList, msg)
 				return nil
+			case areaControl:
+				m.controlBack(msg)
+				return nil
 			}
 		}
 		if m.area == areaDetail && m.pick == nil {
@@ -824,6 +818,10 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 				return nil
 			}
 			m.ctv.top = scrolled(m.ctv.top, m.ctv.total, m.ctv.rows, id)
+			return nil
+		}
+		if m.area == areaControl && m.ctl.open {
+			m.controlScroll(id)
 			return nil
 		}
 		if m.area == areaProposals && m.pv.open {
@@ -856,6 +854,10 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		open, handled := m.propList.Update(msg)
 		m.topEdge(handled, msg)
 		return m.openProposal(open)
+	case m.area == areaControl && !m.ctl.open:
+		open, handled := m.ctl.list.Update(msg)
+		m.topEdge(handled, msg)
+		return m.openHost(open)
 	case m.area == areaSettings && m.focus() != kittui.ZoneTabs && m.focus() != kittui.ZoneSubtabs:
 		cmd, handled := m.settingsTyped(msg)
 		m.topEdge(handled, msg)
@@ -930,7 +932,7 @@ func (m *Model) reloadAll() tea.Cmd {
 	case m.area == areaProposals && m.pv.open:
 		cmds = append(cmds, m.readProposal())
 	}
-	return tea.Batch(cmds...)
+	return tea.Batch(append(cmds, m.reloadPlain())...)
 }
 
 // enter shows an area and starts what that area reads on its own.
@@ -950,6 +952,11 @@ func (m *Model) enter(area kittui.AreaID) tea.Cmd {
 	}
 	m.area, m.ov.from = area, ""
 	m.set.keyOpen, m.set.keyFor = false, ""
+	return m.readArea(area)
+}
+
+// readArea starts what an area reads on its own when it is shown.
+func (m *Model) readArea(area kittui.AreaID) tea.Cmd {
 	switch area {
 	case areaDetail:
 		return tea.Batch(m.loadDetail(false), m.readContainers())
@@ -965,6 +972,9 @@ func (m *Model) enter(area kittui.AreaID) tea.Cmd {
 		return m.showSecurity()
 	case areaNetwork, areaBackups, areaSoftware:
 		return m.readOwnArea()
+	case areaControl:
+		m.closeHost()
+		return m.showControl()
 	}
 	return nil
 }
@@ -977,7 +987,9 @@ func (m *Model) zones() []kittui.FocusZone {
 		return m.set.form.pageZones()
 	case m.formShown():
 		return []kittui.FocusZone{kittui.ZoneForm}
-	case m.area == areaOverview, m.area == areaNetwork, m.area == areaBackups, m.area == areaSoftware:
+	case m.area == areaControl && m.ctl.open:
+		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneDetail}
+	case m.area == areaOverview, m.area == areaNetwork, m.area == areaBackups, m.area == areaSoftware, m.area == areaControl:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
 	case m.clogShown(), m.doctorShown():
 	case m.area == areaDetail && m.pick == nil:
@@ -1003,7 +1015,7 @@ func (m *Model) focus() kittui.FocusZone {
 // setZone moves the focus; a list shows its marked row as focused only outside the tab and sub-tab lines.
 func (m *Model) setZone(z kittui.FocusZone) {
 	m.zone = z
-	lists := append(m.stackLists(), m.runsList, m.ctList, m.propList)
+	lists := append(m.stackLists(), m.runsList, m.ctList, m.propList, m.ctl.list)
 	if m.set != nil {
 		lists = append(lists, m.set.credList, m.set.notifyList)
 	}
@@ -1108,7 +1120,7 @@ func (m *Model) footer() []kittui.Hint {
 		return m.stacksFooter(common, nav)
 	case m.area == areaSystem:
 		return m.systemFooter(common, nav)
-	case m.area == areaSecurity, m.area == areaBackups:
+	case m.area == areaSecurity, m.area == areaBackups, m.area == areaControl:
 		return m.ownAreaFooter(common, nav)
 	}
 	return m.overviewFooter(common, nav)
@@ -1178,7 +1190,7 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 		Width: m.width, Height: m.height, Product: productName, Icon: icons.logo, Status: m.marks(),
 		Areas: m.frameAreas(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
 		Message: m.message(), Footer: append(m.footer(), m.helpHint()), Bar: m.barActions(),
-		Usage: m.usage.values, FooterRows: m.footerRows(),
+		Usage: m.usage.values, FooterRows: m.footerRows(), Position: m.controlPosition(),
 	}
 	switch {
 	case m.clogShown(), m.doctorShown():
@@ -1233,7 +1245,7 @@ func (m *Model) render() string {
 	}
 	spec := m.frameSpec()
 	room := m.frame().Workspace(spec)
-	scrolls := m.area == areaDetail || m.area == areaContainers && m.ctv.open || m.area == areaProposals && m.pv.open || m.modal != nil && m.modal.sheet()
+	scrolls := m.scrolls()
 	if scrolls && room.Height > 1 {
 		// Probe one row short, so the counter and the scroll position are known before the footer is sized.
 		m.workspace(room.Width, room.Height-1)

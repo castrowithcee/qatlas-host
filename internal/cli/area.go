@@ -22,12 +22,13 @@ var (
 	areaFile = func() string { return areas.FilePath }
 )
 
-const areaLong = "A purpose area is a part of qhost that only some hosts need. Today there is one: deploy, which covers the\n" +
-	"stacks, runs, containers and the settings of the deploy service instances. Switching an area off only hides it\n" +
-	"in the interface; no service is stopped, nothing is removed, and a deploy service that stays set up keeps\n" +
-	"deploying on its schedule. Switching it on shows it again; for deploy on a host without a deploy service it\n" +
-	"names the setup, 'sudo qhost deploy-service setup'. Without a choice, deploy is on when a deploy service or an\n" +
-	"instance for a rootless engine is set up, else off. The choice is the file " + areas.FilePath + ", readable by\n" +
+const areaLong = "A purpose area is a part of qhost that only some hosts need. There are two: deploy, which covers the stacks,\n" +
+	"runs, containers and the settings of the deploy service instances, and control, the control station that shows\n" +
+	"the hosts this host is coupled to. Switching an area off only hides it in the interface; no service is stopped,\n" +
+	"nothing is removed, and a deploy service that stays set up keeps deploying on its schedule. Switching it on\n" +
+	"shows it again; for deploy on a host without a deploy service it names the setup, 'sudo qhost deploy-service\n" +
+	"setup'. Without a choice, deploy is on when a deploy service or an instance for a rootless engine is set up,\n" +
+	"else off; control is never detected and is on only after 'sudo qhost area on control'. The choice is the file " + areas.FilePath + ", readable by\n" +
 	"the host service and the administrators in the group qhost. on and off need sudo; show needs none. A file that\n" +
 	"cannot be used (an unknown format number or damaged content) is never overwritten. See 'qhost help areas'."
 
@@ -46,7 +47,7 @@ func newAreaCommand(program *cobracli.Program) *cobra.Command {
 		group.AddCommand(&cobra.Command{
 			Use:       c.name + " <area>",
 			Short:     c.short,
-			Long:      c.short + ". The area is deploy. The command writes " + areas.FilePath + " and needs sudo.",
+			Long:      c.short + ". The area is deploy or control. The command writes " + areas.FilePath + " and needs sudo.",
 			Args:      cobra.MatchAll(cobra.ExactArgs(1), cobra.OnlyValidArgs),
 			ValidArgs: areas.Known,
 			RunE: func(c *cobra.Command, args []string) error {
@@ -86,7 +87,7 @@ type AreaState struct {
 	Warning string
 }
 
-// areaPresent reports whether the host has what the area is about; only deploy exists.
+// areaPresent reports whether the host has what the area is about; only deploy is detected, control never.
 func areaPresent(area string) func() bool {
 	return func() bool { return area == areas.Deploy && deployPresent() }
 }

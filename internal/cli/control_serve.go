@@ -42,11 +42,12 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"ends the access of a station at once, also for a session that is open. invite and remove need sudo and are\n" +
 			"changes of the host with the sentence, the commands, a confirmation, the journal and undo of 'qhost host\n" +
 			"apply' (actions control.invite and control.remove). redeem is the other side: it takes the token of another host,\n" +
-			"checks its host key against the token and couples this host to it (needs sudo). See 'qhost help host-admin'.",
+			"checks its host key against the token and couples this host to it (needs sudo). hosts shows the coupled hosts with the\n" +
+			"latest result of the host service (state, version, load) while the purpose area control is on. See 'qhost help host-admin'.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(newControlListCommand(program, state), newControlRemoveCommand(program, state, secrets),
-		newControlInviteCommand(program, state, secrets), newControlPairCommand(), newControlRedeemCommand(program, state, secrets))
+		newControlInviteCommand(program, state, secrets), newControlPairCommand(), newControlRedeemCommand(program, state, secrets), newControlHostsCommand(program, state))
 	group.AddCommand(&cobra.Command{
 		Use:    "serve <station-id>",
 		Short:  "Answer the read questions of a control station as JSON lines on standard input and output",
