@@ -112,7 +112,7 @@ rt_cleanup() {
 		docker exec "$host" docker network rm "qhost-proxy-$name" >/dev/null 2>&1 || true
 	done
 	qd --output json source remove /srv/qhost/stacks --yes >/dev/null 2>&1 || true
-	docker exec "$host" rm -rf /srv/qhost
+	docker exec "$host" rm -rf /srv/qhost /etc/qhost/recipes.json
 	if [ -e "$rt_dropin_saved" ]; then
 		docker exec -i "$host" sh -c "cat >'$rt_dropin'" <"$rt_dropin_saved" || fail 'cannot put the stack folders drop-in back'
 	else
