@@ -18,7 +18,7 @@ import (
 
 // Host > Log shows the action log of the host service, newest first, under the result of the check of its chain
 // of hashes. Administrators in the group qhost read it without sudo. Every request to the host service is an entry
-// of this log itself, so it is read when the page opens for the first time, after a change made from here and on r,
+// of this log itself, so it is read when the page opens for the first time, after a change made from here and on R,
 // never on a timer.
 
 // HostLog reads the action log of the host service.

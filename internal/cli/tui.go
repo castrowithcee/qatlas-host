@@ -72,7 +72,7 @@ func newTUICommand() *cobra.Command {
 			"this device), Schedule, Host channels, Storage and Areas. Host lists the users and groups of the host,\n" +
 			"its latest changes and the action log of the host service and of each deploy service (H chooses the\n" +
 			"service, W saves its entries).\n" +
-			"? opens the help, r reads the service again, q quits. 'qhost' without a command at a terminal opens it too.\n\n" +
+			"? opens the help, R reads the service again, q quits. 'qhost' without a command at a terminal opens it too.\n\n" +
 			"The sub-tabs of an area are a second line under the tab line. From the tab line, down leads to it, and\n" +
 			"there left and right choose the sub-tab with wrap-around and show its content at once; down, enter or\n" +
 			"tab lead into the content, and up in its first row or field, at the top of a text, or esc lead back to\n" +
@@ -117,13 +117,13 @@ func newTUICommand() *cobra.Command {
 			"goes into a command line. Changes of root, of system accounts, of system groups and of system paths and\n" +
 			"every rename of a group ask in red (see qhost help host-tui).\n\n" +
 			"Changes lists the latest changes of the host from the journal, which only root can read: started with\n" +
-			"sudo the interface reads it on its own, otherwise r reads it through sudo qhost host journal. enter on a\n" +
+			"sudo the interface reads it on its own, otherwise R reads it through sudo qhost host journal. enter on a\n" +
 			"change asks to undo it with the sentence and the exact commands, and y runs sudo qhost host undo; a change\n" +
 			"that cannot be undone says why instead. Proposals lists the proposals of administrators for the host, shows\n" +
 			"the sentence, the exact commands and a proposed key, marks Docker rights and changes of root, system\n" +
 			"accounts, groups and paths in red, and A approves through sudo qhost host apply --proposal, N rejects.\n" +
 			"Log shows the action log of the host service with the result of\n" +
-			"the check of its chain of hashes; it is read when the page opens for the first time, after a change and on r.\n\n" +
+			"the check of its chain of hashes; it is read when the page opens for the first time, after a change and on R.\n\n" +
 			"The mouse works too: click a tab, a key in the header or footer, or a row, and turn the wheel to scroll.\n" +
 			"A click does what the key does, so every action still asks first. The mouse is on by default; with it\n" +
 			"on, hold Shift to select text. Platform > General switches it off.\n\n" +

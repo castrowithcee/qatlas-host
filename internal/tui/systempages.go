@@ -55,7 +55,7 @@ func (m *Model) groupAction(id kittui.ActionID) func() tea.Cmd {
 
 // showSystemPage starts what the page shown reads on its own. The action log is read when its page opens for the
 // first time and when the host was changed from here since. The journal is read on its own only by an interface
-// that runs as root, where no password is asked; otherwise r reads it.
+// that runs as root, where no password is asked; otherwise R reads it.
 func (m *Model) showSystemPage() tea.Cmd {
 	s := m.sys
 	switch s.page {
@@ -111,7 +111,7 @@ func (m *Model) showHostLog() tea.Cmd {
 	return nil
 }
 
-// reloadSystemPage reads what the page shown holds beyond the accounts, as on r.
+// reloadSystemPage reads what the page shown holds beyond the accounts, as on R.
 func (m *Model) reloadSystemPage() tea.Cmd {
 	switch m.sys.page {
 	case pageChanges:
