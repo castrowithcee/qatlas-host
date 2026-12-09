@@ -2,7 +2,7 @@
    Übersicht  [Host]  Sicherheit   Backups   Software   Deployment   Plattform  
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
 ────────────────────────────────────────────────────────────────────────────────
-                                [ p mit Host koppeln ] [ n Leitstelle einladen ]
+       [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
   Keine Leitstelle eingerichtet. Eine Leitstelle darf diesem Host über SSH nur  
   lesende Fragen stellen. Drücke n, um eine einzuladen: Dieser Host erzeugt ein 
   Token, das die andere Maschine zum Koppeln einfügt, oder drücke p, um diesen  

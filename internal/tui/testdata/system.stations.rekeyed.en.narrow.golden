@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   Overview  [Host]  Security   Backups   Software   Deployment   Platform      
+  Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
+────────────────────────────────────────────────────────────────────────────────
+      [ d remove ] [ u replace key ] [ p pair with a host ] [ n invite station ]
+  STATIO╔═ Host ═══════════════════════════════════════════════════════╗        
+  ──────║ Key replaced                                                 ║────────
+> office║                                                              ║09:30:00
+  lab   ║ The new key is on 1 of 3 coupled hosts.                      ║        
+        ║                                                              ║        
+        ║ 2 hosts still accept only the older key, which this host     ║        
+        ║ keeps for them:                                              ║        
+        ║                                                              ║        
+        ║ db.example.org:2222 (station office): No connection to the   ║        
+        ║ host.                                                        ║        
+        ║ Next step: It is moved at its next contact while the purpose ║        
+        ║ area control is on, or by the next replacement of the key.   ║        
+        ║                                                              ║        
+        ║ lines 1-10 of 20                                             ║        
+        ║                                                              ║        
+        ║ [ enter close ]                                              ║        
+        ║ n/esc/enter close                                            ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+? help  k actions                                                            1/2

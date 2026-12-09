@@ -1,11 +1,11 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   ‹+3 Backups Software Deployment[Leitstelle]Plattform  
 ────────────────────────────────────────────────────────
-  HOST                 ZUSTAND                          
+  HOST                 ZUSTAND           SCHLÜSSELTAUSCH
   ──────────────────────────────────────────────────────
-> web.example.org      erreichbar                       
-  db.example.org:2222  nicht erreichbar: Host-Key geänd…
-  new.example.org      noch nicht abgefragt             
+> web.example.org      erreichbar        -              
+  db.example.org:2222  nicht erreichba…  -              
+  new.example.org      noch nicht abge…  -              
                                                         
                                                         
                                                         

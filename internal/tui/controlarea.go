@@ -70,7 +70,13 @@ func newHostList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, err
 		return kittui.StyleWarn
 	}
 	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
-		{Title: textColCtlHost}, {Title: textColCtlState, Tone: tone}, {Title: textColCtlVersion, Optional: true},
+		{Title: textColCtlHost}, {Title: textColCtlState, Tone: tone},
+		{Title: textColCtlKeySwap, Tone: func(cell string) kittui.TextStyle {
+			if cell == text.Lookup(textCtlSwapOpen) {
+				return kittui.StyleWarn
+			}
+			return kittui.StyleText
+		}}, {Title: textColCtlVersion, Optional: true},
 		{Title: textColCtlCPU, Optional: true, Right: true}, {Title: textColCtlMemory, Optional: true, Right: true},
 		{Title: textColCtlDisk, Optional: true, Right: true}, {Title: textColCtlChecked, Optional: true},
 		{Title: textColCtlAlerts, Optional: true, Dimmed: true}, {Title: textColCtlBackup, Optional: true, Dimmed: true},
@@ -213,7 +219,11 @@ func (m *Model) fillHosts(hosts []control.HostEntry) {
 		if h.Usage.Available {
 			cpu, mem, disk = usedShares(h.Usage.Value, none)
 		}
-		items[i] = kittui.ListItem{ID: id, Cells: []string{kittui.Escape(h.Name), m.controlWord(h), version, cpu, mem, disk, m.controlChecked(h), na, na, na}}
+		swap := none
+		if h.KeySwapOpen {
+			swap = t.Lookup(textCtlSwapOpen)
+		}
+		items[i] = kittui.ListItem{ID: id, Cells: []string{kittui.Escape(h.Name), m.controlWord(h), swap, version, cpu, mem, disk, m.controlChecked(h), na, na, na}}
 		c.byID[id] = h
 	}
 	if err := c.list.SetItems(items); err != nil {
@@ -257,6 +267,12 @@ func (m *Model) controlView(width, height int) string {
 		head = m.wrapped(detailMargin, kittui.StyleFail, m.controlError(c.err)+" "+t.Lookup(textCtlStale), width)
 	case c.refresh:
 		head = m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlAsking), width)
+	}
+	for _, h := range c.entries {
+		if h.KeySwapOpen {
+			head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlSwapList), width)...)
+			break
+		}
 	}
 	if len(head) > 0 {
 		head = append(head, "")

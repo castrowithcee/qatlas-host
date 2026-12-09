@@ -1,0 +1,20 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+3 Backups Software Deployment[Leitstelle]Plattform  
+────────────────────────────────────────────────────────
+  Schlüsseltausch offen: Ein Host nimmt noch nur einen  
+  älteren Schlüssel dieser Leitstelle an. Er wird beim  
+  nächsten Kontakt nachgezogen, solange der Zweckbereich
+  Leitstelle an ist, oder beim nächsten Tausch des      
+  Schlüssels unter Host > Leitstellen.                  
+                                                        
+  HOST                 ZUSTAND           SCHLÜSSELTAUSCH
+  ──────────────────────────────────────────────────────
+> web.example.org      erreichbar        offen          
+  db.example.org:2222  nicht erreichba…  -              
+  new.example.org      noch nicht abge…  -              
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+enter Details  / Suchen  q Beenden  ? Hilfe  k Aktionen 

@@ -2,7 +2,7 @@
    Overview  [Host]  Security   Backups   Software   Deployment   Platform      
   Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
 ────────────────────────────────────────────────────────────────────────────────
-                        [ d remove ] [ p pair with a host ] [ n invite station ]
+      [ d remove ] [ u replace key ] [ p pair with a host ] [ n invite station ]
   STATION  ROLE  KEY FINGERPRINT                             LAST ACCESS        
   ──────╔═ Change the host ════════════════════════════════════════════╗────────
 > office║ ⚠ Invite a control station (id: camp, valid for 1h)?         ║09:30:00

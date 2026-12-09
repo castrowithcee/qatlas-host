@@ -1,0 +1,20 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+3 Backups Software Deployment[Control]Platform      
+────────────────────────────────────────────────────────
+  Key swap open: a host still accepts only an older key 
+  of this control station. It is moved at its next      
+  contact while the purpose area control is on, or by   
+  the next replacement of the key under Host > Control  
+  stations.                                             
+                                                        
+  HOST                 STATE                    KEY SWAP
+  ──────────────────────────────────────────────────────
+> web.example.org      reachable                open    
+  db.example.org:2222  unreachable: host key …  -       
+  new.example.org      not checked yet          -       
+                                                        
+  This host logs in to each host in the list over SSH   
+  every 5 minutes with its own key and asks only fixed  
+  read questions: version and load. It changes nothing  
+  on the hosts. Press R to ask them now.                
+enter details  / search  q quit  ? help  k actions      

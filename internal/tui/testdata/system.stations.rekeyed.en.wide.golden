@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ▦ Software   ▤ Deployment   ⚙ Platform                                
+   Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                              [ d remove ] [ u replace key ] [ p pair with a host ] [ n invite station ]
+  STATION  ROLE  KEY FINGERPRINT                                     LAST ACCESS                                        
+  ──────────────────────────────────────────────────────────────────────────────────────                                
+> office   read  SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  2026-10-28 09:30:00                                
+  lab      read  SHA256:ZyXw╔═ Host ═══════════════════════════════════════════════════════╗                            
+                            ║ Key replaced                                                 ║                            
+                            ║                                                              ║                            
+                            ║ The new key is on 1 of 3 coupled hosts.                      ║                            
+                            ║                                                              ║                            
+                            ║ 2 hosts still accept only the older key, which this host     ║                            
+                            ║ keeps for them:                                              ║                            
+                            ║                                                              ║                            
+                            ║ db.example.org:2222 (station office): No connection to the   ║                            
+                            ║ host.                                                        ║                            
+                            ║ Next step: It is moved at its next contact while the purpose ║                            
+                            ║ area control is on, or by the next replacement of the key.   ║                            
+                            ║                                                              ║                            
+                            ║ old.example.org (station office): The host refused the swap. ║                            
+                            ║ Next step: The key file there holds the line of this station ║                            
+                            ║ more than once or in another form. An administrator of that  ║                            
+                            ║ host removes the station, then you pair again with a new     ║                            
+                            ║ token.                                                       ║                            
+                            ║                                                              ║                            
+                            ║ If the key is lost or may be in other hands, replacing it    ║                            
+                            ║ does not help, because whoever holds the old key could       ║                            
+                            ║ replace it too. Then remove this control station on every    ║                            
+                            ║ coupled host and pair again with a new token from each.      ║                            
+                            ║                                                              ║                            
+                            ║ [ enter close ]                                              ║                            
+                            ║ n/esc/enter close                                            ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? help  k actions                                                                                                    1/2

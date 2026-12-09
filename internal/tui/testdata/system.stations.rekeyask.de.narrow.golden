@@ -1,0 +1,24 @@
+◆ qhost                                             ⠋ Lauf web-shop 0:42  v1.2.3
+   Übersicht  [Host]  Sicherheit   Backups   Software   Deployment   Plattform  
+  ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
+────────────────────────────────────────────────────────────────────────────────
+       [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
+  ⚠ Den Schlüssel dieses Hosts als Leitstelle auf jedem gekoppelten Host        
+    ersetzen?                                                                   
+                                                                                
+  Dieser Host erzeugt einen neuen Schlüssel und speichert ihn zuerst, den alten 
+  behält er. Dann meldet er sich bei jedem gekoppelten Host mit dem alten       
+  Schlüssel über die gewohnte Verbindung an, prüft den Host-Schlüssel gegen die 
+  Kopplung und sendet den öffentlichen Teil des neuen Schlüssels, sonst nichts. 
+  Der Host ersetzt in der Zeile dieser Leitstelle den alten Schlüssel durch den 
+  neuen, und dieser Host bestätigt es, indem er sich mit dem neuen Schlüssel    
+  anmeldet. Ein Host, der nicht erreichbar ist, behält den alten Schlüssel, der 
+  dort weiter gilt, bis er beim nächsten Kontakt nachgezogen wird, solange der  
+  Zweckbereich Leitstelle an ist, oder beim nächsten Tausch. Ein neues Token ist
+  nicht nötig. Hängt ein Host, kann das mehrere Minuten dauern.                 
+  Bei Verlust des Schlüssels oder Verdacht auf fremde Hände hilft der Tausch    
+  nicht, denn wer den alten Schlüssel hat, könnte ihn ebenfalls tauschen.       
+  Entferne dann diese Leitstelle auf jedem gekoppelten Host und koppele jeden   
+  mit einem neuen Token neu.                                                    
+  $ sudo qhost control rekey --confirm --output json                            
+y ja, mit sudo  n/esc/enter abbrechen  k Aktionen                               

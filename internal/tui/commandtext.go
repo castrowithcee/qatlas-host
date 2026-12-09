@@ -75,6 +75,7 @@ var commandRows = []commandRow{
 	{actApprove, areaProposals, "approve", "Approve the open proposal", "freigeben|approve", "Den geöffneten Vorschlag freigeben"},
 	{actReject, areaProposals, "reject", "Reject the open proposal", "ablehnen|reject", "Den geöffneten Vorschlag ablehnen"},
 	{actPair, areaHost, "pair|pair with host", "Pair this host with another host by a token", "koppeln|mit host koppeln|pair", "Diesen Host mit einem anderen Host per Token koppeln"},
+	{actStationRekey, areaHost, "replace key", "Replace the key of this host as a control station on every coupled host", "schlüssel ersetzen|replace key", "Den Schlüssel dieses Hosts als Leitstelle auf jedem gekoppelten Host ersetzen"},
 	{actInstance, areaDeployment, "instance", "Choose the deploy service whose settings are shown", "instanz|instance", "Den Deploy-Dienst wählen, dessen Einstellungen gezeigt werden"},
 	{actVault, areaPlatform, "vault", "Set up, open or change the vault of the host credentials", "tresor|vault", "Den Tresor der Host-Zugangsdaten einrichten, öffnen oder ändern"},
 	{actHookAdd, areaDetail, "add hook", "Add a webhook for the stack", "hook anlegen|add hook", "Einen Webhook für den Stack anlegen"},

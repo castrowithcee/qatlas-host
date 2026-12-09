@@ -1,11 +1,11 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ▦ Software   ▤ Deployment  [⌖ Control]  ⚙ Platform                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  HOST                 STATE                          VERSION   CPU  MEMORY  DISK /  CHECKED              ALERTS        
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> web.example.org      reachable                      v1.4.0   12 %    25 %    40 %  2026-10-28 09:30:00  not available 
-  db.example.org:2222  unreachable: host key changed  -           -       -       -  2026-10-28 09:30:00  not available 
-  new.example.org      not checked yet                -           -       -       -  never                not available 
+  HOST                 STATE                          KEY SWAP  VERSION   CPU  MEMORY  DISK /  CHECKED                  
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────      
+> web.example.org      reachable                      -         v1.4.0   12 %    25 %    40 %  2026-10-28 09:30:00      
+  db.example.org:2222  unreachable: host key changed  -         -           -       -       -  2026-10-28 09:30:00      
+  new.example.org      not checked yet                -         -           -       -       -  never                    
                                                                                                                         
                                                                                                                         
                                                                                                                         
