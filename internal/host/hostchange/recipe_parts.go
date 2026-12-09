@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
@@ -29,6 +30,9 @@ const (
 	partState       = "state"
 	partVerify      = "verify"
 )
+
+// unitReadTimeout bounds reading a unit while the undo is built.
+const unitReadTimeout = 30 * time.Second
 
 // noFileState is the journal state of a file part that wrote nothing, so the undo has nothing to put back.
 const noFileState = "{}"
@@ -271,7 +275,7 @@ func (a recipeActions) unitOK(unit string) error {
 }
 
 // serviceUpPart enables and starts the unit. The unit may not exist before the packages are installed, so the
-// capture accepts an absent unit; the undo then turns it off again.
+// capture accepts an absent unit; the undo then turns it off again, unless it is still absent.
 func (a recipeActions) serviceUpPart(unit string) (recipePart, error) {
 	if err := a.unitOK(unit); err != nil {
 		return recipePart{}, err
@@ -375,7 +379,7 @@ func (a recipeActions) inverseService(ps recipePartState) (Plan, error) {
 	if err := a.unitOK(st.Unit); err != nil {
 		return Plan{}, fmt.Errorf("the recorded service cannot be restored: %w", err)
 	}
-	if st.Skip {
+	if st.Skip || (ps.Kind == partServiceUp && st.Absent && a.stillAbsent(st.Unit)) {
 		return Plan{}, nil
 	}
 	argv := serviceBackArgv(ps.Kind == partServiceUp, st)
@@ -383,6 +387,15 @@ func (a recipeActions) inverseService(ps recipePartState) (Plan, error) {
 		return Plan{}, nil
 	}
 	return Plan{Sentence: "Put the service " + st.Unit + " back as it was.", Commands: []Command{{Argv: argv}}}, nil
+}
+
+// stillAbsent says a unit the capture found absent is still not there, as after an install that failed before its
+// packages, so there is nothing to turn off. A unit that cannot be read counts as there.
+func (a recipeActions) stillAbsent(unit string) bool {
+	ctx, cancel := context.WithTimeout(context.Background(), unitReadTimeout)
+	defer cancel()
+	_, err := a.rd.Show(ctx, unit)
+	return errors.Is(err, hostservices.ErrNotFound)
 }
 
 // serviceBackArgv is the command that puts a unit back as the capture saw it, nil when nothing changed. up is

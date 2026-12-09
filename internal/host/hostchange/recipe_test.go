@@ -32,7 +32,7 @@ type recipeWorld struct {
 	installed map[string]string
 	sd        *systemd
 	calls     []string
-	failApt   bool
+	failApt   bool   // the install fails, a removal of what is not there passes as with apt
 	pkgDir    string // a folder the package install creates
 	runner    *Runner
 	recipe    recipe.Recipe
@@ -77,7 +77,7 @@ func slicesContains(s []string, v string) bool {
 }
 
 func (w *recipeWorld) apt(argv []string) error {
-	if w.failApt {
+	if w.failApt && slicesContains(argv, "install") {
 		return errors.New("apt-get: exit status 100")
 	}
 	dash := slicesIndex(argv, "--")
@@ -132,7 +132,7 @@ func demoRecipe(root string) recipe.Recipe {
 	}
 }
 
-func newRecipeWorld(t *testing.T) *recipeWorld {
+func newRecipeWorld(t *testing.T, edit ...func(*recipe.Recipe)) *recipeWorld {
 	t.Helper()
 	dir, err := filepath.EvalSymlinks(t.TempDir())
 	if err != nil {
@@ -151,6 +151,9 @@ func newRecipeWorld(t *testing.T) *recipeWorld {
 
 	w := &recipeWorld{t: t, root: dir, installed: map[string]string{}, sd: &systemd{units: map[string][2]string{}}}
 	w.recipe = demoRecipe(dir)
+	for _, e := range edit {
+		e(&w.recipe)
+	}
 	reg, err := recipe.NewRegistry(w.recipe)
 	if err != nil {
 		t.Fatal(err)
@@ -284,6 +287,39 @@ func TestRecipeFailedInstallIsTakenBack(t *testing.T) {
 	}
 	if w.file("etc/demo-tool.conf") != "" || len(w.installed) != 0 {
 		t.Fatal("a failed install left its file behind")
+	}
+}
+
+func TestRecipeFailedInstallTurnsOffOnlyAUnitThatAppeared(t *testing.T) {
+	// a recipe of packages and a service, on a host with a state file, as the docker recipe on a used host
+	world := func() *recipeWorld {
+		w := newRecipeWorld(t, func(r *recipe.Recipe) {
+			r.Steps = slices.DeleteFunc(r.Steps, func(s recipe.Step) bool { _, ok := s.(recipe.File); return ok })
+		})
+		data, err := recipe.NewState().Marshal()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(recipeStatePath, data, 0o640); err != nil {
+			t.Fatal(err)
+		}
+		return w
+	}
+	disabled := func(w *recipeWorld) bool {
+		return slices.Contains(w.calls, "systemctl disable --now -- "+demoUnit)
+	}
+	w := world()
+	w.failApt = true
+	res, err := w.apply(ActionRecipeInstall, "demo-tool")
+	if err != nil || res.Entry.Result != ResultRestored || disabled(w) {
+		t.Fatalf("failed before the packages: %v %+v %v", err, res.Entry, w.calls)
+	}
+
+	w = world()
+	w.sd.stuck = true
+	res, err = w.apply(ActionRecipeInstall, "demo-tool")
+	if err != nil || res.Entry.Result != ResultRestored || !disabled(w) {
+		t.Fatalf("failed after the packages: %v %+v %v", err, res.Entry, w.calls)
 	}
 }
 
