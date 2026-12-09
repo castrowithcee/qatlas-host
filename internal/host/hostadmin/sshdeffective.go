@@ -27,6 +27,11 @@ func (e SSHEffective) Hardened() bool {
 		e.PermitRootLogin == "no" && e.PubkeyAuthentication == "yes"
 }
 
+// PortChanged reports whether SSH listens elsewhere than on port 22 alone, as after a change of its port.
+func (e SSHEffective) PortChanged() bool {
+	return len(e.Ports) > 0 && !(len(e.Ports) == 1 && e.Ports[0] == 22)
+}
+
 // ParseSSHEffective reads the output of 'sshd -T'; sshd prints each setting once, in lower case.
 func ParseSSHEffective(out []byte) SSHEffective {
 	var e SSHEffective

@@ -104,6 +104,8 @@ func TestProposableActionsPass(t *testing.T) {
 		"recipe configure":                  {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=quiet"}, nil},
 		"recipe remove":                     {hostchange.ActionRecipeRemove, []string{"test-tool"}, nil},
 		"ssh hardening":                     {hostchange.ActionSSHHarden, nil, nil},
+		"ssh port":                          {hostchange.ActionSSHPort, []string{"23456"}, nil},
+		"ssh port finish":                   {hostchange.ActionSSHPortFinish, []string{"23456"}, nil},
 		"firewall open":                     {hostchange.ActionFirewallOpen, []string{"8080", "tcp", "web server of the demo shop"}, nil},
 		"firewall close":                    {hostchange.ActionFirewallClose, []string{"8080", "tcp"}, nil},
 		"firewall for containers":           {hostchange.ActionFirewallContainers, nil, nil},
