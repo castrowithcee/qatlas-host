@@ -61,14 +61,14 @@ func newVPNCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.C
 		Use:   "hub",
 		Short: "Make this host the hub of your own WireGuard network, show it or remove it",
 		Long: "The hub is the host that the devices and hosts of your own WireGuard network connect to, reachable by a DNS name.\n" +
-			"show reads its state without root; setup and remove change the host as root. See 'qhost help vpn'.",
+			"show reads its state without root; setup and remove change the host as root. See 'qhost help vpn-hub'.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	hub.AddCommand(newVPNHubSetupCommand(program, secrets), newVPNHubShowCommand(program), newVPNHubRemoveCommand(program, secrets))
 	cmd := &cobra.Command{
 		Use:               "vpn",
 		Short:             "Your own WireGuard network: its hub",
-		Long:              "The VPN connects your own hosts and devices. Today this host can be its hub. See 'qhost help vpn'.",
+		Long:              "The VPN connects your own hosts and devices. Today this host can be its hub. See 'qhost help vpn-hub'.",
 		PersistentPreRunE: func(_ *cobra.Command, _ []string) error { return hostEnv.requireAdmin() },
 		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
 	}

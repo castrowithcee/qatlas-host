@@ -18,7 +18,7 @@ Behind the question, qhost makes the private key of the hub on this host and kee
 
 With a hub the panel shows **running** or **not running**, the DNS name, network, the address of the hub, the port and whether the interface `qhost0` exists. **not running** means the interface is not up: look at `sudo systemctl status wg-quick@qhost0`. {delete} removes the hub after a question: it stops the interface, deletes the ufw rule, closes the port and deletes the configuration with the private key. That cannot be undone, and a new hub makes a new key that every member has to learn. Forwarding stays on and WireGuard stays installed.
 
-The same on the command line: `qhost vpn hub setup|show|remove`; see `qhost help vpn`.
+The same on the command line: `qhost vpn hub setup|show|remove`; see `qhost help vpn-hub`.
 
 ## Tailscale
 

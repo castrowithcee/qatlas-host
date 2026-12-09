@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(86, helptopics.Topic{Name: "vpn", Short: "Your own WireGuard network: making this host its hub, showing it, removing it", Text: vpnShort, Full: vpnTopic})
+	register(86, helptopics.Topic{Name: "vpn-hub", Short: "Your own WireGuard network: making this host its hub, showing it, removing it", Text: vpnShort, Full: vpnTopic})
 }
 
 const vpnShort = `The VPN connects your own hosts and devices through a WireGuard network that only you run, with no third party. One host is the hub that the others connect to. It is reachable by a DNS name, so a move of the hub to another host does not touch the devices.
