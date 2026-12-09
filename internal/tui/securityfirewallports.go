@@ -19,6 +19,8 @@ import (
 const (
 	formFwOpen  formKind = formRecipe + 1
 	formFwClose formKind = formFwOpen + 1
+	// formFwReason is the form of a firewall that qhost does not lead, see securityfirewallreason.go.
+	formFwReason formKind = formFwClose + 1
 )
 
 const (
@@ -51,6 +53,9 @@ func (m *Model) closablePorts() []firewall.Port {
 }
 
 func (m *Model) firewallHints() []kittui.Hint {
+	if m.sec.page == secFirewall && m.reasonsKept() {
+		return []kittui.Hint{{Action: actEdit, Label: textKeyFwReason, Priority: 3}}
+	}
 	if m.sec.page != secFirewall || !m.firewallLed() {
 		return nil
 	}
@@ -71,6 +76,9 @@ func (m *Model) firewallBarActions() []kittui.BarAction {
 
 // firewallAction is the action of a key on the Firewall page; nil for a key that is none there.
 func (m *Model) firewallAction(id kittui.ActionID) func() tea.Cmd {
+	if id == actEdit && m.reasonsKept() {
+		return func() tea.Cmd { return m.openForm(m.firewallReasonForm()) }
+	}
 	if !m.firewallLed() {
 		return nil
 	}
@@ -145,6 +153,8 @@ func (m *Model) submitFirewall(f *settingsForm, v map[kittui.FieldID]kittui.Form
 			f.problems(kittui.FormProblem{Field: fieldFwReason, Cause: refusal, NextStep: t.Lookup(textFormFix)})
 			return nil
 		}
+	case formFwReason:
+		return m.submitFirewallReason(f, v)
 	default:
 		port, proto, _ := strings.Cut(string(v[fieldFwClose].Choice), "/")
 		a = hostAsk{id: hostchange.ActionFirewallClose, args: []string{port, proto}, danger: true, question: t.Lookup(textAskFwClose, port, proto)}

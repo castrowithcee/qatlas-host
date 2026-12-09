@@ -269,6 +269,7 @@ func Default() *Registry {
 		func(r *Registry) error { return RegisterAutoUpdateActions(r, DefaultAutoHost()) },
 		func(r *Registry) error { return RegisterSSHActions(r, DefaultSSHHost()) },
 		func(r *Registry) error { return RegisterFirewallActions(r, DefaultFirewallHost()) },
+		func(r *Registry) error { return RegisterFirewallReasonActions(r, DefaultFirewallHost()) },
 		registerBackupActions,
 	} {
 		if err := register(r); err != nil {
