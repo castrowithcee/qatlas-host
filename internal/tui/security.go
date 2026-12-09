@@ -57,7 +57,7 @@ func (m *Model) selectSecurityTab(tab kittui.TabID) tea.Cmd {
 	return m.showSecurity()
 }
 
-// readSecurity reads the page shown again, as on r.
+// readSecurity reads the page shown again, as on R.
 func (m *Model) readSecurity() tea.Cmd {
 	if m.sec.page == secFirewall {
 		return m.reloadFirewall()

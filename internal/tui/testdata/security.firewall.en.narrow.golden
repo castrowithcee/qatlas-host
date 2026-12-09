@@ -12,7 +12,7 @@
   refused), so its container ports are not shown.                               
   Containers of Docker engines without a deploy service are not read.           
   Whether the firewall lets a port through is unknown: its rules can be read as 
-  root only. Press r, qhost shows the exact command, sudo qhost host firewall,  
+  root only. Press R, qhost shows the exact command, sudo qhost host firewall,  
   and runs it only after you confirm. You can run it yourself in another        
   terminal as well. It only reads, nothing is changed.                          
 ╭─ Ports that can be reached ────────────────────────────────────────────── 2 ─╮

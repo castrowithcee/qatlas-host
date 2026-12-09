@@ -34,7 +34,7 @@ func firewallEnglish() map[kittui.TextID]string {
 		textAskFirewall:  "Read the firewall and the ports that can be reached? The rules of the firewall are readable for root only.",
 		textWhatFirewall: "sudo asks for your password. Nothing is changed.",
 		textFwNotRead:    "Not read yet.",
-		textFwNeedRoot: "Whether the firewall lets a port through is unknown: its rules can be read as root only. Press r, qhost shows the exact command, " +
+		textFwNeedRoot: "Whether the firewall lets a port through is unknown: its rules can be read as root only. Press R, qhost shows the exact command, " +
 			"sudo qhost host firewall, and runs it only after you confirm. You can run it yourself in another terminal as well. It only reads, nothing is changed.",
 		textFwFirewall:        "Firewall",
 		textFwControl:         "Who leads it",
@@ -82,7 +82,7 @@ func firewallGerman() map[kittui.TextID]string {
 		textAskFirewall:  "Die Firewall und die erreichbaren Ports lesen? Die Regeln der Firewall darf nur root lesen.",
 		textWhatFirewall: "sudo fragt nach deinem Passwort. Es wird nichts geändert.",
 		textFwNotRead:    "Noch nicht gelesen.",
-		textFwNeedRoot: "Ob die Firewall einen Port durchlässt, ist unbekannt: Ihre Regeln darf nur root lesen. Drücke r, qhost zeigt den genauen Befehl, " +
+		textFwNeedRoot: "Ob die Firewall einen Port durchlässt, ist unbekannt: Ihre Regeln darf nur root lesen. Drücke R, qhost zeigt den genauen Befehl, " +
 			"sudo qhost host firewall, und führt ihn erst nach deiner Bestätigung aus. Du kannst ihn auch selbst in einem anderen Terminal ausführen. Er liest nur, es wird nichts geändert.",
 		textFwFirewall:        "Firewall",
 		textFwControl:         "Wer sie führt",
