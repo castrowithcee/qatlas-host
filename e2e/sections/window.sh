@@ -818,8 +818,8 @@ scenario_tui() {
 	tui_wait 'Deutsch' 10
 	tui_send F2
 	tui_wait 'Die Einstellungen sind gespeichert.' 10
-	# The German main point line drops its icons when it is too wide, so the active area is told by its closing bracket.
-	tui_wait 'Plattform]' 10
+	# The German main point line drops its icons when it is too wide; Übersicht stands in it in German only.
+	tui_wait 'Übersicht' 10
 	tui_send Escape
 	tui_wait 'Zeitplan' 10
 	tui_area deployment/stacks
