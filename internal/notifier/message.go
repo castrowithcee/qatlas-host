@@ -53,6 +53,10 @@ type Event struct {
 	Attempts int
 	// Cause is one of the Cause constants or empty.
 	Cause string
+	// Issue is the finding of EventSecurityAlert and EventSecurityFinding, Report the report of EventSecurityReport.
+	// Time is when the finding was found.
+	Issue  *SecurityFinding
+	Report *SecurityReport
 	// Findings are the containers that were not ready before a rollback, for EventRolledBack and
 	// EventRollbackFailed; FindingsMore counts those left out of the list.
 	Findings     []Finding
@@ -121,6 +125,9 @@ type body struct {
 	Restarted bool   `json:"restarted,omitempty"`
 	Attempts  int    `json:"attempts,omitempty"`
 	Cause     string `json:"cause,omitempty"`
+	// Issue is set on security-alert and security-finding, Report on security-report.
+	Issue  *SecurityFinding `json:"issue,omitempty"`
+	Report *SecurityReport  `json:"report,omitempty"`
 	// The containers that were not ready before a rollback, and how many more were left out.
 	Findings     []Finding `json:"findings,omitempty"`
 	FindingsMore int       `json:"findings_more,omitempty"`
@@ -303,6 +310,10 @@ func webhookBody(ev Event) body {
 		}
 	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened:
 		b.User, b.Address, b.Detail, b.Count, b.At = ev.User, ev.Address, ev.Detail, ev.Count, utc(ev.Time)
+	case EventSecurityAlert, EventSecurityFinding:
+		b.Issue, b.At = safeIssue(ev.Issue), utc(ev.Time)
+	case EventSecurityReport:
+		b.Report = safeReport(ev.Report)
 	case EventRolledBack, EventRollbackFailed:
 		b.Findings, b.FindingsMore = safeFindings(ev), ev.FindingsMore
 	case EventContainerFailed, EventRecovered, EventRecoveryFailed:

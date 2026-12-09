@@ -70,6 +70,21 @@ const (
 	EventAdminAdded     = "admin-added"
 	EventSSHKeyAdded    = "ssh-key-added"
 	EventPortOpened     = "port-opened"
+	// EventSecurityAlert is a new open critical finding of the security assessment, sent at once, see urgentEvents.
+	// EventSecurityFinding is a new open finding that is important or a note, collected. Only the channels of the
+	// host select them.
+	EventSecurityAlert   = "security-alert"
+	EventSecurityFinding = "security-finding"
+	// EventSecurityReport is the periodic security report. No channel selects it: it goes at once to every channel
+	// of the host whose Report setting names the period of the report, see Dispatcher.Submit.
+	EventSecurityReport = "security-report"
+)
+
+// The values of the Report setting of a channel of the host, which is also the period of a report.
+const (
+	ReportOff    = "off"
+	ReportDaily  = "daily"
+	ReportWeekly = "weekly"
 )
 
 // The causes an event carries in addition to its type.
@@ -101,7 +116,7 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
-var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered, EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened)
+var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered, EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventSecurityAlert, EventSecurityFinding)
 
 // The security of an SMTP channel.
 const (
@@ -143,6 +158,9 @@ type Channel struct {
 	SendLogs bool `json:"send_logs,omitempty"`
 	// ImmediateEvents are the events the channel sends at once in addition to the urgent ones.
 	ImmediateEvents []string `json:"immediate_events,omitempty"`
+	// Report is how often the channel gets the security report: ReportOff, ReportDaily or ReportWeekly. Only a
+	// channel of the host has it; Validate fills in ReportWeekly for one that has none.
+	Report string `json:"report,omitempty"`
 	// host is set while a channel of the host is validated; it is never stored.
 	host bool
 }
@@ -351,6 +369,20 @@ func Validate(c Channel, s *Secrets) (Channel, error) {
 		}
 	default:
 		return c, invalid("the channel type must be webhook, slack, telegram or smtp")
+	}
+	return checkReport(c)
+}
+
+// checkReport checks the report setting, which only a channel of the host has and which defaults to weekly, and
+// goes on with the immediate events.
+func checkReport(c Channel) (Channel, error) {
+	switch {
+	case !c.host && c.Report != "":
+		return c, invalid("the report setting belongs to the channels of the host only")
+	case c.host && c.Report == "":
+		c.Report = ReportWeekly
+	case c.host && c.Report != ReportOff && c.Report != ReportDaily && c.Report != ReportWeekly:
+		return c, invalid("the report must be off, daily or weekly")
 	}
 	return checkImmediate(c)
 }
