@@ -1,14 +1,14 @@
 ◆ ╔═ Commands ═══════════════════════════════════════╗.3
   ║ : search or run a command…                       ║  
  (║                                                  ║  
-──║ > go overview     Open the area Overview         ║──
-  ║   go host         Open the area Host             ║ ]
-  ║   go security     Open the area Security         ║  
-  ║   go deployment   Open the area Deployment       ║──
-> ║   go platform     Open the area Platform         ║g 
-  ║   go host users   Open the page Users of the a…  ║  
-  ║   go host groups  Open the page Groups of the …  ║  
-  ║ 1-7 of 111                                       ║  
+──║ > go overview    Open the area Overview          ║──
+  ║   go host        Open the area Host              ║ ]
+  ║   go security    Open the area Security          ║  
+  ║   go software    Open the area Software          ║──
+> ║   go deployment  Open the area Deployment        ║g 
+  ║   go platform    Open the area Platform          ║  
+  ║   go host users  Open the page Users of the ar…  ║  
+  ║ 1-7 of 112                                       ║  
   ║                                                  ║  
   ║ enter open or confirm  esc back                  ║gs
 en╚══════════════════════════════════════════════════╝  

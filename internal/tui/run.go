@@ -134,6 +134,7 @@ func Run(opts Options) error {
 	m.rebootSrc = readRebootNeeded
 	m.alerts.src = readAlertsFrom(opts.HostAlerts)
 	m.ts.src = readTailscaleSystem
+	m.sw.src = readSoftwareSystem
 	m.nb.src = readNetbirdSystem
 	m.sec.fw.src = readFirewallSystem
 	if opts.In != nil {

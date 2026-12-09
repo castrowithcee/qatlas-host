@@ -109,6 +109,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
 	// Marking an origin as known acts on Security > Unusual activity only.
 	actKnown: {onAnomalies},
+	// The recipe actions act on Software only.
+	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware},
 }
 
 // withPages ties the actions of table to their pages.

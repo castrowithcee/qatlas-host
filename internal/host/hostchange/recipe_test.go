@@ -281,8 +281,9 @@ func TestRecipeInstallUndoRestoresTheHost(t *testing.T) {
 func TestRecipeFailedInstallIsTakenBack(t *testing.T) {
 	w := newRecipeWorld(t)
 	w.failApt = true
+	// the first recipe on a host without a state file, failing before its files are created
 	res, err := w.apply(ActionRecipeInstall, "demo-tool")
-	if err != nil || res.Entry.Result == ResultApplied {
+	if err != nil || res.Entry.Result != ResultRestored {
 		t.Fatalf("%v %+v", err, res.Entry)
 	}
 	if w.file("etc/demo-tool.conf") != "" || len(w.installed) != 0 {

@@ -25,6 +25,8 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitProposalPassword(f, v)
 	case formStationInvite:
 		return m.submitStationInvite(f, v)
+	case formRecipe:
+		return m.submitRecipe(f, v)
 	case formStationPair:
 		return m.submitStationPair(f, v)
 	case formRekey:
