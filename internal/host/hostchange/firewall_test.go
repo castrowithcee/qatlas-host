@@ -25,12 +25,17 @@ type fwWorld struct {
 	sshPorts  []int
 	sshErr    error
 	ufwBroken bool // ufw commands fail
+	// containers plays iptables and Docker for the firewall for containers (firewall_containers_test.go).
+	containers containerWorld
 }
 
 func (w *fwWorld) path(p string) string { return filepath.Join(w.root, p) }
 
 func (w *fwWorld) Run(_ context.Context, c Command) ([]byte, error) {
 	w.calls = append(w.calls, c.Display())
+	if out, done, err := w.runContainers(c); done {
+		return out, err
+	}
 	if c.Builtin {
 		return nil, runFileStep(c, fileOps{
 			chown:     func(int, int, int) error { return nil },
@@ -71,6 +76,9 @@ func (w *fwWorld) host() FirewallHost {
 			FS:     os.DirFS(w.root),
 			IsRoot: func() bool { return true },
 			Run: func(_ context.Context, name string, args ...string) ([]byte, error) {
+				if out, ok := w.containers.read(name, args); ok {
+					return out, nil
+				}
 				if name == "systemctl" && args[1] == "ufw" && w.kind == "ufw" {
 					return []byte("active\n"), nil
 				}

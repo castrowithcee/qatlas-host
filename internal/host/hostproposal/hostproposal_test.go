@@ -106,6 +106,7 @@ func TestProposableActionsPass(t *testing.T) {
 		"ssh hardening":                     {hostchange.ActionSSHHarden, nil, nil},
 		"firewall open":                     {hostchange.ActionFirewallOpen, []string{"8080", "tcp", "web server of the demo shop"}, nil},
 		"firewall close":                    {hostchange.ActionFirewallClose, []string{"8080", "tcp"}, nil},
+		"firewall for containers":           {hostchange.ActionFirewallContainers, nil, nil},
 		"netbird install":                   {hostchange.ActionRecipeInstall, []string{"netbird", "management-url=https://netbird.example.org"}, nil},
 		"tailscale install":                 {hostchange.ActionRecipeInstall, []string{"tailscale", "login-server=https://headscale.example.org"}, nil},
 		"crowdsec collections":              {hostchange.ActionRecipeConfigure, []string{"crowdsec", "collections=ssh"}, nil},

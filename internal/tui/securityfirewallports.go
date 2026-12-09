@@ -63,6 +63,9 @@ func (m *Model) firewallHints() []kittui.Hint {
 	if len(m.closablePorts()) > 0 {
 		hints = append(hints, kittui.Hint{Action: actRemove, Label: textKeyFwClose, Priority: 3})
 	}
+	if m.containersOffered() {
+		hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeyFwContainers, Priority: 3})
+	}
 	return hints
 }
 
@@ -88,6 +91,10 @@ func (m *Model) firewallAction(id kittui.ActionID) func() tea.Cmd {
 	case actRemove:
 		if len(m.closablePorts()) > 0 {
 			return func() tea.Cmd { return m.openForm(m.firewallCloseForm()) }
+		}
+	case actEdit:
+		if m.containersOffered() {
+			return m.askContainers
 		}
 	}
 	return nil

@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht Host[Sicherheit]Backups Überwachung Software Deployment Plattform   
+>  Bewertung   SSH  (Firewall)  Auffälligkeiten                                 
+────────────────────────────────────────────────────────────────────────────────
+                                  [ e Firewall für Container ] [ n Port öffnen ]
+╭─ Firew╔═ Host ändern ════════════════════════════════════════════════╗─ ufw ─╮
+│ Firewa║ ⚠ ufw auch für die Ports von Containern entscheiden lassen?  ║       │
+│ Wer si║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║       │
+│ Regeln║   mit dem Grund "published by Docker" geöffnet, und qhost    ║       │
+│ Docker║   schreibt Regeln für die Kette DOCKER-USER in die Dateien   ║       │
+│ Firewa║   von ufw und lädt ufw neu. Ports, die Container später      ║i durc │
+╰───────║   veröffentlichen, bleiben zu, bis du sie öffnest.           ║───────╯
+  Docker║                                                              ║orbei,  
+  darum ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║en      
+  Contai║ machen.                                                      ║by      
+  Docker║ $ ufw allow '<port>/<protocol>' comment 'published by        ║ER-USER 
+  lassen║   Docker'                                                    ║ ufw    
+  erlaub║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║ bis du 
+  ihn öf║ Zeilen 1-3 von 7                                             ║        
+╭─ Errei║                                                              ║─── 2 ─╮
+│ und 2 ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
+╰───────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────╯
+        ╚══════════════════════════════════════════════════════════════╝        
+? Hilfe  k Aktionen                                                             
