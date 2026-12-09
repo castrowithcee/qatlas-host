@@ -88,8 +88,9 @@ $hook_signing_value
 	wait_for 'the warning level in the list' 30 rs_level_is warning
 
 	step 'above the critical threshold the channel hears resource-critical and the list shows the critical level'
-	rs_fill 98
-	wait_for 'the webhook for the critical level' 60 hook_has /notify resource-critical "\\\"mount\\\":\\\"$rs_mnt\\\"" '\"value\":98'
+	# ext4 keeps about 2 percent of the free blocks for itself, so 98 percent cannot be allocated.
+	rs_fill 96
+	wait_for 'the webhook for the critical level' 60 hook_has /notify resource-critical "\\\"mount\\\":\\\"$rs_mnt\\\"" '\"value\":96'
 	wait_for 'the critical level in the list' 30 rs_level_is critical
 
 	step 'emptying the file system sends resource-resolved and ends the situation'
