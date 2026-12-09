@@ -105,8 +105,10 @@ func (e reasonError) Error() string { return string(e) }
 
 func reasonOf(ctx context.Context, err error) Reason {
 	var r reasonError
+	dl, ok := ctx.Deadline()
 	switch {
-	case ctx.Err() != nil:
+	// The deadline of the connection can fire a moment before ctx reports its end.
+	case ctx.Err() != nil, ok && !time.Now().Before(dl):
 		return ReasonTimeout
 	case errors.As(err, &r):
 		return Reason(r)
