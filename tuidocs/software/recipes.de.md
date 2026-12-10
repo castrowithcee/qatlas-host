@@ -18,6 +18,7 @@ Die Liste zeigt jedes Rezept dieser Version mit seinem Stand auf diesem Host, oh
 - {recipeinstall} installiert das Werkzeug, {recipetakeover} übergibt ein vorhandenes Werkzeug an qhost, {edit} ändert seine Einstellungen und {delete} entfernt es. Installieren, Übernehmen und Einstellungen öffnen zuerst das Formular der Einstellungen.
 - Jede Aktion fragt mit den genauen Befehlen. {yes} übergibt das Terminal an `sudo qhost host apply`, die Änderung ist also ein Journaleintrag, den Host > Änderungen rückgängig machen kann. Mit einer geheimen Einstellung läuft stattdessen `sudo qhost software <verb> --secrets-stdin`: Das Geheimnis geht über die Standardeingabe in den Tresor des Host-Dienstes, nie in einen Befehl.
 - Entfernen entfernt nur die Pakete, die qhost installiert hat. Konfigurationsdateien bleiben, und ein übernommenes Werkzeug behält alles.
+- Traefik und Caddy sind zwei Reverse-Proxys, die dieselben Ports 80 und 443 brauchen, es kann also nur einer installiert sein. Um von einem zum anderen zu wechseln und alle Routen zu behalten, führe in einem Terminal `sudo qhost software switch caddy` (oder `traefik`) aus: Es stoppt den alten Proxy, startet den neuen mit einer Datei für jede Route und lässt die Netze deiner Apps bestehen. Einige Sekunden lang werden keine Domains bedient. Den zweiten hier zu installieren, lehnt qhost mit diesem Hinweis ab.
 - {reload} liest die Liste neu.
 
 Details: `qhost help software-recipes`.

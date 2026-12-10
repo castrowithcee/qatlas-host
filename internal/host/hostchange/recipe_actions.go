@@ -42,6 +42,7 @@ func RegisterRecipeActions(r *Registry, h RecipeHost) error {
 		{ActionRecipeConfigure, a.planConfigure},
 		{ActionRecipeRemove, a.planRemove},
 		{ActionRecipeTakeOver, a.planTakeOver},
+		{ActionProxySwitch, a.planSwitchProxy},
 	} {
 		if err := r.Register(Definition{ID: d.id,
 			Plan:    func(args []string, _ []byte) (Plan, error) { return d.plan(args) },
@@ -161,16 +162,24 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 		return Plan{}, err
 	}
 	parts = append(parts, recipePart{partState, state})
-	guard := a.guard(rec, run, func(d recipe.Detection) error {
+	guard := a.guard(rec, run, wantInstallable(rec))
+	return composePlan(describe(rec, "Install", values, a.clashTail(rec), parts), guard, parts), nil
+}
+
+// wantInstallable refuses an install of a recipe that qhost leads, that is there without qhost, or of a second reverse proxy.
+func wantInstallable(rec recipe.Recipe) func(recipe.Detection) error {
+	return func(d recipe.Detection) error {
 		if d.Entry != nil && !d.Stale {
 			return Refusef("%s is led by qhost already", rec.Name)
+		}
+		if err := refuseSecondProxyNow(rec); err != nil {
+			return err
 		}
 		if d.Status == recipe.Foreign {
 			return Refusef("%s is there already: take it over instead of installing it again", rec.Name)
 		}
 		return nil
-	})
-	return composePlan(describe(rec, "Install", values, a.clashTail(rec), parts), guard, parts), nil
+	}
 }
 
 // clashTail is the notice of the tools that clash with the recipe and are installed, such as Podman next to Docker,

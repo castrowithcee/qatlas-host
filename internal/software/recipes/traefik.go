@@ -47,9 +47,9 @@ func (f proxyFS) ReadFile(name string) ([]byte, error) {
 	return bytes.ReplaceAll(b, []byte("ACME_CA_SERVER"), []byte(f.acmeServer)), err
 }
 
-// traefikRecipe runs Traefik as a stack with certificates from Let's Encrypt. The routes are not part of the
+// TraefikRecipe runs Traefik as a stack with certificates from Let's Encrypt. The routes are not part of the
 // recipe: qhost writes them into dynamic/ of the stack from its list of routes.
-func traefikRecipe() recipe.Recipe {
+func TraefikRecipe() recipe.Recipe {
 	sub, err := fs.Sub(templates, "templates")
 	if err != nil {
 		panic(err)

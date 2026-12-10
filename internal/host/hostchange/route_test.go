@@ -26,6 +26,17 @@ func (e *routeExec) Run(_ context.Context, c Command) ([]byte, error) {
 	return nil, runRouteStep(c)
 }
 
+// installProxyStack makes the stack folder of a proxy with its compose file, which is what marks the proxy installed.
+func installProxyStack(t *testing.T, root, name string) {
+	t.Helper()
+	if err := os.MkdirAll(filepath.Join(root, name), 0o750); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, name, "compose.yaml"), []byte("name: "+name+"\n"), 0o640); err != nil {
+		t.Fatal(err)
+	}
+}
+
 type routeWorld struct {
 	t      *testing.T
 	f      *fakeStacks
@@ -42,9 +53,7 @@ func newRouteWorld(t *testing.T, withProxy bool) *routeWorld {
 		t.Fatal(err)
 	}
 	if withProxy {
-		if err := os.MkdirAll(filepath.Join(f.root, "traefik"), 0o750); err != nil {
-			t.Fatal(err)
-		}
+		installProxyStack(t, f.root, "traefik")
 	}
 	oldRoot, oldSvc, oldGw, oldFw, oldAddrs := recipe.StackRoot, stackService, routeGateway, routeFirewall, hostAddrs
 	recipe.StackRoot, stackService = f.root, f
@@ -165,9 +174,7 @@ func TestRouteWithoutProxyKeepsTheListAndSyncWritesTheFilesLater(t *testing.T) {
 	if !w.has(routeListRel) || w.has("traefik") {
 		t.Fatal("the proxy folder was made or the list is missing")
 	}
-	if err := os.MkdirAll(filepath.Join(w.f.root, "traefik"), 0o750); err != nil {
-		t.Fatal(err)
-	}
+	installProxyStack(t, w.f.root, "traefik")
 	w.mustApply(ActionRouteSync)
 	if !w.has(appFile) {
 		t.Fatal("sync wrote no file")

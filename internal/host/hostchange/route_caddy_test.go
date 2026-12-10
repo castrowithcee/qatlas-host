@@ -20,9 +20,7 @@ func stubCaddyReload(t *testing.T, err error) *[]string {
 
 func TestRouteAddWritesCaddyFileAndReloadsOnce(t *testing.T) {
 	w := newRouteWorld(t, false)
-	if err := os.MkdirAll(filepath.Join(w.f.root, "caddy"), 0o750); err != nil {
-		t.Fatal(err)
-	}
+	installProxyStack(t, w.f.root, "caddy")
 	reloads := stubCaddyReload(t, nil)
 	w.mustApply(ActionRouteAdd, appHost, "acme", "stack", "shop", "web", "8080")
 	const file = "caddy/routes/qhost-app.example.org.caddy"
@@ -48,9 +46,7 @@ func TestRouteAddWritesCaddyFileAndReloadsOnce(t *testing.T) {
 
 func TestRouteWritesBothProxiesWhileBothAreInstalled(t *testing.T) {
 	w := newRouteWorld(t, true)
-	if err := os.MkdirAll(filepath.Join(w.f.root, "caddy"), 0o750); err != nil {
-		t.Fatal(err)
-	}
+	installProxyStack(t, w.f.root, "caddy")
 	stubCaddyReload(t, nil)
 	w.mustApply(ActionRouteAdd, appHost, "internal", "stack", "shop", "web", "8080")
 	if !w.has(appFile) || !w.has("caddy/routes/qhost-app.example.org.caddy") || !w.has(overrideFile) || !w.has("caddy/compose.override.yaml") {
@@ -60,9 +56,7 @@ func TestRouteWritesBothProxiesWhileBothAreInstalled(t *testing.T) {
 
 func TestRouteAddFailsWhenCaddyCannotReload(t *testing.T) {
 	w := newRouteWorld(t, false)
-	if err := os.MkdirAll(filepath.Join(w.f.root, "caddy"), 0o750); err != nil {
-		t.Fatal(err)
-	}
+	installProxyStack(t, w.f.root, "caddy")
 	stubCaddyReload(t, errors.New("caddy reload failed"))
 	if err := w.refused(ActionRouteAdd, appHost, "acme", "stack", "shop", "web", "8080"); err == nil {
 		t.Fatal("a failed reload was not reported")

@@ -17,9 +17,9 @@ var caddyImage = "caddy:2.11.9@sha256:05d7be1eb161002c57802c6e55758fb833decec4de
 // only a test build points it at a test server (-ldflags -X), so that no real server is asked.
 var caddyACMEServer = "https://acme-v02.api.letsencrypt.org/directory"
 
-// caddyRecipe runs Caddy as a stack with certificates from Let's Encrypt. The routes are not part of the recipe:
+// CaddyRecipe runs Caddy as a stack with certificates from Let's Encrypt. The routes are not part of the recipe:
 // qhost writes them into routes/ of the stack from its list of routes and has Caddy reload them.
-func caddyRecipe() recipe.Recipe {
+func CaddyRecipe() recipe.Recipe {
 	sub, err := fs.Sub(templates, "templates")
 	if err != nil {
 		panic(err)

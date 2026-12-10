@@ -38,11 +38,12 @@ var (
 func (p proxy) stackDir() string  { return recipe.StackDir(p.recipe) }
 func (p proxy) routesDir() string { return filepath.Join(p.stackDir(), p.dir) }
 
-// installed says the stack of the proxy is on the host. Without it there is no file to write; the list alone is kept
-// and route.sync writes the files when the proxy is there.
+// installed says the stack of the proxy is on the host: its compose file is there. The folder alone does not count,
+// because it stays with its data when the proxy is removed or replaced. Without the stack there is no file to write;
+// the list alone is kept and route.sync writes the files when the proxy is there.
 func (p proxy) installed() bool {
-	info, err := os.Lstat(p.stackDir())
-	return err == nil && info.IsDir()
+	info, err := os.Lstat(filepath.Join(p.stackDir(), "compose.yaml"))
+	return err == nil && info.Mode().IsRegular()
 }
 
 // installedProxies are the proxies with a stack, in the order of proxies. Both only while one is being replaced
@@ -123,6 +124,8 @@ func runRouteStep(c Command) error {
 			next, err := l.Without(c.Argv[2])
 			return next, true, err
 		})
+	case c.Argv[0] == stepRouteApply && isProxyVerb(c.Argv):
+		return runProxyRouteStep(ctx, c.Argv[1:], bad)
 	case c.Argv[0] == stepRouteApply && len(c.Argv) > 2 && c.Argv[1] == "add":
 		return addRoute(ctx, c.Argv[2:])
 	}
