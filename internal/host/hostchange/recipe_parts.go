@@ -83,6 +83,8 @@ func (a recipeActions) inversePart(ps recipePartState) (Plan, error) {
 		return a.inverseService(ps)
 	case partLogin:
 		return inverseLogin(ps)
+	case partCRB:
+		return inverseCRB(ps)
 	case partStackHead, partStackFolder, partStackCommit, partStackHalt, partStackFiles, partStackSecrets:
 		return inverseStack(ps)
 	case partCrowdSecReader:

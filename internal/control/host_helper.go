@@ -77,7 +77,26 @@ type HostBackupSnapshot struct {
 	Added int64     `json:"added,omitempty"`
 }
 
-// HostBackupResult answers HostBackupCommand. Target is the chosen target, empty before one was. Last is nil when no
+// HostBackupCheck is the last run of the weekly check of the backups as its result file tells it. Skipped is true when
+// the run ended well but the repository held no snapshot to restore from, so only the data was read. DataPercent is the
+// share of the data the run read, FilesChosen the files it picked and FilesRestored those that came back intact.
+type HostBackupCheck struct {
+	Target        string    `json:"target,omitempty"`
+	Finished      time.Time `json:"finished"`
+	Seconds       int64     `json:"seconds,omitempty"`
+	OK            bool      `json:"ok"`
+	Skipped       bool      `json:"skipped,omitempty"`
+	FailedStep    string    `json:"failed_step,omitempty"`
+	ServiceResult string    `json:"service_result,omitempty"`
+	Error         string    `json:"error,omitempty"`
+	DataPercent   int       `json:"data_percent,omitempty"`
+	FilesWanted   int       `json:"files_wanted,omitempty"`
+	FilesChosen   int       `json:"files_chosen,omitempty"`
+	FilesRestored int       `json:"files_restored,omitempty"`
+}
+
+// HostBackupResult answers HostBackupCommand. Check is the last run of the weekly check, nil when none left a result,
+// CheckError then says why if a file is there. Target is the chosen target, empty before one was. Last is nil when no
 // usable result exists, ResultError then says why if a file is there. Snapshots are newest first, at most
 // HostBackupMaxSnapshots of them with SnapshotsMore the rest; SnapshotsAt is when the run listed them and
 // SnapshotsError why the last run could not refresh the list, or the list cannot be read.
@@ -87,6 +106,8 @@ type HostBackupResult struct {
 	Notice         string               `json:"notice,omitempty"`
 	Last           *HostBackupRun       `json:"last,omitempty"`
 	ResultError    string               `json:"result_error,omitempty"`
+	Check          *HostBackupCheck     `json:"check,omitempty"`
+	CheckError     string               `json:"check_error,omitempty"`
 	Snapshots      []HostBackupSnapshot `json:"snapshots"`
 	SnapshotsMore  int                  `json:"snapshots_more,omitempty"`
 	SnapshotsAt    *time.Time           `json:"snapshots_at,omitempty"`
