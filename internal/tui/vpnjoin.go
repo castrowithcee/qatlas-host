@@ -32,8 +32,12 @@ func (m *Model) vpnMemberPanel(width int) []string {
 		rows := []string{t.Lookup(textVPNHubName) + ": " + kittui.Escape(mb.HubDNSName) + ":" + strconv.Itoa(mb.HubPort),
 			t.Lookup(textVPNOwnAddress) + ": " + mb.Address, t.Lookup(textVPNInterface) + ": " + mb.Interface + " (" + iface + ")"}
 		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleText, strings.Join(rows, "\n"), w)...)
-		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textVPNAnswerLead), w)...)
-		out = append(out, m.wrapped(detailIndent+2, kittui.StyleActive, mb.Answer().String(), w)...)
+		if mb.TakenOver() {
+			out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textVPNTakenOver), w)...)
+		} else {
+			out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textVPNAnswerLead), w)...)
+			out = append(out, m.wrapped(detailIndent+2, kittui.StyleActive, mb.Answer().String(), w)...)
+		}
 		return append(append(out, ""), m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textVPNLeave), w)...)
 	})
 }
@@ -66,7 +70,7 @@ func (m *Model) submitVPNJoin(f *settingsForm, v map[kittui.FieldID]kittui.FormV
 func (m *Model) vpnCopy() (tea.Cmd, bool) {
 	s := m.ts.vpn.st
 	switch open := s.openInvites(); {
-	case s.hub == nil && s.membership != nil:
+	case s.hub == nil && s.membership != nil && !s.membership.TakenOver():
 		return m.copied(s.membership.Answer().String()), true
 	case s.hub != nil && len(open) == 1:
 		return m.copied(s.invitationText(open[0])), true

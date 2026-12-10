@@ -125,7 +125,7 @@ var actionPages = map[kittui.ActionID][]string{
 	// The fix and accept actions act on Security > Assessment only.
 	actAssessFix: {onAssess}, actAssessAccept: {onAssess},
 	// Joining a hub, taking an answer and removing a member act on Network > VPN only.
-	actVPNJoin: {onVPN}, actVPNAccept: {onVPN}, actVPNMemberRemove: {onVPN},
+	actVPNJoin: {onVPN}, actVPNAccept: {onVPN}, actVPNMemberRemove: {onVPN}, actVPNTakeOver: {onVPN},
 }
 
 // withPages ties the actions of table to their pages.
