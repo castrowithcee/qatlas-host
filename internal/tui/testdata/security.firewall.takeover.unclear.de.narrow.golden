@@ -11,14 +11,14 @@
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Firewall nach ufw übernehmen ─────────────────────────── nicht übernehmbar ─╮
 │ nftables inet filter input (both): jump demo-chain                           │
-│   -> nicht übernehmbar: qhost cannot read this rule to the end               │
+│   -> nicht übernehmbar: qhost kann diese Regel nicht bis zum Ende lesen,     │
+│   etwa einen Sprung in eine andere Kette oder eine Bedingung, die es nicht   │
+│   kennt                                                                      │
 │ nftables inet filter input (both): tcp dport 22 accept                       │
 │   -> ufw allow 22/tcp                                                        │
 │ nftables inet filter input (both): tcp dport 443 accept                      │
 │   -> ufw allow 443/tcp                                                       │
 │ nftables inet filter input (both): ct state established accept               │
-│   -> not needed: ufw does this already                                       │
+│   -> nicht nötig: ufw sperrt eingehende Verbindungen von sich aus auch       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-  qhost übernimmt diese Firewall nicht, weil es raten müsste, was die Regeln    
-  oben bedeuten. Es wurde nichts geändert. Ändere diese Regeln selbst oder lass 
 m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen

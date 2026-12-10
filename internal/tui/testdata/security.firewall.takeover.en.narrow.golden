@@ -15,7 +15,7 @@
 │ nftables inet filter input (both): tcp dport 443 accept                      │
 │   -> ufw allow 443/tcp                                                       │
 │ nftables inet filter input (both): ct state established accept               │
-│   -> not needed: ufw does this already                                       │
+│   -> not needed: ufw blocks incoming connections by default too              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
   Press N to take nftables over in two steps, each with its own question. Step 1
   turns ufw on with the rules above while nftables stays on. Step 2 turns       

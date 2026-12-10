@@ -15,7 +15,7 @@
 │ nftables inet filter input║                                                              ║                           │
 │   -> ufw allow 443/tcp    ║ Runs with sudo, goes into the journal and can be undone.     ║                           │
 │ nftables inet filter input║ qhost turns ufw on with the rules of nftables as ufw rules,  ║                           │
-│   -> not needed: ufw does ║ each for everyone, over IPv4 and IPv6, with the comment      ║                           │
+│   -> not needed: ufw block║ each for everyone, over IPv4 and IPv6, with the comment      ║                           │
 ╰───────────────────────────║ "taken over from ...". nftables stays on, so for now a       ║───────────────────────────╯
   Press N to take nftables o║ connection must pass both firewalls. Nothing is turned off   ║n with the rules above while
   nftables stays on. Step 2 ║ yet.                                                         ║ 10m, qhost takes the step  

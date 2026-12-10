@@ -45,7 +45,13 @@ type TakeoverRule struct {
 	UFW     []string `json:"ufw,omitempty"`
 	Note    string   `json:"note,omitempty"`
 	Unclear string   `json:"unclear,omitempty"`
+	// Code names the Note or Unclear text, one of TakeoverCodes, so that an interface can show it in its own language.
+	Code string `json:"code,omitempty"`
 }
+
+// TakeoverCodes are the fixed codes of the notes and reasons of a rule; the text stays English in the report.
+var TakeoverCodes = []string{"unread", "scoped", "all-ports", "limit", "shadow", "open", "blocked", "closed", "policy", "kept",
+	"skip-lo", "skip-established", "skip-invalid", "skip-icmp", "skip-other"}
 
 // Allow is one port or range of ports of one protocol that ufw lets in for everyone.
 type Allow struct {

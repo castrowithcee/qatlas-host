@@ -94,7 +94,24 @@ const (
 	noteClosed     = "not needed: it blocks everything no rule before it let in, which ufw does by default"
 	notePolicy     = "not needed: ufw blocks incoming connections by default too"
 	noteKept       = "left as it is: it belongs to fail2ban or CrowdSec, which work next to ufw"
+
+	noteSkipLo      = "not needed: traffic of the host to itself, which ufw lets through itself"
+	noteSkipState   = "not needed: answers to connections already open, which ufw lets through itself"
+	noteSkipInvalid = "not needed: ufw drops broken packets itself"
+	noteSkipICMP    = "not needed: ICMP such as ping, whose needed kinds ufw lets through itself"
+	noteSkipOther   = "not needed: it decides nothing about new connections to a port"
 )
+
+// takeCodes give the text of every reason and note its code in hostfirewall.TakeoverCodes.
+var takeCodes = map[string]string{reasonUnread: "unread", reasonScoped: "scoped", reasonAllPorts: "all-ports", reasonLimit: "limit",
+	reasonShadow: "shadow", reasonOpen: "open", noteBlocked: "blocked", noteClosed: "closed", notePolicy: "policy", noteKept: "kept",
+	noteSkipLo: "skip-lo", noteSkipState: "skip-established", noteSkipInvalid: "skip-invalid", noteSkipICMP: "skip-icmp", noteSkipOther: "skip-other"}
+
+// coded sets the code of the text a rule carries.
+func coded(r hostfirewall.TakeoverRule) hostfirewall.TakeoverRule {
+	r.Code = takeCodes[r.Note+r.Unclear]
+	return r
+}
 
 // takeChain reads the rules of one input chain in order, the first that matches deciding, and returns them next to
 // their ufw rules with the ports the chain lets in for everyone.
@@ -123,13 +140,13 @@ func takeChain(place, family string, accept bool, policy string, lines []takeLin
 		default:
 			tr.UFW, tr.Unclear = takeAccept(l.ru, blocks, open)
 		}
-		out = append(out, tr)
+		out = append(out, coded(tr))
 	}
 	tr := hostfirewall.TakeoverRule{Family: family, Place: place, Existing: policy, Note: notePolicy}
 	if accept && !closed {
 		tr.Note, tr.Unclear = "", reasonOpen
 	}
-	return append(out, tr), open
+	return append(out, coded(tr)), open
 }
 
 // takeAccept maps a rule that lets in, or says why it cannot.
@@ -174,15 +191,15 @@ func skipNote(text string) string {
 	low := strings.ToLower(text)
 	switch {
 	case strings.Contains(low, `"lo"`) || strings.Contains(low, "-i lo "):
-		return "not needed: traffic of the host to itself, which ufw lets through itself"
+		return noteSkipLo
 	case strings.Contains(low, "established") || strings.Contains(low, "related"):
-		return "not needed: answers to connections already open, which ufw lets through itself"
+		return noteSkipState
 	case strings.Contains(low, "invalid"):
-		return "not needed: ufw drops broken packets itself"
+		return noteSkipInvalid
 	case strings.Contains(low, "icmp"):
-		return "not needed: ICMP such as ping, whose needed kinds ufw lets through itself"
+		return noteSkipICMP
 	}
-	return "not needed: it decides nothing about new connections to a port"
+	return noteSkipOther
 }
 
 // portSet holds the tcp and udp ports that are let in.

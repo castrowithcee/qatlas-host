@@ -86,15 +86,24 @@ func (m *Model) takeoverLines(width int) []string {
 // takeoverRule is one rule of the other firewall and what it becomes.
 func (m *Model) takeoverRule(r hostfirewall.TakeoverRule, width int) []string {
 	t := m.text
-	what, st := r.Note, kittui.StyleHint
+	what, st := m.takeoverText(r, r.Note), kittui.StyleHint
 	switch {
 	case r.Unclear != "":
-		what, st = t.Lookup(textFwTakeUnclear, r.Unclear), kittui.StyleWarn
+		what, st = t.Lookup(textFwTakeUnclear, m.takeoverText(r, r.Unclear)), kittui.StyleWarn
 	case len(r.UFW) > 0:
 		what, st = "ufw "+strings.Join(r.UFW, ", ufw "), kittui.StyleText
 	}
 	out := m.wrapped(detailIndent, kittui.StyleText, r.Place+" ("+r.Family+"): "+r.Existing, width)
 	return append(out, m.wrapped(detailIndent+2, st, "-> "+what, width)...)
+}
+
+// takeoverText is the note or reason of a rule in the language of the interface; a code this version does not know
+// shows the English text of the report.
+func (m *Model) takeoverText(r hostfirewall.TakeoverRule, text string) string {
+	if t, ok := m.text.Find(textFwTakeCode + kittui.TextID(r.Code)); ok && r.Code != "" {
+		return t
+	}
+	return text
 }
 
 // askTakeoverSetup is n where a takeover is offered: the first of its two questions.

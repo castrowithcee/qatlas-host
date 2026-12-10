@@ -15,7 +15,7 @@
 │ nftables inet filter input (both): tcp dport 443 accept                                                              │
 │   -> ufw allow 443/tcp                                                                                               │
 │ nftables inet filter input (both): ct state established accept                                                       │
-│   -> not needed: ufw does this already                                                                               │
+│   -> nicht nötig: ufw sperrt eingehende Verbindungen von sich aus auch                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   Drücke N, um nftables in zwei Schritten zu übernehmen, jeder mit eigener Rückfrage. Schritt 1 schaltet ufw mit den    
   Regeln oben ein, während nftables an bleibt. Schritt 2 schaltet nftables ab. Meldest du dich nicht neu an und         

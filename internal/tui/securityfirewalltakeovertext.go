@@ -18,10 +18,50 @@ const (
 	textAskFwTakeOff       kittui.TextID = "ask.fwtakeoff"
 	textAskFwTakeOffDone   kittui.TextID = "ask.fwtakeoffdone"
 	textAskFwTakeOffWhat   kittui.TextID = "ask.fwtakeoffwhat"
+	// textFwTakeCode is the prefix of the note or reason of a rule, followed by its code.
+	textFwTakeCode kittui.TextID = "fw.take.code."
 )
 
+// takeCodeEnglish and takeCodeGerman are the notes and reasons of the rules by their code; a code that is not here
+// shows the English text of the report.
+var takeCodeEnglish = map[string]string{
+	"unread":           "qhost cannot read this rule to the end, such as a jump to another chain or a match it does not know",
+	"scoped":           "it holds for some senders or network interfaces only; qhost takes over rules for everyone only",
+	"all-ports":        "it lets in every port of a protocol, or more than tcp and udp; qhost takes over rules for named tcp and udp ports only",
+	"limit":            "it lets connections in at a limited rate only, which the ufw rules of qhost do not do",
+	"shadow":           "a rule before it blocks some of the same ports, which ufw rules for everyone cannot follow",
+	"open":             "the default lets in every port that no rule blocks; ufw lets in only the ports of its rules",
+	"blocked":          "not needed: ufw blocks this by default, as no ufw rule lets it in",
+	"closed":           "not needed: it blocks everything no rule before it let in, which ufw does by default",
+	"policy":           "not needed: ufw blocks incoming connections by default too",
+	"kept":             "left as it is: it belongs to fail2ban or CrowdSec, which work next to ufw",
+	"skip-lo":          "not needed: traffic of the host to itself, which ufw lets through itself",
+	"skip-established": "not needed: answers to connections already open, which ufw lets through itself",
+	"skip-invalid":     "not needed: ufw drops broken packets itself",
+	"skip-icmp":        "not needed: ICMP such as ping, whose needed kinds ufw lets through itself",
+	"skip-other":       "not needed: it decides nothing about new connections to a port",
+}
+
+var takeCodeGerman = map[string]string{
+	"unread":           "qhost kann diese Regel nicht bis zum Ende lesen, etwa einen Sprung in eine andere Kette oder eine Bedingung, die es nicht kennt",
+	"scoped":           "sie gilt nur für bestimmte Absender oder Netzwerkschnittstellen; qhost übernimmt nur Regeln für alle",
+	"all-ports":        "sie lässt jeden Port eines Protokolls oder mehr als tcp und udp durch; qhost übernimmt nur Regeln für benannte tcp- und udp-Ports",
+	"limit":            "sie lässt Verbindungen nur mit begrenzter Rate durch, was die ufw-Regeln von qhost nicht können",
+	"shadow":           "eine Regel davor sperrt einen Teil derselben Ports, was ufw-Regeln für alle nicht abbilden können",
+	"open":             "die Voreinstellung lässt jeden Port durch, den keine Regel sperrt; ufw lässt nur die Ports seiner Regeln durch",
+	"blocked":          "nicht nötig: ufw sperrt das von sich aus, weil keine ufw-Regel es durchlässt",
+	"closed":           "nicht nötig: sie sperrt alles, was keine Regel davor durchließ, wie es ufw von sich aus tut",
+	"policy":           "nicht nötig: ufw sperrt eingehende Verbindungen von sich aus auch",
+	"kept":             "bleibt, wie sie ist: sie gehört zu fail2ban oder CrowdSec, die neben ufw arbeiten",
+	"skip-lo":          "nicht nötig: Verkehr des Hosts zu sich selbst, den ufw selbst durchlässt",
+	"skip-established": "nicht nötig: Antworten auf bereits offene Verbindungen, die ufw selbst durchlässt",
+	"skip-invalid":     "nicht nötig: ufw verwirft kaputte Pakete selbst",
+	"skip-icmp":        "nicht nötig: ICMP wie Ping, dessen nötige Arten ufw selbst durchlässt",
+	"skip-other":       "nicht nötig: sie entscheidet nichts über neue Verbindungen zu einem Port",
+}
+
 func firewallTakeoverEnglish() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return withTakeCodes(takeCodeEnglish, map[kittui.TextID]string{
 		textFwTakeover:    "Taking the firewall over into ufw",
 		textFwTakeReady:   "every rule can be taken over",
 		textFwTakeBlocked: "cannot be taken over",
@@ -42,11 +82,11 @@ func firewallTakeoverEnglish() map[kittui.TextID]string {
 		textAskFwTakeOffDone: "Step 1 is done: ufw is on next to %s. Open another terminal now and check that you can still log in.",
 		textAskFwTakeOffWhat: "qhost deletes the rules of %s for incoming connections and keeps its services from loading them at the next start. " +
 			"From then on ufw alone decides which connections come in. Answer no to keep both firewalls on; step 2 then waits: run sudo qhost host apply firewall.takeover-other-off later.",
-	}
+	})
 }
 
 func firewallTakeoverGerman() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return withTakeCodes(takeCodeGerman, map[kittui.TextID]string{
 		textFwTakeover:    "Firewall nach ufw übernehmen",
 		textFwTakeReady:   "jede Regel lässt sich übernehmen",
 		textFwTakeBlocked: "nicht übernehmbar",
@@ -67,5 +107,12 @@ func firewallTakeoverGerman() map[kittui.TextID]string {
 		textAskFwTakeOffDone: "Schritt 1 ist erledigt: ufw ist neben %s an. Öffne jetzt ein weiteres Terminal und prüfe, dass du dich noch anmelden kannst.",
 		textAskFwTakeOffWhat: "qhost löscht die Regeln von %s für eingehende Verbindungen und verhindert, dass seine Dienste sie beim nächsten Start laden. " +
 			"Danach entscheidet allein ufw, welche Verbindungen hereinkommen. Antworte mit Nein, um beide Firewalls an zu lassen: Schritt 2 wartet dann, führe später sudo qhost host apply firewall.takeover-other-off aus.",
+	})
+}
+
+func withTakeCodes(codes map[string]string, texts map[kittui.TextID]string) map[kittui.TextID]string {
+	for code, text := range codes {
+		texts[textFwTakeCode+kittui.TextID(code)] = text
 	}
+	return texts
 }

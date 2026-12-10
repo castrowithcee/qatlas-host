@@ -11,14 +11,14 @@
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Taking the firewall over into ufw ─────────────────── cannot be taken over ─╮
 │ nftables inet filter input (both): jump demo-chain                           │
-│   -> cannot be taken over: qhost cannot read this rule to the end            │
+│   -> cannot be taken over: qhost cannot read this rule to the end, such as a │
+│   jump to another chain or a match it does not know                          │
 │ nftables inet filter input (both): tcp dport 22 accept                       │
 │   -> ufw allow 22/tcp                                                        │
 │ nftables inet filter input (both): tcp dport 443 accept                      │
 │   -> ufw allow 443/tcp                                                       │
 │ nftables inet filter input (both): ct state established accept               │
-│   -> not needed: ufw does this already                                       │
+│   -> not needed: ufw blocks incoming connections by default too              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
   qhost does not take this firewall over, because it would have to guess what   
-  the rules above mean. Nothing was changed. Change those rules yourself, or    
 m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose

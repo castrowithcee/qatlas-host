@@ -24,9 +24,9 @@ func takeoverFixture(unclear bool) hostfirewall.Takeover {
 		Rules: []hostfirewall.TakeoverRule{
 			{Family: "both", Place: "nftables inet filter input", Existing: "tcp dport 22 accept", UFW: []string{"allow 22/tcp"}},
 			{Family: "both", Place: "nftables inet filter input", Existing: "tcp dport 443 accept", UFW: []string{"allow 443/tcp"}},
-			{Family: "both", Place: "nftables inet filter input", Existing: "ct state established accept", Note: "not needed: ufw does this already"}}}
+			{Family: "both", Place: "nftables inet filter input", Existing: "ct state established accept", Note: "not needed: ufw does this already", Code: "policy"}}}
 	if unclear {
-		t.Rules = append(t.Rules, hostfirewall.TakeoverRule{Family: "both", Place: "nftables inet filter input", Existing: `jump demo-chain`, Unclear: "qhost cannot read this rule to the end"})
+		t.Rules = append(t.Rules, hostfirewall.TakeoverRule{Family: "both", Place: "nftables inet filter input", Existing: `jump demo-chain`, Unclear: "qhost cannot read this rule to the end", Code: "unread"})
 	}
 	return t
 }
@@ -52,18 +52,42 @@ func takeoverModel(t *testing.T, lang i18n.Lang, unclear bool, size ...int) (*Mo
 func TestFirewallPageSetsTheRulesNextToTheUFWRules(t *testing.T) {
 	m, _ := takeoverModel(t, i18n.English, false)
 	s := flat(m.render())
-	for _, w := range []string{"tcp dport 22 accept", "-> ufw allow 22/tcp", "-> ufw allow 443/tcp", "-> not needed: ufw does this already", "every rule can be taken over", "take over firewall"} {
+	for _, w := range []string{"tcp dport 22 accept", "-> ufw allow 22/tcp", "-> ufw allow 443/tcp", "-> not needed: ufw blocks incoming connections by default too", "every rule can be taken over", "take over firewall"} {
 		if !strings.Contains(s, w) {
 			t.Errorf("the page lacks %q:\n%s", w, s)
 		}
 	}
 }
 
+func TestEveryTakeoverCodeHasAnEnglishAndAGermanText(t *testing.T) {
+	for _, code := range hostfirewall.TakeoverCodes {
+		if takeCodeEnglish[code] == "" || takeCodeGerman[code] == "" {
+			t.Errorf("code %q lacks an English or a German text", code)
+		}
+	}
+	if len(takeCodeEnglish) != len(hostfirewall.TakeoverCodes) || len(takeCodeGerman) != len(hostfirewall.TakeoverCodes) {
+		t.Errorf("texts for %d and %d codes, want %d", len(takeCodeEnglish), len(takeCodeGerman), len(hostfirewall.TakeoverCodes))
+	}
+}
+
+func TestTakeoverReasonsAreGermanAndAnUnknownCodeShowsTheReportText(t *testing.T) {
+	m, _ := takeoverModel(t, i18n.German, true)
+	s := flat(m.render())
+	if !strings.Contains(s, "qhost kann diese Regel nicht bis zum Ende lesen") || strings.Contains(s, "cannot read this rule to the end") {
+		t.Errorf("the reason is not German:\n%s", s)
+	}
+	r := hostfirewall.TakeoverRule{Code: "from-a-newer-version"}
+	if got := m.takeoverText(r, "English text"); got != "English text" {
+		t.Errorf("unknown code shows %q", got)
+	}
+}
+
 func TestFirewallPageNamesAnUnclearRuleAndOffersNoTakeover(t *testing.T) {
 	for lang, want := range map[i18n.Lang]string{i18n.English: "because it would have to guess", i18n.German: "weil es raten müsste"} {
+		reason := map[i18n.Lang]string{i18n.English: "qhost cannot read this rule to the end", i18n.German: "qhost kann diese Regel nicht bis zum Ende lesen"}[lang]
 		m, f := takeoverModel(t, lang, true)
 		s := flat(m.render())
-		for _, w := range []string{"jump demo-chain", "qhost cannot read this rule to the end", want} {
+		for _, w := range []string{"jump demo-chain", reason, want} {
 			if !strings.Contains(s, w) {
 				t.Errorf("%v: the page lacks %q:\n%s", lang, w, s)
 			}

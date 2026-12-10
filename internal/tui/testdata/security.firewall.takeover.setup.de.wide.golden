@@ -15,7 +15,7 @@
 │ nftables inet filter input║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                           │
 │   -> ufw allow 443/tcp    ║ machen.                                                      ║                           │
 │ nftables inet filter input║ qhost schaltet ufw ein und legt die Regeln von nftables als  ║                           │
-│   -> not needed: ufw does ║ ufw-Regeln an, je für alle, über IPv4 und IPv6, mit dem      ║                           │
+│   -> nicht nötig: ufw sper║ ufw-Regeln an, je für alle, über IPv4 und IPv6, mit dem      ║                           │
 ╰───────────────────────────║ Kommentar "taken over from ...". nftables bleibt an, darum   ║───────────────────────────╯
   Drücke N, um nftables in z║ muss eine Verbindung vorerst beide Firewalls passieren. Noch ║t 1 schaltet ufw mit den    
   Regeln oben ein, während n║ wird nichts abgeschaltet.                                    ║ch nicht neu an und         

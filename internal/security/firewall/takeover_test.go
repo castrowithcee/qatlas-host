@@ -318,3 +318,22 @@ func TestAllowsFormAndParse(t *testing.T) {
 		}
 	}
 }
+
+func TestEveryTakeoverTextHasACode(t *testing.T) {
+	seen := map[string]bool{}
+	for text, code := range takeCodes {
+		if !slices.Contains(hostfirewall.TakeoverCodes, code) || seen[code] {
+			t.Errorf("code %q of %q is unknown or used twice", code, text)
+		}
+		seen[code] = true
+	}
+	if len(seen) != len(hostfirewall.TakeoverCodes) {
+		t.Errorf("%d texts have a code, %d codes exist", len(seen), len(hostfirewall.TakeoverCodes))
+	}
+	tk := mapTakeover(KindNftables, hostfirewall.TakeoverSources{Nft: nftHost})
+	for _, r := range tk.Rules {
+		if (r.Note != "" || r.Unclear != "") && r.Code == "" {
+			t.Errorf("rule %q has a text without a code", r.Existing)
+		}
+	}
+}
