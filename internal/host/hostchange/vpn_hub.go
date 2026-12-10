@@ -87,6 +87,7 @@ func RegisterVPNActions(r *Registry, h VPNHost) error {
 		{ID: ActionVPNHubSetup, Plan: h.planSetup, Inverse: h.inverse}, {ID: ActionVPNHubRemove, Plan: h.planRemove},
 		{ID: ActionVPNMemberInvite, Plan: h.planInvite, Inverse: h.inverse}, {ID: ActionVPNMemberAdd, Plan: h.planMemberAdd, Inverse: h.inverse},
 		{ID: ActionVPNMemberRemove, Plan: h.planMemberRemove, Inverse: h.inverse}, {ID: ActionVPNJoin, Plan: h.planJoin, Inverse: h.inverse},
+		{ID: ActionVPNTakeOver, Plan: h.planTakeOver, Inverse: h.inverse},
 	} {
 		if err := r.Register(d); err != nil {
 			return err
@@ -282,12 +283,13 @@ func (h VPNHost) serviceUpPart() (Plan, error) {
 	return p.plan, nil
 }
 
-// portCloseOrSkip closes the port of the hub like the firewall action, but passes over a rule that is not there any
-// more, as after a rule taken away by hand: nothing is closed then and no other rule is touched.
-func (h VPNHost) portCloseOrSkip(port int) Plan {
-	p := h.Firewall.ufwPortPlan(false, &firewallState{Port: port, Protocol: "udp"})
+// portOrSkip opens or closes the port of the hub like the firewall action, but passes over a port that is open or
+// closed already, as after a rule taken away by hand or one an admin made before a takeover: nothing changes then and
+// no other rule is touched.
+func (h VPNHost) portOrSkip(open bool, port int) Plan {
+	p := h.Firewall.ufwPortPlan(open, &firewallState{Port: port, Protocol: "udp", Reason: vpnhub.FirewallReason})
 	capture, resolve, seal, check := p.Capture, p.Resolve, p.Seal, p.Check
-	missing := false
+	missing := false // the port is as wanted already
 	p.Capture = func(ctx context.Context) (json.RawMessage, error) {
 		if err := h.Firewall.ufwLeads(ctx); err != nil {
 			return nil, err
@@ -296,7 +298,7 @@ func (h VPNHost) portCloseOrSkip(port int) Plan {
 		if err != nil {
 			return nil, Refusef("the rules of the firewall cannot be read: %v", err)
 		}
-		if !slices.ContainsFunc(ports, func(o hostfirewall.OpenPort) bool { return o.Port == port && o.Protocol == "udp" }) {
+		if slices.ContainsFunc(ports, func(o hostfirewall.OpenPort) bool { return o.Port == port && o.Protocol == "udp" }) == open {
 			missing = true
 			return json.RawMessage(noFileState), nil
 		}
@@ -382,14 +384,14 @@ func (h VPNHost) inversePart(ps recipePartState) (Plan, error) {
 		}
 		return h.routePart(n, false), nil
 	case vpnPartPort:
-		return h.Firewall.inverse(true)(ps.State)
+		return h.inversePort(ps.State)
 	case vpnPartPeerConfig, vpnPartPeerLive:
 		return inversePeer(ps)
 	case vpnPartService:
 		ps.Kind = partServiceUp // the part is the generic one that turned the unit on
 		return recipeActions{rd: h.Services}.inverseService(ps)
 	}
-	return Plan{}, fmt.Errorf("the recorded state holds the unknown part %q", ps.Kind)
+	return h.inverseTakeOverPart(ps)
 }
 
 func decodeVPNNetwork(raw json.RawMessage, st *vpnRouteState) (netip.Prefix, error) {
@@ -441,7 +443,7 @@ func (h VPNHost) planRemove(args []string, _ []byte) (Plan, error) {
 			return fmt.Errorf("%s still runs after it was turned off", vpnhub.Unit)
 		},
 	}
-	port := h.portCloseOrSkip(s.Port)
+	port := h.portOrSkip(false, s.Port)
 	gone := func(kind string, notReversible string) Plan {
 		path, _ := vpnFilePath(kind)
 		return Plan{Commands: []Command{removeFileCommand(kind)}, NotReversible: notReversible,

@@ -235,6 +235,9 @@ func vpnAnswerResult() (output.Object, error) {
 	if m == nil {
 		return output.Object{}, errors.New("this host has not joined a hub; join one with 'sudo qhost vpn join <invitation>'")
 	}
+	if m.TakenOver() {
+		return output.Object{}, errors.New("this host was taken over as a member of the hub " + m.HubDNSName + "; it joined without an invitation and has no answer")
+	}
 	return output.Object{Fields: []output.Field{
 		{Name: "answer", Value: m.Answer().String()}, {Name: "hub", Value: m.HubDNSName + ":" + strconv.Itoa(m.HubPort)},
 		{Name: "address", Value: m.Address}, {Name: "public_key", Value: m.PublicKey}, {Name: "interface", Value: m.Interface},

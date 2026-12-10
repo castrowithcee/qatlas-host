@@ -59,6 +59,12 @@ type Membership struct {
 // Answer is the answer of this host to its invitation.
 func (m Membership) Answer() Answer { return Answer{ID: m.Invite, Key: m.PublicKey} }
 
+// TakenOver says the membership was taken over from a configuration that was there, so it has no invitation and no answer.
+func (m Membership) TakenOver() bool { return m.Invite == "" }
+
+// takenOverID stands in for the invitation of a membership that was taken over, only to check its other fields.
+const takenOverID = "0000000000000000"
+
 // Hub is the hub that this host is.
 type Hub struct {
 	Interface string `json:"interface"`
@@ -152,10 +158,15 @@ func (s State) validMember(name, address string) bool {
 	return CheckMemberName(name) == nil && err == nil && CheckMemberAddress(netip.PrefixFrom(a, network.Bits())) == nil && network.Contains(a)
 }
 
-// check reads the fields that came from the invitation as that invitation, so they get the same checks.
+// check reads the fields that came from the invitation as that invitation, so they get the same checks. A membership
+// that was taken over has no invitation and is checked with a stand-in id.
 func (m Membership) check() error {
 	addr, err := netip.ParsePrefix(m.Address)
-	inv := Invitation{ID: m.Invite, DNSName: m.HubDNSName, Port: m.HubPort, HubKey: m.HubPublicKey, Address: addr, Expires: time.Unix(0, 0)}
+	id := m.Invite
+	if id == "" {
+		id = takenOverID
+	}
+	inv := Invitation{ID: id, DNSName: m.HubDNSName, Port: m.HubPort, HubKey: m.HubPublicKey, Address: addr, Expires: time.Unix(0, 0)}
 	if _, perr := ParseInvitation(inv.String()); err != nil || perr != nil || m.Interface != Interface || CheckKey(m.PublicKey) != nil {
 		return errors.New("not valid")
 	}
