@@ -4,8 +4,10 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/routes"
@@ -14,27 +16,106 @@ import (
 const (
 	routeListDir = ".qhost"
 	routeListRel = routes.ListRel
-	// routeDynamicDir is the folder of the proxy stack that holds the files for the routes.
-	routeDynamicDir = "dynamic"
 )
 
 func routeListPath() string { return filepath.Join(recipe.StackRoot, routeListRel) }
 
-func proxyStackDir() string { return recipe.StackDir(recipe.TraefikRecipeName) }
+// proxy is a reverse proxy that qhost writes the routes for: its recipe and stack, the folder of the stack that holds
+// one file per route, and how it learns of a change. Traefik watches its folder; Caddy is told to reload.
+type proxy struct {
+	recipe string
+	title  string
+	dir    string
+	format routes.Format
+	reload func(ctx context.Context, stackDir string) error
+}
 
-func proxyDynamicDir() string { return filepath.Join(proxyStackDir(), routeDynamicDir) }
+var (
+	traefikProxy = proxy{recipe.TraefikRecipeName, "Traefik", "dynamic", routes.Traefik, nil}
+	caddyProxy   = proxy{recipe.CaddyRecipeName, "Caddy", "routes", routes.Caddy, reloadCaddy}
+	proxies      = []proxy{traefikProxy, caddyProxy}
+)
 
-// routeFiles are the files below the stack root that belong to the routes now: the list and the files of the proxy.
-func routeFiles() []string {
-	files := []string{routeListRel}
-	entries, _ := os.ReadDir(proxyDynamicDir())
-	for _, e := range entries {
-		if n := e.Name(); strings.HasPrefix(n, "qhost-") && strings.HasSuffix(n, ".yml") {
-			files = append(files, recipe.TraefikRecipeName+"/dynamic/"+n)
+func (p proxy) stackDir() string  { return recipe.StackDir(p.recipe) }
+func (p proxy) routesDir() string { return filepath.Join(p.stackDir(), p.dir) }
+
+// installed says the stack of the proxy is on the host: its compose file is there. The folder alone does not count,
+// because it stays with its data when the proxy is removed or replaced. Without the stack there is no file to write;
+// the list alone is kept and route.sync writes the files when the proxy is there.
+func (p proxy) installed() bool {
+	info, err := os.Lstat(filepath.Join(p.stackDir(), "compose.yaml"))
+	return err == nil && info.Mode().IsRegular()
+}
+
+// installedProxies are the proxies with a stack, in the order of proxies. Both only while one is being replaced
+// by the other, so that the new one has every route before the old one goes.
+func installedProxies() []proxy {
+	var out []proxy
+	for _, p := range proxies {
+		if p.installed() {
+			out = append(out, p)
 		}
 	}
-	if _, err := os.Lstat(filepath.Join(proxyStackDir(), routes.OverrideFile)); err == nil {
-		files = append(files, recipe.TraefikRecipeName+"/"+routes.OverrideFile)
+	return out
+}
+
+// caddyReload runs "caddy reload" in the container of the Caddy stack, which makes Caddy read its Caddyfile and the
+// files in routes/ again without dropping connections. A stack that is not running needs none: it reads them when it
+// starts. The run of the stack that the commit of the routes starts can stop the container, for a backup of its data,
+// and start it again, so the container can be in the middle of stopping when it is asked ("cannot exec in a stopped
+// state") while Docker still lists it as running. A failed reload is therefore tried again until the container runs and reloads, or
+// is not running. Tests replace it.
+var caddyReload = func(ctx context.Context, stackDir string) error {
+	run := func(args ...string) (string, error) {
+		cmd := exec.CommandContext(ctx, "docker", append([]string{"compose", "--project-directory", stackDir}, args...)...)
+		cmd.Env = []string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL=C"}
+		out, err := cmd.CombinedOutput()
+		return strings.TrimSpace(string(out)), err
+	}
+	for attempt := 0; ; attempt++ {
+		id, err := run("ps", "--status", "running", "-q", "caddy")
+		if err != nil {
+			return fmt.Errorf("cannot ask Docker whether Caddy runs: %v: %s", err, id)
+		}
+		if id == "" {
+			return nil
+		}
+		out, err := run("exec", "-T", "caddy", "caddy", "reload", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile")
+		if err == nil {
+			return nil
+		}
+		if attempt == caddyReloadTries {
+			return fmt.Errorf("caddy reload failed: %v: %s", err, out)
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(caddyReloadWait):
+		}
+	}
+}
+
+// caddyReloadTries and caddyReloadWait bound how long a reload waits for a container that is being stopped or started.
+const (
+	caddyReloadTries = 10
+	caddyReloadWait  = 2 * time.Second
+)
+
+func reloadCaddy(ctx context.Context, stackDir string) error { return caddyReload(ctx, stackDir) }
+
+// routeFiles are the files below the stack root that belong to the routes now: the list and the files of the proxies.
+func routeFiles() []string {
+	files := []string{routeListRel}
+	for _, p := range proxies {
+		entries, _ := os.ReadDir(p.routesDir())
+		for _, e := range entries {
+			if n := e.Name(); strings.HasPrefix(n, "qhost-") && strings.HasSuffix(n, p.format.Suffix) {
+				files = append(files, p.recipe+"/"+p.dir+"/"+n)
+			}
+		}
+		if _, err := os.Lstat(filepath.Join(p.stackDir(), routes.OverrideFile)); err == nil {
+			files = append(files, p.recipe+"/"+routes.OverrideFile)
+		}
 	}
 	return files
 }
@@ -63,6 +144,8 @@ func runRouteStep(c Command) error {
 			next, err := l.Without(c.Argv[2])
 			return next, true, err
 		})
+	case c.Argv[0] == stepRouteApply && isProxyVerb(c.Argv):
+		return runProxyRouteStep(ctx, c.Argv[1:], bad)
 	case c.Argv[0] == stepRouteApply && len(c.Argv) > 2 && c.Argv[1] == "add":
 		return addRoute(ctx, c.Argv[2:])
 	}
@@ -104,17 +187,29 @@ func joinProxyNetwork(ctx context.Context, t routes.Target) error {
 	return nil
 }
 
-// syncProxyNetworks writes the file that joins the proxy to the network of each stack the list leads to, and adds
-// it to files when it changed. Like the files of the routes it needs the stack of the proxy.
-func syncProxyNetworks(l routes.List, files *[]string) error {
-	if info, err := os.Lstat(proxyStackDir()); err != nil || !info.IsDir() {
-		return nil
+// writeProxyRoutes makes the folder of the proxy hold the files of the routes in l, joins the proxy to the network
+// of each stack the routes lead to, and has the proxy read the files when it must be told. It adds what it wrote or
+// removed to files. It is the one place that writes the routes for a proxy, for the actions of the routes and for
+// moving them to another proxy.
+func writeProxyRoutes(ctx context.Context, p proxy, l routes.List, files *[]string) error {
+	changed, err := p.format.Sync(p.routesDir(), l, routeGateway)
+	if err != nil {
+		return err
 	}
-	changed, err := routes.SyncOverride(proxyStackDir(), recipe.TraefikRecipeName, l)
-	if changed {
-		*files = append(*files, recipe.TraefikRecipeName+"/"+routes.OverrideFile)
+	for _, n := range changed {
+		*files = append(*files, p.recipe+"/"+p.dir+"/"+n)
 	}
-	return err
+	joined, err := routes.SyncOverride(p.stackDir(), p.recipe, l)
+	if joined {
+		*files = append(*files, p.recipe+"/"+routes.OverrideFile)
+	}
+	if err != nil {
+		return err
+	}
+	if p.reload != nil && len(changed) > 0 {
+		return p.reload(ctx, p.stackDir())
+	}
+	return nil
 }
 
 // applyRoutes makes the new list from the one on the host. exists false removes the list file.
@@ -135,19 +230,12 @@ func applyRoutes(ctx context.Context, change func(routes.List) (routes.List, boo
 		return err
 	}
 	files := []string{routeListRel}
-	// Without the stack of the proxy there is no file to write; the list alone is kept, and route.sync writes the
+	// Without the stack of a proxy there is no file to write; the list alone is kept, and route.sync writes the
 	// files when the proxy is there.
-	if info, err := os.Lstat(proxyStackDir()); err == nil && info.IsDir() {
-		changed, err := routes.Sync(proxyDynamicDir(), next, routeGateway)
-		if err != nil {
+	for _, p := range installedProxies() {
+		if err := writeProxyRoutes(ctx, p, next, &files); err != nil {
 			return err
 		}
-		for _, n := range changed {
-			files = append(files, recipe.TraefikRecipeName+"/dynamic/"+n)
-		}
-	}
-	if err := syncProxyNetworks(next, &files); err != nil {
-		return err
 	}
 	if exists {
 		err = routes.WriteFile(routeListPath(), next)

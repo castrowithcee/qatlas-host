@@ -127,7 +127,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"stationkeys/stationkeys.go", "only reads the key file of the control stations, in OpenSSH format; opening its folder is all it does"},
 	{"stacks/secretswrite.go", "secrets.env, an env file read by Docker Compose"},
 	{"uninstall/firewall.go", "removes qhost's block from after.rules and after6.rules of ufw, files in the format of ufw"},
-	{"software/routes/traefik.go", "the route files of Traefik in its own format, and the list of routes in the stacks repository, whose version field Decode in routes.go checks"},
+	{"software/routes/traefik.go", "the route files of Traefik and Caddy in their own formats, and the list of routes in the stacks repository, whose version field Decode in routes.go checks"},
 }
 
 var fileWriters = map[string]map[string]bool{

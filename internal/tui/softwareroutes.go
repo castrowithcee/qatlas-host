@@ -407,6 +407,9 @@ func (m *Model) foundText(f routefound.Found) string {
 	if f.Service != "" {
 		name += "/" + f.Service
 	}
+	if f.Proxy == routefound.ProxyCaddy {
+		return t.Lookup(textRtFoundCaddy, name, f.Rule, where)
+	}
 	if f.Rule == "" {
 		return t.Lookup(textRtFoundEnable, name, f.Enable, where)
 	}

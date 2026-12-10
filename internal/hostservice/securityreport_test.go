@@ -173,6 +173,23 @@ func TestSecurityReportNotesWhatItCouldNotRead(t *testing.T) {
 	}
 }
 
+func TestSecurityReportNamesEachNoteOnce(t *testing.T) {
+	r, ctx := newAssessRig(), context.Background()
+	a := r.assessor(t)
+	off := "no firewall is on, see the check firewall"
+	r.checks = append(r.checks, assess.Check{ID: "ports.a", State: assess.StateUnavailable, Note: off},
+		assess.Check{ID: "updates", State: assess.StateUnavailable, Note: "the updates could not be read"},
+		assess.Check{ID: "ports.b", State: assess.StateUnavailable, Note: off})
+	r.notes = []string{"the updates could not be read", "a note of the assessment"}
+	r.updErr = errors.New("apt failed")
+	want := []string{off, "the updates could not be read", "a note of the assessment", "the pending updates could not be read"}
+	for _, rep := range a.reports(ctx, reportPeriods) {
+		if !slices.Equal(rep.Notes, want) {
+			t.Fatalf("%s notes %q", rep.Period, rep.Notes)
+		}
+	}
+}
+
 type fixedClock struct{ at time.Time }
 
 func (c fixedClock) Now() time.Time                       { return c.at }
