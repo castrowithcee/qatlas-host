@@ -33,8 +33,11 @@ func useNetFixture(t *testing.T, state string) {
 			t.Fatal(err)
 		}
 	}
-	old := netSources
-	t.Cleanup(func() { netSources = old })
+	old, oldEnv := netSources, hostEnv
+	t.Cleanup(func() { netSources, hostEnv = old, oldEnv })
+	// The command is for administrators; the test stands in for one, whoever runs it.
+	hostEnv.euid = func() int { return 1000 }
+	hostEnv.admin = func(int) (bool, error) { return true, nil }
 	netSources = func() netshow.Sources {
 		return netshow.Sources{
 			StatePath: path,
