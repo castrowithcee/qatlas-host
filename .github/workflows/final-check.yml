@@ -47,7 +47,7 @@ jobs:
           - part: e2e-docker
             sections: docker docker-stack crowdsec
           - part: e2e-rootless
-            sections: rootless tui-proposals
+            sections: rootless tui-proposals host-setup
           - part: e2e-sources
             sections: source-git
           - part: e2e-proxy-network
