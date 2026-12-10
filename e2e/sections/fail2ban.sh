@@ -70,9 +70,11 @@ f2b_assess() {
 # f2b_clock prints the time of day on the host, $1 minutes ago, as HH:MM in the clock the schedule uses (local).
 f2b_clock() { docker exec "$host" date -d "$1 minutes ago" +%H:%M; }
 
-# f2b_report_has succeeds when the webhook receiver recorded a daily security report with the jail line of the
-# ban and the address $1 as one of the blocked addresses.
-f2b_report_has() { hook_has /notify security-report 'Bans per jail: sshd 1' "$1"; }
+# f2b_report_has succeeds when the webhook receiver recorded a daily security report with the ban in the jail sshd
+# and the address $1 as one of the blocked addresses; a webhook gets the report as JSON.
+f2b_report_has() {
+	hook_has /notify security-report '\"jails\":[{\"name\":\"sshd\",\"count\":1}]' "\\\"addresses\\\":[\\\"$1\\\"]"
+}
 
 # f2b_report makes the host service send the daily report, which comes at the start of the updates of the host: the
 # schedule is moved so that this start was two minutes ago, which is later than the one the service has noted for the
