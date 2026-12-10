@@ -193,7 +193,21 @@ func (a *securityAssessor) periodReport(ctx context.Context, base notifier.Secur
 	for _, x := range recent {
 		r.Recent = append(r.Recent, notifier.SecurityAnomaly{Time: x.Time, Kind: x.Kind, User: x.User, Address: x.Address, Detail: x.Detail})
 	}
+	r.Notes = distinctNotes(r.Notes)
 	return r
+}
+
+// distinctNotes keeps each note once, at its first place: several checks give the same note when one reading fails.
+func distinctNotes(notes []string) []string {
+	seen := make(map[string]bool, len(notes))
+	out := notes[:0]
+	for _, n := range notes {
+		if !seen[n] {
+			seen[n] = true
+			out = append(out, n)
+		}
+	}
+	return out
 }
 
 // reportBans adds the blocked addresses of each tool; what cannot be read becomes a note.
