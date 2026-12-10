@@ -29,16 +29,19 @@ const (
 	bkChoiceSFTPPassword = "sftp-password"
 )
 
+// borgKinds are the kinds of target borg can keep a repository on.
+var borgKinds = map[backuptarget.Kind]bool{backuptarget.KindLocal: true, backuptarget.KindSFTP: true}
+
 // newBackupKey makes the key of the backups; tests replace it with a fixed placeholder.
 var newBackupKey = backuptarget.NewKey
 
 // backupDraft is what the forms of a new target collected. key is the key the last form shows; it lives only as long
 // as that form.
 type backupDraft struct {
-	name, choice string
-	target       backuptarget.Target
-	access       backuptarget.Access
-	key          string
+	name, choice, tool string
+	target             backuptarget.Target
+	access             backuptarget.Access
+	key                string
 }
 
 // backupChoice is how a choice of the first form maps to a target: its kind and login, the fields that are settings
@@ -67,6 +70,8 @@ func (m *Model) backupTargetForm() *settingsForm {
 			choice(string(backuptarget.KindLocal), textBkChoiceLocal), choice(bkChoiceSFTPKey, textBkChoiceSFTPKey),
 			choice(bkChoiceSFTPPassword, textBkChoiceSFTPPassword), choice(string(backuptarget.KindS3), textBkChoiceS3),
 			choice(string(backuptarget.KindREST), textBkChoiceREST)}},
+		{ID: "tool", Kind: kittui.FieldChoice, Label: textFieldBkTool, Hint: textHintBkTool, Choices: []kittui.Choice{
+			choice(string(backuptarget.ToolRestic), textBkToolRestic), choice(string(backuptarget.ToolBorg), textBkToolBorg)}},
 	})
 	if f != nil {
 		f.form.SetLead(textLeadBkTarget)
@@ -134,8 +139,10 @@ func (m *Model) submitBackupTarget(f *settingsForm, v map[kittui.FieldID]kittui.
 		f.problems(m.bad("name", textProblemBkName))
 	case taken:
 		f.problems(m.bad("name", textProblemBkTaken))
+	case backuptarget.Tool(v["tool"].Choice) == backuptarget.ToolBorg && !borgKinds[backupChoices[string(v["kind"].Choice)].kind]:
+		f.problems(m.bad("tool", textProblemBkBorgKind))
 	default:
-		return m.openForm(m.backupAccessForm(backupDraft{name: name, choice: string(v["kind"].Choice)}))
+		return m.openForm(m.backupAccessForm(backupDraft{name: name, choice: string(v["kind"].Choice), tool: string(v["tool"].Choice)}))
 	}
 	return nil
 }
@@ -159,6 +166,9 @@ func (m *Model) submitBackupAccess(f *settingsForm, v map[kittui.FieldID]kittui.
 		return nil
 	}
 	var settings []string
+	if d.tool == string(backuptarget.ToolBorg) {
+		settings = append(settings, "tool=borg")
+	}
 	if c.auth != "" {
 		settings = append(settings, "auth="+c.auth)
 	}
@@ -204,7 +214,7 @@ func (m *Model) submitBackupKey(f *settingsForm, v map[kittui.FieldID]kittui.For
 	}
 	a := hostAsk{id: hostchange.ActionBackupAddTarget, args: append([]string{d.name}, d.target.Args()...), secret: secret,
 		mask:     append(in.Secrets(), secretLines([]byte(d.access.PrivateKey))...),
-		question: m.text.Lookup(textAskBkAdd, d.name, kittui.Escape(d.target.Repository())),
+		question: m.text.Lookup(textAskBkAdd, d.name, kittui.Escape(d.target.Repository()), d.target.Program()),
 		then:     func(bool) tea.Cmd { return m.readBackupTargets() }}
 	if m.askHost(a, f) {
 		m.dropForm()

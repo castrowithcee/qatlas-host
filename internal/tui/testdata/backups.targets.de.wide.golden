@@ -3,16 +3,16 @@
   (Ziele)  Regelmäßiges Backup                                                                                          
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                [ d entfernen ] [ s Schlüssel zeigen ] [ h prüfen ] [ n Ziel hinzufügen ]
-  Die Backups dieses Hosts gehen mit restic an diese Ziele. Beim Einrichten eines Ziels entsteht dort sein Repository,  
-  und sein Schlüssel erscheint einmal: Verwahre ihn außerhalb dieses Hosts, sonst lassen sich die Backups nach dem      
-  Verlust des Hosts nicht mehr lesen. Die Liste enthält kein Geheimnis. Schlüssel und Zugang jedes Ziels liegen auf     
-  diesem Host mit systemd-creds verschlüsselt. restic muss installiert sein: sudo qhost software install restic --      
-  confirm.                                                                                                              
+  Die Backups dieses Hosts gehen an diese Ziele, je mit restic oder borg. Beim Einrichten eines Ziels entsteht dort sein
+  Repository, und sein Schlüssel erscheint einmal: Verwahre ihn außerhalb dieses Hosts, sonst lassen sich die Backups   
+  nach dem Verlust des Hosts nicht mehr lesen. Die Liste enthält kein Geheimnis. Schlüssel und Zugang jedes Ziels liegen
+  auf diesem Host mit systemd-creds verschlüsselt. Das Werkzeug des Ziels muss installiert sein: sudo qhost software    
+  install restic --confirm, oder borg statt restic.                                                                     
                                                                                                                         
-  NAME     ART     REPOSITORY                   ANMELDUNG                                                               
-  ───────────────────────────────────────────────────────                                                               
-> disk     Ordner  /mnt/backup/restic           keine                                                                   
-  offsite  SFTP    sftp:u100@192.0.2.10:restic  Passwort                                                                
+  NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG                                                     
+  ─────────────────────────────────────────────────────────────────                                                     
+> disk     Ordner  restic    /mnt/backup/restic           keine                                                         
+  offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort                                                      
                                                                                                                         
                                                                                                                         
                                                                                                                         

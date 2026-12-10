@@ -4,7 +4,7 @@
 ────────────────────────────────────────────────────────────────────────────────
                                   [ D switch off ] [ B run now ] [ E switch on ]
 ╭─ Regular backup ─────────────────────────────────────────────── switched on ─╮
-│ Target: disk                                                                 │
+│ Target: disk (restic)                                                        │
 │ Time: ╔═ Change the host ════════════════════════════════════════════╗       │
 │ Last r║ ⚠ Start a backup to the target disk now, out of the          ║312.0  │
 │ MiB of║   schedule?                                                  ║       │

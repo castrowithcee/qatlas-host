@@ -4,7 +4,7 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                           [ D switch off ] [ B run now ] [ E switch on ]
 ╭─ Regular backup ─────────────────────────────────────────────────────────────────────────────────────── switched on ─╮
-│ Target: disk                                                                                                         │
+│ Target: disk (restic)                                                                                                │
 │ Time: sun 01:00 UTC (the backup place of the schedule)                                                               │
 │ Last run: failed at 2026-03-04 10:00 after 31s in the step backup                                                    │
 │ Error: repository is locked, the target /mnt/backup/restic is not reachable                                          │

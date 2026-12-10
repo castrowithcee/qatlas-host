@@ -73,7 +73,7 @@ func TestBackupsStandBetweenSecurityAndNetwork(t *testing.T) {
 func TestBackupTargetListShowsNoSecretAndOffersTheActions(t *testing.T) {
 	m, _ := backupModel(t, i18n.English, wideWidth, 40, testBackupTargets(t), placeholderBackupKey)
 	screen := flat(m.render())
-	for _, want := range []string{"disk folder /mnt/backup/restic none", "offsite SFTP sftp:u100@192.0.2.10:restic password",
+	for _, want := range []string{"disk folder restic /mnt/backup/restic none", "offsite SFTP restic sftp:u100@192.0.2.10:restic password",
 		"h check", "s show key", "d remove"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the list lacks %q:\n%s", want, screen)
@@ -139,6 +139,33 @@ func TestBackupTargetKeyGoesWithItsForm(t *testing.T) {
 	send(m, seq(keys("n"), typed("usb"), keys("f2"), typed("/mnt/usb/restic"), keys("f2"), keys("esc"))...)
 	if m.set.form != nil || m.modal != nil || strings.Contains(m.render(), key) || len(f.reqs) != 0 {
 		t.Fatalf("the key outlived its form, or something ran:\n%s", m.render())
+	}
+}
+
+func TestBackupTargetWithBorgCarriesItsToolAndShowsItInTheList(t *testing.T) {
+	st := testBackupTargets(t)
+	borg, err := backuptarget.ParseArgs("local", []string{"path=/mnt/backup/borg", "tool=borg"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	m, f := backupModel(t, i18n.English, wideWidth, 40, st.With("vault", &borg), placeholderBackupKey)
+	if screen := flat(m.render()); !strings.Contains(screen, "vault folder borg /mnt/backup/borg none") {
+		t.Fatalf("the list lacks the borg target:\n%s", screen)
+	}
+	send(m, seq(keys("n"), typed("usb"), keys("down", "down", "right", "f2"), typed("/mnt/usb/restic"), keys("f2"))...)
+	send(m, seq(typed(backuptarget.ConfirmPart(placeholderBackupKey)), keys("f2"))...)
+	send(m, "y")
+	want := []string{"usb", "local", "path=/mnt/usb/restic", "tool=borg"}
+	if len(f.bgs) != 1 || !slices.Equal(f.bgs[0].Args[len(f.bgs[0].Args)-len(want):], want) {
+		t.Fatalf("runs %v, want the arguments %q", f.bgs, want)
+	}
+}
+
+func TestBackupTargetRefusesBorgForS3AndRESTServers(t *testing.T) {
+	m, f := backupModel(t, i18n.English, wideWidth, 40, backuptarget.NewState(), placeholderBackupKey)
+	send(m, seq(keys("n"), typed("cloud"), keys("down", "right", "right", "right", "down", "right", "f2"))...)
+	if m.set.form == nil || m.set.form.kind != formBackupTarget || !strings.Contains(flat(m.render()), "borg cannot keep a repository") || len(f.reqs) != 0 {
+		t.Fatalf("borg on S3 was not refused:\n%s", m.render())
 	}
 }
 

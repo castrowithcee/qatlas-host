@@ -119,7 +119,7 @@ func (m *Model) fillBackupSnapshots() {
 	}
 }
 
-// sizeCell is a size, or a dash where restic did not report one.
+// sizeCell is a size, or a dash where the tool did not report one.
 func sizeCell(n int64) string {
 	if n <= 0 {
 		return "-"
@@ -170,6 +170,9 @@ func (m *Model) regularLines(width int, style kittui.TextStyle) []string {
 	target, when := t.Lookup(textBkrNoTarget), t.Lookup(textBkrNoPlace)
 	if r.res.Target != "" {
 		target = r.res.Target
+		if tg, ok := m.bk.st.Targets[target]; ok && m.bk.read {
+			target += " (" + string(tg.Program()) + ")"
+		}
 	}
 	if p := r.placeText(); p != "" {
 		when = p
