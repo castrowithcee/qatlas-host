@@ -25,6 +25,18 @@ const (
 // RestoreStage is the private folder a restore extracts into and checks before it touches anything else.
 const RestoreStage = "/var/lib/qhost-host/restore"
 
+// The machine key of the vault and the systemd drop-in that hands it to the host service (hostvault.MachineKeyPath and
+// hostvault.DropInPath, which this package cannot import; a test of the command surface holds them together). The key
+// is never in a backup, so a restored drop-in without it would keep the host service from starting.
+const (
+	// VaultDropIn and VaultKey are the paths of the drop-in and of the key file.
+	VaultDropIn = "/etc/systemd/system/qhost.service.d/20-vault-machine-key.conf"
+	VaultKey    = "/var/lib/qhost-host/vault/machine-key"
+)
+
+// vaultKeyPath is where the machine key lies; tests replace it.
+var vaultKeyPath = VaultKey
+
 // maxRestorePaths bounds the paths of one restore, so that the question stays readable.
 const maxRestorePaths = 50
 
@@ -149,6 +161,27 @@ func checkRestoreParents(items []restoreItem) error {
 	return nil
 }
 
+// restoresDropIn tells whether an item that comes back to its old place holds the drop-in of the machine key: the
+// drop-in itself or a folder above it. Paths are clean and absolute, so a prefix test on whole names is exact.
+func restoresDropIn(items []restoreItem) bool {
+	for _, it := range items {
+		if it.Dest == it.Path && lexicallyUnder(it.Path, VaultDropIn) {
+			return true
+		}
+	}
+	return false
+}
+
+// itemsNameDropIn tells whether an item is the drop-in itself, which has nothing left to restore without the key.
+func itemsNameDropIn(items []restoreItem) bool {
+	for _, it := range items {
+		if it.Dest == VaultDropIn {
+			return true
+		}
+	}
+	return false
+}
+
 func planBackupRestoreFiles(args []string, _ []byte) (Plan, error) {
 	name, t, snapshot, err := restoreSource(ActionBackupRestoreFiles, args)
 	if err != nil {
@@ -170,12 +203,26 @@ func planBackupRestoreFiles(args []string, _ []byte) (Plan, error) {
 	if to != "/" {
 		place = "below " + to + ", each with its full path"
 	}
+	guard := restoresDropIn(items)
+	note := ""
+	if guard {
+		_, keyErr := os.Lstat(vaultKeyPath)
+		if keyErr != nil && itemsNameDropIn(items) {
+			return Plan{}, Refusef("%s is not restored: the machine key %s that it hands to the host service is not on this host and is never in a backup", VaultDropIn, vaultKeyPath)
+		}
+		note = " The drop-in " + VaultDropIn + " comes back only while the machine key " + vaultKeyPath + " exists, which is never in a backup; "
+		if keyErr != nil {
+			note += "it is not on this host now, so the drop-in is left out."
+		} else {
+			note += "it is checked again just before the copy."
+		}
+	}
 	return Plan{
 		Sentence: fmt.Sprintf("Restore %s from the snapshot %s of the backup target %s at %s %s. The %s first restores them into the private folder %s "+
 			"and reads them again against the repository; only when all of them are there and intact are they copied over what exists, "+
-			"which is overwritten file by file with the owner and mode of the snapshot. Files that are not in the snapshot stay.",
-			strings.Join(paths, ", "), snapshot, name, t.Repository(), place, t.Program(), RestoreStage),
-		Commands:      restoreFilesCommands(name, t, snapshot, items),
+			"which is overwritten file by file with the owner and mode of the snapshot. Files that are not in the snapshot stay.%s",
+			strings.Join(paths, ", "), snapshot, name, t.Repository(), place, t.Program(), RestoreStage, note),
+		Commands:      restoreFilesCommands(name, t, snapshot, items, guard),
 		NotReversible: "the files that are overwritten are not kept",
 		Capture: func(context.Context) (json.RawMessage, error) {
 			if err := requireListedTarget(name); err != nil {
@@ -188,7 +235,7 @@ func planBackupRestoreFiles(args []string, _ []byte) (Plan, error) {
 
 // restoreFilesCommands extract the paths into the private folder, check that each came back, copy each over its place and
 // delete the folder. The copy starts only after the extract, which checks what it wrote, has ended well.
-func restoreFilesCommands(name string, t backuptarget.Target, snapshot string, items []restoreItem) []Command {
+func restoreFilesCommands(name string, t backuptarget.Target, snapshot string, items []restoreItem, guardDropIn bool) []Command {
 	paths := make([]string, len(items))
 	for i, it := range items {
 		paths[i] = it.Path
@@ -201,6 +248,10 @@ func restoreFilesCommands(name string, t backuptarget.Target, snapshot string, i
 	for _, it := range items {
 		// The tools report success for a path that is not in the snapshot, so each one is looked for.
 		cmds = append(cmds, Command{Argv: []string{"find", RestoreStage + it.Path, "-maxdepth", "0"}})
+	}
+	if guardDropIn {
+		// Decided just before the copy: without the key file the extracted drop-in is dropped from the private folder.
+		cmds = append(cmds, Command{Argv: []string{"sh", "-c", `[ -e "$1" ] || rm -f -- "$2"`, "sh", vaultKeyPath, RestoreStage + VaultDropIn}})
 	}
 	for _, it := range items {
 		cmds = append(cmds, Command{Argv: []string{"mkdir", "-p", "--", path.Dir(it.Dest)}},

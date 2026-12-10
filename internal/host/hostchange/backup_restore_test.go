@@ -1,7 +1,9 @@
 package hostchange
 
 import (
+	"context"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -173,5 +175,130 @@ func TestBrowseListsWithTheToolOfTheTarget(t *testing.T) {
 	}
 	if _, err := planBackupBrowse([]string{"disk", "0123abcd", "etc"}, nil); err == nil {
 		t.Error("relative path accepted")
+	}
+}
+
+// withKeyFile points the machine key at a temporary path, which exists only when present is true.
+func withKeyFile(t *testing.T, present bool) {
+	t.Helper()
+	old := vaultKeyPath
+	vaultKeyPath = filepath.Join(t.TempDir(), "machine-key")
+	t.Cleanup(func() { vaultKeyPath = old })
+	if present {
+		if err := os.WriteFile(vaultKeyPath, []byte("stand-in"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+func restoreLines(t *testing.T, args ...string) (Plan, []string) {
+	t.Helper()
+	plan, err := planBackupRestoreFiles(append([]string{"disk", "0123abcd"}, args...), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var lines []string
+	for _, c := range plan.Commands {
+		lines = append(lines, c.Display())
+	}
+	return plan, lines
+}
+
+func TestRestoreOfADropInPlaceGuardsTheMachineKeyDropIn(t *testing.T) {
+	restoreTargets(t)
+	for _, p := range []string{"/etc", "/etc/systemd", "/etc/systemd/system", "/etc/systemd/system/qhost.service.d"} {
+		for _, present := range []bool{false, true} {
+			withKeyFile(t, present)
+			plan, lines := restoreLines(t, "/", p)
+			guard := ""
+			for _, l := range lines {
+				if strings.HasPrefix(l, "sh -c ") && strings.Contains(l, RestoreStage+VaultDropIn) {
+					guard = l
+				}
+			}
+			if guard == "" || !strings.Contains(guard, vaultKeyPath) {
+				t.Errorf("%s (key %v): no guard in\n%s", p, present, strings.Join(lines, "\n"))
+			}
+			if want := "is left out"; !present != strings.Contains(plan.Sentence, want) {
+				t.Errorf("%s (key %v): sentence %q", p, present, plan.Sentence)
+			}
+		}
+	}
+}
+
+func TestRestoreWithoutADropInOrBelowAFolderAddsNoGuard(t *testing.T) {
+	restoreTargets(t)
+	withKeyFile(t, false)
+	for name, args := range map[string][]string{
+		"other path":    {"/", "/etc/hosts", "/etc/systemd/system/other.service"},
+		"sibling name":  {"/", VaultDropIn + ".bak"},
+		"another place": {"/srv/back", "/etc"},
+	} {
+		plan, lines := restoreLines(t, args...)
+		if strings.Contains(strings.Join(lines, "\n"), "sh -c ") || strings.Contains(plan.Sentence, "machine key") {
+			t.Errorf("%s: guarded\n%s", name, strings.Join(lines, "\n"))
+		}
+	}
+}
+
+func TestRestoreRefusesTheDropInItselfWithoutTheKey(t *testing.T) {
+	restoreTargets(t)
+	withKeyFile(t, false)
+	if _, err := planBackupRestoreFiles([]string{"disk", "0123abcd", "/", VaultDropIn}, nil); err == nil {
+		t.Error("the drop-in alone was accepted without the key file")
+	}
+	withKeyFile(t, true)
+	if _, err := planBackupRestoreFiles([]string{"disk", "0123abcd", "/", VaultDropIn}, nil); err != nil {
+		t.Errorf("with the key file: %v", err)
+	}
+}
+
+func TestRestoreGuardRunsOnlyWhenTheKeyIsGone(t *testing.T) {
+	restoreTargets(t)
+	for _, present := range []bool{false, true} {
+		withKeyFile(t, present)
+		stage := filepath.Join(t.TempDir(), "x.conf")
+		if err := os.WriteFile(stage, []byte("x"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		// The same argv as the plan, with the staged copy in a temporary place.
+		plan, _ := restoreLines(t, "/", "/etc")
+		for _, c := range plan.Commands {
+			if c.Argv[0] == "sh" {
+				argv := append(append([]string{}, c.Argv[:len(c.Argv)-1]...), stage)
+				if out, err := exec.Command(argv[0], argv[1:]...).CombinedOutput(); err != nil {
+					t.Fatalf("%v: %s", err, out)
+				}
+			}
+		}
+		if _, err := os.Stat(stage); (err == nil) != present {
+			t.Errorf("key present %v: staged drop-in kept %v", present, err == nil)
+		}
+	}
+}
+
+func TestRestoreLeavesAJournalEntryWithTargetSnapshotPathsAndResult(t *testing.T) {
+	f := newBackupFixture(t)
+	withKeyFile(t, true)
+	r, err := backuptarget.ParseArgs("local", []string{"path=/mnt/backups/a"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, err := backuptarget.NewState().With("disk", &r).Marshal()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(backupTargetsPath, data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	args := []string{"disk", "0123abcd", "/", "/srv/app", "/srv/web"}
+	res, err := f.runner.Apply(context.Background(), ActionBackupRestoreFiles, args, nil)
+	if err != nil || res.Entry.Result != ResultApplied {
+		t.Fatalf("%+v %v", res, err)
+	}
+	got, err := f.runner.Journal.Get(res.Entry.ID)
+	if err != nil || got.Action != ActionBackupRestoreFiles || !slices.Equal(got.Args, args) ||
+		!strings.Contains(got.Sentence, "/srv/app, /srv/web") || got.SudoUID != 1000 {
+		t.Errorf("entry %+v %v", got, err)
 	}
 }

@@ -8,8 +8,8 @@ var backupShortHelp = map[string]string{
 - The key of the backups and the access are encrypted with systemd-creds below /etc/credstore.encrypted, never in plain text.
 - Setting up a target shows its key once and sets up nothing until you confirm that you saved it.
 - enable, disable, run and settings lead the regular backup, which a timer of systemd runs; status and snapshots show its last run.
-- The machine key of the vault is never in a backup: an /etc restored with the drop-in 20-vault-machine-key.conf but without the key file keeps the host service from starting.
-- browse lists the files of a snapshot and restore brings files and folders back, to their old place or into a folder.
+- The machine key of the vault is never in a backup: a restore brings the drop-in 20-vault-machine-key.conf back only while the key file exists on the host.
+- browse lists the files of a snapshot and restore brings files and folders back, to their old place or into a folder. Each restore is a journal entry with the target, snapshot, paths and result ('qhost host journal').
 - restore-stack brings a stack back: its data folders, volumes and database dumps, with a stop and start of the stack.
 - Backups of a stack before an update are 'qhost stack backup'.
 

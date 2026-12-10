@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 )
 
 func TestBackupRestoreNamesThePlaceFirstAndTheOldPlaceByDefault(t *testing.T) {
@@ -36,5 +37,11 @@ func TestBackupRestoreNeedsAPathAndStopsWithoutConfirm(t *testing.T) {
 	}
 	if want := []string{"disk", "0123abcd", "/etc"}; !slices.Equal(got[hostchange.ActionBackupBrowse], want) {
 		t.Errorf("browse args %q", got[hostchange.ActionBackupBrowse])
+	}
+}
+
+func TestRestoreGuardPathsAreThoseOfTheVault(t *testing.T) {
+	if hostchange.VaultDropIn != hostvault.DropInPath || hostchange.VaultKey != hostvault.MachineKeyPath {
+		t.Error("the restore guards other paths than the vault uses")
 	}
 }
