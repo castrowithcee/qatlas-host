@@ -59,6 +59,12 @@ recipe_stack_stopped() {
 
 scenario_software_stack() {
 	stack_dir=/srv/qhost/stacks/test-stack
+	# binding /srv/qhost/stacks writes the stack folders drop-in of the deploy service, and source remove keeps the
+	# folder in it; the last step puts it back as it found it
+	stack_dropin=/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf
+	stack_dropin_saved=$work/docker-stack-stack-folders.conf
+	rm -f "$stack_dropin_saved"
+	if docker exec "$host" test -e "$stack_dropin"; then docker exec "$host" cat "$stack_dropin" >"$stack_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
 	step 'a container recipe shows its plan with the source and the commit and changes nothing without --confirm'
 	[ "$(software_status test-stack)" = missing ] || fail "software list shows $(software_status test-stack) for the container recipe, want missing"
 	docker exec "$host" test ! -e /srv/qhost || fail '/srv/qhost exists before the first container recipe'
@@ -108,5 +114,11 @@ scenario_software_stack() {
 	docker exec "$host" docker compose -p test-stack down --remove-orphans >/dev/null 2>&1 || true
 	out=$(qd --output json source remove /srv/qhost/stacks --yes) || fail "source remove of /srv/qhost/stacks failed: $out"
 	docker exec "$host" rm -rf /srv/qhost /etc/qhost/recipes.json
+	if [ -e "$stack_dropin_saved" ]; then
+		docker exec -i "$host" sh -c "cat >'$stack_dropin'" <"$stack_dropin_saved" || fail 'cannot put the stack folders drop-in back'
+	else
+		docker exec "$host" rm -f "$stack_dropin" || fail 'cannot remove the stack folders drop-in'
+	fi
+	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
 	log "scenario: container recipe installed as $install_id and removed as $remove_id; the commit of each stands in /srv/qhost/stacks"
 }
