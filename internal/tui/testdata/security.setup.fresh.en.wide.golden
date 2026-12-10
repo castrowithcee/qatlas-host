@@ -1,0 +1,32 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   Assessment   SSH   Firewall   Unusual activity  (First setup)                                                        
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                          [ enter create administrator ]
+╭─ First setup ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Administrator with SSH key: open                                                                                     │
+│ Login with the key tested: open                                                                                      │
+│ SSH: keys only, no login as root: open                                                                               │
+│ Password of root locked: open                                                                                        │
+│ SSH port (optional): 22                                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+  Next step                                                                                                             
+                                                                                                                        
+  Create the administrator you work as from now on: a user with sudo, a password and your SSH key. Leave the password   
+  empty and qhost makes a random one, which it shows once.                                                              
+                                                                                                                        
+  Afterwards you log in as this user with your key in a new session to test it.                                         
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+m menu  R reload  q quit  ? help  k actions                                                                   ↑/↓ choose

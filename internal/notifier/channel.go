@@ -70,6 +70,19 @@ const (
 	EventAdminAdded     = "admin-added"
 	EventSSHKeyAdded    = "ssh-key-added"
 	EventPortOpened     = "port-opened"
+	// EventBackupFailed is a run of the regular backup that did not end well, sent at once. EventBackupDone is one
+	// that did, collected with the other events. Both come from the host service, once for each result.
+	EventBackupFailed = "backup-failed"
+	EventBackupDone   = "backup-done"
+	// EventBackupCheckFailed is a run of the weekly check of the backups that did not end well: the data read was not
+	// sound or the files restored did not match the repository. It is sent at once, once for each run.
+	EventBackupCheckFailed = "backup-check-failed"
+	// EventResourceWarning is a resource of the host that ran low for its hold time, or a disk forecast to fill up
+	// soon, and EventResourceCritical one that ran critically low. EventResourceResolved ends the situation of its
+	// subject. A critical one is sent at once, see urgentEvents; the others are collected.
+	EventResourceWarning  = "resource-warning"
+	EventResourceCritical = "resource-critical"
+	EventResourceResolved = "resource-resolved"
 )
 
 // The causes an event carries in addition to its type.
@@ -94,6 +107,11 @@ const (
 	CauseKernel = "kernel"
 	// CauseRevertFailed is a change-taken-back event whose take-back did not succeed: the change may still stand.
 	CauseRevertFailed = "revert-failed"
+	// CauseEased is a resource-warning that follows a critical level: the value fell below the critical threshold
+	// and is still above the warning one.
+	CauseEased = "eased"
+	// CauseGone is a resource-resolved whose subject, a file system, is no longer measured.
+	CauseGone = "gone"
 )
 
 // AllEvents lists every event in the order settings and answers show them.
@@ -101,7 +119,9 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
-var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered, EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened)
+var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
+	EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBackupFailed, EventBackupDone, EventBackupCheckFailed,
+	EventResourceWarning, EventResourceCritical, EventResourceResolved, EventSecurityAlert, EventSecurityFinding)
 
 // The security of an SMTP channel.
 const (
@@ -143,6 +163,9 @@ type Channel struct {
 	SendLogs bool `json:"send_logs,omitempty"`
 	// ImmediateEvents are the events the channel sends at once in addition to the urgent ones.
 	ImmediateEvents []string `json:"immediate_events,omitempty"`
+	// Report is how often the channel gets the security report: ReportOff, ReportDaily or ReportWeekly. Only a
+	// channel of the host has it; Validate fills in ReportWeekly for one that has none.
+	Report string `json:"report,omitempty"`
 	// host is set while a channel of the host is validated; it is never stored.
 	host bool
 }
@@ -351,6 +374,20 @@ func Validate(c Channel, s *Secrets) (Channel, error) {
 		}
 	default:
 		return c, invalid("the channel type must be webhook, slack, telegram or smtp")
+	}
+	return checkReport(c)
+}
+
+// checkReport checks the report setting, which only a channel of the host has and which defaults to weekly, and
+// goes on with the immediate events.
+func checkReport(c Channel) (Channel, error) {
+	switch {
+	case !c.host && c.Report != "":
+		return c, invalid("the report setting belongs to the channels of the host only")
+	case c.host && c.Report == "":
+		c.Report = ReportWeekly
+	case c.host && c.Report != ReportOff && c.Report != ReportDaily && c.Report != ReportWeekly:
+		return c, invalid("the report must be off, daily or weekly")
 	}
 	return checkImmediate(c)
 }

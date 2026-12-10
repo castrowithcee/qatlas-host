@@ -68,6 +68,7 @@ type settingsForm struct {
 	bk *backupDraft
 	// rcp is the recipe a form of Software sets up.
 	rcp *recipeForm
+	as  *assessForm // the finding a reason form of the Assessment page is about
 }
 
 // input is the input focus of the form, or of the editor that is open in it.
@@ -167,7 +168,9 @@ func (m *Model) notifyDetailForm(basics control.NotifyAddArgs) *settingsForm {
 			textField("user", textFieldUser, textHintUser, ""), notifySecretFields(basics.Type)[0],
 			textField("from", textFieldFrom, textHintFrom, ""), textField("to", textFieldTo, textHintTo, "")}
 	}
-	f := m.newSettingsForm(formNotifyDetail, textTitleNotifyDetail, append(append(fields, m.immediateFields(basics.Type, nil, textHintImmediateAdd)...), notifyLogsField()))
+	fields = append(append(fields, m.immediateFields(basics.Type, nil, textHintImmediateAdd)...), notifyLogsField())
+	fields = append(fields, m.reportFields(control.NotifyReportWeekly)...)
+	f := m.newSettingsForm(formNotifyDetail, textTitleNotifyDetail, fields)
 	if f != nil {
 		f.notify = basics
 	}
@@ -356,7 +359,7 @@ func (m *Model) submitNotifyDetail(f *settingsForm, v map[kittui.FieldID]kittui.
 		}
 		return s
 	}
-	args.SendLogs = v["send_logs"].Choice == choiceOn
+	args.SendLogs, args.Report = v["send_logs"].Choice == choiceOn, string(v["report"].Choice)
 	switch args.Type {
 	case control.NotifyWebhook:
 		args.Secret, args.Key = needSecret("secret"), needSecret("key")

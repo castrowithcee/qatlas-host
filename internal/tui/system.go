@@ -52,6 +52,7 @@ var systemPages = []systemEntry{
 	{pageStations, textPageStations},
 	{pageServices, textPageServices},
 	{pageLogs, textPageLogs},
+	{pageResources, textPageResources},
 }
 
 // systemTabs are the sub-tabs of the System screen: those of the area Host, or with monitor those of Monitoring.
@@ -99,6 +100,8 @@ type systemState struct {
 	stn stationPage
 	// logs is the page Logs of Monitoring.
 	logs logsPage
+	// res is the page Alerts of Monitoring.
+	res resourcePage
 }
 
 // systemMsg carries a read of the account files.
@@ -182,10 +185,13 @@ func (m *Model) accountsReader() *hostadmin.Host {
 	return hostadmin.NewHost(m.euid() == 0)
 }
 
-// hostRegistry describes the changes; it reads nothing from the host.
+// defaultHostRegistry is the registry a model describes the changes with; tests replace it.
+var defaultHostRegistry = hostchange.Default
+
+// hostRegistry describes the changes; only the preview of the firewall actions reads which firewall leads the host.
 func (m *Model) hostRegistry() *hostchange.Registry {
 	if m.hostReg == nil {
-		m.hostReg = hostchange.Default()
+		m.hostReg = defaultHostRegistry()
 	}
 	return m.hostReg
 }
@@ -326,25 +332,8 @@ func (m *Model) systemView(width, height int) string {
 		head := m.line(detailMargin, kittui.StyleActive, m.text.Lookup(textTitleChangeUser, s.changeFor.Name), width) + "\n\n"
 		return head + m.listView(s.changes, width, max(height-2, 1), 2)
 	}
-	switch s.page {
-	case pageGroups:
-		return m.listView(s.groupList, width, height, 0)
-	case pageFolders:
-		return m.foldersView(width, height)
-	case pageChanges:
-		return m.changesView(width, height)
-	case pageLog:
-		return m.hostLogView(width, height)
-	case pageProposals:
-		return m.hostProposalsView(width, height)
-	case pageUpdates:
-		return m.updatesView(width, height)
-	case pageStations:
-		return m.stationsView(width, height)
-	case pageServices:
-		return m.servicesView(width, height)
-	case pageLogs:
-		return m.logsView(width, height)
+	if view, ok := m.pageView(width, height); ok {
+		return view
 	}
 	var detail []string
 	if u, ok := m.selectedUser(); ok {
@@ -354,4 +343,31 @@ func (m *Model) systemView(width, height int) string {
 	}
 	view := m.listView(s.userList, width, height-len(detail), 0)
 	return strings.Join(append([]string{view}, detail...), "\n")
+}
+
+// pageView draws the page shown when it is not the users page; ok is false for the users page.
+func (m *Model) pageView(width, height int) (string, bool) {
+	switch m.sys.page {
+	case pageGroups:
+		return m.listView(m.sys.groupList, width, height, 0), true
+	case pageFolders:
+		return m.foldersView(width, height), true
+	case pageChanges:
+		return m.changesView(width, height), true
+	case pageLog:
+		return m.hostLogView(width, height), true
+	case pageProposals:
+		return m.hostProposalsView(width, height), true
+	case pageUpdates:
+		return m.updatesView(width, height), true
+	case pageStations:
+		return m.stationsView(width, height), true
+	case pageServices:
+		return m.servicesView(width, height), true
+	case pageLogs:
+		return m.logsView(width, height), true
+	case pageResources:
+		return m.resourcesView(width, height), true
+	}
+	return "", false
 }

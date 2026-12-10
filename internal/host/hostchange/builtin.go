@@ -37,7 +37,8 @@ var builtinSteps = map[string]bool{
 	stepFileRename: true, stepFileCopy: true, stepFileRemove: true, stepFileRemoveCopy: true, stepFileRestoreTree: true,
 	stepStationRemove: true, stepStationInvite: true, stepEndProcesses: true, stepFolderACLEdit: true, stepFolderACLRestore: true,
 	stepFolderACLGroup: true, stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true, stepStackSecrets: true, stepStackRelease: true,
-	stepBackupTarget: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true,
+	stepBackupTarget: true, stepBackupCron: true, stepVPNHub: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
+	stepRouteApply: true, stepRouteRestore: true,
 }
 
 // accountLookup resolves the user a built-in step works for.
@@ -48,6 +49,9 @@ func systemAccount(name string) (hostadmin.Account, error) {
 	return hostadmin.NewHost(false).Account(name)
 }
 
+// commandSteps are the built-in steps that need nothing but their command.
+var commandSteps = map[string]func(Command) error{stepStationRemove: runStationStep, stepStationInvite: runStationStep, stepVPNHub: runVPNHubStep}
+
 func runBuiltin(c Command, lookup accountLookup) error {
 	switch {
 	case fileSteps[c.Argv[0]]:
@@ -56,12 +60,25 @@ func runBuiltin(c Command, lookup accountLookup) error {
 		return runRecipeStep(c)
 	case aclSteps[c.Argv[0]]:
 		return runACLStep(c)
+	case c.Argv[0] == stepContainerBlock:
+		return runContainerBlockStep(c, systemFileOps)
+	case routeSteps[c.Argv[0]]:
+		return runRouteStep(c)
 	case c.Argv[0] == stepBackupTarget:
 		return runBackupTargetStep(c, systemFileOps)
-	case c.Argv[0] == stepStationRemove || c.Argv[0] == stepStationInvite:
-		return runStationStep(c)
+	case c.Argv[0] == stepBackupCron:
+		return runBackupCronStep(c, "")
+	case commandSteps[c.Argv[0]] != nil:
+		return commandSteps[c.Argv[0]](c)
 	case c.Argv[0] == stepEndProcesses:
 		return runEndProcesses(c, lookup, systemEndOps)
+	}
+	return runKeyStep(c, lookup)
+}
+
+// runKeyStep adds or removes lines of the SSH keys of an account.
+func runKeyStep(c Command, lookup accountLookup) error {
+	switch {
 	case c.Argv[0] == stepKeysAdd && len(c.Argv) == 2:
 		acc, err := lookup(c.Argv[1])
 		if err != nil {

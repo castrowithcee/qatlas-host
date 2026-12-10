@@ -54,7 +54,10 @@ func notifyEditGerman() map[kittui.TextID]string {
 var hostOnlyEvents = map[string]bool{control.NotifyEventRebootRequired: true, control.NotifyEventChangeTakenBack: true,
 	control.NotifyEventOOMKilled: true, control.NotifyEventServiceFailed: true, control.NotifyEventServiceRecovered: true,
 	control.NotifyEventLoginNewOrigin: true, control.NotifyEventLoginRoot: true, control.NotifyEventLoginFailures: true,
-	control.NotifyEventAdminAdded: true, control.NotifyEventSSHKeyAdded: true, control.NotifyEventPortOpened: true}
+	control.NotifyEventAdminAdded: true, control.NotifyEventSSHKeyAdded: true, control.NotifyEventPortOpened: true,
+	control.NotifyEventBackupFailed: true, control.NotifyEventBackupDone: true, control.NotifyEventBackupCheckFailed: true,
+	control.NotifyEventResourceWarning: true, control.NotifyEventResourceCritical: true, control.NotifyEventResourceResolved: true,
+	control.NotifyEventSecurityAlert: true, control.NotifyEventSecurityFinding: true}
 
 // channelEvents are the events the channels of the page shown can receive, in the order of the notifier. Only the
 // channels of the host get the events of the host itself.
@@ -121,6 +124,7 @@ func (m *Model) notifyEditForm(c control.NotifyChannelInfo) *settingsForm {
 	fields := []kittui.FormField{{ID: "events", Kind: kittui.FieldMultiple, Label: textFieldEvents, Hint: textHintEventsEdit,
 		Choices: m.eventChoices(), Value: kittui.FormValue{Selected: choiceIDs(events)}}}
 	fields = append(fields, m.immediateFields(c.Type, c.ImmediateEvents, textHintImmediateEdit)...)
+	fields = append(fields, m.reportFields(c.Report)...)
 	switch c.Type {
 	case control.NotifyTelegram:
 		fields = append(fields, textField("chat_id", textFieldChatID, textHintChatID, c.ChatID),
@@ -171,6 +175,9 @@ func (m *Model) notifySetArgs(f *settingsForm, v map[kittui.FieldID]kittui.FormV
 		a.Port = n
 	}
 	a.ImmediateEvents = immediateValues(v, c.Type)
+	if r := string(v["report"].Choice); r != "" && r != storedReport(c.Report) {
+		a.Report = r
+	}
 	stored := c.Events
 	if len(stored) == 0 {
 		stored = m.channelEvents()
@@ -210,6 +217,9 @@ func notifySetCommand(a control.NotifySetArgs) []string {
 	list("--events", a.Events)
 	list("--immediate-events", a.ImmediateEvents)
 	list("--to", a.To)
+	if a.Report != "" {
+		argv = append(argv, "--report", a.Report)
+	}
 	if a.Port != 0 {
 		argv = append(argv, "--port", strconv.Itoa(a.Port))
 	}

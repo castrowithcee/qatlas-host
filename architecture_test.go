@@ -177,8 +177,8 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "hostchange-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostchange"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/hostfirewall", "internal/host/backuptarget", "internal/software/recipe", "internal/software/recipes", "internal/formatnum", "internal/formatnum/formatnumtest"),
-			Hint:  "the host changes read the host through hostadmin, hostservices, pkgmgr and hostfirewall, turn the recipes of internal/software and the backup targets into actions and import no other package of the module",
+			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/hostfirewall", "internal/host/hostsecurity", "internal/host/backuptarget", "internal/host/backuprun", "internal/host/vpnhub", "internal/host/netshow", "internal/backupforeign", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Hint:  "the host changes read the host through hostadmin, hostservices, pkgmgr, hostfirewall, hostsecurity and backupforeign, turn the recipes of internal/software, the backup targets, the regular backup, the VPN hub and the network display into actions and import no other package of the module",
 		},
 		{
 			Name:  "host-service-reads-the-tool-table-in-tests-only",
@@ -207,8 +207,8 @@ func hostRules() []archtest.Rule {
 		{
 			Name:  "host-part-imports-only-its-own-packages",
 			Files: archtest.Files{Under: []string{"internal/host"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/...", "internal/software/recipe", "internal/software/recipes", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
-			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part; the software recipes are the one package family it reads, to turn them into actions",
+			Check: archtest.AllowImports("internal/host/...", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/backupforeign", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
+			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part; the software recipes are the one package family it reads, to turn them into actions, and the read model of the backups that exist without qhost the one other, to take one over",
 		},
 		{
 			Name:  "software-recipes-sit-below-the-host-changes",
@@ -226,12 +226,13 @@ func hostRules() []archtest.Rule {
 			Name:  "host-service-imports-only-the-protocol-the-admin-check-the-action-log-and-the-proposals",
 			Files: archtest.Files{Under: []string{"internal/hostservice"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/control", "internal/client", "internal/channeltest", "internal/admins", "internal/host/auditlog",
-				"internal/logview", "internal/proposals", "internal/host/hostproposal", "internal/host/usage", "internal/host/usagehistory", "internal/tools", "internal/notifier", "internal/credentials",
-				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/host/roothelper", "internal/host/hostservices", "internal/host/hostadmin", "internal/host/securitystore", "internal/security/firewall", "internal/stationkeys", "internal/testwait",
+				"internal/logview", "internal/proposals", "internal/host/hostproposal", "internal/host/usage", "internal/host/usagehistory", "internal/host/resourcealert", "internal/tools", "internal/notifier", "internal/credentials",
+				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/host/roothelper", "internal/host/hostservices", "internal/host/backuprun", "internal/host/hostadmin", "internal/host/securitystore", "internal/security/firewall", "internal/stationkeys", "internal/testwait",
+				"internal/security/assess", "internal/host/pkgmgr", "internal/schedule", "internal/window", "internal/heavy",
 				"internal/software/recipe", "internal/software/recipes",
 				"internal/pairclient", "internal/pairclient/pairclienttest", "internal/pairings", "internal/pairtoken", "internal/stationquery", "internal/areas"),
 			Hint: "the host service knows the wire protocol, the administrator check, the action log with its shared log views, the shared proposal store, the check of host proposals, the usage history store, " +
-				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, the client of the root helper, the reader of the system services, the reader of the accounts, the store of the security watch, the reader of the listening ports, the key file of the control stations, the software recipes whose secret settings its vault takes, the pairing with another host and its records, the query of the paired hosts, the purpose area switch, and nothing else of the deploy part or the command surface; " +
+				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, the client of the root helper, the reader of the system services, the reader of the accounts, the store of the security watch, the reader of the listening ports, the files the regular backup leaves, the security assessment with the reader of the updates, the schedule of the host with its window and the line of heavy tasks for the security report, the key file of the control stations, the software recipes whose secret settings its vault takes, the pairing with another host and its records, the query of the paired hosts, the purpose area switch, and nothing else of the deploy part or the command surface; " +
 				"it reaches the actions of the host only through that check, never the runner",
 		},
 		{

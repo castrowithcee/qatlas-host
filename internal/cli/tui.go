@@ -165,22 +165,37 @@ func newTUICommand() *cobra.Command {
 				}
 				return failureOf(err)
 			}
-			hostChannel := tui.NewHostChannel(hostEndpoint())
-			opts := tui.Options{Backend: backend, Folders: tuiFolders{}, Deploy: tuiDeploySetup{}, In: in, Out: out, HostRun: hostRunner,
-				HostLog: hostChannel, HostStations: hostChannel, HostsReader: hostChannel, ControlArea: func() bool { return readAreaState(areas.Control).On }, HostProposals: hostChannel, HostUsage: hostChannel, HostStorage: hostChannel, HostAlerts: hostChannel, Orders: func() ([]roothelper.OpenOrder, error) { return roothelper.ReadOrders("") }, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck, Version: version, NoReleaseCheck: os.Getenv("QHOST_NO_UPDATE_CHECK") == "1"}
-			schema, err := tui.PrefsSchema()
+			opts, err := interfaceOptions(backend, in, out)
 			if err != nil {
-				return &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface cannot start: " + err.Error(),
-					NextStep: "Report this as a bug of qhost.", Cause: err}
+				return err
 			}
-			loadPrefs(&opts, schema)
-			if err := runTUI(opts); err != nil {
-				return &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface failed: " + err.Error(),
-					NextStep: "Run 'qhost tui' again; if it keeps failing, use the commands such as 'qhost status'.", Cause: err}
-			}
-			return nil
+			return startInterface(opts, "qhost tui")
 		},
 	}
+}
+
+// interfaceOptions are the options of the terminal interface on the terminal in and out, with the preferences of
+// this device.
+func interfaceOptions(backend tui.Backend, in, out *os.File) (tui.Options, error) {
+	hostChannel := tui.NewHostChannel(hostEndpoint())
+	opts := tui.Options{Backend: backend, Folders: tuiFolders{}, Deploy: tuiDeploySetup{}, In: in, Out: out, HostRun: hostRunner,
+		HostLog: hostChannel, HostStations: hostChannel, HostsReader: hostChannel, ControlArea: func() bool { return readAreaState(areas.Control).On }, HostProposals: hostChannel, HostUsage: hostChannel, HostStorage: hostChannel, HostAlerts: hostChannel, HostBackups: hostChannel, Orders: func() ([]roothelper.OpenOrder, error) { return roothelper.ReadOrders("") }, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck, Version: version, NoReleaseCheck: os.Getenv("QHOST_NO_UPDATE_CHECK") == "1"}
+	schema, err := tui.PrefsSchema()
+	if err != nil {
+		return opts, &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface cannot start: " + err.Error(),
+			NextStep: "Report this as a bug of qhost.", Cause: err}
+	}
+	loadPrefs(&opts, schema)
+	return opts, nil
+}
+
+// startInterface runs the interface until the person quits; again is the command to run it again.
+func startInterface(opts tui.Options, again string) error {
+	if err := runTUI(opts); err != nil {
+		return &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface failed: " + err.Error(),
+			NextStep: "Run '" + again + "' again; if it keeps failing, use the commands such as 'qhost status'.", Cause: err}
+	}
+	return nil
 }
 
 // deployUnanswered reports whether err says that the deploy service does not answer: nothing listens on its

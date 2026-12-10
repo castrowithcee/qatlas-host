@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ▤ Deployment   ⚙ Platform                 
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+  (Logs)  Alerts                                                                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Filter the system log                                                                                                 
                                                                                                                         
@@ -21,7 +22,6 @@ The entries are read with sudo qhost logs --full and these values; an empty fiel
            ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
   Text     │ empty                                                                                                     │
            ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -6,7 +6,7 @@ func init() {
 	register(100, helptopics.Topic{Name: "backups", Short: "Backing up and restoring the data of a stack", Text: backupsShort, Full: backupsTopic})
 }
 
-const backupsTopic = `A backup saves the data of one stack while the stack is stopped, so the copy is consistent. What is saved is listed in the backup section of the stack settings (see qhost help stack-settings); a stack without that section has the default backup, see Default below. Backups are kept in the service's state directory under backups/<stack>/<backup>, readable by the service user only.
+const backupsTopic = `A backup before an update saves the data of one stack while the stack is stopped, so the copy is consistent. What is saved is listed in the backup section of the stack settings (see qhost help stack-settings); a stack without that section has the default backup, see Default below. Backups are kept in the service's state directory under backups/<stack>/<backup>, readable by the service user only.
 
 Commands (list runs without sudo for an administrator in the group qhost, the rest needs sudo; the service must run):
 - qhost stack backup create <stack>: stop the stack if it runs, save every listed data directory and volume, run the backup command, start the stack again, then remove backups beyond the retention limits
@@ -23,6 +23,11 @@ How it works:
 - A failed backup is removed and a stack that ran is started again.
 - A backup and a deployment of the same stack never run at the same time.
 - Every deployment run of a stack that has a backup (a backup section or the default) makes a backup after it stopped the stack; when the run is rolled back, that backup is restored, and without a backup the rollback sets back only the folder of the stack. These backups count for retention like any other.
+
+Databases:
+- A data directory of a running database is often not restorable. Before each regular backup of the host, qhost dumps every database it knows by the image of the container (PostgreSQL, MariaDB, MySQL, MongoDB and Redis, in the official images, those of Bitnami and common images built on them), without stopping the stack. The dump tool runs inside the container with that container's own environment, which is where it finds the password; no password is an argument or reaches a log. The last dump of each database is kept in the folder dumps of the state of the deploy service, readable by that service only, and the regular backup saves it. A container that does not run is skipped, since its files rest. A failed dump does not stop the backup, which saves the files of that database as they are; qhost backup status and the event backup-failed name the stacks.
+- backup.database in the backup section is for a database qhost does not know: none (default), command (run backup.command while the stack runs and save its output) or stop (stop the stack for a short while, copy its data and start it again; the stack is down meanwhile, shown as downtime_ms). command needs backup.command. The setting is ignored while backup.enabled is false. The backup form of the TUI sets it.
+- qhost backup dumps --last shows without sudo, for every stack, how its data is saved (dump, command, stop or files), the state of the last run and its time. sudo qhost backup dumps runs the dumps now.
 
 Default:
 - A stack without a backup section, also one without stack settings, saves every data folder that exists in the stack folder (data/ and every bind-mounted folder that no compose file uses as configuration and git does not track) and every named volume of its compose files (the top-level volumes: without external), and keeps 3 backups. A stack with neither a data folder nor a named volume has no backup. A restore puts back every data folder of the backup. qhost stack check warns about a writable mounted single file (it is not saved, move it into a data folder) and about a data folder that backup.paths leaves out.

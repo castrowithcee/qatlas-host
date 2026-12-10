@@ -1,0 +1,40 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+ [Overview]Host Security Backups Monitoring Software +3›
+────────────────────────────────────────────────────────
+  Host ─────────────────────────────────────────────────
+> Host service  reachable                               
+  Proposals     -                                       
+  Attention                                             
+  crit  ⚠ Disk space /srv at 96.5 % (limit 95 %), since 
+  warn  ⚠ disk /var full in 3.2 days (limit 7), since 03
+  warn  ⚠ CPU load at 1.7x (limit 1.5x), since 03-04 11:
+  Monitoring ───────────────────────────────────────────
+  CPU           42 %                                    
+  Load          1.00 0.50 0.25 (4 cores)                
+  Memory        2.0 GiB / 8.0 GiB  25 %                 
+  Swap          -                                       
+  /srv/example  95.0 GiB / 100.0 GiB  95 %              
+  Deployment ───────────────────────────────────────────
+╭─ Running ──────╮ ╭─ Stopped ──────╮ ╭─ Paused ───────╮
+│       4        │ │       0        │ │       1        │
+╰────────────────╯ ╰────────────────╯ ╰────────────────╯
+╭─ Findings ─────╮ ╭─ Updates ──────╮ ╭─ Unhealthy ────╮
+│       3        │ │       2        │ │       0        │
+╰────────────────╯ ╰────────────────╯ ╰────────────────╯
+╭─ Proposals ──────────────────────────────────────────╮
+│                          0                           │
+╰──────────────────────────────────────────────────────╯
+  Services                                              
+  Deploy service  reachable                             
+  Attention                                             
+  photo-album  rollback                                 
+  demo-stack   ⚠ warnings                               
+  wiki         ⚠ warnings                               
+  Recent runs                                           
+  web-shop     10-30 15:00  running                     
+  demo-stack   10-30 14:02  succeeded                   
+  web-shop     10-30 12:00  rolled back                 
+  photo-album  10-29 03:10  rollback failed             
+  demo-stack   10-29 02:00  failed                      
+                                                        
+enter open  esc back  q quit  ? help  k actions         

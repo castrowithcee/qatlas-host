@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+  Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
+   Ziele  (Regelmäßiges Backup)                                                 
+────────────────────────────────────────────────────────────────────────────────
+                         [ D ausschalten ] [ B jetzt sichern ] [ E einschalten ]
+╭─ Regelmäßiges Backup ──────────────────────────────────────── eingeschaltet ─╮
+│ Ziel: disk (restic)                                                          │
+│ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                       │
+│ Letzter Lauf: fehlgeschlagen um 2026-03-04 10:00 nach 31s im Schritt backup  │
+│ Fehler: repository is locked, the target /mnt/backup/restic is not reachable │
+│ Wöchentliche Prüfung: FEHLGESCHLAGEN um 2026-03-04 07:00 nach 12s im Schritt │
+│ Dateien wiederherstellen (restore). Sie sollte 5% der Daten lesen, 3 von 5   │
+│ gewählten Dateien wurden unversehrt wiederhergestellt. Die Backups lassen    │
+│ sich womöglich nicht wiederherstellen, sieh bald im Repository nach.         │
+│ Fehler der Prüfung: ciphertext verification failed                           │
+│ ⚠ Der letzte Lauf endete nicht gut, die neuesten Daten sind womöglich nicht  │
+│ gesichert. Die Übersicht warnt, bis ein Lauf gut endet.                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  STAND     ZEIT              GRÖßE     NEUE DATEN                              
+  ────────────────────────────────────────────────                              
+> a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                               
+  e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                 
+  c9d0e1f2  2026-03-02 01:00  -         -                                       
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen

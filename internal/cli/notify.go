@@ -40,8 +40,9 @@ func newNotifyList(program *cobracli.Program, state *notRunning) *cobra.Command 
 	cmd := &cobra.Command{
 		Use:   "list",
 		Short: "List the notification channels",
-		Long:  "list shows each channel with its type, events, immediate events and settings, never its secret parts.",
-		Args:  cobra.NoArgs,
+		Long: "list shows each channel with its type, events, immediate events and settings, never its secret parts. A channel of\n" +
+			"the host also shows its security report setting, report.",
+		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := routeNotify(c, engine); err != nil {
 				return err
@@ -57,10 +58,10 @@ func newNotifyList(program *cobracli.Program, state *notRunning) *cobra.Command 
 			for _, ch := range res.Channels {
 				rows = append(rows, output.Row{"name": ch.Name, "type": ch.Type,
 					"events":           strings.Join(ch.Events, ","),
-					"immediate_events": strings.Join(ch.ImmediateEvents, ","), "settings": channelSettings(ch)})
+					"immediate_events": strings.Join(ch.ImmediateEvents, ","), "report": ch.Report, "settings": channelSettings(ch)})
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(),
-				output.Collection{Columns: []string{"name", "type", "events", "immediate_events", "settings"}, Rows: rows})
+				output.Collection{Columns: []string{"name", "type", "events", "immediate_events", "report", "settings"}, Rows: rows})
 		},
 	}
 	addEngineFlag(cmd, &engine, notifyEngineUsage, notifyEngineNote)
@@ -75,7 +76,7 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 		Short: "Add a notification channel; its secret parts are read from the terminal or stdin",
 		Long: "add stores a channel. A name has 1 to 32 characters: lowercase letters, digits or '-', starting with a\n" +
 			"letter. --events takes a comma list of succeeded, failed, rolled-back, rollback-failed, not-ready, ready,\n" +
-			"container-failed, recovered, recovery-failed, update-available, patch-available and check-failed, and for a channel of the host also reboot-required, change-taken-back, oom-killed, service-failed, service-recovered, login-new-origin, login-root, login-failures, admin-added, ssh-key-added and port-opened; without it the channel receives all of them.\n\n" +
+			"container-failed, recovered, recovery-failed, update-available, patch-available and check-failed, and for a channel of the host also reboot-required, change-taken-back, oom-killed, service-failed, service-recovered, login-new-origin, login-root, login-failures, admin-added, ssh-key-added, port-opened, backup-failed, backup-done, backup-check-failed, resource-warning, resource-critical, resource-resolved, security-alert and security-finding; without it the channel receives all of them.\n\n" +
 			"Settings by type: webhook and slack take none; telegram takes --chat-id and optionally --base-url (the\n" +
 			"address of a Bot API server); smtp takes --host, --from and --to (a comma list or repeated), optionally\n" +
 			"--port, --security starttls (default) or tls, and --user.\n\n" +
@@ -148,6 +149,16 @@ func addNotifyAddFlags(add *cobra.Command, a *control.NotifyAddArgs) {
 	f.StringSliceVar(&a.ImmediateEvents, "immediate-events", nil, "events sent at once, comma separated, among the events of the channel; "+
 		"rollback-failed and recovery-failed always are")
 	f.BoolVar(&a.SendLogs, "send-logs", false, "add the last container log lines to rolled-back and rollback-failed (off by default, see the warning in the help)")
+	f.StringVar(&a.Report, "report", "", "host channels: how often the security report is sent, off, daily or weekly (default weekly)")
+}
+
+// reportNeedsHost refuses --report for a channel of a deploy instance, which has no security report.
+func reportNeedsHost(c *cobra.Command) error {
+	if c.Flags().Changed("report") {
+		return usageFailure("--report belongs to the channels of the host, not to those of a deploy service",
+			"Leave out --engine to set the report of a channel of the host.")
+	}
+	return nil
 }
 
 // deprecatedDigestWait registers --digest-wait of earlier releases, so a script that sets it keeps working.
@@ -351,6 +362,9 @@ func channelFields(ch control.NotifyChannelInfo) []output.Field {
 	fields := []output.Field{{Name: "name", Value: ch.Name}, {Name: "type", Value: ch.Type},
 		{Name: "events", Value: strings.Join(ch.Events, ",")},
 		{Name: "immediate_events", Value: strings.Join(ch.ImmediateEvents, ",")}}
+	if ch.Report != "" {
+		fields = append(fields, output.Field{Name: "report", Value: ch.Report})
+	}
 	if s := channelSettings(ch); s != "" {
 		fields = append(fields, output.Field{Name: "settings", Value: s})
 	}

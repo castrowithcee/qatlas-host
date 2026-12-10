@@ -14,22 +14,22 @@ import (
 
 func hasArea(m *Model) bool { return slices.Contains(areaIDs(m), areaNetwork) }
 
-func TestNetworkAreaAppearsOnlyWithTailscale(t *testing.T) {
+func TestNetworkAreaIsAlwaysShownAndTheTailscalePanelOnlyWithTheClient(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
-	if hasArea(m) {
-		t.Fatal("the area is shown before anything was read")
+	if !hasArea(m) {
+		t.Fatal("the area is hidden although the addresses of the host can always be shown")
 	}
 	tailscaleMsg{st: recipe.TailscaleStatus{State: recipe.TailscaleNotInstalled}}.applyTo(m)
-	if hasArea(m) {
-		t.Fatal("the area is shown for a host without Tailscale")
+	if m.tailscaleShown() {
+		t.Fatal("the panel of Tailscale is shown for a host without it")
 	}
 	tailscaleMsg{err: errors.New("boom")}.applyTo(m)
-	if hasArea(m) {
-		t.Fatal("the area is shown after a failed first read")
+	if m.tailscaleShown() {
+		t.Fatal("the panel is shown after a failed first read")
 	}
 	tailscaleMsg{st: recipe.TailscaleStatus{State: recipe.TailscaleNeedsLogin}}.applyTo(m)
-	if !hasArea(m) {
-		t.Fatal("the area is hidden for a host with Tailscale")
+	if !m.tailscaleShown() {
+		t.Fatal("the panel is hidden for a host with Tailscale")
 	}
 	contains(t, m, "Network")
 }
@@ -88,7 +88,7 @@ func TestNetworkAreaKeepsLastValuesOnFailedReadAndLeavesWhenClientGoes(t *testin
 	tailscaleMsg{err: errors.New("boom")}.applyTo(m)
 	contains(t, m, "host-1.example.ts.net", "could not be read just now")
 	tailscaleMsg{st: recipe.TailscaleStatus{State: recipe.TailscaleNotInstalled}}.applyTo(m)
-	if m.area != areaOverview || hasArea(m) {
-		t.Fatalf("area %q, shown %v", m.area, areaIDs(m))
+	if m.area != areaNetwork || m.tailscaleShown() {
+		t.Fatalf("area %q, panel shown %v", m.area, m.tailscaleShown())
 	}
 }

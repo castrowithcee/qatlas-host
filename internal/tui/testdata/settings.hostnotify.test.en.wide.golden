@@ -1,12 +1,12 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ▤ Deployment  [⚙ Platform]                
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Platform]    
    General   Schedule  (Host channels)  Storage   Areas                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                            [ $ vault ] [ d remove ] [ s send test ] [ e edit ] [ n add ]
     Vault: open. It encrypts the credentials of the host and opens by itself after a restart.                           
-  NAME       TYPE     EVENTS  TARGET                                                                                    
-  ──────────────────────────────────                                                                                    
-> host-hook  webhook  failed  -                                                                                         
+  NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
+  ──────────────────────────────────────────                                                                            
+> host-hook  webhook  failed  daily   -                                                                                 
                                                                                                                         
                             ╔═ Notifications ══════════════════════════════════════════════╗                            
                             ║ ⚠ Send a test message through host-hook?                     ║                            

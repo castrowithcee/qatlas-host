@@ -211,6 +211,8 @@ func TestRunningWorkNamesWhatTheWindowWaitsFor(t *testing.T) {
 		{i18n.English, "window", "Maintenance window waits for another window 5:00"},
 		{i18n.English, "something-new", "Maintenance window waits for another heavy task 5:00"},
 		{i18n.German, "host-update", "Wartungsfenster wartet auf ein Host-Update 5:00"},
+		{i18n.English, "report", "Maintenance window waits for the security report 5:00"},
+		{i18n.German, "report", "Wartungsfenster wartet auf den Sicherheitsbericht 5:00"},
 	} {
 		b := busyBackend()
 		b.status.Window.WaitingFor = c.waiting

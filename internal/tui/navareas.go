@@ -11,10 +11,10 @@ import (
 // The tab line shows the Overview, one area for each part of qhost that has a page, and the Platform. The screens
 // of the interface (Model.area) stand under them as sub-tabs: Stacks, Runs, Containers, Proposals and the Settings
 // pages of the deploy service instances under Deployment, the System pages under Host, but those of monitorPages
-// under Monitoring, and the other Settings pages under Platform. The Security screen has the sub-tabs SSH and Firewall,
-// which are its pages, not screens of their own. The Overview, Backups, Software, Network and Control are a screen and
-// an area alike; the stack detail stands under Deployment > Stacks with its pages as sections, whichever screen it was
-// opened from.
+// under Monitoring, and the other Settings pages under Platform. The Security screen has the sub-tabs SSH and Firewall
+// and the Backups screen the sub-tabs Targets and Regular backup, which are their pages, not screens of their own. The
+// Overview, Software, Network and Control are a screen and an area alike; the stack detail stands under Deployment >
+// Stacks with its pages as sections, whichever screen it was opened from.
 const (
 	areaHost       kittui.AreaID = "host"
 	areaDeployment kittui.AreaID = "deployment"
@@ -26,10 +26,10 @@ func areas() []kittui.Area {
 		{ID: areaOverview, Title: textAreaOverview},
 		{ID: areaHost, Title: textAreaHost, Tabs: systemTabs(false)},
 		{ID: areaSecurity, Title: textAreaSecurity, Tabs: securityTabs()},
-		{ID: areaBackups, Title: textAreaBackups},
+		{ID: areaBackups, Title: textAreaBackups, Tabs: backupTabs()},
 		{ID: areaMonitoring, Title: textAreaMonitoring, Tabs: systemTabs(true)},
-		{ID: areaSoftware, Title: textAreaSoftware},
-		{ID: areaNetwork, Title: textAreaNetwork},
+		{ID: areaSoftware, Title: textAreaSoftware, Tabs: softwareTabs()},
+		{ID: areaNetwork, Title: textAreaNetwork, Tabs: networkTabs()},
 		{ID: areaDeployment, Title: textAreaDeployment, Tabs: deploymentTabs()},
 		{ID: areaControl, Title: textAreaControl},
 		{ID: areaPlatform, Title: textAreaPlatform, Tabs: platformTabs()},
@@ -115,13 +115,19 @@ func screenOf(area kittui.AreaID, tab kittui.TabID) kittui.AreaID {
 func (m *Model) readOwnArea() tea.Cmd {
 	switch m.area {
 	case areaNetwork:
+		if m.ts.nw.page == netAddresses {
+			return m.readNetShow()
+		}
 		return m.readTailscale()
 	case areaSecurity:
 		return m.readSecurity()
 	case areaSoftware:
+		if m.sw.page == swRoutes {
+			return m.readRoutes()
+		}
 		return m.readSoftware()
 	}
-	return m.readBackupTargets()
+	return m.readBackupsPage()
 }
 
 // keepTab notes the sub-tab shown, before the screen changes, so its area opens on it again.
@@ -155,6 +161,22 @@ func (m *Model) enterArea(id kittui.AreaID) tea.Cmd {
 	return m.showTab(id, tab, false)
 }
 
+// ownTabSelector is what shows the page of a sub-tab on a screen that is an area of its own and has pages; nil for any
+// other screen.
+func (m *Model) ownTabSelector(screen kittui.AreaID) func(kittui.TabID) tea.Cmd {
+	switch screen {
+	case areaSecurity:
+		return m.selectSecurityTab
+	case areaSoftware:
+		return m.selectSoftwareTab
+	case areaBackups:
+		return m.selectBackupTab
+	case areaNetwork:
+		return m.selectNetTab
+	}
+	return nil
+}
+
 // openTab shows the page of a sub-tab and gives the focus to the sub-tab line, as a click on it does. Unsaved
 // changes of the open form are asked about first.
 func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
@@ -165,8 +187,8 @@ func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
 		return m.selectTab(tab)
 	case m.area == areaSystem && screen == areaSystem:
 		return m.selectSystemTab(tab)
-	case m.area == areaSecurity && screen == areaSecurity:
-		return m.selectSecurityTab(tab)
+	case m.area == screen && m.ownTabSelector(screen) != nil:
+		return m.ownTabSelector(screen)(tab)
 	case m.area == screen && screen != areaSettings:
 		m.setZone(kittui.ZoneSubtabs)
 		return nil
@@ -189,6 +211,12 @@ func (m *Model) showTab(area kittui.AreaID, tab kittui.TabID, onTab bool) tea.Cm
 			m.sys.page, m.sys.changes = systemPage(tab), nil
 		case screen == areaSecurity:
 			m.sec.page = m.securityTab(tab)
+		case screen == areaSoftware:
+			m.sw.page = softwarePageOf(tab)
+		case screen == areaBackups:
+			m.bk.page = m.backupTab(tab)
+		case screen == areaNetwork:
+			m.ts.nw.page = netPageOf(tab)
 		}
 		cmd := m.enter(screen)
 		if onTab {

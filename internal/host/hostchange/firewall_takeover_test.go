@@ -160,11 +160,11 @@ func newTakeoverFixture(t *testing.T, tk hostfirewall.Takeover) (*tkWorld, *Runn
 		OrderRevert: func(context.Context, string, time.Time) error { return nil }}
 }
 
-var setupArgs = []string{"nftables", "22/tcp", "6000:6010/tcp"}
+var takeoverArgs = []string{"nftables", "22/tcp", "6000:6010/tcp"}
 
 func TestTakeoverSetupTurnsUFWOnBesideTheOtherAndUndoesExactly(t *testing.T) {
 	w, r := newTakeoverFixture(t, nftTakeover())
-	res, err := r.Apply(t.Context(), ActionFirewallTakeoverSetup, setupArgs, nil)
+	res, err := r.Apply(t.Context(), ActionFirewallTakeoverSetup, takeoverArgs, nil)
 	if err != nil || res.Entry.Result != ResultApplied || res.Entry.Check != CheckPassed {
 		t.Fatalf("%+v %v", res.Entry, err)
 	}
@@ -196,7 +196,7 @@ func TestTakeoverSetupTurnsUFWOnBesideTheOtherAndUndoesExactly(t *testing.T) {
 func TestTakeoverSetupStartsUFWAtBootWhereItDoesNot(t *testing.T) {
 	w, r := newTakeoverFixture(t, nftTakeover())
 	w.units["ufw.service"], w.ufwActive = "disabled", false
-	res, err := r.Apply(t.Context(), ActionFirewallTakeoverSetup, setupArgs, nil)
+	res, err := r.Apply(t.Context(), ActionFirewallTakeoverSetup, takeoverArgs, nil)
 	if err != nil || res.Entry.Result != ResultApplied || w.calls[len(w.calls)-1] != "systemctl enable --now ufw.service" {
 		t.Fatalf("%+v %v %q", res.Entry, err, w.calls)
 	}
@@ -215,21 +215,21 @@ func TestTakeoverSetupRefusesBeforeAnyChange(t *testing.T) {
 		args   []string
 		want   string
 	}{
-		"ssh port not let in": {func(w *tkWorld) { w.sshPorts = []int{2222} }, setupArgs, "port 2222, the port of the SSH server"},
-		"ssh port unknown":    {func(w *tkWorld) { w.sshPorts = nil }, setupArgs, "cannot read the port of the SSH server"},
+		"ssh port not let in": {func(w *tkWorld) { w.sshPorts = []int{2222} }, takeoverArgs, "port 2222, the port of the SSH server"},
+		"ssh port unknown":    {func(w *tkWorld) { w.sshPorts = nil }, takeoverArgs, "cannot read the port of the SSH server"},
 		"rules changed":       {func(*tkWorld) {}, []string{"nftables", "22/tcp"}, "let in 22/tcp, 6000:6010/tcp now, not 22/tcp"},
 		"unclear rule": {func(w *tkWorld) {
 			w.tk.Rules = []hostfirewall.TakeoverRule{{Place: "nftables inet filter input", Existing: "jump demo", Unclear: "a jump"}}
-		}, setupArgs, `without guessing: nftables inet filter input "jump demo": a jump`},
-		"ufw on":           {func(w *tkWorld) { _ = os.WriteFile(w.path("etc/ufw/ufw.conf"), []byte("ENABLED=yes\n"), 0o644) }, setupArgs, "ufw is on already"},
-		"ufw without ipv6": {func(w *tkWorld) { _ = os.WriteFile(w.path("etc/default/ufw"), []byte("IPV6=no\n"), 0o644) }, setupArgs, "IPV6"},
+		}, takeoverArgs, `without guessing: nftables inet filter input "jump demo": a jump`},
+		"ufw on":           {func(w *tkWorld) { _ = os.WriteFile(w.path("etc/ufw/ufw.conf"), []byte("ENABLED=yes\n"), 0o644) }, takeoverArgs, "ufw is on already"},
+		"ufw without ipv6": {func(w *tkWorld) { _ = os.WriteFile(w.path("etc/default/ufw"), []byte("IPV6=no\n"), 0o644) }, takeoverArgs, "IPV6"},
 		"ufw empties every chain": {func(w *tkWorld) {
 			_ = os.WriteFile(w.path("etc/default/ufw"), []byte("IPV6=yes\nMANAGE_BUILTINS=yes\n"), 0o644)
-		}, setupArgs, "MANAGE_BUILTINS=yes"},
-		"ufw with rules": {func(w *tkWorld) { w.addUFWRule("80/tcp", "demo") }, setupArgs, "ufw holds rules already"},
+		}, takeoverArgs, "MANAGE_BUILTINS=yes"},
+		"ufw with rules": {func(w *tkWorld) { w.addUFWRule("80/tcp", "demo") }, takeoverArgs, "ufw holds rules already"},
 		"plesk leads": {func(w *tkWorld) {
 			_ = os.MkdirAll(w.path("usr/local/psa/var/modules/firewall"), 0o755)
-		}, setupArgs, "take it over as plesk"},
+		}, takeoverArgs, "take it over as plesk"},
 		"no plesk": {func(*tkWorld) {}, []string{"plesk", hostfirewall.TakeoverPanelWord, "22/tcp", "6000:6010/tcp"}, "Plesk does not lead"},
 	}
 	for name, c := range cases {
@@ -283,7 +283,7 @@ func setUpStep1(t *testing.T, w *tkWorld, r *Runner, args []string) Entry {
 
 func TestTakeoverOffNeedsADeadlineAndIsTakenBackAfterIt(t *testing.T) {
 	w, r := newTakeoverFixture(t, nftTakeover())
-	setup := setUpStep1(t, w, r, setupArgs)
+	setup := setUpStep1(t, w, r, takeoverArgs)
 	var arg *ArgumentError
 	if _, err := r.Apply(t.Context(), ActionFirewallTakeoverOff, []string{"nftables"}, nil); !errors.As(err, &arg) || len(w.calls) != 0 {
 		t.Fatalf("without a deadline: %v %q", err, w.calls)
@@ -328,11 +328,11 @@ func TestTakeoverOffRefusesWithoutStep1OrSSH(t *testing.T) {
 	}{
 		"ufw off": {func(*tkWorld, *Runner) {}, "step 1 of the takeover is not set up"},
 		"ufw lacks a port": {func(w *tkWorld, r *Runner) {
-			setUpStep1(t, w, r, setupArgs)
+			setUpStep1(t, w, r, takeoverArgs)
 			w.tk.Allows = append(w.tk.Allows, hostfirewall.Allow{Protocol: "udp", Low: 51820, High: 51820})
 		}, "ufw does not let in 51820/udp"},
-		"ssh port":     {func(w *tkWorld, r *Runner) { setUpStep1(t, w, r, setupArgs); w.sshPorts = []int{2222} }, "port 2222"},
-		"nothing left": {func(w *tkWorld, r *Runner) { setUpStep1(t, w, r, setupArgs); w.present = nil }, "nothing of nftables is left"},
+		"ssh port":     {func(w *tkWorld, r *Runner) { setUpStep1(t, w, r, takeoverArgs); w.sshPorts = []int{2222} }, "port 2222"},
+		"nothing left": {func(w *tkWorld, r *Runner) { setUpStep1(t, w, r, takeoverArgs); w.present = nil }, "nothing of nftables is left"},
 	} {
 		w, r := newTakeoverFixture(t, nftTakeover())
 		c.change(w, r)

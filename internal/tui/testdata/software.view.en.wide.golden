@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ▤ Deployment   ⚙ Platform                 
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Platform     
+  (Recipes)  Routes                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                              [ d remove ] [ e settings ]
 ╭─ Test stack ───────────────────────────────────────────────────────────────────────────────────────────── installed ─╮
@@ -15,7 +16,6 @@
 │ Greeting (greeting): hi                                                                                              │
 │ Token (token): secret, kept in the vault and never shown                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

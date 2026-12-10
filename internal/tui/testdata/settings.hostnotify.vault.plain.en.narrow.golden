@@ -1,14 +1,14 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+3 Backups Monitoring Software Deployment[Platform]  
+  ‹+4 Monitoring Software Network Deployment[Platform]  
    General   Schedule  (Host channels)  Storage   Areas 
 ────────────────────────────────────────────────────────
        [ d remove ] [ s send test ] [ e edit ] [ n add ]
     Credentials without a vault: 2 credential(s) of the 
     host lie unencrypted. $ sets up a vault that        
     encrypts them.                                      
-  NAME       TYPE     EVENTS  TARGET                    
-  ──────────────────────────────────                    
-> host-hook  webhook  failed  -                         
+  NAME       TYPE     EVENTS  REPORT  TARGET            
+  ──────────────────────────────────────────            
+> host-hook  webhook  failed  daily   -                 
                                                         
                                                         
                                                         

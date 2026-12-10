@@ -45,7 +45,13 @@ var notProposable = map[string]string{
 	hostchange.ActionBackupAddTarget:       "a backup target is set up by a person, who saves its key and gives its access",
 	hostchange.ActionBackupShowKey:         "the key of the backups is shown to a person only",
 	hostchange.ActionBackupCheckTarget:     "checking a backup target decrypts its key and access, which only a person lets happen",
+	hostchange.ActionFirewallOpenFrom:      "the reason of the rule is free text; a route to a port on the host opens it with a fixed reason instead",
 	hostchange.ActionBackupRemoveTarget:    "removing a backup target deletes its key from the host and is decided by a person",
+	hostchange.ActionBackupSettings:        "the paths the backup saves and leaves out are free content, which a person chooses",
+	hostchange.ActionBackupDisable:         "switching the regular backup off leaves the host without backups and is decided by a person",
+	hostchange.ActionBackupAdopt:           "taking over a backup needs the key of its repository, which only a person gives",
+	hostchange.ActionNetworkPublic:         "turning the lookup of the public address on lets an outside service learn the address of the host and is decided by a person",
+	hostchange.ActionVPNHubRemove:          "removing the hub deletes its private key and cuts every member off; it cannot be undone and is decided by a person",
 }
 
 // NotProposable returns the actions a proposal may not name, sorted, for the help that lists them.

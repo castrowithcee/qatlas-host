@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/resourcealert"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 )
 
@@ -26,6 +27,7 @@ const (
 	overviewAlertUnits = 2
 	failedKey          = "hint:services"
 	oomKey             = "hint:oom"
+	backupKey          = "hint:backup"
 )
 
 // HostAlerts reads the processes the kernel ended for lack of memory from the host service, which keeps the last
@@ -45,6 +47,11 @@ type alertsRead struct {
 	failed              []hostservices.Service
 	oom                 []roothelper.OOMEvent
 	failedRead, oomRead bool
+	// resources are the situations of the watch for scarce resources; resRead is false where they were not read.
+	resources []resourcealert.Alert
+	resRead   bool
+	// backup is the notice of the regular backup, empty when all is well; it is known where the kills are.
+	backup string
 }
 
 // alertState is what the interface knows of both; reading is true while a read is under way.
@@ -66,7 +73,12 @@ func readAlertsFrom(alerts HostAlerts) func(context.Context) alertsRead {
 		}
 		if alerts != nil {
 			if res, err := alerts.Alerts(ctx); err == nil {
-				a.oom, a.oomRead = res.OOM, true
+				a.oom, a.oomRead, a.backup = res.OOM, true, res.BackupNotice
+			}
+		}
+		if r, ok := alerts.(ResourceAlerts); ok {
+			if res, err := r.ResourceAlerts(ctx); err == nil {
+				a.resources, a.resRead = res.Active, true
 			}
 		}
 		return a
@@ -89,7 +101,10 @@ func (msg alertsMsg) applyTo(m *Model) {
 		m.alerts.failed, m.alerts.failedRead = msg.failed, true
 	}
 	if msg.oomRead {
-		m.alerts.oom, m.alerts.oomRead = msg.oom, true
+		m.alerts.oom, m.alerts.oomRead, m.alerts.backup = msg.oom, true, msg.backup
+	}
+	if msg.resRead {
+		m.alerts.resources, m.alerts.resRead = msg.resources, true
 	}
 }
 
@@ -127,7 +142,15 @@ func (m *Model) alertHints() []ovLine {
 		out = append(out, ovLine{key: oomKey, label: t.Lookup(textOvOOMLabel), word: m.styles.Glyph(kittui.GlyphWarning) + " " + kittui.Escape(word),
 			tone: kittui.StyleWarn, area: areaSystem})
 	}
-	return out
+	if word, ok := backupNoticeWords[m.alerts.backup]; ok {
+		tone := kittui.StyleWarn
+		if m.alerts.backup == control.BackupNoticeFailed {
+			tone = kittui.StyleFail
+		}
+		out = append(out, ovLine{key: backupKey, label: t.Lookup(textOvBackupLabel), word: m.styles.Glyph(kittui.GlyphWarning) + " " + t.Lookup(word),
+			tone: tone, area: areaBackups})
+	}
+	return append(out, m.resourceHint()...)
 }
 
 func (m *Model) alertTime(t time.Time) string { return t.In(m.loc).Format("2006-01-02 15:04") }
@@ -137,7 +160,17 @@ const (
 	textOvOOMLabel    kittui.TextID = "overview.oomlabel"
 	textOvOOMWord     kittui.TextID = "overview.oomword"
 	textOvAlertSince  kittui.TextID = "overview.alertsince"
+
+	textOvBackupLabel   kittui.TextID = "overview.backuplabel"
+	textOvBackupMissing kittui.TextID = "overview.backupmissing"
+	textOvBackupFailed  kittui.TextID = "overview.backupfailed"
+	textOvBackupStale   kittui.TextID = "overview.backupstale"
 )
+
+// backupNoticeWords are the words of the Overview line for each notice of the regular backup.
+var backupNoticeWords = map[string]kittui.TextID{
+	control.BackupNoticeMissing: textOvBackupMissing, control.BackupNoticeFailed: textOvBackupFailed, control.BackupNoticeStale: textOvBackupStale,
+}
 
 func hostAlertsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
@@ -145,6 +178,11 @@ func hostAlertsEnglish() map[kittui.TextID]string {
 		textOvOOMLabel:    "Out of memory",
 		textOvOOMWord:     "%s ended at %s (memory full)",
 		textOvAlertSince:  "%s (since %s)",
+
+		textOvBackupLabel:   "Backup",
+		textOvBackupMissing: "no result of a backup run yet",
+		textOvBackupFailed:  "the last backup failed",
+		textOvBackupStale:   "the last backup is too old",
 	}
 }
 
@@ -154,5 +192,10 @@ func hostAlertsGerman() map[kittui.TextID]string {
 		textOvOOMLabel:    "Speicher voll",
 		textOvOOMWord:     "%s beendet um %s (Speicher voll)",
 		textOvAlertSince:  "%s (seit %s)",
+
+		textOvBackupLabel:   "Backup",
+		textOvBackupMissing: "noch kein Ergebnis eines Backup-Laufs",
+		textOvBackupFailed:  "das letzte Backup ist fehlgeschlagen",
+		textOvBackupStale:   "das letzte Backup ist zu alt",
 	}
 }

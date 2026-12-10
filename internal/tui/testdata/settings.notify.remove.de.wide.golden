@@ -1,12 +1,12 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ◷ Überwachung   ▦ Software  [▤ Deployment]  ⚙ Plattform            
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
    Stacks   Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster  (Benachrichtigungen)  Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                        [ F Host folgen ] [ d entfernen ] [ s Test senden ] [ e ändern ] [ n hinzufügen ]
   Diese Instanz sendet über ihre eigenen Kanäle unten, nicht über die des Hosts.                                        
-  NAME      TYP      EREIGNISSE          ZIEL                                                                           
-  ────────────────────────────────────────────────────────────────────────────────                                      
-  ops-hook  webhook  failed,rolled-back  -                                                                              
+  NAME      TYP      EREIGNISSE          BERICHT  ZIEL                                                                  
+  ─────────────────────────────────────────────────────────────────────────────────────────                             
+  ops-hook  webhook  failed,rolled-back           -                                                                     
 > ops-mail  smtp     alle   ╔═ Benachrichtigungen ═════════════════════════════════════════╗                            
                             ║ ⚠ Den Kanal ops-mail entfernen?                              ║                            
                             ║                                                              ║                            

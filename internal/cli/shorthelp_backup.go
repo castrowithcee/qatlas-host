@@ -7,6 +7,8 @@ var backupShortHelp = map[string]string{
 - The list of the targets holds no secret: /etc/qhost/backup.json, readable by the group qhost.
 - The key of the backups and the access are encrypted with systemd-creds below /etc/credstore.encrypted, never in plain text.
 - Setting up a target shows its key once and sets up nothing until you confirm that you saved it.
+- enable, disable, run and settings lead the regular backup, which a timer of systemd runs; status and snapshots show its last run.
+- The machine key of the vault is never in a backup: an /etc restored with the drop-in 20-vault-machine-key.conf but without the key file keeps the host service from starting.
 - Backups of a stack before an update are 'qhost stack backup'.
 
 Example:
@@ -57,4 +59,81 @@ Example:
 
 Example:
   sudo qhost backup target remove offsite --confirm`,
+
+	"backup enable": `enable switches the regular backup on to a target, at the backup place of the schedule.
+
+- It writes a service and a timer of systemd; the system runs restic, not qhost.
+- The run reads every file, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target.
+- It saves /etc, /home, /root, /srv, /opt, the Docker volumes, the state of qhost and the package list.
+
+Example:
+  sudo qhost backup enable offsite --confirm`,
+
+	"backup disable": `disable stops the timer of the regular backup and deletes the timer and the service.
+
+- A running backup still ends. Settings, targets and snapshots stay.
+
+Example:
+  sudo qhost backup disable --confirm`,
+
+	"backup run": `run starts the regular backup now, out of its place, in the background.
+
+- It waits for its turn among the heavy tasks of the host like a backup at its place.
+
+Example:
+  sudo qhost backup run --confirm`,
+
+	"backup settings": `settings changes what the regular backup saves and leaves out and how many snapshots it keeps.
+
+- --include and --exclude are repeatable; a given list replaces the one before.
+- --keep-daily, --keep-weekly and --keep-monthly start at 7, 4 and 12.
+
+Example:
+  sudo qhost backup settings --exclude '/home/*/Downloads' --confirm`,
+
+	"backup dumps": `dumps lets every deploy service dump the databases of its stacks now, while they run.
+
+- It knows PostgreSQL, MariaDB, MySQL, MongoDB and Redis by the image and runs their dump tool in the container.
+- The password comes from the environment of the container, never from an argument; the last dump of each database stays in the state of the deploy service.
+- The regular backup runs it as root before each run; a failed dump does not stop the backup.
+- A stack with another database sets backup.database (command or stop) in its settings; the dump then covers it too.
+- --last shows, without sudo and without running anything, how each stack is saved (dump, command, stop or files), the state of the last run and its downtime.
+
+Examples:
+  sudo qhost backup dumps
+  qhost backup dumps --last`,
+
+	"backup status": `status shows whether the regular backup is on, its target and schedule and the result of its last run.
+
+- It reads through the host service, without sudo: when the last run ended, how long it took, size, new data, the failed step, the error and the stacks whose dump failed (last_dumps_failed).
+- notice is missing, failed or stale while the backup is on; the Overview shows the same.
+
+Example:
+  qhost backup status`,
+
+	"backup found": `found lists backups with restic or borg that exist but are not run by qhost, and changes nothing.
+
+- It looks at systemd timers, cron, the crontab of root and the files of borgmatic and resticprofile, and shows tool, trigger, unit or file, repository without password, schedule and last run.
+- No key, password file or environment file is opened, and links are not followed.
+- It reads with your own rights: what only root may read is named as not readable without sudo.
+
+Example:
+  qhost backup found`,
+
+	"backup adopt": `adopt takes over a backup with restic, resticprofile, borg or borgmatic that 'sudo qhost backup found' lists, by its id, as the regular backup.
+
+- Give the name of the new target and its repository like 'backup target add'; the target gets the tool of the backup. The key (for borg the passphrase) the repository has used so far and any access are asked for at the terminal.
+- restic or borg opens the repository with the key first; if it fails, nothing else changes. borg takes only a repository with its key inside (repokey).
+- It switches the regular backup on to the target and switches off the old start: a timer is disabled, a cron line commented out behind a mark of qhost. Files of borgmatic and resticprofile stay.
+- With borg, the retention and the lists of qhost touch only its own archives, qhost-*. 'sudo qhost host undo' gives the backup back to its old start.
+
+Example:
+  sudo qhost backup adopt 1a2b3c4d5e6f old local path=/srv/restic-repo --confirm`,
+
+	"backup snapshots": `snapshots lists the snapshots of the regular backup, newest first.
+
+- Only the backup unit can open the repository, so the list is the one the last run saved; a warning says why a run could not refresh it.
+
+Example:
+  qhost backup snapshots`,
 }

@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+  (Bewertung)  SSH   Firewall   Auffälligkeiten   Ersteinrichtung                                                       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                         [ a akzeptieren ] [ F beheben ]
+╭─ Bewertung ─────────────────────────────────────────────────────────────────────────────────── Punktzahl 50 von 100 ─╮
+│ Offen: 1 kritisch, 1 wichtig, 0 Hinweise                                                                             │
+│ Geprüft am 2026-01-02 10:05, mit root                                                                                │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+      BEFUND                      BEHEBUNG ODER GRUND                                                                   
+      ───────────────────────────────────────────────────────                                                           
+  ▾ Kritisch                                                                                                            
+>     SSH-Anmeldung mit Passwort  hier behebbar                                                                         
+  ▾ Wichtig                                                                                                             
+      Neustart nötig              hier behebbar                                                                         
+  ▾ Akzeptiert                                                                                                          
+      nichts sperrt Angreifer     demo host sits behind a VPN                                                           
+      Administrator demo-gone     left the team                                                                         
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+╭─ SSH-Anmeldung mit Passwort ────────────────────────────────────────────────────────────────────────────── kritisch ─╮
+│ Jeder im Internet kann Tag und Nacht Passwörter gegen deine SSH-Anmeldung probieren. Schlüssel lassen sich so nicht  │
+│ erraten.                                                                                                             │
+│ Behebung: qhost führt die Host-Änderung ssh.harden mit sudo aus, nach deiner Bestätigung. Du kannst sie unter Host > │
+│ Änderungen rückgängig machen.                                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                                        ↑/↓ Auswählen

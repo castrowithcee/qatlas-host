@@ -166,17 +166,6 @@ func TestPleskWithoutItsFirewallModuleDoesNotLead(t *testing.T) {
 	}
 }
 
-func TestFirewalldIsDetectedAndOnlyAssessed(t *testing.T) {
-	f := &fake{files: baseFiles(), root: true, out: map[string]string{"systemctl is-active firewalld": "active\n"}}
-	r := Read(context.Background(), f.env(), nil)
-	if r.Kind != KindFirewalld || r.Control != ControlAssessOnly || r.Rules != RulesUnsupported {
-		t.Fatalf("report %+v", r)
-	}
-	if p := find(t, r, "tcp", "0.0.0.0", 22); p.Reach != ReachUnknown {
-		t.Errorf("%+v", p)
-	}
-}
-
 const nftRuleset = `table inet filter {
 	chain input {
 		type filter hook input priority filter; policy drop;
@@ -332,27 +321,6 @@ func TestContainerPortWithRulesInDockerUserOrWithoutRootIsUnknown(t *testing.T) 
 	}
 }
 
-func TestDockerBackendFollowsItsConfiguration(t *testing.T) {
-	cases := map[string]string{
-		`{"firewall-backend": "nftables"}`: DockerNftables,
-		`{"iptables": false}`:              DockerOff,
-		`{"firewall-backend": "iptables"}`: DockerIptables,
-		`{`:                                DockerIptables,
-	}
-	for cfg, want := range cases {
-		files := fstest.MapFS{"etc/docker/daemon.json": {Data: []byte(cfg)}}
-		if got := dockerBackend(files); got != want {
-			t.Errorf("%s: %q, want %q", cfg, got, want)
-		}
-	}
-	if got := dockerBackend(fstest.MapFS{}); got != "" {
-		t.Errorf("without Docker: %q", got)
-	}
-	if got := dockerBackend(fstest.MapFS{"var/lib/dpkg/status": {Data: []byte("Package: docker-ce\nStatus: install ok installed\n")}}); got != DockerIptables {
-		t.Errorf("by package: %q", got)
-	}
-}
-
 func TestContainerPortWithNftablesBackendIsUnknown(t *testing.T) {
 	f := ufwHost(true)
 	f.files["etc/docker/daemon.json"] = &fstest.MapFile{Data: []byte(`{"firewall-backend":"nftables"}`)}
@@ -371,5 +339,65 @@ func TestFailedRulesAreSaidAndNothingIsGuessed(t *testing.T) {
 	}
 	if p := find(t, r, "tcp", "0.0.0.0", 22); p.Reach != ReachUnknown {
 		t.Errorf("%+v", p)
+	}
+}
+
+// qhostChain is DOCKER-USER as the block of qhost fills it when ufw allows 8080/tcp.
+const qhostChain = "-N DOCKER-USER\n" +
+	"-A DOCKER-USER -m conntrack --ctstate RELATED,ESTABLISHED -m comment --comment qhost -j RETURN\n" +
+	"-A DOCKER-USER -p tcp -m conntrack --ctstate DNAT --ctorigdstport 8080 -m comment --comment qhost -j RETURN\n" +
+	"-A DOCKER-USER -p tcp -m conntrack --ctstate DNAT -m comment --comment qhost -j DROP\n" +
+	"-A DOCKER-USER -p udp -m conntrack --ctstate DNAT -m comment --comment qhost -j DROP\n"
+
+func TestContainerPortsFollowUfwWithTheFirewallForContainers(t *testing.T) {
+	f := ufwHost(true)
+	f.files["etc/docker/daemon.json"] = &fstest.MapFile{Data: []byte("{}")}
+	f.files["etc/ufw/after.rules"] = &fstest.MapFile{Data: []byte("*filter\nCOMMIT\n# BEGIN qhost firewall for containers\n# END qhost firewall for containers\n")}
+	f.out["iptables -S DOCKER-USER"] = qhostChain
+	containers := web()
+	containers[0].Ports = append(containers[0].Ports, control.ContainerPort{PrivatePort: 81, PublicPort: 8081, Protocol: "tcp", HostIP: "0.0.0.0"},
+		control.ContainerPort{PrivatePort: 80, PublicPort: 8080, Protocol: "tcp", HostIP: "::"})
+	r := Read(context.Background(), f.env(), containers)
+	if r.ContainerFirewall != ContainersOn {
+		t.Errorf("container firewall %q", r.ContainerFirewall)
+	}
+	if p := find(t, r, "tcp", "0.0.0.0", 8080); p.Reach != ReachOpen {
+		t.Errorf("allowed port: %+v", p)
+	}
+	if p := find(t, r, "tcp", "0.0.0.0", 8081); p.Reach != ReachBlocked {
+		t.Errorf("port ufw does not allow: %+v", p)
+	}
+	// Without a chain for IPv6 the IPv4 chain decides, as before.
+	if p := find(t, r, "tcp", "::", 8080); p.Reach != ReachOpen {
+		t.Errorf("IPv6: %+v", p)
+	}
+	f.out["ip6tables -S DOCKER-USER"] = "-N DOCKER-USER\n"
+	if p := find(t, Read(context.Background(), f.env(), containers), "tcp", "::", 8080); p.Reach != ReachOpen {
+		t.Errorf("empty IPv6 chain filters nothing: %+v", p)
+	}
+	f.out["ip6tables -S DOCKER-USER"] = strings.ReplaceAll(qhostChain, "8080", "9999")
+	if p := find(t, Read(context.Background(), f.env(), containers), "tcp", "::", 8080); p.Reach != ReachBlocked {
+		t.Errorf("IPv6 chain decides IPv6: %+v", p)
+	}
+	f.out["iptables -S DOCKER-USER"] = qhostChain + "-A DOCKER-USER -s 192.0.2.0/24 -j DROP\n"
+	if p := find(t, Read(context.Background(), f.env(), containers), "tcp", "0.0.0.0", 8080); p.Reach != ReachUnknown {
+		t.Errorf("further rules of another tool: %+v", p)
+	}
+}
+
+func TestContainerFirewallState(t *testing.T) {
+	f := ufwHost(true)
+	if r := Read(context.Background(), f.env(), nil); r.ContainerFirewall != "" {
+		t.Errorf("without Docker: %q", r.ContainerFirewall)
+	}
+	f.files["etc/docker/daemon.json"] = &fstest.MapFile{Data: []byte("{}")}
+	f.files["etc/ufw/after.rules"] = &fstest.MapFile{Data: []byte("*filter\nCOMMIT\n")}
+	if r := Read(context.Background(), f.env(), nil); r.ContainerFirewall != ContainersOff {
+		t.Errorf("without block: %q", r.ContainerFirewall)
+	}
+	delete(f.files, "etc/ufw/after.rules")
+	f.root = false
+	if r := Read(context.Background(), f.env(), nil); r.ContainerFirewall != ContainersUnknown {
+		t.Errorf("without root: %q", r.ContainerFirewall)
 	}
 }

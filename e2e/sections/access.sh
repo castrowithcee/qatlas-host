@@ -153,6 +153,8 @@ scenario_grant_proposal() {
 	out=$(as_admin "sudo qhost --agent grant remove $grant_id --yes 2>&1 </dev/null") && fail "grant remove with --agent as root succeeded: $out"
 	printf '%s' "$out" | grep -q -- '--kind grant-remove' || fail "the refusal does not name the kind grant-remove: $out"
 	as_admin "rm -rf $gp_dir"
+	# scenario_grants made e2e-grantee an administrator with sudo
+	docker exec "$host" sh -c 'id e2e-grantee >/dev/null 2>&1 && userdel -r e2e-grantee; true'
 	log "scenario: $gp_id was approved as the grant $grant_id and e2e-grantee restarted demo-stack without sudo until its removal was approved"
 }
 
@@ -248,4 +250,124 @@ scenario_firewall_open() {
 	printf '%s' "$list_after" | jq -e --argjson p "$fwp_port" '[.ports[] | select(.port == $p)] | length == 0' >/dev/null || fail "undo of the opening left the port in the list: $list_after"
 	[ "$ufw_state" = 'Status: inactive' ] || fail "ufw was not put back off: $ufw_state"
 	log "scenario: firewall.open put $fwp_port in ufw with its reason as the comment and in the list, the SSH port stayed open, and the closing and the undo restored both"
+}
+
+# fwr_taken_back succeeds when the deadline reverts of both ports are done: ufw no longer lists the port $1, lists the
+# port $2 again, and the orders of the changes $3 and $4 are gone.
+fwr_taken_back() {
+	docker exec "$host" sh -c "! ufw status | grep -qF '$1/tcp' && ufw status | grep -qF '$2/tcp' &&
+		! test -e /etc/systemd/system/qhost-revert-$3.timer && ! test -e /etc/systemd/system/qhost-revert-$4.timer"
+}
+
+# scenario_firewall_revert proves that the deadline revert reaches the firewall of the host: a port opened with a
+# deadline is closed again in ufw, and a port closed with a deadline is open again with its reason, with the list of
+# open ports as before and the revert services ended without an error. Both deadlines run side by side, so the wait is
+# one. The units, the rules and the list are put back before anything is checked.
+scenario_firewall_revert() {
+	step 'ufw is on, and a port opened and a port closed with a deadline of a minute are taken back at the deadline'
+	fwr_a=18085 fwr_b=18086 fwr_reason='e2e revert port'
+	fwp_restore
+	docker exec "$host" ufw --force enable >/dev/null 2>&1 || { fwp_restore; fail 'ufw could not be turned on on the simulated host'; }
+	fwr_rc=0
+	a_out=$(as_admin "sudo qhost --output json host apply firewall.open $fwr_a tcp 'e2e deadline port' --revert-after 1m --confirm 2>&1") || fwr_rc=$?
+	as_admin "sudo qhost host apply firewall.open $fwr_b tcp '$fwr_reason' --confirm" >/dev/null 2>&1 || fwr_rc=$?
+	b_out=$(as_admin "sudo qhost --output json host apply firewall.close $fwr_b tcp --revert-after 1m --confirm 2>&1") || fwr_rc=$?
+	fwr_a_id=$(json_value "$(printf '%s' "$a_out" | tr -d ' \n')" journal_id)
+	fwr_b_id=$(json_value "$(printf '%s' "$b_out" | tr -d ' \n')" journal_id)
+	status_before=$(docker exec "$host" ufw status 2>&1)
+	[ "$fwr_rc" -eq 0 ] && [ -n "$fwr_a_id" ] && [ -n "$fwr_b_id" ] || { fwp_restore; fail "the changes with a deadline were not made: $a_out $b_out"; }
+	wait_for 'the deadline reverts to reach ufw' 90 fwr_taken_back "$fwr_a" "$fwr_b" "$fwr_a_id" "$fwr_b_id"
+	status_after=$(docker exec "$host" ufw status 2>&1)
+	list_after=$(docker exec "$host" cat /etc/qhost-deploy/firewall-ports.json 2>&1)
+	units_a=$(docker exec "$host" journalctl -u "qhost-revert-$fwr_a_id.service" --no-pager -o cat 2>&1)
+	units_b=$(docker exec "$host" journalctl -u "qhost-revert-$fwr_b_id.service" --no-pager -o cat 2>&1)
+	failed=$(docker exec "$host" systemctl list-units --failed --plain --no-legend 'qhost-revert-*' 2>&1)
+	journal_out=$(as_admin 'sudo qhost --output json host journal 2>&1')
+	docker exec "$host" sh -c "systemctl stop qhost-revert-$fwr_a_id.timer qhost-revert-$fwr_b_id.timer >/dev/null 2>&1
+		rm -f /etc/systemd/system/qhost-revert-$fwr_a_id.* /etc/systemd/system/qhost-revert-$fwr_b_id.* \
+			/etc/systemd/system/timers.target.wants/qhost-revert-$fwr_a_id.timer /etc/systemd/system/timers.target.wants/qhost-revert-$fwr_b_id.timer
+		systemctl daemon-reload; systemctl reset-failed 'qhost-revert-*' >/dev/null 2>&1; true"
+	fwp_restore
+
+	printf '%s' "$status_before" | grep -qF "$fwr_a/tcp" && ! printf '%s' "$status_before" | grep -qF "$fwr_b/tcp" ||
+		fail "ufw does not show the opened port and the closed port before the deadline: $status_before"
+	printf '%s' "$status_after" | grep -F "$fwr_b/tcp" | grep -qF "$fwr_reason" || fail "the take-back of the closing did not bring the rule back with its reason: $status_after"
+	printf '%s' "$list_after" | jq -e --argjson a "$fwr_a" --argjson b "$fwr_b" --arg r "$fwr_reason" \
+		'([.ports[] | select(.port == $a)] | length == 0) and ([.ports[] | select(.port == $b and .reason == $r)] | length == 1)' >/dev/null ||
+		fail "the list of open ports is not the one before the changes with a deadline: $list_after"
+	for u in "$units_a" "$units_b"; do
+		# The revert removes its own unit file while it runs, so systemd may not log a line of success; a failure it logs.
+		! printf '%s' "$u" | grep -q 'Failed with result' || fail "a revert service failed: $u"
+	done
+	[ -z "$failed" ] || fail "a revert service is in the failed state: $failed"
+	for id in "$fwr_a_id" "$fwr_b_id"; do
+		printf '%s' "$journal_out" | jq -e --arg id "$id" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null ||
+			fail "the journal does not show $id as undone: $journal_out"
+	done
+	log "scenario: the deadline reverts closed $fwr_a in ufw and opened $fwr_b again with its reason, the list is as before, the services ended without an error"
+}
+
+# fwc_reach is true when a TCP connection to port $1 of the simulated host succeeds from the client container, a
+# container of the test network outside the simulated host, so the packets pass the chains of the host like those of
+# the internet.
+fwc_reach() {
+	docker exec "$fwc_client" timeout 4 bash -c "exec 3<>/dev/tcp/$fwc_ip/$1" 2>/dev/null
+}
+
+# fwc_restore removes the containers of scenario_firewall_containers, the block and ufw's rules, so that a failed check
+# leaves nothing to the later sections.
+fwc_restore() {
+	docker rm -f "$fwc_client" >/dev/null 2>&1 || true
+	docker exec "$host" sh -c "docker rm -f $fwc_ct_a $fwc_ct_b >/dev/null 2>&1; true"
+	docker exec "$host" sh -c 'for f in /etc/ufw/after.rules /etc/ufw/after6.rules; do
+			sed -i "/^# BEGIN qhost firewall for containers/,/^# END qhost firewall for containers/d" "$f"; done
+		iptables -F DOCKER-USER >/dev/null 2>&1; ip6tables -F DOCKER-USER >/dev/null 2>&1; true'
+	fwp_restore
+}
+
+# scenario_firewall_containers proves the action firewall.containers on the simulated host with ufw turned on: a port
+# that a container publishes is reachable from a container outside the host, it stays reachable after the setup and
+# has a ufw rule with the reason "published by Docker", a container started later with another port is not reachable
+# until firewall.open opens it, and the undo of the setup takes the block away. The containers and the rules are
+# removed before anything is checked, so a failed check leaves nothing to the later sections.
+scenario_firewall_containers() {
+	step 'firewall.containers keeps the published port reachable, keeps a new one closed until it is opened, and the undo removes the block'
+	image=registry.$domain/demo/app:1.0.0
+	fwc_client=$prefix-fwc-client fwc_ct_a=$prefix-fwc-a fwc_ct_b=$prefix-fwc-b fwc_a=18083 fwc_b=18084 fwc_reason=published\ by\ Docker
+	fwc_restore
+	docker run -d --name "$fwc_client" --label "$label" --network "$net" "$(host_image)" sleep infinity >/dev/null || fail 'cannot start the client container'
+	fwc_ip=$(docker inspect -f "{{(index .NetworkSettings.Networks \"$net\").IPAddress}}" "$host")
+	[ -n "$fwc_ip" ] || { fwc_restore; fail 'the simulated host has no address in the test network'; }
+	setup_rc=0 open_rc=0 undo_rc=0
+	docker exec "$host" ufw --force enable >/dev/null 2>&1 || { fwc_restore; fail 'ufw could not be turned on on the simulated host'; }
+	docker exec "$host" docker run -d --name "$fwc_ct_a" -p "$fwc_a:8080" "$image" >/dev/null || { fwc_restore; fail 'cannot start the container that publishes the first port'; }
+	a_before=0 a_after=0 b_blocked=0 b_open=0
+	fwc_reach "$fwc_a" && a_before=1
+	setup_out=$(as_admin 'sudo qhost --output json host apply firewall.containers --confirm 2>&1') || setup_rc=$?
+	fwc_reach "$fwc_a" && a_after=1
+	status_out=$(docker exec "$host" ufw status 2>&1)
+	block_v4=$(docker exec "$host" grep -c 'BEGIN qhost firewall for containers' /etc/ufw/after.rules 2>&1 || true)
+	block_v6=$(docker exec "$host" grep -c 'BEGIN qhost firewall for containers' /etc/ufw/after6.rules 2>&1 || true)
+	docker exec "$host" docker run -d --name "$fwc_ct_b" -p "$fwc_b:8080" "$image" >/dev/null || { fwc_restore; fail 'cannot start the container that publishes the second port'; }
+	fwc_reach "$fwc_b" || b_blocked=1
+	open_out=$(as_admin "sudo qhost --output json host apply firewall.open $fwc_b tcp 'e2e second container port' --confirm 2>&1") || open_rc=$?
+	fwc_reach "$fwc_b" && b_open=1
+	setup_id=$(json_value "$(printf '%s' "$setup_out" | tr -d ' \n')" journal_id)
+	undo_out=$(as_admin "sudo qhost --output json host undo $setup_id --confirm 2>&1") || undo_rc=$?
+	block_after=$(docker exec "$host" grep -c 'qhost firewall for containers' /etc/ufw/after.rules /etc/ufw/after6.rules 2>&1 || true)
+	fwc_restore
+
+	[ "$a_before" -eq 1 ] || fail "the published port $fwc_a was not reachable from outside before the setup"
+	[ "$setup_rc" -eq 0 ] || fail "firewall.containers failed: $setup_out"
+	printf '%s' "$setup_out" | grep -q '"result": *"applied"' || fail "firewall.containers was not applied: $setup_out"
+	[ "$a_after" -eq 1 ] || fail "the published port $fwc_a is not reachable from outside after the setup"
+	printf '%s' "$status_out" | grep -F "$fwc_a/tcp" | grep -qF "$fwc_reason" || fail "ufw status has no rule for $fwc_a with the reason: $status_out"
+	[ "$block_v4" = 1 ] && [ "$block_v6" = 1 ] || fail "the block is not in both files of ufw (after.rules $block_v4, after6.rules $block_v6)"
+	[ "$b_blocked" -eq 1 ] || fail "the port $fwc_b of a container started later was reachable without an opening"
+	[ "$open_rc" -eq 0 ] || fail "firewall.open for the second port failed: $open_out"
+	[ "$b_open" -eq 1 ] || fail "the port $fwc_b is not reachable after firewall.open"
+	[ -n "$setup_id" ] || fail "firewall.containers reports no journal entry: $setup_out"
+	[ "$undo_rc" -eq 0 ] || fail "undo of firewall.containers failed: $undo_out"
+	printf '%s' "$block_after" | grep -vq ':0$' && fail "the undo left the block in the files of ufw: $block_after"
+	log "scenario: firewall.containers kept $fwc_a reachable with a ufw rule, kept $fwc_b closed until firewall.open, and the undo removed the block"
 }

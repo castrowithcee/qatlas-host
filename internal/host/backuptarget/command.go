@@ -1,16 +1,12 @@
 package backuptarget
 
-import (
-	"strconv"
-	"strings"
-)
+import "strconv"
 
 const (
 	// CredentialDir holds the encrypted credentials of the targets, as systemd looks for them; root only, 0700.
 	CredentialDir = "/etc/credstore.encrypted"
 
-	credentialPrefix = "qhost-backup-"
-	// unitCredentialRoot is where systemd decrypts the credentials of a running unit, in memory and for the unit only.
+	credentialPrefix   = "qhost-backup-"
 	unitCredentialRoot = "/run/credentials/"
 	sftpBatch          = "sftp-batch"
 )
@@ -40,42 +36,47 @@ func DecryptArgv(cred string) []string {
 // credential folder of the unit, which the second value names, and removes them when the unit ends.
 func unitRun(name, job string, t Target, key bool) ([]string, string) {
 	unit := credentialPrefix + name + "-" + job
-	dir := unitCredentialRoot + unit + ".service/"
+	dir := CredentialFolder(unit + ".service")
 	argv := []string{"systemd-run", "--quiet", "--pipe", "--wait", "--collect", "--unit=" + unit}
-	if key {
-		argv = append(argv, loadCredential(KeyCredential(name)))
+	creds := LoadCredentials(name, t)
+	if !key {
+		creds = creds[1:]
 	}
-	if t.NeedsAccess() {
-		argv = append(argv, loadCredential(AccessCredential(name)))
-	}
-	if t.Kind == KindS3 {
-		argv = append(argv, "--setenv=AWS_SHARED_CREDENTIALS_FILE="+dir+AccessCredential(name))
+	for _, c := range creds {
+		argv = append(argv, "--property=LoadCredentialEncrypted="+c)
 	}
 	return argv, dir
 }
 
-func loadCredential(cred string) string {
-	return "--property=LoadCredentialEncrypted=" + cred + ":" + CredentialPath(cred)
+// CredentialFolder is the private folder in which systemd decrypts the credentials of the unit, in memory and for
+// the unit only.
+func CredentialFolder(unit string) string { return unitCredentialRoot + unit + "/" }
+
+// LoadCredentials are the values of LoadCredentialEncrypted= that a unit running the tool against the target needs:
+// the key of the backups first, then the access where the target needs one.
+func LoadCredentials(name string, t Target) []string {
+	creds := []string{KeyCredential(name)}
+	if t.NeedsAccess() {
+		creds = append(creds, AccessCredential(name))
+	}
+	for i, c := range creds {
+		creds[i] = c + ":" + CredentialPath(c)
+	}
+	return creds
 }
 
-// ResticArgv runs restic with the arguments sub against the target, in the unit of the job. restic reads the key
-// from its password file and a REST server with a user from its repository file; S3 takes the access key from
-// the credentials file the environment names, and SFTP logs in through an ssh command with the private key or,
-// for a password, through sshpass, which reads it from its file.
-func ResticArgv(name string, t Target, job string, sub ...string) []string {
+// UnitArgv runs the command that op makes of the repository of the target in the transient unit of the job, without
+// a cache; borg keeps its cache in the private /tmp of the unit, which goes with it.
+func UnitArgv(name string, t Target, job string, op func(Repo) []string) []string {
 	argv, dir := unitRun(name, job, t, true)
-	argv = append(argv, "--", "restic", "--no-cache", "--password-file", dir+KeyCredential(name))
-	if t.Kind == KindREST && t.User != "" {
-		argv = append(argv, "--repository-file", dir+AccessCredential(name))
-	} else {
-		argv = append(argv, "--repo", t.Repository())
+	r := Repo{Name: name, Target: t, Dir: dir}
+	for _, e := range r.Env() {
+		argv = append(argv, "--setenv="+e)
 	}
-	if t.Kind == KindSFTP {
-		ssh := append(sshpass(t, dir+AccessCredential(name)), "ssh", "-p", strconv.Itoa(t.Port))
-		ssh = append(append(ssh, sshOptions(t, dir+AccessCredential(name))...), t.User+"@"+t.Host, "-s", "sftp")
-		argv = append(argv, "--option", "sftp.command="+strings.Join(ssh, " "))
+	if t.Program() == ToolBorg {
+		argv = append(argv, "--property=PrivateTmp=yes")
 	}
-	return append(argv, sub...)
+	return append(append(argv, "--"), op(r)...)
 }
 
 // SpaceArgv shows the free space at the target: df for a local folder, the df of sftp on an SFTP server. S3 and a

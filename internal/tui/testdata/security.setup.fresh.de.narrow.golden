@@ -1,0 +1,32 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht Host[Sicherheit]Backups Überwachung +4›     
+  ‹+1 SSH Firewall Auffälligkeiten(Ersteinrichtung)     
+────────────────────────────────────────────────────────
+                         [ enter Administrator anlegen ]
+╭─ Ersteinrichtung ────────────────────────────────────╮
+│ Administrator mit SSH-Schlüssel: offen               │
+│ Anmeldung mit dem Schlüssel getestet: offen          │
+│ SSH: nur Schlüssel, keine Anmeldung als root: offen  │
+│ Passwort von root gesperrt: offen                    │
+│ SSH-Port (optional): 22                              │
+╰──────────────────────────────────────────────────────╯
+                                                        
+  Nächster Schritt                                      
+                                                        
+  Lege den Administrator an, als der du ab jetzt        
+  arbeitest: ein Benutzer mit sudo, einem Passwort und  
+  deinem SSH-Schlüssel. Lässt du das Passwort leer,     
+  erzeugt qhost ein zufälliges und zeigt es einmal an.  
+                                                        
+  Danach meldest du dich in einer neuen Sitzung mit     
+  deinem Schlüssel als dieser Benutzer an, um es zu     
+  testen.                                               
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     

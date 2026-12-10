@@ -65,17 +65,40 @@ func ConfirmPart(key string) string {
 
 // ParseInput reads the secret input and refuses a key that is not confirmed.
 func ParseInput(secret []byte) (Input, error) {
-	var in Input
-	dec := json.NewDecoder(bytes.NewReader(secret))
-	dec.DisallowUnknownFields()
-	if err := dec.Decode(&in); err != nil {
-		return Input{}, errors.New(`the input is JSON {"key": "...", "confirm": "...", "access": {...}}`)
+	in, err := decodeInput(secret, `the input is JSON {"key": "...", "confirm": "...", "access": {...}}`)
+	if err != nil {
+		return Input{}, err
 	}
 	if !keyPattern.MatchString(in.Key) {
 		return Input{}, errors.New("the key of the backups must have 16 to 256 printable characters without spaces")
 	}
 	if in.Confirm == "" || in.Confirm != ConfirmPart(in.Key) {
 		return Input{}, ErrNotConfirmed
+	}
+	return in, nil
+}
+
+// ParseExistingInput reads the secret input of taking over a repository that exists: its key is the password restic
+// has used so far, which the person types and so need not confirm. restic reads it back from its password file
+// without the spaces at either end, so it must have none there; short keys are refused, since the runner would find
+// them inside the arguments of the commands.
+func ParseExistingInput(secret []byte) (Input, error) {
+	in, err := decodeInput(secret, `the input is JSON {"key": "...", "access": {...}}`)
+	if err != nil {
+		return Input{}, err
+	}
+	if len(in.Key) < 8 || len(in.Key) > 4096 || strings.ContainsAny(in.Key, "\x00\r\n") || strings.TrimSpace(in.Key) != in.Key {
+		return Input{}, errors.New("the key of the repository must have 8 to 4096 characters on one line, without a space at either end")
+	}
+	return in, nil
+}
+
+func decodeInput(secret []byte, form string) (Input, error) {
+	var in Input
+	dec := json.NewDecoder(bytes.NewReader(secret))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&in); err != nil {
+		return Input{}, errors.New(form)
 	}
 	return in, nil
 }

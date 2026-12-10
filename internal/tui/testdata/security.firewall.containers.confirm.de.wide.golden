@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+>  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                          [ e Firewall für Container ] [ n Port öffnen ]
+╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
+│ Firewall: ufw                                                                                                        │
+│ Wer sie führt: qhost kann sie führen                                                                                 │
+│ Regeln: gelesen                                                                                                      │
+│ Docker nutzt: iptables                                                                                               │
+│ Firewall für Container: aus: Docker lässt Container-Ports an ufw vorbei durch                                        │
+╰───────────────────────────╔═ Host ändern ════════════════════════════════════════════════╗───────────────────────────╯
+  Docker veröffentlicht die ║ ⚠ ufw auch für die Ports von Containern entscheiden lassen?  ║ ufw sie nicht. Drücke E, um
+  das zu ändern: Jeder Port,║   Jeder Port, den Docker jetzt veröffentlicht, wird in ufw   ║"published by Docker"       
+  geöffnet, damit nichts aus║   mit dem Grund "published by Docker" geöffnet, und qhost    ║ngen nur zu einem Port eines
+  Containers durch, den ufw ║   schreibt Regeln für die Kette DOCKER-USER in die Dateien   ║bt zu, bis du ihn öffnest.  
+  Mit Rückgängig machst du d║   von ufw und lädt ufw neu. Ports, die Container später      ║                            
+╭─ Erreichbare Ports ───────║   veröffentlichen, bleiben zu, bis du sie öffnest.           ║─────────────────────── 2 ─╮
+│ 22/tcp    0.0.0.0         ║                                                              ║                           │
+│ 8080/tcp  0.0.0.0         ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                           │
+╰───────────────────────────║ machen.                                                      ║───────────────────────────╯
+                            ║ $ ufw allow '<port>/<protocol>' comment 'published by        ║                            
+                            ║   Docker'                                                    ║                            
+                            ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║                            
+                            ║   < <content>                                                ║                            
+                            ║ $ [builtin] ufw-container-block write /etc/ufw/after.rules   ║                            
+                            ║ $ [builtin] ufw-container-block write /etc/ufw/after6.rules  ║                            
+                            ║ $ ufw reload                                                 ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? Hilfe  k Aktionen                                                                                                     

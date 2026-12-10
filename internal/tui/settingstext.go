@@ -5,597 +5,615 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 // The texts of the Settings area. Technical words of the service (types, events, commands) stay English in
 // every language.
 const (
-	textKeyNext               kittui.TextID = "key.next"
-	textKeyPrev               kittui.TextID = "key.prev"
-	textKeySave               kittui.TextID = "key.save"
-	textKeyFetch              kittui.TextID = "key.fetch"
-	textKeyAdd                kittui.TextID = "key.add"
-	textKeyRemove             kittui.TextID = "key.remove"
-	textTitleWindowOwn        kittui.TextID = "title.window.own"
-	textTitleWindowOwnSet     kittui.TextID = "title.window.ownset"
-	textTitleWindowReset      kittui.TextID = "title.window.reset"
-	textAskWindowOwn          kittui.TextID = "ask.window.own"
-	textWhatWindowOwn         kittui.TextID = "what.window.own"
-	textAskWindowReset        kittui.TextID = "ask.window.reset"
-	textWhatWindowReset       kittui.TextID = "what.window.reset"
-	textKeyWindowOwn          kittui.TextID = "key.window.own"
-	textKeyWindowReset        kittui.TextID = "key.window.reset"
-	textWindowOriginHost      kittui.TextID = "window.origin.host"
-	textWindowOriginOwn       kittui.TextID = "window.origin.own"
-	textWindowWarning         kittui.TextID = "window.warning"
-	textWindowNotRead         kittui.TextID = "window.notread"
-	textWindowNoOwn           kittui.TextID = "window.noown"
-	textKeyEdit               kittui.TextID = "key.edit"
-	textKeyTest               kittui.TextID = "key.test"
-	textKeyCancelForm         kittui.TextID = "key.cancelform"
-	textColName               kittui.TextID = "col.name"
-	textColModified           kittui.TextID = "col.modified"
-	textColType               kittui.TextID = "col.type"
-	textColEvents             kittui.TextID = "col.events"
-	textColTarget             kittui.TextID = "col.target"
-	textKeyPrevPage           kittui.TextID = "key.prevpage"
-	textKeyNextPage           kittui.TextID = "key.nextpage"
-	textPageGeneral           kittui.TextID = "page.general"
-	textFieldTheme            kittui.TextID = "field.theme"
-	textHintTheme             kittui.TextID = "hint.theme"
-	textFieldStartArea        kittui.TextID = "field.startarea"
-	textHintStartArea         kittui.TextID = "hint.startarea"
-	textFieldLanguage         kittui.TextID = "field.language"
-	textHintLanguage          kittui.TextID = "hint.language"
-	textFieldMouse            kittui.TextID = "field.mouse"
-	textHintMouse             kittui.TextID = "hint.mouse"
-	textLangEnglish           kittui.TextID = "lang.english"
-	textLangGerman            kittui.TextID = "lang.german"
-	textLangSystem            kittui.TextID = "lang.system"
-	textFieldIcons            kittui.TextID = "field.icons"
-	textHintIcons             kittui.TextID = "hint.icons"
-	textFieldEditor           kittui.TextID = "field.editor"
-	textHintEditor            kittui.TextID = "hint.editor"
-	textIconsUnicode          kittui.TextID = "icons.unicode"
-	textIconsNerdFont         kittui.TextID = "icons.nerdfont"
-	textIconsNone             kittui.TextID = "icons.none"
-	textFieldNavigation       kittui.TextID = "field.navigation"
-	textHintNavigation        kittui.TextID = "hint.navigation"
-	textNavTabs               kittui.TextID = "navigation.tabs"
-	textNavPathLine           kittui.TextID = "navigation.pathline"
-	textNavPathHeader         kittui.TextID = "navigation.header"
-	textNavHeaderChoice       kittui.TextID = "navigation.choice"
-	textMouseOn               kittui.TextID = "mouse.on"
-	textMouseOff              kittui.TextID = "mouse.off"
-	textGeneralSaved          kittui.TextID = "general.saved"
-	textGeneralSavedStart     kittui.TextID = "general.saved.start"
-	textGeneralCannotSave     kittui.TextID = "general.cannotsave"
-	textGeneralSaveFailed     kittui.TextID = "general.savefailed"
-	textPageCreds             kittui.TextID = "page.creds"
-	textPageWindow            kittui.TextID = "page.window"
-	textPageNotify            kittui.TextID = "page.notify"
-	textPageHostNotify        kittui.TextID = "page.hostnotify"
-	textCredsEmpty            kittui.TextID = "creds.empty"
-	textNotifyEmpty           kittui.TextID = "notify.empty"
-	textEventsAll             kittui.TextID = "events.all"
-	textSettingDoneTitle      kittui.TextID = "setting.done.title"
-	textDoneBound             kittui.TextID = "done.bound"
-	textDetailHead            kittui.TextID = "detail.head"
-	textDetailRemote          kittui.TextID = "detail.remote"
-	textDetailCloned          kittui.TextID = "detail.cloned"
-	textDoneFetchedCurrent    kittui.TextID = "done.fetched.current"
-	textDoneFetchedNew        kittui.TextID = "done.fetched.new"
-	textDoneGenerated         kittui.TextID = "done.generated"
-	textDoneWindow            kittui.TextID = "done.window"
-	textDoneAdded             kittui.TextID = "done.added"
-	textDoneTested            kittui.TextID = "done.tested"
-	textDoneStored            kittui.TextID = "done.stored"
-	textDoneDeleted           kittui.TextID = "done.deleted"
-	textDoneRemoved           kittui.TextID = "done.removed"
-	textFormRetry             kittui.TextID = "form.retry"
-	textFormFix               kittui.TextID = "form.fix"
-	textYes                   kittui.TextID = "yes"
-	textNo                    kittui.TextID = "no"
-	textChooseOne             kittui.TextID = "choose.one"
-	textAskFetch              kittui.TextID = "ask.fetch"
-	textWhatFetch             kittui.TextID = "what.fetch"
-	textAskCredDelete         kittui.TextID = "ask.creddelete"
-	textWhatCredDelete        kittui.TextID = "what.creddelete"
-	textAskNotifyRemove       kittui.TextID = "ask.notifyremove"
-	textWhatNotifyRemove      kittui.TextID = "what.notifyremove"
-	textAskNotifyTest         kittui.TextID = "ask.notifytest"
-	textWhatNotifyTest        kittui.TextID = "what.notifytest"
-	textProblemDirRequired    kittui.TextID = "problem.dirrequired"
-	textDetailHost            kittui.TextID = "detail.host"
-	textDetailKeyType         kittui.TextID = "detail.keytype"
-	textDetailFingerprint     kittui.TextID = "detail.fingerprint"
-	textDetailDir             kittui.TextID = "detail.dir"
-	textDetailPollError       kittui.TextID = "detail.pollerror"
-	textKeyNone               kittui.TextID = "key.none"
-	textKeyCopy               kittui.TextID = "key.copy"
-	textDetailDays            kittui.TextID = "detail.days"
-	textWeekdayMon            kittui.TextID = "weekday.mon"
-	textWeekdayTue            kittui.TextID = "weekday.tue"
-	textWeekdayWed            kittui.TextID = "weekday.wed"
-	textWeekdayThu            kittui.TextID = "weekday.thu"
-	textWeekdayFri            kittui.TextID = "weekday.fri"
-	textWeekdaySat            kittui.TextID = "weekday.sat"
-	textWeekdaySun            kittui.TextID = "weekday.sun"
-	textDetailStart           kittui.TextID = "detail.start"
-	textDetailDuration        kittui.TextID = "detail.duration"
-	textDetailZone            kittui.TextID = "detail.zone"
-	textDetailNext            kittui.TextID = "detail.next"
-	textDetailLastRun         kittui.TextID = "detail.lastrunat"
-	textTitleCred             kittui.TextID = "title.cred"
-	textTitleNotify           kittui.TextID = "title.notify"
-	textTitleNotifyDetail     kittui.TextID = "title.notifydetail"
-	textFieldURL              kittui.TextID = "field.url"
-	textHintURL               kittui.TextID = "hint.url"
-	textFieldCredKind         kittui.TextID = "field.credkind"
-	textHintCredKind          kittui.TextID = "hint.credkind"
-	textKindRegistry          kittui.TextID = "kind.registry"
-	textKindGitHub            kittui.TextID = "kind.github"
-	textFieldRegistryHost     kittui.TextID = "field.registryhost"
-	textHintRegistryHost      kittui.TextID = "hint.registryhost"
-	textFieldRegistryUser     kittui.TextID = "field.registryuser"
-	textHintRegistryUser      kittui.TextID = "hint.registryuser"
-	textFieldToken            kittui.TextID = "field.token"
-	textHintToken             kittui.TextID = "hint.token"
-	textFieldDays             kittui.TextID = "field.days"
-	textHintDays              kittui.TextID = "hint.days"
-	textFieldStart            kittui.TextID = "field.start"
-	textHintStart             kittui.TextID = "hint.start"
-	textFieldDuration         kittui.TextID = "field.duration"
-	textHintDuration          kittui.TextID = "hint.duration"
-	textFieldZone             kittui.TextID = "field.zone"
-	textHintZone              kittui.TextID = "hint.zone"
-	textEventSucceeded        kittui.TextID = "event.succeeded"
-	textEventFailed           kittui.TextID = "event.failed"
-	textEventRolledBack       kittui.TextID = "event.rolledback"
-	textEventRollbackFailed   kittui.TextID = "event.rollbackfailed"
-	textEventContainerFailed  kittui.TextID = "event.containerfailed"
-	textEventRecovered        kittui.TextID = "event.recovered"
-	textEventRecoveryFailed   kittui.TextID = "event.recoveryfailed"
-	textEventUpdateAvailable  kittui.TextID = "event.updateavailable"
-	textEventCheckFailed      kittui.TextID = "event.checkfailed"
-	textEventPatchAvailable   kittui.TextID = "event.patchavailable"
-	textEventRebootRequired   kittui.TextID = "event.rebootrequired"
-	textEventChangeTakenBack  kittui.TextID = "event.changetakenback"
-	textEventOOMKilled        kittui.TextID = "event.oomkilled"
-	textEventServiceFailed    kittui.TextID = "event.servicefailed"
-	textEventServiceRecovered kittui.TextID = "event.servicerecovered"
-	textEventLoginNewOrigin   kittui.TextID = "event.loginneworigin"
-	textEventLoginRoot        kittui.TextID = "event.loginroot"
-	textEventLoginFailures    kittui.TextID = "event.loginfailures"
-	textEventAdminAdded       kittui.TextID = "event.adminadded"
-	textEventSSHKeyAdded      kittui.TextID = "event.sshkeyadded"
-	textEventPortOpened       kittui.TextID = "event.portopened"
-	textFieldName             kittui.TextID = "field.name"
-	textHintName              kittui.TextID = "hint.name"
-	textFieldType             kittui.TextID = "field.type"
-	textHintType              kittui.TextID = "hint.type"
-	textFieldEvents           kittui.TextID = "field.events"
-	textHintEvents            kittui.TextID = "hint.events"
-	textTypeWebhook           kittui.TextID = "type.webhook"
-	textTypeSlack             kittui.TextID = "type.slack"
-	textTypeTelegram          kittui.TextID = "type.telegram"
-	textTypeSMTP              kittui.TextID = "type.smtp"
-	textFieldWebhookURL       kittui.TextID = "field.webhookurl"
-	textHintWebhookURL        kittui.TextID = "hint.webhookurl"
-	textFieldSigningKey       kittui.TextID = "field.signingkey"
-	textHintSigningKey        kittui.TextID = "hint.signingkey"
-	textFieldSlackURL         kittui.TextID = "field.slackurl"
-	textHintSlackURL          kittui.TextID = "hint.slackurl"
-	textFieldBotToken         kittui.TextID = "field.bottoken"
-	textHintBotToken          kittui.TextID = "hint.bottoken"
-	textFieldChatID           kittui.TextID = "field.chatid"
-	textHintChatID            kittui.TextID = "hint.chatid"
-	textFieldBaseURL          kittui.TextID = "field.baseurl"
-	textHintBaseURL           kittui.TextID = "hint.baseurl"
-	textFieldHost             kittui.TextID = "field.host"
-	textHintHost              kittui.TextID = "hint.host"
-	textFieldPort             kittui.TextID = "field.port"
-	textHintPort              kittui.TextID = "hint.port"
-	textFieldSecurity         kittui.TextID = "field.security"
-	textHintSecurity          kittui.TextID = "hint.security"
-	textSecStartTLS           kittui.TextID = "sec.starttls"
-	textSecTLS                kittui.TextID = "sec.tls"
-	textFieldUser             kittui.TextID = "field.user"
-	textHintUser              kittui.TextID = "hint.user"
-	textFieldPassword         kittui.TextID = "field.password"
-	textHintPassword          kittui.TextID = "hint.password"
-	textFieldFrom             kittui.TextID = "field.from"
-	textHintFrom              kittui.TextID = "hint.from"
-	textFieldTo               kittui.TextID = "field.to"
-	textHintTo                kittui.TextID = "hint.to"
-	textProblemURL            kittui.TextID = "problem.url"
-	textProblemDir            kittui.TextID = "problem.dir"
-	textProblemHost           kittui.TextID = "problem.host"
-	textProblemUser           kittui.TextID = "problem.user"
-	textProblemSecret         kittui.TextID = "problem.secret"
-	textProblemNoChange       kittui.TextID = "problem.nochange"
-	textProblemSettingsSame   kittui.TextID = "problem.settingssame"
-	textChangeLine            kittui.TextID = "change.line"
-	textChangeMasked          kittui.TextID = "change.masked"
-	textProblemChannelName    kittui.TextID = "problem.channelname"
-	textProblemRequired       kittui.TextID = "problem.required"
-	textProblemPort           kittui.TextID = "problem.port"
-	textProblemPasswordNoUser kittui.TextID = "problem.passwordnouser"
-	textAskCredSet            kittui.TextID = "ask.credset"
-	textWhatCredSet           kittui.TextID = "what.credset"
-	textAskNotifyAdd          kittui.TextID = "ask.notifyadd"
-	textWhatNotifyAdd         kittui.TextID = "what.notifyadd"
-	textTitleDiscard          kittui.TextID = "title.discard"
-	textAskDiscard            kittui.TextID = "ask.discard"
-	textWhatDiscard           kittui.TextID = "what.discard"
-	textTitleFolders          kittui.TextID = "title.folders"
-	textFolderPolled          kittui.TextID = "folder.polled"
-	textFolderPollFailed      kittui.TextID = "folder.pollfailed"
-	textFolderKindRemote      kittui.TextID = "folder.remote"
-	textFolderKindLocal       kittui.TextID = "folder.local"
-	textDetailURL             kittui.TextID = "detail.url"
-	textDetailLastPoll        kittui.TextID = "detail.lastpoll"
-	textDetailNote            kittui.TextID = "detail.note"
-	textKeyRelease            kittui.TextID = "key.release"
-	textKeyDeployKey          kittui.TextID = "key.deploykey"
-	textAnswerContinue        kittui.TextID = "answer.continue"
-	textTitleFolderAdd        kittui.TextID = "title.folderadd"
-	textFieldFolderPath       kittui.TextID = "field.folderpath"
-	textHintFolderPath        kittui.TextID = "hint.folderpath"
-	textTitleFolderURL        kittui.TextID = "title.folderurl"
-	textFoldersNone           kittui.TextID = "folders.none"
-	textDetailCase            kittui.TextID = "detail.case"
-	textCaseClone             kittui.TextID = "case.clone"
-	textCaseAdopt             kittui.TextID = "case.adopt"
-	textCaseLocal             kittui.TextID = "case.local"
-	textCaseFiles             kittui.TextID = "case.files"
-	textCaseReject            kittui.TextID = "case.reject"
-	textDetailReason          kittui.TextID = "detail.reason"
-	textDetailFix             kittui.TextID = "detail.fix"
-	textReasonReadOnly        kittui.TextID = "reason.readonly"
-	textFixReadOnly           kittui.TextID = "fix.readonly"
-	textDetailMissing         kittui.TextID = "detail.missing"
-	textDetailOwner           kittui.TextID = "detail.owner"
-	textDetailServiceWrites   kittui.TextID = "detail.servicewrites"
-	textDetailSetsPerms       kittui.TextID = "detail.setsperms"
-	textDetailGitWritable     kittui.TextID = "detail.gitwritable"
-	textHeadFiles             kittui.TextID = "head.files"
-	textHeadExcluded          kittui.TextID = "head.excluded"
-	textExcludedNone          kittui.TextID = "excluded.none"
-	textExcludedEntry         kittui.TextID = "excluded.entry"
-	textExcludedStack         kittui.TextID = "excluded.stack"
-	textMoreEntries           kittui.TextID = "more.entries"
-	textHeadStacks            kittui.TextID = "head.stacks"
-	textStackFolder           kittui.TextID = "stack.folder"
-	textStackWorks            kittui.TextID = "stack.works"
-	textStackFails            kittui.TextID = "stack.fails"
-	textStackFinding          kittui.TextID = "stack.finding"
-	textStackConflict         kittui.TextID = "stack.conflict"
-	textStackUnresolved       kittui.TextID = "stack.unresolved"
-	textEngineNotChecked      kittui.TextID = "engine.notchecked"
-	textConflictConsequence   kittui.TextID = "conflict.consequence"
-	textStacksError           kittui.TextID = "stacks.error"
-	textContainersError       kittui.TextID = "containers.error"
-	textHeadChanges           kittui.TextID = "head.changes"
-	textChangeCreate          kittui.TextID = "change.create"
-	textChangeClone           kittui.TextID = "change.clone"
-	textChangeAdopt           kittui.TextID = "change.adopt"
-	textChangeLocal           kittui.TextID = "change.local"
-	textChangeFiles           kittui.TextID = "change.files"
-	textChangeIgnoreNone      kittui.TextID = "change.ignore.none"
-	textChangeIgnoreCreate    kittui.TextID = "change.ignore.create"
-	textChangeIgnoreExtend    kittui.TextID = "change.ignore.extend"
-	textChangeNoPerms         kittui.TextID = "change.noperms"
-	textChangeDropIn          kittui.TextID = "change.dropin"
-	textChangeSELinux         kittui.TextID = "change.selinux"
-	textWarnSELinuxLabel      kittui.TextID = "warn.selinux.label"
-	textAskFolderRejected     kittui.TextID = "ask.folderrejected"
-	textWhatNothing           kittui.TextID = "what.nothing"
-	textAskFolderNoFiles      kittui.TextID = "ask.foldernofiles"
-	textWhatFolderNoFiles     kittui.TextID = "what.foldernofiles"
-	textAskFolderClone        kittui.TextID = "ask.folderclone"
-	textWhatFolderClone       kittui.TextID = "what.folderclone"
-	textAskFolderAdopt        kittui.TextID = "ask.folderadopt"
-	textWhatFolderAdopt       kittui.TextID = "what.folderadopt"
-	textAskFolderLocal        kittui.TextID = "ask.folderlocal"
-	textWhatFolderApply       kittui.TextID = "what.folderapply"
-	textAskFolderFiles        kittui.TextID = "ask.folderfiles"
-	textWhatFolderFiles       kittui.TextID = "what.folderfiles"
-	textAskHostKey            kittui.TextID = "ask.hostkey"
-	textWhatHostKey           kittui.TextID = "what.hostkey"
-	textWhatHostKeyPinned     kittui.TextID = "what.hostkeypinned"
-	textAskFolderCloneFinal   kittui.TextID = "ask.folderclonefinal"
-	textWhatFolderFinal       kittui.TextID = "what.folderfinal"
-	textFolderNoKey           kittui.TextID = "folder.nokey"
-	textFolderNoKeyNext       kittui.TextID = "folder.nokeynext"
-	textFolderListChanged     kittui.TextID = "folder.listchanged"
-	textFolderLocalFetch      kittui.TextID = "folder.localfetch"
-	textFolderLocalKey        kittui.TextID = "folder.localkey"
-	textFetchFailed           kittui.TextID = "fetch.failed"
-	textAskRelease            kittui.TextID = "ask.release"
-	textWhatRelease           kittui.TextID = "what.release"
-	textDoneReleased          kittui.TextID = "done.released"
-	textDoneFolderAdded       kittui.TextID = "done.folderadded"
-	textDetailKind            kittui.TextID = "detail.kind"
-	textDetailFiles           kittui.TextID = "detail.files"
-	textKeptChanges           kittui.TextID = "kept.changes"
-	textErrHost               kittui.TextID = "error.host"
+	textKeyNext                kittui.TextID = "key.next"
+	textKeyPrev                kittui.TextID = "key.prev"
+	textKeySave                kittui.TextID = "key.save"
+	textKeyFetch               kittui.TextID = "key.fetch"
+	textKeyAdd                 kittui.TextID = "key.add"
+	textKeyRemove              kittui.TextID = "key.remove"
+	textTitleWindowOwn         kittui.TextID = "title.window.own"
+	textTitleWindowOwnSet      kittui.TextID = "title.window.ownset"
+	textTitleWindowReset       kittui.TextID = "title.window.reset"
+	textAskWindowOwn           kittui.TextID = "ask.window.own"
+	textWhatWindowOwn          kittui.TextID = "what.window.own"
+	textAskWindowReset         kittui.TextID = "ask.window.reset"
+	textWhatWindowReset        kittui.TextID = "what.window.reset"
+	textKeyWindowOwn           kittui.TextID = "key.window.own"
+	textKeyWindowReset         kittui.TextID = "key.window.reset"
+	textWindowOriginHost       kittui.TextID = "window.origin.host"
+	textWindowOriginOwn        kittui.TextID = "window.origin.own"
+	textWindowWarning          kittui.TextID = "window.warning"
+	textWindowNotRead          kittui.TextID = "window.notread"
+	textWindowNoOwn            kittui.TextID = "window.noown"
+	textKeyEdit                kittui.TextID = "key.edit"
+	textKeyTest                kittui.TextID = "key.test"
+	textKeyCancelForm          kittui.TextID = "key.cancelform"
+	textColName                kittui.TextID = "col.name"
+	textColModified            kittui.TextID = "col.modified"
+	textColType                kittui.TextID = "col.type"
+	textColEvents              kittui.TextID = "col.events"
+	textColTarget              kittui.TextID = "col.target"
+	textColReport              kittui.TextID = "col.report"
+	textKeyPrevPage            kittui.TextID = "key.prevpage"
+	textKeyNextPage            kittui.TextID = "key.nextpage"
+	textPageGeneral            kittui.TextID = "page.general"
+	textFieldTheme             kittui.TextID = "field.theme"
+	textHintTheme              kittui.TextID = "hint.theme"
+	textFieldStartArea         kittui.TextID = "field.startarea"
+	textHintStartArea          kittui.TextID = "hint.startarea"
+	textFieldLanguage          kittui.TextID = "field.language"
+	textHintLanguage           kittui.TextID = "hint.language"
+	textFieldMouse             kittui.TextID = "field.mouse"
+	textHintMouse              kittui.TextID = "hint.mouse"
+	textLangEnglish            kittui.TextID = "lang.english"
+	textLangGerman             kittui.TextID = "lang.german"
+	textLangSystem             kittui.TextID = "lang.system"
+	textFieldIcons             kittui.TextID = "field.icons"
+	textHintIcons              kittui.TextID = "hint.icons"
+	textFieldEditor            kittui.TextID = "field.editor"
+	textHintEditor             kittui.TextID = "hint.editor"
+	textIconsUnicode           kittui.TextID = "icons.unicode"
+	textIconsNerdFont          kittui.TextID = "icons.nerdfont"
+	textIconsNone              kittui.TextID = "icons.none"
+	textFieldNavigation        kittui.TextID = "field.navigation"
+	textHintNavigation         kittui.TextID = "hint.navigation"
+	textNavTabs                kittui.TextID = "navigation.tabs"
+	textNavPathLine            kittui.TextID = "navigation.pathline"
+	textNavPathHeader          kittui.TextID = "navigation.header"
+	textNavHeaderChoice        kittui.TextID = "navigation.choice"
+	textMouseOn                kittui.TextID = "mouse.on"
+	textMouseOff               kittui.TextID = "mouse.off"
+	textGeneralSaved           kittui.TextID = "general.saved"
+	textGeneralSavedStart      kittui.TextID = "general.saved.start"
+	textGeneralCannotSave      kittui.TextID = "general.cannotsave"
+	textGeneralSaveFailed      kittui.TextID = "general.savefailed"
+	textPageCreds              kittui.TextID = "page.creds"
+	textPageWindow             kittui.TextID = "page.window"
+	textPageNotify             kittui.TextID = "page.notify"
+	textPageHostNotify         kittui.TextID = "page.hostnotify"
+	textCredsEmpty             kittui.TextID = "creds.empty"
+	textNotifyEmpty            kittui.TextID = "notify.empty"
+	textEventsAll              kittui.TextID = "events.all"
+	textSettingDoneTitle       kittui.TextID = "setting.done.title"
+	textDoneBound              kittui.TextID = "done.bound"
+	textDetailHead             kittui.TextID = "detail.head"
+	textDetailRemote           kittui.TextID = "detail.remote"
+	textDetailCloned           kittui.TextID = "detail.cloned"
+	textDoneFetchedCurrent     kittui.TextID = "done.fetched.current"
+	textDoneFetchedNew         kittui.TextID = "done.fetched.new"
+	textDoneGenerated          kittui.TextID = "done.generated"
+	textDoneWindow             kittui.TextID = "done.window"
+	textDoneAdded              kittui.TextID = "done.added"
+	textDoneTested             kittui.TextID = "done.tested"
+	textDoneStored             kittui.TextID = "done.stored"
+	textDoneDeleted            kittui.TextID = "done.deleted"
+	textDoneRemoved            kittui.TextID = "done.removed"
+	textFormRetry              kittui.TextID = "form.retry"
+	textFormFix                kittui.TextID = "form.fix"
+	textYes                    kittui.TextID = "yes"
+	textNo                     kittui.TextID = "no"
+	textChooseOne              kittui.TextID = "choose.one"
+	textAskFetch               kittui.TextID = "ask.fetch"
+	textWhatFetch              kittui.TextID = "what.fetch"
+	textAskCredDelete          kittui.TextID = "ask.creddelete"
+	textWhatCredDelete         kittui.TextID = "what.creddelete"
+	textAskNotifyRemove        kittui.TextID = "ask.notifyremove"
+	textWhatNotifyRemove       kittui.TextID = "what.notifyremove"
+	textAskNotifyTest          kittui.TextID = "ask.notifytest"
+	textWhatNotifyTest         kittui.TextID = "what.notifytest"
+	textProblemDirRequired     kittui.TextID = "problem.dirrequired"
+	textDetailHost             kittui.TextID = "detail.host"
+	textDetailKeyType          kittui.TextID = "detail.keytype"
+	textDetailFingerprint      kittui.TextID = "detail.fingerprint"
+	textDetailDir              kittui.TextID = "detail.dir"
+	textDetailPollError        kittui.TextID = "detail.pollerror"
+	textKeyNone                kittui.TextID = "key.none"
+	textKeyCopy                kittui.TextID = "key.copy"
+	textDetailDays             kittui.TextID = "detail.days"
+	textWeekdayMon             kittui.TextID = "weekday.mon"
+	textWeekdayTue             kittui.TextID = "weekday.tue"
+	textWeekdayWed             kittui.TextID = "weekday.wed"
+	textWeekdayThu             kittui.TextID = "weekday.thu"
+	textWeekdayFri             kittui.TextID = "weekday.fri"
+	textWeekdaySat             kittui.TextID = "weekday.sat"
+	textWeekdaySun             kittui.TextID = "weekday.sun"
+	textDetailStart            kittui.TextID = "detail.start"
+	textDetailDuration         kittui.TextID = "detail.duration"
+	textDetailZone             kittui.TextID = "detail.zone"
+	textDetailNext             kittui.TextID = "detail.next"
+	textDetailLastRun          kittui.TextID = "detail.lastrunat"
+	textTitleCred              kittui.TextID = "title.cred"
+	textTitleNotify            kittui.TextID = "title.notify"
+	textTitleNotifyDetail      kittui.TextID = "title.notifydetail"
+	textFieldURL               kittui.TextID = "field.url"
+	textHintURL                kittui.TextID = "hint.url"
+	textFieldCredKind          kittui.TextID = "field.credkind"
+	textHintCredKind           kittui.TextID = "hint.credkind"
+	textKindRegistry           kittui.TextID = "kind.registry"
+	textKindGitHub             kittui.TextID = "kind.github"
+	textFieldRegistryHost      kittui.TextID = "field.registryhost"
+	textHintRegistryHost       kittui.TextID = "hint.registryhost"
+	textFieldRegistryUser      kittui.TextID = "field.registryuser"
+	textHintRegistryUser       kittui.TextID = "hint.registryuser"
+	textFieldToken             kittui.TextID = "field.token"
+	textHintToken              kittui.TextID = "hint.token"
+	textFieldDays              kittui.TextID = "field.days"
+	textHintDays               kittui.TextID = "hint.days"
+	textFieldStart             kittui.TextID = "field.start"
+	textHintStart              kittui.TextID = "hint.start"
+	textFieldDuration          kittui.TextID = "field.duration"
+	textHintDuration           kittui.TextID = "hint.duration"
+	textFieldZone              kittui.TextID = "field.zone"
+	textHintZone               kittui.TextID = "hint.zone"
+	textEventSucceeded         kittui.TextID = "event.succeeded"
+	textEventFailed            kittui.TextID = "event.failed"
+	textEventRolledBack        kittui.TextID = "event.rolledback"
+	textEventRollbackFailed    kittui.TextID = "event.rollbackfailed"
+	textEventContainerFailed   kittui.TextID = "event.containerfailed"
+	textEventRecovered         kittui.TextID = "event.recovered"
+	textEventRecoveryFailed    kittui.TextID = "event.recoveryfailed"
+	textEventUpdateAvailable   kittui.TextID = "event.updateavailable"
+	textEventCheckFailed       kittui.TextID = "event.checkfailed"
+	textEventPatchAvailable    kittui.TextID = "event.patchavailable"
+	textEventRebootRequired    kittui.TextID = "event.rebootrequired"
+	textEventChangeTakenBack   kittui.TextID = "event.changetakenback"
+	textEventOOMKilled         kittui.TextID = "event.oomkilled"
+	textEventServiceFailed     kittui.TextID = "event.servicefailed"
+	textEventServiceRecovered  kittui.TextID = "event.servicerecovered"
+	textEventLoginNewOrigin    kittui.TextID = "event.loginneworigin"
+	textEventLoginRoot         kittui.TextID = "event.loginroot"
+	textEventLoginFailures     kittui.TextID = "event.loginfailures"
+	textEventAdminAdded        kittui.TextID = "event.adminadded"
+	textEventSSHKeyAdded       kittui.TextID = "event.sshkeyadded"
+	textEventPortOpened        kittui.TextID = "event.portopened"
+	textEventSecurityAlert     kittui.TextID = "event.securityalert"
+	textEventSecurityFinding   kittui.TextID = "event.securityfinding"
+	textEventBackupFailed      kittui.TextID = "event.backupfailed"
+	textEventBackupDone        kittui.TextID = "event.backupdone"
+	textEventBackupCheckFailed kittui.TextID = "event.backupcheckfailed"
+	textEventResourceWarning   kittui.TextID = "event.resourcewarning"
+	textEventResourceCritical  kittui.TextID = "event.resourcecritical"
+	textEventResourceResolved  kittui.TextID = "event.resourceresolved"
+	textFieldName              kittui.TextID = "field.name"
+	textHintName               kittui.TextID = "hint.name"
+	textFieldType              kittui.TextID = "field.type"
+	textHintType               kittui.TextID = "hint.type"
+	textFieldEvents            kittui.TextID = "field.events"
+	textHintEvents             kittui.TextID = "hint.events"
+	textTypeWebhook            kittui.TextID = "type.webhook"
+	textTypeSlack              kittui.TextID = "type.slack"
+	textTypeTelegram           kittui.TextID = "type.telegram"
+	textTypeSMTP               kittui.TextID = "type.smtp"
+	textFieldWebhookURL        kittui.TextID = "field.webhookurl"
+	textHintWebhookURL         kittui.TextID = "hint.webhookurl"
+	textFieldSigningKey        kittui.TextID = "field.signingkey"
+	textHintSigningKey         kittui.TextID = "hint.signingkey"
+	textFieldSlackURL          kittui.TextID = "field.slackurl"
+	textHintSlackURL           kittui.TextID = "hint.slackurl"
+	textFieldBotToken          kittui.TextID = "field.bottoken"
+	textHintBotToken           kittui.TextID = "hint.bottoken"
+	textFieldChatID            kittui.TextID = "field.chatid"
+	textHintChatID             kittui.TextID = "hint.chatid"
+	textFieldBaseURL           kittui.TextID = "field.baseurl"
+	textHintBaseURL            kittui.TextID = "hint.baseurl"
+	textFieldHost              kittui.TextID = "field.host"
+	textHintHost               kittui.TextID = "hint.host"
+	textFieldPort              kittui.TextID = "field.port"
+	textHintPort               kittui.TextID = "hint.port"
+	textFieldSecurity          kittui.TextID = "field.security"
+	textHintSecurity           kittui.TextID = "hint.security"
+	textSecStartTLS            kittui.TextID = "sec.starttls"
+	textSecTLS                 kittui.TextID = "sec.tls"
+	textFieldUser              kittui.TextID = "field.user"
+	textHintUser               kittui.TextID = "hint.user"
+	textFieldPassword          kittui.TextID = "field.password"
+	textHintPassword           kittui.TextID = "hint.password"
+	textFieldFrom              kittui.TextID = "field.from"
+	textHintFrom               kittui.TextID = "hint.from"
+	textFieldTo                kittui.TextID = "field.to"
+	textHintTo                 kittui.TextID = "hint.to"
+	textProblemURL             kittui.TextID = "problem.url"
+	textProblemDir             kittui.TextID = "problem.dir"
+	textProblemHost            kittui.TextID = "problem.host"
+	textProblemUser            kittui.TextID = "problem.user"
+	textProblemSecret          kittui.TextID = "problem.secret"
+	textProblemNoChange        kittui.TextID = "problem.nochange"
+	textProblemSettingsSame    kittui.TextID = "problem.settingssame"
+	textChangeLine             kittui.TextID = "change.line"
+	textChangeMasked           kittui.TextID = "change.masked"
+	textProblemChannelName     kittui.TextID = "problem.channelname"
+	textProblemRequired        kittui.TextID = "problem.required"
+	textProblemPort            kittui.TextID = "problem.port"
+	textProblemPasswordNoUser  kittui.TextID = "problem.passwordnouser"
+	textAskCredSet             kittui.TextID = "ask.credset"
+	textWhatCredSet            kittui.TextID = "what.credset"
+	textAskNotifyAdd           kittui.TextID = "ask.notifyadd"
+	textWhatNotifyAdd          kittui.TextID = "what.notifyadd"
+	textTitleDiscard           kittui.TextID = "title.discard"
+	textAskDiscard             kittui.TextID = "ask.discard"
+	textWhatDiscard            kittui.TextID = "what.discard"
+	textTitleFolders           kittui.TextID = "title.folders"
+	textFolderPolled           kittui.TextID = "folder.polled"
+	textFolderPollFailed       kittui.TextID = "folder.pollfailed"
+	textFolderKindRemote       kittui.TextID = "folder.remote"
+	textFolderKindLocal        kittui.TextID = "folder.local"
+	textDetailURL              kittui.TextID = "detail.url"
+	textDetailLastPoll         kittui.TextID = "detail.lastpoll"
+	textDetailNote             kittui.TextID = "detail.note"
+	textKeyRelease             kittui.TextID = "key.release"
+	textKeyDeployKey           kittui.TextID = "key.deploykey"
+	textAnswerContinue         kittui.TextID = "answer.continue"
+	textTitleFolderAdd         kittui.TextID = "title.folderadd"
+	textFieldFolderPath        kittui.TextID = "field.folderpath"
+	textHintFolderPath         kittui.TextID = "hint.folderpath"
+	textTitleFolderURL         kittui.TextID = "title.folderurl"
+	textFoldersNone            kittui.TextID = "folders.none"
+	textDetailCase             kittui.TextID = "detail.case"
+	textCaseClone              kittui.TextID = "case.clone"
+	textCaseAdopt              kittui.TextID = "case.adopt"
+	textCaseLocal              kittui.TextID = "case.local"
+	textCaseFiles              kittui.TextID = "case.files"
+	textCaseReject             kittui.TextID = "case.reject"
+	textDetailReason           kittui.TextID = "detail.reason"
+	textDetailFix              kittui.TextID = "detail.fix"
+	textReasonReadOnly         kittui.TextID = "reason.readonly"
+	textFixReadOnly            kittui.TextID = "fix.readonly"
+	textDetailMissing          kittui.TextID = "detail.missing"
+	textDetailOwner            kittui.TextID = "detail.owner"
+	textDetailServiceWrites    kittui.TextID = "detail.servicewrites"
+	textDetailSetsPerms        kittui.TextID = "detail.setsperms"
+	textDetailGitWritable      kittui.TextID = "detail.gitwritable"
+	textHeadFiles              kittui.TextID = "head.files"
+	textHeadExcluded           kittui.TextID = "head.excluded"
+	textExcludedNone           kittui.TextID = "excluded.none"
+	textExcludedEntry          kittui.TextID = "excluded.entry"
+	textExcludedStack          kittui.TextID = "excluded.stack"
+	textMoreEntries            kittui.TextID = "more.entries"
+	textHeadStacks             kittui.TextID = "head.stacks"
+	textStackFolder            kittui.TextID = "stack.folder"
+	textStackWorks             kittui.TextID = "stack.works"
+	textStackFails             kittui.TextID = "stack.fails"
+	textStackFinding           kittui.TextID = "stack.finding"
+	textStackConflict          kittui.TextID = "stack.conflict"
+	textStackUnresolved        kittui.TextID = "stack.unresolved"
+	textEngineNotChecked       kittui.TextID = "engine.notchecked"
+	textConflictConsequence    kittui.TextID = "conflict.consequence"
+	textStacksError            kittui.TextID = "stacks.error"
+	textContainersError        kittui.TextID = "containers.error"
+	textHeadChanges            kittui.TextID = "head.changes"
+	textChangeCreate           kittui.TextID = "change.create"
+	textChangeClone            kittui.TextID = "change.clone"
+	textChangeAdopt            kittui.TextID = "change.adopt"
+	textChangeLocal            kittui.TextID = "change.local"
+	textChangeFiles            kittui.TextID = "change.files"
+	textChangeIgnoreNone       kittui.TextID = "change.ignore.none"
+	textChangeIgnoreCreate     kittui.TextID = "change.ignore.create"
+	textChangeIgnoreExtend     kittui.TextID = "change.ignore.extend"
+	textChangeNoPerms          kittui.TextID = "change.noperms"
+	textChangeDropIn           kittui.TextID = "change.dropin"
+	textChangeSELinux          kittui.TextID = "change.selinux"
+	textWarnSELinuxLabel       kittui.TextID = "warn.selinux.label"
+	textAskFolderRejected      kittui.TextID = "ask.folderrejected"
+	textWhatNothing            kittui.TextID = "what.nothing"
+	textAskFolderNoFiles       kittui.TextID = "ask.foldernofiles"
+	textWhatFolderNoFiles      kittui.TextID = "what.foldernofiles"
+	textAskFolderClone         kittui.TextID = "ask.folderclone"
+	textWhatFolderClone        kittui.TextID = "what.folderclone"
+	textAskFolderAdopt         kittui.TextID = "ask.folderadopt"
+	textWhatFolderAdopt        kittui.TextID = "what.folderadopt"
+	textAskFolderLocal         kittui.TextID = "ask.folderlocal"
+	textWhatFolderApply        kittui.TextID = "what.folderapply"
+	textAskFolderFiles         kittui.TextID = "ask.folderfiles"
+	textWhatFolderFiles        kittui.TextID = "what.folderfiles"
+	textAskHostKey             kittui.TextID = "ask.hostkey"
+	textWhatHostKey            kittui.TextID = "what.hostkey"
+	textWhatHostKeyPinned      kittui.TextID = "what.hostkeypinned"
+	textAskFolderCloneFinal    kittui.TextID = "ask.folderclonefinal"
+	textWhatFolderFinal        kittui.TextID = "what.folderfinal"
+	textFolderNoKey            kittui.TextID = "folder.nokey"
+	textFolderNoKeyNext        kittui.TextID = "folder.nokeynext"
+	textFolderListChanged      kittui.TextID = "folder.listchanged"
+	textFolderLocalFetch       kittui.TextID = "folder.localfetch"
+	textFolderLocalKey         kittui.TextID = "folder.localkey"
+	textFetchFailed            kittui.TextID = "fetch.failed"
+	textAskRelease             kittui.TextID = "ask.release"
+	textWhatRelease            kittui.TextID = "what.release"
+	textDoneReleased           kittui.TextID = "done.released"
+	textDoneFolderAdded        kittui.TextID = "done.folderadded"
+	textDetailKind             kittui.TextID = "detail.kind"
+	textDetailFiles            kittui.TextID = "detail.files"
+	textKeptChanges            kittui.TextID = "kept.changes"
+	textErrHost                kittui.TextID = "error.host"
 )
 
 func settingsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyNext:               "next field",
-		textKeyPrev:               "previous field",
-		textKeySave:               "save",
-		textKeyFetch:              "fetch now",
-		textKeyAdd:                "add",
-		textKeyRemove:             "remove",
-		textTitleWindowOwn:        "Own window of %s",
-		textTitleWindowOwnSet:     "Set the own window",
-		textTitleWindowReset:      "Follow the host window",
-		textAskWindowOwn:          "Set the own window of %s?",
-		textWhatWindowOwn:         "Only this instance changes. It follows the host window again only after it is reset.",
-		textAskWindowReset:        "Let %s follow the host window again?",
-		textWhatWindowReset:       "The own window of the instance is removed. The host window is not touched.",
-		textKeyWindowOwn:          "own window",
-		textKeyWindowReset:        "follow host",
-		textWindowOriginHost:      "host window",
-		textWindowOriginOwn:       "own window",
-		textWindowWarning:         "Warning: %s",
-		textWindowNotRead:         "The window of this instance could not be read.",
-		textWindowNoOwn:           "%s has no own window and follows the host window.",
-		textKeyEdit:               "edit",
-		textKeyTest:               "send test",
-		textKeyCancelForm:         "discard",
-		textColName:               "name",
-		textColModified:           "stored",
-		textColType:               "type",
-		textColEvents:             "events",
-		textColTarget:             "target",
-		textPageCreds:             "Credentials",
-		textPageWindow:            "Maintenance window",
-		textPageNotify:            "Notifications",
-		textPageHostNotify:        "Host channels",
-		textKeyPrevPage:           "previous page",
-		textKeyNextPage:           "next page",
-		textPageGeneral:           "General",
-		textFieldTheme:            "Theme",
-		textHintTheme:             "the colors of the interface",
-		textFieldStartArea:        "Start area",
-		textHintStartArea:         "the area shown at start; applies from the next start",
-		textFieldLanguage:         "Language",
-		textHintLanguage:          "the language of the interface; system follows the device",
-		textFieldMouse:            "Mouse",
-		textHintMouse:             "with the mouse on, hold Shift to select text",
-		textLangEnglish:           "English",
-		textLangGerman:            "Deutsch",
-		textLangSystem:            "System",
-		textFieldIcons:            "Icons",
-		textHintIcons:             "nerd font needs a patched terminal font; ASCII terminals show none",
-		textFieldEditor:           "Editor",
-		textHintEditor:            "the command line of your editor; empty takes VISUAL, EDITOR, then micro, nano or vi",
-		textIconsUnicode:          "Unicode",
-		textIconsNerdFont:         "Nerd Font",
-		textIconsNone:             "none",
-		textFieldNavigation:       "Navigation",
-		textHintNavigation:        "how the areas and tabs are shown; applies at once",
-		textNavTabs:               "tabs",
-		textNavPathLine:           "path line",
-		textNavPathHeader:         "path in the header",
-		textNavHeaderChoice:       "area choice in the header",
-		textMouseOn:               "on",
-		textMouseOff:              "off",
-		textGeneralSaved:          "The settings are saved.",
-		textGeneralSavedStart:     "The settings are saved. The start area applies from the next start.",
-		textGeneralCannotSave:     "The settings cannot be saved here: this device has no place for them.",
-		textGeneralSaveFailed:     "The settings could not be saved: %s",
-		textCredsEmpty:            "No credentials stored; qhost works anonymously. {new} adds one.",
-		textNotifyEmpty:           "No notification channels. {new} adds one.",
-		textEventsAll:             "all",
-		textSettingDoneTitle:      "Done",
-		textDoneBound:             "The stack folder %s is bound.",
-		textDetailHead:            "commit: %s",
-		textDetailRemote:          "remote commit: %s",
-		textDetailCloned:          "cloned now: %s",
-		textDoneFetchedCurrent:    "Fetched %s; the working copy is up to date.",
-		textDoneFetchedNew:        "Fetched %s; the remote has newer commits.",
-		textDoneGenerated:         "The deploy key is generated.",
-		textDoneWindow:            "The maintenance window is changed.",
-		textDoneAdded:             "The channel %s is added.",
-		textDoneTested:            "The test message through %s was delivered.",
-		textDoneStored:            "The credential %s is stored.",
-		textDoneDeleted:           "The credential %s is deleted.",
-		textDoneRemoved:           "The channel %s is removed.",
-		textFormRetry:             "Correct the form and save again, or discard it.",
-		textFormFix:               "Correct the field.",
-		textYes:                   "yes",
-		textNo:                    "no",
-		textChooseOne:             "Choose an entry first.",
-		textAskFetch:              "Fetch the stack folder %s now?",
-		textWhatFetch:             "Updates the remote-tracking branch; the working copy stays as it is.",
-		textAskCredDelete:         "Delete the credential %s?",
-		textWhatCredDelete:        "Without it qhost works anonymously for this service. The value cannot be recovered.",
-		textAskNotifyRemove:       "Remove the channel %s?",
-		textWhatNotifyRemove:      "The channel and its stored secrets are deleted.",
-		textAskNotifyTest:         "Send a test message through %s?",
-		textWhatNotifyTest:        "One short message is sent to the channel, without retries.",
-		textProblemDirRequired:    "The folder is required: enter an absolute path.",
-		textDetailHost:            "host: %s",
-		textDetailKeyType:         "key type: %s",
-		textDetailFingerprint:     "fingerprint: %s",
-		textDetailDir:             "folder: %s",
-		textDetailPollError:       "poll failed: %s",
-		textKeyNone:               "No deploy key yet. Press {edit} to store or generate one.",
-		textKeyCopy:               "Add this public key as a deploy key on the git platform:",
-		textDetailDays:            "days: %s",
-		textWeekdayMon:            "Mon",
-		textWeekdayTue:            "Tue",
-		textWeekdayWed:            "Wed",
-		textWeekdayThu:            "Thu",
-		textWeekdayFri:            "Fri",
-		textWeekdaySat:            "Sat",
-		textWeekdaySun:            "Sun",
-		textDetailStart:           "start: %s",
-		textDetailDuration:        "duration: %s",
-		textDetailZone:            "time zone: %s",
-		textDetailNext:            "next opening: %s",
-		textDetailLastRun:         "last work began: %s",
-		textTitleCred:             "Set a credential",
-		textTitleNotify:           "Add a notification channel",
-		textTitleNotifyDetail:     "Settings of the channel",
-		textFieldURL:              "SSH URL",
-		textHintURL:               "user@host:path or ssh://[user@]host[:port]/path",
-		textFieldCredKind:         "Credential",
-		textHintCredKind:          "left and right choose",
-		textKindRegistry:          "registry login",
-		textKindGitHub:            "GitHub token for changelogs",
-		textFieldRegistryHost:     "Registry host",
-		textHintRegistryHost:      "registry login only; with port as host:port, Docker Hub as docker.io",
-		textFieldRegistryUser:     "Registry user",
-		textHintRegistryUser:      "registry login only; no colon",
-		textFieldToken:            "Token",
-		textHintToken:             "hidden; the registry token, or the GitHub token",
-		textFieldDays:             "Days",
-		textHintDays:              "daily, or weekdays such as mon,thu",
-		textFieldStart:            "Start",
-		textHintStart:             "HH:MM on the 24-hour clock",
-		textFieldDuration:         "Duration",
-		textHintDuration:          "1m to 12h, such as 2h or 1h30m",
-		textFieldZone:             "Time zone",
-		textHintZone:              "local, or an IANA name such as Europe/Berlin",
-		textEventSucceeded:        "succeeded",
-		textEventFailed:           "failed",
-		textEventRolledBack:       "rolled-back",
-		textEventRollbackFailed:   "rollback-failed",
-		textEventContainerFailed:  "container-failed",
-		textEventRecovered:        "recovered",
-		textEventRecoveryFailed:   "recovery-failed",
-		textEventUpdateAvailable:  "update-available",
-		textEventCheckFailed:      "check-failed",
-		textEventPatchAvailable:   "patch-available",
-		textEventRebootRequired:   "reboot-required",
-		textEventChangeTakenBack:  "change-taken-back",
-		textEventOOMKilled:        "oom-killed",
-		textEventServiceFailed:    "service-failed",
-		textEventServiceRecovered: "service-recovered",
-		textEventLoginNewOrigin:   "login-new-origin",
-		textEventLoginRoot:        "login-root",
-		textEventLoginFailures:    "login-failures",
-		textEventAdminAdded:       "admin-added",
-		textEventSSHKeyAdded:      "ssh-key-added",
-		textEventPortOpened:       "port-opened",
-		textFieldName:             "Name",
-		textHintName:              "lowercase letters, digits and -, starting with a letter, up to 32",
-		textFieldType:             "Type",
-		textHintType:              "left and right choose",
-		textFieldEvents:           "Events",
-		textHintEvents:            "space ticks; none ticked means all",
-		textTypeWebhook:           "webhook",
-		textTypeSlack:             "slack",
-		textTypeTelegram:          "telegram",
-		textTypeSMTP:              "smtp",
-		textFieldWebhookURL:       "Webhook URL",
-		textHintWebhookURL:        "hidden; an https address",
-		textFieldSigningKey:       "Signing key",
-		textHintSigningKey:        "hidden; signs every message",
-		textFieldSlackURL:         "Incoming webhook URL",
-		textHintSlackURL:          "hidden; from the Slack app",
-		textFieldBotToken:         "Bot token",
-		textHintBotToken:          "hidden; from BotFather",
-		textFieldChatID:           "Chat ID",
-		textHintChatID:            "the chat the bot writes to",
-		textFieldBaseURL:          "Bot API address",
-		textHintBaseURL:           "optional; a Bot API server instead of the public one",
-		textFieldHost:             "SMTP host",
-		textHintHost:              "the mail server",
-		textFieldPort:             "Port",
-		textHintPort:              "optional; 587 with starttls, 465 with tls",
-		textFieldSecurity:         "Security",
-		textHintSecurity:          "left and right choose",
-		textSecStartTLS:           "starttls",
-		textSecTLS:                "tls",
-		textFieldUser:             "User",
-		textHintUser:              "optional; the login name",
-		textFieldPassword:         "Password",
-		textHintPassword:          "hidden; only with a user",
-		textFieldFrom:             "From",
-		textHintFrom:              "the sender address",
-		textFieldTo:               "To",
-		textHintTo:                "recipient addresses, comma separated",
-		textProblemURL:            "The SSH address is required and holds no blanks.",
-		textProblemDir:            "The path must be absolute and clean.",
-		textProblemHost:           "This is no registry host.",
-		textProblemUser:           "The user is required and holds no colon.",
-		textProblemSecret:         "A value of 4 to 8192 characters without control characters is required.",
-		textProblemNoChange:       "Nothing differs from the current window.",
-		textProblemSettingsSame:   "Nothing differs from the saved settings.",
-		textChangeLine:            "%s: %s -> %s",
-		textChangeMasked:          "%s: changed",
-		textProblemChannelName:    "A name has 1 to 32 characters: lowercase letters, digits and -, starting with a letter.",
-		textProblemRequired:       "This field is required.",
-		textProblemPort:           "The port is a number from 1 to 65535.",
-		textProblemPasswordNoUser: "A password needs a user.",
-		textAskCredSet:            "Store the credential %s?",
-		textWhatCredSet:           "The service stores the value and never shows it again. A credential of that name is replaced.",
-		textAskNotifyAdd:          "Add the channel %s (%s)?",
-		textWhatNotifyAdd:         "The service stores the secret parts and never shows them again.",
-		textTitleDiscard:          "Discard the changes",
-		textAskDiscard:            "Discard the changes to this form?",
-		textWhatDiscard:           "The changes you made here are lost.",
-		textTitleFolders:          "Stack folders",
-		textFolderPolled:          "polled %s",
-		textFolderPollFailed:      "poll failed: %s",
-		textFolderKindRemote:      "clone",
-		textFolderKindLocal:       "local",
-		textDetailURL:             "address: %s",
-		textDetailLastPoll:        "last poll: %s",
-		textDetailNote:            "note: %s",
-		textKeyRelease:            "release",
-		textKeyDeployKey:          "deploy key",
-		textAnswerContinue:        "continue",
-		textTitleFolderAdd:        "Add a stack folder",
-		textFieldFolderPath:       "Folder",
-		textHintFolderPath:        "absolute path; it is only inspected, nothing changes before the questions",
-		textTitleFolderURL:        "Address of the repository to clone",
-		textFoldersNone:           "This interface cannot reach the host side to add a stack folder.",
-		textDetailCase:            "case: %s",
-		textCaseClone:             "clone (the folder is missing or empty and gets a clone of a repository)",
-		textCaseAdopt:             "adopt-clone (a clone with an origin remote, taken over as it is)",
-		textCaseLocal:             "local (a repository without a remote, deployed as it is)",
-		textCaseFiles:             "files (files without a repository; a first commit takes the listed files)",
-		textCaseReject:            "reject (the folder cannot be taken over)",
-		textDetailReason:          "reason: %s",
-		textDetailFix:             "what to do: %s",
-		textReasonReadOnly:        "the folder lies on a read-only file system",
-		textFixReadOnly:           "Choose a folder on a writable file system, or remount the file system read-write.",
-		textDetailMissing:         "the folder is missing; the nearest existing folder is %s",
-		textDetailOwner:           "owner: %s, group: %s, mode: %s",
-		textDetailServiceWrites:   "the service can write it: %s",
-		textDetailSetsPerms:       "permissions are set: %s",
-		textDetailGitWritable:     "the service can write .git: %s",
-		textHeadFiles:             "Files of the first commit (%d)",
-		textHeadExcluded:          "Left out (%d), not needed by the stacks, kept out of git by .gitignore",
-		textExcludedNone:          "Nothing is left out.",
-		textExcludedEntry:         "%s: %s",
-		textExcludedStack:         "%s: %s (stack %s)",
-		textMoreEntries:           "... and %d more",
-		textHeadStacks:            "Stacks (%d)",
-		textStackFolder:           "%s (folder %s)",
-		textStackWorks:            "works: %s",
-		textStackFails:            "does not work: %s",
-		textStackFinding:          "%s %s: %s",
-		textStackUnresolved:       "not resolvable: %s",
-		textStackConflict:         "conflict: the container %s of the project %s runs in the folder, in the engine %s",
-		textEngineNotChecked:      "engine %s was not checked: %s",
-		textConflictConsequence:   "Containers of these stacks already run, so deploying would create duplicate containers and take their ports twice. qhost only warns.",
-		textStacksError:           "the stacks cannot be read: %s",
-		textContainersError:       "the containers were not checked: %s",
-		textHeadChanges:           "Changes after yes",
-		textChangeCreate:          "The folder is created with owner root:root and mode 0755.",
-		textChangeClone:           "The host key is stored and the repository is cloned into the folder.",
-		textChangeAdopt:           "The host key is stored and the clone is taken over with its address.",
-		textChangeLocal:           "The repository is taken over as a local stack folder.",
-		textChangeFiles:           "A git repository is started with branch main and a first commit of the listed files as qhost. It is taken over as a local stack folder.",
-		textChangeIgnoreNone:      "No file in the folder is written.",
-		textChangeIgnoreCreate:    "A .gitignore is created with the %d paths left out in a block marked by qhost, and the first commit holds it. No other file in the folder is written.",
-		textChangeIgnoreExtend:    "The %d paths left out are added to the block marked by qhost at the end of .gitignore, whose other lines stay as they are, and the first commit holds it. No other file in the folder is written.",
-		textChangeNoPerms:         "No permission changes: the service can write already.",
-		textChangeDropIn:          "The folder is added to the systemd drop-in of the service, which restarts once.",
+		textKeyNext:                "next field",
+		textKeyPrev:                "previous field",
+		textKeySave:                "save",
+		textKeyFetch:               "fetch now",
+		textKeyAdd:                 "add",
+		textKeyRemove:              "remove",
+		textTitleWindowOwn:         "Own window of %s",
+		textTitleWindowOwnSet:      "Set the own window",
+		textTitleWindowReset:       "Follow the host window",
+		textAskWindowOwn:           "Set the own window of %s?",
+		textWhatWindowOwn:          "Only this instance changes. It follows the host window again only after it is reset.",
+		textAskWindowReset:         "Let %s follow the host window again?",
+		textWhatWindowReset:        "The own window of the instance is removed. The host window is not touched.",
+		textKeyWindowOwn:           "own window",
+		textKeyWindowReset:         "follow host",
+		textWindowOriginHost:       "host window",
+		textWindowOriginOwn:        "own window",
+		textWindowWarning:          "Warning: %s",
+		textWindowNotRead:          "The window of this instance could not be read.",
+		textWindowNoOwn:            "%s has no own window and follows the host window.",
+		textKeyEdit:                "edit",
+		textKeyTest:                "send test",
+		textKeyCancelForm:          "discard",
+		textColName:                "name",
+		textColModified:            "stored",
+		textColType:                "type",
+		textColEvents:              "events",
+		textColTarget:              "target",
+		textColReport:              "report",
+		textPageCreds:              "Credentials",
+		textPageWindow:             "Maintenance window",
+		textPageNotify:             "Notifications",
+		textPageHostNotify:         "Host channels",
+		textKeyPrevPage:            "previous page",
+		textKeyNextPage:            "next page",
+		textPageGeneral:            "General",
+		textFieldTheme:             "Theme",
+		textHintTheme:              "the colors of the interface",
+		textFieldStartArea:         "Start area",
+		textHintStartArea:          "the area shown at start; applies from the next start",
+		textFieldLanguage:          "Language",
+		textHintLanguage:           "the language of the interface; system follows the device",
+		textFieldMouse:             "Mouse",
+		textHintMouse:              "with the mouse on, hold Shift to select text",
+		textLangEnglish:            "English",
+		textLangGerman:             "Deutsch",
+		textLangSystem:             "System",
+		textFieldIcons:             "Icons",
+		textHintIcons:              "nerd font needs a patched terminal font; ASCII terminals show none",
+		textFieldEditor:            "Editor",
+		textHintEditor:             "the command line of your editor; empty takes VISUAL, EDITOR, then micro, nano or vi",
+		textIconsUnicode:           "Unicode",
+		textIconsNerdFont:          "Nerd Font",
+		textIconsNone:              "none",
+		textFieldNavigation:        "Navigation",
+		textHintNavigation:         "how the areas and tabs are shown; applies at once",
+		textNavTabs:                "tabs",
+		textNavPathLine:            "path line",
+		textNavPathHeader:          "path in the header",
+		textNavHeaderChoice:        "area choice in the header",
+		textMouseOn:                "on",
+		textMouseOff:               "off",
+		textGeneralSaved:           "The settings are saved.",
+		textGeneralSavedStart:      "The settings are saved. The start area applies from the next start.",
+		textGeneralCannotSave:      "The settings cannot be saved here: this device has no place for them.",
+		textGeneralSaveFailed:      "The settings could not be saved: %s",
+		textCredsEmpty:             "No credentials stored; qhost works anonymously. {new} adds one.",
+		textNotifyEmpty:            "No notification channels. {new} adds one.",
+		textEventsAll:              "all",
+		textSettingDoneTitle:       "Done",
+		textDoneBound:              "The stack folder %s is bound.",
+		textDetailHead:             "commit: %s",
+		textDetailRemote:           "remote commit: %s",
+		textDetailCloned:           "cloned now: %s",
+		textDoneFetchedCurrent:     "Fetched %s; the working copy is up to date.",
+		textDoneFetchedNew:         "Fetched %s; the remote has newer commits.",
+		textDoneGenerated:          "The deploy key is generated.",
+		textDoneWindow:             "The maintenance window is changed.",
+		textDoneAdded:              "The channel %s is added.",
+		textDoneTested:             "The test message through %s was delivered.",
+		textDoneStored:             "The credential %s is stored.",
+		textDoneDeleted:            "The credential %s is deleted.",
+		textDoneRemoved:            "The channel %s is removed.",
+		textFormRetry:              "Correct the form and save again, or discard it.",
+		textFormFix:                "Correct the field.",
+		textYes:                    "yes",
+		textNo:                     "no",
+		textChooseOne:              "Choose an entry first.",
+		textAskFetch:               "Fetch the stack folder %s now?",
+		textWhatFetch:              "Updates the remote-tracking branch; the working copy stays as it is.",
+		textAskCredDelete:          "Delete the credential %s?",
+		textWhatCredDelete:         "Without it qhost works anonymously for this service. The value cannot be recovered.",
+		textAskNotifyRemove:        "Remove the channel %s?",
+		textWhatNotifyRemove:       "The channel and its stored secrets are deleted.",
+		textAskNotifyTest:          "Send a test message through %s?",
+		textWhatNotifyTest:         "One short message is sent to the channel, without retries.",
+		textProblemDirRequired:     "The folder is required: enter an absolute path.",
+		textDetailHost:             "host: %s",
+		textDetailKeyType:          "key type: %s",
+		textDetailFingerprint:      "fingerprint: %s",
+		textDetailDir:              "folder: %s",
+		textDetailPollError:        "poll failed: %s",
+		textKeyNone:                "No deploy key yet. Press {edit} to store or generate one.",
+		textKeyCopy:                "Add this public key as a deploy key on the git platform:",
+		textDetailDays:             "days: %s",
+		textWeekdayMon:             "Mon",
+		textWeekdayTue:             "Tue",
+		textWeekdayWed:             "Wed",
+		textWeekdayThu:             "Thu",
+		textWeekdayFri:             "Fri",
+		textWeekdaySat:             "Sat",
+		textWeekdaySun:             "Sun",
+		textDetailStart:            "start: %s",
+		textDetailDuration:         "duration: %s",
+		textDetailZone:             "time zone: %s",
+		textDetailNext:             "next opening: %s",
+		textDetailLastRun:          "last work began: %s",
+		textTitleCred:              "Set a credential",
+		textTitleNotify:            "Add a notification channel",
+		textTitleNotifyDetail:      "Settings of the channel",
+		textFieldURL:               "SSH URL",
+		textHintURL:                "user@host:path or ssh://[user@]host[:port]/path",
+		textFieldCredKind:          "Credential",
+		textHintCredKind:           "left and right choose",
+		textKindRegistry:           "registry login",
+		textKindGitHub:             "GitHub token for changelogs",
+		textFieldRegistryHost:      "Registry host",
+		textHintRegistryHost:       "registry login only; with port as host:port, Docker Hub as docker.io",
+		textFieldRegistryUser:      "Registry user",
+		textHintRegistryUser:       "registry login only; no colon",
+		textFieldToken:             "Token",
+		textHintToken:              "hidden; the registry token, or the GitHub token",
+		textFieldDays:              "Days",
+		textHintDays:               "daily, or weekdays such as mon,thu",
+		textFieldStart:             "Start",
+		textHintStart:              "HH:MM on the 24-hour clock",
+		textFieldDuration:          "Duration",
+		textHintDuration:           "1m to 12h, such as 2h or 1h30m",
+		textFieldZone:              "Time zone",
+		textHintZone:               "local, or an IANA name such as Europe/Berlin",
+		textEventSucceeded:         "succeeded",
+		textEventFailed:            "failed",
+		textEventRolledBack:        "rolled-back",
+		textEventRollbackFailed:    "rollback-failed",
+		textEventContainerFailed:   "container-failed",
+		textEventRecovered:         "recovered",
+		textEventRecoveryFailed:    "recovery-failed",
+		textEventUpdateAvailable:   "update-available",
+		textEventCheckFailed:       "check-failed",
+		textEventPatchAvailable:    "patch-available",
+		textEventRebootRequired:    "reboot-required",
+		textEventChangeTakenBack:   "change-taken-back",
+		textEventOOMKilled:         "oom-killed",
+		textEventServiceFailed:     "service-failed",
+		textEventServiceRecovered:  "service-recovered",
+		textEventLoginNewOrigin:    "login-new-origin",
+		textEventLoginRoot:         "login-root",
+		textEventLoginFailures:     "login-failures",
+		textEventAdminAdded:        "admin-added",
+		textEventSSHKeyAdded:       "ssh-key-added",
+		textEventPortOpened:        "port-opened",
+		textEventSecurityAlert:     "security-alert",
+		textEventSecurityFinding:   "security-finding",
+		textEventBackupFailed:      "backup-failed",
+		textEventBackupDone:        "backup-done",
+		textEventBackupCheckFailed: "backup-check-failed",
+		textEventResourceWarning:   "resource-warning",
+		textEventResourceCritical:  "resource-critical",
+		textEventResourceResolved:  "resource-resolved",
+		textFieldName:              "Name",
+		textHintName:               "lowercase letters, digits and -, starting with a letter, up to 32",
+		textFieldType:              "Type",
+		textHintType:               "left and right choose",
+		textFieldEvents:            "Events",
+		textHintEvents:             "space ticks; none ticked means all",
+		textTypeWebhook:            "webhook",
+		textTypeSlack:              "slack",
+		textTypeTelegram:           "telegram",
+		textTypeSMTP:               "smtp",
+		textFieldWebhookURL:        "Webhook URL",
+		textHintWebhookURL:         "hidden; an https address",
+		textFieldSigningKey:        "Signing key",
+		textHintSigningKey:         "hidden; signs every message",
+		textFieldSlackURL:          "Incoming webhook URL",
+		textHintSlackURL:           "hidden; from the Slack app",
+		textFieldBotToken:          "Bot token",
+		textHintBotToken:           "hidden; from BotFather",
+		textFieldChatID:            "Chat ID",
+		textHintChatID:             "the chat the bot writes to",
+		textFieldBaseURL:           "Bot API address",
+		textHintBaseURL:            "optional; a Bot API server instead of the public one",
+		textFieldHost:              "SMTP host",
+		textHintHost:               "the mail server",
+		textFieldPort:              "Port",
+		textHintPort:               "optional; 587 with starttls, 465 with tls",
+		textFieldSecurity:          "Security",
+		textHintSecurity:           "left and right choose",
+		textSecStartTLS:            "starttls",
+		textSecTLS:                 "tls",
+		textFieldUser:              "User",
+		textHintUser:               "optional; the login name",
+		textFieldPassword:          "Password",
+		textHintPassword:           "hidden; only with a user",
+		textFieldFrom:              "From",
+		textHintFrom:               "the sender address",
+		textFieldTo:                "To",
+		textHintTo:                 "recipient addresses, comma separated",
+		textProblemURL:             "The SSH address is required and holds no blanks.",
+		textProblemDir:             "The path must be absolute and clean.",
+		textProblemHost:            "This is no registry host.",
+		textProblemUser:            "The user is required and holds no colon.",
+		textProblemSecret:          "A value of 4 to 8192 characters without control characters is required.",
+		textProblemNoChange:        "Nothing differs from the current window.",
+		textProblemSettingsSame:    "Nothing differs from the saved settings.",
+		textChangeLine:             "%s: %s -> %s",
+		textChangeMasked:           "%s: changed",
+		textProblemChannelName:     "A name has 1 to 32 characters: lowercase letters, digits and -, starting with a letter.",
+		textProblemRequired:        "This field is required.",
+		textProblemPort:            "The port is a number from 1 to 65535.",
+		textProblemPasswordNoUser:  "A password needs a user.",
+		textAskCredSet:             "Store the credential %s?",
+		textWhatCredSet:            "The service stores the value and never shows it again. A credential of that name is replaced.",
+		textAskNotifyAdd:           "Add the channel %s (%s)?",
+		textWhatNotifyAdd:          "The service stores the secret parts and never shows them again.",
+		textTitleDiscard:           "Discard the changes",
+		textAskDiscard:             "Discard the changes to this form?",
+		textWhatDiscard:            "The changes you made here are lost.",
+		textTitleFolders:           "Stack folders",
+		textFolderPolled:           "polled %s",
+		textFolderPollFailed:       "poll failed: %s",
+		textFolderKindRemote:       "clone",
+		textFolderKindLocal:        "local",
+		textDetailURL:              "address: %s",
+		textDetailLastPoll:         "last poll: %s",
+		textDetailNote:             "note: %s",
+		textKeyRelease:             "release",
+		textKeyDeployKey:           "deploy key",
+		textAnswerContinue:         "continue",
+		textTitleFolderAdd:         "Add a stack folder",
+		textFieldFolderPath:        "Folder",
+		textHintFolderPath:         "absolute path; it is only inspected, nothing changes before the questions",
+		textTitleFolderURL:         "Address of the repository to clone",
+		textFoldersNone:            "This interface cannot reach the host side to add a stack folder.",
+		textDetailCase:             "case: %s",
+		textCaseClone:              "clone (the folder is missing or empty and gets a clone of a repository)",
+		textCaseAdopt:              "adopt-clone (a clone with an origin remote, taken over as it is)",
+		textCaseLocal:              "local (a repository without a remote, deployed as it is)",
+		textCaseFiles:              "files (files without a repository; a first commit takes the listed files)",
+		textCaseReject:             "reject (the folder cannot be taken over)",
+		textDetailReason:           "reason: %s",
+		textDetailFix:              "what to do: %s",
+		textReasonReadOnly:         "the folder lies on a read-only file system",
+		textFixReadOnly:            "Choose a folder on a writable file system, or remount the file system read-write.",
+		textDetailMissing:          "the folder is missing; the nearest existing folder is %s",
+		textDetailOwner:            "owner: %s, group: %s, mode: %s",
+		textDetailServiceWrites:    "the service can write it: %s",
+		textDetailSetsPerms:        "permissions are set: %s",
+		textDetailGitWritable:      "the service can write .git: %s",
+		textHeadFiles:              "Files of the first commit (%d)",
+		textHeadExcluded:           "Left out (%d), not needed by the stacks, kept out of git by .gitignore",
+		textExcludedNone:           "Nothing is left out.",
+		textExcludedEntry:          "%s: %s",
+		textExcludedStack:          "%s: %s (stack %s)",
+		textMoreEntries:            "... and %d more",
+		textHeadStacks:             "Stacks (%d)",
+		textStackFolder:            "%s (folder %s)",
+		textStackWorks:             "works: %s",
+		textStackFails:             "does not work: %s",
+		textStackFinding:           "%s %s: %s",
+		textStackUnresolved:        "not resolvable: %s",
+		textStackConflict:          "conflict: the container %s of the project %s runs in the folder, in the engine %s",
+		textEngineNotChecked:       "engine %s was not checked: %s",
+		textConflictConsequence:    "Containers of these stacks already run, so deploying would create duplicate containers and take their ports twice. qhost only warns.",
+		textStacksError:            "the stacks cannot be read: %s",
+		textContainersError:        "the containers were not checked: %s",
+		textHeadChanges:            "Changes after yes",
+		textChangeCreate:           "The folder is created with owner root:root and mode 0755.",
+		textChangeClone:            "The host key is stored and the repository is cloned into the folder.",
+		textChangeAdopt:            "The host key is stored and the clone is taken over with its address.",
+		textChangeLocal:            "The repository is taken over as a local stack folder.",
+		textChangeFiles:            "A git repository is started with branch main and a first commit of the listed files as qhost. It is taken over as a local stack folder.",
+		textChangeIgnoreNone:       "No file in the folder is written.",
+		textChangeIgnoreCreate:     "A .gitignore is created with the %d paths left out in a block marked by qhost, and the first commit holds it. No other file in the folder is written.",
+		textChangeIgnoreExtend:     "The %d paths left out are added to the block marked by qhost at the end of .gitignore, whose other lines stay as they are, and the first commit holds it. No other file in the folder is written.",
+		textChangeNoPerms:          "No permission changes: the service can write already.",
+		textChangeDropIn:           "The folder is added to the systemd drop-in of the service, which restarts once.",
 		textChangeSELinux: "SELinux is %s: the folder gets the permanent label rule of the type container_file_t (semanage fcontext) " +
 			"and restorecon relabels it where its labels differ, so that containers confined by SELinux may use the folders they bind; " +
 			"the mode of SELinux stays as it is.",
@@ -636,283 +654,292 @@ func settingsEnglish() map[kittui.TextID]string {
 
 func settingsGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyNext:               "nächstes Feld",
-		textKeyPrev:               "voriges Feld",
-		textKeySave:               "speichern",
-		textKeyFetch:              "jetzt abrufen",
-		textKeyAdd:                "hinzufügen",
-		textKeyRemove:             "entfernen",
-		textTitleWindowOwn:        "Eigenes Fenster von %s",
-		textTitleWindowOwnSet:     "Eigenes Fenster setzen",
-		textTitleWindowReset:      "Dem Host-Fenster folgen",
-		textAskWindowOwn:          "Das eigene Fenster von %s setzen?",
-		textWhatWindowOwn:         "Nur diese Instanz ändert sich. Sie folgt dem Host-Fenster erst nach dem Zurücksetzen wieder.",
-		textAskWindowReset:        "%s wieder dem Host-Fenster folgen lassen?",
-		textWhatWindowReset:       "Das eigene Fenster der Instanz wird entfernt. Das Host-Fenster bleibt unberührt.",
-		textKeyWindowOwn:          "eigenes Fenster",
-		textKeyWindowReset:        "Host folgen",
-		textWindowOriginHost:      "Host-Fenster",
-		textWindowOriginOwn:       "eigenes Fenster",
-		textWindowWarning:         "Warnung: %s",
-		textWindowNotRead:         "Das Fenster dieser Instanz konnte nicht gelesen werden.",
-		textWindowNoOwn:           "%s hat kein eigenes Fenster und folgt dem Host-Fenster.",
-		textKeyEdit:               "ändern",
-		textKeyTest:               "Test senden",
-		textKeyCancelForm:         "verwerfen",
-		textColName:               "Name",
-		textColModified:           "gespeichert",
-		textColType:               "Typ",
-		textColEvents:             "Ereignisse",
-		textColTarget:             "Ziel",
-		textPageCreds:             "Zugangsdaten",
-		textPageWindow:            "Wartungsfenster",
-		textPageNotify:            "Benachrichtigungen",
-		textPageHostNotify:        "Host-Kanäle",
-		textKeyPrevPage:           "vorherige Seite",
-		textKeyNextPage:           "nächste Seite",
-		textPageGeneral:           "Allgemein",
-		textFieldTheme:            "Design",
-		textHintTheme:             "die Farben der Oberfläche",
-		textFieldStartArea:        "Startbereich",
-		textHintStartArea:         "der Bereich beim Start; gilt ab dem nächsten Start",
-		textFieldLanguage:         "Sprache",
-		textHintLanguage:          "die Sprache der Oberfläche; System folgt dem Gerät",
-		textFieldMouse:            "Maus",
-		textHintMouse:             "bei eingeschalteter Maus Text mit gedrückter Umschalttaste markieren",
-		textLangEnglish:           "English",
-		textLangGerman:            "Deutsch",
-		textLangSystem:            "System",
-		textFieldNavigation:       "Navigation",
-		textHintNavigation:        "wie Bereiche und Reiter erscheinen; gilt sofort",
-		textNavTabs:               "Reiter",
-		textNavPathLine:           "Pfadzeile",
-		textNavPathHeader:         "Pfad in der Kopfzeile",
-		textNavHeaderChoice:       "Bereichsauswahl in der Kopfzeile",
-		textFieldIcons:            "Symbole",
-		textHintIcons:             "Nerd Font braucht eine gepatchte Terminalschrift; ASCII-Terminals zeigen keine",
-		textFieldEditor:           "Editor",
-		textHintEditor:            "die Befehlszeile deines Editors; leer nimmt VISUAL, EDITOR, dann micro, nano oder vi",
-		textIconsUnicode:          "Unicode",
-		textIconsNerdFont:         "Nerd Font",
-		textIconsNone:             "keine",
-		textMouseOn:               "an",
-		textMouseOff:              "aus",
-		textGeneralSaved:          "Die Einstellungen sind gespeichert.",
-		textGeneralSavedStart:     "Die Einstellungen sind gespeichert. Der Startbereich gilt ab dem nächsten Start.",
-		textGeneralCannotSave:     "Die Einstellungen können hier nicht gespeichert werden: Dieses Gerät hat keinen Ort dafür.",
-		textGeneralSaveFailed:     "Die Einstellungen konnten nicht gespeichert werden: %s",
-		textCredsEmpty:            "Keine Zugangsdaten gespeichert; qhost arbeitet anonym. {new} legt eine an.",
-		textNotifyEmpty:           "Keine Benachrichtigungskanäle. {new} legt einen an.",
-		textEventsAll:             "alle",
-		textSettingDoneTitle:      "Erledigt",
-		textDoneBound:             "Der Stack-Ordner %s ist gebunden.",
-		textDetailHead:            "Commit: %s",
-		textDetailRemote:          "Remote-Commit: %s",
-		textDetailCloned:          "jetzt geklont: %s",
-		textDoneFetchedCurrent:    "%s abgerufen; die Arbeitskopie ist aktuell.",
-		textDoneFetchedNew:        "%s abgerufen; das Remote hat neuere Commits.",
-		textDoneGenerated:         "Der Deploy-Schlüssel ist erzeugt.",
-		textDoneWindow:            "Das Wartungsfenster ist geändert.",
-		textDoneAdded:             "Der Kanal %s ist angelegt.",
-		textDoneTested:            "Die Testnachricht über %s wurde zugestellt.",
-		textDoneStored:            "Die Zugangsdaten %s sind gespeichert.",
-		textDoneDeleted:           "Die Zugangsdaten %s sind gelöscht.",
-		textDoneRemoved:           "Der Kanal %s ist entfernt.",
-		textFormRetry:             "Korrigiere das Formular und speichere erneut oder verwirf es.",
-		textFormFix:               "Korrigiere das Feld.",
-		textYes:                   "ja",
-		textNo:                    "nein",
-		textChooseOne:             "Wähle zuerst einen Eintrag.",
-		textAskFetch:              "Den Stack-Ordner %s jetzt abrufen?",
-		textWhatFetch:             "Aktualisiert den Remote-Zweig; die Arbeitskopie bleibt unverändert.",
-		textAskCredDelete:         "Die Zugangsdaten %s löschen?",
-		textWhatCredDelete:        "Ohne sie arbeitet qhost bei diesem Dienst anonym. Der Wert ist nicht wiederherstellbar.",
-		textAskNotifyRemove:       "Den Kanal %s entfernen?",
-		textWhatNotifyRemove:      "Der Kanal und seine gespeicherten Geheimnisse werden gelöscht.",
-		textAskNotifyTest:         "Eine Testnachricht über %s senden?",
-		textWhatNotifyTest:        "Eine kurze Nachricht geht einmal an den Kanal, ohne Wiederholung.",
-		textProblemDirRequired:    "Der Ordner ist erforderlich: Gib einen absoluten Pfad ein.",
-		textDetailHost:            "Host: %s",
-		textDetailKeyType:         "Schlüsseltyp: %s",
-		textDetailFingerprint:     "Fingerabdruck: %s",
-		textDetailDir:             "Ordner: %s",
-		textDetailPollError:       "Abruf fehlgeschlagen: %s",
-		textKeyNone:               "Noch kein Deploy-Schlüssel. {edit} hinterlegt oder erzeugt einen.",
-		textKeyCopy:               "Trage diesen öffentlichen Schlüssel als Deploy-Key bei der Git-Plattform ein:",
-		textDetailDays:            "Tage: %s",
-		textWeekdayMon:            "Mo",
-		textWeekdayTue:            "Di",
-		textWeekdayWed:            "Mi",
-		textWeekdayThu:            "Do",
-		textWeekdayFri:            "Fr",
-		textWeekdaySat:            "Sa",
-		textWeekdaySun:            "So",
-		textDetailStart:           "Beginn: %s",
-		textDetailDuration:        "Dauer: %s",
-		textDetailZone:            "Zeitzone: %s",
-		textDetailNext:            "nächste Öffnung: %s",
-		textDetailLastRun:         "letzte Arbeit begann: %s",
-		textTitleCred:             "Zugangsdaten setzen",
-		textTitleNotify:           "Benachrichtigungskanal anlegen",
-		textTitleNotifyDetail:     "Einstellungen des Kanals",
-		textFieldURL:              "SSH-URL",
-		textHintURL:               "user@host:pfad oder ssh://[user@]host[:port]/pfad",
-		textFieldCredKind:         "Zugangsdaten",
-		textHintCredKind:          "links und rechts wählen",
-		textKindRegistry:          "Registry-Login",
-		textKindGitHub:            "GitHub-Token für Changelogs",
-		textFieldRegistryHost:     "Registry-Host",
-		textHintRegistryHost:      "nur beim Registry-Login; mit Port als host:port, Docker Hub als docker.io",
-		textFieldRegistryUser:     "Registry-Benutzer",
-		textHintRegistryUser:      "nur beim Registry-Login; ohne Doppelpunkt",
-		textFieldToken:            "Token",
-		textHintToken:             "verborgen; das Registry-Token oder das GitHub-Token",
-		textFieldDays:             "Tage",
-		textHintDays:              "daily oder Wochentage wie mon,thu",
-		textFieldStart:            "Beginn",
-		textHintStart:             "HH:MM im 24-Stunden-Format",
-		textFieldDuration:         "Dauer",
-		textHintDuration:          "1m bis 12h, etwa 2h oder 1h30m",
-		textFieldZone:             "Zeitzone",
-		textHintZone:              "local oder ein IANA-Name wie Europe/Berlin",
-		textEventSucceeded:        "succeeded",
-		textEventFailed:           "failed",
-		textEventRolledBack:       "rolled-back",
-		textEventRollbackFailed:   "rollback-failed",
-		textEventContainerFailed:  "container-failed",
-		textEventRecovered:        "recovered",
-		textEventRecoveryFailed:   "recovery-failed",
-		textEventUpdateAvailable:  "update-available",
-		textEventCheckFailed:      "check-failed",
-		textEventPatchAvailable:   "patch-available",
-		textEventRebootRequired:   "reboot-required (Neustart nötig)",
-		textEventChangeTakenBack:  "change-taken-back (Änderung zurückgenommen)",
-		textEventOOMKilled:        "oom-killed (Speicher voll, Programm beendet)",
-		textEventServiceFailed:    "service-failed (Dienst fehlgeschlagen)",
-		textEventServiceRecovered: "service-recovered (Dienst läuft wieder)",
-		textEventLoginNewOrigin:   "login-new-origin (Anmeldung von neuem Ort)",
-		textEventLoginRoot:        "login-root (Anmeldung als root)",
-		textEventLoginFailures:    "login-failures (viele fehlgeschlagene Anmeldungen)",
-		textEventAdminAdded:       "admin-added (neuer Administrator)",
-		textEventSSHKeyAdded:      "ssh-key-added (neuer SSH-Schlüssel)",
-		textEventPortOpened:       "port-opened (neuer offener Port)",
-		textFieldName:             "Name",
-		textHintName:              "Kleinbuchstaben, Ziffern und -, mit einem Buchstaben beginnend, bis 32",
-		textFieldType:             "Typ",
-		textHintType:              "links und rechts wählen",
-		textFieldEvents:           "Ereignisse",
-		textHintEvents:            "Leertaste hakt an; nichts angehakt heißt alle",
-		textTypeWebhook:           "webhook",
-		textTypeSlack:             "slack",
-		textTypeTelegram:          "telegram",
-		textTypeSMTP:              "smtp",
-		textFieldWebhookURL:       "Webhook-URL",
-		textHintWebhookURL:        "verborgen; eine https-Adresse",
-		textFieldSigningKey:       "Signaturschlüssel",
-		textHintSigningKey:        "verborgen; signiert jede Nachricht",
-		textFieldSlackURL:         "Incoming-Webhook-URL",
-		textHintSlackURL:          "verborgen; aus der Slack-App",
-		textFieldBotToken:         "Bot-Token",
-		textHintBotToken:          "verborgen; von BotFather",
-		textFieldChatID:           "Chat-ID",
-		textHintChatID:            "der Chat, in den der Bot schreibt",
-		textFieldBaseURL:          "Bot-API-Adresse",
-		textHintBaseURL:           "optional; ein Bot-API-Server statt des öffentlichen",
-		textFieldHost:             "SMTP-Host",
-		textHintHost:              "der Mailserver",
-		textFieldPort:             "Port",
-		textHintPort:              "optional; 587 bei starttls, 465 bei tls",
-		textFieldSecurity:         "Verschlüsselung",
-		textHintSecurity:          "links und rechts wählen",
-		textSecStartTLS:           "starttls",
-		textSecTLS:                "tls",
-		textFieldUser:             "Benutzer",
-		textHintUser:              "optional; der Anmeldename",
-		textFieldPassword:         "Passwort",
-		textHintPassword:          "verborgen; nur mit Benutzer",
-		textFieldFrom:             "Absender",
-		textHintFrom:              "die Absenderadresse",
-		textFieldTo:               "Empfänger",
-		textHintTo:                "Empfängeradressen, durch Komma getrennt",
-		textProblemURL:            "Die SSH-Adresse ist nötig und enthält keine Leerzeichen.",
-		textProblemDir:            "Der Pfad muss absolut und bereinigt sein.",
-		textProblemHost:           "Das ist kein Registry-Host.",
-		textProblemUser:           "Der Benutzer ist nötig und enthält keinen Doppelpunkt.",
-		textProblemSecret:         "Nötig ist ein Wert von 4 bis 8192 Zeichen ohne Steuerzeichen.",
-		textProblemNoChange:       "Nichts weicht vom jetzigen Fenster ab.",
-		textProblemSettingsSame:   "Nichts weicht von den gespeicherten Einstellungen ab.",
-		textChangeLine:            "%s: %s -> %s",
-		textChangeMasked:          "%s: geändert",
-		textProblemChannelName:    "Ein Name hat 1 bis 32 Zeichen: Kleinbuchstaben, Ziffern und -, beginnend mit einem Buchstaben.",
-		textProblemRequired:       "Dieses Feld ist nötig.",
-		textProblemPort:           "Der Port ist eine Zahl von 1 bis 65535.",
-		textProblemPasswordNoUser: "Ein Passwort braucht einen Benutzer.",
-		textAskCredSet:            "Die Zugangsdaten %s speichern?",
-		textWhatCredSet:           "Der Dienst speichert den Wert und zeigt ihn nie wieder. Zugangsdaten gleichen Namens werden ersetzt.",
-		textAskNotifyAdd:          "Den Kanal %s (%s) anlegen?",
-		textWhatNotifyAdd:         "Der Dienst speichert die geheimen Teile und zeigt sie nie wieder.",
-		textTitleDiscard:          "Änderungen verwerfen",
-		textAskDiscard:            "Die Änderungen an diesem Formular verwerfen?",
-		textWhatDiscard:           "Die Änderungen, die Sie hier gemacht haben, gehen verloren.",
-		textTitleFolders:          "Stack-Ordner",
-		textFolderPolled:          "abgerufen %s",
-		textFolderPollFailed:      "Abruf fehlgeschlagen: %s",
-		textFolderKindRemote:      "Klon",
-		textFolderKindLocal:       "lokal",
-		textDetailURL:             "Adresse: %s",
-		textDetailLastPoll:        "letzter Abruf: %s",
-		textDetailNote:            "Hinweis: %s",
-		textKeyRelease:            "lösen",
-		textKeyDeployKey:          "Deploy-Schlüssel",
-		textAnswerContinue:        "weiter",
-		textTitleFolderAdd:        "Stack-Ordner hinzufügen",
-		textFieldFolderPath:       "Ordner",
-		textHintFolderPath:        "absoluter Pfad; er wird nur geprüft, vor den Fragen ändert sich nichts",
-		textTitleFolderURL:        "Adresse des zu klonenden Repositorys",
-		textFoldersNone:           "Diese Oberfläche erreicht die Host-Seite zum Hinzufügen eines Stack-Ordners nicht.",
-		textDetailCase:            "Fall: %s",
-		textCaseClone:             "clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines Repositorys)",
-		textCaseAdopt:             "adopt-clone (ein Klon mit origin-Remote, der so übernommen wird)",
-		textCaseLocal:             "local (ein Repository ohne Remote, das so ausgerollt wird)",
-		textCaseFiles:             "files (Dateien ohne Repository; ein erster Commit nimmt die aufgeführten Dateien)",
-		textCaseReject:            "reject (der Ordner kann nicht übernommen werden)",
-		textDetailReason:          "Grund: %s",
-		textDetailFix:             "Lösung: %s",
-		textReasonReadOnly:        "der Ordner liegt auf einem schreibgeschützten Dateisystem",
-		textFixReadOnly:           "Wähle einen Ordner auf einem beschreibbaren Dateisystem oder hänge das Dateisystem beschreibbar ein.",
-		textDetailMissing:         "der Ordner fehlt; der nächste vorhandene Ordner ist %s",
-		textDetailOwner:           "Eigentümer: %s, Gruppe: %s, Modus: %s",
-		textDetailServiceWrites:   "der Dienst kann ihn schreiben: %s",
-		textDetailSetsPerms:       "Rechte werden gesetzt: %s",
-		textDetailGitWritable:     "der Dienst kann .git schreiben: %s",
-		textHeadFiles:             "Dateien des ersten Commits (%d)",
-		textHeadExcluded:          "Ausgelassen (%d), von den Stacks nicht gebraucht, per .gitignore von Git ausgenommen",
-		textExcludedNone:          "Nichts wird ausgelassen.",
-		textExcludedEntry:         "%s: %s",
-		textExcludedStack:         "%s: %s (Stack %s)",
-		textMoreEntries:           "... und %d weitere",
-		textHeadStacks:            "Stacks (%d)",
-		textStackFolder:           "%s (Ordner %s)",
-		textStackWorks:            "funktioniert: %s",
-		textStackFails:            "funktioniert nicht: %s",
-		textStackFinding:          "%s %s: %s",
-		textStackUnresolved:       "nicht auflösbar: %s",
-		textStackConflict:         "Konflikt: Der Container %s des Projekts %s läuft im Ordner, in der Engine %s",
-		textEngineNotChecked:      "Engine %s wurde nicht geprüft: %s",
-		textConflictConsequence:   "Container dieser Stacks laufen bereits, ein Deploy würde daher doppelte Container erzeugen und deren Ports doppelt belegen. qhost warnt nur.",
-		textStacksError:           "die Stacks sind nicht lesbar: %s",
-		textContainersError:       "die Container wurden nicht geprüft: %s",
-		textHeadChanges:           "Änderungen nach Ja",
-		textChangeCreate:          "Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.",
-		textChangeClone:           "Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.",
-		textChangeAdopt:           "Der Hostschlüssel wird gespeichert und der Klon mit seiner Adresse übernommen.",
-		textChangeLocal:           "Das Repository wird als lokaler Stack-Ordner übernommen.",
-		textChangeFiles:           "Ein Git-Repository wird mit Branch main und einem ersten Commit der aufgeführten Dateien als qhost angelegt. Es wird als lokaler Stack-Ordner übernommen.",
-		textChangeIgnoreNone:      "Keine Datei im Ordner wird geschrieben.",
-		textChangeIgnoreCreate:    "Eine .gitignore wird mit den %d ausgelassenen Pfaden in einem von qhost markierten Block angelegt, und der erste Commit enthält sie. Keine andere Datei im Ordner wird geschrieben.",
-		textChangeIgnoreExtend:    "Die %d ausgelassenen Pfade werden dem von qhost markierten Block am Ende der .gitignore hinzugefügt, deren übrige Zeilen bleiben, wie sie sind, und der erste Commit enthält sie. Keine andere Datei im Ordner wird geschrieben.",
-		textChangeNoPerms:         "Keine Rechteänderung: Der Dienst kann bereits schreiben.",
-		textChangeDropIn:          "Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.",
+		textKeyNext:                "nächstes Feld",
+		textKeyPrev:                "voriges Feld",
+		textKeySave:                "speichern",
+		textKeyFetch:               "jetzt abrufen",
+		textKeyAdd:                 "hinzufügen",
+		textKeyRemove:              "entfernen",
+		textTitleWindowOwn:         "Eigenes Fenster von %s",
+		textTitleWindowOwnSet:      "Eigenes Fenster setzen",
+		textTitleWindowReset:       "Dem Host-Fenster folgen",
+		textAskWindowOwn:           "Das eigene Fenster von %s setzen?",
+		textWhatWindowOwn:          "Nur diese Instanz ändert sich. Sie folgt dem Host-Fenster erst nach dem Zurücksetzen wieder.",
+		textAskWindowReset:         "%s wieder dem Host-Fenster folgen lassen?",
+		textWhatWindowReset:        "Das eigene Fenster der Instanz wird entfernt. Das Host-Fenster bleibt unberührt.",
+		textKeyWindowOwn:           "eigenes Fenster",
+		textKeyWindowReset:         "Host folgen",
+		textWindowOriginHost:       "Host-Fenster",
+		textWindowOriginOwn:        "eigenes Fenster",
+		textWindowWarning:          "Warnung: %s",
+		textWindowNotRead:          "Das Fenster dieser Instanz konnte nicht gelesen werden.",
+		textWindowNoOwn:            "%s hat kein eigenes Fenster und folgt dem Host-Fenster.",
+		textKeyEdit:                "ändern",
+		textKeyTest:                "Test senden",
+		textKeyCancelForm:          "verwerfen",
+		textColName:                "Name",
+		textColModified:            "gespeichert",
+		textColType:                "Typ",
+		textColEvents:              "Ereignisse",
+		textColTarget:              "Ziel",
+		textColReport:              "Bericht",
+		textPageCreds:              "Zugangsdaten",
+		textPageWindow:             "Wartungsfenster",
+		textPageNotify:             "Benachrichtigungen",
+		textPageHostNotify:         "Host-Kanäle",
+		textKeyPrevPage:            "vorherige Seite",
+		textKeyNextPage:            "nächste Seite",
+		textPageGeneral:            "Allgemein",
+		textFieldTheme:             "Design",
+		textHintTheme:              "die Farben der Oberfläche",
+		textFieldStartArea:         "Startbereich",
+		textHintStartArea:          "der Bereich beim Start; gilt ab dem nächsten Start",
+		textFieldLanguage:          "Sprache",
+		textHintLanguage:           "die Sprache der Oberfläche; System folgt dem Gerät",
+		textFieldMouse:             "Maus",
+		textHintMouse:              "bei eingeschalteter Maus Text mit gedrückter Umschalttaste markieren",
+		textLangEnglish:            "English",
+		textLangGerman:             "Deutsch",
+		textLangSystem:             "System",
+		textFieldNavigation:        "Navigation",
+		textHintNavigation:         "wie Bereiche und Reiter erscheinen; gilt sofort",
+		textNavTabs:                "Reiter",
+		textNavPathLine:            "Pfadzeile",
+		textNavPathHeader:          "Pfad in der Kopfzeile",
+		textNavHeaderChoice:        "Bereichsauswahl in der Kopfzeile",
+		textFieldIcons:             "Symbole",
+		textHintIcons:              "Nerd Font braucht eine gepatchte Terminalschrift; ASCII-Terminals zeigen keine",
+		textFieldEditor:            "Editor",
+		textHintEditor:             "die Befehlszeile deines Editors; leer nimmt VISUAL, EDITOR, dann micro, nano oder vi",
+		textIconsUnicode:           "Unicode",
+		textIconsNerdFont:          "Nerd Font",
+		textIconsNone:              "keine",
+		textMouseOn:                "an",
+		textMouseOff:               "aus",
+		textGeneralSaved:           "Die Einstellungen sind gespeichert.",
+		textGeneralSavedStart:      "Die Einstellungen sind gespeichert. Der Startbereich gilt ab dem nächsten Start.",
+		textGeneralCannotSave:      "Die Einstellungen können hier nicht gespeichert werden: Dieses Gerät hat keinen Ort dafür.",
+		textGeneralSaveFailed:      "Die Einstellungen konnten nicht gespeichert werden: %s",
+		textCredsEmpty:             "Keine Zugangsdaten gespeichert; qhost arbeitet anonym. {new} legt eine an.",
+		textNotifyEmpty:            "Keine Benachrichtigungskanäle. {new} legt einen an.",
+		textEventsAll:              "alle",
+		textSettingDoneTitle:       "Erledigt",
+		textDoneBound:              "Der Stack-Ordner %s ist gebunden.",
+		textDetailHead:             "Commit: %s",
+		textDetailRemote:           "Remote-Commit: %s",
+		textDetailCloned:           "jetzt geklont: %s",
+		textDoneFetchedCurrent:     "%s abgerufen; die Arbeitskopie ist aktuell.",
+		textDoneFetchedNew:         "%s abgerufen; das Remote hat neuere Commits.",
+		textDoneGenerated:          "Der Deploy-Schlüssel ist erzeugt.",
+		textDoneWindow:             "Das Wartungsfenster ist geändert.",
+		textDoneAdded:              "Der Kanal %s ist angelegt.",
+		textDoneTested:             "Die Testnachricht über %s wurde zugestellt.",
+		textDoneStored:             "Die Zugangsdaten %s sind gespeichert.",
+		textDoneDeleted:            "Die Zugangsdaten %s sind gelöscht.",
+		textDoneRemoved:            "Der Kanal %s ist entfernt.",
+		textFormRetry:              "Korrigiere das Formular und speichere erneut oder verwirf es.",
+		textFormFix:                "Korrigiere das Feld.",
+		textYes:                    "ja",
+		textNo:                     "nein",
+		textChooseOne:              "Wähle zuerst einen Eintrag.",
+		textAskFetch:               "Den Stack-Ordner %s jetzt abrufen?",
+		textWhatFetch:              "Aktualisiert den Remote-Zweig; die Arbeitskopie bleibt unverändert.",
+		textAskCredDelete:          "Die Zugangsdaten %s löschen?",
+		textWhatCredDelete:         "Ohne sie arbeitet qhost bei diesem Dienst anonym. Der Wert ist nicht wiederherstellbar.",
+		textAskNotifyRemove:        "Den Kanal %s entfernen?",
+		textWhatNotifyRemove:       "Der Kanal und seine gespeicherten Geheimnisse werden gelöscht.",
+		textAskNotifyTest:          "Eine Testnachricht über %s senden?",
+		textWhatNotifyTest:         "Eine kurze Nachricht geht einmal an den Kanal, ohne Wiederholung.",
+		textProblemDirRequired:     "Der Ordner ist erforderlich: Gib einen absoluten Pfad ein.",
+		textDetailHost:             "Host: %s",
+		textDetailKeyType:          "Schlüsseltyp: %s",
+		textDetailFingerprint:      "Fingerabdruck: %s",
+		textDetailDir:              "Ordner: %s",
+		textDetailPollError:        "Abruf fehlgeschlagen: %s",
+		textKeyNone:                "Noch kein Deploy-Schlüssel. {edit} hinterlegt oder erzeugt einen.",
+		textKeyCopy:                "Trage diesen öffentlichen Schlüssel als Deploy-Key bei der Git-Plattform ein:",
+		textDetailDays:             "Tage: %s",
+		textWeekdayMon:             "Mo",
+		textWeekdayTue:             "Di",
+		textWeekdayWed:             "Mi",
+		textWeekdayThu:             "Do",
+		textWeekdayFri:             "Fr",
+		textWeekdaySat:             "Sa",
+		textWeekdaySun:             "So",
+		textDetailStart:            "Beginn: %s",
+		textDetailDuration:         "Dauer: %s",
+		textDetailZone:             "Zeitzone: %s",
+		textDetailNext:             "nächste Öffnung: %s",
+		textDetailLastRun:          "letzte Arbeit begann: %s",
+		textTitleCred:              "Zugangsdaten setzen",
+		textTitleNotify:            "Benachrichtigungskanal anlegen",
+		textTitleNotifyDetail:      "Einstellungen des Kanals",
+		textFieldURL:               "SSH-URL",
+		textHintURL:                "user@host:pfad oder ssh://[user@]host[:port]/pfad",
+		textFieldCredKind:          "Zugangsdaten",
+		textHintCredKind:           "links und rechts wählen",
+		textKindRegistry:           "Registry-Login",
+		textKindGitHub:             "GitHub-Token für Changelogs",
+		textFieldRegistryHost:      "Registry-Host",
+		textHintRegistryHost:       "nur beim Registry-Login; mit Port als host:port, Docker Hub als docker.io",
+		textFieldRegistryUser:      "Registry-Benutzer",
+		textHintRegistryUser:       "nur beim Registry-Login; ohne Doppelpunkt",
+		textFieldToken:             "Token",
+		textHintToken:              "verborgen; das Registry-Token oder das GitHub-Token",
+		textFieldDays:              "Tage",
+		textHintDays:               "daily oder Wochentage wie mon,thu",
+		textFieldStart:             "Beginn",
+		textHintStart:              "HH:MM im 24-Stunden-Format",
+		textFieldDuration:          "Dauer",
+		textHintDuration:           "1m bis 12h, etwa 2h oder 1h30m",
+		textFieldZone:              "Zeitzone",
+		textHintZone:               "local oder ein IANA-Name wie Europe/Berlin",
+		textEventSucceeded:         "succeeded",
+		textEventFailed:            "failed",
+		textEventRolledBack:        "rolled-back",
+		textEventRollbackFailed:    "rollback-failed",
+		textEventContainerFailed:   "container-failed",
+		textEventRecovered:         "recovered",
+		textEventRecoveryFailed:    "recovery-failed",
+		textEventUpdateAvailable:   "update-available",
+		textEventCheckFailed:       "check-failed",
+		textEventPatchAvailable:    "patch-available",
+		textEventRebootRequired:    "reboot-required (Neustart nötig)",
+		textEventChangeTakenBack:   "change-taken-back (Änderung zurückgenommen)",
+		textEventOOMKilled:         "oom-killed (Speicher voll, Programm beendet)",
+		textEventServiceFailed:     "service-failed (Dienst fehlgeschlagen)",
+		textEventServiceRecovered:  "service-recovered (Dienst läuft wieder)",
+		textEventLoginNewOrigin:    "login-new-origin (Anmeldung von neuem Ort)",
+		textEventLoginRoot:         "login-root (Anmeldung als root)",
+		textEventLoginFailures:     "login-failures (viele fehlgeschlagene Anmeldungen)",
+		textEventAdminAdded:        "admin-added (neuer Administrator)",
+		textEventSSHKeyAdded:       "ssh-key-added (neuer SSH-Schlüssel)",
+		textEventPortOpened:        "port-opened (neuer offener Port)",
+		textEventSecurityAlert:     "security-alert (neuer kritischer Befund, sofort)",
+		textEventSecurityFinding:   "security-finding (neuer wichtiger Befund oder Hinweis)",
+		textEventBackupFailed:      "backup-failed (Backup fehlgeschlagen)",
+		textEventBackupDone:        "backup-done (Backup erledigt)",
+		textEventBackupCheckFailed: "backup-check-failed (Prüfung der Backups fehlgeschlagen, sofort)",
+		textEventResourceWarning:   "resource-warning (Platz, Speicher oder Last wird knapp)",
+		textEventResourceCritical:  "resource-critical (Platz, Speicher oder Last ist kritisch)",
+		textEventResourceResolved:  "resource-resolved (Lage ist vorbei)",
+		textFieldName:              "Name",
+		textHintName:               "Kleinbuchstaben, Ziffern und -, mit einem Buchstaben beginnend, bis 32",
+		textFieldType:              "Typ",
+		textHintType:               "links und rechts wählen",
+		textFieldEvents:            "Ereignisse",
+		textHintEvents:             "Leertaste hakt an; nichts angehakt heißt alle",
+		textTypeWebhook:            "webhook",
+		textTypeSlack:              "slack",
+		textTypeTelegram:           "telegram",
+		textTypeSMTP:               "smtp",
+		textFieldWebhookURL:        "Webhook-URL",
+		textHintWebhookURL:         "verborgen; eine https-Adresse",
+		textFieldSigningKey:        "Signaturschlüssel",
+		textHintSigningKey:         "verborgen; signiert jede Nachricht",
+		textFieldSlackURL:          "Incoming-Webhook-URL",
+		textHintSlackURL:           "verborgen; aus der Slack-App",
+		textFieldBotToken:          "Bot-Token",
+		textHintBotToken:           "verborgen; von BotFather",
+		textFieldChatID:            "Chat-ID",
+		textHintChatID:             "der Chat, in den der Bot schreibt",
+		textFieldBaseURL:           "Bot-API-Adresse",
+		textHintBaseURL:            "optional; ein Bot-API-Server statt des öffentlichen",
+		textFieldHost:              "SMTP-Host",
+		textHintHost:               "der Mailserver",
+		textFieldPort:              "Port",
+		textHintPort:               "optional; 587 bei starttls, 465 bei tls",
+		textFieldSecurity:          "Verschlüsselung",
+		textHintSecurity:           "links und rechts wählen",
+		textSecStartTLS:            "starttls",
+		textSecTLS:                 "tls",
+		textFieldUser:              "Benutzer",
+		textHintUser:               "optional; der Anmeldename",
+		textFieldPassword:          "Passwort",
+		textHintPassword:           "verborgen; nur mit Benutzer",
+		textFieldFrom:              "Absender",
+		textHintFrom:               "die Absenderadresse",
+		textFieldTo:                "Empfänger",
+		textHintTo:                 "Empfängeradressen, durch Komma getrennt",
+		textProblemURL:             "Die SSH-Adresse ist nötig und enthält keine Leerzeichen.",
+		textProblemDir:             "Der Pfad muss absolut und bereinigt sein.",
+		textProblemHost:            "Das ist kein Registry-Host.",
+		textProblemUser:            "Der Benutzer ist nötig und enthält keinen Doppelpunkt.",
+		textProblemSecret:          "Nötig ist ein Wert von 4 bis 8192 Zeichen ohne Steuerzeichen.",
+		textProblemNoChange:        "Nichts weicht vom jetzigen Fenster ab.",
+		textProblemSettingsSame:    "Nichts weicht von den gespeicherten Einstellungen ab.",
+		textChangeLine:             "%s: %s -> %s",
+		textChangeMasked:           "%s: geändert",
+		textProblemChannelName:     "Ein Name hat 1 bis 32 Zeichen: Kleinbuchstaben, Ziffern und -, beginnend mit einem Buchstaben.",
+		textProblemRequired:        "Dieses Feld ist nötig.",
+		textProblemPort:            "Der Port ist eine Zahl von 1 bis 65535.",
+		textProblemPasswordNoUser:  "Ein Passwort braucht einen Benutzer.",
+		textAskCredSet:             "Die Zugangsdaten %s speichern?",
+		textWhatCredSet:            "Der Dienst speichert den Wert und zeigt ihn nie wieder. Zugangsdaten gleichen Namens werden ersetzt.",
+		textAskNotifyAdd:           "Den Kanal %s (%s) anlegen?",
+		textWhatNotifyAdd:          "Der Dienst speichert die geheimen Teile und zeigt sie nie wieder.",
+		textTitleDiscard:           "Änderungen verwerfen",
+		textAskDiscard:             "Die Änderungen an diesem Formular verwerfen?",
+		textWhatDiscard:            "Die Änderungen, die Sie hier gemacht haben, gehen verloren.",
+		textTitleFolders:           "Stack-Ordner",
+		textFolderPolled:           "abgerufen %s",
+		textFolderPollFailed:       "Abruf fehlgeschlagen: %s",
+		textFolderKindRemote:       "Klon",
+		textFolderKindLocal:        "lokal",
+		textDetailURL:              "Adresse: %s",
+		textDetailLastPoll:         "letzter Abruf: %s",
+		textDetailNote:             "Hinweis: %s",
+		textKeyRelease:             "lösen",
+		textKeyDeployKey:           "Deploy-Schlüssel",
+		textAnswerContinue:         "weiter",
+		textTitleFolderAdd:         "Stack-Ordner hinzufügen",
+		textFieldFolderPath:        "Ordner",
+		textHintFolderPath:         "absoluter Pfad; er wird nur geprüft, vor den Fragen ändert sich nichts",
+		textTitleFolderURL:         "Adresse des zu klonenden Repositorys",
+		textFoldersNone:            "Diese Oberfläche erreicht die Host-Seite zum Hinzufügen eines Stack-Ordners nicht.",
+		textDetailCase:             "Fall: %s",
+		textCaseClone:              "clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines Repositorys)",
+		textCaseAdopt:              "adopt-clone (ein Klon mit origin-Remote, der so übernommen wird)",
+		textCaseLocal:              "local (ein Repository ohne Remote, das so ausgerollt wird)",
+		textCaseFiles:              "files (Dateien ohne Repository; ein erster Commit nimmt die aufgeführten Dateien)",
+		textCaseReject:             "reject (der Ordner kann nicht übernommen werden)",
+		textDetailReason:           "Grund: %s",
+		textDetailFix:              "Lösung: %s",
+		textReasonReadOnly:         "der Ordner liegt auf einem schreibgeschützten Dateisystem",
+		textFixReadOnly:            "Wähle einen Ordner auf einem beschreibbaren Dateisystem oder hänge das Dateisystem beschreibbar ein.",
+		textDetailMissing:          "der Ordner fehlt; der nächste vorhandene Ordner ist %s",
+		textDetailOwner:            "Eigentümer: %s, Gruppe: %s, Modus: %s",
+		textDetailServiceWrites:    "der Dienst kann ihn schreiben: %s",
+		textDetailSetsPerms:        "Rechte werden gesetzt: %s",
+		textDetailGitWritable:      "der Dienst kann .git schreiben: %s",
+		textHeadFiles:              "Dateien des ersten Commits (%d)",
+		textHeadExcluded:           "Ausgelassen (%d), von den Stacks nicht gebraucht, per .gitignore von Git ausgenommen",
+		textExcludedNone:           "Nichts wird ausgelassen.",
+		textExcludedEntry:          "%s: %s",
+		textExcludedStack:          "%s: %s (Stack %s)",
+		textMoreEntries:            "... und %d weitere",
+		textHeadStacks:             "Stacks (%d)",
+		textStackFolder:            "%s (Ordner %s)",
+		textStackWorks:             "funktioniert: %s",
+		textStackFails:             "funktioniert nicht: %s",
+		textStackFinding:           "%s %s: %s",
+		textStackUnresolved:        "nicht auflösbar: %s",
+		textStackConflict:          "Konflikt: Der Container %s des Projekts %s läuft im Ordner, in der Engine %s",
+		textEngineNotChecked:       "Engine %s wurde nicht geprüft: %s",
+		textConflictConsequence:    "Container dieser Stacks laufen bereits, ein Deploy würde daher doppelte Container erzeugen und deren Ports doppelt belegen. qhost warnt nur.",
+		textStacksError:            "die Stacks sind nicht lesbar: %s",
+		textContainersError:        "die Container wurden nicht geprüft: %s",
+		textHeadChanges:            "Änderungen nach Ja",
+		textChangeCreate:           "Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.",
+		textChangeClone:            "Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.",
+		textChangeAdopt:            "Der Hostschlüssel wird gespeichert und der Klon mit seiner Adresse übernommen.",
+		textChangeLocal:            "Das Repository wird als lokaler Stack-Ordner übernommen.",
+		textChangeFiles:            "Ein Git-Repository wird mit Branch main und einem ersten Commit der aufgeführten Dateien als qhost angelegt. Es wird als lokaler Stack-Ordner übernommen.",
+		textChangeIgnoreNone:       "Keine Datei im Ordner wird geschrieben.",
+		textChangeIgnoreCreate:     "Eine .gitignore wird mit den %d ausgelassenen Pfaden in einem von qhost markierten Block angelegt, und der erste Commit enthält sie. Keine andere Datei im Ordner wird geschrieben.",
+		textChangeIgnoreExtend:     "Die %d ausgelassenen Pfade werden dem von qhost markierten Block am Ende der .gitignore hinzugefügt, deren übrige Zeilen bleiben, wie sie sind, und der erste Commit enthält sie. Keine andere Datei im Ordner wird geschrieben.",
+		textChangeNoPerms:          "Keine Rechteänderung: Der Dienst kann bereits schreiben.",
+		textChangeDropIn:           "Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.",
 		textChangeSELinux: "SELinux ist %s: Der Ordner bekommt die dauerhafte Regel für die Kennzeichnung container_file_t (semanage fcontext), " +
 			"und restorecon kennzeichnet ihn neu, wo seine Kennzeichnungen abweichen, damit von SELinux eingeschränkte Container die eingebundenen " +
 			"Ordner nutzen dürfen. Der Modus von SELinux bleibt, wie er ist.",

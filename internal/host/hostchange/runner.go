@@ -58,6 +58,9 @@ type Runner struct {
 	// Vault is the vault of the host service for the secrets that recipe steps make on the host; nil where this
 	// program cannot reach the host service, and a step that needs it then refuses.
 	Vault RecipeVault
+	// LoginPort tells the port of the host that the SSH login of the caller came in on; Confirm needs it for a change
+	// of the SSH port only, and nil means it cannot be found.
+	LoginPort func() (int, error)
 	// Live receives the output of the commands of a plan that asks for it (Plan.Live) while they run; nil
 	// keeps the output out of sight, as for every other plan.
 	Live io.Writer
@@ -153,7 +156,13 @@ func (r *Runner) undoLocked(ctx context.Context, journalID string, byDeadline bo
 			if def.WantsSecret {
 				return Plan{}, errors.New("the change needs a secret and cannot be redone from the journal")
 			}
-			return def.Plan(orig.Args, nil)
+			plan, err := def.Plan(orig.Args, nil)
+			// Only Capture and Resolve fill in the commands of such a plan, and a restore runs neither: its
+			// preview commands would act on a state they were not made for, such as a list of ports without ports.
+			if err == nil && plan.Resolve != nil {
+				return Plan{}, errors.New("the change depends on the state of the host and cannot be redone from the journal")
+			}
+			return plan, err
 		},
 	})
 	if err != nil || res.Entry.Result != ResultApplied {

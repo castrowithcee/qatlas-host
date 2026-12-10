@@ -1,13 +1,13 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ▤ Deployment  [⚙ Platform]                
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Platform]    
    General   Schedule  (Host channels)  Storage   Areas                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                            [ $ vault ] [ d remove ] [ s send test ] [ e edit ] [ n add ]
     Vault: LOCKED, only a person opens it. The credentials of the host cannot be used, so its channels cannot send. $   
     opens it with the passphrase or the recovery key.                                                                   
-  NAME       TYPE     EVENTS  TARGET                                                                                    
-  ──────────────────────────────────                                                                                    
-> host-hook  webhook  failed  -                                                                                         
+  NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
+  ──────────────────────────────────────────                                                                            
+> host-hook  webhook  failed  daily   -                                                                                 
                                                                                                                         
                                                                                                                         
                                                                                                                         

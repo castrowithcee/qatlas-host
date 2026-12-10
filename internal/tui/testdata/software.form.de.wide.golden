@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ◷ Überwachung  [▦ Software]  ▤ Deployment   ⚙ Plattform            
+   Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Plattform                 
+  (Rezepte)  Routen                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Einstellungen von Testwerkzeug                                                                                        
                                                                                                                         
@@ -16,7 +17,6 @@ bevor etwas läuft. Ein Geheimnis wird nie angezeigt: Lass sein Feld leer, um zu
             ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
   Token     │ leer                                                                                                     │
             ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

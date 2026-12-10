@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht Host Sicherheit Backups[Überwachung]Software Netzwerk Deployment +1›
+   Logs  (Alarme)                                                               
+────────────────────────────────────────────────────────────────────────────────
+                                                                    [ e ändern ]
+  Der Host-Dienst misst alle 10 Sekunden. Eine Stufe gilt erst, wenn ein Wert so
+  lange über seiner Schwelle blieb, wie unter Dauer steht, und endet, wenn er   
+  ebenso lange darunter blieb, so löst eine kurze Spitze keinen Alarm aus.      
+  Kritisch geht sofort an die Kanäle des Hosts, eine Warnung über deren         
+  Sammelstelle (sie kann einige Minuten warten), und eine Nachricht sagt, wenn  
+  eine Lage endet. enter ändert die markierte Zeile mit sudo.                   
+                                                                                
+  ÜBERWACHT                WARNUNG  KRITISCH  DAUER                             
+  ─────────────────────────────────────────────────                             
+> Plattenplatz                85 %      95 %     5m                             
+  Inodes                      85 %      95 %     5m                             
+  Speicher mit Swap           90 %      95 %    10m                             
+  CPU-Last                    1.5x        2x    15m                             
+  Plattenvorhersage  unter 7 Tagen         -      -                             
+╭─ Plattenplatz ───────────────────────────────────────────────────────────────╮
+│ Der belegte Anteil jedes Dateisystems, je für sich, etwa /srv. Eine volle    │
+│ Platte hindert Datenbanken und Container am Schreiben. Warnung und kritisch  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+enter ändern  / Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen  1/5

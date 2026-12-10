@@ -31,21 +31,25 @@ const backupAddLong = "add runs the action backup.add-target as root. The kinds 
 	"  sftp   host=<name> user=<name> auth=key|password path=<folder on the server> [port=22]\n" +
 	"  s3     endpoint=https://<host>[:port] bucket=<name> [path=<prefix in the bucket>]\n" +
 	"  rest   url=https://<host>[:port][/path] [user=<name>]\n" +
+	"--tool chooses the program that keeps the backups: restic (the default) for every kind, or borg for local and sftp.\n" +
+	"borg reaches the server over SSH and needs borg on it as well (borg serve), so a server that offers only SFTP\n" +
+	"needs restic. borg encrypts the repository with a key kept in the repository (repokey) that the key of the\n" +
+	"backups opens; it reads that key from the credential through BORG_PASSCOMMAND, never from its environment.\n" +
 	"The secrets are never arguments. For sftp with auth=key, --ssh-key-file names the private key without a passphrase,\n" +
 	"which add reads; the password of sftp (which then needs the program sshpass) and of rest with a user and the access\n" +
 	"key of s3 are asked for at the terminal without echo. add then makes a new key of the backups and shows it once.\n" +
 	"Save it off the host, then type its last group to confirm: without that nothing is set up. The action encrypts the\n" +
-	"key and the access with systemd-creds, creates the repository with restic init through the network of this host,\n" +
-	"and adds the target to the list. If restic init fails, the encrypted files are removed again. A first SSH\n" +
+	"key and the access with systemd-creds, creates the repository with restic init or borg init through the network of\n" +
+	"this host, and adds the target to the list. If the init fails, the encrypted files are removed again. A first SSH\n" +
 	"connection trusts the host key of the server and keeps it in the known hosts of root. 'sudo qhost host undo'\n" +
 	"removes the target again; the repository at the target stays. Without --confirm it shows the sentence and the\n" +
 	"commands with placeholders, asks for nothing and exits with code 2. Only a person at a terminal can set up a target."
 
 func newBackupTargetAddCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate
-	var keyFile string
+	var keyFile, tool string
 	cmd := &cobra.Command{
-		Use:   "add <name> <kind> [key=value]... [--ssh-key-file <path>]",
+		Use:   "add <name> <kind> [key=value]... [--tool restic|borg] [--ssh-key-file <path>]",
 		Short: "Set up a target: create its repository and show its key once (needs root)",
 		Long:  backupAddLong,
 		Args:  cobra.MinimumNArgs(2),
@@ -56,6 +60,9 @@ func newBackupTargetAddCommand(program *cobracli.Program, secrets *redact.Redact
 			if program.Agent() {
 				return &cli.Failure{Code: output.CodePermission, Message: "a backup target is set up by a person, who saves its key",
 					NextStep: "Ask the person who runs the host to run 'sudo qhost backup target add'."}
+			}
+			if tool != string(backuptarget.ToolRestic) {
+				args = append(args, "tool="+tool)
 			}
 			t, err := backupTargetArgs(args, keyFile)
 			if err != nil {
@@ -75,6 +82,7 @@ func newBackupTargetAddCommand(program *cobracli.Program, secrets *redact.Redact
 		},
 	}
 	cmd.Flags().StringVar(&keyFile, "ssh-key-file", "", "private SSH key without passphrase of an sftp target with auth=key")
+	cmd.Flags().StringVar(&tool, "tool", string(backuptarget.ToolRestic), "program that keeps the backups: restic, or borg for local and sftp")
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
 }

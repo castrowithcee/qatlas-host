@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> Host-Dienst  erreichbar                                                                                               
+  Vorschläge   -                                                                                                        
+  Hinweise                                                                                                              
+  kritisch  ⚠ Plattenplatz /srv bei 96.5 % (Grenze 95 %), seit 03-04 09:30                                              
+  Warnung   ⚠ Platte /var voll in 3.2 Tagen (Grenze 7), seit 03-04 10:30                                                
+  Warnung   ⚠ CPU-Last bei 1.7x (Grenze 1.5x), seit 03-04 11:30                                                         
+  Überwachung ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+  CPU              42 %                                                                                                 
+  Last             1.00 0.50 0.25 (4 Kerne)                                                                             
+  Arbeitsspeicher  2.0 GiB / 8.0 GiB  25 %                                                                              
+  Swap             -                                                                                                    
+  /srv/example     95.0 GiB / 100.0 GiB  95 %                                                                           
+  Deployment ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+╭─ Laufend ──────────────────╮ ╭─ Gestoppt ────────────────╮ ╭─ Pausiert ────────────────╮ ╭─ Befunde ─────────────────╮
+│             4              │ │             0             │ │             1             │ │             3             │
+╰────────────────────────────╯ ╰───────────────────────────╯ ╰───────────────────────────╯ ╰───────────────────────────╯
+╭─ Updates ────────────────────────────╮ ╭─ Nicht gesund ──────────────────────╮ ╭─ Vorschläge ────────────────────────╮
+│                  2                   │ │                  0                  │ │                  0                  │
+╰──────────────────────────────────────╯ ╰─────────────────────────────────────╯ ╰─────────────────────────────────────╯
+  Dienste                                                                                                               
+  Deploy-Dienst  erreichbar                                                                                             
+  Hinweise                                                                                                              
+  photo-album  Rollback                                                                                                 
+  demo-stack   ⚠ Warnungen                                                                                              
+  wiki         ⚠ Warnungen                                                                                              
+  Letzte Läufe                                                                                                          
+  web-shop     10-30 15:00  läuft                                                                                       
+  demo-stack   10-30 14:02  erfolgreich                                                                                 
+  web-shop     10-30 12:00  zurückgerollt                                                                               
+  photo-album  10-29 03:10  Rollback fehlgeschlagen                                                                     
+  demo-stack   10-29 02:00  fehlgeschlagen                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+enter öffnen  esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                              ↑/↓ Auswählen

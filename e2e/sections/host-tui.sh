@@ -19,13 +19,19 @@
 # of the host at once and named on the Overview, and its recovery is reported too. A transient unit that ends with
 # exit 1 shows on Monitoring > Logs, read through sudo qhost logs, grouped with the explanation of a failed service,
 # and enter on it shows only its entries. The recipe tailscale installs a stand-in
-# for the client from the local package source and the main point Network shows it unsigned and signed in, and not at all after
-# the removal. The recipe netbird runs a stand-in client from the test registry as a stack and the same area shows it
+# for the client from the local package source and the main point Network shows it unsigned and signed in, and no more after
+# the removal. The tab Addresses of Network shows a domain whose DNS record in the test network points to this host and
+# one whose record points to another host, from the list entered by hand, and the public address as not asked. The
+# recipe netbird runs a stand-in client from the test registry as a stack and the same area shows it
 # unconnected, with the key kept in secrets.env, and connected. The main point Software installs and removes the test
 # recipe through its form and the question of the interface, and the list shows the state each time.
 # sudo qhost host apply ssh.harden
 # with a deadline leaves the SSH server with keys only, a key still logs in, and the root helper takes the hardening back
-# at the deadline when nobody confirms.
+# at the deadline when nobody confirms. With ufw turned on, ssh.port moves SSH to the port host ssh suggests: without a
+# confirmation the root helper takes it back at the deadline, a confirmation from a new login on the new port keeps it,
+# ssh.port-finish there leaves only the new port, and firewall.close closes port 22 in ufw.
+# The assessment of Security > Assessment lists SSH with a password as critical after the question with the exact sudo command,
+# ssh.harden removes the finding, security.accept moves it to the accepted ones with its reason, and the undos bring it back.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -1298,9 +1304,12 @@ tn_tab_has_network() {
 	tui_screen | grep -F -- "$tui_icon_overview Overview" | grep -qF -- Network
 }
 
-# tn_tab_no_network succeeds when the tab line does not offer the Network area.
-tn_tab_no_network() {
-	! tn_tab_has_network
+# tn_network_without opens the Network area, which every host offers with the panel of the hub of the own VPN, waits
+# until that panel is read (no hub on this host) and succeeds when the page does not show the text $1.
+tn_network_without() {
+	tui_area network
+	tui_wait 'not set up' 15
+	! tui_has "$1"
 }
 
 # tn_start starts the interface in a terminal and waits for the Overview.
@@ -1321,9 +1330,10 @@ tn_stop() {
 # scenario_tui_network proves the recipe tailscale and the Network area. The package source of Tailscale cannot be
 # reached from the simulated host, so the package tailscale of the local source (see base.Dockerfile) stands in for the
 # client: a script that answers 'status --json' from a state file with made-up values, and a unit that only sleeps. The
-# recipe installs it without an auth key, as on a host that is signed in later. Before that the interface has no Network
-# area. After it the area says that the host is not signed in and names the command to sign in; with the state file at
-# Running the same page shows the made-up name, network and address. Removing the recipe takes the area away again. That
+# recipe installs it without an auth key, as on a host that is signed in later. Before that the Network area, which every
+# host has, shows no panel of Tailscale. After it the area says that the host is not signed in and names the command to
+# sign in; with the state file at Running the same page shows the made-up name, network and address. Removing the recipe
+# takes the panel away again. That
 # the sign-in itself works is proven by the unit tests, since it needs a control server.
 scenario_tui_network() {
 	tui_log=$work/tui-network-screens.log
@@ -1331,9 +1341,10 @@ scenario_tui_network() {
 	tn_state=/var/lib/qhost-e2e/tailscale-state
 	docker exec "$host" sh -c "rm -f '$tn_state' /etc/qhost/recipes.json"
 
-	step 'on a host without Tailscale the interface has no Network area'
+	step 'on a host without Tailscale the Network area is offered and shows no panel of Tailscale'
 	tn_start
-	tn_tab_no_network || fail "the tab line offers Network on a host without Tailscale: $(tui_screen)"
+	tn_tab_has_network || fail "the tab line lacks Network, which every host offers: $(tui_screen)"
+	tn_network_without Tailscale || fail "the Network area shows Tailscale on a host without it: $(tui_screen)"
 	tn_stop
 
 	step 'sudo qhost software install tailscale installs the client from the package source, the recipe stays unsigned'
@@ -1345,7 +1356,6 @@ scenario_tui_network() {
 
 	step 'the Network area says that the host is not signed in and names the command that signs it in'
 	tn_start
-	tui_wait 'Network' 15 tn_tab_has_network
 	tui_area network
 	tui_wait 'not signed in' 15
 	tui_wait 'sudo qhost software configure tailscale --secrets-stdin' 5
@@ -1359,16 +1369,82 @@ scenario_tui_network() {
 	tui_has 'connected' || fail "the page does not say connected: $(tui_screen)"
 	tn_stop
 
-	step 'software remove takes the client away and with it the Network area'
+	step 'software remove takes the client away and with it its panel of the Network area'
 	out=$(as_admin 'sudo qhost software remove tailscale --confirm 2>&1') || fail "software remove tailscale failed: $out"
 	[ -z "$(package_version tailscale)" ] || fail 'tailscale is still installed after software remove'
 	tn_start
-	tn_tab_no_network || fail "the tab line still offers Network after the removal: $(tui_screen)"
+	tn_network_without Tailscale || fail "the Network area still shows Tailscale after the removal: $(tui_screen)"
 	tn_stop
 
 	docker exec "$host" sh -c "rm -f '$tn_state' /etc/qhost/recipes.json"
 	packages_reset_updates || fail 'cannot reset the package source'
 	log 'scenario: the recipe tailscale installed the stand-in client and the Network area showed it unsigned and signed in'
+}
+
+# ta_row_has succeeds when the row of the domain $1 in the list of the tab Addresses shows the text $2.
+ta_row_has() {
+	tui_screen | grep -F -- "$1" | grep -qF -- "$2"
+}
+
+# ta_ready succeeds when the row of the domain ta_want_domain shows the text ta_want_text; tui_wait passes only one
+# argument to its test, so the pair is kept in variables.
+ta_ready() {
+	ta_row_has "$ta_want_domain" "$ta_want_text"
+}
+
+# scenario_tui_addresses proves the tab Addresses of Network and qhost network show. The host has the alias
+# self.qhoste2e.test in the DNS of the test network, which points to its own address; registry.qhoste2e.test points to
+# another container. Both are entered by hand with sudo qhost network domain add (without --confirm nothing changes). The
+# tab shows the first as pointing here and the second as pointing elsewhere, the public address as not asked, since the
+# lookup of it is off until turned on, and qhost network show says the same as JSON. The Overview names the domain that
+# points elsewhere. Removing the domains and the file leaves the host as it was: the section sets no DNS record, and
+# qhost sets none either.
+scenario_tui_addresses() {
+	tui_log=$work/tui-addresses-screens.log
+	: >"$tui_log"
+	ta_self=self.$domain ta_other=registry.$domain
+	docker exec "$host" rm -f /etc/qhost/network.json
+
+	step 'sudo qhost network domain add without --confirm changes nothing, with --confirm the two domains are kept'
+	if out=$(as_admin "sudo qhost network domain add $ta_self 2>&1"); then
+		fail "network domain add without --confirm succeeded: $out"
+	else
+		rc=$?
+		[ "$rc" -eq 2 ] || fail "network domain add without --confirm ended with the code $rc, want 2: $out"
+	fi
+	docker exec "$host" test ! -e /etc/qhost/network.json || fail 'network domain add without --confirm wrote the state file'
+	for d in "$ta_self" "$ta_other"; do
+		out=$(as_admin "sudo qhost network domain add $d --confirm 2>&1") || fail "network domain add $d failed: $out"
+	done
+
+	step 'qhost network show says that the first domain points here, the second elsewhere, and asks no public address'
+	out=$(as_admin 'qhost --output json network show 2>&1') || fail "qhost network show failed: $out"
+	printf '%s' "$out" | jq -e --arg s "$ta_self" --arg o "$ta_other" '
+		.public_lookup == false and
+		((.domains[] | select(.domain == $s) | .dns) == "here") and
+		((.domains[] | select(.domain == $o) | .dns) == "elsewhere") and
+		(.interfaces | map(.addresses | length) | add) > 0' >/dev/null || fail "qhost network show does not tell the domains apart: $out"
+
+	step 'the tab Addresses shows both domains, the public address as not asked, and the Overview names the domain that points elsewhere'
+	tn_start
+	tui_area network/addresses
+	ta_want_domain=$ta_self ta_want_text='points here'
+	tui_wait "the row of $ta_self with '$ta_want_text'" 20 ta_ready
+	ta_want_domain=$ta_other ta_want_text='points elsewhere'
+	tui_wait "the row of $ta_other with '$ta_want_text'" 20 ta_ready
+	tui_has 'not asked' || fail "the page does not say that the public address is not asked: $(tui_screen)"
+	tui_area overview
+	ta_want_domain=$ta_other ta_want_text='DNS elsewhere'
+	tui_wait "the line of $ta_other with '$ta_want_text' on the Overview" 10 ta_ready
+	tui_screen | grep -F -- "$ta_self" | grep -qF -- 'DNS' && fail "the Overview names $ta_self, which points here: $(tui_screen)"
+	tn_stop
+
+	step 'removing the domains leaves the host as it was'
+	for d in "$ta_self" "$ta_other"; do
+		out=$(as_admin "sudo qhost network domain remove $d --confirm 2>&1") || fail "network domain remove $d failed: $out"
+	done
+	docker exec "$host" rm -f /etc/qhost/network.json
+	log 'scenario: the tab Addresses showed the domain that points here and the one that points elsewhere, and the public address as not asked'
 }
 
 # tsw_row_has succeeds when the row of the test recipe in the list of Software shows the state $1.
@@ -1431,7 +1507,7 @@ scenario_tui_software() {
 # has no address in the NetBird network yet and names the command that gives the key, with the default management server.
 # The key, made at run time, goes to secrets.env of the stack through configure and is neither in Git nor on the screen.
 # A dummy interface wt0 with a made-up address stands in for the connection, and the page shows the address; a recipe that
-# is installed again while the interface has an address is refused. Removing the stack and the interface takes the area away.
+# is installed again while the interface has an address is refused. Removing the stack and the interface takes the panel away.
 scenario_tui_netbird() {
 	tui_log=$work/tui-netbird-screens.log
 	: >"$tui_log"
@@ -1444,9 +1520,9 @@ scenario_tui_netbird() {
 	rm -f "$nb_dropin_saved"
 	if docker exec "$host" test -e "$nb_dropin"; then docker exec "$host" cat "$nb_dropin" >"$nb_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
 
-	step 'on a host without NetBird the interface has no Network area'
+	step 'on a host without NetBird the Network area shows no panel of NetBird'
 	tn_start
-	tn_tab_no_network || fail "the tab line offers Network on a host without a client: $(tui_screen)"
+	tn_network_without NetBird || fail "the Network area shows NetBird on a host without it: $(tui_screen)"
 	tn_stop
 
 	step 'software install netbird writes the stack without a key and the client container starts'
@@ -1457,7 +1533,6 @@ scenario_tui_netbird() {
 
 	step 'the Network area says that the host is not connected and names the command that gives the setup key'
 	tn_start
-	tui_wait 'Network' 15 tn_tab_has_network
 	tui_area network
 	tui_wait 'not connected' 15
 	tui_wait 'sudo qhost software configure netbird --secrets-stdin' 5
@@ -1487,7 +1562,7 @@ scenario_tui_netbird() {
 	tn_stop
 	if out=$(as_admin 'sudo qhost software install netbird --confirm 2>&1'); then fail "a second install succeeded: $out"; fi
 
-	step 'software remove stops the stack, and with the interface gone the Network area goes too'
+	step 'software remove stops the stack, and with the interface gone the panel of NetBird goes too'
 	# the configure above rolled the stack out again, and a stop waits for no run
 	wait_for 'the run of the stack netbird to end' 180 stack_free netbird
 	out=$(as_admin 'sudo qhost software remove netbird --confirm 2>&1') || fail "software remove netbird failed: $out"
@@ -1495,7 +1570,7 @@ scenario_tui_netbird() {
 	wait_for 'no NetBird client container to run' 120 nb_stopped
 	docker exec "$host" test -e "$nb_dir/secrets.env" || fail 'the removal deleted secrets.env, which is data of the stack'
 	tn_start
-	tn_tab_no_network || fail "the tab line still offers Network after the removal: $(tui_screen)"
+	tn_network_without NetBird || fail "the Network area still shows NetBird after the removal: $(tui_screen)"
 	tn_stop
 
 	docker exec "$host" docker compose -p netbird down --remove-orphans -v >/dev/null 2>&1 || true
@@ -1570,4 +1645,172 @@ scenario_ssh_harden() {
 
 	as_admin "sed -i '/e2e-ssh-harden/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$sh_dir'"
 	log "scenario: ssh.harden left keys only, the key logged in, and $sh_id was taken back at its deadline without a confirmation"
+}
+
+# ssh_port_listens succeeds when something on the host listens on the TCP port $1, ssh_port_closed when nothing does.
+ssh_port_listens() { docker exec "$host" ss -Hltn "sport = :$1" | grep -q .; }
+ssh_port_closed() { ! ssh_port_listens "$1"; }
+
+# ssh_port_ufw_has succeeds when ufw status lists a rule for the TCP port $1.
+ssh_port_ufw_has() { docker exec "$host" ufw status | grep -Eq "^$1/tcp[[:space:]]"; }
+
+# ssh_port_login runs the command $3 with a terminal in a new SSH login of the administrator with the key $1 on the
+# port $2 and prints what it wrote.
+ssh_port_login() {
+	docker exec -u "$admin" "$host" ssh -tt -p "$2" -i "$1" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR "$admin@127.0.0.1" "$3" </dev/null 2>&1
+}
+
+# ssh_port_undone succeeds when the journal shows the change $1 as undone.
+ssh_port_undone() {
+	as_admin 'sudo qhost --output json host journal' | jq -e --arg id "$1" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null
+}
+
+# scenario_ssh_port proves the move of SSH to another port on Debian, where ssh.service runs SSH, with ufw turned on:
+# qhost host ssh suggests a port, firewall.open lets it and port 22 in, and ssh.port with a deadline of one minute lets
+# SSH listen on both. Nobody confirms, so the root helper takes the change back at the deadline: only port 22 listens
+# and the drop-in is gone. A second ssh.port shows in host ssh as the change that waits; a new login on port 22 cannot
+# confirm it, one on the new port confirms it and runs ssh.port-finish, after which only the new port listens, and
+# firewall.close closes port 22 in ufw. The scenario drives the host with docker exec, so losing port 22 cuts off no
+# step; it puts SSH back on port 22, closes the new port and turns ufw off again.
+scenario_ssh_port() {
+	sp_dir=/home/$admin/.e2e-ssh-port sp_conf=/etc/ssh/sshd_config.d/00-qhost-port.conf
+	as_admin "rm -rf '$sp_dir' && mkdir '$sp_dir' && ssh-keygen -q -t ed25519 -N '' -C e2e-ssh-port -f '$sp_dir/key' &&
+		mkdir -p ~/.ssh && cat '$sp_dir/key.pub' >>~/.ssh/authorized_keys" || fail 'cannot make the login key'
+	sp_ufw_was=$(docker exec "$host" sh -c 'ufw status | head -n 1')
+	docker exec "$host" ufw --force enable >/dev/null 2>&1 || fail 'ufw could not be turned on on the simulated host'
+
+	step 'host ssh suggests a free port, and firewall.open lets it and port 22 in through ufw'
+	out=$(as_admin 'sudo qhost --output json host ssh 2>&1') || fail "host ssh failed: $out"
+	printf '%s' "$out" | jq -e '.ports == ["22"] and .ufw_leads == true and .port_trial == 0' >/dev/null ||
+		fail "host ssh does not report SSH on port 22 alone, ufw leading and no change waiting: $out"
+	sp_port=$(printf '%s' "$out" | jq -r .suggested_port)
+	[ "$sp_port" -ge 10000 ] && [ "$sp_port" -le 32767 ] || fail "host ssh suggests no port between 10000 and 32767: $out"
+	for p in 22 "$sp_port"; do
+		out=$(as_admin "sudo qhost host apply firewall.open $p tcp 'SSH server' --confirm 2>&1") || fail "firewall.open $p failed: $out"
+	done
+
+	step "ssh.port $sp_port with a deadline of one minute lets SSH listen on port 22 and $sp_port"
+	out=$(as_admin "sudo qhost --output json host apply ssh.port $sp_port --revert-after 1m --confirm 2>&1") || fail "host apply ssh.port failed: $out"
+	flat=$(printf '%s' "$out" | tr -d ' \n')
+	sp_id=$(json_value "$flat" journal_id)
+	[ -n "$sp_id" ] || fail "host apply reports no journal entry: $out"
+	printf '%s' "$flat" | grep -q '"revert_at":"20' || fail "ssh.port reports no deadline: $out"
+	docker exec "$host" grep -qx "Port $sp_port" "$sp_conf" || fail "the drop-in lacks Port $sp_port"
+	wait_for "SSH to listen on port $sp_port" 10 ssh_port_listens "$sp_port"
+	ssh_port_listens 22 || fail 'SSH no longer listens on port 22 during the trial'
+
+	step 'nobody confirms: the root helper takes the change back at the deadline, and only port 22 listens'
+	wait_for 'the change of the port to be taken back' 150 ssh_port_closed "$sp_port"
+	wait_for "the journal to show $sp_id as undone" 30 ssh_port_undone "$sp_id"
+	ssh_port_listens 22 || fail 'SSH does not listen on port 22 after the take-back'
+	if docker exec "$host" test -e "$sp_conf"; then fail "the take-back left $sp_conf"; fi
+
+	step 'a second ssh.port waits for its confirmation, which a new login on port 22 cannot give'
+	out=$(as_admin "sudo qhost --output json host apply ssh.port $sp_port --revert-after 5m --confirm 2>&1") || fail "the second ssh.port failed: $out"
+	sp_id=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$sp_id" ] || fail "host apply reports no journal entry: $out"
+	wait_for "SSH to listen on port $sp_port" 10 ssh_port_listens "$sp_port"
+	out=$(as_admin 'sudo qhost --output json host ssh 2>&1') || fail "host ssh failed: $out"
+	printf '%s' "$out" | jq -e --arg id "$sp_id" --argjson p "$sp_port" '(.ports | length) == 2 and .port_trial == $p and .port_trial_id == $id' >/dev/null ||
+		fail "host ssh does not report both ports and $sp_id as the change that waits: $out"
+	# The confirmation needs a login that began after the change; the start of a login is known to the second.
+	sleep 2
+	if out=$(ssh_port_login "$sp_dir/key" 22 "sudo qhost host confirm $sp_id"); then fail "a login on port 22 confirmed the change of the port: $out"; fi
+	printf '%s' "$out" | tr '\r\n' '  ' | tr -s ' ' | grep -q 'came in on port 22' || fail "the refusal does not name the port of the login: $out"
+
+	step "a new login on port $sp_port confirms the change and finishes the move there"
+	out=$(ssh_port_login "$sp_dir/key" "$sp_port" "sudo qhost --output json host confirm $sp_id && sudo qhost --output json host apply ssh.port-finish $sp_port --confirm") ||
+		fail "the confirmation and ssh.port-finish in a login on port $sp_port failed: $out"
+	printf '%s' "$out" | tr -d ' \r\n' | grep -q "\"journal_id\":\"$sp_id\"" || fail "the confirmation does not name $sp_id: $out"
+	wait_for 'SSH to leave port 22' 10 ssh_port_closed 22
+	ssh_port_listens "$sp_port" || fail "SSH does not listen on port $sp_port after ssh.port-finish"
+	docker exec "$host" grep -qx "Port $sp_port" "$sp_conf" || fail "the drop-in lacks Port $sp_port after ssh.port-finish"
+	if docker exec "$host" grep -qx 'Port 22' "$sp_conf"; then fail 'the drop-in still names port 22 after ssh.port-finish'; fi
+
+	step "firewall.close closes port 22 in ufw, and the key still logs in on port $sp_port"
+	out=$(as_admin 'sudo qhost host apply firewall.close 22 tcp --confirm 2>&1') || fail "firewall.close 22 failed: $out"
+	if ssh_port_ufw_has 22; then fail "ufw still lets port 22 in: $(docker exec "$host" ufw status)"; fi
+	ssh_port_ufw_has "$sp_port" || fail "ufw no longer lets port $sp_port in: $(docker exec "$host" ufw status)"
+	out=$(ssh_port_login "$sp_dir/key" "$sp_port" true) || fail "the key does not log in on port $sp_port: $out"
+
+	docker exec "$host" sh -c "rm -f '$sp_conf' && systemctl reload ssh" || fail 'cannot put SSH back on port 22'
+	wait_for 'SSH to listen on port 22 again' 10 ssh_port_listens 22
+	out=$(as_admin "sudo qhost host apply firewall.close $sp_port tcp --confirm 2>&1") || fail "firewall.close $sp_port failed: $out"
+	if [ "$sp_ufw_was" != 'Status: active' ]; then docker exec "$host" ufw --force disable >/dev/null 2>&1 || fail 'ufw could not be turned off'; fi
+	as_admin "sed -i '/e2e-ssh-port/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$sp_dir'"
+	log "scenario: $sp_id moved SSH to port $sp_port after a login there confirmed it, the first change was taken back at its deadline, and ufw closed port 22"
+}
+
+# sa_report prints the assessment of the host read with root, as JSON.
+sa_report() { as_admin 'sudo qhost --output json security assess 2>&1'; }
+
+# sa_open succeeds when the finding $1 is among the open findings of the assessment.
+sa_open() { sa_report | jq -e --arg id "$1" '[(.findings // [])[] | select(.id == $id)] | length == 1' >/dev/null; }
+
+# sa_closed succeeds when the finding $1 is not among the open findings.
+sa_closed() { ! sa_open "$1"; }
+
+# scenario_security_assess proves the assessment of Security > Assessment. The administrator opens the page without
+# root, presses R, and the question shows the exact sudo command; after y the page lists the finding about SSH with a
+# password as critical and says it checked with root. ssh.harden then makes that finding go, and its undo brings it
+# back. security.accept with a reason moves the finding to the accepted ones without counting it, the page lists it
+# with the reason, and the undo of the acceptance counts it again. The host is left as it was found.
+scenario_security_assess() {
+	tui_log=$work/tui-security-assess-screens.log
+	: >"$tui_log"
+	step 'the assessment with root lists SSH with a password as critical, with a fix'
+	out=$(sa_report) || fail "sudo qhost security assess failed: $out"
+	printf '%s' "$out" | jq -e '.checked_with_root == true and .score < 100' >/dev/null || fail "the assessment was not made with root or scores 100: $out"
+	printf '%s' "$out" | jq -e '[.findings[] | select(.id == "ssh.password")][0] | .urgency == "critical" and .fix.action == "ssh.harden" and (.why | length > 0)' >/dev/null ||
+		fail "no critical finding ssh.password with its fix: $out"
+
+	step 'the page opens without root, R asks with the exact command, and y lists the finding as checked with root'
+	tn_start
+	tui_area security
+	tui_wait 'needs root' 15
+	tui_send R
+	tui_wait 'sudo qhost security assess --output json' 10
+	tui_send y
+	tui_wait 'SSH login with a password' 30
+	tui_has 'with root' || fail "the page does not say it checked with root: $(tui_screen)"
+	tui_has 'Critical' || fail "the page has no group of critical findings: $(tui_screen)"
+	tn_stop
+
+	step 'ssh.harden makes the finding go, and its undo brings it back'
+	# the hardening refuses an administrator without a key, so one is made for the test and removed at the end
+	sa_dir=/home/$admin/.e2e-security-assess
+	as_admin "rm -rf '$sa_dir' && mkdir '$sa_dir' && ssh-keygen -q -t ed25519 -N '' -C e2e-security-assess -f '$sa_dir/key' &&
+		mkdir -p ~/.ssh && cat '$sa_dir/key.pub' >>~/.ssh/authorized_keys" || fail 'cannot make the login key'
+	out=$(as_admin 'sudo qhost --output json host apply ssh.harden --confirm 2>&1') || fail "host apply ssh.harden failed: $out"
+	sa_id=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$sa_id" ] || fail "host apply reports no journal entry: $out"
+	wait_for 'the finding about SSH to be gone after the hardening' 30 sa_closed ssh.password
+	out=$(as_admin "sudo qhost --output json host undo $sa_id --confirm 2>&1") || fail "host undo of ssh.harden failed: $out"
+	wait_for 'the finding about SSH to be back after the undo' 30 sa_open ssh.password
+	wait_for 'the server to offer the password again' 30 ssh_password_offered
+	as_admin "sed -i '/e2e-security-assess/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$sa_dir'"
+
+	step 'security.accept needs a reason, then lists the finding as accepted and no longer counts it'
+	if out=$(as_admin 'sudo qhost host apply security.accept ssh.password --confirm 2>&1'); then fail "security.accept without a reason succeeded: $out"; fi
+	sa_reason='e2e demo host is only reached over the lab network'
+	out=$(as_admin "sudo qhost --output json host apply security.accept ssh.password '$sa_reason' --confirm 2>&1") || fail "host apply security.accept failed: $out"
+	sa_accept=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$sa_accept" ] || fail "host apply reports no journal entry: $out"
+	out=$(sa_report) || fail "sudo qhost security assess failed: $out"
+	printf '%s' "$out" | jq -e --arg r "$sa_reason" '(([(.findings // [])[] | select(.id == "ssh.password")] | length) == 0) and (([(.accepted // [])[] | select(.id == "ssh.password" and .accepted.reason == $r)] | length) == 1)' >/dev/null ||
+		fail "the finding is not accepted with its reason: $out"
+	tn_start
+	tui_area security
+	tui_send R
+	tui_wait 'sudo qhost security assess --output json' 10
+	tui_send y
+	tui_wait 'Accepted' 30
+	tui_has "$sa_reason" || fail "the page does not show the reason of the acceptance: $(tui_screen)"
+	tn_stop
+
+	step 'the undo of the acceptance counts the finding again'
+	out=$(as_admin "sudo qhost --output json host undo $sa_accept --confirm 2>&1") || fail "host undo of security.accept failed: $out"
+	wait_for 'the finding about SSH to count again' 30 sa_open ssh.password
+	log "scenario: the assessment listed SSH with a password as critical, ssh.harden removed it, security.accept moved it to the accepted findings with its reason, and both undos put the host back"
 }

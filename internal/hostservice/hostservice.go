@@ -78,6 +78,10 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 		now = time.Now
 	}
 	s := newServer(cfg, log, audit, now)
+	if cfg.Backup != nil {
+		s.backup = &backupWatch{cfg: *cfg.Backup, now: now, state: cfg.StateDir, log: log}
+		s.backupCheck = newBackupCheckWatch(*cfg.Backup, cfg.StateDir, now, log)
+	}
 	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown, cfg.HookSetUp, cfg.Hooks),
 		proposals.IDPrefix(control.HostProposalIDPrefix))
 	if s.commands, s.actions, err = s.registry(store); err != nil {
@@ -96,6 +100,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	histDone := make(chan struct{})
 	go func() { defer close(histDone); hist.run(ctx) }()
 	secDone := s.startSecurity(ctx, cfg, now)
+	defer s.startResources(ctx, cfg, now)()
 	log.Info("host service started")
 	sweepDone := s.startSweep(ctx)
 	s.hosts = &hostWatch{stateDir: cfg.StateDir, areaFile: cmp.Or(cfg.areaFile, areas.FilePath), log: log, keyMu: &s.keyMu, swapped: s.recordSwap}
@@ -122,7 +127,7 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 	}
 	s := &server{
 		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
-		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
+		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), resourceCfg: newResourceSettings(cfg.StateDir), usageSource: usage.NewSource(),
 		ticker: cfg.ticker, inviteTicker: cfg.inviteTicker, newSampler: cfg.sampler,
 		db:          admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
 		conns:       map[net.Conn]bool{},
@@ -182,6 +187,13 @@ type server struct {
 	notify *hostNotify
 	// alerts is the watch for failed services and kills for lack of memory; nil while it does not run.
 	alerts *alertWatch
+	// resourceCfg is the settings file of the resource watch; resources is the watch, nil until it starts.
+	resourceCfg *resourceSettings
+	resources   *resourceWatch
+	// backup watches the result of the regular backup; nil without Config.Backup.
+	backup *backupWatch
+	// backupCheck watches the result of the weekly check of the backups; nil without Config.Backup.CheckResultPath.
+	backupCheck *backupCheckWatch
 	// security is the watch for anomalies; nil while it is off.
 	security *securityWatch
 	vault    *hostvault.Store

@@ -1,5 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Host Security Backups Monitoring[Software]Deployment Platform        
+  Overview Host Security Backups Monitoring[Software]Network Deployment Platform
+  (Recipes)  Routes                                                             
 ────────────────────────────────────────────────────────────────────────────────
                                                                    [ I install ]
   RECIPE       STATE      VERSION  DESCRIPTION                                  
@@ -8,7 +9,6 @@
   Demo viewer  installed  2.0-1    An invented tool for the tests.              
   Test stack   installed           Runs one test container as a stack. Only for…
 > Test tool    missing             Installs one test package. Only for tests.   
-                                                                                
                                                                                 
                                                                                 
                                                                                 

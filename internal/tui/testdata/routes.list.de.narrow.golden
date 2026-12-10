@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 Host Sicherheit Backups Überwachung[Software]Netzwerk Deployment Plattform
+>  Rezepte  (Routen)                                                            
+────────────────────────────────────────────────────────────────────────────────
+                                       [ d Route entfernen ] [ n Route anlegen ]
+  DOMAIN            ZIEL                                  ZERTIFIKAT            
+  ─────────────────────────────────────────────────────────────────────────     
+  app.example.org   Dienst web von Stack shop, Port 8080  vom Proxy erzeugt     
+  blog.example.org  Dienst web von Stack blog, Port 80    Let's Encrypt         
+                                                                                
+                                                                                
+╭─ Gefundene Labels ───────────────────────────── nur angezeigt, nie geändert ─╮
+│ wiki/web: Host(`wiki.example.org`) (Compose-Datei und laufender Container    │
+│ wiki-web-1)                                                                  │
+│ legacy/app: traefik.enable=true, keine Regel (laufender Container legacy-    │
+│ app-1)                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  the labels of container odd-1 could not be read: no such container            
+  qhost schreibt je Route eine Datei für Traefik, den Proxy des Rezepts Traefik,
+  und führt die Liste im Repository der Stacks. Deine Compose-Dateien ändert es 
+  nie. Die Labels oben gehören zu Stacks und Containern, die Traefik schon      
+  selbst sagen, was zu tun ist: qhost zeigt sie an und lässt sie in Ruhe.       
+                                                                                
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen

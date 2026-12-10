@@ -1,0 +1,25 @@
+---
+title: Recipes
+order: 13
+keywords: [software, recipe, install, take over, settings, remove, package, vault, secret]
+screens: ["software/software", "title:title.recipe"]
+---
+# Recipes
+
+The page for the tools qhost can install and set up from a recipe. A recipe is part of qhost itself and only uses fixed steps: install packages, write files from a template, start a service, check the result. It never runs a script.
+
+The list shows every recipe of this version with its state on this host, read without sudo from the package database and from `/etc/qhost/recipes.json`:
+
+- missing: none of its packages is installed.
+- present: it is installed, but not by qhost. qhost leaves it alone until you take it over.
+- partly present: some of its packages are there, for example a library other tools share.
+- installed: qhost installed it and leads it. taken over: it was there before and qhost leads it now.
+
+{enter} opens the view of a recipe: its packages, the installed versions, the files and services it touches and its settings. A secret setting is never shown.
+
+- {recipeinstall} installs the tool, {recipetakeover} hands a tool that is present to qhost, {edit} changes its settings and {delete} removes it. Install, take over and settings open the form of the settings first.
+- Every action asks with the exact commands. {yes} hands the terminal to `sudo qhost host apply`, so the change is a journal entry that Host > Changes can undo. With a secret setting it runs `sudo qhost software <verb> --secrets-stdin` instead: the secret goes on standard input to the vault of the host service, never into a command.
+- Removing removes only the packages qhost installed. Configuration files stay, and a taken-over tool keeps everything.
+- {reload} reads the list again.
+
+Details: `qhost help software-recipes`.

@@ -12,7 +12,7 @@ var notifyShortHelp = map[string]string{
 Example:
   qhost notify list`,
 
-	"notify list": `list shows each channel with its type, its events and its settings, never its secret parts.
+	"notify list": `list shows each channel with its type, its events, report setting and settings, never its secret parts.
 
 - It needs no sudo for an administrator in the group qhost.
 - --engine selects the deploy service whose channels are shown. A service that follows the host says so: its own channels then rest.
@@ -23,8 +23,9 @@ Example:
 	"notify add": `add stores a channel. A name has 1 to 32 characters: lowercase letters, digits or '-', starting with a letter.
 
 - --type is webhook, slack, telegram or smtp. Webhook and slack take no settings; telegram takes --chat-id and optionally --base-url; smtp takes --host, --from and --to, optionally --port, --security and --user.
-- --events takes a comma list of succeeded, failed, rolled-back, rollback-failed, not-ready, ready, container-failed, recovered, recovery-failed, update-available, patch-available and check-failed, and for a channel of the host also reboot-required, change-taken-back, oom-killed, service-failed, service-recovered, login-new-origin, login-root, login-failures, admin-added, ssh-key-added and port-opened; without it the channel receives all of them.
-- --immediate-events sets events the channel gets at once, in addition to rollback-failed and recovery-failed, which always go at once; the channel collects its other events for 5 minutes from the first one and sends them as one table (a webhook gets each event at once). --digest-wait is accepted and ignored. list shows the immediate events.
+- --events takes a comma list of succeeded, failed, rolled-back, rollback-failed, not-ready, ready, container-failed, recovered, recovery-failed, update-available, patch-available and check-failed, and for a channel of the host also the events of the host that 'qhost help notifications' lists; default all of them.
+- --immediate-events sets events the channel gets at once, in addition to rollback-failed and recovery-failed, which always go at once; the channel collects its other events for 5 minutes from the first one and sends them as one table (a webhook gets each event at once). --digest-wait is ignored.
+- --report off|daily|weekly: how often a channel of the host gets the security report, default weekly.
 - --send-logs adds the last 10 log lines of each container that was not ready to rolled-back and rollback-failed. WARNING: a password or token the application prints itself is not replaced and leaves the host. Without it no log line is sent.
 - Secret parts are never an argument: they are asked for without echo, or piped on standard input.
 
@@ -33,7 +34,7 @@ Example:
 
 	"notify set": `set changes the settings of an existing channel that are not secret. Its secret parts stay in the credential store.
 
-- Settings: --events, --immediate-events, --send-logs and those of the type (smtp: --host, --port, --security, --from, --to, --user; telegram: --chat-id, --base-url).
+- Settings: --events, --immediate-events, --send-logs, --report (channels of the host) and those of the type (smtp: --host, --port, --security, --from, --to, --user; telegram: --chat-id, --base-url).
 - Only the flags given change something. A list replaces the stored one, and a setting is replaced, never cleared; --send-logs=false turns the log lines off.
 - Narrowing --events drops the immediate events the channel no longer receives, unless --immediate-events is given. The result is checked like a new channel.
 - Name, type and secret parts cannot be changed, and an smtp channel without a user cannot get one: remove and add it again.

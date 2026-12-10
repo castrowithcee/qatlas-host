@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host Security Backups Monitoring[Software]Network Deployment Platform
+>  Recipes  (Routes)                                                            
+────────────────────────────────────────────────────────────────────────────────
+                                              [ d remove route ] [ n add route ]
+  DOMAIN            GOES TO                               CERTIFICATE           
+  ─────────────────────────────────────────────────────────────────────────     
+  app.example.org   service web of stack shop, port 8080  made by the proxy     
+  blog.example.org  service web of stack blog, port 80    Let's Encrypt         
+                                                                                
+                                                                                
+╭─ Found labels ─────────────────────────────────── shown only, never changed ─╮
+│ wiki/web: Host(`wiki.example.org`) (compose file and running container wiki- │
+│ web-1)                                                                       │
+│ legacy/app: traefik.enable=true, no rule (running container legacy-app-1)    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  the labels of container odd-1 could not be read: no such container            
+  qhost writes one file per route for Traefik, the proxy of the Traefik recipe, 
+  and keeps the list in the stacks repository. Your compose files are never     
+  changed. The labels above belong to stacks and containers that already tell   
+  Traefik what to do themselves: qhost shows them and leaves them alone.        
+                                                                                
+                                                                                
+m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose

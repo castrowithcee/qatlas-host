@@ -13,8 +13,9 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
-// areaNetwork shows the state of Tailscale on this host. It appears once a client is found and only reads: the
-// sign-in is the command named on the page. It stands between Host and Deployment.
+// areaNetwork shows the hub of the own WireGuard network and the VPN clients on this host. It appears once the hub can
+// be read or a client is found; the sign-in of a client is the command named on the page. It stands between Host and
+// Deployment.
 const areaNetwork kittui.AreaID = "network"
 
 // tailscaleReadTimeout bounds one read, so a client that hangs never holds the interface.
@@ -30,6 +31,10 @@ type tailscaleState struct {
 	st      recipe.TailscaleStatus
 	// err is the last failed read; the state of the read before stays shown.
 	err error
+	// vpn is the hub of the own WireGuard network, the first panel of the same page.
+	vpn vpnState
+	// nw is the tab Addresses of the same area.
+	nw netShowState
 }
 
 type tailscaleMsg struct {
@@ -47,7 +52,7 @@ func readTailscaleSystem(ctx context.Context) (recipe.TailscaleStatus, error) {
 // readTailscale reads the clients of the Network area, Tailscale and NetBird, off the event loop; each stays idle where
 // no source is set or a read is under way.
 func (m *Model) readTailscale() tea.Cmd {
-	return tea.Batch(m.readTailscaleOnly(), m.readNetbird())
+	return tea.Batch(m.readTailscaleOnly(), m.readNetbird(), m.readVPN())
 }
 
 func (m *Model) readTailscaleOnly() tea.Cmd {
@@ -89,12 +94,18 @@ var tailscaleStateTexts = map[recipe.TailscaleState][2]kittui.TextID{
 	recipe.TailscaleUnknown:       {textNetStUnknown, textNetUnknown},
 }
 
-// tailscaleView draws the Network page: a panel for each client the host has, Tailscale first. It keeps the name of
-// the first panel because the area calls it by that name.
+// tailscaleView draws the tab VPN of the Network page: the panel of the own hub, then a panel for each client the host
+// has, Tailscale first. It keeps the name of the first panel because the area calls it by that name.
 func (m *Model) tailscaleView(width, height int) string {
 	var lines []string
+	if m.vpnShown() {
+		lines = m.vpnPanel(width)
+	}
 	if m.tailscaleShown() {
-		lines = m.tailscalePanel(width)
+		if len(lines) > 0 {
+			lines = append(lines, "")
+		}
+		lines = append(lines, m.tailscalePanel(width)...)
 	}
 	if m.netbirdShown() {
 		if len(lines) > 0 {

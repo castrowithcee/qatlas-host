@@ -1,5 +1,5 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Host]Sicherheit Backups Überwachung Software Deployment Plattform   
+  Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
  (Benutzer)Gruppen Ordner Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
                                  [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
@@ -13,7 +13,7 @@
 >     ro║ root ist das Konto mit allen Rechten auf diesem Host.        ║        
       da║ Laufende Sitzungen bleiben offen, bis sie enden. Läuft mit   ║        
       no║ sudo, steht im Journal und lässt sich rückgängig machen.     ║        
-╭─ root ║ $ usermod -L -e 1 root                                       ║───────╮
+╭─ root ║ $ usermod -L root                                            ║───────╮
 │ Home: ║                                                              ║       │
 │ Primär║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
 │ Weiter║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │

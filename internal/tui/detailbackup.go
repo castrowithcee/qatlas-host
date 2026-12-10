@@ -107,7 +107,7 @@ func (m *Model) originLines(width int) []string {
 
 func (m *Model) backupLines(width int) []string {
 	t, d := m.text, &m.detail
-	out := m.originLines(width)
+	out := append(m.originLines(width), m.dumpLines(width)...)
 	if note, ready := m.partNote(d.bk, width); !ready {
 		return append(out, note...)
 	}
@@ -133,4 +133,5 @@ func (m *Model) backupLines(width int) []string {
 type originState struct {
 	loading bool
 	res     *control.BackupOrigin
+	dumps   dumpsState
 }

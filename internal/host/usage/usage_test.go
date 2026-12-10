@@ -2,9 +2,11 @@ package usage
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -33,7 +35,7 @@ func fixture(t *testing.T, files map[string]string) Source {
 	return Source{ProcRoot: root, Statfs: func(path string) (FSStat, error) {
 		switch path {
 		case "/":
-			return FSStat{BlockSize: 1024, Blocks: 1000, Free: 400, Available: 300}, nil
+			return FSStat{BlockSize: 1024, Blocks: 1000, Free: 400, Available: 300, Files: 100, Ffree: 25}, nil
 		case "/mnt/my data":
 			return FSStat{BlockSize: 4096, Blocks: 10, Free: 10, Available: 10}, nil
 		}
@@ -62,7 +64,8 @@ func TestReadFromExampleProc(t *testing.T) {
 		t.Fatalf("memory %+v, swap %+v", u.Memory, u.Swap)
 	}
 	want := []Filesystem{
-		{Mount: "/", Device: "/dev/vda1", Type: "ext4", TotalBytes: 1000 * 1024, UsedBytes: 600 * 1024, FreeBytes: 300 * 1024},
+		{Mount: "/", Device: "/dev/vda1", Type: "ext4", TotalBytes: 1000 * 1024, UsedBytes: 600 * 1024, FreeBytes: 300 * 1024,
+			InodesTotal: 100, InodesUsed: 75, InodesFree: 25},
 		{Mount: "/mnt/my data", Device: "/dev/vdb1", Type: "xfs", TotalBytes: 10 * 4096, UsedBytes: 0, FreeBytes: 10 * 4096},
 	}
 	if len(u.Filesystems) != len(want) || u.Filesystems[0] != want[0] || u.Filesystems[1] != want[1] {
@@ -107,5 +110,26 @@ func TestStatfsReadsARealFolder(t *testing.T) {
 	st, err := NewSource().Statfs(t.TempDir())
 	if err != nil || st.BlockSize == 0 || st.Blocks == 0 {
 		t.Fatalf("%+v, %v", st, err)
+	}
+}
+
+func TestInodeFieldsAreOmittedWithoutAnInodeCount(t *testing.T) {
+	// The second example mount has no inode count, so its inode fields stay empty instead of reporting 0 %.
+	s := fixture(t, map[string]string{"self/mounts": mounts})
+	u, err := s.Read(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	b, err := json.Marshal(u.Filesystems[1])
+	if err != nil || strings.Contains(string(b), "inodes") {
+		t.Fatalf("json %s, err %v", b, err)
+	}
+	b, _ = json.Marshal(u.Filesystems[0])
+	if !strings.Contains(string(b), `"inodes_total":100`) || !strings.Contains(string(b), `"inodes_used":75`) {
+		t.Fatalf("json %s lacks the inode fields", b)
+	}
+	var old Filesystem
+	if err := json.Unmarshal([]byte(`{"mount":"/","total_bytes":1}`), &old); err != nil || old.InodesTotal != 0 {
+		t.Fatalf("an answer of an older service must still decode: %+v, %v", old, err)
 	}
 }

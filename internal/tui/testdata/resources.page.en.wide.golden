@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   Logs  (Alerts)                                                                                                       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                            [ e change ]
+  The host service measures every 10 seconds. A level applies only after a value stayed beyond its threshold for the    
+  time in Held for, and ends after it stayed below as long, so a short peak does not alarm. Critical goes to the        
+  channels of the host at once, a warning through their collection (it may wait a few minutes), and a message tells when
+  a situation ends. enter changes the marked row with sudo.                                                             
+                                                                                                                        
+  WATCHED                WARNING  CRITICAL  HELD FOR                                                                    
+  ──────────────────────────────────────────────────                                                                    
+> Disk space                85 %      95 %        5m                                                                    
+  Inodes                    85 %      95 %        5m                                                                    
+  Memory with swap          90 %      95 %       10m                                                                    
+  CPU load                  1.5x        2x       15m                                                                    
+  Disk forecast     under 7 days         -         -                                                                    
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+╭─ Disk space ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ The used share of every file system, each on its own, such as /srv. A full disk stops databases and containers from  │
+│ writing. Warning and critical each apply once the share stayed at or above the threshold for the time held.          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+enter change  / search  m menu  R reload  q quit  ? help  k actions                                      ↑/↓ choose  1/5

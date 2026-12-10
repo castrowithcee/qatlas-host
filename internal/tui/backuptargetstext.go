@@ -11,6 +11,12 @@ const (
 	textBkEmpty              kittui.TextID = "bk.empty"
 	textColBkKind            kittui.TextID = "bk.colkind"
 	textColBkRepo            kittui.TextID = "bk.colrepo"
+	textColBkTool            kittui.TextID = "bk.coltool"
+	textFieldBkTool          kittui.TextID = "bk.fieldtool"
+	textHintBkTool           kittui.TextID = "bk.hinttool"
+	textBkToolRestic         kittui.TextID = "bk.toolrestic"
+	textBkToolBorg           kittui.TextID = "bk.toolborg"
+	textProblemBkBorgKind    kittui.TextID = "bk.problemborgkind"
 	textColBkLogin           kittui.TextID = "bk.collogin"
 	textBkKindLocal          kittui.TextID = "bk.kindlocal"
 	textBkKindSFTP           kittui.TextID = "bk.kindsftp"
@@ -89,14 +95,14 @@ var backupTexts = map[kittui.TextID][2]string{
 		"Backups",
 	},
 	textBkExplain: {
-		"The backups of this host go to these targets with restic. Setting up a target creates its repository there " +
+		"The backups of this host go to these targets, each with restic or borg. Setting up a target creates its repository there " +
 			"and shows its key once: keep the key off this host, or the backups cannot be read once the host is lost. The list holds " +
-			"no secret; the key and the access to each target are encrypted on this host with systemd-creds. restic must be " +
-			"installed: sudo qhost software install restic --confirm.",
-		"Die Backups dieses Hosts gehen mit restic an diese Ziele. Beim Einrichten eines Ziels entsteht dort sein " +
+			"no secret; the key and the access to each target are encrypted on this host with systemd-creds. The tool of the " +
+			"target must be installed: sudo qhost software install restic --confirm, or borg instead of restic.",
+		"Die Backups dieses Hosts gehen an diese Ziele, je mit restic oder borg. Beim Einrichten eines Ziels entsteht dort sein " +
 			"Repository, und sein Schlüssel erscheint einmal: Verwahre ihn außerhalb dieses Hosts, sonst lassen sich die Backups " +
 			"nach dem Verlust des Hosts nicht mehr lesen. Die Liste enthält kein Geheimnis. Schlüssel und Zugang jedes Ziels " +
-			"liegen auf diesem Host mit systemd-creds verschlüsselt. restic muss installiert sein: sudo qhost software install restic --confirm.",
+			"liegen auf diesem Host mit systemd-creds verschlüsselt. Das Werkzeug des Ziels muss installiert sein: sudo qhost software install restic --confirm, oder borg statt restic.",
 	},
 	textBkReading: {
 		"Reading the targets…",
@@ -117,6 +123,26 @@ var backupTexts = map[kittui.TextID][2]string{
 	textColBkRepo: {
 		"Repository",
 		"Repository",
+	},
+	textColBkTool: {
+		"Tool",
+		"Werkzeug",
+	},
+	textFieldBkTool: {
+		"Tool",
+		"Werkzeug",
+	},
+	textHintBkTool: {
+		"restic works with every kind. borg works with a folder or an SFTP server; an SFTP server then needs borg " +
+			"installed (borg serve). left and right change it.",
+		"restic geht mit jeder Art. borg geht mit einem Ordner oder einem SFTP-Server; der SFTP-Server braucht dann " +
+			"borg (borg serve). Links und rechts wechseln es.",
+	},
+	textBkToolRestic: {"restic", "restic"},
+	textBkToolBorg:   {"borg", "borg"},
+	textProblemBkBorgKind: {
+		"borg cannot keep a repository on an S3 bucket or a REST server. Choose restic or another kind.",
+		"borg kann kein Repository in einem S3-Bucket oder auf einem REST-Server ablegen. Wähle restic oder eine andere Art.",
 	},
 	textColBkLogin: {
 		"Login",
@@ -211,9 +237,9 @@ var backupTexts = map[kittui.TextID][2]string{
 		"Backup-Ziel %s",
 	},
 	textLeadBkAccess: {
-		"Where restic keeps the repository and how this host logs in. Secret fields are never shown; they are " +
+		"Where the tool keeps the repository and how this host logs in. Secret fields are never shown; they are " +
 			"encrypted on this host and never written in plain text.",
-		"Wo restic das Repository ablegt und wie sich dieser Host anmeldet. Geheime Felder werden nie angezeigt, " +
+		"Wo das Werkzeug das Repository ablegt und wie sich dieser Host anmeldet. Geheime Felder werden nie angezeigt, " +
 			"auf diesem Host verschlüsselt und nie im Klartext gespeichert.",
 	},
 	textFieldBkFolder: {
@@ -353,9 +379,9 @@ var backupTexts = map[kittui.TextID][2]string{
 		"Das ist nicht die letzte Gruppe des Schlüssels. Prüfe, was du gesichert hast.",
 	},
 	textAskBkAdd: {
-		"Set up the backup target %s at %s: create the restic repository there and keep its key and access " +
+		"Set up the backup target %s at %s: create the %s repository there and keep its key and access " +
 			"encrypted on this host.",
-		"Das Backup-Ziel %s unter %s einrichten: dort das restic-Repository anlegen und Schlüssel und Zugang " +
+		"Das Backup-Ziel %s unter %s einrichten: dort das %s-Repository anlegen und Schlüssel und Zugang " +
 			"verschlüsselt auf diesem Host ablegen.",
 	},
 	textAskBkCheck: {

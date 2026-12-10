@@ -111,7 +111,7 @@ func (m *Model) overviewData() ovData {
 		rows = buildRows(m.snap)
 	}
 	var d ovData
-	for _, build := range []func(rows []stackRow, read bool) (ovSection, bool){m.hostSection, m.monitoringSection, m.deploymentSection} {
+	for _, build := range []func(rows []stackRow, read bool) (ovSection, bool){m.hostSection, m.securitySection, m.monitoringSection, m.netShowSection, m.deploymentSection} {
 		if s, ok := build(rows, read); ok {
 			d.sections = append(d.sections, s)
 		}
@@ -319,4 +319,27 @@ func (m *Model) overviewRunLines() []ovLine {
 			tone: tone, stack: stackRef{r.engine, r.stack}, area: areaRuns})
 	}
 	return out
+}
+
+// securitySection is the number of open findings of the assessment by urgency, with a line that says so while the checks
+// that need root did not run. It is left out until the assessment was read. A line opens the Assessment page.
+func (m *Model) securitySection(_ []stackRow, _ bool) (ovSection, bool) {
+	a := &m.sec.as
+	if !a.read {
+		return ovSection{}, false
+	}
+	t, o := m.text, a.rep.Open
+	line := func(key string, label kittui.TextID, n int, tone kittui.TextStyle) ovLine {
+		if n == 0 {
+			tone = kittui.StyleText
+		}
+		return ovLine{key: key, label: t.Lookup(label), word: strconv.Itoa(n), tone: tone, area: areaSecurity}
+	}
+	lines := []ovLine{line("sec:critical", textOvAsCritical, o.Critical, kittui.StyleFail), line("sec:important", textOvAsImportant, o.Important, kittui.StyleWarn),
+		line("sec:note", textOvAsNote, o.Note, kittui.StyleHint)}
+	if !a.rep.CheckedWithRoot {
+		lines = append(lines, ovLine{key: "sec:root", label: t.Lookup(textOvAsNotChecked), word: m.styles.Glyph(kittui.GlyphWarning) + " " + t.Lookup(textOvAsRootHint),
+			tone: kittui.StyleWarn, area: areaSecurity})
+	}
+	return ovSection{area: areaSecurity, title: textAreaSecurity, groups: []ovGroup{{rank: rankCards, kind: ovLines, lines: lines}}}, true
 }

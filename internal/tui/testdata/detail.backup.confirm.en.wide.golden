@@ -1,5 +1,5 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software  [▤ Deployment]  ⚙ Platform                 
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
    Overview   Update rules   ▸Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -19,16 +19,16 @@
                          ╭──║                                                              ║───────────────────────────╮
   Command                │ p║ A commit with the new settings is created in the stack       ║                           │
                          ╰──║ repository and pushed to its remote. The backup acts on the  ║───────────────────────────╯
-                         ╔══║ next update.                                                 ║═══════════════════════════╗
-> Keep (number)          ║ 4║ backup.retention.keep: 3 -> 4                                ║                           ║
-                         ╚══║                                                              ║═══════════════════════════╝
-                         the║ [ yes, do it ]  [ enter cancel ]                             ║ set                        
-                         ╭──║ y yes, do it  n/esc/enter cancel                             ║───────────────────────────╮
-  Maximum age (days)     │ 3╚══════════════════════════════════════════════════════════════╝                           │
+                         ╭──║ next update, the setting for another database on the next    ║───────────────────────────╮
+  Other database         │ n║ regular backup.                                              ║                         ▾ │
+                         ╰──║ backup.retention.keep: 3 -> 4                                ║───────────────────────────╯
+                         ╔══║                                                              ║═══════════════════════════╗
+> Keep (number)          ║ 4║ [ yes, do it ]  [ enter cancel ]                             ║                           ║
+                         ╚══║ y yes, do it  n/esc/enter cancel                             ║═══════════════════════════╝
+                         the╚══════════════════════════════════════════════════════════════╝ set                        
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Maximum age (days)     │ 30                                                                                          │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

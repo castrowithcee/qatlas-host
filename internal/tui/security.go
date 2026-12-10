@@ -3,6 +3,7 @@ package tui
 import (
 	"bytes"
 	"encoding/json"
+	"strconv"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -13,8 +14,9 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-// areaSecurity holds what protects the host from the outside: SSH (how people may log in, and the button that allows keys
-// only), the firewall and the unusual activity the security watch found. It stands between Host and Network.
+// areaSecurity holds what protects the host from the outside: the assessment, SSH (how people may log in, and the
+// button that allows keys only), the firewall and the unusual activity the security watch found. It stands between Host
+// and Network.
 const areaSecurity kittui.AreaID = "security"
 
 // sshRevertAfter is the time to log in anew and confirm before the root helper takes the hardening back.
@@ -31,8 +33,9 @@ const (
 
 // securityTabs are the sub-tabs of the area.
 func securityTabs() []kittui.Tab {
-	return []kittui.Tab{{ID: kittui.TabID(secSSH), Title: textPageSSH}, {ID: kittui.TabID(secFirewall), Title: textPageFirewall},
-		{ID: kittui.TabID(secAnomalies), Title: textPageAnomalies}}
+	return []kittui.Tab{{ID: kittui.TabID(secAssess), Title: textPageAssess}, {ID: kittui.TabID(secSSH), Title: textPageSSH},
+		{ID: kittui.TabID(secFirewall), Title: textPageFirewall}, {ID: kittui.TabID(secAnomalies), Title: textPageAnomalies},
+		{ID: kittui.TabID(secSetup), Title: textPageFirstSetup}}
 }
 
 // securityState is what the area holds: the page shown, the settings read as root, once read, and the firewall.
@@ -42,12 +45,15 @@ type securityState struct {
 	read    bool
 	reading bool
 	fw      firewallState
+	as      assessState
 	an      anomalyState
+	port    sshPortState
+	setup   setupState
 }
 
 // securityTab is the page of a sub-tab; an unknown tab leaves the page shown.
 func (m *Model) securityTab(tab kittui.TabID) securityPage {
-	if p := securityPage(tab); p == secSSH || p == secFirewall || p == secAnomalies {
+	if p := securityPage(tab); p == secAssess || p == secSSH || p == secFirewall || p == secAnomalies || p == secSetup {
 		return p
 	}
 	return m.sec.page
@@ -63,10 +69,14 @@ func (m *Model) selectSecurityTab(tab kittui.TabID) tea.Cmd {
 // readSecurity reads the page shown again, as on R.
 func (m *Model) readSecurity() tea.Cmd {
 	switch m.sec.page {
+	case secAssess:
+		return m.reloadAssess()
 	case secFirewall:
 		return m.reloadFirewall()
 	case secAnomalies:
 		return m.readAnomalies()
+	case secSetup:
+		return m.readFirstSetup()
 	}
 	return m.readSSH()
 }
@@ -75,10 +85,17 @@ func (m *Model) readSecurity() tea.Cmd {
 // own (once a way to run commands is there), any other waits for R, which asks for the sudo password.
 func (m *Model) showSecurity() tea.Cmd {
 	switch {
+	case m.sec.page == secAssess:
+		return m.showAssess()
 	case m.sec.page == secFirewall:
 		return m.showFirewall()
 	case m.sec.page == secAnomalies:
 		return m.showAnomalies()
+	case m.sec.page == secSetup:
+		if m.sec.setup.read {
+			return nil
+		}
+		return m.readFirstSetup()
 	case m.euid() == 0 && m.root.run != nil && !m.sec.read:
 		return m.readSSH()
 	}
@@ -95,10 +112,17 @@ func (m *Model) readSSH() tea.Cmd {
 	return m.runHost(HostRequest{Args: []string{"host", "ssh", "--output", "json"}}, func(out []byte, err error) tea.Cmd {
 		s.reading = false
 		var v struct {
-			Password string `json:"password_authentication"`
-			Kbd      string `json:"kbd_interactive_authentication"`
-			Root     string `json:"permit_root_login"`
-			Pubkey   string `json:"pubkey_authentication"`
+			Password string   `json:"password_authentication"`
+			Kbd      string   `json:"kbd_interactive_authentication"`
+			Root     string   `json:"permit_root_login"`
+			Pubkey   string   `json:"pubkey_authentication"`
+			Ports    []string `json:"ports"`
+			Changed  bool     `json:"port_changed"`
+			Suggest  int      `json:"suggested_port"`
+			UFWLeads bool     `json:"ufw_leads"`
+			Login    int      `json:"login_port"`
+			TrialID  string   `json:"port_trial_id"`
+			Trial    int      `json:"port_trial"`
 		}
 		if err != nil || json.Unmarshal(bytes.TrimSpace(out), &v) != nil {
 			m.hostFailed(out, err, false)
@@ -106,8 +130,14 @@ func (m *Model) readSSH() tea.Cmd {
 		}
 		s.eff = hostadmin.SSHEffective{PasswordAuthentication: v.Password, KbdInteractiveAuthentication: v.Kbd,
 			PermitRootLogin: v.Root, PubkeyAuthentication: v.Pubkey}
+		s.port = sshPortState{changed: v.Changed, suggested: v.Suggest, ufwLeads: v.UFWLeads, loginPort: v.Login, trialID: v.TrialID, trial: v.Trial}
+		for _, p := range v.Ports {
+			if n, err := strconv.Atoi(p); err == nil {
+				s.port.ports = append(s.port.ports, n)
+			}
+		}
 		s.read = true
-		return nil
+		return m.readRevert()
 	})
 }
 
@@ -119,10 +149,14 @@ func (m *Model) sshHardenable() bool {
 // securityView draws the SSH settings and what the button does.
 func (m *Model) securityView(width, height int) string {
 	switch m.sec.page {
+	case secAssess:
+		return m.assessView(width, height)
 	case secFirewall:
 		return m.firewallView(width, height)
 	case secAnomalies:
 		return m.anomaliesView(width, height)
+	case secSetup:
+		return m.fsView(width, height)
 	}
 	t, s := m.text, m.sec
 	state, style := t.Lookup(textSecNotRead), kittui.StyleWarn
@@ -156,19 +190,31 @@ func (m *Model) securityView(width, height int) string {
 	if m.euid() != 0 && !s.read && !s.reading {
 		explain = append(explain, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textSecNeedRoot), width)...)
 	}
+	if s.read {
+		lines = append(append(lines, ""), m.sshPortLines(width)...)
+	}
 	lines = append(append(lines, ""), explain...)
 	return strings.Join(lines[:min(len(lines), height)], "\n")
 }
 
 // securityHints are the keys of the area: the hardening, while it is offered.
 func (m *Model) securityHints() []kittui.Hint {
-	if m.sec.page == secFirewall {
+	switch m.sec.page {
+	case secAssess:
+		return m.assessHints()
+	case secFirewall:
 		return m.firewallHints()
+	case secSetup:
+		return m.fsHints()
 	}
-	if !m.sshHardenable() {
-		return nil
+	var hints []kittui.Hint
+	if m.sshHardenable() {
+		hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeySSHHarden, Priority: 3})
 	}
-	return []kittui.Hint{{Action: actEdit, Label: textKeySSHHarden, Priority: 3}}
+	if m.sshPortOffered() {
+		hints = append(hints, kittui.Hint{Action: actAdd, Label: m.sshPortLabel(), Priority: 3})
+	}
+	return hints
 }
 
 func (m *Model) securityFooter(common, nav []kittui.Hint) []kittui.Hint {
@@ -179,28 +225,45 @@ func (m *Model) securityFooter(common, nav []kittui.Hint) []kittui.Hint {
 }
 
 func (m *Model) securityBarActions() []kittui.BarAction {
-	if m.sec.page == secAnomalies {
+	switch m.sec.page {
+	case secAssess:
+		return m.assessBarActions()
+	case secAnomalies:
 		if m.knownOffered() {
 			return []kittui.BarAction{barButton(actKnown, textKeyKnown)}
 		}
 		return nil
-	}
-	if m.sec.page == secFirewall {
+	case secFirewall:
 		return m.firewallBarActions()
+	case secSetup:
+		return m.fsBarActions()
 	}
-	if !m.sshHardenable() {
-		return nil
+	var out []kittui.BarAction
+	if m.sshHardenable() {
+		out = append(out, barButton(actEdit, textKeySSHHarden))
 	}
-	return []kittui.BarAction{barButton(actEdit, textKeySSHHarden)}
+	if m.sshPortOffered() {
+		out = append(out, barButton(actAdd, m.sshPortLabel()))
+	}
+	return out
 }
 
 // securityAction is e in the area, the hardening; nil for another key.
 func (m *Model) securityAction(id kittui.ActionID) func() tea.Cmd {
-	if id == actKnown && m.sec.page == secAnomalies {
-		return m.askKnown
-	}
-	if m.sec.page == secFirewall {
+	switch m.sec.page {
+	case secAssess:
+		return m.assessAction(id)
+	case secAnomalies:
+		if id == actKnown {
+			return m.askKnown
+		}
+	case secFirewall:
 		return m.firewallAction(id)
+	case secSetup:
+		return m.fsAction(id)
+	}
+	if id == actAdd && m.sshPortOffered() {
+		return m.sshPortAction
 	}
 	if id != actEdit || !m.sshHardenable() {
 		return nil
@@ -208,15 +271,20 @@ func (m *Model) securityAction(id kittui.ActionID) func() tea.Cmd {
 	return m.askSSHHarden
 }
 
+// sshHardenLead names the file the hardening writes and its settings.
+func (m *Model) sshHardenLead() []kittui.DialogLine {
+	lead := []kittui.DialogLine{{Text: m.text.Lookup(textAskSSHFile, hostchange.SSHDropIn)}}
+	for _, l := range []string{"PasswordAuthentication no", "KbdInteractiveAuthentication no", "PermitRootLogin no", "PubkeyAuthentication yes"} {
+		lead = append(lead, kittui.DialogLine{Prefix: "  ", Text: l, Style: kittui.StyleHint})
+	}
+	return lead
+}
+
 // askSSHHarden asks to harden SSH. The question says what is written and that the change is taken back unless a new
 // login confirms it, since a wrong key setup would lock everyone out.
 func (m *Model) askSSHHarden() tea.Cmd {
 	t := m.text
-	lead := []kittui.DialogLine{{Text: t.Lookup(textAskSSHFile, hostchange.SSHDropIn)}}
-	for _, l := range []string{"PasswordAuthentication no", "KbdInteractiveAuthentication no", "PermitRootLogin no", "PubkeyAuthentication yes"} {
-		lead = append(lead, kittui.DialogLine{Prefix: "  ", Text: l, Style: kittui.StyleHint})
-	}
-	lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskSSHBack, sshRevertAfter), Style: kittui.StyleWarn})
+	lead := append(m.sshHardenLead(), kittui.DialogLine{Text: t.Lookup(textAskSSHBack, sshRevertAfter), Style: kittui.StyleWarn})
 	m.askHost(hostAsk{id: hostchange.ActionSSHHarden, question: t.Lookup(textAskSSH), lead: lead, revertAfter: sshRevertAfter,
 		then: func(bool) tea.Cmd { return tea.Batch(m.readSSH(), m.readRevert()) }}, nil)
 	return nil

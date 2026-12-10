@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ▤ Deployment   ⚙ Platform                 
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Platform     
+  (Recipes)  Routes                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Settings of Test tool                                                                                                 
                                                                                                                         
@@ -16,7 +17,6 @@ is never shown: leave its field empty to keep what the vault holds.
            ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
   Token    │ empty                                                                                                     │
            ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

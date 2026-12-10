@@ -30,10 +30,18 @@ const (
 	fieldFwClose  = "close"
 )
 
-// firewallLed says qhost leads the firewall it read: ufw, and qhost may change it.
+// firewallLed says qhost leads the firewall it read: ufw or firewalld, and qhost may change it.
 func (m *Model) firewallLed() bool {
 	r := m.sec.fw.rep
-	return m.sec.fw.read && r.Kind == firewall.KindUFW && r.Control == firewall.ControlCanLead
+	return m.sec.fw.read && (r.Kind == firewall.KindUFW || r.Kind == firewall.KindFirewalld) && r.Control == firewall.ControlCanLead
+}
+
+// firewallLead is the lead of the form that opens or closes a port, in the words of the firewall that qhost leads.
+func (m *Model) firewallLead(ufw, firewalld kittui.TextID) kittui.TextID {
+	if m.sec.fw.rep.Kind == firewall.KindFirewalld {
+		return firewalld
+	}
+	return ufw
 }
 
 // closablePorts are the ports of the report the firewall lets through for a host program or without any, one per
@@ -63,6 +71,9 @@ func (m *Model) firewallHints() []kittui.Hint {
 	if len(m.closablePorts()) > 0 {
 		hints = append(hints, kittui.Hint{Action: actRemove, Label: textKeyFwClose, Priority: 3})
 	}
+	if m.containersOffered() {
+		hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeyFwContainers, Priority: 3})
+	}
 	return hints
 }
 
@@ -89,6 +100,10 @@ func (m *Model) firewallAction(id kittui.ActionID) func() tea.Cmd {
 		if len(m.closablePorts()) > 0 {
 			return func() tea.Cmd { return m.openForm(m.firewallCloseForm()) }
 		}
+	case actEdit:
+		if m.containersOffered() {
+			return m.askContainers
+		}
 	}
 	return nil
 }
@@ -101,7 +116,7 @@ func (m *Model) firewallOpenForm() *settingsForm {
 		textField(fieldFwReason, textFieldFwReason, textHintFwReason, ""),
 	})
 	if f != nil {
-		f.form.SetLead(textLeadFwOpen)
+		f.form.SetLead(m.firewallLead(textLeadFwOpen, textLeadFwOpenFirewalld))
 	}
 	return f
 }
@@ -119,7 +134,7 @@ func (m *Model) firewallCloseForm() *settingsForm {
 		{ID: fieldFwClose, Kind: kittui.FieldChoice, Label: textFieldFwClose, Hint: textHintFwClose, Choices: choices},
 	})
 	if f != nil {
-		f.form.SetLead(textLeadFwClose)
+		f.form.SetLead(m.firewallLead(textLeadFwClose, textLeadFwCloseFirewalld))
 	}
 	return f
 }
@@ -147,7 +162,7 @@ func (m *Model) submitFirewall(f *settingsForm, v map[kittui.FieldID]kittui.Form
 			f.problems(m.bad(fieldFwPort, textProblemFwPort))
 			return nil
 		}
-		a = hostAsk{id: hostchange.ActionFirewallOpen, args: []string{port, proto, reason}, question: t.Lookup(textAskFwOpen, port, proto, reason)}
+		a = hostAsk{id: hostchange.ActionFirewallOpen, args: []string{port, proto, reason}, question: t.Lookup(textAskFwOpen, port, proto, string(m.sec.fw.rep.Kind), reason)}
 		// The action checks the reason; its refusal belongs to the field.
 		if _, refusal := m.planHost(a); refusal != "" {
 			f.problems(kittui.FormProblem{Field: fieldFwReason, Cause: refusal, NextStep: t.Lookup(textFormFix)})
@@ -157,7 +172,7 @@ func (m *Model) submitFirewall(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitFirewallReason(f, v)
 	default:
 		port, proto, _ := strings.Cut(string(v[fieldFwClose].Choice), "/")
-		a = hostAsk{id: hostchange.ActionFirewallClose, args: []string{port, proto}, danger: true, question: t.Lookup(textAskFwClose, port, proto)}
+		a = hostAsk{id: hostchange.ActionFirewallClose, args: []string{port, proto}, danger: true, question: t.Lookup(textAskFwClose, port, proto, string(m.sec.fw.rep.Kind))}
 	}
 	a.then = m.firewallDone
 	if m.askHost(a, f) {

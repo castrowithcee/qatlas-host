@@ -1,0 +1,32 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht Host[Sicherheit]Backups Überwachung +4›     
+  ‹+1 SSH Firewall Auffälligkeiten(Ersteinrichtung)     
+────────────────────────────────────────────────────────
+                                   [ enter Port ändern ]
+╭─ Ersteinrichtung ────────────────────────────────────╮
+│ Administrator mit SSH-Schlüssel: demo-admin          │
+│ Anmeldung mit dem Schlüssel getestet: erledigt       │
+│ SSH: nur Schlüssel, keine Anmeldung als root: erledi │
+│ Passwort von root gesperrt: erledigt                 │
+│ SSH-Port (optional): 22                              │
+╰──────────────────────────────────────────────────────╯
+                                                        
+  Nächster Schritt                                      
+                                                        
+  Die Ersteinrichtung ist erledigt: Du meldest dich als 
+  demo-admin mit deinem Schlüssel an, root und          
+  Anmeldungen mit Passwort sind aus.                    
+                                                        
+  Optional: SSH von Port 22 auf einen anderen Port      
+  legen. Das hält Bots fern, die nur Port 22 probieren. 
+                                                        
+  Eine Firewall deines Anbieters, etwa in seinem        
+  Webpanel, liegt außerhalb dieses Hosts, und qhost kann
+  sie weder sehen noch ändern: Gib den neuen Port auch  
+  dort frei, bevor du dich darüber anmeldest, sonst     
+  scheitert die Anmeldung, und die Änderung wird nach   
+  ihrer Frist zurückgenommen.                           
+                                                        
+                                                        
+                                                        
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     

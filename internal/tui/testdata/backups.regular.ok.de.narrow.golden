@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+  Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
+   Ziele  (Regelmäßiges Backup)                                                 
+────────────────────────────────────────────────────────────────────────────────
+                         [ D ausschalten ] [ B jetzt sichern ] [ E einschalten ]
+╭─ Regelmäßiges Backup ──────────────────────────────────────── eingeschaltet ─╮
+│ Ziel: disk (restic)                                                          │
+│ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                       │
+│ Letzter Lauf: gut beendet um 2026-03-04 01:00, Dauer 12m34s, gelesen 48.0    │
+│ GiB, davon neue Daten 312.0 MiB                                              │
+│ Wöchentliche Prüfung: gut beendet um 2026-03-03 06:00, Dauer 1m35s. Sie las  │
+│ 5% der Daten und stellte 5 von 5 zufälligen Dateien unversehrt wieder her.   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                
+  Stände, wie der letzte Lauf sie sah, um 2026-03-04 01:00                      
+  Umfang, Ausnahmen und Aufbewahrung (zunächst 7 tägliche, 4 wöchentliche und 12
+  monatliche Stände) ändern sich mit: sudo qhost backup settings --help.        
+  STAND     ZEIT              GRÖßE     NEUE DATEN                              
+  ────────────────────────────────────────────────                              
+> a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                               
+  e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                 
+  c9d0e1f2  2026-03-02 01:00  -         -                                       
+                                                                                
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen

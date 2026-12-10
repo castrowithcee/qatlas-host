@@ -13,19 +13,24 @@ import (
 const (
 	// HostSettingsFile is the file of the channels of the host in the state directory of the host service.
 	HostSettingsFile = "notify-channels.json"
-	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event and
-	// number 2 no change-taken-back and number 3 no oom-killed, service-failed and service-recovered and number 4 none of the
-	// security events; all are still read, see upgradeHostDoc, and only the newest is written.
-	hostSettingsSchema = 5
+	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event,
+	// number 2 no change-taken-back, number 3 no oom-killed, service-failed and service-recovered, number 4 none of
+	// the security events, number 5 no backup events, number 6 no resource events and number 7 no security-alert,
+	// security-finding and report setting and number 8 no backup-check-failed; all are still read, see upgradeHostDoc, and only the newest is written.
+	hostSettingsSchema = 9
 )
 
-var hostFileOlder = []int{1, 2, 3, 4}
+var hostFileOlder = []int{1, 2, 3, 4, 5, 6, 7, 8}
 
 // The events each format added to the channels of the host.
 var (
 	format3Events = []string{EventChangeTakenBack}
 	format4Events = []string{EventOOMKilled, EventServiceFailed, EventServiceRecovered}
 	format5Events = []string{EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened}
+	format6Events = []string{EventBackupFailed, EventBackupDone}
+	format7Events = []string{EventResourceWarning, EventResourceCritical, EventResourceResolved}
+	format8Events = []string{EventSecurityAlert, EventSecurityFinding}
+	format9Events = []string{EventBackupCheckFailed}
 )
 
 // OpenHostSettings prepares the file of the channels of the host in stateDir. A channel of the host has the
@@ -81,6 +86,28 @@ func upgradeHostDoc(d settingsDoc) settingsDoc {
 	had = append(had, format4Events...)
 	if d.Schema == 4 {
 		d.Channels, d.Schema = withHostEvents(d.Channels, had, format5Events...), 5
+	}
+	had = append(had, format5Events...)
+	if d.Schema == 5 {
+		d.Channels, d.Schema = withHostEvents(d.Channels, had, format6Events...), 6
+	}
+	had = append(had, format6Events...)
+	if d.Schema == 6 {
+		d.Channels, d.Schema = withHostEvents(d.Channels, had, format7Events...), 7
+	}
+	had = append(had, format7Events...)
+	if d.Schema == 7 {
+		d.Channels, d.Schema = withHostEvents(d.Channels, had, format8Events...), 8
+	}
+	had = append(had, format8Events...)
+	if d.Schema == 8 {
+		d.Channels, d.Schema = withHostEvents(d.Channels, had, format9Events...), 9
+	}
+	// A channel without the setting, which is every one of an older format, gets the default.
+	for i := range d.Channels {
+		if d.Channels[i].Report == "" {
+			d.Channels[i].Report = ReportWeekly
+		}
 	}
 	return d
 }

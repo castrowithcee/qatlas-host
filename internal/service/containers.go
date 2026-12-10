@@ -99,7 +99,9 @@ func labelList(v string) []string {
 	return out
 }
 
-func registerContainerCommands(r *control.Registry, repo *repoService, eng *sourceSet, secrets *secretBook, d Docker, engine string, wait time.Duration, log *slog.Logger) (*containerService, error) {
+// registerContainerCommands registers the commands on the containers of the engine and the dumps of their databases.
+func registerContainerCommands(r *control.Registry, repo *repoService, eng *sourceSet, secrets *secretBook, d Docker, cfg Config, log *slog.Logger) (*containerService, error) {
+	engine, wait := cfg.Engine, cfg.ContainerWait
 	if wait <= 0 {
 		wait = containerReadyWait
 	}
@@ -124,7 +126,7 @@ func registerContainerCommands(r *control.Registry, repo *repoService, eng *sour
 	if err := registerCheckSuggest(r, eng, d, engine); err != nil {
 		return nil, err
 	}
-	return s, nil
+	return s, registerDumpCommand(r, s, cfg.DumpExec, cfg.StateDir, cfg.Backups)
 }
 
 // stackDirs maps the names of the stacks that own their name to their folders; onStack sees every stack of

@@ -4,8 +4,8 @@
 // Default registers the production actions: the user actions of users.go, the folder action of folder.go and
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
 // actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the ban
-// action of fail2ban.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go and
-// the backup target actions of backup_targets.go.
+// action of fail2ban.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go, the backup target
+// actions of backup_targets.go and the actions of the WireGuard hub in vpn_hub.go.
 package hostchange
 
 import (
@@ -253,7 +253,11 @@ func (r *Registry) Describe(id string, args []string, secret []byte) (Plan, erro
 }
 
 // Default is the registry of the production actions.
-func Default() *Registry {
+func Default() *Registry { return DefaultWithFirewall(DefaultFirewallHost()) }
+
+// DefaultWithFirewall is Default with the firewall actions reading fw, so that tests of a whole interface do not plan
+// on the firewall of the machine they run on.
+func DefaultWithFirewall(fw FirewallHost) *Registry {
 	r := NewRegistry()
 	for _, register := range []func(*Registry) error{
 		func(r *Registry) error { return RegisterUserActions(r, DefaultUserHost()) },
@@ -271,12 +275,17 @@ func Default() *Registry {
 		registerRebootAction,
 		func(r *Registry) error { return RegisterAutoUpdateActions(r, DefaultAutoHost()) },
 		func(r *Registry) error { return RegisterSSHActions(r, DefaultSSHHost()) },
-		func(r *Registry) error { return RegisterFirewallActions(r, DefaultFirewallHost()) },
-		func(r *Registry) error { return RegisterFirewallReasonActions(r, DefaultFirewallHost()) },
+		func(r *Registry) error { return RegisterFirewallActions(r, fw) },
+		func(r *Registry) error { return RegisterFirewallReasonActions(r, fw) },
 		func(r *Registry) error {
-			return RegisterFirewallTakeoverActions(r, TakeoverHost{FirewallHost: DefaultFirewallHost()})
+			return RegisterFirewallTakeoverActions(r, TakeoverHost{FirewallHost: fw})
 		},
+		func(r *Registry) error { return RegisterSecurityActions(r, DefaultSecurityHost()) },
 		registerBackupActions,
+		func(r *Registry) error { return RegisterVPNActions(r, DefaultVPNHost()) },
+		RegisterNetworkActions,
+		func(r *Registry) error { return RegisterFirewallFromActions(r, fw) },
+		RegisterRouteActions,
 	} {
 		if err := register(r); err != nil {
 			panic(err)

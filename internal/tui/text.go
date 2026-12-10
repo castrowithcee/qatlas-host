@@ -214,8 +214,8 @@ const (
 
 func catalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), controlEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), controlGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), controlEnglish(), routesEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), controlGerman(), routesGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -290,8 +290,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], mergeGerman())
 	maps.Copy(c[i18n.English], hookEnglish())
 	maps.Copy(c[i18n.German], hookGerman())
-	maps.Copy(c[i18n.English], joinTexts(hostBackupsEnglish(), scheduleEnglish(), storageEnglish(), areasEnglish(), revertEnglish(), securityEnglish(), firewallEnglish(), firewallPortsEnglish(), firewallReasonEnglish(), backupTargetsEnglish(), logsEnglish(), anomaliesEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(hostBackupsGerman(), scheduleGerman(), storageGerman(), areasGerman(), revertGerman(), securityGerman(), firewallGerman(), firewallPortsGerman(), firewallReasonGerman(), backupTargetsGerman(), logsGerman(), anomaliesGerman()))
+	maps.Copy(c[i18n.English], joinTexts(hostBackupsEnglish(), scheduleEnglish(), storageEnglish(), areasEnglish(), revertEnglish(), securityEnglish(), securitySSHPortEnglish(), firstSetupEnglish(), assessEnglish(), assessFindingsEnglish(), firewallEnglish(), firewallPortsEnglish(), firewallContainersEnglish(), firewallReasonEnglish(), backupTargetsEnglish(), vpnEnglish(), netShowEnglish(), logsEnglish(), anomaliesEnglish(), backupRegularEnglish(), resourcesEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(hostBackupsGerman(), scheduleGerman(), storageGerman(), areasGerman(), revertGerman(), securityGerman(), securitySSHPortGerman(), firstSetupGerman(), assessGerman(), assessFindingsGerman(), firewallGerman(), firewallPortsGerman(), firewallContainersGerman(), firewallReasonGerman(), backupTargetsGerman(), vpnGerman(), netShowGerman(), logsGerman(), anomaliesGerman(), backupRegularGerman(), resourcesGerman()))
 	maps.Copy(c[i18n.English], detailHookEnglish())
 	maps.Copy(c[i18n.German], detailHookGerman())
 	maps.Copy(c[i18n.English], detailGrantEnglish())

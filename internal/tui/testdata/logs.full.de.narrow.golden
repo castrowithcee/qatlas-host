@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Host Sicherheit Backups[Überwachung]Software Deployment Plattform   
+  Übersicht Host Sicherheit Backups[Überwachung]Software Netzwerk Deployment +1›
+  (Logs)  Alarme                                                                
 ────────────────────────────────────────────────────────────────────────────────
                                                 [ N nächste Seite ] [ f Filter ]
   Seite 1 von 2, 2 Einträge passen. Dienst: demo-failing.service, Schwere: alle,
@@ -19,6 +20,5 @@
 │ systemd hat einen Dienst gestartet oder ausgeführt, und er endete mit einem  │
 │ Fehler. Das Ergebnis in der Meldung sagt, wie: exit-code (das Programm brach │
 │ mit Fehler ab), signal (es wurde beendet), timeout (es antwortete nicht      │
-│ rechtzeitig) oder start-limit-hit (es scheiterte wiederholt, und systemd     │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 esc Zusammenfassung  / Suchen  R Neu laden  q Beenden  ? Hilfe  k Aktionen      

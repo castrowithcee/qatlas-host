@@ -28,14 +28,21 @@ const (
 	Window     Kind = "window"
 	Backup     Kind = "backup"
 	HostUpdate Kind = "host-update"
+	// Report is the security report of the host service. It is short, but it must not run during a backup.
+	Report Kind = "report"
 )
 
-var kinds = []Kind{Window, Backup, HostUpdate}
+var kinds = []Kind{Window, Backup, HostUpdate, Report}
 
-// ParseKind returns the kind named s, or false when s is none of them.
+// BackupCheckWait is how long the turn of the weekly check of the backups (ownunits.BackupCheckTurn) waits for the
+// line: the check has no slot in the schedule. The turn announces the kind Backup.
+const BackupCheckWait = 12 * time.Hour
+
+// ParseKind returns the kind of a unit of the system named s, or false when s is none of them. Report is no such
+// kind: only the host service takes it.
 func ParseKind(s string) (Kind, bool) {
 	k := Kind(s)
-	return k, k != Unknown && slices.Contains(kinds, k)
+	return k, k != Unknown && k != Report && slices.Contains(kinds, k)
 }
 
 // DefaultName is the abstract socket name of the line of a host, without the leading '@'.
@@ -129,6 +136,8 @@ func (k Kind) Text() string {
 		return "a backup"
 	case HostUpdate:
 		return "a host update"
+	case Report:
+		return "the security report"
 	}
 	return "another heavy task"
 }

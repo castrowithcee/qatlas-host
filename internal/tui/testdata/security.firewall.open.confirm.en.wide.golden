@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ▤ Deployment   ⚙ Platform                 
->  SSH  (Firewall)  Unusual activity                                                                                    
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+>  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                         [ d close port ] [ n open port ]
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮

@@ -20,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/backup"
 	"github.com/castrowithcee/qatlas-host/internal/compose"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/dbdump"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/eventdrop"
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
@@ -126,7 +127,7 @@ func newDeployRunCommand() *cobra.Command {
 			// The one place the host-wide backup switch enters the service; the file is read at every call.
 			deployer.HostBackupOff = hostBackupOff(backup.HostFilePath, log)
 			cfg.HostBackupOff = deployer.HostBackupOff
-			cfg.Version, cfg.Endpoint, cfg.StateDir, cfg.Deployer, cfg.Backups = version, target.endpoint, target.stateDir, deployer, backups
+			cfg.Version, cfg.Endpoint, cfg.StateDir, cfg.Deployer, cfg.Backups, cfg.DumpExec = version, target.endpoint, target.stateDir, deployer, backups, dbdump.DockerExec(target.stateDir, target.socket)
 			sizes, err := newStackSizes(target, backups, deployer.HostBackupOff, log)
 			if err != nil {
 				return err

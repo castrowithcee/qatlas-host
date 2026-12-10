@@ -13,6 +13,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
+	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
 )
 
@@ -91,7 +92,7 @@ func newHeavyCommand() *cobra.Command {
 		Use:   "hold <kind> [--until <time>]",
 		Short: "Hold the turn of a heavy task until the command ends",
 		Long: "hold is what the unit qhost-heavy-turn@<kind>.service starts, as the user qhost. It takes the host's turn for\n" +
-			"heavy tasks of the kind (window, backup or host-update), so a service of the system that wants and follows\n" +
+			"heavy tasks of the kind (window, backup or host-update; backup-check is a turn of its own with the kind backup), so a service of the system that wants and follows\n" +
 			"the unit starts only when no other heavy task runs. It tells systemd that it is ready as soon as it has the\n" +
 			"turn or the deadline has come, whichever is first, and holds the turn until it receives SIGTERM or SIGINT,\n" +
 			"then gives it back and ends with exit code 0. The deadline is --until, a time such as 2030-01-02T04:00:00Z;\n" +
@@ -99,10 +100,13 @@ func newHeavyCommand() *cobra.Command {
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			kind, ok := heavy.ParseKind(args[0])
-			if !ok {
-				return usageFailure(fmt.Sprintf("unknown kind %q: use window, backup or host-update", args[0]), "Name one of the three kinds.")
-			}
 			var until time.Time
+			if args[0] == ownunits.BackupCheckTurn {
+				kind, ok, until = heavy.Backup, true, time.Now().Add(heavy.BackupCheckWait)
+			}
+			if !ok {
+				return usageFailure(fmt.Sprintf("unknown kind %q: use window, backup, backup-check or host-update", args[0]), "Name one of the four kinds.")
+			}
 			if untilText != "" {
 				var err error
 				if until, err = time.Parse(time.RFC3339, untilText); err != nil {
