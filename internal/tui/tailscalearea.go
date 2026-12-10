@@ -13,8 +13,9 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
-// areaNetwork shows the state of Tailscale on this host. It appears once a client is found and only reads: the
-// sign-in is the command named on the page. It stands between Host and Deployment.
+// areaNetwork shows the hub of the own WireGuard network and the VPN clients on this host. It appears once the hub can
+// be read or a client is found; the sign-in of a client is the command named on the page. It stands between Host and
+// Deployment.
 const areaNetwork kittui.AreaID = "network"
 
 // tailscaleReadTimeout bounds one read, so a client that hangs never holds the interface.
@@ -91,8 +92,8 @@ var tailscaleStateTexts = map[recipe.TailscaleState][2]kittui.TextID{
 	recipe.TailscaleUnknown:       {textNetStUnknown, textNetUnknown},
 }
 
-// tailscaleView draws the tab VPN of the Network page: the panel of the own hub, then a panel for each client the host has, Tailscale first. It keeps the name of
-// the first panel because the area calls it by that name.
+// tailscaleView draws the tab VPN of the Network page: the panel of the own hub, then a panel for each client the host
+// has, Tailscale first. It keeps the name of the first panel because the area calls it by that name.
 func (m *Model) tailscaleView(width, height int) string {
 	var lines []string
 	if m.vpnShown() {
