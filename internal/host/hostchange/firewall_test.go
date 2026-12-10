@@ -30,6 +30,8 @@ type fwWorld struct {
 	containers containerWorld
 	// firewalld plays firewall-cmd while kind is "firewalld" (firewall_firewalld_test.go).
 	firewalld firewalldWorld
+	// table plays nft, systemd and Docker for the table of the firewall for containers (firewall_containers_table_test.go).
+	table tableWorld
 }
 
 func (w *fwWorld) path(p string) string { return filepath.Join(w.root, p) }
@@ -38,6 +40,9 @@ func (w *fwWorld) Run(_ context.Context, c Command) ([]byte, error) {
 	w.calls = append(w.calls, c.Display())
 	if out, done, err := w.runContainers(c); done {
 		return out, err
+	}
+	if done, err := w.runTable(c); done {
+		return nil, err
 	}
 	if c.Argv[0] == hostfirewall.FirewallCmd {
 		return w.firewalld.run(c.Argv[1:], true)
@@ -88,6 +93,9 @@ func (w *fwWorld) host() FirewallHost {
 			Run: func(_ context.Context, name string, args ...string) ([]byte, error) {
 				if out, ok := w.containers.read(name, args); ok {
 					return out, nil
+				}
+				if out, ok, err := w.table.read(name, args); ok {
+					return out, err
 				}
 				if name == "systemctl" && args[1] == w.kind && (w.kind == "ufw" || w.kind == "firewalld") {
 					return []byte("active\n"), nil

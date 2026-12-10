@@ -19,7 +19,7 @@ import (
 // an entry of hostfirewall.ReasonsFile, so that anyone who reads the firewall later sees why the port is open.
 // After every change, also an undo, qhost writes the list of open ports to hostfirewall.PortsFile for the deploy
 // instances and, while the firewall for containers is on (firewall_containers.go), writes its block again and reloads
-// ufw. The port of the SSH server is never closed.
+// ufw, or under firewalld writes and loads its table (firewall_table.go). The port of the SSH server is never closed.
 const (
 	// ActionFirewallOpen is "firewall.open <port> <tcp|udp> <reason>".
 	ActionFirewallOpen = "firewall.open"
@@ -138,7 +138,7 @@ func (h FirewallHost) planOpen(args []string, _ []byte) (Plan, error) {
 	}
 	c := &firewallChange{h: h, open: true, st: &firewallState{Port: port, Protocol: proto, Reason: reason, Firewall: h.leading()}}
 	if c.st.Firewall == fwFirewalld {
-		return c.plan(firewalldOpenSentence(port, proto, reason)), nil
+		return h.withTable(c.plan(firewalldOpenSentence(port, proto, reason))), nil
 	}
 	sentence := fmt.Sprintf("Open port %d (%s) in the firewall for everyone. qhost runs ufw allow with the comment %q, so that the "+
 		"firewall itself says why the port is open, and then writes the list of open ports to %s. Whatever listens on this port "+
@@ -156,7 +156,7 @@ func (h FirewallHost) planClose(args []string, _ []byte) (Plan, error) {
 	}
 	c := &firewallChange{h: h, st: &firewallState{Port: port, Protocol: proto, Firewall: h.leading()}}
 	if c.st.Firewall == fwFirewalld {
-		return c.plan(firewalldCloseSentence(port, proto)), nil
+		return h.withTable(c.plan(firewalldCloseSentence(port, proto))), nil
 	}
 	sentence := fmt.Sprintf("Close port %d (%s) in the firewall: qhost deletes the ufw rule that lets everyone in on it, and then "+
 		"writes the list of open ports to %s. Whatever listens on this port can no longer be reached from the internet. The port of "+
@@ -203,6 +203,11 @@ func (h FirewallHost) inverse(wasOpen bool) func(json.RawMessage) (Plan, error) 
 			}
 			p.Commands = append(p.Commands, rules...)
 		}
+		table, err := h.restoreTable(st.Table)
+		if err != nil {
+			return Plan{}, err
+		}
+		p.Commands = append(p.Commands, table...)
 		p.Seal = nil
 		return p, nil
 	}
@@ -224,19 +229,23 @@ func (h FirewallHost) checkRecorded(st firewallState) error {
 	if err := checkFileState(st.File); err != nil || st.File.Path != h.listPath() {
 		return fmt.Errorf("the recorded state of %s is not usable", hostfirewall.PortsFile)
 	}
+	if err := h.checkRecordedTableFile(st); err != nil {
+		return err
+	}
 	return h.checkRecordedRules(st.Rules)
 }
 
 // firewallChange is one opening or closing of st's port, planned. Capture refuses what must not happen and reads the
 // list of open ports; Resolve puts the list as it will be after the change into the commands, so that an undo writes the
 // current list and not a stale copy. wantReasons is the file of reasons after the change under firewalld, nil when it
-// does not change.
+// does not change, and wantTable the file of the table of the firewall for containers, nil when it is not set up.
 type firewallChange struct {
 	h           FirewallHost
 	open        bool
 	st          *firewallState
 	want        []byte
 	wantReasons []byte
+	wantTable   []byte
 }
 
 func (c *firewallChange) plan(sentence string) Plan {
@@ -304,6 +313,9 @@ func (c *firewallChange) commands(content []byte) []Command {
 	}
 	if len(c.st.Rules) > 0 {
 		cmds = append(cmds, c.h.blockCommands(blockWrite)...)
+	}
+	if c.wantTable != nil {
+		cmds = append(cmds, c.h.tableCommands(c.wantTable)...)
 	}
 	return cmds
 }
@@ -394,6 +406,9 @@ func (c *firewallChange) check(ctx context.Context) error {
 	}
 	if len(c.st.Rules) > 0 {
 		return c.h.checkBlockFiles()
+	}
+	if c.wantTable != nil {
+		return c.h.checkTable(ctx, c.wantTable)
 	}
 	return nil
 }

@@ -76,3 +76,41 @@ func TestUninstallRefusesADamagedBlock(t *testing.T) {
 		t.Fatal("a damaged block must stop the removal before it changes anything")
 	}
 }
+
+func TestUninstallRemovesTheTableOfTheFirewallForContainers(t *testing.T) {
+	f, _, _ := newHost(t)
+	plan := apply(t, f, false)
+	if !plan.ContainerTable || !strings.Contains(plan.Sentence(), "the ports opened in it stay open") {
+		t.Errorf("the sentence must say it: %s", plan.Sentence())
+	}
+	want := []string{"systemctl disable --now " + hostfirewall.ContainerUnit, "nft list table inet qhost", "nft delete table inet qhost"}
+	at := slices.Index(f.ran, want[0])
+	if at < 0 || at+len(want) > len(f.ran) || !slices.Equal(f.ran[at:at+len(want)], want) {
+		t.Errorf("ran %q, want %q in order", f.ran, want)
+	}
+	if i := slices.Index(f.ran, "systemctl daemon-reload"); i < at {
+		t.Errorf("systemd must read the units again after the unit is gone: %q", f.ran)
+	}
+	for _, p := range []string{hostfirewall.ContainerUnitPath, hostfirewall.ContainerTableFile} {
+		if _, err := os.Stat(filepath.Join(f.root, p)); !os.IsNotExist(err) {
+			t.Errorf("%s is still there", p)
+		}
+	}
+}
+
+func TestUninstallWithoutTheTableLeavesNftablesAlone(t *testing.T) {
+	f, _, _ := newHost(t)
+	for _, p := range []string{hostfirewall.ContainerUnitPath, hostfirewall.ContainerTableFile} {
+		if err := os.Remove(filepath.Join(f.root, p)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if plan := apply(t, f, false); plan.ContainerTable || strings.Contains(plan.Sentence(), "firewalld") {
+		t.Error("no table, nothing to say")
+	}
+	for _, c := range f.ran {
+		if strings.HasPrefix(c, "nft") || strings.Contains(c, hostfirewall.ContainerUnit) {
+			t.Errorf("ran %q", c)
+		}
+	}
+}

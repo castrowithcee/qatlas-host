@@ -20,7 +20,10 @@ func (h FirewallHost) inverseContainers(prev json.RawMessage) (Plan, error) {
 	if err := decodeState(prev, &st); err != nil {
 		return Plan{}, err
 	}
-	if len(st.Rules) == 0 || h.checkRecordedRules(st.Rules) != nil || checkFileState(st.File) != nil || st.File.Path != h.listPath() {
+	if st.Firewall == fwFirewalld {
+		return h.inverseTable(st)
+	}
+	if st.Firewall != "" || st.Table != nil || len(st.Rules) == 0 || h.checkRecordedRules(st.Rules) != nil || checkFileState(st.File) != nil || st.File.Path != h.listPath() {
 		return Plan{}, errors.New("the recorded state of the firewall for containers is not usable")
 	}
 	for _, p := range st.Opened {

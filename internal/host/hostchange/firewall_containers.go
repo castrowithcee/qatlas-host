@@ -11,22 +11,29 @@ import (
 )
 
 // ActionFirewallContainers turns on the firewall for containers: ufw decides also for the ports that the rootful Docker
-// engine publishes, which otherwise pass in front of its rules. It takes no argument. The ports Docker publishes when
-// it is turned on are opened in ufw first, so that nothing that runs stops working. Undo turns it off again.
+// engine publishes, which otherwise pass in front of its rules, or where firewalld leads, the table of qhost
+// (firewall_containers_table.go). It takes no argument. The ports Docker publishes when it is turned on are opened in
+// the firewall first, so that nothing that runs stops working. Undo turns it off again.
 const ActionFirewallContainers = "firewall.containers"
 
 // containerState is the journaled state of turning the firewall for containers on: the files of the block and the list
-// of open ports before, the ports it opened, and whether the chain DOCKER-USER exists for IPv6 too.
+// of open ports before, the ports it opened, and whether the chain DOCKER-USER exists for IPv6 too. Under firewalld,
+// Firewall is fwFirewalld and Table holds the rest; a journal from before firewalld has neither, which is ufw.
 type containerState struct {
-	Rules  []fileState             `json:"rules"`
-	File   fileState               `json:"file"`
-	Opened []hostfirewall.OpenPort `json:"opened,omitempty"`
-	IPv6   bool                    `json:"ipv6,omitempty"`
+	Rules    []fileState             `json:"rules"`
+	File     fileState               `json:"file"`
+	Opened   []hostfirewall.OpenPort `json:"opened,omitempty"`
+	IPv6     bool                    `json:"ipv6,omitempty"`
+	Firewall string                  `json:"firewall,omitempty"`
+	Table    *tableState             `json:"table,omitempty"`
 }
 
 func (h FirewallHost) planContainers(args []string, _ []byte) (Plan, error) {
 	if len(args) != 0 {
 		return Plan{}, Argf("%s takes no argument", ActionFirewallContainers)
+	}
+	if h.leading() == fwFirewalld {
+		return h.planTable(), nil
 	}
 	c := &containerSetup{h: h}
 	sentence := fmt.Sprintf("Let the firewall decide for the ports of containers too. Docker lets connections to the ports its "+

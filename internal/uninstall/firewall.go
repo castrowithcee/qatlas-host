@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
@@ -67,4 +68,57 @@ func (h Host) removeBlock(p string) error {
 		return err
 	}
 	return os.WriteFile(h.path(p), out, info.Mode().Perm())
+}
+
+// firewallSentence says what goes of the firewall for containers.
+func (p Plan) firewallSentence() string {
+	s := ""
+	if p.ContainerFirewall {
+		s += " The rules of the firewall for containers are removed from /etc/ufw/after.rules and /etc/ufw/after6.rules, ufw is reloaded and the chain DOCKER-USER is emptied, so ports that containers publish are reached in front of the rules of ufw again; the ports opened in ufw stay open."
+	}
+	if p.ContainerTable {
+		s += " The firewall for containers under firewalld goes: the unit " + hostfirewall.ContainerUnit + " is stopped and disabled, the nftables table " +
+			hostfirewall.ContainerTableName + " is removed and the unit and " + hostfirewall.ContainerTableFile + " are deleted, so ports that containers " +
+			"publish are reached past the zones of firewalld again; firewalld is not reloaded and the ports opened in it stay open."
+	}
+	return s
+}
+
+// containerTableFiles are the unit and the file of the table of the firewall for containers under firewalld.
+func containerTableFiles() []string {
+	return []string{hostfirewall.ContainerUnitPath, hostfirewall.ContainerTableFile}
+}
+
+// planContainerTable adds the removal of the table of the firewall for containers under firewalld where its unit or
+// file is there: the unit is stopped and disabled, the table removed where nftables holds it and both files deleted.
+// A unit found sets reload, because systemd must read the units again. The ports opened in firewalld stay open.
+func (h Host) planContainerTable(plan *Plan, reload *bool, exists func(string) (bool, error), file func(string) error) error {
+	unit, err := exists(hostfirewall.ContainerUnitPath)
+	if err != nil {
+		return err
+	}
+	table, err := exists(hostfirewall.ContainerTableFile)
+	if err != nil || !unit && !table {
+		return err
+	}
+	plan.ContainerTable = true
+	if unit {
+		plan.Steps = append(plan.Steps, Step{Command: "systemctl disable --now " + hostfirewall.ContainerUnit, do: func(ctx context.Context) error {
+			return h.run(ctx, "systemctl", "disable", "--now", hostfirewall.ContainerUnit)
+		}})
+		*reload = true
+	}
+	name := hostfirewall.ContainerTableName
+	plan.Steps = append(plan.Steps, Step{Command: "nft delete table " + name + " if nftables holds it", do: func(ctx context.Context) error {
+		if h.run(ctx, "nft", append([]string{"list", "table"}, strings.Fields(name)...)...) != nil {
+			return nil
+		}
+		return h.run(ctx, "nft", append([]string{"delete", "table"}, strings.Fields(name)...)...)
+	}})
+	for _, p := range containerTableFiles() {
+		if err := file(p); err != nil {
+			return err
+		}
+	}
+	return nil
 }
