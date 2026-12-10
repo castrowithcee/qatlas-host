@@ -5,6 +5,8 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"io/fs"
+	"net"
 	"os"
 	"path/filepath"
 	"slices"
@@ -367,12 +369,33 @@ func TestTakeoverOffOfIptablesPutsTheRulesBackInPlace(t *testing.T) {
 	}
 }
 
-func TestHostNetworkUsesWhatWasRecordedBeforeTheCapabilitiesWereLowered(t *testing.T) {
-	h := TakeoverHost{}
-	if err := h.hostNetwork(WithHostNetwork(t.Context(), true)); err != nil {
-		t.Errorf("a recorded host network was refused: %v", err)
+func TestSameNetworkWithoutTheRightToReadTheNamespaceOfProcessOne(t *testing.T) {
+	lo, eth := net.Interface{Name: "lo", Flags: net.FlagLoopback}, net.Interface{Name: "eth0"}
+	links := func(self, init string, initErr error) func(string) (string, error) {
+		return func(p string) (string, error) {
+			if p == "/proc/1/ns/net" {
+				return init, initErr
+			}
+			return self, nil
+		}
 	}
-	if err := h.hostNetwork(WithHostNetwork(t.Context(), false)); err == nil {
-		t.Error("a recorded network namespace of its own was not refused")
+	ifs := func(l ...net.Interface) func() ([]net.Interface, error) {
+		return func() ([]net.Interface, error) { return l, nil }
+	}
+	for name, tc := range map[string]struct {
+		read func(string) (string, error)
+		list func() ([]net.Interface, error)
+		want bool
+	}{
+		"readable, same":            {links("net:[1]", "net:[1]", nil), ifs(), true},
+		"readable, other":           {links("net:[1]", "net:[2]", nil), ifs(lo, eth), false},
+		"denied, only the loopback": {links("net:[1]", "", fs.ErrPermission), ifs(lo), false},
+		"denied, another interface": {links("net:[1]", "", fs.ErrPermission), ifs(lo, eth), true},
+		"denied, no list":           {links("net:[1]", "", fs.ErrPermission), func() ([]net.Interface, error) { return nil, errors.New("x") }, false},
+		"other error":               {links("net:[1]", "", fs.ErrNotExist), ifs(lo, eth), false},
+	} {
+		if got := sameNetwork(tc.read, tc.list); got != tc.want {
+			t.Errorf("%s: %v, want %v", name, got, tc.want)
+		}
 	}
 }

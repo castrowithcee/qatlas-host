@@ -185,7 +185,7 @@ func (c *takeoverOff) check(ctx context.Context) error {
 
 // read reads the rules of the other firewall as they are, whether or not they can be taken over.
 func (h TakeoverHost) read(ctx context.Context, kind string) (hostfirewall.Takeover, error) {
-	if err := h.hostNetwork(ctx); err != nil {
+	if err := h.hostNetwork(); err != nil {
 		return hostfirewall.Takeover{}, err
 	}
 	read := h.Read
