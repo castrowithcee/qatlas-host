@@ -13,8 +13,10 @@ import (
 // itself. Every argument is checked again here; a private key is never one of them.
 //
 //	move <from> <to>                        moves /etc/wireguard/<from>.conf to <to>.conf, never over a file
-//	hub-state <dns-name> <network> <port>   reads qhost0.conf as a hub with this network and port and records the hub
-//	                                        with its peers as members, and its public key
+//	hub-state <dns-name> <network> <port> <opens-port|keeps-port>
+//	                                        reads qhost0.conf as a hub with this network and port and records the hub
+//	                                        with its peers as members, its public key and whether a rule opened the port
+//	                                        before (keeps-port)
 //	member-state                            reads qhost0.conf as a member and records the membership
 const stepVPNTakeOver = "vpn-take-over"
 
@@ -23,13 +25,13 @@ func runVPNTakeOverStep(c Command) error {
 	switch {
 	case len(a) == 3 && a[0] == "move" && vpnhub.CheckInterfaceName(a[1]) == nil && vpnhub.CheckInterfaceName(a[2]) == nil:
 		return moveVPNConfig(a[1], a[2])
-	case len(a) == 4 && a[0] == "hub-state":
+	case len(a) == 5 && a[0] == "hub-state" && (a[4] == hubOpensPort || a[4] == hubKeepsPort):
 		s, err := vpnhub.ParseSettings(a[1], a[2], a[3])
 		if err == nil {
-			return recordTakeOver(&s)
+			return recordTakeOver(&s, a[4] == hubKeepsPort)
 		}
 	case len(a) == 1 && a[0] == "member-state":
-		return recordTakeOver(nil)
+		return recordTakeOver(nil, false)
 	}
 	return fmt.Errorf("built-in step %s has the wrong arguments", stepVPNTakeOver)
 }
@@ -54,7 +56,7 @@ func moveVPNConfig(from, to string) error {
 
 // recordTakeOver reads the moved configuration and records it as the hub of the settings, or as a membership when
 // hub is nil. Its content, with the private key, stays in this process.
-func recordTakeOver(hub *vpnhub.Settings) error {
+func recordTakeOver(hub *vpnhub.Settings, portKept bool) error {
 	cur, err := captureFile(vpnPath(vpnhub.ConfigPath))
 	if err != nil || !cur.Existed {
 		return fmt.Errorf("%s cannot be read", vpnhub.ConfigPath)
@@ -70,7 +72,7 @@ func recordTakeOver(hub *vpnhub.Settings) error {
 		case hub == nil && t.Role == vpnhub.RoleMember:
 			*st = t.MemberState()
 		case hub != nil && t.Role == vpnhub.RoleHub && t.Network == hub.Network && t.Port == hub.Port:
-			*st = t.HubState(hub.DNSName, inviteNow())
+			*st = t.HubState(hub.DNSName, portKept, inviteNow())
 		default:
 			return fmt.Errorf("%s is not what the takeover was planned for", vpnhub.ConfigPath)
 		}

@@ -65,6 +65,8 @@ type WireGuard struct {
 	// Takeover is set when the configuration fits the model of qhost; Reason says why it does not.
 	Takeover *vpnhub.Takeover
 	Reason   string
+	// live are the public keys of the peers of the running interface.
+	live []string
 }
 
 // WireGuards reads every WireGuard interface and configuration of the host, sorted by name. The interface of NetBird is
@@ -90,6 +92,7 @@ func WireGuards(ctx context.Context, src Source) []WireGuard {
 			if out, err := src.WGDump(ctx); err == nil {
 				applyDump(out, byName)
 				clear(out) // the dump holds the private keys
+				refuseUnsavedPeers(byName)
 			}
 		}
 	}
@@ -199,7 +202,20 @@ func applyDump(out []byte, byName map[string]*WireGuard) {
 		if vpnhub.CheckKey(f[1]) != nil {
 			continue
 		}
+		w.live = append(w.live, f[1])
 		w.livePeer(f[1], f[3], f[4], f[5])
+	}
+}
+
+// refuseUnsavedPeers takes the takeover away from a running interface with peers that its configuration does not hold.
+func refuseUnsavedPeers(byName map[string]*WireGuard) {
+	for _, w := range byName {
+		if w.Takeover == nil {
+			continue
+		}
+		if err := w.Takeover.CheckLivePeers(w.Name, w.live); err != nil {
+			w.Takeover, w.Reason = nil, err.Error()
+		}
 	}
 }
 

@@ -74,6 +74,9 @@ type Hub struct {
 	Port      int    `json:"port"`
 	// PublicKey is the public key of the hub, recorded with the first invitation.
 	PublicKey string `json:"public_key,omitempty"`
+	// PortKept says a rule opened the port before qhost took the hub over; removing the hub leaves it open. Without
+	// it, qhost opened the port.
+	PortKept bool `json:"port_kept,omitempty"`
 }
 
 // NewHub is the hub of the settings.

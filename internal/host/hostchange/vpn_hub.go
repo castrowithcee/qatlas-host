@@ -57,6 +57,8 @@ type VPNHost struct {
 	WireGuardInstalled func() bool
 	// Forwarding reads net.ipv4.ip_forward: "0" or "1".
 	Forwarding func() (string, error)
+	// LivePeers returns the public keys of the peers of a running interface, as root.
+	LivePeers func(ctx context.Context, iface string) ([]string, error)
 }
 
 // DefaultVPNHost is the real host.
@@ -72,6 +74,11 @@ func DefaultVPNHost() VPNHost {
 		Forwarding: func() (string, error) {
 			b, err := os.ReadFile(forwardingProc)
 			return strings.TrimSpace(string(b)), err
+		},
+		LivePeers: func(ctx context.Context, iface string) ([]string, error) {
+			out, err := exec.CommandContext(ctx, "wg", "show", iface, "dump").Output()
+			defer clear(out) // the first line holds the private key
+			return vpnhub.LivePeerKeys(out), err
 		},
 	}
 }
@@ -285,9 +292,9 @@ func (h VPNHost) serviceUpPart() (Plan, error) {
 
 // portOrSkip opens or closes the port of the hub like the firewall action, but passes over a port that is open or
 // closed already, as after a rule taken away by hand or one an admin made before a takeover: nothing changes then and
-// no other rule is touched.
-func (h VPNHost) portOrSkip(open bool, port int) Plan {
-	p := h.Firewall.ufwPortPlan(open, &firewallState{Port: port, Protocol: "udp", Reason: vpnhub.FirewallReason})
+// no other rule is touched. skipped says, after the capture, that it passed over the port.
+func (h VPNHost) portOrSkip(open bool, port int) (p Plan, skipped func() bool) {
+	p = h.Firewall.ufwPortPlan(open, &firewallState{Port: port, Protocol: "udp", Reason: vpnhub.FirewallReason})
 	capture, resolve, seal, check := p.Capture, p.Resolve, p.Seal, p.Check
 	missing := false // the port is as wanted already
 	p.Capture = func(ctx context.Context) (json.RawMessage, error) {
@@ -323,7 +330,7 @@ func (h VPNHost) portOrSkip(open bool, port int) Plan {
 		}
 		return check(ctx)
 	}
-	return p
+	return p, func() bool { return missing }
 }
 
 // inverse takes a setup back: the inverse of every part, last part first.
@@ -443,7 +450,6 @@ func (h VPNHost) planRemove(args []string, _ []byte) (Plan, error) {
 			return fmt.Errorf("%s still runs after it was turned off", vpnhub.Unit)
 		},
 	}
-	port := h.portOrSkip(false, s.Port)
 	gone := func(kind string, notReversible string) Plan {
 		path, _ := vpnFilePath(kind)
 		return Plan{Commands: []Command{removeFileCommand(kind)}, NotReversible: notReversible,
@@ -454,16 +460,27 @@ func (h VPNHost) planRemove(args []string, _ []byte) (Plan, error) {
 				return nil
 			}}
 	}
-	parts := []recipePart{
-		{vpnPartService, down}, {vpnPartRoute, h.routePart(s.Network, false)}, {vpnPartPort, port},
+	port, portPart := h.removePortPart(*st.Hub)
+	parts := append([]recipePart{{vpnPartService, down}, {vpnPartRoute, h.routePart(s.Network, false)}}, portPart...)
+	parts = append(parts, []recipePart{
 		{vpnPartSysctl, gone(vpnFileSysctl, "")},
 		{vpnPartConfig, gone(vpnFileConfig, "the private key of the hub is deleted with its configuration and not kept; setting the hub up "+
 			"again makes a new key, which every member has to learn")},
 		{vpnPartState, gone(vpnFileState, "")},
-	}
-	sentence := fmt.Sprintf("Remove the WireGuard hub %s from this host: stop and turn off %s, delete the ufw forwarding rule for %s, close port %d (udp) "+
-		"in the firewall, and delete %s, %s (with the private key of the hub) and %s. Forwarding of IPv4 stays on, since other services may need it. "+
+	}...)
+	sentence := fmt.Sprintf("Remove the WireGuard hub %s from this host: stop and turn off %s, delete the ufw forwarding rule for %s, %s, "+
+		"and delete %s, %s (with the private key of the hub) and %s. Forwarding of IPv4 stays on, since other services may need it. "+
 		"Members can no longer connect, and a new hub makes a new key.",
-		st.Hub.DNSName, vpnhub.Unit, s.Network, s.Port, vpnhub.SysctlPath, vpnhub.ConfigPath, vpnhub.StatePath)
+		st.Hub.DNSName, vpnhub.Unit, s.Network, port, vpnhub.SysctlPath, vpnhub.ConfigPath, vpnhub.StatePath)
 	return composePlan(sentence, nil, parts), nil
+}
+
+// removePortPart closes the port of the hub, unless a rule opened it before qhost took the hub over; it returns what
+// happens to the port in words for the sentence.
+func (h VPNHost) removePortPart(hub vpnhub.Hub) (string, []recipePart) {
+	if hub.PortKept {
+		return fmt.Sprintf("leave port %d (udp) open, since a rule opened it before qhost took the hub over", hub.Port), nil
+	}
+	closePort, _ := h.portOrSkip(false, hub.Port)
+	return fmt.Sprintf("close port %d (udp) in the firewall", hub.Port), []recipePart{{vpnPartPort, closePort}}
 }

@@ -131,7 +131,7 @@ func newVPNHubRemoveCommand(program *cobracli.Program, secrets *redact.Redactor)
 		Use:   "remove",
 		Short: "Take the hub away from this host (needs root)",
 		Long: "Runs the action vpn.hub-remove as root: stops and turns off " + vpnhub.Unit + ", deletes the ufw forwarding rule, closes the\n" +
-			"port in ufw and deletes " + vpnhub.SysctlPath + ", " + vpnhub.ConfigPath + " (with the private key of the hub) and " + vpnhub.StatePath + ".\n" +
+			"port in ufw (unless a rule opened it before the hub was taken over) and deletes " + vpnhub.SysctlPath + ", " + vpnhub.ConfigPath + " (with the private key of the hub) and " + vpnhub.StatePath + ".\n" +
 			"Forwarding of IPv4 stays on and WireGuard stays installed. Members can no longer connect, and a new hub makes a new key that\n" +
 			"every member has to learn. It cannot be undone. Without --confirm it shows the sentence and the commands and exits with code 2.",
 		Args: cobra.NoArgs,

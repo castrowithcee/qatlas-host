@@ -50,7 +50,7 @@ func assertHubState(t *testing.T, c WGConfig, priv, pub string) {
 	if err != nil || tk.Network.String() != "10.99.0.0/24" || tk.Port != 51820 || len(tk.Members) != 2 || tk.Members[0].Name != "peer-10-99-0-2" {
 		t.Fatalf("%+v %v", tk, err)
 	}
-	data, err := tk.HubState("vpn.example.org", time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)).Marshal()
+	data, err := tk.HubState("vpn.example.org", false, time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)).Marshal()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -141,5 +141,28 @@ func TestInterfaceNames(t *testing.T) {
 	}
 	if !strings.HasSuffix(UnitOf("wg0"), "@wg0.service") || UnitOf(Interface) != Unit || ConfigPathOf(Interface) != ConfigPath {
 		t.Error("unit or path of an interface")
+	}
+}
+
+func TestLivePeersMustBeInTheConfiguration(t *testing.T) {
+	priv, psk := newPrivateKey(t), newPrivateKey(t)
+	pub, _ := PublicKey(priv)
+	dump := priv + "\t" + pub + "\t51820\toff\n" + demoKey(1) + "\t" + psk + "\t(none)\t10.99.0.2/32\t0\t0\t0\toff\n" +
+		demoKey(3) + "\t(none)\t198.51.100.7:4000\t10.99.0.9/32\t0\t0\t0\toff\n"
+	live := LivePeerKeys([]byte(dump))
+	if strings.Join(live, ",") != demoKey(1)+","+demoKey(3) {
+		t.Fatalf("live %v", live)
+	}
+	c, _ := ParseWGConfig([]byte(hubConfig(priv, demoKey(1))))
+	tk, _ := CheckTakeover(c)
+	if err := tk.CheckLivePeers("wg0", live[:1]); err != nil {
+		t.Errorf("saved peers refused: %v", err)
+	}
+	if err := tk.CheckLivePeers("wg0", live); err == nil || !strings.Contains(err.Error(), "1 peers") || strings.Contains(err.Error(), demoKey(3)) {
+		t.Errorf("an unsaved peer: %v", err)
+	}
+	data, _ := tk.HubState("vpn.example.org", true, time.Now()).Marshal()
+	if st, err := ParseState(data); err != nil || !st.Hub.PortKept {
+		t.Errorf("port kept: %v %+v", err, st.Hub)
 	}
 }

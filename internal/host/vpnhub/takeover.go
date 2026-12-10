@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"net/netip"
+	"slices"
 	"strings"
 	"time"
 )
@@ -91,8 +92,10 @@ func (t *Takeover) hubPeer(p WGPeer) error {
 }
 
 // HubState is the state of the hub after the takeover, reachable as dnsName; the peers become members that joined now.
-func (t Takeover) HubState(dnsName string, now time.Time) State {
-	hub := Hub{Interface: Interface, DNSName: dnsName, Network: t.Network.String(), Address: t.Address.Addr().String(), Port: t.Port, PublicKey: t.PublicKey}
+// portKept says a rule opened the port before.
+func (t Takeover) HubState(dnsName string, portKept bool, now time.Time) State {
+	hub := Hub{Interface: Interface, DNSName: dnsName, Network: t.Network.String(), Address: t.Address.Addr().String(), Port: t.Port,
+		PublicKey: t.PublicKey, PortKept: portKept}
 	st := State{Format: Format, Hub: &hub}
 	for _, m := range t.Members {
 		m.Joined = now.UTC().Truncate(time.Second)
@@ -105,4 +108,45 @@ func (t Takeover) HubState(dnsName string, now time.Time) State {
 func (t Takeover) MemberState() State {
 	return State{Format: Format, Membership: &Membership{Interface: Interface, HubDNSName: t.HubDNSName, HubPort: t.HubPort,
 		HubPublicKey: t.HubKey, Address: t.Address.String(), PublicKey: t.PublicKey}}
+}
+
+// PeerKeys are the public keys of the peers that the configuration holds.
+func (t Takeover) PeerKeys() []string {
+	if t.Role == RoleMember {
+		return []string{t.HubKey}
+	}
+	var keys []string
+	for _, m := range t.Members {
+		keys = append(keys, m.PublicKey)
+	}
+	return keys
+}
+
+// CheckLivePeers refuses a takeover while the running interface has peers that its configuration does not hold: they
+// were set with wg set and not saved, and the interface of qhost, started from the file, would lose them.
+func (t Takeover) CheckLivePeers(iface string, live []string) error {
+	n := 0
+	for _, k := range live {
+		if !slices.Contains(t.PeerKeys(), k) {
+			n++
+		}
+	}
+	if n > 0 {
+		return fmt.Errorf("the running interface has %d peers that its configuration does not hold; save them first, "+
+			"with wg-quick save %s or by adding them to the file", n, iface)
+	}
+	return nil
+}
+
+// LivePeerKeys reads the public keys of the peers from the output of "wg show <interface> dump". The first line is the
+// interface with its private key and is skipped; a line of a peer has eight fields, the second its preshared key,
+// which is not read.
+func LivePeerKeys(dump []byte) []string {
+	var keys []string
+	for _, line := range strings.Split(string(dump), "\n") {
+		if f := strings.Split(line, "\t"); len(f) == 8 && CheckKey(f[0]) == nil {
+			keys = append(keys, f[0])
+		}
+	}
+	return keys
 }

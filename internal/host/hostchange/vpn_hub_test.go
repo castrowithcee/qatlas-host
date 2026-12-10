@@ -197,6 +197,9 @@ func TestVPNHubSetupFiles(t *testing.T) {
 	if !w.active || !w.enabled {
 		t.Error("interface is not on")
 	}
+	if strings.Contains(w.read(t, vpnhub.StatePath), "port_kept") {
+		t.Error("a hub that qhost set up keeps no port")
+	}
 }
 
 func TestVPNHubSetupFirewall(t *testing.T) {

@@ -133,3 +133,17 @@ func TestDetectOtherVPNs(t *testing.T) {
 		t.Errorf("a failed read: %+v", r.Others[1])
 	}
 }
+
+func TestDetectNamesUnsavedPeers(t *testing.T) {
+	h := newDemoHost()
+	src := h.source(true)
+	dump := src.WGDump
+	src.WGDump = func(ctx context.Context) ([]byte, error) {
+		out, _ := dump(ctx)
+		return append(out, []byte("wg0\t"+key()+"\t(none)\t(none)\t10.99.0.9/32\t0\t0\t0\toff\n")...), nil
+	}
+	wg := WireGuards(t.Context(), src)[1]
+	if wg.Takeover != nil || !strings.Contains(wg.Reason, "wg-quick save wg0") || len(wg.Peers) != 2 {
+		t.Fatalf("%+v", wg)
+	}
+}

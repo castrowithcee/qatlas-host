@@ -42,7 +42,7 @@ Example:
 
 	"vpn hub remove": `remove takes the hub away from this host.
 
-- It stops the interface, deletes the ufw forwarding rule, closes the port and deletes the configuration with the private key and the state file. A rule you removed by hand is skipped.
+- It stops the interface, deletes the ufw forwarding rule, closes the port and deletes the configuration with the private key and the state file. A rule you removed by hand is skipped, and a port that was open before a takeover stays open.
 - Forwarding stays on and WireGuard stays installed. Members can no longer connect; a new hub makes a new key.
 - It cannot be undone. Without --confirm it shows the plan and exits with code 2. Run it with sudo.
 
@@ -122,7 +122,8 @@ Example:
 
 - It fits when it is a hub on the first address of a private IPv4 network with peers of single addresses, or a member with the hub at a DNS name as its only peer. 'qhost vpn detect' says whether it does.
 - A hub needs --dns-name. Key, address, port and peers stay; the configuration moves to /etc/wireguard/qhost0.conf and wg-quick@qhost0 starts, so the VPN is down for a moment.
-- A hub gets forwarding, the ufw rule and the open port like setup, and its peers become members. A port that is open already stays as it is.
+- A hub gets forwarding, the ufw rule and the open port like setup, and its peers become members. A port that is open already stays as it is, also when the hub is removed.
+- Peers that the running interface has but its file does not hold are refused: save them first with wg-quick save <interface>.
 - Without --confirm it shows the plan and exits with code 2. 'sudo qhost host undo' puts the old name and unit back. Run it with sudo.
 
 Example:

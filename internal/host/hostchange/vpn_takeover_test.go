@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/base64"
+	"errors"
 	"os"
 	"slices"
 	"strings"
@@ -19,6 +20,8 @@ import (
 type takeWorld struct {
 	*vpnWorld
 	units map[string]*takeUnit
+	// live are the peers of the running interface wg0 beyond those of its file.
+	live []string
 }
 
 type takeUnit struct{ active, enabled bool }
@@ -75,6 +78,12 @@ func newTakeOverFixture(t *testing.T, conf func(priv string) string) (*takeWorld
 	w := &takeWorld{vpnWorld: vw, units: map[string]*takeUnit{vpnhub.UnitOf("wg0"): {active: true, enabled: true}}}
 	h := vw.host()
 	h.Services = hostservices.Reader{Exec: w.show}
+	h.LivePeers = func(_ context.Context, iface string) ([]string, error) {
+		if iface != "wg0" {
+			return nil, errors.New("demo: no such interface")
+		}
+		return w.live, nil
+	}
 	reg := NewRegistry()
 	if err := RegisterFirewallActions(reg, vw.fw.host()); err != nil {
 		t.Fatal(err)
@@ -147,7 +156,7 @@ func assertTakenOverHub(t *testing.T, w *takeWorld, conf, peer string) {
 	pub, _ := vpnhub.PublicKey(w.keys[0])
 	st, err := vpnhub.Read(w.fw.path(vpnhub.StatePath))
 	if err != nil || st.Hub == nil || st.Hub.DNSName != "vpn.example.org" || st.Hub.PublicKey != pub || len(st.Members) != 1 ||
-		st.Members[0].Name != "peer-10-99-0-2" || st.Members[0].PublicKey != peer {
+		st.Members[0].Name != "peer-10-99-0-2" || st.Members[0].PublicKey != peer || st.Hub.PortKept {
 		t.Fatalf("state %+v %v", st, err)
 	}
 	if !hasRoute(t, w) || !slices.Contains(w.fw.list(t), hostfirewall.OpenPort{Port: 51820, Protocol: "udp", Reason: "WireGuard"}) || w.forward != "1" {
@@ -176,11 +185,44 @@ func TestVPNTakeOverKeepsAPortThatWasOpen(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if st, _ := vpnhub.Read(w.fw.path(vpnhub.StatePath)); st.Hub == nil || !st.Hub.PortKept {
+		t.Fatalf("the state does not keep the port: %+v", st.Hub)
+	}
 	if _, err := r.Undo(t.Context(), res.Entry.ID); err != nil {
 		t.Fatal(err)
 	}
 	if got := w.read(t, "etc/ufw/user.rules"); !strings.HasPrefix(got, strings.TrimSpace(open)) || hasRoute(t, w) {
 		t.Errorf("rules after the undo:\n%s", got)
+	}
+}
+
+func TestVPNHubRemoveAfterTakeOverLeavesAPortOpenThatWasOpen(t *testing.T) {
+	w, r := newTakeOverFixture(t, takeHubConf())
+	open := "### tuple ### allow udp 51820 0.0.0.0/0 any 0.0.0.0/0 in\n"
+	_ = os.WriteFile(w.fw.path("etc/ufw/user.rules"), []byte(open), 0o600)
+	if _, err := r.Apply(t.Context(), ActionVPNTakeOver, takeHubArgs, nil); err != nil {
+		t.Fatal(err)
+	}
+	res, err := r.Apply(t.Context(), ActionVPNHubRemove, nil, nil)
+	if err != nil || res.Entry.Check != CheckPassed || !strings.Contains(res.Entry.Sentence, "leave port 51820 (udp) open") {
+		t.Fatalf("%v %+v", err, res.Entry)
+	}
+	if got := w.read(t, "etc/ufw/user.rules"); strings.TrimSpace(got) != strings.TrimSpace(open) || w.exists(vpnhub.StatePath) {
+		t.Errorf("rules after the removal:\n%s", got)
+	}
+}
+
+func TestVPNHubRemoveAfterTakeOverClosesThePortQhostOpened(t *testing.T) {
+	w, r := newTakeOverFixture(t, takeHubConf())
+	rules := w.read(t, "etc/ufw/user.rules")
+	if _, err := r.Apply(t.Context(), ActionVPNTakeOver, takeHubArgs, nil); err != nil {
+		t.Fatal(err)
+	}
+	if res, err := r.Apply(t.Context(), ActionVPNHubRemove, nil, nil); err != nil || !strings.Contains(res.Entry.Sentence, "close port 51820") {
+		t.Fatalf("%v", err)
+	}
+	if got := w.read(t, "etc/ufw/user.rules"); got != rules {
+		t.Errorf("rules after the removal:\n%s", got)
 	}
 }
 
@@ -225,11 +267,12 @@ func TestVPNTakeOverRefusesBeforeAnythingChanges(t *testing.T) {
 		"ufw names it": {takeHubConf(), func(w *takeWorld) {
 			_ = os.WriteFile(w.fw.path("etc/ufw/user.rules"), []byte("### tuple ### allow tcp 22 0.0.0.0/0 any 0.0.0.0/0 in_wg0 comment=61\n"), 0o600)
 		}, takeHubArgs, "rule for the interface wg0"},
-		"no config":  {takeHubConf(), nil, []string{"wg1"}, "does not exist"},
-		"qhost0":     {takeHubConf(), nil, []string{vpnhub.Interface}, "already"},
-		"bad name":   {takeHubConf(), nil, []string{"-wg0"}, "not the name"},
-		"two args":   {takeHubConf(), nil, []string{"wg0", "vpn.example.org"}, "needs the interface"},
-		"public net": {takeHubConf(), nil, []string{"wg0", "vpn.example.org", "8.8.8.0/24", "51820"}, "not a private network"},
+		"unsaved peer": {takeHubConf(), func(w *takeWorld) { w.live = []string{takeKey()} }, takeHubArgs, "wg-quick save wg0"},
+		"no config":    {takeHubConf(), nil, []string{"wg1"}, "does not exist"},
+		"qhost0":       {takeHubConf(), nil, []string{vpnhub.Interface}, "already"},
+		"bad name":     {takeHubConf(), nil, []string{"-wg0"}, "not the name"},
+		"two args":     {takeHubConf(), nil, []string{"wg0", "vpn.example.org"}, "needs the interface"},
+		"public net":   {takeHubConf(), nil, []string{"wg0", "vpn.example.org", "8.8.8.0/24", "51820"}, "not a private network"},
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {
