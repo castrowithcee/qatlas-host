@@ -26,6 +26,8 @@ type fakeSetup struct {
 	login   int
 	asked   []time.Time
 	uids    []int
+	// areaSet records the choices of the purpose areas written.
+	areaSet []fsAreaChange
 }
 
 func (h *fakeSetup) source(acting int) *FirstSetup {
@@ -39,6 +41,7 @@ func (h *fakeSetup) source(acting int) *FirstSetup {
 		LoginPort:   func() (int, error) { return h.login, nil },
 		SuggestPort: func() int { return 24680 },
 		ActingUID:   acting,
+		SetArea:     func(area string, on bool) error { h.areaSet = append(h.areaSet, fsAreaChange{area, on}); return nil },
 	}
 }
 
@@ -211,7 +214,7 @@ func TestFirstSetupMovesThePortAndSendsThePersonToTheNewLogin(t *testing.T) {
 	lacks(t, "question", flat(m.render()), "Open port 24680 in the firewall", "Then: Move SSH to port 24680?", "00-qhost-port.conf", "within 10m")
 	h.st.Ports, h.st.Port, h.st.NewPort, h.st.OldPort, h.st.TrialID = []int{22, 24680}, firstsetup.PortTrial, 24680, 22, "demo-trial"
 	send(m, "y")
-	lacks(t, "result", flat(m.render()), "run sudo qhost setup there within 10m")
+	lacks(t, "result", flat(m.render()), "Now open a new SSH connection through port 24680", "within 10m")
 	if got := applyActions(f); !slices.Equal(got, []string{"firewall.open 24680 tcp " + hostchange.SSHPortReason, "ssh.port 24680"}) {
 		t.Fatalf("ran %q", got)
 	}
@@ -267,7 +270,7 @@ func TestFirstSetupPageWithoutQhostSetupNamesTheCommand(t *testing.T) {
 }
 
 func TestGoldenFirstSetup(t *testing.T) {
-	for name, st := range map[string]firstsetup.State{"fresh": freshHost(), "wait": withAdmin(freshHost()), "done": securedHost(22)} {
+	for name, st := range map[string]firstsetup.State{"fresh": freshHost(), "wait": withAdmin(freshHost()), "done": securedHost(22), "offer": openBasics(securedHost(24680))} {
 		for lang, l := range goldenLangs {
 			for size, width := range goldenSizes {
 				t.Run(name+"."+lang+"."+size, func(t *testing.T) {

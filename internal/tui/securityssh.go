@@ -225,6 +225,8 @@ func (m *Model) submitSecurityForm(f *settingsForm, v map[kittui.FieldID]kittui.
 		return m.submitFsAdmin(f, v)
 	case formFsPort:
 		return m.submitFsPort(f, v)
+	case formFsAreas:
+		return m.submitFsAreas(f, v)
 	}
 	return m.submitAssessReason(f, v)
 }

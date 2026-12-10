@@ -2,13 +2,17 @@
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                   [ enter Port ändern ]
+                                                                                [ s überspringen ] [ enter Port ändern ]
 ╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Administrator mit SSH-Schlüssel: demo-admin                                                                          │
 │ Anmeldung mit dem Schlüssel getestet: erledigt                                                                       │
 │ SSH: nur Schlüssel, keine Anmeldung als root: erledigt                                                               │
 │ Passwort von root gesperrt: erledigt                                                                                 │
 │ SSH-Port (optional): 22                                                                                              │
+│ Firewall: auf diesem System nicht angeboten                                                                          │
+│ Automatische Sicherheitsupdates: auf diesem System nicht angeboten                                                   │
+│ Sperre bei Fehlanmeldungen: auf diesem System nicht angeboten                                                        │
+│ Bereiche von qhost: gewählt                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
   Nächster Schritt                                                                                                      
@@ -21,10 +25,6 @@
   Eine Firewall deines Anbieters, etwa in seinem Webpanel, liegt außerhalb dieses Hosts, und qhost kann sie weder sehen 
   noch ändern: Gib den neuen Port auch dort frei, bevor du dich darüber anmeldest, sonst scheitert die Anmeldung, und   
   die Änderung wird nach ihrer Frist zurückgenommen.                                                                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
