@@ -12,6 +12,8 @@ import (
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
+	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/security/assess"
 	"github.com/castrowithcee/qatlas-host/internal/security/firewall"
 )
@@ -45,15 +47,38 @@ type assessState struct {
 	rep     assess.Report
 	read    bool
 	reading bool
+	bans    banCount
 	list    *kittui.List
 	lang    i18n.Lang
 }
 
-type assessMsg struct{ rep assess.Report }
+// BanReader counts the addresses the ban tools block now, as the host service reads them. A HostProposals that also
+// implements it makes the page show the count; HostChannel does.
+type BanReader interface {
+	BanCount(ctx context.Context) (int, error)
+}
+
+func (h *HostChannel) BanCount(ctx context.Context) (int, error) {
+	var res control.SoftwareBansResult
+	err := client.Do(ctx, h.endpoint, client.CallTimeout, control.HostSoftwareBansCommand, nil, &res)
+	return len(res.Bans), err
+}
+
+// banCount is the number of bans the page shows; known is false without a way to ask, failed when the host service
+// did not answer.
+type banCount struct {
+	n             int
+	known, failed bool
+}
+
+type assessMsg struct {
+	rep  assess.Report
+	bans banCount
+}
 
 func (msg assessMsg) applyTo(m *Model) {
 	s := &m.sec.as
-	s.rep, s.read, s.reading = msg.rep, true, false
+	s.rep, s.bans, s.read, s.reading = msg.rep, msg.bans, true, false
 	m.fillAssess()
 }
 
@@ -73,7 +98,15 @@ func (m *Model) readAssess() tea.Cmd {
 	}
 	s.reading = true
 	src, ctx, b := s.src, m.ctx, m.backend
-	return func() tea.Msg { return assessMsg{src(ctx, b)} }
+	bans, _ := m.hostProps.(BanReader)
+	return func() tea.Msg {
+		msg := assessMsg{rep: src(ctx, b)}
+		if bans != nil && slices.ContainsFunc(msg.rep.Checks, func(c assess.Check) bool { return c.ID == "ban-tool" && c.State == assess.StateOK }) {
+			n, err := bans.BanCount(ctx)
+			msg.bans = banCount{n: n, known: true, failed: err != nil}
+		}
+		return msg
+	}
 }
 
 // showAssess reads the page when it opens and nothing was read yet.
@@ -323,6 +356,13 @@ func (m *Model) assessSummary(width int) []string {
 			if c.State != assess.StateOK && c.State != assess.StateFindings {
 				gaps = append(gaps, fmt.Sprintf("%s (%s)", t.Lookup(textAsCheck+kittui.TextID(c.ID)), t.Lookup(textAsState+kittui.TextID(c.State))))
 			}
+		}
+		if b := m.sec.as.bans; b.known {
+			id, args := textAsBans, []any{b.n}
+			if b.failed {
+				id, args = textAsBansFailed, nil
+			}
+			out = append(out, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(id, args...), width)...)
 		}
 		if len(gaps) > 0 {
 			out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textAsGaps, strings.Join(gaps, ", ")), width)...)

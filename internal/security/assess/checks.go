@@ -227,11 +227,28 @@ func checkAutoUpdates(ctx context.Context, e Env) result {
 // banTools are the services of the tools that ban addresses after failed logins.
 var banTools = []string{"fail2ban", "crowdsec"}
 
+// banCountNote says how many addresses the ban tools block now, or why that is not known; "" without a way to read.
+func banCountNote(ctx context.Context, e Env) string {
+	if e.Bans == nil {
+		return ""
+	}
+	n, err := e.Bans(ctx)
+	switch {
+	case err != nil:
+		return "the number of banned addresses could not be read"
+	case n == 1:
+		return "1 address is banned now"
+	}
+	return fmt.Sprintf("%d addresses are banned now", n)
+}
+
 func checkBanTool(ctx context.Context, e Env) result {
 	const id = "ban-tool"
 	for _, unit := range banTools {
 		if hostfirewall.ServiceActive(ctx, e.Host, unit) {
-			return ok(id)
+			r := ok(id)
+			r.Note = banCountNote(ctx, e)
+			return r
 		}
 	}
 	return found(id, Finding{ID: "bans.none", Subject: "nothing bans attackers", Urgency: Important,

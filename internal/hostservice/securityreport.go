@@ -224,6 +224,7 @@ func (a *securityAssessor) reportBans(ctx context.Context, notes []string) ([]no
 			}
 		}
 		b.Count = len(b.Addresses)
+		b.Jails, b.Origins = banGroups(t.Tool, res.Bans)
 		bans = append(bans, b)
 	}
 	if res.Truncated {

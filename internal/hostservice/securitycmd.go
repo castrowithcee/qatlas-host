@@ -34,7 +34,7 @@ func (s *server) startSecurity(ctx context.Context, cfg Config, now func() time.
 		return func() {}
 	}
 	hooks := securityHooks{Auth: s.helper.AuthEvents, Keys: s.helper.SSHKeys, Admins: adminNames, Ports: listeningPorts,
-		Assess: assessHost, Schedule: readSchedule(cfg.Schedule), Bans: s.readBans, Updates: readUpdates, Line: &heavy.Line{}}
+		Assess: s.assessHost, Schedule: readSchedule(cfg.Schedule), Bans: s.readBans, Updates: readUpdates, Line: &heavy.Line{}}
 	if cfg.security != nil {
 		hooks = *cfg.security
 	}
