@@ -1,0 +1,62 @@
+package cli
+
+import (
+	"github.com/spf13/cobra"
+
+	"github.com/castrowithcee/qatlas-kit/cobracli"
+	"github.com/castrowithcee/qatlas-kit/redact"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+)
+
+const backupBrowseLong = "browse runs the action backup.browse as root: restic or borg, the tool of the target, opens the repository with its key\n" +
+	"and prints the files of the snapshot below the path (all of them by default), one per line, on standard error while\n" +
+	"it runs. The snapshot is the ID that 'qhost backup snapshots' lists (for borg the name of the archive). restic from\n" +
+	"version 0.17 lists one level of folders, borg everything below the path. It changes nothing. An agent cannot run it."
+
+const backupRestoreLong = "restore runs the action backup.restore-files as root and brings files and folders of a snapshot of a target back.\n" +
+	"Each path is absolute and clean, without a wildcard. Without --to they return to their old place, with --to <folder> below\n" +
+	"that folder, each with its full path (/etc/hosts becomes <folder>/etc/hosts). Nothing is overwritten before the whole\n" +
+	"selection is extracted into a private folder and read again against the repository; then each path is copied over the\n" +
+	"old one with its owner and mode, file by file, and files that are not in the snapshot stay. The sentence lists every\n" +
+	"path; without --confirm the command stops there with exit code 2 and changes nothing. The overwritten files are not kept\n" +
+	"and the change cannot be undone. The run is a journal entry, never with the key. An agent cannot run it."
+
+func newBackupBrowseCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+	var gate *cobracli.Gate
+	cmd := &cobra.Command{
+		Use:   "browse <target> <snapshot> [path]",
+		Short: "List the files of a snapshot of a target (needs root)",
+		Long:  backupBrowseLong,
+		Args:  cobra.RangeArgs(2, 3),
+		RunE: func(c *cobra.Command, args []string) error {
+			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupBrowse, args, changeRun{live: c.ErrOrStderr()})
+		},
+	}
+	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	return cmd
+}
+
+func newBackupRestoreCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+	var gate *cobracli.Gate
+	var to string
+	cmd := &cobra.Command{
+		Use:   "restore <target> <snapshot> <path>... [--to <folder>]",
+		Short: "Restore files and folders of a snapshot, to their old place or into a folder (needs root)",
+		Long:  backupRestoreLong,
+		Args: func(_ *cobra.Command, args []string) error {
+			if len(args) < 3 {
+				return usageFailure("restore takes a target, a snapshot and at least one path",
+					"Find the snapshot with 'qhost backup snapshots' and the paths with 'sudo qhost backup browse'.")
+			}
+			return nil
+		},
+		RunE: func(c *cobra.Command, args []string) error {
+			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupRestoreFiles,
+				append([]string{args[0], args[1], to}, args[2:]...), changeRun{live: c.ErrOrStderr()})
+		},
+	}
+	cmd.Flags().StringVar(&to, "to", "/", "folder to restore into, below which each path keeps its full path; / is the old place")
+	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	return cmd
+}

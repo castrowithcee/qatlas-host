@@ -2,7 +2,7 @@
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
    Ziele  (Regelmäßiges Backup)                                                 
 ────────────────────────────────────────────────────────────────────────────────
-                         [ D ausschalten ] [ B jetzt sichern ] [ E einschalten ]
+   [ s Stack zurückholen ] [ F zurückholen ] [ b durchsuchen ] [ E einschalten ]
 ╭─ Regelmäßiges Backup ──────────────────────────────────────── eingeschaltet ─╮
 │ Ziel: disk (restic)                                                          │
 │ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                       │
@@ -21,4 +21,4 @@
   e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                 
   c9d0e1f2  2026-03-02 01:00  -         -                                       
                                                                                 
-m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen
+B jetzt sichern  D ausschalten  R Neu laden  q Beenden  ? Hilfe  k Aktionen     
