@@ -45,7 +45,9 @@ type regularBackup struct {
 	list         *kittui.List
 	lang         i18n.Lang
 	// foreignSrc looks for backups qhost does not run; nil looks for none, as in tests.
-	foreignSrc  func() backupforeign.Result
+	foreignSrc func() backupforeign.Result
+	// stackArgs names the arguments of the restore of a stack; nil offers none.
+	stackArgs   func(ctx context.Context, target, snapshot, stack string) ([]string, error)
 	foreign     backupforeign.Result
 	foreignRead bool
 }

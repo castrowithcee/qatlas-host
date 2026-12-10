@@ -57,6 +57,9 @@ type hostAsk struct {
 	// output, with live, keeps what the command writes while it runs; the result shows its last lines, as the
 	// findings of a check that would vanish with the terminal.
 	output *bytes.Buffer
+	// capture, when set, takes the standard error of the change, which holds the configuration of a device with its
+	// private key. A change that stood shows it through showDevice; the buffer is overwritten when the run is over.
+	capture *bytes.Buffer
 	// revertAfter, when set, is the deadline (such as 10m) after which the root helper takes the change back unless a new
 	// login confirms it.
 	revertAfter string
@@ -186,6 +189,9 @@ func (m *Model) runHostChange(a hostAsk) tea.Cmd {
 			then = a.then(ok && report.Result == hostchange.ResultApplied)
 		}
 		return tea.Batch(m.loadSystem(true), m.afterHostChange(), then)
+	}
+	if a.capture != nil {
+		req.Capture, after = a.capture, m.captured(a, after)
 	}
 	if len(a.secret) > 0 || a.emptyInput {
 		return m.runHostSecret(req, a.mask, after)

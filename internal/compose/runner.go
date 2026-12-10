@@ -22,6 +22,8 @@ type Command struct {
 	// Stdout, when set, receives the standard output of the program; Result.Output then holds only the
 	// standard error. A write error to Stdout fails the program.
 	Stdout io.Writer
+	// Stdin, when set, is the standard input of the program; without it the program reads nothing.
+	Stdin io.Reader
 	// Live, when set, receives a copy of everything that goes into Result.Output, while the program runs.
 	// It is called from one goroutine at a time and never after Run returned.
 	Live io.Writer

@@ -694,6 +694,8 @@ bd_dir=/srv/qd-backup-dumps
 bd_stack=e2e-pgdump
 bd_dump=/var/lib/qhost-deploy/dumps/$bd_stack/db.sql
 bd_dropin=/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf
+# bd_marker is a file of /etc the scenario deletes and restores from the snapshot.
+bd_marker=/etc/e2e-restore-marker
 
 # bd_container prints the id and the start time of the running containers of the stack.
 bd_container() {
@@ -708,7 +710,9 @@ bd_sql() {
 # scenario_backup_dumps proves that the regular backup holds a dump of a database without stopping it: a stack with
 # PostgreSQL is deployed from a local source, a row is written, and a run of the regular backup leaves the container
 # as it was, shows the stack as dumped and saves a dump in the snapshot that holds the row. Then the stack, the source,
-# the dump and the drop-in of the source are taken away. The password of the database is made for the run.
+# the dump and the drop-in of the source are taken away. The password of the database is made for the run. The
+# snapshot also proves the restore: a deleted file of /etc comes back with content and mode, and a stack whose table
+# was dropped comes back with the table and runs, both with sudo and --confirm and both in the journal.
 scenario_backup_dumps() {
 	step 'a PostgreSQL stack with a password made for this run is committed in a local repository'
 	bd_password=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
@@ -745,6 +749,8 @@ EOF
 	wait_for 'the database to answer' 60 bd_sql 'select 1'
 	bd_sql "create table e2e_dump (note text); insert into e2e_dump values ('$bd_row')" >/dev/null || fail 'cannot write the row'
 	bd_before=$(bd_container)
+	docker exec "$host" sh -ec "printf 'restore me\n' >$bd_marker && chown 0:0 $bd_marker && chmod 0640 $bd_marker" || fail "cannot write $bd_marker"
+	bd_marker_state=$(docker exec "$host" stat -c '%a %u:%g' "$bd_marker")
 
 	step 'a run of the regular backup ends well and shows the stack as dumped, and the container ran on throughout'
 	br_run ok 300
@@ -759,7 +765,29 @@ EOF
 	printf '%s' "$out" | grep -qF "$bd_row" || fail 'the dump in the snapshot does not hold the row'
 	printf '%s' "$out" | grep -qF "$bd_password" && fail 'the dump in the snapshot holds the password of the database'
 
+	snapshot=$(as_admin 'qhost --output json backup snapshots 2>/dev/null' | jq -r '[.. | objects | select(has("id"))][0].id') && [ -n "$snapshot" ] || fail 'backup snapshots shows no snapshot'
+
+	step 'a file of /etc is deleted and restored from the snapshot of the target with its content and mode'
+	docker exec "$host" rm -f "$bd_marker"
+	out=$(as_admin "sudo qhost backup restore e2e-regular $snapshot $bd_marker 2>&1") && fail "backup restore without --confirm succeeded: $out"
+	docker exec "$host" test ! -e "$bd_marker" || fail 'backup restore without --confirm restored the file'
+	out=$(as_admin "sudo qhost backup restore e2e-regular $snapshot $bd_marker --confirm 2>&1") || fail "backup restore failed: $out"
+	[ "$(docker exec "$host" cat "$bd_marker")" = 'restore me' ] || fail "$bd_marker has another content after the restore"
+	[ "$(docker exec "$host" stat -c '%a %u:%g' "$bd_marker")" = "$bd_marker_state" ] || fail "$bd_marker has another mode or owner after the restore"
+	docker exec "$host" test ! -e /var/lib/qhost-host/restore || fail 'the private folder of the restore is still there'
+	as_admin 'sudo qhost --output json host journal 2>/dev/null' | jq -e --arg p "$bd_marker" '[.. | objects | select(.action? == "backup.restore-files" and .result? == "applied" and (.sentence | contains($p)))] | length > 0' >/dev/null ||
+		fail 'the restore is not in the journal with its path'
+
+	step 'the table is dropped and the stack is restored from the snapshot: it runs and the table is back'
+	bd_sql 'drop table e2e_dump' >/dev/null || fail 'cannot drop the table'
+	out=$(as_admin "sudo qhost backup restore-stack e2e-regular $snapshot $bd_stack --confirm 2>&1") || fail "backup restore-stack failed: $out"
+	wait_for 'the stack to run again' 120 bd_sql 'select 1'
+	[ "$(bd_sql 'select note from e2e_dump')" = "$bd_row" ] || fail 'the row is not back after restore-stack'
+	as_admin 'sudo qhost --output json host journal 2>/dev/null' | jq -e --arg s "$bd_stack" '[.. | objects | select(.action? == "backup.restore-stack" and .result? == "applied" and (.sentence | contains($s)))] | length > 0' >/dev/null ||
+		fail 'the restore of the stack is not in the journal'
+
 	step 'the stack, the source, the dump and the drop-in are taken away'
+	docker exec "$host" rm -f "$bd_marker"
 	docker exec "$host" docker compose -p "$bd_stack" down --remove-orphans -v >/dev/null 2>&1 || true
 	out=$(qd --output json source remove "$bd_dir" --yes) || fail "source remove of $bd_dir failed: $out"
 	docker exec "$host" rm -rf "$bd_dir"

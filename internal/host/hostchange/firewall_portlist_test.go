@@ -1,8 +1,10 @@
 package hostchange
 
 import (
+	"context"
 	"os"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
@@ -49,13 +51,70 @@ func TestPortListFieldFollowsTheFirewallForContainers(t *testing.T) {
 	}
 }
 
-func TestPortListFieldIsOffUnderFirewalld(t *testing.T) {
+func TestPortListFieldIsOffUnderFirewalldWithoutTheTable(t *testing.T) {
 	w, r := newFirewalldFixture(t)
 	if _, err := r.Apply(t.Context(), ActionFirewallOpen, []string{"8080", "tcp", "demo"}, nil); err != nil {
 		t.Fatal(err)
 	}
 	if got := w.containersField(t); got != hostfirewall.ContainersOff {
 		t.Errorf("firewalld: %v", got)
+	}
+}
+
+func TestPortListFieldFollowsTheTableUnderFirewalld(t *testing.T) {
+	w, r := newTableFixture(t)
+	setup, err := r.Apply(t.Context(), ActionFirewallContainers, nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	check := func(want hostfirewall.ContainerFirewall, what string) {
+		t.Helper()
+		if got := w.containersField(t); got != want {
+			t.Errorf("%s: %v", what, got)
+		}
+	}
+	check(hostfirewall.ContainersOn, "after the setup of the table")
+	open, err := r.Apply(t.Context(), ActionFirewallOpen, []string{"3000", "tcp", "demo api"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	check(hostfirewall.ContainersOn, "an opening with the table")
+	if _, err := r.Undo(t.Context(), open.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	check(hostfirewall.ContainersOn, "the undo of an opening")
+	closed, err := r.Apply(t.Context(), ActionFirewallClose, []string{"8080", "tcp"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	check(hostfirewall.ContainersOn, "a closing with the table")
+	if _, err := r.Undo(t.Context(), closed.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	check(hostfirewall.ContainersOn, "the undo of a closing")
+	if _, err := r.Undo(t.Context(), setup.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	check(hostfirewall.ContainersOff, "after the undo of the table")
+}
+
+func TestPortListFieldIsOffAfterTheTableIsTakenBackAtItsDeadline(t *testing.T) {
+	w, r := newTableFixture(t)
+	r.RevertAfter = 10 * time.Minute
+	r.OrderRevert = func(context.Context, string, time.Time) error { return nil }
+	res, err := r.Apply(t.Context(), ActionFirewallContainers, nil, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := w.containersField(t); got != hostfirewall.ContainersOn {
+		t.Fatalf("after the setup: %v", got)
+	}
+	r.Now = func() time.Time { return res.Entry.RevertAt.Add(time.Second) }
+	if _, err := r.RevertDue(t.Context(), res.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	if got := w.containersField(t); got != hostfirewall.ContainersOff {
+		t.Errorf("after the deadline: %v", got)
 	}
 }
 

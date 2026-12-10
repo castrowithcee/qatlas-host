@@ -29,13 +29,13 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitProposalPassword(f, v)
 	case formStationInvite:
 		return m.submitStationInvite(f, v)
-	case formRecipe, formRoute, formVPNSetup, formNSDomain, formVPNInvite, formVPNAccept, formVPNRemove, formVPNJoin, formVPNCopy, formVPNTakeOver:
+	case formRecipe, formRoute, formVPNSetup, formNSDomain, formVPNInvite, formVPNAccept, formVPNRemove, formVPNJoin, formVPNCopy, formVPNDevice, formVPNTakeOver:
 		return m.submitSoftwareForm(f, v)
 	case formStationPair:
 		return m.submitStationPair(f, v)
 	case formLogsFilter, formResources:
 		return m.submitMonitoringForm(f, v)
-	case formBackupTarget, formBackupAccess, formBackupKey, formBackupEnable, formBackupAdopt, formBackupAdoptKey:
+	case formBackupTarget, formBackupAccess, formBackupKey, formBackupEnable, formBackupAdopt, formBackupAdoptKey, formBackupRestore, formBackupRestoreStack:
 		return m.submitBackupForm(f, v)
 	case formRekey:
 		return m.submitRekey(f, strings.TrimSpace(v["fingerprint"].Text))

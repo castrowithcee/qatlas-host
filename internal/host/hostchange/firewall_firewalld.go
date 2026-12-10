@@ -36,12 +36,14 @@ const zonePlaceholder = "<default-zone>"
 
 // firewalldState is the part of firewallState that only firewalld has. Layers are the configurations the change
 // touched, Kept the reason the file held for the port before an opening, which the undo writes back, and Reasons the
-// file of reasons before the change, nil when the change leaves it as it is.
+// file of reasons before the change, nil when the change leaves it as it is, and Table the file of the table of the
+// firewall for containers before the change while it is set up (firewall_table.go).
 type firewalldState struct {
 	Zone    string     `json:"zone,omitempty"`
 	Layers  []string   `json:"layers,omitempty"`
 	Kept    string     `json:"kept_reason,omitempty"`
 	Reasons *fileState `json:"reasons,omitempty"`
+	Table   *fileState `json:"table,omitempty"`
 }
 
 func firewalldOpenSentence(port int, proto, reason string) string {
@@ -60,7 +62,8 @@ func firewalldCloseSentence(port int, proto string) string {
 		"Undo opens the port again with the same reason.", port, proto, hostfirewall.ReasonsFile, hostfirewall.PortsFile)
 }
 
-func firewalldCommand(zone, layer string, open bool, port int, proto string) Command {
+// firewalldCommand adds or removes the port spec, such as 8080/tcp, in one configuration of the zone.
+func firewalldCommand(zone, layer string, open bool, spec string) Command {
 	op := "--remove-port="
 	if open {
 		op = "--add-port="
@@ -69,7 +72,7 @@ func firewalldCommand(zone, layer string, open bool, port int, proto string) Com
 	if layer == layerPermanent {
 		argv = append(argv, "--permanent")
 	}
-	return Command{Argv: append(argv, "--zone="+zone, op+strconv.Itoa(port)+"/"+proto)}
+	return Command{Argv: append(argv, "--zone="+zone, op+spec)}
 }
 
 // firewalldCommands change the configurations the capture chose; before it, the preview names both.
@@ -83,7 +86,7 @@ func (c *firewallChange) firewalldCommands() []Command {
 	}
 	var cmds []Command
 	for _, l := range layers {
-		cmds = append(cmds, firewalldCommand(zone, l, c.open, c.st.Port, c.st.Protocol))
+		cmds = append(cmds, firewalldCommand(zone, l, c.open, strconv.Itoa(c.st.Port)+"/"+c.st.Protocol))
 	}
 	return cmds
 }
@@ -201,13 +204,19 @@ func (c *firewallChange) firewalldFiles(running []string, reasons []hostfirewall
 	if open {
 		running = append(running, key)
 	}
-	c.want = hostfirewall.PortsFileContent(hostfirewall.FirewalldOpenPorts(running, reasons), false) // firewall.containers refuses firewalld
+	// The list says that the firewall for containers is on while the table of qhost is set up.
+	if err := c.captureTable(running); err != nil {
+		return err
+	}
+	c.want = hostfirewall.PortsFileContent(hostfirewall.FirewalldOpenPorts(running, reasons), c.st.Table != nil)
 	if _, _, err := hostfirewall.ReadPortsFile(c.h.listPath()); err != nil {
 		return Refusef("%v; qhost leaves it as it is", err)
 	}
 	var err error
-	st.File, err = captureFile(c.h.listPath())
-	return err
+	if st.File, err = captureFile(c.h.listPath()); err != nil {
+		return err
+	}
+	return nil
 }
 
 // checkFirewalld checks the configurations the change touched and, once resolved, the file of reasons.
@@ -260,6 +269,14 @@ func (h FirewallHost) checkRecordedFirewalld(st firewallState) error {
 	}
 	if st.Reasons != nil && (checkFileState(*st.Reasons) != nil || st.Reasons.Path != h.reasonsPath()) {
 		return fmt.Errorf("the recorded state of %s is not usable", hostfirewall.ReasonsFile)
+	}
+	return nil
+}
+
+// checkRecordedTableFile refuses a recorded file of the table that is not the one of this host or not of firewalld.
+func (h FirewallHost) checkRecordedTableFile(st firewallState) error {
+	if st.Table != nil && (st.Firewall != fwFirewalld || checkFileState(*st.Table) != nil || st.Table.Path != h.tablePath()) {
+		return fmt.Errorf("the recorded state of %s is not usable", hostfirewall.ContainerTableFile)
 	}
 	return nil
 }

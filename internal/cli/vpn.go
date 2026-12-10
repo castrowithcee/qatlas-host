@@ -70,14 +70,15 @@ func newVPNCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.C
 	hub.AddCommand(newVPNHubSetupCommand(program, secrets), newVPNHubShowCommand(program), newVPNHubRemoveCommand(program, secrets))
 	cmd := &cobra.Command{
 		Use:   "vpn",
-		Short: "Your own WireGuard network: its hub and the hosts that join it, and the VPNs that are there",
-		Long: "The VPN connects your own hosts and devices. A host is its hub or joins the hub as a member. detect shows the VPNs\n" +
-			"that are on this host, and take-over makes a WireGuard that is there the hub or a member. See 'qhost help vpn-hub'.",
+		Short: "Your own WireGuard network: its hub, the hosts that join it, your devices and the VPNs that are there",
+		Long: "The VPN connects your own hosts and devices. A host is its hub or joins the hub as a member; the hub adds devices.\n" +
+			"detect shows the VPNs that are on this host, and take-over makes a WireGuard that is there the hub or a member.\n" +
+			"See 'qhost help vpn-hub'.",
 		PersistentPreRunE: func(_ *cobra.Command, _ []string) error { return hostEnv.requireAdmin() },
 		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
-	cmd.AddCommand(hub, newVPNMembersCommand(program, secrets), newVPNJoinCommand(program, secrets), newVPNAnswerCommand(program),
-		newVPNDetectCommand(program), newVPNTakeOverCommand(program, secrets))
+	cmd.AddCommand(hub, newVPNMembersCommand(program, secrets), newVPNDevicesCommand(program, secrets), newVPNJoinCommand(program, secrets),
+		newVPNAnswerCommand(program), newVPNDetectCommand(program), newVPNTakeOverCommand(program, secrets))
 	return cmd
 }
 

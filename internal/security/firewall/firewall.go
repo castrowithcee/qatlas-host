@@ -114,7 +114,7 @@ type Report struct {
 	Active        bool       `json:"active"`
 	Rules         RulesState `json:"rules"`
 	DockerBackend string     `json:"docker_backend,omitempty"`
-	// ContainerFirewall is ContainersOn, ContainersOff or ContainersUnknown; empty when Docker is not installed.
+	// ContainerFirewall is one of the Containers states; empty when Docker is not installed.
 	ContainerFirewall string   `json:"container_firewall,omitempty"`
 	Ports             []Port   `json:"ports"`
 	Notes             []string `json:"notes"`
@@ -141,18 +141,25 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 		r.AddNotes(Note{Code: NoteRulesFailed})
 	}
 	docker := hostfirewall.DockerBackend(env.FS)
-	r.DockerBackend, r.ContainerFirewall = docker, containerFirewall(env, d.kind, docker)
+	r.DockerBackend, r.ContainerFirewall = docker, containerFirewall(ctx, env, d.kind, docker)
 	ports := hostPorts(env.FS, containers)
 	for i := range ports {
 		ports[i].Reach, ports[i].ReachNote = hostReach(ports[i], rs)
 	}
 	reasons, kept, open := portReasons(ctx, env, d.kind, r.Rules)
+	if r.ContainerFirewall == ContainersInactive {
+		r.AddNotes(Note{Code: NoteContainersInactive})
+	}
 	var user dockerUser
 	if docker != "" && len(containers) > 0 {
 		user = readDockerUser(ctx, env, docker)
 	}
+	table := releasedPorts{state: r.ContainerFirewall}
+	if d.kind == KindFirewalld && table.state == ContainersOn {
+		table.read(env)
+	}
 	for _, p := range containerPorts(containers) {
-		p.Reach, p.ReachNote = containerReach(p, d.kind, docker, user)
+		p.Reach, p.ReachNote = containerReach(p, d.kind, docker, user, table)
 		ports = append(ports, p)
 	}
 	for i := range ports {

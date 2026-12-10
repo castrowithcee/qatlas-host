@@ -20,7 +20,7 @@ import (
 // change, with the checks of the action.
 
 // formVPNTakeOver is the form of the take-over of a WireGuard; it reuses fieldVPNDNS and fieldVPNPick.
-const formVPNTakeOver formKind = 936
+const formVPNTakeOver formKind = 951
 
 // actVPNTakeOver is the key of the tab that takes over a WireGuard that is there already.
 const actVPNTakeOver kittui.ActionID = "vpntakeover"

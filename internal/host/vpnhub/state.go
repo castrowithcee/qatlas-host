@@ -21,7 +21,7 @@ const Format = 1
 type State struct {
 	Format int  `json:"format"`
 	Hub    *Hub `json:"hub,omitempty"`
-	// Invites are the open invitations of the hub, Members the hosts that joined it.
+	// Invites are the open invitations of the hub, Members the hosts that joined it and the devices it added.
 	Invites []Invite `json:"invites,omitempty"`
 	Members []Member `json:"members,omitempty"`
 	// Membership is set when this host is a member of a hub.
@@ -36,12 +36,15 @@ type Invite struct {
 	Expires time.Time `json:"expires"`
 }
 
-// Member is a host that joined the hub.
+// Member is a host that joined the hub, or a device (Device) that an admin added on the hub.
 type Member struct {
 	Name      string    `json:"name"`
 	Address   string    `json:"address"`
 	PublicKey string    `json:"public_key"`
 	Joined    time.Time `json:"joined"`
+	Device    bool      `json:"device,omitempty"`
+	// Internet says that the configuration of the device sends all its traffic through the hub, not only the network.
+	Internet bool `json:"internet,omitempty"`
 }
 
 // Membership is the hub this host joined, with the public key of this host for the answer.
@@ -147,7 +150,7 @@ func (s State) checkMembers() error {
 		}
 	}
 	for _, m := range s.Members {
-		if !s.validMember(m.Name, m.Address) || CheckKey(m.PublicKey) != nil {
+		if !s.validMember(m.Name, m.Address) || CheckKey(m.PublicKey) != nil || (m.Internet && !m.Device) {
 			return errors.New("a member that is not valid")
 		}
 	}

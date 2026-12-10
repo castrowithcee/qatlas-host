@@ -17,6 +17,7 @@ install        scenario_host_changes
 packages       scenario_package_updates
 packages       scenario_package_auto_updates
 firewalld      scenario_firewalld
+firewalld-containers scenario_firewalld_containers
 host-tui       scenario_tui_system
 host-tui       scenario_tui_changes
 host-tui       scenario_tui_acl
@@ -154,6 +155,7 @@ base
 install
 packages       install
 firewalld      install
+firewalld-containers install
 host-tui       install
 host-setup     install
 host-resources install
@@ -194,6 +196,7 @@ scenario_rhel='
 install
 packages
 firewalld
+firewalld-containers
 software
 epel
 docker

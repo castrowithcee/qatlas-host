@@ -46,6 +46,9 @@ var notProposable = map[string]string{
 	hostchange.ActionBackupShowKey:         "the key of the backups is shown to a person only",
 	hostchange.ActionBackupCheckTarget:     "checking a backup target decrypts its key and access, which only a person lets happen",
 	hostchange.ActionFirewallOpenFrom:      "the reason of the rule is free text; a route to a port on the host opens it with a fixed reason instead",
+	hostchange.ActionBackupBrowse:          "listing a snapshot decrypts the key and access of the target, which only a person lets happen",
+	hostchange.ActionBackupRestoreFiles:    "restoring overwrites files and decrypts the key and access of the target, which only a person decides",
+	hostchange.ActionBackupRestoreStack:    "restoring a stack replaces its data and stops it, which only a person decides",
 	hostchange.ActionBackupRemoveTarget:    "removing a backup target deletes its key from the host and is decided by a person",
 	hostchange.ActionBackupSettings:        "the paths the backup saves and leaves out are free content, which a person chooses",
 	hostchange.ActionBackupDisable:         "switching the regular backup off leaves the host without backups and is decided by a person",
@@ -56,6 +59,7 @@ var notProposable = map[string]string{
 	hostchange.ActionVPNMemberAdd:          "the answer of a new host is free text that a person pastes; it lets the host into the VPN",
 	hostchange.ActionVPNMemberRemove:       "who may reach the hosts through the VPN is decided by a person; a proposal never touches it",
 	hostchange.ActionVPNJoin:               "the invitation is free text from the hub that a person pastes; joining makes a private key on this host",
+	hostchange.ActionVPNDeviceAdd:          "adding a device makes a private key that only the person at the terminal may see, or takes a key the person pastes",
 	hostchange.ActionVPNTakeOver:           "taking over a WireGuard that is there is decided by a person; it renames its interface and changes who leads it",
 }
 

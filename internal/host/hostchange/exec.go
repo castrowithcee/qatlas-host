@@ -30,30 +30,38 @@ func (SystemExecutor) Run(ctx context.Context, c Command) ([]byte, error) {
 		return nil, err
 	}
 	if c.Builtin {
-		return nil, runSystemBuiltin(ctx, c)
+		return runSystemBuiltin(ctx, c)
 	}
 	return systemCommand(ctx, c).CombinedOutput()
 }
 
-// RunLive streams the output of a program; a built-in step has none and runs as in Run.
+// RunLive streams the output of a program; a built-in step writes its output, if it has any, once it ends.
 func (SystemExecutor) RunLive(ctx context.Context, c Command, w io.Writer) error {
 	if err := validateCommand(c); err != nil {
 		return err
 	}
 	if c.Builtin {
-		return runSystemBuiltin(ctx, c)
+		out, err := runSystemBuiltin(ctx, c)
+		if len(out) > 0 {
+			_, _ = w.Write(out)
+		}
+		return err
 	}
 	cmd := systemCommand(ctx, c)
 	cmd.Stdout, cmd.Stderr = w, w
 	return cmd.Run()
 }
 
-// runSystemBuiltin runs a built-in step on the host; the reader steps of CrowdSec need the context for the vault.
-func runSystemBuiltin(ctx context.Context, c Command) error {
-	if c.Argv[0] == stepCrowdSecReaderAdd || c.Argv[0] == stepCrowdSecReaderDelete {
-		return runCrowdSecStep(ctx, c)
+// runSystemBuiltin runs a built-in step on the host; the reader steps of CrowdSec need the context for the vault, and
+// the step of the devices returns output.
+func runSystemBuiltin(ctx context.Context, c Command) ([]byte, error) {
+	switch c.Argv[0] {
+	case stepCrowdSecReaderAdd, stepCrowdSecReaderDelete:
+		return nil, runCrowdSecStep(ctx, c)
+	case stepVPNDevice:
+		return runVPNDeviceStep(c)
 	}
-	return runBuiltin(c, systemAccount)
+	return nil, runBuiltin(c, systemAccount)
 }
 
 func systemCommand(ctx context.Context, c Command) *exec.Cmd {

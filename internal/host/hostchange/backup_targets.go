@@ -62,6 +62,9 @@ func registerBackupActions(r *Registry) error {
 			return err
 		}
 	}
+	if err := registerBackupRestoreActions(r); err != nil {
+		return err
+	}
 	return RegisterBackupRunActions(r, DefaultBackupHost())
 }
 

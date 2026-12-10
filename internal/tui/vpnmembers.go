@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"slices"
 	"strings"
 	"time"
 
@@ -42,7 +43,7 @@ const onVPN = string(areaNetwork) + "/" + string(netVPN)
 
 func vpnKeys() []kittui.Action {
 	return []kittui.Action{act(actVPNJoin, kittui.LevelLetter, textKeyVPNJoin, "J"), act(actVPNAccept, kittui.LevelLetter, textKeyVPNAccept, "A"),
-		act(actVPNMemberRemove, kittui.LevelLetter, textKeyVPNMemberRemove, "x")}
+		act(actVPNMemberRemove, kittui.LevelLetter, textKeyVPNMemberRemove, "x"), act(actVPNDevice, kittui.LevelLetter, textKeyVPNDevice, "D")}
 }
 
 // openInvites are the invitations that can still be answered.
@@ -74,6 +75,8 @@ func (m *Model) vpnMemberAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) 
 		return m.vpnTakeOver()
 	case id == actVPNAccept && st.hub != nil:
 		return m.openForm(m.vpnAcceptForm()), true
+	case id == actVPNDevice && st.hub != nil:
+		return m.openForm(m.vpnDeviceForm()), true
 	case id == actVPNMemberRemove && st.hub != nil:
 		return m.openForm(m.vpnPickForm(formVPNRemove)), true
 	case id == actCopy:
@@ -84,7 +87,8 @@ func (m *Model) vpnMemberAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) 
 
 func (m *Model) vpnHubHints() []kittui.Hint {
 	s := m.ts.vpn.st
-	h := []kittui.Hint{{Action: actAdd, Label: textKeyVPNInvite, Priority: 3}, {Action: actVPNAccept, Label: textKeyVPNAccept, Priority: 3}}
+	h := []kittui.Hint{{Action: actAdd, Label: textKeyVPNInvite, Priority: 3}, {Action: actVPNAccept, Label: textKeyVPNAccept, Priority: 3},
+		{Action: actVPNDevice, Label: textKeyVPNDevice, Priority: 3}}
 	if len(s.members)+len(s.invites) > 0 {
 		h = append(h, kittui.Hint{Action: actVPNMemberRemove, Label: textKeyVPNMemberRemove, Priority: 4})
 	}
@@ -105,6 +109,13 @@ func (m *Model) vpnMembersPanel(width int) []string {
 		var out []string
 		for _, mb := range s.members {
 			row := t.Lookup(textVPNMemberRow, kittui.Escape(mb.Name), mb.Address, mb.Joined.Local().Format("2006-01-02"), m.vpnLastContact(mb))
+			if mb.Device {
+				reach := textVPNDeviceReachVPN
+				if mb.Internet {
+					reach = textVPNDeviceReachNet
+				}
+				row = t.Lookup(textVPNDeviceRow, kittui.Escape(mb.Name), mb.Address, t.Lookup(reach), mb.Joined.Local().Format("2006-01-02"), m.vpnLastContact(mb))
+			}
 			out = append(out, m.wrapped(detailIndent, kittui.StyleText, row, w)...)
 		}
 		for _, i := range s.invites {
@@ -156,7 +167,11 @@ func (m *Model) vpnPickForm(kind formKind) *settingsForm {
 	var choices []kittui.Choice
 	if kind == formVPNRemove {
 		for _, mb := range s.members {
-			choices = append(choices, kittui.Choice{ID: kittui.ChoiceID(mb.Name), Text: t.Lookup(textVPNPickMember, mb.Name, mb.Address)})
+			text := t.Lookup(textVPNPickMember, mb.Name, mb.Address)
+			if mb.Device {
+				text = t.Lookup(textVPNPickDevice, mb.Name, mb.Address)
+			}
+			choices = append(choices, kittui.Choice{ID: kittui.ChoiceID(mb.Name), Text: text})
 		}
 	}
 	list := s.invites
@@ -182,6 +197,8 @@ func (m *Model) submitVPNHubForm(f *settingsForm, v map[kittui.FieldID]kittui.Fo
 	}
 	ask := hostAsk{then: func(bool) tea.Cmd { return m.readVPN() }}
 	switch f.kind {
+	case formVPNDevice:
+		return m.submitVPNDevice(f, v)
 	case formVPNCopy:
 		return m.copyInvitation(string(v[fieldVPNPick].Choice))
 	case formVPNInvite:
@@ -205,6 +222,9 @@ func (m *Model) submitVPNHubForm(f *settingsForm, v map[kittui.FieldID]kittui.Fo
 		name := string(v[fieldVPNPick].Choice)
 		ask.id, ask.args, ask.danger = hostchange.ActionVPNMemberRemove, []string{name}, true
 		ask.question = t.Lookup(textAskVPNMemberRemove, kittui.Escape(name))
+		if slices.ContainsFunc(m.ts.vpn.st.members, func(mb vpnhub.Member) bool { return mb.Name == name && mb.Device }) {
+			ask.question = t.Lookup(textAskVPNDeviceRemove, kittui.Escape(name))
+		}
 	}
 	if m.askHost(ask, f) {
 		m.dropForm()

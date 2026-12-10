@@ -41,6 +41,10 @@ type HostRequest struct {
 	Live bool
 	// Output, with Live, also keeps what the command writes to standard error, for the result to show it.
 	Output io.Writer
+	// Capture takes the whole standard error of the command and keeps it from the terminal, from the reason of a failed
+	// run and from every message: for a change whose output holds a private key that only one screen may show. The
+	// caller overwrites what it holds.
+	Capture io.Writer
 }
 
 // HostRunner builds the command that runs a request as root. The interface sets Stdout (it reads the report
@@ -92,6 +96,9 @@ func (m *Model) runHost(req HostRequest, after func(out []byte, err error) tea.C
 	if cmd == nil {
 		// The hook needs nothing for this request, as for the password check of a hook that runs as root.
 		return func() tea.Msg { return hostRanMsg{after: after} }
+	}
+	if req.Capture != nil {
+		cmd.Stderr = req.Capture
 	}
 	if m.euid() == 0 && !req.Live {
 		// Run as root, nothing asks for a password: the command runs without taking the screen over.
@@ -259,7 +266,10 @@ func (m *Model) runHostSecret(req HostRequest, mask [][]byte, after func(out []b
 // standard error and overwritten when the run is over.
 func (m *Model) runHostBackground(cmd *exec.Cmd, secrets [][]byte, after func(out []byte, err error) tea.Cmd) tea.Cmd {
 	var out, errOut bytes.Buffer
-	cmd.Stdout, cmd.Stderr = &out, &errOut
+	cmd.Stdout = &out
+	if cmd.Stderr == nil {
+		cmd.Stderr = &errOut
+	}
 	run := m.root.bg
 	if run == nil {
 		run = (*exec.Cmd).Run

@@ -1,6 +1,7 @@
 package backuptarget
 
 import (
+	"regexp"
 	"strconv"
 	"strings"
 )
@@ -202,4 +203,26 @@ func (r Repo) ExportTar(snapshot, path string) []string {
 		return argv
 	}
 	return r.run([]string{"dump", "--archive", "tar", snapshot, path}, nil)
+}
+
+// snapshotRef is how a snapshot is named to the tool: the ID of a restic snapshot, the name of a borg archive of the
+// regular backup. Neither starts with a dash, so no value is read as an option.
+var snapshotRef = regexp.MustCompile(`^([0-9a-f]{4,64}|` + Tag + `-[A-Za-z0-9._:+-]{1,100})$`)
+
+// ValidSnapshot reports whether s names a snapshot as Extract and List take it.
+func ValidSnapshot(s string) bool { return snapshotRef.MatchString(s) }
+
+// List prints the entries of the snapshot below the absolute path ("/" for all), one per line with the mode, owner,
+// size and time where the tool has them. restic lists one folder level from version 0.17 and everything below
+// before; borg lists everything below the path. A borg run takes no lock, since it only reads.
+func (r Repo) List(snapshot, path string) []string {
+	if r.Target.Program() == ToolBorg {
+		r.ReadOnly = true
+		argv := r.run(nil, []string{"list", "--format", "{mode} {user} {group} {size} {isomtime} {path}{NL}", "::" + snapshot})
+		if p := strings.TrimPrefix(path, "/"); p != "" {
+			argv = append(argv, "pp:"+p)
+		}
+		return argv
+	}
+	return r.run([]string{"ls", "--long", snapshot, path}, nil)
 }

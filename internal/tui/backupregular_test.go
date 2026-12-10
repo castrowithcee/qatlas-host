@@ -230,3 +230,58 @@ func TestRegularBackupPageTellsTheCheckThatHasNotRunOrNeededNoRestore(t *testing
 		t.Errorf("no word on the skipped restore:\n%s", screen)
 	}
 }
+
+// standInRestore replaces the plans of listing and restoring, which read the list of the targets of the host.
+func standInRestore(t *testing.T, m *Model) {
+	t.Helper()
+	r := hostchange.NewRegistry()
+	for id, argv := range map[string][]string{hostchange.ActionBackupBrowse: {"restic", "ls"},
+		hostchange.ActionBackupRestoreFiles: {"cp", "-a", "--remove-destination", "-T"}} {
+		if err := r.Register(hostchange.Definition{ID: id, Plan: func([]string, []byte) (hostchange.Plan, error) {
+			return hostchange.Plan{Sentence: "demo", Commands: []hostchange.Command{{Argv: argv}}, NotReversible: "demo"}, nil
+		}}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	m.hostReg = r
+}
+
+func TestRegularBackupRestoreAsksWithThePathAndTheSnapshotAndNeedsOne(t *testing.T) {
+	m, f := regularModel(t, i18n.English, wideWidth, 40, control.HostBackupResult{})
+	send(m, "F")
+	if m.set.form != nil || m.modal != nil {
+		t.Fatalf("a restore was offered without a snapshot:\n%s", m.render())
+	}
+	m, f = regularModel(t, i18n.English, wideWidth, 40, regularOn())
+	standInRestore(t, m)
+	f.report = appliedReport(hostchange.ActionBackupRestoreFiles)
+	send(m, "F")
+	if m.set.form == nil || m.set.form.kind != formBackupRestore {
+		t.Fatalf("no form: %q %q\n%s", m.notice, m.failure, m.render())
+	}
+	send(m, seq(typed("/etc/hosts"), keys("f2"))...)
+	screen := flat(m.render())
+	if m.modal == nil || !strings.Contains(screen, "Restore /etc/hosts from the snapshot a1b2c3d4") || !strings.Contains(screen, "to its old place") ||
+		!strings.Contains(screen, "cp -a --remove-destination") {
+		t.Fatalf("the question lacks the path, the snapshot or the copy:\n%s", screen)
+	}
+	send(m, "y")
+	args := f.lastArgs(t)
+	if want := []string{hostchange.ActionBackupRestoreFiles, "disk", "a1b2c3d4", "/", "/etc/hosts"}; !slices.Equal(args[len(args)-len(want):], want) {
+		t.Fatalf("arguments %q", args)
+	}
+}
+
+func TestRegularBackupBrowseAsksToListTheSnapshot(t *testing.T) {
+	m, f := regularModel(t, i18n.German, wideWidth, 40, regularOn())
+	standInRestore(t, m)
+	f.report = appliedReport(hostchange.ActionBackupBrowse)
+	send(m, "b")
+	if m.modal == nil || !strings.Contains(flat(m.render()), "Die Dateien des Stands a1b2c3d4 des Ziels disk auflisten") {
+		t.Fatalf("no question:\n%s", m.render())
+	}
+	send(m, "y")
+	if args := f.lastArgs(t); args[len(args)-1] != "a1b2c3d4" {
+		t.Fatalf("arguments %q", args)
+	}
+}

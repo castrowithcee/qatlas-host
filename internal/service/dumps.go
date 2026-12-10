@@ -17,7 +17,7 @@ import (
 )
 
 // dumpDirName is the folder of the dumps in the state folder; the regular backup saves the state folder.
-const dumpDirName = "dumps"
+const dumpDirName = dbdump.DirName
 
 // dumpTimeout bounds the dump of one database.
 const dumpTimeout = 2 * time.Hour
@@ -32,6 +32,9 @@ type dumpService struct {
 	store dbdump.Store
 	// copier makes the command and the copy of backup.database; nil leaves those stacks failed.
 	copier DataCopier
+	// load and volumes serve the restore of a stack; without either it is not available.
+	load    dbdump.Load
+	volumes RestoreVolumes
 	// running lets one run at a time dump, a second is refused as busy.
 	running sync.Mutex
 }
@@ -44,14 +47,23 @@ type DataCopier interface {
 
 var _ DataCopier = (*backup.Manager)(nil)
 
-// registerDumpCommand registers backup.dumps. A service without exec answers that dumps are not available.
-func registerDumpCommand(r *control.Registry, c *containerService, exec dbdump.Exec, stateDir string, backups Backups) error {
-	copier, _ := backups.(DataCopier)
-	d := &dumpService{c: c, exec: exec, copier: copier, store: dbdump.Store{Dir: filepath.Join(stateDir, dumpDirName)}}
-	if err := r.Register(control.BackupDumpsCommand, changing(d.handle)); err != nil {
-		return err
+// registerDumpCommand registers backup.dumps and the commands of the restore of a stack. A service without exec
+// answers that dumps are not available.
+func registerDumpCommand(r *control.Registry, c *containerService, cfg Config) error {
+	copier, _ := cfg.Backups.(DataCopier)
+	d := &dumpService{c: c, exec: cfg.DumpExec, copier: copier, load: cfg.DumpLoad, store: dbdump.Store{Dir: filepath.Join(cfg.StateDir, dumpDirName)}}
+	if cfg.Sizes != nil && cfg.Sizes.Measurer != nil && cfg.Sizes.Measurer.Engine != nil {
+		d.volumes = cfg.Sizes.Measurer.Engine
 	}
-	return r.Register(control.BackupDumpsLastCommand, reading(d.handleLast))
+	for name, cmd := range map[string]control.Command{
+		control.BackupDumpsCommand: changing(d.handle), control.BackupDumpsLastCommand: reading(d.handleLast),
+		control.BackupRestorePartsCommand: reading(d.handleParts), control.BackupDumpLoadCommand: changing(d.handleLoad),
+	} {
+		if err := r.Register(name, cmd); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func (d *dumpService) handle(ctx context.Context, raw json.RawMessage) (any, error) {

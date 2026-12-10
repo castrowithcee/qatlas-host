@@ -126,7 +126,7 @@ func registerContainerCommands(r *control.Registry, repo *repoService, eng *sour
 	if err := registerCheckSuggest(r, eng, d, engine); err != nil {
 		return nil, err
 	}
-	return s, registerDumpCommand(r, s, cfg.DumpExec, cfg.StateDir, cfg.Backups)
+	return s, registerDumpCommand(r, s, cfg)
 }
 
 // stackDirs maps the names of the stacks that own their name to their folders; onStack sees every stack of

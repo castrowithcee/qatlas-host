@@ -77,6 +77,44 @@ func TestUninstallRefusesADamagedBlock(t *testing.T) {
 	}
 }
 
+func TestUninstallRemovesTheTableOfTheFirewallForContainers(t *testing.T) {
+	f, _, _ := newHost(t)
+	plan := apply(t, f, false)
+	if !plan.ContainerTable || !strings.Contains(plan.Sentence(), "the ports opened in it stay open") {
+		t.Errorf("the sentence must say it: %s", plan.Sentence())
+	}
+	want := []string{"systemctl disable --now " + hostfirewall.ContainerUnit, "nft list table inet qhost", "nft delete table inet qhost"}
+	at := slices.Index(f.ran, want[0])
+	if at < 0 || at+len(want) > len(f.ran) || !slices.Equal(f.ran[at:at+len(want)], want) {
+		t.Errorf("ran %q, want %q in order", f.ran, want)
+	}
+	if i := slices.Index(f.ran, "systemctl daemon-reload"); i < at {
+		t.Errorf("systemd must read the units again after the unit is gone: %q", f.ran)
+	}
+	for _, p := range []string{hostfirewall.ContainerUnitPath, hostfirewall.ContainerTableFile} {
+		if _, err := os.Stat(filepath.Join(f.root, p)); !os.IsNotExist(err) {
+			t.Errorf("%s is still there", p)
+		}
+	}
+}
+
+func TestUninstallWithoutTheTableLeavesNftablesAlone(t *testing.T) {
+	f, _, _ := newHost(t)
+	for _, p := range []string{hostfirewall.ContainerUnitPath, hostfirewall.ContainerTableFile} {
+		if err := os.Remove(filepath.Join(f.root, p)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if plan := apply(t, f, false); plan.ContainerTable || strings.Contains(plan.Sentence(), "firewalld") {
+		t.Error("no table, nothing to say")
+	}
+	for _, c := range f.ran {
+		if strings.HasPrefix(c, "nft") || strings.Contains(c, hostfirewall.ContainerUnit) {
+			t.Errorf("ran %q", c)
+		}
+	}
+}
+
 func TestUninstallSetsTheFieldOfTheListOfOpenPortsOff(t *testing.T) {
 	for name, content := range map[string]string{
 		"format 2": string(hostfirewall.PortsFileContent([]hostfirewall.OpenPort{{Port: 8080, Protocol: "tcp", Reason: "demo"}}, true)),
@@ -105,5 +143,24 @@ func TestUninstallSetsTheFieldOfTheListOfOpenPortsOff(t *testing.T) {
 		if err != nil || l.Containers != hostfirewall.ContainersOff || len(l.Ports) != 1 {
 			t.Errorf("%s: %+v %v", name, l, err)
 		}
+	}
+}
+
+func TestUninstallSetsTheFieldOfTheListOfOpenPortsOffWhereItRemovesTheTable(t *testing.T) {
+	f, _, _ := newHost(t)
+	list := filepath.Join(f.root, hostfirewall.PortsFile)
+	if err := os.MkdirAll(filepath.Dir(list), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	content := hostfirewall.PortsFileContent([]hostfirewall.OpenPort{{Port: 8080, Protocol: "tcp", Reason: "demo"}}, true)
+	if err := os.WriteFile(list, content, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if plan := apply(t, f, false); !plan.ContainerTable {
+		t.Fatal("the table must be removed")
+	}
+	l, err := hostfirewall.ReadPortsList(list)
+	if err != nil || l.Containers != hostfirewall.ContainersOff || len(l.Ports) != 1 {
+		t.Errorf("%+v %v", l, err)
 	}
 }

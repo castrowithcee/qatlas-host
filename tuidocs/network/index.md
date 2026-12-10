@@ -34,7 +34,7 @@ On the hub the panel **Members** lists the members and the open invitations. For
 
 A member has no key to leave: take its join back in the journal or with `sudo qhost host undo`, and remove the host on the hub as well. The recipe `wireguard` stays installed.
 
-The same on the command line: `qhost vpn members invite|accept|list|remove`, `qhost vpn join` and `qhost vpn answer`; see `qhost help vpn-hub`.
+The same on the command line: `qhost vpn members invite|accept|list|remove`, `qhost vpn join` and `qhost vpn answer`; see `qhost help vpn-hub`. Your own phones, tablets and laptops join as devices: see the help page Devices of your VPN.
 
 ## Tailscale
 
