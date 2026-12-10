@@ -16,6 +16,7 @@ install        scenario_host_service
 install        scenario_host_changes
 packages       scenario_package_updates
 packages       scenario_package_auto_updates
+firewalld      scenario_firewalld
 host-tui       scenario_tui_system
 host-tui       scenario_tui_changes
 host-tui       scenario_tui_acl
@@ -141,6 +142,7 @@ scenario_needs='
 base
 install
 packages       install
+firewalld      install
 host-tui       install
 host-resources install
 software       install
@@ -177,6 +179,7 @@ old-release
 scenario_rhel='
 install
 packages
+firewalld
 software
 docker
 '

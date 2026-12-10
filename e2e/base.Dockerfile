@@ -204,6 +204,10 @@ RUN dnf install -y rpm-build createrepo_c && dnf clean all
 # The service of the automatic updates, installed with its timer off like unattended-upgrades on Debian: the host
 # reaches no package source of the internet when the tests run.
 RUN dnf install -y dnf-automatic && dnf clean all
+
+# firewalld with its default backend nftables, installed and stopped like ufw on Debian: only the section firewalld starts
+# it, so that no other section runs behind a firewall, and puts it back stopped.
+RUN dnf install -y firewalld && dnf clean all
 RUN set -eu; \
 	repo=/srv/e2e-rpm; old=/var/lib/qhost-e2e/old; top=$(mktemp -d); \
 	mkdir -p "$repo" "$old"; \
