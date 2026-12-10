@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/window"
@@ -25,8 +26,8 @@ func newBackupReadCommands(program *cobracli.Program, state *notRunning) []*cobr
 		Use:   "status",
 		Short: "Show whether the regular backup is on, its target, schedule and the result of its last run (reads only)",
 		Long: "status asks the host service for the regular backup and changes nothing. It shows whether the backup is switched\n" +
-			"on, its target, the time and weekdays of the backup place of the schedule and, from the result the last run left\n" +
-			"in " + backuprun.ResultPath + ", when it ended, how long it took, how much it read, how much of that was new\n" +
+			"on, its target and the tool of the target (from " + backuptarget.FilePath + "), the time and weekdays of the\n" +
+			"backup place of the schedule and, from the result the last run left in " + backuprun.ResultPath + ", when it ended, how long it took, how much it read, how much of that was new\n" +
 			"data and, for a run that failed, the step that failed and the end of its error text. last_dumps_failed names the\n" +
 			"databases whose dump failed before the run ('qhost backup dumps'); the run saved their files as they are. notice says what the\n" +
 			"Overview warns about while the backup is on: missing (no usable result yet), failed (the last run did not end\n" +
@@ -38,7 +39,7 @@ func newBackupReadCommands(program *cobracli.Program, state *notRunning) []*cobr
 			if err := hostCall(c, state, control.HostBackupCommand, nil, &res); err != nil {
 				return err
 			}
-			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: backupStatusFields(res, backupPlaceText())})
+			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: backupStatusFields(res, backupTargetTool(res.Target), backupPlaceText())})
 		},
 	}
 	snapshots := &cobra.Command{
@@ -48,7 +49,8 @@ func newBackupReadCommands(program *cobracli.Program, state *notRunning) []*cobr
 			"The host service cannot open the repository, since only the backup unit decrypts its key: the unit lists the\n" +
 			"snapshots at the end of each run into " + backuprun.SnapshotsPath + ", so the list is as old as the last run, and a\n" +
 			"warning names why a run could not refresh it. Size is what the snapshot read, new data what it added to the\n" +
-			"repository; both are empty for a snapshot restic did not report them for. Root and administrators in the group\n" +
+			"repository; both are empty for a snapshot restic did not report them for and for every archive of borg, whose\n" +
+			"list does not report them. Root and administrators in the group\n" +
 			"qhost may read; run it without sudo.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -76,8 +78,9 @@ func newBackupReadCommands(program *cobracli.Program, state *notRunning) []*cobr
 	return []*cobra.Command{status, snapshots}
 }
 
-var backupCheckHelp = "The weekly check of the backups reads a share of the repository's data with restic check and restores a few random\n" +
-	"files of the last snapshot into a private folder, compares them and deletes them. From the result it leaves in\n" +
+var backupCheckHelp = "The weekly check of the backups reads a share of the repository's data with restic check, or with borg check\n" +
+	"checks all of it where the repository lies, and restores a few random files of the last snapshot into a private\n" +
+	"folder, compares them and deletes them. From the result it leaves in\n" +
 	"" + backuprun.CheckResultPath + " status shows check_result (none, ok, data-only when the repository held no snapshot\n" +
 	"to restore from yet, or failed), when the check ended, how long it took, check_data_percent (the share of the data it\n" +
 	"read), check_files_wanted, check_files_chosen and check_files_restored (the files it was set to restore, picked and\n" +
@@ -98,8 +101,19 @@ func backupPlaceText() string {
 	return ""
 }
 
-func backupStatusFields(res control.HostBackupResult, place string) []output.Field {
-	fields := []output.Field{{Name: "enabled", Value: res.Enabled}, {Name: "target", Value: res.Target}, {Name: "schedule", Value: place},
+// backupTargetTool is the tool of the target name, or "" when the list cannot be read or does not hold it.
+func backupTargetTool(name string) string {
+	st, err := backuptarget.Read(backupTargetsFile())
+	t, ok := st.Targets[name]
+	if err != nil || !ok {
+		return ""
+	}
+	return string(t.Program())
+}
+
+func backupStatusFields(res control.HostBackupResult, tool, place string) []output.Field {
+	fields := []output.Field{{Name: "enabled", Value: res.Enabled}, {Name: "target", Value: res.Target}, {Name: "tool", Value: tool},
+		{Name: "schedule", Value: place},
 		{Name: "notice", Value: res.Notice}}
 	last := res.Last
 	if last == nil {

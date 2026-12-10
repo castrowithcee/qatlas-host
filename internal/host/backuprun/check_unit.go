@@ -17,7 +17,7 @@ const (
 	CheckTimerUnit   = "qhost-backup-check.timer"
 	CheckServicePath = "/etc/systemd/system/" + CheckServiceUnit
 	CheckTimerPath   = "/etc/systemd/system/" + CheckTimerUnit
-	// CheckCacheDir is the cache folder of the check (CacheDirectory=): the cache of restic, the files of a run and
+	// CheckCacheDir is the cache folder of the check (CacheDirectory=): the cache of the tool, the files of a run and
 	// the private folder the files are restored into, 0700.
 	CheckCacheDir = "/var/cache/qhost-backup-check"
 	// CheckStateDir is the state folder of the check (StateDirectory=), 0755, with the result of the last run.
@@ -52,7 +52,7 @@ func CheckTimer() string {
 // CheckService is the service unit of the weekly check for the settings s and their target t. It runs as root in a
 // sandbox that writes only its own cache and state folders and reaches only the target as far as systemd can
 // express it; it takes no lock in the repository, so a folder of the host stays read-only for it. The credentials of
-// the target reach restic only through LoadCredentialEncrypted=, the same encrypted files the backup uses.
+// the target reach the tool only through LoadCredentialEncrypted=, the same encrypted files the backup uses.
 func CheckService(s Settings, t backuptarget.Target) (string, error) {
 	return hostCheckLayout.checkService(s, t)
 }
@@ -67,8 +67,12 @@ func (l layout) checkService(s Settings, t backuptarget.Target) (string, error) 
 	if err := t.Validate(); err != nil {
 		return "", err
 	}
+	what := "restic reads a part of the data,"
+	if t.Program() == backuptarget.ToolBorg {
+		what = "borg checks the repository,"
+	}
 	w := &unitWriter{}
-	w.line("# Written by qhost. The weekly check of the backups of the host to the target "+s.Target+": restic reads a part of the data,",
+	w.line("# Written by qhost. The weekly check of the backups of the host to the target "+s.Target+": "+what,
 		"# then restores a few random files of the last snapshot into a private folder, verifies them and deletes them.",
 		"[Unit]", "Description=qhost weekly check of the backups of the host to the target "+s.Target,
 		"# Before the first backup ran there is nothing to check.", "ConditionPathExists="+ResultPath,
@@ -78,35 +82,32 @@ func (l layout) checkService(s Settings, t backuptarget.Target) (string, error) 
 		w.line("Wants=network-online.target", "After=network-online.target")
 	}
 	w.line("", "[Service]", "Type=oneshot", "TimeoutStartSec="+checkStartLimit)
-	dir := backuptarget.CredentialFolder(CheckServiceUnit)
-	for _, c := range backuptarget.LoadCredentials(s.Target, t) {
-		w.line("LoadCredentialEncrypted=" + c)
-	}
-	for _, e := range backuptarget.ResticEnv(s.Target, t, dir) {
-		w.exec("Environment=", e)
-	}
+	repo := backuptarget.Repo{Name: s.Target, Target: t, Dir: backuptarget.CredentialFolder(CheckServiceUnit), Cache: l.cache, ReadOnly: true}
+	credentials(w, repo)
 	w.line("CacheDirectory=qhost-backup-check", "CacheDirectoryMode=0700", "StateDirectory=qhost-backup-check",
 		"StateDirectoryMode=0755", "UMask=0077", "Nice=10", "IOSchedulingClass=idle")
-	restic := append(backuptarget.Restic(s.Target, t, dir, l.cache+"/restic"), "--no-lock")
-	l.checkSteps(w, s, restic)
+	l.checkSteps(w, s, repo)
 	w.line(checkSandbox()...)
 	w.line(limits.lines...)
 	return w.text()
 }
 
-// checkSteps writes the commands of a run: the start, the check of a part of the data, the choice of the files, the
-// restore with verification and, at the end, whatever happened, the result.
-func (l layout) checkSteps(w *unitWriter, s Settings, restic []string) {
+// checkSteps writes the commands of a run: the start, the check of the data, the choice of the files, the restore with
+// verification and, at the end, whatever happened, the result.
+func (l layout) checkSteps(w *unitWriter, s Settings, repo backuptarget.Repo) {
 	sh := []string{"/bin/sh", "-c"}
 	capture := func(step, out string) []string { return append(sh, l.captureScript(), step, out) }
+	base, program, pick, restore := repo.Base(), selectProgram, l.selectScript(), l.restoreScript()
+	if repo.Target.Program() == backuptarget.ToolBorg {
+		program, pick, restore = borgSelectProgram, l.borgSelectScript(), l.borgRestoreScript()
+	}
 	w.exec("ExecStartPre=", append(sh, l.checkInitScript())...)
-	check := append(capture(stepCheck, l.run()+"/check.out"), restic...)
-	w.exec("ExecStart=", append(check, "check", "--read-data-subset="+strconv.Itoa(s.CheckData())+"%")...)
-	pick := append(append(sh, l.selectScript(), stepSelect, strconv.Itoa(s.CheckFileCount()), selectProgram), restic...)
-	w.exec("ExecStart=", append(capture(stepSelect, "/dev/null"), pick...)...)
-	restore := append(append(sh, l.restoreScript(), stepRestore), restic...)
-	w.exec("ExecStart=", append(capture(stepRestore, l.run()+"/restore.out"), restore...)...)
-	w.exec("ExecStopPost=", append(sh, l.checkResultScript(), "result", s.Target, strconv.Itoa(s.CheckData()), strconv.Itoa(s.CheckFileCount()))...)
+	w.exec("ExecStart=", append(capture(stepCheck, l.run()+"/check.out"), repo.Check(s.CheckData())...)...)
+	selectCmd := append(append(sh, pick, stepSelect, strconv.Itoa(s.CheckFileCount()), program), base...)
+	w.exec("ExecStart=", append(capture(stepSelect, "/dev/null"), selectCmd...)...)
+	w.exec("ExecStart=", append(capture(stepRestore, l.run()+"/restore.out"), append(append(sh, restore, stepRestore), base...)...)...)
+	w.exec("ExecStopPost=", append(sh, l.checkResultScript(), "result", s.Target, strconv.Itoa(repo.Target.DataPercent(s.CheckData())),
+		strconv.Itoa(s.CheckFileCount()))...)
 }
 
 // checkSandbox is the sandbox of the backup with what the check needs instead: it reads nothing of the host and

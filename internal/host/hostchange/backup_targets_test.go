@@ -151,7 +151,7 @@ func TestBackupAddEncryptsTheSecretsAndListsTheTargetWithoutThem(t *testing.T) {
 	encryptAccess := "systemd-creds encrypt --name=qhost-backup-box.access - /etc/credstore.encrypted/qhost-backup-box.access < <access to the target>"
 	want := []string{
 		"mkdir -p -m 0700 /etc/credstore.encrypted", encryptKey, encryptAccess,
-		shellLine(backuptarget.ResticArgv("box", mustTarget(t, sftpArgs), "init", "init")),
+		shellLine(backuptarget.UnitArgv("box", mustTarget(t, sftpArgs), "init", backuptarget.Repo.Init)),
 		"[builtin] backup-target set box sftp auth=password host=backup.example.org path=backups port=23 user=u100",
 	}
 	sameList(t, "executed", f.w.calls, want)
@@ -269,7 +269,7 @@ func TestBackupCheckAndRemoveBuildTheirCommandsFromTheList(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	sameList(t, "check", displays(plan.Commands), []string{shellLine(backuptarget.ResticArgv("cloud", mustTarget(t, s3), "check", "cat", "config"))})
+	sameList(t, "check", displays(plan.Commands), []string{shellLine(backuptarget.UnitArgv("cloud", mustTarget(t, s3), "check", backuptarget.Repo.Open))})
 	if !plan.Live || plan.NotReversible == "" {
 		t.Errorf("%+v", plan)
 	}

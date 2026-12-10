@@ -95,12 +95,12 @@ func planBackupAdd(args []string, secret []byte) (Plan, error) {
 		what += " and the access to the target"
 	}
 	cmds = append(cmds,
-		Command{Argv: backuptarget.ResticArgv(name, t, "init", "init")},
+		Command{Argv: backuptarget.UnitArgv(name, t, "init", backuptarget.Repo.Init)},
 		Command{Argv: append([]string{stepBackupTarget, backupTargetSet, name}, t.Args()...), Builtin: true})
 	return Plan{
-		Sentence: fmt.Sprintf("Set up the backup target %s at %s: encrypt %s with systemd-creds into %s, create the restic "+
-			"repository at the target with restic init and add the target to %s. Nothing secret is written in plain text.",
-			name, t.Repository(), what, backuptarget.CredentialDir, backuptarget.FilePath),
+		Sentence: fmt.Sprintf("Set up the backup target %s at %s: encrypt %s with systemd-creds into %s, create the %s "+
+			"repository at the target with %s init and add the target to %s. Nothing secret is written in plain text.",
+			name, t.Repository(), what, backuptarget.CredentialDir, t.Program(), t.Program(), backuptarget.FilePath),
 		Commands: cmds,
 		Redact:   append(in.Secrets(), access),
 		Capture: func(context.Context) (json.RawMessage, error) {
@@ -158,7 +158,7 @@ func inverseBackupAdd(prev json.RawMessage) (Plan, error) {
 	}
 	return Plan{
 		Sentence: fmt.Sprintf("Remove the backup target %s again: delete its encrypted key and access and take it off the list. "+
-			"A repository that restic created at the target stays there.", st.Name),
+			"A repository that was created at the target stays there.", st.Name),
 		Commands: removeBackupCommands(st.Name),
 		Check:    func(context.Context) error { return checkBackupTarget(st.Name, false) },
 	}, nil
@@ -212,7 +212,7 @@ func planBackupCheck(name string) (Plan, error) {
 		cmds = append(cmds, Command{Argv: space})
 		what = "the free space and " + what
 	}
-	cmds = append(cmds, Command{Argv: backuptarget.ResticArgv(name, t, "check", "cat", "config")})
+	cmds = append(cmds, Command{Argv: backuptarget.UnitArgv(name, t, "check", backuptarget.Repo.Open)})
 	return Plan{
 		Sentence: fmt.Sprintf("Check the backup target %s at %s: show %s.", name, t.Repository(), what),
 		Commands: cmds, Live: true, NotReversible: "it only reads the target and changes nothing",

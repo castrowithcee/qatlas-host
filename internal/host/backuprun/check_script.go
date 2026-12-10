@@ -72,3 +72,30 @@ func (l layout) checkResultScript() string {
 		` && chgrp ` + l.group + ` ` + tmp + ` && chmod 0640 ` + tmp + ` && mv -f ` + tmp + ` ` + l.result() +
 		`; rc=$?; rm -rf ` + l.restore() + ` ` + r + `; exit "$rc"`
 }
+
+// borgSelectProgram is selectProgram for the listing of an archive of borg in the form "{type} {path}{NL}": it chooses
+// k random regular files (type -). Their paths are relative to / and are restored as path prefixes (pp:), so no
+// character of a path is read as a pattern.
+const borgSelectProgram = `BEGIN { srand() } substr($0, 1, 2) == "- " && length($0) > 2 ` +
+	`{ n++; p = substr($0, 3); if (n <= k) a[n] = p; else { j = int(rand() * n) + 1; if (j <= k) a[j] = p } } ` +
+	`END { for (i = 1; i <= k && i <= n; i++) print a[i] }`
+
+// borgSelectScript is selectScript for borg: it notes the name of the last archive of the regular backup, which the
+// restore reads, and lists that archive.
+func (l layout) borgSelectScript() string {
+	r := l.run()
+	return `k=$1; prog=$2; shift 2; "$@" list --short --last 1 --glob-archives "` + snapshotTag + `-*" > ` + r + `/latest || exit 1; ` +
+		`[ -s ` + r + `/latest ] || { : > ` + r + `/selected; exit 0; }; ` +
+		`{ "$@" list --format "{type} {path}{NL}" "::$(cat ` + r + `/latest)"; echo $? > ` + r + `/ls.rc; } | awk -v k="$k" "$prog" > ` + r + `/selected; ` +
+		`[ "$(cat ` + r + `/ls.rc)" = 0 ]`
+}
+
+// borgRestoreScript is restoreScript for borg: borg extract restores into the current folder and checks every piece of
+// data as it decrypts it.
+func (l layout) borgRestoreScript() string {
+	r := l.run()
+	return `[ -s ` + r + `/selected ] || exit 0; set -- "$@" extract "::$(cat ` + r + `/latest)"; ` +
+		`while IFS= read -r p; do set -- "$@" "pp:$p"; done < ` + r + `/selected; cd ` + l.restore() + ` && "$@" || exit 1; ` +
+		`[ "$(find ` + l.restore() + ` -type f | wc -l)" -eq "$(wc -l < ` + r + `/selected)" ] || ` +
+		`{ echo "fewer files were restored than were chosen" >&2; exit 1; }`
+}

@@ -1,5 +1,5 @@
 // Package backuprun describes the regular backup of the host: what it saves and leaves out, how long its snapshots
-// are kept, the systemd service and timer that run restic without qhost, and the result each run leaves for the
+// are kept, the systemd service and timer that run restic or borg without qhost, and the result each run leaves for the
 // host service. It builds texts and reads files only and runs nothing.
 package backuprun
 
@@ -34,7 +34,7 @@ const (
 	maxKeep  = 1000
 )
 
-// Keep is how many snapshots restic forget keeps: the last one of each of so many days, weeks and months.
+// Keep is how many snapshots the retention keeps (restic forget, borg prune): the last one of each of so many days, weeks and months.
 type Keep struct {
 	Daily   int `json:"daily"`
 	Weekly  int `json:"weekly"`
