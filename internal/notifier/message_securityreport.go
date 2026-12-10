@@ -211,7 +211,31 @@ func banSections(r *SecurityReport, limit int) []htmlSection {
 		case BanNotRunning:
 			h += " (the tool is not running)"
 		}
-		secs = append(secs, htmlSection{Heading: h, Items: listed(b.Addresses, max(0, b.Count-len(b.Addresses)), limit)})
+		items := banGroupLines(b)
+		items = append(items, listed(b.Addresses, max(0, b.Count-len(b.Addresses)), limit)...)
+		secs = append(secs, htmlSection{Heading: h, Items: items})
 	}
 	return secs
+}
+
+// banGroupLines are the lines of a tool on its bans per jail (CrowdSec: scenario) and its most frequent origins.
+func banGroupLines(b SecurityBans) []string {
+	var out []string
+	kind := "jail"
+	if b.Tool == "crowdsec" {
+		kind = "scenario"
+	}
+	for _, g := range []struct {
+		label string
+		list  []SecurityBanGroup
+	}{{"Bans per " + kind + ": ", b.Jails}, {"Most frequent origins (networks): ", b.Origins}} {
+		var parts []string
+		for _, x := range g.list {
+			parts = append(parts, x.Name+" "+strconv.Itoa(x.Count))
+		}
+		if len(parts) > 0 {
+			out = append(out, g.label+strings.Join(parts, ", "))
+		}
+	}
+	return out
 }

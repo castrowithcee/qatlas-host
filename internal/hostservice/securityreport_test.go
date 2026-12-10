@@ -140,6 +140,10 @@ func TestSecurityReportHoldsBansUpdatesAndNotes(t *testing.T) {
 		rep.Bans[1].Tool != "crowdsec" || rep.Bans[1].State != notifier.BanNotInstalled {
 		t.Fatalf("bans %+v", rep.Bans)
 	}
+	if got := rep.Bans[0]; !slices.Equal(got.Jails, []notifier.SecurityBanGroup{{Name: "sshd", Count: 2}, {Name: "recidive", Count: 1}}) ||
+		!slices.Equal(got.Origins, []notifier.SecurityBanGroup{{Name: "198.51.100.0/24", Count: 1}, {Name: "2001:db8::/48", Count: 1}}) {
+		t.Fatalf("groups %+v", got)
+	}
 	if rep.Updates == nil || *rep.Updates != (notifier.SecurityUpdates{Pending: 3, Security: 2, RebootRequired: true}) {
 		t.Fatalf("updates %+v", rep.Updates)
 	}
