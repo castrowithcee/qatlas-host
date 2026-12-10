@@ -84,3 +84,45 @@ func FirewalldPort(s string) (int, string, bool) {
 	}
 	return n, proto, true
 }
+
+// FirewalldLetsIn says the running zone lets everyone in on a tcp port: a port or range of the zone, or a port of a
+// service of the zone. Rich rules are not read, so a port they alone open counts as closed.
+func FirewalldLetsIn(ctx context.Context, env Env, zone string, port int) (bool, error) {
+	ports, err := FirewalldPorts(ctx, env, zone, false)
+	if err != nil {
+		return false, err
+	}
+	out, err := env.Run(ctx, FirewallCmd, "--zone="+zone, "--list-services")
+	if err != nil {
+		return false, fmt.Errorf("firewall-cmd --list-services: %w", err)
+	}
+	for _, s := range strings.Fields(string(out)) {
+		if !serviceName.MatchString(s) {
+			continue
+		}
+		info, err := env.Run(ctx, FirewallCmd, "--info-service="+s)
+		if err != nil {
+			continue
+		}
+		for _, line := range strings.Split(string(info), "\n") {
+			if v, ok := strings.CutPrefix(strings.TrimSpace(line), "ports:"); ok {
+				ports = append(ports, strings.Fields(v)...)
+			}
+		}
+	}
+	for _, p := range ports {
+		span, proto, _ := strings.Cut(p, "/")
+		lo, hi, _ := strings.Cut(span, "-")
+		if hi == "" {
+			hi = lo
+		}
+		a, errA := strconv.Atoi(lo)
+		b, errB := strconv.Atoi(hi)
+		if proto == "tcp" && errA == nil && errB == nil && a <= port && port <= b {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
+var serviceName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$`)
