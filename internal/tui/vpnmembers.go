@@ -19,11 +19,11 @@ import (
 const (
 	// formVPNInvite, formVPNAccept and formVPNRemove are the forms of the hub; formVPNJoin is the form of a new host and
 	// formVPNCopy picks the invitation to copy.
-	formVPNInvite formKind = 921
-	formVPNAccept formKind = 922
-	formVPNRemove formKind = 923
-	formVPNJoin   formKind = 924
-	formVPNCopy   formKind = 925
+	formVPNInvite formKind = 930
+	formVPNAccept formKind = 931
+	formVPNRemove formKind = 932
+	formVPNJoin   formKind = 933
+	formVPNCopy   formKind = 934
 
 	fieldVPNName       = "name"
 	fieldVPNAnswer     = "answer"

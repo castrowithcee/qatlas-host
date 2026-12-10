@@ -20,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/hostkey"
 	"github.com/castrowithcee/qatlas-host/internal/stackcheck"
 )
@@ -117,11 +118,13 @@ type repoService struct {
 	netProbe networkProber
 	// probe reads the host key of a server; tests replace it.
 	probe func(ctx context.Context, host, port string) (hostkey.Key, error)
+	// portsFile is the list of ports the firewall lets through; tests replace it.
+	portsFile string
 	hostFacts
 }
 
 func newRepoService(stateDir string, keys *credentials.Store, set *sourceSet, hostBackupOff func() bool) *repoService {
-	return &repoService{stateDir: stateDir, keys: keys, set: set, probe: hostkey.Probe, hostFacts: hostFacts{hostBackupOff: hostBackupOff}}
+	return &repoService{stateDir: stateDir, keys: keys, set: set, probe: hostkey.Probe, portsFile: hostfirewall.PortsFile, hostFacts: hostFacts{hostBackupOff: hostBackupOff}}
 }
 
 func (s *repoService) knownHosts() string { return filepath.Join(s.stateDir, knownHostsFile) }

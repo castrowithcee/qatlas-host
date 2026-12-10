@@ -169,7 +169,7 @@ func (p Plan) Sentence() string {
 		s += " The timers that would take back the changes " + strings.Join(p.Orders, ", ") + " of the journal after their deadline are stopped and deleted. These changes stay as they are and are not taken back any more; their journal entries note that the deadline ended."
 	}
 	if p.ContainerFirewall {
-		s += " The rules of the firewall for containers are removed from /etc/ufw/after.rules and /etc/ufw/after6.rules, ufw is reloaded and the chain DOCKER-USER is emptied, so ports that containers publish are reached in front of the rules of ufw again; the ports opened in ufw stay open."
+		s += " The rules of the firewall for containers are removed from /etc/ufw/after.rules and /etc/ufw/after6.rules, ufw is reloaded and the chain DOCKER-USER is emptied, so ports that containers publish are reached in front of the rules of ufw again; the ports opened in ufw stay open. The list of open ports in /etc/qhost-deploy/firewall-ports.json, if there is one, then says that the firewall for containers is off."
 	}
 	return s + keep + " The backup targets, the settings of the regular backup and the snapshots at the targets stay. " +
 		"The stack folders, their data and the containers, and the users, their homes and rootless engines are not touched."
