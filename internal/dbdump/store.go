@@ -27,6 +27,16 @@ var (
 	serviceName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$`)
 )
 
+// The folders of the dumps in the state folder of a deploy service: DirName holds the last dump of each stack, which
+// the regular backup saves; StageDirName the dumps a restore leaves there to load, a folder per stack.
+const (
+	DirName      = "dumps"
+	StageDirName = "restore"
+)
+
+// ValidStack reports whether a stack name can name a folder of the store.
+func ValidStack(name string) bool { return stackName.MatchString(name) }
+
 // ValidService reports whether a Compose service name can name a file of the store.
 func ValidService(name string) bool { return serviceName.MatchString(name) }
 

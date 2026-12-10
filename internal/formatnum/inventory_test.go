@@ -125,6 +125,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"releasegate/main.go", "the step outputs of a GitHub Actions job, in the format of GitHub Actions"},
 	{"selinux/module.go", "a temporary copy of the SELinux policy module in CIL for semodule, removed after it"},
 	{"service/dockerconfig.go", "the Docker client configuration, Docker's format"},
+	{"service/dumps_restore.go", "none: it opens the folder a restore left a dump in through nofollow to read the dump and writes nothing"},
 	{"stationkeys/stationkeys.go", "only reads the key file of the control stations, in OpenSSH format; opening its folder is all it does"},
 	{"stacks/secretswrite.go", "secrets.env, an env file read by Docker Compose"},
 	{"uninstall/firewall.go", "removes qhost's block from after.rules and after6.rules of ufw, files in the format of ufw"},

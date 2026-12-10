@@ -8,7 +8,9 @@ var backupShortHelp = map[string]string{
 - The key of the backups and the access are encrypted with systemd-creds below /etc/credstore.encrypted, never in plain text.
 - Setting up a target shows its key once and sets up nothing until you confirm that you saved it.
 - enable, disable, run and settings lead the regular backup, which a timer of systemd runs; status and snapshots show its last run.
-- The machine key of the vault is never in a backup: an /etc restored with the drop-in 20-vault-machine-key.conf but without the key file keeps the host service from starting.
+- The machine key of the vault is never in a backup: a restore brings the drop-in 20-vault-machine-key.conf back only while the key file exists on the host.
+- browse lists the files of a snapshot and restore brings files and folders back, to their old place or into a folder. Each restore is a journal entry with the target, snapshot, paths and result ('qhost host journal').
+- restore-stack brings a stack back: its data folders, volumes and database dumps, with a stop and start of the stack.
 - Backups of a stack before an update are 'qhost stack backup'.
 
 Example:
@@ -136,4 +138,36 @@ Example:
 
 Example:
   qhost backup snapshots`,
+
+	"backup browse": `browse lists the files of a snapshot of a target as root.
+
+- restic or borg opens the repository with the key; the files print while it runs. It changes nothing.
+- The snapshot is the ID that 'qhost backup snapshots' lists (for borg the name of the archive).
+- The path is absolute and clean; without one it lists everything. restic from 0.17 lists one level of folders, borg everything below the path.
+- An agent cannot run it.
+
+Example:
+  sudo qhost backup browse offsite 1a2b3c4d /etc --confirm`,
+
+	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
+
+- Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.
+- The whole selection is extracted into a private folder and read again against the repository first; only then is it copied over what exists, with owner and mode.
+- The sentence names every path that is overwritten; without --confirm nothing happens (exit code 2). Overwritten files are not kept; it cannot be undone.
+- An agent cannot run it.
+
+Examples:
+  sudo qhost backup restore offsite 1a2b3c4d /etc/hosts --confirm
+  sudo qhost backup restore offsite 1a2b3c4d /srv/app --to /srv/restored --confirm`,
+
+	"backup restore-stack": `restore-stack brings a stack of the system engine back from a snapshot of a target.
+
+- The deploy service names the data folders, the volumes and the databases of the stack; the sentence lists them all.
+- Everything is extracted into a private folder and checked first; only then does the stack stop and its folders and volumes get the content of the snapshot.
+- Each database the deploy service knows by its image gets its dump loaded, with the credentials of its container. A stack with its own command or a short stop has no dump. Anonymous volumes are not restored; a database in one comes back through its dump.
+- The stack starts and is checked at the end; if a step after the stop fails, it stays stopped.
+- The replaced data is not kept; it cannot be undone. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-stack offsite 1a2b3c4d shop --confirm`,
 }

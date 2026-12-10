@@ -186,9 +186,9 @@ func TestFirewallPageLeadsFirewalldLikeUfw(t *testing.T) {
 	if s := flat(m.render()); !strings.Contains(s, "Standardzone von firewalld") {
 		t.Fatalf("no German lead for closing:\n%s", s)
 	}
-	// The firewall for containers is for ufw only so far.
-	m, f := fwOpenForm(t, i18n.English, report, "e")
-	if m.modal != nil || askedApply(f, hostchange.ActionFirewallContainers) {
-		t.Fatal("the firewall for containers was offered under firewalld")
+	// The firewall for containers is offered under firewalld as under ufw, with its own question.
+	m, _ = fwOpenForm(t, i18n.English, report, "e")
+	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Let firewalld decide for the ports of containers too?") {
+		t.Fatalf("the firewall for containers was not offered under firewalld:\n%s", s)
 	}
 }

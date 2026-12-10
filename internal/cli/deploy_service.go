@@ -126,7 +126,7 @@ func newDeployRunCommand() *cobra.Command {
 			log := slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid())
 			// The one place the host-wide backup switch enters the service; the file is read at every call.
 			deployer.HostBackupOff = hostBackupOff(backup.HostFilePath, log)
-			cfg.HostBackupOff = deployer.HostBackupOff
+			cfg.HostBackupOff, cfg.DumpLoad = deployer.HostBackupOff, dbdump.DockerLoad(target.stateDir, target.socket)
 			cfg.Version, cfg.Endpoint, cfg.StateDir, cfg.Deployer, cfg.Backups, cfg.DumpExec = version, target.endpoint, target.stateDir, deployer, backups, dbdump.DockerExec(target.stateDir, target.socket)
 			sizes, err := newStackSizes(target, backups, deployer.HostBackupOff, log)
 			if err != nil {

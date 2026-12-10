@@ -15,14 +15,16 @@ const (
 	DockerOff      = hostfirewall.DockerOff
 )
 
-// The states of the firewall for containers of qhost (Report.ContainerFirewall): ufw decides also for the ports Docker
-// publishes. It is unknown without root, which alone reads the files of ufw. ContainersUnmanaged is firewalld, which
-// Docker bypasses and qhost does not apply to containers yet.
+// The states of the firewall for containers of qhost (Report.ContainerFirewall): ufw, or under firewalld the nftables
+// table of qhost, decides also for the ports Docker publishes. Under ufw it is unknown without root, which alone reads
+// the files of ufw. Under firewalld it is read without root: ContainersInactive is set up, but the table is not loaded
+// since the start (the unit is not active), and ContainersForeign is a unit of that name that qhost did not write.
 const (
-	ContainersOn        = "on"
-	ContainersOff       = "off"
-	ContainersUnknown   = "unknown"
-	ContainersUnmanaged = "unmanaged"
+	ContainersOn       = "on"
+	ContainersOff      = "off"
+	ContainersUnknown  = "unknown"
+	ContainersInactive = "inactive"
+	ContainersForeign  = "foreign"
 )
 
 // userChain is what the chain DOCKER-USER of one address family holds, the one place where rules apply to published
@@ -61,13 +63,13 @@ func readUserChain(ctx context.Context, env Env, program string) userChain {
 }
 
 // containerFirewall tells whether the firewall for containers is on: the block of qhost is in the file of ufw and ufw
-// leads the firewall. It is empty without Docker.
-func containerFirewall(env Env, kind Kind, docker string) string {
+// leads the firewall, or under firewalld the unit of qhost is set up and loaded its table. It is empty without Docker.
+func containerFirewall(ctx context.Context, env Env, kind Kind, docker string) string {
 	if docker == "" {
 		return ""
 	}
-	if kind == KindFirewalld && docker != DockerOff {
-		return ContainersUnmanaged
+	if kind == KindFirewalld {
+		return firewalldContainers(ctx, env)
 	}
 	data, err := fs.ReadFile(env.FS, "etc/ufw/after.rules")
 	switch {
@@ -81,13 +83,13 @@ func containerFirewall(env Env, kind Kind, docker string) string {
 
 // containerReach judges a published port. Docker publishes it in front of the input rules of the firewall, so
 // they do not decide it; only DOCKER-USER can, and with the block of qhost there it follows the ports ufw allows.
-func containerReach(p Port, kind Kind, backend string, users dockerUser) (Reach, string) {
+func containerReach(p Port, kind Kind, backend string, users dockerUser, table releasedPorts) (Reach, string) {
 	addr, _ := netip.ParseAddr(p.Address)
 	if addr.IsLoopback() {
 		return ReachLocal, "published on the host itself only"
 	}
 	if kind == KindFirewalld && backend != DockerOff {
-		return ReachOpen, "Docker publishes it past firewalld, which qhost does not apply to containers yet"
+		return table.reach(p)
 	}
 	user := users.of(addr)
 	own := user.QHost && len(user.Foreign) == 0
