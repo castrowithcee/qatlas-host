@@ -143,6 +143,58 @@ func TestBackupEnableWritesTheUnitsAndStartsTheTimer(t *testing.T) {
 	}
 }
 
+func TestBackupEnableAlsoWritesTheWeeklyCheckAndDisableRemovesIt(t *testing.T) {
+	f := newRegularFixture(t)
+	res := f.apply(t, ActionBackupEnable, BackupEnableArgs("disk", []string{"mon"}, 60, "UTC")...)
+	if got := f.read(t, backuprun.CheckTimerPath); got != backuprun.CheckTimer() {
+		t.Errorf("check timer:\n%s", got)
+	}
+	check := f.read(t, backuprun.CheckServicePath)
+	if !strings.Contains(check, "Wants="+backuprun.CheckHeavyTurn+"\n") || !strings.Contains(check, "--read-data-subset=5%%") {
+		t.Errorf("check service:\n%s", check)
+	}
+	if got := strings.Join(res.Entry.Commands, "\n"); !strings.Contains(got, "systemctl enable --now -- "+backuprun.CheckTimerUnit) {
+		t.Errorf("the check timer is not started: %q", got)
+	}
+	f.apply(t, ActionBackupSettings, "keep-daily=7", "keep-weekly=4", "keep-monthly=12", "check-percent=20", "check-files=3")
+	check = f.read(t, backuprun.CheckServicePath)
+	if !strings.Contains(check, "--read-data-subset=20%%") || !strings.Contains(check, " result disk 20 3\n") {
+		t.Errorf("a change of the settings did not reach the check:\n%s", check)
+	}
+	f.apply(t, ActionBackupDisable)
+	for _, p := range []string{backuprun.CheckServicePath, backuprun.CheckTimerPath} {
+		if _, err := os.Stat(f.host.path(p)); !os.IsNotExist(err) {
+			t.Errorf("%s is still there: %v", p, err)
+		}
+	}
+}
+
+func TestAHostWithTheBackupButWithoutTheCheckGetsTheCheckUnits(t *testing.T) {
+	f := newRegularFixture(t)
+	ctx := context.Background()
+	if f.host.CheckUnitsMissing() {
+		t.Error("units are missing while the backup is off")
+	}
+	f.apply(t, ActionBackupEnable, BackupEnableArgs("disk", []string{"mon"}, 60, "UTC")...)
+	for _, p := range []string{backuprun.CheckServicePath, backuprun.CheckTimerPath} {
+		if err := os.Remove(f.host.path(p)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if !f.host.CheckUnitsMissing() {
+		t.Fatal("the missing units are not seen")
+	}
+	if err := f.host.AddCheckUnits(ctx); err != nil || f.host.CheckUnitsMissing() {
+		t.Fatalf("add: %v", err)
+	}
+	if got := f.read(t, backuprun.CheckTimerPath); got != backuprun.CheckTimer() {
+		t.Errorf("check timer:\n%s", got)
+	}
+	if err := f.host.RemoveCheckUnits(ctx); err != nil || !f.host.CheckUnitsMissing() {
+		t.Fatalf("remove: %v", err)
+	}
+}
+
 func TestBackupEnableRefusesATargetThatIsNotListed(t *testing.T) {
 	f := newRegularFixture(t)
 	_, err := f.runner.Apply(context.Background(), ActionBackupEnable, BackupEnableArgs("other", []string{"mon"}, 60, "local"), nil)

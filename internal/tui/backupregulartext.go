@@ -23,6 +23,15 @@ const (
 	textBkrLastFailed    kittui.TextID = "bkr.lastfailed"
 	textBkrLastError     kittui.TextID = "bkr.lasterror"
 	textBkrResultError   kittui.TextID = "bkr.resulterror"
+	textBkrCheckNone     kittui.TextID = "bkr.checknone"
+	textBkrCheckOK       kittui.TextID = "bkr.checkok"
+	textBkrCheckSkipped  kittui.TextID = "bkr.checkskipped"
+	textBkrCheckFailed   kittui.TextID = "bkr.checkfailed"
+	textBkrCheckError    kittui.TextID = "bkr.checkerror"
+	textBkrCheckUnread   kittui.TextID = "bkr.checkunread"
+	textBkrStepCheck     kittui.TextID = "bkr.stepcheck"
+	textBkrStepSelect    kittui.TextID = "bkr.stepselect"
+	textBkrStepRestore   kittui.TextID = "bkr.steprestore"
 	textBkrNoticeMissing kittui.TextID = "bkr.noticemissing"
 	textBkrNoticeFailed  kittui.TextID = "bkr.noticefailed"
 	textBkrNoticeStale   kittui.TextID = "bkr.noticestale"
@@ -56,6 +65,9 @@ const (
 var backupNoticeTexts = map[string]kittui.TextID{
 	"missing": textBkrNoticeMissing, "failed": textBkrNoticeFailed, "stale": textBkrNoticeStale,
 }
+
+// backupCheckSteps name the steps of the weekly check, by the step of the result.
+var backupCheckSteps = map[string]kittui.TextID{"check": textBkrStepCheck, "select": textBkrStepSelect, "restore": textBkrStepRestore}
 
 var backupRegularTexts = map[kittui.TextID][2]string{
 	textPageBkTargets: {"Targets", "Ziele"},
@@ -95,6 +107,27 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 		"The result of the last run cannot be read: %s",
 		"Das Ergebnis des letzten Laufs lässt sich nicht lesen: %s",
 	},
+	textBkrCheckNone: {
+		"Weekly check: none yet. Once a week the system reads a share of the backup data and restores a few random files to prove that the backups can be restored.",
+		"Wöchentliche Prüfung: noch keine. Einmal in der Woche liest das System einen Teil der Backup-Daten und stellt einige zufällige Dateien wieder her, um zu belegen, dass sich die Backups wiederherstellen lassen.",
+	},
+	textBkrCheckOK: {
+		"Weekly check: ended well at %s, took %s. It read %d%% of the data and restored %d of %d random files intact.",
+		"Wöchentliche Prüfung: gut beendet um %s, Dauer %s. Sie las %d%% der Daten und stellte %d von %d zufälligen Dateien unversehrt wieder her.",
+	},
+	textBkrCheckSkipped: {
+		"Weekly check: ended well at %s, took %s. It read %d%% of the data. There was no snapshot yet to restore files from.",
+		"Wöchentliche Prüfung: gut beendet um %s, Dauer %s. Sie las %d%% der Daten. Es gab noch keinen Stand, aus dem sich Dateien wiederherstellen ließen.",
+	},
+	textBkrCheckFailed: {
+		"Weekly check: FAILED at %s after %s in the step %s. It was set to read %d%% of the data; %d of %d chosen files were restored intact. The backups may not be restorable, look at the repository soon.",
+		"Wöchentliche Prüfung: FEHLGESCHLAGEN um %s nach %s im Schritt %s. Sie sollte %d%% der Daten lesen, %d von %d gewählten Dateien wurden unversehrt wiederhergestellt. Die Backups lassen sich womöglich nicht wiederherstellen, sieh bald im Repository nach.",
+	},
+	textBkrCheckError:  {"Check error: %s", "Fehler der Prüfung: %s"},
+	textBkrCheckUnread: {"The result of the weekly check cannot be read: %s", "Das Ergebnis der wöchentlichen Prüfung lässt sich nicht lesen: %s"},
+	textBkrStepCheck:   {"reading the data (check)", "Daten lesen (check)"},
+	textBkrStepSelect:  {"choosing the files (select)", "Dateien wählen (select)"},
+	textBkrStepRestore: {"restoring the files (restore)", "Dateien wiederherstellen (restore)"},
 	textBkrNoticeMissing: {
 		"No result of a run yet. The Overview warns until the first run has ended; start one with the key below.",
 		"Noch kein Ergebnis eines Laufs. Die Übersicht warnt, bis der erste Lauf beendet ist. Starte einen mit der Taste unten.",

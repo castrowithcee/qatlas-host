@@ -76,7 +76,7 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 		Short: "Add a notification channel; its secret parts are read from the terminal or stdin",
 		Long: "add stores a channel. A name has 1 to 32 characters: lowercase letters, digits or '-', starting with a\n" +
 			"letter. --events takes a comma list of succeeded, failed, rolled-back, rollback-failed, not-ready, ready,\n" +
-			"container-failed, recovered, recovery-failed, update-available, patch-available and check-failed, and for a channel of the host also reboot-required, change-taken-back, oom-killed, service-failed, service-recovered, login-new-origin, login-root, login-failures, admin-added, ssh-key-added, port-opened, backup-failed, backup-done, resource-warning, resource-critical, resource-resolved, security-alert and security-finding; without it the channel receives all of them.\n\n" +
+			"container-failed, recovered, recovery-failed, update-available, patch-available and check-failed, and for a channel of the host also reboot-required, change-taken-back, oom-killed, service-failed, service-recovered, login-new-origin, login-root, login-failures, admin-added, ssh-key-added, port-opened, backup-failed, backup-done, backup-check-failed, resource-warning, resource-critical, resource-resolved, security-alert and security-finding; without it the channel receives all of them.\n\n" +
 			"Settings by type: webhook and slack take none; telegram takes --chat-id and optionally --base-url (the\n" +
 			"address of a Bot API server); smtp takes --host, --from and --to (a comma list or repeated), optionally\n" +
 			"--port, --security starttls (default) or tls, and --user.\n\n" +
