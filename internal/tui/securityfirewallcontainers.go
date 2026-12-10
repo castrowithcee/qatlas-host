@@ -16,7 +16,7 @@ import (
 // iptables, and qhost leads ufw.
 func (m *Model) containersOffered() bool {
 	r := m.sec.fw.rep
-	return m.firewallLed() && r.ContainerFirewall == firewall.ContainersOff && r.DockerBackend == firewall.DockerIptables
+	return m.firewallLed() && r.Kind == firewall.KindUFW && r.ContainerFirewall == firewall.ContainersOff && r.DockerBackend == firewall.DockerIptables
 }
 
 // containersState is the value of the row for the firewall for containers; empty without a rootful Docker.

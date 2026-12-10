@@ -189,7 +189,7 @@ func (h FirewallHost) fromPlan(sentence string, open bool, r fromRule) Plan {
 // captureFrom makes the refusals of an opening (the rule is there already) or a closing (there is none, or the port is
 // the SSH port) and fills in the reason of the rule that is closed.
 func (h FirewallHost) captureFrom(ctx context.Context, open bool, r *fromRule) (fromRule, error) {
-	if _, err := h.backend(ctx); err != nil {
+	if err := h.ufwLeads(ctx); err != nil {
 		return fromRule{}, err
 	}
 	rules, err := h.readFromRules()
@@ -212,7 +212,7 @@ func (h FirewallHost) captureFrom(ctx context.Context, open bool, r *fromRule) (
 }
 
 func (h FirewallHost) checkFrom(ctx context.Context, open bool, r fromRule) error {
-	if _, err := h.backend(ctx); err != nil {
+	if err := h.ufwLeads(ctx); err != nil {
 		return err
 	}
 	rules, err := h.readFromRules()

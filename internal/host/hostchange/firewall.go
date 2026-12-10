@@ -14,8 +14,9 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
 
-// The firewall actions open and close one port in the firewall that qhost leads, as root. Opening needs a reason,
-// which becomes the comment of the rule, so that anyone who reads the firewall later sees why the port is open.
+// The firewall actions open and close one port in the firewall that qhost leads, ufw or firewalld (firewall_firewalld.go),
+// as root. Opening needs a reason, which becomes the comment of the ufw rule or, since firewalld has no comment per rule,
+// an entry of hostfirewall.ReasonsFile, so that anyone who reads the firewall later sees why the port is open.
 // After every change, also an undo, qhost writes the list of open ports to hostfirewall.PortsFile for the deploy
 // instances and, while the firewall for containers is on (firewall_containers.go), writes its block again and reloads
 // ufw. The port of the SSH server is never closed.
@@ -31,17 +32,6 @@ const MaxFirewallReason = 120
 
 // firewallDir is the folder of hostfirewall.PortsFile. qhost does not create it: setting up the deploy service does.
 const firewallDir = "/etc/qhost-deploy"
-
-// portFirewall is what the actions need of the firewall that qhost leads. ufw is the only one so far; another
-// firewall adds its own implementation and its case in FirewallHost.backend.
-type portFirewall interface {
-	// openCommand opens the port for everyone; an empty reason makes a rule without comment.
-	openCommand(port int, proto, reason string) Command
-	// closeCommand deletes the rule that openCommand made.
-	closeCommand(port int, proto string) Command
-	// openPorts lists the single ports the firewall opens for everyone, with their reasons.
-	openPorts() ([]hostfirewall.OpenPort, error)
-}
 
 // FirewallHost names what the firewall actions read as root. Tests point it at an invented host.
 type FirewallHost struct {
@@ -73,13 +63,17 @@ func RegisterFirewallActions(r *Registry, h FirewallHost) error {
 }
 
 // firewallState is the journaled state: the port, the reason it carries and the list file before the change, and the
-// files of the block of the firewall for containers before the change while it is on.
+// files of the block of the firewall for containers before the change while it is on. Firewall is the firewall the
+// change is made in, fwUFW or fwFirewalld; a journal from before firewalld has none, which is ufw. The fields from Zone
+// on are those of firewalld (firewall_firewalld.go).
 type firewallState struct {
 	Port     int         `json:"port"`
 	Protocol string      `json:"protocol"`
 	Reason   string      `json:"reason,omitempty"`
 	File     fileState   `json:"file"`
 	Rules    []fileState `json:"rules,omitempty"`
+	Firewall string      `json:"firewall,omitempty"`
+	firewalldState
 }
 
 func (h FirewallHost) listPath() string { return h.Root + hostfirewall.PortsFile }
@@ -142,10 +136,14 @@ func (h FirewallHost) planOpen(args []string, _ []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
+	c := &firewallChange{h: h, open: true, st: &firewallState{Port: port, Protocol: proto, Reason: reason, Firewall: h.leading()}}
+	if c.st.Firewall == fwFirewalld {
+		return c.plan(firewalldOpenSentence(port, proto, reason)), nil
+	}
 	sentence := fmt.Sprintf("Open port %d (%s) in the firewall for everyone. qhost runs ufw allow with the comment %q, so that the "+
 		"firewall itself says why the port is open, and then writes the list of open ports to %s. Whatever listens on this port "+
 		"can be reached from the internet afterwards. Undo closes the port again.", port, proto, reason, hostfirewall.PortsFile)
-	return h.withBlock(h.plan(sentence, true, &firewallState{Port: port, Protocol: proto, Reason: reason})), nil
+	return h.withBlock(c.plan(sentence)), nil
 }
 
 func (h FirewallHost) planClose(args []string, _ []byte) (Plan, error) {
@@ -156,10 +154,14 @@ func (h FirewallHost) planClose(args []string, _ []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
+	c := &firewallChange{h: h, st: &firewallState{Port: port, Protocol: proto, Firewall: h.leading()}}
+	if c.st.Firewall == fwFirewalld {
+		return c.plan(firewalldCloseSentence(port, proto)), nil
+	}
 	sentence := fmt.Sprintf("Close port %d (%s) in the firewall: qhost deletes the ufw rule that lets everyone in on it, and then "+
 		"writes the list of open ports to %s. Whatever listens on this port can no longer be reached from the internet. The port of "+
 		"the SSH server is never closed. Undo opens the port again with the same reason.", port, proto, hostfirewall.PortsFile)
-	return h.withBlock(h.plan(sentence, false, &firewallState{Port: port, Protocol: proto})), nil
+	return h.withBlock(c.plan(sentence)), nil
 }
 
 // inverse builds the undo of an open (wasOpen true: close the port) or of a close (open it again).
@@ -169,31 +171,31 @@ func (h FirewallHost) inverse(wasOpen bool) func(json.RawMessage) (Plan, error) 
 		if err := decodeState(prev, &st); err != nil {
 			return Plan{}, err
 		}
-		if _, _, err := parseFirewallPort(strconv.Itoa(st.Port), st.Protocol); err != nil {
-			return Plan{}, fmt.Errorf("the recorded port cannot be restored: %w", err)
+		if st.Firewall == "" {
+			st.Firewall = fwUFW
 		}
-		if st.Reason != "" {
-			if _, err := checkFirewallReason(st.Reason); err != nil {
-				return Plan{}, fmt.Errorf("the recorded reason cannot be restored: %w", err)
-			}
-		}
-		if err := checkFileState(st.File); err != nil || st.File.Path != h.listPath() {
-			return Plan{}, fmt.Errorf("the recorded state of %s is not usable", hostfirewall.PortsFile)
-		}
-		if err := h.checkRecordedRules(st.Rules); err != nil {
+		if err := h.checkRecorded(st); err != nil {
 			return Plan{}, err
 		}
 		sentence := fmt.Sprintf("Take the change back: close port %d (%s) again and write the list of open ports.", st.Port, st.Protocol)
 		if !wasOpen {
 			sentence = fmt.Sprintf("Take the change back: open port %d (%s) again with its reason and write the list of open ports.", st.Port, st.Protocol)
 		}
-		p := h.plan(sentence, !wasOpen, &st)
+		c := &firewallChange{h: h, open: !wasOpen, st: &st}
+		p := c.plan(sentence)
 		// If the undo is the way back from a failed change, nothing resolves the list: the recorded files come back.
 		list, err := restoreCommand(st.File)
 		if err != nil {
 			return Plan{}, err
 		}
-		p.Commands = []Command{p.Commands[0], list}
+		p.Commands = append(c.portCommands(), list)
+		if st.Reasons != nil {
+			reasons, err := restoreCommand(*st.Reasons)
+			if err != nil {
+				return Plan{}, err
+			}
+			p.Commands = append(p.Commands, reasons)
+		}
 		if len(st.Rules) > 0 {
 			rules, err := restoreRules(st.Rules)
 			if err != nil {
@@ -206,18 +208,39 @@ func (h FirewallHost) inverse(wasOpen bool) func(json.RawMessage) (Plan, error) 
 	}
 }
 
-// firewallChange is one opening or closing of st's port, planned. Capture refuses what must not happen and reads the
-// list of open ports; Resolve puts the list as it will be after the change into the commands, so that an undo writes the
-// current list and not a stale copy.
-type firewallChange struct {
-	h    FirewallHost
-	open bool
-	st   *firewallState
-	want []byte
+// checkRecorded refuses a recorded state that an undo cannot use.
+func (h FirewallHost) checkRecorded(st firewallState) error {
+	if err := h.checkRecordedFirewalld(st); err != nil {
+		return err
+	}
+	if _, _, err := parseFirewallPort(strconv.Itoa(st.Port), st.Protocol); err != nil {
+		return fmt.Errorf("the recorded port cannot be restored: %w", err)
+	}
+	if st.Reason != "" {
+		if _, err := checkFirewallReason(st.Reason); err != nil {
+			return fmt.Errorf("the recorded reason cannot be restored: %w", err)
+		}
+	}
+	if err := checkFileState(st.File); err != nil || st.File.Path != h.listPath() {
+		return fmt.Errorf("the recorded state of %s is not usable", hostfirewall.PortsFile)
+	}
+	return h.checkRecordedRules(st.Rules)
 }
 
-func (h FirewallHost) plan(sentence string, open bool, st *firewallState) Plan {
-	c := &firewallChange{h: h, open: open, st: st}
+// firewallChange is one opening or closing of st's port, planned. Capture refuses what must not happen and reads the
+// list of open ports; Resolve puts the list as it will be after the change into the commands, so that an undo writes the
+// current list and not a stale copy. wantReasons is the file of reasons after the change under firewalld, nil when it
+// does not change.
+type firewallChange struct {
+	h           FirewallHost
+	open        bool
+	st          *firewallState
+	want        []byte
+	wantReasons []byte
+}
+
+func (c *firewallChange) plan(sentence string) Plan {
+	h, st := c.h, c.st
 	return Plan{
 		Sentence: sentence,
 		Commands: c.commands(hostfirewall.PortsFileContent(nil)),
@@ -229,6 +252,13 @@ func (h FirewallHost) plan(sentence string, open bool, st *firewallState) Plan {
 				return nil, err
 			}
 			st.File.After = &after
+			if st.Reasons != nil {
+				after, err := resultOf(st.Reasons.Path)
+				if err != nil {
+					return nil, err
+				}
+				st.Reasons.After = &after
+			}
 			return json.Marshal(st)
 		},
 		Check: c.check,
@@ -247,14 +277,24 @@ func (h FirewallHost) withBlock(p Plan) Plan {
 	return p
 }
 
-func (c *firewallChange) commands(content []byte) []Command {
-	be := ufwPorts{c.h.Env}
-	in, _ := json.Marshal(writeInput{Content: content})
-	cmd := be.closeCommand(c.st.Port, c.st.Protocol)
-	if c.open {
-		cmd = be.openCommand(c.st.Port, c.st.Protocol, c.st.Reason)
+// portCommands are the commands that change the firewall itself.
+func (c *firewallChange) portCommands() []Command {
+	if c.st.Firewall == fwFirewalld {
+		return c.firewalldCommands()
 	}
-	cmds := []Command{cmd, {Argv: []string{stepFileWrite, c.h.listPath()}, Builtin: true, Secret: in, SecretLabel: contentLabel}}
+	if c.open {
+		return []Command{ufwPorts{}.openCommand(c.st.Port, c.st.Protocol, c.st.Reason)}
+	}
+	return []Command{ufwPorts{}.closeCommand(c.st.Port, c.st.Protocol)}
+}
+
+func (c *firewallChange) commands(content []byte) []Command {
+	in, _ := json.Marshal(writeInput{Content: content})
+	cmds := append(c.portCommands(), Command{Argv: []string{stepFileWrite, c.h.listPath()}, Builtin: true, Secret: in, SecretLabel: contentLabel})
+	// The preview, before the capture made the list, names the file of reasons; the capture leaves it out when it stays.
+	if c.st.Firewall == fwFirewalld && (c.want == nil || c.wantReasons != nil) {
+		cmds = append(cmds, c.reasonsCommand())
+	}
 	if len(c.st.Rules) > 0 {
 		cmds = append(cmds, c.h.blockCommands(blockWrite)...)
 	}
@@ -266,14 +306,23 @@ func (c *firewallChange) indexIn(ports []hostfirewall.OpenPort) int {
 }
 
 func (c *firewallChange) capture(ctx context.Context) (json.RawMessage, error) {
-	be, err := c.h.backend(ctx)
+	kind, err := c.h.backend(ctx)
 	if err != nil {
 		return nil, err
+	}
+	if kind != c.st.Firewall {
+		return nil, Refusef("this change is for %s, but %s leads the firewall of this host now, so qhost changes nothing", c.st.Firewall, kind)
 	}
 	if _, err := os.Stat(c.h.Root + firewallDir); err != nil {
 		return nil, Refusef("%s does not exist; qhost does not create it. Set up the deploy service first with 'sudo qhost deploy setup'", firewallDir)
 	}
-	ports, err := be.openPorts()
+	if kind == fwFirewalld {
+		if err := c.captureFirewalld(ctx); err != nil {
+			return nil, err
+		}
+		return json.Marshal(c.st)
+	}
+	ports, err := ufwPorts{c.h.Env}.openPorts()
 	if err != nil {
 		return nil, Refusef("the rules of the firewall cannot be read: %v", err)
 	}
@@ -319,20 +368,15 @@ func (c *firewallChange) apply(ctx context.Context, ports []hostfirewall.OpenPor
 }
 
 func (c *firewallChange) check(ctx context.Context) error {
-	be, err := c.h.backend(ctx)
-	if err != nil {
+	if _, err := c.h.backend(ctx); err != nil {
 		return err
 	}
-	ports, err := be.openPorts()
-	if err != nil {
+	if c.st.Firewall == fwFirewalld {
+		if err := c.checkFirewalld(ctx); err != nil {
+			return err
+		}
+	} else if err := c.checkUFW(); err != nil {
 		return err
-	}
-	st, at := c.st, c.indexIn(ports)
-	switch {
-	case c.open && (at < 0 || ports[at].Reason != st.Reason):
-		return fmt.Errorf("ufw does not show port %d (%s) open with its reason after the change", st.Port, st.Protocol)
-	case !c.open && at >= 0:
-		return fmt.Errorf("ufw still opens port %d (%s) after the change", st.Port, st.Protocol)
 	}
 	// Without a resolved list, after a restore, only the rules are checked.
 	if c.want == nil {
@@ -343,6 +387,21 @@ func (c *firewallChange) check(ctx context.Context) error {
 	}
 	if len(c.st.Rules) > 0 {
 		return c.h.checkBlockFiles()
+	}
+	return nil
+}
+
+func (c *firewallChange) checkUFW() error {
+	ports, err := ufwPorts{c.h.Env}.openPorts()
+	if err != nil {
+		return err
+	}
+	st, at := c.st, c.indexIn(ports)
+	switch {
+	case c.open && (at < 0 || ports[at].Reason != st.Reason):
+		return fmt.Errorf("ufw does not show port %d (%s) open with its reason after the change", st.Port, st.Protocol)
+	case !c.open && at >= 0:
+		return fmt.Errorf("ufw still opens port %d (%s) after the change", st.Port, st.Protocol)
 	}
 	return nil
 }
@@ -360,17 +419,38 @@ func (h FirewallHost) refuseSSHPort(ctx context.Context, port int) error {
 	return nil
 }
 
-// backend returns the firewall that qhost leads, or refuses with the reason it cannot. Only ufw can be led; it counts
-// as leading under the same conditions as in the report of qhost host firewall (kind ufw, control can-lead).
-func (h FirewallHost) backend(ctx context.Context) (portFirewall, error) {
+// backend returns the firewall that qhost leads, fwUFW or fwFirewalld, or refuses with the reason it cannot. It counts
+// as leading under the same conditions as in the report of qhost host firewall (control can-lead).
+func (h FirewallHost) backend(ctx context.Context) (string, error) {
 	switch {
 	case hostfirewall.PleskLeads(h.Env.FS):
-		return nil, Refusef("another tool (Plesk) leads the firewall of this host; qhost only assesses it and does not change it")
+		return "", Refusef("another tool (Plesk) leads the firewall of this host; qhost only assesses it and does not change it")
 	case hostfirewall.UFWEnabled(ctx, h.Env):
-		return ufwPorts{h.Env}, nil
+		return fwUFW, nil
+	case hostfirewall.FirewalldLeads(ctx, h.Env):
+		return fwFirewalld, nil
 	}
-	return nil, Refusef("ufw is not turned on, so qhost does not change the firewall: it opens and closes ports in ufw only, " +
-		"and does not touch firewalld, nftables, iptables or a host without a firewall; turn ufw on first if ufw is the firewall you want")
+	return "", Refusef("ufw is not turned on and firewalld does not run, so qhost does not change the firewall: it opens and closes ports " +
+		"in ufw or firewalld only, and does not touch nftables, iptables or a host without a firewall; turn on the firewall you want first")
+}
+
+// ufwLeads refuses unless ufw leads the firewall: rules for one network and the firewall for containers exist for ufw only.
+func (h FirewallHost) ufwLeads(ctx context.Context) error {
+	kind, err := h.backend(ctx)
+	if err == nil && kind != fwUFW {
+		return Refusef("firewalld leads the firewall of this host; qhost does this only where ufw leads the firewall")
+	}
+	return err
+}
+
+// leading is the firewall a plan names before its capture reads the host as root: firewalld where it leads, else ufw,
+// whose capture refuses when ufw does not lead either. It reads what every user may read, and nothing from a host
+// without file system, such as the one a proposal is checked with.
+func (h FirewallHost) leading() string {
+	if h.Env.FS != nil && hostfirewall.FirewalldLeads(context.Background(), h.Env) {
+		return fwFirewalld
+	}
+	return fwUFW
 }
 
 func sortedPorts(p []hostfirewall.OpenPort) []hostfirewall.OpenPort {

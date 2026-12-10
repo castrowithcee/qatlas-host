@@ -21,12 +21,14 @@ import (
 type fwWorld struct {
 	root      string
 	calls     []string
-	kind      string // "ufw", "none" or "plesk"
+	kind      string // "ufw", "firewalld", "none" or "plesk"
 	sshPorts  []int
 	sshErr    error
 	ufwBroken bool // ufw commands fail
 	// containers plays iptables and Docker for the firewall for containers (firewall_containers_test.go).
 	containers containerWorld
+	// firewalld plays firewall-cmd while kind is "firewalld" (firewall_firewalld_test.go).
+	firewalld firewalldWorld
 }
 
 func (w *fwWorld) path(p string) string { return filepath.Join(w.root, p) }
@@ -35,6 +37,9 @@ func (w *fwWorld) Run(_ context.Context, c Command) ([]byte, error) {
 	w.calls = append(w.calls, c.Display())
 	if out, done, err := w.runContainers(c); done {
 		return out, err
+	}
+	if c.Argv[0] == hostfirewall.FirewallCmd {
+		return w.firewalld.run(c.Argv[1:], true)
 	}
 	if c.Builtin {
 		return nil, runFileStep(c, fileOps{
@@ -79,8 +84,11 @@ func (w *fwWorld) host() FirewallHost {
 				if out, ok := w.containers.read(name, args); ok {
 					return out, nil
 				}
-				if name == "systemctl" && args[1] == "ufw" && w.kind == "ufw" {
+				if name == "systemctl" && args[1] == w.kind && (w.kind == "ufw" || w.kind == "firewalld") {
 					return []byte("active\n"), nil
+				}
+				if name == hostfirewall.FirewallCmd && w.kind == "firewalld" {
+					return w.firewalld.run(args, false)
 				}
 				return []byte("inactive\n"), errors.New("exit status 3")
 			},
