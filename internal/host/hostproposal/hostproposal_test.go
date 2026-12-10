@@ -201,6 +201,8 @@ func TestRefusedRegularBackupProposals(t *testing.T) {
 	}{
 		"settings": {hostchange.ActionBackupSettings, []string{"include=/data", "keep-daily=7", "keep-weekly=4", "keep-monthly=12"}, "cannot be proposed"},
 		"off":      {hostchange.ActionBackupDisable, nil, "cannot be proposed"},
+		"adopt": {hostchange.ActionBackupAdopt, []string{"0123456789ab", "restic", "cron", "/etc/crontab", "disk", "mon", "01:00", "UTC",
+			"local", "path=/srv/backup"}, "cannot be proposed"},
 		"bad time": {hostchange.ActionBackupEnable, []string{"disk", "mon", "25:00", "local"}, "do not fit"},
 	} {
 		if _, err := c.Check(tc.action, tc.args, nil); err == nil || !strings.Contains(err.Error(), tc.want) {

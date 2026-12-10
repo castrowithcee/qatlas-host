@@ -24,7 +24,9 @@ var backupEnableLong = "enable runs the action backup.enable as root: it switche
 	"target too. The system runs each backup: restic as root in a sandbox that reads every file, writes only its cache\n" +
 	backuprun.CacheDir + ", its result " + backuprun.ResultPath + " and, for a folder on the host, the folder of the target, and reaches only the target, with the key and\n" +
 	"the access of the target through LoadCredentialEncrypted=. It waits for its turn among the heavy tasks of the host\n" +
-	"(" + backuprun.HeavyTurn + "), saves the list of the installed packages, a consistent copy of the history\n" +
+	"(" + backuprun.HeavyTurn + "), lets every deploy service dump the databases of its stacks ('qhost backup dumps', the one\n" +
+	"step that runs qhost, as root outside the sandbox; a failed dump does not stop the backup), saves the list of the\n" +
+	"installed packages, a consistent copy of the history\n" +
 	"database of the host service and the scope, and then removes the snapshots beyond the retention with restic\n" +
 	"forget --prune. The scope is /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes and the state of qhost\n" +
 	"(/var/lib/qhost, /var/lib/qhost-deploy*, /var/lib/qhost-host/journal); the machine key of the vault, the backups\n" +
@@ -54,7 +56,8 @@ func newBackupRegularCommands(program *cobracli.Program, state *notRunning, secr
 			"the background; its result appears in " + backuprun.ResultPath + ". The regular backup must be switched on.",
 		Args: cobra.NoArgs,
 	}, func([]string) ([]string, error) { return []string{hostchange.ActionBackupRun}, nil })
-	return append([]*cobra.Command{enable, disable, run, newBackupSettingsCommand(program, secrets)}, newBackupReadCommands(program, state)...)
+	return append([]*cobra.Command{enable, disable, run, newBackupSettingsCommand(program, secrets), newBackupDumpsCommand(program, state)},
+		newBackupReadCommands(program, state)...)
 }
 
 // backupChangeCommand makes cmd run the action whose arguments args builds, as root, like 'host apply'.
@@ -78,30 +81,42 @@ func backupChangeCommand(program *cobracli.Program, secrets *redact.Redactor, cm
 
 // backupEnableArgs takes the time of the backup place from the schedule of the host.
 func backupEnableArgs(given []string) ([]string, error) {
+	days, start, zone, err := backupPlace()
+	if err != nil {
+		return nil, err
+	}
+	return append([]string{hostchange.ActionBackupEnable}, hostchange.BackupEnableArgs(given[0], days, start, zone)...), nil
+}
+
+// backupPlace reads the weekdays, the start (minutes after midnight) and the zone of the backup place of the schedule.
+func backupPlace() ([]string, int, string, error) {
 	s, _, err := schedule.Read(schedulePaths())
 	if err != nil {
-		return nil, scheduleFailure(err, "the schedule cannot be read: ")
+		return nil, 0, "", scheduleFailure(err, "the schedule cannot be read: ")
 	}
 	for _, p := range s.Places() {
 		if p.Name == schedule.PlaceBackup {
-			return append([]string{hostchange.ActionBackupEnable}, hostchange.BackupEnableArgs(given[0], p.Days.Names(), p.Start, s.Zone)...), nil
+			return p.Days.Names(), p.Start, s.Zone, nil
 		}
 	}
-	return nil, &cli.Failure{Code: output.CodeRuntime, Message: "the schedule has no backup place"}
+	return nil, 0, "", &cli.Failure{Code: output.CodeRuntime, Message: "the schedule has no backup place"}
 }
 
 func newBackupSettingsCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var include, exclude []string
-	var daily, weekly, monthly int
+	var daily, weekly, monthly, checkPercent, checkFiles int
 	cmd := &cobra.Command{
-		Use:   "settings [--include <path>]... [--exclude <path>]... [--keep-daily <n>] [--keep-weekly <n>] [--keep-monthly <n>]",
+		Use:   "settings [--include <path>]... [--exclude <path>]... [--keep-daily <n>] [--keep-weekly <n>] [--keep-monthly <n>] [--check-percent <n>] [--check-files <n>]",
 		Short: "Change what the regular backup saves and leaves out and how many snapshots it keeps (needs root)",
 		Long: "settings runs the action backup.settings as root. --include adds a path to the scope and --exclude leaves a path\n" +
 			"out, each repeatable; a given list replaces the one before, and --include '' or --exclude '' empties it. A path\n" +
 			"is absolute and clean, of letters, digits, . _ / @ + - and the wildcard *. --keep-daily, --keep-weekly and\n" +
-			"--keep-monthly set how many daily, weekly and monthly snapshots restic forget keeps (7, 4 and 12 at first). What\n" +
-			"is not given stays. It writes " + backuprun.SettingsPath + " and, while the regular backup is switched on, its\n" +
-			"service, which the next run uses. An agent cannot propose it.",
+			"--keep-monthly set how many daily, weekly and monthly snapshots restic forget keeps (7, 4 and 12 at first).\n" +
+			"--check-percent (5 at first, 1 to 100) is the share of the data in the repository that the weekly check reads with\n" +
+			"restic check, and --check-files (5 at first, 1 to 100) the number of random files of the last snapshot it\n" +
+			"restores and compares; 0 returns to the first value.\n" +
+			"What is not given stays. It writes " + backuprun.SettingsPath + " and, while the regular backup is switched on,\n" +
+			"its services, which the next run uses. An agent cannot propose it.",
 		Args: cobra.NoArgs,
 	}
 	flags := cmd.Flags()
@@ -110,6 +125,8 @@ func newBackupSettingsCommand(program *cobracli.Program, secrets *redact.Redacto
 	flags.IntVar(&daily, "keep-daily", 0, "number of daily snapshots to keep")
 	flags.IntVar(&weekly, "keep-weekly", 0, "number of weekly snapshots to keep")
 	flags.IntVar(&monthly, "keep-monthly", 0, "number of monthly snapshots to keep")
+	flags.IntVar(&checkPercent, "check-percent", 0, "share of the data the weekly check reads, in percent")
+	flags.IntVar(&checkFiles, "check-files", 0, "number of random files the weekly check restores")
 	return backupChangeCommand(program, secrets, cmd, func([]string) ([]string, error) {
 		s, _, err := backuprun.ReadSettings(backupSettingsFile())
 		if err != nil {
@@ -131,6 +148,12 @@ func newBackupSettingsCommand(program *cobracli.Program, secrets *redact.Redacto
 			if flags.Changed(k.flag) {
 				*k.keep = k.value
 			}
+		}
+		if flags.Changed("check-percent") {
+			s.CheckPercent = checkPercent
+		}
+		if flags.Changed("check-files") {
+			s.CheckFiles = checkFiles
 		}
 		if err := s.Validate(); err != nil {
 			return nil, usageFailure(err.Error(), "Correct the value; see 'qhost backup settings --help'.")

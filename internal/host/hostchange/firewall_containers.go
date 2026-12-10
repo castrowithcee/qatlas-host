@@ -84,7 +84,7 @@ func (c *containerSetup) commands() []Command {
 }
 
 func (c *containerSetup) capture(ctx context.Context) (json.RawMessage, error) {
-	if _, err := c.h.backend(ctx); err != nil {
+	if err := c.h.ufwLeads(ctx); err != nil {
 		return nil, err
 	}
 	if _, err := os.Stat(c.h.Root + firewallDir); err != nil {

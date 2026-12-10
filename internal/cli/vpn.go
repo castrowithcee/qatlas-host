@@ -1,0 +1,182 @@
+package cli
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"os"
+	"strconv"
+
+	"github.com/spf13/cobra"
+
+	"github.com/castrowithcee/qatlas-kit/cobracli"
+	"github.com/castrowithcee/qatlas-kit/output"
+	"github.com/castrowithcee/qatlas-kit/redact"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
+	"github.com/castrowithcee/qatlas-host/internal/tools"
+)
+
+// vpnEnv is what the VPN commands read from the host. Tests replace it so no real host is involved.
+var vpnEnv = vpnEnvironment{
+	statePath:          vpnhub.StatePath,
+	wireGuardInstalled: hostchange.DefaultVPNHost().WireGuardInstalled,
+	unit:               func(ctx context.Context) (string, error) { return unitActive(ctx, hostservices.Reader{}) },
+	interfaceUp: func() bool {
+		_, err := os.Stat("/sys/class/net/" + vpnhub.Interface)
+		return err == nil
+	},
+}
+
+type vpnEnvironment struct {
+	statePath          string
+	wireGuardInstalled func() bool
+	// unit returns the ActiveState of the unit of the hub, "" when systemd does not know it.
+	unit        func(context.Context) (string, error)
+	interfaceUp func() bool
+}
+
+func unitActive(ctx context.Context, r hostservices.Reader) (string, error) {
+	s, err := r.Show(ctx, vpnhub.Unit)
+	if errors.Is(err, hostservices.ErrNotFound) {
+		return "", nil
+	}
+	return s.Active, err
+}
+
+func init() {
+	tools.Register("vpn.hub.show", func(ctx context.Context, _ json.RawMessage) (json.RawMessage, error) {
+		if err := hostEnv.requireAdmin(); err != nil {
+			return nil, err
+		}
+		return encodeResult(vpnHubResult(ctx))
+	})
+}
+
+func newVPNCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+	hub := &cobra.Command{
+		Use:   "hub",
+		Short: "Make this host the hub of your own WireGuard network, show it or remove it",
+		Long: "The hub is the host that the devices and hosts of your own WireGuard network connect to, reachable by a DNS name.\n" +
+			"show reads its state without root; setup and remove change the host as root. See 'qhost help vpn-hub'.",
+		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
+	}
+	hub.AddCommand(newVPNHubSetupCommand(program, secrets), newVPNHubShowCommand(program), newVPNHubRemoveCommand(program, secrets))
+	cmd := &cobra.Command{
+		Use:               "vpn",
+		Short:             "Your own WireGuard network: its hub",
+		Long:              "The VPN connects your own hosts and devices. Today this host can be its hub. See 'qhost help vpn-hub'.",
+		PersistentPreRunE: func(_ *cobra.Command, _ []string) error { return hostEnv.requireAdmin() },
+		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
+	}
+	cmd.AddCommand(hub)
+	return cmd
+}
+
+func newVPNHubSetupCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+	var gate *cobracli.Gate
+	var network string
+	var port int
+	cmd := &cobra.Command{
+		Use:   "setup <dns-name> [--network <cidr>] [--port <port>]",
+		Short: "Make this host the hub of your own WireGuard network (needs root)",
+		Long: "Runs the action vpn.hub-setup as root. The DNS name is the name the members connect to; it must already point to this\n" +
+			"host, qhost sets no DNS record. The network defaults to " + vpnhub.DefaultNetwork + " (a private network that must not overlap a route of\n" +
+			"this host) and the port to " + strconv.Itoa(vpnhub.DefaultPort) + " (udp). If WireGuard is not installed, the recipe wireguard (wireguard-tools) is installed first.\n" +
+			"The hub makes its private key on this host and keeps it only in " + vpnhub.ConfigPath + " (root only); no output shows it.\n" +
+			"It turns on forwarding of IPv4, adds one ufw rule for forwarding inside the network, opens the port in ufw with the reason\n" +
+			"WireGuard, starts " + vpnhub.Unit + " and writes " + vpnhub.StatePath + ". Only ufw is supported. Without --confirm it shows the\n" +
+			"sentence and the commands of each step and exits with code 2. 'sudo qhost host undo' takes back the setup; the recipe stays.",
+		Args: cobra.ExactArgs(1),
+		RunE: func(c *cobra.Command, args []string) error {
+			if err := requireRoot("vpn hub setup"); err != nil {
+				return err
+			}
+			portArg := ""
+			if c.Flags().Changed("port") {
+				portArg = strconv.Itoa(port)
+			}
+			s, err := vpnhub.ParseSettings(args[0], network, portArg)
+			if err != nil {
+				return usageFailure(err.Error(), "Give a DNS name such as vpn.example.org, a private network such as "+vpnhub.DefaultNetwork+" and a port from 1 to 65535.")
+			}
+			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
+			if !vpnEnv.wireGuardInstalled() {
+				recipe := []string{hostchange.ActionRecipeInstall, recipes.WireGuardRecipeName}
+				// An unconfirmed run shows the plan and ends with the missing confirmation; go on to show the next plan then.
+				if err := applyChange(c, program, secrets, recipe, 0, unconfirmed); err != nil && (unconfirmed == nil || !errors.Is(err, unconfirmed)) {
+					return err
+				}
+			}
+			return applyChange(c, program, secrets, append([]string{hostchange.ActionVPNHubSetup}, hostchange.VPNHubSetupArgs(s)...), 0, unconfirmed)
+		},
+	}
+	cmd.Flags().StringVar(&network, "network", "", "private network of the VPN (default "+vpnhub.DefaultNetwork+")")
+	cmd.Flags().IntVar(&port, "port", vpnhub.DefaultPort, "UDP port of the hub")
+	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	return cmd
+}
+
+func newVPNHubRemoveCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+	var gate *cobracli.Gate
+	cmd := &cobra.Command{
+		Use:   "remove",
+		Short: "Take the hub away from this host (needs root)",
+		Long: "Runs the action vpn.hub-remove as root: stops and turns off " + vpnhub.Unit + ", deletes the ufw forwarding rule, closes the\n" +
+			"port in ufw and deletes " + vpnhub.SysctlPath + ", " + vpnhub.ConfigPath + " (with the private key of the hub) and " + vpnhub.StatePath + ".\n" +
+			"Forwarding of IPv4 stays on and WireGuard stays installed. Members can no longer connect, and a new hub makes a new key that\n" +
+			"every member has to learn. It cannot be undone. Without --confirm it shows the sentence and the commands and exits with code 2.",
+		Args: cobra.NoArgs,
+		RunE: func(c *cobra.Command, _ []string) error {
+			if err := requireRoot("vpn hub remove"); err != nil {
+				return err
+			}
+			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
+			return applyChange(c, program, secrets, []string{hostchange.ActionVPNHubRemove}, 0, unconfirmed)
+		},
+	}
+	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	return cmd
+}
+
+func newVPNHubShowCommand(program *cobracli.Program) *cobra.Command {
+	return &cobra.Command{
+		Use:   "show",
+		Short: "Show whether this host is the hub and whether it runs",
+		Long: "Shows the hub of " + vpnhub.StatePath + " (DNS name, network, address of the hub, port, interface) and whether the\n" +
+			"interface exists and the unit " + vpnhub.Unit + " is active. It needs no root and changes nothing. The private key is never shown.",
+		Args: cobra.NoArgs,
+		RunE: func(c *cobra.Command, _ []string) error {
+			r, err := vpnHubResult(c.Context())
+			if err != nil {
+				return hostError("vpn hub show", err)
+			}
+			return output.Encode(c.OutOrStdout(), program.Format(), r)
+		},
+	}
+}
+
+func vpnHubResult(ctx context.Context) (output.Object, error) {
+	st, err := vpnhub.Read(vpnEnv.statePath)
+	if err != nil {
+		return output.Object{}, err
+	}
+	h := st.Hub
+	if h == nil {
+		return output.Object{Fields: []output.Field{{Name: "hub", Value: false}}}, nil
+	}
+	active, err := vpnEnv.unit(ctx)
+	if err != nil {
+		return output.Object{}, err
+	}
+	up := vpnEnv.interfaceUp()
+	return output.Object{Fields: []output.Field{
+		{Name: "hub", Value: true}, {Name: "dns_name", Value: h.DNSName}, {Name: "network", Value: h.Network},
+		{Name: "address", Value: h.Address}, {Name: "port", Value: h.Port}, {Name: "interface", Value: h.Interface},
+		{Name: "interface_up", Value: up}, {Name: "unit", Value: vpnhub.Unit}, {Name: "unit_active", Value: active == "active"},
+		{Name: "running", Value: up && active == "active"},
+	}}, nil
+}

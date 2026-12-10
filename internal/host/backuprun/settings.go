@@ -1,5 +1,5 @@
 // Package backuprun describes the regular backup of the host: what it saves and leaves out, how long its snapshots
-// are kept, the systemd service and timer that run restic without qhost, and the result each run leaves for the
+// are kept, the systemd service and timer that run restic or borg without qhost, and the result each run leaves for the
 // host service. It builds texts and reads files only and runs nothing.
 package backuprun
 
@@ -34,7 +34,7 @@ const (
 	maxKeep  = 1000
 )
 
-// Keep is how many snapshots restic forget keeps: the last one of each of so many days, weeks and months.
+// Keep is how many snapshots the retention keeps (restic forget, borg prune): the last one of each of so many days, weeks and months.
 type Keep struct {
 	Daily   int `json:"daily"`
 	Weekly  int `json:"weekly"`
@@ -52,6 +52,33 @@ type Settings struct {
 	Include []string `json:"include,omitempty"`
 	Exclude []string `json:"exclude,omitempty"`
 	Keep    Keep     `json:"keep"`
+	// CheckPercent is the share of the data the weekly check reads, CheckFiles the number of files it restores;
+	// zero is the default (CheckData, CheckFileCount).
+	CheckPercent int `json:"check_percent,omitempty"`
+	CheckFiles   int `json:"check_files,omitempty"`
+}
+
+// The defaults and limits of the weekly check.
+const (
+	DefaultCheckPercent = 5
+	DefaultCheckFiles   = 5
+	maxCheckFiles       = 100
+)
+
+// CheckData is the share of the data, in percent, that the weekly check reads from the target.
+func (s Settings) CheckData() int {
+	if s.CheckPercent == 0 {
+		return DefaultCheckPercent
+	}
+	return s.CheckPercent
+}
+
+// CheckFileCount is how many random files the weekly check restores and verifies.
+func (s Settings) CheckFileCount() int {
+	if s.CheckFiles == 0 {
+		return DefaultCheckFiles
+	}
+	return s.CheckFiles
 }
 
 // NewSettings are the settings before a person changed any: the default retention and no target.
@@ -90,6 +117,12 @@ func (s Settings) Validate() error {
 		if n < 0 || n >= maxKeep {
 			return fmt.Errorf("each number of kept snapshots must be from 0 to %d", maxKeep-1)
 		}
+	}
+	if s.CheckPercent < 0 || s.CheckPercent > 100 {
+		return errors.New("the share of the data the check reads must be from 1 to 100 percent")
+	}
+	if s.CheckFiles < 0 || s.CheckFiles > maxCheckFiles {
+		return fmt.Errorf("the number of files the check restores must be from 1 to %d", maxCheckFiles)
 	}
 	if k.Daily+k.Weekly+k.Monthly == 0 {
 		return errors.New("keep at least one daily, weekly or monthly snapshot")
@@ -137,11 +170,13 @@ func (s Settings) Marshal() ([]byte, error) {
 
 // The keys of the arguments of the settings, as Args writes them.
 const (
-	argInclude = "include"
-	argExclude = "exclude"
-	argDaily   = "keep-daily"
-	argWeekly  = "keep-weekly"
-	argMonthly = "keep-monthly"
+	argInclude      = "include"
+	argExclude      = "exclude"
+	argDaily        = "keep-daily"
+	argWeekly       = "keep-weekly"
+	argMonthly      = "keep-monthly"
+	argCheckPercent = "check-percent"
+	argCheckFiles   = "check-files"
 )
 
 // Args are the choices of the settings as key=value, the target left out: every path added, every path left out
@@ -154,14 +189,21 @@ func (s Settings) Args() []string {
 	for _, p := range s.Exclude {
 		out = append(out, argExclude+"="+p)
 	}
+	if s.CheckPercent != 0 {
+		out = append(out, argCheckPercent+"="+strconv.Itoa(s.CheckPercent))
+	}
+	if s.CheckFiles != 0 {
+		out = append(out, argCheckFiles+"="+strconv.Itoa(s.CheckFiles))
+	}
 	return append(out, argDaily+"="+strconv.Itoa(s.Keep.Daily), argWeekly+"="+strconv.Itoa(s.Keep.Weekly),
 		argMonthly+"="+strconv.Itoa(s.Keep.Monthly))
 }
 
 // ApplyArgs returns s with the choices of args, as Args writes them, in place of its own: the lists are replaced
-// as a whole and the three numbers are required. The target stays.
+// as a whole and the three numbers are required. The target stays, and so do the choices of the check unless args
+// name them.
 func (s Settings) ApplyArgs(args []string) (Settings, error) {
-	out := Settings{Format: SettingsFormat, Target: s.Target}
+	out := Settings{Format: SettingsFormat, Target: s.Target, CheckPercent: s.CheckPercent, CheckFiles: s.CheckFiles}
 	keep := map[string]*int{argDaily: &out.Keep.Daily, argWeekly: &out.Keep.Weekly, argMonthly: &out.Keep.Monthly}
 	seen := map[string]bool{}
 	for _, kv := range args {
@@ -181,8 +223,18 @@ func (s Settings) ApplyArgs(args []string) (Settings, error) {
 			}
 			seen[k] = true
 			*keep[k] = n
+		case argCheckPercent, argCheckFiles:
+			n, err := strconv.Atoi(v)
+			if err != nil {
+				return Settings{}, fmt.Errorf("%s takes one number, not %q", k, v)
+			}
+			if k == argCheckPercent {
+				out.CheckPercent = n
+			} else {
+				out.CheckFiles = n
+			}
 		default:
-			return Settings{}, fmt.Errorf("unknown setting %q; use include, exclude, keep-daily, keep-weekly and keep-monthly", k)
+			return Settings{}, fmt.Errorf("unknown setting %q; use include, exclude, keep-daily, keep-weekly, keep-monthly, check-percent and check-files", k)
 		}
 	}
 	if len(seen) != 3 {

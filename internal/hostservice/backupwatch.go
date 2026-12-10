@@ -98,20 +98,59 @@ func (w *backupWatch) look(ctx context.Context) {
 	if first && w.now().Sub(r.Finished) > backupMaxAge {
 		return
 	}
-	w.submit(backupEvent(r))
+	w.submit(backupEvent(r, w.failedDumps(r)))
 }
 
-// backupEvent is the event of a result; the text of restic is cut and shows printable characters only.
-func backupEvent(r backuprun.Result) notifier.Event {
-	info := &notifier.BackupInfo{Target: backupText(r.Target, 64), FailedStep: backupText(r.FailedStep, 64), Seconds: int64(r.Duration().Seconds())}
+// maxDumpsFailed bounds how many failed dumps an event names.
+const maxDumpsFailed = 10
+
+// failedDumps names the dumps that failed in the run of r as stack/service, cut and printable. The summary of the dumps
+// belongs to the run when it ended between the start and the end of it; an older one is of an earlier run, and a
+// summary that cannot be read is no news.
+func (w *backupWatch) failedDumps(r backuprun.Result) []string {
+	if w.cfg.DumpsPath == "" || r.Started.IsZero() {
+		return nil
+	}
+	d, ok, err := backuprun.ReadDumps(w.cfg.DumpsPath)
+	if err != nil {
+		w.warn("the summary of the dumps cannot be read", err)
+		return nil
+	}
+	if !ok || d.Finished.Before(r.Started) || d.Finished.After(r.Finished) {
+		return nil
+	}
+	var out []string
+	for _, e := range d.Failed() {
+		name := e.Stack
+		if e.State == backuprun.DumpUnreachable {
+			name = "the databases of the " + e.Engine + " engine"
+		} else if e.Service != "" {
+			name += "/" + e.Service
+		}
+		if len(out) == maxDumpsFailed {
+			return append(out, "and more")
+		}
+		out = append(out, backupText(name, 64))
+	}
+	return out
+}
+
+// backupEvent is the event of a result and the dumps that failed before it; the text of restic is cut and shows
+// printable characters only. A run that saved the scope but lacks dumps is reported as a failure at the step dumps.
+func backupEvent(r backuprun.Result, dumpsFailed []string) notifier.Event {
+	info := &notifier.BackupInfo{Target: backupText(r.Target, 64), FailedStep: backupText(r.FailedStep, 64), Seconds: int64(r.Duration().Seconds()),
+		DumpsFailed: dumpsFailed}
+	if r.OK() && len(dumpsFailed) > 0 {
+		info.FailedStep = notifier.FailedStepDumps
+	}
 	if r.Summary != nil {
 		info.Bytes, info.Added = r.Summary.TotalBytesProcessed, r.Summary.DataAdded
 	}
 	ev := notifier.Event{Type: notifier.EventBackupDone, Backup: info, Time: r.Finished, Subject: notifier.Subject{Area: "backup", Name: info.Target}}
-	if !r.OK() {
+	if !r.OK() || len(dumpsFailed) > 0 {
 		ev.Type = notifier.EventBackupFailed
 		ev.Error = backupText(r.Error, maxBackupText)
-		if ev.Error == "" {
+		if ev.Error == "" && !r.OK() {
 			ev.Error = "the run ended with the systemd result " + backupText(r.ServiceResult, 64)
 		}
 	}
@@ -187,9 +226,11 @@ func (w *backupWatch) view() control.HostBackupResult {
 		if r.Summary != nil {
 			run.Bytes, run.Added = r.Summary.TotalBytesProcessed, r.Summary.DataAdded
 		}
+		run.DumpsFailed = w.failedDumps(r)
 		res.Last = run
 		res.SnapshotsError = backupText(r.SnapshotsError, maxBackupText)
 	}
+	w.viewCheck(&res)
 	list, ok, err := backuprun.ReadSnapshots(w.cfg.SnapshotsPath)
 	switch {
 	case err != nil:
@@ -227,4 +268,24 @@ func (s *server) backupRead(*call) (any, error) {
 		return control.HostBackupResult{Snapshots: []control.HostBackupSnapshot{}}, nil
 	}
 	return s.backup.view(), nil
+}
+
+// viewCheck adds the last result of the weekly check, if the host service watches it.
+func (w *backupWatch) viewCheck(res *control.HostBackupResult) {
+	if w.cfg.CheckResultPath == "" {
+		return
+	}
+	c, ok, err := backuprun.ReadCheckResult(w.cfg.CheckResultPath)
+	switch {
+	case err != nil:
+		res.CheckError = backupText(err.Error(), maxBackupText)
+	case ok:
+		run := &control.HostBackupCheck{Target: backupText(c.Target, 64), Finished: c.Finished, OK: c.OK(), Skipped: c.RestoreSkipped(),
+			FailedStep: backupText(c.FailedStep, 64), ServiceResult: backupText(c.ServiceResult, 64), Error: backupText(c.Error, maxBackupText),
+			DataPercent: c.DataPercent, FilesWanted: c.FilesWanted, FilesChosen: c.FilesChosen, FilesRestored: c.FilesRestored}
+		if !c.Started.IsZero() {
+			run.Seconds = int64(c.Finished.Sub(c.Started).Seconds())
+		}
+		res.Check = run
+	}
 }

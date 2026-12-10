@@ -17,15 +17,17 @@ const (
 	// SnapshotsFormat is the format number of the list of the snapshots, its first line format=<number>. Like the
 	// result it is written by the unit and read here, so both change together.
 	SnapshotsFormat = 1
-	// maxSnapshots bounds the file, and the output of restic before the unit saves it.
+	// maxSnapshots bounds the file, and the output of the tool before the unit saves it.
 	maxSnapshots = 2 << 20
 	// snapshotFields is the sed command the unit runs over the output of restic to drop the paths and the
 	// exclusions of each snapshot, which a reader does not need and which make up most of the file.
 	snapshotFields = `s/"paths":[[][^]]*[]],*//g;s/"excludes":[[][^]]*[]],*//g`
+	// borgSnapshotFields joins the lines of the list of borg, which prints its JSON over many lines.
+	borgSnapshotFields = `H;$!d;x;s/[[:cntrl:]]//g`
 )
 
 // Snapshot is one snapshot of the regular backup: its short ID, its time and what restic reported about it; Summary is
-// nil for a snapshot of an older restic that does not report it.
+// nil for a snapshot of an older restic that does not report it and for an archive of borg, whose list has none.
 type Snapshot struct {
 	ID      string
 	Time    time.Time
@@ -86,15 +88,33 @@ func ReadSnapshots(p string) (Snapshots, bool, error) {
 	return s, err == nil, err
 }
 
-// snapshotList reads the snapshots of the list: the fields of each that are not named here are ignored.
+// rawSnapshot is a snapshot as the tool lists it.
+type rawSnapshot struct {
+	ID      string   `json:"id"`
+	ShortID string   `json:"short_id"`
+	Time    toolTime `json:"time"`
+	Summary *Summary `json:"summary"`
+}
+
+// snapshotList reads the snapshots of the list, the array of restic or the object of borg with its archives: the
+// fields of each that are not named here are ignored.
 func snapshotList(data string) ([]Snapshot, error) {
-	var raw []struct {
-		ID      string    `json:"id"`
-		ShortID string    `json:"short_id"`
-		Time    time.Time `json:"time"`
-		Summary *Summary  `json:"summary"`
+	var raw []rawSnapshot
+	var err error
+	if strings.HasPrefix(data, "{") {
+		var borg struct {
+			Archives *[]rawSnapshot `json:"archives"`
+		}
+		if err = json.Unmarshal([]byte(data), &borg); err == nil && borg.Archives == nil {
+			err = errors.New("the list of borg has no archives")
+		}
+		if err == nil {
+			raw = *borg.Archives
+		}
+	} else {
+		err = json.Unmarshal([]byte(data), &raw)
 	}
-	if err := json.Unmarshal([]byte(data), &raw); err != nil {
+	if err != nil {
 		return nil, fmt.Errorf("snapshots: %v", err)
 	}
 	var out []Snapshot
@@ -103,10 +123,26 @@ func snapshotList(data string) ([]Snapshot, error) {
 		if id == "" && len(r.ID) >= 8 {
 			id = r.ID[:8]
 		}
-		if !snapshotID.MatchString(id) || r.Time.IsZero() {
+		if !snapshotID.MatchString(id) || time.Time(r.Time).IsZero() {
 			return nil, errors.New("a snapshot has no ID or no time")
 		}
-		out = append(out, Snapshot{ID: id, Time: r.Time.UTC(), Summary: r.Summary})
+		out = append(out, Snapshot{ID: id, Time: time.Time(r.Time).UTC(), Summary: r.Summary})
 	}
 	return out, nil
+}
+
+// toolTime reads the time of a snapshot: restic writes it with its zone, borg in the local time of the host without one.
+type toolTime time.Time
+
+func (t *toolTime) UnmarshalJSON(b []byte) error {
+	var s string
+	if err := json.Unmarshal(b, &s); err != nil {
+		return err
+	}
+	v, err := time.Parse(time.RFC3339Nano, s)
+	if err != nil {
+		v, err = time.ParseInLocation("2006-01-02T15:04:05.999999999", s, time.Local)
+	}
+	*t = toolTime(v)
+	return err
 }

@@ -4,8 +4,8 @@
 // tests run from test data. The rules of a firewall need root: without it the report says what can be seen without
 // them and that the rules are missing.
 //
-// A further firewall (firewalld, later) adds a Kind, a reader of its rules in the style of ufw.go and its place in
-// detect and readRules.
+// Each firewall has a Kind, a reader of its rules (ufw.go, firewalld.go, nft.go, iptables.go) and its place in detect
+// and readRules.
 package firewall
 
 import (
@@ -100,8 +100,8 @@ type Port struct {
 	Container string `json:"container,omitempty"`
 	Reach     Reach  `json:"reach"`
 	ReachNote string `json:"reach_note,omitempty"`
-	// Reason is the reason the port is open: the comment of the ufw rule, or with another firewall the entry of
-	// hostfirewall.ReasonsFile. It is empty when there is none or it could not be read.
+	// Reason is the reason the port is open: the comment of the ufw rule, or with another firewall, firewalld too, the
+	// entry of hostfirewall.ReasonsFile. It is empty when there is none or it could not be read.
 	Reason string `json:"reason,omitempty"`
 }
 
@@ -146,22 +146,13 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 	for i := range ports {
 		ports[i].Reach, ports[i].ReachNote = hostReach(ports[i], rs)
 	}
-	var reasons []hostfirewall.UFWRule
-	if d.kind == KindUFW && env.Root() {
-		reasons, _ = hostfirewall.ReadUFWRules(env.FS)
-	}
-	// A firewall that qhost does not lead has no comment per rule: its reasons are in a file of qhost. Whoever may not
-	// read the file sees none, without an error.
-	var kept []hostfirewall.PortReason
-	if d.kind != KindUFW && d.kind != KindNone {
-		kept, _, _ = hostfirewall.ReadReasons(env.FS)
-	}
+	reasons, kept, open := portReasons(ctx, env, d.kind, r.Rules)
 	var user dockerUser
 	if docker != "" && len(containers) > 0 {
 		user = readDockerUser(ctx, env, docker)
 	}
 	for _, p := range containerPorts(containers) {
-		p.Reach, p.ReachNote = containerReach(p, docker, user)
+		p.Reach, p.ReachNote = containerReach(p, d.kind, docker, user)
 		ports = append(ports, p)
 	}
 	for i := range ports {
@@ -170,15 +161,33 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 			ports[i].Reason = hostfirewall.ReasonOf(kept, ports[i].Protocol, ports[i].Port)
 		}
 	}
-	ports = append(ports, openOnlyPorts(ports, reasons)...)
+	ports = append(ports, openOnlyPorts(ports, open, d.kind)...)
 	sortPorts(ports)
 	r.Ports = ports
 	return r
 }
 
+// portReasons reads the reasons of ports: the rules of ufw with their comments, or the reasons kept in a file of
+// qhost for a firewall without a comment per rule, and the single ports the firewall opens for everyone. Whoever may
+// not read the file sees no reasons, without an error.
+func portReasons(ctx context.Context, env Env, kind Kind, rules RulesState) ([]hostfirewall.UFWRule, []hostfirewall.PortReason, []hostfirewall.OpenPort) {
+	switch {
+	case kind == KindUFW && env.Root():
+		ufw, _ := hostfirewall.ReadUFWRules(env.FS)
+		return ufw, nil, hostfirewall.OpenPorts(ufw)
+	case kind == KindUFW || kind == KindNone:
+		return nil, nil, nil
+	}
+	kept, _, _ := hostfirewall.ReadReasons(env.FS)
+	if kind == KindFirewalld && rules == RulesRead {
+		return nil, kept, firewalldOpenPorts(ctx, env, kept)
+	}
+	return nil, kept, nil
+}
+
 func controlOf(k Kind) Control {
 	switch k {
-	case KindUFW, KindNone:
+	case KindUFW, KindFirewalld, KindNone:
 		return ControlCanLead
 	case KindPlesk:
 		return ControlForeign
@@ -190,16 +199,16 @@ func trimLines(b []byte) []string {
 	return strings.Split(strings.ReplaceAll(strings.TrimSpace(string(b)), "\r", ""), "\n")
 }
 
-// openOnlyPorts are the ports ufw opens for everyone, the same single ports as the list of open ports holds, that
-// no listed port covers: a port opened for a service that does not run yet. They carry the reason of the rule.
-func openOnlyPorts(ports []Port, rules []hostfirewall.UFWRule) []Port {
+// openOnlyPorts are the ports the firewall opens for everyone, the same single ports as the list of open ports holds,
+// that no listed port covers: a port opened for a service that does not run yet. They carry their reason.
+func openOnlyPorts(ports []Port, open []hostfirewall.OpenPort, kind Kind) []Port {
 	var out []Port
-	for _, o := range hostfirewall.OpenPorts(rules) {
+	for _, o := range open {
 		if slices.ContainsFunc(ports, func(p Port) bool { return p.Port == o.Port && p.Protocol == o.Protocol }) {
 			continue
 		}
 		out = append(out, Port{Protocol: o.Protocol, Address: "any", Port: o.Port, Origin: OriginFirewall, Reach: ReachOpen,
-			ReachNote: "ufw opens it, nothing listens on it", Reason: o.Reason})
+			ReachNote: string(kind) + " opens it, nothing listens on it", Reason: o.Reason})
 	}
 	return out
 }

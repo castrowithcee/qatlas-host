@@ -74,6 +74,9 @@ const (
 	// that did, collected with the other events. Both come from the host service, once for each result.
 	EventBackupFailed = "backup-failed"
 	EventBackupDone   = "backup-done"
+	// EventBackupCheckFailed is a run of the weekly check of the backups that did not end well: the data read was not
+	// sound or the files restored did not match the repository. It is sent at once, once for each run.
+	EventBackupCheckFailed = "backup-check-failed"
 	// EventResourceWarning is a resource of the host that ran low for its hold time, or a disk forecast to fill up
 	// soon, and EventResourceCritical one that ran critically low. EventResourceResolved ends the situation of its
 	// subject. A critical one is sent at once, see urgentEvents; the others are collected.
@@ -117,7 +120,7 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
 var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
-	EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBackupFailed, EventBackupDone,
+	EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened, EventBackupFailed, EventBackupDone, EventBackupCheckFailed,
 	EventResourceWarning, EventResourceCritical, EventResourceResolved, EventSecurityAlert, EventSecurityFinding)
 
 // The security of an SMTP channel.

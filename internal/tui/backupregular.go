@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"cmp"
 	"context"
 	"strings"
 	"time"
@@ -10,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
+	"github.com/castrowithcee/qatlas-host/internal/backupforeign"
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -42,6 +44,10 @@ type regularBackup struct {
 	err          error
 	list         *kittui.List
 	lang         i18n.Lang
+	// foreignSrc looks for backups qhost does not run; nil looks for none, as in tests.
+	foreignSrc  func() backupforeign.Result
+	foreign     backupforeign.Result
+	foreignRead bool
 }
 
 type backupRegularMsg struct {
@@ -49,6 +55,8 @@ type backupRegularMsg struct {
 	res   control.HostBackupResult
 	err   error
 	sched ScheduleInfo
+	// foreign is nil when the page looks for none.
+	foreign *backupforeign.Result
 }
 
 // readBackupRegular reads the regular backup and the schedule off the event loop.
@@ -58,10 +66,15 @@ func (m *Model) readBackupRegular() tea.Cmd {
 		return nil
 	}
 	r.gen++
-	gen, src, ctx, b := r.gen, r.src, m.ctx, m.backend
+	gen, src, ctx, b, fsrc := r.gen, r.src, m.ctx, m.backend, r.foreignSrc
 	return func() tea.Msg {
 		res, err := src(ctx)
-		return backupRegularMsg{gen: gen, res: res, err: err, sched: readSchedule(ctx, b)}
+		msg := backupRegularMsg{gen: gen, res: res, err: err, sched: readSchedule(ctx, b)}
+		if fsrc != nil {
+			f := fsrc()
+			msg.foreign = &f
+		}
+		return msg
 	}
 }
 
@@ -72,6 +85,9 @@ func (msg backupRegularMsg) applyTo(m *Model) {
 		return
 	}
 	r.read, r.err = true, msg.err
+	if msg.foreign != nil {
+		r.foreign, r.foreignRead = *msg.foreign, true
+	}
 	if msg.err == nil {
 		r.res = msg.res
 	}
@@ -118,7 +134,7 @@ func (m *Model) fillBackupSnapshots() {
 	}
 }
 
-// sizeCell is a size, or a dash where restic did not report one.
+// sizeCell is a size, or a dash where the tool did not report one.
 func sizeCell(n int64) string {
 	if n <= 0 {
 		return "-"
@@ -169,6 +185,9 @@ func (m *Model) regularLines(width int, style kittui.TextStyle) []string {
 	target, when := t.Lookup(textBkrNoTarget), t.Lookup(textBkrNoPlace)
 	if r.res.Target != "" {
 		target = r.res.Target
+		if tg, ok := m.bk.st.Targets[target]; ok && m.bk.read {
+			target += " (" + string(tg.Program()) + ")"
+		}
 	}
 	if p := r.placeText(); p != "" {
 		when = p
@@ -176,6 +195,8 @@ func (m *Model) regularLines(width int, style kittui.TextStyle) []string {
 	out := m.wrapped(detailIndent, style, t.Lookup(textBkrTarget, target), width)
 	out = append(out, m.wrapped(detailIndent, style, t.Lookup(textBkrTime, when), width)...)
 	out = append(out, m.lastRunLines(width)...)
+	out = append(out, m.checkLines(width)...)
+	out = append(out, m.backupForeignLines(width)...)
 	if n, ok := backupNoticeTexts[r.res.Notice]; ok && r.res.Enabled {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, m.styles.Glyph(kittui.GlyphWarning)+" "+t.Lookup(n), width)...)
 	}
@@ -197,8 +218,12 @@ func (m *Model) lastRunLines(width int) []string {
 		took = formatDuration(time.Duration(last.Seconds) * time.Second)
 	}
 	at := m.alertTime(last.Finished)
+	var dumps []string
+	if len(last.DumpsFailed) > 0 {
+		dumps = m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textBkrDumpsFailed, strings.Join(last.DumpsFailed, ", ")), width)
+	}
 	if last.OK {
-		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrLastOK, at, took, sizeCell(last.Bytes), sizeCell(last.Added)), width)
+		return append(m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrLastOK, at, took, sizeCell(last.Bytes), sizeCell(last.Added)), width), dumps...)
 	}
 	step := last.FailedStep
 	if step == "" {
@@ -208,7 +233,43 @@ func (m *Model) lastRunLines(width int) []string {
 	if last.Error != "" {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrLastError, last.Error), width)...)
 	}
-	return out
+	return append(out, dumps...)
+}
+
+// checkLines tell the last weekly check: when it ended, how much data it read, how many files came back intact, or the
+// step that failed and the end of its error text.
+func (m *Model) checkLines(width int) []string {
+	r, t := &m.bk.reg, m.text
+	c := r.res.Check
+	if c == nil {
+		if r.res.CheckError != "" {
+			return m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textBkrCheckUnread, r.res.CheckError), width)
+		}
+		if !r.res.Enabled {
+			return nil
+		}
+		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrCheckNone), width)
+	}
+	took := t.Lookup(textNoValue)
+	if c.Seconds > 0 {
+		took = formatDuration(time.Duration(c.Seconds) * time.Second)
+	}
+	at := m.alertTime(c.Finished)
+	switch {
+	case !c.OK:
+		step := cmp.Or(c.FailedStep, c.ServiceResult)
+		if id, ok := backupCheckSteps[step]; ok {
+			step = t.Lookup(id)
+		}
+		out := m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrCheckFailed, at, took, step, c.DataPercent, c.FilesRestored, c.FilesChosen), width)
+		if c.Error != "" {
+			out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrCheckError, c.Error), width)...)
+		}
+		return out
+	case c.Skipped:
+		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrCheckSkipped, at, took, c.DataPercent), width)
+	}
+	return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrCheckOK, at, took, c.DataPercent, c.FilesRestored, c.FilesChosen), width)
 }
 
 // regularSnapshotHead is the line above the list: how old the list is, why it was not refreshed and how many are left out.

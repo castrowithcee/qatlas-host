@@ -23,6 +23,8 @@ const (
 	textAsWithRoot     kittui.TextID = "as.withroot"
 	textAsWithoutRoot  kittui.TextID = "as.withoutroot"
 	textAsGaps         kittui.TextID = "as.gaps"
+	textAsBans         kittui.TextID = "as.bans"
+	textAsBansFailed   kittui.TextID = "as.bansfailed"
 	textAsCritical     kittui.TextID = "as.critical"
 	textAsImportant    kittui.TextID = "as.important"
 	textAsNote         kittui.TextID = "as.note"
@@ -72,6 +74,8 @@ func assessEnglish() map[kittui.TextID]string {
 		textAsChecked:     "Checked %s, %s",
 		textAsWithRoot:    "with root",
 		textAsWithoutRoot: "without root",
+		textAsBans:        "Banned addresses now: %d (read from fail2ban and CrowdSec by the host service).",
+		textAsBansFailed:  "The number of banned addresses could not be read: the host service did not answer.",
 		textAsGaps:        "Not checked in full: %s. The score covers only what was checked.",
 		textAsCritical:    "Critical",
 		textAsImportant:   "Important",
@@ -164,6 +168,8 @@ func assessGerman() map[kittui.TextID]string {
 		textAsChecked:     "Geprüft am %s, %s",
 		textAsWithRoot:    "mit root",
 		textAsWithoutRoot: "ohne root",
+		textAsBans:        "Jetzt gesperrte Adressen: %d (der Host-Dienst liest sie von fail2ban und CrowdSec).",
+		textAsBansFailed:  "Die Zahl der gesperrten Adressen konnte nicht gelesen werden: Der Host-Dienst hat nicht geantwortet.",
 		textAsGaps:        "Nicht vollständig geprüft: %s. Die Punktzahl gilt nur für das, was geprüft wurde.",
 		textAsCritical:    "Kritisch",
 		textAsImportant:   "Wichtig",

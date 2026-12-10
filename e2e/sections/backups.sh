@@ -7,9 +7,14 @@
 # whose repository stays. The command line in a terminal sets up an SFTP target on the git platform with an SSH key
 # made for the scenario the same way; show-key needs sudo, check shows the free space and opens the repository, and
 # remove keeps the repository. Neither the key nor the access stands in plain text in the list, below the encrypted
-# credentials, in the system journal or in a log or the state of qhost.
+# credentials, in the system journal or in a log or the state of qhost. A backup with restic that was set up without
+# qhost is found, taken over with its key, saved to by the regular backup and given back by host undo.
 # Needs install: the host service and the administrator in the group qhost. The git platform of the environment serves
 # SFTP as e2e-backup (git.Dockerfile).
+# The section also proves borg as the tool of an SFTP target: the git platform runs borg serve (scenario_backup_borg).
+# The section also proves the dumps of the databases: a PostgreSQL stack in a local source runs through a regular
+# backup, whose snapshot holds its dump with a known row, while the container is neither stopped nor recreated. It
+# puts the host back as it found it. Debian only: the section is not in scenario_rhel.
 # Sourced by run.sh; defines only functions and constants.
 
 # bt_list is the list of the targets, bt_creds the folder of their encrypted credentials; bt_local is the folder of the
@@ -299,6 +304,93 @@ scenario_backup_target_sftp() {
 	log "scenario: the command line set up, checked, showed and removed the SFTP target e2e-sftp"
 }
 
+# ba_repo is the folder of the repository a timer of the administrator saves to and cron lists; ba_pass the file with its
+# key; ba_unit the name of that timer without its suffix and ba_cron the cron file.
+ba_repo=/mnt/e2e-backups-adopt
+ba_pass=/etc/e2e-adopt-restic.pass
+ba_unit=e2e-oldbackup
+ba_cron=/etc/cron.d/e2e-oldbackup
+
+# ba_found_id prints the id of the backup that backup found lists with the source $1, or nothing.
+ba_found_id() {
+	as_admin 'qhost --output json backup found 2>/dev/null' | jq -r --arg s "$1" '[.. | objects | select(.source? == $s)][0].id // empty'
+}
+
+# ba_drop puts the host back: the old timer and cron file, the key file and the repository.
+ba_drop() {
+	docker exec "$host" sh -c "systemctl disable --now $ba_unit.timer >/dev/null 2>&1; rm -f /etc/systemd/system/$ba_unit.service /etc/systemd/system/$ba_unit.timer $ba_cron $ba_pass; rm -rf $ba_repo; systemctl daemon-reload; true"
+}
+
+# scenario_backup_adopt proves taking over a backup that was set up without qhost: a timer of the administrator runs
+# restic to a repository whose key was made for the scenario. backup found lists the timer and a cron file, backup adopt
+# takes the timer over with the key typed at the terminal, the old timer is disabled, backup run saves to the same
+# repository, and host undo starts the old timer again, switches the regular backup off and removes the target; the
+# repository stays. It runs before scenario_backup_regular, which leaves the regular backup on: taking over needs it off.
+scenario_backup_adopt() {
+	tui_log=$work/backup-adopt-screens.log
+	: >"$tui_log"
+
+	step 'a timer of the administrator saves with restic to a repository, and a cron file does too'
+	docker exec "$host" restic version >/dev/null 2>&1 || fail 'restic is not installed; scenario_backup_target_tui installs it'
+	br_status | jq -e '.enabled == false' >/dev/null || fail "the regular backup is on before the scenario: $(br_status)"
+	ba_key=$(docker exec "$host" sh -c 'head -c 16 /dev/urandom | od -An -tx1 | tr -d " \n"')
+	[ "${#ba_key}" = 32 ] || fail 'cannot make a key for the repository'
+	ba_drop
+	ba_restic=$(docker exec "$host" sh -c 'command -v restic')
+	printf '%s' "$ba_key" | docker exec -i "$host" sh -c "umask 077; cat >$ba_pass" || fail 'cannot write the key file'
+	docker exec -e RESTIC_PASSWORD="$ba_key" "$host" restic init -q -r "$ba_repo" >/dev/null 2>&1 || fail 'restic init failed'
+	docker exec "$host" sh -ec "printf '[Service]\nType=oneshot\nExecStart=$ba_restic -r $ba_repo --password-file $ba_pass backup /etc/hostname\n' >/etc/systemd/system/$ba_unit.service
+		printf '[Timer]\nOnCalendar=daily\nPersistent=true\n[Install]\nWantedBy=timers.target\n' >/etc/systemd/system/$ba_unit.timer
+		printf '17 3 * * * root $ba_restic -r $ba_repo.cron --password-file $ba_pass backup /etc/hostname\n' >$ba_cron
+		systemctl daemon-reload; systemctl enable --now $ba_unit.timer" >/dev/null 2>&1 || fail 'cannot set up the old timer'
+
+	step 'backup found lists the timer and the cron file with their repositories and does not show the key'
+	ba_id=$(ba_found_id "$ba_unit.timer")
+	[ -n "$ba_id" ] || fail "backup found does not list $ba_unit.timer: $(as_admin 'qhost --output json backup found 2>&1')"
+	[ -n "$(ba_found_id "$ba_cron")" ] || fail "backup found does not list $ba_cron"
+	as_admin 'qhost --output json backup found 2>/dev/null' | jq -e --arg r "$ba_repo" '[.. | objects | select(.repository? == $r and .tool? == "restic")] | length == 1' >/dev/null ||
+		fail 'backup found does not show the repository of the timer'
+	as_admin 'qhost backup found 2>&1' | grep -qF -- "$ba_key" && fail 'backup found shows the key'
+
+	step 'backup adopt takes the timer over with the key typed at the terminal: the old timer is off, the target and the regular backup are on'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost backup adopt $ba_id e2e-adopted local path=$ba_repo --confirm; echo adopt-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for backup adopt'
+	tui_wait 'Key (password) of the repository' 30
+	tui_type "$ba_key"
+	tui_send Enter
+	tui_wait 'adopt-exit=' 120
+	tui_has 'adopt-exit=0' || fail "backup adopt failed: $(tui_screen)"
+	tui_screen | grep -qF -- "$ba_key" && fail 'the key is on the screen of backup adopt'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" systemctl is-enabled --quiet "$ba_unit.timer" && fail 'the old timer is still enabled'
+	[ "$(docker exec "$host" systemctl is-active "$ba_unit.timer")" != active ] || fail 'the old timer is still active'
+	[ -n "$(bt_listed e2e-adopted)" ] || fail 'the taken-over backup is not a target'
+	br_status | jq -e '.enabled == true and .target == "e2e-adopted"' >/dev/null || fail "backup status does not show the backup on for e2e-adopted: $(br_status)"
+
+	step 'backup run saves the scope into the repository of the old backup'
+	br_run ok 240
+	docker exec -e RESTIC_PASSWORD="$ba_key" "$host" restic --no-cache -r "$ba_repo" ls --tag qhost latest 2>/dev/null | grep -qxF /etc/hostname ||
+		fail 'the newest snapshot of the qhost backup in the old repository does not hold /etc/hostname'
+	bt_secret_absent "$ba_key" 'the key of the old backup'
+	grep -qF -- "$ba_key" "$tui_log" && fail 'the key is in the screens of the scenario'
+
+	step 'host undo starts the old timer again, switches the regular backup off and removes the target; the repository stays'
+	ba_jid=$(as_admin 'sudo qhost --output json host journal 2>/dev/null' | jq -r '[.. | objects | select(.action? == "backup.adopt")][0].id // empty')
+	[ -n "$ba_jid" ] || fail 'the journal holds no backup.adopt entry'
+	out=$(as_admin "sudo qhost host undo $ba_jid --confirm 2>&1") || fail "host undo failed: $out"
+	docker exec "$host" systemctl is-enabled --quiet "$ba_unit.timer" || fail 'the old timer is not enabled after the undo'
+	[ "$(docker exec "$host" systemctl is-active "$ba_unit.timer")" = active ] || fail 'the old timer is not active after the undo'
+	br_status | jq -e '.enabled == false' >/dev/null || fail "the regular backup is still on after the undo: $(br_status)"
+	bt_nothing_set_up e2e-adopted
+	docker exec "$host" test -f "$ba_repo/config" || fail 'the undo removed the repository'
+
+	step 'the old timer, the cron file, the key file and the repository are put back'
+	ba_drop
+	docker exec "$host" rm -rf "$ba_repo.cron"
+	log 'scenario: backup found listed an old timer and a cron file, backup adopt took the timer over, backup run saved to its repository and host undo started the old timer again'
+}
+
 # br_repo is the folder of the local target of the regular backup, outside the scope of the backup, so the backup
 # does not save its own repository.
 br_repo=/mnt/e2e-backups-regular
@@ -331,6 +423,25 @@ br_run() {
 	br_before=$(br_finished)
 	out=$(as_admin 'sudo qhost backup run --confirm 2>&1') || fail "backup run failed: $out"
 	wait_for "a new $1 result of the regular backup" "$2" br_result_is "$1" "$br_before"
+}
+
+# bc_status prints the last result of the weekly check as backup status shows it, as compact JSON.
+bc_status() {
+	br_status | jq -c 'select(.check_result != null)'
+}
+
+# bc_result_is succeeds when the last result of the weekly check is $1 (ok or failed) and ended at another time than $2.
+bc_result_is() {
+	bc_st=$(bc_status) && [ "$(printf '%s' "$bc_st" | jq -r .check_result)" = "$1" ] &&
+		[ "$(printf '%s' "$bc_st" | jq -r '.check_finished // ""')" != "$2" ]
+}
+
+# bc_run starts the unit of the weekly check, as its timer would, and waits up to $2 seconds for a new result $1. The
+# unit waits for its turn among the heavy tasks, so the start does not block.
+bc_run() {
+	bc_before=$(bc_status | jq -r '.check_finished // ""')
+	docker exec "$host" systemctl start --no-block qhost-backup-check.service || fail 'cannot start the unit of the weekly check'
+	wait_for "a new $1 result of the weekly check" "$2" bc_result_is "$1" "$bc_before"
 }
 
 # br_in_snapshot succeeds when the newest snapshot of the regular backup holds the path $1. restic runs as root on the
@@ -383,7 +494,7 @@ scenario_backup_regular() {
 	step 'a channel of the host hears of both events of the backup'
 	out=$(qd_in "$hook_url
 $hook_signing_value
-" notify add br-hook --type webhook --events backup-failed,backup-done) || fail "notify add br-hook failed: $out"
+" notify add br-hook --type webhook --events backup-failed,backup-done,backup-check-failed) || fail "notify add br-hook failed: $out"
 
 	step 'backup run saves the scope: the result and a snapshot show, a file of /etc is in it, the excluded paths are not'
 	docker exec "$host" sh -ec "printf 'saved\n' >$br_marker_etc; mkdir -p ${br_marker_stack%/*}; printf 'left out\n' >$br_marker_stack" ||
@@ -409,6 +520,257 @@ $hook_signing_value
 	docker exec "$host" sh -c "test ! -e $br_repo && mv $br_repo.gone $br_repo" || fail 'cannot move the repository back'
 	br_run ok 240
 	br_status | jq -e '.notice == ""' >/dev/null || fail "backup status warns after a good run: $(br_status)"
+	step 'the weekly check reads the healthy repository and restores random files: the result is green and shows in the status'
+	docker exec "$host" test -f /etc/systemd/system/qhost-backup-check.timer || fail 'backup enable wrote no timer of the weekly check'
+	bc_run ok 240
+	bc_status | jq -e '.check_failed_step == "" and .check_target == "e2e-regular" and .check_data_percent > 0 and .check_files_chosen > 0 and .check_files_restored == .check_files_chosen' >/dev/null ||
+		fail "backup status does not show a weekly check that read and restored well: $(bc_status)"
+	[ "$(docker exec "$host" find /var/cache/qhost-backup-check -mindepth 1 -maxdepth 1 -name 'restore*' | wc -l)" = 0 ] || fail 'the weekly check left restored files behind'
+
+	step 'an index lost from the repository fails the next weekly check, which the receiver hears of at once as backup-check-failed'
+	# The index, not a pack: restic before 0.17 retries a missing pack for up to 15 minutes when check reads data.
+	docker exec "$host" sh -ec "test -d $br_repo/index && mv $br_repo/index $br_repo.lost" || fail 'cannot move the index of the repository away'
+	bc_run failed 240
+	bc_status | jq -e '.check_failed_step == "check" and .check_error != ""' >/dev/null || fail "backup status does not show the failed step check: $(bc_status)"
+	wait_for 'the webhook for the failed check' 150 hook_has /notify backup-check-failed '\"target\":\"e2e-regular\"'
+
+	step 'with the index back the weekly check ends well again'
+	docker exec "$host" sh -ec "test ! -e $br_repo/index && mv $br_repo.lost $br_repo/index" || fail 'cannot move the index back into the repository'
+	bc_run ok 240
 	out=$(qd notify remove br-hook --yes) || fail "notify remove br-hook failed: $out"
-	log 'scenario: the regular backup saved the scope to e2e-regular without the excluded paths, a lost repository made backup-failed, and it works and stays switched on'
+	log 'scenario: the regular backup saved the scope to e2e-regular without the excluded paths, a lost repository made backup-failed, the weekly check restored files and a lost index made backup-check-failed, and it works and stays switched on'
+}
+
+# bb_path is the folder of the borg repository on the git platform, bb_name the target. bb_key is the key of the
+# backups the scenario saved when it set the target up.
+bb_path=/srv/git/e2e-backups-borg
+bb_name=e2e-borg
+
+# bb_borg runs borg as root on the host against the repository of the target bb_name with the arguments $@.
+bb_borg() {
+	docker exec -e BORG_PASSPHRASE="$bb_key" -e BORG_RELOCATED_REPO_ACCESS_IS_OK=yes \
+		-e BORG_RSH="ssh -i $bt_ssh_key -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
+		-e BORG_REPO="ssh://e2e-backup@git.$domain:22$bb_path" "$host" borg "$@"
+}
+
+# bba_repo is a local borg repository of an old backup that the timer bba_unit of the administrator runs, with its
+# passphrase in the file bba_pass.
+bba_repo=/mnt/e2e-backups-adopt-borg
+bba_pass=/etc/e2e-adopt-borg.pass
+bba_unit=e2e-oldborg
+
+# bba_drop puts the old borg backup away: its timer, the passphrase file and the repository.
+bba_drop() {
+	docker exec "$host" sh -c "systemctl disable --now $bba_unit.timer >/dev/null 2>&1; rm -f /etc/systemd/system/$bba_unit.service /etc/systemd/system/$bba_unit.timer $bba_pass; rm -rf $bba_repo; systemctl daemon-reload; true"
+}
+
+# bb_adopt proves taking over a backup with borg: a timer of the administrator saves with borg to a local repository
+# that keeps its key inside (repokey), with a passphrase made for the scenario. backup adopt takes it over with that
+# passphrase as a borg target, backup run adds an archive of qhost and leaves the old archive, and host undo gives the
+# timer back. The regular backup is off afterwards; scenario_backup_borg switches it on to its borg target next.
+bb_adopt() {
+	step 'a timer saves with borg to a local repokey repository, and backup adopt takes it over with its passphrase'
+	out=$(as_admin 'sudo qhost backup disable --confirm 2>&1') || fail "backup disable failed: $out"
+	bba_key=$(docker exec "$host" sh -c 'head -c 16 /dev/urandom | od -An -tx1 | tr -d " \n"')
+	[ "${#bba_key}" = 32 ] || fail 'cannot make a passphrase for the old borg repository'
+	bba_drop
+	bba_borg=$(docker exec "$host" sh -c 'command -v borg')
+	printf '%s' "$bba_key" | docker exec -i "$host" sh -c "umask 077; cat >$bba_pass" || fail 'cannot write the passphrase file'
+	# borg has no -q; its notes on init go to the output, which a failure shows without the passphrase.
+	out=$(docker exec -e BORG_PASSPHRASE="$bba_key" "$host" sh -ec "borg init --encryption=repokey $bba_repo; borg create $bba_repo::old-1 /etc/hostname" 2>&1) ||
+		fail "cannot make the old borg repository with an archive: $(printf '%s' "$out" | sed "s/$bba_key/<passphrase>/g")"
+	docker exec "$host" sh -ec "printf '[Service]\nType=oneshot\nEnvironment=BORG_PASSCOMMAND=\"cat $bba_pass\"\nExecStart=$bba_borg create $bba_repo::old-{now} /etc/hostname\n' >/etc/systemd/system/$bba_unit.service
+		printf '[Timer]\nOnCalendar=daily\n[Install]\nWantedBy=timers.target\n' >/etc/systemd/system/$bba_unit.timer
+		systemctl daemon-reload; systemctl enable --now $bba_unit.timer" >/dev/null 2>&1 || fail 'cannot set up the old borg timer'
+	bba_id=$(ba_found_id "$bba_unit.timer")
+	[ -n "$bba_id" ] || fail "backup found does not list $bba_unit.timer: $(as_admin 'qhost --output json backup found 2>&1')"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost backup adopt $bba_id e2e-adopted-borg local path=$bba_repo --confirm; echo adopt-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for backup adopt of borg'
+	tui_wait 'Key (password) of the repository' 30
+	tui_type "$bba_key"
+	tui_send Enter
+	tui_wait 'adopt-exit=' 120
+	tui_has 'adopt-exit=0' || fail "backup adopt of the borg backup failed: $(tui_screen)"
+	tui_screen | grep -qF -- "$bba_key" && fail 'the passphrase is on the screen of backup adopt'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" systemctl is-enabled --quiet "$bba_unit.timer" && fail 'the old borg timer is still enabled'
+	bt_listed e2e-adopted-borg | jq -e '.kind == "local" and .tool == "borg"' >/dev/null ||
+		fail "backup target list does not show e2e-adopted-borg as a local borg target: $(bt_listed e2e-adopted-borg)"
+	br_status | jq -e '.enabled == true and .target == "e2e-adopted-borg" and .tool == "borg"' >/dev/null ||
+		fail "backup status does not show the backup on for e2e-adopted-borg with borg: $(br_status)"
+
+	step 'backup run adds an archive of qhost and keeps the old one, and host undo gives the old timer back'
+	br_run ok 300
+	bba_list=$(docker exec -e BORG_PASSPHRASE="$bba_key" "$host" borg list --short "$bba_repo" 2>&1) || fail "borg list of the old repository failed: $bba_list"
+	printf '%s\n' "$bba_list" | grep -qx 'old-1' || fail "the old archive is gone: $bba_list"
+	printf '%s\n' "$bba_list" | grep -q '^qhost-' || fail "the run of qhost made no archive in the old repository: $bba_list"
+	bt_secret_absent "$bba_key" 'the passphrase of the old borg backup'
+	grep -qF -- "$bba_key" "$tui_log" && fail 'the passphrase is in the screens of the scenario'
+	bba_jid=$(as_admin 'sudo qhost --output json host journal 2>/dev/null' | jq -r '[.. | objects | select(.action? == "backup.adopt" and .reversible? == true)][0].id // empty')
+	[ -n "$bba_jid" ] || fail 'the journal holds no backup.adopt entry to undo'
+	out=$(as_admin "sudo qhost host undo $bba_jid --confirm 2>&1") || fail "host undo failed: $out"
+	docker exec "$host" systemctl is-enabled --quiet "$bba_unit.timer" || fail 'the old borg timer is not enabled after the undo'
+	br_status | jq -e '.enabled == false' >/dev/null || fail "the regular backup is still on after the undo: $(br_status)"
+	bt_nothing_set_up e2e-adopted-borg
+	bba_drop
+}
+
+# scenario_backup_borg proves the tool borg: first taking over an old backup with borg (bb_adopt), then a target over
+# SFTP: the git platform runs borg serve, the target is set up with --tool borg and its key shown once, the regular
+# backup moves to it and saves a file of /etc, and the weekly check reads the repository and restores files from the
+# last archive. Then the backup goes back to e2e-regular, the target and its repository, the SSH key and borg are taken
+# away again, so the sections after this one see the state scenario_backup_regular left.
+scenario_backup_borg() {
+	tui_log=$work/backup-borg-screens.log
+	: >"$tui_log"
+
+	step 'the recipe borg installs the borg of the distribution, and the git platform has borg for borg serve'
+	packages_provide_updates || fail 'cannot refresh the local package source'
+	out=$(as_admin 'sudo qhost --output json software install borg --confirm 2>&1') || fail "software install borg failed: $out"
+	packages_reset_updates || fail 'cannot reset the package source'
+	docker exec "$host" borg --version >/dev/null 2>&1 || fail 'borg does not run on the host'
+	docker exec "$prefix-git" borg --version >/dev/null 2>&1 || fail 'borg is not on the git platform, which must run borg serve'
+	bb_adopt
+	bt_sftp_key_make
+
+	step 'backup target add --tool borg shows the key once and creates the repository over SFTP'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost backup target add $bb_name sftp host=git.$domain user=e2e-backup auth=key path=$bb_path --tool borg --ssh-key-file $bt_ssh_key --confirm; echo add-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for backup target add'
+	tui_wait 'Type the last group of the key' 30
+	bb_key=$(bt_key_on_screen)
+	[ -n "$bb_key" ] || fail "backup target add shows no key of the backups: $(tui_screen)"
+	tui_type "${bb_key##*-}"
+	tui_send Enter
+	tui_wait 'add-exit=' 180
+	tui_has 'add-exit=0' || fail "backup target add --tool borg failed: $(tui_screen)"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	bt_listed "$bb_name" | jq -e '.kind == "sftp" and .tool == "borg" and .login == "ssh-key"' >/dev/null ||
+		fail "backup target list does not show $bb_name as borg over SFTP: $(bt_listed "$bb_name")"
+	docker exec "$prefix-git" test -f "$bb_path/config" || fail "borg init created no repository at $bb_path on the git platform"
+	bt_secret_absent "$bb_key" "the key of $bb_name"
+
+	step 'the regular backup moves to the borg target and saves a file of /etc as an archive'
+	out=$(as_admin "sudo qhost backup enable $bb_name --confirm 2>&1") || fail "backup enable $bb_name failed: $out"
+	br_status | jq -e --arg n "$bb_name" '.enabled == true and .target == $n and .tool == "borg"' >/dev/null ||
+		fail "backup status does not show the backup on for $bb_name with borg: $(br_status)"
+	docker exec "$host" sh -ec "printf 'saved by borg\n' >$br_marker_etc" || fail 'cannot make the file of the scenario'
+	br_run ok 300
+	br_status | jq -e '.last_result == "ok" and .last_failed_step == ""' >/dev/null || fail "backup status does not show a run with borg that ended well: $(br_status)"
+	out=$(as_admin 'qhost --output json backup snapshots 2>/dev/null') || fail "backup snapshots failed: $out"
+	[ "$(printf '%s' "$out" | jq '[.. | objects | select(has("id"))] | length')" -ge 1 ] || fail "backup snapshots shows no archive of borg: $out"
+	bb_last=$(bb_borg list --short --last 1) || fail "borg list failed: $bb_last"
+	bb_borg list --short "::$bb_last" | grep -qxF "${br_marker_etc#/}" || fail "the archive $bb_last does not hold $br_marker_etc"
+	if bb_borg list --short "::$bb_last" | grep -qxF var/lib/qhost-host/vault/machine-key; then fail 'the archive holds the machine key of the vault'; fi
+	docker exec "$host" rm -f "$br_marker_etc"
+
+	step 'the weekly check reads the borg repository and restores files from the last archive: green, with the files restored'
+	bc_run ok 300
+	bc_status | jq -e --arg n "$bb_name" '.check_failed_step == "" and .check_target == $n and .check_data_percent == 100 and .check_files_chosen > 0 and .check_files_restored == .check_files_chosen' >/dev/null ||
+		fail "backup status does not show a weekly check with borg that read and restored well: $(bc_status)"
+	[ "$(docker exec "$host" find /var/cache/qhost-backup-check -mindepth 1 -maxdepth 1 -name 'restore*' | wc -l)" = 0 ] || fail 'the weekly check left restored files behind'
+	bt_secret_absent "$bb_key" "the key of $bb_name"
+
+	step 'the backup goes back to e2e-regular, and the borg target, its repository, the SSH key and borg are put away'
+	out=$(as_admin 'sudo qhost backup enable e2e-regular --confirm 2>&1') || fail "backup enable e2e-regular failed: $out"
+	br_status | jq -e '.target == "e2e-regular" and .tool == "restic"' >/dev/null || fail "backup status does not show e2e-regular with restic again: $(br_status)"
+	out=$(as_admin "sudo qhost backup target remove $bb_name --confirm 2>&1") || fail "backup target remove $bb_name failed: $out"
+	bt_nothing_set_up "$bb_name"
+	bt_sftp_key_drop
+	docker exec "$prefix-git" rm -rf "$bb_path"
+	docker exec "$host" rm -rf /root/.config/borg /root/.cache/borg
+	packages_provide_updates || fail 'cannot refresh the local package source'
+	out=$(as_admin 'sudo qhost --output json software remove borg --confirm 2>&1') || fail "software remove borg failed: $out"
+	packages_reset_updates || fail 'cannot reset the package source'
+	br_run ok 300
+	bc_run ok 300
+	log 'scenario: the regular backup with borg over SFTP saved the scope, the weekly check restored files from the archive, and the host is back to e2e-regular with restic'
+}
+
+# bd_dir is the local repository with the PostgreSQL stack of scenario_backup_dumps, bd_stack the stack, bd_dump the dump
+# of its service db in the state of the deploy service, and bd_dropin the drop-in that binding a folder writes.
+bd_dir=/srv/qd-backup-dumps
+bd_stack=e2e-pgdump
+bd_dump=/var/lib/qhost-deploy/dumps/$bd_stack/db.sql
+bd_dropin=/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf
+
+# bd_container prints the id and the start time of the running containers of the stack.
+bd_container() {
+	docker exec "$host" sh -c "docker ps -q --filter label=com.docker.compose.project=$bd_stack | xargs -r docker inspect -f '{{.Id}} {{.State.StartedAt}}'"
+}
+
+# bd_sql runs the SQL statement $1 as the superuser in the container of the stack and prints the plain result.
+bd_sql() {
+	docker exec "$host" sh -c "docker exec \$(docker ps -q --filter label=com.docker.compose.project=$bd_stack) psql -U postgres -tAc \"\$1\"" sh "$1"
+}
+
+# scenario_backup_dumps proves that the regular backup holds a dump of a database without stopping it: a stack with
+# PostgreSQL is deployed from a local source, a row is written, and a run of the regular backup leaves the container
+# as it was, shows the stack as dumped and saves a dump in the snapshot that holds the row. Then the stack, the source,
+# the dump and the drop-in of the source are taken away. The password of the database is made for the run.
+scenario_backup_dumps() {
+	step 'a PostgreSQL stack with a password made for this run is committed in a local repository'
+	bd_password=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+	bd_row=row-$(date +%s)
+	docker exec "$host" sh -ec "rm -rf '$bd_dir' && mkdir -p '$bd_dir/$bd_stack' && chmod 0755 '$bd_dir'" || fail 'cannot create the local folder'
+	cat <<EOF | docker exec -i "$host" sh -ec "cat >'$bd_dir/$bd_stack/compose.yaml'"
+name: $bd_stack
+
+services:
+  db:
+    image: $test_postgres_image
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: \${PG_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+EOF
+	printf 'secrets.env\n' | docker exec -i "$host" sh -ec "cat >'$bd_dir/$bd_stack/.gitignore'"
+	docker exec "$host" sh -ec "umask 022 && cd '$bd_dir' && git init -q -b main && git add -A &&
+		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the $bd_stack stack' &&
+		printf 'PG_PASSWORD=$bd_password\n' >$bd_stack/secrets.env && chmod 0600 $bd_stack/secrets.env" || fail 'cannot create the local repository'
+
+	step 'the repository is bound as a source and the stack runs'
+	bd_dropin_saved=$work/backup-dumps-stack-folders.conf
+	rm -f "$bd_dropin_saved"
+	if docker exec "$host" test -e "$bd_dropin"; then docker exec "$host" cat "$bd_dropin" >"$bd_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
+	out=$(qd --output json source add "$bd_dir" --yes) || fail "source add of $bd_dir failed: $out"
+	wait_for 'the deploy service to answer' 30 qd status
+	wait_for "the first run of $bd_stack" 300 stack_settled "$bd_stack" succeeded
+	[ -n "$(bd_container)" ] || fail "$bd_stack has no running container"
+	wait_for 'the database to answer' 60 bd_sql 'select 1'
+	bd_sql "create table e2e_dump (note text); insert into e2e_dump values ('$bd_row')" >/dev/null || fail 'cannot write the row'
+	bd_before=$(bd_container)
+
+	step 'a run of the regular backup ends well and shows the stack as dumped, and the container ran on throughout'
+	br_run ok 300
+	br_status | jq -e '.last_result == "ok" and ((.last_dumps_failed // "") == "")' >/dev/null || fail "backup status shows a failed dump: $(br_status)"
+	qd_stdout --output json backup dumps --last | jq -e --arg s "$bd_stack" '[.. | objects | select(.stack? == $s)][0] | .way == "dump" and .state == "saved"' >/dev/null ||
+		fail "backup dumps --last does not show $bd_stack as dumped: $(qd_stdout --output json backup dumps --last)"
+	[ "$(bd_container)" = "$bd_before" ] || fail "the container of $bd_stack was stopped or recreated by the backup: before $bd_before, now $(bd_container)"
+
+	step 'the snapshot holds the dump and it holds the row'
+	br_in_snapshot "$bd_dump" || fail "the snapshot does not hold $bd_dump"
+	out=$(docker exec -e RESTIC_PASSWORD="$br_key" "$host" restic --no-cache -r "$br_repo" dump --tag qhost latest "$bd_dump") || fail "restic dump of $bd_dump failed"
+	printf '%s' "$out" | grep -qF "$bd_row" || fail 'the dump in the snapshot does not hold the row'
+	printf '%s' "$out" | grep -qF "$bd_password" && fail 'the dump in the snapshot holds the password of the database'
+
+	step 'the stack, the source, the dump and the drop-in are taken away'
+	docker exec "$host" docker compose -p "$bd_stack" down --remove-orphans -v >/dev/null 2>&1 || true
+	out=$(qd --output json source remove "$bd_dir" --yes) || fail "source remove of $bd_dir failed: $out"
+	docker exec "$host" rm -rf "$bd_dir"
+	# a run without the stack removes its dump and its line in the result
+	out=$(qd backup dumps) || fail "backup dumps failed: $out"
+	docker exec "$host" test ! -e "${bd_dump%/*}" || fail 'the dump of the removed stack is still there'
+	if [ -e "$bd_dropin_saved" ]; then
+		docker exec -i "$host" sh -c "cat >'$bd_dropin'" <"$bd_dropin_saved" || fail 'cannot put the stack folders drop-in back'
+	else
+		docker exec "$host" rm -f "$bd_dropin" || fail 'cannot remove the stack folders drop-in'
+	fi
+	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
+	log 'scenario: a PostgreSQL stack was dumped by the regular backup without a stop, and its dump with the known row is in the snapshot'
 }

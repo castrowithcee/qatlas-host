@@ -1,14 +1,14 @@
 ◆ ╔═ Befehle ════════════════════════════════════════╗.3
-  ║ : res_                                           ║m 
+  ║ : res_                                           ║rm
  (║                                                  ║  
 ──║ > do wiederaufnehmen    Die markierten o…      g ║──
   ║   do stack neu starten  Die Container de… ctrl+r ║ ]
   ║   do backup einspielen  Ein Backup des S…      l ║E 
-  ║   do tresor             Den Tresor der H…      $ ║──
-> ║   do ihres nehmen       Die markierte Ko…      > ║u…
+  ║   go netzwerk adressen  Die Seite Adress…        ║──
+> ║   do tresor             Den Tresor der H…      $ ║u…
+  ║   do ihres nehmen       Die markierte Ko…      > ║  
   ║                                                  ║  
-  ║ enter Öffnen oder bestätigen  esc Zurück         ║  
-  ╚══════════════════════════════════════════════════╝er
-  [ ] web-shop     5.2.0,…  6.0.0 (n…  läuft    keine   
+  ║ enter Öffnen oder bestätigen  esc Zurück         ║er
+  ╚══════════════════════════════════════════════════╝  
   [ ] wiki         1.41.0   ungeprüft  gepinnt  2 Warnu…
 enter Details  / Suchen  ? Hilfe  k Aktionen            

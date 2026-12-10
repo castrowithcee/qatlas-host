@@ -1,5 +1,5 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ▤ Deployment   ⚙ Platform                 
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
   (Logs)  Alerts                                                                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   The system log (the journal) holds the messages of this host and its services. Only root may read all of it, so this  

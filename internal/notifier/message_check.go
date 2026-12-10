@@ -22,7 +22,7 @@ func laterMessage(ev Event) (string, []string) {
 		return securityFindingMessage(ev)
 	case EventSecurityReport:
 		return securityReportMessage(ev)
-	case EventBackupFailed, EventBackupDone:
+	case EventBackupFailed, EventBackupDone, EventBackupCheckFailed:
 		return backupMessage(ev)
 	case EventCheckFailed:
 	default:

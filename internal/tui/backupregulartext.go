@@ -23,6 +23,16 @@ const (
 	textBkrLastFailed    kittui.TextID = "bkr.lastfailed"
 	textBkrLastError     kittui.TextID = "bkr.lasterror"
 	textBkrResultError   kittui.TextID = "bkr.resulterror"
+	textBkrDumpsFailed   kittui.TextID = "bkr.dumpsfailed"
+	textBkrCheckNone     kittui.TextID = "bkr.checknone"
+	textBkrCheckOK       kittui.TextID = "bkr.checkok"
+	textBkrCheckSkipped  kittui.TextID = "bkr.checkskipped"
+	textBkrCheckFailed   kittui.TextID = "bkr.checkfailed"
+	textBkrCheckError    kittui.TextID = "bkr.checkerror"
+	textBkrCheckUnread   kittui.TextID = "bkr.checkunread"
+	textBkrStepCheck     kittui.TextID = "bkr.stepcheck"
+	textBkrStepSelect    kittui.TextID = "bkr.stepselect"
+	textBkrStepRestore   kittui.TextID = "bkr.steprestore"
 	textBkrNoticeMissing kittui.TextID = "bkr.noticemissing"
 	textBkrNoticeFailed  kittui.TextID = "bkr.noticefailed"
 	textBkrNoticeStale   kittui.TextID = "bkr.noticestale"
@@ -56,6 +66,9 @@ const (
 var backupNoticeTexts = map[string]kittui.TextID{
 	"missing": textBkrNoticeMissing, "failed": textBkrNoticeFailed, "stale": textBkrNoticeStale,
 }
+
+// backupCheckSteps name the steps of the weekly check, by the step of the result.
+var backupCheckSteps = map[string]kittui.TextID{"check": textBkrStepCheck, "select": textBkrStepSelect, "restore": textBkrStepRestore}
 
 var backupRegularTexts = map[kittui.TextID][2]string{
 	textPageBkTargets: {"Targets", "Ziele"},
@@ -91,10 +104,35 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 		"Letzter Lauf: fehlgeschlagen um %s nach %s im Schritt %s",
 	},
 	textBkrLastError: {"Error: %s", "Fehler: %s"},
+	textBkrDumpsFailed: {
+		"No dump of: %s. The backup saved the files of these databases as they are, which may not restore cleanly.",
+		"Kein Dump von: %s. Das Backup hat die Dateien dieser Datenbanken gesichert, wie sie sind; sie lassen sich womöglich nicht sauber wiederherstellen.",
+	},
 	textBkrResultError: {
 		"The result of the last run cannot be read: %s",
 		"Das Ergebnis des letzten Laufs lässt sich nicht lesen: %s",
 	},
+	textBkrCheckNone: {
+		"Weekly check: none yet. Once a week the system reads a share of the backup data and restores a few random files to prove that the backups can be restored.",
+		"Wöchentliche Prüfung: noch keine. Einmal in der Woche liest das System einen Teil der Backup-Daten und stellt einige zufällige Dateien wieder her, um zu belegen, dass sich die Backups wiederherstellen lassen.",
+	},
+	textBkrCheckOK: {
+		"Weekly check: ended well at %s, took %s. It read %d%% of the data and restored %d of %d random files intact.",
+		"Wöchentliche Prüfung: gut beendet um %s, Dauer %s. Sie las %d%% der Daten und stellte %d von %d zufälligen Dateien unversehrt wieder her.",
+	},
+	textBkrCheckSkipped: {
+		"Weekly check: ended well at %s, took %s. It read %d%% of the data. There was no snapshot yet to restore files from.",
+		"Wöchentliche Prüfung: gut beendet um %s, Dauer %s. Sie las %d%% der Daten. Es gab noch keinen Stand, aus dem sich Dateien wiederherstellen ließen.",
+	},
+	textBkrCheckFailed: {
+		"Weekly check: FAILED at %s after %s in the step %s. It was set to read %d%% of the data; %d of %d chosen files were restored intact. The backups may not be restorable, look at the repository soon.",
+		"Wöchentliche Prüfung: FEHLGESCHLAGEN um %s nach %s im Schritt %s. Sie sollte %d%% der Daten lesen, %d von %d gewählten Dateien wurden unversehrt wiederhergestellt. Die Backups lassen sich womöglich nicht wiederherstellen, sieh bald im Repository nach.",
+	},
+	textBkrCheckError:  {"Check error: %s", "Fehler der Prüfung: %s"},
+	textBkrCheckUnread: {"The result of the weekly check cannot be read: %s", "Das Ergebnis der wöchentlichen Prüfung lässt sich nicht lesen: %s"},
+	textBkrStepCheck:   {"reading the data (check)", "Daten lesen (check)"},
+	textBkrStepSelect:  {"choosing the files (select)", "Dateien wählen (select)"},
+	textBkrStepRestore: {"restoring the files (restore)", "Dateien wiederherstellen (restore)"},
 	textBkrNoticeMissing: {
 		"No result of a run yet. The Overview warns until the first run has ended; start one with the key below.",
 		"Noch kein Ergebnis eines Laufs. Die Übersicht warnt, bis der erste Lauf beendet ist. Starte einen mit der Taste unten.",
@@ -151,8 +189,8 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 		"Das regelmäßige Backup an das Ziel %s (%s) einschalten, zur Zeit %s?",
 	},
 	textWhatBkEnable: {
-		"qhost writes a service and a timer of systemd. From then on the system runs restic as root in a sandbox that reads everything, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target; qhost does not run the backup. Switch it off again with the key on this page.",
-		"qhost schreibt einen Dienst und einen Timer von systemd. Danach führt das System restic als root in einer Sandbox aus, die alles liest, nur ihren Cache, ihr Ergebnis und bei einem Ordner auf dem Host den Ordner des Ziels schreibt und nur das Ziel erreicht. qhost führt das Backup nicht aus. Mit der Taste dieser Seite schaltest du es wieder aus.",
+		"qhost writes a service and a timer of systemd. From then on the system runs the tool of the target (restic or borg) as root in a sandbox that reads everything, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target; qhost does not run the backup itself. One step runs qhost before each backup, as root outside the sandbox: it asks every deploy service to dump the databases of its stacks while they run, inside each database container with the credentials from that container's own environment, and keeps the last dump of each in its state folder, which the backup saves. A stack set to a short stop is stopped for a moment to copy its data. A failed dump does not stop the backup. Switch it off again with the key on this page.",
+		"qhost schreibt einen Dienst und einen Timer von systemd. Danach führt das System das Werkzeug des Ziels (restic oder borg) als root in einer Sandbox aus, die alles liest, nur ihren Cache, ihr Ergebnis und bei einem Ordner auf dem Host den Ordner des Ziels schreibt und nur das Ziel erreicht. qhost führt das Backup nicht selbst aus. Ein Schritt führt vor jedem Backup qhost aus, als root außerhalb der Sandbox: Er lässt jeden Deploy-Dienst die Datenbanken seiner Stacks sichern, während sie laufen, im jeweiligen Datenbank-Container mit den Zugangsdaten aus dessen eigener Umgebung, und legt den letzten Dump je Datenbank im Zustandsordner des Dienstes ab, den das Backup sichert. Ein Stack mit kurzem Stopp wird für einen Moment angehalten, um seine Daten zu kopieren. Ein gescheiterter Dump hält das Backup nicht auf. Mit der Taste dieser Seite schaltest du es wieder aus.",
 	},
 	textAskBkOff: {
 		"Switch off the regular backup (target %s)?",

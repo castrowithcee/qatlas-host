@@ -16,8 +16,9 @@ var (
 	toBackupForm  = keys("enter", "b")
 	toVolumes     = seq(toBackupForm, keys("down", "down"))
 	toCommand     = seq(toBackupForm, keys("down", "down", "down"))
-	toKeep        = seq(toBackupForm, keys("down", "down", "down", "down"))
-	toMaxAge      = seq(toBackupForm, keys("down", "down", "down", "down", "down"))
+	toDatabase    = seq(toBackupForm, keys("down", "down", "down", "down"))
+	toKeep        = seq(toBackupForm, keys("down", "down", "down", "down", "down"))
+	toMaxAge      = seq(toBackupForm, keys("down", "down", "down", "down", "down", "down"))
 	toComposeForm = keys("enter", "p")
 )
 
@@ -98,7 +99,7 @@ func TestBackupSavesTheChosenValuesAndLeavesTheOtherSections(t *testing.T) {
 	// Take old-volume out, tick db-data.
 	send(m, "right", "space", "right", "space")
 	contains(t, m, "[x] app-data", "[ ] old-volume (!)", "[x] db-data")
-	send(m, "down", "down", "backspace", "5", "down", "backspace", "backspace", "9")
+	send(m, "down", "down", "down", "backspace", "5", "down", "backspace", "backspace", "9")
 	send(m, "f2", "y")
 	if len(b.settingsSets) != 1 {
 		t.Fatalf("sets %+v", b.settingsSets)

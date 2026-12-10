@@ -186,7 +186,7 @@ func (r Recipe) checkMinVersions() error {
 // refuses it when it installs.
 func (r Recipe) checkTemplates() error {
 	for _, backend := range []string{"apt", "dnf"} {
-		if _, err := r.Files(backend, r.defaults()); err != nil && !errors.Is(err, ErrNoSource) {
+		if _, err := r.Files(backend, r.defaults()); err != nil && !errors.Is(err, ErrNoSource) && !errors.Is(err, ErrNoEPELKey) {
 			return fmt.Errorf("recipe %s: %w", r.Name, err)
 		}
 	}

@@ -2,6 +2,7 @@ package notifier
 
 import (
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -14,9 +15,15 @@ type BackupInfo struct {
 	Seconds    int64  `json:"seconds,omitempty"`
 	Bytes      int64  `json:"bytes,omitempty"`
 	Added      int64  `json:"added,omitempty"`
+	// DumpsFailed names the databases or stacks whose dump failed before the run, as stack/service; the run saved
+	// their files as they are. A run that saved the scope but has these ends as a failed one at the step dumps.
+	DumpsFailed []string `json:"dumps_failed,omitempty"`
 }
 
-// backupMessage writes the notification of a backup-failed or backup-done event. The error text of a failure is
+// FailedStepDumps is the FailedStep of a run that saved the scope but did not dump every database before.
+const FailedStepDumps = "dumps"
+
+// backupMessage writes the notification of a backup-failed, backup-done or backup-check-failed event. The error text of a failure is
 // the Error of the event, which message adds to the text.
 func backupMessage(ev Event) (string, []string) {
 	b := ev.Backup
@@ -24,10 +31,22 @@ func backupMessage(ev Event) (string, []string) {
 		b = &BackupInfo{}
 	}
 	where := "the target " + b.Target
-	if ev.Type == EventBackupFailed {
-		text := []string{"The regular backup of the host to " + where + " did not end well."}
+	if ev.Type == EventBackupCheckFailed {
+		text := []string{"The weekly check of the backups of the host at " + where + " failed: the data read was not sound, or the files restored from the last snapshot did not match the repository."}
 		if b.FailedStep != "" {
 			text = append(text, "Failed step: "+b.FailedStep)
+		}
+		return "Host: backup check failed", append(text, "Ended: "+utc(ev.Time))
+	}
+	if ev.Type == EventBackupFailed {
+		text := []string{"The regular backup of the host to " + where + " did not end well."}
+		if b.FailedStep == FailedStepDumps {
+			text[0] = "The regular backup of the host to " + where + " ran, but not every database was dumped before it."
+		} else if b.FailedStep != "" {
+			text = append(text, "Failed step: "+b.FailedStep)
+		}
+		if len(b.DumpsFailed) > 0 {
+			text = append(text, "No dump of: "+strings.Join(b.DumpsFailed, ", "), "The backup saved the files of these databases as they are, which may not restore cleanly.")
 		}
 		return "Host: backup failed", append(text, "Ended: "+utc(ev.Time))
 	}

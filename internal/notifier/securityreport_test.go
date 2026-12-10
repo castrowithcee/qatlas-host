@@ -109,7 +109,7 @@ func demoReport() *SecurityReport {
 		Fixed:       []SecurityFinding{{ID: "ufw-off", Subject: "Firewall is off", Urgency: "important"}},
 		Anomalies:   []SecurityCount{{Kind: EventLoginFailures, Count: 3}, {Kind: EventPortOpened, Count: 1}},
 		Recent:      []SecurityAnomaly{{Time: reportAt, Kind: EventLoginFailures, Address: "192.0.2.7"}},
-		Bans:        []SecurityBans{{Tool: "fail2ban", Count: 2, Addresses: []string{"192.0.2.7", "198.51.100.4"}}, {Tool: "crowdsec", State: BanNotRunning}},
+		Bans:        []SecurityBans{{Tool: "fail2ban", Count: 2, Jails: []SecurityBanGroup{{Name: "sshd", Count: 2}}, Origins: []SecurityBanGroup{{Name: "192.0.2.0/24", Count: 1}, {Name: "198.51.100.0/24", Count: 1}}, Addresses: []string{"192.0.2.7", "198.51.100.4"}}, {Tool: "crowdsec", State: BanNotRunning}},
 		Updates:     &SecurityUpdates{Pending: 5, Security: 2, RebootRequired: true},
 		Notes:       []string{"the firewall could not be read"},
 	}
@@ -121,7 +121,7 @@ func TestReportMessageSaysWhatTheReportHolds(t *testing.T) {
 		t.Fatalf("subject = %q", m.Subject)
 	}
 	for _, want := range []string{"last 7 days", "60, 66, 72", "1 critical, 2 important, 3 notes", "[critical] SSH allows root login",
-		"Findings fixed", "3x failed logins", "192.0.2.7", "fail2ban: 2", "crowdsec: 0 (the tool is not running)",
+		"Findings fixed", "3x failed logins", "192.0.2.7", "fail2ban: 2", "Bans per jail: sshd 2", "Most frequent origins (networks): 192.0.2.0/24 1, 198.51.100.0/24 1", "crowdsec: 0 (the tool is not running)",
 		"Updates waiting: 5, of which 2", "needs a restart", "checks that need root were not made", "firewall could not be read", "qhost security assess"} {
 		if !strings.Contains(m.Text, want) {
 			t.Errorf("text lacks %q:\n%s", want, m.Text)

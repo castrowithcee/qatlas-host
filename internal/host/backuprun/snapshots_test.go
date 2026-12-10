@@ -35,7 +35,7 @@ func TestTheSnapshotStepSavesTheListWithoutPathsForTheGroup(t *testing.T) {
 	if info, err := os.Stat(l.snapshots()); err != nil || info.Mode().Perm() != 0o640 {
 		t.Errorf("the list has the mode %v, %v", info.Mode().Perm(), err)
 	}
-	mustSh(t, l.resultScript(), "result", "disk")
+	mustSh(t, l.resultScript(false), "result", "disk")
 	if r := readResult(t, l); r.SnapshotsError != "" || !r.OK() {
 		t.Errorf("result %+v", r)
 	}
@@ -60,7 +60,7 @@ func TestAFailedSnapshotStepKeepsTheOldListAndTheResultOfTheBackup(t *testing.T)
 	mustSh(t, l.initScript())
 	mustSh(t, l.snapshotsScript(), stepSnapshots, snapshotFields, "printf", "%s\n", resticList)
 	mustSh(t, l.snapshotsScript(), stepSnapshots, snapshotFields, "/bin/sh", "-c", `echo "Fatal: repository is locked" >&2; exit 1`)
-	mustSh(t, l.resultScript(), "result", "disk")
+	mustSh(t, l.resultScript(false), "result", "disk")
 	r := readResult(t, l)
 	if !r.OK() || r.FailedStep != "" || !strings.Contains(r.SnapshotsError, "repository is locked") {
 		t.Errorf("result %+v", r)

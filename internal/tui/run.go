@@ -68,6 +68,8 @@ type Options struct {
 	HostBackups HostBackupReader
 	// Orders reads the changes that wait for a confirmation before their deadline; nil leaves the notice out.
 	Orders OpenOrders
+	// FirstSetup starts the interface on the page of the first setup; nil leaves the page without a way to run it.
+	FirstSetup *FirstSetup
 }
 
 // PrefsSchema is what the preferences file of the interface may hold.
@@ -140,13 +142,17 @@ func Run(opts Options) error {
 	m.rebootSrc = readRebootNeeded
 	m.alerts.src = readAlertsFrom(opts.HostAlerts)
 	m.bk.reg.src = readBackupRegularFrom(opts.HostBackups)
+	m.bk.reg.foreignSrc = readForeignBackupsSystem
 	m.ts.src = readTailscaleSystem
 	m.bk.src = readBackupTargetsSystem
 	m.sw.src = readSoftwareSystem
 	m.sw.rt.src = readRoutesSystem(opts.Backend)
 	m.nb.src = readNetbirdSystem
+	m.ts.vpn.src = readVPNSystem
+	m.ts.nw.src = readNetShowSystem
 	m.sec.fw.src = readFirewallSystem
 	m.sec.as.src = readAssessSystem
+	m.startFirstSetup(opts.FirstSetup)
 	if opts.In != nil {
 		// A command that takes the screen over, such as sudo asking for the password, reads the real terminal.
 		m.root.in = opts.In

@@ -34,7 +34,7 @@ func TestHiddenDeploymentTakesItsScreensOutAndTouchesNothing(t *testing.T) {
 	if m.area != areaOverview {
 		t.Fatalf("the interface starts on the hidden area %q", m.area)
 	}
-	want := []kittui.AreaID{areaOverview, areaHost, areaSecurity, areaBackups, areaMonitoring, areaSoftware, areaPlatform}
+	want := []kittui.AreaID{areaOverview, areaHost, areaSecurity, areaBackups, areaMonitoring, areaSoftware, areaNetwork, areaPlatform}
 	if got := areaIDs(m); !slices.Equal(got, want) {
 		t.Fatalf("areas %v, want %v", got, want)
 	}
@@ -74,8 +74,8 @@ func TestHiddenDeploymentTakesItsScreensOutAndTouchesNothing(t *testing.T) {
 
 func TestShownDeploymentKeepsEveryScreen(t *testing.T) {
 	m, _ := deployModel(t, i18n.English, instanceDeploy(), 1000, wideWidth, goldenRows, true)
-	// Network is shown only on a host with Tailscale, Control only with the purpose area on.
-	if got := areaIDs(m); len(got) != len(areas())-2 {
+	// Control is shown only with the purpose area on.
+	if got := areaIDs(m); len(got) != len(areas())-1 {
 		t.Fatalf("areas %v", got)
 	}
 	if m.pageHidden(pageBackups) {

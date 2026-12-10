@@ -1,5 +1,5 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Host Sicherheit Backups Überwachung Software[Deployment]Plattform   
+  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
    Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
@@ -11,13 +11,13 @@
   …     ║                                                              ║        
         ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║═══════╗
 > Aufbew║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║       ║
-        ║ beim nächsten Update.                                        ║═══════╝
-        ║ backup.retention.keep: 3 -> 4                                ║1; leer 
-        ║                                                              ║        
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╮
-  Höchst║ y ja, ausführen  n/esc/enter abbrechen                       ║       │
-        ╚══════════════════════════════════════════════════════════════╝───────╯
-                                                                                
+        ║ beim nächsten Update, die Einstellung für eine andere        ║═══════╝
+        ║ Datenbank beim nächsten regelmäßigen Backup.                 ║1; leer 
+        ║ backup.retention.keep: 3 -> 4                                ║        
+        ║                                                              ║───────╮
+  Höchst║ [ ja, ausführen ]  [ enter abbrechen ]                       ║       │
+        ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╯
+        ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             

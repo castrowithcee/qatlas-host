@@ -44,15 +44,32 @@ func (m *Model) screenTab() kittui.TabID {
 	if m.area == areaSoftware && m.sw.page == swRoutes {
 		return kittui.TabID(swRoutes)
 	}
+	if m.area == areaNetwork && m.ts.nw.page == netAddresses {
+		return kittui.TabID(netAddresses)
+	}
 	return kittui.TabID(m.area)
 }
 
-// submitSoftwareForm submits the forms of Software: a recipe and a route.
+// submitSoftwareForm submits the forms that set up software of the host: a recipe, a route and the hub of the own
+// VPN.
 func (m *Model) submitSoftwareForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
-	if f.kind == formRoute {
+	switch f.kind {
+	case formRoute:
 		return m.submitRoute(f, v)
+	case formVPNSetup:
+		return m.submitVPNSetup(f, v)
+	case formNSDomain:
+		return m.submitNetDomain(f, v)
 	}
 	return m.submitRecipe(f, v)
+}
+
+// softwarePageAction gives a key of an action to the page of Software shown.
+func (m *Model) softwarePageAction(id kittui.ActionID) (tea.Cmd, bool) {
+	if m.sw.page == swRoutes {
+		return m.routeAction(id)
+	}
+	return m.softwareAction(id)
 }
 
 func (m *Model) routesShown() bool { return m.area == areaSoftware && m.sw.page == swRoutes }

@@ -51,6 +51,8 @@ type Target struct {
 	Bucket   string `json:"bucket,omitempty"`
 	// URL is the address of a REST server without credentials.
 	URL string `json:"url,omitempty"`
+	// Tool keeps the backups; empty is restic (Program), so a target listed before the choice stays with restic.
+	Tool Tool `json:"tool,omitempty"`
 }
 
 var (
@@ -67,10 +69,10 @@ func ValidName(name string) bool { return namePattern.MatchString(name) }
 
 // settingKeys are the settings each kind takes.
 var settingKeys = map[Kind][]string{
-	KindLocal: {"path"},
-	KindSFTP:  {"auth", "host", "path", "port", "user"},
-	KindS3:    {"bucket", "endpoint", "path"},
-	KindREST:  {"url", "user"},
+	KindLocal: {"path", "tool"},
+	KindSFTP:  {"auth", "host", "path", "port", "tool", "user"},
+	KindS3:    {"bucket", "endpoint", "path", "tool"},
+	KindREST:  {"tool", "url", "user"},
 }
 
 // ParseArgs reads a target from its kind and its settings as key=value, as Args writes them.
@@ -124,6 +126,11 @@ func (t *Target) set(k, v string) error {
 		t.Bucket = v
 	case "url":
 		t.URL = v
+	case "tool":
+		t.Tool = Tool(v)
+		if t.Tool == ToolRestic {
+			t.Tool = ""
+		}
 	}
 	return nil
 }
@@ -133,7 +140,7 @@ func (t Target) Args() []string {
 	out := []string{string(t.Kind)}
 	for _, kv := range []struct{ k, v string }{
 		{"auth", t.Auth}, {"bucket", t.Bucket}, {"endpoint", t.Endpoint}, {"host", t.Host}, {"path", t.Path},
-		{"port", portText(t.Port)}, {"url", t.URL}, {"user", t.User},
+		{"port", portText(t.Port)}, {"tool", string(t.Tool)}, {"url", t.URL}, {"user", t.User},
 	} {
 		if kv.v != "" {
 			out = append(out, kv.k+"="+kv.v)
@@ -150,7 +157,7 @@ func portText(p int) string {
 }
 
 // Validate checks the settings of the kind; the values reach command lines as single arguments and, for SFTP,
-// the ssh command that restic splits at spaces, so they hold no space, quote or control character.
+// the ssh command that restic and borg split at spaces, so they hold no space, quote or control character.
 func (t Target) Validate() error {
 	var err error
 	switch t.Kind {
@@ -165,7 +172,24 @@ func (t Target) Validate() error {
 	default:
 		err = fmt.Errorf("unknown kind of target %q", t.Kind)
 	}
-	return err
+	if err != nil {
+		return err
+	}
+	return t.validateTool()
+}
+
+// validateTool allows borg only where it reaches the repository: a folder on the host or an SSH server, on which
+// borg runs as well (borg serve), where SFTP alone is not enough.
+func (t Target) validateTool() error {
+	switch {
+	case t.Tool == "" || t.Tool == ToolRestic:
+		return nil
+	case t.Tool != ToolBorg:
+		return fmt.Errorf("tool must be restic or borg, not %q", t.Tool)
+	case t.Kind != KindLocal && t.Kind != KindSFTP:
+		return fmt.Errorf("borg reaches only a folder on the host or an SSH server that runs borg; a target of kind %s needs restic", t.Kind)
+	}
+	return nil
 }
 
 func (t Target) validateLocal() error {
@@ -262,8 +286,16 @@ func (t Target) NeedsAccess() bool {
 	return t.Kind == KindSFTP || t.Kind == KindS3 || (t.Kind == KindREST && t.User != "")
 }
 
-// Repository is the repository of restic without credentials, as the list shows it.
+// Repository is the repository of the tool without credentials, as the list shows it. borg reaches an SSH server
+// with a path relative to the home of the user through /./.
 func (t Target) Repository() string {
+	if t.Program() == ToolBorg && t.Kind == KindSFTP {
+		p := t.Path
+		if !strings.HasPrefix(p, "/") {
+			p = "/./" + p
+		}
+		return "ssh://" + t.User + "@" + t.Host + ":" + strconv.Itoa(t.Port) + p
+	}
 	switch t.Kind {
 	case KindSFTP:
 		return "sftp:" + t.User + "@" + t.Host + ":" + t.Path

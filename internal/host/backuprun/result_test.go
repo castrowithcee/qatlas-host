@@ -76,7 +76,7 @@ func TestARunLeavesItsResultWithSizeAndNewData(t *testing.T) {
 	}
 	mustSh(t, l.initScript())
 	mustSh(t, l.captureScript(), stepPackages, l.staging()+"/packages.txt", "echo", "demo-package\tinstall")
-	mustSh(t, l.captureScript(), stepInclude, l.run()+"/include", "/bin/sh", "-c", includeScript, stepInclude,
+	mustSh(t, l.captureScript(), stepInclude, l.run()+"/include", "/bin/sh", "-c", includeScript(false), stepInclude,
 		dir+"/data/*", dir+"/keep", dir+"/missing", dir+"/none/*", l.staging())
 	mustSh(t, l.captureScript(), stepBackup, l.run()+"/backup.out", "printf", `{"message_type":"status"}\n%s\n`, summaryLine)
 	include, _ := os.ReadFile(l.run() + "/include")
@@ -86,7 +86,7 @@ func TestARunLeavesItsResultWithSizeAndNewData(t *testing.T) {
 	if got, _ := os.ReadFile(l.staging() + "/packages.txt"); string(got) != "demo-package\tinstall\n" {
 		t.Errorf("package list %q", got)
 	}
-	mustSh(t, l.resultScript(), "result", "disk")
+	mustSh(t, l.resultScript(false), "result", "disk")
 	r := readResult(t, l)
 	if !r.OK() || r.Target != "disk" || r.Summary == nil || r.Summary.DataAdded != 2048 || r.Summary.TotalBytesProcessed != 10240 ||
 		r.Summary.SnapshotID != "0123abcd" || r.Error != "" || r.Duration() < 0 || r.Duration() > time.Minute || r.Started.IsZero() {
@@ -101,7 +101,7 @@ func TestAFailedStepIsNamedWithTheEndOfItsErrors(t *testing.T) {
 		`echo "Fatal: unable to open repository"; printf "line\001two\n" >&2; echo "repository is locked" >&2; exit 1`); err == nil {
 		t.Fatal("the failed step ended well")
 	}
-	if _, err := sh(t, l.resultScript(), "result", "disk"); err != nil {
+	if _, err := sh(t, l.resultScript(false), "result", "disk"); err != nil {
 		t.Fatal(err)
 	}
 	r := readResult(t, l)

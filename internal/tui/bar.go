@@ -50,6 +50,8 @@ func (m *Model) areaBarActions() []kittui.BarAction {
 		return m.backupsBarActions()
 	case m.area == areaSoftware:
 		return m.softwareBarActions()
+	case m.area == areaNetwork:
+		return m.networkBarActions()
 	}
 	return nil
 }

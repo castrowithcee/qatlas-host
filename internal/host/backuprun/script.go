@@ -56,8 +56,15 @@ func (l layout) captureScript() string {
 }
 
 // includeScript prints the paths of its arguments that exist, with the wildcards of each expanded, so restic reads
-// them verbatim. The arguments hold no space (CheckPath), so the unquoted expansion only expands wildcards.
-const includeScript = `for pat in "$@"; do for p in $pat; do if [ -e "$p" ] || [ -L "$p" ]; then echo "$p"; fi; done; done`
+// them verbatim; for borg each line is the root of a pattern file (R <path>). The arguments hold no space
+// (CheckPath), so the unquoted expansion only expands wildcards.
+func includeScript(borg bool) string {
+	line := `"$p"`
+	if borg {
+		line = `"R $p"`
+	}
+	return `for pat in "$@"; do for p in $pat; do if [ -e "$p" ] || [ -L "$p" ]; then echo ` + line + `; fi; done; done`
+}
 
 // metricsScript copies the history database while it is written: it copies the file and its write-ahead log and
 // accepts the copies once both still equal the live files, which shows that nothing wrote between the copies. It
@@ -72,9 +79,13 @@ func (l layout) metricsScript() string {
 
 // resultScript writes the result of the run, whether it succeeded or not: $1 is the target, SERVICE_RESULT and
 // EXIT_STATUS come from systemd. It writes a new file and renames it, so a reader never sees half a result, and
-// removes the files of the run.
-func (l layout) resultScript() string {
+// removes the files of the run. The summary is the last summary line of restic or the JSON of borg on one line.
+func (l layout) resultScript(borg bool) string {
 	r, tmp := l.run(), l.result()+".tmp"
+	summary := `grep -h message_type.:.summary ` + r + `/backup.out 2>/dev/null | tail -n 1`
+	if borg {
+		summary = `cat ` + r + `/backup.out 2>/dev/null | tr -d "[:cntrl:]"`
+	}
 	lines := []string{
 		`echo "format=` + strconv.Itoa(ResultFormat) + `"`,
 		`echo "target=$1"`,
@@ -83,20 +94,22 @@ func (l layout) resultScript() string {
 		`echo "service_result=$SERVICE_RESULT"`,
 		`echo "exit_status=$EXIT_STATUS"`,
 		`echo "failed_step=$failed"`,
-		`echo "summary=$(grep -h message_type.:.summary ` + r + `/backup.out 2>/dev/null | tail -n 1)"`,
+		`echo "summary=$(` + summary + `)"`,
 		`if [ -n "$failed" ]; then echo "error=$(tail -n 5 ` + r + `/"$failed".err | tr -c "[:print:]" " " | cut -c 1-` +
 			strconv.Itoa(maxError) + `)"; else echo "error="; fi`,
 		`if [ -e ` + r + `/snapshots.failed ]; then echo "snapshots_error=$(tail -n 5 ` + r + `/snapshots.err | tr -c "[:print:]" " " | cut -c 1-` +
 			strconv.Itoa(maxError) + `)"; else echo "snapshots_error="; fi`,
 	}
-	return `failed=$(cat ` + r + `/failed 2>/dev/null); { ` + strings.Join(lines, "; ") + `; } > ` + tmp +
+	return `failed=$(cat ` + r + `/failed 2>/dev/null); { ` + joinCommands(lines) + `; } > ` + tmp +
 		` && chgrp ` + l.group + ` ` + tmp + ` && chmod 0640 ` + tmp + ` && mv -f ` + tmp + ` ` + l.result() +
 		`; rc=$?; rm -rf ` + r + `; exit "$rc"`
 }
 
+func joinCommands(lines []string) string { return strings.Join(lines, "; ") }
+
 // snapshotsScript saves the snapshots of the regular backup for the host service, which cannot open the repository: $0
 // names the step, $1 is the sed command that drops the paths and exclusions of each snapshot, and the rest is the
-// restic command that lists them. The list is written to a new file and renamed, like the result, with a format
+// command of the tool that lists them. The list is written to a new file and renamed, like the result, with a format
 // number and its time. The step always ends well; a failure leaves the old list and its error in the files of the
 // run, where the result step reads it.
 func (l layout) snapshotsScript() string {

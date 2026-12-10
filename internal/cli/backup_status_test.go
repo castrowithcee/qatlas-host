@@ -2,11 +2,14 @@ package cli
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 )
 
 func fakeBackup(res control.HostBackupResult) fakeHandlers {
@@ -19,16 +22,34 @@ func TestBackupStatusShowsTargetScheduleAndTheLastResult(t *testing.T) {
 	startFakeService(t, fakeHandlers{})
 	at := time.Date(2026, 3, 1, 3, 0, 0, 0, time.UTC)
 	startFakeHostService(t, fakeBackup(control.HostBackupResult{Enabled: true, Target: "disk", Notice: control.BackupNoticeFailed,
-		Last: &control.HostBackupRun{Target: "disk", Finished: at, Seconds: 90, FailedStep: "backup", Error: "repository is locked", Bytes: 10240, Added: 2048}}))
+		Last: &control.HostBackupRun{Target: "disk", Finished: at, Seconds: 90, FailedStep: "backup", Error: "repository is locked", Bytes: 10240, Added: 2048, DumpsFailed: []string{"shop/db"}}}))
 	code, out, errOut := run(t, "backup", "status", "--output", "json")
 	for _, want := range []string{`"enabled":true`, `"target":"disk"`, `"notice":"failed"`, `"last_result":"failed"`, `"last_finished":"2026-03-01T03:00:00Z"`,
-		`"last_duration":"1m30s"`, `"last_size":"10.0K"`, `"last_new_data":"2.0K"`, `"last_failed_step":"backup"`, `"last_error":"repository is locked"`} {
+		`"last_duration":"1m30s"`, `"last_size":"10.0K"`, `"last_new_data":"2.0K"`, `"last_failed_step":"backup"`, `"last_error":"repository is locked"`, `"last_dumps_failed":"shop/db"`} {
 		if !strings.Contains(out, want) {
 			t.Errorf("no %s in %s", want, out)
 		}
 	}
 	if code != 0 || errOut != "" || strings.Contains(out, `"schedule":""`) {
 		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+}
+
+func TestBackupStatusNamesTheToolOfTheTarget(t *testing.T) {
+	useHostFixture(t, 1000)
+	path := filepath.Join(t.TempDir(), "backup.json")
+	old := backupTargetsFile
+	backupTargetsFile = func() string { return path }
+	t.Cleanup(func() { backupTargetsFile = old })
+	box := backuptarget.Target{Kind: backuptarget.KindLocal, Path: "/srv/borg", Tool: backuptarget.ToolBorg}
+	data, _ := backuptarget.NewState().With("box", &box).Marshal()
+	if err := os.WriteFile(path, data, 0o640); err != nil {
+		t.Fatal(err)
+	}
+	startFakeService(t, fakeHandlers{})
+	startFakeHostService(t, fakeBackup(control.HostBackupResult{Enabled: true, Target: "box"}))
+	if code, out, _ := run(t, "backup", "status", "--output", "json"); code != 0 || !strings.Contains(out, `"tool":"borg"`) {
+		t.Errorf("code %d, out %q", code, out)
 	}
 }
 

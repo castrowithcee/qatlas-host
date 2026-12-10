@@ -19,8 +19,10 @@
 # of the host at once and named on the Overview, and its recovery is reported too. A transient unit that ends with
 # exit 1 shows on Monitoring > Logs, read through sudo qhost logs, grouped with the explanation of a failed service,
 # and enter on it shows only its entries. The recipe tailscale installs a stand-in
-# for the client from the local package source and the main point Network shows it unsigned and signed in, and not at all after
-# the removal. The recipe netbird runs a stand-in client from the test registry as a stack and the same area shows it
+# for the client from the local package source and the main point Network shows it unsigned and signed in, and no more after
+# the removal. The tab Addresses of Network shows a domain whose DNS record in the test network points to this host and
+# one whose record points to another host, from the list entered by hand, and the public address as not asked. The
+# recipe netbird runs a stand-in client from the test registry as a stack and the same area shows it
 # unconnected, with the key kept in secrets.env, and connected. The main point Software installs and removes the test
 # recipe through its form and the question of the interface, and the list shows the state each time.
 # sudo qhost host apply ssh.harden
@@ -1302,9 +1304,12 @@ tn_tab_has_network() {
 	tui_screen | grep -F -- "$tui_icon_overview Overview" | grep -qF -- Network
 }
 
-# tn_tab_no_network succeeds when the tab line does not offer the Network area.
-tn_tab_no_network() {
-	! tn_tab_has_network
+# tn_network_without opens the Network area, which every host offers with the panel of the hub of the own VPN, waits
+# until that panel is read (no hub on this host) and succeeds when the page does not show the text $1.
+tn_network_without() {
+	tui_area network
+	tui_wait 'not set up' 15
+	! tui_has "$1"
 }
 
 # tn_start starts the interface in a terminal and waits for the Overview.
@@ -1325,9 +1330,10 @@ tn_stop() {
 # scenario_tui_network proves the recipe tailscale and the Network area. The package source of Tailscale cannot be
 # reached from the simulated host, so the package tailscale of the local source (see base.Dockerfile) stands in for the
 # client: a script that answers 'status --json' from a state file with made-up values, and a unit that only sleeps. The
-# recipe installs it without an auth key, as on a host that is signed in later. Before that the interface has no Network
-# area. After it the area says that the host is not signed in and names the command to sign in; with the state file at
-# Running the same page shows the made-up name, network and address. Removing the recipe takes the area away again. That
+# recipe installs it without an auth key, as on a host that is signed in later. Before that the Network area, which every
+# host has, shows no panel of Tailscale. After it the area says that the host is not signed in and names the command to
+# sign in; with the state file at Running the same page shows the made-up name, network and address. Removing the recipe
+# takes the panel away again. That
 # the sign-in itself works is proven by the unit tests, since it needs a control server.
 scenario_tui_network() {
 	tui_log=$work/tui-network-screens.log
@@ -1335,9 +1341,10 @@ scenario_tui_network() {
 	tn_state=/var/lib/qhost-e2e/tailscale-state
 	docker exec "$host" sh -c "rm -f '$tn_state' /etc/qhost/recipes.json"
 
-	step 'on a host without Tailscale the interface has no Network area'
+	step 'on a host without Tailscale the Network area is offered and shows no panel of Tailscale'
 	tn_start
-	tn_tab_no_network || fail "the tab line offers Network on a host without Tailscale: $(tui_screen)"
+	tn_tab_has_network || fail "the tab line lacks Network, which every host offers: $(tui_screen)"
+	tn_network_without Tailscale || fail "the Network area shows Tailscale on a host without it: $(tui_screen)"
 	tn_stop
 
 	step 'sudo qhost software install tailscale installs the client from the package source, the recipe stays unsigned'
@@ -1349,7 +1356,6 @@ scenario_tui_network() {
 
 	step 'the Network area says that the host is not signed in and names the command that signs it in'
 	tn_start
-	tui_wait 'Network' 15 tn_tab_has_network
 	tui_area network
 	tui_wait 'not signed in' 15
 	tui_wait 'sudo qhost software configure tailscale --secrets-stdin' 5
@@ -1363,16 +1369,82 @@ scenario_tui_network() {
 	tui_has 'connected' || fail "the page does not say connected: $(tui_screen)"
 	tn_stop
 
-	step 'software remove takes the client away and with it the Network area'
+	step 'software remove takes the client away and with it its panel of the Network area'
 	out=$(as_admin 'sudo qhost software remove tailscale --confirm 2>&1') || fail "software remove tailscale failed: $out"
 	[ -z "$(package_version tailscale)" ] || fail 'tailscale is still installed after software remove'
 	tn_start
-	tn_tab_no_network || fail "the tab line still offers Network after the removal: $(tui_screen)"
+	tn_network_without Tailscale || fail "the Network area still shows Tailscale after the removal: $(tui_screen)"
 	tn_stop
 
 	docker exec "$host" sh -c "rm -f '$tn_state' /etc/qhost/recipes.json"
 	packages_reset_updates || fail 'cannot reset the package source'
 	log 'scenario: the recipe tailscale installed the stand-in client and the Network area showed it unsigned and signed in'
+}
+
+# ta_row_has succeeds when the row of the domain $1 in the list of the tab Addresses shows the text $2.
+ta_row_has() {
+	tui_screen | grep -F -- "$1" | grep -qF -- "$2"
+}
+
+# ta_ready succeeds when the row of the domain ta_want_domain shows the text ta_want_text; tui_wait passes only one
+# argument to its test, so the pair is kept in variables.
+ta_ready() {
+	ta_row_has "$ta_want_domain" "$ta_want_text"
+}
+
+# scenario_tui_addresses proves the tab Addresses of Network and qhost network show. The host has the alias
+# self.qhoste2e.test in the DNS of the test network, which points to its own address; registry.qhoste2e.test points to
+# another container. Both are entered by hand with sudo qhost network domain add (without --confirm nothing changes). The
+# tab shows the first as pointing here and the second as pointing elsewhere, the public address as not asked, since the
+# lookup of it is off until turned on, and qhost network show says the same as JSON. The Overview names the domain that
+# points elsewhere. Removing the domains and the file leaves the host as it was: the section sets no DNS record, and
+# qhost sets none either.
+scenario_tui_addresses() {
+	tui_log=$work/tui-addresses-screens.log
+	: >"$tui_log"
+	ta_self=self.$domain ta_other=registry.$domain
+	docker exec "$host" rm -f /etc/qhost/network.json
+
+	step 'sudo qhost network domain add without --confirm changes nothing, with --confirm the two domains are kept'
+	if out=$(as_admin "sudo qhost network domain add $ta_self 2>&1"); then
+		fail "network domain add without --confirm succeeded: $out"
+	else
+		rc=$?
+		[ "$rc" -eq 2 ] || fail "network domain add without --confirm ended with the code $rc, want 2: $out"
+	fi
+	docker exec "$host" test ! -e /etc/qhost/network.json || fail 'network domain add without --confirm wrote the state file'
+	for d in "$ta_self" "$ta_other"; do
+		out=$(as_admin "sudo qhost network domain add $d --confirm 2>&1") || fail "network domain add $d failed: $out"
+	done
+
+	step 'qhost network show says that the first domain points here, the second elsewhere, and asks no public address'
+	out=$(as_admin 'qhost --output json network show 2>&1') || fail "qhost network show failed: $out"
+	printf '%s' "$out" | jq -e --arg s "$ta_self" --arg o "$ta_other" '
+		.public_lookup == false and
+		((.domains[] | select(.domain == $s) | .dns) == "here") and
+		((.domains[] | select(.domain == $o) | .dns) == "elsewhere") and
+		(.interfaces | map(.addresses | length) | add) > 0' >/dev/null || fail "qhost network show does not tell the domains apart: $out"
+
+	step 'the tab Addresses shows both domains, the public address as not asked, and the Overview names the domain that points elsewhere'
+	tn_start
+	tui_area network/addresses
+	ta_want_domain=$ta_self ta_want_text='points here'
+	tui_wait "the row of $ta_self with '$ta_want_text'" 20 ta_ready
+	ta_want_domain=$ta_other ta_want_text='points elsewhere'
+	tui_wait "the row of $ta_other with '$ta_want_text'" 20 ta_ready
+	tui_has 'not asked' || fail "the page does not say that the public address is not asked: $(tui_screen)"
+	tui_area overview
+	ta_want_domain=$ta_other ta_want_text='DNS elsewhere'
+	tui_wait "the line of $ta_other with '$ta_want_text' on the Overview" 10 ta_ready
+	tui_screen | grep -F -- "$ta_self" | grep -qF -- 'DNS' && fail "the Overview names $ta_self, which points here: $(tui_screen)"
+	tn_stop
+
+	step 'removing the domains leaves the host as it was'
+	for d in "$ta_self" "$ta_other"; do
+		out=$(as_admin "sudo qhost network domain remove $d --confirm 2>&1") || fail "network domain remove $d failed: $out"
+	done
+	docker exec "$host" rm -f /etc/qhost/network.json
+	log 'scenario: the tab Addresses showed the domain that points here and the one that points elsewhere, and the public address as not asked'
 }
 
 # tsw_row_has succeeds when the row of the test recipe in the list of Software shows the state $1.
@@ -1435,7 +1507,7 @@ scenario_tui_software() {
 # has no address in the NetBird network yet and names the command that gives the key, with the default management server.
 # The key, made at run time, goes to secrets.env of the stack through configure and is neither in Git nor on the screen.
 # A dummy interface wt0 with a made-up address stands in for the connection, and the page shows the address; a recipe that
-# is installed again while the interface has an address is refused. Removing the stack and the interface takes the area away.
+# is installed again while the interface has an address is refused. Removing the stack and the interface takes the panel away.
 scenario_tui_netbird() {
 	tui_log=$work/tui-netbird-screens.log
 	: >"$tui_log"
@@ -1448,9 +1520,9 @@ scenario_tui_netbird() {
 	rm -f "$nb_dropin_saved"
 	if docker exec "$host" test -e "$nb_dropin"; then docker exec "$host" cat "$nb_dropin" >"$nb_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
 
-	step 'on a host without NetBird the interface has no Network area'
+	step 'on a host without NetBird the Network area shows no panel of NetBird'
 	tn_start
-	tn_tab_no_network || fail "the tab line offers Network on a host without a client: $(tui_screen)"
+	tn_network_without NetBird || fail "the Network area shows NetBird on a host without it: $(tui_screen)"
 	tn_stop
 
 	step 'software install netbird writes the stack without a key and the client container starts'
@@ -1461,7 +1533,6 @@ scenario_tui_netbird() {
 
 	step 'the Network area says that the host is not connected and names the command that gives the setup key'
 	tn_start
-	tui_wait 'Network' 15 tn_tab_has_network
 	tui_area network
 	tui_wait 'not connected' 15
 	tui_wait 'sudo qhost software configure netbird --secrets-stdin' 5
@@ -1491,7 +1562,7 @@ scenario_tui_netbird() {
 	tn_stop
 	if out=$(as_admin 'sudo qhost software install netbird --confirm 2>&1'); then fail "a second install succeeded: $out"; fi
 
-	step 'software remove stops the stack, and with the interface gone the Network area goes too'
+	step 'software remove stops the stack, and with the interface gone the panel of NetBird goes too'
 	# the configure above rolled the stack out again, and a stop waits for no run
 	wait_for 'the run of the stack netbird to end' 180 stack_free netbird
 	out=$(as_admin 'sudo qhost software remove netbird --confirm 2>&1') || fail "software remove netbird failed: $out"
@@ -1499,7 +1570,7 @@ scenario_tui_netbird() {
 	wait_for 'no NetBird client container to run' 120 nb_stopped
 	docker exec "$host" test -e "$nb_dir/secrets.env" || fail 'the removal deleted secrets.env, which is data of the stack'
 	tn_start
-	tn_tab_no_network || fail "the tab line still offers Network after the removal: $(tui_screen)"
+	tn_network_without NetBird || fail "the Network area still shows NetBird after the removal: $(tui_screen)"
 	tn_stop
 
 	docker exec "$host" docker compose -p netbird down --remove-orphans -v >/dev/null 2>&1 || true
