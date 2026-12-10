@@ -45,6 +45,7 @@ epel           scenario_epel
 docker         scenario_docker
 docker-stack   scenario_software_stack
 traefik-routes scenario_traefik_routes
+traefik-routes scenario_proxy_switch
 traefik-routes scenario_traefik_labels
 fail2ban       scenario_fail2ban
 crowdsec       scenario_crowdsec

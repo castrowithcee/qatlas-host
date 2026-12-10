@@ -20,6 +20,7 @@ The list shows every recipe of this version with its state on this host, read wi
 - {recipeinstall} installs the tool, {recipetakeover} hands a tool that is present to qhost, {edit} changes its settings and {delete} removes it. Install, take over and settings open the form of the settings first.
 - Every action asks with the exact commands. {yes} hands the terminal to `sudo qhost host apply`, so the change is a journal entry that Host > Changes can undo. With a secret setting it runs `sudo qhost software <verb> --secrets-stdin` instead: the secret goes on standard input to the vault of the host service, never into a command.
 - Removing removes only the packages qhost installed. Configuration files stay, and a taken-over tool keeps everything.
+- Traefik and Caddy are two reverse proxies that need the same ports 80 and 443, so only one can be installed. To change from one to the other and keep all routes, run `sudo qhost software switch caddy` (or `traefik`) in a terminal: it stops the old proxy, starts the new one with a file for every route and keeps your apps' networks. Domains are not served for a few seconds while it starts. Installing the second one here is refused with this hint.
 - {reload} reads the list again.
 
 Details: `qhost help software-recipes`.

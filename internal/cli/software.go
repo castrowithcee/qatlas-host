@@ -81,11 +81,13 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 		Short: "List, install, set up, remove and take over the tools of the recipes",
 		Long: "A recipe installs and sets up one tool from fixed steps: packages, files from a template, a service and a\n" +
 			"check. The commands list, show and bans read the host live and change nothing; install, configure, remove,\n" +
-			"take-over and unban change it as root. Each shows the sentence and the exact commands first and changes nothing\n" +
+			"take-over, switch and unban change it as root. Each shows the sentence and the exact commands first and changes nothing\n" +
 			"without --confirm (exit code 2), and each is a journal entry that 'sudo qhost host undo' takes back.\n" +
 			"install installs only the missing packages, configure writes the files again with new settings, remove\n" +
 			"removes only the packages qhost installed, and take-over only records that qhost leads a tool that is\n" +
-			"already there. A tool that is there stays as it is until you take it over. A secret setting is never an\n" +
+			"already there. switch replaces the reverse proxy that qhost leads (Traefik or Caddy) by the other recipe: it stops and\n" +
+			"removes the old proxy, because both need the ports 80 and 443, starts the new one with a file for every route and keeps\n" +
+			"the list of routes, the networks of your apps and the data of both proxies. A tool that is there stays as it is until you take it over. A secret setting is never an\n" +
 			"argument: install, configure and take-over read it with --secrets-stdin as a JSON object on standard\n" +
 			"input and hand it to the vault of the host service first. Only root and the administrators of the group qhost may use these\n" +
 			"commands. See 'qhost help software-recipes'.",
@@ -101,7 +103,9 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 		newSoftwareChangeCommand(program, state, secrets, "remove", hostchange.ActionRecipeRemove, false,
 			"Remove a tool that qhost leads (needs root)"),
 		newSoftwareChangeCommand(program, state, secrets, "take-over", hostchange.ActionRecipeTakeOver, true,
-			"Hand a tool that is already there to qhost (needs root)"))
+			"Hand a tool that is already there to qhost (needs root)"),
+		newSoftwareChangeCommand(program, state, secrets, "switch", hostchange.ActionProxySwitch, false,
+			"Replace the reverse proxy (Traefik or Caddy) by the other one and keep all routes (needs root)"))
 	return cmd
 }
 
