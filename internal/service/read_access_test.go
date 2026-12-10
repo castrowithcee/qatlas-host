@@ -130,7 +130,7 @@ func TestReadAnswersHoldNoSecretValue(t *testing.T) {
 	h := boundWith(t, &printingDeployer{}, map[string]string{
 		// A versioned secrets file is a finding of the check, which names the place only.
 		"demo-stack/secrets.env": "VERSIONED_TOKEN=" + handSecret + "\n",
-	}, withPeers(t, p, &seen), withDocker(fd), withNotify(rcv), withBackups(&fakeBackups{}), withSizes(t))
+	}, withPeers(t, p, &seen), withDocker(fd), withNotify(rcv), withBackups(&fakeBackups{}), withSizes(t), withDumpLoad())
 
 	// Root sets up a value of every kind the service keeps.
 	if err := h.call(control.SecretSetCommand, control.SecretSetArgs{Stack: "plain-stack", Key: "PLAIN_TOKEN", Value: stackSecret}, nil); err != nil {

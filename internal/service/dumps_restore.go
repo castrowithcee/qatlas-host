@@ -1,0 +1,210 @@
+package service
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+
+	"github.com/castrowithcee/qatlas-kit/docker"
+
+	"github.com/castrowithcee/qatlas-host/internal/backup"
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/dbdump"
+	"github.com/castrowithcee/qatlas-host/internal/nofollow"
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
+)
+
+// RestoreVolumes is what the restore of a stack asks the container engine about the named volumes of a stack; the
+// engine of the size measurement implements it.
+type RestoreVolumes interface {
+	VolumeNames(ctx context.Context, st stacks.Stack) (map[string]string, error)
+	VolumeMountpoint(ctx context.Context, volume string) (string, error)
+}
+
+func (d *dumpService) unavailableRestore() error {
+	return control.NewError(control.CodeNoBackups, "the restore of a stack is not available in this version")
+}
+
+// handleParts answers backup.restore.parts: the parts of the stack the backup settings name, as a backup before
+// an update saves them, and its database containers.
+func (d *dumpService) handleParts(ctx context.Context, raw json.RawMessage) (any, error) {
+	var a control.RestorePartsArgs
+	if err := decodeArgs(raw, &a); err != nil {
+		return nil, err
+	}
+	if !backup.ValidStack(a.Stack) {
+		return nil, control.NewError(control.CodeInvalid, "the stack name is not valid")
+	}
+	if d.volumes == nil || d.load == nil {
+		return nil, d.unavailableRestore()
+	}
+	st, err := ownedStack(d.c.eng, a.Stack)
+	if err != nil {
+		return nil, err
+	}
+	res := control.RestoreParts{Stack: st.Name, Folders: []string{}, Volumes: []control.RestoreVolume{}, Dumps: []control.RestoreDump{}}
+	if rules := stacks.ManualBackup(st).Rules; rules != nil {
+		if res.Folders, err = d.restoreFolders(st, rules.Paths); err != nil {
+			return nil, err
+		}
+		if res.Volumes, err = d.restoreVolumes(ctx, st, rules.Volumes); err != nil {
+			return nil, err
+		}
+	}
+	all, err := d.c.docker.List(ctx)
+	if err != nil {
+		return nil, d.c.dockerAnswer(err)
+	}
+	var kinds []string
+	for _, ct := range all {
+		service, kind := ct.Labels[serviceLabel], dbdump.Detect(ct.Image)
+		if !d.ownDatabase(st.Name, ct) || slices.ContainsFunc(res.Dumps, func(r control.RestoreDump) bool { return r.Service == service }) {
+			continue
+		}
+		res.Dumps = append(res.Dumps, control.RestoreDump{Service: service, Kind: string(kind), File: dbdump.FileName(service, kind)})
+		if !slices.Contains(kinds, string(kind)) {
+			kinds = append(kinds, string(kind))
+		}
+	}
+	slices.SortFunc(res.Dumps, func(a, b control.RestoreDump) int { return strings.Compare(a.Service, b.Service) })
+	if res.Way = stackWay(st, kinds); res.Way != control.DumpWayDump {
+		res.Dumps = []control.RestoreDump{}
+	}
+	return res, fitAnswer(res, "the parts of the stack are too many for one answer")
+}
+
+// restoreFailed is the answer to a part of the stack that cannot be read, its text redacted.
+func (d *dumpService) restoreFailed(stack, what string, err error) error {
+	return control.NewError(control.CodeBackupFailed, what+": "+printable(d.c.freeText(control.ContainerKindOwn, stack)(err.Error())))
+}
+
+// restoreFolders are the data folders of paths that exist, below the folder of the stack and never through a link.
+func (d *dumpService) restoreFolders(st stacks.Stack, paths []string) ([]string, error) {
+	abs, err := filepath.Abs(st.Dir)
+	if err != nil {
+		return nil, d.restoreFailed(st.Name, "the folder of the stack cannot be read", err)
+	}
+	out := []string{}
+	for _, rel := range paths {
+		dir, exists, err := stacks.ResolveDir(abs, rel)
+		if err != nil {
+			return nil, d.restoreFailed(st.Name, "the data folder "+printable(rel)+" cannot be used", err)
+		}
+		if exists {
+			out = append(out, dir)
+		}
+	}
+	return out, nil
+}
+
+// restoreVolumes are the Docker volumes of the volume keys with their folders on the host; each must exist.
+func (d *dumpService) restoreVolumes(ctx context.Context, st stacks.Stack, keys []string) ([]control.RestoreVolume, error) {
+	out := []control.RestoreVolume{}
+	if len(keys) == 0 {
+		return out, nil
+	}
+	names, err := d.volumes.VolumeNames(ctx, st)
+	if err != nil {
+		return nil, d.restoreFailed(st.Name, "the volumes of the stack cannot be read", err)
+	}
+	for _, key := range keys {
+		name, ok := names[key]
+		if !ok {
+			return nil, d.restoreFailed(st.Name, "the volume "+printable(key)+" cannot be read", errors.New("it is not a volume of the Compose configuration"))
+		}
+		mount, err := d.volumes.VolumeMountpoint(ctx, name)
+		if err != nil {
+			return nil, d.restoreFailed(st.Name, "the Docker volume "+printable(name)+" does not exist or cannot be inspected; deploy the stack first", err)
+		}
+		out = append(out, control.RestoreVolume{Name: name, Mountpoint: mount})
+	}
+	return out, nil
+}
+
+// ownDatabase reports whether ct is a database container of the own stack, of a kind qhost loads, whose service
+// can name the file of its dump.
+func (d *dumpService) ownDatabase(stack string, ct docker.Container) bool {
+	class, _ := classify(ct.Labels[projectLabel], ct.Labels["com.docker.compose.project.working_dir"], d.c.stackDirs())
+	return class == control.ContainerKindOwn && ct.Labels[projectLabel] == stack &&
+		dbdump.Detect(ct.Image) != "" && dbdump.ValidService(ct.Labels[serviceLabel])
+}
+
+// handleLoad answers backup.dump.load under the run slot of the stack, so no run starts the stack meanwhile.
+func (d *dumpService) handleLoad(ctx context.Context, raw json.RawMessage) (any, error) {
+	var a control.DumpLoadArgs
+	if err := decodeArgs(raw, &a); err != nil {
+		return nil, err
+	}
+	if !backup.ValidStack(a.Stack) || !dbdump.ValidStack(a.Stack) || !dbdump.ValidService(a.Service) {
+		return nil, control.NewError(control.CodeInvalid, "the stack or service name is not valid")
+	}
+	if d.load == nil {
+		return nil, d.unavailableRestore()
+	}
+	ctx, cancel := context.WithTimeout(ctx, dumpTimeout)
+	defer cancel()
+	var kind dbdump.Kind
+	err := d.c.eng.WithStack(ctx, a.Stack, "dump load", func(ctx context.Context, st stacks.Stack, _ string) error {
+		all, err := d.c.docker.List(ctx)
+		if err != nil {
+			return d.c.dockerAnswer(err)
+		}
+		i := slices.IndexFunc(all, func(ct docker.Container) bool {
+			return d.ownDatabase(st.Name, ct) && ct.Labels[serviceLabel] == a.Service
+		})
+		if i < 0 {
+			return control.NewError(control.CodeInvalid, "the stack has no database container of the service "+printable(a.Service))
+		}
+		ct := all[i]
+		kind = dbdump.Detect(ct.Image)
+		f, err := d.stagedDump(st.Name, dbdump.FileName(a.Service, kind))
+		if err != nil {
+			return control.NewError(control.CodeNoSuchBackup, "no dump of the service "+printable(a.Service)+" was left for the restore")
+		}
+		defer f.Close()
+		if ct.State != "running" {
+			if err := d.c.docker.Start(ctx, ct.ID); err != nil {
+				return d.c.dockerAnswer(err)
+			}
+			// The script waits until the database answers; the wait for health only spares it the start.
+			if _, err := d.c.docker.WaitHealthy(ctx, []string{ct.ID}, docker.WaitOptions{Deadline: d.c.wait}); err != nil {
+				return d.c.dockerAnswer(err)
+			}
+		}
+		return d.load(ctx, ct.ID, dbdump.LoadCommand(kind), f)
+	})
+	if err != nil {
+		var ce *control.Error
+		if ans := runsAnswer(err); errors.As(ans, &ce) {
+			d.c.log.Warn("dump load failed", "stack", a.Stack, "service", a.Service, "error", ce.Message)
+			return nil, ans
+		}
+		text := printable(d.c.freeText(control.ContainerKindOwn, a.Stack)(err.Error()))
+		d.c.log.Warn("dump load failed", "stack", a.Stack, "service", a.Service, "kind", kind, "error", text)
+		return nil, control.NewError(control.CodeBackupFailed, "the dump of "+printable(a.Service)+" could not be loaded: "+text)
+	}
+	d.c.log.Info("dump loaded", "stack", a.Stack, "service", a.Service, "kind", kind)
+	return control.DumpLoadArgs{Stack: a.Stack, Service: a.Service, Kind: string(kind)}, nil
+}
+
+// stagedDump opens the file name the restore left for stack, never through a link.
+func (d *dumpService) stagedDump(stack, name string) (*os.File, error) {
+	dir, err := nofollow.Open(filepath.Dir(d.store.Dir), dbdump.StageDirName+"/"+stack)
+	if err != nil {
+		return nil, err
+	}
+	defer dir.Close()
+	f, err := dir.OpenFile(name, os.O_RDONLY, 0)
+	if err != nil {
+		return nil, err
+	}
+	if info, err := f.Stat(); err != nil || !info.Mode().IsRegular() {
+		_ = f.Close()
+		return nil, errors.New("not a file")
+	}
+	return f, nil
+}

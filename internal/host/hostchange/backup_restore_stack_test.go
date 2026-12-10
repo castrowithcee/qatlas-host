@@ -1,0 +1,239 @@
+package hostchange
+
+import (
+	"context"
+	"errors"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+)
+
+// fakeRestore stands in for the deploy service of the system engine and records what it was asked.
+type fakeRestore struct {
+	parts             StackParts
+	loadErr, startErr error
+	calls             []string
+}
+
+func (f *fakeRestore) Parts(context.Context, string) (StackParts, error) { return f.parts, nil }
+func (f *fakeRestore) Stop(_ context.Context, stack string) error {
+	f.calls = append(f.calls, "stop "+stack)
+	return nil
+}
+func (f *fakeRestore) Start(_ context.Context, stack string) error {
+	f.calls = append(f.calls, "start "+stack)
+	return f.startErr
+}
+func (f *fakeRestore) LoadDump(_ context.Context, stack, service string) error {
+	f.calls = append(f.calls, "load "+stack+" "+service)
+	return f.loadErr
+}
+
+func useFakeRestore(t *testing.T) *fakeRestore {
+	t.Helper()
+	old, f := stackRestore, &fakeRestore{}
+	stackRestore = f
+	t.Cleanup(func() { stackRestore = old })
+	return f
+}
+
+var shopParts = StackParts{Way: wayDump, Folders: []string{"/srv/stacks/shop/data"},
+	Volumes: []StackVolume{{Name: "demo-shop_db", Mountpoint: dockerVolumes + "/demo-shop_db/_data"}},
+	Dumps:   []StackDump{{Service: "db", Kind: "postgresql", File: "db.sql"}}}
+
+func shopArgs(t *testing.T) []string {
+	t.Helper()
+	parts, err := RestoreStackParts(shopParts)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return append([]string{"disk", "0123abcd", "shop"}, parts...)
+}
+
+const shopDump = "/var/lib/qhost-deploy/dumps/shop/db.sql"
+
+// checkStackOrder holds the order of the restore of a stack: extract, look for each part, stage the dump, stop, replace
+// the data, load the dump, start.
+func checkStackOrder(t *testing.T, lines []string) {
+	t.Helper()
+	idx := func(prefix string) int {
+		i := slices.IndexFunc(lines, func(l string) bool { return strings.HasPrefix(l, prefix) })
+		if i < 0 {
+			t.Fatalf("no command starts with %q in\n%s", prefix, strings.Join(lines, "\n"))
+		}
+		return i
+	}
+	order := []int{idx("systemd-run"), idx("find " + RestoreStage + shopDump), idx("cp -- " + RestoreStage + shopDump + " /var/lib/qhost-deploy/restore/shop/db.sql"),
+		idx(builtinPrefix + "stack-restore-stop shop"), idx(builtinPrefix + "stack-restore-data shop /srv/stacks/shop/data"),
+		idx(builtinPrefix + "stack-restore-data shop " + dockerVolumes + "/demo-shop_db/_data"),
+		idx(builtinPrefix + "stack-dump-load shop db"), idx(builtinPrefix + "stack-restore-start shop")}
+	if !slices.IsSorted(order) {
+		t.Errorf("order wrong:\n%s", strings.Join(lines, "\n"))
+	}
+}
+
+func TestRestoreStackChecksEverythingBeforeTheStopAndLoadsTheDumpAfterTheData(t *testing.T) {
+	restoreTargets(t)
+	plan, err := planBackupRestoreStack(shopArgs(t), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lines := displays(plan.Commands)
+	checkStackOrder(t, lines)
+	for _, p := range []string{"/srv/stacks/shop/data", dockerVolumes + "/demo-shop_db/_data", shopDump} {
+		if !strings.Contains(lines[2], "--include "+p) || !slices.Contains(lines, "find "+RestoreStage+p+" -maxdepth 0") {
+			t.Errorf("%s is not extracted and looked for:\n%s", p, strings.Join(lines, "\n"))
+		}
+	}
+	if lines[len(lines)-1] != "rm -rf -- "+RestoreStage || lines[len(lines)-2] != "rm -rf -- /var/lib/qhost-deploy/restore/shop" {
+		t.Errorf("the private folders are not cleared at the end:\n%s", strings.Join(lines, "\n"))
+	}
+	for _, want := range []string{"/srv/stacks/shop/data", "the volume demo-shop_db (" + dockerVolumes + "/demo-shop_db/_data)", "postgresql in db", "stays stopped"} {
+		if !strings.Contains(plan.Sentence, want) {
+			t.Errorf("the sentence does not name %q: %s", want, plan.Sentence)
+		}
+	}
+	if plan.NotReversible == "" {
+		t.Error("the restore claims it can be undone")
+	}
+}
+
+func TestRestoreStackWithoutADumpSaysWhyAndLoadsNothing(t *testing.T) {
+	restoreTargets(t)
+	for way, want := range map[string]string{wayCommand: "own command", wayStop: "stopped for its backup", wayFiles: "knows no database"} {
+		plan, err := planBackupRestoreStack([]string{"disk", "0123abcd", "shop", "way=" + way, "volume=demo-shop_db"}, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(plan.Sentence, want) || strings.Contains(strings.Join(displays(plan.Commands), "\n"), "stack-dump-load") {
+			t.Errorf("%s: %s", way, plan.Sentence)
+		}
+	}
+}
+
+func TestRestoreStackRefusesPartsThatAreNoDataOfAStack(t *testing.T) {
+	restoreTargets(t)
+	for name, parts := range map[string][]string{
+		"no way":            {"folder=/srv/stacks/shop/data"},
+		"unknown way":       {"way=guess", "folder=/srv/stacks/shop/data"},
+		"nothing":           {"way=files"},
+		"root":              {"way=files", "folder=/"},
+		"below root":        {"way=files", "folder=/srv"},
+		"relative":          {"way=files", "folder=srv/stacks/shop"},
+		"dotdot":            {"way=files", "folder=/srv/stacks/../../etc"},
+		"system":            {"way=files", "folder=/etc/shop"},
+		"journal":           {"way=files", "folder=/var/lib/qhost-host/journal"},
+		"volumes of docker": {"way=files", "folder=/var/lib/docker/volumes/x/_data"},
+		"state of deploy":   {"way=files", "folder=/var/lib/qhost-deploy/dumps"},
+		"above the state":   {"way=files", "folder=/var/lib"},
+		"git":               {"way=files", "folder=/srv/stacks/shop/.git"},
+		"volume option":     {"way=files", "volume=-v"},
+		"volume path":       {"way=files", "volume=../x"},
+		"twice":             {"way=files", "volume=a", "volume=a"},
+		"dump without way":  {"way=files", "volume=a", "dump=postgresql/db/db.sql"},
+		"dump without file": {"way=dump", "volume=a", "dump=postgresql/db"},
+		"bad kind":          {"way=dump", "volume=a", "dump=Post-gres/db/db.sql"},
+		"bad service":       {"way=dump", "volume=a", "dump=postgresql/../db/db.sql"},
+		"hidden file":       {"way=dump", "volume=a", "dump=postgresql/db/.db.sql"},
+		"service twice":     {"way=dump", "volume=a", "dump=postgresql/db/db.sql", "dump=redis/db/db.rdb"},
+		"other part":        {"way=files", "file=/srv/x"},
+	} {
+		if _, err := planBackupRestoreStack(append([]string{"disk", "0123abcd", "shop"}, parts...), nil); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+	if _, err := planBackupRestoreStack([]string{"disk", "0123abcd", "../shop", "way=files", "volume=a"}, nil); err == nil {
+		t.Error("a stack name with a path was accepted")
+	}
+	elsewhere := shopParts
+	elsewhere.Volumes = []StackVolume{{Name: "demo-shop_db", Mountpoint: "/mnt/elsewhere"}}
+	if _, err := RestoreStackParts(elsewhere); err == nil {
+		t.Error("a volume outside the folder of the volumes was accepted")
+	}
+}
+
+func TestRestoreStackCaptureAsksTheServiceAgain(t *testing.T) {
+	restoreTargets(t)
+	f := useFakeRestore(t)
+	plan, err := planBackupRestoreStack(shopArgs(t), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.parts = shopParts
+	if _, err := plan.Capture(context.Background()); err != nil {
+		t.Errorf("the same parts were refused: %v", err)
+	}
+	f.parts.Volumes = append(f.parts.Volumes, StackVolume{Name: "demo-shop_cache", Mountpoint: dockerVolumes + "/demo-shop_cache/_data"})
+	if _, err := plan.Capture(context.Background()); err == nil {
+		t.Error("parts the person did not see were accepted")
+	}
+}
+
+func TestRestoreStackStepsLeaveTheStackStoppedWhenTheyFail(t *testing.T) {
+	f := useFakeRestore(t)
+	f.loadErr = errors.New("psql: connection refused")
+	err := runStackRestoreStep(Command{Argv: []string{stepStackDumpLoad, "shop", "db"}, Builtin: true})
+	if err == nil || !strings.Contains(err.Error(), "connection refused") || !strings.Contains(err.Error(), "stays stopped") {
+		t.Errorf("load: %v", err)
+	}
+	f.startErr = errors.New("check failed")
+	err = runStackRestoreStep(Command{Argv: []string{stepStackRestoreStart, "shop"}, Builtin: true})
+	if err == nil || !strings.Contains(err.Error(), "stays stopped") {
+		t.Errorf("start: %v", err)
+	}
+	missing := filepath.Join(t.TempDir(), "data")
+	err = runStackRestoreStep(Command{Argv: []string{stepStackRestoreData, "shop", missing}, Builtin: true})
+	if err == nil || !strings.Contains(err.Error(), "stays stopped") {
+		t.Errorf("data: %v", err)
+	}
+	if want := []string{"load shop db", "stop shop", "start shop", "stop shop", "stop shop"}; !slices.Equal(f.calls, want) {
+		t.Errorf("calls %q, want %q", f.calls, want)
+	}
+	if _, err := os.Lstat(missing); err == nil {
+		t.Error("a folder was made for data the snapshot does not hold")
+	}
+	if err := runStackRestoreStep(Command{Argv: []string{stepStackDumpLoad, "shop", "../db"}, Builtin: true}); err == nil {
+		t.Error("a bad service was taken")
+	}
+}
+
+func TestReplaceStackDataMakesTheFolderEqualToTheSnapshot(t *testing.T) {
+	dir := t.TempDir()
+	src, dest := filepath.Join(dir, "stage", "data"), filepath.Join(dir, "data")
+	write := func(p, content string) {
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(filepath.Join(src, "pg", "table"), "restored")
+	write(filepath.Join(dest, "pg", "table"), "broken")
+	write(filepath.Join(dest, "later"), "made after the snapshot")
+	if err := replaceStackData(context.Background(), src, dest); err != nil {
+		t.Fatal(err)
+	}
+	if b, _ := os.ReadFile(filepath.Join(dest, "pg", "table")); string(b) != "restored" {
+		t.Errorf("table holds %q", b)
+	}
+	if _, err := os.Lstat(filepath.Join(dest, "later")); err == nil {
+		t.Error("a file that is not in the snapshot stayed")
+	}
+	fresh := filepath.Join(dir, "new", "data")
+	if err := replaceStackData(context.Background(), src, fresh); err != nil {
+		t.Fatalf("a missing folder: %v", err)
+	}
+	link := filepath.Join(dir, "link")
+	if err := os.Symlink(dest, link); err != nil {
+		t.Fatal(err)
+	}
+	if err := replaceStackData(context.Background(), src, link); err == nil {
+		t.Error("a link was emptied")
+	}
+	if _, err := os.Lstat(filepath.Join(dest, "pg", "table")); err != nil {
+		t.Errorf("the target of the link was touched: %v", err)
+	}
+}

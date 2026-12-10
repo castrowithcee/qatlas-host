@@ -23,7 +23,7 @@ func useRegularBackupActions(t *testing.T) (got map[string][]string, settings st
 	got = map[string][]string{}
 	reg := hostchange.NewRegistry()
 	for _, id := range []string{hostchange.ActionBackupEnable, hostchange.ActionBackupDisable, hostchange.ActionBackupRun, hostchange.ActionBackupSettings,
-		hostchange.ActionBackupBrowse, hostchange.ActionBackupRestoreFiles} {
+		hostchange.ActionBackupBrowse, hostchange.ActionBackupRestoreFiles, hostchange.ActionBackupRestoreStack} {
 		if err := reg.Register(hostchange.Definition{ID: id, Plan: func(args []string, _ []byte) (hostchange.Plan, error) {
 			got[id] = args
 			return hostchange.Plan{Sentence: "Demo.", NotReversible: "demo", Commands: []hostchange.Command{{Argv: []string{"demo", id}}}}, nil

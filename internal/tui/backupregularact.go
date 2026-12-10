@@ -52,7 +52,8 @@ func (m *Model) backupRegularFooter(common, nav []kittui.Hint) []kittui.Hint {
 	own := []kittui.Hint{{Action: actBackupOn, Label: textKeyBkOn, Priority: 3}}
 	if len(m.bk.reg.res.Snapshots) > 0 {
 		own = append(own, kittui.Hint{Action: actBackupBrowse, Label: textKeyBkBrowse, Priority: 2},
-			kittui.Hint{Action: actBackupRestore, Label: textKeyBkRestore, Priority: 2})
+			kittui.Hint{Action: actBackupRestore, Label: textKeyBkRestore, Priority: 2},
+			kittui.Hint{Action: actBackupRestoreStack, Label: textKeyBkRestoreStack, Priority: 2})
 	}
 	if len(m.bk.reg.foreign.Findings) > 0 {
 		own = append(own, kittui.Hint{Action: actBackupAdopt, Label: textKeyBkAdopt, Priority: 2})
@@ -67,7 +68,8 @@ func (m *Model) backupRegularFooter(common, nav []kittui.Hint) []kittui.Hint {
 func (m *Model) backupRegularBarActions() []kittui.BarAction {
 	out := []kittui.BarAction{barButton(actBackupOn, textKeyBkOn)}
 	if len(m.bk.reg.res.Snapshots) > 0 {
-		out = append(out, barButton(actBackupBrowse, textKeyBkBrowse), barButton(actBackupRestore, textKeyBkRestore))
+		out = append(out, barButton(actBackupBrowse, textKeyBkBrowse), barButton(actBackupRestore, textKeyBkRestore),
+			barButton(actBackupRestoreStack, textKeyBkRestoreStack))
 	}
 	if len(m.bk.reg.foreign.Findings) > 0 {
 		out = append(out, barButton(actBackupAdopt, textKeyBkAdopt))
@@ -90,6 +92,8 @@ func (m *Model) backupRegularAction(id kittui.ActionID) (cmd tea.Cmd, handled bo
 		return nil, true
 	case actBackupRestore:
 		return m.openBackupRestore(), true
+	case actBackupRestoreStack:
+		return m.openBackupRestoreStack(), true
 	case actBackupOff, actBackupNow:
 		if !m.regularOn() {
 			m.warn(m.text.Lookup(textBkrNotOn))

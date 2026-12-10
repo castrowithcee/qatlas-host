@@ -39,6 +39,7 @@ var builtinSteps = map[string]bool{
 	stepFolderACLGroup: true, stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true, stepStackSecrets: true, stepStackRelease: true,
 	stepBackupTarget: true, stepBackupCron: true, stepVPNHub: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
 	stepRouteApply: true, stepRouteRestore: true,
+	stepStackRestoreStop: true, stepStackRestoreData: true, stepStackDumpLoad: true, stepStackRestoreStart: true,
 }
 
 // accountLookup resolves the user a built-in step works for.
@@ -50,7 +51,9 @@ func systemAccount(name string) (hostadmin.Account, error) {
 }
 
 // commandSteps are the built-in steps that need nothing but their command.
-var commandSteps = map[string]func(Command) error{stepStationRemove: runStationStep, stepStationInvite: runStationStep, stepVPNHub: runVPNHubStep}
+var commandSteps = map[string]func(Command) error{stepStationRemove: runStationStep, stepStationInvite: runStationStep, stepVPNHub: runVPNHubStep,
+	stepStackRestoreStop: runStackRestoreStep, stepStackRestoreData: runStackRestoreStep, stepStackDumpLoad: runStackRestoreStep,
+	stepStackRestoreStart: runStackRestoreStep}
 
 func runBuiltin(c Command, lookup accountLookup) error {
 	switch {

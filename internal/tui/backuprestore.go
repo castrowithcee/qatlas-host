@@ -23,7 +23,7 @@ const (
 
 func backupRestoreKeys() []kittui.Action {
 	return []kittui.Action{act(actBackupBrowse, kittui.LevelLetter, textKeyBkBrowse, "b"),
-		act(actBackupRestore, kittui.LevelLetter, textKeyBkRestore, "F")}
+		act(actBackupRestore, kittui.LevelLetter, textKeyBkRestore, "F"), act(actBackupRestoreStack, kittui.LevelLetter, textKeyBkRestoreStack, "s")}
 }
 
 // selectedSnapshot is the snapshot under the cursor and the target of the regular backup it lies at; ok is false with

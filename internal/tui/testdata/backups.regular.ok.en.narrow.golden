@@ -2,7 +2,7 @@
   Overview Host Security[Backups]Monitoring Software Network Deployment Platform
    Targets  (Regular backup)                                                    
 ────────────────────────────────────────────────────────────────────────────────
- [ D switch off ] [ B run now ] [ F restore files ] [ b browse ] [ E switch on ]
+            [ s restore stack ] [ F restore files ] [ b browse ] [ E switch on ]
 ╭─ Regular backup ─────────────────────────────────────────────── switched on ─╮
 │ Target: disk (restic)                                                        │
 │ Time: sun 01:00 UTC (the backup place of the schedule)                       │
@@ -21,4 +21,4 @@
   e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                 
   c9d0e1f2  2026-03-02 01:00  -         -                                       
                                                                                 
-m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose
+B run now  D switch off  m menu  R reload  q quit  ? help  k actions  ↑/↓ choose

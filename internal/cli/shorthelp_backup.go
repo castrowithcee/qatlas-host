@@ -10,6 +10,7 @@ var backupShortHelp = map[string]string{
 - enable, disable, run and settings lead the regular backup, which a timer of systemd runs; status and snapshots show its last run.
 - The machine key of the vault is never in a backup: an /etc restored with the drop-in 20-vault-machine-key.conf but without the key file keeps the host service from starting.
 - browse lists the files of a snapshot and restore brings files and folders back, to their old place or into a folder.
+- restore-stack brings a stack back: its data folders, volumes and database dumps, with a stop and start of the stack.
 - Backups of a stack before an update are 'qhost stack backup'.
 
 Example:
@@ -158,4 +159,15 @@ Example:
 Examples:
   sudo qhost backup restore offsite 1a2b3c4d /etc/hosts --confirm
   sudo qhost backup restore offsite 1a2b3c4d /srv/app --to /srv/restored --confirm`,
+
+	"backup restore-stack": `restore-stack brings a stack of the system engine back from a snapshot of a target.
+
+- The deploy service names the data folders, the volumes and the databases of the stack; the sentence lists them all.
+- Everything is extracted into a private folder and checked first; only then does the stack stop and its folders and volumes get the content of the snapshot.
+- Each database the deploy service knows by its image gets its dump loaded, with the credentials of its container. A stack with its own command or a short stop has no dump.
+- The stack starts and is checked at the end; if a step after the stop fails, it stays stopped.
+- The replaced data is not kept; it cannot be undone. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-stack offsite 1a2b3c4d shop --confirm`,
 }

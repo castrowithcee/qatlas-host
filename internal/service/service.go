@@ -83,6 +83,9 @@ type Config struct {
 	// DumpExec runs the dump of a database in its container. Nil means the dump command answers that dumps are not
 	// available; tests inject their own.
 	DumpExec dbdump.Exec
+	// DumpLoad loads a dump into its container during the restore of a stack. Nil means the restore of a stack is not
+	// available; tests inject their own.
+	DumpLoad dbdump.Load
 	// PollInterval is the time between repository polls; zero means engine.DefaultInterval.
 	PollInterval time.Duration
 	// RunGap is the wait between two runs of the service, whose runs all go through one engine.Queue; zero waits
