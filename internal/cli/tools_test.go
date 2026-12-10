@@ -34,6 +34,8 @@ var notFunctions = map[string]string{
 	"vpn hub setup":          "changes the host as root; an agent proposes the action vpn.hub-setup, and an admin applies it with sudo",
 	"vpn hub remove":         "changes the host as root and cannot be undone; only an admin decides it, the action is not proposable",
 	"backup target show-key": "shows the key of the backups to a person; an agent never sees it",
+	"backup browse":          "lists a snapshot with the key of the target, which only a person lets happen",
+	"backup restore":         "overwrites files with a snapshot as root; only a person decides it, the action backup.restore-files is not proposable",
 	"backup adopt":           "a person takes over a backup by typing the key of its repository; an agent never sees the key",
 	"control pair":           "is the forced command of an invitation, which registers the key of a control station read on standard input",
 	"root-helper":            "runs one task of the root helper on the connection its socket unit hands over",

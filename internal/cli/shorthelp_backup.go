@@ -9,6 +9,7 @@ var backupShortHelp = map[string]string{
 - Setting up a target shows its key once and sets up nothing until you confirm that you saved it.
 - enable, disable, run and settings lead the regular backup, which a timer of systemd runs; status and snapshots show its last run.
 - The machine key of the vault is never in a backup: an /etc restored with the drop-in 20-vault-machine-key.conf but without the key file keeps the host service from starting.
+- browse lists the files of a snapshot and restore brings files and folders back, to their old place or into a folder.
 - Backups of a stack before an update are 'qhost stack backup'.
 
 Example:
@@ -136,4 +137,25 @@ Example:
 
 Example:
   qhost backup snapshots`,
+
+	"backup browse": `browse lists the files of a snapshot of a target as root.
+
+- restic or borg opens the repository with the key; the files print while it runs. It changes nothing.
+- The snapshot is the ID that 'qhost backup snapshots' lists (for borg the name of the archive).
+- The path is absolute and clean; without one it lists everything. restic from 0.17 lists one level of folders, borg everything below the path.
+- An agent cannot run it.
+
+Example:
+  sudo qhost backup browse offsite 1a2b3c4d /etc --confirm`,
+
+	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
+
+- Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.
+- The whole selection is extracted into a private folder and read again against the repository first; only then is it copied over what exists, with owner and mode.
+- The sentence names every path that is overwritten; without --confirm nothing happens (exit code 2). Overwritten files are not kept; it cannot be undone.
+- An agent cannot run it.
+
+Examples:
+  sudo qhost backup restore offsite 1a2b3c4d /etc/hosts --confirm
+  sudo qhost backup restore offsite 1a2b3c4d /srv/app --to /srv/restored --confirm`,
 }

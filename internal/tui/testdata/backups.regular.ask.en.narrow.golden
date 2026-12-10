@@ -2,7 +2,7 @@
   Overview Host Security[Backups]Monitoring Software Network Deployment Platform
    Targets  (Regular backup)                                                    
 ────────────────────────────────────────────────────────────────────────────────
-                                  [ D switch off ] [ B run now ] [ E switch on ]
+ [ D switch off ] [ B run now ] [ F restore files ] [ b browse ] [ E switch on ]
 ╭─ Regular backup ─────────────────────────────────────────────── switched on ─╮
 │ Target: disk (restic)                                                        │
 │ Time: ╔═ Change the host ════════════════════════════════════════════╗       │

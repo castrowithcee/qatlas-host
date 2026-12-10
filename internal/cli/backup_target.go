@@ -32,7 +32,7 @@ const backupLong = "The backups of the host go to targets off the host with rest
 	"enable switches the regular backup on to a target, at the backup place of the schedule: a timer and a service of\n" +
 	"systemd run it, qhost does not; disable, run and settings switch it off, start it now and change its scope and\n" +
 	"retention; status and snapshots show the last result and the snapshots of the last run; found lists backups with restic or borg that exist without qhost, and adopt takes one over\n" +
-	"as the regular backup. The machine key of the vault\n" +
+	"as the regular backup; browse lists the files of a snapshot and restore brings files and folders back as root. The machine key of the vault\n" +
 	"is never in a backup. Restoring an /etc that holds the drop-in " + hostvault.DropInPath + "\n" +
 	"without the key file " + hostvault.MachineKeyPath + " stops the host service from starting: remove that\n" +
 	"drop-in after restoring /etc and before the host service starts.\n" +
@@ -73,7 +73,8 @@ func newHostBackupCommand(program *cobracli.Program, state *notRunning, secrets 
 		newBackupTargetRemoveCommand(program, secrets))
 	group.AddCommand(target)
 	group.AddCommand(newBackupRegularCommands(program, state, secrets)...)
-	group.AddCommand(newBackupFoundCommand(program), newBackupAdoptCommand(program, secrets))
+	group.AddCommand(newBackupFoundCommand(program), newBackupAdoptCommand(program, secrets),
+		newBackupBrowseCommand(program, secrets), newBackupRestoreCommand(program, secrets))
 	return group
 }
 
@@ -144,7 +145,7 @@ func newBackupTargetCheckCommand(program *cobracli.Program, secrets *redact.Reda
 			"standard error while they run. The check changes nothing.",
 		Args: exactlyOne("target name"),
 		RunE: func(c *cobra.Command, args []string) error {
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupCheckTarget, args[0], changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupCheckTarget, args[:1], changeRun{live: c.ErrOrStderr()})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -171,7 +172,7 @@ func newBackupTargetShowKeyCommand(program *cobracli.Program, secrets *redact.Re
 				secrets.Add(key)
 				return []output.Field{{Name: "key", Value: key}}
 			}
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupShowKey, args[0], changeRun{live: &out, fields: fields})
+			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupShowKey, args[:1], changeRun{live: &out, fields: fields})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -188,22 +189,22 @@ func newBackupTargetRemoveCommand(program *cobracli.Program, secrets *redact.Red
 			"saved opens it. The change cannot be undone.",
 		Args: exactlyOne("target name"),
 		RunE: func(c *cobra.Command, args []string) error {
-			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupRemoveTarget, args[0], changeRun{live: c.ErrOrStderr()})
+			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupRemoveTarget, args[:1], changeRun{live: c.ErrOrStderr()})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
 }
 
-// runBackupAction runs an action on one target as root, the way 'host apply' does.
-func runBackupAction(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, gate *cobracli.Gate, action, name string,
+// runBackupAction runs an action on a target as root, the way 'host apply' does.
+func runBackupAction(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, gate *cobracli.Gate, action string, args []string,
 	run changeRun) error {
-	if err := requireRoot("backup target " + c.Name()); err != nil {
+	if err := requireRoot(strings.TrimPrefix(c.CommandPath(), "qhost ")); err != nil {
 		return err
 	}
 	if run.fields == nil {
 		run.fields = func() []output.Field { return nil }
 	}
 	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-	return applyChangeTo(c, program, secrets, []string{action, name}, 0, unconfirmed, run)
+	return applyChangeTo(c, program, secrets, append([]string{action}, args...), 0, unconfirmed, run)
 }

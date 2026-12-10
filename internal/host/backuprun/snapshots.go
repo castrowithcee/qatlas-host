@@ -4,13 +4,13 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 )
 
 const (
@@ -26,7 +26,8 @@ const (
 	borgSnapshotFields = `H;$!d;x;s/[[:cntrl:]]//g`
 )
 
-// Snapshot is one snapshot of the regular backup: its short ID, its time and what restic reported about it; Summary is
+// Snapshot is one snapshot of the regular backup: its short ID, for borg the name of the archive, which is how borg
+// names it, its time and what restic reported about it; Summary is
 // nil for a snapshot of an older restic that does not report it and for an archive of borg, whose list has none.
 type Snapshot struct {
 	ID      string
@@ -39,8 +40,6 @@ type Snapshots struct {
 	Generated time.Time
 	List      []Snapshot
 }
-
-var snapshotID = regexp.MustCompile(`^[0-9a-f]{4,64}$`)
 
 // ParseSnapshots reads the list. A missing or other format number, an unknown or repeated key or a bad value is
 // refused; the fields of a snapshot that are not named here are ignored.
@@ -92,6 +91,7 @@ func ReadSnapshots(p string) (Snapshots, bool, error) {
 type rawSnapshot struct {
 	ID      string   `json:"id"`
 	ShortID string   `json:"short_id"`
+	Archive string   `json:"archive"`
 	Time    toolTime `json:"time"`
 	Summary *Summary `json:"summary"`
 }
@@ -123,7 +123,10 @@ func snapshotList(data string) ([]Snapshot, error) {
 		if id == "" && len(r.ID) >= 8 {
 			id = r.ID[:8]
 		}
-		if !snapshotID.MatchString(id) || time.Time(r.Time).IsZero() {
+		if r.Archive != "" {
+			id = r.Archive
+		}
+		if !backuptarget.ValidSnapshot(id) || time.Time(r.Time).IsZero() {
 			return nil, errors.New("a snapshot has no ID or no time")
 		}
 		out = append(out, Snapshot{ID: id, Time: time.Time(r.Time).UTC(), Summary: r.Summary})

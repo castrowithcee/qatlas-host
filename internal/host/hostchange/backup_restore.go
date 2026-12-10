@@ -1,0 +1,209 @@
+package hostchange
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path"
+	"path/filepath"
+	"strings"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
+)
+
+// The actions that read a snapshot of a backup target: they list its files and bring files and folders back. Both
+// decrypt the key of the target, so neither can be proposed; restoring overwrites files and is decided by a person.
+const (
+	// ActionBackupBrowse lists the files of a snapshot: <target> <snapshot> [path].
+	ActionBackupBrowse = "backup.browse"
+	// ActionBackupRestoreFiles restores paths of a snapshot: <target> <snapshot> <to> <path>..., where <to> is "/" for
+	// the old place or a folder, below which each path comes back with its full path.
+	ActionBackupRestoreFiles = "backup.restore-files"
+)
+
+// RestoreStage is the private folder a restore extracts into and checks before it touches anything else.
+const RestoreStage = "/var/lib/qhost-host/restore"
+
+// maxRestorePaths bounds the paths of one restore, so that the question stays readable.
+const maxRestorePaths = 50
+
+func registerBackupRestoreActions(r *Registry) error {
+	for _, d := range []Definition{
+		{ID: ActionBackupBrowse, Plan: planBackupBrowse},
+		{ID: ActionBackupRestoreFiles, Plan: planBackupRestoreFiles},
+	} {
+		if err := r.Register(d); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// restoreSource reads the target and the snapshot of the first two arguments.
+func restoreSource(action string, args []string) (string, backuptarget.Target, string, error) {
+	if len(args) < 2 || !backuptarget.ValidName(args[0]) || !backuptarget.ValidSnapshot(args[1]) {
+		return "", backuptarget.Target{}, "", Argf("%s takes the name of a backup target and a snapshot as 'qhost backup snapshots' lists it", action)
+	}
+	st, err := backuptarget.Read(backupTargetsPath)
+	if err != nil {
+		return "", backuptarget.Target{}, "", fmt.Errorf("read the backup targets: %w", err)
+	}
+	t, ok := st.Targets[args[0]]
+	if !ok {
+		return "", backuptarget.Target{}, "", Argf("there is no backup target %s", args[0])
+	}
+	return args[0], t, args[1], nil
+}
+
+// checkRestorePath is the lexical check of a path of a snapshot. restic reads a wildcard in --include as a pattern,
+// so none is allowed, and the private folder of the restore is never a path.
+func checkRestorePath(p string) error {
+	if err := checkCleanPath(p); err != nil {
+		return err
+	}
+	if strings.ContainsAny(p, `*?[\`) {
+		return Argf("the path %s holds a wildcard or a backslash; name the file or folder itself", p)
+	}
+	if lexicallyUnder(RestoreStage, p) {
+		return Argf("the path %s lies in the private folder of the restore", p)
+	}
+	return nil
+}
+
+func planBackupBrowse(args []string, _ []byte) (Plan, error) {
+	name, t, snapshot, err := restoreSource(ActionBackupBrowse, args)
+	if err != nil {
+		return Plan{}, err
+	}
+	where := "/"
+	if len(args) > 3 {
+		return Plan{}, Argf("%s takes at most one path", ActionBackupBrowse)
+	}
+	if len(args) == 3 {
+		if where = args[2]; where != "/" {
+			if err := checkRestorePath(where); err != nil {
+				return Plan{}, err
+			}
+		}
+	}
+	return Plan{
+		Sentence: fmt.Sprintf("List the files of the snapshot %s of the backup target %s at %s below %s: the %s reads the repository with the key and prints them.",
+			snapshot, name, t.Repository(), where, t.Program()),
+		Commands: []Command{{Argv: backuptarget.UnitArgv(name, t, "browse", func(r backuptarget.Repo) []string { return r.List(snapshot, where) })}},
+		Live:     true, NotReversible: "it only reads the target and changes nothing",
+		Capture: func(context.Context) (json.RawMessage, error) { return nil, requireListedTarget(name) },
+	}, nil
+}
+
+// restoreItem is one path of a snapshot and the place it comes back to.
+type restoreItem struct{ Path, Dest string }
+
+// restoreItems chooses where each path of the snapshot goes: below the folder to ("/" is the old place) with its full
+// path. It refuses a relative or unclean path, a wildcard, a path twice, a place that holds the journal of the host
+// changes and the private folder of the restore.
+func restoreItems(to string, paths []string) ([]restoreItem, error) {
+	if to != "/" {
+		if err := checkRestorePath(to); err != nil {
+			return nil, err
+		}
+	}
+	if len(paths) == 0 || len(paths) > maxRestorePaths {
+		return nil, Argf("name 1 to %d paths of the snapshot", maxRestorePaths)
+	}
+	var items []restoreItem
+	seen := map[string]bool{}
+	for _, p := range paths {
+		if err := checkRestorePath(p); err != nil {
+			return nil, err
+		}
+		if seen[p] {
+			return nil, Argf("the path %s is named twice", p)
+		}
+		seen[p] = true
+		dest := path.Join(to, p)
+		if reason := lockedReason(dest); reason != "" {
+			return nil, Refusef("%s is locked: %s", dest, reason)
+		}
+		items = append(items, restoreItem{Path: p, Dest: dest})
+	}
+	return items, nil
+}
+
+// checkRestoreParents refuses a place whose folders lead through a link, which the copy would follow out of the place
+// the person named. A folder that does not exist yet is checked by its nearest folder that does.
+func checkRestoreParents(items []restoreItem) error {
+	for _, it := range items {
+		dir := path.Dir(it.Dest)
+		for {
+			if _, err := os.Lstat(dir); err == nil {
+				break
+			}
+			dir = path.Dir(dir)
+		}
+		if real, err := filepath.EvalSymlinks(dir); err != nil || real != dir {
+			return Refusef("%s leads through a link (%s); name the real folder", it.Dest, real)
+		}
+	}
+	return nil
+}
+
+func planBackupRestoreFiles(args []string, _ []byte) (Plan, error) {
+	name, t, snapshot, err := restoreSource(ActionBackupRestoreFiles, args)
+	if err != nil {
+		return Plan{}, err
+	}
+	if len(args) < 4 {
+		return Plan{}, Argf("%s takes the target, the snapshot, the place (/ or a folder) and at least one path", ActionBackupRestoreFiles)
+	}
+	to := args[2]
+	items, err := restoreItems(to, args[3:])
+	if err != nil {
+		return Plan{}, err
+	}
+	paths := make([]string, len(items))
+	for i, it := range items {
+		paths[i] = it.Path
+	}
+	place := "to the old place"
+	if to != "/" {
+		place = "below " + to + ", each with its full path"
+	}
+	return Plan{
+		Sentence: fmt.Sprintf("Restore %s from the snapshot %s of the backup target %s at %s %s. The %s first restores them into the private folder %s "+
+			"and reads them again against the repository; only when all of them are there and intact are they copied over what exists, "+
+			"which is overwritten file by file with the owner and mode of the snapshot. Files that are not in the snapshot stay.",
+			strings.Join(paths, ", "), snapshot, name, t.Repository(), place, t.Program(), RestoreStage),
+		Commands:      restoreFilesCommands(name, t, snapshot, items),
+		NotReversible: "the files that are overwritten are not kept",
+		Capture: func(context.Context) (json.RawMessage, error) {
+			if err := requireListedTarget(name); err != nil {
+				return nil, err
+			}
+			return nil, checkRestoreParents(items)
+		},
+	}, nil
+}
+
+// restoreFilesCommands extract the paths into the private folder, check that each came back, copy each over its place and
+// delete the folder. The copy starts only after the extract, which checks what it wrote, has ended well.
+func restoreFilesCommands(name string, t backuptarget.Target, snapshot string, items []restoreItem) []Command {
+	paths := make([]string, len(items))
+	for i, it := range items {
+		paths[i] = it.Path
+	}
+	cmds := []Command{
+		{Argv: []string{"rm", "-rf", "--", RestoreStage}},
+		{Argv: []string{"mkdir", "-p", "-m", "0700", "--", RestoreStage}},
+		{Argv: backuptarget.UnitArgv(name, t, "restore", func(r backuptarget.Repo) []string { return r.Extract(snapshot, RestoreStage, paths...) })},
+	}
+	for _, it := range items {
+		// The tools report success for a path that is not in the snapshot, so each one is looked for.
+		cmds = append(cmds, Command{Argv: []string{"find", RestoreStage + it.Path, "-maxdepth", "0"}})
+	}
+	for _, it := range items {
+		cmds = append(cmds, Command{Argv: []string{"mkdir", "-p", "--", path.Dir(it.Dest)}},
+			Command{Argv: []string{"cp", "-a", "--remove-destination", "-T", "--", RestoreStage + it.Path, it.Dest}})
+	}
+	return append(cmds, Command{Argv: []string{"rm", "-rf", "--", RestoreStage}})
+}
