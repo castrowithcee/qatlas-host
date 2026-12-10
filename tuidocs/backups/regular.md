@@ -1,8 +1,8 @@
 ---
 title: Regular backup
 order: 3
-keywords: [regular backup, timer, systemd, restic, borg, snapshots, retention, schedule, run now, switch on, switch off, restore, vault, machine key]
-screens: [backups/regular, title:title.bkenable]
+keywords: [regular backup, take over, found backup, adopt, timer, systemd, restic, borg, snapshots, retention, schedule, run now, switch on, switch off, restore, vault, machine key]
+screens: [backups/regular, title:title.bkenable, title:title.bkadopt, title:title.bkadoptkey]
 ---
 # Regular backup
 
@@ -13,6 +13,7 @@ When it is on, systemd starts the tool of the target, restic or borg, as root at
 Before each backup one step runs qhost as root, outside the sandbox: every deploy service dumps the databases of its stacks while they run. It knows PostgreSQL, MariaDB, MySQL, MongoDB and Redis by the image of the container and runs the dump tool inside that container, with the password from the container's own environment, never on a command line or in a log. The last dump of each database is kept in the state folder of the deploy service, readable by that service only, and the backup saves that folder with the state of qhost. A stack with another database can choose its own backup command or a short stop in its backup form. A dump that fails does not stop the backup, which then saves the files of that database as they are, and the last run names the stacks concerned. Each stack page shows how its data is saved and what the last run did.
 
 - {bkon} chooses a target and switches the backup on. Press it again to change the target. Each change asks with the exact commands before sudo runs them.
+- {bkadopt} takes over a backup with restic or resticprofile that the page lists as found but not run by qhost. You choose it, name the new target, say where its repository is and type its key, which is never shown. After you confirm with the exact commands, qhost keeps the key encrypted, checks it against the repository, switches the regular backup on to it and switches off what started the old backup: a timer is disabled, a line of cron is commented out, not deleted. From then on the standard scope of qhost is saved into the repository; the snapshots in it stay. 'sudo qhost host undo' brings the old backup back and removes the target. Backups with borg or borgmatic cannot be taken over yet. It needs the regular backup of qhost to be off. Same on the command line: `sudo qhost backup adopt`.
 - {bknow} starts a backup now, out of the schedule. It runs in the background; reload the page when it has ended.
 - {bkoff} switches the backup off. Targets, snapshots and settings stay.
 

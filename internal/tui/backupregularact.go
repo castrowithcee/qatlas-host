@@ -22,11 +22,13 @@ const (
 	actBackupOn  kittui.ActionID = "bkon"
 	actBackupOff kittui.ActionID = "bkoff"
 	actBackupNow kittui.ActionID = "bknow"
+	// actBackupAdopt takes over a backup that was found.
+	actBackupAdopt kittui.ActionID = "bkadopt"
 )
 
 func backupRegularKeys() []kittui.Action {
 	return []kittui.Action{act(actBackupOn, kittui.LevelLetter, textKeyBkOn, "E"), act(actBackupOff, kittui.LevelLetter, textKeyBkOff, "D"),
-		act(actBackupNow, kittui.LevelLetter, textKeyBkNow, "B")}
+		act(actBackupNow, kittui.LevelLetter, textKeyBkNow, "B"), act(actBackupAdopt, kittui.LevelLetter, textKeyBkAdopt, "W")}
 }
 
 // backupRegularKey moves through the list of the snapshots; up from its first row and esc lead to the lines above.
@@ -48,6 +50,9 @@ func (m *Model) regularOn() bool { return m.bk.reg.read && m.bk.reg.err == nil &
 
 func (m *Model) backupRegularFooter(common, nav []kittui.Hint) []kittui.Hint {
 	own := []kittui.Hint{{Action: actBackupOn, Label: textKeyBkOn, Priority: 3}}
+	if len(m.bk.reg.foreign.Findings) > 0 {
+		own = append(own, kittui.Hint{Action: actBackupAdopt, Label: textKeyBkAdopt, Priority: 2})
+	}
 	if m.regularOn() {
 		own = append(own, kittui.Hint{Action: actBackupNow, Label: textKeyBkNow, Priority: 3},
 			kittui.Hint{Action: actBackupOff, Label: textKeyBkOff, Priority: 2})
@@ -57,6 +62,9 @@ func (m *Model) backupRegularFooter(common, nav []kittui.Hint) []kittui.Hint {
 
 func (m *Model) backupRegularBarActions() []kittui.BarAction {
 	out := []kittui.BarAction{barButton(actBackupOn, textKeyBkOn)}
+	if len(m.bk.reg.foreign.Findings) > 0 {
+		out = append(out, barButton(actBackupAdopt, textKeyBkAdopt))
+	}
 	if m.regularOn() {
 		out = append(out, barButton(actBackupNow, textKeyBkNow), kittui.BarAction{Action: actBackupOff, Label: textKeyBkOff, Kind: kittui.ButtonDanger})
 	}
@@ -68,6 +76,8 @@ func (m *Model) backupRegularAction(id kittui.ActionID) (cmd tea.Cmd, handled bo
 	switch id {
 	case actBackupOn:
 		return m.openBackupEnable(), true
+	case actBackupAdopt:
+		return m.openBackupAdopt(), true
 	case actBackupOff, actBackupNow:
 		if !m.regularOn() {
 			m.warn(m.text.Lookup(textBkrNotOn))
@@ -104,6 +114,14 @@ func (m *Model) openBackupEnable() tea.Cmd {
 	return m.openForm(f)
 }
 
+// startMinutes is the start time of the backup place in minutes after midnight.
+func (r *regularBackup) startMinutes() (int, bool) {
+	hour, minute, _ := strings.Cut(r.place.Start, ":")
+	h, errH := strconv.Atoi(hour)
+	mi, errM := strconv.Atoi(minute)
+	return h*60 + mi, errH == nil && errM == nil
+}
+
 // submitBackupEnable asks the change with the target chosen, at the time of the backup place of the schedule.
 func (m *Model) submitBackupEnable(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	t, r := m.text, &m.bk.reg
@@ -113,14 +131,12 @@ func (m *Model) submitBackupEnable(f *settingsForm, v map[kittui.FieldID]kittui.
 		f.problems(m.bad("target", textProblemRequired))
 		return nil
 	}
-	hour, minute, _ := strings.Cut(r.place.Start, ":")
-	h, errH := strconv.Atoi(hour)
-	mi, errM := strconv.Atoi(minute)
-	if errH != nil || errM != nil {
+	start, ok := r.startMinutes()
+	if !ok {
 		f.problem(t.Lookup(textBkrNoPlaceWarn, r.place.Start), t.Lookup(textFormFix))
 		return nil
 	}
-	args := hostchange.BackupEnableArgs(name, r.place.Days, h*60+mi, r.zone)
+	args := hostchange.BackupEnableArgs(name, r.place.Days, start, r.zone)
 	a := hostAsk{id: hostchange.ActionBackupEnable, args: args,
 		question: t.Lookup(textAskBkEnable, name, kittui.Escape(target.Repository()), r.placeText()), final: t.Lookup(textWhatBkEnable),
 		then: func(bool) tea.Cmd { return m.readBackupRegular() }}

@@ -23,7 +23,11 @@ func (h BackupHost) AddCheckUnits(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	service, err := h.checkServiceFile(s)
+	t, err := h.target(s)
+	if err != nil {
+		return err
+	}
+	service, err := h.checkServiceFile(s, t)
 	if err != nil {
 		return err
 	}

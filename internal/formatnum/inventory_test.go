@@ -94,6 +94,8 @@ var stores = []store{
 var exceptions = []struct{ Source, Reason string }{
 	{"backup/archive.go", "the data files of a backup and its command file; meta.json, which is numbered, names them"},
 	{"dbdump/store.go", "the dump files of the databases, in the formats of their tools, and the result file, whose number service/dumps.go puts into the bytes it hands over"},
+	{"backupforeign/foreign.go", "none: it opens folders through nofollow to read the configuration of other backup tools and writes nothing"},
+	{"backupforeign/systemd.go", "none: it opens folders through nofollow to read the timers of other backup tools and writes nothing"},
 	{"cli/agent_guide.go", "the guide for agents, a SKILL.md in the open skill format that qhost never reads back"},
 	{"cli/folders.go", "a sudoers drop-in, whose format is sudo's"},
 	{"cli/vault_dropin.go", "a systemd drop-in that hands the machine key to the host service, whose format is systemd's"},
