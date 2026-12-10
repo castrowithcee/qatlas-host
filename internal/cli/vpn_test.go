@@ -16,7 +16,7 @@ func useVPNFixture(t *testing.T, wg bool, state string) *changeFixture {
 	f := newChangeFixture(t, 0)
 	reg := hostchange.NewRegistry()
 	for _, id := range []string{hostchange.ActionRecipeInstall, hostchange.ActionVPNHubSetup, hostchange.ActionVPNHubRemove,
-		hostchange.ActionVPNMemberInvite, hostchange.ActionVPNMemberAdd, hostchange.ActionVPNMemberRemove, hostchange.ActionVPNJoin} {
+		hostchange.ActionVPNMemberInvite, hostchange.ActionVPNMemberAdd, hostchange.ActionVPNMemberRemove, hostchange.ActionVPNJoin, hostchange.ActionVPNTakeOver} {
 		id := id
 		if err := reg.Register(hostchange.Definition{ID: id, Plan: func(args []string, _ []byte) (hostchange.Plan, error) {
 			return hostchange.Plan{Sentence: "Demo " + id + " " + strings.Join(args, " ") + ".", NotReversible: "demo",

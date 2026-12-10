@@ -69,14 +69,16 @@ func newVPNCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.C
 	}
 	hub.AddCommand(newVPNHubSetupCommand(program, secrets), newVPNHubShowCommand(program), newVPNHubRemoveCommand(program, secrets))
 	cmd := &cobra.Command{
-		Use:               "vpn",
-		Short:             "Your own WireGuard network: its hub, the hosts that join it and your devices",
-		Long:              "The VPN connects your own hosts and devices. A host is its hub or joins the hub as a member; the hub adds devices. See 'qhost help vpn-hub'.",
+		Use:   "vpn",
+		Short: "Your own WireGuard network: its hub, the hosts that join it, your devices and the VPNs that are there",
+		Long: "The VPN connects your own hosts and devices. A host is its hub or joins the hub as a member; the hub adds devices.\n" +
+			"detect shows the VPNs that are on this host, and take-over makes a WireGuard that is there the hub or a member.\n" +
+			"See 'qhost help vpn-hub'.",
 		PersistentPreRunE: func(_ *cobra.Command, _ []string) error { return hostEnv.requireAdmin() },
 		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	cmd.AddCommand(hub, newVPNMembersCommand(program, secrets), newVPNDevicesCommand(program, secrets), newVPNJoinCommand(program, secrets),
-		newVPNAnswerCommand(program))
+		newVPNAnswerCommand(program), newVPNDetectCommand(program), newVPNTakeOverCommand(program, secrets))
 	return cmd
 }
 
@@ -130,7 +132,7 @@ func newVPNHubRemoveCommand(program *cobracli.Program, secrets *redact.Redactor)
 		Use:   "remove",
 		Short: "Take the hub away from this host (needs root)",
 		Long: "Runs the action vpn.hub-remove as root: stops and turns off " + vpnhub.Unit + ", deletes the ufw forwarding rule, closes the\n" +
-			"port in ufw and deletes " + vpnhub.SysctlPath + ", " + vpnhub.ConfigPath + " (with the private key of the hub) and " + vpnhub.StatePath + ".\n" +
+			"port in ufw (unless a rule opened it before the hub was taken over) and deletes " + vpnhub.SysctlPath + ", " + vpnhub.ConfigPath + " (with the private key of the hub) and " + vpnhub.StatePath + ".\n" +
 			"Forwarding of IPv4 stays on and WireGuard stays installed. Members can no longer connect, and a new hub makes a new key that\n" +
 			"every member has to learn. It cannot be undone. Without --confirm it shows the sentence and the commands and exits with code 2.",
 		Args: cobra.NoArgs,

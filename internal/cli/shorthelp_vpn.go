@@ -7,7 +7,8 @@ var vpnShortHelp = map[string]string{
 - hub setup, show and remove make this host the hub, show it with its state, or take it away again.
 - members invite, accept, list and remove let hosts in on the hub; join and answer run on the new host.
 - devices add and remove give your phone or laptop a configuration for its WireGuard app, on the hub.
-- Nothing changes on a host until you set the hub up or join with an invitation.
+- detect shows the VPNs on this host; take-over makes a WireGuard that is there the hub or a member.
+- Nothing changes on a host until you set the hub up, join with an invitation or take a WireGuard over.
 
 Example:
   qhost vpn hub show`,
@@ -42,7 +43,7 @@ Example:
 
 	"vpn hub remove": `remove takes the hub away from this host.
 
-- It stops the interface, deletes the ufw forwarding rule, closes the port and deletes the configuration with the private key and the state file. A rule you removed by hand is skipped.
+- It stops the interface, deletes the ufw forwarding rule, closes the port and deletes the configuration with the private key and the state file. A rule you removed by hand is skipped, and a port that was open before a takeover stays open.
 - Forwarding stays on and WireGuard stays installed. Members can no longer connect; a new hub makes a new key.
 - It cannot be undone. Without --confirm it shows the plan and exits with code 2. Run it with sudo.
 
@@ -134,4 +135,24 @@ Example:
 
 Example:
   qhost vpn answer`,
+
+	"vpn detect": `detect shows the VPNs on this host, whoever set them up.
+
+- Each WireGuard interface and each configuration in /etc/wireguard with its role (hub, member or other), address, port, public key and peers with their allowed addresses, endpoint and last contact.
+- Whether qhost can take it over, with the command, or why not. NetBird, Tailscale and Headscale are shown when they are there.
+- It changes nothing and never shows a private key. The configurations and peers need sudo; without it you see the interfaces and their addresses.
+
+Example:
+  sudo qhost vpn detect`,
+
+	"vpn take-over": `take-over makes a WireGuard that is there the hub of your own network or a member of its hub.
+
+- It fits when it is a hub on the first address of a private IPv4 network with peers of single addresses, or a member with the hub at a DNS name as its only peer. 'qhost vpn detect' says whether it does.
+- A hub needs --dns-name. Key, address, port and peers stay; the configuration moves to /etc/wireguard/qhost0.conf and wg-quick@qhost0 starts, so the VPN is down for a moment.
+- A hub gets forwarding, the ufw rule and the open port like setup, and its peers become members. A port that is open already stays as it is, also when the hub is removed.
+- Peers that the running interface has but its file does not hold are refused: save them first with wg-quick save <interface>.
+- Without --confirm it shows the plan and exits with code 2. 'sudo qhost host undo' puts the old name and unit back. Run it with sudo.
+
+Example:
+  sudo qhost vpn take-over wg0 --dns-name vpn.example.org`,
 }

@@ -71,6 +71,8 @@ func (m *Model) vpnMemberAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) 
 		return m.openForm(m.vpnInviteForm()), true
 	case id == actVPNJoin && st.hub == nil && st.membership == nil:
 		return m.openForm(m.vpnJoinForm()), true
+	case id == actVPNTakeOver:
+		return m.vpnTakeOver()
 	case id == actVPNAccept && st.hub != nil:
 		return m.openForm(m.vpnAcceptForm()), true
 	case id == actVPNDevice && st.hub != nil:

@@ -81,13 +81,18 @@ func inversePeer(ps recipePartState) (Plan, error) {
 	return peerPart(ps.Kind, p), nil
 }
 
-// statePart changes the state file with the built-in step argv; the journal keeps the file before, which holds no
-// private key, and want checks the file after.
+// statePart changes the state file with the built-in step of the members and its arguments argv.
 func (h VPNHost) statePart(want func(vpnhub.State) bool, argv ...string) Plan {
+	return h.stateStepPart(stepVPNMember, want, argv...)
+}
+
+// stateStepPart changes the state file with the built-in step and its arguments argv; the journal keeps the file
+// before, which holds no private key, and want checks the file after.
+func (h VPNHost) stateStepPart(step string, want func(vpnhub.State) bool, argv ...string) Plan {
 	path := h.statePath()
 	var state fileState
 	return Plan{
-		Commands: []Command{{Argv: append([]string{stepVPNMember}, argv...), Builtin: true}},
+		Commands: []Command{{Argv: append([]string{step}, argv...), Builtin: true}},
 		Capture: func(context.Context) (json.RawMessage, error) {
 			st, err := captureFile(path)
 			if err != nil {

@@ -23,8 +23,10 @@ const (
 	DefaultNetwork = "10.99.0.0/24"
 	// DefaultPort is the UDP port of WireGuard.
 	DefaultPort = 51820
+	// unitTemplate is the template of the units of wg-quick, one instance per interface.
+	unitTemplate = "wg-quick@"
 	// Unit is the systemd unit that brings the interface up.
-	Unit = "wg-quick@" + Interface + ".service"
+	Unit = unitTemplate + Interface + ".service"
 	// FirewallReason is the reason of the rule that opens the port.
 	FirewallReason = "WireGuard"
 	// RouteComment is the comment of the forwarding rule in ufw.
@@ -33,7 +35,7 @@ const (
 
 // Paths of the files of the hub. Root is put in front by the caller where a test needs another root.
 const (
-	ConfigPath = "/etc/wireguard/" + Interface + ".conf"
+	ConfigPath = ConfigDir + "/" + Interface + ".conf"
 	SysctlPath = "/etc/sysctl.d/90-qhost-vpn.conf"
 	StatePath  = "/etc/qhost/vpn.json"
 )

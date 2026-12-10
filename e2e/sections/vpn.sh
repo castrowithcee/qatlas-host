@@ -18,6 +18,13 @@
 # cuts the host off. The second host finds the DNS name of the hub through an entry in its /etc/hosts. The private
 # keys stay each on its own host: in no output, state, journal or log of either host, and the hub holds no key of the
 # second host. The second host runs only for this section.
+# Before the hub, scenario_vpn_takeover sets WireGuard up by hand, as a hub on wg0 with one peer, and qhost vpn detect
+# shows it: without sudo the interface with a note that the rest needs root, with sudo the role hub, the peer and that it
+# can be taken over, and nowhere a private key. A configuration with PostUp and one with no ListenPort and two endpoints
+# stay shown with their reason, and take-over refuses them. A unit file of headscale that does not run shows as
+# Headscale. take-over of wg0 with --dns-name but without --confirm changes nothing; with --confirm qhost0 has the key
+# and port of wg0, wg0 is gone and off, the hub and the peer as a member are shown, and sudo qhost host undo brings
+# wg0 back and takes qhost0 away. Then the hand-made setup and the package are removed, so the hub starts on a fresh host.
 # While the hub runs, devices of the admin join it too, each simulated by a container with wireguard-tools of the local
 # package source and without qhost: sudo qhost --output json vpn devices add on the hub makes the key pair of the first
 # device and prints its configuration in the field config, with --file also into a new file of the admin (0600), which a
@@ -155,6 +162,164 @@ vpn_members() {
 
 	docker rm -f -v "$vm" >/dev/null || fail 'cannot remove the second host'
 	rm -f "$work/vpn-seen" "$work/vpn.out" "$work/vpn.err"
+}
+
+# vpn_detect prints qhost --output json vpn detect run with the prefix $1 ('' or sudo); the output is kept for the search
+# for private keys.
+vpn_detect() {
+	docker exec -u "$admin" "$host" sh -c "$1 qhost --output json vpn detect" >"$work/vpn.out" 2>>"$work/vpn-seen" ||
+		fail "qhost vpn detect failed: $(cat "$work/vpn.out")"
+	cat "$work/vpn.out" >>"$work/vpn-seen"
+	cat "$work/vpn.out"
+}
+
+# vpn_wg prints the entry of the interface $2 in the JSON $1 of vpn detect.
+vpn_wg() {
+	printf '%s' "$1" | jq -c --arg n "$2" '.wireguard[] | select(.name == $n)'
+}
+
+# vpn_conf_write writes standard input to the file $1 on the host, root only.
+vpn_conf_write() {
+	docker exec -i "$host" sh -c 'umask 077 && cat >"$1"' sh "$1"
+}
+
+# vpn_by_hand sets WireGuard up by hand: the hub wg0 with one peer, and two configurations that do not fit the model of
+# qhost. It sets tk_key, tk_pub (the public key of wg0), tk_peer and tk_keys (every private key).
+vpn_by_hand() {
+	docker exec "$host" mkdir -p /etc/wireguard
+	tk_key=$(docker exec "$host" wg genkey) tk_peer=$(docker exec "$host" sh -c 'wg genkey | wg pubkey')
+	tk_key1=$(docker exec "$host" wg genkey) tk_key2=$(docker exec "$host" wg genkey)
+	tk_other=$(docker exec "$host" sh -c 'wg genkey | wg pubkey')
+	tk_keys="$tk_key $tk_key1 $tk_key2"
+	printf '[Interface]\nAddress = 10.77.0.1/24\nListenPort = 51830\nPrivateKey = %s\n\n[Peer]\nPublicKey = %s\nAllowedIPs = 10.77.0.2/32\n' \
+		"$tk_key" "$tk_peer" | vpn_conf_write /etc/wireguard/wg0.conf || fail 'cannot write wg0.conf'
+	printf '[Interface]\nAddress = 10.78.0.1/24\nListenPort = 51831\nPrivateKey = %s\nPostUp = true\n' "$tk_key1" |
+		vpn_conf_write /etc/wireguard/wg1.conf || fail 'cannot write wg1.conf'
+	printf '[Interface]\nAddress = 10.79.0.2/24\nPrivateKey = %s\n\n[Peer]\nPublicKey = %s\nAllowedIPs = 10.79.0.0/24\nEndpoint = a.example.org:51820\n\n[Peer]\nPublicKey = %s\nAllowedIPs = 10.80.0.0/24\nEndpoint = b.example.org:51820\n' \
+		"$tk_key2" "$tk_peer" "$tk_other" | vpn_conf_write /etc/wireguard/wg2.conf || fail 'cannot write wg2.conf'
+	docker exec "$host" systemctl enable --now "$tk_unit" >/dev/null 2>&1 || fail "$tk_unit does not start: $(docker exec "$host" journalctl -u "$tk_unit" -n 20 --no-pager -o cat 2>&1)"
+	tk_pub=$(docker exec "$host" wg show wg0 public-key) && [ -n "$tk_pub" ] || fail 'wg0 has no public key'
+}
+
+# vpn_taken_over checks the host after the takeover of wg0 as the hub.
+vpn_taken_over() {
+	[ "$(docker exec "$host" systemctl is-active "$vpn_unit")" = active ] || fail "$vpn_unit does not run after the takeover: $(vpn_diagnose)"
+	[ "$(docker exec "$host" systemctl is-enabled "$vpn_unit")" = enabled ] || fail "$vpn_unit is not enabled after the takeover"
+	[ "$(docker exec "$host" systemctl is-active "$tk_unit")" != active ] || fail "$tk_unit still runs after the takeover"
+	[ "$(docker exec "$host" systemctl is-enabled "$tk_unit" 2>/dev/null)" != enabled ] || fail "$tk_unit is still enabled after the takeover"
+	if docker exec "$host" ip link show wg0 >/dev/null 2>&1; then fail 'the interface wg0 is still there after the takeover'; fi
+	docker exec "$host" test ! -e /etc/wireguard/wg0.conf || fail 'wg0.conf is still there after the takeover'
+	[ "$(docker exec "$host" wg show qhost0 public-key)" = "$tk_pub" ] || fail 'qhost0 has another public key than wg0 had'
+	[ "$(docker exec "$host" wg show qhost0 listen-port)" = 51830 ] || fail 'qhost0 does not listen on the port of wg0'
+	[ "$(docker exec "$host" stat -c '%U:%G %a' "$vpn_conf")" = 'root:root 600' ] || fail "$vpn_conf is not root:root 600 after the takeover"
+	docker exec "$host" grep -qF -e "PrivateKey = $tk_key" "$vpn_conf" || fail 'qhost0.conf does not keep the private key of wg0'
+	vpn_show | jq -e '.hub == true and .running == true and .dns_name == "vpn.example.org" and .network == "10.77.0.0/24" and
+		.port == 51830 and .interface == "qhost0"' >/dev/null || fail "qhost vpn hub show does not read the taken over hub: $(vpn_show)"
+	vpn_member peer-10-77-0-2 '' | jq -e '.kind == "member" and .address == "10.77.0.2"' >/dev/null ||
+		fail "the list does not show the peer as a member: $(docker exec -u "$admin" "$host" qhost --output json vpn members list)"
+	docker exec "$host" ufw status | grep -F '51830/udp' | grep -qF '# WireGuard' || fail "ufw does not open 51830/udp for WireGuard: $(docker exec "$host" ufw status 2>&1)"
+	out=$(vpn_detect sudo)
+	vpn_wg "$out" qhost0 | jq -e '.led_by_qhost == true and .can_take_over == false' >/dev/null || fail "detect does not show qhost0 as led by qhost: $out"
+}
+
+# vpn_undone checks the host after the undo of the takeover: wg0 as it was found, qhost0 gone.
+vpn_undone() {
+	[ "$(docker exec "$host" systemctl is-active "$tk_unit")" = active ] || fail "$tk_unit does not run after the undo"
+	[ "$(docker exec "$host" systemctl is-enabled "$tk_unit")" = enabled ] || fail "$tk_unit is not enabled after the undo"
+	[ "$(docker exec "$host" wg show wg0 public-key)" = "$tk_pub" ] || fail 'wg0 has another public key after the undo'
+	[ "$(docker exec "$host" wg show wg0 peers)" = "$tk_peer" ] || fail 'wg0 lacks its peer after the undo'
+	if docker exec "$host" ip link show qhost0 >/dev/null 2>&1; then fail 'the interface qhost0 is still there after the undo'; fi
+	[ "$(docker exec "$host" systemctl is-active "$vpn_unit")" != active ] || fail "$vpn_unit still runs after the undo"
+	[ "$(docker exec "$host" systemctl is-enabled "$vpn_unit" 2>/dev/null)" != enabled ] || fail "$vpn_unit is still enabled after the undo"
+	[ "$(docker exec "$host" stat -c '%U:%G %a' /etc/wireguard/wg0.conf)" = 'root:root 600' ] || fail 'wg0.conf is not back as root:root 600'
+	for f in "$vpn_conf" /etc/sysctl.d/90-qhost-vpn.conf /etc/qhost/vpn.json; do
+		docker exec "$host" test ! -e "$f" || fail "$f is still there after the undo"
+	done
+	vpn_show | jq -e '.hub == false' >/dev/null || fail "qhost vpn hub show still names a hub after the undo: $(vpn_show)"
+	if docker exec "$host" ufw status | grep -qF '51830/udp'; then fail 'ufw still opens 51830/udp after the undo'; fi
+	out=$(vpn_detect sudo)
+	vpn_wg "$out" wg0 | jq -e --arg k "$tk_pub" '.role == "hub" and .can_take_over == true and .public_key == $k' >/dev/null ||
+		fail "detect does not show wg0 as a hub to take over after the undo: $out"
+}
+
+# scenario_vpn_takeover runs the part of the section with WireGuard by hand; see its head.
+scenario_vpn_takeover() {
+	tk_unit=${vpn_unit%qhost0}wg0 tk_dns=vpn.example.org
+	(umask 077 && : >"$work/vpn-seen")
+	step 'WireGuard by hand: wireguard-tools from the local source, a key, wg0.conf with a peer, wg-quick runs wg0'
+	[ -z "$(package_version wireguard-tools)" ] || fail 'wireguard-tools is installed before the section'
+	tk_dir_was=no tk_ports_was=no
+	docker exec "$host" test -e /etc/wireguard && tk_dir_was=yes
+	docker exec "$host" test -e "$vpn_ports" && tk_ports_was=yes
+	tk_ufw_was=$(docker exec "$host" sh -c 'ufw status | head -n 1')
+	packages_provide_updates || fail 'cannot refresh the local package source'
+	docker exec "$host" apt-get install -y wireguard-tools >/dev/null 2>&1 || fail 'cannot install wireguard-tools from the local source'
+	docker exec "$host" ufw --force enable >/dev/null || fail 'ufw could not be turned on on the simulated host'
+	vpn_by_hand
+
+	step 'qhost vpn detect without sudo shows wg0 with a note, with sudo as a hub with its peer that can be taken over'
+	out=$(vpn_detect '')
+	printf '%s' "$out" | jq -e '.root == false and any(.notes[]; test("sudo"))' >/dev/null || fail "detect without sudo has no note about root: $out"
+	vpn_wg "$out" wg0 | jq -e '.up == true and .can_take_over == false and (.problem | test("root")) and ((.peers | length) == 0)' >/dev/null ||
+		fail "detect without sudo does not show wg0 as up with the hint: $out"
+	out=$(vpn_detect sudo)
+	vpn_wg "$out" wg0 | jq -e --arg k "$tk_pub" --arg p "$tk_peer" '.up == true and .role == "hub" and .listen_port == 51830 and .public_key == $k and
+		.can_take_over == true and (.take_over_command | startswith("sudo qhost vpn take-over wg0")) and (.peers | length) == 1 and
+		.peers[0].public_key == $p and .peers[0].allowed_ips == ["10.77.0.2/32"]' >/dev/null || fail "detect with sudo does not show the hub wg0 with its peer: $out"
+
+	step 'a configuration with PostUp and one without ListenPort with two endpoints stay shown with their reason, and take-over refuses them'
+	for tk_bad in wg1 wg2; do
+		vpn_wg "$out" "$tk_bad" | jq -e '.can_take_over == false and ((.reason // "") != "")' >/dev/null || fail "detect does not show $tk_bad with a reason: $out"
+		if tk_out=$(vpn_run "$host" vpn take-over "$tk_bad"); then fail "take-over of $tk_bad succeeded: $tk_out"; fi
+		docker exec "$host" test -e "/etc/wireguard/$tk_bad.conf" && docker exec "$host" test ! -e "$vpn_conf" || fail "the refused take-over of $tk_bad changed the configurations"
+	done
+
+	step 'a unit file of headscale that does not run shows as Headscale'
+	printf '[Unit]\nDescription=e2e headscale\n[Service]\nExecStart=/bin/sleep infinity\n' | docker exec -i "$host" sh -c 'cat >/etc/systemd/system/headscale.service && systemctl daemon-reload' ||
+		fail 'cannot write the unit file of headscale'
+	vpn_detect sudo | jq -e '[.other_vpns[] | select(.kind == "headscale" and .state == "not-running" and (.detail | test("headscale.service")))] | length == 1' >/dev/null ||
+		fail "detect does not show headscale: $(vpn_detect sudo)"
+
+	step 'take-over of wg0 without --confirm changes nothing'
+	if out=$(as_admin "sudo qhost vpn take-over wg0 --dns-name $tk_dns 2>&1"); then
+		fail "take-over without --confirm succeeded: $out"
+	else
+		rc=$?
+		[ "$rc" -eq 2 ] || fail "take-over without --confirm ended with the code $rc, want 2: $out"
+	fi
+	docker exec "$host" test -e /etc/wireguard/wg0.conf && docker exec "$host" test ! -e "$vpn_conf" || fail 'take-over without --confirm moved the configuration'
+	[ "$(docker exec "$host" systemctl is-active "$tk_unit")" = active ] || fail "take-over without --confirm stopped $tk_unit"
+
+	step 'take-over of wg0 with --confirm: qhost0 has the key and port of wg0, wg0 is gone, the peer is a member'
+	out=$(vpn_run "$host" vpn take-over wg0 --dns-name "$tk_dns") || fail "take-over failed: $out $(cat "$work/vpn.err")
+$(vpn_diagnose)"
+	tk_id=$(printf '%s' "$out" | jq -r '.journal_id // empty') && [ -n "$tk_id" ] || fail "take-over reports no journal id: $out"
+	vpn_taken_over
+
+	step 'sudo qhost host undo of the takeover brings wg0 back and takes qhost0 away'
+	out=$(vpn_run "$host" host undo "$tk_id") || fail "undo of the takeover failed: $out $(cat "$work/vpn.err")"
+	vpn_undone
+
+	step 'no output, state, journal or log holds a private key'
+	for k in $tk_keys; do
+		if vpn_key_leak "$host" "$k"; then fail 'a private key of the hand-made WireGuard stands in an output, state, journal or log'; fi
+	done
+
+	step 'the hand-made setup and the package are removed again'
+	docker exec "$host" systemctl disable --now "$tk_unit" >/dev/null 2>&1 || fail "cannot stop $tk_unit"
+	docker exec "$host" rm -f /etc/wireguard/wg0.conf /etc/wireguard/wg1.conf /etc/wireguard/wg2.conf /etc/systemd/system/headscale.service
+	docker exec "$host" systemctl daemon-reload
+	if docker exec "$host" ip link show wg0 >/dev/null 2>&1; then fail 'the interface wg0 is still there after its unit stopped'; fi
+	vpn_detect sudo | jq -e '(.wireguard | length) == 0 and (.other_vpns | length) == 0' >/dev/null || fail "detect still shows a VPN after the removal: $(vpn_detect sudo)"
+	docker exec "$host" apt-get purge -y wireguard-tools >/dev/null 2>&1 || fail 'cannot remove wireguard-tools'
+	[ "$tk_dir_was" = yes ] || docker exec "$host" rm -rf /etc/wireguard
+	if [ "$tk_ufw_was" = 'Status: inactive' ]; then
+		docker exec "$host" ufw --force disable >/dev/null || fail 'cannot turn ufw off again'
+	fi
+	[ "$tk_ports_was" = yes ] || docker exec "$host" rm -f "$vpn_ports"
+	packages_reset_updates || fail 'cannot reset the package source'
+	rm -f "$work/vpn-seen" "$work/vpn.out" "$work/vpn.err"
+	log 'scenario: WireGuard by hand was shown, a hub that did not fit stayed shown with its reason, wg0 was taken over with its key and port and its peer became a member, and the undo brought wg0 back'
 }
 
 # vpn_state_leak succeeds when the key $2 stands in a file of the container $1 outside of the system, its state, its

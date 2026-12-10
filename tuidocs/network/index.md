@@ -6,7 +6,7 @@ screens: [network, network/network, title:title.vpnsetup, title:title.vpninvite,
 ---
 # Network
 
-The tab VPN shows your own WireGuard network and the VPN clients of this host: first the hub, then one panel each for Tailscale and NetBird where they are there. The tab Addresses shows the interfaces, addresses and domains of this host and checks them. The area is always shown, since the hub is set up here and the addresses of a host are always there to see. Reading changes nothing and needs no root; the page reads again every few seconds and with {reload}.
+The tab VPN shows your own WireGuard network and the VPN clients of this host: first the hub, then one panel each for Tailscale and NetBird where they are there, then the panel of the VPNs found that qhost does not lead (help page VPNs found on this host). The tab Addresses shows the interfaces, addresses and domains of this host and checks them. The area is always shown, since the hub is set up here and the addresses of a host are always there to see. Reading changes nothing and needs no root; the page reads again every few seconds and with {reload}.
 
 ## Your own VPN (WireGuard hub)
 

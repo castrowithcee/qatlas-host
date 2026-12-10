@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/vpndetect"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
@@ -47,6 +48,8 @@ type vpnRead struct {
 	invites    []vpnhub.Invite
 	membership *vpnhub.Membership
 	seen       map[string]int64
+	// detected are the VPNs of the host that qhost found, whoever set them up.
+	detected vpndetect.Report
 }
 
 // vpnState is what the interface knows of the hub.
@@ -74,7 +77,7 @@ func readVPNSystem(ctx context.Context) (vpnRead, error) {
 		return vpnRead{}, err
 	}
 	r := vpnRead{hub: st.Hub, members: st.Members, invites: st.Invites, membership: st.Membership,
-		wireGuardOn: hostchange.DefaultVPNHost().WireGuardInstalled()}
+		wireGuardOn: hostchange.DefaultVPNHost().WireGuardInstalled(), detected: vpndetect.Detect(ctx, vpndetect.System(os.Geteuid() == 0))}
 	if st.Hub == nil && st.Membership == nil {
 		return r, nil
 	}
@@ -125,6 +128,9 @@ func (m *Model) vpnPanel(width int) []string {
 	if m.ts.vpn.loaded && m.ts.vpn.st.hub != nil {
 		lines = append(append(lines, ""), m.vpnMembersPanel(width)...)
 	}
+	if found := m.vpnFoundPanel(width); len(found) > 0 {
+		lines = append(append(lines, ""), found...)
+	}
 	return lines
 }
 
@@ -167,10 +173,16 @@ func (m *Model) vpnHints() []kittui.Hint {
 	switch {
 	case !m.vpnHubKnown():
 		return nil
+	case st.hub == nil && st.membership != nil && st.membership.TakenOver():
+		return nil
 	case st.hub == nil && st.membership != nil:
 		return []kittui.Hint{{Action: actCopy, Label: textKeyVPNCopyAnswer, Priority: 3}}
 	case st.hub == nil:
-		return []kittui.Hint{{Action: actAdd, Label: textKeyVPNSetup, Priority: 3}, {Action: actVPNJoin, Label: textKeyVPNJoin, Priority: 3}}
+		h := []kittui.Hint{{Action: actAdd, Label: textKeyVPNSetup, Priority: 3}, {Action: actVPNJoin, Label: textKeyVPNJoin, Priority: 3}}
+		if len(st.takeOverCandidates()) > 0 {
+			h = append(h, kittui.Hint{Action: actVPNTakeOver, Label: textKeyVPNTakeOver, Priority: 3})
+		}
+		return h
 	}
 	return m.vpnHubHints()
 }
