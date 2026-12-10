@@ -76,8 +76,10 @@ RUN apt-get update \
 # adds the source to apt and resets it. The files are trusted by the source entry, so no key is needed. A third
 # dummy package, qhost-e2e-recipe, is not installed in the image: it is the package of the test recipe and sits in
 # the regular suite only. So is a dummy package borgbackup, for the recipe of borg, and the real package restic of
-# Debian, downloaded here, for the recipe of restic and the backup targets, which run it. The build checks that its
-# dependencies are in the image already, as the source offers no other package. The Rocky source below has neither.
+# Debian, downloaded here, for the recipe of restic and the backup targets, which run it, and so is the real package
+# wireguard-tools of Debian for the recipe wireguard. The build checks that their dependencies are in the image
+# already, as the source offers no other package; the recommended kernel module of wireguard-tools is not there, the
+# kernel of the machine brings it. The Rocky source below has none of them.
 # Another, tailscale, stands in for the client of Tailscale, whose package source cannot be reached: a script that
 # answers 'status --json' from a state file (NeedsLogin unless the file says Running) with made-up values, and a unit
 # that only sleeps. It is not installed either; the recipe tailscale installs it.
@@ -92,9 +94,11 @@ RUN set -eu; \
 	apt-get update -qq; \
 	apt-get install -qq -y --download-only -o "Dir::Cache::archives=$cache" fail2ban python3-systemd nftables gettext-base >/dev/null; \
 	mv "$cache"/*.deb "$repo/pool/updates/"; \
-	(cd "$repo/pool/updates" && apt-get download restic); \
-	[ "$(apt-get install -s --no-install-recommends restic | grep -c '^Inst ')" = 1 ] || \
-		{ echo 'restic needs packages that are not in the image' >&2; exit 1; }; \
+	(cd "$repo/pool/updates" && apt-get download restic wireguard-tools); \
+	for pkg in restic wireguard-tools; do \
+		[ "$(apt-get install -s --no-install-recommends "$pkg" | grep -c '^Inst ')" = 1 ] || \
+			{ echo "$pkg needs packages that are not in the image" >&2; exit 1; }; \
+	done; \
 	rm -rf "$cache" /var/lib/apt/lists/*; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
 		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates" "qhost-e2e-recipe 1.0 $repo/pool/updates" \

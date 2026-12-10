@@ -3,6 +3,7 @@ package tui
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"slices"
 	"strings"
 	"testing"
@@ -196,5 +197,43 @@ func TestGoldenSecurityAssess(t *testing.T) {
 				checkGolden(t, "security.assess."+name+"."+size+".golden", screen+"\n")
 			})
 		}
+	}
+}
+
+type fakeBans struct {
+	*fakeHostProposals
+	n   int
+	err error
+}
+
+func (f *fakeBans) BanCount(context.Context) (int, error) { return f.n, f.err }
+
+const asBanToolJSON = `{"checked_at":"2026-01-02T10:00:00Z","checked_with_root":true,"score":100,"open":{"critical":0,"important":0,"note":0},
+"findings":[],"accepted":[],"unmatched":[],"checks":[{"id":"ban-tool","state":"ok"}],"notes":[]}`
+
+func TestAssessPageShowsTheNumberOfBansOrSaysItCouldNotBeRead(t *testing.T) {
+	for _, tc := range []struct {
+		lang i18n.Lang
+		fake *fakeBans
+		want string
+	}{
+		{i18n.English, &fakeBans{n: 3}, "Banned addresses now: 3"},
+		{i18n.German, &fakeBans{n: 3}, "Jetzt gesperrte Adressen: 3"},
+		{i18n.English, &fakeBans{err: errors.New("no service")}, "could not be read: the host service did not answer"},
+		{i18n.German, &fakeBans{err: errors.New("no service")}, "konnte nicht gelesen werden"},
+	} {
+		tc.fake.fakeHostProposals = demoHostProposals(t)
+		m := newTestModel(t, tc.lang, demoBackend(), wideWidth, 40)
+		m.hostProps = tc.fake
+		m.sec.as.src = func(context.Context, Backend) assess.Report { return decodeAssess(t, asBanToolJSON) }
+		send(m, "go:security")
+		if screen := flat(m.render()); !strings.Contains(screen, tc.want) {
+			t.Errorf("the page lacks %q:\n%s", tc.want, screen)
+		}
+	}
+	// With no ban tool running the page names no count.
+	m, _, _ := assessModel(t, i18n.English, 1000, asLocalJSON, asRootJSON)
+	if screen := flat(m.render()); strings.Contains(screen, "Banned addresses") {
+		t.Errorf("a count without a tool:\n%s", screen)
 	}
 }

@@ -40,10 +40,15 @@ type securityAssessor struct {
 func (a *securityAssessor) warn(key, msg string, err error) { warnOnce(a.log, a.warned, key, msg, err) }
 
 // assessHost assesses the host without root and without the containers, which the host service does not read.
-func assessHost(ctx context.Context) assess.Report {
-	return assess.Run(ctx, assess.SystemEnv(func(ctx context.Context) firewall.Report {
+func (s *server) assessHost(ctx context.Context) assess.Report {
+	env := assess.SystemEnv(func(ctx context.Context) firewall.Report {
 		return firewall.Read(ctx, firewall.SystemEnv(), nil)
-	}))
+	})
+	env.Bans = func(ctx context.Context) (int, error) {
+		res, err := s.readBans(ctx)
+		return len(res.Bans), err
+	}
+	return assess.Run(ctx, env)
 }
 
 func (a *securityAssessor) run(ctx context.Context) {

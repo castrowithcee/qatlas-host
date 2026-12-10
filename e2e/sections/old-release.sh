@@ -364,6 +364,16 @@ $hook_signing_value
 		fail 'cannot stop and reset the refused deploy service'
 
 	step "sudo qhost update of $or_fail installs $or_new, which gives the numbers of the removed account to root"
+	# An open order of v0.12.0-rc.1: its service file has the old text with PrivateNetwork=yes, its timer a deadline far
+	# ahead. The timer is only a file and is not started, so nothing takes anything back.
+	ro_id=20300101T000000.000000Z-0a1b2c ro_unit=/etc/systemd/system/qhost-revert-$ro_id
+	docker exec "$host" sh -ec "printf '%s\n' '[Unit]' 'Description=qhost: take back change $ro_id after its deadline' '' '[Service]' 'Type=oneshot' \
+		'ExecStart=/usr/local/bin/qhost root-helper revert $ro_id' 'TimeoutStartSec=15min' \
+		'CapabilityBoundingSet=CAP_AUDIT_WRITE CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_KILL CAP_SETPCAP' \
+		'PrivateNetwork=yes' >$ro_unit.service
+		printf '%s\n' '[Unit]' 'Description=qhost: deadline of change $ro_id' '' '[Timer]' 'OnCalendar=2030-01-01 00:00:00 UTC' 'Persistent=true' \
+		'AccuracySec=1s' '' '[Install]' 'WantedBy=timers.target' >$ro_unit.timer" || fail 'cannot write the old order'
+	ro_timer=$(docker exec "$host" cat "$ro_unit.timer")
 	release_publish "$or_new"
 	since=$(docker exec "$host" date +%s)
 	out=$(as_admin 'sudo qhost update --yes --confirm 2>&1') || fail "the update of $or_fail failed: $out; journal: $(or_journal "$since")"
@@ -376,6 +386,13 @@ $hook_signing_value
 	# or_moved sets out, so the check of the update output comes first.
 	printf '%s\n%s\n' "$out" "$(or_journal "$since")" | grep -q 'transition deploy-orphan-ids: applied' ||
 		fail "neither the update nor the journal shows the transition deploy-orphan-ids: $out $(or_journal "$since")"
+	printf '%s\n%s\n' "$out" "$(or_journal "$since")" | grep -q 'transition revert-order-units: applied' ||
+		fail "neither the update nor the journal shows the transition revert-order-units: $out $(or_journal "$since")"
+	ro_have=$(docker exec "$host" cat "$ro_unit.service")
+	printf '%s' "$ro_have" | grep -q '^RestrictAddressFamilies=AF_UNIX AF_NETLINK$' && ! printf '%s' "$ro_have" | grep -q 'PrivateNetwork' ||
+		fail "the service of the open order does not have the new text: $ro_have"
+	[ "$(docker exec "$host" cat "$ro_unit.timer")" = "$ro_timer" ] || fail 'the update changed the timer of the open order'
+	docker exec "$host" sh -ec "rm -f $ro_unit.service $ro_unit.timer; systemctl daemon-reload" || fail 'cannot remove the old order'
 	or_moved
 	or_events
 	[ "$(or_owner /etc/qhost-deploy)" = root:root:755 ] || fail "/etc/qhost-deploy is $(or_owner /etc/qhost-deploy), want root:root:755"

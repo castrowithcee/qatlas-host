@@ -45,6 +45,7 @@ traefik-routes scenario_traefik_routes
 traefik-routes scenario_traefik_labels
 fail2ban       scenario_fail2ban
 crowdsec       scenario_crowdsec
+vpn            scenario_vpn_hub
 instance       scenario_rootless_instance
 instance       scenario_service_log
 deploy         bind_source
@@ -69,6 +70,7 @@ heal           scenario_repair_second
 access         scenario_deploy_audit
 access         scenario_firewall_ports
 access         scenario_firewall_open
+access         scenario_firewall_revert
 access         scenario_firewall_containers
 access         scenario_grants
 access         scenario_grant_proposal
@@ -151,6 +153,7 @@ docker-stack   install
 traefik-routes install
 fail2ban       install
 crowdsec       install
+vpn            install
 instance       install
 deploy         base instance
 proxy-network  deploy
