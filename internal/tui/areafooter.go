@@ -9,6 +9,8 @@ func (m *Model) ownAreaFooter(common, nav []kittui.Hint) []kittui.Hint {
 		return m.backupsFooter(common, nav)
 	case areaControl:
 		return m.controlFooter(common, nav)
+	case areaNetwork:
+		return m.vpnFooter(common, nav)
 	}
 	return m.securityFooter(common, nav)
 }

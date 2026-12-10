@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/security/assess"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
@@ -20,6 +21,11 @@ import (
 var securityEnv = func() assess.Env {
 	e := assess.SystemEnv(firewallReport)
 	e.Host.IsRoot = func() bool { return hostEnv.euid() == 0 }
+	e.Bans = func(ctx context.Context) (int, error) {
+		var res control.SoftwareBansResult
+		err := call(ctx, hostEndpoint(), control.HostSoftwareBansCommand, nil, &res)
+		return len(res.Bans), err
+	}
 	e.Users = func() ([]hostadmin.User, error) { return hostEnv.reader().Users() }
 	return e
 }
