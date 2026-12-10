@@ -1,12 +1,12 @@
 ---
 title: Routes
 order: 14
-keywords: [routes, domain, reverse proxy, traefik, certificate, lets encrypt, labels, network, rollout]
+keywords: [routes, domain, reverse proxy, traefik, caddy, certificate, lets encrypt, labels, network, rollout]
 screens: ["software/routes", "title:title.route"]
 ---
 # Routes
 
-A route sends the requests for a domain over HTTPS to one app. qhost keeps the list of routes in the stacks repository, with its history in Git, and writes one file per route for Traefik, the proxy of the Traefik recipe. Traefik reads the file by itself. Your compose files are never changed.
+A route sends the requests for a domain over HTTPS to one app. qhost keeps the list of routes in the stacks repository, with its history in Git, and writes one file per route for the proxy, Traefik or Caddy, whichever recipe is installed. Traefik reads the file by itself; for Caddy, qhost runs `caddy reload` in its container, which makes Caddy read the files again without dropping connections. Both proxies serve the same routes. Your compose files are never changed.
 
 The list shows each route with its domain, where it goes (a service of a stack with its port) and its certificate: Let's Encrypt, or one the proxy makes itself for a host without a public name, which browsers warn about.
 
@@ -15,7 +15,7 @@ The list shows each route with its domain, where it goes (a service of a stack w
 
 Each change asks first, shows the exact `sudo qhost host apply` command and can be undone on Host > Changes. A route to a stack gives that stack's service a network of its own with the proxy, and the proxy joins only the networks of the stacks a route leads to, so apps cannot reach each other through it. The proxy reaches the service as `<service>.<stack>.qhost`. The join takes effect at the next rollout of the stack and of the proxy, not at once.
 
-Below the list, **Found labels** shows the Traefik labels (`traefik.enable` and the rule of each router) that compose files of stacks and running containers carry already, and where each was found. qhost only shows them: it never replaces or changes them, and an existing Traefik is not replaced.
+Below the list, **Found labels** shows the Traefik labels (`traefik.enable` and the rule of each router) and Caddy site labels that compose files of stacks and running containers carry already, and running Caddy containers that qhost did not set up, with the Caddyfile they read as far as the container shows it, and where each was found. qhost only shows them: it never replaces or changes them, and an existing Traefik or Caddy is not replaced.
 
 {reload} reads the page again. The same lists are in `qhost route list`.
 

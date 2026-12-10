@@ -15,6 +15,8 @@ test_recipe_package=qhost-e2e-recipe
 test_stack_image=registry.${domain:-}/demo/app:1.0.0
 # test_traefik_image is the real Traefik image in the registry of the environment (run.sh pushes it, traefik_test_path).
 test_traefik_image=registry.${domain:-}/e2e/traefik:test
+# test_caddy_image is the real Caddy image there (run.sh pushes it, caddy_test_path).
+test_caddy_image=registry.${domain:-}/e2e/caddy:test
 # test_postgres_image is the real PostgreSQL image in the registry of the environment (run.sh pushes it, postgres_test_path).
 test_postgres_image=registry.${domain:-}/${postgres_test_path:-}
 
@@ -69,7 +71,7 @@ release_trust() {
 
 # release_test_recipe adds the test recipes to the release build of the source tree $1: recipes.go with the package
 # of test_recipe_package and the image of test_stack_image, also as the client image of the NetBird recipe, in the directory $2, and the overlay.json of
-# release_trust extended by it, and traefik.go with the image of the Traefik recipe in the registry of the environment. Only the test releases of the end-to-end tests carry them, never a real release.
+# release_trust extended by it, and traefik.go and caddy.go with the images of the proxy recipes in the registry of the environment. Only the test releases of the end-to-end tests carry them, never a real release.
 release_test_recipe() {
 	sed -e "s|^var testPackage string\$|var testPackage = \"$test_recipe_package\"|" \
 		-e "s|^var testImage string\$|var testImage = \"$test_stack_image\"|" \
@@ -80,8 +82,11 @@ release_test_recipe() {
 	grep -q "^var netbirdImage = \"$test_stack_image\"\$" "$2/recipes.go" || fail "cannot set the image of the NetBird recipe in the build of $1"
 	sed "s|^var traefikImage = .*\$|var traefikImage = \"$test_traefik_image\"|" "$1/internal/software/recipes/traefik.go" >"$2/traefik.go"
 	grep -q "^var traefikImage = \"$test_traefik_image\"\$" "$2/traefik.go" || fail "cannot set the image of the Traefik recipe in the build of $1"
-	printf '{"Replace":{"%s":"%s","%s":"%s","%s":"%s"}}' "$1/internal/release/release.go" "$2/release.go" \
-		"$1/internal/software/recipes/recipes.go" "$2/recipes.go" "$1/internal/software/recipes/traefik.go" "$2/traefik.go" >"$2/overlay.json"
+	sed "s|^var caddyImage = .*\$|var caddyImage = \"$test_caddy_image\"|" "$1/internal/software/recipes/caddy.go" >"$2/caddy.go"
+	grep -q "^var caddyImage = \"$test_caddy_image\"\$" "$2/caddy.go" || fail "cannot set the image of the Caddy recipe in the build of $1"
+	printf '{"Replace":{"%s":"%s","%s":"%s","%s":"%s","%s":"%s"}}' "$1/internal/release/release.go" "$2/release.go" \
+		"$1/internal/software/recipes/recipes.go" "$2/recipes.go" "$1/internal/software/recipes/traefik.go" "$2/traefik.go" \
+		"$1/internal/software/recipes/caddy.go" "$2/caddy.go" >"$2/overlay.json"
 }
 
 # release_make builds the release $4 from the source tree $1 with the configuration $2 and the overlay $3 into

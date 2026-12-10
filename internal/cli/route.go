@@ -30,8 +30,8 @@ func init() {
 	})
 }
 
-const routeNote = "A route sends the requests for a domain over HTTPS to one app, through the reverse proxy Traefik that qhost runs as a stack.\n" +
-	"The routes are a list in the stacks repository, with its history in Git, and qhost writes one file for Traefik per route\n" +
+const routeNote = "A route sends the requests for a domain over HTTPS to one app, through the reverse proxy that qhost runs as a stack, Traefik or Caddy, whichever recipe is installed.\n" +
+	"The routes are a list in the stacks repository, with its history in Git, and qhost writes one file for the proxy per route\n" +
 	"from it. A route to a stack gives that stack's service a network of its own with the proxy, and the proxy joins only the\n" +
 	"networks of the stacks a route leads to, so apps cannot reach each other through it. Your compose files are never changed."
 
@@ -53,9 +53,10 @@ func newRouteListCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 		Short: "List the routes from a domain to an app (reads only)",
 		Long: "list prints each route: the domain, the certificate (acme from Let's Encrypt, or internal made by the proxy itself), and\n" +
 			"the target, a service of a stack with its port, or a port on the host. It reads the list in the stacks repository and\n" +
-			"changes nothing. In the table it also lists the Traefik labels (traefik.enable and the rule of each router) that compose\n" +
-			"files of stacks and running containers already carry, as found labels: qhost only shows them and never replaces or\n" +
-			"changes them. It needs no sudo for an administrator of the group qhost.\n\n" + routeNote,
+			"changes nothing. In the table it also lists the Traefik labels (traefik.enable and the rule of each router) and Caddy site\n" +
+			"labels that compose files of stacks and running containers already carry, and running Caddy containers that qhost did not\n" +
+			"set up (with the Caddyfile they read, as far as the container shows it), as found labels: qhost only shows them and never\n" +
+			"replaces or changes them. It needs no sudo for an administrator of the group qhost.\n\n" + routeNote,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			r, err := routeList()
@@ -93,8 +94,9 @@ func newRouteAddCommand(program *cobracli.Program, secrets *redact.Redactor) *co
 	cmd := &cobra.Command{
 		Use:   "add <domain> stack <stack> <service> <port> | add <domain> host <port>",
 		Short: "Add a route from a domain to a service of a stack or to a port on the host (needs root)",
-		Long: "add runs the action route.add of 'qhost host apply' as root: it adds the route to the list, writes the file for Traefik\n" +
-			"in the folder dynamic/ of the proxy stack and lets the deploy service commit both. Traefik reads the file by itself.\n" +
+		Long: "add runs the action route.add of 'qhost host apply' as root: it adds the route to the list, writes the file for the proxy\n" +
+			"in the folder of the proxy stack (dynamic/ for Traefik, routes/ for Caddy) and lets the deploy service commit both. Traefik\n" +
+			"reads the file by itself; for Caddy, qhost runs 'caddy reload' in its container, so Caddy reads the files again.\n" +
 			"The domain is plain ASCII (an international name in its punycode form), no wildcard. --cert acme (the default) gets a\n" +
 			"certificate from Let's Encrypt, which needs the domain to point at this host and port 80 to be reachable; internal\n" +
 			"makes the proxy issue one itself, for a host without a public name.\n" +
@@ -128,7 +130,7 @@ func newRouteRemoveCommand(program *cobracli.Program, secrets *redact.Redactor) 
 		Use:   "remove <domain>",
 		Short: "Remove the route of a domain (needs root)",
 		Long: "remove runs the action route.remove of 'qhost host apply' as root: it removes the route from the list and the file for\n" +
-			"Traefik that qhost wrote for it, and lets the deploy service commit both. When it was the last route to a port on the\n" +
+			"proxy that qhost wrote for it, and lets the deploy service commit both. When it was the last route to a port on the\n" +
 			"host, the ufw rule for the proxy network is deleted. When it was the last route to a stack, the\n" +
 			"proxy leaves the network of that stack at its next rollout. The app and its network stay. It first shows the sentence\n" +
 			"and the exact commands on standard error; without --confirm it stops there with exit code 2. 'qhost host undo' takes\n" +

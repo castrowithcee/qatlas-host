@@ -20,6 +20,7 @@ const (
 	textRtFoundNote      kittui.TextID = "routes.found.note"
 	textRtFoundRule      kittui.TextID = "routes.found.rule"
 	textRtFoundEnable    kittui.TextID = "routes.found.enable"
+	textRtFoundCaddy     kittui.TextID = "routes.found.caddy"
 	textRtInCompose      kittui.TextID = "routes.in.compose"
 	textRtInContainer    kittui.TextID = "routes.in.container"
 	textRtInBoth         kittui.TextID = "routes.in.both"
@@ -70,6 +71,7 @@ func routesEnglish() map[kittui.TextID]string {
 		textRtFoundNote:    "shown only, never changed",
 		textRtFoundRule:    "%s: %s (%s)",
 		textRtFoundEnable:  "%s: traefik.enable=%s, no rule (%s)",
+		textRtFoundCaddy:   "%s: Caddy, %s (%s)",
 		textRtInCompose:    "compose file",
 		textRtInContainer:  "running container %s",
 		textRtInBoth:       "compose file and running container %s",
@@ -129,6 +131,7 @@ func routesGerman() map[kittui.TextID]string {
 		textRtFoundNote:    "nur angezeigt, nie geändert",
 		textRtFoundRule:    "%s: %s (%s)",
 		textRtFoundEnable:  "%s: traefik.enable=%s, keine Regel (%s)",
+		textRtFoundCaddy:   "%s: Caddy, %s (%s)",
 		textRtInCompose:    "Compose-Datei",
 		textRtInContainer:  "laufender Container %s",
 		textRtInBoth:       "Compose-Datei und laufender Container %s",

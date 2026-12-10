@@ -18,7 +18,7 @@ import (
 var routeFoundSource = func(c *cobra.Command, state *notRunning) routefound.Source { return serviceFoundSource{c, state} }
 
 // foundHeading is the line above the labels that were found, in the table of 'route list'.
-const foundHeading = "Found labels: Traefik labels in compose files and running containers. qhost only shows them and never changes them."
+const foundHeading = "Found labels: Traefik and Caddy labels in compose files and running containers, and running Caddy containers that qhost did not set up. qhost only shows them and never changes them."
 
 type serviceFoundSource struct {
 	c     *cobra.Command
