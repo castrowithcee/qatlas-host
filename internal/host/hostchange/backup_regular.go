@@ -62,6 +62,7 @@ func RegisterBackupRunActions(r *Registry, h BackupHost) error {
 		{ID: ActionBackupDisable, Plan: h.planDisable},
 		{ID: ActionBackupSettings, Plan: h.planSettings},
 		{ID: ActionBackupRun, Plan: h.planRun},
+		{ID: ActionBackupAdopt, WantsSecret: true, PreviewSecret: backupPreviewSecret, Plan: h.planAdopt, Inverse: h.inverseAdopt},
 	} {
 		if err := r.Register(d); err != nil {
 			return err
@@ -137,7 +138,16 @@ func (h BackupHost) enableFiles(target, calendar string) ([]backupFile, error) {
 		return nil, err
 	}
 	s.Target = target
-	service, err := h.serviceFile(s)
+	t, err := h.target(s)
+	if err != nil {
+		return nil, err
+	}
+	return h.filesWith(s, t, calendar)
+}
+
+// filesWith makes the service, the timer and the settings for the settings s and their target t.
+func (h BackupHost) filesWith(s backuprun.Settings, t backuptarget.Target, calendar string) ([]backupFile, error) {
+	service, err := h.serviceFile(s, t)
 	if err != nil {
 		return nil, err
 	}
@@ -145,7 +155,7 @@ func (h BackupHost) enableFiles(target, calendar string) ([]backupFile, error) {
 	if err != nil {
 		return nil, err
 	}
-	check, err := h.checkServiceFile(s)
+	check, err := h.checkServiceFile(s, t)
 	if err != nil {
 		return nil, err
 	}

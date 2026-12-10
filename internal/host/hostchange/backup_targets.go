@@ -84,24 +84,15 @@ func planBackupAdd(args []string, secret []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, Argf("%v", err)
 	}
-	keyCred := backuptarget.KeyCredential(name)
-	cmds := []Command{
-		{Argv: []string{"mkdir", "-p", "-m", "0700", backuptarget.CredentialDir}},
-		{Argv: backuptarget.EncryptArgv(keyCred), Secret: []byte(in.Key), SecretLabel: backupKeyLabel},
-	}
 	what := "the key of the backups"
 	if access != nil {
-		cmds = append(cmds, Command{Argv: backuptarget.EncryptArgv(backuptarget.AccessCredential(name)), Secret: access, SecretLabel: backupAccessLabel})
 		what += " and the access to the target"
 	}
-	cmds = append(cmds,
-		Command{Argv: backuptarget.ResticArgv(name, t, "init", "init")},
-		Command{Argv: append([]string{stepBackupTarget, backupTargetSet, name}, t.Args()...), Builtin: true})
 	return Plan{
 		Sentence: fmt.Sprintf("Set up the backup target %s at %s: encrypt %s with systemd-creds into %s, create the restic "+
 			"repository at the target with restic init and add the target to %s. Nothing secret is written in plain text.",
 			name, t.Repository(), what, backuptarget.CredentialDir, backuptarget.FilePath),
-		Commands: cmds,
+		Commands: targetCommands(name, t, in.Key, access, "init", "init"),
 		Redact:   append(in.Secrets(), access),
 		Capture: func(context.Context) (json.RawMessage, error) {
 			if err := refuseTakenTarget(name); err != nil {
@@ -111,6 +102,21 @@ func planBackupAdd(args []string, secret []byte) (Plan, error) {
 		},
 		Check: func(context.Context) error { return checkBackupTarget(name, true) },
 	}, nil
+}
+
+// targetCommands encrypt the key and, where the target needs it, the access of the target name, run restic with the
+// arguments sub against it in the unit of the job and add the target to the list.
+func targetCommands(name string, t backuptarget.Target, key string, access []byte, job string, sub ...string) []Command {
+	cmds := []Command{
+		{Argv: []string{"mkdir", "-p", "-m", "0700", backuptarget.CredentialDir}},
+		{Argv: backuptarget.EncryptArgv(backuptarget.KeyCredential(name)), Secret: []byte(key), SecretLabel: backupKeyLabel},
+	}
+	if access != nil {
+		cmds = append(cmds, Command{Argv: backuptarget.EncryptArgv(backuptarget.AccessCredential(name)), Secret: access, SecretLabel: backupAccessLabel})
+	}
+	return append(cmds,
+		Command{Argv: backuptarget.ResticArgv(name, t, job, sub...)},
+		Command{Argv: append([]string{stepBackupTarget, backupTargetSet, name}, t.Args()...), Builtin: true})
 }
 
 // refuseTakenTarget refuses a name that the list holds or whose credential files exist: an existing credential is

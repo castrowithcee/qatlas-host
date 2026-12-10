@@ -1,7 +1,9 @@
 package backupforeign
 
 import (
+	"path"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -13,29 +15,66 @@ var runPartsName = regexp.MustCompile(`^[A-Za-z0-9_-]+$`)
 // cron finds backup commands in the system crontab, /etc/cron.d, the period folders and the crontab of root. The
 // crontab of root belongs to root alone: a caller without that right gets it listed as unreadable.
 func (d *detector) cron() {
-	d.crontab("etc/crontab", "/etc/crontab", true)
+	d.cronFile("etc/crontab")
 	for _, n := range d.names("etc/cron.d") {
 		if runPartsName.MatchString(n) {
-			d.crontab("etc/cron.d/"+n, "/etc/cron.d/"+n, true)
+			d.cronFile("etc/cron.d/" + n)
 		}
 	}
-	d.crontab("var/spool/cron/crontabs/root", "/var/spool/cron/crontabs/root", false)
-	d.crontab("var/spool/cron/root", "/var/spool/cron/root", false)
+	d.cronFile("var/spool/cron/crontabs/root")
+	d.cronFile("var/spool/cron/root")
 	for _, p := range cronPeriods {
 		for _, n := range d.names("etc/cron." + p) {
 			if runPartsName.MatchString(n) {
-				d.script("etc/cron."+p+"/"+n, "/etc/cron."+p+"/"+n, "@"+p)
+				d.cronFile("etc/cron." + p + "/" + n)
 			}
 		}
 	}
 }
 
-// crontab reads one crontab; withUser tells that its lines have a user field.
-func (d *detector) crontab(rel, shown string, withUser bool) {
-	lines, ok := d.read(rel)
-	if !ok {
+func (d *detector) cronFile(rel string) {
+	if lines, ok := d.read(rel); ok {
+		d.cronLines("/"+rel, lines)
+	}
+}
+
+// IsCronFile reports whether p is one of the cron files that Detect reads.
+func IsCronFile(p string) bool {
+	switch p {
+	case "/etc/crontab", "/var/spool/cron/crontabs/root", "/var/spool/cron/root":
+		return true
+	}
+	dir, name := path.Split(p)
+	return runPartsName.MatchString(name) && (dir == "/etc/cron.d/" || slices.ContainsFunc(cronPeriods, func(period string) bool {
+		return dir == "/etc/cron."+period+"/"
+	}))
+}
+
+// CronLine returns the index of the line of the cron file source whose command is the finding id, or -1. Lines are
+// taken as they are: a command continued over several lines is not found.
+func CronLine(source string, lines []string, id string) int {
+	for i, l := range lines {
+		d := &detector{}
+		d.cronLines(source, []string{l})
+		if slices.ContainsFunc(d.found, func(f Finding) bool { return f.ID == id }) {
+			return i
+		}
+	}
+	return -1
+}
+
+// cronLines reads one cron file: a script of a period folder, the crontab of root, which has no user field, or a
+// crontab of the system, which has one.
+func (d *detector) cronLines(source string, lines []string) {
+	if period, ok := strings.CutPrefix(path.Dir(source), "/etc/cron."); ok && period != "d" {
+		d.script(source, "@"+period, lines)
 		return
 	}
+	d.crontab(source, !strings.HasPrefix(source, "/var/spool/"), lines)
+}
+
+// crontab reads one crontab; withUser tells that its lines have a user field.
+func (d *detector) crontab(shown string, withUser bool, lines []string) {
 	env := map[string]string{}
 	for _, l := range lines {
 		l = strings.TrimSpace(l)
@@ -65,11 +104,7 @@ func (d *detector) crontab(rel, shown string, withUser bool) {
 }
 
 // script reads a script of a period folder; every line that starts a backup tool is one finding.
-func (d *detector) script(rel, shown, schedule string) {
-	lines, ok := d.read(rel)
-	if !ok {
-		return
-	}
+func (d *detector) script(shown, schedule string, lines []string) {
 	env := map[string]string{}
 	for _, l := range lines {
 		l = strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(l), "export "))

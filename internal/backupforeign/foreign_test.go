@@ -193,3 +193,27 @@ func TestPermissionErrorsAreListedAsUnreadable(t *testing.T) {
 		t.Errorf("unreadable: %v", d.unreadable)
 	}
 }
+
+func TestCronLineFindsTheLineOfAFinding(t *testing.T) {
+	root := t.TempDir()
+	script := "#!/bin/sh\nexport RESTIC_REPOSITORY=/srv/r\nrestic backup /etc\n"
+	put(t, root, "etc/cron.daily/backup", script)
+	put(t, root, "var/spool/cron/crontabs/root", "0 1 * * * restic -r /srv/r forget\n")
+	res := Detect(root)
+	for source, want := range map[string]int{"/etc/cron.daily/backup": 2, "/var/spool/cron/crontabs/root": 0} {
+		data, _ := os.ReadFile(filepath.Join(root, source))
+		if got := CronLine(source, strings.Split(string(data), "\n"), find(t, res, source).ID); got != want {
+			t.Errorf("%s: line %d, want %d", source, got, want)
+		}
+	}
+	continued := []string{"restic backup \\", "  /etc"}
+	if got := CronLine("/etc/cron.daily/backup", continued, find(t, res, "/etc/cron.daily/backup").ID); got != -1 {
+		t.Errorf("a continued line was found at %d", got)
+	}
+	for p, want := range map[string]bool{"/etc/crontab": true, "/etc/cron.d/restic": true, "/etc/cron.weekly/b": true,
+		"/etc/cron.d/a.dpkg-old": false, "/etc/cron.d/../shadow": false, "/etc/passwd": false, "/var/spool/cron/crontabs/demo": false} {
+		if IsCronFile(p) != want {
+			t.Errorf("IsCronFile(%s) is not %v", p, want)
+		}
+	}
+}
