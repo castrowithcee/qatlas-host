@@ -31,8 +31,9 @@ rt_diagnose() {
 	log 'scenario: the route does not behave as expected; its diagnosis follows'
 	log "scenario: containers: $(docker exec "$host" docker ps -a --format '{{.Names}} {{.Image}} {{.Status}} {{.Networks}}' 2>&1)"
 	log "scenario: routes: $(as_admin 'qhost route list 2>&1')"
-	log "scenario: files of the proxy: $(docker exec "$host" sh -c 'ls -l /srv/qhost/stacks/traefik /srv/qhost/stacks/traefik/dynamic 2>&1')"
+	log "scenario: files of the proxy: $(docker exec "$host" sh -c 'ls -l /srv/qhost/stacks/traefik /srv/qhost/stacks/traefik/dynamic /srv/qhost/stacks/caddy /srv/qhost/stacks/caddy/routes 2>&1')"
 	log "scenario: log of the proxy: $(docker exec "$host" docker logs --tail 40 "$(rt_containers traefik | head -n 1)" 2>&1)"
+	log "scenario: log of Caddy: $(docker exec "$host" docker logs --tail 40 caddy-caddy-1 2>&1)"
 	log "scenario: journal of the deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 40 --no-pager 2>&1)"
 }
 

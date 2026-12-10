@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/routes"
@@ -60,8 +61,10 @@ func installedProxies() []proxy {
 
 // caddyReload runs "caddy reload" in the container of the Caddy stack, which makes Caddy read its Caddyfile and the
 // files in routes/ again without dropping connections. A stack that is not running needs none: it reads them when it
-// starts. A run of the stack can stop or replace the container between the check and the reload; a container that is
-// gone then is no failure either, since the one that starts reads the files. Tests replace it.
+// starts. The run of the stack that the commit of the routes starts can stop the container, for a backup of its data,
+// and start it again, so the container can be in the middle of stopping when it is asked ("cannot exec in a stopped
+// state") while Docker still lists it as running. A failed reload is therefore tried again until the container runs and reloads, or
+// is not running. Tests replace it.
 var caddyReload = func(ctx context.Context, stackDir string) error {
 	run := func(args ...string) (string, error) {
 		cmd := exec.CommandContext(ctx, "docker", append([]string{"compose", "--project-directory", stackDir}, args...)...)
@@ -69,26 +72,34 @@ var caddyReload = func(ctx context.Context, stackDir string) error {
 		out, err := cmd.CombinedOutput()
 		return strings.TrimSpace(string(out)), err
 	}
-	running := func() (string, error) {
-		out, err := run("ps", "--status", "running", "-q", "caddy")
+	for attempt := 0; ; attempt++ {
+		id, err := run("ps", "--status", "running", "-q", "caddy")
 		if err != nil {
-			return "", fmt.Errorf("cannot ask Docker whether Caddy runs: %v: %s", err, out)
+			return fmt.Errorf("cannot ask Docker whether Caddy runs: %v: %s", err, id)
 		}
-		return out, nil
+		if id == "" {
+			return nil
+		}
+		out, err := run("exec", "-T", "caddy", "caddy", "reload", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile")
+		if err == nil {
+			return nil
+		}
+		if attempt == caddyReloadTries {
+			return fmt.Errorf("caddy reload failed: %v: %s", err, out)
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(caddyReloadWait):
+		}
 	}
-	id, err := running()
-	if err != nil || id == "" {
-		return err
-	}
-	out, err := run("exec", "-T", "caddy", "caddy", "reload", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile")
-	if err == nil {
-		return nil
-	}
-	if now, _ := running(); now != id {
-		return nil
-	}
-	return fmt.Errorf("caddy reload failed: %v: %s", err, out)
 }
+
+// caddyReloadTries and caddyReloadWait bound how long a reload waits for a container that is being stopped or started.
+const (
+	caddyReloadTries = 10
+	caddyReloadWait  = 2 * time.Second
+)
 
 func reloadCaddy(ctx context.Context, stackDir string) error { return caddyReload(ctx, stackDir) }
 
