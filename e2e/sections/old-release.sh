@@ -529,7 +529,7 @@ or_notify_host() {
 		printf '%s\n' "$out" | grep -q "^$name " || fail "the host has no channel $name after the update: $out"
 	done
 	printf '%s\n' "$out" | grep '^oldhook ' | grep -q 'failed' || fail "the channel oldhook of the host lost failed: $out"
-	for ev in backup-failed backup-done security-alert security-finding; do
+	for ev in backup-failed backup-done backup-check-failed security-alert security-finding; do
 		printf '%s\n' "$out" | grep '^oldall ' | grep -q -- "$ev" || fail "the channel oldall of the host, which had every event, has no $ev after the update: $out"
 		if printf '%s\n' "$out" | grep '^oldhook ' | grep -q -- "$ev"; then fail "the channel oldhook of the host, which chose failed, got $ev: $out"; fi
 	done
