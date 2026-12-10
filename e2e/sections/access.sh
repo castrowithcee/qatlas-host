@@ -153,6 +153,8 @@ scenario_grant_proposal() {
 	out=$(as_admin "sudo qhost --agent grant remove $grant_id --yes 2>&1 </dev/null") && fail "grant remove with --agent as root succeeded: $out"
 	printf '%s' "$out" | grep -q -- '--kind grant-remove' || fail "the refusal does not name the kind grant-remove: $out"
 	as_admin "rm -rf $gp_dir"
+	# scenario_grants made e2e-grantee an administrator with sudo
+	docker exec "$host" sh -c 'id e2e-grantee >/dev/null 2>&1 && userdel -r e2e-grantee; true'
 	log "scenario: $gp_id was approved as the grant $grant_id and e2e-grantee restarted demo-stack without sudo until its removal was approved"
 }
 
