@@ -1,0 +1,81 @@
+package cli
+
+import (
+	"fmt"
+	"strings"
+	"time"
+
+	"github.com/spf13/cobra"
+
+	"github.com/castrowithcee/qatlas-kit/cli"
+	"github.com/castrowithcee/qatlas-kit/cobracli"
+	"github.com/castrowithcee/qatlas-kit/output"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
+)
+
+const backupDumpsLong = "dumps asks every deploy service of the host, the one of the system engine and the instance of each rootless\n" +
+	"engine, to dump the databases of its stacks now, while they run. A deploy service knows a database by the image\n" +
+	"of its container: PostgreSQL (pg_dumpall), MariaDB and MySQL (mariadb-dump or mysqldump --all-databases\n" +
+	"--single-transaction), MongoDB (mongodump --archive) and Redis (BGSAVE and a copy of its file), in the official\n" +
+	"images, those of Bitnami and common images built on them. It runs the dump tool inside the container with the\n" +
+	"environment of the container, which is where the tool finds the password; no password is an argument or reaches\n" +
+	"a log. Each deploy service keeps the last dump of each database in the folder dumps of its state folder, a\n" +
+	"folder per stack, readable by the service only, with result.json of the run; the regular backup saves it with\n" +
+	"the state of qhost. The service of the regular backup runs this command as root before every backup; a dump that\n" +
+	"fails does not stop the backup, which then saves the files of that database as they are. The command needs\n" +
+	"root, lists every database with its state and ends with an error when a dump failed or a deploy service could\n" +
+	"not be asked."
+
+func newBackupDumpsCommand(program *cobracli.Program) *cobra.Command {
+	return &cobra.Command{
+		Use:   "dumps",
+		Short: "Dump the databases of the stacks of every deploy service now, without stopping them (needs root)",
+		Long:  backupDumpsLong,
+		Args:  cobra.NoArgs,
+		RunE: func(c *cobra.Command, _ []string) error {
+			if err := requireRoot("backup dumps"); err != nil {
+				return err
+			}
+			targets, err := folders.engineTargets()
+			if err != nil {
+				return err
+			}
+			replies := askEach[control.BackupDumpsResult](c.Context(), control.BackupDumpsTimeout+time.Minute, targets,
+				control.BackupDumpsCommand, nil)
+			rows, failed := dumpRows(c, replies)
+			if err := output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
+				Columns: []string{"engine", "stack", "service", "kind", "state", "size", "file", "error"}, Rows: rows}); err != nil {
+				return err
+			}
+			if len(failed) > 0 {
+				return &cli.Failure{Code: output.CodeRuntime, Message: "no dump of " + strings.Join(failed, ", ") +
+					"; the backup saves the files of those databases as they are",
+					NextStep: "Read the error of each one above and the log of the deploy service, fix the cause and run the command again."}
+			}
+			return nil
+		},
+	}
+}
+
+// dumpRows lists every dump of every deploy service that answered and names what failed: a dump as stack/service
+// of its engine, a deploy service that could not be asked by its engine.
+func dumpRows(c *cobra.Command, replies []engineReply[control.BackupDumpsResult]) (rows []output.Row, failed []string) {
+	rows = []output.Row{}
+	for _, r := range replies {
+		if r.err != nil {
+			_, _ = fmt.Fprintf(c.ErrOrStderr(), "warning: the deploy service of the %s engine could not be asked (%s); "+
+				"its databases are not dumped\n", r.target.id(), briefReason(r.err))
+			failed = append(failed, "the databases of the "+r.target.id()+" engine")
+			continue
+		}
+		for _, d := range r.value.Dumps {
+			rows = append(rows, output.Row{"engine": r.target.id(), "stack": d.Stack, "service": d.Service, "kind": d.Kind,
+				"state": d.State, "size": d.Size, "file": d.File, "error": d.Error})
+			if d.State == control.DumpFailed {
+				failed = append(failed, d.Stack+"/"+d.Service+" ("+r.target.id()+")")
+			}
+		}
+	}
+	return rows, failed
+}

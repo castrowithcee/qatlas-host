@@ -24,7 +24,9 @@ var backupEnableLong = "enable runs the action backup.enable as root: it switche
 	"target too. The system runs each backup: restic as root in a sandbox that reads every file, writes only its cache\n" +
 	backuprun.CacheDir + ", its result " + backuprun.ResultPath + " and, for a folder on the host, the folder of the target, and reaches only the target, with the key and\n" +
 	"the access of the target through LoadCredentialEncrypted=. It waits for its turn among the heavy tasks of the host\n" +
-	"(" + backuprun.HeavyTurn + "), saves the list of the installed packages, a consistent copy of the history\n" +
+	"(" + backuprun.HeavyTurn + "), lets every deploy service dump the databases of its stacks ('qhost backup dumps', the one\n" +
+	"step that runs qhost, as root outside the sandbox; a failed dump does not stop the backup), saves the list of the\n" +
+	"installed packages, a consistent copy of the history\n" +
 	"database of the host service and the scope, and then removes the snapshots beyond the retention with restic\n" +
 	"forget --prune. The scope is /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes and the state of qhost\n" +
 	"(/var/lib/qhost, /var/lib/qhost-deploy*, /var/lib/qhost-host/journal); the machine key of the vault, the backups\n" +
@@ -54,7 +56,8 @@ func newBackupRegularCommands(program *cobracli.Program, state *notRunning, secr
 			"the background; its result appears in " + backuprun.ResultPath + ". The regular backup must be switched on.",
 		Args: cobra.NoArgs,
 	}, func([]string) ([]string, error) { return []string{hostchange.ActionBackupRun}, nil })
-	return append([]*cobra.Command{enable, disable, run, newBackupSettingsCommand(program, secrets)}, newBackupReadCommands(program, state)...)
+	return append([]*cobra.Command{enable, disable, run, newBackupSettingsCommand(program, secrets), newBackupDumpsCommand(program)},
+		newBackupReadCommands(program, state)...)
 }
 
 // backupChangeCommand makes cmd run the action whose arguments args builds, as root, like 'host apply'.

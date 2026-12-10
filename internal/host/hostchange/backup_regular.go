@@ -99,8 +99,9 @@ func (h BackupHost) planEnable(args []string, _ []byte) (Plan, error) {
 		Sentence: fmt.Sprintf("Switch on the regular backup of the host to the backup target %s at %s (systemd time): write the "+
 			"service %s and the timer %s and start the timer. The system then runs restic as root in a sandbox that reads "+
 			"everything, writes only its cache, its result %s and, for a folder on the host, the folder of the target, and reaches only the target; qhost does not run the backup. "+
+			"Only before it, %s runs as root outside the sandbox and lets every deploy service dump the databases of its stacks; a failed dump does not stop the backup. "+
 			"The choice of the target is kept in %s.", target, calendar, backuprun.ServicePath, backuprun.TimerPath,
-			backuprun.ResultPath, backuprun.SettingsPath),
+			backuprun.ResultPath, strings.Join(backuprun.DumpsCommand, " "), backuprun.SettingsPath),
 		Commands:      h.enableCommands(h.preview(backuprun.ServicePath, backuprun.TimerPath, backuprun.SettingsPath)),
 		NotReversible: "it is switched off again with " + ActionBackupDisable,
 		Capture: func(context.Context) (json.RawMessage, error) {

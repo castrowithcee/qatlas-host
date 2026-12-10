@@ -91,6 +91,15 @@ Example:
 Example:
   sudo qhost backup settings --exclude '/home/*/Downloads' --confirm`,
 
+	"backup dumps": `dumps lets every deploy service dump the databases of its stacks now, while they run.
+
+- It knows PostgreSQL, MariaDB, MySQL, MongoDB and Redis by the image and runs their dump tool in the container.
+- The password comes from the environment of the container, never from an argument; the last dump of each database stays in the state of the deploy service.
+- The regular backup runs it as root before each run; a failed dump does not stop the backup.
+
+Example:
+  sudo qhost backup dumps`,
+
 	"backup status": `status shows whether the regular backup is on, its target and schedule and the result of its last run.
 
 - It reads through the host service, without sudo: when the last run ended, how long it took, size, new data, the failed step and the error.
