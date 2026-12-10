@@ -1,9 +1,12 @@
 package firewall
 
 import (
+	"slices"
 	"strings"
 	"testing"
 	"testing/fstest"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
 
 // firewalldHost is a host that firewalld leads, with the default zone public: ssh as a service, port 80 and the
@@ -124,19 +127,82 @@ func TestFirewalldRichRules(t *testing.T) {
 	}
 }
 
-func TestFirewalldDoesNotCoverContainerPorts(t *testing.T) {
+// containersHost is a firewalld host with Docker and the unit of the firewall for containers set up as the state
+// says: "" is no unit, "foreign" one of another content, "inactive" one systemd does not run, "on" one that runs with
+// the ports 8080/tcp released.
+func containersHost(root bool, state string) *fake {
+	f := firewalldHost(root)
+	f.files["etc/docker/daemon.json"] = &fstest.MapFile{Data: []byte("{}")}
+	unit := "etc/systemd/system/" + hostfirewall.ContainerUnit
+	switch state {
+	case "foreign":
+		f.files[unit] = &fstest.MapFile{Data: []byte("[Unit]\nDescription=other\n")}
+	case "inactive", "on":
+		f.files[unit] = &fstest.MapFile{Data: []byte(hostfirewall.ContainerUnitContent)}
+		f.files["etc/qhost/firewall-containers.nft"] = &fstest.MapFile{Data: hostfirewall.ContainerTableContent([]hostfirewall.OpenPort{{Port: 8080, Protocol: "tcp"}})}
+		f.out["systemctl is-active "+hostfirewall.ContainerUnit] = map[string]string{"on": "active\n", "inactive": "failed\n"}[state]
+		f.out["nft list tables"] = "table inet qhost\n"
+	}
+	return f
+}
+
+func TestFirewalldContainersNotSetUpOrForeignLetDockerPass(t *testing.T) {
+	for _, tc := range []struct{ state, want, note string }{
+		{"", ContainersOff, "past firewalld"},
+		{"foreign", ContainersForeign, "did not write"},
+	} {
+		for _, root := range []bool{true, false} {
+			r := Read(t.Context(), containersHost(root, tc.state).env(), web())
+			if r.ContainerFirewall != tc.want {
+				t.Errorf("%q root %v: container firewall %q", tc.state, root, r.ContainerFirewall)
+			}
+			if p := find(t, r, "tcp", "0.0.0.0", 8080); !strings.Contains(p.ReachNote, tc.note) {
+				t.Errorf("%q root %v: %+v", tc.state, root, p)
+			}
+			if p := find(t, r, "tcp", "127.0.0.1", 15432); p.Reach != ReachLocal {
+				t.Errorf("%q root %v: loopback %+v", tc.state, root, p)
+			}
+			if slices.ContainsFunc(r.Items, func(n Note) bool { return n.Code == NoteContainersInactive }) {
+				t.Errorf("%q root %v: notes %v", tc.state, root, r.Items)
+			}
+		}
+	}
+}
+
+func TestFirewalldContainersOnFiltersByTheReleasedPorts(t *testing.T) {
 	for _, root := range []bool{true, false} {
-		f := firewalldHost(root)
-		f.files["etc/docker/daemon.json"] = &fstest.MapFile{Data: []byte("{}")}
+		f := containersHost(root, "on")
+		f.files["etc/qhost/firewall-containers.nft"] = &fstest.MapFile{Data: hostfirewall.ContainerTableContent([]hostfirewall.OpenPort{{Port: 8080, Protocol: "tcp"}})}
 		r := Read(t.Context(), f.env(), web())
-		if r.ContainerFirewall != ContainersUnmanaged {
-			t.Errorf("root %v: container firewall %q", root, r.ContainerFirewall)
+		if r.ContainerFirewall != ContainersOn {
+			t.Fatalf("root %v: container firewall %q", root, r.ContainerFirewall)
+		}
+		if p := find(t, r, "tcp", "0.0.0.0", 8080); p.Reach != ReachOpen || !strings.Contains(p.ReachNote, "lets it through") {
+			t.Errorf("root %v: released %+v", root, p)
+		}
+		f.files["etc/qhost/firewall-containers.nft"] = &fstest.MapFile{Data: hostfirewall.ContainerTableContent(nil)}
+		if p := find(t, Read(t.Context(), f.env(), web()), "tcp", "0.0.0.0", 8080); p.Reach != ReachBlocked {
+			t.Errorf("root %v: not released %+v", root, p)
+		}
+		delete(f.files, "etc/qhost/firewall-containers.nft")
+		if p := find(t, Read(t.Context(), f.env(), web()), "tcp", "0.0.0.0", 8080); p.Reach != ReachUnknown {
+			t.Errorf("root %v: unreadable file %+v", root, p)
+		}
+	}
+}
+
+func TestFirewalldContainersSetUpButNotLoadedIsAFinding(t *testing.T) {
+	// Without root systemd tells it; with root nft does as well, when the unit still shows active.
+	f := containersHost(false, "inactive")
+	g := containersHost(true, "on")
+	g.out["nft list tables"] = "table inet other\n"
+	for name, h := range map[string]*fake{"unit not active": f, "table not listed": g} {
+		r := Read(t.Context(), h.env(), web())
+		if r.ContainerFirewall != ContainersInactive || !slices.ContainsFunc(r.Items, func(n Note) bool { return n.Code == NoteContainersInactive }) {
+			t.Errorf("%s: %q %v", name, r.ContainerFirewall, r.Items)
 		}
 		if p := find(t, r, "tcp", "0.0.0.0", 8080); p.Reach != ReachOpen || !strings.Contains(p.ReachNote, "past firewalld") {
-			t.Errorf("root %v: %+v", root, p)
-		}
-		if p := find(t, r, "tcp", "127.0.0.1", 15432); p.Reach != ReachLocal {
-			t.Errorf("root %v: loopback %+v", root, p)
+			t.Errorf("%s: %+v", name, p)
 		}
 	}
 }

@@ -19,7 +19,7 @@ func TestNotesCarryAFixedCodeAndTheEnglishText(t *testing.T) {
 
 func TestEveryNoteCodeHasText(t *testing.T) {
 	for _, c := range []string{NotePlesk, NoteUFWOff, NoteNoneNoRoot, NoteHandLoaded, NoteNone, NoteNeedsRoot, NoteUnsupported, NoteRulesFailed,
-		NoteNoServices, NoteNoDeploy, NoteEngineFailed, NotePortsFailed, NoteBareEngines} {
+		NoteNoServices, NoteNoDeploy, NoteEngineFailed, NotePortsFailed, NoteBareEngines, NoteContainersInactive} {
 		if noteText[c] == "" {
 			t.Errorf("note %q has no text", c)
 		}

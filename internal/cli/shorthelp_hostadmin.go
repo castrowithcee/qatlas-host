@@ -51,7 +51,7 @@ Example:
 
 	"host firewall": `firewall shows which firewall leads the host and which ports can be reached from outside, and changes nothing.
 
-- The firewall is ufw, firewalld, nftables, iptables, the one of Plesk, or none. It also says whether qhost can lead it (ufw) or only assesses it; a firewall that Plesk leads is foreign and is not changed.
+- The firewall is ufw, firewalld, nftables, iptables, the one of Plesk, or none. It also says whether qhost can lead it (ufw, firewalld) or only assesses it; a firewall that Plesk leads is foreign and is not changed.
 - The ports are the ones the host listens on and the ones Docker publishes, each with protocol, address, origin (a service of the host, or a container with its engine) and whether the firewall lets it through: open, blocked, limited, local or unknown.
 - The rules of the firewall need root. Without root the command shows what can be seen without them, says so, and reports every port that is not on the host itself as unknown. Docker publishes ports in front of the input rules of the firewall.
 
