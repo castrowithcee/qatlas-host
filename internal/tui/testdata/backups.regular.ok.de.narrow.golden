@@ -4,7 +4,7 @@
 ────────────────────────────────────────────────────────────────────────────────
                          [ D ausschalten ] [ B jetzt sichern ] [ E einschalten ]
 ╭─ Regelmäßiges Backup ──────────────────────────────────────── eingeschaltet ─╮
-│ Ziel: disk                                                                   │
+│ Ziel: disk (restic)                                                          │
 │ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                       │
 │ Letzter Lauf: gut beendet um 2026-03-04 01:00, Dauer 12m34s, gelesen 48.0    │
 │ GiB, davon neue Daten 312.0 MiB                                              │

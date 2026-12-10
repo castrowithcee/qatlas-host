@@ -1,9 +1,6 @@
 package backuptarget
 
-import (
-	"strconv"
-	"strings"
-)
+import "strconv"
 
 const (
 	// CredentialDir holds the encrypted credentials of the targets, as systemd looks for them; root only, 0700.
@@ -48,9 +45,6 @@ func unitRun(name, job string, t Target, key bool) ([]string, string) {
 	for _, c := range creds {
 		argv = append(argv, "--property=LoadCredentialEncrypted="+c)
 	}
-	for _, e := range ResticEnv(name, t, dir) {
-		argv = append(argv, "--setenv="+e)
-	}
 	return argv, dir
 }
 
@@ -58,7 +52,7 @@ func unitRun(name, job string, t Target, key bool) ([]string, string) {
 // the unit only.
 func CredentialFolder(unit string) string { return unitCredentialRoot + unit + "/" }
 
-// LoadCredentials are the values of LoadCredentialEncrypted= that a unit running restic against the target needs:
+// LoadCredentials are the values of LoadCredentialEncrypted= that a unit running the tool against the target needs:
 // the key of the backups first, then the access where the target needs one.
 func LoadCredentials(name string, t Target) []string {
 	creds := []string{KeyCredential(name)}
@@ -71,44 +65,18 @@ func LoadCredentials(name string, t Target) []string {
 	return creds
 }
 
-// ResticEnv is the environment restic needs for the target with the credentials in the folder dir: S3 takes the
-// access key from the credentials file the environment names.
-func ResticEnv(name string, t Target, dir string) []string {
-	if t.Kind == KindS3 {
-		return []string{"AWS_SHARED_CREDENTIALS_FILE=" + dir + AccessCredential(name)}
-	}
-	return nil
-}
-
-// ResticArgv runs restic with the arguments sub against the target, in the unit of the job, without a cache.
-func ResticArgv(name string, t Target, job string, sub ...string) []string {
+// UnitArgv runs the command that op makes of the repository of the target in the transient unit of the job, without
+// a cache; borg keeps its cache in the private /tmp of the unit, which goes with it.
+func UnitArgv(name string, t Target, job string, op func(Repo) []string) []string {
 	argv, dir := unitRun(name, job, t, true)
-	argv = append(argv, "--")
-	argv = append(argv, Restic(name, t, dir, "")...)
-	return append(argv, sub...)
-}
-
-// Restic is restic against the target with the credentials in the folder dir, with its cache in cacheDir or, when
-// that is empty, without a cache. restic reads the key from its password file and a REST server with a user from
-// its repository file; SFTP logs in through an ssh command with the private key or, for a password, through
-// sshpass, which reads it from its file.
-func Restic(name string, t Target, dir, cacheDir string) []string {
-	argv := []string{"restic", "--no-cache"}
-	if cacheDir != "" {
-		argv = []string{"restic", "--cache-dir", cacheDir}
+	r := Repo{Name: name, Target: t, Dir: dir}
+	for _, e := range r.Env() {
+		argv = append(argv, "--setenv="+e)
 	}
-	argv = append(argv, "--password-file", dir+KeyCredential(name))
-	if t.Kind == KindREST && t.User != "" {
-		argv = append(argv, "--repository-file", dir+AccessCredential(name))
-	} else {
-		argv = append(argv, "--repo", t.Repository())
+	if t.Program() == ToolBorg {
+		argv = append(argv, "--property=PrivateTmp=yes")
 	}
-	if t.Kind == KindSFTP {
-		ssh := append(sshpass(t, dir+AccessCredential(name)), "ssh", "-p", strconv.Itoa(t.Port))
-		ssh = append(append(ssh, sshOptions(t, dir+AccessCredential(name))...), t.User+"@"+t.Host, "-s", "sftp")
-		argv = append(argv, "--option", "sftp.command="+strings.Join(ssh, " "))
-	}
-	return argv
+	return append(append(argv, "--"), op(r)...)
 }
 
 // SpaceArgv shows the free space at the target: df for a local folder, the df of sftp on an SFTP server. S3 and a

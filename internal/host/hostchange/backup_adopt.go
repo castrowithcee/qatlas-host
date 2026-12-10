@@ -118,7 +118,7 @@ func (h BackupHost) planAdopt(args []string, secret []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, Argf("%v", err)
 	}
-	setup := targetCommands(a.name, a.target, in.Key, access, "adopt", "cat", "config")
+	setup := targetCommands(a.name, a.target, in.Key, access, "adopt", backuptarget.Repo.Open)
 	commands := func(files []backupFile) []Command {
 		return slices.Concat(setup, h.enableCommands(files), a.offCommands())
 	}

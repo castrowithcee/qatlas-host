@@ -2,11 +2,14 @@ package cli
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 )
 
 func fakeBackup(res control.HostBackupResult) fakeHandlers {
@@ -29,6 +32,24 @@ func TestBackupStatusShowsTargetScheduleAndTheLastResult(t *testing.T) {
 	}
 	if code != 0 || errOut != "" || strings.Contains(out, `"schedule":""`) {
 		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+}
+
+func TestBackupStatusNamesTheToolOfTheTarget(t *testing.T) {
+	useHostFixture(t, 1000)
+	path := filepath.Join(t.TempDir(), "backup.json")
+	old := backupTargetsFile
+	backupTargetsFile = func() string { return path }
+	t.Cleanup(func() { backupTargetsFile = old })
+	box := backuptarget.Target{Kind: backuptarget.KindLocal, Path: "/srv/borg", Tool: backuptarget.ToolBorg}
+	data, _ := backuptarget.NewState().With("box", &box).Marshal()
+	if err := os.WriteFile(path, data, 0o640); err != nil {
+		t.Fatal(err)
+	}
+	startFakeService(t, fakeHandlers{})
+	startFakeHostService(t, fakeBackup(control.HostBackupResult{Enabled: true, Target: "box"}))
+	if code, out, _ := run(t, "backup", "status", "--output", "json"); code != 0 || !strings.Contains(out, `"tool":"borg"`) {
+		t.Errorf("code %d, out %q", code, out)
 	}
 }
 

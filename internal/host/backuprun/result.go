@@ -31,7 +31,7 @@ type Result struct {
 	ServiceResult, ExitStatus string
 	// FailedStep is the step that failed: packages, metrics, include, backup or forget; empty when none did.
 	FailedStep string
-	// Summary is what restic reported about the snapshot; nil when the backup made none.
+	// Summary is what the tool reported about the snapshot; nil when the backup made none.
 	Summary *Summary
 	// Error is the end of the errors of the failed step, as one line of printable characters.
 	Error string
@@ -41,7 +41,8 @@ type Result struct {
 }
 
 // Summary is the summary restic backup --json prints. The size of the run is TotalBytesProcessed, the new data
-// DataAdded.
+// DataAdded. borg create --json reports no new, changed and unmodified files; parseSummary takes its archive ID,
+// duration, original size and deduplicated size.
 type Summary struct {
 	SnapshotID          string  `json:"snapshot_id"`
 	FilesNew            int64   `json:"files_new"`
@@ -112,9 +113,33 @@ var resultKeys = map[string]func(r *Result, v string) error{
 		if v == "" {
 			return nil
 		}
-		r.Summary = &Summary{}
-		return json.Unmarshal([]byte(v), r.Summary)
+		var err error
+		r.Summary, err = parseSummary(v)
+		return err
 	},
+}
+
+// parseSummary reads the summary of restic or the JSON of borg create, told apart by the field archive of borg.
+func parseSummary(v string) (*Summary, error) {
+	var s struct {
+		Summary
+		Archive *struct {
+			ID       string  `json:"id"`
+			Duration float64 `json:"duration"`
+			Stats    struct {
+				OriginalSize     int64 `json:"original_size"`
+				DeduplicatedSize int64 `json:"deduplicated_size"`
+			} `json:"stats"`
+		} `json:"archive"`
+	}
+	if err := json.Unmarshal([]byte(v), &s); err != nil {
+		return nil, err
+	}
+	if a := s.Archive; a != nil {
+		return &Summary{SnapshotID: a.ID, DataAdded: a.Stats.DeduplicatedSize, TotalBytesProcessed: a.Stats.OriginalSize,
+			TotalDuration: a.Duration}, nil
+	}
+	return &s.Summary, nil
 }
 
 func unixTime(t *time.Time, v string) error {

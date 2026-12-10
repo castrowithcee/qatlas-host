@@ -23,7 +23,7 @@ const machineKey = "/var/lib/qhost-host/vault/machine-key"
 // FixedExclude is left out of every regular backup, whatever a person adds: the machine key of the vault, which
 // must not leave the host next to the vault it opens, the backups of the stacks before an update, which stay local,
 // the live history database, of which a consistent copy is saved, and the caches of the users. Folders marked
-// with a CACHEDIR.TAG are left out as well (restic --exclude-caches).
+// with a CACHEDIR.TAG are left out as well (--exclude-caches).
 var FixedExclude = []string{
 	machineKey,
 	"/var/lib/qhost-deploy*/backups",

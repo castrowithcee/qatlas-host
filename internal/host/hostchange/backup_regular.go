@@ -98,11 +98,11 @@ func (h BackupHost) planEnable(args []string, _ []byte) (Plan, error) {
 	var files []backupFile
 	return Plan{
 		Sentence: fmt.Sprintf("Switch on the regular backup of the host to the backup target %s at %s (systemd time): write the "+
-			"service %s and the timer %s and start the timer. The system then runs restic as root in a sandbox that reads "+
+			"service %s and the timer %s and start the timer. The system then runs the tool of the target, restic or borg, as root in a sandbox that reads "+
 			"everything, writes only its cache, its result %s and, for a folder on the host, the folder of the target, and reaches only the target; qhost does not run the backup. "+
 			"Only before it, %s runs as root outside the sandbox and lets every deploy service dump the databases of its stacks; a failed dump does not stop the backup. "+
 			"Once a week, never beside a backup, a second service %s with the timer %s checks the backups: it reads a part of the "+
-			"data from the target, restores a few random files of the last snapshot into a private folder, verifies them and "+
+			"data from the target (borg checks all of it where it lies), restores a few random files of the last snapshot into a private folder, verifies them and "+
 			"deletes them, in a sandbox that writes only its own folders and its result %s. "+
 			"The choice of the target is kept in %s.", target, calendar, backuprun.ServicePath, backuprun.TimerPath,
 			backuprun.ResultPath, strings.Join(backuprun.DumpsCommand, " "), backuprun.CheckServicePath, backuprun.CheckTimerPath, backuprun.CheckResultPath, backuprun.SettingsPath),
@@ -199,7 +199,7 @@ func (h BackupHost) planRun(args []string, _ []byte) (Plan, error) {
 	}
 	return Plan{
 		Sentence: fmt.Sprintf("Start the regular backup of the host now, out of its place: systemd starts %s, which waits for "+
-			"its turn among the heavy tasks of the host, saves the scope with restic and then removes the snapshots beyond "+
+			"its turn among the heavy tasks of the host, saves the scope with the tool of the target and then removes the snapshots beyond "+
 			"the retention. It runs in the background; its result appears in %s.", backuprun.ServiceUnit, backuprun.ResultPath),
 		Commands:      []Command{{Argv: []string{"systemctl", "start", "--no-block", "--", backuprun.ServiceUnit}}},
 		NotReversible: "a backup that started adds a snapshot and removes the snapshots beyond the retention",

@@ -177,7 +177,7 @@ func TestAccessContentHoldsTheSecretInTheFormItsReaderExpects(t *testing.T) {
 
 func TestResticRunsInAUnitThatReadsTheSecretsFromItsCredentialFolder(t *testing.T) {
 	sftpKey, _ := ParseArgs("sftp", []string{"host=backup.example.org", "port=23", "user=u100", "auth=key", "path=backups"})
-	got := ResticArgv("offsite", sftpKey, "init", "init")
+	got := UnitArgv("offsite", sftpKey, "init", Repo.Init)
 	dir := "/run/credentials/qhost-backup-offsite-init.service/"
 	want := []string{"systemd-run", "--quiet", "--pipe", "--wait", "--collect", "--unit=qhost-backup-offsite-init",
 		"--property=LoadCredentialEncrypted=qhost-backup-offsite.key:/etc/credstore.encrypted/qhost-backup-offsite.key",
@@ -191,19 +191,19 @@ func TestResticRunsInAUnitThatReadsTheSecretsFromItsCredentialFolder(t *testing.
 	}
 
 	s3, _ := ParseArgs("s3", []string{"endpoint=https://s3.example.com", "bucket=demo-backups"})
-	got = ResticArgv("cloud", s3, "check", "cat", "config")
+	got = UnitArgv("cloud", s3, "check", Repo.Open)
 	if !slices.Contains(got, "--setenv=AWS_SHARED_CREDENTIALS_FILE=/run/credentials/qhost-backup-cloud-check.service/qhost-backup-cloud.access") ||
 		!slices.Contains(got, "s3:https://s3.example.com/demo-backups") {
 		t.Fatalf("s3: %q", got)
 	}
 	rest, _ := ParseArgs("rest", []string{"url=https://rest.example.net/", "user=demo"})
-	got = ResticArgv("rest", rest, "check", "cat", "config")
+	got = UnitArgv("rest", rest, "check", Repo.Open)
 	if i := slices.Index(got, "--repository-file"); i < 0 || got[i+1] != "/run/credentials/qhost-backup-rest-check.service/qhost-backup-rest.access" ||
 		slices.Contains(got, "--repo") {
 		t.Fatalf("rest: %q", got)
 	}
 	local, _ := ParseArgs("local", []string{"path=/srv/backup"})
-	got = ResticArgv("disk", local, "init", "init")
+	got = UnitArgv("disk", local, "init", Repo.Init)
 	if slices.ContainsFunc(got, func(a string) bool { return strings.Contains(a, ".access") }) || !slices.Contains(got, "/srv/backup") {
 		t.Fatalf("local: %q", got)
 	}

@@ -23,10 +23,10 @@ import (
 // backupTargetsFile is the list of the backup targets; tests replace it.
 var backupTargetsFile = func() string { return backuptarget.FilePath }
 
-const backupLong = "The backups of the host go to targets off the host with restic. A target is a folder on the host or an extra disk,\n" +
-	"an SFTP server, an S3 bucket or a restic REST server. Its list holds no secret and is the file " + backuptarget.FilePath + "\n" +
+const backupLong = "The backups of the host go to targets off the host with restic or, for a folder or an SSH server, borg. A target\n" +
+	"is a folder on the host or an extra disk, an SFTP server, an S3 bucket or a restic REST server. Its list holds no secret and is the file " + backuptarget.FilePath + "\n" +
 	"(root:qhost, 0640). The key of the backups and the access to the target are encrypted with systemd-creds below\n" +
-	backuptarget.CredentialDir + " and are never written in plain text; restic runs in a transient systemd unit that\n" +
+	backuptarget.CredentialDir + " and are never written in plain text; the tool runs in a transient systemd unit that\n" +
 	"decrypts them into its private credential folder in memory. Setting up a target shows its key once and sets up\n" +
 	"nothing until you confirm that you saved it: without the key the backups cannot be read once the host is lost.\n" +
 	"enable switches the regular backup on to a target, at the backup place of the schedule: a timer and a service of\n" +
@@ -81,8 +81,8 @@ func newBackupTargetListCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{
 		Use:   "list",
 		Short: "List the targets of the backups (reads only)",
-		Long: "list prints each target with its kind, the repository of restic without credentials, how it logs in and the\n" +
-			"files of its encrypted key and access. It reads " + backuptarget.FilePath + "; a missing file means no target.",
+		Long: "list prints each target with its kind, its tool (restic or borg), its repository without credentials, how it\n" +
+			"logs in and the files of its encrypted key and access. It reads " + backuptarget.FilePath + "; a missing file means no target.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			result, err := backupTargetList()
@@ -100,7 +100,7 @@ func backupTargetList() (output.Collection, error) {
 		return output.Collection{}, &cli.Failure{Code: output.CodeRuntime, Message: "the backup targets cannot be read: " + err.Error(), Cause: err,
 			NextStep: "Run the command as an administrator in the group qhost or with sudo; a damaged file is never changed, move it aside."}
 	}
-	result := output.Collection{Columns: []string{"name", "kind", "repository", "login", "key_file", "access_file"}}
+	result := output.Collection{Columns: []string{"name", "kind", "tool", "repository", "login", "key_file", "access_file"}}
 	names := make([]string, 0, len(st.Targets))
 	for name := range st.Targets {
 		names = append(names, name)
@@ -113,7 +113,7 @@ func backupTargetList() (output.Collection, error) {
 			access = backuptarget.CredentialPath(backuptarget.AccessCredential(name))
 		}
 		result.Rows = append(result.Rows, output.Row{
-			"name": name, "kind": string(t.Kind), "repository": t.Repository(), "login": backupLogin(t),
+			"name": name, "kind": string(t.Kind), "tool": string(t.Program()), "repository": t.Repository(), "login": backupLogin(t),
 			"key_file": backuptarget.CredentialPath(backuptarget.KeyCredential(name)), "access_file": access,
 		})
 	}
@@ -139,8 +139,8 @@ func newBackupTargetCheckCommand(program *cobracli.Program, secrets *redact.Reda
 		Use:   "check <name>",
 		Short: "Check that a target is reachable, its space and that its repository opens (needs root)",
 		Long: "check runs the action backup.check-target as root. For a folder it shows the free space with df, for an SFTP\n" +
-			"server with the df of sftp; S3 and a REST server report none. Then restic opens the repository with the key\n" +
-			"(restic cat config), which shows that the target is reachable and the key fits. The output of both appears on\n" +
+			"server with the df of sftp; S3 and a REST server report none. Then the tool opens the repository with the key\n" +
+			"(restic cat config, borg list), which shows that the target is reachable and the key fits. The output of both appears on\n" +
 			"standard error while they run. The check changes nothing.",
 		Args: exactlyOne("target name"),
 		RunE: func(c *cobra.Command, args []string) error {

@@ -95,7 +95,7 @@ func (m *Model) backupList() *kittui.List {
 		return b.list
 	}
 	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColBkKind},
-		{Title: textColBkRepo, Flex: true}, {Title: textColBkLogin}}, Keys: listKeys(), Search: kittui.SearchNone,
+		{Title: textColBkTool}, {Title: textColBkRepo, Flex: true}, {Title: textColBkLogin}}, Keys: listKeys(), Search: kittui.SearchNone,
 		Empty: textBkEmpty}, m.keys, m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
@@ -135,7 +135,7 @@ func (m *Model) fillBackupTargets() {
 	for i, name := range names {
 		target := m.bk.st.Targets[name]
 		items[i] = kittui.ListItem{ID: kittui.ItemID(name), Cells: []string{kittui.Escape(name), t.Lookup(backupKindTexts[target.Kind]),
-			kittui.Escape(target.Repository()), t.Lookup(backupLoginText(target))}}
+			string(target.Program()), kittui.Escape(target.Repository()), t.Lookup(backupLoginText(target))}}
 	}
 	if err := l.SetItems(items); err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())

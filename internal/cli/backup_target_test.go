@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -34,6 +35,7 @@ func (e *backupExec) Run(_ context.Context, c hostchange.Command) ([]byte, error
 type backupCLIFixture struct {
 	exec  *backupExec
 	input []byte
+	args  []string
 	key   string
 }
 
@@ -63,6 +65,7 @@ func newBackupCLIFixture(t *testing.T, answer func(key string) string, password 
 			if secret != nil && string(secret) != hostchange.DefaultPreviewSecret {
 				f.input = secret
 			}
+			f.args = args
 			return hostchange.Plan{Sentence: "Set up " + args[0] + ".", NotReversible: "demo",
 				Commands: []hostchange.Command{{Argv: []string{"demo-init", args[0]}}}}, nil
 		}},
@@ -155,6 +158,24 @@ func TestBackupTargetAddRefusesBadArgumentsAndAnAgent(t *testing.T) {
 	}
 }
 
+func TestBackupTargetAddPassesTheChosenToolAndRefusesBorgWhereItCannotGo(t *testing.T) {
+	f := newBackupCLIFixture(t, backuptarget.ConfirmPart, "")
+	if code, _, errOut := run(t, "backup", "target", "add", "disk", "local", "path=/srv/backup", "--tool", "borg", "--confirm"); code != 0 ||
+		!slices.Equal(f.args, []string{"disk", "local", "path=/srv/backup", "tool=borg"}) {
+		t.Fatalf("code %d, stderr %q, args %q", code, errOut, f.args)
+	}
+	f.args = nil
+	if code, _, _ := run(t, "backup", "target", "add", "disk", "local", "path=/srv/backup", "--confirm"); code != 0 ||
+		!slices.Equal(f.args, []string{"disk", "local", "path=/srv/backup"}) {
+		t.Fatalf("code %d, args %q", code, f.args)
+	}
+	f.args = nil
+	code, _, errOut := run(t, "backup", "target", "add", "cloud", "s3", "endpoint=https://s3.example.com", "bucket=demo-backups", "--tool", "borg", "--confirm")
+	if code != 2 || !strings.Contains(errOut, "needs restic") || f.args != nil {
+		t.Fatalf("code %d, stderr %q, args %q", code, errOut, f.args)
+	}
+}
+
 func TestBackupTargetShowKeyReportsTheKey(t *testing.T) {
 	f := newBackupCLIFixture(t, backuptarget.ConfirmPart, "")
 	code, out, errOut := run(t, "backup", "target", "show-key", "box", "--confirm", "--output", "json")
@@ -177,7 +198,8 @@ func TestBackupTargetListShowsNoSecret(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	data, _ := backuptarget.NewState().With("cloud", &s3).Marshal()
+	borg := backuptarget.Target{Kind: backuptarget.KindLocal, Path: "/srv/borg", Tool: backuptarget.ToolBorg}
+	data, _ := backuptarget.NewState().With("cloud", &s3).With("disk", &borg).Marshal()
 	if err := os.WriteFile(path, data, 0o640); err != nil {
 		t.Fatal(err)
 	}
@@ -186,13 +208,16 @@ func TestBackupTargetListShowsNoSecret(t *testing.T) {
 		t.Fatalf("code %d, stderr %q", code, errOut)
 	}
 	var rows []map[string]any
-	if err := json.Unmarshal([]byte(out), &rows); err != nil || len(rows) != 1 {
+	if err := json.Unmarshal([]byte(out), &rows); err != nil || len(rows) != 2 {
 		t.Fatalf("%q %v", out, err)
 	}
 	r := rows[0]
-	if r["name"] != "cloud" || r["repository"] != "s3:https://s3.example.com/demo-backups" || r["login"] != "access-key" ||
+	if r["name"] != "cloud" || r["tool"] != "restic" || r["repository"] != "s3:https://s3.example.com/demo-backups" || r["login"] != "access-key" ||
 		r["access_file"] != "/etc/credstore.encrypted/qhost-backup-cloud.access" {
 		t.Fatalf("%v", r)
+	}
+	if rows[1]["tool"] != "borg" || rows[1]["repository"] != "/srv/borg" {
+		t.Fatalf("%v", rows[1])
 	}
 	sameAsCommand(t, "backup.target.list", `{}`, "backup", "target", "list")
 }
