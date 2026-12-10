@@ -16,8 +16,23 @@ const (
 	// fileMarker starts every file the writer makes; only a file with it is ever changed or removed.
 	fileMarker = "# Written by qhost. Change the route with qhost, not this file."
 	filePrefix = "qhost-"
-	fileSuffix = ".yml"
 )
+
+// Format is how one proxy reads a route: the suffix of the file and what is in it. Both formats start the file with
+// the marker, a comment in each.
+type Format struct {
+	Suffix string
+	Render func(Route, Gateway) ([]byte, error)
+}
+
+// Traefik and Caddy are the formats of the two proxies; the same list of routes gives the same routes in either.
+var (
+	Traefik = Format{".yml", Render}
+	Caddy   = Format{".caddy", RenderCaddy}
+)
+
+// FileName is the name of the file of the route of domain in the folder of the routes of the proxy.
+func (f Format) FileName(domain string) string { return filePrefix + domain + f.Suffix }
 
 // ErrNoGateway is the answer of a Gateway until the address of the gateway of the proxy network is known.
 var ErrNoGateway = errors.New("the address of the gateway of the proxy network is not known")
@@ -29,9 +44,9 @@ type Gateway func() (string, error)
 // NoGateway is the Gateway that knows no address.
 func NoGateway() (string, error) { return "", ErrNoGateway }
 
-// FileName is the name of the file of the route of domain in the folder of the dynamic configuration. It is the
-// domain itself, which is validated and so plain.
-func FileName(domain string) string { return filePrefix + domain + fileSuffix }
+// FileName is the name of the Traefik file of the route of domain. It is the domain itself, which is validated and
+// so plain.
+func FileName(domain string) string { return Traefik.FileName(domain) }
 
 // upstream is the address the proxy sends the requests to. A stack service is named by its alias in the network of
 // its stack, which no other stack shares.
@@ -76,17 +91,22 @@ func Render(r Route, gateway Gateway) ([]byte, error) {
 // files this writer made for a route that is gone. A file without the marker is never touched, nor a link, nor
 // a folder. It returns the names of the files it wrote or removed. The folder is created when it is missing.
 func Sync(dir string, l List, gateway Gateway) ([]string, error) {
+	return Traefik.Sync(dir, l, gateway)
+}
+
+// Sync is the package function Sync for the files of this format.
+func (f Format) Sync(dir string, l List, gateway Gateway) ([]string, error) {
 	l, err := l.Check()
 	if err != nil {
 		return nil, err
 	}
 	want := map[string][]byte{}
 	for _, r := range l.Routes {
-		content, err := Render(r, gateway)
+		content, err := f.Render(r, gateway)
 		if err != nil {
 			return nil, fmt.Errorf("route %s: %w", r.Domain, err)
 		}
-		want[FileName(r.Domain)] = content
+		want[f.FileName(r.Domain)] = content
 	}
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return nil, err
@@ -95,7 +115,7 @@ func Sync(dir string, l List, gateway Gateway) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	changed, err := removeStale(dir, entries, want)
+	changed, err := removeStale(dir, entries, want, f.Suffix)
 	if err != nil {
 		return nil, err
 	}
@@ -113,11 +133,11 @@ func Sync(dir string, l List, gateway Gateway) ([]string, error) {
 
 // removeStale removes the files qhost wrote for a route that is gone and refuses a file of a wanted name that qhost
 // did not write. It returns the names it removed.
-func removeStale(dir string, entries []os.DirEntry, want map[string][]byte) ([]string, error) {
+func removeStale(dir string, entries []os.DirEntry, want map[string][]byte, suffix string) ([]string, error) {
 	var removed []string
 	for _, e := range entries {
 		n := e.Name()
-		if !strings.HasPrefix(n, filePrefix) || !strings.HasSuffix(n, fileSuffix) {
+		if !strings.HasPrefix(n, filePrefix) || !strings.HasSuffix(n, suffix) {
 			continue
 		}
 		path := filepath.Join(dir, n)
@@ -146,7 +166,7 @@ func sameFile(path string, content []byte) bool {
 	return err == nil && bytes.Equal(cur, content)
 }
 
-// writeAtomic puts the content under path in one rename, so that Traefik never reads half a file.
+// writeAtomic puts the content under path in one rename, so that the proxy never reads half a file.
 func writeAtomic(path string, content []byte) error {
 	tmp, err := os.CreateTemp(filepath.Dir(path), ".qhost-*")
 	if err != nil {
