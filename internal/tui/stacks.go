@@ -148,6 +148,8 @@ type stackRow struct {
 	window *control.WindowResultInfo
 	// uncommitted is set when the status names the finding of uncommitted changes in the folder of the stack.
 	uncommitted bool
+	// blocked are the ports the stack publishes that the firewall, which also decides for containers, blocks.
+	blocked []int
 }
 
 // stateFindings are the engine findings the state column already shows; they are not counted again.

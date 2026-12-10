@@ -76,6 +76,8 @@ const (
 	actShowLog kittui.ActionID = "showlog"
 	// actDataDirs opens the creation of the missing data directories in the stack detail.
 	actDataDirs kittui.ActionID = "datadirs"
+	// actOpenPort opens the form that opens a port of the stack that the firewall blocks.
+	actOpenPort kittui.ActionID = "openport"
 	// actContainerLogs opens the output of a container, or of a whole stack in the stack detail.
 	actContainerLogs kittui.ActionID = "containerlogs"
 	// actServiceLog opens the log of the service from the Runs list, actLogLevel chooses its minimum level.

@@ -14,9 +14,10 @@ import (
 // the tab line marks that area meanwhile. Its ID is the screen ID of its help pages.
 const areaDetail kittui.AreaID = "detail"
 
-// detailOpenKeys are the actions that open the detail of a stack beyond enter in Stacks.
+// detailOpenKeys are the actions that open the detail of a stack beyond enter in Stacks, and the one that opens
+// a blocked port in the detail.
 func detailOpenKeys() []kittui.Action {
-	return []kittui.Action{act(actStackDetail, kittui.LevelLetter, textKeyStackDetail, "a")}
+	return []kittui.Action{act(actStackDetail, kittui.LevelLetter, textKeyStackDetail, "a"), act(actOpenPort, kittui.LevelLetter, textKeyOpenPort, "P")}
 }
 
 // open shows the detail of the stack id, which esc leaves for the area shown now.
