@@ -29,7 +29,7 @@ func areas() []kittui.Area {
 		{ID: areaBackups, Title: textAreaBackups, Tabs: backupTabs()},
 		{ID: areaMonitoring, Title: textAreaMonitoring, Tabs: systemTabs(true)},
 		{ID: areaSoftware, Title: textAreaSoftware, Tabs: softwareTabs()},
-		{ID: areaNetwork, Title: textAreaNetwork, Tabs: []kittui.Tab{{ID: kittui.TabID(areaNetwork), Title: textNetTabVPN}}},
+		{ID: areaNetwork, Title: textAreaNetwork, Tabs: networkTabs()},
 		{ID: areaDeployment, Title: textAreaDeployment, Tabs: deploymentTabs()},
 		{ID: areaControl, Title: textAreaControl},
 		{ID: areaPlatform, Title: textAreaPlatform, Tabs: platformTabs()},
@@ -115,6 +115,9 @@ func screenOf(area kittui.AreaID, tab kittui.TabID) kittui.AreaID {
 func (m *Model) readOwnArea() tea.Cmd {
 	switch m.area {
 	case areaNetwork:
+		if m.ts.nw.page == netAddresses {
+			return m.readNetShow()
+		}
 		return m.readTailscale()
 	case areaSecurity:
 		return m.readSecurity()
@@ -158,6 +161,22 @@ func (m *Model) enterArea(id kittui.AreaID) tea.Cmd {
 	return m.showTab(id, tab, false)
 }
 
+// ownTabSelector is what shows the page of a sub-tab on a screen that is an area of its own and has pages; nil for any
+// other screen.
+func (m *Model) ownTabSelector(screen kittui.AreaID) func(kittui.TabID) tea.Cmd {
+	switch screen {
+	case areaSecurity:
+		return m.selectSecurityTab
+	case areaSoftware:
+		return m.selectSoftwareTab
+	case areaBackups:
+		return m.selectBackupTab
+	case areaNetwork:
+		return m.selectNetTab
+	}
+	return nil
+}
+
 // openTab shows the page of a sub-tab and gives the focus to the sub-tab line, as a click on it does. Unsaved
 // changes of the open form are asked about first.
 func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
@@ -168,12 +187,8 @@ func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
 		return m.selectTab(tab)
 	case m.area == areaSystem && screen == areaSystem:
 		return m.selectSystemTab(tab)
-	case m.area == areaSecurity && screen == areaSecurity:
-		return m.selectSecurityTab(tab)
-	case m.area == areaSoftware && screen == areaSoftware:
-		return m.selectSoftwareTab(tab)
-	case m.area == areaBackups && screen == areaBackups:
-		return m.selectBackupTab(tab)
+	case m.area == screen && m.ownTabSelector(screen) != nil:
+		return m.ownTabSelector(screen)(tab)
 	case m.area == screen && screen != areaSettings:
 		m.setZone(kittui.ZoneSubtabs)
 		return nil
@@ -200,6 +215,8 @@ func (m *Model) showTab(area kittui.AreaID, tab kittui.TabID, onTab bool) tea.Cm
 			m.sw.page = softwarePageOf(tab)
 		case screen == areaBackups:
 			m.bk.page = m.backupTab(tab)
+		case screen == areaNetwork:
+			m.ts.nw.page = netPageOf(tab)
 		}
 		cmd := m.enter(screen)
 		if onTab {

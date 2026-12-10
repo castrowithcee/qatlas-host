@@ -208,6 +208,15 @@ func TestRegularBackupPageSaysNothingWhenNothingIsFound(t *testing.T) {
 	}
 }
 
+func TestRegularBackupPageNamesTheStacksWhoseDumpFailed(t *testing.T) {
+	res := regularOn()
+	res.Last.DumpsFailed = []string{"shop/db", "wiki"}
+	m, _ := regularModel(t, i18n.English, wideWidth, 40, res)
+	if screen := flat(m.render()); !strings.Contains(screen, "No dump of: shop/db, wiki") {
+		t.Fatalf("the page does not name the failed dumps:\n%s", screen)
+	}
+}
+
 func TestRegularBackupPageTellsTheCheckThatHasNotRunOrNeededNoRestore(t *testing.T) {
 	res := regularOn()
 	res.Check = nil

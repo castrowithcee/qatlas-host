@@ -45,8 +45,8 @@ var (
 		DE: "Eine Firewall deines Anbieters, etwa in seinem Webpanel, liegt außerhalb dieses Hosts, und qhost kann sie weder sehen noch ändern: Gib den neuen Port auch dort frei, bevor du dich darüber anmeldest, sonst scheitert die Anmeldung, und die Änderung wird nach ihrer Frist zurückgenommen.",
 	}
 	SSHPortForeignFirewallNote = hostservices.Note{
-		EN: "qhost does not lead the firewall of this host, it leads ufw only: open the new port in that firewall yourself before you log in on it, and close the old port there afterwards.",
-		DE: "qhost führt die Firewall dieses Hosts nicht, es führt nur ufw: Gib den neuen Port dort selbst frei, bevor du dich darüber anmeldest, und schließe den alten Port danach dort.",
+		EN: "qhost does not lead the firewall of this host, it leads ufw and firewalld only: open the new port in that firewall yourself before you log in on it, and close the old port there afterwards.",
+		DE: "qhost führt die Firewall dieses Hosts nicht, es führt nur ufw und firewalld: Gib den neuen Port dort selbst frei, bevor du dich darüber anmeldest, und schließe den alten Port danach dort.",
 	}
 )
 
@@ -109,10 +109,10 @@ func (c *sshPortChange) sentence() string {
 	if c.finish {
 		return fmt.Sprintf("Let the SSH server listen on port %d only and drop the old port, the second step of moving SSH to port %d. "+
 			"%s It runs only from a login that came in on port %d, once the change of ssh.port is confirmed. Then close the old port "+
-			"in the firewall: with firewall.close where ufw leads it, by hand in any other firewall and at the provider.", p, p, files, p)
+			"in the firewall: with firewall.close where ufw or firewalld leads it, by hand in any other firewall and at the provider.", p, p, files, p)
 	}
 	return fmt.Sprintf("Let the SSH server listen on port %d next to its current port, the first step of moving SSH to port %d. %s "+
-		"Where ufw leads the firewall, port %d must be open in it first (firewall.open %d tcp); another firewall is not changed by qhost. %s "+
+		"Where ufw or firewalld leads the firewall, port %d must be open in it first (firewall.open %d tcp); another firewall is not changed by qhost. %s "+
 		"Unless a new login on port %d confirms the change with qhost host confirm, it is taken back at its deadline; after the confirmation "+
 		"ssh.port-finish %d drops the old port.", p, p, files, p, p, SSHPortProviderNote.EN, p, p)
 }
@@ -195,7 +195,7 @@ func (c *sshPortChange) startTarget(ctx context.Context) error {
 	case tcpListening(c.h.Env.FS)[p]:
 		return Refusef("another program listens on port %d; choose another port", p)
 	}
-	if err := c.h.refuseClosedInUFW(ctx, p); err != nil {
+	if err := c.h.refuseClosedInFirewall(ctx, p); err != nil {
 		return err
 	}
 	c.want = []int{ports[0], p}

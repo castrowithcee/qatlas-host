@@ -35,7 +35,7 @@ func (m *Model) independentView(width, height int) (string, bool) {
 	case areaOverview:
 		return m.overviewView(width, height), true
 	case areaNetwork:
-		return m.tailscaleView(width, height), true
+		return m.networkView(width, height), true
 	case areaBackups:
 		return m.backupsView(width, height), true
 	case areaSoftware:

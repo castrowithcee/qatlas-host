@@ -1,5 +1,5 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ◷ Überwachung   ▦ Software  [▤ Deployment]  ⚙ Plattform            
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
    Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „Clone the shared demo stacks \x1b[31mso the team can deploy them.“ Vorschlag p-0004 freigeben und diese

@@ -215,8 +215,12 @@ func (m *Model) lastRunLines(width int) []string {
 		took = formatDuration(time.Duration(last.Seconds) * time.Second)
 	}
 	at := m.alertTime(last.Finished)
+	var dumps []string
+	if len(last.DumpsFailed) > 0 {
+		dumps = m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textBkrDumpsFailed, strings.Join(last.DumpsFailed, ", ")), width)
+	}
 	if last.OK {
-		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrLastOK, at, took, sizeCell(last.Bytes), sizeCell(last.Added)), width)
+		return append(m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrLastOK, at, took, sizeCell(last.Bytes), sizeCell(last.Added)), width), dumps...)
 	}
 	step := last.FailedStep
 	if step == "" {
@@ -226,7 +230,7 @@ func (m *Model) lastRunLines(width int) []string {
 	if last.Error != "" {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrLastError, last.Error), width)...)
 	}
-	return out
+	return append(out, dumps...)
 }
 
 // checkLines tell the last weekly check: when it ended, how much data it read, how many files came back intact, or the

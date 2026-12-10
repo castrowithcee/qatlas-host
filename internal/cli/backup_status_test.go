@@ -19,10 +19,10 @@ func TestBackupStatusShowsTargetScheduleAndTheLastResult(t *testing.T) {
 	startFakeService(t, fakeHandlers{})
 	at := time.Date(2026, 3, 1, 3, 0, 0, 0, time.UTC)
 	startFakeHostService(t, fakeBackup(control.HostBackupResult{Enabled: true, Target: "disk", Notice: control.BackupNoticeFailed,
-		Last: &control.HostBackupRun{Target: "disk", Finished: at, Seconds: 90, FailedStep: "backup", Error: "repository is locked", Bytes: 10240, Added: 2048}}))
+		Last: &control.HostBackupRun{Target: "disk", Finished: at, Seconds: 90, FailedStep: "backup", Error: "repository is locked", Bytes: 10240, Added: 2048, DumpsFailed: []string{"shop/db"}}}))
 	code, out, errOut := run(t, "backup", "status", "--output", "json")
 	for _, want := range []string{`"enabled":true`, `"target":"disk"`, `"notice":"failed"`, `"last_result":"failed"`, `"last_finished":"2026-03-01T03:00:00Z"`,
-		`"last_duration":"1m30s"`, `"last_size":"10.0K"`, `"last_new_data":"2.0K"`, `"last_failed_step":"backup"`, `"last_error":"repository is locked"`} {
+		`"last_duration":"1m30s"`, `"last_size":"10.0K"`, `"last_new_data":"2.0K"`, `"last_failed_step":"backup"`, `"last_error":"repository is locked"`, `"last_dumps_failed":"shop/db"`} {
 		if !strings.Contains(out, want) {
 			t.Errorf("no %s in %s", want, out)
 		}

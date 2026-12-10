@@ -12,6 +12,7 @@ import (
 // notFunctions are the command lines that are no function of qhost for an agent to call, each with its reason.
 var notFunctions = map[string]string{
 	"tui":                    "opens the terminal interface, which calls the same functions itself",
+	"setup":                  "a person secures a new host in the terminal interface; an agent never sets up who may log in",
 	"manpage":                "writes the manual pages of the program",
 	"logs":                   "reads the system log of the host with the rights of an admin; agents never read it through this command",
 	"profile check":          "reads a profile file or text locally and answers from the text alone, no service is asked",
@@ -27,6 +28,9 @@ var notFunctions = map[string]string{
 	"control serve":          "is the forced command of the control station account, which answers its questions on standard input and output",
 	"control invite":         "gives a person a token to couple a control station; an agent never gets access to who may reach the host",
 	"backup target add":      "a person sets up a backup target and confirms that the key shown once is saved; an agent never sees the key",
+	"network domain add":     "changes the host as root; an agent proposes the action network.domain-add, and an admin applies it with sudo",
+	"network domain remove":  "changes the host as root; an agent proposes the action network.domain-remove, and an admin applies it with sudo",
+	"network public":         "turns on a request to an outside service as root; only an admin decides it, the action network.public is not proposable",
 	"vpn hub setup":          "changes the host as root; an agent proposes the action vpn.hub-setup, and an admin applies it with sudo",
 	"vpn hub remove":         "changes the host as root and cannot be undone; only an admin decides it, the action is not proposable",
 	"backup target show-key": "shows the key of the backups to a person; an agent never sees it",

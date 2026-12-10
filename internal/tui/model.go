@@ -347,7 +347,7 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) Init() tea.Cmd {
-	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm(), m.readRevert(), m.readTailscale(), m.showSoftware(), m.readBackupsPage()}
+	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm(), m.readRevert(), m.readTailscale(), m.readNetShow(), m.showSoftware(), m.readBackupsPage()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.startContainers())
 	}
@@ -993,7 +993,7 @@ func (m *Model) screenZones() []kittui.FocusZone {
 		return []kittui.FocusZone{kittui.ZoneForm}
 	case m.area == areaControl && m.ctl.open:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneDetail}
-	case m.area == areaOverview, m.area == areaNetwork, m.area == areaControl:
+	case m.area == areaOverview, m.area == areaControl:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
 	case m.clogShown(), m.doctorShown():
 	case m.area == areaDetail && m.pick == nil:

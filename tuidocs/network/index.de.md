@@ -1,10 +1,10 @@
 ---
 title: Netzwerk
-keywords: [Netzwerk, WireGuard, Zentrale, DNS-Name, Tailscale, NetBird, Headscale, VPN, Setup-Key, Verwaltungsserver, Anmeldung, Auth-Key, Freigabe, Adresse]
+keywords: [Netzwerk, Adressen, WireGuard, Zentrale, DNS-Name, Tailscale, NetBird, Headscale, VPN, Setup-Key, Verwaltungsserver, Anmeldung, Auth-Key, Freigabe, Adresse]
 ---
 # Netzwerk
 
-Der Reiter VPN zeigt dein eigenes WireGuard-Netz und die VPN-Clients dieses Hosts: zuerst die Zentrale, dann je ein Feld für Tailscale und NetBird, wo sie da sind. Der Bereich ist immer sichtbar, weil die Zentrale hier eingerichtet wird. Lesen ändert nichts und braucht kein Root; die Seite liest alle paar Sekunden und mit {reload} neu.
+Der Reiter VPN zeigt dein eigenes WireGuard-Netz und die VPN-Clients dieses Hosts: zuerst die Zentrale, dann je ein Feld für Tailscale und NetBird, wo sie da sind. Der Reiter Adressen zeigt die Schnittstellen, Adressen und Domains dieses Hosts und prüft sie. Der Bereich ist immer sichtbar, weil die Zentrale hier eingerichtet wird und die Adressen eines Hosts immer zu sehen sind. Lesen ändert nichts und braucht kein Root; die Seite liest alle paar Sekunden und mit {reload} neu.
 
 ## Dein eigenes VPN (WireGuard-Zentrale)
 

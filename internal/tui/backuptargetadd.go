@@ -24,8 +24,8 @@ const (
 	formBackupKey    formKind = 912
 	// formBackupAdopt and formBackupAdoptKey take over a backup that was found: its choice, name and kind, then the key
 	// the repository has used so far, typed once.
-	formBackupAdopt    formKind = 916
-	formBackupAdoptKey formKind = 917
+	formBackupAdopt    formKind = 919
+	formBackupAdoptKey formKind = 920
 )
 
 // The choices of the first form beyond the kinds themselves: SFTP is offered once for each way to log in.

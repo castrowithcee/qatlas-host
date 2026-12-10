@@ -105,6 +105,8 @@ func readRules(ctx context.Context, env Env, kind Kind) (*rulesets, RulesState) 
 	switch kind {
 	case KindUFW:
 		rs, err = ufwRules(ctx, env)
+	case KindFirewalld:
+		rs, err = firewalldRules(ctx, env)
 	case KindNftables:
 		rs, err = nftRules(ctx, env)
 	case KindIptables, KindPlesk:

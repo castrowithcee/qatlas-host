@@ -33,6 +33,8 @@ type tailscaleState struct {
 	err error
 	// vpn is the hub of the own WireGuard network, the first panel of the same page.
 	vpn vpnState
+	// nw is the tab Addresses of the same area.
+	nw netShowState
 }
 
 type tailscaleMsg struct {

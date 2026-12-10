@@ -26,17 +26,6 @@ func vpnModel(t *testing.T, lang i18n.Lang, r vpnRead) (*Model, *fakeRoot) {
 	return m, f
 }
 
-func TestNetworkAreaIsShownOnlyWithASourceOfTheHub(t *testing.T) {
-	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
-	if hasArea(m) {
-		t.Fatal("shown without a source")
-	}
-	m.ts.vpn.src = func(context.Context) (vpnRead, error) { return vpnRead{}, nil }
-	if !hasArea(m) {
-		t.Fatal("hidden on a host without Tailscale although the hub can be set up here")
-	}
-}
-
 func TestVPNTabOffersTheSetupAndSaysWhatHappens(t *testing.T) {
 	m, _ := vpnModel(t, i18n.English, vpnRead{})
 	s := flat(m.render())

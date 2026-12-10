@@ -1,5 +1,5 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ◷ Überwachung   ▦ Software  [▤ Deployment]  ⚙ Plattform            
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
    Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -19,16 +19,16 @@
                            ╭╔═ Erledigt ═══════════════════════════════════════════════════╗───────────────────────────╮
   Befehl                   │║ Backup des Stacks demo-stack gespeichert.                    ║                           │
                            ╰║                                                              ║───────────────────────────╯
-                           ╔║ Commit: 222222222222                                         ║═══════════════════════════╗
-> Aufbewahren (Anzahl)     ║║                                                              ║                           ║
-                           ╚║ [ enter schließen ]                                          ║═══════════════════════════╝
-                           s║ n/esc/enter schließen                                        ║nn kein Alter gesetzt ist   
-                           ╭╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+                           ╭║ Commit: 222222222222                                         ║───────────────────────────╮
+  Andere Datenbank         │║                                                              ║                         ▾ │
+                           ╰║ [ enter schließen ]                                          ║───────────────────────────╯
+                           ╔║ n/esc/enter schließen                                        ║═══════════════════════════╗
+> Aufbewahren (Anzahl)     ║╚══════════════════════════════════════════════════════════════╝                           ║
+                           ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+                           so viele neueste Backups bleiben, mindestens 1; leer behält 7, wenn kein Alter gesetzt ist   
+                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
   Höchstalter (Tage)       │ 30                                                                                        │
                            ╰───────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

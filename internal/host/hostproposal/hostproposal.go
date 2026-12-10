@@ -48,6 +48,7 @@ var notProposable = map[string]string{
 	hostchange.ActionBackupSettings:     "the paths the backup saves and leaves out are free content, which a person chooses",
 	hostchange.ActionBackupDisable:      "switching the regular backup off leaves the host without backups and is decided by a person",
 	hostchange.ActionBackupAdopt:        "taking over a backup needs the key of its repository, which only a person gives",
+	hostchange.ActionNetworkPublic:      "turning the lookup of the public address on lets an outside service learn the address of the host and is decided by a person",
 	hostchange.ActionVPNHubRemove:       "removing the hub deletes its private key and cuts every member off; it cannot be undone and is decided by a person",
 }
 

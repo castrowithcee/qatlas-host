@@ -20,7 +20,9 @@
 # exit 1 shows on Monitoring > Logs, read through sudo qhost logs, grouped with the explanation of a failed service,
 # and enter on it shows only its entries. The recipe tailscale installs a stand-in
 # for the client from the local package source and the main point Network shows it unsigned and signed in, and no more after
-# the removal. The recipe netbird runs a stand-in client from the test registry as a stack and the same area shows it
+# the removal. The tab Addresses of Network shows a domain whose DNS record in the test network points to this host and
+# one whose record points to another host, from the list entered by hand, and the public address as not asked. The
+# recipe netbird runs a stand-in client from the test registry as a stack and the same area shows it
 # unconnected, with the key kept in secrets.env, and connected. The main point Software installs and removes the test
 # recipe through its form and the question of the interface, and the list shows the state each time.
 # sudo qhost host apply ssh.harden
@@ -1377,6 +1379,72 @@ scenario_tui_network() {
 	docker exec "$host" sh -c "rm -f '$tn_state' /etc/qhost/recipes.json"
 	packages_reset_updates || fail 'cannot reset the package source'
 	log 'scenario: the recipe tailscale installed the stand-in client and the Network area showed it unsigned and signed in'
+}
+
+# ta_row_has succeeds when the row of the domain $1 in the list of the tab Addresses shows the text $2.
+ta_row_has() {
+	tui_screen | grep -F -- "$1" | grep -qF -- "$2"
+}
+
+# ta_ready succeeds when the row of the domain ta_want_domain shows the text ta_want_text; tui_wait passes only one
+# argument to its test, so the pair is kept in variables.
+ta_ready() {
+	ta_row_has "$ta_want_domain" "$ta_want_text"
+}
+
+# scenario_tui_addresses proves the tab Addresses of Network and qhost network show. The host has the alias
+# self.qhoste2e.test in the DNS of the test network, which points to its own address; registry.qhoste2e.test points to
+# another container. Both are entered by hand with sudo qhost network domain add (without --confirm nothing changes). The
+# tab shows the first as pointing here and the second as pointing elsewhere, the public address as not asked, since the
+# lookup of it is off until turned on, and qhost network show says the same as JSON. The Overview names the domain that
+# points elsewhere. Removing the domains and the file leaves the host as it was: the section sets no DNS record, and
+# qhost sets none either.
+scenario_tui_addresses() {
+	tui_log=$work/tui-addresses-screens.log
+	: >"$tui_log"
+	ta_self=self.$domain ta_other=registry.$domain
+	docker exec "$host" rm -f /etc/qhost/network.json
+
+	step 'sudo qhost network domain add without --confirm changes nothing, with --confirm the two domains are kept'
+	if out=$(as_admin "sudo qhost network domain add $ta_self 2>&1"); then
+		fail "network domain add without --confirm succeeded: $out"
+	else
+		rc=$?
+		[ "$rc" -eq 2 ] || fail "network domain add without --confirm ended with the code $rc, want 2: $out"
+	fi
+	docker exec "$host" test ! -e /etc/qhost/network.json || fail 'network domain add without --confirm wrote the state file'
+	for d in "$ta_self" "$ta_other"; do
+		out=$(as_admin "sudo qhost network domain add $d --confirm 2>&1") || fail "network domain add $d failed: $out"
+	done
+
+	step 'qhost network show says that the first domain points here, the second elsewhere, and asks no public address'
+	out=$(as_admin 'qhost --output json network show 2>&1') || fail "qhost network show failed: $out"
+	printf '%s' "$out" | jq -e --arg s "$ta_self" --arg o "$ta_other" '
+		.public_lookup == false and
+		((.domains[] | select(.domain == $s) | .dns) == "here") and
+		((.domains[] | select(.domain == $o) | .dns) == "elsewhere") and
+		(.interfaces | map(.addresses | length) | add) > 0' >/dev/null || fail "qhost network show does not tell the domains apart: $out"
+
+	step 'the tab Addresses shows both domains, the public address as not asked, and the Overview names the domain that points elsewhere'
+	tn_start
+	tui_area network/addresses
+	ta_want_domain=$ta_self ta_want_text='points here'
+	tui_wait "the row of $ta_self with '$ta_want_text'" 20 ta_ready
+	ta_want_domain=$ta_other ta_want_text='points elsewhere'
+	tui_wait "the row of $ta_other with '$ta_want_text'" 20 ta_ready
+	tui_has 'not asked' || fail "the page does not say that the public address is not asked: $(tui_screen)"
+	tui_area overview
+	ta_want_domain=$ta_other ta_want_text='DNS elsewhere'
+	tui_wait "the line of $ta_other with '$ta_want_text' on the Overview" 10 ta_ready
+	tui_screen | grep -F -- "$ta_self" | grep -qF -- 'DNS' && fail "the Overview names $ta_self, which points here: $(tui_screen)"
+	tn_stop
+
+	step 'removing the domains leaves the host as it was'
+	for d in "$ta_self" "$ta_other"; do
+		out=$(as_admin "sudo qhost network domain remove $d --confirm 2>&1") || fail "network domain remove $d failed: $out"
+	done
+	docker exec "$host" rm -f /etc/qhost/network.json
+	log 'scenario: the tab Addresses showed the domain that points here and the one that points elsewhere, and the public address as not asked'
 }
 
 # tsw_row_has succeeds when the row of the test recipe in the list of Software shows the state $1.
