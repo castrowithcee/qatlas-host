@@ -81,16 +81,25 @@ func backupChangeCommand(program *cobracli.Program, secrets *redact.Redactor, cm
 
 // backupEnableArgs takes the time of the backup place from the schedule of the host.
 func backupEnableArgs(given []string) ([]string, error) {
+	days, start, zone, err := backupPlace()
+	if err != nil {
+		return nil, err
+	}
+	return append([]string{hostchange.ActionBackupEnable}, hostchange.BackupEnableArgs(given[0], days, start, zone)...), nil
+}
+
+// backupPlace reads the weekdays, the start (minutes after midnight) and the zone of the backup place of the schedule.
+func backupPlace() ([]string, int, string, error) {
 	s, _, err := schedule.Read(schedulePaths())
 	if err != nil {
-		return nil, scheduleFailure(err, "the schedule cannot be read: ")
+		return nil, 0, "", scheduleFailure(err, "the schedule cannot be read: ")
 	}
 	for _, p := range s.Places() {
 		if p.Name == schedule.PlaceBackup {
-			return append([]string{hostchange.ActionBackupEnable}, hostchange.BackupEnableArgs(given[0], p.Days.Names(), p.Start, s.Zone)...), nil
+			return p.Days.Names(), p.Start, s.Zone, nil
 		}
 	}
-	return nil, &cli.Failure{Code: output.CodeRuntime, Message: "the schedule has no backup place"}
+	return nil, 0, "", &cli.Failure{Code: output.CodeRuntime, Message: "the schedule has no backup place"}
 }
 
 func newBackupSettingsCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {

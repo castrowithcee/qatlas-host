@@ -88,12 +88,8 @@ func (h BackupHost) target(s backuprun.Settings) (backuptarget.Target, error) {
 	return t, nil
 }
 
-// checkServiceFile makes the service unit of the weekly check for the settings s.
-func (h BackupHost) checkServiceFile(s backuprun.Settings) (backupFile, error) {
-	t, err := h.target(s)
-	if err != nil {
-		return backupFile{}, err
-	}
+// checkServiceFile makes the service unit of the weekly check for the settings s and their target t.
+func (h BackupHost) checkServiceFile(s backuprun.Settings, t backuptarget.Target) (backupFile, error) {
 	content, err := backuprun.CheckService(s, t)
 	if err != nil {
 		return backupFile{}, Refusef("%v", err)
@@ -101,12 +97,8 @@ func (h BackupHost) checkServiceFile(s backuprun.Settings) (backupFile, error) {
 	return backupFile{path: h.path(backuprun.CheckServicePath), content: content}, nil
 }
 
-// serviceFile makes the service unit for the settings s with the target they name from the list of the targets.
-func (h BackupHost) serviceFile(s backuprun.Settings) (backupFile, error) {
-	t, err := h.target(s)
-	if err != nil {
-		return backupFile{}, err
-	}
+// serviceFile makes the service unit for the settings s and their target t.
+func (h BackupHost) serviceFile(s backuprun.Settings, t backuptarget.Target) (backupFile, error) {
 	packages := backuprun.PackageList(pkgmgr.BackendName(h.Env))
 	if packages == nil {
 		return backupFile{}, Refusef("this host has no supported package manager, so the backup cannot save the list of its packages")
@@ -161,11 +153,15 @@ func (h BackupHost) settingsFiles(args []string) ([]backupFile, error) {
 	if _, err := os.Lstat(h.path(backuprun.ServicePath)); errors.Is(err, fs.ErrNotExist) {
 		return []backupFile{settings}, nil
 	}
-	service, err := h.serviceFile(next)
+	t, err := h.target(next)
 	if err != nil {
 		return nil, err
 	}
-	check, err := h.checkServiceFile(next)
+	service, err := h.serviceFile(next, t)
+	if err != nil {
+		return nil, err
+	}
+	check, err := h.checkServiceFile(next, t)
 	if err != nil {
 		return nil, err
 	}

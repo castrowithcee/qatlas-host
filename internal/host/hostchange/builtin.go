@@ -37,7 +37,7 @@ var builtinSteps = map[string]bool{
 	stepFileRename: true, stepFileCopy: true, stepFileRemove: true, stepFileRemoveCopy: true, stepFileRestoreTree: true,
 	stepStationRemove: true, stepStationInvite: true, stepEndProcesses: true, stepFolderACLEdit: true, stepFolderACLRestore: true,
 	stepFolderACLGroup: true, stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true, stepStackSecrets: true, stepStackRelease: true,
-	stepBackupTarget: true, stepVPNHub: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
+	stepBackupTarget: true, stepBackupCron: true, stepVPNHub: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
 	stepRouteApply: true, stepRouteRestore: true,
 }
 
@@ -66,6 +66,8 @@ func runBuiltin(c Command, lookup accountLookup) error {
 		return runRouteStep(c)
 	case c.Argv[0] == stepBackupTarget:
 		return runBackupTargetStep(c, systemFileOps)
+	case c.Argv[0] == stepBackupCron:
+		return runBackupCronStep(c, "")
 	case commandSteps[c.Argv[0]] != nil:
 		return commandSteps[c.Argv[0]](c)
 	case c.Argv[0] == stepEndProcesses:

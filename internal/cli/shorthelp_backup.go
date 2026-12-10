@@ -111,6 +111,25 @@ Examples:
 Example:
   qhost backup status`,
 
+	"backup found": `found lists backups with restic or borg that exist but are not run by qhost, and changes nothing.
+
+- It looks at systemd timers, cron, the crontab of root and the files of borgmatic and resticprofile, and shows tool, trigger, unit or file, repository without password, schedule and last run.
+- No key, password file or environment file is opened, and links are not followed.
+- It reads with your own rights: what only root may read is named as not readable without sudo.
+
+Example:
+  qhost backup found`,
+
+	"backup adopt": `adopt takes over a backup with restic that 'sudo qhost backup found' lists, by its id, as the regular backup.
+
+- Give the name of the new target and its repository like 'backup target add'; the key the repository has used so far and any access are asked for at the terminal.
+- restic opens the repository with the key first; if it fails, nothing else changes.
+- It switches the regular backup on to the target and switches off the old start: a timer is disabled, a cron line commented out behind a mark of qhost. Files of borgmatic and resticprofile stay.
+- borg and borgmatic are refused for now. 'sudo qhost host undo' gives the backup back to its old start.
+
+Example:
+  sudo qhost backup adopt 1a2b3c4d5e6f old local path=/srv/restic-repo --confirm`,
+
 	"backup snapshots": `snapshots lists the snapshots of the regular backup, newest first.
 
 - Only the backup unit can open the repository, so the list is the one the last run saved; a warning says why a run could not refresh it.
