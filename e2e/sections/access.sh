@@ -235,7 +235,7 @@ scenario_firewall_open() {
 	fwp_hex=$(printf '%s' "$fwp_reason" | od -An -tx1 | tr -d ' \n')
 	printf '%s' "$rules_out" | grep -q "tcp $fwp_port .*comment=$fwp_hex" || fail "user.rules does not hold the reason as the comment of the rule: $rules_out"
 	printf '%s' "$list_open" | jq -e --argjson p "$fwp_port" --arg r "$fwp_reason" \
-		'.format == 1 and ([.ports[] | select(.port == $p and .protocol == "tcp" and .reason == $r)] | length == 1)' >/dev/null ||
+		'.format == 2 and .container_firewall == false and ([.ports[] | select(.port == $p and .protocol == "tcp" and .reason == $r)] | length == 1)' >/dev/null ||
 		fail "the list of open ports does not hold the port with its reason: $list_open"
 	[ "$ssh_rc" -ne 0 ] && printf '%s' "$ssh_out" | grep -q 'SSH' || fail "closing the SSH port was not refused: $ssh_out"
 	[ "$close_rc" -eq 0 ] || fail "firewall.close failed: $close_out"

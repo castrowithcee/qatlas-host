@@ -134,4 +134,5 @@ func emitUninstall(c *cobra.Command, program *cobracli.Program, purge bool, step
 
 // uninstallFirewallHelp is the part of the help on the firewall for containers.
 const uninstallFirewallHelp = "Where the firewall for containers is on (see 'qhost help host-admin'), its block goes from /etc/ufw/after.rules and\n" +
-	"/etc/ufw/after6.rules, ufw is reloaded and the chain DOCKER-USER is emptied; the ports opened in ufw stay open."
+	"/etc/ufw/after6.rules, ufw is reloaded and the chain DOCKER-USER is emptied; the ports opened in ufw stay open.\n" +
+	"The list of open ports in /etc/qhost-deploy/firewall-ports.json then says that the firewall for containers is off."

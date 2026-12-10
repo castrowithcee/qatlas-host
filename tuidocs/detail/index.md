@@ -17,6 +17,7 @@ On the overview these keys open a form, a list or a question. Nothing changes be
 - {updatemajor} updates once to the newest version beyond the rules. It works only while such a version is known. The ceiling stays.
 - {removesettings} removes all settings of the stack.
 - {datadirs} creates the missing data directories. It works only while the panel lists some.
+- {openport} opens a port of the stack that the firewall blocks, after a reason and a question. It works only while the panel Ports the firewall blocks lists some.
 - {new} sets a secret and {delete} deletes one.
 - {stackupdate} updates the stack within its limit. It works only while an update is available.
 - {check} asks the registries about this stack. It changes nothing in the stack.

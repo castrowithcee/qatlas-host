@@ -101,6 +101,8 @@ func (m *Model) detailOpener(id kittui.ActionID) func() tea.Cmd {
 	switch id {
 	case actDataDirs:
 		return m.openDataDirForm
+	case actOpenPort:
+		return m.openStackPortForm
 	case actRemoveSettings:
 		return m.openRemoveSettings
 	case actFiles:
@@ -326,6 +328,9 @@ func (m *Model) detailHints() []kittui.Hint {
 		}
 	}
 	if r, ok := m.rows[m.chosen]; ok {
+		if len(r.blocked) > 0 {
+			hints = append(hints, kittui.Hint{Action: actOpenPort, Label: textKeyOpenPort, Priority: 2})
+		}
 		if r.avail == availUpdate {
 			hints = append(hints, kittui.Hint{Action: actUpdate, Label: textKeyUpdate, Priority: 2})
 		}

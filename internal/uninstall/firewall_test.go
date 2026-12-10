@@ -76,3 +76,34 @@ func TestUninstallRefusesADamagedBlock(t *testing.T) {
 		t.Fatal("a damaged block must stop the removal before it changes anything")
 	}
 }
+
+func TestUninstallSetsTheFieldOfTheListOfOpenPortsOff(t *testing.T) {
+	for name, content := range map[string]string{
+		"format 2": string(hostfirewall.PortsFileContent([]hostfirewall.OpenPort{{Port: 8080, Protocol: "tcp", Reason: "demo"}}, true)),
+		"format 1": `{"format": 1, "ports": [{"port": 8080, "protocol": "tcp", "reason": "demo"}]}` + "\n",
+	} {
+		f, _, _ := newHost(t)
+		block := hostfirewall.ContainerBlock(nil)
+		for _, name := range []string{"after.rules", "after6.rules"} {
+			full := filepath.Join(f.root, "etc/ufw", name)
+			if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(full, []byte("*filter\nCOMMIT\n"+block), 0o640); err != nil {
+				t.Fatal(err)
+			}
+		}
+		list := filepath.Join(f.root, hostfirewall.PortsFile)
+		if err := os.MkdirAll(filepath.Dir(list), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(list, []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		apply(t, f, false)
+		l, err := hostfirewall.ReadPortsList(list)
+		if err != nil || l.Containers != hostfirewall.ContainersOff || len(l.Ports) != 1 {
+			t.Errorf("%s: %+v %v", name, l, err)
+		}
+	}
+}

@@ -2,6 +2,7 @@ package stacks
 
 import (
 	"bytes"
+	"net"
 	"sort"
 	"strconv"
 	"strings"
@@ -21,6 +22,9 @@ type ServicePorts struct {
 	// Host are the sorted host ports that ports publishes (tcp); a port with a variable or a range, and an
 	// entry without a host port, are left out.
 	Host []int
+	// Reachable are the sorted ports of Host that are not bound to a loopback address; only these are reachable
+	// from outside the host.
+	Reachable []int
 }
 
 // All returns every port of the service, sorted and without duplicates.
@@ -79,6 +83,9 @@ func readServicePorts(dir string, files []string) []ServicePorts {
 				}
 				if n, ok := publishedHost(e); ok {
 					p.Host = appendPort(p.Host, n)
+					if !publishedLoopback(e) {
+						p.Reachable = appendPort(p.Reachable, n)
+					}
 				}
 			}
 		}
@@ -88,6 +95,7 @@ func readServicePorts(dir string, files []string) []ServicePorts {
 		sort.Ints(p.Expose)
 		sort.Ints(p.Published)
 		sort.Ints(p.Host)
+		sort.Ints(p.Reachable)
 		out = append(out, *p)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Service < out[j].Service })
@@ -174,4 +182,21 @@ func publishedHost(v any) (int, bool) {
 		return singlePort(t["published"])
 	}
 	return 0, false
+}
+
+// publishedLoopback tells whether one entry of ports binds its host port to a loopback address only: [ip:]host:
+// container with an ip, or the member host_ip. An entry without an address binds every address.
+func publishedLoopback(v any) bool {
+	var ip string
+	switch t := v.(type) {
+	case string:
+		spec, _, _ := strings.Cut(t, "/")
+		if parts := strings.Split(spec, ":"); len(parts) > 2 {
+			ip = strings.Join(parts[:len(parts)-2], ":")
+		}
+	case map[string]any:
+		ip, _ = t["host_ip"].(string)
+	}
+	ip = strings.Trim(ip, "[]")
+	return ip == "localhost" || net.ParseIP(ip).IsLoopback()
 }
