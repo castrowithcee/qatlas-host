@@ -208,6 +208,8 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		}
 		refresh, err := a.refreshPart()
 		return append(files, refresh), err
+	case recipe.EPEL:
+		return a.epelParts(rec, st, values)
 	case recipe.File:
 		return fileParts(rec, s, pkgmgr.BackendName(a.env), values, true)
 	case recipe.Merge:

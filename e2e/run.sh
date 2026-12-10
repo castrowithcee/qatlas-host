@@ -314,7 +314,7 @@ make_keys_and_certs() {
 	openssl req -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes \
 		-subj "/CN=$prefix helper services" -keyout "$ca/server.key" -out "$work/keys/server.csr" 2>/dev/null
 	cat >"$work/keys/server.ext" <<EXT
-subjectAltName = DNS:registry.$domain, DNS:private.$domain, DNS:hooks.$domain, DNS:mail.$domain, DNS:releases.$domain, DNS:api.github.com, DNS:github.com, DNS:download.docker.com, DNS:packagecloud.io, DNS:cdn-hub.crowdsec.net, DNS:hub-data.crowdsec.net, DNS:version.crowdsec.net
+subjectAltName = DNS:registry.$domain, DNS:private.$domain, DNS:hooks.$domain, DNS:mail.$domain, DNS:releases.$domain, DNS:api.github.com, DNS:github.com, DNS:download.docker.com, DNS:packagecloud.io, DNS:cdn-hub.crowdsec.net, DNS:hub-data.crowdsec.net, DNS:version.crowdsec.net, DNS:mirrors.fedoraproject.org, DNS:epel-mirror.$domain
 extendedKeyUsage = serverAuth
 EXT
 	openssl x509 -req -in "$work/keys/server.csr" -CA "$ca/ca.crt" -CAkey "$work/keys/ca.key" -CAcreateserial \
