@@ -384,7 +384,7 @@ start_services() {
 		--network-alias "releases.$domain" --network-alias api.github.com --network-alias github.com \
 		"$prefix-fakes:latest" releases >/dev/null
 
-	docker run -d --name "$host" --label "$label" --hostname "$hostname_" --network "$net" \
+	docker run -d --name "$host" --label "$label" --hostname "$hostname_" --network "$net" --network-alias "self.$domain" \
 		--privileged --cgroupns=private --tmpfs /run --tmpfs /run/lock $(host_limits) \
 		-v "$prefix-docker:/var/lib/docker" -v "$prefix-containerd:/var/lib/containerd" \
 		-v "$prefix-rootless:/home/$rootless_user/.local/share/docker" \

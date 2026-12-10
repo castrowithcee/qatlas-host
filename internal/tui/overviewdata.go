@@ -111,7 +111,7 @@ func (m *Model) overviewData() ovData {
 		rows = buildRows(m.snap)
 	}
 	var d ovData
-	for _, build := range []func(rows []stackRow, read bool) (ovSection, bool){m.hostSection, m.securitySection, m.monitoringSection, m.deploymentSection} {
+	for _, build := range []func(rows []stackRow, read bool) (ovSection, bool){m.hostSection, m.securitySection, m.monitoringSection, m.netShowSection, m.deploymentSection} {
 		if s, ok := build(rows, read); ok {
 			d.sections = append(d.sections, s)
 		}

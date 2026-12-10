@@ -10,15 +10,15 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
-func TestNetworkAreaAppearsWithNetbirdAlone(t *testing.T) {
+func TestNetbirdPanelAppearsOnlyWithTheClient(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	netbirdMsg{st: recipe.NetbirdStatus{State: recipe.NetbirdAbsent}}.applyTo(m)
-	if hasArea(m) {
-		t.Fatal("the area is shown for a host without NetBird")
+	if m.netbirdShown() {
+		t.Fatal("the panel is shown for a host without NetBird")
 	}
 	netbirdMsg{st: recipe.NetbirdStatus{State: recipe.NetbirdWaiting, Led: true}}.applyTo(m)
-	if !hasArea(m) {
-		t.Fatal("the area is hidden for a host with NetBird")
+	if !m.netbirdShown() || !hasArea(m) {
+		t.Fatal("the panel is hidden for a host with NetBird")
 	}
 	contains(t, m, "Network")
 }
