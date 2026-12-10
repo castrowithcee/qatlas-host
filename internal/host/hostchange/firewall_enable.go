@@ -159,7 +159,16 @@ func (c *enableChange) captureFiles() error {
 		}
 	}
 	if len(c.st.Files) > 0 && c.st.Files[len(c.st.Files)-1].Path == c.h.listPath() {
-		c.want = hostfirewall.PortsFileContent(sortedPorts(ports))
+		// ufw loads a block of the firewall for containers left in its files when it is turned on; a ufw this
+		// change installs has none.
+		on := false
+		if !c.st.Installed {
+			var err error
+			if _, on, err = c.h.readBlockFiles(); err != nil {
+				return err
+			}
+		}
+		c.want = hostfirewall.PortsFileContent(sortedPorts(ports), on)
 	}
 	return nil
 }

@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+>  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                              [ e Port-Grund ] [ n Firewall übernehmen ]
+╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────── nftables ─╮
+│ Firewall: nftables                                                                                                   │
+│ Wer sie führt: ein anderes Werkzeug führt sie, qhost bewertet sie nur                                                │
+│ Regeln: gelesen                                                                                                      │
+│ Docker nutzt: Docker ist nicht installiert                                                                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Firewall nach ufw übernehmen ──────────────────────────────────────────────────── jede Regel lässt sich übernehmen ─╮
+│ nftables inet filter input (both): tcp dport 22 accept                                                               │
+│   -> ufw allow 22/tcp                                                                                                │
+│ nftables inet filter input (both): tcp dport 443 accept                                                              │
+│   -> ufw allow 443/tcp                                                                                               │
+│ nftables inet filter input (both): ct state established accept                                                       │
+│   -> nicht nötig: ufw sperrt eingehende Verbindungen von sich aus auch                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  Drücke N, um nftables in zwei Schritten zu übernehmen, jeder mit eigener Rückfrage. Schritt 1 schaltet ufw mit den    
+  Regeln oben ein, während nftables an bleibt. Schritt 2 schaltet nftables ab. Meldest du dich nicht neu an und         
+  bestätigst innerhalb von 10m, nimmt qhost den Schritt zurück. Jeden Schritt kannst du auch unter Host > Änderungen    
+  rückgängig machen.                                                                                                    
+  qhost führt diese Firewall nicht und öffnet oder schließt darum keine Ports. Du kannst aber festhalten, warum ein Port
+  offen ist: qhost bewahrt die Notiz in einer eigenen Datei auf.                                                        
+╭─ Erreichbare Ports ────────────────────────────────────────────────────────────────────────────────────────────── 1 ─╮
+│ 22/tcp    0.0.0.0         Host: sshd (root)  durchgelassen                                                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                                        ↑/↓ Auswählen

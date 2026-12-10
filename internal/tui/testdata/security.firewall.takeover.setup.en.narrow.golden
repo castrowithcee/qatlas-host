@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host[Security]Backups Monitoring Software Network Deployment Platform
+>  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
+────────────────────────────────────────────────────────────────────────────────
+                                      [ e port reason ] [ n take over firewall ]
+╭─ Firew╔═ Change the host ════════════════════════════════════════════╗ables ─╮
+│ Firewa║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║       │
+│ Who le║   ufw on with the rules shown?                               ║       │
+│ Rules:║                                                              ║       │
+│ Docker║ Runs with sudo, goes into the journal and can be undone.     ║       │
+╰───────║ qhost turns ufw on with the rules of nftables as ufw rules,  ║───────╯
+╭─ Takin║ each for everyone, over IPv4 and IPv6, with the comment      ║ over ─╮
+│ nftabl║ "taken over from ...". nftables stays on, so for now a       ║       │
+│   -> u║ connection must pass both firewalls. Nothing is turned off   ║       │
+│ nftabl║ yet.                                                         ║       │
+│   -> u║ Before the time is up, log in anew from another terminal and ║       │
+│ nftabl║ run sudo qhost host confirm <id> (the Overview lists it), or ║       │
+│   -> n║ qhost takes this step back. The deadline is 10m.             ║       │
+╰───────║ lines 1-8 of 12                                              ║───────╯
+  Press ║                                                              ║. Step 1
+  turns ║ [ yes, with sudo ]  [ enter cancel ]                         ║s       
+  nftabl║ y yes, with sudo  n/esc/enter cancel                         ║takes   
+  the st╚══════════════════════════════════════════════════════════════╝        
+? help  k actions                                                               

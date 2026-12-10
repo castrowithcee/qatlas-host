@@ -107,3 +107,49 @@ func TestHostFirewallIsForAdministrators(t *testing.T) {
 		t.Fatal("a plain user read the firewall")
 	}
 }
+
+// A host whose nftables service holds the firewall shows, as root, how it would be taken over into ufw.
+func TestHostFirewallShowsTheTakeoverOfAnotherFirewall(t *testing.T) {
+	useHostFixture(t, 0)
+	useFirewallEnv(t, true)
+	files := fstest.MapFS{"etc/passwd": {Data: []byte("root:x:0:0::/root:/bin/sh\n")}}
+	ruleset := "table inet filter {\n\tchain input {\n\t\ttype filter hook input priority filter; policy drop;\n" +
+		"\t\tct state established,related accept\n\t\ttcp dport 22 accept\n\t\tip saddr 192.0.2.0/24 tcp dport 5432 accept\n\t}\n}\n"
+	firewallEnv = func() firewall.Env {
+		return firewall.Env{FS: files, IsRoot: func() bool { return true },
+			Run: func(_ context.Context, name string, args ...string) ([]byte, error) {
+				switch strings.Join(append([]string{name}, args...), " ") {
+				case "systemctl is-active nftables":
+					return []byte("active\n"), nil
+				case "nft list ruleset":
+					return []byte(ruleset), nil
+				case "iptables-save", "ip6tables-save":
+					return nil, nil
+				}
+				return nil, context.DeadlineExceeded
+			}}
+	}
+	_, out, _ := run(t, "host", "firewall")
+	for _, want := range []string{"nftables inet filter input (both) tcp dport 22 accept  ->  ufw allow 22/tcp",
+		"ip saddr 192.0.2.0/24 tcp dport 5432 accept  ->  cannot be taken over: it holds for some senders", "because it would have to guess"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("output lacks %q:\n%s", want, out)
+		}
+	}
+	ruleset = strings.Replace(ruleset, "\t\tip saddr 192.0.2.0/24 tcp dport 5432 accept\n", "", 1)
+	_, out, _ = run(t, "host", "firewall", "--output", "json")
+	var got struct {
+		Takeover struct {
+			Kind      string
+			Ready     bool
+			SetupArgs []string `json:"setup_args"`
+			Rules     []map[string]any
+		}
+	}
+	if err := json.Unmarshal([]byte(out), &got); err != nil {
+		t.Fatal(err)
+	}
+	if tk := got.Takeover; tk.Kind != "nftables" || !tk.Ready || strings.Join(tk.SetupArgs, " ") != "nftables 22/tcp" || len(tk.Rules) != 3 {
+		t.Errorf("takeover %+v", tk)
+	}
+}

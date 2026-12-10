@@ -44,6 +44,8 @@ func demoHosts() *fakeHosts {
 		Memory:      &usage.Memory{TotalBytes: 8 << 30, UsedBytes: 2 << 30, AvailableBytes: 6 << 30},
 		Swap:        &usage.Memory{TotalBytes: 2 << 30, UsedBytes: 0, AvailableBytes: 2 << 30},
 		Filesystems: []usage.Filesystem{{Mount: "/", Device: "/dev/sda1", Type: "ext4", TotalBytes: 100 << 30, UsedBytes: 40 << 30, FreeBytes: 60 << 30}}}}
+	up.Alerts = control.HostReading[[]control.StationAlert]{Available: true, Value: []control.StationAlert{
+		{Time: at(27, 22, 15), Program: "demo", Service: "demo-app.service"}, {Time: at(28, 3, 40), Program: "worker"}}}
 	bad.State, bad.Reason, bad.CheckedAt = control.HostUnreachable, "host-key", &checked
 	fresh.State = control.HostNotChecked
 	return &fakeHosts{res: control.HostsResult{AreaOn: true, Hosts: []control.HostEntry{up, bad, fresh}}}
@@ -172,7 +174,8 @@ func TestControlHostViewShowsEveryField(t *testing.T) {
 	screen := flat(m.render())
 	for _, want := range []string{"web.example.org", "State", "reachable", "Cores", "0.50 / 0.40 / 0.30", "2.0 GiB / 8.0 GiB 25 %", "Swap",
 		"File systems", "40.0 GiB / 100.0 GiB 40 %", "Address", "Port", "ssh-ed25519", "SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234",
-		"ID of this station on the host", "office", "Paired since", "2026-10-20 08:00:00"} {
+		"ID of this station on the host", "office", "Paired since", "2026-10-20 08:00:00",
+		"Alerts: out of memory", "2026-10-27 22:15:00", "demo (demo-app.service)", "2026-10-28 03:40:00", "worker"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the view lacks %q:\n%s", want, m.render())
 		}
@@ -202,6 +205,21 @@ func TestControlHostViewNamesCauseAndNextStep(t *testing.T) {
 	m := controlModel(t, i18n.German, demoHosts(), wideWidth, 50)
 	send(m, "down", "enter")
 	contains(t, m, "Nächster Schritt", "nichts gesendet", "Kennung dieser Leitstelle auf dem Host")
+	m = controlModel(t, i18n.German, demoHosts(), wideWidth, 50)
+	send(m, "enter")
+	contains(t, m, "Alarme: Speicher voll")
+}
+
+func TestControlHostWithoutTheAlertsQuestionShowsNotAvailable(t *testing.T) {
+	h := demoHosts()
+	h.res.Hosts[0].Alerts = control.HostReading[[]control.StationAlert]{}
+	m := controlModel(t, i18n.English, h, wideWidth, 50)
+	m.loc = time.UTC
+	send(m, "enter")
+	screen := flat(m.render())
+	if strings.Contains(screen, "out of memory") || !strings.Contains(screen, "Alerts") || !strings.Contains(screen, "not available") {
+		t.Fatalf("the view:\n%s", m.render())
+	}
 }
 
 func TestControlHostViewDrawsForeignTextAsText(t *testing.T) {

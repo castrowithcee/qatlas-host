@@ -201,7 +201,7 @@ func (c *firewallChange) firewalldFiles(running []string, reasons []hostfirewall
 	if open {
 		running = append(running, key)
 	}
-	c.want = hostfirewall.PortsFileContent(hostfirewall.FirewalldOpenPorts(running, reasons))
+	c.want = hostfirewall.PortsFileContent(hostfirewall.FirewalldOpenPorts(running, reasons), false) // firewall.containers refuses firewalld
 	if _, _, err := hostfirewall.ReadPortsFile(c.h.listPath()); err != nil {
 		return Refusef("%v; qhost leaves it as it is", err)
 	}

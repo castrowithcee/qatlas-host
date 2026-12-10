@@ -8,6 +8,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/pairclient/pairclienttest"
 	"github.com/castrowithcee/qatlas-host/internal/pairings"
 	"github.com/castrowithcee/qatlas-host/internal/testwait"
@@ -16,6 +17,7 @@ import (
 const (
 	statusOK = `{"v":1,"ok":true,"result":{"version":"1.2.3","started_at":"2026-01-01T00:00:00Z"}}` + "\n"
 	usageOK  = `{"v":1,"ok":true,"result":{"cpu_percent":12.5,"cores":4,"memory":{"total_bytes":100,"used_bytes":40,"available_bytes":60}}}` + "\n"
+	alertsOK = `{"v":1,"ok":true,"result":{"oom":[{"time":"2026-01-01T10:00:00Z","program":"demo","service":"demo-app.service"}]}}` + "\n"
 	refused  = `{"v":1,"ok":false,"error":{"code":"not-allowed","message":"a control station may not ask this question"}}` + "\n"
 )
 
@@ -29,9 +31,12 @@ type fixture struct {
 func newFixture(t *testing.T, answer func(question string) string) fixture {
 	t.Helper()
 	signer, _ := pairclienttest.NewKey(t)
-	host := pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), MaxLines: 2, Answer: func(line string) []byte {
+	host := pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), MaxLines: 3, Answer: func(line string) []byte {
 		if strings.Contains(line, `"status"`) {
 			return []byte(answer("status"))
+		}
+		if strings.Contains(line, `"alerts.read"`) {
+			return []byte(answer("alerts"))
 		}
 		return []byte(answer("usage"))
 	}})
@@ -41,8 +46,11 @@ func newFixture(t *testing.T, answer func(question string) string) fixture {
 
 func byQuestion(status, usage string) func(string) string {
 	return func(q string) string {
-		if q == "status" {
+		switch q {
+		case "status":
 			return status
+		case "alerts":
+			return alertsOK
 		}
 		return usage
 	}
@@ -66,7 +74,7 @@ func TestQueryReadsVersionAndUsage(t *testing.T) {
 	if u := r.Usage; !u.Available || u.Value.Cores != 4 || *u.Value.CPUPercent != 12.5 || u.Value.Memory.UsedBytes != 40 {
 		t.Fatalf("usage = %+v", u)
 	}
-	if r.Alerts.Available || r.LastBackup.Available || r.OpenUpdates.Available {
+	if r.LastBackup.Available || r.OpenUpdates.Available {
 		t.Fatalf("a reading without a question is available: %+v", r)
 	}
 	if got := <-f.host.Lines; got != `{"v":1,"question":"status"}` {
@@ -74,6 +82,9 @@ func TestQueryReadsVersionAndUsage(t *testing.T) {
 	}
 	if got := <-f.host.Lines; got != `{"v":1,"question":"usage"}` {
 		t.Fatalf("second line = %q", got)
+	}
+	if got := <-f.host.Lines; got != `{"v":1,"question":"alerts.read"}` {
+		t.Fatalf("third line = %q", got)
 	}
 }
 
@@ -85,6 +96,53 @@ func TestRefusedQuestionIsUnavailableNotUnreachable(t *testing.T) {
 	r = newFixture(t, byQuestion(refused, usageOK)).query()
 	if r.State != StateReachable || r.Version.Available || !r.Usage.Available {
 		t.Fatalf("result = %+v", r)
+	}
+}
+
+func TestQueryReadsAlerts(t *testing.T) {
+	r := newFixture(t, byQuestion(statusOK, usageOK)).query()
+	want := control.StationAlert{Time: time.Date(2026, 1, 1, 10, 0, 0, 0, time.UTC), Program: "demo", Service: "demo-app.service"}
+	if a := r.Alerts; !a.Available || len(a.Value) != 1 || a.Value[0] != want {
+		t.Fatalf("alerts = %+v", a)
+	}
+}
+
+// A host of an older version does not know the question: its alerts are unavailable, and the host stays reachable.
+func TestAHostThatDoesNotKnowTheAlertsQuestionIsReachableWithoutAlerts(t *testing.T) {
+	r := newFixture(t, func(q string) string {
+		switch q {
+		case "status":
+			return statusOK
+		case "alerts":
+			return refused
+		}
+		return usageOK
+	}).query()
+	if r.State != StateReachable || !r.Version.Available || !r.Usage.Available || r.Alerts.Available || r.Alerts.Value != nil {
+		t.Fatalf("result = %+v", r)
+	}
+}
+
+func TestAlertsAreCleanedAndBounded(t *testing.T) {
+	var b strings.Builder
+	for i := range maxAlerts + 5 {
+		if i > 0 {
+			b.WriteString(",")
+		}
+		b.WriteString(`{"time":"2026-01-01T10:00:00Z","program":"p` + strings.Repeat("x", i) + `\u001b[31m","service":"s\u0007"}`)
+	}
+	alerts := `{"v":1,"ok":true,"result":{"oom":[` + b.String() + `]}}` + "\n"
+	r := newFixture(t, func(q string) string {
+		switch q {
+		case "status":
+			return statusOK
+		case "alerts":
+			return alerts
+		}
+		return usageOK
+	}).query()
+	if len(r.Alerts.Value) != maxAlerts || r.Alerts.Value[0].Service != "s" || strings.ContainsAny(r.Alerts.Value[0].Program, "\x1b") {
+		t.Fatalf("alerts = %+v", r.Alerts)
 	}
 }
 

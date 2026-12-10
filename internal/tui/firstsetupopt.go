@@ -20,7 +20,7 @@ import (
 // the usual question and can be skipped with s. A skipped step stays open and is named on the closing list.
 
 const (
-	formFsAreas formKind = 921
+	formFsAreas formKind = 922
 
 	fieldFsAreas = "areas"
 )

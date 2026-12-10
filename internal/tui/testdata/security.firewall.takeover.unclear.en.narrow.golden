@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host[Security]Backups Monitoring Software Network Deployment Platform
+>  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
+────────────────────────────────────────────────────────────────────────────────
+                                                               [ e port reason ]
+╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
+│ Firewall: nftables                                                           │
+│ Who leads it: another tool leads it, qhost only assesses it                  │
+│ Rules: read                                                                  │
+│ Docker uses: Docker is not installed                                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Taking the firewall over into ufw ─────────────────── cannot be taken over ─╮
+│ nftables inet filter input (both): jump demo-chain                           │
+│   -> cannot be taken over: qhost cannot read this rule to the end, such as a │
+│   jump to another chain or a match it does not know                          │
+│ nftables inet filter input (both): tcp dport 22 accept                       │
+│   -> ufw allow 22/tcp                                                        │
+│ nftables inet filter input (both): tcp dport 443 accept                      │
+│   -> ufw allow 443/tcp                                                       │
+│ nftables inet filter input (both): ct state established accept               │
+│   -> not needed: ufw blocks incoming connections by default too              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  qhost does not take this firewall over, because it would have to guess what   
+m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose
