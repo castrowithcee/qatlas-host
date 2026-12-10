@@ -296,8 +296,8 @@ scenario_firewall_revert() {
 		'([.ports[] | select(.port == $a)] | length == 0) and ([.ports[] | select(.port == $b and .reason == $r)] | length == 1)' >/dev/null ||
 		fail "the list of open ports is not the one before the changes with a deadline: $list_after"
 	for u in "$units_a" "$units_b"; do
-		printf '%s' "$u" | grep -Eq 'Deactivated successfully|Succeeded' && ! printf '%s' "$u" | grep -q 'Failed with result' ||
-			fail "a revert service did not end successfully: $u"
+		# The revert removes its own unit file while it runs, so systemd may not log a line of success; a failure it logs.
+		! printf '%s' "$u" | grep -q 'Failed with result' || fail "a revert service failed: $u"
 	done
 	[ -z "$failed" ] || fail "a revert service is in the failed state: $failed"
 	for id in "$fwr_a_id" "$fwr_b_id"; do
