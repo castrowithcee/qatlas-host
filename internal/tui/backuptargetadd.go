@@ -171,6 +171,23 @@ func (m *Model) submitBackupTarget(f *settingsForm, v map[kittui.FieldID]kittui.
 	return nil
 }
 
+// backupSettings are the settings of a target of the choice c with the tool and the texts of the access form.
+func backupSettings(tool string, c backupChoice, text func(string) string) []string {
+	var settings []string
+	if tool == string(backuptarget.ToolBorg) {
+		settings = append(settings, "tool=borg")
+	}
+	if c.auth != "" {
+		settings = append(settings, "auth="+c.auth)
+	}
+	for _, id := range c.settings {
+		if s := text(id); s != "" {
+			settings = append(settings, id+"="+s)
+		}
+	}
+	return settings
+}
+
 // submitBackupAccess checks the target and its access as the action will, then makes the key and shows it.
 func (m *Model) submitBackupAccess(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	d := *f.bk
@@ -189,19 +206,7 @@ func (m *Model) submitBackupAccess(f *settingsForm, v map[kittui.FieldID]kittui.
 		f.problems(ps...)
 		return nil
 	}
-	var settings []string
-	if d.tool == string(backuptarget.ToolBorg) {
-		settings = append(settings, "tool=borg")
-	}
-	if c.auth != "" {
-		settings = append(settings, "auth="+c.auth)
-	}
-	for _, id := range c.settings {
-		if s := text(id); s != "" {
-			settings = append(settings, id+"="+s)
-		}
-	}
-	target, err := backuptarget.ParseArgs(string(c.kind), settings)
+	target, err := backuptarget.ParseArgs(string(c.kind), backupSettings(d.tool, c, text))
 	if err != nil {
 		f.problem(err.Error(), m.text.Lookup(textFormFix))
 		return nil
