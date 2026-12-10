@@ -280,6 +280,32 @@ func TestBanTool(t *testing.T) {
 	}
 }
 
+func TestBanToolNamesTheNumberOfBans(t *testing.T) {
+	w := newWorld()
+	w.active["fail2ban"] = true
+	env := w.env()
+	if c := Run(context.Background(), env).check("ban-tool"); c.State != StateOK || c.Note != "" {
+		t.Errorf("no way to count: %+v", c)
+	}
+	for _, tc := range []struct {
+		n    int
+		err  error
+		want string
+	}{{3, nil, "3 addresses are banned now"}, {1, nil, "1 address is banned now"}, {0, nil, "0 addresses are banned now"},
+		{0, errors.New("no root helper"), "the number of banned addresses could not be read"}} {
+		env.Bans = func(context.Context) (int, error) { return tc.n, tc.err }
+		if c := Run(context.Background(), env).check("ban-tool"); c.State != StateOK || c.Note != tc.want {
+			t.Errorf("%d, %v: %+v", tc.n, tc.err, c)
+		}
+	}
+	w.active["fail2ban"] = false
+	env = w.env()
+	env.Bans = func(context.Context) (int, error) { t.Error("bans read without a tool"); return 0, nil }
+	if r := Run(context.Background(), env); r.check("ban-tool").State != StateFindings || r.finding("bans.none").ID == "" {
+		t.Errorf("%+v", r.Checks)
+	}
+}
+
 func TestAdminUsersAndSudoWithoutPassword(t *testing.T) {
 	w := newWorld()
 	w.users = []hostadmin.User{{Name: "demo-admin", Admin: true}, {Name: "demo-user"}, {Name: "root", Admin: true, System: true}}
