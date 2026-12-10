@@ -577,8 +577,9 @@ bb_adopt() {
 	bba_drop
 	bba_borg=$(docker exec "$host" sh -c 'command -v borg')
 	printf '%s' "$bba_key" | docker exec -i "$host" sh -c "umask 077; cat >$bba_pass" || fail 'cannot write the passphrase file'
-	docker exec -e BORG_PASSPHRASE="$bba_key" "$host" sh -ec "borg init -q --encryption=repokey $bba_repo; borg create -q $bba_repo::old-1 /etc/hostname" >/dev/null 2>&1 ||
-		fail 'cannot make the old borg repository with an archive'
+	# borg has no -q; its notes on init go to the output, which a failure shows without the passphrase.
+	out=$(docker exec -e BORG_PASSPHRASE="$bba_key" "$host" sh -ec "borg init --encryption=repokey $bba_repo; borg create $bba_repo::old-1 /etc/hostname" 2>&1) ||
+		fail "cannot make the old borg repository with an archive: $(printf '%s' "$out" | sed "s/$bba_key/<passphrase>/g")"
 	docker exec "$host" sh -ec "printf '[Service]\nType=oneshot\nEnvironment=BORG_PASSCOMMAND=\"cat $bba_pass\"\nExecStart=$bba_borg create $bba_repo::old-{now} /etc/hostname\n' >/etc/systemd/system/$bba_unit.service
 		printf '[Timer]\nOnCalendar=daily\n[Install]\nWantedBy=timers.target\n' >/etc/systemd/system/$bba_unit.timer
 		systemctl daemon-reload; systemctl enable --now $bba_unit.timer" >/dev/null 2>&1 || fail 'cannot set up the old borg timer'
