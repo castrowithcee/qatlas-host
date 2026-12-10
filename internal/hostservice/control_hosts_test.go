@@ -20,6 +20,7 @@ import (
 
 const (
 	hostStatusAnswer = `{"v":1,"ok":true,"result":{"version":"1.2.3","started_at":"2026-01-01T00:00:00Z"}}` + "\n"
+	hostAlertsAnswer = `{"v":1,"ok":true,"result":{"oom":[{"time":"2026-01-01T10:00:00Z","program":"demo","service":"demo-app.service"}]}}` + "\n"
 	hostUsageAnswer  = `{"v":1,"ok":true,"result":{"cpu_percent":12.5,"cores":4,"memory":{"total_bytes":100,"used_bytes":40,"available_bytes":60}}}` + "\n"
 )
 
@@ -45,10 +46,13 @@ func startHosts(t *testing.T, areaOn bool, mutate func(*pairings.Pairing)) *host
 		if err != nil {
 			t.Fatal(err)
 		}
-		f.host = pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), MaxLines: 2, Answer: func(line string) []byte {
+		f.host = pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), MaxLines: 3, Answer: func(line string) []byte {
 			if strings.Contains(line, `"status"`) {
 				f.statuses.Add(1)
 				return []byte(hostStatusAnswer)
+			}
+			if strings.Contains(line, `"alerts.read"`) {
+				return []byte(hostAlertsAnswer)
 			}
 			return []byte(hostUsageAnswer)
 		}})
@@ -108,8 +112,15 @@ func TestHostsRefreshShowsAReachableHost(t *testing.T) {
 	if !h.Version.Available || h.Version.Value != "1.2.3" || !h.Usage.Available || h.Usage.Value.Cores != 4 {
 		t.Fatalf("readings = %+v", h)
 	}
-	if h.AlertsAvailable || h.LastBackupAvailable || h.OpenUpdatesAvailable {
+	if h.LastBackupAvailable || h.OpenUpdatesAvailable {
 		t.Fatalf("a reading without a question is available: %+v", h)
+	}
+}
+
+func TestHostsRefreshShowsTheAlertsOfAHost(t *testing.T) {
+	h := startHosts(t, true, nil).hosts(t, true).Hosts[0]
+	if a := h.Alerts; !a.Available || len(a.Value) != 1 || a.Value[0].Program != "demo" || a.Value[0].Service != "demo-app.service" {
+		t.Fatalf("alerts = %+v", a)
 	}
 }
 

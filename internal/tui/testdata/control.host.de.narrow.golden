@@ -14,12 +14,16 @@
 │ Last 1/5/15 min  0.50 / 0.40 / 0.30                  │
 │ Speicher         2.0 GiB / 8.0 GiB  25 %             │
 │ Swap             0 B / 2.0 GiB  0 %                  │
-│ Alarme           nicht verfügbar                     │
+│ Alarme           2                                   │
 │ Letztes Backup   nicht verfügbar                     │
 │ Offene Updates   nicht verfügbar                     │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Dateisysteme ───────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                        │
+╰──────────────────────────────────────────────────────╯
+╭─ Alarme: Speicher voll, letzte 24 h ─────────────────╮
+│ 2026-10-28 03:40:00  worker                          │
+│ 2026-10-27 22:15:00  demo (demo-app.service)         │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────╮
 │ Adresse                                 web.example… │
@@ -31,10 +35,6 @@
 │ Fingerabdruck des Host-Keys                          │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯
-                                                        
-                                                        
-                                                        
-                                                        
                                                         
                                                         
                                                         

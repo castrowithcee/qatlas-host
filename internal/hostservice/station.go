@@ -173,7 +173,7 @@ func (s *server) dispatchStation(uid uint32, raw []byte) (fields auditlog.Fields
 		return fail(control.ErrNotAllowed(), true)
 	}
 	fields.Action = s.actions[req.Command]
-	if resp = s.run(cmd, &call{uid: uid}); resp.Error != nil {
+	if resp = s.run(cmd, &call{uid: uid, forStation: true}); resp.Error != nil {
 		return fields, resp.Error.Code, resp, true
 	}
 	return fields, "", resp, true
