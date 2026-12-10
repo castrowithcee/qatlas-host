@@ -105,6 +105,8 @@ type Config struct {
 // schedule; nil or an error means a week and a day.
 type BackupConfig struct {
 	ResultPath, SnapshotsPath, ServicePath, SettingsPath string
+	// DumpsPath is the summary of the dumps of the databases before a run; empty reads none.
+	DumpsPath string
 	// CheckResultPath is the result of the last run of the weekly check of the backups; empty means the host service
 	// does not watch it.
 	CheckResultPath string

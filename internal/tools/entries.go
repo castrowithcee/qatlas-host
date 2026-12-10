@@ -135,6 +135,9 @@ var entries = []Entry{
 	deployCmd("source.remove", ClassChange, ScopeDeploy, "Release a bound stack folder.", pathArg, "source remove"),
 	deployCmd("backup.create", ClassChange, ScopeStack, "Stop a stack, back up its data and start it again.", stackArg, "stack backup create"),
 	deployCmd("backup.list", ClassRead, ScopeStack, "List the backups of a stack.", stackArg, "stack backup list"),
+	deployCmd("backup.dumps", ClassChange, ScopeDeploy, "Dump the databases of the stacks of the deploy service it knows by their image, "+
+		"while they run, and keep the last dump of each in its state folder for the regular backup.", none, "backup dumps"),
+	deployCmd("backup.dumps.last", ClassRead, ScopeDeploy, "Read how each stack has its data saved consistently (dump by image, command, short stop or files) and what the last run of the dumps did for it, without dump contents.", none, "backup dumps"),
 	deployCmd("backup.restore", ClassChange, ScopeStack, "Replace the data of a stack with a backup.",
 		object([]string{"stack", "id", "confirm"}, props{"stack": str(), "id": str(), "confirm": boolean()}), "stack backup restore"),
 	deployCmd("stack.size.get", ClassRead, ScopeStack, "Read the last measured sizes of the data, volumes and images of one stack or all stacks.",

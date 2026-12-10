@@ -20,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/changelog"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
+	"github.com/castrowithcee/qatlas-host/internal/dbdump"
 	"github.com/castrowithcee/qatlas-host/internal/deploylog"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
@@ -79,6 +80,9 @@ type Config struct {
 	// ContainerWait bounds how long a container start or restart waits for the container to be ready; zero means
 	// one minute. Tests shorten it.
 	ContainerWait time.Duration
+	// DumpExec runs the dump of a database in its container. Nil means the dump command answers that dumps are not
+	// available; tests inject their own.
+	DumpExec dbdump.Exec
 	// PollInterval is the time between repository polls; zero means engine.DefaultInterval.
 	PollInterval time.Duration
 	// RunGap is the wait between two runs of the service, whose runs all go through one engine.Queue; zero waits
@@ -309,7 +313,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	defer closeDock()
 	repo.docker = dock
-	containers, err := registerContainerCommands(registry, repo, eng, book, dock, cfg.Engine, cfg.ContainerWait, log)
+	containers, err := registerContainerCommands(registry, repo, eng, book, dock, cfg, log)
 	if err != nil {
 		return err
 	}

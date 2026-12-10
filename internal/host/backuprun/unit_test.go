@@ -51,7 +51,7 @@ func TestServiceReadsEverythingWritesOnlyCacheAndResultAndWaitsForItsTurn(t *tes
 	if !got["ReadWritePaths=-/srv/backup"] {
 		t.Errorf("a local target is not writable for the unit:\n%s", unit)
 	}
-	for _, never := range []string{"PrivateNetwork", "qhost-backup-disk.access", "/usr/local/bin/qhost", "network-online"} {
+	for _, never := range []string{"PrivateNetwork", "qhost-backup-disk.access", "network-online"} {
 		if strings.Contains(unit, never) {
 			t.Errorf("the unit holds %q:\n%s", never, unit)
 		}
@@ -70,13 +70,13 @@ func TestServiceRunsTheStepsWithTheScopeTheExclusionsAndTheRetention(t *testing.
 	for _, l := range strings.Split(unit, "\n") {
 		if strings.HasPrefix(l, "ExecStart") || strings.HasPrefix(l, "ExecStopPost=") {
 			execs++
-			if !strings.HasPrefix(strings.TrimPrefix(l[strings.Index(l, "=")+1:], "-"), "/bin/sh -c '") {
+			if !strings.HasPrefix(strings.TrimPrefix(l[strings.Index(l, "=")+1:], "-"), "/bin/sh -c '") && l != dumpsStep {
 				t.Errorf("a step does not start with the shell: %q", l)
 			}
 		}
 	}
-	if execs != 8 {
-		t.Errorf("%d steps, want init, packages, metrics, include, backup, forget, snapshots and the result:\n%s", execs, unit)
+	if execs != 9 {
+		t.Errorf("%d steps, want init, dumps, packages, metrics, include, backup, forget, snapshots and the result:\n%s", execs, unit)
 	}
 	for _, want := range []string{
 		" packages /var/cache/qhost-backup/host/packages.txt dpkg --get-selections\n",
@@ -94,6 +94,23 @@ func TestServiceRunsTheStepsWithTheScopeTheExclusionsAndTheRetention(t *testing.
 		if !strings.Contains(unit, want) {
 			t.Errorf("the unit lacks %q:\n%s", want, unit)
 		}
+	}
+}
+
+// dumpsStep is the one step that runs qhost, with full rights and without failing the backup.
+const dumpsStep = "ExecStartPre=-+/usr/local/bin/qhost backup dumps"
+
+func TestServiceRunsQhostOnlyForTheDumpsBeforeTheBackupAndNeverFailsOnThem(t *testing.T) {
+	s := NewSettings()
+	s.Target = "disk"
+	unit := service(t, s, target(t, "local", "path=/srv/backup"))
+	if strings.Count(unit, "/usr/local/bin/qhost") != 1 || !lines(unit)[dumpsStep] {
+		t.Fatalf("qhost runs other than in %q:\n%s", dumpsStep, unit)
+	}
+	init, dumps, packages := strings.Index(unit, "ExecStartPre=/bin/sh -c 'rm -rf "), strings.Index(unit, dumpsStep),
+		strings.Index(unit, "ExecStartPre=/bin/sh -c "+"'"+"out=$$1")
+	if init < 0 || dumps < init || packages < dumps {
+		t.Fatalf("the dumps do not run after the start and before the package list:\n%s", unit)
 	}
 }
 

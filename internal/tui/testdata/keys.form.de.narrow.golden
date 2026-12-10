@@ -29,14 +29,14 @@
   ║              Öffnet die Befehlszeile, um einen   ║─╯
   ║              Befehl über seinen Namen            ║─╮
   ║              auszuführen.                        ║ │
-  ║   F3         laufende Arbeit                     ║ │
-  ║              Listet die laufende Arbeit und wie  ║─╯
-  ║              die letzte Arbeit endete.           ║─╮
+  ║   F3         laufende Arbeit                     ║─╯
+  ║              Listet die laufende Arbeit und wie  ║─╮
+  ║              die letzte Arbeit endete.           ║ │
   ║   ctrl+c     Beenden                             ║ │
   ║              Beendet das Programm sofort, ohne   ║─╯
-  ║              Rückfrage.                          ║  
-  ║                                                  ║  
-  ║ enter ausführen  / Suchen  esc/k Schließen       ║  
+  ║              Rückfrage.                          ║─╮
+  ║                                                  ║ │
+  ║ enter ausführen  / Suchen  esc/k Schließen       ║─╯
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
