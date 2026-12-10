@@ -87,6 +87,7 @@ func RegisterVPNActions(r *Registry, h VPNHost) error {
 		{ID: ActionVPNHubSetup, Plan: h.planSetup, Inverse: h.inverse}, {ID: ActionVPNHubRemove, Plan: h.planRemove},
 		{ID: ActionVPNMemberInvite, Plan: h.planInvite, Inverse: h.inverse}, {ID: ActionVPNMemberAdd, Plan: h.planMemberAdd, Inverse: h.inverse},
 		{ID: ActionVPNMemberRemove, Plan: h.planMemberRemove, Inverse: h.inverse}, {ID: ActionVPNJoin, Plan: h.planJoin, Inverse: h.inverse},
+		{ID: ActionVPNDeviceAdd, Plan: h.planDeviceAdd, Inverse: h.inverse},
 	} {
 		if err := r.Register(d); err != nil {
 			return err
@@ -201,67 +202,6 @@ func (h VPNHost) forwardPart() Plan {
 			return nil
 		},
 	}
-}
-
-func routeSpec(n netip.Prefix) []string {
-	return []string{"route", "allow", "in", "on", vpnhub.Interface, "out", "on", vpnhub.Interface, "from", n.String(), "to", n.String()}
-}
-
-// routePart adds (add) or deletes the one ufw rule that forwards inside the network of the VPN, with its comment. ufw
-// deletes a route rule as "ufw route delete allow ...": "ufw delete route ..." is invalid syntax there.
-func (h VPNHost) routePart(n netip.Prefix, add bool) Plan {
-	argv := append([]string{"ufw"}, routeSpec(n)...)
-	if add {
-		argv = append(argv, "comment", vpnhub.RouteComment)
-	} else {
-		argv = append([]string{"ufw", "route", "delete"}, routeSpec(n)[1:]...)
-	}
-	return Plan{
-		Commands: []Command{{Argv: argv}},
-		Capture: func(ctx context.Context) (json.RawMessage, error) {
-			if err := h.Firewall.ufwLeads(ctx); err != nil {
-				return nil, err
-			}
-			has, err := hasUFWRoute(h.Firewall.Env.FS, n)
-			switch {
-			case err != nil:
-				return nil, Refusef("the rules of the firewall cannot be read: %v", err)
-			case add && has:
-				return nil, Refusef(vpnRouteBlocked, n, vpnhub.Interface)
-			case !add && !has:
-				return json.RawMessage(noFileState), nil // nothing to delete, as after a rule taken away by hand
-			}
-			return json.Marshal(vpnRouteState{Network: n.String()})
-		},
-		Check: func(context.Context) error {
-			if has, err := hasUFWRoute(h.Firewall.Env.FS, n); err != nil || has != add {
-				return fmt.Errorf("the forwarding rule of ufw for %s is not as wanted after the change", n)
-			}
-			return nil
-		},
-	}
-}
-
-type vpnRouteState struct {
-	Network string `json:"network"`
-}
-
-// hasUFWRoute reads user.rules for the route rule that routePart makes, e.g.
-//
-//	### tuple ### route:allow any any 10.99.0.0/24 any 10.99.0.0/24 in_qhost0!out_qhost0
-func hasUFWRoute(fsys fs.FS, n netip.Prefix) (bool, error) {
-	data, err := fs.ReadFile(fsys, "etc/ufw/user.rules")
-	if err != nil {
-		return false, err
-	}
-	for _, line := range strings.Split(string(data), "\n") {
-		f := strings.Fields(line)
-		if len(f) >= 10 && strings.Join(f[:3], " ") == "### tuple ###" && f[3] == "route:allow" &&
-			f[6] == n.String() && f[8] == n.String() && f[9] == "in_"+vpnhub.Interface+"!out_"+vpnhub.Interface {
-			return true, nil
-		}
-	}
-	return false, nil
 }
 
 func (h VPNHost) serviceUpPart() (Plan, error) {
@@ -385,6 +325,8 @@ func (h VPNHost) inversePart(ps recipePartState) (Plan, error) {
 		return h.Firewall.inverse(true)(ps.State)
 	case vpnPartPeerConfig, vpnPartPeerLive:
 		return inversePeer(ps)
+	case vpnPartDevicePeer, vpnPartInternetRoute, vpnPartNATConfig, vpnPartNATLive:
+		return h.inverseDevicePart(ps)
 	case vpnPartService:
 		ps.Kind = partServiceUp // the part is the generic one that turned the unit on
 		return recipeActions{rd: h.Services}.inverseService(ps)
@@ -463,5 +405,6 @@ func (h VPNHost) planRemove(args []string, _ []byte) (Plan, error) {
 		"in the firewall, and delete %s, %s (with the private key of the hub) and %s. Forwarding of IPv4 stays on, since other services may need it. "+
 		"Members can no longer connect, and a new hub makes a new key.",
 		st.Hub.DNSName, vpnhub.Unit, s.Network, s.Port, vpnhub.SysctlPath, vpnhub.ConfigPath, vpnhub.StatePath)
-	return composePlan(sentence, nil, parts), nil
+	extra, more := h.hubRemoveEgress(st, s.Network)
+	return composePlan(sentence+more, nil, slices.Insert(parts, 2, extra...)), nil
 }

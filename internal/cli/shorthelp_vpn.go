@@ -6,6 +6,7 @@ var vpnShortHelp = map[string]string{
 
 - hub setup, show and remove make this host the hub, show it with its state, or take it away again.
 - members invite, accept, list and remove let hosts in on the hub; join and answer run on the new host.
+- devices add and remove give your phone or laptop a configuration for its WireGuard app, on the hub.
 - Nothing changes on a host until you set the hub up or join with an invitation.
 
 Example:
@@ -77,7 +78,7 @@ Example:
 
 	"vpn members list": `list shows the members of the hub and the open invitations.
 
-- For each member: name, address, public key, when it joined and its last contact. The last contact needs sudo; without it the field says needs-root.
+- For each member, a host or a device: name, address, public key, when it joined and its last contact. The last contact needs sudo; without it the field says needs-root.
 - For each invitation: name, address and when it expires. No private key is shown.
 
 Example:
@@ -90,6 +91,32 @@ Example:
 
 Example:
   sudo qhost vpn members remove web-1`,
+
+	"vpn devices": `devices lets your own devices, such as a phone or a laptop, into the network of the hub.
+
+- add makes the key of the device and shows its configuration once as a QR code, or takes the public key that the app of the device made.
+- remove takes a device out again. 'qhost vpn members list' shows the devices with the kind device.
+
+Example:
+  sudo qhost vpn devices add phone-anna`,
+
+	"vpn devices add": `add lets a device into your WireGuard network and shows the configuration for its WireGuard app.
+
+- By default qhost makes the key of the device and shows the configuration once, as a QR code and as text; --file also writes it to a new file that belongs to you. qhost keeps no copy: delete the file once the device has it.
+- With --key the app of the device made its key; qhost adds only the public key and shows the configuration without a private key.
+- Only the traffic for the network goes through the hub. --internet --dns <ip> sends all traffic through the hub, which then forwards the internet traffic of such devices and translates their addresses (NAT); the device asks the DNS server you name.
+- Admins: it adds the peer to /etc/wireguard/qhost0.conf, reloads wg-quick@qhost0 and records the device in /etc/qhost/vpn.json. The first device with --internet adds a ufw route rule from qhost0 to the outside, an iptables MASQUERADE rule and its PostUp and PreDown lines; removing the last one takes them away. 'sudo qhost host undo' takes it back. Run it with sudo.
+
+Example:
+  sudo qhost vpn devices add phone-anna --file ./phone-anna.conf`,
+
+	"vpn devices remove": `remove takes a device out of your WireGuard network.
+
+- The device is taken off the running interface and out of the configuration and the state file; it no longer reaches the hub.
+- The configuration on the device stays there. 'sudo qhost host undo' adds the device again. Run it with sudo.
+
+Example:
+  sudo qhost vpn devices remove phone-anna`,
 
 	"vpn join": `join makes this host a member of the hub with the invitation from the hub.
 

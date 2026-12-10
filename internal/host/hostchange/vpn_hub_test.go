@@ -21,16 +21,18 @@ import (
 // vpnWorld is an invented host below a temporary root. It runs the built-in steps for real and plays ufw, sysctl and
 // systemd for the commands it receives, nothing else, so no real firewall, key or service is touched.
 type vpnWorld struct {
-	fw      *fwWorld
-	calls   []string
-	forward string
-	active  bool
-	enabled bool
-	wgThere bool
-	routes  []netip.Prefix
-	keys    []string          // the private keys that were made
-	failUfw bool              // the next ufw command fails once
-	peers   map[string]string // the peers that wg set gave the running interface, by key
+	fw         *fwWorld
+	calls      []string
+	forward    string
+	active     bool
+	enabled    bool
+	wgThere    bool
+	routes     []netip.Prefix
+	keys       []string          // the private keys that were made
+	failUfw    bool              // the next ufw command fails once
+	failReload bool              // systemctl reload fails
+	peers      map[string]string // the peers that wg set gave the running interface, by key
+	nat        []string          // the NAT rules on the running interface; stopping it deletes them (PreDown)
 }
 
 func (w *vpnWorld) Run(ctx context.Context, c Command) ([]byte, error) {
@@ -45,12 +47,13 @@ func (w *vpnWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 		return []byte("ERROR: demo failure"), errors.New("exit status 1")
 	case c.Argv[0] == "sysctl":
 		w.forward = strings.TrimPrefix(c.Argv[2], forwardingKey+"=")
-	case c.Argv[0] == "systemctl":
+	case c.Argv[0] == "systemctl" && c.Argv[1] != "reload":
 		w.active, w.enabled = c.Argv[1] == "enable", c.Argv[1] == "enable"
 		iface := w.fw.path("sys/class/net/" + vpnhub.Interface)
 		if w.active {
 			return nil, os.MkdirAll(iface, 0o755)
 		}
+		w.nat = nil
 		return nil, os.RemoveAll(iface)
 	case c.Argv[0] == "ufw" && c.Argv[1] == "route" && c.Argv[2] == "delete":
 		w.setRoute(false, append([]string{"route"}, c.Argv[3:]...))
@@ -67,6 +70,12 @@ func (w *vpnWorld) runOther(ctx context.Context, c Command) ([]byte, error) {
 	switch {
 	case c.Builtin && c.Argv[0] == stepVPNMember:
 		return nil, runVPNMemberStep(c)
+	case c.Builtin && c.Argv[0] == stepVPNDevice:
+		return runVPNDeviceStep(c)
+	case c.Argv[0] == "systemctl":
+		return w.reload()
+	case c.Argv[0] == "iptables":
+		return w.iptables(c.Argv)
 	case c.Argv[0] == "wg" && c.Argv[5] == "remove":
 		delete(w.peers, c.Argv[4])
 	case c.Argv[0] == "wg":
@@ -77,9 +86,13 @@ func (w *vpnWorld) runOther(ctx context.Context, c Command) ([]byte, error) {
 	return nil, nil
 }
 
-// setRoute writes or removes the line that ufw keeps for "route allow in on I out on I from N to N".
+// setRoute writes or removes the line that ufw keeps for "route allow in on I out on I from N to N" or "route allow in on
+// I from N".
 func (w *vpnWorld) setRoute(add bool, a []string) {
-	line := "### tuple ### route:allow any any " + a[9] + " any " + a[11] + " in_" + a[4] + "!out_" + a[7]
+	line := "### tuple ### route:allow any any 0.0.0.0/0 any " + a[6] + " in_" + a[4]
+	if a[5] != "from" {
+		line = "### tuple ### route:allow any any " + a[9] + " any " + a[11] + " in_" + a[4] + "!out_" + a[7]
+	}
 	path := w.fw.path("etc/ufw/user.rules")
 	data, _ := os.ReadFile(path)
 	var keep []string

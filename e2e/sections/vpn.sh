@@ -18,6 +18,16 @@
 # cuts the host off. The second host finds the DNS name of the hub through an entry in its /etc/hosts. The private
 # keys stay each on its own host: in no output, state, journal or log of either host, and the hub holds no key of the
 # second host. The second host runs only for this section.
+# While the hub runs, devices of the admin join it too, each simulated by a container with wireguard-tools of the local
+# package source and without qhost: sudo qhost --output json vpn devices add on the hub makes the key pair of the first
+# device and prints its configuration in the field config, with --file also into a new file of the admin (0600), which a
+# second use of the same path refuses; the device brings up an interface with it (wg-quick up, the DNS name of the hub
+# through its /etc/hosts) and pings the hub. The hub keeps its private key nowhere: not in a file, the state, the journal
+# or a log. A second device makes its key pair itself (wg genkey, wg pubkey), the hub gets only the public key with --key
+# and prints a configuration without a private key, which the device completes. A third device with --internet --dns only
+# needs the rules: ufw status shows the route rule with its comment and iptables the MASQUERADE rule for the network, and
+# both are gone with the last such device. The list shows all as devices, and removing a device cuts it off. The devices
+# run only for this section.
 # Debian only: the recipe wireguard is apt only.
 # Needs install: the host service, the release, the journal of the host changes and /etc/qhost-deploy of the deploy
 # service, where the firewall actions keep the list of open ports, and the release the second host installs. ufw is
@@ -147,6 +157,115 @@ vpn_members() {
 	rm -f "$work/vpn-seen" "$work/vpn.out" "$work/vpn.err"
 }
 
+# vpn_state_leak succeeds when the key $2 stands in a file of the container $1 outside of the system, its state, its
+# journal or its logs. The call of vpn_run is not searched: it prints the configuration of a device on purpose.
+vpn_state_leak() {
+	docker exec "$1" sh -c 'grep -rIqF -e "$1" /etc /home /root /tmp /var/lib/qhost /var/lib/qhost-host /var/log 2>/dev/null ||
+		journalctl --no-pager -o cat 2>/dev/null | grep -qF -e "$1"' sh "$2"
+}
+
+# vpn_device_start starts the container $1 as a device: no qhost, wireguard-tools of the local package source, and the
+# DNS name of the hub $3 through /etc/hosts as the address $2.
+vpn_device_start() {
+	docker run -d --name "$1" --label "$label" --network "$net" --privileged $(host_limits) "$(host_image)" sleep infinity >/dev/null ||
+		fail "cannot start the device $1"
+	docker exec "$1" sh -c "echo '$2 $3' >>/etc/hosts" || fail "cannot name the hub on the device $1"
+	(host=$1; packages_provide_updates) || fail "cannot refresh the local package source of the device $1"
+	docker exec "$1" apt-get install -y -qq --no-install-recommends wireguard-tools >/dev/null 2>&1 || fail "cannot install wireguard-tools on the device $1"
+}
+
+# vpn_device_up brings up qdev on the container $1 with the configuration $2.
+vpn_device_up() {
+	printf '%s\n' "$2" | docker exec -i "$1" sh -c 'umask 077; cat >/etc/wireguard/qdev.conf' || fail "cannot write the configuration on the device $1"
+	docker exec "$1" wg-quick up qdev >/dev/null 2>&1 || fail "wg-quick up failed on the device $1: $(docker exec "$1" wg-quick up qdev 2>&1)"
+}
+
+# vpn_device_add adds the device $1 on the hub with the options $2... and sets vd_out, vd_conf and vd_address.
+vpn_device_add() {
+	vda_name=$1
+	shift
+	vd_out=$(vpn_run "$host" vpn devices add "$vda_name" "$@") || fail "vpn devices add $vda_name failed: $vd_out $(cat "$work/vpn.err")"
+	vd_conf=$(printf '%s' "$vd_out" | jq -r '.config // empty')
+	vd_address=$(printf '%s' "$vd_out" | jq -r '.address // empty')
+	[ -n "$vd_conf" ] && [ -n "$vd_address" ] || fail "the report of vpn devices add $vda_name lacks config or address: $(printf '%s' "$vd_out" | jq 'del(.config)')"
+}
+
+# vpn_devices runs the steps of the devices while the hub runs; see the head.
+vpn_devices() {
+	vd_dns=vpn.example.org vd_file=/tmp/qhost-e2e-device.conf vd1=$prefix-vpn-device1 vd2=$prefix-vpn-device2
+	hub_ip=$(docker inspect -f "{{(index .NetworkSettings.Networks \"$net\").IPAddress}}" "$host") && [ -n "$hub_ip" ] || fail 'cannot read the address of the hub on the test network'
+	(umask 077 && : >"$work/vpn-seen")
+	docker exec "$host" rm -f "$vd_file"
+
+	step 'two containers stand in as devices with wireguard-tools and the DNS name of the hub'
+	vpn_device_start "$vd1" "$hub_ip" "$vd_dns"
+	vpn_device_start "$vd2" "$hub_ip" "$vd_dns"
+	if docker exec "$host" iptables -w -t nat -S POSTROUTING | grep -qF -e '-s 10.99.0.0/24'; then fail 'the hub translates the network before a device uses the internet'; fi
+
+	step 'sudo qhost vpn devices add makes the key of the first device, prints its configuration and writes it to a new file of the admin'
+	vpn_device_add e2e-phone --file "$vd_file"
+	printf '%s' "$vd_out" | jq -e --arg f "$vd_file" '.device == "e2e-phone" and .file == $f' >/dev/null || fail "the report does not name the device and the file: $(printf '%s' "$vd_out" | jq 'del(.config)')"
+	printf '%s\n' "$vd_conf" | grep -q '^PrivateKey = ' || fail 'the configuration of the device holds no private key'
+	printf '%s\n' "$vd_conf" | grep -qF "Endpoint = $vd_dns:51820" || fail 'the configuration of the device does not name the hub'
+	dev1_key=$(printf '%s\n' "$vd_conf" | sed -n 's/^PrivateKey = //p')
+	[ "$(docker exec "$host" stat -c '%U %a' "$vd_file")" = "$admin 600" ] || fail "$vd_file is $(docker exec "$host" stat -c '%U %a' "$vd_file"), want $admin 600"
+	[ "$(docker exec "$host" cat "$vd_file")" = "$vd_conf" ] || fail 'the file differs from the configuration in the report'
+	if grep -qF -e "$dev1_key" "$work/vpn.err"; then fail 'the standard error of vpn devices add shows the private key'; fi
+	vpn_member e2e-phone '' | jq -e '.kind == "device" and .address == "'"$vd_address"'"' >/dev/null || fail "the list does not show the device: $(vpn_member e2e-phone '')"
+
+	step 'a second use of the same file is refused and adds no device'
+	if out=$(vpn_run "$host" vpn devices add e2e-tablet --file "$vd_file"); then fail "vpn devices add over an existing file succeeded: $out"; fi
+	grep -q 'exists already' "$work/vpn.err" || fail "the refusal does not say that the file exists: $(cat "$work/vpn.err")"
+	[ -z "$(vpn_member e2e-tablet '')" ] || fail 'the refused call added a device'
+	[ "$(docker exec "$host" cat "$vd_file")" = "$vd_conf" ] || fail 'the refused call changed the file'
+
+	step 'the first device brings up an interface with the configuration and pings the hub; the hub keeps no key of it'
+	vpn_device_up "$vd1" "$vd_conf"
+	wait_for 'the first device to reach the hub' 30 vpn_ping "$vd1" 10.99.0.1
+	docker exec "$host" rm -f "$vd_file"
+	if vpn_state_leak "$host" "$dev1_key"; then fail 'the private key of the first device stands in a file, state, journal or log of the hub'; fi
+	if docker exec "$host" grep -qF -e "$dev1_key" "$vpn_conf"; then fail 'the configuration of the hub holds the private key of the first device'; fi
+
+	step 'a second device makes its key itself: the hub gets only the public key and prints a configuration without a private key'
+	dev2_key=$(docker exec "$vd2" wg genkey) && dev2_pub=$(printf '%s\n' "$dev2_key" | docker exec -i "$vd2" wg pubkey) && [ -n "$dev2_pub" ] || fail 'the second device cannot make its key pair'
+	vpn_device_add e2e-laptop --key "$dev2_pub"
+	if printf '%s\n' "$vd_conf" | grep -q '^PrivateKey'; then fail 'the configuration for a device with its own key holds a private key line'; fi
+	printf '%s' "$vd_out" | jq -e --arg k "$dev2_pub" '.public_key == $k' >/dev/null || fail 'the report does not show the public key of the second device'
+	vd_conf=$(printf '%s\n' "$vd_conf" | sed "s|^# PrivateKey: .*|PrivateKey = $dev2_key|")
+	vpn_device_up "$vd2" "$vd_conf"
+	wait_for 'the second device to reach the hub' 30 vpn_ping "$vd2" 10.99.0.1
+	if vpn_key_leak "$host" "$dev2_key" || vpn_state_leak "$host" "$dev2_key"; then fail 'the private key of the second device stands on the hub'; fi
+
+	step 'a device with --internet --dns shows in the list, and ufw and iptables hold the rules for the internet through the hub'
+	vpn_device_add e2e-gateway --internet --dns 192.0.2.53
+	printf '%s\n' "$vd_conf" | grep -qx 'DNS = 192.0.2.53' || fail 'the configuration lacks the DNS server'
+	printf '%s\n' "$vd_conf" | grep -qx 'AllowedIPs = 0.0.0.0/0' || fail 'the configuration does not send all traffic through the hub'
+	vpn_member e2e-gateway '' | jq -e '.kind == "device"' >/dev/null || fail "the list does not show the device with internet: $(vpn_member e2e-gateway '')"
+	[ "$(docker exec -u "$admin" "$host" qhost --output json vpn members list | jq '[.[] | select(.kind == "device")] | length')" = 3 ] || fail 'the list does not show the three devices'
+	status=$(docker exec "$host" ufw status 2>&1)
+	printf '%s\n' "$status" | grep -F 'ALLOW FWD' | grep -F '10.99.0.0/24' | grep -qF '# WireGuard VPN internet' || fail "ufw status lacks the route rule with its comment: $status"
+	docker exec "$host" iptables -w -t nat -S POSTROUTING | grep -qF -e '-s 10.99.0.0/24 ! -o qhost0 -j MASQUERADE' ||
+		fail "iptables holds no MASQUERADE rule for the network: $(docker exec "$host" iptables -w -t nat -S POSTROUTING 2>&1)"
+	docker exec "$host" grep -q '^PostUp = iptables .*MASQUERADE' "$vpn_conf" || fail "$vpn_conf lacks the PostUp line of the NAT"
+
+	step 'the devices are members of the hub: remove cuts the first two off, and the last device with internet takes the rules with it'
+	out=$(vpn_run "$host" vpn devices remove e2e-phone) || fail "vpn devices remove failed: $out $(cat "$work/vpn.err")"
+	[ -z "$(vpn_member e2e-phone '')" ] || fail 'the list still shows the first device after the removal'
+	if vpn_ping "$vd1" 10.99.0.1; then fail 'the first device still reaches the hub after the removal'; fi
+	vpn_ping "$vd2" 10.99.0.1 || fail 'removing the first device cut the second one off'
+	out=$(vpn_run "$host" vpn devices remove e2e-laptop) || fail "vpn devices remove failed: $out $(cat "$work/vpn.err")"
+	if vpn_ping "$vd2" 10.99.0.1; then fail 'the second device still reaches the hub after the removal'; fi
+	docker exec "$host" ufw status | grep -qF 'WireGuard VPN internet' || fail 'the rules of the internet went before the last device with internet'
+	out=$(vpn_run "$host" vpn devices remove e2e-gateway) || fail "vpn devices remove failed: $out $(cat "$work/vpn.err")"
+	if docker exec "$host" ufw status | grep -qF 'WireGuard VPN internet'; then fail 'the ufw route rule is still there after the last device with internet'; fi
+	if docker exec "$host" iptables -w -t nat -S POSTROUTING | grep -qF -e '-s 10.99.0.0/24'; then fail 'the MASQUERADE rule is still there after the last device with internet'; fi
+	if docker exec "$host" grep -q 'MASQUERADE' "$vpn_conf"; then fail "$vpn_conf still holds the NAT lines after the last device with internet"; fi
+	[ "$(docker exec -u "$admin" "$host" qhost --output json vpn members list | jq '[.[] | select(.kind == "device")] | length')" = 0 ] || fail 'the list still shows a device'
+
+	docker rm -f -v "$vd1" "$vd2" >/dev/null || fail 'cannot remove the devices'
+	rm -f "$work/vpn-seen" "$work/vpn.out" "$work/vpn.err"
+}
+
 # scenario_vpn_hub runs the section; see its head.
 scenario_vpn_hub() {
 	step 'on a host without a hub show says so, and setup without --confirm changes nothing'
@@ -212,6 +331,7 @@ $(vpn_diagnose)"
 	fi
 
 	vpn_members
+	vpn_devices
 
 	step 'sudo qhost vpn hub remove takes the hub back, and the recipe is removed'
 	out=$(as_admin 'sudo qhost --output json vpn hub remove --confirm 2>&1') || fail "vpn hub remove failed: $out"
@@ -236,5 +356,5 @@ $(vpn_diagnose)"
 	[ "$vpn_ports_was" = yes ] || docker exec "$host" rm -f "$vpn_ports"
 	docker exec "$host" rm -f /etc/qhost/recipes.json
 	packages_reset_updates || fail 'cannot reset the package source'
-	log 'scenario: the hub of WireGuard ran on qhost0 with its port open for the reason WireGuard, took a second host by invitation, pinged it both ways, cut it off, kept its key in its file and was removed again'
+	log 'scenario: the hub of WireGuard ran on qhost0 with its port open for the reason WireGuard, took a second host by invitation, pinged it both ways, cut it off, took devices with a key made by qhost and with a key of their own, routed the internet of one, kept its key in its file and was removed again'
 }

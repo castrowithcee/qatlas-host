@@ -101,6 +101,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"cli/vault_dropin.go", "a systemd drop-in that hands the machine key to the host service, whose format is systemd's"},
 	{"cli/vault_key.go", "the machine key of the vault, a key in the format of the kit that systemd hands over"},
 	{"cli/manpage_refresh.go", "the installed manpages, in roff format"},
+	{"host/vpnhub/deviceconfig.go", "the WireGuard configuration of a device, in the format of wg-quick, written once to a new file the admin names; qhost never reads it back"},
 	{"cli/selfmigrate_reverted.go", "an empty mark beside the log of the transitions, which holds no content"},
 	{"cli/selfmigrate_stackgit.go", "puts back the git configuration of a stack folder as it was, a file in git's format"},
 	{"cli/hostproposal.go", "opens the terminal device to ask a question; it stores nothing"},

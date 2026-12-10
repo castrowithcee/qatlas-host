@@ -37,6 +37,8 @@ var notFunctions = map[string]string{
 	"vpn members accept":     "a person pastes the answer of a new host, which lets it into the VPN; the action vpn.member-add is not proposable",
 	"vpn members remove":     "who may reach the hosts through the VPN is decided by a person; the action vpn.member-remove is not proposable",
 	"vpn join":               "a person pastes the invitation of the hub, and the host makes its private key; the action vpn.join is not proposable",
+	"vpn devices add":        "a person adds a device and alone sees its private key once; the action vpn.device-add is not proposable",
+	"vpn devices remove":     "who may reach the hosts through the VPN is decided by a person; the action vpn.member-remove is not proposable",
 	"backup target show-key": "shows the key of the backups to a person; an agent never sees it",
 	"backup browse":          "lists a snapshot with the key of the target, which only a person lets happen",
 	"backup restore":         "overwrites files with a snapshot as root; only a person decides it, the action backup.restore-files is not proposable",
