@@ -57,6 +57,8 @@ type StackParts struct {
 	Folders []string
 	Volumes []StackVolume
 	Dumps   []StackDump
+	// Anonymous says a container of the stack uses an anonymous volume, which a restore leaves as it is.
+	Anonymous bool
 }
 
 // StackVolume is a Docker volume and its folder on the host.
@@ -103,7 +105,8 @@ var (
 func volumeData(name string) string { return path.Join(dockerVolumes, name, "_data") }
 
 // RestoreStackParts turns the answer of the deploy service into the arguments of ActionBackupRestoreStack after
-// the stack: way=<way>, then folder=<path>, volume=<name> and dump=<kind>/<service>/<file> for each. It refuses a volume
+// the stack: way=<way>, then folder=<path>, volume=<name> and dump=<kind>/<service>/<file> for each, and anonymous=yes
+// when the stack uses anonymous volumes. It refuses a volume
 // that lies elsewhere than where the regular backup saves the volumes.
 func RestoreStackParts(p StackParts) ([]string, error) {
 	out := []string{"way=" + p.Way}
@@ -119,6 +122,9 @@ func RestoreStackParts(p StackParts) ([]string, error) {
 	for _, d := range p.Dumps {
 		out = append(out, "dump="+d.Kind+"/"+d.Service+"/"+d.File)
 	}
+	if p.Anonymous {
+		out = append(out, "anonymous=yes")
+	}
 	return out, nil
 }
 
@@ -128,6 +134,8 @@ type stackParts struct {
 	folders []string
 	volumes []string
 	dumps   []StackDump
+	// anonymous says the stack uses anonymous volumes, which are not restored.
+	anonymous bool
 }
 
 // dests are the places the restore empties and fills: the folders, then the folders of the volumes.
@@ -168,8 +176,8 @@ func parseStackParts(args []string) (stackParts, error) {
 			return p, err
 		}
 	}
-	if len(p.folders)+len(p.volumes) == 0 {
-		return p, Refusef("the stack has no data folder and no volume to restore")
+	if len(p.folders)+len(p.volumes)+len(p.dumps) == 0 {
+		return p, Refusef("the stack has no data folder, no volume and no dump of a database to restore")
 	}
 	return p, nil
 }
@@ -188,6 +196,11 @@ func (p *stackParts) add(a string) error {
 			return Argf("%s is not the name of a Docker volume", value)
 		}
 		p.volumes = append(p.volumes, value)
+	case "anonymous":
+		if value != "yes" || p.anonymous {
+			return Argf("%s is not anonymous=yes once", a)
+		}
+		p.anonymous = true
 	case "dump":
 		f := strings.Split(value, "/")
 		if p.way != wayDump || len(f) != 3 || !restoreKind.MatchString(f[0]) || !restoreService.MatchString(f[1]) || !restoreDumpFile.MatchString(f[2]) ||
@@ -196,7 +209,7 @@ func (p *stackParts) add(a string) error {
 		}
 		p.dumps = append(p.dumps, StackDump{Kind: f[0], Service: f[1], File: f[2]})
 	default:
-		return Argf("%s is not one of folder=, volume= and dump=", a)
+		return Argf("%s is not one of folder=, volume=, dump= and anonymous=", a)
 	}
 	return nil
 }
@@ -277,13 +290,19 @@ func stackRestoreSentence(name string, t backuptarget.Target, snapshot, stack st
 	for _, v := range p.volumes {
 		what = append(what, "the volume "+v+" ("+volumeData(v)+")")
 	}
-	fmt.Fprintf(&b, "The %s first restores %s", t.Program(), strings.Join(what, ", "))
 	if len(p.dumps) > 0 {
-		b.WriteString(" and the dumps of its databases")
+		what = append(what, "the dumps of its databases")
 	}
-	fmt.Fprintf(&b, " into the private folder %s and reads them again against the repository, and qhost checks that each is there. "+
-		"Only then does the deploy service stop the stack, and qhost empties each of these folders and copies the content of the snapshot "+
-		"into it with owner and mode (cp -a); what is in them now is not kept. ", RestoreStage)
+	fmt.Fprintf(&b, "The %s first restores %s into the private folder %s and reads them again against the repository, and qhost checks "+
+		"that each is there. Only then does the deploy service stop the stack", t.Program(), strings.Join(what, ", "), RestoreStage)
+	if len(p.dests()) > 0 {
+		b.WriteString(", and qhost empties each of these folders and copies the content of the snapshot into it with owner and mode (cp -a); " +
+			"what is in them now is not kept")
+	}
+	b.WriteString(". ")
+	if p.anonymous {
+		b.WriteString("The stack also keeps data in anonymous volumes, whose names change with their containers; they are not restored. ")
+	}
 	switch {
 	case len(p.dumps) > 0:
 		var dbs []string
@@ -298,6 +317,8 @@ func stackRestoreSentence(name string, t backuptarget.Target, snapshot, stack st
 		b.WriteString("The stack saves its database with its own command, so there is no dump to load: the folders and volumes bring its data back. ")
 	case p.way == wayStop:
 		b.WriteString("The stack is stopped for its backup, so there is no dump to load: the folders and volumes bring its data back. ")
+	case p.way == wayDump:
+		b.WriteString("No database container of the stack has a dump to load: the folders and volumes bring its data back. ")
 	default:
 		b.WriteString("qhost knows no database of the stack by its image, so there is no dump to load: the folders and volumes bring its data back. ")
 	}

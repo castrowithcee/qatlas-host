@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -71,10 +72,34 @@ func (d *dumpService) handleParts(ctx context.Context, raw json.RawMessage) (any
 		}
 	}
 	slices.SortFunc(res.Dumps, func(a, b control.RestoreDump) int { return strings.Compare(a.Service, b.Service) })
+	res.AnonymousVolumes = d.anonymousVolumes(ctx, st.Name, all)
 	if res.Way = stackWay(st, kinds); res.Way != control.DumpWayDump {
 		res.Dumps = []control.RestoreDump{}
 	}
 	return res, fitAnswer(res, "the parts of the stack are too many for one answer")
+}
+
+// anonymousVolume is the name Docker gives a volume a container makes without a name.
+var anonymousVolume = regexp.MustCompile(`^[0-9a-f]{64}$`)
+
+// anonymousVolumes reports whether a container of the own stack mounts an anonymous volume. A container that cannot
+// be inspected counts as none, since the answer only adds a note to the question.
+func (d *dumpService) anonymousVolumes(ctx context.Context, stack string, all []docker.Container) bool {
+	own := d.c.stackDirs()
+	for _, ct := range all {
+		if class, _ := classify(ct.Labels[projectLabel], ct.Labels["com.docker.compose.project.working_dir"], own); class != control.ContainerKindOwn ||
+			ct.Labels[projectLabel] != stack {
+			continue
+		}
+		det, err := d.c.docker.Inspect(ctx, ct.ID)
+		if err != nil {
+			continue
+		}
+		if slices.ContainsFunc(det.Mounts, func(m docker.Mount) bool { return m.Type == "volume" && anonymousVolume.MatchString(m.Name) }) {
+			return true
+		}
+	}
+	return false
 }
 
 // restoreFailed is the answer to a part of the stack that cannot be read, its text redacted.

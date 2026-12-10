@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"sync"
 	"testing"
 
@@ -82,6 +83,15 @@ func TestRestorePartsNameTheFoldersVolumesAndDatabasesOfTheStack(t *testing.T) {
 	}
 	if want := []control.RestoreDump{{Service: "db", Kind: "postgresql", File: "db.sql"}}; !slices.Equal(res.Dumps, want) {
 		t.Errorf("dumps %+v", res.Dumps)
+	}
+	if res.AnonymousVolumes {
+		t.Error("a stack without anonymous volumes is said to have some")
+	}
+	anon := strings.Repeat("ab", 32)
+	fd.details = map[string]docker.Details{"0000000000c1": {Container: fd.list[0], Mounts: []docker.Mount{{Type: "volume", Name: anon}}},
+		"0000000000c3": {Container: fd.list[2], Mounts: []docker.Mount{{Type: "volume", Name: anon}}}}
+	if err := h.call(control.BackupRestorePartsCommand, control.RestorePartsArgs{Stack: "demo-stack"}, &res); err != nil || !res.AnonymousVolumes {
+		t.Errorf("the anonymous volume of the database is not named: %v %+v", err, res)
 	}
 	if err := h.call(control.BackupRestorePartsCommand, control.RestorePartsArgs{Stack: "no-such"}, &res); codeOf(t, err) != control.CodeNoSuchStack {
 		t.Errorf("an unknown stack: %v", err)

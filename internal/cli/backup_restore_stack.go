@@ -27,10 +27,12 @@ const backupRestoreStackLong = "restore-stack runs the action backup.restore-sta
 	"its dump is loaded with the tool of its image (psql, mariadb or mysql, mongorestore --drop, the data file of Redis),\n" +
 	"with the credentials of the container, never on a command line. Last the deploy service starts the stack and checks\n" +
 	"it. A stack that saves its database with its own command or a short stop has no dump: its folders and volumes bring\n" +
-	"it back. If a step after the stop fails, the stack stays stopped and the error says why. The sentence lists every\n" +
-	"folder, volume and database; without --confirm the command stops there with exit code 2 and changes nothing. The\n" +
-	"replaced data is not kept and the change cannot be undone. A stack of a rootless engine is refused; restore its\n" +
-	"folders with 'qhost backup restore'. An agent cannot run it."
+	"it back. Anonymous volumes are not restored, since their names change with their containers: a database that keeps its\n" +
+	"data in one comes back through its dump, and the sentence says when the stack uses one. A stack without a data folder,\n" +
+	"a volume and a dump is refused. If a step after the stop fails, the stack stays stopped and the error says why. The\n" +
+	"sentence lists every folder, volume and database; without --confirm the command stops there with exit code 2 and\n" +
+	"changes nothing. The replaced data is not kept and the change cannot be undone. A stack of a rootless engine is\n" +
+	"refused; restore its folders with 'qhost backup restore'. An agent cannot run it."
 
 // restoreParts asks the deploy service of the system engine what a restore of the stack puts back; tests replace it.
 var restoreParts = func(ctx context.Context, stack string) (control.RestoreParts, error) {
@@ -66,7 +68,7 @@ func (b *engineBackend) RestoreStackArgs(ctx context.Context, target, snapshot, 
 var _ tui.StackRestorePlanner = (*engineBackend)(nil)
 
 func stackPartsOf(p control.RestoreParts) hostchange.StackParts {
-	out := hostchange.StackParts{Way: p.Way, Folders: p.Folders}
+	out := hostchange.StackParts{Way: p.Way, Folders: p.Folders, Anonymous: p.AnonymousVolumes}
 	for _, v := range p.Volumes {
 		out.Volumes = append(out.Volumes, hostchange.StackVolume{Name: v.Name, Mountpoint: v.Mountpoint})
 	}

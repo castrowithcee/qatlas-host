@@ -100,6 +100,36 @@ func TestRestoreStackChecksEverythingBeforeTheStopAndLoadsTheDumpAfterTheData(t 
 	}
 }
 
+func TestRestoreStackWithOnlyADumpLoadsItAndSaysTheAnonymousVolumesStay(t *testing.T) {
+	restoreTargets(t)
+	parts, err := RestoreStackParts(StackParts{Way: wayDump, Dumps: []StackDump{{Service: "db", Kind: "postgresql", File: "db.sql"}}, Anonymous: true})
+	if err != nil || !slices.Equal(parts, []string{"way=dump", "dump=postgresql/db/db.sql", "anonymous=yes"}) {
+		t.Fatalf("parts %q, %v", parts, err)
+	}
+	plan, err := planBackupRestoreStack(append([]string{"disk", "0123abcd", "shop"}, parts...), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lines := displays(plan.Commands)
+	all := strings.Join(lines, "\n")
+	idx := func(prefix string) int {
+		return slices.IndexFunc(lines, func(l string) bool { return strings.HasPrefix(l, prefix) })
+	}
+	order := []int{idx("systemd-run"), idx("find " + RestoreStage + shopDump), idx("cp -- " + RestoreStage + shopDump),
+		idx(builtinPrefix + "stack-restore-stop shop"), idx(builtinPrefix + "stack-dump-load shop db"), idx(builtinPrefix + "stack-restore-start shop")}
+	if slices.Contains(order, -1) || !slices.IsSorted(order) || strings.Contains(all, "stack-restore-data") || !strings.Contains(lines[2], "--include "+shopDump) {
+		t.Errorf("commands:\n%s", all)
+	}
+	for _, want := range []string{"restores the dumps of its databases into", "postgresql in db", "anonymous volumes", "they are not restored"} {
+		if !strings.Contains(plan.Sentence, want) {
+			t.Errorf("the sentence does not say %q: %s", want, plan.Sentence)
+		}
+	}
+	if strings.Contains(plan.Sentence, "empties") {
+		t.Errorf("the sentence names folders to empty: %s", plan.Sentence)
+	}
+}
+
 func TestRestoreStackWithoutADumpSaysWhyAndLoadsNothing(t *testing.T) {
 	restoreTargets(t)
 	for way, want := range map[string]string{wayCommand: "own command", wayStop: "stopped for its backup", wayFiles: "knows no database"} {
@@ -139,6 +169,8 @@ func TestRestoreStackRefusesPartsThatAreNoDataOfAStack(t *testing.T) {
 		"hidden file":       {"way=dump", "volume=a", "dump=postgresql/db/.db.sql"},
 		"service twice":     {"way=dump", "volume=a", "dump=postgresql/db/db.sql", "dump=redis/db/db.rdb"},
 		"other part":        {"way=files", "file=/srv/x"},
+		"anonymous only":    {"way=files", "anonymous=yes"},
+		"anonymous no":      {"way=files", "volume=a", "anonymous=no"},
 	} {
 		if _, err := planBackupRestoreStack(append([]string{"disk", "0123abcd", "shop"}, parts...), nil); err == nil {
 			t.Errorf("%s: accepted", name)

@@ -61,6 +61,14 @@ func TestRegularBackupRestoreStackSaysWhyThereIsNoDumpAndShowsARefusal(t *testin
 		t.Fatalf("the question does not say why there is no dump:\n%s", screen)
 	}
 	m, _ = regularModel(t, i18n.English, wideWidth, 40, regularOn())
+	standInRestoreStack(t, m, []string{"way=dump", "dump=postgresql/db/db.sql", "anonymous=yes"}, nil)
+	send(m, "s")
+	send(m, seq(typed("shop"), keys("f2"))...)
+	if screen := flat(m.render()); m.modal == nil || !strings.Contains(screen, "no volume of its own") ||
+		!strings.Contains(screen, "postgresql in db") || !strings.Contains(screen, "volumes are not restored") {
+		t.Fatalf("the question of a stack with a dump only:\n%s", screen)
+	}
+	m, _ = regularModel(t, i18n.English, wideWidth, 40, regularOn())
 	standInRestoreStack(t, m, nil, errors.New("the deploy service of the system engine has no stack shop"))
 	send(m, "s")
 	send(m, seq(typed("shop"), keys("f2"))...)

@@ -4,20 +4,22 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 // The texts of restoring a stack from a snapshot, on the regular backup page.
 const (
-	textKeyBkRestoreStack     kittui.TextID = "key.bkrestack"
-	textTitleBkRestoreStack   kittui.TextID = "title.bkrestack"
-	textLeadBkRestoreStack    kittui.TextID = "bkr.leadstack"
-	textFieldBkrStack         kittui.TextID = "bkr.fieldstack"
-	textHintBkrStack          kittui.TextID = "bkr.hintstack"
-	textAskBkRestoreStack     kittui.TextID = "bkr.askstack"
-	textWhatBkRestoreStack    kittui.TextID = "bkr.whatstack"
-	textBkrStackVolume        kittui.TextID = "bkr.stackvolume"
-	textBkrStackDump          kittui.TextID = "bkr.stackdump"
-	textBkrStackDumps         kittui.TextID = "bkr.stackdumps"
-	textBkrStackNoDumpCommand kittui.TextID = "bkr.stacknodumpcmd"
-	textBkrStackNoDumpStop    kittui.TextID = "bkr.stacknodumpstop"
-	textBkrStackNoDumpFiles   kittui.TextID = "bkr.stacknodumpfiles"
-	textBkrStackUnavailable   kittui.TextID = "bkr.stackunavailable"
+	textKeyBkRestoreStack      kittui.TextID = "key.bkrestack"
+	textTitleBkRestoreStack    kittui.TextID = "title.bkrestack"
+	textLeadBkRestoreStack     kittui.TextID = "bkr.leadstack"
+	textFieldBkrStack          kittui.TextID = "bkr.fieldstack"
+	textHintBkrStack           kittui.TextID = "bkr.hintstack"
+	textAskBkRestoreStack      kittui.TextID = "bkr.askstack"
+	textWhatBkRestoreStack     kittui.TextID = "bkr.whatstack"
+	textBkrStackVolume         kittui.TextID = "bkr.stackvolume"
+	textBkrStackDump           kittui.TextID = "bkr.stackdump"
+	textBkrStackDumps          kittui.TextID = "bkr.stackdumps"
+	textBkrStackNoDumpCommand  kittui.TextID = "bkr.stacknodumpcmd"
+	textBkrStackNoDumpStop     kittui.TextID = "bkr.stacknodumpstop"
+	textBkrStackNoDumpFiles    kittui.TextID = "bkr.stacknodumpfiles"
+	textBkrStackUnavailable    kittui.TextID = "bkr.stackunavailable"
+	textAskBkRestoreStackDumps kittui.TextID = "bkr.askstackdumps"
+	textBkrStackAnonymous      kittui.TextID = "bkr.stackanonymous"
 )
 
 func init() {
@@ -64,6 +66,14 @@ var backupRestoreStackTexts = map[kittui.TextID][2]string{
 	textBkrStackNoDumpFiles: {
 		"qhost knows no database of the stack, so there is no dump: the folders and volumes bring its data back.",
 		"qhost kennt keine Datenbank des Stacks, darum gibt es keinen Dump: Die Ordner und Volumes bringen seine Daten zurück.",
+	},
+	textAskBkRestoreStackDumps: {
+		"Restore the stack %s from the snapshot %s of the target %s? The stack is stopped; it has no data folder and no volume of its own.",
+		"Den Stack %s aus dem Stand %s des Ziels %s wiederherstellen? Der Stack wird gestoppt. Er hat keinen Datenordner und kein eigenes Volume.",
+	},
+	textBkrStackAnonymous: {
+		"Its anonymous volumes are not restored, since their names change with their containers.",
+		"Seine anonymen Volumes werden nicht wiederhergestellt, weil ihre Namen mit ihren Containern wechseln.",
 	},
 	textBkrStackUnavailable: {
 		"The deploy service cannot name the parts of a stack here.",

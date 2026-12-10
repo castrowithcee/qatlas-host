@@ -28,6 +28,9 @@ type RestoreParts struct {
 	Folders []string        `json:"folders"`
 	Volumes []RestoreVolume `json:"volumes"`
 	Dumps   []RestoreDump   `json:"dumps"`
+	// AnonymousVolumes says a container of the stack uses an anonymous volume, which a restore leaves as it is:
+	// its name changes with the container.
+	AnonymousVolumes bool `json:"anonymous_volumes,omitempty"`
 }
 
 // RestoreVolume is a named volume of the stack: the Docker volume and its folder on the host.

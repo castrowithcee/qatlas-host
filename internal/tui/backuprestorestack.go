@@ -85,13 +85,27 @@ func (msg restoreStackMsg) applyTo(m *Model) {
 		f.problem(t.Lookup(textBkrStackUnavailable), t.Lookup(textFormFix))
 		return
 	}
+	question := m.restoreStackQuestion(msg.args)
+	a := hostAsk{id: hostchange.ActionBackupRestoreStack, args: msg.args, live: true, output: new(bytes.Buffer),
+		question: question, final: t.Lookup(textWhatBkRestoreStack), danger: true}
+	if m.askHost(a, f) {
+		m.dropForm()
+	}
+}
+
+// restoreStackQuestion names every folder, volume and database of the arguments of the restore of a stack, why it has
+// no dump and that its anonymous volumes stay.
+func (m *Model) restoreStackQuestion(args []string) string {
+	t := m.text
 	var places, dbs []string
-	way := ""
-	for _, a := range msg.args[3:] {
+	way, anonymous := "", false
+	for _, a := range args[3:] {
 		kind, value, _ := strings.Cut(a, "=")
 		switch kind {
 		case "way":
 			way = value
+		case "anonymous":
+			anonymous = true
 		case "folder":
 			places = append(places, kittui.Escape(value))
 		case "volume":
@@ -102,20 +116,21 @@ func (msg restoreStackMsg) applyTo(m *Model) {
 			dbs = append(dbs, t.Lookup(textBkrStackDump, k, kittui.Escape(service)))
 		}
 	}
-	question := t.Lookup(textAskBkRestoreStack, kittui.Escape(msg.args[2]), msg.args[1], msg.args[0], strings.Join(places, ", "))
+	question := t.Lookup(textAskBkRestoreStack, kittui.Escape(args[2]), args[1], args[0], strings.Join(places, ", "))
+	if len(places) == 0 {
+		question = t.Lookup(textAskBkRestoreStackDumps, kittui.Escape(args[2]), args[1], args[0])
+	}
+	note := map[string]kittui.TextID{"command": textBkrStackNoDumpCommand, "stop": textBkrStackNoDumpStop}[way]
 	switch {
 	case len(dbs) > 0:
 		question += " " + t.Lookup(textBkrStackDumps, strings.Join(dbs, ", "))
-	case way == "command":
-		question += " " + t.Lookup(textBkrStackNoDumpCommand)
-	case way == "stop":
-		question += " " + t.Lookup(textBkrStackNoDumpStop)
+	case note != "":
+		question += " " + t.Lookup(note)
 	default:
 		question += " " + t.Lookup(textBkrStackNoDumpFiles)
 	}
-	a := hostAsk{id: hostchange.ActionBackupRestoreStack, args: msg.args, live: true, output: new(bytes.Buffer),
-		question: question, final: t.Lookup(textWhatBkRestoreStack), danger: true}
-	if m.askHost(a, f) {
-		m.dropForm()
+	if anonymous {
+		question += " " + t.Lookup(textBkrStackAnonymous)
 	}
+	return question
 }

@@ -164,7 +164,7 @@ Examples:
 
 - The deploy service names the data folders, the volumes and the databases of the stack; the sentence lists them all.
 - Everything is extracted into a private folder and checked first; only then does the stack stop and its folders and volumes get the content of the snapshot.
-- Each database the deploy service knows by its image gets its dump loaded, with the credentials of its container. A stack with its own command or a short stop has no dump.
+- Each database the deploy service knows by its image gets its dump loaded, with the credentials of its container. A stack with its own command or a short stop has no dump. Anonymous volumes are not restored; a database in one comes back through its dump.
 - The stack starts and is checked at the end; if a step after the stop fails, it stays stopped.
 - The replaced data is not kept; it cannot be undone. An agent cannot run it.
 
