@@ -28,13 +28,16 @@ const orderTimeLayout = "2006-01-02 15:04:05 UTC"
 const orderPrefix = "qhost-revert-"
 
 // revertCaps are what the undo of a change needs: account tools rewrite the files of the account databases, file steps
-// restore files of other users with their owner, mode and set-ID bits, and ending processes signals them.
+// restore files of other users with their owner, mode and set-ID bits, ending processes signals them, and firewall
+// tools change the rules of the host through netlink.
 var revertCaps = []int{unix.CAP_AUDIT_WRITE, unix.CAP_CHOWN, unix.CAP_DAC_OVERRIDE, unix.CAP_DAC_READ_SEARCH,
-	unix.CAP_FOWNER, unix.CAP_FSETID, unix.CAP_KILL}
+	unix.CAP_FOWNER, unix.CAP_FSETID, unix.CAP_KILL, unix.CAP_NET_ADMIN, unix.CAP_NET_RAW}
 
 // revertService is the unit an order starts. Its only input is the validated journal id. It leaves out the sandbox
 // options that imply NoNewPrivileges without CAP_SYS_ADMIN, because that would keep the account tools from their
-// SELinux domains and the undo would not run as it does under sudo.
+// SELinux domains and the undo would not run as it does under sudo. It stays in the network namespace of the host
+// because the firewall tools change the rules of the host, and allows only the sockets they need to do so: no IP
+// socket, so the helper opens no connection.
 const revertService = `[Unit]
 Description=qhost: take back change %[1]s after its deadline
 
@@ -42,8 +45,8 @@ Description=qhost: take back change %[1]s after its deadline
 Type=oneshot
 ExecStart=/usr/local/bin/qhost root-helper revert %[1]s
 TimeoutStartSec=15min
-CapabilityBoundingSet=CAP_AUDIT_WRITE CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_KILL CAP_SETPCAP
-PrivateNetwork=yes
+CapabilityBoundingSet=CAP_AUDIT_WRITE CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SEARCH CAP_FOWNER CAP_FSETID CAP_KILL CAP_NET_ADMIN CAP_NET_RAW CAP_SETPCAP
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
 `
 
 // revertTimer fires once at the deadline as an absolute time. Persistent=true fires it at the next start when the
@@ -71,11 +74,15 @@ type Orders struct {
 	Exec hostchange.Executor
 }
 
-func (o Orders) paths(id string) (service, timer, wants string) {
-	dir := o.Dir
-	if dir == "" {
-		dir = DefaultUnitDir
+func (o Orders) dir() string {
+	if o.Dir == "" {
+		return DefaultUnitDir
 	}
+	return o.Dir
+}
+
+func (o Orders) paths(id string) (service, timer, wants string) {
+	dir := o.dir()
 	name := orderPrefix + id
 	return filepath.Join(dir, name+".service"), filepath.Join(dir, name+".timer"),
 		filepath.Join(dir, "timers.target.wants", name+".timer")
@@ -134,6 +141,39 @@ func (o Orders) Add(ctx context.Context, id string, at time.Time) error {
 		return errors.Join(err, o.Remove(ctx, id))
 	}
 	return nil
+}
+
+// StaleServices returns the service files of open orders in the unit directory that differ from revertService, so the
+// ones an earlier release wrote. An order without a service file is left out.
+func (o Orders) StaleServices() ([]string, error) {
+	open, err := ReadOrders(o.dir())
+	if err != nil {
+		return nil, err
+	}
+	var stale []string
+	for _, ord := range open {
+		service, _, _ := o.paths(ord.ID)
+		have, err := os.ReadFile(service)
+		switch {
+		case errors.Is(err, fs.ErrNotExist):
+		case err != nil:
+			return nil, err
+		case string(have) != fmt.Sprintf(revertService, ord.ID):
+			stale = append(stale, service)
+		}
+	}
+	return stale, nil
+}
+
+// RefreshServices rewrites the service files StaleServices names and leaves the timers as they are. The caller reloads
+// systemd.
+func (o Orders) RefreshServices() error {
+	stale, err := o.StaleServices()
+	for _, path := range stale {
+		id, _ := OrderID(filepath.Base(path))
+		err = errors.Join(err, writeUnit(path, fmt.Sprintf(revertService, id)))
+	}
+	return err
 }
 
 // Remove stops the timer of the order of the change with the journal id and removes its files and the stamp of the

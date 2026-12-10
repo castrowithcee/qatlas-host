@@ -6,4 +6,4 @@ package cli
 // the earlier release still runs, which may write the .git it would secure. notifyHostTransition stays out of the
 // start step: it relies on the restart of the host service that follows migrate. So does controlAccountTransition,
 // which the deploy service has no use for.
-var transitions = []transition{deployRootTransition, orphanIDsTransition, notifyHostTransition, heavyTurnTransition, controlAccountTransition}
+var transitions = []transition{deployRootTransition, orphanIDsTransition, notifyHostTransition, heavyTurnTransition, controlAccountTransition, revertUnitTransition}
