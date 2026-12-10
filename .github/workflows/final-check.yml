@@ -43,7 +43,7 @@ jobs:
           - part: e2e-heal
             sections: heal
           - part: e2e-tui
-            sections: tui-sudo access host-key host-tui host-resources software packages backups
+            sections: tui-sudo access host-key host-tui host-resources software epel packages backups
           - part: e2e-docker
             sections: docker docker-stack crowdsec
           - part: e2e-rootless
@@ -58,10 +58,10 @@ jobs:
             sections: old-release
           - part: e2e-rocky9
             host: rocky9
-            sections: install packages firewalld software docker
+            sections: install packages firewalld software epel docker
           - part: e2e-rocky10
             host: rocky10
-            sections: install packages firewalld software docker
+            sections: install packages firewalld software epel docker
           - part: acceptance
     steps:
       # Full history: deps and the section old-release build the old releases from their tags.
