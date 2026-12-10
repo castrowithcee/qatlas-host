@@ -14,10 +14,11 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
-// withHost adds the distribution and release of the host to the settings, for a package source that names them.
+// withHost adds the distribution, release and RHEL major version of the host to the settings, for a package source that names them.
 func (a recipeActions) withHost(values map[string]string) map[string]string {
 	d, c := pkgmgr.DistroFacts(a.env.FS)
-	out := map[string]string{recipe.HostDistro: d, recipe.HostCodename: c}
+	_, major := pkgmgr.RHELFacts(a.env.FS)
+	out := map[string]string{recipe.HostDistro: d, recipe.HostCodename: c, recipe.HostRHELMajor: major}
 	for k, v := range values {
 		out[k] = v
 	}

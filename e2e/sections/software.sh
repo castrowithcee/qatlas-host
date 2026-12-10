@@ -7,8 +7,8 @@
 # foreign, stays unchanged until it is taken over, and removing a taken-over tool ends only the lead of qhost.
 # The tmux recipe is taken over from the tmux of the image and imports a configuration for a user and for the system,
 # undone each time. restic and borg install their package on Debian; on the Rocky hosts, where the packages are only
-# in EPEL, the install is refused. It runs on Debian and on the Rocky Linux hosts, each with the package source of its
-# family (lib/packages.sh).
+# in EPEL, the section epel covers them. fzf is refused there, since qhost sets EPEL up for restic and borg only. It runs
+# on Debian and on the Rocky Linux hosts, each with the package source of its family (lib/packages.sh).
 # Needs install: the host service, the release with the test recipe and the journal of the host changes.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -149,15 +149,7 @@ scenario_software() {
 		printf '%s' "$row" | grep -q '"status":"missing"' || fail "software list does not show $recipe as missing: $row"
 		case $host_os in
 		rocky*)
-			# only in EPEL, which qhost does not set up: refused before any change, the plan included
-			for confirm in '' --confirm; do
-				if out=$(as_admin "sudo qhost software install $recipe $confirm 2>&1"); then fail "software install $recipe succeeded on the RHEL family: $out"; fi
-				printf '%s' "$out" | grep -q 'not in the package sources of this system' || fail "software install $recipe does not say that the package is missing: $out"
-				printf '%s' "$out" | grep -q EPEL || fail "software install $recipe does not name EPEL: $out"
-			done
-			[ -z "$(package_version "$pkg")" ] || fail "$pkg is installed after the refused software install $recipe"
-			printf '%s' "$(as_admin "qhost --output json software show $recipe 2>&1" | tr -d ' \n')" | grep -q '"installable":false' ||
-				fail "software show does not mark $recipe as not installable"
+			# only in EPEL, which the section epel serves and sets up
 			continue
 			;;
 		esac
@@ -219,7 +211,7 @@ scenario_software() {
 	step 'a work tool recipe (fzf) installs its package from the local source and removes it again'
 	case $host_os in
 	rocky*)
-		# only in EPEL, which qhost does not set up: refused
+		# only in EPEL, and qhost sets EPEL up for restic and borg only: refused
 		if out=$(as_admin 'sudo qhost software install fzf --confirm 2>&1'); then fail "software install fzf succeeded on the RHEL family: $out"; fi
 		printf '%s' "$out" | grep -q EPEL || fail "software install fzf does not name EPEL: $out"
 		[ -z "$(package_version fzf)" ] || fail 'fzf is installed after the refused software install fzf'

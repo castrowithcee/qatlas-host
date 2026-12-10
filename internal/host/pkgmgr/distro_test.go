@@ -25,3 +25,21 @@ func TestDistroFacts(t *testing.T) {
 		}
 	}
 }
+
+func TestRHELFacts(t *testing.T) {
+	for osr, want := range map[string][2]string{
+		"ID=rocky\nVERSION_ID=\"9.4\"\n":      {"rocky", "9"},
+		"ID=\"almalinux\"\nVERSION_ID=10.0\n": {"almalinux", "10"},
+		"ID=rhel\nVERSION_ID=\"9.4\"\n":       {"rhel", "9"},
+		"ID=fedora\nVERSION_ID=42\n":          {"", ""},
+		"ID=debian\nVERSION_ID=12\n":          {"", ""},
+	} {
+		d, m := RHELFacts(fstest.MapFS{"etc/os-release": {Data: []byte(osr)}})
+		if d != want[0] || m != want[1] {
+			t.Errorf("%q: %s %s, want %v", osr, d, m, want)
+		}
+	}
+	if d, m := RHELFacts(fstest.MapFS{}); d != "" || m != "" {
+		t.Errorf("no os-release: %s %s", d, m)
+	}
+}
