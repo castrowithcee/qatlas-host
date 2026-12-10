@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"os/exec"
 	"strconv"
 	"strings"
 	"time"
@@ -21,25 +20,12 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/tools"
 )
 
-// latestHandshakes reads when each peer of the hub last made contact, by public key in unix seconds; nil without root,
-// since only root reads the interface.
+// latestHandshakes reads when each peer of the hub last made contact; nil without root.
 func latestHandshakes(ctx context.Context) map[string]int64 {
 	if hostEnv.euid() != 0 {
 		return nil
 	}
-	out, err := exec.CommandContext(ctx, "wg", "show", vpnhub.Interface, "latest-handshakes").Output()
-	if err != nil {
-		return nil
-	}
-	seen := map[string]int64{}
-	for _, line := range strings.Split(string(out), "\n") {
-		if f := strings.Fields(line); len(f) == 2 {
-			if n, err := strconv.ParseInt(f[1], 10, 64); err == nil {
-				seen[f[0]] = n
-			}
-		}
-	}
-	return seen
+	return vpnhub.LatestHandshakes(ctx)
 }
 
 func init() {

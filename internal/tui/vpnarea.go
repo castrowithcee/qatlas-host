@@ -41,6 +41,12 @@ type vpnRead struct {
 	unitActive  bool
 	ifaceUp     bool
 	wireGuardOn bool
+	// members, invites and membership are the rest of the state file; seen is the last contact of each member by public
+	// key in unix seconds, nil without root.
+	members    []vpnhub.Member
+	invites    []vpnhub.Invite
+	membership *vpnhub.Membership
+	seen       map[string]int64
 }
 
 // vpnState is what the interface knows of the hub.
@@ -67,9 +73,13 @@ func readVPNSystem(ctx context.Context) (vpnRead, error) {
 	if err != nil {
 		return vpnRead{}, err
 	}
-	r := vpnRead{hub: st.Hub, wireGuardOn: hostchange.DefaultVPNHost().WireGuardInstalled()}
-	if st.Hub == nil {
+	r := vpnRead{hub: st.Hub, members: st.Members, invites: st.Invites, membership: st.Membership,
+		wireGuardOn: hostchange.DefaultVPNHost().WireGuardInstalled()}
+	if st.Hub == nil && st.Membership == nil {
 		return r, nil
+	}
+	if st.Hub != nil && os.Geteuid() == 0 {
+		r.seen = vpnhub.LatestHandshakes(ctx)
 	}
 	if sv, err := (hostservices.Reader{}).Show(ctx, vpnhub.Unit); err == nil {
 		r.unitActive = sv.Active == "active"
@@ -106,8 +116,20 @@ func (msg vpnMsg) applyTo(m *Model) {
 	m.ts.vpn.st, m.ts.vpn.loaded, m.ts.vpn.err = msg.st, true, nil
 }
 
-// vpnPanel is the panel of the hub: its state, what it means and what qhost sees.
+// vpnPanel is the panels of the tab: the hub and its members, or the membership of a host that joined a hub.
 func (m *Model) vpnPanel(width int) []string {
+	if s := m.ts.vpn.st; m.ts.vpn.loaded && s.hub == nil && s.membership != nil {
+		return m.vpnMemberPanel(width)
+	}
+	lines := m.vpnHubPanel(width)
+	if m.ts.vpn.loaded && m.ts.vpn.st.hub != nil {
+		lines = append(append(lines, ""), m.vpnMembersPanel(width)...)
+	}
+	return lines
+}
+
+// vpnHubPanel is the panel of the hub: its state, what it means and what qhost sees.
+func (m *Model) vpnHubPanel(width int) []string {
 	t, s := m.text, m.ts.vpn.st
 	state, body := textVPNStOff, textVPNOff
 	switch {
@@ -141,13 +163,16 @@ func (m *Model) vpnPanel(width int) []string {
 func (m *Model) vpnHubKnown() bool { return m.vpnShown() && m.ts.vpn.loaded }
 
 func (m *Model) vpnHints() []kittui.Hint {
+	st := m.ts.vpn.st
 	switch {
 	case !m.vpnHubKnown():
 		return nil
-	case m.ts.vpn.st.hub == nil:
-		return []kittui.Hint{{Action: actAdd, Label: textKeyVPNSetup, Priority: 3}}
+	case st.hub == nil && st.membership != nil:
+		return []kittui.Hint{{Action: actCopy, Label: textKeyVPNCopyAnswer, Priority: 3}}
+	case st.hub == nil:
+		return []kittui.Hint{{Action: actAdd, Label: textKeyVPNSetup, Priority: 3}, {Action: actVPNJoin, Label: textKeyVPNJoin, Priority: 3}}
 	}
-	return []kittui.Hint{{Action: actRemove, Label: textKeyVPNRemove, Priority: 3}}
+	return m.vpnHubHints()
 }
 
 func (m *Model) vpnFooter(common, nav []kittui.Hint) []kittui.Hint {
@@ -181,7 +206,7 @@ func (m *Model) vpnAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 			then: func(bool) tea.Cmd { return m.readVPN() }}, nil)
 		return nil, true
 	}
-	return nil, false
+	return m.vpnMemberAction(id)
 }
 
 func (m *Model) vpnSetupForm() *settingsForm {
@@ -219,6 +244,13 @@ func (m *Model) submitVPNSetup(f *settingsForm, v map[kittui.FieldID]kittui.Form
 	t := m.text
 	setup := hostAsk{id: hostchange.ActionVPNHubSetup, args: hostchange.VPNHubSetupArgs(s), then: func(bool) tea.Cmd { return m.readVPN() },
 		question: t.Lookup(textAskVPNSetup, kittui.Escape(s.DNSName), s.Network.String(), strconv.Itoa(s.Port))}
+	return m.askWithWireGuard(f, setup, t.Lookup(textAskVPNSetupWG, kittui.Escape(s.DNSName), s.Network.String(), strconv.Itoa(s.Port)))
+}
+
+// askWithWireGuard asks for the change setup; a host without WireGuard installs it first, in the same question, which
+// installQuestion words.
+func (m *Model) askWithWireGuard(f *settingsForm, setup hostAsk, installQuestion string) tea.Cmd {
+	t := m.text
 	if m.ts.vpn.st.wireGuardOn {
 		if m.askHost(setup, f) {
 			m.dropForm()
@@ -226,8 +258,7 @@ func (m *Model) submitVPNSetup(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return nil
 	}
 	install := hostAsk{id: hostchange.ActionRecipeInstall, args: []string{recipes.WireGuardRecipeName}, next: &setup,
-		then:     func(bool) tea.Cmd { return m.readVPN() },
-		question: t.Lookup(textAskVPNSetupWG, kittui.Escape(s.DNSName), s.Network.String(), strconv.Itoa(s.Port))}
+		then: func(bool) tea.Cmd { return m.readVPN() }, question: installQuestion}
 	first, refusal := m.planHost(install)
 	second, refusal2 := m.planHost(setup)
 	if refusal == "" {

@@ -58,6 +58,10 @@ func (m *Model) submitSoftwareForm(f *settingsForm, v map[kittui.FieldID]kittui.
 		return m.submitRoute(f, v)
 	case formVPNSetup:
 		return m.submitVPNSetup(f, v)
+	case formVPNJoin:
+		return m.submitVPNJoin(f, v)
+	case formVPNInvite, formVPNAccept, formVPNRemove, formVPNCopy:
+		return m.submitVPNHubForm(f, v)
 	case formNSDomain:
 		return m.submitNetDomain(f, v)
 	}
