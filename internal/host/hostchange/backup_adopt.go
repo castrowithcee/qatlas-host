@@ -16,12 +16,21 @@ import (
 )
 
 // ActionBackupAdopt takes over a backup that exists without qhost (internal/backupforeign): it sets up a backup target
-// with the key the backup has used so far, once restic opened the repository with it, switches the regular backup on
+// with the key the backup has used so far, once its tool opened the repository with it, switches the regular backup on
 // to that target and switches off what started the old backup. It cannot be proposed: it needs the key.
 const ActionBackupAdopt = "backup.adopt"
 
-// adoptTools are the tools whose backups a target of qhost can take over; borg and borgmatic join once a target runs borg.
-var adoptTools = map[string]bool{"restic": true, "resticprofile": true}
+// adoptTools are the tools whose backups a target of qhost can take over, each with the tool of the target that keeps
+// its repository.
+var adoptTools = map[string]backuptarget.Tool{"restic": backuptarget.ToolRestic, "resticprofile": backuptarget.ToolRestic,
+	"borg": backuptarget.ToolBorg, "borgmatic": backuptarget.ToolBorg}
+
+// AdoptTool is the tool of the target that takes over a backup found with the tool; false for a tool qhost cannot take
+// over.
+func AdoptTool(tool string) (backuptarget.Tool, bool) {
+	t, ok := adoptTools[tool]
+	return t, ok
+}
 
 var (
 	findingID = regexp.MustCompile(`^[0-9a-f]{12}$`)
@@ -54,8 +63,14 @@ type adoptState struct {
 
 // BackupAdoptArgs builds the arguments of ActionBackupAdopt: the id, tool, trigger and source of the finding f, the
 // name of the new target, the weekdays, start (minutes after midnight) and zone of the backup place of the schedule,
-// and the kind and settings of the target.
+// and the kind and settings of the target. The target gets the tool of the finding: borg for borg and borgmatic.
 func BackupAdoptArgs(f backupforeign.Finding, name string, days []string, start int, zone string, t backuptarget.Target) []string {
+	if tool, ok := adoptTools[f.Tool]; ok {
+		t.Tool = ""
+		if tool == backuptarget.ToolBorg {
+			t.Tool = tool
+		}
+	}
 	args := append([]string{f.ID, f.Tool, f.Trigger, f.Source}, BackupEnableArgs(name, days, start, zone)...)
 	return append(args, t.Args()...)
 }
@@ -66,10 +81,8 @@ func parseAdopt(args []string) (adoption, error) {
 			"target, the weekdays, the start time HH:MM, the time zone and the kind and settings of the target", ActionBackupAdopt)
 	}
 	a := adoption{id: args[0], tool: args[1], trigger: args[2], source: args[3]}
-	switch {
-	case a.tool == "borg" || a.tool == "borgmatic":
-		return adoption{}, Argf("qhost cannot take over a backup with %s yet: its backup targets run restic only. The backup stays as it is.", a.tool)
-	case !adoptTools[a.tool]:
+	tool, ok := adoptTools[a.tool]
+	if !ok {
 		return adoption{}, Argf("unknown backup tool %q", a.tool)
 	}
 	if err := checkTrigger(a.trigger, a.source); err != nil {
@@ -81,6 +94,9 @@ func parseAdopt(args []string) (adoption, error) {
 	}
 	if a.target, err = backuptarget.ParseArgs(args[8], args[9:]); err != nil {
 		return adoption{}, Argf("%v", err)
+	}
+	if a.target.Program() != tool {
+		return adoption{}, Argf("a backup with %s is taken over by a target with the tool %s", a.tool, tool)
 	}
 	return a, nil
 }
@@ -118,7 +134,7 @@ func (h BackupHost) planAdopt(args []string, secret []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, Argf("%v", err)
 	}
-	setup := targetCommands(a.name, a.target, in.Key, access, "adopt", backuptarget.Repo.Open)
+	setup := targetCommands(a.name, a.target, in.Key, access, "adopt", openToAdopt)
 	commands := func(files []backupFile) []Command {
 		return slices.Concat(setup, h.enableCommands(files), a.offCommands())
 	}
@@ -153,14 +169,37 @@ func (a adoption) sentence() string {
 			"the rest of the file stays", a.source, cronMark(a.id)),
 		backupforeign.TriggerConfigFile: "leave its configuration file " + a.source + " as it is, since qhost found nothing that starts it",
 	}[a.trigger]
+	open, kept := "restic cat config", "its snapshots stay"
+	if a.target.Program() == backuptarget.ToolBorg {
+		open = "borg list, which opens only a repository that keeps its key inside and is encrypted (repokey)"
+		kept = "its archives stay, and the retention and the lists of qhost touch only the archives whose names start with " +
+			backuptarget.Tag + "-"
+	}
 	return fmt.Sprintf("Take over the backup %s with %s, started by %s %s: encrypt the key you typed and the access with "+
-		"systemd-creds into %s as the backup target %s at %s, open the repository with restic cat config to check the key, "+
+		"systemd-creds into %s as the backup target %s with %s at %s, open the repository with %s to check the key, "+
 		"add the target to %s, switch the regular backup of the host on to it at %s (systemd time) as %s does, with the "+
-		"service %s, the timer %s and the weekly check, and %s. If restic cannot open the repository, the encrypted files are "+
+		"service %s, the timer %s and the weekly check, and %s. If the repository does not open, the encrypted files are "+
 		"removed again and nothing else changes. From then on the repository receives the scope of the regular backup of "+
-		"qhost; the snapshots in it stay. Nothing secret is written in plain text.", a.id, a.tool, a.trigger, a.source,
-		backuptarget.CredentialDir, a.name, a.target.Repository(), backuptarget.FilePath, a.calendar, ActionBackupEnable,
-		backuprun.ServicePath, backuprun.TimerPath, old)
+		"qhost; %s. Nothing secret is written in plain text.", a.id, a.tool, a.trigger, a.source,
+		backuptarget.CredentialDir, a.name, a.target.Program(), a.target.Repository(), open, backuptarget.FilePath, a.calendar,
+		ActionBackupEnable, backuprun.ServicePath, backuprun.TimerPath, old, kept)
+}
+
+// borgOpenScript runs the open command and, when it fails because the repository keeps its key in a file (keyfile) or
+// is not encrypted, says first that qhost takes over only a repository with its key inside, before what borg printed.
+// The text is fixed; the command comes as arguments.
+const borgOpenScript = `out=$("$@" 2>&1); rc=$?; if [ "$rc" -ne 0 ]; then case "$out" in ` +
+	`*"No key file"*) echo "qhost takes over only a borg repository that keeps its key inside (repokey); this one keeps it in a key file (keyfile).";; ` +
+	`*"unencrypted repository"*) echo "qhost takes over only an encrypted borg repository (repokey); this one is not encrypted.";; ` +
+	`esac; fi; printf '%s\n' "$out"; exit "$rc"`
+
+// openToAdopt opens the repository with its key and changes nothing; for borg it explains a repository qhost cannot
+// take over.
+func openToAdopt(r backuptarget.Repo) []string {
+	if r.Target.Program() != backuptarget.ToolBorg {
+		return r.Open()
+	}
+	return append([]string{"/bin/sh", "-c", borgOpenScript, "borg-open"}, r.Open()...)
 }
 
 // offCommands switch off what started the old backup; a configuration file stays as it is.

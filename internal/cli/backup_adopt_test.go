@@ -74,12 +74,16 @@ func TestBackupAdoptHandsTheTypedKeyToTheAction(t *testing.T) {
 	}
 }
 
-func TestBackupAdoptRefusesBorgAndAnUnknownIDBeforeAskingAnything(t *testing.T) {
+func TestBackupAdoptGivesBorgItsToolAndRefusesBeforeAskingAnything(t *testing.T) {
 	id := useForeignBackup(t, "borg", "")
 	readHidden = func(*os.File) ([]byte, error) { t.Fatal("asked for a secret"); return nil, nil }
-	code, _, errOut := run(t, "backup", "adopt", id, "old", "local", "path=/srv/restic-repo", "--confirm")
-	if code == 0 || !strings.Contains(errOut, "restic only") {
-		t.Errorf("borg: code %d, stderr %q", code, errOut)
+	code, _, errOut := run(t, "backup", "adopt", id, "old", "local", "path=/srv/restic-repo")
+	if code != 2 || !strings.Contains(errOut, "tool=borg") {
+		t.Errorf("borg preview: code %d, stderr %q", code, errOut)
+	}
+	code, _, errOut = run(t, "backup", "adopt", id, "old", "s3", "endpoint=https://s3.example.com", "bucket=demo-backups", "--confirm")
+	if code == 0 || !strings.Contains(errOut, "borg reaches only") {
+		t.Errorf("borg on S3: code %d, stderr %q", code, errOut)
 	}
 	code, _, errOut = run(t, "backup", "adopt", "0123456789ab", "old", "local", "path=/srv/restic-repo", "--confirm")
 	if code == 0 || !strings.Contains(errOut, "backup found") {

@@ -554,11 +554,73 @@ bb_borg() {
 		-e BORG_REPO="ssh://e2e-backup@git.$domain:22$bb_path" "$host" borg "$@"
 }
 
-# scenario_backup_borg proves the tool borg on a target over SFTP: the git platform runs borg serve, the target is set up
-# with --tool borg and its key shown once, the regular backup moves to it and saves a file of /etc, and the weekly
-# check reads the repository and restores files from the last archive. Then the backup goes back to e2e-regular, the
-# target and its repository, the SSH key and borg are taken away again, so the sections after this one see the state
-# scenario_backup_regular left.
+# bba_repo is a local borg repository of an old backup that the timer bba_unit of the administrator runs, with its
+# passphrase in the file bba_pass.
+bba_repo=/mnt/e2e-backups-adopt-borg
+bba_pass=/etc/e2e-adopt-borg.pass
+bba_unit=e2e-oldborg
+
+# bba_drop puts the old borg backup away: its timer, the passphrase file and the repository.
+bba_drop() {
+	docker exec "$host" sh -c "systemctl disable --now $bba_unit.timer >/dev/null 2>&1; rm -f /etc/systemd/system/$bba_unit.service /etc/systemd/system/$bba_unit.timer $bba_pass; rm -rf $bba_repo; systemctl daemon-reload; true"
+}
+
+# bb_adopt proves taking over a backup with borg: a timer of the administrator saves with borg to a local repository
+# that keeps its key inside (repokey), with a passphrase made for the scenario. backup adopt takes it over with that
+# passphrase as a borg target, backup run adds an archive of qhost and leaves the old archive, and host undo gives the
+# timer back. The regular backup is off afterwards; scenario_backup_borg switches it on to its borg target next.
+bb_adopt() {
+	step 'a timer saves with borg to a local repokey repository, and backup adopt takes it over with its passphrase'
+	out=$(as_admin 'sudo qhost backup disable --confirm 2>&1') || fail "backup disable failed: $out"
+	bba_key=$(docker exec "$host" sh -c 'head -c 16 /dev/urandom | od -An -tx1 | tr -d " \n"')
+	[ "${#bba_key}" = 32 ] || fail 'cannot make a passphrase for the old borg repository'
+	bba_drop
+	bba_borg=$(docker exec "$host" sh -c 'command -v borg')
+	printf '%s' "$bba_key" | docker exec -i "$host" sh -c "umask 077; cat >$bba_pass" || fail 'cannot write the passphrase file'
+	docker exec -e BORG_PASSPHRASE="$bba_key" "$host" sh -ec "borg init -q --encryption=repokey $bba_repo; borg create -q $bba_repo::old-1 /etc/hostname" >/dev/null 2>&1 ||
+		fail 'cannot make the old borg repository with an archive'
+	docker exec "$host" sh -ec "printf '[Service]\nType=oneshot\nEnvironment=BORG_PASSCOMMAND=\"cat $bba_pass\"\nExecStart=$bba_borg create $bba_repo::old-{now} /etc/hostname\n' >/etc/systemd/system/$bba_unit.service
+		printf '[Timer]\nOnCalendar=daily\n[Install]\nWantedBy=timers.target\n' >/etc/systemd/system/$bba_unit.timer
+		systemctl daemon-reload; systemctl enable --now $bba_unit.timer" >/dev/null 2>&1 || fail 'cannot set up the old borg timer'
+	bba_id=$(ba_found_id "$bba_unit.timer")
+	[ -n "$bba_id" ] || fail "backup found does not list $bba_unit.timer: $(as_admin 'qhost --output json backup found 2>&1')"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost backup adopt $bba_id e2e-adopted-borg local path=$bba_repo --confirm; echo adopt-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for backup adopt of borg'
+	tui_wait 'Key (password) of the repository' 30
+	tui_type "$bba_key"
+	tui_send Enter
+	tui_wait 'adopt-exit=' 120
+	tui_has 'adopt-exit=0' || fail "backup adopt of the borg backup failed: $(tui_screen)"
+	tui_screen | grep -qF -- "$bba_key" && fail 'the passphrase is on the screen of backup adopt'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" systemctl is-enabled --quiet "$bba_unit.timer" && fail 'the old borg timer is still enabled'
+	bt_listed e2e-adopted-borg | jq -e '.kind == "local" and .tool == "borg"' >/dev/null ||
+		fail "backup target list does not show e2e-adopted-borg as a local borg target: $(bt_listed e2e-adopted-borg)"
+	br_status | jq -e '.enabled == true and .target == "e2e-adopted-borg" and .tool == "borg"' >/dev/null ||
+		fail "backup status does not show the backup on for e2e-adopted-borg with borg: $(br_status)"
+
+	step 'backup run adds an archive of qhost and keeps the old one, and host undo gives the old timer back'
+	br_run ok 300
+	bba_list=$(docker exec -e BORG_PASSPHRASE="$bba_key" "$host" borg list --short "$bba_repo" 2>&1) || fail "borg list of the old repository failed: $bba_list"
+	printf '%s\n' "$bba_list" | grep -qx 'old-1' || fail "the old archive is gone: $bba_list"
+	printf '%s\n' "$bba_list" | grep -q '^qhost-' || fail "the run of qhost made no archive in the old repository: $bba_list"
+	bt_secret_absent "$bba_key" 'the passphrase of the old borg backup'
+	grep -qF -- "$bba_key" "$tui_log" && fail 'the passphrase is in the screens of the scenario'
+	bba_jid=$(as_admin 'sudo qhost --output json host journal 2>/dev/null' | jq -r '[.. | objects | select(.action? == "backup.adopt" and .reversible? == true)][0].id // empty')
+	[ -n "$bba_jid" ] || fail 'the journal holds no backup.adopt entry to undo'
+	out=$(as_admin "sudo qhost host undo $bba_jid --confirm 2>&1") || fail "host undo failed: $out"
+	docker exec "$host" systemctl is-enabled --quiet "$bba_unit.timer" || fail 'the old borg timer is not enabled after the undo'
+	br_status | jq -e '.enabled == false' >/dev/null || fail "the regular backup is still on after the undo: $(br_status)"
+	bt_nothing_set_up e2e-adopted-borg
+	bba_drop
+}
+
+# scenario_backup_borg proves the tool borg: first taking over an old backup with borg (bb_adopt), then a target over
+# SFTP: the git platform runs borg serve, the target is set up with --tool borg and its key shown once, the regular
+# backup moves to it and saves a file of /etc, and the weekly check reads the repository and restores files from the
+# last archive. Then the backup goes back to e2e-regular, the target and its repository, the SSH key and borg are taken
+# away again, so the sections after this one see the state scenario_backup_regular left.
 scenario_backup_borg() {
 	tui_log=$work/backup-borg-screens.log
 	: >"$tui_log"
@@ -569,6 +631,7 @@ scenario_backup_borg() {
 	packages_reset_updates || fail 'cannot reset the package source'
 	docker exec "$host" borg --version >/dev/null 2>&1 || fail 'borg does not run on the host'
 	docker exec "$prefix-git" borg --version >/dev/null 2>&1 || fail 'borg is not on the git platform, which must run borg serve'
+	bb_adopt
 	bt_sftp_key_make
 
 	step 'backup target add --tool borg shows the key once and creates the repository over SFTP'

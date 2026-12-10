@@ -17,29 +17,32 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-const backupAdoptLong = "adopt takes over a backup with restic that 'sudo qhost backup found' lists, by its id, and runs the action\n" +
-	"backup.adopt as root. <name> is the name of the backup target it becomes; <kind> and the settings name the repository\n" +
-	"the backup uses, as for 'qhost backup target add': local path=, sftp host= user= auth=key|password path= [port=],\n" +
-	"s3 endpoint= bucket= [path=], rest url= [user=]. The secrets are never arguments: --ssh-key-file names the private\n" +
-	"key of sftp with auth=key, any other access is asked for at the terminal without echo, and so is the key (password)\n" +
-	"the repository has used so far. The action encrypts the key and the access with systemd-creds and opens the\n" +
-	"repository with restic cat config to check the key; if that fails, it removes the encrypted files again and changes\n" +
-	"nothing else. Then it adds the target, switches the regular backup on to it at the backup place of the schedule like\n" +
-	"'qhost backup enable' and switches off what started the old backup: a timer with systemctl disable --now, a line of\n" +
-	"cron by commenting out that one line behind a mark of qhost that names the id. The files of borgmatic and\n" +
-	"resticprofile stay as they are. From then on the repository receives the scope of the regular backup of qhost; the\n" +
-	"snapshots in it stay. A backup with borg or borgmatic is refused, since the targets of qhost run restic only, and so\n" +
-	"is any while the regular backup of qhost is switched on. 'sudo qhost host undo' starts the old timer or cron line\n" +
-	"again, switches the regular backup off and removes the target with its encrypted key; the repository stays. Without\n" +
-	"--confirm it shows the sentence and the commands, asks for nothing and exits with code 2. Only a person at a terminal\n" +
-	"can take over a backup."
+const backupAdoptLong = "adopt takes over a backup with restic, resticprofile, borg or borgmatic that 'sudo qhost backup found' lists, by its\n" +
+	"id, and runs the action backup.adopt as root. <name> is the name of the backup target it becomes; <kind> and the\n" +
+	"settings name the repository the backup uses, as for 'qhost backup target add': local path=, sftp host= user=\n" +
+	"auth=key|password path= [port=], s3 endpoint= bucket= [path=], rest url= [user=]. The target gets the tool of the\n" +
+	"backup: borg for borg and borgmatic, which reaches only a folder on the host or an SSH server that runs borg (sftp).\n" +
+	"The secrets are never arguments: --ssh-key-file names the private key of sftp with auth=key, any other access is\n" +
+	"asked for at the terminal without echo, and so is the key (password, for borg the passphrase) the repository has\n" +
+	"used so far. The action encrypts the key and the access with systemd-creds and opens the repository to check the key\n" +
+	"(restic cat config, borg list); if that fails, it removes the encrypted files again and changes nothing else. borg\n" +
+	"opens only a repository that keeps its key inside (repokey): one with a key file (keyfile) or without encryption is\n" +
+	"refused with that reason. Then it adds the target, switches the regular backup on to it at the backup place of the\n" +
+	"schedule like 'qhost backup enable' and switches off what started the old backup: a timer with systemctl disable\n" +
+	"--now, a line of cron by commenting out that one line behind a mark of qhost that names the id. The files of\n" +
+	"borgmatic and resticprofile stay as they are. From then on the repository receives the scope of the regular backup\n" +
+	"of qhost; the snapshots in it stay, and with borg the retention and the lists of qhost touch only the archives named\n" +
+	"qhost-*. A backup is refused while the regular backup of qhost is switched on. 'sudo qhost host undo' starts the old\n" +
+	"timer or cron line again, switches the regular backup off and removes the target with its encrypted key; the\n" +
+	"repository stays. Without --confirm it shows the sentence and the commands, asks for nothing and exits with code 2.\n" +
+	"Only a person at a terminal can take over a backup."
 
 func newBackupAdoptCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate
 	var keyFile string
 	cmd := &cobra.Command{
 		Use:   "adopt <id> <name> <kind> [key=value]... [--ssh-key-file <path>]",
-		Short: "Take over a backup with restic that exists without qhost as the regular backup (needs root)",
+		Short: "Take over a backup with restic or borg that exists without qhost as the regular backup (needs root)",
 		Long:  backupAdoptLong,
 		Args:  cobra.MinimumNArgs(3),
 		RunE: func(c *cobra.Command, args []string) error {
@@ -72,7 +75,7 @@ func newBackupAdoptCommand(program *cobracli.Program, secrets *redact.Redactor) 
 }
 
 // backupAdoptAction finds the backup and builds the action; the plan refuses what cannot be taken over, such as a
-// backup with borg, before anything is asked.
+// borg target on S3, before anything is asked.
 func backupAdoptAction(args []string, keyFile string) ([]string, backupforeign.Finding, backuptarget.Target, error) {
 	t, err := backupTargetArgs(args[1:], keyFile)
 	if err != nil {

@@ -288,14 +288,14 @@ func TestBackupAdoptRefusesWithoutAKey(t *testing.T) {
 	}
 }
 
-func TestBackupAdoptRefusesBorgAndAChangedLine(t *testing.T) {
+func TestBackupAdoptRefusesAnotherToolAndAChangedLine(t *testing.T) {
 	f := newAdoptFixture(t)
 	f.write(t, "/etc/cron.d/restic", cronFile)
 	fd := f.finding(t)
-	borg := fd
-	borg.Tool = "borg"
-	if _, err := f.adopt(t, borg, f.w.repoKey); err == nil || !strings.Contains(err.Error(), "restic only") {
-		t.Errorf("borg: %v", err)
+	in, _ := json.Marshal(backuptarget.Input{Key: f.w.repoKey})
+	args := append(BackupAdoptArgs(fd, "old", []string{"mon"}, 90, "UTC", backuptarget.Target{Kind: backuptarget.KindLocal, Path: "/srv/b"}), "tool=borg")
+	if _, err := f.runner.Apply(context.Background(), ActionBackupAdopt, args, in); err == nil || !strings.Contains(err.Error(), "tool restic") {
+		t.Errorf("a borg target for restic: %v", err)
 	}
 	changed := strings.Replace(cronFile, "15 3", "20 3", 1)
 	f.write(t, "/etc/cron.d/restic", changed)

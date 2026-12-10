@@ -19,8 +19,24 @@ import (
 
 var errNoStart = errors.New("the start time of the backup place is not readable")
 
-// adoptableTool says qhost can take over a backup that uses the tool: its targets run restic only.
-func adoptableTool(tool string) bool { return tool == "restic" || tool == "resticprofile" }
+// foundTool is the tool of the target that takes over the backup found: borg for borg and borgmatic, restic for restic
+// and resticprofile; "" for none or one qhost cannot take over.
+func foundTool(f *backupforeign.Finding) string {
+	if f == nil {
+		return ""
+	}
+	tool, _ := hostchange.AdoptTool(f.Tool)
+	return string(tool)
+}
+
+// borgKindProblem is a kind that borg cannot reach: for a new target the tool is wrong, for a backup taken over, whose
+// tool comes from the backup, the kind.
+func (m *Model) borgKindProblem(k formKind) kittui.FormProblem {
+	if k == formBackupAdopt {
+		return m.bad("kind", textProblemBkfBorgKind)
+	}
+	return m.bad("tool", textProblemBkBorgKind)
+}
 
 // chosenForeign is the backup that was found with the id; nil if none.
 func (m *Model) chosenForeign(id string) *backupforeign.Finding {
