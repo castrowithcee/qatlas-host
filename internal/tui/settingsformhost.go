@@ -15,7 +15,7 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitAccountForm(f, v)
 	case formFwOpen, formFwClose, formFwReason:
 		return m.submitFirewall(f, v)
-	case formAssessReason, formSSHPort:
+	case formAssessReason, formSSHPort, formFsAdmin, formFsPort:
 		return m.submitSecurityForm(f, v)
 	case formHostFolder:
 		return m.submitFolderChange(f, v)

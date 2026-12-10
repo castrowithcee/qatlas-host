@@ -9,7 +9,7 @@
   ],
   "installer": {
     "displayName": "Qatlas Host",
-    "nextStep": "Next: sign in again, then run qhost; a change needs sudo qhost."
+    "nextStep": "Next: secure this host with sudo qhost setup. Then sign in again and run qhost; a change needs sudo qhost."
   },
   "service": {
     "unit": "packaging/qhost.service",

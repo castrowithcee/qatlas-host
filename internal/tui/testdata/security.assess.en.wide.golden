@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ▤ Deployment   ⚙ Platform                 
-  (Assessment)  SSH   Firewall   Unusual activity                                                                       
+  (Assessment)  SSH   Firewall   Unusual activity   First setup                                                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                [ a accept ] [ F fix it ]
 ╭─ Assessment ─────────────────────────────────────────────────────────────────────────────────────── score 50 of 100 ─╮
