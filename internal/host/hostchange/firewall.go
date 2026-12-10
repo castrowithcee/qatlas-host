@@ -268,7 +268,7 @@ func (c *firewallChange) plan(sentence string) Plan {
 // withBlock names in the preview and the sentence what Resolve adds while the firewall for containers is on: the block
 // is written again and ufw reloaded. Without the block the plan stays as it is.
 func (h FirewallHost) withBlock(p Plan) Plan {
-	if _, on, err := h.readBlockFiles(); err != nil || !on {
+	if !h.blockOn() {
 		return p
 	}
 	p.Sentence += " The firewall for containers is on, so qhost also writes its rules for the chain " + dockerUserChain +

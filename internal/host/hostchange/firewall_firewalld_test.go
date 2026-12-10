@@ -254,3 +254,33 @@ func TestFirewallInverseRefusesAnUnusableStateOfFirewalld(t *testing.T) {
 		t.Errorf("%v %v", err, p.Commands)
 	}
 }
+
+// The registry of the interfaces plans the firewall actions on the host it is given and nothing else, so the preview
+// names the commands of the firewall that leads that host.
+func TestFirewallPreviewOfTheRegistryFollowsTheGivenHost(t *testing.T) {
+	for kind, want := range map[string][]string{
+		"firewalld": {"firewall-cmd '--zone=<default-zone>' --add-port=8080/tcp", "firewall-cmd --permanent '--zone=<default-zone>' --add-port=8080/tcp",
+			"firewall-cmd '--zone=<default-zone>' --remove-port=8080/tcp", "firewall-cmd --permanent '--zone=<default-zone>' --remove-port=8080/tcp"},
+		"ufw": {"ufw allow 8080/tcp comment 'demo web'", "ufw --force delete allow 8080/tcp"},
+	} {
+		w, _ := newFirewallFixture(t, kind)
+		r := DefaultWithFirewall(w.host())
+		var got []string
+		for id, args := range map[string][]string{ActionFirewallOpen: {"8080", "tcp", "demo web"}, ActionFirewallClose: {"8080", "tcp"}} {
+			plan, err := r.Preview(id, args)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, c := range plan.Commands {
+				if !c.Builtin {
+					got = append(got, c.Display())
+				}
+			}
+		}
+		slices.Sort(got)
+		slices.Sort(want)
+		if !slices.Equal(got, want) {
+			t.Errorf("%s: preview commands %q, want %q", kind, got, want)
+		}
+	}
+}

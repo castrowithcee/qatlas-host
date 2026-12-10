@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/fstest"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -15,14 +16,21 @@ import (
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
 
 var update = flag.Bool("update", false, "rewrite the golden files")
 
 // TestMain makes every test model run as root unless the test says otherwise, so the actions call the service
-// directly whoever runs the tests; a test of the way without root sets its own user.
+// directly whoever runs the tests; a test of the way without root sets its own user. The changes as root are planned
+// on a host without firewall, never on the firewall of the machine.
 func TestMain(m *testing.M) {
 	defaultEuid = func() int { return 0 }
+	defaultHostRegistry = func() *hostchange.Registry {
+		return hostchange.DefaultWithFirewall(hostchange.FirewallHost{Env: hostfirewall.Env{FS: fstest.MapFS{}}})
+	}
 	os.Exit(m.Run())
 }
 
