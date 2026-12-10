@@ -75,8 +75,8 @@ RUN apt-get update \
 # like the Debian archive so that apt and unattended-upgrades treat bookworm-security as security updates. e2e/lib
 # adds the source to apt and resets it. The files are trusted by the source entry, so no key is needed. A third
 # dummy package, qhost-e2e-recipe, is not installed in the image: it is the package of the test recipe and sits in
-# the regular suite only. So is a dummy package borgbackup, for the recipe of borg, and the real package restic of
-# Debian, downloaded here, for the recipe of restic and the backup targets, which run it, and so is the real package
+# the regular suite only. So are the real packages restic and borgbackup of Debian, downloaded here with what borg needs
+# beyond the image, for the recipes of restic and borg and the backup targets, which run them, and so is the real package
 # wireguard-tools of Debian for the recipe wireguard. The build checks that their dependencies are in the image
 # already, as the source offers no other package; the recommended kernel module of wireguard-tools is not there, the
 # kernel of the machine brings it. The Rocky source below has none of them.
@@ -94,6 +94,8 @@ RUN set -eu; \
 	apt-get update -qq; \
 	apt-get install -qq -y --download-only -o "Dir::Cache::archives=$cache" fail2ban python3-systemd nftables gettext-base >/dev/null; \
 	mv "$cache"/*.deb "$repo/pool/updates/"; \
+	apt-get install -qq -y --no-install-recommends --download-only -o "Dir::Cache::archives=$cache" borgbackup >/dev/null; \
+	mv "$cache"/*.deb "$repo/pool/updates/"; \
 	(cd "$repo/pool/updates" && apt-get download restic wireguard-tools); \
 	for pkg in restic wireguard-tools; do \
 		[ "$(apt-get install -s --no-install-recommends "$pkg" | grep -c '^Inst ')" = 1 ] || \
@@ -102,7 +104,6 @@ RUN set -eu; \
 	rm -rf "$cache" /var/lib/apt/lists/*; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
 		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates" "qhost-e2e-recipe 1.0 $repo/pool/updates" \
-		"borgbackup 1.2.4 $repo/pool/updates" \
 		"fzf 1.0 $repo/pool/updates" "micro 1.0 $repo/pool/updates"; do \
 		set -- $spec; \
 		pkg=$(mktemp -d); mkdir "$pkg/DEBIAN"; \
@@ -321,7 +322,7 @@ RUN set -eu; \
 FROM debian:12-slim AS git
 
 RUN apt-get update \
-	&& apt-get install -y --no-install-recommends git openssh-server \
+	&& apt-get install -y --no-install-recommends git openssh-server borgbackup \
 	&& rm -rf /var/lib/apt/lists/* \
 	&& mkdir -p /run/sshd /srv/git \
 	&& useradd --home-dir /srv/git --shell /usr/bin/git-shell git \

@@ -10,6 +10,7 @@
 # credentials, in the system journal or in a log or the state of qhost.
 # Needs install: the host service and the administrator in the group qhost. The git platform of the environment serves
 # SFTP as e2e-backup (git.Dockerfile).
+# The section also proves borg as the tool of an SFTP target: the git platform runs borg serve (scenario_backup_borg).
 # The section also proves the dumps of the databases: a PostgreSQL stack in a local source runs through a regular
 # backup, whose snapshot holds its dump with a known row, while the container is neither stopped nor recreated. It
 # puts the host back as it found it. Debian only: the section is not in scenario_rhel.
@@ -451,6 +452,89 @@ $hook_signing_value
 	bc_run ok 240
 	out=$(qd notify remove br-hook --yes) || fail "notify remove br-hook failed: $out"
 	log 'scenario: the regular backup saved the scope to e2e-regular without the excluded paths, a lost repository made backup-failed, the weekly check restored files and a lost file made backup-check-failed, and it works and stays switched on'
+}
+
+# bb_path is the folder of the borg repository on the git platform, bb_name the target. bb_key is the key of the
+# backups the scenario saved when it set the target up.
+bb_path=/srv/git/e2e-backups-borg
+bb_name=e2e-borg
+
+# bb_borg runs borg as root on the host against the repository of the target bb_name with the arguments $@.
+bb_borg() {
+	docker exec -e BORG_PASSPHRASE="$bb_key" -e BORG_RELOCATED_REPO_ACCESS_IS_OK=yes \
+		-e BORG_RSH="ssh -i $bt_ssh_key -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
+		-e BORG_REPO="ssh://e2e-backup@git.$domain:22$bb_path" "$host" borg "$@"
+}
+
+# scenario_backup_borg proves the tool borg on a target over SFTP: the git platform runs borg serve, the target is set up
+# with --tool borg and its key shown once, the regular backup moves to it and saves a file of /etc, and the weekly
+# check reads the repository and restores files from the last archive. Then the backup goes back to e2e-regular, the
+# target and its repository, the SSH key and borg are taken away again, so the sections after this one see the state
+# scenario_backup_regular left.
+scenario_backup_borg() {
+	tui_log=$work/backup-borg-screens.log
+	: >"$tui_log"
+
+	step 'the recipe borg installs the borg of the distribution, and the git platform has borg for borg serve'
+	packages_provide_updates || fail 'cannot refresh the local package source'
+	out=$(as_admin 'sudo qhost --output json software install borg --confirm 2>&1') || fail "software install borg failed: $out"
+	packages_reset_updates || fail 'cannot reset the package source'
+	docker exec "$host" borg --version >/dev/null 2>&1 || fail 'borg does not run on the host'
+	docker exec "$prefix-git" borg --version >/dev/null 2>&1 || fail 'borg is not on the git platform, which must run borg serve'
+	bt_sftp_key_make
+
+	step 'backup target add --tool borg shows the key once and creates the repository over SFTP'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost backup target add $bb_name sftp host=git.$domain user=e2e-backup auth=key path=$bb_path --tool borg --ssh-key-file $bt_ssh_key --confirm; echo add-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for backup target add'
+	tui_wait 'Type the last group of the key' 30
+	bb_key=$(bt_key_on_screen)
+	[ -n "$bb_key" ] || fail "backup target add shows no key of the backups: $(tui_screen)"
+	tui_type "${bb_key##*-}"
+	tui_send Enter
+	tui_wait 'add-exit=' 180
+	tui_has 'add-exit=0' || fail "backup target add --tool borg failed: $(tui_screen)"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	bt_listed "$bb_name" | jq -e '.kind == "sftp" and .tool == "borg" and .login == "ssh-key"' >/dev/null ||
+		fail "backup target list does not show $bb_name as borg over SFTP: $(bt_listed "$bb_name")"
+	docker exec "$prefix-git" test -f "$bb_path/config" || fail "borg init created no repository at $bb_path on the git platform"
+	bt_secret_absent "$bb_key" "the key of $bb_name"
+
+	step 'the regular backup moves to the borg target and saves a file of /etc as an archive'
+	out=$(as_admin "sudo qhost backup enable $bb_name --confirm 2>&1") || fail "backup enable $bb_name failed: $out"
+	br_status | jq -e --arg n "$bb_name" '.enabled == true and .target == $n and .tool == "borg"' >/dev/null ||
+		fail "backup status does not show the backup on for $bb_name with borg: $(br_status)"
+	docker exec "$host" sh -ec "printf 'saved by borg\n' >$br_marker_etc" || fail 'cannot make the file of the scenario'
+	br_run ok 300
+	br_status | jq -e '.last_result == "ok" and .last_failed_step == ""' >/dev/null || fail "backup status does not show a run with borg that ended well: $(br_status)"
+	out=$(as_admin 'qhost --output json backup snapshots 2>/dev/null') || fail "backup snapshots failed: $out"
+	[ "$(printf '%s' "$out" | jq '[.. | objects | select(has("id"))] | length')" -ge 1 ] || fail "backup snapshots shows no archive of borg: $out"
+	bb_last=$(bb_borg list --short --last 1) || fail "borg list failed: $bb_last"
+	bb_borg list --short "::$bb_last" | grep -qxF "${br_marker_etc#/}" || fail "the archive $bb_last does not hold $br_marker_etc"
+	if bb_borg list --short "::$bb_last" | grep -qxF var/lib/qhost-host/vault/machine-key; then fail 'the archive holds the machine key of the vault'; fi
+	docker exec "$host" rm -f "$br_marker_etc"
+
+	step 'the weekly check reads the borg repository and restores files from the last archive: green, with the files restored'
+	bc_run ok 300
+	bc_status | jq -e --arg n "$bb_name" '.check_failed_step == "" and .check_target == $n and .check_data_percent == 100 and .check_files_chosen > 0 and .check_files_restored == .check_files_chosen' >/dev/null ||
+		fail "backup status does not show a weekly check with borg that read and restored well: $(bc_status)"
+	[ "$(docker exec "$host" find /var/cache/qhost-backup-check -mindepth 1 -maxdepth 1 -name 'restore*' | wc -l)" = 0 ] || fail 'the weekly check left restored files behind'
+	bt_secret_absent "$bb_key" "the key of $bb_name"
+
+	step 'the backup goes back to e2e-regular, and the borg target, its repository, the SSH key and borg are put away'
+	out=$(as_admin 'sudo qhost backup enable e2e-regular --confirm 2>&1') || fail "backup enable e2e-regular failed: $out"
+	br_status | jq -e '.target == "e2e-regular" and .tool == "restic"' >/dev/null || fail "backup status does not show e2e-regular with restic again: $(br_status)"
+	out=$(as_admin "sudo qhost backup target remove $bb_name --confirm 2>&1") || fail "backup target remove $bb_name failed: $out"
+	bt_nothing_set_up "$bb_name"
+	bt_sftp_key_drop
+	docker exec "$prefix-git" rm -rf "$bb_path"
+	docker exec "$host" rm -rf /root/.config/borg /root/.cache/borg
+	packages_provide_updates || fail 'cannot refresh the local package source'
+	out=$(as_admin 'sudo qhost --output json software remove borg --confirm 2>&1') || fail "software remove borg failed: $out"
+	packages_reset_updates || fail 'cannot reset the package source'
+	br_run ok 300
+	bc_run ok 300
+	log 'scenario: the regular backup with borg over SFTP saved the scope, the weekly check restored files from the archive, and the host is back to e2e-regular with restic'
 }
 
 # bd_dir is the local repository with the PostgreSQL stack of scenario_backup_dumps, bd_stack the stack, bd_dump the dump
