@@ -156,7 +156,13 @@ func (r *Runner) undoLocked(ctx context.Context, journalID string, byDeadline bo
 			if def.WantsSecret {
 				return Plan{}, errors.New("the change needs a secret and cannot be redone from the journal")
 			}
-			return def.Plan(orig.Args, nil)
+			plan, err := def.Plan(orig.Args, nil)
+			// Only Capture and Resolve fill in the commands of such a plan, and a restore runs neither: its
+			// preview commands would act on a state they were not made for, such as a list of ports without ports.
+			if err == nil && plan.Resolve != nil {
+				return Plan{}, errors.New("the change depends on the state of the host and cannot be redone from the journal")
+			}
+			return plan, err
 		},
 	})
 	if err != nil || res.Entry.Result != ResultApplied {
