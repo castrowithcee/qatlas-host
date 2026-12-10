@@ -3,19 +3,19 @@
 # Sourced by run.sh; defines only functions and constants.
 
 as_admin() {
-	docker exec -i -u "$admin" "$host" sh -ec "$*"
+	docker exec -i -u "${admin:-}" "${host:-}" sh -ec "$*"
 }
 
 # as_user runs a command on the host as the test user $1.
 as_user() {
 	user=$1
 	shift
-	docker exec -i -u "$user" "$host" sh -c "$*" </dev/null
+	docker exec -i -u "$user" "${host:-}" sh -c "$*" </dev/null
 }
 
 # host_arch prints the architecture of the host as Go and the release targets name it.
 host_arch() {
-	case $(docker exec "$host" uname -m) in
+	case $(docker exec "${host:-}" uname -m) in
 	x86_64) echo amd64 ;;
 	aarch64) echo arm64 ;;
 	*) fail 'unknown architecture of the host' ;;
@@ -24,7 +24,7 @@ host_arch() {
 
 # ensure_user creates the test user $1 without sudo rights and without the group qhost, if it is missing.
 ensure_user() {
-	docker exec "$host" id "$1" >/dev/null 2>&1 || docker exec "$host" useradd --create-home --shell /bin/bash "$1" ||
+	docker exec "${host:-}" id "$1" >/dev/null 2>&1 || docker exec "${host:-}" useradd --create-home --shell /bin/bash "$1" ||
 		fail "cannot create the test user $1"
 }
 
@@ -37,18 +37,18 @@ step() {
 
 # as_rootless runs a command on the host as $rootless_user, with the environment of its rootless Docker engine.
 as_rootless() {
-	as_user "$rootless_user" "export XDG_RUNTIME_DIR=/run/user/$rootless_uid DOCKER_HOST=unix:///run/user/$rootless_uid/docker.sock; $*"
+	as_user "${rootless_user:-}" "export XDG_RUNTIME_DIR=/run/user/${rootless_uid:-} DOCKER_HOST=unix:///run/user/${rootless_uid:-}/docker.sock; $*"
 }
 
 # qd runs the qhost CLI on the host as root; stderr is merged so a failure message can be checked.
 qd() {
-	docker exec -i "$host" qhost "$@" 2>&1 </dev/null
+	docker exec -i "${host:-}" qhost "$@" 2>&1 </dev/null
 }
 
 # qd_stdout runs qhost like qd but prints only its standard output and keeps its exit status. A table read from
 # qd can be torn by a note on standard error, as docker exec copies both streams into one pipe in any order.
 qd_stdout() {
-	docker exec -i "$host" qhost "$@" 2>/dev/null </dev/null
+	docker exec -i "${host:-}" qhost "$@" 2>/dev/null </dev/null
 }
 
 # qd_fails runs qd, requires a non-zero exit and prints the output.
@@ -70,12 +70,12 @@ admin_commit() {
 qd_in() {
 	input=$1
 	shift
-	printf '%s' "$input" | docker exec -i "$host" qhost "$@" 2>&1
+	printf '%s' "$input" | docker exec -i "${host:-}" qhost "$@" 2>&1
 }
 
 # journal prints the log of the deploy service.
 journal() {
-	docker exec "$host" journalctl -u qhost-deploy --no-pager -o cat
+	docker exec "${host:-}" journalctl -u qhost-deploy --no-pager -o cat
 }
 
 # json_value prints the first string value of a key in compact JSON (empty when the key is absent or empty).
@@ -89,5 +89,5 @@ json_values() {
 }
 
 health_is() {
-	[ "$(docker exec "$host" docker inspect -f '{{.State.Health.Status}}' "$1")" = "$2" ]
+	[ "$(docker exec "${host:-}" docker inspect -f '{{.State.Health.Status}}' "$1")" = "$2" ]
 }

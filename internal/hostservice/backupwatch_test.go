@@ -228,3 +228,22 @@ func TestAlertsReadCarriesTheNoticeOfTheBackup(t *testing.T) {
 		}
 	}
 }
+
+func TestBackupViewCarriesTheWeeklyCheckCutToPrintableText(t *testing.T) {
+	r := newBackupRig(t)
+	cfg := r.config()
+	cfg.CheckResultPath = filepath.Join(r.dir, "check-result")
+	w := &backupWatch{cfg: cfg, now: func() time.Time { return r.now }, state: r.dir, log: slog.New(slog.NewTextHandler(io.Discard, nil))}
+	if res := w.view(); res.Check != nil || res.CheckError != "" {
+		t.Fatalf("a check without a result: %+v", res)
+	}
+	text := "format=1\ntarget=disk\nstarted=" + strconv.FormatInt(r.now.Add(-time.Minute).Unix(), 10) + "\nfinished=" + strconv.FormatInt(r.now.Unix(), 10) +
+		"\nservice_result=exit-code\nexit_status=1\nfailed_step=restore\ndata_percent=5\nfiles_wanted=5\nfiles_chosen=4\nfiles_restored=3\nerror=bad\x1b[31m\n"
+	if err := os.WriteFile(cfg.CheckResultPath, []byte(text), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	c := w.view().Check
+	if c == nil || c.OK || c.FailedStep != "restore" || c.Seconds != 60 || c.FilesChosen != 4 || c.FilesRestored != 3 || c.DataPercent != 5 || c.Error != "bad?[31m" {
+		t.Fatalf("check %+v", c)
+	}
+}

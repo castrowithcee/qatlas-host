@@ -230,6 +230,7 @@ func (w *backupWatch) view() control.HostBackupResult {
 		res.Last = run
 		res.SnapshotsError = backupText(r.SnapshotsError, maxBackupText)
 	}
+	w.viewCheck(&res)
 	list, ok, err := backuprun.ReadSnapshots(w.cfg.SnapshotsPath)
 	switch {
 	case err != nil:
@@ -267,4 +268,24 @@ func (s *server) backupRead(*call) (any, error) {
 		return control.HostBackupResult{Snapshots: []control.HostBackupSnapshot{}}, nil
 	}
 	return s.backup.view(), nil
+}
+
+// viewCheck adds the last result of the weekly check, if the host service watches it.
+func (w *backupWatch) viewCheck(res *control.HostBackupResult) {
+	if w.cfg.CheckResultPath == "" {
+		return
+	}
+	c, ok, err := backuprun.ReadCheckResult(w.cfg.CheckResultPath)
+	switch {
+	case err != nil:
+		res.CheckError = backupText(err.Error(), maxBackupText)
+	case ok:
+		run := &control.HostBackupCheck{Target: backupText(c.Target, 64), Finished: c.Finished, OK: c.OK(), Skipped: c.RestoreSkipped(),
+			FailedStep: backupText(c.FailedStep, 64), ServiceResult: backupText(c.ServiceResult, 64), Error: backupText(c.Error, maxBackupText),
+			DataPercent: c.DataPercent, FilesWanted: c.FilesWanted, FilesChosen: c.FilesChosen, FilesRestored: c.FilesRestored}
+		if !c.Started.IsZero() {
+			run.Seconds = int64(c.Finished.Sub(c.Started).Seconds())
+		}
+		res.Check = run
+	}
 }

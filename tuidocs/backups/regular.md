@@ -6,7 +6,7 @@ screens: [backups/regular, title:title.bkenable]
 ---
 # Regular backup
 
-The second page of Backups. The panel shows whether the regular backup is switched on, its target, the time and the last run: when it ended, how long it took, how much it read and how much of that was new data. A run that failed shows the step that failed and the end of its error text. Below it the list shows the snapshots the last run saw, newest first.
+The second page of Backups. The panel shows whether the regular backup is switched on, its target, the time and the last run: when it ended, how long it took, how much it read and how much of that was new data. A run that failed shows the step that failed and the end of its error text. Below it the weekly check shows when it last ran, how much of the data it read and how many random files it restored intact; a failed check shows the step that failed and the end of its error text. Below that the list shows the snapshots the last run saw, newest first.
 
 When it is on, systemd starts restic as root at the backup place of the schedule. restic runs in a sandbox that reads every file, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target. It waits for its turn among the heavy tasks of the host, saves the scope, then removes old snapshots by the retention. qhost does not run the backup itself; it sets it up, reads the result and reports it. The scope is `/etc`, `/home`, `/root`, `/srv`, `/opt`, the Docker volumes and the state of qhost, plus the list of installed packages.
 
@@ -16,7 +16,7 @@ Before each backup one step runs qhost as root, outside the sandbox: every deplo
 - {bknow} starts a backup now, out of the schedule. It runs in the background; reload the page when it has ended.
 - {bkoff} switches the backup off. Targets, snapshots and settings stay.
 
-The Overview warns while the backup is on and no result exists, the last run failed or it is older than the schedule allows. A failed run also sends the event backup-failed at once, a good run backup-done with the collected ones. Scope, exceptions and retention (7 daily, 4 weekly, 12 monthly) change with `sudo qhost backup settings`.
+The Overview warns while the backup is on and no result exists, the last run failed or it is older than the schedule allows. A failed run also sends the event backup-failed at once, a good run backup-done with the collected ones. Once a week a second unit, the weekly check, runs at its own turn among the heavy tasks and never during a backup. It reads a share of the repository with `restic check` (5 percent at first) and restores a few random files (5 at first) of the last snapshot into a private folder, compares them with the repository and deletes them. A failed check sends the event backup-check-failed at once. Scope, exceptions, retention (7 daily, 4 weekly, 12 monthly) and the size of the check (`--check-percent`, `--check-files`) change with `sudo qhost backup settings`.
 
 Restoring: the snapshots are restored with restic and the key of the target. The machine key of the vault is never saved. If you restore `/etc` with the drop-in `20-vault-machine-key.conf` but without the key file, the host service does not start. Put the file back or remove the drop-in first.
 

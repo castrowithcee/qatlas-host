@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"net/netip"
 	"os"
 	"slices"
@@ -109,6 +110,26 @@ func (h FirewallHost) readBlockFiles() ([]fileState, bool, error) {
 		files = append(files, st)
 	}
 	return files, on, nil
+}
+
+// blockOn tells a plan, before its capture, whether the firewall for containers is on. It reads through Env like the
+// rest of a plan; a file that cannot be read or holds a damaged block counts as off, which the capture refuses later.
+func (h FirewallHost) blockOn() bool {
+	if h.Env.FS == nil {
+		return false
+	}
+	on := false
+	for _, p := range hostfirewall.AfterRules {
+		data, err := fs.ReadFile(h.Env.FS, strings.TrimPrefix(p, "/"))
+		if errors.Is(err, fs.ErrNotExist) {
+			continue
+		}
+		if _, damaged := hostfirewall.SetContainerBlock(data, ""); err != nil || damaged != nil {
+			return false
+		}
+		on = on || hostfirewall.HasContainerBlock(data)
+	}
+	return on
 }
 
 // checkBlockFiles checks that both files hold the block for the rules of ufw as they are now.

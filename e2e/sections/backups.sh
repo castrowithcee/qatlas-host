@@ -336,6 +336,25 @@ br_run() {
 	wait_for "a new $1 result of the regular backup" "$2" br_result_is "$1" "$br_before"
 }
 
+# bc_status prints the last result of the weekly check as backup status shows it, as compact JSON.
+bc_status() {
+	br_status | jq -c 'select(.check_result != null)'
+}
+
+# bc_result_is succeeds when the last result of the weekly check is $1 (ok or failed) and ended at another time than $2.
+bc_result_is() {
+	bc_st=$(bc_status) && [ "$(printf '%s' "$bc_st" | jq -r .check_result)" = "$1" ] &&
+		[ "$(printf '%s' "$bc_st" | jq -r '.check_finished // ""')" != "$2" ]
+}
+
+# bc_run starts the unit of the weekly check, as its timer would, and waits up to $2 seconds for a new result $1. The
+# unit waits for its turn among the heavy tasks, so the start does not block.
+bc_run() {
+	bc_before=$(bc_status | jq -r '.check_finished // ""')
+	docker exec "$host" systemctl start --no-block qhost-backup-check.service || fail 'cannot start the unit of the weekly check'
+	wait_for "a new $1 result of the weekly check" "$2" bc_result_is "$1" "$bc_before"
+}
+
 # br_in_snapshot succeeds when the newest snapshot of the regular backup holds the path $1. restic runs as root on the
 # host with the key $br_key, which the scenario saved when it set the target up.
 br_in_snapshot() {
@@ -386,7 +405,7 @@ scenario_backup_regular() {
 	step 'a channel of the host hears of both events of the backup'
 	out=$(qd_in "$hook_url
 $hook_signing_value
-" notify add br-hook --type webhook --events backup-failed,backup-done) || fail "notify add br-hook failed: $out"
+" notify add br-hook --type webhook --events backup-failed,backup-done,backup-check-failed) || fail "notify add br-hook failed: $out"
 
 	step 'backup run saves the scope: the result and a snapshot show, a file of /etc is in it, the excluded paths are not'
 	docker exec "$host" sh -ec "printf 'saved\n' >$br_marker_etc; mkdir -p ${br_marker_stack%/*}; printf 'left out\n' >$br_marker_stack" ||
@@ -412,8 +431,26 @@ $hook_signing_value
 	docker exec "$host" sh -c "test ! -e $br_repo && mv $br_repo.gone $br_repo" || fail 'cannot move the repository back'
 	br_run ok 240
 	br_status | jq -e '.notice == ""' >/dev/null || fail "backup status warns after a good run: $(br_status)"
+	step 'the weekly check reads the healthy repository and restores random files: the result is green and shows in the status'
+	docker exec "$host" test -f /etc/systemd/system/qhost-backup-check.timer || fail 'backup enable wrote no timer of the weekly check'
+	bc_run ok 240
+	bc_status | jq -e '.check_failed_step == "" and .check_target == "e2e-regular" and .check_data_percent > 0 and .check_files_chosen > 0 and .check_files_restored == .check_files_chosen' >/dev/null ||
+		fail "backup status does not show a weekly check that read and restored well: $(bc_status)"
+	[ "$(docker exec "$host" find /var/cache/qhost-backup-check -mindepth 1 -maxdepth 1 -name 'restore*' | wc -l)" = 0 ] || fail 'the weekly check left restored files behind'
+
+	step 'a file lost from the repository fails the next weekly check, which the receiver hears of at once as backup-check-failed'
+	br_lost=$(docker exec "$host" find "$br_repo/data" -type f | head -n 1)
+	[ -n "$br_lost" ] || fail "the repository $br_repo holds no file below data"
+	docker exec "$host" sh -ec "mkdir -p $br_repo.lost && mv $br_lost $br_repo.lost/pack" || fail 'cannot move a file of the repository away'
+	bc_run failed 240
+	bc_status | jq -e '.check_failed_step == "check" and .check_error != ""' >/dev/null || fail "backup status does not show the failed step check: $(bc_status)"
+	wait_for 'the webhook for the failed check' 150 hook_has /notify backup-check-failed '\"target\":\"e2e-regular\"'
+
+	step 'with the file back the weekly check ends well again'
+	docker exec "$host" sh -ec "test ! -e $br_lost && mv $br_repo.lost/pack $br_lost && rmdir $br_repo.lost" || fail 'cannot move the file back into the repository'
+	bc_run ok 240
 	out=$(qd notify remove br-hook --yes) || fail "notify remove br-hook failed: $out"
-	log 'scenario: the regular backup saved the scope to e2e-regular without the excluded paths, a lost repository made backup-failed, and it works and stays switched on'
+	log 'scenario: the regular backup saved the scope to e2e-regular without the excluded paths, a lost repository made backup-failed, the weekly check restored files and a lost file made backup-check-failed, and it works and stays switched on'
 }
 
 # bd_dir is the local repository with the PostgreSQL stack of scenario_backup_dumps, bd_stack the stack, bd_dump the dump

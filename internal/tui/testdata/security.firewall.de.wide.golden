@@ -1,6 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▣ Sicherheit]  ◈ Backups   ◷ Überwachung   ▦ Software   ▤ Deployment   ⚙ Plattform            
->  Bewertung   SSH  (Firewall)  Auffälligkeiten                                                                         
+>  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                        [ n Port öffnen ]
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮

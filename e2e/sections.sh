@@ -16,6 +16,7 @@ install        scenario_host_service
 install        scenario_host_changes
 packages       scenario_package_updates
 packages       scenario_package_auto_updates
+firewalld      scenario_firewalld
 host-tui       scenario_tui_system
 host-tui       scenario_tui_changes
 host-tui       scenario_tui_acl
@@ -36,6 +37,7 @@ host-tui       scenario_tui_netbird
 host-tui       scenario_ssh_harden
 host-tui       scenario_ssh_port
 host-tui       scenario_security_assess
+host-setup     scenario_host_setup
 host-resources scenario_host_resources
 software       scenario_software
 epel           scenario_epel
@@ -70,6 +72,7 @@ heal           scenario_repair_second
 access         scenario_deploy_audit
 access         scenario_firewall_ports
 access         scenario_firewall_open
+access         scenario_firewall_revert
 access         scenario_firewall_containers
 access         scenario_grants
 access         scenario_grant_proposal
@@ -144,7 +147,9 @@ scenario_needs='
 base
 install
 packages       install
+firewalld      install
 host-tui       install
+host-setup     install
 host-resources install
 software       install
 epel           install
@@ -182,6 +187,7 @@ old-release
 scenario_rhel='
 install
 packages
+firewalld
 software
 epel
 docker

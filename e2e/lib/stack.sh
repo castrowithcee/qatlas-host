@@ -2,7 +2,7 @@
 # Helpers of the e2e scenario for stacks, runs, findings, notifications, settings, backups and the maintenance window.
 # Sourced by run.sh; defines only functions and constants.
 
-hook_url=https://hooks.$domain/notify
+hook_url=https://hooks.${domain:-}/notify
 hook_signing_value=demo-signing-value-e2e
 
 tui_registry_host=quay.other.example.test
@@ -61,8 +61,8 @@ poll_done_after_start() {
 
 # stack_healthy succeeds when the stack runs and every container with a healthcheck is healthy.
 stack_healthy() {
-	[ -n "$(docker exec "$host" docker ps -q --filter "label=com.docker.compose.project=$1" --filter health=healthy)" ] &&
-		[ -z "$(docker exec "$host" docker ps -q --filter "label=com.docker.compose.project=$1" --filter health=unhealthy --filter health=starting)" ]
+	[ -n "$(docker exec "${host:-}" docker ps -q --filter "label=com.docker.compose.project=$1" --filter health=healthy)" ] &&
+		[ -z "$(docker exec "${host:-}" docker ps -q --filter "label=com.docker.compose.project=$1" --filter health=unhealthy --filter health=starting)" ]
 }
 
 # log_steps prints the run's own steps of a run log in order, joined by commas; the sub-steps of the backup
@@ -99,7 +99,7 @@ next_run() {
 
 # stack_images prints the images of the running containers of a Compose project on the host.
 stack_images() {
-	docker exec "$host" docker ps --filter "label=com.docker.compose.project=$1" --format '{{.Image}}'
+	docker exec "${host:-}" docker ps --filter "label=com.docker.compose.project=$1" --format '{{.Image}}'
 }
 
 # hook_seen succeeds when the webhook receiver recorded a signed request to the path $1 with the event $2 and,
@@ -107,14 +107,14 @@ stack_images() {
 hook_seen() {
 	stack_pattern='"body"'
 	[ -z "${3:-}" ] || stack_pattern="\\\"stack\\\":\\\"$3\\\""
-	docker exec "$prefix-hooks" cat /data/requests.jsonl 2>/dev/null | grep -F "\"path\":\"$1\"" |
+	docker exec "${prefix:-}-hooks" cat /data/requests.jsonl 2>/dev/null | grep -F "\"path\":\"$1\"" |
 		grep -F "\"X-Qhost-Event\":\"$2\"" | grep -F '"X-Qhost-Signature":"' | grep -qF -- "$stack_pattern"
 }
 
 # hook_count prints how many signed requests the webhook receiver recorded to the path $1 with the event $2 and
 # the stack $3 in its body.
 hook_count() {
-	docker exec "$prefix-hooks" cat /data/requests.jsonl 2>/dev/null | grep -F "\"path\":\"$1\"" |
+	docker exec "${prefix:-}-hooks" cat /data/requests.jsonl 2>/dev/null | grep -F "\"path\":\"$1\"" |
 		grep -F "\"X-Qhost-Event\":\"$2\"" | grep -F '"X-Qhost-Signature":"' | grep -cF -- "\\\"stack\\\":\\\"$3\\\"" || true
 }
 
@@ -127,7 +127,7 @@ own_channels() {
 # hook_has succeeds when the webhook receiver recorded a signed request to the path $1 for the event $2 whose
 # body contains every further fixed string.
 hook_has() {
-	lines=$(docker exec "$prefix-hooks" cat /data/requests.jsonl 2>/dev/null | grep -F "\"path\":\"$1\"" |
+	lines=$(docker exec "${prefix:-}-hooks" cat /data/requests.jsonl 2>/dev/null | grep -F "\"path\":\"$1\"" |
 		grep -F "\"X-Qhost-Event\":\"$2\"" | grep -F '"X-Qhost-Signature":"') || return 1
 	shift 2
 	for part in "$@"; do
@@ -138,7 +138,7 @@ hook_has() {
 # fixture_run runs a script as root in a throwaway container of the backup helper image on the host, with the
 # data source (a host directory or a volume name) mounted at /data.
 fixture_run() {
-	docker exec -i "$host" docker run --rm --network none -v "$1:/data" "$backup_image" sh -ec "$2"
+	docker exec -i "${host:-}" docker run --rm --network none -v "$1:/data" "${backup_image:-}" sh -ec "$2"
 }
 
 # fixture_write_script is the script that fills /data of a helper container.
@@ -233,7 +233,7 @@ field_is() {
 
 # running_containers prints how many containers of the stack run.
 running_containers() {
-	docker exec "$host" docker ps -q --filter "label=com.docker.compose.project=$1" | wc -l
+	docker exec "${host:-}" docker ps -q --filter "label=com.docker.compose.project=$1" | wc -l
 }
 
 # has_finding succeeds when the stack shows the finding $2 in qhost status.
@@ -284,10 +284,10 @@ stack_run_count() {
 # and has finished it. The default window may already have run once when the service started.
 window_done() {
 	last=$(window_field last_run)
-	[ -n "$last" ] && [ "$last" != "$window_last_before" ] && [ -z "$(window_field running)" ]
+	[ -n "$last" ] && [ "$last" != "${window_last_before:-}" ] && [ -z "$(window_field running)" ]
 }
 
 # interval_updated succeeds once demo-stack runs the version $1 and has no run in progress.
 interval_updated() {
-	[ "$(stack_images demo-stack)" = "registry.$domain/demo/app:$1" ] && stack_free demo-stack
+	[ "$(stack_images demo-stack)" = "registry.${domain:-}/demo/app:$1" ] && stack_free demo-stack
 }

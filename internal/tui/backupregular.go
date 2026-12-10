@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"cmp"
 	"context"
 	"strings"
 	"time"
@@ -176,6 +177,7 @@ func (m *Model) regularLines(width int, style kittui.TextStyle) []string {
 	out := m.wrapped(detailIndent, style, t.Lookup(textBkrTarget, target), width)
 	out = append(out, m.wrapped(detailIndent, style, t.Lookup(textBkrTime, when), width)...)
 	out = append(out, m.lastRunLines(width)...)
+	out = append(out, m.checkLines(width)...)
 	if n, ok := backupNoticeTexts[r.res.Notice]; ok && r.res.Enabled {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, m.styles.Glyph(kittui.GlyphWarning)+" "+t.Lookup(n), width)...)
 	}
@@ -213,6 +215,42 @@ func (m *Model) lastRunLines(width int) []string {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrLastError, last.Error), width)...)
 	}
 	return append(out, dumps...)
+}
+
+// checkLines tell the last weekly check: when it ended, how much data it read, how many files came back intact, or the
+// step that failed and the end of its error text.
+func (m *Model) checkLines(width int) []string {
+	r, t := &m.bk.reg, m.text
+	c := r.res.Check
+	if c == nil {
+		if r.res.CheckError != "" {
+			return m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textBkrCheckUnread, r.res.CheckError), width)
+		}
+		if !r.res.Enabled {
+			return nil
+		}
+		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrCheckNone), width)
+	}
+	took := t.Lookup(textNoValue)
+	if c.Seconds > 0 {
+		took = formatDuration(time.Duration(c.Seconds) * time.Second)
+	}
+	at := m.alertTime(c.Finished)
+	switch {
+	case !c.OK:
+		step := cmp.Or(c.FailedStep, c.ServiceResult)
+		if id, ok := backupCheckSteps[step]; ok {
+			step = t.Lookup(id)
+		}
+		out := m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrCheckFailed, at, took, step, c.DataPercent, c.FilesRestored, c.FilesChosen), width)
+		if c.Error != "" {
+			out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrCheckError, c.Error), width)...)
+		}
+		return out
+	case c.Skipped:
+		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrCheckSkipped, at, took, c.DataPercent), width)
+	}
+	return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrCheckOK, at, took, c.DataPercent, c.FilesRestored, c.FilesChosen), width)
 }
 
 // regularSnapshotHead is the line above the list: how old the list is, why it was not refreshed and how many are left out.

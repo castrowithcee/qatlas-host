@@ -23,7 +23,7 @@ type BackupInfo struct {
 // FailedStepDumps is the FailedStep of a run that saved the scope but did not dump every database before.
 const FailedStepDumps = "dumps"
 
-// backupMessage writes the notification of a backup-failed or backup-done event. The error text of a failure is
+// backupMessage writes the notification of a backup-failed, backup-done or backup-check-failed event. The error text of a failure is
 // the Error of the event, which message adds to the text.
 func backupMessage(ev Event) (string, []string) {
 	b := ev.Backup
@@ -31,6 +31,13 @@ func backupMessage(ev Event) (string, []string) {
 		b = &BackupInfo{}
 	}
 	where := "the target " + b.Target
+	if ev.Type == EventBackupCheckFailed {
+		text := []string{"The weekly check of the backups of the host at " + where + " failed: the data read was not sound, or the files restored from the last snapshot did not match the repository."}
+		if b.FailedStep != "" {
+			text = append(text, "Failed step: "+b.FailedStep)
+		}
+		return "Host: backup check failed", append(text, "Ended: "+utc(ev.Time))
+	}
 	if ev.Type == EventBackupFailed {
 		text := []string{"The regular backup of the host to " + where + " did not end well."}
 		if b.FailedStep == FailedStepDumps {

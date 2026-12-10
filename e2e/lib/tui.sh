@@ -211,7 +211,7 @@ tui_page() {
 }
 
 tui_tmux() {
-	docker exec -u "$admin" "$host" tmux -L qdtui "$@"
+	docker exec -u "${tui_user:-${admin:-}}" "${host:-}" tmux -L qdtui "$@"
 }
 
 # tui_screen prints the screen and appends it to the capture log, which the first-setup section searches for
