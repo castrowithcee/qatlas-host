@@ -250,20 +250,32 @@ traefik_ref() {
 	printf '%s\n' "$ref"
 }
 
+# build_base builds a base image from base.Dockerfile with the docker build arguments $2..; it keeps the output
+# and shows its last lines only when the build fails, as the reason, before the failure $1.
+build_base() {
+	msg=$1
+	shift
+	out=$(mktemp "$tmp_base/$base-build.XXXXXX")
+	if docker build "$@" - <"$here/base.Dockerfile" >"$out" 2>&1; then
+		rm -f "$out"
+	else
+		tail -n 40 "$out" >&2
+		rm -f "$out"
+		fail "$msg"
+	fi
+}
+
 deps() {
 	log 'pulling and building the base images (needs the internet)'
 	for image in $base_from $(traefik_ref) $postgres_ref; do
 		docker pull -q "$image" >/dev/null || fail "pulling $image failed"
 	done
 	# deps builds the host of E2E_HOST only, so a part of the final check pays for the host it runs on.
-	docker build -q --target "$host_target" $host_target_args -t "$(host_image)" - <"$here/base.Dockerfile" >/dev/null ||
-		fail "building the base image of the host $host_os failed"
+	build_base "building the base image of the host $host_os failed" --target "$host_target" $host_target_args -t "$(host_image)"
 	# The host without Docker is made for the section docker.
-	docker build -q --target "$nodocker_target" $host_target_args -t "$(base_image "$host_os-nodocker")" - <"$here/base.Dockerfile" >/dev/null ||
-		fail 'building the base image of the host without Docker failed'
+	build_base 'building the base image of the host without Docker failed' --target "$nodocker_target" $host_target_args -t "$(base_image "$host_os-nodocker")"
 	for target in git skopeo; do
-		docker build -q --target "$target" -t "$(base_image "$target")" - <"$here/base.Dockerfile" >/dev/null ||
-			fail "building the base image $target failed"
+		build_base "building the base image $target failed" --target "$target" -t "$(base_image "$target")"
 	done
 	log "base images ready: $(host_image) $(base_image git) $(base_image skopeo)"
 	old_modules "$old_release"
