@@ -14,6 +14,8 @@ import (
 const (
 	StatusAnswer = `{"v":1,"ok":true,"result":{"version":"1.2.3","started_at":"2026-01-01T00:00:00Z"}}` + "\n"
 	UsageAnswer  = `{"v":1,"ok":true,"result":{"cpu_percent":12.5,"cores":4,"memory":{"total_bytes":100,"used_bytes":40,"available_bytes":60}}}` + "\n"
+	// AlertsAnswer holds one entry, as a host with a kill in the last 24 hours answers.
+	AlertsAnswer = `{"v":1,"ok":true,"result":{"oom":[{"time":"2026-01-01T10:00:00Z","program":"demo","service":"demo-app.service"}]}}` + "\n"
 )
 
 // Station is a fake coupled host: it accepts one key of the station, answers the read questions and swaps the key
@@ -36,7 +38,7 @@ type Station struct {
 func StartStation(t testing.TB, key ssh.PublicKey, id string, rekey func(key string) (answer string, swap bool)) *Station {
 	t.Helper()
 	s := &Station{id: id, key: key, rekey: rekey}
-	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, MaxLines: 2, Answer: s.answer})
+	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, MaxLines: 3, Answer: s.answer})
 	done := make(chan struct{})
 	t.Cleanup(func() { close(done) })
 	go func() {
@@ -76,6 +78,8 @@ func (s *Station) answer(line string) []byte {
 		return []byte(s.swap(line))
 	case strings.Contains(line, `"status"`):
 		return []byte(StatusAnswer)
+	case strings.Contains(line, `"alerts.read"`):
+		return []byte(AlertsAnswer)
 	case line == "":
 		return []byte("\n")
 	}

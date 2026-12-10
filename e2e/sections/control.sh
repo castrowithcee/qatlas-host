@@ -9,12 +9,17 @@
 # action logs name the id, and neither they nor the journals ever hold the token or a key.
 # The station swaps its key with sudo qhost control rekey: the first host reports it swapped, rejects the old key,
 # answers with the new one, and both action logs name the id without a key.
+# The station reads the alerts of the first host over SSH: the answer holds per entry time, program and service and
+# nothing else, and the action log of the first host names the station. No alert is made for it.
 # The other way round, the first host is the control station: the second host invites, the first redeems the token,
 # lists nothing while the purpose area control is off, turns it on and lists the second host as reachable with its
-# version and the readings it has no question for as not available. After the second host removed the station, the
-# list shows it as unreachable with the reason that its key is rejected.
+# version, none for the alerts it has no kills for, and the readings it has no question for as not available. Then
+# the second host becomes an older host: its qhost is replaced by a build of the sources whose list of questions of
+# a control station lacks the alerts question, and the list shows it as reachable with the alerts as not available:
+# an older host without the question is no error.
+# After the second host removed the station, the list shows it as unreachable with the reason that its key is rejected.
 # Needs selfupdate: the host was updated, so the root helper and the account of the control stations exist, and the
-# last published release is the one the second host installs. It starts the host service the section left stopped.
+# last test release is the one the second host installs. It starts the host service the section left stopped.
 # The second host runs only for this section, without the volumes of the first host.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -54,6 +59,18 @@ station_leak() {
 	docker exec "$1" sh -c 'qhost --output json audit --limit 100; journalctl -u qhost --no-pager -o cat' | grep -qF -f "$work/control-secrets"
 }
 
+# station_alert_answer prints the answer of the first host to the question alerts.read of the second host, compact.
+station_alert_answer() {
+	printf '{"v":1,"question":"alerts.read"}\n' | station_ssh 2>&1 | jq -c . 2>/dev/null
+}
+
+# station_reads_alerts succeeds when that answer holds the list of alerts, each entry with the fields time, program
+# and service only, and no other field in the answer.
+station_reads_alerts() {
+	station_alert_answer | jq -e '.ok and (.result | keys == ["oom"]) and (.result.oom | type == "array") and
+		all(.result.oom[]; keys == ["program", "service", "time"])' >/dev/null
+}
+
 # hosts_field prints the field $1 of the one host in the list of qhost control hosts of the first host, which asks
 # the hosts now. The list has one host in this section.
 hosts_field() {
@@ -69,6 +86,28 @@ hosts_reachable() {
 # hosts_unreachable succeeds when the first host lists the second as unreachable.
 hosts_unreachable() {
 	[ "$(hosts_field state)" = unreachable ]
+}
+
+# station_make_older replaces the qhost of the second host by a build of the sources that does not know the alerts
+# question of a control station, and restarts its host service. The build stays offline like release_make.
+station_make_older() {
+	dir=$work/olderbuild
+	mkdir -p "$dir"
+	sed 's/^var stationQuestions = .*/var stationQuestions = []string{StatusCommand, HostUsageCommand}/' "$root/internal/control/station.go" >"$dir/station.go"
+	grep -q '^var stationQuestions = \[\]string{StatusCommand, HostUsageCommand}$' "$dir/station.go" || fail 'cannot drop the alerts question from the build of the older host'
+	printf '{"Replace":{"%s":"%s"}}' "$root/internal/control/station.go" "$dir/station.go" >"$dir/overlay.json"
+	(cd "$root" && GOOS=linux GOARCH=$(host_arch) CGO_ENABLED=0 GOPROXY=off GOTOOLCHAIN=local GOFLAGS="${GOFLAGS:+$GOFLAGS }-overlay=$dir/overlay.json" \
+		go build -o "$dir/qhost" .) || fail 'cannot build the older host'
+	docker cp "$dir/qhost" "$cp_station:/usr/local/bin/qhost.new" && docker exec "$cp_station" sh -c 'chmod 755 /usr/local/bin/qhost.new && mv /usr/local/bin/qhost.new /usr/local/bin/qhost' ||
+		fail 'cannot replace qhost on the second host'
+	docker exec "$cp_station" systemctl restart qhost || fail 'cannot restart the host service of the second host'
+	wait_for 'the host service of the second host to serve again' 30 docker exec "$cp_station" sh -c 'qhost --output json status | grep -q "\"host_service\": *\"running\""'
+	rm -rf "$dir"
+}
+
+# hosts_alerts_unavailable succeeds when the first host lists the alerts of the second as not available.
+hosts_alerts_unavailable() {
+	[ "$(hosts_field alerts)" = 'not available' ]
 }
 
 scenario_control_pairing() {
@@ -122,6 +161,11 @@ scenario_control_pairing() {
 	wait_for 'the first host to answer the second' 20 station_runs status
 	station_pub=$(docker exec "$cp_station" ssh-keygen -yf /tmp/e2e-instance-key | cut -d ' ' -f 2)
 	printf '%s\n' "$station_pub" >>"$work/control-secrets"
+
+	step 'the second host reads the alerts of the first over SSH with time, program and service only, and the log names it'
+	station_reads_alerts || fail "the first host does not answer the alerts to the second as time, program and service: $(station_alert_answer)"
+	as_admin 'qhost --output json audit --action alerts.read --limit 100' | tr -d ' \n' | grep -q "\"station\":\"$cp_id\"" ||
+		fail 'the action log of the first host does not name the station that read the alerts'
 
 	step 'the same token a second time fails with a clear message and adds no pairing'
 	if out=$(station_redeem "$token"); then fail "a used token was redeemed again: $out"; fi
@@ -200,9 +244,15 @@ scenario_control_pairing() {
 	wait_for 'the second host to be listed as reachable' 60 hosts_reachable
 	v=$(hosts_field version)
 	{ [ -n "$v" ] && [ "$v" != null ] && [ "$v" != 'not available' ]; } || fail "the list shows no version of the second host: '$v'"
-	for f in alerts last_backup open_updates; do
-		[ "$(hosts_field $f)" = 'not available' ] || fail "the list does not show $f of the second host as not available"
+	[ "$(hosts_field alerts)" = none ] || fail "the list does not show the alerts of the second host as none: '$(hosts_field alerts)'"
+	for f in last_backup open_updates; do
+		[ "$(hosts_field $f)" = 'not available' ] || fail "the list does not show $f of the second host as not available: '$(hosts_field $f)'"
 	done
+
+	step 'the second host runs an older qhost without the alerts question and the list still shows it as reachable'
+	station_make_older
+	wait_for 'the older second host to be listed as reachable' 60 hosts_reachable
+	wait_for 'the alerts of the older second host to be listed as not available' 60 hosts_alerts_unavailable
 
 	step 'the second host removes the first as its station and the list shows the second as unreachable, key rejected'
 	docker exec -u "$admin" "$cp_station" sudo qhost control remove "$cs_id" --confirm >"$work/invite.err" 2>&1 ||

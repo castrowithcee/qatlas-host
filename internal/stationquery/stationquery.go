@@ -74,8 +74,9 @@ type Result struct {
 
 	Version Reading[string]
 	Usage   Reading[control.HostUsageResult]
-	// Alerts, LastBackup and OpenUpdates have no question yet: they are never available.
-	Alerts, LastBackup, OpenUpdates Reading[struct{}]
+	Alerts  Reading[[]control.StationAlert]
+	// LastBackup and OpenUpdates have no question yet: they are never available.
+	LastBackup, OpenUpdates Reading[struct{}]
 }
 
 // Name is how a host is called: its address, with the port when it is not 22.
@@ -240,10 +241,33 @@ func converse(client *ssh.Client, res *Result) error {
 		}
 		res.Usage = Reading[control.HostUsageResult]{Available: true, Value: plausible(u)}
 	}
+	alerts, err := roundTrip(in, br, control.HostAlertsCommand)
+	if err != nil {
+		return err
+	}
+	if alerts != nil {
+		var a control.StationAlertsResult
+		if json.Unmarshal(alerts, &a) != nil {
+			return reasonError(ReasonInvalidAnswer)
+		}
+		res.Alerts = Reading[[]control.StationAlert]{Available: true, Value: cleanAlerts(a.OOM)}
+	}
 	if br.Buffered() > 0 {
 		return reasonError(ReasonInvalidAnswer)
 	}
 	return nil
+}
+
+// maxAlerts bounds the alerts taken from a host; the newest are kept.
+const maxAlerts = 50
+
+func cleanAlerts(in []control.StationAlert) []control.StationAlert {
+	in = in[max(len(in)-maxAlerts, 0):]
+	out := make([]control.StationAlert, len(in))
+	for i, a := range in {
+		out[i] = control.StationAlert{Time: a.Time.UTC(), Program: pairclient.Clean(a.Program), Service: pairclient.Clean(a.Service)}
+	}
+	return out
 }
 
 // roundTrip sends one question and reads its answer line. A nil result with no error is a refusal of the host.

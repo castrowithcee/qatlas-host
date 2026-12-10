@@ -32,7 +32,7 @@ Example:
 Example:
   sudo qhost control invite --id office --expires 30m --confirm`,
 
-	"control hosts": `hosts shows each host this host is coupled to: its state (reachable, unreachable with the reason, or not checked yet), version, CPU, memory and disk of / in percent, and the time of the latest query. Alerts, last backup and open updates show as not available, because the hosts have no question for them yet.
+	"control hosts": `hosts shows each host this host is coupled to: its state (reachable, unreachable with the reason, or not checked yet), version, CPU, memory and disk of / in percent, and the time of the latest query. Alerts lists the processes the host ended for lack of memory in the last 24 hours with time, program and service, or none, and shows not available for a host that does not answer the question. Last backup and open updates show as not available, because the hosts have no question for them yet.
 
 - While the purpose area control is on, the host service logs in to each host over SSH every 5 minutes and sends the fixed read questions only. With the area off it asks nobody.
 - --refresh asks the hosts now and waits up to 30 seconds.

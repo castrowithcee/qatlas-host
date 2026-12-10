@@ -3,6 +3,7 @@ package cli
 import (
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -32,7 +33,9 @@ func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra
 		Short: "Show the hosts this host is coupled to as a control station, with their state and load",
 		Long: "Lists each host this host is coupled to (see 'qhost control redeem') with the result of the latest query of the host\n" +
 			"service: reachable or not and why, the version, the load (CPU, memory, disk of /) and the time of the query.\n" +
-			"Alerts, the last backup and open updates are shown as '" + notAvailable + "': the hosts have no question for them yet.\n" +
+			"Alerts lists the processes the host ended for lack of memory in the last 24 hours, each with time, program and service\n" +
+			"('none' when there were no such processes), or '" + notAvailable + "' when the host does not answer the question, for instance\n" +
+			"an older version. The last backup and open updates are shown as '" + notAvailable + "': the hosts have no question for them yet.\n" +
 			"The host service logs in to each host over SSH every 5 minutes, but only while the purpose area control is on\n" +
 			"('sudo qhost area on control'), and sends it the fixed read questions only. --refresh asks the hosts now and waits\n" +
 			"up to 30 seconds for the answers. key_swap is open for a host that does not hold the current key of this host yet after\n" +
@@ -81,6 +84,9 @@ func hostsCollection(hosts []control.HostEntry) output.Collection {
 		if h.Version.Available {
 			row["version"] = h.Version.Value
 		}
+		if h.Alerts.Available {
+			row["alerts"] = alertsCell(h.Alerts.Value)
+		}
 		if h.Usage.Available {
 			u := h.Usage.Value
 			if u.CPUPercent != nil {
@@ -98,4 +104,21 @@ func hostsCollection(hosts []control.HostEntry) output.Collection {
 		out.Rows = append(out.Rows, row)
 	}
 	return out
+}
+
+// alertsCell is the alerts of a host in one cell, newest first.
+func alertsCell(alerts []control.StationAlert) string {
+	if len(alerts) == 0 {
+		return "none"
+	}
+	parts := make([]string, 0, len(alerts))
+	for i := len(alerts) - 1; i >= 0; i-- {
+		a := alerts[i]
+		p := a.Time.UTC().Format(time.RFC3339) + " " + a.Program
+		if a.Service != "" {
+			p += " (" + a.Service + ")"
+		}
+		parts = append(parts, p)
+	}
+	return strings.Join(parts, "; ")
 }
