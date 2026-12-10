@@ -241,6 +241,8 @@ func (h *Helper) Revert(ctx context.Context, id string) error {
 		h.logf("task %s: %s", TaskRevert, CodeInvalidRequest)
 		return errInvalid
 	}
+	// Read the network namespace while the capabilities are still there, see hostchange.WithHostNetwork.
+	ctx = hostchange.WithHostNetwork(ctx, hostchange.SameNetworkAsInit())
 	if err := h.lower(TaskRevert); err != nil {
 		h.logf("task %s failed: lowering the capabilities: %v", TaskRevert, err)
 		return err

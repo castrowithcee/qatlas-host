@@ -366,3 +366,13 @@ func TestTakeoverOffOfIptablesPutsTheRulesBackInPlace(t *testing.T) {
 		t.Errorf("present %v", w.present)
 	}
 }
+
+func TestHostNetworkUsesWhatWasRecordedBeforeTheCapabilitiesWereLowered(t *testing.T) {
+	h := TakeoverHost{}
+	if err := h.hostNetwork(WithHostNetwork(t.Context(), true)); err != nil {
+		t.Errorf("a recorded host network was refused: %v", err)
+	}
+	if err := h.hostNetwork(WithHostNetwork(t.Context(), false)); err == nil {
+		t.Error("a recorded network namespace of its own was not refused")
+	}
+}

@@ -291,12 +291,24 @@ func (h TakeoverHost) refuseSSHOutside(ctx context.Context, covered func(port in
 	return nil
 }
 
+type hostNetworkKey struct{}
+
+// WithHostNetwork records in ctx whether this process sees the network of the host. The root helper reads it before it
+// lowers its capabilities: afterwards it cannot read the network namespace of process 1 any more, because that process
+// holds capabilities the helper no longer has.
+func WithHostNetwork(ctx context.Context, same bool) context.Context {
+	return context.WithValue(ctx, hostNetworkKey{}, same)
+}
+
 // hostNetwork refuses in a process that does not see the network of the host, such as one in a network namespace of
 // its own: the rules it read or changed there would not be those of the host.
-func (h TakeoverHost) hostNetwork() error {
+func (h TakeoverHost) hostNetwork(ctx context.Context) error {
 	same := h.SameNetwork
+	if recorded, ok := ctx.Value(hostNetworkKey{}).(bool); same == nil && ok {
+		same = func() bool { return recorded }
+	}
 	if same == nil {
-		same = sameNetworkAsInit
+		same = SameNetworkAsInit
 	}
 	if !same() {
 		return Refusef("this process runs in a network namespace of its own and does not see the firewall of the host, so it does not change it")
@@ -304,7 +316,8 @@ func (h TakeoverHost) hostNetwork() error {
 	return nil
 }
 
-func sameNetworkAsInit() bool {
+// SameNetworkAsInit says whether this process is in the network namespace of process 1.
+func SameNetworkAsInit() bool {
 	self, err := os.Readlink("/proc/self/ns/net")
 	if err != nil {
 		return false

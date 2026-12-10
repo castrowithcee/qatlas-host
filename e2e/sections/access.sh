@@ -313,6 +313,15 @@ fwt_taken_back() {
 	docker exec "$host" sh -c "nft list chain inet qhost_e2e input | grep -qF 'tcp dport 18090' && ! test -e /etc/systemd/system/qhost-revert-$1.timer"
 }
 
+# fwt_diagnose prints what shows why a revert did not take the change $1 back: the log of its service, the state of its
+# timer, the table of the test and the journal entries of the change, cut to the fields that matter.
+fwt_diagnose() {
+	docker exec "$host" journalctl -u "qhost-revert-$1.service" -u qhost-helper@.service --no-pager -o cat 2>&1 | tail -n 20
+	docker exec "$host" systemctl status "qhost-revert-$1.timer" --no-pager 2>&1 | head -n 12
+	docker exec "$host" nft list table inet qhost_e2e 2>&1
+	as_admin 'sudo qhost --output json host journal 2>&1' | jq -c --arg id "$1" '[.. | objects | select(.id? == $id)] | map({id, action, result, error, check})' 2>&1 | head -c 2000
+}
+
 # fwt_restore puts the simulated host back as found: the changes of the takeover are undone, the table of the test and
 # ufw are gone, nftables is removed again where the scenario installed it, and the units of the reverts are cleared.
 fwt_restore() {
@@ -365,8 +374,9 @@ EOF
 	status_on=$(docker exec "$host" ufw status 2>&1)
 	chain_off=$(docker exec "$host" nft list chain inet qhost_e2e input 2>&1 || true)
 	if ! (wait_for 'the deadline revert to bring nftables back' 90 fwt_taken_back "$fwt_off_id"); then
+		diagnosis=$(fwt_diagnose "$fwt_off_id")
 		fwt_restore
-		fail 'the step that turned nftables off was not taken back'
+		fail "the step that turned nftables off was not taken back: $diagnosis"
 	fi
 	status_after=$(docker exec "$host" ufw status 2>&1)
 	journal_out=$(as_admin 'sudo qhost --output json host journal 2>&1')

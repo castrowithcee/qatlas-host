@@ -121,8 +121,8 @@ func (h TakeoverHost) inverseOff(prev json.RawMessage) (Plan, error) {
 		Sentence: fmt.Sprintf("Put %s back as it was before step 2 of the takeover: qhost loads its recorded rules for incoming connections "+
 			"again and lets its services start at boot again where they did. ufw stays on, so a connection must pass both firewalls again.", label),
 		Commands: cmds,
-		Capture: func(context.Context) (json.RawMessage, error) {
-			if err := h.hostNetwork(); err != nil {
+		Capture: func(ctx context.Context) (json.RawMessage, error) {
+			if err := h.hostNetwork(ctx); err != nil {
 				return nil, err
 			}
 			return prev, nil
