@@ -1,8 +1,12 @@
 package control
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
+	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 )
 
 func TestTheIDOfAControlStationIsAPlainWord(t *testing.T) {
@@ -19,10 +23,10 @@ func TestTheIDOfAControlStationIsAPlainWord(t *testing.T) {
 }
 
 func TestTheQuestionsOfAControlStationAreAFixedList(t *testing.T) {
-	if got := StationQuestions(); strings.Join(got, ",") != StatusCommand+","+HostUsageCommand {
+	if got := StationQuestions(); strings.Join(got, ",") != StatusCommand+","+HostUsageCommand+","+HostAlertsCommand {
 		t.Fatalf("questions = %v", got)
 	}
-	for _, c := range []string{"", HostLogListCommand, HostRecordCommand, HostUsageStreamCommand, DeployCommand, "STATUS"} {
+	for _, c := range []string{"", HostLogListCommand, HostBackupCommand, HostRecordCommand, HostUsageStreamCommand, DeployCommand, "STATUS"} {
 		if StationQuestion(c) {
 			t.Errorf("%q is a question", c)
 		}
@@ -83,6 +87,32 @@ func TestStationShellTakesOnlyTheForcedCommandOfAValidID(t *testing.T) {
 	} {
 		if got, ok := StationShellArgs(args); ok {
 			t.Errorf("%s: accepted %q", name, got)
+		}
+	}
+}
+
+func TestTheAlertsAnswerOfAControlStationHoldsOnlyTimeProgramAndService(t *testing.T) {
+	full := HostAlertsResult{
+		OOM:          []roothelper.OOMEvent{{Time: time.Date(2026, 1, 1, 10, 0, 0, 0, time.UTC), Program: "demo", Service: "demo-app.service"}},
+		BackupNotice: BackupNoticeFailed,
+	}
+	raw, err := json.Marshal(full.ForStation())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got struct {
+		OOM []map[string]any `json:"oom"`
+	}
+	var top map[string]any
+	if json.Unmarshal(raw, &got) != nil || json.Unmarshal(raw, &top) != nil {
+		t.Fatalf("answer = %s", raw)
+	}
+	if len(top) != 1 || len(got.OOM) != 1 || len(got.OOM[0]) != 3 {
+		t.Fatalf("answer = %s", raw)
+	}
+	for _, k := range []string{"time", "program", "service"} {
+		if _, ok := got.OOM[0][k]; !ok {
+			t.Errorf("answer lacks %s: %s", k, raw)
 		}
 	}
 }

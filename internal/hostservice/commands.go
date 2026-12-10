@@ -26,6 +26,8 @@ type call struct {
 	changeCode string
 	// station names the control station an entry belongs to, when a handler knows its id.
 	station string
+	// forStation is set for a request of a control station: the answer is reduced to what it may see.
+	forStation bool
 	// local names the local function of the class root that a host.local request reports.
 	local string
 

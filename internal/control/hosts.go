@@ -33,7 +33,7 @@ type HostsResult struct {
 // fixed word of the cause, set only when State is HostUnreachable. KeySwapOpen is true while the host does not hold
 // the current key of this instance: the host service moves it at its next contact while the purpose area control
 // is on. The readings are available only when the host
-// answered them; the three that follow have no question yet and are never available.
+// answered them; the last backup and the open updates have no question yet and are never available.
 type HostEntry struct {
 	Name        string    `json:"name"`
 	Address     string    `json:"address"`
@@ -52,7 +52,8 @@ type HostEntry struct {
 	Version HostReading[string]          `json:"version"`
 	Usage   HostReading[HostUsageResult] `json:"usage"`
 
-	AlertsAvailable      bool `json:"alerts_available"`
+	Alerts HostReading[[]StationAlert] `json:"alerts"`
+
 	LastBackupAvailable  bool `json:"last_backup_available"`
 	OpenUpdatesAvailable bool `json:"open_updates_available"`
 }

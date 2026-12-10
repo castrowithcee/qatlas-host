@@ -8,7 +8,7 @@
                                                         
   Dieser Host meldet sich bei jedem Host der Liste alle 
   5 Minuten per SSH mit seinem eigenen Schlüssel an und 
-  stellt nur feste Lesefragen: Version und Auslastung.  
-  Er ändert nichts auf den Hosts. Mit R fragst du sie   
-  sofort ab.                                            
+  stellt nur feste Lesefragen: Version, Auslastung und  
+  Alarme. Er ändert nichts auf den Hosts. Mit R fragst  
+  du sie sofort ab.                                     
 m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     

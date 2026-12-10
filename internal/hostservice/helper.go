@@ -104,11 +104,14 @@ func (s *server) authEvents(c *call) (any, error) {
 
 // alertsRead answers with the kills for lack of memory the watch saw in the last day. It never asks the root
 // helper: the watch is the only place that does.
-func (s *server) alertsRead(*call) (any, error) {
+func (s *server) alertsRead(c *call) (any, error) {
 	res := control.HostAlertsResult{OOM: []roothelper.OOMEvent{}}
 	if s.alerts != nil {
 		res.OOM = s.alerts.recentKills()
 		maskOOM(res.OOM)
+	}
+	if c.forStation {
+		return res.ForStation(), nil
 	}
 	if s.backup != nil {
 		res.BackupNotice = s.backup.view().Notice
