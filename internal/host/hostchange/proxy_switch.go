@@ -220,7 +220,7 @@ func settingsText(values map[string]string) string {
 
 // switchProxyRoutes writes the routes of the list for the proxy of recipe name, which has its files in the stack
 // folder, and commits them with those files in one go. Nothing runs before the commit, so the proxy starts with
-// every route in place.
+// every route in place; then a run of the stack is started.
 func switchProxyRoutes(ctx context.Context, name string, stackFiles []string) error {
 	p, ok := proxyOf(name)
 	if !ok {
@@ -241,7 +241,11 @@ func switchProxyRoutes(ctx context.Context, name string, stackFiles []string) er
 	if err := writeProxyRoutes(ctx, p, l, &files); err != nil {
 		return err
 	}
-	return stackService.Commit(ctx, recipe.StackRoot, files)
+	if err := stackService.Commit(ctx, recipe.StackRoot, files); err != nil {
+		return err
+	}
+	// The commit alone starts no run when the files equal those of an earlier run of this stack, as on the way back.
+	return stackService.Deploy(ctx, p.recipe)
 }
 
 // inverseProxyRoutes removes what the part wrote: the files of the routes and the file that joins the proxy to the

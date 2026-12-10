@@ -321,6 +321,9 @@ scenario_proxy_switch() {
 	step 'qhost software switch traefik goes back, and the same routes answer'
 	out=$(as_admin 'sudo qhost --output json software switch traefik --confirm 2>&1') || fail "software switch traefik failed: $out"
 	ps_proxy_is traefik "$test_traefik_image" caddy
+	# The switch to Caddy had stopped Traefik; it runs again without 'qhost stack start' because its removal ended the mark.
+	[ -z "$(stack_field traefik stopped)" ] || fail 'Traefik is still marked as stopped after the switch back'
+	rt_answers a.$rt_domain 'route-a 1.0.0' || fail 'the route a does not lead to the app after the switch back'
 
 	step 'both routes are removed again, as the section found them'
 	as_admin "sudo qhost route remove a.$rt_domain --confirm" >/dev/null 2>&1 || fail 'route remove of a failed'

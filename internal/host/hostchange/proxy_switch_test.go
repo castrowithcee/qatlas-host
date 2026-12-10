@@ -82,6 +82,9 @@ func TestSwitchProxyMovesTheRoutesToCaddyAndBack(t *testing.T) {
 	if _, ok := w.state().Recipes[recipe.CaddyRecipeName]; ok {
 		t.Error("Caddy is still in the state")
 	}
+	if got := strings.Join(f.deployed, " "); got != "caddy traefik" {
+		t.Errorf("runs after the commits: %q, want the target of each switch", got)
+	}
 }
 
 // checkDownBeforeNewFiles says the old proxy is gone before the new stack is written, so the ports are never taken twice.
