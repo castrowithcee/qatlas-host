@@ -1,0 +1,71 @@
+package recipe
+
+import (
+	"cmp"
+	"errors"
+	"fmt"
+	"maps"
+	"regexp"
+	"slices"
+	"strings"
+)
+
+// EPELName names the package source that the EPEL step writes: qhost-epel.repo and its key.
+const EPELName = "epel"
+
+// HostRHELMajor is the major version of a RHEL, Rocky Linux or AlmaLinux host, set by the host change from
+// /etc/os-release. No setting can have it.
+const HostRHELMajor = "host.rhel-major"
+
+// ErrNoEPELKey says the host has no major version that the EPEL step holds a key for.
+var ErrNoEPELKey = errors.New("the recipe holds no EPEL key for this release of the host")
+
+var majorKey = regexp.MustCompile(`^[0-9]{1,3}$`)
+
+// EPEL sets up EPEL (Extra Packages for Enterprise Linux) as a package source with dnf, from the master mirror of
+// the Fedora project and with the key of its major version, which the binary holds: nothing is downloaded. A host
+// of apt gets no file. Whether a host has EPEL already, and CRB, which EPEL builds on, is the business of the host
+// change, not of this block.
+type EPEL struct {
+	// Keys maps a major version, such as "9", to the armored public key of EPEL of that version.
+	Keys map[string]string
+}
+
+// EPELBaseURL is the repository of EPEL of a major version.
+func EPELBaseURL(major string) string {
+	return "https://dl.fedoraproject.org/pub/epel/" + major + "/Everything/$basearch/"
+}
+
+func (e EPEL) validate() error {
+	if len(e.Keys) == 0 {
+		return fmt.Errorf("an EPEL step holds no key")
+	}
+	for major, key := range e.Keys {
+		if !majorKey.MatchString(major) {
+			return fmt.Errorf("%q is not a major version", major)
+		}
+		if err := checkArmor(key); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (EPEL) files() []string { return []string{RepoPath(EPELName), RPMKeyPath(EPELName)} }
+
+func (e EPEL) render(r Recipe, backend string, values map[string]string) ([]RenderedFile, error) {
+	if backend != "dnf" {
+		return nil, nil
+	}
+	major := values[HostRHELMajor]
+	key, ok := e.Keys[major]
+	if !ok {
+		return nil, ErrNoEPELKey
+	}
+	return Source{Name: EPELName, RPMBaseURL: EPELBaseURL(major), RPMKey: key}.render(r, backend, values)
+}
+
+// Majors lists the major versions the step holds a key for, in order.
+func (e EPEL) Majors() []string {
+	return slices.SortedFunc(maps.Keys(e.Keys), func(a, b string) int { return cmp.Or(len(a)-len(b), strings.Compare(a, b)) })
+}
