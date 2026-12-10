@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"net/netip"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 
@@ -31,6 +33,20 @@ func (w *vpnWorld) reload() ([]byte, error) {
 		}
 	}
 	return nil, nil
+}
+
+// iptables plays "iptables -w -t nat -A|-D <rule>": -D of a rule that is not there fails, as it does on a host.
+func (w *vpnWorld) iptables(argv []string) ([]byte, error) {
+	rule := strings.Join(argv[5:], " ")
+	if argv[4] == "-A" {
+		w.nat = append(w.nat, rule)
+		return nil, nil
+	}
+	if i := slices.Index(w.nat, rule); i >= 0 {
+		w.nat = slices.Delete(w.nat, i, i+1)
+		return nil, nil
+	}
+	return []byte("iptables: Bad rule"), errors.New("exit status 1")
 }
 
 // hubForDevices sets a hub up whose runner shows the live output in out and keeps what reaches the action log.
@@ -89,14 +105,93 @@ func TestVPNDeviceWithAKeyOfQhostShowsItOnceAndKeepsItNowhere(t *testing.T) {
 	}
 }
 
-func TestVPNDeviceForTheInternetSendsAllTraffic(t *testing.T) {
-	w, r, out, _ := hubForDevices(t)
-	e := addDeviceOK(t, r, "laptop", DeviceReachInternet)
-	if !strings.Contains(out.String(), "AllowedIPs = 0.0.0.0/0\n") || !strings.Contains(e.Sentence, "NAT") {
-		t.Errorf("output %s\nsentence %s", out, e.Sentence)
+// egress reports the NAT rules on the running interface, whether the configuration of the hub keeps NAT and whether ufw
+// has the route rule to the outside.
+func (w *vpnWorld) egress(t *testing.T) (int, bool, bool) {
+	t.Helper()
+	n := netip.MustParsePrefix(vpnhub.DefaultNetwork)
+	route, err := hasUFWRoute(w.fw.host().Env.FS, n, true)
+	if err != nil {
+		t.Fatal(err)
 	}
-	if st, _ := vpnhub.Read(w.fw.path(vpnhub.StatePath)); len(st.Members) != 1 || !st.Members[0].Internet {
+	return len(w.nat), w.exists(vpnhub.ConfigPath) && vpnhub.HasNAT([]byte(w.read(t, vpnhub.ConfigPath)), n), route
+}
+
+func checkEgress(t *testing.T, w *vpnWorld, step string, rules int, on bool) {
+	t.Helper()
+	if n, conf, route := w.egress(t); n != rules || conf != on || route != on {
+		t.Errorf("%s: %d NAT rules, NAT in the configuration %v, route rule %v", step, n, conf, route)
+	}
+}
+
+func TestVPNDeviceForTheInternetTurnsNATOnWithTheFirstAndOffWithTheLast(t *testing.T) {
+	w, r, out, _ := hubForDevices(t)
+	addDeviceOK(t, r, "phone", DeviceReachVPN)
+	checkEgress(t, w, "a device of the network", 0, false)
+	out.Reset()
+	first := addDeviceOK(t, r, "laptop", DeviceReachInternet, "192.0.2.53")
+	if !strings.Contains(out.String(), "AllowedIPs = 0.0.0.0/0\n") || !strings.Contains(out.String(), "\nDNS = 192.0.2.53\n") ||
+		!strings.Contains(first.Sentence, "first device that uses the internet") || strings.Contains(first.Sentence, "does not set up") {
+		t.Errorf("output %s\nsentence %s", out, first.Sentence)
+	}
+	checkEgress(t, w, "first internet device", 1, true)
+	second := addDeviceOK(t, r, "tablet", DeviceReachInternet, "192.0.2.53")
+	if strings.Contains(strings.Join(second.Commands, "\n"), "iptables") {
+		t.Errorf("the second internet device touches NAT: %v", second.Commands)
+	}
+	checkEgress(t, w, "second internet device", 1, true)
+	if _, err := r.Apply(t.Context(), ActionVPNMemberRemove, []string{"laptop"}, nil); err != nil {
+		t.Fatal(err)
+	}
+	checkEgress(t, w, "one internet device left", 1, true)
+	last, err := r.Apply(t.Context(), ActionVPNMemberRemove, []string{"tablet"}, nil)
+	if err != nil || last.Entry.Result != ResultApplied {
+		t.Fatalf("remove the last: %v %+v", err, last.Entry)
+	}
+	checkEgress(t, w, "no internet device left", 0, false)
+	if u, err := r.Undo(t.Context(), last.Entry.ID); err != nil || u.Entry.Result != ResultApplied {
+		t.Fatalf("undo: %v %+v", err, u.Entry)
+	}
+	checkEgress(t, w, "undo of the removal of the last", 1, true)
+	if st, _ := vpnhub.Read(w.fw.path(vpnhub.StatePath)); st.InternetDevices() != 1 {
 		t.Errorf("state %+v", st)
+	}
+}
+
+func TestVPNDeviceForTheInternetLeavesNoRuleAfterUndoOrHubRemoval(t *testing.T) {
+	w, r, _, _ := hubForDevices(t)
+	conf := w.read(t, vpnhub.ConfigPath)
+	added := addDeviceOK(t, r, "laptop", DeviceReachInternet, "192.0.2.53")
+	if u, err := r.Undo(t.Context(), added.ID); err != nil || u.Entry.Result != ResultApplied {
+		t.Fatalf("undo: %v %+v", err, u.Entry)
+	}
+	checkEgress(t, w, "undo", 0, false)
+	if w.read(t, vpnhub.ConfigPath) != conf {
+		t.Errorf("configuration:\n%s", w.read(t, vpnhub.ConfigPath))
+	}
+	addDeviceOK(t, r, "laptop", DeviceReachInternet, "192.0.2.53")
+	if res, err := r.Apply(t.Context(), ActionVPNHubRemove, nil, nil); err != nil || res.Entry.Result != ResultApplied {
+		t.Fatalf("hub remove: %v %+v", err, res.Entry)
+	}
+	checkEgress(t, w, "hub removed", 0, false)
+	if has, _ := hasUFWRoute(w.fw.host().Env.FS, netip.MustParsePrefix(vpnhub.DefaultNetwork), false); has || w.exists(vpnhub.ConfigPath) {
+		t.Error("the hub is still there")
+	}
+}
+
+func TestVPNDeviceForTheInternetNeedsADNSServer(t *testing.T) {
+	w, r, _, _ := hubForDevices(t)
+	calls := len(w.calls)
+	for _, args := range [][]string{
+		{"laptop", DeviceReachInternet}, {"laptop", DeviceReachInternet, "dns.example.org"}, {"laptop", DeviceReachInternet, vpnDemoPublicKey(t)},
+		{"laptop", DeviceReachInternet, "192.0.2.53\nPostUp = x"}, {"laptop", DeviceReachVPN, "192.0.2.53"},
+	} {
+		if _, err := r.Apply(t.Context(), ActionVPNDeviceAdd, args, nil); err == nil {
+			t.Errorf("accepted %q", args)
+		}
+	}
+	if len(w.calls) != calls {
+		t.Error("a refused device changed the hub")
 	}
 }
 
@@ -199,6 +294,8 @@ func TestVPNDeviceStepRefusesWrongArguments(t *testing.T) {
 		{stepVPNDevice}, {stepVPNDevice, "add", "phone", "10.99.0.2", "vpn", key, "x"}, {stepVPNDevice, "add", "Phone", "10.99.0.2", "vpn"},
 		{stepVPNDevice, "add", "phone", "10.99.0.2/24", "vpn"}, {stepVPNDevice, "add", "phone", "10.99.0.2", "all"},
 		{stepVPNDevice, "add", "phone", "10.99.0.2", "vpn", key + "\n"}, {stepVPNDevice, "peer", "../x"}, {stepVPNDevice, "drop", "phone"},
+		{stepVPNDevice, "add", "phone", "10.99.0.2", "internet"}, {stepVPNDevice, "add", "phone", "10.99.0.2", "internet", "x.example"},
+		{stepVPNDevice, "nat", "on", "10.99.0.1/24"}, {stepVPNDevice, "nat", "maybe", "10.99.0.0/24"}, {stepVPNDevice, "nat", "on", "8.8.8.0/24"},
 	} {
 		if out, err := runVPNDeviceStep(Command{Argv: argv, Builtin: true}); err == nil || out != nil || !strings.Contains(err.Error(), "wrong arguments") {
 			t.Errorf("accepted %q: %v", argv, err)

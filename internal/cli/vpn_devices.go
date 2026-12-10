@@ -57,17 +57,19 @@ const vpnDevicesAddLong = "Runs the action vpn.device-add as root. The device ge
 	"Delete the file once the device has the configuration. A lost configuration means removing the device and adding it again.\n" +
 	"With --key <public-key> the app of the device made the key pair; qhost adds only the public key and shows the configuration\n" +
 	"without a private key, for you to fill into the app.\n\n" +
-	"By default only the traffic for the network goes through the hub. With --internet the device sends all its traffic\n" +
-	"through the hub (AllowedIPs 0.0.0.0/0); for the internet the hub must forward and translate it (NAT), which qhost does not\n" +
-	"set up. With --output json the field config holds the configuration. The hub must run. Without --confirm it shows the\n" +
+	"By default only the traffic for the network goes through the hub. With --internet --dns <ip> the device sends all its\n" +
+	"traffic through the hub (AllowedIPs 0.0.0.0/0) and asks the DNS server you name. The hub then forwards the internet\n" +
+	"traffic of such devices and translates their addresses (NAT, they appear on the internet with the address of the hub):\n" +
+	"the first such device adds a ufw route rule from " + vpnhub.Interface + " to the outside for the network, a MASQUERADE rule of\n" +
+	"iptables at once and PostUp and PreDown lines in " + vpnhub.ConfigPath + "; the last one removed takes them away again.\n" +
+	"With --output json the field config holds the configuration. The hub must run. Without --confirm it shows the\n" +
 	"sentence and the commands and exits with code 2. 'sudo qhost host undo' takes the device out again."
 
 func newVPNDevicesAddCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate
-	var key, file string
-	var internet bool
+	var flags deviceFlags
 	cmd := &cobra.Command{
-		Use:   "add <name> [--key <public-key>] [--internet] [--file <path>]",
+		Use:   "add <name> [--key <public-key>] [--internet --dns <ip>] [--file <path>]",
 		Short: "Add a device and show its configuration once as a QR code (needs root)",
 		Long:  vpnDevicesAddLong,
 		Args:  cobra.ExactArgs(1),
@@ -75,7 +77,7 @@ func newVPNDevicesAddCommand(program *cobracli.Program, secrets *redact.Redactor
 			if err := requireRoot("vpn devices add"); err != nil {
 				return err
 			}
-			action, err := deviceAction(program, args[0], key, internet, file)
+			action, err := deviceAction(program, args[0], flags)
 			if err != nil {
 				return err
 			}
@@ -88,31 +90,39 @@ func newVPNDevicesAddCommand(program *cobracli.Program, secrets *redact.Redactor
 					secrets.Add(private)
 				}
 				f := deviceFields(program, args[0], conf)
-				if file == "" {
+				if flags.file == "" {
 					return f
 				}
-				if err := writeDeviceFile(file, conf); err != nil {
+				if err := writeDeviceFile(flags.file, conf); err != nil {
 					return append(f, output.Field{Name: "file_error", Value: err.Error()})
 				}
-				written = file
-				return append(f, output.Field{Name: "file", Value: file})
+				written = flags.file
+				return append(f, output.Field{Name: "file", Value: flags.file})
 			}
 			err = applyChangeTo(c, program, secrets, action, 0, unconfirmed, changeRun{live: &out, fields: fields})
 			if err == nil && conf != "" && program.Format() == output.FormatTable {
-				showDeviceConfig(c.OutOrStdout(), c.ErrOrStderr(), conf, key == "", written)
+				showDeviceConfig(c.OutOrStdout(), c.ErrOrStderr(), conf, flags.key == "", written)
 			}
 			return err
 		},
 	}
-	cmd.Flags().StringVar(&key, "key", "", "public key that the WireGuard app of the device made")
-	cmd.Flags().BoolVar(&internet, "internet", false, "send all traffic of the device through the hub, not only the network")
-	cmd.Flags().StringVar(&file, "file", "", "also write the configuration to this new file, which belongs to you")
+	cmd.Flags().StringVar(&flags.key, "key", "", "public key that the WireGuard app of the device made")
+	cmd.Flags().BoolVar(&flags.internet, "internet", false, "send all traffic of the device through the hub, not only the network (needs --dns)")
+	cmd.Flags().StringVar(&flags.dns, "dns", "", "IP address of the DNS server of a device with --internet")
+	cmd.Flags().StringVar(&flags.file, "file", "", "also write the configuration to this new file, which belongs to you")
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
 }
 
+// deviceFlags are the options of 'vpn devices add'.
+type deviceFlags struct {
+	key, dns, file string
+	internet       bool
+}
+
 // deviceAction checks the input before anything runs and returns the action with its arguments.
-func deviceAction(program *cobracli.Program, name, key string, internet bool, file string) ([]string, error) {
+func deviceAction(program *cobracli.Program, name string, flags deviceFlags) ([]string, error) {
+	key, file := flags.key, flags.file
 	if err := vpnhub.CheckMemberName(name); err != nil {
 		return nil, usageFailure(err.Error(), "Give the device a short name such as phone-anna.")
 	}
@@ -131,15 +141,32 @@ func deviceAction(program *cobracli.Program, name, key string, internet bool, fi
 			return nil, usageFailure("the folder of "+file+" does not exist", "Name a file in a folder that exists.")
 		}
 	}
-	reach := hostchange.DeviceReachVPN
-	if internet {
-		reach = hostchange.DeviceReachInternet
+	reach, err := deviceReach(flags)
+	if err != nil {
+		return nil, err
 	}
-	action := []string{hostchange.ActionVPNDeviceAdd, name, reach}
+	action := append([]string{hostchange.ActionVPNDeviceAdd, name}, reach...)
 	if key != "" {
 		action = append(action, key)
 	}
 	return action, nil
+}
+
+// deviceReach are the arguments of the action for --internet and --dns: a DNS server goes with the internet only.
+func deviceReach(flags deviceFlags) ([]string, error) {
+	switch {
+	case !flags.internet && flags.dns != "":
+		return nil, usageFailure("--dns belongs to --internet", "Add --internet, or leave --dns out: a device of the network only keeps its own DNS.")
+	case !flags.internet:
+		return []string{hostchange.DeviceReachVPN}, nil
+	case flags.dns == "":
+		return nil, usageFailure("--internet needs --dns with the IP address of a DNS server for the device",
+			"Name a DNS server that the device reaches through the hub, such as the one of your network or of your provider.")
+	}
+	if _, err := vpnhub.CheckDNSServer(flags.dns); err != nil {
+		return nil, usageFailure(err.Error(), "Give --dns as an IP address.")
+	}
+	return []string{hostchange.DeviceReachInternet, flags.dns}, nil
 }
 
 // deviceFields are the fields of the report of an added device. A table shows the configuration after the report

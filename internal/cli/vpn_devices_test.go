@@ -57,8 +57,8 @@ func TestVPNDevicesAddShowsTheConfigurationOnceAsAQRCode(t *testing.T) {
 	if code, _, errOut := run(t, "vpn", "devices", "add", "phone"); code != 2 || !strings.Contains(errOut, "demo-device phone vpn") || len(e.calls) != 0 {
 		t.Fatalf("preview: %d %q", code, errOut)
 	}
-	code, out, errOut := run(t, "vpn", "devices", "add", "phone", "--internet", "--confirm")
-	if code != 0 || e.calls[0] != "demo-device phone internet" || !strings.Contains(out, "▀") || !strings.HasSuffix(out, "\n"+e.conf) {
+	code, out, errOut := run(t, "vpn", "devices", "add", "phone", "--internet", "--dns", "192.0.2.53", "--confirm")
+	if code != 0 || e.calls[0] != "demo-device phone internet 192.0.2.53" || !strings.Contains(out, "▀") || !strings.HasSuffix(out, "\n"+e.conf) {
 		t.Fatalf("code %d, ran %v, out:\n%s", code, e.calls, out)
 	}
 	if !strings.Contains(errOut, "only time") || strings.Contains(errOut, vpnDemoKey("p")) {
@@ -107,6 +107,18 @@ func TestVPNDevicesAddWithTheKeyOfTheApp(t *testing.T) {
 	}
 	if code, _, _ := run(t, "vpn", "devices", "add", "Tablet 1", "--confirm"); code == 0 || len(e.calls) != 1 {
 		t.Errorf("a bad name ran: %v", e.calls)
+	}
+	for _, c := range []struct {
+		args []string
+		want string
+	}{
+		{[]string{"--internet"}, "needs --dns"}, {[]string{"--dns", "192.0.2.53"}, "belongs to --internet"},
+		{[]string{"--internet", "--dns", "dns.example.org"}, "not the IP address of a DNS server"},
+	} {
+		args := append([]string{"vpn", "devices", "add", "tablet", "--confirm"}, c.args...)
+		if code, _, errOut := run(t, args...); code == 0 || !strings.Contains(errOut, c.want) || len(e.calls) != 1 {
+			t.Errorf("%v: %d %q", c.args, code, errOut)
+		}
 	}
 }
 

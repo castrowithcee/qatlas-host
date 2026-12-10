@@ -233,7 +233,7 @@ func (h VPNHost) planMemberRemove(args []string, _ []byte) (Plan, error) {
 		}
 		if !slices.ContainsFunc(now.Members, func(o vpnhub.Member) bool {
 			return o.Name == m.Name && o.Address == m.Address && o.PublicKey == m.PublicKey
-		}) {
+		}) || now.InternetDevices() != st.InternetDevices() {
 			return Refusef("the member %s changed since the plan was made; start again", name)
 		}
 		return hubRuns()
@@ -247,6 +247,11 @@ func (h VPNHost) planMemberRemove(args []string, _ []byte) (Plan, error) {
 		"interface %s with wg set, out of %s and out of %s. The %s can no longer reach the hub or the other members; its own configuration "+
 		"stays there until it is removed on that %s. Undo adds it again with the same key.",
 		what, name, m.Address, m.PublicKey, vpnhub.Interface, vpnhub.ConfigPath, vpnhub.StatePath, what, what)
+	if m.Internet && st.InternetDevices() == 1 {
+		network, _ := netip.ParsePrefix(st.Hub.Network)
+		parts = append(parts, h.egressParts(network.Masked(), false)...)
+		sentence += egressSentence(network.Masked(), false)
+	}
 	return composePlan(sentence, guard, parts), nil
 }
 

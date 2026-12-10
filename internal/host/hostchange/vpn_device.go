@@ -17,9 +17,11 @@ import (
 // marked as a device. Without a public key, the built-in step makes the key pair as root and writes the configuration
 // of the device with its private key to the output of the change; that output is the only place the private key ever
 // goes, never an argument, the journal, the state file, the configuration of the hub or an error. With the public key
-// that the app of the device made, only that key is added. vpn.member-remove removes a device like a member.
+// that the app of the device made, only that key is added. A device with internet sends all its traffic through the hub
+// and gets the DNS server the admin names; the first such device turns on the forwarding to the outside with NAT
+// (vpn_egress.go). vpn.member-remove removes a device like a member.
 const (
-	// ActionVPNDeviceAdd is "vpn.device-add <name> <vpn|internet> [<public key>]".
+	// ActionVPNDeviceAdd is "vpn.device-add <name> vpn [<public key>]" or "vpn.device-add <name> internet <dns> [<public key>]".
 	ActionVPNDeviceAdd = "vpn.device-add"
 	// DeviceReachVPN sends only the traffic of the network through the hub, DeviceReachInternet all of it.
 	DeviceReachVPN      = "vpn"
@@ -29,22 +31,50 @@ const (
 )
 
 type deviceArgs struct {
-	name, reach, key string
+	name, reach, dns, key string
 }
 
-// parseDeviceArgs checks the name, the reach and the pasted public key before any of them reaches a configuration.
-func parseDeviceArgs(args []string) (deviceArgs, error) {
-	if len(args) < 2 || len(args) > 3 || vpnhub.CheckMemberName(args[0]) != nil || (args[1] != DeviceReachVPN && args[1] != DeviceReachInternet) {
-		return deviceArgs{}, Argf("%s needs the name of the device (1 to 32 lowercase letters, digits and dashes), %s or %s, "+
-			"and only for a key that the app of the device made, its public key", ActionVPNDeviceAdd, DeviceReachVPN, DeviceReachInternet)
+func (d deviceArgs) internet() bool { return d.reach == DeviceReachInternet }
+
+// args are the arguments of the step and the action after the name and the address.
+func (d deviceArgs) args() []string {
+	out := []string{d.reach}
+	if d.internet() {
+		out = append(out, d.dns)
 	}
-	d := deviceArgs{name: args[0], reach: args[1]}
-	if len(args) == 3 {
-		if vpnhub.CheckKey(args[2]) != nil {
+	if d.key != "" {
+		out = append(out, d.key)
+	}
+	return out
+}
+
+// parseDeviceArgs checks the name, the reach, the DNS server and the pasted public key before any of them reaches a
+// configuration.
+func parseDeviceArgs(args []string) (deviceArgs, error) {
+	usage := Argf("%s needs the name of the device (1 to 32 lowercase letters, digits and dashes), then %s, or %s with the IP "+
+		"address of a DNS server, and only for a key that the app of the device made, its public key", ActionVPNDeviceAdd, DeviceReachVPN, DeviceReachInternet)
+	if len(args) < 2 || vpnhub.CheckMemberName(args[0]) != nil || (args[1] != DeviceReachVPN && args[1] != DeviceReachInternet) {
+		return deviceArgs{}, usage
+	}
+	d, rest := deviceArgs{name: args[0], reach: args[1]}, args[2:]
+	if d.internet() {
+		if len(rest) == 0 {
+			return deviceArgs{}, usage
+		}
+		if _, err := vpnhub.CheckDNSServer(rest[0]); err != nil {
+			return deviceArgs{}, Argf("%v", err)
+		}
+		d.dns, rest = rest[0], rest[1:]
+	}
+	if len(rest) > 1 {
+		return deviceArgs{}, usage
+	}
+	if len(rest) == 1 {
+		if vpnhub.CheckKey(rest[0]) != nil {
 			return deviceArgs{}, Argf("this is not a public WireGuard key: copy the public key from the app of the device, " +
 				"44 characters of base64 that end in =")
 		}
-		d.key = args[2]
+		d.key = rest[0]
 	}
 	return d, nil
 }
@@ -73,27 +103,30 @@ func (h VPNHost) planDeviceAdd(args []string, _ []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
+	egress := d.internet() && st.InternetDevices() == 0
 	guard := func(context.Context) error {
 		st, err := h.hubState()
 		if err != nil {
 			return err
 		}
-		if now, err := next(st); err != nil || now != addr {
+		if now, err := next(st); err != nil || now != addr || egress != (d.internet() && st.InternetDevices() == 0) {
 			return Refusef("the hub changed since the plan was made, so the device would not get the address %s; start again", addr.Addr())
 		}
 		return hubRuns()
 	}
-	argv := []string{stepVPNDevice, "add", d.name, addr.Addr().String(), d.reach}
-	if d.key != "" {
-		argv = append(argv, d.key)
-	}
+	argv := append([]string{stepVPNDevice, "add", d.name, addr.Addr().String()}, d.args()...)
 	state := h.statePart(func(st vpnhub.State) bool {
 		return slices.ContainsFunc(st.Members, func(m vpnhub.Member) bool { return m.Name == d.name && m.Device })
 	})
 	// The step of the device writes its configuration, which only the output of the change may show.
 	state.Commands, state.Live = []Command{{Argv: argv, Builtin: true}}, true
 	parts := []recipePart{{vpnPartState, state}, {vpnPartDevicePeer, h.devicePeerPart(d.name)}}
-	return composePlan(deviceSentence(st, d, addr), guard, parts), nil
+	sentence := deviceSentence(st, d, addr)
+	if egress {
+		parts = append(parts, h.egressParts(addr.Masked(), true)...)
+		sentence += egressSentence(addr.Masked(), true)
+	}
+	return composePlan(sentence, guard, parts), nil
 }
 
 func deviceSentence(st vpnhub.State, d deviceArgs, addr netip.Prefix) string {
@@ -105,9 +138,9 @@ func deviceSentence(st vpnhub.State, d deviceArgs, addr netip.Prefix) string {
 			"configuration shown has none.", d.key)
 	}
 	reach := fmt.Sprintf("only the traffic for the network %s goes through the hub", addr.Masked())
-	if d.reach == DeviceReachInternet {
-		reach = "all its traffic goes through the hub (AllowedIPs " + vpnhub.AllTraffic + "); for the internet the hub must forward it to " +
-			"the outside and translate its address (NAT), which qhost does not set up"
+	if d.internet() {
+		reach = "all its traffic goes through the hub (AllowedIPs " + vpnhub.AllTraffic + "), which forwards its internet traffic to " +
+			"the outside and translates its address (NAT), and it asks the DNS server " + d.dns
 	}
 	return fmt.Sprintf("Add the device %s to your WireGuard network with the address %s. %s qhost records the device with its public key "+
 		"in %s, adds it as a peer with the address %s/32 to %s (root only) and reloads %s, so that the running interface takes it at once "+

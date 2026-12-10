@@ -104,8 +104,8 @@ Example:
 
 - By default qhost makes the key of the device and shows the configuration once, as a QR code and as text; --file also writes it to a new file that belongs to you. qhost keeps no copy: delete the file once the device has it.
 - With --key the app of the device made its key; qhost adds only the public key and shows the configuration without a private key.
-- Only the traffic for the network goes through the hub. --internet sends all traffic through the hub; the hub then needs NAT to the internet, which qhost does not set up.
-- Admins: it adds the peer to /etc/wireguard/qhost0.conf, reloads wg-quick@qhost0 and records the device in /etc/qhost/vpn.json. 'sudo qhost host undo' takes it back. Run it with sudo.
+- Only the traffic for the network goes through the hub. --internet --dns <ip> sends all traffic through the hub, which then forwards the internet traffic of such devices and translates their addresses (NAT); the device asks the DNS server you name.
+- Admins: it adds the peer to /etc/wireguard/qhost0.conf, reloads wg-quick@qhost0 and records the device in /etc/qhost/vpn.json. The first device with --internet adds a ufw route rule from qhost0 to the outside, an iptables MASQUERADE rule and its PostUp and PreDown lines; removing the last one takes them away. 'sudo qhost host undo' takes it back. Run it with sudo.
 
 Example:
   sudo qhost vpn devices add phone-anna --file ./phone-anna.conf`,
