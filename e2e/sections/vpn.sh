@@ -249,7 +249,7 @@ scenario_vpn_takeover() {
 
 	step 'qhost vpn detect without sudo shows wg0 with a note, with sudo as a hub with its peer that can be taken over'
 	out=$(vpn_detect '')
-	printf '%s' "$out" | jq -e '.root == false and (.notes | test("sudo"))' >/dev/null || fail "detect without sudo has no note about root: $out"
+	printf '%s' "$out" | jq -e '.root == false and any(.notes[]; test("sudo"))' >/dev/null || fail "detect without sudo has no note about root: $out"
 	vpn_wg "$out" wg0 | jq -e '.up == true and .can_take_over == false and (.problem | test("root")) and ((.peers | length) == 0)' >/dev/null ||
 		fail "detect without sudo does not show wg0 as up with the hint: $out"
 	out=$(vpn_detect sudo)
