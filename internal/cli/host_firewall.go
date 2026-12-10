@@ -81,7 +81,7 @@ func firewallResult(ctx context.Context, f output.Format) output.Object {
 		{Name: "notes", Value: listValueSep(f, r.Notes, "\n")},
 		{Name: "ports", Value: ports},
 	}
-	if t, ok := firewallTakeover(ctx, r); ok {
+	if t, ok := firewall.TakeoverFor(ctx, firewallEnv(), r); ok {
 		fields = append(fields, output.Field{Name: "takeover", Value: takeoverValue(f, t)})
 	}
 	if f == output.FormatJSON {
@@ -89,14 +89,6 @@ func firewallResult(ctx context.Context, f output.Format) output.Object {
 		fields = append(fields, output.Field{Name: "note_items", Value: r.Items})
 	}
 	return output.Object{Fields: fields}
-}
-
-// firewallTakeover reads, as root, how the firewall that another tool leads would be taken over into ufw.
-func firewallTakeover(ctx context.Context, r firewall.Report) (hostfirewall.Takeover, bool) {
-	if r.Rules != firewall.RulesRead || (r.Kind != firewall.KindNftables && r.Kind != firewall.KindIptables && r.Kind != firewall.KindPlesk) {
-		return hostfirewall.Takeover{}, false
-	}
-	return firewall.ReadTakeover(ctx, firewallEnv(), ""), true
 }
 
 // takeoverView is the takeover as JSON: whether it can go ahead and, then, the arguments of its first step.

@@ -26,6 +26,15 @@ func ReadTakeover(ctx context.Context, env Env, kind string) hostfirewall.Takeov
 	return mapTakeover(k, src)
 }
 
+// TakeoverFor reads the takeover of the firewall that r reports, as root; ok is false where there is none to show: the
+// rules were not read, or the firewall is not one qhost takes over.
+func TakeoverFor(ctx context.Context, env Env, r Report) (hostfirewall.Takeover, bool) {
+	if r.Rules != RulesRead || (r.Kind != KindNftables && r.Kind != KindIptables && r.Kind != KindPlesk) {
+		return hostfirewall.Takeover{}, false
+	}
+	return ReadTakeover(ctx, env, ""), true
+}
+
 func readSources(ctx context.Context, env Env) hostfirewall.TakeoverSources {
 	var src hostfirewall.TakeoverSources
 	for _, s := range []struct {
