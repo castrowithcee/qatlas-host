@@ -1,6 +1,10 @@
 package firewall
 
-import "fmt"
+import (
+	"fmt"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
+)
 
 // A Note says something the reader of the report must know. The Code is fixed and the Args fill its placeholders, so
 // an interface can show the note in its own language; Text is the English sentence the command prints.
@@ -24,6 +28,8 @@ const (
 	NoteEngineFailed = "engine-failed" // engine, reason
 	NotePortsFailed  = "ports-failed"  // container, reason
 	NoteBareEngines  = "bare-engines"  // no args
+	// NoteContainersInactive is the firewall for containers under firewalld, set up but not loaded since the start.
+	NoteContainersInactive = "containers-inactive" // no args
 )
 
 var noteText = map[string]string{
@@ -40,6 +46,8 @@ var noteText = map[string]string{
 	NoteEngineFailed: "the deploy service of the %s engine could not be asked (%s), so its container ports are not shown",
 	NotePortsFailed:  "the ports of the container %s could not be read (%s)",
 	NoteBareEngines:  "containers of Docker engines without a deploy service are not read",
+	NoteContainersInactive: "the firewall for containers of qhost is set up, but its table was not loaded at the start (the unit " + hostfirewall.ContainerUnit +
+		" is not active), so Docker publishes ports past firewalld; check 'systemctl status " + hostfirewall.ContainerUnit + "' and, with SELinux, the journal",
 }
 
 // Text is the English sentence of the note.

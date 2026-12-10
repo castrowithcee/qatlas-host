@@ -83,20 +83,63 @@ func TestGoldenSecurityFirewallContainers(t *testing.T) {
 	}
 }
 
-func TestFirewallPageSaysFirewalldDoesNotCoverContainers(t *testing.T) {
-	report := strings.Replace(fwContainersJSON("unmanaged", "iptables"), `"kind":"ufw"`, `"kind":"firewalld"`, 1)
-	for lang, want := range map[i18n.Lang]string{
-		i18n.English: "Docker lets container ports through past firewalld",
-		i18n.German:  "Docker lässt Container-Ports an firewalld vorbei durch",
+func firewalldContainersJSON(state, backend, items string) string {
+	r := strings.Replace(fwContainersJSON(state, backend), `"kind":"ufw"`, `"kind":"firewalld"`, 1)
+	return strings.Replace(r, `"notes":[]`, `"notes":[],"note_items":[`+items+`]`, 1)
+}
+
+func TestFirewallPageGuidesTheFirewallForContainersUnderFirewalld(t *testing.T) {
+	for _, tc := range []struct {
+		state, items string
+		en, de       []string
+		offered      bool
+	}{
+		{"off", "", []string{"Firewall for containers: off: Docker lets container ports through past firewalld", "inet qhost"},
+			[]string{"Docker lässt Container-Ports an firewalld vorbei durch", "inet qhost"}, true},
+		{"on", "", []string{"on: a container port is reachable only if firewalld opens it"},
+			[]string{"an: ein Container-Port ist nur erreichbar, wenn firewalld ihn öffnet"}, false},
+		{"inactive", `{"code":"containers-inactive"}`, []string{"set up, but not loaded since the start", "was not loaded at the start"},
+			[]string{"eingerichtet, aber seit dem Start nicht geladen", "beim Start nicht geladen"}, false},
+		{"foreign", "", []string{"a unit of that name is not from qhost", "that qhost did not write"},
+			[]string{"eine Unit dieses Namens stammt nicht von qhost", "nicht von qhost stammt"}, false},
 	} {
-		m, f, _ := firewallModel(t, lang, 0, report, "")
-		s := flat(m.render())
-		if !strings.Contains(s, want) || strings.Contains(s, "Press E") || strings.Contains(s, "Drücke E") {
-			t.Errorf("%v: want %q without an offer:\n%s", lang, want, s)
+		for lang, want := range map[i18n.Lang][]string{i18n.English: tc.en, i18n.German: tc.de} {
+			m, f, _ := firewallModel(t, lang, 0, firewalldContainersJSON(tc.state, "iptables", tc.items), "")
+			s := flat(m.render())
+			for _, w := range want {
+				if !strings.Contains(s, w) {
+					t.Errorf("%s %v: want %q:\n%s", tc.state, lang, w, s)
+				}
+			}
+			if strings.Contains(s, "ufw") || strings.Contains(s, "Press E") != (tc.offered && lang == i18n.English) {
+				t.Errorf("%s %v: wrong offer or ufw named:\n%s", tc.state, lang, s)
+			}
+			send(m, "e")
+			if (m.modal != nil) != tc.offered || askedApply(f, hostchange.ActionFirewallContainers) {
+				t.Errorf("%s %v: key e opened %v", tc.state, lang, m.modal != nil)
+			}
 		}
-		send(m, "e")
-		if m.modal != nil || askedApply(f, hostchange.ActionFirewallContainers) {
-			t.Errorf("%v: key e opened the firewall for containers under firewalld", lang)
+	}
+}
+
+func TestFirewallContainersUnderFirewalldAskWithItsOwnQuestion(t *testing.T) {
+	m, f, _ := firewallModel(t, i18n.English, 0, firewalldContainersJSON("off", "iptables", ""), "")
+	send(m, "e")
+	s := flat(m.render())
+	for _, w := range []string{"Let firewalld decide for the ports of containers too?", "inet qhost", "published by Docker"} {
+		if m.modal == nil || !strings.Contains(s, w) {
+			t.Fatalf("question lacks %q:\n%s", w, s)
 		}
+	}
+	send(m, "y")
+	if !askedApply(f, hostchange.ActionFirewallContainers) {
+		t.Fatalf("no apply request: %v", f.reqs)
+	}
+}
+
+func TestFirewallPageCannotTurnOnContainersUnderFirewalldWithNftablesDocker(t *testing.T) {
+	m, _, _ := firewallModel(t, i18n.English, 0, firewalldContainersJSON("off", "nftables", ""), "")
+	if s := flat(m.render()); !strings.Contains(s, "Docker writes its rules with nftables here") || strings.Contains(s, "Press E") {
+		t.Errorf("%s", s)
 	}
 }

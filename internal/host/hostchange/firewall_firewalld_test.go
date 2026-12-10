@@ -177,7 +177,7 @@ func TestFirewalldRefusals(t *testing.T) {
 		"ssh port":         {ActionFirewallClose, []string{"2222", "tcp"}, "SSH"},
 		"nothing to close": {ActionFirewallClose, []string{"22", "tcp"}, "service of the zone"},
 		"one network":      {ActionFirewallOpenFrom, []string{"10.20.30.0/24", "8080", "tcp", "demo"}, "firewalld leads"},
-		"containers":       {ActionFirewallContainers, nil, "firewalld leads"},
+		"containers":       {ActionFirewallContainers, nil, "Docker does not run"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			w, r := newFirewalldFixture(t)

@@ -58,10 +58,10 @@ jobs:
             sections: old-release
           - part: e2e-rocky9
             host: rocky9
-            sections: install packages firewalld software epel docker
+            sections: install packages firewalld firewalld-containers software epel docker
           - part: e2e-rocky10
             host: rocky10
-            sections: install packages firewalld software epel docker
+            sections: install packages firewalld firewalld-containers software epel docker
           - part: acceptance
     steps:
       # Full history: deps and the section old-release build the old releases from their tags.

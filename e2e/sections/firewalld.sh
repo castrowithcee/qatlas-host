@@ -3,8 +3,7 @@
 # running. A port opened with a reason is in the running and in the permanent configuration of the default zone, its
 # reason is in /etc/qhost/port-reasons.json and the list of open ports, and host firewall shows firewalld as led with the
 # reason; closing it and the undo of the closing bring it back with its reason; the SSH port is not closed; a port
-# opened with a deadline is taken back in both configurations by the revert service of the root helper; the firewall
-# for containers is refused. The image has firewalld installed and stopped: the section starts it and, before it checks
+# opened with a deadline is taken back in both configurations by the revert service of the root helper. The image has firewalld installed and stopped: the section starts it and, before it checks
 # anything, puts back what it found: the service, the folder /etc/firewalld, both files of qhost and the revert units.
 # It runs on the Rocky Linux hosts only; on Debian the unit does nothing.
 # Needs install: the host service and the release.
@@ -51,7 +50,7 @@ scenario_firewalld() {
 	fwd_save
 	docker exec "$host" systemctl start firewalld >/dev/null 2>&1 || { fwd_restore; fail 'firewalld could not be started on the simulated host'; }
 	wait_for 'firewalld to run' 30 docker exec "$host" firewall-cmd --state
-	none_rc=0 open_rc=0 ssh_rc=0 close_rc=0 undo_rc=0 cont_rc=0 rev_rc=0
+	none_rc=0 open_rc=0 ssh_rc=0 close_rc=0 undo_rc=0 rev_rc=0
 	none_out=$(as_admin "sudo qhost host apply firewall.open $fwd_port tcp '' --confirm 2>&1") || none_rc=$?
 	open_out=$(as_admin "sudo qhost --output json host apply firewall.open $fwd_port tcp '$fwd_reason' --confirm 2>&1") || open_rc=$?
 	run_open=$(fwd_ports) perm_open=$(fwd_ports permanent)
@@ -69,7 +68,6 @@ scenario_firewalld() {
 	undo_out=$(as_admin "sudo qhost --output json host undo $close_id --confirm 2>&1") || undo_rc=$?
 	run_undo=$(fwd_ports) perm_undo=$(fwd_ports permanent)
 	reasons_undo=$(docker exec "$host" cat /etc/qhost/port-reasons.json 2>&1) || true
-	cont_out=$(as_admin 'sudo qhost host apply firewall.containers --confirm 2>&1') || cont_rc=$?
 	rev_out=$(as_admin "sudo qhost --output json host apply firewall.open $fwd_rev tcp 'e2e deadline port' --revert-after 1m --confirm 2>&1") || rev_rc=$?
 	rev_id=$(json_value "$(printf '%s' "$rev_out" | tr -d ' \n')" journal_id)
 	run_rev=$(fwd_ports)
@@ -109,7 +107,6 @@ scenario_firewalld() {
 	done
 	printf '%s' "$reasons_undo" | jq -e --argjson p "$fwd_port" --arg r "$fwd_reason" \
 		'[.reasons[] | select(.port == $p and .reason == $r)] | length == 1' >/dev/null || fail "undo of the closing did not bring the reason back: $reasons_undo"
-	[ "$cont_rc" -ne 0 ] && printf '%s' "$cont_out" | grep -q 'firewalld' || fail "firewall.containers was not refused under firewalld: $cont_out"
 	[ "$rev_rc" -eq 0 ] && [ -n "$rev_id" ] || fail "the opening with a deadline was not made: $rev_out"
 	printf '%s' "$run_rev" | grep -qw "$fwd_rev/tcp" || fail "the port with a deadline was not open before the deadline: $run_rev"
 	! printf '%s' "$rev_gone" | grep -qw "$fwd_rev/tcp" || fail "the deadline left the port in a configuration: $rev_gone"
@@ -121,5 +118,5 @@ scenario_firewalld() {
 		fail "the journal does not show $rev_id as undone: $journal_out"
 	[ -z "$failed" ] || fail "a revert service is in the failed state: $failed"
 	[ "$fwd_after" = inactive ] || fail "firewalld was not put back to stopped: $fwd_after"
-	log "scenario: firewall.open put $fwd_port in both configurations of firewalld with its reason, the closing and the undo restored it, the deadline took $fwd_rev back, firewall.containers was refused"
+	log "scenario: firewall.open put $fwd_port in both configurations of firewalld with its reason, the closing and the undo restored it, the deadline took $fwd_rev back"
 }
