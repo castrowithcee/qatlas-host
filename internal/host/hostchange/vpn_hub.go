@@ -83,10 +83,16 @@ func VPNHubSetupArgs(s vpnhub.Settings) []string {
 
 // RegisterVPNActions adds the VPN actions, reading the host through h.
 func RegisterVPNActions(r *Registry, h VPNHost) error {
-	if err := r.Register(Definition{ID: ActionVPNHubSetup, Plan: h.planSetup, Inverse: h.inverse}); err != nil {
-		return err
+	for _, d := range []Definition{
+		{ID: ActionVPNHubSetup, Plan: h.planSetup, Inverse: h.inverse}, {ID: ActionVPNHubRemove, Plan: h.planRemove},
+		{ID: ActionVPNMemberInvite, Plan: h.planInvite, Inverse: h.inverse}, {ID: ActionVPNMemberAdd, Plan: h.planMemberAdd, Inverse: h.inverse},
+		{ID: ActionVPNMemberRemove, Plan: h.planMemberRemove, Inverse: h.inverse}, {ID: ActionVPNJoin, Plan: h.planJoin, Inverse: h.inverse},
+	} {
+		if err := r.Register(d); err != nil {
+			return err
+		}
 	}
-	return r.Register(Definition{ID: ActionVPNHubRemove, Plan: h.planRemove})
+	return nil
 }
 
 func (h VPNHost) statePath() string { return vpnPath(vpnhub.StatePath) }
@@ -118,7 +124,7 @@ func (h VPNHost) planSetup(args []string, _ []byte) (Plan, error) {
 		return Plan{}, err
 	}
 	parts := []recipePart{
-		{vpnPartConfig, h.configPart(s)}, {vpnPartSysctl, sysctl}, {vpnPartForward, h.forwardPart()},
+		{vpnPartConfig, h.configPart([]string{stepVPNHub, "config-write", s.HubAddress().String(), fmt.Sprint(s.Port)}, s.Network)}, {vpnPartSysctl, sysctl}, {vpnPartForward, h.forwardPart()},
 		{vpnPartRoute, h.routePart(s.Network, true)}, {vpnPartPort, port}, {vpnPartService, svc}, {vpnPartState, stateFile},
 	}
 	sentence := fmt.Sprintf("Make this host the hub of your own WireGuard network, reachable as %s. qhost makes the private key of the hub "+
@@ -132,11 +138,12 @@ func (h VPNHost) planSetup(args []string, _ []byte) (Plan, error) {
 	return composePlan(sentence, nil, parts), nil
 }
 
-// configPart makes the key and the configuration. It refuses everything that would make setup wrong or double: a
-// hub already set up, a missing wireguard-tools, a network that overlaps a route, a configuration that is there.
-func (h VPNHost) configPart(s vpnhub.Settings) Plan {
+// configPart makes the key and the configuration with the built-in step argv, of a hub or of a member. It refuses
+// everything that would make it wrong or double: a hub or a membership already set up, a missing wireguard-tools, a
+// network that overlaps a route, a configuration that is there.
+func (h VPNHost) configPart(argv []string, network netip.Prefix) Plan {
 	return Plan{
-		Commands: []Command{{Argv: []string{stepVPNHub, "config-write", s.HubAddress().String(), fmt.Sprint(s.Port)}, Builtin: true}},
+		Commands: []Command{{Argv: argv, Builtin: true}},
 		Capture: func(context.Context) (json.RawMessage, error) {
 			st, err := vpnhub.Read(h.statePath())
 			switch {
@@ -144,6 +151,8 @@ func (h VPNHost) configPart(s vpnhub.Settings) Plan {
 				return nil, Refusef("%v", err)
 			case st.Hub != nil:
 				return nil, Refusef("this host is the hub %s already; remove it first with %s", st.Hub.DNSName, ActionVPNHubRemove)
+			case st.Membership != nil:
+				return nil, Refusef("this host is a member of the hub %s already", st.Membership.HubDNSName)
 			case !h.WireGuardInstalled():
 				return nil, Refusef("WireGuard is not installed: install the recipe wireguard first (wireguard-tools)")
 			}
@@ -154,7 +163,7 @@ func (h VPNHost) configPart(s vpnhub.Settings) Plan {
 			if err != nil {
 				return nil, Refusef("the routes of this host cannot be read: %v", err)
 			}
-			if err := vpnhub.CheckOverlap(s.Network, routes); err != nil {
+			if err := vpnhub.CheckOverlap(network, routes); err != nil {
 				return nil, Refusef("%v", err)
 			}
 			return json.RawMessage(noFileState), nil
@@ -321,8 +330,8 @@ func (h VPNHost) inverse(prev json.RawMessage) (Plan, error) {
 	if err := decodeState(prev, &js); err != nil {
 		return Plan{}, err
 	}
-	plan := Plan{PartialSteps: true, Sentence: "Take the hub back: restore the previous state of what the setup changed, in reverse order. " +
-		"The private key of the hub is deleted with its configuration."}
+	plan := Plan{PartialSteps: true, Sentence: "Take the VPN change back: restore the previous state of what it changed, in reverse order. " +
+		"A private key that it made is deleted with its configuration."}
 	var checks []func(context.Context) error
 	for i := len(js.Parts) - 1; i >= 0; i-- {
 		p, err := h.inversePart(js.Parts[i])
@@ -374,6 +383,8 @@ func (h VPNHost) inversePart(ps recipePartState) (Plan, error) {
 		return h.routePart(n, false), nil
 	case vpnPartPort:
 		return h.Firewall.inverse(true)(ps.State)
+	case vpnPartPeerConfig, vpnPartPeerLive:
+		return inversePeer(ps)
 	case vpnPartService:
 		ps.Kind = partServiceUp // the part is the generic one that turned the unit on
 		return recipeActions{rd: h.Services}.inverseService(ps)

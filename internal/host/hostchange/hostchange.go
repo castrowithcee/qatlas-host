@@ -5,7 +5,7 @@
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
 // actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the ban
 // action of fail2ban.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go, the backup target
-// actions of backup_targets.go and the actions of the WireGuard hub in vpn_hub.go.
+// actions of backup_targets.go and the actions of the WireGuard hub and its members in vpn_hub.go and vpn_member.go.
 package hostchange
 
 import (

@@ -29,6 +29,7 @@ var vpnEnv = vpnEnvironment{
 		_, err := os.Stat("/sys/class/net/" + vpnhub.Interface)
 		return err == nil
 	},
+	handshakes: latestHandshakes,
 }
 
 type vpnEnvironment struct {
@@ -37,6 +38,8 @@ type vpnEnvironment struct {
 	// unit returns the ActiveState of the unit of the hub, "" when systemd does not know it.
 	unit        func(context.Context) (string, error)
 	interfaceUp func() bool
+	// handshakes returns the latest handshake of each peer by public key in unix seconds, nil when it cannot be read.
+	handshakes func(context.Context) map[string]int64
 }
 
 func unitActive(ctx context.Context, r hostservices.Reader) (string, error) {
@@ -67,12 +70,12 @@ func newVPNCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.C
 	hub.AddCommand(newVPNHubSetupCommand(program, secrets), newVPNHubShowCommand(program), newVPNHubRemoveCommand(program, secrets))
 	cmd := &cobra.Command{
 		Use:               "vpn",
-		Short:             "Your own WireGuard network: its hub",
-		Long:              "The VPN connects your own hosts and devices. Today this host can be its hub. See 'qhost help vpn-hub'.",
+		Short:             "Your own WireGuard network: its hub and the hosts that join it",
+		Long:              "The VPN connects your own hosts and devices. A host is its hub or joins the hub as a member. See 'qhost help vpn-hub'.",
 		PersistentPreRunE: func(_ *cobra.Command, _ []string) error { return hostEnv.requireAdmin() },
 		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
-	cmd.AddCommand(hub)
+	cmd.AddCommand(hub, newVPNMembersCommand(program, secrets), newVPNJoinCommand(program, secrets), newVPNAnswerCommand(program))
 	return cmd
 }
 

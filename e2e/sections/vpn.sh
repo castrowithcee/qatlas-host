@@ -9,11 +9,19 @@
 # (root, 0600): not in /etc/qhost/vpn.json (root:qhost, 0640), the outputs, the journal or the logs of qhost. sudo qhost
 # vpn hub remove takes all of it back but the forwarding, and removing the recipe leaves the packages as they were.
 # The interface needs the WireGuard module of the kernel of the machine; the privileged host container makes the
-# interface, and the kernel loads the module on the first use. There is no second host: members are not part of the hub.
+# interface, and the kernel loads the module on the first use.
+# While the hub runs, a second host of the same image joins it as a member: sudo qhost vpn members invite on the hub
+# makes the invitation, sudo qhost vpn join on the second host installs the recipe wireguard and brings up its own
+# interface with the address of the invitation and the hub as its only peer, and sudo qhost vpn members accept on the
+# hub takes its answer. Both hosts then ping each other over the VPN, the list of the members shows the second host
+# (its last contact only with sudo), the answer a second time is refused, and sudo qhost vpn members remove on the hub
+# cuts the host off. The second host finds the DNS name of the hub through an entry in its /etc/hosts. The private
+# keys stay each on its own host: in no output, state, journal or log of either host, and the hub holds no key of the
+# second host. The second host runs only for this section.
 # Debian only: the recipe wireguard is apt only.
 # Needs install: the host service, the release, the journal of the host changes and /etc/qhost-deploy of the deploy
-# service, where the firewall actions keep the list of open ports. ufw is turned on here and put back off at the end
-# when it was off. It uses the helpers of the section software.
+# service, where the firewall actions keep the list of open ports, and the release the second host installs. ufw is
+# turned on here and put back off at the end when it was off. It uses the helpers of the section software.
 # Sourced by run.sh; defines only functions and constants.
 
 vpn_conf=/etc/wireguard/qhost0.conf
@@ -30,6 +38,113 @@ vpn_show() {
 vpn_diagnose() {
 	docker exec "$host" sh -c "journalctl -u $vpn_unit -n 20 --no-pager -o cat
 		grep -w '^wireguard' /proc/modules || echo 'the kernel has no wireguard module loaded'" 2>&1
+}
+
+# vpn_run runs sudo qhost --output json $2... --confirm on the container $1 and prints its standard output. Standard
+# output and error of every call are also kept in $work/vpn-seen, which the section searches for private keys; the
+# standard error of the last call stays in $work/vpn.err.
+vpn_run() {
+	vr_host=$1
+	shift
+	docker exec -u "$admin" "$vr_host" sudo qhost --output json "$@" --confirm >"$work/vpn.out" 2>"$work/vpn.err"
+	vr_rc=$?
+	cat "$work/vpn.out" "$work/vpn.err" >>"$work/vpn-seen"
+	cat "$work/vpn.out"
+	return $vr_rc
+}
+
+# vpn_ping succeeds when the container $1 reaches the address $2 over the VPN.
+vpn_ping() {
+	docker exec "$1" ping -c 2 -W 2 "$2" >/dev/null 2>&1
+}
+
+# vpn_member prints the row of the member $1 in the list of the hub, as JSON; $2 is the prefix of the command.
+vpn_member() {
+	docker exec -u "$admin" "$host" sh -c "$2 qhost --output json vpn members list" | jq -c --arg n "$1" '.[] | select(.name == $n)'
+}
+
+# vpn_key_leak succeeds when the key $2 stands in the state, the journal of the host changes, the logs or the system
+# journal of the container $1, or in what the calls of vpn_run printed.
+vpn_key_leak() {
+	grep -qF -e "$2" "$work/vpn-seen" && return 0
+	docker exec "$1" sh -c 'grep -rqF -e "$1" /etc/qhost /var/lib/qhost-host /var/lib/qhost /var/log/qhost 2>/dev/null ||
+		journalctl --no-pager -o cat 2>/dev/null | grep -qF -e "$1"' sh "$2"
+}
+
+# vpn_members runs the steps of the second host while the hub runs; see the head.
+vpn_members() {
+	vm=$prefix-vpn-member vm_name=e2e-member vm_dns=vpn.example.org
+	(umask 077 && : >"$work/vpn-seen")
+
+	step 'a second host of the same image starts and finds the DNS name of the hub through its /etc/hosts'
+	docker run -d --name "$vm" --label "$label" --hostname qhost-e2e-member --network "$net" \
+		--privileged --cgroupns=private --tmpfs /run --tmpfs /run/lock $(host_limits) "$(host_image)" >/dev/null || fail 'cannot start the second host'
+	wait_for 'the second host to boot' 90 docker exec "$vm" sh -c 'systemctl is-system-running | grep -qE "^(running|degraded)$"'
+	docker exec "$vm" systemctl stop docker.socket docker containerd >/dev/null 2>&1 || true
+	docker cp "$work/ctx/certs/ca.crt" "$vm:$ca_dir/$prefix-ca.crt" && docker exec "$vm" $ca_update >/dev/null || fail 'cannot trust the test CA on the second host'
+	docker exec -u "$admin" "$vm" sh -ec 'curl -fsSL -o /tmp/install.sh https://github.com/castrowithcee/qatlas-host/releases/latest/download/install.sh &&
+		sudo sh /tmp/install.sh && rm -f /tmp/install.sh' >/dev/null 2>&1 || fail 'the installer failed on the second host'
+	wait_for 'the host service of the second host to serve' 30 docker exec "$vm" sh -c 'qhost --output json status | grep -q "\"host_service\": *\"running\""'
+	hub_ip=$(docker inspect -f "{{(index .NetworkSettings.Networks \"$net\").IPAddress}}" "$host") && [ -n "$hub_ip" ] || fail 'cannot read the address of the hub on the test network'
+	docker exec "$vm" sh -c "echo '$hub_ip $vm_dns' >>/etc/hosts" || fail 'cannot name the hub on the second host'
+	(host=$vm; [ -z "$(package_version wireguard-tools)" ]) || fail 'wireguard-tools is installed on the second host before the join'
+	(host=$vm; packages_provide_updates) || fail 'cannot refresh the local package source of the second host'
+
+	step 'sudo qhost vpn members invite on the hub makes a single-use invitation without a private key, and the list shows it'
+	out=$(vpn_run "$host" vpn members invite "$vm_name") || fail "vpn members invite failed: $out $(cat "$work/vpn.err")"
+	invitation=$(printf '%s' "$out" | jq -r '.invitation // empty')
+	member_ip=$(printf '%s' "$out" | jq -r '.address // empty')
+	case $invitation in qhost-vpn-invitation-v1:*) ;; *) fail "the invitation has an unexpected form: $out" ;; esac
+	[ "$member_ip" = 10.99.0.2 ] || fail "the invitation gives the address '$member_ip', want 10.99.0.2"
+	printf '%s' "$invitation" | grep -qF "$vm_dns" || fail 'the invitation does not name the DNS name of the hub'
+	vpn_member "$vm_name" '' | jq -e '.kind == "invitation" and .address == "10.99.0.2"' >/dev/null || fail "the list does not show the open invitation: $(vpn_member "$vm_name" '')"
+
+	step 'sudo qhost vpn join on the second host installs the recipe wireguard, brings up qhost0 and shows an answer'
+	out=$(vpn_run "$vm" vpn join "$invitation") || fail "vpn join failed: $out $(cat "$work/vpn.err")"
+	answer=$(printf '%s' "$out" | jq -r '.answer // empty')
+	case $answer in qhost-vpn-answer-v1:*) ;; *) fail "the answer has an unexpected form: $out" ;; esac
+	(host=$vm; [ -n "$(package_version wireguard-tools)" ]) || fail 'wireguard-tools is not installed on the second host after the join'
+	[ "$(docker exec "$vm" systemctl is-active "$vpn_unit")" = active ] || fail "$vpn_unit does not run on the second host: $(docker exec "$vm" journalctl -u $vpn_unit -n 20 --no-pager -o cat 2>&1)"
+	[ "$(docker exec "$vm" systemctl is-enabled "$vpn_unit")" = enabled ] || fail "$vpn_unit is not enabled on the second host"
+	docker exec "$vm" ip -4 -o addr show dev qhost0 2>&1 | grep -qF "inet $member_ip/24" || fail "qhost0 of the second host lacks the address $member_ip/24"
+	[ "$(docker exec "$vm" stat -c '%U:%G %a' "$vpn_conf")" = 'root:root 600' ] || fail "$vpn_conf of the second host is not root:root 600"
+	member_key=$(docker exec "$vm" sed -n 's/^PrivateKey = //p' "$vpn_conf")
+	[ -n "$member_key" ] && [ "$member_key" != "$vpn_key" ] || fail 'the second host has no private key of its own'
+	docker exec -u "$admin" "$vm" qhost --output json vpn answer | jq -e --arg a "$answer" '.answer == $a' >/dev/null || fail 'qhost vpn answer does not show the answer of the join again'
+
+	step 'before the answer the hosts do not reach each other; sudo qhost vpn members accept makes the second host a member'
+	if vpn_ping "$vm" 10.99.0.1; then fail 'the second host reaches the hub before the hub took its answer'; fi
+	out=$(vpn_run "$host" vpn members accept "$answer") || fail "vpn members accept failed: $out $(cat "$work/vpn.err")"
+	vpn_member "$vm_name" '' | jq -e '.kind == "member" and .address == "10.99.0.2"' >/dev/null || fail "the list does not show the member: $(vpn_member "$vm_name" '')"
+
+	step 'both hosts ping each other over the VPN'
+	wait_for 'the second host to reach the hub' 30 vpn_ping "$vm" 10.99.0.1
+	wait_for 'the hub to reach the second host' 30 vpn_ping "$host" "$member_ip"
+
+	step 'the list shows the last contact only with sudo'
+	vpn_member "$vm_name" '' | jq -e '.last_contact == "needs-root"' >/dev/null || fail "the list without sudo does not say needs-root: $(vpn_member "$vm_name" '')"
+	vpn_member "$vm_name" sudo | jq -e '.last_contact | test("^[0-9]{4}-[0-9]{2}-[0-9]{2}T")' >/dev/null || fail "the list with sudo shows no last contact: $(vpn_member "$vm_name" sudo)"
+
+	step 'the answer a second time is refused and adds no member'
+	if out=$(vpn_run "$host" vpn members accept "$answer"); then fail "the second use of the answer succeeded: $out"; fi
+	[ "$(docker exec -u "$admin" "$host" qhost --output json vpn members list | jq '[.[] | select(.kind == "member")] | length')" = 1 ] ||
+		fail 'the list holds more than one member after the second use of the answer'
+
+	step 'the private keys stay on their hosts'
+	if vpn_key_leak "$host" "$member_key"; then fail 'the private key of the second host stands in an output, state, journal or log of the hub'; fi
+	if vpn_key_leak "$vm" "$member_key"; then fail 'the private key of the second host stands in an output, state, journal or log of the second host'; fi
+	if vpn_key_leak "$vm" "$vpn_key"; then fail 'the private key of the hub stands in a state, journal or log of the second host'; fi
+	if docker exec "$host" grep -qF -e "$member_key" "$vpn_conf"; then fail 'the configuration of the hub holds the private key of the second host'; fi
+
+	step 'sudo qhost vpn members remove on the hub cuts the second host off'
+	out=$(vpn_run "$host" vpn members remove "$vm_name") || fail "vpn members remove failed: $out $(cat "$work/vpn.err")"
+	[ -z "$(vpn_member "$vm_name" '')" ] || fail 'the list still shows the member after the removal'
+	if docker exec "$host" grep -qF "AllowedIPs = $member_ip/32" "$vpn_conf"; then fail "the configuration of the hub still holds the peer $member_ip"; fi
+	if vpn_ping "$vm" 10.99.0.1; then fail 'the second host still reaches the hub after the removal'; fi
+	if vpn_ping "$host" "$member_ip"; then fail 'the hub still reaches the second host after the removal'; fi
+
+	docker rm -f -v "$vm" >/dev/null || fail 'cannot remove the second host'
+	rm -f "$work/vpn-seen" "$work/vpn.out" "$work/vpn.err"
 }
 
 # scenario_vpn_hub runs the section; see its head.
@@ -96,6 +211,8 @@ $(vpn_diagnose)"
 		fail 'the journal or a log of qhost holds the private key'
 	fi
 
+	vpn_members
+
 	step 'sudo qhost vpn hub remove takes the hub back, and the recipe is removed'
 	out=$(as_admin 'sudo qhost --output json vpn hub remove --confirm 2>&1') || fail "vpn hub remove failed: $out"
 	if docker exec "$host" ip link show qhost0 >/dev/null 2>&1; then fail 'the interface qhost0 is still there after the removal'; fi
@@ -119,5 +236,5 @@ $(vpn_diagnose)"
 	[ "$vpn_ports_was" = yes ] || docker exec "$host" rm -f "$vpn_ports"
 	docker exec "$host" rm -f /etc/qhost/recipes.json
 	packages_reset_updates || fail 'cannot reset the package source'
-	log 'scenario: the hub of WireGuard ran on qhost0 with its port open for the reason WireGuard, kept its key in its file and was removed again'
+	log 'scenario: the hub of WireGuard ran on qhost0 with its port open for the reason WireGuard, took a second host by invitation, pinged it both ways, cut it off, kept its key in its file and was removed again'
 }

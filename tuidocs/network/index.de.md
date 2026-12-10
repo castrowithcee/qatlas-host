@@ -1,6 +1,6 @@
 ---
 title: Netzwerk
-keywords: [Netzwerk, Adressen, WireGuard, Zentrale, DNS-Name, Tailscale, NetBird, Headscale, VPN, Setup-Key, Verwaltungsserver, Anmeldung, Auth-Key, Freigabe, Adresse]
+keywords: [Netzwerk, Adressen, WireGuard, Zentrale, Teilnehmer, Einladung, Antwort, Beitritt, DNS-Name, Tailscale, NetBird, Headscale, VPN, Setup-Key, Verwaltungsserver, Anmeldung, Auth-Key, Freigabe, Adresse]
 ---
 # Netzwerk
 
@@ -17,6 +17,22 @@ Hinter der Frage erzeugt qhost den privaten Schlüssel der Zentrale auf diesem H
 Mit Zentrale zeigt das Feld **läuft** oder **läuft nicht**, den DNS-Namen, das Netz, die Adresse der Zentrale, den Port und ob die Schnittstelle `qhost0` existiert. **läuft nicht** heißt, die Schnittstelle ist nicht oben: sieh dir `sudo systemctl status wg-quick@qhost0` an. {delete} entfernt die Zentrale nach einer Frage: Es stoppt die Schnittstelle, löscht die ufw-Regel, schließt den Port und löscht die Konfiguration mit dem privaten Schlüssel. Das lässt sich nicht zurücknehmen, und eine neue Zentrale erzeugt einen neuen Schlüssel, den jeder Teilnehmer neu lernen muss. Die Weiterleitung bleibt an und WireGuard bleibt installiert.
 
 Dasselbe auf der Kommandozeile: `qhost vpn hub setup|show|remove`; siehe `qhost help vpn-hub`.
+
+## Hosts, die deinem VPN beitreten
+
+Ein Host tritt in drei Schritten bei. Zwischen den Hosts wandert nichts von selbst: du kopierst zwei kurze Texte von einem Bildschirm auf den anderen. Keiner enthält einen privaten Schlüssel; der private Schlüssel eines Hosts entsteht auf diesem Host und verlässt ihn nie.
+
+Auf der Zentrale listet das Feld **Teilnehmer** die Teilnehmer und die offenen Einladungen. Zu einem Teilnehmer zeigt es Name, Adresse, den Tag des Beitritts und den letzten Kontakt. Der letzte Kontakt ist der jüngste Handshake von WireGuard, und nur root kann ihn lesen: ohne root steht im Feld **nicht verfügbar** und dass sudo ihn zeigt, starte qhost also mit `sudo`.
+
+1. Auf der Zentrale fragt {new} (Host einladen) nach einem Namen für den neuen Host, zum Beispiel `web-1`. Nach der Frage reserviert qhost die nächste freie Adresse des Netzes und hält eine Einladung fest, die 24 Stunden gilt und nur einmal funktioniert. Das Feld zeigt die Einladung als eine Zeile Text, `qhost-vpn-invitation-v1:...`, mit der Adresse, dem öffentlichen Schlüssel der Zentrale und ihrem DNS-Namen mit Port. {copy} (Einladung kopieren) legt sie über das Terminal in die Zwischenablage; bei mehreren offenen Einladungen fragt es, welche. Bring sie zum neuen Host.
+2. Auf dem neuen Host, der keine eigene Zentrale hat, fragt {vpnjoin} (Zentrale beitreten) nach der Einladung. Der Text wird an seinem Feld geprüft; ein Text, der keine Einladung von qhost ist, oder eine abgelaufene wird abgelehnt. In der Frage siehst du jeden Befehl. Dahinter installiert qhost `wireguard-tools`, falls es fehlt, erzeugt den privaten Schlüssel dieses Hosts und legt ihn nur in `/etc/wireguard/qhost0.conf` ab (nur root, nie angezeigt), schreibt die Schnittstelle `qhost0` mit der Zentrale als einziger Gegenstelle und startet sie jetzt und bei jedem Start. Danach zeigt das Feld **Teilnehmer eines WireGuard-Netzes** mit der Zentrale, der Adresse dieses Hosts und der Antwort, einer Zeile `qhost-vpn-answer-v1:...` mit dem öffentlichen Schlüssel dieses Hosts. {copy} (Antwort kopieren) legt sie in die Zwischenablage, und das Feld zeigt sie immer wieder, wenn du zurückkommst.
+3. Auf der Zentrale nimmt {vpnaccept} (Antwort einfügen) die Antwort. Die Frage nennt den Host, der dazugehört, und zeigt die Befehle: der Host wird mit seinem öffentlichen Schlüssel als Gegenstelle zur Schnittstelle und zur Konfiguration hinzugefügt und als Teilnehmer festgehalten. Eine Antwort auf eine abgelaufene, benutzte oder entfernte Einladung wird abgelehnt. Danach erreichen die Hosts des Netzes einander über die Zentrale.
+
+{vpnmemberremove} (Teilnehmer entfernen) fragt, welchen Teilnehmer oder welche offene Einladung es entfernen soll. Ein Teilnehmer wird von der Schnittstelle und aus der Liste genommen, erreicht also die Zentrale und die anderen nicht mehr; seine Konfiguration auf seinem eigenen Host bleibt. Eine offene Einladung wird zurückgezogen, ihre Antwort wird dann abgelehnt. Jede dieser Änderungen lässt sich mit dem Journal (Host, Änderungen) oder `sudo qhost host undo` zurücknehmen.
+
+Ein Teilnehmer hat keine Taste zum Austreten: nimm seinen Beitritt im Journal oder mit `sudo qhost host undo` zurück und entferne den Host auch auf der Zentrale. Das Rezept `wireguard` bleibt installiert.
+
+Dasselbe auf der Kommandozeile: `qhost vpn members invite|accept|list|remove`, `qhost vpn join` und `qhost vpn answer`; siehe `qhost help vpn-hub`.
 
 ## Tailscale
 

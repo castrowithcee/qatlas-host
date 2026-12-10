@@ -129,6 +129,9 @@ var keyNotes = []keyNote{
 	{actSetupDeploy, "Sets up the deploy service that rolls out the stacks.", "Richtet den Deploy-Dienst ein, der die Stacks ausrollt."},
 
 	{actAssessFix, "Applies the fix of the marked finding as root, after you confirm. The question shows the exact command.", "Wendet die Behebung des markierten Befunds als root an, nachdem du bestätigt hast. Die Rückfrage zeigt den genauen Befehl."},
+	{actVPNJoin, "Joins the hub of your own VPN with the invitation you paste, after asking. This host makes its own key and then shows an answer for the hub.", "Tritt der Zentrale deines eigenen VPN mit der eingefügten Einladung bei, nach Rückfrage. Dieser Host erzeugt seinen eigenen Schlüssel und zeigt danach eine Antwort für die Zentrale."},
+	{actVPNAccept, "Lets a new host in with the answer you paste, after asking. The host becomes a member of your VPN.", "Lässt einen neuen Host mit der eingefügten Antwort herein, nach Rückfrage. Der Host wird Teilnehmer deines VPN."},
+	{actVPNMemberRemove, "Removes a member of your VPN or takes back an open invitation, after asking.", "Entfernt einen Teilnehmer deines VPN oder zieht eine offene Einladung zurück, nach Rückfrage."},
 	{actAssessAccept, "Marks the finding as accepted on purpose, with a reason you write. It stays listed and no longer counts for the score.", "Markiert den Befund bewusst als akzeptiert, mit einem Grund, den du schreibst. Er bleibt aufgelistet und zählt nicht mehr für die Punktzahl."},
 	{actApprove, "Accepts the proposal so it is carried out.", "Nimmt den Vorschlag an, damit er ausgeführt wird."},
 	{actReject, "Turns the proposal down.", "Lehnt den Vorschlag ab."},

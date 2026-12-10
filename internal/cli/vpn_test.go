@@ -15,7 +15,8 @@ func useVPNFixture(t *testing.T, wg bool, state string) *changeFixture {
 	t.Helper()
 	f := newChangeFixture(t, 0)
 	reg := hostchange.NewRegistry()
-	for _, id := range []string{hostchange.ActionRecipeInstall, hostchange.ActionVPNHubSetup, hostchange.ActionVPNHubRemove} {
+	for _, id := range []string{hostchange.ActionRecipeInstall, hostchange.ActionVPNHubSetup, hostchange.ActionVPNHubRemove,
+		hostchange.ActionVPNMemberInvite, hostchange.ActionVPNMemberAdd, hostchange.ActionVPNMemberRemove, hostchange.ActionVPNJoin} {
 		id := id
 		if err := reg.Register(hostchange.Definition{ID: id, Plan: func(args []string, _ []byte) (hostchange.Plan, error) {
 			return hostchange.Plan{Sentence: "Demo " + id + " " + strings.Join(args, " ") + ".", NotReversible: "demo",
@@ -35,7 +36,8 @@ func useVPNFixture(t *testing.T, wg bool, state string) *changeFixture {
 	t.Cleanup(func() { vpnEnv = old })
 	vpnEnv = vpnEnvironment{statePath: path, wireGuardInstalled: func() bool { return wg },
 		unit:        func(context.Context) (string, error) { return "active", nil },
-		interfaceUp: func() bool { return true }}
+		interfaceUp: func() bool { return true },
+		handshakes:  func(context.Context) map[string]int64 { return nil }}
 	return f
 }
 
