@@ -556,7 +556,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 				delete(s.Stacks, name)
 				continue
 			}
-			cur.Removed, cur.Pending = true, ""
+			cur.Removed, cur.Pending, cur.Stopped = true, "", stopAfterRemoval(cur.Stopped, cur.folder(name), unreadable, renamed)
 			cur.Findings = []Finding{{Kind: FindingRemoved, Detail: "the folder is gone from the repository; nothing is stopped or removed"}}
 			if unreadable[cur.folder(name)] {
 				cur.Findings = []Finding{{Kind: FindingRemoved, Detail: "the stack cannot be read; nothing is stopped or removed"}}

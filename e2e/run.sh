@@ -88,6 +88,8 @@ base_from='debian:12 debian:12-slim registry:2'
 # The real image of the Traefik recipe: deps pulls it, up pushes it to the registry of the environment as
 # registry.$domain/$traefik_test_path, which the test release names in place of it (traefik_test_image in lib/host.sh).
 traefik_test_path=e2e/traefik:test
+# The same for the image of the Caddy recipe (caddy_test_image in lib/host.sh).
+caddy_test_path=e2e/caddy:test
 # The real PostgreSQL image of the section backups: deps pulls it, up pushes it to the registry of the environment as
 # registry.$domain/$postgres_test_path, where the stack of the dump names it (test_postgres_image in lib/host.sh).
 postgres_ref=postgres:17.6-alpine
@@ -250,6 +252,13 @@ traefik_ref() {
 	printf '%s\n' "$ref"
 }
 
+# caddy_ref prints the image of the Caddy recipe, as the source names it.
+caddy_ref() {
+	ref=$(sed -n 's/^var caddyImage = "\(caddy:[^"]*\)"$/\1/p' "$root/internal/software/recipes/caddy.go")
+	[ -n "$ref" ] || fail 'the image of the Caddy recipe is not found in internal/software/recipes/caddy.go'
+	printf '%s\n' "$ref"
+}
+
 # build_base builds a base image from base.Dockerfile with the docker build arguments $2..; it keeps the output
 # and shows its last lines only when the build fails, as the reason, before the failure $1.
 build_base() {
@@ -267,7 +276,7 @@ build_base() {
 
 deps() {
 	log 'pulling and building the base images (needs the internet)'
-	for image in $base_from $(traefik_ref) $postgres_ref; do
+	for image in $base_from $(traefik_ref) $(caddy_ref) $postgres_ref; do
 		docker pull -q "$image" >/dev/null || fail "pulling $image failed"
 	done
 	# deps builds the host of E2E_HOST only, so a part of the final check pays for the host it runs on.
@@ -295,7 +304,7 @@ old_modules() {
 }
 
 require_base() {
-	for image in $base_from $(traefik_ref) $postgres_ref $(host_image) $(base_image "$host_os-nodocker") $(base_image git) $(base_image skopeo); do
+	for image in $base_from $(traefik_ref) $(caddy_ref) $postgres_ref $(host_image) $(base_image "$host_os-nodocker") $(base_image git) $(base_image skopeo); do
 		docker image inspect "$image" >/dev/null 2>&1 || fail "the base image $image is missing; run: e2e/run.sh deps"
 	done
 }
@@ -533,6 +542,8 @@ push_traefik_image() { push_pulled_image "$(traefik_ref)" "$traefik_test_path"; 
 
 push_postgres_image() { push_pulled_image "$postgres_ref" "$postgres_test_path"; }
 
+push_caddy_image() { push_pulled_image "$(caddy_ref)" "$caddy_test_path"; }
+
 # backup_helper_ref prints the default helper image of backups and the namespace check, name and digest.
 backup_helper_ref() {
 	ref=$(sed -n 's/^\tHelperImage = "\(busybox@sha256:[0-9a-f]*\)"$/\1/p' "$root/internal/compose/datadirs.go")
@@ -689,6 +700,7 @@ up() {
 	push_images
 	push_private_images
 	push_traefik_image
+	push_caddy_image
 	push_postgres_image
 	load_backup_helper
 	check_services
