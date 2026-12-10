@@ -31,7 +31,7 @@ const backupLong = "The backups of the host go to targets off the host with rest
 	"nothing until you confirm that you saved it: without the key the backups cannot be read once the host is lost.\n" +
 	"enable switches the regular backup on to a target, at the backup place of the schedule: a timer and a service of\n" +
 	"systemd run it, qhost does not; disable, run and settings switch it off, start it now and change its scope and\n" +
-	"retention; status and snapshots show the last result and the snapshots of the last run. The machine key of the vault\n" +
+	"retention; status and snapshots show the last result and the snapshots of the last run; found lists backups with restic or borg that exist without qhost. The machine key of the vault\n" +
 	"is never in a backup. Restoring an /etc that holds the drop-in " + hostvault.DropInPath + "\n" +
 	"without the key file " + hostvault.MachineKeyPath + " stops the host service from starting: remove that\n" +
 	"drop-in after restoring /etc and before the host service starts.\n" +
@@ -72,6 +72,7 @@ func newHostBackupCommand(program *cobracli.Program, state *notRunning, secrets 
 		newBackupTargetRemoveCommand(program, secrets))
 	group.AddCommand(target)
 	group.AddCommand(newBackupRegularCommands(program, state, secrets)...)
+	group.AddCommand(newBackupFoundCommand(program))
 	return group
 }
 

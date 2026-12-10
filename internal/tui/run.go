@@ -140,6 +140,7 @@ func Run(opts Options) error {
 	m.rebootSrc = readRebootNeeded
 	m.alerts.src = readAlertsFrom(opts.HostAlerts)
 	m.bk.reg.src = readBackupRegularFrom(opts.HostBackups)
+	m.bk.reg.foreignSrc = readForeignBackupsSystem
 	m.ts.src = readTailscaleSystem
 	m.bk.src = readBackupTargetsSystem
 	m.sw.src = readSoftwareSystem

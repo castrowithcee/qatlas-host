@@ -99,6 +99,15 @@ Example:
 Example:
   qhost backup status`,
 
+	"backup found": `found lists backups with restic or borg that exist but are not run by qhost, and changes nothing.
+
+- It looks at systemd timers, cron, the crontab of root and the files of borgmatic and resticprofile, and shows tool, trigger, unit or file, repository without password, schedule and last run.
+- No key, password file or environment file is opened, and links are not followed.
+- It reads with your own rights: what only root may read is named as not readable without sudo.
+
+Example:
+  qhost backup found`,
+
 	"backup snapshots": `snapshots lists the snapshots of the regular backup, newest first.
 
 - Only the backup unit can open the repository, so the list is the one the last run saved; a warning says why a run could not refresh it.

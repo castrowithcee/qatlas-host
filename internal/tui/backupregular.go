@@ -10,6 +10,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
+	"github.com/castrowithcee/qatlas-host/internal/backupforeign"
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -42,6 +43,10 @@ type regularBackup struct {
 	err          error
 	list         *kittui.List
 	lang         i18n.Lang
+	// foreignSrc looks for backups qhost does not run; nil looks for none, as in tests.
+	foreignSrc  func() backupforeign.Result
+	foreign     backupforeign.Result
+	foreignRead bool
 }
 
 type backupRegularMsg struct {
@@ -49,6 +54,8 @@ type backupRegularMsg struct {
 	res   control.HostBackupResult
 	err   error
 	sched ScheduleInfo
+	// foreign is nil when the page looks for none.
+	foreign *backupforeign.Result
 }
 
 // readBackupRegular reads the regular backup and the schedule off the event loop.
@@ -58,10 +65,15 @@ func (m *Model) readBackupRegular() tea.Cmd {
 		return nil
 	}
 	r.gen++
-	gen, src, ctx, b := r.gen, r.src, m.ctx, m.backend
+	gen, src, ctx, b, fsrc := r.gen, r.src, m.ctx, m.backend, r.foreignSrc
 	return func() tea.Msg {
 		res, err := src(ctx)
-		return backupRegularMsg{gen: gen, res: res, err: err, sched: readSchedule(ctx, b)}
+		msg := backupRegularMsg{gen: gen, res: res, err: err, sched: readSchedule(ctx, b)}
+		if fsrc != nil {
+			f := fsrc()
+			msg.foreign = &f
+		}
+		return msg
 	}
 }
 
@@ -72,6 +84,9 @@ func (msg backupRegularMsg) applyTo(m *Model) {
 		return
 	}
 	r.read, r.err = true, msg.err
+	if msg.foreign != nil {
+		r.foreign, r.foreignRead = *msg.foreign, true
+	}
 	if msg.err == nil {
 		r.res = msg.res
 	}
@@ -176,6 +191,7 @@ func (m *Model) regularLines(width int, style kittui.TextStyle) []string {
 	out := m.wrapped(detailIndent, style, t.Lookup(textBkrTarget, target), width)
 	out = append(out, m.wrapped(detailIndent, style, t.Lookup(textBkrTime, when), width)...)
 	out = append(out, m.lastRunLines(width)...)
+	out = append(out, m.backupForeignLines(width)...)
 	if n, ok := backupNoticeTexts[r.res.Notice]; ok && r.res.Enabled {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, m.styles.Glyph(kittui.GlyphWarning)+" "+t.Lookup(n), width)...)
 	}

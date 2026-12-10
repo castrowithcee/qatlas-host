@@ -10,6 +10,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
 
+	"github.com/castrowithcee/qatlas-host/internal/backupforeign"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
@@ -169,5 +170,37 @@ func goldenRegular(t *testing.T, prefix string, res control.HostBackupResult, ke
 				checkGolden(t, prefix+"."+name+"."+size+".golden", screen+"\n")
 			})
 		}
+	}
+}
+
+func TestRegularBackupPageShowsForeignBackupsAndWhatNeedsSudo(t *testing.T) {
+	for lang, wants := range map[i18n.Lang][]string{
+		i18n.English: {"exist but qhost does not run: 2", "restic, started by cron /etc/cron.d/backup, repository /srv/repo, schedule @daily, last run -",
+			"borg, started by timer borg.timer", "Not readable without sudo: /var/spool/cron/crontabs", "qhost only reads these"},
+		i18n.German: {"die es gibt und die qhost nicht führt: 2", "gestartet über cron /etc/cron.d/backup", "Ohne sudo nicht lesbar: /var/spool/cron/crontabs"},
+	} {
+		m, _ := regularModel(t, lang, wideWidth, 40, regularOn())
+		m.bk.reg.foreignSrc = func() backupforeign.Result {
+			return backupforeign.Result{Findings: []backupforeign.Finding{
+				{ID: "aa", Tool: "restic", Trigger: backupforeign.TriggerCron, Source: "/etc/cron.d/backup", Repository: "/srv/repo", Schedule: "@daily"},
+				{ID: "bb", Tool: "borg", Trigger: backupforeign.TriggerTimer, Source: "borg.timer", LastRun: "2026-03-04T01:00:00Z"}},
+				Unreadable: []string{"/var/spool/cron/crontabs"}}
+		}
+		send(m, "R")
+		screen := flat(m.render())
+		for _, want := range wants {
+			if !strings.Contains(screen, want) {
+				t.Errorf("%v: the page lacks %q:\n%s", lang, want, screen)
+			}
+		}
+	}
+}
+
+func TestRegularBackupPageSaysNothingWhenNothingIsFound(t *testing.T) {
+	m, _ := regularModel(t, i18n.English, wideWidth, 40, regularOn())
+	m.bk.reg.foreignSrc = func() backupforeign.Result { return backupforeign.Result{Findings: []backupforeign.Finding{}} }
+	send(m, "R")
+	if screen := flat(m.render()); strings.Contains(screen, "qhost does not run") {
+		t.Errorf("a line about nothing:\n%s", screen)
 	}
 }

@@ -370,6 +370,7 @@ var entries = []Entry{
 		"(without a jail, as the action crowdsec.unban; a single address, not a range). Tool, jail and address as shown by software.bans.",
 		object([]string{"tool", "address"}, props{"tool": str(), "jail": str(), "address": str()}), "software unban"),
 	local("backup.target.list", ClassRead, ScopeHost, "List the targets of the backups of the host with kind, repository and the files of their encrypted key and access. It holds no secret.", none, "backup target list"),
+	local("backup.found", ClassRead, ScopeHost, "List backups with restic or borg that exist but qhost does not run: id, tool, trigger (systemd-timer, cron or config-file), unit or file, repository without password, schedule, last run and the names of the credentials used, never a value. Reads only, with the rights of the caller; places only root may read are not listed.", none, "backup found"),
 	local("backup.target.check", ClassRoot, ScopeHost, "Check a backup target, as the action backup.check-target of host.apply: free space where the target has one, and that restic opens the repository with its key.",
 		nameArg, "backup target check"),
 	local("backup.target.remove", ClassRoot, ScopeHost, "Remove a backup target and its encrypted key and access from the host, as the action backup.remove-target of host.apply. The repository at the target stays.",
