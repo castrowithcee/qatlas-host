@@ -7,9 +7,11 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 )
 
-// backupUnits are the timer and the service of the regular backup (package backuprun), which the removal deletes. Its
+// backupUnits are the timers and the services of the regular backup and of its weekly check (package backuprun), which the removal deletes. Its
 // settings and the list of the targets in /etc/qhost, the encrypted keys and the repositories at the targets stay.
-func backupUnits() []string { return []string{backuprun.TimerPath, backuprun.ServicePath} }
+func backupUnits() []string {
+	return []string{backuprun.TimerPath, backuprun.ServicePath, backuprun.CheckTimerPath, backuprun.CheckServicePath}
+}
 
 // planBackups adds the removal of the regular backup where it is set up: the timer is stopped and disabled and a
 // running backup stopped before both files go. A unit found sets reload, because systemd must read the units again.
@@ -20,6 +22,8 @@ func (h Host) planBackups(plan *Plan, reload *bool, exists func(string) (bool, e
 	}{
 		{backuprun.TimerPath, []string{"disable", "--now", "--", backuprun.TimerUnit}},
 		{backuprun.ServicePath, []string{"stop", "--", backuprun.ServiceUnit}},
+		{backuprun.CheckTimerPath, []string{"disable", "--now", "--", backuprun.CheckTimerUnit}},
+		{backuprun.CheckServicePath, []string{"stop", "--", backuprun.CheckServiceUnit}},
 	} {
 		ok, err := exists(u.path)
 		if err != nil {

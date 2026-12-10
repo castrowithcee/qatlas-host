@@ -82,3 +82,21 @@ func TestGoldenSecurityFirewallContainers(t *testing.T) {
 		}
 	}
 }
+
+func TestFirewallPageSaysFirewalldDoesNotCoverContainers(t *testing.T) {
+	report := strings.Replace(fwContainersJSON("unmanaged", "iptables"), `"kind":"ufw"`, `"kind":"firewalld"`, 1)
+	for lang, want := range map[i18n.Lang]string{
+		i18n.English: "Docker lets container ports through past firewalld",
+		i18n.German:  "Docker lässt Container-Ports an firewalld vorbei durch",
+	} {
+		m, f, _ := firewallModel(t, lang, 0, report, "")
+		s := flat(m.render())
+		if !strings.Contains(s, want) || strings.Contains(s, "Press E") || strings.Contains(s, "Drücke E") {
+			t.Errorf("%v: want %q without an offer:\n%s", lang, want, s)
+		}
+		send(m, "e")
+		if m.modal != nil || askedApply(f, hostchange.ActionFirewallContainers) {
+			t.Errorf("%v: key e opened the firewall for containers under firewalld", lang)
+		}
+	}
+}

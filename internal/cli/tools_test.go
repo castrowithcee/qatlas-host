@@ -28,6 +28,8 @@ var notFunctions = map[string]string{
 	"control serve":          "is the forced command of the control station account, which answers its questions on standard input and output",
 	"control invite":         "gives a person a token to couple a control station; an agent never gets access to who may reach the host",
 	"backup target add":      "a person sets up a backup target and confirms that the key shown once is saved; an agent never sees the key",
+	"vpn hub setup":          "changes the host as root; an agent proposes the action vpn.hub-setup, and an admin applies it with sudo",
+	"vpn hub remove":         "changes the host as root and cannot be undone; only an admin decides it, the action is not proposable",
 	"backup target show-key": "shows the key of the backups to a person; an agent never sees it",
 	"control pair":           "is the forced command of an invitation, which registers the key of a control station read on standard input",
 	"root-helper":            "runs one task of the root helper on the connection its socket unit hands over",

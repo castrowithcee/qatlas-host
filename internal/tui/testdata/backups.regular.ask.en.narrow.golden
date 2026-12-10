@@ -8,17 +8,17 @@
 │ Time: ╔═ Change the host ════════════════════════════════════════════╗       │
 │ Last r║ ⚠ Start a backup to the target disk now, out of the          ║312.0  │
 │ MiB of║   schedule?                                                  ║       │
-╰───────║                                                              ║───────╯
-        ║ The system starts the backup unit in the background. It      ║        
-  Snapsh║ waits for its turn among the heavy tasks of the host, so it  ║        
-  Scope,║ may begin later. It adds a snapshot and removes the          ║shots at
-  first)║ snapshots beyond the retention. Its result shows on this     ║        
-  SNAPSH║ page once it has ended; reload the page to read it again.    ║        
-  ──────║ $ systemctl start --no-block -- qhost-backup.service         ║        
-> a1b2c3║                                                              ║        
-  e5f6a7║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-  c9d0e1║ y yes, with sudo  n/esc/enter cancel                         ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
+│ Weekly║                                                              ║f the  │
+│ data a║ The system starts the backup unit in the background. It      ║       │
+╰───────║ waits for its turn among the heavy tasks of the host, so it  ║───────╯
+        ║ may begin later. It adds a snapshot and removes the          ║        
+  Snapsh║ snapshots beyond the retention. Its result shows on this     ║        
+  Scope,║ page once it has ended; reload the page to read it again.    ║shots at
+  first)║ $ systemctl start --no-block -- qhost-backup.service         ║        
+  SNAPSH║                                                              ║        
+  ──────║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+> a1b2c3║ y yes, with sudo  n/esc/enter cancel                         ║        
+  e5f6a7╚══════════════════════════════════════════════════════════════╝        
+  c9d0e1f2  2026-03-02 01:00  -         -                                       
                                                                                 
 ? help  k actions                                                               

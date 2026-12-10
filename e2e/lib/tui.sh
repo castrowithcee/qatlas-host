@@ -20,8 +20,8 @@ tui_icon_platform='⚙'
 # line, 2 the section line of the stack detail); the usage line may stand between the header and the main point
 # line. $3 names the line in the failure. Columns count as in tui_click.
 tui_line_click() {
-	cell=$(tui_screen | LC_ALL=C awk -v t="$2" -v d="$1" -v tab="$tui_icon_overview " '
-		!n && index($0, tab) { n = NR }
+	cell=$(tui_screen | LC_ALL=C awk -v t="$2" -v d="$1" '
+		!n && /Overview|Übersicht/ { n = NR }
 		n && NR == n + d { if (i = index($0, t)) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR }; exit }')
 	[ -n "$cell" ] || fail "cannot click the $3 '$2', it is not on its line: $(tui_screen)"
 	set -- $cell
@@ -59,7 +59,7 @@ tui_menu_open() {
 # areas. The titles are those of the language on the screen: the main point line shows Übersicht in German.
 tui_place() {
 	tp_de=
-	tui_has "$tui_icon_overview Übersicht" && tp_de=1
+	tui_has Übersicht && tp_de=1
 	tp_page=${1#*/}
 	case $1 in
 	overview) tp_icon=$tui_icon_overview tp_title='Overview|Übersicht' tp_page= ;;
@@ -117,7 +117,7 @@ tui_place() {
 # at once. In the stack detail the click leaves the detail.
 tui_area() {
 	tui_place "$1"
-	tui_tab_click "$tp_icon"
+	tui_tab_click "$tp_click_title"
 	# The sub-tab line below is that of the old main point until the click has drawn the new one. The active tab
 	# is marked by its style alone, so the line under the main point line tells which main point is shown.
 	tui_wait "${1%%/*}" 10 tui_main_shown
@@ -150,17 +150,18 @@ tui_main_shown() {
 	software) tm_want='(Recipes|Rezepte) .*(Routes|Routen)' ;;
 	*) tm_want='^─' ;;
 	esac
-	tui_screen | awk -v tab="$tui_icon_overview " '!n && index($0, tab) { n = NR; next } n { print; exit }' |
+	tui_screen | awk '!n && /Overview|Übersicht/ { n = NR; next } n { print; exit }' |
 		sed 's/^ *//' | grep -qE "$tm_want"
 }
 
-# tui_tab_click clicks the main point whose icon is $1, on its first letter: the icon is the same in both
-# languages, the title is not.
+# tui_tab_click clicks the main point whose title is $1, on its first letter. The main point line is found by the
+# title of the overview, not its icon, here and in tui_line_click and tui_main_shown, as a main point line that is
+# too wide drops its icons, which the German one does with Network shown at 120 columns.
 tui_tab_click() {
-	cell=$(tui_screen | LC_ALL=C awk -v t="$1" -v tab="$tui_icon_overview " '
-		!n && index($0, tab) { n = NR }
-		n && NR == n { if (i = index($0, t)) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 3, NR }; exit }')
-	[ -n "$cell" ] || fail "cannot click the main point with the icon '$1', it is not on the main point line: $(tui_screen)"
+	cell=$(tui_screen | LC_ALL=C awk -v t="$1" '
+		!n && /Overview|Übersicht/ { n = NR }
+		n && NR == n { if (i = index($0, t)) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR }; exit }')
+	[ -n "$cell" ] || fail "cannot click the main point '$1', it is not on the main point line: $(tui_screen)"
 	set -- $cell
 	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
 	sleep 0.4
@@ -210,7 +211,7 @@ tui_page() {
 }
 
 tui_tmux() {
-	docker exec -u "${tui_user:-$admin}" "$host" tmux -L qdtui "$@"
+	docker exec -u "${tui_user:-${admin:-}}" "${host:-}" tmux -L qdtui "$@"
 }
 
 # tui_screen prints the screen and appends it to the capture log, which the first-setup section searches for

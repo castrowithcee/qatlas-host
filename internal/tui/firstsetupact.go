@@ -18,8 +18,8 @@ import (
 // that follow it in the same step with theirs, and y runs them one after another.
 
 const (
-	formFsAdmin formKind = 915
-	formFsPort  formKind = 916
+	formFsAdmin formKind = 917
+	formFsPort  formKind = 918
 )
 
 const fieldFsRootKeys = "rootkeys"

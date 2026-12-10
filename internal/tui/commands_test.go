@@ -144,7 +144,7 @@ func TestCommandsActWhereTheirKeyActs(t *testing.T) {
 		send(probe, ":")
 		commands := probe.cmdline.Matches()
 		release(probe)
-		if len(commands) != len(probe.shownAreas())+len(subTabs())+len(commandRows)+1 { // the usage command has no key
+		if len(commands) != len(probe.shownAreas())+len(subTabs(probe))+len(commandRows)+1 { // the usage command has no key
 			t.Fatalf("%s: %d commands listed", st.name, len(commands))
 		}
 		// A key that changes nothing leaves the model as it was, so the next key tries the same screen.
@@ -242,8 +242,9 @@ func TestGoldenCommandLine(t *testing.T) {
 	goldenScreens(t, "commandline.typed", goldenRows, demoBackend, ":", "r", "e", "s")
 }
 
-func subTabs() (tabs []kittui.Tab) {
-	for _, a := range areas() {
+// subTabs are the sub-tabs of the areas that are shown; the area Network is hidden in a model without a source of the hub.
+func subTabs(m *Model) (tabs []kittui.Tab) {
+	for _, a := range m.shownAreas() {
 		tabs = append(tabs, a.Tabs...)
 	}
 	return tabs

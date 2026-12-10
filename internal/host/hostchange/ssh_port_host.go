@@ -127,24 +127,43 @@ func listenPorts(listens []sshListen) []int {
 	return slices.Compact(ports)
 }
 
-// refuseClosedInUFW refuses a new port that ufw, where it leads the firewall, does not let in yet: nobody could log in
-// on it. Another firewall or none is left to the admin, as the sentence of the action says.
-func (h SSHHost) refuseClosedInUFW(ctx context.Context, port int) error {
+// refuseClosedInFirewall refuses a new port that ufw or firewalld, where it leads the firewall, does not let in yet:
+// nobody could log in on it. Another firewall or none is left to the admin, as the sentence of the action says.
+func (h SSHHost) refuseClosedInFirewall(ctx context.Context, port int) error {
 	env := hostfirewall.Env{FS: h.Env.FS, Run: h.Env.Run}
-	if hostfirewall.PleskLeads(env.FS) || !hostfirewall.UFWEnabled(ctx, env) {
+	var name string
+	switch {
+	case hostfirewall.PleskLeads(env.FS):
 		return nil
-	}
-	rules, err := hostfirewall.ReadUFWRules(env.FS)
-	if err != nil {
-		return Refusef("the rules of ufw cannot be read: %v", err)
-	}
-	for _, r := range rules {
-		if r.Everyone && r.Low <= port && port <= r.High && (r.Protocol == "" || r.Protocol == "tcp") {
+	case hostfirewall.UFWEnabled(ctx, env):
+		rules, err := hostfirewall.ReadUFWRules(env.FS)
+		if err != nil {
+			return Refusef("the rules of ufw cannot be read: %v", err)
+		}
+		for _, r := range rules {
+			if r.Everyone && r.Low <= port && port <= r.High && (r.Protocol == "" || r.Protocol == "tcp") {
+				return nil
+			}
+		}
+		name = "ufw"
+	case hostfirewall.FirewalldLeads(ctx, env):
+		zone, err := hostfirewall.FirewalldDefaultZone(ctx, env)
+		if err != nil {
+			return Refusef("the zone of firewalld cannot be read: %v", err)
+		}
+		open, err := hostfirewall.FirewalldLetsIn(ctx, env, zone, port)
+		if err != nil {
+			return Refusef("the zone of firewalld cannot be read: %v", err)
+		}
+		if open {
 			return nil
 		}
+		name = "firewalld"
+	default:
+		return nil
 	}
-	return Refusef("ufw leads the firewall and does not let port %d (tcp) in yet, so nobody could log in on it; open it first "+
-		"with 'sudo qhost host apply firewall.open %d tcp %q'", port, port, SSHPortReason)
+	return Refusef("%s leads the firewall and does not let port %d (tcp) in yet, so nobody could log in on it; open it first "+
+		"with 'sudo qhost host apply firewall.open %d tcp %q'", name, port, port, SSHPortReason)
 }
 
 // tcpListening are the TCP ports something on the host listens on, from proc/net in fsys.

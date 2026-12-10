@@ -32,7 +32,7 @@ jobs:
       matrix:
         # Every section of scenario_register in e2e/sections.sh must be in a part; TestFinalCheckCoverage
         # enforces it. Cut by local run time: first-setup ~15 min, heal ~12, the others up to 9; proxy-network
-        # has a part of its own so that no other part grows, and fail2ban and traefik-routes, which need only install, join it.
+        # has a part of its own so that no other part grows, and fail2ban, traefik-routes and vpn, which need only install, join it.
         # crowdsec, a few minutes, joins docker as the other recipe from a vendor package source that the fakes
         # serve. A part with host runs on the simulated Rocky Linux host of that release and only sections of
         # scenario_rhel; the test needs every one of them on both releases.
@@ -43,7 +43,7 @@ jobs:
           - part: e2e-heal
             sections: heal
           - part: e2e-tui
-            sections: tui-sudo access host-key host-tui host-resources software packages backups
+            sections: tui-sudo access host-key host-tui host-resources software epel packages backups
           - part: e2e-docker
             sections: docker docker-stack crowdsec
           - part: e2e-rootless
@@ -51,17 +51,17 @@ jobs:
           - part: e2e-sources
             sections: source-git
           - part: e2e-proxy-network
-            sections: proxy-network traefik-routes fail2ban
+            sections: proxy-network traefik-routes fail2ban vpn
           - part: e2e-selfupdate
             sections: selfupdate control uninstall
           - part: e2e-old-release
             sections: old-release
           - part: e2e-rocky9
             host: rocky9
-            sections: install packages software docker
+            sections: install packages firewalld software epel docker
           - part: e2e-rocky10
             host: rocky10
-            sections: install packages software docker
+            sections: install packages firewalld software epel docker
           - part: acceptance
     steps:
       # Full history: deps and the section old-release build the old releases from their tags.

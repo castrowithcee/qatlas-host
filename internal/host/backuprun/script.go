@@ -89,10 +89,12 @@ func (l layout) resultScript() string {
 		`if [ -e ` + r + `/snapshots.failed ]; then echo "snapshots_error=$(tail -n 5 ` + r + `/snapshots.err | tr -c "[:print:]" " " | cut -c 1-` +
 			strconv.Itoa(maxError) + `)"; else echo "snapshots_error="; fi`,
 	}
-	return `failed=$(cat ` + r + `/failed 2>/dev/null); { ` + strings.Join(lines, "; ") + `; } > ` + tmp +
+	return `failed=$(cat ` + r + `/failed 2>/dev/null); { ` + joinCommands(lines) + `; } > ` + tmp +
 		` && chgrp ` + l.group + ` ` + tmp + ` && chmod 0640 ` + tmp + ` && mv -f ` + tmp + ` ` + l.result() +
 		`; rc=$?; rm -rf ` + r + `; exit "$rc"`
 }
+
+func joinCommands(lines []string) string { return strings.Join(lines, "; ") }
 
 // snapshotsScript saves the snapshots of the regular backup for the host service, which cannot open the repository: $0
 // names the step, $1 is the sed command that drops the paths and exclusions of each snapshot, and the rest is the

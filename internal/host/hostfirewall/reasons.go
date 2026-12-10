@@ -11,8 +11,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 )
 
-// ReasonsFile holds the reasons for open ports of a firewall that qhost does not lead: such a firewall has no comment
-// per rule, so qhost keeps the reason itself. It belongs to root and the group qhost, mode 0640, so the host service
+// ReasonsFile holds the reasons for open ports of a firewall without a comment per rule, firewalld or one that qhost
+// does not lead, so qhost keeps the reason itself. It belongs to root and the group qhost, mode 0640, so the host service
 // and the admins can read it; qhost writes it as root only. A missing file means no reasons.
 const ReasonsFile = "/etc/qhost/port-reasons.json"
 

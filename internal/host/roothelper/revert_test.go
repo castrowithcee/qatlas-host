@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -221,7 +222,7 @@ func TestSocketDoesNotOfferRevert(t *testing.T) {
 func TestRevertUnitAllowsTheCapabilitiesOfTheTask(t *testing.T) {
 	names := map[int]string{unix.CAP_AUDIT_WRITE: "CAP_AUDIT_WRITE", unix.CAP_CHOWN: "CAP_CHOWN",
 		unix.CAP_DAC_OVERRIDE: "CAP_DAC_OVERRIDE", unix.CAP_DAC_READ_SEARCH: "CAP_DAC_READ_SEARCH", unix.CAP_FOWNER: "CAP_FOWNER",
-		unix.CAP_FSETID: "CAP_FSETID", unix.CAP_KILL: "CAP_KILL"}
+		unix.CAP_FSETID: "CAP_FSETID", unix.CAP_KILL: "CAP_KILL", unix.CAP_NET_ADMIN: "CAP_NET_ADMIN", unix.CAP_NET_RAW: "CAP_NET_RAW"}
 	want := []string{}
 	for _, c := range taskCaps[TaskRevert] {
 		want = append(want, names[c])
@@ -229,6 +230,53 @@ func TestRevertUnitAllowsTheCapabilitiesOfTheTask(t *testing.T) {
 	want = append(want, "CAP_SETPCAP")
 	if !strings.Contains(revertService, "\nCapabilityBoundingSet="+strings.Join(want, " ")+"\n") {
 		t.Fatalf("the unit does not allow exactly %v:\n%s", want, revertService)
+	}
+}
+
+// The helper takes the firewall of the host back and must open no connection: the host's network, netlink only.
+func TestRevertUnitReachesTheHostFirewallWithoutIPSockets(t *testing.T) {
+	if !strings.Contains(revertService, "\nRestrictAddressFamilies=AF_UNIX AF_NETLINK\n") {
+		t.Errorf("the unit allows other socket families:\n%s", revertService)
+	}
+	if strings.Contains(revertService, "PrivateNetwork") {
+		t.Errorf("the unit must use the network of the host:\n%s", revertService)
+	}
+}
+
+func TestRefreshServicesRenewsOnlyStaleServicesOfOpenOrders(t *testing.T) {
+	f := newRevertFixture(t)
+	o := f.orders()
+	const id, gone = "20300102T030405.000000Z-abcdef", "20300102T030406.000000Z-123456"
+	if err := o.Add(context.Background(), id, testNow.Add(time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	service, timer, _ := o.paths(id)
+	if stale, err := o.StaleServices(); err != nil || len(stale) != 0 {
+		t.Fatalf("current service: %v %v", stale, err)
+	}
+	if err := os.WriteFile(service, []byte("[Service]\nPrivateNetwork=yes\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	timerBefore, _ := os.ReadFile(timer)
+	// A service file without a timer is no open order.
+	orphan, _, _ := o.paths(gone)
+	if err := os.WriteFile(orphan, []byte("old"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if stale, err := o.StaleServices(); err != nil || !reflect.DeepEqual(stale, []string{service}) {
+		t.Fatalf("stale %v %v", stale, err)
+	}
+	if err := o.RefreshServices(); err != nil {
+		t.Fatal(err)
+	}
+	if got, _ := os.ReadFile(service); string(got) != fmt.Sprintf(revertService, id) {
+		t.Errorf("service:\n%s", got)
+	}
+	if got, _ := os.ReadFile(timer); string(got) != string(timerBefore) {
+		t.Errorf("the timer changed:\n%s", got)
+	}
+	if got, _ := os.ReadFile(orphan); string(got) != "old" {
+		t.Errorf("a file without an order changed: %s", got)
 	}
 }
 

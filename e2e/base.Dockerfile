@@ -76,8 +76,10 @@ RUN apt-get update \
 # adds the source to apt and resets it. The files are trusted by the source entry, so no key is needed. A third
 # dummy package, qhost-e2e-recipe, is not installed in the image: it is the package of the test recipe and sits in
 # the regular suite only. So is a dummy package borgbackup, for the recipe of borg, and the real package restic of
-# Debian, downloaded here, for the recipe of restic and the backup targets, which run it. The build checks that its
-# dependencies are in the image already, as the source offers no other package. The Rocky source below has neither.
+# Debian, downloaded here, for the recipe of restic and the backup targets, which run it, and so is the real package
+# wireguard-tools of Debian for the recipe wireguard. The build checks that their dependencies are in the image
+# already, as the source offers no other package; the recommended kernel module of wireguard-tools is not there, the
+# kernel of the machine brings it. The Rocky source below has none of them.
 # Another, tailscale, stands in for the client of Tailscale, whose package source cannot be reached: a script that
 # answers 'status --json' from a state file (NeedsLogin unless the file says Running) with made-up values, and a unit
 # that only sleeps. It is not installed either; the recipe tailscale installs it.
@@ -92,9 +94,11 @@ RUN set -eu; \
 	apt-get update -qq; \
 	apt-get install -qq -y --download-only -o "Dir::Cache::archives=$cache" fail2ban python3-systemd nftables gettext-base >/dev/null; \
 	mv "$cache"/*.deb "$repo/pool/updates/"; \
-	(cd "$repo/pool/updates" && apt-get download restic); \
-	[ "$(apt-get install -s --no-install-recommends restic | grep -c '^Inst ')" = 1 ] || \
-		{ echo 'restic needs packages that are not in the image' >&2; exit 1; }; \
+	(cd "$repo/pool/updates" && apt-get download restic wireguard-tools); \
+	for pkg in restic wireguard-tools; do \
+		[ "$(apt-get install -s --no-install-recommends "$pkg" | grep -c '^Inst ')" = 1 ] || \
+			{ echo "$pkg needs packages that are not in the image" >&2; exit 1; }; \
+	done; \
 	rm -rf "$cache" /var/lib/apt/lists/*; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
 		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates" "qhost-e2e-recipe 1.0 $repo/pool/updates" \
@@ -196,14 +200,18 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # A package source on disk for the update tests, since the host has no internet when they run: the counterpart of the
 # Debian one above. Dummy packages in two versions: the old ones are installed, the new ones sit in the repository
 # /srv/e2e-rpm, where an advisory (updateinfo.xml) names qhost-e2e-security 1.1 as a security update. A third dummy
-# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe. restic and borgbackup have no
-# dummy here: on this family they are only in EPEL, and the recipes refuse to install. e2e/lib writes the .repo file,
-# so the source is off until a test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
+# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe. restic and borgbackup are real
+# packages of EPEL, kept for the section epel (see below). e2e/lib writes the .repo file, so the source is off until a
+# test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
 RUN dnf install -y rpm-build createrepo_c && dnf clean all
 
 # The service of the automatic updates, installed with its timer off like unattended-upgrades on Debian: the host
 # reaches no package source of the internet when the tests run.
 RUN dnf install -y dnf-automatic && dnf clean all
+
+# firewalld with its default backend nftables, installed and stopped like ufw on Debian: only the section firewalld starts
+# it, so that no other section runs behind a firewall, and puts it back stopped.
+RUN dnf install -y firewalld && dnf clean all
 RUN set -eu; \
 	repo=/srv/e2e-rpm; old=/var/lib/qhost-e2e/old; top=$(mktemp -d); \
 	mkdir -p "$repo" "$old"; \
@@ -229,6 +237,38 @@ RUN set -eu; \
 		'</collection></pkglist></update>' '</updates>' >/tmp/updateinfo.xml; \
 	modifyrepo_c /tmp/updateinfo.xml "$repo/repodata"; \
 	rm -f /tmp/updateinfo.xml
+
+# A copy of EPEL for the section epel, which serves it on the simulated host for the metalink of the Fedora project and
+# for a mirror: the real restic and borgbackup packages with the signature of EPEL, which the key of the recipe checks, an
+# index made here, and a metalink that names it, as mirrors.fedoraproject.org does for a mirror. Everything the two packages
+# need is installed and stays in the image, as for the package source of Docker below; they and the EPEL key are taken out
+# again, so that the host has no EPEL. /srv/e2e-crb is the empty repository of the stand-in for CRB, whose .repo file the
+# section writes.
+RUN set -eu; \
+	major=$(rpm -E %rhel); arch=$(uname -m); mirror=epel-mirror.qhoste2e.test; top=/srv/e2e-epel; \
+	repo=$top/pub/epel/$major/Everything/$arch; \
+	dnf install -y epel-release; \
+	dnf config-manager --set-enabled crb; \
+	dnf install -y restic borgbackup; \
+	mkdir -p "$repo"; \
+	dnf download --destdir "$repo" restic borgbackup; \
+	rpm -e restic borgbackup; \
+	dnf remove -y epel-release; \
+	for key in $(rpm -qa gpg-pubkey --queryformat '%{NAME}-%{VERSION}-%{RELEASE} %{SUMMARY}\n' | awk 'tolower($0) ~ /epel/ { print $1 }'); do rpm -e "$key"; done; \
+	dnf config-manager --set-disabled crb; \
+	dnf clean all; \
+	createrepo_c -q "$repo"; \
+	repomd=$repo/repodata/repomd.xml; \
+	printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' \
+		'<metalink version="3.0" xmlns="http://www.metalinker.org/" xmlns:mm0="http://fedorahosted.org/mirrormanager">' \
+		'<files><file name="repomd.xml">' \
+		"<mm0:timestamp>$(stat -c %Y "$repomd")</mm0:timestamp>" "<size>$(stat -c %s "$repomd")</size>" \
+		"<verification><hash type=\"sha256\">$(sha256sum "$repomd" | cut -d ' ' -f 1)</hash></verification>" \
+		'<resources maxconnections="1">' \
+		"<url protocol=\"https\" type=\"https\" location=\"US\" preference=\"100\">https://$mirror/pub/epel/$major/Everything/$arch/repodata/repomd.xml</url>" \
+		'</resources></file></files>' '</metalink>' >"$top/metalink"; \
+	mkdir -p /srv/e2e-crb && createrepo_c -q /srv/e2e-crb; \
+	chmod -R a+rX /srv/e2e-epel /srv/e2e-crb
 
 # RHEL gives newuidmap and newgidmap file capabilities, which do not take effect in the simulated host; the setuid
 # bit, as on Debian, lets the rootless engine map its sub-IDs.
