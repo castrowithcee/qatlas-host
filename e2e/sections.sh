@@ -38,6 +38,7 @@ host-tui       scenario_ssh_port
 host-tui       scenario_security_assess
 host-resources scenario_host_resources
 software       scenario_software
+epel           scenario_epel
 docker         scenario_docker
 docker-stack   scenario_software_stack
 traefik-routes scenario_traefik_routes
@@ -144,6 +145,7 @@ packages       install
 host-tui       install
 host-resources install
 software       install
+epel           install
 docker         install
 docker-stack   install
 traefik-routes install
@@ -178,6 +180,7 @@ scenario_rhel='
 install
 packages
 software
+epel
 docker
 '
 
