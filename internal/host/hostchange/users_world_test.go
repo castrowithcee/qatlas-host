@@ -177,6 +177,18 @@ func option(argv []string, flags ...string) (string, bool) {
 	return "", false
 }
 
+// usermodForm gives every usermod call the form "-L|-U|- -e day name": "-e day name" has no lock flag, and "-L name" leaves the
+// expiry as it is.
+func usermodForm(a []string, expires map[string]string) []string {
+	switch {
+	case a[1] == "-e":
+		return []string{a[0], "-", a[1], a[2], a[3]}
+	case len(a) == 3 && a[1] == "-L":
+		return []string{a[0], a[1], "-e", expires[a[2]], a[2]}
+	}
+	return a
+}
+
 func (w *userWorld) user(name string) *worldUser {
 	for i := range w.users {
 		if w.users[i].name == name {
@@ -372,9 +384,7 @@ func (w *userWorld) Run(_ context.Context, c Command) ([]byte, error) {
 		}
 		w.aging[name] = ag
 	case "usermod":
-		if a[1] == "-e" { // -e day name
-			a = []string{a[0], "-", a[1], a[2], a[3]}
-		}
+		a = usermodForm(a, w.expires)
 		if a[1] == "-L" || a[1] == "-U" || a[1] == "-" { // -L|-U -e day name, where -L adds a "!" only to a hash without one and -U leaves a lone "!"; -e -1 clears the expiry like the real one
 			u := w.user(a[4])
 			switch {
