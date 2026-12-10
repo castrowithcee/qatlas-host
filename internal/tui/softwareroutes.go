@@ -44,6 +44,9 @@ func (m *Model) screenTab() kittui.TabID {
 	if m.area == areaSoftware && m.sw.page == swRoutes {
 		return kittui.TabID(swRoutes)
 	}
+	if m.area == areaNetwork && m.ts.nw.page == netAddresses {
+		return kittui.TabID(netAddresses)
+	}
 	return kittui.TabID(m.area)
 }
 
@@ -55,6 +58,8 @@ func (m *Model) submitSoftwareForm(f *settingsForm, v map[kittui.FieldID]kittui.
 		return m.submitRoute(f, v)
 	case formVPNSetup:
 		return m.submitVPNSetup(f, v)
+	case formNSDomain:
+		return m.submitNetDomain(f, v)
 	}
 	return m.submitRecipe(f, v)
 }

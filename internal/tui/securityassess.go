@@ -278,6 +278,9 @@ func (m *Model) listKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, bool)
 	if cmd, handled := m.softwareKey(id, msg); handled {
 		return cmd, true
 	}
+	if cmd, handled := m.netShowKey(id, msg); handled {
+		return cmd, true
+	}
 	return m.assessKey(id, msg)
 }
 

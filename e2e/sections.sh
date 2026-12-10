@@ -32,6 +32,7 @@ host-tui       scenario_tui_reboot_needed
 host-tui       scenario_tui_service_failed
 host-tui       scenario_tui_logs
 host-tui       scenario_tui_network
+host-tui       scenario_tui_addresses
 host-tui       scenario_tui_software
 host-tui       scenario_tui_netbird
 host-tui       scenario_ssh_harden

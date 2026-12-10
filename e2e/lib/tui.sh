@@ -53,10 +53,11 @@ tui_menu_open() {
 }
 
 # tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, security,
-# security/anomalies, software, network or main/page: backups/ targets or regular; host/ users, groups, folders,
-# proposals, changes, log, updates, stations or services; monitoring/ logs or resources; deployment/ stacks, runs,
-# containers, proposals, creds, window, notify, hooks or backups; platform/ general, schedule, hostnotify, storage or
-# areas. The titles are those of the language on the screen: the main point line shows Übersicht in German.
+# security/anomalies, software, network, network/addresses or main/page: backups/ targets or regular; host/ users,
+# groups, folders, proposals, changes, log, updates, stations or services; monitoring/ logs or resources; deployment/
+# stacks, runs, containers, proposals, creds, window, notify, hooks or backups; platform/ general, schedule,
+# hostnotify, storage or areas. The titles are those of the language on the screen: the main point line shows
+# Übersicht in German.
 tui_place() {
 	tp_de=
 	tui_has Übersicht && tp_de=1
@@ -68,6 +69,7 @@ tui_place() {
 	backups/*) tp_icon=$tui_icon_backups tp_title=Backups ;;
 	software) tp_icon=$tui_icon_software tp_title=Software tp_page= ;;
 	network) tp_icon=$tui_icon_network tp_title='Network|Netzwerk' tp_page= ;;
+	network/addresses) tp_icon=$tui_icon_network tp_title='Network|Netzwerk' ;;
 	host/*) tp_icon=$tui_icon_host tp_title=Host ;;
 	monitoring/*) tp_icon=$tui_icon_monitoring tp_title='Monitoring|Überwachung' ;;
 	deployment/*) tp_icon=$tui_icon_deployment tp_title=Deployment ;;
@@ -96,6 +98,7 @@ tui_place() {
 	deployment/backups) tp_sub=Backups ;;
 	backups/targets) tp_sub='Targets|Ziele' ;;
 	backups/regular) tp_sub='Regular backup|Regelmäßiges Backup' ;;
+	network/addresses) tp_sub='Addresses|Adressen' ;;
 	platform/general) tp_sub='General|Allgemein' ;;
 	platform/schedule) tp_sub='Schedule|Zeitplan' ;;
 	platform/hostnotify) tp_sub='Host channels|Host-Kanäle' ;;
@@ -148,6 +151,7 @@ tui_main_shown() {
 	backups) tm_want='(Targets|Ziele) .*(Regular backup|Regelmäßiges Backup)' ;;
 	platform) tm_want='(General|Allgemein) .*(Schedule|Zeitplan)' ;;
 	software) tm_want='(Recipes|Rezepte) .*(Routes|Routen)' ;;
+	network) tm_want='VPN .*(Addresses|Adressen)' ;;
 	*) tm_want='^─' ;;
 	esac
 	tui_screen | awk '!n && /Overview|Übersicht/ { n = NR; next } n { print; exit }' |

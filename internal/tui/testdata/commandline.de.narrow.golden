@@ -1,5 +1,5 @@
 ◆ ╔═ Befehle ════════════════════════════════════════╗.3
-  ║ : Befehl suchen oder ausführen…                  ║m 
+  ║ : Befehl suchen oder ausführen…                  ║rm
  (║                                                  ║  
 ──║ > go übersicht    Den Bereich Übersicht öffnen   ║──
   ║   go host         Den Bereich Host öffnen        ║ ]
@@ -7,8 +7,8 @@
   ║   go backups      Den Bereich Backups öffnen     ║──
 > ║   go überwachung  Den Bereich Überwachung öffn…  ║u…
   ║   go software     Den Bereich Software öffnen    ║  
-  ║   go deployment   Den Bereich Deployment öffnen  ║  
-  ║ 1-7 von 123                                      ║er
+  ║   go netzwerk     Den Bereich Netzwerk öffnen    ║  
+  ║ 1-7 von 126                                      ║er
   ║                                                  ║  
   ║ enter Öffnen oder bestätigen  esc Zurück         ║u…
 en╚══════════════════════════════════════════════════╝  
