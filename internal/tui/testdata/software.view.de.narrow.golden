@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   Übersicht Host Sicherheit Backups Überwachung[Software]Deployment Plattform   
+  (Rezepte)  Routen                                                             
 ────────────────────────────────────────────────────────────────────────────────
                                              [ d entfernen ] [ e Einstellungen ]
 ╭─ Teststack ──────────────────────────────────────────────────── installiert ─╮
@@ -16,7 +17,6 @@
 │ Begrüßung (greeting): hi                                                     │
 │ Token (token): geheim, im Tresor und nie angezeigt                           │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                                
                                                                                 
                                                                                 
                                                                                 

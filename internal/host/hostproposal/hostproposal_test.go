@@ -58,6 +58,9 @@ func checker(t *testing.T) Checker {
 	if err := hostchange.RegisterAutoUpdateActions(r, hostchange.AutoHost{Env: debian}); err != nil {
 		t.Fatal(err)
 	}
+	if err := hostchange.RegisterRouteActions(r); err != nil {
+		t.Fatal(err)
+	}
 	if err := hostchange.RegisterBackupRunActions(r, hostchange.BackupHost{Root: missing, Env: debian}); err != nil {
 		t.Fatal(err)
 	}
@@ -104,8 +107,12 @@ func TestProposableActionsPass(t *testing.T) {
 		"recipe configure":                  {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=quiet"}, nil},
 		"recipe remove":                     {hostchange.ActionRecipeRemove, []string{"test-tool"}, nil},
 		"ssh hardening":                     {hostchange.ActionSSHHarden, nil, nil},
+		"ssh port":                          {hostchange.ActionSSHPort, []string{"23456"}, nil},
+		"ssh port finish":                   {hostchange.ActionSSHPortFinish, []string{"23456"}, nil},
 		"firewall open":                     {hostchange.ActionFirewallOpen, []string{"8080", "tcp", "web server of the demo shop"}, nil},
 		"firewall close":                    {hostchange.ActionFirewallClose, []string{"8080", "tcp"}, nil},
+		"route add":                         {hostchange.ActionRouteAdd, []string{"app.example.org", "acme", "stack", "shop", "web", "8080"}, nil},
+		"route remove":                      {hostchange.ActionRouteRemove, []string{"app.example.org"}, nil},
 		"firewall for containers":           {hostchange.ActionFirewallContainers, nil, nil},
 		"netbird install":                   {hostchange.ActionRecipeInstall, []string{"netbird", "management-url=https://netbird.example.org"}, nil},
 		"tailscale install":                 {hostchange.ActionRecipeInstall, []string{"tailscale", "login-server=https://headscale.example.org"}, nil},

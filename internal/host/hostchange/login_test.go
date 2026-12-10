@@ -99,3 +99,34 @@ func TestLoginStartFindsNoLoginInTmuxOrAtTheConsole(t *testing.T) {
 		t.Errorf("a missing process: %v", err)
 	}
 }
+
+func TestLoginPortIsTheServerPortOfTheConnection(t *testing.T) {
+	p := newFakeProc(t)
+	p.add(400, 1, 500, "sshd", "/usr/sbin/sshd")
+	p.add(950, 400, 80000, "sshd-session", "/usr/lib/openssh/sshd-session")
+	p.add(951, 950, 80010, "bash", "/usr/bin/bash")
+	p.add(952, 951, 80020, "sudo", "/usr/bin/sudo")
+	p.add(953, 952, 80030, "qhost", "/usr/local/bin/qhost")
+	env := "HOME=/home/demo-user\x00SSH_CONNECTION=192.0.2.7 50122 198.51.100.3 23456\x00TERM=xterm\x00"
+	if err := os.WriteFile(filepath.Join(p.root, "951", "environ"), []byte(env), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	// What a later shell puts in its own environment does not count: the program sshd started tells.
+	if err := os.WriteFile(filepath.Join(p.root, "952", "environ"), []byte("SSH_CONNECTION=192.0.2.7 50122 198.51.100.3 22\x00"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := LoginPort(p.root, 953); err != nil || got != 23456 {
+		t.Fatalf("port %d, %v", got, err)
+	}
+	if err := os.WriteFile(filepath.Join(p.root, "951", "environ"), []byte("HOME=/home/demo-user\x00"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := LoginPort(p.root, 953); err == nil {
+		t.Fatal("a login without SSH_CONNECTION has no port")
+	}
+	p.add(800, 1, 300, "login", "/usr/bin/login")
+	p.add(801, 800, 400, "bash", "/usr/bin/bash")
+	if _, err := LoginPort(p.root, 801); !errors.Is(err, ErrNoSSHLogin) {
+		t.Fatalf("console: %v", err)
+	}
+}

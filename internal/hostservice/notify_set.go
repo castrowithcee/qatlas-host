@@ -43,6 +43,9 @@ func changedChannel(c notifier.Channel, a control.NotifySetArgs) notifier.Channe
 	if len(a.ImmediateEvents) > 0 {
 		c.ImmediateEvents = a.ImmediateEvents
 	}
+	if a.Report != "" {
+		c.Report = a.Report
+	}
 	return c
 }
 

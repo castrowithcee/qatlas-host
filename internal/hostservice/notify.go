@@ -111,7 +111,7 @@ func channelInfo(c notifier.Channel) control.NotifyChannelInfo {
 	return control.NotifyChannelInfo{
 		Name: c.Name, Type: c.Type, Events: c.Events, Host: c.Host, Port: c.Port, Security: c.Security,
 		User: c.User, From: c.From, To: c.To, ChatID: c.ChatID, BaseURL: c.BaseURL, SendLogs: c.SendLogs,
-		ImmediateEvents: c.ImmediateEvents,
+		ImmediateEvents: c.ImmediateEvents, Report: c.Report,
 	}
 }
 
@@ -149,7 +149,7 @@ func addedChannel(a control.NotifyAddArgs) notifier.Channel {
 	c := notifier.Channel{
 		Name: a.Name, Type: a.Type, Events: a.Events, Host: a.Host, Port: a.Port, Security: a.Security,
 		User: a.User, From: a.From, To: a.To, ChatID: a.ChatID, BaseURL: a.BaseURL, SendLogs: a.SendLogs,
-		ImmediateEvents: a.ImmediateEvents,
+		ImmediateEvents: a.ImmediateEvents, Report: a.Report,
 	}
 	// An event list that is not valid is left for Validate to refuse.
 	if ev, err := notifier.NormalizeHostEvents(c.Events); err == nil {

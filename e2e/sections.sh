@@ -34,11 +34,14 @@ host-tui       scenario_tui_network
 host-tui       scenario_tui_software
 host-tui       scenario_tui_netbird
 host-tui       scenario_ssh_harden
+host-tui       scenario_ssh_port
 host-tui       scenario_security_assess
 host-resources scenario_host_resources
 software       scenario_software
 docker         scenario_docker
 docker-stack   scenario_software_stack
+traefik-routes scenario_traefik_routes
+traefik-routes scenario_traefik_labels
 fail2ban       scenario_fail2ban
 crowdsec       scenario_crowdsec
 vpn            scenario_vpn_hub
@@ -144,6 +147,7 @@ host-resources install
 software       install
 docker         install
 docker-stack   install
+traefik-routes install
 fail2ban       install
 crowdsec       install
 vpn            install

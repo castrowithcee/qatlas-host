@@ -6,12 +6,16 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
+	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 // NetworkName is the external Docker network that joins the reverse proxy and the stack called stack, and
 // nothing else.
-func NetworkName(stack string) string { return "qhost-proxy-" + stack }
+func NetworkName(stack string) string { return routes.NetworkName(stack) }
+
+// Alias is the name by which the proxy reaches service of stack inside the network of that stack.
+func Alias(stack, service string) string { return routes.Alias(stack, service) }
 
 // yamlKey writes s as a YAML mapping key, quoted where YAML would read it as something else.
 func yamlKey(s string) string {
@@ -25,15 +29,17 @@ func yamlKey(s string) string {
 // body is the YAML that joins service to the proxy network of the stack: the networks of the service and the
 // external network. Compose merges the networks of a service over the files by name, so a service without
 // networks of its own needs default named, or the join would replace the network it has implicitly; a service
-// with networks of its own keeps them, and default must not be added to it.
+// with networks of its own keeps them, and default must not be added to it. The service takes Alias in the
+// proxy network, so a route can name it without the risk of another stack's service of the same name.
 func body(stack, service string, view stacks.NetworkView) string {
 	net := NetworkName(stack)
 	var b strings.Builder
 	fmt.Fprintf(&b, "services:\n  %s:\n    networks:\n", yamlKey(service))
 	if len(view.Services[service].Networks) == 0 {
-		b.WriteString("      - default\n")
+		b.WriteString("      default: {}\n")
 	}
-	fmt.Fprintf(&b, "      - %s\nnetworks:\n  %s:\n    external: true\n", yamlKey(net), yamlKey(net))
+	fmt.Fprintf(&b, "      %s:\n        aliases:\n          - %s\nnetworks:\n  %s:\n    external: true\n",
+		yamlKey(net), yamlKey(Alias(stack, service)), yamlKey(net))
 	return b.String()
 }
 

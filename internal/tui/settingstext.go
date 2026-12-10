@@ -33,6 +33,7 @@ const (
 	textColType               kittui.TextID = "col.type"
 	textColEvents             kittui.TextID = "col.events"
 	textColTarget             kittui.TextID = "col.target"
+	textColReport             kittui.TextID = "col.report"
 	textKeyPrevPage           kittui.TextID = "key.prevpage"
 	textKeyNextPage           kittui.TextID = "key.nextpage"
 	textPageGeneral           kittui.TextID = "page.general"
@@ -165,6 +166,8 @@ const (
 	textEventAdminAdded       kittui.TextID = "event.adminadded"
 	textEventSSHKeyAdded      kittui.TextID = "event.sshkeyadded"
 	textEventPortOpened       kittui.TextID = "event.portopened"
+	textEventSecurityAlert    kittui.TextID = "event.securityalert"
+	textEventSecurityFinding  kittui.TextID = "event.securityfinding"
 	textEventBackupFailed     kittui.TextID = "event.backupfailed"
 	textEventBackupDone       kittui.TextID = "event.backupdone"
 	textEventResourceWarning  kittui.TextID = "event.resourcewarning"
@@ -352,6 +355,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textColType:               "type",
 		textColEvents:             "events",
 		textColTarget:             "target",
+		textColReport:             "report",
 		textPageCreds:             "Credentials",
 		textPageWindow:            "Maintenance window",
 		textPageNotify:            "Notifications",
@@ -484,6 +488,8 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventAdminAdded:       "admin-added",
 		textEventSSHKeyAdded:      "ssh-key-added",
 		textEventPortOpened:       "port-opened",
+		textEventSecurityAlert:    "security-alert",
+		textEventSecurityFinding:  "security-finding",
 		textEventBackupFailed:     "backup-failed",
 		textEventBackupDone:       "backup-done",
 		textEventResourceWarning:  "resource-warning",
@@ -674,6 +680,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textColType:               "Typ",
 		textColEvents:             "Ereignisse",
 		textColTarget:             "Ziel",
+		textColReport:             "Bericht",
 		textPageCreds:             "Zugangsdaten",
 		textPageWindow:            "Wartungsfenster",
 		textPageNotify:            "Benachrichtigungen",
@@ -806,6 +813,8 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventAdminAdded:       "admin-added (neuer Administrator)",
 		textEventSSHKeyAdded:      "ssh-key-added (neuer SSH-Schlüssel)",
 		textEventPortOpened:       "port-opened (neuer offener Port)",
+		textEventSecurityAlert:    "security-alert (neuer kritischer Befund, sofort)",
+		textEventSecurityFinding:  "security-finding (neuer wichtiger Befund oder Hinweis)",
 		textEventBackupFailed:     "backup-failed (Backup fehlgeschlagen)",
 		textEventBackupDone:       "backup-done (Backup erledigt)",
 		textEventResourceWarning:  "resource-warning (Platz, Speicher oder Last wird knapp)",

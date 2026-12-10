@@ -245,11 +245,3 @@ func (m *Model) submitVPNSetup(f *settingsForm, v map[kittui.FieldID]kittui.Form
 	}
 	return nil
 }
-
-// submitSoftwareForm submits the forms that set up software of the host: a recipe and the hub of the own VPN.
-func (m *Model) submitSoftwareForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
-	if f.kind == formVPNSetup {
-		return m.submitVPNSetup(f, v)
-	}
-	return m.submitRecipe(f, v)
-}

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strconv"
 	"time"
 )
 
@@ -108,9 +109,35 @@ func (r *Runner) Confirm(journalID string, loginStart func() (time.Time, error))
 		return Entry{}, fmt.Errorf("%w: this login began at %s, the change stood at %s", ErrNoNewLogin,
 			began.UTC().Format(time.RFC3339), stood.UTC().Format(time.RFC3339))
 	}
+	if err := r.confirmPort(e); err != nil {
+		return Entry{}, err
+	}
 	e.ConfirmedAt = r.Now().UTC()
 	if err := r.Journal.Write(e); err != nil {
 		return Entry{}, err
 	}
 	return e, nil
+}
+
+// confirmPort refuses to confirm a change of the SSH port from a login that did not come in on the new port, because
+// only such a login shows that the new port can be reached, also through a firewall of the provider.
+func (r *Runner) confirmPort(e Entry) error {
+	if e.Action != ActionSSHPort || len(e.Args) != 1 {
+		return nil
+	}
+	want, err := strconv.Atoi(e.Args[0])
+	if err != nil {
+		return fmt.Errorf("the change names no port: %q", e.Args[0])
+	}
+	if r.LoginPort == nil {
+		return fmt.Errorf("%w: there is no way to find the port of the login", ErrNoNewLogin)
+	}
+	got, err := r.LoginPort()
+	if err != nil {
+		return fmt.Errorf("%w: %w", ErrNoNewLogin, err)
+	}
+	if got != want {
+		return fmt.Errorf("%w: this login came in on port %d; only a login on the new port %d shows that it can be reached", ErrNoNewLogin, got, want)
+	}
+	return nil
 }

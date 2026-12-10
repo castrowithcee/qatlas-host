@@ -18,10 +18,14 @@ import (
 // callerLoginStart is when the SSH login this process runs in began.
 func callerLoginStart() (time.Time, error) { return hostchange.LoginStart("/proc", os.Getpid()) }
 
+// callerLoginPort is the port of the host that the SSH login this process runs in came in on.
+func callerLoginPort() (int, error) { return hostchange.LoginPort("/proc", os.Getpid()) }
+
 const hostConfirmLong = "Confirms a change that 'host apply --revert-after' made, so that the root helper does not take it back at its\n" +
 	"deadline: it marks the journal entry as confirmed and deletes the order with its timer. Only a new login shows\n" +
 	"that logging in still works after the change, so the command must run in an SSH login that began after the\n" +
 	"change stood: it finds the sshd process of the connection above itself and refuses when that began earlier.\n" +
+	"A change of the SSH port (ssh.port) is confirmed only from a login that came in on the new port.\n" +
 	"A shell in tmux or screen, a console and an SSH login that was already open are refused; there is no option to\n" +
 	"skip this check. Only a person at a terminal may confirm: --agent and a process without a terminal are\n" +
 	"refused. The result shows the journal id, the action, its sentence, the deadline and when it was confirmed."

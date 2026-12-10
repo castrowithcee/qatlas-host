@@ -18,5 +18,5 @@ func (m *Model) activeTab() kittui.TabID {
 	case areaOverview:
 		return ""
 	}
-	return kittui.TabID(m.area)
+	return m.screenTab()
 }

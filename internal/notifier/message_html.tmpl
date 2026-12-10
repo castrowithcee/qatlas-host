@@ -8,7 +8,7 @@
 </head>
 <body style="margin:0;padding:16px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4">
 <h1 style="margin:0 0 12px;font-size:18px;font-weight:600">{{.Title}}</h1>
-<table role="presentation" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%;max-width:720px">
+{{if .Rows}}<table role="presentation" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%;max-width:720px">
 <thead>
 <tr>
 <th align="left" style="padding:6px 10px;border-bottom:2px solid #888888;font-weight:600">Subject</th>
@@ -26,7 +26,11 @@
 </tr>
 {{end}}</tbody>
 </table>
-{{if .More}}<p style="margin:12px 0 0">&hellip; and {{.More}} more</p>
+{{end}}{{range .Sections}}<h2 style="margin:16px 0 4px;font-size:15px;font-weight:600;word-break:break-word">{{.Heading}}</h2>
+{{if .Items}}<ul style="margin:0;padding-left:20px">
+{{range .Items}}<li style="word-break:break-word">{{.}}</li>
+{{end}}</ul>
+{{end}}{{end}}{{if .More}}<p style="margin:12px 0 0">&hellip; and {{.More}} more</p>
 {{end}}{{if .Note}}<p style="margin:12px 0 0">{{.Note}}</p>
 {{end}}{{if .Details}}<p style="margin:12px 0 0;white-space:pre-wrap;word-break:break-word">{{.Details}}</p>
 {{end}}</body>

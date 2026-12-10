@@ -25,6 +25,8 @@ type htmlData struct {
 	More    int
 	Note    string
 	Details string
+	// Sections are headed lists below the table; a report has them and no rows.
+	Sections []htmlSection
 }
 
 // renderHTML fills the template. It returns "" when that fails or the result is too large, so the message goes

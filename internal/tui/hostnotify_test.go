@@ -17,7 +17,7 @@ var toHostNotify = keys("tab:platform/hostnotifications", "down")
 func hostChannelBackend() *fakeBackend {
 	b := settingsBackend()
 	b.notifyBy = map[string][]control.NotifyChannelInfo{
-		engineHost:           {{Name: "host-hook", Type: control.NotifyWebhook, Events: []string{"failed"}}},
+		engineHost:           {{Name: "host-hook", Type: control.NotifyWebhook, Events: []string{"failed"}, Report: control.NotifyReportDaily}},
 		control.EngineSystem: {{Name: "inst-hook", Type: control.NotifyWebhook}},
 	}
 	return b
@@ -100,5 +100,59 @@ func TestHostChannelProposalIsShownAndAsksForTheSecrets(t *testing.T) {
 	contains(t, m, "Secret parts of the channel")
 	if got := b.proposalEngines; len(got) == 0 || got[0] != "show:h-0009@host" {
 		t.Fatalf("proposal calls %v", got)
+	}
+}
+
+func TestHostChannelsPageShowsAndChangesTheReport(t *testing.T) {
+	b := hostChannelBackend()
+	m := newSettingsModel(t, b)
+	send(m, toHostNotify...)
+	contains(t, m, "REPORT", "daily")
+	send(m, "e", "down", "down") // events, then the report
+	contains(t, m, "Security report", "security-alert")
+	send(m, "right", "f2", "y")
+	if len(b.sets) != 1 || b.sets[0].Report != control.NotifyReportWeekly || b.sets[0].Name != "host-hook" {
+		t.Fatalf("sets = %+v", b.sets)
+	}
+}
+
+func TestHostChannelReportStaysUnsetWhenNotChanged(t *testing.T) {
+	b := hostChannelBackend()
+	m := newSettingsModel(t, b)
+	send(m, toHostNotify...)
+	send(m, "e", "down", "space", "f2", "y")
+	if len(b.sets) != 1 || b.sets[0].Report != "" {
+		t.Fatalf("sets = %+v", b.sets)
+	}
+}
+
+func TestNewHostChannelGetsAWeeklyReportAndInstanceChannelsHaveNone(t *testing.T) {
+	b := hostChannelBackend()
+	m := newSettingsModel(t, b)
+	send(m, toHostNotify...)
+	send(m, "n")
+	send(m, typed("chat")...)
+	send(m, "down", "right", "f2") // slack
+	contains(t, m, "Security report")
+	send(m, typed(hiddenA)...)
+	send(m, "f2", "y")
+	if len(b.adds) != 1 || b.adds[0].Report != control.NotifyReportWeekly {
+		t.Fatalf("adds = %+v", b.adds)
+	}
+	m = newSettingsModel(t, settingsBackend())
+	send(m, toNotify...)
+	send(m, "n")
+	send(m, typed("chat")...)
+	send(m, "down", "right", "f2")
+	if strings.Contains(m.render(), "Security report") {
+		t.Fatalf("a channel of a deploy service has a report:\n%s", m.render())
+	}
+}
+
+func TestNotifyCommandsCarryTheReport(t *testing.T) {
+	set := notifySetCommand(control.NotifySetArgs{Name: "x", Report: control.NotifyReportOff})
+	add := notifyAddCommand(control.NotifyAddArgs{Name: "x", Type: control.NotifySlack, Report: control.NotifyReportDaily})
+	if !slices.Contains(set, "--report") || !slices.Contains(add, "--report") || !slices.Contains(set, "off") || !slices.Contains(add, "daily") {
+		t.Fatalf("set %q, add %q", set, add)
 	}
 }

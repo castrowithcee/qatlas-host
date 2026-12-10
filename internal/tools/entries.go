@@ -38,7 +38,7 @@ var (
 	// digest_wait stays in the schema of set because older callers send it; the service ignores it.
 	notifySetArg = object([]string{"name"}, props{"name": str(), "events": strList(), "host": str(), "port": integer(), "security": str(),
 		"user": str(), "from": str(), "to": strList(), "chat_id": str(), "base_url": str(), "send_logs": boolean(),
-		"digest_wait": integer(), "immediate_events": strList()})
+		"digest_wait": integer(), "immediate_events": strList(), "report": str()})
 )
 
 var entries = []Entry{
@@ -339,6 +339,7 @@ var entries = []Entry{
 	local("security.assess", ClassRead, ScopeHost, "Assess the security of the host: findings by urgency (critical, important, note), each with why it matters and, where qhost can fix it, the action to propose, the accepted findings with their reasons, the score and the open findings per urgency. A check that needs root says so without root and the result says whether and when root checked. Nothing is changed; the score never stands without the list.", none, "security assess"),
 	local("vpn.hub.show", ClassRead, ScopeHost, "Show whether this host is the hub of the own WireGuard network: its DNS name, network, address, port and interface, and whether the interface exists and the unit is active. No key is shown.", none, "vpn hub show"),
 	local("software.list", ClassRead, ScopeHost, "List the software recipes with what is on this host: missing, partly there, foreign (there but not led by qhost), installed or taken over, and the installed versions.", none, "software list"),
+	local("route.list", ClassRead, ScopeHost, "List the routes from a domain to an app: domain, certificate (acme or internal) and target, a service of a stack with its port or a port on the host. Reads the list of routes in the stacks repository; adding or removing a route is a change as root that a person gives with sudo.", none, "route list"),
 	local("software.show", ClassRead, ScopeHost, "Show one software recipe with its packages, files, services, settings and what is on this host. A secret setting never shows a value.", nameArg, "software show"),
 	local("host.folder.show", ClassRead, ScopeHost, "Show owner, group and permissions of a folder or file.", pathArg, "host folder"),
 	local("host.file.read", ClassRead, ScopeHost, "List a folder or show a file of the host.", pathArg, "host file"),
@@ -360,6 +361,10 @@ var entries = []Entry{
 		recipeArg, "software configure"),
 	local("software.remove", ClassRoot, ScopeHost, "Remove the packages qhost installed for a recipe, as the action recipe.remove of host.apply.",
 		object([]string{"recipe"}, props{"recipe": str()}), "software remove"),
+	local("route.add", ClassRoot, ScopeHost, "Add a route from a domain to a service of a stack, as the action route.add of host.apply: the list of routes, the file for the proxy and the network between the proxy and the stack change; a person gives it with sudo.",
+		object([]string{"domain", "stack", "service", "port"}, props{"domain": str(), "stack": str(), "service": str(), "port": integer(), "cert": str()}), "route add"),
+	local("route.remove", ClassRoot, ScopeHost, "Remove the route of a domain, as the action route.remove of host.apply.",
+		object([]string{"domain"}, props{"domain": str()}), "route remove"),
 	local("software.take-over", ClassRoot, ScopeHost, "Record that qhost leads a tool that is already there, as the action recipe.take-over of host.apply.",
 		recipeArg, "software take-over"),
 	local("software.unban", ClassRoot, ScopeHost, "Lift the ban of one address in fail2ban (with the jail, as the action fail2ban.unban of host.apply) or in CrowdSec "+

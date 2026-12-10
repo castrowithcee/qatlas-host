@@ -8,7 +8,8 @@ func init() {
 
 const stackNetworkShort = `A stack can join one of its services to a network of its own, qhost-proxy-<stack>, that it shares with the reverse proxy and with no other stack. Your compose file is not changed.
 
-- qhost keeps the join as a compose file in the state of the deploy service and gives it to docker compose at every call, so the join survives update, rollback and redeploy.
+- qhost keeps the join as a compose file in the state of the deploy service and gives it to docker compose at every call, so the join survives update, rollback and redeploy. The service gets the alias <service>.<stack>.qhost in the network, by which the proxy reaches it, so equal service names in two stacks stay apart.
+- The reverse proxy (the recipe Traefik) joins only the networks of the stacks a route leads to: qhost route add makes it join through a compose.override.yaml of its stack, qhost route remove lets it leave again. Both the join of the service and the proxy's take effect at the next rollout of each stack.
 - qhost stack network join <stack> <service> sets it, show reads it, leave ends it, adopt keeps a join from your compose file as qhost's file too.
 - join takes effect at the next rollout of the stack; qhost stack deploy <stack> starts one. leave ends the join at once: it disconnects the stack's containers from the network and removes it.
 - A service with network_mode host, service: or container: has no network of its own and is refused.
@@ -19,7 +20,7 @@ Example:
 
 The complete text is in the manual: man qhost.`
 
-const stackNetworkTopic = `A reverse proxy reaches an app best over a network that only the two share. qhost gives each stack such a network on request: qhost-proxy-<stack>. It connects the reverse proxy and one service of this stack, and no other stack, so stacks stay isolated from each other.
+const stackNetworkTopic = `A reverse proxy reaches an app best over a network that only the two share. qhost gives each stack such a network on request: qhost-proxy-<stack>. It connects the reverse proxy and one service of this stack, and no other stack, so stacks stay isolated from each other. The service takes the alias <service>.<stack>.qhost in that network and the proxy uses it as the address of a route, so two stacks with a service of the same name never get mixed up. The proxy is no member of the network by this command: when a route leads to the stack (qhost route add), qhost lets the proxy join the network through a file named compose.override.yaml in the stack of the proxy, which it writes and removes itself, and never touches a file of that name it did not write. The proxy's join takes effect at its next rollout, the service's at the rollout of its own stack, so a route works once both have been rolled out.
 
 The join is a compose file that the deploy service keeps in its own state directory, below networks/<source>/<stack>.yml of the instance, outside the stacks repository. It names the service, lists the networks the service has already (default is kept explicitly when the service has no network of its own) and adds the external network. The compose files of your stack are never changed by qhost. docker compose gets the file as its last file at every call: rollout, update, rollback, the stack check and the backup. The deploy service creates the network before the stack starts when it is missing, because Compose does not create an external network. With no join, nothing changes for a stack: no file, no network, and the same arguments for docker compose.
 
