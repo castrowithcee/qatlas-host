@@ -48,7 +48,10 @@ var _ DataCopier = (*backup.Manager)(nil)
 func registerDumpCommand(r *control.Registry, c *containerService, exec dbdump.Exec, stateDir string, backups Backups) error {
 	copier, _ := backups.(DataCopier)
 	d := &dumpService{c: c, exec: exec, copier: copier, store: dbdump.Store{Dir: filepath.Join(stateDir, dumpDirName)}}
-	return r.Register(control.BackupDumpsCommand, changing(d.handle))
+	if err := r.Register(control.BackupDumpsCommand, changing(d.handle)); err != nil {
+		return err
+	}
+	return r.Register(control.BackupDumpsLastCommand, reading(d.handleLast))
 }
 
 func (d *dumpService) handle(ctx context.Context, raw json.RawMessage) (any, error) {

@@ -174,3 +174,21 @@ func (s Store) WriteResult(data []byte) error {
 	}
 	return root.Rename(tmp, ResultFile)
 }
+
+// maxResult bounds the result file read back.
+const maxResult = 4 << 20
+
+// ReadResult reads the result file of the last run; fs.ErrNotExist when no run has left one.
+func (s Store) ReadResult() ([]byte, error) {
+	dir, err := nofollow.Open(filepath.Dir(s.Dir), filepath.Base(s.Dir))
+	if err != nil {
+		return nil, err
+	}
+	defer dir.Close()
+	f, err := dir.OpenFile(ResultFile, os.O_RDONLY, 0)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	return io.ReadAll(io.LimitReader(f, maxResult))
+}

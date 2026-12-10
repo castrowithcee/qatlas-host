@@ -34,7 +34,7 @@ const (
 var (
 	volumeNameRe = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]*$`)
 	// backupPathRe and composePathRe find the field path the service names in a refusal.
-	backupPathRe  = regexp.MustCompile(`backup(?:\.(paths|volumes|command|retention\.keep|retention\.max_age_days))?(?:\[\d+\])?:`)
+	backupPathRe  = regexp.MustCompile(`backup(?:\.(paths|volumes|command|database|retention\.keep|retention\.max_age_days))?(?:\[\d+\])?:`)
 	composePathRe = regexp.MustCompile(`compose\.files(?:\[\d+\])?:`)
 )
 
@@ -138,6 +138,7 @@ func (m *Model) backupFormFor(res control.StackSettingsResult) tea.Cmd {
 		listField(pathEd, textFieldBackupPaths, textHintBackupPaths),
 		volumes,
 		listField(cmdEd, textFieldBackupCommand, textHintBackupCommand),
+		backupDatabaseField(cur.Database),
 		textField("keep", textFieldKeep, textHintKeep, keep),
 		textField("maxage", textFieldMaxAge, textHintMaxAge, maxAge),
 	})
@@ -178,7 +179,8 @@ func (m *Model) composeFormFor(res control.StackSettingsResult) tea.Cmd {
 type backupValues struct {
 	paths, volumes, command []string
 	keep, maxAge            int
-	off                     bool // the switch of the form is off
+	off                     bool   // the switch of the form is off
+	database                string // backup.database: "", command or stop
 }
 
 // backupValuesOf are the values the form shows for the settings; a section without a retention shows the
@@ -191,6 +193,7 @@ func backupValuesOf(s control.StackSettings) backupValues {
 			r.keep, r.maxAge = max(rt.Keep, 0), max(rt.MaxAgeDays, 0)
 		}
 		r.off = b.Enabled != nil && !*b.Enabled
+		r.database = b.Database
 	}
 	if r.keep == 0 && r.maxAge == 0 {
 		r.keep = defaultKeep
@@ -201,6 +204,9 @@ func backupValuesOf(s control.StackSettings) backupValues {
 // backupDoc is what the form shows of the backup, as the settings file names it.
 func backupDoc(r backupValues) any {
 	b := map[string]any{"enabled": !r.off}
+	if r.database != "" {
+		b["database"] = r.database
+	}
 	if r.off && r.empty() { // the section a switch-off alone saves
 		return map[string]any{"backup": b}
 	}
@@ -250,11 +256,11 @@ func positive(s string) (n int, ok bool) {
 // confirmation. Nothing is sent before its yes.
 func (m *Model) submitBackup(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	r := backupValues{paths: plainValues(f.lists["paths"].entries), command: plainValues(f.lists["command"].entries),
-		off: v["enabled"].Choice == choiceOff}
+		off: v["enabled"].Choice == choiceOff, database: databaseSetting(v["database"].Choice)}
 	for _, id := range v["volumes"].Selected {
 		r.volumes = append(r.volumes, string(id))
 	}
-	ps := m.backupListProblems(r)
+	ps := append(m.backupListProblems(r), m.databaseProblems(r)...)
 	var ok bool
 	if r.keep, ok = positive(v["keep"].Text); !ok {
 		ps = append(ps, m.bad("keep", textProblemKeep))
@@ -333,9 +339,7 @@ func currentSettings(ctx context.Context, b Backend, stack string) (control.Stac
 func backupEdit(r backupValues) settingsEdit {
 	return func(s *control.StackSettings) {
 		bk := &control.StackBackupSettings{Paths: r.paths, Volumes: r.volumes, Command: r.command}
-		if s.Backup != nil {
-			bk.Database = s.Backup.Database // the form does not show it, so it stays as it is
-		}
+		bk.Database = r.database
 		if r.off {
 			bk.Enabled = new(bool) // on stays unwritten: an absent switch means on
 		}
@@ -376,7 +380,7 @@ func (m *Model) settingsProblems(kind formKind, err error) (kittui.FormProblem, 
 		if sub == nil {
 			return kittui.FormProblem{}, false
 		}
-		field = map[string]kittui.FieldID{"": "paths", "paths": "paths", "volumes": "volumes", "command": "command",
+		field = map[string]kittui.FieldID{"": "paths", "paths": "paths", "volumes": "volumes", "command": "command", "database": "database",
 			"retention.keep": "keep", "retention.max_age_days": "maxage"}[sub[1]]
 	case formCheck:
 		return m.checkProblems(remote.Message, err)

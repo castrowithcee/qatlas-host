@@ -31,15 +31,26 @@ const backupDumpsLong = "dumps asks every deploy service of the host, the one of
 	"the state of qhost. The service of the regular backup runs this command as root before every backup; a dump that\n" +
 	"fails does not stop the backup, which then saves the files of that database as they are. The command needs\n" +
 	"root, lists every database with its state and ends with an error when a dump failed or a deploy service could\n" +
-	"not be asked."
+	"not be asked.\n\n" +
+	"dumps --last changes nothing and needs no root: it asks every deploy service how each of its stacks has its data\n" +
+	"saved consistently and what the last run did for it. way is dump (a database known by the image, dumped while it\n" +
+	"runs), command (the stack setting backup.database runs backup.command while the stack runs), stop (the setting\n" +
+	"stops the stack for a short while to copy its data; downtime_ms is how long the last copy took) or files (the\n" +
+	"backup saves the files as they are). state is saved, failed or skipped for the stack in the last run, empty when\n" +
+	"the last run did not touch it. It shows no dump content and no credential. 'qhost backup status' names the dumps\n" +
+	"that failed before the last backup."
 
-func newBackupDumpsCommand(program *cobracli.Program) *cobra.Command {
-	return &cobra.Command{
-		Use:   "dumps",
-		Short: "Dump the databases of the stacks of every deploy service now, without stopping them (needs root)",
+func newBackupDumpsCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
+	var last bool
+	cmd := &cobra.Command{
+		Use:   "dumps [--last]",
+		Short: "Dump the databases of the stacks of every deploy service now, without stopping them (needs root); --last shows how each stack is saved",
 		Long:  backupDumpsLong,
 		Args:  cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
+			if last {
+				return showLastDumps(c, program, state)
+			}
 			if err := requireRoot("backup dumps"); err != nil {
 				return err
 			}
@@ -63,6 +74,8 @@ func newBackupDumpsCommand(program *cobracli.Program) *cobra.Command {
 			return nil
 		},
 	}
+	cmd.Flags().BoolVar(&last, "last", false, "only show how each stack is saved and what the last run did; reads only, needs no root")
+	return cmd
 }
 
 // dumpRows lists every dump of every deploy service that answered and names what failed: a dump as stack/service

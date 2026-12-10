@@ -57,3 +57,43 @@ type DumpInfo struct {
 	// Error is why a dump failed or was skipped.
 	Error string `json:"error,omitempty"`
 }
+
+// BackupDumpsLastCommand reads how each stack of the deploy service has its data saved consistently and what the
+// last run of BackupDumpsCommand did for it. It takes no arguments, answers BackupDumpsLastResult, changes nothing
+// and shows no content of a dump and no credential.
+const BackupDumpsLastCommand = "backup.dumps.last"
+
+// The ways a stack has its data saved consistently by the regular backup.
+const (
+	// DumpWayDump: qhost dumps the database it knows by the image of the container, while the stack runs.
+	DumpWayDump = "dump"
+	// DumpWayCommand: the stack setting backup.database runs backup.command while the stack runs.
+	DumpWayCommand = "command"
+	// DumpWayStop: the stack setting backup.database stops the stack for a short while to copy its data.
+	DumpWayStop = "stop"
+	// DumpWayFiles: the backup saves the files as they are.
+	DumpWayFiles = "files"
+)
+
+// BackupDumpsLastResult answers BackupDumpsLastCommand. Finished is the end of the last run, zero when none left a
+// result.
+type BackupDumpsLastResult struct {
+	Finished time.Time        `json:"finished"`
+	Stacks   []DumpStackState `json:"stacks"`
+}
+
+// DumpStackState is the way of one stack and the state of its last run.
+type DumpStackState struct {
+	Stack string `json:"stack"`
+	// Way is one of the DumpWay values: the stack setting wins over the database known by the image.
+	Way string `json:"way"`
+	// Kinds are the databases known by the images of the running and stopped containers of the stack.
+	Kinds []string `json:"kinds,omitempty"`
+	// State is the worst state of the stack in the last run (failed, then skipped, then saved); empty when that run
+	// did not touch the stack.
+	State string `json:"state,omitempty"`
+	// DowntimeMillis is how long the last copy stood the stack still.
+	DowntimeMillis int64 `json:"downtime_ms,omitempty"`
+	// Error is the first error of the last run for the stack.
+	Error string `json:"error,omitempty"`
+}

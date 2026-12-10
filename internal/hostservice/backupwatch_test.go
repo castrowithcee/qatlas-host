@@ -94,6 +94,18 @@ func TestBackupWatchReportsAFailedDumpOfTheRunEvenWhenTheBackupSucceeded(t *test
 	}
 }
 
+func TestBackupViewNamesTheStacksWhoseDumpFailedBeforeTheRun(t *testing.T) {
+	r := newBackupRig(t)
+	w := r.watch()
+	w.cfg.DumpsPath = filepath.Join(r.dir, "dumps")
+	end := r.now.Add(-time.Hour)
+	r.dumps(t, end.Add(-30*time.Second))
+	r.result(t, end, "success", "", "")
+	if got := w.view().Last; got == nil || len(got.DumpsFailed) != 1 || got.DumpsFailed[0] != "shop/db" {
+		t.Fatalf("last %+v", got)
+	}
+}
+
 func TestBackupWatchIgnoresTheDumpsOfAnotherRunAndOfAHostWithoutThem(t *testing.T) {
 	r, ctx := newBackupRig(t), context.Background()
 	w := r.watch()

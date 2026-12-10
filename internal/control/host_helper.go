@@ -67,6 +67,9 @@ type HostBackupRun struct {
 	Error         string    `json:"error,omitempty"`
 	Bytes         int64     `json:"bytes,omitempty"`
 	Added         int64     `json:"added,omitempty"`
+	// DumpsFailed names the databases or stacks, as stack/service, whose dump failed before the run; the run saved
+	// their files as they are. Cut and printable.
+	DumpsFailed []string `json:"dumps_failed,omitempty"`
 }
 
 // HostBackupSnapshot is one snapshot of the regular backup; Bytes and Added are 0 when restic did not report them.

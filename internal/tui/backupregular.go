@@ -197,8 +197,12 @@ func (m *Model) lastRunLines(width int) []string {
 		took = formatDuration(time.Duration(last.Seconds) * time.Second)
 	}
 	at := m.alertTime(last.Finished)
+	var dumps []string
+	if len(last.DumpsFailed) > 0 {
+		dumps = m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textBkrDumpsFailed, strings.Join(last.DumpsFailed, ", ")), width)
+	}
 	if last.OK {
-		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrLastOK, at, took, sizeCell(last.Bytes), sizeCell(last.Added)), width)
+		return append(m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textBkrLastOK, at, took, sizeCell(last.Bytes), sizeCell(last.Added)), width), dumps...)
 	}
 	step := last.FailedStep
 	if step == "" {
@@ -208,7 +212,7 @@ func (m *Model) lastRunLines(width int) []string {
 	if last.Error != "" {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textBkrLastError, last.Error), width)...)
 	}
-	return out
+	return append(out, dumps...)
 }
 
 // regularSnapshotHead is the line above the list: how old the list is, why it was not refreshed and how many are left out.

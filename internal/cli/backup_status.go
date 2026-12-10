@@ -26,7 +26,8 @@ func newBackupReadCommands(program *cobracli.Program, state *notRunning) []*cobr
 		Long: "status asks the host service for the regular backup and changes nothing. It shows whether the backup is switched\n" +
 			"on, its target, the time and weekdays of the backup place of the schedule and, from the result the last run left\n" +
 			"in " + backuprun.ResultPath + ", when it ended, how long it took, how much it read, how much of that was new\n" +
-			"data and, for a run that failed, the step that failed and the end of its error text. notice says what the\n" +
+			"data and, for a run that failed, the step that failed and the end of its error text. last_dumps_failed names the\n" +
+			"databases whose dump failed before the run ('qhost backup dumps'); the run saved their files as they are. notice says what the\n" +
 			"Overview warns about while the backup is on: missing (no usable result yet), failed (the last run did not end\n" +
 			"well) or stale (the last result is older than the longest gap between two days of the backup place plus one\n" +
 			"day). Root and administrators in the group qhost may read; run it without sudo.",
@@ -107,6 +108,7 @@ func backupStatusFields(res control.HostBackupResult, place string) []output.Fie
 	f("last_new_data", sizeOrEmpty(last.Added))
 	f("last_failed_step", last.FailedStep)
 	f("last_error", last.Error)
+	f("last_dumps_failed", strings.Join(last.DumpsFailed, ", "))
 	f("snapshots_error", res.SnapshotsError)
 	return fields
 }

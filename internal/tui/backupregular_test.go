@@ -171,3 +171,12 @@ func goldenRegular(t *testing.T, prefix string, res control.HostBackupResult, ke
 		}
 	}
 }
+
+func TestRegularBackupPageNamesTheStacksWhoseDumpFailed(t *testing.T) {
+	res := regularOn()
+	res.Last.DumpsFailed = []string{"shop/db", "wiki"}
+	m, _ := regularModel(t, i18n.English, wideWidth, 40, res)
+	if screen := flat(m.render()); !strings.Contains(screen, "No dump of: shop/db, wiki") {
+		t.Fatalf("the page does not name the failed dumps:\n%s", screen)
+	}
+}

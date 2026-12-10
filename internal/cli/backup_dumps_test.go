@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
@@ -60,5 +61,28 @@ func TestBackupDumpsNeedsRoot(t *testing.T) {
 	useHostFixture(t, 1000)
 	if code, _, stderr := run(t, "backup", "dumps"); code == 0 || !strings.Contains(stderr, "root") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
+	}
+}
+
+func TestBackupDumpsLastShowsTheWayOfEachStackWithoutRoot(t *testing.T) {
+	useHostFixture(t, 1000)
+	d := useFolderHost(t)
+	eps := engineHost(t, d, "alice")
+	at := time.Date(2026, 3, 1, 3, 0, 0, 0, time.UTC)
+	startFakeService(t, fakeHandlers{control.BackupDumpsLastCommand: func(json.RawMessage) any {
+		return control.BackupDumpsLastResult{Finished: at, Stacks: []control.DumpStackState{
+			{Stack: "demo-stack", Way: control.DumpWayDump, Kinds: []string{"postgresql"}, State: control.DumpSaved}}}
+	}})
+	serveFake(t, eps["alice"], fakeHandlers{control.BackupDumpsLastCommand: func(json.RawMessage) any {
+		return control.BackupDumpsLastResult{Stacks: []control.DumpStackState{{Stack: "shop", Way: control.DumpWayStop}}}
+	}})
+	code, out, errOut := run(t, "backup", "dumps", "--last", "--output", "json")
+	if code != 0 || errOut != "" {
+		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+	for _, want := range []string{`"way":"dump"`, `"databases":"postgresql"`, `"last_run":"2026-03-01T03:00:00Z"`, `"engine":"rootless:alice"`, `"way":"stop"`} {
+		if !strings.Contains(out, want) {
+			t.Errorf("the output lacks %s:\n%s", want, out)
+		}
 	}
 }

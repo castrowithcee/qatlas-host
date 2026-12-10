@@ -226,6 +226,7 @@ func (w *backupWatch) view() control.HostBackupResult {
 		if r.Summary != nil {
 			run.Bytes, run.Added = r.Summary.TotalBytesProcessed, r.Summary.DataAdded
 		}
+		run.DumpsFailed = w.failedDumps(r)
 		res.Last = run
 		res.SnapshotsError = backupText(r.SnapshotsError, maxBackupText)
 	}

@@ -56,7 +56,7 @@ func newBackupRegularCommands(program *cobracli.Program, state *notRunning, secr
 			"the background; its result appears in " + backuprun.ResultPath + ". The regular backup must be switched on.",
 		Args: cobra.NoArgs,
 	}, func([]string) ([]string, error) { return []string{hostchange.ActionBackupRun}, nil })
-	return append([]*cobra.Command{enable, disable, run, newBackupSettingsCommand(program, secrets), newBackupDumpsCommand(program)},
+	return append([]*cobra.Command{enable, disable, run, newBackupSettingsCommand(program, secrets), newBackupDumpsCommand(program, state)},
 		newBackupReadCommands(program, state)...)
 }
 
