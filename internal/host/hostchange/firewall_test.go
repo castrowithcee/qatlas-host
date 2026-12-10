@@ -25,6 +25,7 @@ type fwWorld struct {
 	sshPorts  []int
 	sshErr    error
 	ufwBroken bool // ufw commands fail
+	failWrite bool // the next write of a file fails, once
 	// containers plays iptables and Docker for the firewall for containers (firewall_containers_test.go).
 	containers containerWorld
 }
@@ -35,6 +36,10 @@ func (w *fwWorld) Run(_ context.Context, c Command) ([]byte, error) {
 	w.calls = append(w.calls, c.Display())
 	if out, done, err := w.runContainers(c); done {
 		return out, err
+	}
+	if c.Builtin && w.failWrite {
+		w.failWrite = false
+		return nil, errors.New("demo write failure")
 	}
 	if c.Builtin {
 		return nil, runFileStep(c, fileOps{
@@ -302,6 +307,37 @@ func TestFirewallUndoOfOpenClosesAndRewritesTheList(t *testing.T) {
 	got := w.list(t)
 	if len(got) != 2 || got[0].Port != 2222 || got[1].Port != 9090 {
 		t.Errorf("list %+v", got)
+	}
+}
+
+func TestFirewallFailedUndoReportsAndChangesNothingElse(t *testing.T) {
+	for _, action := range []string{ActionFirewallOpen, ActionFirewallClose} {
+		w, r := newFirewallFixture(t, "ufw")
+		args := []string{"8080", "tcp", "demo shop"}
+		if action == ActionFirewallClose {
+			if _, err := r.Apply(t.Context(), ActionFirewallOpen, args, nil); err != nil {
+				t.Fatal(err)
+			}
+			args = args[:2]
+		}
+		res, err := r.Apply(t.Context(), action, args, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		entry := res.Entry.ID
+		w.failWrite = true
+		list, _ := os.ReadFile(w.path(hostfirewall.PortsFile))
+		w.calls = nil
+		u, err := r.Undo(t.Context(), entry)
+		if err != nil || u.Entry.Result != ResultFailed || u.Entry.Restored {
+			t.Fatalf("%s: %v result %q restored %v error %q", action, err, u.Entry.Result, u.Entry.Restored, u.Entry.Error)
+		}
+		if got, _ := os.ReadFile(w.path(hostfirewall.PortsFile)); string(got) != string(list) {
+			t.Errorf("%s: the list changed:\n%s\nwas\n%s", action, got, list)
+		}
+		if len(w.calls) != 2 {
+			t.Errorf("%s: calls after the failed write: %v", action, w.calls)
+		}
 	}
 }
 

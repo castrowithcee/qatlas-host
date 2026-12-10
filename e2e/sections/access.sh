@@ -250,6 +250,61 @@ scenario_firewall_open() {
 	log "scenario: firewall.open put $fwp_port in ufw with its reason as the comment and in the list, the SSH port stayed open, and the closing and the undo restored both"
 }
 
+# fwr_taken_back succeeds when the deadline reverts of both ports are done: ufw no longer lists the port $1, lists the
+# port $2 again, and the orders of the changes $3 and $4 are gone.
+fwr_taken_back() {
+	docker exec "$host" sh -c "! ufw status | grep -qF '$1/tcp' && ufw status | grep -qF '$2/tcp' &&
+		! test -e /etc/systemd/system/qhost-revert-$3.timer && ! test -e /etc/systemd/system/qhost-revert-$4.timer"
+}
+
+# scenario_firewall_revert proves that the deadline revert reaches the firewall of the host: a port opened with a
+# deadline is closed again in ufw, and a port closed with a deadline is open again with its reason, with the list of
+# open ports as before and the revert services ended without an error. Both deadlines run side by side, so the wait is
+# one. The units, the rules and the list are put back before anything is checked.
+scenario_firewall_revert() {
+	step 'ufw is on, and a port opened and a port closed with a deadline of a minute are taken back at the deadline'
+	fwr_a=18085 fwr_b=18086 fwr_reason='e2e revert port'
+	fwp_restore
+	docker exec "$host" ufw --force enable >/dev/null 2>&1 || { fwp_restore; fail 'ufw could not be turned on on the simulated host'; }
+	fwr_rc=0
+	a_out=$(as_admin "sudo qhost --output json host apply firewall.open $fwr_a tcp 'e2e deadline port' --revert-after 1m --confirm 2>&1") || fwr_rc=$?
+	as_admin "sudo qhost host apply firewall.open $fwr_b tcp '$fwr_reason' --confirm" >/dev/null 2>&1 || fwr_rc=$?
+	b_out=$(as_admin "sudo qhost --output json host apply firewall.close $fwr_b tcp --revert-after 1m --confirm 2>&1") || fwr_rc=$?
+	fwr_a_id=$(json_value "$(printf '%s' "$a_out" | tr -d ' \n')" journal_id)
+	fwr_b_id=$(json_value "$(printf '%s' "$b_out" | tr -d ' \n')" journal_id)
+	status_before=$(docker exec "$host" ufw status 2>&1)
+	[ "$fwr_rc" -eq 0 ] && [ -n "$fwr_a_id" ] && [ -n "$fwr_b_id" ] || { fwp_restore; fail "the changes with a deadline were not made: $a_out $b_out"; }
+	wait_for 'the deadline reverts to reach ufw' 90 fwr_taken_back "$fwr_a" "$fwr_b" "$fwr_a_id" "$fwr_b_id"
+	status_after=$(docker exec "$host" ufw status 2>&1)
+	list_after=$(docker exec "$host" cat /etc/qhost-deploy/firewall-ports.json 2>&1)
+	units_a=$(docker exec "$host" journalctl -u "qhost-revert-$fwr_a_id.service" --no-pager -o cat 2>&1)
+	units_b=$(docker exec "$host" journalctl -u "qhost-revert-$fwr_b_id.service" --no-pager -o cat 2>&1)
+	failed=$(docker exec "$host" systemctl list-units --failed --plain --no-legend 'qhost-revert-*' 2>&1)
+	journal_out=$(as_admin 'sudo qhost --output json host journal 2>&1')
+	docker exec "$host" sh -c "systemctl stop qhost-revert-$fwr_a_id.timer qhost-revert-$fwr_b_id.timer >/dev/null 2>&1
+		rm -f /etc/systemd/system/qhost-revert-$fwr_a_id.* /etc/systemd/system/qhost-revert-$fwr_b_id.* \
+			/etc/systemd/system/timers.target.wants/qhost-revert-$fwr_a_id.timer /etc/systemd/system/timers.target.wants/qhost-revert-$fwr_b_id.timer
+		systemctl daemon-reload; systemctl reset-failed 'qhost-revert-*' >/dev/null 2>&1; true"
+	fwp_restore
+
+	printf '%s' "$status_before" | grep -qF "$fwr_a/tcp" && ! printf '%s' "$status_before" | grep -qF "$fwr_b/tcp" ||
+		fail "ufw does not show the opened port and the closed port before the deadline: $status_before"
+	printf '%s' "$status_after" | grep -F "$fwr_b/tcp" | grep -qF "$fwr_reason" || fail "the take-back of the closing did not bring the rule back with its reason: $status_after"
+	printf '%s' "$list_after" | jq -e --argjson a "$fwr_a" --argjson b "$fwr_b" --arg r "$fwr_reason" \
+		'([.ports[] | select(.port == $a)] | length == 0) and ([.ports[] | select(.port == $b and .reason == $r)] | length == 1)' >/dev/null ||
+		fail "the list of open ports is not the one before the changes with a deadline: $list_after"
+	for u in "$units_a" "$units_b"; do
+		printf '%s' "$u" | grep -Eq 'Deactivated successfully|Succeeded' && ! printf '%s' "$u" | grep -q 'Failed with result' ||
+			fail "a revert service did not end successfully: $u"
+	done
+	[ -z "$failed" ] || fail "a revert service is in the failed state: $failed"
+	for id in "$fwr_a_id" "$fwr_b_id"; do
+		printf '%s' "$journal_out" | jq -e --arg id "$id" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null ||
+			fail "the journal does not show $id as undone: $journal_out"
+	done
+	log "scenario: the deadline reverts closed $fwr_a in ufw and opened $fwr_b again with its reason, the list is as before, the services ended without an error"
+}
+
 # fwc_reach is true when a TCP connection to port $1 of the simulated host succeeds from the client container, a
 # container of the test network outside the simulated host, so the packets pass the chains of the host like those of
 # the internet.
