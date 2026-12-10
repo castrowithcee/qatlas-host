@@ -20,6 +20,14 @@ const (
 	DumpSkipped = "skipped"
 )
 
+// The kinds of a dump besides the databases by image: what the stack setting backup.database makes the run do for a
+// stack whose database qhost does not know. DumpKindCommand is the output of backup.command, run while the stack
+// runs; DumpKindCopy is a copy of the data of the stack made while it stood still for DowntimeMillis.
+const (
+	DumpKindCommand = "command"
+	DumpKindCopy    = "copy"
+)
+
 // BackupDumpsResult answers BackupDumpsCommand. The service also keeps it, with a format number, as the file
 // result.json in the folder of the dumps.
 type BackupDumpsResult struct {
@@ -37,12 +45,15 @@ type DumpInfo struct {
 	// Service is the Compose service of the container.
 	Service   string `json:"service"`
 	Container string `json:"container"`
-	// Kind is the database by the image: postgresql, mariadb, mysql, mongodb or redis.
+	// Kind is the database by the image: postgresql, mariadb, mysql, mongodb or redis; or DumpKindCommand or
+	// DumpKindCopy for a stack that asks for one by backup.database, which have no Service and Container.
 	Kind  string `json:"kind"`
 	State string `json:"state"`
-	// File and Size are the dump of a saved one.
+	// File and Size are the dump of a saved one; of a copy File is the folder of the stack and Size the sum.
 	File string `json:"file,omitempty"`
 	Size int64  `json:"size,omitempty"`
+	// DowntimeMillis is how long the stack stood still for a copy; zero when it did not run.
+	DowntimeMillis int64 `json:"downtime_ms,omitempty"`
 	// Error is why a dump failed or was skipped.
 	Error string `json:"error,omitempty"`
 }

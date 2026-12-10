@@ -52,3 +52,16 @@ func TestBackupMessagesNameTargetStepSizeAndError(t *testing.T) {
 		t.Fatalf("%+v", m)
 	}
 }
+
+func TestBackupMessageOfARunWithFailedDumpsNamesThemAndWhatTheBackupDid(t *testing.T) {
+	at := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	m := Message(Event{Type: EventBackupFailed, Time: at, Backup: &BackupInfo{Target: "disk", FailedStep: FailedStepDumps, DumpsFailed: []string{"shop/db", "blog/cache"}}})
+	for _, want := range []string{"ran, but not every database was dumped", "No dump of: shop/db, blog/cache", "files of these databases as they are"} {
+		if !strings.Contains(m.Text, want) {
+			t.Errorf("the text lacks %q:\n%s", want, m.Text)
+		}
+	}
+	if strings.Contains(m.Text, "Failed step") || !strings.Contains(string(m.JSON), `"dumps_failed":["shop/db","blog/cache"]`) {
+		t.Fatalf("%s\n%s", m.Text, m.JSON)
+	}
+}

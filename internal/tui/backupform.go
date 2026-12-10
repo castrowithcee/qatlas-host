@@ -333,6 +333,9 @@ func currentSettings(ctx context.Context, b Backend, stack string) (control.Stac
 func backupEdit(r backupValues) settingsEdit {
 	return func(s *control.StackSettings) {
 		bk := &control.StackBackupSettings{Paths: r.paths, Volumes: r.volumes, Command: r.command}
+		if s.Backup != nil {
+			bk.Database = s.Backup.Database // the form does not show it, so it stays as it is
+		}
 		if r.off {
 			bk.Enabled = new(bool) // on stays unwritten: an absent switch means on
 		}

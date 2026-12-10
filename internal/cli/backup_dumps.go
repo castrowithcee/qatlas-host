@@ -1,7 +1,9 @@
 package cli
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"strings"
 	"time"
 
@@ -12,7 +14,11 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 )
+
+// dumpsSummaryPath is where the run leaves its summary for the host service; tests point it elsewhere.
+var dumpsSummaryPath = backuprun.DumpsPath
 
 const backupDumpsLong = "dumps asks every deploy service of the host, the one of the system engine and the instance of each rootless\n" +
 	"engine, to dump the databases of its stacks now, while they run. A deploy service knows a database by the image\n" +
@@ -44,6 +50,7 @@ func newBackupDumpsCommand(program *cobracli.Program) *cobra.Command {
 			replies := askEach[control.BackupDumpsResult](c.Context(), control.BackupDumpsTimeout+time.Minute, targets,
 				control.BackupDumpsCommand, nil)
 			rows, failed := dumpRows(c, replies)
+			writeDumpsSummary(c, replies)
 			if err := output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
 				Columns: []string{"engine", "stack", "service", "kind", "state", "size", "file", "error"}, Rows: rows}); err != nil {
 				return err
@@ -73,9 +80,28 @@ func dumpRows(c *cobra.Command, replies []engineReply[control.BackupDumpsResult]
 			rows = append(rows, output.Row{"engine": r.target.id(), "stack": d.Stack, "service": d.Service, "kind": d.Kind,
 				"state": d.State, "size": d.Size, "file": d.File, "error": d.Error})
 			if d.State == control.DumpFailed {
-				failed = append(failed, d.Stack+"/"+d.Service+" ("+r.target.id()+")")
+				failed = append(failed, strings.TrimSuffix(d.Stack+"/"+d.Service, "/")+" ("+r.target.id()+")")
 			}
 		}
 	}
 	return rows, failed
+}
+
+// writeDumpsSummary leaves the host service, which cannot read what the deploy services keep, what failed: stack,
+// service, kind and state of each entry, never a text of a container. A summary that cannot be written is a
+// warning, since the backup runs on either way; a host without the state folder of the backup has none to tell.
+func writeDumpsSummary(c *cobra.Command, replies []engineReply[control.BackupDumpsResult]) {
+	sum := backuprun.Dumps{Finished: time.Now().UTC(), Entries: []backuprun.DumpEntry{}}
+	for _, r := range replies {
+		if r.err != nil {
+			sum.Entries = append(sum.Entries, backuprun.DumpEntry{Engine: r.target.id(), State: backuprun.DumpUnreachable})
+			continue
+		}
+		for _, d := range r.value.Dumps {
+			sum.Entries = append(sum.Entries, backuprun.DumpEntry{Engine: r.target.id(), Stack: d.Stack, Service: d.Service, Kind: d.Kind, State: d.State})
+		}
+	}
+	if err := backuprun.WriteDumps(dumpsSummaryPath, sum); err != nil && !errors.Is(err, fs.ErrNotExist) {
+		_, _ = fmt.Fprintf(c.ErrOrStderr(), "warning: the summary of the dumps could not be written (%s); the host service cannot report failed dumps\n", briefReason(err))
+	}
 }

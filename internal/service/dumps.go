@@ -10,8 +10,10 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/docker"
 
+	"github.com/castrowithcee/qatlas-host/internal/backup"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/dbdump"
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 // dumpDirName is the folder of the dumps in the state folder; the regular backup saves the state folder.
@@ -28,13 +30,24 @@ type dumpService struct {
 	c     *containerService
 	exec  dbdump.Exec
 	store dbdump.Store
+	// copier makes the command and the copy of backup.database; nil leaves those stacks failed.
+	copier DataCopier
 	// running lets one run at a time dump, a second is refused as busy.
 	running sync.Mutex
 }
 
+// DataCopier is what the dumps ask of the backups for a stack with backup.database; *backup.Manager implements it.
+type DataCopier interface {
+	RunCommand(ctx context.Context, st stacks.Stack, log backup.Logger, w io.Writer) error
+	CopyStopped(ctx context.Context, st stacks.Stack, log backup.Logger, save backup.Saver) (time.Duration, error)
+}
+
+var _ DataCopier = (*backup.Manager)(nil)
+
 // registerDumpCommand registers backup.dumps. A service without exec answers that dumps are not available.
-func registerDumpCommand(r *control.Registry, c *containerService, exec dbdump.Exec, stateDir string) error {
-	d := &dumpService{c: c, exec: exec, store: dbdump.Store{Dir: filepath.Join(stateDir, dumpDirName)}}
+func registerDumpCommand(r *control.Registry, c *containerService, exec dbdump.Exec, stateDir string, backups Backups) error {
+	copier, _ := backups.(DataCopier)
+	d := &dumpService{c: c, exec: exec, copier: copier, store: dbdump.Store{Dir: filepath.Join(stateDir, dumpDirName)}}
 	return r.Register(control.BackupDumpsCommand, changing(d.handle))
 }
 
@@ -70,6 +83,7 @@ func (d *dumpService) handle(ctx context.Context, raw json.RawMessage) (any, err
 		}
 		res.Dumps = append(res.Dumps, info)
 	}
+	res.Dumps = append(res.Dumps, d.settingDumps(ctx, keep)...)
 	if err := d.store.Keep(keep); err != nil {
 		d.c.log.Warn("older dumps could not be removed", "error", err)
 	}

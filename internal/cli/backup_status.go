@@ -129,7 +129,7 @@ func durationText(seconds int64) string {
 // gap between two days of the backup place of the schedule and a day more.
 func hostBackupConfig() *hostservice.BackupConfig {
 	return &hostservice.BackupConfig{ResultPath: backuprun.ResultPath, SnapshotsPath: backuprun.SnapshotsPath,
-		ServicePath: backuprun.ServicePath, SettingsPath: backuprun.SettingsPath,
+		ServicePath: backuprun.ServicePath, SettingsPath: backuprun.SettingsPath, DumpsPath: backuprun.DumpsPath,
 		StaleAfter: func() (time.Duration, error) {
 			s, _, err := schedule.Read(schedulePaths())
 			if err != nil {

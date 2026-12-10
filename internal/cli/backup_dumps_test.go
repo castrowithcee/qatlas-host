@@ -2,10 +2,13 @@ package cli
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 )
 
 func dumpsAnswer(dumps ...control.DumpInfo) fakeHandlers {
@@ -15,17 +18,27 @@ func dumpsAnswer(dumps ...control.DumpInfo) fakeHandlers {
 func TestBackupDumpsAsksEveryDeployServiceAndFailsWhenADumpFailed(t *testing.T) {
 	useHostFixture(t, 0)
 	d := useFolderHost(t)
+	summary := filepath.Join(t.TempDir(), "dumps")
+	t.Cleanup(func(old string) func() { return func() { dumpsSummaryPath = old } }(dumpsSummaryPath))
+	dumpsSummaryPath = summary
 	eps := engineHost(t, d, "alice")
 	startFakeService(t, dumpsAnswer(control.DumpInfo{Stack: "demo-stack", Service: "db", Kind: "postgresql", State: control.DumpSaved,
 		File: "/var/lib/qhost-deploy/dumps/demo-stack/db.sql", Size: 7}))
 	serveFake(t, eps["alice"], dumpsAnswer(control.DumpInfo{Stack: "shop", Service: "db", Kind: "mariadb", State: control.DumpFailed,
-		Error: "access denied"}))
+		Error: "access denied: password hunter2"}))
 
 	code, stdout, stderr := run(t, "backup", "dumps", "--output", "json")
 	if code == 0 || !strings.Contains(stderr, "shop/db (rootless:alice)") || strings.Contains(stderr, "demo-stack/db") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
-	for _, want := range []string{`"engine":"system"`, `"file":"/var/lib/qhost-deploy/dumps/demo-stack/db.sql"`, `"engine":"rootless:alice"`, `"error":"access denied"`} {
+	sum, ok, err := backuprun.ReadDumps(summary)
+	if err != nil || !ok || len(sum.Entries) != 2 || len(sum.Failed()) != 1 || sum.Failed()[0].Stack != "shop" {
+		t.Fatalf("summary %+v, %v, %v", sum, ok, err)
+	}
+	if raw, _ := os.ReadFile(summary); strings.Contains(string(raw), "hunter2") || strings.Contains(string(raw), "denied") {
+		t.Fatalf("the summary holds the text of the error: %s", raw)
+	}
+	for _, want := range []string{`"engine":"system"`, `"file":"/var/lib/qhost-deploy/dumps/demo-stack/db.sql"`, `"engine":"rootless:alice"`, `"error":"access denied: password hunter2"`} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("the output lacks %s:\n%s", want, stdout)
 		}

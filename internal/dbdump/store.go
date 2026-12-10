@@ -50,8 +50,16 @@ func (s Store) open() (*nofollow.Dir, error) {
 // the dump before only once write succeeded. A failed write leaves no dump of the service, so the store never
 // passes an older dump off as the last one. It answers the path and the size of the dump.
 func (s Store) Save(stack, service string, k Kind, write func(io.Writer) error) (string, int64, error) {
-	if !stackName.MatchString(stack) || !ValidService(service) {
+	if !ValidService(service) {
 		return "", 0, errors.New("the stack or service name cannot name a file of the store")
+	}
+	return s.SaveFile(stack, FileName(service, k), write)
+}
+
+// SaveFile is Save for a file called name in the folder of stack, such as the output of the command of a stack.
+func (s Store) SaveFile(stack, name string, write func(io.Writer) error) (string, int64, error) {
+	if !stackName.MatchString(stack) || !ValidService(name) {
+		return "", 0, errors.New("the stack or file name cannot name a file of the store")
 	}
 	root, err := s.open()
 	if err != nil {
@@ -63,7 +71,6 @@ func (s Store) Save(stack, service string, k Kind, write func(io.Writer) error) 
 		return "", 0, err
 	}
 	defer dir.Close()
-	name := FileName(service, k)
 	if err := dir.Remove(name); err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return "", 0, err
 	}

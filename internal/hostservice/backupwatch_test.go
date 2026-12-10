@@ -69,6 +69,48 @@ func TestBackupWatchReportsEachResultOnceAlsoAfterARestart(t *testing.T) {
 	}
 }
 
+// dumps writes the summary of the dumps that ended at the given time with one failed and one saved database.
+func (r *backupRig) dumps(t *testing.T, finished time.Time) {
+	t.Helper()
+	text := `{"format":1,"finished":"` + finished.Format(time.RFC3339) + `","entries":[` +
+		`{"engine":"system","stack":"shop","service":"db","kind":"postgresql","state":"failed"},` +
+		`{"engine":"system","stack":"blog","service":"db","kind":"mariadb","state":"saved"}]}`
+	if err := os.WriteFile(filepath.Join(r.dir, "dumps"), []byte(text), 0o600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestBackupWatchReportsAFailedDumpOfTheRunEvenWhenTheBackupSucceeded(t *testing.T) {
+	r, ctx := newBackupRig(t), context.Background()
+	w := r.watch()
+	w.cfg.DumpsPath = filepath.Join(r.dir, "dumps")
+	end := r.now.Add(-time.Hour)
+	r.dumps(t, end.Add(-30*time.Second))
+	r.result(t, end, "success", "", "")
+	w.look(ctx)
+	if len(r.sent) != 1 || r.sent[0].Type != notifier.EventBackupFailed || r.sent[0].Backup.FailedStep != notifier.FailedStepDumps ||
+		len(r.sent[0].Backup.DumpsFailed) != 1 || r.sent[0].Backup.DumpsFailed[0] != "shop/db" {
+		t.Fatalf("sent %+v", r.sent)
+	}
+}
+
+func TestBackupWatchIgnoresTheDumpsOfAnotherRunAndOfAHostWithoutThem(t *testing.T) {
+	r, ctx := newBackupRig(t), context.Background()
+	w := r.watch()
+	w.cfg.DumpsPath = filepath.Join(r.dir, "dumps")
+	end := r.now.Add(-time.Hour)
+	r.dumps(t, end.Add(-2*time.Hour)) // before the start of the run: the summary of an earlier one
+	r.result(t, end, "success", "", "")
+	w.look(ctx)
+	r2 := r.watch() // no DumpsPath: a host that does not know the summary
+	r.result(t, end.Add(time.Minute), "success", "", "")
+	r.dumps(t, end.Add(30*time.Second))
+	r2.look(ctx)
+	if len(r.sent) != 2 || r.sent[0].Type != notifier.EventBackupDone || r.sent[1].Type != notifier.EventBackupDone {
+		t.Fatalf("sent %+v", r.sent)
+	}
+}
+
 func TestBackupWatchLeavesAnOldResultWithoutARecordAsHistory(t *testing.T) {
 	r, ctx := newBackupRig(t), context.Background()
 	r.result(t, r.now.Add(-3*24*time.Hour), "exit-code", "backup", "old")
