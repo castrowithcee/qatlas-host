@@ -8,8 +8,9 @@
 # port is left to scenario_ssh_port. Part 2 of the setup is proven twice: skipping every optional step puts each on the
 # closing list with its way, and the second start as root then runs it whole: the firewall (ufw on with SSH open, the
 # login still works, a new login of the administrator confirms it), the automatic updates, fail2ban from the local
-# package source and a purpose area, after which nothing is left open. The host is put back as found: the lock, the
-# hardening and every step of part 2 are undone through the journal (the area file is removed), the administrator is
+# package source, after which only the port is left open. The purpose areas are not offered, since the deploy service
+# of the section install counts as their choice (the step has unit tests). The host is put back as found: the lock, the
+# hardening and every step of part 2 are undone through the journal, the administrator is
 # deleted with its home, and the password and keys of root are as before. The password of
 # the new administrator is a pending change at its first login, which the section checks and then clears with chage,
 # because the change itself is a dialog of PAM outside what this section proves.
@@ -131,8 +132,6 @@ hs_fw_confirmed() {
 hs_part_two() {
 	step 'part 2 as root: ufw goes on with SSH open and waits for a new login, which keeps the login of the key working'
 	[ "$(docker exec "$host" ufw status | head -n 1)" = 'Status: inactive' ] || fail 'ufw is not off before part 2'
-	hs_areas_was=
-	if docker exec "$host" test -e /etc/qhost/areas.json; then fail 'the purpose areas have a choice already'; fi
 	hs_recipes_was=
 	if docker exec "$host" test -e /etc/qhost/recipes.json; then hs_recipes_was=yes; fi
 	f2b_known >"$work/fail2ban-packages" # the baseline that f2b_purge reads
@@ -178,20 +177,13 @@ hs_part_two() {
 	tui_send Enter
 	[ "$(docker exec "$host" systemctl is-active fail2ban)" = active ] || fail 'fail2ban does not run after the step'
 
-	step 'it asks for the purpose areas, and the closing list names nothing open'
-	hs_offer 'Choose the parts of qhost'
-	tui_send Enter
-	tui_wait 'Tick what this host uses' 15
-	tui_send Right
-	tui_send Space
-	tui_send F2
-	tui_wait 'Change the parts of qhost?' 10
-	tui_has 'Show Control' || fail "the question does not show Control: $(tui_screen)"
-	tui_send y
-	tui_wait 'Nothing is left to change' 30
-	if tui_has 'Still open:'; then fail "the closing list names open steps: $(tui_screen)"; fi
+	step 'the closing list names only the port, which scenario_ssh_port covers, and points to backups and the VPN'
+	tui_wait 'Still open:' 30
+	tui_has 'SSH port: Security > SSH' || fail "the closing list does not name the port: $(tui_screen)"
+	for hs_way in 'Firewall: Security' 'Automatic security updates: Host' 'Blocking of failed logins: Software'; do
+		if tui_has "$hs_way"; then fail "the closing list names '$hs_way' although the step is done: $(tui_screen)"; fi
+	done
 	tui_has 'VPN' || fail "the closing list does not point to the VPN: $(tui_screen)"
-	docker exec "$host" jq -e '.control == true' /etc/qhost/areas.json >/dev/null || fail "the area control is not chosen: $(docker exec "$host" cat /etc/qhost/areas.json)"
 	hs_quit
 }
 
@@ -204,7 +196,6 @@ hs_part_two_undo() {
 	[ -n "$hs_recipes_was" ] || docker exec "$host" rm -f /etc/qhost/recipes.json
 	packages_reset_updates || fail 'cannot reset the package source'
 	fwp_restore
-	docker exec "$host" rm -f /etc/qhost/areas.json
 	[ "$(docker exec "$host" ufw status | head -n 1)" = 'Status: inactive' ] || fail 'ufw is not off after the undo'
 	if docker exec "$host" test -e /etc/apt/apt.conf.d/52qhost-unattended-upgrades; then fail 'the undo left the file of the automatic updates'; fi
 	[ "$(docker exec "$host" systemctl is-active fail2ban 2>&1 || true)" != active ] || fail 'fail2ban still runs after the undo'
@@ -287,14 +278,17 @@ EOF2
 	tui_send y
 	hs_done
 
-	step 'skipping every optional step puts each on the closing list with its way'
+	step 'skipping every offered optional step puts each on the closing list with its way'
 	tui_wait 'The first setup is done' 30
 	hs_skip_all
 	for hs_way in 'SSH port: Security > SSH' 'Firewall: Security > Firewall' 'Automatic security updates: Host > Updates' \
-		'Blocking of failed logins: Software, recipe fail2ban' 'Parts of qhost: Platform > Areas' 'Not part of this setup'; do
+		'Blocking of failed logins: Software, recipe fail2ban' 'Not part of this setup'; do
 		tui_has "$hs_way" || fail "the closing list lacks '$hs_way': $(tui_screen)"
 	done
 	tui_has 'VPN' || fail "the closing list does not point to the VPN: $(tui_screen)"
+	# the install section sets up the deploy service, so the purpose areas count as chosen and are not offered
+	tui_has 'Parts of qhost: chosen' || fail "the page does not show the purpose areas as chosen: $(tui_screen)"
+	if tui_has 'Parts of qhost: Platform'; then fail "the closing list names the purpose areas as open: $(tui_screen)"; fi
 	hs_quit
 
 	step 'the key logs the administrator in, while root and the password do not'
@@ -337,5 +331,5 @@ EOF2
 	wait_for 'the hardening to be gone' 30 hs_dropin_gone
 	wait_for 'the server to offer the password again' 30 hs_password_offered
 	unset tui_user
-	log "scenario: sudo qhost setup made $hs_name the administrator with a key, SSH took keys only, root has a locked password and no login, and part 2 listed skipped steps as open and ran whole with a confirmed firewall, automatic updates, fail2ban and an area"
+	log "scenario: sudo qhost setup made $hs_name the administrator with a key, SSH took keys only, root has a locked password and no login, and part 2 listed skipped steps as open and ran whole with a confirmed firewall, automatic updates and fail2ban"
 }
