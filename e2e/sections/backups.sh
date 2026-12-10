@@ -527,19 +527,18 @@ $hook_signing_value
 		fail "backup status does not show a weekly check that read and restored well: $(bc_status)"
 	[ "$(docker exec "$host" find /var/cache/qhost-backup-check -mindepth 1 -maxdepth 1 -name 'restore*' | wc -l)" = 0 ] || fail 'the weekly check left restored files behind'
 
-	step 'a file lost from the repository fails the next weekly check, which the receiver hears of at once as backup-check-failed'
-	br_lost=$(docker exec "$host" find "$br_repo/data" -type f | head -n 1)
-	[ -n "$br_lost" ] || fail "the repository $br_repo holds no file below data"
-	docker exec "$host" sh -ec "mkdir -p $br_repo.lost && mv $br_lost $br_repo.lost/pack" || fail 'cannot move a file of the repository away'
+	step 'an index lost from the repository fails the next weekly check, which the receiver hears of at once as backup-check-failed'
+	# The index, not a pack: restic before 0.17 retries a missing pack for up to 15 minutes when check reads data.
+	docker exec "$host" sh -ec "test -d $br_repo/index && mv $br_repo/index $br_repo.lost" || fail 'cannot move the index of the repository away'
 	bc_run failed 240
 	bc_status | jq -e '.check_failed_step == "check" and .check_error != ""' >/dev/null || fail "backup status does not show the failed step check: $(bc_status)"
 	wait_for 'the webhook for the failed check' 150 hook_has /notify backup-check-failed '\"target\":\"e2e-regular\"'
 
-	step 'with the file back the weekly check ends well again'
-	docker exec "$host" sh -ec "test ! -e $br_lost && mv $br_repo.lost/pack $br_lost && rmdir $br_repo.lost" || fail 'cannot move the file back into the repository'
+	step 'with the index back the weekly check ends well again'
+	docker exec "$host" sh -ec "test ! -e $br_repo/index && mv $br_repo.lost $br_repo/index" || fail 'cannot move the index back into the repository'
 	bc_run ok 240
 	out=$(qd notify remove br-hook --yes) || fail "notify remove br-hook failed: $out"
-	log 'scenario: the regular backup saved the scope to e2e-regular without the excluded paths, a lost repository made backup-failed, the weekly check restored files and a lost file made backup-check-failed, and it works and stays switched on'
+	log 'scenario: the regular backup saved the scope to e2e-regular without the excluded paths, a lost repository made backup-failed, the weekly check restored files and a lost index made backup-check-failed, and it works and stays switched on'
 }
 
 # bb_path is the folder of the borg repository on the git platform, bb_name the target. bb_key is the key of the
