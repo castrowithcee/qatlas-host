@@ -7,7 +7,8 @@
 # whose repository stays. The command line in a terminal sets up an SFTP target on the git platform with an SSH key
 # made for the scenario the same way; show-key needs sudo, check shows the free space and opens the repository, and
 # remove keeps the repository. Neither the key nor the access stands in plain text in the list, below the encrypted
-# credentials, in the system journal or in a log or the state of qhost.
+# credentials, in the system journal or in a log or the state of qhost. A backup with restic that was set up without
+# qhost is found, taken over with its key, saved to by the regular backup and given back by host undo.
 # Needs install: the host service and the administrator in the group qhost. The git platform of the environment serves
 # SFTP as e2e-backup (git.Dockerfile).
 # Sourced by run.sh; defines only functions and constants.
@@ -297,6 +298,93 @@ scenario_backup_target_sftp() {
 	step 'the SSH key, the repository and the host key in the known hosts of root are put back'
 	bt_sftp_key_drop
 	log "scenario: the command line set up, checked, showed and removed the SFTP target e2e-sftp"
+}
+
+# ba_repo is the folder of the repository a timer of the administrator saves to and cron lists; ba_pass the file with its
+# key; ba_unit the name of that timer without its suffix and ba_cron the cron file.
+ba_repo=/mnt/e2e-backups-adopt
+ba_pass=/etc/e2e-adopt-restic.pass
+ba_unit=e2e-oldbackup
+ba_cron=/etc/cron.d/e2e-oldbackup
+
+# ba_found_id prints the id of the backup that backup found lists with the source $1, or nothing.
+ba_found_id() {
+	as_admin 'qhost --output json backup found 2>/dev/null' | jq -r --arg s "$1" '[.. | objects | select(.source? == $s)][0].id // empty'
+}
+
+# ba_drop puts the host back: the old timer and cron file, the key file and the repository.
+ba_drop() {
+	docker exec "$host" sh -c "systemctl disable --now $ba_unit.timer >/dev/null 2>&1; rm -f /etc/systemd/system/$ba_unit.service /etc/systemd/system/$ba_unit.timer $ba_cron $ba_pass; rm -rf $ba_repo; systemctl daemon-reload; true"
+}
+
+# scenario_backup_adopt proves taking over a backup that was set up without qhost: a timer of the administrator runs
+# restic to a repository whose key was made for the scenario. backup found lists the timer and a cron file, backup adopt
+# takes the timer over with the key typed at the terminal, the old timer is disabled, backup run saves to the same
+# repository, and host undo starts the old timer again, switches the regular backup off and removes the target; the
+# repository stays. It runs before scenario_backup_regular, which leaves the regular backup on: taking over needs it off.
+scenario_backup_adopt() {
+	tui_log=$work/backup-adopt-screens.log
+	: >"$tui_log"
+
+	step 'a timer of the administrator saves with restic to a repository, and a cron file does too'
+	docker exec "$host" restic version >/dev/null 2>&1 || fail 'restic is not installed; scenario_backup_target_tui installs it'
+	br_status | jq -e '.enabled == false' >/dev/null || fail "the regular backup is on before the scenario: $(br_status)"
+	ba_key=$(docker exec "$host" sh -c 'head -c 16 /dev/urandom | od -An -tx1 | tr -d " \n"')
+	[ "${#ba_key}" = 32 ] || fail 'cannot make a key for the repository'
+	ba_drop
+	ba_restic=$(docker exec "$host" sh -c 'command -v restic')
+	printf '%s' "$ba_key" | docker exec -i "$host" sh -c "umask 077; cat >$ba_pass" || fail 'cannot write the key file'
+	docker exec -e RESTIC_PASSWORD="$ba_key" "$host" restic init -q -r "$ba_repo" >/dev/null 2>&1 || fail 'restic init failed'
+	docker exec "$host" sh -ec "printf '[Service]\nType=oneshot\nExecStart=$ba_restic -r $ba_repo --password-file $ba_pass backup /etc/hostname\n' >/etc/systemd/system/$ba_unit.service
+		printf '[Timer]\nOnCalendar=daily\nPersistent=true\n[Install]\nWantedBy=timers.target\n' >/etc/systemd/system/$ba_unit.timer
+		printf '17 3 * * * root $ba_restic -r $ba_repo.cron --password-file $ba_pass backup /etc/hostname\n' >$ba_cron
+		systemctl daemon-reload; systemctl enable --now $ba_unit.timer" >/dev/null 2>&1 || fail 'cannot set up the old timer'
+
+	step 'backup found lists the timer and the cron file with their repositories and does not show the key'
+	ba_id=$(ba_found_id "$ba_unit.timer")
+	[ -n "$ba_id" ] || fail "backup found does not list $ba_unit.timer: $(as_admin 'qhost --output json backup found 2>&1')"
+	[ -n "$(ba_found_id "$ba_cron")" ] || fail "backup found does not list $ba_cron"
+	as_admin 'qhost --output json backup found 2>/dev/null' | jq -e --arg r "$ba_repo" '[.. | objects | select(.repository? == $r and .tool? == "restic")] | length == 1' >/dev/null ||
+		fail 'backup found does not show the repository of the timer'
+	as_admin 'qhost backup found 2>&1' | grep -qF -- "$ba_key" && fail 'backup found shows the key'
+
+	step 'backup adopt takes the timer over with the key typed at the terminal: the old timer is off, the target and the regular backup are on'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost backup adopt $ba_id e2e-adopted local path=$ba_repo --confirm; echo adopt-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for backup adopt'
+	tui_wait 'Key (password) of the repository' 30
+	tui_type "$ba_key"
+	tui_send Enter
+	tui_wait 'adopt-exit=' 120
+	tui_has 'adopt-exit=0' || fail "backup adopt failed: $(tui_screen)"
+	tui_screen | grep -qF -- "$ba_key" && fail 'the key is on the screen of backup adopt'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" systemctl is-enabled --quiet "$ba_unit.timer" && fail 'the old timer is still enabled'
+	[ "$(docker exec "$host" systemctl is-active "$ba_unit.timer")" != active ] || fail 'the old timer is still active'
+	[ -n "$(bt_listed e2e-adopted)" ] || fail 'the taken-over backup is not a target'
+	br_status | jq -e '.enabled == true and .target == "e2e-adopted"' >/dev/null || fail "backup status does not show the backup on for e2e-adopted: $(br_status)"
+
+	step 'backup run saves the scope into the repository of the old backup'
+	br_run ok 240
+	docker exec -e RESTIC_PASSWORD="$ba_key" "$host" restic --no-cache -r "$ba_repo" ls --tag qhost latest 2>/dev/null | grep -qxF /etc/hostname ||
+		fail 'the newest snapshot of the qhost backup in the old repository does not hold /etc/hostname'
+	bt_secret_absent "$ba_key" 'the key of the old backup'
+	grep -qF -- "$ba_key" "$tui_log" && fail 'the key is in the screens of the scenario'
+
+	step 'host undo starts the old timer again, switches the regular backup off and removes the target; the repository stays'
+	ba_jid=$(as_admin 'sudo qhost --output json host journal 2>/dev/null' | jq -r '[.. | objects | select(.action? == "backup.adopt")][0].id // empty')
+	[ -n "$ba_jid" ] || fail 'the journal holds no backup.adopt entry'
+	out=$(as_admin "sudo qhost host undo $ba_jid --confirm 2>&1") || fail "host undo failed: $out"
+	docker exec "$host" systemctl is-enabled --quiet "$ba_unit.timer" || fail 'the old timer is not enabled after the undo'
+	[ "$(docker exec "$host" systemctl is-active "$ba_unit.timer")" = active ] || fail 'the old timer is not active after the undo'
+	br_status | jq -e '.enabled == false' >/dev/null || fail "the regular backup is still on after the undo: $(br_status)"
+	bt_nothing_set_up e2e-adopted
+	docker exec "$host" test -f "$ba_repo/config" || fail 'the undo removed the repository'
+
+	step 'the old timer, the cron file, the key file and the repository are put back'
+	ba_drop
+	docker exec "$host" rm -rf "$ba_repo.cron"
+	log 'scenario: backup found listed an old timer and a cron file, backup adopt took the timer over, backup run saved to its repository and host undo started the old timer again'
 }
 
 # br_repo is the folder of the local target of the regular backup, outside the scope of the backup, so the backup

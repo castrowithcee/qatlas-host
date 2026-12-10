@@ -179,7 +179,7 @@ func goldenRegular(t *testing.T, prefix string, res control.HostBackupResult, ke
 func TestRegularBackupPageShowsForeignBackupsAndWhatNeedsSudo(t *testing.T) {
 	for lang, wants := range map[i18n.Lang][]string{
 		i18n.English: {"exist but qhost does not run: 2", "restic, started by cron /etc/cron.d/backup, repository /srv/repo, schedule @daily, last run -",
-			"borg, started by timer borg.timer", "Not readable without sudo: /var/spool/cron/crontabs", "qhost only reads these"},
+			"borg, started by timer borg.timer", "Not readable without sudo: /var/spool/cron/crontabs", "until you take one over"},
 		i18n.German: {"die es gibt und die qhost nicht führt: 2", "gestartet über cron /etc/cron.d/backup", "Ohne sudo nicht lesbar: /var/spool/cron/crontabs"},
 	} {
 		m, _ := regularModel(t, lang, wideWidth, 40, regularOn())

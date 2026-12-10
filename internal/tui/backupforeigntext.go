@@ -32,8 +32,8 @@ var backupForeignTexts = map[kittui.TextID][2]string{
 	},
 	textBkfMore: {"and %d more, 'qhost backup found' lists all", "und %d weitere, 'qhost backup found' listet alle"},
 	textBkfNote: {
-		"qhost only reads these and changes nothing. They keep running as they are.",
-		"qhost liest diese nur und ändert nichts. Sie laufen unverändert weiter.",
+		"They keep running as they are until you take one over with its key on this page.",
+		"Sie laufen unverändert weiter, bis du eines mit der Taste dieser Seite übernimmst.",
 	},
 	textBkfUnreadable: {
 		"Not readable without sudo: %s. 'sudo qhost backup found' reads them.",

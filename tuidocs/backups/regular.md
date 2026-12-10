@@ -1,8 +1,8 @@
 ---
 title: Regular backup
 order: 3
-keywords: [regular backup, timer, systemd, restic, snapshots, retention, schedule, run now, switch on, switch off, restore, vault, machine key]
-screens: [backups/regular, title:title.bkenable]
+keywords: [regular backup, take over, found backup, adopt, timer, systemd, restic, snapshots, retention, schedule, run now, switch on, switch off, restore, vault, machine key]
+screens: [backups/regular, title:title.bkenable, title:title.bkadopt, title:title.bkadoptkey]
 ---
 # Regular backup
 
@@ -11,6 +11,7 @@ The second page of Backups. The panel shows whether the regular backup is switch
 When it is on, systemd starts restic as root at the backup place of the schedule. restic runs in a sandbox that reads every file, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target. It waits for its turn among the heavy tasks of the host, saves the scope, then removes old snapshots by the retention. qhost does not run the backup; it only sets it up, reads the result and reports it. The scope is `/etc`, `/home`, `/root`, `/srv`, `/opt`, the Docker volumes and the state of qhost, plus the list of installed packages.
 
 - {bkon} chooses a target and switches the backup on. Press it again to change the target. Each change asks with the exact commands before sudo runs them.
+- {bkadopt} takes over a backup with restic or resticprofile that the page lists as found but not run by qhost. You choose it, name the new target, say where its repository is and type its key, which is never shown. After you confirm with the exact commands, qhost keeps the key encrypted, checks it against the repository, switches the regular backup on to it and switches off what started the old backup: a timer is disabled, a line of cron is commented out, not deleted. From then on the standard scope of qhost is saved into the repository; the snapshots in it stay. 'sudo qhost host undo' brings the old backup back and removes the target. Backups with borg or borgmatic cannot be taken over yet. It needs the regular backup of qhost to be off. Same on the command line: `sudo qhost backup adopt`.
 - {bknow} starts a backup now, out of the schedule. It runs in the background; reload the page when it has ended.
 - {bkoff} switches the backup off. Targets, snapshots and settings stay.
 

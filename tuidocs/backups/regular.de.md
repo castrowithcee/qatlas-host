@@ -1,6 +1,6 @@
 ---
 title: Regelmäßiges Backup
-keywords: [regelmäßiges Backup, Timer, systemd, restic, Stände, Aufbewahrung, Zeitplan, jetzt sichern, einschalten, ausschalten, Wiederherstellen, Vault, Maschinenschlüssel]
+keywords: [regelmäßiges Backup, übernehmen, gefundenes Backup, Timer, systemd, restic, Stände, Aufbewahrung, Zeitplan, jetzt sichern, einschalten, ausschalten, Wiederherstellen, Vault, Maschinenschlüssel]
 ---
 # Regelmäßiges Backup
 
@@ -9,6 +9,7 @@ Die zweite Seite von Backups. Das Feld zeigt, ob das regelmäßige Backup einges
 Ist es eingeschaltet, startet systemd restic als root zum Platz „Backup“ des Zeitplans. restic läuft in einer Sandbox, die jede Datei liest, nur ihren Cache, ihr Ergebnis und bei einem Ordner auf dem Host den Ordner des Ziels schreibt und nur das Ziel erreicht. Es wartet auf seinen Platz unter den schweren Aufgaben des Hosts, sichert den Umfang und entfernt dann alte Stände nach der Aufbewahrung. qhost führt das Backup nicht aus: Es richtet es nur ein, liest das Ergebnis und meldet es. Der Umfang ist `/etc`, `/home`, `/root`, `/srv`, `/opt`, die Docker-Volumes und der Zustand von qhost, dazu die Liste der installierten Pakete.
 
 - {bkon} wählt ein Ziel und schaltet das Backup ein. Nochmals gedrückt wechselt es das Ziel. Jede Änderung fragt mit den genauen Befehlen, bevor sudo sie ausführt.
+- {bkadopt} übernimmt ein Backup mit restic oder resticprofile, das die Seite als gefunden und nicht von qhost geführt zeigt. Du wählst es, benennst das neue Ziel, sagst, wo sein Repository liegt, und tippst seinen Schlüssel, der nie angezeigt wird. Nach deiner Bestätigung mit den genauen Befehlen legt qhost den Schlüssel verschlüsselt ab, prüft ihn am Repository, schaltet das regelmäßige Backup darauf ein und schaltet ab, was das alte Backup gestartet hat: Ein Timer wird deaktiviert, eine cron-Zeile auskommentiert, nicht gelöscht. Danach wird der Standardumfang von qhost in das Repository gesichert, die vorhandenen Stände bleiben. 'sudo qhost host undo' holt das alte Backup zurück und entfernt das Ziel. Backups mit borg oder borgmatic lassen sich noch nicht übernehmen. Das regelmäßige Backup von qhost muss dafür aus sein. Auf der Kommandozeile: `sudo qhost backup adopt`.
 - {bknow} startet jetzt ein Backup, außer der Reihe. Es läuft im Hintergrund, lade die Seite nach dem Ende neu.
 - {bkoff} schaltet das Backup aus. Ziele, Stände und Einstellungen bleiben.
 
