@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host[Security]Backups Monitoring Software Network Deployment Platform
+>  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
+────────────────────────────────────────────────────────────────────────────────
+                                                               [ e port reason ]
+╭─ Firew╔═ Change the host ════════════════════════════════════════════╗ables ─╮
+│ Firewa║ ⚠ Take over the firewall from nftables, step 2 of 2: turn    ║       │
+│ Who le║   nftables off?                                              ║       │
+│ Rules:║                                                              ║       │
+│ Docker║ Runs with sudo, goes into the journal and can be undone.     ║       │
+╰───────║ Step 1 is done: ufw is on next to nftables. Open another     ║───────╯
+  qhost ║ terminal now and check that you can still log in.            ║ You can
+  still ║ qhost deletes the rules of nftables for incoming connections ║        
+╭─ Ports║ and keeps its services from loading them at the next start.  ║─── 1 ─╮
+│ 22/tcp║ From then on ufw alone decides which connections come in.    ║       │
+╰───────║ Answer no to keep both firewalls on; step 2 then waits: run  ║───────╯
+        ║ sudo qhost host apply firewall.takeover-other-off later.     ║        
+        ║ Before the time is up, log in anew from another terminal and ║        
+        ║ lines 1-8 of 13                                              ║        
+        ║                                                              ║        
+        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+? help  k actions                                                               

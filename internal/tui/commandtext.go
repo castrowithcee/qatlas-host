@@ -58,6 +58,7 @@ var commandRows = []commandRow{
 	{actSave, "", "save", "Save the open form", "speichern|save", "Das offene Formular speichern"},
 	{actRollback, areaRuns, "rollback", "Return a stack to the state before an update run", "zurücksetzen|rollback", "Einen Stack auf den Stand vor einem Update-Lauf zurücksetzen"},
 	{actRestore, areaDetail, "restore backup", "Choose a backup of the stack to restore", "backup einspielen|restore backup", "Ein Backup des Stacks zum Einspielen wählen"},
+	{actOpenPort, areaDetail, "open port", "Open a port of the stack that the firewall blocks", "port freigeben|open port", "Einen Port des Stacks freigeben, den die Firewall sperrt"},
 	{actDataDirs, areaDetail, "create data directories", "Create the missing data directories of the stack", "datenordner anlegen|create data directories", "Die fehlenden Datenordner des Stacks anlegen"},
 	{actContainerLogs, areaContainers, "container log", "Open the output of the marked container", "container-log|container log", "Die Ausgabe des markierten Containers öffnen"},
 	{actServiceLog, areaRuns, "service log", "Open the log of the deploy service", "dienstlog|service log", "Das Log des Deploy-Dienstes öffnen"},

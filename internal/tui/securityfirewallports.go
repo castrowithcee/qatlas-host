@@ -61,13 +61,20 @@ func (m *Model) closablePorts() []firewall.Port {
 }
 
 func (m *Model) firewallHints() []kittui.Hint {
-	if m.sec.page == secFirewall && m.reasonsKept() {
-		return []kittui.Hint{{Action: actEdit, Label: textKeyFwReason, Priority: 3}}
-	}
-	if m.sec.page != secFirewall || !m.firewallLed() {
+	if m.sec.page != secFirewall {
 		return nil
 	}
-	hints := []kittui.Hint{{Action: actAdd, Label: textKeyFwOpen, Priority: 3}}
+	var hints []kittui.Hint
+	if m.takeoverOffered() {
+		hints = append(hints, kittui.Hint{Action: actAdd, Label: textKeyFwTakeover, Priority: 3})
+	}
+	if m.reasonsKept() {
+		return append(hints, kittui.Hint{Action: actEdit, Label: textKeyFwReason, Priority: 3})
+	}
+	if !m.firewallLed() {
+		return hints
+	}
+	hints = append(hints, kittui.Hint{Action: actAdd, Label: textKeyFwOpen, Priority: 3})
 	if len(m.closablePorts()) > 0 {
 		hints = append(hints, kittui.Hint{Action: actRemove, Label: textKeyFwClose, Priority: 3})
 	}
@@ -87,6 +94,9 @@ func (m *Model) firewallBarActions() []kittui.BarAction {
 
 // firewallAction is the action of a key on the Firewall page; nil for a key that is none there.
 func (m *Model) firewallAction(id kittui.ActionID) func() tea.Cmd {
+	if id == actAdd && m.takeoverOffered() {
+		return m.askTakeoverSetup
+	}
 	if id == actEdit && m.reasonsKept() {
 		return func() tea.Cmd { return m.openForm(m.firewallReasonForm()) }
 	}
@@ -141,12 +151,10 @@ func (m *Model) firewallCloseForm() *settingsForm {
 
 // firewallDone reads the firewall again with the rules after a change, as root: the page shows the new state.
 func (m *Model) firewallDone(bool) tea.Cmd {
-	s := &m.sec.fw
 	return m.runHost(HostRequest{Args: firewallArgs}, func(out []byte, err error) tea.Cmd {
 		r := sudoRun{out: out}
-		var rep firewall.Report
-		if err == nil && r.decode(&rep) && rep.Kind != "" {
-			s.rep, s.read = rep, true
+		if err == nil {
+			m.setFirewallRead(r)
 		}
 		return nil
 	})
@@ -170,6 +178,8 @@ func (m *Model) submitFirewall(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		}
 	case formFwReason:
 		return m.submitFirewallReason(f, v)
+	case formStackPort:
+		return m.submitStackPort(f, v)
 	default:
 		port, proto, _ := strings.Cut(string(v[fieldFwClose].Choice), "/")
 		a = hostAsk{id: hostchange.ActionFirewallClose, args: []string{port, proto}, danger: true, question: t.Lookup(textAskFwClose, port, proto, string(m.sec.fw.rep.Kind))}
