@@ -20,8 +20,8 @@ tui_icon_platform='⚙'
 # line, 2 the section line of the stack detail); the usage line may stand between the header and the main point
 # line. $3 names the line in the failure. Columns count as in tui_click.
 tui_line_click() {
-	cell=$(tui_screen | LC_ALL=C awk -v t="$2" -v d="$1" -v tab="$tui_icon_overview " '
-		!n && index($0, tab) { n = NR }
+	cell=$(tui_screen | LC_ALL=C awk -v t="$2" -v d="$1" '
+		!n && /Overview|Übersicht/ { n = NR }
 		n && NR == n + d { if (i = index($0, t)) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR }; exit }')
 	[ -n "$cell" ] || fail "cannot click the $3 '$2', it is not on its line: $(tui_screen)"
 	set -- $cell
@@ -149,12 +149,13 @@ tui_main_shown() {
 	platform) tm_want='(General|Allgemein) .*(Schedule|Zeitplan)' ;;
 	*) tm_want='^─' ;;
 	esac
-	tui_screen | awk -v tab="$tui_icon_overview " '!n && index($0, tab) { n = NR; next } n { print; exit }' |
+	tui_screen | awk '!n && /Overview|Übersicht/ { n = NR; next } n { print; exit }' |
 		sed 's/^ *//' | grep -qE "$tm_want"
 }
 
-# tui_tab_click clicks the main point whose title is $1, on its first letter. The title is read, not the icon, as a
-# main point line that is too wide drops its icons, which the German one does with Network shown at 120 columns.
+# tui_tab_click clicks the main point whose title is $1, on its first letter. The main point line is found by the
+# title of the overview, not its icon, here and in tui_line_click and tui_main_shown, as a main point line that is
+# too wide drops its icons, which the German one does with Network shown at 120 columns.
 tui_tab_click() {
 	cell=$(tui_screen | LC_ALL=C awk -v t="$1" '
 		!n && /Overview|Übersicht/ { n = NR }
