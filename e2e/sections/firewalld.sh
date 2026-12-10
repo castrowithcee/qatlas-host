@@ -93,7 +93,7 @@ scenario_firewalld() {
 		'[.reasons[] | select(.port == $p and .protocol == "tcp" and .reason == $r)] | length == 1' >/dev/null ||
 		fail "the file of reasons does not hold the reason: $reasons_open"
 	printf '%s' "$list_open" | jq -e --argjson p "$fwd_port" --arg r "$fwd_reason" \
-		'.format == 1 and ([.ports[] | select(.port == $p and .protocol == "tcp" and .reason == $r)] | length == 1)' >/dev/null ||
+		'.format == 2 and .container_firewall == false and ([.ports[] | select(.port == $p and .protocol == "tcp" and .reason == $r)] | length == 1)' >/dev/null ||
 		fail "the list of open ports does not hold the port with its reason: $list_open"
 	printf '%s' "$report" | jq -e --argjson p "$fwd_port" --arg r "$fwd_reason" \
 		'.kind == "firewalld" and .control == "can-lead" and ([.ports[] | select(.port == $p and .reason == $r)] | length == 1)' >/dev/null ||
