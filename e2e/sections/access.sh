@@ -380,6 +380,8 @@ EOF
 	fi
 	status_after=$(docker exec "$host" ufw status 2>&1)
 	journal_out=$(as_admin 'sudo qhost --output json host journal 2>&1')
+	# fwt_restore clears the ids, so the checks below keep their own copy.
+	off_id=$fwt_off_id
 	fwt_restore
 
 	for want in 22/tcp 18090/tcp 'taken over from nftables'; do
@@ -387,11 +389,11 @@ EOF
 	done
 	! printf '%s' "$chain_off" | grep -qF 'tcp dport 18090' || fail "the chain of nftables still held its rule after step 2: $chain_off"
 	printf '%s' "$status_after" | grep -q '^Status: active' || fail "ufw is not on after the revert of step 2, which must leave step 1 as it was: $status_after"
-	printf '%s' "$journal_out" | jq -e --arg id "$fwt_off_id" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null ||
-		fail "the journal does not show $fwt_off_id as undone: $journal_out"
+	printf '%s' "$journal_out" | jq -e --arg id "$off_id" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null ||
+		fail "the journal does not show $off_id as undone: $journal_out"
 	docker exec "$host" sh -c '! nft list table inet qhost_e2e' >/dev/null 2>&1 || fail 'the nftables table of the test is still there'
 	docker exec "$host" ufw status 2>&1 | grep -q '^Status: inactive' || fail 'ufw is not off again after the scenario'
-	log "scenario: the nftables rules were taken over as $setup_args, step 2 ($fwt_off_id) was taken back at its deadline"
+	log "scenario: the nftables rules were taken over as $setup_args, step 2 ($off_id) was taken back at its deadline"
 }
 
 # fwc_reach is true when a TCP connection to port $1 of the simulated host succeeds from the client container, a
