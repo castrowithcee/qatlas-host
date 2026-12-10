@@ -21,7 +21,7 @@
                             ║ root is the account with all rights on this host. Running    ║                            
                             ║ sessions stay open until they end. Runs with sudo, goes into ║                            
                             ║ the journal and can be undone.                               ║                            
-                            ║ $ usermod -L -e 1 root                                       ║                            
+                            ║ $ usermod -L root                                            ║                            
                             ║                                                              ║                            
                             ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
                             ║ y yes, with sudo  n/esc/enter cancel                         ║                            

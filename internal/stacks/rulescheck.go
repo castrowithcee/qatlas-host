@@ -195,10 +195,40 @@ func validateBackup(paths, volumes, command []string) (*Backup, error) {
 	return &Backup{Paths: paths, Volumes: volumes, Command: command}, nil
 }
 
+// validateBackupRules sets the backup members of r from the backup section b, which may be nil.
+func validateBackupRules(b *BackupSettings, r *Rules) (err error) {
+	if b == nil {
+		return nil
+	}
+	r.BackupOff = b.Enabled != nil && !*b.Enabled
+	if r.Backup, err = validateBackupSection(b); err != nil {
+		return err
+	}
+	r.Database, err = validateDatabase(b)
+	return err
+}
+
+// validateDatabase returns backup.database as Rules.Database holds it: "" for none or a field left out.
+func validateDatabase(b *BackupSettings) (string, error) {
+	if b.Database == nil {
+		return "", nil
+	}
+	if err := oneOf("backup.database", *b.Database, DatabaseNone, DatabaseCommand, DatabaseStop); err != nil {
+		return "", err
+	}
+	if *b.Database == DatabaseCommand && len(b.Command) == 0 {
+		return "", errors.New("backup.database: command needs backup.command")
+	}
+	if *b.Database == DatabaseNone {
+		return "", nil
+	}
+	return *b.Database, nil
+}
+
 // validateBackupSection returns the configured backup of the section with its retention; nil when the section
 // only sets enabled, which keeps the default (or, with false, switches the stack off).
 func validateBackupSection(b *BackupSettings) (*Backup, error) {
-	if b.Enabled != nil && b.Retention == nil && len(b.Paths)+len(b.Volumes)+len(b.Command) == 0 {
+	if (b.Enabled != nil || b.Database != nil) && b.Retention == nil && len(b.Paths)+len(b.Volumes)+len(b.Command) == 0 {
 		return nil, nil
 	}
 	out, err := validateBackup(b.Paths, b.Volumes, b.Command)

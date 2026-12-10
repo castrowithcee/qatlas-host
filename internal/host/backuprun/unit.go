@@ -34,6 +34,12 @@ const (
 	snapshotTag = "qhost"
 )
 
+// DumpsCommand lets the deploy services dump the databases of their stacks before the backup saves their state. It
+// is the one step that runs qhost and the one outside the sandbox (+), since it talks to the deploy services, which
+// talk to the container engines. Its failure (-), qhost missing included, never stops the backup: the files of the
+// databases are then saved as they are.
+var DumpsCommand = []string{"/usr/local/bin/qhost", "backup", "dumps"}
+
 // HeavyTurn is the turn of the backup in the line of heavy tasks; the run starts once the unit has it.
 var HeavyTurn = ownunits.Instance(ownunits.HeavyTurn, "backup")
 
@@ -47,7 +53,8 @@ func Timer(calendar string) string {
 }
 
 // Service is the service unit of the regular backup with the settings s to their target t; packages is the
-// command that lists the installed packages (PackageList). It runs restic as root in a sandbox that reads
+// command that lists the installed packages (PackageList). It first lets the deploy services dump the databases of
+// the stacks (DumpsCommand), then runs restic as root in a sandbox that reads
 // everything, writes only its cache and state folders (and the folder of a local target) and reaches only the target as far as systemd can express
 // it. The credentials of the target reach restic only through LoadCredentialEncrypted=.
 func Service(s Settings, t backuptarget.Target, packages []string) (string, error) {
@@ -69,7 +76,8 @@ func (l layout) service(s Settings, t backuptarget.Target, packages []string) (s
 	}
 	w := &unitWriter{}
 	w.line("# Written by qhost. The regular backup of the host: restic saves the scope to the target " + s.Target + ",")
-	w.line("# then forgets the snapshots beyond the retention. qhost writes this file and reads the result; it does not run.")
+	w.line("# then forgets the snapshots beyond the retention. qhost writes this file and reads the result; it runs only the",
+		"# dumps of the databases of the stacks first, and the backup runs on when they fail.")
 	w.line("[Unit]", "Description=qhost regular backup of the host to the target "+s.Target)
 	w.line("Wants="+HeavyTurn, "After="+HeavyTurn)
 	limits := network(t)
@@ -98,12 +106,13 @@ func (l layout) service(s Settings, t backuptarget.Target, packages []string) (s
 	return w.text()
 }
 
-// steps writes the commands of a run: the start, the package list, the copy of the history database, the list of
+// steps writes the commands of a run: the start, the dumps of the databases, the package list, the copy of the history database, the list of
 // the paths that exist, the backup, the retention and the list of the snapshots, and at the end, whatever happened, the result.
 func (l layout) steps(w *unitWriter, s Settings, restic, packages []string) {
 	sh := []string{"/bin/sh", "-c"}
 	capture := func(step, out string) []string { return append(sh, l.captureScript(), step, out) }
 	w.exec("ExecStartPre=", append(sh, l.initScript())...)
+	w.exec("ExecStartPre=-+", DumpsCommand...)
 	w.exec("ExecStartPre=", append(capture(stepPackages, l.staging()+"/packages.txt"), packages...)...)
 	w.exec("ExecStartPre=", append(capture(stepMetrics, "/dev/null"), append(sh, l.metricsScript())...)...)
 	include := append(append(sh, includeScript, stepInclude), s.IncludeAll()...)

@@ -54,11 +54,14 @@ var overview = map[string]struct {
 	"reboot-notified (host service)":                                                    {Reason: "one boot ID, a marker that holds no data to size or trim"},
 	"host-alerts.json (host service)":                                                   {Reason: "the services reported as failed and the second of the last kill, a few lines that no list or storage view shows"},
 	"backup-notified.json (host service)":                                               {Reason: "the end of the last backup result reported, one number that no list or storage view shows"},
+	"backup-check-notified.json (host service)":                                         {Reason: "the end of the last result of the weekly check reported, one number that no list or storage view shows"},
 	"resource-alerts.json":                                                              {Reason: "the thresholds of the resource alerts, a few numbers that the commands show, not a store to size or trim"},
 	"resource-alerts-state.json":                                                        {Reason: "the situations already reported, a few lines that no list or storage view shows"},
 	"journal/<id>.json":                                                                 {Reason: "the journal is below /var/lib/qhost-host, root 0700, which no service may read"},
 	"stacks-repo.json (earlier format, read for the transition)":                        {Reason: "a format of an earlier release that is only read"},
 	"control-pairings.json":                                                             {Reason: "the hosts this instance is coupled to; no list or storage view shows them yet"},
+	"dumps/result.json":                                                                 {Reason: "the last dump of each database and the result of the run, replaced by the next run; no storage view lists it yet"},
+	"/var/lib/qhost-backup/dumps (host service)":                                        {Reason: "a summary of the last dumps that the backup unit hands to the host service, a few lines that no list or storage view shows"},
 	"control-key.json":                                                                  {Reason: "the permanent SSH key of this instance as a control station; it is never listed or measured"},
 }
 

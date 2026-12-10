@@ -13,7 +13,7 @@
 >     ro║ root ist das Konto mit allen Rechten auf diesem Host.        ║        
       da║ Laufende Sitzungen bleiben offen, bis sie enden. Läuft mit   ║        
       no║ sudo, steht im Journal und lässt sich rückgängig machen.     ║        
-╭─ root ║ $ usermod -L -e 1 root                                       ║───────╮
+╭─ root ║ $ usermod -L root                                            ║───────╮
 │ Home: ║                                                              ║       │
 │ Primär║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
 │ Weiter║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │

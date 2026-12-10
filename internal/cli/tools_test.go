@@ -12,6 +12,7 @@ import (
 // notFunctions are the command lines that are no function of qhost for an agent to call, each with its reason.
 var notFunctions = map[string]string{
 	"tui":                    "opens the terminal interface, which calls the same functions itself",
+	"setup":                  "a person secures a new host in the terminal interface; an agent never sets up who may log in",
 	"manpage":                "writes the manual pages of the program",
 	"logs":                   "reads the system log of the host with the rights of an admin; agents never read it through this command",
 	"profile check":          "reads a profile file or text locally and answers from the text alone, no service is asked",

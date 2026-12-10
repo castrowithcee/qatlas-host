@@ -8,6 +8,10 @@
 │ Time: sun 01:00 UTC (the backup place of the schedule)                                                               │
 │ Last run: failed at 2026-03-04 10:00 after 31s in the step backup                                                    │
 │ Error: repository is locked, the target /mnt/backup/restic is not reachable                                          │
+│ Weekly check: FAILED at 2026-03-04 07:00 after 12s in the step restoring the files (restore). It was set to read 5%  │
+│ of the data; 3 of 5 chosen files were restored intact. The backups may not be restorable, look at the repository     │
+│ soon.                                                                                                                │
+│ Check error: ciphertext verification failed                                                                          │
 │ ⚠ The last run did not end well, so the newest data may not be saved. The Overview warns until a run ends well.      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
@@ -20,10 +24,6 @@
 > a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                                                                       
   e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                                                         
   c9d0e1f2  2026-03-02 01:00  -         -                                                                               
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

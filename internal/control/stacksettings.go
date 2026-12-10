@@ -55,6 +55,9 @@ type StackBackupSettings struct {
 	Volumes   []string                `json:"volumes,omitempty"`
 	Command   []string                `json:"command,omitempty"`
 	Retention *StackRetentionSettings `json:"retention,omitempty"`
+	// Database says what the regular backup does for a database qhost does not know: none (default), command
+	// (run Command while the stack runs) or stop (stop the stack just long enough to copy its data).
+	Database string `json:"database,omitempty"`
 }
 
 // The sources a stack's backup can come from, as BackupOrigin.Source and StackFunction.Source tell them.

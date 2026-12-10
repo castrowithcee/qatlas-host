@@ -22,14 +22,14 @@
   Befehl            ║   tab        nächstes Feld    Wechselt zum nächsten Feld des Formulars.      ║                   │
                     ║   shift+tab  voriges Feld     Wechselt zum vorigen Feld des Formulars.       ║───────────────────╯
                     ║                                                                              ║───────────────────╮
-  Aufbewahren (Anzah║ Überall                                                                      ║                   │
+  Andere Datenbank  ║ Überall                                                                      ║                 ▾ │
                     ║   ?/F9       Hilfe            Öffnet die Hilfe mit Themen und den Tasten     ║───────────────────╯
                     ║                               dieses Bildschirms.                            ║───────────────────╮
-  Höchstalter (Tage)║   :          Befehle          Öffnet die Befehlszeile, um einen Befehl über  ║                   │
+  Aufbewahren (Anzah║   :          Befehle          Öffnet die Befehlszeile, um einen Befehl über  ║                   │
                     ║                               seinen Namen auszuführen.                      ║───────────────────╯
-                    ║   F3         laufende Arbeit  Listet die laufende Arbeit und wie die letzte  ║                    
-                    ║                               Arbeit endete.                                 ║                    
-                    ║   ctrl+c     Beenden          Beendet das Programm sofort, ohne Rückfrage.   ║                    
+                    ║   F3         laufende Arbeit  Listet die laufende Arbeit und wie die letzte  ║───────────────────╮
+  Höchstalter (Tage)║                               Arbeit endete.                                 ║                   │
+                    ║   ctrl+c     Beenden          Beendet das Programm sofort, ohne Rückfrage.   ║───────────────────╯
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

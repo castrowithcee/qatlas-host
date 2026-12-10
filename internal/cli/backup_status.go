@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"cmp"
 	"errors"
 	"strings"
 	"time"
@@ -26,10 +27,11 @@ func newBackupReadCommands(program *cobracli.Program, state *notRunning) []*cobr
 		Long: "status asks the host service for the regular backup and changes nothing. It shows whether the backup is switched\n" +
 			"on, its target, the time and weekdays of the backup place of the schedule and, from the result the last run left\n" +
 			"in " + backuprun.ResultPath + ", when it ended, how long it took, how much it read, how much of that was new\n" +
-			"data and, for a run that failed, the step that failed and the end of its error text. notice says what the\n" +
+			"data and, for a run that failed, the step that failed and the end of its error text. last_dumps_failed names the\n" +
+			"databases whose dump failed before the run ('qhost backup dumps'); the run saved their files as they are. notice says what the\n" +
 			"Overview warns about while the backup is on: missing (no usable result yet), failed (the last run did not end\n" +
 			"well) or stale (the last result is older than the longest gap between two days of the backup place plus one\n" +
-			"day). Root and administrators in the group qhost may read; run it without sudo.",
+			"day). Root and administrators in the group qhost may read; run it without sudo.\n\n" + backupCheckHelp,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			var res control.HostBackupResult
@@ -74,6 +76,14 @@ func newBackupReadCommands(program *cobracli.Program, state *notRunning) []*cobr
 	return []*cobra.Command{status, snapshots}
 }
 
+var backupCheckHelp = "The weekly check of the backups reads a share of the repository's data with restic check and restores a few random\n" +
+	"files of the last snapshot into a private folder, compares them and deletes them. From the result it leaves in\n" +
+	"" + backuprun.CheckResultPath + " status shows check_result (none, ok, data-only when the repository held no snapshot\n" +
+	"to restore from yet, or failed), when the check ended, how long it took, check_data_percent (the share of the data it\n" +
+	"read), check_files_wanted, check_files_chosen and check_files_restored (the files it was set to restore, picked and\n" +
+	"got back intact) and, for a check that failed, check_failed_step (check, select or restore) and the end of its error\n" +
+	"text. A failed check is also the immediate event backup-check-failed."
+
 // backupPlaceText is the weekdays and time of the backup place, or "" when the schedule cannot be read.
 func backupPlaceText() string {
 	s, _, err := schedule.Read(schedulePaths())
@@ -107,8 +117,30 @@ func backupStatusFields(res control.HostBackupResult, place string) []output.Fie
 	f("last_new_data", sizeOrEmpty(last.Added))
 	f("last_failed_step", last.FailedStep)
 	f("last_error", last.Error)
+	f("last_dumps_failed", strings.Join(last.DumpsFailed, ", "))
 	f("snapshots_error", res.SnapshotsError)
-	return fields
+	return append(fields, backupCheckFields(res)...)
+}
+
+// backupCheckFields tell the last run of the weekly check: check_result is none, ok, data-only (the data was read but the
+// repository held no snapshot to restore from yet) or failed.
+func backupCheckFields(res control.HostBackupResult) []output.Field {
+	c := res.Check
+	if c == nil {
+		return []output.Field{{Name: "check_result", Value: "none"}, {Name: "check_error", Value: res.CheckError}}
+	}
+	result, step := "ok", ""
+	switch {
+	case !c.OK:
+		result, step = "failed", cmp.Or(c.FailedStep, c.ServiceResult)
+	case c.Skipped:
+		result = "data-only"
+	}
+	return []output.Field{{Name: "check_result", Value: result}, {Name: "check_target", Value: c.Target},
+		{Name: "check_finished", Value: c.Finished.UTC().Format(time.RFC3339)}, {Name: "check_duration", Value: durationText(c.Seconds)},
+		{Name: "check_data_percent", Value: c.DataPercent}, {Name: "check_files_wanted", Value: c.FilesWanted},
+		{Name: "check_files_chosen", Value: c.FilesChosen}, {Name: "check_files_restored", Value: c.FilesRestored},
+		{Name: "check_failed_step", Value: step}, {Name: "check_error", Value: c.Error}}
 }
 
 func sizeOrEmpty(n int64) string {
@@ -129,7 +161,7 @@ func durationText(seconds int64) string {
 // gap between two days of the backup place of the schedule and a day more.
 func hostBackupConfig() *hostservice.BackupConfig {
 	return &hostservice.BackupConfig{ResultPath: backuprun.ResultPath, SnapshotsPath: backuprun.SnapshotsPath,
-		ServicePath: backuprun.ServicePath, SettingsPath: backuprun.SettingsPath,
+		ServicePath: backuprun.ServicePath, SettingsPath: backuprun.SettingsPath, DumpsPath: backuprun.DumpsPath, CheckResultPath: backuprun.CheckResultPath,
 		StaleAfter: func() (time.Duration, error) {
 			s, _, err := schedule.Read(schedulePaths())
 			if err != nil {

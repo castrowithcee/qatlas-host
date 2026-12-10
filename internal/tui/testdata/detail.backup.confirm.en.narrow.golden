@@ -11,13 +11,13 @@
   …     ║                                                              ║        
         ║ A commit with the new settings is created in the stack       ║═══════╗
 > Keep (║ repository and pushed to its remote. The backup acts on the  ║       ║
-        ║ next update.                                                 ║═══════╝
-        ║ backup.retention.keep: 3 -> 4                                ║s 7     
-        ║                                                              ║        
-        ║ [ yes, do it ]  [ enter cancel ]                             ║───────╮
-  Maximu║ y yes, do it  n/esc/enter cancel                             ║       │
-        ╚══════════════════════════════════════════════════════════════╝───────╯
-                                                                                
+        ║ next update, the setting for another database on the next    ║═══════╝
+        ║ regular backup.                                              ║s 7     
+        ║ backup.retention.keep: 3 -> 4                                ║        
+        ║                                                              ║───────╮
+  Maximu║ [ yes, do it ]  [ enter cancel ]                             ║       │
+        ║ y yes, do it  n/esc/enter cancel                             ║───────╯
+        ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    

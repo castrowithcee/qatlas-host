@@ -19,16 +19,16 @@
                            ╭║                                                              ║───────────────────────────╮
   Befehl                   │║ Im Stack-Repository entsteht ein Commit mit den neuen        ║                           │
                            ╰║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║───────────────────────────╯
-                           ╔║ beim nächsten Update.                                        ║═══════════════════════════╗
-> Aufbewahren (Anzahl)     ║║ backup.retention.keep: 3 -> 4                                ║                           ║
-                           ╚║                                                              ║═══════════════════════════╝
-                           s║ [ ja, ausführen ]  [ enter abbrechen ]                       ║nn kein Alter gesetzt ist   
-                           ╭║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╮
-  Höchstalter (Tage)       │╚══════════════════════════════════════════════════════════════╝                           │
+                           ╭║ beim nächsten Update, die Einstellung für eine andere        ║───────────────────────────╮
+  Andere Datenbank         │║ Datenbank beim nächsten regelmäßigen Backup.                 ║                         ▾ │
+                           ╰║ backup.retention.keep: 3 -> 4                                ║───────────────────────────╯
+                           ╔║                                                              ║═══════════════════════════╗
+> Aufbewahren (Anzahl)     ║║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           ║
+                           ╚║ y ja, ausführen  n/esc/enter abbrechen                       ║═══════════════════════════╝
+                           s╚══════════════════════════════════════════════════════════════╝nn kein Alter gesetzt ist   
+                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  Höchstalter (Tage)       │ 30                                                                                        │
                            ╰───────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

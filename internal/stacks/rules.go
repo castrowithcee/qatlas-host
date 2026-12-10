@@ -70,7 +70,10 @@ type Rules struct {
 	Update Update
 	Backup *Backup // nil: no backup configured
 	// BackupOff is backup.enabled: false: the stack is not backed up, even with a backup section.
-	BackupOff      bool
+	BackupOff bool
+	// Database is backup.database: how the regular backup saves the data of a database qhost does not know
+	// consistently, DatabaseCommand or DatabaseStop; "" is none.
+	Database       string
 	Check          Check
 	PromoteCompare bool // a promotion into the stack compares the image fingerprints with the source's
 	// ComposeFiles are the compose files in merge order from compose.files; nil leaves the choice to
@@ -123,6 +126,14 @@ type Backup struct {
 	Keep       int
 	MaxAgeDays int
 }
+
+// The values of backup.database: what the regular backup does for a database qhost does not know. "none" is the
+// default and writes nothing.
+const (
+	DatabaseNone    = "none"
+	DatabaseCommand = "command" // run backup.command while the stack runs
+	DatabaseStop    = "stop"    // stop the stack just long enough to copy its data
+)
 
 // Check says when a deployed stack counts as healthy.
 type Check struct {
@@ -197,6 +208,9 @@ type BackupSettings struct {
 	Volumes   []string           `yaml:"volumes,omitempty" json:"volumes,omitempty"`
 	Command   []string           `yaml:"command,omitempty" json:"command,omitempty"`
 	Retention *RetentionSettings `yaml:"retention,omitempty" json:"retention,omitempty"`
+	// Database is none (default), command or stop. Older qhost versions reject the field as unknown, so
+	// Settings writes it only when it is not none.
+	Database *string `yaml:"database,omitempty" json:"database,omitempty"`
 }
 
 const defaultKeep = 7
@@ -303,8 +317,23 @@ func (r *Rules) Settings() Settings {
 	}
 	s.Update.Groups = cloneGroups(r.Update.Groups)
 	s.Update.PromoteSource = r.Update.PromoteSource
-	if r.Backup == nil && r.BackupOff {
-		s.Backup = &BackupSettings{Enabled: ptr(false)}
+	s.Backup = r.backupSettings()
+	s.Promote = r.promoteSettings()
+	s.Check = &CheckSettings{Containers: ptr(r.Check.Containers)}
+	if h := r.Check.HTTP; h != nil {
+		s.Check.HTTP = h.settings()
+	}
+	return s
+}
+
+// backupSettings is the backup section of the rules, nil when they have none.
+func (r *Rules) backupSettings() *BackupSettings {
+	var out *BackupSettings
+	if r.Backup == nil && (r.BackupOff || r.Database != "") {
+		out = &BackupSettings{}
+		if r.BackupOff {
+			out.Enabled = ptr(false)
+		}
 	}
 	if b := r.Backup; b != nil {
 		bs := &BackupSettings{Paths: slices.Clone(b.Paths), Volumes: slices.Clone(b.Volumes), Command: slices.Clone(b.Command),
@@ -318,14 +347,12 @@ func (r *Rules) Settings() Settings {
 		if r.BackupOff {
 			bs.Enabled = ptr(false)
 		}
-		s.Backup = bs
+		out = bs
 	}
-	s.Promote = r.promoteSettings()
-	s.Check = &CheckSettings{Containers: ptr(r.Check.Containers)}
-	if h := r.Check.HTTP; h != nil {
-		s.Check.HTTP = h.settings()
+	if out != nil && r.Database != "" {
+		out.Database = ptr(r.Database)
 	}
-	return s
+	return out
 }
 
 // EncodeSettings returns the file content of the rules: r.Settings() as YAML in block form, indented by two
@@ -447,13 +474,8 @@ func validateRules(raw Settings) (*Rules, error) {
 		}
 	}
 
-	if b := raw.Backup; b != nil {
-		r.BackupOff = b.Enabled != nil && !*b.Enabled
-		out, err := validateBackupSection(b)
-		if err != nil {
-			return nil, err
-		}
-		r.Backup = out
+	if err := validateBackupRules(raw.Backup, r); err != nil {
+		return nil, err
 	}
 
 	if c := raw.Check; c != nil {

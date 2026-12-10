@@ -26,7 +26,8 @@ func regularOn() control.HostBackupResult {
 			{ID: "a1b2c3d4", Time: at, Bytes: 48 << 30, Added: 312 << 20},
 			{ID: "e5f6a7b8", Time: at.Add(-24 * time.Hour), Bytes: 47 << 30, Added: 1 << 30},
 			{ID: "c9d0e1f2", Time: at.Add(-48 * time.Hour)}},
-		SnapshotsAt: &at}
+		SnapshotsAt: &at,
+		Check:       &control.HostBackupCheck{Target: "disk", Finished: regularNow.Add(-30 * time.Hour), Seconds: 95, OK: true, DataPercent: 5, FilesWanted: 5, FilesChosen: 5, FilesRestored: 5}}
 }
 
 func regularFailed() control.HostBackupResult {
@@ -35,6 +36,8 @@ func regularFailed() control.HostBackupResult {
 		ServiceResult: "exit-code", Error: "repository is locked, the target /mnt/backup/restic is not reachable"}
 	r.Notice = control.BackupNoticeFailed
 	r.SnapshotsError = "the repository cannot be opened"
+	r.Check = &control.HostBackupCheck{Target: "disk", Finished: regularNow.Add(-5 * time.Hour), Seconds: 12, FailedStep: "restore", ServiceResult: "exit-code",
+		Error: "ciphertext verification failed", DataPercent: 5, FilesWanted: 5, FilesChosen: 5, FilesRestored: 3}
 	return r
 }
 
@@ -52,7 +55,7 @@ func TestRegularBackupPageShowsTheLastRunAndTheSnapshots(t *testing.T) {
 	m, _ := regularModel(t, i18n.English, wideWidth, 40, regularOn())
 	screen := flat(m.render())
 	for _, want := range []string{"switched on", "Target: disk", "Time: sun 01:00 UTC", "ended well at 2026-03-04 01:00",
-		"took 12m34s", "read 48.0 GiB", "312.0 MiB of it new data", "a1b2c3d4", "E switch on", "B run now", "D switch off"} {
+		"took 12m34s", "read 48.0 GiB", "312.0 MiB of it new data", "Weekly check: ended well", "read 5% of the data and restored 5 of 5", "a1b2c3d4", "E switch on", "B run now", "D switch off"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the page lacks %q:\n%s", want, screen)
 		}
@@ -62,7 +65,7 @@ func TestRegularBackupPageShowsTheLastRunAndTheSnapshots(t *testing.T) {
 func TestRegularBackupPageNamesWhatFailed(t *testing.T) {
 	m, _ := regularModel(t, i18n.English, wideWidth, 40, regularFailed())
 	screen := flat(m.render())
-	for _, want := range []string{"failed at 2026-03-04 10:00", "in the step backup", "repository is locked", "did not end well",
+	for _, want := range []string{"failed at 2026-03-04 10:00", "in the step backup", "repository is locked", "Weekly check: FAILED", "in the step restoring the files (restore)", "3 of 5 chosen", "Check error: ciphertext verification failed", "did not end well",
 		"The list was not refreshed by the last run: the repository cannot be opened"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the page lacks %q:\n%s", want, screen)
@@ -169,5 +172,28 @@ func goldenRegular(t *testing.T, prefix string, res control.HostBackupResult, ke
 				checkGolden(t, prefix+"."+name+"."+size+".golden", screen+"\n")
 			})
 		}
+	}
+}
+
+func TestRegularBackupPageNamesTheStacksWhoseDumpFailed(t *testing.T) {
+	res := regularOn()
+	res.Last.DumpsFailed = []string{"shop/db", "wiki"}
+	m, _ := regularModel(t, i18n.English, wideWidth, 40, res)
+	if screen := flat(m.render()); !strings.Contains(screen, "No dump of: shop/db, wiki") {
+		t.Fatalf("the page does not name the failed dumps:\n%s", screen)
+	}
+}
+
+func TestRegularBackupPageTellsTheCheckThatHasNotRunOrNeededNoRestore(t *testing.T) {
+	res := regularOn()
+	res.Check = nil
+	m, _ := regularModel(t, i18n.German, wideWidth, 40, res)
+	if screen := flat(m.render()); !strings.Contains(screen, "Wöchentliche Prüfung: noch keine") {
+		t.Errorf("no word on the check:\n%s", screen)
+	}
+	res.Check = &control.HostBackupCheck{Finished: regularNow, OK: true, Skipped: true, DataPercent: 5}
+	m, _ = regularModel(t, i18n.English, wideWidth, 40, res)
+	if screen := flat(m.render()); !strings.Contains(screen, "There was no snapshot yet") {
+		t.Errorf("no word on the skipped restore:\n%s", screen)
 	}
 }

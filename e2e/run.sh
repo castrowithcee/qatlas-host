@@ -88,6 +88,10 @@ base_from='debian:12 debian:12-slim registry:2'
 # The real image of the Traefik recipe: deps pulls it, up pushes it to the registry of the environment as
 # registry.$domain/$traefik_test_path, which the test release names in place of it (traefik_test_image in lib/host.sh).
 traefik_test_path=e2e/traefik:test
+# The real PostgreSQL image of the section backups: deps pulls it, up pushes it to the registry of the environment as
+# registry.$domain/$postgres_test_path, where the stack of the dump names it (test_postgres_image in lib/host.sh).
+postgres_ref=postgres:17.6-alpine
+postgres_test_path=library/postgres:17.6-alpine
 # The simulated host: debian (default), rocky9 or rocky10. Only the sections of scenario_rhel in sections.sh run on
 # the Rocky hosts, which need their own deps run.
 host_os=${E2E_HOST:-debian}
@@ -248,7 +252,7 @@ traefik_ref() {
 
 deps() {
 	log 'pulling and building the base images (needs the internet)'
-	for image in $base_from $(traefik_ref); do
+	for image in $base_from $(traefik_ref) $postgres_ref; do
 		docker pull -q "$image" >/dev/null || fail "pulling $image failed"
 	done
 	# deps builds the host of E2E_HOST only, so a part of the final check pays for the host it runs on.
@@ -279,7 +283,7 @@ old_modules() {
 }
 
 require_base() {
-	for image in $base_from $(traefik_ref) $(host_image) $(base_image "$host_os-nodocker") $(base_image git) $(base_image skopeo); do
+	for image in $base_from $(traefik_ref) $postgres_ref $(host_image) $(base_image "$host_os-nodocker") $(base_image git) $(base_image skopeo); do
 		docker image inspect "$image" >/dev/null 2>&1 || fail "the base image $image is missing; run: e2e/run.sh deps"
 	done
 }
@@ -501,18 +505,21 @@ push_private_images() {
 		rm -rf /tmp/private-image /tmp/private-docker" || fail 'pushing the images to the private registry failed'
 }
 
-# push_traefik_image copies the Traefik image, which deps pulled, into the registry of the environment through the
-# host, so that the host needs no internet to run the Traefik recipe. The image is addressed by its ID: a pull by
-# digest leaves it without a tag.
-push_traefik_image() {
-	traefik_pushed=$(traefik_ref)
-	log "pushing the Traefik image $traefik_pushed as registry.$domain/$traefik_test_path"
-	traefik_id=$(docker image inspect -f '{{.Id}}' "$traefik_pushed") || fail "the image $traefik_pushed is missing; run: e2e/run.sh deps"
-	docker save "$traefik_id" | docker exec -i "$host" docker load -q >/dev/null
-	docker exec "$host" sh -ec "docker tag '$traefik_id' registry.$domain/$traefik_test_path
-		docker push -q registry.$domain/$traefik_test_path >/dev/null
-		docker rmi registry.$domain/$traefik_test_path >/dev/null" || fail 'pushing the Traefik image to the registry failed'
+# push_pulled_image copies the image $1, which deps pulled, into the registry of the environment as
+# registry.$domain/$2 through the host, so that the host needs no internet to run it. The image is addressed by its
+# ID: a pull by digest leaves it without a tag.
+push_pulled_image() {
+	log "pushing the image $1 as registry.$domain/$2"
+	pushed_id=$(docker image inspect -f '{{.Id}}' "$1") || fail "the image $1 is missing; run: e2e/run.sh deps"
+	docker save "$pushed_id" | docker exec -i "$host" docker load -q >/dev/null
+	docker exec "$host" sh -ec "docker tag '$pushed_id' registry.$domain/$2
+		docker push -q registry.$domain/$2 >/dev/null
+		docker rmi registry.$domain/$2 >/dev/null" || fail "pushing the image $1 to the registry failed"
 }
+
+push_traefik_image() { push_pulled_image "$(traefik_ref)" "$traefik_test_path"; }
+
+push_postgres_image() { push_pulled_image "$postgres_ref" "$postgres_test_path"; }
 
 # backup_helper_ref prints the default helper image of backups and the namespace check, name and digest.
 backup_helper_ref() {
@@ -670,6 +677,7 @@ up() {
 	push_images
 	push_private_images
 	push_traefik_image
+	push_postgres_image
 	load_backup_helper
 	check_services
 	done_=1
