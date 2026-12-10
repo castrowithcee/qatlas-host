@@ -250,7 +250,11 @@ func (r *Registry) Describe(id string, args []string, secret []byte) (Plan, erro
 }
 
 // Default is the registry of the production actions.
-func Default() *Registry {
+func Default() *Registry { return DefaultWithFirewall(DefaultFirewallHost()) }
+
+// DefaultWithFirewall is Default with the firewall actions reading fw, so that tests of a whole interface do not plan
+// on the firewall of the machine they run on.
+func DefaultWithFirewall(fw FirewallHost) *Registry {
 	r := NewRegistry()
 	for _, register := range []func(*Registry) error{
 		func(r *Registry) error { return RegisterUserActions(r, DefaultUserHost()) },
@@ -268,12 +272,12 @@ func Default() *Registry {
 		registerRebootAction,
 		func(r *Registry) error { return RegisterAutoUpdateActions(r, DefaultAutoHost()) },
 		func(r *Registry) error { return RegisterSSHActions(r, DefaultSSHHost()) },
-		func(r *Registry) error { return RegisterFirewallActions(r, DefaultFirewallHost()) },
-		func(r *Registry) error { return RegisterFirewallReasonActions(r, DefaultFirewallHost()) },
+		func(r *Registry) error { return RegisterFirewallActions(r, fw) },
+		func(r *Registry) error { return RegisterFirewallReasonActions(r, fw) },
 		func(r *Registry) error { return RegisterSecurityActions(r, DefaultSecurityHost()) },
 		registerBackupActions,
 		func(r *Registry) error { return RegisterVPNActions(r, DefaultVPNHost()) },
-		func(r *Registry) error { return RegisterFirewallFromActions(r, DefaultFirewallHost()) },
+		func(r *Registry) error { return RegisterFirewallFromActions(r, fw) },
 		RegisterRouteActions,
 	} {
 		if err := register(r); err != nil {

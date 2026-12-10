@@ -112,7 +112,7 @@ func (h VPNHost) planSetup(args []string, _ []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
-	port := h.Firewall.plan("", true, &firewallState{Port: s.Port, Protocol: "udp", Reason: vpnhub.FirewallReason})
+	port := h.Firewall.ufwPortPlan(true, &firewallState{Port: s.Port, Protocol: "udp", Reason: vpnhub.FirewallReason})
 	svc, err := h.serviceUpPart()
 	if err != nil {
 		return Plan{}, err
@@ -210,7 +210,7 @@ func (h VPNHost) routePart(n netip.Prefix, add bool) Plan {
 	return Plan{
 		Commands: []Command{{Argv: argv}},
 		Capture: func(ctx context.Context) (json.RawMessage, error) {
-			if _, err := h.Firewall.backend(ctx); err != nil {
+			if err := h.Firewall.ufwLeads(ctx); err != nil {
 				return nil, err
 			}
 			has, err := hasUFWRoute(h.Firewall.Env.FS, n)
@@ -276,15 +276,14 @@ func (h VPNHost) serviceUpPart() (Plan, error) {
 // portCloseOrSkip closes the port of the hub like the firewall action, but passes over a rule that is not there any
 // more, as after a rule taken away by hand: nothing is closed then and no other rule is touched.
 func (h VPNHost) portCloseOrSkip(port int) Plan {
-	p := h.Firewall.plan("", false, &firewallState{Port: port, Protocol: "udp"})
+	p := h.Firewall.ufwPortPlan(false, &firewallState{Port: port, Protocol: "udp"})
 	capture, resolve, seal, check := p.Capture, p.Resolve, p.Seal, p.Check
 	missing := false
 	p.Capture = func(ctx context.Context) (json.RawMessage, error) {
-		be, err := h.Firewall.backend(ctx)
-		if err != nil {
+		if err := h.Firewall.ufwLeads(ctx); err != nil {
 			return nil, err
 		}
-		ports, err := be.openPorts()
+		ports, err := ufwPorts{h.Firewall.Env}.openPorts()
 		if err != nil {
 			return nil, Refusef("the rules of the firewall cannot be read: %v", err)
 		}

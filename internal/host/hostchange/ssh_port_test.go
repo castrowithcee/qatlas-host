@@ -22,7 +22,10 @@ type portWorld struct {
 	calls  []string
 	socket bool
 	// ufw turns ufw on; its rules are in etc/ufw/user.rules.
-	ufw       bool
+	ufw bool
+	// firewalld runs with the default zone public, which lets in the ports and the service ssh named here.
+	firewalld bool
+	fwdPorts  string
 	loginPort int
 }
 
@@ -73,6 +76,18 @@ func (w *portWorld) env(_ context.Context, name string, args ...string) ([]byte,
 		return []byte(map[bool]string{true: "active\n", false: "inactive\n"}[w.socket]), nil
 	case "systemctl is-active ufw":
 		return []byte(map[bool]string{true: "active\n", false: "inactive\n"}[w.ufw]), nil
+	case "systemctl is-active firewalld":
+		return []byte(map[bool]string{true: "active\n", false: "inactive\n"}[w.firewalld]), nil
+	case "firewall-cmd --get-default-zone":
+		return []byte("public\n"), nil
+	case "firewall-cmd --zone=public --list-ports":
+		return []byte(w.fwdPorts + "\n"), nil
+	case "firewall-cmd --zone=public --list-services":
+		return []byte("dhcpv6-client ssh\n"), nil
+	case "firewall-cmd --info-service=ssh":
+		return []byte("ssh\n  ports: 22/tcp\n  includes: \n"), nil
+	case "firewall-cmd --info-service=dhcpv6-client":
+		return []byte("dhcpv6-client\n  ports: 546/udp\n"), nil
 	case "systemctl show -p LoadState --value ssh.service":
 		return []byte("loaded\n"), nil
 	case "systemctl show -p Listen --value ssh.socket":
@@ -238,6 +253,7 @@ func TestSSHPortRefusesWhatCouldLockOutOrNotCount(t *testing.T) {
 		"port in use":            {"8080", nil, "another program listens on port 8080"},
 		"port of SSH":            {"22", nil, "listens on port 22 already"},
 		"closed in ufw":          {"23456", func(_ *testing.T, w *portWorld) { w.ufw = true }, "firewall.open 23456 tcp"},
+		"closed in firewalld":    {"23456", func(_ *testing.T, w *portWorld) { w.firewalld, w.fwdPorts = true, "8080/tcp 23000-23100/udp" }, "firewalld leads the firewall and does not let port 23456 (tcp) in yet"},
 		"open change":            {"24000", func(t *testing.T, w *portWorld) { w.write(t, SSHPortDropIn, "Port 22\nPort 23456\n") }, "from a single port"},
 		"finish without a start": {"23456", nil, "ends a move that ssh.port started"},
 	} {
@@ -314,4 +330,21 @@ func TestSuggestSSHPortSkipsKnownAndUsedPorts(t *testing.T) {
 func isRefused(err error, text string) bool {
 	_, ok := isRefusal(err)
 	return ok && strings.Contains(err.Error(), text)
+}
+
+func TestSSHPortOpenInFirewalldIsAccepted(t *testing.T) {
+	for _, ports := range []string{"23456/tcp", "23000-23999/tcp"} {
+		f := newPortFixture(t, false)
+		f.firewalld, f.fwdPorts = true, ports
+		f.apply(t, ActionSSHPort, "23456")
+	}
+}
+
+func TestSSHPortFirewalldServiceOpensItsPort(t *testing.T) {
+	f := newPortFixture(t, false)
+	f.firewalld = true
+	h := SSHHost{Env: pkgmgr.Env{Run: f.env, FS: os.DirFS(f.root)}}
+	if err := h.refuseClosedInFirewall(t.Context(), 22); err != nil {
+		t.Errorf("service ssh: %v", err)
+	}
 }
