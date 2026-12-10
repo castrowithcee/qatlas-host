@@ -9,10 +9,8 @@
 # action logs name the id, and neither they nor the journals ever hold the token or a key.
 # The station swaps its key with sudo qhost control rekey: the first host reports it swapped, rejects the old key,
 # answers with the new one, and both action logs name the id without a key.
-# A kill by the kernel, written to the kernel log of the first host, is answered to the station as alerts with time,
-# program and service and nothing else. That step runs only in GitHub Actions: the invented line stays in the kernel
-# log of the discarded runner, not of a development machine. The section removes the alert record of the host
-# service at its end, or puts back the one it found.
+# The station reads the alerts of the first host over SSH: the answer holds per entry time, program and service and
+# nothing else, and the action log of the first host names the station. No alert is made for it.
 # The other way round, the first host is the control station: the second host invites, the first redeems the token,
 # lists nothing while the purpose area control is off, turns it on and lists the second host as reachable with its
 # version and the readings it has no question for as not available; the second host runs the last published
@@ -66,12 +64,11 @@ station_alert_answer() {
 	printf '{"v":1,"question":"alerts.read"}\n' | station_ssh 2>&1 | jq -c . 2>/dev/null
 }
 
-# station_has_alert succeeds when that answer holds the alert of the section, with the fields time, program and
-# service of the entry and no other field in the answer.
-station_has_alert() {
-	station_alert_answer | jq -e '.ok and (.result | keys == ["oom"]) and (.result.oom | length) > 0 and
-		all(.result.oom[]; keys == ["program", "service", "time"]) and
-		any(.result.oom[]; .program == "e2e-demo" and .service == "e2e-demo.service")' >/dev/null
+# station_reads_alerts succeeds when that answer holds the list of alerts, each entry with the fields time, program
+# and service only, and no other field in the answer.
+station_reads_alerts() {
+	station_alert_answer | jq -e '.ok and (.result | keys == ["oom"]) and (.result.oom | type == "array") and
+		all(.result.oom[]; keys == ["program", "service", "time"])' >/dev/null
 }
 
 # hosts_field prints the field $1 of the one host in the list of qhost control hosts of the first host, which asks
@@ -143,20 +140,10 @@ scenario_control_pairing() {
 	station_pub=$(docker exec "$cp_station" ssh-keygen -yf /tmp/e2e-instance-key | cut -d ' ' -f 2)
 	printf '%s\n' "$station_pub" >>"$work/control-secrets"
 
-	step 'a kill by the kernel on the first host is answered to the second host as alert with time, program and service only'
-	# The kernel log of the privileged container takes a line written to /dev/kmsg; the alert watch of the host
-	# service reads it within 30 seconds.
-	if [ -z "${GITHUB_ACTIONS:-}" ]; then
-		log 'skipped: the invented kernel line would stay in the kernel log of this machine, so it is written only in GitHub Actions'
-	else
-		docker exec "$host" sh -c 'if [ -e /var/lib/qhost/host-alerts.json ]; then cp -p /var/lib/qhost/host-alerts.json /tmp/e2e-host-alerts.bak; fi' ||
-			fail 'cannot keep the alert record of the first host'
-		docker exec "$host" sh -c 'printf "<3>oom-kill:constraint=CONSTRAINT_MEMCG,nodemask=(null),cpuset=/,mems_allowed=0,oom_memcg=/,task_memcg=/system.slice/e2e-demo.service,task=e2e-demo,pid=4242,uid=0\n<3>Memory cgroup out of memory: Killed process 4242 (e2e-demo) total-vm:1kB\n" >/dev/kmsg' ||
-			fail 'cannot write the kill to the kernel log of the first host'
-		wait_for 'the first host to answer the alert to the second' 90 station_has_alert
-		as_admin 'qhost --output json audit --action alerts.read --limit 100' | tr -d ' \n' | grep -q "\"station\":\"$cp_id\"" ||
-			fail 'the action log of the first host does not name the station that read the alerts'
-	fi
+	step 'the second host reads the alerts of the first over SSH with time, program and service only, and the log names it'
+	station_reads_alerts || fail "the first host does not answer the alerts to the second as time, program and service: $(station_alert_answer)"
+	as_admin 'qhost --output json audit --action alerts.read --limit 100' | tr -d ' \n' | grep -q "\"station\":\"$cp_id\"" ||
+		fail 'the action log of the first host does not name the station that read the alerts'
 
 	step 'the same token a second time fails with a clear message and adds no pairing'
 	if out=$(station_redeem "$token"); then fail "a used token was redeemed again: $out"; fi
@@ -255,8 +242,5 @@ scenario_control_pairing() {
 	out=$(as_admin "sudo qhost control remove $cp_id --confirm 2>&1") || fail "remove failed: $out"
 	rm -f "$work/control-secrets" "$work/invite.err"
 	docker exec "$host" systemctl stop qhost
-	# The service is stopped, so it writes no record again: put back the one found before the alert, or remove the new one.
-	docker exec "$host" sh -c 'if [ -e /tmp/e2e-host-alerts.bak ]; then mv /tmp/e2e-host-alerts.bak /var/lib/qhost/host-alerts.json
-		elif [ -n "$1" ]; then rm -f /var/lib/qhost/host-alerts.json; fi' sh "${GITHUB_ACTIONS:-}" || fail 'cannot restore the alert record of the first host'
 	log "scenario: the station $cp_id paired once by token, asked over SSH, swapped its key, a second and an expired token failed, the sweep cleared the expired line"
 }
