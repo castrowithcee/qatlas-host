@@ -64,6 +64,8 @@ type Host struct {
 	Changes func() ([]hostchange.Entry, error)
 	// UFWEnabled tells whether ufw leads the firewall; nil means it does not.
 	UFWEnabled func(ctx context.Context) bool
+	// Facts reads what the optional steps need; nil leaves every optional step done.
+	Facts func(ctx context.Context) Facts
 	// Root is put in front of /root/.ssh/authorized_keys; empty is the real root.
 	Root string
 	// Proc is the process file system.
@@ -85,6 +87,7 @@ func DefaultHost() Host {
 		UFWEnabled: func(ctx context.Context) bool {
 			return hostfirewall.UFWEnabled(ctx, hostfirewall.Env{FS: env.FS, Run: env.Run})
 		},
+		Facts: ReadFacts,
 	}
 }
 
@@ -107,6 +110,9 @@ type State struct {
 	// TrialID is the journal ID of the move that waits for its confirmation while Port is PortTrial.
 	TrialID string
 	UFW     bool
+	// FirewallTrial is the journal ID of a firewall.enable that waits for its confirmation.
+	FirewallTrial string
+	Facts
 }
 
 // Done tells whether a step is finished. The port is done once SSH listens on one port that is not the default.
@@ -121,7 +127,7 @@ func (s State) Done(step Step) bool {
 	case StepPort:
 		return s.Port == PortMoved
 	}
-	return false
+	return s.doneOptional(step)
 }
 
 // Complete says that every required step is done.
@@ -163,10 +169,19 @@ func (h Host) Detect(ctx context.Context) (State, error) {
 		return s, err
 	}
 	s.Hardened = eff.Hardened()
-	if err := h.readPorts(&s, eff.Ports); err != nil {
+	var entries []hostchange.Entry
+	var entriesErr error
+	if h.Changes != nil {
+		entries, entriesErr = h.Changes()
+	}
+	if err := h.readPorts(&s, eff.Ports, entries, entriesErr); err != nil {
 		return s, err
 	}
 	s.UFW = h.UFWEnabled != nil && h.UFWEnabled(ctx)
+	if h.Facts != nil {
+		s.Facts = h.Facts(ctx)
+	}
+	s.FirewallTrial = firewallTrial(entries)
 	return s, nil
 }
 
@@ -174,7 +189,7 @@ func completeAdmin(u hostadmin.User) bool {
 	return u.UID != 0 && !u.System && u.Admin && !*u.Locked && !*u.Expired && len(u.SSHKeys) > 0
 }
 
-func (h Host) readPorts(s *State, ports []int) error {
+func (h Host) readPorts(s *State, ports []int, entries []hostchange.Entry, entriesErr error) error {
 	if len(ports) == 0 {
 		return errors.New("the ports of the SSH server cannot be read")
 	}
@@ -186,12 +201,8 @@ func (h Host) readPorts(s *State, ports []int) error {
 		}
 		return nil
 	}
-	var entries []hostchange.Entry
-	if h.Changes != nil {
-		var err error
-		if entries, err = h.Changes(); err != nil {
-			return err
-		}
+	if entriesErr != nil {
+		return entriesErr
 	}
 	s.Port = PortBoth
 	if e, ok := hostchange.PortTrial(entries); ok {

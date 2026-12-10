@@ -2,13 +2,17 @@
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Assessment   SSH   Firewall   Unusual activity  (First setup)                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                   [ enter change port ]
+                                                                                        [ s skip ] [ enter change port ]
 ╭─ First setup ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Administrator with SSH key: demo-admin                                                                               │
 │ Login with the key tested: done                                                                                      │
 │ SSH: keys only, no login as root: done                                                                               │
 │ Password of root locked: done                                                                                        │
 │ SSH port (optional): 22                                                                                              │
+│ Firewall: not offered on this system                                                                                 │
+│ Automatic security updates: not offered on this system                                                               │
+│ Blocking of failed logins: not offered on this system                                                                │
+│ Parts of qhost: chosen                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
   Next step                                                                                                             
@@ -20,10 +24,6 @@
   A firewall of your provider, for example in its web panel, is outside this host, and qhost can neither see nor change 
   it: open the new port there too before you log in on it, or the login fails and the change is taken back at its       
   deadline.                                                                                                             
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
