@@ -148,6 +148,7 @@ func Run(opts Options) error {
 	m.sw.rt.src = readRoutesSystem(opts.Backend)
 	m.nb.src = readNetbirdSystem
 	m.ts.vpn.src = readVPNSystem
+	m.ts.nw.src = readNetShowSystem
 	m.sec.fw.src = readFirewallSystem
 	m.sec.as.src = readAssessSystem
 	m.startFirstSetup(opts.FirstSetup)

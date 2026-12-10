@@ -42,7 +42,7 @@ func (m *Model) pageAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case areaBackups:
 		return m.backupsAction(id)
 	case areaNetwork:
-		return m.vpnAction(id)
+		return m.networkPageAction(id)
 	}
 	return nil, false
 }

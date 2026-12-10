@@ -1,5 +1,5 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Deployment  [Leitstelle]  Plattform               
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Schlüsseltausch offen: Ein Host nimmt noch nur einen älteren Schlüssel dieser Leitstelle an. Er wird beim nächsten    
   Kontakt nachgezogen, solange der Zweckbereich Leitstelle an ist, oder beim nächsten Tausch des Schlüssels unter Host >
