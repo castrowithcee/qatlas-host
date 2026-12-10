@@ -50,6 +50,10 @@ var notProposable = map[string]string{
 	hostchange.ActionBackupAdopt:        "taking over a backup needs the key of its repository, which only a person gives",
 	hostchange.ActionNetworkPublic:      "turning the lookup of the public address on lets an outside service learn the address of the host and is decided by a person",
 	hostchange.ActionVPNHubRemove:       "removing the hub deletes its private key and cuts every member off; it cannot be undone and is decided by a person",
+	hostchange.ActionVPNMemberInvite:    "an invitation lets a new host into the VPN; a person makes it and hands it over",
+	hostchange.ActionVPNMemberAdd:       "the answer of a new host is free text that a person pastes; it lets the host into the VPN",
+	hostchange.ActionVPNMemberRemove:    "who may reach the hosts through the VPN is decided by a person; a proposal never touches it",
+	hostchange.ActionVPNJoin:            "the invitation is free text from the hub that a person pastes; joining makes a private key on this host",
 }
 
 // NotProposable returns the actions a proposal may not name, sorted, for the help that lists them.
