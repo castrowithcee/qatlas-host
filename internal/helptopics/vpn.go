@@ -11,6 +11,7 @@ const vpnShort = `The VPN connects your own hosts and devices through a WireGuar
 - qhost vpn hub setup <dns-name> makes this host the hub. It installs WireGuard if it is missing, makes the key of the hub on this host, opens the port in ufw and starts the interface qhost0. Nothing changes on a host until you run it.
 - qhost vpn hub show reads the state without root. qhost vpn hub remove takes the hub away.
 - Your other hosts join with a single-use invitation: qhost vpn members invite <name> on the hub, qhost vpn join <invitation> on the new host, qhost vpn members accept <answer> on the hub.
+- Your devices, such as a phone, get their configuration on the hub: qhost vpn devices add <name> shows it once as a QR code for the WireGuard app.
 - The DNS name must already point to this host; qhost sets no DNS record. Only ufw is supported as the firewall.
 - In the terminal interface the main item Network has the tab VPN with the same.
 
@@ -44,4 +45,12 @@ qhost vpn members list shows the members with name, address, public key, when th
 
 These are the actions vpn.member-invite, vpn.member-add, vpn.member-remove and vpn.join; 'sudo qhost host undo' takes each of them back. None can be proposed: who may reach your hosts through the VPN is decided by a person.
 
-The members reach each other through the hub. The firewall of a member stays as it is, so a service on a member is reachable over the VPN only where its firewall lets it through. The VPN is for your own hosts and devices. SSH from outside stays open as it is. Devices are not part of this yet.`
+Your own devices, such as a phone or a laptop, join on the hub alone: qhost vpn devices add <name> [--key <public-key>] [--internet] [--file <path>] gives the device the next free address and adds it as a peer to /etc/wireguard/qhost0.conf, reloads wg-quick@qhost0 so that the running interface takes it without cutting the other members off, and records it as a member of the kind device in /etc/qhost/vpn.json. Its configuration has the hub as its only peer at the DNS name and port of the hub, with a keepalive of 25 seconds.
+
+- Without --key qhost makes the key pair of the device on the hub with wg genkey and shows the configuration once: as a QR code for the WireGuard app and as text, and with --file also in a new file that belongs to the admin behind sudo, mode 0600, never over an existing file. Then the private key is gone from the host: no journal, log, state file, argument or proposal holds it, and an agent cannot run the command. Delete the file once the device has the configuration. A lost configuration means removing the device and adding it again. With --output json the field config holds it.
+- With --key the WireGuard app of the device made the key pair and shows the public key; qhost checks that it is a WireGuard key and adds only that. The configuration it shows has a comment in place of the private key; fill its values into the tunnel of the app.
+- By default the device sends only the traffic for the network of the VPN through the hub. With --internet it sends all its traffic through the hub (AllowedIPs 0.0.0.0/0); for the internet the hub must forward that traffic to the outside and translate its address (NAT), which qhost does not set up.
+
+qhost vpn members list shows the devices with the kind device, and qhost vpn devices remove <name> takes a device out like a member. The action is vpn.device-add; 'sudo qhost host undo' takes it back. It cannot be proposed: it makes a private key that only the person at the terminal may see.
+
+The members reach each other through the hub. The firewall of a member stays as it is, so a service on a member is reachable over the VPN only where its firewall lets it through. The VPN is for your own hosts and devices. SSH from outside stays open as it is.`

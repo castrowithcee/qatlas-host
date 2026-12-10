@@ -54,6 +54,7 @@ var notProposable = map[string]string{
 	hostchange.ActionVPNMemberAdd:       "the answer of a new host is free text that a person pastes; it lets the host into the VPN",
 	hostchange.ActionVPNMemberRemove:    "who may reach the hosts through the VPN is decided by a person; a proposal never touches it",
 	hostchange.ActionVPNJoin:            "the invitation is free text from the hub that a person pastes; joining makes a private key on this host",
+	hostchange.ActionVPNDeviceAdd:       "adding a device makes a private key that only the person at the terminal may see, or takes a key the person pastes",
 }
 
 // NotProposable returns the actions a proposal may not name, sorted, for the help that lists them.

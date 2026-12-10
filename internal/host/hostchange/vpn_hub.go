@@ -87,6 +87,7 @@ func RegisterVPNActions(r *Registry, h VPNHost) error {
 		{ID: ActionVPNHubSetup, Plan: h.planSetup, Inverse: h.inverse}, {ID: ActionVPNHubRemove, Plan: h.planRemove},
 		{ID: ActionVPNMemberInvite, Plan: h.planInvite, Inverse: h.inverse}, {ID: ActionVPNMemberAdd, Plan: h.planMemberAdd, Inverse: h.inverse},
 		{ID: ActionVPNMemberRemove, Plan: h.planMemberRemove, Inverse: h.inverse}, {ID: ActionVPNJoin, Plan: h.planJoin, Inverse: h.inverse},
+		{ID: ActionVPNDeviceAdd, Plan: h.planDeviceAdd, Inverse: h.inverse},
 	} {
 		if err := r.Register(d); err != nil {
 			return err
@@ -385,6 +386,8 @@ func (h VPNHost) inversePart(ps recipePartState) (Plan, error) {
 		return h.Firewall.inverse(true)(ps.State)
 	case vpnPartPeerConfig, vpnPartPeerLive:
 		return inversePeer(ps)
+	case vpnPartDevicePeer:
+		return inverseDevicePeer(ps)
 	case vpnPartService:
 		ps.Kind = partServiceUp // the part is the generic one that turned the unit on
 		return recipeActions{rd: h.Services}.inverseService(ps)

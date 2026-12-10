@@ -37,6 +37,8 @@ var notFunctions = map[string]string{
 	"vpn members accept":     "a person pastes the answer of a new host, which lets it into the VPN; the action vpn.member-add is not proposable",
 	"vpn members remove":     "who may reach the hosts through the VPN is decided by a person; the action vpn.member-remove is not proposable",
 	"vpn join":               "a person pastes the invitation of the hub, and the host makes its private key; the action vpn.join is not proposable",
+	"vpn devices add":        "a person adds a device and alone sees its private key once; the action vpn.device-add is not proposable",
+	"vpn devices remove":     "who may reach the hosts through the VPN is decided by a person; the action vpn.member-remove is not proposable",
 	"backup target show-key": "shows the key of the backups to a person; an agent never sees it",
 	"backup adopt":           "a person takes over a backup by typing the key of its repository; an agent never sees the key",
 	"control pair":           "is the forced command of an invitation, which registers the key of a control station read on standard input",

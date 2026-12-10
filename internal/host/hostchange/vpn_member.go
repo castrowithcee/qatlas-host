@@ -239,10 +239,14 @@ func (h VPNHost) planMemberRemove(args []string, _ []byte) (Plan, error) {
 		return hubRuns()
 	}
 	parts := []recipePart{{vpnPartPeerLive, peerPart(vpnPartPeerLive, peer)}, {vpnPartPeerConfig, peerPart(vpnPartPeerConfig, peer)}, drop}
-	sentence := fmt.Sprintf("Remove the member %s (address %s, public key %s) from your WireGuard network: qhost takes the peer off the running "+
-		"interface %s with wg set, out of %s and out of %s. The host can no longer reach the hub or the other members; its own configuration "+
-		"stays there until it is removed on that host. Undo adds it again with the same key.",
-		name, m.Address, m.PublicKey, vpnhub.Interface, vpnhub.ConfigPath, vpnhub.StatePath)
+	what := "host"
+	if m.Device {
+		what = "device"
+	}
+	sentence := fmt.Sprintf("Remove the %s %s (address %s, public key %s) from your WireGuard network: qhost takes the peer off the running "+
+		"interface %s with wg set, out of %s and out of %s. The %s can no longer reach the hub or the other members; its own configuration "+
+		"stays there until it is removed on that %s. Undo adds it again with the same key.",
+		what, name, m.Address, m.PublicKey, vpnhub.Interface, vpnhub.ConfigPath, vpnhub.StatePath, what, what)
 	return composePlan(sentence, guard, parts), nil
 }
 

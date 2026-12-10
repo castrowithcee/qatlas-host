@@ -101,12 +101,11 @@ func newVPNMembersInviteCommand(program *cobracli.Program, secrets *redact.Redac
 // newVPNMemberChangeCommand is a command of the hub that runs action with its one argument.
 func newVPNMemberChangeCommand(program *cobracli.Program, secrets *redact.Redactor, use, short, action, long string) *cobra.Command {
 	var gate *cobracli.Gate
-	name := "vpn members " + strings.Fields(use)[0]
 	cmd := &cobra.Command{
 		Use: use, Short: short, Long: long + "\nWithout --confirm it shows the sentence and the commands and exits with code 2.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
-			if err := requireRoot(name); err != nil {
+			if err := requireRoot(strings.TrimPrefix(c.CommandPath(), c.Root().Name()+" ")); err != nil {
 				return err
 			}
 			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
@@ -121,9 +120,10 @@ func newVPNMembersListCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{
 		Use:   "list",
 		Short: "List the members and the open invitations of the hub",
-		Long: "Lists the members of " + vpnhub.StatePath + " with name, address, public key, when they joined and their last contact,\n" +
-			"and the open invitations with their expiry. The last contact is the latest handshake of WireGuard; only root reads it,\n" +
-			"so without sudo it says needs-root. It changes nothing and shows no private key.",
+		Long: "Lists the members of " + vpnhub.StatePath + ", hosts of the kind member and devices of the kind device, with name,\n" +
+			"address, public key, when they joined and their last contact, and the open invitations with their expiry. The last\n" +
+			"contact is the latest handshake of WireGuard; only root reads it, so without sudo it says needs-root. It changes nothing\n" +
+			"and shows no private key.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			r, err := vpnMembersResult(c.Context())
@@ -153,7 +153,11 @@ func vpnMembersResult(ctx context.Context) (output.Collection, error) {
 				last = time.Unix(n, 0).UTC().Format(time.RFC3339)
 			}
 		}
-		out.Rows = append(out.Rows, output.Row{"name": m.Name, "kind": "member", "address": m.Address, "public_key": m.PublicKey,
+		kind := "member"
+		if m.Device {
+			kind = "device"
+		}
+		out.Rows = append(out.Rows, output.Row{"name": m.Name, "kind": kind, "address": m.Address, "public_key": m.PublicKey,
 			"joined": m.Joined.UTC().Format(time.RFC3339), "expires": "", "last_contact": last})
 	}
 	for _, i := range st.Invites {

@@ -210,7 +210,11 @@ func AddPeer(conf []byte, m Member) ([]byte, error) {
 		return nil, fmt.Errorf("the key of %s is a peer of the hub already", m.Name)
 	}
 	out := strings.TrimRight(string(conf), "\n") + "\n"
-	return []byte(out + fmt.Sprintf("\n[Peer]\n# qhost member %s\nPublicKey = %s\nAllowedIPs = %s/32\n", m.Name, m.PublicKey, m.Address)), nil
+	kind := "member"
+	if m.Device {
+		kind = "device"
+	}
+	return []byte(out + fmt.Sprintf("\n[Peer]\n# qhost %s %s\nPublicKey = %s\nAllowedIPs = %s/32\n", kind, m.Name, m.PublicKey, m.Address)), nil
 }
 
 // RemovePeer takes the section of the peer with the key out of the configuration; without it the configuration
