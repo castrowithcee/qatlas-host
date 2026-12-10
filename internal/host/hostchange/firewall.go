@@ -265,6 +265,13 @@ func (c *firewallChange) plan(sentence string) Plan {
 	}
 }
 
+// ufwPortPlan opens or closes a single port in ufw like the firewall actions, for actions that need ufw to lead, such
+// as the WireGuard hub; its capture refuses where another firewall leads.
+func (h FirewallHost) ufwPortPlan(open bool, st *firewallState) Plan {
+	st.Firewall = fwUFW
+	return (&firewallChange{h: h, open: open, st: st}).plan("")
+}
+
 // withBlock names in the preview and the sentence what Resolve adds while the firewall for containers is on: the block
 // is written again and ufw reloaded. Without the block the plan stays as it is.
 func (h FirewallHost) withBlock(p Plan) Plan {

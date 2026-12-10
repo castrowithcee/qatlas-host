@@ -4,8 +4,8 @@
 // Default registers the production actions: the user actions of users.go, the folder action of folder.go and
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
 // actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the ban
-// action of fail2ban.go, the firewall actions of firewall.go, the restart of reboot.go and the backup target actions of
-// backup_targets.go.
+// action of fail2ban.go, the firewall actions of firewall.go, the restart of reboot.go, the backup target actions of
+// backup_targets.go and the actions of the WireGuard hub in vpn_hub.go.
 package hostchange
 
 import (
@@ -276,6 +276,7 @@ func DefaultWithFirewall(fw FirewallHost) *Registry {
 		func(r *Registry) error { return RegisterFirewallReasonActions(r, fw) },
 		func(r *Registry) error { return RegisterSecurityActions(r, DefaultSecurityHost()) },
 		registerBackupActions,
+		func(r *Registry) error { return RegisterVPNActions(r, DefaultVPNHost()) },
 		func(r *Registry) error { return RegisterFirewallFromActions(r, fw) },
 		RegisterRouteActions,
 	} {

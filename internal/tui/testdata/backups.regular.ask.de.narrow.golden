@@ -8,17 +8,17 @@
 │ Zeit: ║ ⚠ Jetzt ein Backup an das Ziel disk starten, außer der       ║       │
 │ Letzte║   Reihe?                                                     ║8.0    │
 │ GiB, d║                                                              ║       │
-╰───────║ Das System startet die Backup-Unit im Hintergrund. Sie       ║───────╯
-        ║ wartet auf ihren Platz unter den schweren Aufgaben des Hosts ║        
-  Stände║ und beginnt womöglich später. Sie legt einen Stand an und    ║        
-  Umfang║ entfernt die Stände jenseits der Aufbewahrung. Das Ergebnis  ║e und 12
-  monatl║ erscheint hier nach dem Ende, lade die Seite neu, um es zu   ║        
-  STAND ║ lesen.                                                       ║        
-  ──────║ $ systemctl start --no-block -- qhost-backup.service         ║        
-> a1b2c3║                                                              ║        
-  e5f6a7║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-  c9d0e1║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
-        ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
+│ Wöchen║ Das System startet die Backup-Unit im Hintergrund. Sie       ║e las  │
+│ 5% der║ wartet auf ihren Platz unter den schweren Aufgaben des Hosts ║her.   │
+╰───────║ und beginnt womöglich später. Sie legt einen Stand an und    ║───────╯
+        ║ entfernt die Stände jenseits der Aufbewahrung. Das Ergebnis  ║        
+  Stände║ erscheint hier nach dem Ende, lade die Seite neu, um es zu   ║        
+  Umfang║ lesen.                                                       ║e und 12
+  monatl║ $ systemctl start --no-block -- qhost-backup.service         ║        
+  STAND ║                                                              ║        
+  ──────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+> a1b2c3║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+  e5f6a7╚══════════════════════════════════════════════════════════════╝        
+  c9d0e1f2  2026-03-02 01:00  -         -                                       
                                                                                 
 ? Hilfe  k Aktionen                                                             

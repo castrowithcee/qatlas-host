@@ -593,7 +593,7 @@ func (m *Model) input() kittui.InputFocus {
 		return focus
 	}
 	switch m.area {
-	case areaDetail, areaSoftware:
+	case areaDetail, areaSoftware, areaNetwork:
 		switch {
 		case m.set.form != nil:
 			return m.formInput()
@@ -1124,7 +1124,7 @@ func (m *Model) footer() []kittui.Hint {
 		return m.stacksFooter(common, nav)
 	case m.area == areaSystem:
 		return m.systemFooter(common, nav)
-	case m.area == areaSecurity, m.area == areaBackups, m.area == areaControl:
+	case m.area == areaSecurity, m.area == areaBackups, m.area == areaControl, m.area == areaNetwork:
 		return m.ownAreaFooter(common, nav)
 	}
 	return m.overviewFooter(common, nav)

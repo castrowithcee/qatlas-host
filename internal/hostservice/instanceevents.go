@@ -83,6 +83,10 @@ func (s *server) startNotify(ctx context.Context, cfg Config, secrets *redact.Re
 	if s.backup != nil {
 		s.backup.submit = s.notify.submit
 		wg.Go(func() { s.backup.run(ctx) })
+		if s.backupCheck != nil {
+			s.backupCheck.submit = s.notify.submit
+			wg.Go(func() { s.backupCheck.run(ctx) })
+		}
 	}
 	wg.Go(func() {
 		if cfg.InstanceEvents != "" {

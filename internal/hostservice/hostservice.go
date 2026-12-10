@@ -80,6 +80,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	s := newServer(cfg, log, audit, now)
 	if cfg.Backup != nil {
 		s.backup = &backupWatch{cfg: *cfg.Backup, now: now, state: cfg.StateDir, log: log}
+		s.backupCheck = newBackupCheckWatch(*cfg.Backup, cfg.StateDir, now, log)
 	}
 	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown, cfg.HookSetUp, cfg.Hooks),
 		proposals.IDPrefix(control.HostProposalIDPrefix))
@@ -191,6 +192,8 @@ type server struct {
 	resources   *resourceWatch
 	// backup watches the result of the regular backup; nil without Config.Backup.
 	backup *backupWatch
+	// backupCheck watches the result of the weekly check of the backups; nil without Config.Backup.CheckResultPath.
+	backupCheck *backupCheckWatch
 	// security is the watch for anomalies; nil while it is off.
 	security *securityWatch
 	vault    *hostvault.Store
