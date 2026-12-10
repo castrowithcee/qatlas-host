@@ -34,6 +34,10 @@ const (
 
 var kinds = []Kind{Window, Backup, HostUpdate, Report}
 
+// BackupCheckWait is how long the turn of the weekly check of the backups (ownunits.BackupCheckTurn) waits for the
+// line: the check has no slot in the schedule. The turn announces the kind Backup.
+const BackupCheckWait = 12 * time.Hour
+
 // ParseKind returns the kind of a unit of the system named s, or false when s is none of them. Report is no such
 // kind: only the host service takes it.
 func ParseKind(s string) (Kind, bool) {

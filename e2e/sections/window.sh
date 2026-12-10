@@ -335,7 +335,7 @@ scenario_tui() {
 	out=$(qd --output json stack changelog demo-cache --major) || fail "changelog --major failed: $out"
 	printf '%s' "$out" | jq -e 'length > 0 and all(.[]; .kind == "major")' >/dev/null || fail "changelog --major shows more than the major notes: $out"
 
-	step 'sudo qhost opens the interface on the overview, and Right six times on the tab line lists the demo stacks under Deployment'
+	step 'sudo qhost opens the interface on the overview, and Right seven times on the tab line lists the demo stacks under Deployment'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
@@ -346,8 +346,8 @@ scenario_tui() {
 	tui_wait host 10 tui_main_shown
 	tui_send Right
 	tui_wait security 10 tui_main_shown
-	# Backups, Monitoring and Software stand between Security and Deployment; Network is not shown on a host without a
-	# client.
+	# Backups, Monitoring, Software and Network stand between Security and Deployment; every host shows Network with
+	# the hub of the own VPN.
 	tui_send Right
 	tui_wait 'The backups of this host go to these targets' 10
 	tui_send Right
@@ -355,6 +355,8 @@ scenario_tui() {
 	tui_wait 'Read with: qhost logs' 30
 	tui_send Right
 	tui_wait software 10 tui_main_shown
+	tui_send Right
+	tui_wait 'Your own VPN (WireGuard hub)' 10
 	tui_send Right
 	for name in demo-stack demo-cache demo-paused demo-pinned; do tui_wait "$name" 30; done
 	tui_wait 'q quit' 10
@@ -816,7 +818,8 @@ scenario_tui() {
 	tui_wait 'Deutsch' 10
 	tui_send F2
 	tui_wait 'Die Einstellungen sind gespeichert.' 10
-	tui_wait "$tui_icon_platform Plattform" 10
+	# The German main point line drops its icons when it is too wide; Übersicht stands in it in German only.
+	tui_wait 'Übersicht' 10
 	tui_send Escape
 	tui_wait 'Zeitplan' 10
 	tui_area deployment/stacks
@@ -829,7 +832,7 @@ scenario_tui() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_overview Übersicht" 30
+	tui_wait Übersicht 30
 	tui_wait 'Überwachung' 30
 	tui_wait 'q Beenden' 10
 	tui_area platform/general

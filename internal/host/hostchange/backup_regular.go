@@ -99,9 +99,13 @@ func (h BackupHost) planEnable(args []string, _ []byte) (Plan, error) {
 		Sentence: fmt.Sprintf("Switch on the regular backup of the host to the backup target %s at %s (systemd time): write the "+
 			"service %s and the timer %s and start the timer. The system then runs restic as root in a sandbox that reads "+
 			"everything, writes only its cache, its result %s and, for a folder on the host, the folder of the target, and reaches only the target; qhost does not run the backup. "+
+			"Once a week, never beside a backup, a second service %s with the timer %s checks the backups: it reads a part of the "+
+			"data from the target, restores a few random files of the last snapshot into a private folder, verifies them and "+
+			"deletes them, in a sandbox that writes only its own folders and its result %s. "+
 			"The choice of the target is kept in %s.", target, calendar, backuprun.ServicePath, backuprun.TimerPath,
-			backuprun.ResultPath, backuprun.SettingsPath),
-		Commands:      h.enableCommands(h.preview(backuprun.ServicePath, backuprun.TimerPath, backuprun.SettingsPath)),
+			backuprun.ResultPath, backuprun.CheckServicePath, backuprun.CheckTimerPath, backuprun.CheckResultPath, backuprun.SettingsPath),
+		Commands: h.enableCommands(h.preview(backuprun.ServicePath, backuprun.TimerPath, backuprun.SettingsPath,
+			backuprun.CheckServicePath, backuprun.CheckTimerPath)),
 		NotReversible: "it is switched off again with " + ActionBackupDisable,
 		Capture: func(context.Context) (json.RawMessage, error) {
 			var made error
@@ -122,7 +126,8 @@ func (h BackupHost) enableCommands(files []backupFile) []Command {
 	return append(writeBackupFiles(files),
 		Command{Argv: []string{"systemctl", "daemon-reload"}},
 		Command{Argv: []string{"systemctl", "enable", "--", backuprun.TimerUnit}},
-		Command{Argv: []string{"systemctl", "restart", "--", backuprun.TimerUnit}})
+		Command{Argv: []string{"systemctl", "restart", "--", backuprun.TimerUnit}},
+		Command{Argv: []string{"systemctl", "enable", "--now", "--", backuprun.CheckTimerUnit}})
 }
 
 // enableFiles makes the service, the timer and the settings with the target chosen.
@@ -140,27 +145,34 @@ func (h BackupHost) enableFiles(target, calendar string) ([]backupFile, error) {
 	if err != nil {
 		return nil, err
 	}
-	return []backupFile{service, {path: h.path(backuprun.TimerPath), content: backuprun.Timer(calendar)}, settings}, nil
+	check, err := h.checkServiceFile(s)
+	if err != nil {
+		return nil, err
+	}
+	return []backupFile{service, {path: h.path(backuprun.TimerPath), content: backuprun.Timer(calendar)}, settings, check,
+		{path: h.path(backuprun.CheckTimerPath), content: backuprun.CheckTimer()}}, nil
 }
 
 func (h BackupHost) planDisable(args []string, _ []byte) (Plan, error) {
 	if len(args) != 0 {
 		return Plan{}, Argf("%s takes no arguments", ActionBackupDisable)
 	}
-	service, timer := h.path(backuprun.ServicePath), h.path(backuprun.TimerPath)
+	paths := []string{h.path(backuprun.TimerPath), h.path(backuprun.ServicePath),
+		h.path(backuprun.CheckTimerPath), h.path(backuprun.CheckServicePath)}
 	return Plan{
 		Sentence: fmt.Sprintf("Switch off the regular backup of the host: stop and disable the timer %s and delete it and the "+
-			"service %s. A backup that runs now still ends. The settings in %s, the backup targets and the snapshots at "+
-			"the targets stay.", backuprun.TimerUnit, backuprun.ServicePath, backuprun.SettingsPath),
+			"service %s, and do the same for the weekly check, its timer %s and its service %s. A backup or a check that runs "+
+			"now still ends. The settings in %s, the backup targets and the snapshots at the targets stay.",
+			backuprun.TimerUnit, backuprun.ServicePath, backuprun.CheckTimerUnit, backuprun.CheckServicePath, backuprun.SettingsPath),
 		Commands: []Command{
-			{Argv: []string{"systemctl", "disable", "--now", "--", backuprun.TimerUnit}},
-			{Argv: []string{"rm", "-f", "--", timer, service}},
+			{Argv: []string{"systemctl", "disable", "--now", "--", backuprun.TimerUnit, backuprun.CheckTimerUnit}},
+			{Argv: append([]string{"rm", "-f", "--"}, paths...)},
 			{Argv: []string{"systemctl", "daemon-reload"}},
 		},
 		NotReversible: "it is switched on again with " + ActionBackupEnable,
 		Capture:       func(context.Context) (json.RawMessage, error) { return nil, h.requireEnabled() },
 		Check: func(context.Context) error {
-			for _, p := range []string{timer, service} {
+			for _, p := range paths {
 				if _, err := os.Lstat(p); !errors.Is(err, fs.ErrNotExist) {
 					return fmt.Errorf("%s is still there after the change", p)
 				}

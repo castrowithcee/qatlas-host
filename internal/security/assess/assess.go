@@ -124,7 +124,10 @@ type Env struct {
 	Firewall func(ctx context.Context) firewall.Report
 	// Users lists the local users.
 	Users func() ([]hostadmin.User, error)
-	Now   func() time.Time
+	// Bans counts the addresses the ban tools block now; nil leaves the count out. Only the host service can read
+	// them, so a caller that has no way to ask it leaves this nil.
+	Bans func(ctx context.Context) (int, error)
+	Now  func() time.Time
 }
 
 // SystemEnv reads the real host, with the firewall report read by fw.

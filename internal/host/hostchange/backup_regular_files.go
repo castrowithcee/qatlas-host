@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
@@ -74,15 +75,37 @@ func (h BackupHost) settingsFile(s backuprun.Settings) (backupFile, error) {
 	return backupFile{path: h.path(backuprun.SettingsPath), content: string(data)}, err
 }
 
-// serviceFile makes the service unit for the settings s with the target they name from the list of the targets.
-func (h BackupHost) serviceFile(s backuprun.Settings) (backupFile, error) {
+// target is the target the settings s name, from the list of the targets.
+func (h BackupHost) target(s backuprun.Settings) (backuptarget.Target, error) {
 	st, err := readBackupTargets()
 	if err != nil {
-		return backupFile{}, err
+		return backuptarget.Target{}, err
 	}
 	t, ok := st.Targets[s.Target]
 	if !ok {
-		return backupFile{}, Refusef("there is no backup target %q; set one up with %s", s.Target, ActionBackupAddTarget)
+		return backuptarget.Target{}, Refusef("there is no backup target %q; set one up with %s", s.Target, ActionBackupAddTarget)
+	}
+	return t, nil
+}
+
+// checkServiceFile makes the service unit of the weekly check for the settings s.
+func (h BackupHost) checkServiceFile(s backuprun.Settings) (backupFile, error) {
+	t, err := h.target(s)
+	if err != nil {
+		return backupFile{}, err
+	}
+	content, err := backuprun.CheckService(s, t)
+	if err != nil {
+		return backupFile{}, Refusef("%v", err)
+	}
+	return backupFile{path: h.path(backuprun.CheckServicePath), content: content}, nil
+}
+
+// serviceFile makes the service unit for the settings s with the target they name from the list of the targets.
+func (h BackupHost) serviceFile(s backuprun.Settings) (backupFile, error) {
+	t, err := h.target(s)
+	if err != nil {
+		return backupFile{}, err
 	}
 	packages := backuprun.PackageList(pkgmgr.BackendName(h.Env))
 	if packages == nil {
@@ -104,7 +127,7 @@ func (h BackupHost) planSettings(args []string, _ []byte) (Plan, error) {
 	reload := Command{Argv: []string{"systemctl", "daemon-reload"}}
 	return Plan{
 		Sentence:      settingsSentence(s),
-		Commands:      append(writeBackupFiles(h.preview(backuprun.SettingsPath, backuprun.ServicePath)), reload),
+		Commands:      append(writeBackupFiles(h.preview(backuprun.SettingsPath, backuprun.ServicePath, backuprun.CheckServicePath)), reload),
 		NotReversible: "the settings are changed again with " + ActionBackupSettings,
 		Capture: func(context.Context) (json.RawMessage, error) {
 			var made error
@@ -142,7 +165,11 @@ func (h BackupHost) settingsFiles(args []string) ([]backupFile, error) {
 	if err != nil {
 		return nil, err
 	}
-	return []backupFile{settings, service}, nil
+	check, err := h.checkServiceFile(next)
+	if err != nil {
+		return nil, err
+	}
+	return []backupFile{settings, service, check}, nil
 }
 
 func settingsSentence(s backuprun.Settings) string {
@@ -153,10 +180,11 @@ func settingsSentence(s backuprun.Settings) string {
 		return strings.Join(paths, ", ")
 	}
 	return fmt.Sprintf("Change the settings of the regular backup: besides its standard scope it also saves %s, it also leaves "+
-		"out %s, and it keeps the last snapshot of each of %d days, %d weeks and %d months. Write them to %s and, while the "+
-		"backup is switched on, its service %s, which the next run uses.",
+		"out %s, and it keeps the last snapshot of each of %d days, %d weeks and %d months. The weekly check reads %d%% of "+
+		"the data and restores %d random files. Write them to %s and, while the backup is switched on, its service %s and the "+
+		"service %s of the check, which the next run uses.",
 		list(s.Include, "nothing"), list(s.Exclude, "nothing beyond the fixed exclusions"), s.Keep.Daily, s.Keep.Weekly,
-		s.Keep.Monthly, backuprun.SettingsPath, backuprun.ServicePath)
+		s.Keep.Monthly, s.CheckData(), s.CheckFileCount(), backuprun.SettingsPath, backuprun.ServicePath, backuprun.CheckServicePath)
 }
 
 // Reschedule writes the timer of the regular backup with the new time of its place, reloads systemd and

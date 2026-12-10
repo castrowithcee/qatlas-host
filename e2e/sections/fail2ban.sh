@@ -5,7 +5,9 @@
 # and failed SSH logins from a second container of the test network get its address banned in the nftables table of
 # fail2ban and in no other rule; a login from the host itself would never count (ignoreip and ignoreself). qhost
 # software bans lists the ban without sudo; sudo qhost software unban fail2ban changes nothing without --confirm, lifts the
-# ban with it as a journal entry, and the undo bans the address again. Removing the recipe ends the section, and
+# ban with it as a journal entry, and the undo bans the address again. The assessment names bans.none while no tool
+# runs and the number of bans while fail2ban does; a channel of the host with the daily security report gets the
+# ban in the line of its jail once the schedule puts the start of the updates of the host a minute behind. Removing the recipe ends the section, and
 # what the packages leave is purged, so the host has the packages it had before.
 # Debian only: on the RHEL family fail2ban comes from EPEL, which the local package source does not hold.
 # Needs install: the host service, the release and the journal of the host changes. The root helper, which alone
@@ -59,6 +61,44 @@ f2b_lists() {
 	printf '%s' "$1" | grep -qF "\"tool\":\"fail2ban\",\"jail\":\"sshd\",\"address\":\"$2\""
 }
 
+# f2b_assess prints the assessment as JSON, read without sudo.
+f2b_assess() {
+	out=$(as_admin 'qhost --output json security assess 2>&1') || fail "qhost security assess failed: $out"
+	printf '%s' "$out"
+}
+
+# f2b_clock prints the time of day on the host, $1 minutes ago, as HH:MM in the clock the schedule uses (local).
+f2b_clock() { docker exec "$host" date -d "$1 minutes ago" +%H:%M; }
+
+# f2b_report_has succeeds when the webhook receiver recorded a daily security report with the ban in the jail sshd
+# and the address $1 as one of the blocked addresses; a webhook gets the report as JSON.
+f2b_report_has() {
+	hook_has /notify security-report '\"jails\":[{\"name\":\"sshd\",\"count\":1}]' "\\\"addresses\\\":[\\\"$1\\\"]"
+}
+
+# f2b_report makes the host service send the daily report, which comes at the start of the updates of the host: the
+# schedule is moved so that this start was two minutes ago, which is later than the one the service has noted for the
+# last report. The channel and the schedule are put back as they were found.
+f2b_report() {
+	f2b_sched=$(qd --output json schedule show) || fail "schedule show failed: $f2b_sched"
+	f2b_anchor=$(printf '%s' "$f2b_sched" | jq -r '.[] | select(.place == "backup") | .start')
+	f2b_gap=$(printf '%s' "$f2b_sched" | jq -r '.[] | select(.place == "backup") | .gap')
+	f2b_file=0
+	if docker exec "$host" test -e /etc/qhost/schedule.json; then f2b_file=1; fi
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add f2b-report --type webhook --events backup-done --report daily) || fail "notify add f2b-report failed: $out"
+	# The start of the updates is the anchor plus two gaps, and the gap is kept.
+	gap_minutes=$(printf '%s' "$f2b_gap" | awk '/h/ { split($0, p, "h"); m = p[1] * 60; sub(/^[0-9]+h/, "", $0); sub(/m$/, "", $0); print m + $0; next } { sub(/m$/, "", $0); print $0 }')
+	out=$(qd schedule set --anchor "$(f2b_clock $((2 + 2 * gap_minutes)))") || fail "schedule set failed: $out"
+	if ! (wait_for 'the daily security report with the ban' 180 f2b_report_has "$f2b_ip"); then
+		fail "the webhook receiver got no security report with the ban of $f2b_ip: $(docker exec "$prefix-hooks" cat /data/requests.jsonl 2>&1 | tail -n 5)"
+	fi
+	out=$(qd notify remove f2b-report --yes) || fail "notify remove f2b-report failed: $out"
+	out=$(qd schedule set --anchor "$f2b_anchor") || fail "schedule set cannot put the anchor back: $out"
+	if [ "$f2b_file" = 0 ]; then docker exec "$host" rm -f /etc/qhost/schedule.json; fi
+}
+
 # scenario_fail2ban runs the section; see its head.
 scenario_fail2ban() {
 	f2b_client=$prefix-fail2ban-client
@@ -67,6 +107,9 @@ scenario_fail2ban() {
 	[ "$(docker exec "$host" systemctl is-active qhost-helper.socket)" = active ] || fail "the doctor did not set up the root helper: $out"
 	wait_for 'sshd to run' 30 docker exec "$host" systemctl is-active --quiet ssh
 	f2b_known >"$work/fail2ban-packages"
+	step 'no tool bans yet: the assessment names bans.none with the recipe fail2ban as its fix'
+	printf '%s' "$(f2b_assess)" | jq -e '[.findings[] | select(.id == "bans.none")] | length == 1 and .[0].fix.action == "recipe.install" and .[0].fix.args == ["fail2ban"]' >/dev/null ||
+		fail "the assessment lacks bans.none with its fix: $(f2b_assess)"
 	packages_provide_updates || fail 'cannot refresh the local package source'
 
 	step 'a fail2ban installed by hand is foreign: list and show name it so, bans reads it, install refuses it and changes nothing'
@@ -118,6 +161,11 @@ scenario_fail2ban() {
 		fail "an nftables rule outside the table f2b-table names $f2b_ip: $rules"
 	fi
 	if docker exec "$host" iptables-save 2>/dev/null | grep -qFw "$f2b_ip"; then fail "an iptables rule names $f2b_ip"; fi
+
+	step 'the assessment drops bans.none and names the number of bans, and the daily security report lists the ban per jail'
+	printf '%s' "$(f2b_assess)" | jq -e '([.findings[] | select(.id == "bans.none")] | length == 0) and ([.checks[] | select(.id == "ban-tool")][0] | .state == "ok" and (.note | test("^[1-9][0-9]* address(es)? (is|are) banned now$")))' >/dev/null ||
+		fail "the assessment does not name the bans of fail2ban: $(f2b_assess)"
+	f2b_report
 
 	step 'sudo qhost software unban fail2ban changes nothing without --confirm, lifts the ban with it, and the undo bans the address again'
 	if out=$(as_admin "sudo qhost software unban fail2ban sshd $f2b_ip 2>&1"); then
