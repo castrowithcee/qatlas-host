@@ -1,10 +1,10 @@
 ---
 title: Routen
-keywords: [Routen, Domain, Reverse Proxy, Traefik, Zertifikat, Let's Encrypt, Labels, Netz, Rollout]
+keywords: [Routen, Domain, Reverse Proxy, Traefik, Caddy, Zertifikat, Let's Encrypt, Labels, Netz, Rollout]
 ---
 # Routen
 
-Eine Route schickt die Anfragen für eine Domain über HTTPS an genau eine App. qhost führt die Liste der Routen im Repository der Stacks, mit ihrem Verlauf in Git, und schreibt je Route eine Datei für Traefik, den Proxy des Rezepts Traefik. Traefik liest die Datei selbst. Deine Compose-Dateien ändert qhost nie.
+Eine Route schickt die Anfragen für eine Domain über HTTPS an genau eine App. qhost führt die Liste der Routen im Repository der Stacks, mit ihrem Verlauf in Git, und schreibt je Route eine Datei für den Proxy, Traefik oder Caddy, je nachdem, welches Rezept installiert ist. Traefik liest die Datei selbst. Bei Caddy führt qhost `caddy reload` in dessen Container aus, damit Caddy die Dateien ohne Unterbrechung der Verbindungen neu liest. Beide Proxys bedienen dieselben Routen. Deine Compose-Dateien ändert qhost nie.
 
 Die Liste zeigt jede Route mit Domain, Ziel (ein Dienst eines Stacks mit seinem Port) und Zertifikat: Let's Encrypt, oder eines, das der Proxy selbst erzeugt, für einen Host ohne öffentlichen Namen, vor dem Browser warnen.
 
@@ -13,7 +13,7 @@ Die Liste zeigt jede Route mit Domain, Ziel (ein Dienst eines Stacks mit seinem 
 
 Jede Änderung fragt vorher, zeigt den genauen Befehl `sudo qhost host apply` und lässt sich unter Host > Änderungen rückgängig machen. Eine Route auf einen Stack gibt dem Dienst dieses Stacks ein eigenes Netz mit dem Proxy, und der Proxy tritt nur den Netzen der Stacks bei, zu denen eine Route führt, damit sich Apps nicht über ihn erreichen. Der Proxy erreicht den Dienst als `<dienst>.<stack>.qhost`. Der Beitritt wirkt erst beim nächsten Rollout des Stacks und des Proxys, nicht sofort.
 
-Unter der Liste zeigt **Gefundene Labels** die Traefik-Labels (`traefik.enable` und die Regel jedes Routers), die Compose-Dateien von Stacks und laufende Container schon tragen, und wo sie gefunden wurden. qhost zeigt sie nur an: Es ersetzt oder ändert sie nie, und ein vorhandenes Traefik wird nicht ersetzt.
+Unter der Liste zeigt **Gefundene Labels** die Traefik-Labels (`traefik.enable` und die Regel jedes Routers) und Caddy-Labels für Sites, die Compose-Dateien von Stacks und laufende Container schon tragen, dazu laufende Caddy-Container, die qhost nicht eingerichtet hat, mit dem Caddyfile, das sie lesen, soweit der Container es zeigt, und wo sie gefunden wurden. qhost zeigt sie nur an: Es ersetzt oder ändert sie nie, und ein vorhandenes Traefik oder Caddy wird nicht ersetzt.
 
 {reload} liest die Seite neu. Dieselben Listen stehen in `qhost route list`.
 

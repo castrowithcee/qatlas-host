@@ -370,6 +370,8 @@ var entries = []Entry{
 		recipeArg, "software configure"),
 	local("software.remove", ClassRoot, ScopeHost, "Remove the packages qhost installed for a recipe, as the action recipe.remove of host.apply.",
 		object([]string{"recipe"}, props{"recipe": str()}), "software remove"),
+	local("software.switch", ClassRoot, ScopeHost, "Replace the reverse proxy that qhost leads (Traefik or Caddy) by the other recipe and keep all routes, as the action proxy.switch of host.apply. The old proxy is stopped and removed first, so no domain is served for some seconds; a person gives it with sudo.",
+		object([]string{"recipe"}, props{"recipe": str()}), "software switch"),
 	local("route.add", ClassRoot, ScopeHost, "Add a route from a domain to a service of a stack, as the action route.add of host.apply: the list of routes, the file for the proxy and the network between the proxy and the stack change; a person gives it with sudo.",
 		object([]string{"domain", "stack", "service", "port"}, props{"domain": str(), "stack": str(), "service": str(), "port": integer(), "cert": str()}), "route add"),
 	local("route.remove", ClassRoot, ScopeHost, "Remove the route of a domain, as the action route.remove of host.apply.",
