@@ -20,8 +20,8 @@ func TestEPELKeysArePinnedPerMajorVersion(t *testing.T) {
 		if err != nil || len(files) != 2 {
 			t.Fatalf("EPEL %s: %v %v", major, files, err)
 		}
-		want := "[qhost-epel]\nname=qhost epel\nbaseurl=https://dl.fedoraproject.org/pub/epel/" + major +
-			"/Everything/$basearch/\nenabled=1\ngpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-epel\n"
+		want := "[qhost-epel]\nname=qhost epel\nmetalink=https://mirrors.fedoraproject.org/metalink?repo=epel-" + major +
+			"&arch=$basearch\nenabled=1\ngpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-epel\n"
 		if files[0].Path != "/etc/yum.repos.d/qhost-epel.repo" || string(files[0].Content) != want {
 			t.Errorf("EPEL %s: %s: %q", major, files[0].Path, files[0].Content)
 		}

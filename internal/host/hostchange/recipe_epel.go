@@ -51,10 +51,10 @@ func (a recipeActions) epelParts(rec recipe.Recipe, st recipe.EPEL, values map[s
 		return nil, err
 	}
 	files[0].plan.Sentence = fmt.Sprintf("Set up EPEL %s (Extra Packages for Enterprise Linux), a package source of the Fedora project, "+
-		"because %s is only there: write %s, which reads %s and checks every package against the EPEL key. "+
+		"because %s is only there: write %s, which reads the list of mirrors at %s, from which dnf chooses a mirror of the Fedora project, and checks every package against the EPEL key. "+
 		"EPEL then applies to all packages of this host, not only to %s: any package it offers can be installed, "+
 		"and later updates of the host can take packages from it too.",
-		major, rec.Name, recipe.RepoPath(recipe.EPELName), recipe.EPELBaseURL(major), rec.Name)
+		major, rec.Name, recipe.RepoPath(recipe.EPELName), recipe.EPELMetalink(major), rec.Name)
 	files[1].plan.Sentence = fmt.Sprintf("Write %s, the signing key of EPEL %s, which is built into qhost; nothing is downloaded for it.",
 		recipe.RPMKeyPath(recipe.EPELName), major)
 	crb, err := a.crbPart(distro, major)

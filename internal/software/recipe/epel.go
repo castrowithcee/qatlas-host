@@ -22,8 +22,8 @@ var ErrNoEPELKey = errors.New("the recipe holds no EPEL key for this release of 
 
 var majorKey = regexp.MustCompile(`^[0-9]{1,3}$`)
 
-// EPEL sets up EPEL (Extra Packages for Enterprise Linux) as a package source with dnf, from the master mirror of
-// the Fedora project and with the key of its major version, which the binary holds: nothing is downloaded. A host
+// EPEL sets up EPEL (Extra Packages for Enterprise Linux) as a package source with dnf, from the mirrors of the
+// Fedora project, which dnf picks through the metalink, and with the key of its major version, which the binary holds: nothing is downloaded. A host
 // of apt gets no file. Whether a host has EPEL already, and CRB, which EPEL builds on, is the business of the host
 // change, not of this block.
 type EPEL struct {
@@ -31,9 +31,10 @@ type EPEL struct {
 	Keys map[string]string
 }
 
-// EPELBaseURL is the repository of EPEL of a major version.
-func EPELBaseURL(major string) string {
-	return "https://dl.fedoraproject.org/pub/epel/" + major + "/Everything/$basearch/"
+// EPELMetalink is the metalink of EPEL of a major version, as the official epel.repo names it: it lists the mirrors
+// of the Fedora project that dnf then chooses from.
+func EPELMetalink(major string) string {
+	return "https://mirrors.fedoraproject.org/metalink?repo=epel-" + major + "&arch=$basearch"
 }
 
 func (e EPEL) validate() error {
@@ -62,7 +63,10 @@ func (e EPEL) render(r Recipe, backend string, values map[string]string) ([]Rend
 	if !ok {
 		return nil, ErrNoEPELKey
 	}
-	return Source{Name: EPELName, RPMBaseURL: EPELBaseURL(major), RPMKey: key}.render(r, backend, values)
+	// Packages and the key are checked: gpgcheck=1 refuses a package that the key does not sign.
+	repo := fmt.Sprintf("[qhost-%s]\nname=qhost %s\nmetalink=%s\nenabled=1\ngpgcheck=1\ngpgkey=file://%s\n",
+		EPELName, EPELName, EPELMetalink(major), RPMKeyPath(EPELName))
+	return []RenderedFile{{RepoPath(EPELName), []byte(repo)}, {RPMKeyPath(EPELName), []byte(strings.TrimRight(key, "\n") + "\n")}}, nil
 }
 
 // Majors lists the major versions the step holds a key for, in order.

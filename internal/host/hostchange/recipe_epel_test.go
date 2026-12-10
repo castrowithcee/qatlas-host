@@ -45,7 +45,7 @@ func TestInstallOnRockyWithoutEPELSetsItUpInTheSameStep(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"EPEL 9", "all packages of this host", "CRB", "/etc/yum.repos.d/qhost-epel.repo", "/etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-epel"} {
+	for _, want := range []string{"EPEL 9", "mirror of the Fedora project", "repo=epel-9", "all packages of this host", "CRB", "/etc/yum.repos.d/qhost-epel.repo", "/etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-epel"} {
 		if !strings.Contains(p.Sentence, want) {
 			t.Errorf("the sentence lacks %q: %s", want, p.Sentence)
 		}
@@ -64,7 +64,7 @@ func TestInstallOnRockyWithoutEPELSetsItUpInTheSameStep(t *testing.T) {
 
 func TestInstallOnEPEL10UsesItsRepository(t *testing.T) {
 	p, err := epelPlan(t, "ID=almalinux\nID_LIKE=\"rhel centos fedora\"\nVERSION_ID=\"10.0\"\n", nil, "")
-	if err != nil || !strings.Contains(p.Sentence, "EPEL 10") || !strings.Contains(p.Sentence, "/pub/epel/10/Everything/") {
+	if err != nil || !strings.Contains(p.Sentence, "EPEL 10") || !strings.Contains(p.Sentence, "repo=epel-10") {
 		t.Fatalf("%v %s", err, p.Sentence)
 	}
 }
