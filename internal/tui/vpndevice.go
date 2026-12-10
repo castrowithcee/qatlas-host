@@ -21,7 +21,7 @@ import (
 // history holds it afterwards.
 
 const (
-	formVPNDevice formKind = 926
+	formVPNDevice formKind = 935
 
 	fieldVPNKey    = "keyway"
 	fieldVPNReach  = "reach"

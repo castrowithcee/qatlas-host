@@ -59,6 +59,8 @@ func stackWarning(r stackRow) (kittui.TextID, bool) {
 	switch {
 	case r.warnings > 0:
 		return textOvReasonWarnings, true
+	case len(r.blocked) > 0:
+		return textOvReasonBlockedPort, true
 	case r.uncommitted:
 		return textOvReasonUncommitted, true
 	case r.lastResult == "not-ready":
@@ -281,7 +283,7 @@ func (m *Model) deployHints(rows []stackRow) []ovLine {
 			continue
 		}
 		if reason, ok := stackWarning(r); ok {
-			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: m.styles.Glyph(kittui.GlyphWarning) + " " + t.Lookup(reason),
+			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: m.styles.Glyph(kittui.GlyphWarning) + " " + m.warningWord(r, reason),
 				tone: kittui.StyleWarn, stack: stackRef{r.engine, r.name}, area: areaStacks})
 		}
 	}

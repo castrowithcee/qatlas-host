@@ -243,7 +243,7 @@ func (c *firewallChange) plan(sentence string) Plan {
 	h, st := c.h, c.st
 	return Plan{
 		Sentence: sentence,
-		Commands: c.commands(hostfirewall.PortsFileContent(nil)),
+		Commands: c.commands(hostfirewall.PortsFileContent(nil, false)),
 		Capture:  c.capture,
 		Resolve:  func(context.Context) ([]Command, error) { return c.commands(c.want), nil },
 		Seal: func(context.Context) (json.RawMessage, error) {
@@ -336,16 +336,17 @@ func (c *firewallChange) capture(ctx context.Context) (json.RawMessage, error) {
 	if ports, err = c.apply(ctx, ports); err != nil {
 		return nil, err
 	}
-	c.want = hostfirewall.PortsFileContent(sortedPorts(ports))
+	// The list says that the firewall for containers is on while its block is in the files of ufw.
+	files, on, err := c.h.readBlockFiles()
+	if err != nil {
+		return nil, err
+	}
+	c.want = hostfirewall.PortsFileContent(sortedPorts(ports), on)
 	// A list of another format or a damaged one is never overwritten.
 	if _, _, err := hostfirewall.ReadPortsFile(c.h.listPath()); err != nil {
 		return nil, Refusef("%v; qhost leaves it as it is", err)
 	}
 	if c.st.File, err = captureFile(c.h.listPath()); err != nil {
-		return nil, err
-	}
-	files, on, err := c.h.readBlockFiles()
-	if err != nil {
 		return nil, err
 	}
 	c.st.Rules = nil

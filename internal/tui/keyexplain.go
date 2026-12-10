@@ -44,6 +44,7 @@ var keyNotes = []keyNote{
 	{actRestore, "Brings back the data of a backup of the stack.", "Stellt die Daten einer Sicherung des Stacks wieder her."},
 	{actMajor, "Updates the stack once to the newest version, without changing its rules.", "Aktualisiert den Stack einmal auf die neueste Version, ohne seine Regeln zu ändern."},
 	{actPromote, "Takes the versions of another stack over into this one.", "Übernimmt die Versionen eines anderen Stacks in diesen."},
+	{actOpenPort, "Opens a port of the stack that the firewall blocks.", "Gibt einen Port des Stacks frei, den die Firewall sperrt."},
 	{actDataDirs, "Creates the data directories the stack is missing.", "Legt die Datenverzeichnisse an, die dem Stack fehlen."},
 
 	{actHostReboot, "Restarts the whole host after you confirm. Every service and stack stops while it restarts.", "Startet den ganzen Host nach Ihrer Bestätigung neu. Alle Dienste und Stacks stoppen, während er neu startet."},

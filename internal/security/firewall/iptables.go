@@ -62,6 +62,8 @@ var iptOptions = map[string]func(s *iptState, v string){
 	"-j":        func(s *iptState, v string) { s.target = v },
 	"-m":        func(*iptState, string) {},
 	"--comment": func(*iptState, string) {},
+	// The answer of a REJECT, which blocks either way.
+	"--reject-with": func(*iptState, string) {},
 }
 
 func parseIptablesRule(f []string) (rule, bool) {

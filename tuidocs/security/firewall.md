@@ -1,7 +1,7 @@
 ---
 title: Firewall
 order: 12
-keywords: [firewall, ports, ufw, firewalld, nftables, iptables, plesk, docker, container, sudo, root]
+keywords: [firewall, takeover, ports, ufw, firewalld, nftables, iptables, plesk, docker, container, sudo, root]
 screens: [security/firewall]
 ---
 # Firewall
@@ -30,5 +30,20 @@ Docker publishes the ports of its containers past the rules of ufw, so a port a 
 {edit} turns it on. qhost then opens every port that containers publish at that moment in ufw, with the reason "published by Docker", so that everything that runs stays reachable. It writes rules for the chain `DOCKER-USER` into `/etc/ufw/after.rules` and `/etc/ufw/after6.rules` (IPv6 too) and reloads ufw. The rules let existing connections continue and let a new connection reach a container only on a port that ufw allows. From then on a port that a container publishes later stays closed until you open it with {new}, like any other port. After every opening or closing of a port qhost writes the rules again and reloads ufw. The question shows the exact commands, and the change can be undone on Host > Changes: undo removes the rules and closes the ports it opened. Uninstalling qhost removes the rules as well.
 
 Limits: it works for the Docker engine that runs as a service of the system and writes its rules with iptables. Where Docker uses nftables or is set not to write firewall rules, qhost only assesses the ports and says so, and the key does not appear. Rootless Docker needs nothing, its ports already pass through ufw. qhost does not turn it on where `DOCKER-USER` holds rules of another tool.
+
+## Taking over a firewall
+
+Where nftables, iptables or Plesk leads the firewall, qhost only assesses it. As root the page also shows a panel "Taking the firewall over into ufw": every rule of that firewall that checks incoming connections, with the ufw rule it becomes, or the note why none is needed, next to it. qhost reads the rules of nftables, of iptables and of ip6tables; they are saved in the journal before anything changes.
+
+A rule that qhost cannot map exactly, such as a jump to another chain, a rule for some senders or network interfaces only, or a limit on the rate, is marked "cannot be taken over" with its reason, and the panel says that qhost does not take the firewall over, because it would have to guess. Nothing is changed then, and {new} does not appear. The ports ufw lets in are exactly the ones the other firewall lets in, each for everyone over IPv4 and IPv6, with the comment "taken over from ...". qhost also refuses if ufw does not let in the port of the SSH server, because every remote login would be cut off.
+
+Where every rule can be mapped, {new} takes the firewall over in two steps, each with its own question that shows the exact `sudo qhost host apply` command and a deadline of ten minutes:
+
+- Step 1 turns ufw on with the rules shown. The other firewall stays on, so for now a connection must pass both.
+- Step 2 follows at once and is asked on its own. Before you answer, open another terminal and check that you can still log in. Yes turns the other firewall off: qhost deletes its rules for incoming connections and keeps its services from loading them at the next start. No leaves both firewalls on, and you can run `sudo qhost host apply firewall.takeover-other-off <nftables|iptables|plesk>` later.
+
+Each step is taken back by the root helper unless a login that begins after the step confirms it before the deadline, with `sudo qhost host confirm <id>` or on the Overview. Undo on Host > Changes also takes a step back: for step 2 the other firewall returns, for step 1 ufw is turned off and its files return as they were. qhost never takes over firewalld, and not a firewall of Plesk without saying that Plesk then no longer leads it: after the takeover the firewall of Plesk must not be used any more.
+
+The same plan, without a change, is in `sudo qhost host firewall`.
 
 Details: `qhost host firewall --help`, `qhost help host-admin`.
