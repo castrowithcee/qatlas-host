@@ -13,13 +13,13 @@
 # nothing else, and the action log of the first host names the station. No alert is made for it.
 # The other way round, the first host is the control station: the second host invites, the first redeems the token,
 # lists nothing while the purpose area control is off, turns it on and lists the second host as reachable with its
-# version and the readings it has no question for as not available; the second host runs the last published
-# release, which does not know the alerts question yet, so its alerts show as not available: an older host without
-# the question is no error. Once a release has the question, that check must change.
-# After the second host removed the station, the
-# list shows it as unreachable with the reason that its key is rejected.
+# version, none for the alerts it has no kills for, and the readings it has no question for as not available. Then
+# the second host becomes an older host: its qhost is replaced by a build of the sources whose list of questions of
+# a control station lacks the alerts question, and the list shows it as reachable with the alerts as not available:
+# an older host without the question is no error.
+# After the second host removed the station, the list shows it as unreachable with the reason that its key is rejected.
 # Needs selfupdate: the host was updated, so the root helper and the account of the control stations exist, and the
-# last published release is the one the second host installs. It starts the host service the section left stopped.
+# last test release is the one the second host installs. It starts the host service the section left stopped.
 # The second host runs only for this section, without the volumes of the first host.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -86,6 +86,28 @@ hosts_reachable() {
 # hosts_unreachable succeeds when the first host lists the second as unreachable.
 hosts_unreachable() {
 	[ "$(hosts_field state)" = unreachable ]
+}
+
+# station_make_older replaces the qhost of the second host by a build of the sources that does not know the alerts
+# question of a control station, and restarts its host service. The build stays offline like release_make.
+station_make_older() {
+	dir=$work/olderbuild
+	mkdir -p "$dir"
+	sed 's/^var stationQuestions = .*/var stationQuestions = []string{StatusCommand, HostUsageCommand}/' "$root/internal/control/station.go" >"$dir/station.go"
+	grep -q '^var stationQuestions = \[\]string{StatusCommand, HostUsageCommand}$' "$dir/station.go" || fail 'cannot drop the alerts question from the build of the older host'
+	printf '{"Replace":{"%s":"%s"}}' "$root/internal/control/station.go" "$dir/station.go" >"$dir/overlay.json"
+	(cd "$root" && GOOS=linux GOARCH=$(host_arch) CGO_ENABLED=0 GOPROXY=off GOTOOLCHAIN=local GOFLAGS="${GOFLAGS:+$GOFLAGS }-overlay=$dir/overlay.json" \
+		go build -o "$dir/qhost" .) || fail 'cannot build the older host'
+	docker cp "$dir/qhost" "$cp_station:/usr/local/bin/qhost.new" && docker exec "$cp_station" sh -c 'chmod 755 /usr/local/bin/qhost.new && mv /usr/local/bin/qhost.new /usr/local/bin/qhost' ||
+		fail 'cannot replace qhost on the second host'
+	docker exec "$cp_station" systemctl restart qhost || fail 'cannot restart the host service of the second host'
+	wait_for 'the host service of the second host to serve again' 30 docker exec "$cp_station" sh -c 'qhost --output json status | grep -q "\"host_service\": *\"running\""'
+	rm -rf "$dir"
+}
+
+# hosts_alerts_unavailable succeeds when the first host lists the alerts of the second as not available.
+hosts_alerts_unavailable() {
+	[ "$(hosts_field alerts)" = 'not available' ]
 }
 
 scenario_control_pairing() {
@@ -222,10 +244,15 @@ scenario_control_pairing() {
 	wait_for 'the second host to be listed as reachable' 60 hosts_reachable
 	v=$(hosts_field version)
 	{ [ -n "$v" ] && [ "$v" != null ] && [ "$v" != 'not available' ]; } || fail "the list shows no version of the second host: '$v'"
-	[ "$(hosts_field alerts)" = 'not available' ] || fail "the list does not show the alerts of the second host, which does not know the question, as not available"
+	[ "$(hosts_field alerts)" = none ] || fail "the list does not show the alerts of the second host as none: '$(hosts_field alerts)'"
 	for f in last_backup open_updates; do
-		[ "$(hosts_field $f)" = 'not available' ] || fail "the list does not show $f of the second host as not available"
+		[ "$(hosts_field $f)" = 'not available' ] || fail "the list does not show $f of the second host as not available: '$(hosts_field $f)'"
 	done
+
+	step 'the second host runs an older qhost without the alerts question and the list still shows it as reachable'
+	station_make_older
+	wait_for 'the older second host to be listed as reachable' 60 hosts_reachable
+	wait_for 'the alerts of the older second host to be listed as not available' 60 hosts_alerts_unavailable
 
 	step 'the second host removes the first as its station and the list shows the second as unreachable, key rejected'
 	docker exec -u "$admin" "$cp_station" sudo qhost control remove "$cs_id" --confirm >"$work/invite.err" 2>&1 ||
