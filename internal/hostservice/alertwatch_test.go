@@ -2,6 +2,7 @@ package hostservice
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"log/slog"
 	"net"
@@ -191,5 +192,19 @@ func TestAlertsReadGivesTheKillsOfTheLastDayFromTheWatchWithoutTheHelper(t *test
 	}
 	if len(e.entries(t)) == 0 {
 		t.Fatal("no entry in the action log")
+	}
+}
+
+func TestAlertsReadForAControlStationHoldsOnlyTimeProgramAndService(t *testing.T) {
+	now := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	s := &server{alerts: &alertWatch{now: func() time.Time { return now },
+		recent: []roothelper.OOMEvent{{Time: now.Add(-time.Hour), Program: "demo", Service: "demo-app.service"}}}}
+	got, err := s.alertsRead(&call{forStation: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, _ := json.Marshal(got)
+	if want := `{"oom":[{"time":"2026-01-02T02:04:05Z","program":"demo","service":"demo-app.service"}]}`; string(raw) != want {
+		t.Fatalf("answer = %s", raw)
 	}
 }

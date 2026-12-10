@@ -54,6 +54,7 @@ const (
 	textCtlPanelReading kittui.TextID = "control.panel.readings"
 	textCtlPanelPairing kittui.TextID = "control.panel.pairing"
 	textCtlPanelDisks   kittui.TextID = "control.panel.disks"
+	textCtlPanelAlerts  kittui.TextID = "control.panel.alerts"
 	textCtlNextStep     kittui.TextID = "control.nextstep"
 	textCtlNoReadings   kittui.TextID = "control.noreadings"
 	textCtlGone         kittui.TextID = "control.gone"
@@ -104,16 +105,17 @@ func controlEnglish() map[kittui.TextID]string {
 		textCtlAsking:  "Asking the hosts now. This can take a while; the list stays usable.",
 		textCtlEmpty: "No host is coupled to this control station. To couple one, open Host > Control stations and choose 'pair with a host' there. " +
 			"The host gives you an invitation to paste there.",
-		textCtlBackground: "This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read questions: version and load. " +
+		textCtlBackground: "This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read questions: version, load and alerts. " +
 			"It changes nothing on the hosts. Press {reload} to ask them now.",
 		textCtlNoChannel: "The hosts cannot be read here: the interface does not reach the host service.",
 		textCtlFailed:    "The hosts cannot be read: %s",
 		textCtlStale:     "The last read failed. The list shows what was read before.",
 
 		textCtlPanelState: "State", textCtlPanelReading: "Readings", textCtlPanelPairing: "Pairing", textCtlPanelDisks: "File systems",
-		textCtlNextStep:   "Next step: %s",
-		textCtlNoReadings: "The host has not answered yet, so there are no readings.",
-		textCtlGone:       "This host is no longer in the list. Press {back} to go back.",
+		textCtlPanelAlerts: "Alerts: out of memory, last 24 h",
+		textCtlNextStep:    "Next step: %s",
+		textCtlNoReadings:  "The host has not answered yet, so there are no readings.",
+		textCtlGone:        "This host is no longer in the list. Press {back} to go back.",
 
 		textCtlFAddress: "Address", textCtlFPort: "Port", textCtlFKeyType: "Host key type", textCtlFPrint: "Host key fingerprint",
 		textCtlFStation: "ID of this station on the host", textCtlFRole: "Role", textCtlFPaired: "Paired since",
@@ -154,16 +156,17 @@ func controlGerman() map[kittui.TextID]string {
 		textCtlAsking:  "Die Hosts werden jetzt abgefragt. Das kann dauern, die Liste bleibt bedienbar.",
 		textCtlEmpty: "Keine Hosts mit dieser Leitstelle gekoppelt. Zum Koppeln öffne Host > Leitstellen und wähle dort 'mit Host koppeln'. " +
 			"Den Einladungstext gibt dir der Host, du fügst ihn dort ein.",
-		textCtlBackground: "Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur feste Lesefragen: Version und Auslastung. " +
+		textCtlBackground: "Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur feste Lesefragen: Version, Auslastung und Alarme. " +
 			"Er ändert nichts auf den Hosts. Mit {reload} fragst du sie sofort ab.",
 		textCtlNoChannel: "Die Hosts lassen sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
 		textCtlFailed:    "Die Hosts lassen sich nicht lesen: %s",
 		textCtlStale:     "Das letzte Lesen ist fehlgeschlagen. Die Liste zeigt, was vorher gelesen wurde.",
 
 		textCtlPanelState: "Zustand", textCtlPanelReading: "Messwerte", textCtlPanelPairing: "Kopplung", textCtlPanelDisks: "Dateisysteme",
-		textCtlNextStep:   "Nächster Schritt: %s",
-		textCtlNoReadings: "Der Host hat noch nicht geantwortet, darum gibt es keine Messwerte.",
-		textCtlGone:       "Dieser Host steht nicht mehr in der Liste. Drücke {back}, um zurückzugehen.",
+		textCtlPanelAlerts: "Alarme: Speicher voll, letzte 24 h",
+		textCtlNextStep:    "Nächster Schritt: %s",
+		textCtlNoReadings:  "Der Host hat noch nicht geantwortet, darum gibt es keine Messwerte.",
+		textCtlGone:        "Dieser Host steht nicht mehr in der Liste. Drücke {back}, um zurückzugehen.",
 
 		textCtlFAddress: "Adresse", textCtlFPort: "Port", textCtlFKeyType: "Typ des Host-Keys", textCtlFPrint: "Fingerabdruck des Host-Keys",
 		textCtlFStation: "Kennung dieser Leitstelle auf dem Host", textCtlFRole: "Rolle", textCtlFPaired: "Gekoppelt seit",
