@@ -58,7 +58,11 @@ scenario_firewalld() {
 	reasons_open=$(docker exec "$host" cat /etc/qhost/port-reasons.json 2>&1) || true
 	list_open=$(docker exec "$host" cat /etc/qhost-deploy/firewall-ports.json 2>&1) || true
 	report=$(as_admin 'sudo qhost --output json host firewall 2>&1') || true
+	# The service ssh of the zone opens port 22, which qhost never closes; listed as a port too, the guard for the SSH
+	# port is what refuses it.
+	docker exec "$host" firewall-cmd --add-port=22/tcp >/dev/null 2>&1 || true
 	ssh_out=$(as_admin 'sudo qhost host apply firewall.close 22 tcp --confirm 2>&1') || ssh_rc=$?
+	docker exec "$host" firewall-cmd --remove-port=22/tcp >/dev/null 2>&1 || true
 	close_out=$(as_admin "sudo qhost --output json host apply firewall.close $fwd_port tcp --confirm 2>&1") || close_rc=$?
 	run_closed=$(fwd_ports) perm_closed=$(fwd_ports permanent)
 	close_id=$(json_value "$(printf '%s' "$close_out" | tr -d ' \n')" journal_id)
