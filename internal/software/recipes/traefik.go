@@ -31,16 +31,20 @@ func checkACMEEmail(v string) error {
 	return nil
 }
 
-// traefikFS puts the image and the ACME server where the templates have their words.
-type traefikFS struct{ fs.FS }
+// proxyFS puts the image, the proxy network and the ACME server where the templates of a proxy recipe have their
+// words.
+type proxyFS struct {
+	fs.FS
+	imageWord, image, acmeServer string
+}
 
-func (f traefikFS) ReadFile(name string) ([]byte, error) {
+func (f proxyFS) ReadFile(name string) ([]byte, error) {
 	b, err := fs.ReadFile(f.FS, name)
-	b = bytes.ReplaceAll(b, []byte("TRAEFIK_IMAGE"), []byte(traefikImage))
+	b = bytes.ReplaceAll(b, []byte(f.imageWord), []byte(f.image))
 	b = bytes.ReplaceAll(b, []byte("PROXY_SUBNET"), []byte(routes.ProxySubnet))
 	gateway, _ := routes.ProxyGateway()
 	b = bytes.ReplaceAll(b, []byte("PROXY_GATEWAY"), []byte(gateway))
-	return bytes.ReplaceAll(b, []byte("ACME_CA_SERVER"), []byte(traefikACMEServer)), err
+	return bytes.ReplaceAll(b, []byte("ACME_CA_SERVER"), []byte(f.acmeServer)), err
 }
 
 // traefikRecipe runs Traefik as a stack with certificates from Let's Encrypt. The routes are not part of the
@@ -71,6 +75,6 @@ func traefikRecipe() recipe.Recipe {
 			{Name: "compose.yaml", Template: "traefik.compose.yaml.tmpl"},
 			{Name: "traefik.yml", Template: "traefik.yml.tmpl"},
 		}, Keep: []string{"data", "dynamic", routes.OverrideFile}}},
-		Templates: traefikFS{sub},
+		Templates: proxyFS{sub, "TRAEFIK_IMAGE", traefikImage, traefikACMEServer},
 	}
 }
