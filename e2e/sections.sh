@@ -49,6 +49,7 @@ traefik-routes scenario_proxy_switch
 traefik-routes scenario_traefik_labels
 fail2ban       scenario_fail2ban
 crowdsec       scenario_crowdsec
+vpn            scenario_vpn_takeover
 vpn            scenario_vpn_hub
 instance       scenario_rootless_instance
 instance       scenario_service_log
