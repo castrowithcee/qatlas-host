@@ -104,7 +104,9 @@ type State struct {
 	Ports            []int
 	Port             PortPhase
 	NewPort, OldPort int
-	UFW              bool
+	// TrialID is the journal ID of the move that waits for its confirmation while Port is PortTrial.
+	TrialID string
+	UFW     bool
 }
 
 // Done tells whether a step is finished. The port is done once SSH listens on one port that is not the default.
@@ -192,8 +194,8 @@ func (h Host) readPorts(s *State, ports []int) error {
 		}
 	}
 	s.Port = PortBoth
-	if _, ok := hostchange.PortTrial(entries); ok {
-		s.Port = PortTrial
+	if e, ok := hostchange.PortTrial(entries); ok {
+		s.Port, s.TrialID = PortTrial, e.ID
 	}
 	s.NewPort = movedPort(entries, s.Ports)
 	for _, p := range s.Ports {
@@ -356,33 +358,11 @@ func (s State) portActions(want int) ([]Action, error) {
 	return nil, nil
 }
 
-// The suggested port comes from the range above the well-known and registered ports that most services use and below
-// the ephemeral ports Linux hands to outgoing connections, so that it rarely collides.
+// MinPort and MaxPort bound a new SSH port to the ports above the well-known ones.
 const (
 	MinPort = 1024
 	MaxPort = 65535
-
-	suggestLow  = 10000
-	suggestHigh = 32767
 )
-
-// commonAlternatives are the ports people pick when they move SSH, which scanners try first.
-var commonAlternatives = []int{22222, 12345, 31337}
-
-// SuggestPort picks a random port from a sensible range, never a well-known alternative and never one taken
-// reports as used.
-func SuggestPort(taken func(port int) bool) int {
-	for {
-		n, err := rand.Int(rand.Reader, big.NewInt(suggestHigh-suggestLow+1))
-		if err != nil {
-			panic(err)
-		}
-		p := suggestLow + int(n.Int64())
-		if !slices.Contains(commonAlternatives, p) && (taken == nil || !taken(p)) {
-			return p
-		}
-	}
-}
 
 // passwordAlphabet is letters and digits without the look-alikes l, I, O, 0 and 1.
 var passwordAlphabet = func() string {

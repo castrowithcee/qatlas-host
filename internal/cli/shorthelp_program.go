@@ -24,6 +24,16 @@ Example:
 Example:
   qhost tui`,
 
+	"setup": `setup secures a new host step by step in the terminal interface, on the page Security > First setup.
+
+- An administrator with sudo, a password (typed, or random and shown once) and SSH keys (pasted or taken over from root), then a test: qhost waits for a new SSH login of the administrator.
+- From that login, 'sudo qhost setup' goes on: SSH with keys only and no login as root (ssh.harden), the password of root locked (user.lock root), and on request another SSH port.
+- Each step shows what is done and offers only what is missing; on a host that is set up already nothing changes. Every change asks first and goes into the journal.
+- It needs root and a terminal; --agent is refused.
+
+Example:
+  sudo qhost setup`,
+
 	"uninstall": `uninstall stops and disables the host service and the deploy service and deletes the program, the units and the manpages.
 
 - The state, the configuration, the journal of host changes and the users and groups stay; --purge also deletes them, which cannot be undone.

@@ -165,7 +165,7 @@ func TestRootLockedCountsAKeyOnlyRoot(t *testing.T) {
 func TestPortPhases(t *testing.T) {
 	apply := hostchange.Entry{Action: hostchange.ActionSSHPort, Args: []string{"24680"}, Result: hostchange.ResultApplied}
 	open := apply
-	open.RevertAt = time.Now().Add(time.Hour)
+	open.ID, open.RevertAt = "demo-trial", time.Now().Add(time.Hour)
 	for name, tc := range map[string]struct {
 		ssh     string
 		entries []hostchange.Entry
@@ -182,7 +182,8 @@ func TestPortPhases(t *testing.T) {
 			w := newWorld(t)
 			w.ssh, w.entries = tc.ssh+hardened, tc.entries
 			s := w.detect()
-			if s.Port != tc.phase || s.NewPort != tc.newPort || (tc.newPort != 0 && s.OldPort != 22) || s.Done(StepPort) != (tc.phase == PortMoved) {
+			if s.Port != tc.phase || s.NewPort != tc.newPort || (tc.newPort != 0 && s.OldPort != 22) || s.Done(StepPort) != (tc.phase == PortMoved) ||
+				(s.TrialID == "demo-trial") != (tc.phase == PortTrial) {
 				t.Fatalf("%+v", s)
 			}
 		})
@@ -294,21 +295,6 @@ func TestPortActions(t *testing.T) {
 				t.Errorf("FromPort %d", acts[0].FromPort)
 			}
 		})
-	}
-}
-
-func TestSuggestPortStaysInRangeAndSkipsTakenPorts(t *testing.T) {
-	seen := map[int]bool{}
-	taken := func(p int) bool { return p%2 == 0 }
-	for range 500 {
-		p := SuggestPort(taken)
-		if p < suggestLow || p > suggestHigh || p%2 == 0 || slices.Contains(commonAlternatives, p) {
-			t.Fatalf("port %d", p)
-		}
-		seen[p] = true
-	}
-	if len(seen) < 100 {
-		t.Errorf("only %d different ports in 500 draws", len(seen))
 	}
 }
 
