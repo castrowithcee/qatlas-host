@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+>  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                              [ e port reason ] [ n take over firewall ]
+╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────── nftables ─╮
+│ Firewall: nftables                                                                                                   │
+│ Who leads it: another tool leads it, qhost only assesses it                                                          │
+│ Rules: read                                                                                                          │
+│ Docker uses: Docker is not installed                                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Taking the firewall over into ufw ─────────────────────────────────────────────────── every rule can be taken over ─╮
+│ nftables inet filter input (both): tcp dport 22 accept                                                               │
+│   -> ufw allow 22/tcp                                                                                                │
+│ nftables inet filter input (both): tcp dport 443 accept                                                              │
+│   -> ufw allow 443/tcp                                                                                               │
+│ nftables inet filter input (both): ct state established accept                                                       │
+│   -> not needed: ufw blocks incoming connections by default too                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  Press N to take nftables over in two steps, each with its own question. Step 1 turns ufw on with the rules above while
+  nftables stays on. Step 2 turns nftables off. If you do not log in anew and confirm within 10m, qhost takes the step  
+  back. Each step can also be undone on Host > Changes.                                                                 
+  qhost does not lead this firewall, so it does not open or close ports. You can still note why a port is open: qhost   
+  keeps the note in its own file.                                                                                       
+╭─ Ports that can be reached ────────────────────────────────────────────────────────────────────────────────────── 1 ─╮
+│ 22/tcp    0.0.0.0         host: sshd (root)  let through                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+m menu  R reload  q quit  ? help  k actions                                                                   ↑/↓ choose
