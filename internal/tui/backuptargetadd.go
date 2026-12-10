@@ -151,22 +151,23 @@ func (m *Model) submitBackupForm(f *settingsForm, v map[kittui.FieldID]kittui.Fo
 }
 
 func (m *Model) submitBackupTarget(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
-	name := strings.TrimSpace(v["name"].Text)
+	name, tool := strings.TrimSpace(v["name"].Text), string(v["tool"].Choice)
 	var found *backupforeign.Finding
 	if f.kind == formBackupAdopt {
 		found = m.chosenForeign(string(v["found"].Choice))
+		tool = foundTool(found)
 	}
 	switch _, taken := m.bk.st.Targets[name]; {
-	case f.kind == formBackupAdopt && (found == nil || !adoptableTool(found.Tool)):
-		f.problems(m.bad("found", textProblemBkfNotYet))
+	case f.kind == formBackupAdopt && tool == "":
+		f.problems(m.bad("found", textProblemBkfChoose))
 	case !backuptarget.ValidName(name):
 		f.problems(m.bad("name", textProblemBkName))
 	case taken:
 		f.problems(m.bad("name", textProblemBkTaken))
-	case backuptarget.Tool(v["tool"].Choice) == backuptarget.ToolBorg && !borgKinds[backupChoices[string(v["kind"].Choice)].kind]:
-		f.problems(m.bad("tool", textProblemBkBorgKind))
+	case backuptarget.Tool(tool) == backuptarget.ToolBorg && !borgKinds[backupChoices[string(v["kind"].Choice)].kind]:
+		f.problems(m.borgKindProblem(f.kind))
 	default:
-		return m.openForm(m.backupAccessForm(backupDraft{name: name, choice: string(v["kind"].Choice), tool: string(v["tool"].Choice), found: found}))
+		return m.openForm(m.backupAccessForm(backupDraft{name: name, choice: string(v["kind"].Choice), tool: tool, found: found}))
 	}
 	return nil
 }

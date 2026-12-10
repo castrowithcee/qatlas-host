@@ -120,12 +120,12 @@ Example:
 Example:
   qhost backup found`,
 
-	"backup adopt": `adopt takes over a backup with restic that 'sudo qhost backup found' lists, by its id, as the regular backup.
+	"backup adopt": `adopt takes over a backup with restic, resticprofile, borg or borgmatic that 'sudo qhost backup found' lists, by its id, as the regular backup.
 
-- Give the name of the new target and its repository like 'backup target add'; the key the repository has used so far and any access are asked for at the terminal.
-- restic opens the repository with the key first; if it fails, nothing else changes.
+- Give the name of the new target and its repository like 'backup target add'; the target gets the tool of the backup. The key (for borg the passphrase) the repository has used so far and any access are asked for at the terminal.
+- restic or borg opens the repository with the key first; if it fails, nothing else changes. borg takes only a repository with its key inside (repokey).
 - It switches the regular backup on to the target and switches off the old start: a timer is disabled, a cron line commented out behind a mark of qhost. Files of borgmatic and resticprofile stay.
-- borg and borgmatic are refused for now. 'sudo qhost host undo' gives the backup back to its old start.
+- With borg, the retention and the lists of qhost touch only its own archives, qhost-*. 'sudo qhost host undo' gives the backup back to its old start.
 
 Example:
   sudo qhost backup adopt 1a2b3c4d5e6f old local path=/srv/restic-repo --confirm`,

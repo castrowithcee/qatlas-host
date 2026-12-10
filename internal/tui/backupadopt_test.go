@@ -62,12 +62,19 @@ func TestAdoptTakesOverAFoundBackupWithTheKeyOnStandardInputOnly(t *testing.T) {
 	noLeak(t, m.render(), key)
 }
 
-func TestAdoptRefusesBorgAndASwitchedOnBackup(t *testing.T) {
-	m, _ := adoptModel(t, i18n.English, control.HostBackupResult{})
+func TestAdoptGivesBorgItsToolAndRefusesItOnS3AndASwitchedOnBackup(t *testing.T) {
+	key := randomSecret(t)
+	m, f := adoptModel(t, i18n.English, control.HostBackupResult{})
+	f.report = appliedReport(hostchange.ActionBackupAdopt)
 	send(m, "W", "right", "down")
-	send(m, seq(typed("old"), keys("f2"))...)
-	if m.set.form == nil || m.set.form.kind != formBackupAdopt || !strings.Contains(flat(m.render()), "cannot be taken over yet") {
-		t.Fatalf("borg went on:\n%s", m.render())
+	send(m, seq(typed("old"), keys("down", "right", "right", "right", "f2"))...)
+	if m.set.form == nil || m.set.form.kind != formBackupAdopt || !strings.Contains(flat(m.render()), "taken over by a folder on this host or an SSH server") {
+		t.Fatalf("borg went on to S3:\n%s", m.render())
+	}
+	send(m, seq(keys("left", "left", "left", "f2"), typed("/srv/borg"), keys("f2"), typed(key), keys("f2"))...)
+	send(m, "y")
+	if len(f.bgs) != 1 || !slices.Contains(f.bgs[0].Args, "tool=borg") || !slices.Contains(f.bgs[0].Args, "bb0123456789") {
+		t.Fatalf("runs %+v:\n%s", f.bgs, m.render())
 	}
 	m, _ = adoptModel(t, i18n.English, regularOn())
 	send(m, "W")
