@@ -727,6 +727,9 @@ type StackInfo struct {
 	Engine    string `json:"engine,omitempty"`
 	// Collision says why the stack is not deployed when another stack folder holds its name.
 	Collision string `json:"collision,omitempty"`
+	// BlockedPorts are the sorted host ports the stack publishes to the outside that the firewall, which also
+	// decides for containers, does not let through. Empty when the firewall does not cover containers or it is unknown.
+	BlockedPorts []int `json:"blocked_ports,omitempty"`
 }
 
 // ImageInfo is a service image whose tag is a variable; Version is empty when no value is set.

@@ -64,7 +64,7 @@ RUN apt-get update \
 		>/etc/apt/sources.list.d/docker.list \
 	&& apt-get update \
 	&& apt-get install -y --no-install-recommends docker-ce docker-ce-cli containerd.io docker-compose-plugin \
-		docker-ce-rootless-extras uidmap dbus-user-session slirp4netns iproute2 \
+		docker-ce-rootless-extras uidmap dbus-user-session slirp4netns iproute2 iputils-ping \
 	&& rm -rf /var/lib/apt/lists/* \
 	&& systemctl enable docker containerd ssh \
 	&& systemctl disable unattended-upgrades apt-daily.timer apt-daily-upgrade.timer \

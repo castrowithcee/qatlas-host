@@ -5,8 +5,13 @@
 # a login of the administrator through sudo, where the interface hardens SSH and locks the password of root. Then the
 # key logs the administrator in, while the key as root and the password of the administrator do not, SSH offers keys
 # only and the password of root is locked, and a second start as root shows every required step as done. The optional
-# port is left to scenario_ssh_port. The host is put back as found: the lock and the hardening are undone through the
-# journal, the administrator is deleted with its home, and the password and keys of root are as before. The password of
+# port is left to scenario_ssh_port. Part 2 of the setup is proven twice: skipping every optional step puts each on the
+# closing list with its way, and the second start as root then runs it whole: the firewall (ufw on with SSH open, the
+# login still works, a new login of the administrator confirms it), the automatic updates, fail2ban from the local
+# package source, after which only the port is left open. The purpose areas are not offered, since the deploy service
+# of the section install counts as their choice (the step has unit tests). The host is put back as found: the lock, the
+# hardening and every step of part 2 are undone through the journal, the administrator is
+# deleted with its home, and the password and keys of root are as before. The password of
 # the new administrator is a pending change at its first login, which the section checks and then clears with chage,
 # because the change itself is a dialog of PAM outside what this section proves.
 # Needs install: the host service, which the changes report to. The simulated host has an administrator of the
@@ -79,6 +84,123 @@ hs_password_offered() { hs_methods | grep -q password; }
 hs_user_gone() { ! docker exec "$host" getent passwd "$hs_name" >/dev/null; }
 hs_no_processes() { ! docker exec "$host" pgrep -u "$hs_name" >/dev/null; }
 
+# hs_admin_setup starts sudo qhost setup in a new SSH login of the administrator and answers the password of sudo.
+hs_admin_setup() {
+	hs_start "ssh -tt -i $hs_dir/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR $hs_name@127.0.0.1 \"sudo qhost setup\""
+	tui_wait "[sudo] password for $hs_name" 30
+	tui_type "$hs_pw"
+	tui_send Enter
+}
+
+# hs_skip_all skips every optional step offered, one s at a time, until the closing list shows what is still open.
+hs_skip_all() {
+	hs_n=0
+	until tui_has 'Still open:'; do
+		hs_n=$((hs_n + 1))
+		[ "$hs_n" -le 20 ] || fail "the page does not end in the closing list: $(tui_screen)"
+		tui_send s
+		sleep 1
+	done
+}
+
+# hs_offer waits for the offer of the optional step whose text is $1 and skips the steps that this run does not take:
+# the port, and the firewall for containers where Docker runs.
+hs_offer() {
+	hs_n=0
+	until tui_has "$1"; do
+		hs_n=$((hs_n + 1))
+		[ "$hs_n" -le 60 ] || fail "the setup does not offer '$1': $(tui_screen)"
+		if tui_has 'Optional: move SSH' || tui_has 'Docker opens the ports of containers'; then
+			tui_send s
+			sleep 1
+		fi
+		sleep 0.5
+	done
+}
+
+hs_ufw_active() { docker exec "$host" ufw status | head -n 1 | grep -qx 'Status: active'; }
+hs_ufw_ssh_open() { docker exec "$host" ufw status | grep -Eq '^22/tcp +ALLOW'; }
+
+# hs_fw_confirmed succeeds when the journal shows firewall.enable as confirmed by a new login.
+hs_fw_confirmed() {
+	qd_stdout --output json host journal | jq -e --argjson before "$hs_before" \
+		'[.. | objects | select(.action? == "firewall.enable" and .result == "applied" and ([.id] | inside($before) | not))] | length == 1 and all(.[]; (.confirmed_at // "") != "")' >/dev/null
+}
+
+# hs_part_two runs part 2 from the page of the second start as root, which shows the port step. The firewall runs in
+# that session and a new login of the administrator confirms it; the other steps run in that login.
+hs_part_two() {
+	step 'part 2 as root: ufw goes on with SSH open and waits for a new login, which keeps the login of the key working'
+	[ "$(docker exec "$host" ufw status | head -n 1)" = 'Status: inactive' ] || fail 'ufw is not off before part 2'
+	hs_recipes_was=
+	if docker exec "$host" test -e /etc/qhost/recipes.json; then hs_recipes_was=yes; fi
+	f2b_known >"$work/fail2ban-packages" # the baseline that f2b_purge reads
+	packages_provide_updates || fail 'cannot refresh the local package source'
+	hs_offer 'Turn on the firewall ufw.'
+	tui_send Enter
+	tui_wait 'Turn on the firewall ufw?' 15
+	tui_send y
+	hs_done
+	hs_quit
+	hs_ufw_active || fail 'ufw is not active after the step'
+	hs_ufw_ssh_open || fail "ufw does not let SSH in: $(docker exec "$host" ufw status)"
+	out=$(hs_ssh "$hs_name") || fail "the key does not log $hs_name in with ufw on: $out"
+	if hs_fw_confirmed; then fail 'the firewall is confirmed before any new login'; fi
+
+	step 'part 2 in a new login of the administrator: the page asks to confirm the firewall, and that keeps it'
+	# a login confirms only if it began after the change, and the start of a login is known to the second
+	sleep 2
+	hs_admin_setup
+	tui_wait 'The firewall is on and SSH stays open on port' 30
+	tui_send Enter
+	tui_wait 'Confirm the firewall?' 10
+	tui_send y
+	tui_wait 'The change stays' 60
+	wait_for 'the journal to show the firewall as confirmed' 30 hs_fw_confirmed
+	hs_ufw_active || fail 'ufw is not active after the confirmation'
+
+	step 'it sets up the automatic security updates'
+	hs_offer 'Install security updates automatically'
+	tui_send Enter
+	tui_wait 'Set up automatic updates' 15
+	tui_send y
+	hs_done
+	docker exec "$host" test -f /etc/apt/apt.conf.d/52qhost-unattended-upgrades || fail 'the step wrote no file for the automatic updates'
+	[ "$(docker exec "$host" systemctl is-active apt-daily-upgrade.timer)" = active ] || fail 'the timer of the automatic updates does not run'
+
+	step 'it installs fail2ban'
+	hs_offer 'It blocks addresses that fail to log in'
+	tui_send Enter
+	tui_wait 'Install fail2ban?' 15
+	tui_send y
+	tui_wait 'Done: ' 180
+	tui_send Enter
+	[ "$(docker exec "$host" systemctl is-active fail2ban)" = active ] || fail 'fail2ban does not run after the step'
+
+	step 'the closing list names only the port, which scenario_ssh_port covers, and points to backups and the VPN'
+	tui_wait 'Still open:' 30
+	tui_has 'SSH port: Security > SSH' || fail "the closing list does not name the port: $(tui_screen)"
+	for hs_way in 'Firewall: Security' 'Automatic security updates: Host' 'Blocking of failed logins: Software'; do
+		if tui_has "$hs_way"; then fail "the closing list names '$hs_way' although the step is done: $(tui_screen)"; fi
+	done
+	tui_has 'VPN' || fail "the closing list does not point to the VPN: $(tui_screen)"
+	hs_quit
+}
+
+# hs_part_two_undo puts the host back as part 2 left it.
+hs_part_two_undo() {
+	hs_undo recipe.install
+	hs_undo updates.auto-setup
+	hs_undo firewall.enable
+	f2b_purge || fail 'cannot purge what fail2ban left'
+	[ -n "$hs_recipes_was" ] || docker exec "$host" rm -f /etc/qhost/recipes.json
+	packages_reset_updates || fail 'cannot reset the package source'
+	fwp_restore
+	[ "$(docker exec "$host" ufw status | head -n 1)" = 'Status: inactive' ] || fail 'ufw is not off after the undo'
+	if docker exec "$host" test -e /etc/apt/apt.conf.d/52qhost-unattended-upgrades; then fail 'the undo left the file of the automatic updates'; fi
+	[ "$(docker exec "$host" systemctl is-active fail2ban 2>&1 || true)" != active ] || fail 'fail2ban still runs after the undo'
+}
+
 scenario_host_setup() {
 	tui_log=$work/tui-host-setup-screens.log
 	: >"$tui_log"
@@ -141,10 +263,7 @@ EOF2
 	hs_quit
 
 	step 'in that login sudo qhost setup hardens SSH'
-	hs_start "ssh -tt -i $hs_dir/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR $hs_name@127.0.0.1 \"sudo qhost setup\""
-	tui_wait "[sudo] password for $hs_name" 30
-	tui_type "$hs_pw"
-	tui_send Enter
+	hs_admin_setup
 	tui_wait 'Allow SSH logins with a key only' 30
 	tui_send Enter
 	tui_wait 'Harden SSH: keys only, no login as root?' 10
@@ -158,7 +277,18 @@ EOF2
 	tui_has 'cron jobs of root' || fail "the question does not say what keeps working: $(tui_screen)"
 	tui_send y
 	hs_done
+
+	step 'skipping every offered optional step puts each on the closing list with its way'
 	tui_wait 'The first setup is done' 30
+	hs_skip_all
+	for hs_way in 'SSH port: Security > SSH' 'Firewall: Security > Firewall' 'Automatic security updates: Host > Updates' \
+		'Blocking of failed logins: Software, recipe fail2ban' 'Not part of this setup'; do
+		tui_has "$hs_way" || fail "the closing list lacks '$hs_way': $(tui_screen)"
+	done
+	tui_has 'VPN' || fail "the closing list does not point to the VPN: $(tui_screen)"
+	# the install section sets up the deploy service, so the purpose areas count as chosen and are not offered
+	tui_has 'Parts of qhost: chosen' || fail "the page does not show the purpose areas as chosen: $(tui_screen)"
+	if tui_has 'Parts of qhost: Platform'; then fail "the closing list names the purpose areas as open: $(tui_screen)"; fi
 	hs_quit
 
 	step 'the key logs the administrator in, while root and the password do not'
@@ -176,9 +306,12 @@ EOF2
 		tui_has "$hs_row" || fail "the page lacks '$hs_row': $(tui_screen)"
 	done
 	hs_quit
+	hs_start 'sudo qhost setup'
+	hs_part_two
 	if grep -qF "$hs_pw" "$tui_log"; then fail 'the password of the administrator is on a captured screen'; fi
 
 	step 'the host is put back as it was found'
+	hs_part_two_undo
 	hs_undo user.lock
 	hs_undo ssh.harden
 	docker exec "$host" pkill -u "$hs_name" || true
@@ -198,5 +331,5 @@ EOF2
 	wait_for 'the hardening to be gone' 30 hs_dropin_gone
 	wait_for 'the server to offer the password again' 30 hs_password_offered
 	unset tui_user
-	log "scenario: sudo qhost setup made $hs_name the administrator with a key, SSH took keys only, root has a locked password and no login, and a second run showed every step as done"
+	log "scenario: sudo qhost setup made $hs_name the administrator with a key, SSH took keys only, root has a locked password and no login, and part 2 listed skipped steps as open and ran whole with a confirmed firewall, automatic updates and fail2ban"
 }

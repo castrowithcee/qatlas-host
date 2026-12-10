@@ -89,6 +89,10 @@ func parseNftRule(line string) (rule, bool) {
 	if i := strings.Index(line, " comment "); i >= 0 {
 		line = line[:i]
 	}
+	// 'reject with <answer>' blocks either way; the words of the answer decide nothing.
+	if i := strings.Index(line, "reject with "); i >= 0 {
+		line = line[:i] + "reject"
+	}
 	s := &nftScan{f: strings.Fields(strings.NewReplacer("{", " ", "}", " ").Replace(line))}
 	for s.i < len(s.f) {
 		s.step(s.next())
@@ -113,7 +117,7 @@ func (s *nftScan) step(w string) {
 		s.ru.scoped = true
 	case "ct":
 		s.ctState()
-	case "l4proto", "protocol":
+	case "l4proto", "protocol", "nexthdr":
 		s.l4proto()
 	case "icmp", "icmpv6":
 		s.skip = true

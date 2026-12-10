@@ -2,10 +2,11 @@ package cli
 
 // vpnShortHelp is the short form of the commands under 'vpn'.
 var vpnShortHelp = map[string]string{
-	"vpn": `The VPN connects your own hosts and devices through your own WireGuard network. Today this host can be its hub.
+	"vpn": `The VPN connects your own hosts and devices through your own WireGuard network. One host is its hub, your other hosts join it as members.
 
 - hub setup, show and remove make this host the hub, show it with its state, or take it away again.
-- Nothing changes on a host until you set the hub up.
+- members invite, accept, list and remove let hosts in on the hub; join and answer run on the new host.
+- Nothing changes on a host until you set the hub up or join with an invitation.
 
 Example:
   qhost vpn hub show`,
@@ -46,4 +47,64 @@ Example:
 
 Example:
   sudo qhost vpn hub remove`,
+
+	"vpn members": `members lets your own hosts into the network of the hub, in three steps.
+
+- On the hub, invite <name> makes a single-use invitation, valid for 24 hours.
+- On the new host, 'qhost vpn join <invitation>' makes the key of that host and shows an answer.
+- On the hub, accept <answer> lets the host in. list shows members and invitations, remove takes one away.
+
+Example:
+  sudo qhost vpn members invite web-1`,
+
+	"vpn members invite": `invite makes a single-use invitation for a new host, valid for 24 hours.
+
+- It gives the host the next free address and records the invitation with the public key of the hub in /etc/qhost/vpn.json.
+- The field invitation of the output is the text to paste on the new host. It holds the address, the public key and the DNS name with the port of the hub, no private key.
+- 'sudo qhost host undo' takes it back. Run it with sudo.
+
+Example:
+  sudo qhost vpn members invite web-1`,
+
+	"vpn members accept": `accept lets a new host in with the answer that 'qhost vpn join' showed there.
+
+- It adds the host as a peer to /etc/wireguard/qhost0.conf and to the running interface with wg set, and records it as a member.
+- An answer to an invitation that expired, was used or was removed is refused. The hub must run.
+- 'sudo qhost host undo' takes it back. Run it with sudo.
+
+Example:
+  sudo qhost vpn members accept qhost-vpn-answer-v1:...`,
+
+	"vpn members list": `list shows the members of the hub and the open invitations.
+
+- For each member: name, address, public key, when it joined and its last contact. The last contact needs sudo; without it the field says needs-root.
+- For each invitation: name, address and when it expires. No private key is shown.
+
+Example:
+  sudo qhost vpn members list`,
+
+	"vpn members remove": `remove takes a member out of the network, or takes back an open invitation.
+
+- A member is taken off the running interface and out of the configuration and the state file; it no longer reaches the hub or the other members.
+- The configuration on the removed host stays there. 'sudo qhost host undo' adds the member again. Run it with sudo.
+
+Example:
+  sudo qhost vpn members remove web-1`,
+
+	"vpn join": `join makes this host a member of the hub with the invitation from the hub.
+
+- It installs the recipe wireguard first when WireGuard is missing. Each step shows its sentence and commands; without --confirm nothing changes (exit code 2).
+- The private key of this host is made here, kept only in /etc/wireguard/qhost0.conf (root only) and never leaves this host.
+- It starts wg-quick@qhost0 with the hub as its peer and shows the answer to paste on the hub. An expired invitation is refused.
+- 'sudo qhost host undo' takes the join back. Run it with sudo.
+
+Example:
+  sudo qhost vpn join qhost-vpn-invitation-v1:...`,
+
+	"vpn answer": `answer shows the answer of this host to its invitation again, to paste on the hub.
+
+- It also shows the hub, the address and the public key of this host. It needs no sudo and shows no private key.
+
+Example:
+  qhost vpn answer`,
 }

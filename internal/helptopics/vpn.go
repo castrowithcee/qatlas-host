@@ -3,18 +3,20 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(86, helptopics.Topic{Name: "vpn-hub", Short: "Your own WireGuard network: making this host its hub, showing it, removing it", Text: vpnShort, Full: vpnTopic})
+	register(86, helptopics.Topic{Name: "vpn-hub", Short: "Your own WireGuard network: its hub, and how your hosts join it as members", Text: vpnShort, Full: vpnTopic})
 }
 
 const vpnShort = `The VPN connects your own hosts and devices through a WireGuard network that only you run, with no third party. One host is the hub that the others connect to. It is reachable by a DNS name, so a move of the hub to another host does not touch the devices.
 
 - qhost vpn hub setup <dns-name> makes this host the hub. It installs WireGuard if it is missing, makes the key of the hub on this host, opens the port in ufw and starts the interface qhost0. Nothing changes on a host until you run it.
 - qhost vpn hub show reads the state without root. qhost vpn hub remove takes the hub away.
+- Your other hosts join with a single-use invitation: qhost vpn members invite <name> on the hub, qhost vpn join <invitation> on the new host, qhost vpn members accept <answer> on the hub.
 - The DNS name must already point to this host; qhost sets no DNS record. Only ufw is supported as the firewall.
 - In the terminal interface the main item Network has the tab VPN with the same.
 
 Example:
 - sudo qhost vpn hub setup vpn.example.org
+- sudo qhost vpn members invite web-1
 
 The complete text is in the manual: man qhost.`
 
@@ -30,4 +32,16 @@ qhost vpn hub remove stops and turns off the interface, deletes the ufw rule and
 
 Setup and remove are the actions vpn.hub-setup and vpn.hub-remove of qhost host apply; qhost help host-admin lists them. 'sudo qhost host undo' takes a setup back. An agent may propose vpn.hub-setup; the key is never part of a proposal. vpn.hub-remove is decided by a person alone.
 
-The VPN is for your own hosts and devices. SSH from outside stays open as it is. Members and devices are not part of this yet.`
+Your own hosts join the hub as members in three steps, each a change as root with its sentence and commands. No private key ever leaves the host that made it, and none is in an invitation, an answer, the state file, the journal or a log.
+
+1. On the hub, qhost vpn members invite <name> gives the new host the next free address of the network and records a single-use invitation, valid for 24 hours, in /etc/qhost/vpn.json together with the public key of the hub, which qhost derives from its private key. The output shows the invitation, one line: qhost-vpn-invitation-v1:<id>:<dns-name>:<port>:<public key of the hub>:<address/length>:<expiry, UTC as YYYYMMDDHHMMSSZ>.
+2. On the new host, qhost vpn join <invitation> installs the recipe wireguard if it is missing, makes the private key of this host with wg genkey and keeps it only in /etc/wireguard/qhost0.conf (root only). The configuration gives the host its address and the hub as its only peer, at the DNS name and port of the invitation, for the whole network, with a keepalive of 25 seconds. It starts wg-quick@qhost0 now and at every boot and records the membership in /etc/qhost/vpn.json. The output shows the answer, one line: qhost-vpn-answer-v1:<id>:<public key of this host>. qhost vpn answer shows it again.
+3. On the hub, qhost vpn members accept <answer> adds the host as a peer with its address to /etc/wireguard/qhost0.conf, for every start, and with wg set to the running interface at once, and records it as a member. The invitation is used up with it.
+
+Both texts are checked field by field before anything is written: an invitation or answer that is not exactly in this form, a key that is not 32 bytes in base64, an address outside the network or a DNS name that is not valid is refused. An invitation that expired is refused on both hosts; an answer to an invitation that was used or removed is refused on the hub. A host that already is a hub or a member cannot join.
+
+qhost vpn members list shows the members with name, address, public key, when they joined and their last contact, the latest handshake of WireGuard, which only root reads (with sudo; otherwise needs-root), and the open invitations with their expiry. qhost vpn members remove <name> takes a member off the running interface and out of the configuration and the state file, or takes back an open invitation. The configuration on the removed host stays there; 'sudo qhost host undo' takes back a join on that host.
+
+These are the actions vpn.member-invite, vpn.member-add, vpn.member-remove and vpn.join; 'sudo qhost host undo' takes each of them back. None can be proposed: who may reach your hosts through the VPN is decided by a person.
+
+The members reach each other through the hub. The firewall of a member stays as it is, so a service on a member is reachable over the VPN only where its firewall lets it through. The VPN is for your own hosts and devices. SSH from outside stays open as it is. Devices are not part of this yet.`

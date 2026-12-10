@@ -1,0 +1,32 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht Host[Sicherheit]Backups Überwachung +4›     
+  ‹+1 SSH Firewall Auffälligkeiten(Ersteinrichtung)     
+────────────────────────────────────────────────────────
+       [ s überspringen ] [ enter Firewall einschalten ]
+╭─ Ersteinrichtung ────────────────────────────────────╮
+│ Administrator mit SSH-Schlüssel: demo-admin          │
+│ Anmeldung mit dem Schlüssel getestet: erledigt       │
+│ SSH: nur Schlüssel, keine Anmeldung als root: erledi │
+│ Passwort von root gesperrt: erledigt                 │
+│ SSH-Port (optional): 24680                           │
+│ Firewall: offen                                      │
+│ Automatische Sicherheitsupdates: offen               │
+│ Sperre bei Fehlanmeldungen: offen                    │
+│ Bereiche von qhost: offen                            │
+╰──────────────────────────────────────────────────────╯
+                                                        
+  Nächster Schritt                                      
+                                                        
+  Schalte die Firewall ufw ein. Sie blockiert jede      
+  eingehende Verbindung außer den Ports, die du öffnest.
+  qhost öffnet zuerst SSH auf Port 24680, damit deine   
+  Anmeldung weiter klappt.                              
+                                                        
+  Bestätige sie danach aus einer neuen SSH-Anmeldung.   
+  Ohne das schaltet qhost die Firewall nach 10m wieder  
+  aus.                                                  
+                                                        
+                                                        
+                                                        
+                                                        
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     

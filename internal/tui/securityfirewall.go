@@ -11,6 +11,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/security/firewall"
 )
 
@@ -23,16 +24,23 @@ const firewallReadTimeout = 20 * time.Second
 // firewallState is what the Firewall page holds: the report, once read. src reads what the user the interface runs
 // as can see; nil reads nothing, as in tests.
 type firewallState struct {
-	src     func(context.Context, Backend) firewall.Report
+	src func(context.Context, Backend) firewall.Report
+	// takeSrc reads the takeover of the report as root; nil reads none, as in tests.
+	takeSrc func(context.Context, firewall.Report) *hostfirewall.Takeover
 	rep     firewall.Report
+	// take is how the firewall of another tool would be taken over, once read as root; nil where there is none.
+	take    *hostfirewall.Takeover
 	read    bool
 	reading bool
 }
 
-type firewallMsg struct{ rep firewall.Report }
+type firewallMsg struct {
+	rep  firewall.Report
+	take *hostfirewall.Takeover
+}
 
 func (msg firewallMsg) applyTo(m *Model) {
-	m.sec.fw.rep, m.sec.fw.read, m.sec.fw.reading = msg.rep, true, false
+	m.sec.fw.rep, m.sec.fw.take, m.sec.fw.read, m.sec.fw.reading = msg.rep, msg.take, true, false
 }
 
 // readFirewallSystem reads the firewall and the ports in this process, as 'qhost host firewall' does: with root it
@@ -88,8 +96,14 @@ func (m *Model) readFirewall() tea.Cmd {
 		return nil
 	}
 	s.reading = true
-	src, ctx, b := s.src, m.ctx, m.backend
-	return func() tea.Msg { return firewallMsg{src(ctx, b)} }
+	src, takeSrc, ctx, b, root := s.src, s.takeSrc, m.ctx, m.backend, m.euid() == 0
+	return func() tea.Msg {
+		msg := firewallMsg{rep: src(ctx, b)}
+		if root && takeSrc != nil {
+			msg.take = takeSrc(ctx, msg.rep)
+		}
+		return msg
+	}
 }
 
 // reloadFirewall reads the report again: as root in this process, otherwise with the rules, after the question that
@@ -98,19 +112,30 @@ func (m *Model) reloadFirewall() tea.Cmd {
 	if m.euid() == 0 {
 		return m.readFirewall()
 	}
-	t, s := m.text, &m.sec.fw
+	t := m.text
 	m.askSudo(sudoAsk{title: textTitleReadRoot, question: t.Lookup(textAskFirewall), consequence: t.Lookup(textWhatFirewall),
 		args: firewallArgs,
 		done: func(r sudoRun) tea.Cmd {
-			var rep firewall.Report
-			if r.decode(&rep) && rep.Kind != "" {
-				s.rep, s.read = rep, true
-			} else {
+			if !m.setFirewallRead(r) {
 				m.failure = t.Lookup(kittui.TextError, r.problem)
 			}
 			return nil
 		}})
 	return nil
+}
+
+// setFirewallRead takes the report, and the takeover where there is one, from the output of 'host firewall'.
+func (m *Model) setFirewallRead(r sudoRun) bool {
+	var rep firewall.Report
+	var more struct {
+		Takeover *hostfirewall.Takeover `json:"takeover"`
+	}
+	if !r.decode(&rep) || rep.Kind == "" {
+		return false
+	}
+	r.decode(&more)
+	m.sec.fw.rep, m.sec.fw.take, m.sec.fw.read = rep, more.Takeover, true
+	return true
 }
 
 // firewallView draws what the firewall is, who leads it and the ports that can be reached.
@@ -151,6 +176,7 @@ func (m *Model) firewallView(width, height int) string {
 		}
 	}
 	lines = append(lines, m.containersLines(width)...)
+	lines = append(lines, m.takeoverLines(width)...)
 	switch {
 	case m.reasonsKept():
 		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFwReadsOnlyRules), width)...)

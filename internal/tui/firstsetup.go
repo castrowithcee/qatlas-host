@@ -34,6 +34,8 @@ type FirstSetup struct {
 	SuggestPort func() int
 	// ActingUID is the user behind sudo; 0 is the session of root itself.
 	ActingUID int
+	// SetArea writes the choice for a purpose area as 'sudo qhost area on|off' does; nil leaves the step without it.
+	SetArea func(area string, on bool) error
 }
 
 // setupState is what the page read and where the wait for a new login stands.
@@ -48,21 +50,26 @@ type setupState struct {
 	since  time.Time
 	tested bool
 	keys   []hostchange.Key
+	// skipped are the optional steps the person left for later; sched is the schedule the updates step runs in.
+	skipped map[firstsetup.Step]bool
+	sched   ScheduleInfo
 }
 
 type setupPhase int
 
 const (
-	setupOff         setupPhase = iota // not started by qhost setup
-	setupReading                       // the host is being read
-	setupFailed                        // the host could not be read
-	setupAdmin                         // the administrator is missing or incomplete
-	setupWait                          // the session of root waits for a new login of the administrator
-	setupContinue                      // the login worked; the rest runs from it
-	setupStep                          // the next step can run here
-	setupPortLogin                     // the move of the port goes on from a login through the new port
-	setupPortConfirm                   // this login came through the new port, whose move waits for its confirmation
-	setupDone                          // the required steps are done
+	setupOff             setupPhase = iota // not started by qhost setup
+	setupReading                           // the host is being read
+	setupFailed                            // the host could not be read
+	setupAdmin                             // the administrator is missing or incomplete
+	setupWait                              // the session of root waits for a new login of the administrator
+	setupContinue                          // the login worked; the rest runs from it
+	setupStep                              // the next step can run here
+	setupPortLogin                         // the move of the port goes on from a login through the new port
+	setupPortConfirm                       // this login came through the new port, whose move waits for its confirmation
+	setupFirewallConfirm                   // ufw is on and waits for its confirmation from a new login
+	setupOffer                             // an optional step is offered
+	setupDone                              // every step is done or skipped
 )
 
 // startFirstSetup opens the page as the start of the interface.
@@ -90,23 +97,41 @@ func (m *Model) fsNext() (setupPhase, []firstsetup.Action) {
 	}
 	acts, _ := s.st.Plan(firstsetup.Input{})
 	if len(acts) > 0 {
-		acts = stepActions(acts)
-		root := s.src.ActingUID == 0
-		switch {
-		case acts[0].FromAdmin && root && s.tested:
-			return setupContinue, acts
-		case acts[0].FromAdmin && root:
-			return setupWait, acts
-		case acts[0].FromPort != 0 && acts[0].FromPort != s.login:
-			return setupPortLogin, acts
-		}
-		return setupStep, acts
+		return m.fsRequiredPhase(stepActions(acts))
 	}
+	return m.fsLaterPhase()
+}
+
+// fsRequiredPhase is the phase of the next required step or the end of a move of the port, by where it must run.
+func (m *Model) fsRequiredPhase(acts []firstsetup.Action) (setupPhase, []firstsetup.Action) {
+	s := &m.sec.setup
+	root := s.src.ActingUID == 0
+	switch {
+	case acts[0].FromAdmin && root && s.tested:
+		return setupContinue, acts
+	case acts[0].FromAdmin && root:
+		return setupWait, acts
+	case acts[0].FromPort != 0 && acts[0].FromPort != s.login:
+		return setupPortLogin, acts
+	}
+	return setupStep, acts
+}
+
+// fsLaterPhase is the phase once no required step is left: a change that waits for its confirmation, the optional
+// step offered, or the end.
+func (m *Model) fsLaterPhase() (setupPhase, []firstsetup.Action) {
+	s := &m.sec.setup
 	if s.st.Port == firstsetup.PortTrial {
 		if s.login == s.st.NewPort {
 			return setupPortConfirm, nil
 		}
 		return setupPortLogin, nil
+	}
+	if s.st.FirewallTrial != "" {
+		return setupFirewallConfirm, nil
+	}
+	if step, ok := s.st.NextOptional(s.skipped); ok {
+		return setupOffer, m.fsOffer(step)
 	}
 	return setupDone, nil
 }
@@ -125,6 +150,7 @@ type setupReadMsg struct {
 	st    firstsetup.State
 	err   error
 	login int
+	sched ScheduleInfo
 }
 
 // readFirstSetup reads the host again.
@@ -134,14 +160,18 @@ func (m *Model) readFirstSetup() tea.Cmd {
 		return nil
 	}
 	s.reading = true
-	src, ctx := s.src, m.ctx
+	src, ctx, backend := s.src, m.ctx, m.backend
 	return func() tea.Msg {
 		st, err := src.Detect(ctx)
 		login := 0
 		if src.LoginPort != nil {
 			login, _ = src.LoginPort()
 		}
-		return setupReadMsg{st: st, err: err, login: login}
+		msg := setupReadMsg{st: st, err: err, login: login}
+		if backend != nil {
+			msg.sched = readSchedule(ctx, backend)
+		}
+		return msg
 	}
 }
 
@@ -152,7 +182,7 @@ func (msg setupReadMsg) step(m *Model) tea.Cmd {
 		s.err = msg.err.Error()
 		return nil
 	}
-	s.st, s.read, s.login = msg.st, true, msg.login
+	s.st, s.read, s.login, s.sched = msg.st, true, msg.login, msg.sched
 	if p, _ := m.fsNext(); p != setupWait || !s.since.IsZero() {
 		return nil
 	}

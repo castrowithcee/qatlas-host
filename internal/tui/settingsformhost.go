@@ -13,9 +13,9 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 	switch f.kind {
 	case formUserKeyAdd, formUserKeyRemove, formUserDelete, formUserLock, formGroupCreate, formGroupMembers, formGroupRename:
 		return m.submitAccountForm(f, v)
-	case formFwOpen, formFwClose, formFwReason:
+	case formFwOpen, formFwClose, formFwReason, formStackPort:
 		return m.submitFirewall(f, v)
-	case formAssessReason, formSSHPort, formFsAdmin, formFsPort:
+	case formAssessReason, formSSHPort, formFsAdmin, formFsPort, formFsAreas:
 		return m.submitSecurityForm(f, v)
 	case formHostFolder:
 		return m.submitFolderChange(f, v)
@@ -29,7 +29,7 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitProposalPassword(f, v)
 	case formStationInvite:
 		return m.submitStationInvite(f, v)
-	case formRecipe, formRoute, formVPNSetup, formNSDomain:
+	case formRecipe, formRoute, formVPNSetup, formNSDomain, formVPNInvite, formVPNAccept, formVPNRemove, formVPNJoin, formVPNCopy:
 		return m.submitSoftwareForm(f, v)
 	case formStationPair:
 		return m.submitStationPair(f, v)

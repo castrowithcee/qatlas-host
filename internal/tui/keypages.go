@@ -28,6 +28,7 @@ const (
 	onServices      = onHost + string(pageServices)
 	onFolders       = onHost + string(pageFolders)
 	onAnomalies     = string(areaSecurity) + "/" + string(secAnomalies)
+	onSetup         = string(areaSecurity) + "/" + string(secSetup)
 	onLogs          = string(areaMonitoring) + "/" + string(pageLogs)
 	onResources     = string(areaMonitoring) + "/" + string(pageResources)
 	onBackups       = string(areaBackups) + "/" + string(bkTargets)
@@ -89,6 +90,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actPromote:        {onDetail},
 	actMajor:          {onDetail},
 	actDataDirs:       {onDetail},
+	actOpenPort:       {onDetail},
 	actRemoveSettings: {onDetail},
 	actBackup:         {onDetail},
 	actCompose:        {onDetail},
@@ -114,6 +116,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
 	// Marking an origin as known acts on Security > Unusual activity only.
 	actKnown: {onAnomalies},
+	// Leaving a step of the first setup acts on its page only.
+	actSkip: {onSetup},
 	// The pages of entries act in the full view of Monitoring > Logs only.
 	actLogsNext: {onLogs}, actLogsPrev: {onLogs},
 	// Checking a backup target and showing its key act on the Backups area only.
@@ -125,6 +129,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware},
 	// The fix and accept actions act on Security > Assessment only.
 	actAssessFix: {onAssess}, actAssessAccept: {onAssess},
+	// Joining a hub, taking an answer and removing a member act on Network > VPN only.
+	actVPNJoin: {onVPN}, actVPNAccept: {onVPN}, actVPNMemberRemove: {onVPN},
 }
 
 // withPages ties the actions of table to their pages.

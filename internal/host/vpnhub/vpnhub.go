@@ -1,7 +1,8 @@
-// Package vpnhub holds what the hub of the own WireGuard network is: its settings with their checks, the
-// configuration of its interface, the check of the network against the routes of the host and the state file
-// /etc/qhost/vpn.json. It reads and changes nothing on the host by itself; the host change actions of hostchange do.
-// No key is ever part of a setting or of the state: the private key of the hub exists only in its configuration file.
+// Package vpnhub holds what the own WireGuard network is: the settings of its hub with their checks, the
+// configuration of the interface of the hub and of a member, the invitation and the answer by which a host joins,
+// the check of the network against the routes of the host and the state file /etc/qhost/vpn.json. It reads and
+// changes nothing on the host by itself; the host change actions of hostchange do. No private key is ever part of a
+// setting, a text or the state: it exists only in the configuration file of the host that made it.
 package vpnhub
 
 import (

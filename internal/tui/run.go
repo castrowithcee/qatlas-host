@@ -153,7 +153,7 @@ func Run(opts Options) error {
 	m.nb.src = readNetbirdSystem
 	m.ts.vpn.src = readVPNSystem
 	m.ts.nw.src = readNetShowSystem
-	m.sec.fw.src = readFirewallSystem
+	m.sec.fw.src, m.sec.fw.takeSrc = readFirewallSystem, readTakeoverSystem
 	m.sec.as.src = readAssessSystem
 	m.startFirstSetup(opts.FirstSetup)
 	if opts.In != nil {

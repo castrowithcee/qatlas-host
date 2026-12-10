@@ -15,6 +15,7 @@ In der Übersicht öffnen diese Tasten ein Formular, eine Liste oder eine Frage.
 - {updatemajor} aktualisiert einmalig auf die neueste Version außerhalb der Regeln. Es geht nur, solange eine solche Version bekannt ist. Die Obergrenze bleibt.
 - {removesettings} entfernt alle Einstellungen des Stacks.
 - {datadirs} legt die fehlenden Datenordner an. Es wirkt nur, solange das Feld welche listet.
+- {openport} gibt einen Port des Stacks frei, den die Firewall sperrt, nach einem Grund und einer Frage. Es wirkt nur, solange das Feld Ports, die die Firewall sperrt, welche listet.
 - {new} setzt ein Secret und {delete} löscht eines.
 - {stackupdate} aktualisiert den Stack innerhalb seiner Obergrenze. Es wirkt nur, solange ein Update verfügbar ist.
 - {check} fragt die Registries für diesen Stack ab. Es ändert nichts am Stack.

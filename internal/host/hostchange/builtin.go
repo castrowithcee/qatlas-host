@@ -37,7 +37,7 @@ var builtinSteps = map[string]bool{
 	stepFileRename: true, stepFileCopy: true, stepFileRemove: true, stepFileRemoveCopy: true, stepFileRestoreTree: true,
 	stepStationRemove: true, stepStationInvite: true, stepEndProcesses: true, stepFolderACLEdit: true, stepFolderACLRestore: true,
 	stepFolderACLGroup: true, stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true, stepStackSecrets: true, stepStackRelease: true,
-	stepBackupTarget: true, stepBackupCron: true, stepVPNHub: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
+	stepBackupTarget: true, stepBackupCron: true, stepVPNHub: true, stepVPNMember: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
 	stepRouteApply: true, stepRouteRestore: true,
 	stepStackRestoreStop: true, stepStackRestoreData: true, stepStackDumpLoad: true, stepStackRestoreStart: true,
 }
@@ -51,7 +51,7 @@ func systemAccount(name string) (hostadmin.Account, error) {
 }
 
 // commandSteps are the built-in steps that need nothing but their command.
-var commandSteps = map[string]func(Command) error{stepStationRemove: runStationStep, stepStationInvite: runStationStep, stepVPNHub: runVPNHubStep,
+var commandSteps = map[string]func(Command) error{stepStationRemove: runStationStep, stepStationInvite: runStationStep, stepVPNHub: runVPNHubStep, stepVPNMember: runVPNMemberStep,
 	stepStackRestoreStop: runStackRestoreStep, stepStackRestoreData: runStackRestoreStep, stepStackDumpLoad: runStackRestoreStep,
 	stepStackRestoreStart: runStackRestoreStep}
 

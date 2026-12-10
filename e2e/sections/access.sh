@@ -235,7 +235,7 @@ scenario_firewall_open() {
 	fwp_hex=$(printf '%s' "$fwp_reason" | od -An -tx1 | tr -d ' \n')
 	printf '%s' "$rules_out" | grep -q "tcp $fwp_port .*comment=$fwp_hex" || fail "user.rules does not hold the reason as the comment of the rule: $rules_out"
 	printf '%s' "$list_open" | jq -e --argjson p "$fwp_port" --arg r "$fwp_reason" \
-		'.format == 1 and ([.ports[] | select(.port == $p and .protocol == "tcp" and .reason == $r)] | length == 1)' >/dev/null ||
+		'.format == 2 and .container_firewall == false and ([.ports[] | select(.port == $p and .protocol == "tcp" and .reason == $r)] | length == 1)' >/dev/null ||
 		fail "the list of open ports does not hold the port with its reason: $list_open"
 	[ "$ssh_rc" -ne 0 ] && printf '%s' "$ssh_out" | grep -q 'SSH' || fail "closing the SSH port was not refused: $ssh_out"
 	[ "$close_rc" -eq 0 ] || fail "firewall.close failed: $close_out"
@@ -305,6 +305,95 @@ scenario_firewall_revert() {
 			fail "the journal does not show $id as undone: $journal_out"
 	done
 	log "scenario: the deadline reverts closed $fwr_a in ufw and opened $fwr_b again with its reason, the list is as before, the services ended without an error"
+}
+
+# fwt_taken_back succeeds when the revert of the change $1 is done: the input chain of the other firewall is back with
+# its rule for the port, and the timer of the order is gone.
+fwt_taken_back() {
+	docker exec "$host" sh -c "nft list chain inet qhost_e2e input | grep -qF 'tcp dport 18090' && ! test -e /etc/systemd/system/qhost-revert-$1.timer"
+}
+
+# fwt_diagnose prints what shows why a revert did not take the change $1 back: the log of its service, the state of its
+# timer, the table of the test and the journal entries of the change, cut to the fields that matter.
+fwt_diagnose() {
+	docker exec "$host" journalctl -u "qhost-revert-$1.service" -u qhost-helper@.service --no-pager -o cat 2>&1 | tail -n 20
+	docker exec "$host" systemctl status "qhost-revert-$1.timer" --no-pager 2>&1 | head -n 12
+	docker exec "$host" nft list table inet qhost_e2e 2>&1
+	as_admin 'sudo qhost --output json host journal 2>&1' | jq -c --arg id "$1" '[.. | objects | select(.id? == $id)] | map({id, action, result, error, check})' 2>&1 | head -c 2000
+}
+
+# fwt_restore puts the simulated host back as found: the changes of the takeover are undone, the table of the test and
+# ufw are gone, nftables is removed again where the scenario installed it, and the units of the reverts are cleared.
+fwt_restore() {
+	for id in "${fwt_off_id:-}" "${fwt_setup_id:-}"; do
+		[ -z "$id" ] || as_admin "sudo qhost host undo $id --confirm" >/dev/null 2>&1 || true
+	done
+	docker exec "$host" sh -c 'nft delete table inet qhost_e2e >/dev/null 2>&1
+		systemctl stop "qhost-revert-*.timer" >/dev/null 2>&1; rm -f /etc/systemd/system/qhost-revert-* /etc/systemd/system/timers.target.wants/qhost-revert-*
+		systemctl daemon-reload; systemctl reset-failed "qhost-revert-*" >/dev/null 2>&1; true'
+	fwp_restore
+	if [ -n "${fwt_installed:-}" ]; then
+		docker exec "$host" env DEBIAN_FRONTEND=noninteractive apt-get purge -y -q nftables >/dev/null 2>&1 || true
+		packages_reset_updates
+	fi
+	fwt_setup_id='' fwt_off_id='' fwt_installed=''
+}
+
+# scenario_firewall_takeover proves the takeover of rules that nftables holds: qhost host firewall maps them to ufw, the
+# first step turns ufw on with them, and the second step, made with a deadline and never confirmed, turns the other
+# firewall off and is taken back at the deadline, so its chain is there again with its rule. nftables is installed from
+# the local package source where the host lacks it. The host is put back as found before anything is checked.
+scenario_firewall_takeover() {
+	step 'rules of nftables are taken over into ufw, and the step that turns nftables off is taken back at its deadline'
+	fwt_setup_id='' fwt_off_id='' fwt_installed=''
+	fwp_restore
+	if ! docker exec "$host" sh -c 'command -v nft >/dev/null'; then
+		packages_provide_updates || fail 'cannot refresh the local package source'
+		fwt_installed=1
+		docker exec "$host" env DEBIAN_FRONTEND=noninteractive apt-get install -y -q nftables >/dev/null || { fwt_restore; fail 'cannot install nftables from the local package source'; }
+	fi
+	docker exec -i "$host" nft -f - <<EOF || { fwt_restore; fail 'cannot load the nftables rules on the simulated host'; }
+table inet qhost_e2e {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		iif "lo" accept
+		ct state established,related accept
+		tcp dport 22 accept
+		tcp dport 18090 accept
+	}
+}
+EOF
+	report=$(as_admin 'sudo qhost --output json host firewall 2>&1') || { fwt_restore; fail "host firewall failed: $report"; }
+	printf '%s' "$report" | jq -e '.takeover.ready == true and (.takeover.allows | map(.low) | sort == [22, 18090])' >/dev/null ||
+		{ fwt_restore; fail "the takeover of the nftables rules is not ready with ports 22 and 18090: $report"; }
+	setup_args=$(printf '%s' "$report" | jq -r '.takeover.setup_args | join(" ")')
+	setup_out=$(as_admin "sudo qhost --output json host apply firewall.takeover-setup $setup_args --confirm 2>&1") || { fwt_restore; fail "step 1 of the takeover failed: $setup_out"; }
+	fwt_setup_id=$(json_value "$(printf '%s' "$setup_out" | tr -d ' \n')" journal_id)
+	off_out=$(as_admin 'sudo qhost --output json host apply firewall.takeover-other-off nftables --revert-after 1m --confirm 2>&1') || { fwt_restore; fail "step 2 of the takeover failed: $off_out"; }
+	fwt_off_id=$(json_value "$(printf '%s' "$off_out" | tr -d ' \n')" journal_id)
+	status_on=$(docker exec "$host" ufw status 2>&1)
+	chain_off=$(docker exec "$host" nft list chain inet qhost_e2e input 2>&1 || true)
+	if ! (wait_for 'the deadline revert to bring nftables back' 90 fwt_taken_back "$fwt_off_id"); then
+		diagnosis=$(fwt_diagnose "$fwt_off_id")
+		fwt_restore
+		fail "the step that turned nftables off was not taken back: $diagnosis"
+	fi
+	status_after=$(docker exec "$host" ufw status 2>&1)
+	journal_out=$(as_admin 'sudo qhost --output json host journal 2>&1')
+	# fwt_restore clears the ids, so the checks below keep their own copy.
+	off_id=$fwt_off_id
+	fwt_restore
+
+	for want in 22/tcp 18090/tcp 'taken over from nftables'; do
+		printf '%s' "$status_on" | grep -qF "$want" || fail "ufw does not show $want after the takeover: $status_on"
+	done
+	! printf '%s' "$chain_off" | grep -qF 'tcp dport 18090' || fail "the chain of nftables still held its rule after step 2: $chain_off"
+	printf '%s' "$status_after" | grep -q '^Status: active' || fail "ufw is not on after the revert of step 2, which must leave step 1 as it was: $status_after"
+	printf '%s' "$journal_out" | jq -e --arg id "$off_id" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null ||
+		fail "the journal does not show $off_id as undone: $journal_out"
+	docker exec "$host" sh -c '! nft list table inet qhost_e2e' >/dev/null 2>&1 || fail 'the nftables table of the test is still there'
+	docker exec "$host" ufw status 2>&1 | grep -q '^Status: inactive' || fail 'ufw is not off again after the scenario'
+	log "scenario: the nftables rules were taken over as $setup_args, step 2 ($off_id) was taken back at its deadline"
 }
 
 # fwc_reach is true when a TCP connection to port $1 of the simulated host succeeds from the client container, a

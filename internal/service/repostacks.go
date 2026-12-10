@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/stackcheck"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
@@ -32,6 +33,7 @@ func (s *repoService) handleStacks(ctx context.Context, raw json.RawMessage) (an
 		notUpdated[[2]string{rep.source, rep.Stack}] = rep.NotUpdated()
 		patches[[2]string{rep.source, rep.Stack}] = rep.Patches()
 	}
+	ports, _ := hostfirewall.ReadPortsList(s.portsFile) // an unreadable list shows no hint
 	res := control.StacksResult{Dir: s.firstDir(), Stacks: make([]control.StackInfo, 0, len(r.all))}
 	// Everything below comes from the working copy and may reach a terminal: it is reduced to printable text.
 	for _, ref := range sortedRefs(r.all) {
@@ -53,6 +55,7 @@ func (s *repoService) handleStacks(ctx context.Context, raw json.RawMessage) (an
 		for _, v := range st.Volumes {
 			info.Volumes = append(info.Volumes, printable(v))
 		}
+		info.BlockedPorts = blockedPorts(ports, st)
 		detail, blocked := r.blocked[ref.src][st.Name]
 		if blocked {
 			info.Collision = printable(detail)

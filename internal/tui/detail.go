@@ -209,7 +209,7 @@ func (m *Model) detailLines(r stackRow, width int) []string {
 	lines = append(lines, m.summaryLines(r, width)...)
 	lines = append(lines, "")
 	lines = append(lines, m.stoppedSection(r, width)...)
-	lines = append(lines, m.dataDirSection(r.name, width)...)
+	lines = append(lines, m.findingSections(r, width)...)
 	section := func(key kittui.TextID, build func(width int) []string) {
 		lines = append(lines, m.framed(m.text.Lookup(key), "", width, 0, build)...)
 	}

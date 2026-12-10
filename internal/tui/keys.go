@@ -76,6 +76,8 @@ const (
 	actShowLog kittui.ActionID = "showlog"
 	// actDataDirs opens the creation of the missing data directories in the stack detail.
 	actDataDirs kittui.ActionID = "datadirs"
+	// actOpenPort opens the form that opens a port of the stack that the firewall blocks.
+	actOpenPort kittui.ActionID = "openport"
 	// actContainerLogs opens the output of a container, or of a whole stack in the stack detail.
 	actContainerLogs kittui.ActionID = "containerlogs"
 	// actServiceLog opens the log of the service from the Runs list, actLogLevel chooses its minimum level.
@@ -143,6 +145,8 @@ const (
 	actUpdatesSecurity kittui.ActionID = "updatessecurity"
 	// actKnown marks the origin of the entry marked on Security > Unusual activity as known.
 	actKnown kittui.ActionID = "known"
+	// actSkip leaves an optional step of the first setup for later.
+	actSkip kittui.ActionID = "skip"
 )
 
 func act(id kittui.ActionID, level kittui.KeyLevel, help kittui.TextID, keys ...string) kittui.Action {
@@ -232,7 +236,7 @@ func keyTable() []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(cancelKeys(), append(vaultKeys(), append(storageKeys(), append(networkKeys(), append(serviceKeys(), append(updatesKeys(), append(stationKeys(), append(recipeKeys(), append(assessKeys(), append(backupKeys(), append(logsKeys(), append(knownKeys(), backupRegularKeys()...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)))
+	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(cancelKeys(), append(vaultKeys(), append(storageKeys(), append(networkKeys(), append(vpnKeys(), append(serviceKeys(), append(updatesKeys(), append(stationKeys(), append(recipeKeys(), append(assessKeys(), append(backupKeys(), append(logsKeys(), append(knownKeys(), backupRegularKeys()...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)...)))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.
@@ -298,7 +302,7 @@ func serviceKeys() []kittui.Action {
 
 // knownKeys is the action of the unusual activity page: m is the menu and k the action overview, so mark known takes M.
 func knownKeys() []kittui.Action {
-	return []kittui.Action{act(actKnown, kittui.LevelLetter, textKeyKnown, "M")}
+	return []kittui.Action{act(actKnown, kittui.LevelLetter, textKeyKnown, "M"), act(actSkip, kittui.LevelLetter, textKeySkip, "s")}
 }
 
 // updatesKeys are the actions of the updates page. The letters follow the names: r, R and i belong to the standard

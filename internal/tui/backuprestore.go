@@ -12,7 +12,7 @@ import (
 )
 
 // formBackupRestore asks which path of a snapshot comes back and where.
-const formBackupRestore formKind = 921
+const formBackupRestore formKind = 935
 
 // The actions on the snapshot under the cursor of the regular backup page. b is the first letter of browse and free
 // on this page; r is rename and R is reload, so restore files takes the capital first letter of its next word.

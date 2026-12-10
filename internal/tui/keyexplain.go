@@ -44,6 +44,7 @@ var keyNotes = []keyNote{
 	{actRestore, "Brings back the data of a backup of the stack.", "Stellt die Daten einer Sicherung des Stacks wieder her."},
 	{actMajor, "Updates the stack once to the newest version, without changing its rules.", "Aktualisiert den Stack einmal auf die neueste Version, ohne seine Regeln zu ändern."},
 	{actPromote, "Takes the versions of another stack over into this one.", "Übernimmt die Versionen eines anderen Stacks in diesen."},
+	{actOpenPort, "Opens a port of the stack that the firewall blocks.", "Gibt einen Port des Stacks frei, den die Firewall sperrt."},
 	{actDataDirs, "Creates the data directories the stack is missing.", "Legt die Datenverzeichnisse an, die dem Stack fehlen."},
 
 	{actHostReboot, "Restarts the whole host after you confirm. Every service and stack stops while it restarts.", "Startet den ganzen Host nach Ihrer Bestätigung neu. Alle Dienste und Stacks stoppen, während er neu startet."},
@@ -55,6 +56,7 @@ var keyNotes = []keyNote{
 	{actUpdatesRefresh, "Asks the package sources which updates exist; nothing is installed.", "Fragt die Paketquellen, welche Updates es gibt. Es wird nichts installiert."},
 	{actUpdatesInstall, "Installs all available updates, after you confirm.", "Spielt alle verfügbaren Updates ein, nachdem du bestätigt hast."},
 	{actKnown, "Marks the place of the marked entry as known, after asking, so a later login from there is no longer reported as new.", "Markiert den Ort des markierten Eintrags nach Rückfrage als bekannt, damit eine spätere Anmeldung von dort nicht mehr als neu gemeldet wird."},
+	{actSkip, "Leaves the offered optional step of the first setup for later. It stays on the list of what is open.", "Lässt den angebotenen optionalen Schritt der Ersteinrichtung für später aus. Er bleibt auf der Liste dessen, was offen ist."},
 	{actLogsNext, "Reads the next page of older entries of the system log.", "Liest die nächste Seite älterer Einträge des Systemprotokolls."},
 	{actLogsPrev, "Reads the previous page of newer entries of the system log.", "Liest die vorige Seite neuerer Einträge des Systemprotokolls."},
 	{actRecipeInstall, "Installs the marked tool from its recipe, after the form of its settings and your confirmation.", "Installiert das markierte Werkzeug aus seinem Rezept, nach dem Formular seiner Einstellungen und deiner Bestätigung."},
@@ -130,6 +132,9 @@ var keyNotes = []keyNote{
 	{actSetupDeploy, "Sets up the deploy service that rolls out the stacks.", "Richtet den Deploy-Dienst ein, der die Stacks ausrollt."},
 
 	{actAssessFix, "Applies the fix of the marked finding as root, after you confirm. The question shows the exact command.", "Wendet die Behebung des markierten Befunds als root an, nachdem du bestätigt hast. Die Rückfrage zeigt den genauen Befehl."},
+	{actVPNJoin, "Joins the hub of your own VPN with the invitation you paste, after asking. This host makes its own key and then shows an answer for the hub.", "Tritt der Zentrale deines eigenen VPN mit der eingefügten Einladung bei, nach Rückfrage. Dieser Host erzeugt seinen eigenen Schlüssel und zeigt danach eine Antwort für die Zentrale."},
+	{actVPNAccept, "Lets a new host in with the answer you paste, after asking. The host becomes a member of your VPN.", "Lässt einen neuen Host mit der eingefügten Antwort herein, nach Rückfrage. Der Host wird Teilnehmer deines VPN."},
+	{actVPNMemberRemove, "Removes a member of your VPN or takes back an open invitation, after asking.", "Entfernt einen Teilnehmer deines VPN oder zieht eine offene Einladung zurück, nach Rückfrage."},
 	{actAssessAccept, "Marks the finding as accepted on purpose, with a reason you write. It stays listed and no longer counts for the score.", "Markiert den Befund bewusst als akzeptiert, mit einem Grund, den du schreibst. Er bleibt aufgelistet und zählt nicht mehr für die Punktzahl."},
 	{actApprove, "Accepts the proposal so it is carried out.", "Nimmt den Vorschlag an, damit er ausgeführt wird."},
 	{actReject, "Turns the proposal down.", "Lehnt den Vorschlag ab."},

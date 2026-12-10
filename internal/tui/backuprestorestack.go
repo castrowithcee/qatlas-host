@@ -13,7 +13,7 @@ import (
 )
 
 // formBackupRestoreStack asks which stack comes back from a snapshot.
-const formBackupRestoreStack formKind = 922
+const formBackupRestoreStack formKind = 936
 
 // actBackupRestoreStack restores a stack from the snapshot under the cursor. r is rename and R is reload, so it takes
 // the first letter of its next word.

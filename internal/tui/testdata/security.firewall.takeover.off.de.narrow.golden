@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
+>  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
+────────────────────────────────────────────────────────────────────────────────
+                                                                [ e Port-Grund ]
+╭─ Firew╔═ Host ändern ════════════════════════════════════════════════╗ables ─╮
+│ Firewa║ ⚠ Firewall von nftables übernehmen, Schritt 2 von 2:         ║       │
+│ Wer si║   nftables abschalten?                                       ║       │
+│ Regeln║                                                              ║       │
+│ Docker║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║       │
+╰───────║ machen.                                                      ║───────╯
+  qhost ║ Schritt 1 ist erledigt: ufw ist neben nftables an. Öffne     ║Ports.  
+  Du kan║ jetzt ein weiteres Terminal und prüfe, dass du dich noch     ║ Notiz  
+  in ein║ anmelden kannst.                                             ║        
+╭─ Errei║ qhost löscht die Regeln von nftables für eingehende          ║─── 1 ─╮
+│ 22/tcp║ Verbindungen und verhindert, dass seine Dienste sie beim     ║       │
+╰───────║ nächsten Start laden. Danach entscheidet allein ufw, welche  ║───────╯
+        ║ Verbindungen hereinkommen. Antworte mit Nein, um beide       ║        
+        ║ Zeilen 1-7 von 16                                            ║        
+        ║                                                              ║        
+        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+? Hilfe  k Aktionen                                                             

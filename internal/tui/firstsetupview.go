@@ -28,7 +28,7 @@ func (m *Model) fsView(width, height int) string {
 		}
 		lines = append(append(lines, ""), m.wrapped(detailMargin, style, text, width)...)
 	}
-	if phase == setupPortLogin || phase == setupDone && s.st.Port == firstsetup.PortDefault {
+	if phase == setupPortLogin || phase == setupOffer && m.fsOffered() == firstsetup.StepPort {
 		lines = append(append(lines, ""), m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textSecPortProvider), width)...)
 	}
 	return strings.Join(lines[:min(len(lines), height)], "\n")
@@ -50,16 +50,15 @@ func (m *Model) fsRows(width int) []string {
 	if st.Admin != "" {
 		admin = st.Admin
 	}
-	rows := []struct {
-		label kittui.TextID
-		value string
-		done  bool
-	}{
+	rows := []fsRow{
 		{textFsRowAdmin, admin, st.Admin != ""},
 		{textFsRowTest, m.doneText(s.tested || st.Hardened), s.tested || st.Hardened},
 		{textFsRowHarden, m.doneText(st.Hardened), st.Hardened},
 		{textFsRowRoot, m.doneText(st.RootLocked), st.RootLocked},
 		{textFsRowPort, port, true},
+	}
+	if st.Complete() {
+		rows = append(rows, m.fsOptionalRows()...)
 	}
 	return m.framed(t.Lookup(textPageFirstSetup), "", width, 0, func(int) []string {
 		var out []string
@@ -72,6 +71,13 @@ func (m *Model) fsRows(width int) []string {
 		}
 		return out
 	})
+}
+
+// fsRow is one line of the list of steps.
+type fsRow struct {
+	label kittui.TextID
+	value string
+	done  bool
 }
 
 func (m *Model) doneText(done bool) string {
@@ -103,11 +109,12 @@ func (m *Model) fsTexts(phase setupPhase, acts []firstsetup.Action) []string {
 		return []string{t.Lookup(textFsPortLogin, st.NewPort, st.Admin), t.Lookup(textFsPortLoginThen)}
 	case setupPortConfirm:
 		return []string{t.Lookup(textFsPortConfirm, st.NewPort), t.Lookup(textFsPortThen)}
+	case setupFirewallConfirm:
+		return []string{t.Lookup(textFsFwConfirm, m.fsSSHPorts()), t.Lookup(textFsFwConfirmThen)}
+	case setupOffer:
+		return m.fsOfferTexts(acts)
 	}
-	if st.Port == firstsetup.PortDefault {
-		return []string{t.Lookup(textFsComplete, st.Admin), t.Lookup(textFsPortOffer)}
-	}
-	return []string{t.Lookup(textFsComplete, st.Admin), t.Lookup(textFsNothing)}
+	return m.fsSummary()
 }
 
 func (m *Model) fsStepTexts(a firstsetup.Action) []string {
@@ -128,6 +135,10 @@ func (m *Model) fsKey() kittui.TextID {
 	switch phase {
 	case setupAdmin:
 		return textKeyFsAdmin
+	case setupFirewallConfirm:
+		return textKeyFsFwConfirm
+	case setupOffer:
+		return m.fsOfferKey(len(acts) > 0)
 	case setupStep:
 		switch acts[0].ID {
 		case hostchange.ActionSSHHarden:
@@ -138,32 +149,45 @@ func (m *Model) fsKey() kittui.TextID {
 		return textKeySSHFinish
 	case setupPortConfirm:
 		return textKeySSHConfirm
-	case setupDone:
-		if m.sec.setup.st.Port == firstsetup.PortDefault {
-			return textKeySSHPort
-		}
 	}
 	return ""
 }
 
+// fsSkippable says the page offers an optional step, which s leaves for later.
+func (m *Model) fsSkippable() bool {
+	p, _ := m.fsNext()
+	return p == setupOffer
+}
+
 func (m *Model) fsHints() []kittui.Hint {
+	var hints []kittui.Hint
 	if l := m.fsKey(); l != "" {
-		return []kittui.Hint{{Action: actEnter, Label: l, Priority: 3}}
+		hints = append(hints, kittui.Hint{Action: actEnter, Label: l, Priority: 3})
 	}
-	return nil
+	if m.fsSkippable() {
+		hints = append(hints, kittui.Hint{Action: actSkip, Label: textKeySkip, Priority: 3})
+	}
+	return hints
 }
 
 func (m *Model) fsBarActions() []kittui.BarAction {
+	var out []kittui.BarAction
 	if l := m.fsKey(); l != "" {
-		return []kittui.BarAction{barButton(actEnter, l)}
+		out = append(out, barButton(actEnter, l))
 	}
-	return nil
+	if m.fsSkippable() {
+		out = append(out, barButton(actSkip, textKeySkip))
+	}
+	return out
 }
 
-// fsAction is enter on the page: the next step, where this session has one to run.
+// fsAction is a key on the page: enter runs the next step where this session has one, s leaves an optional one.
 func (m *Model) fsAction(id kittui.ActionID) func() tea.Cmd {
-	if id != actEnter || m.fsKey() == "" {
-		return nil
+	switch {
+	case id == actEnter && m.fsKey() != "":
+		return m.fsRun
+	case id == actSkip && m.fsSkippable():
+		return m.fsSkip
 	}
-	return m.fsRun
+	return nil
 }

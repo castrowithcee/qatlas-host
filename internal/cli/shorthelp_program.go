@@ -28,6 +28,7 @@ Example:
 
 - An administrator with sudo, a password (typed, or random and shown once) and SSH keys (pasted or taken over from root), then a test: qhost waits for a new SSH login of the administrator.
 - From that login, 'sudo qhost setup' goes on: SSH with keys only and no login as root (ssh.harden), the password of root locked (user.lock root), and on request another SSH port.
+- Then optional steps, each skippable with s: the firewall ufw (firewall.enable, and firewall.containers with Docker), automatic security updates (updates.auto-setup), fail2ban (recipe.install fail2ban) and the purpose areas. A closing list names what is still open and where to do it, with backups and the VPN.
 - Each step shows what is done and offers only what is missing; on a host that is set up already nothing changes. Every change asks first and goes into the journal.
 - It needs root and a terminal; --agent is refused.
 
