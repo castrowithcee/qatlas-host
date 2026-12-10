@@ -244,6 +244,29 @@ func (m *Model) openAutoForm() tea.Cmd {
 	return m.openForm(form)
 }
 
+// autoAskLead are the notes of the question of the setup: when it runs, which files it writes and what it installs
+// or keeps.
+func (m *Model) autoAskLead(auto pkgmgr.AutoUpdates, place SchedulePlace, req hostchange.AutoSetupRequest) []kittui.DialogLine {
+	t := m.text
+	lead := []kittui.DialogLine{{Text: t.Lookup(textAskAutoWhen, m.dayList(place.Days), place.Start, req.Zone)},
+		{Text: t.Lookup(textAskAutoFiles)}}
+	for _, path := range pkgmgr.AutoPathsOf(auto.Backend) {
+		lead = append(lead, kittui.DialogLine{Prefix: "  ", Text: path, Style: kittui.StyleHint})
+	}
+	for _, v := range auto.Variants {
+		if v.Active == "active" || v.Enabled == "enabled" {
+			lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskAutoVariant, v.Unit), Style: kittui.StyleWarn})
+		}
+	}
+	switch {
+	case req.Install:
+		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskAutoInstall, auto.Package), Style: kittui.StyleWarn})
+	case auto.Own == nil:
+		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskAutoKeep, auto.Package)})
+	}
+	return lead
+}
+
 // submitAutoUpdates asks for the setup of the chosen updates. The question names the files, what stays and, where it
 // applies, the installation and the restart; only y passes install and runs it.
 func (m *Model) submitAutoUpdates(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
@@ -260,22 +283,7 @@ func (m *Model) submitAutoUpdates(f *settingsForm, v map[kittui.FieldID]kittui.F
 	}
 	req := hostchange.AutoSetupRequest{Select: string(v[fieldAutoSelect].Choice), Reboot: v[fieldAutoReboot].Choice == choiceYes,
 		Days: place.Days, Start: hour*60 + minute, Zone: p.sched.Zone, Install: !p.auto.Installed}
-	lead := []kittui.DialogLine{{Text: t.Lookup(textAskAutoWhen, m.dayList(place.Days), place.Start, req.Zone)},
-		{Text: t.Lookup(textAskAutoFiles)}}
-	for _, path := range pkgmgr.AutoPathsOf(p.auto.Backend) {
-		lead = append(lead, kittui.DialogLine{Prefix: "  ", Text: path, Style: kittui.StyleHint})
-	}
-	for _, v := range p.auto.Variants {
-		if v.Active == "active" || v.Enabled == "enabled" {
-			lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskAutoVariant, v.Unit), Style: kittui.StyleWarn})
-		}
-	}
-	switch {
-	case req.Install:
-		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskAutoInstall, p.auto.Package), Style: kittui.StyleWarn})
-	case p.auto.Own == nil:
-		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskAutoKeep, p.auto.Package)})
-	}
+	lead := m.autoAskLead(p.auto, place, req)
 	a := hostAsk{id: hostchange.ActionUpdatesAutoSetup, args: hostchange.AutoSetupArgs(req), lead: lead,
 		question: t.Lookup(textAskAuto, m.selectWord(req.Select), m.askBootWord(req.Reboot)),
 		then:     func(bool) tea.Cmd { return m.readUpdates() }}
