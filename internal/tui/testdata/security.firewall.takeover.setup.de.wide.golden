@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+>  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                              [ e Port-Grund ] [ n Firewall übernehmen ]
+╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────── nftables ─╮
+│ Firewall: nftables                                                                                                   │
+│ Wer sie führt: ein anderes Werkzeug führt sie, qhost bewertet sie nur                                                │
+│ Regeln: gelesen                                                                                                      │
+│ Docker nutzt: Docker ist nicht installiert                                                                           │
+╰───────────────────────────╔═ Host ändern ════════════════════════════════════════════════╗───────────────────────────╯
+╭─ Firewall nach ufw überneh║ ⚠ Firewall von nftables übernehmen, Schritt 1 von 2: ufw mit ║gel lässt sich übernehmen ─╮
+│ nftables inet filter input║   den gezeigten Regeln einschalten?                          ║                           │
+│   -> ufw allow 22/tcp     ║                                                              ║                           │
+│ nftables inet filter input║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                           │
+│   -> ufw allow 443/tcp    ║ machen.                                                      ║                           │
+│ nftables inet filter input║ qhost schaltet ufw ein und legt die Regeln von nftables als  ║                           │
+│   -> not needed: ufw does ║ ufw-Regeln an, je für alle, über IPv4 und IPv6, mit dem      ║                           │
+╰───────────────────────────║ Kommentar "taken over from ...". nftables bleibt an, darum   ║───────────────────────────╯
+  Drücke N, um nftables in z║ muss eine Verbindung vorerst beide Firewalls passieren. Noch ║t 1 schaltet ufw mit den    
+  Regeln oben ein, während n║ wird nichts abgeschaltet.                                    ║ch nicht neu an und         
+  bestätigst innerhalb von 1║ Melde dich vor Ablauf der Frist aus einem anderen Terminal   ║ unter Host > Änderungen    
+  rückgängig machen.        ║ neu an und führe sudo qhost host confirm <id> aus (die       ║                            
+  qhost führt diese Firewall║ Übersicht nennt sie), sonst nimmt qhost diesen Schritt       ║r festhalten, warum ein Port
+  offen ist: qhost bewahrt d║ zurück. Die Frist beträgt 10m.                               ║                            
+╭─ Erreichbare Ports ───────║ $ ufw allow 22/tcp comment 'taken over from nftables'        ║─────────────────────── 1 ─╮
+│ 22/tcp    0.0.0.0         ║ $ ufw allow 443/tcp comment 'taken over from nftables'       ║                           │
+╰───────────────────────────║ $ ufw --force enable                                         ║───────────────────────────╯
+                            ║ $ systemctl enable --now ufw.service                         ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? Hilfe  k Aktionen                                                                                                     

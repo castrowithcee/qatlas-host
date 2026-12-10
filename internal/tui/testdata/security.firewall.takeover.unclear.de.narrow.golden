@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
+>  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
+────────────────────────────────────────────────────────────────────────────────
+                                                                [ e Port-Grund ]
+╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
+│ Firewall: nftables                                                           │
+│ Wer sie führt: ein anderes Werkzeug führt sie, qhost bewertet sie nur        │
+│ Regeln: gelesen                                                              │
+│ Docker nutzt: Docker ist nicht installiert                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Firewall nach ufw übernehmen ─────────────────────────── nicht übernehmbar ─╮
+│ nftables inet filter input (both): jump demo-chain                           │
+│   -> nicht übernehmbar: qhost cannot read this rule to the end               │
+│ nftables inet filter input (both): tcp dport 22 accept                       │
+│   -> ufw allow 22/tcp                                                        │
+│ nftables inet filter input (both): tcp dport 443 accept                      │
+│   -> ufw allow 443/tcp                                                       │
+│ nftables inet filter input (both): ct state established accept               │
+│   -> not needed: ufw does this already                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+  qhost übernimmt diese Firewall nicht, weil es raten müsste, was die Regeln    
+  oben bedeuten. Es wurde nichts geändert. Ändere diese Regeln selbst oder lass 
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen
