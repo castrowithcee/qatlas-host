@@ -76,6 +76,7 @@ access         scenario_deploy_audit
 access         scenario_firewall_ports
 access         scenario_firewall_open
 access         scenario_firewall_revert
+access         scenario_firewall_takeover
 access         scenario_firewall_containers
 access         scenario_grants
 access         scenario_grant_proposal

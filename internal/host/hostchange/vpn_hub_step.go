@@ -75,15 +75,21 @@ func runVPNHubStep(c Command) error {
 }
 
 func writeVPNConfig(addr netip.Prefix, port int) error {
+	s := vpnhub.Settings{Network: addr.Masked(), Port: port}
+	return createVPNConfig(s.Config)
+}
+
+// createVPNConfig makes a private key with wg genkey and creates the configuration of the interface with the content
+// that config makes of it, root only (0600). It never overwrites a file.
+func createVPNConfig(config func(privateKey string) []byte) error {
 	key, err := wgGenKey()
 	if err != nil {
-		return fmt.Errorf("make the private key of the hub with wg genkey: %w", err)
+		return fmt.Errorf("make the private key with wg genkey: %w", err)
 	}
 	if raw, err := base64.StdEncoding.DecodeString(key); err != nil || len(raw) != 32 {
 		return errors.New("wg genkey did not return a private key")
 	}
-	s := vpnhub.Settings{Network: addr.Masked(), Port: port}
-	content := string(s.Config(key))
+	content := string(config(key))
 	path := vpnPath(vpnhub.ConfigPath)
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		return err

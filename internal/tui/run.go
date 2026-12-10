@@ -143,6 +143,9 @@ func Run(opts Options) error {
 	m.alerts.src = readAlertsFrom(opts.HostAlerts)
 	m.bk.reg.src = readBackupRegularFrom(opts.HostBackups)
 	m.bk.reg.foreignSrc = readForeignBackupsSystem
+	if p, ok := opts.Backend.(StackRestorePlanner); ok {
+		m.bk.reg.stackArgs = p.RestoreStackArgs
+	}
 	m.ts.src = readTailscaleSystem
 	m.bk.src = readBackupTargetsSystem
 	m.sw.src = readSoftwareSystem
@@ -150,7 +153,7 @@ func Run(opts Options) error {
 	m.nb.src = readNetbirdSystem
 	m.ts.vpn.src = readVPNSystem
 	m.ts.nw.src = readNetShowSystem
-	m.sec.fw.src = readFirewallSystem
+	m.sec.fw.src, m.sec.fw.takeSrc = readFirewallSystem, readTakeoverSystem
 	m.sec.as.src = readAssessSystem
 	m.startFirstSetup(opts.FirstSetup)
 	if opts.In != nil {

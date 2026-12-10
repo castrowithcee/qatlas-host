@@ -50,3 +50,17 @@ func TestSetupIsForAPersonWithSudoAtATerminal(t *testing.T) {
 		t.Fatalf("a refused setup started the interface %d times", len(*started))
 	}
 }
+
+func TestSetupWritesTheChoiceOfAnAreaAsTheAreaCommandDoes(t *testing.T) {
+	file := useAreas(t, 0)
+	src := firstSetupSource()
+	if err := src.SetArea("control", true); err != nil {
+		t.Fatal(err)
+	}
+	if s := readAreaState("control"); !s.On || !s.Chosen {
+		t.Fatalf("control after the setup: %+v (file %s)", s, file)
+	}
+	if err := src.SetArea("nothing", true); err == nil {
+		t.Error("an unknown area was written")
+	}
+}

@@ -39,7 +39,7 @@ func (r *ExecRunner) Run(ctx context.Context, c Command) (Result, error) {
 
 	out := &boundedWriter{limit: limit}
 	cmd := exec.CommandContext(ctx, c.Name, c.Args...)
-	cmd.Dir = c.Dir
+	cmd.Dir, cmd.Stdin = c.Dir, c.Stdin
 	cmd.Env = c.Env
 	if cmd.Env == nil {
 		cmd.Env = []string{} // an empty environment, not the service's

@@ -28,8 +28,9 @@ type vpnWorld struct {
 	enabled bool
 	wgThere bool
 	routes  []netip.Prefix
-	keys    []string // the private keys that were made
-	failUfw bool     // the next ufw command fails once
+	keys    []string          // the private keys that were made
+	failUfw bool              // the next ufw command fails once
+	peers   map[string]string // the peers that wg set gave the running interface, by key
 }
 
 func (w *vpnWorld) Run(ctx context.Context, c Command) ([]byte, error) {
@@ -38,7 +39,7 @@ func (w *vpnWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 	case c.Builtin && c.Argv[0] == stepVPNHub:
 		return nil, runVPNHubStep(c)
 	case c.Builtin:
-		return w.fw.Run(ctx, c)
+		return w.runOther(ctx, c)
 	case c.Argv[0] == "ufw" && w.failUfw:
 		w.failUfw = false
 		return []byte("ERROR: demo failure"), errors.New("exit status 1")
@@ -55,6 +56,21 @@ func (w *vpnWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 		w.setRoute(false, append([]string{"route"}, c.Argv[3:]...))
 	case c.Argv[0] == "ufw" && c.Argv[1] == "route":
 		w.setRoute(true, c.Argv[1:])
+	default:
+		return w.runOther(ctx, c)
+	}
+	return nil, nil
+}
+
+// runOther runs the steps of the members and plays wg set, and hands everything else to the firewall.
+func (w *vpnWorld) runOther(ctx context.Context, c Command) ([]byte, error) {
+	switch {
+	case c.Builtin && c.Argv[0] == stepVPNMember:
+		return nil, runVPNMemberStep(c)
+	case c.Argv[0] == "wg" && c.Argv[5] == "remove":
+		delete(w.peers, c.Argv[4])
+	case c.Argv[0] == "wg":
+		w.peers[c.Argv[4]] = c.Argv[6]
 	default:
 		return w.fw.Run(ctx, c)
 	}
@@ -111,7 +127,7 @@ func newVPNFixture(t *testing.T) (*vpnWorld, *Runner) {
 	}
 	// A real wg genkey is not run; the key is made here at run time, never kept in the repository.
 	oldRoot, oldGen := vpnRoot, wgGenKey
-	w := &vpnWorld{fw: fw, forward: "0", wgThere: true, routes: []netip.Prefix{netip.MustParsePrefix("192.168.0.0/24")}}
+	w := &vpnWorld{fw: fw, forward: "0", wgThere: true, peers: map[string]string{}, routes: []netip.Prefix{netip.MustParsePrefix("192.168.0.0/24")}}
 	vpnRoot = fw.root
 	wgGenKey = func() (string, error) {
 		raw := make([]byte, 32)

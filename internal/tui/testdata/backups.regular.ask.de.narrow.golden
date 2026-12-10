@@ -2,7 +2,7 @@
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
    Ziele  (Regelmäßiges Backup)                                                 
 ────────────────────────────────────────────────────────────────────────────────
-                         [ D ausschalten ] [ B jetzt sichern ] [ E einschalten ]
+   [ s Stack zurückholen ] [ F zurückholen ] [ b durchsuchen ] [ E einschalten ]
 ╭─ Regelmäßiges Backup ──────────────────────────────────────── eingeschaltet ─╮
 │ Ziel: ╔═ Host ändern ════════════════════════════════════════════════╗       │
 │ Zeit: ║ ⚠ Jetzt ein Backup an das Ziel disk starten, außer der       ║       │

@@ -121,7 +121,7 @@ func TestTheListOfBorgIsSavedOnOneLineAndReadNewestFirst(t *testing.T) {
 	if err != nil || !ok || len(s.List) != 2 {
 		t.Fatalf("list %+v %v %v", s, ok, err)
 	}
-	if s.List[0].ID != "89abcdef" || s.List[1].ID != "01234567" || s.List[0].Summary != nil ||
+	if s.List[0].ID != "qhost-2026-12-02T03:00:00" || s.List[1].ID != "qhost-2026-12-01T03:00:00" || s.List[0].Summary != nil ||
 		!s.List[1].Time.Equal(time.Date(2026, 12, 1, 3, 0, 0, 0, time.Local)) {
 		t.Errorf("snapshots %+v", s.List)
 	}

@@ -22,9 +22,12 @@ var (
 	ErrNoNewLogin   = errors.New("only a login that began after the change can confirm it")
 )
 
-// CheckRevertAfter refuses a deadline outside the bounds and one on a change that cannot be undone exactly.
+// CheckRevertAfter refuses a deadline outside the bounds, one on a change that cannot be undone exactly, and a change
+// that needs a deadline without one.
 func CheckRevertAfter(p Plan) error {
 	switch {
+	case p.RevertAfter == 0 && p.NeedsRevertAfter:
+		return Argf("this change runs only with a deadline (--revert-after, for example 10m), so that it is taken back unless a new login confirms it")
 	case p.RevertAfter == 0:
 		return nil
 	case p.RevertAfter < MinRevertAfter || p.RevertAfter > MaxRevertAfter:

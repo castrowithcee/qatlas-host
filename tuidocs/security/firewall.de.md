@@ -1,6 +1,6 @@
 ---
 title: Firewall
-keywords: [Firewall, Ports, ufw, firewalld, nftables, iptables, Plesk, Docker, Container, sudo, root]
+keywords: [Firewall, Übernahme, Ports, ufw, firewalld, nftables, iptables, Plesk, Docker, Container, sudo, root]
 ---
 # Firewall
 
@@ -30,5 +30,20 @@ Docker veröffentlicht die Ports seiner Container an den Regeln von ufw und von 
 Unter firewalld arbeitet {edit} im Hintergrund anders, weil firewalld die Verbindungen von Docker annimmt, bevor seine Zonen gelten. qhost öffnet zuerst in firewalld jeden Port, den Container in diesem Moment veröffentlichen und den firewalld noch nicht öffnet, mit dem Grund „published by Docker“. Dann schreibt es eine eigene nftables-Tabelle `inet qhost` nach `/etc/qhost/firewall-containers.nft` und eine Unit `qhost-firewall-containers.service` nach `/etc/systemd/system`, die die Tabelle bei jedem Start lädt, nach firewalld und vor Docker, und startet sie. Die Tabelle lässt eine neue Verbindung nur zu einem Port eines Containers durch, den firewalld öffnet. Ein Neuladen von firewalld berührt die Tabelle nicht, und qhost lädt firewalld nie neu. Die Unit ist kein Dienst von qhost: Das System führt sie aus, und sie läuft auch ohne qhost weiter. Nach jedem Öffnen oder Schließen eines Ports schreibt qhost die Datei neu und lädt sie. Rückgängig und die Deinstallation von qhost entfernen Tabelle, Unit und Datei, die für Docker geöffneten Ports bleiben nach der Deinstallation offen.
 
 Grenzen: Es gilt für die Docker-Engine, die als Dienst des Systems läuft und ihre Regeln mit iptables schreibt. Wo Docker nftables nutzt oder keine Firewall-Regeln schreiben soll, bewertet qhost die Ports nur und sagt das, und die Taste erscheint nicht. Rootless Docker braucht nichts, seine Ports laufen schon über ufw. qhost schaltet sie nicht ein, wo `DOCKER-USER` Regeln eines anderen Werkzeugs enthält.
+
+## Eine Firewall übernehmen
+
+Wo nftables, iptables oder Plesk die Firewall führt, bewertet qhost sie nur. Als root zeigt die Seite zusätzlich ein Feld „Firewall nach ufw übernehmen“: jede Regel dieser Firewall, die eingehende Verbindungen prüft, mit der ufw-Regel, die daraus wird, oder dem Hinweis, warum keine nötig ist. qhost liest die Regeln von nftables, iptables und ip6tables und speichert sie im Journal, bevor sich etwas ändert.
+
+Eine Regel, die qhost nicht genau abbilden kann, etwa ein Sprung in eine andere Kette, eine Regel nur für bestimmte Absender oder Netzwerkschnittstellen oder eine Begrenzung der Rate, ist mit „nicht übernehmbar“ und ihrem Grund markiert, und das Feld sagt, dass qhost die Firewall nicht übernimmt, weil es raten müsste. Dann wird nichts geändert, und {new} erscheint nicht. Die Ports, die ufw durchlässt, sind genau die der anderen Firewall, je für alle über IPv4 und IPv6, mit dem Kommentar „taken over from ...“. qhost lehnt auch ab, wenn ufw den Port des SSH-Servers nicht durchlässt, weil dann jede Anmeldung von außen abgeschnitten wäre.
+
+Lassen sich alle Regeln abbilden, übernimmt {new} die Firewall in zwei Schritten, jeder mit eigener Frage, die den genauen Befehl `sudo qhost host apply` und eine Frist von zehn Minuten zeigt:
+
+- Schritt 1 schaltet ufw mit den gezeigten Regeln ein. Die andere Firewall bleibt an, darum muss eine Verbindung vorerst beide passieren.
+- Schritt 2 folgt sofort und wird für sich gefragt. Öffne vor deiner Antwort ein weiteres Terminal und prüfe, dass du dich noch anmelden kannst. Ja schaltet die andere Firewall ab: qhost löscht ihre Regeln für eingehende Verbindungen und verhindert, dass ihre Dienste sie beim nächsten Start laden. Nein lässt beide Firewalls an, und du kannst später `sudo qhost host apply firewall.takeover-other-off <nftables|iptables|plesk>` ausführen.
+
+Jeden Schritt nimmt der Root-Helfer zurück, wenn nicht eine Anmeldung, die nach dem Schritt beginnt, ihn vor Ablauf der Frist bestätigt, mit `sudo qhost host confirm <id>` oder in der Übersicht. Auch Rückgängig unter Host > Änderungen nimmt einen Schritt zurück: Bei Schritt 2 kommt die andere Firewall zurück, bei Schritt 1 wird ufw ausgeschaltet und seine Dateien kommen zurück, wie sie waren. firewalld übernimmt qhost nie, und die Firewall von Plesk nur mit dem Hinweis, dass Plesk sie danach nicht mehr führt: Nach der Übernahme darf die Firewall von Plesk nicht mehr benutzt werden.
+
+Denselben Plan, ohne etwas zu ändern, zeigt `sudo qhost host firewall`.
 
 Details: `qhost host firewall --help`, `qhost help host-admin`.

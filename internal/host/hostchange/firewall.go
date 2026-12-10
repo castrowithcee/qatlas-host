@@ -59,6 +59,9 @@ func RegisterFirewallActions(r *Registry, h FirewallHost) error {
 	if err := r.Register(Definition{ID: ActionFirewallClose, Plan: h.planClose, Inverse: h.inverse(false)}); err != nil {
 		return err
 	}
+	if err := r.Register(Definition{ID: ActionFirewallEnable, Plan: h.planEnable, Inverse: h.inverseEnable}); err != nil {
+		return err
+	}
 	return r.Register(Definition{ID: ActionFirewallContainers, Plan: h.planContainers, Inverse: h.inverseContainers})
 }
 

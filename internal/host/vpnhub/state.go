@@ -8,6 +8,7 @@ import (
 	"io/fs"
 	"net/netip"
 	"os"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 )
@@ -15,12 +16,48 @@ import (
 // Format is the format number of the state file.
 const Format = 1
 
-// State is /etc/qhost/vpn.json: root:qhost, 0640, readable by the administrators of the group qhost. It holds no key.
-// It does not exist before the hub is set up.
+// State is /etc/qhost/vpn.json: root:qhost, 0640, readable by the administrators of the group qhost. It holds no
+// private key, only public ones. It does not exist before the hub is set up or the host joins one.
 type State struct {
 	Format int  `json:"format"`
 	Hub    *Hub `json:"hub,omitempty"`
+	// Invites are the open invitations of the hub, Members the hosts that joined it.
+	Invites []Invite `json:"invites,omitempty"`
+	Members []Member `json:"members,omitempty"`
+	// Membership is set when this host is a member of a hub.
+	Membership *Membership `json:"membership,omitempty"`
 }
+
+// Invite is an open invitation of the hub: single use, until it expires.
+type Invite struct {
+	ID      string    `json:"id"`
+	Name    string    `json:"name"`
+	Address string    `json:"address"`
+	Expires time.Time `json:"expires"`
+}
+
+// Member is a host that joined the hub.
+type Member struct {
+	Name      string    `json:"name"`
+	Address   string    `json:"address"`
+	PublicKey string    `json:"public_key"`
+	Joined    time.Time `json:"joined"`
+}
+
+// Membership is the hub this host joined, with the public key of this host for the answer.
+type Membership struct {
+	Interface    string `json:"interface"`
+	Invite       string `json:"invite"`
+	HubDNSName   string `json:"hub_dns_name"`
+	HubPort      int    `json:"hub_port"`
+	HubPublicKey string `json:"hub_public_key"`
+	// Address is the address of this host with the length of the network.
+	Address   string `json:"address"`
+	PublicKey string `json:"public_key"`
+}
+
+// Answer is the answer of this host to its invitation.
+func (m Membership) Answer() Answer { return Answer{ID: m.Invite, Key: m.PublicKey} }
 
 // Hub is the hub that this host is.
 type Hub struct {
@@ -29,6 +66,8 @@ type Hub struct {
 	Network   string `json:"network"`
 	Address   string `json:"address"`
 	Port      int    `json:"port"`
+	// PublicKey is the public key of the hub, recorded with the first invitation.
+	PublicKey string `json:"public_key,omitempty"`
 }
 
 // NewHub is the hub of the settings.
@@ -68,11 +107,89 @@ func ParseState(data []byte) (State, error) {
 		return State{}, fmt.Errorf("%s cannot be read: %w", StatePath, err)
 	}
 	if s.Hub != nil {
-		if _, err := s.Hub.Settings(); err != nil || s.Hub.Interface != Interface {
+		if _, err := s.Hub.Settings(); err != nil || s.Hub.Interface != Interface || (s.Hub.PublicKey != "" && CheckKey(s.Hub.PublicKey) != nil) {
 			return State{}, fmt.Errorf("%s holds a hub that is not valid", StatePath)
 		}
 	}
+	if err := s.checkMembers(); err != nil {
+		return State{}, fmt.Errorf("%s holds %v", StatePath, err)
+	}
 	return s, nil
+}
+
+// checkMembers refuses invitations and members of a host that is no hub or outside its network, and a membership of
+// a hub or one that is not valid, since their values go into the configuration of the interface.
+func (s State) checkMembers() error {
+	if s.Membership != nil {
+		if s.Hub != nil || len(s.Invites)+len(s.Members) > 0 || s.Membership.check() != nil {
+			return errors.New("a membership that is not valid")
+		}
+		return nil
+	}
+	if len(s.Invites)+len(s.Members) == 0 {
+		return nil
+	}
+	if s.Hub == nil {
+		return errors.New("members without a hub")
+	}
+	for _, i := range s.Invites {
+		if !s.validMember(i.Name, i.Address) || !inviteIDPattern.MatchString(i.ID) {
+			return errors.New("an invitation that is not valid")
+		}
+	}
+	for _, m := range s.Members {
+		if !s.validMember(m.Name, m.Address) || CheckKey(m.PublicKey) != nil {
+			return errors.New("a member that is not valid")
+		}
+	}
+	return nil
+}
+
+// validMember says whether name and address may be those of a member of the hub.
+func (s State) validMember(name, address string) bool {
+	network, _ := netip.ParsePrefix(s.Hub.Network)
+	a, err := netip.ParseAddr(address)
+	return CheckMemberName(name) == nil && err == nil && CheckMemberAddress(netip.PrefixFrom(a, network.Bits())) == nil && network.Contains(a)
+}
+
+// check reads the fields that came from the invitation as that invitation, so they get the same checks.
+func (m Membership) check() error {
+	addr, err := netip.ParsePrefix(m.Address)
+	inv := Invitation{ID: m.Invite, DNSName: m.HubDNSName, Port: m.HubPort, HubKey: m.HubPublicKey, Address: addr, Expires: time.Unix(0, 0)}
+	if _, perr := ParseInvitation(inv.String()); err != nil || perr != nil || m.Interface != Interface || CheckKey(m.PublicKey) != nil {
+		return errors.New("not valid")
+	}
+	return nil
+}
+
+// Used says whether a name or an address belongs to a member or to an invitation that has not expired at now.
+func (s State) Used(name string, addr netip.Addr, now time.Time) bool {
+	for _, i := range s.Invites {
+		if (i.Name == name || i.Address == addr.String()) && now.Before(i.Expires) {
+			return true
+		}
+	}
+	for _, m := range s.Members {
+		if m.Name == name || m.Address == addr.String() {
+			return true
+		}
+	}
+	return false
+}
+
+// NextAddress is the first address of the network of the hub that no member and no open invitation has.
+func (s State) NextAddress(now time.Time) (netip.Prefix, error) {
+	network, err := netip.ParsePrefix(s.Hub.Network)
+	if err != nil {
+		return netip.Prefix{}, err
+	}
+	for a := network.Addr().Next().Next(); network.Contains(a); a = a.Next() {
+		p := netip.PrefixFrom(a, network.Bits())
+		if CheckMemberAddress(p) == nil && !s.Used("", a, now) {
+			return p, nil
+		}
+	}
+	return netip.Prefix{}, fmt.Errorf("the network %s has no free address left; remove a member or an invitation first", network)
 }
 
 // Read reads the state at path; a missing file is no hub.

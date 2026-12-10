@@ -1,0 +1,122 @@
+package firstsetup
+
+import (
+	"context"
+	"slices"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+)
+
+// The optional steps come after the required ones. The person may skip each; a step that is done, or that does not
+// apply on this host, is not offered.
+const (
+	StepFirewall   Step = "firewall"
+	StepContainers Step = "containers"
+	StepUpdates    Step = "updates"
+	StepBans       Step = "bans"
+	StepAreas      Step = "areas"
+)
+
+// Optional lists the optional steps in the order they are offered. The firewall comes after the port, so that
+// firewall.enable opens the port SSH listens on then.
+var Optional = []Step{StepPort, StepFirewall, StepContainers, StepUpdates, StepBans, StepAreas}
+
+// BanRecipe is the recipe the step for banning addresses installs.
+const BanRecipe = "fail2ban"
+
+// Facts is what the optional steps read from the host. The zero value has every optional step done.
+type Facts struct {
+	// Apt says the host has apt: qhost turns ufw on and installs the ban recipe there only.
+	Apt bool
+	// OtherFirewall names a firewall other than ufw that leads the host (firewalld, nftables, iptables or plesk).
+	OtherFirewall string
+	// ContainersOff says ufw leads and the ports Docker publishes still pass in front of it, where qhost can change that.
+	ContainersOff bool
+	// Auto is the automatic update setup; Supported is false where qhost knows none for the host.
+	Auto pkgmgr.AutoUpdates
+	// BanTool names the running tool that bans addresses (fail2ban or crowdsec); empty when none runs.
+	BanTool string
+	// AreasOpen says no purpose area has a choice yet and no deploy service is set up.
+	AreasOpen bool
+}
+
+// ReadFacts reads the real host except the firewall and the purpose areas, which the command surface reads.
+func ReadFacts(ctx context.Context) Facts {
+	env := pkgmgr.SystemEnv()
+	fw := hostfirewall.SystemEnv()
+	be := pkgmgr.Detect(env)
+	f := Facts{Apt: be != nil && be.Name() == "apt"}
+	if auto, err := pkgmgr.ReadAuto(ctx, env); err == nil {
+		f.Auto = auto
+	}
+	for _, unit := range []string{"fail2ban", "crowdsec"} {
+		if hostfirewall.ServiceActive(ctx, fw, unit) {
+			f.BanTool = unit
+			break
+		}
+	}
+	return f
+}
+
+func (s State) doneOptional(step Step) bool {
+	switch step {
+	case StepFirewall:
+		return s.UFW || s.OtherFirewall != "" || !s.Apt
+	case StepContainers:
+		return !(s.UFW && s.ContainersOff)
+	case StepUpdates:
+		return !s.Auto.Supported || s.Auto.Active
+	case StepBans:
+		return s.BanTool != "" || !s.Apt
+	case StepAreas:
+		return !s.AreasOpen
+	}
+	return false
+}
+
+// NextOptional is the first optional step that is open and not skipped.
+func (s State) NextOptional(skipped map[Step]bool) (Step, bool) {
+	for _, st := range Optional {
+		if !s.Done(st) && !skipped[st] {
+			return st, true
+		}
+	}
+	return "", false
+}
+
+// Open are the optional steps that are not done, skipped or not.
+func (s State) Open() []Step {
+	return slices.DeleteFunc(slices.Clone(Optional), s.Done)
+}
+
+// OptionalActions are the root actions of an optional step; the steps for the port, the updates and the areas
+// need input and have none here.
+func (s State) OptionalActions(step Step) []Action {
+	switch step {
+	case StepFirewall:
+		return []Action{{Step: step, ID: hostchange.ActionFirewallEnable}}
+	case StepContainers:
+		return []Action{{Step: step, ID: hostchange.ActionFirewallContainers}}
+	case StepBans:
+		return []Action{{Step: step, ID: hostchange.ActionRecipeInstall, Args: []string{BanRecipe}}}
+	}
+	return nil
+}
+
+// AutoAction sets up the automatic updates as recommended: security updates only and no restart, at the place of the
+// updates in the schedule.
+func (s State) AutoAction(days []string, start int, zone string) Action {
+	req := hostchange.AutoSetupRequest{Select: pkgmgr.SelectSecurity, Days: days, Start: start, Zone: zone, Install: !s.Auto.Installed}
+	return Action{Step: StepUpdates, ID: hostchange.ActionUpdatesAutoSetup, Args: hostchange.AutoSetupArgs(req)}
+}
+
+// firewallTrial is the journal ID of the firewall.enable in entries that waits for its confirmation or deadline.
+func firewallTrial(entries []hostchange.Entry) string {
+	i := slices.IndexFunc(entries, func(e hostchange.Entry) bool { return e.Action == hostchange.ActionFirewallEnable && e.RevertOpen() })
+	if i < 0 {
+		return ""
+	}
+	return entries[i].ID
+}

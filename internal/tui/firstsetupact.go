@@ -31,9 +31,20 @@ func (m *Model) fsRun() tea.Cmd {
 	case setupAdmin:
 		return m.fsAdminForm()
 	case setupPortConfirm:
-		return m.askFsConfirm()
-	case setupDone:
-		return m.fsPortForm()
+		st := m.sec.setup.st
+		return m.askFsConfirm(st.TrialID, m.text.Lookup(textAskFsConfirm, st.NewPort), m.text.Lookup(textFsPortThen))
+	case setupFirewallConfirm:
+		return m.askFsConfirm(m.sec.setup.st.FirewallTrial, m.text.Lookup(textAskFsFwConfirm), m.text.Lookup(textFsFwConfirmThen))
+	case setupOffer:
+		switch m.fsOffered() {
+		case firstsetup.StepPort:
+			return m.fsPortForm()
+		case firstsetup.StepAreas:
+			return m.fsAreasForm()
+		}
+	}
+	if len(acts) == 0 {
+		return nil
 	}
 	ask, refusal := m.fsAsk(acts)
 	if refusal != "" {
@@ -101,6 +112,8 @@ func (m *Model) fsAskOf(a firstsetup.Action) hostAsk {
 		ask.lead = []kittui.DialogLine{{Text: t.Lookup(textAskSSHFinishWhat, a.Args[0])}}
 	case hostchange.ActionFirewallClose:
 		ask.question, ask.danger = t.Lookup(textAskSSHClose, a.Args[0]), true
+	default:
+		m.fsOptionalAsk(a, &ask)
 	}
 	return ask
 }
@@ -262,11 +275,11 @@ func (m *Model) submitFsPort(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 	return nil
 }
 
-// askFsConfirm asks to confirm the move of the port from this login, which came in through the new port.
-func (m *Model) askFsConfirm() tea.Cmd {
-	t, st := m.text, m.sec.setup.st
-	id := st.TrialID
-	m.askChange(t.Lookup(textAskFsConfirm, st.NewPort), t.Lookup(textFsPortThen), false, false, nil, []string{"qhost host confirm " + id},
+// askFsConfirm asks to confirm the change of the journal entry id from this login: the move of the port, which came in
+// through the new port, or the firewall.
+func (m *Model) askFsConfirm(id, question, then string) tea.Cmd {
+	t := m.text
+	m.askChange(question, then, false, false, nil, []string{"qhost host confirm " + id},
 		func() tea.Cmd {
 			return m.runHost(HostRequest{Args: []string{"host", "confirm", id}, Terminal: true}, func(out []byte, err error) tea.Cmd {
 				if err != nil {

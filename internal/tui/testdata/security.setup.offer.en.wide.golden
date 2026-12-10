@@ -1,0 +1,32 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
+   Assessment   SSH   Firewall   Unusual activity  (First setup)                                                        
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                   [ s skip ] [ enter turn on firewall ]
+╭─ First setup ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Administrator with SSH key: demo-admin                                                                               │
+│ Login with the key tested: done                                                                                      │
+│ SSH: keys only, no login as root: done                                                                               │
+│ Password of root locked: done                                                                                        │
+│ SSH port (optional): 24680                                                                                           │
+│ Firewall: open                                                                                                       │
+│ Automatic security updates: open                                                                                     │
+│ Blocking of failed logins: open                                                                                      │
+│ Parts of qhost: open                                                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+  Next step                                                                                                             
+                                                                                                                        
+  Turn on the firewall ufw. It blocks every incoming connection except the ports you open. qhost opens SSH on port 24680
+  first, so your login keeps working.                                                                                   
+                                                                                                                        
+  Then confirm it from a new SSH login: without that, qhost turns the firewall off again after 10m.                     
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+m menu  R reload  q quit  ? help  k actions                                                                   ↑/↓ choose
