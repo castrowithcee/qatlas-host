@@ -152,7 +152,7 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 		user = readDockerUser(ctx, env, docker)
 	}
 	for _, p := range containerPorts(containers) {
-		p.Reach, p.ReachNote = containerReach(p, docker, user)
+		p.Reach, p.ReachNote = containerReach(p, d.kind, docker, user)
 		ports = append(ports, p)
 	}
 	for i := range ports {

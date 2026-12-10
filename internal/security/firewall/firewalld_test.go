@@ -1,6 +1,7 @@
 package firewall
 
 import (
+	"strings"
 	"testing"
 	"testing/fstest"
 )
@@ -119,6 +120,23 @@ func TestFirewalldRichRules(t *testing.T) {
 			rules[0].accept != want.rule.accept || rules[0].scoped != want.rule.scoped || rules[0].unclear != want.rule.unclear ||
 			len(rules[0].ports) != len(want.rule.ports) {
 			t.Errorf("%s: %+v %s %v", r, rules, family, accept)
+		}
+	}
+}
+
+func TestFirewalldDoesNotCoverContainerPorts(t *testing.T) {
+	for _, root := range []bool{true, false} {
+		f := firewalldHost(root)
+		f.files["etc/docker/daemon.json"] = &fstest.MapFile{Data: []byte("{}")}
+		r := Read(t.Context(), f.env(), web())
+		if r.ContainerFirewall != ContainersUnmanaged {
+			t.Errorf("root %v: container firewall %q", root, r.ContainerFirewall)
+		}
+		if p := find(t, r, "tcp", "0.0.0.0", 8080); p.Reach != ReachOpen || !strings.Contains(p.ReachNote, "past firewalld") {
+			t.Errorf("root %v: %+v", root, p)
+		}
+		if p := find(t, r, "tcp", "127.0.0.1", 15432); p.Reach != ReachLocal {
+			t.Errorf("root %v: loopback %+v", root, p)
 		}
 	}
 }

@@ -25,6 +25,8 @@ func (m *Model) containersState() string {
 	switch {
 	case r.ContainerFirewall == "":
 		return ""
+	case r.ContainerFirewall == firewall.ContainersUnmanaged:
+		return m.text.Lookup(textFwContainersPrefix + kittui.TextID(r.ContainerFirewall))
 	case r.DockerBackend == firewall.DockerNftables || r.DockerBackend == firewall.DockerOff:
 		return m.text.Lookup(textFwContainersPrefix + kittui.TextID("cannot"))
 	}
@@ -35,7 +37,7 @@ func (m *Model) containersState() string {
 func (m *Model) containersLines(width int) []string {
 	t, r := m.text, m.sec.fw.rep
 	switch {
-	case r.ContainerFirewall == "":
+	case r.ContainerFirewall == "" || r.ContainerFirewall == firewall.ContainersUnmanaged:
 		return nil
 	case r.DockerBackend == firewall.DockerNftables:
 		return m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFwContainersNftables), width)
