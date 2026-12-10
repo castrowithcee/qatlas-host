@@ -14,7 +14,7 @@ import (
 // qhost, and write the files of the proxy from it. Root writes them and the deploy service commits them, as for
 // the stacks of recipes, so the history is in Git. A route holds only validated values, no free text and no
 // secret, so a proposal may name these actions. The firewall, Compose files of the user and the proxy's own
-// stack stay as they are: only the folder dynamic/ of the proxy changes.
+// stack stay as they are: only the folder of the routes in the proxy stack changes.
 const (
 	// ActionRouteAdd is "route.add <domain> <acme|internal> stack <stack> <service> <port>" or
 	// "route.add <domain> <acme|internal> host <port>".
@@ -111,8 +111,9 @@ func planRouteAdd(args []string) (Plan, error) {
 			"so that nothing else can reach the port from outside. Your Compose files do not change.", r.Target.Port, routes.ProxySubnet, routeReason(r.Domain))
 	}
 	p := routePlan(fmt.Sprintf("Add the route from %s to %s (certificate: %s) to the list of routes in the stack repository, "+
-		"write its file for Traefik in the folder dynamic/ of the proxy, and let the deploy service commit both. Traefik "+
-		"reads the file by itself.%s%s", r.Domain, what, r.Cert, join, fw),
+		"write its file in the folder of the proxy stack (dynamic/ for Traefik, routes/ for Caddy), and let the deploy service "+
+		"commit both. Traefik reads the file by itself; for Caddy, qhost runs 'caddy reload' in its container (docker compose exec), "+
+		"which makes Caddy read its files again without dropping connections.%s%s", r.Domain, what, r.Cert, join, fw),
 		append([]string{"add"}, args...))
 	if r.Target.Kind == routes.KindHost {
 		p = (&routeHost{h: routeFirewall(), domain: r.Domain, port: r.Target.Port}).wrap(p)
@@ -128,7 +129,7 @@ func planRouteRemove(args []string) (Plan, error) {
 	if err != nil {
 		return Plan{}, Argf("%v", err)
 	}
-	p := routePlan(fmt.Sprintf("Remove the route for %s from the list of routes, remove its file for Traefik that qhost wrote, "+
+	p := routePlan(fmt.Sprintf("Remove the route for %s from the list of routes, remove its file for the proxy that qhost wrote (and have Caddy reload), "+
 		"and let the deploy service commit both. When it was the last route to its stack, the proxy leaves the network of that stack. "+
 		"The app and its network stay. When it led to a port on the host and no other route uses that port, qhost also deletes the ufw "+
 		"rule that opened the port for the proxy network (ufw --force delete allow from, shown when the command runs).", d), []string{"remove", d})
@@ -139,8 +140,8 @@ func planRouteSync(args []string) (Plan, error) {
 	if len(args) != 0 {
 		return Plan{}, Argf("%s takes no arguments", ActionRouteSync)
 	}
-	return routePlan("Write the files for Traefik again from the list of routes, remove files that qhost wrote for routes that are "+
-		"gone, and let the deploy service commit them.", []string{"sync"}), nil
+	return routePlan("Write the files for the proxy (Traefik or Caddy, whichever has a stack) again from the list of routes, remove files "+
+		"that qhost wrote for routes that are gone, have Caddy reload, and let the deploy service commit them.", []string{"sync"}), nil
 }
 
 func routePlan(sentence string, op []string) Plan {
@@ -174,7 +175,7 @@ func inverseRoute(prev json.RawMessage) (Plan, error) {
 		return Plan{}, err
 	}
 	return Plan{
-		Sentence: "Put the list of routes back as it was, write the files for Traefik from it, and let the deploy service commit them. " +
+		Sentence: "Put the list of routes back as it was, write the files for the proxy from it, and let the deploy service commit them. " +
 			"If the route changed the firewall rule for the proxy network, that is taken back too.",
 		Commands: append([]Command{{Argv: []string{stepRouteRestore}, Builtin: true, Secret: prev, SecretLabel: "<previous list of routes>"}}, rule...),
 		Check: func(ctx context.Context) error {

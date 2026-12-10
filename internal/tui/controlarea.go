@@ -79,7 +79,7 @@ func newHostList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, err
 		}}, {Title: textColCtlVersion, Optional: true},
 		{Title: textColCtlCPU, Optional: true, Right: true}, {Title: textColCtlMemory, Optional: true, Right: true},
 		{Title: textColCtlDisk, Optional: true, Right: true}, {Title: textColCtlChecked, Optional: true},
-		{Title: textColCtlAlerts, Optional: true, Dimmed: true}, {Title: textColCtlBackup, Optional: true, Dimmed: true},
+		{Title: textColCtlAlerts, Optional: true, Right: true}, {Title: textColCtlBackup, Optional: true, Dimmed: true},
 		{Title: textColCtlUpdates, Optional: true, Dimmed: true, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNoValue}, keys, text)
 	if err == nil {
@@ -219,11 +219,15 @@ func (m *Model) fillHosts(hosts []control.HostEntry) {
 		if h.Usage.Available {
 			cpu, mem, disk = usedShares(h.Usage.Value, none)
 		}
+		alerts := na
+		if h.Alerts.Available {
+			alerts = fmt.Sprint(len(h.Alerts.Value))
+		}
 		swap := none
 		if h.KeySwapOpen {
 			swap = t.Lookup(textCtlSwapOpen)
 		}
-		items[i] = kittui.ListItem{ID: id, Cells: []string{kittui.Escape(h.Name), m.controlWord(h), swap, version, cpu, mem, disk, m.controlChecked(h), na, na, na}}
+		items[i] = kittui.ListItem{ID: id, Cells: []string{kittui.Escape(h.Name), m.controlWord(h), swap, version, cpu, mem, disk, m.controlChecked(h), alerts, na, na}}
 		c.byID[id] = h
 	}
 	if err := c.list.SetItems(items); err != nil {

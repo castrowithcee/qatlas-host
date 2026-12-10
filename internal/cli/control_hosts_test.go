@@ -88,3 +88,19 @@ func TestControlHostsIsForAdministrators(t *testing.T) {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
 }
+
+func TestHostsShowTheAlertsOfAHostNewestFirstAndNoneWhenThereAreNone(t *testing.T) {
+	at := time.Date(2030, 3, 4, 5, 6, 7, 0, time.UTC)
+	rows := hostsCollection([]control.HostEntry{
+		{Name: "a", Alerts: control.HostReading[[]control.StationAlert]{Available: true, Value: []control.StationAlert{
+			{Time: at, Program: "demo", Service: "demo-app.service"}, {Time: at.Add(time.Hour), Program: "worker"}}}},
+		{Name: "b", Alerts: control.HostReading[[]control.StationAlert]{Available: true}},
+		{Name: "c"},
+	}).Rows
+	want := []string{"2030-03-04T06:06:07Z worker; 2030-03-04T05:06:07Z demo (demo-app.service)", "none", "not available"}
+	for i, w := range want {
+		if rows[i]["alerts"] != w {
+			t.Errorf("row %d alerts = %q, want %q", i, rows[i]["alerts"], w)
+		}
+	}
+}

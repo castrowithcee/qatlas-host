@@ -76,7 +76,30 @@ func StationEndpoint() localipc.ServiceEndpoint {
 
 // stationQuestions are the commands of the host service a control station of the role read may ask. Each one
 // reads and answers about this host only.
-var stationQuestions = []string{StatusCommand, HostUsageCommand}
+var stationQuestions = []string{StatusCommand, HostUsageCommand, HostAlertsCommand}
+
+// StationAlert is one entry of the answer a control station gets to HostAlertsCommand: when, which program and
+// which service, nothing else.
+type StationAlert struct {
+	Time    time.Time `json:"time"`
+	Program string    `json:"program"`
+	Service string    `json:"service"`
+}
+
+// StationAlertsResult answers HostAlertsCommand for a control station, oldest first. It is the reduction of
+// HostAlertsResult: the backup notice and every other field stay on the host.
+type StationAlertsResult struct {
+	OOM []StationAlert `json:"oom"`
+}
+
+// ForStation reduces r to what a control station may see.
+func (r HostAlertsResult) ForStation() StationAlertsResult {
+	out := StationAlertsResult{OOM: make([]StationAlert, len(r.OOM))}
+	for i, e := range r.OOM {
+		out.OOM[i] = StationAlert{Time: e.Time, Program: e.Program, Service: e.Service}
+	}
+	return out
+}
 
 // StationQuestion reports whether a control station may ask command.
 func StationQuestion(command string) bool { return slices.Contains(stationQuestions, command) }

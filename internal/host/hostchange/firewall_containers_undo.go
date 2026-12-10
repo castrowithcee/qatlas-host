@@ -119,7 +119,7 @@ func (u *containerUndo) capture(ctx context.Context) (json.RawMessage, error) {
 	if u.close, err = u.h.closable(ctx, open, u.st.Opened); err != nil {
 		return nil, err
 	}
-	u.want = hostfirewall.PortsFileContent(slices.DeleteFunc(open, func(p hostfirewall.OpenPort) bool { return slices.Contains(u.close, p) }))
+	u.want = hostfirewall.PortsFileContent(slices.DeleteFunc(open, func(p hostfirewall.OpenPort) bool { return slices.Contains(u.close, p) }), false)
 	if _, _, err := hostfirewall.ReadPortsFile(u.h.listPath()); err != nil {
 		return nil, Refusef("%v; qhost leaves it as it is", err)
 	}

@@ -12,6 +12,8 @@ import (
 // planFirewall adds the removal of the block of the firewall for containers from the files of ufw. ufw is reloaded
 // afterwards, which does nothing while it is turned off, and the chain DOCKER-USER, which a reload does not empty,
 // loses the rules of the block. The ports opened in ufw stay open: they are rules of ufw like any other.
+// The list of open ports for the deploy instances then says that the firewall for containers is off, under firewalld
+// as well where the table goes.
 func (h Host) planFirewall(plan *Plan, exists func(string) (bool, error)) error {
 	for _, p := range hostfirewall.AfterRules {
 		ok, err := exists(p)
@@ -38,6 +40,9 @@ func (h Host) planFirewall(plan *Plan, exists func(string) (bool, error)) error 
 	if !plan.ContainerFirewall {
 		return nil
 	}
+	if err := h.planListOff(plan); err != nil {
+		return err
+	}
 	plan.Steps = append(plan.Steps, Step{Command: "ufw reload", do: func(ctx context.Context) error { return h.run(ctx, "ufw", "reload") }})
 	for _, program := range []string{"iptables", "ip6tables"} {
 		plan.Steps = append(plan.Steps, Step{Command: program + " -F DOCKER-USER if the chain exists", do: func(ctx context.Context) error {
@@ -48,6 +53,39 @@ func (h Host) planFirewall(plan *Plan, exists func(string) (bool, error)) error 
 		}})
 	}
 	return nil
+}
+
+// planListOff adds the step that sets container_firewall to false in the list of open ports, once, where the list
+// exists. A damaged list stops the plan before anything changes.
+func (h Host) planListOff(plan *Plan) error {
+	command := "set container_firewall to false in " + hostfirewall.PortsFile
+	for _, st := range plan.Steps {
+		if st.Command == command {
+			return nil
+		}
+	}
+	list, err := hostfirewall.ReadPortsList(h.path(hostfirewall.PortsFile))
+	if err != nil {
+		return fmt.Errorf("%s: %w; nothing was changed", hostfirewall.PortsFile, err)
+	}
+	if list.Exists {
+		plan.Steps = append(plan.Steps, Step{Command: command, do: func(context.Context) error { return h.listContainersOff() }})
+	}
+	return nil
+}
+
+// listContainersOff writes the list of open ports again, in the current format and with the firewall for containers
+// off, in place so that owner and mode stay. The ports stay as they are.
+func (h Host) listContainersOff() error {
+	list, err := hostfirewall.ReadPortsList(h.path(hostfirewall.PortsFile))
+	if err != nil || !list.Exists {
+		return err
+	}
+	info, err := os.Stat(h.path(hostfirewall.PortsFile))
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(h.path(hostfirewall.PortsFile), hostfirewall.PortsFileContent(list.Ports, false), info.Mode().Perm())
 }
 
 // removeBlock removes the block from the regular file p in place, so that its owner and mode stay.
@@ -81,6 +119,9 @@ func (p Plan) firewallSentence() string {
 			hostfirewall.ContainerTableName + " is removed and the unit and " + hostfirewall.ContainerTableFile + " are deleted, so ports that containers " +
 			"publish are reached past the zones of firewalld again; firewalld is not reloaded and the ports opened in it stay open."
 	}
+	if s != "" {
+		s += " The list of open ports in " + hostfirewall.PortsFile + ", if there is one, then says that the firewall for containers is off."
+	}
 	return s
 }
 
@@ -102,6 +143,9 @@ func (h Host) planContainerTable(plan *Plan, reload *bool, exists func(string) (
 		return err
 	}
 	plan.ContainerTable = true
+	if err := h.planListOff(plan); err != nil {
+		return err
+	}
 	if unit {
 		plan.Steps = append(plan.Steps, Step{Command: "systemctl disable --now " + hostfirewall.ContainerUnit, do: func(ctx context.Context) error {
 			return h.run(ctx, "systemctl", "disable", "--now", hostfirewall.ContainerUnit)

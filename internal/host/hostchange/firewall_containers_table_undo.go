@@ -154,7 +154,7 @@ func (u *tableUndo) capture(ctx context.Context) (json.RawMessage, error) {
 			running = slices.DeleteFunc(slices.Clone(running), func(s string) bool { return s == p.spec() })
 		}
 	}
-	u.want = hostfirewall.PortsFileContent(hostfirewall.FirewalldOpenPorts(running, reasons))
+	u.want = hostfirewall.PortsFileContent(hostfirewall.FirewalldOpenPorts(running, reasons), false)
 	t.Reasons = nil
 	if len(u.close) > 0 {
 		u.reasons = hostfirewall.ReasonsFileContent(reasons)

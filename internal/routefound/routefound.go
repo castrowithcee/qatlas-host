@@ -1,5 +1,6 @@
-// Package routefound finds the Traefik labels that stacks and containers already carry, so that qhost can show them
-// next to its own routes. It only reads: labels are never replaced, rewritten or removed.
+// Package routefound finds the Traefik and Caddy labels that stacks and containers already carry, and Caddy containers
+// that qhost did not set up, so that qhost can show them next to its own routes. It only reads: labels and
+// configuration are never replaced, rewritten or removed.
 package routefound
 
 import (
@@ -24,6 +25,8 @@ type Found struct {
 	// running container, empty when only a compose file has them.
 	Stack, Service, Container string
 	Router, Rule              string
+	// Proxy names the proxy the labels or the container belong to: ProxyCaddy, or empty for Traefik.
+	Proxy string
 	// Enable is the value of traefik.enable as written, empty when the labels do not set it.
 	Enable string
 	// InCompose and Running say where the labels were read: in a compose file of a stack, in a running container.
@@ -123,7 +126,7 @@ func (r *Result) composeFound(ctx context.Context, src Source, add func(Found)) 
 					continue
 				}
 				for _, svc := range sortedKeys(labels) {
-					for _, f := range Parse(labels[svc]) {
+					for _, f := range append(Parse(labels[svc]), ParseCaddy(labels[svc])...) {
 						f.Stack, f.Service, f.InCompose = info.Name, svc, true
 						add(f)
 					}
@@ -155,7 +158,11 @@ func (r *Result) containerFound(ctx context.Context, src Source, add func(Found)
 				r.Notes = append(r.Notes, fmt.Sprintf("the labels of container %s could not be read: %v", c.Name, err))
 				continue
 			}
-			for _, f := range Parse(d.Labels) {
+			found := append(Parse(d.Labels), ParseCaddy(d.Labels)...)
+			if cf := CaddyContainer(d); cf != nil {
+				found = append(found, *cf)
+			}
+			for _, f := range found {
 				f.Stack, f.Service, f.Container, f.Running = d.Project, d.Labels["com.docker.compose.service"], d.Name, true
 				add(f)
 			}

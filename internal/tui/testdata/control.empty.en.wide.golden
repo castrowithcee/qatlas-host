@@ -5,7 +5,7 @@
   there. The host gives you an invitation to paste there.                                                               
                                                                                                                         
   This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read         
-  questions: version and load. It changes nothing on the hosts. Press R to ask them now.                                
+  questions: version, load and alerts. It changes nothing on the hosts. Press R to ask them now.                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

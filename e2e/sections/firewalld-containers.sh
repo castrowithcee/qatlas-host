@@ -126,6 +126,9 @@ scenario_firewalld_containers() {
 	[ "$(docker exec "$host" systemctl is-active "$fct_unit" 2>&1)" = active ] && [ "$(docker exec "$host" systemctl is-enabled "$fct_unit" 2>&1)" = enabled ] ||
 		fct_finding 'firewall.containers' "the unit $fct_unit is not active and enabled"
 	fct_released "$fct_a" || fct_finding 'firewall.containers' "the live table does not release $fct_a"
+	fct_list=$(docker exec "$host" cat /etc/qhost-deploy/firewall-ports.json 2>&1)
+	printf '%s' "$fct_list" | jq -e '.format == 2 and .container_firewall == true' >/dev/null ||
+		fct_finding 'firewall.containers' "the list of open ports is not format 2 with container_firewall true: $fct_list"
 	fct_expect 'a port published before the setup' open "$fct_a"
 	fct_outbound || fct_finding 'firewall.containers' "a container on the host does not reach the registry $fct_reg:443 in the test network"
 
@@ -164,6 +167,9 @@ scenario_firewalld_containers() {
 	fct_undo_out=$(as_admin "sudo qhost --output json host undo $fct_cont_id --confirm 2>&1") || fct_undo_rc=$?
 	[ "$fct_undo_rc" -eq 0 ] || fct_finding 'undo' "failed: $fct_undo_out"
 	! docker exec "$host" nft list table inet qhost >/dev/null 2>&1 || fct_finding 'undo' 'the table inet qhost is still loaded'
+	fct_list=$(docker exec "$host" cat /etc/qhost-deploy/firewall-ports.json 2>&1)
+	printf '%s' "$fct_list" | jq -e '.format == 2 and .container_firewall == false' >/dev/null ||
+		fct_finding 'undo' "the list of open ports is not format 2 with container_firewall false: $fct_list"
 	docker exec "$host" sh -c "test ! -e /etc/systemd/system/$fct_unit && test ! -e $fct_file" || fct_finding 'undo' 'the unit or the file of the table is still there'
 	for p in "$(fwd_ports)" "$(fwd_ports permanent)"; do
 		! printf '%s' "$p" | grep -qw "$fct_a/tcp" || fct_finding 'undo' "the port $fct_a opened for Docker is still open: $p"

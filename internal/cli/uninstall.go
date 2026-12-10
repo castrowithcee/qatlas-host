@@ -136,4 +136,5 @@ func emitUninstall(c *cobra.Command, program *cobracli.Program, purge bool, step
 const uninstallFirewallHelp = "Where the firewall for containers is on (see 'qhost help host-admin'), its block goes from /etc/ufw/after.rules and\n" +
 	"/etc/ufw/after6.rules, ufw is reloaded and the chain DOCKER-USER is emptied; under firewalld the unit\n" +
 	"qhost-firewall-containers.service is stopped and disabled, the nftables table inet qhost is removed, and the unit and\n" +
-	"/etc/qhost/firewall-containers.nft are deleted. The ports opened in the firewall stay open."
+	"/etc/qhost/firewall-containers.nft are deleted. The ports opened in the firewall stay open.\n" +
+	"The list of open ports in /etc/qhost-deploy/firewall-ports.json then says that the firewall for containers is off."

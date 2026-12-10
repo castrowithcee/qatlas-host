@@ -204,7 +204,11 @@ func (c *firewallChange) firewalldFiles(running []string, reasons []hostfirewall
 	if open {
 		running = append(running, key)
 	}
-	c.want = hostfirewall.PortsFileContent(hostfirewall.FirewalldOpenPorts(running, reasons))
+	// The list says that the firewall for containers is on while the table of qhost is set up.
+	if err := c.captureTable(running); err != nil {
+		return err
+	}
+	c.want = hostfirewall.PortsFileContent(hostfirewall.FirewalldOpenPorts(running, reasons), c.st.Table != nil)
 	if _, _, err := hostfirewall.ReadPortsFile(c.h.listPath()); err != nil {
 		return Refusef("%v; qhost leaves it as it is", err)
 	}
@@ -212,7 +216,7 @@ func (c *firewallChange) firewalldFiles(running []string, reasons []hostfirewall
 	if st.File, err = captureFile(c.h.listPath()); err != nil {
 		return err
 	}
-	return c.captureTable(running)
+	return nil
 }
 
 // checkFirewalld checks the configurations the change touched and, once resolved, the file of reasons.

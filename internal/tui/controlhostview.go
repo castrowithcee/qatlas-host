@@ -40,6 +40,9 @@ func (m *Model) controlHostLines(width int) []string {
 	if h.Usage.Available && len(h.Usage.Value.Filesystems) > 0 {
 		panel(textCtlPanelDisks, func(w int) []string { return m.controlDiskLines(h.Usage.Value.Filesystems, w) })
 	}
+	if h.Alerts.Available && len(h.Alerts.Value) > 0 {
+		panel(textCtlPanelAlerts, func(w int) []string { return m.controlAlertLines(h.Alerts.Value, w) })
+	}
 	panel(textCtlPanelPairing, func(w int) []string { return m.controlPairingLines(h, w) })
 	return lines
 }
@@ -84,8 +87,11 @@ func (m *Model) controlReadingLines(h control.HostEntry, w int) []string {
 	} else {
 		fields = append(fields, field{t.Lookup(textColCtlCPU), none, kittui.StyleText})
 	}
-	fields = append(fields, field{t.Lookup(textColCtlAlerts), na, kittui.StyleHint}, field{t.Lookup(textColCtlBackup), na, kittui.StyleHint},
-		field{t.Lookup(textColCtlUpdates), na, kittui.StyleHint})
+	alerts := field{t.Lookup(textColCtlAlerts), na, kittui.StyleHint}
+	if h.Alerts.Available {
+		alerts = field{t.Lookup(textColCtlAlerts), fmt.Sprint(len(h.Alerts.Value)), kittui.StyleText}
+	}
+	fields = append(fields, alerts, field{t.Lookup(textColCtlBackup), na, kittui.StyleHint}, field{t.Lookup(textColCtlUpdates), na, kittui.StyleHint})
 	out := m.panelFields(fields, w)
 	if !h.Usage.Available {
 		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlNoReadings), w)...)
@@ -123,6 +129,20 @@ func (m *Model) controlDiskLines(fs []usage.Filesystem, w int) []string {
 			text = fmt.Sprintf("%s / %s  %d %%", humanSize(int64(f.UsedBytes)), humanSize(int64(f.TotalBytes)), 100*f.UsedBytes/f.TotalBytes)
 		}
 		fields = append(fields, field{f.Mount, text, kittui.StyleText})
+	}
+	return m.panelFields(fields, w)
+}
+
+// controlAlertLines lists the alerts of a host, newest first: the time and the program with its service.
+func (m *Model) controlAlertLines(alerts []control.StationAlert, w int) []string {
+	fields := make([]field, 0, len(alerts))
+	for i := len(alerts) - 1; i >= 0; i-- {
+		a := alerts[i]
+		what := kittui.Escape(a.Program)
+		if a.Service != "" {
+			what += " (" + kittui.Escape(a.Service) + ")"
+		}
+		fields = append(fields, field{a.Time.In(m.loc).Format("2006-01-02 15:04:05"), what, kittui.StyleWarn})
 	}
 	return m.panelFields(fields, w)
 }

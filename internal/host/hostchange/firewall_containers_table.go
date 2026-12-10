@@ -217,7 +217,7 @@ func (s *tableSetup) makeFiles(running []string) error {
 		}
 		t.Reasons = &rs
 	}
-	s.wantList = hostfirewall.PortsFileContent(hostfirewall.FirewalldOpenPorts(running, reasons))
+	s.wantList = hostfirewall.PortsFileContent(hostfirewall.FirewalldOpenPorts(running, reasons), true)
 	s.wantTable = hostfirewall.ContainerTableContent(hostfirewall.FirewalldOpenPorts(running, nil))
 	if _, _, err := hostfirewall.ReadPortsFile(h.listPath()); err != nil {
 		return Refusef("%v; qhost leaves it as it is", err)

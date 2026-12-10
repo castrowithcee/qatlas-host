@@ -122,7 +122,7 @@ func (c *containerSetup) capture(ctx context.Context) (json.RawMessage, error) {
 		}
 	}
 	c.st.Opened = c.opened
-	c.want = hostfirewall.PortsFileContent(sortedPorts(append(hostfirewall.OpenPorts(rules), c.opened...)))
+	c.want = hostfirewall.PortsFileContent(sortedPorts(append(hostfirewall.OpenPorts(rules), c.opened...)), true)
 	if _, _, err := hostfirewall.ReadPortsFile(c.h.listPath()); err != nil {
 		return nil, Refusef("%v; qhost leaves it as it is", err)
 	}

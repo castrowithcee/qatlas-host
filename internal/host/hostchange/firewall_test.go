@@ -173,7 +173,7 @@ func TestFirewallOpenCommandsAndList(t *testing.T) {
 		t.Errorf("the list must be mode 0644: %v %v", info, err)
 	}
 	body, _ := os.ReadFile(w.path(hostfirewall.PortsFile))
-	if !strings.Contains(string(body), `"format": 1`) {
+	if !strings.Contains(string(body), `"format": 2`) {
 		t.Errorf("no format number:\n%s", body)
 	}
 }
@@ -414,7 +414,7 @@ func TestFirewallListFileFormatNumber(t *testing.T) {
 	if _, err := r.Apply(t.Context(), ActionFirewallOpen, []string{"8080", "tcp", "demo"}, nil); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(w.path(hostfirewall.PortsFile), []byte(`{"format": 2, "ports": []}`), 0o644); err != nil {
+	if err := os.WriteFile(w.path(hostfirewall.PortsFile), []byte(`{"format": 3, "ports": []}`), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if _, _, err := hostfirewall.ReadPortsFile(w.path(hostfirewall.PortsFile)); !errors.Is(err, formatnum.ErrFormat) {
@@ -424,7 +424,7 @@ func TestFirewallListFileFormatNumber(t *testing.T) {
 	if _, err := r.Apply(t.Context(), ActionFirewallOpen, []string{"9090", "tcp", "demo"}, nil); !errors.As(err, &ref) {
 		t.Errorf("a list of an unknown format must not be overwritten: %v", err)
 	}
-	if body, _ := os.ReadFile(w.path(hostfirewall.PortsFile)); !strings.Contains(string(body), `"format": 2`) {
+	if body, _ := os.ReadFile(w.path(hostfirewall.PortsFile)); !strings.Contains(string(body), `"format": 3`) {
 		t.Errorf("the list was changed:\n%s", body)
 	}
 }

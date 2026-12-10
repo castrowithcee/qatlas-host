@@ -1,0 +1,8 @@
+# Written by qhost. The routes are the files in routes/, which qhost writes; Caddy has no access to Docker here.
+{
+	acme_ca ACME_CA_SERVER
+{{- with index . "acme-email"}}
+	email {{printf "%q" .}}
+{{- end}}
+}
+import routes/*.caddy
