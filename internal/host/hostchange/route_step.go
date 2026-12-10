@@ -59,8 +59,9 @@ func installedProxies() []proxy {
 }
 
 // caddyReload runs "caddy reload" in the container of the Caddy stack, which makes Caddy read its Caddyfile and the
-// files in routes/ again without dropping connections. A stack that is not running yet needs none: it reads them when
-// it starts. Tests replace it.
+// files in routes/ again without dropping connections. A stack that is not running needs none: it reads them when it
+// starts. A run of the stack can stop or replace the container between the check and the reload; a container that is
+// gone then is no failure either, since the one that starts reads the files. Tests replace it.
 var caddyReload = func(ctx context.Context, stackDir string) error {
 	run := func(args ...string) (string, error) {
 		cmd := exec.CommandContext(ctx, "docker", append([]string{"compose", "--project-directory", stackDir}, args...)...)
@@ -68,17 +69,25 @@ var caddyReload = func(ctx context.Context, stackDir string) error {
 		out, err := cmd.CombinedOutput()
 		return strings.TrimSpace(string(out)), err
 	}
-	running, err := run("ps", "--status", "running", "-q", "caddy")
-	if err != nil {
-		return fmt.Errorf("cannot ask Docker whether Caddy runs: %v: %s", err, running)
+	running := func() (string, error) {
+		out, err := run("ps", "--status", "running", "-q", "caddy")
+		if err != nil {
+			return "", fmt.Errorf("cannot ask Docker whether Caddy runs: %v: %s", err, out)
+		}
+		return out, nil
 	}
-	if running == "" {
+	id, err := running()
+	if err != nil || id == "" {
+		return err
+	}
+	out, err := run("exec", "-T", "caddy", "caddy", "reload", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile")
+	if err == nil {
 		return nil
 	}
-	if out, err := run("exec", "-T", "caddy", "caddy", "reload", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"); err != nil {
-		return fmt.Errorf("caddy reload failed: %v: %s", err, out)
+	if now, _ := running(); now != id {
+		return nil
 	}
-	return nil
+	return fmt.Errorf("caddy reload failed: %v: %s", err, out)
 }
 
 func reloadCaddy(ctx context.Context, stackDir string) error { return caddyReload(ctx, stackDir) }
