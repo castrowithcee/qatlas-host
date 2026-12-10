@@ -15,6 +15,8 @@ test_recipe_package=qhost-e2e-recipe
 test_stack_image=registry.${domain:-}/demo/app:1.0.0
 # test_traefik_image is the real Traefik image in the registry of the environment (run.sh pushes it, traefik_test_path).
 test_traefik_image=registry.${domain:-}/e2e/traefik:test
+# test_postgres_image is the real PostgreSQL image in the registry of the environment (run.sh pushes it, postgres_test_path).
+test_postgres_image=registry.${domain:-}/${postgres_test_path:-}
 
 known_hosts_sum() {
 	docker exec "$host" sh -c 'sha256sum /var/lib/qhost-deploy/known_hosts 2>/dev/null || echo none'

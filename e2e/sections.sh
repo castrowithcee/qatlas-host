@@ -82,6 +82,7 @@ tui-sudo       scenario_tui_folder_sudo
 backups        scenario_backup_target_tui
 backups        scenario_backup_target_sftp
 backups        scenario_backup_regular
+backups        scenario_backup_dumps
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates

@@ -10,6 +10,9 @@
 # credentials, in the system journal or in a log or the state of qhost.
 # Needs install: the host service and the administrator in the group qhost. The git platform of the environment serves
 # SFTP as e2e-backup (git.Dockerfile).
+# The section also proves the dumps of the databases: a PostgreSQL stack in a local source runs through a regular
+# backup, whose snapshot holds its dump with a known row, while the container is neither stopped nor recreated. It
+# puts the host back as it found it. Debian only: the section is not in scenario_rhel.
 # Sourced by run.sh; defines only functions and constants.
 
 # bt_list is the list of the targets, bt_creds the folder of their encrypted credentials; bt_local is the folder of the
@@ -411,4 +414,91 @@ $hook_signing_value
 	br_status | jq -e '.notice == ""' >/dev/null || fail "backup status warns after a good run: $(br_status)"
 	out=$(qd notify remove br-hook --yes) || fail "notify remove br-hook failed: $out"
 	log 'scenario: the regular backup saved the scope to e2e-regular without the excluded paths, a lost repository made backup-failed, and it works and stays switched on'
+}
+
+# bd_dir is the local repository with the PostgreSQL stack of scenario_backup_dumps, bd_stack the stack, bd_dump the dump
+# of its service db in the state of the deploy service, and bd_dropin the drop-in that binding a folder writes.
+bd_dir=/srv/qd-backup-dumps
+bd_stack=e2e-pgdump
+bd_dump=/var/lib/qhost-deploy/dumps/$bd_stack/db.sql
+bd_dropin=/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf
+
+# bd_container prints the id and the start time of the running containers of the stack.
+bd_container() {
+	docker exec "$host" sh -c "docker ps -q --filter label=com.docker.compose.project=$bd_stack | xargs -r docker inspect -f '{{.Id}} {{.State.StartedAt}}'"
+}
+
+# bd_sql runs the SQL statement $1 as the superuser in the container of the stack and prints the plain result.
+bd_sql() {
+	docker exec "$host" sh -c "docker exec \$(docker ps -q --filter label=com.docker.compose.project=$bd_stack) psql -U postgres -tAc \"\$1\"" sh "$1"
+}
+
+# scenario_backup_dumps proves that the regular backup holds a dump of a database without stopping it: a stack with
+# PostgreSQL is deployed from a local source, a row is written, and a run of the regular backup leaves the container
+# as it was, shows the stack as dumped and saves a dump in the snapshot that holds the row. Then the stack, the source,
+# the dump and the drop-in of the source are taken away. The password of the database is made for the run.
+scenario_backup_dumps() {
+	step 'a PostgreSQL stack with a password made for this run is committed in a local repository'
+	bd_password=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+	bd_row=row-$(date +%s)
+	docker exec "$host" sh -ec "rm -rf '$bd_dir' && mkdir -p '$bd_dir/$bd_stack' && chmod 0755 '$bd_dir'" || fail 'cannot create the local folder'
+	cat <<EOF | docker exec -i "$host" sh -ec "cat >'$bd_dir/$bd_stack/compose.yaml'"
+name: $bd_stack
+
+services:
+  db:
+    image: $test_postgres_image
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: \${PG_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+EOF
+	printf 'secrets.env\n' | docker exec -i "$host" sh -ec "cat >'$bd_dir/$bd_stack/.gitignore'"
+	docker exec "$host" sh -ec "umask 022 && cd '$bd_dir' && git init -q -b main && git add -A &&
+		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the $bd_stack stack' &&
+		printf 'PG_PASSWORD=$bd_password\n' >$bd_stack/secrets.env && chmod 0600 $bd_stack/secrets.env" || fail 'cannot create the local repository'
+
+	step 'the repository is bound as a source and the stack runs'
+	bd_dropin_saved=$work/backup-dumps-stack-folders.conf
+	rm -f "$bd_dropin_saved"
+	if docker exec "$host" test -e "$bd_dropin"; then docker exec "$host" cat "$bd_dropin" >"$bd_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
+	out=$(qd --output json source add "$bd_dir" --yes) || fail "source add of $bd_dir failed: $out"
+	wait_for 'the deploy service to answer' 30 qd status
+	wait_for "the first run of $bd_stack" 300 stack_settled "$bd_stack" succeeded
+	[ -n "$(bd_container)" ] || fail "$bd_stack has no running container"
+	wait_for 'the database to answer' 60 bd_sql 'select 1'
+	bd_sql "create table e2e_dump (note text); insert into e2e_dump values ('$bd_row')" >/dev/null || fail 'cannot write the row'
+	bd_before=$(bd_container)
+
+	step 'a run of the regular backup ends well and shows the stack as dumped, and the container ran on throughout'
+	br_run ok 300
+	br_status | jq -e '.last_result == "ok" and ((.last_dumps_failed // "") == "")' >/dev/null || fail "backup status shows a failed dump: $(br_status)"
+	qd_stdout --output json backup dumps --last | jq -e --arg s "$bd_stack" '[.. | objects | select(.stack? == $s)][0] | .way == "dump" and .state == "saved"' >/dev/null ||
+		fail "backup dumps --last does not show $bd_stack as dumped: $(qd_stdout --output json backup dumps --last)"
+	[ "$(bd_container)" = "$bd_before" ] || fail "the container of $bd_stack was stopped or recreated by the backup: before $bd_before, now $(bd_container)"
+
+	step 'the snapshot holds the dump and it holds the row'
+	br_in_snapshot "$bd_dump" || fail "the snapshot does not hold $bd_dump"
+	out=$(docker exec -e RESTIC_PASSWORD="$br_key" "$host" restic --no-cache -r "$br_repo" dump --tag qhost latest "$bd_dump") || fail "restic dump of $bd_dump failed"
+	printf '%s' "$out" | grep -qF "$bd_row" || fail 'the dump in the snapshot does not hold the row'
+	printf '%s' "$out" | grep -qF "$bd_password" && fail 'the dump in the snapshot holds the password of the database'
+
+	step 'the stack, the source, the dump and the drop-in are taken away'
+	docker exec "$host" docker compose -p "$bd_stack" down --remove-orphans -v >/dev/null 2>&1 || true
+	out=$(qd --output json source remove "$bd_dir" --yes) || fail "source remove of $bd_dir failed: $out"
+	docker exec "$host" rm -rf "$bd_dir"
+	# a run without the stack removes its dump and its line in the result
+	out=$(qd backup dumps) || fail "backup dumps failed: $out"
+	docker exec "$host" test ! -e "${bd_dump%/*}" || fail 'the dump of the removed stack is still there'
+	if [ -e "$bd_dropin_saved" ]; then
+		docker exec -i "$host" sh -c "cat >'$bd_dropin'" <"$bd_dropin_saved" || fail 'cannot put the stack folders drop-in back'
+	else
+		docker exec "$host" rm -f "$bd_dropin" || fail 'cannot remove the stack folders drop-in'
+	fi
+	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
+	log 'scenario: a PostgreSQL stack was dumped by the regular backup without a stop, and its dump with the known row is in the snapshot'
 }
