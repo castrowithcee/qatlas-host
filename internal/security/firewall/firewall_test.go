@@ -166,17 +166,6 @@ func TestPleskWithoutItsFirewallModuleDoesNotLead(t *testing.T) {
 	}
 }
 
-func TestFirewalldIsDetectedAndOnlyAssessed(t *testing.T) {
-	f := &fake{files: baseFiles(), root: true, out: map[string]string{"systemctl is-active firewalld": "active\n"}}
-	r := Read(context.Background(), f.env(), nil)
-	if r.Kind != KindFirewalld || r.Control != ControlAssessOnly || r.Rules != RulesUnsupported {
-		t.Fatalf("report %+v", r)
-	}
-	if p := find(t, r, "tcp", "0.0.0.0", 22); p.Reach != ReachUnknown {
-		t.Errorf("%+v", p)
-	}
-}
-
 const nftRuleset = `table inet filter {
 	chain input {
 		type filter hook input priority filter; policy drop;

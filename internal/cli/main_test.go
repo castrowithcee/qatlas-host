@@ -6,10 +6,13 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"testing/fstest"
 
 	"github.com/castrowithcee/qatlas-kit/localipc"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
 
 // TestMain points the host channel to an empty folder and the channel of the control stations to a missing one, so
@@ -29,6 +32,10 @@ func TestMain(m *testing.M) {
 	controlSetup.Run = func(context.Context, string, ...string) error { return errors.New("no account tools in tests") }
 	// No test reaches the real systemd; a test that checks the commands sets its own runner.
 	deploySetup.host.Run = func(context.Context, string, ...string) error { return nil }
+	// Changes as root are planned on a host without firewall, never on the firewall of the machine.
+	changeEnv.registry = func() *hostchange.Registry {
+		return hostchange.DefaultWithFirewall(hostchange.FirewallHost{Env: hostfirewall.Env{FS: fstest.MapFS{}}})
+	}
 	code := m.Run()
 	_ = os.RemoveAll(dir)
 	os.Exit(code)

@@ -1,5 +1,5 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+3 Backups Monitoring Software[Deployment]Platform   
+  ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Runs Containers Proposals | Credentials +4›    
    Overview   Update rules   ▸Backup   Compose   Check  
 ────────────────────────────────────────────────────────
@@ -32,9 +32,9 @@
   ║   F3         running work                        ║─╮
   ║              Lists the work under way and how    ║ │
   ║              the last work ended.                ║─╯
-  ║   ctrl+c     quit                                ║  
-  ║              Ends the program at once, without   ║  
-  ║              asking.                             ║  
+  ║   ctrl+c     quit                                ║─╮
+  ║              Ends the program at once, without   ║ │
+  ║              asking.                             ║─╯
   ║                                                  ║  
   ║ enter run  / search  esc/k close    ↑ up  ↓ down ║  
   ╚══════════════════════════════════════════════════╝  

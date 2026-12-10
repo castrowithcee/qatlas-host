@@ -45,12 +45,13 @@ type number struct {
 // with this package's error and leave the file byte-identical, except the four that existed without a number.
 var stores = []store{
 	{"notifier", "notifier/store.go", "notify.json", "schema", false, number{Const: "settingsSchema", Current: 5, Older: []int{1, 2, 3, 4}, Tests: map[int]string{1: "TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents", 2: "TestSettingsInFormat2GiveUpdateAvailableChannelsCheckFailed", 3: "TestSettingsInFormat3HaveContainerLogsOffAndFormat4RoundTrips", 4: "TestSettingsInFormat4LoadWithoutImmediateEvents"}}},
-	{"notifier", "notifier/hoststore.go", "notify-channels.json (host service)", "schema", true, number{Const: "hostSettingsSchema", Current: 8, Older: []int{1, 2, 3, 4, 5, 6, 7}, Tests: map[int]string{1: "TestHostChannelWithAllEventsGetsRebootRequiredOnUpdate", 2: "TestHostChannelFormat2GetsChangeTakenBack", 3: "TestHostChannelOfFormat3GetsTheAlertEventsOnUpdate", 4: "TestHostChannelOfFormat4GetsTheSecurityEventsOnUpdate", 5: "TestHostChannelOfFormat5GetsTheBackupEventsOnUpdate", 6: "TestHostChannelOfFormat6GetsTheResourceEventsOnUpdate", 7: "TestHostChannelOfFormat7GetsTheSecurityAlertsAndReportWeekly"}}},
+	{"notifier", "notifier/hoststore.go", "notify-channels.json (host service)", "schema", true, number{Const: "hostSettingsSchema", Current: 9, Older: []int{1, 2, 3, 4, 5, 6, 7, 8}, Tests: map[int]string{1: "TestHostChannelWithAllEventsGetsRebootRequiredOnUpdate", 2: "TestHostChannelFormat2GetsChangeTakenBack", 3: "TestHostChannelOfFormat3GetsTheAlertEventsOnUpdate", 4: "TestHostChannelOfFormat4GetsTheSecurityEventsOnUpdate", 5: "TestHostChannelOfFormat5GetsTheBackupEventsOnUpdate", 6: "TestHostChannelOfFormat6GetsTheResourceEventsOnUpdate", 7: "TestHostChannelOfFormat7GetsTheSecurityAlertsAndReportWeekly", 8: "TestHostChannelOfFormat8GetsBackupCheckFailedOnUpdate"}}},
 	{"hostservice", "hostservice/rebootwatch.go", "reboot-notified (host service)", "schema", true, number{Const: "rebootSeenSchema", Current: 1}},
 	{"hostservice", "hostservice/resource_settings.go", "resource-alerts.json", "schema", true, number{Const: "resourceSettingsSchema", Current: 1}},
 	{"hostservice", "hostservice/resource_watch.go", "resource-alerts-state.json", "schema", true, number{Const: "resourceStateSchema", Current: 1}},
 	{"hostservice", "hostservice/alertwatch.go", "host-alerts.json (host service)", "schema", true, number{Const: "alertSchema", Current: 1}},
 	{"hostservice", "hostservice/backupwatch.go", "backup-notified.json (host service)", "schema", true, number{Const: "backupSeenSchema", Current: 1}},
+	{"hostservice", "hostservice/backupcheckwatch.go", "backup-check-notified.json (host service)", "schema", true, number{Const: "backupSeenSchema", Current: 1}},
 	{"notifier", "notifier/follow.go", "notify-follow.json", "schema", true, number{Const: "followSchema", Current: 1}},
 	{"notifier", "notifier/followallow.go", "notify-follow-allow.json (host service)", "schema", true, number{Const: "followAllowSchema", Current: 1}},
 	{"notifier", "notifier/hostimport.go", "notify-import.json (host service, handed over by the update)", "schema", true, number{Const: "hostImportSchema", Current: 1}},
@@ -83,13 +84,18 @@ var stores = []store{
 	{"appnet", "appnet/appnet.go", "networks/<source>/<stack>.yml (a compose file; the number is its top-level field)", "x-qhost-format", true, number{Const: "fileFormat", Current: 1}},
 	{"pairings", "pairings/store.go", "control-pairings.json", "schema", true, number{Const: "fileSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap"}}},
 	{"pairings", "pairings/key.go", "control-key.json", "schema", true, number{Const: "keySchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap"}}},
+	{"service", "service/dumps.go", "dumps/result.json", "format", true, number{Const: "dumpResultFormat", Current: 1}},
+	{"backuprun", "host/backuprun/dumps.go", "/var/lib/qhost-backup/dumps (host service)", "format", true, number{Const: "DumpsFormat", Current: 1}},
 	{"eventdrop", "eventdrop/eventdrop.go", "/var/spool/qhost-events/<instance>/<time>-<id>.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 }
 
 // exceptions are source files that write below a state folder or to the host but hold no document of this
 // program's own format.
 var exceptions = []struct{ Source, Reason string }{
-	{"backup/backup.go", "the data files of a backup and its command file; meta.json, which is numbered, names them"},
+	{"backup/archive.go", "the data files of a backup and its command file; meta.json, which is numbered, names them"},
+	{"dbdump/store.go", "the dump files of the databases, in the formats of their tools, and the result file, whose number service/dumps.go puts into the bytes it hands over"},
+	{"backupforeign/foreign.go", "none: it opens folders through nofollow to read the configuration of other backup tools and writes nothing"},
+	{"backupforeign/systemd.go", "none: it opens folders through nofollow to read the timers of other backup tools and writes nothing"},
 	{"cli/agent_guide.go", "the guide for agents, a SKILL.md in the open skill format that qhost never reads back"},
 	{"cli/folders.go", "a sudoers drop-in, whose format is sudo's"},
 	{"cli/vault_dropin.go", "a systemd drop-in that hands the machine key to the host service, whose format is systemd's"},

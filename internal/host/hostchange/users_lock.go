@@ -9,7 +9,7 @@ import (
 )
 
 // Locking stops every login: the password is locked and the account ends. Locking the password alone would
-// leave a login with an SSH key open.
+// leave a login with an SSH key open. Only root is locked by its password alone (users_lock_root.go).
 
 // lockExpire is the day the account ends when locked, the day after the epoch: long past.
 const lockExpire = "1"
@@ -29,6 +29,9 @@ func (u userActions) planLock(args []string, _ []byte) (Plan, error) {
 	name, err := lockArgs(ActionUserLock, rest)
 	if err != nil {
 		return Plan{}, err
+	}
+	if name == rootName {
+		return u.planLockRoot(permanent)
 	}
 	plan := Plan{
 		Sentence: "Lock " + name + ": no login is possible any more, with a password or an SSH key.",

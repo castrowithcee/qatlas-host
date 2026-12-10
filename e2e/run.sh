@@ -90,6 +90,10 @@ base_from='debian:12 debian:12-slim registry:2'
 traefik_test_path=e2e/traefik:test
 # The same for the image of the Caddy recipe (caddy_test_image in lib/host.sh).
 caddy_test_path=e2e/caddy:test
+# The real PostgreSQL image of the section backups: deps pulls it, up pushes it to the registry of the environment as
+# registry.$domain/$postgres_test_path, where the stack of the dump names it (test_postgres_image in lib/host.sh).
+postgres_ref=postgres:17.6-alpine
+postgres_test_path=library/postgres:17.6-alpine
 # The simulated host: debian (default), rocky9 or rocky10. Only the sections of scenario_rhel in sections.sh run on
 # the Rocky hosts, which need their own deps run.
 host_os=${E2E_HOST:-debian}
@@ -255,20 +259,32 @@ caddy_ref() {
 	printf '%s\n' "$ref"
 }
 
+# build_base builds a base image from base.Dockerfile with the docker build arguments $2..; it keeps the output
+# and shows its last lines only when the build fails, as the reason, before the failure $1.
+build_base() {
+	msg=$1
+	shift
+	out=$(mktemp "$tmp_base/$base-build.XXXXXX")
+	if docker build "$@" - <"$here/base.Dockerfile" >"$out" 2>&1; then
+		rm -f "$out"
+	else
+		tail -n 40 "$out" >&2
+		rm -f "$out"
+		fail "$msg"
+	fi
+}
+
 deps() {
 	log 'pulling and building the base images (needs the internet)'
-	for image in $base_from $(traefik_ref) $(caddy_ref); do
+	for image in $base_from $(traefik_ref) $(caddy_ref) $postgres_ref; do
 		docker pull -q "$image" >/dev/null || fail "pulling $image failed"
 	done
 	# deps builds the host of E2E_HOST only, so a part of the final check pays for the host it runs on.
-	docker build -q --target "$host_target" $host_target_args -t "$(host_image)" - <"$here/base.Dockerfile" >/dev/null ||
-		fail "building the base image of the host $host_os failed"
+	build_base "building the base image of the host $host_os failed" --target "$host_target" $host_target_args -t "$(host_image)"
 	# The host without Docker is made for the section docker.
-	docker build -q --target "$nodocker_target" $host_target_args -t "$(base_image "$host_os-nodocker")" - <"$here/base.Dockerfile" >/dev/null ||
-		fail 'building the base image of the host without Docker failed'
+	build_base 'building the base image of the host without Docker failed' --target "$nodocker_target" $host_target_args -t "$(base_image "$host_os-nodocker")"
 	for target in git skopeo; do
-		docker build -q --target "$target" -t "$(base_image "$target")" - <"$here/base.Dockerfile" >/dev/null ||
-			fail "building the base image $target failed"
+		build_base "building the base image $target failed" --target "$target" -t "$(base_image "$target")"
 	done
 	log "base images ready: $(host_image) $(base_image git) $(base_image skopeo)"
 	old_modules "$old_release"
@@ -288,7 +304,7 @@ old_modules() {
 }
 
 require_base() {
-	for image in $base_from $(traefik_ref) $(caddy_ref) $(host_image) $(base_image "$host_os-nodocker") $(base_image git) $(base_image skopeo); do
+	for image in $base_from $(traefik_ref) $(caddy_ref) $postgres_ref $(host_image) $(base_image "$host_os-nodocker") $(base_image git) $(base_image skopeo); do
 		docker image inspect "$image" >/dev/null 2>&1 || fail "the base image $image is missing; run: e2e/run.sh deps"
 	done
 }
@@ -393,7 +409,7 @@ start_services() {
 		--network-alias "releases.$domain" --network-alias api.github.com --network-alias github.com \
 		"$prefix-fakes:latest" releases >/dev/null
 
-	docker run -d --name "$host" --label "$label" --hostname "$hostname_" --network "$net" \
+	docker run -d --name "$host" --label "$label" --hostname "$hostname_" --network "$net" --network-alias "self.$domain" \
 		--privileged --cgroupns=private --tmpfs /run --tmpfs /run/lock $(host_limits) \
 		-v "$prefix-docker:/var/lib/docker" -v "$prefix-containerd:/var/lib/containerd" \
 		-v "$prefix-rootless:/home/$rootless_user/.local/share/docker" \
@@ -510,29 +526,23 @@ push_private_images() {
 		rm -rf /tmp/private-image /tmp/private-docker" || fail 'pushing the images to the private registry failed'
 }
 
-# push_traefik_image copies the Traefik image, which deps pulled, into the registry of the environment through the
-# host, so that the host needs no internet to run the Traefik recipe. The image is addressed by its ID: a pull by
-# digest leaves it without a tag.
-push_traefik_image() {
-	traefik_pushed=$(traefik_ref)
-	log "pushing the Traefik image $traefik_pushed as registry.$domain/$traefik_test_path"
-	traefik_id=$(docker image inspect -f '{{.Id}}' "$traefik_pushed") || fail "the image $traefik_pushed is missing; run: e2e/run.sh deps"
-	docker save "$traefik_id" | docker exec -i "$host" docker load -q >/dev/null
-	docker exec "$host" sh -ec "docker tag '$traefik_id' registry.$domain/$traefik_test_path
-		docker push -q registry.$domain/$traefik_test_path >/dev/null
-		docker rmi registry.$domain/$traefik_test_path >/dev/null" || fail 'pushing the Traefik image to the registry failed'
+# push_pulled_image copies the image $1, which deps pulled, into the registry of the environment as
+# registry.$domain/$2 through the host, so that the host needs no internet to run it. The image is addressed by its
+# ID: a pull by digest leaves it without a tag.
+push_pulled_image() {
+	log "pushing the image $1 as registry.$domain/$2"
+	pushed_id=$(docker image inspect -f '{{.Id}}' "$1") || fail "the image $1 is missing; run: e2e/run.sh deps"
+	docker save "$pushed_id" | docker exec -i "$host" docker load -q >/dev/null
+	docker exec "$host" sh -ec "docker tag '$pushed_id' registry.$domain/$2
+		docker push -q registry.$domain/$2 >/dev/null
+		docker rmi registry.$domain/$2 >/dev/null" || fail "pushing the image $1 to the registry failed"
 }
 
-# push_caddy_image does for the Caddy image what push_traefik_image does for Traefik's.
-push_caddy_image() {
-	caddy_pushed=$(caddy_ref)
-	log "pushing the Caddy image $caddy_pushed as registry.$domain/$caddy_test_path"
-	caddy_id=$(docker image inspect -f '{{.Id}}' "$caddy_pushed") || fail "the image $caddy_pushed is missing; run: e2e/run.sh deps"
-	docker save "$caddy_id" | docker exec -i "$host" docker load -q >/dev/null
-	docker exec "$host" sh -ec "docker tag '$caddy_id' registry.$domain/$caddy_test_path
-		docker push -q registry.$domain/$caddy_test_path >/dev/null
-		docker rmi registry.$domain/$caddy_test_path >/dev/null" || fail 'pushing the Caddy image to the registry failed'
-}
+push_traefik_image() { push_pulled_image "$(traefik_ref)" "$traefik_test_path"; }
+
+push_postgres_image() { push_pulled_image "$postgres_ref" "$postgres_test_path"; }
+
+push_caddy_image() { push_pulled_image "$(caddy_ref)" "$caddy_test_path"; }
 
 # backup_helper_ref prints the default helper image of backups and the namespace check, name and digest.
 backup_helper_ref() {
@@ -691,6 +701,7 @@ up() {
 	push_private_images
 	push_traefik_image
 	push_caddy_image
+	push_postgres_image
 	load_backup_helper
 	check_services
 	done_=1

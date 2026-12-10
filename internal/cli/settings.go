@@ -43,7 +43,9 @@ const settingsFields = "The settings are one object with these members, each opt
 	"  backup.paths, backup.volumes, backup.command: data folders of the stack (data/ and mounted folders that are no configuration)\n" +
 	"  or paths below them, named volumes\n" +
 	"  and an argument vector; backup.retention.keep and backup.retention.max_age_days (keep 7,\n" +
-	"  3 for the default backup); backup.enabled: false switches the automatic backups of the stack off (true)\n" +
+	"  3 for the default backup); backup.enabled: false switches the automatic backups of the stack off (true);\n" +
+	"  backup.database: none, command or stop (none), what the regular backup does for a database qhost does not know:\n" +
+	"  command runs backup.command while the stack runs, stop stops the stack for the time of a local copy of its data\n" +
 	"  check.containers: true or false (true); check.http.url or check.http.service with check.http.port,\n" +
 	"  check.http.path (/) and check.http.scheme (http, or https without checking the certificate), check.http.status (200),\n" +
 	"  check.http.ready_within: how long a run waits after the start for the stack to be ready, 1s to 60m (5m);\n" +
@@ -273,6 +275,9 @@ func backupOutput(b *control.StackBackupSettings, add func(string, any), list fu
 	if len(b.Command) > 0 {
 		cmd, _ := json.Marshal(b.Command)
 		add("backup.command", string(cmd))
+	}
+	if b.Database != "" {
+		add("backup.database", b.Database)
 	}
 	if r := b.Retention; r != nil {
 		if r.Keep > 0 {

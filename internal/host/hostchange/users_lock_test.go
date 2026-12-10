@@ -91,13 +91,11 @@ func TestUnlockWhenOnlyTheAccountEnded(t *testing.T) {
 	}
 }
 
-func TestLockAllowsRootAndSystemAccounts(t *testing.T) {
-	for _, name := range []string{"root", "nobody"} {
-		f := newUserFixture(t, 1000)
-		f.apply(t, ActionUserLock, "", name)
-		if f.expires[name] != "1" {
-			t.Errorf("%s: %+v", name, f.user(name))
-		}
+func TestLockAllowsSystemAccounts(t *testing.T) {
+	f := newUserFixture(t, 1000)
+	f.apply(t, ActionUserLock, "", "nobody")
+	if f.expires["nobody"] != "1" {
+		t.Errorf("%+v", f.user("nobody"))
 	}
 }
 

@@ -347,7 +347,7 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) Init() tea.Cmd {
-	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm(), m.readRevert(), m.readTailscale(), m.showSoftware(), m.readBackupsPage()}
+	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm(), m.readRevert(), m.readTailscale(), m.readNetShow(), m.showSoftware(), m.readBackupsPage()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.startContainers())
 	}
@@ -593,7 +593,7 @@ func (m *Model) input() kittui.InputFocus {
 		return focus
 	}
 	switch m.area {
-	case areaDetail, areaSoftware:
+	case areaDetail, areaSoftware, areaNetwork:
 		switch {
 		case m.set.form != nil:
 			return m.formInput()
@@ -739,7 +739,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 				return nil
 			}
 		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStorageClean, actHostReboot, actACL, actPair, actStationRekey,
-			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow:
+			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
 			}
@@ -993,7 +993,7 @@ func (m *Model) screenZones() []kittui.FocusZone {
 		return []kittui.FocusZone{kittui.ZoneForm}
 	case m.area == areaControl && m.ctl.open:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneDetail}
-	case m.area == areaOverview, m.area == areaNetwork, m.area == areaControl:
+	case m.area == areaOverview, m.area == areaControl:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
 	case m.clogShown(), m.doctorShown():
 	case m.area == areaDetail && m.pick == nil:
@@ -1124,7 +1124,7 @@ func (m *Model) footer() []kittui.Hint {
 		return m.stacksFooter(common, nav)
 	case m.area == areaSystem:
 		return m.systemFooter(common, nav)
-	case m.area == areaSecurity, m.area == areaBackups, m.area == areaControl:
+	case m.area == areaSecurity, m.area == areaBackups, m.area == areaControl, m.area == areaNetwork:
 		return m.ownAreaFooter(common, nav)
 	}
 	return m.overviewFooter(common, nav)

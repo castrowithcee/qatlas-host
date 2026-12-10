@@ -185,10 +185,13 @@ func (m *Model) accountsReader() *hostadmin.Host {
 	return hostadmin.NewHost(m.euid() == 0)
 }
 
-// hostRegistry describes the changes; it reads nothing from the host.
+// defaultHostRegistry is the registry a model describes the changes with; tests replace it.
+var defaultHostRegistry = hostchange.Default
+
+// hostRegistry describes the changes; only the preview of the firewall actions reads which firewall leads the host.
 func (m *Model) hostRegistry() *hostchange.Registry {
 	if m.hostReg == nil {
-		m.hostReg = hostchange.Default()
+		m.hostReg = defaultHostRegistry()
 	}
 	return m.hostReg
 }

@@ -87,6 +87,9 @@ jobs:
           - part: first-setup
             sections: first-setup
             paths: '^(internal/tui/|e2e/|go\.mod$)'
+          - part: host-setup
+            sections: host-setup
+            paths: '^(internal/tui/|e2e/|go\.mod$)'
           - part: tui-proposals
             sections: tui-proposals
             paths: '^(internal/tui/|e2e/|go\.mod$)'

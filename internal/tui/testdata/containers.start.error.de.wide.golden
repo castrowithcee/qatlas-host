@@ -1,5 +1,5 @@
 ◆ qhost                                ⠋ Lauf web-shop 0:42  ● Start demo-stack-app-1: gescheitert  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups   ◷ Überwachung   ▦ Software  [▤ Deployment]  ⚙ Plattform            
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
    Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   start beendet: 0 ok, 1 fehlgeschlagen                                                                                 

@@ -99,7 +99,7 @@ func TestFirewallCloseFormOffersAPortNothingListensOn(t *testing.T) {
 func TestFirewallPageOffersNoButtonsWhenQhostDoesNotLeadAndSaysWhy(t *testing.T) {
 	m, _ := fwOpenForm(t, i18n.English, strings.Replace(fwForeignJSON, `"kind":"plesk","control":"foreign"`, `"kind":"none","control":"can-lead"`, 1))
 	s := flat(m.render())
-	if strings.Contains(s, "open port") || !strings.Contains(s, "only in ufw, and only where it leads the firewall") {
+	if strings.Contains(s, "open port") || !strings.Contains(s, "only in ufw or firewalld, and only where it leads the firewall") {
 		t.Fatalf("buttons or no reason:\n%s", s)
 	}
 	send(m, "n", "d", "e")
@@ -169,5 +169,26 @@ func TestGoldenSecurityFirewallForms(t *testing.T) {
 				})
 			}
 		}
+	}
+}
+
+func TestFirewallPageLeadsFirewalldLikeUfw(t *testing.T) {
+	report := strings.Replace(fwReasonJSON, `"kind":"ufw"`, `"kind":"firewalld","docker_backend":"iptables","container_firewall":"off"`, 1)
+	m, _ := fwOpenForm(t, i18n.English, report, "n")
+	if s := flat(m.render()); !strings.Contains(s, "default zone of the firewall (firewalld)") || !strings.Contains(s, "/etc/qhost/port-reasons.json") {
+		t.Fatalf("no lead for firewalld:\n%s", s)
+	}
+	send(m, seq(typed("8080"), keys("tab", "tab"), typed("demo blog"), keys("f2"))...)
+	if s := flat(m.render()); m.modal == nil || !strings.Contains(s, "Open port 8080 (tcp) in the firewall (firewalld)") {
+		t.Fatalf("no question:\n%s", s)
+	}
+	m, _ = fwOpenForm(t, i18n.German, report, "d")
+	if s := flat(m.render()); !strings.Contains(s, "Standardzone von firewalld") {
+		t.Fatalf("no German lead for closing:\n%s", s)
+	}
+	// The firewall for containers is for ufw only so far.
+	m, f := fwOpenForm(t, i18n.English, report, "e")
+	if m.modal != nil || askedApply(f, hostchange.ActionFirewallContainers) {
+		t.Fatal("the firewall for containers was offered under firewalld")
 	}
 }

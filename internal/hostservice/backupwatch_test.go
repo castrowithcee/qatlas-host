@@ -69,6 +69,60 @@ func TestBackupWatchReportsEachResultOnceAlsoAfterARestart(t *testing.T) {
 	}
 }
 
+// dumps writes the summary of the dumps that ended at the given time with one failed and one saved database.
+func (r *backupRig) dumps(t *testing.T, finished time.Time) {
+	t.Helper()
+	text := `{"format":1,"finished":"` + finished.Format(time.RFC3339) + `","entries":[` +
+		`{"engine":"system","stack":"shop","service":"db","kind":"postgresql","state":"failed"},` +
+		`{"engine":"system","stack":"blog","service":"db","kind":"mariadb","state":"saved"}]}`
+	if err := os.WriteFile(filepath.Join(r.dir, "dumps"), []byte(text), 0o600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestBackupWatchReportsAFailedDumpOfTheRunEvenWhenTheBackupSucceeded(t *testing.T) {
+	r, ctx := newBackupRig(t), context.Background()
+	w := r.watch()
+	w.cfg.DumpsPath = filepath.Join(r.dir, "dumps")
+	end := r.now.Add(-time.Hour)
+	r.dumps(t, end.Add(-30*time.Second))
+	r.result(t, end, "success", "", "")
+	w.look(ctx)
+	if len(r.sent) != 1 || r.sent[0].Type != notifier.EventBackupFailed || r.sent[0].Backup.FailedStep != notifier.FailedStepDumps ||
+		len(r.sent[0].Backup.DumpsFailed) != 1 || r.sent[0].Backup.DumpsFailed[0] != "shop/db" {
+		t.Fatalf("sent %+v", r.sent)
+	}
+}
+
+func TestBackupViewNamesTheStacksWhoseDumpFailedBeforeTheRun(t *testing.T) {
+	r := newBackupRig(t)
+	w := r.watch()
+	w.cfg.DumpsPath = filepath.Join(r.dir, "dumps")
+	end := r.now.Add(-time.Hour)
+	r.dumps(t, end.Add(-30*time.Second))
+	r.result(t, end, "success", "", "")
+	if got := w.view().Last; got == nil || len(got.DumpsFailed) != 1 || got.DumpsFailed[0] != "shop/db" {
+		t.Fatalf("last %+v", got)
+	}
+}
+
+func TestBackupWatchIgnoresTheDumpsOfAnotherRunAndOfAHostWithoutThem(t *testing.T) {
+	r, ctx := newBackupRig(t), context.Background()
+	w := r.watch()
+	w.cfg.DumpsPath = filepath.Join(r.dir, "dumps")
+	end := r.now.Add(-time.Hour)
+	r.dumps(t, end.Add(-2*time.Hour)) // before the start of the run: the summary of an earlier one
+	r.result(t, end, "success", "", "")
+	w.look(ctx)
+	r2 := r.watch() // no DumpsPath: a host that does not know the summary
+	r.result(t, end.Add(time.Minute), "success", "", "")
+	r.dumps(t, end.Add(30*time.Second))
+	r2.look(ctx)
+	if len(r.sent) != 2 || r.sent[0].Type != notifier.EventBackupDone || r.sent[1].Type != notifier.EventBackupDone {
+		t.Fatalf("sent %+v", r.sent)
+	}
+}
+
 func TestBackupWatchLeavesAnOldResultWithoutARecordAsHistory(t *testing.T) {
 	r, ctx := newBackupRig(t), context.Background()
 	r.result(t, r.now.Add(-3*24*time.Hour), "exit-code", "backup", "old")
@@ -172,5 +226,24 @@ func TestAlertsReadCarriesTheNoticeOfTheBackup(t *testing.T) {
 		if en.Entry.Action != auditlog.OperationAlertsRead || en.Entry.Result != auditlog.ResultSuccess {
 			t.Errorf("entry %+v", en.Entry)
 		}
+	}
+}
+
+func TestBackupViewCarriesTheWeeklyCheckCutToPrintableText(t *testing.T) {
+	r := newBackupRig(t)
+	cfg := r.config()
+	cfg.CheckResultPath = filepath.Join(r.dir, "check-result")
+	w := &backupWatch{cfg: cfg, now: func() time.Time { return r.now }, state: r.dir, log: slog.New(slog.NewTextHandler(io.Discard, nil))}
+	if res := w.view(); res.Check != nil || res.CheckError != "" {
+		t.Fatalf("a check without a result: %+v", res)
+	}
+	text := "format=1\ntarget=disk\nstarted=" + strconv.FormatInt(r.now.Add(-time.Minute).Unix(), 10) + "\nfinished=" + strconv.FormatInt(r.now.Unix(), 10) +
+		"\nservice_result=exit-code\nexit_status=1\nfailed_step=restore\ndata_percent=5\nfiles_wanted=5\nfiles_chosen=4\nfiles_restored=3\nerror=bad\x1b[31m\n"
+	if err := os.WriteFile(cfg.CheckResultPath, []byte(text), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	c := w.view().Check
+	if c == nil || c.OK || c.FailedStep != "restore" || c.Seconds != 60 || c.FilesChosen != 4 || c.FilesRestored != 3 || c.DataPercent != 5 || c.Error != "bad?[31m" {
+		t.Fatalf("check %+v", c)
 	}
 }

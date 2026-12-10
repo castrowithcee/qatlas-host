@@ -24,8 +24,6 @@ func (m *Model) deployShown() bool { return m.deploy == nil || m.choice.On }
 
 func (m *Model) areaHidden(id kittui.AreaID) bool {
 	switch id {
-	case areaNetwork:
-		return !m.tailscaleShown() && !m.netbirdShown()
 	case areaControl:
 		return !m.ctl.on
 	}

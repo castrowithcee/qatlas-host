@@ -1,6 +1,8 @@
 package backuprun
 
 import (
+	"crypto/sha256"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -51,7 +53,7 @@ func TestServiceReadsEverythingWritesOnlyCacheAndResultAndWaitsForItsTurn(t *tes
 	if !got["ReadWritePaths=-/srv/backup"] {
 		t.Errorf("a local target is not writable for the unit:\n%s", unit)
 	}
-	for _, never := range []string{"PrivateNetwork", "qhost-backup-disk.access", "/usr/local/bin/qhost", "network-online"} {
+	for _, never := range []string{"PrivateNetwork", "qhost-backup-disk.access", "network-online"} {
 		if strings.Contains(unit, never) {
 			t.Errorf("the unit holds %q:\n%s", never, unit)
 		}
@@ -70,13 +72,13 @@ func TestServiceRunsTheStepsWithTheScopeTheExclusionsAndTheRetention(t *testing.
 	for _, l := range strings.Split(unit, "\n") {
 		if strings.HasPrefix(l, "ExecStart") || strings.HasPrefix(l, "ExecStopPost=") {
 			execs++
-			if !strings.HasPrefix(strings.TrimPrefix(l[strings.Index(l, "=")+1:], "-"), "/bin/sh -c '") {
+			if !strings.HasPrefix(strings.TrimPrefix(l[strings.Index(l, "=")+1:], "-"), "/bin/sh -c '") && l != dumpsStep {
 				t.Errorf("a step does not start with the shell: %q", l)
 			}
 		}
 	}
-	if execs != 8 {
-		t.Errorf("%d steps, want init, packages, metrics, include, backup, forget, snapshots and the result:\n%s", execs, unit)
+	if execs != 9 {
+		t.Errorf("%d steps, want init, dumps, packages, metrics, include, backup, forget, snapshots and the result:\n%s", execs, unit)
 	}
 	for _, want := range []string{
 		" packages /var/cache/qhost-backup/host/packages.txt dpkg --get-selections\n",
@@ -94,6 +96,23 @@ func TestServiceRunsTheStepsWithTheScopeTheExclusionsAndTheRetention(t *testing.
 		if !strings.Contains(unit, want) {
 			t.Errorf("the unit lacks %q:\n%s", want, unit)
 		}
+	}
+}
+
+// dumpsStep is the one step that runs qhost, with full rights and without failing the backup.
+const dumpsStep = "ExecStartPre=-+/usr/local/bin/qhost backup dumps"
+
+func TestServiceRunsQhostOnlyForTheDumpsBeforeTheBackupAndNeverFailsOnThem(t *testing.T) {
+	s := NewSettings()
+	s.Target = "disk"
+	unit := service(t, s, target(t, "local", "path=/srv/backup"))
+	if strings.Count(unit, "/usr/local/bin/qhost") != 1 || !lines(unit)[dumpsStep] {
+		t.Fatalf("qhost runs other than in %q:\n%s", dumpsStep, unit)
+	}
+	init, dumps, packages := strings.Index(unit, "ExecStartPre=/bin/sh -c 'rm -rf "), strings.Index(unit, dumpsStep),
+		strings.Index(unit, "ExecStartPre=/bin/sh -c "+"'"+"out=$$1")
+	if init < 0 || dumps < init || packages < dumps {
+		t.Fatalf("the dumps do not run after the start and before the package list:\n%s", unit)
 	}
 }
 
@@ -170,6 +189,38 @@ func TestTimerStartsAtThePlaceAndCatchesUpAMissedRun(t *testing.T) {
 	for _, want := range []string{"OnCalendar=Mon,Fri *-*-* 01:30:00 UTC", "Persistent=true", "WantedBy=timers.target"} {
 		if !got[want] {
 			t.Errorf("the timer lacks %q", want)
+		}
+	}
+}
+
+// resticUnitHashes are the SHA-256 of the units for restic as the release before the choice of the tool wrote them,
+// for the settings of TestTheUnitsForResticStayByteForByteAsBefore: a target with restic keeps its units unchanged.
+var resticUnitHashes = map[string][2]string{
+	"local": {"0de519f2f513885ad612533ae9e4f0f0ebb3cade4dbfaf6dfba39993332dfca6", "e8acba899d99d2bb249b1d26e9afc45cdf5a15dd6a45a21f5aad3ec4c08e663d"},
+	"sftp":  {"fa1d0379fe533624b90c69f0a89091296177bd57a02c14d5dd014bd8362d1534", "205a134e92b0428457e832f91bd5bb06cfae7cae59daafcb43829f26d0295cab"},
+	"s3":    {"c88fec7c3fd28dbbd1fb36a66b8fcdd9e06fdd78a69c7b4edc6ac6376e977333", "6a8567bf9a09d933018a10ab8a15730fb74423b2a29625b565684ee8af994fbc"},
+	"rest":  {"46adf7d5bda3a6aacfddce93f262e0808f47a289a37196d13ea4ee1438acc6b2", "007705793dc4204d056fecca503e3c1b0f4d643425f9b4238bec94c21e914862"},
+}
+
+func TestTheUnitsForResticStayByteForByteAsBefore(t *testing.T) {
+	s := NewSettings()
+	s.Target, s.Include, s.Exclude, s.Keep = "far", []string{"/data/*"}, []string{"/srv/scratch"}, Keep{Daily: 3, Weekly: 2, Monthly: 1}
+	s.CheckPercent, s.CheckFiles = 10, 7
+	for name, args := range map[string][]string{
+		"local": {"local", "path=/srv/backup"},
+		"sftp":  {"sftp", "host=192.0.2.10", "port=23", "user=u100", "auth=password", "path=backups"},
+		"s3":    {"s3", "endpoint=https://s3.example.org", "bucket=demo-bucket", "path=host1"},
+		"rest":  {"rest", "url=http://198.51.100.7:8000/repo", "user=demo"},
+	} {
+		tg := target(t, args[0], args[1:]...)
+		check, err := CheckService(s, tg)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i, unit := range []string{service(t, s, tg), check} {
+			if got := fmt.Sprintf("%x", sha256.Sum256([]byte(unit))); got != resticUnitHashes[name][i] {
+				t.Errorf("%s: unit %d changed for restic:\n%s", name, i, unit)
+			}
 		}
 	}
 }

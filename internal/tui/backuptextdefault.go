@@ -10,11 +10,11 @@ import (
 
 // backupEnglish and backupGerman are all the texts of the backup forms.
 func backupEnglish() map[kittui.TextID]string {
-	return merged(backupFormEnglish(), backupDefaultEnglish())
+	return merged(merged(backupFormEnglish(), backupDefaultEnglish()), backupDatabaseEnglish())
 }
 
 func backupGerman() map[kittui.TextID]string {
-	return merged(backupFormGerman(), backupDefaultGerman())
+	return merged(merged(backupFormGerman(), backupDefaultGerman()), backupDatabaseGerman())
 }
 
 func merged(a, b map[kittui.TextID]string) map[kittui.TextID]string {

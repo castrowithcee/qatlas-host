@@ -122,7 +122,7 @@ func (c *routeHost) decide(ctx context.Context) (*routeRule, error) {
 	if c.remove {
 		return c.decideClose(ctx)
 	}
-	if _, err := c.h.backend(ctx); err != nil {
+	if err := c.h.ufwLeads(ctx); err != nil {
 		return nil, fmt.Errorf("a route to a service on the host needs the firewall rule for the proxy: %w", err)
 	}
 	addrs, err := hostAddrs()
@@ -174,7 +174,7 @@ func (c *routeHost) decideClose(ctx context.Context) (*routeRule, error) {
 	if port == 0 {
 		return nil, nil
 	}
-	if _, err := c.h.backend(ctx); err != nil {
+	if err := c.h.ufwLeads(ctx); err != nil {
 		return nil, nil // without ufw leading there is no rule of qhost to delete
 	}
 	rules, err := c.h.readFromRules()
