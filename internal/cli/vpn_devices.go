@@ -2,14 +2,9 @@ package cli
 
 import (
 	"bytes"
-	"errors"
 	"fmt"
 	"io"
-	"io/fs"
-	"os"
-	"path/filepath"
 	"slices"
-	"strconv"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -25,11 +20,7 @@ import (
 )
 
 // deviceFileOwner is the admin behind sudo, who gets the file of a device; 0 keeps it with root. Tests replace it.
-var deviceFileOwner = func() (uid, gid int) {
-	uid, _ = strconv.Atoi(os.Getenv("SUDO_UID"))
-	gid, _ = strconv.Atoi(os.Getenv("SUDO_GID"))
-	return uid, gid
-}
+var deviceFileOwner = vpnhub.SudoOwner
 
 func newVPNDevicesCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	cmd := &cobra.Command{
@@ -134,11 +125,8 @@ func deviceAction(program *cobracli.Program, name string, flags deviceFlags) ([]
 			NextStep: "Ask the person who runs the host to run 'sudo qhost vpn devices add " + name + "'."}
 	}
 	if file != "" {
-		if _, err := os.Lstat(file); !errors.Is(err, fs.ErrNotExist) {
-			return nil, usageFailure(file+" exists already; qhost never writes the configuration over a file", "Name a new file, or leave --file out.")
-		}
-		if fi, err := os.Stat(filepath.Dir(file)); err != nil || !fi.IsDir() {
-			return nil, usageFailure("the folder of "+file+" does not exist", "Name a file in a folder that exists.")
+		if err := vpnhub.CheckConfigPath(file); err != nil {
+			return nil, usageFailure(err.Error(), "Name a new file in a folder that exists, or leave --file out.")
 		}
 	}
 	reach, err := deviceReach(flags)
@@ -184,31 +172,9 @@ func deviceFields(program *cobracli.Program, name, conf string) []output.Field {
 	return fields
 }
 
-// writeDeviceFile creates the file of the configuration: never over an existing file or a link, mode 0600, owned by the
-// admin behind sudo. A file it could not finish is removed again.
 func writeDeviceFile(path, conf string) error {
-	f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
-	if err != nil {
-		return fmt.Errorf("the file was not written: %w", err)
-	}
-	err = f.Chmod(0o600)
-	if uid, gid := deviceFileOwner(); err == nil && uid > 0 {
-		err = f.Chown(uid, gid)
-	}
-	if err == nil {
-		_, err = f.WriteString(conf)
-	}
-	if err == nil {
-		err = f.Sync()
-	}
-	if cerr := f.Close(); err == nil {
-		err = cerr
-	}
-	if err != nil {
-		_ = os.Remove(path)
-		return fmt.Errorf("the file was not written: %w", err)
-	}
-	return nil
+	uid, gid := deviceFileOwner()
+	return vpnhub.WriteConfigFile(path, []byte(conf), uid, gid)
 }
 
 // showDeviceConfig writes the configuration of the device, with a key of qhost also as a QR code, and what to do with it.

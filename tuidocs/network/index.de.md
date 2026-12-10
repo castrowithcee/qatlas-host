@@ -32,7 +32,7 @@ Auf der Zentrale listet das Feld **Teilnehmer** die Teilnehmer und die offenen E
 
 Ein Teilnehmer hat keine Taste zum Austreten: nimm seinen Beitritt im Journal oder mit `sudo qhost host undo` zurück und entferne den Host auch auf der Zentrale. Das Rezept `wireguard` bleibt installiert.
 
-Dasselbe auf der Kommandozeile: `qhost vpn members invite|accept|list|remove`, `qhost vpn join` und `qhost vpn answer`; siehe `qhost help vpn-hub`.
+Dasselbe auf der Kommandozeile: `qhost vpn members invite|accept|list|remove`, `qhost vpn join` und `qhost vpn answer`; siehe `qhost help vpn-hub`. Deine eigenen Handys, Tablets und Notebooks treten als Geräte bei: siehe die Hilfeseite Geräte deines VPN.
 
 ## Tailscale
 
