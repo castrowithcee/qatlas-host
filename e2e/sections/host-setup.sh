@@ -307,7 +307,7 @@ scenario_host_setup() {
 	hs_start 'sudo qhost setup'
 	tui_wait 'Administrator with SSH key: open' 30
 	tui_has 'Password of root locked: open' || fail "the page does not show the password of root as open: $(tui_screen)"
-	tui_has 'p setup file' || fail "the page does not offer the setup file as an action: $(tui_screen)"
+	tui_has_action 'p setup file' || fail "the page does not offer the setup file as an action: $(tui_screen)"
 	tui_has 'Or press p and paste a setup file' || fail "the page does not point to the setup file: $(tui_screen)"
 	tui_send Enter
 	tui_wait 'Keys of root' 10
