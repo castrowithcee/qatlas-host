@@ -58,12 +58,16 @@ type FileInput struct {
 	SuggestPort int
 	// Password is used for a new administrator when the file has none: the person typed it or asked for a random one.
 	Password []byte
-	// Days, Start and Zone are the place of the updates in the schedule, as AutoAction takes them.
+	// Days, Start and Zone are the place of the updates in the schedule, as AutoAction takes them. No days means the
+	// schedule cannot be read, and the updates stay open.
 	Days  []string
 	Start int
 	Zone  string
 	// OpenPorts are the firewall rules that already exist, as "443/tcp"; they are not opened again.
 	OpenPorts []string
+	// NoPortList says firewall.open refuses on this host: the folder of the deploy service, where it keeps the list of
+	// open ports, is missing. The ports of the file then stay open.
+	NoPortList bool
 	// KnownAreas are the purpose areas of this version.
 	KnownAreas []string
 }

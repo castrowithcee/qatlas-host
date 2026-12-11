@@ -8,6 +8,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 )
 
 // Where to catch up a step in qhost. The required steps have none: the setup asks for them again.
@@ -15,8 +16,8 @@ const (
 	wayPort       = "Security > SSH"
 	wayFirewall   = "Security > Firewall"
 	wayUpdates    = "Host > Updates"
-	wayRecipes    = "Software, recipe fail2ban"
-	wayAllRecipes = "Software"
+	wayRecipes    = "Software > Recipes, recipe fail2ban"
+	wayAllRecipes = "Software > Recipes"
 	wayAreas      = "Platform > Areas, or sudo qhost area on|off <area>"
 )
 
@@ -157,12 +158,27 @@ func (b *fileBuilder) firewall() {
 			b.acts = append(b.acts, b.s.OptionalActions(st)...)
 		}
 	}
-	for _, p := range fw.Ports {
+	b.firewallPorts(fw.Ports)
+}
+
+// firewallPorts opens the ports of the file that are not open yet, where firewall.open can keep its list.
+func (b *fileBuilder) firewallPorts(ports []profile.FirewallPort) {
+	var open []Action
+	for _, p := range ports {
 		key := fmt.Sprintf("%d/%s", p.Port, p.Proto)
 		if !slices.Contains(b.in.OpenPorts, key) {
-			b.acts = append(b.acts, Action{Step: StepFirewall, ID: hostchange.ActionFirewallOpen, Args: []string{fmt.Sprint(p.Port), p.Proto, p.Reason}})
+			open = append(open, Action{Step: StepFirewall, ID: hostchange.ActionFirewallOpen, Args: []string{fmt.Sprint(p.Port), p.Proto, p.Reason}})
 		}
 	}
+	if len(open) > 0 && b.in.NoPortList {
+		reason := "ports are opened only once the deploy service is set up (sudo qhost deploy-service setup)"
+		b.openEntry("firewall", reason, wayFirewall)
+		if b.s.Done(StepFirewall) && b.s.Done(StepContainers) {
+			b.set(EntryResult{Name: "firewall", Status: EntryElsewhere, Reason: reason, Way: wayFirewall})
+		}
+		return
+	}
+	b.acts = append(b.acts, open...)
 }
 
 // reasonFits mirrors what firewall.open takes as a reason, so a refusal shows before the start.
@@ -180,11 +196,14 @@ func (b *fileBuilder) updates() {
 	case !u.Automatic:
 		b.covered[StepUpdates] = true
 		b.set(EntryResult{Name: "updates", Status: EntrySkipped, Reason: "automatic updates stay off, as the file says"})
+	case b.s.Done(StepUpdates):
+		b.declare("updates", StepUpdates)
+	case len(b.in.Days) == 0:
+		b.reasons[StepUpdates] = "the schedule of the host cannot be read"
+		b.set(EntryResult{Name: "updates", Status: EntryNoFit, Reason: b.reasons[StepUpdates]})
 	default:
 		b.declare("updates", StepUpdates)
-		if !b.s.Done(StepUpdates) {
-			b.acts = append(b.acts, b.s.AutoAction(b.in.Days, b.in.Start, b.in.Zone))
-		}
+		b.acts = append(b.acts, b.s.AutoAction(b.in.Days, b.in.Start, b.in.Zone))
 	}
 }
 

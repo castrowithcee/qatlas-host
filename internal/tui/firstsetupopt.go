@@ -39,15 +39,25 @@ func (m *Model) fsOffer(step firstsetup.Step) []firstsetup.Action {
 	if step != firstsetup.StepUpdates {
 		return s.st.OptionalActions(step)
 	}
-	place, ok := m.fsUpdatesPlace()
+	days, start, ok := m.fsUpdatesTime()
 	if !ok {
 		return nil
 	}
+	return []firstsetup.Action{s.st.AutoAction(days, start, s.sched.Zone)}
+}
+
+// fsUpdatesTime is the place of the host updates in the schedule as AutoAction takes it: the days and the start in
+// minutes of the day.
+func (m *Model) fsUpdatesTime() ([]string, int, bool) {
+	place, ok := m.fsUpdatesPlace()
 	var hour, minute int
-	if _, err := fmt.Sscanf(place.Start, "%d:%d", &hour, &minute); err != nil {
-		return nil
+	if !ok {
+		return nil, 0, false
 	}
-	return []firstsetup.Action{s.st.AutoAction(place.Days, hour*60+minute, s.sched.Zone)}
+	if _, err := fmt.Sscanf(place.Start, "%d:%d", &hour, &minute); err != nil {
+		return nil, 0, false
+	}
+	return place.Days, hour*60 + minute, true
 }
 
 func (m *Model) fsUpdatesPlace() (SchedulePlace, bool) {

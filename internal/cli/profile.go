@@ -86,21 +86,29 @@ func newProfileCommand(program *cobracli.Program) *cobra.Command {
 // readProfile reads the named file or standard input up to the size limit plus one byte, which Check refuses.
 // Its errors never carry file content.
 func readProfile(args []string) ([]byte, error) {
-	in := stdinStream()
 	if len(args) == 1 && args[0] != "-" {
-		f, err := os.Open(args[0])
-		if err == nil {
-			defer f.Close()
-			var st os.FileInfo
-			if st, err = f.Stat(); err == nil && !st.Mode().IsRegular() {
-				err = errors.New("not a regular file")
-			}
-		}
-		if err != nil {
-			return nil, usageFailure("cannot read the profile file: "+err.Error(), "Check the path and run the command again.")
-		}
-		in = f
+		return readProfileFile(args[0])
 	}
+	return readProfileFrom(stdinStream())
+}
+
+// readProfileFile reads a regular file as readProfile does.
+func readProfileFile(path string) ([]byte, error) {
+	f, err := os.Open(path)
+	if err == nil {
+		defer f.Close()
+		var st os.FileInfo
+		if st, err = f.Stat(); err == nil && !st.Mode().IsRegular() {
+			err = errors.New("not a regular file")
+		}
+	}
+	if err != nil {
+		return nil, usageFailure("cannot read the profile file: "+err.Error(), "Check the path and run the command again.")
+	}
+	return readProfileFrom(f)
+}
+
+func readProfileFrom(in io.Reader) ([]byte, error) {
 	data, err := io.ReadAll(io.LimitReader(in, profile.MaxBytes+1))
 	if err != nil {
 		return nil, &cli.Failure{Code: output.CodeRuntime, Message: "cannot read the profile",

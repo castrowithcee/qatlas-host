@@ -309,3 +309,20 @@ func actionIDs(acts []Action) []string {
 	}
 	return out
 }
+
+func TestFileWithoutScheduleOrPortListLeavesThoseOpen(t *testing.T) {
+	s := doneRequired(freshState())
+	s.Port, s.Ports, s.UFW = PortMoved, []int{40222}, true
+	in := fileInput()
+	in.Days, in.NoPortList = nil, true
+	p := plan(t, s, in, fwPart, updPart, recipePart)
+	if got := actionIDs(p.Actions); !slices.Equal(got, []string{"recipe.install"}) {
+		t.Fatalf("actions %v", got)
+	}
+	if status(p, "updates") != EntryNoFit || !slices.Contains(openSteps(p), StepUpdates) {
+		t.Fatalf("updates %s, open %+v", status(p, "updates"), p.Open)
+	}
+	if status(p, "firewall") != EntryElsewhere || !slices.ContainsFunc(p.Open, func(o OpenPoint) bool { return o.Entry == "firewall" && o.Way != "" }) {
+		t.Fatalf("firewall %s, open %+v", status(p, "firewall"), p.Open)
+	}
+}

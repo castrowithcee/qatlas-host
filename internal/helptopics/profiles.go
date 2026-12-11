@@ -11,10 +11,12 @@ const profilesShort = `A profile is a YAML file that says what a host should loo
 - qhost profile template prints a commented template to fill in, in English or German (--language de).
 - qhost profile check <file> says per entry whether it fits, does not fit or is valid but not supported on this host yet. It only reads text: nothing runs, no network, no sudo, nothing changes.
 - A plain password is allowed only in a one-time setup file (check --setup). It is never stored and never printed.
+- sudo qhost setup --file <file> applies a setup file in the first setup after one confirmation and lists what stays open.
 
 Examples:
 - qhost profile template > host.yaml
 - qhost profile check host.yaml
+- sudo qhost setup --file setup.yaml
 
 The complete text is in the manual: man qhost.`
 
@@ -27,7 +29,7 @@ Building blocks of format 1 (each is an entry of the file):
 - updates: automatic, whether security updates are installed automatically.
 - recipes: a list of recipe names.
 - areas: a list of purpose areas to show; deploy is the only one today.
-Today qhost checks all of them but applies none: check shows a valid entry as not-supported-yet. A block is supported once qhost can read the actual state of the host and plan the change; applying a profile is a later step.
+qhost profile check only checks: it shows a valid entry as not-supported-yet, because applying a profile to a host that runs already is a later step. A one-time setup file is applied by the first setup: sudo qhost setup --file <file>, or p on its page with the text pasted, checks the file against the host, shows per entry what fits and every change with its commands, runs what fits after one confirmation and lists the rest with where to do it in qhost (see qhost setup --help).
 
 Checking:
 - qhost profile check [file] reads the file or standard input (up to 64 KiB) and prints entry, status and message. The status is fits, does-not-fit or not-supported-yet. An unknown entry or field, a field given twice, anchors, and several YAML documents do not fit. Exit code 1 if an entry does not fit.

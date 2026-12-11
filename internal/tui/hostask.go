@@ -38,8 +38,9 @@ type hostAsk struct {
 	// lead are the lines in front of the commands, as the processes a change ends.
 	lead []kittui.DialogLine
 	// next, when set, runs after this change was applied: a chain of changes asked once. A step that is not applied
-	// ends the chain.
-	next *hostAsk
+	// ends the chain; chained marks a step reached through it, after which a refusal still reads the host again.
+	next    *hostAsk
+	chained bool
 	// danger makes the confirming answer red without a risk, as a delete does.
 	danger bool
 	// self is set where the change gives the person behind the interface the group qhost.
@@ -68,8 +69,12 @@ type hostAsk struct {
 	doneBack func(journalID string) string
 }
 
-// wipe overwrites the secret of the change.
-func (a hostAsk) wipe() { zeroAll(append([][]byte{a.secret}, a.mask...)...) }
+// wipe overwrites the secret of the change and of the changes chained to it.
+func (a hostAsk) wipe() {
+	for p := &a; p != nil; p = p.next {
+		zeroAll(append([][]byte{p.secret}, p.mask...)...)
+	}
+}
 
 // hostPlanned is a change the registry accepted, ready to be confirmed.
 type hostPlanned struct {
@@ -168,28 +173,7 @@ func (m *Model) runHostChange(a hostAsk) tea.Cmd {
 	if a.output != nil {
 		req.Output = a.output
 	}
-	after := func(out []byte, err error) tea.Cmd {
-		report, ok := parseReport(out)
-		if ok && m.offerPermanent(a, report) {
-			return nil
-		}
-		if ok && a.next != nil && report.Result == hostchange.ResultApplied {
-			return m.runHostChange(*a.next)
-		}
-		if ok {
-			m.hostResult(report, a)
-		} else {
-			m.hostFailed(out, err, true)
-		}
-		if ok && report.Result == hostchange.ResultRefused {
-			return nil
-		}
-		var then tea.Cmd
-		if a.then != nil {
-			then = a.then(ok && report.Result == hostchange.ResultApplied)
-		}
-		return tea.Batch(m.loadSystem(true), m.afterHostChange(), then)
-	}
+	after := func(out []byte, err error) tea.Cmd { return m.hostChangeRan(a, out, err) }
 	if a.capture != nil {
 		req.Capture, after = a.capture, m.captured(a, after)
 	}
@@ -197,6 +181,32 @@ func (m *Model) runHostChange(a hostAsk) tea.Cmd {
 		return m.runHostSecret(req, a.mask, after)
 	}
 	return m.runHost(req, after)
+}
+
+// hostChangeRan takes what a run of host apply printed: the next change of a chain, the result, and the reads after it.
+func (m *Model) hostChangeRan(a hostAsk, out []byte, err error) tea.Cmd {
+	report, ok := parseReport(out)
+	if ok && m.offerPermanent(a, report) {
+		return nil
+	}
+	if ok && a.next != nil && report.Result == hostchange.ResultApplied {
+		next := *a.next
+		next.chained = true
+		return m.runHostChange(next)
+	}
+	if ok {
+		m.hostResult(report, a)
+	} else {
+		m.hostFailed(out, err, true)
+	}
+	if ok && report.Result == hostchange.ResultRefused && (!a.chained || a.then == nil) {
+		return nil
+	}
+	var then tea.Cmd
+	if a.then != nil {
+		then = a.then(ok && report.Result == hostchange.ResultApplied)
+	}
+	return tea.Batch(m.loadSystem(true), m.afterHostChange(), then)
 }
 
 // hostApplyArgs are the arguments of the host apply that runs the change.
