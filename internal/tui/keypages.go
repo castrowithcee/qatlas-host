@@ -116,6 +116,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
 	// Marking an origin as known acts on Security > Unusual activity only.
 	actKnown: {onAnomalies},
+	// Closing SSH to the VPN and opening it again act on Security > SSH only.
+	actSSHVPN: {onSSH},
 	// Leaving a step of the first setup acts on its page only.
 	actSkip: {onSetup},
 	// The pages of entries act in the full view of Monitoring > Logs only.

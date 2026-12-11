@@ -30,6 +30,8 @@ type fromRule struct {
 	Port     int    `json:"port"`
 	Protocol string `json:"protocol"`
 	Reason   string `json:"reason,omitempty"`
+	// SSH lets the closing of the rule touch the port of the SSH server; see firewallState.SSH.
+	SSH bool `json:"ssh,omitempty"`
 }
 
 // RegisterFirewallFromActions adds the from-actions, reading the host through h.
@@ -203,7 +205,7 @@ func (h FirewallHost) captureFrom(ctx context.Context, open bool, r *fromRule) (
 	case !open && !found:
 		return fromRule{}, Refusef("nothing to close: ufw has no rule that opens port %d (%s) for %s", r.Port, r.Protocol, r.CIDR)
 	case !open:
-		if err := h.refuseSSHPort(ctx, r.Port); err != nil {
+		if err := h.refuseSSHPort(ctx, r.Port); err != nil && !r.SSH {
 			return fromRule{}, err
 		}
 		r.Reason = cur.Reason

@@ -60,6 +60,7 @@ var notProposable = map[string]string{
 	hostchange.ActionVPNHubRemove:          "removing the hub deletes its private key and cuts every member off; it cannot be undone and is decided by a person",
 	hostchange.ActionVPNMemberInvite:       "an invitation lets a new host into the VPN; a person makes it and hands it over",
 	hostchange.ActionVPNMemberAdd:          "the answer of a new host is free text that a person pastes; it lets the host into the VPN",
+	hostchange.ActionSSHCloseExternal:      "closing SSH to the outside can lock everyone out when the VPN fails and is decided by a person, who is at hand to confirm it from the VPN",
 	hostchange.ActionVPNMemberRemove:       "who may reach the hosts through the VPN is decided by a person; a proposal never touches it",
 	hostchange.ActionVPNJoin:               "the invitation is free text from the hub that a person pastes; joining makes a private key on this host",
 	hostchange.ActionVPNDeviceAdd:          "adding a device makes a private key that only the person at the terminal may see, or takes a key the person pastes",

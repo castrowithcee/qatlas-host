@@ -302,7 +302,7 @@ func serviceKeys() []kittui.Action {
 
 // knownKeys is the action of the unusual activity page: m is the menu and k the action overview, so mark known takes M.
 func knownKeys() []kittui.Action {
-	return []kittui.Action{act(actKnown, kittui.LevelLetter, textKeyKnown, "M"), act(actSkip, kittui.LevelLetter, textKeySkip, "s")}
+	return append([]kittui.Action{act(actKnown, kittui.LevelLetter, textKeyKnown, "M"), act(actSkip, kittui.LevelLetter, textKeySkip, "s")}, sshVPNKeys()...)
 }
 
 // updatesKeys are the actions of the updates page. The letters follow the names: r, R and i belong to the standard

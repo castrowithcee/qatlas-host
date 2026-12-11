@@ -78,7 +78,7 @@ func newVPNCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.C
 		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	cmd.AddCommand(hub, newVPNMembersCommand(program, secrets), newVPNDevicesCommand(program, secrets), newVPNJoinCommand(program, secrets),
-		newVPNAnswerCommand(program), newVPNDetectCommand(program), newVPNTakeOverCommand(program, secrets))
+		newVPNAnswerCommand(program), newVPNDetectCommand(program), newVPNTakeOverCommand(program, secrets), newVPNSSHCommand(program, secrets))
 	return cmd
 }
 

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net/netip"
 	"strings"
 	"time"
 )
@@ -61,6 +62,9 @@ type Runner struct {
 	// LoginPort tells the port of the host that the SSH login of the caller came in on; Confirm needs it for a change
 	// of the SSH port only, and nil means it cannot be found.
 	LoginPort func() (int, error)
+	// LoginAddr tells the address that the SSH login of the caller came from; Confirm needs it for the closing of SSH
+	// to the outside only, and nil means it cannot be found.
+	LoginAddr func() (netip.Addr, error)
 	// Live receives the output of the commands of a plan that asks for it (Plan.Live) while they run; nil
 	// keeps the output out of sight, as for every other plan.
 	Live io.Writer

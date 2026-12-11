@@ -1,6 +1,6 @@
 ---
 title: SSH
-keywords: [SSH, härten, Schlüssel, Passwort, root, Anmeldung, bestätigen, Frist, Port, Firewall, Anbieter]
+keywords: [SSH, härten, Schlüssel, Passwort, root, Anmeldung, bestätigen, Frist, Port, Firewall, Anbieter, VPN]
 ---
 # SSH
 
@@ -26,5 +26,13 @@ Ein anderer Port als 22 hält Bots fern, die nur den Standardport probieren. {ne
 Die beiden Firewall-Schritte liegen außerhalb der 10 Minuten, weil der Helfer, der eine Änderung zurücknimmt, ufw nicht ändern kann. Wird die Änderung zurückgenommen, bleibt die Regel für den neuen Port: Schließe sie auf der Seite Firewall.
 
 Eine Firewall deines Anbieters, etwa in seinem Webpanel, liegt außerhalb dieses Hosts: qhost kann sie weder sehen noch ändern. Gib den neuen Port auch dort frei, bevor du dich darüber anmeldest, und schließe den alten Port dort danach. Wo qhost die Firewall nicht führt (es führt nur ufw), sagt die Seite es, und du öffnest und schließt die Ports in dieser Firewall selbst.
+
+## SSH von außen schließen
+
+SSH ist für alle offen, bis du es schließt, und nichts hier schließt es von selbst. Auf einem Host, der Zentrale oder Teilnehmer deines eigenen VPN ist, ufw die Firewall führt und SSH auf einem Port lauscht, zeigt die Seite den Abschnitt „SSH von außen“: offen für alle, nur über das VPN oder geschlossen und wartend auf Bestätigung. {sshvpn} („SSH nur über VPN“) fragt vorher und zeigt die genauen Befehle. qhost legt dann eine ufw-Regel an, die nur dem Netz deines VPN den SSH-Port öffnet, und entfernt die Regel, die alle hineinlässt. Offene Anmeldungen bleiben offen.
+
+Fällt das VPN aus, kann sich niemand mehr über das Netzwerk anmelden: Nur die Konsole deines Anbieters bringt dich dann wieder hinein. Deshalb wird die Änderung nach 10 Minuten zurückgenommen, wenn du sie nicht bestätigst. Öffne eine neue SSH-Anmeldung über das VPN, eine, die nach der Änderung begann, und führe dort `sudo qhost host confirm <Journal-ID>` aus, oder bestätige in der Übersicht dieser Anmeldung. Eine Anmeldung von außerhalb des VPN kann nicht bestätigen. Die Seite zeigt die Restzeit.
+
+Ist SSH geschlossen, auch solange das Schließen noch wartet, öffnet {sshvpn} („SSH für alle öffnen“) SSH jederzeit wieder für alle, ohne Frist und ohne Bestätigung. Die Firewall deines Anbieters liegt außerhalb dieses Hosts: Blockiert sie SSH, ändert nichts hier daran etwas.
 
 Details: `qhost help host-tui`, `qhost help host-admin`.

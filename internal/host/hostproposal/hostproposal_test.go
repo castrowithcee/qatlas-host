@@ -44,6 +44,9 @@ func checker(t *testing.T) Checker {
 	if err := hostchange.RegisterFirewallActions(r, hostchange.FirewallHost{}); err != nil {
 		t.Fatal(err)
 	}
+	if err := hostchange.RegisterSSHExternalActions(r, hostchange.VPNHost{Firewall: hostchange.FirewallHost{}}); err != nil {
+		t.Fatal(err)
+	}
 	debian := pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}
 	if err := hostchange.RegisterPackageActions(r, debian); err != nil {
 		t.Fatal(err)
@@ -109,6 +112,7 @@ func TestProposableActionsPass(t *testing.T) {
 		"ssh hardening":                     {hostchange.ActionSSHHarden, nil, nil},
 		"ssh port":                          {hostchange.ActionSSHPort, []string{"23456"}, nil},
 		"ssh port finish":                   {hostchange.ActionSSHPortFinish, []string{"23456"}, nil},
+		"ssh open external":                 {hostchange.ActionSSHOpenExternal, []string{"10.99.0.0/24"}, nil},
 		"firewall open":                     {hostchange.ActionFirewallOpen, []string{"8080", "tcp", "web server of the demo shop"}, nil},
 		"firewall close":                    {hostchange.ActionFirewallClose, []string{"8080", "tcp"}, nil},
 		"route add":                         {hostchange.ActionRouteAdd, []string{"app.example.org", "acme", "stack", "shop", "web", "8080"}, nil},
@@ -142,6 +146,7 @@ func TestRefusedProposals(t *testing.T) {
 	}{
 		"firewall open without a reason": {hostchange.ActionFirewallOpen, []string{"8080", "tcp"}, nil, "needs a port, a protocol"},
 		"firewall open blank reason":     {hostchange.ActionFirewallOpen, []string{"8080", "tcp", " "}, nil, "reason is required"},
+		"ssh close external":             {hostchange.ActionSSHCloseExternal, []string{"10.99.0.0/24"}, nil, "cannot be proposed"},
 		"set-admin":                      {hostchange.ActionUserSetAdmin, []string{"demo-user", "on"}, nil, "cannot be proposed"},
 		"set-password":                   {hostchange.ActionUserSetPassword, []string{"demo-user"}, nil, "cannot be proposed"},
 		"backup add target":              {hostchange.ActionBackupAddTarget, []string{"disk", "local", "path=/srv/backup"}, nil, "cannot be proposed"},
