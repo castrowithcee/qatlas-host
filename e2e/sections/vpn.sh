@@ -526,6 +526,11 @@ vpn_move() {
 
 	step 'a new host B starts; the DNS name still points to hub A, which qhost vpn hub dns says there'
 	vpn_host_start "$mv_b" qhost-e2e-new-hub "$mv_dns"
+	# Like hub A, B runs the deploy service: the firewall actions of a hub write the list of open ports into its folder
+	# /etc/qhost-deploy, which only its setup makes, and the setup needs Docker running.
+	docker exec "$mv_b" systemctl start docker >/dev/null || fail 'Docker does not start on the new host'
+	out=$(docker exec -u "$admin" "$mv_b" sudo qhost --output json deploy-service setup --confirm --yes 2>&1) ||
+		fail "the setup of the deploy service failed on the new host: $out"
 	docker exec "$mv_b" ufw --force enable >/dev/null || fail 'ufw could not be turned on on the new host'
 	vpn_addr "$mv_b"
 	mv_b_ip=$vpn_ip
