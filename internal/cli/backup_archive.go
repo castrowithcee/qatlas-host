@@ -20,7 +20,7 @@ const backupExportLong = "export runs the action backup.export as root and write
 	"qhost turns its stream into zip (a hard link becomes a symbolic link, and zip keeps no owners). The file is new:\n" +
 	"it is created with the mode 0600 and the user that ran sudo as its owner, written under a hidden temporary name in the\n" +
 	"same folder and only when complete put under its name, so an interrupted run leaves no half file. An existing file is\n" +
-	"never overwritten and no link is followed. The folder must exist. The archive holds the files of the snapshot in plain, with the\n" +
+	"never overwritten and no link is followed. The folder must exist. --path names a folder: the tool writes a single file as it is, not as an archive, and the export is refused. The archive holds the files of the snapshot in plain, with the\n" +
 	"secrets of the host in them (keys, passwords, tokens): keep it private, move it with scp, delete it when it is no longer\n" +
 	"needed. Without --confirm the command stops at the sentence with exit code 2. An agent cannot run it."
 
@@ -67,7 +67,7 @@ func newBackupExportCommand(program *cobracli.Program, secrets *redact.Redactor)
 			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupExport, args, changeRun{live: c.ErrOrStderr()})
 		},
 	}
-	cmd.Flags().StringVar(&where, "path", "", "absolute folder or file of the snapshot to export; the whole snapshot by default")
+	cmd.Flags().StringVar(&where, "path", "", "absolute folder of the snapshot to export, not a single file; the whole snapshot by default")
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
 }

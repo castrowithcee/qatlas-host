@@ -24,8 +24,8 @@ func (t Target) NativeArchive(format string) bool {
 // WriteExport creates the file dest with the mode 0600 for the owner uid (negative keeps the caller), lets produce fill
 // it and only then puts it under its name, so that a failed or interrupted run leaves nothing under it. It never
 // overwrites an existing file and follows no link at dest: the finished file is joined to its name with link(2), which
-// fails when anything, a dangling link too, is there.
-func WriteExport(dest string, uid int, produce func(w io.Writer) error) error {
+// fails when anything, a dangling link too, is there. check looks at the finished file before it gets its name (CheckFormat).
+func WriteExport(dest string, uid int, produce func(w io.Writer) error, check func(name string) error) error {
 	dir, base := filepath.Split(dest)
 	var tmp *os.File
 	var tmpName string
@@ -60,6 +60,9 @@ func WriteExport(dest string, uid int, produce func(w io.Writer) error) error {
 		}
 		return tmp.Sync()
 	}()
+	if err == nil {
+		err = check(tmpName)
+	}
 	if err != nil {
 		return err
 	}

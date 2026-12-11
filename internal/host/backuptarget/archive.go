@@ -378,3 +378,20 @@ func InspectArchive(name string, lim Limits, selected ...string) (Listing, error
 func hasControl(s string) bool {
 	return strings.ContainsFunc(s, func(r rune) bool { return r < 0x20 || r == 0x7f })
 }
+
+// CheckFormat checks that the file is an archive of the format and has a readable first entry. restic dumps the content
+// of a file as it is, not as an archive, when the path names a file; this tells such an export from an archive.
+func CheckFormat(name, format string) error {
+	src, got, closeFn, err := openArchive(name)
+	if err != nil {
+		return err
+	}
+	defer closeFn()
+	if got != format {
+		return fmt.Errorf("the tool wrote no %s archive; export a folder, not a single file", format)
+	}
+	if _, _, err := src.Next(); err != nil && !errors.Is(err, io.EOF) {
+		return fmt.Errorf("the tool wrote no %s archive (%v); export a folder, not a single file", format, err)
+	}
+	return nil
+}

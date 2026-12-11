@@ -58,7 +58,7 @@ var backupArchiveTexts = map[kittui.TextID][2]string{
 	textFieldBkxFile: {"File to write", "Zu schreibende Datei"},
 	textHintBkxFile:  {"absolute path ending in .tar or .zip, not there yet", "absoluter Pfad mit Endung .tar oder .zip, noch nicht vorhanden"},
 	textFieldBkxPath: {"Path in the snapshot", "Pfad im Stand"},
-	textHintBkxPath:  {"empty exports all of the snapshot", "leer exportiert den ganzen Stand"},
+	textHintBkxPath:  {"a folder; empty exports all of the snapshot", "ein Ordner; leer exportiert den ganzen Stand"},
 	textLeadBkImport: {
 		"Name a tar or zip file on this host. You bring the file yourself, for example with scp. qhost checks all of it and shows what it holds before anything is restored; " +
 			"a name that leads out of its folder, a device, a compressed archive or more data than the disk takes is refused.",

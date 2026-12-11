@@ -148,12 +148,14 @@ func runBackupExportStep(c Command) error {
 		return bad
 	}
 	file, produce := c.Argv[3], Command{Argv: c.Argv[4:]}
-	if _, err := exportFormat(file); err != nil || checkArchiveFile(file) != nil {
+	format, err := exportFormat(file)
+	if err != nil || checkArchiveFile(file) != nil {
 		return bad
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), exportTimeout)
 	defer cancel()
-	return backuptarget.WriteExport(file, uid, func(w io.Writer) error { return runExportTool(ctx, produce, c.Argv[2] == exportTarToZip, w) })
+	return backuptarget.WriteExport(file, uid, func(w io.Writer) error { return runExportTool(ctx, produce, c.Argv[2] == exportTarToZip, w) },
+		func(name string) error { return backuptarget.CheckFormat(name, format) })
 }
 
 func runExportTool(ctx context.Context, produce Command, toZip bool, w io.Writer) error {

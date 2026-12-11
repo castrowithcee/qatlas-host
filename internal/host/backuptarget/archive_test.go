@@ -274,7 +274,7 @@ func TestInspectListsEntriesAndUnmatchedPaths(t *testing.T) {
 func TestWriteExportCreatesAPrivateFileOnceAndNeverOverwrites(t *testing.T) {
 	dir := t.TempDir()
 	dest := filepath.Join(dir, "out.tar")
-	if err := WriteExport(dest, os.Getuid(), func(w io.Writer) error { _, err := io.WriteString(w, "data"); return err }); err != nil {
+	if err := WriteExport(dest, os.Getuid(), func(w io.Writer) error { _, err := io.WriteString(w, "data"); return err }, noCheck); err != nil {
 		t.Fatal(err)
 	}
 	info, err := os.Stat(dest)
@@ -284,7 +284,7 @@ func TestWriteExportCreatesAPrivateFileOnceAndNeverOverwrites(t *testing.T) {
 	if left, _ := os.ReadDir(dir); len(left) != 1 {
 		t.Errorf("a temporary file stays: %v", left)
 	}
-	if err := WriteExport(dest, -1, func(io.Writer) error { return nil }); err == nil {
+	if err := WriteExport(dest, -1, func(io.Writer) error { return nil }, noCheck); err == nil {
 		t.Error("overwrote the file")
 	}
 	if b, _ := os.ReadFile(dest); string(b) != "data" {
@@ -299,7 +299,7 @@ func TestWriteExportFollowsNoLinkAtTheName(t *testing.T) {
 	if err := os.Symlink(victim, dest); err != nil {
 		t.Fatal(err)
 	}
-	if err := WriteExport(dest, -1, func(w io.Writer) error { _, err := io.WriteString(w, "x"); return err }); err == nil {
+	if err := WriteExport(dest, -1, func(w io.Writer) error { _, err := io.WriteString(w, "x"); return err }, noCheck); err == nil {
 		t.Error("wrote through a link")
 	}
 	if _, err := os.Lstat(victim); err == nil {
@@ -312,7 +312,7 @@ func TestWriteExportLeavesNothingAfterAFailure(t *testing.T) {
 	err := WriteExport(filepath.Join(dir, "out.zip"), -1, func(w io.Writer) error {
 		_, _ = io.WriteString(w, "half")
 		return errors.New("tool failed")
-	})
+	}, noCheck)
 	if err == nil {
 		t.Fatal("no error")
 	}
@@ -357,5 +357,29 @@ func TestInspectRefusesAnEntryBelowALink(t *testing.T) {
 	name := writeFile(t, tarBytes(t, item{name: "l", typ: tar.TypeSymlink, link: "/etc"}, item{name: "l/passwd", mode: 0o644, data: "x"}))
 	if _, err := InspectArchive(name, bigLimits); err == nil {
 		t.Error("accepted")
+	}
+}
+
+func noCheck(string) error { return nil }
+
+func TestWriteExportRefusesAFileThatIsNoArchiveOfTheFormat(t *testing.T) {
+	dir := t.TempDir()
+	dest := filepath.Join(dir, "out.tar")
+	raw := func(w io.Writer) error {
+		_, err := io.WriteString(w, strings.Repeat("the content of a single file, not an archive ", 40))
+		return err
+	}
+	if err := WriteExport(dest, -1, raw, func(n string) error { return CheckFormat(n, FormatTar) }); err == nil {
+		t.Error("the content of a file was taken for a tar archive")
+	}
+	if left, _ := os.ReadDir(dir); len(left) != 0 {
+		t.Errorf("left %v", left)
+	}
+	good := tarBytes(t, item{name: "a", mode: 0o644, data: "x"})
+	if err := WriteExport(dest, -1, func(w io.Writer) error { _, err := w.Write(good); return err }, func(n string) error { return CheckFormat(n, FormatTar) }); err != nil {
+		t.Error(err)
+	}
+	if err := CheckFormat(dest, FormatZip); err == nil {
+		t.Error("a tar archive passed as zip")
 	}
 }
