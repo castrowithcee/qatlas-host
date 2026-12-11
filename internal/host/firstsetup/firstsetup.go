@@ -272,13 +272,21 @@ func (s State) Plan(in Input) ([]Action, error) {
 		out = acts
 	}
 	if !s.Done(StepHarden) {
-		out = append(out, Action{Step: StepHarden, ID: hostchange.ActionSSHHarden, FromAdmin: true})
+		out = append(out, hardenAction())
 	}
 	if !s.Done(StepRoot) {
-		out = append(out, Action{Step: StepRoot, ID: hostchange.ActionUserLock, Args: []string{"root"}})
+		out = append(out, lockRootAction())
 	}
 	port, err := s.portActions(in.Port)
 	return append(out, port...), err
+}
+
+func hardenAction() Action {
+	return Action{Step: StepHarden, ID: hostchange.ActionSSHHarden, FromAdmin: true}
+}
+
+func lockRootAction() Action {
+	return Action{Step: StepRoot, ID: hostchange.ActionUserLock, Args: []string{"root"}}
 }
 
 func (s State) adminActions(in Input) ([]Action, error) {
