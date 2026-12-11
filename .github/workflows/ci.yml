@@ -82,7 +82,7 @@ jobs:
             sections: old-release
             paths: '^(packaging/|internal/(formatnum|deploysetup|hostservice|uninstall|release|releasegate|heavy|schedule)/|internal/cli/(self(update|migrate)|heavy)|e2e/lib/host\.sh$|e2e/sections/(old-release|selfupdate|uninstall)\.sh$)'
           - part: tui
-            sections: tui-sudo access host-key host-tui host-resources backups
+            sections: tui-sudo access host-key host-tui host-resources backups backup-archive
             paths: '^(internal/tui/|e2e/|go\.mod$)'
           - part: first-setup
             sections: first-setup
