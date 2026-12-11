@@ -220,3 +220,50 @@ func TestReadRoutes(t *testing.T) {
 }
 
 func writeFile(path, content string) error { return os.WriteFile(path, []byte(content), 0o644) }
+
+func TestCheckNameSaysWhereANamePoints(t *testing.T) {
+	s := fakeSources(t, "")
+	s.Resolver = fakeResolver{"ip4 here.example.org": {netip.MustParseAddr("192.0.2.10")}, "ip4 away.example.org": {netip.MustParseAddr("192.0.2.77")}}
+	for name, want := range map[string]Verdict{"here.example.org": VerdictHere, "away.example.org": VerdictElsewhere, "none.example.org": VerdictUnknown} {
+		n, err := s.CheckName(context.Background(), name)
+		if err != nil || n.Verdict() != want {
+			t.Errorf("%s: %+v %v", name, n, err)
+		}
+	}
+	away, _ := s.CheckName(context.Background(), "away.example.org")
+	if !strings.Contains(away.Text(), "192.0.2.77") || !strings.Contains(away.Hint(), PublicOnCommand) {
+		t.Errorf("text %q hint %q", away.Text(), away.Hint())
+	}
+	here, _ := s.CheckName(context.Background(), "here.example.org")
+	if here.Hint() != "" {
+		t.Errorf("a name that points here needs no hint: %q", here.Hint())
+	}
+	s.Resolver = failingResolver{}
+	if n, _ := s.CheckName(context.Background(), "x.example.org"); n.Verdict() != VerdictUnknown || !strings.Contains(n.Text(), "failed") {
+		t.Errorf("failed lookup: %+v", n)
+	}
+}
+
+type failingResolver struct{}
+
+func (failingResolver) LookupNetIP(context.Context, string, string) ([]netip.Addr, error) {
+	return nil, errors.New("server failure")
+}
+
+func TestCheckNameUsesThePublicAddressOnlyWhenTurnedOn(t *testing.T) {
+	s := fakeSources(t, "") // the Fetch of the fake fails the test when it is called
+	s.Resolver = fakeResolver{"ip4 nat.example.org": {netip.MustParseAddr("203.0.113.5")}}
+	if n, err := s.CheckName(context.Background(), "nat.example.org"); err != nil || n.Verdict() != VerdictElsewhere || n.Public.Enabled {
+		t.Fatalf("lookup off: %+v %v", n, err)
+	}
+	s = fakeSources(t, `{"format":1,"public_lookup":true}`)
+	s.Resolver = fakeResolver{"ip4 nat.example.org": {netip.MustParseAddr("203.0.113.5")}}
+	s.Fetch = func(context.Context, string) ([]byte, error) { return []byte("203.0.113.5"), nil }
+	if n, _ := s.CheckName(context.Background(), "nat.example.org"); n.Verdict() != VerdictHere || n.Hint() != "" {
+		t.Errorf("lookup on: %+v", n)
+	}
+	s.Fetch = func(context.Context, string) ([]byte, error) { return nil, errors.New("offline") }
+	if n, _ := s.CheckName(context.Background(), "nat.example.org"); n.Verdict() != VerdictElsewhere || !strings.Contains(n.Hint(), "offline") {
+		t.Errorf("lookup failing: %+v", n)
+	}
+}

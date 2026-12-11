@@ -53,13 +53,15 @@ func (SystemExecutor) RunLive(ctx context.Context, c Command, w io.Writer) error
 }
 
 // runSystemBuiltin runs a built-in step on the host; the reader steps of CrowdSec need the context for the vault, and
-// the step of the devices returns output.
+// the steps of the devices and of the move of the hub return output.
 func runSystemBuiltin(ctx context.Context, c Command) ([]byte, error) {
 	switch c.Argv[0] {
 	case stepCrowdSecReaderAdd, stepCrowdSecReaderDelete:
 		return nil, runCrowdSecStep(ctx, c)
 	case stepVPNDevice:
 		return runVPNDeviceStep(c)
+	case stepVPNMove:
+		return runVPNMoveStep(c)
 	}
 	return nil, runBuiltin(c, systemAccount)
 }

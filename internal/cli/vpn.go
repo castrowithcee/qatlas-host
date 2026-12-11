@@ -62,12 +62,14 @@ func init() {
 func newVPNCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	hub := &cobra.Command{
 		Use:   "hub",
-		Short: "Make this host the hub of your own WireGuard network, show it or remove it",
+		Short: "Make this host the hub of your own WireGuard network, show it, move it to another host or remove it",
 		Long: "The hub is the host that the devices and hosts of your own WireGuard network connect to, reachable by a DNS name.\n" +
-			"show reads its state without root; setup and remove change the host as root. See 'qhost help vpn-hub'.",
+			"show and dns read without root; setup, remove, export and import change the host as root. export and import move the hub to another\n" +
+			"host without touching its members and devices. See 'qhost help vpn-hub'.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
-	hub.AddCommand(newVPNHubSetupCommand(program, secrets), newVPNHubShowCommand(program), newVPNHubRemoveCommand(program, secrets))
+	hub.AddCommand(newVPNHubSetupCommand(program, secrets), newVPNHubShowCommand(program), newVPNHubRemoveCommand(program, secrets),
+		newVPNHubExportCommand(program, secrets), newVPNHubImportCommand(program, secrets), newVPNHubDNSCommand(program))
 	cmd := &cobra.Command{
 		Use:   "vpn",
 		Short: "Your own WireGuard network: its hub, the hosts that join it, your devices and the VPNs that are there",
@@ -80,6 +82,10 @@ func newVPNCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.C
 	cmd.AddCommand(hub, newVPNMembersCommand(program, secrets), newVPNDevicesCommand(program, secrets), newVPNJoinCommand(program, secrets),
 		newVPNAnswerCommand(program), newVPNDetectCommand(program), newVPNTakeOverCommand(program, secrets))
 	return cmd
+}
+
+func wireGuardRecipe() []string {
+	return []string{hostchange.ActionRecipeInstall, recipes.WireGuardRecipeName}
 }
 
 func newVPNHubSetupCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
@@ -110,12 +116,8 @@ func newVPNHubSetupCommand(program *cobracli.Program, secrets *redact.Redactor) 
 				return usageFailure(err.Error(), "Give a DNS name such as vpn.example.org, a private network such as "+vpnhub.DefaultNetwork+" and a port from 1 to 65535.")
 			}
 			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			if !vpnEnv.wireGuardInstalled() {
-				recipe := []string{hostchange.ActionRecipeInstall, recipes.WireGuardRecipeName}
-				// An unconfirmed run shows the plan and ends with the missing confirmation; go on to show the next plan then.
-				if err := applyChange(c, program, secrets, recipe, 0, unconfirmed); err != nil && (unconfirmed == nil || !errors.Is(err, unconfirmed)) {
-					return err
-				}
+			if err := ensureWireGuard(c, program, secrets, unconfirmed); err != nil {
+				return err
 			}
 			return applyChange(c, program, secrets, append([]string{hostchange.ActionVPNHubSetup}, hostchange.VPNHubSetupArgs(s)...), 0, unconfirmed)
 		},
@@ -134,7 +136,8 @@ func newVPNHubRemoveCommand(program *cobracli.Program, secrets *redact.Redactor)
 		Long: "Runs the action vpn.hub-remove as root: stops and turns off " + vpnhub.Unit + ", deletes the ufw forwarding rule, closes the\n" +
 			"port in ufw (unless a rule opened it before the hub was taken over) and deletes " + vpnhub.SysctlPath + ", " + vpnhub.ConfigPath + " (with the private key of the hub) and " + vpnhub.StatePath + ".\n" +
 			"Forwarding of IPv4 stays on and WireGuard stays installed. Members can no longer connect, and a new hub makes a new key that\n" +
-			"every member has to learn. It cannot be undone. Without --confirm it shows the sentence and the commands and exits with code 2.",
+			"every member has to learn. It cannot be undone. To move the hub, remove the old one only after 'qhost vpn hub import' ran on the new host and\n" +
+			"'qhost vpn hub dns' there says the name points to it. Without --confirm it shows the sentence and the commands and exits with code 2.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := requireRoot("vpn hub remove"); err != nil {
