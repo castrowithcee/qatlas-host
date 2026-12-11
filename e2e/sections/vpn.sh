@@ -772,6 +772,10 @@ vpn_ssh_close() {
 	vs_id=$(printf '%s' "$out" | jq -r '.journal_id // empty')
 	vs_until=$(date -d "$(printf '%s' "$out" | jq -r '.revert_at // empty')" +%s) || fail "vpn ssh close reports no deadline: $out"
 	[ -n "$vs_id" ] || fail "vpn ssh close reports no journal entry: $out"
+	# qhost reads the start of a login from the boot time in whole seconds, so a login in the second of the change may
+	# count as older than the change; the login waits until that second is over.
+	vs_closed=$(date +%s)
+	wait_for 'the second of the closing to pass' 5 vpn_ssh_past $((vs_closed + 2))
 	out=$(vpn_ssh_login "$vs_dev" "$vs_hub" "sudo qhost --output json host confirm $vs_id") || fail "the confirmation in a new SSH login over the VPN failed: $out"
 	printf '%s' "$out" | tr -d ' \r\n' | grep -q "\"journal_id\":\"$vs_id\"" || fail "the confirmation does not name $vs_id: $out"
 	wait_for 'the deadline of the closing to pass' 90 vpn_ssh_past $((vs_until + 10))
