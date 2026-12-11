@@ -7,6 +7,7 @@ var softwareShortHelp = map[string]string{
 - list, show and bans read the host live and change nothing (bans lists the addresses fail2ban and CrowdSec block); only root and the administrators of the group qhost may use them.
 - install, configure, remove, take-over and unban change the host as root. Each shows the sentence and the exact commands first and changes nothing without --confirm (exit code 2).
 - A tool that is already there stays as it is until you take it over; remove deletes only the packages qhost installed.
+- install web-host proxy=<traefik|caddy> sets up Docker, that reverse proxy and fail2ban in this order, each as its own change: tools that are there are taken over, and if a step stops, the steps before it stay.
 - Every change is a journal entry that sudo qhost host undo takes back. A secret setting cannot be given on the command line yet. See 'qhost help software-recipes'.
 
 Example:
