@@ -77,10 +77,18 @@ func (m *Model) canRemove(r recipeRow) bool {
 type recipeForm struct {
 	name string
 	act  recipeAct
+	// collection says name is a collection, which only install and its form belong to.
+	collection bool
 }
 
 // recipeHints are the keys of the actions that apply to the recipe marked or open.
 func (m *Model) recipeHints() []kittui.Hint {
+	if c, ok := m.selectedCollection(); ok {
+		if m.canInstallCollection(c) {
+			return []kittui.Hint{{Action: actRecipeInstall, Label: textKeyRcpInstall, Priority: 3}}
+		}
+		return nil
+	}
 	r, ok := m.selectedRecipe()
 	if !ok {
 		return nil
@@ -96,6 +104,12 @@ func (m *Model) recipeHints() []kittui.Hint {
 
 // softwareAction is the key of an action in the area; handled is false where it does not apply.
 func (m *Model) softwareAction(id kittui.ActionID) (tea.Cmd, bool) {
+	if c, ok := m.selectedCollection(); ok {
+		if id != actRecipeInstall || !m.canInstallCollection(c) {
+			return nil, false
+		}
+		return m.collectionInstall(c), true
+	}
 	r, ok := m.selectedRecipe()
 	i := slices.IndexFunc(recipeActs, func(a recipeAct) bool { return a.key == id })
 	if !ok || i < 0 || !recipeActs[i].applies(m, r) {
@@ -158,6 +172,9 @@ func (m *Model) storedOrDefault(r recipeRow, s recipe.Setting) string {
 
 // submitRecipe checks the values as the root command does and asks for the change.
 func (m *Model) submitRecipe(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.rcp.collection {
+		return m.submitCollection(f, v)
+	}
 	t := m.text
 	r, ok := m.recipeNamed(f.rcp.name)
 	if !ok {

@@ -49,6 +49,7 @@ traefik-routes scenario_traefik_routes
 traefik-routes scenario_proxy_switch
 traefik-routes scenario_traefik_labels
 fail2ban       scenario_fail2ban
+web-host       scenario_web_host
 crowdsec       scenario_crowdsec
 vpn            scenario_vpn_takeover
 vpn            scenario_vpn_hub
@@ -166,6 +167,7 @@ docker         install
 docker-stack   install
 traefik-routes install
 fail2ban       install
+web-host       install
 crowdsec       install
 vpn            install
 instance       install
