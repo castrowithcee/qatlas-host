@@ -124,7 +124,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actBackupCheck: {onBackups}, actBackupShowKey: {onBackups},
 	// Switching the regular backup on and off and running it act on its page only.
 	actBackupOn: {onBackupRegular}, actBackupOff: {onBackupRegular}, actBackupNow: {onBackupRegular}, actBackupAdopt: {onBackupRegular},
-	actBackupBrowse: {onBackupRegular}, actBackupRestore: {onBackupRegular}, actBackupRestoreStack: {onBackupRegular},
+	actBackupBrowse: {onBackupRegular}, actBackupRestore: {onBackupRegular}, actBackupRestoreStack: {onBackupRegular}, actBackupExport: {onBackupRegular}, actBackupImport: {onBackupRegular},
 	// The recipe actions act on Software only.
 	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware},
 	// The fix and accept actions act on Security > Assessment only.

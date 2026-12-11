@@ -170,4 +170,44 @@ Examples:
 
 Example:
   sudo qhost backup restore-stack offsite 1a2b3c4d shop --confirm`,
+
+	"backup export": `export writes a snapshot, or a folder of it, as a tar or zip archive file on this host.
+
+- The suffix of the file chooses the format: .tar or .zip. borg writes tar only; qhost makes the zip from its stream (hard links become symbolic links, zip keeps no owners).
+- The file is new: mode 0600, owned by the user behind sudo, put under its name only when complete. An existing file is never overwritten and no link is followed.
+- The archive holds the secrets of the host in plain (keys, passwords, tokens). Keep it private and delete it when it is no longer needed.
+- Without --confirm nothing happens (exit code 2). An agent cannot run it.
+
+Examples:
+  sudo qhost backup export offsite 1a2b3c4d /srv/exports/host.tar --confirm
+  sudo qhost backup export offsite 1a2b3c4d /srv/exports/app.zip --path /srv/app --confirm`,
+
+	"backup archive": `archive checks an archive file (tar or zip) and lists what it holds, without unpacking it.
+
+- It shows path, kind, size, mode and owner of each entry, and refuses what an import would refuse: a name with .., a device, a pipe, a compressed archive, too many entries or more data than fits on the disk.
+- With paths, it also says which of them the archive does not hold.
+- It needs no root, only the right to read the file.
+
+Example:
+  qhost backup archive /srv/exports/host.tar /etc/hosts`,
+
+	"backup import": `import brings files and folders of an archive file (tar or zip) back, to their old place or into a folder.
+
+- Look at the archive with 'qhost backup archive' first; name the paths as it lists them. With --to <folder> each lands below it with its full path; the path / takes the whole archive into the folder.
+- The archive is not trusted: it is checked, then unpacked into a private folder (0700, root), where nothing may lie outside it. setuid and setgid bits are dropped. Only then is it copied over what exists.
+- A tar archive keeps owner and mode; a zip archive has no owners, so its files belong to root.
+- The sentence names every path that is overwritten; without --confirm nothing happens (exit code 2). Overwritten files are not kept. An agent cannot run it.
+
+Examples:
+  sudo qhost backup import /srv/exports/host.tar /etc/hosts --confirm
+  sudo qhost backup import /srv/exports/host.zip / --to /srv/restored --confirm`,
+
+	"backup import-stack": `import-stack brings a stack of the system engine back from an archive file (tar or zip).
+
+- It works like restore-stack: the deploy service names the folders, volumes and databases, the archive is checked and unpacked into a private folder first, and only then does the stack stop and get its data and dumps back.
+- The archive must hold those paths with their full paths, as an export of a whole snapshot does.
+- If a step after the stop fails, the stack stays stopped. The replaced data is not kept. An agent cannot run it.
+
+Example:
+  sudo qhost backup import-stack /srv/exports/host.tar shop --confirm`,
 }

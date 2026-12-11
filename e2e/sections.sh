@@ -95,6 +95,7 @@ backups        scenario_backup_adopt
 backups        scenario_backup_regular
 backups        scenario_backup_dumps
 backups        scenario_backup_borg
+backup-archive scenario_backup_archive
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates
@@ -173,6 +174,7 @@ proxy-network  deploy
 access         deploy
 tui-sudo       deploy
 backups        install
+backup-archive backups
 heal           deploy
 update         deploy
 window         update
