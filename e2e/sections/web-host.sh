@@ -1,6 +1,7 @@
 #!/bin/sh
 # Section web-host: the collection Web host, set up on a simulated host without Docker (the base image debian-nodocker,
-# started here beside the first one, with the package source of Docker served as in the section docker). A bad answer
+# started here beside the first one, with the package source of Docker served as in the section docker and the local
+# package source of the image for fail2ban). A bad answer
 # (proxy=nginx) and a call without --confirm change nothing: no Docker, no stack, no state. Then one call, qhost software
 # install web-host proxy=caddy --enable-deploy --confirm, installs Docker CE, sets up the deploy service and the Caddy stack
 # and installs fail2ban, as three changes of their own in this order: the journal lists recipe.install for each, Docker
@@ -33,6 +34,8 @@ scenario_web_host() {
 	main_host=$host
 	docker_nodocker_start
 	trap 'wh_diagnose' EXIT
+	# The image without Docker has no package source but that of Docker; fail2ban comes from the local one, as in the section fail2ban.
+	packages_provide_updates || fail 'cannot set up the local package source on the host without Docker'
 	[ "$(software_status docker)" = missing ] || fail "software list shows $(software_status docker) for Docker on the host without Docker, want missing"
 
 	step 'a bad answer and a call without --confirm change nothing, and the plan names every step'
