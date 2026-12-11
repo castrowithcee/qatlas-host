@@ -369,3 +369,34 @@ func TestLoginAddrIsTheClientAddressOfTheConnection(t *testing.T) {
 		}
 	}
 }
+
+func TestSSHExternalStateFollowsTheRules(t *testing.T) {
+	f := newSSHExtFixture(t)
+	h := VPNHost{Firewall: f.w.host()}
+	if got, network := h.SSHExternalState(t.Context()); got != SSHExternalEveryone || network != vpnNet {
+		t.Fatalf("open host: %q %q", got, network)
+	}
+	f.apply(t, ActionSSHCloseExternal)
+	if got, _ := h.SSHExternalState(t.Context()); got != SSHExternalVPN {
+		t.Fatalf("closed host: %q", got)
+	}
+	f.apply(t, ActionSSHOpenExternal)
+	if got, _ := h.SSHExternalState(t.Context()); got != SSHExternalEveryone {
+		t.Fatalf("opened again: %q", got)
+	}
+}
+
+func TestSSHCloseTrialIsTheClosingThatStillWaits(t *testing.T) {
+	at := time.Date(2030, 1, 2, 3, 0, 0, 0, time.UTC)
+	entries := []Entry{
+		{ID: "a", Action: ActionSSHCloseExternal, Result: ResultApplied, RevertAt: at, ConfirmedAt: at},
+		{ID: "b", Action: ActionSSHPort, Result: ResultApplied, RevertAt: at},
+		{ID: "c", Action: ActionSSHCloseExternal, Result: ResultApplied, RevertAt: at},
+	}
+	if e, ok := SSHCloseTrial(entries); !ok || e.ID != "c" {
+		t.Fatalf("got %+v %v", e, ok)
+	}
+	if _, ok := SSHCloseTrial(entries[:2]); ok {
+		t.Fatal("a confirmed closing or another action waits")
+	}
+}
