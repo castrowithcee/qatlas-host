@@ -96,6 +96,8 @@ func RegisterVPNActions(r *Registry, h VPNHost) error {
 		{ID: ActionVPNMemberRemove, Plan: h.planMemberRemove, Inverse: h.inverse}, {ID: ActionVPNJoin, Plan: h.planJoin, Inverse: h.inverse},
 		{ID: ActionVPNDeviceAdd, Plan: h.planDeviceAdd, Inverse: h.inverse},
 		{ID: ActionVPNTakeOver, Plan: h.planTakeOver, Inverse: h.inverse},
+		{ID: ActionVPNHubExport, WantsSecret: true, Plan: h.planExport},
+		{ID: ActionVPNHubImport, WantsSecret: true, PreviewSecret: previewMoveInput, Plan: h.planImport, Inverse: h.inverse},
 	} {
 		if err := r.Register(d); err != nil {
 			return err
@@ -119,22 +121,14 @@ func (h VPNHost) planSetup(args []string, _ []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
-	sysctl, err := planFileWriteWith(FileArgs(vpnPath(vpnhub.SysctlPath)), []byte(vpnhub.SysctlContent), captureFile)
-	if err != nil {
-		return Plan{}, err
-	}
 	stateFile, err := planFileWriteWith(FileArgs(h.statePath()), state, captureFile)
 	if err != nil {
 		return Plan{}, err
 	}
-	port := h.Firewall.ufwPortPlan(true, &firewallState{Port: s.Port, Protocol: "udp", Reason: vpnhub.FirewallReason})
-	svc, err := h.serviceUpPart()
+	config := h.configPart([]string{stepVPNHub, "config-write", s.HubAddress().String(), fmt.Sprint(s.Port)}, s.Network)
+	parts, err := h.hubParts(s, config, stateFile, false)
 	if err != nil {
 		return Plan{}, err
-	}
-	parts := []recipePart{
-		{vpnPartConfig, h.configPart([]string{stepVPNHub, "config-write", s.HubAddress().String(), fmt.Sprint(s.Port)}, s.Network)}, {vpnPartSysctl, sysctl}, {vpnPartForward, h.forwardPart()},
-		{vpnPartRoute, h.routePart(s.Network, true)}, {vpnPartPort, port}, {vpnPartService, svc}, {vpnPartState, stateFile},
 	}
 	sentence := fmt.Sprintf("Make this host the hub of your own WireGuard network, reachable as %s. qhost makes the private key of the hub "+
 		"on this host with wg genkey and keeps it only in %s (root only); it is never shown, journaled or logged. It turns on forwarding "+
@@ -145,6 +139,25 @@ func (h VPNHost) planSetup(args []string, _ []byte) (Plan, error) {
 		s.DNSName, vpnhub.ConfigPath, vpnhub.SysctlPath, s.Network, s.Port, vpnhub.FirewallReason, vpnhub.Interface, vpnhub.Unit,
 		vpnhub.StatePath, s.HubAddress().Addr())
 	return composePlan(sentence, nil, parts), nil
+}
+
+// hubParts are the parts of a new hub around the part that makes its configuration with the key and the part that records
+// it: forwarding, the ufw rule inside the network, with internet the one to the outside, the port and the unit.
+func (h VPNHost) hubParts(s vpnhub.Settings, config, state Plan, internet bool) ([]recipePart, error) {
+	sysctl, err := planFileWriteWith(FileArgs(vpnPath(vpnhub.SysctlPath)), []byte(vpnhub.SysctlContent), captureFile)
+	if err != nil {
+		return nil, err
+	}
+	svc, err := h.serviceUpPart()
+	if err != nil {
+		return nil, err
+	}
+	port := h.Firewall.ufwPortPlan(true, &firewallState{Port: s.Port, Protocol: "udp", Reason: vpnhub.FirewallReason})
+	parts := []recipePart{{vpnPartConfig, config}, {vpnPartSysctl, sysctl}, {vpnPartForward, h.forwardPart()}, {vpnPartRoute, h.routePart(s.Network, true)}}
+	if internet {
+		parts = append(parts, recipePart{vpnPartInternetRoute, h.ufwRoutePart(s.Network, true, true)})
+	}
+	return append(parts, recipePart{vpnPartPort, port}, recipePart{vpnPartService, svc}, recipePart{vpnPartState, state}), nil
 }
 
 // configPart makes the key and the configuration with the built-in step argv, of a hub or of a member. It refuses

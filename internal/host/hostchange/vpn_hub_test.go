@@ -70,6 +70,8 @@ func (w *vpnWorld) runOther(ctx context.Context, c Command) ([]byte, error) {
 	switch {
 	case c.Builtin && c.Argv[0] == stepVPNMember:
 		return nil, runVPNMemberStep(c)
+	case c.Builtin && c.Argv[0] == stepVPNMove:
+		return runVPNMoveStep(c)
 	case c.Builtin && c.Argv[0] == stepVPNDevice:
 		return runVPNDeviceStep(c)
 	case c.Argv[0] == "systemctl":
