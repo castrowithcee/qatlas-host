@@ -35,6 +35,16 @@
 # needs the rules: ufw status shows the route rule with its comment and iptables the MASQUERADE rule for the network, and
 # both are gone with the last such device. The list shows all as devices, and removing a device cuts it off. The devices
 # run only for this section.
+# Last, while the hub runs, it moves to a new host: a device C joins hub A, sudo qhost vpn hub export on A writes the
+# moving package as a new file of the admin (0600) without the key in plain (the password comes through --stdin from a
+# file, and script gives the call the terminal that --stdin needs), and a third host B of the same image refuses a wrong
+# password without a change and, with the right one, sudo qhost vpn hub import makes it the hub: wg-quick@qhost0 runs, ufw
+# opens the port for WireGuard, the configuration (root, 0600) holds the key of A, the device is a peer, and the key stands
+# nowhere else. The DNS name still points to A, so qhost vpn hub dns on B says elsewhere; after the entry in /etc/hosts of B
+# names B it says here. C names B in its /etc/hosts too. wg-quick resolves the endpoint only when its interface comes up, so
+# C restarts the interface (wg-quick down and up) to resolve again, as an app would at its next connect; its configuration
+# file stays as it was, and B shows a handshake with C. Then sudo qhost vpn hub remove takes A out of service, its key is
+# gone, and C still reaches the hub. B and C run only for this section.
 # Debian only: the recipe wireguard is apt only.
 # Needs install: the host service, the release, the journal of the host changes and /etc/qhost-deploy of the deploy
 # service, where the firewall actions keep the list of open ports, and the release the second host installs. ufw is
@@ -88,24 +98,35 @@ vpn_key_leak() {
 		journalctl --no-pager -o cat 2>/dev/null | grep -qF -e "$1"' sh "$2"
 }
 
+# vpn_addr sets vpn_ip to the address of the container $1 on the test network.
+vpn_addr() {
+	vpn_ip=$(docker inspect -f "{{(index .NetworkSettings.Networks \"$net\").IPAddress}}" "$1") && [ -n "$vpn_ip" ] || fail "cannot read the address of $1 on the test network"
+}
+
+# vpn_host_start starts the container $1 as a second host of the same image (hostname $2), installs qhost on it and lets it
+# find the DNS name $3 of the hub through /etc/hosts as the address of the hub. It has no wireguard-tools yet.
+vpn_host_start() {
+	docker run -d --name "$1" --label "$label" --hostname "$2" --network "$net" \
+		--privileged --cgroupns=private --tmpfs /run --tmpfs /run/lock $(host_limits) "$(host_image)" >/dev/null || fail "cannot start the host $1"
+	wait_for "the host $1 to boot" 90 docker exec "$1" sh -c 'systemctl is-system-running | grep -qE "^(running|degraded)$"'
+	docker exec "$1" systemctl stop docker.socket docker containerd >/dev/null 2>&1 || true
+	docker cp "$work/ctx/certs/ca.crt" "$1:$ca_dir/$prefix-ca.crt" && docker exec "$1" $ca_update >/dev/null || fail "cannot trust the test CA on the host $1"
+	docker exec -u "$admin" "$1" sh -ec 'curl -fsSL -o /tmp/install.sh https://github.com/castrowithcee/qatlas-host/releases/latest/download/install.sh &&
+		sudo sh /tmp/install.sh && rm -f /tmp/install.sh' >/dev/null 2>&1 || fail "the installer failed on the host $1"
+	wait_for "the host service of $1 to serve" 30 docker exec "$1" sh -c 'qhost --output json status | grep -q "\"host_service\": *\"running\""'
+	vpn_addr "$host"
+	docker exec "$1" sh -c "echo '$vpn_ip $3' >>/etc/hosts" || fail "cannot name the hub on the host $1"
+	(host=$1; [ -z "$(package_version wireguard-tools)" ]) || fail "wireguard-tools is installed on the host $1 before the section"
+	(host=$1; packages_provide_updates) || fail "cannot refresh the local package source of the host $1"
+}
+
 # vpn_members runs the steps of the second host while the hub runs; see the head.
 vpn_members() {
 	vm=$prefix-vpn-member vm_name=e2e-member vm_dns=vpn.example.org
 	(umask 077 && : >"$work/vpn-seen")
 
 	step 'a second host of the same image starts and finds the DNS name of the hub through its /etc/hosts'
-	docker run -d --name "$vm" --label "$label" --hostname qhost-e2e-member --network "$net" \
-		--privileged --cgroupns=private --tmpfs /run --tmpfs /run/lock $(host_limits) "$(host_image)" >/dev/null || fail 'cannot start the second host'
-	wait_for 'the second host to boot' 90 docker exec "$vm" sh -c 'systemctl is-system-running | grep -qE "^(running|degraded)$"'
-	docker exec "$vm" systemctl stop docker.socket docker containerd >/dev/null 2>&1 || true
-	docker cp "$work/ctx/certs/ca.crt" "$vm:$ca_dir/$prefix-ca.crt" && docker exec "$vm" $ca_update >/dev/null || fail 'cannot trust the test CA on the second host'
-	docker exec -u "$admin" "$vm" sh -ec 'curl -fsSL -o /tmp/install.sh https://github.com/castrowithcee/qatlas-host/releases/latest/download/install.sh &&
-		sudo sh /tmp/install.sh && rm -f /tmp/install.sh' >/dev/null 2>&1 || fail 'the installer failed on the second host'
-	wait_for 'the host service of the second host to serve' 30 docker exec "$vm" sh -c 'qhost --output json status | grep -q "\"host_service\": *\"running\""'
-	hub_ip=$(docker inspect -f "{{(index .NetworkSettings.Networks \"$net\").IPAddress}}" "$host") && [ -n "$hub_ip" ] || fail 'cannot read the address of the hub on the test network'
-	docker exec "$vm" sh -c "echo '$hub_ip $vm_dns' >>/etc/hosts" || fail 'cannot name the hub on the second host'
-	(host=$vm; [ -z "$(package_version wireguard-tools)" ]) || fail 'wireguard-tools is installed on the second host before the join'
-	(host=$vm; packages_provide_updates) || fail 'cannot refresh the local package source of the second host'
+	vpn_host_start "$vm" qhost-e2e-member "$vm_dns"
 
 	step 'sudo qhost vpn members invite on the hub makes a single-use invitation without a private key, and the list shows it'
 	out=$(vpn_run "$host" vpn members invite "$vm_name") || fail "vpn members invite failed: $out $(cat "$work/vpn.err")"
@@ -431,6 +452,136 @@ vpn_devices() {
 	rm -f "$work/vpn-seen" "$work/vpn.out" "$work/vpn.err"
 }
 
+# vpn_pw_put writes the password $2 for the next vpn_tty_run into a file of the admin on the container $1 (0600).
+vpn_pw_put() {
+	printf '%s\n' "$2" | docker exec -i -u "$admin" "$1" sh -c 'umask 077; cat >/tmp/qhost-e2e-pw' || fail "cannot hand the password to $1"
+}
+
+# vpn_tty_run runs sudo qhost --output json $2... --stdin --confirm on the container $1 and prints its standard output.
+# The password comes from the file of vpn_pw_put on standard input, and script gives the call the terminal that --stdin
+# demands besides it. Standard output and error are also kept like those of vpn_run.
+vpn_tty_run() {
+	vt_c=$1
+	shift
+	docker exec -i -u "$admin" "$vt_c" sh -c "script -qec 'sudo qhost --output json $* --stdin --confirm </tmp/qhost-e2e-pw >/tmp/qhost-e2e-out 2>/tmp/qhost-e2e-err' /dev/null" </dev/null >/dev/null 2>&1
+	vt_rc=$?
+	docker exec "$vt_c" cat /tmp/qhost-e2e-out >"$work/vpn.out"
+	docker exec "$vt_c" cat /tmp/qhost-e2e-err >"$work/vpn.err"
+	cat "$work/vpn.out" "$work/vpn.err" >>"$work/vpn-seen"
+	cat "$work/vpn.out"
+	return $vt_rc
+}
+
+# vpn_dns_point lets the DNS name $3 on the container $1 point to the address $2, in place of any address it had.
+vpn_dns_point() {
+	docker exec "$1" sh -c 'grep -v -F " $2" /etc/hosts >/tmp/hosts.new; cat /tmp/hosts.new >/etc/hosts; echo "$1 $2" >>/etc/hosts; rm -f /tmp/hosts.new' sh "$2" "$3" ||
+		fail "cannot point $3 to $2 on $1"
+}
+
+# vpn_handshake succeeds when the hub on the container $1 had a handshake with the peer $2.
+vpn_handshake() {
+	[ "$(docker exec "$1" wg show qhost0 latest-handshakes | awk -v k="$2" '$1 == k { print $2 }')" -gt 0 ]
+}
+
+# vpn_dns prints the verdict of qhost vpn hub dns on the container $1.
+vpn_dns() {
+	docker exec -u "$admin" "$1" qhost --output json vpn hub dns | jq -r '.dns'
+}
+
+# vpn_move moves the hub to a new host while hub A runs, up to the point where the device reaches the new hub; see the
+# head. It sets vpn_key (the key of the hub, from the section) and leaves mv_b (the new hub) and mv_c (the device) running.
+vpn_move() {
+	mv_dns=vpn.example.org mv_b=$prefix-vpn-new-hub mv_c=$prefix-vpn-move-device mv_file=/tmp/qhost-e2e-move.pkg
+	mv_pw=e2e-moving-passphrase mv_wrong=e2e-wrong-passphrase
+	(umask 077 && : >"$work/vpn-seen")
+
+	step 'a device C joins hub A with a key made by qhost and pings it'
+	vpn_addr "$host"
+	mv_a_ip=$vpn_ip
+	vpn_device_start "$mv_c" "$mv_a_ip" "$mv_dns"
+	vpn_device_add e2e-move
+	vpn_device_up "$mv_c" "$vd_conf"
+	mv_c_pub=$(docker exec "$mv_c" wg show qdev public-key) && [ -n "$mv_c_pub" ] || fail 'the device C has no public key'
+	mv_c_sum=$(docker exec "$mv_c" sha256sum /etc/wireguard/qdev.conf)
+	wait_for 'the device C to reach hub A' 30 vpn_ping "$mv_c" 10.99.0.1
+
+	step 'sudo qhost vpn hub export on hub A writes a package as a new file of the admin (0600) without the key in plain'
+	docker exec "$host" rm -f "$mv_file"
+	vpn_pw_put "$host" "$mv_pw"
+	out=$(vpn_tty_run "$host" vpn hub export "$mv_file") || fail "vpn hub export failed: $out $(cat "$work/vpn.err")"
+	[ "$(docker exec "$host" stat -c '%U %a' "$mv_file")" = "$admin 600" ] || fail "$mv_file is $(docker exec "$host" stat -c '%U %a' "$mv_file"), want $admin 600"
+	if docker exec "$host" grep -qF -e "$vpn_key" "$mv_file"; then fail 'the moving package holds the private key in plain'; fi
+
+	step 'a new host B starts; the DNS name still points to hub A, which qhost vpn hub dns says there'
+	vpn_host_start "$mv_b" qhost-e2e-new-hub "$mv_dns"
+	docker exec "$mv_b" ufw --force enable >/dev/null || fail 'ufw could not be turned on on the new host'
+	vpn_addr "$mv_b"
+	mv_b_ip=$vpn_ip
+	docker cp "$host:$mv_file" "$work/move.pkg" && docker cp "$work/move.pkg" "$mv_b:$mv_file" && rm -f "$work/move.pkg" &&
+		docker exec "$mv_b" chown "$admin" "$mv_file" || fail 'cannot take the moving package to the new host'
+	vpn_show_on() { docker exec -u "$admin" "$1" qhost --output json vpn hub show; }
+	vpn_show_on "$mv_b" | jq -e '.hub == false' >/dev/null || fail 'the new host is a hub before the import'
+
+	step 'a wrong password is refused on B and changes nothing'
+	vpn_pw_put "$mv_b" "$mv_wrong"
+	if out=$(vpn_tty_run "$mv_b" vpn hub import "$mv_file"); then fail "vpn hub import with a wrong password succeeded: $out"; fi
+	grep -qi 'password' "$work/vpn.err" "$work/vpn.out" || fail "the refusal does not name the password: $(cat "$work/vpn.err")"
+	docker exec "$mv_b" test ! -e "$vpn_conf" && ! docker exec "$mv_b" ip link show qhost0 >/dev/null 2>&1 || fail 'the refused import changed the new host'
+	vpn_show_on "$mv_b" | jq -e '.hub == false' >/dev/null || fail 'the refused import made the new host a hub'
+	(host=$mv_b; [ -z "$(package_version wireguard-tools)" ]) || fail 'the refused import installed wireguard-tools'
+
+	step 'sudo qhost vpn hub import on B makes it the hub with the key and the device of A'
+	vpn_pw_put "$mv_b" "$mv_pw"
+	out=$(vpn_tty_run "$mv_b" vpn hub import "$mv_file") || fail "vpn hub import failed: $out $(cat "$work/vpn.err")
+$(host=$mv_b; vpn_diagnose)"
+	[ "$(docker exec "$mv_b" systemctl is-active "$vpn_unit")" = active ] || fail "$vpn_unit does not run on B: $(host=$mv_b; vpn_diagnose)"
+	[ "$(docker exec "$mv_b" systemctl is-enabled "$vpn_unit")" = enabled ] || fail "$vpn_unit is not enabled on B"
+	docker exec "$mv_b" ip -4 -o addr show dev qhost0 2>&1 | grep -qF 'inet 10.99.0.1/24' || fail 'qhost0 of B lacks the address 10.99.0.1/24'
+	[ "$(docker exec "$mv_b" wg show qhost0 listen-port)" = 51820 ] || fail 'qhost0 of B does not listen on 51820'
+	docker exec "$mv_b" ufw status | grep -F '51820/udp' | grep -qF '# WireGuard' || fail "ufw of B does not open 51820/udp for WireGuard: $(docker exec "$mv_b" ufw status 2>&1)"
+	docker exec "$mv_b" cat "$vpn_ports" | jq -e '[.ports[] | select(.port == 51820 and .protocol == "udp" and .reason == "WireGuard")] | length == 1' >/dev/null ||
+		fail "the list of open ports of B does not hold 51820/udp with the reason WireGuard: $(docker exec "$mv_b" cat "$vpn_ports" 2>&1)"
+	[ "$(docker exec "$mv_b" stat -c '%U:%G %a' "$vpn_conf")" = 'root:root 600' ] || fail "$vpn_conf of B is not root:root 600"
+	[ "$(docker exec "$mv_b" stat -c '%U:%G %a' /etc/qhost/vpn.json)" = 'root:qhost 640' ] || fail '/etc/qhost/vpn.json of B is not root:qhost 640'
+	[ "$(docker exec "$mv_b" sed -n 's/^PrivateKey = //p' "$vpn_conf")" = "$vpn_key" ] || fail 'B has not the private key of hub A'
+	vpn_show_on "$mv_b" | jq -e '.hub == true and .running == true and .dns_name == "vpn.example.org" and .network == "10.99.0.0/24" and .port == 51820' >/dev/null ||
+		fail "qhost vpn hub show does not read B as the running hub: $(vpn_show_on "$mv_b")"
+	docker exec -u "$admin" "$mv_b" qhost --output json vpn members list | jq -e '[.[] | select(.name == "e2e-move" and .kind == "device")] | length == 1' >/dev/null ||
+		fail 'the list of B does not show the device'
+	docker exec "$mv_b" wg show qhost0 peers | grep -qxF "$mv_c_pub" || fail 'qhost0 of B lacks the peer of the device'
+
+	step 'the key stays in the configuration of B and in no state, journal, log or output'
+	if vpn_key_leak "$mv_b" "$vpn_key"; then fail 'the private key of the hub stands in an output, state, journal or log of B'; fi
+	if vpn_key_leak "$host" "$vpn_key"; then fail 'the private key of the hub stands in an output, state, journal or log of A'; fi
+
+	step 'after the import the DNS name still points to A; once B has the name, qhost vpn hub dns on B says here'
+	[ "$(vpn_dns "$mv_b")" = elsewhere ] || fail "qhost vpn hub dns on B before the switch says $(vpn_dns "$mv_b"), want elsewhere"
+	docker exec -u "$admin" "$mv_b" qhost --output json vpn hub dns | jq -e --arg a "$mv_a_ip" '.dns_addresses | contains($a)' >/dev/null || fail 'the check does not name the address of A'
+	vpn_dns_point "$mv_b" "$mv_b_ip" "$mv_dns"
+	[ "$(vpn_dns "$mv_b")" = here ] || fail "qhost vpn hub dns on B after the switch says $(vpn_dns "$mv_b"), want here"
+
+	step 'the device C names B, re-resolves with a restart of its interface and reaches B with the same configuration'
+	# wg-quick resolves the endpoint once, when the interface comes up, and the kernel keeps the address. A device with
+	# an app resolves again at its next connect; C stands in for it with wg-quick down and up, which read the unchanged file.
+	vpn_dns_point "$mv_c" "$mv_b_ip" "$mv_dns"
+	docker exec "$mv_c" sh -c 'wg-quick down qdev && wg-quick up qdev' >/dev/null 2>&1 || fail "cannot restart the interface of C: $(docker exec "$mv_c" wg-quick up qdev 2>&1)"
+	[ "$(docker exec "$mv_c" sha256sum /etc/wireguard/qdev.conf)" = "$mv_c_sum" ] || fail 'the configuration of C changed'
+	[ "$(docker exec "$mv_c" wg show qdev endpoints | awk '{ print $2 }')" = "$mv_b_ip:51820" ] || fail "C does not name B as its endpoint: $(docker exec "$mv_c" wg show qdev endpoints)"
+	wait_for 'the device C to reach B' 30 vpn_ping "$mv_c" 10.99.0.1
+	wait_for 'B to have a handshake with C' 30 vpn_handshake "$mv_b" "$mv_c_pub"
+}
+
+# vpn_move_finish ends the move after hub A was removed: C still reaches the hub, which is B now, the key is gone from A,
+# and B and C are removed with their files.
+vpn_move_finish() {
+	step 'with hub A out of service the device C still reaches the hub, which is B, and the key is gone from A'
+	docker exec "$host" rm -f "$mv_file" /tmp/qhost-e2e-pw /tmp/qhost-e2e-out /tmp/qhost-e2e-err
+	wait_for 'the device C to reach B alone' 30 vpn_ping "$mv_c" 10.99.0.1
+	if vpn_state_leak "$host" "$vpn_key"; then fail 'the private key of the hub is still on A after its removal'; fi
+	docker rm -f -v "$mv_b" "$mv_c" >/dev/null || fail 'cannot remove the new host and the device'
+	rm -f "$work/vpn-seen" "$work/vpn.out" "$work/vpn.err"
+}
+
 # scenario_vpn_hub runs the section; see its head.
 scenario_vpn_hub() {
 	step 'on a host without a hub show says so, and setup without --confirm changes nothing'
@@ -497,6 +648,7 @@ $(vpn_diagnose)"
 
 	vpn_members
 	vpn_devices
+	vpn_move
 
 	step 'sudo qhost vpn hub remove takes the hub back, and the recipe is removed'
 	out=$(as_admin 'sudo qhost --output json vpn hub remove --confirm 2>&1') || fail "vpn hub remove failed: $out"
@@ -512,6 +664,7 @@ $(vpn_diagnose)"
 	docker exec "$host" cat "$vpn_ports" | jq -e '[.ports[] | select(.port == 51820)] | length == 0' >/dev/null ||
 		fail "the list of open ports still holds 51820 after the removal: $(docker exec "$host" cat "$vpn_ports" 2>&1)"
 	vpn_show | jq -e '.hub == false' >/dev/null || fail "qhost vpn hub show still names a hub after the removal: $(vpn_show)"
+	vpn_move_finish
 	software_apply remove wireguard >/dev/null
 	[ -z "$(package_version wireguard-tools)" ] || fail 'wireguard-tools is still installed after software remove wireguard'
 
@@ -521,5 +674,5 @@ $(vpn_diagnose)"
 	[ "$vpn_ports_was" = yes ] || docker exec "$host" rm -f "$vpn_ports"
 	docker exec "$host" rm -f /etc/qhost/recipes.json
 	packages_reset_updates || fail 'cannot reset the package source'
-	log 'scenario: the hub of WireGuard ran on qhost0 with its port open for the reason WireGuard, took a second host by invitation, pinged it both ways, cut it off, took devices with a key made by qhost and with a key of their own, routed the internet of one, kept its key in its file and was removed again'
+	log 'scenario: the hub of WireGuard ran on qhost0 with its port open for the reason WireGuard, took a second host by invitation, pinged it both ways, cut it off, took devices with a key made by qhost and with a key of their own, routed the internet of one, kept its key in its file, moved with a package to a new host that took over the key and the device while the DNS name changed, and was removed again'
 }
