@@ -41,9 +41,9 @@ var restoreParts = func(ctx context.Context, stack string) (control.RestoreParts
 	return res, err
 }
 
-// restoreStackArgs are the arguments of the action backup.restore-stack for the stack, from the parts the deploy
+// restoreStackParts are the parts of the restore of a stack (the arguments after its name), from what the deploy
 // service of the system engine names now.
-func restoreStackArgs(ctx context.Context, target, snapshot, stack string) ([]string, error) {
+func restoreStackParts(ctx context.Context, stack string) ([]string, error) {
 	p, err := restoreParts(ctx, stack)
 	var remote *control.Error
 	if errors.As(err, &remote) && remote.Code == control.CodeNoSuchStack {
@@ -53,7 +53,12 @@ func restoreStackArgs(ctx context.Context, target, snapshot, stack string) ([]st
 	if err != nil {
 		return nil, err
 	}
-	parts, err := hostchange.RestoreStackParts(stackPartsOf(p))
+	return hostchange.RestoreStackParts(stackPartsOf(p))
+}
+
+// restoreStackArgs are the arguments of the action backup.restore-stack for the stack.
+func restoreStackArgs(ctx context.Context, target, snapshot, stack string) ([]string, error) {
+	parts, err := restoreStackParts(ctx, stack)
 	if err != nil {
 		return nil, err
 	}

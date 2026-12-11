@@ -193,8 +193,9 @@ func (r Repo) Extract(snapshot, folder string, paths ...string) []string {
 	return append(argv, snapshot)
 }
 
-// ExportTar writes the snapshot, or only the absolute folder path in it, as a tar archive to standard output.
-func (r Repo) ExportTar(snapshot, path string) []string {
+// Export writes the snapshot, or only the absolute folder path in it ("/" is all of it), as an archive of the format
+// (FormatTar or FormatZip) to standard output. borg writes only tar, whatever the format asks for (NativeArchive).
+func (r Repo) Export(snapshot, path, format string) []string {
 	if r.Target.Program() == ToolBorg {
 		argv := r.run(nil, []string{"export-tar", "::" + snapshot, "-"})
 		if p := strings.TrimPrefix(path, "/"); p != "" {
@@ -202,7 +203,7 @@ func (r Repo) ExportTar(snapshot, path string) []string {
 		}
 		return argv
 	}
-	return r.run([]string{"dump", "--archive", "tar", snapshot, path}, nil)
+	return r.run([]string{"dump", "--archive", format, snapshot, path}, nil)
 }
 
 // snapshotRef is how a snapshot is named to the tool: the ID of a restic snapshot, the name of a borg archive of the

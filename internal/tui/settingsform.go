@@ -60,6 +60,8 @@ type settingsForm struct {
 	engine string
 	// titleArg is the name of the host the title of the form names.
 	titleArg string
+	// file is the archive file a restore from a file reads.
+	file string
 	// setup is what the stack of a grant form has set up.
 	setup *grantSetup
 	// csug is the suggested HTTP check of a check form.

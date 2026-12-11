@@ -86,7 +86,7 @@ func ops(r Repo) map[string][]string {
 	return map[string][]string{
 		"init": r.Init(), "open": r.Open(), "backup": r.Backup("/run/include", []string{"/srv/scratch"}), "forget": r.Forget(7, 4, 12),
 		"snapshots": r.Snapshots(), "check": r.Check(5), "extract": r.Extract("qhost-1", "/restore", "/etc/hosts"),
-		"export-tar": r.ExportTar("qhost-1", "/srv/stack"),
+		"export-tar": r.Export("qhost-1", "/srv/stack", FormatTar),
 	}
 }
 
@@ -117,10 +117,10 @@ func TestEachToolGetsTheArgumentsOfItsOperations(t *testing.T) {
 			"--patterns-from", "/run/include", "--exclude=sh:/home/*/.cache", "::qhost-{now}"}},
 		"borg prune":       {borg.Forget(7, 4, 12), []string{"borg", "prune", "--glob-archives", "qhost-*", "--keep-daily", "7", "--keep-weekly", "4", "--keep-monthly", "12"}},
 		"borg extract":     {borg.Extract("qhost-1", "/restore", "/etc/hosts"), []string{"env", "--chdir=/restore", "borg", "extract", "::qhost-1", "pp:etc/hosts"}},
-		"borg export-tar":  {borg.ExportTar("qhost-1", "/"), []string{"borg", "export-tar", "::qhost-1", "-"}},
+		"borg export-tar":  {borg.Export("qhost-1", "/", FormatZip), []string{"borg", "export-tar", "::qhost-1", "-"}},
 		"borg read-only":   {Repo{Target: borg.Target, ReadOnly: true}.Check(5), []string{"borg", "--bypass-lock", "check"}},
 		"restic extract":   {restic.Extract("0123abcd", "/restore", "/etc/hosts")[7:], []string{"restore", "--verify", "--target", "/restore", "--include", "/etc/hosts", "0123abcd"}},
-		"restic export":    {restic.ExportTar("0123abcd", "/srv/stack")[7:], []string{"dump", "--archive", "tar", "0123abcd", "/srv/stack"}},
+		"restic export":    {restic.Export("0123abcd", "/srv/stack", FormatTar)[7:], []string{"dump", "--archive", "tar", "0123abcd", "/srv/stack"}},
 		"restic read-only": {Repo{Target: restic.Target, ReadOnly: true}.Check(5)[6:], []string{"--no-lock", "check", "--read-data-subset=5%"}},
 	} {
 		if !slices.Equal(tc.got, tc.want) {
