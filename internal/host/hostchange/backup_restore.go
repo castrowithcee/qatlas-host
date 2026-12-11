@@ -50,7 +50,7 @@ func registerBackupRestoreActions(r *Registry) error {
 			return err
 		}
 	}
-	return nil
+	return registerBackupImportActions(r)
 }
 
 // restoreSource reads the target and the snapshot of the first two arguments.
@@ -203,19 +203,9 @@ func planBackupRestoreFiles(args []string, _ []byte) (Plan, error) {
 	if to != "/" {
 		place = "below " + to + ", each with its full path"
 	}
-	guard := restoresDropIn(items)
-	note := ""
-	if guard {
-		_, keyErr := os.Lstat(vaultKeyPath)
-		if keyErr != nil && itemsNameDropIn(items) {
-			return Plan{}, Refusef("%s is not restored: the machine key %s that it hands to the host service is not on this host and is never in a backup", VaultDropIn, vaultKeyPath)
-		}
-		note = " The drop-in " + VaultDropIn + " comes back only while the machine key " + vaultKeyPath + " exists, which is never in a backup; "
-		if keyErr != nil {
-			note += "it is not on this host now, so the drop-in is left out."
-		} else {
-			note += "it is checked again just before the copy."
-		}
+	guard, note, err := dropInNote(items)
+	if err != nil {
+		return Plan{}, err
 	}
 	return Plan{
 		Sentence: fmt.Sprintf("Restore %s from the snapshot %s of the backup target %s at %s %s. The %s first restores them into the private folder %s "+
@@ -233,6 +223,23 @@ func planBackupRestoreFiles(args []string, _ []byte) (Plan, error) {
 	}, nil
 }
 
+// dropInNote says whether the items bring the drop-in of the machine key back, and what the sentence adds then: the
+// drop-in comes back only while the key file exists. A restore that names the drop-in itself without the key is refused.
+func dropInNote(items []restoreItem) (guard bool, note string, err error) {
+	if !restoresDropIn(items) {
+		return false, "", nil
+	}
+	_, keyErr := os.Lstat(vaultKeyPath)
+	if keyErr != nil && itemsNameDropIn(items) {
+		return false, "", Refusef("%s is not restored: the machine key %s that it hands to the host service is not on this host and is never in a backup", VaultDropIn, vaultKeyPath)
+	}
+	note = " The drop-in " + VaultDropIn + " comes back only while the machine key " + vaultKeyPath + " exists, which is never in a backup; "
+	if keyErr != nil {
+		return true, note + "it is not on this host now, so the drop-in is left out.", nil
+	}
+	return true, note + "it is checked again just before the copy.", nil
+}
+
 // restoreFilesCommands extract the paths into the private folder, check that each came back, copy each over its place and
 // delete the folder. The copy starts only after the extract, which checks what it wrote, has ended well.
 func restoreFilesCommands(name string, t backuptarget.Target, snapshot string, items []restoreItem, guardDropIn bool) []Command {
@@ -240,14 +247,21 @@ func restoreFilesCommands(name string, t backuptarget.Target, snapshot string, i
 	for i, it := range items {
 		paths[i] = it.Path
 	}
+	extract := Command{Argv: backuptarget.UnitArgv(name, t, "restore", func(r backuptarget.Repo) []string { return r.Extract(snapshot, RestoreStage, paths...) })}
+	return stagedRestore(extract, items, guardDropIn)
+}
+
+// stagedRestore deletes and creates the private folder, runs the command that fills it, looks for each item in it,
+// copies each over its place and deletes the folder.
+func stagedRestore(extract Command, items []restoreItem, guardDropIn bool) []Command {
 	cmds := []Command{
 		{Argv: []string{"rm", "-rf", "--", RestoreStage}},
 		{Argv: []string{"mkdir", "-p", "-m", "0700", "--", RestoreStage}},
-		{Argv: backuptarget.UnitArgv(name, t, "restore", func(r backuptarget.Repo) []string { return r.Extract(snapshot, RestoreStage, paths...) })},
+		extract,
 	}
 	for _, it := range items {
 		// The tools report success for a path that is not in the snapshot, so each one is looked for.
-		cmds = append(cmds, Command{Argv: []string{"find", RestoreStage + it.Path, "-maxdepth", "0"}})
+		cmds = append(cmds, Command{Argv: []string{"find", path.Join(RestoreStage, it.Path), "-maxdepth", "0"}})
 	}
 	if guardDropIn {
 		// Decided just before the copy: without the key file the extracted drop-in is dropped from the private folder.
@@ -255,7 +269,7 @@ func restoreFilesCommands(name string, t backuptarget.Target, snapshot string, i
 	}
 	for _, it := range items {
 		cmds = append(cmds, Command{Argv: []string{"mkdir", "-p", "--", path.Dir(it.Dest)}},
-			Command{Argv: []string{"cp", "-a", "--remove-destination", "-T", "--", RestoreStage + it.Path, it.Dest}})
+			Command{Argv: []string{"cp", "-a", "--remove-destination", "-T", "--", path.Join(RestoreStage, it.Path), it.Dest}})
 	}
 	return append(cmds, Command{Argv: []string{"rm", "-rf", "--", RestoreStage}})
 }
