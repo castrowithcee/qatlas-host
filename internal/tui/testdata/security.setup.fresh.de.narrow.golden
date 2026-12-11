@@ -2,7 +2,7 @@
   Übersicht Host[Sicherheit]Backups Überwachung +4›     
   ‹+1 SSH Firewall Auffälligkeiten(Ersteinrichtung)     
 ────────────────────────────────────────────────────────
-                         [ enter Administrator anlegen ]
+ [ p Einrichtungsdatei ] [ enter Administrator anlegen ]
 ╭─ Ersteinrichtung ────────────────────────────────────╮
 │ Administrator mit SSH-Schlüssel: offen               │
 │ Anmeldung mit dem Schlüssel getestet: offen          │
@@ -22,10 +22,10 @@
   deinem Schlüssel als dieser Benutzer an, um es zu     
   testen.                                               
                                                         
-                                                        
-                                                        
-                                                        
-                                                        
+  Oder drücke p und füge eine Einrichtungsdatei ein:    
+  qhost prüft sie, zeigt, was sie tut, und führt nach   
+  einer Bestätigung alles aus, soweit es in dieser      
+  Anmeldung geht.                                       
                                                         
                                                         
                                                         

@@ -2,6 +2,8 @@ package cli
 
 import (
 	"io"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -62,5 +64,29 @@ func TestSetupWritesTheChoiceOfAnAreaAsTheAreaCommandDoes(t *testing.T) {
 	}
 	if err := src.SetArea("nothing", true); err == nil {
 		t.Error("an unknown area was written")
+	}
+}
+
+func TestSetupFileIsReadForThePageAndRefusedWithoutItsContent(t *testing.T) {
+	fakeFirstSetup(t)
+	asRoot(t)
+	out, started := fakeTerminal(t)
+	dir := t.TempDir()
+	path := filepath.Join(dir, "setup.yaml")
+	content := "format: 1\nadmin:\n  password: demo-secret-text\n"
+	if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if code, stderr := runOn(out, "setup", "--file", path); code != 0 || len(*started) != 1 || string((*started)[0].FirstSetup.File) != content {
+		t.Fatalf("code %d, started %d, stderr %q", code, len(*started), stderr)
+	}
+	for _, bad := range []string{dir, filepath.Join(dir, "missing.yaml"), "-", ""} {
+		code, stderr := runOn(out, "setup", "--file", bad)
+		if code == 0 || strings.Contains(stderr, "demo-secret-text") {
+			t.Errorf("--file %q: code %d, stderr %q", bad, code, stderr)
+		}
+	}
+	if len(*started) != 1 {
+		t.Fatalf("a refused file started the interface: %d", len(*started))
 	}
 }

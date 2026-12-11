@@ -36,6 +36,12 @@ type FirstSetup struct {
 	ActingUID int
 	// SetArea writes the choice for a purpose area as 'sudo qhost area on|off' does; nil leaves the step without it.
 	SetArea func(area string, on bool) error
+	// OpenPorts lists the ports ufw opens for everyone, as "443/tcp", and says whether firewall.open can keep its list
+	// of open ports here; nil reads none.
+	OpenPorts func() (open []string, list bool)
+	// File is a setup file given with --file. The page takes it over at the start and overwrites it once it is planned
+	// or cannot be used in this login.
+	File []byte
 }
 
 // setupState is what the page read and where the wait for a new login stands.
@@ -53,6 +59,14 @@ type setupState struct {
 	// skipped are the optional steps the person left for later; sched is the schedule the updates step runs in.
 	skipped map[firstsetup.Step]bool
 	sched   ScheduleInfo
+	// ports and noPortList are what OpenPorts read.
+	ports      []string
+	noPortList bool
+	// file is a setup file that waits: given with --file, or pasted while the password of a new administrator is asked.
+	file []byte
+	// fromFile says a setup file ran in this session; fileOpen is what it left open.
+	fromFile bool
+	fileOpen []firstsetup.OpenPoint
 }
 
 type setupPhase int
@@ -78,6 +92,7 @@ func (m *Model) startFirstSetup(src *FirstSetup) {
 		return
 	}
 	m.sec.setup.src = src
+	m.sec.setup.file, src.File = src.File, nil
 	m.area, m.sec.page = areaSecurity, secSetup
 	m.setZone(kittui.ZoneRows)
 }
@@ -147,10 +162,12 @@ func stepActions(acts []firstsetup.Action) []firstsetup.Action {
 
 // setupReadMsg delivers what the host told.
 type setupReadMsg struct {
-	st    firstsetup.State
-	err   error
-	login int
-	sched ScheduleInfo
+	st         firstsetup.State
+	err        error
+	login      int
+	sched      ScheduleInfo
+	ports      []string
+	noPortList bool
 }
 
 // readFirstSetup reads the host again.
@@ -168,6 +185,11 @@ func (m *Model) readFirstSetup() tea.Cmd {
 			login, _ = src.LoginPort()
 		}
 		msg := setupReadMsg{st: st, err: err, login: login}
+		if src.OpenPorts != nil {
+			var list bool
+			msg.ports, list = src.OpenPorts()
+			msg.noPortList = !list
+		}
 		if backend != nil {
 			msg.sched = readSchedule(ctx, backend)
 		}
@@ -180,9 +202,13 @@ func (msg setupReadMsg) step(m *Model) tea.Cmd {
 	s.reading, s.err = false, ""
 	if msg.err != nil {
 		s.err = msg.err.Error()
+		s.dropFile()
 		return nil
 	}
-	s.st, s.read, s.login, s.sched = msg.st, true, msg.login, msg.sched
+	s.st, s.read, s.login, s.sched, s.ports, s.noPortList = msg.st, true, msg.login, msg.sched, msg.ports, msg.noPortList
+	if cmd := m.fsTakeFile(); cmd != nil {
+		return cmd
+	}
 	if p, _ := m.fsNext(); p != setupWait || !s.since.IsZero() {
 		return nil
 	}

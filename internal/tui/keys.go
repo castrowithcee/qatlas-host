@@ -147,6 +147,8 @@ const (
 	actKnown kittui.ActionID = "known"
 	// actSkip leaves an optional step of the first setup for later.
 	actSkip kittui.ActionID = "skip"
+	// actFsFile asks for a setup file on the page of the first setup.
+	actFsFile kittui.ActionID = "fsfile"
 )
 
 func act(id kittui.ActionID, level kittui.KeyLevel, help kittui.TextID, keys ...string) kittui.Action {
@@ -302,7 +304,8 @@ func serviceKeys() []kittui.Action {
 
 // knownKeys is the action of the unusual activity page: m is the menu and k the action overview, so mark known takes M.
 func knownKeys() []kittui.Action {
-	return []kittui.Action{act(actKnown, kittui.LevelLetter, textKeyKnown, "M"), act(actSkip, kittui.LevelLetter, textKeySkip, "s")}
+	return []kittui.Action{act(actKnown, kittui.LevelLetter, textKeyKnown, "M"), act(actSkip, kittui.LevelLetter, textKeySkip, "s"),
+		act(actFsFile, kittui.LevelLetter, textKeyFsFile, "p")}
 }
 
 // updatesKeys are the actions of the updates page. The letters follow the names: r, R and i belong to the standard

@@ -14,6 +14,16 @@
 # deleted with its home, and the password and keys of root are as before. The password of
 # the new administrator is a pending change at its first login, which the section checks and then clears with chage,
 # because the change itself is a dialog of PAM outside what this section proves.
+# scenario_host_setup_file sets up a host that has only root from a setup file given with --file: the file holds the
+# administrator with key and password, ssh.harden, the firewall with one port and its reason, the automatic updates,
+# fail2ban and an entry that does not exist. The overview shows each entry, and one confirmation per login runs every
+# change that login can run: as root the administrator, in its login the hardening, the lock of root and ufw, and in a
+# new login that confirms ufw the rest, after which the page lists the unknown entry and the SSH port as open. It
+# proves the result (key login only, root locked, ufw with the port and its reason, updates, fail2ban), that the
+# password of the file is on no captured screen, in no file of /etc and /var/lib/qhost* and in no journal, and that
+# qhost kept no copy of the file. The file lies in the directory of the section and goes with it; the host is put back
+# as in the first scenario. The steps of the first scenario that this one repeats (port, closing list, second start)
+# are not run again.
 # Needs install: the host service, which the changes report to. The simulated host has an administrator of the
 # scenario, which has no password and no SSH key, so root is the only account that can start the setup.
 # Sourced by run.sh; defines only functions and constants.
@@ -21,12 +31,12 @@
 hs_name=demo-setup-admin
 hs_dir=/root/.e2e-host-setup
 
-# hs_start runs the command $1, which must not contain a single quote, in a terminal of root; the exit code stays on the
-# screen. The helpers of tui.sh drive it as root while tui_user is root.
+# hs_start runs the command $1, which must not contain a single quote, in a terminal of root with hs_rows rows (40
+# unless set); the exit code stays on the screen. The helpers of tui.sh drive it as root while tui_user is root.
 hs_start() {
 	tui_user=root
 	tui_tmux kill-server >/dev/null 2>&1 || true
-	tui_tmux new-session -d -s qdtui -x 140 -y 40 "env LANG=C.UTF-8 sh -c '$1; echo qhost-exit=\$?; sleep 600'" ||
+	tui_tmux new-session -d -s qdtui -x 140 -y "${hs_rows:-40}" "env LANG=C.UTF-8 sh -c '$1; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux as root'
 }
 
@@ -84,9 +94,10 @@ hs_password_offered() { hs_methods | grep -q password; }
 hs_user_gone() { ! docker exec "$host" getent passwd "$hs_name" >/dev/null; }
 hs_no_processes() { ! docker exec "$host" pgrep -u "$hs_name" >/dev/null; }
 
-# hs_admin_setup starts sudo qhost setup in a new SSH login of the administrator and answers the password of sudo.
+# hs_admin_setup starts sudo qhost setup with the arguments $1 in a new SSH login of the administrator and answers the
+# password of sudo.
 hs_admin_setup() {
-	hs_start "ssh -tt -i $hs_dir/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR $hs_name@127.0.0.1 \"sudo qhost setup\""
+	hs_start "ssh -tt -i $hs_dir/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR $hs_name@127.0.0.1 \"sudo qhost setup ${1:-}\""
 	tui_wait "[sudo] password for $hs_name" 30
 	tui_type "$hs_pw"
 	tui_send Enter
@@ -127,15 +138,21 @@ hs_fw_confirmed() {
 		'[.. | objects | select(.action? == "firewall.enable" and .result == "applied" and ([.id] | inside($before) | not))] | length == 1 and all(.[]; (.confirmed_at // "") != "")' >/dev/null
 }
 
-# hs_part_two runs part 2 from the page of the second start as root, which shows the port step. The firewall runs in
-# that session and a new login of the administrator confirms it; the other steps run in that login.
-hs_part_two() {
-	step 'part 2 as root: ufw goes on with SSH open and waits for a new login, which keeps the login of the key working'
+# hs_part_two_prepare checks that ufw is off and keeps what hs_part_two_undo puts back: the recipes file and the
+# packages of fail2ban; the local package source gets the updates.
+hs_part_two_prepare() {
 	[ "$(docker exec "$host" ufw status | head -n 1)" = 'Status: inactive' ] || fail 'ufw is not off before part 2'
 	hs_recipes_was=
 	if docker exec "$host" test -e /etc/qhost/recipes.json; then hs_recipes_was=yes; fi
 	f2b_known >"$work/fail2ban-packages" # the baseline that f2b_purge reads
 	packages_provide_updates || fail 'cannot refresh the local package source'
+}
+
+# hs_part_two runs part 2 from the page of the second start as root, which shows the port step. The firewall runs in
+# that session and a new login of the administrator confirms it; the other steps run in that login.
+hs_part_two() {
+	step 'part 2 as root: ufw goes on with SSH open and waits for a new login, which keeps the login of the key working'
+	hs_part_two_prepare
 	hs_offer 'Turn on the firewall ufw.'
 	tui_send Enter
 	tui_wait 'Turn on the firewall ufw?' 15
@@ -191,23 +208,29 @@ hs_part_two() {
 hs_part_two_undo() {
 	hs_undo recipe.install
 	hs_undo updates.auto-setup
+	hs_undo firewall.open
+	hs_undo firewall.containers
 	hs_undo firewall.enable
 	f2b_purge || fail 'cannot purge what fail2ban left'
 	[ -n "$hs_recipes_was" ] || docker exec "$host" rm -f /etc/qhost/recipes.json
 	packages_reset_updates || fail 'cannot reset the package source'
 	fwp_restore
+	# ufw keeps its empty chains and the jumps into them when it is off; drop them so the host is as found
+	docker exec "$host" sh -ec 'for t in iptables ip6tables; do "$t-save" | grep -v -e ufw | "$t-restore"; done' ||
+		fail 'cannot remove the chains ufw left'
 	[ "$(docker exec "$host" ufw status | head -n 1)" = 'Status: inactive' ] || fail 'ufw is not off after the undo'
 	if docker exec "$host" test -e /etc/apt/apt.conf.d/52qhost-unattended-upgrades; then fail 'the undo left the file of the automatic updates'; fi
 	[ "$(docker exec "$host" systemctl is-active fail2ban 2>&1 || true)" != active ] || fail 'fail2ban still runs after the undo'
 }
 
-scenario_host_setup() {
-	tui_log=$work/tui-host-setup-screens.log
+# hs_prepare puts the host in the state a setup starts from: root has a password and the key of the section, as a
+# provider leaves it, and the administrator-to-be has none. It keeps what hs_restore puts back. $1 names the log of the
+# captured screens.
+hs_prepare() {
+	tui_log=$work/tui-$1-screens.log
 	: >"$tui_log"
 	hs_pw=Hs-$(openssl rand -hex 10)
 	hs_root_pw=Hs-$(openssl rand -hex 10)
-
-	step 'root is the only account that can start: the administrator of the scenario has no SSH key, root has a password and a key'
 	if docker exec "$host" test -s "/home/$admin/.ssh/authorized_keys"; then fail "$admin has an SSH key, so the host is not a new one"; fi
 	hs_before=$(hs_journal_ids) || fail 'cannot read the journal'
 	hs_root_was=$(hs_root_hash)
@@ -226,11 +249,69 @@ EOF2
 		fail 'cannot store the key for root'
 	printf 'root:%s\n' "$hs_root_pw" | docker exec -i "$host" chpasswd || fail 'cannot give root a password'
 	out=$(hs_ssh root) || fail "the key of root does not log in as root before the setup: $out"
+}
 
-	step 'sudo qhost setup as root opens the page with every required step open'
+# hs_restore puts the host back as hs_prepare found it: what part 2 and the first part did is undone through the
+# journal, the administrator is deleted with its home, and the password and keys of root are as before.
+hs_restore() {
+	hs_part_two_undo
+	hs_undo user.lock
+	hs_undo ssh.harden
+	docker exec "$host" pkill -u "$hs_name" || true
+	wait_for "the processes of $hs_name to end" 30 hs_no_processes
+	docker exec "$host" userdel -rf "$hs_name" || fail "cannot delete $hs_name"
+	hs_user_gone || fail "$hs_name still exists"
+	if docker exec "$host" test -e "/home/$hs_name"; then fail "the home of $hs_name is still there"; fi
+	docker exec "$host" usermod -p "${hs_root_was%%:*}" root || fail 'cannot put the password of root back'
+	docker exec "$host" chage -d "${hs_root_was#*:}" root || fail 'cannot put the day of the last change of root back'
+	if [ -n "$hs_keys_was" ]; then
+		docker exec "$host" cp -p "$hs_dir/authorized_keys.was" /root/.ssh/authorized_keys || fail 'cannot put the keys of root back'
+	else
+		docker exec "$host" sh -c 'rm -f /root/.ssh/authorized_keys; rmdir /root/.ssh 2>/dev/null; true'
+	fi
+	docker exec "$host" rm -rf "$hs_dir"
+	[ "$(hs_root_hash)" = "$hs_root_was" ] || fail 'the password of root is not as it was found'
+	wait_for 'the hardening to be gone' 30 hs_dropin_gone
+	wait_for 'the server to offer the password again' 30 hs_password_offered
+	unset tui_user hs_rows
+}
+
+# hs_clear_change checks that the password of the new administrator is a pending change at its first login and clears it.
+hs_clear_change() {
+	[ "$(docker exec "$host" getent shadow "$hs_name" | cut -d: -f3)" = 0 ] || fail 'the new password is not pending a change at the first login'
+	docker exec "$host" chage -d "$(date +%F)" "$hs_name" || fail 'cannot clear the pending change of the password'
+}
+
+# hs_test_login logs the administrator in with its key, in the background of the host, after the page began to wait.
+hs_test_login() {
+	# the login must begin after the wait does, and the start of a login is known to the second
+	sleep 2
+	docker exec -d "$host" ssh -i "$hs_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR "$hs_name@127.0.0.1" 'sleep 300' || fail 'cannot start the test login'
+	tui_wait "The login as $hs_name works" 30
+}
+
+# hs_check_secured checks the host after the hardening: the key logs the administrator in, root and the password do
+# not, only keys are offered and the password of root is locked.
+hs_check_secured() {
+	out=$(hs_ssh "$hs_name") || fail "the key does not log $hs_name in after the setup: $out"
+	if out=$(hs_ssh root); then fail 'the key logs root in after the setup'; fi
+	if out=$(hs_ssh_password); then fail 'the password logs the administrator in after the setup'; fi
+	[ "$(hs_methods)" = publickey ] || fail "the server offers $(hs_methods) after the setup, not only publickey"
+	docker exec "$host" sshd -T | grep -qx 'permitrootlogin no' || fail 'sshd -T does not report permitrootlogin no'
+	case $(hs_root_hash | cut -d: -f1) in '!'*) ;; *) fail 'the password of root is not locked' ;; esac
+}
+
+scenario_host_setup() {
+	step 'root is the only account that can start: the administrator of the scenario has no SSH key, root has a password and a key'
+	hs_prepare host-setup
+
+	step 'sudo qhost setup as root opens the page with every required step open and offers the setup file'
 	hs_start 'sudo qhost setup'
 	tui_wait 'Administrator with SSH key: open' 30
 	tui_has 'Password of root locked: open' || fail "the page does not show the password of root as open: $(tui_screen)"
+	tui_has_action 'p setup file' || fail "the page does not offer the setup file as an action: $(tui_screen)"
+	tui_has 'Or press p and paste a setup file' || fail "the page does not point to the setup file: $(tui_screen)"
 	tui_send Enter
 	tui_wait 'Keys of root' 10
 
@@ -251,15 +332,10 @@ EOF2
 	tui_wait 'Test the login now' 15
 
 	step 'a new login of the administrator makes the page go on'
-	[ "$(docker exec "$host" getent shadow "$hs_name" | cut -d: -f3)" = 0 ] || fail 'the new password is not pending a change at the first login'
-	docker exec "$host" chage -d "$(date +%F)" "$hs_name" || fail 'cannot clear the pending change of the password'
+	hs_clear_change
 	hs_password_offered || fail 'the server does not offer the password before the hardening'
 	out=$(hs_ssh_password) || fail "the password of $hs_name does not log in before the hardening: $out"
-	# the login must begin after the wait does, and the start of a login is known to the second
-	sleep 2
-	docker exec -d "$host" ssh -i "$hs_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=no \
-		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR "$hs_name@127.0.0.1" 'sleep 300' || fail 'cannot start the test login'
-	tui_wait "The login as $hs_name works" 30
+	hs_test_login
 	hs_quit
 
 	step 'in that login sudo qhost setup hardens SSH'
@@ -292,12 +368,7 @@ EOF2
 	hs_quit
 
 	step 'the key logs the administrator in, while root and the password do not'
-	out=$(hs_ssh "$hs_name") || fail "the key does not log $hs_name in after the setup: $out"
-	if out=$(hs_ssh root); then fail 'the key logs root in after the setup'; fi
-	if out=$(hs_ssh_password); then fail 'the password logs the administrator in after the setup'; fi
-	[ "$(hs_methods)" = publickey ] || fail "the server offers $(hs_methods) after the setup, not only publickey"
-	docker exec "$host" sshd -T | grep -qx 'permitrootlogin no' || fail 'sshd -T does not report permitrootlogin no'
-	case $(hs_root_hash | cut -d: -f1) in '!'*) ;; *) fail 'the password of root is not locked' ;; esac
+	hs_check_secured
 
 	step 'a second start as root shows every required step as done'
 	hs_start 'sudo qhost setup'
@@ -311,25 +382,117 @@ EOF2
 	if grep -qF "$hs_pw" "$tui_log"; then fail 'the password of the administrator is on a captured screen'; fi
 
 	step 'the host is put back as it was found'
-	hs_part_two_undo
-	hs_undo user.lock
-	hs_undo ssh.harden
-	docker exec "$host" pkill -u "$hs_name" || true
-	wait_for "the processes of $hs_name to end" 30 hs_no_processes
-	docker exec "$host" userdel -rf "$hs_name" || fail "cannot delete $hs_name"
-	hs_user_gone || fail "$hs_name still exists"
-	if docker exec "$host" test -e "/home/$hs_name"; then fail "the home of $hs_name is still there"; fi
-	docker exec "$host" usermod -p "${hs_root_was%%:*}" root || fail 'cannot put the password of root back'
-	docker exec "$host" chage -d "${hs_root_was#*:}" root || fail 'cannot put the day of the last change of root back'
-	if [ -n "$hs_keys_was" ]; then
-		docker exec "$host" cp -p "$hs_dir/authorized_keys.was" /root/.ssh/authorized_keys || fail 'cannot put the keys of root back'
-	else
-		docker exec "$host" sh -c 'rm -f /root/.ssh/authorized_keys; rmdir /root/.ssh 2>/dev/null; true'
-	fi
-	docker exec "$host" rm -rf "$hs_dir"
-	[ "$(hs_root_hash)" = "$hs_root_was" ] || fail 'the password of root is not as it was found'
-	wait_for 'the hardening to be gone' 30 hs_dropin_gone
-	wait_for 'the server to offer the password again' 30 hs_password_offered
-	unset tui_user
+	hs_restore
 	log "scenario: sudo qhost setup made $hs_name the administrator with a key, SSH took keys only, root has a locked password and no login, and part 2 listed skipped steps as open and ran whole with a confirmed firewall, automatic updates and fail2ban"
+}
+
+# hs_setup_file writes the setup file of the section into its directory, as a person keeps it on their computer. The
+# entry hs_unknown does not exist; the key, the password and the name of that entry are made for this run.
+hs_setup_file() {
+	hs_file=$hs_dir/setup.yaml
+	hs_unknown=e2e-unknown-$(openssl rand -hex 3)
+	hs_fw_port=18443 hs_fw_reason='e2e demo web'
+	hs_pub=$(docker exec "$host" cat "$hs_dir/key.pub") || fail 'cannot read the public key'
+	docker exec -i "$host" sh -c "cat >'$hs_file' && chmod 600 '$hs_file'" <<EOF2 || fail 'cannot write the setup file'
+format: 1
+admin:
+  user: $hs_name
+  keys: ["$hs_pub"]
+  password: "$hs_pw"
+ssh:
+  harden: true
+firewall:
+  ports:
+    - port: $hs_fw_port
+      proto: tcp
+      reason: "$hs_fw_reason"
+updates:
+  automatic: true
+recipes: [fail2ban]
+$hs_unknown: true
+EOF2
+}
+
+# hs_file_unseen fails where the password of the setup file or the name of its unknown entry is on a captured screen
+# (the password only), in a file under /etc or /var/lib/qhost* that qhost could have written, or in the journal of the host.
+hs_file_unseen() {
+	if grep -qF "$hs_pw" "$tui_log"; then fail 'the password of the file is on a captured screen'; fi
+	docker exec "$host" journalctl --no-pager -n 1 >/dev/null 2>&1 || fail 'cannot read the journal of the host'
+	for hs_secret in "$hs_pw" "$hs_unknown"; do
+		hs_found=$(docker exec "$host" sh -c 'grep -rIlF -e "$1" /etc /var/lib/qhost* /var/tmp /tmp 2>/dev/null; true' sh "$hs_secret")
+		[ -z "$hs_found" ] || fail "the setup file left '$hs_secret' in: $hs_found"
+		if docker exec "$host" sh -c 'journalctl --no-pager 2>/dev/null | grep -qF -e "$1"' sh "$hs_secret"; then
+			fail "the journal of the host holds '$hs_secret' of the setup file"
+		fi
+	done
+}
+
+scenario_host_setup_file() {
+	hs_rows=60 # the closing page is long
+	step 'setup file: root is the only account that can start'
+	hs_prepare host-setup-file
+	hs_part_two_prepare
+	hs_setup_file
+
+	step 'setup file as root: the overview shows each entry, nothing runs before the confirmation, one y creates the administrator'
+	hs_start "sudo qhost setup --file $hs_file"
+	tui_wait 'Set up the host from the file?' 30
+	tui_has '- admin: runs' || fail "the overview does not show the administrator as running: $(tui_screen)"
+	tui_has "- $hs_unknown: does not fit" || fail "the overview does not show the unknown entry as not fitting: $(tui_screen)"
+	if tui_has "$hs_pw"; then fail 'the password is on the screen'; fi
+	hs_user_gone || fail 'the administrator exists before the confirmation'
+	tui_send y
+	hs_done
+	tui_wait 'Test the login now' 15
+	tui_wait 'To go on with your setup file' 15
+
+	step 'setup file: a new login of the administrator makes the page go on'
+	hs_clear_change
+	hs_test_login
+	hs_quit
+
+	step 'setup file in that login: one y hardens SSH, locks root and turns ufw on, which waits for a new login'
+	hs_admin_setup "--file $hs_file"
+	tui_wait 'Set up the host from the file?' 30
+	tui_has '- admin: done already' || fail "the overview does not show the administrator as done: $(tui_screen)"
+	tui_send y
+	hs_done
+	tui_wait 'To go on with your setup file' 20
+	hs_quit
+	hs_ufw_active || fail 'ufw is not active after the step'
+	hs_check_secured
+
+	step 'setup file in a new login: the file waits, the confirmation keeps ufw, and one y runs the rest'
+	# a login confirms only if it began after the change, and the start of a login is known to the second
+	sleep 2
+	hs_admin_setup "--file $hs_file"
+	tui_wait 'Your setup file waits' 30
+	tui_send Enter
+	tui_wait 'Confirm the firewall?' 10
+	tui_send y
+	tui_wait 'Set up the host from the file?' 60
+	wait_for 'the journal to show the firewall as confirmed' 30 hs_fw_confirmed
+	tui_send y
+	tui_wait 'Done: ' 240
+	tui_send Enter
+
+	step 'setup file: the page lists the unknown entry and the SSH port as open, and every step is done'
+	tui_wait 'Not done by the setup file' 30
+	tui_has "Entry $hs_unknown" || fail "the list of open points lacks the unknown entry: $(tui_screen)"
+	tui_has 'SSH port: Security > SSH' || fail "the list of open points lacks the SSH port: $(tui_screen)"
+	hs_quit
+	hs_ufw_ssh_open || fail "ufw does not let SSH in: $(docker exec "$host" ufw status)"
+	docker exec "$host" ufw status | grep -F "$hs_fw_port/tcp" | grep -qF "$hs_fw_reason" ||
+		fail "ufw does not hold the port $hs_fw_port with its reason: $(docker exec "$host" ufw status)"
+	docker exec "$host" test -f /etc/apt/apt.conf.d/52qhost-unattended-upgrades || fail 'the step wrote no file for the automatic updates'
+	[ "$(docker exec "$host" systemctl is-active apt-daily-upgrade.timer)" = active ] || fail 'the timer of the automatic updates does not run'
+	[ "$(docker exec "$host" systemctl is-active fail2ban)" = active ] || fail 'fail2ban does not run after the step'
+
+	step 'setup file: the password is on no screen, in no file of qhost and in no journal, and qhost kept no copy of the file'
+	hs_file_unseen
+	docker exec "$host" test -f "$hs_file" || fail 'the setup file is gone'
+
+	step 'setup file: the host is put back as it was found'
+	hs_restore
+	log "scenario: sudo qhost setup --file ran the file in three logins, created $hs_name with its key, hardened SSH, locked root, turned ufw on with port $hs_fw_port and its reason, set up the automatic updates and fail2ban, listed the unknown entry and the SSH port as open, and kept neither the file nor its password"
 }

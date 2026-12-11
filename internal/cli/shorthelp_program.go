@@ -30,10 +30,12 @@ Example:
 - From that login, 'sudo qhost setup' goes on: SSH with keys only and no login as root (ssh.harden), the password of root locked (user.lock root), and on request another SSH port.
 - Then optional steps, each skippable with s: the firewall ufw (firewall.enable, and firewall.containers with Docker), automatic security updates (updates.auto-setup), fail2ban (recipe.install fail2ban) and the purpose areas. A closing list names what is still open and where to do it, with backups and the VPN.
 - Each step shows what is done and offers only what is missing; on a host that is set up already nothing changes. Every change asks first and goes into the journal.
+- --file <path> (or p on the page with the text pasted) checks a setup file, shows per entry what fits and every change with its commands, and runs it after one confirmation as far as this login can; the rest goes on from the new login with the file given again. The file is never stored.
 - It needs root and a terminal; --agent is refused.
 
-Example:
-  sudo qhost setup`,
+Examples:
+  sudo qhost setup
+  sudo qhost setup --file setup.yaml`,
 
 	"uninstall": `uninstall stops and disables the host service and the deploy service and deletes the program, the units and the manpages.
 

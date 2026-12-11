@@ -99,6 +99,7 @@ func (m *Model) openForm(f *settingsForm) tea.Cmd {
 	if f != nil {
 		m.set.form = f
 	}
+	m.fsKeepFile()
 	return nil
 }
 
@@ -438,7 +439,10 @@ func (m *Model) formAct(act kittui.ActionID, handled bool) (cmd tea.Cmd, done bo
 }
 
 // dropForm closes the open form.
-func (m *Model) dropForm() { m.set.form = nil }
+func (m *Model) dropForm() {
+	m.set.form = nil
+	m.fsKeepFile()
+}
 
 // formBlocked says the open form takes no input: a write of the service is under way. The General form stays
 // usable, as saving it reaches no service.
