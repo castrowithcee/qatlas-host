@@ -131,6 +131,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actAssessFix: {onAssess}, actAssessAccept: {onAssess},
 	// Joining a hub, taking an answer, adding a device, taking a WireGuard over and removing a member act on Network > VPN only.
 	actVPNJoin: {onVPN}, actVPNAccept: {onVPN}, actVPNMemberRemove: {onVPN}, actVPNDevice: {onVPN}, actVPNTakeOver: {onVPN},
+	// Moving the hub away, importing a package and checking the DNS name of the hub act on Network > VPN only.
+	actVPNMove: {onVPN}, actVPNImport: {onVPN}, actVPNDNS: {onVPN},
 }
 
 // withPages ties the actions of table to their pages.

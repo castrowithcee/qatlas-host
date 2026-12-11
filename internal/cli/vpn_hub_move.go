@@ -5,12 +5,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"io"
-	"os"
 	"strings"
 
 	"github.com/spf13/cobra"
-	"golang.org/x/sys/unix"
 
 	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/cobracli"
@@ -175,7 +172,7 @@ func newVPNHubImportCommand(program *cobracli.Program, secrets *redact.Redactor)
 // openMoveFile reads the package, asks for its password and opens it. It returns the content and the secret input of the
 // action, which holds the package and the password; every value of them is known to the redactor.
 func openMoveFile(c *cobra.Command, secrets *redact.Redactor, path string, stdin bool) (vpnhub.Move, []byte, error) {
-	data, err := readMovePackage(path)
+	data, err := vpnhub.ReadMoveFile(path)
 	if err != nil {
 		return vpnhub.Move{}, nil, usageFailure(err.Error(), "Name the file that 'qhost vpn hub export' wrote on the old hub.")
 	}
@@ -203,24 +200,6 @@ func moveOpenFailure(err error) error {
 		return usageFailure(err.Error(), "Run the command again with the password you chose when you made the package.")
 	}
 	return usageFailure(err.Error(), "Use the file that 'qhost vpn hub export' wrote, unchanged.")
-}
-
-// readMovePackage reads the package file: a regular file, no link, of a size that a package has.
-func readMovePackage(path string) ([]byte, error) {
-	fd, err := unix.Open(path, unix.O_RDONLY|unix.O_NOFOLLOW|unix.O_NONBLOCK|unix.O_CLOEXEC, 0)
-	if err != nil {
-		return nil, fmt.Errorf("%s cannot be opened (a link is refused): %w", path, err)
-	}
-	f := os.NewFile(uintptr(fd), path)
-	defer f.Close()
-	if fi, err := f.Stat(); err != nil || !fi.Mode().IsRegular() {
-		return nil, fmt.Errorf("%s is not a regular file", path)
-	}
-	data, err := io.ReadAll(io.LimitReader(f, vpnhub.MaxMovePackage+1))
-	if err != nil || len(data) > vpnhub.MaxMovePackage {
-		return nil, fmt.Errorf("%s cannot be read as a moving package", path)
-	}
-	return data, nil
 }
 
 // ensureWireGuard installs the recipe wireguard first when it is missing. An unconfirmed run shows the plan and ends with
