@@ -28,7 +28,7 @@ const (
 
 func backupRegularKeys() []kittui.Action {
 	return append([]kittui.Action{act(actBackupOn, kittui.LevelLetter, textKeyBkOn, "E"), act(actBackupOff, kittui.LevelLetter, textKeyBkOff, "D"),
-		act(actBackupNow, kittui.LevelLetter, textKeyBkNow, "B"), act(actBackupAdopt, kittui.LevelLetter, textKeyBkAdopt, "W")}, backupRestoreKeys()...)
+		act(actBackupNow, kittui.LevelLetter, textKeyBkNow, "B"), act(actBackupAdopt, kittui.LevelLetter, textKeyBkAdopt, "W")}, backupRestoreKeysAll()...)
 }
 
 // backupRegularKey moves through the list of the snapshots; up from its first row and esc lead to the lines above.
@@ -53,8 +53,10 @@ func (m *Model) backupRegularFooter(common, nav []kittui.Hint) []kittui.Hint {
 	if len(m.bk.reg.res.Snapshots) > 0 {
 		own = append(own, kittui.Hint{Action: actBackupBrowse, Label: textKeyBkBrowse, Priority: 2},
 			kittui.Hint{Action: actBackupRestore, Label: textKeyBkRestore, Priority: 2},
-			kittui.Hint{Action: actBackupRestoreStack, Label: textKeyBkRestoreStack, Priority: 2})
+			kittui.Hint{Action: actBackupRestoreStack, Label: textKeyBkRestoreStack, Priority: 2},
+			kittui.Hint{Action: actBackupExport, Label: textKeyBkExport, Priority: 2})
 	}
+	own = append(own, kittui.Hint{Action: actBackupImport, Label: textKeyBkImport, Priority: 2})
 	if len(m.bk.reg.foreign.Findings) > 0 {
 		own = append(own, kittui.Hint{Action: actBackupAdopt, Label: textKeyBkAdopt, Priority: 2})
 	}
@@ -94,6 +96,10 @@ func (m *Model) backupRegularAction(id kittui.ActionID) (cmd tea.Cmd, handled bo
 		return m.openBackupRestore(), true
 	case actBackupRestoreStack:
 		return m.openBackupRestoreStack(), true
+	case actBackupExport:
+		return m.openBackupExport(), true
+	case actBackupImport:
+		return m.openBackupImport(), true
 	case actBackupOff, actBackupNow:
 		if !m.regularOn() {
 			m.warn(m.text.Lookup(textBkrNotOn))
