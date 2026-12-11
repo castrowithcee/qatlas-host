@@ -97,7 +97,7 @@ hs_no_processes() { ! docker exec "$host" pgrep -u "$hs_name" >/dev/null; }
 # hs_admin_setup starts sudo qhost setup with the arguments $1 in a new SSH login of the administrator and answers the
 # password of sudo.
 hs_admin_setup() {
-	hs_start "ssh -tt -i $hs_dir/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR $hs_name@127.0.0.1 \"sudo qhost setup $1\""
+	hs_start "ssh -tt -i $hs_dir/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR $hs_name@127.0.0.1 \"sudo qhost setup ${1:-}\""
 	tui_wait "[sudo] password for $hs_name" 30
 	tui_type "$hs_pw"
 	tui_send Enter
