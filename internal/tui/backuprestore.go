@@ -26,6 +26,10 @@ func backupRestoreKeys() []kittui.Action {
 		act(actBackupRestore, kittui.LevelLetter, textKeyBkRestore, "F"), act(actBackupRestoreStack, kittui.LevelLetter, textKeyBkRestoreStack, "s")}
 }
 
+func backupRestoreKeysAll() []kittui.Action {
+	return append(backupRestoreKeys(), backupArchiveKeys()...)
+}
+
 // selectedSnapshot is the snapshot under the cursor and the target of the regular backup it lies at; ok is false with
 // a warning when there is none.
 func (m *Model) selectedSnapshot() (target, snapshot string, ok bool) {
