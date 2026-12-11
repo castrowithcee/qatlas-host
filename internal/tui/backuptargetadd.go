@@ -150,6 +150,12 @@ func (m *Model) submitBackupForm(f *settingsForm, v map[kittui.FieldID]kittui.Fo
 		return m.submitBackupRestore(f, v)
 	case formBackupRestoreStack:
 		return m.submitBackupRestoreStack(f, v)
+	case formBackupExport:
+		return m.submitBackupExport(f, v)
+	case formBackupImport:
+		return m.submitBackupImport(f, v)
+	case formBackupImportPick:
+		return m.submitBackupImportPick(f, v)
 	}
 	return m.submitBackupKey(f, v)
 }

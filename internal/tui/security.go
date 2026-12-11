@@ -123,6 +123,9 @@ func (m *Model) readSSH() tea.Cmd {
 			Login    int      `json:"login_port"`
 			TrialID  string   `json:"port_trial_id"`
 			Trial    int      `json:"port_trial"`
+			External string   `json:"ssh_external"`
+			Network  string   `json:"vpn_network"`
+			CloseID  string   `json:"ssh_close_id"`
 		}
 		if err != nil || json.Unmarshal(bytes.TrimSpace(out), &v) != nil {
 			m.hostFailed(out, err, false)
@@ -130,7 +133,8 @@ func (m *Model) readSSH() tea.Cmd {
 		}
 		s.eff = hostadmin.SSHEffective{PasswordAuthentication: v.Password, KbdInteractiveAuthentication: v.Kbd,
 			PermitRootLogin: v.Root, PubkeyAuthentication: v.Pubkey}
-		s.port = sshPortState{changed: v.Changed, suggested: v.Suggest, ufwLeads: v.UFWLeads, loginPort: v.Login, trialID: v.TrialID, trial: v.Trial}
+		s.port = sshPortState{changed: v.Changed, suggested: v.Suggest, ufwLeads: v.UFWLeads, loginPort: v.Login, trialID: v.TrialID, trial: v.Trial,
+			external: v.External, network: v.Network, closeID: v.CloseID}
 		for _, p := range v.Ports {
 			if n, err := strconv.Atoi(p); err == nil {
 				s.port.ports = append(s.port.ports, n)
@@ -191,7 +195,7 @@ func (m *Model) securityView(width, height int) string {
 		explain = append(explain, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textSecNeedRoot), width)...)
 	}
 	if s.read {
-		lines = append(append(lines, ""), m.sshPortLines(width)...)
+		lines = append(append(lines, ""), m.sshPageLines(width)...)
 	}
 	lines = append(append(lines, ""), explain...)
 	return strings.Join(lines[:min(len(lines), height)], "\n")
@@ -213,6 +217,9 @@ func (m *Model) securityHints() []kittui.Hint {
 	}
 	if m.sshPortOffered() {
 		hints = append(hints, kittui.Hint{Action: actAdd, Label: m.sshPortLabel(), Priority: 3})
+	}
+	if m.sshVPNOffered() {
+		hints = append(hints, kittui.Hint{Action: actSSHVPN, Label: m.sshVPNLabel(), Priority: 3})
 	}
 	return hints
 }
@@ -245,6 +252,9 @@ func (m *Model) securityBarActions() []kittui.BarAction {
 	if m.sshPortOffered() {
 		out = append(out, barButton(actAdd, m.sshPortLabel()))
 	}
+	if m.sshVPNOffered() {
+		out = append(out, barButton(actSSHVPN, m.sshVPNLabel()))
+	}
 	return out
 }
 
@@ -264,6 +274,9 @@ func (m *Model) securityAction(id kittui.ActionID) func() tea.Cmd {
 	}
 	if id == actAdd && m.sshPortOffered() {
 		return m.sshPortAction
+	}
+	if id == actSSHVPN && m.sshVPNOffered() {
+		return m.sshVPNAction
 	}
 	if id != actEdit || !m.sshHardenable() {
 		return nil

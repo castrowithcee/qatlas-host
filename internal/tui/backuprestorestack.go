@@ -97,9 +97,21 @@ func (msg restoreStackMsg) applyTo(m *Model) {
 // no dump and that its anonymous volumes stay.
 func (m *Model) restoreStackQuestion(args []string) string {
 	t := m.text
-	var places, dbs []string
+	places, tail := m.stackPartsText(args[3:])
+	question := t.Lookup(textAskBkRestoreStack, kittui.Escape(args[2]), args[1], args[0], strings.Join(places, ", "))
+	if len(places) == 0 {
+		question = t.Lookup(textAskBkRestoreStackDumps, kittui.Escape(args[2]), args[1], args[0])
+	}
+	return question + tail
+}
+
+// stackPartsText names the folders and volumes of the parts of a stack restore and, in the tail, its databases, why
+// it has no dump and that its anonymous volumes stay.
+func (m *Model) stackPartsText(parts []string) (places []string, tail string) {
+	t := m.text
+	var dbs []string
 	way, anonymous := "", false
-	for _, a := range args[3:] {
+	for _, a := range parts {
 		kind, value, _ := strings.Cut(a, "=")
 		switch kind {
 		case "way":
@@ -116,21 +128,17 @@ func (m *Model) restoreStackQuestion(args []string) string {
 			dbs = append(dbs, t.Lookup(textBkrStackDump, k, kittui.Escape(service)))
 		}
 	}
-	question := t.Lookup(textAskBkRestoreStack, kittui.Escape(args[2]), args[1], args[0], strings.Join(places, ", "))
-	if len(places) == 0 {
-		question = t.Lookup(textAskBkRestoreStackDumps, kittui.Escape(args[2]), args[1], args[0])
-	}
 	note := map[string]kittui.TextID{"command": textBkrStackNoDumpCommand, "stop": textBkrStackNoDumpStop}[way]
 	switch {
 	case len(dbs) > 0:
-		question += " " + t.Lookup(textBkrStackDumps, strings.Join(dbs, ", "))
+		tail = " " + t.Lookup(textBkrStackDumps, strings.Join(dbs, ", "))
 	case note != "":
-		question += " " + t.Lookup(note)
+		tail = " " + t.Lookup(note)
 	default:
-		question += " " + t.Lookup(textBkrStackNoDumpFiles)
+		tail = " " + t.Lookup(textBkrStackNoDumpFiles)
 	}
 	if anonymous {
-		question += " " + t.Lookup(textBkrStackAnonymous)
+		tail += " " + t.Lookup(textBkrStackAnonymous)
 	}
-	return question
+	return places, tail
 }

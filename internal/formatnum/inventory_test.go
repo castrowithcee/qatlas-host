@@ -93,6 +93,8 @@ var stores = []store{
 // program's own format.
 var exceptions = []struct{ Source, Reason string }{
 	{"backup/archive.go", "the data files of a backup and its command file; meta.json, which is numbered, names them"},
+	{"host/backuptarget/archive_export.go", "a tar or zip archive the tool writes, put once under a new name the admin chooses; qhost never reads it back as state"},
+	{"host/backuptarget/archive_unpack.go", "the entries of a tar or zip archive, unpacked as they are into a private folder for a restore"},
 	{"dbdump/store.go", "the dump files of the databases, in the formats of their tools, and the result file, whose number service/dumps.go puts into the bytes it hands over"},
 	{"backupforeign/foreign.go", "none: it opens folders through nofollow to read the configuration of other backup tools and writes nothing"},
 	{"backupforeign/systemd.go", "none: it opens folders through nofollow to read the timers of other backup tools and writes nothing"},

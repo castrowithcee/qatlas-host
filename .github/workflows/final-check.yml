@@ -34,7 +34,8 @@ jobs:
         # enforces it. Cut by local run time: first-setup ~15 min, heal ~12, the others up to 9; proxy-network
         # has a part of its own so that no other part grows, and fail2ban, traefik-routes and vpn, which need only install, join it.
         # crowdsec, a few minutes, joins docker as the other recipe from a vendor package source that the fakes
-        # serve. A part with host runs on the simulated Rocky Linux host of that release and only sections of
+        # serve, and web-host, which sets up Docker, Caddy and fail2ban on a second host without Docker, joins it too.
+        # A part with host runs on the simulated Rocky Linux host of that release and only sections of
         # scenario_rhel; the test needs every one of them on both releases.
         include:
           - part: unit
@@ -43,9 +44,9 @@ jobs:
           - part: e2e-heal
             sections: heal
           - part: e2e-tui
-            sections: tui-sudo access host-key host-tui host-resources software epel packages backups
+            sections: tui-sudo access host-key host-tui host-resources software epel packages backups backup-archive
           - part: e2e-docker
-            sections: docker docker-stack crowdsec
+            sections: docker docker-stack crowdsec web-host
           - part: e2e-rootless
             sections: rootless tui-proposals host-setup
           - part: e2e-sources

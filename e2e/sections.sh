@@ -49,6 +49,7 @@ traefik-routes scenario_traefik_routes
 traefik-routes scenario_proxy_switch
 traefik-routes scenario_traefik_labels
 fail2ban       scenario_fail2ban
+web-host       scenario_web_host
 crowdsec       scenario_crowdsec
 vpn            scenario_vpn_takeover
 vpn            scenario_vpn_hub
@@ -95,6 +96,7 @@ backups        scenario_backup_adopt
 backups        scenario_backup_regular
 backups        scenario_backup_dumps
 backups        scenario_backup_borg
+backup-archive scenario_backup_archive
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates
@@ -165,6 +167,7 @@ docker         install
 docker-stack   install
 traefik-routes install
 fail2ban       install
+web-host       install
 crowdsec       install
 vpn            install
 instance       install
@@ -173,6 +176,7 @@ proxy-network  deploy
 access         deploy
 tui-sudo       deploy
 backups        install
+backup-archive backups
 heal           deploy
 update         deploy
 window         update

@@ -35,6 +35,14 @@
 # needs the rules: ufw status shows the route rule with its comment and iptables the MASQUERADE rule for the network, and
 # both are gone with the last such device. The list shows all as devices, and removing a device cuts it off. The devices
 # run only for this section.
+# While the hub runs, one device as a login of the admin proves closing SSH to the outside: the device logs in over the
+# test network and over the VPN, and sudo qhost vpn ssh close --revert-after 1m --confirm leaves ufw one rule for the port
+# of SSH, from the network of the VPN with the comment SSH from the VPN only, and none for everyone; qhost host ssh says
+# vpn, and a login over the test network is refused. Unconfirmed, the change is taken back at its deadline (rule for
+# everyone back, qhost host ssh says everyone). Closed again, a new SSH login over the VPN confirms it with sudo qhost host
+# confirm, the change stays after its deadline and SSH stays reachable over the VPN only. sudo qhost vpn ssh open puts
+# the rule for everyone back and deletes the one of the VPN. The driver reaches the host with docker exec, so the closing
+# cuts off nothing of it; the rule for everyone and the key of the device are put back as found.
 # Last, while the hub runs, it moves to a new host: a device C joins hub A, sudo qhost vpn hub export on A writes the
 # moving package as a new file of the admin (0600) without the key in plain (the password comes through --stdin from a
 # file, and script gives the call the terminal that --stdin needs), and a third host B of the same image refuses a wrong
@@ -665,6 +673,7 @@ $(vpn_diagnose)"
 
 	vpn_members
 	vpn_devices
+	vpn_ssh_close
 	vpn_move
 
 	step 'sudo qhost vpn hub remove takes the hub back, and the recipe is removed'
@@ -692,4 +701,95 @@ $(vpn_diagnose)"
 	docker exec "$host" rm -f /etc/qhost/recipes.json
 	packages_reset_updates || fail 'cannot reset the package source'
 	log 'scenario: the hub of WireGuard ran on qhost0 with its port open for the reason WireGuard, took a second host by invitation, pinged it both ways, cut it off, took devices with a key made by qhost and with a key of their own, routed the internet of one, kept its key in its file, moved with a package to a new host that took over the key and the device while the DNS name changed, and was removed again'
+}
+
+# vpn_ssh_ext prints who reaches SSH from the network, as qhost host ssh reads it on the hub.
+vpn_ssh_ext() {
+	docker exec "$host" qhost --output json host ssh | jq -r '.ssh_external'
+}
+
+# vpn_ssh_ext_is succeeds when qhost host ssh says $1.
+vpn_ssh_ext_is() { [ "$(vpn_ssh_ext)" = "$1" ]; }
+
+# vpn_ssh_world succeeds when ufw has the rule that lets everyone in on port 22.
+vpn_ssh_world() { docker exec "$host" ufw status | grep -Eq '^22/tcp( \(v6\))? +ALLOW +Anywhere'; }
+
+# vpn_ssh_vpnrule succeeds when ufw has the rule for the network of the VPN on port 22 with its reason.
+vpn_ssh_vpnrule() { docker exec "$host" ufw status | grep -E '^22/tcp +ALLOW +10\.99\.0\.0/24' | grep -qF '# SSH from the VPN only'; }
+
+# vpn_ssh_login runs the command $3 in a new SSH login of the admin on the address $2 from the container $1 with the
+# key of the device, with a terminal, and prints what it wrote; an unreachable address ends it after 5 seconds.
+vpn_ssh_login() {
+	docker exec "$1" ssh -tt -i /root/e2e-vpn-ssh -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR "$admin@$2" "$3" </dev/null 2>&1
+}
+
+# vpn_ssh_past succeeds when the time $1, in seconds, has passed.
+vpn_ssh_past() { [ "$(date +%s)" -ge "$1" ]; }
+
+# vpn_ssh_close runs the steps of closing SSH while the hub runs; see the head.
+vpn_ssh_close() {
+	vs_dev=$prefix-vpn-ssh vs_dns=vpn.example.org vs_hub=10.99.0.1
+	vs_ip=$(docker inspect -f "{{(index .NetworkSettings.Networks \"$net\").IPAddress}}" "$host") && [ -n "$vs_ip" ] || fail 'cannot read the address of the hub on the test network'
+	(umask 077 && : >"$work/vpn-seen")
+	vs_world_was=no
+	vpn_ssh_world && vs_world_was=yes
+
+	step 'a device with a key of the admin logs in over the test network and over the VPN while SSH is open to everyone'
+	[ "$vs_world_was" = yes ] || docker exec "$host" ufw allow 22/tcp comment 'SSH server' >/dev/null || fail 'cannot open port 22 in ufw'
+	vpn_device_start "$vs_dev" "$vs_ip" "$vs_dns"
+	vpn_device_add e2e-ssh
+	vpn_device_up "$vs_dev" "$vd_conf"
+	wait_for 'the device to reach the hub' 30 vpn_ping "$vs_dev" "$vs_hub"
+	docker exec "$vs_dev" ssh-keygen -q -t ed25519 -N '' -C e2e-vpn-ssh -f /root/e2e-vpn-ssh || fail 'the device cannot make an SSH key'
+	docker exec "$vs_dev" cat /root/e2e-vpn-ssh.pub | as_admin 'cat >>~/.ssh/authorized_keys' || fail 'cannot authorize the key of the device'
+	vs_who='echo $SSH_CONNECTION'
+	out=$(vpn_ssh_login "$vs_dev" "$vs_ip" "$vs_who") || fail "the login over the test network failed while SSH is open: $out"
+	out=$(vpn_ssh_login "$vs_dev" "$vs_hub" "$vs_who") || fail "the login over the VPN failed while SSH is open: $out"
+	printf '%s' "$out" | grep -q '^10\.99\.0\.' || fail "the login over the VPN does not come from the network of the VPN: $out"
+	vpn_ssh_ext_is everyone || fail "qhost host ssh does not say everyone while SSH is open: $(vpn_ssh_ext)"
+
+	step 'closing SSH without a confirmation leaves ufw the rule of the VPN only, and a login from outside is refused'
+	out=$(vpn_run "$host" vpn ssh close --revert-after 1m) || fail "vpn ssh close failed: $out $(cat "$work/vpn.err")"
+	vs_id=$(printf '%s' "$out" | jq -r '.journal_id // empty')
+	[ -n "$vs_id" ] || fail "vpn ssh close reports no journal entry: $out"
+	vpn_ssh_vpnrule || fail "ufw lacks the rule of the VPN for port 22: $(docker exec "$host" ufw status)"
+	if vpn_ssh_world; then fail "ufw still lets everyone in on port 22: $(docker exec "$host" ufw status)"; fi
+	vpn_ssh_ext_is vpn || fail "qhost host ssh does not say vpn: $(vpn_ssh_ext)"
+	docker exec "$host" qhost --output json host ssh | jq -e --arg id "$vs_id" '.vpn_network == "10.99.0.0/24" and .ssh_close_id == $id' >/dev/null ||
+		fail "qhost host ssh does not name the network and the change: $(docker exec "$host" qhost --output json host ssh)"
+	if out=$(vpn_ssh_login "$vs_dev" "$vs_ip" "$vs_who"); then fail "a login over the test network worked while SSH is closed to the outside: $out"; fi
+	vpn_ssh_login "$vs_dev" "$vs_hub" true >/dev/null || fail 'a login over the VPN failed while SSH is closed to the outside'
+
+	step 'the unconfirmed closing is taken back at its deadline'
+	wait_for 'SSH to be open to everyone again' 150 vpn_ssh_ext_is everyone
+	vpn_ssh_world || fail "ufw has no rule for everyone on port 22 after the take-back: $(docker exec "$host" ufw status)"
+	if vpn_ssh_vpnrule; then fail 'the rule of the VPN is still there after the take-back'; fi
+	vpn_ssh_login "$vs_dev" "$vs_ip" true >/dev/null || fail 'a login over the test network failed after the take-back'
+
+	step 'closing again, a new SSH login over the VPN confirms it, and SSH stays reachable over the VPN only after the deadline'
+	out=$(vpn_run "$host" vpn ssh close --revert-after 1m) || fail "vpn ssh close failed: $out $(cat "$work/vpn.err")"
+	vs_id=$(printf '%s' "$out" | jq -r '.journal_id // empty')
+	vs_until=$(date -d "$(printf '%s' "$out" | jq -r '.revert_at // empty')" +%s) || fail "vpn ssh close reports no deadline: $out"
+	[ -n "$vs_id" ] || fail "vpn ssh close reports no journal entry: $out"
+	out=$(vpn_ssh_login "$vs_dev" "$vs_hub" "sudo qhost --output json host confirm $vs_id") || fail "the confirmation in a new SSH login over the VPN failed: $out"
+	printf '%s' "$out" | tr -d ' \r\n' | grep -q "\"journal_id\":\"$vs_id\"" || fail "the confirmation does not name $vs_id: $out"
+	wait_for 'the deadline of the closing to pass' 90 vpn_ssh_past $((vs_until + 10))
+	vpn_ssh_ext_is vpn || fail "SSH is not closed to the outside after the deadline of a confirmed closing: $(vpn_ssh_ext)"
+	vpn_ssh_vpnrule && ! vpn_ssh_world || fail "ufw does not hold the rule of the VPN only after the deadline: $(docker exec "$host" ufw status)"
+	if out=$(vpn_ssh_login "$vs_dev" "$vs_ip" true); then fail "a login over the test network worked after the confirmed closing: $out"; fi
+	vpn_ssh_login "$vs_dev" "$vs_hub" true >/dev/null || fail 'a login over the VPN failed after the confirmed closing'
+
+	step 'vpn ssh open puts the rule for everyone back and deletes the rule of the VPN'
+	out=$(vpn_run "$host" vpn ssh open) || fail "vpn ssh open failed: $out $(cat "$work/vpn.err")"
+	vpn_ssh_world || fail "ufw has no rule for everyone on port 22 after the opening: $(docker exec "$host" ufw status)"
+	if vpn_ssh_vpnrule; then fail 'the rule of the VPN is still there after the opening'; fi
+	vpn_ssh_ext_is everyone || fail "qhost host ssh does not say everyone after the opening: $(vpn_ssh_ext)"
+	vpn_ssh_login "$vs_dev" "$vs_ip" true >/dev/null || fail 'a login over the test network failed after the opening'
+
+	as_admin "sed -i '/e2e-vpn-ssh/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys"
+	[ "$vs_world_was" = yes ] || docker exec "$host" ufw delete allow 22/tcp >/dev/null || fail 'cannot close port 22 in ufw again'
+	out=$(vpn_run "$host" vpn devices remove e2e-ssh) || fail "vpn devices remove failed: $out $(cat "$work/vpn.err")"
+	docker rm -f -v "$vs_dev" >/dev/null || fail 'cannot remove the device'
+	rm -f "$work/vpn-seen" "$work/vpn.out" "$work/vpn.err"
 }

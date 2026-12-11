@@ -40,6 +40,10 @@ type recipeRow struct {
 type softwareRead struct {
 	rows    []recipeRow
 	backend string
+	// reg and cols are the recipes and the collections the rows and the list come from; cols is nil where a build
+	// has none.
+	reg  *recipe.Registry
+	cols *recipe.Collections
 }
 
 // softwareState is what the area holds. open names the recipe whose view is shown, empty while the list shows.
@@ -88,7 +92,9 @@ func readSoftwareSystem(ctx context.Context) (softwareRead, error) {
 		return softwareRead{}, err
 	}
 	env := pkgmgr.SystemEnv()
-	return detectRecipes(ctx, recipes.Default(), pkgReader{env}, st, pkgmgr.BackendName(env))
+	found, err := detectRecipes(ctx, recipes.Default(), pkgReader{env}, st, pkgmgr.BackendName(env))
+	found.cols = recipes.Collections()
+	return found, err
 }
 
 // readRecipeState reads the state file without creating it: a host without a recipe has none.
@@ -111,7 +117,7 @@ func (r pkgReader) Installed(ctx context.Context, names []string) (map[string]st
 
 // detectRecipes finds every recipe of reg on the host.
 func detectRecipes(ctx context.Context, reg *recipe.Registry, rd recipe.Reader, st recipe.State, backend string) (softwareRead, error) {
-	out := softwareRead{backend: backend}
+	out := softwareRead{backend: backend, reg: reg}
 	for _, name := range reg.Names() {
 		rec, _ := reg.Get(name)
 		d, err := recipe.Detect(ctx, rd, rec, st)
@@ -162,7 +168,7 @@ func (m *Model) fillSoftware() {
 		}
 		p.list, p.lang = l, m.lang
 	}
-	items := make([]kittui.ListItem, 0, len(p.found.rows))
+	items := m.collectionItems()
 	for _, r := range p.found.rows {
 		items = append(items, kittui.ListItem{ID: kittui.ItemID(r.rec.Name),
 			Cells: []string{r.rec.Title.In(string(m.lang)), m.recipeStatus(r.det), recipeVersion(r), r.rec.Summary.In(string(m.lang))}})
@@ -322,6 +328,12 @@ func (m *Model) softwareView(width, height int) string {
 	var warn []string
 	if p.err != nil {
 		warn = m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textRcpStaleRead), width)
+	}
+	if c, ok := m.selectedCollection(); ok && p.open != "" {
+		lines := append(warn, m.framed(c.Title.In(string(m.lang)), m.collectionState(c), width, 0, func(w int) []string {
+			return m.collectionLines(c, w)
+		})...)
+		return strings.Join(lines[:min(len(lines), height)], "\n")
 	}
 	if r, ok := m.selectedRecipe(); ok && p.open != "" {
 		lines := append(warn, m.framed(r.rec.Title.In(string(m.lang)), m.recipeStatus(r.det), width, 0, func(w int) []string {

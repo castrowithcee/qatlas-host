@@ -116,6 +116,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
 	// Marking an origin as known acts on Security > Unusual activity only.
 	actKnown: {onAnomalies},
+	// Closing SSH to the VPN and opening it again act on Security > SSH only.
+	actSSHVPN: {onSSH},
 	// Leaving a step of the first setup acts on its page only.
 	actSkip: {onSetup},
 	// The pages of entries act in the full view of Monitoring > Logs only.
@@ -124,7 +126,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actBackupCheck: {onBackups}, actBackupShowKey: {onBackups},
 	// Switching the regular backup on and off and running it act on its page only.
 	actBackupOn: {onBackupRegular}, actBackupOff: {onBackupRegular}, actBackupNow: {onBackupRegular}, actBackupAdopt: {onBackupRegular},
-	actBackupBrowse: {onBackupRegular}, actBackupRestore: {onBackupRegular}, actBackupRestoreStack: {onBackupRegular},
+	actBackupBrowse: {onBackupRegular}, actBackupRestore: {onBackupRegular}, actBackupRestoreStack: {onBackupRegular}, actBackupExport: {onBackupRegular}, actBackupImport: {onBackupRegular},
 	// The recipe actions act on Software only.
 	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware},
 	// The fix and accept actions act on Security > Assessment only.
