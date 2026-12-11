@@ -90,6 +90,8 @@ Actions (a secret input is marked with stdin):
   firewall.containers  (turns on the firewall for containers: ufw, or where firewalld leads a table of nftables, decides also for the ports Docker publishes; undo turns it off)
   firewall.open-from <cidr> <port> <tcp|udp> <reason>  (opens a port for one IPv4 network only, with the reason as the comment of the ufw rule; route.add to a port on the host does it for the network of the proxy; not proposable)
   firewall.close-from <cidr> <port> <tcp|udp>  (deletes that rule; never the port of the SSH server; route.remove does it for the network of the proxy)
+  ssh.close-external <network>  (SSH can be reached from the network of your VPN only: a ufw rule for it, then the rule for everyone is deleted; run by qhost vpn ssh close, taken back after 10 minutes unless a login through the VPN confirms it; not proposable)
+  ssh.open-external <network>  (lets everyone reach SSH again and deletes that rule; run by qhost vpn ssh open, no deadline)
   firewall.reason-set <port> <tcp|udp> <reason>  (saves why a port is open, for a firewall without a comment per rule; refused where qhost leads ufw)
   firewall.reason-remove <port> <tcp|udp>  (removes that reason)
   firewall.takeover-setup <nftables|iptables|plesk> [panel-stops-leading] <port>/<tcp|udp>...  (step 1 of taking the firewall over into ufw: turns ufw on with the ports the other firewall lets in)

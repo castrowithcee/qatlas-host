@@ -76,6 +76,8 @@ type firewallState struct {
 	File     fileState   `json:"file"`
 	Rules    []fileState `json:"rules,omitempty"`
 	Firewall string      `json:"firewall,omitempty"`
+	// SSH lets the change close the port of the SSH server; only ssh.close-external sets it, with a rule for the VPN.
+	SSH bool `json:"ssh,omitempty"`
 	firewalldState
 }
 
@@ -383,7 +385,7 @@ func (c *firewallChange) apply(ctx context.Context, ports []hostfirewall.OpenPor
 	case at < 0:
 		return nil, Refusef("nothing to close: ufw has no rule that opens port %d (%s) for everyone", st.Port, st.Protocol)
 	}
-	if err := c.h.refuseSSHPort(ctx, st.Port); err != nil {
+	if err := c.h.refuseSSHPort(ctx, st.Port); err != nil && !st.SSH {
 		return nil, err
 	}
 	st.Reason = ports[at].Reason

@@ -72,7 +72,7 @@ func (w *fwWorld) Run(_ context.Context, c Command) ([]byte, error) {
 		data = append(data, line+"\n"...)
 	case c.Argv[1] == "--force" && c.Argv[2] == "delete":
 		spec := strings.Split(c.Argv[4], "/")
-		prefix := fmt.Sprintf("### tuple ### allow %s %s 0.0.0.0/0 any", spec[1], spec[0])
+		prefix := fmt.Sprintf("### tuple ### allow %s %s 0.0.0.0/0 any 0.0.0.0/0 in", spec[1], spec[0]) // ufw deletes the rule for everyone only
 		var keep []string
 		for _, l := range strings.Split(string(data), "\n") {
 			if l != "" && !strings.HasPrefix(l, prefix) {

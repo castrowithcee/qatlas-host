@@ -39,6 +39,8 @@ var notFunctions = map[string]string{
 	"vpn join":               "a person pastes the invitation of the hub, and the host makes its private key; the action vpn.join is not proposable",
 	"vpn devices add":        "a person adds a device and alone sees its private key once; the action vpn.device-add is not proposable",
 	"vpn devices remove":     "who may reach the hosts through the VPN is decided by a person; the action vpn.member-remove is not proposable",
+	"vpn ssh close":          "closing SSH to the outside can lock everyone out when the VPN fails; only an admin decides it, the action ssh.close-external is not proposable",
+	"vpn ssh open":           "changes the host as root; an agent proposes the action ssh.open-external, and an admin applies it with sudo",
 	"vpn take-over":          "a person takes over a WireGuard that is there and renames its interface; the action vpn.take-over is not proposable",
 	"backup target show-key": "shows the key of the backups to a person; an agent never sees it",
 	"backup browse":          "lists a snapshot with the key of the target, which only a person lets happen",
