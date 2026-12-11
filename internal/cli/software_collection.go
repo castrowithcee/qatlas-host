@@ -136,31 +136,46 @@ func runCollectionSteps(c *cobra.Command, program *cobracli.Program, col recipe.
 		return changeFailed(fmt.Errorf("software install: %w", err))
 	}
 	runner := changeEnv.liveRunner(journal, c.ErrOrStderr())
-	report := output.Collection{Columns: []string{"step", "recipe", "do", "result", "journal_id", "error"}}
+	var rows, ids []string
 	var done []string
 	var stop error
 	for i, s := range steps {
-		row := output.Row{"step": i + 1, "recipe": s.recipe, "do": string(s.do), "result": "kept", "journal_id": "", "error": ""}
-		report.Rows = append(report.Rows, row)
-		if s.do == recipe.DoKeep {
-			continue
-		}
-		res, err := runner.Apply(c.Context(), s.action, s.args, nil)
-		switch {
-		case err != nil:
-			row["result"], row["error"] = hostchange.ResultFailed, err.Error()
-		default:
-			row["result"], row["journal_id"], row["error"] = res.Entry.Result, res.Entry.ID, res.Entry.Error
-			if res.Entry.Result == hostchange.ResultApplied {
-				done = append(done, s.recipe)
-				continue
+		result, id, problem := "kept", "", ""
+		if s.do != recipe.DoKeep {
+			res, err := runner.Apply(c.Context(), s.action, s.args, nil)
+			switch {
+			case err != nil:
+				result, problem = hostchange.ResultFailed, err.Error()
+			default:
+				result, id, problem = res.Entry.Result, res.Entry.ID, res.Entry.Error
 			}
 		}
+		rows = append(rows, strings.TrimSpace(fmt.Sprintf("%s %s: %s %s", s.recipe, s.do, result, id)))
+		if id != "" {
+			ids = append(ids, id)
+		}
+		if result == "kept" || result == hostchange.ResultApplied {
+			done = append(done, s.recipe)
+			continue
+		}
 		stop = fmt.Errorf("%s stopped at step %d of %d, %s: %s. Done and kept: %s. Not run: %s",
-			col.Title.EN, i+1, len(steps), s.recipe, row["error"], listOrNone(done), listOrNone(recipeNames(steps[i+1:])))
+			col.Title.EN, i+1, len(steps), s.recipe, problem, listOrNone(done), listOrNone(recipeNames(steps[i+1:])))
 		break
 	}
-	if err := output.Encode(c.OutOrStdout(), program.Format(), report); err != nil {
+	result, problem := hostchange.ResultApplied, ""
+	if stop != nil {
+		result, problem = hostchange.ResultFailed, stop.Error()
+	}
+	// The fields of a single change, so that the interface reads the report as any other, plus one line per step.
+	if err := output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
+		{Name: "journal_id", Value: strings.Join(ids, ", ")},
+		{Name: "action", Value: "software.install " + col.Name},
+		{Name: "sentence", Value: "Set up " + col.Title.EN + "."},
+		{Name: "result", Value: result},
+		{Name: "reversible", Value: len(ids) > 0},
+		{Name: "error", Value: problem},
+		{Name: "steps", Value: listValueSep(program.Format(), rows, "; ")},
+	}}); err != nil {
 		return err
 	}
 	if stop != nil {

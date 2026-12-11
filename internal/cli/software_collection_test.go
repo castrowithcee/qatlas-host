@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -50,8 +51,11 @@ func TestSoftwareInstallWebHostRunsOneChangePerRecipeInOrder(t *testing.T) {
 	if got := strings.Join(f.w.calls, "|"); got != want {
 		t.Errorf("commands %s, want %s", got, want)
 	}
-	if len(f.audited) != 3 || strings.Count(out, `"result": "applied"`)+strings.Count(out, `"result":"applied"`) != 3 {
-		t.Errorf("each recipe is a journal entry: %d audited, report %s", len(f.audited), out)
+	m := decode(t, out)
+	steps := fmt.Sprint(m["steps"])
+	if len(f.audited) != 3 || m["result"] != "applied" || m["journal_id"] == "" ||
+		!strings.Contains(steps, "docker take-over: applied") || !strings.Contains(steps, "caddy install: applied") {
+		t.Errorf("each recipe is a journal entry: %d audited, report %v", len(f.audited), m)
 	}
 }
 
@@ -81,7 +85,7 @@ func TestSoftwareInstallWebHostStopsAtTheFailedStepAndKeepsTheFinishedOnes(t *te
 	if got := strings.Join(f.w.calls, "|"); got != "demo-set docker recipe.install" || len(f.audited) != 1 {
 		t.Errorf("only docker may have run: %s, audited %d", got, len(f.audited))
 	}
-	if !strings.Contains(out, "cannot be set up now") {
+	if m := decode(t, out); m["result"] != "failed" || !strings.Contains(m["error"].(string), "cannot be set up now") {
 		t.Errorf("the report names the reason: %s", out)
 	}
 }

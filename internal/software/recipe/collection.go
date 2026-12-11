@@ -95,14 +95,23 @@ type Member struct {
 // and a question whose recipe qhost leads already needs no answer. Naming another recipe than the one led is
 // refused: the collection never sets up a second one of the same slot.
 func (c Collection) Plan(ctx context.Context, rd Reader, reg *Registry, st State, choice, settings map[string]string) ([]Member, error) {
+	return c.PlanWith(reg, func(rec Recipe) (Detection, error) { return Detect(ctx, rd, rec, st) }, choice, settings)
+}
+
+// Finder says what the host has of a recipe; Detect is the live one, a screen that has read the host already
+// answers from what it holds.
+type Finder func(Recipe) (Detection, error)
+
+// PlanWith is Plan with the finding of the host given by find.
+func (c Collection) PlanWith(reg *Registry, find Finder, choice, settings map[string]string) ([]Member, error) {
 	var steps []Member
 	for _, s := range c.Slots {
-		name, err := c.pick(ctx, rd, reg, st, s, choice)
+		name, err := c.pick(reg, find, s, choice)
 		if err != nil {
 			return nil, err
 		}
 		rec, _ := reg.Get(name)
-		d, err := Detect(ctx, rd, rec, st)
+		d, err := find(rec)
 		if err != nil {
 			return nil, err
 		}
@@ -132,14 +141,14 @@ func doFor(d Detection) Do {
 }
 
 // pick returns the recipe of a slot: its only one, the one the person named, or the one qhost leads.
-func (c Collection) pick(ctx context.Context, rd Reader, reg *Registry, st State, s Slot, choice map[string]string) (string, error) {
+func (c Collection) pick(reg *Registry, find Finder, s Slot, choice map[string]string) (string, error) {
 	if !s.Choice() {
 		return s.Recipes[0], nil
 	}
 	var led string
 	for _, n := range s.Recipes {
 		rec, _ := reg.Get(n)
-		if d, err := Detect(ctx, rd, rec, st); err != nil {
+		if d, err := find(rec); err != nil {
 			return "", err
 		} else if d.Entry != nil && !d.Stale {
 			led = n

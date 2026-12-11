@@ -21,7 +21,7 @@ func WebHost() recipe.Collection {
 				Label: recipe.Text{EN: "Reverse proxy", DE: "Reverse-Proxy"},
 				Help: recipe.Text{
 					EN: "The proxy sends each domain to one of your apps over HTTPS. Traefik and Caddy do the same and use the same ports 80 and 443, so only one is set up. Its settings are asked next.",
-					DE: "Der Proxy leitet jede Domain per HTTPS zu einer Ihrer Apps. Traefik und Caddy leisten dasselbe und brauchen dieselben Ports 80 und 443, deshalb wird nur einer eingerichtet. Seine Einstellungen werden danach abgefragt."}},
+					DE: "Der Proxy leitet jede Domain per HTTPS zu einer deiner Apps. Traefik und Caddy leisten dasselbe und brauchen dieselben Ports 80 und 443, deshalb wird nur einer eingerichtet. Seine Einstellungen werden danach abgefragt."}},
 			{Recipes: []string{Fail2banRecipeName}},
 		},
 	}
