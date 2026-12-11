@@ -1,7 +1,8 @@
 #!/bin/sh
 # Section web-host: the collection Web host, set up on a simulated host without Docker (the base image debian-nodocker,
 # started here beside the first one, with the package source of Docker served as in the section docker and the local
-# package source of the image for fail2ban). A bad answer
+# package source of the image for fail2ban; the file server of the first leaves port 443 once Docker is installed, so that
+# Caddy can publish it). A bad answer
 # (proxy=nginx) and a call without --confirm change nothing: no Docker, no stack, no state. Then one call, qhost software
 # install web-host proxy=caddy --enable-deploy --confirm, installs Docker CE, sets up the deploy service and the Caddy stack
 # and installs fail2ban, as three changes of their own in this order: the journal lists recipe.install for each, Docker
@@ -20,7 +21,13 @@ wh_diagnose() {
 	log "scenario: software: $(as_admin 'qhost software list --output table 2>&1')"
 	log "scenario: journal: $(as_admin 'sudo qhost host journal --output table 2>&1' | cut -c 1-200)"
 	log "scenario: containers: $(docker exec "$host" docker ps -a --format '{{.Names}} {{.Image}} {{.Status}}' 2>&1)"
-	log "scenario: journal of the deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 30 --no-pager 2>&1)"
+	log "scenario: state of Caddy: $(docker exec "$host" docker inspect -f '{{.State.Status}} {{.State.Error}} {{.State.ExitCode}}' caddy-caddy-1 2>&1)"
+	log "scenario: log of Caddy: $(docker exec "$host" docker logs --tail 30 caddy-caddy-1 2>&1)"
+	log "scenario: networks: $(docker exec "$host" docker network ls 2>&1)"
+	log "scenario: stacks: $(qd stack list 2>&1)"
+	log "scenario: status of the stack caddy: $(qd --output json status | grep 'stack.caddy' 2>&1)"
+	log "scenario: listeners: $(docker exec "$host" ss -ltnp 2>&1)"
+	log "scenario: journal of the deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 80 --no-pager 2>&1)"
 }
 
 # wh_nothing_changed fails unless the host still has no Docker, no state file of the recipes and no stack folder.
@@ -53,6 +60,10 @@ scenario_web_host() {
 	wh_nothing_changed 'the call without --confirm'
 
 	step 'software install web-host sets up Docker, Caddy and fail2ban in this order, each as a change of its own'
+	# The file server for download.docker.com listens on port 443 of the host, which Caddy publishes too: it goes as soon as
+	# the packages of Docker are installed, which are all it serves.
+	docker exec -d "$host" sh -c 'until dpkg-query -W -f "\${Status}" docker-compose-plugin 2>/dev/null | grep -q "install ok installed"; do sleep 0.2; done
+		pkill -f "e2e-fakes fil[e]s"'
 	flat=$(software_apply install web-host proxy=caddy --enable-deploy)
 	ids=$(json_value "$flat" journal_id | tr ',' ' ')
 	[ "$(printf '%s\n' $ids | wc -l)" -eq 3 ] || fail "software install web-host reports no three journal entries: $flat"
