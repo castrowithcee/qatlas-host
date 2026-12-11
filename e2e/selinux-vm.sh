@@ -4,11 +4,12 @@
 # that the host service and the deploy service start, binds a stack folder whose stack writes into a bound folder from a
 # container that SELinux confines, updates both services with the self-update to a second signed test release, checks
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
-# of 'qhost doctor' and a login of a control station over SSH, and fails on every SELinux denial of the audit log since
-# the boot. The VM runs the GitHub releases fake of e2e/fakes
-# itself and resolves github.com and api.github.com to it; Docker CE comes from its RHEL repository, as on a real host,
-# with its SELinux support switched on, so that containers run confined (container_t); git comes from the
-# distribution. semanage is not installed by the job: the run shows whether the image with Docker CE has it.
+# of 'qhost doctor' and a login of a control station over SSH, sets up the firewall for containers under firewalld and
+# requires its table loaded after a restart, and fails on every SELinux denial of the audit log since the first boot.
+# The VM runs the GitHub releases fake of e2e/fakes itself and resolves github.com and api.github.com to it; Docker CE
+# comes from its RHEL repository, as on a real host, with its SELinux support switched on, so that containers run
+# confined (container_t); git comes from the distribution. semanage is not installed by the job: the run shows whether
+# the image with Docker CE has it.
 # Everything runs as root over SSH, so no check depends on the admin group of the distribution.
 #
 #   e2e/selinux-vm.sh 9|10
@@ -202,7 +203,7 @@ prepare_vm() {
 # boot.
 # ausearch reads standard input instead of the log when that is not a terminal, as over ssh -n; --input-logs prevents it.
 avc_new() {
-	out=$(vm "ausearch --input-logs -m $avc_types -i --checkpoint /root/qhost-e2e-avc.checkpoint 2>&1; echo rc=\$?") ||
+	out=$(vm "ausearch --input-logs -m $avc_types -i ${avc_since:-} --checkpoint /root/qhost-e2e-avc.checkpoint 2>&1; echo rc=\$?") ||
 		fail 'cannot read the audit log'
 	rc=${out##*rc=}
 	out=${out%rc=*}
@@ -352,6 +353,39 @@ check_station_login() {
 	log 'a control station logs in over SSH as qhost-control and reads the status'
 }
 
+# firewalld_vm installs and starts firewalld, as on a Rocky Linux host, and restarts Docker so that it adds its rules
+# to it. The image does not hold it, and the check does not rely on it.
+firewalld_vm() {
+	log 'installing firewalld in the VM'
+	vm 'dnf -y -q install firewalld && systemctl enable firewalld && systemctl start firewalld && systemctl restart docker' ||
+		fail "cannot set up firewalld in the VM: $(vm 'systemctl status firewalld docker --no-pager 2>&1 | head -n 30' 2>&1)"
+}
+
+# check_firewall_containers sets up the firewall for containers, restarts the VM, and requires that its unit loads the
+# table inet qhost from /etc/qhost/firewall-containers.nft at the boot. The denials of the time before the restart go
+# to the violations first, then the checkpoint is dropped and the later reads start at the new boot, as the audit
+# serial numbers begin again with it.
+check_firewall_containers() {
+	out=$(vm 'qhost --output json host apply firewall.containers --confirm 2>&1') ||
+		fail "host apply firewall.containers failed: $out"
+	avc_new >>"$work/violations"
+	reboot_vm
+	vm 'rm -f /root/qhost-e2e-avc.checkpoint'
+	avc_since='-ts boot'
+	i=0
+	until vm 'systemctl is-active -q qhost-firewall-containers.service' || [ "$i" -ge 60 ]; do
+		i=$((i + 1))
+		sleep 1
+	done
+	unit=$(vm 'systemctl is-active qhost-firewall-containers.service 2>&1; systemctl status qhost-firewall-containers.service --no-pager 2>&1 | head -n 15')
+	case $unit in active*) ;; *) fail "qhost-firewall-containers.service is not active after the reboot: $unit
+$(vm 'journalctl --no-pager -n 30 -u qhost-firewall-containers 2>&1')" ;; esac
+	out=$(vm 'nft list table inet qhost 2>&1') ||
+		fail "the table inet qhost is not loaded after the reboot: $out
+$(vm 'journalctl --no-pager -n 30 -u qhost-firewall-containers 2>&1')"
+	log 'the firewall for containers is loaded after the reboot'
+}
+
 check_avc() {
 	avc_new >>"$work/violations"
 	[ "$(vm getenforce)" = Enforcing ] || fail "SELinux left the enforcing mode: $(vm getenforce)"
@@ -401,6 +435,7 @@ build_test_files
 make_seed
 boot
 prepare_vm
+firewalld_vm
 check_avc_detection
 install_qhost
 bind_stack
@@ -408,4 +443,5 @@ self_update
 check_labels
 check_doctor
 check_station_login
+check_firewall_containers
 check_avc
