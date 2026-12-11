@@ -459,14 +459,26 @@ vpn_pw_put() {
 
 # vpn_tty_run runs sudo qhost --output json $2... --stdin --confirm on the container $1 and prints its standard output.
 # The password comes from the file of vpn_pw_put on standard input, and script gives the call the terminal that --stdin
-# demands besides it. Standard output and error are also kept like those of vpn_run.
+# demands besides it. Standard output and error are also kept like those of vpn_run. Whatever script itself says (when
+# sudo qhost never ran) is added to the standard error, and the files of an earlier call are removed first, so a failed
+# call never shows the files of another. The status of script is caught: the shell of the section is dash, where set -e
+# also ends this function inside $(...) at the first failing command, before the output is read.
 vpn_tty_run() {
 	vt_c=$1
 	shift
-	docker exec -i -u "$admin" "$vt_c" sh -c "script -qec 'sudo qhost --output json $* --stdin --confirm </tmp/qhost-e2e-pw >/tmp/qhost-e2e-out 2>/tmp/qhost-e2e-err' /dev/null" </dev/null >/dev/null 2>&1
-	vt_rc=$?
-	docker exec "$vt_c" cat /tmp/qhost-e2e-out >"$work/vpn.out"
-	docker exec "$vt_c" cat /tmp/qhost-e2e-err >"$work/vpn.err"
+	: >"$work/vpn.out" && : >"$work/vpn.err" || fail "cannot write $work"
+	vt_rc=0
+	docker exec -i -u "$admin" "$vt_c" sh -c "rm -f /tmp/qhost-e2e-out /tmp/qhost-e2e-err
+		script -qec 'sudo qhost --output json $* --stdin --confirm </tmp/qhost-e2e-pw >/tmp/qhost-e2e-out 2>/tmp/qhost-e2e-err' /dev/null" \
+		</dev/null >"$work/vpn.script" 2>&1 || vt_rc=$?
+	docker exec "$vt_c" cat /tmp/qhost-e2e-out >"$work/vpn.out" 2>/dev/null || :
+	docker exec "$vt_c" cat /tmp/qhost-e2e-err >"$work/vpn.err" 2>/dev/null || :
+	if [ -s "$work/vpn.script" ]; then
+		{ printf '[script, status %s] ' "$vt_rc"; cat "$work/vpn.script"; } >>"$work/vpn.err"
+	elif [ "$vt_rc" != 0 ] && [ ! -s "$work/vpn.err" ]; then
+		printf '[no output of sudo qhost, status %s]\n' "$vt_rc" >>"$work/vpn.err"
+	fi
+	rm -f "$work/vpn.script"
 	cat "$work/vpn.out" "$work/vpn.err" >>"$work/vpn-seen"
 	cat "$work/vpn.out"
 	return $vt_rc
