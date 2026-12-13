@@ -338,7 +338,7 @@ func (c *firewallChange) capture(ctx context.Context) (json.RawMessage, error) {
 		return nil, Refusef("this change is for %s, but %s leads the firewall of this host now, so qhost changes nothing", c.st.Firewall, kind)
 	}
 	if _, err := os.Stat(c.h.Root + firewallDir); err != nil {
-		return nil, Refusef("%s does not exist; qhost does not create it. Set up the deploy service first with 'sudo qhost deploy setup'", firewallDir)
+		return nil, Refusef("%s does not exist; qhost does not create it. Set up the deploy service first with 'sudo qhost deploy-service setup'", firewallDir)
 	}
 	if kind == fwFirewalld {
 		if err := c.captureFirewalld(ctx); err != nil {
