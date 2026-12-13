@@ -155,7 +155,7 @@ func (h FirewallHost) refuseTableHost(ctx context.Context) error {
 	}
 	for _, d := range []string{firewallDir, reasonsDir} {
 		if _, err := os.Stat(h.Root + d); err != nil {
-			return Refusef("%s does not exist; qhost does not create it. Set up the deploy service with 'sudo qhost deploy setup' and install qhost as its installer does", d)
+			return Refusef("%s does not exist; qhost does not create it. Set up the deploy service with 'sudo qhost deploy-service setup' and install qhost as its installer does", d)
 		}
 	}
 	if !hostfirewall.ServiceActive(ctx, h.Env, "docker") {
