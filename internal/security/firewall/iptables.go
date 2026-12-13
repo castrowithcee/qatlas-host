@@ -12,10 +12,44 @@ func iptablesRules(ctx context.Context, env Env) (*rulesets, error) {
 		return nil, err
 	}
 	rs := &rulesets{v4: parseIptables(string(out))}
+	rs.v4.rules = iptResolver{ctx, env, "iptables", map[string]bool{}}.prune(rs.v4.rules)
 	if out6, err := env.Run(ctx, "ip6tables", "-S", "INPUT"); err == nil {
 		rs.v6 = parseIptables(string(out6))
+		rs.v6.rules = iptResolver{ctx, env, "ip6tables", map[string]bool{}}.prune(rs.v6.rules)
 	}
 	return rs, nil
+}
+
+// iptResolver drops the jumps into chains that do nothing, such as the empty chains ufw leaves behind. A chain that
+// cannot be read counts as effective, as does any doubt. A cycle adds nothing by itself; path holds the chains being read.
+type iptResolver struct {
+	ctx     context.Context
+	env     Env
+	program string
+	path    map[string]bool
+}
+
+func (r iptResolver) prune(rules []rule) []rule {
+	var kept []rule
+	for _, ru := range rules {
+		if ru.jump == "" || r.effective(ru.jump) {
+			kept = append(kept, ru)
+		}
+	}
+	return kept
+}
+
+func (r iptResolver) effective(chain string) bool {
+	if r.path[chain] {
+		return false
+	}
+	r.path[chain] = true
+	defer delete(r.path, chain)
+	out, err := r.env.Run(r.ctx, r.program, "-S", chain)
+	if err != nil {
+		return true
+	}
+	return len(r.prune(parseIptables(string(out)).rules)) > 0
 }
 
 // parseIptables reads the output of 'iptables -S INPUT'. A rule is read as far as the options below go; any
@@ -60,6 +94,7 @@ var iptOptions = map[string]func(s *iptState, v string){
 	// Only a rule for new connections lets a port through; one for established ones does not.
 	"--ctstate": func(s *iptState, v string) { s.skip = s.skip || !strings.Contains(v, "NEW") },
 	"-j":        func(s *iptState, v string) { s.target = v },
+	"-g":        func(s *iptState, v string) { s.target = v },
 	"-m":        func(*iptState, string) {},
 	"--comment": func(*iptState, string) {},
 	// The answer of a REJECT, which blocks either way.
@@ -90,7 +125,7 @@ func parseIptablesRule(f []string) (rule, bool) {
 		return rule{}, false
 	default:
 		// A jump to another chain, such as the ones ufw adds.
-		s.ru.unclear = true
+		s.ru.unclear, s.ru.jump = true, s.target
 	}
 	if s.skip || strings.Contains(s.ru.proto, "icmp") {
 		return rule{}, false

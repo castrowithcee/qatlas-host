@@ -23,6 +23,8 @@ type rule struct {
 	accept  bool
 	scoped  bool
 	unclear bool
+	// jump is the chain a jump or goto leads to; the rule counts only when that chain does something.
+	jump string
 }
 
 type portRange struct{ lo, hi int }
