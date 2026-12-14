@@ -57,7 +57,7 @@ type SecurityReport struct {
 	// Recent lists the last of them in time order, at most maxRecentAnomalies.
 	Anomalies []SecurityCount   `json:"anomalies,omitempty"`
 	Recent    []SecurityAnomaly `json:"recent,omitempty"`
-	// Bans are the blocked addresses per blocking tool.
+	// Bans are the bans of the period and the blocked addresses now per blocking tool.
 	Bans []SecurityBans `json:"bans,omitempty"`
 	// Updates is nil when the package manager could not be read.
 	Updates *SecurityUpdates `json:"updates,omitempty"`
@@ -93,13 +93,15 @@ const (
 	BanNotRunning   = "not-running"
 )
 
-// SecurityBans is what one blocking tool (such as fail2ban) blocks now: Count addresses, of which Addresses lists
-// at most maxBanList (Count minus the listed is what the message calls more). State is empty, BanNotInstalled or
-// BanNotRunning. Jails are the bans per jail of fail2ban or scenario of CrowdSec and Origins the networks with the
-// most blocked addresses, both most first.
+// SecurityBans is what one blocking tool (such as fail2ban) blocked in the period and blocks now. Begun is the
+// number of bans that began in the period, Jails their number per jail of fail2ban or scenario of CrowdSec and
+// Origins the networks with the most blocked addresses among them, both most first. Count is the number of addresses
+// blocked now, of which Addresses lists at most maxBanList (Count minus the listed is what the message calls more).
+// State is empty, BanNotInstalled or BanNotRunning.
 type SecurityBans struct {
 	Tool      string             `json:"tool"`
 	State     string             `json:"state,omitempty"`
+	Begun     int                `json:"begun"`
 	Count     int                `json:"count"`
 	Jails     []SecurityBanGroup `json:"jails,omitempty"`
 	Origins   []SecurityBanGroup `json:"origins,omitempty"`
@@ -163,7 +165,7 @@ func safeReport(r *SecurityReport) *SecurityReport {
 	}
 	out.Bans = nil
 	for _, b := range r.Bans {
-		nb := SecurityBans{Tool: cell(mask(b.Tool)), State: mask(b.State), Count: b.Count,
+		nb := SecurityBans{Tool: cell(mask(b.Tool)), State: mask(b.State), Begun: b.Begun, Count: b.Count,
 			Jails: safeGroups(b.Jails), Origins: safeGroups(b.Origins)}
 		for _, a := range b.Addresses[:min(len(b.Addresses), maxBanList)] {
 			nb.Addresses = append(nb.Addresses, cell(mask(a)))
