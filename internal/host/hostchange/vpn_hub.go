@@ -91,13 +91,13 @@ func VPNHubSetupArgs(s vpnhub.Settings) []string {
 // RegisterVPNActions adds the VPN actions, reading the host through h.
 func RegisterVPNActions(r *Registry, h VPNHost) error {
 	for _, d := range []Definition{
-		{ID: ActionVPNHubSetup, Plan: h.planSetup, Inverse: h.inverse}, {ID: ActionVPNHubRemove, Plan: h.planRemove},
+		{ID: ActionVPNHubSetup, Plan: h.planSetup, Inverse: h.inverseGuarded}, {ID: ActionVPNHubRemove, Plan: h.planRemove},
 		{ID: ActionVPNMemberInvite, Plan: h.planInvite, Inverse: h.inverse}, {ID: ActionVPNMemberAdd, Plan: h.planMemberAdd, Inverse: h.inverse},
-		{ID: ActionVPNMemberRemove, Plan: h.planMemberRemove, Inverse: h.inverse}, {ID: ActionVPNJoin, Plan: h.planJoin, Inverse: h.inverse},
+		{ID: ActionVPNMemberRemove, Plan: h.planMemberRemove, Inverse: h.inverse}, {ID: ActionVPNJoin, Plan: h.planJoin, Inverse: h.inverseGuarded},
 		{ID: ActionVPNDeviceAdd, Plan: h.planDeviceAdd, Inverse: h.inverse},
-		{ID: ActionVPNTakeOver, Plan: h.planTakeOver, Inverse: h.inverse},
+		{ID: ActionVPNTakeOver, Plan: h.planTakeOver, Inverse: h.inverseGuarded},
 		{ID: ActionVPNHubExport, WantsSecret: true, Plan: h.planExport},
-		{ID: ActionVPNHubImport, WantsSecret: true, PreviewSecret: previewMoveInput, Plan: h.planImport, Inverse: h.inverse},
+		{ID: ActionVPNHubImport, WantsSecret: true, PreviewSecret: previewMoveInput, Plan: h.planImport, Inverse: h.inverseGuarded},
 	} {
 		if err := r.Register(d); err != nil {
 			return err
@@ -425,10 +425,10 @@ func (h VPNHost) planRemove(args []string, _ []byte) (Plan, error) {
 	}...)
 	sentence := fmt.Sprintf("Remove the WireGuard hub %s from this host: stop and turn off %s, delete the ufw forwarding rule for %s, %s, "+
 		"and delete %s, %s (with the private key of the hub) and %s. Forwarding of IPv4 stays on, since other services may need it. "+
-		"Members can no longer connect, and a new hub makes a new key.",
+		"Members can no longer connect, and a new hub makes a new key. Members whose SSH is open only through the VPN lose their access.",
 		st.Hub.DNSName, vpnhub.Unit, s.Network, port, vpnhub.SysctlPath, vpnhub.ConfigPath, vpnhub.StatePath)
 	extra, more := h.hubRemoveEgress(st, s.Network)
-	return composePlan(sentence+more, nil, slices.Insert(parts, 2, extra...)), nil
+	return composePlan(sentence+more, h.refuseWhileSSHViaVPN, slices.Insert(parts, 2, extra...)), nil
 }
 
 // removePortPart closes the port of the hub, unless a rule opened it before qhost took the hub over; it returns what
