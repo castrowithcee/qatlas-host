@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
+	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 )
@@ -20,11 +21,12 @@ const profileLong = "A profile is a YAML file that says what a host should look 
 	"starts with the version of its format, and older versions stay readable. check reads a file or pasted text and\n" +
 	"says for each entry whether it fits, does not fit, or is valid but cannot be applied on this host yet. It only\n" +
 	"reads text: it runs nothing, uses no network, needs no sudo and changes nothing. template prints a commented\n" +
-	"template to fill in. A plain password is allowed only in a one-time setup file (check --setup); it is never\n" +
-	"stored and never printed. See 'qhost help profiles'."
+	"template to fill in. assign and unassign give a layer (base, role or deviation) its one profile or take it away,\n" +
+	"with sudo, and show merges the layers per building block and names the layer of each. A plain password is allowed\n" +
+	"only in a one-time setup file (check --setup); it is never stored and never printed. See 'qhost help profiles'."
 
-func newProfileCommand(program *cobracli.Program) *cobra.Command {
-	group := &cobra.Command{Use: "profile", Short: "Check a host profile file or print a template to fill in", Long: profileLong}
+func newProfileCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+	group := &cobra.Command{Use: "profile", Short: "Check, assign and show host profiles, or print a template to fill in", Long: profileLong}
 	var setup bool
 	check := &cobra.Command{
 		Use:   "check [file]",
@@ -80,6 +82,7 @@ func newProfileCommand(program *cobracli.Program) *cobra.Command {
 	}
 	template.Flags().StringVar(&lang, "language", "en", "language of the template: "+strings.Join(profile.Languages, " or "))
 	group.AddCommand(check, template)
+	addProfileLayerCommands(group, program, secrets)
 	return group
 }
 

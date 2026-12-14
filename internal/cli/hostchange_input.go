@@ -16,7 +16,7 @@ import (
 // redactor.
 func readActionSecret(id string, secrets *redact.Redactor) ([]byte, error) {
 	read := readChangeSecret
-	if id == hostchange.ActionFileWrite || id == hostchange.ActionRecipeTmuxConfig {
+	if id == hostchange.ActionFileWrite || id == hostchange.ActionRecipeTmuxConfig || id == hostchange.ActionProfileAssign {
 		read = readFileContent
 	}
 	secret, err := read(stdinStream())
