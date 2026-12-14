@@ -38,6 +38,14 @@ func (m *Model) openBackupRestoreStack() tea.Cmd {
 	if !ok {
 		return nil
 	}
+	if m.notSetUp || m.down != downNone {
+		cause := textBkrStackNoService
+		if m.down != downNone {
+			cause = textBkrStackNoAnswer
+		}
+		m.notice = m.text.Lookup(kittui.TextWarning, m.text.Lookup(cause))
+		return nil
+	}
 	f := m.newSettingsForm(formBackupRestoreStack, textTitleBkRestoreStack, []kittui.FormField{textField("stack", textFieldBkrStack, textHintBkrStack, "")})
 	if f != nil {
 		f.form.SetLead(textLeadBkRestoreStack)

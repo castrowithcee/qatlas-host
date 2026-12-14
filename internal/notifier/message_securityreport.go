@@ -202,9 +202,9 @@ func banSections(r *SecurityReport, limit int) []htmlSection {
 	if len(r.Bans) == 0 {
 		return nil
 	}
-	secs := []htmlSection{{Heading: "Blocked addresses now:"}}
+	secs := []htmlSection{{Heading: "Bans in this period and blocked addresses now:"}}
 	for _, b := range r.Bans {
-		h := b.Tool + ": " + strconv.Itoa(b.Count)
+		h := b.Tool + ": " + strconv.Itoa(b.Begun) + " bans began in this period, " + strconv.Itoa(b.Count) + " blocked now"
 		switch b.State {
 		case BanNotInstalled:
 			h += " (the tool is not installed)"
@@ -218,7 +218,8 @@ func banSections(r *SecurityReport, limit int) []htmlSection {
 	return secs
 }
 
-// banGroupLines are the lines of a tool on its bans per jail (CrowdSec: scenario) and its most frequent origins.
+// banGroupLines are the lines of a tool on the bans of the period per jail (CrowdSec: scenario) and their most
+// frequent origins.
 func banGroupLines(b SecurityBans) []string {
 	var out []string
 	kind := "jail"
@@ -228,7 +229,7 @@ func banGroupLines(b SecurityBans) []string {
 	for _, g := range []struct {
 		label string
 		list  []SecurityBanGroup
-	}{{"Bans per " + kind + ": ", b.Jails}, {"Most frequent origins (networks): ", b.Origins}} {
+	}{{"Bans in this period per " + kind + ": ", b.Jails}, {"Most frequent origins in this period (networks): ", b.Origins}} {
 		var parts []string
 		for _, x := range g.list {
 			parts = append(parts, x.Name+" "+strconv.Itoa(x.Count))

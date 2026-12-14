@@ -6,7 +6,8 @@ var profileShortHelp = map[string]string{
 
 - check reads a file or pasted text and says per entry whether it fits, does not fit, or is valid but not supported on this host yet.
 - template prints a commented template to fill in, in English or German.
-- Both only read text: nothing runs, no network, no sudo, nothing changes on the host.
+- check and template only read text: nothing runs, no network, no sudo, nothing changes on the host.
+- assign and unassign give a layer (base, role or deviation) its one profile or take it away, with sudo. show merges the layers per building block and names the layer of each.
 - A plain password is allowed only in a one-time setup file and is never stored or printed. See 'qhost help profiles'.
 
 Example:
@@ -31,4 +32,29 @@ Examples:
 
 Example:
   qhost profile template --language de > host.yaml`,
+
+	"profile assign": `assign gives a layer its profile, from a file or standard input, and replaces the one it had.
+
+- The layers are base (what every host needs), role (the purpose of the host) and deviation (what only this host has differently).
+- The file is checked first, and a profile with a password or an entry that does not fit is refused. It is written to /etc/qhost/profile/<layer>.yaml.
+- It needs sudo and shows the commands first; without --confirm it changes nothing (exit code 2). An assigned profile changes nothing on the host by itself.
+
+Example:
+  sudo qhost profile assign role web.yaml --confirm`,
+
+	"profile unassign": `unassign takes the profile away from a layer.
+
+- It needs sudo and shows the commands first; without --confirm it changes nothing (exit code 2).
+- The journal keeps the file, so that sudo qhost host undo puts it back.
+
+Example:
+  sudo qhost profile unassign deviation --confirm`,
+
+	"profile show": `show merges the assigned profiles and prints each building block with the layer it comes from.
+
+- A higher layer that holds a building block replaces it as a whole, so each block has exactly one layer.
+- A host without an assigned profile prints nothing. It runs without sudo for an administrator in the group qhost.
+
+Example:
+  qhost profile show --output json`,
 }
