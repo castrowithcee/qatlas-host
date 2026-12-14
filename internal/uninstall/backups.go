@@ -13,6 +13,12 @@ func backupUnits() []string {
 	return []string{backuprun.TimerPath, backuprun.ServicePath, backuprun.CheckTimerPath, backuprun.CheckServicePath}
 }
 
+// backupDirs are the cache and state folders of the regular backup and of its weekly check, which only --purge deletes.
+// They hold derived data that the next run writes again, the repositories and keys lie elsewhere.
+func backupDirs() []string {
+	return []string{backuprun.CacheDir, backuprun.StateDir, backuprun.CheckCacheDir, backuprun.CheckStateDir}
+}
+
 // planBackups adds the removal of the regular backup where it is set up: the timer is stopped and disabled and a
 // running backup stopped before both files go. A unit found sets reload, because systemd must read the units again.
 func (h Host) planBackups(plan *Plan, reload *bool, exists func(string) (bool, error), file func(string) error) error {
