@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
+   ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Port öffnen                                                                                                           
                                                                                                                         
@@ -18,7 +19,6 @@ warum der Port offen ist.
 > Grund     ║ demo blog_                                                                                               ║
             ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
             Pflicht: eine Zeile, höchstens 120 Zeichen, zum Beispiel: Webserver des Demo-Shops.                         
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

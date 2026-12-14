@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
+   ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
                                                                 [ e Port-Grund ]
 ╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
@@ -20,5 +21,4 @@
 │   -> ufw allow 443/tcp                                                       │
 │ nftables inet filter input (both): ct state established accept               │
 │   -> nicht nötig: ufw sperrt eingehende Verbindungen von sich aus auch       │
-╰──────────────────────────────────────────────────────────────────────────────╯
 m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen

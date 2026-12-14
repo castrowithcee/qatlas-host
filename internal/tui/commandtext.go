@@ -115,6 +115,8 @@ var commandRows = []commandRow{
 		"Den Diff des markierten Commits zeigen"},
 	{actKnown, areaSecurity, "mark known", "Mark the place of the marked unusual login as known", "als bekannt markieren|mark known",
 		"Den Ort der markierten auffälligen Anmeldung als bekannt markieren"},
+	{actUnban, areaSecurity, "lift ban", "Lift the ban of the marked blocked address", "sperre aufheben|lift ban", "Die Sperre der markierten gesperrten Adresse aufheben"},
+	{actShowBans, areaSecurity, "show bans", "Show the addresses that fail2ban and CrowdSec block", "sperren zeigen|show bans", "Die Adressen zeigen, die fail2ban und CrowdSec sperren"},
 	{actRights, areaSystem, "permissions", "Show the permissions of the marked entry", "rechte|permissions", "Die Rechte des markierten Eintrags zeigen"},
 	{kittui.ActionTextNumbers, "", "line numbers", "Show or hide the line numbers of the text", "zeilennummern|line numbers", "Die Zeilennummern des Textes zeigen oder ausblenden"},
 	{kittui.ActionTextReveal, "", "reveal", "Show or hide the masked values of the text", "aufdecken|reveal", "Die maskierten Werte des Textes zeigen oder verbergen"},

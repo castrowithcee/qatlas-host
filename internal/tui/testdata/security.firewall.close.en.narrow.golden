@@ -1,6 +1,7 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   Overview Host[Security]Backups Monitoring Software Network Deployment Platform
    Assessment   SSH  (Firewall)  Unusual activity   First setup                 
+   ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
   Close a port                                                                  
                                                                                 
@@ -11,7 +12,6 @@ server is never closed.
 > Port to close ║ 8443/tcp: web server of the demo shop                      ▾ ║
                 ╚══════════════════════════════════════════════════════════════╝
                 Ports that the firewall lets through, with their reason.        
-                                                                                
                                                                                 
                                                                                 
                                                                                 

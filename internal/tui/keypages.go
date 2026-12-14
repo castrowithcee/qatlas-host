@@ -34,6 +34,7 @@ const (
 	onBackups       = string(areaBackups) + "/" + string(bkTargets)
 	onBackupRegular = string(areaBackups) + "/" + string(bkRegular)
 	onAssess        = string(areaSecurity) + "/" + string(secAssess)
+	onFirewall      = string(areaSecurity) + "/" + string(secFirewall)
 )
 
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
@@ -116,6 +117,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
 	// Marking an origin as known acts on Security > Unusual activity only.
 	actKnown: {onAnomalies},
+	// Lifting a ban acts on Security > Firewall only, and the way from the number of bans on Security > Assessment.
+	actUnban: {onFirewall}, actShowBans: {onAssess},
 	// Closing SSH to the VPN and opening it again act on Security > SSH only.
 	actSSHVPN: {onSSH},
 	// Leaving a step of the first setup acts on its page only.

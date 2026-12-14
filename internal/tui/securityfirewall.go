@@ -83,6 +83,9 @@ func firewallContainers(ctx context.Context, b Backend) ([]firewall.Container, [
 
 // showFirewall reads the page when it opens and nothing was read yet.
 func (m *Model) showFirewall() tea.Cmd {
+	if m.bansShown() {
+		return m.showBans()
+	}
 	if m.sec.fw.read {
 		return nil
 	}
@@ -140,6 +143,9 @@ func (m *Model) setFirewallRead(r sudoRun) bool {
 
 // firewallView draws what the firewall is, who leads it and the ports that can be reached.
 func (m *Model) firewallView(width, height int) string {
+	if m.bansShown() {
+		return m.bansView(width, height)
+	}
 	t, s := m.text, m.sec.fw
 	state, style := t.Lookup(textSecNotRead), kittui.StyleWarn
 	switch {

@@ -29,7 +29,7 @@ var helpStateTable = []string{
 	"detail/clog", "deployment/containers/clog", "deployment/runs/clog",
 	"deployment/stacks/key", "deployment/stacks/changes", "deployment/stacks/history", "deployment/stacks/progress",
 	"deployment/stacks/preview", "detail/pick", "deployment/containers/detail", "deployment/proposals/preview",
-	"deployment/runs/log", "host/users/pick", "host/folders/rights", "host/folders/preview",
+	"deployment/runs/log", "host/users/pick", "host/folders/rights", "host/folders/preview", "security/firewall/bans",
 }
 
 // helpOtherTitles are the titles of dialogs and forms whose text ID does not start with "title.".

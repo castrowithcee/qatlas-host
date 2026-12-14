@@ -240,6 +240,9 @@ func (m *Model) stepTab(step int) tea.Cmd {
 // the frame, so the focus skips it.
 func (m *Model) zones() []kittui.FocusZone {
 	zones := m.screenZones()
+	if m.fwSectionsShown() && !m.formShown() {
+		zones = slices.Insert(slices.Clone(zones), 2, kittui.ZoneSections)
+	}
 	for _, a := range m.shownAreas() {
 		if a.ID == m.tabArea() && len(a.Tabs) == 1 {
 			return slices.DeleteFunc(slices.Clone(zones), func(z kittui.FocusZone) bool { return z == kittui.ZoneSubtabs })
