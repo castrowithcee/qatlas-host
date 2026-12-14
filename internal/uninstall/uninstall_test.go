@@ -72,7 +72,8 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 	if got := Targets(false, testPages); !slices.Equal(got, want) {
 		t.Errorf("targets = %q, want %q", got, want)
 	}
-	purge := append(slices.Clone(want), "/var/lib/qhost", "/var/lib/qhost-deploy", "/etc/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/var/spool/qhost-events", "/etc/qhost/areas.json")
+	purge := append(slices.Clone(want), "/var/lib/qhost", "/var/lib/qhost-deploy", "/etc/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/var/spool/qhost-events", "/etc/qhost/areas.json",
+		"/var/cache/qhost-backup", "/var/lib/qhost-backup", "/var/cache/qhost-backup-check", "/var/lib/qhost-backup-check")
 	if got := Targets(true, testPages); !slices.Equal(got, purge) {
 		t.Errorf("purge targets = %q, want %q", got, purge)
 	}
@@ -166,7 +167,7 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 		}
 	}
 	for _, p := range Targets(true, testPages) {
-		if filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || p == channelDir || p == control.StationEndpoint().Dir || p == control.StationShell || p == deploysetup.HookRunDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == "" {
+		if isDirectoryTarget(p) {
 			continue
 		}
 		write(p, "invented")
@@ -197,6 +198,11 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 		write(p, "invented")
 	}
 	return f, stack, bystanders
+}
+
+// isDirectoryTarget reports whether the target is a directory or a socket path that newHost fills by hand.
+func isDirectoryTarget(p string) bool {
+	return filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || strings.HasPrefix(p, "/var/cache") || p == channelDir || p == control.StationEndpoint().Dir || p == control.StationShell || p == deploysetup.HookRunDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == ""
 }
 
 func tree(t *testing.T, root string) []string {
@@ -240,6 +246,7 @@ func assertOnlyTargetsVanished(t *testing.T, before, after []string, purge bool)
 	dirs := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(), control.StationEndpoint().Dir, control.StationHome}
 	if purge {
 		dirs = append(dirs, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir)
+		dirs = append(dirs, backupDirs()...)
 	}
 	kept := map[string]bool{}
 	for _, p := range after {
@@ -823,6 +830,44 @@ func TestUninstallWithoutTheRegularBackupNamesNone(t *testing.T) {
 	for _, c := range plan.Commands() {
 		if strings.Contains(c, "qhost-backup") {
 			t.Errorf("the plan names %q without the regular backup on the host", c)
+		}
+	}
+}
+
+func TestPurgeDeletesTheFoldersOfTheBackupAndRemovalWithoutPurgeKeepsThem(t *testing.T) {
+	for _, purge := range []bool{false, true} {
+		f, _, _ := newHost(t)
+		for _, d := range backupDirs() {
+			if err := os.MkdirAll(filepath.Join(f.root, d), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(f.root, d, "derived"), []byte("invented"), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		plan, err := f.host().Plan(purge, testPages, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		sentence := plan.Sentence()
+		for _, d := range backupDirs() {
+			if !exists(f.root, d+"/derived") {
+				t.Fatalf("%s is not set up", d)
+			}
+			if !strings.Contains(sentence, d) {
+				t.Errorf("purge=%v: the sentence does not name %s", purge, d)
+			}
+			if got := slices.Contains(plan.Commands(), "rm -r "+d); got != purge {
+				t.Errorf("purge=%v: plan has rm -r %s = %v", purge, d, got)
+			}
+		}
+		if err := plan.Apply(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		for _, d := range backupDirs() {
+			if exists(f.root, d) == purge {
+				t.Errorf("purge=%v: %s exists = %v", purge, d, !purge)
+			}
 		}
 	}
 }
