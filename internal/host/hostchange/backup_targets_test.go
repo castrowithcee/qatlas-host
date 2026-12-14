@@ -277,6 +277,7 @@ func TestBackupCheckAndRemoveBuildTheirCommandsFromTheList(t *testing.T) {
 		t.Error("a check of an unknown target was planned")
 	}
 
+	f.useServices(nil)
 	f.w.calls = nil
 	res, err := f.runner.Apply(context.Background(), ActionBackupRemoveTarget, []string{"cloud"}, nil)
 	if err != nil || res.Entry.Result != ResultApplied || res.Entry.Reversible || res.Entry.Check != CheckPassed {

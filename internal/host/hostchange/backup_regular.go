@@ -11,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
@@ -36,6 +37,8 @@ type BackupHost struct {
 	Root string
 	// Env reads the package manager of the host and runs systemctl in the checks and when the schedule changes.
 	Env pkgmgr.Env
+	// Services reads the state of the units of the backup; the zero value reads the real host.
+	Services hostservices.Reader
 }
 
 // DefaultBackupHost is the real host.
@@ -62,6 +65,12 @@ func RegisterBackupRunActions(r *Registry, h BackupHost) error {
 		{ID: ActionBackupDisable, Plan: h.planDisable},
 		{ID: ActionBackupSettings, Plan: h.planSettings},
 		{ID: ActionBackupRun, Plan: h.planRun},
+		{ID: ActionBackupRemoveTarget, Plan: func(args []string, _ []byte) (Plan, error) {
+			if len(args) != 1 || !backuptarget.ValidName(args[0]) {
+				return Plan{}, Argf("the action takes the name of a backup target: 1 to 32 lowercase letters, digits and dashes")
+			}
+			return h.planBackupRemove(args[0])
+		}},
 		{ID: ActionBackupAdopt, WantsSecret: true, PreviewSecret: backupPreviewSecret, Plan: h.planAdopt, Inverse: h.inverseAdopt},
 	} {
 		if err := r.Register(d); err != nil {

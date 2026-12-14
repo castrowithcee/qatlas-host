@@ -11,6 +11,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
+
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // sudoClock is a model that runs as an unprivileged user, whose sudo is a counter and whose clock and timer the test
@@ -195,10 +197,16 @@ func TestSighupEndsTheInterface(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = in.Close(); _ = typed.Close() })
 	p := newProgram(t.Context(), noInit{m}, sigs, tea.WithInput(in), tea.WithOutput(&strings.Builder{}), tea.WithWindowSize(wideWidth, 30))
+	// The signal arrives before Run starts, the earliest moment it can come.
+	sigs <- syscall.SIGHUP
 	done := make(chan error, 1)
 	go func() { _, err := p.Run(); done <- err }()
-	sigs <- syscall.SIGHUP
-	if err := <-done; err != nil {
-		t.Fatalf("the interface ended with %v", err)
+	select {
+	case err := <-done:
+		if err != nil {
+			t.Fatalf("the interface ended with %v", err)
+		}
+	case <-time.After(testwait.Scale(10 * time.Second)):
+		t.Fatal("SIGHUP did not end the interface")
 	}
 }
