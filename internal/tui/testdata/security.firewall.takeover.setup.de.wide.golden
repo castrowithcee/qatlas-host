@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
+   ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                               [ e Port-Grund ] [ n Firewall übernehmen ]
 ╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────── nftables ─╮
@@ -31,7 +32,6 @@
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

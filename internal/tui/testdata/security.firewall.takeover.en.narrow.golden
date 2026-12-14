@@ -1,6 +1,7 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   Overview Host[Security]Backups Monitoring Software Network Deployment Platform
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
+   ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
                                       [ e port reason ] [ n take over firewall ]
 ╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
@@ -20,5 +21,4 @@
   Press N to take nftables over in two steps, each with its own question. Step 1
   turns ufw on with the rules above while nftables stays on. Step 2 turns       
   nftables off. If you do not log in anew and confirm within 10m, qhost takes   
-  the step back. Each step can also be undone on Host > Changes.                
 m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose

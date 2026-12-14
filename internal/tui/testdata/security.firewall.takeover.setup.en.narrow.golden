@@ -1,6 +1,7 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   Overview Host[Security]Backups Monitoring Software Network Deployment Platform
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
+   ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
                                       [ e port reason ] [ n take over firewall ]
 ╭─ Firew╔═ Change the host ════════════════════════════════════════════╗ables ─╮
@@ -15,10 +16,9 @@
 │ nftabl║ yet.                                                         ║       │
 │   -> u║ Before the time is up, log in anew from another terminal and ║       │
 │ nftabl║ run sudo qhost host confirm <id> (the Overview lists it), or ║       │
-│   -> n║ qhost takes this step back. The deadline is 10m.             ║       │
-╰───────║ lines 1-8 of 12                                              ║───────╯
-  Press ║                                                              ║. Step 1
-  turns ║ [ yes, with sudo ]  [ enter cancel ]                         ║s       
-  nftabl║ y yes, with sudo  n/esc/enter cancel                         ║takes   
-  the st╚══════════════════════════════════════════════════════════════╝        
+│   -> n║ lines 1-7 of 12                                              ║       │
+╰───────║                                                              ║───────╯
+  Press ║ [ yes, with sudo ]  [ enter cancel ]                         ║. Step 1
+  turns ║ y yes, with sudo  n/esc/enter cancel                         ║s       
+  nftabl╚══════════════════════════════════════════════════════════════╝takes   
 ? help  k actions                                                               

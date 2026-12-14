@@ -8,7 +8,7 @@ Der Hauptpunkt für das, was den Host nach außen schützt. Er hat fünf Seiten,
 
 - **Bewertung:** was am Host Aufmerksamkeit braucht, das Dringendste zuerst, mit einer Punktzahl über der Liste. Befunde lassen sich beheben, wo qhost es kann, oder mit einem Grund akzeptieren.
 - **SSH:** wie sich Menschen an diesem Host anmelden dürfen, und der Knopf, der nur noch SSH-Schlüssel zulässt.
-- **Firewall:** welche Firewall den Host führt und welche Ports von außen erreichbar sind. Ports zu öffnen und zu schließen braucht einen Grund und eine Bestätigung.
+- **Firewall:** zwei Abschnitte. Regeln und Ports zeigt, welche Firewall den Host führt und welche Ports von außen erreichbar sind. Ports zu öffnen und zu schließen braucht einen Grund und eine Bestätigung. Gesperrte Adressen listet, was fail2ban und CrowdSec sperren, und hebt eine Sperre nach einer Bestätigung auf.
 - **Auffälligkeiten:** was der Sicherheitswächter gefunden hat: Anmeldungen von neuen Orten, viele fehlgeschlagene Anmeldungen, Anmeldungen als root, neue Administratoren, neue SSH-Schlüssel und neu geöffnete Ports. Ein Administrator kann einen Ort als bekannt markieren.
 - **Ersteinrichtung:** sichert einen neuen Host Schritt für Schritt: ein Administrator mit SSH-Schlüssel, ein Test der Anmeldung, danach keine Anmeldung mit Passwort oder als root, dann Firewall, automatische Updates, fail2ban und die Bereiche von qhost, jeweils überspringbar. Sie läuft mit `sudo qhost setup`.
 

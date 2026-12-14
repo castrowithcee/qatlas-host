@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
+   Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
+   Regeln und Ports   ▸Gesperrte Adressen                                       
+────────────────────────────────────────────────────────────────────────────────
+                                                           [ u Sperre aufheben ]
+  fail2ban und CrowdSec laufen beide auf diesem Host. Beide lesen dieselben     
+  Anmeldungen und können dieselbe Adresse sperren. Wer die Sperre in einem      
+  Werkzeug aufhebt, lässt die Sperre des anderen bestehen.                      
+  WERKZEUG  JAIL ODER SZENARIO    ADRESSE         SEIT                          
+  ────────────────────────────────────────────────────────────────              
+> fail2ban  sshd                  192.0.2.7       2026-10-30 09:00              
+  fail2ban  recidive              2001:db8::5     2026-10-30 09:00              
+  CrowdSec  crowdsecurity/ssh-bf  198.51.100.9    -                             
+  CrowdSec  cscli                 203.0.113.0/24  -                             
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+  Jede Zeile ist eine Adresse, die fail2ban oder CrowdSec auf diesem Host gerade
+  sperrt. Wer eine Sperre aufhebt, lässt die Adresse sofort wieder zu. Eine     
+  spätere fehlgeschlagene Anmeldung kann sie erneut sperren.                    
+/ Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                1/4

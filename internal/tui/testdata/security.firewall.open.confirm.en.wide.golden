@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
+   ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                         [ d close port ] [ n open port ]
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
@@ -13,9 +14,8 @@
 │ 22/tcp    0.0.0.0         host: sshd (root)  let through                                                             │
 │ 8443/tcp  0.0.0.0         host: demo-web (www)  let through  why: web server of the demo shop                        │
 │ 5432/tcp  192.0.2.10      host: postgres (postgres)  blocked                                                         │
-│ 9090/tcp  any             open in the firewall, nothing listens  let through  why: demo cache, not running yet       │
-╰───────────────────────────╔═ Change the host ════════════════════════════════════════════╗───────────────────────────╯
-                            ║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║                            
+│ 9090/tcp  any             ╔═ Change the host ════════════════════════════════════════════╗che, not running yet       │
+╰───────────────────────────║ ⚠ Open port 8080 (tcp) in the firewall (ufw) for everyone?   ║───────────────────────────╯
                             ║   Reason: demo blog                                          ║                            
                             ║                                                              ║                            
                             ║ Runs with sudo, goes into the journal and can be undone.     ║                            

@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
+   ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                            [ e firewall for containers ] [ n open port ]
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
@@ -9,16 +10,15 @@
 │ Rules: read                                                                                                          │
 │ Docker uses: iptables                                                                                                │
 │ Firewall for containers: off: Docker lets container ports through past ufw                                           │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-  Docker publishes the ports╔═ Change the host ════════════════════════════════════════════╗em. Press E to change that: 
-  every port that containers║ ⚠ Let ufw decide for the ports of containers too? Every port ║er", so nothing stops       
-  working, and rules for the║   that Docker publishes now is opened in ufw with the reason ║ a port that ufw allows. A  
-  port that a container publ║   "published by Docker", and qhost writes rules for the      ║ck with undo.               
-╭─ Ports that can be reached║   chain DOCKER-USER into the files of ufw and reloads ufw.   ║─────────────────────── 2 ─╮
-│ 22/tcp    0.0.0.0         ║   Ports that containers publish later stay closed until you  ║                           │
-│ 8080/tcp  0.0.0.0         ║   open them.                                                 ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-                            ║ Runs with sudo, goes into the journal and can be undone.     ║                            
+╰───────────────────────────╔═ Change the host ════════════════════════════════════════════╗───────────────────────────╯
+  Docker publishes the ports║ ⚠ Let ufw decide for the ports of containers too? Every port ║em. Press E to change that: 
+  every port that containers║   that Docker publishes now is opened in ufw with the reason ║er", so nothing stops       
+  working, and rules for the║   "published by Docker", and qhost writes rules for the      ║ a port that ufw allows. A  
+  port that a container publ║   chain DOCKER-USER into the files of ufw and reloads ufw.   ║ck with undo.               
+╭─ Ports that can be reached║   Ports that containers publish later stay closed until you  ║─────────────────────── 2 ─╮
+│ 22/tcp    0.0.0.0         ║   open them.                                                 ║                           │
+│ 8080/tcp  0.0.0.0         ║                                                              ║                           │
+╰───────────────────────────║ Runs with sudo, goes into the journal and can be undone.     ║───────────────────────────╯
                             ║ $ ufw allow '<port>/<protocol>' comment 'published by        ║                            
                             ║   Docker'                                                    ║                            
                             ║ $ [builtin] file-write /etc/qhost-deploy/firewall-ports.json ║                            

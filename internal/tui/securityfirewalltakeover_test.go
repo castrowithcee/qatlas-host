@@ -118,7 +118,7 @@ func TestFirewallTakeoverAsksTwiceEachWithADeadline(t *testing.T) {
 		!slices.Contains(f.reqs[i].Args, "--revert-after") {
 		t.Fatalf("requests %v: step 1 without its ports or deadline", f.reqs)
 	}
-	for _, w := range []string{"step 2 of 2", "Open another terminal now"} {
+	for _, w := range []string{"step 2 of 2", "Open another", "terminal now"} {
 		if m.modal == nil || !strings.Contains(s, w) {
 			t.Fatalf("second question lacks %q:\n%s", w, s)
 		}

@@ -39,14 +39,17 @@ const fieldAsReason = "reason"
 
 // assessHints are the keys of the actions that apply to the marked finding.
 func (m *Model) assessHints() []kittui.Hint {
+	var out []kittui.Hint
+	if m.sec.as.bans.known {
+		out = append(out, kittui.Hint{Action: actShowBans, Label: textKeyShowBans, Priority: 3})
+	}
 	f, ok := m.selectedFinding()
 	if !ok {
-		return nil
+		return out
 	}
 	if f.Accepted != nil {
-		return []kittui.Hint{{Action: actRemove, Label: textKeyAsWithdraw, Priority: 3}}
+		return append(out, kittui.Hint{Action: actRemove, Label: textKeyAsWithdraw, Priority: 3})
 	}
-	var out []kittui.Hint
 	if f.Fix != nil {
 		out = append(out, kittui.Hint{Action: actAssessFix, Label: textKeyAsFix, Priority: 3})
 	}
@@ -68,6 +71,8 @@ func (m *Model) assessAction(id kittui.ActionID) func() tea.Cmd {
 	}
 	f, _ := m.selectedFinding()
 	switch id {
+	case actShowBans:
+		return m.showBansList
 	case actAssessFix:
 		if f.Fix.Input == "reason" {
 			return func() tea.Cmd {
