@@ -10,32 +10,32 @@
                            ╔═══════════════════════════════════════════════════════════════════════════════════════════╗
 > Backups für diesen Stack ║ an                                                                                      ▾ ║
                            ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
-                           aus stoppt die automatischen Backups dieses Stacks vor einem Lauf; die Listen unten bleiben  
-                           erhalten                                                                                     
-                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  Datenordner              │ keine                                                                                     │
-                    ╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗───────────────────╯
-                    ║ / suchen…                                                                    ║───────────────────╮
-  Volumes           ║                                                                              ║rtaste hakt ab)    │
-                    ║ Dieser Bildschirm                                                            ║───────────────────╯
-                    ║ > F2         speichern        Speichert Ihre Änderungen.                     ║───────────────────╮
-  Befehl            ║   tab        nächstes Feld    Wechselt zum nächsten Feld des Formulars.      ║                   │
-                    ║   shift+tab  voriges Feld     Wechselt zum vorigen Feld des Formulars.       ║───────────────────╯
+                    ╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗sten unten bleiben  
+                    ║ / suchen…                                                                    ║                    
                     ║                                                                              ║───────────────────╮
-  Andere Datenbank  ║ Überall                                                                      ║                 ▾ │
-                    ║   ?/F9       Hilfe            Öffnet die Hilfe mit Themen und den Tasten     ║───────────────────╯
-                    ║                               dieses Bildschirms.                            ║───────────────────╮
-  Aufbewahren (Anzah║   :          Befehle          Öffnet die Befehlszeile, um einen Befehl über  ║                   │
-                    ║                               seinen Namen auszuführen.                      ║───────────────────╯
-                    ║   F3         laufende Arbeit  Listet die laufende Arbeit und wie die letzte  ║───────────────────╮
-  Höchstalter (Tage)║                               Arbeit endete.                                 ║                   │
-                    ║   ctrl+c     Beenden          Beendet das Programm sofort, ohne Rückfrage.   ║───────────────────╯
+  Datenordner       ║ Dieser Bildschirm                                                            ║                   │
+                    ║ > enter      Öffnen oder bestä…  Öffnet die Auswahl des Feldes oder          ║───────────────────╯
+                    ║ >                                übernimmt den markierten Eintrag.           ║───────────────────╮
+  Volumes           ║   F2         speichern           Speichert Ihre Änderungen.                  ║rtaste hakt ab)    │
+                    ║   tab        nächstes Feld       Wechselt zum nächsten Feld des Formulars.   ║───────────────────╯
+                    ║   shift+tab  voriges Feld        Wechselt zum vorigen Feld des Formulars.    ║───────────────────╮
+  Befehl            ║                                                                              ║                   │
+                    ║ Überall                                                                      ║───────────────────╯
+                    ║   ?/F9       Hilfe               Öffnet die Hilfe mit Themen und den Tasten  ║───────────────────╮
+  Andere Datenbank  ║                                  dieses Bildschirms.                         ║                 ▾ │
+                    ║   :          Befehle             Öffnet die Befehlszeile, um einen Befehl    ║───────────────────╯
+                    ║                                  über seinen Namen auszuführen.              ║───────────────────╮
+  Aufbewahren (Anzah║   F3         laufende Arbeit     Listet die laufende Arbeit und wie die      ║                   │
+                    ║                                  letzte Arbeit endete.                       ║───────────────────╯
+                    ║   ctrl+c     Beenden             Beendet das Programm sofort, ohne           ║───────────────────╮
+  Höchstalter (Tage)║                                  Rückfrage.                                  ║                   │
+                    ║   esc        Zurück              Geht einen Schritt zurück oder schließt,    ║───────────────────╯
+                    ║                                  was offen ist.                              ║                    
+                    ║   k/F4       Aktionen            Listet jede Aktion dieses Bildschirms mit   ║                    
+                    ║                                  ihrer Taste und einem Satz dazu auf.        ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

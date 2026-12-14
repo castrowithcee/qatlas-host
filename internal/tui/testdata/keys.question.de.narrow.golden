@@ -10,9 +10,6 @@
   zurückgerollt. Die gezeigten Versionen stammen aus der
   letzten Prüfung, der Dienst fragt die Registries      
   erneut ab.                                            
-                                                        
-  demo-stack                                            
-    APP_VERSION  example/app                            
   ╔═ Aktionen ═══════════════════════════════════════╗  
   ║ / suchen…                                        ║  
   ║                                                  ║  
@@ -21,6 +18,9 @@
   ║ >         Bestätigt die Frage.                   ║  
   ║   n/esc   abbrechen                              ║  
   ║           Lehnt die Frage ab.                    ║  
+  ║   enter   Öffnen oder bestä…                     ║  
+  ║           Gibt die vorgewählte Antwort auf die   ║  
+  ║           Frage.                                 ║  
   ║                                                  ║  
   ║ Überall                                          ║  
   ║   ?/F9    Hilfe                                  ║  
@@ -29,13 +29,13 @@
   ║   ctrl+c  Beenden                                ║  
   ║           Beendet das Programm sofort, ohne      ║  
   ║           Rückfrage.                             ║  
+  ║   k/F4    Aktionen                               ║  
+  ║           Listet jede Aktion dieses Bildschirms  ║  
+  ║           mit ihrer Taste und einem Satz dazu    ║  
+  ║           auf.                                   ║  
   ║                                                  ║  
   ║ enter ausführen  / Suchen  esc/k Schließen       ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
                                                         
                                                         
                                                         

@@ -17,7 +17,7 @@ func overviewStates() []commandState {
 		commandState{"ticked folder", foldersBackend, []string{"up", "space"}, false})
 }
 
-// The action overview lists exactly what acts, apart from the moves and the keys of the overview itself: the key of
+// The action overview lists exactly what acts, apart from the moves: the key of
 // every listed action answers on the screen, and the key of any other action changes nothing but the message line,
 // where a key the screen refuses says why.
 func TestTheActionOverviewListsWhatActs(t *testing.T) {
@@ -65,9 +65,8 @@ func listedActions(t *testing.T, state string, keys *kittui.Keymap, m *Model) ma
 	return listed
 }
 
-// actedActions presses every key of the table that match resolves, apart from the moves and the keys of the
-// overview, in the state st. A listed action acts where its key answers at all, any other where it changes more
-// than the message line.
+// actedActions presses every key of the table that match resolves, apart from the moves, in the state st. A listed
+// action acts where its key answers at all, any other where it changes more than the message line.
 func actedActions(t *testing.T, st commandState, keys *kittui.Keymap, listed map[kittui.ActionID]bool,
 	match func(tea.KeyPressMsg) (kittui.ActionID, bool)) (acted, tried map[kittui.ActionID]bool) {
 	t.Helper()

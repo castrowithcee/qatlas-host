@@ -168,6 +168,18 @@ var labelNotes = []struct {
 	{actNext, textKeyZone, "Moves the focus to the next part of the screen.", "Setzt den Fokus auf den nächsten Teil des Bildschirms."},
 	{actPrev, textKeyZone, "Moves the focus to the previous part of the screen.", "Setzt den Fokus auf den vorigen Teil des Bildschirms."},
 	{actNext, kittui.TextKeyComplete, "Completes the path typed in the field.", "Ergänzt den im Feld getippten Pfad."},
+	{actEnter, textKeyDetails, "Opens the details of the marked entry.", "Öffnet die Details des markierten Eintrags."},
+	{actEnter, textKeyLog, "Opens the log of the marked run.", "Öffnet das Log des markierten Laufs."},
+	{actEnter, textKeyDiff, "Shows what changed in the marked file.", "Zeigt, was sich an der markierten Datei geändert hat."},
+	{actEnter, textOvKeyOpen, "Opens the marked entry.", "Öffnet den markierten Eintrag."},
+	{actEnter, textKeyPick, "Takes the marked entry.", "Übernimmt den markierten Eintrag."},
+	{actEnter, textFilterKeep, "Keeps the filter and goes back to the list.", "Behält den Filter und kehrt zur Liste zurück."},
+	{actEnter, kittui.TextKeyNext, "Moves on to the next field of the form.", "Wechselt zum nächsten Feld des Formulars."},
+	{actEnter, kittui.TextKeyChoose, "Opens the choices of the field, or takes the marked entry.", "Öffnet die Auswahl des Feldes oder übernimmt den markierten Eintrag."},
+	{actEnter, kittui.TextKeyEdit, "Edits the value of the field.", "Ändert den Wert des Feldes."},
+	{actEnter, kittui.TextKeyCalendar, "Opens the calendar to pick a date.", "Öffnet den Kalender, um ein Datum zu wählen."},
+	{actEnter, kittui.TextKeyNewLine, "Starts a new line in the field.", "Beginnt eine neue Zeile im Feld."},
+	{actEnter, textKeyEdit, "Moves the focus into the form to edit it.", "Setzt den Fokus ins Formular, um es zu ändern."},
 	{actToggle, textKeyExpand, "Shows the whole content of the proposal instead of its differences.", "Zeigt den ganzen Inhalt des Vorschlags statt seiner Unterschiede."},
 	{actToggle, textKeyCollapse, "Shows the differences of the proposal instead of its whole content.", "Zeigt die Unterschiede des Vorschlags statt seines ganzen Inhalts."},
 	{actRemove, textKeyAsWithdraw, "Withdraws the acceptance of the marked finding, so that it counts again, after asking.", "Nimmt die Akzeptanz des markierten Befunds zurück, damit er wieder zählt, nach Rückfrage."},
@@ -182,14 +194,25 @@ const (
 	sectionTicked     kittui.TextID = "keysection.ticked"
 	sectionNetwork    kittui.TextID = "keysection.network"
 	explainTickFolder kittui.TextID = "explain.toggle.folder"
+
+	explainAnswer        kittui.TextID = "explain.enter.answer"
+	explainOpenStack     kittui.TextID = "explain.enter.stack"
+	explainOpenFolder    kittui.TextID = "explain.enter.folder"
+	explainOpenContainer kittui.TextID = "explain.enter.container"
+	explainOpenProposal  kittui.TextID = "explain.enter.proposal"
 )
 
 var overviewTexts = map[kittui.TextID][2]string{
-	sectionFolderRow:  {"Folder row", "Ordnerzeile"},
-	sectionStackRow:   {"Stack row", "Stackzeile"},
-	sectionTicked:     {"Ticked stacks", "Angehakte Stacks"},
-	sectionNetwork:    {"Network", "Netz"},
-	explainTickFolder: {"Ticks or unticks all stacks of the folder.", "Setzt oder entfernt das Häkchen an allen Stacks des Ordners."},
+	sectionFolderRow:     {"Folder row", "Ordnerzeile"},
+	sectionStackRow:      {"Stack row", "Stackzeile"},
+	sectionTicked:        {"Ticked stacks", "Angehakte Stacks"},
+	sectionNetwork:       {"Network", "Netz"},
+	explainAnswer:        {"Gives the preselected answer of the question.", "Gibt die vorgewählte Antwort auf die Frage."},
+	explainOpenStack:     {"Opens the stack.", "Öffnet den Stack."},
+	explainOpenFolder:    {"Opens the folder.", "Öffnet den Ordner."},
+	explainOpenContainer: {"Opens the container.", "Öffnet den Container."},
+	explainOpenProposal:  {"Opens the proposal.", "Öffnet den Vorschlag."},
+	explainTickFolder:    {"Ticks or unticks all stacks of the folder.", "Setzt oder entfernt das Häkchen an allen Stacks des Ordners."},
 }
 
 // explainID is the catalog text of the sentence of an action.
@@ -201,6 +224,32 @@ func labelExplainID(a kittui.ActionID, label kittui.TextID) kittui.TextID {
 		if n.action == a && n.label == label {
 			return kittui.TextID("explain." + string(a) + "." + string(label))
 		}
+	}
+	return ""
+}
+
+// detailsExplain is the sentence of enter under a question and on the lists of the areas, which name their entries;
+// empty for any other action or label, and for an area that keeps the general sentence of the label.
+func (m *Model) detailsExplain(a kittui.ActionID, label, row kittui.TextID) kittui.TextID {
+	if a != actEnter {
+		return ""
+	}
+	if m.modal != nil {
+		return explainAnswer
+	}
+	if label != textKeyDetails {
+		return ""
+	}
+	switch m.area {
+	case areaStacks:
+		if row == sectionFolderRow {
+			return explainOpenFolder
+		}
+		return explainOpenStack
+	case areaContainers:
+		return explainOpenContainer
+	case areaProposals:
+		return explainOpenProposal
 	}
 	return ""
 }
