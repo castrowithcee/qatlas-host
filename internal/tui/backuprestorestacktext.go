@@ -18,6 +18,8 @@ const (
 	textBkrStackNoDumpStop     kittui.TextID = "bkr.stacknodumpstop"
 	textBkrStackNoDumpFiles    kittui.TextID = "bkr.stacknodumpfiles"
 	textBkrStackUnavailable    kittui.TextID = "bkr.stackunavailable"
+	textBkrStackNoService      kittui.TextID = "bkr.stacknoservice"
+	textBkrStackNoAnswer       kittui.TextID = "bkr.stacknoanswer"
 	textAskBkRestoreStackDumps kittui.TextID = "bkr.askstackdumps"
 	textBkrStackAnonymous      kittui.TextID = "bkr.stackanonymous"
 )
@@ -74,6 +76,14 @@ var backupRestoreStackTexts = map[kittui.TextID][2]string{
 	textBkrStackAnonymous: {
 		"Its anonymous volumes are not restored, since their names change with their containers.",
 		"Seine anonymen Volumes werden nicht wiederhergestellt, weil ihre Namen mit ihren Containern wechseln.",
+	},
+	textBkrStackNoService: {
+		"A stack cannot be restored yet: the deploy service is not set up. Set it up under Deployment first.",
+		"Ein Stack lässt sich noch nicht wiederherstellen: Der Deploy-Dienst ist nicht eingerichtet. Richte ihn zuerst unter Deployment ein.",
+	},
+	textBkrStackNoAnswer: {
+		"A stack cannot be restored now: the deploy service does not answer. Open the doctor (:doctor) to see why.",
+		"Ein Stack lässt sich jetzt nicht wiederherstellen: Der Deploy-Dienst antwortet nicht. Öffne den Doctor (:doctor), um den Grund zu sehen.",
 	},
 	textBkrStackUnavailable: {
 		"The deploy service cannot name the parts of a stack here.",
