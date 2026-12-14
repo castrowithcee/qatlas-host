@@ -136,10 +136,10 @@ func (p Plan) Sentence() string {
 	if deploy && !p.Purge {
 		s += " The system user and group qhost-deploy of an earlier setup are deleted too."
 	}
-	keep := " The state of both services, the configuration of the deploy services with the host window, the journal of the host changes with the machine key of the vault, the empty spool folder /var/spool/qhost-events, the user qhost and the group qhost stay."
+	keep := " The state of both services, the configuration of the deploy services with the host window, the journal of the host changes with the machine key of the vault, the empty spool folder /var/spool/qhost-events, the cache and state folders of the regular backup and its check (/var/cache/qhost-backup, /var/lib/qhost-backup, /var/cache/qhost-backup-check and /var/lib/qhost-backup-check), the user qhost and the group qhost stay."
 	if p.Purge {
 		s += " The state and the log of both services, including credentials and backups, the configuration of the deploy " +
-			"services with the host window, the journal of the host changes with the machine key of the vault, the spool folder /var/spool/qhost-events, the choice of the purpose areas, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
+			"services with the host window, the journal of the host changes with the machine key of the vault, the spool folder /var/spool/qhost-events, the cache and state folders of the regular backup and its check (/var/cache/qhost-backup, /var/lib/qhost-backup, /var/cache/qhost-backup-check and /var/lib/qhost-backup-check), the choice of the purpose areas, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
 		keep = ""
 	}
 	if len(p.Instances) > 0 {
@@ -207,6 +207,7 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	out = append(append(out, containerTableFiles()...), binaryPath)
 	if purge {
 		out = append(out, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir, areas.FilePath)
+		out = append(out, backupDirs()...)
 		for _, i := range instances {
 			out = append(out, i.StateDir(), i.ConfigDir())
 		}
@@ -237,6 +238,7 @@ func guardKept(instances, purged []deploysetup.Instance, purge bool, keep []stri
 	if purge {
 		recursive = append(recursive, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir,
 			deploysetup.EventsDir)
+		recursive = append(recursive, backupDirs()...)
 		for _, i := range purged {
 			recursive = append(recursive, i.StateDir(), i.ConfigDir())
 		}
@@ -397,7 +399,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		if err := file(areas.FilePath); err != nil {
 			return Plan{}, err
 		}
-		for _, d := range []string{hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir} {
+		for _, d := range append([]string{hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir}, backupDirs()...) {
 			if err := h.dir(&plan, d, "rm -r "+d, exists); err != nil {
 				return Plan{}, err
 			}
