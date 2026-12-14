@@ -46,7 +46,7 @@ var pagePlaces = map[kittui.AreaID][]kittui.TabID{
 	areaMonitoring: {"logs", "resources"},
 	areaDeployment: {"stacks", "runs", "containers", "proposals", "credentials", "window", "notifications", "webhooks",
 		"backups"},
-	areaPlatform: {"general", "schedule", "hostnotifications", "storage", "areas"},
+	areaPlatform: {"general", "schedule", "hostnotifications", "storage", "areas", "profiles"},
 	areaSecurity: {"assess", "ssh", "firewall", "anomalies", "setup"},
 	areaSoftware: {"software", "routes"},
 	areaBackups:  {"targets", "regular"},

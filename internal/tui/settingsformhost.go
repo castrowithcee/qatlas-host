@@ -27,12 +27,12 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitAutoUpdates(f, v)
 	case formProposalPassword:
 		return m.submitProposalPassword(f, v)
-	case formStationInvite:
-		return m.submitStationInvite(f, v)
+	case formStationInvite, formStationPair:
+		return m.submitStationForm(f, v)
+	case formProfileAssign, formProfileRemove:
+		return m.submitProfileForm(f, v)
 	case formRecipe, formRoute, formVPNSetup, formNSDomain, formVPNInvite, formVPNAccept, formVPNRemove, formVPNJoin, formVPNCopy, formVPNDevice, formVPNTakeOver, formVPNMoveExport, formVPNMoveImport:
 		return m.submitSoftwareForm(f, v)
-	case formStationPair:
-		return m.submitStationPair(f, v)
 	case formLogsFilter, formResources:
 		return m.submitMonitoringForm(f, v)
 	case formBackupTarget, formBackupAccess, formBackupKey, formBackupEnable, formBackupAdopt, formBackupAdoptKey, formBackupRestore, formBackupRestoreStack, formBackupExport, formBackupImport, formBackupImportPick:

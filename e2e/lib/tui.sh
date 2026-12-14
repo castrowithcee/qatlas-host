@@ -56,7 +56,7 @@ tui_menu_open() {
 # security/anomalies, software, network, network/addresses or main/page: backups/ targets or regular; host/ users,
 # groups, folders, proposals, changes, log, updates, stations or services; monitoring/ logs or resources; deployment/
 # stacks, runs, containers, proposals, creds, window, notify, hooks or backups; platform/ general, schedule,
-# hostnotify, storage or areas. The titles are those of the language on the screen: the main point line shows
+# hostnotify, storage, areas or profiles. The titles are those of the language on the screen: the main point line shows
 # Übersicht in German.
 tui_place() {
 	tp_de=
@@ -104,6 +104,7 @@ tui_place() {
 	platform/hostnotify) tp_sub='Host channels|Host-Kanäle' ;;
 	platform/storage) tp_sub='Storage|Speicher' ;;
 	platform/areas) tp_sub='Areas|Bereiche' ;;
+	platform/profiles) tp_sub='Profiles|Profile' ;;
 	security/anomalies) tp_sub='Unusual activity|Auffälligkeiten' ;;
 	overview | security | software | network) tp_sub= ;;
 	*) fail "tui_place: unknown place '$1'" ;;
