@@ -6,6 +6,7 @@ import (
 	"crypto/rand"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"net"
 	"os"
 	"path/filepath"
@@ -24,6 +25,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/stationkeys"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // stationUID is the user ID of control.StationUser in the invented passwd file.
@@ -163,17 +165,29 @@ func TestAControlStationInTheAdministratorGroupsStaysAControlStation(t *testing.
 }
 
 func TestTheChannelOfTheControlStationsServesTheirAccountOnly(t *testing.T) {
-	var peer atomic.Uint32
+	var peer, handled atomic.Uint32
 	peer.Store(stationUID)
 	stations := channeltest.Endpoint(t)
-	e := startWith(t, func(net.Conn) (uint32, error) { return peer.Load(), nil }, func(c *Config) { c.StationEndpoint = &stations })
+	e := startWith(t, func(net.Conn) (uint32, error) { handled.Add(1); return peer.Load(), nil }, func(c *Config) { c.StationEndpoint = &stations })
 	channeltest.WaitReady(t, stations)
-	if err := ask(context.Background(), stations, testStation, control.StatusCommand, nil, nil); err != nil {
+	// The channel closes a connection unanswered while two others are still counted, and the handler of the
+	// probe reads the peer only when it runs. So retry such a close, and move the peer on only after both
+	// the probe and the first question were handled.
+	askAgain := func() (err error) {
+		testwait.Until(t, 5*time.Second, "an answer from the channel", func() bool {
+			err = ask(context.Background(), stations, testStation, control.StatusCommand, nil, nil)
+			var remote *control.Error
+			return err == nil || errors.As(err, &remote)
+		})
+		return err
+	}
+	if err := askAgain(); err != nil {
 		t.Fatal(err)
 	}
+	testwait.Until(t, 5*time.Second, "the probe to be handled", func() bool { return handled.Load() >= 2 })
 	for _, uid := range []uint32{0, 4100, 4999} {
 		peer.Store(uid)
-		wantCode(t, ask(context.Background(), stations, testStation, control.StatusCommand, nil, nil), control.CodeNoAccess)
+		wantCode(t, askAgain(), control.CodeNoAccess)
 	}
 	peer.Store(0)
 	if err := e.status(); err != nil {
