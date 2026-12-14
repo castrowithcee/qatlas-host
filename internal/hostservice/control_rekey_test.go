@@ -16,6 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/pairclient/pairclienttest"
 	"github.com/castrowithcee/qatlas-host/internal/pairings"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // rekeyFixture is a service with the purpose area control on and one pairing to a fake host that holds the first
@@ -163,7 +164,12 @@ func TestAnUnreachableHostStaysOpenAndTheNextRoundMovesIt(t *testing.T) {
 	}
 
 	f.host.Down.Store(false)
-	h := hostsOf(t, f.env, true)
+	// A start round that was still running joins instead of restarting, so it may predate the host's return.
+	var h control.HostEntry
+	testwait.Until(t, 10*time.Second, "a round that moves the key", func() bool {
+		h = hostsOf(t, f.env, true)
+		return !h.KeySwapOpen
+	})
 	p, keys = f.state(t)
 	if h.KeySwapOpen || h.State != control.HostReachable || p.KeyFingerprint != pairings.Fingerprint(keys.Current) || len(keys.Older) != 0 {
 		t.Fatalf("after the round: host %+v, pairing %+v, older keys %d", h, p, len(keys.Older))
