@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -52,6 +53,24 @@ func TestProfileShowNamesTheLayerOfEachBlock(t *testing.T) {
 	}
 	if strings.Contains(out, "demo-tool") {
 		t.Errorf("the replaced list of the base is shown:\n%s", out)
+	}
+	var rows []struct {
+		Block string
+		Value any
+	}
+	if err := json.Unmarshal([]byte(out), &rows); err != nil {
+		t.Fatalf("output is no list of rows: %v\n%s", err, out)
+	}
+	for _, r := range rows {
+		if r.Block == "recipes" {
+			if list, ok := r.Value.([]any); !ok || len(list) != 1 || list[0] != "other-tool" {
+				t.Errorf("value of recipes is not the list itself: %#v", r.Value)
+			}
+		}
+	}
+	_, table, _ := run(t, "profile", "show")
+	if !strings.Contains(table, `["other-tool"]`) {
+		t.Errorf("the table lacks the compact value:\n%s", table)
 	}
 }
 

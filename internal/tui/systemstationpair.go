@@ -71,6 +71,14 @@ func (m *Model) stationIDTaken(id string) bool {
 	return false
 }
 
+// submitStationForm submits the form of the invitation or of the pairing.
+func (m *Model) submitStationForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind == formStationPair {
+		return m.submitStationPair(f, v)
+	}
+	return m.submitStationInvite(f, v)
+}
+
 func (m *Model) submitStationInvite(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	text := func(id string) string { return strings.TrimSpace(v[kittui.FieldID(id)].Text) }
 	id, expires, address := text("id"), text("expires"), text("address")

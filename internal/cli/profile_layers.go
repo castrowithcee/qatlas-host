@@ -29,7 +29,7 @@ const profileLayersLong = "A profile is assigned to a layer, and the layers say 
 
 func init() {
 	tools.Register("host.profile.show", func(_ context.Context, _ json.RawMessage) (json.RawMessage, error) {
-		return encodeResult(profileShow())
+		return encodeResult(profileShow(output.FormatJSON))
 	})
 }
 
@@ -100,7 +100,7 @@ func newProfileShow(program *cobracli.Program) *cobra.Command {
 			"changes nothing.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
-			res, err := profileShow()
+			res, err := profileShow(program.Format())
 			if err != nil {
 				return err
 			}
@@ -109,8 +109,9 @@ func newProfileShow(program *cobracli.Program) *cobra.Command {
 	}
 }
 
-// profileShow merges the assigned profiles into the wanted state, one row per building block.
-func profileShow() (output.Result, error) {
+// profileShow merges the assigned profiles into the wanted state, one row per building block. The value is the
+// structure itself for JSON and TOON, and compact text in the table.
+func profileShow(format output.Format) (output.Result, error) {
 	eff, err := profile.Load(profileDir())
 	if err != nil {
 		return nil, &cli.Failure{Code: output.CodeRuntime, Message: "the assigned profiles cannot be shown: " + err.Error(),
@@ -118,8 +119,12 @@ func profileShow() (output.Result, error) {
 	}
 	rows := []output.Row{}
 	for _, b := range eff.Blocks {
-		v, _ := json.Marshal(b.Value)
-		rows = append(rows, output.Row{"block": b.Block, "layer": string(b.Layer), "value": string(v)})
+		var value any = b.Value
+		if !structuredFormat(format) {
+			text, _ := json.Marshal(b.Value)
+			value = string(text)
+		}
+		rows = append(rows, output.Row{"block": b.Block, "layer": string(b.Layer), "value": value})
 	}
 	return output.Collection{Columns: []string{"block", "layer", "value"}, Rows: rows}, nil
 }
