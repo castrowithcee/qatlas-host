@@ -55,7 +55,6 @@ func registerBackupActions(r *Registry) error {
 	for _, d := range []Definition{
 		{ID: ActionBackupAddTarget, WantsSecret: true, PreviewSecret: backupPreviewSecret, Plan: planBackupAdd, Inverse: inverseBackupAdd},
 		{ID: ActionBackupCheckTarget, Plan: byName(planBackupCheck)},
-		{ID: ActionBackupRemoveTarget, Plan: byName(planBackupRemove)},
 		{ID: ActionBackupShowKey, Plan: byName(planBackupShowKey)},
 	} {
 		if err := r.Register(d); err != nil {
@@ -181,7 +180,7 @@ func removeBackupCommands(name string) []Command {
 	}
 }
 
-func planBackupRemove(name string) (Plan, error) {
+func (h BackupHost) planBackupRemove(name string) (Plan, error) {
 	return Plan{
 		Sentence: fmt.Sprintf("Remove the backup target %s: delete its encrypted key and access from %s and take it off %s. "+
 			"The repository at the target stays; only the key you saved opens it from now on.",
@@ -189,7 +188,7 @@ func planBackupRemove(name string) (Plan, error) {
 		Commands: removeBackupCommands(name),
 		NotReversible: "the encrypted key and access are deleted from the host and not kept; the repository at the target stays " +
 			"and opens with the key you saved",
-		Capture: func(context.Context) (json.RawMessage, error) { return nil, requireListedTarget(name) },
+		Capture: func(ctx context.Context) (json.RawMessage, error) { return nil, h.requireTargetFree(ctx, name) },
 		Check:   func(context.Context) error { return checkBackupTarget(name, false) },
 	}, nil
 }

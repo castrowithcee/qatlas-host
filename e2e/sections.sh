@@ -14,6 +14,7 @@ base           scenario_compose_integration
 install        setup_service
 install        scenario_host_service
 install        scenario_host_changes
+profiles       scenario_profiles
 packages       scenario_package_updates
 packages       scenario_package_auto_updates
 firewalld      scenario_firewalld
@@ -156,6 +157,7 @@ scenario_needs='
 base
 install
 packages       install
+profiles       install
 firewalld      install
 firewalld-containers install
 host-tui       install

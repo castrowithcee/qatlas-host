@@ -106,6 +106,7 @@ func (w *securityWatch) look(ctx context.Context) {
 	w.lookKeys(ctx)
 	w.lookAdmins(ctx)
 	w.lookPorts(ctx)
+	w.lookBans(ctx)
 }
 
 // warn logs a condition once until it is over.

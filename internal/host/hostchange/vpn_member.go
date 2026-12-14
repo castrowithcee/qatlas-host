@@ -250,8 +250,8 @@ func (h VPNHost) planMemberRemove(args []string, _ []byte) (Plan, error) {
 	}
 	sentence := fmt.Sprintf("Remove the %s %s (address %s, public key %s) from your WireGuard network: qhost takes the peer off the running "+
 		"interface %s with wg set, out of %s and out of %s. The %s can no longer reach the hub or the other members; its own configuration "+
-		"stays there until it is removed on that %s. Undo adds it again with the same key.",
-		what, name, m.Address, m.PublicKey, vpnhub.Interface, vpnhub.ConfigPath, vpnhub.StatePath, what, what)
+		"stays there until it is removed on that %s. If SSH on the %s is open only through the VPN, it loses its access. Undo adds it again with the same key.",
+		what, name, m.Address, m.PublicKey, vpnhub.Interface, vpnhub.ConfigPath, vpnhub.StatePath, what, what, what)
 	if m.Internet && st.InternetDevices() == 1 {
 		network, _ := netip.ParsePrefix(st.Hub.Network)
 		parts = append(parts, h.egressParts(network.Masked(), false)...)

@@ -2,8 +2,10 @@ package hostservice
 
 import (
 	"cmp"
+	"context"
 	"net/netip"
 	"slices"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
@@ -58,4 +60,31 @@ func topGroups(m map[string]int) []notifier.SecurityBanGroup {
 		return cmp.Or(cmp.Compare(b.Count, a.Count), cmp.Compare(a.Name, b.Name))
 	})
 	return out[:min(len(out), maxBanGroups)]
+}
+
+// periodBans returns the tools of the report with the bans that began in the period: their number, the jails or
+// scenarios and the networks with the most bans. A tool that is not read now keeps its history, and a history that
+// cannot be read leaves the tools as they are with a note.
+func (a *securityAssessor) periodBans(ctx context.Context, tools []notifier.SecurityBans, from, to time.Time) ([]notifier.SecurityBans, string) {
+	if len(tools) == 0 {
+		return tools, ""
+	}
+	begun, err := a.store.BansBetween(ctx, from, to)
+	out := slices.Clone(tools)
+	if err != nil {
+		return out, "the bans of the period could not be read"
+	}
+	bans := make([]control.SoftwareBan, 0, len(begun))
+	for _, b := range begun {
+		bans = append(bans, control.SoftwareBan{Tool: b.Tool, Jail: b.Jail, Address: b.Address})
+	}
+	for i := range out {
+		for _, b := range bans {
+			if b.Tool == out[i].Tool {
+				out[i].Begun++
+			}
+		}
+		out[i].Jails, out[i].Origins = banGroups(out[i].Tool, bans)
+	}
+	return out, ""
 }

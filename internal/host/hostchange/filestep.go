@@ -337,14 +337,14 @@ func sameAsAfter(fd int, after *fileResult, path string) error {
 }
 
 func restoreFile(st fileState, ops fileOps) error {
+	if !st.Existed {
+		return restoreAbsentFile(st)
+	}
 	dir, name, err := openParentDir(st.Path)
 	if err != nil {
 		return err
 	}
 	defer unix.Close(dir)
-	if !st.Existed {
-		return removeCreatedFile(dir, name, st)
-	}
 	fd, now, err := openFileAt(dir, name, st.Path, unix.O_RDWR)
 	if errors.Is(err, errNoEntry) {
 		return fmt.Errorf("%s no longer exists; it is not created again", st.Path)
@@ -377,6 +377,19 @@ func restoreFile(st fileState, ops fileOps) error {
 		}
 	}
 	return nil
+}
+
+func restoreAbsentFile(st fileState) error {
+	dir, name, err := openParentDir(st.Path)
+	// A missing folder, such as one a failed package install never brought, leaves nothing to take back.
+	if errors.As(err, new(missingFolderError)) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	defer unix.Close(dir)
+	return removeCreatedFile(dir, name, st)
 }
 
 func removeCreatedFile(dir int, name string, st fileState) error {

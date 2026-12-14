@@ -44,7 +44,8 @@
 # on the machine's ports. down keeps the base images of deps. TEST_CPU (systemd format, 100% is one core) and
 # TEST_MEM, when set, limit the simulated host container. Set E2E_KEEP_ON_FAIL=1 to keep a failed environment for
 # inspection.
-# Needs docker (rootless is fine), go, openssl, ssh-keygen.
+# Needs docker, go, openssl, ssh-keygen. The scenario is built for the CI runner's rootful Docker and its budget;
+# local runs, rootless Docker in particular, are not supported. Locally, use just test-fast.
 set -eu
 
 base=qhoste2e

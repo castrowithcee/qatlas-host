@@ -384,3 +384,25 @@ func TestInstanceSetupWithoutRootPassesTheUser(t *testing.T) {
 	}
 	contains(t, m, "rootless engine of demo_ops is set up and started")
 }
+
+func TestNotSetUpLeavesAreasWithoutDockerAlone(t *testing.T) {
+	for _, area := range []string{"go:backups", "go:software", "go:network", "go:control"} {
+		m, _ := notSetUpModel(t, i18n.English, newFakeDeploy(), 1000, wideWidth, goldenRows)
+		send(m, area)
+		screen := m.render()
+		if m.setupShown() || m.setupOffered() || m.helpState() == "setup" || strings.Contains(screen, "O sets it up") || strings.Contains(screen, "not set up yet") {
+			t.Errorf("area %s shows or offers the setup:\n%s", area, screen)
+		}
+	}
+}
+
+func TestRestoreStackWithoutDeployServiceSaysWhy(t *testing.T) {
+	for name, want := range map[string]string{"notset": "deploy service is not set up", "down": "deploy service does not answer"} {
+		m, _ := regularModel(t, i18n.English, wideWidth, 40, regularOn())
+		m.notSetUp, m.down = name == "notset", map[bool]deployDown{true: downRefused}[name == "down"]
+		send(m, "s")
+		if m.set.form != nil || !strings.Contains(m.notice, want) {
+			t.Errorf("%s: form %v, notice %q", name, m.set.form != nil, m.notice)
+		}
+	}
+}

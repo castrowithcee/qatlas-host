@@ -11,7 +11,8 @@
 # aside, the webhook receiver and that account. Needs rootless: the drop-in of the
 # instance with its stack folder. Needs backups: the regular backup it leaves switched on with its target in a folder
 # on the host. The uninstall removes its timer and unit and leaves its settings, the target, its encrypted key and the
-# repository in the folder; the scenario then puts them back.
+# repository in the folder; the scenario then puts them back. It also keeps the cache and state folders of the backup and its
+# check, which --purge deletes.
 # Sourced by run.sh; defines only functions and constants.
 
 # stack_folder_listing prints names, types, modes and numeric owners of everything in the stack folders named in
@@ -88,6 +89,9 @@ scenario_uninstall() {
 	for p in /etc/systemd/system/qhost-backup.timer /etc/systemd/system/qhost-backup.service /etc/qhost/backup.json "$br_repo/config"; do
 		docker exec "$host" test -e "$p" || fail "$p of the regular backup is missing before the uninstall"
 	done
+	# The cache and state folders of the backup and its check, with a file each: only --purge deletes them.
+	un_backup_dirs='/var/cache/qhost-backup /var/lib/qhost-backup /var/cache/qhost-backup-check /var/lib/qhost-backup-check'
+	docker exec "$host" sh -ec 'for d in "$@"; do mkdir -p "$d" && : >"$d/e2e-probe"; done' sh $un_backup_dirs || fail 'cannot make the folders of the backup'
 	for p in "$un_template" "$un_rule" "$un_channel" "$un_state" "$un_config" "$un_dropin" /usr/local/lib/systemd/system/qhost-hook.service \
 		/etc/tmpfiles.d/qhost-hook.conf /run/qhost-hook /etc/qhost-hook /etc/qhost-deploy/window.json /etc/qhost/areas.json \
 		/usr/local/lib/systemd/system/qhost-helper.socket /usr/local/lib/systemd/system/qhost-helper@.service /run/qhost-helper.sock; do
@@ -177,6 +181,9 @@ scenario_uninstall() {
 	docker exec "$host" sh -ec 'test -f /etc/qhost/backup.json && test -f /etc/qhost/backup-regular.json && ls /etc/credstore.encrypted/qhost-backup-e2e-regular.* >/dev/null' ||
 		fail 'uninstall without --purge removed the settings, the target or the encrypted key of the regular backup'
 	docker exec "$host" test -f "$br_repo/config" || fail 'uninstall deleted the repository of the regular backup at its target'
+	for d in $un_backup_dirs; do
+		docker exec "$host" test -f "$d/e2e-probe" || fail "uninstall without --purge removed $d of the regular backup"
+	done
 	docker exec "$host" test -f /etc/qhost/areas.json || fail 'uninstall without --purge removed the choice of the purpose areas'
 	docker exec "$host" sh -ec 'id qhost && id qhost-hook && getent group qhost && getent group qhost-hook' >/dev/null ||
 		fail 'uninstall without --purge removed a user or a group'
@@ -198,6 +205,10 @@ scenario_uninstall() {
 	for p in /var/lib/qhost /var/lib/qhost-deploy /etc/qhost-deploy /var/lib/qhost-host /etc/qhost-hook /var/spool/qhost-events /etc/qhost/areas.json "$un_state" "$un_config"; do
 		if docker exec "$host" test -e "$p"; then fail "uninstall --purge left $p: $out"; fi
 	done
+	for p in $un_backup_dirs; do
+		if docker exec "$host" test -e "$p"; then fail "uninstall --purge left $p of the regular backup: $out"; fi
+	done
+	docker exec "$host" test -f /etc/qhost/backup.json || fail 'uninstall --purge removed the settings of the regular backup'
 	for u in qhost qhost-deploy qhost-hook; do
 		if docker exec "$host" id "$u" >/dev/null 2>&1; then fail "uninstall --purge left the user $u: $out"; fi
 		if docker exec "$host" getent group "$u" >/dev/null 2>&1; then fail "uninstall --purge left the group $u: $out"; fi
@@ -208,6 +219,6 @@ scenario_uninstall() {
 	docker exec "$host" docker rm -f "$prefix-uninstall-probe" >/dev/null 2>&1 || true
 	as_rootless "docker rm -f $un_ct" >/dev/null 2>&1 || true
 	# The regular backup of the section backups: its files, which stay without --purge, and its target are put back.
-	docker exec "$host" sh -c 'rm -rf /etc/qhost/backup.json /etc/qhost/backup-regular.json /etc/credstore.encrypted/qhost-backup-e2e-regular.* /var/lib/qhost-backup /var/cache/qhost-backup '"$br_repo"
+	docker exec "$host" sh -c 'rm -rf /etc/qhost/backup.json /etc/qhost/backup-regular.json /etc/credstore.encrypted/qhost-backup-e2e-regular.* /var/lib/qhost-backup /var/cache/qhost-backup /var/lib/qhost-backup-check /var/cache/qhost-backup-check '"$br_repo"
 	log "scenario: purged the state, the users and the group, the containers and stack folders are unchanged: $out"
 }
