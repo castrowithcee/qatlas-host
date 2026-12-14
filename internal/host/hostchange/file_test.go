@@ -345,6 +345,15 @@ func TestFileImmediateRestoreOfANewFile(t *testing.T) {
 	}
 }
 
+func TestFileRestoreInAMissingFolder(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "gone", "new.conf")
+	if err := restoreFile(fileState{Path: path}, fileOps{}); err != nil {
+		t.Fatalf("a file that never existed in a missing folder: %v", err)
+	}
+	err := restoreFile(fileState{Path: path, Existed: true, Content: []byte("before\n")}, fileOps{})
+	wantRefusal(t, "an existing file in a missing folder", err, "does not exist")
+}
+
 func TestFileStepsRefuseLinks(t *testing.T) {
 	f := newFileFixture(t)
 	outsideDir := t.TempDir()

@@ -21,7 +21,8 @@ func newProgram(ctx context.Context, m tea.Model, sigs <-chan os.Signal, opts ..
 				return
 			case s := <-sigs:
 				if s == syscall.SIGTERM || s == syscall.SIGHUP {
-					p.Quit()
+					// Not p.Quit: it drops the request while Run has not started yet.
+					p.Send(tea.Quit())
 				}
 			}
 		}

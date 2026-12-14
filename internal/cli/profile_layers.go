@@ -1,0 +1,130 @@
+package cli
+
+import (
+	"context"
+	"encoding/json"
+
+	"github.com/spf13/cobra"
+
+	"github.com/castrowithcee/qatlas-kit/cli"
+	"github.com/castrowithcee/qatlas-kit/cobracli"
+	"github.com/castrowithcee/qatlas-kit/output"
+	"github.com/castrowithcee/qatlas-kit/redact"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/profile"
+	"github.com/castrowithcee/qatlas-host/internal/tools"
+)
+
+// profileDir is where the assigned profiles live; tests replace it.
+var profileDir = func() string { return profile.Dir }
+
+const profileLayersLong = "A profile is assigned to a layer, and the layers say where a part of the wanted state of the host comes from: base\n" +
+	"is what every host needs, role is the purpose of the host, and deviation is what only this host has differently or\n" +
+	"additionally. Each layer has at most one profile. show merges them per building block: a higher layer that holds a\n" +
+	"building block replaces it as a whole, so each block has exactly one layer it comes from. The ports of the firewall\n" +
+	"mean exactly these ports, everything else is closed. A list of recipes means at least these recipes: qhost never\n" +
+	"removes a recipe because a profile does not name it. An assigned profile changes nothing on the host by itself.\n" +
+	"The files are in " + profile.Dir + ", readable by the administrators in the group qhost; they never hold a password."
+
+func init() {
+	tools.Register("host.profile.show", func(_ context.Context, _ json.RawMessage) (json.RawMessage, error) {
+		return encodeResult(profileShow(output.FormatJSON))
+	})
+}
+
+func addProfileLayerCommands(group *cobra.Command, program *cobracli.Program, secrets *redact.Redactor) {
+	group.AddCommand(newProfileAssign(program, secrets), newProfileUnassign(program, secrets), newProfileShow(program))
+}
+
+func newProfileAssign(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+	var gate *cobracli.Gate
+	cmd := &cobra.Command{
+		Use:   "assign <base|role|deviation> [file]",
+		Short: "Assign a profile to a layer, replacing the one it has (needs sudo)",
+		Long: "assign checks the file, or standard input when no file or - is given, as a stored profile (no password is allowed) and\n" +
+			"writes it as the profile of the layer in " + profile.Dir + ". A profile that does not fit is refused and nothing is written.\n" +
+			"It first shows the sentence and the commands; without --confirm it changes nothing (exit code 2). See 'qhost help profiles'.",
+		Args: cobra.RangeArgs(1, 2),
+		RunE: func(c *cobra.Command, args []string) error {
+			if err := requireRoot("profile assign"); err != nil {
+				return err
+			}
+			layer, err := profile.ParseLayer(args[0])
+			if err != nil {
+				return usageFailure(err.Error(), "Use base, role or deviation.")
+			}
+			data, err := readProfile(args[1:])
+			if err != nil {
+				return err
+			}
+			if err := profile.Validate(layer, data); err != nil {
+				return &cli.Failure{Code: output.CodeInvalidRequest, Message: err.Error(),
+					NextStep: "Fix the file as the message says; 'qhost profile check' lists each entry."}
+			}
+			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
+			return applyChangeTo(c, program, secrets, []string{hostchange.ActionProfileAssign, string(layer)}, 0, unconfirmed,
+				changeRun{live: c.ErrOrStderr(), secret: data, fields: func() []output.Field { return nil }})
+		},
+	}
+	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	return cmd
+}
+
+func newProfileUnassign(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+	var gate *cobracli.Gate
+	cmd := &cobra.Command{
+		Use:   "unassign <base|role|deviation>",
+		Short: "Remove the profile of a layer (needs sudo)",
+		Long: "unassign removes the profile of the layer. The journal keeps the file, so that 'sudo qhost host undo' can put it back.\n" +
+			"Without --confirm it shows the plan and changes nothing (exit code 2).",
+		Args: cobra.ExactArgs(1),
+		RunE: func(c *cobra.Command, args []string) error {
+			if err := requireRoot("profile unassign"); err != nil {
+				return err
+			}
+			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
+			return applyChange(c, program, secrets, []string{hostchange.ActionProfileUnassign, args[0]}, 0, unconfirmed)
+		},
+	}
+	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	return cmd
+}
+
+func newProfileShow(program *cobracli.Program) *cobra.Command {
+	return &cobra.Command{
+		Use:   "show",
+		Short: "Show the wanted state of the host per building block with its layer",
+		Long: "show merges the assigned profiles and prints, for each building block, the layer it comes from and its wanted value.\n" +
+			"A host without an assigned profile prints nothing. It needs no sudo for an administrator in the group qhost, and it\n" +
+			"changes nothing.",
+		Args: cobra.NoArgs,
+		RunE: func(c *cobra.Command, _ []string) error {
+			res, err := profileShow(program.Format())
+			if err != nil {
+				return err
+			}
+			return output.Encode(c.OutOrStdout(), program.Format(), res)
+		},
+	}
+}
+
+// profileShow merges the assigned profiles into the wanted state, one row per building block. The value is the
+// structure itself for JSON and TOON, and compact text in the table.
+func profileShow(format output.Format) (output.Result, error) {
+	eff, err := profile.Load(profileDir())
+	if err != nil {
+		return nil, &cli.Failure{Code: output.CodeRuntime, Message: "the assigned profiles cannot be shown: " + err.Error(),
+			NextStep: "Fix or remove the profile the message names with 'sudo qhost profile assign' or 'sudo qhost profile unassign'."}
+	}
+	rows := []output.Row{}
+	for _, b := range eff.Blocks {
+		var value any = b.Value
+		if !structuredFormat(format) {
+			text, _ := json.Marshal(b.Value)
+			value = string(text)
+		}
+		rows = append(rows, output.Row{"block": b.Block, "layer": string(b.Layer), "value": value})
+	}
+	return output.Collection{Columns: []string{"block", "layer", "value"}, Rows: rows}, nil
+}

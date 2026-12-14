@@ -10,11 +10,14 @@ const profilesShort = `A profile is a YAML file that says what a host should loo
 
 - qhost profile template prints a commented template to fill in, in English or German (--language de).
 - qhost profile check <file> says per entry whether it fits, does not fit or is valid but not supported on this host yet. It only reads text: nothing runs, no network, no sudo, nothing changes.
+- qhost profile assign <base|role|deviation> [file] and qhost profile unassign <layer> give a layer its profile or take it away, with sudo. qhost profile show prints the wanted state of the host per building block with the layer it comes from.
 - A plain password is allowed only in a one-time setup file (check --setup). It is never stored and never printed.
 
 Examples:
 - qhost profile template > host.yaml
 - qhost profile check host.yaml
+- sudo qhost profile assign role host.yaml
+- qhost profile show
 
 The complete text is in the manual: man qhost.`
 
@@ -33,6 +36,14 @@ Checking:
 - qhost profile check [file] reads the file or standard input (up to 64 KiB) and prints entry, status and message. The status is fits, does-not-fit or not-supported-yet. An unknown entry or field, a field given twice, anchors, and several YAML documents do not fit. Exit code 1 if an entry does not fit.
 - The check only reads text. It runs nothing, uses no network, needs no sudo and changes nothing. A message names the field, never a value from the file.
 - --setup reads the file as a one-time setup file, the only kind that may hold the password of the admin in plain text. The password is checked for its form only, never stored and never printed. Without --setup a password does not fit. Do not keep or share a file with a password.
+
+Layers:
+- A profile is a flat set of building blocks and knows no layer. A layer exists by assigning a profile to it: base is what every host needs (such as the admin, SSH hardening, the firewall and automatic updates), role is the purpose of the host (such as a web host with Docker and a reverse proxy), and deviation is what only this host has differently or additionally. Each layer has at most one profile.
+- sudo qhost profile assign <layer> [file] checks the file (or standard input) as a stored profile, so a password does not fit, and writes it as the profile of the layer in /etc/qhost/profile, replacing the one the layer has. A file that does not fit is refused and nothing is written. sudo qhost profile unassign <layer> removes it. Both show the sentence and the commands first and change nothing without --confirm (exit code 2), run as the host change profile.assign and profile.unassign (qhost help host-admin) with journal and undo, and the Profiles page of Platform in the interface does the same. An agent may propose unassign but never assign.
+- The files are base.yaml, role.yaml and deviation.yaml in /etc/qhost/profile, owned like the other configuration of the host service and readable by the administrators in the group qhost. A host without an assigned profile has no wanted state, and nothing changes for it.
+- Merging works per building block: a higher layer (deviation above role above base) that holds a block replaces it as a whole, nothing of the lower block stays, not even a list entry. So every block comes from exactly one layer. qhost profile show and the Profiles page list each block with its layer and wanted value; --output json gives value as the structure itself.
+- How a list reads, for the comparison with the host: the ports of the firewall mean exactly these ports, everything else is closed. A list of recipes means at least these recipes, and qhost never removes a recipe because a profile does not name it.
+- An assigned profile changes nothing on the host by itself; comparing it with the host and adjusting the host are later steps.
 
 Template:
 - qhost profile template prints the commented template, in English or with --language de in German. It holds placeholders only; fill them in, delete what you do not want, and check the file.

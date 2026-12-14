@@ -418,6 +418,7 @@ var entries = []Entry{
 	local("host.area.switch", ClassRoot, ScopeHost, "Show or hide a purpose area of the host; nothing is stopped or removed.",
 		object([]string{"area", "on"}, props{"area": str(), "on": boolean()}), "area on", "area off"),
 	local("host.area.show", ClassRead, ScopeHost, "Show which purpose areas of the host are on.", none, "area show"),
+	local("host.profile.show", ClassRead, ScopeHost, "Show the wanted state of the host per building block with the layer it comes from.", none, "profile show"),
 	local("host.schedule.show", ClassRead, ScopeHost, "Show the places of the schedule of the host: backup, deployment and updates of the host.",
 		none, "schedule show"),
 	local("host.schedule.set", ClassRoot, ScopeHost, "Change the anchor, gap, weekdays, deployment duration or zone of the schedule of the host; the host window follows the deployment place.",
