@@ -56,6 +56,8 @@ var keyNotes = []keyNote{
 	{actUpdatesRefresh, "Asks the package sources which updates exist; nothing is installed.", "Fragt die Paketquellen, welche Updates es gibt. Es wird nichts installiert."},
 	{actUpdatesInstall, "Installs all available updates, after you confirm.", "Spielt alle verfügbaren Updates ein, nachdem du bestätigt hast."},
 	{actKnown, "Marks the place of the marked entry as known, after asking, so a later login from there is no longer reported as new.", "Markiert den Ort des markierten Eintrags nach Rückfrage als bekannt, damit eine spätere Anmeldung von dort nicht mehr als neu gemeldet wird."},
+	{actUnban, "Lifts the ban of the marked address as root, after you confirm. The question shows the exact command.", "Hebt die Sperre der markierten Adresse als root auf, nachdem du bestätigt hast. Die Rückfrage zeigt den genauen Befehl."},
+	{actShowBans, "Opens the list of blocked addresses on Security > Firewall.", "Öffnet die Liste der gesperrten Adressen unter Sicherheit > Firewall."},
 	{actSkip, "Leaves the offered optional step of the first setup for later. It stays on the list of what is open.", "Lässt den angebotenen optionalen Schritt der Ersteinrichtung für später aus. Er bleibt auf der Liste dessen, was offen ist."},
 	{actLogsNext, "Reads the next page of older entries of the system log.", "Liest die nächste Seite älterer Einträge des Systemprotokolls."},
 	{actLogsPrev, "Reads the previous page of newer entries of the system log.", "Liest die vorige Seite neuerer Einträge des Systemprotokolls."},

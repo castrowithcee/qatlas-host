@@ -61,6 +61,15 @@ func detailSections() []kittui.NavSection {
 // the section line at every sub-tab once any has sections, which would cost the other screens a row.
 func (m *Model) frameAreas(set iconSet) []kittui.Area {
 	as := m.filterAreas(areasWith(set))
+	if m.fwSectionsShown() {
+		for i := range as {
+			for j := range as[i].Tabs {
+				if as[i].ID == areaSecurity && as[i].Tabs[j].ID == kittui.TabID(secFirewall) {
+					as[i].Tabs[j].Sections = fwSections()
+				}
+			}
+		}
+	}
 	if m.area != areaDetail {
 		return as
 	}
@@ -80,7 +89,7 @@ func (m *Model) frameAreas(set iconSet) []kittui.Area {
 // sectionZone is the zone of the line that steps the pages of the screen: the section line in the detail, else
 // the sub-tab line. A path names both as one piece, which the sub-tab zone stands for.
 func (m *Model) sectionZone() kittui.FocusZone {
-	if m.area == areaDetail && !m.pathForm() {
+	if (m.area == areaDetail || m.fwSectionsShown()) && !m.pathForm() {
 		return kittui.ZoneSections
 	}
 	return kittui.ZoneSubtabs
@@ -105,11 +114,17 @@ func (m *Model) activeSection() kittui.NavSectionID {
 	if m.area == areaDetail {
 		return kittui.NavSectionID(m.detailTab())
 	}
+	if m.fwSectionsShown() {
+		return m.fwActiveSection()
+	}
 	return ""
 }
 
 // tabClick opens the sub-tab of a click, or in the detail the section when the click was on the section line.
 func (m *Model) tabClick(area kittui.AreaID, tab kittui.TabID, section kittui.NavSectionID) tea.Cmd {
+	if section != "" && m.fwSectionsShown() {
+		return m.selectFwSection(section)
+	}
 	if section != "" && m.area == areaDetail {
 		return m.selectDetailTab(section)
 	}

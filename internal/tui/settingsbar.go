@@ -22,6 +22,8 @@ func (m *Model) settingsBarActions() []kittui.BarAction {
 		bar = m.hooksBar()
 	case pageStorage:
 		bar = m.storageBar()
+	case pageProfiles:
+		bar = m.profileBar()
 	}
 	if chooses(m.set.page) && m.instances() != nil {
 		bar = append(bar, barAction(actInstance, textKeyInstance, kittui.ButtonNormal))

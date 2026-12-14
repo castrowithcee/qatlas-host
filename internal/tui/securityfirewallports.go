@@ -64,6 +64,9 @@ func (m *Model) firewallHints() []kittui.Hint {
 	if m.sec.page != secFirewall {
 		return nil
 	}
+	if m.bansShown() {
+		return m.bansHints()
+	}
 	var hints []kittui.Hint
 	if m.takeoverOffered() {
 		hints = append(hints, kittui.Hint{Action: actAdd, Label: textKeyFwTakeover, Priority: 3})
@@ -94,6 +97,9 @@ func (m *Model) firewallBarActions() []kittui.BarAction {
 
 // firewallAction is the action of a key on the Firewall page; nil for a key that is none there.
 func (m *Model) firewallAction(id kittui.ActionID) func() tea.Cmd {
+	if m.bansShown() {
+		return m.bansAction(id)
+	}
 	if id == actAdd && m.takeoverOffered() {
 		return m.askTakeoverSetup
 	}

@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
    Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
+   ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
   Port schließen                                                                
                                                                                 
@@ -11,7 +12,6 @@ des SSH-Servers wird nie geschlossen.
 > Port zum Schließen ║ 8443/tcp: web server of the demo shop                 ▾ ║
                      ╚═════════════════════════════════════════════════════════╝
                      Ports, die die Firewall durchlässt, mit ihrem Grund.       
-                                                                                
                                                                                 
                                                                                 
                                                                                 

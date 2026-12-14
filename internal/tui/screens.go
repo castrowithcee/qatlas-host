@@ -64,6 +64,8 @@ func (m *Model) helpState() string {
 		return m.systemState()
 	case m.area == areaDetail && m.pick != nil:
 		return "pick"
+	case m.bansShown():
+		return "bans"
 	case m.area == areaContainers && m.ctv.open:
 		return "detail"
 	case m.area == areaProposals && m.pv.open:

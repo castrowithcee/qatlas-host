@@ -7,8 +7,10 @@
 # software bans lists the ban without sudo; sudo qhost software unban fail2ban changes nothing without --confirm, lifts the
 # ban with it as a journal entry, and the undo bans the address again. The assessment names bans.none while no tool
 # runs and the number of bans while fail2ban does; a channel of the host with the daily security report gets the
-# ban in the line of its jail once the schedule puts the start of the updates of the host a minute behind. Removing the recipe ends the section, and
-# what the packages leave is purged, so the host has the packages it had before.
+# ban in the line of its jail once the schedule puts the start of the updates of the host a minute behind. The
+# interface without sudo lists a new ban on Security > Firewall > Blocked addresses and lifts it with u and y through
+# sudo (a password prompt is answered when sudo asks one): fail2ban no longer bans the address and the list is empty.
+# Removing the recipe ends the section, and what the packages leave is purged, so the host has the packages it had before.
 # Debian only: on the RHEL family fail2ban comes from EPEL, which the local package source does not hold.
 # Needs install: the host service, the release and the journal of the host changes. The root helper, which alone
 # reads the bans, comes with an update only; the section sets it up with the repair of the doctor. It uses the
@@ -99,6 +101,54 @@ $hook_signing_value
 	if [ "$f2b_file" = 0 ]; then docker exec "$host" rm -f /etc/qhost/schedule.json; fi
 }
 
+# f2b_tui_lift bans $f2b_ip again with failed logins and lifts that ban in the interface without sudo, on Security >
+# Firewall > Blocked addresses, with u and y. The password of $admin is set for sudo and put back as found, and the
+# tmux server of the interface ends.
+f2b_tui_lift() {
+	tui_log=$work/fail2ban-tui-screens.log
+	: >"$tui_log"
+	f2b_pw=E2e-f2b-Login-5531
+	f2b_hash=$(docker exec "$host" getent shadow "$admin" | cut -d: -f2)
+	printf '%s:%s\n' "$admin" "$f2b_pw" | docker exec -i "$host" chpasswd || fail "cannot give $admin a password"
+	for _ in 1 2 3; do f2b_failed_login; done
+	if ! (wait_for "the ban of $f2b_ip" 30 f2b_banned "$f2b_ip"); then fail "fail2ban did not ban $f2b_ip again"; fi
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area security
+	tui_subtab_click Firewall sub-tab
+	tui_wait 'Blocked addresses' 10
+	tui_click 'Blocked addresses'
+	tui_wait "$f2b_ip" 30
+	tui_send Down
+	tui_cursor_shown
+	tui_excerpt "$f2b_ip" 3
+	tui_send u
+	tui_wait "Lift the ban of $f2b_ip in the fail2ban jail sshd" 10
+	tui_send y
+	tui_wait 'sudo prompt or result' 60 f2b_tui_sudo_or_done
+	if tui_has "[sudo] password for $admin"; then
+		tui_type "$f2b_pw"
+		tui_send Enter
+	fi
+	tui_wait 'Done: Lift the ban of' 60
+	tui_send Enter
+	tui_wait 'No address is blocked right now.' 30
+	if f2b_banned "$f2b_ip"; then fail "fail2ban still bans $f2b_ip after the lift in the interface"; fi
+	flat=$(f2b_bans)
+	if f2b_lists "$flat" "$f2b_ip"; then fail "qhost software bans still lists $f2b_ip after the lift in the interface: $flat"; fi
+	if grep -qF -- "$f2b_pw" "$tui_log"; then fail 'the password typed for sudo shows on a captured screen'; fi
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" usermod -p "$f2b_hash" "$admin" || fail "cannot put the password of $admin back"
+}
+
+# f2b_tui_sudo_or_done succeeds when the interface asks for the sudo password or reports the lift as done; the text
+# argument of tui_wait is not used.
+f2b_tui_sudo_or_done() {
+	tui_has "[sudo] password for $admin" || tui_has 'Done: Lift the ban of'
+}
+
 # scenario_fail2ban runs the section; see its head.
 scenario_fail2ban() {
 	f2b_client=$prefix-fail2ban-client
@@ -186,6 +236,9 @@ scenario_fail2ban() {
 	f2b_lists "$flat" "$f2b_ip" || fail "the undo of software unban did not ban $f2b_ip again: $flat"
 	software_apply unban fail2ban sshd "$f2b_ip" >/dev/null
 	if f2b_banned "$f2b_ip"; then fail "$f2b_ip is still banned after the second unban"; fi
+
+	step 'the interface without sudo lists a ban on Security > Firewall > Blocked addresses and lifts it with u and y through sudo'
+	f2b_tui_lift
 
 	step 'sudo qhost software remove removes the packages qhost installed'
 	software_apply remove fail2ban >/dev/null

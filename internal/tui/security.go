@@ -47,8 +47,11 @@ type securityState struct {
 	fw      firewallState
 	as      assessState
 	an      anomalyState
-	port    sshPortState
-	setup   setupState
+	bn      banState
+	// fwSec is the section of the Firewall tab shown; empty is the first.
+	fwSec kittui.NavSectionID
+	port  sshPortState
+	setup setupState
 }
 
 // securityTab is the page of a sub-tab; an unknown tab leaves the page shown.
@@ -72,6 +75,9 @@ func (m *Model) readSecurity() tea.Cmd {
 	case secAssess:
 		return m.reloadAssess()
 	case secFirewall:
+		if m.bansShown() {
+			return m.readBans()
+		}
 		return m.reloadFirewall()
 	case secAnomalies:
 		return m.readAnomalies()
@@ -227,6 +233,9 @@ func (m *Model) securityHints() []kittui.Hint {
 func (m *Model) securityFooter(common, nav []kittui.Hint) []kittui.Hint {
 	if m.sec.page == secAnomalies {
 		return m.anomaliesFooter(common, nav)
+	}
+	if m.bansShown() {
+		return m.bansFooter(common, nav)
 	}
 	return append(append(m.securityHints(), common...), nav...)
 }

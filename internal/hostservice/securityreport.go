@@ -193,6 +193,10 @@ func (a *securityAssessor) periodReport(ctx context.Context, base notifier.Secur
 	for _, x := range recent {
 		r.Recent = append(r.Recent, notifier.SecurityAnomaly{Time: x.Time, Kind: x.Kind, User: x.User, Address: x.Address, Detail: x.Detail})
 	}
+	var note string
+	if r.Bans, note = a.periodBans(ctx, r.Bans, r.From, r.To); note != "" {
+		r.Notes = append(r.Notes, note)
+	}
 	r.Notes = distinctNotes(r.Notes)
 	return r
 }
@@ -210,7 +214,7 @@ func distinctNotes(notes []string) []string {
 	return out
 }
 
-// reportBans adds the blocked addresses of each tool; what cannot be read becomes a note.
+// reportBans adds the addresses blocked now of each tool; what cannot be read becomes a note.
 func (a *securityAssessor) reportBans(ctx context.Context, notes []string) ([]notifier.SecurityBans, []string) {
 	if a.hooks.Bans == nil {
 		return nil, notes
@@ -238,7 +242,6 @@ func (a *securityAssessor) reportBans(ctx context.Context, notes []string) ([]no
 			}
 		}
 		b.Count = len(b.Addresses)
-		b.Jails, b.Origins = banGroups(t.Tool, res.Bans)
 		bans = append(bans, b)
 	}
 	if res.Truncated {

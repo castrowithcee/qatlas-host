@@ -290,6 +290,7 @@ func newSelfUpdateCommand(program *cobracli.Program) *cobra.Command {
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Question: true, Change: true})
 	cmd.AddCommand(newMigrateCommand(program))
+	cmd.AddCommand(newPostInstallCommand(program))
 	cmd.AddCommand(&cobra.Command{
 		Use:   "status",
 		Short: "Show the installed version, the latest stable release and whether an update is available",

@@ -2,7 +2,6 @@ package tui
 
 import (
 	"context"
-	"errors"
 	"strconv"
 	"strings"
 
@@ -125,19 +124,7 @@ func (m *Model) applyAnomalies(msg anomaliesMsg) {
 }
 
 // anomalyProblem is why the read failed, in words a person without admin training understands.
-func (m *Model) anomalyProblem(err error) string {
-	t := m.text
-	var remote *control.Error
-	switch {
-	case errors.Is(err, client.ErrNotRunning):
-		return t.Lookup(textAnoNotRunning)
-	case errors.As(err, &remote) && (remote.Code == control.CodeNotAdmin || remote.Code == control.CodeNoAccess):
-		return t.Lookup(textAnoNotAdmin)
-	case errors.As(err, &remote):
-		return t.Lookup(textAnoFailed, kittui.Escape(remote.Message))
-	}
-	return t.Lookup(textAnoFailed, kittui.Escape(err.Error()))
-}
+func (m *Model) anomalyProblem(err error) string { return m.serviceProblem(err, textAnoFailed) }
 
 // anomalyCells are the cells of a row: time, what happened, user, where from or what, and whether the origin is known.
 func (m *Model) anomalyCells(a control.HostAnomaly) []string {
@@ -167,6 +154,12 @@ func (m *Model) anomalyCells(a control.HostAnomaly) []string {
 
 // securityList is the list of the page shown, nil where the page has none.
 func (m *Model) securityList() *kittui.List {
+	if m.bansShown() {
+		if m.sec.bn.read && m.sec.bn.list != nil {
+			return m.sec.bn.list
+		}
+		return nil
+	}
 	if m.sec.page != secAnomalies || !m.sec.an.read || m.sec.an.list == nil {
 		return nil
 	}
@@ -288,6 +281,8 @@ func (m *Model) sectionBack(msg tea.KeyPressMsg) tea.Cmd {
 	}
 	if l := m.securityList(); l != nil {
 		m.back(l, msg)
+	} else if m.fwSectionsShown() && m.focus() == kittui.ZoneRows {
+		m.setZone(m.above())
 	}
 	return nil
 }

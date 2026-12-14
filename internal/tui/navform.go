@@ -208,6 +208,9 @@ func (m *Model) stepLine(id kittui.ActionID, zone kittui.FocusZone) tea.Cmd {
 	}
 	switch zone {
 	case kittui.ZoneSections:
+		if m.fwSectionsShown() {
+			return m.stepFwSection(step)
+		}
 		return m.stepDetailTab(step)
 	case kittui.ZoneSubtabs:
 		return m.stepTab(step)
@@ -249,6 +252,8 @@ func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 	}
 	var cmd tea.Cmd
 	switch {
+	case c.Section != "" && m.fwSectionsShown():
+		cmd = m.selectFwSection(c.Section)
 	case c.Section != "" && m.area == areaDetail:
 		cmd = m.selectDetailTab(c.Section)
 	case c.Tab != "":
@@ -258,7 +263,7 @@ func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 	}
 	if m.modal == nil {
 		m.setZone(kittui.ZoneTabs)
-		if c.Section != "" && m.area == areaDetail {
+		if c.Section != "" && (m.area == areaDetail || m.fwSectionsShown()) {
 			m.setZone(m.sectionZone())
 		} else if c.Tab != "" {
 			m.setZone(kittui.ZoneSubtabs)

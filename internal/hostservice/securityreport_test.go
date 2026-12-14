@@ -103,6 +103,16 @@ func dailyReport(t *testing.T) notifier.SecurityReport {
 			t.Fatal(err)
 		}
 	}
+	// A ban from before the period is not counted in it.
+	ban := func(jail, address string) securitystore.Ban {
+		return securitystore.Ban{Tool: "fail2ban", Jail: jail, Address: address}
+	}
+	if err := a.store.SeeBans(ctx, monday.Add(-time.Hour), []securitystore.Ban{ban("sshd", "203.0.113.9")}, nil); err != nil {
+		t.Fatal(err)
+	}
+	if err := a.store.SeeBans(ctx, monday.Add(20*time.Hour), []securitystore.Ban{ban("sshd", "198.51.100.4"), ban("recidive", "198.51.100.4"), ban("sshd", "2001:db8::5")}, nil); err != nil {
+		t.Fatal(err)
+	}
 	r.checks = append(r.checks, assess.Check{ID: "ssh", State: assess.StateNeedsRoot}, assess.Check{ID: "updates", State: assess.StateUnavailable, Note: "the updates could not be read"})
 	r.notes = []string{assess.RootHint}
 	r.bans = control.SoftwareBansResult{Tools: []control.SoftwareBanTool{{Tool: "fail2ban", State: control.BanStateOK}, {Tool: "crowdsec", State: control.BanStateNotInstalled}},
@@ -136,7 +146,7 @@ func TestSecurityReportHoldsTheFindingsAndAnomaliesOfThePeriod(t *testing.T) {
 
 func TestSecurityReportHoldsBansUpdatesAndNotes(t *testing.T) {
 	rep := dailyReport(t)
-	if len(rep.Bans) != 2 || rep.Bans[0].Tool != "fail2ban" || rep.Bans[0].Count != 2 || !slices.Equal(rep.Bans[0].Addresses, []string{"198.51.100.4", "2001:db8::5"}) ||
+	if len(rep.Bans) != 2 || rep.Bans[0].Tool != "fail2ban" || rep.Bans[0].Count != 2 || rep.Bans[0].Begun != 3 || !slices.Equal(rep.Bans[0].Addresses, []string{"198.51.100.4", "2001:db8::5"}) ||
 		rep.Bans[1].Tool != "crowdsec" || rep.Bans[1].State != notifier.BanNotInstalled {
 		t.Fatalf("bans %+v", rep.Bans)
 	}

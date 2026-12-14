@@ -4,7 +4,7 @@ keywords: [Firewall, Übernahme, Ports, ufw, firewalld, nftables, iptables, Ples
 ---
 # Firewall
 
-Zeigt, welche Firewall den Host führt und welche Ports von außen erreichbar sind. Wo qhost die Firewall führt, kannst du hier auch Ports öffnen und schließen.
+Zeigt, welche Firewall den Host führt und welche Ports von außen erreichbar sind. Wo qhost die Firewall führt, kannst du hier auch Ports öffnen und schließen. Das ist der erste Abschnitt, Regeln und Ports. Der zweite Abschnitt, Gesperrte Adressen, hat eine eigene Seite.
 
 Das erste Feld nennt die Firewall (ufw, firewalld, nftables, iptables, die Firewall von Plesk oder keine gefunden), wer sie führt, ob die Regeln gelesen wurden und ob Docker über iptables oder nftables arbeitet. Wer sie führt, ist eines von dreien: qhost kann sie führen, qhost bewertet sie nur, oder ein anderes Werkzeug wie Plesk führt sie. In den letzten beiden Fällen ändert qhost nie eine Regel. Eine Firewall außerhalb des Hosts, etwa im Panel deines Anbieters, ist von hier aus nicht zu sehen.
 

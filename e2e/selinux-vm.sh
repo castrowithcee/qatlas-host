@@ -252,7 +252,8 @@ install_qhost() {
 	printf '%s' "$out" | grep -q '"host_version": *"v0.1.0"' || fail "qhost status does not show the version v0.1.0: $out"
 
 	out=$(vm 'qhost --output json deploy-service setup --confirm --yes 2>&1') || fail "the setup of the deploy service failed: $out"
-	printf '%s' "$out" | grep -q 'semodule --install qhost.cil' || fail "the setup of the deploy service did not install the policy module: $out"
+	# The installer has installed the policy module already, so the setup only finds it.
+	vm 'semodule -l' | grep -qx qhost || fail "the policy module qhost is missing after the setup of the deploy service: $out"
 	printf '%s' "$out" | grep -q '"changed": *true' || fail "the setup of the deploy service reported no change: $out"
 	wait_vm 'the deploy service channel' 30 'ls /run/qhost-deploy | grep -q sock'
 	[ "$(vm systemctl is-active qhost-deploy)" = active ] || fail 'the deploy service is not active'

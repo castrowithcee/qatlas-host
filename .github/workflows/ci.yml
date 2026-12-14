@@ -29,7 +29,7 @@ jobs:
           go-version-file: go.mod
           cache: true
       - name: Install just
-        run: sudo apt-get update -q && sudo apt-get install -y -q just
+        run: scripts/install-just
       - name: Dependencies
         run: go mod download
       - name: Test
@@ -82,7 +82,7 @@ jobs:
             sections: old-release
             paths: '^(packaging/|internal/(formatnum|deploysetup|hostservice|uninstall|release|releasegate|heavy|schedule)/|internal/cli/(self(update|migrate)|heavy)|e2e/lib/host\.sh$|e2e/sections/(old-release|selfupdate|uninstall)\.sh$)'
           - part: tui
-            sections: tui-sudo access host-key host-tui host-resources backups backup-archive
+            sections: tui-sudo access host-key host-tui host-resources profiles backups backup-archive
             paths: '^(internal/tui/|e2e/|go\.mod$)'
           - part: first-setup
             sections: first-setup
@@ -123,7 +123,7 @@ jobs:
           cache: true
       - name: Install just
         if: steps.paths.outputs.run == 'true'
-        run: sudo apt-get update -q && sudo apt-get install -y -q just
+        run: scripts/install-just
       - name: Scenario
         if: steps.paths.outputs.run == 'true'
         env:

@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host[Security]Backups Monitoring Software Network Deployment Platform
+   Assessment   SSH  (Firewall)  Unusual activity   First setup                 
+   Rules and ports   ▸Blocked addresses                                         
+────────────────────────────────────────────────────────────────────────────────
+                                                                  [ u lift ban ]
+  fail2ban and CrowdSec both run on this host. Both read the same logins, so    
+  both can block the same address. Lifting a ban in one tool leaves the ban of  
+  the other.                                                                    
+  TOOL      JAIL OR SCENARIO      ADDRESS         SINCE                         
+  ────────────────────────────────────────────────────────────────              
+> fail2ban  sshd                  192.0.2.7       2026-10-30 09:00              
+  fail2ban  recidive              2001:db8::5     2026-10-30 09:00              
+  CrowdSec  crowdsecurity/ssh-bf  198.51.100.9    -                             
+  CrowdSec  cscli                 203.0.113.0/24  -                             
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+  Every row is an address that fail2ban or CrowdSec blocks on this host right   
+  now. Lifting a ban lets the address try again at once, and a later failed     
+  login can block it again.                                                     
+/ search  m menu  R reload  q quit  ? help  k actions            ↑/↓ choose  1/4
