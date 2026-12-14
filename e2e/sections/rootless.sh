@@ -127,6 +127,20 @@ sr_run_done() {
 		jq -e --arg r "$1" 'any(.[]; .run == $r and .result == "succeeded")' >/dev/null
 }
 
+# sr_system_runs lists the runs of demo-rootless the system service recorded, as a JSON array of their ids.
+sr_system_runs() {
+	qd --output json stack runs --engine system | jq -c '[.[] | select(.stack == "demo-rootless") | .run]'
+}
+
+# sr_no_new_system_run fails with message $2 when the system service recorded a run of demo-rootless that is not in
+# the JSON array of ids $1, and names those runs. Runs of other stacks, such as a poll of an earlier section, do not
+# count.
+sr_no_new_system_run() {
+	srn_new=$(qd --output json stack runs --engine system | jq -c --argjson old "$1" \
+		'[.[] | select(.stack == "demo-rootless" and (.run as $r | $old | index($r) | not)) | {run, stack, trigger, started}]')
+	[ "$srn_new" = '[]' ] || fail "$2: $srn_new"
+}
+
 # sr_idle succeeds when the instance of $rootless_user has no run of demo-rootless in progress and has finished one.
 sr_idle() {
 	qd --output json status | jq -e --arg p "instance.$rootless_user.stack.demo-rootless." '
@@ -151,14 +165,14 @@ scenario_source_engine() {
 
 	step 'sudo qhost stack deploy reaches the instance: the run is recorded there and the stack runs in the rootless engine'
 	wait_for 'the first run of demo-rootless in the instance' 180 sr_idle
-	runs_before=$(qd --output json stack runs --engine system | jq 'length')
+	runs_before=$(sr_system_runs)
 	out=$(as_admin 'sudo qhost --output json stack deploy demo-rootless') || fail "sudo qhost stack deploy demo-rootless failed: $out"
 	se_run=$(printf '%s' "$out" | jq -r '.run') || fail "unexpected deploy result: $out"
 	[ -n "$se_run" ] && [ "$se_run" != null ] || fail "the deploy names no run: $out"
 	wait_for "the run $se_run of demo-rootless to succeed in the instance" 180 sr_run_done "$se_run"
 	qd --output json stack runs --engine system | jq -e --arg r "$se_run" 'any(.[]; .run == $r) | not' >/dev/null ||
 		fail "the system service recorded the run $se_run"
-	[ "$(qd --output json stack runs --engine system | jq 'length')" = "$runs_before" ] || fail 'the deploy changed the runs of the system service'
+	sr_no_new_system_run "$runs_before" 'the deploy recorded a run of demo-rootless in the system service'
 	sr_stack_runs || fail 'demo-rootless does not run in the rootless engine after the deploy'
 	[ -z "$(docker exec "$host" docker ps -aq --filter label=com.docker.compose.project=demo-rootless)" ] ||
 		fail 'the deploy started demo-rootless in the system engine'
@@ -800,7 +814,7 @@ scenario_tui_engine() {
 
 	step 'the Stacks area shows demo-rootless in the section of the rootless engine'
 	wait_for 'the instance to be idle' 180 sr_idle
-	runs_before=$(qd --output json stack runs --engine system | jq 'length')
+	runs_before=$(sr_system_runs)
 	te_old=$(qd --output json stack runs demo-rootless --engine "$te_engine" | jq -c '[.[].run]')
 	tui_log=$work/tui-engine-screens.log
 	: >"$tui_log"
@@ -828,7 +842,7 @@ scenario_tui_engine() {
 	# A run is listed once it has ended.
 	wait_for 'the run of the deploy in the instance' 240 te_new_run
 	wait_for "the run $te_run of demo-rootless to succeed in the instance" 180 sr_run_done "$te_run"
-	[ "$(qd --output json stack runs --engine system | jq 'length')" = "$runs_before" ] || fail 'the deploy of the interface changed the runs of the system service'
+	sr_no_new_system_run "$runs_before" 'the deploy of the interface recorded a run of demo-rootless in the system service'
 	sr_stack_runs || fail 'demo-rootless does not run in the rootless engine after the deploy of the interface'
 	[ -z "$(docker exec "$host" docker ps -aq --filter label=com.docker.compose.project=demo-rootless)" ] ||
 		fail 'the deploy of the interface started demo-rootless in the system engine'
