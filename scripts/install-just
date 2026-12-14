@@ -1,0 +1,20 @@
+#!/bin/sh
+# Installs just from its release archive with a pinned checksum, so CI does not depend on the apt sources of the runner.
+# Usage: scripts/install-just [dir]; dir defaults to ~/.local/bin and is added to GITHUB_PATH when that is set.
+set -eu
+
+version=1.59.0
+sum=409044617b6f06517c1035e55ca38c8c856ff8b650e41bc2aa1ef82d5903a23e
+file="just-$version-x86_64-unknown-linux-musl.tar.gz"
+dir="${1:-$HOME/.local/bin}"
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+curl -fsSL --retry 3 -o "$tmp/$file" "https://github.com/casey/just/releases/download/$version/$file"
+echo "$sum  $tmp/$file" | sha256sum -c --quiet
+mkdir -p "$dir"
+tar -xzf "$tmp/$file" -C "$dir" just
+if [ -n "${GITHUB_PATH:-}" ]; then
+	echo "$dir" >>"$GITHUB_PATH"
+fi
+"$dir/just" --version
