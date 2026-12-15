@@ -26,10 +26,10 @@ const (
 )
 
 const (
-	formCtlUpdates  formKind = 970
-	formCtlRecipe   formKind = 971
-	formCtlService  formKind = 972
-	formCtlWithdraw formKind = 973
+	formCtlUpdates  formKind = 980
+	formCtlRecipe   formKind = 981
+	formCtlService  formKind = 982
+	formCtlWithdraw formKind = 983
 )
 
 func controlKeys() []kittui.Action {

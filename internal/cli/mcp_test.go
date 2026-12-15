@@ -142,15 +142,16 @@ func functionsOf(t *testing.T, r mcpReply) map[string]mcpFunction {
 	return out
 }
 
-func TestMCPOffersThreeFixedReadOnlyTools(t *testing.T) {
+func TestMCPOffersFourFixedToolsAndOnlyActChanges(t *testing.T) {
 	var got []string
 	for _, tool := range mcpSession(t, &redact.Redactor{}, mcpList)[0].Result.Tools {
 		got = append(got, tool.Name)
-		if a := tool.Annotations; !a["readOnlyHint"] || a["destructiveHint"] {
-			t.Errorf("%s is not announced as read only: %v", tool.Name, a)
+		if a := tool.Annotations; a["readOnlyHint"] != (tool.Name != toolAct) || a["destructiveHint"] != (tool.Name == toolAct) ||
+			(tool.Name == toolAct && a["idempotentHint"]) {
+			t.Errorf("%s is announced wrongly: %v", tool.Name, a)
 		}
 	}
-	if want := []string{"functions_search", "functions_describe", "functions_invoke"}; !slices.Equal(got, want) {
+	if want := []string{"functions_search", "functions_describe", "functions_invoke", "functions_act"}; !slices.Equal(got, want) {
 		t.Fatalf("tools = %v, want %v", got, want)
 	}
 }
@@ -161,13 +162,13 @@ func TestMCPSearchFindsEveryFunctionAndNamesTheWay(t *testing.T) {
 	for _, e := range tools.All() {
 		f, ok := all[e.Name]
 		read := e.Class == tools.ClassRead
-		offered := read && e.Name != "host.control.proposals"
+		open := (read || e.Class == tools.ClassPropose) && !isCoupled(e)
 		if _, found := reads[e.Name]; !ok || found != read || f.Class != e.Class || f.Scope != e.Scope || f.Description == "" ||
-			f.Executable != offered || (f.Way == "") != offered {
+			f.Executable != open || (f.Way == "") != open {
 			t.Errorf("%s: %+v", e.Name, f)
 		}
 	}
-	if !strings.Contains(all["stack.restart"].Way, "grant") || strings.Contains(all["stack.stop"].Way, "grant") {
+	if !strings.Contains(all["stack.restart"].Way, "the kind grant") || !strings.Contains(all["stack.stop"].Way, "the kind stack-action") {
 		t.Errorf("ways: %q, %q", all["stack.restart"].Way, all["stack.stop"].Way)
 	}
 }
@@ -236,7 +237,7 @@ func TestMCPRefusesWhatIsNoReadFunction(t *testing.T) {
 		}
 	}
 	for i, r := range mcpSession(t, &redact.Redactor{}, calls...) {
-		if e, _ := tools.Lookup(names[i]); !r.Result.IsError || r.Result.Struct.Code != codeNotExecutable || mcpWay(e) == "" || !strings.Contains(r.Result.Struct.Message, mcpWay(e)) {
+		if e, _ := tools.Lookup(names[i]); !r.Result.IsError || r.Result.Struct.Code != codeNotExecutable || !strings.Contains(r.Result.Struct.Message, mcpWay(e)) {
 			t.Errorf("%s is not refused with its way: %+v", names[i], r.Result)
 		}
 	}

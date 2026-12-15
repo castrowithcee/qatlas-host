@@ -94,9 +94,9 @@ scenario_grants() {
 }
 
 # scenario_grant_proposal proves a proposal of a standing grant. e2e-grantee submits a request for stack.restart of
-# demo-stack without sudo, restarting without a grant is refused, proposal show marks the reason as text of the
+# demo-stack over qhost mcp without sudo, restarting without a grant is refused, proposal show marks the reason as text of the
 # submitter and shows the backup state, sudo qhost proposal approve with the fingerprint and --confirm at a terminal
-# adds the grant, and then e2e-grantee restarts demo-stack without sudo. The grant is removed at the end.
+# adds the grant, and then e2e-grantee restarts demo-stack without sudo, on the command line and over qhost mcp. The grant is removed at the end.
 scenario_grant_proposal() {
 	gp_dir=$(as_admin 'mktemp -d') || fail 'cannot make the folder for the approval output'
 	# The approval needs a person at a terminal, so it runs under a pseudo terminal with its output in a file; the
@@ -107,10 +107,12 @@ scenario_grant_proposal() {
 	if out=$(as_user e2e-grantee 'qhost stack restart demo-stack --yes 2>&1'); then fail "stack restart without a grant succeeded: $out"; fi
 	printf '%s' "$out" | grep -q 'only root may use the service' || fail "the refusal of stack restart without a grant is unclear: $out"
 
-	step 'e2e-grantee submits the request without sudo and proposal show marks the reason'
-	content=$(jq -nc '{action: "stack.restart", stack: "demo-stack", reason: "e2e: restart after the nightly import"}')
-	out=$(printf '%s' "$content" | docker exec -i -u e2e-grantee "$host" sh -c 'qhost --output json proposal submit --kind grant 2>&1') || fail "submit --kind grant failed: $out"
-	gp_id=$(printf '%s' "$out" | sed -n 's/.*"id": *"\(p-[0-9a-f]*\)".*/\1/p' | head -n 1)
+	step 'e2e-grantee submits the request over qhost mcp without sudo and proposal show marks the reason'
+	out=$(mcp_call e2e-grantee functions_act '{"name": "stack.restart", "arguments": {"stack": "demo-stack"}}') || fail "qhost mcp failed: $out"
+	printf '%s' "$out" | jq -e '.result.isError and .result.structuredContent.code == "not-root"' >/dev/null || fail "functions_act restarted demo-stack without a grant: $out"
+	content=$(jq -nc '{name: "proposal.submit", arguments: {kind: "grant", content: {action: "stack.restart", stack: "demo-stack", reason: "e2e: restart after the nightly import"}}}')
+	out=$(mcp_call e2e-grantee functions_act "$content") || fail "qhost mcp failed: $out"
+	gp_id=$(printf '%s' "$out" | jq -r 'select(.result.isError == false) | .result.content[0].text | fromjson | .result.id')
 	[ -n "$gp_id" ] || fail "proposal submit printed no id: $out"
 	out=$(as_user e2e-grantee "qhost proposal show $gp_id 2>&1") || fail "proposal show failed: $out"
 	printf '%s' "$out" | grep -qi 'untrusted_reason' || fail "proposal show does not mark the reason as text of the submitter: $out"
@@ -140,6 +142,14 @@ scenario_grant_proposal() {
 	step 'e2e-grantee restarts demo-stack without sudo'
 	as_user e2e-grantee 'qhost stack restart demo-stack --yes 2>&1' >/dev/null || fail 'stack restart under the approved grant failed'
 	stack_healthy demo-stack || fail 'demo-stack is not healthy after the restart under the approved grant'
+
+	step 'over qhost mcp e2e-grantee restarts demo-stack under the grant, and the action log names the origin and the grant'
+	out=$(mcp_call e2e-grantee functions_act '{"name": "stack.restart", "arguments": {"stack": "demo-stack"}}') || fail "qhost mcp failed: $out"
+	printf '%s' "$out" | jq -e '.result.isError == false' >/dev/null || fail "functions_act did not restart demo-stack under the grant: $out"
+	stack_healthy demo-stack || fail 'demo-stack is not healthy after the restart over qhost mcp'
+	out=$(as_admin 'qhost --output json audit --service deploy --limit 50 2>&1') || fail "qhost audit --service deploy failed: $out"
+	printf '%s' "$out" | jq -e --arg id "$grant_id" 'any(.[]; .command == "stack.restart" and .stack == "demo-stack" and .origin == "mcp" and .grant == $id)' >/dev/null ||
+		fail "the action log does not name the origin mcp with the grant $grant_id: $out"
 
 	step 'a removal of the grant is proposed, root approves it, and e2e-grantee needs sudo again'
 	gr_id=$(prop_admin_submit grant-remove "{\"id\":\"$grant_id\"}") || fail "proposal submit --kind grant-remove failed: $gr_id"

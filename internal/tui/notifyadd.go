@@ -21,7 +21,7 @@ func notifyLogsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldSendLogs: "Send logs",
 		textHintSendLogs: "off by default. on adds the last 10 log lines of each container that was not ready to rolled-back and " +
-			"rollback-failed. Warning: log lines can contain secrets of the applications, and they leave this host",
+			"rollback-failed, and those of the failed container with its healthcheck output to container-failed. Warning: log lines can contain secrets of the applications, and they leave this host",
 		textWhatNotifyAddLog: "The service stores the secret parts and never shows them again. Warning: this channel gets container " +
 			"log lines. They can contain secrets of the applications that qhost cannot replace, and they leave this host.",
 	}
@@ -31,7 +31,7 @@ func notifyLogsGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textFieldSendLogs: "Logs mitsenden",
 		textHintSendLogs: "standardmäßig aus. an fügt rolled-back und rollback-failed die letzten 10 Logzeilen jedes nicht bereiten " +
-			"Containers hinzu. Warnung: Logzeilen können Secrets der Anwendungen enthalten und verlassen diesen Host",
+			"Containers hinzu und container-failed die des ausgefallenen Containers samt Ausgabe des Healthchecks. Warnung: Logzeilen können Secrets der Anwendungen enthalten und verlassen diesen Host",
 		textWhatNotifyAddLog: "Der Dienst speichert die geheimen Teile und zeigt sie nie wieder. Warnung: Dieser Kanal erhält " +
 			"Container-Logzeilen. Sie können Secrets der Anwendungen enthalten, die qhost nicht ersetzen kann, und verlassen diesen Host.",
 	}
