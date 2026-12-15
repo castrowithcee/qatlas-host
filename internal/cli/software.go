@@ -133,9 +133,11 @@ func softwareList(ctx context.Context, f output.Format) (output.Collection, erro
 	if err != nil {
 		return output.Collection{}, hostError("software list", err)
 	}
+	be := pkgmgr.BackendName(softwareEnv.pkg())
 	result := output.Collection{Columns: []string{"name", "title", "status", "versions", "summary"}}
 	for _, name := range reg.Names() {
 		rec, _ := reg.Get(name)
+		rec = rec.For(be)
 		d, err := recipe.Detect(ctx, softwareReader{softwareEnv.pkg()}, rec, st)
 		if err != nil {
 			return output.Collection{}, hostError("software list", err)
@@ -192,11 +194,12 @@ func softwareShow(ctx context.Context, f output.Format, name string) (output.Obj
 	if err != nil {
 		return output.Object{}, hostError("software show", err)
 	}
+	be := pkgmgr.BackendName(softwareEnv.pkg())
+	rec = rec.For(be)
 	d, err := recipe.Detect(ctx, softwareReader{softwareEnv.pkg()}, rec, st)
 	if err != nil {
 		return output.Object{}, hostError("software show", err)
 	}
-	be := pkgmgr.BackendName(softwareEnv.pkg())
 	origin, settings := "", map[string]string(nil)
 	if d.Entry != nil {
 		origin, settings = string(d.Entry.Origin), d.Entry.Settings

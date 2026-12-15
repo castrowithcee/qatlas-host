@@ -212,6 +212,7 @@ software
 epel
 tailscale
 docker
+fail2ban
 '
 
 # scenario_sections prints the names of all sections.

@@ -74,6 +74,21 @@ func (r Recipe) InstallableOn(backend string) bool {
 	return len(r.Backends) == 0 || slices.Contains(r.Backends, backend)
 }
 
+// For returns the recipe with the package names of the package manager backend. Whoever reads or changes the
+// packages of a host works with this form.
+func (r Recipe) For(backend string) Recipe {
+	if backend != "dnf" {
+		return r
+	}
+	r.Steps = slices.Clone(r.Steps)
+	for i, s := range r.Steps {
+		if p, ok := s.(Package); ok && len(p.RPMNames) > 0 {
+			r.Steps[i] = Package{Names: p.RPMNames}
+		}
+	}
+	return r
+}
+
 // Packages returns the packages of all Package steps, in order, each once.
 func (r Recipe) Packages() []string {
 	var out []string

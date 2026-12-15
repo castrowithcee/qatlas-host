@@ -120,6 +120,7 @@ func detectRecipes(ctx context.Context, reg *recipe.Registry, rd recipe.Reader, 
 	out := softwareRead{backend: backend, reg: reg}
 	for _, name := range reg.Names() {
 		rec, _ := reg.Get(name)
+		rec = rec.For(backend)
 		d, err := recipe.Detect(ctx, rd, rec, st)
 		if err != nil {
 			return softwareRead{}, err
