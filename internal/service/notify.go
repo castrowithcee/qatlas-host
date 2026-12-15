@@ -105,10 +105,18 @@ func (n *notifyService) runEvent(ev engine.Event) {
 	out := notifier.Event{Type: ev.Kind, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Cause: ev.Cause,
 		FindingsMore: ev.Findings.More}
 	for _, f := range ev.Findings.Containers {
-		out.Findings = append(out.Findings, notifier.Finding{Service: f.Service, State: f.State, Health: f.Health,
-			ExitCode: f.ExitCode, OOMKilled: f.OOMKilled, Restarts: f.Restarts, Lines: f.Lines})
+		out.Findings = append(out.Findings, notifyFinding(f))
 	}
 	n.submit(out)
+}
+
+func notifyFinding(f engine.ContainerFinding) notifier.Finding {
+	out := notifier.Finding{Service: f.Service, State: f.State, Health: f.Health,
+		ExitCode: f.ExitCode, OOMKilled: f.OOMKilled, Restarts: f.Restarts, Lines: f.Lines}
+	for _, p := range f.Probes {
+		out.Probes = append(out.Probes, notifier.Probe{ExitCode: p.ExitCode, Output: p.Output})
+	}
+	return out
 }
 
 // monitorEvent queues the notice of a failed or recovered container, of a halted repair or of a change of the
@@ -125,7 +133,11 @@ func (n *notifyService) monitorEvent(ev MonitorEvent) {
 	case ev.Halted:
 		typ = notifier.EventRecoveryFailed
 	}
-	n.submit(notifier.Event{Type: typ, Stack: ev.Stack, Kind: ev.Kind, Container: ev.Container, Since: ev.Since,
+	var found []notifier.Finding
+	if ev.Finding != nil {
+		found = append(found, notifyFinding(*ev.Finding))
+	}
+	n.submit(notifier.Event{Type: typ, Findings: found, Stack: ev.Stack, Kind: ev.Kind, Container: ev.Container, Since: ev.Since,
 		Time: ev.Time, Restarted: ev.Restarted, Attempts: ev.Attempts, Cause: ev.Cause, Error: ev.Error,
 		DuringStack: ev.During.Stack, DuringRun: ev.During.Run, DuringAction: ev.During.Action})
 }

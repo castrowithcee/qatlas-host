@@ -52,6 +52,13 @@ type monitorEvents struct {
 	mu  sync.Mutex
 	own map[string]bool // nil until the first reading
 	oom map[string]time.Time
+	// exits are the last exit codes by container ID: a container in a restart loop may run again when it is read.
+	exits map[string]exitRecord
+}
+
+type exitRecord struct {
+	at   time.Time
+	code int
 }
 
 func (e *monitorEvents) setOwn(dirs map[string]string) {
@@ -65,7 +72,8 @@ func (e *monitorEvents) setOwn(dirs map[string]string) {
 }
 
 // take records an event and tells whether it calls for a reading. An event is untrusted: only its container
-// ID, its action word from a fixed list, its time and its project label, as a key, are used.
+// ID, its action word from a fixed list, its time, its exit code as a number and its project label, as a key, are
+// used.
 func (e *monitorEvents) take(ev docker.Event, now time.Time) bool {
 	if !monitoredAction(ev.Action) || ev.ActorID == "" || len(ev.ActorID) > maxEventID {
 		return false
@@ -87,6 +95,9 @@ func (e *monitorEvents) take(ev docker.Event, now time.Time) bool {
 		if now.Sub(at) <= oomWindow && len(e.oom) < maxOOMRecords {
 			e.oom[ev.ActorID] = at
 		}
+	}
+	if ev.Action == "die" {
+		e.takeExit(ev, now)
 	}
 	return true
 }
