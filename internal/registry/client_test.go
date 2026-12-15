@@ -307,6 +307,20 @@ func TestLabels(t *testing.T) {
 	}
 }
 
+func TestHasPlatform(t *testing.T) {
+	for _, index := range []bool{false, true} {
+		for arch, want := range map[string]bool{"amd64": true, "riscv64": false} {
+			c := clientFor(newServer(t, registrytest.Config{Index: index}), Credential{}, func(o *Options) { o.Platform = Platform{OS: "linux", Arch: arch} })
+			if got, err := c.HasPlatform(context.Background(), testRepo, "1.2.0"); err != nil || got != want {
+				t.Errorf("index=%v, %s: %v, %v", index, arch, got, err)
+			}
+		}
+	}
+	if _, err := clientFor(newServer(t, registrytest.Config{}), Credential{}).HasPlatform(context.Background(), testRepo, "9.9.9"); err == nil {
+		t.Error("a missing tag has no error")
+	}
+}
+
 func TestLabelsAbsentAndPlatformMiss(t *testing.T) {
 	s := newServer(t, registrytest.Config{Index: true, Labels: map[string]string{}})
 	labels, err := clientFor(s, Credential{}).Labels(context.Background(), testRepo, "1.2.0")

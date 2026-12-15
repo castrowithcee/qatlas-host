@@ -65,7 +65,7 @@ func (s *removeService) remove(ctx context.Context, a control.StackRemoveArgs) (
 	}
 	defer git.Close()
 	// Read again now that nothing else works on the stack; the source must still be the one that is locked.
-	p, err := s.plan(ctx, a.Stack)
+	p, err := s.plan(ctx, a.Stack, a.Imported)
 	if err != nil {
 		return nil, err
 	}

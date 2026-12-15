@@ -199,68 +199,6 @@ type manifestDoc struct {
 	Manifests []descriptor `json:"manifests"`
 }
 
-// Labels returns the labels of the image configuration for the tag; the map is empty if the image has none.
-// For a multi-platform image the manifest of the configured platform is used. The configuration blob is
-// fetched through at most three redirects, which registries use to hand blobs to a CDN. Every target must be
-// HTTPS (HTTP only if the registry base URL is HTTP, as in tests) and free of credentials, and the
-// Authorization header never leaves the registry origin. Manifests, tags, digests and tokens still refuse
-// redirects.
-func (c *Client) Labels(ctx context.Context, repo Repo, tag string) (map[string]string, error) {
-	op := "read labels of " + repo.String()
-	if err := checkReference(tag); err != nil {
-		return nil, err
-	}
-	base, err := c.baseURL(op, repo)
-	if err != nil {
-		return nil, err
-	}
-	manifestURL := func(ref string) string { return base.String() + "/v2/" + repo.Name + "/manifests/" + ref }
-	doc, err := c.manifest(ctx, op, repo, manifestURL(tag))
-	if err != nil {
-		return nil, err
-	}
-	if len(doc.Manifests) > 0 || doc.MediaType == mediaOCIIndex || doc.MediaType == mediaDockerList {
-		digest := ""
-		for _, m := range doc.Manifests {
-			if m.Platform != nil && m.Platform.OS == c.opts.Platform.OS && m.Platform.Architecture == c.opts.Platform.Arch {
-				digest = m.Digest
-				break
-			}
-		}
-		if digest == "" {
-			return nil, invalid(op, fmt.Sprintf("the image has no manifest for %s/%s", c.opts.Platform.OS, c.opts.Platform.Arch))
-		}
-		if !digestRe.MatchString(digest) {
-			return nil, invalid(op, "the index names an invalid manifest digest")
-		}
-		if doc, err = c.manifest(ctx, op, repo, manifestURL(digest)); err != nil {
-			return nil, err
-		}
-	}
-	if doc.Config == nil || !digestRe.MatchString(doc.Config.Digest) {
-		return nil, invalid(op, "the manifest has no usable image configuration")
-	}
-	body, err := c.blob(ctx, op, repo, base, base.String()+"/v2/"+repo.Name+"/blobs/"+doc.Config.Digest)
-	if err != nil {
-		return nil, err
-	}
-	if !digestMatches(doc.Config.Digest, body) {
-		return nil, invalid(op, "the image configuration does not match its digest")
-	}
-	var cfg struct {
-		Config struct {
-			Labels map[string]string `json:"Labels"`
-		} `json:"config"`
-	}
-	if err := json.Unmarshal(body, &cfg); err != nil {
-		return nil, invalid(op, "the registry returned an invalid image configuration")
-	}
-	if cfg.Config.Labels == nil {
-		return map[string]string{}, nil
-	}
-	return cfg.Config.Labels, nil
-}
-
 // digestMatches reports whether body has the digest. An algorithm other than sha256 and sha512 never matches.
 func digestMatches(digest string, body []byte) bool {
 	algo, hexSum, _ := strings.Cut(digest, ":")

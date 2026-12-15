@@ -23,6 +23,8 @@ const maxWorkFactor = 18
 // ErrPassphrase is an archive the passphrase does not open.
 var ErrPassphrase = errors.New("the passphrase does not open the archive")
 
+var errNoManifest = errors.New("the archive does not start with a manifest")
+
 // Decrypt opens the archive in r with passphrase, writes the plain tar into w and returns the manifest. It reads to the
 // end, which is what proves the archive complete and unchanged: after an error nothing in w may be used. The tar is
 // still not trusted, since anyone can make an archive: unpack it as an import of the backups does.
@@ -71,12 +73,20 @@ func readManifest(tr *tar.Reader) (Manifest, error) {
 	if err != nil {
 		return Manifest{}, fmt.Errorf("the archive is damaged or cut off: %w", err)
 	}
-	if h.Name != ManifestName || h.Typeflag != tar.TypeReg || h.Size > maxManifest {
-		return Manifest{}, errors.New("the archive does not start with a manifest")
+	if h.Name != ManifestName || h.Typeflag != tar.TypeReg {
+		return Manifest{}, errNoManifest
 	}
-	data, err := io.ReadAll(tr)
+	return ReadManifest(tr)
+}
+
+// ReadManifest reads the content of the entry ManifestName.
+func ReadManifest(r io.Reader) (Manifest, error) {
+	data, err := io.ReadAll(io.LimitReader(r, maxManifest+1))
 	if err != nil {
 		return Manifest{}, fmt.Errorf("the archive is damaged or cut off: %w", err)
+	}
+	if len(data) > maxManifest {
+		return Manifest{}, errNoManifest
 	}
 	if err := formatnum.CheckJSON(ManifestName, "format", data, manifestFormat); err != nil {
 		return Manifest{}, err

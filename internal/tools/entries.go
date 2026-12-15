@@ -147,6 +147,11 @@ var entries = []Entry{
 		object([]string{"stack", "file"}, props{"stack": str(), "file": str(), "keep_running": boolean(), "check_only": boolean()})),
 	deployCmd("stack.export.finish", ClassChange, ScopeStack, "End the export of a stack: remove its dumps and, after a failure, start the stack again; only root runs it.",
 		object([]string{"stack"}, props{"stack": str(), "start": boolean(), "commit": str(), "keep_running": boolean()})),
+	deployCmd("stack.import.check", ClassRead, ScopeStack, "Report what on this host stands against the import of a stack from an archive as a source of its own, and whether its images can be had for this architecture; changes nothing.",
+		object([]string{"stack", "folder"}, props{"stack": str(), "folder": str(), "volumes": strList(), "images": strList()})),
+	deployCmd("stack.import.load", ClassChange, ScopeStack, "Pull the images of an imported stack that never ran and load the dumps that were left for its databases; only root runs it, during the import.",
+		object([]string{"stack"}, props{"stack": str(), "services": strList()})),
+	deployCmd("stack.import.start", ClassChange, ScopeStack, "Start the first run of an imported stack; only root runs it, during the import.", stackArg),
 	deployCmd("backup.dump.load", ClassChange, ScopeDeploy, "Load the dump a restore of a stack left in the state folder into its database "+
 		"container, which is started first when it does not run; root runs it during the restore.",
 		object([]string{"stack", "service"}, props{"stack": str(), "service": str()})),

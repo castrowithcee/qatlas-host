@@ -52,7 +52,7 @@ func (s *inspectService) addEmpty(ctx context.Context, a control.SourceAddArgs, 
 	if _, err := gitrepo.InitEmpty(ctx, gitrepo.Config{Local: true}, a.Path); err != nil {
 		return nil, control.NewError(control.CodeInvalid, fmt.Sprintf("the repository could not be started: %s", printable(err.Error())))
 	}
-	id, head, err := s.bindLocal(ctx, a.Path)
+	id, head, err := s.bindLocal(ctx, a)
 	if err != nil {
 		return nil, err
 	}

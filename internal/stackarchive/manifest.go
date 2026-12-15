@@ -4,7 +4,10 @@
 // and mode are kept as numbers and links as links, so the decrypted stream is a tar the import of the backups accepts.
 package stackarchive
 
-import "time"
+import (
+	"regexp"
+	"time"
+)
 
 // Suffix ends the name of every archive: a tar encrypted with age, which the program age opens as well.
 const Suffix = ".tar.age"
@@ -66,6 +69,11 @@ type Volume struct {
 	Name    string `json:"name"`
 	Missing bool   `json:"missing,omitempty"`
 }
+
+var volumeKey = regexp.MustCompile(`^[a-zA-Z0-9_][a-zA-Z0-9._-]{0,127}$`)
+
+// ValidVolumeKey reports whether the key of a volume can name its folder in the archive.
+func ValidVolumeKey(key string) bool { return volumeKey.MatchString(key) }
 
 // Dump is a database of the stack: its Compose service, its kind and its file in dumps/. File is empty when there is no
 // dump, and Skipped says why.
