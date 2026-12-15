@@ -6,6 +6,8 @@ import (
 	"strconv"
 	"strings"
 	"unicode"
+
+	"github.com/castrowithcee/qatlas-host/internal/resourcecheck"
 )
 
 // Finding is what qhost read from Docker about one container that was not ready before a rollback or that
@@ -24,6 +26,8 @@ type Finding struct {
 	// older ones a message left out to fit its channel. A message without log lines has neither.
 	Lines   []string `json:"log_lines,omitempty"`
 	Omitted int      `json:"-"`
+	// Resources is the check of the resources of a failed container, nil when none was made.
+	Resources *resourcecheck.Check `json:"resources,omitempty"`
 }
 
 // Probe is one result of a healthcheck.
@@ -54,6 +58,9 @@ func safeFindings(ev Event) []Finding {
 	out := make([]Finding, len(ev.Findings))
 	for i, f := range ev.Findings {
 		f.Service, f.State, f.Health = mask(f.Service), mask(f.State), mask(f.Health)
+		if f.Resources.Validate() != nil {
+			f.Resources = nil
+		}
 		lines := f.Lines
 		if !ev.SendLogs {
 			lines = nil
@@ -123,6 +130,7 @@ func failureText(ev Event) []string {
 			state += ", last exit code " + strconv.Itoa(f.ExitCode)
 		}
 		lines = append(lines, state+", "+oomText(f.OOMKilled || ev.Cause == CauseOOM)+", "+restarts(f.Restarts))
+		lines = append(lines, f.Resources.Lines()...)
 		if len(f.Probes) > 0 {
 			lines = append(lines, "Last healthcheck results:")
 		}
