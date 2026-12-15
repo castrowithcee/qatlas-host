@@ -130,3 +130,44 @@ func TestDetailShowsSkippedVersions(t *testing.T) {
 		}
 	}
 }
+
+func TestDetailAndOverviewShowTheCauseOfAFailure(t *testing.T) {
+	probe := &control.FailureFinding{State: "running", Health: "unhealthy", Restarts: 2,
+		Probes: []control.FailureProbe{{ExitCode: 1, Output: "old"}, {ExitCode: -1, Output: "cannot fork\x1b[31m"}}, Lines: []string{"one", "two", "three", "four"}}
+	exit := &control.FailureFinding{State: "exited", ExitCode: 137, OOMKilled: true, Restarts: 4}
+	for _, tt := range []struct {
+		lang     i18n.Lang
+		kind     string
+		cause    string
+		finding  *control.FailureFinding
+		want     []string
+		overview string
+	}{
+		{i18n.English, "unhealthy", "", probe, []string{"healthcheck exit code -1, 2 restarts", "Healthcheck: cannot fork", "Log: two", "Log: four"}, "container: healthcheck exit code -1"},
+		{i18n.German, "unhealthy", "", probe, []string{"Ursache", "Healthcheck mit Exit-Code -1, 2 Neustarts"}, "Container: Healthcheck mit Exit-Code -1"},
+		{i18n.English, "exited", "oom", exit, []string{"killed for lack of memory, exit code 137, 4 restarts"}, "container: killed for lack of memory"},
+		{i18n.German, "exited", "", &control.FailureFinding{State: "exited", ExitCode: 3}, []string{"Exit-Code 3, 0 Neustarts"}, "Container: Exit-Code 3"},
+	} {
+		b := failedContainerBackend()
+		f := b.status.Engine.Stacks[1].Failure
+		f.Kind, f.Cause, f.Finding = tt.kind, tt.cause, tt.finding
+		m := newTestModel(t, tt.lang, b, wideWidth, detailRows)
+		var words []string
+		for _, l := range m.deployHints(buildRows(m.snap)) {
+			words = append(words, l.word)
+		}
+		if !slices.Contains(words, tt.overview) {
+			t.Errorf("%s %s: overview words %q lack %q", tt.lang, tt.kind, words, tt.overview)
+		}
+		send(m, "down", "enter")
+		got := m.render()
+		for _, w := range tt.want {
+			if !strings.Contains(got, w) {
+				t.Errorf("%s %s: no %q in\n%s", tt.lang, tt.kind, w, got)
+			}
+		}
+		if strings.Contains(got, "\x1b[31m") || strings.Contains(got, "Log: one") {
+			t.Errorf("%s %s: raw text or too many lines in\n%s", tt.lang, tt.kind, got)
+		}
+	}
+}

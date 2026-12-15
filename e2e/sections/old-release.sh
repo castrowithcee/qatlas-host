@@ -493,8 +493,8 @@ $hook_signing_value
 or_state_format() {
 	step 'the engine state of the old release was taken over and is written in format 4'
 	state=$(docker exec "$host" cat "$or_state") || fail "cannot read $or_state"
-	printf '%s' "$state" | jq -e --arg run "$or_run" '.schema == 4 and ([.runs[].id] | index($run)) != null' >/dev/null ||
-		fail "the state is not in format 4 with the run $or_run: $(printf '%s' "$state" | jq -c '{schema, runs: [.runs[].id]}')"
+	printf '%s' "$state" | jq -e --arg run "$or_run" '.schema == 5 and ([.runs[].id] | index($run)) != null' >/dev/null ||
+		fail "the state is not in format 5 with the run $or_run: $(printf '%s' "$state" | jq -c '{schema, runs: [.runs[].id]}')"
 }
 
 # or_notify_extended checks that the channel of $old_release, which chose failed, now also has not-ready and ready,

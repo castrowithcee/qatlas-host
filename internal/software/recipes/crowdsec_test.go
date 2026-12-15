@@ -91,7 +91,7 @@ func TestCrowdSecSourceAndKeyArePinned(t *testing.T) {
 
 func TestCrowdSecWritesOnlyItsOverlaysWithOneAPIAddress(t *testing.T) {
 	files := crowdsecFiles(t, map[string]string{"lapi-address": "[::1]:8081", "ignore": "192.0.2.10, 198.51.100.0/24 2001:db8::/32"})
-	if len(files) != 6 {
+	if len(files) != 7 {
 		t.Fatalf("%d files: %v", len(files), files)
 	}
 	// The files the packages create hold the login of the local API and the key of the bouncer: never written.

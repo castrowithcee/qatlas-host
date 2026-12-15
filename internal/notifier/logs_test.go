@@ -50,7 +50,7 @@ func TestMessageWithLogsHasTheLastTenLinesMaskedAndBounded(t *testing.T) {
 	if !strings.Contains(string(m.JSON), `"log_lines"`) {
 		t.Fatalf("json = %s", m.JSON)
 	}
-	for _, typ := range []string{notifier.EventFailed, notifier.EventContainerFailed} {
+	for _, typ := range []string{notifier.EventFailed, notifier.EventRecoveryFailed} {
 		ev.Type = typ
 		if m := notifier.MessageWithLogs(ev); strings.Contains(m.Text, "row e") || strings.Contains(string(m.JSON), "log_lines") {
 			t.Fatalf("%s has log lines: %q", typ, m.Text)
