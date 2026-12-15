@@ -2,9 +2,9 @@
 #
 # A profile says what a host should look like. Fill it in, then check it:
 #   qhost profile check <file>
-# Checking only reads this text. It changes nothing on the host and needs no root.
-# Delete the entries you do not want. Today qhost checks every entry but cannot
-# apply them yet, so check reports each valid entry as "not-supported-yet".
+# Checking changes nothing on the host and needs no root.
+# Delete the entries you do not want. Today qhost compares only "updates" with the
+# host; check reports every other valid entry as "not-supported-yet".
 
 # The version of this file format. Keep it as the first line.
 format: 1
