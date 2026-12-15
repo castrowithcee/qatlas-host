@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(23, helptopics.Topic{Name: "profiles", Short: "Host profiles: the file format with its version, the check, the template, and the one-time password", Text: profilesShort, Full: profilesTopic})
+	register(23, helptopics.Topic{Name: "profiles", Short: "Host profiles: the file format with its version, the check, the template, the one-time password, and profiles from Git", Text: profilesShort, Full: profilesTopic})
 }
 
 const profilesShort = `A profile is a YAML file that says what a host should look like. It starts with the version of its format, and older versions stay readable.
@@ -11,6 +11,7 @@ const profilesShort = `A profile is a YAML file that says what a host should loo
 - qhost profile template prints a commented template to fill in, in English or German (--language de).
 - qhost profile check <file> says per entry whether it fits, differs from this host, does not fit the format or is valid but not supported yet. Only updates is compared with the host today. No network, no sudo, nothing changes.
 - qhost profile assign <base|role|deviation> [file] and qhost profile unassign <layer> give a layer its profile or take it away, with sudo. qhost profile show prints the wanted state of the host per building block with the layer it comes from.
+- qhost profile source takes profiles from a Git repository, with a remote over SSH or as a folder on this host. A new state shows up as a deviation and is taken only by a person.
 - A plain password is allowed only in a one-time setup file (check --setup). It is never stored and never printed.
 
 Examples:
@@ -18,6 +19,7 @@ Examples:
 - qhost profile check host.yaml
 - sudo qhost profile assign role host.yaml
 - qhost profile show
+- qhost profile source status
 
 The complete text is in the manual: man qhost.`
 
@@ -44,6 +46,16 @@ Layers:
 - Merging works per building block: a higher layer (deviation above role above base) that holds a block replaces it as a whole, nothing of the lower block stays, not even a list entry. So every block comes from exactly one layer. qhost profile show and the Profiles page list each block with its layer and wanted value; --output json gives value as the structure itself.
 - How a list reads, for the comparison with the host: the ports of the firewall mean exactly these ports, everything else is closed. A list of recipes means at least these recipes, and qhost never removes a recipe because a profile does not name it.
 - An assigned profile changes nothing on the host by itself; comparing it with the host as a whole and adjusting the host are later steps.
+
+Profile source:
+- One Git repository per host can be the source of profiles, for an admin with many hosts. sudo qhost profile source set <ssh-url or folder> sets it, sudo qhost profile source remove ends it. A host without one is not affected in any way.
+- A repository with a remote is reached over SSH. The host service makes a deploy key (Ed25519) for it and keeps the private part with its other credentials, in the vault once there is one; it lies in a file of its own only while git runs. qhost profile source key prints the public part: enter it on the Git platform as a deploy key with read access. The host key of the server is never taken unchecked: set shows its fingerprint and stores it only after you confirm it, and a server that shows another one later is refused until you confirm that one with --fingerprint. The copy the service keeps is in /var/lib/qhost/profile-source.
+- A folder on this host is read where it lies, with or without a working copy, as the user qhost. Only what is committed on its checked-out branch counts. qhost never changes the folder, its owner or its permissions; if the service may not read it, the message names the folder and the command that allows it.
+- The host service reads the source a moment after its start, then once an hour, and on sudo qhost profile source fetch. It never pushes, commits or runs anything of it. When a read fails, such as for a locked vault or a server that does not answer, the last good state stays and status names the error with its time.
+- Every .yaml or .yml file can be a profile, at most 100 files of 64 KiB, with a path of letters, digits and ._+@-. Links and other names are left out and counted. qhost profile source status shows the commit, when it was read, and for each file whether it fits as a stored profile, so without a password.
+- qhost profile source show <file> prints a file at that commit, and with --layer its difference to the profile of the layer. A file that does not fit is not printed.
+- sudo qhost profile source take <layer> <file> shows the difference, the commit and the commands. With --commit <that commit> --confirm it gives the layer exactly that file, as the host change profile.take with journal and undo; if the state changed in between, it stops. It records the file and the commit in /etc/qhost/profile/<layer>.origin.json. Assigning another file or unassigning removes that record, and undo puts it back with the profile. An agent may never propose it.
+- A new state never has an effect by itself. status shows each layer taken from the source as unchanged, new-state-available (the file differs from the profile of the layer), removed-in-source (the layer keeps its profile) or unknown.
 
 Template:
 - qhost profile template prints the commented template, in English or with --language de in German. It holds placeholders only; fill them in, delete what you do not want, and check the file.

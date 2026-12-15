@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"maps"
+	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
@@ -77,6 +78,9 @@ func (m *containerMonitor) explain(ctx context.Context, h *heldEvent) {
 	if f.OOMKilled && h.ev.Cause == "" {
 		h.ev.Cause = notifier.CauseOOM
 	}
+	if h.ev.Cause == "" {
+		h.ev.Cause = f.Resources.Cause()
+	}
 	h.ev.Finding = &f
 }
 
@@ -108,7 +112,7 @@ func (e *monitorEvents) exitCode(now time.Time, id string) int {
 // containerDiagnoser is the optional part of a Deployer that reads why a container failed. Its text is
 // unredacted.
 type containerDiagnoser interface {
-	DiagnoseContainer(ctx context.Context, id string) (engine.ContainerFinding, error)
+	DiagnoseContainer(ctx context.Context, id, stackDir string) (engine.ContainerFinding, error)
 }
 
 // failureDiagnosis returns the diagnosis of the monitor: what d reads, with the secrets of the stack replaced
@@ -119,12 +123,16 @@ func failureDiagnosis(d engine.Deployer, set *sourceSet, book *secretBook) func(
 		return nil
 	}
 	return func(ctx context.Context, stack string, c docker.Container) (engine.ContainerFinding, error) {
+		dir := ""
 		for _, ref := range set.resolve().owned {
 			if ref.st.Name == stack {
 				book.register(ref.st)
+				if abs, err := filepath.Abs(ref.st.Dir); err == nil {
+					dir = abs
+				}
 			}
 		}
-		f, err := g.DiagnoseContainer(ctx, c.ID)
+		f, err := g.DiagnoseContainer(ctx, c.ID, dir)
 		if err != nil {
 			return f, err
 		}
@@ -174,6 +182,9 @@ func findingAttrs(f *engine.ContainerFinding) []any {
 			probes = append(probes, "exit code "+strconv.Itoa(p.ExitCode)+": "+p.Output)
 		}
 		out = append(out, "healthcheck", strings.Join(probes, " | "))
+	}
+	if r := f.Resources.Lines(); len(r) > 0 {
+		out = append(out, "resources", strings.Join(r, " "))
 	}
 	if len(f.Lines) > 0 {
 		out = append(out, "last_log_lines", strings.Join(f.Lines, " | "))

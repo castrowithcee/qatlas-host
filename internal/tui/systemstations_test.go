@@ -30,7 +30,7 @@ func demoStations() *fakeStations {
 	seen := at(28, 9, 30)
 	return &fakeStations{list: control.StationListResult{Stations: []control.StationInfo{
 		{ID: "office", Role: control.StationRoleRead, Fingerprint: "SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234", LastAccess: &seen},
-		{ID: "lab", Role: control.StationRoleRead, Fingerprint: "SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765"},
+		{ID: "lab", Role: control.StationRolePropose, Fingerprint: "SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765"},
 	}}}
 }
 
@@ -58,7 +58,7 @@ func TestStationsListIdRoleFingerprintAndLastAccess(t *testing.T) {
 	m.loc = time.UTC
 	toStationsPage(t, m, demoStations())
 	screen := flat(m.render())
-	for _, want := range []string{"office", "lab", "SHA256:AbCdEf", "2026-10-28 09:30:00", "never"} {
+	for _, want := range []string{"office", "lab", "read", "propose", "SHA256:AbCdEf", "2026-10-28 09:30:00", "never"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the page lacks %q:\n%s", want, screen)
 		}

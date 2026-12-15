@@ -45,7 +45,7 @@ func startPairing(t *testing.T, content string, answer roothelper.Response, tick
 	e := startCfg(t, func(net.Conn) (uint32, error) { return stationUID, nil }, func(_ string, c *Config) {
 		c.helperSocket = socket
 		c.inviteTicker = func(time.Duration) (<-chan time.Time, func()) { return tick, func() {} }
-		if err := os.WriteFile(filepath.Join(c.stationHome, ".ssh", "authorized_keys"), []byte(content), 0o644); err != nil {
+		if err := os.WriteFile(filepath.Join(c.stationHomes[control.StationRoleRead], ".ssh", "authorized_keys"), []byte(content), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	})

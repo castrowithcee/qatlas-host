@@ -34,13 +34,13 @@
 │     Adds a dark th║   X          move check          Shows what moving the stack to another host ║                   │
 │                   ║                                  takes along and what stops it. It only      ║                   │
 │     - faster start║                                  reads.                                      ║                   │
-│     - fixes the up║   Z          export              Writes the stack into one new encrypted     ║                   │
+│     - fixes the up║   Q          export              Writes the stack into one new encrypted     ║                   │
 │   1.4.3  2026-10-2║                                  file, to move it to another host: asks for  ║                   │
 │     Fixes a crash ║                                  the file, checks the stack, shows a         ║                   │
 │   more at https://║                                  passphrase once and asks for its last       ║                   │
 ╰───────────────────║                                  group, then asks again. The stack stops     ║───────────────────╯
 ╭─ Secrets ─────────║                                  unless you keep it running.                 ║───────────────────╮
-│ API_SIGNING_KEY   ║ 1-16 of 31                                                                   ║                   │
+│ API_SIGNING_KEY   ║ 1-16 of 32                                                                   ║                   │
 │ DB_PASSWORD       ║                                                                              ║                   │
 ╰───────────────────║ enter run  / search  esc/k close                                ↑ up  ↓ down ║───────────────────╯
 ╭─ Webhooks ────────╚══════════════════════════════════════════════════════════════════════════════╝───────────────────╮

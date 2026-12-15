@@ -89,8 +89,8 @@ func (m *Model) detailAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.beginMajor(), true
 	case actCancelRun:
 		return m.cancelRunKey()
-	case actMoveCheck:
-		return m.openMoveCheck(), true
+	case actStackRemove:
+		return m.removeStackKey()
 	}
 	if open := m.detailOpener(id); open != nil {
 		return open(), true
@@ -98,7 +98,7 @@ func (m *Model) detailAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	return nil, false
 }
 
-// detailOpener is what a key of the detail opens: a form, or the files of the stack; nil for any other key.
+// detailOpener is what a key of the detail opens: a form, the files of the stack or the check of a move; nil for any other key.
 func (m *Model) detailOpener(id kittui.ActionID) func() tea.Cmd {
 	switch id {
 	case actDataDirs:
@@ -111,6 +111,8 @@ func (m *Model) detailOpener(id kittui.ActionID) func() tea.Cmd {
 		return m.openRemoveSettings
 	case actFiles:
 		return m.openDetailFiles
+	case actMoveCheck:
+		return m.openMoveCheck
 	}
 	return nil
 }
@@ -301,9 +303,7 @@ func (m *Model) formView(width, height int) string {
 		f.form.SetFocused(m.focus() == kittui.ZoneForm)
 		head = append(head, append(m.hookLines(width), "")...)
 	}
-	if f.kind == formDataDirs {
-		head = append(head, m.formDataDirLines(f, width)...)
-	}
+	head = append(head, m.formLeadLines(f, width)...)
 	if f.kind == formUpdate {
 		head = append(head, m.formUpdateLines(f, width)...)
 	}

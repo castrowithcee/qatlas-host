@@ -23,15 +23,15 @@ import (
 // input. Leaving a form drops all of it, and the next attempt makes a new passphrase.
 
 const (
-	formStackExport    formKind = 962
-	formStackExportKey formKind = 963
+	formStackExport    formKind = 971
+	formStackExportKey formKind = 972
 )
 
 // actStackExport opens the form of the export; the letters of the neighbours are taken.
 const actStackExport kittui.ActionID = "stackexport"
 
 func stackExportKeys() []kittui.Action {
-	return []kittui.Action{act(actStackExport, kittui.LevelLetter, textKeyStackExport, "Z")}
+	return []kittui.Action{act(actStackExport, kittui.LevelLetter, textKeyStackExport, "Q")}
 }
 
 const (
@@ -83,8 +83,8 @@ func (m *Model) openStackExport() tea.Cmd {
 	return m.openForm(f)
 }
 
-// submitStackForm submits the forms of the detail that open a port or export the stack.
-func (m *Model) submitStackForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+// submitStackFileForm submits the forms of the detail that open a port or export the stack.
+func (m *Model) submitStackFileForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	switch f.kind {
 	case formStackExport:
 		return m.submitStackExport(f, v)

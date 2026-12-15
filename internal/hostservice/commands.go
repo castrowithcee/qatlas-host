@@ -24,7 +24,8 @@ type call struct {
 	change     *auditlog.Host
 	changeUID  uint32
 	changeCode string
-	// station names the control station an entry belongs to, when a handler knows its id.
+	// station names the control station an entry belongs to, when a handler knows its id; for a request of a control
+	// station it is that of the forced command.
 	station string
 	// forStation is set for a request of a control station: the answer is reduced to what it may see.
 	forStation bool
@@ -69,7 +70,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		actions[name] = action
 		return reg.Register(name, control.Command{Class: class, Scope: control.ScopeHost, Handle: h})
 	}
-	for _, c := range s.commandSpecs(storage{s: s, props: store}) {
+	for _, c := range append(s.commandSpecs(storage{s: s, props: store}), s.profileSourceSpecs()...) {
 		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
 			return nil, nil, err
 		}

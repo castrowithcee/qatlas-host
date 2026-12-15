@@ -42,6 +42,8 @@ func (m *Model) failureReason(f control.FailureInfo) string {
 	switch {
 	case f.Cause == notifier.CauseOOM:
 		return t.Lookup(textFailureMemory)
+	case causeTexts[f.Cause] != "":
+		return t.Lookup(causeTexts[f.Cause])
 	case d == nil:
 		return ""
 	case f.Kind == "unhealthy" && len(d.Probes) > 0:
@@ -61,7 +63,7 @@ func (m *Model) failureCauseLines(f control.FailureInfo, row func(label string, 
 		parts = append(parts, r)
 	}
 	if d != nil {
-		if f.Cause == notifier.CauseOOM && d.ExitCode != 0 {
+		if f.Cause != "" && d.ExitCode != 0 {
 			parts = append(parts, t.Lookup(textFailureExit, d.ExitCode))
 		}
 		parts = append(parts, t.Lookup(textFailureRestarts, d.Restarts))
@@ -72,6 +74,9 @@ func (m *Model) failureCauseLines(f control.FailureInfo, row func(label string, 
 	out := []string{row(kittui.Escape(t.Lookup(textDetailCause)), kittui.StyleFail, strings.Join(parts, ", "))}
 	if d == nil {
 		return out
+	}
+	for _, l := range m.resourceTexts(d.Resources) {
+		out = append(out, row("", kittui.StyleText, l))
 	}
 	if n := len(d.Probes); n > 0 && d.Probes[n-1].Output != "" {
 		out = append(out, row("", kittui.StyleText, t.Lookup(textFailureProbeText, d.Probes[n-1].Output)))

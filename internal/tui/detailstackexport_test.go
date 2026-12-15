@@ -30,7 +30,7 @@ func stackExportModel(t *testing.T, lang i18n.Lang, res control.StackMoveCheckRe
 	m.euid = func() int { return 1000 }
 	f = &fakeRoot{report: appliedReport(hostchange.ActionStackExport)}
 	m.root = f.hook()
-	send(m, "enter", "Z")
+	send(m, "enter", "Q")
 	return m, f, made
 }
 
@@ -129,7 +129,7 @@ func TestDetailStackExportRefusesABlockBeforeAPassphraseExists(t *testing.T) {
 
 func TestDetailStackExportShowsAFailedCheckAndABadFile(t *testing.T) {
 	m := newTestModel(t, i18n.English, moveCheckBackend(control.StackMoveCheckResult{}, errors.New("no answer"))(), wideWidth, 80)
-	send(m, "enter", "Z", "f2")
+	send(m, "enter", "Q", "f2")
 	if screen := flat(m.render()); !strings.Contains(screen, "could not be checked for the move: no answer") {
 		t.Fatalf("the failed check is not shown:\n%s", screen)
 	}
@@ -147,7 +147,7 @@ func TestDetailStackExportOffersNoPathForAnotherEngine(t *testing.T) {
 	m := newTestModel(t, i18n.English, moveCheckBackend(control.StackMoveCheckResult{}, nil)(), wideWidth, 80)
 	send(m, "enter")
 	m.detail.engine = "rootless:ada"
-	send(m, "Z")
+	send(m, "Q")
 	if m.set.form != nil || !strings.Contains(flat(m.render()), "Only a stack of the system engine") {
 		t.Fatalf("a rootless stack opens the form:\n%s", m.render())
 	}

@@ -4,8 +4,8 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Invite a control station                                                                                              
                                                                                                                         
-A token lets one other machine become a control station of this host: it may then ask read-only questions over SSH.     
-Nothing happens until you confirm with sudo. The token is shown once.                                                   
+A token lets one other machine become a control station of this host: it may then ask questions over SSH, as far as the 
+role you choose allows. Nothing happens until you confirm with sudo. The token is shown once.                           
                                                                                                                         
                        ╔═══════════════════════════════════════════════════════════════════════════════════════════════╗
 > Station id           ║ _                                                                                             ║
@@ -13,14 +13,14 @@ Nothing happens until you confirm with sudo. The token is shown once.
                        The name the station gets here: lower-case letters, digits and dashes, at most 32. Empty makes   
                        one.                                                                                             
                        ╭───────────────────────────────────────────────────────────────────────────────────────────────╮
+  Role                 │ read                                                                                        ▾ │
+                       ╰───────────────────────────────────────────────────────────────────────────────────────────────╯
+                       ╭───────────────────────────────────────────────────────────────────────────────────────────────╮
   Valid for            │ 1h                                                                                            │
                        ╰───────────────────────────────────────────────────────────────────────────────────────────────╯
                        ╭───────────────────────────────────────────────────────────────────────────────────────────────╮
   Address of this host │ empty                                                                                         │
                        ╰───────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

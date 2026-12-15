@@ -1,7 +1,10 @@
 package hostservice
 
 import (
+	"path/filepath"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/pairings"
 )
@@ -15,6 +18,9 @@ func StateRefusals(stateDir string) []error {
 		errs = append(errs, err)
 	}
 	if err := notifier.CheckFollowAllowFormat(stateDir); err != nil {
+		errs = append(errs, err)
+	}
+	if err := formatnum.CheckFile(filepath.Join(stateDir, profileSourceFile), "schema", profileSourceSchema); err != nil {
 		errs = append(errs, err)
 	}
 	return append(errs, pairings.CheckFormat(stateDir)...)

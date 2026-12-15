@@ -23,6 +23,12 @@ const (
 // profileModel is the Profiles page over an invented profile folder that holds the given files by layer.
 func profileModel(t *testing.T, lang i18n.Lang, files map[profile.Layer]string) (*Model, *fakeRoot, string) {
 	t.Helper()
+	return profileModelWith(t, lang, files, nil)
+}
+
+// profileModelWith is profileModel with a host service that answers for the profile source.
+func profileModelWith(t *testing.T, lang i18n.Lang, files map[profile.Layer]string, host HostProfileSource) (*Model, *fakeRoot, string) {
+	t.Helper()
 	root := t.TempDir()
 	dir := filepath.Join(root, "etc", "qhost", "profile")
 	if err := os.MkdirAll(dir, 0o750); err != nil {
@@ -42,6 +48,7 @@ func profileModel(t *testing.T, lang i18n.Lang, files map[profile.Layer]string) 
 	}
 	m := newTestModel(t, lang, settingsBackend(), 160, 40)
 	m.hostReg = reg
+	m.set.profilePage.host = host
 	m.euid = func() int { return 1000 }
 	f := &fakeRoot{report: appliedReport(hostchange.ActionProfileAssign)}
 	m.root = f.hook()

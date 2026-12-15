@@ -21,6 +21,8 @@ var notFunctions = map[string]string{
 	"profile template":       "prints a text of the program that reads no service",
 	"profile assign":         "changes the host as root and takes the profile text from a file or standard input; an agent gets no access to files, and the action profile.assign is not proposable",
 	"profile unassign":       "changes the host as root; an agent proposes the action profile.unassign, and an admin applies it with sudo",
+	"profile source take":    "changes the host as root; which state of the profile source becomes the wanted state is decided by a person, the action profile.take is not proposable",
+	"profile source probe":   "connects to a Git server as root to show its host key, which a person confirms; the interface of an agent does not reach other hosts",
 	"version":                "prints the version of the program",
 	"agent-guide":            "prints or writes the guide for agents, a text of the program that reads no service",
 	"run":                    "runs the host service process in the foreground",

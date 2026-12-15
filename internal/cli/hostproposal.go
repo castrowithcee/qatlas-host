@@ -240,7 +240,7 @@ func readProposalPassword(secrets *redact.Redactor) (string, error) {
 // showHostProposal prints what applying the proposal does, as the confirmation of a change by hand shows it.
 func showHostProposal(w io.Writer, p control.ProposalInfo, action string, plan hostchange.Plan, keys []string) {
 	_, _ = fmt.Fprintf(w, "Proposal %s, action %s, from %s, submitted %s, expires %s:\n",
-		plainText(p.ID), shortText(action), shortText(p.SubmitterName), proposalTime(p.Submitted), proposalTime(p.Expires))
+		plainText(p.ID), shortText(action), shortText(submitterOf(p)), proposalTime(p.Submitted), proposalTime(p.Expires))
 	_, _ = fmt.Fprintf(w, "  %s\n", plainText(plan.Sentence))
 	for _, cmd := range plan.Commands {
 		_, _ = fmt.Fprintf(w, "    %s\n", plainText(cmd.Display()))

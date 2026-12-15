@@ -1,8 +1,6 @@
 package tui
 
 import (
-	"strings"
-
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -29,7 +27,7 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitProposalPassword(f, v)
 	case formStationInvite, formStationPair:
 		return m.submitStationForm(f, v)
-	case formProfileAssign, formProfileRemove:
+	case formProfileAssign, formProfileRemove, formProfileSource, formProfileHostKey, formProfileTake:
 		return m.submitProfileForm(f, v)
 	case formRecipe, formRoute, formVPNSetup, formNSDomain, formVPNInvite, formVPNAccept, formVPNRemove, formVPNJoin, formVPNCopy, formVPNDevice, formVPNTakeOver, formVPNMoveExport, formVPNMoveImport:
 		return m.submitSoftwareForm(f, v)
@@ -37,8 +35,8 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitMonitoringForm(f, v)
 	case formBackupTarget, formBackupAccess, formBackupKey, formBackupEnable, formBackupAdopt, formBackupAdoptKey, formBackupRestore, formBackupRestoreStack, formBackupExport, formBackupImport, formBackupImportPick:
 		return m.submitBackupForm(f, v)
-	case formRekey:
-		return m.submitRekey(f, strings.TrimSpace(v["fingerprint"].Text))
+	case formRekey, formStackRemove:
+		return m.submitStackForm(f, v)
 	}
 	return m.submitVault(f, v)
 }

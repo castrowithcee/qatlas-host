@@ -3,7 +3,21 @@ package cli
 import (
 	"strings"
 	"testing"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
 )
+
+func TestTheForcedCommandTakesTheChannelOfItsOwnAccount(t *testing.T) {
+	old := stationProcessUser
+	t.Cleanup(func() { stationProcessUser = old })
+	for name, role := range map[string]string{control.StationUser: control.StationRoleRead, control.StationProposeUser: control.StationRolePropose,
+		"example-admin": control.StationRoleRead, "": control.StationRoleRead} {
+		stationProcessUser = func() string { return name }
+		if got, want := ownStationEndpoint(), stationChannels()[role]; got != want || got.Group == "" {
+			t.Errorf("%q: %+v, want %+v", name, got, want)
+		}
+	}
+}
 
 func TestControlServeAndPairRefuseAnIDOfAnotherForm(t *testing.T) {
 	for _, verb := range []string{"serve", "pair"} {

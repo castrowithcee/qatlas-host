@@ -13,7 +13,6 @@ import (
 	"log/slog"
 	"path/filepath"
 	"regexp"
-	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -36,8 +35,9 @@ const (
 	// maxTextChars bounds the text of a reason or a failure that is shown to others.
 	maxTextChars = 300
 	// recordSchema is the format number of a proposal file. Format 2 adds the reason of a proposal and lets a
-	// stack-settings proposal name only the sections it changes; format 1 is read as before.
-	recordSchema = 2
+	// stack-settings proposal name only the sections it changes, format 3 adds the control station that submitted a
+	// proposal; formats 1 and 2 are read as before.
+	recordSchema = 3
 )
 
 // prefixRe is the form of an id prefix: lower-case letters and a dash.
@@ -59,8 +59,11 @@ type record struct {
 	Fingerprint   string          `json:"fingerprint"`
 	SubmitterUID  uint32          `json:"submitter_uid"`
 	SubmitterName string          `json:"submitter_name"`
-	Submitted     time.Time       `json:"submitted"`
-	State         string          `json:"state"`
+	// Station is the id of the control station that submitted the proposal, StationEnded that its coupling ended.
+	Station      string    `json:"station,omitempty"`
+	StationEnded bool      `json:"station_ended,omitempty"`
+	Submitted    time.Time `json:"submitted"`
+	State        string    `json:"state"`
 	// Decided is when the approval was accepted or the proposal was rejected; Message is the reason or failure.
 	Decided time.Time `json:"decided,omitzero"`
 	Message string    `json:"message,omitempty"`
@@ -200,43 +203,16 @@ func (s *Store) Submit(ctx context.Context, raw json.RawMessage) (any, error) {
 	if err := decodeArgs(raw, &a); err != nil {
 		return nil, err
 	}
-	rec, err := s.newRecord(ctx, uid, a)
+	rec, err := s.SubmitAs(ctx, Submitter{UID: uid}, a)
 	if err != nil {
 		return nil, err
 	}
-
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	all, _, err := s.load()
-	if err != nil {
-		return nil, s.internal("read the proposals", err)
-	}
-	open := 0
-	for _, r := range all {
-		if r.SubmitterUID == uid && s.stateOf(r) == control.ProposalOpen {
-			open++
-		}
-	}
-	if open >= control.ProposalMaxOpen {
-		return nil, control.NewError(control.CodeProposalLimit,
-			fmt.Sprintf("at most %d proposals may be open per user; withdraw one first", control.ProposalMaxOpen))
-	}
-	all = s.prune(all)
-	if len(all) >= maxStored {
-		return nil, control.NewError(control.CodeProposalLimit, "the store of proposals is full; try again later")
-	}
-	if rec.ID, err = s.newID(); err != nil {
-		return nil, s.internal("create an id", err)
-	}
-	if err := s.save(rec); err != nil {
-		return nil, s.internal("store the proposal", err)
-	}
-	return s.info(rec), nil
+	return rec.ProposalInfo, nil
 }
 
 // newRecord checks and normalizes a submission and returns the record to store, without an id. The reason is
-// cut and cleaned like every text of others and is covered by the fingerprint only when it is set.
-func (s *Store) newRecord(ctx context.Context, uid uint32, a control.ProposalSubmitArgs) (record, error) {
+// cut and cleaned like every text of others. The fingerprint covers it and the control station only when they are set.
+func (s *Store) newRecord(ctx context.Context, by Submitter, a control.ProposalSubmitArgs) (record, error) {
 	if utf8.RuneCountInString(a.Reason) > control.ProposalMaxReasonChars {
 		return record{}, Invalid("the reason may hold at most %d characters", control.ProposalMaxReasonChars)
 	}
@@ -253,12 +229,13 @@ func (s *Store) newRecord(ctx context.Context, uid uint32, a control.ProposalSub
 		Kind    string          `json:"kind"`
 		Content json.RawMessage `json:"content"`
 		Reason  string          `json:"reason,omitempty"`
-	}{a.Kind, data, reason})
+		Station string          `json:"station,omitempty"`
+	}{a.Kind, data, reason, by.Station})
 	if err != nil {
 		return record{}, err
 	}
-	return record{Kind: a.Kind, Content: data, Reason: reason, Fingerprint: fp, SubmitterUID: uid,
-		SubmitterName: s.userName(uid), Submitted: s.now().UTC().Truncate(time.Second), State: control.ProposalOpen}, nil
+	return record{Kind: a.Kind, Content: data, Reason: reason, Fingerprint: fp, SubmitterUID: by.UID,
+		SubmitterName: s.userName(by.UID), Station: by.Station, Submitted: s.now().UTC().Truncate(time.Second), State: control.ProposalOpen}, nil
 }
 
 // List answers every proposal, the newest first.
@@ -272,12 +249,7 @@ func (s *Store) List(_ context.Context, raw json.RawMessage) (any, error) {
 	if err != nil {
 		return nil, s.internal("read the proposals", err)
 	}
-	slices.SortFunc(all, func(a, b record) int {
-		if c := b.Submitted.Compare(a.Submitted); c != 0 {
-			return c
-		}
-		return strings.Compare(b.ID, a.ID)
-	})
+	sortNewest(all)
 	res := control.ProposalListResult{Proposals: make([]control.ProposalInfo, 0, len(all)), Unreadable: bad}
 	for _, r := range all {
 		res.Proposals = append(res.Proposals, s.info(r))
@@ -316,7 +288,7 @@ func (s *Store) Withdraw(ctx context.Context, raw json.RawMessage) (any, error) 
 	if err != nil {
 		return nil, err
 	}
-	if uid != 0 && uid != rec.SubmitterUID {
+	if uid != 0 && !(Submitter{UID: uid}).owns(rec) {
 		return nil, control.NewError(control.CodeNotSubmitter, "only the submitter or root may withdraw a proposal; root can run 'qhost proposal withdraw' or 'qhost proposal reject'")
 	}
 	if err := s.transition(rec, control.ProposalWithdrawn); err != nil {
@@ -441,7 +413,7 @@ func (s *Store) info(r record) control.ProposalInfo {
 		msg = "the approval did not finish"
 	}
 	return control.ProposalInfo{ID: r.ID, Kind: r.Kind, State: st, Fingerprint: r.Fingerprint,
-		SubmitterUID: r.SubmitterUID, SubmitterName: Printable(r.SubmitterName), Submitted: r.Submitted,
+		SubmitterUID: r.SubmitterUID, SubmitterName: Printable(r.SubmitterName), Station: r.Station, Submitted: r.Submitted,
 		Expires: r.Submitted.Add(control.ProposalLifetime), Reason: printable(r.Reason, control.ProposalMaxReasonChars), Message: msg}
 }
 

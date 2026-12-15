@@ -1,9 +1,9 @@
-// Package controlsetup sets up the account of the control stations on the host: the user and group
-// control.StationUser, its home with an empty key file, its login shell and the rule and directory of the channel
-// of the host service. It runs as root, starts programs without a shell and with fixed arguments, and changes
-// only the fixed paths of the control package. An account or group of that name that does not look as this setup
-// makes it is never taken over or changed: the setup stops and says what differs. The password entry of an
-// account that exists stays as it is, so an administrator who locked it keeps it locked.
+// Package controlsetup sets up one account of the control stations on the host: its user and group, its home with an
+// empty key file, its login shell and the rule and directory of its channel of the host service. It runs as root,
+// starts programs without a shell and with fixed arguments, and changes only the fixed paths of the control package.
+// An account or group of that name that does not look as this setup makes it is never taken over or changed: the
+// setup stops and says what differs. The password entry of an account that exists stays as it is, so an
+// administrator who locked it keeps it locked.
 package controlsetup
 
 import (
@@ -31,13 +31,11 @@ const (
 	maxSystemID = 1000
 )
 
-// tmpfilesRule makes the directory of the channel at every boot: the service qhost owns it, the account reaches
-// it through the group, and the setgid bit gives the socket the group.
-var tmpfilesRule = []byte("d " + control.StationEndpoint().Dir + " 2750 " + control.StationEndpoint().ServiceUser + " " + control.StationGroup + " -\n")
-
-// Host is the host the setup works on. The zero value is the real one; tests set Root, Run, Owner and Group so that
-// no real path, account tool or owner is involved.
+// Host is the host the setup works on and the account it makes. With Account alone it is the real host; tests set
+// Root, Run, Owner and Group so that no real path, account tool or owner is involved.
 type Host struct {
+	// Account is the account to set up.
+	Account control.StationAccount
 	// Root is prepended to every host path; empty in production.
 	Root string
 	// Run starts a program with an argument list and no shell; nil starts the real one.
@@ -77,30 +75,37 @@ type step struct {
 	do      func(ctx context.Context) error
 }
 
+// tmpfilesRule makes the directory of the channel at every boot: the service qhost owns it, the account reaches
+// it through the group, and the setgid bit gives the socket the group.
+func (h Host) tmpfilesRule() []byte {
+	ep := h.Account.Endpoint()
+	return []byte("d " + ep.Dir + " 2750 " + ep.ServiceUser + " " + ep.Group + " -\n")
+}
+
 func (h Host) steps() []step {
-	conf := control.StationTmpfilesConf
-	runDir := control.StationEndpoint().Dir
-	ssh := filepath.Dir(control.StationKeysFile)
+	user, home, keys, conf := h.Account.User, h.Account.Home(), h.Account.KeysFile(), h.Account.TmpfilesConf()
+	runDir := h.Account.Endpoint().Dir
+	ssh := filepath.Dir(keys)
 	return []step{
-		{"group " + control.StationGroup, h.groupMissing, func(ctx context.Context) error {
-			if err := h.run(ctx, "groupadd", "--system", control.StationGroup); err != nil {
+		{"group " + user, h.groupMissing, func(ctx context.Context) error {
+			if err := h.run(ctx, "groupadd", "--system", user); err != nil {
 				return err
 			}
-			h.undo(func(ctx context.Context) error { return h.run(ctx, "groupdel", control.StationGroup) })
+			h.undo(func(ctx context.Context) error { return h.run(ctx, "groupdel", user) })
 			return nil
 		}},
-		{"user " + control.StationUser, h.userMissing, func(ctx context.Context) error {
+		{"user " + user, h.userMissing, func(ctx context.Context) error {
 			// The password '*' matches no password and, unlike '!', does not lock the account against a key login.
-			if err := h.run(ctx, "useradd", "--system", "--gid", control.StationGroup, "--home-dir", control.StationHome,
-				"--no-create-home", "--shell", control.StationShell, "--password", "*", control.StationUser); err != nil {
+			if err := h.run(ctx, "useradd", "--system", "--gid", user, "--home-dir", home,
+				"--no-create-home", "--shell", control.StationShell, "--password", "*", user); err != nil {
 				return err
 			}
-			h.undo(func(ctx context.Context) error { return h.run(ctx, "userdel", control.StationUser) })
+			h.undo(func(ctx context.Context) error { return h.run(ctx, "userdel", user) })
 			return nil
 		}},
-		{"folder " + control.StationHome, func() (bool, error) { return h.dirMissing(control.StationHome) }, func(context.Context) error { return h.makeDir(control.StationHome) }},
+		{"folder " + home, func() (bool, error) { return h.dirMissing(home) }, func(context.Context) error { return h.makeDir(home) }},
 		{"folder " + ssh, func() (bool, error) { return h.dirMissing(ssh) }, func(context.Context) error { return h.makeDir(ssh) }},
-		{"file " + control.StationKeysFile, h.keysMissing, func(context.Context) error { return h.makeKeys() }},
+		{"file " + keys, h.keysMissing, func(context.Context) error { return h.makeKeys() }},
 		{"link " + control.StationShell, h.shellMissing, func(context.Context) error {
 			return os.Symlink(control.StationProgram, h.path(control.StationShell))
 		}},
@@ -179,7 +184,7 @@ func (h Host) group() (gid int, ok bool, err error) {
 		return 0, false, err
 	}
 	for _, f := range lines {
-		if len(f) < 4 || f[0] != control.StationGroup {
+		if len(f) < 4 || f[0] != h.Account.User {
 			continue
 		}
 		if f[3] != "" {
@@ -204,7 +209,7 @@ func (h Host) userMissing() (bool, error) {
 		return false, err
 	}
 	for _, f := range lines {
-		if len(f) >= 7 && f[0] == control.StationUser {
+		if len(f) >= 7 && f[0] == h.Account.User {
 			return false, h.checkAccount(f)
 		}
 	}
@@ -222,16 +227,16 @@ func (h Host) checkAccount(f []string) error {
 	case uerr != nil || uid <= 0 || uid >= maxSystemID:
 		return errors.New("the account exists and is not a system account")
 	case !ok || gerr != nil || gid != want:
-		return errors.New("the account exists and its group is not " + control.StationGroup)
-	case f[5] != control.StationHome || f[6] != control.StationShell:
-		return errors.New("the account exists with another home or shell than " + control.StationHome + " and " + control.StationShell)
+		return errors.New("the account exists and its group is not " + h.Account.User)
+	case f[5] != h.Account.Home() || f[6] != control.StationShell:
+		return errors.New("the account exists with another home or shell than " + h.Account.Home() + " and " + control.StationShell)
 	}
 	groups, err := h.entries("/etc/group")
 	if err != nil {
 		return err
 	}
 	for _, g := range groups {
-		if len(g) >= 4 && g[0] != control.StationGroup && slices.Contains(strings.Split(g[3], ","), control.StationUser) {
+		if len(g) >= 4 && g[0] != h.Account.User && slices.Contains(strings.Split(g[3], ","), h.Account.User) {
 			return errors.New("the account exists and belongs to the group " + g[0])
 		}
 	}
@@ -282,7 +287,7 @@ func (h Host) makeDir(p string) error {
 // keysMissing reports whether the key file has to be made or its owner or mode put right. The content is never
 // changed: it is the list of the stations.
 func (h Host) keysMissing() (bool, error) {
-	info, ok, err := h.lstat(control.StationKeysFile)
+	info, ok, err := h.lstat(h.Account.KeysFile())
 	switch {
 	case err != nil:
 		return false, err
@@ -295,8 +300,8 @@ func (h Host) keysMissing() (bool, error) {
 }
 
 func (h Host) makeKeys() error {
-	p := h.path(control.StationKeysFile)
-	if _, ok, _ := h.lstat(control.StationKeysFile); !ok {
+	p := h.path(h.Account.KeysFile())
+	if _, ok, _ := h.lstat(h.Account.KeysFile()); !ok {
 		f, err := os.OpenFile(p, os.O_WRONLY|os.O_CREATE|os.O_EXCL, fileMode)
 		if err != nil {
 			return err
@@ -340,19 +345,19 @@ func (h Host) confMissing(p string) (bool, error) {
 		return false, errors.New("it is not a regular file")
 	}
 	got, err := os.ReadFile(h.path(p))
-	return !bytes.Equal(got, tmpfilesRule), err
+	return !bytes.Equal(got, h.tmpfilesRule()), err
 }
 
 func (h Host) writeConf(p string) error {
 	if err := os.MkdirAll(filepath.Dir(h.path(p)), dirMode); err != nil {
 		return err
 	}
-	tmp, err := os.CreateTemp(filepath.Dir(h.path(p)), ".qhost-control-*")
+	tmp, err := os.CreateTemp(filepath.Dir(h.path(p)), "."+h.Account.User+"-*")
 	if err != nil {
 		return err
 	}
 	defer func() { _ = os.Remove(tmp.Name()) }()
-	if _, err := tmp.Write(tmpfilesRule); err != nil {
+	if _, err := tmp.Write(h.tmpfilesRule()); err != nil {
 		_ = tmp.Close()
 		return err
 	}

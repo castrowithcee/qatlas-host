@@ -185,7 +185,7 @@ func (m *Model) submitFirewall(f *settingsForm, v map[kittui.FieldID]kittui.Form
 	case formFwReason:
 		return m.submitFirewallReason(f, v)
 	case formStackPort, formStackExport, formStackExportKey:
-		return m.submitStackForm(f, v)
+		return m.submitStackFileForm(f, v)
 	default:
 		port, proto, _ := strings.Cut(string(v[fieldFwClose].Choice), "/")
 		a = hostAsk{id: hostchange.ActionFirewallClose, args: []string{port, proto}, danger: true, question: t.Lookup(textAskFwClose, port, proto, string(m.sec.fw.rep.Kind))}
