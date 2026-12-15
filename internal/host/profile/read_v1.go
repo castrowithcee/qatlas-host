@@ -40,7 +40,7 @@ func entryOf(b Block, n *yaml.Node, o Options) Entry {
 		return Entry{b.Name(), StatusInvalid, join(probs)}
 	}
 	if !supported(b) {
-		return Entry{b.Name(), StatusUnsupported, "valid, but this host cannot apply it yet; it is ignored"}
+		return Entry{b.Name(), StatusUnsupported, "valid, but qhost cannot compare or apply it yet; it is ignored"}
 	}
 	return Entry{b.Name(), StatusFits, "fits"}
 }
