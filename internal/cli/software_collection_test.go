@@ -6,8 +6,11 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"testing/fstest"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
@@ -56,6 +59,26 @@ func TestSoftwareInstallWebHostRunsOneChangePerRecipeInOrder(t *testing.T) {
 	if len(f.audited) != 3 || m["result"] != "applied" || m["journal_id"] == "" ||
 		!strings.Contains(steps, "docker take-over: applied") || !strings.Contains(steps, "caddy install: applied") {
 		t.Errorf("each recipe is a journal entry: %d audited, report %v", len(f.audited), m)
+	}
+}
+
+func TestSoftwareKnowsFail2banOfTheRHELFamilyByItsServerPackage(t *testing.T) {
+	f := useCollectionActions(t, nil, recipe.NewState(), "")
+	softwareEnv.pkg = func() pkgmgr.Env {
+		return pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=rocky\nVERSION_ID=\"9.4\"\n")}}, Now: time.Now,
+			Run: func(context.Context, string, ...string) ([]byte, error) {
+				return []byte("fail2ban-server 0:1.1.0-6.el9\npython3-systemd 0:234-19.el9\nnftables 1:1.0.9-9.el9\n"), nil
+			}}
+	}
+	if code, _, errOut := run(t, "software", "install", "web-host", "proxy=caddy", "--confirm"); code != 0 {
+		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+	want := "demo-set docker recipe.install|demo-set caddy recipe.install|demo-set fail2ban recipe.take-over"
+	if got := strings.Join(f.w.calls, "|"); got != want {
+		t.Errorf("commands %s, want %s", got, want)
+	}
+	if _, out, _ := run(t, "software", "show", "fail2ban", "--output", "json"); decode(t, out)["status"] != "foreign" {
+		t.Errorf("software show: %s", out)
 	}
 }
 

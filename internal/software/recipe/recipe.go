@@ -290,6 +290,15 @@ func (r *Registry) Get(name string) (Recipe, bool) {
 	return rec, ok
 }
 
+// For returns the registry with every recipe as Recipe.For gives it for the package manager backend.
+func (r *Registry) For(backend string) *Registry {
+	out := &Registry{byName: make(map[string]Recipe, len(r.byName)), names: r.names}
+	for name, rec := range r.byName {
+		out.byName[name] = rec.For(backend)
+	}
+	return out
+}
+
 // Names lists the recipe names in order.
 func (r *Registry) Names() []string { return slices.Clone(r.names) }
 

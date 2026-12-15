@@ -37,6 +37,11 @@ type softwareEnvironment struct {
 	readState   func() (recipe.State, error)
 }
 
+// hostRecipes are the recipes with the package names of this host.
+func (e softwareEnvironment) hostRecipes() *recipe.Registry {
+	return e.recipes().For(pkgmgr.BackendName(e.pkg()))
+}
+
 // readRecipeStateFile reads the state file without creating it: a host without a recipe has none.
 func readRecipeStateFile() (recipe.State, error) {
 	data, err := os.ReadFile(recipe.StatePath)
@@ -128,16 +133,14 @@ func newSoftwareListCommand(program *cobracli.Program) *cobra.Command {
 }
 
 func softwareList(ctx context.Context, f output.Format) (output.Collection, error) {
-	reg := softwareEnv.recipes()
+	reg := softwareEnv.hostRecipes()
 	st, err := softwareEnv.readState()
 	if err != nil {
 		return output.Collection{}, hostError("software list", err)
 	}
-	be := pkgmgr.BackendName(softwareEnv.pkg())
 	result := output.Collection{Columns: []string{"name", "title", "status", "versions", "summary"}}
 	for _, name := range reg.Names() {
 		rec, _ := reg.Get(name)
-		rec = rec.For(be)
 		d, err := recipe.Detect(ctx, softwareReader{softwareEnv.pkg()}, rec, st)
 		if err != nil {
 			return output.Collection{}, hostError("software list", err)
@@ -185,7 +188,7 @@ func newSoftwareShowCommand(program *cobracli.Program) *cobra.Command {
 }
 
 func softwareShow(ctx context.Context, f output.Format, name string) (output.Object, error) {
-	reg := softwareEnv.recipes()
+	reg := softwareEnv.hostRecipes()
 	rec, ok := reg.Get(name)
 	if !ok {
 		return output.Object{}, usageFailure(reg.Unknown(name).Error(), "Run 'qhost software list' for the recipes.")
@@ -195,7 +198,6 @@ func softwareShow(ctx context.Context, f output.Format, name string) (output.Obj
 		return output.Object{}, hostError("software show", err)
 	}
 	be := pkgmgr.BackendName(softwareEnv.pkg())
-	rec = rec.For(be)
 	d, err := recipe.Detect(ctx, softwareReader{softwareEnv.pkg()}, rec, st)
 	if err != nil {
 		return output.Object{}, hostError("software show", err)
