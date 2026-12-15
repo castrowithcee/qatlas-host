@@ -275,12 +275,6 @@ RUN set -eu; \
 # bit, as on Debian, lets the rootless engine map its sub-IDs.
 RUN chmod u+s /usr/bin/newuidmap /usr/bin/newgidmap
 
-# Temporary: qhost does not yet find itself under sudo on RHEL, whose secure_path lacks /usr/local/bin. Until it
-# does, the host extends secure_path.
-RUN printf 'Defaults secure_path = /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n' \
-		>/etc/sudoers.d/00-secure-path \
-	&& chmod 0440 /etc/sudoers.d/00-secure-path
-
 RUN mkdir -p /etc/docker \
 	&& echo '{"registry-mirrors": ["https://registry.qhoste2e.test"]}' >/etc/docker/daemon.json
 
