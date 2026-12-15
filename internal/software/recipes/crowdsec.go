@@ -118,8 +118,8 @@ func crowdsecSettings() []recipe.Setting {
 		EN: " qhost writes the duration as a profile of its own into /etc/crowdsec/profiles.yaml.local. CrowdSec uses it for single addresses instead of the profiles in profiles.yaml, also instead of notifications or captchas set there.",
 		DE: " qhost schreibt die Dauer als eigenes Profil nach /etc/crowdsec/profiles.yaml.local. CrowdSec nutzt es für einzelne Adressen anstelle der Profile in profiles.yaml, auch anstelle dort eingestellter Benachrichtigungen oder Captchas.",
 	}, recipe.Text{
-		EN: "CrowdSec keeps them in its database as alerts (max_age in /etc/crowdsec/config.yaml.local) and, whatever is set here, at most the newest 5000 alerts unless its own configuration says otherwise.",
-		DE: "CrowdSec hält sie als Alarme in seiner Datenbank (max_age in /etc/crowdsec/config.yaml.local), unabhängig von diesem Wert aber höchstens die neuesten 5000 Alarme, wenn seine eigene Konfiguration nichts anderes sagt.",
+		EN: "CrowdSec keeps them in its database as alerts (max_age in /etc/crowdsec/config.yaml.local) and, whatever is set here, at most the newest 5000 alerts unless its own configuration says otherwise. An attack that several scenarios of CrowdSec notice counts once for each, so the next block can grow by more than one step.",
+		DE: "CrowdSec hält sie als Alarme in seiner Datenbank (max_age in /etc/crowdsec/config.yaml.local), unabhängig von diesem Wert aber höchstens die neuesten 5000 Alarme, wenn seine eigene Konfiguration nichts anderes sagt. Ein Angriff, den mehrere Szenarien von CrowdSec bemerken, zählt für jedes einmal, die nächste Sperre kann also um mehr als eine Stufe wachsen.",
 	})...)
 }
 
