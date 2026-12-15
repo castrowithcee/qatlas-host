@@ -52,6 +52,8 @@ type settingsForm struct {
 	group *hostadmin.Group
 	// rekey is the host key a rekey form is about.
 	rekey *rekeyFlow
+	// src is the profile source a host key form is about.
+	src *profileSourceFlow
 	// removal is the stack a form of removing a stack is about.
 	removal *stackRemoveFlow
 	// folder is the folder a form of Host > Folders changes.

@@ -18,6 +18,7 @@ const (
 	onNotify        = onDeploy + string(pageNotify)
 	onHostNotify    = onPlatform + string(pageHostNotify)
 	onStorage       = onPlatform + string(pageStorage)
+	onProfiles      = onPlatform + string(pageProfiles)
 	onUsers         = onHost + string(pageUsers)
 	onGroups        = onHost + string(pageGroups)
 	onJournal       = onHost + string(pageChanges)
@@ -57,7 +58,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actCancelRun:    {onStacks, onDetail, onRuns},
 	actStackRemove:  {onStacks, onDetail},
 	actFiles:        {onStacks, onDetail},
-	actFetch:        {onStacks},
+	actFetch:        {onStacks, onProfiles},
 	actRemote:       {onStacks},
 	actFollow:       {onStacks},
 	actFollowHost:   {onNotify},
@@ -112,6 +113,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actTest:     {onCreds, onWindow, onNotify, onHostNotify},
 	// Cleaning up acts on the Storage page only.
 	actStorageClean: {onStorage},
+	// The actions of the profile source act on the Profiles page only.
+	actProfileSource: {onProfiles}, actProfileSourceRemove: {onProfiles}, actProfileTake: {onProfiles},
 	// The service actions act on Host > Services only.
 	actServiceStart: {onServices}, actServiceStop: {onServices}, actServiceRestart: {onServices},
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},

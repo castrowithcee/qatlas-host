@@ -58,6 +58,8 @@ type Options struct {
 	HostUsage HostUsage
 	// HostStorage reads the stores of the host service for Settings; nil leaves them out.
 	HostStorage HostStorage
+	// HostProfiles reads the profile source of the host service for the Profiles page; nil leaves it out.
+	HostProfiles HostProfileSource
 	// HostAlerts reads the processes the kernel ended for lack of memory for the Overview; nil leaves them out.
 	HostAlerts HostAlerts
 	// HostsReader reads the coupled hosts for the Control area; nil shows that they cannot be read.
@@ -141,6 +143,7 @@ func Run(opts Options) error {
 	}
 	m.rebootSrc = readRebootNeeded
 	m.alerts.src = readAlertsFrom(opts.HostAlerts)
+	m.set.profilePage.host = opts.HostProfiles
 	m.bk.reg.src = readBackupRegularFrom(opts.HostBackups)
 	m.bk.reg.foreignSrc = readForeignBackupsSystem
 	if p, ok := opts.Backend.(StackRestorePlanner); ok {

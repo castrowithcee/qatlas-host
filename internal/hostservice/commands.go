@@ -70,7 +70,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		actions[name] = action
 		return reg.Register(name, control.Command{Class: class, Scope: control.ScopeHost, Handle: h})
 	}
-	for _, c := range s.commandSpecs(storage{s: s, props: store}) {
+	for _, c := range append(s.commandSpecs(storage{s: s, props: store}), s.profileSourceSpecs()...) {
 		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
 			return nil, nil, err
 		}
