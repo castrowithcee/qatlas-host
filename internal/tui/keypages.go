@@ -33,6 +33,7 @@ const (
 	onResources     = string(areaMonitoring) + "/" + string(pageResources)
 	onBackups       = string(areaBackups) + "/" + string(bkTargets)
 	onBackupRegular = string(areaBackups) + "/" + string(bkRegular)
+	onControl       = string(areaControl) + "/" + string(areaControl)
 	onAssess        = string(areaSecurity) + "/" + string(secAssess)
 	onFirewall      = string(areaSecurity) + "/" + string(secFirewall)
 )
@@ -103,6 +104,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actApprove:        {onProposals, onHostProposals},
 	actHostReboot:     {onUpdates},
 	actReject:         {onProposals, onHostProposals},
+	// The proposals to a coupled host act in the view of a host in Control only.
+	actCtlUpdates: {onControl}, actCtlRecipe: {onControl}, actCtlService: {onControl}, actCtlWithdraw: {onControl},
 	// Pairing acts on Host > Control stations only.
 	actPair: {onStations}, actStationRekey: {onStations},
 	// The pages that choose an instance ask for it before a test as well.

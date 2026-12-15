@@ -6,7 +6,7 @@ screens: [control]
 ---
 # Control
 
-The main point for the hosts this host is coupled to. It appears only while the purpose area control is on (`sudo qhost area on control`). The area only reads. The one thing the host service sends besides read questions is the new key of an open key swap (see below).
+The main point for the hosts this host is coupled to. It appears only while the purpose area control is on (`sudo qhost area on control`). The list only reads. Besides read questions, the host service sends only the new key of an open key swap (see below) and the proposals you send from the view of a host (see Proposals).
 
 The list has one line per host: its name (the address, with the port when it is not 22), its state, the version of qhost, the load as a share of CPU, memory and the disk `/`, and the time of the last query. Alerts shows how many processes the host ended for lack of memory in the last 24 hours, or "not available" for a host of an older version that does not answer the question. The last backup and open updates show "not available": the hosts have no question for them yet.
 
@@ -21,7 +21,7 @@ The column Key swap is empty while every host holds the current key of this stat
 If the key is lost or may be in other hands, replacing it does not help: whoever holds the old key could replace it too. On each host remove this control station under Host > Control stations and pair again with a new token.
 
 - {enter} opens the view of the marked host: the state with the cause and the next step, the readings (cores, load, memory, swap, file systems), the alerts with time, program and service, and the pairing with address, port, host key type and fingerprint, the ID of this station on the host, the role and the time of pairing.
-- {reload} asks the hosts now and waits for their answers. The list stays usable meanwhile.
+- {reload} asks the hosts now and waits for their answers. The list stays usable meanwhile. In the view of a host it reads the proposals again as well.
 - {search} filters the list, {back} closes the view or clears the filter.
 
 An empty list means no host is coupled yet. Couple one under Host > Control stations with "pair with a host": the host gives you an invitation to paste there.
