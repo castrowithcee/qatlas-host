@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -30,12 +31,14 @@ type profileWatch struct {
 	// mu is held over a comparison, so that two requests do not compare at the same time.
 	mu   sync.Mutex
 	last control.ProfileCompareResult
-	// stale is set after a change of the host, which may have changed what the last comparison saw.
-	stale bool
+	// stale is set after a change of the host, which may have changed what the last comparison saw. It does not need mu,
+	// so the report of a change never waits for a comparison.
+	stale atomic.Bool
 }
 
 func newProfileWatch(cfg Config, now func() time.Time) *profileWatch {
-	w := &profileWatch{dir: cfg.profileDir, now: now, stale: true}
+	w := &profileWatch{dir: cfg.profileDir, now: now}
+	w.stale.Store(true)
 	if w.dir == "" {
 		w.dir = profile.Dir
 	}
@@ -75,7 +78,8 @@ func (w *profileWatch) run(ctx context.Context) {
 func (w *profileWatch) result(ctx context.Context, refresh bool) control.ProfileCompareResult {
 	w.mu.Lock()
 	defer w.mu.Unlock()
-	if !refresh && !w.stale {
+	// Cleared before the comparison, so that a change during it makes the next read compare again.
+	if !w.stale.Swap(false) && !refresh {
 		return w.last
 	}
 	ctx, cancel := context.WithTimeout(ctx, profileTimeout)
@@ -85,7 +89,7 @@ func (w *profileWatch) result(ctx context.Context, refresh bool) control.Profile
 	if err != nil {
 		res.Problem = err.Error()
 	}
-	w.last, w.stale = res, false
+	w.last = res
 	return res
 }
 
@@ -98,11 +102,7 @@ func (s *server) startProfiles(ctx context.Context, cfg Config, now func() time.
 }
 
 // changed makes the next read compare again.
-func (w *profileWatch) changed() {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	w.stale = true
-}
+func (w *profileWatch) changed() { w.stale.Store(true) }
 
 func (s *server) profileCompare(ctx context.Context, raw json.RawMessage) (any, error) {
 	var a control.ProfileCompareArgs
