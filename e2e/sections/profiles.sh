@@ -4,7 +4,10 @@
 # the files get the owner of /etc/qhost and no rights for others. qhost profile show, which an administrator of the group
 # qhost runs without sudo, lists each building block once with the wanted value as structure and the layer it comes
 # from: a higher layer replaces a block as a whole. sudo qhost profile unassign removes a layer, and the block of the
-# lower layer is the wanted state again. The section sets the host without a profile folder as it started, with the
+# lower layer is the wanted state again. qhost profile compare names the automatic updates, which the host has off and the
+# base wants on, as a difference with its step; sudo qhost profile apply sets them up only with --confirm, and the host then
+# matches. A timer switched off by hand is a difference again: the Overview names it, and Platform > Profiles brings the
+# host back after its question. The undo of both changes leaves the host as it was. The section sets the host without a profile folder as it started, with the
 # folder and the files it found put back.
 # scenario_profile_source proves the profile source: a Git repository as a folder on the host and one with a remote on
 # the git server of the environment. The host service reads both, shows a new state as a deviation of the layer that took
@@ -43,6 +46,66 @@ pf_show() {
 # pf_layer_of prints the layer the block $1 comes from, empty when it has none.
 pf_layer_of() {
 	pf_show | jq -r --arg b "$1" 'select(.block == $b) | .layer'
+}
+
+# pf_status prints the status of the block $1 in the comparison with the host, read without sudo.
+pf_status() {
+	as_admin 'qhost --output json profile compare 2>/dev/null' | jq -r --arg b "$1" '.[] | select(.block == $b) | .status'
+}
+
+# pf_undo takes the newest change updates.auto-setup that still stands back.
+pf_undo() {
+	pf_id=$(as_admin 'sudo qhost --output json host journal 2>/dev/null' |
+		jq -r '[.. | objects | select(.action? == "updates.auto-setup" and .result? == "applied" and .reversible? == true)][0].id')
+	[ -n "$pf_id" ] && [ "$pf_id" != null ] || fail 'the journal lists no reversible updates.auto-setup'
+	out=$(as_admin "sudo qhost host undo $pf_id --confirm 2>&1") || fail "undo of updates.auto-setup $pf_id failed: $out"
+}
+
+# pf_drift proves the comparison of the base profile, which wants automatic updates, with the host, which has them off.
+pf_drift() {
+	step 'qhost profile compare names the automatic updates as a difference with the change that fixes it'
+	pf_timer=apt-daily-upgrade.timer
+	pf_conf=/etc/apt/apt.conf.d/52qhost-unattended-upgrades
+	docker exec "$host" test ! -e "$pf_conf" || fail "$pf_conf exists before the section"
+	out=$(as_admin 'qhost --output json profile compare 2>&1') || fail "qhost profile compare failed: $out"
+	printf '%s' "$out" | jq -e '.[] | select(.block == "updates") | .status == "differs" and .layer == "base" and .steps[0].action == "updates.auto-setup"' >/dev/null ||
+		fail "qhost profile compare does not name the updates as a difference with its step: $out"
+
+	step 'sudo qhost profile apply changes nothing without --confirm and then brings the host to the profile'
+	if out=$(as_admin 'sudo qhost profile apply updates 2>&1'); then fail "profile apply without --confirm succeeded: $out"; fi
+	printf '%s' "$out" | grep -q 'These commands run as root' || fail "profile apply without --confirm does not show its commands: $out"
+	docker exec "$host" test ! -e "$pf_conf" || fail 'profile apply without --confirm set the updates up'
+	out=$(as_admin 'sudo qhost --output json profile apply updates --confirm 2>&1') || fail "profile apply failed: $out"
+	docker exec "$host" test -f "$pf_conf" || fail "profile apply wrote no $pf_conf: $out"
+	[ "$(pf_status updates)" = fits ] || fail "updates are '$(pf_status updates)' after profile apply, want fits"
+
+	step 'a timer switched off by hand is named on the Overview, and Platform > Profiles brings the host back after its question'
+	docker exec "$host" systemctl disable --now "$pf_timer" >/dev/null 2>&1 || fail "cannot switch $pf_timer off"
+	[ "$(pf_status updates)" = differs ] || fail "updates are '$(pf_status updates)' with the timer off, want differs"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_wait 'the host differs: updates' 30
+	tui_area platform/profiles
+	tui_wait 'The host differs: automatic updates are off' 20
+	tui_send e
+	tui_wait 'Bring updates on this host' 10
+	tui_send y
+	tui_wait 'Done: Bring updates on this host' 120
+	tui_send Enter
+	tui_wait 'The host matches.' 20
+	[ "$(docker exec "$host" systemctl is-active "$pf_timer")" = active ] || fail "$pf_timer does not run after the change"
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+
+	step 'the undo of both changes leaves the host without the files of qhost'
+	pf_undo
+	# The first change left the timer on; the undo checks that the host is as that change left it.
+	docker exec "$host" systemctl enable --now "$pf_timer" >/dev/null 2>&1 || fail "cannot switch $pf_timer on"
+	pf_undo
+	docker exec "$host" test ! -e "$pf_conf" || fail "the undo left $pf_conf"
 }
 
 # scenario_profiles proves the assignment per layer, the merge per block with its origin and the removal.
@@ -114,6 +177,7 @@ scenario_profiles() {
 	[ "$(pf_layer_of recipes)" = base ] || fail "recipes come from '$(pf_layer_of recipes)' after the removal, want base: $(pf_show)"
 	out=$(as_admin 'sudo qhost profile unassign deviation --confirm 2>&1') || fail "profile unassign deviation failed: $out"
 	[ "$(pf_layer_of updates)" = base ] || fail "updates come from '$(pf_layer_of updates)' after the removal, want base: $(pf_show)"
+	pf_drift
 	out=$(as_admin 'sudo qhost profile unassign base --confirm 2>&1') || fail "profile unassign base failed: $out"
 	[ -z "$(pf_show)" ] || fail "qhost profile show lists blocks without an assignment: $(pf_show)"
 

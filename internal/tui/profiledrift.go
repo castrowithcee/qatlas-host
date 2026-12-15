@@ -1,0 +1,182 @@
+package tui
+
+import (
+	"context"
+	"strings"
+
+	tea "charm.land/bubbletea/v2"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/profile"
+)
+
+// The comparison of the assigned profiles with the host, as the host service makes it without root: a line of the
+// Overview while something differs, and on the Profiles page a line per building block with the change that fixes it.
+
+// profileKey is the line of the Overview.
+const profileKey = "hint:profile"
+
+// ProfileCompare reads how the host differs from its assigned profiles; refresh compares now. A HostAlerts that
+// implements it makes the Overview and the Profiles page show the differences.
+type ProfileCompare interface {
+	ProfileCompare(ctx context.Context, refresh bool) (control.ProfileCompareResult, error)
+}
+
+// ProfileCompare implements ProfileCompare.
+func (h *HostChannel) ProfileCompare(ctx context.Context, refresh bool) (res control.ProfileCompareResult, err error) {
+	err = client.Do(ctx, h.endpoint, client.CallTimeout, control.ProfileCompareCommand, control.ProfileCompareArgs{Refresh: refresh}, &res)
+	return res, err
+}
+
+func readDrift(ctx context.Context, src ProfileCompare) (map[string]control.ProfileDrift, string) {
+	res, err := src.ProfileCompare(ctx, true)
+	if err != nil {
+		return nil, err.Error()
+	}
+	drift := make(map[string]control.ProfileDrift, len(res.Blocks))
+	for _, d := range res.Blocks {
+		drift[d.Block] = d
+	}
+	return drift, ""
+}
+
+// driftTexts are the differences the interface knows in both languages; any other is shown as the host service names it.
+var driftTexts = map[string]kittui.TextID{
+	profile.UpdatesOff: textDriftUpdatesOff, profile.UpdatesOn: textDriftUpdatesOn, profile.UpdatesUnsupported: textDriftUpdatesUnsupported,
+}
+
+// driftLines is the line of the comparison below the building block, none where there is no comparison.
+func (m *Model) driftLines(block string, width int) []string {
+	d, ok := m.set.profilePage.drift[block]
+	if !ok {
+		return nil
+	}
+	t := m.text
+	text, style := kittui.Escape(d.Message), kittui.StyleHint
+	switch profile.Status(d.Status) {
+	case profile.StatusFits:
+		text, style = t.Lookup(textDriftFits), kittui.StyleOK
+	case profile.StatusDiffers:
+		if id, known := driftTexts[d.Message]; known {
+			text = t.Lookup(id)
+		}
+		text, style = t.Lookup(textDriftDiffers, text), kittui.StyleWarn
+		if len(d.Steps) == 0 {
+			text += " " + t.Lookup(textDriftShownOnly)
+		}
+	case profile.StatusNeedsRoot:
+		text = t.Lookup(textDriftNeedsRoot)
+	case profile.StatusUnsupported:
+		text = t.Lookup(textDriftUnsupported)
+	case profile.StatusUnread:
+		text, style = t.Lookup(textDriftUnread, text), kittui.StyleWarn
+	}
+	return m.wrapped(detailIndent+2, style, text, width)
+}
+
+// driftStep is the next change that brings the host to its profiles, with its building block.
+func (m *Model) driftStep() (profile.Source, control.ProfileStep, bool) {
+	for _, b := range m.set.profilePage.eff.Blocks {
+		if d := m.set.profilePage.drift[b.Block]; len(d.Steps) > 0 {
+			return b, d.Steps[0], true
+		}
+	}
+	return profile.Source{}, control.ProfileStep{}, false
+}
+
+// askDrift asks for that change with its exact commands. Each change is asked on its own; the page then compares again
+// and offers the next one.
+func (m *Model) askDrift() {
+	b, step, ok := m.driftStep()
+	if !ok {
+		return
+	}
+	t := m.text
+	m.askHost(hostAsk{id: step.Action, args: step.Args,
+		question: t.Lookup(textAskDrift, b.Block, m.layerLabel(b.Layer)),
+		lead:     []kittui.DialogLine{{Text: t.Lookup(textWhatDrift), Style: kittui.StyleHint}},
+		then:     func(bool) tea.Cmd { return m.loadPage(true) }}, nil)
+}
+
+// profileHint is the line of the Overview while the host differs from its profiles or they cannot be compared.
+func (m *Model) profileHint() []ovLine {
+	var names []string
+	for _, d := range m.alerts.profile.Blocks {
+		if d.Status == string(profile.StatusDiffers) {
+			names = append(names, d.Block)
+		}
+	}
+	t := m.text
+	word := t.Lookup(textOvProfileWord, kittui.Escape(strings.Join(names, ", ")))
+	if m.alerts.profile.Problem != "" {
+		word = t.Lookup(textOvProfileProblem)
+	} else if len(names) == 0 {
+		return nil
+	}
+	return []ovLine{{key: profileKey, label: t.Lookup(textOvProfileLabel), word: m.styles.Glyph(kittui.GlyphWarning) + " " + word,
+		tone: kittui.StyleWarn, area: areaSettings}}
+}
+
+const (
+	textDriftFits               kittui.TextID = "drift.fits"
+	textDriftDiffers            kittui.TextID = "drift.differs"
+	textDriftShownOnly          kittui.TextID = "drift.shownonly"
+	textDriftNeedsRoot          kittui.TextID = "drift.needsroot"
+	textDriftUnsupported        kittui.TextID = "drift.unsupported"
+	textDriftUnread             kittui.TextID = "drift.unread"
+	textDriftNoAnswer           kittui.TextID = "drift.noanswer"
+	textDriftUpdatesOff         kittui.TextID = "drift.updates.off"
+	textDriftUpdatesOn          kittui.TextID = "drift.updates.on"
+	textDriftUpdatesUnsupported kittui.TextID = "drift.updates.unsupported"
+	textKeyProfileApply         kittui.TextID = "key.profileapply"
+	textAskDrift                kittui.TextID = "ask.drift"
+	textWhatDrift               kittui.TextID = "what.drift"
+	textOvProfileLabel          kittui.TextID = "overview.profilelabel"
+	textOvProfileWord           kittui.TextID = "overview.profileword"
+	textOvProfileProblem        kittui.TextID = "overview.profileproblem"
+)
+
+func profileDriftEnglish() map[kittui.TextID]string {
+	return map[kittui.TextID]string{
+		textDriftFits:               "The host matches.",
+		textDriftDiffers:            "The host differs: %s.",
+		textDriftShownOnly:          "qhost only shows this and has no change for it.",
+		textDriftNeedsRoot:          "Only root can read this: sudo qhost profile compare compares it.",
+		textDriftUnsupported:        "qhost cannot compare this building block yet.",
+		textDriftUnread:             "Not compared: %s",
+		textDriftNoAnswer:           "The host service did not compare the profiles with the host: %s",
+		textDriftUpdatesOff:         "automatic updates are off",
+		textDriftUpdatesOn:          "automatic updates are on, the profile wants them off",
+		textDriftUpdatesUnsupported: "this host has no package manager with automatic updates that qhost knows",
+		textKeyProfileApply:         "match host",
+		textAskDrift:                "Bring %s on this host to the profile of the layer %s?",
+		textWhatDrift:               "This is one change of the host. The page then compares again and offers the next difference.",
+		textOvProfileLabel:          "Profile",
+		textOvProfileWord:           "the host differs: %s",
+		textOvProfileProblem:        "the assigned profiles cannot be merged",
+	}
+}
+
+func profileDriftGerman() map[kittui.TextID]string {
+	return map[kittui.TextID]string{
+		textDriftFits:               "Der Host stimmt überein.",
+		textDriftDiffers:            "Der Host weicht ab: %s.",
+		textDriftShownOnly:          "qhost zeigt das nur an und hat keine Änderung dafür.",
+		textDriftNeedsRoot:          "Das kann nur root lesen: sudo qhost profile compare vergleicht es.",
+		textDriftUnsupported:        "Diesen Baustein kann qhost noch nicht vergleichen.",
+		textDriftUnread:             "Nicht verglichen: %s",
+		textDriftNoAnswer:           "Der Host-Dienst hat die Profile nicht mit dem Host verglichen: %s",
+		textDriftUpdatesOff:         "automatische Updates sind aus",
+		textDriftUpdatesOn:          "automatische Updates sind an, das Profil will sie aus",
+		textDriftUpdatesUnsupported: "dieser Host hat keine Paketverwaltung mit automatischen Updates, die qhost kennt",
+		textKeyProfileApply:         "Host angleichen",
+		textAskDrift:                "%s auf diesem Host an das Profil der Ebene %s angleichen?",
+		textWhatDrift:               "Das ist eine einzelne Änderung am Host. Danach vergleicht die Seite neu und bietet die nächste Abweichung an.",
+		textOvProfileLabel:          "Profil",
+		textOvProfileWord:           "der Host weicht ab: %s",
+		textOvProfileProblem:        "die zugewiesenen Profile lassen sich nicht zusammenführen",
+	}
+}

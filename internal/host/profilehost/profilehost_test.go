@@ -8,6 +8,7 @@ import (
 	"testing/fstest"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
@@ -28,6 +29,9 @@ func TestTheUpdatesAreSetUpAtTheirPlaceOfTheSchedule(t *testing.T) {
 			Start: place.Start, Zone: place.Zone, Install: !installed})
 		if err != nil || step.Action != hostchange.ActionUpdatesAutoSetup || !slices.Equal(step.Args, want) {
 			t.Fatalf("step %+v, %v, want %v", step, err, want)
+		}
+		if _, err := hostproposal.Default().Check(step.Action, step.Args, nil); err != nil {
+			t.Errorf("the step cannot be proposed: %v", err)
 		}
 	}
 }
