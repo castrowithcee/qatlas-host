@@ -281,7 +281,7 @@ RUN set -eu; \
 		>/etc/yum.repos.d/e2e-tailscale.repo; \
 	dnf install -y iptables iproute; \
 	dnf download --destdir "$repo" tailscale; \
-	dnf install -y "$repo"/tailscale-*.rpm; \
+	dnf install -y "$repo"/tailscale*.rpm; \
 	rpm -e tailscale; \
 	rm -rf /etc/yum.repos.d/e2e-tailscale.repo /etc/default/tailscaled* /var/lib/tailscale; \
 	dnf clean all; \

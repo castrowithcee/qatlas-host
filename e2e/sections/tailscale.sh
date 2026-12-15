@@ -73,7 +73,7 @@ scenario_tailscale() {
 	[ "$(software_status tailscale)" = missing ] || fail "software list shows $(software_status tailscale) after the removal, want missing"
 
 	step 'a client that is there already is taken over unchanged, and removing the lead keeps it'
-	docker exec "$host" sh -ec 'rpm -i /srv/e2e-tailscale/stable/rhel/*/*/tailscale-*.rpm && systemctl enable --now tailscaled.service' ||
+	docker exec "$host" sh -ec 'rpm -i /srv/e2e-tailscale/stable/rhel/*/*/tailscale*.rpm && systemctl enable --now tailscaled.service' ||
 		fail 'cannot install tailscale by hand'
 	[ "$(software_status tailscale)" = foreign ] || fail "software list shows $(software_status tailscale) for the client of the host, want foreign"
 	ts_pid=$(docker exec "$host" systemctl show -p MainPID --value tailscaled.service)
