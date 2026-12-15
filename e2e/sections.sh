@@ -212,6 +212,7 @@ software
 epel
 tailscale
 docker
+crowdsec
 '
 
 # scenario_sections prints the names of all sections.

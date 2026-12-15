@@ -5,7 +5,8 @@
 # container that SELinux confines, updates both services with the self-update to a second signed test release, checks
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
 # of 'qhost doctor' and a login of a control station over SSH, sets up the firewall for containers under firewalld and
-# requires its table loaded after a restart, and fails on every SELinux denial of the audit log since the first boot.
+# requires its table loaded after a restart, installs CrowdSec with its recipe and requires a decision in the nftables table
+# of its bouncer, also after a reload of firewalld, and fails on every SELinux denial of the audit log since the first boot.
 # The VM runs the GitHub releases fake of e2e/fakes itself and resolves github.com and api.github.com to it; Docker CE
 # comes from its RHEL repository, as on a real host, with its SELinux support switched on, so that containers run
 # confined (container_t); git comes from the distribution. semanage is not installed by the job: the run shows whether
@@ -14,7 +15,7 @@
 #
 #   e2e/selinux-vm.sh 9|10
 #
-# Needs the internet for the cloud image with its checksum and for Docker CE in the VM, a usable /dev/kvm,
+# Needs the internet for the cloud image with its checksum and for Docker CE and CrowdSec in the VM, a usable /dev/kvm,
 # qemu-system-x86_64, qemu-img, genisoimage, go with the module cache filled (go mod download), ssh, scp, ssh-keygen,
 # openssl, curl, sha256sum, python3.
 set -eu
@@ -365,6 +366,24 @@ firewalld_vm() {
 		fail "cannot set up firewalld in the VM: $(vm 'systemctl status firewalld docker --no-pager 2>&1 | head -n 30' 2>&1)"
 }
 
+# check_crowdsec installs the recipe CrowdSec next to the running firewalld and requires that its bouncer blocks an address
+# in its own nftables table, which a reload of firewalld leaves as it is. An empty login for the central API of CrowdSec
+# keeps the package from registering this VM there.
+check_crowdsec() {
+	log 'installing the recipe crowdsec in the VM'
+	vm 'mkdir -p /etc/crowdsec && install -m 600 /dev/null /etc/crowdsec/online_api_credentials.yaml' || fail 'cannot prepare CrowdSec in the VM'
+	out=$(vm 'qhost --output json software install crowdsec --confirm 2>&1') || fail "software install crowdsec failed: $out"
+	for unit in crowdsec crowdsec-firewall-bouncer; do
+		[ "$(vm systemctl is-active $unit)" = active ] || fail "$unit does not run: $(vm "journalctl --no-pager -n 30 -u $unit" 2>&1)"
+	done
+	vm 'cscli decisions add --ip 192.0.2.44 --duration 30m --reason "e2e by hand"' >/dev/null 2>&1 || fail 'cscli cannot add a decision'
+	wait_vm 'the decision in the nftables table of the bouncer' 60 'nft list table ip crowdsec | grep -qwF 192.0.2.44'
+	vm 'firewall-cmd --reload' >/dev/null || fail 'firewalld does not reload'
+	out=$(vm 'nft list table ip crowdsec 2>&1') || fail "the reload of firewalld removed the table of the bouncer: $out"
+	printf '%s' "$out" | grep -qwF 192.0.2.44 || fail "the reload of firewalld emptied the table of the bouncer: $out"
+	log 'CrowdSec and its bouncer run, and the table of the bouncer outlives a reload of firewalld'
+}
+
 # check_firewall_containers sets up the firewall for containers, restarts the VM, and requires that its unit loads the
 # table inet qhost from /etc/qhost/firewall-containers.nft at the boot. The denials of the time before the restart go
 # to the violations first, then the checkpoint is dropped and the later reads start at the new boot, as the audit
@@ -447,5 +466,6 @@ self_update
 check_labels
 check_doctor
 check_station_login
+check_crowdsec
 check_firewall_containers
 check_avc
