@@ -3,7 +3,7 @@ package control
 import (
 	"time"
 
-	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
+	"github.com/castrowithcee/qatlas-host/internal/host/rootresult"
 )
 
 // The commands that ask the root helper for what only root can read. The host service runs them over the socket of
@@ -38,11 +38,11 @@ type HostAuthEventsArgs struct {
 }
 
 // HostAuthEventsResult answers HostAuthEventsCommand, oldest first.
-type HostAuthEventsResult = roothelper.AuthEvents
+type HostAuthEventsResult = rootresult.AuthEvents
 
 // HostAlertsResult answers HostAlertsCommand; OOM is oldest first.
 type HostAlertsResult struct {
-	OOM []roothelper.OOMEvent `json:"oom"`
+	OOM []rootresult.OOMEvent `json:"oom"`
 	// BackupNotice is one of the BackupNotice constants while the regular backup is switched on and its last result is
 	// missing, failed or too old; empty otherwise.
 	BackupNotice string `json:"backup_notice,omitempty"`
@@ -121,4 +121,4 @@ type HostBackupResult struct {
 const HostBackupMaxSnapshots = 500
 
 // HostSSHKeysResult answers HostSSHKeysCommand.
-type HostSSHKeysResult = roothelper.SSHKeys
+type HostSSHKeysResult = rootresult.SSHKeys
