@@ -4,6 +4,8 @@ import (
 	"errors"
 	"slices"
 	"unicode/utf8"
+
+	"github.com/castrowithcee/qatlas-host/internal/resourcecheck"
 )
 
 // ContainerFinding is what the engine itself reports about one container that was not ready or failed. Apart
@@ -23,6 +25,8 @@ type ContainerFinding struct {
 	// reduces them to printable characters before the event carries them; they are text of the container,
 	// never a format or a command.
 	Lines []string `json:"log_lines,omitempty"`
+	// Resources is the check of the resources of a failed container, nil when none was made.
+	Resources *resourcecheck.Check `json:"resources,omitempty"`
 }
 
 // HealthProbe is one result of a healthcheck.
@@ -54,6 +58,7 @@ func (f *ContainerFinding) clone() *ContainerFinding {
 	}
 	c := *f
 	c.Probes, c.Lines = slices.Clone(f.Probes), slices.Clone(f.Lines)
+	c.Resources = f.Resources.Clone()
 	return &c
 }
 
@@ -74,7 +79,7 @@ func validateFailureCause(f *Failure) error {
 		slices.ContainsFunc(d.Probes, func(p HealthProbe) bool { return long(p.Output) }) {
 		return errors.New("invalid failure finding")
 	}
-	return nil
+	return d.Resources.Validate()
 }
 
 // RecordFailureCause adds the cause and the finding of f to the open failure of the stack, if that is still the

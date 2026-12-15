@@ -101,6 +101,7 @@ const (
 	// CauseCancelled is a failed, rolled-back or rollback-failed run that an operator cancelled.
 	CauseCancelled = "cancelled"
 	// CauseOOM is a container-failed whose container was killed for lack of memory shortly before.
+	// A container-failed with a resource at its limit carries the kind of resourcecheck instead.
 	CauseOOM = "oom"
 	// CauseKernel is a reboot-required event whose reason is a newer installed kernel than the running one, with no
 	// package named.

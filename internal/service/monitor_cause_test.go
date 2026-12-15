@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/resourcecheck"
 )
 
 // diagnosing makes the rig answer every diagnosis with f and records the container ids asked for.
@@ -142,5 +143,20 @@ func TestTheStatusNamesTheCauseOfAnOpenFailure(t *testing.T) {
 		if got := failureDetail(f); got != want {
 			t.Errorf("detail = %q, want %q", got, want)
 		}
+	}
+}
+
+func TestMonitorNamesTheResourceAtItsLimitAsTheCause(t *testing.T) {
+	r := newMonRig(t)
+	r.diagnosing(engine.ContainerFinding{Service: "app", State: "exited", ExitCode: 1, Resources: &resourcecheck.Check{
+		Bottlenecks: []resourcecheck.Bottleneck{{Kind: resourcecheck.Pids, Used: 256, Limit: 256, Hits: 3}}}}, nil)
+	app := ctr("c1", "app")
+	app.State, app.Status = "exited", "Exited (1) 1 second ago"
+	r.dock.list = []docker.Container{app}
+	r.poll(30 * time.Second)
+	r.wantEvents(1, 0)
+	f := r.eng.states["web"].Failure
+	if r.events[0].Cause != resourcecheck.Pids || f.Cause != resourcecheck.Pids || !strings.Contains(failureDetail(*f), "; its process limit is reached; exit code 1") {
+		t.Fatalf("event = %+v, failure %+v", r.events[0], f)
 	}
 }
