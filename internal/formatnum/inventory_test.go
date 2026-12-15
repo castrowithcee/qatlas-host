@@ -89,6 +89,7 @@ var stores = []store{
 	{"service", "service/dumps.go", "dumps/result.json", "format", true, number{Const: "dumpResultFormat", Current: 1}},
 	{"service", "service/stackremove_record.go", "removals/<stack>.json", "format", true, number{Const: "removalFormat", Current: 1}},
 	{"backuprun", "host/backuprun/dumps.go", "/var/lib/qhost-backup/dumps (host service)", "format", true, number{Const: "DumpsFormat", Current: 1}},
+	{"stackarchive", "stackarchive/read.go", "<file>.tar.age (manifest.json, its first entry)", "format", true, number{Const: "manifestFormat", Current: 1}},
 	{"eventdrop", "eventdrop/eventdrop.go", "/var/spool/qhost-events/<instance>/<time>-<id>.json", "schema", true, number{Const: "fileSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestAnEventOfFormat1IsRead"}}},
 }
 
@@ -99,6 +100,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"backup/purge.go", "deletes the backups of a removed stack and writes nothing"},
 	{"host/backuptarget/archive_export.go", "a tar or zip archive the tool writes, put once under a new name the admin chooses; qhost never reads it back as state"},
 	{"host/backuptarget/archive_unpack.go", "the entries of a tar or zip archive, unpacked as they are into a private folder for a restore"},
+	{"stackarchive/write.go", "the archive of a stack: it reads folders through nofollow and writes into a file its caller opened; read.go holds the number of the manifest"},
 	{"dbdump/store.go", "the dump files of the databases, in the formats of their tools, and the result file, whose number service/dumps.go puts into the bytes it hands over"},
 	{"dbdump/drop.go", "deletes the dumps of a removed stack and writes nothing"},
 	{"backupforeign/foreign.go", "none: it opens folders through nofollow to read the configuration of other backup tools and writes nothing"},

@@ -105,6 +105,8 @@ func (m *Model) detailOpener(id kittui.ActionID) func() tea.Cmd {
 		return m.openDataDirForm
 	case actOpenPort:
 		return m.openStackPortForm
+	case actStackExport:
+		return m.openStackExport
 	case actRemoveSettings:
 		return m.openRemoveSettings
 	case actFiles:
@@ -371,6 +373,7 @@ func (m *Model) detailHints() []kittui.Hint {
 			hints = append(hints, kittui.Hint{Action: actGrantRemove, Label: textKeyGrantRemove, Priority: 4})
 		}
 	}
-	hints = append(hints, kittui.Hint{Action: actMoveCheck, Label: textKeyMoveCheck, Priority: 4})
+	hints = append(hints, kittui.Hint{Action: actMoveCheck, Label: textKeyMoveCheck, Priority: 4},
+		kittui.Hint{Action: actStackExport, Label: textKeyStackExport, Priority: 4})
 	return append(hints, m.networkHints()...)
 }

@@ -143,6 +143,10 @@ var entries = []Entry{
 	deployCmd("backup.dumps.last", ClassRead, ScopeDeploy, "Read how each stack has its data saved consistently (dump by image, command, short stop or files) and what the last run of the dumps did for it, without dump contents.", none, "backup dumps"),
 	deployCmd("backup.restore.parts", ClassRead, ScopeDeploy, "Read what the restore of a stack from the regular backup puts back: "+
 		"its data folders, its own volumes with their folders and its database containers by kind.", stackArg),
+	deployCmd("stack.export.prepare", ClassChange, ScopeStack, "Stop a stack and dump its databases for an encrypted archive that moves it to another host; only root runs it, through the action stack.export.",
+		object([]string{"stack", "file"}, props{"stack": str(), "file": str(), "keep_running": boolean(), "check_only": boolean()})),
+	deployCmd("stack.export.finish", ClassChange, ScopeStack, "End the export of a stack: remove its dumps and, after a failure, start the stack again; only root runs it.",
+		object([]string{"stack"}, props{"stack": str(), "start": boolean(), "commit": str(), "keep_running": boolean()})),
 	deployCmd("backup.dump.load", ClassChange, ScopeDeploy, "Load the dump a restore of a stack left in the state folder into its database "+
 		"container, which is started first when it does not run; root runs it during the restore.",
 		object([]string{"stack", "service"}, props{"stack": str(), "service": str()})),

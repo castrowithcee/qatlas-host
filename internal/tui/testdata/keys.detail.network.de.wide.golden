@@ -36,11 +36,11 @@
 │     - faster start║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen   ║                   │
 │     - fixes the up║                                  anderen Host mitnimmt und was ihn aufhält.  ║                   │
 │   1.4.3  2026-10-2║                                  Das liest nur.                              ║                   │
-│     Fixes a crash ║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des   ║                   │
-│   mehr unter https║                                  Bildschirms.                                ║                   │
-╰───────────────────║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des    ║───────────────────╯
-╭─ Geheimnisse ─────║                                  Bildschirms.                                ║───────────────────╮
-│ API_SIGNING_KEY   ║ 1-17 von 31                                                                  ║                   │
+│     Fixes a crash ║   Q          Export              Schreibt den Stack in eine neue             ║                   │
+│   mehr unter https║                                  verschlüsselte Datei, um ihn auf einen      ║                   │
+╰───────────────────║                                  anderen Host zu ziehen: fragt nach der      ║───────────────────╯
+╭─ Geheimnisse ─────║                                  Datei, prüft den Stack, zeigt einmal eine   ║───────────────────╮
+│ API_SIGNING_KEY   ║ 1-15 von 32                                                                  ║                   │
 │ DB_PASSWORD       ║                                                                              ║                   │
 ╰───────────────────║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║───────────────────╯
 ╭─ Webhooks ────────╚══════════════════════════════════════════════════════════════════════════════╝───────────────────╮
