@@ -22,19 +22,28 @@ const (
 // until the program calls UseSystemAdminGroup, so tests do not depend on the system they run on.
 var GroupAdmin = "sudo"
 
-// AdminGroupFor returns the admin group of the system that an os-release file describes: wheel when its ID or
-// ID_LIKE names RHEL, Fedora or CentOS (so Rocky Linux and AlmaLinux too), else sudo.
+// AdminGroupFor returns the admin group of the system that an os-release file describes: wheel on the RHEL family,
+// else sudo.
 func AdminGroupFor(osRelease string) string {
+	if RHELFamily(osRelease) {
+		return "wheel"
+	}
+	return "sudo"
+}
+
+// RHELFamily reports whether the ID or ID_LIKE of an os-release file names RHEL, Fedora or CentOS, so Rocky Linux and
+// AlmaLinux too.
+func RHELFamily(osRelease string) bool {
 	for _, line := range strings.Split(osRelease, "\n") {
 		if k, v, ok := strings.Cut(line, "="); ok && (k == "ID" || k == "ID_LIKE") {
 			for _, w := range strings.Fields(strings.ToLower(strings.Trim(strings.TrimSpace(v), `"'`))) {
 				if w == "rhel" || w == "fedora" || w == "centos" {
-					return "wheel"
+					return true
 				}
 			}
 		}
 	}
-	return "sudo"
+	return false
 }
 
 // UseSystemAdminGroup sets GroupAdmin from /etc/os-release and returns it. A host without that file keeps sudo.

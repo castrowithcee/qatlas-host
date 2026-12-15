@@ -46,6 +46,9 @@ type Recipe struct {
 	Summary Text
 	// Settings are the fields of the form of the recipe, in the kinds of the kit.
 	Settings []Setting
+	// Together, when set, checks the values against each other, after each passed its own check and the defaults are
+	// filled in. Its error text must not hold a value.
+	Together func(map[string]string) error
 	// Others are package sets of other builds of the same tool, for example the distribution's own package, or the
 	// core of Packages without its plugins (a set may share packages with Packages). A host that has all packages
 	// of one set, and not all of Packages, has the tool: it is Foreign, and qhost takes it over without replacing

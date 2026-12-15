@@ -20,18 +20,18 @@ func fail2banFiles(t *testing.T, backend string, values map[string]string) strin
 		t.Fatal(err)
 	}
 	files, err := rec.Files(backend, checked)
-	if err != nil || len(files) != 1 || files[0].Path != "/etc/fail2ban/jail.d/qhost.local" {
+	if err != nil || len(files) != 2 || files[0].Path != "/etc/fail2ban/jail.d/qhost.local" || files[1].Path != "/etc/fail2ban/fail2ban.d/qhost.local" {
 		t.Fatalf("%v %v", files, err)
 	}
-	return string(files[0].Content)
+	return string(files[1].Content) + string(files[0].Content)
 }
 
 // The template does not depend on the system: apt (Debian 12, Ubuntu) and dnf (RHEL family) get the same file.
 func TestFail2banRendersTheSameFileOnEverySystem(t *testing.T) {
 	want := "[sshd]\nenabled = true\nbanaction = nftables-multiport\nbackend = systemd\n" +
-		"bantime = 10m\nfindtime = 10m\nmaxretry = 5\nignoreip = 127.0.0.1/8 ::1\n"
+		"bantime = 10m\nbantime.increment = true\nbantime.factor = 1\nbantime.maxtime = 1w\nfindtime = 10m\nmaxretry = 5\nignoreip = 127.0.0.1/8 ::1\n"
 	for _, backend := range []string{"apt", "dnf"} {
-		if got := fail2banFiles(t, backend, nil); !strings.HasSuffix(got, want) {
+		if got := fail2banFiles(t, backend, nil); !strings.HasSuffix(got, want) || !strings.Contains(got, "\n[Definition]\ndbpurgeage = 2w\n") {
 			t.Errorf("%s: %q", backend, got)
 		}
 	}
@@ -40,8 +40,10 @@ func TestFail2banRendersTheSameFileOnEverySystem(t *testing.T) {
 func TestFail2banRendersTheSettings(t *testing.T) {
 	got := fail2banFiles(t, "apt", map[string]string{
 		"sshd": "off", "bantime": "1d", "findtime": "300", "maxretry": "3", "ignoreip": "192.0.2.10, 198.51.100.0/24 2001:db8::/32",
+		"increment": "off", "factor": "3", "maxtime": "2d", "memory": "30d",
 	})
 	for _, want := range []string{"enabled = false\n", "bantime = 1d\n", "findtime = 300\n", "maxretry = 3\n",
+		"bantime.increment = false\n", "bantime.factor = 3\n", "bantime.maxtime = 2d\n", "dbpurgeage = 30d\n",
 		"ignoreip = 127.0.0.1/8 ::1 192.0.2.10, 198.51.100.0/24 2001:db8::/32\n"} {
 		if !strings.Contains(got, want) {
 			t.Errorf("missing %q in %q", want, got)
@@ -62,11 +64,12 @@ func TestFail2banInstallsItsPackagesAndService(t *testing.T) {
 func TestFail2banRefusesValuesThatCouldInjectOptions(t *testing.T) {
 	rec := Fail2ban()
 	for key, bad := range map[string][]string{
-		"bantime":  {"10m\nbanaction = x", "-1", "0", "10 m", "10x", "1d2h", "", "9999999999", "10m;", "abc"},
+		"bantime":  {"91d", "13w", "10m\nbanaction = x", "-1", "0", "10 m", "10x", "1d2h", "", "9999999999", "10m;", "abc"},
 		"findtime": {"10m\n[sshd]", "-5", "m", "1.5h"},
 		"maxretry": {"0", "-1", "5\nenabled = false", "five", "10000", "1e3"},
 		"ignoreip": {"192.0.2.1\nignoreip = ", "example.com", "192.0.2.0/33", "fe80::1%eth0", "192.0.2.1;x", "192.0.2.1 # c",
 			"192.0.2.256", "/24", ",", "192.0.2.1\tx", strings.Repeat("192.0.2.1 ", 65)},
+		"factor": {"0", "11", "1.5", "2\nx", "__import__('os')"}, "maxtime": {"91d", "-1", "999999999w"}, "memory": {"181d", "0"},
 		"sshd": {"true", "on\nx", "ON"},
 	} {
 		for _, v := range bad {
@@ -79,7 +82,7 @@ func TestFail2banRefusesValuesThatCouldInjectOptions(t *testing.T) {
 		}
 	}
 	for key, good := range map[string][]string{
-		"bantime": {"10m", "3600", "1w", "30s"}, "findtime": {"1h"}, "maxretry": {"1", "9999"},
+		"bantime": {"10m", "3600", "1w", "30s"}, "factor": {"1", "10"}, "maxtime": {"1h", "2w"}, "memory": {"1w", "180d"}, "findtime": {"1h"}, "maxretry": {"1", "9999"},
 		"ignoreip": {"192.0.2.1", "192.0.2.0/24", "2001:db8::1", "2001:db8::/32", "192.0.2.1,198.51.100.7 2001:db8::/48"},
 	} {
 		for _, v := range good {

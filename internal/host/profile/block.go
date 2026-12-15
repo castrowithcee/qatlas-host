@@ -4,6 +4,8 @@ import (
 	"context"
 
 	"go.yaml.in/yaml/v3"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
 // Block is the contract of a building block of a profile. Every block validates its entry from the text alone.
@@ -23,17 +25,28 @@ type Step struct {
 }
 
 // Planner is the part of the contract that reads the host and plans: Read returns the actual state of what the
-// block governs, Compare names where it differs from the wanted entry, and Plan turns those differences into
-// steps of registered actions. Read needs no root where the host allows it; nothing here changes the host.
+// block governs, Compare names where it differs from the wanted entry, and Plan turns the difference into steps of
+// registered actions. Plan gets the state that was read, since a step can depend on it, and returns no step for a
+// difference that qhost has no action for. Read needs no root where the host allows it; nothing here changes the host.
 type Planner interface {
 	Block
-	Read(ctx context.Context) (any, error)
+	Read(ctx context.Context, e Env) (any, error)
 	Compare(want *yaml.Node, have any) []string
-	Plan(want *yaml.Node, differences []string) ([]Step, error)
+	Plan(ctx context.Context, e Env, want *yaml.Node, have any) ([]Step, error)
 }
 
-// blocks lists the building blocks, in the order of the template. None implements Planner yet: reading the host
-// without root and the actions that apply them are still missing for each.
+// Env is the access of the blocks to the host. The package profilehost builds the one of the real host; tests pass
+// an invented one.
+type Env struct {
+	// Updates reads the automatic updates, without root.
+	Updates func(ctx context.Context) (pkgmgr.AutoUpdates, error)
+	// SetUpUpdates returns the step that sets the automatic updates up on a host in the given state, at the place of
+	// the updates in the schedule.
+	SetUpUpdates func(ctx context.Context, have pkgmgr.AutoUpdates) (Step, error)
+}
+
+// blocks lists the building blocks, in the order of the template. Only updates implements Planner; for the others
+// reading the host and the actions that apply them are still missing.
 var blocks = []Block{adminBlock{}, sshBlock{}, firewallBlock{}, updatesBlock{}, recipesBlock{}, areasBlock{}}
 
 // BlockNames returns the names of the building blocks of the current format.
