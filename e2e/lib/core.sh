@@ -13,6 +13,14 @@ as_user() {
 	docker exec -i -u "$user" "${host:-}" sh -c "$*" </dev/null
 }
 
+# mcp_call lets the test user $1 call the tool $2 of qhost mcp with the JSON arguments $3 in a session of its own and
+# prints the JSON answer of the server.
+mcp_call() {
+	jq -nc --arg tool "$2" --argjson args "$3" '{jsonrpc: "2.0", id: 1, method: "tools/call", params: {name: $tool, arguments: $args,
+		_meta: {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {}}}}' |
+		docker exec -i -u "$1" "${host:-}" qhost mcp 2>/dev/null
+}
+
 # host_arch prints the architecture of the host as Go and the release targets name it.
 host_arch() {
 	case $(docker exec "${host:-}" uname -m) in

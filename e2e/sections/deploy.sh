@@ -264,6 +264,23 @@ scenario_read_access() {
 	log 'scenario: the deploy channel served root and the administrator; e2e-viewer (group qhost, no sudo) was refused as reserved for administrators and e2e-outsider (no group) was turned away at the channel'
 }
 
+# scenario_mcp proves that an agent of an administrator reads over MCP without sudo: qhost mcp check shows the access,
+# functions_invoke answers the stacks of the host, a change is refused with its way, and the action log of the deploy
+# service names the origin mcp.
+scenario_mcp() {
+	step 'an administrator reads the stacks over qhost mcp without sudo'
+	out=$(as_admin 'qhost --output json mcp check 2>&1') || fail "qhost mcp check failed: $out"
+	printf '%s' "$out" | jq -e '.host_service == "ok" and .deploy_service == "ok"' >/dev/null || fail "qhost mcp check shows no access: $out"
+	out=$(mcp_call "$admin" functions_invoke '{"name": "stacks.list"}') || fail "qhost mcp failed: $out"
+	printf '%s' "$out" | jq -e '.result.isError == false and (.result.content[0].text | fromjson | .untrusted and ([.result.stacks[].name] | index("demo-stack")))' >/dev/null ||
+		fail "functions_invoke does not answer the stacks of the host: $out"
+	out=$(mcp_call "$admin" functions_invoke '{"name": "stack.restart", "arguments": {"stack": "demo-stack"}}') || fail "qhost mcp failed: $out"
+	printf '%s' "$out" | jq -e '.result.isError and .result.structuredContent.code == "not-executable"' >/dev/null || fail "functions_invoke did not refuse a change: $out"
+	out=$(as_admin 'qhost --output json audit --service deploy --limit 50 2>&1') || fail "qhost audit --service deploy failed: $out"
+	printf '%s' "$out" | jq -e 'any(.[]; .command == "stacks.list" and .origin == "mcp")' >/dev/null || fail "the action log does not name the origin mcp: $out"
+	log "scenario: $admin read the stacks over qhost mcp without sudo"
+}
+
 # scenario_proposals proves that an administrator of the group qhost submits a proposal for a stack folder without
 # sudo, sees it with list and show and withdraws it, and that the proposed folder stays untouched and unbound.
 scenario_proposals() {

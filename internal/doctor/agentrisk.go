@@ -178,15 +178,25 @@ func (e Env) sudoRules(ctx context.Context, name, self string) (sudoResult, erro
 	}
 	out, err := run(ctx, args...)
 	text := string(out)
+	// The second text is the one of sudo-rs.
+	if err != nil && (strings.Contains(text, "a password is required") || strings.Contains(text, "interactive authentication is required")) {
+		return sudoResult{}, errSudoPassword
+	}
 	if err != nil && !strings.Contains(text, "not allowed to run sudo") && !strings.Contains(text, "may not run sudo") {
 		return sudoResult{}, fmt.Errorf("sudo could not tell the rules: %w", err)
 	}
 	return parseSudo(text), nil
 }
 
-// runSudo runs sudo with the input closed, so that even without -n it could not wait for a password.
+// errSudoPassword: sudo tells its rules without a password only to an account that has a rule without one.
+var errSudoPassword = errors.New("sudo could not tell the rules: it asks for a password")
+
+// runSudo runs sudo with the input closed, so that even without -n it could not wait for a password, and in English,
+// because its output is read here.
 func runSudo(ctx context.Context, args ...string) ([]byte, error) {
-	return exec.CommandContext(ctx, "sudo", args...).CombinedOutput()
+	cmd := exec.CommandContext(ctx, "sudo", args...)
+	cmd.Env = append(os.Environ(), "LC_ALL=C")
+	return cmd.CombinedOutput()
 }
 
 type sudoResult struct {
