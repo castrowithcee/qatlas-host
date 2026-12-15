@@ -58,16 +58,18 @@ func (h Host) planDropIns(plan *Plan, reload *bool, exists func(string) (bool, e
 	return h.planBackups(plan, reload, exists, file)
 }
 
-// planStations adds the removal of the files of the control stations: the rule of their channel goes first, so the
-// directory is not made again at boot, then the directory, the home with the keys of the stations and the link of
-// the login shell. The accounts follow in planAccounts.
+// planStations adds the removal of the files of the control stations: for each account the rule of its channel goes
+// first, so the directory is not made again at boot, then the directory and the home with the keys of the stations,
+// and last the link of the login shell. The accounts follow in planAccounts.
 func (h Host) planStations(plan *Plan, exists func(string) (bool, error), file func(string) error) error {
-	if err := file(control.StationTmpfilesConf); err != nil {
-		return err
-	}
-	for _, d := range []string{control.StationEndpoint().Dir, control.StationHome} {
-		if err := h.dir(plan, d, "rm -r "+d, exists); err != nil {
+	for _, a := range control.StationAccounts() {
+		if err := file(a.TmpfilesConf()); err != nil {
 			return err
+		}
+		for _, d := range stationDirs(a) {
+			if err := h.dir(plan, d, "rm -r "+d, exists); err != nil {
+				return err
+			}
 		}
 	}
 	switch info, err := os.Lstat(h.path(control.StationShell)); {
@@ -81,6 +83,9 @@ func (h Host) planStations(plan *Plan, exists func(string) (bool, error), file f
 	plan.Steps = append(plan.Steps, Step{Command: "rm " + control.StationShell, do: func(context.Context) error { return h.removeLink(control.StationShell) }})
 	return nil
 }
+
+// stationDirs are the folders of an account of the control stations that go with everything in them.
+func stationDirs(a control.StationAccount) []string { return []string{a.Endpoint().Dir, a.Home()} }
 
 // removeLink deletes the symbolic link at the host path p; anything else stays.
 func (h Host) removeLink(p string) error {

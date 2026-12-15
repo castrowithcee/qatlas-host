@@ -19,7 +19,7 @@ Auf der Leitstelle öffnet {pair} ein verdecktes Feld. Füge dort das Token ein.
 Im Hintergrund:
 
 - Das Token enthält Adresse, SSH-Port, Typ und Fingerabdruck des Host-Schlüssels, Kennung, Rolle, Endzeit und einen privaten Einmal-Schlüssel.
-- Der Host trägt nur den öffentlichen Teil dieses Schlüssels in die Schlüsseldatei des Kontos qhost-control ein, mit der Endzeit, die SSH durchsetzt, und einem Befehl, der nur einen dauerhaften Schlüssel anmelden kann.
+- Der Host trägt nur den öffentlichen Teil dieses Schlüssels in die Schlüsseldatei des Kontos der Rolle ein, qhost-control für lesen oder qhost-control-propose für anfragen, mit der Endzeit, die SSH durchsetzt, und einem Befehl, der nur einen dauerhaften Schlüssel anmelden kann.
 - Die Leitstelle verbindet sich damit und nimmt nur einen Host mit genau dem Fingerabdruck aus dem Token an. Weicht er ab, bricht sie ab, bevor sie etwas sendet.
 - Dann sendet sie den öffentlichen Teil ihres eigenen dauerhaften Schlüssels. Der Host ersetzt die Einmal-Zeile durch die Zeile der Leitstelle. Das Token gilt nicht mehr.
 - Das Token wird nirgends gespeichert und steht in keinem Protokoll. Ein verlorenes oder abgelaufenes Token ersetzt ein neues. Der Reiter Änderungen nimmt eine Einladung zurück.

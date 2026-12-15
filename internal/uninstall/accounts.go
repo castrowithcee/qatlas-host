@@ -6,10 +6,12 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
@@ -21,12 +23,16 @@ var (
 
 // planAccounts adds the removal of the accounts: with purge the users and groups of both services and of the
 // receiver, otherwise only qhost-deploy, because the deploy service runs as root, so a user and group of an
-// earlier setup have no use left. The account of the control stations goes always: without the program its login
-// shell has nothing to run, and nothing else uses it.
+// earlier setup have no use left. The accounts of the control stations go always: without the program their login
+// shell has nothing to run, and nothing else uses them.
 func (h Host) planAccounts(plan *Plan, purge bool) error {
-	accounts := []string{stationService, deployService}
+	var stations []string
+	for _, a := range control.StationAccounts() {
+		stations = append(stations, a.User)
+	}
+	accounts := append(slices.Clone(stations), deployService)
 	if purge {
-		accounts = []string{stationService, hookService, deployService, hostService}
+		accounts = append(slices.Clone(stations), hookService, deployService, hostService)
 	}
 	users, groups, err := h.accountNames(purge)
 	if err != nil {
@@ -36,7 +42,7 @@ func (h Host) planAccounts(plan *Plan, purge bool) error {
 		plan.Hook = true
 	}
 	for _, name := range accounts {
-		if users[name] && name == stationService {
+		if users[name] && slices.Contains(stations, name) {
 			plan.Steps = append(plan.Steps, Step{Command: "loginctl terminate-user " + name + ", then wait up to " +
 				stationEndWait.String() + " until no process of " + name + " runs",
 				do: func(ctx context.Context) error { return h.endSessions(ctx, name) }})

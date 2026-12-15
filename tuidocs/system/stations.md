@@ -13,6 +13,6 @@ A control station is another machine that may ask this host read-only questions 
 - {new} invites a station: it makes a token for the other machine. {pair} pairs this host with another one by a token. Both are explained on the page Pairing. {rekeystation} replaces the key of this host as a control station on every coupled host without pairing again, also explained there.
 - {reload} reads the list again.
 
-Removing deletes the line of the station from the key file of the account qhost-control. Its key is not accepted any more and a session that is open ends. The Changes tab lists the change and takes it back.
+Removing deletes the line of the station from the key file of its account, qhost-control for the role read or qhost-control-propose for the role propose. Its key is not accepted any more and a session that is open ends. The Changes tab lists the change and takes it back.
 
 Details: `qhost help host-tui`, `qhost control --help`.

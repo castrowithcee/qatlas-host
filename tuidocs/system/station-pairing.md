@@ -21,7 +21,7 @@ On the control station, {pair} opens a hidden field. Paste the token there. The 
 In the background:
 
 - The token holds the address, the SSH port, the type and fingerprint of the host key, the id, the role, the end time and a single-use private key.
-- The host adds only the public half of that key to the key file of the account qhost-control, with the end time, which SSH enforces, and a command that can do nothing but register one permanent key.
+- The host adds only the public half of that key to the key file of the account of the role, qhost-control for read or qhost-control-propose for propose, with the end time, which SSH enforces, and a command that can do nothing but register one permanent key.
 - The control station connects with it and accepts only a host with exactly the key fingerprint of the token. If it differs, it stops before it sends anything.
 - It then sends the public half of its own permanent key. The host replaces the single-use line by the line of the station. The token no longer works.
 - The token is kept nowhere and appears in no log. A token that was lost or has ended is replaced by a new one. The Changes tab takes an invitation back.

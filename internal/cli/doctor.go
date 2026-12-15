@@ -234,12 +234,12 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  owners         an owner or group without an account at /etc/qhost-*, /var/lib/qhost-* and /run/qhost-* is\n" +
 	"                 an error, since the services read them as root and a later account would inherit the number\n" +
 	"  SELinux        only where SELinux is active, else no finding: an info finding shows its mode (enforcing or\n" +
-	"                 permissive); each qhost path that needs an SELinux label, today the folder\n" +
-	"                 /var/lib/qhost-control/.ssh with the keys of the control stations that sshd reads (type\n" +
-	"                 ssh_home_t), has its permanent rule in the local file contexts and carries the type in the whole\n" +
-	"                 folder. Another type is an error under enforcing and a warning under permissive, a missing rule\n" +
-	"                 alone a warning, since a relabel of the file system would take the type away. Where a deploy\n" +
-	"                 service or instance is set up, the policy module qhost is installed as this release has it (an\n" +
+	"                 permissive); each qhost path that needs an SELinux label, today the folders\n" +
+	"                 /var/lib/qhost-control/.ssh and /var/lib/qhost-control-propose/.ssh with the keys of the\n" +
+	"                 control stations that sshd reads (type ssh_home_t), has its permanent rule in the local file\n" +
+	"                 contexts and carries the type in the whole folder. Another type is an error under enforcing and a\n" +
+	"                 warning under permissive, a missing rule alone a warning, since a relabel of the file system\n" +
+	"                 would take the type away. Where a deploy service or instance is set up, the policy module qhost is installed as this release has it (an\n" +
 	"                 error under enforcing, a warning under permissive; unchecked without root)\n" +
 	"  access         a warning for each administrator account (in qhost and the admin group) that may run every command as root\n" +
 	"                 with sudo without a password or is in the group docker; a rule without a password for some\n" +

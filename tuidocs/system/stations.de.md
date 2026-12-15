@@ -11,6 +11,6 @@ Eine Leitstelle ist ein anderer Rechner, der diesem Host über SSH nur lesende F
 - {new} lädt eine Leitstelle ein: Es erzeugt ein Token für die andere Maschine. {pair} koppelt diesen Host per Token mit einem anderen. Beides steht auf der Seite Koppeln. {rekeystation} ersetzt den Schlüssel dieses Hosts als Leitstelle auf jedem gekoppelten Host, ohne neu zu koppeln, ebenfalls dort erklärt.
 - {reload} liest die Liste neu.
 
-Das Entfernen löscht die Zeile der Leitstelle aus der Schlüsseldatei des Kontos qhost-control. Ihr Schlüssel wird nicht mehr angenommen und eine offene Sitzung endet. Der Reiter Änderungen listet die Änderung und nimmt sie zurück.
+Das Entfernen löscht die Zeile der Leitstelle aus der Schlüsseldatei ihres Kontos, qhost-control für die Rolle lesen oder qhost-control-propose für die Rolle anfragen. Ihr Schlüssel wird nicht mehr angenommen und eine offene Sitzung endet. Der Reiter Änderungen listet die Änderung und nimmt sie zurück.
 
 Details: `qhost help host-tui`, `qhost control --help`.
