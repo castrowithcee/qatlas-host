@@ -132,6 +132,7 @@ var keyNotes = []keyNote{
 	{actNetJoin, "Lets a service of the stack join its network with the reverse proxy, after asking.", "Lässt einen Dienst des Stacks seinem Netz mit dem Reverse-Proxy beitreten, nach Rückfrage."},
 	{actNetLeave, "Ends the join at once and disconnects the running containers from the network, after asking.", "Beendet den Beitritt sofort und trennt die laufenden Container vom Netz, nach Rückfrage."},
 	{actNetAdopt, "Keeps a join of the compose file as the file of qhost as well, after asking.", "Hält einen Beitritt der Compose-Datei zusätzlich als Datei von qhost, nach Rückfrage."},
+	{actMoveCheck, "Shows what moving the stack to another host takes along and what stops it. It only reads.", "Zeigt, was der Umzug des Stacks auf einen anderen Host mitnimmt und was ihn aufhält. Das liest nur."},
 	{actMoveUp, "Moves the chosen entry one place up.", "Verschiebt den gewählten Eintrag um eine Stelle nach oben."},
 	{actMoveDown, "Moves the chosen entry one place down.", "Verschiebt den gewählten Eintrag um eine Stelle nach unten."},
 	{actSetupDeploy, "Sets up the deploy service that rolls out the stacks.", "Richtet den Deploy-Dienst ein, der die Stacks ausrollt."},

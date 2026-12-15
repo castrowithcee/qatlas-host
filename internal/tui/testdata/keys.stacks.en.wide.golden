@@ -34,7 +34,7 @@
                     ║   ctrl+r     restart           Restarts all containers of the stack.         ║                    
                     ║   g          resume            Takes the stack back into regular updates     ║                    
                     ║                                after a failed one.                           ║                    
-                    ║   X          remove stack      Removes the stack for good after you typed    ║                    
+                    ║   Z          remove stack      Removes the stack for good after you typed    ║                    
                     ║                                its name: containers, volumes, folder, data,  ║                    
                     ║                                secrets, routes and webhooks. Runs and the    ║                    
                     ║                                Git history stay.                             ║                    

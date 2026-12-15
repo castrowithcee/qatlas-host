@@ -46,7 +46,7 @@ func (m *Model) commands() []kittui.Command {
 var goActions = map[kittui.ActionID]bool{
 	actMenu: true, actDoctor: true, actContainerLogs: true, actServiceLog: true, actStackDetail: true, actFiles: true,
 	actChanges: true, actHistory: true, actShowCommit: true, actRights: true, actBackup: true, actCompose: true,
-	actCheckForm: true,
+	actCheckForm: true, actMoveCheck: true,
 }
 
 func commandKind(id kittui.ActionID) kittui.CommandKind {

@@ -297,6 +297,7 @@ func (m *Model) summaryLines(r stackRow, width int) []string {
 	}
 	if failure != nil {
 		out = append(out, row(failLabel, kittui.StyleFail, m.failureText(*failure)))
+		out = append(out, m.failureCauseLines(*failure, row)...)
 	}
 	if repair != nil {
 		style, text := m.repairText(*repair)
@@ -334,30 +335,6 @@ func (m *Model) repairText(r control.RepairInfo) (kittui.TextStyle, string) {
 		return kittui.StyleWarn, t.Lookup(textRepairNext, r.Attempts, r.Max, r.Next.In(m.loc).Format(lastRunLayout))
 	}
 	return kittui.StyleWarn, t.Lookup(textRepairAttempts, r.Attempts, r.Max)
-}
-
-// failureOf is the container failure the status reports for a stack, nil when it reports none.
-func (m *Model) failureOf(engine, stack string) *control.FailureInfo {
-	for i, st := range m.snap.status.Engine.Stacks {
-		if st.Name == stack && inEngine(st.Engine, engine) && primary(m.snap.status.Engine.Stacks, i) {
-			return st.Failure
-		}
-	}
-	return nil
-}
-
-// failureText is the kind, container and start of a failure as one line; the kind falls back to the raw word.
-func (m *Model) failureText(f control.FailureInfo) string {
-	t := m.text
-	kind := f.Kind
-	if id, ok := failureKinds[f.Kind]; ok {
-		kind = t.Lookup(id)
-	}
-	container := f.Container
-	if container == "" {
-		container = t.Lookup(textNoValue)
-	}
-	return t.Lookup(textFailureLine, kind, container, f.Since.In(m.loc).Format(lastRunLayout))
 }
 
 // versionItem is one image version variable of a stack.

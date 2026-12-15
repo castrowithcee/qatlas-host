@@ -150,6 +150,7 @@ var entries = []Entry{
 		object([]string{"stack", "id", "confirm"}, props{"stack": str(), "id": str(), "confirm": boolean()}), "stack backup restore"),
 	deployCmd("stack.size.get", ClassRead, ScopeStack, "Read the last measured sizes of the data, volumes and images of one stack or all stacks.",
 		object(nil, props{"stack": str()}), "stack size"),
+	deployCmd("stack.move-check", ClassRead, ScopeStack, "Report what the move of a stack to another host takes along, what blocks it and what it warns of; changes nothing.", stackArg, "stack move-check"),
 	deployCmd("stack.size.measure", ClassRead, ScopeStack, "Measure the data, volumes and images of a stack now and keep the result.", stackArg, "stack size"),
 	deployCmd("secret.set", ClassChange, ScopeStack, "Write a secret of a stack.",
 		object([]string{"stack", "key", "value"}, props{"stack": str(), "key": str(), "value": str()}), "stack secret set"),

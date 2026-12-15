@@ -31,16 +31,16 @@
 ╰───────────────────║                                  stack.                                      ║───────────────────╯
 ╭─ Secrets ─────────║   z          grant               Allows a user to run an action on the       ║───────────────────╮
 │ API_SIGNING_KEY   ║                                  stack.                                      ║                   │
-│ DB_PASSWORD       ║   tab        next field          Moves the focus to the next part of the     ║                   │
+│ DB_PASSWORD       ║   X          move check          Shows what moving the stack to another host ║                   │
+╰───────────────────║                                  takes along and what stops it. It only      ║───────────────────╯
+╭─ Webhooks ────────║                                  reads.                                      ║───────────────────╮
+│ No webhook receive║   tab        next field          Moves the focus to the next part of the     ║                   │
 ╰───────────────────║                                  screen.                                     ║───────────────────╯
-╭─ Webhooks ────────║   shift+tab  previous field      Moves the focus to the previous part of the ║───────────────────╮
-│ No webhook receive║                                  screen.                                     ║                   │
-╰───────────────────║   M          take versions of …  Takes the versions of another stack over    ║───────────────────╯
-╭─ Grants ──────────║                                  into this one.                              ║───────────────────╮
-│ A grant applies to║   X          remove stack        Removes the stack for good after you typed  ║                   │
-│ No grants for this║                                  its name: containers, volumes, folder,      ║                   │
-╰───────────────────║                                  data, secrets, routes and webhooks. Runs    ║───────────────────╯
-╭─ Backups ─────────║ 1-17 of 28                                                                   ║───────────────────╮
+╭─ Grants ──────────║   shift+tab  previous field      Moves the focus to the previous part of the ║───────────────────╮
+│ A grant applies to║                                  screen.                                     ║                   │
+│ No grants for this║   M          take versions of …  Takes the versions of another stack over    ║                   │
+╰───────────────────║                                  into this one.                              ║───────────────────╯
+╭─ Backups ─────────║ 1-18 of 29                                                                   ║───────────────────╮
 │ 20261030T140100Z-0║                                                                              ║                   │
 │   10-30 14:01  12.║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │ 20261023T031000Z-4╚══════════════════════════════════════════════════════════════════════════════╝                   │

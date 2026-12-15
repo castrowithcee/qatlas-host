@@ -89,6 +89,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actNetJoin:        {onDetail},
 	actNetLeave:       {onDetail},
 	actNetAdopt:       {onDetail},
+	actMoveCheck:      {onDetail},
 	actPromote:        {onDetail},
 	actMajor:          {onDetail},
 	actDataDirs:       {onDetail},

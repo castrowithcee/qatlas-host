@@ -33,14 +33,14 @@
 │ API_SIGNING_KEY   ║                                  wieder her.                                 ║                   │
 │ DB_PASSWORD       ║   z          freigeben           Erlaubt einem Benutzer, eine Aktion auf dem ║                   │
 ╰───────────────────║                                  Stack auszuführen.                          ║───────────────────╯
-╭─ Webhooks ────────║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des   ║───────────────────╮
-│ Kein Webhook-Empfä║                                  Bildschirms.                                ║                   │
-╰───────────────────║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des    ║───────────────────╯
-╭─ Freigaben ───────║                                  Bildschirms.                                ║───────────────────╮
-│ Eine Freigabe gilt║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║                   │
-│ Keine Freigaben fü║                                  Stacks in diesen.                           ║                   │
-╰───────────────────║   X          Stack entfernen     Entfernt den Stack endgültig, nachdem du    ║───────────────────╯
-╭─ Backups ─────────║ 1-17 von 28                                                                  ║───────────────────╮
+╭─ Webhooks ────────║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen   ║───────────────────╮
+│ Kein Webhook-Empfä║                                  anderen Host mitnimmt und was ihn aufhält.  ║                   │
+╰───────────────────║                                  Das liest nur.                              ║───────────────────╯
+╭─ Freigaben ───────║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des   ║───────────────────╮
+│ Eine Freigabe gilt║                                  Bildschirms.                                ║                   │
+│ Keine Freigaben fü║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des    ║                   │
+╰───────────────────║                                  Bildschirms.                                ║───────────────────╯
+╭─ Backups ─────────║ 1-17 von 29                                                                  ║───────────────────╮
 │ 20261030T140100Z-0║                                                                              ║                   │
 │   10-30 14:01  12.║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                   │
 │ 20261023T031000Z-4╚══════════════════════════════════════════════════════════════════════════════╝                   │

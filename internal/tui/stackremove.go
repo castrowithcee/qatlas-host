@@ -17,7 +17,7 @@ import (
 // command works out the routes, webhooks and ports of the host, which the deploy service does not know, so every
 // step goes through it, as root or through sudo.
 
-// actStackRemove starts removing the marked stack. r, d and e are taken on its pages, so it is X.
+// actStackRemove starts removing the marked stack. r, d and e are taken on its pages, and X checks a move, so it is Z.
 const actStackRemove kittui.ActionID = "stackremove"
 
 // formStackRemove asks for the name of the stack and for the ports to close.
@@ -26,7 +26,7 @@ const formStackRemove formKind = 970
 const opStackRemove = opReturn
 
 func stackRemoveKeys() []kittui.Action {
-	return []kittui.Action{act(actStackRemove, kittui.LevelLetter, textKeyStackRemove, "X")}
+	return []kittui.Action{act(actStackRemove, kittui.LevelLetter, textKeyStackRemove, "Z")}
 }
 
 // stackRemovePort is a port of the stack that the firewall has open.

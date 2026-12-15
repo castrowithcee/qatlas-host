@@ -64,7 +64,7 @@ var stores = []store{
 	{"areas", "areas/areas.go", "/etc/qhost/areas.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 	{"schedule", "schedule/file.go", "/etc/qhost/schedule.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 	{"backup", "backup/hostswitch.go", "/etc/qhost-deploy/backup.json", "schema", true, number{Const: "hostSchema", Current: 1}},
-	{"engine", "engine/engine.go", "deploy/state.json", "schema", false, number{Const: "stateSchema", Current: 4, Older: []int{1, 2, 3}, Tests: map[int]string{1: "TestStateInFormat1IsReadAndKept", 2: "TestStateInFormat2IsReadAndKept", 3: "TestStateInFormat3IsReadAndKept"}}},
+	{"engine", "engine/engine.go", "deploy/state.json", "schema", false, number{Const: "stateSchema", Current: 5, Older: []int{1, 2, 3, 4}, Tests: map[int]string{1: "TestStateInFormat1IsReadAndKept", 2: "TestStateInFormat2IsReadAndKept", 3: "TestStateInFormat3IsReadAndKept", 4: "TestStateInFormat4IsReadAndKept"}}},
 	{"engine", "engine/runlog.go", "deploy/runs/<run>.log (first line)", "schema", true, number{Const: "runLogSchema", Current: 1}},
 	{"hookservice", "hookservice/config.go", "/etc/qhost-hook/config.json", "version", false, number{Const: "ConfigVersion", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestUpdateConfigLiftsFormatOneToCurrentAndKeepsHooksWithoutTime"}}},
 	{"changelog", "changelog/cache.go", "<owner>_<repo>.json", "version", false, number{Const: "cacheVersion", Current: 3, Older: []int{2}, Tests: map[int]string{2: "TestVersion2CacheCountsAsEmptyAndIsReplaced"}}},
@@ -87,7 +87,7 @@ var stores = []store{
 	{"service", "service/dumps.go", "dumps/result.json", "format", true, number{Const: "dumpResultFormat", Current: 1}},
 	{"service", "service/stackremove_record.go", "removals/<stack>.json", "format", true, number{Const: "removalFormat", Current: 1}},
 	{"backuprun", "host/backuprun/dumps.go", "/var/lib/qhost-backup/dumps (host service)", "format", true, number{Const: "DumpsFormat", Current: 1}},
-	{"eventdrop", "eventdrop/eventdrop.go", "/var/spool/qhost-events/<instance>/<time>-<id>.json", "schema", true, number{Const: "fileSchema", Current: 1}},
+	{"eventdrop", "eventdrop/eventdrop.go", "/var/spool/qhost-events/<instance>/<time>-<id>.json", "schema", true, number{Const: "fileSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestAnEventOfFormat1IsRead"}}},
 }
 
 // exceptions are source files that write below a state folder or to the host but hold no document of this

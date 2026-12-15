@@ -98,7 +98,7 @@ func (m *Model) detailAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	return nil, false
 }
 
-// detailOpener is what a key of the detail opens: a form, or the files of the stack; nil for any other key.
+// detailOpener is what a key of the detail opens: a form, the files of the stack or the check of a move; nil for any other key.
 func (m *Model) detailOpener(id kittui.ActionID) func() tea.Cmd {
 	switch id {
 	case actDataDirs:
@@ -109,6 +109,8 @@ func (m *Model) detailOpener(id kittui.ActionID) func() tea.Cmd {
 		return m.openRemoveSettings
 	case actFiles:
 		return m.openDetailFiles
+	case actMoveCheck:
+		return m.openMoveCheck
 	}
 	return nil
 }
@@ -369,5 +371,6 @@ func (m *Model) detailHints() []kittui.Hint {
 			hints = append(hints, kittui.Hint{Action: actGrantRemove, Label: textKeyGrantRemove, Priority: 4})
 		}
 	}
+	hints = append(hints, kittui.Hint{Action: actMoveCheck, Label: textKeyMoveCheck, Priority: 4})
 	return append(hints, m.networkHints()...)
 }

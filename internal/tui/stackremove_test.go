@@ -52,7 +52,7 @@ func removeModel(t *testing.T, lang i18n.Lang, plan stackRemovePlan, result cont
 func TestStackRemoveReadsThePlanThenAsksTheNameAndThePorts(t *testing.T) {
 	result := control.StackRemoveResult{Stack: "demo-stack", Complete: true, Commit: "abcdef0123456789", Parts: []control.StackRemovePart{}}
 	m, f := removeModel(t, i18n.English, removePlan("demo-stack"), result)
-	send(m, "X")
+	send(m, "Z")
 	showsCommand(t, m, []string{"stack", "remove", "--plan", "--output", "json", "--", "demo-stack"})
 	if len(f.reqs) != 0 {
 		t.Fatalf("sudo ran before the answer: %+v", f.reqs)
@@ -86,7 +86,7 @@ func TestStackRemoveReadsThePlanThenAsksTheNameAndThePorts(t *testing.T) {
 
 func TestStackRemoveKeepsPortsOpenByDefault(t *testing.T) {
 	m, f := removeModel(t, i18n.English, removePlan("demo-stack"), control.StackRemoveResult{Stack: "demo-stack", Complete: true})
-	send(m, "X", "y", "y")
+	send(m, "Z", "y", "y")
 	send(m, typed("demo-stack")...)
 	send(m, "f2")
 	want := []string{"stack", "remove", "--confirm-stack", "demo-stack", "--fingerprint", removeFingerprint, "--output", "json", "--", "demo-stack"}
@@ -101,7 +101,7 @@ func TestStackRemoveShowsWhyItIsBlockedAndOffersNothing(t *testing.T) {
 	plan := removePlan("demo-stack")
 	plan.Blocked = []string{"a run of the stack is under way"}
 	m, f := removeModel(t, i18n.English, plan, control.StackRemoveResult{})
-	send(m, "X", "y")
+	send(m, "Z", "y")
 	contains(t, m, "cannot be removed now", "a run of the stack is under way")
 	send(m, "y", "enter")
 	if m.set.form != nil || len(commandsOf(f)) != 1 {
@@ -113,7 +113,7 @@ func TestStackRemoveNamesTheOpenPartsAndOffersTheSameWayAgain(t *testing.T) {
 	result := control.StackRemoveResult{Stack: "demo-stack", Parts: []control.StackRemovePart{
 		{Part: control.StackPartRoute, State: control.StackPartFailed, Detail: "shop.example.test: busy"}}}
 	m, f := removeModel(t, i18n.English, removePlan("demo-stack"), result)
-	send(m, "X", "y", "y")
+	send(m, "Z", "y", "y")
 	send(m, typed("demo-stack")...)
 	send(m, "f2")
 	f.runErr = errors.New("exit status 1") // the command prints the parts and fails
@@ -129,7 +129,7 @@ func TestStackRemoveNamesTheOpenPartsAndOffersTheSameWayAgain(t *testing.T) {
 func TestStackRemoveIsOfferedForARemovedStackAndRefusedForARootlessEngine(t *testing.T) {
 	m, f := removeModel(t, i18n.English, removePlan("old-tool"), control.StackRemoveResult{})
 	send(m, "down", "down")
-	send(m, "X")
+	send(m, "Z")
 	showsCommand(t, m, []string{"stack", "remove", "--plan", "--output", "json", "--", "old-tool"})
 	if len(f.reqs) != 0 {
 		t.Fatalf("ran before the answer: %+v", f.reqs)
@@ -143,7 +143,7 @@ func TestStackRemoveIsRefusedForARootlessEngine(t *testing.T) {
 	r.engine = "alice"
 	m.rows[id] = r
 	contains(t, m, "demo-stack")
-	send(m, "X")
+	send(m, "Z")
 	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(m.render(), "Only stacks of the system engine can be removed") {
 		t.Fatalf("not refused:\n%s", m.render())
 	}
@@ -151,7 +151,7 @@ func TestStackRemoveIsRefusedForARootlessEngine(t *testing.T) {
 
 func TestStackRemoveIsGermanToo(t *testing.T) {
 	m, _ := removeModel(t, i18n.German, removePlan("demo-stack"), control.StackRemoveResult{})
-	send(m, "X", "y")
+	send(m, "Z", "y")
 	contains(t, m, "Den Stack demo-stack endgültig entfernen?", "Wird entfernt:", "Bleibt:", "die Läufe mit ihren Logs")
 	send(m, "y")
 	contains(t, m, "Name des Stacks")
