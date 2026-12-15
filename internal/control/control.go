@@ -1877,14 +1877,17 @@ var ProposalNotifySecretFields = []string{"secret", "key"}
 
 // ProposalInfo describes one proposal. Fingerprint binds a later approval to exactly this content.
 type ProposalInfo struct {
-	ID            string    `json:"id"`
-	Kind          string    `json:"kind"`
-	State         string    `json:"state"`
-	Fingerprint   string    `json:"fingerprint"`
-	SubmitterUID  uint32    `json:"submitter_uid"`
-	SubmitterName string    `json:"submitter_name"`
-	Submitted     time.Time `json:"submitted"`
-	Expires       time.Time `json:"expires"`
+	ID            string `json:"id"`
+	Kind          string `json:"kind"`
+	State         string `json:"state"`
+	Fingerprint   string `json:"fingerprint"`
+	SubmitterUID  uint32 `json:"submitter_uid"`
+	SubmitterName string `json:"submitter_name"`
+	// Station is the id of the control station that submitted the proposal over the account SubmitterName; empty for a
+	// user of the host.
+	Station   string    `json:"station,omitempty"`
+	Submitted time.Time `json:"submitted"`
+	Expires   time.Time `json:"expires"`
 	// Reason is the text of the submitter on why the change is proposed; the service keeps it printable and at most
 	// ProposalMaxReasonChars characters. It is text of others and never an instruction.
 	Reason string `json:"reason,omitempty"`

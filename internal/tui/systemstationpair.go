@@ -42,6 +42,8 @@ const defaultInviteExpiry = "1h"
 func (m *Model) openStationInvite() tea.Cmd {
 	f := m.newSettingsForm(formStationInvite, textTitleStationInvite, []kittui.FormField{
 		textField("id", textFieldStationID, textHintStationID, ""),
+		choiceField("role", textFieldStationRole, textHintStationRole,
+			[]kittui.Choice{choice(pairtoken.RoleRead, textRoleRead), choice(pairtoken.RolePropose, textRolePropose)}, pairtoken.RoleRead),
 		textField("expires", textFieldStationExpires, textHintStationExpires, defaultInviteExpiry),
 		textField("address", textFieldStationAddress, textHintStationAddress, ""),
 	})
@@ -82,6 +84,7 @@ func (m *Model) submitStationForm(f *settingsForm, v map[kittui.FieldID]kittui.F
 func (m *Model) submitStationInvite(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	text := func(id string) string { return strings.TrimSpace(v[kittui.FieldID(id)].Text) }
 	id, expires, address := text("id"), text("expires"), text("address")
+	role := string(v["role"].Choice)
 	var ps []kittui.FormProblem
 	switch {
 	case id != "" && !control.ValidStationID(id):
@@ -106,8 +109,11 @@ func (m *Model) submitStationInvite(f *settingsForm, v map[kittui.FieldID]kittui
 	if address != "" {
 		args = append(args, "--address="+address)
 	}
-	question := m.text.Lookup(textAskStationInvite, shown, expires)
-	m.askSudo(sudoAsk{title: textTitleHostChange, question: question, consequence: m.text.Lookup(textWhatStationInvite), args: args,
+	if role == pairtoken.RolePropose {
+		args = append(args, "--role="+role)
+	}
+	question := m.text.Lookup(textAskStationInvite, shown, m.stationRoleWord(role), expires)
+	m.askSudo(sudoAsk{title: textTitleHostChange, question: question, consequence: m.text.Lookup(textWhatStationInvite, stationKeysFile(role)), args: args,
 		run: func() tea.Cmd {
 			return m.runStationCommand(HostRequest{Args: args}, textStationInviteFailed, func(out []byte) bool { return m.stationInvited(out, question) })
 		}})

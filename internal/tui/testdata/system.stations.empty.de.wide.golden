@@ -3,11 +3,11 @@
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
-  Keine Leitstelle eingerichtet. Eine Leitstelle darf diesem Host über SSH nur lesende Fragen stellen. Drücke n, um eine
-  einzuladen: Dieser Host erzeugt ein Token, das die andere Maschine zum Koppeln einfügt, oder drücke p, um diesen Host 
-  mit einem anderen zu koppeln. Die Zeilen der Leitstellen stehen in /var/lib/qhost-control/.ssh/authorized_keys, die   
-  nur root schreiben kann.                                                                                              
-                                                                                                                        
+  Keine Leitstelle eingerichtet. Eine Leitstelle stellt diesem Host über SSH Fragen, entweder nur lesend oder auch mit  
+  Änderungsvorschlägen. Drücke n, um eine einzuladen: Dieser Host erzeugt ein Token, das die andere Maschine zum Koppeln
+  einfügt, oder drücke p, um diesen Host mit einem anderen zu koppeln. Die Zeilen der Leitstellen stehen in             
+  /var/lib/qhost-control/.ssh/authorized_keys und /var/lib/qhost-control-propose/.ssh/authorized_keys, die nur root     
+  schreiben kann.                                                                                                       
                                                                                                                         
                                                                                                                         
                                                                                                                         

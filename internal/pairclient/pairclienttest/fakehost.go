@@ -1,5 +1,5 @@
 // Package pairclienttest is an in-process SSH server on the loopback address that plays the host which made a
-// token: it accepts one single-use key as the account of the control stations, reads the request line of the
+// token: it accepts one single-use key as an account of the control stations, reads the request line of the
 // forced command and answers as the test says.
 package pairclienttest
 
@@ -28,6 +28,8 @@ type Options struct {
 	// Answer returns the bytes the forced command writes for the request line. Nil from it makes the host stay
 	// silent until the test ends.
 	Answer func(line string) []byte
+	// Role is the role whose account the key may log in as; empty means control.StationRoleRead.
+	Role string
 	// HostKey is the key the server presents; nil makes a new ed25519 key.
 	HostKey ssh.Signer
 	// MaxLines is the number of request lines one session answers before it ends; 0 means one.
@@ -81,7 +83,7 @@ func Start(t testing.TB, o Options) *Host {
 		if o.Accepts != nil {
 			accepted = o.Accepts(k)
 		}
-		if accepted && c.User() == control.StationUser {
+		if accepted && c.User() == control.StationLogin(o.Role) {
 			return &ssh.Permissions{}, nil
 		}
 		return nil, ssh.ErrNoAuth

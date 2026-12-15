@@ -42,7 +42,7 @@ func (m *Model) applyHostChannel(msg hostProposalMsg) tea.Cmd {
 		}
 		return m.approveHostChannel(eff, shown)
 	}
-	question := m.askedWithReason(info.Reason, t.Lookup(textHostPropQuestion, proposalShort(info.ID), proposalShort(info.SubmitterName)))
+	question := m.askedWithReason(info.Reason, t.Lookup(textHostPropQuestion, proposalShort(info.ID), m.proposalSubmitter(info, false)))
 	body := func(width int) []string { return m.hostChannelLines(info, eff, width) }
 	var yes func() tea.Cmd
 	consequence := t.Lookup(textHostPropNotApprovable)

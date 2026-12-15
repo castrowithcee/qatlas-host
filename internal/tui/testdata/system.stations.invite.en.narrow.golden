@@ -5,8 +5,8 @@
   Invite a control station                                                      
                                                                                 
 A token lets one other machine become a control station of this host: it may    
-then ask read-only questions over SSH. Nothing happens until you confirm with   
-sudo. The token is shown once.                                                  
+then ask questions over SSH, as far as the role you choose allows. Nothing      
+happens until you confirm with sudo. The token is shown once.                   
                                                                                 
                        ╔═══════════════════════════════════════════════════════╗
 > Station id           ║ _                                                     ║
@@ -14,11 +14,11 @@ sudo. The token is shown once.
                        The name the station gets here: lower-case letters,      
                        digits and dashes, at most 32. Empty makes one.          
                        ╭───────────────────────────────────────────────────────╮
-  Valid for            │ 1h                                                    │
+  Role                 │ read                                                ▾ │
                        ╰───────────────────────────────────────────────────────╯
-                       ╭───────────────────────────────────────────────────────╮
-  Address of this host │ empty                                                 │
-                       ╰───────────────────────────────────────────────────────╯
+  …                                                                             
+                                                                                
+                                                                                
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    
 F2 save  esc discard  F9 help  F4 actions                         tab next field
