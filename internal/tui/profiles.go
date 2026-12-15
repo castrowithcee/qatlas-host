@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"context"
 	"encoding/json"
 	"io"
 	"os"
@@ -11,6 +12,7 @@ import (
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 )
@@ -33,18 +35,26 @@ type profilePage struct {
 	assigned []profile.Layer
 	eff      profile.Effective
 	problem  string
+	// drift is the comparison of each building block with the host by its name; driftErr says why there is none.
+	drift    map[string]control.ProfileDrift
+	driftErr string
 }
 
-// profileReader reads the assigned profiles. A profile that cannot be read is a problem the page shows, so that
-// the layer can still be replaced or removed.
-func profileReader() (any, error) {
-	dir := profilesDir()
-	p := profilePage{assigned: profile.Assigned(dir)}
-	var err error
-	if p.eff, err = profile.Load(dir); err != nil {
-		p.problem = err.Error()
+// profileReader reads the assigned profiles and, where one is assigned and src is set, their comparison with the host.
+// A profile that cannot be read is a problem the page shows, so that the layer can still be replaced or removed.
+func profileReader(ctx context.Context, src ProfileCompare) func() (any, error) {
+	return func() (any, error) {
+		dir := profilesDir()
+		p := profilePage{assigned: profile.Assigned(dir)}
+		var err error
+		if p.eff, err = profile.Load(dir); err != nil {
+			p.problem = err.Error()
+		}
+		if src != nil && len(p.eff.Blocks) > 0 {
+			p.drift, p.driftErr = readDrift(ctx, src)
+		}
+		return p, nil
 	}
-	return p, nil
 }
 
 func (m *Model) profilesReady() bool { return m.set.profiles.loaded && m.set.profiles.err == nil }
@@ -89,6 +99,10 @@ func (m *Model) profileLines(width int) []string {
 	}
 	for _, b := range p.eff.Blocks {
 		out = append(out, m.line(detailIndent, kittui.StyleText, t.Lookup(textProfileBlock, b.Block, m.layerLabel(b.Layer), profileValue(b.Value)), width))
+		out = append(out, m.driftLines(b.Block, width)...)
+	}
+	if p.driftErr != "" {
+		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textDriftNoAnswer, p.driftErr), width)...)
 	}
 	out = append(out, "")
 	return append(out, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textProfileNote), width)...)
@@ -101,6 +115,9 @@ func (m *Model) profileHints() []kittui.Hint {
 	hints := []kittui.Hint{{Action: actAdd, Label: textKeyProfileAssign, Priority: 3}}
 	if len(m.set.profilePage.assigned) > 0 {
 		hints = append(hints, kittui.Hint{Action: actRemove, Label: textKeyProfileRemove, Priority: 3})
+	}
+	if _, _, ok := m.driftStep(); ok {
+		hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeyProfileApply, Priority: 3})
 	}
 	return hints
 }
@@ -117,11 +134,16 @@ func (m *Model) profileBar() []kittui.BarAction {
 	return bar
 }
 
-// profileAction opens the form to assign a profile or to remove the one of a layer.
+// profileAction opens the form to assign a profile or to remove the one of a layer, or asks for the next change that
+// brings the host to its profiles.
 func (m *Model) profileAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	h := m.profileHints()
 	if !slices.ContainsFunc(h, func(x kittui.Hint) bool { return x.Action == id }) {
 		return nil, false
+	}
+	if id == actEdit {
+		m.askDrift()
+		return nil, true
 	}
 	if id == actRemove {
 		return m.openForm(m.profileForm(formProfileRemove, textTitleProfileRemove, m.set.profilePage.assigned)), true

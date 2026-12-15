@@ -72,6 +72,8 @@ const (
 	OperationSecurityChange = "security.change"
 	// OperationBackupRead is the read of the result and the snapshots of the regular backup.
 	OperationBackupRead = "backup.read"
+	// OperationProfileRead is the read of how the host differs from its assigned profiles.
+	OperationProfileRead = "profile.read"
 
 	// OperationHelperAuthEvents and OperationHelperSSHKeys are one run of the root helper for the task of that
 	// name. The entry holds the result and its error code, never the arguments or the answer.
@@ -92,7 +94,7 @@ var knownOperations = map[string]bool{
 	OperationUsageHistorySettings: true, OperationResourceAlertsSettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
-	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true,
+	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true, OperationProfileRead: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
 	OperationControlRedeem: true, OperationControlRekey: true,
 }

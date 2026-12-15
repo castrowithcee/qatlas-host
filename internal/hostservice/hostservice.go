@@ -101,6 +101,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	go func() { defer close(histDone); hist.run(ctx) }()
 	secDone := s.startSecurity(ctx, cfg, now)
 	defer s.startResources(ctx, cfg, now)()
+	defer s.startProfiles(ctx, cfg, now)()
 	log.Info("host service started")
 	sweepDone := s.startSweep(ctx)
 	s.hosts = &hostWatch{stateDir: cfg.StateDir, areaFile: cmp.Or(cfg.areaFile, areas.FilePath), log: log, keyMu: &s.keyMu, swapped: s.recordSwap}
@@ -196,6 +197,8 @@ type server struct {
 	backupCheck *backupCheckWatch
 	// security is the watch for anomalies; nil while it is off.
 	security *securityWatch
+	// profiles compares the assigned profiles with the host.
+	profiles *profileWatch
 	vault    *hostvault.Store
 	// keyMu lets one redemption, swap of the key or catch-up of a round change the keys and pairings of this
 	// instance at a time. It is held over network work and never together with hostWatch.mu.

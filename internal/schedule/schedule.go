@@ -74,10 +74,13 @@ func (s Schedule) PlacesWith(backupSet, hostUpdatesSet bool) []Place {
 	b.Set = backupSet
 	d := s.place(PlaceDeployment, 1)
 	d.Duration, d.Set = s.Duration, true
-	u := s.place(PlaceHostUpdates, 2)
+	u := s.HostUpdates()
 	u.Set = hostUpdatesSet
 	return []Place{b, d, u}
 }
+
+// HostUpdates returns the place of the updates of the host.
+func (s Schedule) HostUpdates() Place { return s.place(PlaceHostUpdates, 2) }
 
 func (s Schedule) place(name string, n int) Place {
 	at := s.Anchor + n*int(s.Gap/time.Minute)

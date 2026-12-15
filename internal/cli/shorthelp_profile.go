@@ -8,6 +8,7 @@ var profileShortHelp = map[string]string{
 - template prints a commented template to fill in, in English or German.
 - check and template use no network and no sudo, and nothing changes on the host.
 - assign and unassign give a layer (base, role or deviation) its one profile or take it away, with sudo. show merges the layers per building block and names the layer of each.
+- compare shows where the host differs from its assigned profiles, and apply brings it there after --confirm, with sudo.
 - A plain password is allowed only in a one-time setup file and is never stored or printed. See 'qhost help profiles'.
 
 Example:
@@ -57,4 +58,24 @@ Example:
 
 Example:
   qhost profile show --output json`,
+
+	"profile compare": `compare shows where this host differs from its assigned profiles.
+
+- One row per building block: the layer, the status, what differs and the change that fixes it. Statuses: fits, differs, needs-root, not-read, not-supported-yet.
+- A row that differs without a change is only shown: qhost has no action for it, or someone else leads that setup.
+- It changes nothing. Without sudo it leaves out what only root can read (needs-root). A host without an assigned profile prints nothing.
+
+Examples:
+  qhost profile compare --output json
+  sudo qhost profile compare`,
+
+	"profile apply": `apply brings this host to its assigned profiles.
+
+- It runs the changes that compare shows, all or only those of one building block, each with its own journal entry and undo.
+- It needs sudo and shows every sentence and command first; without --confirm it changes nothing (exit code 2).
+- The first change that does not stand ends the run; the ones before it stay.
+
+Examples:
+  sudo qhost profile apply
+  sudo qhost profile apply updates --confirm`,
 }

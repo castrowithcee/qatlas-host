@@ -52,6 +52,9 @@ type alertsRead struct {
 	resRead   bool
 	// backup is the notice of the regular backup, empty when all is well; it is known where the kills are.
 	backup string
+	// profile is how the host differs from its assigned profiles; profileRead is false where it was not read.
+	profile     control.ProfileCompareResult
+	profileRead bool
 }
 
 // alertState is what the interface knows of both; reading is true while a read is under way.
@@ -60,6 +63,8 @@ type alertState struct {
 	reading bool
 	// src reads them; nil reads nothing, as in tests.
 	src func(context.Context) alertsRead
+	// compare compares the profiles with the host for the Profiles page; nil shows no comparison.
+	compare ProfileCompare
 }
 
 type alertsMsg struct{ alertsRead }
@@ -79,6 +84,11 @@ func readAlertsFrom(alerts HostAlerts) func(context.Context) alertsRead {
 		if r, ok := alerts.(ResourceAlerts); ok {
 			if res, err := r.ResourceAlerts(ctx); err == nil {
 				a.resources, a.resRead = res.Active, true
+			}
+		}
+		if p, ok := alerts.(ProfileCompare); ok {
+			if res, err := p.ProfileCompare(ctx, false); err == nil {
+				a.profile, a.profileRead = res, true
 			}
 		}
 		return a
@@ -105,6 +115,9 @@ func (msg alertsMsg) applyTo(m *Model) {
 	}
 	if msg.resRead {
 		m.alerts.resources, m.alerts.resRead = msg.resources, true
+	}
+	if msg.profileRead {
+		m.alerts.profile, m.alerts.profileRead = msg.profile, true
 	}
 }
 

@@ -77,6 +77,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 	// The CPU measurement waits briefly, so it follows the context of the request.
 	if err := cmp.Or(
 		add(control.HostUsageCommand, auditlog.OperationUsageRead, control.ClassRead, s.readUsage),
+		add(control.ProfileCompareCommand, auditlog.OperationProfileRead, control.ClassRead, s.profileCompare),
 		add(control.HostUsageHistoryCommand, auditlog.OperationUsageRead, control.ClassRead, s.usageHistory),
 		add(control.ControlRedeemCommand, auditlog.OperationControlRedeem, control.ClassChange, handler(s.controlRedeem)), s.securityCommands(add)); err != nil {
 		return nil, nil, err
@@ -215,6 +216,7 @@ func (s *server) hostRecord(c *call) (any, error) {
 	}
 	// The request is served either way; the entry of a change that did not stand carries the code.
 	c.change, c.changeUID, c.changeCode = &change, a.SudoUID, code
+	s.profiles.changed()
 	if a.Deadline {
 		s.reportTakeBack(a)
 	}

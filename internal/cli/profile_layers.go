@@ -34,7 +34,7 @@ func init() {
 }
 
 func addProfileLayerCommands(group *cobra.Command, program *cobracli.Program, secrets *redact.Redactor) {
-	group.AddCommand(newProfileAssign(program, secrets), newProfileUnassign(program, secrets), newProfileShow(program))
+	group.AddCommand(newProfileAssign(program, secrets), newProfileUnassign(program, secrets), newProfileShow(program), newProfileCompare(program), newProfileApply(program))
 }
 
 func newProfileAssign(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {

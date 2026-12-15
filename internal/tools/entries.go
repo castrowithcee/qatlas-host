@@ -285,6 +285,10 @@ var entries = []Entry{
 		"size, new data, failed step and error text) and the snapshots that run listed (short ID, time, size, new data). Read from the files the backup unit leaves; "+
 		"never the repository, a key or a path. Switching it on, off and starting it are the host actions backup.enable, backup.disable and backup.run.",
 		none, "backup status", "backup snapshots"),
+	hostCmd("profile.compare", ClassRead, "Compare the wanted state of the assigned profiles with the host: per building block its layer, a status (fits, differs, needs-root, "+
+		"not-read, not-supported-yet), what differs, and the steps that would bring the host to it, each an action of the host with its arguments that a proposal can name. "+
+		"The host service compares every 15 minutes; refresh compares now. Empty without an assigned profile; never changes the host.",
+		object(nil, props{"refresh": boolean()}), "profile compare"),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
 	hostCmd("software.bans", ClassRead, "List the addresses the blocking tools of the recipes block, fail2ban and CrowdSec: tool, jail, address, since and until. "+
@@ -419,6 +423,8 @@ var entries = []Entry{
 		object([]string{"area", "on"}, props{"area": str(), "on": boolean()}), "area on", "area off"),
 	local("host.area.show", ClassRead, ScopeHost, "Show which purpose areas of the host are on.", none, "area show"),
 	local("host.profile.show", ClassRead, ScopeHost, "Show the wanted state of the host per building block with the layer it comes from.", none, "profile show"),
+	local("host.profile.apply", ClassRoot, ScopeHost, "Bring the host to the wanted state of its assigned profiles: every planned step, or only those of one building block, each as its own change with journal and undo.",
+		object(nil, props{"block": str()}), "profile apply"),
 	local("host.schedule.show", ClassRead, ScopeHost, "Show the places of the schedule of the host: backup, deployment and updates of the host.",
 		none, "schedule show"),
 	local("host.schedule.set", ClassRoot, ScopeHost, "Change the anchor, gap, weekdays, deployment duration or zone of the schedule of the host; the host window follows the deployment place.",

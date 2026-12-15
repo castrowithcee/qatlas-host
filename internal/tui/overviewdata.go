@@ -256,7 +256,7 @@ func (m *Model) hostHints() []ovLine {
 	if h, ok := m.rebootHint(); ok {
 		out = append(out, h)
 	}
-	return append(out, m.alertHints()...)
+	return append(append(out, m.alertHints()...), m.profileHint()...)
 }
 
 // deployHints lists what needs attention in Deployment: a missing or silent deploy service and the stacks that need it.
