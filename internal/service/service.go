@@ -268,11 +268,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		registerNetworkCommands(registry, eng, cfg.StateDir, networkRemoverOf(cfg.Deployer), log)); err != nil {
 		return err
 	}
-	if err := registerBackupSizeCommands(registry, eng, cfg, secrets.Apply,
-		book.register, log); err != nil {
-		return err
-	}
-	if err := registerStackActionCommands(registry, eng, book.apply, log); err != nil {
+	if err := errors.Join(registerBackupSizeCommands(registry, eng, cfg, secrets.Apply, book.register, log),
+		registerStackActionCommands(registry, eng, book.apply, log)); err != nil {
 		return err
 	}
 	db := groupDB{group: cmp.Or(cfg.GroupFile, defaultGroupFile), passwd: cmp.Or(cfg.PasswdFile, defaultPasswdFile)}
@@ -293,7 +290,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, rootlessEngine(cfg.Engine), secrets.Apply, log); err != nil {
 		return err
 	}
-	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, eng, store, grantStore, cfg.Engine, cfg.Sizes, log)); err != nil {
+	moves := newMoveCheck(eng, store, grantStore, cfg.Engine, cfg.Sizes, log)
+	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, moves)); err != nil {
 		return err
 	}
 	if cfg.StateDir != "" {
@@ -316,7 +314,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	defer closeDock()
 	repo.docker = dock
-	containers, err := registerContainerCommands(registry, repo, eng, book, dock, cfg, log)
+	containers, err := registerContainerCommands(registry, repo, eng, book, dock, cfg, moves, log)
 	if err != nil {
 		return err
 	}

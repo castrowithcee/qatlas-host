@@ -15,7 +15,10 @@ func diagnoseOne(t *testing.T, r *diagRunner, id string) (engine.ContainerFindin
 	t.Helper()
 	d, _ := newDeployer(&fakeRunner{})
 	d.Exec.Runner = r
-	return d.DiagnoseContainer(context.Background(), id)
+	d.Exec.SysRoot = t.TempDir()
+	f, err := d.DiagnoseContainer(context.Background(), id, "")
+	f.Resources = nil // see TestAFailedContainerIsCheckedForItsLimitsAndFullFileSystems
+	return f, err
 }
 
 func TestAFailedContainerIsDiagnosedWithStateProbesAndLastLines(t *testing.T) {

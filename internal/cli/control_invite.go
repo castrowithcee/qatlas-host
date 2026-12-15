@@ -98,20 +98,21 @@ func newControlInviteCommand(program *cobracli.Program, state *notRunning, secre
 	var id, role, address string
 	lifetime := defaultInviteLifetime
 	cmd := &cobra.Command{
-		Use:   "invite [--id <station-id>] [--expires <duration>] [--address <host>]",
+		Use:   "invite [--id <station-id>] [--role read|propose] [--expires <duration>] [--address <host>]",
 		Short: "Invite a control station: print a token that lets it couple once (needs root)",
-		Long: "Runs the action control.invite of 'qhost host apply' as root and prints a token, once. The token is one line\n" +
-			"to paste into the control station. It holds the address and SSH port of this host, the type and SHA256\n" +
-			"fingerprint of its host key, the id and role the station gets, the end of the invitation and the private\n" +
-			"key of a single-use login. The action adds the public part of that key to the key file of the account\n" +
-			control.StationUser + ". The key allows one forced command that registers the permanent key of the station and\n" +
-			"nothing else, and sshd refuses it after the end time; it is not a control station and answers no\n" +
-			"question. The token is not stored and not logged, and cannot be shown again: invite again if it is lost.\n" +
-			"The only role is read. --expires is a duration, default 1h, at most 24h. --address is what the station\n" +
-			"connects to, by default the first global address of this host. It first shows the sentence and the exact\n" +
-			"commands on standard error; without --confirm it stops there with exit code 2. The journal keeps the\n" +
-			"previous key file, so that 'qhost host undo' takes the invitation back. It needs the account set up by\n" +
-			"'sudo qhost update migrate'. An agent cannot run it.",
+		Long: "Runs the action control.invite of 'qhost host apply' as root and prints a token, once. The token is one line to\n" +
+			"paste into the control station. It holds the address and SSH port of this host, the type and SHA256 fingerprint\n" +
+			"of its host key, the id and role the station gets, the end of the invitation and the private key of a single-use\n" +
+			"login. The action adds the public part of that key to the key file of the account of the role, " + control.StationUser + " or\n" +
+			control.StationProposeUser + ". The key allows one forced command that registers the permanent key of the station and\n" +
+			"nothing else, and sshd refuses it after the end time; it is not a control station and answers no question. The\n" +
+			"token is not stored and not logged, and cannot be shown again: invite again if it is lost. --role is read, the\n" +
+			"default, for a station that only asks for the status and load of this host, or propose for one that may also\n" +
+			"send proposals, which change nothing until an administrator of this host applies them. --expires is a duration,\n" +
+			"default 1h, at most 24h. --address is what the station connects to, by default the first global address of this\n" +
+			"host. It first shows the sentence and the exact commands on standard error; without --confirm it stops there\n" +
+			"with exit code 2. The journal keeps the previous key file, so that 'qhost host undo' takes the invitation back.\n" +
+			"It needs the account set up by 'sudo qhost update migrate'. An agent cannot run it.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := requireRoot("control invite"); err != nil {
@@ -124,14 +125,14 @@ func newControlInviteCommand(program *cobracli.Program, state *notRunning, secre
 			if err := checkInviteOptions(&id, role, address, lifetime); err != nil {
 				return err
 			}
-			if err := requireControlAccount(); err != nil {
+			if err := requireControlAccount(role); err != nil {
 				return err
 			}
-			return invite(c, program, secrets, gate, id, address, lifetime)
+			return invite(c, program, secrets, gate, id, role, address, lifetime)
 		},
 	}
 	cmd.Flags().StringVar(&id, "id", "", "id the station gets on this host (default: generated)")
-	cmd.Flags().StringVar(&role, "role", pairtoken.RoleRead, "role of the station; read is the only one")
+	cmd.Flags().StringVar(&role, "role", pairtoken.RoleRead, "role of the station: read or propose")
 	cmd.Flags().DurationVar(&lifetime, "expires", defaultInviteLifetime, "how long the token stays valid, at most 24h")
 	cmd.Flags().StringVar(&address, "address", "", "address the station connects to (default: first global address of this host)")
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
@@ -149,8 +150,8 @@ func checkInviteOptions(id *string, role, address string, lifetime time.Duration
 	switch {
 	case !control.ValidStationID(*id):
 		return usageFailure("the id of a control station has 1 to 32 lowercase letters, digits and dashes", "Choose another --id.")
-	case role != pairtoken.RoleRead:
-		return usageFailure("read is the only role of a control station", "Leave out --role or use --role read.")
+	case role != pairtoken.RoleRead && role != pairtoken.RolePropose:
+		return usageFailure("the role of a control station is read or propose", "Leave out --role for read, or use --role propose.")
 	case lifetime <= 0 || lifetime > hostchange.MaxInviteLifetime:
 		return usageFailure("--expires must be more than 0 and at most 24h", "Use a duration such as 30m, 1h or 24h.")
 	case address != "" && !validAddress(address):
@@ -159,10 +160,14 @@ func checkInviteOptions(id *string, role, address string, lifetime time.Duration
 	return nil
 }
 
-// requireControlAccount stops with the reason when the account of the control stations is not as the update makes
-// it; it never sets the account up itself, since the update does that for every host.
-func requireControlAccount() error {
-	missing, err := controlHost(controlAccountRoot, nil).Missing()
+// requireControlAccount stops with the reason when the account of role is not as the update makes it; it never sets
+// the account up itself, since the update does that for every host.
+func requireControlAccount(role string) error {
+	account, ok := control.StationAccountOf(role)
+	if !ok {
+		return fmt.Errorf("no account for the role %s", role)
+	}
+	missing, err := controlHost(controlAccountRoot, account, nil).Missing()
 	if err == nil && len(missing) == 0 {
 		return nil
 	}
@@ -173,7 +178,7 @@ func requireControlAccount() error {
 	return &cli.Failure{Code: output.CodeRuntime, Message: msg, NextStep: "Run 'sudo qhost update migrate', then restart the host service and invite again."}
 }
 
-func invite(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, gate *cobracli.Gate, id, address string,
+func invite(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, gate *cobracli.Gate, id, role, address string,
 	lifetime time.Duration) error {
 	info, err := inviteHost.sshd(c)
 	if err != nil {
@@ -191,16 +196,19 @@ func invite(c *cobra.Command, program *cobracli.Program, secrets *redact.Redacto
 	}
 	expires := changeEnv.now().UTC().Truncate(time.Second).Add(lifetime)
 	token, err := pairtoken.Encode(pairtoken.Token{Address: address, Port: info.Port, HostKeyType: info.KeyType,
-		HostKeyFingerprint: info.Fingerprint, ID: id, Role: pairtoken.RoleRead, Expires: expires, Key: private})
+		HostKeyFingerprint: info.Fingerprint, ID: id, Role: role, Expires: expires, Key: private})
 	if err != nil {
 		return changeFailed(err)
 	}
 	secrets.Add(private)
 	secrets.Add(token)
-	_, _ = fmt.Fprintf(c.ErrOrStderr(), "The token names the address %s, SSH port %d, the host key %s %s, the id %s and the end %s UTC.\n",
-		address, info.Port, info.KeyType, info.Fingerprint, id, expires.Format("2006-01-02 15:04:05"))
+	_, _ = fmt.Fprintf(c.ErrOrStderr(), "The token names the address %s, SSH port %d, the host key %s %s, the id %s, the role %s and the end %s UTC.\n",
+		address, info.Port, info.KeyType, info.Fingerprint, id, role, expires.Format("2006-01-02 15:04:05"))
 	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 	args := []string{hostchange.ActionControlInvite, id, expires.Format(stationkeys.ExpiryLayout), blob}
+	if role != pairtoken.RoleRead {
+		args = append(args, role)
+	}
 	if unconfirmed == nil {
 		_, _ = fmt.Fprintln(c.ErrOrStderr(), "The token is shown only once and cannot be read again.")
 	}

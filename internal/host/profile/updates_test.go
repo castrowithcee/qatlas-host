@@ -21,10 +21,10 @@ func TestUpdatesAreComparedWithTheHostAndPlanned(t *testing.T) {
 		planned bool
 	}{
 		"wanted and on":            {"true", on, StatusFits, "fits", false},
-		"wanted and off":           {"true", off, StatusDiffers, updatesOff, true},
+		"wanted and off":           {"true", off, StatusDiffers, UpdatesOff, true},
 		"not wanted and off":       {"false", off, StatusFits, "fits", false},
-		"not wanted but on":        {"false", on, StatusDiffers, updatesOn, false},
-		"wanted, not supported":    {"true", pkgmgr.AutoUpdates{}, StatusDiffers, updatesUnsupported, false},
+		"not wanted but on":        {"false", on, StatusDiffers, UpdatesOn, false},
+		"wanted, not supported":    {"true", pkgmgr.AutoUpdates{}, StatusDiffers, UpdatesUnsupported, false},
 		"not wanted or supported ": {"false", pkgmgr.AutoUpdates{}, StatusFits, "fits", false},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -44,7 +44,7 @@ func TestUpdatesAreComparedWithTheHostAndPlanned(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			p, _ := plannerOf("updates")
+			p, _ := plannerOf("updates", blocks)
 			steps, err := p.Plan(context.Background(), e, valueOf(root, "updates"), c.have)
 			if err != nil || (len(steps) == 1) != c.planned || c.planned && (steps[0].Action != step.Action || !slices.Equal(steps[0].Args, step.Args)) {
 				t.Fatalf("steps %+v, %v", steps, err)

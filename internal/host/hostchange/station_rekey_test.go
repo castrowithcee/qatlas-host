@@ -22,7 +22,7 @@ func TestRekeySwapsTheKeyOfTheOwnLineAndKeepsEveryOtherByte(t *testing.T) {
 			}
 			_, path := stationFixture(t, head+line+tail)
 			key := newBlob(t)
-			if err := RekeyStation("office", key); err != nil {
+			if err := RekeyStation("office", key, "read"); err != nil {
 				t.Fatal(err)
 			}
 			want := readLine("office", key)
@@ -63,13 +63,13 @@ func TestRekeyRefusesWithoutExactlyOneOwnLineOrWithAKnownKey(t *testing.T) {
 		"key in a comment":   {"office", before[len(before)-len(own)-1 : len(before)-1], ErrKeyInUse},
 		"key of a twin line": {"office", twice, ErrKeyInUse},
 	} {
-		if err := RekeyStation(c.id, c.key); !errors.Is(err, c.want) {
+		if err := RekeyStation(c.id, c.key, "read"); !errors.Is(err, c.want) {
 			t.Errorf("%s: %v", name, err)
 		}
 	}
 	var ae *ArgumentError
 	for _, bad := range [][2]string{{"Office", newBlob(t)}, {"office", "AAAA"}, {"office", demoKeyA}, {"office", "ssh-ed25519 " + newBlob(t)}} {
-		if err := RekeyStation(bad[0], bad[1]); !errors.As(err, &ae) {
+		if err := RekeyStation(bad[0], bad[1], "read"); !errors.As(err, &ae) {
 			t.Errorf("%q: %v", bad, err)
 		}
 	}

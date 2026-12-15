@@ -316,10 +316,13 @@ check_labels() {
 	modules=$(vm 'semodule -l 2>&1') || fail "cannot list the policy modules: $modules"
 	printf '%s\n' "$modules" | grep -qx 'qhost' || fail "the policy module qhost is not loaded: $modules"
 	rules=$(vm 'semanage fcontext -l -C 2>&1') || fail "cannot list the local rules: $rules"
-	printf '%s\n' "$rules" | grep -F '/var/lib/qhost-control/\.ssh(/.*)?' | grep -q ssh_home_t ||
-		fail "the rule of the key folder of the control stations is missing: $rules"
+	for a in qhost-control qhost-control-propose; do
+		printf '%s\n' "$rules" | grep -F "/var/lib/$a/\.ssh(/.*)?" | grep -q ssh_home_t ||
+			fail "the rule of the key folder of $a is missing: $rules"
+	done
 	printf '%s\n' "$rules" | grep -F "$stacks(/.*)?" | grep -q container_file_t || fail "the rule of the stack folder is missing: $rules"
-	for p in /var/lib/qhost-control/.ssh /var/lib/qhost-control/.ssh/authorized_keys; do
+	for p in /var/lib/qhost-control/.ssh /var/lib/qhost-control/.ssh/authorized_keys \
+		/var/lib/qhost-control-propose/.ssh /var/lib/qhost-control-propose/.ssh/authorized_keys; do
 		[ "$(label_type "$p")" = ssh_home_t ] || fail "$p is not ssh_home_t: $(vm "ls -Zd $p")"
 	done
 	for p in $stacks $stacks/.git $stacks/web $stacks/web/compose.yaml $stacks/web/data $stacks/web/data/written; do
@@ -344,18 +347,21 @@ if bad or not mode or not any(r["id"].startswith("folders-") for r in mine):
 	log 'qhost doctor shows SELinux enforcing and no SELinux finding'
 }
 
-# check_station_login adds a control station by hand, as long as there is no pairing, and requires that it logs in
-# over SSH as qhost-control and reads the status, so sshd reads its key from the key folder under SELinux.
+# check_station_login adds a control station of each role by hand, as long as there is no pairing, and requires that
+# it logs in over SSH as the account of its role and reads the status, so sshd reads its key from the key folder of
+# the account under SELinux.
 check_station_login() {
-	wait_vm 'the channel of the control stations' 30 'ls /run/qhost-control | grep -q sock'
-	vm 'rm -f /root/station /root/station.pub && ssh-keygen -q -t ed25519 -N "" -C qhost-selinux-vm-station -f /root/station &&
-		printf "restrict,command=\"/usr/local/bin/qhost control serve selinux-vm\" %s\n" "$(cut -d " " -f 1,2 /root/station.pub)" \
-		>>/var/lib/qhost-control/.ssh/authorized_keys' || fail 'cannot add the station'
-	out=$(vm 'printf "{\"v\":1,\"question\":\"status\"}\n" | ssh -i /root/station -o BatchMode=yes -o IdentitiesOnly=yes \
-		-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10 qhost-control@127.0.0.1 2>&1') ||
-		fail "the station cannot log in over SSH: $out"
-	printf '%s' "$out" | tr -d ' \n' | grep -q '"ok":true' || fail "the station does not read the status over SSH: $out"
-	log 'a control station logs in over SSH as qhost-control and reads the status'
+	for a in qhost-control qhost-control-propose; do
+		wait_vm "the channel of $a" 30 "ls /run/$a | grep -q sock"
+		vm "rm -f /root/station /root/station.pub && ssh-keygen -q -t ed25519 -N '' -C qhost-selinux-vm-station -f /root/station &&
+			printf 'restrict,command=\"/usr/local/bin/qhost control serve selinux-vm-${a##*-}\" %s\n' \"\$(cut -d ' ' -f 1,2 /root/station.pub)\" \
+			>>/var/lib/$a/.ssh/authorized_keys" || fail "cannot add the station of $a"
+		out=$(vm "printf '{\"v\":1,\"question\":\"status\"}\n' | ssh -i /root/station -o BatchMode=yes -o IdentitiesOnly=yes \
+			-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10 $a@127.0.0.1 2>&1") ||
+			fail "the station cannot log in over SSH as $a: $out"
+		printf '%s' "$out" | tr -d ' \n' | grep -q '"ok":true' || fail "the station does not read the status over SSH as $a: $out"
+		log "a control station logs in over SSH as $a and reads the status"
+	done
 }
 
 # firewalld_vm installs and starts firewalld, as on a Rocky Linux host, and restarts Docker so that it adds its rules

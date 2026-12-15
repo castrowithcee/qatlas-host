@@ -111,7 +111,11 @@ func (c *Client) Call(ctx context.Context, command string, args, result any) err
 
 	// A service that refuses this peer answers and closes without reading, so a failed write still leaves
 	// an answer to read.
-	writeErr := control.WriteFrame(c.conn, req, control.MaxRequestBytes)
+	limit := control.MaxRequestBytes
+	if req.Station != "" {
+		limit = control.StationMaxRequest(control.StationRolePropose)
+	}
+	writeErr := control.WriteFrame(c.conn, req, limit)
 	raw, err := control.ReadFrame(c.br, control.MaxResponseBytes)
 	if err != nil {
 		if writeErr != nil {
