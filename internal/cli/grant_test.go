@@ -14,10 +14,10 @@ func startGrantService(t *testing.T) *repoEnv {
 	dir := t.TempDir()
 	passwd := filepath.Join(dir, "passwd")
 	group := filepath.Join(dir, "group")
-	if err := os.WriteFile(passwd, []byte("root:x:0:0::/root:/bin/sh\ndemo-admin:x:4100:4100::/home/demo-admin:/bin/sh\ndemo-user:x:4101:4101::/home/demo-user:/bin/sh\n"), 0o600); err != nil {
+	if err := os.WriteFile(passwd, []byte("root:x:0:0::/root:/bin/sh\ndemo-admin:x:4100:4100::/home/demo-admin:/bin/sh\ndemo-user:x:4101:4101::/home/demo-user:/bin/sh\nother-admin:x:4102:4102::/home/other-admin:/bin/sh\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(group, []byte("root:x:0:\nsudo:x:27:demo-admin\nqhost:x:990:demo-admin,demo-user\n"), 0o600); err != nil {
+	if err := os.WriteFile(group, []byte("root:x:0:\nsudo:x:27:demo-admin,other-admin\nqhost:x:990:demo-admin,demo-user,other-admin\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	oldGroup, oldPasswd := testGroupFile, testPasswdFile

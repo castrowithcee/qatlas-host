@@ -55,6 +55,7 @@ func registerDumpCommand(r *control.Registry, c *containerService, cfg Config) e
 	if cfg.Sizes != nil && cfg.Sizes.Measurer != nil && cfg.Sizes.Measurer.Engine != nil {
 		d.volumes = cfg.Sizes.Measurer.Engine
 	}
+	c.dumps = d
 	for name, cmd := range map[string]control.Command{
 		control.BackupDumpsCommand: changing(d.handle), control.BackupDumpsLastCommand: reading(d.handleLast),
 		control.BackupRestorePartsCommand: reading(d.handleParts), control.BackupDumpLoadCommand: changing(d.handleLoad),

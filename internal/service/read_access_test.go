@@ -278,8 +278,9 @@ func TestProposalsOverTheChannelUseThePeerOfTheRequest(t *testing.T) {
 }
 
 // refusingReads are the reads whose answer here is a refusal, which is checked for secrets as well.
-var refusingReads = []string{control.ReturnCheckCommand, control.PromoteCheckCommand, control.UpdatesSuggestCommand}
+var refusingReads = []string{control.ReturnCheckCommand, control.PromoteCheckCommand, control.UpdatesSuggestCommand, control.StackRemovePlanCommand}
 
+// The plan of a removal refuses too, as this deployer removes nothing; its own tests look for secrets in it.
 // promoteReads are the calls of the reads that refuse here: the return check, and the promotion's; the target has no settings, so its check refuses.
 // otherReads are the reads of the features that keep their own cases.
 func otherReads(depID, dir string) map[string][]any {

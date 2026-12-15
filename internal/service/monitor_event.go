@@ -27,6 +27,8 @@ type MonitorEvent struct {
 	// notifier.CauseBackupMissing on a halt because the update under observation could not be rolled back; Error
 	// then says why.
 	Cause, Error string
+	// Finding is what Docker said about the container of a failure, with redacted text; nil when it was not read.
+	Finding *engine.ContainerFinding
 	// Since is when the failure was first observed; Time is when this transition was found.
 	Since, Time time.Time
 	// During is work of another stack that ran, or ended within one reading, when the event was found.
@@ -57,5 +59,6 @@ func logMonitorEvent(log *slog.Logger, ev MonitorEvent) {
 			"container", ev.Container, "attempts", ev.Attempts, "cause", ev.Cause, "error", ev.Error)
 		return
 	}
-	log.Warn("container failure", "stack", ev.Stack, "kind", ev.Kind, "container", ev.Container, "cause", ev.Cause)
+	log.Warn("container failure", append([]any{"stack", ev.Stack, "kind", ev.Kind, "container", ev.Container,
+		"cause", ev.Cause}, findingAttrs(ev.Finding)...)...)
 }

@@ -31,16 +31,16 @@
 │ APP_VERSION  1.4.2║                                  stack.                                      ║                   │
 │   source example/a║   z          grant               Allows a user to run an action on the       ║                   │
 │   1.5.0  Spring re║                                  stack.                                      ║                   │
-│     Adds a dark th║   tab        next field          Moves the focus to the next part of the     ║                   │
-│                   ║                                  screen.                                     ║                   │
-│     - faster start║   shift+tab  previous field      Moves the focus to the previous part of the ║                   │
-│     - fixes the up║                                  screen.                                     ║                   │
-│   1.4.3  2026-10-2║   M          take versions of …  Takes the versions of another stack over    ║                   │
-│     Fixes a crash ║                                  into this one.                              ║                   │
-│   more at https://║   Network                                                                    ║                   │
-╰───────────────────║   +          join network        Lets a service of the stack join its        ║───────────────────╯
-╭─ Secrets ─────────║                                  network with the reverse proxy, after       ║───────────────────╮
-│ API_SIGNING_KEY   ║ 1-17 of 29                                                                   ║                   │
+│     Adds a dark th║   X          move check          Shows what moving the stack to another host ║                   │
+│                   ║                                  takes along and what stops it. It only      ║                   │
+│     - faster start║                                  reads.                                      ║                   │
+│     - fixes the up║   tab        next field          Moves the focus to the next part of the     ║                   │
+│   1.4.3  2026-10-2║                                  screen.                                     ║                   │
+│     Fixes a crash ║   shift+tab  previous field      Moves the focus to the previous part of the ║                   │
+│   more at https://║                                  screen.                                     ║                   │
+╰───────────────────║   M          take versions of …  Takes the versions of another stack over    ║───────────────────╯
+╭─ Secrets ─────────║                                  into this one.                              ║───────────────────╮
+│ API_SIGNING_KEY   ║ 1-18 of 31                                                                   ║                   │
 │ DB_PASSWORD       ║                                                                              ║                   │
 ╰───────────────────║ enter run  / search  esc/k close                                ↑ up  ↓ down ║───────────────────╯
 ╭─ Webhooks ────────╚══════════════════════════════════════════════════════════════════════════════╝───────────────────╮

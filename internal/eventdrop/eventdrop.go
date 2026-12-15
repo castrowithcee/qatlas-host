@@ -37,9 +37,13 @@ const (
 	// Suffix ends the name of every event file.
 	Suffix = ".json"
 
-	fileSchema = 1
+	fileSchema = 2
 	fileMode   = 0o640
 )
+
+// schemaOlder are the older numbers that are still read: format 2 only added the healthcheck results of a
+// finding.
+var schemaOlder = []int{1}
 
 var (
 	// ErrTooLarge is an event above MaxFileBytes.
@@ -140,6 +144,10 @@ func newRecord(ev notifier.Event, secrets *redact.Redactor) record {
 		for i, l := range f.Lines {
 			f.Lines[i] = red(l)
 		}
+		f.Probes = slices.Clone(f.Probes)
+		for i, p := range f.Probes {
+			f.Probes[i].Output = red(p.Output)
+		}
 		r.Findings = append(r.Findings, f)
 	}
 	return r
@@ -152,7 +160,7 @@ func Decode(name string, data []byte) (notifier.Event, error) {
 	if len(data) > MaxFileBytes {
 		return notifier.Event{}, ErrTooLarge
 	}
-	if err := formatnum.CheckJSON(name, "schema", data, fileSchema); err != nil {
+	if err := formatnum.CheckJSON(name, "schema", data, fileSchema, schemaOlder...); err != nil {
 		return notifier.Event{}, err
 	}
 	dec := json.NewDecoder(bytes.NewReader(data))

@@ -338,6 +338,8 @@ func webhookBody(ev Event) body {
 	case EventContainerFailed, EventRecovered, EventRecoveryFailed:
 		b.Kind, b.Container, b.Since = ev.Kind, ev.Container, utc(ev.Since)
 		switch ev.Type {
+		case EventContainerFailed:
+			b.Findings = safeFindings(ev)
 		case EventRecovered:
 			b.At, b.Restarted = utc(ev.Time), ev.Restarted
 		case EventRecoveryFailed:
