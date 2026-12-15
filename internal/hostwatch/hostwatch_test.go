@@ -1,0 +1,25 @@
+package hostwatch
+
+import (
+	"testing"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/pairings"
+	"github.com/castrowithcee/qatlas-host/internal/stationquery"
+)
+
+func TestAHostWithoutResultIsNotCheckedYet(t *testing.T) {
+	e := hostEntry(pairings.Pairing{Address: "198.51.100.7", Port: 22, ID: "office"}, stationquery.Result{}, false)
+	if e.State != control.HostNotChecked || e.CheckedAt != nil || e.Name != "198.51.100.7" || e.Version.Available {
+		t.Fatalf("entry = %+v", e)
+	}
+}
+
+func TestARoundThatRunsIsJoinedNotStartedAgain(t *testing.T) {
+	w := &Watch{}
+	running := make(chan struct{})
+	w.running = running
+	if w.join() != (<-chan struct{})(running) {
+		t.Fatal("a second round was started")
+	}
+}
