@@ -68,6 +68,8 @@ type settingsForm struct {
 	csug *checkSuggest
 	// bk is what the forms of a new backup target collected.
 	bk *backupDraft
+	// xp is what the forms of the export of a stack collected.
+	xp *exportDraft
 	// rcp is the recipe a form of Software sets up.
 	rcp *recipeForm
 	as  *assessForm // the finding a reason form of the Assessment page is about

@@ -25,6 +25,7 @@ In der Übersicht öffnen diese Tasten ein Formular, eine Liste oder eine Frage.
 - {promote} übernimmt die Versionen eines anderen Stacks.
 - {netjoin}, {netleave} und {netadopt} verwalten den Beitritt eines Dienstes zum Proxy-Netz. Sie wirken, wo das Feld Netz einen Zustand zeigt, auf den sie wirken.
 - {movecheck} zeigt, was der Umzug des Stacks auf einen anderen Host mitnimmt und was ihn aufhält. Das liest nur.
+- {stackexport} schreibt den Stack in eine verschlüsselte Datei, um ihn auf einen anderen Host zu ziehen, nach einer Passphrase und einer Frage.
 - {hookadd} und {hookremove} verwalten Webhooks. Sie wirken, sobald ein Webhook-Empfänger eingerichtet ist.
 - {grantadd} und {grantremove} verwalten Freigaben.
 - {containerlogs} öffnet das Log der Container und {files} die Dateien des Stack-Ordners.
