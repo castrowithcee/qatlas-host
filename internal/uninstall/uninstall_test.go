@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/sudolink"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/service"
@@ -70,6 +71,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		"/usr/local/share/man/man1/qhost-stack-list.1",
 		"/etc/systemd/system/qhost-firewall-containers.service",
 		"/etc/qhost/firewall-containers.nft",
+		"/usr/bin/qhost",
 		"/usr/local/bin/qhost",
 	}
 	if got := Targets(false, testPages); !slices.Equal(got, want) {
@@ -84,7 +86,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 
 func TestPagesThatAreNotManpagesOfTheProgramAreIgnored(t *testing.T) {
 	got := Targets(false, []string{"../../etc/passwd", "qhost.1", "qhost-/x.1", "other.1", "qhost-a.1/..", "qhost.1"})
-	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 41 {
+	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 42 {
 		t.Fatalf("targets = %q", got)
 	}
 }
@@ -192,6 +194,8 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 		}
 		write(p, "invented")
 	}
+	write("/etc/os-release", "ID=\"rocky\"\nID_LIKE=\"rhel centos fedora\"\n")
+	linkProgram(t, f.root, sudolink.Target)
 	write("/run/qhost-deploy/control.sock", "invented")
 	write("/run/qhost-control/control.sock", "invented")
 	write("/run/qhost-control-propose/control.sock", "invented")
@@ -221,9 +225,41 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 	return f, stack, bystanders
 }
 
+// linkProgram replaces what lies at the path of the link for sudo with a link to target.
+func linkProgram(t *testing.T, root, target string) {
+	t.Helper()
+	p := filepath.Join(root, sudolink.Path)
+	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	_ = os.Remove(p)
+	if err := os.Symlink(target, p); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// A link of someone else stays, and so does any link on Debian, where qhost makes none.
+func TestUninstallLeavesALinkForSudoThatIsNotItsOwn(t *testing.T) {
+	for name, c := range map[string]struct{ release, target string }{
+		"foreign link": {"ID=rocky\nID_LIKE=\"rhel centos fedora\"\n", "/opt/other/qhost"}, "Debian": {"ID=debian\n", sudolink.Target},
+	} {
+		t.Run(name, func(t *testing.T) {
+			f, _, _ := newHost(t)
+			if err := os.WriteFile(filepath.Join(f.root, "etc/os-release"), []byte(c.release), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			linkProgram(t, f.root, c.target)
+			apply(t, f, false)
+			if !exists(f.root, sudolink.Path) || exists(f.root, binaryPath) {
+				t.Errorf("link kept %v, program kept %v", exists(f.root, sudolink.Path), exists(f.root, binaryPath))
+			}
+		})
+	}
+}
+
 // isDirectoryTarget reports whether the target is a directory or a socket path that newHost fills by hand.
 func isDirectoryTarget(p string) bool {
-	return filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || strings.HasPrefix(p, "/var/cache") || p == channelDir || strings.HasPrefix(p, "/run/qhost-control") || p == control.StationShell || p == deploysetup.HookRunDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == ""
+	return filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || strings.HasPrefix(p, "/var/cache") || p == channelDir || strings.HasPrefix(p, "/run/qhost-control") || p == control.StationShell || p == sudolink.Path || p == deploysetup.HookRunDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == ""
 }
 
 func tree(t *testing.T, root string) []string {

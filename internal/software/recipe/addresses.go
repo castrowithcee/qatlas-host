@@ -39,7 +39,7 @@ func AddressList(v string) ([]netip.Prefix, error) {
 }
 
 // templateFuncs are the functions a template of a recipe may call.
-var templateFuncs = template.FuncMap{"prefixes": prefixes}
+var templateFuncs = template.FuncMap{"prefixes": prefixes, "seconds": goDuration, "banExpr": banDurationExpr}
 
 // prefixes renders an address list as ranges in their canonical form. Values are checked before they are
 // rendered; a value that is no address list renders no entry, so no text of a value reaches the file as it is.

@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/doctor/syscheck"
 
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
+	"github.com/castrowithcee/qatlas-host/internal/host/sudolink"
 )
 
 const areaBinary = "program"
@@ -35,6 +36,9 @@ func registerBinary(reg *kit.Registry, env Env) error {
 		{ID: "binary-installed", Title: "installed program", Area: areaBinary, Run: env.programPresent},
 		version,
 		replaced("binary-replaced", "program file of the running host service", HostService),
+	}
+	if sudolink.Wanted(env.Root) {
+		checks = append(checks, kit.Check{ID: "sudo-link", Title: "link that lets sudo find the program", Area: areaBinary, Run: env.sudoLink})
 	}
 	if env.deploySetUp() {
 		checks = append(checks, replaced("binary-replaced-deploy", "program file of the running deploy service", deploysetup.Service))
@@ -59,6 +63,30 @@ func (e Env) programPresent(context.Context) ([]kit.Finding, error) {
 		return bad("the program file is not executable")
 	}
 	return nil, nil
+}
+
+// sudoLink reports a host of the RHEL family without the link. Something else in its place has no repair, since it
+// is not from qhost.
+func (e Env) sudoLink(context.Context) ([]kit.Finding, error) {
+	state, err := sudolink.Check(e.Root)
+	if err != nil {
+		return nil, err
+	}
+	f := kit.Finding{ID: "sudo-link.state", Severity: kit.SeverityWarning, Subject: sudolink.Path}
+	switch state {
+	case sudolink.Missing:
+		f.Cause = "the link to " + sudolink.Target + " is missing, so 'sudo qhost' may not find the program"
+		f.NextStep = "Run 'sudo " + sudolink.Target + " doctor --fix'."
+		f.Repair = &kit.Repair{Summary: "Make the link " + sudolink.Path + " to " + sudolink.Target, NeedsRoot: true,
+			Display: []string{"ln -s " + sudolink.Target + " " + sudolink.Path},
+			Run:     func(context.Context) error { _, err := sudolink.Ensure(e.Root); return err }}
+	case sudolink.Foreign:
+		f.Cause = "this is not the link to " + sudolink.Target + ", so 'sudo qhost' may run another program or none"
+		f.NextStep = "Find out where it comes from and move it away, then run 'sudo " + sudolink.Target + " doctor --fix'."
+	default:
+		return nil, nil
+	}
+	return []kit.Finding{f}, nil
 }
 
 // compareVersions reports each running service whose version differs from the installed program. A service that

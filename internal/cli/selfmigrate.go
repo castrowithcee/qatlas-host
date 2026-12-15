@@ -145,7 +145,8 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 			"afterwards. It then makes the drop folders for events below /var/spool/qhost-events and their tmpfiles rule for the\n" +
 			"services that are set up, which the update does before they restart; a failure there is a warning. It then writes the units of the root helper, qhost-helper.socket and qhost-helper@.service, where\n" +
 			"they are missing or differ, reloads systemd and enables and starts the socket, restarting it when a unit changed; a\n" +
-			"failure there is a warning too. Where SELinux is active (enforcing or permissive), it then installs the policy\n" +
+			"failure there is a warning too. On the RHEL family, where sudo does not search /usr/local/bin, it then makes the link\n" +
+			"/usr/bin/qhost to /usr/local/bin/qhost if nothing is there; something else there stays and is a warning. Where SELinux is active (enforcing or permissive), it then installs the policy\n" +
 			"module qhost where it is missing or differs (semodule --install), which lets the deploy services start the docker\n" +
 			"client under NoNewPrivileges, and sets the permanent rule\n" +
 			"of the SELinux label that sshd needs for the keys of the control stations in /var/lib/qhost-control/.ssh\n" +
@@ -210,6 +211,7 @@ func runMigrate(c *cobra.Command, program *cobracli.Program) ([]string, error) {
 			NextStep: "Fix the cause named in the message, then run 'sudo qhost update " + migrateCommand + "' again."}
 	}
 	reportHelper(ctx, root, stderr)
+	reportSudoLink(root, stderr)
 	reportSELinux(ctx, root, stderr)
 	reportManpages(program, root, stderr)
 	warnAfterUpdate(c.Context(), stderr, doctorSkipRunning...)

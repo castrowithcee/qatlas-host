@@ -254,7 +254,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 configuration (until the receiver is set up, which then checks it) and the engine state of each source; a\n" +
 	"                 missing or empty file is none\n" +
 	"  program        /usr/local/bin/qhost exists; the running host and deploy services run its version; no service\n" +
-	"                 runs a program file that was replaced after its start\n\n" +
+	"                 runs a program file that was replaced after its start; on the RHEL family the link /usr/bin/qhost\n" +
+	"                 leads to the program, since sudo does not search /usr/local/bin there (a warning)\n\n" +
 	"A check whose prerequisite has a finding that is not ok is not run and shows as unchecked with the reason.\n\n" +
 	"Without sudo an administrator in the group qhost sees everything that is readable. The action log of the host\n" +
 	"service, the stored state of each deploy service and whether its engine answers are read through a read command\n" +
@@ -298,7 +299,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                   broken hash chain of the action log has no repair\n" +
 	"  transitions      the pending transition, with the code of 'qhost update migrate'; a step only the\n" +
 	"                   deploy service runs at its start by a restart of that service\n" +
-	"  program          a restart of each service that runs a replaced program file\n" +
+	"  program          a restart of each service that runs a replaced program file; the link /usr/bin/qhost if nothing\n" +
+	"                   is there, while something else there has no repair\n" +
 	"  SELinux          'semanage fcontext --add' (or --modify) with the type of the path, which needs the package\n" +
 	"                   policycoreutils-python-utils, then 'restorecon -R' on the folder; the policy module qhost with\n" +
 	"                   'semodule --install' from a copy in a new temporary folder; the mode of SELinux stays\n" +

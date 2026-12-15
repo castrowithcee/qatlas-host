@@ -268,6 +268,8 @@ self_update() {
 	hpid=$(vm systemctl show -p MainPID --value qhost)
 	dpid=$(vm systemctl show -p MainPID --value qhost-deploy)
 	log 'updating qhost to v0.2.0 with the self-update'
+	# An earlier release made no link for sudo, so the update has to.
+	vm 'rm /usr/bin/qhost' || fail 'the installation made no link /usr/bin/qhost'
 	out=$(vm 'qhost update --yes --confirm 2>&1') || fail "qhost update failed: $out"
 	wait_vm 'the updated services' 60 'systemctl is-active -q qhost && systemctl is-active -q qhost-deploy &&
 		qhost --output json status 2>&1 | grep -q "\"deploy_service\": *\"running\""'
@@ -276,7 +278,8 @@ self_update() {
 	printf '%s' "$out" | grep -q '"host_version": *"v0.2.0"' || fail "the host service does not run v0.2.0: $out"
 	[ "$(vm systemctl show -p MainPID --value qhost)" != "$hpid" ] || fail 'the update did not restart the host service'
 	[ "$(vm systemctl show -p MainPID --value qhost-deploy)" != "$dpid" ] || fail 'the update did not restart the deploy service'
-	log 'both services run v0.2.0 after the self-update'
+	out=$(vm 'sudo qhost status 2>&1') || fail "sudo does not find qhost after the update: $out"
+	log 'both services run v0.2.0 after the self-update, and sudo finds qhost'
 }
 
 # label_type prints the SELinux type of the path $1 in the VM.
