@@ -35,6 +35,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
+	"github.com/castrowithcee/qatlas-host/internal/hostwatch"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
@@ -104,11 +105,11 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	defer s.startProfiles(ctx, cfg, now)()
 	log.Info("host service started")
 	sweepDone := s.startSweep(ctx)
-	s.hosts = &hostWatch{stateDir: cfg.StateDir, areaFile: cmp.Or(cfg.areaFile, areas.FilePath), log: log, keyMu: &s.keyMu, swapped: s.recordSwap}
-	if s.hosts.newTick = cfg.hostsTicker; s.hosts.newTick == nil {
-		s.hosts.newTick = realTicker
+	s.hosts = &hostwatch.Watch{StateDir: cfg.StateDir, AreaFile: cmp.Or(cfg.areaFile, areas.FilePath), Log: log, KeyMu: &s.keyMu, Swapped: s.recordSwap}
+	if s.hosts.NewTick = cfg.hostsTicker; s.hosts.NewTick == nil {
+		s.hosts.NewTick = realTicker
 	}
-	hostsDone := s.hosts.start(ctx)
+	hostsDone := s.hosts.Start(ctx)
 	stationsDone := s.serveStations(ctx, cfg.StationEndpoint)
 	s.serve(ctx, l, false)
 	stationsDone()
@@ -201,10 +202,10 @@ type server struct {
 	profiles *profileWatch
 	vault    *hostvault.Store
 	// keyMu lets one redemption, swap of the key or catch-up of a round change the keys and pairings of this
-	// instance at a time. It is held over network work and never together with hostWatch.mu.
+	// instance at a time. It is held over network work and never together with the lock inside hostwatch.Watch.
 	keyMu sync.Mutex
 	// hosts asks the hosts this instance is coupled to; set before the first request.
-	hosts *hostWatch
+	hosts *hostwatch.Watch
 	// recipes are the recipes whose secret settings the vault takes.
 	recipes *recipe.Registry
 	// recipeState and cscliPath are where the list of bans looks for CrowdSec.

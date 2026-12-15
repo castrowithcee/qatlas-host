@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
+	"github.com/castrowithcee/qatlas-host/internal/host/rootresult"
 )
 
 func TestTheIDOfAControlStationIsAPlainWord(t *testing.T) {
@@ -93,7 +93,7 @@ func TestStationShellTakesOnlyTheForcedCommandOfAValidID(t *testing.T) {
 
 func TestTheAlertsAnswerOfAControlStationHoldsOnlyTimeProgramAndService(t *testing.T) {
 	full := HostAlertsResult{
-		OOM:          []roothelper.OOMEvent{{Time: time.Date(2026, 1, 1, 10, 0, 0, 0, time.UTC), Program: "demo", Service: "demo-app.service"}},
+		OOM:          []rootresult.OOMEvent{{Time: time.Date(2026, 1, 1, 10, 0, 0, 0, time.UTC), Program: "demo", Service: "demo-app.service"}},
 		BackupNotice: BackupNoticeFailed,
 	}
 	raw, err := json.Marshal(full.ForStation())
