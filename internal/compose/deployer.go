@@ -136,6 +136,11 @@ func (d *Deployer) Diagnose(ctx context.Context, st stacks.Stack, log *engine.Lo
 	return d.Exec.diagnose(ctx, st, log)
 }
 
+// DiagnoseContainer reads why one container failed; see Executor.diagnoseContainer.
+func (d *Deployer) DiagnoseContainer(ctx context.Context, id string) (engine.ContainerFinding, error) {
+	return d.Exec.diagnoseContainer(ctx, id)
+}
+
 // Restore implements engine.Deployer.
 func (d *Deployer) Restore(ctx context.Context, st stacks.Stack, id string, log *engine.Log) error {
 	if d.Backups == nil {

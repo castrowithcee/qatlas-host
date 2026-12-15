@@ -256,12 +256,8 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 			item.Findings = append(item.Findings, info)
 		}
 		if f := s.Failure; f != nil {
-			detail := "since " + f.Since.UTC().Format(time.RFC3339) + ": " + f.Kind
-			if f.Container != "" {
-				detail += " " + f.Container
-			}
-			item.Findings = append(item.Findings, control.FindingInfo{Kind: engine.FindingContainerFailed, Detail: printable(detail)})
-			item.Failure = &control.FailureInfo{Kind: printable(f.Kind), Container: printable(f.Container), Since: f.Since}
+			item.Findings = append(item.Findings, control.FindingInfo{Kind: engine.FindingContainerFailed, Detail: printable(failureDetail(*f))})
+			item.Failure = failureInfo(*f)
 		}
 		if r := s.Repair; r != nil {
 			item.Repair = &control.RepairInfo{Attempts: r.Attempts, Max: engine.MaxRepairAttempts, Last: r.Last, Next: r.Next}
