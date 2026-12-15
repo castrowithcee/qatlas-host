@@ -63,6 +63,7 @@ deploy         scenario_deploy
 deploy         scenario_containers
 deploy         scenario_container_logs
 deploy         scenario_read_access
+deploy         scenario_mcp
 deploy         scenario_proposals
 deploy         scenario_container_actions
 deploy         scenario_stack_actions

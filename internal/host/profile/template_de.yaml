@@ -2,9 +2,9 @@
 #
 # Ein Profil beschreibt, wie ein Host aussehen soll. Ausfüllen, dann prüfen:
 #   qhost profile check <datei>
-# Das Prüfen liest nur diesen Text. Es ändert nichts am Host und braucht kein root.
-# Lösche die Einträge, die du nicht willst. Heute prüft qhost jeden Eintrag, kann
-# ihn aber noch nicht anwenden: check meldet jeden gültigen Eintrag als "not-supported-yet".
+# Das Prüfen ändert nichts am Host und braucht kein root.
+# Lösche die Einträge, die du nicht willst. Heute vergleicht qhost nur "updates" mit dem
+# Host, jeden anderen gültigen Eintrag meldet check als "not-supported-yet".
 
 # Die Version dieses Dateiformats. Als erste Zeile stehen lassen.
 format: 1
