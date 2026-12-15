@@ -65,7 +65,7 @@ func newRoot() (*cobra.Command, *cobracli.Program, *notRunning, error) {
 		newTUICommand(), newSelfUpdateCommand(program), newDeployServiceCommand(program), newHookServiceCommand(program), newHookCommand(program, state),
 		newContainerCommand(program, state), newGrantCommand(program, state), newServiceCommand(program, state), newAuditCommand(program, state), newLogsCommand(program), newStorageCommand(program, state), newHostCommand(program, state, secrets), newSecurityCommand(program), newSoftwareCommand(program, state, secrets), newRouteCommand(program, state, secrets), newVPNCommand(program, secrets), newNetShowCommand(program, secrets), newHostBackupCommand(program, state, secrets), newDiagnoseCommand(program, secrets),
 		newUninstallCommand(program), newSetupCommand(program), newHeavyCommand(), newManpageCommand(program), newAgentGuideCommand(), newRootHelperCommand(),
-		newControlCommand(program, state, secrets))
+		newControlCommand(program, state, secrets), newMCPCommand(program, secrets))
 	doctorCmd, err := newDoctorCommand(program, secrets)
 	if err != nil {
 		return nil, nil, nil, err

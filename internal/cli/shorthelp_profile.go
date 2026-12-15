@@ -4,9 +4,9 @@ package cli
 var profileShortHelp = map[string]string{
 	"profile": `A profile is a YAML file that says what a host should look like. Every file starts with the version of its format.
 
-- check reads a file or pasted text and says per entry whether it fits, does not fit, or is valid but not supported on this host yet.
+- check reads a file or pasted text and says per entry whether it fits, differs from this host, does not fit the format, or is valid but not supported yet. Only updates is compared with the host today.
 - template prints a commented template to fill in, in English or German.
-- check and template only read text: nothing runs, no network, no sudo, nothing changes on the host.
+- check and template use no network and no sudo, and nothing changes on the host.
 - assign and unassign give a layer (base, role or deviation) its one profile or take it away, with sudo. show merges the layers per building block and names the layer of each.
 - source takes profiles from a Git repository, with or without a remote.
 - A plain password is allowed only in a one-time setup file and is never stored or printed. See 'qhost help profiles'.
@@ -16,8 +16,8 @@ Example:
 
 	"profile check": `check reads a file, or standard input, and prints one line per entry.
 
-- fits: the entry is valid and this host supports it. does-not-fit: the reason follows, without any value from the file. not-supported-yet: valid, but this host cannot apply it yet.
-- A missing, unknown or newer format version refuses the whole file. Exit code 1 if an entry does not fit.
+- fits: the entry is valid and, for updates, this host is as it wants. differs: valid, but this host is not as it wants; the message says what differs. not-read: the state of the host could not be read. does-not-fit: the reason follows, without any value from the file. not-supported-yet: valid, but qhost cannot compare or apply it yet.
+- A missing, unknown or newer format version refuses the whole file. Exit code 1 if an entry does not fit, 0 when the host only differs.
 - --setup reads the file as a one-time setup file that may hold the admin password in plain text. It is checked for its form only and never stored or printed.
 
 Examples:

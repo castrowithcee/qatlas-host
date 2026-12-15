@@ -2,8 +2,10 @@ package cli
 
 import (
 	"errors"
+	"fmt"
 	"io"
 	"os"
+	"slices"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -14,37 +16,44 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
+	"github.com/castrowithcee/qatlas-host/internal/host/profilehost"
+	"github.com/castrowithcee/qatlas-host/internal/schedule"
 )
 
 const profileLong = "A profile is a YAML file that says what a host should look like: the administrator with SSH keys, how SSH is\n" +
 	"secured, the firewall ports with the reason for each, automatic updates, recipes and purpose areas. Every file\n" +
 	"starts with the version of its format, and older versions stay readable. check reads a file or pasted text and\n" +
-	"says for each entry whether it fits, does not fit, or is valid but cannot be applied on this host yet. It only\n" +
-	"reads text: it runs nothing, uses no network, needs no sudo and changes nothing. template prints a commented\n" +
-	"template to fill in. assign and unassign give a layer (base, role or deviation) its one profile or take it away,\n" +
+	"says for each entry whether it fits, differs from this host, does not fit the format, or is valid but cannot be\n" +
+	"compared yet. It compares only updates with the host today. It uses no network, needs no sudo and changes nothing.\n" +
+	"template prints a commented template to fill in. assign and unassign give a layer (base, role or deviation) its one profile or take it away,\n" +
 	"with sudo, and show merges the layers per building block and names the layer of each. source takes profiles from a Git\n" +
 	"repository, with or without a remote, and shows when it has a new state. A plain password is allowed\n" +
 	"only in a one-time setup file (check --setup); it is never stored and never printed. See 'qhost help profiles'."
+
+const profileCheckLong = "check reads the file, or standard input when no file or - is given, up to 64 KiB, and prints one line for each entry: fits,\n" +
+	"differs with what this host has differently, not-read when the state of the host could not be read, does-not-fit\n" +
+	"with what is wrong in the file, or not-supported-yet for a valid entry that qhost cannot compare or apply yet.\n" +
+	"Only updates is compared with the host today, by asking the package manager and systemd. The reasons\n" +
+	"never quote a value from the file. A file whose format version is missing, unknown or newer than this\n" +
+	"program reads is refused as a whole. The exit code is 1 if an entry does not fit or the file cannot be read,\n" +
+	"and 0 when the host only differs.\n" +
+	"--setup reads the file as a one-time setup file, the only kind that may hold the password of the admin in\n" +
+	"plain text; the password is checked for its form only, never stored and never printed. See 'qhost help profiles'."
 
 func newProfileCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
 	group := &cobra.Command{Use: "profile", Short: "Check, assign and show host profiles, or print a template to fill in", Long: profileLong}
 	var setup bool
 	check := &cobra.Command{
 		Use:   "check [file]",
-		Short: "Check a profile file or text from standard input without changing anything",
-		Long: "check reads the file, or standard input when no file or - is given, up to 64 KiB, and prints one line for each entry: fits,\n" +
-			"does-not-fit with the reason, or not-supported-yet for a valid entry this host cannot apply yet. The reasons\n" +
-			"never quote a value from the file. A file whose format version is missing, unknown or newer than this\n" +
-			"program reads is refused as a whole. The exit code is 1 if an entry does not fit or the file cannot be read.\n" +
-			"--setup reads the file as a one-time setup file, the only kind that may hold the password of the admin in\n" +
-			"plain text; the password is checked for its form only, never stored and never printed. See 'qhost help profiles'.",
-		Args: cobra.MaximumNArgs(1),
+		Short: "Check a profile file or text from standard input against its format and this host, without changing anything",
+		Long:  profileCheckLong,
+		Args:  cobra.MaximumNArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			data, err := readProfile(args)
 			if err != nil {
 				return err
 			}
-			report, err := profile.Check(data, profile.Options{Setup: setup})
+			report, err := profile.CheckHost(c.Context(), data, profile.Options{Setup: setup}, profileHost())
 			if err != nil {
 				return &cli.Failure{Code: output.CodeInvalidRequest, Message: err.Error(),
 					NextStep: "Fix the file as the message says and check again; 'qhost profile template' prints a file to start from.", Cause: err}
@@ -85,6 +94,19 @@ func newProfileCommand(program *cobracli.Program, state *notRunning, secrets *re
 	group.AddCommand(check, template)
 	addProfileLayerCommands(group, program, state, secrets)
 	return group
+}
+
+// profileHost is the access of the building blocks to this host.
+func profileHost() profile.Env {
+	return profilehost.Env(updatesEnv, func() (profilehost.Place, error) {
+		s, _, err := schedule.Read(schedulePaths())
+		if err != nil {
+			return profilehost.Place{}, fmt.Errorf("read the schedule of the host: %w", err)
+		}
+		places := s.Places()
+		i := slices.IndexFunc(places, func(p schedule.Place) bool { return p.Name == schedule.PlaceHostUpdates })
+		return profilehost.Place{Days: places[i].Days.Names(), Start: places[i].Start, Zone: s.Zone}, nil
+	})
 }
 
 // readProfile reads the named file or standard input up to the size limit plus one byte, which Check refuses.
