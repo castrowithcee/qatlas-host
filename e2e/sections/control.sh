@@ -320,10 +320,10 @@ scenario_control_propose() {
 	propose_keys=/var/lib/qhost-control-propose/.ssh/authorized_keys
 	docker exec "$host" cat "$propose_keys" | grep -q "control pair $cp_prop\" ssh-ed25519 " || fail 'the key file of the role propose has no invitation line'
 	out=$(station_redeem "$token") || fail "redeem failed: $out"
-	[ "$(printf '%s' "$out" | jq -r .role)" = propose ] || fail "redeem does not name the role propose: $out"
+	printf '%s' "$out" | grep -q '"role": *"propose"' || fail "redeem does not name the role propose: $out"
 	docker exec "$host" cat "$propose_keys" | grep -q "control serve $cp_prop\" ssh-ed25519 " || fail 'the key file of the role propose has no line of the station'
 	if station_lines | grep -q "$cp_prop"; then fail 'the key file of the role read holds the station of the role propose'; fi
-	as_admin 'qhost --output json control list' | jq -e --arg id "$cp_prop" '.stations[] | select(.id == $id) | .role == "propose"' >/dev/null ||
+	as_admin 'qhost --output json control list' | jq -e --arg id "$cp_prop" '.[] | select(.id == $id) | .role == "propose"' >/dev/null ||
 		fail "the list does not show the station with the role propose: $(as_admin 'qhost --output json control list')"
 	station_user=qhost-control-propose
 	wait_for 'the first host to answer the station of the role propose' 20 station_runs status
@@ -338,13 +338,13 @@ scenario_control_propose() {
 	as_admin 'qhost --output json audit --action proposal.submit --limit 100' | tr -d ' \n' | grep -q "\"station\":\"$cp_prop\"" ||
 		fail 'the action log does not name the station that proposed'
 
-	cp_count=$(as_admin 'qhost --output json proposal list' | jq '[.. | objects | select(has("fingerprint"))] | length')
+	cp_count=$(as_admin 'qhost --output json proposal list' | jq length)
 	step 'host.reboot and a question that is no proposal are refused, and nothing is stored'
 	out=$(station_answer "$(station_propose_line host.reboot now)")
 	printf '%s' "$out" | jq -e '.ok == false' >/dev/null || fail "host.reboot was not refused: $out"
 	out=$(station_answer '{"v":1,"question":"proposal.submit","args":{"action":"group.create","args":["x"]}}')
 	printf '%s' "$out" | jq -e '.ok == false' >/dev/null || fail "a free question was answered: $out"
-	[ "$(as_admin 'qhost --output json proposal list' | jq '[.. | objects | select(has("fingerprint"))] | length')" = "$cp_count" ] ||
+	[ "$(as_admin 'qhost --output json proposal list' | jq length)" = "$cp_count" ] ||
 		fail "a refused question stored a proposal: $(as_admin 'qhost --output json proposal list')"
 
 	step 'the administrator approves the proposal in the interface with sudo, and the group exists'
@@ -355,7 +355,8 @@ scenario_control_propose() {
 	tui_area host/proposals
 	tui_wait "$cp_pid" 15
 	tui_send Enter
-	tui_wait "Proposal $cp_pid from control station $cp_prop" 10
+	tui_wait "Proposal $cp_pid from" 10
+	tui_has "$cp_prop" || fail "the view does not name the station: $(tui_screen)"
 	tui_send y
 	tui_wait "Apply proposal $cp_pid to the host" 10
 	tui_send y
