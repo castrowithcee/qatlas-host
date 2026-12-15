@@ -201,8 +201,8 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # A package source on disk for the update tests, since the host has no internet when they run: the counterpart of the
 # Debian one above. Dummy packages in two versions: the old ones are installed, the new ones sit in the repository
 # /srv/e2e-rpm, where an advisory (updateinfo.xml) names qhost-e2e-security 1.1 as a security update. A third dummy
-# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe. restic and borgbackup are real
-# packages of EPEL, kept for the section epel (see below). e2e/lib writes the .repo file, so the source is off until a
+# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe, and neither is mc, a stand-in for the
+# package of the distribution. restic, borgbackup, fzf and micro are real packages of EPEL, kept for the section epel (see below). e2e/lib writes the .repo file, so the source is off until a
 # test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
 RUN dnf install -y rpm-build createrepo_c && dnf clean all
 
@@ -217,7 +217,7 @@ RUN set -eu; \
 	repo=/srv/e2e-rpm; old=/var/lib/qhost-e2e/old; top=$(mktemp -d); \
 	mkdir -p "$repo" "$old"; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo" \
-		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo" "qhost-e2e-recipe 1.0 $repo"; do \
+		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo" "qhost-e2e-recipe 1.0 $repo" "mc 1.0 $repo"; do \
 		set -- $spec; \
 		printf 'Name: %s\nVersion: %s\nRelease: 1\nSummary: e2e dummy package\nLicense: MIT\nBuildArch: noarch\n%%description\ne2e dummy package\n%%files\n' \
 			"$1" "$2" >"$top/p.spec"; \
@@ -240,8 +240,8 @@ RUN set -eu; \
 	rm -f /tmp/updateinfo.xml
 
 # A copy of EPEL for the section epel, which serves it on the simulated host for the metalink of the Fedora project and
-# for a mirror: the real restic and borgbackup packages with the signature of EPEL, which the key of the recipe checks, an
-# index made here, and a metalink that names it, as mirrors.fedoraproject.org does for a mirror. Everything the two packages
+# for a mirror: the real restic, borgbackup, fzf and micro packages with the signature of EPEL, which the key of the recipe checks, an
+# index made here, and a metalink that names it, as mirrors.fedoraproject.org does for a mirror. Everything these packages
 # need is installed and stays in the image, as for the package source of Docker below; they and the EPEL key are taken out
 # again, so that the host has no EPEL. /srv/e2e-crb is the empty repository of the stand-in for CRB, whose .repo file the
 # section writes.
@@ -250,10 +250,10 @@ RUN set -eu; \
 	repo=$top/pub/epel/$major/Everything/$arch; \
 	dnf install -y epel-release; \
 	dnf config-manager --set-enabled crb; \
-	dnf install -y restic borgbackup; \
+	dnf install -y restic borgbackup fzf micro; \
 	mkdir -p "$repo"; \
-	dnf download --destdir "$repo" restic borgbackup; \
-	rpm -e restic borgbackup; \
+	dnf download --destdir "$repo" restic borgbackup fzf micro; \
+	rpm -e restic borgbackup fzf micro; \
 	dnf remove -y epel-release; \
 	for key in $(rpm -qa gpg-pubkey --queryformat '%{NAME}-%{VERSION}-%{RELEASE} %{SUMMARY}\n' | awk 'tolower($0) ~ /epel/ { print $1 }'); do rpm -e "$key"; done; \
 	dnf config-manager --set-disabled crb; \

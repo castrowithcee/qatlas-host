@@ -7,8 +7,8 @@
 # foreign, stays unchanged until it is taken over, and removing a taken-over tool ends only the lead of qhost.
 # The tmux recipe is taken over from the tmux of the image and imports a configuration for a user and for the system,
 # undone each time. restic and borg install their package on Debian; on the Rocky hosts, where the packages are only
-# in EPEL, the section epel covers them. fzf is refused there, since qhost sets EPEL up for restic and borg only. It runs
-# on Debian and on the Rocky Linux hosts, each with the package source of its family (lib/packages.sh).
+# in EPEL, the section epel covers them. So it does for fzf; here the work tool is mc on the Rocky hosts, whose
+# distribution has it, and fzf on Debian, each a dummy package. It runs on Debian and on the Rocky Linux hosts, each with the package source of its family (lib/packages.sh).
 # Needs install: the host service, the release with the test recipe and the journal of the host changes.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -208,21 +208,13 @@ scenario_software() {
 	software_apply remove tmux >/dev/null
 	[ -n "$(docker exec "$host" tmux -V 2>/dev/null)" ] || fail 'software remove of a taken-over tmux removed tmux'
 
-	step 'a work tool recipe (fzf) installs its package from the local source and removes it again'
-	case $host_os in
-	rocky*)
-		# only in EPEL, and qhost sets EPEL up for restic and borg only: refused
-		if out=$(as_admin 'sudo qhost software install fzf --confirm 2>&1'); then fail "software install fzf succeeded on the RHEL family: $out"; fi
-		printf '%s' "$out" | grep -q EPEL || fail "software install fzf does not name EPEL: $out"
-		[ -z "$(package_version fzf)" ] || fail 'fzf is installed after the refused software install fzf'
-		;;
-	*)
-		flat=$(software_apply install fzf)
-		[ -n "$(package_version fzf)" ] || fail 'fzf is not installed after software install fzf'
-		flat=$(software_apply remove fzf)
-		[ -z "$(package_version fzf)" ] || fail 'fzf is still installed after software remove fzf'
-		;;
-	esac
+	case $host_os in rocky*) work_tool=mc ;; *) work_tool=fzf ;; esac
+	step "a work tool recipe ($work_tool) installs its package from the local source and removes it again"
+	software_apply install "$work_tool" >/dev/null
+	[ -n "$(package_version "$work_tool")" ] || fail "$work_tool is not installed after software install $work_tool"
+	[ "$(software_status "$work_tool")" = installed ] || fail "software list shows $(software_status "$work_tool") for $work_tool, want installed"
+	software_apply remove "$work_tool" >/dev/null
+	[ -z "$(package_version "$work_tool")" ] || fail "$work_tool is still installed after software remove $work_tool"
 
 	step 'the action log names the person behind sudo for every recipe change'
 	rows=$(host_audit_rows)
