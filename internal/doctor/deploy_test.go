@@ -205,6 +205,7 @@ func TestEveryRefusalOfTheStoredStateIsAFinding(t *testing.T) {
 	f.stored("sources.json", `{"version":99,"sources":[]}`)
 	f.stored("grants.json", `{"schema":7,"grants":[]}`)
 	f.stored("stacks-repo.json", `{"version":0}`)
+	f.stored("runtime.db", strings.Repeat("not a database ", 20))
 	f.write(hookservice.DefaultConfigPath, []byte(`{"version":5}`), 0o644)
 	r := f.run()
 	want := map[string][]string{
@@ -212,6 +213,7 @@ func TestEveryRefusalOfTheStoredStateIsAFinding(t *testing.T) {
 		"/var/lib/qhost-deploy/grants.json":      {"format number 7", "reads 1"},
 		"/var/lib/qhost-deploy/stacks-repo.json": {"no format number", "reads 1"},
 		"/etc/qhost-hook/config.json":            {"format number 5", "reads 2"},
+		"/var/lib/qhost-deploy/runtime.db":       {"no format number", "reads 1363694129"},
 	}
 	n := 0
 	for _, x := range r.Findings {
