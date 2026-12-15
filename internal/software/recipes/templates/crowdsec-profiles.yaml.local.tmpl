@@ -1,0 +1,13 @@
+# Written by qhost. How long CrowdSec blocks an address. CrowdSec reads this profile before those of profiles.yaml,
+# which still decide about everything but single addresses.
+name: qhost_ip_remediation
+filters:
+ - Alert.Remediation == true && Alert.GetScope() == "Ip"
+decisions:
+ - type: ban
+   duration: {{seconds .bantime}}
+{{- with banExpr .}}
+# The number of earlier decisions for the address picks the duration.
+duration_expr: "{{.}}"
+{{- end}}
+on_success: break
