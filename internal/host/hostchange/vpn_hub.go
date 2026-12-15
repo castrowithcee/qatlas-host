@@ -153,8 +153,8 @@ func (h VPNHost) CheckHubFirewall(ctx context.Context) error {
 	if rhel, _ := pkgmgr.RHELFacts(env.FS); rhel == "" && !hostfirewall.FirewalldLeads(ctx, env) {
 		return nil
 	}
-	return Refusef("the hub of your own VPN needs ufw as the firewall of its host, and the firewall of this host is firewalld " +
-		"(as on RHEL, Rocky Linux and AlmaLinux), so it cannot be the hub. Set the hub up on a host with Debian or Ubuntu; this host can join it with qhost vpn join")
+	return Refusef("the hub of your own VPN needs ufw as the firewall of its host, and ufw is not on here: a host with firewalld, " +
+		"the firewall of RHEL, Rocky Linux and AlmaLinux, cannot be the hub. Set the hub up on a host with Debian or Ubuntu; this host can join it with qhost vpn join")
 }
 
 // hubParts are the parts of a new hub around the part that makes its configuration with the key and the part that records
