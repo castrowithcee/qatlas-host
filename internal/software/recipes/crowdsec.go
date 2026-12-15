@@ -73,7 +73,8 @@ func crowdsecRecipe() recipe.Recipe {
 			recipe.Source{Name: "crowdsec", URIs: []string{"https://packagecloud.io/crowdsec/crowdsec/{distro}"},
 				Suites: []string{"{codename}"}, Components: []string{"main"}, Key: crowdsecKey,
 				RPMBaseURL: "https://packagecloud.io/crowdsec/crowdsec/rpm_any/rpm_any/$basearch", RPMKey: crowdsecRPMKey},
-			recipe.Package{Names: []string{"crowdsec", "crowdsec-firewall-bouncer-nftables"}},
+			// The bouncer gets its key from the cscli of crowdsec while it is installed.
+			recipe.Package{Names: []string{"crowdsec", "crowdsec-firewall-bouncer-nftables"}, RPMOrdered: true},
 			recipe.File{Path: "/etc/crowdsec/config.yaml.local", Template: "crowdsec-config.yaml.local.tmpl"},
 			recipe.File{Path: CrowdSecProfilesPath, Template: "crowdsec-profiles.yaml.local.tmpl"},
 			recipe.File{Path: "/etc/crowdsec/local_api_credentials.yaml.local", Template: "crowdsec-credentials.yaml.local.tmpl"},
