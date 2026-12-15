@@ -160,7 +160,7 @@ func (m *Model) fillHostProposals() {
 			kind = m.text.Lookup(textPropKindFree)
 			p.tones[kind] = kittui.StyleWarn
 		}
-		items[i] = kittui.ListItem{ID: id, Cells: []string{proposalShort(it.ID), kind, proposalShort(it.SubmitterName),
+		items[i] = kittui.ListItem{ID: id, Cells: []string{proposalShort(it.ID), kind, m.proposalSubmitter(it, false),
 			m.reasonCell(it.Reason), m.proposalTime(it.Submitted), m.proposalTime(it.Expires), word}}
 		p.byID[id] = it
 	}
@@ -365,7 +365,7 @@ func (d hostProposalDetail) approvable() bool {
 // openHostProposalView shows the proposal in a sheet; its yes goes on to the approval.
 func (m *Model) openHostProposalView(d hostProposalDetail) {
 	t := m.text
-	question := m.askedWithReason(d.info.Reason, t.Lookup(textHostPropQuestion, proposalShort(d.info.ID), proposalShort(d.info.SubmitterName)))
+	question := m.askedWithReason(d.info.Reason, t.Lookup(textHostPropQuestion, proposalShort(d.info.ID), m.proposalSubmitter(d.info, false)))
 	body := func(width int) []string { return m.hostProposalLines(d, width) }
 	var yes func() tea.Cmd
 	answers := []kittui.Answer{{Action: actYes, Label: textKeyApprove}, {Action: actNo, Label: textAnswerClose}}
