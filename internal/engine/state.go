@@ -14,15 +14,15 @@ import (
 )
 
 const (
-	stateSchema = 4
+	stateSchema = 5
 	// keepRuns bounds the run history, and with it the run logs, per stack.
 	keepRuns = 50
 )
 
-// stateOlder are the older numbers of the state that are still read. Formats 2 to 4 only added optional
+// stateOlder are the older numbers of the state that are still read. Formats 2 to 5 only added optional
 // fields and a result word, so an older file is valid as it is; it is rewritten with stateSchema on the next
 // change.
-var stateOlder = []int{1, 2, 3}
+var stateOlder = []int{1, 2, 3, 4}
 
 // Results of a run.
 const (
@@ -194,6 +194,10 @@ type Failure struct {
 	Kind      string    `json:"kind"`
 	Container string    `json:"container,omitempty"`
 	Since     time.Time `json:"since"`
+	// Cause is the cause word of the event that reported the failure, empty when none is known; Finding is what
+	// Docker said about the container then, nil when it was not read. Its text is redacted.
+	Cause   string            `json:"cause,omitempty"`
+	Finding *ContainerFinding `json:"finding,omitempty"`
 }
 
 // folder returns the folder of the stack stored under name.
@@ -369,7 +373,7 @@ func validateState(s State) error {
 			return err
 		}
 		if err := errors.Join(validateObservation(st.Observe), validateFailedVersions(st.FailedVersions),
-			validateReadiness(st.Readiness), validateWindow(st.Window)); err != nil {
+			validateReadiness(st.Readiness), validateWindow(st.Window), validateFailureCause(st.Failure)); err != nil {
 			return err
 		}
 	}
@@ -445,7 +449,9 @@ func (s State) clone() State {
 			u.Patches = slices.Clone(u.Patches)
 			v.Updates = &u
 		}
-		v.Failure = clonePtr(v.Failure)
+		if v.Failure = clonePtr(v.Failure); v.Failure != nil {
+			v.Failure.Finding = v.Failure.Finding.clone()
+		}
 		v.Services, v.Images = append([]string(nil), v.Services...), slices.Clone(v.Images)
 		v.StoppedContainers = append([]string(nil), v.StoppedContainers...)
 		if v.Repair != nil {

@@ -293,7 +293,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, rootlessEngine(cfg.Engine), secrets.Apply, log); err != nil {
 		return err
 	}
-	if err := registerGrantCommands(registry, grantSvc); err != nil {
+	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, eng, store, grantStore, cfg.Engine, cfg.Sizes, log)); err != nil {
 		return err
 	}
 	if cfg.StateDir != "" {
@@ -327,7 +327,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	mon := newContainerMonitor(monitorConfig{
 		Docker: dock, Engine: eng, Clock: cfg.Clock, Interval: cfg.MonitorInterval, RepairDelays: cfg.RepairDelays, UnhealthyAfter: cfg.UnhealthyAfter, Log: log, Changed: eng.changes.Bump,
-		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) }, HTTPChecks: eng.httpChecks, Rootless: rootlessEngine(cfg.Engine),
+		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) }, HTTPChecks: eng.httpChecks, Rootless: rootlessEngine(cfg.Engine), Diagnose: failureDiagnosis(cfg.Deployer, eng, book),
 		Hook: func(ev MonitorEvent) {
 			logMonitorEvent(log, ev)
 			notifier.monitorEvent(ev)

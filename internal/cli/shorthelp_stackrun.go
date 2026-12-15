@@ -108,6 +108,18 @@ Example:
 
 Example:
   qhost stack size shop --measure`,
+
+	"stack move-check": `move-check shows what moving a stack to another host would take along, what blocks it and what it warns of.
+
+- The first lines say whether the stack can be exported and whether it can be imported into a source that exists.
+- Blocks stop the move: a stack that is the whole folder of its source (it can still be imported as a source of its own), a stack of a recipe, a stack of a rootless engine, changes not committed, a run going on, a bind mount or volume with its data outside the stack folder (system paths such as the Docker socket, network drives such as nfs and cifs included) and files the compose files need outside it (env_file, secrets, build context).
+- What could hide a block but could not be checked (a path with an unset variable, files named by include or extends, a compose file that cannot be read) is listed under 'not checked' and makes the answer 'not clear yet'.
+- Warnings name what stays behind: an absolute path to a folder inside the stack, external networks and volumes, volumes without a name, the way a database is dumped, the webhook, grants, promote_source of other stacks and registry logins (only the registry is named).
+- It also lists the routes, the published ports with the reason of the firewall and the images with their architecture. What could not be read is named under 'not checked' and is unknown, not empty.
+- It only reads and shows no value of .env, secrets.env or a command. It needs no sudo for an administrator in the group qhost.
+
+Example:
+  qhost stack move-check shop`,
 }
 
 // stackConfigShortHelp is the short form of the commands under 'stack secret' and 'stack settings'.

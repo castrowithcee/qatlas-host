@@ -1,5 +1,8 @@
-# Written by qhost. The address of the local API of CrowdSec; local_api_credentials.yaml.local and
-# bouncers/crowdsec-firewall-bouncer.yaml.local name the same address.
+# Written by qhost. How long CrowdSec remembers its alerts and their decisions, and the address of its local API;
+# local_api_credentials.yaml.local and bouncers/crowdsec-firewall-bouncer.yaml.local name the same address.
+db_config:
+  flush:
+    max_age: {{seconds .memory}}
 api:
   server:
     listen_uri: "{{index . "lapi-address"}}"

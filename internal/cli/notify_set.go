@@ -66,7 +66,7 @@ func newNotifySet(program *cobracli.Program, state *notRunning) *cobra.Command {
 	f.StringVar(&a.BaseURL, "base-url", "", "telegram: address of a Bot API server")
 	deprecatedDigestWait(f, &a.DigestWait)
 	f.StringSliceVar(&a.ImmediateEvents, "immediate-events", nil, "events sent at once, comma separated, among the events of the channel; replaces the list")
-	f.BoolVar(&sendLogs, "send-logs", false, "add the last container log lines to rolled-back and rollback-failed; --send-logs=false turns it off")
+	f.BoolVar(&sendLogs, "send-logs", false, "add the last container log lines to rolled-back, rollback-failed and container-failed; --send-logs=false turns it off")
 	f.StringVar(&a.Report, "report", "", "host channels: how often the security report is sent, off, daily or weekly")
 	addEngineFlag(cmd, &engine, notifyEngineUsage, notifyEngineNote)
 	return cmd

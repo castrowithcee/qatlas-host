@@ -31,6 +31,28 @@ type FailureInfo struct {
 	Kind      string    `json:"kind"`
 	Container string    `json:"container,omitempty"`
 	Since     time.Time `json:"since"`
+	// Cause is oom for a container killed for lack of memory, empty otherwise. Finding is what Docker said about
+	// the container when it failed, nil when it was not read.
+	Cause   string          `json:"cause,omitempty"`
+	Finding *FailureFinding `json:"finding,omitempty"`
+}
+
+// FailureFinding is the state of a failed container, the last results of its healthcheck, oldest first, and its
+// last log lines. The secrets of the stack are replaced in the text.
+type FailureFinding struct {
+	State     string         `json:"state"`
+	Health    string         `json:"health,omitempty"`
+	ExitCode  int            `json:"exit_code"`
+	OOMKilled bool           `json:"oom_killed"`
+	Restarts  int            `json:"restarts"`
+	Probes    []FailureProbe `json:"healthchecks,omitempty"`
+	Lines     []string       `json:"log_lines,omitempty"`
+}
+
+// FailureProbe is one result of a healthcheck.
+type FailureProbe struct {
+	ExitCode int    `json:"exit_code"`
+	Output   string `json:"output,omitempty"`
 }
 
 // HoldInfo says since when an operator mark is set.

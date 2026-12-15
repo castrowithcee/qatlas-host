@@ -89,6 +89,8 @@ func (m *Model) detailAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.beginMajor(), true
 	case actCancelRun:
 		return m.cancelRunKey()
+	case actMoveCheck:
+		return m.openMoveCheck(), true
 	}
 	if open := m.detailOpener(id); open != nil {
 		return open(), true
@@ -369,5 +371,6 @@ func (m *Model) detailHints() []kittui.Hint {
 			hints = append(hints, kittui.Hint{Action: actGrantRemove, Label: textKeyGrantRemove, Priority: 4})
 		}
 	}
+	hints = append(hints, kittui.Hint{Action: actMoveCheck, Label: textKeyMoveCheck, Priority: 4})
 	return append(hints, m.networkHints()...)
 }

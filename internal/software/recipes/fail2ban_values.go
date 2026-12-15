@@ -5,22 +5,20 @@ import (
 	"net/netip"
 	"regexp"
 	"strings"
+
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
 // The values of the fail2ban settings are written into a file that root's fail2ban reads, so each one is
 // checked against the exact syntax it may have, not only for line breaks.
 
-// fail2banTime is a duration of fail2ban: seconds, or a number with one unit. Zero and -1 (never unban) are
-// left out on purpose: a permanent ban is too easy to lock oneself out with.
-var fail2banTime = regexp.MustCompile(`^[1-9][0-9]{0,8}(s|m|h|d|w)?$`)
-
 var fail2banCount = regexp.MustCompile(`^[1-9][0-9]{0,3}$`)
 
+// validDuration accepts a duration as fail2ban reads it. Zero and -1 (never unban) are left out on purpose: a
+// permanent ban is too easy to lock oneself out with.
 func validDuration(v string) error {
-	if !fail2banTime.MatchString(v) {
-		return errors.New("the value must be a number with an optional unit s, m, h, d or w, for example 10m")
-	}
-	return nil
+	_, err := recipe.ParseDuration(v)
+	return err
 }
 
 func validCount(v string) error {

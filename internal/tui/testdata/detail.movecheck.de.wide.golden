@@ -1,0 +1,47 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Was nimmt der Umzug des Stacks demo-stack auf einen anderen Host mit, und was hält ihn auf?                           
+                                                                                                                        
+  Das liest nur: Nichts wird geändert, kopiert oder gestartet.                                                          
+                                                                                                                        
+  Urteil                                                                                                                
+    Export auf einen anderen Host  gesperrt                                                                             
+    Import in eine bestehende Quelle  gesperrt                                                                          
+                                                                                                                        
+  Sperren (2)                                                                                                           
+  Der Umzug geht nicht, solange sie bestehen.                                                                           
+    Der Stack ist der ganze Ordner seiner Quelle und passt deshalb nicht in eine Quelle, die auf dem anderen Host schon 
+    besteht. Als eigene Quelle lässt er sich trotzdem importieren.                                                      
+      Zu tun: Importiere ihn auf dem anderen Host als neue Quelle.                                                      
+      Das sperrt nur den Import in eine bestehende Quelle.                                                              
+    Ein Ordner oder ein Volume hält seine Daten außerhalb des Stack-Ordners, und was dort liegt, zieht nicht mit um.    
+      Zu tun: Lege die Daten in den Stack-Ordner und binde sie in der Compose-Datei mit einem relativen Pfad wie ./data 
+      ein.                                                                                                              
+      Betrifft: db: /srv/db-data                                                                                        
+                                                                                                                        
+  Warnungen (1)                                                                                                         
+  Der Umzug geht, aber das bleibt zurück oder braucht deine Aufmerksamkeit.                                             
+    Ein Webhook ruft diesen Stack auf. Seine geheime Adresse gehört zu diesem Host, der andere Host braucht eine neue.  
+      Zu tun: Lege auf dem anderen Host einen Webhook für den Stack an und trage seine Adresse dort ein, wo der alte    
+      aufgerufen wurde.                                                                                                 
+      Betrifft: hook-1                                                                                                  
+                                                                                                                        
+  Routen, die mitgehen (1)                                                                                              
+    demo.example.org führt zum Dienst web                                                                               
+                                                                                                                        
+  Ports, die der Stack veröffentlicht (2)                                                                               
+    Port 8080 des Dienstes web: in der Firewall offen, Grund: demo site                                                 
+    Port 8443 des Dienstes web: ob die Firewall ihn öffnet, ist unbekannt                                               
+                                                                                                                        
+  Images (2)                                                                                                            
+    demo/web:1.2, Architektur: amd64                                                                                    
+    demo/db:9, Architektur: unbekannt                                                                                   
+                                                                                                                        
+  Konnte nicht geprüft werden (2)                                                                                       
+    Pfade, die von einer Variable ohne Wert abhängen, daher sind sie nicht geprüft: ${DATA}/db                          
+      Hier kann sich eine Sperre verbergen, der Umzug ist daher erst nach der Prüfung klar.                             
+    Firewall-Ports: Die Liste ließ sich nicht lesen, oder der Host hat keine.                                           
+n/esc/enter schließen  ? Hilfe  k Aktionen                                                                  ↑/↓ Scrollen

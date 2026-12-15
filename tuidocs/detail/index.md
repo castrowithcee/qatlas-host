@@ -26,6 +26,7 @@ On the overview these keys open a form, a list or a question. Nothing changes be
 - {rollback} goes back to the state before the last update. It needs a successful update run.
 - {promote} takes over the versions of another stack.
 - {netjoin}, {netleave} and {netadopt} manage the join of a service to the proxy network. They work where the Network panel shows a state they act on.
+- {movecheck} shows what moving the stack to another host takes along and what stops it. It only reads.
 - {hookadd} and {hookremove} manage webhooks. They work once a webhook receiver is set up.
 - {grantadd} and {grantremove} manage grants.
 - {containerlogs} opens the log of the containers and {files} the files of the stack folder.
