@@ -86,7 +86,7 @@ pf_drift() {
 	tui_send e
 	tui_wait 'Bring updates on this host' 10
 	tui_send y
-	tui_wait 'Done: Set up automatic updates' 120
+	tui_wait 'Done: Bring updates on this host' 120
 	tui_send Enter
 	tui_wait 'The host matches.' 20
 	[ "$(docker exec "$host" systemctl is-active "$pf_timer")" = active ] || fail "$pf_timer does not run after the change"
