@@ -23,3 +23,9 @@ func TestARoundThatRunsIsJoinedNotStartedAgain(t *testing.T) {
 		t.Fatal("a second round was started")
 	}
 }
+
+func TestAClientWaitsLongerThanOneQuestionToAHost(t *testing.T) {
+	if control.CoupledTimeout <= stationquery.Limit {
+		t.Fatalf("a client waits %s, a question takes up to %s", control.CoupledTimeout, stationquery.Limit)
+	}
+}

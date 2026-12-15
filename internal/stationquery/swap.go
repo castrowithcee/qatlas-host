@@ -52,32 +52,41 @@ func Swap(ctx context.Context, p pairings.Pairing, keys pairings.Keys, beforeSen
 	current := pairings.Fingerprint(keys.Current)
 	first, cancel := context.WithTimeout(ctx, Limit+swapAnswerLimit)
 	defer cancel()
-	for _, fp := range candidates(p, current) {
+	client, done, fp, err := login(first, p, keys)
+	if err != nil {
+		return SwapResult{Reason: reasonOf(first, err)}
+	}
+	defer done()
+	if fp == current {
+		if err := confirm(client); err != nil {
+			return SwapResult{Reason: reasonOf(first, err)}
+		}
+		return SwapResult{Swapped: true, Holds: current}
+	}
+	res := send(first, client, p, fp, keys.Current, beforeSend)
+	if res.Reason != "" {
+		return res
+	}
+	return confirmNew(ctx, p, keys.Current, res)
+}
+
+// login logs in to the host of p with the first of candidates the host accepts and returns its fingerprint. A login
+// sends no question, so a key the host does not accept costs nothing but the try.
+func login(ctx context.Context, p pairings.Pairing, keys pairings.Keys) (client *ssh.Client, done func(), fp string, err error) {
+	for _, fp := range candidates(p, pairings.Fingerprint(keys.Current)) {
 		signer := keys.Find(fp)
 		if signer == nil {
 			continue
 		}
-		client, done, err := dial(first, p, signer)
-		if err != nil {
-			if r := reasonOf(first, err); r != ReasonRejected {
-				return SwapResult{Reason: r}
-			}
-			continue
+		client, done, err := dial(ctx, p, signer)
+		if err == nil {
+			return client, done, fp, nil
 		}
-		defer done()
-		if fp == current {
-			if err := confirm(client); err != nil {
-				return SwapResult{Reason: reasonOf(first, err)}
-			}
-			return SwapResult{Swapped: true, Holds: current}
+		if r := reasonOf(ctx, err); r != ReasonRejected {
+			return nil, nil, "", reasonError(r)
 		}
-		res := send(first, client, p, fp, keys.Current, beforeSend)
-		if res.Reason != "" {
-			return res
-		}
-		return confirmNew(ctx, p, keys.Current, res)
 	}
-	return SwapResult{Reason: ReasonRejected}
+	return nil, nil, "", reasonError(ReasonRejected)
 }
 
 // candidates are the fingerprints of the keys to log in with, in order and each once.

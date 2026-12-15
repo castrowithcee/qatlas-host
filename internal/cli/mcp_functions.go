@@ -19,9 +19,15 @@ const (
 	codeNotExecutable   = "not-executable"
 )
 
+// coupledCommands are the commands about the proposals on a coupled host, which the server does not offer, the read
+// one included.
+var coupledCommands = []string{control.ControlProposeCommand, control.ControlProposalsCommand, control.ControlWithdrawCommand}
+
 // mcpWay says how a function the server does not run gets done. It is empty for one that it runs.
 func mcpWay(e tools.Entry) string {
 	switch {
+	case e.Exec == tools.ExecHostService && slices.Contains(coupledCommands, e.Command):
+		return "It reaches another host; run it on the command line with 'qhost control propose', 'qhost control proposals' or 'qhost control withdraw'."
 	case e.Class == tools.ClassRead:
 		return ""
 	case e.Class == tools.ClassPropose:
@@ -153,8 +159,11 @@ func (m *mcpHost) invoke(ctx context.Context, raw json.RawMessage) (any, error) 
 		return nil, err
 	}
 	if way := mcpWay(e); way != "" {
-		return nil, &mcpserver.ToolError{Code: codeNotExecutable,
-			Message: fmt.Sprintf("functions_invoke runs only functions of the class read, and %s has the class %s. %s", e.Name, e.Class, way)}
+		why := fmt.Sprintf("functions_invoke runs only functions of the class read, and %s has the class %s.", e.Name, e.Class)
+		if e.Class == tools.ClassRead {
+			why = "functions_invoke does not run " + e.Name + "."
+		}
+		return nil, &mcpserver.ToolError{Code: codeNotExecutable, Message: why + " " + way}
 	}
 	schema, err := mcpSchema(e)
 	if err != nil {

@@ -289,3 +289,20 @@ func TestSecurityAcceptActionsCanBeProposed(t *testing.T) {
 		t.Error(err)
 	}
 }
+
+func TestARecipeForAnotherHostIsRefusedOnlyForWhatItNeeds(t *testing.T) {
+	for _, name := range recipes.Default().Names() {
+		_, err := Default().Check(hostchange.ActionRecipeInstall, []string{name}, nil)
+		if got := CheckRecipeElsewhere(name); got == nil && err != nil {
+			t.Errorf("%s passes here, but a host refuses it: %v", name, err)
+		}
+	}
+	if err := CheckRecipeElsewhere("crowdsec"); err == nil || !strings.Contains(err.Error(), "key in the vault") {
+		t.Errorf("crowdsec: %v", err)
+	}
+	for _, name := range []string{"restic", "a-recipe-of-a-newer-version"} {
+		if err := CheckRecipeElsewhere(name); err != nil {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}

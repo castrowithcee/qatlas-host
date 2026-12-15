@@ -171,11 +171,14 @@ func refusal(code, message string) error {
 }
 
 // Clean makes text of the other host safe to show: no control or unprintable character, at most maxShown.
-func Clean(s string) string {
+func Clean(s string) string { return CleanTo(s, maxShown) }
+
+// CleanTo is Clean with a limit of limit characters.
+func CleanTo(s string, limit int) string {
 	var b strings.Builder
 	n := 0
 	for _, r := range s {
-		if n == maxShown {
+		if n == limit {
 			b.WriteString("...")
 			break
 		}

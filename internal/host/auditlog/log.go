@@ -121,7 +121,7 @@ func LastByStation(dir string, ids []string) (map[string]time.Time, error) {
 			return true
 		}
 		id := r.Entry.Station
-		if _, seen := last[id]; id == "" || !want[id] || seen {
+		if _, seen := last[id]; id == "" || !want[id] || seen || stationSide[r.Entry.Action] {
 			return false
 		}
 		last[id] = r.Time
