@@ -293,7 +293,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, rootlessEngine(cfg.Engine), secrets.Apply, log); err != nil {
 		return err
 	}
-	if err := registerGrantCommands(registry, grantSvc); err != nil {
+	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, eng, store, grantStore, cfg.Engine, cfg.Sizes, log)); err != nil {
 		return err
 	}
 	if cfg.StateDir != "" {
