@@ -22,10 +22,11 @@ const profileLong = "A profile is a YAML file that says what a host should look 
 	"says for each entry whether it fits, does not fit, or is valid but cannot be applied on this host yet. It only\n" +
 	"reads text: it runs nothing, uses no network, needs no sudo and changes nothing. template prints a commented\n" +
 	"template to fill in. assign and unassign give a layer (base, role or deviation) its one profile or take it away,\n" +
-	"with sudo, and show merges the layers per building block and names the layer of each. A plain password is allowed\n" +
+	"with sudo, and show merges the layers per building block and names the layer of each. source takes profiles from a Git\n" +
+	"repository, with or without a remote, and shows when it has a new state. A plain password is allowed\n" +
 	"only in a one-time setup file (check --setup); it is never stored and never printed. See 'qhost help profiles'."
 
-func newProfileCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
+func newProfileCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
 	group := &cobra.Command{Use: "profile", Short: "Check, assign and show host profiles, or print a template to fill in", Long: profileLong}
 	var setup bool
 	check := &cobra.Command{
@@ -82,7 +83,7 @@ func newProfileCommand(program *cobracli.Program, secrets *redact.Redactor) *cob
 	}
 	template.Flags().StringVar(&lang, "language", "en", "language of the template: "+strings.Join(profile.Languages, " or "))
 	group.AddCommand(check, template)
-	addProfileLayerCommands(group, program, secrets)
+	addProfileLayerCommands(group, program, state, secrets)
 	return group
 }
 

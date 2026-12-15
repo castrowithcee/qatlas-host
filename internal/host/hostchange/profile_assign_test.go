@@ -168,7 +168,7 @@ func TestProfileUnassignRefusesAnUnknownLayer(t *testing.T) {
 func TestProfileAssignPreviewNeedsNoRealProfile(t *testing.T) {
 	_, r := newProfileFixture(t)
 	plan, err := r.Registry.Preview(ActionProfileAssign, []string{"deviation"})
-	if err != nil || len(plan.Commands) != 2 || !strings.Contains(plan.Sentence, "deviation") {
+	if err != nil || len(plan.Commands) != 3 || !strings.Contains(plan.Sentence, "deviation") {
 		t.Fatalf("%v %+v", err, plan)
 	}
 }
