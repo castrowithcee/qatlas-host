@@ -6,7 +6,8 @@
 // actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the ban
 // action of fail2ban.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go, the
 // backup target actions of backup_targets.go, the profile actions of profile_assign.go and the actions of the WireGuard hub,
-// its members and the takeover of a WireGuard that is there in vpn_hub.go, vpn_member.go and vpn_takeover.go.
+// its members and the takeover of a WireGuard that is there in vpn_hub.go, vpn_member.go and vpn_takeover.go, and the
+// export of a stack in stack_export.go.
 package hostchange
 
 import (
@@ -284,6 +285,7 @@ func DefaultWithFirewall(fw FirewallHost) *Registry {
 		func(r *Registry) error { return RegisterSecurityActions(r, DefaultSecurityHost()) },
 		func(r *Registry) error { return RegisterProfileActions(r, DefaultProfileHost()) },
 		registerBackupActions,
+		registerStackExportAction,
 		func(r *Registry) error { return RegisterVPNActions(r, DefaultVPNHost()) },
 		RegisterNetworkActions,
 		func(r *Registry) error { return RegisterFirewallFromActions(r, fw) },

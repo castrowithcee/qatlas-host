@@ -47,9 +47,9 @@ type DataCopier interface {
 
 var _ DataCopier = (*backup.Manager)(nil)
 
-// registerDumpCommand registers backup.dumps and the commands of the restore of a stack. A service without exec
+// registerDumpCommand registers backup.dumps and the commands of the restore and of the export of a stack. A service without exec
 // answers that dumps are not available.
-func registerDumpCommand(r *control.Registry, c *containerService, cfg Config) error {
+func registerDumpCommand(r *control.Registry, c *containerService, cfg Config, moves *moveCheck) error {
 	copier, _ := cfg.Backups.(DataCopier)
 	d := &dumpService{c: c, exec: cfg.DumpExec, copier: copier, load: cfg.DumpLoad, store: dbdump.Store{Dir: filepath.Join(cfg.StateDir, dumpDirName)}}
 	if cfg.Sizes != nil && cfg.Sizes.Measurer != nil && cfg.Sizes.Measurer.Engine != nil {
@@ -63,7 +63,7 @@ func registerDumpCommand(r *control.Registry, c *containerService, cfg Config) e
 			return err
 		}
 	}
-	return nil
+	return registerStackExportCommands(r, d, moves, cfg)
 }
 
 func (d *dumpService) handle(ctx context.Context, raw json.RawMessage) (any, error) {

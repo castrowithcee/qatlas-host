@@ -81,7 +81,7 @@ func TestManpage(t *testing.T) {
 }
 
 func TestCommandTree(t *testing.T) {
-	stackCommands := []string{"backup", "cancel", "changelog", "check", "datadir", "deploy", "list", "log", "move-check", "network", "pause", "pin", "promote", "restart", "resume", "rollback", "runs",
+	stackCommands := []string{"backup", "cancel", "changelog", "check", "datadir", "deploy", "export", "list", "log", "move-check", "network", "pause", "pin", "promote", "restart", "resume", "rollback", "runs",
 		"secret", "settings", "size", "start", "stop", "unpause", "unpin", "update", "updates"}
 	root, _, _, err := newRoot()
 	if err != nil {

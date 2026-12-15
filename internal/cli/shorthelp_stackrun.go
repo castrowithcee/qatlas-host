@@ -120,6 +120,17 @@ Example:
 
 Example:
   qhost stack move-check shop`,
+
+	"stack export": `export writes a stack of the system engine into one encrypted file, to move it to another host.
+
+- The file holds the stack folder with secrets.env and the data folders, the settings, the named volumes, a fresh dump of each database and a list of the images, routes and ports. Name a new file ending in .tar.age outside every source; it is yours (0600) and never replaces another.
+- qhost makes a passphrase and shows it once. Save it before you confirm: the file cannot be opened without it, and qhost cannot show it again.
+- The stack stops for the export and stays stopped; 'sudo qhost stack start' starts it again. If the export fails, the stack starts again when it ran before. --keep-running leaves it running, but then the files in the archive need not fit together.
+- What 'qhost stack move-check' lists as a block refuses the export before anything stops.
+- Without --confirm it only shows what it would do (exit code 2). An agent cannot run it.
+
+Example:
+  sudo qhost stack export shop /root/shop.tar.age --confirm`,
 }
 
 // stackConfigShortHelp is the short form of the commands under 'stack secret' and 'stack settings'.
