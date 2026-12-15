@@ -44,6 +44,7 @@ host-setup     scenario_host_setup
 host-resources scenario_host_resources
 software       scenario_software
 epel           scenario_epel
+tailscale      scenario_tailscale
 docker         scenario_docker
 docker-stack   scenario_software_stack
 traefik-routes scenario_traefik_routes
@@ -166,6 +167,7 @@ host-setup     install
 host-resources install
 software       install
 epel           install
+tailscale      install
 docker         install
 docker-stack   install
 traefik-routes install
@@ -206,6 +208,7 @@ firewalld
 firewalld-containers
 software
 epel
+tailscale
 docker
 '
 
