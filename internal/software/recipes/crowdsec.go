@@ -24,6 +24,10 @@ const (
 	CrowdSecLAPISetting = "lapi-address"
 )
 
+// CrowdSecProfilesPath is the profile of qhost, which sets how long CrowdSec blocks an address. CrowdSec reads it
+// before its profiles.yaml, which stays as it is and still decides about everything but single addresses.
+const CrowdSecProfilesPath = "/etc/crowdsec/profiles.yaml.local"
+
 // crowdsecRecipe installs CrowdSec and its firewall bouncer for nftables from the package source of CrowdSec. The
 // packages create the files that hold secrets (the login of the local API, the key of the bouncer); qhost
 // never writes them and sets its values in the .local files that CrowdSec and the bouncer merge over them. The
@@ -49,6 +53,7 @@ func crowdsecRecipe() recipe.Recipe {
 				"Ein vorhandenes CrowdSec wird übernommen und nicht verändert, nur der Lesezugang von qhost kommt hinzu.",
 		},
 		Settings: crowdsecSettings(),
+		Together: recipe.CheckBanTimes,
 		// Any CrowdSec or bouncer that is there, also the distribution's packages, counts as there and is taken over:
 		// installing next to it would point its bouncer at another local API.
 		Others: [][]string{{"crowdsec"}, {"crowdsec-firewall-bouncer-nftables"}, {"crowdsec-firewall-bouncer-iptables"}, {"crowdsec-firewall-bouncer"}},
@@ -63,6 +68,7 @@ func crowdsecRecipe() recipe.Recipe {
 				Suites: []string{"{codename}"}, Components: []string{"main"}, Key: crowdsecKey},
 			recipe.Package{Names: []string{"crowdsec", "crowdsec-firewall-bouncer-nftables"}},
 			recipe.File{Path: "/etc/crowdsec/config.yaml.local", Template: "crowdsec-config.yaml.local.tmpl"},
+			recipe.File{Path: CrowdSecProfilesPath, Template: "crowdsec-profiles.yaml.local.tmpl"},
 			recipe.File{Path: "/etc/crowdsec/local_api_credentials.yaml.local", Template: "crowdsec-credentials.yaml.local.tmpl"},
 			recipe.File{Path: "/etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml.local", Template: "crowdsec-bouncer.yaml.local.tmpl"},
 			recipe.File{Path: "/etc/crowdsec/parsers/s02-enrich/qhost-whitelist.yaml", Template: "crowdsec-whitelist.yaml.tmpl"},
@@ -77,7 +83,7 @@ func crowdsecRecipe() recipe.Recipe {
 }
 
 func crowdsecSettings() []recipe.Setting {
-	return []recipe.Setting{
+	return append([]recipe.Setting{
 		{Key: "collections", Kind: tui.FieldChoice, Choices: []string{"ssh"}, Default: "ssh",
 			Label: recipe.Text{EN: "What to watch", DE: "Was überwacht wird"},
 			Help: recipe.Text{
@@ -108,7 +114,13 @@ func crowdsecSettings() []recipe.Setting {
 					"Tragen Sie die Adressen ein, von denen Sie diesen Host verwalten, damit Sie sich mit ein paar Tippfehlern im Passwort nicht aussperren. Hostnamen werden nicht angenommen. " +
 					"Dieser Host selbst wird nie gesperrt. qhost schreibt sie als Whitelist nach /etc/crowdsec/parsers/s02-enrich/qhost-whitelist.yaml.",
 			}},
-	}
+	}, banSettings("4h", recipe.Text{
+		EN: " qhost writes the duration as a profile of its own into /etc/crowdsec/profiles.yaml.local. CrowdSec uses it for single addresses instead of the profiles in profiles.yaml, also instead of notifications or captchas set there.",
+		DE: " qhost schreibt die Dauer als eigenes Profil nach /etc/crowdsec/profiles.yaml.local. CrowdSec nutzt es für einzelne Adressen anstelle der Profile in profiles.yaml, auch anstelle dort eingestellter Benachrichtigungen oder Captchas.",
+	}, recipe.Text{
+		EN: "CrowdSec keeps them in its database as alerts (max_age in /etc/crowdsec/config.yaml.local) and, whatever is set here, at most the newest 5000 alerts unless its own configuration says otherwise. An attack that several scenarios of CrowdSec notice counts once for each, so the next block can grow by more than one step.",
+		DE: "CrowdSec hält sie als Alarme in seiner Datenbank (max_age in /etc/crowdsec/config.yaml.local), unabhängig von diesem Wert aber höchstens die neuesten 5000 Alarme, wenn seine eigene Konfiguration nichts anderes sagt. Ein Angriff, den mehrere Szenarien von CrowdSec bemerken, zählt für jedes einmal, die nächste Sperre kann also um mehr als eine Stufe wachsen.",
+	})...)
 }
 
 // ValidCrowdSecLAPIAddress accepts a loopback address with a port in its canonical form, so the value is safe in

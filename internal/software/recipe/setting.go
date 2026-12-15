@@ -126,6 +126,11 @@ func (r Recipe) Check(values map[string]string) (map[string]string, error) {
 			return nil, fmt.Errorf("%s has no setting %q", r.Name, k)
 		}
 	}
+	if r.Together != nil {
+		if err := r.Together(out); err != nil {
+			return nil, err
+		}
+	}
 	return out, nil
 }
 
