@@ -1,23 +1,27 @@
 package roothelper
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
 	"regexp"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-// StationKeys changes the key file of the control station account, the only file a task writes. The command line
-// gives the helper the one of the host changes, so the file is written one way for all; tests replace it.
+// StationKeys changes the key files of the control station accounts, the only files a task writes. role is one of
+// hostchange and names the file. The command line gives the helper the one of the host changes, so the files are
+// written one way for all; tests replace it.
 type StationKeys interface {
 	// Pair replaces the invitation of the station id by its line with the ssh-ed25519 public key blob, while the
 	// invitation is valid at now. It returns ErrNoInvitation or ErrKeyInUse for a refusal.
-	Pair(id, key string, now time.Time) error
+	Pair(id, key, role string, now time.Time) error
 	// Rekey swaps the key in the one line of the station id for the ssh-ed25519 public key blob. It returns
 	// ErrNoStation or ErrKeyInUse for a refusal.
-	Rekey(id, key string) error
-	// Sweep removes the invitations that have expired at now and returns the ids of their stations.
+	Rekey(id, key, role string) error
+	// Sweep removes the invitations that have expired at now from every file and returns the ids of their stations.
 	Sweep(now time.Time) ([]string, error)
 }
 
@@ -35,10 +39,12 @@ type StationSweep struct {
 	Removed []string `json:"removed"`
 }
 
-// stationArgs are the arguments of station-pair and station-rekey.
+// stationArgs are the arguments of station-pair and station-rekey. Role is left out for the role read, which is all a
+// host service of an earlier release sends.
 type stationArgs struct {
-	ID  string `json:"id"`
-	Key string `json:"key"`
+	ID   string `json:"id"`
+	Key  string `json:"key"`
+	Role string `json:"role,omitempty"`
 }
 
 var (
@@ -56,7 +62,7 @@ func (h *Helper) stationPair(_ context.Context, raw json.RawMessage) (any, error
 	if err != nil {
 		return nil, err
 	}
-	if err := h.Stations.Pair(a.ID, a.Key, h.Now()); err != nil {
+	if err := h.Stations.Pair(a.ID, a.Key, a.Role, h.Now()); err != nil {
 		return nil, err
 	}
 	return struct{}{}, nil
@@ -67,18 +73,20 @@ func (h *Helper) stationRekey(_ context.Context, raw json.RawMessage) (any, erro
 	if err != nil {
 		return nil, err
 	}
-	if err := h.Stations.Rekey(a.ID, a.Key); err != nil {
+	if err := h.Stations.Rekey(a.ID, a.Key, a.Role); err != nil {
 		return nil, err
 	}
 	return struct{}{}, nil
 }
 
-// stationArgs decodes the arguments of a task that writes the key of one station.
+// stationArgs decodes the arguments of a task that writes the key of one station; Role is set in them.
 func (h *Helper) stationArgs(raw json.RawMessage) (stationArgs, error) {
 	var a stationArgs
-	if decodeStrict(raw, &a) != nil || !stationIDPattern.MatchString(a.ID) || !ed25519Pattern.MatchString(a.Key) {
+	if decodeStrict(raw, &a) != nil || !stationIDPattern.MatchString(a.ID) || !ed25519Pattern.MatchString(a.Key) ||
+		(a.Role != "" && a.Role != hostchange.StationRolePropose) {
 		return a, errInvalid
 	}
+	a.Role = cmp.Or(a.Role, hostchange.StationRoleRead)
 	if h.Stations == nil {
 		return a, errors.New("no way to change the key file of the control stations")
 	}

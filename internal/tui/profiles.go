@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"context"
 	"encoding/json"
 	"io"
 	"os"
@@ -24,6 +23,11 @@ import (
 const (
 	formProfileAssign formKind = 960
 	formProfileRemove formKind = 961
+	// The forms of the profile source: the source itself, the typed fingerprint of a host key that changed, and the
+	// layer and file to take.
+	formProfileSource  formKind = 962
+	formProfileHostKey formKind = 963
+	formProfileTake    formKind = 964
 )
 
 // profilesDir is where the assigned profiles are read; tests replace it.
@@ -35,23 +39,33 @@ type profilePage struct {
 	assigned []profile.Layer
 	eff      profile.Effective
 	problem  string
+	// host reads the profile source, nil where the interface cannot reach the host service; src is what it answered
+	// and srcErr why it did not.
+	host   HostProfileSource
+	src    control.ProfileSourceResult
+	srcErr error
 	// drift is the comparison of each building block with the host by its name; driftErr says why there is none.
 	drift    map[string]control.ProfileDrift
 	driftErr string
 }
 
-// profileReader reads the assigned profiles and, where one is assigned and src is set, their comparison with the host.
-// A profile that cannot be read is a problem the page shows, so that the layer can still be replaced or removed.
-func profileReader(ctx context.Context, src ProfileCompare) func() (any, error) {
+// profileReader reads the assigned profiles, where one is assigned their comparison with the host, and the profile
+// source. A profile that cannot be read is a problem the page shows, so that the layer can still be replaced or removed;
+// a host service that does not answer leaves the rest of the page as it is.
+func (m *Model) profileReader() func() (any, error) {
+	ctx, host, compare := m.ctx, m.set.profilePage.host, m.alerts.compare
 	return func() (any, error) {
 		dir := profilesDir()
-		p := profilePage{assigned: profile.Assigned(dir)}
+		p := profilePage{assigned: profile.Assigned(dir), host: host}
 		var err error
 		if p.eff, err = profile.Load(dir); err != nil {
 			p.problem = err.Error()
 		}
-		if src != nil && len(p.eff.Blocks) > 0 {
-			p.drift, p.driftErr = readDrift(ctx, src)
+		if compare != nil && len(p.eff.Blocks) > 0 {
+			p.drift, p.driftErr = readDrift(ctx, compare)
+		}
+		if host != nil {
+			p.src, p.srcErr = host.ProfileSource(ctx)
 		}
 		return p, nil
 	}
@@ -82,13 +96,14 @@ func (m *Model) profileLines(width int) []string {
 		return m.partLines(s.profiles, width)
 	}
 	p := s.profilePage
-	out := []string{m.heading(textProfileLayers, width)}
+	out := append(m.profileSourceLines(width), m.heading(textProfileLayers, width))
 	for _, l := range profile.Layers {
 		state, style := t.Lookup(textProfileNone), kittui.StyleHint
 		if slices.Contains(p.assigned, l) {
 			state, style = t.Lookup(textProfileAssigned), kittui.StyleText
 		}
 		out = append(out, m.line(detailIndent, style, m.layerLabel(l)+": "+state+". "+t.Lookup(layerTexts[l].meaning), width))
+		out = append(out, m.layerOriginLines(l, width)...)
 	}
 	out = append(out, "", m.heading(textProfileWanted, width))
 	switch {
@@ -119,14 +134,14 @@ func (m *Model) profileHints() []kittui.Hint {
 	if _, _, ok := m.driftStep(); ok {
 		hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeyProfileApply, Priority: 3})
 	}
-	return hints
+	return append(hints, m.sourceHints()...)
 }
 
 func (m *Model) profileBar() []kittui.BarAction {
 	var bar []kittui.BarAction
 	for _, h := range m.profileHints() {
 		kind := kittui.ButtonNormal
-		if h.Action == actRemove {
+		if h.Action == actRemove || h.Action == actProfileSourceRemove {
 			kind = kittui.ButtonDanger
 		}
 		bar = append(bar, barAction(h.Action, h.Label, kind))
@@ -141,11 +156,13 @@ func (m *Model) profileAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if !slices.ContainsFunc(h, func(x kittui.Hint) bool { return x.Action == id }) {
 		return nil, false
 	}
-	if id == actEdit {
+	switch id {
+	case actProfileSource, actProfileSourceRemove, actFetch, actProfileTake:
+		return m.sourceAction(id), true
+	case actEdit:
 		m.askDrift()
 		return nil, true
-	}
-	if id == actRemove {
+	case actRemove:
 		return m.openForm(m.profileForm(formProfileRemove, textTitleProfileRemove, m.set.profilePage.assigned)), true
 	}
 	f := m.profileForm(formProfileAssign, textTitleProfileAssign, profile.Layers)
@@ -187,6 +204,9 @@ func readProfileFile(path string) ([]byte, kittui.TextID) {
 
 // submitProfileForm asks for the assignment or the removal chosen in the form.
 func (m *Model) submitProfileForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind >= formProfileSource {
+		return m.submitSourceForm(f, v)
+	}
 	t := m.text
 	layer, err := profile.ParseLayer(string(v["layer"].Choice))
 	if err != nil {

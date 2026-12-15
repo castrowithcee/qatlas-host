@@ -44,11 +44,11 @@ func tailscaleRecipe() recipe.Recipe {
 				}},
 		},
 		Steps: []recipe.Step{
-			// shortcut: one release of Debian for apt and one of CentOS Stream for dnf, until a Source can follow
-			// the release of the host.
+			// shortcut: one release of Debian for apt. The RHEL path of dnf follows the release and also serves Rocky Linux
+			// and AlmaLinux.
 			recipe.Source{Name: "tailscale",
 				URIs: []string{"https://pkgs.tailscale.com/stable/debian"}, Suites: []string{"bookworm"}, Components: []string{"main"}, Key: tailscaleKey,
-				RPMBaseURL: "https://pkgs.tailscale.com/stable/centos/$releasever/$basearch", RPMKey: tailscaleKey},
+				RPMBaseURL: "https://pkgs.tailscale.com/stable/rhel/$releasever/$basearch", RPMKey: tailscaleKey},
 			recipe.Package{Names: []string{"tailscale"}},
 			recipe.Service{Unit: "tailscaled.service"},
 			recipe.TailscaleUp{KeySetting: "auth-key", ServerSetting: "login-server"},

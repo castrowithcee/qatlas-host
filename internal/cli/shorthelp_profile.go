@@ -9,6 +9,7 @@ var profileShortHelp = map[string]string{
 - check and template use no network and no sudo, and nothing changes on the host.
 - assign and unassign give a layer (base, role or deviation) its one profile or take it away, with sudo. show merges the layers per building block and names the layer of each.
 - compare shows where the host differs from its assigned profiles, and apply brings it there after --confirm, with sudo.
+- source takes profiles from a Git repository, with or without a remote.
 - A plain password is allowed only in a one-time setup file and is never stored or printed. See 'qhost help profiles'.
 
 Example:
@@ -54,6 +55,7 @@ Example:
 	"profile show": `show merges the assigned profiles and prints each building block with the layer it comes from.
 
 - A higher layer that holds a building block replaces it as a whole, so each block has exactly one layer.
+- A profile taken from the profile source also shows its file and commit.
 - A host without an assigned profile prints nothing. It runs without sudo for an administrator in the group qhost.
 
 Example:

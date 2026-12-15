@@ -24,13 +24,12 @@ import (
 func (s *Store) path(id string) string { return filepath.Join(s.dir, id+".json") }
 
 func (s *Store) find(id string) (record, error) {
-	notFound := control.NewError(control.CodeNotFound, "no such proposal")
 	if !s.idRe.MatchString(id) {
-		return record{}, notFound
+		return record{}, errNoProposal()
 	}
 	rec, err := readRecord(s.path(id))
 	if errors.Is(err, fs.ErrNotExist) {
-		return record{}, notFound
+		return record{}, errNoProposal()
 	}
 	if err != nil || rec.ID != id {
 		return record{}, s.internal("read the proposal", fmt.Errorf("%s is not readable: %v", id, err))
@@ -43,7 +42,7 @@ func readRecord(path string) (record, error) {
 	if err != nil {
 		return record{}, err
 	}
-	if err := formatnum.CheckJSONMissing(path, "schema", data, 1, recordSchema, 1); err != nil {
+	if err := formatnum.CheckJSONMissing(path, "schema", data, 1, recordSchema, 1, 2); err != nil {
 		return record{}, err
 	}
 	var r record
@@ -116,7 +115,7 @@ func (s *Store) save(r record) error {
 		return err
 	}
 	if old, err := os.ReadFile(s.path(r.ID)); err == nil {
-		if err := formatnum.CheckJSONMissing(s.path(r.ID), "schema", old, 1, recordSchema, 1); err != nil {
+		if err := formatnum.CheckJSONMissing(s.path(r.ID), "schema", old, 1, recordSchema, 1, 2); err != nil {
 			return err
 		}
 	}

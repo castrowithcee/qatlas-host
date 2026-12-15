@@ -33,8 +33,9 @@ func init() {
 	})
 }
 
-func addProfileLayerCommands(group *cobra.Command, program *cobracli.Program, secrets *redact.Redactor) {
-	group.AddCommand(newProfileAssign(program, secrets), newProfileUnassign(program, secrets), newProfileShow(program), newProfileCompare(program), newProfileApply(program))
+func addProfileLayerCommands(group *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor) {
+	group.AddCommand(newProfileAssign(program, secrets), newProfileUnassign(program, secrets), newProfileShow(program), newProfileCompare(program), newProfileApply(program),
+		newProfileSourceCommand(program, state, secrets))
 }
 
 func newProfileAssign(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
@@ -44,6 +45,7 @@ func newProfileAssign(program *cobracli.Program, secrets *redact.Redactor) *cobr
 		Short: "Assign a profile to a layer, replacing the one it has (needs sudo)",
 		Long: "assign checks the file, or standard input when no file or - is given, as a stored profile (no password is allowed) and\n" +
 			"writes it as the profile of the layer in " + profile.Dir + ". A profile that does not fit is refused and nothing is written.\n" +
+			"If the old profile came from the profile source, the record of that goes with it.\n" +
 			"It first shows the sentence and the commands; without --confirm it changes nothing (exit code 2). See 'qhost help profiles'.",
 		Args: cobra.RangeArgs(1, 2),
 		RunE: func(c *cobra.Command, args []string) error {
@@ -96,6 +98,7 @@ func newProfileShow(program *cobracli.Program) *cobra.Command {
 		Use:   "show",
 		Short: "Show the wanted state of the host per building block with its layer",
 		Long: "show merges the assigned profiles and prints, for each building block, the layer it comes from and its wanted value.\n" +
+			"When the profile of a layer was taken from the profile source, it also names the file and the commit.\n" +
 			"A host without an assigned profile prints nothing. It needs no sudo for an administrator in the group qhost, and it\n" +
 			"changes nothing.",
 		Args: cobra.NoArgs,
@@ -117,14 +120,32 @@ func profileShow(format output.Format) (output.Result, error) {
 		return nil, &cli.Failure{Code: output.CodeRuntime, Message: "the assigned profiles cannot be shown: " + err.Error(),
 			NextStep: "Fix or remove the profile the message names with 'sudo qhost profile assign' or 'sudo qhost profile unassign'."}
 	}
-	rows := []output.Row{}
+	columns, rows := []string{"block", "layer", "value"}, []output.Row{}
+	origins := map[profile.Layer]profile.Origin{}
+	for _, l := range profile.Layers {
+		o, ok, err := profile.ReadOrigin(profileDir(), l)
+		if err != nil {
+			return nil, &cli.Failure{Code: output.CodeRuntime, Message: "where a profile came from cannot be shown: " + err.Error(),
+				NextStep: "Move the file the message names aside, or use the version of qhost that wrote it."}
+		}
+		if ok {
+			origins[l] = o
+		}
+	}
+	if len(origins) > 0 {
+		columns = append(columns, "source_file", "source_commit")
+	}
 	for _, b := range eff.Blocks {
 		var value any = b.Value
 		if !structuredFormat(format) {
 			text, _ := json.Marshal(b.Value)
 			value = string(text)
 		}
-		rows = append(rows, output.Row{"block": b.Block, "layer": string(b.Layer), "value": value})
+		row := output.Row{"block": b.Block, "layer": string(b.Layer), "value": value}
+		if o, ok := origins[b.Layer]; ok {
+			row["source_file"], row["source_commit"] = o.Path, o.Commit
+		}
+		rows = append(rows, row)
 	}
-	return output.Collection{Columns: []string{"block", "layer", "value"}, Rows: rows}, nil
+	return output.Collection{Columns: columns, Rows: rows}, nil
 }

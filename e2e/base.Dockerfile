@@ -271,15 +271,26 @@ RUN set -eu; \
 	mkdir -p /srv/e2e-crb && createrepo_c -q /srv/e2e-crb; \
 	chmod -R a+rX /srv/e2e-epel /srv/e2e-crb
 
+# A copy of the package source of Tailscale for the section tailscale: the real package of this release with the signature
+# of Tailscale, which the key of the recipe checks, and an index made here. What the package needs is installed and stays
+# in the image; the package itself is not installed.
+RUN set -eu; \
+	repo=/srv/e2e-tailscale/stable/rhel/$(rpm -E %rhel)/$(uname -m); \
+	mkdir -p "$repo"; \
+	printf '[e2e-tailscale]\nname=tailscale\nbaseurl=https://pkgs.tailscale.com/stable/rhel/%s/$basearch\ngpgcheck=0\n' "$(rpm -E %rhel)" \
+		>/etc/yum.repos.d/e2e-tailscale.repo; \
+	dnf install -y iptables iproute; \
+	dnf download --destdir "$repo" tailscale; \
+	dnf install -y "$repo"/tailscale*.rpm; \
+	rpm -e tailscale; \
+	rm -rf /etc/yum.repos.d/e2e-tailscale.repo /etc/default/tailscaled* /var/lib/tailscale; \
+	dnf clean all; \
+	createrepo_c -q "$repo"; \
+	chmod -R a+rX /srv/e2e-tailscale
+
 # RHEL gives newuidmap and newgidmap file capabilities, which do not take effect in the simulated host; the setuid
 # bit, as on Debian, lets the rootless engine map its sub-IDs.
 RUN chmod u+s /usr/bin/newuidmap /usr/bin/newgidmap
-
-# Temporary: qhost does not yet find itself under sudo on RHEL, whose secure_path lacks /usr/local/bin. Until it
-# does, the host extends secure_path.
-RUN printf 'Defaults secure_path = /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n' \
-		>/etc/sudoers.d/00-secure-path \
-	&& chmod 0440 /etc/sudoers.d/00-secure-path
 
 RUN mkdir -p /etc/docker \
 	&& echo '{"registry-mirrors": ["https://registry.qhoste2e.test"]}' >/etc/docker/daemon.json

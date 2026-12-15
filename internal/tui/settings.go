@@ -259,7 +259,7 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 	case pageStorage:
 		return read(&s.storage, m.storageReader())
 	case pageProfiles:
-		return read(&s.profiles, profileReader(ctx, m.alerts.compare))
+		return read(&s.profiles, m.profileReader())
 	}
 	return nil
 }

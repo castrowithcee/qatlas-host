@@ -107,8 +107,8 @@ release_make() {
 transition_marker=/var/lib/qhost-e2e-transition
 
 # transition_source prints the register of transitions for the release built with changed-template: the transitions
-# of the sources that move the deploy service to root, install the unit of the heavy turn and set up the account of the
-# control stations, then one that is done once $transition_marker exists and otherwise appends a line to it, so a
+# of the sources that move the deploy service to root, install the unit of the heavy turn and set up the two accounts
+# of the control stations, then one that is done once $transition_marker exists and otherwise appends a line to it, so a
 # second run would show.
 transition_source() {
 	cat <<EOF
@@ -121,7 +121,7 @@ import (
 	"path/filepath"
 )
 
-var transitions = []transition{deployRootTransition, heavyTurnTransition, controlAccountTransition, {
+var transitions = []transition{deployRootTransition, heavyTurnTransition, controlAccountTransition, controlProposeAccountTransition, {
 	name: "e2e-marker",
 	done: func(_ context.Context, root string) (bool, error) {
 		_, err := os.Lstat(filepath.Join(root, "$transition_marker"))
@@ -166,10 +166,12 @@ setup_service() {
 	wait_for 'the host service channel' 20 docker exec "${host:-}" sh -c 'ls /run/qhost | grep -q sock'
 	log 'scenario: host service running'
 
-	step 'the installer set up the root helper and the account of the control stations without a further step'
+	step 'the installer set up the root helper and the accounts of the control stations without a further step'
 	wait_for 'the socket of the root helper' 20 docker exec "${host:-}" sh -c '[ "$(systemctl is-active qhost-helper.socket)" = active ] && test -S /run/qhost-helper.sock'
 	docker exec "${host:-}" id qhost-control >/dev/null 2>&1 || fail 'the installer did not create the account qhost-control'
 	wait_for 'the channel of the control stations' 20 docker exec "${host:-}" sh -c 'ls /run/qhost-control | grep -q sock'
+	docker exec "${host:-}" id qhost-control-propose >/dev/null 2>&1 || fail 'the installer did not create the account qhost-control-propose'
+	wait_for 'the channel of the control stations that propose' 20 docker exec "${host:-}" sh -c 'ls /run/qhost-control-propose | grep -q sock'
 
 	step 'after the installation only the host service runs, as qhost without the group docker, and keeps its directories closed'
 	[ "$(docker exec "${host:-}" systemctl is-active qhost)" = active ] || fail 'the host service is not active'

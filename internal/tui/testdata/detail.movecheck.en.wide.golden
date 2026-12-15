@@ -1,0 +1,47 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   ▸Overview   Update rules   Backup   Compose   Check                                                                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  What does moving the stack demo-stack to another host take along, and what stops it?                                  
+                                                                                                                        
+  This only reads: nothing is changed, copied or started.                                                               
+                                                                                                                        
+  Verdict                                                                                                               
+    Export to another host  blocked                                                                                     
+    Import into a source that exists  blocked                                                                           
+                                                                                                                        
+  Blocks (2)                                                                                                            
+  The move does not work as long as they stand.                                                                         
+    The stack is the whole folder of its source, so it does not fit into a source that already exists on the other host.
+    It can still be imported as a source of its own.                                                                    
+      To do: Import it on the other host as a new source.                                                               
+      This stops only the import into a source that exists.                                                             
+    A folder or a volume keeps its data outside the stack folder, and what lies there does not move with the stack.     
+      To do: Move the data into the stack folder and mount it in the compose file with a relative path such as ./data.  
+      Concerns: db: /srv/db-data                                                                                        
+                                                                                                                        
+  Warnings (1)                                                                                                          
+  The move works, but this stays behind or needs your attention.                                                        
+    A webhook calls this stack. Its secret address belongs to this host, and the other host needs a new one.            
+      To do: Add a webhook for the stack on the other host and enter its address where the old one was called.          
+      Concerns: hook-1                                                                                                  
+                                                                                                                        
+  Routes that go along (1)                                                                                              
+    demo.example.org leads to the service web                                                                           
+                                                                                                                        
+  Ports the stack publishes (2)                                                                                         
+    Port 8080 of the service web: open in the firewall, reason: demo site                                               
+    Port 8443 of the service web: whether the firewall opens it is unknown                                              
+                                                                                                                        
+  Images (2)                                                                                                            
+    demo/web:1.2, architecture: amd64                                                                                   
+    demo/db:9, architecture: unknown                                                                                    
+                                                                                                                        
+  Could not be checked (2)                                                                                              
+    Paths that depend on a variable without a value, so they are not checked: ${DATA}/db                                
+      A block may hide here, so the move is not clear until this is checked.                                            
+    Firewall ports: the list could not be read, or the host has none.                                                   
+                                                                                                                        
+                                                                                                                        
+n/esc/enter close  ? help  k actions                                                                          ↑/↓ scroll

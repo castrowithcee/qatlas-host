@@ -8,6 +8,8 @@ import (
 	"io"
 	"net"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
 // Client sends one request per connection to the helper.
@@ -46,16 +48,24 @@ func (c Client) SSHKeys(ctx context.Context) (SSHKeys, error) {
 	return res, err
 }
 
-// PairStation asks to swap the valid invitation of the control station id for its ssh-ed25519 public key blob.
-func (c Client) PairStation(ctx context.Context, id, key string) error {
+// PairStation asks to swap the valid invitation of the control station id of role for its ssh-ed25519 public key blob.
+func (c Client) PairStation(ctx context.Context, id, key, role string) error {
 	var res struct{}
-	return c.call(ctx, TaskStationPair, stationArgs{ID: id, Key: key}, &res)
+	return c.call(ctx, TaskStationPair, newStationArgs(id, key, role), &res)
 }
 
-// RekeyStation asks to swap the key in the line of the control station id for its new ssh-ed25519 public key blob.
-func (c Client) RekeyStation(ctx context.Context, id, key string) error {
+// RekeyStation asks to swap the key in the line of the control station id of role for its new ssh-ed25519 public key
+// blob.
+func (c Client) RekeyStation(ctx context.Context, id, key, role string) error {
 	var res struct{}
-	return c.call(ctx, TaskStationRekey, stationArgs{ID: id, Key: key}, &res)
+	return c.call(ctx, TaskStationRekey, newStationArgs(id, key, role), &res)
+}
+
+func newStationArgs(id, key, role string) stationArgs {
+	if role == hostchange.StationRoleRead {
+		role = ""
+	}
+	return stationArgs{ID: id, Key: key, Role: role}
 }
 
 // SweepInvitations asks to remove the expired invitations of the control stations.

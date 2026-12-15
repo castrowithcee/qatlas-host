@@ -23,8 +23,11 @@ const Format = 1
 // MaxSize bounds an encoded token, the prefix included.
 const MaxSize = 4 << 10
 
-// RoleRead is the only role of a control station.
-const RoleRead = "read"
+// The roles of a control station.
+const (
+	RoleRead    = "read"
+	RolePropose = "propose"
+)
 
 // Token is the content of a token.
 type Token struct {
@@ -106,7 +109,7 @@ func (t Token) check() error {
 		return errors.New("the token has no usable address or port")
 	case t.HostKeyType == "" || !strings.HasPrefix(t.HostKeyFingerprint, "SHA256:"):
 		return errors.New("the token has no usable host key")
-	case t.ID == "" || t.Role != RoleRead || t.Key == "" || t.Expires.IsZero():
+	case t.ID == "" || (t.Role != RoleRead && t.Role != RolePropose) || t.Key == "" || t.Expires.IsZero():
 		return errors.New("the token is incomplete")
 	}
 	return nil

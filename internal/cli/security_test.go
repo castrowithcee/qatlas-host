@@ -61,7 +61,7 @@ func TestSecurityAssessPrintsTheReportAsJSON(t *testing.T) {
 		t.Fatal(err)
 	}
 	if got.CheckedAt != "2030-05-06T07:08:09Z" || !got.CheckedWithRoot || got.Score != 92 || got.Open.Important != 1 ||
-		len(got.Findings) != 1 || got.Findings[0].ID != "bans.none" || got.Findings[0].Fix == nil || len(got.Checks) != 9 {
+		len(got.Findings) != 1 || got.Findings[0].ID != "bans.none" || got.Findings[0].Fix == nil || len(got.Checks) != 10 {
 		t.Fatalf("report %s", out)
 	}
 }

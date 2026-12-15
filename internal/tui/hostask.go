@@ -69,6 +69,8 @@ type hostAsk struct {
 	// doneBack, when set, is the note of the result of a change with a deadline, given the journal ID, in place of the
 	// standard one.
 	doneBack func(journalID string) string
+	// doneNote, when set, is the note of a result that stood, in place of the standard one.
+	doneNote string
 }
 
 // wipe overwrites the secret of the change.
@@ -234,6 +236,9 @@ func (m *Model) hostResult(r hostReport, a hostAsk) {
 			if a.doneBack != nil {
 				note.Text = a.doneBack(r.JournalID)
 			}
+		}
+		if a.doneNote != "" && !a.undo {
+			note = kittui.DialogLine{Text: a.doneNote, Style: kittui.StyleHint}
 		}
 	case hostchange.ResultRefused:
 		title, note = t.Lookup(textHostRefused, r.Error), kittui.DialogLine{Text: t.Lookup(textHostRefusedNote), Style: kittui.StyleWarn}

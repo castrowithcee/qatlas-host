@@ -56,6 +56,8 @@ func (s *repoService) handleStacks(ctx context.Context, raw json.RawMessage) (an
 			info.Volumes = append(info.Volumes, printable(v))
 		}
 		info.BlockedPorts = blockedPorts(ports, st)
+		published, complete := publishedPorts(st)
+		info.PublishedPorts, info.PortsUnknown = published, !complete
 		detail, blocked := r.blocked[ref.src][st.Name]
 		if blocked {
 			info.Collision = printable(detail)

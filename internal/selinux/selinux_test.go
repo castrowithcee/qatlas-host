@@ -71,9 +71,12 @@ func TestModeReadsTheEnforceFile(t *testing.T) {
 	}
 }
 
-func TestTheKeyFolderOfTheControlAccountGetsTheTypeOfAnSSHFolder(t *testing.T) {
+func TestTheKeyFoldersOfTheControlAccountsGetTheTypeOfAnSSHFolder(t *testing.T) {
 	if sshRule.Pattern != `/var/lib/qhost-control/\.ssh(/.*)?` || sshRule.Path != "/var/lib/qhost-control/.ssh" || sshRule.Type != "ssh_home_t" {
 		t.Fatalf("rule %+v", sshRule)
+	}
+	if r := PathRules[1]; len(PathRules) != 2 || r.Pattern != `/var/lib/qhost-control-propose/\.ssh(/.*)?` || r.Path != "/var/lib/qhost-control-propose/.ssh" || r.Type != "ssh_home_t" {
+		t.Fatalf("rule %+v", r)
 	}
 }
 
@@ -82,7 +85,7 @@ func TestMissingRuleAndWrongLabelsPlanSemanageThenRestorecon(t *testing.T) {
 	write(t, f.Root, "/var/lib/qhost-control/.ssh/authorized_keys", "")
 	f.labels["/var/lib/qhost-control/.ssh"] = "system_u:object_r:var_lib_t:s0"
 	f.labels["/var/lib/qhost-control/.ssh/authorized_keys"] = "system_u:object_r:var_lib_t:s0"
-	mode, problems, err := f.Check(PathRules)
+	mode, problems, err := f.Check([]Rule{sshRule})
 	if err != nil || mode != Enforcing || len(problems) != 1 {
 		t.Fatalf("Check = %v, %+v, %v", mode, problems, err)
 	}
@@ -114,7 +117,7 @@ func TestARuleOfTheLoadedPolicyWithTheRightLabelsIsNoProblem(t *testing.T) {
 	write(t, f.Root, "/var/lib/qhost-control/.ssh/authorized_keys", "")
 	f.labels["/var/lib/qhost-control/.ssh"] = "system_u:object_r:ssh_home_t:s0"
 	f.labels["/var/lib/qhost-control/.ssh/authorized_keys"] = "unconfined_u:object_r:ssh_home_t:s0"
-	if mode, problems, err := f.Check(PathRules); err != nil || mode != Permissive || problems != nil {
+	if mode, problems, err := f.Check([]Rule{sshRule}); err != nil || mode != Permissive || problems != nil {
 		t.Fatalf("Check = %v, %+v, %v", mode, problems, err)
 	}
 }
@@ -123,7 +126,7 @@ func TestARuleWithAnotherTypeIsChangedAndAMissingTreeIsNotRelabelled(t *testing.
 	f := newFake(t, "1")
 	write(t, f.Root, "/etc/selinux/targeted/contexts/files/file_contexts.local",
 		`/var/lib/qhost-control/\.ssh(/.*)?    system_u:object_r:var_lib_t:s0`+"\n")
-	_, problems, err := f.Check(PathRules)
+	_, problems, err := f.Check([]Rule{sshRule})
 	if err != nil || len(problems) != 1 || problems[0].RuleType != "var_lib_t" || problems[0].Wrong != nil {
 		t.Fatalf("Check = %+v, %v", problems, err)
 	}

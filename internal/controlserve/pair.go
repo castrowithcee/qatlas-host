@@ -35,7 +35,7 @@ func Pair(ctx context.Context, in io.Reader, out io.Writer, register Register) e
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	lines := make(chan line, 1)
-	go read(ctx, in, lines)
+	go read(ctx, in, MaxPairLineBytes, lines)
 	idle := time.NewTimer(IdleTimeout)
 	defer idle.Stop()
 	var l line

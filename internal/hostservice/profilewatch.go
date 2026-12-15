@@ -95,9 +95,9 @@ func (w *profileWatch) result(ctx context.Context, refresh bool) control.Profile
 
 // startProfiles starts the comparison; the returned function waits for it to end with ctx.
 func (s *server) startProfiles(ctx context.Context, cfg Config, now func() time.Time) func() {
-	s.profiles = newProfileWatch(cfg, now)
+	s.drift = newProfileWatch(cfg, now)
 	done := make(chan struct{})
-	go func() { defer close(done); s.profiles.run(ctx) }()
+	go func() { defer close(done); s.drift.run(ctx) }()
 	return func() { <-done }
 }
 
@@ -109,7 +109,7 @@ func (s *server) profileCompare(ctx context.Context, raw json.RawMessage) (any, 
 	if len(raw) > 0 && json.Unmarshal(raw, &a) != nil {
 		return nil, badRequest()
 	}
-	return s.profiles.result(ctx, a.Refresh), nil
+	return s.drift.result(ctx, a.Refresh), nil
 }
 
 func wireDrifts(drifts []profile.Drift) []control.ProfileDrift {

@@ -24,6 +24,7 @@ Example:
 
 	"proposal list": `list shows every proposal of the host service and of every deploy service with its id, kind, service, engine, state, submitter and times.
 
+- A proposal of a control station names it as the submitter, such as 'control station office'.
 - A proposal of the host has no engine. An open proposal past its time shows as expired.
 - A service that is not running or not set up is named on standard error and the others are listed; it fails only when none answers.
 

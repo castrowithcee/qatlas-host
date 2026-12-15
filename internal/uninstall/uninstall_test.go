@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/host/sudolink"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/service"
@@ -58,15 +59,19 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		"/usr/local/lib/systemd/system/qhost-helper@.service",
 		"/etc/tmpfiles.d/qhost-events.conf",
 		"/var/spool/qhost-events/system",
+		"/usr/local/bin/qhost-control-shell",
 		"/etc/tmpfiles.d/qhost-control.conf",
 		"/run/qhost-control",
 		"/var/lib/qhost-control",
-		"/usr/local/bin/qhost-control-shell",
+		"/etc/tmpfiles.d/qhost-control-propose.conf",
+		"/run/qhost-control-propose",
+		"/var/lib/qhost-control-propose",
 		"/usr/local/share/man/man1/qhost.1",
 		"/usr/local/share/man/man1/qhost-stack.1",
 		"/usr/local/share/man/man1/qhost-stack-list.1",
 		"/etc/systemd/system/qhost-firewall-containers.service",
 		"/etc/qhost/firewall-containers.nft",
+		"/usr/bin/qhost",
 		"/usr/local/bin/qhost",
 	}
 	if got := Targets(false, testPages); !slices.Equal(got, want) {
@@ -81,7 +86,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 
 func TestPagesThatAreNotManpagesOfTheProgramAreIgnored(t *testing.T) {
 	got := Targets(false, []string{"../../etc/passwd", "qhost.1", "qhost-/x.1", "other.1", "qhost-a.1/..", "qhost.1"})
-	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 38 {
+	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 42 {
 		t.Fatalf("targets = %q", got)
 	}
 }
@@ -106,7 +111,7 @@ func TestConstantsMatchTheInstalledLayout(t *testing.T) {
 		"vault drop-in": {vaultDropIn, hostvault.DropInPath},
 		"host name":     {hostService, "qhost"},
 		"deploy name":   {deployService, deploysetup.Service},
-		"station name":  {stationService, "qhost-control"},
+		"station name":  {control.StationUser, "qhost-control"},
 		"station prog.": {control.StationProgram, host.Program},
 	} {
 		if pair[0] != pair[1] {
@@ -152,6 +157,23 @@ func (f *fakeHost) dropAccount(file, name string) {
 	_ = os.WriteFile(full, []byte(strings.Join(keep, "\n")), 0o644)
 }
 
+// dropStations deletes the accounts of the control stations.
+func (f *fakeHost) dropStations() {
+	for _, a := range control.StationAccounts() {
+		f.dropAccount("etc/passwd", a.User)
+		f.dropAccount("etc/group", a.User)
+	}
+}
+
+// stationPaths are the paths of both accounts of the control stations.
+func stationPaths() []string {
+	out := []string{control.StationShell}
+	for _, a := range control.StationAccounts() {
+		out = append(out, a.Home(), a.KeysFile(), a.TmpfilesConf(), a.Endpoint().Dir)
+	}
+	return out
+}
+
 // newHost builds an installed host below a temporary root, with a stack folder and bystander files that must
 // survive every removal. It returns the host, the stack folder as a host path and the bystander host paths.
 func newHost(t *testing.T) (*fakeHost, string, []string) {
@@ -172,8 +194,11 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 		}
 		write(p, "invented")
 	}
+	write("/etc/os-release", "ID=\"rocky\"\nID_LIKE=\"rhel centos fedora\"\n")
+	linkProgram(t, f.root, sudolink.Target)
 	write("/run/qhost-deploy/control.sock", "invented")
 	write("/run/qhost-control/control.sock", "invented")
+	write("/run/qhost-control-propose/control.sock", "invented")
 	writeStation(t, f.root, write)
 	write("/run/qhost-hook/system/marker", "invented")
 	write("/var/spool/qhost-events/system/1.json", "invented")
@@ -188,9 +213,9 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 	closeJournal(t, f.root)
 	write("/var/lib/qhost-host/vault/machine-key", "invented")
 	write("/var/lib/qhost/vault/document", "invented")
-	write("/etc/passwd", "root:x:0:0::/root:/bin/sh\nqhost:x:997:997::/var/lib/qhost:/usr/sbin/nologin\nqhost-deploy:x:996:996::/x:/usr/sbin/nologin\nqhost-hook:x:995:995::/nonexistent:/usr/sbin/nologin\nqhost-control:x:994:994::/var/lib/qhost-control:/usr/local/bin/qhost-control-shell\n")
+	write("/etc/passwd", "root:x:0:0::/root:/bin/sh\nqhost:x:997:997::/var/lib/qhost:/usr/sbin/nologin\nqhost-deploy:x:996:996::/x:/usr/sbin/nologin\nqhost-hook:x:995:995::/nonexistent:/usr/sbin/nologin\nqhost-control:x:994:994::/var/lib/qhost-control:/usr/local/bin/qhost-control-shell\nqhost-control-propose:x:993:993::/var/lib/qhost-control-propose:/usr/local/bin/qhost-control-shell\n")
 	write("/proc/stat", "invented")
-	write("/etc/group", "root:x:0:\nqhost:x:997:alice\nqhost-deploy:x:996:\nqhost-hook:x:995:\nqhost-control:x:994:\ndocker:x:998:qhost-deploy\n")
+	write("/etc/group", "root:x:0:\nqhost:x:997:alice\nqhost-deploy:x:996:\nqhost-hook:x:995:\nqhost-control:x:994:\nqhost-control-propose:x:993:\ndocker:x:998:qhost-deploy\n")
 	stack := "/srv/stacks"
 	bystanders := []string{stack + "/app/compose.yaml", stack + "/app/data/db", "/etc/qhost/keep", "/usr/local/bin/other",
 		"/usr/local/share/man/man1/other.1", "/etc/systemd/system/other.service"}
@@ -200,9 +225,41 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 	return f, stack, bystanders
 }
 
+// linkProgram replaces what lies at the path of the link for sudo with a link to target.
+func linkProgram(t *testing.T, root, target string) {
+	t.Helper()
+	p := filepath.Join(root, sudolink.Path)
+	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	_ = os.Remove(p)
+	if err := os.Symlink(target, p); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// A link of someone else stays, and so does any link on Debian, where qhost makes none.
+func TestUninstallLeavesALinkForSudoThatIsNotItsOwn(t *testing.T) {
+	for name, c := range map[string]struct{ release, target string }{
+		"foreign link": {"ID=rocky\nID_LIKE=\"rhel centos fedora\"\n", "/opt/other/qhost"}, "Debian": {"ID=debian\n", sudolink.Target},
+	} {
+		t.Run(name, func(t *testing.T) {
+			f, _, _ := newHost(t)
+			if err := os.WriteFile(filepath.Join(f.root, "etc/os-release"), []byte(c.release), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			linkProgram(t, f.root, c.target)
+			apply(t, f, false)
+			if !exists(f.root, sudolink.Path) || exists(f.root, binaryPath) {
+				t.Errorf("link kept %v, program kept %v", exists(f.root, sudolink.Path), exists(f.root, binaryPath))
+			}
+		})
+	}
+}
+
 // isDirectoryTarget reports whether the target is a directory or a socket path that newHost fills by hand.
 func isDirectoryTarget(p string) bool {
-	return filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || strings.HasPrefix(p, "/var/cache") || p == channelDir || p == control.StationEndpoint().Dir || p == control.StationShell || p == deploysetup.HookRunDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == ""
+	return filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || strings.HasPrefix(p, "/var/cache") || p == channelDir || strings.HasPrefix(p, "/run/qhost-control") || p == control.StationShell || p == sudolink.Path || p == deploysetup.HookRunDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == ""
 }
 
 func tree(t *testing.T, root string) []string {
@@ -243,7 +300,10 @@ func apply(t *testing.T, f *fakeHost, purge bool, keep ...string) Plan {
 func assertOnlyTargetsVanished(t *testing.T, before, after []string, purge bool) {
 	t.Helper()
 	targets := Targets(purge, testPages)
-	dirs := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(), control.StationEndpoint().Dir, control.StationHome}
+	dirs := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir()}
+	for _, a := range control.StationAccounts() {
+		dirs = append(dirs, stationDirs(a)...)
+	}
 	if purge {
 		dirs = append(dirs, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir)
 		dirs = append(dirs, backupDirs()...)
@@ -298,7 +358,7 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
 		"systemctl disable --now qhost-firewall-containers.service", "nft list table inet qhost", "nft delete table inet qhost",
 		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer",
-		"loginctl terminate-user qhost-control", "userdel qhost-control", "userdel qhost-deploy", "groupdel qhost-control", "groupdel qhost-deploy"}
+		"loginctl terminate-user qhost-control", "userdel qhost-control", "loginctl terminate-user qhost-control-propose", "userdel qhost-control-propose", "userdel qhost-deploy", "groupdel qhost-control", "groupdel qhost-control-propose", "groupdel qhost-deploy"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
 	}
@@ -339,8 +399,8 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
 		"systemctl disable --now qhost-firewall-containers.service", "nft list table inet qhost", "nft delete table inet qhost",
 		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer",
-		"loginctl terminate-user qhost-control", "userdel qhost-control", "userdel qhost-hook", "userdel qhost-deploy", "userdel qhost",
-		"groupdel qhost-control", "groupdel qhost-hook", "groupdel qhost-deploy", "groupdel qhost"}
+		"loginctl terminate-user qhost-control", "userdel qhost-control", "loginctl terminate-user qhost-control-propose", "userdel qhost-control-propose", "userdel qhost-hook", "userdel qhost-deploy", "userdel qhost",
+		"groupdel qhost-control", "groupdel qhost-control-propose", "groupdel qhost-hook", "groupdel qhost-deploy", "groupdel qhost"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
 	}
@@ -391,7 +451,7 @@ func TestUninstallWithoutDeployServiceTouchesOnlyTheHostService(t *testing.T) {
 	}
 	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost", "systemctl disable --now -- qhost-backup.timer", "systemctl stop -- qhost-backup.service", "systemctl disable --now -- qhost-backup-check.timer", "systemctl stop -- qhost-backup-check.service",
 		"systemctl disable --now qhost-firewall-containers.service", "nft list table inet qhost", "nft delete table inet qhost",
-		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer", "loginctl terminate-user qhost-control", "userdel qhost-control", "groupdel qhost-control"}
+		"systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer", "loginctl terminate-user qhost-control", "userdel qhost-control", "loginctl terminate-user qhost-control-propose", "userdel qhost-control-propose", "groupdel qhost-control", "groupdel qhost-control-propose"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
 	}
@@ -537,8 +597,7 @@ func TestUninstallWithoutAnAccountOfTheDeployServiceRemovesNone(t *testing.T) {
 	f, _, _ := newHost(t)
 	f.dropAccount("etc/passwd", "qhost-deploy")
 	f.dropAccount("etc/group", "qhost-deploy")
-	f.dropAccount("etc/passwd", "qhost-control")
-	f.dropAccount("etc/group", "qhost-control")
+	f.dropStations()
 	plan, err := f.host().Plan(false, testPages, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -633,7 +692,7 @@ func TestPlanRefusesADropFolderThatIsAStackFolder(t *testing.T) {
 func TestUninstallRemovesTheControlStationAccountAndItsFilesAlways(t *testing.T) {
 	f, _, _ := newHost(t)
 	plan := apply(t, f, false)
-	for _, p := range []string{control.StationHome, control.StationKeysFile, control.StationShell, control.StationTmpfilesConf, control.StationEndpoint().Dir} {
+	for _, p := range stationPaths() {
 		if _, err := os.Lstat(filepath.Join(f.root, p)); err == nil {
 			t.Errorf("%s is still there", p)
 		}
@@ -641,23 +700,24 @@ func TestUninstallRemovesTheControlStationAccountAndItsFilesAlways(t *testing.T)
 	if strings.Contains(f.passwd(t), "qhost-control") {
 		t.Errorf("passwd = %q", f.passwd(t))
 	}
-	if s := plan.Sentence(); !strings.Contains(s, "qhost-control of the control stations are deleted") || !strings.Contains(s, "lose their access") {
+	if s := plan.Sentence(); !strings.Contains(s, "qhost-control and qhost-control-propose of the control stations are deleted") || !strings.Contains(s, "lose their access") {
 		t.Errorf("the sentence does not name the control stations: %q", s)
 	}
 	// The rule goes before the directory, so that nothing makes it again at boot.
 	cmds := plan.Commands()
-	if slices.Index(cmds, "rm "+control.StationTmpfilesConf) > slices.Index(cmds, "rm -r "+control.StationEndpoint().Dir) {
-		t.Errorf("commands = %q", cmds)
+	for _, a := range control.StationAccounts() {
+		if slices.Index(cmds, "rm "+a.TmpfilesConf()) > slices.Index(cmds, "rm -r "+a.Endpoint().Dir) {
+			t.Errorf("commands = %q", cmds)
+		}
 	}
 }
 
 func TestUninstallWithoutControlStationsNamesNone(t *testing.T) {
 	f, _, _ := newHost(t)
-	for _, p := range []string{control.StationHome, control.StationShell, control.StationTmpfilesConf, control.StationEndpoint().Dir} {
+	for _, p := range stationPaths() {
 		_ = os.RemoveAll(filepath.Join(f.root, p))
 	}
-	f.dropAccount("etc/passwd", "qhost-control")
-	f.dropAccount("etc/group", "qhost-control")
+	f.dropStations()
 	plan := apply(t, f, false)
 	if plan.Stations || strings.Contains(plan.Sentence(), "control stations") {
 		t.Errorf("the sentence names control stations that are not there: %q", plan.Sentence())
@@ -689,7 +749,9 @@ func (f *fakeHost) passwd(t *testing.T) string {
 // of their login shell.
 func writeStation(t *testing.T, root string, write func(p, content string)) {
 	t.Helper()
-	write(control.StationKeysFile, "invented")
+	for _, a := range control.StationAccounts() {
+		write(a.KeysFile(), "invented")
+	}
 	if err := os.Symlink(control.StationProgram, filepath.Join(root, control.StationShell)); err != nil {
 		t.Fatal(err)
 	}

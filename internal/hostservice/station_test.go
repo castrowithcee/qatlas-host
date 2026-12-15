@@ -168,7 +168,9 @@ func TestTheChannelOfTheControlStationsServesTheirAccountOnly(t *testing.T) {
 	var peer, handled atomic.Uint32
 	peer.Store(stationUID)
 	stations := channeltest.Endpoint(t)
-	e := startWith(t, func(net.Conn) (uint32, error) { handled.Add(1); return peer.Load(), nil }, func(c *Config) { c.StationEndpoint = &stations })
+	e := startWith(t, func(net.Conn) (uint32, error) { handled.Add(1); return peer.Load(), nil }, func(c *Config) {
+		c.StationEndpoints = map[string]localipc.ServiceEndpoint{control.StationRoleRead: stations}
+	})
 	channeltest.WaitReady(t, stations)
 	// The channel closes a connection unanswered while two others are still counted, and the handler of the
 	// probe reads the peer only when it runs. So retry such a close, and move the peer on only after both
@@ -206,7 +208,9 @@ func TestTheChannelOfTheControlStationsServesTheirAccountOnly(t *testing.T) {
 
 func TestWithoutTheDirectoryOfTheirChannelTheServiceRunsWithoutControlStations(t *testing.T) {
 	absent := channeltest.Absent(t)
-	e := startWith(t, func(net.Conn) (uint32, error) { return 0, nil }, func(c *Config) { c.StationEndpoint = &absent })
+	e := startWith(t, func(net.Conn) (uint32, error) { return 0, nil }, func(c *Config) {
+		c.StationEndpoints = map[string]localipc.ServiceEndpoint{control.StationRoleRead: absent}
+	})
 	if err := e.status(); err != nil {
 		t.Fatal(err)
 	}
@@ -357,7 +361,7 @@ func TestAnInvitationLineIsNoStationOfTheHostService(t *testing.T) {
 	if out != nil {
 		t.Fatalf("an invitation got an answer: %s", out)
 	}
-	keys, err := stationkeys.Read(filepath.Dir(filepath.Dir(e.keysFile)), uint32(os.Getuid()))
+	keys, _, err := stationkeys.Read(filepath.Dir(filepath.Dir(e.keysFile)), "read", uint32(os.Getuid()))
 	if err != nil || len(keys) != 0 {
 		t.Fatalf("keys = %v, err = %v", keys, err)
 	}

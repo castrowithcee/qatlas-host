@@ -119,3 +119,16 @@ func TestSourceCommitRefusesForceArgument(t *testing.T) {
 		t.Error("force accepted")
 	}
 }
+
+// Only a person removes a stack: the schema must refuse what the service needs to do it, so MCP cannot ask for it.
+func TestStackRemoveRefusesTheConfirmation(t *testing.T) {
+	e, ok := Lookup("stack.remove")
+	if !ok {
+		t.Fatal("stack.remove is not in the table")
+	}
+	for _, bad := range []string{`{"stack":"demo","confirm":"demo"}`, `{"stack":"demo","fingerprint":"x"}`} {
+		if err := jsonschema.ValidateJSON(e.Schema, []byte(bad)); err == nil {
+			t.Errorf("%s accepted", bad)
+		}
+	}
+}
