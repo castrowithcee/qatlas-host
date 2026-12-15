@@ -99,6 +99,18 @@ Example:
 Example:
   sudo qhost stack datadir shop --owner 1000:1000`,
 
+	"stack remove": `remove deletes a stack for good: containers, volumes, the folder with its data, backups, routes, webhooks and grants. This cannot be undone.
+
+- The runs, the Git history and the states on backup targets stay.
+- It shows the plan first. --plan shows only that, without sudo for an administrator in the group qhost.
+- At a terminal you type the name of the stack; without one --confirm-stack repeats it. --yes is not enough.
+- A port stays open in the firewall unless you confirm it, or name it with --close-port.
+- If it stops half way it names what is not done; the same command goes on.
+- Only stacks of the system engine. Needs sudo. See 'qhost help stack-removal'.
+
+Example:
+  sudo qhost stack remove shop`,
+
 	"stack size": `size shows the last measurement of one stack or, without an argument, of every stack.
 
 - It shows the size of data/, each named volume and image, the last backup, the expected next backup, the free space where backups are kept and the time measured; 'at least' marks a part measured only partly.

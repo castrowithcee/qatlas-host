@@ -57,6 +57,8 @@ type containerService struct {
 	wait time.Duration
 	// secrets redacts stack secret values that Compose interpolated into container text.
 	secrets *secretBook
+	// dumps makes the dumps of the databases in the containers.
+	dumps *dumpService
 }
 
 // text prepares free text of a container for an answer: every registered secret is redacted, then control

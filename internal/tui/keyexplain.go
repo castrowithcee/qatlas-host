@@ -66,6 +66,7 @@ var keyNotes = []keyNote{
 	{actUpdatesSecurity, "Installs only the security updates, after you confirm.", "Spielt nur die Sicherheitsupdates ein, nachdem du bestätigt hast."},
 	{actStackStart, "Starts all containers of the stack.", "Startet alle Container des Stacks."},
 	{actStackStop, "Stops all containers of the stack.", "Stoppt alle Container des Stacks."},
+	{actStackRemove, "Removes the stack for good after you typed its name: containers, volumes, folder, data, secrets, routes and webhooks. Runs and the Git history stay.", "Entfernt den Stack endgültig, nachdem du seinen Namen getippt hast: Container, Volumes, Ordner, Daten, Secrets, Routen und Webhooks. Läufe und die Git-Historie bleiben."},
 	{actCancelRun, "Ends the run of the stack that is going, and rolls the stack back if the run already changed it.", "Beendet den laufenden Lauf des Stacks und rollt den Stack zurück, falls der Lauf ihn schon verändert hat."},
 	{actStackRestart, "Restarts all containers of the stack.", "Startet alle Container des Stacks neu."},
 	{actContainerLogs, "Shows the output of the container, or of the whole stack.", "Zeigt die Ausgabe des Containers oder des ganzen Stacks."},

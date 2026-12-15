@@ -55,6 +55,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actStackRestart: {onStacks, onContainers},
 	actSetupDeploy:  {onStacks, onDetail, onRuns, onContainers, onProposals},
 	actCancelRun:    {onStacks, onDetail, onRuns},
+	actStackRemove:  {onStacks, onDetail},
 	actFiles:        {onStacks, onDetail},
 	actFetch:        {onStacks},
 	actRemote:       {onStacks},

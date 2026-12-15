@@ -147,7 +147,7 @@ func folderReads(dir string) map[string][]any {
 // stack folder and the wait, which answers at once for a version no service has.
 func moreReads(id, dir string) map[string][]any {
 	reads := map[string][]any{control.ChangesWaitCommand: {control.ChangesWaitArgs{Since: 1}}, control.StateCheckCommand: {nil}, control.StorageCommand: {nil}, control.BackupDumpsLastCommand: {nil}, control.StackMoveCheckCommand: {control.StackMoveCheckArgs{Stack: "plain-stack"}},
-		control.BackupRestorePartsCommand: {control.RestorePartsArgs{Stack: "plain-stack"}}}
+		control.BackupRestorePartsCommand: {control.RestorePartsArgs{Stack: "plain-stack"}}, control.StackRemovePlanCommand: {control.StackRemovePlanArgs{Stack: "plain-stack"}}}
 	maps.Copy(reads, promoteReads(id))
 	maps.Copy(reads, folderReads(dir))
 	return reads

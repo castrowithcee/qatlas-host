@@ -39,8 +39,8 @@
                     ║   g          resume              Nimmt den Stack nach einem fehlgeschlagenen ║                    
                     ║                                  Update wieder in die regelmäßigen Updates   ║                    
                     ║                                  auf.                                        ║                    
-                    ║                                                                              ║                    
-                    ║ 1-18 von 28                                                                  ║                    
+                    ║   Z          Stack entfernen     Entfernt den Stack endgültig, nachdem du    ║                    
+                    ║ 1-18 von 29                                                                  ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

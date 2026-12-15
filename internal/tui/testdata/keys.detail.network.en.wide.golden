@@ -40,7 +40,7 @@
 │   more at https://║                                  screen.                                     ║                   │
 ╰───────────────────║   M          take versions of …  Takes the versions of another stack over    ║───────────────────╯
 ╭─ Secrets ─────────║                                  into this one.                              ║───────────────────╮
-│ API_SIGNING_KEY   ║ 1-18 of 30                                                                   ║                   │
+│ API_SIGNING_KEY   ║ 1-18 of 31                                                                   ║                   │
 │ DB_PASSWORD       ║                                                                              ║                   │
 ╰───────────────────║ enter run  / search  esc/k close                                ↑ up  ↓ down ║───────────────────╯
 ╭─ Webhooks ────────╚══════════════════════════════════════════════════════════════════════════════╝───────────────────╮

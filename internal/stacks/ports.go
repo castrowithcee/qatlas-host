@@ -197,6 +197,10 @@ func publishedLoopback(v any) bool {
 	case map[string]any:
 		ip, _ = t["host_ip"].(string)
 	}
+	return isLoopback(ip)
+}
+
+func isLoopback(ip string) bool {
 	ip = strings.Trim(ip, "[]")
 	return ip == "localhost" || net.ParseIP(ip).IsLoopback()
 }

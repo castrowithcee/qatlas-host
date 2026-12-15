@@ -23,6 +23,7 @@ On the overview these keys open a form, a list or a question. Nothing changes be
 - {check} asks the registries about this stack. It changes nothing in the stack.
 - {restore} restores an older backup.
 - {cancelrun} cancels the run of the stack that is going, after a question. It is offered only while a run is going.
+- {stackremove} removes the stack for good, with its data, after you typed its name. It is offered for stacks of the system engine.
 - {rollback} goes back to the state before the last update. It needs a successful update run.
 - {promote} takes over the versions of another stack.
 - {netjoin}, {netleave} and {netadopt} manage the join of a service to the proxy network. They work where the Network panel shows a state they act on.

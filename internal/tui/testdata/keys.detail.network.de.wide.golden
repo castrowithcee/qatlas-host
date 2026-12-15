@@ -40,7 +40,7 @@
 │   mehr unter https║                                  Bildschirms.                                ║                   │
 ╰───────────────────║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des    ║───────────────────╯
 ╭─ Geheimnisse ─────║                                  Bildschirms.                                ║───────────────────╮
-│ API_SIGNING_KEY   ║ 1-17 von 30                                                                  ║                   │
+│ API_SIGNING_KEY   ║ 1-17 von 31                                                                  ║                   │
 │ DB_PASSWORD       ║                                                                              ║                   │
 ╰───────────────────║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║───────────────────╯
 ╭─ Webhooks ────────╚══════════════════════════════════════════════════════════════════════════════╝───────────────────╮
