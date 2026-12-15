@@ -22,7 +22,7 @@
 # f2b_known prints the packages that the host knows, on Debian also those with configuration files left, sorted.
 f2b_known() {
 	case $host_os in
-	rocky*) docker exec "$host" rpm -qa --queryformat '%{NAME}\n' | sort -u ;;
+	rocky*) docker exec "$host" rpm -qa --queryformat '%{NAME}\n' | grep -vx gpg-pubkey | sort -u ;;
 	*) docker exec "$host" dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | awk '$1 != "un" { print $2 }' | sort ;;
 	esac
 }
