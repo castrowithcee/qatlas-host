@@ -74,7 +74,7 @@ func TestPairingRefusesEveryOtherLine(t *testing.T) {
 		"comment":       {`{"v":1,"key":"` + key + ` someone"}` + "\n", control.CodeBadKey},
 		"no type":       {`{"v":1,"key":"` + strings.TrimPrefix(key, "ssh-ed25519 ") + `"}` + "\n", control.CodeBadKey},
 		"rsa type":      {`{"v":1,"key":"ssh-rsa ` + strings.TrimPrefix(key, "ssh-ed25519 ") + `"}` + "\n", control.CodeBadKey},
-		"too large":     {`{"v":1,"key":"` + strings.Repeat("A", MaxLineBytes) + `"}` + "\n", control.CodeTooLarge},
+		"too large":     {`{"v":1,"key":"` + strings.Repeat("A", MaxPairLineBytes) + `"}` + "\n", control.CodeTooLarge},
 	} {
 		r := &fakeRegistry{}
 		resp, _ := pairOnce(t, r, c.input)

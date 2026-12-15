@@ -17,8 +17,11 @@ func proposalFields(format output.Format, p control.ProposalInfo) []output.Field
 	fields := []output.Field{
 		{Name: "id", Value: text(format, p.ID)}, {Name: "kind", Value: text(format, p.Kind)},
 		{Name: "state", Value: text(format, p.State)}, {Name: "fingerprint", Value: text(format, p.Fingerprint)},
-		{Name: "submitter", Value: text(format, p.SubmitterName)}, {Name: "submitter_uid", Value: p.SubmitterUID},
+		{Name: "submitter", Value: text(format, submitterOf(p))}, {Name: "submitter_uid", Value: p.SubmitterUID},
 		{Name: "submitted", Value: proposalTime(p.Submitted)}, {Name: "expires", Value: proposalTime(p.Expires)},
+	}
+	if p.Station != "" {
+		fields = append(fields, output.Field{Name: "station", Value: text(format, p.Station)})
 	}
 	if p.Reason != "" {
 		fields = append(fields, output.Field{Name: "reason", Value: text(format, p.Reason)})
@@ -27,6 +30,15 @@ func proposalFields(format output.Format, p control.ProposalInfo) []output.Field
 		fields = append(fields, output.Field{Name: "message", Value: text(format, p.Message)})
 	}
 	return fields
+}
+
+// submitterOf names who submitted p: the control station when it came from one, whose account name says nothing about
+// which, else the user.
+func submitterOf(p control.ProposalInfo) string {
+	if p.Station != "" {
+		return "control station " + p.Station
+	}
+	return p.SubmitterName
 }
 
 func proposalTime(t time.Time) string {

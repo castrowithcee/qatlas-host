@@ -40,6 +40,18 @@ func (m *Model) reasonCell(reason string) string {
 	return reason
 }
 
+// proposalSubmitter names who submitted p: the control station when one did, else the account. A station is
+// no account of the person, so its row shows neither the account nor its user ID.
+func (m *Model) proposalSubmitter(p control.ProposalInfo, withUID bool) string {
+	switch {
+	case p.Station != "":
+		return m.text.Lookup(textPropFromStation, kittui.Escape(proposalShort(p.Station)))
+	case withUID:
+		return fmt.Sprintf("%s (%d)", proposalShort(p.SubmitterName), p.SubmitterUID)
+	}
+	return proposalShort(p.SubmitterName)
+}
+
 // proposalHeader is the top of the view of a proposal: the reason of the submitter, then who submitted it, when,
 // when it expires and its state, then the note, failure or reason of a rejection.
 func (m *Model) proposalHeader(p control.ProposalInfo, engine string, width int) []string {
@@ -47,7 +59,7 @@ func (m *Model) proposalHeader(p control.ProposalInfo, engine string, width int)
 	lines := m.reasonLines(p.Reason, width)
 	state, tone := m.proposalStateWord(p.State)
 	fields := []field{
-		{t.Lookup(textPropFieldSubmitter), fmt.Sprintf("%s (%d)", proposalShort(p.SubmitterName), p.SubmitterUID), kittui.StyleText},
+		{t.Lookup(textPropFieldSubmitter), m.proposalSubmitter(p, true), kittui.StyleText},
 		{t.Lookup(textPropFieldSubmitted), m.proposalTime(p.Submitted), kittui.StyleText},
 		{t.Lookup(textPropFieldExpires), m.proposalTime(p.Expires), kittui.StyleText},
 		{t.Lookup(textPropFieldState), state, tone},

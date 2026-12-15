@@ -85,6 +85,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	}
 	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown, cfg.HookSetUp, cfg.Hooks),
 		proposals.IDPrefix(control.HostProposalIDPrefix))
+	s.proposals = store
 	if s.commands, s.actions, err = s.registry(store); err != nil {
 		return err
 	}
@@ -109,8 +110,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 		s.hosts.NewTick = realTicker
 	}
 	hostsDone := s.hosts.Start(ctx)
-	stationsDone := s.serveStations(ctx, cfg.StationEndpoint)
-	s.serve(ctx, l, false)
+	stationsDone := s.serveStations(ctx, cfg.StationEndpoints)
+	s.serve(ctx, l, "")
 	stationsDone()
 	sweepDone()
 	secDone()
@@ -130,9 +131,9 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
 		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), resourceCfg: newResourceSettings(cfg.StateDir), usageSource: usage.NewSource(),
 		ticker: cfg.ticker, inviteTicker: cfg.inviteTicker, newSampler: cfg.sampler,
-		db:          admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
-		conns:       map[net.Conn]bool{},
-		stationHome: cmp.Or(cfg.stationHome, control.StationHome), stationOwner: cfg.stationOwner,
+		db:       admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
+		conns:    map[net.Conn]bool{},
+		stations: stationAccounts(cfg.stationHomes), stationOwner: cfg.stationOwner, stationConns: map[string]int{},
 	}
 	s.recipes = cmp.Or(cfg.recipes, recipes.Default())
 	s.recipeState, s.cscliPath = cmp.Or(cfg.recipeState, recipe.StatePath), cmp.Or(cfg.cscliPath, "/usr/bin/cscli")
@@ -163,6 +164,8 @@ type server struct {
 	audit    auditLogger
 	logDir   string
 	stateDir string
+	// proposals are the proposals the host service keeps; set before the first request.
+	proposals *proposals.Store
 	// commandSwitch is nil only in tests that never call a command.
 	commandSwitch *proposals.CommandSwitch
 	// historyCfg is the settings file of the usage history.
@@ -179,8 +182,8 @@ type server struct {
 	history *collector
 	now     func() time.Time
 	db      admins.Database
-	// stationHome and stationOwner say where the key file of the control stations is and who must own it.
-	stationHome  string
+	// stations are the accounts of the control stations with their key files, which stationOwner must own.
+	stations     []stationAccount
 	stationOwner uint32
 	commands     *control.Registry
 	actions      map[string]string
@@ -209,16 +212,16 @@ type server struct {
 	recipeState, cscliPath string
 
 	mu sync.Mutex
-	// conns maps every open connection to whether it serves a stream; stationConns counts those of the channel
-	// of the control stations among them.
+	// conns maps every open connection to whether it serves a stream; stationConns counts those of the channels
+	// of the control stations among them, by role.
 	conns        map[net.Conn]bool
-	stationConns int
+	stationConns map[string]int
 	streams      int
 }
 
-// serve accepts connections on l, the channel of the control stations when station is set, until ctx ends, then
-// closes l and every open connection and waits for its handlers. It owns l.
-func (s *server) serve(ctx context.Context, l net.Listener, station bool) {
+// serve accepts connections on l, the channel of the control stations of the role channel or, when that is empty, of
+// the administrators, until ctx ends, then closes l and every open connection and waits for its handlers. It owns l.
+func (s *server) serve(ctx context.Context, l net.Listener, channel string) {
 	stop := context.AfterFunc(ctx, func() {
 		_ = l.Close()
 		s.mu.Lock()
@@ -252,12 +255,12 @@ func (s *server) serve(ctx context.Context, l net.Listener, station bool) {
 			}
 			continue
 		}
-		if ctx.Err() != nil || !s.track(conn, station) {
+		if ctx.Err() != nil || !s.track(conn, channel) {
 			_ = conn.Close()
 			continue
 		}
 		wg.Add(1)
-		go func() { defer wg.Done(); s.handle(ctx, conn, station) }()
+		go func() { defer wg.Done(); s.handle(ctx, conn, channel) }()
 	}
 }
 
@@ -289,25 +292,25 @@ func (s *server) refuse(conn net.Conn, uid uint32, start time.Time, e *control.E
 	linger(conn)
 }
 
-// handle serves one connection of the channel of the control stations when station is set, else of the channel
-// of the administrators.
-func (s *server) handle(ctx context.Context, conn net.Conn, station bool) {
+// handle serves one connection of the channel serve describes.
+func (s *server) handle(ctx context.Context, conn net.Conn, channel string) {
 	defer func() {
-		s.untrack(conn, station)
+		s.untrack(conn, channel)
 		_ = conn.Close()
 	}()
 	// The peer is checked before anything is read from it; the answers are fixed, so nothing a peer sent is echoed.
-	// The control station account is told by its user ID alone, on either channel, and never counts as an
-	// administrator; its channel serves nobody else.
+	// A control station account and its role are told by its user ID alone, and it never counts as an administrator;
+	// its channel serves nobody else, the account of the other role included.
 	uid, err := s.peer(conn)
+	account, isStation := s.stationOf(uid)
 	switch {
 	case err != nil:
 		s.refuse(conn, noUID, time.Now(), control.ErrNoAccess())
 		return
-	case s.isStation(uid):
-		s.serveStation(ctx, conn, uid)
+	case isStation && (channel == "" || channel == account.Role):
+		s.serveStation(ctx, conn, uid, account)
 		return
-	case station:
+	case isStation || channel != "":
 		s.refuse(conn, uid, time.Now(), control.ErrNoAccess())
 		return
 	case !s.admitted(uid):

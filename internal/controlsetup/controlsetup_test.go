@@ -21,8 +21,15 @@ type fakeHost struct {
 
 func newFake(t *testing.T, passwd, group string) *fakeHost {
 	t.Helper()
+	return newFakeFor(t, control.StationRoleRead, passwd, group)
+}
+
+// newFakeFor is newFake for the account of role.
+func newFakeFor(t *testing.T, role, passwd, group string) *fakeHost {
+	t.Helper()
 	f := &fakeHost{t: t}
-	f.Host = Host{Root: t.TempDir(), Owner: os.Getuid(), Group: os.Getgid(), Run: f.run}
+	account, _ := control.StationAccountOf(role)
+	f.Host = Host{Account: account, Root: t.TempDir(), Owner: os.Getuid(), Group: os.Getgid(), Run: f.run}
 	f.put("/etc/passwd", "root:x:0:0:root:/root:/bin/bash\nqhost:x:990:990::/var/lib/qhost:/usr/sbin/nologin\n"+passwd)
 	f.put("/etc/group", "root:x:0:\nqhost:x:990:example-admin\n"+group)
 	for _, d := range []string{"/var/lib", "/usr/local/bin", "/etc/tmpfiles.d", "/run"} {
@@ -47,12 +54,12 @@ func (f *fakeHost) run(_ context.Context, name string, args ...string) error {
 	f.calls = append(f.calls, name+" "+strings.Join(args, " "))
 	switch name {
 	case "groupadd":
-		f.append("/etc/group", control.StationGroup+":x:991:\n")
+		f.append("/etc/group", f.Account.User+":x:991:\n")
 	case "useradd":
-		f.append("/etc/passwd", control.StationUser+":x:991:991::"+control.StationHome+":"+control.StationShell+"\n")
+		f.append("/etc/passwd", f.Account.User+":x:991:991::"+f.Account.Home()+":"+control.StationShell+"\n")
 	case "userdel", "groupdel":
 	case "systemd-tmpfiles":
-		return os.Mkdir(f.path(control.StationEndpoint().Dir), 0o750)
+		return os.Mkdir(f.path(f.Account.Endpoint().Dir), 0o750)
 	}
 	return nil
 }
@@ -93,9 +100,49 @@ func TestApplyMakesTheWholeSetupOnceWithFixedCommands(t *testing.T) {
 	checkFiles(t, f)
 }
 
+func TestTheAccountOfTheRoleProposeIsApartFromTheOther(t *testing.T) {
+	f := newFakeFor(t, control.StationRolePropose, goodUser, goodGroup)
+	f.put("/etc/tmpfiles.d/qhost-control.conf", "# of the other account\n")
+	if err := os.Symlink(control.StationProgram, f.path(control.StationShell)); err != nil {
+		t.Fatal(err)
+	}
+	if made, err := f.Apply(context.Background()); err != nil || len(made) != 7 {
+		t.Fatalf("made %q, %v", made, err)
+	}
+	want := []string{
+		"groupadd --system qhost-control-propose",
+		"useradd --system --gid qhost-control-propose --home-dir /var/lib/qhost-control-propose --no-create-home --shell /usr/local/bin/qhost-control-shell --password * qhost-control-propose",
+		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-control-propose.conf",
+	}
+	if !slices.Equal(f.calls, want) {
+		t.Errorf("calls = %q", f.calls)
+	}
+	if conf, _ := os.ReadFile(f.path("/etc/tmpfiles.d/qhost-control-propose.conf")); string(conf) != "d /run/qhost-control-propose 2750 qhost qhost-control-propose -\n" {
+		t.Errorf("rule = %q", conf)
+	}
+	if info, err := os.Lstat(f.path("/var/lib/qhost-control-propose/.ssh/authorized_keys")); err != nil || info.Mode() != 0o644 || info.Size() != 0 {
+		t.Errorf("key file: %v, %v", info, err)
+	}
+	if _, err := os.Lstat(f.path(control.StationHome)); err == nil {
+		t.Error("the home of the other account was made")
+	}
+}
+
+func TestTheAccountOfTheRoleProposeInAnotherGroupIsNeverTakenOver(t *testing.T) {
+	user := strings.ReplaceAll(goodUser, "qhost-control:", "qhost-control-propose:")
+	for _, group := range []string{"qhost", "docker", "qhost-control"} {
+		f := newFakeFor(t, control.StationRolePropose, user, "qhost-control-propose:x:991:\n")
+		groups := "root:x:0:\nqhost-control-propose:x:991:\n" + group + ":x:990:qhost-control-propose\n"
+		f.put("/etc/group", groups)
+		if _, err := f.Apply(context.Background()); err == nil || !strings.Contains(err.Error(), "belongs to the group "+group) || len(f.calls) != 0 {
+			t.Errorf("%s: %v, calls %q", group, err, f.calls)
+		}
+	}
+}
+
 func checkFiles(t *testing.T, f *fakeHost) {
 	t.Helper()
-	conf, _ := os.ReadFile(f.path(control.StationTmpfilesConf))
+	conf, _ := os.ReadFile(f.path(f.Account.TmpfilesConf()))
 	if string(conf) != "d /run/qhost-control 2750 qhost qhost-control -\n" {
 		t.Errorf("rule = %q", conf)
 	}
@@ -165,8 +212,8 @@ func TestOtherFilesInTheWayStopTheSetup(t *testing.T) {
 		"keys is a link":    func(f *fakeHost) { f.mkSSH(); _ = os.Symlink("/etc/passwd", f.path(control.StationKeysFile)) },
 		"shell is a file":   func(f *fakeHost) { f.put(control.StationShell, "x") },
 		"shell elsewhere":   func(f *fakeHost) { _ = os.Symlink("/bin/sh", f.path(control.StationShell)) },
-		"rule is a link":    func(f *fakeHost) { _ = os.Symlink("/etc/passwd", f.path(control.StationTmpfilesConf)) },
-		"channel is a link": func(f *fakeHost) { _ = os.Symlink("/tmp", f.path(control.StationEndpoint().Dir)) },
+		"rule is a link":    func(f *fakeHost) { _ = os.Symlink("/etc/passwd", f.path(f.Account.TmpfilesConf())) },
+		"channel is a link": func(f *fakeHost) { _ = os.Symlink("/tmp", f.path(f.Account.Endpoint().Dir)) },
 	} {
 		t.Run(name, func(t *testing.T) {
 			f := newFake(t, goodUser, goodGroup)

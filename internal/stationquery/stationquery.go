@@ -137,7 +137,7 @@ func dial(ctx context.Context, p pairings.Pairing, signer ssh.Signer) (client *s
 	}
 	var mismatch bool
 	cfg := &ssh.ClientConfig{
-		User:              control.StationUser,
+		User:              control.StationLogin(p.Role),
 		Auth:              []ssh.AuthMethod{ssh.PublicKeys(signer)},
 		HostKeyAlgorithms: algs,
 		HostKeyCallback: func(_ string, _ net.Addr, k ssh.PublicKey) error {

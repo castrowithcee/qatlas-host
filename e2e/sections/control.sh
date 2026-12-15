@@ -20,14 +20,21 @@
 # After the second host removed the station, the list shows it as unreachable with the reason that its key is rejected.
 # Needs selfupdate: the host was updated, so the root helper and the account of the control stations exist, and the
 # last test release is the one the second host installs. It starts the host service the section left stopped.
+# The station then takes the role propose: the first host removes it and invites it again with --role propose, so the
+# line moves to the key file of the account qhost-control-propose and the station logs in as that account. A station
+# of the role read asked a proposal before and was refused as not-allowed, and the log names it. The station submits a
+# proposal that creates a group over SSH, the first host lists it with the origin "control station <id>", a free
+# command and host.reboot are refused, and the administrator approves the proposal in the interface with sudo, which
+# creates the group. The station lists it as applied, and the action log and the proposal name the id. The group and
+# the station go again at the end of that part.
 # The second host runs only for this section, without the volumes of the first host.
 # Sourced by run.sh; defines only functions and constants.
 
-# station_ssh runs ssh on the second host with the permanent key of its instance, or the key file $station_key, to
-# the first host, and reads the question from standard input.
+# station_ssh runs ssh on the second host with the permanent key of its instance, or the key file $station_key, as the
+# account $station_user (qhost-control by default) to the first host, and reads the question from standard input.
 station_ssh() {
 	docker exec -i "$cp_station" ssh -i "${station_key:-/tmp/e2e-instance-key}" -o BatchMode=yes -o IdentitiesOnly=yes \
-		-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10 "qhost-control@$host" "$@"
+		-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10 "${station_user:-qhost-control}@$host" "$@"
 }
 
 # station_runs succeeds when the first host answers the question $1 of the second host with ok.
@@ -46,6 +53,16 @@ station_redeem() {
 station_invite() {
 	docker exec -u "$admin" "$host" sudo qhost control invite --confirm --output json --address "$host" "$@" 2>"$work/invite.err" |
 		jq -r '.token // empty'
+}
+
+# station_propose_line prints the request of a proposal of the action $1 with the argument $2.
+station_propose_line() {
+	printf '{"v":1,"question":"station.propose","args":{"action":"%s","args":["%s"],"reason":"e2e: harmless change"}}\n' "$1" "$2"
+}
+
+# station_answer prints the answer of the first host to the request line $1 of the second host, compact.
+station_answer() {
+	printf '%s\n' "$1" | station_ssh 2>&1 | jq -c . 2>/dev/null
 }
 
 # station_lines prints the lines of the key file of the first host.
@@ -223,6 +240,8 @@ scenario_control_pairing() {
 		if station_leak "$c"; then fail "the log or the journal of $c holds a key after the swap"; fi
 	done
 
+	scenario_control_propose
+
 	step 'with the area control off the first host lists nothing, the second host invites and the first redeems the token'
 	cs_id=e2e-hosts
 	out=$(docker exec -u "$admin" "$host" sh -c 'qhost control hosts --output json 2>&1') || fail "control hosts failed: $out"
@@ -264,10 +283,91 @@ scenario_control_pairing() {
 		if station_leak "$c"; then fail "the log or the journal of $c holds a token or a key of the second invitation"; fi
 	done
 
-	step 'the second host is removed again and the station line goes with sudo qhost control remove'
+	step 'the second host is removed again'
 	docker rm -f -v "$cp_station" >/dev/null || fail 'cannot remove the second host'
-	out=$(as_admin "sudo qhost control remove $cp_id --confirm 2>&1") || fail "remove failed: $out"
 	rm -f "$work/control-secrets" "$work/invite.err"
 	docker exec "$host" systemctl stop qhost
 	log "scenario: the station $cp_id paired once by token, asked over SSH, swapped its key, a second and an expired token failed, the sweep cleared the expired line"
+}
+
+# scenario_control_propose is the part of scenario_control_pairing in which the second host proposes as a station of
+# the role propose; see the head of the file. It leaves no station on the first host and no group.
+scenario_control_propose() {
+	cp_prop=e2e-prop cp_group=e2e-station-group
+	docker exec "$host" sh -c "getent group $cp_group >/dev/null && groupdel $cp_group; true"
+	step 'a station of the role read is refused a proposal as not-allowed, and the log names it'
+	out=$(station_answer "$(station_propose_line group.create "$cp_group")")
+	printf '%s' "$out" | jq -e '.ok == false and .error.code == "not-allowed"' >/dev/null || fail "the station of the role read was not refused: $out"
+	as_admin 'qhost --output json audit --action control.refuse --limit 100' | tr -d ' \n' | grep -q "\"station\":\"$cp_id\"" ||
+		fail 'the action log does not name the station that was refused'
+
+	step 'the first host invites the second with the role propose, in the key file of its own account'
+	out=$(as_admin "sudo qhost control remove $cp_id --confirm 2>&1") || fail "remove failed: $out"
+	token=$(station_invite --id "$cp_prop" --role propose) || fail "the invitation failed: $(cat "$work/invite.err")"
+	[ -n "$token" ] || fail "the invitation printed no token: $(cat "$work/invite.err")"
+	printf '%s\n' "$token" >>"$work/control-secrets"
+	propose_keys=/var/lib/qhost-control-propose/.ssh/authorized_keys
+	docker exec "$host" cat "$propose_keys" | grep -q "control pair $cp_prop\" ssh-ed25519 " || fail 'the key file of the role propose has no invitation line'
+	out=$(station_redeem "$token") || fail "redeem failed: $out"
+	printf '%s' "$out" | grep -q '"role": *"propose"' || fail "redeem does not name the role propose: $out"
+	docker exec "$host" cat "$propose_keys" | grep -q "control serve $cp_prop\" ssh-ed25519 " || fail 'the key file of the role propose has no line of the station'
+	if station_lines | grep -q "$cp_prop"; then fail 'the key file of the role read holds the station of the role propose'; fi
+	as_admin 'qhost --output json control list' | jq -e --arg id "$cp_prop" '.[] | select(.id == $id) | .role == "propose"' >/dev/null ||
+		fail "the list does not show the station with the role propose: $(as_admin 'qhost --output json control list')"
+	station_user=qhost-control-propose
+	wait_for 'the first host to answer the station of the role propose' 20 station_runs status
+
+	step 'the station submits a proposal over SSH, and the proposal and the log name its id'
+	out=$(station_answer "$(station_propose_line group.create "$cp_group")")
+	cp_pid=$(printf '%s' "$out" | jq -r 'select(.ok) | .result.id // empty')
+	[ -n "$cp_pid" ] && [ "$(printf '%s' "$out" | jq -r .result.state)" = open ] || fail "the station could not submit a proposal: $out"
+	if docker exec "$host" getent group "$cp_group" >/dev/null; then fail 'the proposal created the group before the approval'; fi
+	out=$(as_admin "qhost proposal show $cp_pid 2>&1") || fail "proposal show failed: $out"
+	printf '%s' "$out" | grep -qF "control station $cp_prop" || fail "the proposal does not name the station: $out"
+	as_admin 'qhost --output json audit --action proposal.submit --limit 100' | tr -d ' \n' | grep -q "\"station\":\"$cp_prop\"" ||
+		fail 'the action log does not name the station that proposed'
+
+	cp_count=$(as_admin 'qhost --output json proposal list' | jq length)
+	step 'host.reboot and a question that is no proposal are refused, and nothing is stored'
+	out=$(station_answer "$(station_propose_line host.reboot now)")
+	printf '%s' "$out" | jq -e '.ok == false' >/dev/null || fail "host.reboot was not refused: $out"
+	out=$(station_answer '{"v":1,"question":"proposal.submit","args":{"action":"group.create","args":["x"]}}')
+	printf '%s' "$out" | jq -e '.ok == false' >/dev/null || fail "a free question was answered: $out"
+	[ "$(as_admin 'qhost --output json proposal list' | jq length)" = "$cp_count" ] ||
+		fail "a refused question stored a proposal: $(as_admin 'qhost --output json proposal list')"
+
+	step 'the administrator approves the proposal in the interface with sudo, and the group exists'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area host/proposals
+	tui_wait "$cp_pid" 15
+	tui_send Enter
+	tui_wait "Proposal $cp_pid from" 10
+	tui_has "$cp_prop" || fail "the view does not name the station: $(tui_screen)"
+	tui_send y
+	tui_wait "Apply proposal $cp_pid to the host" 10
+	tui_send y
+	tui_wait "Done: Apply proposal $cp_pid" 60
+	tui_send Enter
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" getent group "$cp_group" >/dev/null || fail "the group $cp_group does not exist after the approval"
+	[ "$(prop_state "$cp_pid")" = applied ] || fail "the proposal $cp_pid is $(prop_state "$cp_pid"), want applied"
+
+	step 'the station lists the proposal as applied, without a path, a user ID or a message of the host'
+	out=$(station_answer '{"v":1,"question":"station.proposals"}')
+	printf '%s' "$out" | jq -e --arg id "$cp_pid" '.ok and ([.result.proposals[] | select(.id == $id)] | length == 1) and
+		(.result.proposals[] | select(.id == $id) | .state == "applied" and (keys - ["id","state","action","args","reason","submitted","expires","decided"] | length == 0))' >/dev/null ||
+		fail "the station does not see the proposal as applied: $out"
+
+	step 'the group and the station are removed again'
+	docker exec "$host" groupdel "$cp_group" || fail "cannot remove the group $cp_group"
+	out=$(as_admin "sudo qhost control remove $cp_prop --confirm 2>&1") || fail "remove failed: $out"
+	station_user=
+	if docker exec "$host" grep -q "$cp_prop" "$propose_keys"; then fail 'the key file of the role propose still holds the station'; fi
+	for c in "$cp_station" "$host"; do
+		if station_leak "$c"; then fail "the log or the journal of $c holds a token or a key of the station that proposes"; fi
+	done
+	log "scenario: the station $cp_prop of the role propose proposed $cp_group as $cp_pid, the interface applied it, host.reboot and the role read were refused"
 }

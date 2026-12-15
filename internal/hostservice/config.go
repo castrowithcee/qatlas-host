@@ -23,9 +23,9 @@ type Config struct {
 	Version string
 	// Endpoint is the channel to listen on; control.HostEndpoint() in production.
 	Endpoint localipc.ServiceEndpoint
-	// StationEndpoint is the channel of the control stations; nil means none. control.StationEndpoint() in
-	// production.
-	StationEndpoint *localipc.ServiceEndpoint
+	// StationEndpoints are the channels of the control stations by role, one for each of control.StationAccounts in
+	// production; a role without one has no channel.
+	StationEndpoints map[string]localipc.ServiceEndpoint
 	// StateDir is the state directory; it is created when missing. DefaultStateDir in production.
 	StateDir string
 	// GroupFile and PasswdFile are the group database of the administrator check; empty means /etc/group and
@@ -62,9 +62,9 @@ type Config struct {
 	// which everybody may read; nil means it has none.
 	Hooks func() ([]control.ProposalHookRemove, error)
 
-	// stationHome and stationOwner are the home of the control station account and the owner of its key file;
-	// empty and 0 mean control.StationHome and root. Tests set them.
-	stationHome  string
+	// stationHomes are the homes of the control station accounts by role and stationOwner the owner of their key
+	// files; none and 0 mean those of control.StationAccounts and root. Tests set them.
+	stationHomes map[string]string
 	stationOwner uint32
 	// areaFile is the file of the purpose areas; empty means areas.FilePath. hostsTicker is the clock of the rounds
 	// that ask the coupled hosts; nil means time.NewTicker. Tests set them.

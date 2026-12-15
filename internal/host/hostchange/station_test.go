@@ -22,16 +22,14 @@ func stationLine(id, key string) string { return StationLinePrefix(id) + key + "
 type stationWorld struct{ *fileWorld }
 
 func (w stationWorld) Run(ctx context.Context, c Command) ([]byte, error) {
-	switch c.Argv[0] {
-	case stepStationRemove:
-		return nil, runStationRemove(c.Argv[1], w.ops())
-	case stepStationInvite:
-		return nil, runStationInvite(c.Argv[1], c.Argv[2], c.Argv[3], w.ops())
+	if commandSteps[c.Argv[0]] != nil {
+		return nil, runStationStepWith(c, w.ops())
 	}
 	return w.fileWorld.Run(ctx, c)
 }
 
-// stationFixture holds a key file in a temporary tree and the runner of the file fixture with the action added.
+// stationFixture holds the key file of the role read in a temporary tree, that of the role propose missing, and the
+// runner of the file fixture with the action added.
 func stationFixture(t *testing.T, content string) (*fileFixture, string) {
 	t.Helper()
 	f := newFileFixture(t)
@@ -45,9 +43,9 @@ func stationFixture(t *testing.T, content string) (*fileFixture, string) {
 	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	old := stationKeysFile
-	stationKeysFile = path
-	t.Cleanup(func() { stationKeysFile = old })
+	old := stationKeysFiles
+	stationKeysFiles = map[string]string{StationRoleRead: path, StationRolePropose: filepath.Join(f.root, "propose", "authorized_keys")}
+	t.Cleanup(func() { stationKeysFiles = old })
 	return f, path
 }
 
@@ -127,7 +125,7 @@ func TestStationRemoveRefusesBadArgumentsAndLinks(t *testing.T) {
 
 func TestStationRemoveStepRefusesAnUnknownStation(t *testing.T) {
 	_, path := stationFixture(t, stationLine("alpha", demoKeyA))
-	if err := runStationRemove("beta", fileOps{chown: unix.Fchown}); err == nil {
+	if err := runStationRemove("beta", "read", fileOps{chown: unix.Fchown}); err == nil {
 		t.Fatal("unknown station removed")
 	}
 	if got, _ := os.ReadFile(path); string(got) != stationLine("alpha", demoKeyA) {

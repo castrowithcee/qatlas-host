@@ -20,11 +20,11 @@ func newControlListCommand(program *cobracli.Program, state *notRunning) *cobra.
 	return &cobra.Command{
 		Use:   "list",
 		Short: "List the control stations with the fingerprint of their key and their latest request",
-		Long: "Lists each control station that has a line in the key file of the account " + control.StationUser + ": its id, its role\n" +
-			"(read is the only one), the SHA256 fingerprint of its key and the time of its latest request, the newest\n" +
-			"entry of the action log that names the station, or " + neverAccessed + " when the log holds none. The key itself is never shown.\n" +
-			"Lines that somebody wrote by hand in another form are not stations and are not listed. The host service\n" +
-			"answers it; an administrator in the group qhost needs no sudo.",
+		Long: "Lists each control station that has a line in a key file of the accounts " + control.StationUser + " (role read) and\n" +
+			control.StationProposeUser + " (role propose): its id, its role, the SHA256 fingerprint of its key and the time of its\n" +
+			"latest request, the newest entry of the action log that names the station, or " + neverAccessed + " when the log holds none. The\n" +
+			"key itself is never shown. Lines that somebody wrote by hand in another form are not stations and are not\n" +
+			"listed. The host service answers it; an administrator in the group qhost needs no sudo.",
 		Args:    cobra.NoArgs,
 		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -50,12 +50,12 @@ func newControlRemoveCommand(program *cobracli.Program, state *notRunning, secre
 	cmd := &cobra.Command{
 		Use:   "remove <station-id>",
 		Short: "End the access of a control station by removing its key line (needs root)",
-		Long: "Runs the action control.remove of 'qhost host apply' as root: it removes the lines of the station from the key\n" +
-			"file of the account " + control.StationUser + ", so that its key is not accepted any more and the host service\n" +
-			"stops answering a session that is open. Other lines of the file stay as they are, and an id that is not in\n" +
-			"the file changes nothing. It first shows the sentence and the exact commands on standard error; without\n" +
-			"--confirm it stops there with exit code 2. The journal keeps the previous file, so that 'qhost host undo'\n" +
-			"brings the station back. The change is recorded in the action log.",
+		Long: "Runs the action control.remove of 'qhost host apply' as root: it finds the key file that holds the station, that\n" +
+			"of the account " + control.StationUser + " or " + control.StationProposeUser + ", and removes its lines there, so that its key is not\n" +
+			"accepted any more and the host service stops answering a session that is open. Other lines of the file stay as\n" +
+			"they are, and an id that is in neither file changes nothing. It first shows the sentence and the exact commands\n" +
+			"on standard error; without --confirm it stops there with exit code 2. The journal keeps the previous file, so\n" +
+			"that 'qhost host undo' brings the station back. The change is recorded in the action log.",
 		Args:    exactlyOne("station id"),
 		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
 		RunE: func(c *cobra.Command, args []string) error {
