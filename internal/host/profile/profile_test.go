@@ -34,7 +34,7 @@ func statuses(r Report) map[string]Status {
 	return m
 }
 
-func TestValidFileIsReportedNotSupportedYet(t *testing.T) {
+func TestValidEntriesOfBlocksWithoutPlannerAreNotSupportedYet(t *testing.T) {
 	doc := "format: 1\nadmin:\n  user: alice\n  keys: [\"" + testKey(t) + "\"]\nssh:\n  harden: true\n  port: random\n" +
 		"firewall:\n  ports:\n    - {port: 443, reason: web}\nupdates:\n  automatic: true\nrecipes: [example-recipe]\nareas: [deploy]\n"
 	r, err := Check([]byte(doc), Options{})
@@ -45,7 +45,11 @@ func TestValidFileIsReportedNotSupportedYet(t *testing.T) {
 		t.Fatalf("report = %+v", r)
 	}
 	for _, e := range r.Entries {
-		if e.Status != StatusUnsupported {
+		want := StatusUnsupported
+		if e.Name == "updates" {
+			want = StatusFits
+		}
+		if e.Status != want {
 			t.Errorf("%s: %s %s", e.Name, e.Status, e.Message)
 		}
 	}
@@ -191,10 +195,12 @@ func TestTemplatesNameEveryBlock(t *testing.T) {
 
 type fakeBlock struct{ adminBlock }
 
-func (fakeBlock) Name() string                                  { return "fake" }
-func (fakeBlock) Read(_ context.Context) (any, error)           { return nil, nil }
-func (fakeBlock) Compare(_ *yaml.Node, _ any) []string          { return nil }
-func (fakeBlock) Plan(_ *yaml.Node, _ []string) ([]Step, error) { return nil, nil }
+func (fakeBlock) Name() string                           { return "fake" }
+func (fakeBlock) Read(context.Context, Env) (any, error) { return nil, nil }
+func (fakeBlock) Compare(*yaml.Node, any) []string       { return nil }
+func (fakeBlock) Plan(context.Context, Env, *yaml.Node, any) ([]Step, error) {
+	return nil, nil
+}
 
 func TestBlockWithPlannerFits(t *testing.T) {
 	root, err := parseRoot([]byte("fake: {user: alice, keys: [" + testKey(t) + "]}\n"))
