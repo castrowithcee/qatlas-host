@@ -45,6 +45,11 @@ func (s *server) stationPair(fields auditlog.Fields, account stationAccount, req
 	if e := s.pairable(account, req.Station, a.Key); e != nil {
 		return refuse(e)
 	}
+	// No key file holds a station of the id here, so whoever had it before is gone, also when the helper fails now.
+	if err := s.proposals.EndStation(req.Station); err != nil {
+		s.log.Error("the proposals of an earlier control station cannot be closed to a new one", "error", err)
+		return fail(control.NewError(control.CodeInternal, "internal error"))
+	}
 	ctx, cancel := helperContext()
 	defer cancel()
 	if err := s.helper.PairStation(ctx, req.Station, a.Key, account.Role); err != nil {

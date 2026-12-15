@@ -24,12 +24,8 @@ import (
 // own count, so control stations never take the place of an administrator or of a station of the other role.
 const maxStationConns = 2
 
-// stationMaxRequest bounds one request of the control station account; a question carries no arguments, a pairing
-// or a swap of the key one key.
-const stationMaxRequest = 1 << 10
-
 // stationRequest is everything a request of the control station account may hold; any other field refuses it.
-// Only control.StationPairCommand and control.StationRekeyCommand carry arguments.
+// Only the commands of stationArgs carry arguments.
 type stationRequest struct {
 	V       int             `json:"v"`
 	Command string          `json:"command"`
@@ -159,8 +155,8 @@ func (s *server) serveStationChannel(ctx context.Context, role string, ep locali
 }
 
 // serveStation answers the requests of the control station account with the user ID uid, one per line, until the peer
-// ends, a request fails to read or the account is gone. It grants the questions of control.StationQuestion and the
-// swap of the own key only.
+// ends, a request fails to read or the account is gone. It grants the commands of stationCommand for the role of the
+// account and the swap of the own key only.
 func (s *server) serveStation(ctx context.Context, conn net.Conn, uid uint32, account stationAccount) {
 	br := bufio.NewReaderSize(conn, 4096)
 	for first := true; ; first = false {
@@ -169,7 +165,7 @@ func (s *server) serveStation(ctx context.Context, conn net.Conn, uid uint32, ac
 			wait = control.ReadTimeout
 		}
 		_ = conn.SetReadDeadline(time.Now().Add(wait))
-		raw, err := control.ReadFrame(br, stationMaxRequest)
+		raw, err := control.ReadFrame(br, control.StationMaxRequest(account.Role))
 		start := time.Now()
 		if err != nil {
 			s.readFailed(ctx, conn, uid, start, err)
@@ -202,7 +198,7 @@ func (s *server) dispatchStation(uid uint32, account stationAccount, raw []byte)
 	}
 	var req stationRequest
 	if control.DecodeStrict(raw, &req) != nil || !control.ValidStationID(req.Station) ||
-		(len(req.Args) > 0 && req.Command != control.StationPairCommand && req.Command != control.StationRekeyCommand) {
+		(len(req.Args) > 0 && !stationArgs(req.Command)) {
 		return fail(control.NewError(control.CodeBadRequest, "request is not a valid question"), false)
 	}
 	fields.Station = req.Station
@@ -220,13 +216,13 @@ func (s *server) dispatchStation(uid uint32, account stationAccount, raw []byte)
 		return fail(control.NewError(control.CodeVersion,
 			fmt.Sprintf("protocol version %d is not supported; this service speaks version %d", req.V, control.Version)), false)
 	}
-	cmd, ok := s.commands.Lookup(req.Command)
-	if !ok || !control.StationQuestion(req.Command) || cmd.AccessFor(nil).Class != control.ClassRead {
+	cmd, ok := s.stationCommand(account.Role, req.Command)
+	if !ok {
 		fields.Action = auditlog.OperationControlRefuse
 		return fail(control.ErrNotAllowed(), true)
 	}
-	fields.Action = s.actions[req.Command]
-	if resp = s.run(cmd, &call{uid: uid, forStation: true}); resp.Error != nil {
+	fields.Action = s.stationAction(req.Command)
+	if resp = s.run(cmd, &call{uid: uid, args: req.Args, station: req.Station, forStation: true}); resp.Error != nil {
 		return fields, resp.Error.Code, resp, true
 	}
 	return fields, "", resp, true

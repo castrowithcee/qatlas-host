@@ -42,14 +42,18 @@ func stationChannels() map[string]localipc.ServiceEndpoint {
 	return out
 }
 
-// ownStationEndpoint is the channel of the control station account this process runs as, that of the role read for
-// every other user. The choice grants nothing: the host service takes the role from the user ID of the peer.
-func ownStationEndpoint() localipc.ServiceEndpoint {
+// ownStationAccount is the control station account this process runs as, that of the role read for every other user.
+// It picks the channel and the size of a request and grants nothing: the host service takes the role from the user ID
+// of the peer.
+func ownStationAccount() control.StationAccount {
 	accounts := control.StationAccounts()
 	name := stationProcessUser()
 	i := slices.IndexFunc(accounts, func(a control.StationAccount) bool { return a.User == name })
-	return stationEndpoint(accounts[max(i, 0)])
+	return accounts[max(i, 0)]
 }
+
+// ownStationEndpoint is the channel of ownStationAccount.
+func ownStationEndpoint() localipc.ServiceEndpoint { return stationEndpoint(ownStationAccount()) }
 
 func newControlCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
 	group := &cobra.Command{
@@ -59,8 +63,9 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"the account allows one forced command only, which answers a fixed list of questions and can swap the key of that\n" +
 			"station for a new one it sends, in its own line and nothing else. Each role has its own account, key file and\n" +
 			"channel: " + control.StationUser + " for the role read, whose stations ask for the status and load of this host, and\n" +
-			control.StationProposeUser + " for the role propose, which is for stations that may also send proposals an administrator\n" +
-			"of this host decides on. The role comes from the account alone. The host service records every request with the\n" +
+			control.StationProposeUser + " for the role propose, whose stations may also send proposals of the kind host-change, list\n" +
+			"them and withdraw them, each station its own only; an administrator of this host decides on them as on any other\n" +
+			"('qhost help proposals'). The role comes from the account alone. The host service records every request with the\n" +
 			"id of the station in the action log ('qhost audit'). list shows the stations of both key files with their role,\n" +
 			"the fingerprint of their key and the time of their latest request; it needs no sudo for an administrator. invite\n" +
 			"prints a token, once, that a control station pastes to couple with this host: it holds a single-use key that is\n" +
@@ -78,10 +83,15 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 	}
 	group.AddCommand(newControlListCommand(program, state), newControlRemoveCommand(program, state, secrets),
 		newControlInviteCommand(program, state, secrets), newControlPairCommand(), newControlRedeemCommand(program, state, secrets), newControlHostsCommand(program, state),
-		newControlRekeyCommand(program, state))
-	group.AddCommand(&cobra.Command{
+		newControlRekeyCommand(program, state), newControlServeCommand())
+	return group
+}
+
+// newControlServeCommand is the forced command of a station: it answers its questions through the host service.
+func newControlServeCommand() *cobra.Command {
+	return &cobra.Command{
 		Use:    "serve <station-id>",
-		Short:  "Answer the read questions of a control station, or swap its key, as JSON lines on standard input and output",
+		Short:  "Answer the questions of a control station, or swap its key, as JSON lines on standard input and output",
 		Hidden: true,
 		Args:   cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
@@ -89,9 +99,9 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			if !control.ValidStationID(id) {
 				return errors.New("the id of the control station is not valid")
 			}
-			ask := func(ctx context.Context, command string) (json.RawMessage, error) {
+			ask := func(ctx context.Context, command string, args any) (json.RawMessage, error) {
 				var out json.RawMessage
-				err := client.Do(client.WithStation(ctx, id), ownStationEndpoint(), controlserve.AskTimeout, command, nil, &out)
+				err := client.Do(client.WithStation(ctx, id), ownStationEndpoint(), controlserve.AskTimeout, command, args, &out)
 				return out, err
 			}
 			rekey := func(ctx context.Context, key string) (json.RawMessage, error) {
@@ -100,10 +110,9 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 					control.StationRekeyArgs{Key: key}, &out)
 				return out, err
 			}
-			return controlserve.Serve(c.Context(), c.InOrStdin(), c.OutOrStdout(), ask, rekey)
+			return controlserve.Serve(c.Context(), c.InOrStdin(), c.OutOrStdout(), ownStationAccount().Role, ask, rekey)
 		},
-	})
-	return group
+	}
 }
 
 // newControlPairCommand is the forced command of an invitation: it hands the permanent key of the station to the

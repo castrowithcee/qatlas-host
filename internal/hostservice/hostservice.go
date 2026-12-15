@@ -85,6 +85,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	}
 	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown, cfg.HookSetUp, cfg.Hooks),
 		proposals.IDPrefix(control.HostProposalIDPrefix))
+	s.proposals = store
 	if s.commands, s.actions, err = s.registry(store); err != nil {
 		return err
 	}
@@ -163,6 +164,8 @@ type server struct {
 	audit    auditLogger
 	logDir   string
 	stateDir string
+	// proposals are the proposals the host service keeps; set before the first request.
+	proposals *proposals.Store
 	// commandSwitch is nil only in tests that never call a command.
 	commandSwitch *proposals.CommandSwitch
 	// historyCfg is the settings file of the usage history.

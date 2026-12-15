@@ -1,8 +1,10 @@
-// Package controlserve is the forced command of the control station account: it reads the questions of a control
-// station as JSON lines from standard input, asks the host service for those of the fixed list, or to swap the key
-// of the station, and writes each answer as one JSON line to standard output. The control station is not trusted:
-// a request is decoded strictly and bounded in size, a session in questions and time, and no answer carries a path,
-// an error text of this host or anything about another control station or host.
+// Package controlserve is the forced command of the control station accounts: it reads the questions of a control
+// station as JSON lines from standard input, asks the host service for those of the fixed lists, or to swap the key
+// of the station, and writes each answer as one JSON line to standard output. Whether the role of the station may
+// ask a question about proposals is left to the host service, which takes the role from the account and logs a
+// refusal. The control station is not trusted: a request is decoded strictly and bounded in size, a session in
+// questions and time, and no answer carries a path, an error text of this host or anything about another control
+// station or host.
 package controlserve
 
 import (
@@ -16,20 +18,23 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
 
 // Request is one question of a control station, such as {"v":1,"question":"status"}. Key is the new public key of
-// the question control.StationRekeyCommand, in the form of PairRequest.Key, and refuses any other question.
+// the question control.StationRekeyCommand, in the form of PairRequest.Key, and refuses any other question. Args are
+// the arguments of control.StationProposeCommand and control.StationWithdrawCommand and refuse any other question.
 type Request struct {
-	V        int     `json:"v"`
-	Question string  `json:"question"`
-	Key      *string `json:"key,omitempty"`
+	V        int             `json:"v"`
+	Question string          `json:"question"`
+	Args     json.RawMessage `json:"args,omitempty"`
+	Key      *string         `json:"key,omitempty"`
 }
 
 // The limits of one session.
 const (
-	// MaxLineBytes bounds one request line.
-	MaxLineBytes = 1 << 10
+	// MaxPairLineBytes bounds the line of a pairing; control.StationMaxRequest bounds that of a question.
+	MaxPairLineBytes = 1 << 10
 	// MaxQuestions bounds the questions of one session; the session ends after the answer to the last one.
 	MaxQuestions = 64
 	// IdleTimeout bounds the wait for the next question.
@@ -51,9 +56,9 @@ const (
 // maxAnswerBytes bounds one answer line: an answer of the host service with the frame around it.
 const maxAnswerBytes = control.MaxResponseBytes + 1<<10
 
-// Ask asks the host service one question, a command of control.StationQuestion, and returns its result. A refusal
-// of the service is a *control.Error.
-type Ask func(ctx context.Context, command string) (json.RawMessage, error)
+// Ask asks the host service one question, a command of control.StationQuestion or control.StationProposalQuestion,
+// with its arguments, nil for none, and returns its result. A refusal of the service is a *control.Error.
+type Ask func(ctx context.Context, command string, args any) (json.RawMessage, error)
 
 type line struct {
 	raw []byte
@@ -61,12 +66,13 @@ type line struct {
 }
 
 // Serve answers questions from in on out until in ends, a request cannot be read, a limit is reached, the key of the
-// station was swapped through rekey or ctx ends. It returns only an error of writing out.
-func Serve(ctx context.Context, in io.Reader, out io.Writer, ask Ask, rekey Register) error {
+// station was swapped through rekey or ctx ends. role is that of the account this process runs as and only bounds the
+// size of a request. It returns only an error of writing out.
+func Serve(ctx context.Context, in io.Reader, out io.Writer, role string, ask Ask, rekey Register) error {
 	ctx, cancel := context.WithTimeout(ctx, SessionTimeout)
 	defer cancel()
 	lines := make(chan line)
-	go read(ctx, in, lines)
+	go read(ctx, in, control.StationMaxRequest(role), lines)
 	for n := 1; ; n++ {
 		idle := time.NewTimer(IdleTimeout)
 		var l line
@@ -94,11 +100,11 @@ func Serve(ctx context.Context, in io.Reader, out io.Writer, ask Ask, rekey Regi
 	}
 }
 
-// read sends every line of in to lines until it fails or ctx ends.
-func read(ctx context.Context, in io.Reader, lines chan<- line) {
+// read sends every line of in, of at most limit bytes, to lines until it fails or ctx ends.
+func read(ctx context.Context, in io.Reader, limit int, lines chan<- line) {
 	br := bufio.NewReaderSize(in, 4096)
 	for {
-		raw, err := control.ReadFrame(br, MaxLineBytes)
+		raw, err := control.ReadFrame(br, limit)
 		select {
 		case lines <- line{raw: raw, err: err}:
 		case <-ctx.Done():
@@ -122,21 +128,58 @@ func answer(ctx context.Context, raw []byte, ask Ask, rekey Register) (resp cont
 	if req.Question == control.StationRekeyCommand {
 		return rekeyAnswer(ctx, req.Key, rekey), true
 	}
-	if !control.StationQuestion(req.Question) {
+	if !control.StationQuestion(req.Question) && !control.StationProposalQuestion(req.Question) {
 		return failure(control.CodeNotAllowed, control.ErrNotAllowed().Message), false
+	}
+	args, ok := arguments(req)
+	if !ok {
+		return failure(control.CodeBadRequest, "the request is not a valid question"), false
 	}
 	ctx, cancel := context.WithTimeout(ctx, AskTimeout)
 	defer cancel()
-	result, err := ask(ctx, req.Question)
+	result, err := ask(ctx, req.Question, args)
 	var refused *control.Error
 	switch {
 	case errors.As(err, &refused):
-		// Only the fixed code passes; the message is ours.
-		return failure(codeOf(refused.Code), "the host service did not answer the question"), false
+		return refusal(req.Question, refused), false
+	case errors.Is(err, control.ErrTooLarge):
+		return failure(control.CodeTooLarge, "the request is too large"), false
 	case err != nil:
 		return failure(CodeUnavailable, "the host service is not available"), false
 	}
 	return control.Response{V: control.Version, OK: true, Result: result}, false
+}
+
+// arguments decodes the arguments of req strictly, so nothing but their fields reaches the host service.
+func arguments(req Request) (args any, ok bool) {
+	switch req.Question {
+	case control.StationProposeCommand:
+		var a control.StationProposeArgs
+		err := control.DecodeStrict(req.Args, &a)
+		return a, err == nil
+	case control.StationWithdrawCommand:
+		var a control.ProposalIDArgs
+		err := control.DecodeStrict(req.Args, &a)
+		return a, err == nil
+	}
+	return nil, len(req.Args) == 0
+}
+
+// refusal is the answer to question for the refusal e of the host service. Only the fixed code passes and the message
+// is ours, but for what the check of a proposal says about it: that check reads nothing from the host.
+func refusal(question string, e *control.Error) control.Response {
+	code := codeOf(e.Code)
+	if control.StationProposalQuestion(question) {
+		switch code {
+		case control.CodeInvalid, control.CodeProposalLimit:
+			return failure(code, proposals.Printable(e.Message))
+		case control.CodeNotFound:
+			return failure(code, "no such proposal")
+		case control.CodeNotAllowed:
+			return failure(code, control.ErrNotAllowed().Message)
+		}
+	}
+	return failure(code, "the host service did not answer the question")
 }
 
 // codePattern is the form of an error code of the host service.

@@ -49,7 +49,7 @@ const (
 const (
 	// StationRoleRead may ask the read questions of StationQuestion.
 	StationRoleRead = "read"
-	// StationRolePropose may ask what StationRoleRead may, on an account of its own.
+	// StationRolePropose may also ask the questions of StationProposalQuestion, on an account of its own.
 	StationRolePropose = "propose"
 )
 
@@ -241,7 +241,7 @@ func ErrBadKey() *Error {
 	return NewError(CodeBadKey, "the key is not accepted: it must be an ssh-ed25519 public key that this host does not hold yet")
 }
 
-// CodeNotAllowed answers a control station that asks a question outside StationQuestion. The answer names no
+// CodeNotAllowed answers a control station that asks a question that its role does not have. The answer names no
 // other question, station or host.
 const CodeNotAllowed = "not-allowed"
 
