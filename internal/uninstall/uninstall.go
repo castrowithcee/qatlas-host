@@ -21,6 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
+	"github.com/castrowithcee/qatlas-host/internal/host/sudolink"
 )
 
 // The units, users and groups of the two services.
@@ -28,8 +29,6 @@ const (
 	hostService   = "qhost"
 	deployService = "qhost-deploy"
 	hookService   = deploysetup.HookService
-	// stationService is the account of the control stations; the files it owns are in control.
-	stationService = control.StationUser
 )
 
 // What the installer and the setup of the deploy service put on the host, and what the services create.
@@ -155,9 +154,9 @@ func (p Plan) Sentence() string {
 		s += " The state and configuration of the instances " + strings.Join(p.Leftover, ", ") + " removed earlier are deleted too."
 	}
 	if p.Stations {
-		s += " The open sessions of the control stations are ended, and the system user and group qhost-control of the control stations are deleted, with its home /var/lib/qhost-control that holds " +
-			"their keys, its login entry /usr/local/bin/qhost-control-shell and the rule and directory of its channel /run/qhost-control, " +
-			"so control stations lose their access."
+		s += " The open sessions of the control stations are ended, and the system users and groups qhost-control and qhost-control-propose of the control stations are deleted, with their homes " +
+			"/var/lib/qhost-control and /var/lib/qhost-control-propose that hold the keys, their login entry /usr/local/bin/qhost-control-shell and the rules and directories of their channels " +
+			"/run/qhost-control and /run/qhost-control-propose, so control stations lose their access."
 	}
 	if p.Hook {
 		s += " The webhook receiver qhost-hook is stopped and disabled, and its unit, the rule of its marker folders and /run/qhost-hook are deleted."
@@ -194,7 +193,10 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	out = append(out, tmpfilesPath, channelDir,
 		deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
 		deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
-		control.StationTmpfilesConf, control.StationEndpoint().Dir, control.StationHome, control.StationShell)
+		control.StationShell)
+	for _, a := range control.StationAccounts() {
+		out = append(append(out, a.TmpfilesConf()), stationDirs(a)...)
+	}
 	for _, i := range instances {
 		out = append(out, i.DropInDir(), i.TmpfilesConf(), i.ChannelDir(), i.EventsDir())
 	}
@@ -204,7 +206,7 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	for _, page := range validPages(pages) {
 		out = append(out, manDir+"/"+page)
 	}
-	out = append(append(out, containerTableFiles()...), binaryPath)
+	out = append(append(out, containerTableFiles()...), sudolink.Path, binaryPath)
 	if purge {
 		out = append(out, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir, areas.FilePath)
 		out = append(out, backupDirs()...)
@@ -230,8 +232,10 @@ func validPages(pages []string) []string {
 // guardKept refuses a removal whose directories, which go with everything in them, would reach a stack folder of
 // keep.
 func guardKept(instances, purged []deploysetup.Instance, purge bool, keep []string) error {
-	recursive := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(),
-		control.StationEndpoint().Dir, control.StationHome}
+	recursive := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir()}
+	for _, a := range control.StationAccounts() {
+		recursive = append(recursive, stationDirs(a)...)
+	}
 	for _, i := range instances {
 		recursive = append(recursive, i.ChannelDir(), i.EventsDir())
 	}
@@ -386,7 +390,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 	if err := h.planPages(&plan, pages, exists); err != nil {
 		return Plan{}, err
 	}
-	if err := file(binaryPath); err != nil {
+	if err := h.planProgram(&plan, file); err != nil {
 		return Plan{}, err
 	}
 	if reload || len(plan.Steps) > 0 {
@@ -415,7 +419,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 	if err := h.planAccounts(&plan, purge); err != nil {
 		return Plan{}, err
 	}
-	plan.Stations = slices.ContainsFunc(plan.Steps, func(s Step) bool { return strings.Contains(s.Command, stationService) })
+	plan.Stations = slices.ContainsFunc(plan.Steps, func(s Step) bool { return strings.Contains(s.Command, control.StationUser) })
 	return plan, nil
 }
 

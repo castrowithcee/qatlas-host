@@ -33,11 +33,17 @@ func TreeRule(p, typ, need string) Rule {
 
 // PathRules are the rules for the paths of qhost itself. The services run unconfined (unconfined_service_t),
 // because systemd starts the program with its default type bin_t, and the administrator runs it unconfined too, so
-// the default types of every other path serve them. Only sshd is confined: it reads the key file of the account of
-// the control stations, whose home lies in /var/lib, and the policy lets it read keys only under the type of an SSH
+// the default types of every other path serve them. Only sshd is confined: it reads the key files of the accounts of
+// the control stations, whose homes lie in /var/lib, and the policy lets it read keys only under the type of an SSH
 // folder in a home, as the policy itself sets for other accounts with a home in /var/lib.
-var PathRules = []Rule{
-	TreeRule(path.Dir(control.StationKeysFile), "ssh_home_t", "sshd reads the keys of the control stations there"),
+var PathRules = stationRules()
+
+func stationRules() []Rule {
+	var out []Rule
+	for _, a := range control.StationAccounts() {
+		out = append(out, TreeRule(path.Dir(a.KeysFile()), "ssh_home_t", "sshd reads the keys of the control stations there"))
+	}
+	return out
 }
 
 // StackFolderDepth is how deep the check of a stack folder reads: the folder, its stacks and their entries, such as

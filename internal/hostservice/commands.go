@@ -24,7 +24,8 @@ type call struct {
 	change     *auditlog.Host
 	changeUID  uint32
 	changeCode string
-	// station names the control station an entry belongs to, when a handler knows its id.
+	// station names the control station an entry belongs to, when a handler knows its id; for a request of a control
+	// station it is that of the forced command.
 	station string
 	// forStation is set for a request of a control station: the answer is reduced to what it may see.
 	forStation bool

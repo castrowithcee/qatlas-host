@@ -7,6 +7,8 @@ import (
 	"time"
 
 	kitnotify "github.com/castrowithcee/qatlas-kit/notify"
+
+	"github.com/castrowithcee/qatlas-host/internal/resourcecheck"
 )
 
 // Event is one thing to report. Type is one of the Event constants; Error is already redacted.
@@ -205,6 +207,9 @@ func causeNote(cause string) string {
 	if cause == CauseOOM {
 		return ", killed for lack of memory (oom)"
 	}
+	if n := resourcecheck.Note(cause); n != "" {
+		return ", " + n + " (" + cause + ")"
+	}
 	return ""
 }
 
@@ -338,6 +343,8 @@ func webhookBody(ev Event) body {
 	case EventContainerFailed, EventRecovered, EventRecoveryFailed:
 		b.Kind, b.Container, b.Since = ev.Kind, ev.Container, utc(ev.Since)
 		switch ev.Type {
+		case EventContainerFailed:
+			b.Findings = safeFindings(ev)
 		case EventRecovered:
 			b.At, b.Restarted = utc(ev.Time), ev.Restarted
 		case EventRecoveryFailed:

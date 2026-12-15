@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
 )
@@ -22,13 +23,15 @@ const (
 	// mcpDefaultLines is how many log lines a log tool answers without limit or tail.
 	mcpDefaultLines = 200
 	codeNoAccess    = "no-access"
+	// mcpCallLimit is how long a function may take, long enough for the slowest, a stack action.
+	mcpCallLimit = control.StackActionTimeout + client.CallTimeout
 )
 
-// mcpHost serves the read functions of the tool table.
+// mcpHost serves the functions of the tool table.
 type mcpHost struct {
 	diag    io.Writer
 	secrets *redact.Redactor
-	// noAccess is why the user may use no service; functions_invoke then answers no-access.
+	// noAccess is why the user may use no service; functions_invoke and functions_act then answer no-access.
 	noAccess error
 }
 
@@ -86,6 +89,9 @@ func (m *mcpHost) run(ctx context.Context, e tools.Entry, args json.RawMessage) 
 			return nil, err
 		}
 	}
+	if e.Name == mcpUpdateCheck.Name {
+		params["refresh"] = json.RawMessage("true")
+	}
 	t, err := m.target(ctx, e, params, engine)
 	if err != nil {
 		return nil, err
@@ -95,7 +101,7 @@ func (m *mcpHost) run(ctx context.Context, e tools.Entry, args json.RawMessage) 
 		arg = params
 	}
 	var res json.RawMessage
-	if err = call(ctx, t.endpoint(), e.Command, arg, &res); err != nil && !isNoAccess(err) {
+	if err = callFor(ctx, mcpCallLimit, t.endpoint(), e.Command, arg, &res); err != nil && !isNoAccess(err) {
 		err = targetFailure(withEngine(ctx, t), err)
 	}
 	return res, err
@@ -127,7 +133,7 @@ func limitLines(params map[string]json.RawMessage) error {
 }
 
 // target picks the service that answers: the host service, or the deploy service of the engine that has the
-// stack, or the one the engine names or the default one.
+// stack or the proposal, or the one the engine names or the default one.
 func (m *mcpHost) target(ctx context.Context, e tools.Entry, params map[string]json.RawMessage, engine string) (engineTarget, error) {
 	if e.Exec == tools.ExecHostService {
 		return engineTarget{host: true}, nil
@@ -135,12 +141,22 @@ func (m *mcpHost) target(ctx context.Context, e tools.Entry, params map[string]j
 	if stack := stackParam(params); e.Scope == tools.ScopeStack && stack != "" {
 		return folders.locate(ctx, m.diag, engine, stackItem(stack))
 	}
+	if e.Command == control.ProposalShowCommand || e.Command == control.ProposalWithdrawCommand {
+		var id string
+		_ = json.Unmarshal(params["id"], &id)
+		return folders.locateProposal(ctx, m.diag, engine, id)
+	}
 	return folders.instanceEngine(engine)
 }
 
+// stackParam is the stack of the arguments, or the only one of a list.
 func stackParam(params map[string]json.RawMessage) string {
 	var s string
+	var list []string
 	_ = json.Unmarshal(params["stack"], &s)
+	if _ = json.Unmarshal(params["stacks"], &list); s == "" && len(list) == 1 {
+		s = list[0]
+	}
 	return s
 }
 
@@ -158,6 +174,7 @@ func (m *mcpHost) answer(raw json.RawMessage, untrusted bool) mcpResult {
 // stack trace.
 func mcpError(err error) error {
 	var tool *mcpserver.ToolError
+	var remote *control.Error
 	var failure *cli.Failure
 	switch {
 	case errors.As(err, &tool):
@@ -166,6 +183,9 @@ func mcpError(err error) error {
 		return &mcpserver.ToolError{Code: mcpserver.CodeInvalidArguments, Message: err.Error()}
 	case isNoAccess(err):
 		return &mcpserver.ToolError{Code: codeNoAccess, Message: noAccessMessage(err)}
+	case errors.As(err, &remote):
+		// The next steps of the command line name commands and sudo, which are not the ones of an agent here.
+		return &mcpserver.ToolError{Code: remote.Code, Message: remote.Message}
 	}
 	if !errors.As(err, &failure) {
 		_ = errors.As(failureOf(err), &failure)

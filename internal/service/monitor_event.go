@@ -23,10 +23,13 @@ type MonitorEvent struct {
 	// Halted is set when the repair attempts did not end the failure; Attempts is how many were made.
 	Halted   bool
 	Attempts int
-	// Cause is notifier.CauseOOM on a failure whose container was killed for lack of memory, and
+	// Cause is notifier.CauseOOM on a failure whose container was killed for lack of memory, the kind of
+	// resourcecheck on one with a resource at its limit, and
 	// notifier.CauseBackupMissing on a halt because the update under observation could not be rolled back; Error
 	// then says why.
 	Cause, Error string
+	// Finding is what Docker said about the container of a failure, with redacted text; nil when it was not read.
+	Finding *engine.ContainerFinding
 	// Since is when the failure was first observed; Time is when this transition was found.
 	Since, Time time.Time
 	// During is work of another stack that ran, or ended within one reading, when the event was found.
@@ -57,5 +60,6 @@ func logMonitorEvent(log *slog.Logger, ev MonitorEvent) {
 			"container", ev.Container, "attempts", ev.Attempts, "cause", ev.Cause, "error", ev.Error)
 		return
 	}
-	log.Warn("container failure", "stack", ev.Stack, "kind", ev.Kind, "container", ev.Container, "cause", ev.Cause)
+	log.Warn("container failure", append([]any{"stack", ev.Stack, "kind", ev.Kind, "container", ev.Container,
+		"cause", ev.Cause}, findingAttrs(ev.Finding)...)...)
 }

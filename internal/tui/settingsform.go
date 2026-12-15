@@ -54,6 +54,8 @@ type settingsForm struct {
 	rekey *rekeyFlow
 	// src is the profile source a host key form is about.
 	src *profileSourceFlow
+	// removal is the stack a form of removing a stack is about.
+	removal *stackRemoveFlow
 	// folder is the folder a form of Host > Folders changes.
 	folder *hostadmin.Folder
 	// hprop is the proposal of the host a password form belongs to.

@@ -31,6 +31,7 @@ const (
 	textPropExpired       kittui.TextID = "prop.state.expired"
 
 	textPropFieldSubmitter kittui.TextID = "prop.field.submitter"
+	textPropFromStation    kittui.TextID = "prop.fromstation"
 	textPropFieldSubmitted kittui.TextID = "prop.field.submitted"
 	textPropFieldExpires   kittui.TextID = "prop.field.expires"
 	textPropFieldState     kittui.TextID = "prop.field.state"
@@ -76,6 +77,7 @@ func proposalEnglish() map[kittui.TextID]string {
 		textPropExpired:       "expired",
 
 		textPropFieldSubmitter: "from",
+		textPropFromStation:    "control station %s",
 		textPropFieldSubmitted: "submitted",
 		textPropFieldExpires:   "expires",
 		textPropFieldState:     "state",
@@ -122,6 +124,7 @@ func proposalGerman() map[kittui.TextID]string {
 		textPropExpired:       "abgelaufen",
 
 		textPropFieldSubmitter: "von",
+		textPropFromStation:    "Leitstelle %s",
 		textPropFieldSubmitted: "eingereicht",
 		textPropFieldExpires:   "läuft ab",
 		textPropFieldState:     "Zustand",

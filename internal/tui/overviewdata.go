@@ -273,7 +273,7 @@ func (m *Model) deployHints(rows []stackRow) []ovLine {
 	}
 	for _, r := range rows {
 		if reason, ok := stackAttention(r); ok {
-			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: t.Lookup(reason),
+			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: m.attentionWord(r, reason),
 				tone: kittui.StyleFail, stack: stackRef{r.engine, r.name}, area: areaStacks})
 		}
 	}

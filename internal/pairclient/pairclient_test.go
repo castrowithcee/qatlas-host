@@ -160,3 +160,23 @@ func TestAHostThatDoesNotListenIsUnreachable(t *testing.T) {
 	_, err := f.redeem(5 * time.Second)
 	wantCode(t, err, control.CodePairUnreachable)
 }
+
+func TestRedeemLogsInAsTheAccountOfTheRoleOfTheToken(t *testing.T) {
+	for _, c := range []struct {
+		token, host string
+		ok          bool
+	}{{"read", "read", true}, {"propose", "propose", true}, {"read", "propose", false}, {"propose", "read", false}} {
+		invite, pem := pairclienttest.NewKey(t)
+		own, _ := pairclienttest.NewKey(t)
+		host := pairclienttest.Start(t, pairclienttest.Options{Invite: invite.PublicKey(), Role: c.host, Answer: answers(okAnswer)})
+		tok := pairtoken.Token{Address: host.Address, Port: host.Port, HostKeyType: host.KeyType, HostKeyFingerprint: host.Fingerprint,
+			ID: "office", Role: c.token, Expires: time.Now().Add(time.Hour), Key: string(pem)}
+		id, err := Redeem(context.Background(), tok, own.PublicKey(), testwait.Scale(5*time.Second))
+		if c.ok && (err != nil || id != "office") {
+			t.Errorf("%+v: %q, %v", c, id, err)
+		}
+		if !c.ok {
+			wantCode(t, err, control.CodePairUnreachable)
+		}
+	}
+}

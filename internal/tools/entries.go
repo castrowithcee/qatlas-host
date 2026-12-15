@@ -64,6 +64,9 @@ var entries = []Entry{
 	deployCmd("stack.network.leave", ClassChange, ScopeStack, "End the join of a stack to its network with the reverse proxy and remove the network; it takes effect at the next rollout.", stackArg, "stack network leave"),
 	deployCmd("stack.network.adopt", ClassChange, ScopeStack, "Keep a join the compose files of a stack hold as qhost's file too, so it stays when the lines are removed from the compose file.",
 		object([]string{"stack"}, props{"stack": str(), "service": str()}), "stack network adopt"),
+	deployCmd("stack.remove.plan", ClassRead, ScopeStack, "Show what removing a stack would delete and what would stay; changes nothing.", stackArg),
+	// The schema leaves out confirm and fingerprint, without which the service refuses: only a person removes a stack.
+	deployCmd("stack.remove", ClassChange, ScopeStack, "Remove a stack for good with its data. For a person at the command line or the terminal interface only.", stackArg, "stack remove"),
 	deployCmd("stack.settings.get", ClassRead, ScopeStack, "Read the settings of a stack.", stackArg),
 	deployCmd("stack.settings.set", ClassChange, ScopeStack, "Replace the settings of a stack.",
 		object([]string{"stack", "settings"}, props{"stack": str(), "settings": anyObject()}), "stack settings set"),
@@ -147,6 +150,7 @@ var entries = []Entry{
 		object([]string{"stack", "id", "confirm"}, props{"stack": str(), "id": str(), "confirm": boolean()}), "stack backup restore"),
 	deployCmd("stack.size.get", ClassRead, ScopeStack, "Read the last measured sizes of the data, volumes and images of one stack or all stacks.",
 		object(nil, props{"stack": str()}), "stack size"),
+	deployCmd("stack.move-check", ClassRead, ScopeStack, "Report what the move of a stack to another host takes along, what blocks it and what it warns of; changes nothing.", stackArg, "stack move-check"),
 	deployCmd("stack.size.measure", ClassRead, ScopeStack, "Measure the data, volumes and images of a stack now and keep the result.", stackArg, "stack size"),
 	deployCmd("secret.set", ClassChange, ScopeStack, "Write a secret of a stack.",
 		object([]string{"stack", "key", "value"}, props{"stack": str(), "key": str(), "value": str()}), "stack secret set"),

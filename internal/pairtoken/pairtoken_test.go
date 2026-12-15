@@ -32,6 +32,26 @@ func TestRoundTrip(t *testing.T) {
 	}
 }
 
+func TestATokenCarriesEitherRoleInTheSameFormat(t *testing.T) {
+	for _, role := range []string{RoleRead, RolePropose} {
+		tok := demo()
+		tok.Role = role
+		s, err := Encode(tok)
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, _ := base64.RawURLEncoding.DecodeString(strings.TrimPrefix(s, Prefix))
+		want := `{"v":1,"address":"host.example.test","port":2222,"host_key_type":"ssh-ed25519","host_key_fingerprint":"SHA256:demoDemoDemo",` +
+			`"id":"office","role":"` + role + `","expires":"2030-01-02T03:04:05Z","key":"demo private key text"}`
+		if string(raw) != want {
+			t.Errorf("token = %s, want %s", raw, want)
+		}
+		if got, err := Decode(s); err != nil || got.Role != role {
+			t.Errorf("%s: %+v, %v", role, got, err)
+		}
+	}
+}
+
 func encodeRaw(json string) string {
 	return Prefix + base64.RawURLEncoding.EncodeToString([]byte(json))
 }

@@ -13,9 +13,9 @@ var programShortHelp = map[string]string{
 Example:
   qhost status`,
 
-	"mcp": `mcp serves the read functions of qhost to an agent over the Model Context Protocol on standard input and output, with no network port.
+	"mcp": `mcp serves qhost to an agent over the Model Context Protocol on standard input and output, with no network port.
 
-- It runs as the calling user and offers three tools that only read: functions_search, functions_describe and functions_invoke, which runs only functions of the class read and names the way to the others.
+- It runs as the calling user and offers four tools: functions_search, functions_describe and functions_invoke only read; functions_act submits or withdraws a proposal and runs the actions a standing grant of the user covers.
 - Every request it makes names the origin mcp. A user without access to the services gets the error no-access.
 - Results with content from logs, containers or repositories carry untrusted: true; a result over 256 KiB is cut and carries truncated: true.
 - Standard output carries only the protocol; diagnostics go to standard error. qhost help mcp-setup shows the setup, also over SSH.

@@ -27,15 +27,15 @@ func newControlRedeemCommand(program *cobracli.Program, state *notRunning, secre
 		Use:   "redeem [--stdin]",
 		Short: "Couple this host to another host with a token from 'qhost control invite' (needs root)",
 		Long: "Pastes the token of another host to couple this host to it as a control station. The token is read from the\n" +
-			"terminal without echo, or with --stdin as one line from a program; it is never an argument, because\n" +
-			"arguments show in the shell history and in the process list. The host service of this host checks the form\n" +
-			"and the end of the token with its clock, makes its own SSH key on first use, connects to the address and SSH\n" +
-			"port of the token as " + control.StationUser + " with the single-use key of the token, and accepts only the host key\n" +
-			"named in the token: another key stops it before anything is sent. It then sends the public half of its own\n" +
-			"key and nothing else. Only when the other host has registered that key does it keep the pairing: address,\n" +
-			"port, host key, id, role and time, no secret. The token and the single-use key are kept nowhere and never\n" +
-			"logged. The action log of this host records the result and the id. A token works once and for a short time;\n" +
-			"for a second try, make a new token on the other host. An agent cannot run it.",
+			"terminal without echo, or with --stdin as one line from a program; it is never an argument, because arguments\n" +
+			"show in the shell history and in the process list. The host service of this host checks the form and the end of\n" +
+			"the token with its clock, makes its own SSH key on first use, connects to the address and SSH port of the token\n" +
+			"with the single-use key of the token, as " + control.StationUser + " or, for the role propose, " + control.StationProposeUser + ", and\n" +
+			"accepts only the host key named in the token: another key stops it before anything is sent. It then sends the\n" +
+			"public half of its own key and nothing else. Only when the other host has registered that key does it keep the\n" +
+			"pairing: address, port, host key, id, role and time, no secret. The token and the single-use key are kept\n" +
+			"nowhere and never logged. The action log of this host records the result and the id. A token works once and for\n" +
+			"a short time; for a second try, make a new token on the other host. An agent cannot run it.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := requireRoot("control redeem"); err != nil {

@@ -49,7 +49,8 @@ func TestAWrittenEventIsReadBackRedactedAndWithoutTheFieldsOfTheDispatcher(t *te
 		Type: notifier.EventRolledBack, Stack: "web", Run: "run-1", Commit: "0123456789abcdef", Error: "pull with " + secret + " failed",
 		Items: []notifier.Item{{Variable: "APP_VERSION", Current: "1.0", Available: "1.1"}}, Kind: "exited", Container: "web-1",
 		Since: since, Time: since.Add(time.Minute), Restarted: true, Attempts: 2, Cause: notifier.CauseObservation,
-		Findings:     []notifier.Finding{{Service: "app", State: "exited", ExitCode: 1, Lines: []string{"token " + secret}}},
+		Findings: []notifier.Finding{{Service: "app", State: "exited", ExitCode: 1, Lines: []string{"token " + secret},
+			Probes: []notifier.Probe{{ExitCode: 1, Output: "refused " + secret}}}},
 		FindingsMore: 3, DuringStack: "db", DuringRun: "run-0", SendLogs: true, Delivered: func(bool) {},
 	}
 	if err := Write(dir, ev, secrets); err != nil {
@@ -66,11 +67,12 @@ func TestAWrittenEventIsReadBackRedactedAndWithoutTheFieldsOfTheDispatcher(t *te
 	want := ev
 	want.SendLogs, want.Delivered = false, nil
 	want.Error = "pull with " + redact.Marker + " failed"
-	want.Findings = []notifier.Finding{{Service: "app", State: "exited", ExitCode: 1, Lines: []string{"token " + redact.Marker}}}
+	want.Findings = []notifier.Finding{{Service: "app", State: "exited", ExitCode: 1, Lines: []string{"token " + redact.Marker},
+		Probes: []notifier.Probe{{ExitCode: 1, Output: "refused " + redact.Marker}}}}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("read back\n%+v\nwant\n%+v", got, want)
 	}
-	if ev.Findings[0].Lines[0] == want.Findings[0].Lines[0] {
+	if ev.Findings[0].Lines[0] == want.Findings[0].Lines[0] || ev.Findings[0].Probes[0].Output == want.Findings[0].Probes[0].Output {
 		t.Fatal("the redaction changed the event of the caller")
 	}
 }
@@ -114,6 +116,14 @@ func TestTheWriterFollowsNoLinkAndRefusesATooLargeEvent(t *testing.T) {
 	}
 	if entries, _ := os.ReadDir(real); len(entries) != 0 {
 		t.Fatalf("the refused events left %v", entries)
+	}
+}
+
+func TestAnEventOfFormat1IsRead(t *testing.T) {
+	ev, err := Decode("event.json", []byte(`{"schema":1,"type":"rolled-back","stack":"web","findings":[{"service":"app","state":"exited",`+
+		`"exit_code":1,"oom_killed":false,"restarts":2,"log_lines":["last line"]}]}`))
+	if err != nil || ev.Stack != "web" || len(ev.Findings) != 1 || ev.Findings[0].Lines[0] != "last line" || ev.Findings[0].Probes != nil {
+		t.Fatalf("event = %+v, %v", ev, err)
 	}
 }
 
