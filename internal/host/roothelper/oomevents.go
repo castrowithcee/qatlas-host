@@ -8,18 +8,12 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/rootresult"
 )
 
-// OOMEvent is one process the kernel ended because the memory was full. It holds these fields only, never the
-// log line.
-type OOMEvent struct {
-	Time time.Time `json:"time"`
-	// Program is the name of the ended process.
-	Program string `json:"program"`
-	// Service is the systemd unit the process ran in, such as "demo-app.service"; empty when the kernel did not
-	// name a control group or it is no unit.
-	Service string `json:"service"`
-}
+// OOMEvent lives in rootresult, which the wire protocol reads without this package.
+type OOMEvent = rootresult.OOMEvent
 
 // OOMEvents is the result of oom-events, oldest first.
 type OOMEvents struct {

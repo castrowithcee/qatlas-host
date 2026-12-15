@@ -1,7 +1,7 @@
 // Package profile reads and checks profiles: YAML files that describe the wanted state of a host as a set of
 // fixed building blocks. A profile is untrusted input. Reading it only parses text: it runs nothing, uses no
 // network, needs no root and changes nothing on the host. No message of this package carries a value from the
-// file, so a password in it can never reach an output.
+// file, so a password in it can never reach an output. Only CheckHost reads the host, through an Env, and changes nothing.
 package profile
 
 import (
@@ -27,8 +27,13 @@ const FormatField = "format"
 type Status string
 
 const (
-	// StatusFits means the entry is valid and this host supports its building block.
+	// StatusFits means the entry is valid and this host supports its building block. From CheckHost it also means that
+	// the host is as the entry wants it.
 	StatusFits Status = "fits"
+	// StatusDiffers means the entry is valid, but the host is not as it wants.
+	StatusDiffers Status = "differs"
+	// StatusUnread means the entry is valid, but the state of the host could not be read.
+	StatusUnread Status = "not-read"
 	// StatusInvalid means the entry does not fit the format.
 	StatusInvalid Status = "does-not-fit"
 	// StatusUnsupported means the entry is valid but this host cannot apply its building block yet.

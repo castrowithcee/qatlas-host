@@ -9,27 +9,15 @@ import (
 	"time"
 	"unicode"
 	"unicode/utf8"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/rootresult"
 )
 
-// AuthEvent is one finished login attempt over SSH. It holds these fields only, never the log line.
-type AuthEvent struct {
-	Time time.Time `json:"time"`
-	User string    `json:"user"`
-	// From is the address of the client as sshd names it.
-	From string `json:"from"`
-	// Fingerprint is the SHA256 or MD5 fingerprint of the key of a key login; empty for other methods.
-	Fingerprint string `json:"fingerprint,omitempty"`
-	Success     bool   `json:"success"`
-	// Root says the login was for root or another account with UID 0.
-	Root bool `json:"root"`
-}
-
-// AuthEvents is the result of auth-events, oldest first.
-type AuthEvents struct {
-	Events []AuthEvent `json:"events"`
-	// Truncated says that more events followed; a request from the time of the last event reads on.
-	Truncated bool `json:"truncated"`
-}
+// The answers live in rootresult, which the wire protocol reads without this package.
+type (
+	AuthEvent  = rootresult.AuthEvent
+	AuthEvents = rootresult.AuthEvents
+)
 
 const (
 	// MaxLookback is how far back auth-events reads.

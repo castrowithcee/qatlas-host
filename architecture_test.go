@@ -2,6 +2,8 @@ package main
 
 import (
 	"os"
+	"os/exec"
+	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/archtest"
@@ -170,7 +172,7 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "root-helper-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/roothelper"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostchange"),
+			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostchange", "internal/host/rootresult"),
 			Hint: "the root helper runs as root and reaches the host only through the read model and, for its task revert, the undo " +
 				"of a journaled change, so its reach stays the fixed task list",
 		},
@@ -199,6 +201,31 @@ func TestArchitecture(t *testing.T) {
 			Hint:  "the table describes what the services serve; a service never reads it, and only the tests that hold it to the registries do",
 		},
 	}...), nil)
+}
+
+// TestControlStationBuildsWithoutHostAdministration builds the packages of the control station for macOS and keeps
+// the packages that change a host out of them, so a station can run on a PC.
+func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
+	pkgs := []string{"./internal/control", "./internal/client", "./internal/stationquery", "./internal/pairclient", "./internal/pairings",
+		"./internal/pairtoken", "./internal/hostwatch"}
+	run := func(args ...string) string {
+		cmd := exec.Command("go", args...)
+		cmd.Env = append(os.Environ(), "GOOS=darwin", "CGO_ENABLED=0")
+		out, err := cmd.CombinedOutput()
+		if err != nil {
+			t.Fatalf("go %s: %v\n%s", args[0], err, out)
+		}
+		return string(out)
+	}
+	run(append([]string{"build"}, pkgs...)...)
+	const module = "github.com/castrowithcee/qatlas-host/"
+	// What is left of internal/host is data and measures the protocol carries.
+	allowed := map[string]bool{"internal/host/auditlog": true, "internal/host/resourcealert": true, "internal/host/rootresult": true, "internal/host/usage": true}
+	for _, dep := range strings.Fields(run(append([]string{"list", "-deps"}, pkgs...)...)) {
+		if p, ok := strings.CutPrefix(dep, module); ok && (strings.HasPrefix(p, "internal/host/") || strings.HasPrefix(p, "internal/software/")) && !allowed[p] {
+			t.Errorf("a package of the control station depends on %s", p)
+		}
+	}
 }
 
 // hostRules keep the host part and the host service, with what it may read, apart from the deploy part.
@@ -230,9 +257,9 @@ func hostRules() []archtest.Rule {
 				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/host/roothelper", "internal/host/hostservices", "internal/host/backuprun", "internal/host/hostadmin", "internal/host/securitystore", "internal/security/firewall", "internal/stationkeys", "internal/testwait",
 				"internal/security/assess", "internal/host/pkgmgr", "internal/schedule", "internal/window", "internal/heavy",
 				"internal/software/recipe", "internal/software/recipes",
-				"internal/pairclient", "internal/pairclient/pairclienttest", "internal/pairings", "internal/pairtoken", "internal/stationquery", "internal/areas"),
+				"internal/pairclient", "internal/pairclient/pairclienttest", "internal/pairings", "internal/pairtoken", "internal/stationquery", "internal/hostwatch", "internal/areas"),
 			Hint: "the host service knows the wire protocol, the administrator check, the action log with its shared log views, the shared proposal store, the check of host proposals, the usage history store, " +
-				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, the client of the root helper, the reader of the system services, the reader of the accounts, the store of the security watch, the reader of the listening ports, the files the regular backup leaves, the security assessment with the reader of the updates, the schedule of the host with its window and the line of heavy tasks for the security report, the key file of the control stations, the software recipes whose secret settings its vault takes, the pairing with another host and its records, the query of the paired hosts, the purpose area switch, and nothing else of the deploy part or the command surface; " +
+				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, the client of the root helper, the reader of the system services, the reader of the accounts, the store of the security watch, the reader of the listening ports, the files the regular backup leaves, the security assessment with the reader of the updates, the schedule of the host with its window and the line of heavy tasks for the security report, the key file of the control stations, the software recipes whose secret settings its vault takes, the pairing with another host and its records, the rounds that query the paired hosts, the purpose area switch, and nothing else of the deploy part or the command surface; " +
 				"it reaches the actions of the host only through that check, never the runner",
 		},
 		{
