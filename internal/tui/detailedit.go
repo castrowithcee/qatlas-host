@@ -89,6 +89,8 @@ func (m *Model) detailAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.beginMajor(), true
 	case actCancelRun:
 		return m.cancelRunKey()
+	case actStackRemove:
+		return m.removeStackKey()
 	}
 	if open := m.detailOpener(id); open != nil {
 		return open(), true
@@ -297,9 +299,7 @@ func (m *Model) formView(width, height int) string {
 		f.form.SetFocused(m.focus() == kittui.ZoneForm)
 		head = append(head, append(m.hookLines(width), "")...)
 	}
-	if f.kind == formDataDirs {
-		head = append(head, m.formDataDirLines(f, width)...)
-	}
+	head = append(head, m.formLeadLines(f, width)...)
 	if f.kind == formUpdate {
 		head = append(head, m.formUpdateLines(f, width)...)
 	}

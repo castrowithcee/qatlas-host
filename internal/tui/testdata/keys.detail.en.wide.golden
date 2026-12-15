@@ -37,10 +37,10 @@
 │ No webhook receive║                                  screen.                                     ║                   │
 ╰───────────────────║   M          take versions of …  Takes the versions of another stack over    ║───────────────────╯
 ╭─ Grants ──────────║                                  into this one.                              ║───────────────────╮
-│ A grant applies to║                                                                              ║                   │
-│ No grants for this║ Everywhere                                                                   ║                   │
-╰───────────────────║   ?/F9       help                Opens the help with topics and the keys of  ║───────────────────╯
-╭─ Backups ─────────║ 1-17 of 27                                                                   ║───────────────────╮
+│ A grant applies to║   X          remove stack        Removes the stack for good after you typed  ║                   │
+│ No grants for this║                                  its name: containers, volumes, folder,      ║                   │
+╰───────────────────║                                  data, secrets, routes and webhooks. Runs    ║───────────────────╯
+╭─ Backups ─────────║ 1-17 of 28                                                                   ║───────────────────╮
 │ 20261030T140100Z-0║                                                                              ║                   │
 │   10-30 14:01  12.║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │ 20261023T031000Z-4╚══════════════════════════════════════════════════════════════════════════════╝                   │

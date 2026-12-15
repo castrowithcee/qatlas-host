@@ -39,8 +39,8 @@
 │     Fixes a crash ║                                  Bildschirms.                                ║                   │
 │   mehr unter https║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║                   │
 ╰───────────────────║                                  Stacks in diesen.                           ║───────────────────╯
-╭─ Geheimnisse ─────║   Netz                                                                       ║───────────────────╮
-│ API_SIGNING_KEY   ║ 1-17 von 29                                                                  ║                   │
+╭─ Geheimnisse ─────║   X          Stack entfernen     Entfernt den Stack endgültig, nachdem du    ║───────────────────╮
+│ API_SIGNING_KEY   ║ 1-17 von 30                                                                  ║                   │
 │ DB_PASSWORD       ║                                                                              ║                   │
 ╰───────────────────║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║───────────────────╯
 ╭─ Webhooks ────────╚══════════════════════════════════════════════════════════════════════════════╝───────────────────╮

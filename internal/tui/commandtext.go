@@ -69,6 +69,7 @@ var commandRows = []commandRow{
 	{actBackup, areaDetail, "backup settings", "Edit the backup rules of the stack", "backup-einstellungen|backup settings", "Die Backup-Regeln des Stacks bearbeiten"},
 	{actCompose, areaDetail, "compose file", "Edit the compose file of the stack", "compose-datei|compose file", "Die Compose-Datei des Stacks bearbeiten"},
 	{actCheckForm, areaDetail, "check settings", "Edit the checks of the stack", "prüfung einstellen|check settings", "Die Prüfung des Stacks bearbeiten"},
+	{actStackRemove, "", "remove stack", "Remove the marked stack for good, with its data", "stack entfernen|remove stack", "Den markierten Stack endgültig mit seinen Daten entfernen"},
 	{actRemoveSettings, areaDetail, "clear settings", "Remove all settings of the stack", "einstellungen entfernen|clear settings", "Alle Einstellungen des Stacks entfernen"},
 	{actMoveUp, "", "move up", "Move the marked entry up", "nach oben|move up", "Den markierten Eintrag nach oben verschieben"},
 	{actMoveDown, "", "move down", "Move the marked entry down", "nach unten|move down", "Den markierten Eintrag nach unten verschieben"},
