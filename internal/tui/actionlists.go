@@ -6,14 +6,12 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// overviewLeftOut are the actions the action overview never lists: the moves, and the keys that act inside the
-// overview, which the kit refuses in its lists.
-var overviewLeftOut = []kittui.ActionID{actUp, actDown, actLeft, actRight, actFirst, actLast, actPageUp, actPageDown,
-	actEnter, actSearch, actBack, kittui.ActionActions}
+// overviewLeftOut are the actions the action overview never lists: the moves.
+var overviewLeftOut = []kittui.ActionID{actUp, actDown, actLeft, actRight, actFirst, actLast, actPageUp, actPageDown}
 
 // everywhereActions are the actions of "Everywhere" in their order.
 var everywhereActions = []kittui.ActionID{actHelp, actCommand, actMenu, actWork, actReload, actSelfUpdate,
-	actQuit, actForceQuit}
+	actQuit, actForceQuit, actBack, kittui.ActionActions}
 
 // stacksListActions act on the Stacks list as a whole, stackActions on the ticked stacks or else the marked one.
 var (
@@ -44,6 +42,9 @@ func (m *Model) overviewLists(keys *kittui.Keymap) (screen []kittui.ActionOvervi
 		}
 		hinted[id] = true
 		if r, ok := screenRow(id, h.Label, row, stacks); ok {
+			if e := m.detailsExplain(id, h.Label, row); e != "" {
+				r.Explain = e
+			}
 			screen = append(screen, r)
 		}
 	}
@@ -66,6 +67,13 @@ func (m *Model) screenHints() (hints []kittui.Hint, row, stacks kittui.TextID) {
 	if i := slices.IndexFunc(hints, func(h kittui.Hint) bool { return h.Action == actNext && h.Label == textKeyZone }); i >= 0 {
 		hints = slices.Insert(hints, i+1, kittui.Hint{Action: actPrev, Label: textKeyZone})
 	}
+	// The keys of the lists of the System area do not reach them while a line of tabs has the focus.
+	if m.onSystemLists() && (m.focus() == kittui.ZoneTabs || m.focus() == kittui.ZoneSubtabs) {
+		hints = slices.DeleteFunc(hints, func(h kittui.Hint) bool { return h.Action == actSearch })
+	}
+	if !slices.ContainsFunc(hints, func(h kittui.Hint) bool { return h.Action == actEnter }) {
+		hints = append(hints, m.enterHints()...)
+	}
 	row, stacks = m.stacksSections()
 	if row == sectionFolderRow {
 		// Space ticks the stacks of the folder, and the stack actions act on the ticked ones.
@@ -75,6 +83,18 @@ func (m *Model) screenHints() (hints []kittui.Hint, row, stacks kittui.TextID) {
 		}
 	}
 	return hints, row, stacks
+}
+
+// enterHints are what enter does where no hint names it: in a text field it moves on to the next field, and on the
+// lines above a page form it moves the focus into the form.
+func (m *Model) enterHints() []kittui.Hint {
+	switch {
+	case m.input() == kittui.InputText:
+		return []kittui.Hint{{Action: actEnter, Label: kittui.TextKeyNext}}
+	case m.area == areaSettings && m.set.form != nil && m.set.form.isPage() && !m.formFocused():
+		return []kittui.Hint{{Action: actEnter, Label: textKeyEdit}}
+	}
+	return nil
 }
 
 // screenRow is the row of "This screen" for action id under the hint label, in the subsections of the Stacks list;
@@ -101,9 +121,12 @@ func screenRow(id kittui.ActionID, label, row, stacks kittui.TextID) (kittui.Act
 // actions its hints name.
 func (m *Model) actsEverywhere(id kittui.ActionID, hinted map[kittui.ActionID]bool) bool {
 	switch id {
-	case actHelp, actForceQuit:
-		// f9 and ctrl+c act in every state.
+	case actHelp, actForceQuit, kittui.ActionActions:
+		// f9, ctrl+c and k or f4 act in every state.
 		return true
+	case actBack:
+		// A question answers esc itself.
+		return m.modal == nil
 	case actCommand:
 		return m.modal == nil && m.input() != kittui.InputText
 	case actWork:

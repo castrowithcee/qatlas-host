@@ -15,6 +15,9 @@
                     ║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des    ║                    
                     ║                                  Bildschirms.                                ║                    
                     ║   Stackzeile                                                                 ║                    
+                    ║   enter      Öffnen oder bestä…  Öffnet den Stack.                           ║                    
+                    ║   /          Suchen              Durchsucht den angezeigten Text oder die    ║                    
+                    ║                                  Liste.                                      ║                    
                     ║   space      markieren           Setzt oder entfernt das Häkchen am          ║                    
                     ║                                  gewählten Eintrag.                          ║                    
                     ║   u          update              Setzt den Stack auf die neuesten Versionen, ║                    
@@ -37,10 +40,7 @@
                     ║                                  Update wieder in die regelmäßigen Updates   ║                    
                     ║                                  auf.                                        ║                    
                     ║                                                                              ║                    
-                    ║ Überall                                                                      ║                    
-                    ║   ?/F9       Hilfe               Öffnet die Hilfe mit Themen und den Tasten  ║                    
-                    ║                                  dieses Bildschirms.                         ║                    
-                    ║ 1-17 von 24                                                                  ║                    
+                    ║ 1-18 von 28                                                                  ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

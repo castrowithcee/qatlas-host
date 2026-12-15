@@ -20,6 +20,11 @@
   ║              Setzt den Fokus auf den vorigen     ║  
   ║              Teil des Bildschirms.               ║  
   ║   Stackzeile                                     ║  
+  ║   enter      Öffnen oder bestä…                  ║  
+  ║              Öffnet den Stack.                   ║  
+  ║   /          Suchen                              ║  
+  ║              Durchsucht den angezeigten Text     ║  
+  ║              oder die Liste.                     ║  
   ║   space      markieren                           ║  
   ║              Setzt oder entfernt das Häkchen am  ║  
   ║              gewählten Eintrag.                  ║  
@@ -35,12 +40,7 @@
   ║              neueren Images des Stacks.          ║  
   ║   p          pause                               ║  
   ║              Hält den Stack von Updates ab, bis  ║  
-  ║              du die Pause aufhebst.              ║  
-  ║   P          unpause                             ║  
-  ║              Lässt den Stack wieder              ║  
-  ║              aktualisieren.                      ║  
-  ║   y          pin                                 ║  
-  ║ 1-10 von 24                                      ║  
+  ║ 1-10 von 28                                      ║  
   ║                                                  ║  
   ║ enter ausführen  / Suchen  esc/k Schließen       ║  
   ╚══════════════════════════════════════════════════╝  

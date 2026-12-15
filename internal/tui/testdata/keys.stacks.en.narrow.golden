@@ -20,6 +20,10 @@
   ║              Moves the focus to the previous     ║  
   ║              part of the screen.                 ║  
   ║   Stack row                                      ║  
+  ║   enter      open or confirm                     ║  
+  ║              Opens the stack.                    ║  
+  ║   /          search                              ║  
+  ║              Searches the text or list in view.  ║  
   ║   space      tick                                ║  
   ║              Ticks or unticks the selected       ║  
   ║              entry.                              ║  
@@ -36,11 +40,7 @@
   ║              Stops the stack from being updated  ║  
   ║              until you lift the pause.           ║  
   ║   P          unpause                             ║  
-  ║              Lets the stack be updated again.    ║  
-  ║   y          pin                                 ║  
-  ║              Keeps the stack on its current      ║  
-  ║              version.                            ║  
-  ║ 1-11 of 24                                       ║  
+  ║ 1-11 of 28                                       ║  
   ║                                                  ║  
   ║ enter run  / search  esc/k close    ↑ up  ↓ down ║  
   ╚══════════════════════════════════════════════════╝  
