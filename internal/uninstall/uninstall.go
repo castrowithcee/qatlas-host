@@ -21,6 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
+	"github.com/castrowithcee/qatlas-host/internal/host/sudolink"
 )
 
 // The units, users and groups of the two services.
@@ -204,7 +205,7 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	for _, page := range validPages(pages) {
 		out = append(out, manDir+"/"+page)
 	}
-	out = append(append(out, containerTableFiles()...), binaryPath)
+	out = append(append(out, containerTableFiles()...), sudolink.Path, binaryPath)
 	if purge {
 		out = append(out, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir, areas.FilePath)
 		out = append(out, backupDirs()...)
@@ -386,7 +387,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 	if err := h.planPages(&plan, pages, exists); err != nil {
 		return Plan{}, err
 	}
-	if err := file(binaryPath); err != nil {
+	if err := h.planProgram(&plan, file); err != nil {
 		return Plan{}, err
 	}
 	if reload || len(plan.Steps) > 0 {
