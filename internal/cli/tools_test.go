@@ -13,7 +13,7 @@ import (
 var notFunctions = map[string]string{
 	"tui":                    "opens the terminal interface, which calls the same functions itself",
 	"setup":                  "a person secures a new host in the terminal interface; an agent never sets up who may log in",
-	"mcp":                    "serves the read functions as tools over standard input and output, so it is the way to them and no function itself",
+	"mcp":                    "serves the functions as tools over standard input and output, so it is the way to them and no function itself",
 	"mcp check":              "tells a person, before they set up an agent, whether the access stands and what the account risks",
 	"manpage":                "writes the manual pages of the program",
 	"logs":                   "reads the system log of the host with the rights of an admin; agents never read it through this command",
