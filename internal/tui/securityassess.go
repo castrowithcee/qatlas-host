@@ -259,7 +259,7 @@ func (m *Model) findingSubject(f assess.Finding) string {
 			return m.text.Lookup(id, len(f.Fix.Args))
 		}
 		return f.Subject
-	case "port-reason", "admin", "sudo-no-password":
+	case "port-reason", "admin", "sudo-no-password", "bans.fixed", "bans.database":
 		return m.text.Lookup(id, arg)
 	}
 	return m.text.Lookup(id)
