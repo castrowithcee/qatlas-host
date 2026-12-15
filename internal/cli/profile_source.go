@@ -25,14 +25,14 @@ const profileSourceLong = "The profile source is one Git repository that profile
 	"a deploy key of its own, or a folder on this host without one. The host service reads it once an hour and on 'fetch',\n" +
 	"and only ever reads. Every .yaml or .yml file in it can be a profile. A new state never has an effect by itself: status\n" +
 	"shows it as a deviation of the layers whose profile came from there, show prints a file or its difference to a layer, and\n" +
-	"take gives a layer the file exactly as shown, with sudo and --confirm. set, remove, fetch and take need sudo; status, key\n" +
+	"take gives a layer the file exactly as shown, with sudo and --confirm. set, remove, fetch, probe and take need sudo; status, key\n" +
 	"and show run without it for an administrator in the group qhost. See 'qhost help profiles'."
 
 func newProfileSourceCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
 	group := &cobra.Command{Use: "source", Short: "Take profiles from a Git repository, with or without a remote", Long: profileSourceLong}
 	group.AddCommand(newProfileSourceSet(program, state), newProfileSourceRemove(program, state), newProfileSourceKey(program, state),
 		newProfileSourceStatus(program, state), newProfileSourceFetch(program, state), newProfileSourceShow(program, state),
-		newProfileSourceTake(program, state, secrets))
+		newProfileSourceTake(program, state, secrets), newProfileSourceProbe(program, state))
 	return group
 }
 

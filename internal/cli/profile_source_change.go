@@ -76,6 +76,36 @@ func setProfileSource(c *cobra.Command, program *cobracli.Program, state *notRun
 	return output.Encode(c.OutOrStdout(), program.Format(), profileSourceObject(program.Format(), res))
 }
 
+func newProfileSourceProbe(program *cobracli.Program, state *notRunning) *cobra.Command {
+	return &cobra.Command{
+		Use:   "probe <ssh-url>",
+		Short: "Show the host key a Git server presents for the profile source; stores nothing (needs sudo)",
+		Long: "probe connects to the server of the SSH address, which leaves the host, and prints the host, port, key_type, public_key and\n" +
+			"the SHA256 fingerprint of the key it shows, whether that key is the one confirmed for the profile source, and, when the\n" +
+			"server shows another key than the confirmed one, changed and the fingerprint that was confirmed. Nothing is stored. Compare the\n" +
+			"fingerprint with the Git platform before you pass it to --fingerprint of 'set'.",
+		Args: exactlyOne("SSH address"),
+		RunE: func(c *cobra.Command, args []string) error {
+			if err := requireRoot("profile source probe"); err != nil {
+				return err
+			}
+			if err := gitrepo.ValidateURL(args[0]); err != nil {
+				return usageFailure(err.Error(), "Pass an SSH address such as user@host:path.")
+			}
+			var probe control.RepoProbeResult
+			if err := profileSourceCall(c, state, control.ProfileSourceProbeCommand, control.RepoProbeArgs{URL: args[0]}, &probe); err != nil {
+				return err
+			}
+			fields := []output.Field{{Name: "host", Value: probe.Host}, {Name: "port", Value: probe.Port}, {Name: "key_type", Value: probe.KeyType},
+				{Name: "public_key", Value: probe.PublicKey}, {Name: "fingerprint", Value: probe.Fingerprint}, {Name: "pinned", Value: probe.Pinned}}
+			if probe.Changed {
+				fields = append(fields, output.Field{Name: "changed", Value: true}, output.Field{Name: "pinned_fingerprint", Value: probe.PinnedFingerprint})
+			}
+			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
+		},
+	}
+}
+
 func showRemoteSource(c *cobra.Command, source string, probe control.RepoProbeResult) {
 	w := c.ErrOrStderr()
 	_, _ = fmt.Fprintf(w, "Take profiles from the Git repository %s. The host service reads it once an hour over SSH with a deploy key of its own,\n"+

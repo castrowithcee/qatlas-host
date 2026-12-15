@@ -6,7 +6,7 @@ var profileSourceShortHelp = map[string]string{
 
 - The host service reads it once an hour and on fetch. It only reads and never writes to it.
 - A new state never has an effect by itself. status shows it, show prints a file or its difference to a layer, take gives a layer the file.
-- set, remove, fetch and take need sudo.
+- set, remove, fetch, probe and take need sudo.
 
 Example:
   sudo qhost profile source set /srv/profiles --confirm`,
@@ -28,6 +28,14 @@ Example:
 
 Example:
   sudo qhost profile source remove --confirm`,
+
+	"profile source probe": `probe shows the host key that the Git server of an SSH address presents, and stores nothing.
+
+- It prints the fingerprint, whether it is the one confirmed for the profile source, and the confirmed one when the server shows another.
+- Compare the fingerprint with the Git platform before you pass it to --fingerprint of set.
+
+Example:
+  sudo qhost profile source probe ssh://git.example.test/team/profiles.git`,
 
 	"profile source key": `key prints the public key of the profile source.
 

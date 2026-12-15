@@ -107,7 +107,7 @@ func TestProfileSourceTakeRecordsTheOriginThatShowNames(t *testing.T) {
 func TestProfileSourceChangesNeedRoot(t *testing.T) {
 	newChangeFixture(t, 1000)
 	svc := startFakeHostService(t, fakeHandlers{})
-	for _, args := range [][]string{{"set", "/srv/demo"}, {"remove"}, {"take", "role", "web.yaml"}} {
+	for _, args := range [][]string{{"set", "/srv/demo"}, {"remove"}, {"probe", "ssh://git.example.test/demo.git"}, {"take", "role", "web.yaml"}} {
 		if code, _, errOut := run(t, append([]string{"profile", "source"}, args...)...); code == 0 || !strings.Contains(errOut, "must run as root") {
 			t.Errorf("%v: %d %s", args, code, errOut)
 		}
@@ -148,6 +148,21 @@ func TestProfileSourceSetShowsAndConfirmsTheHostKey(t *testing.T) {
 	}
 	if code, _, errOut := run(t, "profile", "source", "set", "/srv/profiles"); code != 2 || !strings.Contains(errOut, "/srv/profiles") {
 		t.Errorf("folder preview: %d %s", code, errOut)
+	}
+}
+
+func TestProfileSourceProbePrintsTheHostKeyAndTheConfirmedOne(t *testing.T) {
+	newChangeFixture(t, 0)
+	probe := control.RepoProbeResult{Host: "git.example.test", Port: "22", KeyType: "ssh-ed25519", Fingerprint: "SHA256:demo-new",
+		Changed: true, PinnedFingerprint: "SHA256:demo-old"}
+	svc := startFakeHostService(t, fakeHandlers{control.ProfileSourceProbeCommand: func(json.RawMessage) any { return probe }})
+	_, out, errOut := run(t, "profile", "source", "probe", "ssh://git.example.test/demo.git", "--output", "json")
+	var got map[string]any
+	if err := json.Unmarshal([]byte(out), &got); err != nil || got["fingerprint"] != "SHA256:demo-new" || got["changed"] != true || got["pinned_fingerprint"] != "SHA256:demo-old" {
+		t.Errorf("probe: %v %s %s", err, out, errOut)
+	}
+	if code, _, _ := run(t, "profile", "source", "probe", "/srv/profiles"); code == 0 || svc.count(control.ProfileSourceProbeCommand) != 1 {
+		t.Errorf("a folder was probed: %d", code)
 	}
 }
 
