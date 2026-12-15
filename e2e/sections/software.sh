@@ -9,6 +9,8 @@
 # undone each time. restic and borg install their package on Debian; on the Rocky hosts, where the packages are only
 # in EPEL, the section epel covers them. fzf is refused there, since qhost sets EPEL up for restic and borg only. It runs
 # on Debian and on the Rocky Linux hosts, each with the package source of its family (lib/packages.sh).
+# There the recipe wireguard installs the package of the distribution, and the hub of the VPN, which needs ufw, is refused
+# before it installs anything; on Debian the section vpn covers both.
 # Needs install: the host service, the release with the test recipe and the journal of the host changes.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -221,6 +223,26 @@ scenario_software() {
 		[ -n "$(package_version fzf)" ] || fail 'fzf is not installed after software install fzf'
 		flat=$(software_apply remove fzf)
 		[ -z "$(package_version fzf)" ] || fail 'fzf is still installed after software remove fzf'
+		;;
+	esac
+
+	case $host_os in
+	rocky*)
+		step 'the recipe wireguard installs wireguard-tools of the distribution, takes over one that is there and removes it; the hub names ufw'
+		out=$(as_admin 'sudo qhost vpn hub setup vpn.example.org --confirm 2>&1') && fail "vpn hub setup succeeded on a host without ufw: $out"
+		printf '%s' "$out" | grep -q 'needs ufw' || fail "the refused vpn hub setup does not name ufw: $out"
+		[ -z "$(package_version wireguard-tools)" ] || fail 'the refused vpn hub setup installed wireguard-tools'
+		software_apply install wireguard >/dev/null
+		docker exec "$host" wg --version >/dev/null || fail 'wg does not run after software install wireguard'
+		[ "$(software_status wireguard)" = installed ] || fail "software list shows $(software_status wireguard) for wireguard, want installed"
+		software_apply remove wireguard >/dev/null
+		[ -z "$(package_version wireguard-tools)" ] || fail 'wireguard-tools is still installed after software remove wireguard'
+		docker exec "$host" dnf install -y -q wireguard-tools >/dev/null || fail 'cannot install wireguard-tools by hand'
+		software_apply take-over wireguard >/dev/null
+		[ "$(software_status wireguard)" = taken-over ] || fail "software list shows $(software_status wireguard) for wireguard, want taken-over"
+		software_apply remove wireguard >/dev/null
+		[ -n "$(package_version wireguard-tools)" ] || fail 'software remove of a taken-over wireguard removed its package'
+		docker exec "$host" rpm -e wireguard-tools || fail 'cannot remove wireguard-tools'
 		;;
 	esac
 

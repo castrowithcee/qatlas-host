@@ -14,6 +14,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
 )
 
@@ -141,9 +142,27 @@ func (h VPNHost) planSetup(args []string, _ []byte) (Plan, error) {
 	return composePlan(sentence, nil, parts), nil
 }
 
+// CheckHubFirewall refuses a host that cannot be the hub because firewalld is its firewall: one that firewalld leads, or
+// one of the RHEL family without ufw. It reads what every user may read, so the plan of a hub refuses before WireGuard is
+// installed. Any other host without ufw is refused when the change reads the firewall.
+func (h VPNHost) CheckHubFirewall(ctx context.Context) error {
+	env := h.Firewall.Env
+	if env.FS == nil || hostfirewall.UFWEnabled(ctx, env) {
+		return nil
+	}
+	if rhel, _ := pkgmgr.RHELFacts(env.FS); rhel == "" && !hostfirewall.FirewalldLeads(ctx, env) {
+		return nil
+	}
+	return Refusef("the hub of your own VPN needs ufw as the firewall of its host, and the firewall of this host is firewalld " +
+		"(as on RHEL, Rocky Linux and AlmaLinux), so it cannot be the hub. Set the hub up on a host with Debian or Ubuntu; this host can join it with qhost vpn join")
+}
+
 // hubParts are the parts of a new hub around the part that makes its configuration with the key and the part that records
 // it: forwarding, the ufw rule inside the network, with internet the one to the outside, the port and the unit.
 func (h VPNHost) hubParts(s vpnhub.Settings, config, state Plan, internet bool) ([]recipePart, error) {
+	if err := h.CheckHubFirewall(context.Background()); err != nil {
+		return nil, err
+	}
 	sysctl, err := planFileWriteWith(FileArgs(vpnPath(vpnhub.SysctlPath)), []byte(vpnhub.SysctlContent), captureFile)
 	if err != nil {
 		return nil, err
