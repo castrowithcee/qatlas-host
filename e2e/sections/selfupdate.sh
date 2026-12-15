@@ -550,7 +550,7 @@ scenario_control_station() {
 	step 'the station that was there before keeps the role read: it may not propose, and the list says read'
 	out=$(printf '{"v":1,"question":"station.propose","args":{"action":"group.create","args":["e2e-nogroup"]}}\n' | control_ssh "$cs_target" 2>&1)
 	printf '%s' "$out" | tr -d ' \n' | grep -q '"ok":false.*"code":"not-allowed"' || fail "the station of the role read was not refused a proposal: $out"
-	as_admin 'qhost --output json control list' | jq -e '.stations[] | select(.id == "e2e-station") | .role == "read"' >/dev/null ||
+	as_admin 'qhost --output json control list' | jq -e '.[] | select(.id == "e2e-station") | .role == "read"' >/dev/null ||
 		fail "the list does not show the station as role read: $(as_admin 'qhost --output json control list')"
 
 	step 'no shell opens, with or without a command'
