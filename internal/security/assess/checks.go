@@ -20,6 +20,7 @@ func runChecks(ctx context.Context, e Env) []result {
 	if e.Firewall != nil {
 		fw = e.Firewall(ctx)
 	}
+	e = onceBans(ctx, e)
 	return []result{
 		checkSSH(ctx, e),
 		checkFirewall(e, fw),
@@ -28,6 +29,7 @@ func runChecks(ctx context.Context, e Env) []result {
 		checkSecurityUpdates(ctx, e),
 		checkAutoUpdates(ctx, e),
 		checkBanTool(ctx, e),
+		checkBanGrowth(ctx, e),
 		checkAdminUsers(e),
 		checkSudoers(e),
 	}
@@ -224,9 +226,6 @@ func checkAutoUpdates(ctx context.Context, e Env) result {
 		Fix: &Fix{Action: hostchange.ActionUpdatesAutoSetup, Args: args}})
 }
 
-// banTools are the services of the tools that ban addresses after failed logins.
-var banTools = []string{"fail2ban", "crowdsec"}
-
 // banCountNote says how many addresses the ban tools block now, or why that is not known; "" without a way to read.
 func banCountNote(ctx context.Context, e Env) string {
 	if e.Bans == nil {
@@ -244,8 +243,8 @@ func banCountNote(ctx context.Context, e Env) string {
 
 func checkBanTool(ctx context.Context, e Env) result {
 	const id = "ban-tool"
-	for _, unit := range banTools {
-		if hostfirewall.ServiceActive(ctx, e.Host, unit) {
+	for _, t := range banTools {
+		if hostfirewall.ServiceActive(ctx, e.Host, t.unit) {
 			r := ok(id)
 			r.Note = banCountNote(ctx, e)
 			return r

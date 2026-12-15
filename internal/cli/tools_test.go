@@ -13,6 +13,8 @@ import (
 var notFunctions = map[string]string{
 	"tui":                    "opens the terminal interface, which calls the same functions itself",
 	"setup":                  "a person secures a new host in the terminal interface; an agent never sets up who may log in",
+	"mcp":                    "serves the read functions as tools over standard input and output, so it is the way to them and no function itself",
+	"mcp check":              "tells a person, before they set up an agent, whether the access stands and what the account risks",
 	"manpage":                "writes the manual pages of the program",
 	"logs":                   "reads the system log of the host with the rights of an admin; agents never read it through this command",
 	"profile check":          "reads a profile file or text locally and answers from the text alone, no service is asked",
@@ -63,7 +65,7 @@ var notFunctions = map[string]string{
 }
 
 // actingGroups are the commands that have subcommands and act on their own as well.
-var actingGroups = map[string]bool{"audit": true, "update": true, "root-helper": true}
+var actingGroups = map[string]bool{"audit": true, "update": true, "mcp": true, "root-helper": true}
 
 // commandLines returns every command line of the tree that does something: each command without
 // subcommands and each acting group. Help and completion are the framework's own.

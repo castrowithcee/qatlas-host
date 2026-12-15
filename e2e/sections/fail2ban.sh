@@ -10,6 +10,7 @@
 # ban in the line of its jail once the schedule puts the start of the updates of the host a minute behind. The
 # interface without sudo lists a new ban on Security > Firewall > Blocked addresses and lifts it with u and y through
 # sudo (a password prompt is answered when sudo asks one): fail2ban no longer bans the address and the list is empty.
+# With a short first block set with software configure, the second ban of the same address lasts twice as long.
 # Removing the recipe ends the section, and what the packages leave is purged, so the host has the packages it had before.
 # Debian only: on the RHEL family fail2ban comes from EPEL, which the local package source does not hold.
 # Needs install: the host service, the release and the journal of the host changes. The root helper, which alone
@@ -49,6 +50,16 @@ f2b_failed_login() {
 # f2b_banned succeeds when fail2ban itself bans the address $1 in the jail sshd.
 f2b_banned() {
 	docker exec "$host" fail2ban-client get sshd banip | grep -qFw "$1"
+}
+
+# f2b_ban_lasts succeeds when fail2ban bans the address $1 in the jail sshd for $2 seconds in total.
+f2b_ban_lasts() {
+	docker exec "$host" fail2ban-client get sshd banip --with-time | grep -F "$1" | grep -qF " + $2 = "
+}
+
+# f2b_free succeeds when fail2ban does not ban the address $1 in the jail sshd.
+f2b_free() {
+	! f2b_banned "$1"
 }
 
 # f2b_bans prints the bans that qhost software bans reads without sudo, as JSON with every space and line break removed.
@@ -181,7 +192,7 @@ scenario_fail2ban() {
 	[ -n "$(json_value "$flat" journal_id)" ] || fail "software install reports no journal entry: $flat"
 	[ "$(docker exec "$host" systemctl is-active fail2ban)" = active ] || fail 'fail2ban does not run after software install'
 	conf=$(docker exec "$host" cat /etc/fail2ban/jail.d/qhost.local) || fail 'software install did not write jail.d/qhost.local'
-	for want in '[sshd]' 'enabled = true' 'banaction = nftables-multiport' 'backend = systemd' 'bantime = 5m' 'maxretry = 3' \
+	for want in '[sshd]' 'enabled = true' 'banaction = nftables-multiport' 'backend = systemd' 'bantime = 5m' 'bantime.increment = true' 'maxretry = 3' \
 		'ignoreip = 127.0.0.1/8 ::1'; do
 		printf '%s\n' "$conf" | grep -qxF "$want" || fail "jail.d/qhost.local lacks the line '$want': $conf"
 	done
@@ -239,6 +250,19 @@ scenario_fail2ban() {
 
 	step 'the interface without sudo lists a ban on Security > Firewall > Blocked addresses and lifts it with u and y through sudo'
 	f2b_tui_lift
+
+	step 'an address that comes back after its ban is banned twice as long'
+	software_apply configure fail2ban maxretry=3 bantime=20s findtime=30s >/dev/null
+	[ "$(docker exec "$host" fail2ban-client get dbpurgeage | tr -dc 0-9)" = 1209600 ] ||
+		fail "fail2ban does not remember bans for two weeks: $(docker exec "$host" fail2ban-client get dbpurgeage 2>&1)"
+	wait_for 'the jail sshd' 30 docker exec "$host" fail2ban-client status sshd
+	for lasts in 20 40; do
+		wait_for "the end of the ban of $f2b_ip" 60 f2b_free "$f2b_ip"
+		for _ in 1 2 3; do f2b_failed_login; done
+		if ! (wait_for "a ban of $f2b_ip for $lasts seconds" 20 f2b_ban_lasts "$f2b_ip" "$lasts"); then
+			fail "fail2ban does not ban $f2b_ip for $lasts seconds: $(docker exec "$host" sh -c 'fail2ban-client get sshd banip --with-time; tail -n 20 /var/log/fail2ban.log' 2>&1)"
+		fi
+	done
 
 	step 'sudo qhost software remove removes the packages qhost installed'
 	software_apply remove fail2ban >/dev/null

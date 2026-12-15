@@ -11,7 +11,7 @@ import (
 // Fail2banRecipeName is the name of the fail2ban recipe.
 const Fail2banRecipeName = "fail2ban"
 
-// Fail2ban installs fail2ban and writes one file of its own, jail.d/qhost.local, so that the files and jails
+// Fail2ban installs fail2ban and writes two files of its own, jail.d/qhost.local and fail2ban.d/qhost.local, so that the files and jails
 // that are there stay as they are; even the ban action is set for the jail sshd only. nftables is installed
 // itself, since apt may be set to skip the recommendations of fail2ban. python3-systemd and backend = systemd are used on every system, not only on
 // Debian 12 (which has no auth.log): the recipe has no way to tell systems apart, and the journal exists
@@ -25,25 +25,21 @@ func Fail2ban() recipe.Recipe {
 		Name:  Fail2banRecipeName,
 		Title: recipe.Text{EN: "fail2ban", DE: "fail2ban"},
 		Summary: recipe.Text{
-			EN: "Blocks addresses that fail to log in again and again. The blocks of its SSH protection are kept in their own nftables table, not among the ufw rules. Jails and files of an existing fail2ban stay as they are, qhost only adds its own file.",
-			DE: "Sperrt Adressen, die immer wieder falsche Anmeldungen versuchen. Die Sperren seines SSH-Schutzes stehen in einer eigenen nftables-Tabelle, nicht zwischen den ufw-Regeln. Jails und Dateien eines vorhandenen fail2ban bleiben, qhost ergänzt nur seine eigene Datei.",
+			EN: "Blocks addresses that fail to log in again and again. The blocks of its SSH protection are kept in their own nftables table, not among the ufw rules. Jails and files of an existing fail2ban stay as they are, qhost only adds its own files.",
+			DE: "Sperrt Adressen, die immer wieder falsche Anmeldungen versuchen. Die Sperren seines SSH-Schutzes stehen in einer eigenen nftables-Tabelle, nicht zwischen den ufw-Regeln. Jails und Dateien eines vorhandenen fail2ban bleiben, qhost ergänzt nur eigene Dateien.",
 		},
 		Backends: []string{"apt"}, // RHEL family: EPEL only
 		Clashes: []recipe.Clash{{Packages: []string{"crowdsec"}, Notice: recipe.Text{
 			EN: "CrowdSec is installed on this host. fail2ban and CrowdSec both read the logins of this host, so with both running an address can be blocked twice, and lifting the block in one leaves the block of the other. qhost changes neither of them because of the other.",
 			DE: "CrowdSec ist auf diesem Host installiert. fail2ban und CrowdSec werten beide die Anmeldungen dieses Hosts aus. Laufen beide, kann eine Adresse doppelt gesperrt werden, und wer die Sperre im einen aufhebt, lässt die Sperre im anderen stehen. qhost ändert keines der beiden wegen des anderen.",
 		}}},
-		Settings: []recipe.Setting{
+		Together: recipe.CheckBanTimes,
+		Settings: append([]recipe.Setting{
 			{Key: "sshd", Kind: tui.FieldChoice, Choices: []string{"on", "off"}, Default: "on",
 				Label: recipe.Text{EN: "Protect SSH", DE: "SSH schützen"},
 				Help: recipe.Text{
 					EN: "Blocks addresses with too many failed SSH logins (jail sshd). Reads the system journal, so it also works where there is no auth.log.",
 					DE: "Sperrt Adressen mit zu vielen fehlgeschlagenen SSH-Anmeldungen (Jail sshd). Liest das Journal des Systems und funktioniert deshalb auch ohne auth.log."}},
-			{Key: "bantime", Kind: tui.FieldText, Default: "10m", Valid: validDuration,
-				Label: recipe.Text{EN: "Block duration", DE: "Dauer der Sperre"},
-				Help: recipe.Text{
-					EN: "How long an address stays blocked: a number with the unit s, m, h, d or w, for example 10m or 1d. Permanent blocks are not offered.",
-					DE: "Wie lange eine Adresse gesperrt bleibt: eine Zahl mit der Einheit s, m, h, d oder w, zum Beispiel 10m oder 1d. Dauerhafte Sperren gibt es nicht."}},
 			{Key: "findtime", Kind: tui.FieldText, Default: "10m", Valid: validDuration,
 				Label: recipe.Text{EN: "Counting window", DE: "Zählzeitraum"},
 				Help: recipe.Text{
@@ -59,10 +55,16 @@ func Fail2ban() recipe.Recipe {
 				Help: recipe.Text{
 					EN: "IP addresses or ranges that are never blocked, separated by spaces, for example 192.0.2.10 2001:db8::/32. The own host (127.0.0.1/8 and ::1) is always included.",
 					DE: "IP-Adressen oder Bereiche, die nie gesperrt werden, durch Leerzeichen getrennt, zum Beispiel 192.0.2.10 2001:db8::/32. Der eigene Host (127.0.0.1/8 und ::1) gehört immer dazu."}},
-		},
+		}, banSettings("10m", recipe.Text{}, recipe.Text{
+			EN: "fail2ban keeps them in its database in /var/lib/fail2ban. The value (dbpurgeage in /etc/fail2ban/fail2ban.d/qhost.local) counts for all jails of fail2ban. A longer memory needs more disk space: qhost refuses a value that could take more than half of the free space there, at 1000 blocks a day.",
+			DE: "fail2ban hält sie in seiner Datenbank in /var/lib/fail2ban. Der Wert (dbpurgeage in /etc/fail2ban/fail2ban.d/qhost.local) gilt für alle Jails von fail2ban. Ein längeres Gedächtnis braucht mehr Platz: qhost lehnt einen Wert ab, der dort bei 1000 Sperren am Tag mehr als die Hälfte des freien Platzes belegen könnte.",
+		})...),
 		Steps: []recipe.Step{
+			// About 2 KB for one block in the database of fail2ban, with the log lines it keeps, at 1000 blocks a day.
+			recipe.Space{Dir: "/var/lib/fail2ban", Setting: recipe.BanMemory, BytesPerDay: 2 << 20},
 			recipe.Package{Names: []string{"fail2ban", "python3-systemd", "nftables"}},
 			recipe.File{Path: "/etc/fail2ban/jail.d/qhost.local", Template: "fail2ban-qhost.local.tmpl"},
+			recipe.File{Path: "/etc/fail2ban/fail2ban.d/qhost.local", Template: "fail2ban-memory.local.tmpl"},
 			recipe.Service{Unit: "fail2ban.service"},
 			recipe.Verify{Units: []string{"fail2ban.service"}, Files: []string{"/etc/fail2ban/jail.d/qhost.local"}},
 		},
