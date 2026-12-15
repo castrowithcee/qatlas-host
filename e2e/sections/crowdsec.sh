@@ -9,6 +9,8 @@
 # A decision made by hand with cscli is set by the bouncer in its nftables table and in no other rule. qhost software
 # bans lists it without sudo, read from the local API with the key of the vault; sudo qhost software unban crowdsec
 # changes nothing without --confirm, deletes the decision with it as a journal entry, and the undo makes it again.
+# Logs of failed SSH logins that CrowdSec reads once get their address a decision of four hours, and a longer one when
+# the same address comes back.
 # Removing the recipe removes the packages qhost installed, the bouncer qhost-reader and its key; what the packages
 # leave is purged, so the host has the packages it had before.
 # Deviation of the test environment only: the host cannot reach the central API of CrowdSec, so every install here
@@ -105,6 +107,24 @@ cs_lists() {
 	printf '%s' "$1" | grep -qF "\"tool\":\"crowdsec\",\"jail\":\"cscli\",\"address\":\"$2\""
 }
 
+# cs_attack lets CrowdSec read a log of failed SSH logins from the address $1 once.
+cs_attack() {
+	docker exec "$host" sh -ec '
+		now=$(date "+%b %e %H:%M:%S")
+		for i in 1 2 3 4 5 6 7 8; do
+			echo "$now host sshd[4$i]: Failed password for invalid user demo$i from $1 port 4242 ssh2"
+		done >/tmp/e2e-attack.log
+		crowdsec -c /etc/crowdsec/config.yaml -dsn file:///tmp/e2e-attack.log -type syslog -no-api
+		rm /tmp/e2e-attack.log' sh "$1" >"$work/crowdsec-attack.log" 2>&1 ||
+		fail "CrowdSec cannot read the log of failed logins: $(tail -n 20 "$work/crowdsec-attack.log")"
+}
+
+# cs_hours succeeds when the longest decision for the address $1 has at least $2 and less than $3 hours left.
+cs_hours() {
+	docker exec "$host" cscli decisions list --ip "$1" -o json | tr -d ' \n' | grep -o '"duration":"[0-9]*h' | grep -o '[0-9]*' |
+		sort -n | tail -n 1 | awk -v min="$2" -v max="$3" '{ ok = $1 >= min && $1 < max } END { exit !ok }'
+}
+
 # scenario_crowdsec runs the section; see its head.
 scenario_crowdsec() {
 	cs_serve
@@ -195,6 +215,17 @@ scenario_crowdsec() {
 	cs_lists "$flat" "$cs_ip" || fail "qhost software bans does not list $cs_ip after the undo: $flat"
 	software_apply unban crowdsec "$cs_ip" >/dev/null
 	if cs_decided "$cs_ip"; then fail "cscli still lists a decision for $cs_ip after the second unban"; fi
+
+	step 'an address that attacks again is blocked longer than the first time'
+	cs_back=203.0.113.7
+	cs_attack "$cs_back"
+	if ! (wait_for "the first decision for $cs_back" 30 cs_hours "$cs_back" 3 4); then
+		fail "CrowdSec does not block $cs_back for four hours: $(docker exec "$host" cscli decisions list -a 2>&1)"
+	fi
+	cs_attack "$cs_back"
+	if ! (wait_for "a longer decision for $cs_back" 30 cs_hours "$cs_back" 7 169); then
+		fail "CrowdSec does not block $cs_back longer the second time: $(docker exec "$host" cscli decisions list -a 2>&1)"
+	fi
 
 	step 'sudo qhost software remove removes the packages qhost installed, the bouncer qhost-reader and its key'
 	flat=$(software_apply remove crowdsec)
