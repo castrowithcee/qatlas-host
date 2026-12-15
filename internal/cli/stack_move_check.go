@@ -121,6 +121,9 @@ func moveCheckRows(res control.StackMoveCheckResult) []output.Row {
 	}
 	for _, p := range res.Ports {
 		detail := p.Service + ", not open in the firewall"
+		if res.FirewallUnchecked() {
+			detail = p.Service + ", firewall unknown"
+		}
 		if p.Open {
 			detail = strings.TrimSuffix(p.Service+", open in the firewall: "+p.Reason, ": ")
 		}

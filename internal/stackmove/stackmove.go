@@ -68,7 +68,7 @@ func (h Host) Add(res control.StackMoveCheckResult) control.StackMoveCheckResult
 func (h Host) ports(res *control.StackMoveCheckResult, unknown func(what, reason string)) {
 	l, err := h.Firewall()
 	if err != nil || !l.Exists {
-		unknown("firewall", "the list of firewall ports could not be read or the host has none")
+		unknown(control.StackMoveFirewall, "the list of firewall ports could not be read or the host has none")
 		return
 	}
 	for i, p := range res.Ports {

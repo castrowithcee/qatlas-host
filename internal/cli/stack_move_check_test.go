@@ -54,3 +54,11 @@ func TestMoveCheckRowsSayWhenSomethingIsNotClearYet(t *testing.T) {
 		t.Fatalf("rows = %v", rows)
 	}
 }
+
+func TestMoveCheckRowsDoNotCallAPortClosedWhenTheFirewallIsUnknown(t *testing.T) {
+	rows := moveCheckRows(control.StackMoveCheckResult{Ports: []control.StackMovePort{{Service: "web", Port: 9090}},
+		NotChecked: []control.StackMoveUnchecked{{What: control.StackMoveFirewall, Reason: "no list"}}})
+	if rows[2]["detail"] != "web, firewall unknown" {
+		t.Fatalf("rows = %v", rows)
+	}
+}

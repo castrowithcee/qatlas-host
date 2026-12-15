@@ -43,6 +43,9 @@ const (
 	StackMoveRegistryLogin = "registry-login"
 )
 
+// StackMoveFirewall is the What of StackMoveUnchecked for the ports of the firewall.
+const StackMoveFirewall = "firewall"
+
 // StackMoveIntoExisting is the Condition of a block that stops only the import into an existing source; the import
 // as a source of its own stays possible.
 const StackMoveIntoExisting = "import-into-existing-source"
@@ -112,6 +115,16 @@ type StackMoveCheckResult struct {
 func (r StackMoveCheckResult) BlockerUnchecked() bool {
 	for _, n := range r.NotChecked {
 		if n.Blocker {
+			return true
+		}
+	}
+	return false
+}
+
+// FirewallUnchecked tells whether the firewall could not be read, so Open of the ports says nothing.
+func (r StackMoveCheckResult) FirewallUnchecked() bool {
+	for _, n := range r.NotChecked {
+		if n.What == StackMoveFirewall {
 			return true
 		}
 	}
