@@ -557,14 +557,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 				continue
 			}
 			cur.Removed, cur.Pending, cur.Stopped = true, "", stopAfterRemoval(cur.Stopped, cur.folder(name), unreadable, renamed)
-			cur.Findings = []Finding{{Kind: FindingRemoved, Detail: "the folder is gone from the repository; nothing is stopped or removed"}}
-			if unreadable[cur.folder(name)] {
-				cur.Findings = []Finding{{Kind: FindingRemoved, Detail: "the stack cannot be read; nothing is stopped or removed"}}
-			}
-			if to := renamed[cur.folder(name)]; to != "" && cur.Deployed != "" {
-				cur.Findings = []Finding{{Kind: FindingProjectRenamed, Detail: e.text(fmt.Sprintf(
-					"the folder %s is now project %s; this project is not stopped or removed", cur.folder(name), to))}}
-			}
+			cur.Findings = []Finding{e.removedFinding(cur, name, unreadable, renamed)}
 			s.Stacks[name] = cur
 		}
 		s.LastPoll, s.Head, s.RemoteHead, s.Note, s.PollError, s.GitUnsafe = now, head, remote, note, "", ""

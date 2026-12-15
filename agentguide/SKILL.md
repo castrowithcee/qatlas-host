@@ -41,6 +41,7 @@ qhost proposal withdraw <id>
 - The kinds `source-add`, `stack-settings`, `window`, `notify-channel` and `grant` are held by a deploy service, `host-change` by the host service.
 - The kind `command` carries free shell commands and is the last resort, only when no other kind fits. It is off until root turns it on, nothing checks the commands and nothing can undo them.
 - `qhost help proposals` describes the content of each kind.
+- Removing a stack for good (`qhost stack remove`) is for a person only: no kind proposes it and no grant covers it. You may read its plan with `qhost stack remove <stack> --plan`.
 
 ## Machine-readable output
 
@@ -52,7 +53,7 @@ qhost proposal withdraw <id>
 ## Map of the modules
 
 - Host administration (users, groups, folders, files, load and its history, changes with journal and undo): `qhost help host-admin`.
-- Deployment (stacks, sources, runs, updates, backups, settings): `qhost help runs`, `qhost help stack-settings`, `qhost help sources` and `qhost help backups`.
+- Deployment (stacks, sources, runs, updates, backups, settings): `qhost help runs`, `qhost help stack-settings`, `qhost help sources`, `qhost help backups` and `qhost help stack-removal`.
 - Data the services keep (size, oldest entry, retention, cleanup): `qhost help stored-data`.
 - Operation of qhost itself (status, doctor, diagnosis, log, self-update): `qhost help troubleshooting` and `qhost --help`.
 - Grants for stack actions: `qhost help grants`.
