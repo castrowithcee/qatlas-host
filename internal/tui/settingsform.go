@@ -52,6 +52,8 @@ type settingsForm struct {
 	group *hostadmin.Group
 	// rekey is the host key a rekey form is about.
 	rekey *rekeyFlow
+	// removal is the stack a form of removing a stack is about.
+	removal *stackRemoveFlow
 	// folder is the folder a form of Host > Folders changes.
 	folder *hostadmin.Folder
 	// hprop is the proposal of the host a password form belongs to.

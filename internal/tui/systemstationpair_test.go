@@ -7,6 +7,8 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
+
 	"github.com/castrowithcee/qatlas-host/internal/pairtoken"
 )
 
@@ -35,7 +37,7 @@ func TestStationInviteAsksThenShowsTheTokenOnceAndKeepsItNowhere(t *testing.T) {
 	toStationsPage(t, m, demoStations())
 	send(m, seq(keys("n"), typed("camp"), keys("f2"))...)
 	screen := flat(m.render())
-	for _, want := range []string{"Invite a control station (id: camp, valid for 1h)?", "$ sudo qhost control invite --confirm --output json --expires=1h --id=camp"} {
+	for _, want := range []string{"Invite a control station (id: camp, role: read, valid for 1h)?", "$ sudo qhost control invite --confirm --output json --expires=1h --id=camp"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the question lacks %q:\n%s", want, screen)
 		}
@@ -60,6 +62,19 @@ func TestStationInviteAsksThenShowsTheTokenOnceAndKeepsItNowhere(t *testing.T) {
 	}
 }
 
+func TestStationInviteOfTheRoleProposeSaysSoAndNamesItsKeyFile(t *testing.T) {
+	m, f := systemModel(t, i18n.English, wideWidth, 40)
+	f.report = inviteReport(demoPairToken(t, testNow.Add(time.Hour)))
+	toStationsPage(t, m, demoStations())
+	send(m, seq(keys("n"), typed("camp"), keys("down", "right", "f2"))...)
+	screen := flat(m.render())
+	for _, want := range []string{"role: propose", "--id=camp --role=propose", stationKeysFile(control.StationRolePropose)} {
+		if !strings.Contains(screen, want) {
+			t.Fatalf("the question lacks %q:\n%s", want, screen)
+		}
+	}
+}
+
 func TestStationInviteChecksTheEntriesInTheForm(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toStationsPage(t, m, demoStations())
@@ -70,7 +85,7 @@ func TestStationInviteChecksTheEntriesInTheForm(t *testing.T) {
 		}
 		send(m, "esc", "y")
 	}
-	send(m, seq(keys("n", "down"), typed("5"), keys("f2"))...) // 1h5 is no duration
+	send(m, seq(keys("n", "down", "down"), typed("5"), keys("f2"))...) // 1h5 is no duration
 	if m.modal != nil || !strings.Contains(m.render(), "Enter a duration") {
 		t.Fatalf("a bad duration was not refused:\n%s", m.render())
 	}

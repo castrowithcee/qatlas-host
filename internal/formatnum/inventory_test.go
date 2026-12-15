@@ -70,7 +70,7 @@ var stores = []store{
 	{"changelog", "changelog/cache.go", "<owner>_<repo>.json", "version", false, number{Const: "cacheVersion", Current: 3, Older: []int{2}, Tests: map[int]string{2: "TestVersion2CacheCountsAsEmptyAndIsReplaced"}}},
 	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml", "version", false, number{Const: "settingsVersion", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestFormat1TimeoutBecomesReadyWithin"}}},
 	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml (format 1, read and upgraded)", "version", false, number{Const: "settingsVersionV1", Current: 1}},
-	{"proposals", "proposals/store.go", "proposals/<id>.json", "schema", true, number{Const: "recordSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestProposalOfFormat1IsStillRead"}}},
+	{"proposals", "proposals/store.go", "proposals/<id>.json", "schema", true, number{Const: "recordSchema", Current: 3, Older: []int{1, 2}, Tests: map[int]string{1: "TestProposalsOfFormats1And2AreStillRead", 2: "TestProposalsOfFormats1And2AreStillRead"}}},
 	{"proposals", "proposals/switch.go", "proposal-commands.json", "schema", true, number{Const: "commandSwitchSchema", Current: 1}},
 	{"grants", "grants/grants.go", "grants.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 	{"hostchange", "host/hostchange/journal.go", "journal/<id>.json", "schema", true, number{Const: "journalSchema", Current: 1}},
@@ -85,6 +85,7 @@ var stores = []store{
 	{"pairings", "pairings/store.go", "control-pairings.json", "schema", true, number{Const: "fileSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap"}}},
 	{"pairings", "pairings/key.go", "control-key.json", "schema", true, number{Const: "keySchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap"}}},
 	{"service", "service/dumps.go", "dumps/result.json", "format", true, number{Const: "dumpResultFormat", Current: 1}},
+	{"service", "service/stackremove_record.go", "removals/<stack>.json", "format", true, number{Const: "removalFormat", Current: 1}},
 	{"backuprun", "host/backuprun/dumps.go", "/var/lib/qhost-backup/dumps (host service)", "format", true, number{Const: "DumpsFormat", Current: 1}},
 	{"eventdrop", "eventdrop/eventdrop.go", "/var/spool/qhost-events/<instance>/<time>-<id>.json", "schema", true, number{Const: "fileSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestAnEventOfFormat1IsRead"}}},
 }
@@ -93,9 +94,11 @@ var stores = []store{
 // program's own format.
 var exceptions = []struct{ Source, Reason string }{
 	{"backup/archive.go", "the data files of a backup and its command file; meta.json, which is numbered, names them"},
+	{"backup/purge.go", "deletes the backups of a removed stack and writes nothing"},
 	{"host/backuptarget/archive_export.go", "a tar or zip archive the tool writes, put once under a new name the admin chooses; qhost never reads it back as state"},
 	{"host/backuptarget/archive_unpack.go", "the entries of a tar or zip archive, unpacked as they are into a private folder for a restore"},
 	{"dbdump/store.go", "the dump files of the databases, in the formats of their tools, and the result file, whose number service/dumps.go puts into the bytes it hands over"},
+	{"dbdump/drop.go", "deletes the dumps of a removed stack and writes nothing"},
 	{"backupforeign/foreign.go", "none: it opens folders through nofollow to read the configuration of other backup tools and writes nothing"},
 	{"backupforeign/systemd.go", "none: it opens folders through nofollow to read the timers of other backup tools and writes nothing"},
 	{"cli/agent_guide.go", "the guide for agents, a SKILL.md in the open skill format that qhost never reads back"},
@@ -128,6 +131,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"selinux/module.go", "a temporary copy of the SELinux policy module in CIL for semodule, removed after it"},
 	{"service/dockerconfig.go", "the Docker client configuration, Docker's format"},
 	{"service/dumps_restore.go", "none: it opens the folder a restore left a dump in through nofollow to read the dump and writes nothing"},
+	{"service/stackremove_files.go", "deletes the folder and the settings file of a removed stack and writes nothing"},
 	{"stationkeys/stationkeys.go", "only reads the key file of the control stations, in OpenSSH format; opening its folder is all it does"},
 	{"stacks/secretswrite.go", "secrets.env, an env file read by Docker Compose"},
 	{"uninstall/firewall.go", "removes qhost's block from after.rules and after6.rules of ufw, files in the format of ufw"},

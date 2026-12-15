@@ -65,7 +65,7 @@ func HostKeyAlgorithms(keyType string) ([]string, bool) {
 func connect(ctx context.Context, tok pairtoken.Token, signer ssh.Signer, algs []string) (*ssh.Client, error) {
 	var mismatch error
 	cfg := &ssh.ClientConfig{
-		User:              control.StationUser,
+		User:              control.StationLogin(tok.Role),
 		Auth:              []ssh.AuthMethod{ssh.PublicKeys(signer)},
 		HostKeyAlgorithms: algs,
 		HostKeyCallback: func(_ string, _ net.Addr, k ssh.PublicKey) error {

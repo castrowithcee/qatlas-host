@@ -16,6 +16,9 @@ import (
 // volumeNameRe keeps a volume name that starts with a dash or holds odd bytes away from the docker CLI.
 var volumeNameRe = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]*$`)
 
+// platformRe is the "os/architecture" a platform is written as.
+var platformRe = regexp.MustCompile(`^[a-z0-9]+/[a-z0-9]+$`)
+
 // quietLog discards the log lines of a measurement, which no run owns.
 type quietLog struct{}
 
@@ -85,4 +88,21 @@ func (e SizeEngine) ImageSize(ctx context.Context, ref string) (int64, error) {
 		return 0, fmt.Errorf("docker image inspect: unexpected output")
 	}
 	return n, nil
+}
+
+// ImageArch returns the platform of a local image as "os/architecture"; an image the engine does not have is an
+// error.
+func (e SizeEngine) ImageArch(ctx context.Context, ref string) (string, error) {
+	if !imageNameRe.MatchString(ref) {
+		return "", errors.New("not an image reference")
+	}
+	out, err := e.Exec.dockerOut(ctx, quietLog{}, "image inspect", "image", "inspect", "--format", "{{.Os}}/{{.Architecture}}", ref)
+	if err != nil {
+		return "", err
+	}
+	arch := strings.TrimSpace(string(out))
+	if !platformRe.MatchString(arch) {
+		return "", errors.New("docker image inspect: unexpected output")
+	}
+	return arch, nil
 }

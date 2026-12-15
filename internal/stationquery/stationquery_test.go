@@ -216,3 +216,27 @@ func TestName(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+func TestAHostIsAskedAsTheAccountOfTheRoleOfItsPairing(t *testing.T) {
+	signer, _ := pairclienttest.NewKey(t)
+	for _, c := range []struct {
+		pairing, host string
+		want          State
+	}{{"propose", "propose", StateReachable}, {"read", "read", StateReachable}, {"", "read", StateReachable},
+		{"read", "propose", StateUnreachable}, {"propose", "read", StateUnreachable}} {
+		host := pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), Role: c.host, MaxLines: 3, Answer: func(line string) []byte {
+			switch {
+			case strings.Contains(line, `"status"`):
+				return []byte(statusOK)
+			case strings.Contains(line, `"alerts.read"`):
+				return []byte(alertsOK)
+			}
+			return []byte(usageOK)
+		}})
+		res := Query(context.Background(), pairings.Pairing{Address: host.Address, Port: host.Port, HostKeyType: host.KeyType,
+			HostKeyFingerprint: host.Fingerprint, ID: "office", Role: c.pairing}, signer)
+		if res.State != c.want || (c.want == StateUnreachable && res.Reason != ReasonRejected) {
+			t.Errorf("%+v: %+v", c, res)
+		}
+	}
+}

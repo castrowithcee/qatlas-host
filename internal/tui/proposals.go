@@ -201,7 +201,7 @@ func (m *Model) fillProposals() {
 		p := m.prop.list[i]
 		word, tone := m.proposalStateWord(p.State)
 		m.propTones[word] = tone
-		items[i] = kittui.ListItem{ID: id, Cells: []string{m.proposalKindWord(p.Kind), proposalShort(p.SubmitterName),
+		items[i] = kittui.ListItem{ID: id, Cells: []string{m.proposalKindWord(p.Kind), m.proposalSubmitter(p, false),
 			m.reasonCell(p.Reason), m.proposalTime(p.Submitted), m.proposalTime(p.Expires), word}}
 		m.propByID[id] = p
 	}
