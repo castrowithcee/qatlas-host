@@ -86,6 +86,8 @@ func (m *Model) openStackExport() tea.Cmd {
 // submitStackFileForm submits the forms of the detail that open a port or export the stack.
 func (m *Model) submitStackFileForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	switch f.kind {
+	case formStackImport:
+		return m.submitStackImport(f, v)
 	case formStackExport:
 		return m.submitStackExport(f, v)
 	case formStackExportKey:

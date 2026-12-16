@@ -75,6 +75,7 @@ proxy-network  scenario_proxy_by_hand
 proxy-network  scenario_proxy_compose
 proxy-network  scenario_proxy_leave
 stack-remove   scenario_stack_remove
+stack-move     scenario_stack_move
 heal           scenario_repair_start
 heal           scenario_repair_attempt
 heal           scenario_container_monitor
@@ -181,6 +182,7 @@ instance       install
 deploy         base instance
 proxy-network  deploy
 stack-remove   deploy
+stack-move     install
 access         deploy
 tui-sudo       deploy
 backups        install

@@ -7,7 +7,7 @@
 // action of fail2ban.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go, the
 // backup target actions of backup_targets.go, the profile actions of profile_assign.go and the actions of the WireGuard hub,
 // its members and the takeover of a WireGuard that is there in vpn_hub.go, vpn_member.go and vpn_takeover.go, and the
-// export of a stack in stack_export.go.
+// export and the import of a stack in stack_export.go and stack_import.go.
 package hostchange
 
 import (
@@ -109,6 +109,9 @@ type Plan struct {
 	// safe on any intermediate state, so the runner restores also when the first command failed. Without it
 	// a failed first command counts as having changed nothing.
 	PartialSteps bool
+	// TakesBack says that a command that fails took back what it did and says in its error what is left, so the
+	// runner adds nothing to it.
+	TakesBack bool
 	// RevertAfter, when set, is the deadline after which the root helper takes the change back unless it is
 	// confirmed; the runner orders this only once the change stands. Only a reversible change can have one.
 	RevertAfter time.Duration
@@ -289,6 +292,7 @@ func DefaultWithFirewall(fw FirewallHost) *Registry {
 		func(r *Registry) error { return RegisterProfileActions(r, DefaultProfileHost()) },
 		registerBackupActions,
 		registerStackExportAction,
+		registerStackImportAction,
 		func(r *Registry) error { return RegisterVPNActions(r, DefaultVPNHost()) },
 		RegisterNetworkActions,
 		func(r *Registry) error { return RegisterFirewallFromActions(r, fw) },

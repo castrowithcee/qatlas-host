@@ -10,7 +10,7 @@ Every stack folder is a row with its kind (clone or local) and its last poll, an
 
 On a folder row:
 
-- {new} adds a stack folder. {enter}, {left} and {right} fold and unfold the folder.
+- {new} adds a stack folder, {stackimport} sets up a stack from an archive. {enter}, {left} and {right} fold and unfold the folder.
 - {fetch} fetches the remote now and {edit} opens the deploy key of the folder. Both only for a clone.
 - {remote} adds a remote to a local folder.
 - {merge} merges the remote into the local commits of the same kind of folder, after a preview, and pushes the merge.

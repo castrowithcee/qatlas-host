@@ -46,8 +46,8 @@ func (s *inspectService) handleAdd(ctx context.Context, raw json.RawMessage) (an
 	if err := decodeArgs(raw, &a); err != nil {
 		return nil, err
 	}
-	if a.URL == "" && (a.Fingerprint != "" || a.ExpectState != "" || a.ExpectCommit != "") {
-		return nil, control.NewError(control.CodeInvalid, "a host key and an expected state need the address of the repository")
+	if err := checkAddArgs(a); err != nil {
+		return nil, err
 	}
 	s.repo.setMu.Lock()
 	defer s.repo.setMu.Unlock()
@@ -74,7 +74,7 @@ func (s *inspectService) handleAdd(ctx context.Context, raw json.RawMessage) (an
 		return nil, control.NewError(control.CodeInvalid, fmt.Sprintf(
 			"the service cannot write the folder and its .git folder; %s", sourceAddFix))
 	}
-	id, head, err := s.bindLocal(ctx, a.Path)
+	id, head, err := s.bindLocal(ctx, a)
 	if err != nil {
 		return nil, err
 	}
@@ -135,6 +135,9 @@ func (s *inspectService) addFiles(ctx context.Context, a control.SourceAddArgs, 
 		return nil, err
 	}
 	// Fail before .git exists when the folder cannot be bound.
+	if _, err := stoppedStacks(a); err != nil {
+		return nil, err
+	}
 	conf, _, err := s.repo.set.load()
 	if err != nil {
 		return nil, err
@@ -145,16 +148,20 @@ func (s *inspectService) addFiles(ctx context.Context, a control.SourceAddArgs, 
 	if _, err := gitrepo.Init(ctx, gitrepo.Config{Local: true}, a.Path, plan.rawPlanned, plan.rawExcluded); err != nil {
 		return nil, control.NewError(control.CodeInvalid, fmt.Sprintf("the repository could not be started: %s", printable(err.Error())))
 	}
-	id, head, err := s.bindLocal(ctx, a.Path)
+	id, head, err := s.bindLocal(ctx, a)
 	if err != nil {
 		return nil, err
 	}
 	return control.SourceAddResult{ID: id, Path: a.Path, Kind: control.SourceKindLocal, Head: head, Files: plan.committedFiles()}, nil
 }
 
-// bindLocal binds the repository in dir as a local source and returns its id and head.
-func (s *inspectService) bindLocal(ctx context.Context, dir string) (id, head string, err error) {
-	set := s.repo.set
+// bindLocal binds the repository in the folder as a local source and returns its id and head.
+func (s *inspectService) bindLocal(ctx context.Context, a control.SourceAddArgs) (id, head string, err error) {
+	set, dir := s.repo.set, a.Path
+	stopped, err := stoppedStacks(a)
+	if err != nil {
+		return "", "", err
+	}
 	conf, rev, err := set.load()
 	if err != nil {
 		return "", "", err
@@ -175,7 +182,7 @@ func (s *inspectService) bindLocal(ctx context.Context, dir string) (id, head st
 		return "", "", control.NewError(control.CodeInvalid,
 			"the repository has no commit on a checked-out branch; make a first commit on a branch and try again")
 	}
-	if _, err := set.add(c, conf, rev); err != nil {
+	if _, err := set.add(c, conf, rev, stopped); err != nil {
 		return "", "", err
 	}
 	return c.ID, head, nil

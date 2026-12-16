@@ -49,6 +49,11 @@ func (h Host) Plan(problems []Problem) Plan {
 	return plan
 }
 
+// Drop returns the command that takes the permanent rule away; the labels of the tree stay.
+func (h Host) Drop(r Rule) Plan {
+	return Plan{steps: []step{h.command("semanage", "fcontext", "--delete", r.Pattern)}}
+}
+
 // Then returns the plan with the steps of next after its own.
 func (p Plan) Then(next Plan) Plan {
 	return Plan{steps: append(append([]step(nil), p.steps...), next.steps...)}

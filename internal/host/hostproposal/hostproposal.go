@@ -56,6 +56,7 @@ var notProposable = map[string]string{
 	hostchange.ActionBackupImportFiles:     "restoring from an archive file overwrites files, and its content is not trusted, which only a person decides",
 	hostchange.ActionBackupImportStack:     "restoring a stack from an archive file replaces its data and stops it, which only a person decides",
 	hostchange.ActionStackExport:           "the archive of a stack holds its secrets and data and stops it, and its passphrase is shown to a person only",
+	hostchange.ActionStackImport:           "an archive from elsewhere decides what runs on this host with which rights, which only a person lets happen",
 	hostchange.ActionBackupRemoveTarget:    "removing a backup target deletes its key from the host and is decided by a person",
 	hostchange.ActionBackupSettings:        "the paths the backup saves and leaves out are free content, which a person chooses",
 	hostchange.ActionBackupDisable:         "switching the regular backup off leaves the host without backups and is decided by a person",
