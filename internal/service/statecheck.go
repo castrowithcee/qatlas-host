@@ -9,6 +9,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/grants"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/runtimedb"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -29,6 +30,10 @@ func CheckState(stateDir string) error {
 func StateRefusals(stateDir string) []error {
 	errs := coreRefusals(stateDir)
 	if err := grants.CheckFormat(stateDir); err != nil {
+		errs = append(errs, err)
+	}
+	// Not a part of the core state: a runtime database this version refuses never stops the service.
+	if err := runtimedb.CheckFormat(stateDir); err != nil {
 		errs = append(errs, err)
 	}
 	return errs

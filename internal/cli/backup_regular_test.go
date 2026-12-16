@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
+	"github.com/castrowithcee/qatlas-host/internal/runtimedb"
 )
 
 // useRegularBackupActions runs as root with stand-ins of the actions of the regular backup that keep the arguments
@@ -92,8 +93,9 @@ func TestBackupSettingsReplaceOnlyWhatIsGiven(t *testing.T) {
 }
 
 // The paths the regular backup always leaves out name files of packages that the host part cannot import.
-func TestTheRegularBackupLeavesOutTheMachineKeyAndTheLiveHistory(t *testing.T) {
-	for _, p := range []string{hostvault.MachineKeyPath, filepath.Join("/var/lib/qhost", hostservice.MetricsFile)} {
+func TestTheRegularBackupLeavesOutTheMachineKeyAndTheLiveDatabases(t *testing.T) {
+	for _, p := range []string{hostvault.MachineKeyPath, filepath.Join("/var/lib/qhost", hostservice.MetricsFile),
+		filepath.Join("/var/lib/qhost-deploy*", runtimedb.File)} {
 		if !slices.Contains(backuprun.FixedExclude, p) {
 			t.Errorf("%s is not left out of the regular backup", p)
 		}

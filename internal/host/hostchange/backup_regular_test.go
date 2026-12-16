@@ -195,6 +195,33 @@ func TestAHostWithTheBackupButWithoutTheCheckGetsTheCheckUnits(t *testing.T) {
 	}
 }
 
+func TestAServiceOfAnEarlierReleaseIsRenewedToCopyTheRuntimeData(t *testing.T) {
+	f := newRegularFixture(t)
+	ctx := context.Background()
+	if missing, err := f.host.RuntimeCopyMissing(); missing || err != nil {
+		t.Fatalf("missing = %v, %v while the backup is off", missing, err)
+	}
+	f.apply(t, ActionBackupEnable, BackupEnableArgs("disk", []string{"mon"}, 60, "UTC")...)
+	want := f.read(t, backuprun.ServicePath)
+	if missing, err := f.host.RuntimeCopyMissing(); missing || err != nil {
+		t.Fatalf("missing = %v, %v for a new service", missing, err)
+	}
+	const old = "[Service]\nExecStart=/bin/true\n"
+	if err := os.WriteFile(f.host.path(backuprun.ServicePath), []byte(old), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if missing, err := f.host.RuntimeCopyMissing(); !missing || err != nil {
+		t.Fatalf("missing = %v, %v for an old service", missing, err)
+	}
+	undo, err := f.host.RenewService(ctx)
+	if err != nil || f.read(t, backuprun.ServicePath) != want {
+		t.Fatalf("renew: %v\n%s", err, f.read(t, backuprun.ServicePath))
+	}
+	if err := undo(ctx); err != nil || f.read(t, backuprun.ServicePath) != old {
+		t.Fatalf("undo: %v", err)
+	}
+}
+
 func TestBackupEnableRefusesATargetThatIsNotListed(t *testing.T) {
 	f := newRegularFixture(t)
 	_, err := f.runner.Apply(context.Background(), ActionBackupEnable, BackupEnableArgs("other", []string{"mon"}, 60, "local"), nil)

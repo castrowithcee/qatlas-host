@@ -24,6 +24,7 @@ import (
 var vpnEnv = vpnEnvironment{
 	statePath:          vpnhub.StatePath,
 	wireGuardInstalled: hostchange.DefaultVPNHost().WireGuardInstalled,
+	hubFirewall:        hostchange.DefaultVPNHost().CheckHubFirewall,
 	unit:               func(ctx context.Context) (string, error) { return unitActive(ctx, hostservices.Reader{}) },
 	interfaceUp: func() bool {
 		_, err := os.Stat("/sys/class/net/" + vpnhub.Interface)
@@ -35,6 +36,8 @@ var vpnEnv = vpnEnvironment{
 type vpnEnvironment struct {
 	statePath          string
 	wireGuardInstalled func() bool
+	// hubFirewall refuses a host that cannot be the hub because of its firewall.
+	hubFirewall func(context.Context) error
 	// unit returns the ActiveState of the unit of the hub, "" when systemd does not know it.
 	unit        func(context.Context) (string, error)
 	interfaceUp func() bool
@@ -100,7 +103,8 @@ func newVPNHubSetupCommand(program *cobracli.Program, secrets *redact.Redactor) 
 			"this host) and the port to " + strconv.Itoa(vpnhub.DefaultPort) + " (udp). If WireGuard is not installed, the recipe wireguard (wireguard-tools) is installed first.\n" +
 			"The hub makes its private key on this host and keeps it only in " + vpnhub.ConfigPath + " (root only); no output shows it.\n" +
 			"It turns on forwarding of IPv4, adds one ufw rule for forwarding inside the network, opens the port in ufw with the reason\n" +
-			"WireGuard, starts " + vpnhub.Unit + " and writes " + vpnhub.StatePath + ". Only ufw is supported. Without --confirm it shows the\n" +
+			"WireGuard, starts " + vpnhub.Unit + " and writes " + vpnhub.StatePath + ". Only ufw is supported: a host with firewalld,\n" +
+			"as RHEL, Rocky Linux and AlmaLinux have it, is refused before anything is installed. Without --confirm it shows the\n" +
 			"sentence and the commands of each step and exits with code 2. 'sudo qhost host undo' takes back the setup; the recipe stays.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
