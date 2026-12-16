@@ -4,12 +4,14 @@ import (
 	"encoding/json"
 	"errors"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/stackarchive"
 	"github.com/castrowithcee/qatlas-host/internal/stackimport"
@@ -33,12 +35,15 @@ const (
 	fieldImportFile   = "file"
 	fieldImportPass   = "passphrase"
 	fieldImportFolder = "folder"
+	fieldImportInto   = "into"
+	// importOwn is the choice of a stack folder of its own, in place of a source that exists.
+	importOwn = "own"
 )
 
 // importDraft is what the form of an import collected. loading is set while the preview is read.
 type importDraft struct {
-	file, passphrase, folder string
-	loading                  bool
+	file, passphrase, folder, into string
+	loading                        bool
 }
 
 // importPreviewMsg carries the preview of an import, read off the event loop, to the form that asked.
@@ -55,15 +60,48 @@ func (m *Model) openStackImport() tea.Cmd {
 		m.warn(m.text.Lookup(textImportNoBackend))
 		return nil
 	}
-	f := m.newSettingsForm(formStackImport, textTitleStackImport, []kittui.FormField{
+	fields := []kittui.FormField{
 		textField(fieldImportFile, textFieldImportFile, textHintImportFile, ""),
 		maskedField(fieldImportPass, textFieldImportPass, textHintImportPass),
-		textField(fieldImportFolder, textFieldImportFolder, textHintImportFolder, ""),
-	})
+	}
+	if targets := m.importTargets(); len(targets) > 0 {
+		fields = append(fields, m.importIntoField(targets))
+	}
+	f := m.newSettingsForm(formStackImport, textTitleStackImport, append(fields,
+		textField(fieldImportFolder, textFieldImportFolder, textHintImportFolder, "")))
 	if f != nil {
 		f.form.SetLead(textLeadStackImport)
 	}
 	return m.openForm(f)
+}
+
+// importTargets are the sources of the system engine the stack can go into, by path. Rootless sources are left out, as
+// only a stack of the system engine is imported. The service decides again.
+func (m *Model) importTargets() []control.SourceStatus {
+	var out []control.SourceStatus
+	for _, s := range m.set.folderData {
+		if s.Engine == "" || s.Engine == control.EngineSystem {
+			out = append(out, s)
+		}
+	}
+	slices.SortFunc(out, func(a, b control.SourceStatus) int { return strings.Compare(a.Path, b.Path) })
+	return out
+}
+
+// importIntoField asks where the stack goes: into a folder of its own first, then into each source.
+func (m *Model) importIntoField(targets []control.SourceStatus) kittui.FormField {
+	t := m.text
+	field := kittui.FormField{ID: fieldImportInto, Kind: kittui.FieldChoice, Label: textFieldImportInto, Hint: textHintImportInto,
+		Value:   kittui.FormValue{Choice: importOwn},
+		Choices: []kittui.Choice{choice(importOwn, textImportOwn)}}
+	for _, s := range targets {
+		id := textImportIntoLocal
+		if s.Kind == control.SourceKindRemote {
+			id = textImportIntoRemote
+		}
+		field.Choices = append(field.Choices, choice(s.Path, kittui.TextID(kittui.Escape(t.Lookup(id, s.Path)))))
+	}
+	return field
 }
 
 // submitStackImport checks the required fields, then reads the preview off the event loop.
@@ -74,6 +112,9 @@ func (m *Model) submitStackImport(f *settingsForm, v map[kittui.FieldID]kittui.F
 	}
 	d := importDraft{file: strings.TrimSpace(v[fieldImportFile].Text), passphrase: strings.TrimSpace(v[fieldImportPass].Text),
 		folder: strings.TrimSpace(v[fieldImportFolder].Text)}
+	if into := string(v[fieldImportInto].Choice); into != importOwn {
+		d.into = into
+	}
 	var bad []kittui.FormProblem
 	switch {
 	case d.file == "":
@@ -84,6 +125,9 @@ func (m *Model) submitStackImport(f *settingsForm, v map[kittui.FieldID]kittui.F
 	if d.passphrase == "" {
 		bad = append(bad, m.bad(fieldImportPass, textProblemRequired))
 	}
+	if d.into != "" && d.folder != "" {
+		bad = append(bad, m.bad(fieldImportFolder, textProblemImportFolderInto))
+	}
 	if len(bad) > 0 {
 		f.problems(bad...)
 		return nil
@@ -93,7 +137,7 @@ func (m *Model) submitStackImport(f *settingsForm, v map[kittui.FieldID]kittui.F
 	f.form.SetLead(textLeadImportLoading)
 	ctx := m.ctx
 	return func() tea.Msg {
-		p, err := b.StackImportPreview(ctx, d.file, d.passphrase, d.folder, "")
+		p, err := b.StackImportPreview(ctx, d.file, d.passphrase, d.folder, d.into)
 		return importPreviewMsg{f: f, d: d, p: p, err: err}
 	}
 }
@@ -144,12 +188,20 @@ func (m *Model) askImport(d importDraft, p stackimport.Preview) tea.Cmd {
 	}
 	args := []string{p.File, p.Folder, p.SHA256}
 	note := ""
-	if !p.HostChecked {
+	ask, askArgs := textAskImport, []any{kittui.Escape(p.Stack), kittui.Escape(p.Folder)}
+	switch {
+	case p.Into.Path != "" && !p.HostChecked:
+		m.failure = t.Lookup(kittui.TextError, t.Lookup(textImportIntoNoService))
+		return nil
+	case p.Into.Path != "":
+		args = append(args, hostchange.StackImportInto+p.Into.Path)
+		ask, askArgs = textAskImportInto, append(askArgs, kittui.Escape(p.Into.Path))
+	case !p.HostChecked:
 		args = append(args, hostchange.StackImportEnableDeploy)
 		note = t.Lookup(textAskImportDeploy)
 	}
 	a := hostAsk{id: hostchange.ActionStackImport, args: args, secret: secret, mask: [][]byte{[]byte(d.passphrase)}, danger: true, live: true,
-		question: t.Lookup(textAskImport, kittui.Escape(p.Stack), kittui.Escape(p.Folder)), note: note, final: t.Lookup(textWhatImport),
+		question: t.Lookup(ask, askArgs...), note: note, final: t.Lookup(textWhatImport),
 		then: func(bool) tea.Cmd { return m.reloadNow() }}
 	m.askHost(a, nil)
 	return nil

@@ -6,7 +6,8 @@
                                                                                                                         
   Nichts wurde geändert. Räume aus dem Weg, was gegen den Import steht, und starte ihn dann erneut.                     
                                                                                                                         
-    Stack demo-stack, in den neuen Ordner /srv/demo-stack                                                               
+    Stack demo-stack, Ordner /srv/demo-stack                                                                            
+    Der Ordner wird eine lokale Quelle für sich ohne Remote.                                                            
     Archiv /home/ada/demo-stack.tar.age, 5.0 MiB, geschrieben am 2026-11-02T09:00:00Z von qhost v1.2.3 auf amd64.       
     Der Stack stand beim Export still.                                                                                  
     SHA-256 der Datei: abababababababababababababababababababababababababababababababab                                 
@@ -36,5 +37,4 @@
     12.0 MiB insgesamt                                                                                                  
     Ordner data                                                                                                         
     Volume demo-stack_db                                                                                                
-    Volume demo-stack_cache, das noch keine Daten hatte                                                                 
-n/esc/enter schließen  ? Hilfe  k Aktionen                                                           ↑/↓ Scrollen  35/49
+n/esc/enter schließen  ? Hilfe  k Aktionen                                                           ↑/↓ Scrollen  35/50

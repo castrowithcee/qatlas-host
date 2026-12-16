@@ -1,0 +1,40 @@
+◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Soll es mit dem Stack demo-stack weitergehen, im Ordner /srv/stacks-example/demo-stack, nachdem du gelesen hast, was
+    er auf diesem Host darf?                                                                                            
+                                                                                                                        
+  Bisher wurde nichts geändert. Jeder kann ein Archiv erzeugen, und sein Stack läuft mit den Rechten, die seine Dateien 
+  verlangen. Lies jede Zeile, vor allem die Warnungen. Blättere mit den Pfeiltasten.                                    
+                                                                                                                        
+    Stack demo-stack, Ordner /srv/stacks-example/demo-stack                                                             
+    Der Ordner kommt in einem Commit in die Quelle /srv/stacks-example, der nach ssh://git.example.test/ops/stacks.git  
+    gepusht wird.                                                                                                       
+    Archiv /home/ada/demo-stack.tar.age, 5.0 MiB, geschrieben am 2026-11-02T09:00:00Z von qhost v1.2.3 auf amd64.       
+    Der Stack stand beim Export still.                                                                                  
+    SHA-256 der Datei: abababababababababababababababababababababababababababababababab                                 
+                                                                                                                        
+  WARNUNG: Was der Stack auf diesem Host darf                                                                           
+    Jeder kann ein Archiv erzeugen. Lies jede Zeile, bevor du bestätigst.                                               
+    !! web: privileged true (volle Kontrolle über diesen Host)                                                          
+    !! web bindet /var/run/docker.sock ein, das den Socket der Container-Engine erreicht (volle Kontrolle über diesen   
+    Host)                                                                                                               
+    ! db bindet den Ordner /etc/hosts dieses Hosts ein (nur lesend)                                                     
+    ! Die Einstellung backup.command führt diesen Befehl aus: "sh" "-c" "echo hi"                                       
+    ! web: cap_add NET_ADMIN                                                                                            
+                                                                                                                        
+  Was zur Quelle zu wissen ist (1)                                                                                      
+    Die Ignorier-Regeln der Quelle lassen aus, was der Import committen muss.                                           
+      Zu tun: Ändere die .gitignore der Quelle oder importiere den Stack als eigene Quelle.                             
+      Betrifft: demo-stack/data                                                                                         
+                                                                                                                        
+  Images (2)                                                                                                            
+    demo/web:1.2: schon hier                                                                                            
+    demo/db:9: NICHT für diese Architektur                                                                              
+                                                                                                                        
+  Daten                                                                                                                 
+    12.0 MiB insgesamt                                                                                                  
+    Ordner data                                                                                                         
+    Volume demo-stack_db                                                                                                
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen                                          ↑/↓ Scrollen  35/50

@@ -24,14 +24,20 @@ func (m *Model) importLines(p stackimport.Preview, width int) []string {
 	}
 	text := func(style kittui.TextStyle, s string) []string { return m.wrapped(detailIndent, style, s, width) }
 	lines := append([]string{""}, text(kittui.StyleText, t.Lookup(textImportInto, p.Stack, p.Folder))...)
+	lines = append(lines, m.importSourceLines(p, width)...)
 	lines = append(lines, text(kittui.StyleText, t.Lookup(textImportArchive, p.File, humanSize(p.Size), p.Created.UTC().Format(time.RFC3339), p.Version, p.Architecture))...)
 	lines = append(lines, text(kittui.StyleHint, t.Lookup(still))...)
 	lines = append(lines, text(kittui.StyleHint, t.Lookup(textImportSHA, p.SHA256))...)
 	if !p.HostChecked {
-		lines = append(lines, text(kittui.StyleWarn, t.Lookup(textImportNoService))...)
+		no := textImportNoService
+		if p.Into.Path != "" {
+			no = textImportIntoNoService
+		}
+		lines = append(lines, text(kittui.StyleWarn, t.Lookup(no))...)
 	}
 	lines = append(lines, m.importBlockLines(p, width)...)
 	lines = append(lines, m.importRightsLines(p, width)...)
+	lines = append(lines, m.importNoteLines(p, width)...)
 	lines = append(lines, m.importWithLines(p, width)...)
 	return append(lines, m.importOldHostLines(p, width)...)
 }
@@ -50,12 +56,24 @@ func (m *Model) importBlockLines(p stackimport.Preview, width int) []string {
 		return nil
 	}
 	lines := []string{"", m.line(detailMargin, kittui.StyleFail, t.Lookup(textHeadImportBlocks, len(p.Blocks)+len(blockers)), width)}
-	for _, i := range p.Blocks {
+	lines = append(lines, m.importIssueLines(p.Blocks, kittui.StyleFail, width)...)
+	for _, n := range blockers {
+		lines = append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textImportBlockUnchecked, n.What, n.Reason), width)...)
+	}
+	return lines
+}
+
+// importIssueLines are blocks or notes: what it is, what to do and what it concerns. A code this version does not know
+// shows the words of the service.
+func (m *Model) importIssueLines(list []control.StackMoveIssue, style kittui.TextStyle, width int) []string {
+	t := m.text
+	var lines []string
+	for _, i := range list {
 		reason, fix := i.Reason, i.Fix
 		if _, known := importIssueTexts[i.Code]; known {
 			reason, fix = t.Lookup(importIssueID(i.Code, "reason")), t.Lookup(importIssueID(i.Code, "fix"))
 		}
-		lines = append(lines, m.wrapped(detailIndent, kittui.StyleFail, reason, width)...)
+		lines = append(lines, m.wrapped(detailIndent, style, reason, width)...)
 		if importDetailCodes[i.Code] {
 			lines = append(lines, m.wrapped(detailIndent+2, kittui.StyleHint, t.Lookup(textImportDetail, i.Reason), width)...)
 		}
@@ -64,10 +82,33 @@ func (m *Model) importBlockLines(p stackimport.Preview, width int) []string {
 			lines = append(lines, m.wrapped(detailIndent+2, kittui.StyleHint, t.Lookup(textMcItems, strings.Join(i.Items, ", ")), width)...)
 		}
 	}
-	for _, n := range blockers {
-		lines = append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textImportBlockUnchecked, n.What, n.Reason), width)...)
-	}
 	return lines
+}
+
+// importSourceLines say where the folder goes: a source of its own, or a commit in a source that exists, and whether
+// the commit is pushed.
+func (m *Model) importSourceLines(p stackimport.Preview, width int) []string {
+	t, into := m.text, p.Into
+	id, args := textImportSourceOwn, []any{}
+	switch {
+	case into.Path == "":
+	case !p.HostChecked:
+		id, args = textImportSourceJoins, []any{into.Path}
+	case into.Remote:
+		id, args = textImportSourcePush, []any{into.Path, into.URL}
+	default:
+		id, args = textImportSourceNoPush, []any{into.Path}
+	}
+	return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(id, args...), width)
+}
+
+// importNoteLines are what is worth knowing of the source the folder goes into.
+func (m *Model) importNoteLines(p stackimport.Preview, width int) []string {
+	if len(p.Notes) == 0 {
+		return nil
+	}
+	lines := []string{"", m.line(detailMargin, kittui.StyleActive, m.text.Lookup(textHeadImportSource, len(p.Notes)), width)}
+	return append(lines, m.importIssueLines(p.Notes, kittui.StyleWarn, width)...)
 }
 
 // importRow is a line of the preview before it is drawn: a text with its arguments in a style.

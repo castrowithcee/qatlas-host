@@ -33,10 +33,10 @@ var fakeImports = struct {
 	asked map[*fakeBackend][]string
 }{res: map[*fakeBackend]stackimport.Preview{}, err: map[*fakeBackend]error{}, asked: map[*fakeBackend][]string{}}
 
-func (f *fakeBackend) StackImportPreview(_ context.Context, file, passphrase, folder, _ string) (stackimport.Preview, error) {
+func (f *fakeBackend) StackImportPreview(_ context.Context, file, passphrase, folder, into string) (stackimport.Preview, error) {
 	fakeImports.Lock()
 	defer fakeImports.Unlock()
-	fakeImports.asked[f] = []string{file, passphrase, folder}
+	fakeImports.asked[f] = []string{file, passphrase, folder, into}
 	return fakeImports.res[f], fakeImports.err[f]
 }
 
@@ -113,7 +113,7 @@ func TestStackImportKeepsAFailureInTheForm(t *testing.T) {
 	fakeImports.Lock()
 	asked := fakeImports.asked[b]
 	fakeImports.Unlock()
-	if !slices.Equal(asked, []string{importFile, importPassphrase, ""}) {
+	if !slices.Equal(asked, []string{importFile, importPassphrase, "", ""}) {
 		t.Fatalf("the preview was asked for %q", asked)
 	}
 	b = importBackend(stackimport.Preview{}, errors.New("permission denied"))()
