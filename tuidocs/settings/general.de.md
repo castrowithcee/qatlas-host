@@ -1,10 +1,10 @@
 ---
 title: Allgemein
-keywords: [Allgemein, neue Versionen, Update-Prüfung, Auslastungszeile, Fußzeile, Design, Sprache, Maus, Symbole, Editor, Navigation, Freie Vorschläge, Verlauf der Auslastung, Aufbewahrung, sudo, Passwort]
+keywords: [Allgemein, neue Versionen, Update-Prüfung, Auslastungszeile, Fußzeile, Design, Sprache, Maus, Symbole, Editor, Navigation, Freie Vorschläge, Verlauf der Auslastung, Container-Metriken, Aufbewahrung, sudo, Passwort]
 ---
 # Allgemein
 
-Dieser Reiter ist ein Formular mit den Voreinstellungen dieser Oberfläche: Design, Startbereich, Sprache, Maus, Symbole, Navigation, Editor, Auslastungszeile, Fußzeile, Auf neue Versionen prüfen und sudo vergessen nach. Freie Vorschläge und Verlauf der Auslastung erscheinen ebenfalls, sobald der Host-Dienst geantwortet hat.
+Dieser Reiter ist ein Formular mit den Voreinstellungen dieser Oberfläche: Design, Startbereich, Sprache, Maus, Symbole, Navigation, Editor, Auslastungszeile, Fußzeile, Auf neue Versionen prüfen und sudo vergessen nach. Freie Vorschläge und Verlauf der Auslastung erscheinen ebenfalls, sobald der Host-Dienst geantwortet hat, und Container-Metriken behalten, sobald ein Deploy-Dienst geantwortet hat.
 
 - {next} und {prev} wechseln zwischen den Feldern.
 - {left} und {right} wählen einen Wert in einem Feld mit Auswahl. Textfelder nehmen Eingaben.
@@ -18,5 +18,6 @@ sudo vergessen nach (standardmäßig 5 Minuten) ist die Zeit ohne Tasten- oder M
 Hat dieses Gerät keinen Ort für die Voreinstellungen, sagt das Formular es und speichert nichts.
 Freie Vorschläge lässt Agenten Befehle vorschlagen, die qhost nicht prüft und nicht rückgängig machen kann. Speichern mit geändertem Wert fragt nach und läuft mit sudo: {yes} schaltet um, {no} lässt es, wie es war.
 Verlauf der Auslastung schaltet die Aufzeichnung der Host-Last an oder aus und legt fest, wie lange Rohwerte, Minuten und Stunden behalten werden, jede gröbere Stufe mindestens so lange wie die feinere. Speichern einer Änderung fragt nach und läuft mit sudo, nach Freie Vorschläge, wenn sich beide ändern.
+Container-Metriken behalten legt fest, wie lange ein Deploy-Dienst die Stundenwerte seiner Container behält: CPU, Speicher und Prozesse, je Stunde mit niedrigstem, mittlerem und höchstem Wert und dem 95. Perzentil. Erlaubt sind 7d bis 1825d, etwa 90d (Vorgabe); die Werte einzelner Minuten bleiben immer 48 Stunden. Eine kürzere Zeit löscht das Überzählige sofort, das lässt sich nicht rückgängig machen. Bei mehreren Deploy-Diensten hat das Formular je Dienst ein Feld, benannt nach seiner Docker-Engine (`system`, `rootless:<user>`). Ein Dienst, der nicht eingerichtet, nicht erreichbar oder für diese Einstellung zu alt ist, hat kein Feld. Ist seine Einstellungsdatei nicht nutzbar, zeigt das Feld nur die Meldung. Speichern einer Änderung fragt nach und läuft mit sudo, je geändertem Dienst eine Frage, nach den oben genannten.
 
-Details: `qhost help proposals`, `man qhost-proposal-commands`, `man qhost-host-usage-history-settings`.
+Details: `qhost help proposals`, `man qhost-proposal-commands`, `man qhost-host-usage-history-settings`, `qhost container metrics-settings --help`.

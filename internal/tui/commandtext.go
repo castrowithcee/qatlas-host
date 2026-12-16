@@ -91,6 +91,7 @@ var commandRows = []commandRow{
 	{actNetAdopt, areaDetail, "keep join", "Keep the join of the compose file as the file of qhost too", "beitritt übernehmen|keep join", "Den Beitritt der Compose-Datei auch als Datei von qhost halten"},
 	{actMoveCheck, areaDetail, "move check", "Show what moving the stack to another host takes along and what stops it", "umzugsprüfung|move check", "Zeigen, was der Umzug des Stacks auf einen anderen Host mitnimmt und was ihn aufhält"},
 	{actStackExport, areaDetail, "export stack", "Write the stack into an encrypted archive file, to move it to another host", "stack exportieren|export stack", "Den Stack in eine verschlüsselte Archivdatei schreiben, um ihn auf einen anderen Host zu ziehen"},
+	{actStackImport, areaStacks, "import stack", "Set up a stack from an encrypted archive of another host, after a preview", "stack importieren|import stack", "Einen Stack aus einem verschlüsselten Archiv eines anderen Hosts einrichten, nach einer Vorschau"},
 	{actPromote, areaDetail, "take versions", "Take over the image versions of another stack", "versionen übernehmen|take versions", "Die Image-Versionen eines anderen Stacks übernehmen"},
 	{actStackDetail, "", "stack detail", "Open the detail of the stack of the marked container or run", "stack-details|stack detail",
 		"Die Details des Stacks des markierten Containers oder Laufs öffnen"},

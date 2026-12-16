@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"sync"
 	"time"
 
 	"github.com/castrowithcee/qatlas-kit/output"
@@ -28,7 +29,7 @@ const File = "runtime.db"
 var migrationFiles embed.FS
 
 // schemaVersion is the number of embedded migrations and so the format number of the file.
-const schemaVersion = 1
+const schemaVersion = 2
 
 // Table is the retention of one table: rows whose time column is older than Keep are deleted. The time column
 // holds UTC unix seconds.
@@ -37,8 +38,12 @@ type Table struct {
 	Keep             time.Duration
 }
 
-// Tables are the tables with a retention. A new table adds its entry here next to its migration.
-var Tables []Table
+// Tables are the tables with a retention. A new table adds its entry here next to its migration. The retention of
+// a table may be changed while the store runs, see SetKeep.
+var Tables = []Table{
+	{Name: "container_metrics_raw", TimeColumn: "ts", Keep: 48 * time.Hour},
+	{Name: "container_metrics_hour", TimeColumn: "hour", Keep: 90 * 24 * time.Hour},
+}
 
 var identifier = regexp.MustCompile(`^[a-z][a-z0-9_]*$`)
 
@@ -47,7 +52,34 @@ type Store struct {
 	path   string
 	db     *sql.DB
 	kit    *sqlite.DB
+	mu     sync.RWMutex // guards the retentions in tables
 	tables []Table
+}
+
+// DB is the database for the package that owns a table. It is safe for concurrent use.
+func (s *Store) DB() *sql.DB { return s.db }
+
+// SetKeep changes the retention of the registered table name; the next Prune applies it.
+func (s *Store) SetKeep(name string, keep time.Duration) error {
+	if keep <= 0 {
+		return errors.New("runtime database: the retention must be positive")
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	for i := range s.tables {
+		if s.tables[i].Name == name {
+			s.tables[i].Keep = keep
+			return nil
+		}
+	}
+	return fmt.Errorf("runtime database: no table %q", name)
+}
+
+// retentions returns a copy of the tables with their current retention.
+func (s *Store) retentions() []Table {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	return append([]Table(nil), s.tables...)
 }
 
 // Path is the database of the instance whose state folder is stateDir.
@@ -85,7 +117,7 @@ func open(path string, tables []Table) (*Store, error) {
 		}
 		return nil, fmt.Errorf("open the runtime database: %w", err)
 	}
-	return &Store{path: path, db: kit.SQL(), kit: kit, tables: tables}, nil
+	return &Store{path: path, db: kit.SQL(), kit: kit, tables: append([]Table(nil), tables...)}, nil
 }
 
 // prepare refuses a link or another file that is no regular file, because the state folder of a rootless
@@ -124,7 +156,7 @@ func (s *Store) Prune(ctx context.Context, now time.Time) error {
 		return err
 	}
 	defer func() { _ = tx.Rollback() }()
-	for _, t := range s.tables {
+	for _, t := range s.retentions() {
 		if _, err := tx.ExecContext(ctx, "DELETE FROM "+t.Name+" WHERE "+t.TimeColumn+" < ?", now.Add(-t.Keep).UTC().Unix()); err != nil {
 			return fmt.Errorf("prune %s: %w", t.Name, err)
 		}
@@ -135,7 +167,7 @@ func (s *Store) Prune(ctx context.Context, now time.Time) error {
 // Retention is the longest retention of any table, zero without a table.
 func (s *Store) Retention() time.Duration {
 	var longest time.Duration
-	for _, t := range s.tables {
+	for _, t := range s.retentions() {
 		longest = max(longest, t.Keep)
 	}
 	return longest

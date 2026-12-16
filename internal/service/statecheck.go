@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/castrowithcee/qatlas-host/internal/containermetrics"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/grants"
@@ -51,6 +52,7 @@ func coreRefusals(stateDir string) []error {
 	add(formatnum.CheckFile(filepath.Join(stateDir, legacyFile), "version", legacyVersion))
 	errs = append(errs, notifier.CheckFormats(stateDir)...)
 	add(window.CheckFormat(stateDir))
+	add(containermetrics.CheckFormat(stateDir))
 	data, err := os.ReadFile(sources)
 	if err != nil {
 		// A read error is in the list already, from the check of the number above.

@@ -147,6 +147,11 @@ var entries = []Entry{
 		object([]string{"stack", "file"}, props{"stack": str(), "file": str(), "keep_running": boolean(), "check_only": boolean()})),
 	deployCmd("stack.export.finish", ClassChange, ScopeStack, "End the export of a stack: remove its dumps and, after a failure, start the stack again; only root runs it.",
 		object([]string{"stack"}, props{"stack": str(), "start": boolean(), "commit": str(), "keep_running": boolean()})),
+	deployCmd("stack.import.check", ClassRead, ScopeStack, "Report what on this host stands against the import of a stack from an archive as a source of its own, and whether its images can be had for this architecture; changes nothing.",
+		object([]string{"stack", "folder"}, props{"stack": str(), "folder": str(), "volumes": strList(), "images": strList()})),
+	deployCmd("stack.import.load", ClassChange, ScopeStack, "Pull the images of an imported stack that never ran and load the dumps that were left for its databases; only root runs it, during the import.",
+		object([]string{"stack"}, props{"stack": str(), "services": strList(), "cancel": boolean()})),
+	deployCmd("stack.import.start", ClassChange, ScopeStack, "Start the first run of an imported stack; only root runs it, during the import.", stackArg),
 	deployCmd("backup.dump.load", ClassChange, ScopeDeploy, "Load the dump a restore of a stack left in the state folder into its database "+
 		"container, which is started first when it does not run; root runs it during the restore.",
 		object([]string{"stack", "service"}, props{"stack": str(), "service": str()})),
@@ -201,6 +206,10 @@ var entries = []Entry{
 	deployCmd("container.logs", ClassRead, ScopeDeploy, "Show the output of a container or of a stack.",
 		object(nil, props{"name": str(), "stack": str(), "since": timestamp(), "until": timestamp(), "tail": integer(),
 			"cursor": timestamp()}), "container logs"),
+	deployCmd("container.metrics.settings", ClassRead, ScopeDeploy, "Show how long the hourly values of the container metrics are kept; the readings of single minutes are kept for 48 hours.", none,
+		"container metrics-settings show"),
+	deployCmd("container.metrics.set", ClassChange, ScopeDeploy, "Set how long the hourly values of the container metrics are kept, from 7 days to 1825 days. A shorter retention deletes the surplus at once.",
+		object([]string{"hour_seconds"}, props{"hour_seconds": integer()}), "container metrics-settings set"),
 	deployCmd("service.log", ClassRead, ScopeDeploy, "Show the log of the deploy service.",
 		object(nil, props{"source": str(), "since": timestamp(), "level": str(), "tail": integer(), "cursor": str()}), "service log"),
 	deployCmd("log.list", ClassRead, ScopeDeploy, "List the entries of the action log of the deploy service, newest first.",
@@ -279,12 +288,19 @@ var entries = []Entry{
 		object([]string{"token"}, props{"token": str()}), "control redeem"),
 	hostCmd("station.list", ClassRead, "List the control stations that may reach this host over SSH: id, role, fingerprint of the key and time of the latest access in the action log.", none, "control list"),
 	hostCmd("control.hosts", ClassRead, "Show the hosts this host is coupled to as a control station, with the result of the latest query: reachable or not "+
-		"(and why), version, load, and whether alerts, last backup and open updates are available (they are not yet). Needs the purpose area control; "+
+		"(and why), version, load, alerts, the last backup (off, none yet, or the time and result of the last run: ok, failed or incomplete, with a notice when it is too old) the open updates (number, security updates, restart needed, or unsupported) and the targets whose backup key is kept here or open; each reading says whether the host gave it. Needs the purpose area control; "+
 		"refresh asks the hosts now. With the area off it answers that and lists no host. key_swap_open marks a host that does not hold the current key yet.",
 		object(nil, props{"refresh": boolean()}), "control hosts"),
 	hostCmd("control.rekey", ClassChange, "Swap the key of this host as a control station: make a new key, keep it with the older keys a coupled host still holds, "+
 		"and have each coupled host take it in place of the old one. Answers the new fingerprint and, per host, swapped or the reason it stays open.",
 		none, "control rekey"),
+	hostCmd("control.backup-keys", ClassChange, "Show a person in plain text the backup keys this control station keeps of its hosts, also of one that is gone, all or those of one host. "+
+		"The command line refuses an agent.", object(nil, props{"host": str()}), "control backup-keys"),
+	hostCmd("control.group.set", ClassChange, "Put coupled hosts, named as control.hosts names them, into a group of this control station, or out of any group with an empty group. "+
+		"A group only orders the hosts here and grants nothing; it is never sent to a host.",
+		object([]string{"hosts", "group"}, props{"hosts": strList(), "group": str()}), "control group set", "control group clear"),
+	hostCmd("control.group.rename", ClassChange, "Rename a group of the hosts of this control station.",
+		object([]string{"from", "to"}, props{"from": str(), "to": str()}), "control group rename"),
 	hostCmd("control.propose", ClassPropose, "Propose one change to a host this host is coupled to as a control station with the role propose: all updates, the install of a recipe "+
 		"or the restart of a service. Exactly one of updates, recipe and restart_service; host is the name control.hosts answers. Nothing changes there until an administrator of that host applies it.",
 		object([]string{"host"}, props{"host": str(), "updates": boolean(), "recipe": str(), "restart_service": str(), "reason": str()}),
@@ -311,6 +327,9 @@ var entries = []Entry{
 		"size, new data, failed step and error text) and the snapshots that run listed (short ID, time, size, new data). Read from the files the backup unit leaves; "+
 		"never the repository, a key or a path. Switching it on, off and starting it are the host actions backup.enable, backup.disable and backup.run.",
 		none, "backup status", "backup snapshots"),
+	hostCmd("updates.read", ClassRead, "Count the open updates of the package manager of the host: whether it is supported, how many updates are open, how many of "+
+		"them are security updates, whether a restart is needed and when the package list was refreshed. Counts only, never a package name. "+
+		"The host service keeps a reading for 5 minutes; while a slow reading is in progress it answers updates-busy and the next question has the result.", none),
 	hostCmd("profile.compare", ClassRead, "Compare the wanted state of the assigned profiles with the host: per building block its layer, a status (fits, differs, needs-root, "+
 		"not-read, not-supported-yet), what differs, and the steps that would bring the host to it, each an action of the host with its arguments that a proposal can name. "+
 		"The host service compares every 15 minutes; refresh compares now. Empty without an assigned profile; never changes the host.",

@@ -39,6 +39,11 @@ func controlKeys() []kittui.Action {
 
 // controlHints are the keys of the open host view that propose; none for a host that gave this station the role read.
 func (m *Model) controlHints() []kittui.Hint {
+	return append(append(m.controlProposeHints(), m.controlGroupHints()...), m.controlKeysHints()...)
+}
+
+// controlProposeHints are the proposing keys of controlHints.
+func (m *Model) controlProposeHints() []kittui.Hint {
 	if h, ok := m.openHostEntry(); !ok || !canPropose(h) {
 		return nil
 	}
@@ -71,6 +76,12 @@ func (m *Model) openProposals() []control.StationProposal {
 
 // controlAction runs a key of the open host view; handled is false for a key it has no action for.
 func (m *Model) controlAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
+	if cmd, handled := m.controlKeysAction(id); handled {
+		return cmd, true
+	}
+	if id == actCtlGroup || id == actCtlGroupRename {
+		return m.controlGroupAction(id), true
+	}
 	h, ok := m.openHostEntry()
 	switch {
 	case id != actCtlUpdates && id != actCtlRecipe && id != actCtlService && id != actCtlWithdraw:

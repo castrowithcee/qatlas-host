@@ -32,7 +32,10 @@ func newControlRedeemCommand(program *cobracli.Program, state *notRunning, secre
 			"the token with its clock, makes its own SSH key on first use, connects to the address and SSH port of the token\n" +
 			"with the single-use key of the token, as " + control.StationUser + " or, for the role propose, " + control.StationProposeUser + ", and\n" +
 			"accepts only the host key named in the token: another key stops it before anything is sent. It then sends the\n" +
-			"public half of its own key and nothing else. Only when the other host has registered that key does it keep the\n" +
+			"public half of its own key and that of a second key for the backup keys, and nothing else. When the invitation\n" +
+			"allows it, the other host encrypts the keys of its backup targets to the second key, so that this host keeps them\n" +
+			"for the day the other host is lost; keeps_backup_keys in the result says whether it does. To change that, couple\n" +
+			"again with a new token. Only when the other host has registered the key does this host keep the\n" +
 			"pairing: address, port, host key, id, role and time, no secret. The token and the single-use key are kept\n" +
 			"nowhere and never logged. The action log of this host records the result and the id. A token works once and for\n" +
 			"a short time; for a second try, make a new token on the other host. An agent cannot run it.",
@@ -76,9 +79,15 @@ func redeem(c *cobra.Command, program *cobracli.Program, state *notRunning, secr
 		return redeemFailure(err, values[0])
 	}
 	fmt.Fprintf(c.ErrOrStderr(), "Coupled with %s port %d as the station %s.\n", res.Address, res.Port, res.ID)
+	kept := "This host keeps no backup keys of that host: its invitation does not allow it, or its version is too old for it."
+	if res.KeepsBackupKeys {
+		kept = "This host keeps the keys of the backup targets of that host."
+	}
+	fmt.Fprintln(c.ErrOrStderr(), kept)
 	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{{Name: "address", Value: res.Address},
 		{Name: "port", Value: res.Port}, {Name: "id", Value: res.ID}, {Name: "role", Value: res.Role},
-		{Name: "host_key_type", Value: res.KeyType}, {Name: "host_key_fingerprint", Value: res.Fingerprint}}})
+		{Name: "host_key_type", Value: res.KeyType}, {Name: "host_key_fingerprint", Value: res.Fingerprint},
+		{Name: "keeps_backup_keys", Value: res.KeepsBackupKeys}}})
 }
 
 const newToken = "Make a new token on the other host with 'sudo qhost control invite' and redeem it within its time."

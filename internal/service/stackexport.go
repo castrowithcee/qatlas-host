@@ -8,7 +8,6 @@ import (
 	"os"
 	"path"
 	"path/filepath"
-	"regexp"
 	"runtime"
 	"slices"
 	"strings"
@@ -20,14 +19,12 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/dbdump"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/stackarchive"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 // exportVolumes is where the system engine keeps its volumes, and the only place an export reads one from.
 const exportVolumes = "/var/lib/docker/volumes"
-
-// volumeKey is a volume key that can name a folder of the archive.
-var volumeKey = regexp.MustCompile(`^[a-zA-Z0-9_][a-zA-Z0-9._-]{0,127}$`)
 
 // exportEngine is what the export of a stack asks the container engine; the engine of the size measurement answers it.
 type exportEngine interface {
@@ -238,7 +235,7 @@ func (x *stackExport) volumes(ctx context.Context, st stacks.Stack) ([]control.S
 			return control.NewError(control.CodeInvalid, "the stack cannot be exported; nothing was stopped. The volume "+printable(v.Name)+" "+why)
 		}
 		switch {
-		case !volumeKey.MatchString(v.Key):
+		case !stackarchive.ValidVolumeKey(v.Key):
 			return nil, refuse("has a key in the compose files that cannot name a folder of the archive")
 		case !v.Exists:
 			out = append(out, control.StackExportVolume{Key: v.Key, Name: v.Name, Missing: true})

@@ -1,0 +1,71 @@
+package engine
+
+import (
+	"context"
+	"errors"
+)
+
+// ErrRanBefore refuses work that is only for a stack that never ran.
+var ErrRanBefore = errors.New("the stack ran before")
+
+// MarkStopped sets or clears the stopped mark of the named stacks without looking at the working copy. It is for a
+// source whose engine does not run yet, so that its first poll starts none of them.
+func (e *Engine) MarkStopped(names []string, on bool) error {
+	now := e.cfg.Clock.Now().UTC()
+	return e.update(func(s State) (State, error) {
+		s = normalize(s)
+		for _, n := range names {
+			cur := s.Stacks[n]
+			if cur.Stopped = nil; on {
+				cur.Stopped = &Hold{Since: now}
+			}
+			s.Stacks[n] = cur
+		}
+		return s, nil
+	})
+}
+
+// awaitsFirstRun tells whether the stack carries the stopped mark and never ran.
+func (s StackState) awaitsFirstRun() bool {
+	return s.Stopped != nil && s.Deployed == "" && s.LastRun == nil
+}
+
+// AwaitsFirstRun refuses a stack that is not stopped or ran before.
+func (e *Engine) AwaitsFirstRun(name string) error {
+	cur, _, err := e.Stack(name)
+	if err == nil && !cur.awaitsFirstRun() {
+		err = ErrRanBefore
+	}
+	return err
+}
+
+// FirstRun clears the stopped mark of a stack that never ran and starts its run as Trigger does, in one step: no poll
+// comes between the two. When the run does not start, the mark stays.
+func (e *Engine) FirstRun(ctx context.Context, name string) (RunInfo, error) {
+	if e.cfg.Deployer == nil {
+		return RunInfo{}, ErrNoDeployer
+	}
+	b, err := e.cfg.Source()
+	if err != nil {
+		return RunInfo{}, err
+	}
+	if err := e.lockCommand(ctx); err != nil {
+		return RunInfo{}, err
+	}
+	defer e.lock.Unlock()
+	st, head, err := e.runnable(ctx, b, name)
+	if err != nil {
+		return RunInfo{}, err
+	}
+	if err := e.AwaitsFirstRun(name); err != nil {
+		return RunInfo{}, err
+	}
+	if err := e.MarkStopped([]string{name}, false); err != nil {
+		return RunInfo{}, err
+	}
+	info, err := e.start(b, st, head, TriggerManual, nil)
+	if err != nil {
+		return info, errors.Join(err, e.MarkStopped([]string{name}, true))
+	}
+	return info, nil
+}

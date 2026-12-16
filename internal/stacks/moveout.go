@@ -46,6 +46,12 @@ type scanner struct {
 	s                                                       Stack
 	outside, outFiles, insideAbs, anon, unresolved, skipped map[string]bool
 	vols                                                    map[string]*volState
+	// outsideOf tells whether the source of a bind mount or a file lies outside the stack folder, see outsideDir.
+	outsideOf func(src string) (string, bool)
+	// document, when set, replaces a compose file before it is scanned and may refuse it. visit, when set, sees every
+	// service of it.
+	document func(doc map[string]any, more bool) (map[string]any, error)
+	visit    func(svc string, def map[string]any)
 }
 
 // volState is a top-level volume as the compose files merge it: a later file overrides what it sets.
@@ -57,19 +63,37 @@ type volState struct {
 
 // ScanMove reads the volumes, the bind mounts and the files of the compose files of s. A path with an unset
 // variable is reported in Unresolved and never guessed.
-func ScanMove(s Stack) MoveScan {
-	sc := &scanner{s: s, vols: map[string]*volState{}}
+func ScanMove(s Stack) MoveScan { return newScanner(s).scan() }
+
+func newScanner(s Stack) *scanner {
+	sc := &scanner{s: s, vols: map[string]*volState{}, outsideOf: func(src string) (string, bool) { return outsideDir(s.Dir, src) }}
 	for _, m := range []*map[string]bool{&sc.outside, &sc.outFiles, &sc.insideAbs, &sc.anon, &sc.unresolved, &sc.skipped} {
 		*m = map[string]bool{}
 	}
+	return sc
+}
+
+func (sc *scanner) read(file string) (map[string]any, error) {
+	data, err := readBounded(sc.s.Dir, file)
+	if err != nil {
+		return nil, err
+	}
+	var doc, next map[string]any
+	dec := yaml.NewDecoder(bytes.NewReader(data))
+	if err := dec.Decode(&doc); err != nil && !errors.Is(err, io.EOF) {
+		return nil, err
+	}
+	if sc.document == nil {
+		return doc, nil
+	}
+	return sc.document(doc, !errors.Is(dec.Decode(&next), io.EOF))
+}
+
+func (sc *scanner) scan() MoveScan {
 	var res MoveScan
-	for _, f := range s.ComposeFiles {
-		var doc map[string]any
-		data, err := readBounded(s.Dir, f)
-		if err == nil {
-			err = yaml.NewDecoder(bytes.NewReader(data)).Decode(&doc)
-		}
-		if err != nil && !errors.Is(err, io.EOF) {
+	for _, f := range sc.s.ComposeFiles {
+		doc, err := sc.read(f)
+		if err != nil {
 			res.Unreadable = append(res.Unreadable, f)
 			continue
 		}
@@ -77,6 +101,9 @@ func ScanMove(s Stack) MoveScan {
 		sc.topFiles(doc)
 		for svc, def := range asMap(doc["services"]) {
 			sc.service(svc, asMap(def))
+			if sc.visit != nil {
+				sc.visit(svc, asMap(def))
+			}
 		}
 	}
 	ext := map[string]bool{}
@@ -152,7 +179,7 @@ func (sc *scanner) volumeOpts(key string, opts map[string]any) {
 		return
 	}
 	if filepath.IsAbs(src) {
-		if _, out := outsideDir(sc.s.Dir, src); out {
+		if _, out := sc.outsideOf(src); out {
 			sc.outside[item] = true
 		}
 	}
@@ -239,7 +266,7 @@ func (sc *scanner) file(where, raw string) {
 		sc.unresolved[fmt.Sprintf("%s: $%s", where, missing)] = true
 		return
 	}
-	if p, out := outsideDir(sc.s.Dir, src); out {
+	if p, out := sc.outsideOf(src); out {
 		if strings.Contains(raw, "$") {
 			p = raw // a value of .env never shows
 		}
@@ -287,7 +314,7 @@ func (sc *scanner) volume(svc string, v any) {
 	if typ != "bind" && (typ != "" || !strings.HasPrefix(src, ".") && !strings.HasPrefix(src, "/") && !strings.HasPrefix(src, "~")) {
 		return
 	}
-	p, out := outsideDir(sc.s.Dir, src)
+	p, out := sc.outsideOf(src)
 	switch {
 	case out:
 	case filepath.IsAbs(src):

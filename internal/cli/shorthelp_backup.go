@@ -16,7 +16,7 @@ var backupShortHelp = map[string]string{
 Example:
   qhost backup target list`,
 
-	"backup target": `list reads the targets without sudo for an administrator in the group qhost. add, check, show-key and remove run as root.
+	"backup target": `list reads the targets without sudo for an administrator in the group qhost. add, check, show-key, keep-keys and remove run as root.
 
 - Each change first shows the sentence and the exact commands and changes nothing without --confirm (exit code 2).
 - Each run is a journal entry and reaches the action log, never with the key or the access.
@@ -37,6 +37,7 @@ Example:
 - A secret is never an argument: --ssh-key-file names the private key of sftp with auth=key, passwords and S3 keys are asked for at the terminal.
 - It shows a new key once; type its last group to confirm that you saved it, or nothing is set up.
 - It encrypts the key and the access, runs restic init and adds the target to the list.
+- The key is also encrypted for each control station that keeps the backup keys of this host; the sentence names them.
 
 Example:
   sudo qhost backup target add disk local path=/srv/backup --confirm`,
@@ -55,9 +56,20 @@ Example:
 Example:
   sudo qhost backup target show-key offsite --confirm`,
 
+	"backup target keep-keys": `keep-keys encrypts the key of every target for every control station that keeps the backup keys of this host, so that only that station reads it.
+
+- Run it once after coupling a station to a host that has targets already; a target set up later is covered by itself.
+- The station fetches the keys and shows them with 'sudo qhost control backup-keys' when this host is lost.
+- A copy for a station that no longer keeps the keys is removed. For a station coupled without keeping them, remove it and invite it again.
+- No key is shown or logged. An agent cannot run it.
+
+Example:
+  sudo qhost backup target keep-keys --confirm`,
+
 	"backup target remove": `remove deletes the encrypted key and access of a target and takes it off the list.
 
 - The repository at the target stays; only the key you saved opens it. It cannot be undone.
+- The copies of the key for control stations go too; a station that fetched the key keeps it.
 
 Example:
   sudo qhost backup target remove offsite --confirm`,

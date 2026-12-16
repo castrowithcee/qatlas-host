@@ -902,6 +902,9 @@ type SourceAddArgs struct {
 	Fingerprint  string   `json:"fingerprint,omitempty"`
 	ExpectState  string   `json:"expect_state,omitempty"`
 	ExpectCommit string   `json:"expect_commit,omitempty"`
+	// Stopped gives every stack of the folder the mark of a stop before the first poll of the source, so nothing
+	// starts until somebody starts it. It needs a folder without an address.
+	Stopped bool `json:"stopped,omitempty"`
 }
 
 // SourceAddResult answers SourceAddCommand.

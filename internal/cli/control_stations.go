@@ -22,8 +22,9 @@ func newControlListCommand(program *cobracli.Program, state *notRunning) *cobra.
 		Short: "List the control stations with the fingerprint of their key and their latest request",
 		Long: "Lists each control station that has a line in a key file of the accounts " + control.StationUser + " (role read) and\n" +
 			control.StationProposeUser + " (role propose): its id, its role, the SHA256 fingerprint of its key and the time of its\n" +
-			"latest request, the newest entry of the action log that names the station, or " + neverAccessed + " when the log holds none. The\n" +
-			"key itself is never shown. Lines that somebody wrote by hand in another form are not stations and are not\n" +
+			"latest request, the newest entry of the action log that names the station, or " + neverAccessed + " when the log holds none.\n" +
+			"keeps_backup_keys says whether it keeps the keys of the backup targets of this host, which the invitation decided;\n" +
+			"to change that, remove the station and invite it again. The key itself is never shown. Lines that somebody wrote by hand in another form are not stations and are not\n" +
 			"listed. The host service answers it; an administrator in the group qhost needs no sudo.",
 		Args:    cobra.NoArgs,
 		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
@@ -32,13 +33,14 @@ func newControlListCommand(program *cobracli.Program, state *notRunning) *cobra.
 			if err := hostCall(c, state, control.StationListCommand, nil, &res); err != nil {
 				return err
 			}
-			out := output.Collection{Columns: []string{"id", "role", "fingerprint", "last_access"}}
+			out := output.Collection{Columns: []string{"id", "role", "fingerprint", "last_access", "keeps_backup_keys"}}
 			for _, s := range res.Stations {
 				last := neverAccessed
 				if s.LastAccess != nil {
 					last = s.LastAccess.UTC().Format(time.RFC3339)
 				}
-				out.Rows = append(out.Rows, output.Row{"id": s.ID, "role": s.Role, "fingerprint": s.Fingerprint, "last_access": last})
+				out.Rows = append(out.Rows, output.Row{"id": s.ID, "role": s.Role, "fingerprint": s.Fingerprint, "last_access": last,
+					"keeps_backup_keys": s.KeepsBackupKeys})
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), out)
 		},

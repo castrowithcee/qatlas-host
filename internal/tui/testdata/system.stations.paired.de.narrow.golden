@@ -5,19 +5,19 @@
        [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
   KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS            LETZTER ZUGRIFF    
   ──────────────────────────────────────────────────────────────────────────────
-> office   lesen     SHA256:AbCdEf0123456789AbCdEf01234567…  2026-10-28 09:30:00
-  lab   ╔═ Host ═══════════════════════════════════════════════════════╗        
-        ║ Gekoppelt mit 203.0.113.7, Port 22                           ║        
+> office╔═ Host ═══════════════════════════════════════════════════════╗09:30:00
+  lab   ║ Gekoppelt mit 203.0.113.7, Port 22                           ║        
         ║                                                              ║        
         ║ Der andere Host kennt diesen als Leitstelle office mit der   ║        
         ║ Rolle read.                                                  ║        
         ║ Geprüfter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo    ║        
+        ║ Dieser Host verwahrt keine Backup-Schlüssel des anderen      ║        
+        ║ Hosts.                                                       ║        
         ║ Das Token gilt nicht mehr.                                   ║        
         ║                                                              ║        
         ║ [ enter schließen ]                                          ║        
         ║ n/esc/enter schließen                                        ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
                                                                                 
                                                                                 
                                                                                 

@@ -30,6 +30,9 @@ type Stats struct {
 	// which the cgroup had to wait, ThrottledMicros the time it waited.
 	CPUQuota                            bool
 	Periods, Throttled, ThrottledMicros int64
+	// CPUMicros is the CPU time used in total. MemoryNoCache is Memory without the inactive page cache, as
+	// "docker stats" shows it. CPULimitMilli is the CPU limit in thousandths of a core, 0 without a limit.
+	CPUMicros, MemoryNoCache, CPULimitMilli int64
 }
 
 // Reader reads below Root, the root of the file system; empty means "/".
@@ -129,9 +132,14 @@ func (r Reader) stats(dir string) (Stats, error) {
 	s.Memory, s.MemoryMax = number(get("memory.current")), number(get("memory.max"))
 	mem := keyed(get("memory.events"))
 	s.OOM, s.OOMKill, s.High = mem["oom"], mem["oom_kill"], mem["high"]
-	quota, _, _ := strings.Cut(get("cpu.max"), " ")
+	quota, period, _ := strings.Cut(get("cpu.max"), " ")
 	s.CPUQuota = number(quota) > 0
+	if p := number(period); s.CPUQuota && p > 0 {
+		s.CPULimitMilli = number(quota) * 1000 / p
+	}
 	cpu := keyed(get("cpu.stat"))
+	s.CPUMicros = cpu["usage_usec"]
+	s.MemoryNoCache = max(s.Memory-keyed(get("memory.stat"))["inactive_file"], 0)
 	s.Periods, s.Throttled, s.ThrottledMicros = cpu["nr_periods"], cpu["nr_throttled"], cpu["throttled_usec"]
 	if !found {
 		return Stats{}, errors.New("the cgroup of the container cannot be read")
