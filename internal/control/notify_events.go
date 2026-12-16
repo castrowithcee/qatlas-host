@@ -10,6 +10,8 @@ const (
 	NotifyEventPatchAvailable = "patch-available"
 	// NotifyEventResourceLimitNear is a container that stayed near a limit of memory, processes or CPU.
 	NotifyEventResourceLimitNear = "resource-limit-near"
+	// NotifyEventRecurringFailure is a container that fails again and again at the same time of day.
+	NotifyEventRecurringFailure = "recurring-failure"
 	// NotifyEventRebootRequired is the host asking for a restart that finishes its updates.
 	NotifyEventRebootRequired = "reboot-required"
 	// NotifyEventChangeTakenBack is a change of the host that was taken back after its deadline.

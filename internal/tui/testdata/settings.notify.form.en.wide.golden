@@ -13,7 +13,7 @@
          ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Events ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed  [ ] recovered       ║
          ║  [ ] recovery-failed  [ ] update-available  [ ] patch-available  [ ] not-ready  [ ] ready  [ ] check-failed ║
-         ║  [ ] resource-limit-near                                                                                    ║
+         ║  [ ] resource-limit-near  [ ] recurring-failure                                                             ║
          ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
          space ticks; none ticked means all                                                                             
                                                                                                                         

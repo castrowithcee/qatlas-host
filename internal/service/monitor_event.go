@@ -20,6 +20,9 @@ type MonitorEvent struct {
 	Recovered bool
 	// Restarted is set on a recovery that followed a repair attempt.
 	Restarted bool
+	// RepairHalted is set on a failure and on a recovery while the repair of the stack is halted: qhost makes no
+	// restart, and a person was told so.
+	RepairHalted bool
 	// Halted is set when the repair attempts did not end the failure; Attempts is how many were made.
 	Halted   bool
 	Attempts int

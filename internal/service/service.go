@@ -320,16 +320,18 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return err
 	}
 	grantSvc.containerStack, upd.grants, upd.changelog.waits.now, containers.history = containers.ownStack, grantSvc, grantNow, metrics.history
+	eng.history.Store(metrics.history)
 	projects, _ := cfg.Deployer.(projectRunner)
 	if err := errors.Join(registerInspectCommands(registry, repo, dock, projects, log, hooks), registerRemoveCommands(registry, eng, cfg, containers, grantStore, metrics.store)); err != nil {
 		return err
 	}
+	bundler := newFailureBundler(metrics.history, notifier.monitorEvent, notifier.recurring, log)
 	mon := newContainerMonitor(monitorConfig{
 		Docker: dock, Engine: eng, Clock: cfg.Clock, Interval: cfg.MonitorInterval, RepairDelays: cfg.RepairDelays, UnhealthyAfter: cfg.UnhealthyAfter, Log: log, Changed: eng.changes.Bump,
-		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) }, HTTPChecks: eng.httpChecks, Rootless: rootlessEngine(cfg.Engine), Diagnose: failureDiagnosis(cfg.Deployer, eng, book), History: metrics.history,
+		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) }, HTTPChecks: eng.httpChecks, Rootless: rootlessEngine(cfg.Engine), Diagnose: failureDiagnosis(cfg.Deployer, eng, book), History: metrics.history, Bundler: bundler,
 		Hook: func(ev MonitorEvent) {
 			logMonitorEvent(log, ev)
-			notifier.monitorEvent(ev)
+			bundler.event(ev)
 			if cfg.OnMonitorEvent != nil {
 				cfg.OnMonitorEvent(ev)
 			}

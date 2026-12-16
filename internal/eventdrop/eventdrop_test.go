@@ -134,6 +134,27 @@ func TestAnEventOfFormat2IsRead(t *testing.T) {
 	}
 }
 
+func TestAnEventOfFormat3IsRead(t *testing.T) {
+	ev, err := Decode("event.json", []byte(`{"schema":3,"type":"resource-limit-near","stack":"web","container":"web-app-1","resource":"memory","limit":{"peak":9,"limit":10,"percent":90,"suggested":20,"compose":"mem_limit: 20"}}`))
+	if err != nil || ev.Limit == nil || ev.Recurring != nil {
+		t.Fatalf("event = %+v, %v", ev, err)
+	}
+}
+
+func TestARecurringFailureEventKeepsItsFailures(t *testing.T) {
+	dir := t.TempDir()
+	in := notifier.Event{Type: notifier.EventRecurringFailure, Stack: "web", Container: "web-app-1",
+		Recurring: &notifier.RecurringInfo{Usual: "03:00", Summary: true, More: 2, Failures: []notifier.RecurringTime{{At: "2030-01-02 03:00"}, {At: "2030-01-03 14:00", Other: true}}}}
+	if err := Write(dir, in, nil); err != nil {
+		t.Fatal(err)
+	}
+	name, data := readOnly(t, dir)
+	out, err := Decode(name, data)
+	if err != nil || !reflect.DeepEqual(out.Recurring, in.Recurring) || out.Container != in.Container {
+		t.Fatalf("event = %+v, %v", out, err)
+	}
+}
+
 func TestAResourceLimitNearEventKeepsItsResourceAndLimit(t *testing.T) {
 	dir := t.TempDir()
 	in := notifier.Event{Type: notifier.EventResourceLimitNear, Stack: "web", Container: "web-app-1", Resource: "memory",

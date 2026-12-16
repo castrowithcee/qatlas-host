@@ -287,7 +287,7 @@ func (m *Model) summaryLines(r stackRow, width int) []string {
 	if failedVersions != "" {
 		labelWidth = max(labelWidth, lipgloss.Width(failedLabel))
 	}
-	windowLabel := m.windowLabel(r, &labelWidth)
+	windowLabel, recurring := m.windowLabel(r, &labelWidth), m.recurringOf(r.engine, r.name, &labelWidth)
 	row := func(label string, style kittui.TextStyle, value string) string {
 		return "  " + m.styles.Render(kittui.StyleHint, kittui.Pad(label, labelWidth)) + "  " +
 			m.styles.Render(style, m.styles.Truncate(kittui.Escape(value), max(width-labelWidth-4, 1)))
@@ -300,6 +300,7 @@ func (m *Model) summaryLines(r stackRow, width int) []string {
 		out = append(out, row(failLabel, kittui.StyleFail, m.failureText(*failure)))
 		out = append(out, m.failureCauseLines(*failure, row)...)
 	}
+	out = append(out, m.recurringLines(recurring, row)...)
 	if repair != nil {
 		style, text := m.repairText(*repair)
 		out = append(out, row(repairLabel, style, text))

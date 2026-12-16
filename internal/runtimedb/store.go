@@ -29,7 +29,7 @@ const File = "runtime.db"
 var migrationFiles embed.FS
 
 // schemaVersion is the number of embedded migrations and so the format number of the file.
-const schemaVersion = 4
+const schemaVersion = 5
 
 // Table is the retention of one table: rows whose time column is older than Keep are deleted. The time column
 // holds UTC unix seconds.

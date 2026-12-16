@@ -330,6 +330,8 @@ type StackStatus struct {
 	Stopped *HoldInfo `json:"stopped,omitempty"`
 	// Failure is the container failure the monitoring found; it is cleared when the monitoring finds it recovered.
 	Failure *FailureInfo `json:"failure,omitempty"`
+	// Recurring are the containers that fail again and again at the same time of day.
+	Recurring []RecurringFailure `json:"recurring,omitempty"`
 	// NotReady is set while the stack's HTTP check does not pass; Since is when that began. Nothing of the answer.
 	NotReady *HoldInfo `json:"not_ready,omitempty"`
 	// Repair is the state of the automatic repair of a failure; nil when there is none.
@@ -343,6 +345,14 @@ type StackStatus struct {
 	Images []FingerprintInfo `json:"images,omitempty"`
 	// Window is the result of the last maintenance window for the stack; nil until one gave it a result.
 	Window *WindowResultInfo `json:"window,omitempty"`
+}
+
+// RecurringFailure is a container that failed on at least three days of a week at the same time of day, within 30
+// minutes. Usual is the time of one of these failures, Failures are all of the last seven days, the oldest first.
+type RecurringFailure struct {
+	Container string      `json:"container"`
+	Usual     time.Time   `json:"usual"`
+	Failures  []time.Time `json:"failures"`
 }
 
 // WindowResultInfo is what the last maintenance window did with a stack. Result is updated, nothing-to-do,

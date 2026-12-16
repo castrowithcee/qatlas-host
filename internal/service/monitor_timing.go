@@ -24,3 +24,8 @@ func (c *monitorConfig) fillTimingDefaults() {
 		c.UnhealthyAfter = defaultUnhealthyAfter
 	}
 }
+
+type realMonitorClock struct{}
+
+func (realMonitorClock) Now() time.Time                         { return time.Now() }
+func (realMonitorClock) After(d time.Duration) <-chan time.Time { return time.After(d) }

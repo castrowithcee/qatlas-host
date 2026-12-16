@@ -14,10 +14,10 @@
              ║  [ ] patch-available  [ ] not-ready     ║
              ║  [ ] ready  [ ] check-failed            ║
              ║  [ ] resource-limit-near (Container nah ║
+             ║  [ ] recurring-failure (wiederkehrend)  ║
              ╚═════════════════════════════════════════╝
              Leertaste hakt an; nichts angehakt heißt   
              alle                                       
-                                                        
                                                         
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     

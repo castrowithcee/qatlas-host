@@ -346,6 +346,45 @@ func TestDatabaseOfTheThirdFormatIsMigrated(t *testing.T) {
 	}
 }
 
+// A file of the fourth format has the failures. The migration adds the table of the patterns and keeps what the file
+// holds.
+func TestDatabaseOfTheFourthFormatIsMigrated(t *testing.T) {
+	path := filepath.Join(t.TempDir(), File)
+	old := fstest.MapFS{}
+	for _, n := range []string{"0001_runtime.sql", "0002_container_metrics.sql", "0003_limit_notices.sql", "0004_container_failures.sql"} {
+		b, err := fs.ReadFile(migrationFiles, "migrations/"+n)
+		if err != nil {
+			t.Fatal(err)
+		}
+		old[n] = &fstest.MapFile{Data: b}
+	}
+	kit, err := sqlite.Open(path, sqlite.Options{Migrations: old, Label: "runtime"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := kit.SQL().Exec(`INSERT INTO container_failures VALUES (3600, 's', 'c')`); err != nil {
+		t.Fatal(err)
+	}
+	if err := kit.Close(); err != nil {
+		t.Fatal(err)
+	}
+	s, err := Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	var version, failures, rows int
+	if err := s.db.QueryRow("SELECT MAX(version) FROM schema_migrations").Scan(&version); err != nil || version != schemaVersion {
+		t.Fatalf("version = %d, %v", version, err)
+	}
+	if err := s.db.QueryRow("SELECT count(*) FROM container_failures").Scan(&failures); err != nil || failures != 1 {
+		t.Fatalf("failures = %d, %v", failures, err)
+	}
+	if err := s.db.QueryRow("SELECT count(*) FROM container_patterns").Scan(&rows); err != nil || rows != 0 {
+		t.Fatalf("rows = %d, %v", rows, err)
+	}
+}
+
 func TestRetentionOfATableChangesWhileTheStoreRuns(t *testing.T) {
 	s, _ := openProbe(t)
 	now := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
