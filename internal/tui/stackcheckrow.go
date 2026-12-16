@@ -37,6 +37,9 @@ func (r *stackRow) addCheck(rep control.StackReport) {
 		case severityHint:
 		default:
 			r.warnings++
+			if f.Rule == ruleLimitNear {
+				r.limitNear++
+			}
 		}
 	}
 }

@@ -21,7 +21,7 @@ func TestRemoveTakesTheContainerMetricsOfTheStack(t *testing.T) {
 	defer rt.Close()
 	store := containermetrics.New(rt)
 	at := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
-	if err := store.Write(context.Background(), at, []containermetrics.Sample{
+	if _, err := store.Write(context.Background(), at, []containermetrics.Sample{
 		{Stack: "shop", Container: "shop-web-1", ID: "aaaa", Stats: cgroup.Stats{Pids: 1}},
 		{Stack: "blog", Container: "blog-app-1", ID: "bbbb", Stats: cgroup.Stats{Pids: 1}}}); err != nil {
 		t.Fatal(err)

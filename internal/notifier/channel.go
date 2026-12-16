@@ -117,7 +117,7 @@ const (
 
 // AllEvents lists every event in the order settings and answers show them.
 var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRollbackFailed, EventContainerFailed, EventRecovered,
-	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed}
+	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed, EventResourceLimitNear}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
 var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,

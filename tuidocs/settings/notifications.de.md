@@ -21,6 +21,7 @@ Dieser Reiter listet die Benachrichtigungskanäle mit Name, Typ, Ereignissen und
 - Ein Kanal vom Typ slack, telegram oder smtp sammelt alle übrigen Ereignisse. Ab dem ersten wartet er 5 Minuten, für alle Kanäle gleich, und sendet dann, was eingegangen ist, als eine Nachricht mit einer Tabelle aus Gegenstand, Zustand und Zeit (UTC).
 - Was sich in diesen 5 Minuten erledigt, fällt aus der Tabelle. Ein Container, der ausfällt und wieder läuft, oder ein Stack, der nicht bereit war und wieder bereit ist, ist am Ende keine Meldung wert, die Nachricht zählt nur, wie viele Ereignisse wegfielen. Bleibt nichts übrig, geht keine Nachricht raus.
 - Die Ereignisse eines Laufs, etwa ausgerollt oder Lauf fehlgeschlagen, bleiben immer in der Tabelle.
+- resource-limit-near wird wie die übrigen gesammelt: Ein Container lag 10 Minuten lang bei 80% eines Limits oder darüber, oder das Limit seiner Prozesse hat einen Prozess abgewiesen. Es kommt einmal je Container, Ressource und Limit, solange die Lage andauert, auch über einen Neustart des Deploy-Dienstes hinweg, mit der Spitze, dem Limit und einem vorgeschlagenen Limit für die Compose-Datei. Ein Container ohne Limit schickt nichts.
 - Sofortige Ereignisse fügen Ereignisse hinzu, die dieser Kanal sofort bekommt, damit du nicht 5 Minuten darauf wartest. Gesammelte Ereignisse liegen nur im Arbeitsspeicher: Hält der Deploy-Dienst an, sendet er sie vorher.
 
 Die geheimen Teile eines Kanals sind verborgen und werden nie wieder angezeigt.

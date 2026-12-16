@@ -32,7 +32,7 @@ func seedMetrics(t *testing.T, h *harness) {
 		web := cgroup.Stats{MemoryNoCache: mem[0], Pids: 5, MemoryMax: 1000, PidsMax: 10, CPULimitMilli: 500, OOM: int64(i), OOMKill: int64(i / 2),
 			CPUMicros: int64(i) * 12_000_000, Periods: int64(i * 100), Throttled: int64(i * 25)}
 		old := cgroup.Stats{MemoryNoCache: mem[1], Pids: 1, CPUMicros: int64(i) * 6_000_000}
-		err := s.Write(context.Background(), start.Add(time.Duration(i)*time.Minute), []containermetrics.Sample{
+		_, err := s.Write(context.Background(), start.Add(time.Duration(i)*time.Minute), []containermetrics.Sample{
 			{Stack: "plain-stack", Container: "plain-stack-web-1", Service: "web", ID: "a", Stats: web},
 			{Stack: "plain-stack", Container: "plain-stack-old-1", Service: "old", ID: "b", Stats: old}})
 		if err != nil {

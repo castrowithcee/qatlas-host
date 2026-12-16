@@ -22,6 +22,8 @@ func laterMessage(ev Event) (string, []string) {
 		return securityFindingMessage(ev)
 	case EventSecurityReport:
 		return securityReportMessage(ev)
+	case EventResourceLimitNear:
+		return limitMessage(ev)
 	case EventBackupFailed, EventBackupDone, EventBackupCheckFailed:
 		return backupMessage(ev)
 	case EventCheckFailed:

@@ -28,10 +28,16 @@ const limitsFresh = time.Minute
 
 // assess returns the assessment of every running container of the instance, at most limitsFresh old.
 func (s *limitsService) assess(ctx context.Context) ([]containermetrics.ContainerLimits, error) {
+	return s.assessWith(ctx, false)
+}
+
+// assessWith is assess; with fresh it calculates again whatever the age of the last one, as the warning does
+// after a refused process.
+func (s *limitsService) assessWith(ctx context.Context, fresh bool) ([]containermetrics.ContainerLimits, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	now := s.now().UTC()
-	if age := now.Sub(s.at); !s.at.IsZero() && age >= 0 && age < limitsFresh {
+	if age := now.Sub(s.at); !fresh && !s.at.IsZero() && age >= 0 && age < limitsFresh {
 		return s.last, nil
 	}
 	list, err := s.store.Limits(ctx, now)

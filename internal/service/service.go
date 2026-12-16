@@ -341,7 +341,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		eng.run(ctx)
 	}()
 	defer func() { <-engineDone }()
-	sampler := metrics.sampler(dock, cfg.Clock, func() map[string]string { return repo.stackDirs(log, nil) }, log)
+	sampler := metrics.sampler(dock, cfg.Clock, func() map[string]string { return repo.stackDirs(log, nil) }, notifier.limitNear, log)
 	defer backgrounds(ctx, mon.run, cfg.Sizes.Run, win.sched.Run, sampler.run)()
 	if cfg.pollHook != nil {
 		cfg.pollHook(poll)

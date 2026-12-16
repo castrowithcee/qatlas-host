@@ -5,9 +5,6 @@
   Benachrichtigungskanal anlegen                        
                                                         
   …                                                     
-             ╭─────────────────────────────────────────╮
-  Typ        │ webhook                               ▾ │
-             ╰─────────────────────────────────────────╯
              ╔═════════════════════════════════════════╗
 > Ereignisse ║ >[x] succeeded  [ ] failed              ║
              ║  [ ] rolled-back  [ ] rollback-failed   ║
@@ -16,9 +13,12 @@
              ║  [ ] update-available                   ║
              ║  [ ] patch-available  [ ] not-ready     ║
              ║  [ ] ready  [ ] check-failed            ║
+             ║  [ ] resource-limit-near (Container nah ║
              ╚═════════════════════════════════════════╝
              Leertaste hakt an; nichts angehakt heißt   
              alle                                       
+                                                        
+                                                        
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     
 space Umschalten  F2 Speichern  ? Hilfe  k Aktionen     

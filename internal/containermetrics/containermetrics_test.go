@@ -30,7 +30,7 @@ func sample(id string, st cgroup.Stats) Sample {
 
 func write(t *testing.T, s *Store, at time.Time, m ...Sample) {
 	t.Helper()
-	if err := s.Write(context.Background(), at, m); err != nil {
+	if _, err := s.Write(context.Background(), at, m); err != nil {
 		t.Fatal(err)
 	}
 }

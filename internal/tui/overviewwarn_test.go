@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -61,5 +62,41 @@ func TestEnterOnAWarningOpensTheStackDetail(t *testing.T) {
 	send(m, "enter")
 	if m.area != areaDetail || m.rows[m.chosen].name != "demo-stack" {
 		t.Fatalf("area %s, detail of %s", m.area, m.rows[m.chosen].name)
+	}
+}
+
+// A container near a limit is named in the overview; a stack with another warning besides keeps the general word,
+// and a container without a limit, a hint, is not in the overview at all.
+func TestAContainerNearALimitIsNamedInTheOverviewAndOneWithoutALimitIsNot(t *testing.T) {
+	for _, lang := range []i18n.Lang{i18n.English, i18n.German} {
+		m := overviewModel(t, lang, wideWidth, overviewRows)
+		var s snapshot
+		s.check = control.StacksCheckResult{Stacks: []control.StackReport{
+			{Stack: "near", Findings: []control.CheckFinding{{Stack: "near", Rule: ruleLimitNear, Severity: "warning", Cause: "container near-web-1: memory reached 900 MiB of its limit", Fix: "Raise the limit: set mem_limit: 2g in the compose file."}}},
+			{Stack: "mixed", Findings: []control.CheckFinding{{Stack: "mixed", Rule: ruleLimitNear, Severity: "warning"}, {Stack: "mixed", Rule: "x", Severity: "warning"}}},
+			{Stack: "free", Findings: []control.CheckFinding{{Stack: "free", Rule: "resource-limit-missing", Severity: "hint"}}},
+		}}
+		hints := m.deployHints(buildRows(s))
+		if len(hints) != 2 {
+			t.Fatalf("%v: hints %+v", lang, hints)
+		}
+		for _, h := range hints {
+			generic := m.text.Lookup(textOvReasonWarnings)
+			named := m.text.Lookup(textOvReasonLimitNear)
+			if want := map[string]string{"near": named, "mixed": generic}[h.stack.name]; !strings.HasSuffix(h.word, want) {
+				t.Errorf("%v: %s: word %q, want %q", lang, h.stack.name, h.word, want)
+			}
+		}
+	}
+}
+
+func TestStackDetailShowsTheFindingNearALimitWithItsSuggestion(t *testing.T) {
+	b := demoBackend()
+	b.check.Stacks[2].Findings = append(b.check.Stacks[2].Findings, control.CheckFinding{Stack: "wiki", Rule: ruleLimitNear, Severity: "warning",
+		Cause: "container wiki-app-1: memory reached 900 MiB of its limit of 1000 MiB (90%)", Fix: "Raise the limit: set mem_limit: 2g in the compose file."})
+	m := newTestModel(t, i18n.English, b, wideWidth, 90)
+	send(m, "/", "w", "i", "k", "enter", "enter")
+	if screen := m.render(); !strings.Contains(screen, "resource-limit-near") || !strings.Contains(screen, "set mem_limit: 2g") {
+		t.Fatalf("no finding or suggestion:\n%s", screen)
 	}
 }

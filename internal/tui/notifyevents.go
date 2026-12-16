@@ -17,7 +17,7 @@ var notifyEvents = []struct {
 	{control.NotifyEventRecoveryFailed, textEventRecoveryFailed}, {control.NotifyEventUpdateAvailable, textEventUpdateAvailable},
 	{control.NotifyEventPatchAvailable, textEventPatchAvailable},
 	{control.NotifyEventNotReady, textEventNotReady}, {control.NotifyEventReady, textEventReady},
-	{control.NotifyEventCheckFailed, textEventCheckFailed},
+	{control.NotifyEventCheckFailed, textEventCheckFailed}, {control.NotifyEventResourceLimitNear, textEventLimitNear},
 	{control.NotifyEventRebootRequired, textEventRebootRequired},
 	{control.NotifyEventChangeTakenBack, textEventChangeTakenBack},
 	{control.NotifyEventOOMKilled, textEventOOMKilled}, {control.NotifyEventServiceFailed, textEventServiceFailed},

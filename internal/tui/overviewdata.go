@@ -57,6 +57,8 @@ func stackAttention(r stackRow) (kittui.TextID, bool) {
 // changes or a last run that did not become ready; false when it has none.
 func stackWarning(r stackRow) (kittui.TextID, bool) {
 	switch {
+	case r.limitNear > 0 && r.limitNear == r.warnings:
+		return textOvReasonLimitNear, true
 	case r.warnings > 0:
 		return textOvReasonWarnings, true
 	case len(r.blocked) > 0:

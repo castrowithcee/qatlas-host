@@ -27,7 +27,7 @@ func seedLimits(t *testing.T) *limitsService {
 	s := containermetrics.New(rt)
 	const mib = 1 << 20
 	for i := 14; i >= 0; i-- {
-		err := s.Write(context.Background(), limitsNow.Add(-time.Duration(i)*time.Minute), []containermetrics.Sample{
+		_, err := s.Write(context.Background(), limitsNow.Add(-time.Duration(i)*time.Minute), []containermetrics.Sample{
 			{Stack: "shop", Container: "shop-web-1", Service: "web", ID: "a", Stats: cgroup.Stats{MemoryNoCache: 900 * mib, MemoryMax: 1000 * mib, Pids: 20}},
 			{Stack: "shop", Container: "shop-db-1", Service: "db", ID: "b", Stats: cgroup.Stats{MemoryNoCache: 10 * mib, MemoryMax: 1000 * mib, Pids: 2, PidsMax: 100}}})
 		if err != nil {

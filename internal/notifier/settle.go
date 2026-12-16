@@ -30,7 +30,7 @@ func subjectOf(ev Event) Subject {
 			return Subject{Area: "security", Name: ev.Issue.Subject}
 		}
 		return Subject{Area: "security", Name: "finding"}
-	case EventContainerFailed, EventRecovered, EventRecoveryFailed:
+	case EventContainerFailed, EventRecovered, EventRecoveryFailed, EventResourceLimitNear:
 		return Subject{Area: strings.ToLower(noun(ev.Kind)), Name: strings.TrimPrefix(ev.Container+" of stack "+originStack(ev), " ")}
 	}
 	return Subject{Area: "stack", Name: originStack(ev)}
