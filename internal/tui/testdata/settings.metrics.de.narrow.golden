@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+2 Sicherheit Backups Überwachung Software Netzwerk Deployment[Plattform]    
+  (Allgemein)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile           
+────────────────────────────────────────────────────────────────────────────────
+  …                                                                             
+                             ╭─────────────────────────────────────────────────╮
+  Stunden behalten           │ 365d                                            │
+                             ╰─────────────────────────────────────────────────╯
+                             ╔═════════════════════════════════════════════════╗
+> Container-Metriken         ║ 90d_                                            ║
+  behalten                   ║                                                 ║
+                             ╚═════════════════════════════════════════════════╝
+                             Stundenwerte von CPU, Speicher und Prozessen je    
+                             Container, 7d bis 1825d, etwa 90d; Minutenwerte    
+                             bleiben immer 48 Stunden                           
+                             ╭─────────────────────────────────────────────────╮
+  Auf neue Versionen prüfen  │ aus                                           ▾ │
+                             ╰─────────────────────────────────────────────────╯
+                             ╭─────────────────────────────────────────────────╮
+  sudo vergessen nach        │ 5 min                                         ▾ │
+                             ╰─────────────────────────────────────────────────╯
+                                                                                
+[ F2 speichern ]  [ esc Verwerfen ]                                             
+F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen             tab Nächstes Feld

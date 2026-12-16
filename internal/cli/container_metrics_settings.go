@@ -30,16 +30,23 @@ func newContainerMetricsSettingsCommand(program *cobracli.Program, state *notRun
 	return group
 }
 
+// metricsEngineNote is the note of --engine: every deploy service keeps the history of its own containers.
+const metricsEngineNote = "Every deploy service keeps the history of the containers of its own stacks. The command reaches " + instanceRule
+
 func containerMetricsObject(r control.ContainerMetricsSettings) output.Object {
 	return output.Object{Fields: []output.Field{{Name: "raw", Value: "48h"}, {Name: "hours", Value: control.FormatRetention(r.HourSeconds)}}}
 }
 
 func newContainerMetricsShow(program *cobracli.Program, state *notRunning) *cobra.Command {
-	return &cobra.Command{
+	var engine string
+	cmd := &cobra.Command{
 		Use:   "show",
 		Short: "Show how long the readings of the minutes and of the hours are kept",
 		Args:  cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
+			if err := routeInstance(c, engine); err != nil {
+				return err
+			}
 			var res control.ContainerMetricsSettings
 			if err := remoteCall(c, state, remoteCallLimit, control.ContainerMetricsSettingsCommand, nil, &res); err != nil {
 				return err
@@ -47,10 +54,12 @@ func newContainerMetricsShow(program *cobracli.Program, state *notRunning) *cobr
 			return output.Encode(c.OutOrStdout(), program.Format(), containerMetricsObject(res))
 		},
 	}
+	addEngineFlag(cmd, &engine, instanceEngineUsage, metricsEngineNote)
+	return cmd
 }
 
 func newContainerMetricsSet(program *cobracli.Program, state *notRunning) *cobra.Command {
-	var hours string
+	var hours, engine string
 	cmd := &cobra.Command{
 		Use:   "set --hours <duration>",
 		Short: "Change how long the hourly values are kept (needs root)",
@@ -63,6 +72,9 @@ func newContainerMetricsSet(program *cobracli.Program, state *notRunning) *cobra
 			if err != nil {
 				return fmt.Errorf("--hours: %w", err)
 			}
+			if err := routeInstance(c, engine); err != nil {
+				return err
+			}
 			var res control.ContainerMetricsSettings
 			if err := remoteCall(c, state, remoteCallLimit, control.ContainerMetricsSetCommand,
 				control.ContainerMetricsSetArgs{HourSeconds: int64(d / time.Second)}, &res); err != nil {
@@ -72,5 +84,6 @@ func newContainerMetricsSet(program *cobracli.Program, state *notRunning) *cobra
 		},
 	}
 	cmd.Flags().StringVar(&hours, "hours", "", "how long hourly values are kept, 7d to 1825d")
+	addEngineFlag(cmd, &engine, instanceEngineUsage, metricsEngineNote)
 	return cmd
 }
