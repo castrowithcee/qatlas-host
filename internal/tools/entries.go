@@ -285,6 +285,11 @@ var entries = []Entry{
 	hostCmd("control.rekey", ClassChange, "Swap the key of this host as a control station: make a new key, keep it with the older keys a coupled host still holds, "+
 		"and have each coupled host take it in place of the old one. Answers the new fingerprint and, per host, swapped or the reason it stays open.",
 		none, "control rekey"),
+	hostCmd("control.group.set", ClassChange, "Put coupled hosts, named as control.hosts names them, into a group of this control station, or out of any group with an empty group. "+
+		"A group only orders the hosts here and grants nothing; it is never sent to a host.",
+		object([]string{"hosts", "group"}, props{"hosts": strList(), "group": str()}), "control group set", "control group clear"),
+	hostCmd("control.group.rename", ClassChange, "Rename a group of the hosts of this control station.",
+		object([]string{"from", "to"}, props{"from": str(), "to": str()}), "control group rename"),
 	hostCmd("control.propose", ClassPropose, "Propose one change to a host this host is coupled to as a control station with the role propose: all updates, the install of a recipe "+
 		"or the restart of a service. Exactly one of updates, recipe and restart_service; host is the name control.hosts answers. Nothing changes there until an administrator of that host applies it.",
 		object([]string{"host"}, props{"host": str(), "updates": boolean(), "recipe": str(), "restart_service": str(), "reason": str()}),

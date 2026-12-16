@@ -2,6 +2,8 @@ package cli
 
 import (
 	"errors"
+	"maps"
+	"slices"
 	"strings"
 	"time"
 
@@ -27,6 +29,7 @@ var unreachableReasons = map[string]string{
 
 func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var refresh bool
+	var group string
 	cmd := &cobra.Command{
 		Use:   "hosts",
 		Short: "Show the hosts this host is coupled to as a control station, with their state and load",
@@ -43,7 +46,9 @@ func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra
 			"The host service logs in to each host over SSH every 5 minutes, but only while the purpose area control is on\n" +
 			"('sudo qhost area on control'), and sends it the fixed read questions only. --refresh asks the hosts now and waits\n" +
 			"up to 30 seconds for the answers. key_swap is open for a host that does not hold the current key of this host yet after\n" +
-			"'sudo qhost control rekey'; the host service moves it at its next contact. The host service answers; an administrator\n" +
+			"'sudo qhost control rekey'; the host service moves it at its next contact. group is the group of the host on this\n" +
+			"control station ('sudo qhost control group set'): the rows are ordered by group, hosts without one last, and --group\n" +
+			"shows one group only, or with --group \"\" the hosts without a group. The host service answers; an administrator\n" +
 			"in the group qhost needs no sudo.",
 		Args:    cobra.NoArgs,
 		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
@@ -61,17 +66,61 @@ func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra
 					{Name: "area_control", Value: "off"},
 					{Name: "next_step", Value: "Run 'sudo qhost area on control' to ask the coupled hosts."}}})
 			}
-			return output.Encode(c.OutOrStdout(), program.Format(), hostsCollection(res.Hosts))
+			hosts := res.Hosts
+			if c.Flags().Changed("group") {
+				if hosts, err = inGroup(hosts, strings.TrimSpace(group)); err != nil {
+					return err
+				}
+			}
+			return output.Encode(c.OutOrStdout(), program.Format(), hostsCollection(hosts))
 		},
 	}
 	cmd.Flags().BoolVar(&refresh, "refresh", false, "Ask the hosts now instead of showing the latest result")
+	cmd.Flags().StringVar(&group, "group", "", "Show only the hosts of this group; an empty name shows the hosts without a group")
 	return cmd
 }
 
-func hostsCollection(hosts []control.HostEntry) output.Collection {
-	out := output.Collection{Columns: []string{"name", "state", "reason", "version", "cpu", "memory", "disk", "alerts", "last_backup", "open_updates", "checked", "key_swap"}}
+// inGroup returns the hosts of group, or those without one when it is empty. A group no host has is an error that names
+// the groups there are.
+func inGroup(hosts []control.HostEntry, group string) ([]control.HostEntry, error) {
+	var out []control.HostEntry
+	names := map[string]bool{}
 	for _, h := range hosts {
-		row := output.Row{"name": h.Name, "state": h.State, "reason": "", "version": notAvailable, "cpu": notAvailable, "memory": notAvailable,
+		names[h.Group] = true
+		if h.Group == group {
+			out = append(out, h)
+		}
+	}
+	if group != "" && !names[group] {
+		have := "no host is in a group yet"
+		if delete(names, ""); len(names) > 0 {
+			have = "the groups are " + strings.Join(slices.Sorted(maps.Keys(names)), ", ")
+		}
+		return nil, usageFailure("no host belongs to the group "+group, "Name a group that exists: "+have+".")
+	}
+	return out, nil
+}
+
+// byGroup orders the hosts by group, those without one last; within a group the order of the pairings stays.
+func byGroup(hosts []control.HostEntry) []control.HostEntry {
+	return slices.SortedStableFunc(slices.Values(hosts), func(a, b control.HostEntry) int {
+		switch {
+		case a.Group == b.Group:
+			return 0
+		case a.Group == "":
+			return 1
+		case b.Group == "":
+			return -1
+		}
+		return strings.Compare(a.Group, b.Group)
+	})
+}
+
+func hostsCollection(hosts []control.HostEntry) output.Collection {
+	hosts = byGroup(hosts)
+	out := output.Collection{Columns: []string{"name", "group", "state", "reason", "version", "cpu", "memory", "disk", "alerts", "last_backup", "open_updates", "checked", "key_swap"}}
+	for _, h := range hosts {
+		row := output.Row{"name": h.Name, "group": h.Group, "state": h.State, "reason": "", "version": notAvailable, "cpu": notAvailable, "memory": notAvailable,
 			"disk": notAvailable, "alerts": notAvailable, "last_backup": notAvailable, "open_updates": notAvailable, "checked": "never", "key_swap": ""}
 		if h.KeySwapOpen {
 			row["key_swap"] = "open"

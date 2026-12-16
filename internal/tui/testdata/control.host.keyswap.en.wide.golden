@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                             [ g group ]
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -34,11 +35,10 @@
 │ ID of this station on the host  office                                                                               │
 │ Role                            read                                                                                 │
 │ Paired since                    2026-10-20 08:00:00                                                                  │
+│ Group                           -                                                                                    │
 │ Host key fingerprint                                                                                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
 │                                                                                                                      │
 │ Key swap  open                                                                                                       │
 │ This host still accepts only an older key of this control station. It is moved at its next contact while the purpose │
-│ area control is on, or by the next replacement of the key under Host > Control stations.                             │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  40/45
+esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  39/46

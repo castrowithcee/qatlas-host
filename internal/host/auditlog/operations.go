@@ -23,6 +23,9 @@ const (
 	// OperationControlRedeem is the redemption of a token on the control station: the result and the id of the
 	// station, never the token or a key.
 	OperationControlRedeem = "control.redeem"
+	// OperationControlGroup is a change of the groups of the hosts of a control station: hosts put into a group or out
+	// of it, or a group renamed. The entry names no host and no group.
+	OperationControlGroup = "control.group"
 	// OperationControlPropose, OperationControlWithdraw and OperationControlProposals are what this host, as a control
 	// station, asked a coupled host about its proposals there: one submitted, one withdrawn, the list read. The entry
 	// names the id of the station on that host, never the proposal, its content or the host.
@@ -110,7 +113,7 @@ var knownOperations = map[string]bool{
 	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
 	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true, OperationUpdatesRead: true, OperationProfileRead: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
-	OperationControlRedeem: true, OperationControlRekey: true,
+	OperationControlRedeem: true, OperationControlRekey: true, OperationControlGroup: true,
 	OperationProfileSourceRead: true, OperationProfileSourceChange: true, OperationProfileSourceFetch: true,
 	OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
 }

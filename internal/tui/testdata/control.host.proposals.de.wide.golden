@@ -1,8 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                    [ z Zurückziehen ] [ x Einen Dienst neu starten ] [ p Rezept installieren ] [ u Updates einspielen ]
-│ CPU                      12 %                                                                                        │
+       [ g Gruppe ] [ z Zurückziehen ] [ x Einen Dienst neu starten ] [ p Rezept installieren ] [ u Updates einspielen ]
 │ Kerne                    4                                                                                           │
 │ Last 1/5/15 min          0.50 / 0.40 / 0.30                                                                          │
 │ Speicher                 2.0 GiB / 8.0 GiB  25 %                                                                     │
@@ -27,6 +26,7 @@
 │ Kennung dieser Leitstelle auf dem Host  office                                                                       │
 │ Rolle                                   anfragen                                                                     │
 │ Gekoppelt seit                          2026-10-20 08:00:00                                                          │
+│ Gruppe                                  -                                                                            │
 │ Fingerabdruck des Host-Keys                                                                                          │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -41,4 +41,4 @@
 │ 10-24 09:00  fehlgeschlagen: Den Dienst worker.service neu starten                                                   │
 │ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  47/47
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  48/48

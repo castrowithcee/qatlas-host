@@ -54,6 +54,7 @@ type controlState struct {
 	openID           kittui.ItemID
 	top, total, rows int
 	props            ctlProps
+	grp              ctlGroupWork
 }
 
 // controlHostsMsg carries a read of the hosts.
@@ -84,7 +85,7 @@ func newHostList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, err
 		{Title: textColCtlDisk, Optional: true, Right: true}, {Title: textColCtlChecked, Optional: true},
 		{Title: textColCtlAlerts, Optional: true, Right: true}, {Title: textColCtlBackup, Optional: true, Dimmed: true, Tone: readingTone(text)},
 		{Title: textColCtlUpdates, Optional: true, Dimmed: true, Flex: true, Tone: readingTone(text)}},
-		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNoValue}, keys, text)
+		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNoValue, NoGroup: textCtlNoGroup}, keys, text)
 	if err == nil {
 		l.SetFocused(true)
 	}
@@ -213,6 +214,7 @@ func (m *Model) fillHosts(hosts []control.HostEntry) {
 	}
 	none, na := t.Lookup(textNoValue), t.Lookup(textCtlNotAvail)
 	items := make([]kittui.ListItem, len(hosts))
+	grouped := false
 	for i, id := range uniqueIDs(names) {
 		h := hosts[i]
 		version, cpu, mem, disk := none, none, none, none
@@ -230,12 +232,14 @@ func (m *Model) fillHosts(hosts []control.HostEntry) {
 		if h.KeySwapOpen {
 			swap = t.Lookup(textCtlSwapOpen)
 		}
-		items[i] = kittui.ListItem{ID: id, Cells: []string{kittui.Escape(h.Name), m.controlWord(h), swap, version, cpu, mem, disk, m.controlChecked(h), alerts, m.backupCell(h), m.updatesCell(h)}}
+		grouped = grouped || h.Group != ""
+		items[i] = kittui.ListItem{ID: id, Group: h.Group, SearchText: h.Group, Cells: []string{kittui.Escape(h.Name), m.controlWord(h), swap, version, cpu, mem, disk, m.controlChecked(h), alerts, m.backupCell(h), m.updatesCell(h)}}
 		c.byID[id] = h
 	}
 	if err := c.list.SetItems(items); err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 	}
+	c.list.SetGrouped(grouped) // flat while no host has a group
 }
 
 // controlError is the sentence of a failed read.
@@ -333,7 +337,7 @@ func (m *Model) controlFooter(common, nav []kittui.Hint) []kittui.Hint {
 		back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 		return append(append(append([]kittui.Hint{back}, m.controlHints()...), common...), scrollHints()...)
 	}
-	return m.listFooter(m.ctl.list, len(m.ctl.byID), textKeyDetails, common, nav)
+	return m.listFooter(m.ctl.list, len(m.ctl.byID), textKeyDetails, append(m.controlGroupHints(), common...), nav)
 }
 
 // controlScroll moves the open view by a scroll key; it leads to the tab line from the top.

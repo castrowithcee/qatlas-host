@@ -2,7 +2,6 @@
   ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
 ────────────────────────────────────────────────────────
       [ p Rezept installieren ] [ u Updates einspielen ]
-│ Version                  v1.4.0                      │
 │ CPU                      12 %                        │
 │ Kerne                    4                           │
 │ Last 1/5/15 min          0.50 / 0.40 / 0.30          │
@@ -28,6 +27,7 @@
 │ Kennung dieser Leitstelle auf dem Host  office       │
 │ Rolle                                   anfragen     │
 │ Gekoppelt seit                          2026-10-20 … │
+│ Gruppe                                  -            │
 │ Fingerabdruck des Host-Keys                          │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯

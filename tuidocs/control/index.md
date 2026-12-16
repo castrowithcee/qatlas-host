@@ -20,9 +20,10 @@ The column Key swap is empty while every host holds the current key of this stat
 
 If the key is lost or may be in other hands, replacing it does not help: whoever holds the old key could replace it too. On each host remove this control station under Host > Control stations and pair again with a new token.
 
-- {enter} opens the view of the marked host: the state with the cause and the next step, the readings (cores, load, memory, swap, file systems, last backup with the full time, open updates, restart needed and when the package list was refreshed), the alerts with time, program and service, and the pairing with address, port, host key type and fingerprint, the ID of this station on the host, the role and the time of pairing.
+- {enter} opens the view of the marked host: the state with the cause and the next step, the readings (cores, load, memory, swap, file systems, last backup with the full time, open updates, restart needed and when the package list was refreshed), the alerts with time, program and service, and the pairing with address, port, host key type and fingerprint, the ID of this station on the host, the role, the group and the time of pairing.
 - {reload} asks the hosts now and waits for their answers. The list stays usable meanwhile. In the view of a host it reads the proposals again as well.
-- {search} filters the list, {back} closes the view or clears the filter.
+- {search} filters the list by host and by group name, {back} closes the view or clears the filter.
+- {ctlgroup} puts the host into a group. With groups the list stands in sections, see Groups.
 
 An empty list means no host is coupled yet. Couple one under Host > Control stations with "pair with a host": the host gives you an invitation to paste there.
 
