@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"cmp"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -69,6 +70,7 @@ func (m *Model) generalForm() *settingsForm {
 	}
 	fields = append(fields, m.usageFields()...)
 	fields = append(fields, m.historyFields()...)
+	fields = append(fields, m.metricsFields()...)
 	fields = append(fields, m.releaseField(), m.sudoField())
 	return m.newSettingsForm(formGeneral, textPageGeneral, fields)
 }
@@ -84,7 +86,8 @@ func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
 	}
 	v := f.form.Values()
 	histArgs, cause := m.historyChange(v)
-	if cause != "" {
+	metricsArgs, metricsCause := m.metricsChange(v)
+	if cause = cmp.Or(cause, metricsCause); cause != "" {
 		f.problem(cause, t.Lookup(textFormFix))
 		return nil
 	}
@@ -104,16 +107,26 @@ func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
 	}
 	cmd := m.applyPrefs(next)
 	cmd = tea.Batch(cmd, m.releaseCmd())
+	var asks []func(then func())
 	if c := string(v[fieldFreeCmds].Choice); c != "" && (c == freeChoiceOn) != m.free.enabled {
-		var then func()
-		if histArgs != nil {
-			then = func() { m.askHistory(histArgs) }
-		}
-		m.askFreeSwitch(c == freeChoiceOn, then)
-	} else if histArgs != nil {
-		m.askHistory(histArgs)
+		asks = append(asks, func(then func()) { m.askFreeSwitch(c == freeChoiceOn, then) })
 	}
+	if histArgs != nil {
+		asks = append(asks, func(then func()) { m.askHistory(histArgs, then) })
+	}
+	for _, args := range metricsArgs {
+		asks = append(asks, func(then func()) { m.askMetrics(args, then) })
+	}
+	askInOrder(asks)
 	return cmd
+}
+
+// askInOrder runs the questions of one save one after the other: each starts the next once it ended, however it
+// ended, so that none is lost.
+func askInOrder(asks []func(then func())) {
+	if len(asks) > 0 {
+		asks[0](func() { askInOrder(asks[1:]) })
+	}
 }
 
 // applyPrefs makes saved preferences effective at once, except the start area, which only the next start reads.

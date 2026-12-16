@@ -30,6 +30,19 @@ func background(ctx context.Context, fn func(context.Context)) (wait func()) {
 	return func() { <-done }
 }
 
+// backgrounds runs each function like background and returns the function that waits for all of them.
+func backgrounds(ctx context.Context, fns ...func(context.Context)) (wait func()) {
+	waits := make([]func(), len(fns))
+	for i, fn := range fns {
+		waits[i] = background(ctx, fn)
+	}
+	return func() {
+		for _, w := range waits {
+			w()
+		}
+	}
+}
+
 // sizeCommands serves the two size commands of one service.
 type sizeCommands struct {
 	eng   *sourceSet

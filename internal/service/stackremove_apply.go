@@ -182,6 +182,7 @@ func (r *removal) run(ctx context.Context) {
 	r.note(control.StackPartProxyNetwork, p.ProxyNetwork != "", r.leaveProxy(ctx), p.ProxyNetwork)
 	r.note(control.StackPartBackups, p.Backups > 0, r.purgeBackups(), fmt.Sprintf("%d", p.Backups))
 	r.note(control.StackPartDumps, p.Dumps, s.dumps.Drop(p.Stack), "")
+	s.forgetMetrics(ctx, p.Stack)
 	if !p.imported {
 		gone, err := s.grants.RemoveStack(p.Stack)
 		r.note(control.StackPartGrants, len(gone) > 0, err, names(p.Grants))
@@ -289,4 +290,15 @@ func (r *removal) dropPromoteRefs(ctx context.Context) error {
 		}
 	}
 	return errors.Join(errs...)
+}
+
+// forgetMetrics deletes the stored container metrics of the stack. It is no part of the result: what a failure leaves
+// behind is deleted by the retention.
+func (s *removeService) forgetMetrics(ctx context.Context, stack string) {
+	if s.metrics == nil {
+		return
+	}
+	if err := s.metrics.Forget(ctx, stack); err != nil {
+		s.log.Warn("the container metrics of a removed stack cannot be deleted", "target", stack, "error", err.Error())
+	}
 }

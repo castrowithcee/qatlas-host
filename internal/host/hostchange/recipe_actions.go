@@ -200,7 +200,7 @@ func (a recipeActions) clashTail(rec recipe.Recipe) string {
 func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map[string]string, run *recipeRun) ([]recipePart, error) {
 	switch st := s.(type) {
 	case recipe.Package:
-		p, err := a.pkgInstallPart(st.Names, run)
+		p, err := a.pkgInstallPart(st, run)
 		return []recipePart{p}, err
 	case recipe.Source:
 		files, err := fileParts(rec, s, pkgmgr.BackendName(a.env), a.withHost(values), true)
@@ -391,7 +391,7 @@ func (a recipeActions) removeParts(rec recipe.Recipe, run *recipeRun) ([]recipeP
 		}
 		parts = append(parts, p)
 	}
-	pk, err := a.pkgRemovePart(rec.Packages(), run)
+	pk, err := a.pkgRemovePart(rec, run)
 	tail := "Only what qhost installed is removed: for a recipe it took over, that is nothing, and it only ends its lead. " +
 		"Configuration files and package sources that qhost wrote stay, so a later install finds them."
 	return append(parts, pk), tail, err

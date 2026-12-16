@@ -124,11 +124,13 @@ func (m *Model) historyChange(v map[kittui.FieldID]kittui.FormValue) (args []str
 	return append(args, "--output", "json"), ""
 }
 
-// askHistory asks to change the settings; y runs the command through sudo and reads the settings again.
-func (m *Model) askHistory(args []string) {
+// askHistory asks to change the settings; y runs the command through sudo and reads the settings again. then runs
+// after the question ended however it ended.
+func (m *Model) askHistory(args []string, then func()) {
 	t := m.text
-	m.askSudo(sudoAsk{title: textTitleHistory, question: t.Lookup(textAskHistory), consequence: t.Lookup(textWhatHistory), args: args,
+	m.askSudo(sudoAsk{title: textTitleHistory, question: t.Lookup(textAskHistory), consequence: t.Lookup(textWhatHistory), args: args, drop: then,
 		done: func(r sudoRun) tea.Cmd {
+			defer then()
 			var v map[string]any
 			if !r.decode(&v) {
 				m.failure = t.Lookup(kittui.TextError, r.problem)
