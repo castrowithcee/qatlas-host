@@ -48,10 +48,13 @@ func (c Client) SSHKeys(ctx context.Context) (SSHKeys, error) {
 	return res, err
 }
 
-// PairStation asks to swap the valid invitation of the control station id of role for its ssh-ed25519 public key blob.
-func (c Client) PairStation(ctx context.Context, id, key, role string) error {
+// PairStation asks to swap the valid invitation of the control station id of role for its ssh-ed25519 public key blob
+// and, unless it is empty, the recipient of the backup keys of this host.
+func (c Client) PairStation(ctx context.Context, id, key, role, recipient string) error {
 	var res struct{}
-	return c.call(ctx, TaskStationPair, newStationArgs(id, key, role), &res)
+	args := newStationArgs(id, key, role)
+	args.Escrow = recipient
+	return c.call(ctx, TaskStationPair, args, &res)
 }
 
 // RekeyStation asks to swap the key in the line of the control station id of role for its new ssh-ed25519 public key

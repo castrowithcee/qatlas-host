@@ -279,7 +279,8 @@ func writeNewFile(dir int, name string, content []byte, meta fileMeta, ops fileO
 func runStationStep(c Command) error { return runStationStepWith(c, systemFileOps) }
 
 func runStationStepWith(c Command, ops fileOps) error {
-	role, args := StationRoleRead, c.Argv[1:]
+	args, keepKeys := cutKeepKeys(c.Argv[0], c.Argv[1:])
+	role := StationRoleRead
 	if n := len(args); n > 0 && args[n-1] == StationRolePropose && (n == 2 || n == 4) {
 		role, args = StationRolePropose, args[:n-1]
 	}
@@ -287,7 +288,7 @@ func runStationStepWith(c Command, ops fileOps) error {
 	case c.Argv[0] == stepStationRemove && len(args) == 1:
 		return runStationRemove(args[0], role, ops)
 	case c.Argv[0] == stepStationInvite && len(args) == 3:
-		return runStationInvite(args[0], args[1], args[2], role, ops)
+		return runStationInvite(args[0], args[1], args[2], role, keepKeys, ops)
 	}
 	return fmt.Errorf("built-in step %s has the wrong arguments", c.Argv[0])
 }

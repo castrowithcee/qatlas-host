@@ -95,7 +95,7 @@ func (s *removeService) handlePlan(ctx context.Context, raw json.RawMessage) (an
 	if err := s.check(a.Stack); err != nil {
 		return nil, err
 	}
-	p, err := s.plan(ctx, a.Stack)
+	p, err := s.plan(ctx, a.Stack, a.Imported)
 	if err != nil {
 		return nil, s.answer(a.Stack, err)
 	}

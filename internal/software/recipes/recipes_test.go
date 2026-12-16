@@ -213,3 +213,15 @@ func TestNetbirdRecipeRefusesBadValues(t *testing.T) {
 		}
 	}
 }
+
+func TestWireGuardInstallsThePackageOfTheDistributionOnBothFamilies(t *testing.T) {
+	rec, ok := Default().Get(WireGuardRecipeName)
+	if !ok || len(rec.Packages()) != 1 || rec.Packages()[0] != "wireguard-tools" || len(rec.Steps) != 1 {
+		t.Fatalf("%+v", rec)
+	}
+	for _, backend := range []string{"apt", "dnf"} {
+		if files, err := rec.Files(backend, nil); !rec.InstallableOn(backend) || err != nil || len(files) != 0 {
+			t.Errorf("%s: %v %v", backend, files, err)
+		}
+	}
+}

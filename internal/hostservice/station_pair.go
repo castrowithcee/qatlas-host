@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
+	"github.com/castrowithcee/qatlas-host/internal/keyescrow"
 	"github.com/castrowithcee/qatlas-host/internal/stationkeys"
 )
 
@@ -38,12 +39,16 @@ func (s *server) stationPair(fields auditlog.Fields, account stationAccount, req
 		return fail(control.NewError(control.CodeVersion,
 			fmt.Sprintf("protocol version %d is not supported; this service speaks version %d", req.V, control.Version)))
 	}
-	var a control.StationPairArgs
-	if control.DecodeStrict(req.Args, &a) != nil || !stationkeys.ValidEd25519(a.Key) {
+	a, ok := pairArgs(req.Args)
+	if !ok {
 		return refuse(control.ErrBadKey())
 	}
-	if e := s.pairable(account, req.Station, a.Key); e != nil {
+	inv, e := s.pairable(account, req.Station, a.Key)
+	if e != nil {
 		return refuse(e)
+	}
+	if !inv.KeepKeys {
+		a.Escrow = ""
 	}
 	// No key file holds a station of the id here, so whoever had it before is gone, also when the helper fails now.
 	if err := s.proposals.EndStation(req.Station); err != nil {
@@ -52,7 +57,7 @@ func (s *server) stationPair(fields auditlog.Fields, account stationAccount, req
 	}
 	ctx, cancel := helperContext()
 	defer cancel()
-	if err := s.helper.PairStation(ctx, req.Station, a.Key, account.Role); err != nil {
+	if err := s.helper.PairStation(ctx, req.Station, a.Key, account.Role, a.Escrow); err != nil {
 		var he *roothelper.Error
 		switch {
 		case errors.As(err, &he) && he.Code == roothelper.CodeNoInvitation:
@@ -62,34 +67,44 @@ func (s *server) stationPair(fields auditlog.Fields, account stationAccount, req
 		}
 		return fail(controlError(s.helperError(err)))
 	}
-	result, err := json.Marshal(control.StationPairResult{ID: req.Station})
+	result, err := json.Marshal(control.StationPairResult{ID: req.Station, Escrow: a.Escrow != ""})
 	if err != nil {
 		return fail(control.NewError(control.CodeInternal, "internal error"))
 	}
 	return fields, "", control.Response{V: control.Version, OK: true, Result: result}, false
 }
 
-// pairable returns why the station id may not register key now, or nil. The key file of the account must hold a valid
-// invitation of the id, no key file of the stations a station of it, and key may be no key of them, the single-use key
+// pairArgs reads the arguments of a pairing; false means that a key in them is not usable.
+func pairArgs(raw json.RawMessage) (control.StationPairArgs, bool) {
+	var a control.StationPairArgs
+	ok := control.DecodeStrict(raw, &a) == nil && stationkeys.ValidEd25519(a.Key) &&
+		(a.Escrow == "" || keyescrow.ValidRecipient(a.Escrow))
+	return a, ok
+}
+
+// pairable returns the invitation the station id may register key with now, or why it may not. The key file of the
+// account must hold a valid invitation of the id, no key file of the stations a station of it, and key may be no key of them, the single-use key
 // of the invitation included. Any doubt about a file means no invitation.
-func (s *server) pairable(account stationAccount, id, key string) *control.Error {
-	_, invs, err := s.stationKeys(account)
-	valid := func(i stationkeys.Invitation) bool { return i.ID == id && i.Expires.After(s.now()) }
-	if err != nil || !slices.ContainsFunc(invs, valid) {
-		return control.ErrNoInvitation()
+func (s *server) pairable(account stationAccount, id, key string) (stationkeys.Invitation, *control.Error) {
+	var none stationkeys.Invitation
+	_, own, err := s.stationKeys(account)
+	// The first valid one counts, as it does for the root helper.
+	at := slices.IndexFunc(own, func(i stationkeys.Invitation) bool { return i.ID == id && i.Expires.After(s.now()) })
+	if err != nil || at < 0 {
+		return none, control.ErrNoInvitation()
 	}
 	var known bool
 	for _, a := range s.stations {
 		keys, invs, err := s.stationKeysOrNone(a)
 		if err != nil || slices.ContainsFunc(keys, func(k stationkeys.Key) bool { return k.ID == id }) {
-			return control.ErrNoInvitation()
+			return none, control.ErrNoInvitation()
 		}
 		known = known || holdsKey(keys, invs, key)
 	}
 	if known {
-		return control.ErrBadKey()
+		return none, control.ErrBadKey()
 	}
-	return nil
+	return own[at], nil
 }
 
 // holdsKey reports whether key is that of a station or an invitation.

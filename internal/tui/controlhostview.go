@@ -44,6 +44,7 @@ func (m *Model) controlHostLines(width int) []string {
 		panel(textCtlPanelAlerts, func(w int) []string { return m.controlAlertLines(h.Alerts.Value, w) })
 	}
 	panel(textCtlPanelPairing, func(w int) []string { return m.controlPairingLines(h, w) })
+	panel(textCtlPanelBackupKeys, func(w int) []string { return m.controlBackupKeyLines(h, w) })
 	panel(textCtlPanelProposals, func(w int) []string { return m.controlProposalLines(h, w) })
 	return lines
 }
@@ -92,7 +93,8 @@ func (m *Model) controlReadingLines(h control.HostEntry, w int) []string {
 	if h.Alerts.Available {
 		alerts = field{t.Lookup(textColCtlAlerts), fmt.Sprint(len(h.Alerts.Value)), kittui.StyleText}
 	}
-	fields = append(fields, alerts, field{t.Lookup(textColCtlBackup), na, kittui.StyleHint}, field{t.Lookup(textColCtlUpdates), na, kittui.StyleHint})
+	fields = append(fields, alerts)
+	fields = append(fields, m.controlBackupUpdateFields(h)...)
 	out := m.panelFields(fields, w)
 	if !h.Usage.Available {
 		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlNoReadings), w)...)
@@ -154,10 +156,15 @@ func (m *Model) controlPairingLines(h control.HostEntry, w int) []string {
 	if !h.PairedAt.IsZero() {
 		paired = h.PairedAt.In(m.loc).Format("2006-01-02 15:04:05")
 	}
+	group := t.Lookup(textNoValue)
+	if h.Group != "" {
+		group = kittui.Escape(h.Group)
+	}
 	out := m.panelFields([]field{
 		{t.Lookup(textCtlFAddress), h.Address, kittui.StyleText}, {t.Lookup(textCtlFPort), fmt.Sprint(h.Port), kittui.StyleText},
 		{t.Lookup(textCtlFKeyType), h.KeyType, kittui.StyleText}, {t.Lookup(textCtlFStation), h.StationID, kittui.StyleText},
-		{t.Lookup(textCtlFRole), m.stationRoleWord(h.Role), kittui.StyleText}, {t.Lookup(textCtlFPaired), paired, kittui.StyleText}}, w)
+		{t.Lookup(textCtlFRole), m.stationRoleWord(h.Role), kittui.StyleText}, {t.Lookup(textCtlFPaired), paired, kittui.StyleText},
+		{t.Lookup(textCtlFGroup), group, kittui.StyleText}}, w)
 	// The fingerprint is long and decides whether the key is the right one, so it wraps instead of being cut.
 	out = append(out, m.line(detailIndent, kittui.StyleHint, t.Lookup(textCtlFPrint), w))
 	out = append(out, m.wrapped(detailIndent, kittui.StyleText, h.Fingerprint, w)...)

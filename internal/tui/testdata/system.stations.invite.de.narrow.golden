@@ -8,16 +8,16 @@ Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden: Er darf
 dann über SSH Fragen stellen, so weit es die gewählte Rolle erlaubt. Erst nach  
 deiner Bestätigung mit sudo passiert etwas. Das Token wird einmal gezeigt.      
                                                                                 
-                       ╔═══════════════════════════════════════════════════════╗
-> Kennung              ║ _                                                     ║
-                       ╚═══════════════════════════════════════════════════════╝
-                       Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern   
-                       und Bindestriche, höchstens 32. Leer erzeugt eine.       
-                       ╭───────────────────────────────────────────────────────╮
-  Rolle                │ lesen                                               ▾ │
-                       ╰───────────────────────────────────────────────────────╯
+                             ╔═════════════════════════════════════════════════╗
+> Kennung                    ║ _                                               ║
+                             ╚═════════════════════════════════════════════════╝
+                             Der Name der Leitstelle hier: Kleinbuchstaben,     
+                             Ziffern und Bindestriche, höchstens 32. Leer       
+                             erzeugt eine.                                      
+                             ╭─────────────────────────────────────────────────╮
+  Rolle                      │ lesen                                         ▾ │
+                             ╰─────────────────────────────────────────────────╯
   …                                                                             
-                                                                                
                                                                                 
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             

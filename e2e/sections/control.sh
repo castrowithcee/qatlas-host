@@ -11,12 +11,18 @@
 # answers with the new one, and both action logs name the id without a key.
 # The station reads the alerts of the first host over SSH: the answer holds per entry time, program and service and
 # nothing else, and the action log of the first host names the station. No alert is made for it.
+# The station also keeps the backup keys of the first host: a target set up there has its key encrypted for the station in
+# the same change, keep-keys does it for a target without a copy, the station shows the key that show-key shows, also
+# after the swap of its SSH key and after the target is gone, and no log, journal or file of either host holds it. A
+# restic that is missing is installed for this part and removed again.
 # The other way round, the first host is the control station: the second host invites, the first redeems the token,
 # lists nothing while the purpose area control is off, turns it on and lists the second host as reachable with its
-# version, none for the alerts it has no kills for, and the readings it has no question for as not available. Then
-# the second host becomes an older host: its qhost is replaced by a build of the sources whose list of questions of
-# a control station lacks the alerts question, and the list shows it as reachable with the alerts as not available:
-# an older host without the question is no error.
+# version, none for the alerts it has no kills for, off for the last backup, which is not set up, and the count of its
+# open updates. Then the second host becomes an older host: its qhost is replaced by a build of the sources whose list
+# of questions of a control station lacks the alerts, backup, updates and backup keys questions, and the list shows it
+# as reachable with these four as not available: an older host without the questions is no error.
+# Before that the first host puts the second into a group with sudo qhost control group set: the list shows the group
+# and filters by it, the group is renamed and cleared again, and the rename of a group that does not exist fails.
 # After the second host removed the station, the list shows it as unreachable with the reason that its key is rejected.
 # Needs selfupdate: the host was updated, so the root helper and the account of the control stations exist, and the
 # last test release is the one the second host installs. It starts the host service the section left stopped.
@@ -109,14 +115,18 @@ hosts_unreachable() {
 	[ "$(hosts_field state)" = unreachable ]
 }
 
-# station_make_older replaces the qhost of the second host by a build of the sources that does not know the alerts
-# question of a control station, and restarts its host service. The build stays offline like release_make.
+# station_make_older replaces the qhost of the second host by a build of the sources that does not know the alerts,
+# backup, updates and backup keys questions of a control station, and restarts its host service. The build stays offline
+# like release_make.
 station_make_older() {
 	dir=$work/olderbuild
 	mkdir -p "$dir"
 	sed 's/^var stationQuestions = .*/var stationQuestions = []string{StatusCommand, HostUsageCommand}/' "$root/internal/control/station.go" >"$dir/station.go"
 	grep -q '^var stationQuestions = \[\]string{StatusCommand, HostUsageCommand}$' "$dir/station.go" || fail 'cannot drop the alerts question from the build of the older host'
-	printf '{"Replace":{"%s":"%s"}}' "$root/internal/control/station.go" "$dir/station.go" >"$dir/overlay.json"
+	sed 's/^const StationBackupKeysCommand = .*/const StationBackupKeysCommand = "station.none"/' "$root/internal/control/station_backupkeys.go" >"$dir/keys.go"
+	grep -q '^const StationBackupKeysCommand = "station.none"$' "$dir/keys.go" || fail 'cannot drop the backup keys question from the build of the older host'
+	printf '{"Replace":{"%s":"%s","%s":"%s"}}' "$root/internal/control/station.go" "$dir/station.go" \
+		"$root/internal/control/station_backupkeys.go" "$dir/keys.go" >"$dir/overlay.json"
 	(cd "$root" && GOOS=linux GOARCH=$(host_arch) CGO_ENABLED=0 GOPROXY=off GOTOOLCHAIN=local GOFLAGS="${GOFLAGS:+$GOFLAGS }-overlay=$dir/overlay.json" \
 		go build -o "$dir/qhost" .) || fail 'cannot build the older host'
 	docker cp "$dir/qhost" "$cp_station:/usr/local/bin/qhost.new" && docker exec "$cp_station" sh -c 'chmod 755 /usr/local/bin/qhost.new && mv /usr/local/bin/qhost.new /usr/local/bin/qhost' ||
@@ -129,6 +139,12 @@ station_make_older() {
 # hosts_alerts_unavailable succeeds when the first host lists the alerts of the second as not available.
 hosts_alerts_unavailable() {
 	[ "$(hosts_field alerts)" = 'not available' ]
+}
+
+# hosts_updates_counted succeeds when the first host lists the open updates of the second as a count or as unsupported;
+# the first reading of the package manager may take longer than a question waits.
+hosts_updates_counted() {
+	hosts_field open_updates | grep -Eq '^([0-9]+ open, [0-9]+ security.*|unsupported)$'
 }
 
 scenario_control_pairing() {
@@ -188,6 +204,8 @@ scenario_control_pairing() {
 	as_admin 'qhost --output json audit --action alerts.read --limit 100' | tr -d ' \n' | grep -q "\"station\":\"$cp_id\"" ||
 		fail 'the action log of the first host does not name the station that read the alerts'
 
+	scenario_control_keys
+
 	step 'the same token a second time fails with a clear message and adds no pairing'
 	if out=$(station_redeem "$token"); then fail "a used token was redeemed again: $out"; fi
 	printf '%s' "$out" | grep -qE 'used already|taken back' || fail "the second redeem does not say that the token was used: $out"
@@ -244,6 +262,7 @@ scenario_control_pairing() {
 		if station_leak "$c"; then fail "the log or the journal of $c holds a key after the swap"; fi
 	done
 
+	scenario_control_keys_end
 	scenario_control_propose
 
 	step 'with the area control off the first host lists nothing, the second host invites and the first redeems the token'
@@ -263,19 +282,34 @@ scenario_control_pairing() {
 		fail "the first host could not redeem the token of the second: $out"
 	as_admin 'sudo qhost area on control' >/dev/null || fail 'cannot turn on the area control on the first host'
 
-	step 'the list of the first host shows the second as reachable with its version and not available for the rest'
+	step 'the list of the first host shows the second as reachable with its version, alerts, last backup and open updates'
 	wait_for 'the second host to be listed as reachable' 60 hosts_reachable
 	v=$(hosts_field version)
 	{ [ -n "$v" ] && [ "$v" != null ] && [ "$v" != 'not available' ]; } || fail "the list shows no version of the second host: '$v'"
 	[ "$(hosts_field alerts)" = none ] || fail "the list does not show the alerts of the second host as none: '$(hosts_field alerts)'"
-	for f in last_backup open_updates; do
-		[ "$(hosts_field $f)" = 'not available' ] || fail "the list does not show $f of the second host as not available: '$(hosts_field $f)'"
-	done
+	[ "$(hosts_field last_backup)" = off ] || fail "the list does not show the last backup of the second host as off: '$(hosts_field last_backup)'"
+	wait_for 'the open updates of the second host to be listed' 120 hosts_updates_counted
+	[ "$(hosts_field backup_keys)" = 'no target' ] || fail "the list does not say that the second host has no backup target: '$(hosts_field backup_keys)'"
 
-	step 'the second host runs an older qhost without the alerts question and the list still shows it as reachable'
+	step 'the first host puts the second into a group, the list shows and filters by it, and the group is renamed'
+	n=$(hosts_field name)
+	as_admin "sudo qhost control group set Family --host '$n'" >/dev/null 2>"$work/invite.err" || fail "cannot set the group: $(cat "$work/invite.err")"
+	[ "$(hosts_field group)" = Family ] || fail "the list does not show the group Family: '$(hosts_field group)'"
+	[ "$(as_admin 'qhost control hosts --group Family --output json' | jq 'length')" = 1 ] || fail 'the filter by the group Family does not show the host'
+	[ "$(as_admin 'qhost control hosts --group "" --output json' | jq 'length')" = 0 ] || fail 'the filter for hosts without a group shows the host'
+	as_admin 'sudo qhost control group rename Family Friends' >/dev/null 2>"$work/invite.err" || fail "cannot rename the group: $(cat "$work/invite.err")"
+	[ "$(hosts_field group)" = Friends ] || fail "the list does not show the renamed group: '$(hosts_field group)'"
+	as_admin 'sudo qhost control group rename Family Other' >/dev/null 2>&1 && fail 'a group that does not exist was renamed'
+	as_admin "sudo qhost control group clear --host '$n'" >/dev/null 2>"$work/invite.err" || fail "cannot clear the group: $(cat "$work/invite.err")"
+	[ -z "$(hosts_field group)" ] || [ "$(hosts_field group)" = null ] || fail "the group is still shown: '$(hosts_field group)'"
+
+	step 'the second host runs an older qhost without the alerts, backup, updates and backup keys questions and the list still shows it as reachable'
 	station_make_older
 	wait_for 'the older second host to be listed as reachable' 60 hosts_reachable
 	wait_for 'the alerts of the older second host to be listed as not available' 60 hosts_alerts_unavailable
+	for f in last_backup open_updates backup_keys; do
+		[ "$(hosts_field $f)" = 'not available' ] || fail "the list does not show $f of the older second host as not available: '$(hosts_field $f)'"
+	done
 
 	step 'the second host removes the first as its station and the list shows the second as unreachable, key rejected'
 	docker exec -u "$admin" "$cp_station" sudo qhost control remove "$cs_id" --confirm >"$work/invite.err" 2>&1 ||
@@ -413,4 +447,102 @@ scenario_control_propose() {
 		if station_leak "$c"; then fail "the log or the journal of $c holds a token or a key of the station that proposes"; fi
 	done
 	log "scenario: the station $cp_prop of the role propose proposed $cp_group as $cp_pid, the interface applied it, host.reboot and the role read were refused"
+}
+
+# keys_cell prints what the second host keeps of the backup keys of the first, which it asks now.
+keys_cell() {
+	docker exec -u "$admin" "$cp_station" sh -c 'qhost control hosts --refresh --output json' |
+		jq -r '[.. | objects | select(has("backup_keys"))] | first | .backup_keys'
+}
+
+# keys_open succeeds when the second host lists the key of $ck_target as open, keys_kept when it keeps it. The first host
+# may have further targets of earlier sections.
+keys_open() {
+	keys_cell | grep -Eq "open \\(([a-z0-9-]+, )*$ck_target[,)]"
+}
+keys_kept() {
+	ck_cell=$(keys_cell)
+	case $ck_cell in *"$ck_target"*) return 1 ;; [1-9]*' kept'*) return 0 ;; esac
+	return 1
+}
+
+# keys_shown prints the key of $ck_target that the second host shows root.
+keys_shown() {
+	docker exec -u "$admin" "$cp_station" sh -c 'sudo qhost control backup-keys --output json' |
+		jq -r --arg t "$ck_target" '[.. | objects | select(.target? == $t)] | first | .key // empty'
+}
+
+# keys_absent fails when the key of $ck_target stands in plain text in a file or the system journal of either host.
+keys_absent() {
+	for c in "$cp_station" "$host"; do
+		if printf '%s\n' "$ck_key" | docker exec -i "$c" sh -c 'grep -rqF -f - /etc/qhost /etc/credstore.encrypted /var/log /var/lib/qhost /var/lib/qhost-host 2>/dev/null'; then
+			fail "a file of $c holds the backup key in plain text"
+		fi
+		if docker exec "$c" sh -c 'journalctl --no-pager -q 2>/dev/null' | grep -qF -- "$ck_key"; then fail "the system journal of $c holds the backup key"; fi
+	done
+}
+
+# scenario_control_keys is the part of scenario_control_pairing about the backup keys; see the head of the file. It
+# leaves the target and the area control of the second host for scenario_control_keys_end.
+scenario_control_keys() {
+	ck_target=e2e-keep ck_repo=/srv/e2e-keep-keys ck_file=/etc/qhost/backup-keys.json
+	ck_restic='' ck_list='' ck_creds=''
+	docker exec "$host" sh -c 'command -v restic' >/dev/null || ck_restic=1
+	docker exec "$host" test -e /etc/qhost/backup.json || ck_list=1
+	docker exec "$host" test -e /etc/credstore.encrypted || ck_creds=1
+	if [ -n "$ck_restic" ]; then
+		docker exec "$host" sh -c 'dpkg -i /srv/e2e-apt/pool/updates/restic_*.deb' >/dev/null || fail 'cannot install restic on the first host'
+	fi
+
+	step 'a backup target set up on the first host has its key encrypted for the station, which the sentence names'
+	station_lines | grep -q "control serve $cp_id\" ssh-ed25519 .* escrow=age1" || fail 'the line of the station does not say that it keeps the backup keys'
+	ck_tail=$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n')
+	ck_key=e2e-$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n')-$ck_tail
+	printf '%s\n' "$ck_key" >>"$work/control-secrets"
+	out=$(printf '{"key":"%s","confirm":"%s"}' "$ck_key" "$ck_tail" |
+		docker exec -i -u "$admin" "$host" sudo qhost --output json host apply backup.add-target "$ck_target" local "path=$ck_repo" --confirm 2>"$work/invite.err") ||
+		fail "the target could not be set up: $out $(cat "$work/invite.err")"
+	printf '%s' "$out" | jq -e --arg id "$cp_id" '.warning == "" and (.sentence | contains($id))' >/dev/null || fail "the sentence does not name the station: $out"
+	docker exec "$host" cat "$ck_file" | jq -e --arg t "$ck_target" '.format == 1 and (.targets[$t] | length == 1)' >/dev/null ||
+		fail "$ck_file does not hold the key of $ck_target for the station"
+	[ "$(docker exec "$host" stat -c '%U:%G %a' "$ck_file")" = 'root:qhost 640' ] || fail "$ck_file is $(docker exec "$host" stat -c '%U:%G %a' "$ck_file")"
+
+	step 'a target without a copy is listed as open on the station, and keep-keys on the first host lets the station keep it'
+	docker exec "$host" rm -f "$ck_file" || fail "cannot remove $ck_file"
+	ck_area_was=$(docker exec -u "$admin" "$cp_station" sh -c 'qhost control hosts --output json' | jq -r '.area_control? // "on"' 2>/dev/null || echo on)
+	docker exec -u "$admin" "$cp_station" sudo qhost area on control >/dev/null || fail 'cannot turn on the area control on the second host'
+	wait_for 'the key to be listed as open' 60 keys_open
+	out=$(as_admin 'sudo qhost --output json backup target keep-keys --confirm 2>&1') || fail "keep-keys failed: $out"
+	wait_for 'the second host to keep the key' 60 keys_kept
+
+	step 'with sudo the station shows the key that show-key shows on the first host, and no file or log of either holds it'
+	out=$(as_admin "sudo qhost --output json backup target show-key $ck_target --confirm 2>/dev/null" | jq -r .key)
+	[ "$out" = "$ck_key" ] || fail 'show-key does not show the key of the setup'
+	[ "$(keys_shown)" = "$out" ] || fail 'the station does not show the key of the first host'
+	if out=$(docker exec -u "$admin" "$cp_station" sh -c 'qhost control backup-keys --output json 2>&1'); then fail "the station shows its kept keys without sudo: $out"; fi
+	as_admin 'qhost --output json audit --action backup.keys-read --limit 100' | tr -d ' \n' | grep -q "\"station\":\"$cp_id\"" ||
+		fail 'the action log of the first host does not name the station that read the backup keys'
+	docker exec "$cp_station" qhost --output json audit --action control.backup-keys --limit 100 | tr -d ' \n' | grep -q '"action":"control.backup-keys"' ||
+		fail 'the action log of the second host does not name the display of the kept keys'
+	keys_absent
+}
+
+# scenario_control_keys_end runs after the swap of the SSH key of the second host and puts both hosts back.
+scenario_control_keys_end() {
+	step 'after the swap of its SSH key the station still reads and keeps the backup key, and also once the target is gone'
+	wait_for 'the second host to keep the key after the swap' 60 keys_kept
+	[ "$(keys_shown)" = "$ck_key" ] || fail 'after the swap the station does not show the key'
+	out=$(as_admin "sudo qhost --output json backup target remove $ck_target --confirm 2>&1") || fail "the target could not be removed: $out"
+	docker exec "$host" cat "$ck_file" | jq -e --arg t "$ck_target" '.targets | has($t) | not' >/dev/null || fail "$ck_file still holds the key of the removed target"
+	keys_cell >/dev/null
+	[ "$(keys_shown)" = "$ck_key" ] || fail 'the station dropped the key of a target that is gone'
+	keys_absent
+	if [ "$ck_area_was" = off ]; then
+		docker exec -u "$admin" "$cp_station" sudo qhost area off control >/dev/null || fail 'cannot turn the area control off on the second host'
+	fi
+	docker exec "$host" rm -rf "$ck_repo" "$ck_file" || fail 'cannot remove the repository of the target'
+	if [ -n "$ck_list" ]; then docker exec "$host" rm -f /etc/qhost/backup.json; fi
+	if [ -n "$ck_creds" ]; then docker exec "$host" rmdir /etc/credstore.encrypted || fail 'the folder of the credentials is not empty'; fi
+	if [ -n "$ck_restic" ]; then docker exec "$host" dpkg -P restic >/dev/null || fail 'cannot remove restic from the first host'; fi
+	log "scenario: the station $cp_id kept the key of $ck_target, showed it after the swap of its SSH key and after the target was gone"
 }

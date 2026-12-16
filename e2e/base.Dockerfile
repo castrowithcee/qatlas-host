@@ -202,10 +202,11 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # Debian one above. Dummy packages in two versions: the old ones are installed, the new ones sit in the repository
 # /srv/e2e-rpm, where an advisory (updateinfo.xml) names qhost-e2e-security 1.1 as a security update. A third dummy
 # package, qhost-e2e-recipe, is not installed: it is the package of the test recipe, and neither is mc, a stand-in for the
-# package of the distribution. restic, borgbackup, fzf, micro and fail2ban-server are real packages of EPEL, kept for the
-# sections epel and fail2ban (see below). e2e/lib writes the .repo file, so the source is off until a
+# package of the distribution, nor wireguard-tools, the real one; systemd-resolved, which it needs, is in the image. restic,
+# borgbackup, fzf, micro and fail2ban-server are real packages of EPEL, kept for the sections epel and fail2ban (see
+# below). e2e/lib writes the .repo file, so the source is off until a
 # test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
-RUN dnf install -y rpm-build createrepo_c && dnf clean all
+RUN dnf install -y rpm-build createrepo_c systemd-resolved && dnf clean all
 
 # The service of the automatic updates, installed with its timer off like unattended-upgrades on Debian: the host
 # reaches no package source of the internet when the tests run.
@@ -227,6 +228,8 @@ RUN set -eu; \
 	done; \
 	rm -rf "$top"; \
 	rpm -i "$old"/*.rpm; \
+	dnf download --destdir "$repo" wireguard-tools; \
+	rpm -i --test "$repo"/wireguard-tools-*.rpm; \
 	createrepo_c -q "$repo"; \
 	printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<updates>' \
 		'<update from="qhost-e2e" status="stable" type="security" version="1">' \

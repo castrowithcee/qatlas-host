@@ -181,7 +181,6 @@ cx internal/notifier/notifier_test.go:TestObservationMessagesTellTheCause 17
 cx internal/notifier/notifier_test.go:TestRepairMessagesTellOfTheRestart 19
 cx internal/notifier/notifier_test.go:TestSettingsAreStoredPrivatelyWithoutSecrets 21
 cx internal/proposals/proposals_test.go:TestSubmitStoresAndShows 20
-cx internal/registry/client.go:Client.Labels 20
 cx internal/registry/client.go:Client.bearer 16
 cx internal/rootless/rootless.go:query 17
 cx internal/service/auditlog_test.go:TestEveryRequestLeavesAnEntryWithItsUser 17
@@ -225,7 +224,6 @@ cx internal/service/runs_test.go:TestFailedRollbackPausesUntilResumed 19
 cx internal/service/secrets.go:registerSecretCommands 22
 cx internal/service/secrets_test.go:TestSecretSetListDeleteRoundTrip 18
 cx internal/service/service.go:Run 47
-cx internal/service/sourcecmd.go:inspectService.handleAdd 16
 cx internal/service/sourcecmd_test.go:TestSourceAddBindsAndRunsALocalFolder 21
 cx internal/service/sourcecmd_test.go:TestSourceAddStartsARepositoryWithTheConfirmedFiles 24
 cx internal/service/sourcecmd_test.go:TestSourceRemoveKeepsKeysAndAllowsBindingAgain 18

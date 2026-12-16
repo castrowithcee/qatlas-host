@@ -214,8 +214,8 @@ const (
 
 func catalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), collectionEnglish(), controlEnglish(), controlProposalsEnglish(), routesEnglish(), failureResourcesEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), collectionGerman(), controlGerman(), controlProposalsGerman(), routesGerman(), failureResourcesGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), collectionEnglish(), controlEnglish(), controlReadingsEnglish(), controlProposalsEnglish(), controlGroupsEnglish(), routesEnglish(), failureResourcesEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), collectionGerman(), controlGerman(), controlReadingsGerman(), controlProposalsGerman(), controlGroupsGerman(), routesGerman(), failureResourcesGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -296,8 +296,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], detailHookGerman())
 	maps.Copy(c[i18n.English], detailGrantEnglish())
 	maps.Copy(c[i18n.German], detailGrantGerman())
-	maps.Copy(c[i18n.English], joinTexts(detailSizeEnglish(), detailNetworkEnglish(), detailNetworkActEnglish(), moveCheckEnglish(), stackExportEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(detailSizeGerman(), detailNetworkGerman(), detailNetworkActGerman(), moveCheckGerman(), stackExportGerman()))
+	maps.Copy(c[i18n.English], joinTexts(detailSizeEnglish(), detailNetworkEnglish(), detailNetworkActEnglish(), moveCheckEnglish(), stackExportEnglish(), stackImportEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(detailSizeGerman(), detailNetworkGerman(), detailNetworkActGerman(), moveCheckGerman(), stackExportGerman(), stackImportGerman()))
 	maps.Copy(c[i18n.English], checkSuggestEnglish())
 	maps.Copy(c[i18n.German], checkSuggestGerman())
 	maps.Copy(c[i18n.English], commandEnglish())

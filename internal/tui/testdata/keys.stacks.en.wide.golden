@@ -10,7 +10,13 @@
   [ ] old-tool     -║ > K          check all         Looks for newer images of all stacks of every ║none                
   [ ] photo-album  2║ >                              engine at the registries.                     ║1 error             
   [ ] web-shop     5║   n          add               Creates a new item.                           ║none                
-  [ ] wiki         1║   tab        next field        Moves the focus to the next part of the       ║2 warnings          
+  [ ] wiki         1║   Q          import            Sets up a stack from the encrypted archive of ║2 warnings          
+                    ║                                an export on another host: asks for the file, ║                    
+                    ║                                its passphrase and the new folder, reads the  ║                    
+                    ║                                archive and shows a preview of what the stack ║                    
+                    ║                                may do on this host, then asks again. It also ║                    
+                    ║                                works on an empty page.                       ║                    
+                    ║   tab        next field        Moves the focus to the next part of the       ║                    
                     ║                                screen.                                       ║                    
                     ║   shift+tab  previous field    Moves the focus to the previous part of the   ║                    
                     ║                                screen.                                       ║                    
@@ -34,14 +40,8 @@
                     ║   ctrl+r     restart           Restarts all containers of the stack.         ║                    
                     ║   g          resume            Takes the stack back into regular updates     ║                    
                     ║                                after a failed one.                           ║                    
-                    ║   Z          remove stack      Removes the stack for good after you typed    ║                    
-                    ║                                its name: containers, volumes, folder, data,  ║                    
-                    ║                                secrets, routes and webhooks. Runs and the    ║                    
-                    ║                                Git history stay.                             ║                    
-                    ║                                                                              ║                    
-                    ║ Everywhere                                                                   ║                    
-                    ║ 1-19 of 29                                                                   ║                    
+                    ║ 1-19 of 30                                                                   ║                    
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-enter details  / search  space tick  n add  m menu  R reload  q quit  ? help  k actions                  ↑/↓ choose  1/6
+enter details  / search  space tick  n add  Q import  m menu  R reload  q quit  ? help  k actions        ↑/↓ choose  1/6

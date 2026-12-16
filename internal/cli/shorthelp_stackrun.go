@@ -143,6 +143,19 @@ Example:
 
 Example:
   sudo qhost stack export shop /root/shop.tar.age --confirm`,
+
+	"stack import": `import sets up the stack of an archive that 'qhost stack export' wrote on another host.
+
+- It asks for the passphrase and shows a preview first. Read it: anyone can make an archive, and the stack gets the rights its files ask for on this host. --plan shows only the preview.
+- The import makes the folder /srv/<stack> (or --folder) as a source of its own, copies the data, fills the volumes, loads the dumps, starts the stack and waits for its first run.
+- If a step fails or you press Ctrl-C, everything it made is taken back; the archive never changes.
+- Routes, ports, webhooks, grants and registry logins are not set up. ACLs and extended attributes do not move.
+- --enable-deploy sets up a missing deploy service first. Without --confirm nothing is imported (exit code 2). An agent cannot run it.
+
+Example:
+  sudo qhost stack import /root/shop.tar.age --confirm
+
+See 'qhost help stack-move'.`,
 }
 
 // stackConfigShortHelp is the short form of the commands under 'stack secret' and 'stack settings'.
