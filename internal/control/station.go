@@ -127,7 +127,7 @@ func StationShellArgs(args []string) ([]string, bool) {
 
 // stationQuestions are the commands of the host service a control station may ask, in either role. Each one
 // reads and answers about this host only.
-var stationQuestions = []string{StatusCommand, HostUsageCommand, HostAlertsCommand}
+var stationQuestions = []string{StatusCommand, HostUsageCommand, HostAlertsCommand, HostBackupCommand, HostUpdatesCommand}
 
 // StationAlert is one entry of the answer a control station gets to HostAlertsCommand: when, which program and
 // which service, nothing else.
