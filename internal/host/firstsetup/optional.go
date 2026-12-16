@@ -28,8 +28,10 @@ const BanRecipe = "fail2ban"
 
 // Facts is what the optional steps read from the host. The zero value has every optional step done.
 type Facts struct {
-	// Apt says the host has apt: qhost turns ufw on and installs the ban recipe there only.
+	// Apt says the host has apt: qhost turns ufw on there only.
 	Apt bool
+	// Bans says the host has a package manager the ban recipe installs with.
+	Bans bool
 	// OtherFirewall names a firewall other than ufw that leads the host (firewalld, nftables, iptables or plesk).
 	OtherFirewall string
 	// ContainersOff says ufw leads and the ports Docker publishes still pass in front of it, where qhost can change that.
@@ -47,7 +49,7 @@ func ReadFacts(ctx context.Context) Facts {
 	env := pkgmgr.SystemEnv()
 	fw := hostfirewall.SystemEnv()
 	be := pkgmgr.Detect(env)
-	f := Facts{Apt: be != nil && be.Name() == "apt"}
+	f := Facts{Apt: be != nil && be.Name() == "apt", Bans: be != nil}
 	if auto, err := pkgmgr.ReadAuto(ctx, env); err == nil {
 		f.Auto = auto
 	}
@@ -69,7 +71,7 @@ func (s State) doneOptional(step Step) bool {
 	case StepUpdates:
 		return !s.Auto.Supported || s.Auto.Active
 	case StepBans:
-		return s.BanTool != "" || !s.Apt
+		return s.BanTool != "" || !s.Bans
 	case StepAreas:
 		return !s.AreasOpen
 	}

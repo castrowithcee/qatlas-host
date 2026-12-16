@@ -33,34 +33,53 @@ func (e *Engine) StackAction(ctx context.Context, name, action string) error {
 		return fmt.Errorf("unknown stack action %q", action)
 	}
 	return e.WithStack(ctx, name, "stack "+action, func(ctx context.Context, st stacks.Stack, _ string) error {
-		// The actions leave no run log, so the deployer gets none to write to.
-		var log *Log
 		switch action {
 		case ActionStop:
-			if err := d.Stop(ctx, st, log); err != nil {
-				return err
-			}
-			_, err := e.setHold(ctx, name, true, func(s *StackState) **Hold { return &s.Stopped })
-			return err
+			return e.StopHeld(ctx, st)
 		case ActionStart:
-			if err := d.Start(ctx, st, log); err != nil {
-				return err
-			}
-			if _, err := e.setHold(ctx, name, false, func(s *StackState) **Hold { return &s.Stopped }); err != nil {
-				return err
-			}
-		default:
-			cur, _, err := e.Stack(name)
-			if err != nil {
-				return err
-			}
-			if cur.Stopped != nil {
-				return ErrStackStopped
-			}
-			if err := d.Restart(ctx, st, log); err != nil {
-				return err
-			}
+			return e.StartHeld(ctx, st)
 		}
-		return d.Check(ctx, st, log)
+		cur, _, err := e.Stack(name)
+		if err != nil {
+			return err
+		}
+		if cur.Stopped != nil {
+			return ErrStackStopped
+		}
+		if err := d.Restart(ctx, st, noLog); err != nil {
+			return err
+		}
+		return d.Check(ctx, st, noLog)
 	})
+}
+
+// noLog is the log of the actions, which leave no run log.
+var noLog *Log
+
+// StopHeld stops the containers of the stack and then sets its Stopped mark. The caller holds the run slot of the
+// stack, see WithStack.
+func (e *Engine) StopHeld(ctx context.Context, st stacks.Stack) error {
+	if e.cfg.Deployer == nil {
+		return ErrNoDeployer
+	}
+	if err := e.cfg.Deployer.Stop(ctx, st, noLog); err != nil {
+		return err
+	}
+	_, err := e.setHold(ctx, st.Name, true, func(s *StackState) **Hold { return &s.Stopped })
+	return err
+}
+
+// StartHeld starts the existing containers of the stack, clears its Stopped mark and checks it. The caller holds the run
+// slot of the stack, see WithStack.
+func (e *Engine) StartHeld(ctx context.Context, st stacks.Stack) error {
+	if e.cfg.Deployer == nil {
+		return ErrNoDeployer
+	}
+	if err := e.cfg.Deployer.Start(ctx, st, noLog); err != nil {
+		return err
+	}
+	if _, err := e.setHold(ctx, st.Name, false, func(s *StackState) **Hold { return &s.Stopped }); err != nil {
+		return err
+	}
+	return e.cfg.Deployer.Check(ctx, st, noLog)
 }

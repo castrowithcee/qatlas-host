@@ -143,6 +143,10 @@ var entries = []Entry{
 	deployCmd("backup.dumps.last", ClassRead, ScopeDeploy, "Read how each stack has its data saved consistently (dump by image, command, short stop or files) and what the last run of the dumps did for it, without dump contents.", none, "backup dumps"),
 	deployCmd("backup.restore.parts", ClassRead, ScopeDeploy, "Read what the restore of a stack from the regular backup puts back: "+
 		"its data folders, its own volumes with their folders and its database containers by kind.", stackArg),
+	deployCmd("stack.export.prepare", ClassChange, ScopeStack, "Stop a stack and dump its databases for an encrypted archive that moves it to another host; only root runs it, through the action stack.export.",
+		object([]string{"stack", "file"}, props{"stack": str(), "file": str(), "keep_running": boolean(), "check_only": boolean()})),
+	deployCmd("stack.export.finish", ClassChange, ScopeStack, "End the export of a stack: remove its dumps and, after a failure, start the stack again; only root runs it.",
+		object([]string{"stack"}, props{"stack": str(), "start": boolean(), "commit": str(), "keep_running": boolean()})),
 	deployCmd("backup.dump.load", ClassChange, ScopeDeploy, "Load the dump a restore of a stack left in the state folder into its database "+
 		"container, which is started first when it does not run; root runs it during the restore.",
 		object([]string{"stack", "service"}, props{"stack": str(), "service": str()})),
@@ -252,6 +256,16 @@ var entries = []Entry{
 		"host usage-history-settings set"),
 	hostCmd("usage.history.settings", ClassRead, "Show whether the history of the host load is on and how long each resolution is kept.", none,
 		"host usage-history-settings show"),
+	hostCmd("profile.source", ClassRead, "Show the Git repository profiles are taken from, its last state with each file, its public key and how each layer compares with it.", none,
+		"profile source status", "profile source key"),
+	hostCmd("profile.source.file", ClassRead, "Show a profile of the profile source as the last state has it; a file that does not fit is named without its content.",
+		object([]string{"path"}, props{"path": str(), "commit": str()}), "profile source show"),
+	hostCmd("profile.source.probe", ClassChange, "Show the host key the Git server of an SSH address presents for the profile source.",
+		object([]string{"url"}, props{"url": str(), "allow_changed": boolean()})),
+	hostCmd("profile.source.set", ClassChange, "Set the Git repository profiles are taken from: an SSH address with the confirmed fingerprint of its host key, or a folder on this host.",
+		object([]string{"source"}, props{"source": str(), "fingerprint": str()}), "profile source set"),
+	hostCmd("profile.source.remove", ClassChange, "Remove the profile source with its deploy key and its copy; the profiles of the layers stay.", none, "profile source remove"),
+	hostCmd("profile.source.fetch", ClassChange, "Read the profile source now; nothing it holds has an effect by itself.", none, "profile source fetch"),
 	hostCmd("resource.alerts", ClassRead, "Show the scarce resources that are active now: disk space or inodes of a file system, memory with swap, CPU load, and disks forecast to fill up, each with level, since when, last value and threshold.", none,
 		"host resource-alerts"),
 	hostCmd("resource.alerts.settings", ClassRead, "Show the thresholds and hold times of the resource alerts and the disk forecast.", none,
@@ -297,6 +311,10 @@ var entries = []Entry{
 		"size, new data, failed step and error text) and the snapshots that run listed (short ID, time, size, new data). Read from the files the backup unit leaves; "+
 		"never the repository, a key or a path. Switching it on, off and starting it are the host actions backup.enable, backup.disable and backup.run.",
 		none, "backup status", "backup snapshots"),
+	hostCmd("profile.compare", ClassRead, "Compare the wanted state of the assigned profiles with the host: per building block its layer, a status (fits, differs, needs-root, "+
+		"not-read, not-supported-yet), what differs, and the steps that would bring the host to it, each an action of the host with its arguments that a proposal can name. "+
+		"The host service compares every 15 minutes; refresh compares now. Empty without an assigned profile; never changes the host.",
+		object(nil, props{"refresh": boolean()}), "profile compare"),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
 	hostCmd("software.bans", ClassRead, "List the addresses the blocking tools of the recipes block, fail2ban and CrowdSec: tool, jail, address, since and until. "+
@@ -431,6 +449,8 @@ var entries = []Entry{
 		object([]string{"area", "on"}, props{"area": str(), "on": boolean()}), "area on", "area off"),
 	local("host.area.show", ClassRead, ScopeHost, "Show which purpose areas of the host are on.", none, "area show"),
 	local("host.profile.show", ClassRead, ScopeHost, "Show the wanted state of the host per building block with the layer it comes from.", none, "profile show"),
+	local("host.profile.apply", ClassRoot, ScopeHost, "Bring the host to the wanted state of its assigned profiles: every planned step, or only those of one building block, each as its own change with journal and undo.",
+		object(nil, props{"block": str()}), "profile apply"),
 	local("host.schedule.show", ClassRead, ScopeHost, "Show the places of the schedule of the host: backup, deployment and updates of the host.",
 		none, "schedule show"),
 	local("host.schedule.set", ClassRoot, ScopeHost, "Change the anchor, gap, weekdays, deployment duration or zone of the schedule of the host; the host window follows the deployment place.",

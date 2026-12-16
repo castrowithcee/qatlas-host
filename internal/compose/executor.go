@@ -87,6 +87,9 @@ type Executor struct {
 	// Joins, when set, adds the file that joins a stack to its proxy network as the last compose file of every
 	// call of a stack that has one. A nil Joins leaves every call as it is.
 	Joins *appnet.Store
+	// SysRoot is the root of the file system below which proc and sys are read, "/" when empty.
+	SysRoot string
+	statfs  func(path string) (fsUse, error)
 }
 
 func orDefault(d, def time.Duration) time.Duration {

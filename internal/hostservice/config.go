@@ -9,9 +9,11 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
+	"github.com/castrowithcee/qatlas-host/internal/hostkey"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
@@ -88,6 +90,8 @@ type Config struct {
 	oomEvents func(context.Context, time.Time) (roothelper.OOMEvents, error)
 	// security replaces the sources of the security watch and turns it on. Tests set it.
 	security *securityHooks
+	// profileEnv replaces the access of the building blocks of a profile to the host. Tests set it.
+	profileEnv *profile.Env
 	// helperSocket is the socket of the root helper; empty means roothelper.DefaultSocket. Tests set it.
 	helperSocket string
 	// vaultWorkFactor lowers the cost of a new passphrase of the vault; 0 is the default of the kit. Tests set it.
@@ -97,6 +101,13 @@ type Config struct {
 	// recipeState and cscliPath are the state file of the recipes and the program cscli, whose presence tells a
 	// CrowdSec that qhost does not lead; empty means recipe.StatePath and /usr/bin/cscli. Tests set them.
 	recipeState, cscliPath string
+	// profileDir is the folder of the assigned profiles, profileGit and profileProbe reach the Git server of the profile
+	// source and profileTicker is the clock of its reads; empty means profile.Dir, internal/gitrepo, hostkey.Probe and
+	// time.NewTicker. Tests set them.
+	profileDir    string
+	profileGit    profileGit
+	profileProbe  func(ctx context.Context, host, port string) (hostkey.Key, error)
+	profileTicker func(time.Duration) (<-chan time.Time, func())
 }
 
 // BackupConfig tells the host service where the regular backup leaves what it reads: the result and the list of the

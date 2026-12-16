@@ -28,10 +28,12 @@ var (
 )
 
 // The folders of the dumps in the state folder of a deploy service: DirName holds the last dump of each stack, which
-// the regular backup saves; StageDirName the dumps a restore leaves there to load, a folder per stack.
+// the regular backup saves; StageDirName the dumps a restore leaves there to load, a folder per stack; ExportDirName the
+// dumps made for the export of a stack, removed once the archive holds them.
 const (
-	DirName      = "dumps"
-	StageDirName = "restore"
+	DirName       = "dumps"
+	StageDirName  = "restore"
+	ExportDirName = "export"
 )
 
 // ValidStack reports whether a stack name can name a folder of the store.
@@ -98,6 +100,19 @@ func (s Store) SaveFile(stack, name string, write func(io.Writer) error) (string
 		return "", 0, err
 	}
 	return filepath.Join(dir.Path(), name), size, dir.Sync()
+}
+
+// Remove deletes the folder of stack with all its dumps; a missing one is no error.
+func (s Store) Remove(stack string) error {
+	if !stackName.MatchString(stack) {
+		return errors.New("the stack name cannot name a folder of the store")
+	}
+	root, err := s.open()
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	return root.RemoveAll(stack)
 }
 
 // writeFile gives f the rights of a dump, writes it with write and closes it; it answers the size written.

@@ -7,6 +7,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/resourcecheck"
 )
 
 // failureDetail is an open failure as the text of its finding: since when, what and where, and the cause in short.
@@ -18,6 +19,8 @@ func failureDetail(f engine.Failure) string {
 	d := f.Finding
 	if f.Cause == notifier.CauseOOM {
 		detail += "; killed for lack of memory"
+	} else if n := resourcecheck.Note(f.Cause); n != "" {
+		detail += "; " + n
 	}
 	switch {
 	case d == nil:
@@ -38,7 +41,7 @@ func failureInfo(f engine.Failure) *control.FailureInfo {
 	out := &control.FailureInfo{Kind: printable(f.Kind), Container: printable(f.Container), Since: f.Since, Cause: printable(f.Cause)}
 	if d := f.Finding; d != nil {
 		out.Finding = &control.FailureFinding{State: printable(d.State), Health: printable(d.Health), ExitCode: d.ExitCode,
-			OOMKilled: d.OOMKilled, Restarts: d.Restarts}
+			OOMKilled: d.OOMKilled, Restarts: d.Restarts, Resources: d.Resources}
 		for _, p := range d.Probes {
 			out.Finding.Probes = append(out.Finding.Probes, control.FailureProbe{ExitCode: p.ExitCode, Output: maskControl(p.Output)})
 		}

@@ -40,7 +40,7 @@ var builtinSteps = map[string]bool{
 	stepBackupTarget: true, stepBackupCron: true, stepVPNHub: true, stepVPNMove: true, stepVPNMember: true, stepVPNDevice: true, stepVPNTakeOver: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
 	stepRouteApply: true, stepRouteRestore: true,
 	stepStackRestoreStop: true, stepStackRestoreData: true, stepStackDumpLoad: true, stepStackRestoreStart: true,
-	stepBackupExport: true, stepBackupUnpack: true,
+	stepBackupExport: true, stepBackupUnpack: true, stepStackExport: true,
 }
 
 // accountLookup resolves the user a built-in step works for.
@@ -56,7 +56,7 @@ var commandSteps = map[string]func(Command) error{stepStationRemove: runStationS
 	stepStackRestoreStop: runStackRestoreStep, stepStackRestoreData: runStackRestoreStep, stepStackDumpLoad: runStackRestoreStep,
 	stepStackRestoreStart: runStackRestoreStep,
 	stepVPNTakeOver:       runVPNTakeOverStep,
-	stepBackupExport:      runBackupExportStep, stepBackupUnpack: runBackupUnpackStep}
+	stepBackupExport:      runBackupExportStep, stepBackupUnpack: runBackupUnpackStep, stepStackExport: runStackExportStep}
 
 func runBuiltin(c Command, lookup accountLookup) error {
 	switch {
