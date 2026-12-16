@@ -23,15 +23,17 @@ type layout struct {
 	cache, state string
 	// metrics is the live history database of the host service; group may read the result.
 	metrics, group string
+	// deploy is the pattern of the state folders of the deploy instances.
+	deploy string
 }
 
-var hostLayout = layout{cache: CacheDir, state: StateDir, metrics: metricsDB, group: "qhost"}
+var hostLayout = layout{cache: CacheDir, state: StateDir, metrics: metricsDB, group: "qhost", deploy: deployState}
 
 // run holds the files of the current run; the result step removes it.
 func (l layout) run() string { return l.cache + "/run" }
 
-// staging holds what the backup saves besides the paths of the host: the package list and the copy of the
-// history database.
+// staging holds what the backup saves besides the paths of the host: the package list and the copies of the
+// history database and of the runtime databases.
 func (l layout) staging() string { return l.cache + "/host" }
 
 func (l layout) result() string { return l.state + "/result" }
@@ -66,16 +68,26 @@ func includeScript(borg bool) string {
 	return `for pat in "$@"; do for p in $pat; do if [ -e "$p" ] || [ -L "$p" ]; then echo ` + line + `; fi; done; done`
 }
 
-// metricsScript copies the history database while it is written: it copies the file and its write-ahead log and
-// accepts the copies once both still equal the live files, which shows that nothing wrote between the copies. It
-// tries 10 times and then leaves the database out of the run, which is no reason to lose the backup.
+// metricsScript copies the history database of the host service and the runtime database of every deploy
+// instance while they are written. A copy takes the file and its write-ahead log and is accepted once both still
+// equal the live files, which shows that nothing wrote between the copies. It tries 10 times and then leaves
+// that database out of the run, which is no reason to lose the backup. The state folder of a rootless instance
+// belongs to its user, so a link there is never followed: neither the folder nor the file is copied through one,
+// and a link is copied as a link. The copies of the instances lie in runtime/ named after the state folder.
 func (l layout) metricsScript() string {
-	return `m=` + l.metrics + `; c=` + l.staging() + `/metrics.db; i=0; [ -e "$m" ] || exit 0; while :; do ` +
-		`cp "$m" "$c" && if [ -e "$m-wal" ]; then cp "$m-wal" "$c-wal"; else rm -f "$c-wal"; fi && ` +
-		`cmp -s "$m" "$c" && if [ -e "$m-wal" ]; then cmp -s "$m-wal" "$c-wal"; fi && exit 0; ` +
+	return `copydb() { m=$1; c=$2; i=0; [ -f "$m" ] && [ ! -L "$m" ] || return 0; while :; do ` +
+		`cp -P "$m" "$c" && if [ -e "$m-wal" ]; then cp -P "$m-wal" "$c-wal"; else rm -f "$c-wal"; fi && ` +
+		`cmp -s "$m" "$c" && if [ -e "$m-wal" ]; then cmp -s "$m-wal" "$c-wal"; fi && return 0; ` +
 		`i=$((i+1)); if [ "$i" -ge 10 ]; then rm -f "$c" "$c-wal"; ` +
-		`echo "$m changed during 10 copies and is left out of this backup" >&2; exit 0; fi; sleep 3; done`
+		`echo "$m changed during 10 copies and is left out of this backup" >&2; return 0; fi; sleep 3; done; }; ` +
+		`copydb ` + l.metrics + ` ` + l.staging() + `/metrics.db; mkdir -p ` + l.staging() + `/runtime; ` +
+		`for d in ` + l.deploy + `; do [ -d "$d" ] && [ ! -L "$d" ] && copydb "$d/` + runtimeFile + `" ` +
+		l.staging() + `/runtime/"${d##*/}".db; done; exit 0`
 }
+
+// SavesRuntimeData reports whether the content of the service unit copies the runtime databases; a unit an earlier
+// release wrote does not.
+func SavesRuntimeData(unit string) bool { return strings.Contains(unit, runtimeFile) }
 
 // resultScript writes the result of the run, whether it succeeded or not: $1 is the target, SERVICE_RESULT and
 // EXIT_STATUS come from systemd. It writes a new file and renames it, so a reader never sees half a result, and

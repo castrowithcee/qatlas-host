@@ -53,7 +53,7 @@
 # C restarts the interface (wg-quick down and up) to resolve again, as an app would at its next connect; its configuration
 # file stays as it was, and B shows a handshake with C. Then sudo qhost vpn hub remove takes A out of service, its key is
 # gone, and C still reaches the hub. B and C run only for this section.
-# Debian only: the recipe wireguard is apt only.
+# Debian only: the hub needs ufw.
 # Needs install: the host service, the release, the journal of the host changes and /etc/qhost-deploy of the deploy
 # service, where the firewall actions keep the list of open ports, and the release the second host installs. ufw is
 # turned on here and put back off at the end when it was off. It uses the helpers of the section software.

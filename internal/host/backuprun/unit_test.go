@@ -85,6 +85,7 @@ func TestServiceRunsTheStepsWithTheScopeTheExclusionsAndTheRetention(t *testing.
 		" include /etc /home /root /srv /opt /var/lib/docker/volumes /var/lib/qhost '/var/lib/qhost-deploy*' /var/lib/qhost-host/journal '/data/*' /var/cache/qhost-backup/host\n",
 		" backup --json --tag qhost --exclude-caches --files-from-verbatim /var/cache/qhost-backup/run/include ",
 		" --exclude=/var/lib/qhost-host/vault/machine-key '--exclude=/var/lib/qhost-deploy*/backups' --exclude=/var/lib/qhost/metrics.db ",
+		" '--exclude=/var/lib/qhost-deploy*/runtime.db' '--exclude=/var/lib/qhost-deploy*/runtime.db-wal' '--exclude=/var/lib/qhost-deploy*/runtime.db-shm' ",
 		" '--exclude=/home/*/.cache' --exclude=/root/.cache --exclude=/srv/scratch\n",
 		" restic --cache-dir /var/cache/qhost-backup/restic --password-file /run/credentials/qhost-backup.service/qhost-backup-disk.key --repo /srv/backup ",
 		" forget --prune --tag qhost --group-by host --keep-daily 3 --keep-weekly 2 --keep-monthly 1\n",
@@ -195,11 +196,12 @@ func TestTimerStartsAtThePlaceAndCatchesUpAMissedRun(t *testing.T) {
 
 // resticUnitHashes are the SHA-256 of the units for restic as the release before the choice of the tool wrote them,
 // for the settings of TestTheUnitsForResticStayByteForByteAsBefore: a target with restic keeps its units unchanged.
+// A change of the step that copies the databases changes all four service hashes, not the check hashes.
 var resticUnitHashes = map[string][2]string{
-	"local": {"0de519f2f513885ad612533ae9e4f0f0ebb3cade4dbfaf6dfba39993332dfca6", "e8acba899d99d2bb249b1d26e9afc45cdf5a15dd6a45a21f5aad3ec4c08e663d"},
-	"sftp":  {"fa1d0379fe533624b90c69f0a89091296177bd57a02c14d5dd014bd8362d1534", "205a134e92b0428457e832f91bd5bb06cfae7cae59daafcb43829f26d0295cab"},
-	"s3":    {"c88fec7c3fd28dbbd1fb36a66b8fcdd9e06fdd78a69c7b4edc6ac6376e977333", "6a8567bf9a09d933018a10ab8a15730fb74423b2a29625b565684ee8af994fbc"},
-	"rest":  {"46adf7d5bda3a6aacfddce93f262e0808f47a289a37196d13ea4ee1438acc6b2", "007705793dc4204d056fecca503e3c1b0f4d643425f9b4238bec94c21e914862"},
+	"local": {"813eb9a5a65e28b87c181142165c1bda14e3c5ae838225b3c1579e6fb0028a52", "e8acba899d99d2bb249b1d26e9afc45cdf5a15dd6a45a21f5aad3ec4c08e663d"},
+	"sftp":  {"307336fe09e45fd6420e2cfa578e808d81c5e6a991e8618d5f2613976563f5d5", "205a134e92b0428457e832f91bd5bb06cfae7cae59daafcb43829f26d0295cab"},
+	"s3":    {"2842520b55652328a5f78ca320ffc42d69c05d1aff2c63e4204c6732d9f3415a", "6a8567bf9a09d933018a10ab8a15730fb74423b2a29625b565684ee8af994fbc"},
+	"rest":  {"ea2b7a9d0b034fbf83eeea4076ce9de3917c6046fa9583db9c409b30f39469ec", "007705793dc4204d056fecca503e3c1b0f4d643425f9b4238bec94c21e914862"},
 }
 
 func TestTheUnitsForResticStayByteForByteAsBefore(t *testing.T) {
