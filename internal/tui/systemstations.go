@@ -52,7 +52,7 @@ type hostStationsMsg struct {
 
 func newStationList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, error) {
 	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
-		{Title: textColStation}, {Title: textColRole}, {Title: textColFingerprint, Flex: true}, {Title: textColLastAccess}},
+		{Title: textColStation}, {Title: textColRole}, {Title: textColFingerprint, Flex: true}, {Title: textColKeepsKeys, Optional: true}, {Title: textColLastAccess}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textStationsEmpty}, keys, text)
 	if err != nil {
 		return nil, err
@@ -87,6 +87,7 @@ func (msg hostStationsMsg) applyTo(m *Model) {
 	if msg.err == nil {
 		p.items = msg.res.Stations
 		m.fillStations()
+		m.fillBackupTargets() // the keys kept per target name the stations
 	}
 }
 
@@ -113,7 +114,11 @@ func (m *Model) fillStations() {
 		if fingerprint == "" {
 			fingerprint = t.Lookup(textNoValue)
 		}
-		items[i] = kittui.ListItem{ID: id, Cells: []string{shown[i], m.stationRoleWord(s.Role), fingerprint, last}}
+		keeps := t.Lookup(textNo)
+		if s.KeepsBackupKeys {
+			keeps = t.Lookup(textYes)
+		}
+		items[i] = kittui.ListItem{ID: id, Cells: []string{shown[i], m.stationRoleWord(s.Role), fingerprint, keeps, last}}
 		p.byID[id] = s
 	}
 	if err := p.list.SetItems(items); err != nil {

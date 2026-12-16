@@ -173,6 +173,11 @@ type StationInfo struct {
 	Role        string     `json:"role"`
 	Fingerprint string     `json:"fingerprint,omitempty"`
 	LastAccess  *time.Time `json:"last_access,omitempty"`
+	// KeepsBackupKeys says that the station keeps the keys of the backup targets of this host.
+	KeepsBackupKeys bool `json:"keeps_backup_keys,omitempty"`
+	// BackupKeyRecipient is the public key the host encrypts the backup keys to for this station; it tells which
+	// station holds which copy and is no secret. The answer goes to administrators only.
+	BackupKeyRecipient string `json:"backup_key_recipient,omitempty"`
 }
 
 // StationListResult answers StationListCommand, those of the role read first, each role in the order of its key file.
@@ -185,14 +190,19 @@ type StationListResult struct {
 // invitation. Its arguments are StationPairArgs.
 const StationPairCommand = "station.pair"
 
-// StationPairArgs carries the base64 blob of the ssh-ed25519 public key of the station.
+// StationPairArgs carries the base64 blob of the ssh-ed25519 public key of the station and the recipient it wants the
+// backup keys of this host encrypted to; a station of an earlier release names none.
 type StationPairArgs struct {
-	Key string `json:"key"`
+	Key    string `json:"key"`
+	Escrow string `json:"escrow,omitempty"`
 }
 
-// StationPairResult answers StationPairCommand with the id the key is registered under.
+// StationPairResult answers StationPairCommand with the id the key is registered under. Escrow says that the
+// recipient was taken, which the invitation decides; it is left out otherwise, because a station of an earlier
+// release refuses an answer with a field it does not know.
 type StationPairResult struct {
-	ID string `json:"id"`
+	ID     string `json:"id"`
+	Escrow bool   `json:"escrow,omitempty"`
 }
 
 // StationRekeyCommand swaps the key in the line of the control station that the request names for a new one. Only

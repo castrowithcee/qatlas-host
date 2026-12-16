@@ -109,7 +109,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actHostReboot:     {onUpdates},
 	actReject:         {onProposals, onHostProposals},
 	// The proposals to a coupled host act in the view of a host in Control only.
-	actCtlUpdates: {onControl}, actCtlRecipe: {onControl}, actCtlService: {onControl}, actCtlWithdraw: {onControl},
+	actCtlUpdates: {onControl}, actCtlRecipe: {onControl}, actCtlService: {onControl}, actCtlWithdraw: {onControl}, actCtlShowKeys: {onControl},
 	// Groups of the hosts act on the list and the view of a host in Control.
 	actCtlGroup: {onControl}, actCtlGroupRename: {onControl},
 	// Pairing acts on Host > Control stations only.
@@ -137,7 +137,7 @@ var actionPages = map[kittui.ActionID][]string{
 	// The pages of entries act in the full view of Monitoring > Logs only.
 	actLogsNext: {onLogs}, actLogsPrev: {onLogs},
 	// Checking a backup target and showing its key act on the Backups area only.
-	actBackupCheck: {onBackups}, actBackupShowKey: {onBackups},
+	actBackupCheck: {onBackups}, actBackupShowKey: {onBackups}, actBackupKeepKeys: {onBackups},
 	// Switching the regular backup on and off and running it act on its page only.
 	actBackupOn: {onBackupRegular}, actBackupOff: {onBackupRegular}, actBackupNow: {onBackupRegular}, actBackupAdopt: {onBackupRegular},
 	actBackupBrowse: {onBackupRegular}, actBackupRestore: {onBackupRegular}, actBackupRestoreStack: {onBackupRegular}, actBackupExport: {onBackupRegular}, actBackupImport: {onBackupRegular},

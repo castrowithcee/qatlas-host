@@ -1,6 +1,6 @@
 ---
 title: Leitstelle
-keywords: [Leitstelle, Hosts, gekoppelt, erreichbar, nicht erreichbar, Host-Key, Fingerabdruck, Auslastung, Alarme, Backup, Updates]
+keywords: [Leitstelle, Hosts, gekoppelt, erreichbar, nicht erreichbar, Host-Key, Fingerabdruck, Auslastung, Alarme, Backup, Updates, Backup-Schlüssel, verwahrt]
 ---
 # Leitstelle
 
@@ -12,7 +12,7 @@ Die Liste hat eine Zeile je Host: seinen Namen (die Adresse, mit Port, wenn er n
 - **noch nicht abgefragt**: Seit dem Start des Host-Dienstes ist keine Abfrage fertig geworden.
 - **nicht erreichbar**, mit Ursache: keine Verbindung, Host-Key geändert, Zugang abgewiesen, ungültige Antwort oder keine Antwort.
 
-Der Host-Dienst fragt jeden Host alle 5 Minuten per SSH ab, mit dem Schlüssel dieses Hosts, und stellt nur feste Lesefragen: Version, Auslastung, Alarme, letztes Backup und offene Updates. Die Antwort zu den Alarmen enthält je Eintrag nur Zeit, Programm und Dienst. Die Antwort zum Backup enthält nur, wann der letzte Lauf endete und wie. Die Antwort zu den Updates enthält nur Zahlen. Kein Ziel, kein Fehlertext, kein Stack-Name und kein Paketname wird gesendet. Bevor er sich anmeldet, vergleicht er den Host-Key mit dem, der beim Koppeln gespeichert wurde. Weicht er ab, wird nichts gesendet.
+Der Host-Dienst fragt jeden Host alle 5 Minuten per SSH ab, mit dem Schlüssel dieses Hosts, und stellt nur feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates und, wenn diese Leitstelle sie verwahren darf, die Backup-Schlüssel. Die Antwort zu den Alarmen enthält je Eintrag nur Zeit, Programm und Dienst. Die Antwort zum Backup enthält nur, wann der letzte Lauf endete und wie. Die Antwort zu den Updates enthält nur Zahlen. Kein Fehlertext, kein Stack-Name und kein Paketname wird gesendet. Die Namen der Backup-Ziele und ihre nur für diese Leitstelle verschlüsselten Schlüssel gehen nur dann mit, wenn der Host ihr die Verwahrung erlaubt hat. Bevor er sich anmeldet, vergleicht er den Host-Key mit dem, der beim Koppeln gespeichert wurde. Weicht er ab, wird nichts gesendet.
 
 Die Spalte Schlüsseltausch ist leer, solange jeder Host den aktuellen Schlüssel dieser Leitstelle hat, und zeigt "offen" für einen Host, der noch nur einen älteren annimmt, weil ihn ein Tausch des Schlüssels nicht erreicht hat. Die Liste sagt das dann über sich, und die Ansicht des Hosts wiederholt es im Feld Kopplung. Der Host-Dienst zieht einen solchen Host beim nächsten Kontakt nach, solange der Zweckbereich control an ist, und sendet dabei nur den öffentlichen Teil des neuen Schlüssels über den festen Befehl der Kopplung. Auch der nächste Tausch des Schlüssels unter Host > Leitstellen ({rekeystation}) zieht ihn nach. Beide Seiten halten jeden Tausch mit der Kennung der Leitstelle im Aktionslog fest, nie einen Schlüssel.
 
@@ -22,6 +22,10 @@ Bei Verlust des Schlüssels oder Verdacht auf fremde Hände hilft der Tausch nic
 - {reload} fragt die Hosts sofort ab und wartet auf ihre Antworten. Die Liste bleibt dabei bedienbar. In der Ansicht eines Hosts liest es auch die Vorschläge neu.
 - {search} filtert die Liste nach Host und Gruppenname, {back} schließt die Ansicht oder löscht den Filter.
 - {ctlgroup} setzt den Host in eine Gruppe. Mit Gruppen steht die Liste in Abschnitten, siehe Gruppen.
+
+Die Ansicht eines Hosts hat auch ein Feld Backup-Schlüssel. Wurde der Host so gekoppelt, dass seine Backup-Schlüssel verwahrt werden, listet das Feld jedes Backup-Ziel des Hosts mit „verwahrt seit“ und der Zeit, oder mit „offen“, solange der Host diesen Schlüssel noch nicht für diese Leitstelle verschlüsselt hat. Bei einem offenen Schlüssel führst du auf jenem Host `sudo qhost backup target keep-keys` aus oder wählst unter Backups, Ziele „Schlüssel verwahren“. „Nicht verwahrt“ heißt, dass die Kopplung ohne diese Wahl entstand, und „ältere Version“, dass der Host dafür zu alt ist. Eine Kopplung von vor dieser Version verwahrt nichts: Entferne sie und lade diese Leitstelle neu ein.
+
+{ctlshowkeys} zeigt die verwahrten Backup-Schlüssel des markierten Hosts im Klartext, auch wenn der Host nicht erreichbar ist. Dafür ist es da, nachdem ein Host verloren ging. sudo fragt nach deinem Passwort, dann bleiben die Schlüssel auf dem Bildschirm, bis du die Meldung schließt. Journal und Aktionsprotokoll halten nur fest, dass sie angezeigt wurden. Die Schlüssel öffnen die Repositorys der Ziele, nicht aber deren Adresse oder Zugang: Sichere diese selbst.
 
 Eine leere Liste heißt, dass noch kein Host gekoppelt ist. Koppele einen unter Host > Leitstellen mit "mit Host koppeln": Den Einladungstext gibt dir der Host, du fügst ihn dort ein.
 

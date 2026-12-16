@@ -13,16 +13,19 @@ import (
 	"golang.org/x/crypto/ssh"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/keyescrow"
 )
 
 // fakeRegistry records the keys it was given and answers with err or the id of the station.
 type fakeRegistry struct {
-	keys []string
-	err  error
+	keys       []string
+	recipients []string
+	err        error
 }
 
-func (r *fakeRegistry) register(_ context.Context, key string) (json.RawMessage, error) {
+func (r *fakeRegistry) register(_ context.Context, key, recipient string) (json.RawMessage, error) {
 	r.keys = append(r.keys, key)
+	r.recipients = append(r.recipients, recipient)
 	return json.RawMessage(`{"id":"office"}`), r.err
 }
 
@@ -80,6 +83,29 @@ func TestPairingRefusesEveryOtherLine(t *testing.T) {
 		resp, _ := pairOnce(t, r, c.input)
 		if resp.OK || resp.Error == nil || resp.Error.Code != c.code || len(r.keys) != 0 {
 			t.Errorf("%s: answer %+v, registered %v", name, resp.Error, r.keys)
+		}
+	}
+}
+
+func TestPairingHandsOverTheRecipientOfTheBackupKeysOnlyInItsForm(t *testing.T) {
+	k, err := keyescrow.NewKey()
+	if err != nil {
+		t.Fatal(err)
+	}
+	to := k.Recipient()
+	line := func(escrow string) string {
+		return `{"v":1,"key":"` + authorizedKey(t) + `","escrow":"` + escrow + `"}` + "\n"
+	}
+	r := &fakeRegistry{}
+	if resp, out := pairOnce(t, r, line(to)); !resp.OK || len(r.recipients) != 1 || r.recipients[0] != to {
+		t.Fatalf("answer %s, recipients %v", out, r.recipients)
+	}
+	if len(line(to)) > MaxPairLineBytes/2 {
+		t.Fatalf("the line of %d bytes comes near the limit of an earlier release", len(line(to)))
+	}
+	for _, bad := range []string{"yes", strings.ToUpper(to), to + " x"} {
+		if resp, _ := pairOnce(t, r, line(bad)); resp.Error == nil || resp.Error.Code != control.CodeBadRequest || len(r.recipients) != 1 {
+			t.Errorf("%q: %+v", bad, resp)
 		}
 	}
 }

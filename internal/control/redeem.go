@@ -20,6 +20,8 @@ type RedeemResult struct {
 	Role        string `json:"role"`
 	KeyType     string `json:"host_key_type"`
 	Fingerprint string `json:"host_key_fingerprint"`
+	// KeepsBackupKeys says that this host keeps the keys of the backup targets of the other host.
+	KeepsBackupKeys bool `json:"keeps_backup_keys,omitempty"`
 }
 
 // RedeemTimeout is how long a client should wait for ControlRedeemCommand: the whole exchange with the other host

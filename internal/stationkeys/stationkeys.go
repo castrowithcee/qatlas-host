@@ -5,7 +5,8 @@
 //
 // The id and the forced command are the whole line before the key; no other option is accepted, so a line that
 // anybody wrote differently grants nothing in the host service. The role of a station is that of the account whose
-// key file holds the line, never a part of the line; the comment is free text. The same lines serve the list and the
+// key file holds the line, never a part of the line; the comment is free text, in which Key.Paired reads what pairing
+// wrote. The same lines serve the list and the
 // removal of stations.
 package stationkeys
 

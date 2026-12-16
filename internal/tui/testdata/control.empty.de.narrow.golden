@@ -9,6 +9,6 @@
   Dieser Host meldet sich bei jedem Host der Liste alle 
   5 Minuten per SSH mit seinem eigenen Schlüssel an und 
   stellt nur feste Lesefragen: Version, Auslastung,     
-  Alarme, letztes Backup und offene Updates. Er ändert  
-  von sich aus nichts auf den Hosts: Ein Vorschlag geht 
+  Alarme, letztes Backup, offene Updates und die        
+  verschlüsselten Backup-Schlüssel, die diese Leitstelle
 m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     

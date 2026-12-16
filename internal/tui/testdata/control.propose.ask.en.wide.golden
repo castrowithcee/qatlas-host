@@ -1,7 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                         [ g group ] [ z withdraw ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
+         [ s show keys ] [ g group ] [ z withdraw ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -39,6 +39,6 @@
 │ Host key fingerprint                                                                                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Nothing changes on the host until an administrator there applies a proposal. The state comes from the host each      │
-? help  k actions                                                                                                  39/49
+╭─ Backup keys ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ This host is of an older version and does not offer to keep its backup keys. After its update, remove this station   │
+? help  k actions                                                                                                  39/53

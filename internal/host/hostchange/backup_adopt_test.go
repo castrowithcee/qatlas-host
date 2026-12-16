@@ -56,6 +56,9 @@ func (w *adoptWorld) builtin(c Command) error {
 		return runBackupCronStep(c, w.root)
 	case stepBackupTarget:
 		return runBackupTargetStep(c, systemFileOps)
+	case stepBackupKeys:
+		decrypt := func(context.Context, string) (string, error) { return w.lastKey, nil }
+		return runBackupKeysStep(context.Background(), c, decrypt, systemFileOps)
 	}
 	return runFileStep(c, systemFileOps)
 }

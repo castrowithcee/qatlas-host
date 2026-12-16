@@ -2,11 +2,6 @@
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
             [ p install a recipe ] [ u install updates ]
-│ Swap                  0 B / 2.0 GiB  0 %             │
-│ Alerts                2                              │
-│ Last backup           2026-10-28 03:05:00 ok         │
-│ Open updates          7 (2 security), restart        │
-│ Restart needed        yes                            │
 │ Package list updated  2026-10-28 06:00:00            │
 ╰──────────────────────────────────────────────────────╯
 ╭─ File systems ───────────────────────────────────────╮
@@ -26,6 +21,11 @@
 │ Group                           -                    │
 │ Host key fingerprint                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
+╰──────────────────────────────────────────────────────╯
+╭─ Backup keys ────────────────────────────────────────╮
+│ This host is of an older version and does not offer  │
+│ to keep its backup keys. After its update, remove    │
+│ this station on that host and invite it again.       │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────╮
 │ Nothing changes on the host until an administrator   │

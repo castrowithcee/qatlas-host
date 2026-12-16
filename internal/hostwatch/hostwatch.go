@@ -43,10 +43,11 @@ type Watch struct {
 	ctx context.Context
 	wg  sync.WaitGroup
 
-	// mu guards running and results and is never held over network work.
+	// mu guards running, results and kept and is never held over network work.
 	mu      sync.Mutex
 	running chan struct{}
 	results map[string]stationquery.Result
+	kept    map[string]backupKeys
 }
 
 // Key identifies the host of p among the results.
@@ -164,8 +165,9 @@ func (w *Watch) round() {
 	if w.ctx.Err() != nil {
 		return
 	}
+	kept := w.keepBackupKeys(list, next)
 	w.mu.Lock()
-	w.results = next
+	w.results, w.kept = next, kept
 	w.mu.Unlock()
 }
 
@@ -197,7 +199,7 @@ func (w *Watch) Hosts(refresh bool) (control.HostsResult, error) {
 	for _, p := range list {
 		r, ok := w.results[Key(p)]
 		e := hostEntry(p, r, ok)
-		e.KeySwapOpen = keys.SwapOpen(p)
+		e.KeySwapOpen, e.BackupKeys = keys.SwapOpen(p), w.kept[Key(p)]
 		res.Hosts = append(res.Hosts, e)
 	}
 	return res, nil

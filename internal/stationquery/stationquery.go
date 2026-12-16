@@ -77,6 +77,8 @@ type Result struct {
 	Alerts      Reading[[]control.StationAlert]
 	LastBackup  Reading[control.StationBackupResult]
 	OpenUpdates Reading[control.HostUpdatesResult]
+	// BackupKeys are encrypted to this station; nothing but their form is checked.
+	BackupKeys Reading[control.StationBackupKeysResult]
 }
 
 // Name is how a host is called: its address, with the port when it is not 22.
@@ -258,6 +260,7 @@ func converse(client *ssh.Client, res *Result) error {
 	if br.Buffered() > 0 {
 		return reasonError(ReasonInvalidAnswer)
 	}
+	askBackupKeys(in, br, res)
 	return nil
 }
 

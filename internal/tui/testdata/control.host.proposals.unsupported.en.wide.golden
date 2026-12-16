@@ -1,11 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                        [ g group ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Readings ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Version               v1.4.0                                                                                         │
-│ CPU                   12 %                                                                                           │
+                        [ s show keys ] [ g group ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
 │ Cores                 4                                                                                              │
 │ Load 1/5/15 min       0.50 / 0.40 / 0.30                                                                             │
 │ Memory                2.0 GiB / 8.0 GiB  25 %                                                                        │
@@ -34,6 +30,10 @@
 │ Host key fingerprint                                                                                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Backup keys ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ This host is of an older version and does not offer to keep its backup keys. After its update, remove this station   │
+│ on that host and invite it again.                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Nothing changes on the host until an administrator there applies a proposal. The state comes from the host each      │
 │ time.                                                                                                                │
@@ -41,4 +41,4 @@
 │ The version of qhost on that host does not know proposals from a control station.                                    │
 │ Next step: Update qhost on that host, then press R.                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  44/44
+esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  48/48

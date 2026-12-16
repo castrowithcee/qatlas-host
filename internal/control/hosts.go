@@ -58,6 +58,9 @@ type HostEntry struct {
 
 	LastBackup  HostReading[StationBackupResult] `json:"last_backup"`
 	OpenUpdates HostReading[HostUpdatesResult]   `json:"open_updates"`
+
+	// BackupKeys is what this station keeps, never a key.
+	BackupKeys HostReading[HostBackupKeys] `json:"backup_keys"`
 }
 
 // HostReading is one piece of information of a host; Available is false when the host does not give it.

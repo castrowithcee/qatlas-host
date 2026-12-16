@@ -19,6 +19,8 @@ const (
 	// BackupAnswer is that of a host whose regular backup is on and ran well; UpdatesAnswer one with open updates.
 	BackupAnswer  = `{"v":1,"ok":true,"result":{"enabled":true,"last":{"finished":"2026-01-01T03:00:00Z","result":"ok"}}}` + "\n"
 	UpdatesAnswer = `{"v":1,"ok":true,"result":{"supported":true,"open":5,"security":2,"reboot_required":true}}` + "\n"
+	// NotAllowedAnswer is that of an older host to a question it does not know.
+	NotAllowedAnswer = `{"v":1,"ok":false,"error":{"code":"not-allowed","message":"a control station may not ask this question"}}` + "\n"
 )
 
 // Station is a fake coupled host: it accepts one key of the station, answers the read questions and swaps the key
@@ -41,7 +43,7 @@ type Station struct {
 func StartStation(t testing.TB, key ssh.PublicKey, id string, rekey func(key string) (answer string, swap bool)) *Station {
 	t.Helper()
 	s := &Station{id: id, key: key, rekey: rekey}
-	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, MaxLines: 5, Answer: s.answer})
+	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, MaxLines: 6, Answer: s.answer})
 	done := make(chan struct{})
 	t.Cleanup(func() { close(done) })
 	go func() {
@@ -87,6 +89,8 @@ func (s *Station) answer(line string) []byte {
 		return []byte(BackupAnswer)
 	case strings.Contains(line, `"updates.read"`):
 		return []byte(UpdatesAnswer)
+	case strings.Contains(line, `"station.backup-keys"`):
+		return []byte(NotAllowedAnswer)
 	case line == "":
 		return []byte("\n")
 	}

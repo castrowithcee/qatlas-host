@@ -9,7 +9,7 @@ var controlShortHelp = map[string]string{
 - remove ends the access of a station at once and needs root.
 - redeem takes the token of another host and couples this host to it; it needs root and asks for the token without echo.
 - hosts shows the hosts this host is coupled to with state, version, load, alerts, last backup and open updates; it needs the purpose area control (sudo qhost area on control) and no sudo for administrators.
-- rekey swaps the key of this host on every coupled host without a new token; it needs root.
+- rekey swaps the key of this host on every coupled host without a new token; backup-keys shows the kept backup keys of the coupled hosts, also of a lost one; both need root.
 - group set, group clear and group rename put the coupled hosts into named groups that only order the list of hosts and grant nothing; they need root.
 - propose, proposals and withdraw send a coupled host a proposal, list the sent ones and take one back; no sudo.
 - Every request is in the action log with the id of the station.
@@ -18,7 +18,7 @@ Examples:
   qhost control list
   sudo qhost control remove office`,
 
-	"control list": `list shows each control station of both key files with its id, role, the fingerprint of its key and the time of its latest request, or never. The key itself is never shown.
+	"control list": `list shows each control station of both key files with its id, role, the fingerprint of its key and the time of its latest request, or never. keeps_backup_keys says whether the station keeps the keys of the backup targets of this host; to change that, remove it and invite it again. The key itself is never shown.
 
 Example:
   qhost control list --output json`,
@@ -27,6 +27,7 @@ Example:
 
 - --role read (the default) lets the station ask for the status, load, alerts, last backup and open updates of this host. --role propose also lets it send proposals of the kind host-change, list its own and withdraw them; they change nothing until an administrator of this host applies them.
 - --expires sets the lifetime (default 1h, at most 24h); --id the id of the station; --address what the station connects to.
+- The station also keeps the backup keys of this host, without access to the targets; --keep-backup-keys=false leaves that out. For existing targets run sudo qhost backup target keep-keys after the coupling.
 - The token is not stored or logged and cannot be shown again; invite again if it is lost.
 - Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
 - The journal keeps the previous file; sudo qhost host undo <journal-id> takes the invitation back.
@@ -36,7 +37,7 @@ Example:
   sudo qhost control invite --id office --expires 30m --confirm
   sudo qhost control invite --id desk --role propose --confirm`,
 
-	"control hosts": `hosts shows each host this host is coupled to: its state (reachable, unreachable with the reason, or not checked yet), version, CPU, memory and disk of / in percent, and the time of the latest query. Alerts lists the processes the host ended for lack of memory in the last 24 hours with time, program and service, or none, and shows not available for a host that does not answer the question. Last backup shows off, none yet, or the time of the last run with ok, failed or incomplete (and too old when it is overdue). Open updates shows the number, how many are security updates and whether a restart is needed, or unsupported. Both show not available for a host that does not answer the question.
+	"control hosts": `hosts shows each host this host is coupled to: its state (reachable, unreachable with the reason, or not checked yet), version, CPU, memory and disk of / in percent, and the time of the latest query. Alerts lists the processes the host ended for lack of memory in the last 24 hours with time, program and service, or none, and shows not available for a host that does not answer the question. Last backup shows off, none yet, or the time of the last run with ok, failed or incomplete (and too old when it is overdue). Open updates shows the number, how many are security updates and whether a restart is needed, or unsupported. Both show not available for a host that does not answer the question. Backup keys shows how many keys of its backup targets are kept here and which are open (run sudo qhost backup target keep-keys there), or off.
 
 - While the purpose area control is on, the host service logs in to each host over SSH every 5 minutes and sends the fixed read questions only. With the area off it asks nobody.
 - --refresh asks the hosts now and waits up to 30 seconds.
@@ -48,6 +49,16 @@ Examples:
   qhost control hosts
   qhost control hosts --refresh --output json
   qhost control hosts --group Family`,
+
+	"control backup-keys": `backup-keys shows in plain text the keys of the backup targets that this host keeps of its coupled hosts, so that the backups can still be read when such a host is lost. Hosts that are no longer coupled and targets that are gone there are shown as well.
+
+- --host shows one host, named as qhost control hosts names it or did when the key was kept.
+- If a target had several keys, the newest stands first. Neither the address of a repository nor the access to it is kept.
+- A key is kept only when the invitation of the other host allowed it; backup_keys of qhost control hosts shows which are.
+- The action log records that the keys were shown, never a key. An agent cannot run it.
+
+Example:
+  sudo qhost control backup-keys --host 203.0.113.7`,
 
 	"control group": `group sorts the hosts this host is coupled to into named groups, for example by owner. A group only orders the list on this control station: it is never sent to a host, shows nowhere else and grants no right. A group exists as long as a host belongs to it.
 
@@ -75,10 +86,11 @@ Example:
 Example:
   sudo qhost control group rename Family Friends`,
 
-	"control redeem": `redeem couples this host to the host that made a token. Paste the token at the prompt (not shown), or pipe it in with --stdin; it is never an argument. The host service checks the form and the end of the token, then connects with the single-use key of the token as the account of its role (qhost-control or qhost-control-propose) and accepts only the host key named in the token. If the key differs, nothing is sent and both fingerprints are shown. Otherwise it sends the public key of this host, and only when the other host registered it, it keeps the pairing (address, port, host key, id, role, time; no secret).
+	"control redeem": `redeem couples this host to the host that made a token. Paste the token at the prompt (not shown), or pipe it in with --stdin; it is never an argument. The host service checks the form and the end of the token, then connects with the single-use key of the token as the account of its role (qhost-control or qhost-control-propose) and accepts only the host key named in the token. If the key differs, nothing is sent and both fingerprints are shown. Otherwise it sends the public key of this host and a second one for the backup keys, and only when the other host registered it, it keeps the pairing (address, port, host key, id, role, time; no secret).
 
 - The token works once and for a short time: after use, expiry or removal, make a new one on the other host.
 - If no clear answer arrives after the key was sent, the other host may be paired: check it with qhost control list there.
+- When the invitation allows it, this host keeps the keys of the backup targets of the other host, for the day that host is lost; keeps_backup_keys in the result says whether it does.
 - The result is in the action log of this host with the id, never the token.
 - An agent cannot run it.
 

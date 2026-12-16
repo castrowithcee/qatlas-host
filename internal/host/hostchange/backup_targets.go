@@ -56,6 +56,7 @@ func registerBackupActions(r *Registry) error {
 		{ID: ActionBackupAddTarget, WantsSecret: true, PreviewSecret: backupPreviewSecret, Plan: planBackupAdd, Inverse: inverseBackupAdd},
 		{ID: ActionBackupCheckTarget, Plan: byName(planBackupCheck)},
 		{ID: ActionBackupShowKey, Plan: byName(planBackupShowKey)},
+		{ID: ActionBackupKeepKeys, Plan: planBackupKeepKeys},
 	} {
 		if err := r.Register(d); err != nil {
 			return err
@@ -90,11 +91,15 @@ func planBackupAdd(args []string, secret []byte) (Plan, error) {
 	if access != nil {
 		what += " and the access to the target"
 	}
+	kept, keep, err := keepNewKey(name)
+	if err != nil {
+		return Plan{}, err
+	}
 	return Plan{
 		Sentence: fmt.Sprintf("Set up the backup target %s at %s: encrypt %s with systemd-creds into %s, create the %s "+
 			"repository at the target with %s init and add the target to %s. Nothing secret is written in plain text.",
-			name, t.Repository(), what, backuptarget.CredentialDir, t.Program(), t.Program(), backuptarget.FilePath),
-		Commands: targetCommands(name, t, in.Key, access, "init", backuptarget.Repo.Init),
+			name, t.Repository(), what, backuptarget.CredentialDir, t.Program(), t.Program(), backuptarget.FilePath) + kept,
+		Commands: append(targetCommands(name, t, in.Key, access, "init", backuptarget.Repo.Init), keep...),
 		Redact:   append(in.Secrets(), access),
 		Capture: func(context.Context) (json.RawMessage, error) {
 			if err := refuseTakenTarget(name); err != nil {
@@ -102,7 +107,8 @@ func planBackupAdd(args []string, secret []byte) (Plan, error) {
 			}
 			return json.Marshal(backupTargetState{Name: name})
 		},
-		Check: func(context.Context) error { return checkBackupTarget(name, true) },
+		Check:  func(context.Context) error { return checkBackupTarget(name, true) },
+		Notice: func() string { return notKeptNotice(name) },
 	}, nil
 }
 
@@ -136,7 +142,8 @@ func refuseTakenTarget(name string) error {
 			return Refusef("%s exists already and is not overwritten; move it away or choose another name", backuptarget.CredentialPath(cred))
 		}
 	}
-	return nil
+	_, err = readKeptKeys() // a file the last step could not change refuses before anything is set up
+	return err
 }
 
 // checkBackupTarget checks that the list holds the target and its key exists, or, with present false, that both are gone.
@@ -165,8 +172,8 @@ func inverseBackupAdd(prev json.RawMessage) (Plan, error) {
 		return Plan{}, errors.New("the recorded state of the backup target is not usable")
 	}
 	return Plan{
-		Sentence: fmt.Sprintf("Remove the backup target %s again: delete its encrypted key and access and take it off the list. "+
-			"A repository that was created at the target stays there.", st.Name),
+		Sentence: fmt.Sprintf("Remove the backup target %s again: delete its encrypted key, the copies of it for control "+
+			"stations and its access and take it off the list. A repository that was created at the target stays there.", st.Name),
 		Commands: removeBackupCommands(st.Name),
 		Check:    func(context.Context) error { return checkBackupTarget(st.Name, false) },
 	}, nil
@@ -177,19 +184,27 @@ func removeBackupCommands(name string) []Command {
 		{Argv: []string{"rm", "-f", backuptarget.CredentialPath(backuptarget.KeyCredential(name)),
 			backuptarget.CredentialPath(backuptarget.AccessCredential(name))}},
 		{Argv: []string{stepBackupTarget, backupTargetDelete, name}, Builtin: true},
+		{Argv: []string{stepBackupKeys, backupKeysDelete, name}, Builtin: true},
 	}
 }
 
 func (h BackupHost) planBackupRemove(name string) (Plan, error) {
 	return Plan{
-		Sentence: fmt.Sprintf("Remove the backup target %s: delete its encrypted key and access from %s and take it off %s. "+
+		Sentence: fmt.Sprintf("Remove the backup target %s: delete its encrypted key and access from %s and the copies of the key for "+
+			"control stations from %s and take it off %s. A station that fetched the key keeps it. "+
 			"The repository at the target stays; only the key you saved opens it from now on.",
-			name, backuptarget.CredentialDir, backuptarget.FilePath),
+			name, backuptarget.CredentialDir, backuptarget.KeptKeysPath, backuptarget.FilePath),
 		Commands: removeBackupCommands(name),
 		NotReversible: "the encrypted key and access are deleted from the host and not kept; the repository at the target stays " +
 			"and opens with the key you saved",
-		Capture: func(ctx context.Context) (json.RawMessage, error) { return nil, h.requireTargetFree(ctx, name) },
-		Check:   func(context.Context) error { return checkBackupTarget(name, false) },
+		Capture: func(ctx context.Context) (json.RawMessage, error) {
+			if err := h.requireTargetFree(ctx, name); err != nil {
+				return nil, err
+			}
+			_, err := readKeptKeys()
+			return nil, err
+		},
+		Check: func(context.Context) error { return checkBackupTarget(name, false) },
 	}, nil
 }
 

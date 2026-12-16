@@ -185,7 +185,7 @@ func (s *Store) upgradeFile() error {
 	return err
 }
 
-// CheckFormat checks the format numbers of both files in stateDir, changing nothing. A file that does not exist
+// CheckFormat checks the format numbers of all files in stateDir, changing nothing. A file that does not exist
 // passes.
 func CheckFormat(stateDir string) []error {
 	var errs []error
@@ -193,7 +193,7 @@ func CheckFormat(stateDir string) []error {
 		name   string
 		schema int
 		older  []int
-	}{{File, fileSchema, []int{1, 2}}, {KeyFile, keySchema, []int{1}}} {
+	}{{File, fileSchema, []int{1, 2}}, {KeyFile, keySchema, []int{1}}, {EscrowKeyFile, escrowKeySchema, nil}, {BackupKeysFile, backupKeysSchema, nil}} {
 		if err := formatnum.CheckFile(filepath.Join(stateDir, f.name), "schema", f.schema, f.older...); err != nil {
 			errs = append(errs, err)
 		}

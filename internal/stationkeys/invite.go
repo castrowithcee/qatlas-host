@@ -16,11 +16,11 @@ const ExpiryLayout = "20060102150405Z"
 
 // Invitation is the line of a single-use key that lets one control station register its permanent key:
 //
-//	restrict,expiry-time="<UTC>",command="/usr/local/bin/qhost control pair <id>" ssh-ed25519 <key> role=<role>
+//	restrict,expiry-time="<UTC>",command="/usr/local/bin/qhost control pair <id>" ssh-ed25519 <key> role=<role> [escrow=yes]
 //
 // It starts with another option than a station line, so Parse never reads it as a station and the host service
 // never lets its key ask a question. sshd enforces the expiry itself. The role must be the one of the account whose
-// key file holds the line; it grants nothing.
+// key file holds the line; it grants nothing. escrow=yes lets the station name a recipient for the backup keys.
 type Invitation struct {
 	ID      string
 	Expires time.Time
@@ -28,6 +28,8 @@ type Invitation struct {
 	Key string
 	// Role is the role of the account; empty means control.StationRoleRead.
 	Role string
+	// KeepKeys lets the station keep the backup keys of this host.
+	KeepKeys bool
 }
 
 // InvitationPrefix is what every invitation line of the id starts with, up to and including the key type.
@@ -38,7 +40,11 @@ func InvitationPrefix(id string, expires time.Time) string {
 
 // Line returns the line of i, without a newline.
 func (i Invitation) Line() string {
-	return InvitationPrefix(i.ID, i.Expires) + i.Key + " " + RoleComment(cmp.Or(i.Role, control.StationRoleRead))
+	escrow := ""
+	if i.KeepKeys {
+		escrow = escrowAllowed
+	}
+	return InvitationPrefix(i.ID, i.Expires) + i.Key + " " + commentOf(cmp.Or(i.Role, control.StationRoleRead), escrow)
 }
 
 // RoleComment is the comment that names role at the end of the lines the host writes.
@@ -64,10 +70,11 @@ func ParseInvitation(line, role string) (Invitation, bool) {
 		return Invitation{}, false
 	}
 	key, tail, _ := strings.Cut(rest, " ")
-	if !keyPattern.MatchString(key) || tail != RoleComment(role) {
+	inv := Invitation{ID: id, Expires: expires, Key: key, Role: role, KeepKeys: tail == commentOf(role, escrowAllowed)}
+	if !keyPattern.MatchString(key) || (tail != RoleComment(role) && !inv.KeepKeys) {
 		return Invitation{}, false
 	}
-	return Invitation{ID: id, Expires: expires, Key: key, Role: role}, true
+	return inv, true
 }
 
 // maxBlob bounds the base64 blob of a key a station registers; an ssh-ed25519 key has 68 characters.

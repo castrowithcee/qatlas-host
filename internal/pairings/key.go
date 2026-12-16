@@ -1,6 +1,6 @@
-// Package pairings keeps what this host holds as a control station: its own SSH keys and the hosts it is coupled
-// to. Both live in the state folder of the host service and hold no secret of another host. The host service
-// serializes every change of both files.
+// Package pairings keeps what this host holds as a control station: its own SSH keys, its key for the backup keys of
+// the coupled hosts and the hosts it is coupled to. All live in the state folder of the host service and hold no
+// secret of another host. The host service serializes every change of the files.
 package pairings
 
 import (

@@ -43,6 +43,9 @@ func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra
 			"updates and whether a restart is needed, or 'unsupported' when qhost does not know the package manager of the host. Neither\n" +
 			"shows a target, an error text or a package name. The host reads the package manager at most every 5 minutes; while a slow reading\n" +
 			"runs, open_updates is the count before it, or '" + notAvailable + "' without one, and the next round has the new one.\n" +
+			"backup_keys is 'off' when the host was coupled without letting this host keep its backup keys, 'no target' when it has\n" +
+			"none, or how many keys this host keeps and, as open, the targets whose key it does not keep; for those run\n" +
+			"'sudo qhost backup target keep-keys' on that host. 'sudo qhost control backup-keys' shows the kept keys.\n" +
 			"The host service logs in to each host over SSH every 5 minutes, but only while the purpose area control is on\n" +
 			"('sudo qhost area on control'), and sends it the fixed read questions only. --refresh asks the hosts now and waits\n" +
 			"up to 30 seconds for the answers. key_swap is open for a host that does not hold the current key of this host yet after\n" +
@@ -118,10 +121,10 @@ func byGroup(hosts []control.HostEntry) []control.HostEntry {
 
 func hostsCollection(hosts []control.HostEntry) output.Collection {
 	hosts = byGroup(hosts)
-	out := output.Collection{Columns: []string{"name", "group", "state", "reason", "version", "cpu", "memory", "disk", "alerts", "last_backup", "open_updates", "checked", "key_swap"}}
+	out := output.Collection{Columns: []string{"name", "group", "state", "reason", "version", "cpu", "memory", "disk", "alerts", "last_backup", "open_updates", "backup_keys", "checked", "key_swap"}}
 	for _, h := range hosts {
 		row := output.Row{"name": h.Name, "group": h.Group, "state": h.State, "reason": "", "version": notAvailable, "cpu": notAvailable, "memory": notAvailable,
-			"disk": notAvailable, "alerts": notAvailable, "last_backup": notAvailable, "open_updates": notAvailable, "checked": "never", "key_swap": ""}
+			"disk": notAvailable, "alerts": notAvailable, "last_backup": notAvailable, "open_updates": notAvailable, "backup_keys": notAvailable, "checked": "never", "key_swap": ""}
 		if h.KeySwapOpen {
 			row["key_swap"] = "open"
 		}

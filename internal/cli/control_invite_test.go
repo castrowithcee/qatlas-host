@@ -90,7 +90,7 @@ func TestControlInviteGivesTheRoleProposeToTheActionAndTheToken(t *testing.T) {
 	if err != nil || tok.Role != pairtoken.RolePropose || tok.ID != "desk" {
 		t.Fatalf("token = %+v, %v", tok, err)
 	}
-	if call := strings.Fields(f.w.calls[0]); len(call) != 5 || call[4] != "propose" {
+	if call := strings.Fields(f.w.calls[0]); len(call) < 5 || call[4] != "propose" {
 		t.Fatalf("ran %q", f.w.calls)
 	}
 	noSecretLeft(t, f, errOut)
@@ -122,7 +122,8 @@ func checkInviteToken(t *testing.T, tok pairtoken.Token, call string) {
 		t.Fatal(err)
 	}
 	f := strings.Fields(call)
-	if want := base64.StdEncoding.EncodeToString(signer.PublicKey().Marshal()); f[len(f)-1] != want {
+	// The call is the name of the step, the id, the expiry, the key and what follows it.
+	if want := base64.StdEncoding.EncodeToString(signer.PublicKey().Marshal()); f[3] != want {
 		t.Fatal("the key in the token is not the key the action adds")
 	}
 	if f[2] != tok.Expires.Format(stationkeys.ExpiryLayout) || tok.Expires.Sub(time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)) > 31*time.Minute {
@@ -171,7 +172,7 @@ func TestControlInviteNeedsRootAPersonAValidOptionsAndTheAccount(t *testing.T) {
 func TestTheActionOfTheInvitationFitsTheLineOfTheKeyFile(t *testing.T) {
 	for _, a := range control.StationAccounts() {
 		inv := stationkeys.Invitation{ID: "office", Expires: time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC), Key: "AAAAexample", Role: a.Role}
-		if got := hostchange.InviteLine("office", inv.Expires.Format(stationkeys.ExpiryLayout), inv.Key, a.Role); got != inv.Line() {
+		if got := hostchange.InviteLine("office", inv.Expires.Format(stationkeys.ExpiryLayout), inv.Key, a.Role, false); got != inv.Line() {
 			t.Fatalf("the action writes %q, stationkeys %q", got, inv.Line())
 		}
 		if _, ok := stationkeys.Parse(inv.Line()); ok {

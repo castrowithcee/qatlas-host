@@ -3,11 +3,10 @@
    Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                               [ d remove ] [ u replace key ] [ p pair with a host ] [ n invite station ]
-  STATION  ROLE     KEY FINGERPRINT                                     LAST ACCESS                                     
-  ─────────────────────────────────────────────────────────────────────────────────────────                             
-> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  2026-10-28 09:30:00                             
-  lab      propose  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  never                                           
-                                                                                                                        
+  STATION  ROLE     KEY FINGERPRINT                                     KEYS KEPT  LAST ACCESS                          
+  ────────────────────────────────────────────────────────────────────────────────────────────────────                  
+> office   read     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  no         2026-10-28 09:30:00                  
+  lab      propose  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  no         never                                
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -19,9 +18,10 @@
                             ║ token and accepts only a host with exactly the key above,    ║                            
                             ║ otherwise it stops before it sends anything. It then sends   ║                            
                             ║ the public half of its own permanent key, made on first use, ║                            
-                            ║ and keeps the address, port, host key, id and role if the    ║                            
-                            ║ other host accepts it. No secret is kept. The token works    ║                            
-                            ║ once.                                                        ║                            
+                            ║ and a second public key that only the backup keys are        ║                            
+                            ║ encrypted to, made on first use as well. It keeps the        ║                            
+                            ║ address, port, host key, id and role if the other host       ║                            
+                            ║ accepts it. No secret is kept. The token works once.         ║                            
                             ║ Expected host key: ssh-ed25519 SHA256:demoDemoDemo           ║                            
                             ║ The token ends at 2026-10-30 16:00:42 UTC.                   ║                            
                             ║ $ sudo qhost control redeem --stdin --output json            ║                            
