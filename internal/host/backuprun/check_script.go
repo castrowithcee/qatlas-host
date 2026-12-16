@@ -27,22 +27,22 @@ func (l layout) checkInitScript() string {
 }
 
 // selectScript chooses the files to restore: $0 names the step, $1 is how many, $2 the awk program and the rest the
-// restic command. A repository without a snapshot of the regular backup leaves the list empty, which the result
-// shows as a restore that was left out.
+// restic command. It looks only at the snapshots of this host, which may share the repository with others. Without one
+// the list stays empty, which the result shows as a restore that was left out.
 func (l layout) selectScript() string {
 	r := l.run()
-	return `k=$1; prog=$2; shift 2; "$@" snapshots --json --tag qhost --latest 1 > ` + r + `/snapshots.json || exit 1; ` +
+	return `k=$1; prog=$2; shift 2; h=$(uname -n); "$@" snapshots --json --tag qhost --host "$h" --latest 1 > ` + r + `/snapshots.json || exit 1; ` +
 		`case "$(cat ` + r + `/snapshots.json)" in "[]"|null|"") : > ` + r + `/selected; exit 0;; esac; ` +
-		`{ "$@" ls --json --tag qhost latest; echo $? > ` + r + `/ls.rc; } | awk -v k="$k" "$prog" > ` + r + `/selected; ` +
+		`{ "$@" ls --json --tag qhost --host "$h" latest; echo $? > ` + r + `/ls.rc; } | awk -v k="$k" "$prog" > ` + r + `/selected; ` +
 		`[ "$(cat ` + r + `/ls.rc)" = 0 ]`
 }
 
-// restoreScript restores the chosen files of the last snapshot into the private folder and has restic read them
+// restoreScript restores the chosen files of the last snapshot of this host into the private folder and has restic read them
 // again against the repository (--verify). It fails when restic does, and when fewer files than chosen came back, which
 // restic reports as a success. $0 names the step and the rest is the restic command.
 func (l layout) restoreScript() string {
 	r := l.run()
-	return `[ -s ` + r + `/selected ] || exit 0; set -- "$@" restore --tag qhost --verify --target ` + l.restore() + `; ` +
+	return `[ -s ` + r + `/selected ] || exit 0; set -- "$@" restore --tag qhost --host "$(uname -n)" --verify --target ` + l.restore() + `; ` +
 		`while IFS= read -r p; do set -- "$@" --include "$p"; done < ` + r + `/selected; "$@" latest || exit 1; ` +
 		`[ "$(find ` + l.restore() + ` -type f | wc -l)" -eq "$(wc -l < ` + r + `/selected)" ] || ` +
 		`{ echo "fewer files were restored than were chosen" >&2; exit 1; }`
@@ -80,11 +80,14 @@ const borgSelectProgram = `BEGIN { srand() } substr($0, 1, 2) == "- " && length(
 	`{ n++; p = substr($0, 3); if (n <= k) a[n] = p; else { j = int(rand() * n) + 1; if (j <= k) a[j] = p } } ` +
 	`END { for (i = 1; i <= k && i <= n; i++) print a[i] }`
 
-// borgSelectScript is selectScript for borg: it notes the name of the last archive of the regular backup, which the
-// restore reads, and lists that archive.
+// borgSelectScript is selectScript for borg: it notes the name of the last archive of the regular backup of this host,
+// which the restore reads, and lists that archive. It compares the host borg recorded, the part of its name before the
+// first dot, since an archive of an earlier release has no host in its name.
 func (l layout) borgSelectScript() string {
 	r := l.run()
-	return `k=$1; prog=$2; shift 2; "$@" list --short --last 1 --glob-archives "` + snapshotTag + `-*" > ` + r + `/latest || exit 1; ` +
+	return `k=$1; prog=$2; shift 2; h=$(uname -n); ` +
+		`l=$("$@" list --glob-archives "` + snapshotTag + `-*" --format "{hostname} {archive}{NL}") || exit 1; ` +
+		`echo "$l" | { a=; while read -r o n; do if [ "$o" = "${h%%.*}" ]; then a=$n; fi; done; [ -z "$a" ] || echo "$a"; } > ` + r + `/latest; ` +
 		`[ -s ` + r + `/latest ] || { : > ` + r + `/selected; exit 0; }; ` +
 		`{ "$@" list --format "{type} {path}{NL}" "::$(cat ` + r + `/latest)"; echo $? > ` + r + `/ls.rc; } | awk -v k="$k" "$prog" > ` + r + `/selected; ` +
 		`[ "$(cat ` + r + `/ls.rc)" = 0 ]`
