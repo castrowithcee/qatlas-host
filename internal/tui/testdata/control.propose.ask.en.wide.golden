@@ -1,7 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                     [ s show keys ] [ z withdraw ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
+         [ s show keys ] [ g group ] [ z withdraw ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -9,36 +9,36 @@
 │ Last checked  2026-10-28 09:30:00                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Readings ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Version          v1.4.0                                                                                              │
-│ CPU              12 %                                                                                                │
-│ Cores            4                                                                                                   │
-│ Load 1/5/15 min  0.50 / 0.40 / 0.30                                                                                  │
-│ Memory           2.0 GiB / 8.0 GiB  25 %                                                                             │
-│ Swap             0 B / 2.0 GiB  0 %                                                                                  │
-│ Alerts           2                                                                                                   │
-│ Last backup      not avail╔═ Propose to install updates ═════════════════════════════════╗                           │
-│ Open updates     not avail║ ⚠ Propose to web.example.org to install all available        ║                           │
-╰───────────────────────────║   updates?                                                   ║───────────────────────────╯
-╭─ File systems ────────────║                                                              ║───────────────────────────╮
-│ /  40.0 GiB / 100.0 GiB  4║ Nothing changes on web.example.org until an administrator    ║                           │
-╰───────────────────────────║ there applies the proposal. That host checks it with its own ║───────────────────────────╯
-╭─ Alerts: out of memory, la║ rules and may refuse it.                                     ║───────────────────────────╮
-│ 2026-10-28 03:40:00  worke║                                                              ║                           │
-│ 2026-10-27 22:15:00  demo ║ [ yes, send the proposal ]  [ enter cancel ]                 ║                           │
-╰───────────────────────────║ y yes, send the proposal  n/esc/enter cancel                 ║───────────────────────────╯
-╭─ Pairing ─────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│ Version               v1.4.0                                                                                         │
+│ CPU                   12 %                                                                                           │
+│ Cores                 4                                                                                              │
+│ Load 1/5/15 min       0.50 / 0.40 / 0.30                                                                             │
+│ Memory                2.0 GiB / 8.0 GiB  25 %                                                                        │
+│ Swap                  0 B / 2.0 GiB  0 %                                                                             │
+│ Alerts                2                                                                                              │
+│ Last backup           2026╔═ Propose to install updates ═════════════════════════════════╗                           │
+│ Open updates          7 (2║ ⚠ Propose to web.example.org to install all available        ║                           │
+│ Restart needed        yes ║   updates?                                                   ║                           │
+│ Package list updated  2026║                                                              ║                           │
+╰───────────────────────────║ Nothing changes on web.example.org until an administrator    ║───────────────────────────╯
+╭─ File systems ────────────║ there applies the proposal. That host checks it with its own ║───────────────────────────╮
+│ /  40.0 GiB / 100.0 GiB  4║ rules and may refuse it.                                     ║                           │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Alerts: out of memory, la║ [ yes, send the proposal ]  [ enter cancel ]                 ║───────────────────────────╮
+│ 2026-10-28 03:40:00  worke║ y yes, send the proposal  n/esc/enter cancel                 ║                           │
+│ 2026-10-27 22:15:00  demo ╚══════════════════════════════════════════════════════════════╝                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Pairing ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Address                         web.example.org                                                                      │
 │ Port                            22                                                                                   │
 │ Host key type                   ssh-ed25519                                                                          │
 │ ID of this station on the host  office                                                                               │
 │ Role                            propose                                                                              │
 │ Paired since                    2026-10-20 08:00:00                                                                  │
+│ Group                           -                                                                                    │
 │ Host key fingerprint                                                                                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backup keys ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ This host is of an older version and does not offer to keep its backup keys. After its update, remove this station   │
-│ on that host and invite it again.                                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-? help  k actions                                                                                                  39/50
+? help  k actions                                                                                                  39/53

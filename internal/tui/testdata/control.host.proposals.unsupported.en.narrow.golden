@@ -2,13 +2,12 @@
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
             [ p install a recipe ] [ u install updates ]
-│ Cores            4                                   │
-│ Load 1/5/15 min  0.50 / 0.40 / 0.30                  │
-│ Memory           2.0 GiB / 8.0 GiB  25 %             │
-│ Swap             0 B / 2.0 GiB  0 %                  │
-│ Alerts           2                                   │
-│ Last backup      not available                       │
-│ Open updates     not available                       │
+│ Swap                  0 B / 2.0 GiB  0 %             │
+│ Alerts                2                              │
+│ Last backup           2026-10-28 03:05:00 ok         │
+│ Open updates          7 (2 security), restart        │
+│ Restart needed        yes                            │
+│ Package list updated  2026-10-28 06:00:00            │
 ╰──────────────────────────────────────────────────────╯
 ╭─ File systems ───────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                        │
@@ -24,6 +23,7 @@
 │ ID of this station on the host  office               │
 │ Role                            propose              │
 │ Paired since                    2026-10-20 08:00:00  │
+│ Group                           -                    │
 │ Host key fingerprint                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯

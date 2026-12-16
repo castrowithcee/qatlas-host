@@ -2,8 +2,7 @@
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
             [ p install a recipe ] [ u install updates ]
-│ Last backup      not available                       │
-│ Open updates     not available                       │
+│ Package list updated  2026-10-28 06:00:00            │
 ╰──────────────────────────────────────────────────────╯
 ╭─ File systems ───────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                        │
@@ -19,6 +18,7 @@
 │ ID of this station on the host  office               │
 │ Role                            propose              │
 │ Paired since                    2026-10-20 08:00:00  │
+│ Group                           -                    │
 │ Host key fingerprint                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯

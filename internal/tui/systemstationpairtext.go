@@ -70,7 +70,7 @@ func stationPairEnglish() map[kittui.TextID]string {
 		textFieldStationExpires: "Valid for",
 		textFieldStationAddress: "Address of this host",
 		textFieldStationRole:    "Role",
-		textHintStationRole: "Read: the station sees status, load and alerts of this host and changes nothing. " +
+		textHintStationRole: "Read: the station sees status, load, alerts, last backup and open updates of this host and changes nothing. " +
 			"Propose: it sees the same and may also propose changes, which only an admin on this host can run.",
 		textFieldStationKeep: "Keep the backup keys",
 		textHintStationKeep: "Yes: the station keeps a copy of the key of every backup target of this host, encrypted so that only the station can read it. " +
@@ -130,7 +130,7 @@ func stationPairGerman() map[kittui.TextID]string {
 		textFieldStationExpires: "Gültig für",
 		textFieldStationAddress: "Adresse dieses Hosts",
 		textFieldStationRole:    "Rolle",
-		textHintStationRole: "Lesen: Die Leitstelle sieht Zustand, Auslastung und Alarme dieses Hosts und ändert nichts. " +
+		textHintStationRole: "Lesen: Die Leitstelle sieht Zustand, Auslastung, Alarme, letztes Backup und offene Updates dieses Hosts und ändert nichts. " +
 			"Anfragen: Sie sieht dasselbe und darf zusätzlich Änderungen vorschlagen, ausführen kann sie nur ein Admin auf diesem Host.",
 		textFieldStationKeep: "Backup-Schlüssel verwahren",
 		textHintStationKeep: "Ja: Die Leitstelle verwahrt eine Kopie des Schlüssels jedes Backup-Ziels dieses Hosts, so verschlüsselt, dass nur sie sie lesen kann. " +
