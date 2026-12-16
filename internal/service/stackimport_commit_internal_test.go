@@ -37,7 +37,7 @@ func (c *bareCopy) Fetch(context.Context) error {
 	if c.r.fetchErr != nil {
 		return c.r.fetchErr
 	}
-	gitAt(c.r.t, c.dir, "fetch", "-q", c.r.url, "+refs/heads/main:refs/remotes/origin/main")
+	gitAt(c.r.t, c.dir, "fetch", "-q", c.r.url, "refs/heads/main:refs/remotes/origin/main")
 	return nil
 }
 
