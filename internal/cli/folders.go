@@ -254,27 +254,8 @@ func (h folderHost) addToDropIn(t engineTarget, dir string) (added bool, err err
 	if hasEntry(content, dir) {
 		return false, nil
 	}
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-		return false, folderFailure("cannot create "+filepath.Dir(path), err)
-	}
-	tmp, err := os.CreateTemp(filepath.Dir(path), ".10-stack-folders-*")
-	if err != nil {
-		return false, folderFailure("cannot write "+path, err)
-	}
-	defer func() { _ = os.Remove(tmp.Name()) }()
-	if _, err := tmp.WriteString(addEntry(content, dir)); err != nil {
-		_ = tmp.Close()
-		return false, folderFailure("cannot write "+path, err)
-	}
-	if err := tmp.Chmod(0o644); err != nil {
-		_ = tmp.Close()
-		return false, folderFailure("cannot write "+path, err)
-	}
-	if err := tmp.Close(); err != nil {
-		return false, folderFailure("cannot write "+path, err)
-	}
-	if err := os.Rename(tmp.Name(), path); err != nil {
-		return false, folderFailure("cannot write "+path, err)
+	if err := writeDropIn(path, addEntry(content, dir)); err != nil {
+		return false, err
 	}
 	return true, nil
 }

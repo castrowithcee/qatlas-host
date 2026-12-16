@@ -20,19 +20,25 @@ const CodePlanChanged = "plan-changed"
 // deletion of their data, two Git round trips and the wait for the proxy to leave the network.
 const StackRemoveTimeout = time.Hour
 
-// StackRemovePlanArgs are the arguments of StackRemovePlanCommand.
+// StackRemovePlanArgs are the arguments of StackRemovePlanCommand. Imported says that the caller takes back an import
+// that did not finish: whatever lies in the folder and every volume of the Compose project came with it, so neither a
+// subfolder with a compose file of its own nor a configuration Compose cannot read blocks the removal. It counts only
+// until a run of the stack succeeded.
 type StackRemovePlanArgs struct {
-	Stack string `json:"stack"`
+	Stack    string `json:"stack"`
+	Imported bool   `json:"imported,omitempty"`
 }
 
 // StackRemoveArgs are the arguments of StackRemoveCommand. Confirm repeats the name of the stack. Finish says that
 // the caller is done with the parts outside of the deploy service (routes, webhooks, ports): only then does the
-// service forget an unfinished removal, so that a caller that broke off before still finds the ports.
+// service forget an unfinished removal, so that a caller that broke off before still finds the ports. Imported is that
+// of the plan.
 type StackRemoveArgs struct {
 	Stack       string `json:"stack"`
 	Confirm     string `json:"confirm"`
 	Fingerprint string `json:"fingerprint"`
 	Finish      bool   `json:"finish,omitempty"`
+	Imported    bool   `json:"imported,omitempty"`
 }
 
 // StackRemovePlan is the plan. Every list holds only what is there now, so the plan of a removal that stopped half

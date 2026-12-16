@@ -9,6 +9,8 @@ import (
 	"time"
 
 	"golang.org/x/crypto/ssh"
+
+	"github.com/castrowithcee/qatlas-host/internal/keyescrow"
 )
 
 // The refusals of PairStation; nothing is changed after either.
@@ -27,12 +29,16 @@ var errUnchanged = errors.New("nothing to change")
 
 // PairStation replaces the invitation lines of the station id in the key file of role by the line of the station with
 // the ed25519 public key blob, at the place of the first one, while one of them is valid at now. No other key file of
-// the stations may hold the id or the key. It writes the key file
+// the stations may hold the id or the key. recipient is what the backup keys of this host are encrypted to for the
+// station, empty for none; only an invitation that lets the station keep them takes one. It writes the key file
 // the way control.remove does. These are not actions of the register: the root helper runs them for the host
 // service, without a person and without the journal, and the host service records them.
-func PairStation(id, blob, role string, now time.Time) error {
+func PairStation(id, blob, role, recipient string, now time.Time) error {
 	if !stationIDPattern.MatchString(id) || !validEd25519(blob) {
 		return Argf("pairing needs the id of a control station and the blob of an ssh-ed25519 public key")
+	}
+	if recipient != "" && !keyescrow.ValidRecipient(recipient) {
+		return Argf("the recipient of the backup keys is no age X25519 recipient")
 	}
 	other, err := otherStationKeys(role)
 	if err != nil {
@@ -45,11 +51,11 @@ func PairStation(id, blob, role string, now time.Time) error {
 		case hasStationID(other, id):
 			return nil, ErrNoInvitation
 		}
-		return pairLines(old, id, blob, role, now)
+		return pairLines(old, id, blob, role, recipient, now)
 	})
 }
 
-func pairLines(content []byte, id, blob, role string, now time.Time) ([]byte, error) {
+func pairLines(content []byte, id, blob, role, recipient string, now time.Time) ([]byte, error) {
 	var out []byte
 	paired := false
 	for _, line := range strings.SplitAfter(string(content), "\n") {
@@ -65,7 +71,10 @@ func pairLines(content []byte, id, blob, role string, now time.Time) ([]byte, er
 			continue
 		}
 		if !paired && inv.expires.After(now) {
-			out = append(out, StationLinePrefix(id)+"ssh-ed25519 "+blob+" role="+role+"\n"...)
+			if recipient != "" && !inv.keepKeys {
+				return nil, ErrNoInvitation
+			}
+			out = append(out, StationLinePrefix(id)+"ssh-ed25519 "+blob+" "+StationComment(role, recipient)+"\n"...)
 			paired = true
 		}
 	}
@@ -119,8 +128,9 @@ func sweepRole(role string, now time.Time) (removed []string, err error) {
 }
 
 type inviteLine struct {
-	id      string
-	expires time.Time
+	id       string
+	expires  time.Time
+	keepKeys bool
 }
 
 // parseInviteLine reads a line of exactly the form of InviteLine for role; stationkeys.ParseInvitation reads the same form.
@@ -131,16 +141,17 @@ func parseInviteLine(line, role string) (inviteLine, bool) {
 	}
 	expiry, rest, _ := strings.Cut(rest, `",command="/usr/local/bin/qhost control pair `)
 	id, rest, _ := strings.Cut(rest, `" ssh-ed25519 `)
-	blob, _, _ := strings.Cut(rest, " ")
+	blob, comment, _ := strings.Cut(rest, " ")
+	keepKeys := comment == StationComment(role, escrowAllowed)
 	if !inviteExpiryPattern.MatchString(expiry) || !stationIDPattern.MatchString(id) || !inviteBlobPattern.MatchString(blob) ||
-		InviteLine(id, expiry, blob, role) != line {
+		InviteLine(id, expiry, blob, role, keepKeys) != line {
 		return inviteLine{}, false
 	}
 	expires, err := time.Parse(inviteExpiryLayout, expiry)
 	if err != nil {
 		return inviteLine{}, false
 	}
-	return inviteLine{id: id, expires: expires}, true
+	return inviteLine{id: id, expires: expires, keepKeys: keepKeys}, true
 }
 
 // validEd25519 reports whether blob is the canonical base64 blob of an ssh-ed25519 public key.

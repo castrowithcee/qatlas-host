@@ -43,10 +43,11 @@ type Watch struct {
 	ctx context.Context
 	wg  sync.WaitGroup
 
-	// mu guards running and results and is never held over network work.
+	// mu guards running, results and kept and is never held over network work.
 	mu      sync.Mutex
 	running chan struct{}
 	results map[string]stationquery.Result
+	kept    map[string]backupKeys
 }
 
 // Key identifies the host of p among the results.
@@ -164,8 +165,9 @@ func (w *Watch) round() {
 	if w.ctx.Err() != nil {
 		return
 	}
+	kept := w.keepBackupKeys(list, next)
 	w.mu.Lock()
-	w.results = next
+	w.results, w.kept = next, kept
 	w.mu.Unlock()
 }
 
@@ -197,7 +199,7 @@ func (w *Watch) Hosts(refresh bool) (control.HostsResult, error) {
 	for _, p := range list {
 		r, ok := w.results[Key(p)]
 		e := hostEntry(p, r, ok)
-		e.KeySwapOpen = keys.SwapOpen(p)
+		e.KeySwapOpen, e.BackupKeys = keys.SwapOpen(p), w.kept[Key(p)]
 		res.Hosts = append(res.Hosts, e)
 	}
 	return res, nil
@@ -205,7 +207,7 @@ func (w *Watch) Hosts(refresh bool) (control.HostsResult, error) {
 
 func hostEntry(p pairings.Pairing, r stationquery.Result, checked bool) control.HostEntry {
 	e := control.HostEntry{Name: stationquery.Name(p), Address: p.Address, Port: p.Port, KeyType: p.HostKeyType,
-		Fingerprint: p.HostKeyFingerprint, StationID: p.ID, Role: p.Role, PairedAt: p.PairedAt, State: control.HostNotChecked}
+		Fingerprint: p.HostKeyFingerprint, StationID: p.ID, Role: p.Role, PairedAt: p.PairedAt, Group: p.Group, State: control.HostNotChecked}
 	if !checked {
 		return e
 	}
@@ -214,7 +216,8 @@ func hostEntry(p pairings.Pairing, r stationquery.Result, checked bool) control.
 	e.Version = control.HostReading[string]{Available: r.Version.Available, Value: r.Version.Value}
 	e.Usage = control.HostReading[control.HostUsageResult]{Available: r.Usage.Available, Value: r.Usage.Value}
 	e.Alerts = control.HostReading[[]control.StationAlert]{Available: r.Alerts.Available, Value: r.Alerts.Value}
-	e.LastBackupAvailable, e.OpenUpdatesAvailable = r.LastBackup.Available, r.OpenUpdates.Available
+	e.LastBackup = control.HostReading[control.StationBackupResult]{Available: r.LastBackup.Available, Value: r.LastBackup.Value}
+	e.OpenUpdates = control.HostReading[control.HostUpdatesResult]{Available: r.OpenUpdates.Available, Value: r.OpenUpdates.Value}
 	return e
 }
 

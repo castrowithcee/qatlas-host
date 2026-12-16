@@ -331,8 +331,12 @@ $hook_signing_value
 
 	step "$mid_release is killed hard, and its socket and lock stay with the numbers of the removed account"
 	# SIGKILL gives the service no chance to remove them; the stop only keeps systemd from restarting it meanwhile.
-	docker exec "$host" sh -ec 'systemctl kill --signal=SIGKILL qhost-deploy; systemctl stop qhost-deploy' ||
-		fail "cannot kill the deploy service of $mid_release"
+	# systemctl kill reports an error when the cgroup goes away before it reached every process, so the end of the main
+	# process decides: code 2 is killed by a signal, a service that still runs has code 0.
+	docker exec "$host" sh -ec 'systemctl kill --signal=SIGKILL qhost-deploy || true; systemctl stop qhost-deploy' ||
+		fail "cannot stop the killed deploy service of $mid_release"
+	out=$(docker exec "$host" systemctl show --property=ExecMainCode,ExecMainStatus qhost-deploy | sort | paste -sd ' ' -)
+	[ "$out" = 'ExecMainCode=2 ExecMainStatus=9' ] || fail "the deploy service of $mid_release was not killed by SIGKILL: $out"
 	docker exec "$host" chown "$or_uid:$or_gid" /run/qhost-deploy/control.sock /run/qhost-deploy/control.sock.lock ||
 		fail "the killed service did not leave its socket and lock: $(docker exec "$host" ls -l /run/qhost-deploy 2>&1)"
 

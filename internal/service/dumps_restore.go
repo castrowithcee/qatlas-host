@@ -170,37 +170,10 @@ func (d *dumpService) handleLoad(ctx context.Context, raw json.RawMessage) (any,
 	if d.load == nil {
 		return nil, d.unavailableRestore()
 	}
-	ctx, cancel := context.WithTimeout(ctx, dumpTimeout)
-	defer cancel()
 	var kind dbdump.Kind
-	err := d.c.eng.WithStack(ctx, a.Stack, "dump load", func(ctx context.Context, st stacks.Stack, _ string) error {
-		all, err := d.c.docker.List(ctx)
-		if err != nil {
-			return d.c.dockerAnswer(err)
-		}
-		i := slices.IndexFunc(all, func(ct docker.Container) bool {
-			return d.ownDatabase(st.Name, ct) && ct.Labels[serviceLabel] == a.Service
-		})
-		if i < 0 {
-			return control.NewError(control.CodeInvalid, "the stack has no database container of the service "+printable(a.Service))
-		}
-		ct := all[i]
-		kind = dbdump.Detect(ct.Image)
-		f, err := d.stagedDump(st.Name, dbdump.FileName(a.Service, kind))
-		if err != nil {
-			return control.NewError(control.CodeNoSuchBackup, "no dump of the service "+printable(a.Service)+" was left for the restore")
-		}
-		defer f.Close()
-		if ct.State != "running" {
-			if err := d.c.docker.Start(ctx, ct.ID); err != nil {
-				return d.c.dockerAnswer(err)
-			}
-			// The script waits until the database answers; the wait for health only spares it the start.
-			if _, err := d.c.docker.WaitHealthy(ctx, []string{ct.ID}, docker.WaitOptions{Deadline: d.c.wait}); err != nil {
-				return d.c.dockerAnswer(err)
-			}
-		}
-		return d.load(ctx, ct.ID, dbdump.LoadCommand(kind), f)
+	err := d.c.eng.WithStack(ctx, a.Stack, "dump load", func(ctx context.Context, st stacks.Stack, _ string) (err error) {
+		kind, err = d.loadInto(ctx, st.Name, a.Service)
+		return err
 	})
 	if err != nil {
 		var ce *control.Error
@@ -214,6 +187,40 @@ func (d *dumpService) handleLoad(ctx context.Context, raw json.RawMessage) (any,
 	}
 	d.c.log.Info("dump loaded", "stack", a.Stack, "service", a.Service, "kind", kind)
 	return control.DumpLoadArgs{Stack: a.Stack, Service: a.Service, Kind: string(kind)}, nil
+}
+
+// loadInto loads the dump a restore left for the service into its database container, which is started first when it does
+// not run. The caller holds the run slot of the stack.
+func (d *dumpService) loadInto(ctx context.Context, stack, service string) (kind dbdump.Kind, err error) {
+	ctx, cancel := context.WithTimeout(ctx, dumpTimeout)
+	defer cancel()
+	all, err := d.c.docker.List(ctx)
+	if err != nil {
+		return kind, d.c.dockerAnswer(err)
+	}
+	i := slices.IndexFunc(all, func(ct docker.Container) bool {
+		return d.ownDatabase(stack, ct) && ct.Labels[serviceLabel] == service
+	})
+	if i < 0 {
+		return kind, control.NewError(control.CodeInvalid, "the stack has no database container of the service "+printable(service))
+	}
+	ct := all[i]
+	kind = dbdump.Detect(ct.Image)
+	f, err := d.stagedDump(stack, dbdump.FileName(service, kind))
+	if err != nil {
+		return kind, control.NewError(control.CodeNoSuchBackup, "no dump of the service "+printable(service)+" was left for the restore")
+	}
+	defer f.Close()
+	if ct.State != "running" {
+		if err := d.c.docker.Start(ctx, ct.ID); err != nil {
+			return kind, d.c.dockerAnswer(err)
+		}
+		// The script waits until the database answers; the wait for health only spares it the start.
+		if _, err := d.c.docker.WaitHealthy(ctx, []string{ct.ID}, docker.WaitOptions{Deadline: d.c.wait}); err != nil {
+			return kind, d.c.dockerAnswer(err)
+		}
+	}
+	return kind, d.load(ctx, ct.ID, dbdump.LoadCommand(kind), f)
 }
 
 // stagedDump opens the file name the restore left for stack, never through a link.

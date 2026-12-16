@@ -10,7 +10,14 @@
   [ ] old-tool     -║ > K          Alle prüfen         Sucht in den Registries nach neueren Images ║        keine       
   [ ] photo-album  2║ >                                aller Stacks jeder Engine.                  ║ 03:10  1 Fehler    
   [ ] web-shop     5║   n          hinzufügen          Legt einen neuen Eintrag an.                ║        keine       
-  [ ] wiki         1║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des   ║        2 Warnungen 
+  [ ] wiki         1║   Q          Import              Richtet einen Stack aus dem verschlüsselten ║        2 Warnungen 
+                    ║                                  Archiv eines Exports auf einem anderen Host ║                    
+                    ║                                  ein: fragt nach der Datei, ihrer Passphrase ║                    
+                    ║                                  und dem neuen Ordner, liest das Archiv und  ║                    
+                    ║                                  zeigt eine Vorschau, was der Stack auf      ║                    
+                    ║                                  diesem Host darf, dann fragt es nochmals.   ║                    
+                    ║                                  Es geht auch auf einer leeren Seite.        ║                    
+                    ║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des   ║                    
                     ║                                  Bildschirms.                                ║                    
                     ║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des    ║                    
                     ║                                  Bildschirms.                                ║                    
@@ -33,15 +40,8 @@
                     ║                                  Version.                                    ║                    
                     ║   Y          unpin               Lässt den Stack wieder auf neuere Versionen ║                    
                     ║                                  wechseln.                                   ║                    
-                    ║   s          start               Startet alle Container des Stacks.          ║                    
-                    ║   S          stop                Stoppt alle Container des Stacks.           ║                    
-                    ║   ctrl+r     restart             Startet alle Container des Stacks neu.      ║                    
-                    ║   g          resume              Nimmt den Stack nach einem fehlgeschlagenen ║                    
-                    ║                                  Update wieder in die regelmäßigen Updates   ║                    
-                    ║                                  auf.                                        ║                    
-                    ║   Z          Stack entfernen     Entfernt den Stack endgültig, nachdem du    ║                    
-                    ║ 1-18 von 29                                                                  ║                    
+                    ║ 1-15 von 30                                                                  ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen          1/6
+enter Details  / Suchen  space markieren  n hinzufügen  Q Import  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen   

@@ -2,7 +2,8 @@ package cli
 
 import (
 	"errors"
-	"fmt"
+	"maps"
+	"slices"
 	"strings"
 	"time"
 
@@ -28,6 +29,7 @@ var unreachableReasons = map[string]string{
 
 func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var refresh bool
+	var group string
 	cmd := &cobra.Command{
 		Use:   "hosts",
 		Short: "Show the hosts this host is coupled to as a control station, with their state and load",
@@ -35,11 +37,21 @@ func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra
 			"service: reachable or not and why, the version, the load (CPU, memory, disk of /) and the time of the query.\n" +
 			"Alerts lists the processes the host ended for lack of memory in the last 24 hours, each with time, program and service\n" +
 			"('none' when there were no such processes), or '" + notAvailable + "' when the host does not answer the question, for instance\n" +
-			"an older version. The last backup and open updates are shown as '" + notAvailable + "': the hosts have no question for them yet.\n" +
+			"an older version. last_backup is 'off' when the regular backup is switched off, 'none yet' when it has not run, or the end of\n" +
+			"its last run (RFC 3339) with its result: ok, failed, or incomplete (saved, but dumps of databases failed), followed by\n" +
+			"'too old' when the run is older than expected. open_updates is the number of open updates, how many of them are security\n" +
+			"updates and whether a restart is needed, or 'unsupported' when qhost does not know the package manager of the host. Neither\n" +
+			"shows a target, an error text or a package name. The host reads the package manager at most every 5 minutes; while a slow reading\n" +
+			"runs, open_updates is the count before it, or '" + notAvailable + "' without one, and the next round has the new one.\n" +
+			"backup_keys is 'off' when the host was coupled without letting this host keep its backup keys, 'no target' when it has\n" +
+			"none, or how many keys this host keeps and, as open, the targets whose key it does not keep; for those run\n" +
+			"'sudo qhost backup target keep-keys' on that host. 'sudo qhost control backup-keys' shows the kept keys.\n" +
 			"The host service logs in to each host over SSH every 5 minutes, but only while the purpose area control is on\n" +
 			"('sudo qhost area on control'), and sends it the fixed read questions only. --refresh asks the hosts now and waits\n" +
 			"up to 30 seconds for the answers. key_swap is open for a host that does not hold the current key of this host yet after\n" +
-			"'sudo qhost control rekey'; the host service moves it at its next contact. The host service answers; an administrator\n" +
+			"'sudo qhost control rekey'; the host service moves it at its next contact. group is the group of the host on this\n" +
+			"control station ('sudo qhost control group set'): the rows are ordered by group, hosts without one last, and --group\n" +
+			"shows one group only, or with --group \"\" the hosts without a group. The host service answers; an administrator\n" +
 			"in the group qhost needs no sudo.",
 		Args:    cobra.NoArgs,
 		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
@@ -57,18 +69,62 @@ func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra
 					{Name: "area_control", Value: "off"},
 					{Name: "next_step", Value: "Run 'sudo qhost area on control' to ask the coupled hosts."}}})
 			}
-			return output.Encode(c.OutOrStdout(), program.Format(), hostsCollection(res.Hosts))
+			hosts := res.Hosts
+			if c.Flags().Changed("group") {
+				if hosts, err = inGroup(hosts, strings.TrimSpace(group)); err != nil {
+					return err
+				}
+			}
+			return output.Encode(c.OutOrStdout(), program.Format(), hostsCollection(hosts))
 		},
 	}
 	cmd.Flags().BoolVar(&refresh, "refresh", false, "Ask the hosts now instead of showing the latest result")
+	cmd.Flags().StringVar(&group, "group", "", "Show only the hosts of this group; an empty name shows the hosts without a group")
 	return cmd
 }
 
-func hostsCollection(hosts []control.HostEntry) output.Collection {
-	out := output.Collection{Columns: []string{"name", "state", "reason", "version", "cpu", "memory", "disk", "alerts", "last_backup", "open_updates", "checked", "key_swap"}}
+// inGroup returns the hosts of group, or those without one when it is empty. A group no host has is an error that names
+// the groups there are.
+func inGroup(hosts []control.HostEntry, group string) ([]control.HostEntry, error) {
+	var out []control.HostEntry
+	names := map[string]bool{}
 	for _, h := range hosts {
-		row := output.Row{"name": h.Name, "state": h.State, "reason": "", "version": notAvailable, "cpu": notAvailable, "memory": notAvailable,
-			"disk": notAvailable, "alerts": notAvailable, "last_backup": notAvailable, "open_updates": notAvailable, "checked": "never", "key_swap": ""}
+		names[h.Group] = true
+		if h.Group == group {
+			out = append(out, h)
+		}
+	}
+	if group != "" && !names[group] {
+		have := "no host is in a group yet"
+		if delete(names, ""); len(names) > 0 {
+			have = "the groups are " + strings.Join(slices.Sorted(maps.Keys(names)), ", ")
+		}
+		return nil, usageFailure("no host belongs to the group "+group, "Name a group that exists: "+have+".")
+	}
+	return out, nil
+}
+
+// byGroup orders the hosts by group, those without one last; within a group the order of the pairings stays.
+func byGroup(hosts []control.HostEntry) []control.HostEntry {
+	return slices.SortedStableFunc(slices.Values(hosts), func(a, b control.HostEntry) int {
+		switch {
+		case a.Group == b.Group:
+			return 0
+		case a.Group == "":
+			return 1
+		case b.Group == "":
+			return -1
+		}
+		return strings.Compare(a.Group, b.Group)
+	})
+}
+
+func hostsCollection(hosts []control.HostEntry) output.Collection {
+	hosts = byGroup(hosts)
+	out := output.Collection{Columns: []string{"name", "group", "state", "reason", "version", "cpu", "memory", "disk", "alerts", "last_backup", "open_updates", "backup_keys", "checked", "key_swap"}}
+	for _, h := range hosts {
+		row := output.Row{"name": h.Name, "group": h.Group, "state": h.State, "reason": "", "version": notAvailable, "cpu": notAvailable, "memory": notAvailable,
+			"disk": notAvailable, "alerts": notAvailable, "last_backup": notAvailable, "open_updates": notAvailable, "backup_keys": notAvailable, "checked": "never", "key_swap": ""}
 		if h.KeySwapOpen {
 			row["key_swap"] = "open"
 		}
@@ -81,26 +137,7 @@ func hostsCollection(hosts []control.HostEntry) output.Collection {
 		if h.CheckedAt != nil {
 			row["checked"] = h.CheckedAt.UTC().Format(time.RFC3339)
 		}
-		if h.Version.Available {
-			row["version"] = h.Version.Value
-		}
-		if h.Alerts.Available {
-			row["alerts"] = alertsCell(h.Alerts.Value)
-		}
-		if h.Usage.Available {
-			u := h.Usage.Value
-			if u.CPUPercent != nil {
-				row["cpu"] = fmt.Sprintf("%.0f%%", *u.CPUPercent)
-			}
-			if m := u.Memory; m != nil && m.TotalBytes > 0 {
-				row["memory"] = fmt.Sprintf("%d%%", 100*m.UsedBytes/m.TotalBytes)
-			}
-			for _, f := range u.Filesystems {
-				if f.Mount == "/" && f.TotalBytes > 0 {
-					row["disk"] = fmt.Sprintf("%d%%", 100*f.UsedBytes/f.TotalBytes)
-				}
-			}
-		}
+		fillReadings(row, h)
 		out.Rows = append(out.Rows, row)
 	}
 	return out
