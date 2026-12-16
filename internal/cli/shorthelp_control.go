@@ -17,7 +17,7 @@ Examples:
   qhost control list
   sudo qhost control remove office`,
 
-	"control list": `list shows each control station of both key files with its id, role, the fingerprint of its key and the time of its latest request, or never. The key itself is never shown.
+	"control list": `list shows each control station of both key files with its id, role, the fingerprint of its key and the time of its latest request, or never. keeps_backup_keys says whether the station keeps the keys of the backup targets of this host; to change that, remove it and invite it again. The key itself is never shown.
 
 Example:
   qhost control list --output json`,
@@ -26,6 +26,7 @@ Example:
 
 - --role read (the default) lets the station ask for the status and load of this host. --role propose also lets it send proposals of the kind host-change, list its own and withdraw them; they change nothing until an administrator of this host applies them.
 - --expires sets the lifetime (default 1h, at most 24h); --id the id of the station; --address what the station connects to.
+- The station also keeps the backup keys of this host for the day it is lost, without access to the targets; --keep-backup-keys=false leaves that out. A coupled station changes it only by coupling again.
 - The token is not stored or logged and cannot be shown again; invite again if it is lost.
 - Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
 - The journal keeps the previous file; sudo qhost host undo <journal-id> takes the invitation back.
@@ -46,10 +47,11 @@ Examples:
   qhost control hosts
   qhost control hosts --refresh --output json`,
 
-	"control redeem": `redeem couples this host to the host that made a token. Paste the token at the prompt (not shown), or pipe it in with --stdin; it is never an argument. The host service checks the form and the end of the token, then connects with the single-use key of the token as the account of its role (qhost-control or qhost-control-propose) and accepts only the host key named in the token. If the key differs, nothing is sent and both fingerprints are shown. Otherwise it sends the public key of this host, and only when the other host registered it, it keeps the pairing (address, port, host key, id, role, time; no secret).
+	"control redeem": `redeem couples this host to the host that made a token. Paste the token at the prompt (not shown), or pipe it in with --stdin; it is never an argument. The host service checks the form and the end of the token, then connects with the single-use key of the token as the account of its role (qhost-control or qhost-control-propose) and accepts only the host key named in the token. If the key differs, nothing is sent and both fingerprints are shown. Otherwise it sends the public key of this host and a second one for the backup keys, and only when the other host registered it, it keeps the pairing (address, port, host key, id, role, time; no secret).
 
 - The token works once and for a short time: after use, expiry or removal, make a new one on the other host.
 - If no clear answer arrives after the key was sent, the other host may be paired: check it with qhost control list there.
+- When the invitation allows it, this host keeps the keys of the backup targets of the other host, for the day that host is lost; keeps_backup_keys in the result says whether it does.
 - The result is in the action log of this host with the id, never the token.
 - An agent cannot run it.
 

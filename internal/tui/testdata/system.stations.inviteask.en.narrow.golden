@@ -15,7 +15,7 @@
         ║ half is shown once on the next screen and kept nowhere. The  ║        
         ║ Changes tab takes the invitation back.                       ║        
         ║ $ sudo qhost control invite --confirm --output json          ║        
-        ║   --expires=1h --id=camp                                     ║        
+        ║   --expires=1h --id=camp --keep-backup-keys=false            ║        
         ║                                                              ║        
         ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
         ║ y yes, with sudo  n/esc/enter cancel                         ║        

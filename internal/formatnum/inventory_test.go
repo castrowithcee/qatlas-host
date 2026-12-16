@@ -86,6 +86,7 @@ var stores = []store{
 	{"appnet", "appnet/appnet.go", "networks/<source>/<stack>.yml (a compose file; the number is its top-level field)", "x-qhost-format", true, number{Const: "fileFormat", Current: 1}},
 	{"pairings", "pairings/store.go", "control-pairings.json", "schema", true, number{Const: "fileSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap"}}},
 	{"pairings", "pairings/key.go", "control-key.json", "schema", true, number{Const: "keySchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap"}}},
+	{"pairings", "pairings/escrowkey.go", "control-escrow-key.json", "schema", true, number{Const: "escrowKeySchema", Current: 1}},
 	{"service", "service/dumps.go", "dumps/result.json", "format", true, number{Const: "dumpResultFormat", Current: 1}},
 	{"service", "service/stackremove_record.go", "removals/<stack>.json", "format", true, number{Const: "removalFormat", Current: 1}},
 	{"backuprun", "host/backuprun/dumps.go", "/var/lib/qhost-backup/dumps (host service)", "format", true, number{Const: "DumpsFormat", Current: 1}},

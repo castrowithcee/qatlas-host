@@ -24,7 +24,7 @@
                             ║ und wird nirgends gespeichert. Der Reiter Änderungen nimmt   ║                            
                             ║ die Einladung zurück.                                        ║                            
                             ║ $ sudo qhost control invite --confirm --output json          ║                            
-                            ║   --expires=1h --id=camp                                     ║                            
+                            ║   --expires=1h --id=camp --keep-backup-keys=false            ║                            
                             ║                                                              ║                            
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            

@@ -115,6 +115,8 @@ func (m *Model) submitStationInvite(f *settingsForm, v map[kittui.FieldID]kittui
 	if role == pairtoken.RolePropose {
 		args = append(args, "--role="+role)
 	}
+	// The question does not say that the station keeps the backup keys, so it keeps none.
+	args = append(args, "--keep-backup-keys=false")
 	question := m.text.Lookup(textAskStationInvite, shown, m.stationRoleWord(role), expires)
 	m.askSudo(sudoAsk{title: textTitleHostChange, question: question, consequence: m.text.Lookup(textWhatStationInvite, stationKeysFile(role)), args: args,
 		run: func() tea.Cmd {

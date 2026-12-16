@@ -67,6 +67,7 @@ var overview = map[string]struct {
 	"/var/lib/qhost-backup/dumps (host service)":                                        {Reason: "a summary of the last dumps that the backup unit hands to the host service, a few lines that no list or storage view shows"},
 	"<file>.tar.age (manifest.json, its first entry)":                                   {Reason: "a file the admin names and carries to another host, not in a state folder"},
 	"control-key.json":                                                                  {Reason: "the permanent SSH key of this instance as a control station; it is never listed or measured"},
+	"control-escrow-key.json":                                                           {Reason: "the key this instance reads the backup keys of its coupled hosts with; it is never listed or measured"},
 }
 
 // stringLiterals returns every string literal of the non-test sources in the packages below internal/.
