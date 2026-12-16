@@ -123,6 +123,8 @@ var keyNotes = []keyNote{
 	{actCtlUpdates, "Proposes to the coupled host to install all available updates; an administrator there decides.", "Schlägt dem gekoppelten Host vor, alle verfügbaren Updates einzuspielen. Ein Admin dort entscheidet."},
 	{actCtlRecipe, "Proposes to the coupled host to install a software recipe; an administrator there decides.", "Schlägt dem gekoppelten Host vor, ein Software-Rezept zu installieren. Ein Admin dort entscheidet."},
 	{actCtlService, "Proposes to the coupled host to restart one service; an administrator there decides.", "Schlägt dem gekoppelten Host vor, einen Dienst neu zu starten. Ein Admin dort entscheidet."},
+	{actCtlGroup, "Puts the marked host into a group, takes it out of its group or starts a new group, after you confirm. A group only orders this list.", "Setzt den markierten Host in eine Gruppe, nimmt ihn aus seiner Gruppe oder beginnt eine neue, nachdem du bestätigt hast. Eine Gruppe ordnet nur diese Liste."},
+	{actCtlGroupRename, "Renames the group of the marked host or the marked group, after you confirm.", "Benennt die Gruppe des markierten Hosts oder die markierte Gruppe um, nachdem du bestätigt hast."},
 	{actCtlWithdraw, "Withdraws an open proposal of this station on the coupled host.", "Zieht einen offenen Vorschlag dieser Leitstelle auf dem gekoppelten Host zurück."},
 	{actInstance, "Chooses the deploy service these settings belong to.", "Wählt den Deploy-Dienst, zu dem diese Einstellungen gehören."},
 	{actBackup, "Opens the backup settings of the stack.", "Öffnet die Sicherungseinstellungen des Stacks."},

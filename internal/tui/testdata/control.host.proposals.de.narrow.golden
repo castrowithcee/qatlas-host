@@ -2,7 +2,6 @@
   ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
 ────────────────────────────────────────────────────────
       [ p Rezept installieren ] [ u Updates einspielen ]
-│ Last 1/5/15 min  0.50 / 0.40 / 0.30                  │
 │ Speicher         2.0 GiB / 8.0 GiB  25 %             │
 │ Swap             0 B / 2.0 GiB  0 %                  │
 │ Alarme           2                                   │
@@ -23,6 +22,7 @@
 │ Kennung dieser Leitstelle auf dem Host  office       │
 │ Rolle                                   anfragen     │
 │ Gekoppelt seit                          2026-10-20 … │
+│ Gruppe                                  -            │
 │ Fingerabdruck des Host-Keys                          │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯

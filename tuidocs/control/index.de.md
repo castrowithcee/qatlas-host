@@ -18,9 +18,10 @@ Die Spalte Schlüsseltausch ist leer, solange jeder Host den aktuellen Schlüsse
 
 Bei Verlust des Schlüssels oder Verdacht auf fremde Hände hilft der Tausch nicht, denn wer den alten Schlüssel hat, könnte ihn ebenfalls tauschen. Entferne auf jedem Host diese Leitstelle unter Host > Leitstellen und koppele mit einem neuen Token neu.
 
-- {enter} öffnet die Ansicht des markierten Hosts: den Zustand mit Ursache und nächstem Schritt, die Messwerte (Kerne, Last, Speicher, Swap, Dateisysteme), die Alarme mit Zeit, Programm und Dienst und die Kopplung mit Adresse, Port, Typ und Fingerabdruck des Host-Keys, der Kennung dieser Leitstelle auf dem Host, der Rolle und der Zeit der Kopplung.
+- {enter} öffnet die Ansicht des markierten Hosts: den Zustand mit Ursache und nächstem Schritt, die Messwerte (Kerne, Last, Speicher, Swap, Dateisysteme), die Alarme mit Zeit, Programm und Dienst und die Kopplung mit Adresse, Port, Typ und Fingerabdruck des Host-Keys, der Kennung dieser Leitstelle auf dem Host, der Rolle, der Gruppe und der Zeit der Kopplung.
 - {reload} fragt die Hosts sofort ab und wartet auf ihre Antworten. Die Liste bleibt dabei bedienbar. In der Ansicht eines Hosts liest es auch die Vorschläge neu.
-- {search} filtert die Liste, {back} schließt die Ansicht oder löscht den Filter.
+- {search} filtert die Liste nach Host und Gruppenname, {back} schließt die Ansicht oder löscht den Filter.
+- {ctlgroup} setzt den Host in eine Gruppe. Mit Gruppen steht die Liste in Abschnitten, siehe Gruppen.
 
 Eine leere Liste heißt, dass noch kein Host gekoppelt ist. Koppele einen unter Host > Leitstellen mit "mit Host koppeln": Den Einladungstext gibt dir der Host, du fügst ihn dort ein.
 

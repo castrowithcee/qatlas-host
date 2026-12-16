@@ -2,7 +2,6 @@
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
             [ p install a recipe ] [ u install updates ]
-│ Last checked  2026-10-28 09:30:00                    │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Readings ───────────────────────────────────────────╮
 │ Version          v1.4.0                              │
@@ -29,6 +28,7 @@
 │ ID of this station on the host  office               │
 │ Role                            propose              │
 │ Paired since                    2026-10-20 08:00:00  │
+│ Group                           -                    │
 │ Host key fingerprint                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯

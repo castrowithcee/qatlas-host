@@ -1,8 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                     [ z withdraw ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
-│ Version          v1.4.0                                                                                              │
+                         [ g group ] [ z withdraw ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
 │ CPU              12 %                                                                                                │
 │ Cores            4                                                                                                   │
 │ Load 1/5/15 min  0.50 / 0.40 / 0.30                                                                                  │
@@ -26,6 +25,7 @@
 │ ID of this station on the host  office                                                                               │
 │ Role                            propose                                                                              │
 │ Paired since                    2026-10-20 08:00:00                                                                  │
+│ Group                           -                                                                                    │
 │ Host key fingerprint                                                                                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -41,4 +41,4 @@
 │ 10-24 09:00  failed: Restart the service worker.service                                                              │
 │ Why a change failed is shown on that host only.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  46/46
+esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  47/47

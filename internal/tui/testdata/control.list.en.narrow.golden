@@ -1,12 +1,12 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
+                                             [ g group ]
   HOST                 STATE                    KEY SWAP
   ──────────────────────────────────────────────────────
 > web.example.org      reachable                -       
   db.example.org:2222  unreachable: host key …  -       
   new.example.org      not checked yet          -       
-                                                        
                                                         
                                                         
                                                         
