@@ -49,7 +49,7 @@ bt_attach_form() {
 	tui_has "$1" && fail "the form shows the key that was typed: $(tui_screen)"
 	tui_send F2
 	tui_wait 'the regular backup is' 15
-	tui_has 'cat config' || fail "the question does not show that the repository is opened: $(tui_screen)"
+	tui_has 'qhost-backup-e2e-local-adopt' || fail "the question does not show that the repository is opened: $(tui_screen)"
 	tui_send y
 }
 
