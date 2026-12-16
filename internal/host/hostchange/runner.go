@@ -265,30 +265,13 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 				problem, failed = "record the resulting state: "+scrub(serr.Error()), len(j.plan.Commands)
 			}
 		} else {
-			prev, e.Previous = sealed, sealed
+			e.Previous = sealed
 		}
 	}
 	if problem == "" {
 		problem = r.verify(ctx, j.plan, &e, scrub)
 	}
-	e.Result = ResultApplied
-	switch {
-	case problem != "" && failed == 0 && !j.plan.PartialSteps:
-		// No step of this plan stood, so there is nothing of this run to take back. Restoring anyway could
-		// act on a state this run did not make, such as an account of the same name that appeared since
-		// the previous state was recorded.
-		e.Error = problem + "; nothing was taken back because no step of this change completed"
-		e.Result = ResultFailed
-	case problem != "":
-		e.Error = problem
-		e.Result = ResultFailed
-		if rerr := r.restore(ctx, j, prev, scrub); rerr != "" {
-			e.Error += "; restore failed: " + rerr
-		} else {
-			e.Restored, e.Result = true, ResultRestored
-		}
-	}
-
+	r.settle(ctx, j, &e, problem, failed, scrub)
 	res := Result{Entry: e, Warning: scrub(j.plan.notice(e))}
 	if err := r.Journal.Write(e); err != nil {
 		res.Warning = joinWarning(res.Warning, "the journal entry could not be completed: "+err.Error())
@@ -307,6 +290,30 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 		}
 	}
 	return res, nil
+}
+
+// settle sets the result of a run: without a problem the change stands, else it is taken back from the previous state of
+// the entry. failed is the index of the command that failed.
+func (r *Runner) settle(ctx context.Context, j job, e *Entry, problem string, failed int, scrub func(string) string) {
+	e.Result = ResultApplied
+	switch {
+	case problem == "":
+	case j.plan.TakesBack:
+		e.Error, e.Result = problem, ResultFailed
+	case failed == 0 && !j.plan.PartialSteps:
+		// No step of this plan stood, so there is nothing of this run to take back. Restoring anyway could
+		// act on a state this run did not make, such as an account of the same name that appeared since
+		// the previous state was recorded.
+		e.Error = problem + "; nothing was taken back because no step of this change completed"
+		e.Result = ResultFailed
+	default:
+		e.Error, e.Result = problem, ResultFailed
+		if rerr := r.restore(ctx, j, e.Previous, scrub); rerr != "" {
+			e.Error += "; restore failed: " + rerr
+		} else {
+			e.Restored, e.Result = true, ResultRestored
+		}
+	}
 }
 
 // notice is the Notice of the plan for the entry e of a change that stands.

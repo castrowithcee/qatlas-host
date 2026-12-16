@@ -27,10 +27,22 @@ type Unpack struct {
 	Chown func(name string, uid, gid int) error
 }
 
-type unpacker struct {
+// Unpacker unpacks the entries that Place gets one by one, as UnpackArchive does for a whole file. The entries come from
+// WalkTar, which checks them, so that a stream can be unpacked while it is read.
+type Unpacker struct {
 	Unpack
-	sel  []string
 	dirs []Entry
+}
+
+// NewUnpacker prepares unpacking into u.Dest; Selected and the limits are those of whoever walks the archive.
+func NewUnpacker(u Unpack) (*Unpacker, error) {
+	if info, err := os.Lstat(u.Dest); err != nil || !info.IsDir() {
+		return nil, fmt.Errorf("%s is not a folder to unpack into", u.Dest)
+	}
+	if u.Chown == nil {
+		u.Chown = os.Lchown
+	}
+	return &Unpacker{Unpack: u}, nil
 }
 
 // UnpackArchive checks the whole archive against the limits and unpacks the selected entries below Dest. Files, folders
@@ -39,20 +51,18 @@ type unpacker struct {
 // a pipe, a second file of the same name, a name that leads out and a link in the path of an entry end the run. Every
 // path asked for must have been found.
 func UnpackArchive(name string, u Unpack) error {
-	if info, err := os.Lstat(u.Dest); err != nil || !info.IsDir() {
-		return fmt.Errorf("%s is not a folder to unpack into", u.Dest)
+	k, err := NewUnpacker(u)
+	if err != nil {
+		return err
 	}
-	if u.Chown == nil {
-		u.Chown = os.Lchown
-	}
-	k := &unpacker{Unpack: u}
+	var sel []string
 	for _, s := range u.Selected {
-		k.sel = append(k.sel, SelectedPath(s))
+		sel = append(sel, SelectedPath(s))
 	}
-	hit := make([]bool, len(k.sel))
-	_, err := walkArchive(name, u.Limits, func(e Entry, r io.Reader) error {
-		taken := len(k.sel) == 0
-		for i, s := range k.sel {
+	hit := make([]bool, len(sel))
+	_, err = walkArchive(name, u.Limits, func(e Entry, r io.Reader) error {
+		taken := len(sel) == 0
+		for i, s := range sel {
 			if s == "" || selects([]string{s}, e.Path) {
 				hit[i], taken = true, true
 			}
@@ -60,7 +70,7 @@ func UnpackArchive(name string, u Unpack) error {
 		if !taken {
 			return nil
 		}
-		return k.place(e, r)
+		return k.Place(e, r)
 	})
 	if err != nil {
 		return err
@@ -70,10 +80,11 @@ func UnpackArchive(name string, u Unpack) error {
 			return fmt.Errorf("the archive holds nothing at %s", u.Selected[i])
 		}
 	}
-	return k.finishDirs()
+	return k.Finish()
 }
 
-func (k *unpacker) place(e Entry, r io.Reader) error {
+// Place writes one entry below Dest.
+func (k *Unpacker) Place(e Entry, r io.Reader) error {
 	if err := k.makeParents(e.Path); err != nil {
 		return err
 	}
@@ -101,7 +112,7 @@ func (k *unpacker) place(e Entry, r io.Reader) error {
 
 // makeParents creates the folders above rel, with the mode 0755 and owned by root, and refuses one that is a link or a
 // file: that is how an archive would lead a later entry out of the folder.
-func (k *unpacker) makeParents(rel string) error {
+func (k *Unpacker) makeParents(rel string) error {
 	cur := k.Dest
 	parts := strings.Split(rel, "/")
 	for _, p := range parts[:len(parts)-1] {
@@ -121,7 +132,7 @@ func (k *unpacker) makeParents(rel string) error {
 	return nil
 }
 
-func (k *unpacker) writeFile(e Entry, dest string, r io.Reader) error {
+func (k *Unpacker) writeFile(e Entry, dest string, r io.Reader) error {
 	f, err := os.OpenFile(dest, os.O_WRONLY|os.O_CREATE|os.O_EXCL|syscall.O_NOFOLLOW|syscall.O_CLOEXEC, 0o600)
 	if err != nil {
 		if errors.Is(err, fs.ErrExist) {
@@ -150,7 +161,7 @@ func (k *unpacker) writeFile(e Entry, dest string, r io.Reader) error {
 }
 
 // link joins a hard link to a regular file that was unpacked before it, reached without a link in its path.
-func (k *unpacker) link(e Entry, dest string) error {
+func (k *Unpacker) link(e Entry, dest string) error {
 	cur := k.Dest
 	parts := strings.Split(e.Target, "/")
 	for i, p := range parts {
@@ -163,7 +174,7 @@ func (k *unpacker) link(e Entry, dest string) error {
 	return os.Link(cur, dest)
 }
 
-func (k *unpacker) setOwner(name string, e Entry) error {
+func (k *Unpacker) setOwner(name string, e Entry) error {
 	if e.UID < 0 || e.GID < 0 {
 		return nil
 	}
@@ -173,9 +184,9 @@ func (k *unpacker) setOwner(name string, e Entry) error {
 	return nil
 }
 
-// finishDirs gives the folders of the archive their mode, owner and time, the innermost first, after their content is
+// Finish gives the folders of the archive their mode, owner and time, the innermost first, after their content is
 // in, so that a folder without write permission can still be filled.
-func (k *unpacker) finishDirs() error {
+func (k *Unpacker) Finish() error {
 	slices.SortStableFunc(k.dirs, func(a, b Entry) int { return strings.Count(b.Path, "/") - strings.Count(a.Path, "/") })
 	for _, e := range k.dirs {
 		dest := filepath.Join(k.Dest, e.Path)

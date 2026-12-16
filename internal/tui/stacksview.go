@@ -84,6 +84,7 @@ func (m *Model) stacksFooter(common, nav []kittui.Hint) []kittui.Hint {
 		return append(append(append(m.filesFooter(v), m.changesHint(m.sf.folder)...), historyHint), common...)
 	}
 	add := kittui.Hint{Action: actAdd, Label: textKeyAdd, Priority: 3}
+	imp := kittui.Hint{Action: actStackImport, Label: textKeyStackImport, Priority: 4}
 	f, onFolder := m.selectedFolder()
 	switch {
 	case onFolder:
@@ -108,12 +109,12 @@ func (m *Model) stacksFooter(common, nav []kittui.Hint) []kittui.Hint {
 		own = append(own, m.changesHint(f)...)
 		own = append(own, historyHint)
 		own = append(own, kittui.Hint{Action: actFiles, Label: textKeyFiles, Priority: 3},
-			kittui.Hint{Action: actRemove, Label: textKeyRelease, Priority: 3}, add)
+			kittui.Hint{Action: actRemove, Label: textKeyRelease, Priority: 3}, add, imp)
 		common = append(own, common...)
 	case len(m.rows) > 0:
-		common = append(append(append(append(m.actionHints(), m.cancelHints()...), m.rowChangesHints()...), add), common...)
+		common = append(append(append(append(m.actionHints(), m.cancelHints()...), m.rowChangesHints()...), add, imp), common...)
 	default:
-		common = append([]kittui.Hint{add}, common...)
+		common = append([]kittui.Hint{add, imp}, common...)
 	}
 	if m.setupOffered() {
 		common = append(common, m.setupHints()...)

@@ -405,25 +405,6 @@ func (s *sourceSet) newSourceConfig(conf sourcesConfig, url, dir string) (source
 	return c, nil
 }
 
-// add stores a further source and starts its engine.
-func (s *sourceSet) add(c sourceConfig, conf sourcesConfig, rev configfile.Revision) (*source, error) {
-	src, err := s.newSource(c)
-	if err != nil {
-		return nil, err
-	}
-	conf.Sources = append(slices.Clone(conf.Sources), c)
-	if _, err := s.store.SaveIfUnchanged(conf, rev); err != nil {
-		return nil, errors.New("the source configuration cannot be written")
-	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.list = append(s.list, src)
-	if s.ctx != nil && !s.closed {
-		s.start(src)
-	}
-	return src, nil
-}
-
 // convert replaces the stored source that has the id of c with c and runs a new engine on the state the old one
 // leaves below sources/<id>/, so nothing it has deployed is deployed again. The caller holds neither lock of the
 // old source: stopping its engine waits for work that needs them.

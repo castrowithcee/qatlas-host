@@ -8,7 +8,7 @@ Jeder Stack-Ordner ist eine Zeile mit seiner Art (Klon oder lokal) und seinem le
 
 Auf einer Ordnerzeile:
 
-- {new} fügt einen Stack-Ordner hinzu. {enter}, {left} und {right} klappen den Ordner zu und auf.
+- {new} fügt einen Stack-Ordner hinzu, {stackimport} richtet einen Stack aus einem Archiv ein. {enter}, {left} und {right} klappen den Ordner zu und auf.
 - {fetch} ruft das Remote jetzt ab und {edit} öffnet den Deploy-Schlüssel des Ordners. Beides nur bei einem Klon.
 - {remote} fügt einem lokalen Ordner ein Remote hinzu.
 - {merge} mergt den Remote in die lokalen Commits eines solchen Ordners, nach einer Vorschau, und pusht den Merge.

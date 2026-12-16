@@ -265,6 +265,16 @@ func walkArchive(name string, lim Limits, visit func(Entry, io.Reader) error) (s
 		return "", err
 	}
 	defer closeFn()
+	return format, walkEntries(src, lim, visit)
+}
+
+// WalkTar checks every entry of the tar stream r the way the unpacking of an archive does, and hands it to visit as
+// walkArchive does. It stops at the end of the tar, which the stream may go on behind.
+func WalkTar(r io.Reader, lim Limits, visit func(Entry, io.Reader) error) error {
+	return walkEntries(&tarSource{r: tar.NewReader(r)}, lim, visit)
+}
+
+func walkEntries(src archiveSource, lim Limits, visit func(Entry, io.Reader) error) error {
 	var count int
 	var total int64
 	links := map[string]bool{}
@@ -272,32 +282,32 @@ func walkArchive(name string, lim Limits, visit func(Entry, io.Reader) error) (s
 		e, r, err := src.Next()
 		if errors.Is(err, io.EOF) {
 			if count == 0 {
-				return format, errors.New("the archive is empty or not a tar or zip archive")
+				return errors.New("the archive is empty or not a tar or zip archive")
 			}
-			return format, nil
+			return nil
 		}
 		if err != nil {
-			return format, err
+			return err
 		}
 		if e, err = checkEntry(e); err != nil {
-			return format, err
+			return err
 		}
 		count++
 		total += e.Size
 		switch {
 		case lim.MaxEntries > 0 && count > lim.MaxEntries:
-			return format, fmt.Errorf("the archive holds more than %d entries", lim.MaxEntries)
+			return fmt.Errorf("the archive holds more than %d entries", lim.MaxEntries)
 		case e.Size < 0 || (lim.MaxBytes > 0 && total > lim.MaxBytes):
-			return format, fmt.Errorf("the archive holds more data than the %d bytes that fit on the disk", lim.MaxBytes)
+			return fmt.Errorf("the archive holds more data than the %d bytes that fit on the disk", lim.MaxBytes)
 		}
 		if e.Path == "" {
 			continue
 		}
 		if err := checkBelowLink(links, e); err != nil {
-			return format, err
+			return err
 		}
 		if err := visit(e, r); err != nil {
-			return format, err
+			return err
 		}
 	}
 }
