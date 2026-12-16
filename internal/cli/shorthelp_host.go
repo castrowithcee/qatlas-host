@@ -76,7 +76,24 @@ Example:
 - set needs sudo; show needs no sudo for an administrator in the group qhost.
 
 Example:
-  qhost container metrics-settings set --hours 180d`,
+  sudo qhost container metrics-settings set --hours 180d`,
+
+	"container metrics-settings show": `show names how long the readings of the minutes and the hourly values of the container metrics are kept.
+
+- Every deploy service keeps its own history: without --engine the system engine is used, else the only instance.
+- It needs no sudo for an administrator in the group qhost.
+
+Example:
+  qhost container metrics-settings show`,
+
+	"container metrics-settings set": `set changes how long the hourly values of the container metrics are kept, from 7d to 1825d.
+
+- A shorter retention deletes the surplus at once and cannot be undone. The readings of single minutes always stay 48 hours.
+- --engine chooses the deploy service when there are several.
+- Run it with sudo.
+
+Example:
+  sudo qhost container metrics-settings set --hours 180d`,
 
 	"container show": `show takes the name or the ID of a container and shows its group, state, ports, mounts, networks and labels.
 
