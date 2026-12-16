@@ -2,12 +2,12 @@
   ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
 ────────────────────────────────────────────────────────
       [ p Rezept installieren ] [ u Updates einspielen ]
-│ Last 1/5/15 min  0.50 / 0.40 / 0.30                  │
-│ Speicher         2.0 GiB / 8.0 GiB  25 %             │
-│ Swap             0 B / 2.0 GiB  0 %                  │
-│ Alarme           2                                   │
-│ Letztes Backup   nicht verfügbar                     │
-│ Offene Updates   nicht verfügbar                     │
+│ Swap                     0 B / 2.0 GiB  0 %          │
+│ Alarme                   2                           │
+│ Letztes Backup           2026-10-28 03:05:00 ok      │
+│ Offene Updates           7 (2 Sicherheit), Neustart  │
+│ Neustart nötig           ja                          │
+│ Paketliste aktualisiert  2026-10-28 06:00:00         │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Dateisysteme ───────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                        │

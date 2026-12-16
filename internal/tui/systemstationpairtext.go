@@ -64,7 +64,7 @@ func stationPairEnglish() map[kittui.TextID]string {
 		textFieldStationExpires: "Valid for",
 		textFieldStationAddress: "Address of this host",
 		textFieldStationRole:    "Role",
-		textHintStationRole: "Read: the station sees status, load and alerts of this host and changes nothing. " +
+		textHintStationRole: "Read: the station sees status, load, alerts, last backup and open updates of this host and changes nothing. " +
 			"Propose: it sees the same and may also propose changes, which only an admin on this host can run.",
 		textFieldStationToken:  "Token",
 		textHintStationID:      "The name the station gets here: lower-case letters, digits and dashes, at most 32. Empty makes one.",
@@ -117,7 +117,7 @@ func stationPairGerman() map[kittui.TextID]string {
 		textFieldStationExpires: "Gültig für",
 		textFieldStationAddress: "Adresse dieses Hosts",
 		textFieldStationRole:    "Rolle",
-		textHintStationRole: "Lesen: Die Leitstelle sieht Zustand, Auslastung und Alarme dieses Hosts und ändert nichts. " +
+		textHintStationRole: "Lesen: Die Leitstelle sieht Zustand, Auslastung, Alarme, letztes Backup und offene Updates dieses Hosts und ändert nichts. " +
 			"Anfragen: Sie sieht dasselbe und darf zusätzlich Änderungen vorschlagen, ausführen kann sie nur ein Admin auf diesem Host.",
 		textFieldStationToken:  "Token",
 		textHintStationID:      "Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern und Bindestriche, höchstens 32. Leer erzeugt eine.",

@@ -9,7 +9,7 @@ Das Koppeln verbindet zwei Hosts, ohne dass jemand einen Schlüssel tippt. Der H
 Auf dem Host, der geführt werden soll, öffnet {new} die Einladung:
 
 - Kennung: der Name der Leitstelle hier. Leer erzeugt eine.
-- Rolle: Lesen, die Vorgabe, lässt die Leitstelle Zustand, Auslastung und Alarme sehen und nichts ändern. Anfragen lässt sie dasselbe sehen und zusätzlich Änderungen vorschlagen. Ausführen kann sie nur ein Admin auf diesem Host, in der Liste der Vorschläge.
+- Rolle: Lesen, die Vorgabe, lässt die Leitstelle Zustand, Auslastung, Alarme, letztes Backup und offene Updates sehen und nichts ändern. Anfragen lässt sie dasselbe sehen und zusätzlich Änderungen vorschlagen. Ausführen kann sie nur ein Admin auf diesem Host, in der Liste der Vorschläge.
 - Gültig für: etwa 30m oder 1h, höchstens 24h. Vorgabe ist 1h.
 - Adresse: womit sich die Leitstelle verbindet. Leer nimmt die erste globale Adresse dieses Hosts.
 
