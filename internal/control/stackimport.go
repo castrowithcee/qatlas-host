@@ -78,10 +78,12 @@ type StackImportImage struct {
 }
 
 // StackImportLoadArgs are the arguments of StackImportLoadCommand. Services are the databases whose dump is loaded;
-// none only pulls the images.
+// none only pulls the images. Cancel ends a load of the stack that is going on and does nothing else: the service goes on
+// with a load whose client is gone.
 type StackImportLoadArgs struct {
 	Stack    string   `json:"stack"`
 	Services []string `json:"services,omitempty"`
+	Cancel   bool     `json:"cancel,omitempty"`
 }
 
 // StackImportLoadResult answers StackImportLoadCommand with the dumps that were loaded, in the order of Services.

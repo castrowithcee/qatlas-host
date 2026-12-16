@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"runtime"
 	"slices"
+	"sync"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/compose"
@@ -41,11 +42,14 @@ type stackImport struct {
 	// options and credential are those of the update check.
 	options    registry.Options
 	credential func(host string) (registry.Credential, error)
+	// loads holds the end of the load that is going on, by stack.
+	mu    sync.Mutex
+	loads map[string]context.CancelFunc
 }
 
 func registerStackImportCommands(r *control.Registry, d *dumpService, repo *repoService, moves *moveCheck, cfg Config) error {
 	x := &stackImport{d: d, moves: moves, folders: &inspectService{repo: repo}, records: removalRecords{cfg.StateDir},
-		options: cfg.Registry, credential: registryCredentialFrom(moves.creds)}
+		options: cfg.Registry, credential: registryCredentialFrom(moves.creds), loads: map[string]context.CancelFunc{}}
 	x.engine, _ = cfg.Deployer.(importDeployer)
 	return errors.Join(r.Register(control.StackImportCheckCommand, inStack(reading(x.handleCheck), stackField)),
 		r.Register(control.StackImportLoadCommand, inStack(changing(x.handleLoad), stackField)),
@@ -170,6 +174,14 @@ func (x *stackImport) handleLoad(ctx context.Context, raw json.RawMessage) (any,
 	if slices.ContainsFunc(a.Services, func(s string) bool { return !dbdump.ValidService(s) }) {
 		return nil, control.NewError(control.CodeInvalid, "a service name is not valid")
 	}
+	if a.Cancel {
+		x.mu.Lock()
+		defer x.mu.Unlock()
+		if end := x.loads[a.Stack]; end != nil {
+			end()
+		}
+		return control.StackImportLoadResult{Stack: a.Stack, Loaded: []control.DumpLoadArgs{}}, nil
+	}
 	if x.engine == nil || x.d.load == nil {
 		return nil, control.NewError(control.CodeNoDeployer, "the import of a stack is not available in this version")
 	}
@@ -177,6 +189,9 @@ func (x *stackImport) handleLoad(ctx context.Context, raw json.RawMessage) (any,
 	defer cancel()
 	res := control.StackImportLoadResult{Stack: a.Stack, Loaded: []control.DumpLoadArgs{}}
 	err := x.d.c.eng.WithStack(ctx, a.Stack, "import", func(ctx context.Context, st stacks.Stack, _ string) (err error) {
+		// The run slot lets one load of the stack work at a time.
+		x.setLoad(a.Stack, cancel)
+		defer x.setLoad(a.Stack, nil)
 		res.Loaded, err = x.load(ctx, st, a.Services)
 		return err
 	})
@@ -187,6 +202,14 @@ func (x *stackImport) handleLoad(ctx context.Context, raw json.RawMessage) (any,
 	}
 	x.d.c.log.Info("stack import loaded", "stack", a.Stack, "dumps", len(res.Loaded))
 	return res, nil
+}
+
+func (x *stackImport) setLoad(stack string, end context.CancelFunc) {
+	x.mu.Lock()
+	defer x.mu.Unlock()
+	if delete(x.loads, stack); end != nil {
+		x.loads[stack] = end
+	}
 }
 
 // load pulls the images and loads the dumps of the services. The caller holds the run slot of the stack.

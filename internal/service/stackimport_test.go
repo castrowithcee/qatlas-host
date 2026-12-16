@@ -27,9 +27,11 @@ import (
 // importDeployer records what an import asks of the container engine and answers what the engine already has.
 type importDeployer struct {
 	fakeDeployer
-	imu     sync.Mutex
-	asked   []string
-	fail    string
+	imu   sync.Mutex
+	asked []string
+	fail  string
+	// entered, when set, gets a value when a pull works, which then lasts until its context ends.
+	entered chan struct{}
 	parts   compose.ProjectParts
 	volumes []string
 }
@@ -50,7 +52,12 @@ func (d *importDeployer) got() []string {
 	return slices.Clone(d.asked)
 }
 
-func (d *importDeployer) PullImages(_ context.Context, st stacks.Stack, _ compose.Logger) error {
+func (d *importDeployer) PullImages(ctx context.Context, st stacks.Stack, _ compose.Logger) error {
+	if d.entered != nil {
+		d.entered <- struct{}{}
+		<-ctx.Done()
+		return ctx.Err()
+	}
 	return d.ask("pull " + st.Name)
 }
 
@@ -149,6 +156,28 @@ func TestImportLoadsOnlyTheChosenDumpsAndThenStarts(t *testing.T) {
 	// Both are only for a stack that waits for its first run: a load replaces the databases.
 	wantCode(t, h.call(control.StackImportStartCommand, control.StackActionArgs{Stack: "shop"}, nil), control.CodeInvalid)
 	wantCode(t, h.call(control.StackImportLoadCommand, control.StackImportLoadArgs{Stack: "shop", Services: []string{"db"}}, nil), control.CodeInvalid)
+}
+
+func TestALoadIsCancelledAndTheStackStaysStopped(t *testing.T) {
+	d := &importDeployer{entered: make(chan struct{}, 1)}
+	h, f, _, _ := importHarness(t, d)
+	ended := make(chan error, 1)
+	go func() {
+		ended <- h.call(control.StackImportLoadCommand, control.StackImportLoadArgs{Stack: "shop", Services: []string{"db"}}, nil)
+	}()
+	<-d.entered
+	if err := h.call(control.StackImportLoadCommand, control.StackImportLoadArgs{Stack: "shop", Cancel: true}, nil); err != nil {
+		t.Fatal(err)
+	}
+	if err := <-ended; err == nil || len(f.calls) != 0 {
+		t.Errorf("the load went on: %v, %q", err, f.calls)
+	}
+	if st := h.polled(); st.Stopped == nil {
+		t.Errorf("stack = %+v", st)
+	}
+	if err := h.call(control.StackImportLoadCommand, control.StackImportLoadArgs{Stack: "shop", Cancel: true}, nil); err != nil {
+		t.Errorf("nothing to cancel: %v", err)
+	}
 }
 
 func TestImportLoadNamesTheStepThatFailed(t *testing.T) {

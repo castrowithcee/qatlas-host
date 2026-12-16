@@ -20,7 +20,7 @@ import (
 type Options struct {
 	File       string
 	Passphrase string
-	// Folder is the folder that becomes the source with the stack at its root.
+	// Folder is the folder that becomes the source with the stack at its root; empty means /srv/<stack>.
 	Folder string
 	// TempDir is where the private folder of the preview is made, the folder of the system when empty.
 	TempDir string
@@ -30,6 +30,29 @@ type Options struct {
 // touches the disk; the files that define the stack lie in a private folder until Read returns. What stands against the
 // import is in Blocks, an error means that the archive cannot be read or is refused as it is.
 func Read(ctx context.Context, o Options) (Preview, error) {
+	return readArchive(ctx, o, nil, backuptarget.Limits{MaxEntries: backuptarget.MaxEntries})
+}
+
+// Unpack is Read that also unpacks the archive into u.Dest, with its data and with the owners of the archive. The content
+// of u.Dest may be used only when it returns without an error.
+func Unpack(ctx context.Context, o Options, u backuptarget.Unpack) (Preview, error) {
+	k, err := backuptarget.NewUnpacker(u)
+	if err != nil {
+		return Preview{}, err
+	}
+	// Half of the free space, so that the copy to its place fits on the same disk.
+	limit, err := backuptarget.FreeSpaceLimit(u.Dest)
+	if err != nil {
+		return Preview{}, err
+	}
+	p, err := readArchive(ctx, o, k, backuptarget.Limits{MaxBytes: limit, MaxEntries: backuptarget.MaxEntries})
+	if err == nil {
+		err = k.Finish()
+	}
+	return p, err
+}
+
+func readArchive(ctx context.Context, o Options, k *backuptarget.Unpacker, lim backuptarget.Limits) (Preview, error) {
 	f, err := os.OpenFile(o.File, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK|syscall.O_CLOEXEC, 0)
 	if err != nil {
 		return Preview{}, fmt.Errorf("open the archive: %w", err)
@@ -54,7 +77,7 @@ func Read(ctx context.Context, o Options) (Preview, error) {
 		name = path.Base(o.Folder)
 	}
 	defs := newDefinitions(base, name)
-	m, sum, err := decrypt(ctx, f, o.Passphrase, defs.visit)
+	m, sum, err := decrypt(ctx, f, o.Passphrase, lim, defs.visitor(k))
 	if err != nil {
 		return Preview{}, err
 	}
@@ -66,7 +89,7 @@ func Read(ctx context.Context, o Options) (Preview, error) {
 var errStopped = errors.New("the archive was refused")
 
 // decrypt decrypts the archive r and verifies its plain tar on the way. It returns the manifest and the checksum of r.
-func decrypt(ctx context.Context, r io.Reader, passphrase string, visit Visit) (stackarchive.Manifest, string, error) {
+func decrypt(ctx context.Context, r io.Reader, passphrase string, lim backuptarget.Limits, visit Visit) (stackarchive.Manifest, string, error) {
 	sum := sha256.New()
 	in := io.TeeReader(ctxReader{ctx, r}, sum)
 	pr, pw := io.Pipe()
@@ -76,7 +99,7 @@ func decrypt(ctx context.Context, r io.Reader, passphrase string, visit Visit) (
 		_ = pw.CloseWithError(err)
 		ended <- err
 	}()
-	m, err := Verify(pr, backuptarget.Limits{MaxEntries: backuptarget.MaxEntries}, visit)
+	m, err := Verify(pr, lim, visit)
 	if err == nil {
 		// The stream goes on behind the tar, and its end proves the archive complete.
 		_, err = io.Copy(io.Discard, pr)

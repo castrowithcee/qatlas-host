@@ -1,6 +1,7 @@
 package stackimport
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"io"
@@ -45,6 +46,29 @@ type definitions struct {
 
 func newDefinitions(base, name string) *definitions {
 	return &definitions{base: base, name: name, links: map[string]string{}, secrets: map[string]string{}, sizes: map[string]int64{}}
+}
+
+// visitor is visit that hands every entry to the unpacker k as well, unless that is nil. The files d keeps are small and
+// are read once into memory; of the others d reads nothing.
+func (d *definitions) visitor(k *backuptarget.Unpacker) Visit {
+	if k == nil {
+		return d.visit
+	}
+	return func(m stackarchive.Manifest, e backuptarget.Entry, r io.Reader) error {
+		top, _, _ := strings.Cut(e.Path, "/")
+		mine := io.Reader(strings.NewReader(""))
+		if e.Kind == backuptarget.EntryFile && e.Size <= stacks.MaxFileSize && (top == stackarchive.StackDir || top == stackarchive.SettingsName) {
+			data, err := io.ReadAll(r)
+			if err != nil {
+				return err
+			}
+			mine, r = bytes.NewReader(data), bytes.NewReader(data)
+		}
+		if err := d.visit(m, e, mine); err != nil {
+			return err
+		}
+		return k.Place(e, r)
+	}
 }
 
 func (d *definitions) visit(m stackarchive.Manifest, e backuptarget.Entry, r io.Reader) error {

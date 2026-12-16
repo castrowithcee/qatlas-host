@@ -74,6 +74,9 @@ func archive(t *testing.T, m any, pass string, items []item) []byte {
 	tw := tar.NewWriter(enc)
 	for _, it := range append([]item{{name: "manifest.json", data: string(data)}}, items...) {
 		h := &tar.Header{Name: it.name, Linkname: it.link, Typeflag: it.typ, Mode: 0o644, Size: int64(len(it.data)), Format: tar.FormatPAX}
+		if it.typ == tar.TypeDir {
+			h.Mode = 0o755
+		}
 		if err := tw.WriteHeader(h); err != nil {
 			t.Fatal(err)
 		}
@@ -173,6 +176,36 @@ func TestThePreviewNeedsTheCheckOfTheHost(t *testing.T) {
 		if got := p.AddCheck(c.res); got.CanImport() != c.want || len(got.Images) != len(c.res.Images) || len(p.Blocks) != 0 {
 			t.Errorf("%s: %+v", name, got)
 		}
+	}
+}
+
+func TestUnpackWritesTheWholeArchiveAndAnswersThePreview(t *testing.T) {
+	pass, m := newPassphrase(t), testManifest()
+	m.Versioned = []string{"compose.yaml"}
+	file, dest := filepath.Join(t.TempDir(), "shop.tar.age"), t.TempDir()
+	items := content(testCompose, item{name: "stack/secrets.env", data: "B=2\n"}, item{name: "settings.yaml", data: "version: 2\n"}, item{name: "stack/big", data: strings.Repeat("x", stacks.MaxFileSize+1)},
+		symlink("stack/link", "data/rows"), item{name: "stack/same.yaml", link: "stack/compose.yaml", typ: tar.TypeLink})
+	if err := os.WriteFile(file, archive(t, m, pass, items), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	o := Options{File: file, Passphrase: pass, Folder: filepath.Join(t.TempDir(), "shop"), TempDir: t.TempDir()}
+	owners := map[string]int{}
+	u := backuptarget.Unpack{Dest: dest, Chown: func(name string, uid, _ int) error { owners[name] = uid; return nil }}
+	p, err := Unpack(context.Background(), o, u)
+	if err != nil || len(p.Blocks) != 0 || !slices.Equal(p.Versioned, m.Versioned) || len(owners) == 0 {
+		t.Fatalf("%+v, %v", p, err)
+	}
+	for name, want := range map[string]int{"stack/compose.yaml": len(testCompose), "stack/same.yaml": len(testCompose), "stack/secrets.env": 4, "stack/data/rows": 4, "stack/big": stacks.MaxFileSize + 1,
+		"volumes/pgdata/f": 1, "dumps/db.sql": 9, "settings.yaml": 11} {
+		if b, err := os.ReadFile(filepath.Join(dest, name)); err != nil || len(b) != want {
+			t.Errorf("%s: %d bytes, %v", name, len(b), err)
+		}
+	}
+	if to, err := os.Readlink(filepath.Join(dest, "stack/link")); err != nil || to != "data/rows" {
+		t.Errorf("link: %q, %v", to, err)
+	}
+	if plain, err := Read(context.Background(), o); err != nil || plain.SHA256 != p.SHA256 || plain.Bytes != p.Bytes {
+		t.Errorf("the preview differs: %+v, %v", plain, err)
 	}
 }
 

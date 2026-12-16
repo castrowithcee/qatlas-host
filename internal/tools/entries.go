@@ -150,7 +150,7 @@ var entries = []Entry{
 	deployCmd("stack.import.check", ClassRead, ScopeStack, "Report what on this host stands against the import of a stack from an archive as a source of its own, and whether its images can be had for this architecture; changes nothing.",
 		object([]string{"stack", "folder"}, props{"stack": str(), "folder": str(), "volumes": strList(), "images": strList()})),
 	deployCmd("stack.import.load", ClassChange, ScopeStack, "Pull the images of an imported stack that never ran and load the dumps that were left for its databases; only root runs it, during the import.",
-		object([]string{"stack"}, props{"stack": str(), "services": strList()})),
+		object([]string{"stack"}, props{"stack": str(), "services": strList(), "cancel": boolean()})),
 	deployCmd("stack.import.start", ClassChange, ScopeStack, "Start the first run of an imported stack; only root runs it, during the import.", stackArg),
 	deployCmd("backup.dump.load", ClassChange, ScopeDeploy, "Load the dump a restore of a stack left in the state folder into its database "+
 		"container, which is started first when it does not run; root runs it during the restore.",

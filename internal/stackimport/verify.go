@@ -61,7 +61,7 @@ type verifier struct {
 	dumps   map[string]bool
 }
 
-var volumeName = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,254}$`)
+var volumeName = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$`)
 
 // manifest checks everything of the manifest that names a path, a volume, a file or a service.
 func (v *verifier) manifest() error {

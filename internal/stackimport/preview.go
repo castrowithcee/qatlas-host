@@ -73,6 +73,8 @@ type Preview struct {
 	NotChecked []control.StackMoveUnchecked `json:"not_checked"`
 	// HostChecked says that AddCheck added the answer of the deploy service.
 	HostChecked bool `json:"host_checked"`
+	// Versioned are the files of the stack folder Git tracked on the old host.
+	Versioned []string `json:"-"`
 	// composeVolumes are the Docker names of the volumes of the compose files.
 	composeVolumes []string
 }
@@ -99,9 +101,24 @@ type Image struct {
 	Reason string `json:"reason,omitempty"`
 }
 
+// Blocked tells whether something that is known stands against the import. Before AddCheck that is not all of it.
+func (p Preview) Blocked() bool {
+	return len(p.Blocks) > 0 || slices.ContainsFunc(p.NotChecked, func(n control.StackMoveUnchecked) bool { return n.Blocker })
+}
+
 // CanImport tells whether nothing stands against the import, the deploy service included.
-func (p Preview) CanImport() bool {
-	return p.HostChecked && len(p.Blocks) == 0 && !slices.ContainsFunc(p.NotChecked, func(n control.StackMoveUnchecked) bool { return n.Blocker })
+func (p Preview) CanImport() bool { return p.HostChecked && !p.Blocked() }
+
+// Block adds what stands against the import besides the archive and the deploy service.
+func (p Preview) Block(i control.StackMoveIssue) Preview {
+	p.Blocks = append(slices.Clone(p.Blocks), i)
+	return p.clean()
+}
+
+// Unchecked adds a part that could not be checked.
+func (p Preview) Unchecked(what, reason string) Preview {
+	p.NotChecked = append(slices.Clone(p.NotChecked), control.StackMoveUnchecked{What: what, Reason: reason})
+	return p.clean()
 }
 
 // LoadServices are the databases whose dump is loaded.
@@ -157,8 +174,11 @@ func (p *Preview) unclear(what, reason string, items []string) {
 
 // preview puts the preview together from the manifest and the files of the stack.
 func preview(m stackarchive.Manifest, d *definitions, folder string) Preview {
+	if folder == "" {
+		folder = "/srv/" + m.Stack
+	}
 	p := Preview{Folder: folder, Stack: m.Stack, Created: m.Created, Version: m.Version, Commit: m.Commit, Architecture: m.Architecture, Stopped: m.Stopped,
-		Folders: m.Folders, Volumes: m.Volumes, Omitted: m.Omitted, Warnings: m.Warnings, OldNotChecked: m.NotChecked, Routes: m.Routes, Ports: m.Ports}
+		Folders: m.Folders, Volumes: m.Volumes, Omitted: m.Omitted, Warnings: m.Warnings, OldNotChecked: m.NotChecked, Routes: m.Routes, Ports: m.Ports, Versioned: m.Versioned}
 	for _, n := range d.sizes {
 		p.Bytes += n
 	}
@@ -202,12 +222,15 @@ func (p *Preview) target(folder string) bool {
 
 func (p *Preview) proposed() string { return "/srv/" + p.Stack }
 
-// dockerVolumes is where the system engine keeps its volumes.
-const dockerVolumes = "/var/lib/docker/volumes"
+// dockerVolumes is where the system engine keeps its volumes, stateDir where the import unpacks the archive first.
+const (
+	dockerVolumes = "/var/lib/docker/volumes"
+	stateDir      = "/var/lib/qhost-host"
+)
 
 // space compares the data with the disks it goes to.
 func (p *Preview) space(folder string) {
-	for _, dir := range []string{folder, dockerVolumes} {
+	for _, dir := range []string{folder, stateDir, dockerVolumes} {
 		if dir == dockerVolumes && len(p.Volumes) == 0 {
 			continue
 		}
@@ -217,6 +240,7 @@ func (p *Preview) space(folder string) {
 		} else if p.Bytes > limit {
 			p.block(BlockSpace, fmt.Sprintf("the archive holds %d bytes, and the import takes at most half of the free space, %d bytes at %s", p.Bytes, limit, dir),
 				"Free space on the disk, or name a folder on another one.")
+			return
 		}
 	}
 }

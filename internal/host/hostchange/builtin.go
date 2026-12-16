@@ -40,7 +40,7 @@ var builtinSteps = map[string]bool{
 	stepBackupTarget: true, stepBackupCron: true, stepVPNHub: true, stepVPNMove: true, stepVPNMember: true, stepVPNDevice: true, stepVPNTakeOver: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
 	stepRouteApply: true, stepRouteRestore: true,
 	stepStackRestoreStop: true, stepStackRestoreData: true, stepStackDumpLoad: true, stepStackRestoreStart: true,
-	stepBackupExport: true, stepBackupUnpack: true, stepStackExport: true,
+	stepBackupExport: true, stepBackupUnpack: true, stepStackExport: true, stepStackImport: true,
 }
 
 // accountLookup resolves the user a built-in step works for.
