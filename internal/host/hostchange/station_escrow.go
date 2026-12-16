@@ -65,3 +65,54 @@ func cutKeepKeys(step string, args []string) (rest []string, keepKeys bool) {
 	}
 	return args, false
 }
+
+// keepingStation is a control station that keeps the backup keys of this host, with what they are encrypted to.
+type keepingStation struct{ id, recipient string }
+
+// stationKeysOwner owns the key files; a variable so that tests run without root.
+var stationKeysOwner = 0
+
+// keepingStations returns the control stations that keep the backup keys of this host, by the lines pairing wrote in
+// the key files. These files alone decide what root encrypts a backup key to, so one that somebody but root could have
+// written is refused, as the host service does. An account that is not set up has no station.
+func keepingStations() ([]keepingStation, error) {
+	var out []keepingStation
+	for _, role := range stationRoles {
+		path := stationKeysFiles[role]
+		st, err := captureFileOrMissingFolder(path)
+		if err != nil {
+			return nil, err
+		}
+		if st.Existed && (st.Meta.UID != stationKeysOwner || st.Meta.Mode&0o022 != 0) {
+			return nil, Refusef("the key file %s of the control stations can be changed by others than root, so no backup key is encrypted for "+
+				"a station in it; give it to root and take the write permission from everybody else", path)
+		}
+		for _, line := range strings.Split(string(st.Content), "\n") {
+			if s, ok := parseKeepingStation(line, role); ok {
+				out = append(out, s)
+			}
+		}
+	}
+	return out, nil
+}
+
+// parseKeepingStation reads a line of exactly the form pairing writes for role with a recipient.
+func parseKeepingStation(line, role string) (keepingStation, bool) {
+	_, rest, _ := strings.Cut(line, " control serve ")
+	id, rest, _ := strings.Cut(rest, `" ssh-ed25519 `)
+	blob, comment, _ := strings.Cut(rest, " ")
+	_, recipient, _ := strings.Cut(comment, " escrow=")
+	if recipient == "" || !stationIDPattern.MatchString(id) || !pairedComment(comment, role) || !validEd25519(blob) ||
+		StationLinePrefix(id)+"ssh-ed25519 "+blob+" "+comment != line {
+		return keepingStation{}, false
+	}
+	return keepingStation{id, recipient}, true
+}
+
+func stationIDs(stations []keepingStation) string {
+	ids := make([]string, len(stations))
+	for i, s := range stations {
+		ids[i] = s.id
+	}
+	return strings.Join(ids, ", ")
+}

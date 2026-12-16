@@ -79,7 +79,9 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"commands, a confirmation, the journal and undo of 'qhost host apply' (actions control.invite and\n" +
 			"control.remove). redeem is the other side: it takes the token of another host, checks its host key against the\n" +
 			"token and couples this host to it (needs sudo). hosts shows the coupled hosts with the latest result of the host\n" +
-			"service (state, version, load, alerts, last backup, open updates) while the purpose area control is on.\n" +
+			"service (state, version, load, alerts, last backup, open updates, kept backup keys) while the purpose area control is on.\n" +
+			"backup-keys shows the keys of the backup targets this host keeps of its coupled hosts, also of one that is lost\n" +
+			"(needs sudo).\n" +
 			"rekey swaps the key of this host on every coupled host without a new token (needs sudo). group puts the coupled\n" +
 			"hosts into groups that only order the list of hosts, never sent to a host (needs sudo). propose sends a coupled\n" +
 			"host that gave this host the role propose a\n" +
@@ -90,7 +92,7 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 	}
 	group.AddCommand(newControlListCommand(program, state), newControlRemoveCommand(program, state, secrets),
 		newControlInviteCommand(program, state, secrets), newControlPairCommand(), newControlRedeemCommand(program, state, secrets), newControlHostsCommand(program, state),
-		newControlRekeyCommand(program, state), newControlGroupCommand(program, state), newControlProposeCommand(program, state), newControlProposalsCommand(program, state),
+		newControlRekeyCommand(program, state), newControlBackupKeysCommand(program, state, secrets), newControlGroupCommand(program, state), newControlProposeCommand(program, state), newControlProposalsCommand(program, state),
 		newControlWithdrawCommand(program, state), newControlServeCommand())
 	return group
 }

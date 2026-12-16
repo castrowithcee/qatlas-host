@@ -45,6 +45,7 @@ var commandClasses = map[string]control.Class{
 	control.HostsCommand:                      control.ClassRead,
 	control.ControlRedeemCommand:              control.ClassChange,
 	control.ControlRekeyCommand:               control.ClassChange,
+	control.ControlBackupKeysCommand:          control.ClassChange,
 	control.ControlGroupSetCommand:            control.ClassChange,
 	control.ControlGroupRenameCommand:         control.ClassChange,
 	control.ControlProposeCommand:             control.ClassPropose,

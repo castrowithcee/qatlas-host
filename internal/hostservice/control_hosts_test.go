@@ -31,6 +31,8 @@ type hostsFixture struct {
 	statuses atomic.Int32
 	area     string
 	tick     chan time.Time
+	// backupKeys is the answer to the question for the backup keys; empty means that of an older host.
+	backupKeys atomic.Value
 }
 
 // startHosts starts the service with the pairing in place before it runs; with areaOn the purpose area is on.
@@ -46,7 +48,7 @@ func startHosts(t *testing.T, areaOn bool, mutate func(*pairings.Pairing)) *host
 		if err != nil {
 			t.Fatal(err)
 		}
-		f.host = pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), MaxLines: 5, Answer: func(line string) []byte {
+		f.host = pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), MaxLines: 6, Answer: func(line string) []byte {
 			if strings.Contains(line, `"status"`) {
 				f.statuses.Add(1)
 				return []byte(hostStatusAnswer)
@@ -59,6 +61,12 @@ func startHosts(t *testing.T, areaOn bool, mutate func(*pairings.Pairing)) *host
 			}
 			if strings.Contains(line, `"updates.read"`) {
 				return []byte(pairclienttest.UpdatesAnswer)
+			}
+			if strings.Contains(line, `"station.backup-keys"`) {
+				if s, ok := f.backupKeys.Load().(string); ok {
+					return []byte(s)
+				}
+				return []byte(pairclienttest.NotAllowedAnswer)
 			}
 			return []byte(hostUsageAnswer)
 		}})

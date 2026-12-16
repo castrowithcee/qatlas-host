@@ -279,12 +279,14 @@ var entries = []Entry{
 		object([]string{"token"}, props{"token": str()}), "control redeem"),
 	hostCmd("station.list", ClassRead, "List the control stations that may reach this host over SSH: id, role, fingerprint of the key and time of the latest access in the action log.", none, "control list"),
 	hostCmd("control.hosts", ClassRead, "Show the hosts this host is coupled to as a control station, with the result of the latest query: reachable or not "+
-		"(and why), version, load, alerts, the last backup (off, none yet, or the time and result of the last run: ok, failed or incomplete, with a notice when it is too old) and the open updates (number, security updates, restart needed, or unsupported); each reading says whether the host gave it. Needs the purpose area control; "+
+		"(and why), version, load, alerts, the last backup (off, none yet, or the time and result of the last run: ok, failed or incomplete, with a notice when it is too old) the open updates (number, security updates, restart needed, or unsupported) and the targets whose backup key is kept here or open; each reading says whether the host gave it. Needs the purpose area control; "+
 		"refresh asks the hosts now. With the area off it answers that and lists no host. key_swap_open marks a host that does not hold the current key yet.",
 		object(nil, props{"refresh": boolean()}), "control hosts"),
 	hostCmd("control.rekey", ClassChange, "Swap the key of this host as a control station: make a new key, keep it with the older keys a coupled host still holds, "+
 		"and have each coupled host take it in place of the old one. Answers the new fingerprint and, per host, swapped or the reason it stays open.",
 		none, "control rekey"),
+	hostCmd("control.backup-keys", ClassChange, "Show a person in plain text the backup keys this control station keeps of its hosts, also of one that is gone, all or those of one host. "+
+		"The command line refuses an agent.", object(nil, props{"host": str()}), "control backup-keys"),
 	hostCmd("control.group.set", ClassChange, "Put coupled hosts, named as control.hosts names them, into a group of this control station, or out of any group with an empty group. "+
 		"A group only orders the hosts here and grants nothing; it is never sent to a host.",
 		object([]string{"hosts", "group"}, props{"hosts": strList(), "group": str()}), "control group set", "control group clear"),

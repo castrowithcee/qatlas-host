@@ -30,6 +30,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
@@ -137,6 +138,7 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 	}
 	s.recipes = cmp.Or(cfg.recipes, recipes.Default())
 	s.recipeState, s.cscliPath = cmp.Or(cfg.recipeState, recipe.StatePath), cmp.Or(cfg.cscliPath, "/usr/bin/cscli")
+	s.backupTargets, s.backupKeys = cmp.Or(cfg.backupTargets, backuptarget.FilePath), cmp.Or(cfg.backupKeys, backuptarget.KeptKeysPath)
 	s.helper = roothelper.Client{Socket: cfg.helperSocket}
 	if cfg.usage != nil {
 		s.usageSource = *cfg.usage
@@ -214,6 +216,8 @@ type server struct {
 	recipes *recipe.Registry
 	// recipeState and cscliPath are where the list of bans looks for CrowdSec.
 	recipeState, cscliPath string
+	// backupTargets and backupKeys are the list of the backup targets and their keys encrypted for control stations.
+	backupTargets, backupKeys string
 	// profiles is the Git repository profiles are taken from; set before the first request.
 	profiles *profileSource
 

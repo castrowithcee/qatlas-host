@@ -52,12 +52,14 @@ func (SystemExecutor) RunLive(ctx context.Context, c Command, w io.Writer) error
 	return cmd.Run()
 }
 
-// runSystemBuiltin runs a built-in step on the host; the reader steps of CrowdSec need the context for the vault, and
-// the steps of the devices and of the move of the hub return output.
+// runSystemBuiltin runs a built-in step on the host; the reader steps of CrowdSec need the context for the vault, that of
+// the backup keys for systemd-creds, and the steps of the devices and of the move of the hub return output.
 func runSystemBuiltin(ctx context.Context, c Command) ([]byte, error) {
 	switch c.Argv[0] {
 	case stepCrowdSecReaderAdd, stepCrowdSecReaderDelete:
 		return nil, runCrowdSecStep(ctx, c)
+	case stepBackupKeys:
+		return nil, runBackupKeysStep(ctx, c, decryptBackupKey, systemFileOps)
 	case stepVPNDevice:
 		return runVPNDeviceStep(c)
 	case stepVPNMove:

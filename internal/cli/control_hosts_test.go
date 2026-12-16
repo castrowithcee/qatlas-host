@@ -43,6 +43,22 @@ func TestControlHostsShowsStateAndLoadAndGaps(t *testing.T) {
 	}
 }
 
+func TestHostsShowWhichBackupKeysAreKept(t *testing.T) {
+	at := time.Date(2030, 3, 4, 5, 6, 7, 0, time.UTC)
+	reading := func(k control.HostBackupKeys) control.HostEntry {
+		return control.HostEntry{BackupKeys: control.HostReading[control.HostBackupKeys]{Available: true, Value: k}}
+	}
+	rows := hostsCollection([]control.HostEntry{{}, reading(control.HostBackupKeys{}), reading(control.HostBackupKeys{Kept: true}),
+		reading(control.HostBackupKeys{Kept: true, Targets: []control.HostBackupKey{{Target: "disk", KeptAt: &at}}}),
+		reading(control.HostBackupKeys{Kept: true, Targets: []control.HostBackupKey{{Target: "disk", KeptAt: &at}, {Target: "box"}, {Target: "nas"}}}),
+	}).Rows
+	for i, want := range []string{"not available", "off", "no target", "1 kept", "1 kept, 2 open (box, nas)"} {
+		if rows[i]["backup_keys"] != want {
+			t.Errorf("row %d: %q, want %q", i, rows[i]["backup_keys"], want)
+		}
+	}
+}
+
 func TestControlHostsJSON(t *testing.T) {
 	useHostFixture(t, 1000)
 	startFakeHostService(t, fakeHandlers{control.HostsCommand: func(json.RawMessage) any { return exampleHosts() }})

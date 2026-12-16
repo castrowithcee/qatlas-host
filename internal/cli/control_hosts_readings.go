@@ -2,6 +2,7 @@ package cli
 
 import (
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/castrowithcee/qatlas-kit/output"
@@ -36,6 +37,27 @@ func openUpdatesCell(u control.HostUpdatesResult) string {
 	return cell
 }
 
+// backupKeysCell is what is kept of the backup keys of a host in one cell.
+func backupKeysCell(k control.HostBackupKeys) string {
+	switch {
+	case !k.Kept:
+		return "off"
+	case len(k.Targets) == 0:
+		return "no target"
+	}
+	var open []string
+	for _, t := range k.Targets {
+		if t.KeptAt == nil {
+			open = append(open, t.Target)
+		}
+	}
+	cell := fmt.Sprintf("%d kept", len(k.Targets)-len(open))
+	if len(open) > 0 {
+		cell += fmt.Sprintf(", %d open (%s)", len(open), strings.Join(open, ", "))
+	}
+	return cell
+}
+
 // fillReadings sets the cells of the readings the host gave.
 func fillReadings(row output.Row, h control.HostEntry) {
 	if h.Version.Available {
@@ -49,6 +71,9 @@ func fillReadings(row output.Row, h control.HostEntry) {
 	}
 	if h.OpenUpdates.Available {
 		row["open_updates"] = openUpdatesCell(h.OpenUpdates.Value)
+	}
+	if h.BackupKeys.Available {
+		row["backup_keys"] = backupKeysCell(h.BackupKeys.Value)
 	}
 	if h.Usage.Available {
 		u := h.Usage.Value

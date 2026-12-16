@@ -193,13 +193,10 @@ func CheckFormat(stateDir string) []error {
 		name   string
 		schema int
 		older  []int
-	}{{File, fileSchema, []int{1, 2}}, {KeyFile, keySchema, []int{1}}} {
+	}{{File, fileSchema, []int{1, 2}}, {KeyFile, keySchema, []int{1}}, {EscrowKeyFile, escrowKeySchema, nil}, {BackupKeysFile, backupKeysSchema, nil}} {
 		if err := formatnum.CheckFile(filepath.Join(stateDir, f.name), "schema", f.schema, f.older...); err != nil {
 			errs = append(errs, err)
 		}
-	}
-	if err := formatnum.CheckFile(filepath.Join(stateDir, EscrowKeyFile), "schema", escrowKeySchema); err != nil {
-		errs = append(errs, err)
 	}
 	return errs
 }

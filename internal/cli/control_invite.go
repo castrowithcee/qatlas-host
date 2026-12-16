@@ -114,7 +114,8 @@ func newControlInviteCommand(program *cobracli.Program, state *notRunning, secre
 			"be read when this host is lost: each key is encrypted so that only the station reads it, and the station gets\n" +
 			"neither the address of a target nor the access to it. --keep-backup-keys=false leaves that out. It holds for the\n" +
 			"pairing, so a station that is coupled already changes it only by coupling again: remove it here and invite it\n" +
-			"anew. It first shows the sentence and the exact commands on standard error; without --confirm it stops there\n" +
+			"anew. For targets that are set up already, run 'sudo qhost backup target keep-keys' once the station is coupled.\n" +
+			"It first shows the sentence and the exact commands on standard error; without --confirm it stops there\n" +
 			"with exit code 2. The journal keeps the previous key file, so that 'qhost host undo' takes the invitation back.\n" +
 			"It needs the account set up by 'sudo qhost update migrate'. An agent cannot run it.",
 		Args: cobra.NoArgs,
