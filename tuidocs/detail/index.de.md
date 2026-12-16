@@ -21,9 +21,12 @@ In der Übersicht öffnen diese Tasten ein Formular, eine Liste oder eine Frage.
 - {check} fragt die Registries für diesen Stack ab. Es ändert nichts am Stack.
 - {restore} stellt ein älteres Backup wieder her.
 - {cancelrun} bricht den laufenden Lauf des Stacks nach einer Frage ab. Es wird nur angeboten, solange ein Lauf läuft.
+- {stackremove} entfernt den Stack endgültig mit seinen Daten, nachdem du seinen Namen getippt hast. Es wird für Stacks der System-Engine angeboten.
 - {rollback} geht auf den Stand vor dem letzten Update zurück. Es braucht einen erfolgreichen Update-Lauf.
 - {promote} übernimmt die Versionen eines anderen Stacks.
 - {netjoin}, {netleave} und {netadopt} verwalten den Beitritt eines Dienstes zum Proxy-Netz. Sie wirken, wo das Feld Netz einen Zustand zeigt, auf den sie wirken.
+- {movecheck} zeigt, was der Umzug des Stacks auf einen anderen Host mitnimmt und was ihn aufhält. Das liest nur.
+- {stackexport} schreibt den Stack in eine verschlüsselte Datei, um ihn auf einen anderen Host zu ziehen, nach einer Passphrase und einer Frage.
 - {hookadd} und {hookremove} verwalten Webhooks. Sie wirken, sobald ein Webhook-Empfänger eingerichtet ist.
 - {grantadd} und {grantremove} verwalten Freigaben.
 - {containerlogs} öffnet das Log der Container und {files} die Dateien des Stack-Ordners.

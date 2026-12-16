@@ -187,7 +187,7 @@ func TestForeignLinkedOversizedAndUnknownFilesAreDiscardedAndReported(t *testing
 		t.Fatal(err)
 	}
 	writeFile(t, filepath.Join(alice, "oversized.json"), make([]byte, eventdrop.MaxFileBytes+1))
-	writeFile(t, filepath.Join(alice, "newer.json"), []byte(`{"schema":2,"type":"failed","added_later":true}`))
+	writeFile(t, filepath.Join(alice, "newer.json"), []byte(`{"schema":99,"type":"failed","added_later":true}`))
 	writeFile(t, filepath.Join(e.folder(t, malloryDrop), "foreign.json"), eventBytes(t, "web"))
 	writeFile(t, filepath.Join(e.folder(t, ghostDrop), "orphan.json"), eventBytes(t, "web"))
 
@@ -198,7 +198,7 @@ func TestForeignLinkedOversizedAndUnknownFilesAreDiscardedAndReported(t *testing
 	logs := e.logs.String()
 	for file, reason := range map[string]string{
 		"link.json": "link", "hardlink.json": "more than one name", "pipe.json": "not a regular file",
-		"oversized.json": "too large", "newer.json": "format number 2", "foreign.json": "does not belong",
+		"oversized.json": "too large", "newer.json": "format number 99", "foreign.json": "does not belong",
 		"orphan.json": "does not exist",
 	} {
 		if !strings.Contains(logs, "file="+file) || !strings.Contains(logs, reason) {

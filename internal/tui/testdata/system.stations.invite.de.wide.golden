@@ -4,8 +4,8 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Leitstelle einladen                                                                                                   
                                                                                                                         
-Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden: Er darf dann über SSH nur lesende Fragen       
-stellen. Erst nach deiner Bestätigung mit sudo passiert etwas. Das Token wird einmal gezeigt.                           
+Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden: Er darf dann über SSH Fragen stellen, so weit  
+es die gewählte Rolle erlaubt. Erst nach deiner Bestätigung mit sudo passiert etwas. Das Token wird einmal gezeigt.     
                                                                                                                         
                        ╔═══════════════════════════════════════════════════════════════════════════════════════════════╗
 > Kennung              ║ _                                                                                             ║
@@ -13,14 +13,14 @@ stellen. Erst nach deiner Bestätigung mit sudo passiert etwas. Das Token wird e
                        Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern und Bindestriche, höchstens 32. Leer      
                        erzeugt eine.                                                                                    
                        ╭───────────────────────────────────────────────────────────────────────────────────────────────╮
+  Rolle                │ lesen                                                                                       ▾ │
+                       ╰───────────────────────────────────────────────────────────────────────────────────────────────╯
+                       ╭───────────────────────────────────────────────────────────────────────────────────────────────╮
   Gültig für           │ 1h                                                                                            │
                        ╰───────────────────────────────────────────────────────────────────────────────────────────────╯
                        ╭───────────────────────────────────────────────────────────────────────────────────────────────╮
   Adresse dieses Hosts │ leer                                                                                          │
                        ╰───────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

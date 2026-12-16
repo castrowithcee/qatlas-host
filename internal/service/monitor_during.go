@@ -44,8 +44,13 @@ func duringWork(snap engine.Snapshot, stack string, now time.Time, window time.D
 	return best
 }
 
-// emit sends an event of the monitor with the work of another stack that went on meanwhile.
+// emit sends an event of the monitor with the work of another stack that went on meanwhile. During an
+// evaluation the event waits for release.
 func (m *containerMonitor) emit(snap engine.Snapshot, ev MonitorEvent) {
 	ev.During = duringWork(snap, ev.Stack, ev.Time, m.Interval)
+	if m.holding {
+		m.held = append(m.held, heldEvent{ev: ev})
+		return
+	}
 	m.Hook(ev)
 }

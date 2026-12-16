@@ -12,7 +12,7 @@ import (
 
 // basics is a host on which every optional step is open.
 func basics() State {
-	return State{Port: PortDefault, Facts: Facts{Apt: true, AreasOpen: true,
+	return State{Port: PortDefault, Facts: Facts{Apt: true, Bans: true, AreasOpen: true,
 		Auto: pkgmgr.AutoUpdates{Supported: true, Backend: "apt", Package: "unattended-upgrades"}}}
 }
 
@@ -49,8 +49,12 @@ func TestOptionalStepsThatAreDoneOrNotNeededAreNotOffered(t *testing.T) {
 	s = basics()
 	s.OtherFirewall = "nftables"
 	s.Apt = false
-	if s.Done(StepFirewall) != true || s.Done(StepBans) != true {
-		t.Error("another firewall or a host without apt is offered the firewall or the recipe")
+	if !s.Done(StepFirewall) || s.Done(StepBans) {
+		t.Error("a host of the RHEL family is offered the firewall ufw or not the recipe that bans addresses")
+	}
+	s.Bans = false
+	if !s.Done(StepBans) {
+		t.Error("a host without a known package manager is offered the recipe that bans addresses")
 	}
 }
 

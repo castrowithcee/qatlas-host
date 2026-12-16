@@ -41,21 +41,23 @@ func TestLastByStationFindsTheNewestEntryOfEachListedStation(t *testing.T) {
 		{Action: OperationLogRead, Result: ResultSuccess},
 		{Action: OperationControlStatus, Result: ResultSuccess, Station: "alpha"},
 		{Action: OperationControlStatus, Result: ResultSuccess, Station: "other"},
+		// What this host did as a station of the same id elsewhere is no access here.
+		{Action: OperationControlPropose, Result: ResultSuccess, Station: "alpha"},
 	} {
 		if err := logger.Append(f); err != nil {
 			t.Fatal(err)
 		}
 	}
 	page, err := Read(dir, Query{Limit: 10})
-	if err != nil || len(page.Records) != 5 {
+	if err != nil || len(page.Records) != 6 {
 		t.Fatalf("read = %+v, %v", page, err)
 	}
-	// Newest first: the status entry of alpha is record 1 of the page, the refusal of beta record 3.
+	// Newest first: the status entry of alpha is record 2 of the page, the refusal of beta record 4.
 	last, err := LastByStation(dir, []string{"alpha", "beta", "gamma"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(last) != 2 || !last["alpha"].Equal(page.Records[1].Time) || !last["beta"].Equal(page.Records[3].Time) {
+	if len(last) != 2 || !last["alpha"].Equal(page.Records[2].Time) || !last["beta"].Equal(page.Records[4].Time) {
 		t.Fatalf("last = %v", last)
 	}
 	if got, err := LastByStation(dir, nil); err != nil || len(got) != 0 {

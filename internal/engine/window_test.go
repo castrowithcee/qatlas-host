@@ -140,14 +140,14 @@ func TestStateInFormat3IsReadAndKept(t *testing.T) {
 	}
 	formatnumtest.Unchanged(t, path, stateFormat3)
 
-	// the next change writes format 4 and keeps what format 3 held
+	// the next change writes the current format and keeps what format 3 held
 	recordWindow(t, r, WindowNothingToDo, "")
 	b, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
 	}
 	flat := strings.ReplaceAll(string(b), " ", "")
-	if !strings.Contains(flat, `"schema":4`) || !strings.Contains(flat, `"window"`) || !strings.Contains(flat, `"updates"`) {
+	if !strings.Contains(flat, `"schema":5`) || !strings.Contains(flat, `"window"`) || !strings.Contains(flat, `"updates"`) {
 		t.Fatalf("written state:\n%s", b)
 	}
 	if runs, err := r.eng.Runs(""); err != nil || len(runs) != 1 {

@@ -522,6 +522,14 @@ scenario_control_station() {
 	[ "$(docker exec "$host" stat -c '%U:%G %a' "$cs_file")" = 'root:root 644' ] || fail "the key file: $(docker exec "$host" stat -c '%U:%G %a' "$cs_file" 2>&1)"
 	docker exec "$host" test -f /etc/tmpfiles.d/qhost-control.conf || fail 'the rule of the channel of the control stations is missing'
 	wait_for 'the channel of the control stations' 20 docker exec "$host" sh -c 'ls /run/qhost-control | grep -q sock'
+	step 'the account of the control stations that propose is made alike, with a key file of its own and a channel of its own'
+	[ "$(docker exec "$host" getent passwd qhost-control-propose | cut -d: -f7)" = /usr/local/bin/qhost-control-shell ] ||
+		fail "the shell of qhost-control-propose: $(docker exec "$host" getent passwd qhost-control-propose 2>&1)"
+	if docker exec "$host" id -nG qhost-control-propose | tr ' ' '\n' | grep -qxE 'qhost|docker|qhost-control'; then fail 'qhost-control-propose is in a group of another account'; fi
+	[ "$(docker exec "$host" stat -c '%U:%G %a' /var/lib/qhost-control-propose/.ssh/authorized_keys)" = 'root:root 644' ] ||
+		fail "the key file of the control stations that propose: $(docker exec "$host" stat -c '%U:%G %a' /var/lib/qhost-control-propose/.ssh/authorized_keys 2>&1)"
+	docker exec "$host" test -f /etc/tmpfiles.d/qhost-control-propose.conf || fail 'the rule of the channel of the control stations that propose is missing'
+	wait_for 'the channel of the control stations that propose' 20 docker exec "$host" sh -c 'ls /run/qhost-control-propose | grep -q sock'
 	docker exec "$host" systemctl start ssh || fail 'cannot start sshd'
 
 	step 'a station added by hand reads status and usage over SSH'
@@ -538,6 +546,12 @@ scenario_control_station() {
 	for q in notify.add log.list host.record; do
 		control_asks "$q" | tr -d ' \n' | grep -q '"ok":false.*"code":"not-allowed"' || fail "the question $q was not refused: $(control_asks "$q")"
 	done
+
+	step 'the station that was there before keeps the role read: it may not propose, and the list says read'
+	out=$(printf '{"v":1,"question":"station.propose","args":{"action":"group.create","args":["e2e-nogroup"]}}\n' | control_ssh "$cs_target" 2>&1)
+	printf '%s' "$out" | tr -d ' \n' | grep -q '"ok":false.*"code":"not-allowed"' || fail "the station of the role read was not refused a proposal: $out"
+	as_admin 'qhost --output json control list' | jq -e '.[] | select(.id == "e2e-station") | .role == "read"' >/dev/null ||
+		fail "the list does not show the station as role read: $(as_admin 'qhost --output json control list')"
 
 	step 'no shell opens, with or without a command'
 	for cmd in '' id sh; do

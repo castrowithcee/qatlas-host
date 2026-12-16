@@ -3,6 +3,7 @@ package packaging
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -82,20 +83,35 @@ func TestHostUnitMeetsRuntimeDirectoryContract(t *testing.T) {
 		"ProtectSystem=strict",
 		// The parent of the drop folders of the instances: the host service removes the events it picked up.
 		"ReadWritePaths=-/var/spool",
-		// The channel of the control stations; its directory exists only once their account is set up.
+		// The channels of the control stations; each directory exists only once its account is set up.
 		"ReadWritePaths=-/run/qhost-control",
+		"ReadWritePaths=-/run/qhost-control-propose",
 	} {
 		if !lines[want] {
 			t.Errorf("host unit lacks the line %q", want)
 		}
 	}
 	for l := range lines {
-		if strings.HasPrefix(l, "ReadWritePaths=") && l != "ReadWritePaths=-/var/spool" && l != "ReadWritePaths=-/run/qhost-control" {
+		if strings.HasPrefix(l, "ReadWritePaths=") && l != "ReadWritePaths=-/var/spool" && l != "ReadWritePaths=-/run/qhost-control" &&
+			l != "ReadWritePaths=-/run/qhost-control-propose" {
 			t.Errorf("host unit names a writable path: %q", l)
 		}
 		if strings.HasPrefix(l, "SupplementaryGroups=") || strings.Contains(l, "docker.service") {
 			t.Errorf("host unit has the line %q", l)
 		}
+	}
+}
+
+// The helper writes the key files of the control stations and nothing else.
+func TestHelperUnitOpensOnlyTheKeyFoldersOfTheControlStations(t *testing.T) {
+	var got []string
+	for _, l := range strings.Split(string(HelperServiceUnit), "\n") {
+		if strings.HasPrefix(l, "ReadWritePaths=") {
+			got = append(got, l)
+		}
+	}
+	if want := []string{"ReadWritePaths=-/var/lib/qhost-control/.ssh", "ReadWritePaths=-/var/lib/qhost-control-propose/.ssh"}; !slices.Equal(got, want) {
+		t.Fatalf("writable paths %q, want %q", got, want)
 	}
 }
 

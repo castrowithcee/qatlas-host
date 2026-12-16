@@ -51,6 +51,16 @@ func (m *Model) askSetting(c settingChange) {
 		})
 		return
 	}
+	m.askSettingSudo(c)
+}
+
+// askSettingSudo asks for the change as the command run through sudo, also where the interface runs as root: for a
+// change that only the command can make, as it also works out the parts of the host.
+func (m *Model) askSettingSudo(c settingChange) {
+	lines := c.lines
+	if lines == nil {
+		lines = dialogLines(c.details)
+	}
 	if m.settingsBusy() {
 		m.warn(m.text.Lookup(textActionBusy))
 		return

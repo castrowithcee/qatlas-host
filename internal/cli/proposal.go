@@ -107,7 +107,8 @@ func newProposalList(program *cobracli.Program, state *notRunning) *cobra.Comman
 		Use:   "list",
 		Short: "List the proposals of all services, newest first",
 		Long: "list shows every proposal of the host service and of every deploy service with its id, kind, service, engine,\n" +
-			"state, submitter and times. The engine is that of the deploy service that stores the proposal; a proposal of\n" +
+			"state, submitter and times. A proposal of a control station names it as the submitter, such as 'control station\n" +
+			"office'. The engine is that of the deploy service that stores the proposal; a proposal of\n" +
 			"the host has none. An open proposal past its time shows as expired. A service that is not running or not\n" +
 			"set up is named on standard error and the proposals of the others are listed; it fails only when none answers.",
 		Args: cobra.NoArgs,
@@ -120,7 +121,7 @@ func newProposalList(program *cobracli.Program, state *notRunning) *cobra.Comman
 			rows := make([]output.Row, 0, len(listed))
 			for _, p := range listed {
 				rows = append(rows, output.Row{"id": text(format, p.ID), "kind": text(format, p.Kind), "service": p.service,
-					"engine": p.engine, "state": text(format, p.State), "submitter": text(format, p.SubmitterName), "reason": reasonCell(format, p.Reason),
+					"engine": p.engine, "state": text(format, p.State), "submitter": text(format, submitterOf(p.ProposalInfo)), "reason": reasonCell(format, p.Reason),
 					"submitted": proposalTime(p.Submitted), "expires": proposalTime(p.Expires)})
 			}
 			return output.Encode(c.OutOrStdout(), format, output.Collection{

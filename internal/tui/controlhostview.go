@@ -44,6 +44,7 @@ func (m *Model) controlHostLines(width int) []string {
 		panel(textCtlPanelAlerts, func(w int) []string { return m.controlAlertLines(h.Alerts.Value, w) })
 	}
 	panel(textCtlPanelPairing, func(w int) []string { return m.controlPairingLines(h, w) })
+	panel(textCtlPanelProposals, func(w int) []string { return m.controlProposalLines(h, w) })
 	return lines
 }
 
@@ -156,7 +157,7 @@ func (m *Model) controlPairingLines(h control.HostEntry, w int) []string {
 	out := m.panelFields([]field{
 		{t.Lookup(textCtlFAddress), h.Address, kittui.StyleText}, {t.Lookup(textCtlFPort), fmt.Sprint(h.Port), kittui.StyleText},
 		{t.Lookup(textCtlFKeyType), h.KeyType, kittui.StyleText}, {t.Lookup(textCtlFStation), h.StationID, kittui.StyleText},
-		{t.Lookup(textCtlFRole), h.Role, kittui.StyleText}, {t.Lookup(textCtlFPaired), paired, kittui.StyleText}}, w)
+		{t.Lookup(textCtlFRole), m.stationRoleWord(h.Role), kittui.StyleText}, {t.Lookup(textCtlFPaired), paired, kittui.StyleText}}, w)
 	// The fingerprint is long and decides whether the key is the right one, so it wraps instead of being cut.
 	out = append(out, m.line(detailIndent, kittui.StyleHint, t.Lookup(textCtlFPrint), w))
 	out = append(out, m.wrapped(detailIndent, kittui.StyleText, h.Fingerprint, w)...)

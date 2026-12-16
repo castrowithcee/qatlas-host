@@ -104,6 +104,9 @@ func TestTailscaleRecipe(t *testing.T) {
 		if !bytes.Contains(files[1].Content, []byte("BEGIN PGP PUBLIC KEY BLOCK")) || !bytes.Contains(files[0].Content, []byte("https://pkgs.tailscale.com/")) {
 			t.Fatalf("%s: source or key is wrong: %s", backend, files[0].Content)
 		}
+		if backend == "dnf" && !bytes.Contains(files[0].Content, []byte("\nbaseurl=https://pkgs.tailscale.com/stable/rhel/$releasever/$basearch\nenabled=1\ngpgcheck=1\n")) {
+			t.Fatalf("the source does not follow the release or check signatures: %s", files[0].Content)
+		}
 	}
 }
 

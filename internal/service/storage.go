@@ -3,8 +3,10 @@ package service
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io/fs"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"slices"
@@ -18,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/deploylog"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/runtimedb"
 )
 
 // The keys of the stores of an instance, as the inventory of stored formats names them below the state
@@ -30,6 +33,7 @@ const (
 	storeServiceLog = "service-log"
 	storeBackups    = "backups"
 	storeChangelog  = "changelog-cache"
+	storeRuntime    = runtimedb.File
 )
 
 // storagePlainFiles are the stores that are one file with no retention.
@@ -50,6 +54,30 @@ type storageService struct {
 	logs     *logStore
 	backups  Backups
 	now      func() time.Time
+	// runtime is the runtime database of the instance; nil when it could not be opened.
+	runtime *runtimedb.Store
+	free    runtimedb.FreeFunc
+}
+
+// registerStorage opens the runtime database of the instance and registers the storage commands; a service
+// without a state directory has neither. A database that cannot be read or is of a newer format never stops the
+// service: the log names it, the doctor reports it, and the instance runs without it. The returned function
+// closes the database.
+func registerStorage(r *control.Registry, cfg Config, eng *sourceSet, logs *logStore, now func() time.Time, log *slog.Logger) (func(), error) {
+	closeDB := func() {}
+	if cfg.StateDir == "" {
+		return closeDB, nil // a service without a state directory keeps nothing
+	}
+	s := &storageService{stateDir: cfg.StateDir, sources: eng, logs: logs, backups: cfg.Backups, now: now}
+	if db, err := runtimedb.Open(runtimedb.Path(cfg.StateDir)); err != nil {
+		log.Warn("the runtime database is not used", "file", runtimedb.Path(cfg.StateDir), "error", err)
+	} else {
+		s.runtime, closeDB = db, func() { _ = db.Close() }
+		if err := db.Prune(context.Background(), now()); err != nil {
+			log.Warn("the retention of the runtime database was not applied", "error", err)
+		}
+	}
+	return closeDB, registerStorageCommands(r, s)
 }
 
 // registerStorageCommands registers storage and storage.cleanup. The cleanup is a change, so it needs root.
@@ -107,11 +135,48 @@ func (s *storageService) overview() (any, error) {
 			out.Stores = append(out.Stores, storeInfo(f.key, f.name, fi.Size(), time.Time{}, control.StorageRetention{}))
 		}
 	}
+	if s.runtime != nil {
+		info, err := s.runtimeInfo()
+		if err != nil {
+			return nil, fmt.Errorf("measure the runtime database: %w", err)
+		}
+		out.Stores = append(out.Stores, info)
+	}
 	return out, nil
 }
 
-// cleanup applies the retention of the action log, the service log and the release note cache at once. The
-// run history cuts itself whenever a run ends, and the backups follow the rules of their stack when one is
+func (s *storageService) runtimeInfo() (control.StorageInfo, error) {
+	size, err := s.runtime.Size()
+	if err != nil {
+		return control.StorageInfo{}, err
+	}
+	oldest, ok, err := s.runtime.Oldest(context.Background())
+	if err != nil {
+		return control.StorageInfo{}, err
+	}
+	if !ok {
+		oldest = time.Time{}
+	}
+	return storeInfo(storeRuntime, "Runtime data", size, oldest,
+		control.StorageRetention{Seconds: int64(s.runtime.Retention() / time.Second), Detail: "per table"}), nil
+}
+
+// cleanRuntime applies the retention of every table at once and compacts the file. The error is in the result,
+// so the other stores are still cleaned.
+func (s *storageService) cleanRuntime() control.StorageCleanupInfo {
+	freed, err := s.runtime.Compact(context.Background(), s.now(), s.free)
+	r := control.StorageCleanupInfo{Key: storeRuntime, FreedBytes: max(freed, 0)}
+	switch {
+	case errors.Is(err, runtimedb.ErrNoSpace):
+		r.Code, r.Message = control.CodeNoSpace, "Not enough free space to compact the runtime data. Free space in the state directory of at least the size of the database and run the cleanup again. Expired data was deleted."
+	case err != nil:
+		r.Code, r.Message = control.CodeInternal, fmt.Sprintf("The runtime data could not be cleaned up: %v", err)
+	}
+	return r
+}
+
+// cleanup applies the retention of the action log, the service log, the release note cache and the runtime data at
+// once. The run history cuts itself whenever a run ends, and the backups follow the rules of their stack when one is
 // made, so neither has anything to apply here.
 func (s *storageService) cleanup() (any, error) {
 	// The action log applies its retention when it appends the entry of this very request, so the files it
@@ -124,11 +189,15 @@ func (s *storageService) cleanup() (any, error) {
 	before, _ := treeUsage(cacheDir)
 	changelog.CleanCache(cacheDir, changelog.CacheRetention, s.now())
 	after, _ := treeUsage(cacheDir)
-	return control.StorageCleanupResult{Stores: []control.StorageCleanupInfo{
+	out := control.StorageCleanupResult{Stores: []control.StorageCleanupInfo{
 		{Key: storeAudit, FreedBytes: expired},
 		{Key: storeServiceLog, FreedBytes: s.logs.cleanup()},
 		{Key: storeChangelog, FreedBytes: max(before-after, 0)},
-	}}, nil
+	}}
+	if s.runtime != nil {
+		out.Stores = append(out.Stores, s.cleanRuntime())
+	}
+	return out, nil
 }
 
 // oldestBackup is the creation time of the oldest complete backup of any stack; zero when there is none.

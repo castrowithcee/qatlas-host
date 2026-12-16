@@ -145,20 +145,24 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 			"afterwards. It then makes the drop folders for events below /var/spool/qhost-events and their tmpfiles rule for the\n" +
 			"services that are set up, which the update does before they restart; a failure there is a warning. It then writes the units of the root helper, qhost-helper.socket and qhost-helper@.service, where\n" +
 			"they are missing or differ, reloads systemd and enables and starts the socket, restarting it when a unit changed; a\n" +
-			"failure there is a warning too. Where SELinux is active (enforcing or permissive), it then installs the policy\n" +
+			"failure there is a warning too. On the RHEL family, where sudo does not search /usr/local/bin, it then makes the link\n" +
+			"/usr/bin/qhost to /usr/local/bin/qhost if nothing is there; something else there stays and is a warning. Where SELinux is active (enforcing or permissive), it then installs the policy\n" +
 			"module qhost where it is missing or differs (semodule --install), which lets the deploy services start the docker\n" +
 			"client under NoNewPrivileges, and sets the permanent rule\n" +
 			"of the SELinux label that sshd needs for the keys of the control stations in /var/lib/qhost-control/.ssh\n" +
-			"(semanage fcontext, type ssh_home_t) and relabels that folder with restorecon where its labels differ; it names\n" +
-			"the commands it ran, leaves the mode of SELinux as it is, and a failure there is a warning. It then renews the installed manpages that differ from those of the program, all pages, not only\n" +
+			"and /var/lib/qhost-control-propose/.ssh (semanage fcontext, type ssh_home_t) and relabels these folders\n" +
+			"with restorecon where their labels differ; it names the commands it ran, leaves the mode of SELinux as it is, and a failure there is a warning.\n" +
+			"It then renews the installed manpages that differ from those of the program, all pages, not only\n" +
 			"the main one that an older self-update replaces; a failure there is a warning. It ends with 'qhost doctor'\n" +
 			"read-only, without the checks of the version and of the running services, which still see the old state\n" +
 			"before the restart; a finding of the severity error is a warning with the next step, and the doctor repairs\n" +
 			"nothing and never fails the step.\n" +
-			"The transition control-station-account sets up the system user and group qhost-control for control stations: its\n" +
-			"home /var/lib/qhost-control with an empty key file, its login shell /usr/local/bin/qhost-control-shell, which\n" +
+			"The transition control-station-account sets up the system user and group qhost-control for control stations of the\n" +
+			"role read: its home /var/lib/qhost-control with an empty key file, its login shell /usr/local/bin/qhost-control-shell, which\n" +
 			"runs only the forced command of a station, and the rule and directory /run/qhost-control of the channel that the\n" +
-			"host service opens at its next start. An account or group of that name that differs stops the step.\n" +
+			"host service opens at its next start. An account or group of that name that differs stops the step. The transition\n" +
+			"control-propose-account sets up qhost-control-propose for the role propose the same way, with its own home\n" +
+			"/var/lib/qhost-control-propose, key file, rule and directory /run/qhost-control-propose.\n" +
 			"The deploy service runs its own transitions in the start step of its unit with the same log, so a transition\n" +
 			"runs once, in whichever comes first. Securing the .git of stack folders that an earlier release shared with\n" +
 			"its service account runs only in that start step, after the service of the earlier release has stopped (see\n" +
@@ -207,6 +211,7 @@ func runMigrate(c *cobra.Command, program *cobracli.Program) ([]string, error) {
 			NextStep: "Fix the cause named in the message, then run 'sudo qhost update " + migrateCommand + "' again."}
 	}
 	reportHelper(ctx, root, stderr)
+	reportSudoLink(root, stderr)
 	reportSELinux(ctx, root, stderr)
 	reportManpages(program, root, stderr)
 	warnAfterUpdate(c.Context(), stderr, doctorSkipRunning...)

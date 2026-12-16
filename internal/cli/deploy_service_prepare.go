@@ -12,6 +12,8 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 	kittransition "github.com/castrowithcee/qatlas-kit/transition"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/sudolink"
 )
 
 func newDeployPrepareCommand(program *cobracli.Program) *cobra.Command {
@@ -98,6 +100,21 @@ func reportEvents(ctx context.Context, root string, w io.Writer) {
 func reportHelper(ctx context.Context, root string, w io.Writer) {
 	if err := deployHost(root).RefreshHelper(ctx); err != nil {
 		_, _ = fmt.Fprintf(w, "warning: set up the root helper: %v\n", err)
+	}
+}
+
+// reportSudoLink makes the link that lets sudo find the program on the RHEL family. A failure is a warning: the
+// doctor names it.
+func reportSudoLink(root string, w io.Writer) {
+	if !sudolink.Wanted(root) {
+		return
+	}
+	state, err := sudolink.Ensure(root)
+	switch {
+	case err != nil:
+		_, _ = fmt.Fprintf(w, "warning: make the link %s: %v\n", sudolink.Path, err)
+	case state == sudolink.Foreign:
+		_, _ = fmt.Fprintf(w, "warning: %s is not from qhost and stays; 'sudo qhost' may not find this program\n", sudolink.Path)
 	}
 }
 

@@ -4,9 +4,10 @@
 ────────────────────────────────────────────────────────────────────────────────
        [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
   KENNUN╔═ Host ändern ════════════════════════════════════════════════╗RIFF    
-  ──────║ ⚠ Eine Leitstelle einladen (Kennung: camp, gültig für 1h)?   ║────────
-> office║                                                              ║09:30:00
-  lab   ║ Dieser Host erzeugt einen Einmal-Schlüssel und trägt dessen  ║        
+  ──────║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: lesen,     ║────────
+> office║   gültig für 1h)?                                            ║09:30:00
+  lab   ║                                                              ║        
+        ║ Dieser Host erzeugt einen Einmal-Schlüssel und trägt dessen  ║        
         ║ öffentlichen Teil in /var/lib/qhost-                         ║        
         ║ control/.ssh/authorized_keys ein, mit einer Endzeit, die SSH ║        
         ║ durchsetzt, und einem Befehl, der nur den dauerhaften        ║        
@@ -20,5 +21,4 @@
         ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
         ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
 ? Hilfe  k Aktionen                                                          1/2

@@ -4,6 +4,7 @@ package cli
 // the order they run. 'qhost update migrate' runs them after every update; the start step of the deploy service
 // runs only deployServiceTransitions. stackGitTransition stays out of this list: migrate runs while the service of
 // the earlier release still runs, which may write the .git it would secure. notifyHostTransition stays out of the
-// start step: it relies on the restart of the host service that follows migrate. So does controlAccountTransition,
-// which the deploy service has no use for.
-var transitions = []transition{deployRootTransition, orphanIDsTransition, notifyHostTransition, heavyTurnTransition, backupCheckTransition, controlAccountTransition, revertUnitTransition}
+// start step: it relies on the restart of the host service that follows migrate. So do controlAccountTransition and
+// controlProposeAccountTransition, which the deploy service has no use for.
+var transitions = []transition{deployRootTransition, orphanIDsTransition, notifyHostTransition, heavyTurnTransition, backupCheckTransition, backupRuntimeTransition, controlAccountTransition, revertUnitTransition,
+	controlProposeAccountTransition}

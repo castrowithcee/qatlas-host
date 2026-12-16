@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/channeltest"
@@ -22,6 +23,9 @@ type repoEnv struct {
 	host  *hostDouble
 }
 
+// testPeerUID is the user a request to the service of startRepoService comes from.
+var testPeerUID atomic.Uint32
+
 func startRepoService(t *testing.T) *repoEnv {
 	t.Helper()
 	g := servicetest.New()
@@ -29,7 +33,8 @@ func startRepoService(t *testing.T) *repoEnv {
 	old := testGit
 	testGit = g
 	t.Cleanup(func() { testGit = old })
-	startService(t, func(net.Conn) (uint32, error) { return 0, nil })
+	t.Cleanup(func() { testPeerUID.Store(0) })
+	startService(t, func(net.Conn) (uint32, error) { return testPeerUID.Load(), nil })
 	e := &repoEnv{state: stateDir(), git: g, srv: hostkeytest.Start(t), dir: filepath.Join(t.TempDir(), "stacks")}
 	if err := os.Mkdir(e.dir, 0o755); err != nil {
 		t.Fatal(err)

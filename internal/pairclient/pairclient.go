@@ -65,7 +65,7 @@ func HostKeyAlgorithms(keyType string) ([]string, bool) {
 func connect(ctx context.Context, tok pairtoken.Token, signer ssh.Signer, algs []string) (*ssh.Client, error) {
 	var mismatch error
 	cfg := &ssh.ClientConfig{
-		User:              control.StationUser,
+		User:              control.StationLogin(tok.Role),
 		Auth:              []ssh.AuthMethod{ssh.PublicKeys(signer)},
 		HostKeyAlgorithms: algs,
 		HostKeyCallback: func(_ string, _ net.Addr, k ssh.PublicKey) error {
@@ -171,11 +171,14 @@ func refusal(code, message string) error {
 }
 
 // Clean makes text of the other host safe to show: no control or unprintable character, at most maxShown.
-func Clean(s string) string {
+func Clean(s string) string { return CleanTo(s, maxShown) }
+
+// CleanTo is Clean with a limit of limit characters.
+func CleanTo(s string, limit int) string {
 	var b strings.Builder
 	n := 0
 	for _, r := range s {
-		if n == maxShown {
+		if n == limit {
 			b.WriteString("...")
 			break
 		}

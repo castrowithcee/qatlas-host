@@ -13,12 +13,16 @@ import (
 var notFunctions = map[string]string{
 	"tui":                    "opens the terminal interface, which calls the same functions itself",
 	"setup":                  "a person secures a new host in the terminal interface; an agent never sets up who may log in",
+	"mcp":                    "serves the functions as tools over standard input and output, so it is the way to them and no function itself",
+	"mcp check":              "tells a person, before they set up an agent, whether the access stands and what the account risks",
 	"manpage":                "writes the manual pages of the program",
 	"logs":                   "reads the system log of the host with the rights of an admin; agents never read it through this command",
 	"profile check":          "reads a profile file or text locally and answers from the text alone, no service is asked",
 	"profile template":       "prints a text of the program that reads no service",
 	"profile assign":         "changes the host as root and takes the profile text from a file or standard input; an agent gets no access to files, and the action profile.assign is not proposable",
 	"profile unassign":       "changes the host as root; an agent proposes the action profile.unassign, and an admin applies it with sudo",
+	"profile source take":    "changes the host as root; which state of the profile source becomes the wanted state is decided by a person, the action profile.take is not proposable",
+	"profile source probe":   "connects to a Git server as root to show its host key, which a person confirms; the interface of an agent does not reach other hosts",
 	"version":                "prints the version of the program",
 	"agent-guide":            "prints or writes the guide for agents, a text of the program that reads no service",
 	"run":                    "runs the host service process in the foreground",
@@ -54,6 +58,7 @@ var notFunctions = map[string]string{
 	"backup export":          "writes every secret of the host into one archive file as root; only a person decides it, the action backup.export is not proposable",
 	"backup import":          "overwrites files with the content of an archive file as root; only a person decides it, the action backup.import-files is not proposable",
 	"backup import-stack":    "replaces the data of a stack with an archive file as root; only a person decides it, the action backup.import-stack is not proposable",
+	"stack export":           "writes the secrets and the data of a stack into an archive as root and shows its passphrase; only a person decides it, the action stack.export is not proposable",
 	"backup archive":         "reads an archive file the person names; an agent has no access to files",
 	"backup restore-stack":   "replaces the data of a stack with a snapshot as root; only a person decides it, the action backup.restore-stack is not proposable",
 	"backup adopt":           "a person takes over a backup by typing the key of its repository; an agent never sees the key",
@@ -63,7 +68,7 @@ var notFunctions = map[string]string{
 }
 
 // actingGroups are the commands that have subcommands and act on their own as well.
-var actingGroups = map[string]bool{"audit": true, "update": true, "root-helper": true}
+var actingGroups = map[string]bool{"audit": true, "update": true, "mcp": true, "root-helper": true}
 
 // commandLines returns every command line of the tree that does something: each command without
 // subcommands and each acting group. Help and completion are the framework's own.

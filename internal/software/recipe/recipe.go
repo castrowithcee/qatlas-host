@@ -46,6 +46,9 @@ type Recipe struct {
 	Summary Text
 	// Settings are the fields of the form of the recipe, in the kinds of the kit.
 	Settings []Setting
+	// Together, when set, checks the values against each other, after each passed its own check and the defaults are
+	// filled in. Its error text must not hold a value.
+	Together func(map[string]string) error
 	// Others are package sets of other builds of the same tool, for example the distribution's own package, or the
 	// core of Packages without its plugins (a set may share packages with Packages). A host that has all packages
 	// of one set, and not all of Packages, has the tool: it is Foreign, and qhost takes it over without replacing
@@ -69,6 +72,21 @@ type Recipe struct {
 // InstallableOn says whether the recipe can install its packages with the package manager backend.
 func (r Recipe) InstallableOn(backend string) bool {
 	return len(r.Backends) == 0 || slices.Contains(r.Backends, backend)
+}
+
+// For returns the recipe with the package names of the package manager backend. Whoever reads or changes the
+// packages of a host works with this form.
+func (r Recipe) For(backend string) Recipe {
+	if backend != "dnf" {
+		return r
+	}
+	r.Steps = slices.Clone(r.Steps)
+	for i, s := range r.Steps {
+		if p, ok := s.(Package); ok && len(p.RPMNames) > 0 {
+			r.Steps[i] = Package{Names: p.RPMNames}
+		}
+	}
+	return r
 }
 
 // Packages returns the packages of all Package steps, in order, each once.
@@ -270,6 +288,15 @@ func NewRegistry(recipes ...Recipe) (*Registry, error) {
 func (r *Registry) Get(name string) (Recipe, bool) {
 	rec, ok := r.byName[name]
 	return rec, ok
+}
+
+// For returns the registry with every recipe as Recipe.For gives it for the package manager backend.
+func (r *Registry) For(backend string) *Registry {
+	out := &Registry{byName: make(map[string]Recipe, len(r.byName)), names: r.names}
+	for name, rec := range r.byName {
+		out.byName[name] = rec.For(backend)
+	}
+	return out
 }
 
 // Names lists the recipe names in order.

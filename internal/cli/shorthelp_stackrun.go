@@ -99,6 +99,18 @@ Example:
 Example:
   sudo qhost stack datadir shop --owner 1000:1000`,
 
+	"stack remove": `remove deletes a stack for good: containers, volumes, the folder with its data, backups, routes, webhooks and grants. This cannot be undone.
+
+- The runs, the Git history and the states on backup targets stay.
+- It shows the plan first. --plan shows only that, without sudo for an administrator in the group qhost.
+- At a terminal you type the name of the stack; without one --confirm-stack repeats it. --yes is not enough.
+- A port stays open in the firewall unless you confirm it, or name it with --close-port.
+- If it stops half way it names what is not done; the same command goes on.
+- Only stacks of the system engine. Needs sudo. See 'qhost help stack-removal'.
+
+Example:
+  sudo qhost stack remove shop`,
+
 	"stack size": `size shows the last measurement of one stack or, without an argument, of every stack.
 
 - It shows the size of data/, each named volume and image, the last backup, the expected next backup, the free space where backups are kept and the time measured; 'at least' marks a part measured only partly.
@@ -108,6 +120,29 @@ Example:
 
 Example:
   qhost stack size shop --measure`,
+
+	"stack move-check": `move-check shows what moving a stack to another host would take along, what blocks it and what it warns of.
+
+- The first lines say whether the stack can be exported and whether it can be imported into a source that exists.
+- Blocks stop the move: a stack that is the whole folder of its source (it can still be imported as a source of its own), a stack of a recipe, a stack of a rootless engine, changes not committed, a run going on, a bind mount or volume with its data outside the stack folder (system paths such as the Docker socket, network drives such as nfs and cifs included) and files the compose files need outside it (env_file, secrets, build context).
+- What could hide a block but could not be checked (a path with an unset variable, files named by include or extends, a compose file that cannot be read) is listed under 'not checked' and makes the answer 'not clear yet'.
+- Warnings name what stays behind: an absolute path to a folder inside the stack, external networks and volumes, volumes without a name, the way a database is dumped, the webhook, grants, promote_source of other stacks and registry logins (only the registry is named).
+- It also lists the routes, the published ports with the reason of the firewall and the images with their architecture. What could not be read is named under 'not checked' and is unknown, not empty.
+- It only reads and shows no value of .env, secrets.env or a command. It needs no sudo for an administrator in the group qhost.
+
+Example:
+  qhost stack move-check shop`,
+
+	"stack export": `export writes a stack of the system engine into one encrypted file, to move it to another host.
+
+- The file holds the stack folder with secrets.env and the data folders, the settings, the named volumes, a fresh dump of each database and a list of the images, routes and ports. Name a new file ending in .tar.age outside every source; it is yours (0600) and never replaces another.
+- qhost makes a passphrase and shows it once. Save it before you confirm: the file cannot be opened without it, and qhost cannot show it again.
+- The stack stops for the export and stays stopped; 'sudo qhost stack start' starts it again. If the export fails, the stack starts again when it ran before. --keep-running leaves it running, but then the files in the archive need not fit together.
+- What 'qhost stack move-check' lists as a block refuses the export before anything stops.
+- Without --confirm it only shows what it would do (exit code 2). An agent cannot run it.
+
+Example:
+  sudo qhost stack export shop /root/shop.tar.age --confirm`,
 }
 
 // stackConfigShortHelp is the short form of the commands under 'stack secret' and 'stack settings'.
