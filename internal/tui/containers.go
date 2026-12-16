@@ -91,6 +91,7 @@ func containerColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []
 		{Title: textColImage, Flex: true},
 		{Title: textColUptime, Optional: true},
 		{Title: textColRestarts, Optional: true},
+		{Title: textColQhostRestarts, Optional: true},
 	}
 }
 
@@ -239,7 +240,7 @@ func (m *Model) fillContainers() {
 			m.ctTones[word] = tone
 			names = append(names, c.Name)
 			entries = append(entries, ctEntry{ref: ctRef{name: c.Name, engine: engine, readOnly: g.ReadOnly, stack: ownStack(g)},
-				item: kittui.ListItem{Group: title, Cells: []string{c.Name, word, c.Image, m.uptimeText(c.UptimeSeconds), fmt.Sprint(c.Restarts)}}})
+				item: kittui.ListItem{Group: title, Cells: []string{c.Name, word, c.Image, m.uptimeText(c.UptimeSeconds), fmt.Sprint(c.Restarts), control.CountText(c.QhostRestarts)}}})
 		}
 	}
 	// The IDs are unique over all sections, so a name that two engines have stays two rows.
@@ -393,6 +394,7 @@ func (m *Model) containerLines(width int) []string {
 		{t.Lookup(textCtFieldImage), d.Image, kittui.StyleText},
 		{t.Lookup(textCtFieldUptime), m.uptimeText(d.UptimeSeconds), kittui.StyleText},
 		{t.Lookup(textCtFieldRestarts), fmt.Sprint(d.Restarts), kittui.StyleText},
+		{t.Lookup(textCtFieldQhostRestarts), control.CountText(d.QhostRestarts), kittui.StyleText},
 	}
 	if d.Health != "" {
 		fields = append(fields, field{t.Lookup(textCtFieldHealth), d.Health, kittui.StyleText})

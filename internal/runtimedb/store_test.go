@@ -307,6 +307,45 @@ func TestDatabaseOfTheSecondFormatIsMigrated(t *testing.T) {
 	}
 }
 
+// A file of the third format has the warnings about the limits. The migration adds the tables of the failures and
+// keeps what the file holds.
+func TestDatabaseOfTheThirdFormatIsMigrated(t *testing.T) {
+	path := filepath.Join(t.TempDir(), File)
+	old := fstest.MapFS{}
+	for _, n := range []string{"0001_runtime.sql", "0002_container_metrics.sql", "0003_limit_notices.sql"} {
+		b, err := fs.ReadFile(migrationFiles, "migrations/"+n)
+		if err != nil {
+			t.Fatal(err)
+		}
+		old[n] = &fstest.MapFile{Data: b}
+	}
+	kit, err := sqlite.Open(path, sqlite.Options{Migrations: old, Label: "runtime"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := kit.SQL().Exec(`INSERT INTO limit_notices VALUES ('s', 'c', 'pids', 64, 3600)`); err != nil {
+		t.Fatal(err)
+	}
+	if err := kit.Close(); err != nil {
+		t.Fatal(err)
+	}
+	s, err := Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	var version, notices, rows int
+	if err := s.db.QueryRow("SELECT MAX(version) FROM schema_migrations").Scan(&version); err != nil || version != schemaVersion {
+		t.Fatalf("version = %d, %v", version, err)
+	}
+	if err := s.db.QueryRow("SELECT count(*) FROM limit_notices").Scan(&notices); err != nil || notices != 1 {
+		t.Fatalf("notices = %d, %v", notices, err)
+	}
+	if err := s.db.QueryRow("SELECT (SELECT count(*) FROM container_failures) + (SELECT count(*) FROM container_repairs)").Scan(&rows); err != nil || rows != 0 {
+		t.Fatalf("rows = %d, %v", rows, err)
+	}
+}
+
 func TestRetentionOfATableChangesWhileTheStoreRuns(t *testing.T) {
 	s, _ := openProbe(t)
 	now := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)

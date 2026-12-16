@@ -7,9 +7,10 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 const (
 	textAreaContainers kittui.TextID = "area.containers"
 
-	textColImage    kittui.TextID = "col.image"
-	textColUptime   kittui.TextID = "col.uptime"
-	textColRestarts kittui.TextID = "col.restarts"
+	textColImage         kittui.TextID = "col.image"
+	textColUptime        kittui.TextID = "col.uptime"
+	textColRestarts      kittui.TextID = "col.restarts"
+	textColQhostRestarts kittui.TextID = "col.qhostrestarts"
 
 	textCtOK         kittui.TextID = "ct.state.ok"
 	textCtUnhealthy  kittui.TextID = "ct.state.unhealthy"
@@ -34,12 +35,13 @@ const (
 	textCtEngineEmpty    kittui.TextID = "ct.engine.empty"
 	textCtNoSudo         kittui.TextID = "ct.nosudo"
 
-	textCtFieldGroup    kittui.TextID = "ct.field.group"
-	textCtFieldState    kittui.TextID = "ct.field.state"
-	textCtFieldImage    kittui.TextID = "ct.field.image"
-	textCtFieldUptime   kittui.TextID = "ct.field.uptime"
-	textCtFieldRestarts kittui.TextID = "ct.field.restarts"
-	textCtFieldHealth   kittui.TextID = "ct.field.health"
+	textCtFieldGroup         kittui.TextID = "ct.field.group"
+	textCtFieldState         kittui.TextID = "ct.field.state"
+	textCtFieldImage         kittui.TextID = "ct.field.image"
+	textCtFieldUptime        kittui.TextID = "ct.field.uptime"
+	textCtFieldRestarts      kittui.TextID = "ct.field.restarts"
+	textCtFieldQhostRestarts kittui.TextID = "ct.field.qhostrestarts"
+	textCtFieldHealth        kittui.TextID = "ct.field.health"
 
 	textCtPorts    kittui.TextID = "ct.ports"
 	textCtMounts   kittui.TextID = "ct.mounts"
@@ -140,9 +142,10 @@ func containerEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textAreaContainers: "Containers",
 
-		textColImage:    "image",
-		textColUptime:   "uptime",
-		textColRestarts: "restarts",
+		textColImage:         "image",
+		textColUptime:        "uptime",
+		textColRestarts:      "restarts",
+		textColQhostRestarts: "by qhost, 7 d",
 
 		textCtOK:         "ok",
 		textCtUnhealthy:  "unhealthy",
@@ -167,12 +170,13 @@ func containerEnglish() map[kittui.TextID]string {
 		textCtEngineEmpty:    "No containers in this engine.",
 		textCtNoSudo:         "Engines without a deploy service are shown only with sudo.",
 
-		textCtFieldGroup:    "group",
-		textCtFieldState:    "state",
-		textCtFieldImage:    "image",
-		textCtFieldUptime:   "uptime",
-		textCtFieldRestarts: "restarts",
-		textCtFieldHealth:   "health",
+		textCtFieldGroup:         "group",
+		textCtFieldState:         "state",
+		textCtFieldImage:         "image",
+		textCtFieldUptime:        "uptime",
+		textCtFieldRestarts:      "restarts",
+		textCtFieldQhostRestarts: "restarts by qhost (7 days)",
+		textCtFieldHealth:        "health",
 
 		textCtPorts:    "Ports",
 		textCtMounts:   "Mounts",
@@ -274,9 +278,10 @@ func containerGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textAreaContainers: "Container",
 
-		textColImage:    "Image",
-		textColUptime:   "Laufzeit",
-		textColRestarts: "Neustarts",
+		textColImage:         "Image",
+		textColUptime:        "Laufzeit",
+		textColRestarts:      "Neustarts",
+		textColQhostRestarts: "durch qhost, 7 T.",
 
 		textCtOK:         "ok",
 		textCtUnhealthy:  "ungesund",
@@ -301,12 +306,13 @@ func containerGerman() map[kittui.TextID]string {
 		textCtEngineEmpty:    "Keine Container in dieser Engine.",
 		textCtNoSudo:         "Engines ohne Deploy-Dienst werden nur mit sudo gezeigt.",
 
-		textCtFieldGroup:    "Gruppe",
-		textCtFieldState:    "Zustand",
-		textCtFieldImage:    "Image",
-		textCtFieldUptime:   "Laufzeit",
-		textCtFieldRestarts: "Neustarts",
-		textCtFieldHealth:   "Gesundheit",
+		textCtFieldGroup:         "Gruppe",
+		textCtFieldState:         "Zustand",
+		textCtFieldImage:         "Image",
+		textCtFieldUptime:        "Laufzeit",
+		textCtFieldRestarts:      "Neustarts",
+		textCtFieldQhostRestarts: "Neustarts durch qhost (7 Tage)",
+		textCtFieldHealth:        "Gesundheit",
 
 		textCtPorts:    "Ports",
 		textCtMounts:   "Mounts",

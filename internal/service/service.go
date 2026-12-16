@@ -319,14 +319,14 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
-	grantSvc.containerStack, upd.grants, upd.changelog.waits.now = containers.ownStack, grantSvc, grantNow
+	grantSvc.containerStack, upd.grants, upd.changelog.waits.now, containers.history = containers.ownStack, grantSvc, grantNow, metrics.history
 	projects, _ := cfg.Deployer.(projectRunner)
 	if err := errors.Join(registerInspectCommands(registry, repo, dock, projects, log, hooks), registerRemoveCommands(registry, eng, cfg, containers, grantStore, metrics.store)); err != nil {
 		return err
 	}
 	mon := newContainerMonitor(monitorConfig{
 		Docker: dock, Engine: eng, Clock: cfg.Clock, Interval: cfg.MonitorInterval, RepairDelays: cfg.RepairDelays, UnhealthyAfter: cfg.UnhealthyAfter, Log: log, Changed: eng.changes.Bump,
-		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) }, HTTPChecks: eng.httpChecks, Rootless: rootlessEngine(cfg.Engine), Diagnose: failureDiagnosis(cfg.Deployer, eng, book),
+		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) }, HTTPChecks: eng.httpChecks, Rootless: rootlessEngine(cfg.Engine), Diagnose: failureDiagnosis(cfg.Deployer, eng, book), History: metrics.history,
 		Hook: func(ev MonitorEvent) {
 			logMonitorEvent(log, ev)
 			notifier.monitorEvent(ev)

@@ -1,6 +1,9 @@
 package control
 
-import "time"
+import (
+	"strconv"
+	"time"
+)
 
 // The kinds of a container group. A group is own when its Compose project is a stack of the bound repository
 // and was started from that stack's folder, foreign when it is another Compose project, single when its
@@ -32,6 +35,17 @@ type ContainerListArgs struct {
 	Metrics bool `json:"metrics,omitempty"`
 }
 
+// QhostRestartsDays is the time over which QhostRestarts counts.
+const QhostRestartsDays = 7
+
+// CountText shows a count that may be unknown.
+func CountText(n *int) string {
+	if n == nil {
+		return "-"
+	}
+	return strconv.Itoa(*n)
+}
+
 // ContainerListResult answers ContainerListCommand: own groups first, then foreign ones, then single
 // containers, each by name. MetricsIncomplete is set when metrics were asked for and a running container has
 // none, because its reading failed or the time for the readings ran out.
@@ -42,7 +56,7 @@ type ContainerListResult struct {
 
 // ContainerGroup is one stack, Compose project or single container. Conflict marks a foreign project that has
 // the name of a stack of this host but was started from another folder. State is the worst state of its
-// containers; UptimeSeconds is the shortest one among running containers; Restarts is the sum. WorkingDir,
+// containers; UptimeSeconds is the shortest one among running containers; Restarts and QhostRestarts are sums. WorkingDir,
 // ConfigFiles and EnvFiles come from the Compose labels of a foreign project, as absolute paths. Metrics sums
 // the readings of the containers that have one. Engine is the container engine the group runs in, named as in
 // SourceConflict.Engine; the deploy service sets it from its own configuration. ReadOnly is set only by a
@@ -56,6 +70,7 @@ type ContainerGroup struct {
 	State         string             `json:"state"`
 	UptimeSeconds int64              `json:"uptime_seconds"`
 	Restarts      int                `json:"restarts"`
+	QhostRestarts *int               `json:"qhost_restarts,omitempty"`
 	WorkingDir    string             `json:"working_dir,omitempty"`
 	ConfigFiles   []string           `json:"config_files,omitempty"`
 	EnvFiles      []string           `json:"env_files,omitempty"`
@@ -64,7 +79,9 @@ type ContainerGroup struct {
 }
 
 // ContainerSummary is one container in a group. EngineState is the word of the container engine, such as
-// running or exited; Health is empty without a health check.
+// running or exited; Health is empty without a health check. Restarts is the count of the container engine, which
+// counts only its restart policy and begins at 0 with a recreate. QhostRestarts are the restarts qhost made in the
+// last QhostRestartsDays days to repair a failure; nil when they are not known.
 type ContainerSummary struct {
 	Name          string            `json:"name"`
 	Image         string            `json:"image"`
@@ -73,6 +90,7 @@ type ContainerSummary struct {
 	Health        string            `json:"health,omitempty"`
 	UptimeSeconds int64             `json:"uptime_seconds"`
 	Restarts      int               `json:"restarts"`
+	QhostRestarts *int              `json:"qhost_restarts,omitempty"`
 	Metrics       *ContainerMetrics `json:"metrics,omitempty"`
 }
 

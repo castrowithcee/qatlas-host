@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/containermetrics"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/failurehistory"
 	"github.com/castrowithcee/qatlas-host/internal/runtimedb"
 )
 
@@ -34,6 +35,8 @@ type metricsParts struct {
 	store *containermetrics.Store
 	// limits assesses the limits of the containers; nil without a state directory.
 	limits *limitsService
+	// history is nil when the runtime database cannot be used.
+	history *failurehistory.Store
 }
 
 // sampler returns the sampler of the parts; it does nothing without a store or a way to find the process of a

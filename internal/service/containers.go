@@ -17,6 +17,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/compose"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/failurehistory"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
@@ -59,6 +60,8 @@ type containerService struct {
 	secrets *secretBook
 	// dumps makes the dumps of the databases in the containers.
 	dumps *dumpService
+	// history counts the restarts by qhost; nil without a runtime database.
+	history *failurehistory.Store
 }
 
 // text prepares free text of a container for an answer: every registered secret is redacted, then control
@@ -282,8 +285,7 @@ func (s *containerService) handleList(ctx context.Context, raw json.RawMessage) 
 		return a.Name < b.Name
 	})
 
-	var readings map[string]docker.Stats
-	incomplete := false
+	readings, incomplete := map[string]docker.Stats(nil), false
 	if a.Metrics {
 		readings, incomplete = s.readMetrics(ctx, all)
 	}
@@ -317,6 +319,7 @@ func (s *containerService) handleList(ctx context.Context, raw json.RawMessage) 
 		}
 		res.Groups = append(res.Groups, g)
 	}
+	s.countRestarts(ctx, res.Groups)
 	return res, fitAnswer(res, "the container list is too large for one answer; ask without metrics or for a single container")
 }
 
@@ -397,6 +400,13 @@ func (s *containerService) handleGet(ctx context.Context, raw json.RawMessage) (
 	}
 	for _, n := range d.Networks {
 		res.Networks = append(res.Networks, control.ContainerNetwork{Name: s.ident(n.Name), IPAddress: s.ident(n.IPAddress)})
+	}
+	if counts := s.qhostRestarts(ctx); counts != nil {
+		n := 0
+		if kind == control.ContainerKindOwn {
+			n = counts[failurehistory.Container{Stack: res.Project, Name: res.Name}]
+		}
+		res.QhostRestarts = &n
 	}
 	value := s.freeText(kind, project)
 	for k, v := range d.Labels {

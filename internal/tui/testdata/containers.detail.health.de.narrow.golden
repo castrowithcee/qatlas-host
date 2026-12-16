@@ -5,11 +5,12 @@
                                           [ n übernehmen ] [ s start ] [ o Log ]
   legacy-blog-db-1                                                              
                                                                                 
-  Gruppe     fremdes Projekt legacy-blog                                        
-  Zustand    gestoppt (exited)                                                  
-  Image      example.invalid/db:15                                              
-  Laufzeit   -                                                                  
-  Neustarts  0                                                                  
+  Gruppe                          fremdes Projekt legacy-blog                   
+  Zustand                         gestoppt (exited)                             
+  Image                           example.invalid/db:15                         
+  Laufzeit                        -                                             
+  Neustarts                       0                                             
+  Neustarts durch qhost (7 Tage)  -                                             
                                                                                 
 ╭─ Healthcheck ────────────────────────────────────────────────────────────────╮
 │ kein Healthcheck                                                             │
@@ -20,5 +21,4 @@
 ╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
 │ keine                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Netze ──────────────────────────────────────────────────────────────────────╮
 esc Zurück  S stop  ctrl+r restart  R Neu laden  q Beenden  ? Hilfe  k Aktionen 

@@ -28,6 +28,7 @@ type heldEvent struct {
 
 // opened reports the new failure f of a stack. The container it names is diagnosed by release.
 func (m *containerMonitor) opened(now time.Time, name string, f engine.Failure, cs []docker.Container, failed []string) {
+	m.noteFailed(now, name, f, cs, failed)
 	m.emit(m.cur, MonitorEvent{Stack: name, Kind: f.Kind, Container: f.Container,
 		Cause: m.events.cause(now, cs, failed, f.Container), Since: f.Since, Time: now.UTC()})
 	i := slices.IndexFunc(cs, func(c docker.Container) bool {

@@ -5,11 +5,12 @@
                                                [ n adopt ] [ s start ] [ o log ]
   legacy-blog-db-1                                                              
                                                                                 
-  group     foreign project legacy-blog                                         
-  state     stopped (exited)                                                    
-  image     example.invalid/db:15                                               
-  uptime    -                                                                   
-  restarts  0                                                                   
+  group                       foreign project legacy-blog                       
+  state                       stopped (exited)                                  
+  image                       example.invalid/db:15                             
+  uptime                      -                                                 
+  restarts                    0                                                 
+  restarts by qhost (7 days)  -                                                 
                                                                                 
 ╭─ Health check ───────────────────────────────────────────────────────────────╮
 │ no health check                                                              │
@@ -20,5 +21,4 @@
 ╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
 │ none                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Networks ───────────────────────────────────────────────────────────────────╮
 esc back  S stop  ctrl+r restart  m menu  R reload  q quit  ? help  k actions   

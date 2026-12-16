@@ -52,8 +52,8 @@ func TestContainerDetailSaysWithoutHealthCheck(t *testing.T) {
 }
 
 func TestContainerDetailShowsTheCommandInFullAndCutsTheOutput(t *testing.T) {
-	// One row more than ctNarrowRows: the key of the stack detail in the footer wraps the footer to two lines.
-	m := newTestModel(t, i18n.English, healthBackend(), ctNarrow, ctNarrowRows+1)
+	// Two rows more than ctNarrowRows, so the whole health check fits under the fields.
+	m := newTestModel(t, i18n.English, healthBackend(), ctNarrow, ctNarrowRows+2)
 	send(m, "go:containers", "down", "down", "down", "down", "down", "enter")
 	// The command is longer than the width, so it wraps; the last words must still be there.
 	screen := flat(m.render())

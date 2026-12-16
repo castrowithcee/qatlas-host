@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/dbdump"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/failurehistory"
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
 	"github.com/castrowithcee/qatlas-host/internal/grants"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
@@ -48,8 +49,9 @@ type removeService struct {
 	dumping *sync.Mutex
 	backups Backups
 	grants  *grants.Store
-	// metrics is the history of the containers; nil without a runtime database.
+	// metrics and history are what is stored about the containers; nil without a runtime database.
 	metrics  *containermetrics.Store
+	history  *failurehistory.Store
 	secrets  *secretBook
 	rootless bool
 	log      *slog.Logger
@@ -64,7 +66,7 @@ type removeService struct {
 func registerRemoveCommands(r *control.Registry, eng *sourceSet, cfg Config, c *containerService, g *grants.Store, metrics *containermetrics.Store) error {
 	s := &removeService{
 		eng: eng, docker: c.docker, joins: appnet.Open(cfg.StateDir), records: removalRecords{cfg.StateDir},
-		dumps: c.dumps.store, dumping: &c.dumps.running, backups: cfg.Backups, grants: g, metrics: metrics, secrets: c.secrets,
+		dumps: c.dumps.store, dumping: &c.dumps.running, backups: cfg.Backups, grants: g, metrics: metrics, history: c.history, secrets: c.secrets,
 		rootless: rootlessEngine(cfg.Engine), log: c.log, now: c.now, mounts: mountPoints,
 		networkWait: 3 * time.Minute, networkPoll: 3 * time.Second,
 	}

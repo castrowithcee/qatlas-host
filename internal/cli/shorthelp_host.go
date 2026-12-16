@@ -52,6 +52,7 @@ Example:
 	"container list": `list shows each group with its kind, name, state, uptime and restart count, and below a stack or project its containers with their images.
 
 - The state is the worst of the group: unhealthy, restarting, stopped, starting, running or ok.
+- restarts counts those of the container engine, qhost_restarts those qhost made in the last 7 days to repair a failure.
 - --metrics adds CPU and memory of the running containers and may wait up to two minutes; the history with peaks is 'qhost container stats'.
 - On a host with several deploy services it asks all of them; each entry shows its engine.
 - As root it also lists containers of Docker engines without a deploy service, read-only; without root it says they are shown only with sudo.
