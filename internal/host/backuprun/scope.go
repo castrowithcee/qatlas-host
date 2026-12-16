@@ -16,18 +16,27 @@ var DefaultInclude = []string{
 // in the state folder of the host service.
 const metricsDB = "/var/lib/qhost/metrics.db"
 
+// deployState matches the state folder of every deploy instance, the system one and each rootless one, and runtimeFile
+// is the name of the runtime database in it (runtimedb.File, which the host part cannot import; a test holds them
+// together). It is written while the backup runs, so it is handled like metricsDB.
+const (
+	deployState = "/var/lib/qhost-deploy*"
+	runtimeFile = "runtime.db"
+)
+
 // machineKey is the machine key of the vault (hostvault.MachineKeyPath, which the host part cannot import; a test of
 // the command surface holds them together).
 const machineKey = "/var/lib/qhost-host/vault/machine-key"
 
 // FixedExclude is left out of every regular backup, whatever a person adds: the machine key of the vault, which
 // must not leave the host next to the vault it opens, the backups of the stacks before an update, which stay local,
-// the live history database, of which a consistent copy is saved, and the caches of the users. Folders marked
+// the live history database and the live runtime databases, of which a consistent copy is saved, and the caches of the users. Folders marked
 // with a CACHEDIR.TAG are left out as well (--exclude-caches).
 var FixedExclude = []string{
 	machineKey,
 	"/var/lib/qhost-deploy*/backups",
 	metricsDB, metricsDB + "-wal", metricsDB + "-shm",
+	deployState + "/" + runtimeFile, deployState + "/" + runtimeFile + "-wal", deployState + "/" + runtimeFile + "-shm",
 	"/home/*/.cache", "/root/.cache",
 }
 
