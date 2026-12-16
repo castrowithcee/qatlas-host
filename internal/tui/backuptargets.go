@@ -31,7 +31,7 @@ const (
 // and ctrl+c to the terminal, so check takes h, the next letter of its name; show key takes s.
 func backupKeys() []kittui.Action {
 	return []kittui.Action{act(actBackupCheck, kittui.LevelLetter, textKeyBkCheck, "h"),
-		act(actBackupShowKey, kittui.LevelLetter, textKeyBkShowKey, "s")}
+		act(actBackupShowKey, kittui.LevelLetter, textKeyBkShowKey, "s"), act(actBackupSnapshots, kittui.LevelLetter, textKeyBkSnapshots, "b")}
 }
 
 // backupState is the list of the targets as read last, and the list widget of the language it was built for.
@@ -196,6 +196,7 @@ func (m *Model) backupTargetsFooter(common, nav []kittui.Hint) []kittui.Hint {
 	own = append(own, m.keptKeysHints()...)
 	if _, _, ok := m.selectedBackupTarget(); ok {
 		own = append(own, kittui.Hint{Action: actBackupCheck, Label: textKeyBkCheck, Priority: 3},
+			kittui.Hint{Action: actBackupSnapshots, Label: textKeyBkSnapshots, Priority: 2},
 			kittui.Hint{Action: actBackupShowKey, Label: textKeyBkShowKey, Priority: 2},
 			kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 2})
 	}
@@ -208,7 +209,7 @@ func (m *Model) backupTargetsBarActions() []kittui.BarAction {
 		out = append(out, barButton(actBackupKeepKeys, textKeyBkKeepKeys))
 	}
 	if _, _, ok := m.selectedBackupTarget(); ok {
-		out = append(out, barButton(actBackupCheck, textKeyBkCheck), barButton(actBackupShowKey, textKeyBkShowKey),
+		out = append(out, barButton(actBackupCheck, textKeyBkCheck), barButton(actBackupSnapshots, textKeyBkSnapshots), barButton(actBackupShowKey, textKeyBkShowKey),
 			kittui.BarAction{Action: actRemove, Label: textKeyRemove, Kind: kittui.ButtonDanger})
 	}
 	return out
@@ -223,7 +224,7 @@ func (m *Model) backupTargetsAction(id kittui.ActionID) (cmd tea.Cmd, handled bo
 		m.askBackupKeepKeys()
 		return nil, true
 	}
-	if id != actBackupCheck && id != actBackupShowKey && id != actRemove {
+	if id != actBackupCheck && id != actBackupSnapshots && id != actBackupShowKey && id != actRemove {
 		return nil, false
 	}
 	name, target, ok := m.selectedBackupTarget()
@@ -232,6 +233,8 @@ func (m *Model) backupTargetsAction(id kittui.ActionID) (cmd tea.Cmd, handled bo
 		m.warn(m.text.Lookup(textChooseOne))
 	case id == actBackupCheck:
 		m.askBackupCheck(name, target)
+	case id == actBackupSnapshots:
+		m.askTargetSnapshots(name)
 	case id == actBackupShowKey:
 		m.askBackupShowKey(name)
 	default:

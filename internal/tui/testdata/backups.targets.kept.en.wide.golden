@@ -2,7 +2,7 @@
    ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
   (Targets)  Regular backup                                                                                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                [ d remove ] [ s show key ] [ h check ] [ v keep keys ] [ n add target ]
+                                [ d remove ] [ s show key ] [ b snapshots ] [ h check ] [ v keep keys ] [ n add target ]
   The backups of this host go to these targets, each with restic or borg. Setting up a target creates its repository    
   there and shows its key once: keep the key off this host, or the backups cannot be read once the host is lost. The    
   list holds no secret; the key and the access to each target are encrypted on this host with systemd-creds. The tool of

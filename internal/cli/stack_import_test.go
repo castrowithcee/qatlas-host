@@ -188,7 +188,7 @@ func TestTheImportLooksAtTheOtherEngines(t *testing.T) {
 	f := newImportFixture(t)
 	startFakeService(t, f.handlers)
 	o := stackimport.Options{File: f.file, Passphrase: f.pass, Folder: f.folder}
-	p, err := newEngineBackend().StackImportPreview(context.Background(), o.File, o.Passphrase, o.Folder)
+	p, err := newEngineBackend().StackImportPreview(context.Background(), o.File, o.Passphrase, o.Folder, "")
 	if err != nil || !p.CanImport() {
 		t.Fatalf("%+v, %v", p, err)
 	}
@@ -334,7 +334,7 @@ func TestTheImportIsTakenBackThroughTheDeployService(t *testing.T) {
 	} {
 		s, args := removingService(t, tc.bound, tc.results...)
 		cleared := 0
-		err := (stackImporter{}).Remove(context.Background(), "/srv/shop", "shop", func() error { cleared++; return nil })
+		_, err := (stackImporter{}).Remove(context.Background(), hostchange.StackImportRequest{Folder: "/srv/shop"}, "shop", func() error { cleared++; return nil })
 		if (err != nil) != (tc.fail != "") || err != nil && !strings.Contains(err.Error(), tc.fail) || cleared != tc.cleared || len(*args) != tc.calls {
 			t.Errorf("%s: %v, cleared %d, removals %+v", name, err, cleared, *args)
 		}

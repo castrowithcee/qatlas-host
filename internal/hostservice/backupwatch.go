@@ -243,7 +243,7 @@ func (w *backupWatch) view() control.HostBackupResult {
 				res.SnapshotsMore = len(list.List) - i
 				break
 			}
-			e := control.HostBackupSnapshot{ID: s.ID, Time: s.Time}
+			e := control.HostBackupSnapshot{ID: s.ID, Time: s.Time, Host: backupText(s.Host, 255)}
 			if s.Summary != nil {
 				e.Bytes, e.Added = s.Summary.TotalBytesProcessed, s.Summary.DataAdded
 			}

@@ -8,7 +8,8 @@
   Bisher wurde nichts geändert. Jeder kann ein Archiv erzeugen, und sein Stack läuft mit den Rechten, die seine Dateien 
   verlangen. Lies jede Zeile, vor allem die Warnungen. Blättere mit den Pfeiltasten.                                    
                                                                                                                         
-    Stack demo-stack, in den neuen Ordner /srv/demo-stack                                                               
+    Stack demo-stack, Ordner /srv/demo-stack                                                                            
+    Der Ordner wird eine lokale Quelle für sich ohne Remote.                                                            
     Archiv /home/ada/demo-stack.tar.age, 5.0 MiB, geschrieben am 2026-11-02T09:00:00Z von qhost v1.2.3 auf amd64.       
     Der Stack stand beim Export still.                                                                                  
     SHA-256 der Datei: abababababababababababababababababababababababababababababababab                                 
@@ -36,5 +37,4 @@
     postgres db: wird in die Datenbank geladen                                                                          
     mysql: wird nicht geladen, qhost cannot load it into a database                                                     
                                                                                                                         
-  Hinweise des Exports (1)                                                                                              
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen                                          ↑/↓ Scrollen  35/43
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen                                          ↑/↓ Scrollen  35/44

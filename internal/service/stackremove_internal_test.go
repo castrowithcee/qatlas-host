@@ -38,6 +38,8 @@ type simGit struct {
 	remote   map[string]string
 	pushErrs []error
 	fetchErr error
+	// open, when set, opens the repositories instead.
+	open func(cfg gitrepo.Config, dir string) (WorkingCopy, error)
 }
 
 type simCopy struct {
@@ -48,6 +50,9 @@ type simCopy struct {
 }
 
 func (g *simGit) Open(cfg gitrepo.Config, dir string) (WorkingCopy, error) {
+	if g.open != nil {
+		return g.open(cfg, dir)
+	}
 	r, err := gitrepo.Open(gitrepo.Config{Local: true}, dir)
 	return &simCopy{Repo: r, g: g, dir: dir, local: cfg.Local}, err
 }

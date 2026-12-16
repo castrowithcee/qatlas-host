@@ -164,7 +164,7 @@ func (s *removeService) planGit(ctx context.Context, p *removalPlan) error {
 	if !facts.Commit {
 		return nil
 	}
-	p.Commit = &control.StackRemoveCommit{Message: removalMessage(p.Stack), Remote: p.t.src.conf.URL}
+	p.Commit = &control.StackRemoveCommit{Message: p.message(), Remote: p.t.src.conf.URL}
 	if p.t.folder {
 		path := p.t.st.Folder + "/"
 		if p.t.st.Folder == stacks.RootFolder {
@@ -266,16 +266,20 @@ func (s *removeService) planProxyNetwork(ctx context.Context, p *removalPlan, lo
 
 // planState finds what the deploy service keeps for the stack.
 func (s *removeService) planState(_ context.Context, p *removalPlan) error {
+	var err error
+	if p.Dumps, err = s.dumps.Holds(p.Stack); err != nil {
+		return fmt.Errorf("the dumps cannot be read: %w", err)
+	}
+	if p.imported {
+		// An import makes neither backups nor grants, so those there are belong to an earlier stack of the name.
+		return nil
+	}
 	if s.backups != nil {
 		list, err := s.backups.List(p.Stack)
 		if err != nil {
 			return fmt.Errorf("the backups cannot be listed: %w", err)
 		}
 		p.Backups = len(list)
-	}
-	var err error
-	if p.Dumps, err = s.dumps.Holds(p.Stack); err != nil {
-		return fmt.Errorf("the dumps cannot be read: %w", err)
 	}
 	list, err := s.grants.List()
 	if err != nil {
@@ -303,8 +307,10 @@ func (s *removeService) promoteRefs(name string) []stackRef {
 // planOthers finds what ties other stacks to this one, and what the containers use outside of it.
 func (s *removeService) planOthers(ctx context.Context, p *removalPlan) error {
 	r := s.eng.resolve()
-	for _, ref := range s.promoteRefs(p.Stack) {
-		p.PromoteRefs = append(p.PromoteRefs, printable(ref.st.Name))
+	if !p.imported {
+		for _, ref := range s.promoteRefs(p.Stack) {
+			p.PromoteRefs = append(p.PromoteRefs, printable(ref.st.Name))
+		}
 	}
 	for src, blocked := range r.blocked {
 		if _, ok := blocked[p.Stack]; ok {

@@ -1,23 +1,29 @@
 package hostchange
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
 	"io/fs"
 	"os"
+	"path"
 	"regexp"
 	"strings"
 )
 
 const (
-	// ActionStackImport makes a stack of an archive of stack.export a source of its own on this host:
-	// <file> <folder> <sha256 of the file> [enable-deploy]. Its secret input is StackImportInput. It runs what a file
+	// ActionStackImport makes a stack of an archive of stack.export a source of its own on this host, or a folder of a
+	// source that exists: <file> <folder> <sha256 of the file> [enable-deploy | into=<source>]. Its secret input is StackImportInput. It runs what a file
 	// from elsewhere says, so it cannot be proposed.
 	ActionStackImport = "stack.import"
 
 	// StackImportEnableDeploy is the argument that lets the import set up the deploy service first when it is missing.
 	StackImportEnableDeploy = "enable-deploy"
+
+	// StackImportInto begins the argument that names the folder of the source the stack goes into; <folder> is then the
+	// folder named like the stack in it.
+	StackImportInto = "into="
 
 	// StackImportStage is the private folder the archive is unpacked into.
 	StackImportStage = "/var/lib/qhost-host/import"
@@ -36,9 +42,12 @@ type StackImportInput struct {
 	Passphrase string `json:"passphrase"`
 }
 
-// StackImportRequest is one import: the archive, the folder that becomes the source with the stack at its root, and the
-// checksum of the archive the person saw the preview of.
-type StackImportRequest struct{ File, Folder, SHA256 string }
+// StackImportRequest is one import: the archive, the folder of the stack, and the checksum of the archive the person saw
+// the preview of. The folder becomes a source with the stack at its root, or lies in the source Into when that is set.
+type StackImportRequest struct{ File, Folder, SHA256, Into string }
+
+// Source is the folder of the source that has the stack after the import.
+func (r StackImportRequest) Source() string { return cmp.Or(r.Into, r.Folder) }
 
 // StackImportParts is what the archive holds for the import.
 type StackImportParts struct {
@@ -77,13 +86,19 @@ type StackImporter interface {
 	Access(ctx context.Context, folder string) (StackImportAccess, error)
 	// Bind makes the folder a source with the stack stopped.
 	Bind(ctx context.Context, folder string, p StackImportParts) error
+	// Label gives dir, a folder in the source, the SELinux labels of the source.
+	Label(ctx context.Context, source, dir string) error
+	// Commit lets the deploy service take the stack from StackImportPlace into the source, stopped and in one commit. It
+	// does not end early with ctx, so that its answer says what became of the stack.
+	Commit(ctx context.Context, r StackImportRequest, p StackImportParts) (commit string, err error)
 	// Load pulls the images and loads the dumps; Start starts the first run and waits until it succeeded. note is what
 	// the person should know about a run that did.
 	Load(ctx context.Context, p StackImportParts) error
 	Start(ctx context.Context, stack string) (note string, err error)
-	// Remove takes back all that the deploy service has of the stack and of the source, whatever was reached. clear
-	// empties the folder but for its repository, for what the service could not delete.
-	Remove(ctx context.Context, folder, stack string, clear func() error) error
+	// Remove takes back all that the deploy service has of the stack, and of a source of its own, whatever was reached. In
+	// a source that exists it reverts the commit and returns the revert. clear empties the folder but for its repository,
+	// for what the service could not delete.
+	Remove(ctx context.Context, r StackImportRequest, stack string, clear func() error) (revert string, err error)
 	// Revoke takes back what Access changed.
 	Revoke(ctx context.Context, folder string, a StackImportAccess) error
 }
@@ -105,8 +120,12 @@ func (noStackImport) Load(context.Context, StackImportParts) error         { ret
 func (noStackImport) Start(context.Context, string) (string, error) {
 	return "", errNoStackService
 }
-func (noStackImport) Remove(context.Context, string, string, func() error) error {
-	return errNoStackService
+func (noStackImport) Label(context.Context, string, string) error { return errNoStackService }
+func (noStackImport) Commit(context.Context, StackImportRequest, StackImportParts) (string, error) {
+	return "", errNoStackService
+}
+func (noStackImport) Remove(context.Context, StackImportRequest, string, func() error) (string, error) {
+	return "", errNoStackService
 }
 func (noStackImport) Revoke(context.Context, string, StackImportAccess) error {
 	return errNoStackService
@@ -122,8 +141,13 @@ func registerStackImportAction(r *Registry) error {
 }
 
 func parseStackImport(args []string) (r StackImportRequest, enable bool, err error) {
-	if len(args) < 3 || len(args) > 4 || (len(args) == 4 && args[3] != StackImportEnableDeploy) {
-		return r, false, Argf("%s takes the archive, the folder of the new source, the SHA-256 checksum of the archive and at most %s", ActionStackImport, StackImportEnableDeploy)
+	extra := ""
+	if len(args) == 4 {
+		extra = args[3]
+	}
+	into, isInto := strings.CutPrefix(extra, StackImportInto)
+	if len(args) < 3 || len(args) > 4 || (len(args) == 4 && extra != StackImportEnableDeploy && !isInto) {
+		return r, false, Argf("%s takes the archive, the folder of the stack, the SHA-256 checksum of the archive and at most one of %s and %s<source>", ActionStackImport, StackImportEnableDeploy, StackImportInto)
 	}
 	r = StackImportRequest{File: args[0], Folder: args[1], SHA256: args[2]}
 	if !stackImportSum.MatchString(r.SHA256) {
@@ -135,7 +159,16 @@ func parseStackImport(args []string) (r StackImportRequest, enable bool, err err
 	if err := checkStackFolder(r.Folder); err != nil {
 		return r, false, Refusef("%s cannot become the folder of a source: %v", r.Folder, err)
 	}
-	return r, len(args) == 4, nil
+	if isInto {
+		r.Into = into
+		if err := checkCleanPath(into); err != nil {
+			return r, false, err
+		}
+		if path.Dir(r.Folder) != into {
+			return r, false, Argf("%s does not lie directly in the source %s", r.Folder, into)
+		}
+	}
+	return r, extra == StackImportEnableDeploy, nil
 }
 
 func planStackImport(args []string, secret []byte) (Plan, error) {
@@ -151,7 +184,15 @@ func planStackImport(args []string, secret []byte) (Plan, error) {
 		{Argv: []string{qhostProgram, "deploy-service", "setup", "--confirm", "--yes"}},
 		{Argv: []string{qhostProgram, "area", "on", "deploy"}},
 	}
-	step := Command{Argv: []string{stepStackImport, r.File, r.Folder, r.SHA256}, Builtin: true, Secret: []byte(in.Passphrase), SecretLabel: stackImportPassphrase}
+	argv := []string{stepStackImport, r.File, r.Folder, r.SHA256}
+	undone := "the stack may have new data since; remove it for good with 'sudo qhost stack remove <stack>'"
+	if r.Into != "" {
+		argv = append(argv, StackImportInto+r.Into)
+		undone += ", which commits its removal from the source"
+	} else {
+		undone += ", then unbind its folder with 'sudo qhost source remove " + r.Folder + "'"
+	}
+	step := Command{Argv: argv, Builtin: true, Secret: []byte(in.Passphrase), SecretLabel: stackImportPassphrase}
 	preview := []Command{step}
 	if enable {
 		preview = append(setup, step)
@@ -163,34 +204,44 @@ func planStackImport(args []string, secret []byte) (Plan, error) {
 		Live:      true,
 		TakesBack: true,
 		Redact:    [][]byte{[]byte(in.Passphrase)},
-		NotReversible: "the stack may have new data since; remove it for good with 'sudo qhost stack remove <stack>', then unbind its folder with " +
-			"'sudo qhost source remove " + r.Folder + "'",
+
+		NotReversible: undone,
 		Resolve: func(context.Context) ([]Command, error) {
 			if needSetup {
 				return preview, nil
 			}
 			return []Command{step}, nil
 		},
-		Capture: func(ctx context.Context) (json.RawMessage, error) {
-			if !dockerInstalled() {
-				return nil, Refusef("a stack runs in containers and this host has no Docker engine. Install Docker first with the recipe docker: " +
-					"sudo qhost software install docker. qhost changed nothing")
-			}
-			ready := stackImport.Ready(ctx)
-			if ready != nil && !enable {
-				return nil, Refusef("the import needs the deploy service of qhost, which cannot be asked: %v. If it is not set up, import again with --enable-deploy: "+
-					"that sets up the deploy service and turns the area deploy on first. qhost changed nothing", ready)
-			}
-			needSetup = ready != nil
-			if err := checkNewFolder(r.Folder); err != nil {
-				return nil, err
-			}
-			if err := stackImport.Check(ctx, r, in.Passphrase, !needSetup); err != nil {
-				return nil, Refusef("%v", err)
-			}
-			return nil, nil
+		Capture: func(ctx context.Context) (_ json.RawMessage, err error) {
+			needSetup, err = captureStackImport(ctx, r, enable, in.Passphrase)
+			return nil, err
 		},
 	}, nil
+}
+
+// captureStackImport refuses an import that would fail, before anything is made, and tells whether the deploy service has
+// to be set up first.
+func captureStackImport(ctx context.Context, r StackImportRequest, enable bool, passphrase string) (needSetup bool, err error) {
+	if !dockerInstalled() {
+		return false, Refusef("a stack runs in containers and this host has no Docker engine. Install Docker first with the recipe docker: " +
+			"sudo qhost software install docker. qhost changed nothing")
+	}
+	ready := stackImport.Ready(ctx)
+	switch {
+	case ready != nil && r.Into != "":
+		return false, Refusef("the import needs the deploy service of qhost, which has the source and cannot be asked: %v. qhost changed nothing", ready)
+	case ready != nil && !enable:
+		return false, Refusef("the import needs the deploy service of qhost, which cannot be asked: %v. If it is not set up, import again with --enable-deploy: "+
+			"that sets up the deploy service and turns the area deploy on first. qhost changed nothing", ready)
+	}
+	needSetup = ready != nil
+	if err := checkNewFolder(r.Folder); err != nil {
+		return false, err
+	}
+	if err := stackImport.Check(ctx, r, passphrase, !needSetup); err != nil {
+		return false, Refusef("%v", err)
+	}
+	return needSetup, nil
 }
 
 // checkNewFolder refuses a folder that is there already or whose parents lead through a link.
@@ -203,18 +254,28 @@ func checkNewFolder(dir string) error {
 	return checkRestoreParents([]restoreItem{{Dest: dir}})
 }
 
+const stackImportRights = "The stack may then do on this host whatever its compose files say, as the preview lists it. " +
+	"Routes and ports of the old host are not set up. "
+
 func stackImportSentence(r StackImportRequest, enable bool) string {
 	var b strings.Builder
 	if enable {
 		b.WriteString("If the deploy service is not set up, set it up first with 'qhost deploy-service setup' and turn the area deploy on " +
 			"with 'qhost area on deploy'; both stay, also when the import is taken back. ")
 	}
+	if r.Into != "" {
+		return "Import the stack of the archive " + r.File + " into the source " + r.Into + " as its new folder " + r.Folder + ". " +
+			"qhost opens the archive with its passphrase, unpacks it into a private folder and checks that it is the file you saw the preview of. " +
+			"Then it creates the named volumes and fills them, copies the files of the stack into the source with their owners as numbers and modes, " +
+			"commits the files that define the stack together with its settings file, pushes the commit when the source has a remote, " +
+			"pulls the images, loads the dumps into the databases, starts the stack and waits for its first run. " + stackImportRights +
+			"If a step fails or you interrupt it, qhost takes everything back that the import made, with the images it pulled, and reverts its commit with another one. " +
+			"The source, its other stacks, the archive and the old host stay as they are."
+	}
 	b.WriteString("Import the stack of the archive " + r.File + " into the new folder " + r.Folder + ", which becomes a local source without a remote with the stack at its root. " +
 		"qhost opens the archive with its passphrase, unpacks it into a private folder and checks that it is the file you saw the preview of. " +
 		"Then it copies the files with their owners as numbers and modes, sets secrets.env and the settings of the stack, creates the named volumes and fills them, " +
-		"commits the files that define the stack, pulls the images, loads the dumps into the databases, starts the stack and waits for its first run. " +
-		"The stack may then do on this host whatever its compose files say, as the preview lists it. " +
-		"Routes and ports of the old host are not set up. " +
+		"commits the files that define the stack, pulls the images, loads the dumps into the databases, starts the stack and waits for its first run. " + stackImportRights +
 		"If a step fails or you interrupt it, qhost takes everything back that the import made, with the images it pulled. The archive and the old host stay as they are.")
 	return b.String()
 }

@@ -45,6 +45,61 @@ var importIssueTexts = map[string][4]string{
 		"Use an archive of a stack whose images exist for this architecture.",
 		"Ein Image des Stacks gibt es, aber nicht für die Architektur dieses Hosts.",
 		"Nimm ein Archiv eines Stacks, dessen Images es für diese Architektur gibt."},
+	control.MoveRootStack: {
+		"The source is one stack in its root folder, so no second stack fits into it.",
+		"Choose a source whose folder holds no compose file at its root, or import the stack as a source of its own.",
+		"Die Quelle ist ein einzelner Stack in ihrem Wurzelordner, darum passt kein zweiter Stack hinein.",
+		"Wähle eine Quelle, deren Ordner keine Compose-Datei an der Wurzel hat, oder importiere den Stack als eigene Quelle."},
+	control.MoveSourceUnreadable: {
+		"The stacks of the source cannot be read, so nobody can tell whether the new stack fits.",
+		"Repair the source first, or import the stack as a source of its own.",
+		"Die Stacks der Quelle lassen sich nicht lesen, darum lässt sich nicht sagen, ob der neue Stack passt.",
+		"Repariere zuerst die Quelle oder importiere den Stack als eigene Quelle."},
+	control.MoveTargetName: {
+		"The name of the stack cannot be the name of a folder in a source.",
+		"Import the stack as a source of its own.",
+		"Der Name des Stacks kann nicht der Name eines Ordners in einer Quelle sein.",
+		"Importiere den Stack als eigene Quelle."},
+	control.MoveTargetExists: {
+		"A folder of the name of the stack exists in the source already, or nobody can tell that it does not.",
+		"Rename or remove the folder in the source, or import the stack as a source of its own.",
+		"Ein Ordner mit dem Namen des Stacks besteht in der Quelle schon, oder es lässt sich nicht sagen, dass es ihn nicht gibt.",
+		"Benenne den Ordner in der Quelle um oder entferne ihn, oder importiere den Stack als eigene Quelle."},
+	control.MoveTargetOverlaps: {
+		"The folder of the stack would overlap the stack folder of another source.",
+		"Choose another source, or import the stack as a source of its own.",
+		"Der Ordner des Stacks würde sich mit dem Stack-Ordner einer anderen Quelle überschneiden.",
+		"Wähle eine andere Quelle oder importiere den Stack als eigene Quelle."},
+	control.MoveProjectName: {
+		"The stack would get another Compose project name in the source, and it would not find its volumes.",
+		"Import the stack as a source of its own, in a folder that is called like the stack.",
+		"Der Stack bekäme in der Quelle einen anderen Compose-Projektnamen und fände seine Volumes nicht.",
+		"Importiere den Stack als eigene Quelle, in einem Ordner, der wie der Stack heißt."},
+	control.MoveAbsoluteBind: {
+		"A bind mount names a path inside the old folder of the stack as an absolute path, which does not lead into the folder in the source.",
+		"Change the path to a relative one such as ./data on the old host and export the stack again, or import it as a source of its own.",
+		"Ein Bind-Mount nennt einen Pfad im alten Ordner des Stacks als absoluten Pfad, der nicht in den Ordner in der Quelle führt.",
+		"Ändere den Pfad auf dem alten Host in einen relativen wie ./data und exportiere den Stack erneut, oder importiere ihn als eigene Quelle."},
+	control.MoveSecretsInEnv: {
+		"The .env of the stack holds values of secrets, and a source with a remote would publish them with the commit.",
+		"Move these keys from .env to secrets.env on the old host, which is never versioned, then export the stack again, or import it into a source without a remote.",
+		"Die .env des Stacks enthält Werte von Geheimnissen, und eine Quelle mit Remote würde sie mit dem Commit veröffentlichen.",
+		"Verschiebe diese Schlüssel auf dem alten Host aus der .env in die secrets.env, die nie versioniert wird, und exportiere den Stack erneut, oder importiere ihn in eine Quelle ohne Remote."},
+	control.StackImportSettings: {
+		"The source has a settings file for a stack of this name already.",
+		"Remove the file from the source, or import the stack as a source of its own.",
+		"Die Quelle hat schon eine Einstellungsdatei für einen Stack mit diesem Namen.",
+		"Entferne die Datei aus der Quelle oder importiere den Stack als eigene Quelle."},
+	control.StackImportIgnored: {
+		"The ignore rules of the source leave out what the import has to commit.",
+		"Change the .gitignore of the source, or import the stack as a source of its own.",
+		"Die Ignorier-Regeln der Quelle lassen aus, was der Import committen muss.",
+		"Ändere die .gitignore der Quelle oder importiere den Stack als eigene Quelle."},
+	control.StackImportSource: {
+		"The source cannot take a commit now, for example because its remote cannot be fetched or an operation of Git is open in it.",
+		"Make the source ready first: finish the open operation, or bring it up to date, then read the preview again.",
+		"Die Quelle kann jetzt keinen Commit aufnehmen, zum Beispiel weil sich ihr Remote nicht abrufen lässt oder in ihr ein Git-Vorgang offen ist.",
+		"Mache die Quelle zuerst bereit: Schließe den offenen Vorgang ab oder bringe sie auf den neuesten Stand, und lies die Vorschau dann erneut."},
 	stackimport.BlockUnreadable: {
 		"qhost cannot read the stack of the archive well enough to tell what it does.",
 		"Repair the stack on the old host and export it again.",
@@ -75,7 +130,7 @@ var importIssueTexts = map[string][4]string{
 // importDetailCodes are the blocks whose service words say something particular, which the preview shows besides its own.
 var importDetailCodes = map[string]bool{
 	control.StackImportNameTaken: true, control.StackImportFolder: true, stackimport.BlockUnreadable: true,
-	stackimport.BlockProjectName: true, stackimport.BlockVolumeName: true, stackimport.BlockSpace: true,
+	stackimport.BlockProjectName: true, control.MoveProjectName: true, control.StackImportSource: true, control.MoveSourceUnreadable: true, control.MoveAbsoluteBind: true, stackimport.BlockVolumeName: true, stackimport.BlockSpace: true,
 }
 
 // importImageStates are the words of the state of an image.

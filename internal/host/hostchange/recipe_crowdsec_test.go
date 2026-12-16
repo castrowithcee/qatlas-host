@@ -12,10 +12,12 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
@@ -353,5 +355,28 @@ func TestCrowdSecReaderStepsTakeTheirFixedCommandOnly(t *testing.T) {
 	}
 	if len(w.bouncers) != 0 || len(w.vault.values) != 0 {
 		t.Fatal("a step with other arguments changed something")
+	}
+}
+
+// The bouncer gets its key from the cscli of the package crowdsec, and one transaction of rpm may install it first.
+func TestCrowdSecIsInstalledBeforeItsBouncerOnTheRHELFamily(t *testing.T) {
+	rec := recipe.Recipe{Name: "demo-tool", Steps: []recipe.Step{recipe.Package{Names: []string{"demo-first", "demo-second"}, RPMOrdered: true}}}
+	for osRelease, want := range map[string]int{"ID=rocky\nVERSION_ID=\"9.4\"\n": 2, "ID=debian\n": 1} {
+		a := recipeActions{env: pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte(osRelease)}},
+			Run: func(context.Context, string, ...string) ([]byte, error) { return nil, nil }}}
+		install, err := a.pkgInstallPart(rec.Steps[0].(recipe.Package), &recipeRun{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		again, err := a.inversePart(recipePartState{Kind: partPkgRemove, State: fmt.Appendf(nil, `{"names":["demo-first","demo-second"],"ordered":%t}`, want == 2)})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for name, p := range map[string]Plan{"install": install.plan, "undo of a removal": again} {
+			lines := strings.Split(commandLines(p), "\n")
+			if len(lines) != want || !strings.Contains(lines[0], "demo-first") || !strings.Contains(lines[want-1], "demo-second") {
+				t.Errorf("%s on %q: %q", name, osRelease, lines)
+			}
+		}
 	}
 }

@@ -49,6 +49,8 @@ type backupDraft struct {
 	key                string
 	// found is the backup that is taken over; nil for a new target.
 	found *backupforeign.Finding
+	// existing says the repository exists and its key is asked for.
+	existing bool
 }
 
 // backupChoice is how a choice of the first form maps to a target: its kind and login, the fields that are settings
@@ -88,7 +90,7 @@ func backupToolField() kittui.FormField {
 }
 
 func (m *Model) backupTargetForm() *settingsForm {
-	f := m.newSettingsForm(formBackupTarget, textTitleBkTarget, append(backupNameKindFields(), backupToolField()))
+	f := m.newSettingsForm(formBackupTarget, textTitleBkTarget, append(backupNameKindFields(), backupToolField(), backupRepoField()))
 	if f != nil {
 		f.form.SetLead(textLeadBkTarget)
 	}
@@ -142,6 +144,8 @@ func (m *Model) submitBackupForm(f *settingsForm, v map[kittui.FieldID]kittui.Fo
 		return m.submitBackupTarget(f, v)
 	case formBackupAdoptKey:
 		return m.submitBackupAdoptKey(f, v)
+	case formBackupAttachKey:
+		return m.submitBackupAttachKey(f, v)
 	case formBackupAccess:
 		return m.submitBackupAccess(f, v)
 	case formBackupEnable:
@@ -177,7 +181,8 @@ func (m *Model) submitBackupTarget(f *settingsForm, v map[kittui.FieldID]kittui.
 	case backuptarget.Tool(tool) == backuptarget.ToolBorg && !borgKinds[backupChoices[string(v["kind"].Choice)].kind]:
 		f.problems(m.borgKindProblem(f.kind))
 	default:
-		return m.openForm(m.backupAccessForm(backupDraft{name: name, choice: string(v["kind"].Choice), tool: tool, found: found}))
+		return m.openForm(m.backupAccessForm(backupDraft{name: name, choice: string(v["kind"].Choice), tool: tool, found: found,
+			existing: v["repository"].Choice == bkRepoExisting}))
 	}
 	return nil
 }
@@ -199,7 +204,8 @@ func backupSettings(tool string, c backupChoice, text func(string) string) []str
 	return settings
 }
 
-// submitBackupAccess checks the target and its access as the action will, then makes the key and shows it.
+// submitBackupAccess checks the target and its access as the action will, then makes the key and shows it, or asks for
+// the key of a repository that exists.
 func (m *Model) submitBackupAccess(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	d := *f.bk
 	c := backupChoices[d.choice]
@@ -227,15 +233,18 @@ func (m *Model) submitBackupAccess(f *settingsForm, v map[kittui.FieldID]kittui.
 		SecretKey: v["secret_key"].Text}
 	content, err := backuptarget.AccessContent(target, d.access)
 	clear(content)
-	if err == nil && d.found == nil {
+	if err == nil && d.found == nil && !d.existing {
 		d.key, err = newBackupKey()
 	}
 	if err != nil {
 		f.problem(err.Error(), m.text.Lookup(textFormFix))
 		return nil
 	}
-	if d.found != nil {
+	switch {
+	case d.found != nil:
 		return m.openForm(m.backupAdoptKeyForm(d))
+	case d.existing:
+		return m.openForm(m.backupAttachKeyForm(d))
 	}
 	return m.openForm(m.backupKeyForm(d))
 }

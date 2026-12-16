@@ -83,7 +83,8 @@ func (r Recipe) For(backend string) Recipe {
 	r.Steps = slices.Clone(r.Steps)
 	for i, s := range r.Steps {
 		if p, ok := s.(Package); ok && len(p.RPMNames) > 0 {
-			r.Steps[i] = Package{Names: p.RPMNames}
+			p.Names, p.RPMNames = p.RPMNames, nil
+			r.Steps[i] = p
 		}
 	}
 	return r

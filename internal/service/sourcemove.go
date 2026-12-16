@@ -229,25 +229,35 @@ func (m *mover) checkProject(ctx context.Context, v verdict) error {
 			"Change the mount to a relative path such as ./data in the compose file yourself; qhost never rewrites compose files.", mapAll(abs, maskControl)...)
 	}
 
+	m.checkSecretKeys(SecretLikeKeys(st.Env))
+	return m.checkStack(ctx, st, v, text)
+}
+
+// SecretLikeKeys are the secret-like keys of a .env that have a value, sorted.
+func SecretLikeKeys(env map[string]string) []string {
 	var keys []string
-	for k, v := range st.Env {
+	for k, v := range env {
 		if stacks.SecretLikeKey(k) && strings.TrimSpace(v) != "" {
 			keys = append(keys, k)
 		}
 	}
 	sort.Strings(keys)
-	if len(keys) > 0 {
-		keys = mapAll(keys, maskControl)
-		if m.src.conf.Kind == control.SourceKindRemote {
-			m.block(control.MoveSecretsInEnv, "the source has a remote, and .env would be committed and pushed with values of secret-like keys",
-				"Move these keys from .env to secrets.env by hand, which is never versioned, then run the preview again.", keys...)
-		} else {
-			m.warn(control.MoveSecretsInEnv, "the source is local: .env is committed with values of secret-like keys, and a remote can be given to the source only after they are moved",
-				"Move these keys from .env to secrets.env by hand if the source is to get a remote.", keys...)
-		}
-	}
+	return keys
+}
 
-	return m.checkStack(ctx, st, v, text)
+// checkSecretKeys blocks a .env with the secret-like keys when the source would push it, and warns of it otherwise.
+func (m *mover) checkSecretKeys(keys []string) {
+	if len(keys) == 0 {
+		return
+	}
+	keys = mapAll(keys, maskControl)
+	if m.src.conf.Kind == control.SourceKindRemote {
+		m.block(control.MoveSecretsInEnv, "the source has a remote, and .env would be committed and pushed with values of secret-like keys",
+			"Move these keys from .env to secrets.env by hand, which is never versioned, then run the preview again.", keys...)
+		return
+	}
+	m.warn(control.MoveSecretsInEnv, "the source is local: .env is committed with values of secret-like keys, and a remote can be given to the source only after they are moved",
+		"Move these keys from .env to secrets.env by hand if the source is to get a remote.", keys...)
 }
 
 // checkNameTaken blocks a stack name that a stack of any source of this service has already.

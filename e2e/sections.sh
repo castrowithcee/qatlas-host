@@ -216,6 +216,7 @@ epel
 tailscale
 docker
 fail2ban
+crowdsec
 '
 
 # scenario_sections prints the names of all sections.

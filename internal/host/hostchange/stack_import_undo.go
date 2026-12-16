@@ -17,8 +17,14 @@ func (x *importRun) undo(cause error) error {
 	_, _ = fmt.Fprintln(x.progress, "The import failed; taking everything back ...")
 	ctx, cancel := context.WithTimeout(context.Background(), stackDataTimeout)
 	defer cancel()
+	clear := x.clearFolder
+	if x.r.Into != "" {
+		x.asked = x.taken() && x.asked
+		clear = x.removeFolder
+	}
 	if x.asked {
-		if err := stackImport.Remove(ctx, x.r.Folder, x.parts.Stack, x.clearFolder); err != nil {
+		var err error
+		if x.revert, err = stackImport.Remove(ctx, x.r, x.parts.Stack, clear); err != nil {
 			// The stack may still run on the folder and the volumes, so neither goes.
 			return x.stuck(cause, err)
 		}
@@ -33,7 +39,9 @@ func (x *importRun) undo(cause error) error {
 	if x.access != (StackImportAccess{}) {
 		keep(stackImport.Revoke(ctx, x.r.Folder, x.access), "the access of the deploy service to the folder", "'sudo qhost doctor' names what is missing")
 	}
-	if x.folder != nil {
+	if x.r.Into != "" {
+		keep(os.RemoveAll(x.withdrawn()), "the hidden folder "+x.withdrawn(), "delete it with 'sudo rm -r "+x.withdrawn()+"'")
+	} else if x.folder != nil {
 		keep(x.removeFolder(), "the folder "+x.r.Folder, "look at what is in it, then delete it with 'sudo rm -r "+x.r.Folder+"'")
 	}
 	for _, dir := range slices.Backward(x.parents) {
@@ -58,6 +66,7 @@ func (x *importRun) undo(cause error) error {
 	if len(left) > 0 {
 		text = "the import was taken back, but this is left: " + strings.Join(left, "; ") + ". The archive is unchanged"
 	}
+	text += x.reverted()
 	if len(notes) > 0 {
 		text += ". Note: " + strings.Join(notes, "; ")
 	}
@@ -66,6 +75,9 @@ func (x *importRun) undo(cause error) error {
 
 // stuck is the error of an import whose stack the deploy service did not let go.
 func (x *importRun) stuck(cause, err error) error {
+	if x.r.Into != "" {
+		return x.stuckInto(cause, err)
+	}
 	todo := []string{"'sudo qhost stack remove " + x.parts.Stack + "'", "'sudo qhost source remove " + x.r.Folder + "'", "'sudo rm -r " + x.r.Folder + "'"}
 	for _, v := range x.volumes {
 		todo = append(todo, "'sudo docker volume rm "+v+"' if it is still there")

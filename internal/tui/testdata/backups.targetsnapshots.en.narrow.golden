@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:00  v1.2.3  [esc] back
+  Overview Host Security[Backups]Monitoring Software Network Deployment Platform
+   Targets  (Regular backup)                                                    
+────────────────────────────────────────────────────────────────────────────────
+            [ s restore stack ] [ F restore files ] [ b browse ] [ E switch on ]
+╭─ Regular backup ─────────────────────────────────────────────── switched on ─╮
+│ Target: disk (restic)                                                        │
+│ Time: sun 01:00 UTC (the backup place of the schedule)                       │
+│ Last run: ended well at 2026-03-04 01:00, took 12m34s, read 48.0 GiB, 312.0  │
+│ MiB of it new data                                                           │
+│ Weekly check: ended well at 2026-03-03 06:00, took 1m35s. It read 5% of the  │
+│ data and restored 5 of 5 random files intact.                                │
+╰──────────────────────────────────────────────────────────────────────────────╯
+                                                                                
+  Snapshots in the repository of the target disk, read at 2026-03-04 12:00.     
+  Reloading the page shows those of the regular backup again.                   
+  The repository also holds snapshots of other hosts: db. Each host removes and 
+  checks only its own. Let the hosts save at different times, or one can make   
+  SNAPSHOT  HOST  TIME              SIZE     NEW DATA                           
+  ───────────────────────────────────────────────────                           
+> 89abcdef  db    2026-03-03 01:00  4.0 KiB  512 B                              
+  01234567  web   2026-03-02 01:00  -        -                                  
+                                                                                
+X export  I import file  D switch off  R reload  q quit  ? help  k actions      
