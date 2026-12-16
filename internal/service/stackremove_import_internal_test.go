@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/compose"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 // An import is taken back completely: a stack at the root of its own local source that never ran, with volumes that
@@ -71,6 +72,44 @@ func (r *removeRig) importGone() {
 		}
 	}
 	r.wantGone(r.state("restore/shop"), r.state("removals/shop.json"), filepath.Join(r.dir, ".qatlas/qhost/shop.yaml"))
+}
+
+// The import joins a service to the network with the proxy before the first run, which makes the network.
+func TestRemoveTakesBackTheJoinOfAnImport(t *testing.T) {
+	const compose = "services:\n  web:\n    image: registry.example.test/app:1.0.0\n"
+	for name, folder := range map[string]string{"a source of its own": stacks.RootFolder, "a source that exists": "shop"} {
+		for _, network := range []bool{false, true} {
+			files := map[string]string{"compose.yaml": "name: shop\n" + compose}
+			if folder == "shop" {
+				files = map[string]string{"shop/compose.yaml": compose, "blog/compose.yaml": compose}
+			}
+			r := newRemoveRig(t, kindLocal, files)
+			if err := r.eng.sources()[0].eng.MarkStopped([]string{"shop"}, true); err != nil {
+				t.Fatal(err)
+			}
+			st, err := r.eng.LoadStack(r.ctx, "shop")
+			if err != nil || st.Folder != folder {
+				t.Fatalf("%s: %+v, %v", name, st, err)
+			}
+			if err := r.joins.Set(st, "web"); err != nil {
+				t.Fatal(err)
+			}
+			r.docker.proxy = network
+			plan, err := r.handlePlan(r.ctx, json.RawMessage(`{"stack":"shop","imported":true}`))
+			if err != nil || plan.(control.StackRemovePlan).ProxyNetwork != "qhost-proxy-shop" {
+				t.Fatalf("%s: plan = %+v, %v", name, plan, err)
+			}
+			raw, _ := json.Marshal(control.StackRemoveArgs{Stack: "shop", Confirm: "shop", Finish: true, Imported: true, Fingerprint: plan.(control.StackRemovePlan).Fingerprint})
+			res, err := r.handleRemove(r.ctx, raw)
+			if err != nil || !res.(*control.StackRemoveResult).Complete {
+				t.Fatalf("%s: remove = %+v, %v", name, res, err)
+			}
+			r.wantGone(r.joins.Path(st))
+			if r.docker.proxy {
+				t.Errorf("%s: the network with the proxy is left", name)
+			}
+		}
+	}
 }
 
 func TestRemoveIgnoresTheMarkOfAnImportOnceTheStackRan(t *testing.T) {

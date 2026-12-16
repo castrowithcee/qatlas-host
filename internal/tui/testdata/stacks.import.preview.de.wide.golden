@@ -37,4 +37,4 @@
     postgres db: wird in die Datenbank geladen                                                                          
     mysql: wird nicht geladen, qhost cannot load it into a database                                                     
                                                                                                                         
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen                                          ↑/↓ Scrollen  35/44
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen                                          ↑/↓ Scrollen  35/48

@@ -9,6 +9,11 @@ import (
 
 func portsOf(t *testing.T, entries string) ([]HostPort, bool) {
 	t.Helper()
+	return PublishedHostPorts(stackWithPorts(t, entries))
+}
+
+func stackWithPorts(t *testing.T, entries string) Stack {
+	t.Helper()
 	root := t.TempDir()
 	dir := filepath.Join(root, "web")
 	if err := os.Mkdir(dir, 0o755); err != nil {
@@ -23,7 +28,19 @@ func portsOf(t *testing.T, entries string) ([]HostPort, bool) {
 	if err != nil || len(list) != 1 || list[0].Err != nil {
 		t.Fatalf("load = %+v, %v", list, err)
 	}
-	return PublishedHostPorts(list[0])
+	return list[0]
+}
+
+func TestHostBindingsNameTheServiceAndTheAddress(t *testing.T) {
+	st := stackWithPorts(t, "      - \"127.0.0.1:9000:9000\"\n      - \"${WEB_PORT}:80\"\n  debug:\n    image: x\n    profiles: [debug]\n    ports: [\"[::1]:9001-9002:1-2/udp\"]\n")
+	want := []HostBinding{{HostPort{8080, 8080, "tcp"}, "app", "", false}, {HostPort{9000, 9000, "tcp"}, "app", "127.0.0.1", false}, {HostPort{9001, 9002, "udp"}, "debug", "[::1]", true}}
+	if got, complete := HostBindings(st); !complete || !slices.Equal(got, want) {
+		t.Errorf("bindings = %+v, complete %v", got, complete)
+	}
+	st.Env["COMPOSE_PROFILES"] = "debug"
+	if got, _ := HostBindings(st); got[2].Profiled {
+		t.Error("a profile that .env turns on does not count")
+	}
 }
 
 func TestPublishedHostPorts(t *testing.T) {

@@ -1,0 +1,60 @@
+◆ qhost                                           v1.2.3
+  ‹+4 Monitoring Software Network[Deployment]Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
+────────────────────────────────────────────────────────
+    amd64.                                              
+    The stack stood still while it was exported.        
+    SHA-256 of the file:                                
+    abababababababababababababababababababababababababab
+    abababababab                                        
+                                                        
+  WARNING: What the stack may do on this host           
+    Anyone can make an archive. Read every line before  
+    you confirm.                                        
+    Nothing beyond a plain container was found.         
+                                                        
+  Data                                                  
+    12.0 MiB in all                                     
+    Folder data                                         
+                                                        
+  Routes and ports of the old host (7)                  
+    They are set up once the stack runs. If one fails,  
+    the import stands, and the result names it with the 
+    command.                                            
+    Route a.example.org to the service web: is set up   
+      The domain has no DNS record. The certificate     
+      succeeds only once one points to this host. qhost 
+      sets no DNS records.                              
+    Route b.example.org to the service web: CONFLICT, is
+    not set up                                          
+      The domain has another route on this host.        
+      Detail: it leads to port 9000 of the host         
+      To do: Remove that route or give it another       
+      domain, then add this one.                        
+      By hand: sudo qhost route add b.example.org ...   
+    Route c.example.org to the service web: cannot be   
+    set up                                              
+      This host has no reverse proxy of qhost.          
+      To do: Install one with 'sudo qhost software      
+      install traefik' or 'sudo qhost software install  
+      caddy', before the import or after it, then add   
+      the route.                                        
+      By hand: sudo qhost route add c.example.org ...   
+    Route d.example.org to the service web: there       
+    already                                             
+      This host has the same route already.             
+      To do: If the domain does not reach the stack,    
+      remove the route and add it again.                
+    Route e.example.org to the service web: cannot be   
+    set up                                              
+      why                                               
+      To do: fix                                        
+    Port 8080 of web, reason "demo site": not checked   
+    yet                                                 
+      The ports the firewall has open cannot be read.   
+      The import looks again as root before it opens the
+      port.                                             
+      Detail: permission denied                         
+    Port 9090 of web: stays closed                      
+      The firewall of the old host did not have it open.
+y yes, do it  n/esc/enter cancel  ? help  k actions     

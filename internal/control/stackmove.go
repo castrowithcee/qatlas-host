@@ -61,10 +61,13 @@ type StackMoveIssue struct {
 	Items     []string `json:"items,omitempty"`
 }
 
-// StackMoveRoute is a route of the reverse proxy that leads to a service of the stack.
+// StackMoveRoute is a route of the reverse proxy that leads to the port Port of a service of the stack, with the kind of
+// its certificate.
 type StackMoveRoute struct {
 	Domain  string `json:"domain"`
 	Service string `json:"service"`
+	Port    int    `json:"port,omitempty"`
+	Cert    string `json:"cert,omitempty"`
 }
 
 // StackMovePort is a host port the stack publishes to every address. Open says the firewall lets everyone reach

@@ -125,6 +125,11 @@ var importIssueTexts = map[string][4]string{
 		"Free space on the disk, or name a folder on another one.",
 		"Es ist nicht genug Platz für die Daten des Archivs frei: Der Import nimmt höchstens die Hälfte des freien Platzes eines Datenträgers.",
 		"Schaffe Platz auf dem Datenträger oder nenne einen Ordner auf einem anderen."},
+	stackimport.BlockPortTaken: {
+		"A port that the stack publishes is taken on this host already, so the stack could not start.",
+		"Stop what uses the port, or change the port on the old host and export the stack again.",
+		"Ein Port, den der Stack veröffentlicht, ist auf diesem Host schon belegt, darum könnte der Stack nicht starten.",
+		"Beende, was den Port benutzt, oder ändere den Port auf dem alten Host und exportiere den Stack erneut."},
 }
 
 // importDetailCodes are the blocks whose service words say something particular, which the preview shows besides its own.

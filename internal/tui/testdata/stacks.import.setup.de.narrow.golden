@@ -1,0 +1,60 @@
+◆ qhost                                           v1.2.3
+  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+────────────────────────────────────────────────────────
+    abababababababababababababababababababababababababab
+    abababababab                                        
+                                                        
+  WARNUNG: Was der Stack auf diesem Host darf           
+    Jeder kann ein Archiv erzeugen. Lies jede Zeile,    
+    bevor du bestätigst.                                
+    Es wurde nichts gefunden, was über einen einfachen  
+    Container hinausgeht.                               
+                                                        
+  Daten                                                 
+    12.0 MiB insgesamt                                  
+    Ordner data                                         
+                                                        
+  Routen und Ports des alten Hosts (7)                  
+    Sie werden eingerichtet, sobald der Stack läuft.    
+    Scheitert etwas davon, bleibt der Import bestehen,  
+    und das Ergebnis nennt es mit dem Befehl.           
+    Route a.example.org zum Dienst web: wird            
+    eingerichtet                                        
+      Die Domain hat keinen DNS-Eintrag. Das Zertifikat 
+      gelingt erst, wenn einer auf diesen Host zeigt.   
+      qhost setzt keine DNS-Einträge.                   
+    Route b.example.org zum Dienst web: KONFLIKT, wird  
+    nicht eingerichtet                                  
+      Die Domain hat auf diesem Host schon eine andere  
+      Route.                                            
+      Einzelheit: it leads to port 9000 of the host     
+      Zu tun: Entferne diese Route oder gib ihr eine    
+      andere Domain, dann füge die neue hinzu.          
+      Von Hand: sudo qhost route add b.example.org ...  
+    Route c.example.org zum Dienst web: nicht           
+    einrichtbar                                         
+      Dieser Host hat keinen Reverse Proxy von qhost.   
+      Zu tun: Installiere einen mit 'sudo qhost software
+      install traefik' oder 'sudo qhost software install
+      caddy', vor dem Import oder danach, dann füge die 
+      Route hinzu.                                      
+      Von Hand: sudo qhost route add c.example.org ...  
+    Route d.example.org zum Dienst web: schon vorhanden 
+      Dieser Host hat dieselbe Route schon.             
+      Zu tun: Führt die Domain nicht zum Stack, entferne
+      die Route und füge sie neu hinzu.                 
+    Route e.example.org zum Dienst web: nicht           
+    einrichtbar                                         
+      why                                               
+      Zu tun: fix                                       
+    Port 8080 von web, Begründung „demo site“: noch     
+    nicht geprüft                                       
+      Die offenen Ports der Firewall lassen sich nicht  
+      lesen. Der Import sieht als root noch einmal nach,
+      bevor er den Port öffnet.                         
+      Einzelheit: permission denied                     
+    Port 9090 von web: bleibt geschlossen               
+      Die Firewall des alten Hosts hatte ihn nicht      
+      offen.                                            
+y ja, ausfü…  n/esc/enter abbrechen  ? Hilfe  k Aktionen

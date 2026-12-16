@@ -37,4 +37,4 @@
     !! web bindet /var/run/docker.sock ein, das den     
     Socket der Container-Engine erreicht (volle         
     Kontrolle über diesen Host)                         
-n/esc/enter schließen  ? Hilfe  k Aktionen         35/66
+n/esc/enter schließen  ? Hilfe  k Aktionen         35/74
