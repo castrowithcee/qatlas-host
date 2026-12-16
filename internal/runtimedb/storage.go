@@ -44,7 +44,7 @@ func (s *Store) Size() (int64, error) {
 
 // Oldest is the time of the oldest stored row of any table; ok is false for an empty database.
 func (s *Store) Oldest(ctx context.Context) (t time.Time, ok bool, err error) {
-	for _, tab := range s.tables {
+	for _, tab := range s.retentions() {
 		var ts sql.NullInt64
 		if err := s.db.QueryRowContext(ctx, "SELECT MIN("+tab.TimeColumn+") FROM "+tab.Name).Scan(&ts); err != nil {
 			return time.Time{}, false, err

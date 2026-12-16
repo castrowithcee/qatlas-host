@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/appnet"
 	"github.com/castrowithcee/qatlas-host/internal/backup"
 	"github.com/castrowithcee/qatlas-host/internal/compose"
+	"github.com/castrowithcee/qatlas-host/internal/containermetrics"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/dbdump"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
@@ -38,15 +39,17 @@ type backupPurger interface{ Purge(stack string) error }
 
 // removeService answers stack.remove.plan and stack.remove.
 type removeService struct {
-	eng      *sourceSet
-	engine   projectRemover
-	docker   Docker
-	joins    *appnet.Store
-	records  removalRecords
-	dumps    dbdump.Store
-	dumping  *sync.Mutex
-	backups  Backups
-	grants   *grants.Store
+	eng     *sourceSet
+	engine  projectRemover
+	docker  Docker
+	joins   *appnet.Store
+	records removalRecords
+	dumps   dbdump.Store
+	dumping *sync.Mutex
+	backups Backups
+	grants  *grants.Store
+	// metrics is the history of the containers; nil without a runtime database.
+	metrics  *containermetrics.Store
 	secrets  *secretBook
 	rootless bool
 	log      *slog.Logger
@@ -58,10 +61,10 @@ type removeService struct {
 	networkWait, networkPoll time.Duration
 }
 
-func registerRemoveCommands(r *control.Registry, eng *sourceSet, cfg Config, c *containerService, g *grants.Store) error {
+func registerRemoveCommands(r *control.Registry, eng *sourceSet, cfg Config, c *containerService, g *grants.Store, metrics *containermetrics.Store) error {
 	s := &removeService{
 		eng: eng, docker: c.docker, joins: appnet.Open(cfg.StateDir), records: removalRecords{cfg.StateDir},
-		dumps: c.dumps.store, dumping: &c.dumps.running, backups: cfg.Backups, grants: g, secrets: c.secrets,
+		dumps: c.dumps.store, dumping: &c.dumps.running, backups: cfg.Backups, grants: g, metrics: metrics, secrets: c.secrets,
 		rootless: rootlessEngine(cfg.Engine), log: c.log, now: c.now, mounts: mountPoints,
 		networkWait: 3 * time.Minute, networkPoll: 3 * time.Second,
 	}

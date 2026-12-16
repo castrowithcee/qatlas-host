@@ -16,6 +16,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/backup"
 	"github.com/castrowithcee/qatlas-host/internal/changelog"
+	"github.com/castrowithcee/qatlas-host/internal/containermetrics"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploylog"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
@@ -45,6 +46,7 @@ var storagePlainFiles = []struct{ key, name string }{
 	{"window.json", "Maintenance window"},
 	{"sizes.json", "Stack sizes"},
 	{notifier.FollowFile, "Following the host channels"},
+	{containermetrics.SettingsFile, "Container metrics settings"},
 }
 
 // storageService answers the storage commands for the stores of one instance.
@@ -63,21 +65,32 @@ type storageService struct {
 // without a state directory has neither. A database that cannot be read or is of a newer format never stops the
 // service: the log names it, the doctor reports it, and the instance runs without it. The returned function
 // closes the database.
-func registerStorage(r *control.Registry, cfg Config, eng *sourceSet, logs *logStore, now func() time.Time, log *slog.Logger) (func(), error) {
+func registerStorage(r *control.Registry, cfg Config, eng *sourceSet, logs *logStore, now func() time.Time, log *slog.Logger) (*metricsParts, func(), error) {
 	closeDB := func() {}
+	parts := &metricsParts{}
 	if cfg.StateDir == "" {
-		return closeDB, nil // a service without a state directory keeps nothing
+		return parts, closeDB, nil // a service without a state directory keeps nothing
 	}
+	parts.file = containermetrics.NewSettings(cfg.StateDir)
 	s := &storageService{stateDir: cfg.StateDir, sources: eng, logs: logs, backups: cfg.Backups, now: now}
 	if db, err := runtimedb.Open(runtimedb.Path(cfg.StateDir)); err != nil {
 		log.Warn("the runtime database is not used", "file", runtimedb.Path(cfg.StateDir), "error", err)
 	} else {
 		s.runtime, closeDB = db, func() { _ = db.Close() }
+		parts.db, parts.store = db, containermetrics.New(db)
+		if err := parts.file.Apply(db); err != nil {
+			log.Warn("the settings file of the container metrics cannot be used; the hourly values are kept for the longest time",
+				"file", parts.file.Path(), "error", printable(err.Error()))
+		}
+		// After a long stop the readings of the last hour are older than their retention, so it is closed first.
+		if err := parts.store.Compact(context.Background(), now()); err != nil {
+			log.Warn("the hours of the container metrics cannot be closed", "error", err)
+		}
 		if err := db.Prune(context.Background(), now()); err != nil {
 			log.Warn("the retention of the runtime database was not applied", "error", err)
 		}
 	}
-	return closeDB, registerStorageCommands(r, s)
+	return parts, closeDB, errors.Join(registerStorageCommands(r, s), registerContainerMetricsCommands(r, &metricsSettings{file: parts.file, db: parts.db, now: now}))
 }
 
 // registerStorageCommands registers storage and storage.cleanup. The cleanup is a change, so it needs root.

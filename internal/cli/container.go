@@ -29,9 +29,10 @@ func newContainerCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"show and logs change nothing; start, stop and restart act on one container after a question. list, show and logs need no sudo for\n" +
 			"an administrator in the group qhost; start, stop and restart need sudo, except a restart that a\n" +
 			"grant for container.restart covers (see 'qhost help grants'). Every container shows the Docker engine it\n" +
-			"runs in. See 'qhost help containers'.",
+			"runs in. metrics-settings sets how long the history of the container resources is kept. See 'qhost help containers'.",
 	}
-	group.AddCommand(newContainerList(program, state), newContainerShow(program, state), newContainerLogs(program, state))
+	group.AddCommand(newContainerList(program, state), newContainerShow(program, state), newContainerLogs(program, state),
+		newContainerMetricsSettingsCommand(program, state))
 	for _, verb := range []string{"start", "stop", "restart"} {
 		group.AddCommand(newContainerAction(program, state, verb))
 	}
