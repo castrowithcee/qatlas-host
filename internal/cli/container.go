@@ -45,7 +45,9 @@ func newContainerList(program *cobracli.Program, state *notRunning) *cobra.Comma
 		Use:   "list [--metrics]",
 		Short: "List all containers of the host, grouped into own stacks, foreign projects and single containers",
 		Long: "list shows each group with its kind, name, state, uptime and restart count, and below a stack or project\n" +
-			"its containers with their images. The state is the worst of the group: unhealthy, restarting, stopped,\n" +
+			"its containers with their images. restarts is the count of the container engine, which counts only its own\n" +
+			"restarts by the restart policy; qhost_restarts are the restarts qhost made in the last 7 days to repair a\n" +
+			"failure, or - when they are not known. The state is the worst of the group: unhealthy, restarting, stopped,\n" +
 			"starting, running or ok. ok is a running container whose health check passes, running one without a\n" +
 			"health check, so a group is ok only when all its containers are. A foreign project shows its working directory and compose files; a foreign project that\n" +
 			"has the name of a stack of this host but was started from another folder is marked as a conflict.\n\n" +
@@ -222,7 +224,7 @@ func encodeContainerList(w io.Writer, format output.Format, res containerListing
 		}
 		return output.Encode(w, format, output.Object{Fields: fields})
 	}
-	columns := []string{"kind", "engine", "name", "state", "uptime", "restarts", "image"}
+	columns := []string{"kind", "engine", "name", "state", "uptime", "restarts", "qhost_restarts", "image"}
 	if metrics {
 		columns = append(columns, "cpu", "memory")
 	}
@@ -234,7 +236,7 @@ func encodeContainerList(w io.Writer, format output.Format, res containerListing
 			name += " (conflict)"
 		}
 		row := output.Row{"kind": g.Kind, "engine": g.Engine, "name": name, "state": g.State, "uptime": uptimeText(g.UptimeSeconds),
-			"restarts": int64(g.Restarts), "details": groupDetails(g)}
+			"restarts": int64(g.Restarts), "qhost_restarts": control.CountText(g.QhostRestarts), "details": groupDetails(g)}
 		metricsCells(row, g.Metrics)
 		if g.Kind == control.ContainerKindSingle && len(g.Containers) == 1 {
 			row["image"] = g.Containers[0].Image
@@ -247,7 +249,7 @@ func encodeContainerList(w io.Writer, format output.Format, res containerListing
 		rows = append(rows, row)
 		for _, ct := range g.Containers {
 			cr := output.Row{"name": "  " + ct.Name, "state": ct.State, "uptime": uptimeText(ct.UptimeSeconds),
-				"restarts": int64(ct.Restarts), "image": ct.Image}
+				"restarts": int64(ct.Restarts), "qhost_restarts": control.CountText(ct.QhostRestarts), "image": ct.Image}
 			if ct.Health != "" {
 				cr["details"] = "health " + ct.Health
 			}
@@ -322,6 +324,7 @@ func encodeContainerDetail(w io.Writer, format output.Format, d control.Containe
 			{Name: "image", Value: d.Image}, {Name: "state", Value: d.State}, {Name: "engine_state", Value: d.EngineState},
 			{Name: "health", Value: d.Health}, {Name: "health_check", Value: structured(format, d.HealthCheck)},
 			{Name: "uptime_seconds", Value: d.UptimeSeconds}, {Name: "restarts", Value: d.Restarts},
+			{Name: "qhost_restarts", Value: structured(format, d.QhostRestarts)},
 			{Name: "metrics", Value: structured(format, d.Metrics)},
 			{Name: "ports", Value: structured(format, d.Ports)}, {Name: "mounts", Value: structured(format, d.Mounts)}, {Name: "networks", Value: structured(format, d.Networks)},
 			{Name: "labels", Value: d.Labels}, {Name: "env_names", Value: d.EnvNames},
@@ -361,7 +364,7 @@ func encodeContainerDetail(w io.Writer, format output.Format, d control.Containe
 		{Name: "name", Value: d.Name}, {Name: "id", Value: d.ID}, {Name: "engine", Value: d.Engine}, {Name: "kind", Value: d.Kind},
 		{Name: "project", Value: d.Project}, {Name: "conflict", Value: d.Conflict},
 		{Name: "image", Value: d.Image}, {Name: "state", Value: d.State}, {Name: "engine_state", Value: d.EngineState},
-		{Name: "health", Value: d.Health}, {Name: "uptime", Value: uptimeText(d.UptimeSeconds)}, {Name: "restarts", Value: int64(d.Restarts)},
+		{Name: "health", Value: d.Health}, {Name: "uptime", Value: uptimeText(d.UptimeSeconds)}, {Name: "restarts", Value: int64(d.Restarts)}, {Name: "qhost_restarts", Value: control.CountText(d.QhostRestarts)},
 		{Name: "ports", Value: strings.Join(ports, ", ")}, {Name: "mounts", Value: strings.Join(mounts, ", ")},
 		{Name: "networks", Value: strings.Join(networks, ", ")}, {Name: "labels", Value: strings.Join(labels, ", ")},
 		{Name: "env_names", Value: strings.Join(d.EnvNames, ", ")},

@@ -4,7 +4,7 @@ keywords: [Details, Healthcheck, Ports, Mounts, Netzwerke, Labels, Compose-Datei
 ---
 # Container-Details
 
-Die Details zeigen einen Container: seine Gruppe, Zustand, Image, Laufzeit und Neustarts, dann die Abschnitte Healthcheck, Ports, Mounts, Netzwerke, Labels und Umgebungsvariablen. Bei einem Container eines eigenen Stacks kommt das Feld Auslastung nach dem Healthcheck. Der Bildschirm liest alle paar Sekunden neu.
+Die Details zeigen einen Container: seine Gruppe, Zustand, Image, Laufzeit, Neustarts durch die Container-Engine und Neustarts durch qhost nach einem Ausfall in den letzten 7 Tagen, dann die Abschnitte Healthcheck, Ports, Mounts, Netzwerke, Labels und Umgebungsvariablen. Bei einem Container eines eigenen Stacks kommt das Feld Auslastung nach dem Healthcheck. Der Bildschirm liest alle paar Sekunden neu.
 
 - {up}, {down}, {pageup} und {pagedown} scrollen die Seite.
 - {containerlogs} öffnet das Log dieses Containers.

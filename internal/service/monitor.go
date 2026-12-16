@@ -14,6 +14,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/failurehistory"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
@@ -80,6 +81,8 @@ type monitorConfig struct {
 	Rootless bool
 	// Diagnose reads why a container of a stack failed, with redacted and bounded text; nil for no diagnosis.
 	Diagnose func(ctx context.Context, stack string, c docker.Container) (engine.ContainerFinding, error)
+	// History keeps the failures and the restarts per container; nil without a runtime database.
+	History *failurehistory.Store
 }
 
 type restartSample struct {
@@ -112,6 +115,8 @@ type containerMonitor struct {
 	// held are the events of the evaluation in progress, see release.
 	holding bool
 	held    []heldEvent
+	// failedIn are the containers recorded for the failure of a stack, see noteFailed.
+	failedIn map[string]failedContainers
 }
 
 // repairAttempt is a repair attempt that is due. containers are the IDs to restart, none for the whole stack;
@@ -121,6 +126,7 @@ type repairAttempt struct {
 	stack           string
 	rec             engine.Repair
 	containers, all []string
+	names           []string // of the containers the attempt restarts
 	update          string
 	failure         engine.Failure
 }
@@ -142,7 +148,7 @@ func newContainerMonitor(cfg monitorConfig) *containerMonitor {
 		cfg.Hook = func(MonitorEvent) {}
 	}
 	return &containerMonitor{monitorConfig: cfg, unhealthySince: map[string]time.Time{},
-		restarts: map[string][]restartSample{}, clean: map[string]int{}, repairErr: map[string]string{}}
+		restarts: map[string][]restartSample{}, clean: map[string]int{}, repairErr: map[string]string{}, failedIn: map[string]failedContainers{}}
 }
 
 func (m *containerMonitor) streak(err error, what string) {
@@ -278,6 +284,7 @@ func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, state
 			open = &f
 		case kind != "":
 			m.clean[name] = 0
+			m.noteFailed(now, name, *st.Failure, cs, failed)
 		case st.Failure != nil:
 			m.clean[name]++
 			if m.clean[name] >= recoverPolls && m.record(name, nil, st.Services) {
@@ -297,9 +304,7 @@ func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, state
 		switch {
 		case kind != "":
 			if a, ok := m.planRepair(now, name, st.Repair, observing(st, *open), *open, kind, container, failed); ok {
-				for _, c := range cs {
-					a.all = append(a.all, c.ID)
-				}
+				a.cover(cs)
 				due = append(due, a)
 			}
 		case open == nil:
@@ -435,6 +440,7 @@ func (m *containerMonitor) attempt(ctx context.Context, a repairAttempt) {
 	}
 	made, err := m.Engine.Repair(ctx, a.stack, a.rec, restart)
 	if made {
+		m.noteRestarted(a)
 		delete(m.repairErr, a.stack)
 		for _, id := range a.all {
 			delete(m.unhealthySince, id)

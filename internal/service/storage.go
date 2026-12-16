@@ -20,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploylog"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/failurehistory"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/runtimedb"
 )
@@ -77,7 +78,7 @@ func registerStorage(r *control.Registry, cfg Config, eng *sourceSet, logs *logS
 		log.Warn("the runtime database is not used", "file", runtimedb.Path(cfg.StateDir), "error", err)
 	} else {
 		s.runtime, closeDB = db, func() { _ = db.Close() }
-		parts.db, parts.store = db, containermetrics.New(db)
+		parts.db, parts.store, parts.history = db, containermetrics.New(db), failurehistory.New(db)
 		if err := parts.file.Apply(db); err != nil {
 			log.Warn("the settings file of the container metrics cannot be used; the hourly values are kept for the longest time",
 				"file", parts.file.Path(), "error", printable(err.Error()))

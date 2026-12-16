@@ -5,11 +5,12 @@
                                                                                  [ S stop ] [ ctrl+r restart ] [ o log ]
   demo-stack-app-1                                                                                                      
                                                                                                                         
-  group     own stack demo-stack                                                                                        
-  state     ok (running)                                                                                                
-  image     example.invalid/app:1.4.2                                                                                   
-  uptime    3h2m                                                                                                        
-  restarts  0                                                                                                           
+  group                       own stack demo-stack                                                                      
+  state                       ok (running)                                                                              
+  image                       example.invalid/app:1.4.2                                                                 
+  uptime                      3h2m                                                                                      
+  restarts                    0                                                                                         
+  restarts by qhost (7 days)  0                                                                                         
                                                                                                                         
 ╭─ Health check ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ shell command: curl --fail --silent --show-error http://localhost:8080/ready --max-time 4 || exit 1                  │
@@ -36,5 +37,4 @@
 ╭─ Labels ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ com.docker.compose.project=demo-stack                                                                                │
 │ com.docker.compose.service=app                                                                                       │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc back  s start  a stack detail  m menu  R reload  q quit  ? help  k actions                         ↑/↓ scroll  34/38
+esc back  s start  a stack detail  m menu  R reload  q quit  ? help  k actions                         ↑/↓ scroll  34/39

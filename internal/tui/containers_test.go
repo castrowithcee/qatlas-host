@@ -22,6 +22,8 @@ func containersBackend() *fakeBackend {
 	app := summary("demo-stack-app-1", "example.invalid/app:1.4.2", control.ContainerOK, "running", 3*3600+120, 0)
 	db := summary("demo-stack-db-1", "example.invalid/db:16", control.ContainerUnhealthy, "running", 90, 2)
 	db.Health = "unhealthy"
+	none, two := 0, 2
+	app.QhostRestarts, db.QhostRestarts = &none, &two
 	web := summary("legacy-blog-web-1", "example.invalid/blog:2", control.ContainerOK, "running", 5*86400+3600, 0)
 	blogDB := summary("legacy-blog-db-1", "example.invalid/db:15", control.ContainerStopped, "exited", 0, 0)
 	wiki := summary("wiki-app-1", "example.invalid/wiki:1", control.ContainerRestarting, "restarting", 0, 14)

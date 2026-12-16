@@ -6,7 +6,7 @@ screens: [deployment/containers/detail]
 ---
 # Container details
 
-The detail shows one container: its group, state, image, uptime and restarts, then the sections Health check, Ports, Mounts, Networks, Labels and Environment variables. For a container of an own stack the panel Resource use comes after Health check. The screen reads again every few seconds.
+The detail shows one container: its group, state, image, uptime, restarts by the container engine and restarts by qhost after a failure in the last 7 days, then the sections Health check, Ports, Mounts, Networks, Labels and Environment variables. For a container of an own stack the panel Resource use comes after Health check. The screen reads again every few seconds.
 
 - {up}, {down}, {pageup} and {pagedown} scroll the page.
 - {containerlogs} opens the log of this container.

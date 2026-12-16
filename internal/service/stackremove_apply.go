@@ -292,13 +292,17 @@ func (r *removal) dropPromoteRefs(ctx context.Context) error {
 	return errors.Join(errs...)
 }
 
-// forgetMetrics deletes the stored container metrics of the stack. It is no part of the result: what a failure leaves
+// forgetMetrics deletes the stored container metrics and the failure history of the stack. It is no part of the result: what a failure leaves
 // behind is deleted by the retention.
 func (s *removeService) forgetMetrics(ctx context.Context, stack string) {
-	if s.metrics == nil {
-		return
+	if s.metrics != nil {
+		if err := s.metrics.Forget(ctx, stack); err != nil {
+			s.log.Warn("the container metrics of a removed stack cannot be deleted", "target", stack, "error", err.Error())
+		}
 	}
-	if err := s.metrics.Forget(ctx, stack); err != nil {
-		s.log.Warn("the container metrics of a removed stack cannot be deleted", "target", stack, "error", err.Error())
+	if s.history != nil {
+		if err := s.history.Forget(ctx, stack); err != nil {
+			s.log.Warn("the failure history of a removed stack cannot be deleted", "target", stack, "error", err.Error())
+		}
 	}
 }

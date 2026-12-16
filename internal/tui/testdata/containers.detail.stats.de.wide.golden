@@ -3,9 +3,9 @@
    Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  [ S stop ] [ ctrl+r restart ] [ o Log ]
-  Image      example.invalid/app:1.4.2                                                                                  
-  Laufzeit   3h2m                                                                                                       
-  Neustarts  0                                                                                                          
+  Laufzeit                        3h2m                                                                                  
+  Neustarts                       0                                                                                     
+  Neustarts durch qhost (7 Tage)  0                                                                                     
                                                                                                                         
 ╭─ Healthcheck ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ kein Healthcheck                                                                                                     │
@@ -37,4 +37,4 @@
 │ APP_MODE                                                                                                             │
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  s start  a Stack-Details  W Zeitraum  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen              38/38
+esc Zurück  s start  a Stack-Details  W Zeitraum  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen              39/39
