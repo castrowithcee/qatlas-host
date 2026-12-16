@@ -20,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/stackarchive"
 	"github.com/castrowithcee/qatlas-host/internal/stackimport"
+	"github.com/castrowithcee/qatlas-host/internal/tui"
 )
 
 const stackImportLong = "import runs the action stack.import as root and sets up the stack of an archive that 'qhost stack export' wrote on\n" +
@@ -184,6 +185,8 @@ func showImportPlan(c *cobra.Command, program *cobracli.Program, p stackimport.P
 	o.Fields = append([]output.Field{{Name: "can_import", Value: p.CanImport()}, {Name: "blocked", Value: p.Blocked()}}, o.Fields...)
 	return output.Encode(c.OutOrStdout(), program.Format(), o)
 }
+
+var _ tui.StackImportBackend = (*engineBackend)(nil)
 
 // StackImportPreview is the preview of 'qhost stack import' for the user of the interface, who needs the right to read
 // the file. An empty folder is /srv/<stack>. The import itself is the action stack.import.

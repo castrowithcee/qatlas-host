@@ -1,0 +1,40 @@
+◆ qhost                                                                                                           v1.2.3
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Der Stack demo-stack lässt sich noch nicht importieren.                                                               
+                                                                                                                        
+  Nichts wurde geändert. Räume aus dem Weg, was gegen den Import steht, und starte ihn dann erneut.                     
+                                                                                                                        
+    Stack demo-stack, in den neuen Ordner /srv/demo-stack                                                               
+    Archiv /home/ada/demo-stack.tar.age, 5.0 MiB, geschrieben am 2026-11-02T09:00:00Z von qhost v1.2.3 auf amd64.       
+    Der Stack stand beim Export still.                                                                                  
+    SHA-256 der Datei: abababababababababababababababababababababababababababababababab                                 
+                                                                                                                        
+  Was gegen den Import steht (2)                                                                                        
+    Einen Stack mit diesem Namen gibt es auf diesem Host schon.                                                         
+      Einzelheit: a stack named demo-stack exists                                                                       
+      Zu tun: Entferne den anderen Stack zuerst oder benenne ihn um.                                                    
+      Betrifft: demo-stack                                                                                              
+    the words of the service                                                                                            
+      Zu tun: do what it says                                                                                           
+                                                                                                                        
+  WARNUNG: Was der Stack auf diesem Host darf                                                                           
+    Jeder kann ein Archiv erzeugen. Lies jede Zeile, bevor du bestätigst.                                               
+    !! web: privileged true (volle Kontrolle über diesen Host)                                                          
+    !! web bindet /var/run/docker.sock ein, das den Socket der Container-Engine erreicht (volle Kontrolle über diesen   
+    Host)                                                                                                               
+    ! db bindet den Ordner /etc/hosts dieses Hosts ein (nur lesend)                                                     
+    ! Die Einstellung backup.command führt diesen Befehl aus: "sh" "-c" "echo hi"                                       
+    ! web: cap_add NET_ADMIN                                                                                            
+                                                                                                                        
+  Images (2)                                                                                                            
+    demo/web:1.2: schon hier                                                                                            
+    demo/db:9: NICHT für diese Architektur                                                                              
+                                                                                                                        
+  Daten                                                                                                                 
+    12.0 MiB insgesamt                                                                                                  
+    Ordner data                                                                                                         
+    Volume demo-stack_db                                                                                                
+    Volume demo-stack_cache, das noch keine Daten hatte                                                                 
+n/esc/enter schließen  ? Hilfe  k Aktionen                                                           ↑/↓ Scrollen  35/49

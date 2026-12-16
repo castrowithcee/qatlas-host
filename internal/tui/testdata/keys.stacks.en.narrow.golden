@@ -13,6 +13,15 @@
   ║ >            registries.                         ║gs
   ║   n          add                                 ║  
   ║              Creates a new item.                 ║  
+  ║   Q          import                              ║  
+  ║              Sets up a stack from the encrypted  ║  
+  ║              archive of an export on another     ║  
+  ║              host: asks for the file, its        ║  
+  ║              passphrase and the new folder,      ║  
+  ║              reads the archive and shows a       ║  
+  ║              preview of what the stack may do on ║  
+  ║              this host, then asks again. It also ║  
+  ║              works on an empty page.             ║  
   ║   tab        next field                          ║  
   ║              Moves the focus to the next part of ║  
   ║              the screen.                         ║  
@@ -31,16 +40,7 @@
   ║              Moves the stack to the newest       ║  
   ║              versions its rules allow.           ║  
   ║   a          deploy                              ║  
-  ║              Rolls out the stack from its        ║  
-  ║              repository right away.              ║  
-  ║   G          check registries                    ║  
-  ║              Looks for newer images of the stack ║  
-  ║              at the registries.                  ║  
-  ║   p          pause                               ║  
-  ║              Stops the stack from being updated  ║  
-  ║              until you lift the pause.           ║  
-  ║   P          unpause                             ║  
-  ║ 1-11 of 29                                       ║  
+  ║ 1-9 of 30                                        ║  
   ║                                                  ║  
   ║ enter run  / search  esc/k close    ↑ up  ↓ down ║  
   ╚══════════════════════════════════════════════════╝  
