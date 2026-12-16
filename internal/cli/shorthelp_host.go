@@ -42,6 +42,7 @@ Example:
 - Groups are the stacks of this host (own), other Compose projects (foreign) and containers of no project (single).
 - list, show and logs change nothing; start, stop and restart act on one container after a question.
 - list, show and logs need no sudo for an administrator in the group qhost; start, stop and restart need sudo, except a restart that a grant for container.restart covers.
+- metrics-settings sets how long the history of the container resources is kept.
 - See 'qhost help containers'.
 
 Example:
@@ -67,6 +68,15 @@ Example:
 
 Example:
   qhost container logs --stack shop --tail 50`,
+
+	"container metrics-settings": `The deploy service reads CPU, memory and processes of the running containers of its stacks every minute.
+
+- The readings of single minutes are kept for 48 hours, then one value per hour (lowest, mean, highest, 95th percentile); the hours are kept for 90 days by default.
+- --hours sets 7d to 1825d; a shorter retention deletes the surplus at once, and the running service follows without a restart.
+- set needs sudo; show needs no sudo for an administrator in the group qhost.
+
+Example:
+  qhost container metrics-settings set --hours 180d`,
 
 	"container show": `show takes the name or the ID of a container and shows its group, state, ports, mounts, networks and labels.
 

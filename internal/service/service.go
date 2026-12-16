@@ -294,7 +294,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, moves)); err != nil {
 		return err
 	}
-	closeRuntime, err := registerStorage(registry, cfg, eng, logs, grantNow, log)
+	metrics, closeRuntime, err := registerStorage(registry, cfg, eng, logs, grantNow, log)
 	if err != nil {
 		return err
 	}
@@ -320,7 +320,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	grantSvc.containerStack, upd.grants, upd.changelog.waits.now = containers.ownStack, grantSvc, grantNow
 	projects, _ := cfg.Deployer.(projectRunner)
-	if err := errors.Join(registerInspectCommands(registry, repo, dock, projects, log, hooks), registerRemoveCommands(registry, eng, cfg, containers, grantStore)); err != nil {
+	if err := errors.Join(registerInspectCommands(registry, repo, dock, projects, log, hooks), registerRemoveCommands(registry, eng, cfg, containers, grantStore, metrics.store)); err != nil {
 		return err
 	}
 	mon := newContainerMonitor(monitorConfig{
@@ -340,9 +340,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		eng.run(ctx)
 	}()
 	defer func() { <-engineDone }()
-	defer background(ctx, mon.run)()
-	defer background(ctx, cfg.Sizes.Run)()
-	defer background(ctx, win.sched.Run)()
+	sampler := metrics.sampler(dock, cfg.Clock, func() map[string]string { return repo.stackDirs(log, nil) }, log)
+	defer backgrounds(ctx, mon.run, cfg.Sizes.Run, win.sched.Run, sampler.run)()
 	if cfg.pollHook != nil {
 		cfg.pollHook(poll)
 	}

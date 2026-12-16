@@ -38,6 +38,7 @@ var overview = map[string]struct {
 	"notify-follow-allow.json (host service)": {Service: "host", Key: "notify-follow-allow.json", Dirs: []string{"notifier"}},
 	"notify-channels.json (host service)":     {Service: "host", Key: "notify-channels.json", Dirs: []string{"notifier"}},
 	"usage-history.json":                      {Service: "host", Key: "usage-history.json", Dirs: []string{"hostservice", "host/usagehistory"}},
+	"container-metrics.json":                  {Service: "deploy", Key: "container-metrics.json", Dirs: []string{"service", "containermetrics"}},
 	"metrics.db (SQLite: application_id, then the migration history)": {Service: "host", Key: "metrics.db", Dirs: []string{"hostservice"}},
 	"runtime.db (SQLite: application_id, then the migration history)": {Service: "deploy", Key: "runtime.db", Dirs: []string{"service", "runtimedb"}},
 	"security.db (SQLite: the migration history)":                     {Service: "host", Key: "security.db", Dirs: []string{"hostservice", "host/securitystore"}},

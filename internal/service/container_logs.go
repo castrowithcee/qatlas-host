@@ -31,7 +31,11 @@ type LogReader interface {
 }
 
 // engineClient adds Logs to the kit client, whose stream is a concrete type.
-type engineClient struct{ *docker.Client }
+type engineClient struct {
+	*docker.Client
+	// socket is the engine socket, for the requests the kit client has no call for.
+	socket string
+}
 
 func (c engineClient) Logs(ctx context.Context, ref string, opts docker.LogOptions) (LogReader, error) {
 	st, err := c.Client.Logs(ctx, ref, opts)
