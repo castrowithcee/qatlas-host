@@ -202,11 +202,17 @@ func moveOpenFailure(err error) error {
 	return usageFailure(err.Error(), "Use the file that 'qhost vpn hub export' wrote, unchanged.")
 }
 
-// ensureWireGuard installs the recipe wireguard first when it is missing. An unconfirmed run shows the plan and ends with
+// ensureWireGuard installs the recipe wireguard first when it is missing, unless the host cannot be the hub anyway. An unconfirmed run shows the plan and ends with
 // the missing confirmation; the caller goes on to show the next plan then.
 func ensureWireGuard(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, unconfirmed error) error {
 	if vpnEnv.wireGuardInstalled() {
 		return nil
+	}
+	if err := vpnEnv.hubFirewall(c.Context()); err != nil {
+		if refused, ok := refusedChange(c, program, hostchange.ActionVPNHubSetup, err); ok {
+			return refused
+		}
+		return err
 	}
 	if err := applyChange(c, program, secrets, wireGuardRecipe(), 0, unconfirmed); err != nil && (unconfirmed == nil || !errors.Is(err, unconfirmed)) {
 		return err
