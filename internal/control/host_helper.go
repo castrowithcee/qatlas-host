@@ -72,10 +72,12 @@ type HostBackupRun struct {
 	DumpsFailed []string `json:"dumps_failed,omitempty"`
 }
 
-// HostBackupSnapshot is one snapshot of the regular backup; Bytes and Added are 0 when restic did not report them.
+// HostBackupSnapshot is one snapshot in the repository of the regular backup; Host made it, which can be another host
+// than this one, and is empty in a list that does not name it. Bytes and Added are 0 when restic did not report them.
 type HostBackupSnapshot struct {
 	ID    string    `json:"id"`
 	Time  time.Time `json:"time"`
+	Host  string    `json:"host,omitempty"`
 	Bytes int64     `json:"bytes,omitempty"`
 	Added int64     `json:"added,omitempty"`
 }

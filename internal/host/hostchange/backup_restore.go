@@ -58,15 +58,8 @@ func restoreSource(action string, args []string) (string, backuptarget.Target, s
 	if len(args) < 2 || !backuptarget.ValidName(args[0]) || !backuptarget.ValidSnapshot(args[1]) {
 		return "", backuptarget.Target{}, "", Argf("%s takes the name of a backup target and a snapshot as 'qhost backup snapshots' lists it", action)
 	}
-	st, err := backuptarget.Read(backupTargetsPath)
-	if err != nil {
-		return "", backuptarget.Target{}, "", fmt.Errorf("read the backup targets: %w", err)
-	}
-	t, ok := st.Targets[args[0]]
-	if !ok {
-		return "", backuptarget.Target{}, "", Argf("there is no backup target %s", args[0])
-	}
-	return args[0], t, args[1], nil
+	t, err := listedTarget(args[0])
+	return args[0], t, args[1], err
 }
 
 // checkRestorePath is the lexical check of a path of a snapshot. restic reads a wildcard in --include as a pattern,

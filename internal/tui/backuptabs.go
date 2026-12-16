@@ -36,8 +36,9 @@ func (m *Model) selectBackupTab(tab kittui.TabID) tea.Cmd {
 }
 
 // readBackupsPage reads what the page shown needs; the targets are read on either page, since the regular backup chooses
-// one of them.
+// one of them. Snapshots read from a target give way to those of the regular backup.
 func (m *Model) readBackupsPage() tea.Cmd {
+	m.bk.reg.shown = nil
 	if m.bk.page == bkRegular {
 		return tea.Batch(m.readBackupTargets(), m.readBackupRegular())
 	}

@@ -261,7 +261,7 @@ func TestMigrateOnAHostWithoutTheDeployServiceOnlyInstallsTheHeavyTurnUnitSetsUp
 	useControlHost(t, h.dir)
 	code, stdout, stderr := run(t, "update", "migrate", "--output", "json")
 	if code != 0 || !strings.HasPrefix(stderr, "transition deploy-service-as-root: already present, recorded\n") ||
-		strings.ReplaceAll(stdout, " ", "") != `{"transitions":9,"applied":"heavy-turn-unit,control-station-account,control-propose-account"}`+"\n" {
+		strings.ReplaceAll(stdout, " ", "") != `{"transitions":10,"applied":"heavy-turn-unit,control-station-account,control-propose-account"}`+"\n" {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	useTestTransition(t, nil)

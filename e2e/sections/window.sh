@@ -691,6 +691,13 @@ scenario_tui() {
 	tui_send Escape
 	log "scenario: the Containers area and the stack detail opened the log of $ctname and of demo-stack, with a period and a search; the secret stayed masked"
 
+	step 'container stats answers for demo-stack with the stack and the period'
+	# The simulated host may not let the service read the cgroup values, so only the shape of the answer is checked.
+	stats_json=$(qd_stdout --output json container stats demo-stack --since 24h) || fail "container stats of demo-stack failed: $stats_json"
+	printf '%s' "$stats_json" | grep -q '"stack": *"demo-stack"' || fail "container stats does not name the stack: $stats_json"
+	printf '%s' "$stats_json" | grep -q '"from":' || fail "container stats does not name the period: $stats_json"
+	log 'scenario: container stats answered for demo-stack with the stack and the period'
+
 	step 'the Containers area stops, starts and restarts a foreign container after a confirmation and shows each new state without a further key press'
 	foreign=$prefix-foreign-tui
 	docker exec "$host" docker rm -f "$foreign" >/dev/null 2>&1 || true

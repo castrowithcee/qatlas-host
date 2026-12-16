@@ -738,8 +738,8 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actProfileSource, actProfileSourceRemove, actProfileTake, actHostReboot, actACL, actPair, actStationRekey, actCtlUpdates, actCtlRecipe, actCtlService, actCtlWithdraw, actCtlGroup, actCtlGroupRename, actCtlShowKeys, actBackupKeepKeys,
-			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actUnban, actShowBans, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt, actSkip, actVPNJoin, actVPNAccept, actVPNMemberRemove, actVPNDevice, actVPNTakeOver, actSSHVPN, actVPNMove, actVPNImport, actVPNDNS, actBackupBrowse, actBackupRestore, actBackupRestoreStack, actBackupExport, actBackupImport:
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actProfileSource, actProfileSourceRemove, actProfileTake, actHostReboot, actACL, actPair, actStationRekey, actCtlUpdates, actCtlRecipe, actCtlService, actCtlWithdraw, actCtlGroup, actCtlGroupRename, actCtlShowKeys, actBackupKeepKeys,
+			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupSnapshots, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actUnban, actShowBans, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt, actSkip, actVPNJoin, actVPNAccept, actVPNMemberRemove, actVPNDevice, actVPNTakeOver, actSSHVPN, actVPNMove, actVPNImport, actVPNDNS, actBackupBrowse, actBackupRestore, actBackupRestoreStack, actBackupExport, actBackupImport:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
 			}
@@ -921,7 +921,7 @@ func (m *Model) reloadAll() tea.Cmd {
 		m.reloadDetailTab()
 		cmds = append(cmds, m.loadDetail(true), m.readContainers())
 	case m.area == areaContainers:
-		cmds = append(cmds, m.readContainers(), m.readContainer())
+		cmds = append(cmds, m.readContainers(), m.readContainer(), m.readStats())
 	case m.area == areaStacks && m.set.keyOpen:
 		cmds = append(cmds, m.loadKey())
 	case m.area == areaSettings:

@@ -33,7 +33,7 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitSoftwareForm(f, v)
 	case formLogsFilter, formResources:
 		return m.submitMonitoringForm(f, v)
-	case formBackupTarget, formBackupAccess, formBackupKey, formBackupEnable, formBackupAdopt, formBackupAdoptKey, formBackupRestore, formBackupRestoreStack, formBackupExport, formBackupImport, formBackupImportPick:
+	case formBackupTarget, formBackupAccess, formBackupKey, formBackupEnable, formBackupAdopt, formBackupAdoptKey, formBackupAttachKey, formBackupRestore, formBackupRestoreStack, formBackupExport, formBackupImport, formBackupImportPick:
 		return m.submitBackupForm(f, v)
 	case formRekey, formStackRemove:
 		return m.submitStackForm(f, v)

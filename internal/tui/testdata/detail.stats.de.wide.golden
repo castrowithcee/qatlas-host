@@ -1,0 +1,50 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+               [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
+│     - faster start                                                                                                   │
+│     - fixes the upload limit                                                                                         │
+│   1.4.3  2026-10-20                                                                                                  │
+│     Fixes a crash on empty input.                                                                                    │
+│   mehr unter https://example.invalid/app/releases                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ API_SIGNING_KEY                                                                                                      │
+│ DB_PASSWORD                                                                                                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │
+│ Keine Freigaben für diesen Stack.                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ 20261030T140100Z-0123abcd                                                                                            │
+│   10-30 14:01  12.0 MiB                                                                                              │
+│ 20261023T031000Z-4567cdef                                                                                            │
+│   10-23 03:10  11.0 MiB                                                                                              │
+│ 20261016T031000Z-89abcdef                                                                                            │
+│   0 B  unvollständig                                                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Auslastung, letzte 7 Tage ──────────────────────────────────────────────────────────────────────────────────────────╮
+│ Werte seit 10-28 08:00: Der Verlauf reicht nicht weiter zurück.                                                      │
+│ Spitze ist der höchste Wert, meist höchstens ist der Wert, unter dem 95 von 100 Messungen blieben. CPU: 100 % ist    │
+│ ein Kern.                                                                                                            │
+│ Die Werte des ganzen Stacks sind eine Obergrenze: Die Stundenwerte addieren den höchsten Wert jedes Containers, der  │
+│ nicht gleichzeitig aufgetreten sein muss.                                                                            │
+│                                                                                                                      │
+│ Ganzer Stack                                                                                                         │
+│   Speicher  Spitze 1.1 GiB, meist höchstens 820.0 MiB                                                                │
+│   CPU       Spitze 170%, meist höchstens 55%                                                                         │
+│   Prozesse  Spitze 42, meist höchstens 32                                                                            │
+│                                                                                                                      │
+│ demo-stack-app-1                                                                                                     │
+│   Speicher  Spitze 900.0 MiB, meist höchstens 600.0 MiB, Limit 1.0 GiB, 88 % genutzt                                 │
+│   CPU       Spitze 130%, meist höchstens 40%, kein Limit                                                             │
+│   Prozesse  Spitze 30, meist höchstens 22, Limit 100, 30 % genutzt                                                   │
+│                                                                                                                      │
+│ demo-stack-db-1                                                                                                      │
+W Zeitraum  e Update-Regeln  b Backup  p Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen       

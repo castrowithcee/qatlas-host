@@ -52,6 +52,7 @@ var notFunctions = map[string]string{
 	"vpn ssh close":           "closing SSH to the outside can lock everyone out when the VPN fails; only an admin decides it, the action ssh.close-external is not proposable",
 	"vpn ssh open":            "changes the host as root; an agent proposes the action ssh.open-external, and an admin applies it with sudo",
 	"vpn take-over":           "a person takes over a WireGuard that is there and renames its interface; the action vpn.take-over is not proposable",
+	"backup target snapshots": "lists the snapshots with the key of the target, which only a person lets happen; the action backup.list-snapshots is not proposable",
 	"backup target show-key":  "shows the key of the backups to a person; an agent never sees it",
 	"backup target keep-keys": "decrypts the keys of the backups to hand them to control stations, which only a person lets happen; the action backup.keep-keys is not proposable",
 	"backup browse":           "lists a snapshot with the key of the target, which only a person lets happen",

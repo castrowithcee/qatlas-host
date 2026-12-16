@@ -27,11 +27,13 @@ const (
 )
 
 // Snapshot is one snapshot of the regular backup: its short ID, for borg the name of the archive, which is how borg
-// names it, its time and what restic reported about it; Summary is
-// nil for a snapshot of an older restic that does not report it and for an archive of borg, whose list has none.
+// names it, its time, the host that made it and what restic reported about it. Host is empty in a list of borg that an
+// earlier release made; Summary is nil for a snapshot of an older restic that does not report it and for an archive of
+// borg, whose list has none.
 type Snapshot struct {
 	ID      string
 	Time    time.Time
+	Host    string
 	Summary *Summary
 }
 
@@ -90,10 +92,38 @@ func ReadSnapshots(p string) (Snapshots, bool, error) {
 // rawSnapshot is a snapshot as the tool lists it.
 type rawSnapshot struct {
 	ID      string   `json:"id"`
+	Host    string   `json:"hostname"`
 	ShortID string   `json:"short_id"`
 	Archive string   `json:"archive"`
 	Time    toolTime `json:"time"`
 	Summary *Summary `json:"summary"`
+}
+
+// ParseSnapshotOutput reads what the tool itself printed for backuptarget.Repo.Snapshots, newest first. Lines in front of
+// the JSON, such as a note of ssh about a new host key, are left out.
+func ParseSnapshotOutput(out string) ([]Snapshot, error) {
+	lines := strings.Split(strings.TrimSpace(out), "\n")
+	start := slices.IndexFunc(lines, func(l string) bool { return strings.HasPrefix(l, "[") || strings.HasPrefix(l, "{") || l == "null" })
+	if start < 0 {
+		return nil, errors.New("the tool printed no list of snapshots")
+	}
+	list, err := snapshotList(strings.Join(lines[start:], "\n"))
+	slices.SortStableFunc(list, func(a, b Snapshot) int { return b.Time.Compare(a.Time) })
+	return list, err
+}
+
+// OtherHosts are the hosts besides own that made snapshots of the list, sorted. borg records only the part of the name
+// before the first dot.
+func OtherHosts(list []Snapshot, own string) []string {
+	short, _, _ := strings.Cut(own, ".")
+	var out []string
+	for _, s := range list {
+		if s.Host != "" && s.Host != own && s.Host != short && !slices.Contains(out, s.Host) {
+			out = append(out, s.Host)
+		}
+	}
+	slices.Sort(out)
+	return out
 }
 
 // snapshotList reads the snapshots of the list, the array of restic or the object of borg with its archives: the
@@ -129,7 +159,7 @@ func snapshotList(data string) ([]Snapshot, error) {
 		if !backuptarget.ValidSnapshot(id) || time.Time(r.Time).IsZero() {
 			return nil, errors.New("a snapshot has no ID or no time")
 		}
-		out = append(out, Snapshot{ID: id, Time: time.Time(r.Time).UTC(), Summary: r.Summary})
+		out = append(out, Snapshot{ID: id, Time: time.Time(r.Time).UTC(), Host: r.Host, Summary: r.Summary})
 	}
 	return out, nil
 }

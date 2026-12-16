@@ -45,14 +45,22 @@ const backupAddLong = "add runs the action backup.add-target as root. The kinds 
 	"removes the target again; the repository at the target stays. Without --confirm it shows the sentence and the\n" +
 	"commands with placeholders, asks for nothing and exits with code 2. For each control station that keeps the backup\n" +
 	"keys of this host ('qhost control list') the key is encrypted as well, and the sentence names the stations. Only a\n" +
-	"person at a terminal can set up a target."
+	"person at a terminal can set up a target.\n\n" +
+	"--existing sets up a target at a repository that qhost made before, for example on a host that was lost, and runs the\n" +
+	"action backup.attach-target: instead of making a key it asks for the key of the repository without echo, opens the\n" +
+	"repository with it (restic cat config, borg list) and creates nothing. If the key is wrong or no repository is there,\n" +
+	"the encrypted files are removed again and nothing else changes. Then it lists the snapshots, which 'sudo qhost backup\n" +
+	"browse' and 'restore' take. The regular backup stays as it is. Several hosts may save to one repository: each removes\n" +
+	"and checks only its own snapshots, and their backups need different times. Every such host needs a release of qhost\n" +
+	"that has this option, since an earlier one also removes snapshots of the others."
 
 func newBackupTargetAddCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate
 	var keyFile, tool string
+	var existing bool
 	cmd := &cobra.Command{
-		Use:   "add <name> <kind> [key=value]... [--tool restic|borg] [--ssh-key-file <path>]",
-		Short: "Set up a target: create its repository and show its key once (needs root)",
+		Use:   "add <name> <kind> [key=value]... [--tool restic|borg] [--ssh-key-file <path>] [--existing]",
+		Short: "Set up a target: create its repository and show its key once, or use one that exists (needs root)",
 		Long:  backupAddLong,
 		Args:  cobra.MinimumNArgs(2),
 		RunE: func(c *cobra.Command, args []string) error {
@@ -70,21 +78,31 @@ func newBackupTargetAddCommand(program *cobracli.Program, secrets *redact.Redact
 			if err != nil {
 				return err
 			}
-			action := append([]string{hostchange.ActionBackupAddTarget}, args...)
+			id := hostchange.ActionBackupAddTarget
+			if existing {
+				id = hostchange.ActionBackupAttachTarget
+			}
+			action := append([]string{id}, args...)
 			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 			if unconfirmed != nil {
 				return applyChange(c, program, secrets, action, 0, unconfirmed)
 			}
-			input, err := askBackupInput(c, args[0], t, keyFile, secrets)
+			run := changeRun{live: c.ErrOrStderr(), fields: func() []output.Field { return nil }}
+			if existing {
+				run.fields = func() []output.Field { return attachedFields(c, program, args[0]) }
+				run.secret, err = askExistingInput(c, t, keyFile, secrets)
+			} else {
+				run.secret, err = askBackupInput(c, args[0], t, keyFile, secrets)
+			}
 			if err != nil {
 				return err
 			}
-			return applyChangeTo(c, program, secrets, action, 0, nil,
-				changeRun{live: c.ErrOrStderr(), secret: input, fields: func() []output.Field { return nil }})
+			return applyChangeTo(c, program, secrets, action, 0, nil, run)
 		},
 	}
 	cmd.Flags().StringVar(&keyFile, "ssh-key-file", "", "private SSH key without passphrase of an sftp target with auth=key")
 	cmd.Flags().StringVar(&tool, "tool", string(backuptarget.ToolRestic), "program that keeps the backups: restic, or borg for local and sftp")
+	cmd.Flags().BoolVar(&existing, "existing", false, "use the repository that exists there and ask for its key, instead of creating one")
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
 }

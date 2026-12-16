@@ -29,10 +29,10 @@ func newContainerCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"show and logs change nothing; start, stop and restart act on one container after a question. list, show and logs need no sudo for\n" +
 			"an administrator in the group qhost; start, stop and restart need sudo, except a restart that a\n" +
 			"grant for container.restart covers (see 'qhost help grants'). Every container shows the Docker engine it\n" +
-			"runs in. metrics-settings sets how long the history of the container resources is kept. See 'qhost help containers'.",
+			"runs in. stats shows the history of the container resources of a stack, metrics-settings sets how long it is kept. See 'qhost help containers'.",
 	}
 	group.AddCommand(newContainerList(program, state), newContainerShow(program, state), newContainerLogs(program, state),
-		newContainerMetricsSettingsCommand(program, state))
+		newContainerMetricsSettingsCommand(program, state), newContainerStats(program, state))
 	for _, verb := range []string{"start", "stop", "restart"} {
 		group.AddCommand(newContainerAction(program, state, verb))
 	}
@@ -52,7 +52,7 @@ func newContainerList(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"--metrics adds CPU and memory of the running containers. Reading them takes about two seconds per\n" +
 			"running container, so the command may wait up to two minutes; if a reading fails or time runs out, the\n" +
 			"result says metrics are incomplete. With --output json the groups are printed with their engine, and notes\n" +
-			"holds what a person should know.\n\n" + wrapHelp(containerListEngineNote),
+			"holds what a person should know. The history with peaks and limits is 'qhost container stats <stack>'.\n\n" + wrapHelp(containerListEngineNote),
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			res, err := listContainers(c, state, metrics)

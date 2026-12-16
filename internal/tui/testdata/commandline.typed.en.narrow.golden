@@ -4,11 +4,11 @@
 ──║ > do resume             Resume the marke…      g ║──
   ║   do restart stack      Restart the cont… ctrl+r ║ ]
   ║   do restore backup     Choose a backup …      l ║  
-  ║   go network addresses  Open the page Ad…        ║──
-> ║                                                  ║g 
+  ║   do resource period    Change the perio…      W ║──
+> ║   go network addresses  Open the page Ad…        ║g 
+  ║                                                  ║  
   ║ enter open or confirm  esc back                  ║  
   ╚══════════════════════════════════════════════════╝  
-  [ ] photo-album  2.0.1    error      roll…  1 error   
   [ ] web-shop     5.2.0,…  6.0.0 (n…  runn…  none      
   [ ] wiki         1.41.0   unchecked  pinn…  2 warnings
 enter details  / search  space tick  ? help  k actions  

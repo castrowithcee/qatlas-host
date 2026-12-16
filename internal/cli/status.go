@@ -261,6 +261,7 @@ var refusals = map[string]refusal{
 	control.CodeStackAction:      {code: output.CodeRuntime, next: "Check the containers with 'qhost container list' and the service log; a start does not create missing containers."},
 	control.CodeNotPaused:        {code: output.CodeInvalidRequest, next: "Check the stack with 'qhost status'; only a paused stack can be resumed."},
 	control.CodeLocalChanges:     {code: output.CodeRuntime, next: "Resolve the local changes in the working copy of the stack; the stack is skipped until then."},
+	control.CodeNoMetrics:        {code: output.CodeRuntime, next: "Run 'qhost doctor' to find why the runtime database cannot be used."},
 	control.CodeNoSuchStack:      {code: output.CodeNotFound, next: "List the stacks with 'qhost stack list'; deploy one that is listed but never deployed with 'qhost stack deploy <stack>'."},
 	control.CodeNoSettings:       {code: output.CodeNotFound, next: "Nothing to remove; set update or check with the TUI or 'qhost stack settings set'."},
 	control.CodeNoSuchRun:        {code: output.CodeNotFound, next: "List the runs with 'qhost stack runs'."},
