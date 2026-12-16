@@ -4,6 +4,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/resourcecheck"
@@ -209,6 +210,28 @@ func TestEveryBottleneckHasATextInBothLanguages(t *testing.T) {
 				if got == "" || strings.Contains(got, "%!") || strings.Contains(got, "failresource.") {
 					t.Errorf("%s %s: %q", lang, kind, got)
 				}
+			}
+		}
+	}
+}
+
+func TestDetailShowsAContainerThatFailsAgainAndAgain(t *testing.T) {
+	for _, tt := range []struct {
+		lang i18n.Lang
+		want []string
+	}{
+		{i18n.English, []string{"Pattern", "mail-relay-relay-1 fails again and again around 03:12", "4 failures in 7 days, latest 10-28 03:10, 10-29 03:12, 10-30 03:11", "scheduled job"}},
+		{i18n.German, []string{"Muster", "mail-relay-relay-1 fällt immer wieder gegen 03:12 Uhr aus", "4 Ausfälle in 7 Tagen, zuletzt", "zeitgesteuerter Job", "alle 7 Tage gesammelt"}},
+	} {
+		b := demoBackend()
+		b.status.Engine.Stacks[1].Recurring = []control.RecurringFailure{{Container: "mail-relay-relay-1", Usual: at(29, 3, 12),
+			Failures: []time.Time{at(27, 3, 12), at(28, 3, 10), at(29, 3, 12), at(30, 3, 11)}}}
+		m := newTestModel(t, tt.lang, b, 80, detailRows)
+		send(m, "down", "enter")
+		got := m.render()
+		for _, w := range tt.want {
+			if !strings.Contains(got, w) {
+				t.Errorf("%s: no %q in\n%s", tt.lang, w, got)
 			}
 		}
 	}

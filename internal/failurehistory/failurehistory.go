@@ -1,5 +1,5 @@
-// Package failurehistory keeps when the containers of a deploy instance failed and when qhost restarted them to
-// repair a failure, in the runtime database of the instance.
+// Package failurehistory keeps when the containers of a deploy instance failed, which of them fail again and again
+// at the same time of day, and when qhost restarted them to repair a failure, in the runtime database of the instance.
 package failurehistory
 
 import (
@@ -73,7 +73,7 @@ func (s *Store) Restarts(ctx context.Context, since time.Time) (_ map[Container]
 
 // Forget deletes the history of a stack that was removed.
 func (s *Store) Forget(ctx context.Context, stack string) error {
-	for _, t := range []string{failureTable, repairTable} {
+	for _, t := range []string{failureTable, repairTable, patternTable} {
 		if _, err := s.db.ExecContext(ctx, "DELETE FROM "+t+" WHERE stack = ?", stack); err != nil {
 			return fmt.Errorf("forget %s: %w", t, err)
 		}

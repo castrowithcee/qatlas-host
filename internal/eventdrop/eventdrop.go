@@ -37,13 +37,13 @@ const (
 	// Suffix ends the name of every event file.
 	Suffix = ".json"
 
-	fileSchema = 3
+	fileSchema = 4
 	fileMode   = 0o640
 )
 
 // schemaOlder are the older numbers that are still read: format 2 only added the healthcheck results of a
-// finding, format 3 the resource-limit-near event with its resource and limit.
-var schemaOlder = []int{1, 2}
+// finding, format 3 the resource-limit-near event with its resource and limit, format 4 the recurring-failure event.
+var schemaOlder = []int{1, 2, 3}
 
 var (
 	// ErrTooLarge is an event above MaxFileBytes.
@@ -61,29 +61,30 @@ func Dir(root, instance string) string { return filepath.Join(root, instance) }
 // record is an event file. Items, patches and findings keep the JSON of the notifier, so a change there is a
 // change of this format too.
 type record struct {
-	Schema       int                  `json:"schema"`
-	Type         string               `json:"type"`
-	Stack        string               `json:"stack,omitempty"`
-	Run          string               `json:"run,omitempty"`
-	Commit       string               `json:"commit,omitempty"`
-	Error        string               `json:"error,omitempty"`
-	SkippedInRow int                  `json:"skipped_in_row,omitempty"`
-	Items        []notifier.Item      `json:"items,omitempty"`
-	Patches      []notifier.PatchItem `json:"patches,omitempty"`
-	Kind         string               `json:"kind,omitempty"`
-	Container    string               `json:"container,omitempty"`
-	Since        time.Time            `json:"since,omitzero"`
-	Time         time.Time            `json:"time,omitzero"`
-	Restarted    bool                 `json:"restarted,omitempty"`
-	Attempts     int                  `json:"attempts,omitempty"`
-	Cause        string               `json:"cause,omitempty"`
-	Findings     []notifier.Finding   `json:"findings,omitempty"`
-	FindingsMore int                  `json:"findings_more,omitempty"`
-	DuringStack  string               `json:"during_stack,omitempty"`
-	DuringRun    string               `json:"during_run,omitempty"`
-	DuringAction string               `json:"during_action,omitempty"`
-	Resource     string               `json:"resource,omitempty"`
-	Limit        *notifier.LimitInfo  `json:"limit,omitempty"`
+	Schema       int                     `json:"schema"`
+	Type         string                  `json:"type"`
+	Stack        string                  `json:"stack,omitempty"`
+	Run          string                  `json:"run,omitempty"`
+	Commit       string                  `json:"commit,omitempty"`
+	Error        string                  `json:"error,omitempty"`
+	SkippedInRow int                     `json:"skipped_in_row,omitempty"`
+	Items        []notifier.Item         `json:"items,omitempty"`
+	Patches      []notifier.PatchItem    `json:"patches,omitempty"`
+	Kind         string                  `json:"kind,omitempty"`
+	Container    string                  `json:"container,omitempty"`
+	Since        time.Time               `json:"since,omitzero"`
+	Time         time.Time               `json:"time,omitzero"`
+	Restarted    bool                    `json:"restarted,omitempty"`
+	Attempts     int                     `json:"attempts,omitempty"`
+	Cause        string                  `json:"cause,omitempty"`
+	Findings     []notifier.Finding      `json:"findings,omitempty"`
+	FindingsMore int                     `json:"findings_more,omitempty"`
+	DuringStack  string                  `json:"during_stack,omitempty"`
+	DuringRun    string                  `json:"during_run,omitempty"`
+	DuringAction string                  `json:"during_action,omitempty"`
+	Resource     string                  `json:"resource,omitempty"`
+	Limit        *notifier.LimitInfo     `json:"limit,omitempty"`
+	Recurring    *notifier.RecurringInfo `json:"recurring,omitempty"`
 }
 
 // Write drops ev into dir, the drop folder of the instance. The file is written under a temporary name, synced
@@ -137,6 +138,7 @@ func newRecord(ev notifier.Event, secrets *redact.Redactor) record {
 		c.Compose, c.Last = red(c.Compose), red(c.Last)
 		r.Limit = &c
 	}
+	r.Recurring = ev.Recurring // times only, no text of the container
 	for _, it := range ev.Items {
 		r.Items = append(r.Items, notifier.Item{Variable: red(it.Variable), Current: red(it.Current),
 			Available: red(it.Available), Next: red(it.Next)})
@@ -187,6 +189,6 @@ func Decode(name string, data []byte) (notifier.Event, error) {
 		Items: r.Items, Patches: r.Patches, Kind: r.Kind, Container: r.Container, Since: r.Since, Time: r.Time,
 		Restarted: r.Restarted, Attempts: r.Attempts, Cause: r.Cause, Findings: r.Findings,
 		FindingsMore: r.FindingsMore, DuringStack: r.DuringStack, DuringRun: r.DuringRun, DuringAction: r.DuringAction,
-		Resource: r.Resource, Limit: r.Limit,
+		Resource: r.Resource, Limit: r.Limit, Recurring: r.Recurring,
 	}, nil
 }

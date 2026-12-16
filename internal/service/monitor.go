@@ -83,6 +83,8 @@ type monitorConfig struct {
 	Diagnose func(ctx context.Context, stack string, c docker.Container) (engine.ContainerFinding, error)
 	// History keeps the failures and the restarts per container; nil without a runtime database.
 	History *failurehistory.Store
+	// Bundler is told each recorded failure and the time of each reading; may be nil.
+	Bundler *failureBundler
 }
 
 type restartSample struct {
@@ -131,11 +133,6 @@ type repairAttempt struct {
 	failure         engine.Failure
 }
 
-type realMonitorClock struct{}
-
-func (realMonitorClock) Now() time.Time                         { return time.Now() }
-func (realMonitorClock) After(d time.Duration) <-chan time.Time { return time.After(d) }
-
 func newContainerMonitor(cfg monitorConfig) *containerMonitor {
 	if cfg.Clock == nil {
 		cfg.Clock = realMonitorClock{}
@@ -164,6 +161,7 @@ func (m *containerMonitor) streak(err error, what string) {
 
 // step makes one reading and evaluates it.
 func (m *containerMonitor) step(ctx context.Context) {
+	m.Bundler.tick(m.Clock.Now())
 	dirs := m.StackDirs()
 	m.events.setOwn(dirs)
 	if len(dirs) == 0 {
@@ -293,7 +291,7 @@ func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, state
 				r := st.Repair
 				restarted := r != nil && r.Halted == nil && r.Attempts > 0 && !r.Last.Before(f.Since) && !rolledBack(st, f.Since)
 				m.emit(m.cur, MonitorEvent{Stack: name, Kind: f.Kind, Container: f.Container, Recovered: true,
-					Restarted: restarted, Since: f.Since, Time: now.UTC()})
+					Restarted: restarted, RepairHalted: repairHalted(r), Since: f.Since, Time: now.UTC()})
 				open = nil
 			}
 		default:

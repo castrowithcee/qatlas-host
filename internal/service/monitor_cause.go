@@ -30,7 +30,7 @@ type heldEvent struct {
 func (m *containerMonitor) opened(now time.Time, name string, f engine.Failure, cs []docker.Container, failed []string) {
 	m.noteFailed(now, name, f, cs, failed)
 	m.emit(m.cur, MonitorEvent{Stack: name, Kind: f.Kind, Container: f.Container,
-		Cause: m.events.cause(now, cs, failed, f.Container), Since: f.Since, Time: now.UTC()})
+		Cause: m.events.cause(now, cs, failed, f.Container), RepairHalted: repairHalted(m.cur.State.Stacks[name].Repair), Since: f.Since, Time: now.UTC()})
 	i := slices.IndexFunc(cs, func(c docker.Container) bool {
 		return slices.Contains(failed, c.ID) && maskControl(c.Name) == f.Container
 	})

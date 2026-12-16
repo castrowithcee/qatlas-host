@@ -14,12 +14,14 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	"github.com/castrowithcee/qatlas-kit/configfile"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/failurehistory"
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
@@ -253,6 +255,8 @@ type sourceSet struct {
 	// engine is what every source's engine starts from; StateDir, Source, Lock, Refs and Logger are its own.
 	engine engine.Config
 	log    *slog.Logger
+	// history has the recurring failures for the status; nil without a runtime database.
+	history atomic.Pointer[failurehistory.Store]
 	// changes counts the changes of the engine state and of the containers, see changeSignal.
 	changes changeSignal
 

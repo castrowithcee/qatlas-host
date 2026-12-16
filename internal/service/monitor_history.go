@@ -40,7 +40,9 @@ func (m *containerMonitor) noteFailed(now time.Time, stack string, f engine.Fail
 		}
 		seen.names[n] = true
 	}
-	m.store("failure", stack, fresh, func(ctx context.Context) error { return m.History.AddFailures(ctx, now, stack, fresh) })
+	if m.store("failure", stack, fresh, func(ctx context.Context) error { return m.History.AddFailures(ctx, now, stack, fresh) }) {
+		m.Bundler.failed(now, stack, f.Since, fresh)
+	}
 }
 
 // noteRestarted records the containers a repair attempt restarted.
@@ -52,15 +54,18 @@ func (m *containerMonitor) noteRestarted(a repairAttempt) {
 	}
 }
 
-func (m *containerMonitor) store(what, stack string, names []string, write func(context.Context) error) {
+// store writes to the history and tells whether something was stored.
+func (m *containerMonitor) store(what, stack string, names []string, write func(context.Context) error) bool {
 	if len(names) == 0 {
-		return
+		return false
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), historyWait)
 	defer cancel()
 	if err := write(ctx); err != nil {
 		m.Log.Warn("container monitor cannot store its history", "stack", stack, "what", what, "error", err)
+		return false
 	}
+	return true
 }
 
 // cover sets what the attempt reaches: every container of the stack, and the names of those it restarts.
@@ -73,6 +78,8 @@ func (a *repairAttempt) cover(cs []docker.Container) {
 		a.names = namesOf(cs, a.all)
 	}
 }
+
+func repairHalted(r *engine.Repair) bool { return r != nil && r.Halted != nil }
 
 func namesOf(cs []docker.Container, ids []string) (names []string) {
 	for _, c := range cs {

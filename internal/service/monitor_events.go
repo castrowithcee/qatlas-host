@@ -127,6 +127,7 @@ func (e *monitorEvents) cause(now time.Time, cs []docker.Container, failed []str
 // run reads every interval and, while the Docker streams events, shortly after an event of an own stack, until
 // ctx ends. Readings never overlap: they all run here.
 func (m *containerMonitor) run(ctx context.Context) {
+	defer m.Bundler.drain()
 	wake := make(chan struct{}, 1)
 	if src, ok := m.Docker.(eventSource); ok {
 		done := make(chan struct{})
