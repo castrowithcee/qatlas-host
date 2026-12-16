@@ -199,14 +199,19 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 belongs to root:root with mode 0755; /var/lib/qhost-deploy to root with mode 0700; the user and\n" +
 	"                 group qhost-deploy of earlier setups are gone; the credential store below /var/lib/qhost-deploy\n" +
 	"                 (credentials/, deploy-key* and credentials/*) is private: owner root, mode 0700 for the folder and 0600\n" +
-	"                 for the files, regular files with one name, no link, no other entry\n" +
+	"                 for the files, regular files with one name, no link, no other entry; the service is asked for the\n" +
+	"                 limits of its running containers (without root): a container that stayed at 80 percent of a limit\n" +
+	"                 or more for 10 minutes, or whose process limit refused a process, is a warning with a suggested\n" +
+	"                 limit, and the containers without a memory or process limit are one info line; a service that\n" +
+	"                 does not run or has no history is unchecked, with the reason\n" +
 	"  deploy instances  for each rootless engine set up with 'deploy-service setup --rootless', else one info\n" +
 	"                 finding says so: the template unit equals the one of this release; qhost-deploy@<user> is\n" +
 	"                 active; linger is on; the user has subordinate ids; /run/qhost-deploy-<user> is <user>:qhost\n" +
 	"                 with mode 2750 and /var/lib/qhost-deploy-<user> belongs to the user with mode 0700; the engine\n" +
 	"                 socket accepts a connection (checked as root, nothing is sent); the user is in neither qhost nor\n" +
 	"                 docker; every stored file of the instance that this version refuses is an error of its own; its\n" +
-	"                 credential store is private as that of the system engine, with the user of the instance as owner\n" +
+	"                 credential store is private as that of the system engine, with the user of the instance as owner;\n" +
+	"                 the limits of its containers are checked as for the system engine\n" +
 	"  webhook receiver only when 'hook-service setup' ran, else one info finding says so: the unit equals the\n" +
 	"                 one of this release and is valid; systemd reports it active; the tmpfiles rule and the marker\n" +
 	"                 folders /run/qhost-hook and /run/qhost-hook/<instance> are as the setup makes them;\n" +

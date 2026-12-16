@@ -90,8 +90,9 @@ func registerStorage(r *control.Registry, cfg Config, eng *sourceSet, logs *logS
 			log.Warn("the retention of the runtime database was not applied", "error", err)
 		}
 	}
+	parts.limits = &limitsService{store: parts.store, now: now}
 	return parts, closeDB, errors.Join(registerStorageCommands(r, s), registerContainerMetricsCommands(r, &metricsSettings{file: parts.file, db: parts.db, now: now}),
-		registerContainerStatsCommand(r, &statsService{store: parts.store, stackKnown: eng.hasStack, now: now}))
+		registerContainerStatsCommand(r, &statsService{store: parts.store, stackKnown: eng.hasStack, now: now}), registerContainerLimitsCommand(r, parts.limits))
 }
 
 // registerStorageCommands registers storage and storage.cleanup. The cleanup is a change, so it needs root.

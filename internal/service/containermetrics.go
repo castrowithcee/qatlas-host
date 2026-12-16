@@ -32,6 +32,8 @@ type metricsParts struct {
 	file  *containermetrics.Settings
 	db    *runtimedb.Store
 	store *containermetrics.Store
+	// limits assesses the limits of the containers; nil without a state directory.
+	limits *limitsService
 }
 
 // sampler returns the sampler of the parts; it does nothing without a store or a way to find the process of a

@@ -32,6 +32,8 @@ type Summary struct {
 	MemoryLimit, PidsLimit    int64
 	CPULimitMilli             int64
 	Counters                  Counters
+	// Oldest is the start of the oldest reading of the container in the period.
+	Oldest time.Time
 }
 
 // acc collects one quantity from hours and minutes. The mean is exact; for the 95th percentile an hour counts with
@@ -152,6 +154,7 @@ func (s *Store) readHours(ctx context.Context, by *summaries, stack string, from
 		}
 		x := by.get(st, c)
 		x.Samples += int(n)
+		x.seen(max(h, from))
 		x.mem.add(int(n), m[0], m[1], m[2], m[3])
 		x.p.add(int(n), p[0], p[1], p[2], p[3])
 		if cpu[0].Valid {
@@ -186,6 +189,7 @@ func (s *Store) readMinutes(ctx context.Context, by *summaries, stack string, fr
 		}
 		x := by.get(st, c)
 		x.Samples++
+		x.seen(ts)
 		x.mem.addMinute(float64(mem))
 		x.p.addMinute(float64(pids))
 		if cpu.Valid {
@@ -195,6 +199,13 @@ func (s *Store) readMinutes(ctx context.Context, by *summaries, stack string, fr
 		x.take(ts, service, lim, sum)
 	}
 	return rows.Err()
+}
+
+// seen keeps the start of the oldest reading.
+func (x *summary) seen(at int64) {
+	if t := time.Unix(at, 0).UTC(); x.Oldest.IsZero() || t.Before(x.Oldest) {
+		x.Oldest = t
+	}
 }
 
 // take adds the counters and keeps service and limits of the newest reading.

@@ -69,6 +69,7 @@ func (e Env) instanceChecks(inst deploysetup.Instance, id string) []kit.Check {
 		stateScope{id: id + "-stored", dir: inst.StateDir(), service: inst.Unit()}, nil)
 	credentials := e.restartAfter(e.credentialsCheck(credScope{id: id + "-credentials", stateDir: inst.StateDir(), owner: user},
 		"credential store of "+inst.Unit(), areaInstances), inst.Unit())
+	limits := e.limitsCheck(id+"-limits", "limits of the running containers of "+inst.Unit(), areaInstances, InstanceTarget(user))
 	return []kit.Check{
 		e.restartAfter(plan(area("unit", "template unit", func(context.Context) ([]kit.Finding, error) { return e.checkTemplate(inst) })), inst.Unit()),
 		plan(syscheck.NewState(area("active", "state in systemd", nil), syscheck.StateSpec{
@@ -85,6 +86,7 @@ func (e Env) instanceChecks(inst deploysetup.Instance, id string) []kit.Check {
 		engine,
 		area("groups", "groups of the user", func(context.Context) ([]kit.Finding, error) { return e.checkGroups(user) }),
 		stored,
+		limits,
 		credentials,
 	}
 }

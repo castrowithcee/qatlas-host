@@ -120,6 +120,8 @@ type repoService struct {
 	probe func(ctx context.Context, host, port string) (hostkey.Key, error)
 	// portsFile is the list of ports the firewall lets through; tests replace it.
 	portsFile string
+	// limits assesses the limits of the running containers; nil means none are assessed.
+	limits *limitsService
 	hostFacts
 }
 
