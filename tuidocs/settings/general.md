@@ -1,12 +1,12 @@
 ---
 title: General
 order: 1
-keywords: [general, new versions, update check, usage line, footer, theme, language, mouse, icons, editor, navigation, free proposals, usage history, retention, sudo, password]
-screens: ["platform/general", "title:title.freeswitch", "title:title.history"]
+keywords: [general, new versions, update check, usage line, footer, theme, language, mouse, icons, editor, navigation, free proposals, usage history, container metrics, retention, sudo, password]
+screens: ["platform/general", "title:title.freeswitch", "title:title.history", "title:title.metrics"]
 ---
 # General
 
-This tab is one form with the preferences of this interface: Theme, Start area, Language, Mouse, Icons, Navigation, Editor, Usage line, Footer, Check for new versions and Forget sudo after. Free proposals and Usage history appear too once the host service has answered.
+This tab is one form with the preferences of this interface: Theme, Start area, Language, Mouse, Icons, Navigation, Editor, Usage line, Footer, Check for new versions and Forget sudo after. Free proposals and Usage history appear too once the host service has answered, and Keep container metrics once a deploy service has.
 
 - {next} and {prev} move between the fields.
 - {left} and {right} choose a value in a field with choices. Text fields take typing.
@@ -20,5 +20,6 @@ Forget sudo after (5 minutes by default) is the time without a key or mouse inpu
 If this device has no place for the preferences, the form says so and stores nothing.
 Free proposals lets agents propose commands that qhost does not check and cannot undo. Saving a changed value asks and runs with sudo: {yes} switches it, {no} leaves it as it was.
 Usage history turns the record of the host load on or off and sets how long raw values, minutes and hours are kept, each coarser level at least as long as the finer one. Saving a change asks and runs with sudo, after Free proposals if both changed.
+Keep container metrics sets how long a deploy service keeps the hourly values of its containers: CPU, memory and processes, with the lowest, mean, highest and 95th percentile of each hour. Allowed are 7d to 1825d, such as 90d (the default); the values of single minutes always stay 48 hours. A shorter time deletes the surplus data at once and cannot be undone. With several deploy services the form has one field each, named by its Docker engine (`system`, `rootless:<user>`). A service that is not set up, cannot be reached or is too old for this setting has no field. If its settings file cannot be used, the field only shows the message. Saving a change asks and runs with sudo, one question per changed service, after the ones above.
 
-Details: `qhost help proposals`, `man qhost-proposal-commands`, `man qhost-host-usage-history-settings`.
+Details: `qhost help proposals`, `man qhost-proposal-commands`, `man qhost-host-usage-history-settings`, `qhost container metrics-settings --help`.

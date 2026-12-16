@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+1 Host Security Backups Monitoring Software Network Deployment[Platform]    
+  (General)  Schedule   Host channels   Storage   Areas   Profiles              
+────────────────────────────────────────────────────────────────────────────────
+  …                                                                             
+                         ╔═════════════════════════════════════════════════════╗
+> Keep hours             ║ 365d_                                               ║
+                         ╚═════════════════════════════════════════════════════╝
+                         values per hour, 7d to 1825d, at least as long as      
+                         minutes                                                
+                         ╭─────────────────────────────────────────────────────╮
+  Keep container metrics │ the settings file /var/lib/qhost/container-         │
+                         │ metrics.json of the container metrics cannot be     │
+                         │ used (invalid). Fix or remove the file; until then  │
+                         │ the hourly values are kept for 1825 days (the       │
+                         │ settings file cannot be used, so the retention is   │
+                         │ not changed here)                                   │
+                         ╰─────────────────────────────────────────────────────╯
+  …                                                                             
+                                                                                
+                                                                                
+                                                                                
+[ F2 save ]  [ esc discard ]                                                    
+F2 save  esc discard  F9 help  F4 actions                         tab next field

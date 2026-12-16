@@ -3,9 +3,11 @@ package runtimedb
 import (
 	"context"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"testing"
+	"testing/fstest"
 	"time"
 
 	"github.com/castrowithcee/qatlas-kit/sqlite"
@@ -225,5 +227,65 @@ func TestACopyOfTheLiveFilesOpensWithTheirData(t *testing.T) {
 	defer r.Close()
 	if at, ok, err := r.Oldest(context.Background()); err != nil || !ok || !at.Equal(now) {
 		t.Fatalf("oldest = %v, %v, %v", at, ok, err)
+	}
+}
+
+// A file of the first format holds no table of its own. The migration adds the tables of the container metrics
+// with their retention and leaves the file marked as this store's.
+func TestDatabaseOfTheFirstFormatIsMigrated(t *testing.T) {
+	path := filepath.Join(t.TempDir(), File)
+	first, err := fs.ReadFile(migrationFiles, "migrations/0001_runtime.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	kit, err := sqlite.Open(path, sqlite.Options{Migrations: fstest.MapFS{"0001_runtime.sql": {Data: first}}, Label: "runtime"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := kit.Close(); err != nil {
+		t.Fatal(err)
+	}
+	s, err := Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	var version, id int
+	if err := s.db.QueryRow("SELECT MAX(version) FROM schema_migrations").Scan(&version); err != nil || version != schemaVersion {
+		t.Fatalf("version = %d, %v", version, err)
+	}
+	if err := s.db.QueryRow("PRAGMA application_id").Scan(&id); err != nil || id != applicationID {
+		t.Fatalf("application_id = %d, %v", id, err)
+	}
+	for _, tab := range Tables {
+		var n int
+		if err := s.db.QueryRow("SELECT count(*) FROM " + tab.Name).Scan(&n); err != nil || n != 0 {
+			t.Fatalf("%s: %d rows, %v", tab.Name, n, err)
+		}
+	}
+	if err := CheckFormat(filepath.Dir(path)); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestRetentionOfATableChangesWhileTheStoreRuns(t *testing.T) {
+	s, _ := openProbe(t)
+	now := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
+	insert(t, s, now.Add(-30*time.Minute))
+	if err := s.SetKeep("probe", 10*time.Minute); err != nil {
+		t.Fatal(err)
+	}
+	if s.Retention() != 10*time.Minute {
+		t.Fatalf("retention = %v", s.Retention())
+	}
+	if err := s.Prune(context.Background(), now); err != nil {
+		t.Fatal(err)
+	}
+	var n int
+	if err := s.db.QueryRow("SELECT count(*) FROM probe").Scan(&n); err != nil || n != 0 {
+		t.Fatalf("rows = %d, %v", n, err)
+	}
+	if s.SetKeep("probe", 0) == nil || s.SetKeep("nothing", time.Hour) == nil {
+		t.Fatal("a bad change was accepted")
 	}
 }
