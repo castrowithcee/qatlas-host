@@ -151,15 +151,19 @@ func (r Repo) Backup(from string, exclude []string) []string {
 	return argv
 }
 
-// Forget removes the snapshots marked with Tag beyond the last one of so many days, weeks and months. restic counts
-// each host on its own and frees the space in the same run; borg touches only the archives of this host and frees it
-// with Compact.
+// resticForgetScript runs the restic command for the snapshots of this host only: grouping by host alone would apply the
+// retention of this host to the snapshots of the others as well.
+const resticForgetScript = `"$@" --host "$(uname -n)"`
+
+// Forget removes the snapshots of this host marked with Tag beyond the last one of so many days, weeks and months. restic
+// frees the space in the same run, borg with Compact.
 func (r Repo) Forget(daily, weekly, monthly int) []string {
 	d, w, m := strconv.Itoa(daily), strconv.Itoa(weekly), strconv.Itoa(monthly)
 	if r.Target.Program() == ToolBorg {
 		return append([]string{"/bin/sh", "-c", borgPruneScript, "borg-prune", d, w, m}, r.Base()...)
 	}
-	return append(r.Base(), "forget", "--prune", "--tag", Tag, "--group-by", "host", "--keep-daily", d, "--keep-weekly", w, "--keep-monthly", m)
+	argv := append([]string{"/bin/sh", "-c", resticForgetScript, "restic-forget"}, r.Base()...)
+	return append(argv, "forget", "--prune", "--tag", Tag, "--group-by", "host", "--keep-daily", d, "--keep-weekly", w, "--keep-monthly", m)
 }
 
 // Compact frees the space of the snapshots Forget removed; nil for restic, whose forget does it.

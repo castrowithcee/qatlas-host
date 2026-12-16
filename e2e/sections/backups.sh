@@ -568,8 +568,10 @@ $hook_signing_value
 	br_status | jq -e '.notice == ""' >/dev/null || fail "backup status warns after a good run: $(br_status)"
 
 	step 'a second target with the same repository lists the snapshots of this and of another host, and a restore from it works'
-	# The snapshot of the other host is the newest and holds no file, so a weekly check that took it would choose none.
-	docker exec -e RESTIC_PASSWORD="$br_key" "$host" sh -ec "mkdir -p /mnt/e2e-empty; restic --no-cache -q -r $br_repo backup --host e2e-other --tag qhost /mnt/e2e-empty" >/dev/null 2>&1 ||
+	# The snapshots of the other host are the newest and hold no file, so a weekly check that took one would choose none.
+	# They are of the same day, so a retention that touched them would keep only one.
+	docker exec -e RESTIC_PASSWORD="$br_key" "$host" sh -ec "mkdir -p /mnt/e2e-empty
+		for i in 1 2; do restic --no-cache -q -r $br_repo backup --host e2e-other --tag qhost /mnt/e2e-empty; done" >/dev/null 2>&1 ||
 		fail 'cannot save a snapshot of another host to the repository'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost backup target add e2e-second local path=$br_repo --existing --confirm; echo add-exit=\$?; sleep 600'" ||
@@ -597,9 +599,14 @@ $hook_signing_value
 		fail "backup status does not show a weekly check that read and restored well: $(bc_status)"
 	[ "$(docker exec "$host" find /var/cache/qhost-backup-check -mindepth 1 -maxdepth 1 -name 'restore*' | wc -l)" = 0 ] || fail 'the weekly check left restored files behind'
 
-	br_other=$(docker exec -e RESTIC_PASSWORD="$br_key" "$host" restic --no-cache -r "$br_repo" snapshots --host e2e-other --json 2>/dev/null | jq -r '.[0].short_id')
-	docker exec -e RESTIC_PASSWORD="$br_key" "$host" restic --no-cache -q -r "$br_repo" forget "$br_other" >/dev/null 2>&1 ||
-		fail "cannot remove the snapshot $br_other of the other host"
+
+	step 'the retention of this host leaves the snapshots of the other host alone'
+	br_run ok 240
+	br_other=$(docker exec -e RESTIC_PASSWORD="$br_key" "$host" restic --no-cache -r "$br_repo" snapshots --host e2e-other --json 2>/dev/null | jq -r '.[].short_id')
+	[ "$(printf '%s\n' "$br_other" | grep -c .)" = 2 ] || fail "the retention touched the snapshots of the other host, which had 2: $br_other"
+	# shellcheck disable=SC2086 # one word per snapshot
+	docker exec -e RESTIC_PASSWORD="$br_key" "$host" restic --no-cache -q -r "$br_repo" forget $br_other >/dev/null 2>&1 ||
+		fail "cannot remove the snapshots $br_other of the other host"
 	docker exec "$host" rmdir /mnt/e2e-empty
 
 	step 'an index lost from the repository fails the next weekly check, which the receiver hears of at once as backup-check-failed'

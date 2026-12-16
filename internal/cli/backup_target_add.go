@@ -51,8 +51,8 @@ const backupAddLong = "add runs the action backup.add-target as root. The kinds 
 	"repository with it (restic cat config, borg list) and creates nothing. If the key is wrong or no repository is there,\n" +
 	"the encrypted files are removed again and nothing else changes. Then it lists the snapshots, which 'sudo qhost backup\n" +
 	"browse' and 'restore' take. The regular backup stays as it is. Several hosts may save to one repository: each removes\n" +
-	"and checks only its own snapshots, and their backups need different times. With borg every such host needs a release\n" +
-	"of qhost that has this option, since an earlier one also removes the archives of the others."
+	"and checks only its own snapshots, and their backups need different times. Every such host needs a release of qhost\n" +
+	"that has this option, since an earlier one also removes snapshots of the others."
 
 func newBackupTargetAddCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate

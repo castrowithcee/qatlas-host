@@ -135,6 +135,24 @@ func TestEachToolGetsTheArgumentsOfItsOperations(t *testing.T) {
 	}
 }
 
+func TestResticForgetsOnlyTheSnapshotsOfThisHost(t *testing.T) {
+	own, err := os.Hostname()
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "restic"), []byte("#!/bin/sh\necho \"$*\"\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	argv := Repo{Name: "disk", Target: mustParse(t, "local", "path=/srv/backup"), Dir: "/run/c/"}.Forget(7, 4, 12)
+	cmd := exec.Command(argv[0], argv[1:]...)
+	cmd.Env = append(os.Environ(), "PATH="+dir+":"+os.Getenv("PATH"))
+	out, err := cmd.CombinedOutput()
+	if want := " --keep-monthly 12 --host " + own + "\n"; err != nil || !strings.HasSuffix(string(out), want) {
+		t.Errorf("%v: %q lacks %q", err, out, want)
+	}
+}
+
 func TestBorgPrunesOnlyTheArchivesOfThisHostAndNamesItInItsOldOnes(t *testing.T) {
 	own, err := os.Hostname()
 	if err != nil {
