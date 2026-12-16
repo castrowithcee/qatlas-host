@@ -24,7 +24,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stackimport"
 )
 
-const importCompose = "services:\n  db:\n    image: postgres:16\n    privileged: true\n    volumes: [\"db:/var/lib/postgresql/data\", \"/var/run/docker.sock:/s\"]\nvolumes:\n  db:\n"
+const importCompose = "services:\n  db:\n    image: postgres:16\n    privileged: true\n    volumes: [\"db:/var/lib/postgresql/data\", \"/var/run/docker.sock:/s\"]\n    ports: [\"5432:5432\"]\nvolumes:\n  db:\n"
 
 // importFixture is an archive of the stack shop on a host with a deploy service that finds no conflict, and the action
 // stack.import that only notes what it gets.
@@ -39,7 +39,8 @@ func testArchive(t *testing.T, pass string) []byte {
 	t.Helper()
 	m, _ := json.Marshal(stackarchive.Manifest{Format: 1, Version: "1.2.3", Created: time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC), Stack: "shop", Project: "shop", Engine: "system",
 		Architecture: "linux/amd64", Stopped: true, Versioned: []string{"compose.yaml", "README.md"}, Folders: []string{}, Volumes: []stackarchive.Volume{{Key: "db", Name: "shop_db"}},
-		Dumps: []stackarchive.Dump{{Service: "db", Kind: "postgresql", File: "db.sql"}}, Routes: []stackarchive.Route{{Domain: "shop.example.test", Service: "db"}}})
+		Dumps: []stackarchive.Dump{{Service: "db", Kind: "postgresql", File: "db.sql"}}, Routes: []stackarchive.Route{{Domain: "shop.example.test", Service: "db", Port: 5432, Cert: "acme"}},
+		Ports: []stackarchive.Port{{Service: "db", Port: 5432, Open: true, Reason: "demo shop"}}})
 	to, err := age.NewScryptRecipient(pass)
 	if err != nil {
 		t.Fatal(err)
@@ -74,13 +75,16 @@ func newImportFixture(t *testing.T) *importFixture {
 	useRegularBackupActions(t)
 	useFolderHost(t)
 	useEndpoint(t, channeltest.Absent(t))
+	useImportHost(t)
 	pass, err := hostchange.NewStackPassphrase()
 	if err != nil {
 		t.Fatal(err)
 	}
 	dir := t.TempDir()
 	f := &importFixture{pass: pass, file: filepath.Join(dir, "shop.tar.age"), folder: filepath.Join(dir, "shop"), handlers: fakeHandlers{
-		control.StatusCommand: statusWith(nil),
+		control.StatusCommand:        statusWith(nil),
+		control.StacksListCommand:    func(json.RawMessage) any { return control.NewError(control.CodeNoRepo, "no stack folder") },
+		control.ContainerListCommand: func(json.RawMessage) any { return control.ContainerListResult{} },
 		control.StackImportCheckCommand: func(raw json.RawMessage) any {
 			var a control.StackImportCheckArgs
 			_ = json.Unmarshal(raw, &a)
@@ -129,7 +133,7 @@ func TestStackImportShowsThePreviewAndHandsThePassphraseToTheActionOnly(t *testi
 	if rights < 0 || images < rights {
 		t.Errorf("the order of the preview: %q", errOut)
 	}
-	for _, want := range []string{"!! db: privileged true (full control", "!! db: mounts /var/run/docker.sock", "postgres:16: in its registry", "volume shop_db", "postgresql db: loaded", "not set up by the import", "route shop.example.test to db"} {
+	for _, want := range []string{"!! db: privileged true (full control", "!! db: mounts /var/run/docker.sock", "postgres:16: in its registry", "volume shop_db", "postgresql db: loaded", "set up once the stack runs", "route shop.example.test to db, port 5432, certificate acme: NOT set up", "by hand: sudo qhost route add shop.example.test stack shop db 5432"} {
 		if !strings.Contains(errOut, want) {
 			t.Errorf("%q is missing in %q", want, errOut)
 		}

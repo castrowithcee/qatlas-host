@@ -63,6 +63,9 @@ type importRun struct {
 	asked bool
 	// commit is the commit of the import in a source that exists, revert the one that takes it back.
 	commit, revert string
+	// joined is the service that joined the network with the proxy before the first run, joinErr why none did.
+	joined  string
+	joinErr error
 	// images are those that were here before, by reference, and built the images the Compose project had.
 	images map[string]bool
 	built  map[string]bool
@@ -70,7 +73,8 @@ type importRun struct {
 }
 
 // runStackImportStep imports the stack. The arguments are the archive, the folder, the checksum and the source that
-// exists, if any. Whatever fails, also an interrupt, is taken back before it returns.
+// exists, if any. Whatever fails before the stack runs, also an interrupt, is taken back before it returns; the routes
+// and ports that follow never take the import back.
 func runStackImportStep(ctx context.Context, c Command) error {
 	r, enable, err := parseStackImport(c.Argv[1:])
 	if err != nil || enable || len(c.Secret) == 0 {
@@ -118,6 +122,7 @@ func (x *importRun) run(ctx context.Context) error {
 		}
 	}
 	_ = os.RemoveAll(path.Join(x.h.dumps, x.parts.Stack))
+	x.setUp(ctx)
 	return nil
 }
 
@@ -399,6 +404,7 @@ func (x *importRun) bind(ctx context.Context) error {
 }
 
 func (x *importRun) start(ctx context.Context) error {
+	x.join(ctx)
 	note, err := stackImport.Start(ctx, x.parts.Stack)
 	if err == nil && note != "" {
 		_, _ = fmt.Fprintln(x.progress, "Note: "+note)

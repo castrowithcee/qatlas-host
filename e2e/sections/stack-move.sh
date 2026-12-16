@@ -4,16 +4,20 @@
 # settings and a secrets.env. Its export stops it and writes a file that holds neither the secret nor the row of the
 # database in the clear. A second host of the same image, with Docker and only the installed qhost, gets the file. There a
 # wrong passphrase is refused, the preview changes nothing, and an import without --enable-deploy stops before any change.
-# An import whose port is taken fails at the first run and leaves nothing of the stack: no container, volume, network,
-# folder, source, drop-in entry, dump, private folder or pulled image. With the port free the import
-# succeeds: the database has the row, the data folder its file with the numeric owner, the volume its file, secrets.env
+# A port of the stack that is taken blocks the preview. An import without the external network of the app loads the dump and
+# fails at the first run, in docker compose up, and leaves nothing of the stack: no container, volume, network,
+# folder, source, drop-in entry, dump, private folder or pulled image. The archive has two routes and an open port with its
+# reason. With the network, Traefik and ufw on the second host the import succeeds although one of the domains has a route
+# there already, which is named: the other route is in the list, the proxy answers for it with the app, and the port is
+# open with its reason. The database has the row, the data folder its file with the numeric owner, the volume its file, secrets.env
 # and the settings are the same, the first commit lacks the secret, and the run succeeded. A second import of the same
 # archive is refused and leaves the stack running. No journal or log of the second host holds the passphrase.
-# Then the stack is removed there and the same archive goes into a local source that exists and has a stack of its own:
-# with the port taken the import fails at its first run and its commit is reverted, the working copy is clean and nothing
-# of the stack is left; with the port free it succeeds with the same data in exactly one new commit, which holds the
+# Then the stack is removed there, with its route and its port, and the same archive goes into a local source that exists and has a stack of its own:
+# without the network the import fails at its first run and its commit is reverted, the working copy is clean and nothing
+# of the stack is left; with the network it succeeds with the same data in exactly one new commit, which holds the
 # folder and the settings and no secret. The other stack of the source runs on without a restart through both.
-# Needs install: the deploy service of the first host and the test release the second host installs.
+# Needs install: the deploy service of the first host and the test release the second host installs. It uses the helpers
+# of the sections access (fwp_restore), software and traefik-routes (the answers of a proxy).
 # Leaves the first host as before and removes the second one. Debian only, as the second host is not prepared for others.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -22,6 +26,11 @@ sm_source=/srv/e2e-move-source
 sm_folder=/srv/$sm_stack
 sm_dropin=/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf
 sm_port=18090
+sm_reason='e2e move port'
+# The external network the app joins, the domain that moves and the one that is taken on the second host.
+sm_net=e2e-move-shared
+sm_domain=move.routes.test
+sm_taken=taken.routes.test
 # The source of the second host that exists before the import, with the stack $sm_other.
 sm_target=/srv/e2e-move-target
 sm_other=move-other
@@ -31,9 +40,10 @@ sm_sql() {
 	docker exec "$host" sh -c "docker exec \$(docker ps -q --filter label=com.docker.compose.project=$sm_stack --filter label=com.docker.compose.service=db) psql -h 127.0.0.1 -U postgres -tAc \"\$1\"" sh "$1"
 }
 
-# sm_objects prints what the engine of $host has of the stack: containers, volumes and networks.
+# sm_objects prints what $host has of the stack: containers, volumes, networks with the one to the proxy, and the join.
 sm_objects() {
-	docker exec "$host" sh -c "docker ps -aq --filter label=com.docker.compose.project=$sm_stack; docker volume ls -q | grep '^$sm_stack' || true; docker network ls -q --filter label=com.docker.compose.project=$sm_stack"
+	docker exec "$host" sh -c "docker ps -aq --filter label=com.docker.compose.project=$sm_stack; docker volume ls -q | grep '^$sm_stack' || true; docker network ls -q --filter label=com.docker.compose.project=$sm_stack
+		docker network ls --format '{{.Name}}' | grep -x 'qhost-proxy-$sm_stack' || true; find /var/lib/qhost-deploy/networks -name '$sm_stack.yml' 2>/dev/null || true"
 }
 
 # sm_import imports the archive on the second host with the passphrase $1 and the further arguments.
@@ -61,6 +71,7 @@ sm_diagnose() {
 	log "scenario: import: $(sm_err 2>&1 | tail -n 40)"
 	log "scenario: containers: $(docker exec "$host" docker ps -a --format '{{.Names}} {{.Image}} {{.Status}}' 2>&1)"
 	log "scenario: volumes: $(docker exec "$host" docker volume ls 2>&1)"
+	log "scenario: routes: $(as_admin 'qhost route list 2>&1')"
 	log "scenario: journal of the deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 60 --no-pager -o cat 2>&1)"
 }
 
@@ -109,6 +120,9 @@ services:
       DEMO_VERSION: 1.0.0
     ports:
       - "$sm_port:8080"
+    networks:
+      - default
+      - shared
     volumes:
       - ./data:/data
       - state:/state
@@ -116,7 +130,13 @@ services:
 volumes:
   pgdata: {}
   state: {}
+
+networks:
+  shared:
+    external: true
+    name: $sm_net
 EOF
+	docker exec "$host" docker network create "$sm_net" >/dev/null || fail 'cannot create the external network'
 	docker exec "$host" sh -ec "cd '$sm_source' && umask 022 && printf 'secrets.env\ndata/\n' >$sm_stack/.gitignore &&
 		printf 'version: 2\nbackup:\n  paths:\n    - data\n  volumes:\n    - pgdata\n    - state\n' >.qatlas/qhost/$sm_stack.yaml &&
 		printf 'the data of the app\n' >$sm_stack/data/note.txt && chown 12345:12346 $sm_stack/data/note.txt && chmod 0640 $sm_stack/data/note.txt &&
@@ -128,6 +148,48 @@ EOF
 	wait_for 'the database to answer' 60 sm_sql 'select 1'
 	sm_sql "create table e2e_move (note text); insert into e2e_move values ('$sm_row')" >/dev/null || fail 'cannot write the row'
 	docker exec "$host" sh -ec "printf 'kept in a volume\n' >/var/lib/docker/volumes/${sm_stack}_state/_data/state.txt" || fail 'cannot write into the volume'
+}
+
+# sm_make_routes gives the stack of the first host two routes and opens its port. The first host has no proxy, so the list
+# of routes is written as qhost writes it; the export only reads it.
+sm_make_routes() {
+	docker exec "$host" test ! -e /srv/qhost || fail 'the first host has /srv/qhost already'
+	sm_target_json="{\"kind\": \"stack\", \"stack\": \"$sm_stack\", \"service\": \"app\", \"port\": 8080}"
+	printf '{"version": 1, "routes": [{"domain": "%s", "target": %s, "cert": "internal"}, {"domain": "%s", "target": %s, "cert": "internal"}]}\n' \
+		"$sm_domain" "$sm_target_json" "$sm_taken" "$sm_target_json" |
+		docker exec -i "$host" sh -ec 'mkdir -p /srv/qhost/stacks/.qhost && cat >/srv/qhost/stacks/.qhost/routes.json' || fail 'cannot write the list of routes'
+	docker exec "$host" ufw --force enable >/dev/null 2>&1 || fail 'ufw could not be turned on'
+	out=$(as_admin "sudo qhost host apply firewall.open $sm_port tcp '$sm_reason' --confirm 2>&1") || fail "firewall.open failed: $out"
+}
+
+# sm_make_proxy gives the second host the image of the backup helper, which the runs after the first one need, a proxy,
+# ufw and a route for the domain $sm_taken.
+sm_make_proxy() {
+	load_backup_helper
+	use_backup_image
+	wait_for 'the deploy service to answer' 30 qd status
+	out=$(as_admin 'sudo qhost --output json software install traefik --confirm 2>&1') || fail "software install traefik failed: $out"
+	wait_for 'the proxy stack to run' 180 rt_proxy_running
+	docker exec "$host" ufw --force enable >/dev/null 2>&1 || fail 'ufw could not be turned on'
+	out=$(as_admin "sudo qhost route add $sm_taken host 9000 --cert internal --confirm 2>&1") || fail "route add failed: $out"
+}
+
+# sm_set_up fails unless the import whose report is $1 set up the free route and the port and named the taken domain, with
+# one run of the stack, which had $2 runs before.
+sm_set_up() {
+	[ "$(stack_run_count "$sm_stack")" = "$(($2 + 1))" ] || fail "the import did not make exactly one run, $2 were there before: $(qd stack runs "$sm_stack")"
+	printf '%s' "$1" | jq -e --arg d "$sm_domain" --arg t "$sm_taken" --arg p "$sm_port/tcp" '(.setup | map({key: .name, value: .}) | from_entries) as $s |
+		$s[$d].result == "set-up" and $s[$p].result == "set-up" and $s[$t].result == "not-set-up" and ($s[$t].command | contains("route add"))' >/dev/null || fail "unexpected setup: $1 $(sm_err)"
+	as_admin 'qhost route list' | grep -F "$sm_domain" | grep -q "$sm_stack" || fail "route list does not show the route: $(as_admin 'qhost route list')"
+	as_admin 'qhost route list' | grep -F "$sm_taken" | grep -q 9000 || fail "the route of the taken domain changed: $(as_admin 'qhost route list')"
+	docker exec "$host" ufw status | grep -F "$sm_port/tcp" | grep -qF "$sm_reason" || fail "the port is not open with its reason: $(docker exec "$host" ufw status)"
+	wait_for "the proxy to answer for $sm_domain with the app" 180 rt_answers "$sm_domain" "$sm_stack 1.0.0"
+}
+
+# sm_first_run_failed fails unless the failed import, whose output is $1, got as far as its first run.
+sm_first_run_failed() {
+	printf '%s %s' "$1" "$(sm_err)" | grep -q 'the first run .* ended' || fail "the import did not fail at its first run: $1 $(sm_err)"
+	printf '%s %s' "$1" "$(sm_err)" | grep -q 'nothing is left' || fail "the failed import does not say that nothing is left: $1 $(sm_err)"
 }
 
 # sm_take_port and sm_free_port occupy and free the port of the stack on $host.
@@ -159,7 +221,9 @@ sm_data() {
 # sm_make_target removes the imported stack with its source from the second host and makes the target source with the
 # other stack, which needs no port.
 sm_make_target() {
-	out=$(qd stack remove "$sm_stack" --confirm-stack "$sm_stack") || fail "stack remove of $sm_stack failed: $out"
+	out=$(qd stack remove "$sm_stack" --confirm-stack "$sm_stack" --close-port "$sm_port/tcp") || fail "stack remove of $sm_stack failed: $out"
+	if as_admin 'qhost route list' | grep -qF "$sm_domain"; then fail 'the removal left the route of the stack'; fi
+	if docker exec "$host" ufw status | grep -qF "$sm_port/tcp"; then fail 'the removal left the port of the stack open'; fi
 	out=$(qd source remove "$sm_folder" --yes) || fail "source remove of $sm_folder failed: $out"
 	docker exec "$host" rm -rf "$sm_folder"
 	docker exec "$host" docker image rm "$test_postgres_image" >/dev/null || fail 'cannot remove the image of the database'
@@ -173,7 +237,7 @@ sm_make_target() {
 	wait_for "the first run of $sm_other" 120 stack_settled "$sm_other" succeeded
 }
 
-# sm_into imports the archive into the target source on the second host, first with the port taken.
+# sm_into imports the archive into the target source on the second host, first without the external network.
 sm_into() {
 	step 'the stack leaves the second host, which gets a local source with another stack'
 	sm_make_target
@@ -182,10 +246,11 @@ sm_into() {
 	out=$(sm_import "$sm_passphrase" --into "$sm_target" --plan) || fail "stack import --into --plan failed: $(sm_err)"
 	printf '%s' "$out" | jq -e --arg d "$sm_target" --arg s "$sm_stack" '.into.path == $d and .into.remote == false and .folder == $d + "/" + $s and .can_import' >/dev/null || fail "unexpected preview: $out"
 
-	step 'an import into that source whose port is taken is reverted and leaves the other stack running'
-	sm_take_port
-	if out=$(sm_import "$sm_passphrase" --into "$sm_target" --confirm --yes); then fail "an import without its port succeeded: $out"; fi
-	printf '%s %s' "$out" "$(sm_err)" | grep -q 'nothing is left' || fail "the failed import does not say that nothing is left: $out $(sm_err)"
+	step 'an import into that source whose first run fails is reverted and leaves the other stack running'
+	docker exec "$host" docker network rm "$sm_net" >/dev/null || fail 'cannot remove the external network'
+	if out=$(sm_import "$sm_passphrase" --into "$sm_target" --confirm --yes); then fail "an import without its external network succeeded: $out"; fi
+	sm_first_run_failed "$out"
+	sm_err | grep -q 'joins the network with the proxy' || fail "the app did not join the network with the proxy before the first run: $(sm_err)"
 	printf '%s %s' "$out" "$(sm_err)" | grep -q "$(sm_git rev-parse HEAD)" || fail "the failed import does not name the commit that reverts it: $out $(sm_err)"
 	[ "$(sm_git rev-list --count "$sm_base..HEAD")" = 2 ] || fail "the failed import did not make a commit and its revert: $(sm_git log --oneline)"
 	sm_git log -1 --format=%s | grep -q "revert the import of stack $sm_stack" || fail "the last commit is no revert: $(sm_git log --oneline)"
@@ -199,13 +264,15 @@ sm_into() {
 	done
 	if docker exec "$host" docker image inspect "$test_postgres_image" >/dev/null 2>&1; then fail 'the failed import into a source left the image of the database'; fi
 	[ "$(sm_other_state)" = "$sm_runs" ] || fail "the other stack did not run on: $sm_runs, now $(sm_other_state)"
-	sm_free_port
+	docker exec "$host" docker network create "$sm_net" >/dev/null || fail 'cannot create the external network'
 
-	step 'with the port free the stack joins the source in one commit and the other stack runs on'
+	step 'with the network the stack joins the source in one commit and the other stack runs on'
 	sm_base=$(sm_git rev-parse HEAD)
+	sm_count=$(stack_run_count "$sm_stack")
 	out=$(sm_import "$sm_passphrase" --into "$sm_target" --confirm --yes) || fail "the import into a source failed: $out $(sm_err)"
 	stack_settled "$sm_stack" succeeded || fail "the first run did not succeed: $(qd status)"
 	sm_data "$sm_target/$sm_stack"
+	sm_set_up "$out" "$sm_count"
 	[ "$(sm_git rev-list --count "$sm_base..HEAD")" = 1 ] || fail "the import did not make exactly one commit: $(sm_git log --oneline)"
 	sm_git log -1 --format=%s | grep -q "Import stack $sm_stack by $admin" || fail "the commit does not name the person: $(sm_git log -1 --format=%s)"
 	out=$(sm_git show --format= --name-only HEAD | LC_ALL=C sort | tr '\n' ' ')
@@ -222,11 +289,12 @@ scenario_stack_move() {
 	sm_row=row-$(date +%s)
 	# A passphrase in the form qhost makes: eight groups of four of a-z and 2-7.
 	sm_passphrase=$(LC_ALL=C tr -dc 'a-z2-7' </dev/urandom | head -c 32 | sed 's/..../&-/g; s/-$//')
-	step 'a stack with a database, a data folder, volumes, settings and a secret runs on the first host'
+	step 'a stack with a database, a data folder, volumes, settings, a secret, two routes and an open port runs on the first host'
 	sm_dropin_saved=$work/stack-move-stack-folders.conf
 	rm -f "$sm_dropin_saved"
 	if docker exec "$host" test -e "$sm_dropin"; then docker exec "$host" cat "$sm_dropin" >"$sm_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
 	sm_make_stack
+	sm_make_routes
 
 	step 'the export stops the stack and writes a file only the passphrase opens'
 	out=$(printf '{"passphrase":"%s","confirm":"%s"}' "$sm_passphrase" "${sm_passphrase##*-}" |
@@ -239,6 +307,8 @@ scenario_stack_move() {
 	done
 	[ -z "$(docker exec "$host" docker ps -q --filter "label=com.docker.compose.project=$sm_stack")" ] || fail 'the stack runs after the export'
 	docker exec "$host" cat "/home/$admin/move.tar.age" >"$work/move.tar.age"
+	fwp_restore
+	docker exec "$host" rm -rf /srv/qhost
 
 	step 'a second host with Docker and only the installed qhost gets the file'
 	sm_second_host
@@ -251,27 +321,33 @@ scenario_stack_move() {
 	sm_err | grep -q 'passphrase does not open' || fail "the refusal does not name the passphrase: $(sm_err)"
 	out=$(sm_import "$sm_passphrase" --plan) || fail "stack import --plan failed: $(sm_err)"
 	printf '%s' "$out" | jq -e --arg s "$sm_stack" --arg d "$sm_folder" '.stack == $s and .folder == $d and .blocked == false and .host_checked == false and (.mounts | length) == 0 and
-		(.rights | length) == 0 and ([.volumes[].name] | sort) == [$s + "_pgdata", $s + "_state"] and (.dumps | map(select(.load and .service == "db")) | length) == 1' >/dev/null || fail "unexpected preview: $out"
+		([.rights[].key] == ["external"]) and ([.routes[].code] == ["route-no-proxy", "route-no-proxy"]) and ([.ports[].code] == ["port-no-firewall"]) and ([.volumes[].name] | sort) == [$s + "_pgdata", $s + "_state"] and (.dumps | map(select(.load and .service == "db")) | length) == 1' >/dev/null || fail "unexpected preview: $out"
 	if printf '%s' "$out" | grep -qF "$sm_secret"; then fail 'the preview shows the secret'; fi
 	if sm_import "$sm_passphrase" --confirm --yes >/dev/null; then fail 'an import without a deploy service succeeded'; fi
 	sm_err | grep -q -- '--enable-deploy' || fail "the refusal does not name --enable-deploy: $(sm_err)"
 	if docker exec "$host" test -e /usr/local/lib/systemd/system/qhost-deploy.service; then fail 'a refused import set up the deploy service'; fi
 	sm_nothing 'the refusals'
 
-	step 'an import whose port is taken fails at its first run and leaves nothing of the stack'
+	step 'a port that is taken blocks the import, and an import without its external network fails at its first run and leaves nothing of the stack'
 	sm_take_port
-	if out=$(sm_import "$sm_passphrase" --enable-deploy --confirm --yes); then fail "an import without its port succeeded: $out"; fi
-	printf '%s %s' "$out" "$(sm_err)" | grep -q 'nothing is left' || fail "the failed import does not say that nothing is left: $out $(sm_err)"
+	out=$(sm_import "$sm_passphrase" --plan) || fail "stack import --plan failed: $(sm_err)"
+	printf '%s' "$out" | jq -e --arg p "$sm_port/tcp" '.blocked and ([.blocks[].code] == ["port-taken"]) and (.blocks[0].items[0] | contains($p))' >/dev/null || fail "the preview does not name the taken port: $out"
+	sm_free_port
+	if out=$(sm_import "$sm_passphrase" --enable-deploy --confirm --yes); then fail "an import without its external network succeeded: $out"; fi
+	sm_first_run_failed "$out"
 	sm_nothing 'the failed import'
 	docker exec "$host" docker image inspect "registry.$domain/demo/app:1.0.0" >/dev/null || fail 'the failed import removed an image that was there before'
 	[ "$(qd_stdout --output json source list | jq '[.. | strings | select(. == "'$sm_folder'")] | length')" = 0 ] || fail 'the failed import left its source'
-	sm_free_port
 
-	step 'with the port free the import sets up the stack with its data, its settings and its secret'
+	step 'with the network, a proxy and ufw the import sets up the stack with its data, settings and secret, its free route and its port'
+	docker exec "$host" docker network create "$sm_net" >/dev/null || fail 'cannot create the external network'
+	sm_make_proxy
+	sm_count=$(stack_run_count "$sm_stack")
 	out=$(sm_import "$sm_passphrase" --confirm --yes) || fail "the import failed: $out $(sm_err)"
 	if printf '%s %s' "$out" "$(sm_err)" | grep -qF "$sm_passphrase"; then fail 'the import printed the passphrase'; fi
 	stack_settled "$sm_stack" succeeded || fail "the first run did not succeed: $(qd status)"
 	sm_data "$sm_folder"
+	sm_set_up "$out" "$sm_count"
 	[ "$(docker exec "$host" cat "$sm_folder/.qatlas/qhost/$sm_stack.yaml")" = "$(docker exec "$sm_first" cat "$sm_source/.qatlas/qhost/$sm_stack.yaml")" ] || fail 'the settings are others'
 	out=$(docker exec "$host" git -c safe.directory='*' -C "$sm_folder" ls-files | sort | tr '\n' ' ')
 	[ "$out" = ".gitignore .qatlas/qhost/$sm_stack.yaml compose.yaml " ] || fail "the first commit holds other files: $out"
@@ -298,6 +374,7 @@ scenario_stack_move() {
 	rm -f "$work/move.tar.age"
 	docker exec "$host" rm -f "/home/$admin/move.tar.age"
 	docker exec "$host" docker compose -p "$sm_stack" down --remove-orphans -v >/dev/null 2>&1 || true
+	docker exec "$host" docker network rm "$sm_net" >/dev/null || fail 'cannot remove the external network'
 	out=$(qd --output json source remove "$sm_source" --yes) || fail "source remove of $sm_source failed: $out"
 	docker exec "$host" rm -rf "$sm_source"
 	if [ -e "$sm_dropin_saved" ]; then
@@ -307,5 +384,5 @@ scenario_stack_move() {
 	fi
 	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
 	restart_service
-	log "scenario: $sm_stack moved to a second host with its database, data, volumes, settings and secret; a failed import left nothing, also in a source that existed"
+	log "scenario: $sm_stack moved to a second host with its database, data, volumes, settings, secret, route and port; a failed import left nothing, also in a source that existed"
 }

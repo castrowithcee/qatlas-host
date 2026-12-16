@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/netshow"
 	"github.com/castrowithcee/qatlas-host/internal/stackimport"
 )
 
@@ -66,7 +67,7 @@ func importText(p stackimport.Preview) string {
 		}
 	}
 	part("Not checked, so the stack may do more than shown:", unchecked)
-	part("Routes and ports of the old host, not set up by the import:", importRoutes(p))
+	part("Routes and ports of the old host, set up once the stack runs:", importRoutes(p))
 	return b.String()
 }
 
@@ -177,17 +178,59 @@ func importDumps(p stackimport.Preview) []string {
 func importRoutes(p stackimport.Preview) []string {
 	var out []string
 	for _, r := range p.Routes {
-		out = append(out, "route "+r.Domain+" to "+r.Service)
+		line := "route " + r.Domain + " to " + r.Service
+		if r.Port != 0 {
+			line += fmt.Sprintf(", port %d", r.Port)
+		}
+		if r.Cert != "" {
+			line += ", certificate " + r.Cert
+		}
+		out = append(append(out, line+": "+importState[r.State]), outcomeText(r.Outcome)...)
+		if text := importDNSText(r); text != "" {
+			out = append(out, "  "+text)
+		}
 	}
 	for _, x := range p.Ports {
 		line := fmt.Sprintf("port %d of %s", x.Port, x.Service)
-		if x.Open {
-			line += ", was open in the firewall"
-			if x.Reason != "" {
-				line += ": " + x.Reason
-			}
+		if x.Reason != "" {
+			line += ", for the reason " + fmt.Sprintf("%q", x.Reason)
 		}
-		out = append(out, line)
+		out = append(append(out, line+": "+importState[x.State]), outcomeText(x.Outcome)...)
 	}
 	return out
+}
+
+var importState = map[string]string{stackimport.StateSetUp: "is set up", stackimport.StateThere: "there already", stackimport.StateConflict: "CONFLICT, not set up",
+	stackimport.StateNotPossible: "NOT set up", stackimport.StateUnchecked: "is set up if root finds nothing against it", stackimport.StateClosed: "stays closed"}
+
+// outcomeText is why a route or a port is not simply set up, and what to do.
+func outcomeText(o stackimport.Outcome) []string {
+	if o.Why == "" {
+		return nil
+	}
+	why := o.Why
+	if o.Detail != "" {
+		why += " (" + o.Detail + ")"
+	}
+	out := []string{"  " + strings.TrimSpace(why+". "+o.Fix)}
+	if o.Command != "" {
+		out = append(out, "  by hand: "+o.Command)
+	}
+	return out
+}
+
+// importDNSText says where the record of a domain points whose certificate needs it to point here.
+func importDNSText(r stackimport.Route) string {
+	const need = "; the certificate succeeds only once it points to this host, and qhost sets no DNS record"
+	switch r.DNS {
+	case netshow.DNSHere:
+		return "its DNS record points to this host"
+	case netshow.DNSElsewhere:
+		return "its DNS record points to " + strings.Join(r.Addresses, ", ") + ", no address this host knows as its own" + need
+	case netshow.DNSNone:
+		return "it has no DNS record" + need
+	case netshow.DNSFailed:
+		return "its DNS record could not be looked up" + need
+	}
+	return ""
 }

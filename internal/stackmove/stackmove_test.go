@@ -15,7 +15,7 @@ func demoHost() Host {
 	return Host{
 		Routes: func() (routes.List, error) {
 			return routes.List{Routes: []routes.Route{
-				{Domain: "shop.example.test", Target: routes.Target{Kind: routes.KindStack, Stack: "shop", Service: "web"}},
+				{Domain: "shop.example.test", Target: routes.Target{Kind: routes.KindStack, Stack: "shop", Service: "web", Port: 8080}, Cert: routes.CertACME},
 				{Domain: "other.example.test", Target: routes.Target{Kind: routes.KindStack, Stack: "other", Service: "web"}},
 				{Domain: "host.example.test", Target: routes.Target{Kind: routes.KindHost}},
 			}}, nil
@@ -40,7 +40,7 @@ func demoResult() control.StackMoveCheckResult {
 
 func TestAddListsRoutesPortsAndWebhooksOfTheStack(t *testing.T) {
 	res := demoHost().Add(demoResult())
-	if !slices.Equal(res.Routes, []control.StackMoveRoute{{Domain: "shop.example.test", Service: "web"}}) {
+	if !slices.Equal(res.Routes, []control.StackMoveRoute{{Domain: "shop.example.test", Service: "web", Port: 8080, Cert: "acme"}}) {
 		t.Fatalf("routes = %+v", res.Routes)
 	}
 	if !res.Ports[0].Open || res.Ports[0].Reason != "shop" || res.Ports[1].Open {

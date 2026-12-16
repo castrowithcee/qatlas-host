@@ -67,5 +67,5 @@ func CaddyContainer(d control.ContainerDetail) *Found {
 	if len(ports) > 0 {
 		parts = append(parts, "published ports "+strings.Join(ports, ", "))
 	}
-	return &Found{Proxy: ProxyCaddy, Router: "caddy", Rule: "image " + d.Image + ", " + strings.Join(parts, ", ")}
+	return &Found{Proxy: ProxyCaddy, Router: "caddy", Rule: containerRule + d.Image + ", " + strings.Join(parts, ", ")}
 }

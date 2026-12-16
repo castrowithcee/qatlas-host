@@ -44,18 +44,28 @@ const stackImportLong = "import runs the action stack.import as root and sets up
 	"of the archive), devices, capabilities, the commands of the settings, the images, the data, the dumps and what could\n" +
 	"not be checked. It lists as a block what stands against the import: a name, a Compose project, a volume or a folder\n" +
 	"that is there already, an overlap with a source of any engine, an image that does not exist for the architecture of\n" +
-	"this host, a stack qhost cannot read, or too little space (the data may take half of the free space, because it is\n" +
-	"unpacked first and then copied). --plan shows only the preview and changes nothing, with --output json as an object.\n" +
+	"this host, a port the stack publishes that is taken, also one on loopback, a stack qhost cannot read, or too little\n" +
+	"space (the data may take half of the free space, because it is unpacked first and then copied). --plan shows only the\n" +
+	"preview and changes nothing, with --output json as an object.\n" +
 	"Without --confirm the command stops after the preview with exit code 2; with it a terminal is asked once more, and\n" +
 	"--yes answers.\n" +
 	"The import then unpacks the archive into a private folder and checks that it is the file of the preview, copies the\n" +
 	"stack folder with the owners as numbers and the modes (setuid and setgid are dropped), sets secrets.env to 0600 for\n" +
 	"root, creates and fills the named volumes, commits the files that define the stack, pulls the images, loads the dumps\n" +
 	"into the databases, starts the stack and waits for its first run. ACLs and other extended attributes do not move. The\n" +
-	"output of a backup command is not loaded. Routes, ports, webhooks, grants, registry logins and external networks and\n" +
-	"volumes are not set up; a stack whose HTTP check needs a route counts as imported once it runs.\n" +
-	"If a step fails or you interrupt the import, it takes back everything it made, with the images it pulled, and says\n" +
-	"that nothing is left or names exactly what is and how to remove it. The archive and the old host never change. In a\n" +
+	"output of a backup command is not loaded. Webhooks, grants, registry logins and external networks and volumes are not\n" +
+	"set up; a stack whose HTTP check needs a route counts as imported once it runs.\n" +
+	"A service that gets a route joins the network with the proxy before the first run. Once the stack runs, the import adds\n" +
+	"the routes of the old host (route.add) and opens its ports (firewall.open), each as a change of its own that 'qhost host\n" +
+	"undo' takes back. The preview says for each whether it is set up, there already, a conflict or not possible, with the command\n" +
+	"to do it by hand: a domain that is taken in 'qhost route list' or by labels, a host without the proxy of a recipe, a\n" +
+	"firewall qhost does not lead, an archive without the port of the route. Only tcp ports that the firewall of the old host\n" +
+	"had open and that the compose files publish are opened, with the reason of the old host. For a certificate of Let's\n" +
+	"Encrypt the preview looks up where the DNS record of the domain points: the certificate succeeds only once it points to\n" +
+	"this host, and qhost sets no DNS record. A route or port that fails, or an interrupt meanwhile, does not take the import\n" +
+	"back: the command names what is not set up and why, as setup in the result.\n" +
+	"If a step before that fails or you interrupt it, the import takes back everything it made, with the images it pulled,\n" +
+	"and says that nothing is left or names exactly what is and how to remove it. The archive and the old host never change. In a\n" +
 	"source of --into it reverts its commit with another one, pushed as well, and names both; the source, its other stacks\n" +
 	"and commits of others stay. When the remote refuses the push, there is no commit.\n" +
 	"After a kill -9 or a power cut half of the import can be left: run 'sudo qhost stack remove <stack>', then\n" +
@@ -144,10 +154,12 @@ func runStackImport(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 	if err != nil {
 		return err
 	}
+	var done []hostchange.StackImportSetup
+	c.SetContext(hostchange.WithStackImportSetup(c.Context(), &done))
 	return gate.Run(cobracli.Request{Question: "Import the stack " + p.Stack + " and let it do on this host what the preview lists?", Changes: true}, func() error {
 		return applyChangeTo(c, program, secrets, action, 0, nil,
 			changeRun{live: c.ErrOrStderr(), secret: input, fields: func() []output.Field {
-				return []output.Field{{Name: "stack", Value: p.Stack}, {Name: "folder", Value: p.Folder}, {Name: "source", Value: cmp.Or(p.Into.Path, p.Folder)}}
+				return []output.Field{{Name: "stack", Value: p.Stack}, {Name: "folder", Value: p.Folder}, {Name: "source", Value: cmp.Or(p.Into.Path, p.Folder)}, importSetupField(program.Format(), done)}
 			}})
 	})
 }

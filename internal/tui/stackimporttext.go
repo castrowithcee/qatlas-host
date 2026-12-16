@@ -65,10 +65,6 @@ const (
 	textImportOldUnchecked      kittui.TextID = "stackimport.oldunchecked"
 	textHeadImportUnchecked     kittui.TextID = "stackimport.head.unchecked"
 	textImportUnchecked         kittui.TextID = "stackimport.unchecked"
-	textHeadImportRoutes        kittui.TextID = "stackimport.head.routes"
-	textImportPort              kittui.TextID = "stackimport.port"
-	textImportPortOpen          kittui.TextID = "stackimport.portopen"
-	textImportPortReason        kittui.TextID = "stackimport.portreason"
 	textFieldImportInto         kittui.TextID = "stackimport.fieldinto"
 	textHintImportInto          kittui.TextID = "stackimport.hintinto"
 	textImportOwn               kittui.TextID = "stackimport.own"
@@ -148,8 +144,8 @@ var stackImportTexts = map[kittui.TextID][2]string{
 		"Der Deploy-Dienst ist noch nicht eingerichtet: Er wird zuerst eingerichtet, und der Bereich Deployment wird eingeschaltet. Beides bleibt, wenn der Import zurückgenommen wird.",
 	},
 	textWhatImport: {
-		"The import makes the folder, copies the files, secrets, data and volumes of the stack, loads its dumps, pulls its images and starts it. If a step fails, it takes back everything it made. The archive and the old host never change.",
-		"Der Import legt den Ordner an, kopiert Dateien, Geheimnisse, Daten und Volumes des Stacks, lädt seine Dumps, holt seine Images und startet ihn. Scheitert ein Schritt, nimmt er alles zurück, was er angelegt hat. Das Archiv und der alte Host bleiben unverändert.",
+		"The import makes the folder, copies the files, secrets, data and volumes of the stack, loads its dumps, pulls its images and starts it. If a step fails, it takes back everything it made. Once the stack runs, it sets up the routes and ports as the preview lists them; one that fails does not take the import back. The archive and the old host never change.",
+		"Der Import legt den Ordner an, kopiert Dateien, Geheimnisse, Daten und Volumes des Stacks, lädt seine Dumps, holt seine Images und startet ihn. Scheitert ein Schritt, nimmt er alles zurück, was er angelegt hat. Läuft der Stack, richtet er die Routen und Ports so ein, wie die Vorschau sie aufführt. Scheitert davon etwas, bleibt der Import bestehen. Das Archiv und der alte Host bleiben unverändert.",
 	},
 	textImportInto: {"Stack %s, folder %s", "Stack %s, Ordner %s"},
 	textImportArchive: {
@@ -242,12 +238,6 @@ var stackImportTexts = map[kittui.TextID][2]string{
 		"Nicht geprüft, darum darf der Stack mehr als gezeigt (%d)",
 	},
 	textImportUnchecked: {"%s: %s", "%s: %s"},
-	textHeadImportRoutes: {
-		"Routes and ports of the old host, not set up by the import (%d)",
-		"Routen und Ports des alten Hosts, vom Import nicht eingerichtet (%d)",
-	},
-	textImportPort:      {"Port %d of %s", "Port %d von %s"},
-	textImportPortOpen:  {"Port %d of %s, was open in the firewall", "Port %d von %s, war in der Firewall offen"},
 	textFieldImportInto: {"Into", "Wohin"},
 	textHintImportInto: {
 		"A new stack folder of its own, or a source that exists, where the stack becomes a folder in one commit.",
@@ -285,13 +275,12 @@ var stackImportTexts = map[kittui.TextID][2]string{
 		"Der Ordner kommt in einem Commit in die Quelle %s. Die Quelle hat kein Remote, darum wird nichts gepusht.",
 	},
 	textHeadImportSource: {"What to know of the source (%d)", "Was zur Quelle zu wissen ist (%d)"},
-	textImportPortReason: {"Port %d of %s, was open in the firewall: %s", "Port %d von %s, war in der Firewall offen: %s"},
 }
 
 func stackImportEnglish() map[kittui.TextID]string {
-	return joinTexts(pickTexts(stackImportTexts, 0), importIssueWords(0))
+	return joinTexts(pickTexts(stackImportTexts, 0), importIssueWords(0), importSetupWords(0))
 }
 
 func stackImportGerman() map[kittui.TextID]string {
-	return joinTexts(pickTexts(stackImportTexts, 1), importIssueWords(1))
+	return joinTexts(pickTexts(stackImportTexts, 1), importIssueWords(1), importSetupWords(1))
 }

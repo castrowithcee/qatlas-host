@@ -39,7 +39,8 @@ func (m *Model) importLines(p stackimport.Preview, width int) []string {
 	lines = append(lines, m.importRightsLines(p, width)...)
 	lines = append(lines, m.importNoteLines(p, width)...)
 	lines = append(lines, m.importWithLines(p, width)...)
-	return append(lines, m.importOldHostLines(p, width)...)
+	lines = append(lines, m.importOldHostLines(p, width)...)
+	return append(lines, m.importSetupLines(p, width)...)
 }
 
 // importBlockLines are what stands against the import: the blocks with what to do, and the parts that could not be
@@ -243,7 +244,7 @@ func (m *Model) importWithLines(p stackimport.Preview, width int) []string {
 	return lines
 }
 
-// importOldHostLines are the notes of the export, what nobody could check, and the routes and ports of the old host.
+// importOldHostLines are the notes of the export and what nobody could check.
 func (m *Model) importOldHostLines(p stackimport.Preview, width int) []string {
 	t := m.text
 	var lines []string
@@ -256,7 +257,7 @@ func (m *Model) importOldHostLines(p stackimport.Preview, width int) []string {
 			lines = append(lines, m.wrapped(detailIndent, style, s, width)...)
 		}
 	}
-	var notes, unchecked, routes []string
+	var notes, unchecked []string
 	for _, w := range p.Warnings {
 		notes = append(notes, strings.TrimSuffix(w.Reason+": "+strings.Join(w.Items, ", "), ": "))
 	}
@@ -268,21 +269,7 @@ func (m *Model) importOldHostLines(p stackimport.Preview, width int) []string {
 			unchecked = append(unchecked, t.Lookup(textImportUnchecked, n.What, n.Reason))
 		}
 	}
-	for _, r := range p.Routes {
-		routes = append(routes, t.Lookup(textMcRoute, r.Domain, r.Service))
-	}
-	for _, x := range p.Ports {
-		id, args := textImportPort, []any{x.Port, x.Service}
-		if x.Open {
-			id = textImportPortOpen
-			if x.Reason != "" {
-				id, args = textImportPortReason, append(args, x.Reason)
-			}
-		}
-		routes = append(routes, t.Lookup(id, args...))
-	}
 	section(kittui.StyleHint, textHeadImportNotes, notes)
 	section(kittui.StyleWarn, textHeadImportUnchecked, unchecked)
-	section(kittui.StyleText, textHeadImportRoutes, routes)
 	return lines
 }

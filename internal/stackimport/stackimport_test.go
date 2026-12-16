@@ -341,7 +341,7 @@ func TestPreviewNamesWhatTheStackMayDoOnTheHost(t *testing.T) {
 			t.Errorf("a value of secrets.env is shown: %+v", n)
 		}
 	}
-	if !slices.Equal(what, []string{"unresolved", "included-files", "volumes"}) {
+	if !slices.Equal(what, []string{"unresolved", "included-files", "volumes", "ports"}) {
 		t.Errorf("not checked = %+v", p.NotChecked)
 	}
 	if !slices.Contains(p.CheckArgs().Volumes, "shop_extra") {

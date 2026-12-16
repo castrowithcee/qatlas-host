@@ -84,10 +84,13 @@ type Dump struct {
 	Skipped string `json:"skipped,omitempty"`
 }
 
-// Route is a domain the reverse proxy of the old host led to a service of the stack.
+// Route is a domain the reverse proxy of the old host led to a port of a service of the stack. Cert is the kind of its
+// certificate. Without Port or Cert the route cannot be made again from the archive.
 type Route struct {
 	Domain  string `json:"domain"`
 	Service string `json:"service"`
+	Port    int    `json:"port,omitempty"`
+	Cert    string `json:"cert,omitempty"`
 }
 
 // Port is a published port; Open says the firewall of the old host let everyone reach it, for the reason Reason.
