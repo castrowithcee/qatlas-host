@@ -508,6 +508,8 @@ $hook_signing_value
 	br_in_snapshot /var/lib/qhost-host/vault/machine-key && fail 'the snapshot holds the machine key of the vault'
 	br_in_snapshot "$br_marker_stack" && fail "the snapshot holds $br_marker_stack, below a folder backups"
 	br_in_snapshot /var/lib/qhost/metrics.db && fail 'the snapshot holds the live history database'
+	br_in_snapshot /var/lib/qhost-deploy/runtime.db && fail 'the snapshot holds the live runtime database'
+	br_in_snapshot /var/cache/qhost-backup/host/runtime/qhost-deploy.db || fail 'the snapshot holds no copy of the runtime database'
 	docker exec "$host" sh -c "rm -f $br_marker_etc $br_marker_stack; rmdir ${br_marker_stack%/*} ${br_marker_stack%/*/*} 2>/dev/null; true"
 
 	step 'a repository that is gone fails the next run, which the receiver hears of at once as backup-failed'

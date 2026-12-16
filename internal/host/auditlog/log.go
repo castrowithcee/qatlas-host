@@ -100,8 +100,9 @@ func Read(dir string, q Query) (Page, error) {
 
 // LastByStation returns the time of the newest entry of each of ids that names it as its control station, for the
 // ids that have one. It reads the day files newest first in one pass and stops once every id is found; an id that
-// has no entry makes it read the whole retention.
-func LastByStation(dir string, ids []string) (map[string]time.Time, error) {
+// has no entry makes it read the whole retention. service is the UID of the host service: what it did itself, such as
+// the swap of its own key at a host where it has the same id, is no access of a station here.
+func LastByStation(dir string, ids []string, service uint32) (map[string]time.Time, error) {
 	last := map[string]time.Time{}
 	if len(ids) == 0 {
 		return last, nil
@@ -121,7 +122,8 @@ func LastByStation(dir string, ids []string) (map[string]time.Time, error) {
 			return true
 		}
 		id := r.Entry.Station
-		if _, seen := last[id]; id == "" || !want[id] || seen {
+		own := stationSide[r.Entry.Action] || r.Entry.ClientUID != nil && *r.Entry.ClientUID == service
+		if _, seen := last[id]; id == "" || !want[id] || seen || own {
 			return false
 		}
 		last[id] = r.Time

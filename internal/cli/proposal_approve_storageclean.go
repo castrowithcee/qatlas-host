@@ -17,7 +17,7 @@ import (
 // them. Everything else a service keeps is not touched by the cleanup.
 var storageCleanKeys = map[bool][]string{
 	true:  {"metrics.db", "logs", "proposals"},
-	false: {"audit", "service-log", "changelog-cache"},
+	false: {"audit", "service-log", "changelog-cache", "runtime.db"},
 }
 
 // approveStorageClean reviews and applies a proposal of the kind storage-clean or host-storage-clean: it shows the

@@ -15,8 +15,10 @@ import (
 )
 
 // areaControl lists the hosts this host is coupled to as a control station, with the result of the latest query of
-// the host service. It appears only while the purpose area control is on, between Deployment and Platform. It
-// only reads: the host service asks the hosts, a reload here asks them at once, and nothing is changed on them.
+// the host service. It appears only while the purpose area control is on, between Deployment and Platform. The list
+// only reads: the host service asks the hosts, a reload here asks them at once. The view of a host that gave this
+// station the role propose also sends proposals and lists them (see controlproposals.go); nothing changes on that
+// host until an administrator there applies one.
 const areaControl kittui.AreaID = "control"
 
 // HostsReader reads the coupled hosts from the host service; refresh asks the hosts now and waits for their answers.
@@ -51,6 +53,7 @@ type controlState struct {
 	open             bool
 	openID           kittui.ItemID
 	top, total, rows int
+	props            ctlProps
 }
 
 // controlHostsMsg carries a read of the hosts.
@@ -304,11 +307,16 @@ func (m *Model) selectedHost() (control.HostEntry, bool) {
 func (m *Model) openHost(id kittui.ItemID) tea.Cmd {
 	if _, ok := m.ctl.byID[id]; ok {
 		m.ctl.open, m.ctl.openID, m.ctl.top = true, id, 0
+		return m.startProposals()
 	}
 	return nil
 }
 
-func (m *Model) closeHost() { m.ctl.open, m.ctl.openID, m.ctl.top = false, "", 0 }
+// closeHost leaves the view; the proposals read for it are dropped, and so is any answer still on its way.
+func (m *Model) closeHost() {
+	m.ctl.open, m.ctl.openID, m.ctl.top = false, "", 0
+	m.ctl.props = ctlProps{gen: m.ctl.props.gen + 1}
+}
 
 // controlBack is Esc: it closes the view of a host, else it leaves the list as in every list.
 func (m *Model) controlBack(msg tea.KeyPressMsg) {
@@ -323,7 +331,7 @@ func (m *Model) controlBack(msg tea.KeyPressMsg) {
 func (m *Model) controlFooter(common, nav []kittui.Hint) []kittui.Hint {
 	if m.ctl.open {
 		back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
-		return append(append([]kittui.Hint{back}, common...), scrollHints()...)
+		return append(append(append([]kittui.Hint{back}, m.controlHints()...), common...), scrollHints()...)
 	}
 	return m.listFooter(m.ctl.list, len(m.ctl.byID), textKeyDetails, common, nav)
 }

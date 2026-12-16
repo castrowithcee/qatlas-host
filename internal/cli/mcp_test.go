@@ -162,7 +162,7 @@ func TestMCPSearchFindsEveryFunctionAndNamesTheWay(t *testing.T) {
 	for _, e := range tools.All() {
 		f, ok := all[e.Name]
 		read := e.Class == tools.ClassRead
-		open := read || e.Class == tools.ClassPropose
+		open := (read || e.Class == tools.ClassPropose) && !isCoupled(e)
 		if _, found := reads[e.Name]; !ok || found != read || f.Class != e.Class || f.Scope != e.Scope || f.Description == "" ||
 			f.Executable != open || (f.Way == "") != open {
 			t.Errorf("%s: %+v", e.Name, f)
@@ -231,7 +231,7 @@ func TestMCPAnswersWhatTheFunctionsAnswer(t *testing.T) {
 func TestMCPRefusesWhatIsNoReadFunction(t *testing.T) {
 	var calls, names []string
 	for _, e := range tools.All() {
-		if e.Class != tools.ClassRead {
+		if e.Class != tools.ClassRead || e.Name == "host.control.proposals" {
 			names = append(names, e.Name)
 			calls = append(calls, mcpCall(e.Name, `{}`))
 		}

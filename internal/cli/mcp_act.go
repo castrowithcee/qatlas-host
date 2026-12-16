@@ -96,7 +96,7 @@ func (m *mcpHost) act(ctx context.Context, raw json.RawMessage) (any, error) {
 	switch {
 	case e.Class == tools.ClassRead:
 		return nil, &mcpserver.ToolError{Code: codeNotExecutable, Message: e.Name + " only reads; run it with " + toolInvoke + "."}
-	case e.Class != tools.ClassPropose && !mcpGrantable(e):
+	case isCoupled(e) || e.Class != tools.ClassPropose && !mcpGrantable(e):
 		return nil, &mcpserver.ToolError{Code: codeNotExecutable, Message: toolAct + " does not run " + e.Name + ". " + mcpWay(e)}
 	case mcpGrantable(e) && mcpUID() == 0:
 		// Root needs no grant, so the service would not stop an agent; see agentRootFailure.
