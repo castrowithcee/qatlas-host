@@ -78,7 +78,8 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"control.remove). redeem is the other side: it takes the token of another host, checks its host key against the\n" +
 			"token and couples this host to it (needs sudo). hosts shows the coupled hosts with the latest result of the host\n" +
 			"service (state, version, load) while the purpose area control is on. rekey swaps the key of this host on every\n" +
-			"coupled host without a new token (needs sudo). propose sends a coupled host that gave this host the role propose a\n" +
+			"coupled host without a new token (needs sudo). group puts the coupled hosts into groups that only order the list of\n" +
+			"hosts, never sent to a host (needs sudo). propose sends a coupled host that gave this host the role propose a\n" +
 			"proposal to install its updates, install a recipe or restart a service, proposals lists them with their state and\n" +
 			"withdraw takes one back; they need no sudo, and nothing changes there until an administrator of that host applies\n" +
 			"a proposal. See 'qhost help host-admin'.",
@@ -86,7 +87,7 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 	}
 	group.AddCommand(newControlListCommand(program, state), newControlRemoveCommand(program, state, secrets),
 		newControlInviteCommand(program, state, secrets), newControlPairCommand(), newControlRedeemCommand(program, state, secrets), newControlHostsCommand(program, state),
-		newControlRekeyCommand(program, state), newControlProposeCommand(program, state), newControlProposalsCommand(program, state),
+		newControlRekeyCommand(program, state), newControlGroupCommand(program, state), newControlProposeCommand(program, state), newControlProposalsCommand(program, state),
 		newControlWithdrawCommand(program, state), newControlServeCommand())
 	return group
 }

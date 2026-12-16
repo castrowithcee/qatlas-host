@@ -17,6 +17,8 @@
 # the second host becomes an older host: its qhost is replaced by a build of the sources whose list of questions of
 # a control station lacks the alerts question, and the list shows it as reachable with the alerts as not available:
 # an older host without the question is no error.
+# Before that the first host puts the second into a group with sudo qhost control group set: the list shows the group
+# and filters by it, the group is renamed and cleared again, and the rename of a group that does not exist fails.
 # After the second host removed the station, the list shows it as unreachable with the reason that its key is rejected.
 # Needs selfupdate: the host was updated, so the root helper and the account of the control stations exist, and the
 # last test release is the one the second host installs. It starts the host service the section left stopped.
@@ -271,6 +273,18 @@ scenario_control_pairing() {
 	for f in last_backup open_updates; do
 		[ "$(hosts_field $f)" = 'not available' ] || fail "the list does not show $f of the second host as not available: '$(hosts_field $f)'"
 	done
+
+	step 'the first host puts the second into a group, the list shows and filters by it, and the group is renamed'
+	n=$(hosts_field name)
+	as_admin "sudo qhost control group set Family --host '$n'" >/dev/null 2>"$work/invite.err" || fail "cannot set the group: $(cat "$work/invite.err")"
+	[ "$(hosts_field group)" = Family ] || fail "the list does not show the group Family: '$(hosts_field group)'"
+	[ "$(as_admin 'qhost control hosts --group Family --output json' | jq 'length')" = 1 ] || fail 'the filter by the group Family does not show the host'
+	[ "$(as_admin 'qhost control hosts --group "" --output json' | jq 'length')" = 0 ] || fail 'the filter for hosts without a group shows the host'
+	as_admin 'sudo qhost control group rename Family Friends' >/dev/null 2>"$work/invite.err" || fail "cannot rename the group: $(cat "$work/invite.err")"
+	[ "$(hosts_field group)" = Friends ] || fail "the list does not show the renamed group: '$(hosts_field group)'"
+	as_admin 'sudo qhost control group rename Family Other' >/dev/null 2>&1 && fail 'a group that does not exist was renamed'
+	as_admin "sudo qhost control group clear --host '$n'" >/dev/null 2>"$work/invite.err" || fail "cannot clear the group: $(cat "$work/invite.err")"
+	[ -z "$(hosts_field group)" ] || [ "$(hosts_field group)" = null ] || fail "the group is still shown: '$(hosts_field group)'"
 
 	step 'the second host runs an older qhost without the alerts question and the list still shows it as reachable'
 	station_make_older
