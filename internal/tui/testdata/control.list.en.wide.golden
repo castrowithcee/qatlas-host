@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                             [ g group ]
   HOST                 STATE                          KEY SWAP  VERSION   CPU  MEMORY  DISK /  CHECKED                  
   ────────────────────────────────────────────────────────────────────────────────────────────────────────────────      
 > web.example.org      reachable                      -         v1.4.0   12 %    25 %    40 %  2026-10-28 09:30:00      
@@ -12,9 +13,8 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
   This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read         
-  questions: version, load and alerts. It changes nothing on the hosts by itself: a proposal is sent only when you send 
-  one from the view of a host. Press R to ask them now.                                                                 
+  questions: version, load, alerts, last backup, open updates and the encrypted backup keys this station may keep. It   
+  changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host. Press R to 
+  ask them now.                                                                                                         
 enter details  / search  m menu  R reload  q quit  ? help  k actions                                     ↑/↓ choose  1/3

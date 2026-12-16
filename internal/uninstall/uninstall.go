@@ -137,7 +137,7 @@ func (p Plan) Sentence() string {
 	}
 	keep := " The state of both services, the configuration of the deploy services with the host window, the journal of the host changes with the machine key of the vault, the empty spool folder /var/spool/qhost-events, the cache and state folders of the regular backup and its check (/var/cache/qhost-backup, /var/lib/qhost-backup, /var/cache/qhost-backup-check and /var/lib/qhost-backup-check), the user qhost and the group qhost stay."
 	if p.Purge {
-		s += " The state and the log of both services, including credentials and backups, the configuration of the deploy " +
+		s += " The state and the log of both services, including credentials, backups and the backup keys kept of coupled hosts, the configuration of the deploy " +
 			"services with the host window, the journal of the host changes with the machine key of the vault, the spool folder /var/spool/qhost-events, the cache and state folders of the regular backup and its check (/var/cache/qhost-backup, /var/lib/qhost-backup, /var/cache/qhost-backup-check and /var/lib/qhost-backup-check), the choice of the purpose areas, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
 		keep = ""
 	}

@@ -1,0 +1,60 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+5 Software Network Deployment[Control]Platform      
+────────────────────────────────────────────────────────
+                             [ s show keys ] [ g group ]
+  web.example.org                                       
+                                                        
+╭─ State ──────────────────────────────────────────────╮
+│ State         reachable                              │
+│ Last checked  2026-10-28 09:30:00                    │
+╰──────────────────────────────────────────────────────╯
+╭─ Readings ───────────────────────────────────────────╮
+│ Version               v1.4.0                         │
+│ CPU                   12 %                           │
+│ Cores                 4                              │
+│ Load 1/5/15 min       0.50 / 0.40 / 0.30             │
+│ Memory                2.0 GiB / 8.0 GiB  25 %        │
+│ Swap                  0 B / 2.0 GiB  0 %             │
+│ Alerts                2                              │
+│ Last backup           2026-10-28 03:05:00 ok         │
+│ Open updates          7 (2 security), restart        │
+│ Restart needed        yes                            │
+│ Package list updated  2026-10-28 06:00:00            │
+╰──────────────────────────────────────────────────────╯
+╭─ File systems ───────────────────────────────────────╮
+│ /  40.0 GiB / 100.0 GiB  40 %                        │
+╰──────────────────────────────────────────────────────╯
+╭─ Alerts: out of memory, last 24 h ───────────────────╮
+│ 2026-10-28 03:40:00  worker                          │
+│ 2026-10-27 22:15:00  demo (demo-app.service)         │
+╰──────────────────────────────────────────────────────╯
+╭─ Pairing ────────────────────────────────────────────╮
+│ Address                         web.example.org      │
+│ Port                            22                   │
+│ Host key type                   ssh-ed25519          │
+│ ID of this station on the host  office               │
+│ Role                            read                 │
+│ Paired since                    2026-10-20 08:00:00  │
+│ Group                           -                    │
+│ Host key fingerprint                                 │
+│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
+╰──────────────────────────────────────────────────────╯
+╭─ Backup keys ────────────────────────────────────────╮
+│ disk     kept since 2026-11-20 08:00:00              │
+│ offsite  open                                        │
+│                                                      │
+│ The host has not encrypted the key of an open target │
+│ for this station yet. On that host run sudo qhost    │
+│ backup target keep-keys, or open Backups, then       │
+│ targets, and choose keep keys.                       │
+╰──────────────────────────────────────────────────────╯
+╭─ Proposals ──────────────────────────────────────────╮
+│ This station has the role read on the host, so it    │
+│ can only look. To propose changes, an administrator  │
+│ of that host removes this station under Host >       │
+│ Control stations and invites it again with the role  │
+│ propose; then pair again under Host > Control        │
+│ stations.                                            │
+╰──────────────────────────────────────────────────────╯
+                                                        
+esc back  m menu  R reload  q quit  ? help  k actions   

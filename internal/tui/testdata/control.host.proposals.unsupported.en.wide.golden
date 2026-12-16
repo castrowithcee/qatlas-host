@@ -1,21 +1,16 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                    [ x restart a service ] [ p install a recipe ] [ u install updates ]
-╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ State         reachable                                                                                              │
-│ Last checked  2026-10-28 09:30:00                                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Readings ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Version          v1.4.0                                                                                              │
-│ CPU              12 %                                                                                                │
-│ Cores            4                                                                                                   │
-│ Load 1/5/15 min  0.50 / 0.40 / 0.30                                                                                  │
-│ Memory           2.0 GiB / 8.0 GiB  25 %                                                                             │
-│ Swap             0 B / 2.0 GiB  0 %                                                                                  │
-│ Alerts           2                                                                                                   │
-│ Last backup      not available                                                                                       │
-│ Open updates     not available                                                                                       │
+                        [ s show keys ] [ g group ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
+│ Cores                 4                                                                                              │
+│ Load 1/5/15 min       0.50 / 0.40 / 0.30                                                                             │
+│ Memory                2.0 GiB / 8.0 GiB  25 %                                                                        │
+│ Swap                  0 B / 2.0 GiB  0 %                                                                             │
+│ Alerts                2                                                                                              │
+│ Last backup           2026-10-28 03:05:00 ok                                                                         │
+│ Open updates          7 (2 security), restart                                                                        │
+│ Restart needed        yes                                                                                            │
+│ Package list updated  2026-10-28 06:00:00                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ File systems ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                                                                                        │
@@ -31,8 +26,13 @@
 │ ID of this station on the host  office                                                                               │
 │ Role                            propose                                                                              │
 │ Paired since                    2026-10-20 08:00:00                                                                  │
+│ Group                           -                                                                                    │
 │ Host key fingerprint                                                                                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Backup keys ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ This host is of an older version and does not offer to keep its backup keys. After its update, remove this station   │
+│ on that host and invite it again.                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Nothing changes on the host until an administrator there applies a proposal. The state comes from the host each      │
@@ -41,4 +41,4 @@
 │ The version of qhost on that host does not know proposals from a control station.                                    │
 │ Next step: Update qhost on that host, then press R.                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  41/41
+esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  48/48

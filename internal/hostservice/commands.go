@@ -125,6 +125,9 @@ func (s *server) commandSpecs(st storage) []commandSpec {
 		{control.StationListCommand, auditlog.OperationControlStatus, control.ClassRead, s.stationList},
 		{control.HostsCommand, auditlog.OperationControlStatus, control.ClassRead, s.controlHosts},
 		{control.ControlRekeyCommand, auditlog.OperationControlRekey, control.ClassChange, s.controlRekey},
+		{control.ControlBackupKeysCommand, auditlog.OperationControlBackupKeys, control.ClassChange, s.controlBackupKeys},
+		{control.ControlGroupSetCommand, auditlog.OperationControlGroup, control.ClassChange, s.controlGroupSet},
+		{control.ControlGroupRenameCommand, auditlog.OperationControlGroup, control.ClassChange, s.controlGroupRename},
 		{control.ControlProposeCommand, auditlog.OperationControlPropose, control.ClassPropose, s.controlPropose},
 		{control.ControlWithdrawCommand, auditlog.OperationControlWithdraw, control.ClassPropose, s.controlWithdraw},
 		{control.ControlProposalsCommand, auditlog.OperationControlProposals, control.ClassRead, s.controlProposals},
@@ -132,6 +135,7 @@ func (s *server) commandSpecs(st storage) []commandSpec {
 		{control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, st.cleanup},
 		{control.HostAuthEventsCommand, auditlog.OperationHelperAuthEvents, control.ClassRead, s.authEvents},
 		{control.HostAlertsCommand, auditlog.OperationAlertsRead, control.ClassRead, s.alertsRead}, {control.HostBackupCommand, auditlog.OperationBackupRead, control.ClassRead, s.backupRead},
+		{control.HostUpdatesCommand, auditlog.OperationUpdatesRead, control.ClassRead, s.updatesRead},
 		{control.HostSoftwareBansCommand, auditlog.OperationHelperFail2banBans, control.ClassRead, s.softwareBans},
 		{control.HostSSHKeysCommand, auditlog.OperationHelperSSHKeys, control.ClassRead, s.sshKeys},
 	}

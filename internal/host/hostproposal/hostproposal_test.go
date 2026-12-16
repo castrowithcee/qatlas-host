@@ -136,6 +136,12 @@ func TestProposableActionsPass(t *testing.T) {
 	}
 }
 
+func TestHandingTheBackupKeysToControlStationsIsNoProposal(t *testing.T) {
+	if _, err := checker(t).Check(hostchange.ActionBackupKeepKeys, nil, nil); err == nil || !strings.Contains(err.Error(), "cannot be proposed") {
+		t.Fatalf("err %v", err)
+	}
+}
+
 func TestRefusedProposals(t *testing.T) {
 	c := checker(t)
 	key := testKey(t, "demo"+at+"example.test")

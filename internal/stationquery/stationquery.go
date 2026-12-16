@@ -72,11 +72,13 @@ type Result struct {
 	Reason    Reason
 	CheckedAt time.Time
 
-	Version Reading[string]
-	Usage   Reading[control.HostUsageResult]
-	Alerts  Reading[[]control.StationAlert]
-	// LastBackup and OpenUpdates have no question yet: they are never available.
-	LastBackup, OpenUpdates Reading[struct{}]
+	Version     Reading[string]
+	Usage       Reading[control.HostUsageResult]
+	Alerts      Reading[[]control.StationAlert]
+	LastBackup  Reading[control.StationBackupResult]
+	OpenUpdates Reading[control.HostUpdatesResult]
+	// BackupKeys are encrypted to this station; nothing but their form is checked.
+	BackupKeys Reading[control.StationBackupKeysResult]
 }
 
 // Name is how a host is called: its address, with the port when it is not 22.
@@ -252,9 +254,13 @@ func converse(client *ssh.Client, res *Result) error {
 		}
 		res.Alerts = Reading[[]control.StationAlert]{Available: true, Value: cleanAlerts(a.OOM)}
 	}
+	if err := askReadings(in, br, res); err != nil {
+		return err
+	}
 	if br.Buffered() > 0 {
 		return reasonError(ReasonInvalidAnswer)
 	}
+	askBackupKeys(in, br, res)
 	return nil
 }
 

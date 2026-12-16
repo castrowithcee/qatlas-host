@@ -98,6 +98,9 @@ type Plan struct {
 	// commands depend on the state Capture read, such as the packages that are not installed yet. Commands then
 	// is what a preview shows and must name at least everything Resolve may return. Resolve changes nothing.
 	Resolve func(ctx context.Context) ([]Command, error)
+	// Notice, when set, is asked once the change stands for what the person has to know about its result, empty for
+	// nothing. It joins the warning of the report and must not hold a secret.
+	Notice func() string
 	// Live says that the output of the commands is shown while they run, when the runner has a terminal for it.
 	Live bool
 	// NotReversible is the reason the change cannot be undone; empty means the definition's Inverse applies.
