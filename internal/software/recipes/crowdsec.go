@@ -17,6 +17,12 @@ import (
 //go:embed keys/crowdsec.asc
 var crowdsecKey string
 
+// crowdsecRPMKey is the public key that signs the RPM packages of CrowdSec themselves, as their package source
+// publishes it. Its fingerprint is 9082 D8CA CBBE B0DA B218 BAB0 4C3D 386C 3CDF 0DB4.
+//
+//go:embed keys/crowdsec-rpm.asc
+var crowdsecRPMKey string
+
 // CrowdSecRecipeName is the name of the CrowdSec recipe, and CrowdSecLAPISetting its setting of the address of
 // the local API.
 const (
@@ -62,11 +68,13 @@ func crowdsecRecipe() recipe.Recipe {
 			DE: "fail2ban ist auf diesem Host installiert. CrowdSec und fail2ban werten beide die Anmeldungen dieses Hosts aus. Laufen beide, kann eine Adresse doppelt gesperrt werden, und wer die Sperre im einen aufhebt, lässt die Sperre im anderen stehen. qhost ändert keines der beiden wegen des anderen.",
 		}}},
 		Steps: []recipe.Step{
-			// shortcut: apt only; the packages for dnf are signed with further keys than the source, which a Source
-			// cannot hold yet.
+			// For dnf CrowdSec has one path for every release of the RHEL family, which its own installer uses too; the path
+			// of release 10 is empty.
 			recipe.Source{Name: "crowdsec", URIs: []string{"https://packagecloud.io/crowdsec/crowdsec/{distro}"},
-				Suites: []string{"{codename}"}, Components: []string{"main"}, Key: crowdsecKey},
-			recipe.Package{Names: []string{"crowdsec", "crowdsec-firewall-bouncer-nftables"}},
+				Suites: []string{"{codename}"}, Components: []string{"main"}, Key: crowdsecKey,
+				RPMBaseURL: "https://packagecloud.io/crowdsec/crowdsec/rpm_any/rpm_any/$basearch", RPMKey: crowdsecRPMKey},
+			// The bouncer gets its key from the cscli of crowdsec while it is installed.
+			recipe.Package{Names: []string{"crowdsec", "crowdsec-firewall-bouncer-nftables"}, RPMOrdered: true},
 			recipe.File{Path: "/etc/crowdsec/config.yaml.local", Template: "crowdsec-config.yaml.local.tmpl"},
 			recipe.File{Path: CrowdSecProfilesPath, Template: "crowdsec-profiles.yaml.local.tmpl"},
 			recipe.File{Path: "/etc/crowdsec/local_api_credentials.yaml.local", Template: "crowdsec-credentials.yaml.local.tmpl"},
