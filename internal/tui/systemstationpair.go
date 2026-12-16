@@ -73,8 +73,11 @@ func (m *Model) stationIDTaken(id string) bool {
 	return false
 }
 
-// submitStationForm submits the form of the invitation or of the pairing.
+// submitStationForm submits the form of the invitation or of the pairing, or of a proposal to a coupled host.
 func (m *Model) submitStationForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind >= formCtlUpdates {
+		return m.submitCtlForm(f, v)
+	}
 	if f.kind == formStationPair {
 		return m.submitStationPair(f, v)
 	}

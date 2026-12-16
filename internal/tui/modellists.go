@@ -41,7 +41,7 @@ func (m *Model) refillLists() {
 // reloadPlain asks the coupled hosts now when Control is shown.
 func (m *Model) reloadPlain() tea.Cmd {
 	if m.area == areaControl {
-		return m.readHosts(true)
+		return tea.Batch(m.readHosts(true), m.readProposals())
 	}
 	return nil
 }

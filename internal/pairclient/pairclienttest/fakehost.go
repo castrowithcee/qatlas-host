@@ -77,7 +77,7 @@ func Start(t testing.TB, o Options) *Host {
 	}
 	addr := l.Addr().(*net.TCPAddr)
 	h := &Host{Address: addr.IP.String(), Port: addr.Port, Fingerprint: ssh.FingerprintSHA256(hostKey.PublicKey()),
-		KeyType: hostKey.PublicKey().Type(), Lines: make(chan string, 8)}
+		KeyType: hostKey.PublicKey().Type(), Lines: make(chan string, 64)}
 	cfg := &ssh.ServerConfig{PublicKeyCallback: func(c ssh.ConnMetadata, k ssh.PublicKey) (*ssh.Permissions, error) {
 		accepted := o.Invite != nil && string(k.Marshal()) == string(o.Invite.Marshal())
 		if o.Accepts != nil {

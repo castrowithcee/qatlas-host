@@ -23,6 +23,12 @@ const (
 	// OperationControlRedeem is the redemption of a token on the control station: the result and the id of the
 	// station, never the token or a key.
 	OperationControlRedeem = "control.redeem"
+	// OperationControlPropose, OperationControlWithdraw and OperationControlProposals are what this host, as a control
+	// station, asked a coupled host about its proposals there: one submitted, one withdrawn, the list read. The entry
+	// names the id of the station on that host, never the proposal, its content or the host.
+	OperationControlPropose   = "control.propose"
+	OperationControlWithdraw  = "control.withdraw"
+	OperationControlProposals = "control.proposals"
 
 	// OperationHostChange is a change of the host that root made with a registered action. Its entry names
 	// the human behind sudo as the client and the action in Host, never an argument.
@@ -104,6 +110,13 @@ var knownOperations = map[string]bool{
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
 	OperationControlRedeem: true, OperationControlRekey: true,
 	OperationProfileSourceRead: true, OperationProfileSourceChange: true, OperationProfileSourceFetch: true,
+	OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
+}
+
+// stationSide are the actions this host takes as a control station: their entries name its id on another host, so
+// they are no access of a station of that id here.
+var stationSide = map[string]bool{
+	OperationControlRedeem: true, OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
 }
 
 // KnownOperation reports whether action is one of the Operation constants.
