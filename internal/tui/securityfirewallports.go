@@ -184,7 +184,7 @@ func (m *Model) submitFirewall(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		}
 	case formFwReason:
 		return m.submitFirewallReason(f, v)
-	case formStackPort, formStackExport, formStackExportKey:
+	case formStackPort, formStackExport, formStackExportKey, formStackImport:
 		return m.submitStackFileForm(f, v)
 	default:
 		port, proto, _ := strings.Cut(string(v[fieldFwClose].Choice), "/")

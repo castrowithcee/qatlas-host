@@ -1,0 +1,30 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Rename group                                                                                                          
+                                                                                                                        
+The new name counts for every host of the group. Only the list of this control station changes.                         
+                                                                                                                        
+           ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+> New name ║ Customers_                                                                                                ║
+           ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+           1 to 40 characters, without characters that do not print.                                                    
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+F2 save  esc discard  ? help  k actions                                    tab next field  shift+tab previous field  1/3

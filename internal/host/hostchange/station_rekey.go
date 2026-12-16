@@ -12,7 +12,7 @@ var ErrNotRekeyable = errors.New("the key file holds no single line of the contr
 
 // RekeyStation swaps the key in the one line of the station id in the key file of role for the ed25519 public key
 // blob, which no key file of the stations may hold yet, and keeps every other byte of the file, the options, the
-// forced command and the role of that line included. It writes the file
+// forced command, the role and the recipient of the backup keys in that line included. It writes the file
 // the way PairStation does and refuses with ErrNotRekeyable or ErrKeyInUse.
 func RekeyStation(id, blob, role string) error {
 	if !stationIDPattern.MatchString(id) || !validEd25519(blob) {
@@ -33,7 +33,7 @@ func RekeyStation(id, blob, role string) error {
 func rekeyLines(content []byte, id, blob, role string) ([]byte, error) {
 	var out []byte
 	found := 0
-	prefix, comment := StationLinePrefix(id)+"ssh-ed25519 ", " role="+role
+	prefix := StationLinePrefix(id) + "ssh-ed25519 "
 	for _, line := range strings.SplitAfter(string(content), "\n") {
 		if slices.Contains(strings.Fields(line), blob) {
 			return nil, ErrKeyInUse
@@ -45,11 +45,11 @@ func rekeyLines(content []byte, id, blob, role string) ([]byte, error) {
 		found++
 		body, end := strings.CutSuffix(line, "\n")
 		old, ok := strings.CutPrefix(body, prefix)
-		old, named := strings.CutSuffix(old, comment)
-		if !ok || !named || !validEd25519(old) {
+		old, comment, _ := strings.Cut(old, " ")
+		if !ok || !pairedComment(comment, role) || !validEd25519(old) {
 			return nil, ErrNotRekeyable
 		}
-		out = append(out, prefix+blob+comment...)
+		out = append(out, prefix+blob+" "+comment...)
 		if end {
 			out = append(out, '\n')
 		}

@@ -23,10 +23,10 @@ func TestTheIDOfAControlStationIsAPlainWord(t *testing.T) {
 }
 
 func TestTheQuestionsOfAControlStationAreAFixedList(t *testing.T) {
-	if got := StationQuestions(); strings.Join(got, ",") != StatusCommand+","+HostUsageCommand+","+HostAlertsCommand {
+	if got := StationQuestions(); strings.Join(got, ",") != StatusCommand+","+HostUsageCommand+","+HostAlertsCommand+","+HostBackupCommand+","+HostUpdatesCommand {
 		t.Fatalf("questions = %v", got)
 	}
-	for _, c := range []string{"", HostLogListCommand, HostBackupCommand, HostRecordCommand, HostUsageStreamCommand, DeployCommand, "STATUS"} {
+	for _, c := range []string{"", HostLogListCommand, HostRecordCommand, HostUsageStreamCommand, DeployCommand, "STATUS"} {
 		if StationQuestion(c) {
 			t.Errorf("%q is a question", c)
 		}
@@ -113,6 +113,25 @@ func TestTheAlertsAnswerOfAControlStationHoldsOnlyTimeProgramAndService(t *testi
 	for _, k := range []string{"time", "program", "service"} {
 		if _, ok := got.OOM[0][k]; !ok {
 			t.Errorf("answer lacks %s: %s", k, raw)
+		}
+	}
+}
+
+func TestTheBackupAnswerOfAControlStationHoldsOnlyTheResultOfTheLastRun(t *testing.T) {
+	at := time.Date(2026, 1, 1, 3, 0, 0, 0, time.UTC)
+	run := HostBackupRun{Target: "disk", Finished: at, OK: true, Error: "boom", DumpsFailed: []string{"shop/db"}}
+	for name, c := range map[string]struct {
+		in   HostBackupResult
+		want string
+	}{
+		"off":        {HostBackupResult{}, `{"enabled":false}`},
+		"ok":         {HostBackupResult{Enabled: true, Target: "disk", Last: &HostBackupRun{Finished: at, OK: true}}, `{"enabled":true,"last":{"finished":"2026-01-01T03:00:00Z","result":"ok"}}`},
+		"failed":     {HostBackupResult{Enabled: true, Notice: BackupNoticeFailed, Last: &HostBackupRun{Finished: at, Error: "boom"}}, `{"enabled":true,"notice":"failed","last":{"finished":"2026-01-01T03:00:00Z","result":"failed"}}`},
+		"incomplete": {HostBackupResult{Enabled: true, Snapshots: []HostBackupSnapshot{{ID: "abc"}}, Last: &run}, `{"enabled":true,"last":{"finished":"2026-01-01T03:00:00Z","result":"incomplete"}}`},
+	} {
+		raw, _ := json.Marshal(c.in.ForStation())
+		if string(raw) != c.want {
+			t.Errorf("%s: %s", name, raw)
 		}
 	}
 }

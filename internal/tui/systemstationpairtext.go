@@ -18,6 +18,12 @@ const (
 	textFieldStationAddress kittui.TextID = "field.stationaddress"
 	textFieldStationRole    kittui.TextID = "field.stationrole"
 	textHintStationRole     kittui.TextID = "hint.stationrole"
+	textFieldStationKeep    kittui.TextID = "field.stationkeep"
+	textHintStationKeep     kittui.TextID = "hint.stationkeep"
+	textWhatStationKeepYes  kittui.TextID = "what.stationkeepyes"
+	textWhatStationKeepNo   kittui.TextID = "what.stationkeepno"
+	textStationPairedKeep   kittui.TextID = "stations.pairedkeep"
+	textStationPairedNoKeep kittui.TextID = "stations.pairednokeep"
 	textFieldStationToken   kittui.TextID = "field.stationtoken"
 	textHintStationID       kittui.TextID = "hint.stationid"
 	textHintStationExpires  kittui.TextID = "hint.stationexpires"
@@ -64,13 +70,20 @@ func stationPairEnglish() map[kittui.TextID]string {
 		textFieldStationExpires: "Valid for",
 		textFieldStationAddress: "Address of this host",
 		textFieldStationRole:    "Role",
-		textHintStationRole: "Read: the station sees status, load and alerts of this host and changes nothing. " +
+		textHintStationRole: "Read: the station sees status, load, alerts, last backup and open updates of this host and changes nothing. " +
 			"Propose: it sees the same and may also propose changes, which only an admin on this host can run.",
-		textFieldStationToken:  "Token",
-		textHintStationID:      "The name the station gets here: lower-case letters, digits and dashes, at most 32. Empty makes one.",
-		textHintStationExpires: "How long the token works, such as 30m or 1h, at most 24h.",
-		textHintStationAddress: "What the station connects to. Empty takes the first global address of this host.",
-		textHintStationToken:   "The whole line that starts with qhost-pair-.",
+		textFieldStationKeep: "Keep the backup keys",
+		textHintStationKeep: "Yes: the station keeps a copy of the key of every backup target of this host, encrypted so that only the station can read it. " +
+			"If this host is lost, the station shows the keys and the backups can be read again. It never gets access to the targets themselves. No: it keeps none.",
+		textWhatStationKeepYes:  "The station can also keep the keys of the backups of this host, each encrypted so that only the station reads it. A station that pairs without this stays without them.",
+		textWhatStationKeepNo:   "The station keeps no key of the backups of this host.",
+		textStationPairedKeep:   "This host keeps the backup keys of the other host.",
+		textStationPairedNoKeep: "This host keeps no backup keys of the other host.",
+		textFieldStationToken:   "Token",
+		textHintStationID:       "The name the station gets here: lower-case letters, digits and dashes, at most 32. Empty makes one.",
+		textHintStationExpires:  "How long the token works, such as 30m or 1h, at most 24h.",
+		textHintStationAddress:  "What the station connects to. Empty takes the first global address of this host.",
+		textHintStationToken:    "The whole line that starts with qhost-pair-.",
 		textLeadStationInvite: "A token lets one other machine become a control station of this host: it may then ask questions over SSH, as far as the role you choose allows. " +
 			"Nothing happens until you confirm with sudo. The token is shown once.",
 		textLeadStationPair: "Paste the token that the other host made. It stays hidden, is never stored and never part of a command line. " +
@@ -96,7 +109,7 @@ func stationPairEnglish() map[kittui.TextID]string {
 		textStationPairHost: "Expected host key: %s %s",
 		textStationPairEnds: "The token ends at %s UTC.",
 		textWhatStationPair: "This host connects over SSH with the single-use key of the token and accepts only a host with exactly the key above, otherwise it stops before it sends anything. " +
-			"It then sends the public half of its own permanent key, made on first use, and keeps the address, port, host key, id and role if the other host accepts it. No secret is kept. The token works once.",
+			"It then sends the public half of its own permanent key, made on first use, and a second public key that only the backup keys are encrypted to, made on first use as well. It keeps the address, port, host key, id and role if the other host accepts it. No secret is kept. The token works once.",
 		textStationPaired:     "Paired with %s, port %d",
 		textStationPairedAs:   "The other host knows this one as the control station %s, role %s.",
 		textStationPairedKey:  "Host key checked: %s %s",
@@ -117,13 +130,20 @@ func stationPairGerman() map[kittui.TextID]string {
 		textFieldStationExpires: "Gültig für",
 		textFieldStationAddress: "Adresse dieses Hosts",
 		textFieldStationRole:    "Rolle",
-		textHintStationRole: "Lesen: Die Leitstelle sieht Zustand, Auslastung und Alarme dieses Hosts und ändert nichts. " +
+		textHintStationRole: "Lesen: Die Leitstelle sieht Zustand, Auslastung, Alarme, letztes Backup und offene Updates dieses Hosts und ändert nichts. " +
 			"Anfragen: Sie sieht dasselbe und darf zusätzlich Änderungen vorschlagen, ausführen kann sie nur ein Admin auf diesem Host.",
-		textFieldStationToken:  "Token",
-		textHintStationID:      "Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern und Bindestriche, höchstens 32. Leer erzeugt eine.",
-		textHintStationExpires: "Wie lange das Token gilt, etwa 30m oder 1h, höchstens 24h.",
-		textHintStationAddress: "Womit sich die Leitstelle verbindet. Leer nimmt die erste globale Adresse dieses Hosts.",
-		textHintStationToken:   "Die ganze Zeile, die mit qhost-pair- beginnt.",
+		textFieldStationKeep: "Backup-Schlüssel verwahren",
+		textHintStationKeep: "Ja: Die Leitstelle verwahrt eine Kopie des Schlüssels jedes Backup-Ziels dieses Hosts, so verschlüsselt, dass nur sie sie lesen kann. " +
+			"Geht dieser Host verloren, zeigt sie die Schlüssel, und die Backups lassen sich wieder lesen. Zu den Zielen selbst bekommt sie keinen Zugang. Nein: Sie verwahrt keinen.",
+		textWhatStationKeepYes:  "Die Leitstelle kann außerdem die Schlüssel der Backups dieses Hosts verwahren, jeden so verschlüsselt, dass nur sie ihn liest. Koppelt sie ohne dies, bleibt sie ohne die Schlüssel.",
+		textWhatStationKeepNo:   "Die Leitstelle verwahrt keinen Schlüssel der Backups dieses Hosts.",
+		textStationPairedKeep:   "Dieser Host verwahrt die Backup-Schlüssel des anderen Hosts.",
+		textStationPairedNoKeep: "Dieser Host verwahrt keine Backup-Schlüssel des anderen Hosts.",
+		textFieldStationToken:   "Token",
+		textHintStationID:       "Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern und Bindestriche, höchstens 32. Leer erzeugt eine.",
+		textHintStationExpires:  "Wie lange das Token gilt, etwa 30m oder 1h, höchstens 24h.",
+		textHintStationAddress:  "Womit sich die Leitstelle verbindet. Leer nimmt die erste globale Adresse dieses Hosts.",
+		textHintStationToken:    "Die ganze Zeile, die mit qhost-pair- beginnt.",
 		textLeadStationInvite: "Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden: Er darf dann über SSH Fragen stellen, so weit es die gewählte Rolle erlaubt. " +
 			"Erst nach deiner Bestätigung mit sudo passiert etwas. Das Token wird einmal gezeigt.",
 		textLeadStationPair: "Füge das Token ein, das der andere Host erzeugt hat. Es bleibt verdeckt, wird nie gespeichert und steht nie in einer Befehlszeile. " +
@@ -149,7 +169,7 @@ func stationPairGerman() map[kittui.TextID]string {
 		textStationPairHost: "Erwarteter Host-Schlüssel: %s %s",
 		textStationPairEnds: "Das Token endet um %s UTC.",
 		textWhatStationPair: "Dieser Host verbindet sich per SSH mit dem Einmal-Schlüssel des Tokens und nimmt nur einen Host mit genau dem Schlüssel oben an, sonst bricht er ab, bevor er etwas sendet. " +
-			"Dann sendet er den öffentlichen Teil seines eigenen dauerhaften Schlüssels, der beim ersten Mal entsteht, und behält Adresse, Port, Host-Schlüssel, Kennung und Rolle, wenn der andere Host ihn annimmt. Es bleibt kein Geheimnis zurück. Das Token gilt einmal.",
+			"Dann sendet er den öffentlichen Teil seines eigenen dauerhaften Schlüssels und einen zweiten öffentlichen Schlüssel, mit dem nur die Backup-Schlüssel verschlüsselt werden. Beide entstehen beim ersten Mal. Er behält Adresse, Port, Host-Schlüssel, Kennung und Rolle, wenn der andere Host ihn annimmt. Es bleibt kein Geheimnis zurück. Das Token gilt einmal.",
 		textStationPaired:     "Gekoppelt mit %s, Port %d",
 		textStationPairedAs:   "Der andere Host kennt diesen als Leitstelle %s mit der Rolle %s.",
 		textStationPairedKey:  "Geprüfter Host-Schlüssel: %s %s",

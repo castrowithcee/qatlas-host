@@ -197,9 +197,9 @@ func (s *Server) tagList(w http.ResponseWriter, r *http.Request, name string, ta
 	_ = json.NewEncoder(w).Encode(map[string]any{"name": name, "tags": tags[start:end]})
 }
 
-// ConfigBlob is the image configuration blob of an image with the labels.
+// ConfigBlob is the image configuration blob of a linux/amd64 image with the labels.
 func ConfigBlob(labels map[string]string) []byte {
-	cfg, _ := json.Marshal(map[string]any{"config": map[string]any{"Labels": labels}})
+	cfg, _ := json.Marshal(map[string]any{"os": "linux", "architecture": "amd64", "config": map[string]any{"Labels": labels}})
 	return cfg
 }
 

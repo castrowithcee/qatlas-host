@@ -30,6 +30,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
@@ -79,6 +80,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 		now = time.Now
 	}
 	s := newServer(cfg, log, audit, now)
+	s.updates = newUpdatesCache(ctx, now, log, cfg.updatesRead)
 	if cfg.Backup != nil {
 		s.backup = &backupWatch{cfg: *cfg.Backup, now: now, state: cfg.StateDir, log: log}
 		s.backupCheck = newBackupCheckWatch(*cfg.Backup, cfg.StateDir, now, log)
@@ -97,10 +99,9 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	// the channel, which keeps a second service away.
 	s.vault = openVault(cfg, secrets, log)
 	defer s.startNotify(ctx, cfg, secrets, now)()
-	hist := s.newHistory(log, cfg, now)
-	s.history, s.now = hist, now
+	s.history, s.now = s.newHistory(log, cfg, now), now
 	histDone := make(chan struct{})
-	go func() { defer close(histDone); hist.run(ctx) }()
+	go func() { defer close(histDone); s.history.run(ctx) }()
 	secDone := s.startSecurity(ctx, cfg, now)
 	defer s.startResources(ctx, cfg, now)()
 	defer s.startProfiles(ctx, cfg, now)()
@@ -137,6 +138,7 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 	}
 	s.recipes = cmp.Or(cfg.recipes, recipes.Default())
 	s.recipeState, s.cscliPath = cmp.Or(cfg.recipeState, recipe.StatePath), cmp.Or(cfg.cscliPath, "/usr/bin/cscli")
+	s.backupTargets, s.backupKeys = cmp.Or(cfg.backupTargets, backuptarget.FilePath), cmp.Or(cfg.backupKeys, backuptarget.KeptKeysPath)
 	s.helper = roothelper.Client{Socket: cfg.helperSocket}
 	if cfg.usage != nil {
 		s.usageSource = *cfg.usage
@@ -196,6 +198,8 @@ type server struct {
 	resources   *resourceWatch
 	// backup watches the result of the regular backup; nil without Config.Backup.
 	backup *backupWatch
+	// updates caches the reading of the open updates; nil in tests that never ask for it.
+	updates *updatesCache
 	// backupCheck watches the result of the weekly check of the backups; nil without Config.Backup.CheckResultPath.
 	backupCheck *backupCheckWatch
 	// security is the watch for anomalies; nil while it is off.
@@ -212,6 +216,8 @@ type server struct {
 	recipes *recipe.Registry
 	// recipeState and cscliPath are where the list of bans looks for CrowdSec.
 	recipeState, cscliPath string
+	// backupTargets and backupKeys are the list of the backup targets and their keys encrypted for control stations.
+	backupTargets, backupKeys string
 	// profiles is the Git repository profiles are taken from; set before the first request.
 	profiles *profileSource
 

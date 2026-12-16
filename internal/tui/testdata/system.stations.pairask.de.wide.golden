@@ -3,11 +3,10 @@
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                [ d entfernen ] [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
-  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS                        LETZTER ZUGRIFF                                
-  ──────────────────────────────────────────────────────────────────────────────────────────                            
-> office   lesen     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  2026-10-28 09:30:00                            
-  lab      anfragen  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  nie                                            
-                                                                                                                        
+  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS                        SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF            
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────        
+> office   lesen     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  nein                2026-10-28 09:30:00        
+  lab      anfragen  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  nein                nie                        
                                                                                                                         
                                                                                                                         
                             ╔═ Host ändern ════════════════════════════════════════════════╗                            
@@ -18,10 +17,12 @@
                             ║ des Tokens und nimmt nur einen Host mit genau dem Schlüssel  ║                            
                             ║ oben an, sonst bricht er ab, bevor er etwas sendet. Dann     ║                            
                             ║ sendet er den öffentlichen Teil seines eigenen dauerhaften   ║                            
-                            ║ Schlüssels, der beim ersten Mal entsteht, und behält         ║                            
-                            ║ Adresse, Port, Host-Schlüssel, Kennung und Rolle, wenn der   ║                            
-                            ║ andere Host ihn annimmt. Es bleibt kein Geheimnis zurück.    ║                            
-                            ║ Das Token gilt einmal.                                       ║                            
+                            ║ Schlüssels und einen zweiten öffentlichen Schlüssel, mit dem ║                            
+                            ║ nur die Backup-Schlüssel verschlüsselt werden. Beide         ║                            
+                            ║ entstehen beim ersten Mal. Er behält Adresse, Port, Host-    ║                            
+                            ║ Schlüssel, Kennung und Rolle, wenn der andere Host ihn       ║                            
+                            ║ annimmt. Es bleibt kein Geheimnis zurück. Das Token gilt     ║                            
+                            ║ einmal.                                                      ║                            
                             ║ Erwarteter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo   ║                            
                             ║ Das Token endet um 2026-10-30 16:00:42 UTC.                  ║                            
                             ║ $ sudo qhost control redeem --stdin --output json            ║                            
@@ -29,7 +30,6 @@
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

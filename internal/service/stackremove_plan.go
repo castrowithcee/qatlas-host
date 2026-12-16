@@ -29,10 +29,11 @@ type removalPlan struct {
 	follow     bool     // the working copy still has the stack
 	entries    []string // the names in the folder, as the file system has them
 	external   struct{ volumes, networks []string }
+	imported   bool // see control.StackRemovePlanArgs
 }
 
 // plan reads everything there is of the stack and changes nothing.
-func (s *removeService) plan(ctx context.Context, name string) (*removalPlan, error) {
+func (s *removeService) plan(ctx context.Context, name string, imported bool) (*removalPlan, error) {
 	t, err := s.target(ctx, name)
 	if err != nil {
 		return nil, err
@@ -40,7 +41,14 @@ func (s *removeService) plan(ctx context.Context, name string) (*removalPlan, er
 	if t.listed {
 		s.secrets.register(t.st)
 	}
-	p := &removalPlan{t: t, StackRemovePlan: control.StackRemovePlan{
+	if imported {
+		st, _, err := t.src.eng.Stack(name)
+		if err != nil {
+			return nil, err
+		}
+		imported = st.Deployed == ""
+	}
+	p := &removalPlan{t: t, imported: imported, StackRemovePlan: control.StackRemovePlan{
 		Stack: name, Listed: t.listed, Resumed: t.rec != nil, Source: t.src.conf.Path, Blocked: []string{}, Keeps: []control.StackRemoveKept{},
 	}}
 	if t.rec != nil {
@@ -137,7 +145,7 @@ func (s *removeService) blockFolder(p *removalPlan) error {
 	if !p.Root && slices.Contains(p.entries, ".git") {
 		p.block("the folder %s holds a Git repository of its own, whose history would be lost; move it out of the folder first", printable(st.Dir))
 	}
-	if len(st.Ignored) > 0 {
+	if len(st.Ignored) > 0 && !p.imported {
 		p.block("the folder holds subfolders with a compose file of their own (%s), and qhost cannot tell whether they belong to this stack; move them out of the folder first", names(st.Ignored))
 	}
 	return nil
@@ -217,7 +225,7 @@ func (s *removeService) planExternal(ctx context.Context, p *removalPlan, parts 
 		switch {
 		case err == nil:
 			p.external.volumes, p.external.networks = vols, nets
-		case p.t.rec == nil && len(parts.Volumes) > 0:
+		case p.t.rec == nil && len(parts.Volumes) > 0 && !p.imported:
 			p.block("docker compose cannot read the configuration of the stack, so qhost cannot tell which volumes are external: %s", s.text(p.Stack, err))
 		}
 	} else if p.t.rec == nil && len(parts.Volumes) > 0 {

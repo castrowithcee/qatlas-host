@@ -63,10 +63,10 @@ func (s *server) stationRekey(fields auditlog.Fields, account stationAccount, re
 func (s *server) rekeyable(account stationAccount, id, key string) *control.Error {
 	keys, _, err := s.stationKeys(account)
 	own := slices.DeleteFunc(slices.Clone(keys), func(k stationkeys.Key) bool { return k.ID != id })
-	switch {
-	case err != nil || len(own) == 0:
+	if err != nil || len(own) == 0 {
 		return control.ErrNotAllowed()
-	case len(own) > 1 || own[0].Type != "ssh-ed25519" || own[0].Comment != stationkeys.RoleComment(account.Role):
+	}
+	if _, paired := own[0].Paired(account.Role); len(own) > 1 || own[0].Type != "ssh-ed25519" || !paired {
 		return control.ErrNotRekeyable()
 	}
 	for _, a := range s.stations {

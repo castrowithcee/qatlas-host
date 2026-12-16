@@ -11,4 +11,4 @@
   [ ] old-tool     -            unchecked      -             removed   succeeded                    none                
   [ ] photo-album  2.0.1        error          auto · major  rollback  rollback failed 10-29 03:10  1 error             
   [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   rolled back 10-30 12:00      none                
-enter details  / search  space tick  n add  m menu  R reload  q quit  ? help  k actions                  ↑/↓ choose  1/6
+enter details  / search  space tick  n add  Q import  m menu  R reload  q quit  ? help  k actions        ↑/↓ choose  1/6

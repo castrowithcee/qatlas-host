@@ -74,6 +74,8 @@ type settingsForm struct {
 	bk *backupDraft
 	// xp is what the forms of the export of a stack collected.
 	xp *exportDraft
+	// imp is what the form of the import of a stack collected.
+	imp *importDraft
 	// rcp is the recipe a form of Software sets up.
 	rcp *recipeForm
 	as  *assessForm // the finding a reason form of the Assessment page is about

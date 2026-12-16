@@ -42,13 +42,22 @@ func SecretValues(dir string) (map[string]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	out := map[string]string{}
+	out, _ := ParseSecrets(data)
+	return out, nil
+}
+
+// ParseSecrets reads the values of the content of a secrets.env. complete is false when a line is neither a value nor a
+// comment, so Compose may read it in another way.
+func ParseSecrets(data []byte) (values map[string]string, complete bool) {
+	values, complete = map[string]string{}, true
 	for _, line := range strings.Split(string(data), "\n") {
 		if key, val, ok := parseSecretLine(line); ok {
-			out[key] = val
+			values[key] = val
+		} else if line = strings.TrimSpace(line); line != "" && !strings.HasPrefix(line, "#") {
+			complete = false
 		}
 	}
-	return out, nil
+	return values, complete
 }
 
 func parseSecretLine(line string) (key, val string, ok bool) {

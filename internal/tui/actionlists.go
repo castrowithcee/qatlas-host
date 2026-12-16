@@ -15,7 +15,7 @@ var everywhereActions = []kittui.ActionID{actHelp, actCommand, actMenu, actWork,
 
 // stacksListActions act on the Stacks list as a whole, stackActions on the ticked stacks or else the marked one.
 var (
-	stacksListActions = []kittui.ActionID{actAdd, actCheckAll, actSetupDeploy, actNext, actPrev}
+	stacksListActions = []kittui.ActionID{actAdd, actStackImport, actCheckAll, actSetupDeploy, actNext, actPrev}
 	stackActions      = []kittui.ActionID{actUpdate, actDeploy, actPause, actUnpause, actPin, actUnpin, actResume,
 		actCheck, actStackStart, actStackStop, actStackRestart}
 )
