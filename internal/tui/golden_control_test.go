@@ -36,3 +36,29 @@ func TestGoldenControlEmpty(t *testing.T) {
 
 // controlOnly is an answer with the area on and no host.
 func controlOnly() control.HostsResult { return control.HostsResult{AreaOn: true} }
+
+func TestGoldenControlHostProposals(t *testing.T) {
+	goldenControl(t, "control.host.proposals", 44, demoProposeHosts, "enter", "end")
+}
+
+func TestGoldenControlHostRoleRead(t *testing.T) {
+	goldenControl(t, "control.host.proposals.read", 44, demoHosts, "enter", "end")
+}
+
+func TestGoldenControlHostProposalsUnsupported(t *testing.T) {
+	goldenControl(t, "control.host.proposals.unsupported", 44, func() *fakeHosts {
+		h := demoProposeHosts()
+		h.listErr = &control.Error{Code: control.CodeCoupledUnsupported, Message: "unsupported"}
+		return h
+	}, "enter", "end")
+}
+
+func TestGoldenControlProposeForms(t *testing.T) {
+	for name, key := range map[string]string{"updates": "u", "recipe": "p", "service": "x", "withdraw": "z"} {
+		goldenControl(t, "control.propose."+name, 30, demoProposeHosts, "enter", key)
+	}
+}
+
+func TestGoldenControlProposeAsk(t *testing.T) {
+	goldenControl(t, "control.propose.ask", 44, demoProposeHosts, "enter", "u", "f2")
+}

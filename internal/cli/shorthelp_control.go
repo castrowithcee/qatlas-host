@@ -10,6 +10,7 @@ var controlShortHelp = map[string]string{
 - redeem takes the token of another host and couples this host to it; it needs root and asks for the token without echo.
 - hosts shows the hosts this host is coupled to with state, version and load; it needs the purpose area control (sudo qhost area on control) and no sudo for administrators.
 - rekey swaps the key of this host on every coupled host without a new token; it needs root.
+- propose, proposals and withdraw send a coupled host a proposal, list the sent ones and take one back; no sudo.
 - Every request is in the action log with the id of the station.
 
 Examples:
@@ -74,4 +75,60 @@ Example:
 
 Example:
   sudo qhost control rekey --confirm`,
+
+	"control propose": `propose sends a proposal from this host, as a control station, to a host it is coupled to: updates installs all available updates, recipe installs a software recipe, restart-service restarts one service. Restarting the host itself cannot be proposed.
+
+- Nothing changes on that host until an administrator there applies the proposal.
+- If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
+- --reason says why, in at most 500 characters.
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
+
+Example:
+  qhost control propose updates --host 198.51.100.7`,
+
+	"control propose updates": `updates proposes to install all updates that are available on a coupled host when the proposal is applied.
+
+- Nothing changes on that host until an administrator there applies the proposal.
+- If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
+- --reason says why, in at most 500 characters.
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
+
+Example:
+  qhost control propose updates --host 198.51.100.7 --reason "monthly maintenance"`,
+
+	"control propose recipe": `recipe proposes to install a software recipe on a coupled host with its default settings. A recipe that needs settings or a secret is refused here; a name this host does not know is sent, since that host may know it.
+
+- Nothing changes on that host until an administrator there applies the proposal.
+- If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
+- --reason says why, in at most 500 characters.
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
+
+Example:
+  qhost control propose recipe restic --host 198.51.100.7`,
+
+	"control propose restart-service": `restart-service proposes to restart one service on a coupled host, named by its full unit name. It does not restart the host.
+
+- Nothing changes on that host until an administrator there applies the proposal.
+- If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
+- --reason says why, in at most 500 characters.
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
+
+Example:
+  qhost control propose restart-service nginx.service --host 198.51.100.7`,
+
+	"control proposals": `proposals lists the proposals this host sent to a coupled host, the newest first, with their state: open, approving, applied, failed, rejected with the reason in message, withdrawn, expired, or unknown for a state this version does not know. Why a change failed is shown on that host only.
+
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
+- The list always comes from that host; nothing of it is kept here.
+
+Example:
+  qhost control proposals --host 198.51.100.7 --output json`,
+
+	"control withdraw": `withdraw closes an open proposal this host sent to a coupled host; qhost control proposals shows the ids. A proposal that is decided already stays as it is.
+
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
+- If no clear answer comes back, look with qhost control proposals.
+
+Example:
+  qhost control withdraw h-0123456789abcdef --host 198.51.100.7`,
 }
