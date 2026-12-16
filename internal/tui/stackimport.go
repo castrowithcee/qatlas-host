@@ -93,7 +93,7 @@ func (m *Model) submitStackImport(f *settingsForm, v map[kittui.FieldID]kittui.F
 	f.form.SetLead(textLeadImportLoading)
 	ctx := m.ctx
 	return func() tea.Msg {
-		p, err := b.StackImportPreview(ctx, d.file, d.passphrase, d.folder)
+		p, err := b.StackImportPreview(ctx, d.file, d.passphrase, d.folder, "")
 		return importPreviewMsg{f: f, d: d, p: p, err: err}
 	}
 }

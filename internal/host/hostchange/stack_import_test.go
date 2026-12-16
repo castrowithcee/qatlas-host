@@ -40,6 +40,11 @@ type importWorld struct {
 	volumes map[string]bool
 	images  map[string]bool
 	mounts  []string
+
+	// into is the source that exists; unclear leaves the stack in it although the commit failed.
+	into      string
+	unclear   bool
+	committed bool
 }
 
 func (w *importWorld) step(name string) error {
@@ -98,17 +103,21 @@ func (w *importWorld) Start(context.Context, string) (string, error) {
 	return "a demo note", w.step("start")
 }
 
-func (w *importWorld) Remove(ctx context.Context, folder, stack string, clear func() error) error {
+func (w *importWorld) Remove(ctx context.Context, r StackImportRequest, stack string, clear func() error) (string, error) {
+	folder := r.Folder
 	w.calls = append(w.calls, "remove "+stack)
 	if ctx.Err() != nil {
 		w.t.Error("the way back depends on the context of the import")
 	}
 	if w.stuck {
-		return errors.New("the deploy service is not running")
+		return "", errors.New("the deploy service is not running")
+	}
+	if r.Into != "" {
+		return w.removeInto(r, clear)
 	}
 	if w.broken {
 		if err := clear(); err != nil {
-			return err
+			return "", err
 		}
 		if _, err := os.Lstat(filepath.Join(folder, "data")); err == nil {
 			w.t.Error("clear left the data")
@@ -118,7 +127,7 @@ func (w *importWorld) Remove(ctx context.Context, folder, stack string, clear fu
 		}
 	}
 	w.bound = false
-	return nil
+	return "", nil
 }
 
 func (w *importWorld) Revoke(context.Context, string, StackImportAccess) error {
@@ -207,6 +216,9 @@ func newImportWorld(t *testing.T) *importWorld {
 
 func (w *importWorld) apply(extra ...string) (Result, error) {
 	in, _ := json.Marshal(StackImportInput{Passphrase: w.pass})
+	if w.into != "" {
+		extra = append(extra, StackImportInto+w.into)
+	}
 	res, err := w.runner.Apply(context.Background(), ActionStackImport, append([]string{w.file, w.folder, strings.Repeat("ab", 32)}, extra...), in)
 	b, _ := json.Marshal(res)
 	files, _ := filepath.Glob(filepath.Join(w.root, "host", "journal", "*"))

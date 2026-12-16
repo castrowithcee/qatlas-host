@@ -33,7 +33,7 @@ var fakeImports = struct {
 	asked map[*fakeBackend][]string
 }{res: map[*fakeBackend]stackimport.Preview{}, err: map[*fakeBackend]error{}, asked: map[*fakeBackend][]string{}}
 
-func (f *fakeBackend) StackImportPreview(_ context.Context, file, passphrase, folder string) (stackimport.Preview, error) {
+func (f *fakeBackend) StackImportPreview(_ context.Context, file, passphrase, folder, _ string) (stackimport.Preview, error) {
 	fakeImports.Lock()
 	defer fakeImports.Unlock()
 	fakeImports.asked[f] = []string{file, passphrase, folder}

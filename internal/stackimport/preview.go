@@ -1,11 +1,13 @@
 package stackimport
 
 import (
+	"cmp"
 	"errors"
 	"fmt"
 	"io/fs"
 	"maps"
 	"os"
+	"path"
 	"slices"
 	"strings"
 	"time"
@@ -39,6 +41,10 @@ type Preview struct {
 	Size   int64  `json:"size"`
 	Folder string `json:"folder"`
 	Stack  string `json:"stack"`
+	// Into is the source that exists the stack goes into, with an empty path for a source of its own. Its Remote says that
+	// the import pushes a commit; only AddCheck tells it. Notes are what is worth knowing of that source.
+	Into  control.StackImportSourceInfo `json:"into,omitzero"`
+	Notes []control.StackMoveIssue      `json:"notes"`
 
 	Created time.Time `json:"created"`
 	// Version is the version of qhost that wrote the archive, Commit the commit the stack folder was at.
@@ -75,6 +81,8 @@ type Preview struct {
 	HostChecked bool `json:"host_checked"`
 	// Versioned are the files of the stack folder Git tracked on the old host.
 	Versioned []string `json:"-"`
+	// secretKeys are the secret-like keys with a value in .env.
+	secretKeys []string
 	// composeVolumes are the Docker names of the volumes of the compose files.
 	composeVolumes []string
 }
@@ -134,7 +142,7 @@ func (p Preview) LoadServices() []string {
 
 // CheckArgs is what the deploy service has to know for its part of the preview.
 func (p Preview) CheckArgs() control.StackImportCheckArgs {
-	a := control.StackImportCheckArgs{Stack: p.Stack, Folder: p.Folder, Volumes: slices.Clone(p.composeVolumes)}
+	a := control.StackImportCheckArgs{Stack: p.Stack, Folder: p.Folder, Into: p.Into.Path, SecretKeys: p.secretKeys, Volumes: slices.Clone(p.composeVolumes)}
 	for _, v := range p.Volumes {
 		a.Volumes = append(a.Volumes, v.Name)
 	}
@@ -151,6 +159,10 @@ func (p Preview) AddCheck(r control.StackImportCheckResult) Preview {
 	p.HostChecked = true
 	p.Blocks = append(slices.Clone(p.Blocks), r.Conflicts...)
 	p.NotChecked = append(slices.Clone(p.NotChecked), r.NotChecked...)
+	p.Notes = append(slices.Clone(p.Notes), r.Warnings...)
+	if r.Into != nil {
+		p.Into = *r.Into
+	}
 	p.Images = nil
 	for _, i := range r.Images {
 		p.Images = append(p.Images, Image(i))
@@ -173,11 +185,12 @@ func (p *Preview) unclear(what, reason string, items []string) {
 }
 
 // preview puts the preview together from the manifest and the files of the stack.
-func preview(m stackarchive.Manifest, d *definitions, folder string) Preview {
-	if folder == "" {
-		folder = "/srv/" + m.Stack
+func preview(m stackarchive.Manifest, d *definitions, o Options) Preview {
+	folder := cmp.Or(o.Folder, "/srv/"+m.Stack)
+	if o.Into != "" {
+		folder = path.Join(o.Into, m.Stack)
 	}
-	p := Preview{Folder: folder, Stack: m.Stack, Created: m.Created, Version: m.Version, Commit: m.Commit, Architecture: m.Architecture, Stopped: m.Stopped,
+	p := Preview{Folder: folder, Into: control.StackImportSourceInfo{Path: o.Into}, Stack: m.Stack, Created: m.Created, Version: m.Version, Commit: m.Commit, Architecture: m.Architecture, Stopped: m.Stopped,
 		Folders: m.Folders, Volumes: m.Volumes, Omitted: m.Omitted, Warnings: m.Warnings, OldNotChecked: m.NotChecked, Routes: m.Routes, Ports: m.Ports, Versioned: m.Versioned}
 	for _, n := range d.sizes {
 		p.Bytes += n
@@ -192,6 +205,7 @@ func preview(m stackarchive.Manifest, d *definitions, folder string) Preview {
 	if m.Engine != control.EngineSystem {
 		p.block(BlockEngine, "the stack ran in the engine "+m.Engine+", and only stacks of the system engine are imported", "Export the stack from a system engine.")
 	}
+	p.intoSource()
 	if !p.target(folder) {
 		folder = p.proposed()
 	}
@@ -211,6 +225,10 @@ func (p *Preview) target(folder string) bool {
 		p.block(BlockFolder, err.Error(), "Name another folder, for example "+p.proposed()+".", folder)
 		return false
 	}
+	if p.Into.Path != "" {
+		// The deploy service looks into its source.
+		return true
+	}
 	switch _, err := os.Lstat(folder); {
 	case err == nil:
 		p.block(BlockFolderThere, "the folder exists already, and the import makes the folder itself so that it can take everything back", "Name a folder that does not exist, or remove this one.", folder)
@@ -218,6 +236,31 @@ func (p *Preview) target(folder string) bool {
 		p.NotChecked = append(p.NotChecked, control.StackMoveUnchecked{What: "folder", Reason: "nobody can tell whether the folder exists: " + err.Error(), Blocker: true})
 	}
 	return true
+}
+
+// intoSource adds what the old host said against the way into a source that exists: a stack that was the whole folder of
+// its source, and absolute paths into the old folder, which would lead nowhere.
+func (p *Preview) intoSource() {
+	if p.Into.Path == "" {
+		return
+	}
+	for _, w := range p.Warnings {
+		if w.Condition == control.StackMoveIntoExisting {
+			p.block(w.Code, w.Reason, "Import the stack as a source of its own.", w.Items...)
+		}
+		if w.Code != control.StackMoveAbsoluteBind {
+			continue
+		}
+		// An item is "service: path".
+		old := slices.DeleteFunc(slices.Clone(w.Items), func(i string) bool {
+			_, dir, _ := strings.Cut(i, ": ")
+			return strings.HasPrefix(dir+"/", p.Folder+"/")
+		})
+		if len(old) > 0 {
+			p.block(control.MoveAbsoluteBind, "a bind mount names a path inside the folder of the old host as an absolute path, which does not lead into the folder of the source",
+				"Use a relative path such as ./data in the compose file on the old host and export the stack again.", old...)
+		}
+	}
 }
 
 func (p *Preview) proposed() string { return "/srv/" + p.Stack }
@@ -258,8 +301,11 @@ func (p *Preview) stack(d *definitions, want string) (st stacks.Stack, ok bool) 
 		return st, false
 	}
 	st = list[0]
+	p.secretKeys = service.SecretLikeKeys(st.Env)
 	if st.Err != nil {
 		p.block(BlockUnreadable, "the stack cannot be read: "+d.text(st.Err), fix)
+	} else if st.Name != want && p.Into.Path != "" {
+		p.block(control.MoveProjectName, "the stack is the Compose project "+want+", but in the source it would be "+st.Name+" and not find its volumes", fix)
 	} else if st.Name != want {
 		p.block(BlockProjectName, "the stack is the Compose project "+want+", but in this folder it would be "+st.Name+" and not find its volumes",
 			"Name a folder that is called like the stack: "+p.proposed()+".")

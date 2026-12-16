@@ -265,7 +265,13 @@ func goneTarget(src *source, name string, state engine.StackState) (removeTarget
 	return t, nil
 }
 
-func removalMessage(stack string) string { return "qhost: remove stack " + stack }
+// message is the subject of the commit of the removal.
+func (p *removalPlan) message() string {
+	if p.imported {
+		return "qhost: revert the import of stack " + p.Stack
+	}
+	return "qhost: remove stack " + p.Stack
+}
 
 // engineFailed is the answer to a container engine that cannot be asked.
 func (s *removeService) engineFailed(stack, what string, err error) error {
