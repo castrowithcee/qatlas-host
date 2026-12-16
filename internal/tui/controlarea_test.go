@@ -20,12 +20,40 @@ type fakeHosts struct {
 	err     error
 	reads   int
 	refresh []bool
+	// props is what the proposals of the host answer; listErr and sendErr make the list and a proposal or withdrawal fail.
+	props     []control.StationProposal
+	listErr   error
+	sendErr   error
+	lists     int
+	proposed  []control.ControlProposeArgs
+	withdrawn []control.ControlWithdrawArgs
 }
 
 func (f *fakeHosts) ControlHosts(_ context.Context, refresh bool) (control.HostsResult, error) {
 	f.reads++
 	f.refresh = append(f.refresh, refresh)
 	return f.res, f.err
+}
+
+func (f *fakeHosts) ControlProposals(_ context.Context, _ string) (control.StationProposalsResult, error) {
+	f.lists++
+	return control.StationProposalsResult{Proposals: f.props}, f.listErr
+}
+
+func (f *fakeHosts) ControlPropose(_ context.Context, a control.ControlProposeArgs) (control.StationProposal, error) {
+	if f.sendErr != nil {
+		return control.StationProposal{}, f.sendErr
+	}
+	f.proposed = append(f.proposed, a)
+	return control.StationProposal{ID: "p-1", State: control.ProposalOpen}, nil
+}
+
+func (f *fakeHosts) ControlWithdraw(_ context.Context, a control.ControlWithdrawArgs) (control.StationProposal, error) {
+	if f.sendErr != nil {
+		return control.StationProposal{}, f.sendErr
+	}
+	f.withdrawn = append(f.withdrawn, a)
+	return control.StationProposal{ID: a.ID, State: control.ProposalWithdrawn}, nil
 }
 
 // demoHosts are three invented hosts: one that answered, one whose key changed and one not asked yet.

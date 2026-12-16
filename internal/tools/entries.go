@@ -290,6 +290,14 @@ var entries = []Entry{
 	hostCmd("control.rekey", ClassChange, "Swap the key of this host as a control station: make a new key, keep it with the older keys a coupled host still holds, "+
 		"and have each coupled host take it in place of the old one. Answers the new fingerprint and, per host, swapped or the reason it stays open.",
 		none, "control rekey"),
+	hostCmd("control.propose", ClassPropose, "Propose one change to a host this host is coupled to as a control station with the role propose: all updates, the install of a recipe "+
+		"or the restart of a service. Exactly one of updates, recipe and restart_service; host is the name control.hosts answers. Nothing changes there until an administrator of that host applies it.",
+		object([]string{"host"}, props{"host": str(), "updates": boolean(), "recipe": str(), "restart_service": str(), "reason": str()}),
+		"control propose updates", "control propose recipe", "control propose restart-service"),
+	hostCmd("control.proposals", ClassRead, "List the proposals this host sent as a control station to a coupled host, newest first, with their state. Asks that host over SSH each time.",
+		object([]string{"host"}, props{"host": str()}), "control proposals"),
+	hostCmd("control.withdraw", ClassPropose, "Withdraw an open proposal this host sent as a control station to a coupled host.",
+		object([]string{"host", "id"}, props{"host": str(), "id": str()}), "control withdraw"),
 	hostCmd("storage", ClassRead, "Show every store of the host service: its size, its oldest entry and how long it keeps its data.", none, "storage show"),
 	hostCmd("storage.cleanup", ClassChange, "Apply the retention of every store of the host service at once and compact the history database. Deletes only what the retention would delete anyway.", none, "storage clean"),
 	hostCmd("auth.events", ClassRead, "Read the SSH login attempts of the host since a time (RFC 3339, default 24 hours back, at most 31 days): time, user, "+
@@ -308,6 +316,10 @@ var entries = []Entry{
 		"size, new data, failed step and error text) and the snapshots that run listed (short ID, time, size, new data). Read from the files the backup unit leaves; "+
 		"never the repository, a key or a path. Switching it on, off and starting it are the host actions backup.enable, backup.disable and backup.run.",
 		none, "backup status", "backup snapshots"),
+	hostCmd("profile.compare", ClassRead, "Compare the wanted state of the assigned profiles with the host: per building block its layer, a status (fits, differs, needs-root, "+
+		"not-read, not-supported-yet), what differs, and the steps that would bring the host to it, each an action of the host with its arguments that a proposal can name. "+
+		"The host service compares every 15 minutes; refresh compares now. Empty without an assigned profile; never changes the host.",
+		object(nil, props{"refresh": boolean()}), "profile compare"),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
 	hostCmd("software.bans", ClassRead, "List the addresses the blocking tools of the recipes block, fail2ban and CrowdSec: tool, jail, address, since and until. "+
@@ -442,6 +454,8 @@ var entries = []Entry{
 		object([]string{"area", "on"}, props{"area": str(), "on": boolean()}), "area on", "area off"),
 	local("host.area.show", ClassRead, ScopeHost, "Show which purpose areas of the host are on.", none, "area show"),
 	local("host.profile.show", ClassRead, ScopeHost, "Show the wanted state of the host per building block with the layer it comes from.", none, "profile show"),
+	local("host.profile.apply", ClassRoot, ScopeHost, "Bring the host to the wanted state of its assigned profiles: every planned step, or only those of one building block, each as its own change with journal and undo.",
+		object(nil, props{"block": str()}), "profile apply"),
 	local("host.schedule.show", ClassRead, ScopeHost, "Show the places of the schedule of the host: backup, deployment and updates of the host.",
 		none, "schedule show"),
 	local("host.schedule.set", ClassRoot, ScopeHost, "Change the anchor, gap, weekdays, deployment duration or zone of the schedule of the host; the host window follows the deployment place.",

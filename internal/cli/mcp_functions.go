@@ -19,9 +19,20 @@ const (
 	codeNotExecutable   = "not-executable"
 )
 
+// coupledCommands are the commands about the proposals on a coupled host, which the server does not offer, the read
+// one included.
+var coupledCommands = []string{control.ControlProposeCommand, control.ControlProposalsCommand, control.ControlWithdrawCommand}
+
+func isCoupled(e tools.Entry) bool {
+	return e.Exec == tools.ExecHostService && slices.Contains(coupledCommands, e.Command)
+}
+
 // mcpWay says how a function gets done that the user may not run through the server. It is empty for one that every
 // user with access may run.
 func mcpWay(e tools.Entry) string {
+	if isCoupled(e) {
+		return "It reaches another host; run it on the command line with 'qhost control propose', 'qhost control proposals' or 'qhost control withdraw'."
+	}
 	if e.Class == tools.ClassRead || e.Class == tools.ClassPropose {
 		return ""
 	}
@@ -192,6 +203,9 @@ func (m *mcpHost) invoke(ctx context.Context, raw json.RawMessage) (any, error) 
 	e, args, err := mcpEntry(raw)
 	if err != nil {
 		return nil, err
+	}
+	if isCoupled(e) {
+		return nil, &mcpserver.ToolError{Code: codeNotExecutable, Message: "The server does not run " + e.Name + ". " + mcpWay(e)}
 	}
 	if e.Class != tools.ClassRead {
 		next := mcpWay(e)

@@ -144,6 +144,26 @@ func makesSecret(name string) bool {
 	return ok && len(rec.MadeSecrets()) > 0
 }
 
+// CheckRecipeElsewhere refuses to propose the install of the recipe name to another host when this program knows the
+// recipe and a proposal without settings cannot carry what it needs. It leaves out every rule that depends on the
+// system of this host. The other host decides itself, so a recipe this program does not know passes.
+func CheckRecipeElsewhere(name string) error {
+	rec, ok := recipes.Default().Get(name)
+	if !ok {
+		return nil
+	}
+	if makesSecret(name) {
+		return fmt.Errorf("%s cannot be proposed: its install makes a key in the vault of that host, which an administrator does there", name)
+	}
+	if _, err := rec.Check(nil); err != nil {
+		return fmt.Errorf("%s cannot be proposed without its settings: %w", name, err)
+	}
+	if err := rec.RequireSecrets(nil); err != nil {
+		return fmt.Errorf("%s cannot be proposed without its secret, which an administrator enters on that host: %w", name, err)
+	}
+	return nil
+}
+
 // View is the plan of a proposal as the person sees it before approving: the sentence and the commands, the
 // initial password of user.create as its placeholder.
 func (c Checker) View(action string, args, keys []string) (hostchange.Plan, error) {

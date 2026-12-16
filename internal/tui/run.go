@@ -143,6 +143,7 @@ func Run(opts Options) error {
 	}
 	m.rebootSrc = readRebootNeeded
 	m.alerts.src = readAlertsFrom(opts.HostAlerts)
+	m.alerts.compare, _ = opts.HostAlerts.(ProfileCompare)
 	m.set.profilePage.host = opts.HostProfiles
 	m.bk.reg.src = readBackupRegularFrom(opts.HostBackups)
 	m.bk.reg.foreignSrc = readForeignBackupsSystem

@@ -27,7 +27,7 @@ func CheckHost(ctx context.Context, data []byte, o Options, e Env) (Report, erro
 }
 
 func compareEntry(ctx context.Context, e Env, entry Entry, want *yaml.Node) Entry {
-	p, ok := plannerOf(entry.Name)
+	p, ok := plannerOf(entry.Name, blocks)
 	if !ok || want == nil {
 		return entry
 	}
@@ -41,8 +41,8 @@ func compareEntry(ctx context.Context, e Env, entry Entry, want *yaml.Node) Entr
 	return entry
 }
 
-func plannerOf(name string) (Planner, bool) {
-	for _, b := range blocks {
+func plannerOf(name string, known []Block) (Planner, bool) {
+	for _, b := range known {
 		if p, ok := b.(Planner); ok && b.Name() == name {
 			return p, true
 		}

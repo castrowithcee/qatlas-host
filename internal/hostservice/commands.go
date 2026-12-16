@@ -78,6 +78,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 	// The CPU measurement waits briefly, so it follows the context of the request.
 	if err := cmp.Or(
 		add(control.HostUsageCommand, auditlog.OperationUsageRead, control.ClassRead, s.readUsage),
+		add(control.ProfileCompareCommand, auditlog.OperationProfileRead, control.ClassRead, s.profileCompare),
 		add(control.HostUsageHistoryCommand, auditlog.OperationUsageRead, control.ClassRead, s.usageHistory),
 		add(control.ControlRedeemCommand, auditlog.OperationControlRedeem, control.ClassChange, handler(s.controlRedeem)), s.securityCommands(add)); err != nil {
 		return nil, nil, err
@@ -124,6 +125,9 @@ func (s *server) commandSpecs(st storage) []commandSpec {
 		{control.StationListCommand, auditlog.OperationControlStatus, control.ClassRead, s.stationList},
 		{control.HostsCommand, auditlog.OperationControlStatus, control.ClassRead, s.controlHosts},
 		{control.ControlRekeyCommand, auditlog.OperationControlRekey, control.ClassChange, s.controlRekey},
+		{control.ControlProposeCommand, auditlog.OperationControlPropose, control.ClassPropose, s.controlPropose},
+		{control.ControlWithdrawCommand, auditlog.OperationControlWithdraw, control.ClassPropose, s.controlWithdraw},
+		{control.ControlProposalsCommand, auditlog.OperationControlProposals, control.ClassRead, s.controlProposals},
 		{control.StorageCommand, auditlog.OperationStorageRead, control.ClassRead, st.overview},
 		{control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, st.cleanup},
 		{control.HostAuthEventsCommand, auditlog.OperationHelperAuthEvents, control.ClassRead, s.authEvents},
@@ -216,6 +220,7 @@ func (s *server) hostRecord(c *call) (any, error) {
 	}
 	// The request is served either way; the entry of a change that did not stand carries the code.
 	c.change, c.changeUID, c.changeCode = &change, a.SudoUID, code
+	s.drift.changed()
 	if a.Deadline {
 		s.reportTakeBack(a)
 	}

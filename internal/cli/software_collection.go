@@ -31,7 +31,7 @@ func installCollection(c *cobra.Command, program *cobracli.Program, col recipe.C
 	if err != nil {
 		return err
 	}
-	reg := softwareEnv.recipes()
+	reg := softwareEnv.hostRecipes()
 	st, err := softwareEnv.readState()
 	if err != nil {
 		return hostError("software install", err)

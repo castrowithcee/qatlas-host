@@ -1,7 +1,7 @@
 ---
 title: Profiles
 order: 8
-keywords: [profiles, profile, layer, base, role, deviation, assign, remove, wanted state, building block, profile source, git, repository, deploy key, host key, fingerprint, commit, new state]
+keywords: [profiles, profile, layer, base, role, deviation, assign, remove, wanted state, building block, profile source, git, repository, deploy key, host key, fingerprint, commit, new state, compare, difference, apply]
 screens: ["platform/profiles", "title:title.profileassign", "title:title.profileremove", "title:title.profilesource", "title:title.profilesourceremove", "title:title.profiletake"]
 ---
 # Profiles
@@ -10,16 +10,17 @@ A profile says what a host should look like. It belongs to one of three layers, 
 
 - {new} asks for a layer and the path of a profile file, checks the file, then asks with the exact command before it assigns the profile. A layer has one profile, so assigning replaces the one it has.
 - {delete} asks for a layer that has a profile and, after the question with the command, removes it. The journal on Host > Changes can undo it.
+- {edit} brings the host to its profiles where it differs: it asks with the exact command for the next change that fixes a difference, runs it and compares again.
 - {profilesource} sets the profile source or replaces it, see below.
 - {fetch} reads the profile source now instead of at the next hour.
 - {profiletake} shows what a file of the profile source would change in the profile of a layer and, after your confirmation, gives the layer exactly that file.
 - {profilesourceremove} ends the profile source after a question with the command.
-- {reload} reads the profiles again.
+- {reload} reads the profiles again and compares them with the host.
 - {yes} confirms a question and {no} cancels. A change needs root, so a further question follows when you are not root.
 
 A higher layer that holds a building block replaces it as a whole: nothing of the lower layer's block stays, not even a list entry. So each block comes from exactly one layer. The ports of the firewall mean exactly these ports, everything else is closed. A list of recipes means at least these recipes: qhost never removes a recipe because a profile does not name it.
 A file with a password, or one that does not fit the format, is refused and nothing is written. A profile on the host that cannot be read is shown as a problem; replace or remove it.
-An assigned profile changes nothing on the host by itself.
+An assigned profile changes nothing on the host by itself. Below each building block the page says whether the host matches, where it differs, or why it was not compared. A difference without a change is only shown: qhost has no action for it, or someone else leads that setup. The host service compares every 15 minutes without root, and the Overview names a difference. What only root can read is compared by `sudo qhost profile compare`.
 
 ## Profile source
 
@@ -32,4 +33,4 @@ The host service reads the repository once an hour and on {fetch}. It only reads
 - A new state changes nothing by itself. {profiletake} asks for a layer and a file, then shows the difference to the profile of the layer with the commit. {yes} gives the layer exactly that file at that commit with the change profile.take, and a state that came in between is refused. The journal on Host > Changes undoes it, with the record of the file and commit.
 - Text from the repository is shown as it is, with control characters made visible.
 
-Details: `qhost help profiles`, `qhost profile show`, `qhost profile source status`.
+Details: `qhost help profiles`, `qhost profile show`, `qhost profile compare`, `qhost profile source status`.

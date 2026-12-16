@@ -27,6 +27,10 @@
 # command and host.reboot are refused, and the administrator approves the proposal in the interface with sudo, which
 # creates the group. The station lists it as applied, and the action log and the proposal name the id. The group and
 # the station go again at the end of that part.
+# Then the second host turns on the area control and proposes with qhost control propose restart-service to the first
+# host by name; qhost control proposals lists it as open, the first host rejects it with a reason, and the list shows
+# it as rejected with that reason. A proposal for the updates is withdrawn with qhost control withdraw, the first host
+# shows it as withdrawn and nothing applied it. The area control of the second host goes back to what it was.
 # The second host runs only for this section, without the volumes of the first host.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -290,6 +294,13 @@ scenario_control_pairing() {
 	log "scenario: the station $cp_id paired once by token, asked over SSH, swapped its key, a second and an expired token failed, the sweep cleared the expired line"
 }
 
+# station_listed prints the field $2 of the proposal $1 in the list of qhost control proposals of the second host, for the
+# first host it is coupled to (cp_name).
+station_listed() {
+	docker exec -u "$admin" "$cp_station" sh -c "qhost control proposals --host '$cp_name' --output json" |
+		jq -r --arg id "$1" "[.. | objects | select(.id? == \$id)] | first | .$2 // empty"
+}
+
 # scenario_control_propose is the part of scenario_control_pairing in which the second host proposes as a station of
 # the role propose; see the head of the file. It leaves no station on the first host and no group.
 scenario_control_propose() {
@@ -360,6 +371,38 @@ scenario_control_propose() {
 	printf '%s' "$out" | jq -e --arg id "$cp_pid" '.ok and ([.result.proposals[] | select(.id == $id)] | length == 1) and
 		(.result.proposals[] | select(.id == $id) | .state == "applied" and (keys - ["id","state","action","args","reason","submitted","expires","decided"] | length == 0))' >/dev/null ||
 		fail "the station does not see the proposal as applied: $out"
+
+	step 'the second host turns on the area control and proposes the restart of a service to the first host by name'
+	cp_area_was=$(docker exec -u "$admin" "$cp_station" sh -c 'qhost control hosts --output json' | jq -r '.area_control? // "on"')
+	docker exec -u "$admin" "$cp_station" sudo qhost area on control >/dev/null || fail 'cannot turn on the area control on the second host'
+	cp_name=$(docker exec -u "$admin" "$cp_station" sh -c 'qhost control hosts --output json' | jq -r '[.. | objects | select(has("name"))] | first | .name')
+	{ [ -n "$cp_name" ] && [ "$cp_name" != null ]; } || fail 'the second host lists no coupled host'
+	# The unit is invented: the first host rejects the proposal, so nothing restarts there.
+	out=$(docker exec -u "$admin" "$cp_station" sh -c "qhost control propose restart-service e2e-harmless.service --host '$cp_name' --reason 'e2e: harmless change' --output json" 2>"$work/invite.err") ||
+		fail "the second host could not propose the restart: $out $(cat "$work/invite.err")"
+	cp_rid=$(printf '%s' "$out" | jq -r '[.. | objects | select(has("id"))] | first | .id // empty')
+	[ -n "$cp_rid" ] && [ "$(printf '%s' "$out" | jq -r '[.. | objects | select(has("state"))] | first | .state')" = open ] ||
+		fail "the proposal of the restart is not open: $out"
+	[ "$(station_listed "$cp_rid" state)" = open ] || fail "the list of the second host does not show $cp_rid as open"
+
+	step 'the first host rejects it with a reason and the list of the second host shows the state and the reason'
+	docker exec -t -u "$admin" "$host" sudo qhost proposal reject "$cp_rid" --reason 'e2e: not now' >"$work/invite.err" 2>&1 ||
+		fail "the first host could not reject $cp_rid: $(cat "$work/invite.err")"
+	[ "$(station_listed "$cp_rid" state)" = rejected ] || fail "the list of the second host does not show $cp_rid as rejected"
+	[ "$(station_listed "$cp_rid" message)" = 'e2e: not now' ] || fail 'the list of the second host does not show the reason of the administrator'
+
+	step 'a second proposal, for the updates, is withdrawn by the second host and is never applied'
+	out=$(docker exec -u "$admin" "$cp_station" sh -c "qhost control propose updates --host '$cp_name' --output json" 2>"$work/invite.err") ||
+		fail "the second host could not propose the updates: $out $(cat "$work/invite.err")"
+	cp_wid=$(printf '%s' "$out" | jq -r '[.. | objects | select(has("id"))] | first | .id // empty')
+	[ -n "$cp_wid" ] || fail "the proposal of the updates has no id: $out"
+	docker exec -u "$admin" "$cp_station" sh -c "qhost control withdraw '$cp_wid' --host '$cp_name' --output json" >"$work/invite.err" 2>&1 ||
+		fail "the second host could not withdraw $cp_wid: $(cat "$work/invite.err")"
+	[ "$(station_listed "$cp_wid" state)" = withdrawn ] || fail "the list of the second host does not show $cp_wid as withdrawn"
+	[ "$(prop_state "$cp_wid")" = withdrawn ] || fail "the proposal $cp_wid is $(prop_state "$cp_wid") on the first host, want withdrawn"
+	if [ "$cp_area_was" = off ]; then
+		docker exec -u "$admin" "$cp_station" sudo qhost area off control >/dev/null || fail 'cannot turn the area control off on the second host'
+	fi
 
 	step 'the group and the station are removed again'
 	docker exec "$host" groupdel "$cp_group" || fail "cannot remove the group $cp_group"

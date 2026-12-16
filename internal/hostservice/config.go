@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
@@ -89,6 +90,8 @@ type Config struct {
 	oomEvents func(context.Context, time.Time) (roothelper.OOMEvents, error)
 	// security replaces the sources of the security watch and turns it on. Tests set it.
 	security *securityHooks
+	// profileEnv replaces the access of the building blocks of a profile to the host. Tests set it.
+	profileEnv *profile.Env
 	// helperSocket is the socket of the root helper; empty means roothelper.DefaultSocket. Tests set it.
 	helperSocket string
 	// vaultWorkFactor lowers the cost of a new passphrase of the vault; 0 is the default of the kit. Tests set it.
