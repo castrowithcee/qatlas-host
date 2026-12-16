@@ -32,12 +32,14 @@ type metricsParts struct {
 	file  *containermetrics.Settings
 	db    *runtimedb.Store
 	store *containermetrics.Store
+	// limits assesses the limits of the containers; nil without a state directory.
+	limits *limitsService
 }
 
 // sampler returns the sampler of the parts; it does nothing without a store or a way to find the process of a
 // container.
-func (p *metricsParts) sampler(dock Docker, clock engine.Clock, stackDirs func() map[string]string, log *slog.Logger) *metricsSampler {
-	m := &metricsSampler{Docker: dock, Store: p.store, DB: p.db, Settings: p.file, Clock: clock, StackDirs: stackDirs, Log: log}
+func (p *metricsParts) sampler(dock Docker, clock engine.Clock, stackDirs func() map[string]string, warn func(containermetrics.Notice), log *slog.Logger) *metricsSampler {
+	m := &metricsSampler{Docker: dock, Store: p.store, DB: p.db, Settings: p.file, Clock: clock, StackDirs: stackDirs, Limits: p.limits, Warn: warn, Log: log}
 	if ps, ok := dock.(pidSource); ok {
 		m.PID = ps.Pid
 	}
@@ -57,11 +59,16 @@ type metricsSampler struct {
 	Interval  time.Duration
 	StackDirs func() map[string]string
 	Reader    cgroup.Reader
-	Log       *slog.Logger
+	// Limits and Warn warn about a container near a limit, see warnLimits; without them nothing is assessed.
+	Limits *limitsService
+	Warn   func(containermetrics.Notice)
+	Log    *slog.Logger
 
 	// pids holds the main process of each container ID read, so the engine is asked once per container.
 	pids       map[string]int
 	maintained time.Time
+	// assessed is the time of the last assessment of the limits.
+	assessed time.Time
 	// problem is the kind of the condition that was logged last, so it is logged once until it ends.
 	problem string
 }
@@ -144,10 +151,20 @@ func (m *metricsSampler) step(ctx context.Context) {
 		m.note("read", "container metrics are not recorded: the cgroups of the containers cannot be read", readErr)
 		return
 	}
+	m.record(ctx, now, samples)
+}
+
+// record stores the readings and reports the containers near a limit.
+func (m *metricsSampler) record(ctx context.Context, now time.Time, samples []containermetrics.Sample) {
 	wctx, wcancel := context.WithTimeout(ctx, metricsWriteWait)
 	defer wcancel()
-	if err := m.Store.Write(wctx, now, samples); err != nil {
+	refused, err := m.Store.Write(wctx, now, samples)
+	if err != nil {
 		m.note("write", "container metrics cannot be stored", err)
+		return
+	}
+	if err := m.warnLimits(ctx, now, refused); err != nil {
+		m.note("limits", "containers near a limit are not reported: the assessment of the limits failed", err)
 		return
 	}
 	m.note("", "", nil)

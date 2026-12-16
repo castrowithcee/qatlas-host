@@ -30,7 +30,7 @@ func sample(id string, st cgroup.Stats) Sample {
 
 func write(t *testing.T, s *Store, at time.Time, m ...Sample) {
 	t.Helper()
-	if err := s.Write(context.Background(), at, m); err != nil {
+	if _, err := s.Write(context.Background(), at, m); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -203,7 +203,7 @@ func TestReadJoinsHoursAndMinutesWithoutCountingAnyTwice(t *testing.T) {
 	wantAvg := (30.5*60 + 5.5*10 + 100) / 71
 	want := Summary{Stack: "shop", Container: "shop-web-1", Service: "web", Samples: 71, MemoryLimit: 2000, PidsLimit: 0,
 		Memory: Stat{Min: 1, Avg: g.Memory.Avg, Max: 100, P95: 58, Count: 71}, Pids: Stat{Min: 0, Avg: g.Pids.Avg, Max: 10, P95: 10, Count: 71},
-		CPU: g.CPU, Counters: g.Counters}
+		CPU: g.CPU, Counters: g.Counters, Oldest: t0}
 	if g != want || g.Memory.Avg-wantAvg > 1e-9 || wantAvg-g.Memory.Avg > 1e-9 {
 		t.Fatalf("summary = %+v, want %+v (avg %v)", g, want, wantAvg)
 	}

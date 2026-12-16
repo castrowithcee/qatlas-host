@@ -38,6 +38,8 @@ Das Feld Major erscheint, solange eine neuere Major-Version bekannt ist. Es list
 
 Das Feld Auslastung zeigt, was der Stack und jeder seiner Container in den letzten 24 Stunden, 7 Tagen (die erste Wahl), 30 Tagen oder 90 Tagen gebraucht haben: Speicher, CPU und Prozesse, je mit der Spitze und dem Wert, unter dem 95 von 100 Messungen blieben („meist höchstens“), und bei einem Container sein Limit oder „kein Limit“ und den Anteil des Limits, den die Spitze brauchte. Ab 80 % eines Limits ist die Zeile als Warnung markiert. Das Feld sagt auch, wenn ein Limit erreicht wurde, und ab wann es Werte gibt, wenn der Verlauf kürzer ist als der Zeitraum. Bei einem Zeitraum über zwei Tage sind die Werte des ganzen Stacks eine Obergrenze. Bei einem Dienst, der den Verlauf nicht führt, fehlt das Feld. Die CPU steht in Prozent eines Kerns, 100 % ist also ein Kern.
 
+Ein Container, der 10 Minuten lang bei 80% eines Limits oder darüber lag oder dessen Prozess-Limit einen Prozess abgewiesen hat, ist im Feld Funktionen eine Warnung (resource-limit-near) mit einem vorgeschlagenen Limit als Zeile für die Compose-Datei. Die Übersicht nennt den Stack, und die Kanäle bekommen das Ereignis gleichen Namens. Ein Container ohne Limit für Speicher oder Prozesse ist dort nur ein Hinweis (resource-limit-missing) mit einem Vorschlag und steht nicht in der Übersicht.
+
 Das Feld Größe warnt, wenn der freie Platz, an dem Backups liegen, unter dem erwarteten Backup liegt. Es erscheint, sobald der Dienst den Stack gemessen hat.
 
 Details: `qhost help stack-settings`, `qhost help backups`, `man qhost-container-stats`

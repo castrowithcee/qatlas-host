@@ -29,6 +29,9 @@ const (
 // severityHint is the severity of a finding that names something to consider; it counts as no finding.
 const severityHint = "hint"
 
+// ruleLimitNear is the rule of the finding about a container near a limit of memory, processes or CPU.
+const ruleLimitNear = "resource-limit-near"
+
 var capabilityTexts = map[string]kittui.TextID{
 	"deploy": textCapDeploy, "update": textCapUpdate, "rollback": textCapRollback, "backup": textCapBackup, "redact": textCapRedact,
 }

@@ -44,6 +44,7 @@ const (
 	textOvReasonHalted      kittui.TextID = "overview.reason.halted"
 	textOvReasonFindings    kittui.TextID = "overview.reason.findings"
 	textOvReasonWarnings    kittui.TextID = "overview.reason.warnings"
+	textOvReasonLimitNear   kittui.TextID = "overview.reason.limitnear"
 	textOvReasonUncommitted kittui.TextID = "overview.reason.uncommitted"
 	textOvReasonNotReady    kittui.TextID = "overview.reason.notready"
 )
@@ -90,6 +91,7 @@ func overviewEnglish() map[kittui.TextID]string {
 		textOvReasonHalted:      "halted",
 		textOvReasonFindings:    "findings",
 		textOvReasonWarnings:    "warnings",
+		textOvReasonLimitNear:   "near a limit, see the stack",
 		textOvReasonUncommitted: "uncommitted",
 		textOvReasonNotReady:    "not ready",
 	}
@@ -137,6 +139,7 @@ func overviewGerman() map[kittui.TextID]string {
 		textOvReasonHalted:      "angehalten",
 		textOvReasonFindings:    "Befunde",
 		textOvReasonWarnings:    "Warnungen",
+		textOvReasonLimitNear:   "nahe am Limit, siehe Stack",
 		textOvReasonUncommitted: "nicht committet",
 		textOvReasonNotReady:    "nicht bereit",
 	}

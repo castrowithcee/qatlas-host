@@ -40,6 +40,8 @@ The Major panel appears while a newer major version is known. It lists each majo
 
 The Resource use panel shows what the stack and each of its containers used over the last 24 hours, 7 days (the first choice), 30 days or 90 days: memory, CPU and processes, each with the peak and the value that stayed below in 95 of 100 readings ("usually at most"), and for a container its limit or "no limit" and the share of the limit the peak used. From 80% of a limit the line is marked as a warning. The panel also says when a limit was reached, and from when the values exist if the history is shorter than the period. For a period of more than two days the values of the whole stack are an upper limit. The panel is absent on a service that does not keep the history. CPU is in percent of one core, so 100% is one core.
 
+A container that stayed at 80% of a limit or more for 10 minutes, or whose process limit refused a process, is a warning in the Functions panel (resource-limit-near) with a suggested limit as a line for the compose file; the Overview names the stack and the channels get the event of the same name. A container without a memory or process limit is only a hint there (resource-limit-missing), with a suggestion, and not in the Overview.
+
 The Size panel warns when the free space where backups are kept is below the expected backup. It appears once the service has measured the stack.
 
 Details: `qhost help stack-settings`, `qhost help backups`, `man qhost-container-stats`

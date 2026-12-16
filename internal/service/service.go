@@ -299,6 +299,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return err
 	}
 	defer closeRuntime()
+	repo.limits = metrics.limits
 	repo.stopped = func(name string) *control.HoldInfo {
 		if st, ok, err := eng.Stack(name); err == nil && ok && st.Stopped != nil {
 			return &control.HoldInfo{Since: st.Stopped.Since}
@@ -340,7 +341,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		eng.run(ctx)
 	}()
 	defer func() { <-engineDone }()
-	sampler := metrics.sampler(dock, cfg.Clock, func() map[string]string { return repo.stackDirs(log, nil) }, log)
+	sampler := metrics.sampler(dock, cfg.Clock, func() map[string]string { return repo.stackDirs(log, nil) }, notifier.limitNear, log)
 	defer backgrounds(ctx, mon.run, cfg.Sizes.Run, win.sched.Run, sampler.run)()
 	if cfg.pollHook != nil {
 		cfg.pollHook(poll)

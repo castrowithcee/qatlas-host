@@ -37,13 +37,13 @@ const (
 	// Suffix ends the name of every event file.
 	Suffix = ".json"
 
-	fileSchema = 2
+	fileSchema = 3
 	fileMode   = 0o640
 )
 
 // schemaOlder are the older numbers that are still read: format 2 only added the healthcheck results of a
-// finding.
-var schemaOlder = []int{1}
+// finding, format 3 the resource-limit-near event with its resource and limit.
+var schemaOlder = []int{1, 2}
 
 var (
 	// ErrTooLarge is an event above MaxFileBytes.
@@ -82,6 +82,8 @@ type record struct {
 	DuringStack  string               `json:"during_stack,omitempty"`
 	DuringRun    string               `json:"during_run,omitempty"`
 	DuringAction string               `json:"during_action,omitempty"`
+	Resource     string               `json:"resource,omitempty"`
+	Limit        *notifier.LimitInfo  `json:"limit,omitempty"`
 }
 
 // Write drops ev into dir, the drop folder of the instance. The file is written under a temporary name, synced
@@ -128,7 +130,12 @@ func newRecord(ev notifier.Event, secrets *redact.Redactor) record {
 		Error: red(ev.Error), SkippedInRow: ev.SkippedInRow, Kind: red(ev.Kind), Container: red(ev.Container),
 		Since: ev.Since, Time: ev.Time, Restarted: ev.Restarted, Attempts: ev.Attempts, Cause: red(ev.Cause),
 		FindingsMore: ev.FindingsMore, DuringStack: red(ev.DuringStack), DuringRun: red(ev.DuringRun),
-		DuringAction: red(ev.DuringAction),
+		DuringAction: red(ev.DuringAction), Resource: red(ev.Resource),
+	}
+	if l := ev.Limit; l != nil {
+		c := *l
+		c.Compose, c.Last = red(c.Compose), red(c.Last)
+		r.Limit = &c
 	}
 	for _, it := range ev.Items {
 		r.Items = append(r.Items, notifier.Item{Variable: red(it.Variable), Current: red(it.Current),
@@ -180,5 +187,6 @@ func Decode(name string, data []byte) (notifier.Event, error) {
 		Items: r.Items, Patches: r.Patches, Kind: r.Kind, Container: r.Container, Since: r.Since, Time: r.Time,
 		Restarted: r.Restarted, Attempts: r.Attempts, Cause: r.Cause, Findings: r.Findings,
 		FindingsMore: r.FindingsMore, DuringStack: r.DuringStack, DuringRun: r.DuringRun, DuringAction: r.DuringAction,
+		Resource: r.Resource, Limit: r.Limit,
 	}, nil
 }

@@ -127,6 +127,34 @@ func TestAnEventOfFormat1IsRead(t *testing.T) {
 	}
 }
 
+func TestAnEventOfFormat2IsRead(t *testing.T) {
+	ev, err := Decode("event.json", []byte(`{"schema":2,"type":"container-failed","stack":"web","kind":"exited","container":"web-app-1"}`))
+	if err != nil || ev.Type != notifier.EventContainerFailed || ev.Container != "web-app-1" || ev.Limit != nil {
+		t.Fatalf("event = %+v, %v", ev, err)
+	}
+}
+
+func TestAResourceLimitNearEventKeepsItsResourceAndLimit(t *testing.T) {
+	dir := t.TempDir()
+	in := notifier.Event{Type: notifier.EventResourceLimitNear, Stack: "web", Container: "web-app-1", Resource: "memory",
+		Limit: &notifier.LimitInfo{Peak: 900, Limit: 1000, Percent: 90, Suggested: 2000, Compose: "mem_limit: 2g"}}
+	if err := Write(dir, in, nil); err != nil {
+		t.Fatal(err)
+	}
+	entries, err := os.ReadDir(dir)
+	if err != nil || len(entries) != 1 {
+		t.Fatalf("entries = %v, %v", entries, err)
+	}
+	data, err := os.ReadFile(filepath.Join(dir, entries[0].Name()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := Decode(entries[0].Name(), data)
+	if err != nil || out.Resource != "memory" || out.Limit == nil || *out.Limit != *in.Limit {
+		t.Fatalf("event = %+v, %v", out, err)
+	}
+}
+
 func TestAFileOfAnotherFormatIsRefused(t *testing.T) {
 	for name, doc := range formatnumtest.Cases("schema", fileSchema, `"type":"failed"`) {
 		t.Run(name, func(t *testing.T) {

@@ -140,6 +140,8 @@ type stackRow struct {
 	lastAt     time.Time
 	errors     int
 	warnings   int
+	// limitNear counts the warnings of the check about a container near a limit; they are part of warnings.
+	limitNear int
 	// notUpdated counts the images an update leaves alone, from the check.
 	notUpdated int
 	// patches counts the images that have a patch or a newer image under their tag available, from the check.

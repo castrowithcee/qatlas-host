@@ -268,6 +268,45 @@ func TestDatabaseOfTheFirstFormatIsMigrated(t *testing.T) {
 	}
 }
 
+// A file of the second format has the container metrics. The migration adds the table of the warnings about the
+// limits and keeps what the file holds.
+func TestDatabaseOfTheSecondFormatIsMigrated(t *testing.T) {
+	path := filepath.Join(t.TempDir(), File)
+	old := fstest.MapFS{}
+	for _, n := range []string{"0001_runtime.sql", "0002_container_metrics.sql"} {
+		b, err := fs.ReadFile(migrationFiles, "migrations/"+n)
+		if err != nil {
+			t.Fatal(err)
+		}
+		old[n] = &fstest.MapFile{Data: b}
+	}
+	kit, err := sqlite.Open(path, sqlite.Options{Migrations: old, Label: "runtime"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := kit.SQL().Exec(`INSERT INTO container_metrics_hour VALUES (3600, 's', 'c', '', 1, 0, 1, 1, 1, 1, NULL, NULL, NULL, NULL, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0)`); err != nil {
+		t.Fatal(err)
+	}
+	if err := kit.Close(); err != nil {
+		t.Fatal(err)
+	}
+	s, err := Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	var version, hours, notices int
+	if err := s.db.QueryRow("SELECT MAX(version) FROM schema_migrations").Scan(&version); err != nil || version != schemaVersion {
+		t.Fatalf("version = %d, %v", version, err)
+	}
+	if err := s.db.QueryRow("SELECT count(*) FROM container_metrics_hour").Scan(&hours); err != nil || hours != 1 {
+		t.Fatalf("hours = %d, %v", hours, err)
+	}
+	if err := s.db.QueryRow("SELECT count(*) FROM limit_notices").Scan(&notices); err != nil || notices != 0 {
+		t.Fatalf("notices = %d, %v", notices, err)
+	}
+}
+
 func TestRetentionOfATableChangesWhileTheStoreRuns(t *testing.T) {
 	s, _ := openProbe(t)
 	now := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)

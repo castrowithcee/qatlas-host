@@ -106,7 +106,7 @@ func New(env Env) (*kit.Registry, error) {
 		registerHelper,
 		registerHostJournal,
 		registerHostVault,
-		registerDeployService, registerInstances, registerHook, registerEvents, registerEngines, registerFolders, registerOwners, registerSELinux, registerAgentRisk, registerTransitions, registerDeployState, registerDeployCredentials, registerBinary,
+		registerDeployService, registerInstances, registerHook, registerEvents, registerEngines, registerFolders, registerOwners, registerSELinux, registerAgentRisk, registerTransitions, registerDeployState, registerDeployLimits, registerDeployCredentials, registerBinary,
 	} {
 		if err := add(reg, env); err != nil {
 			return nil, err

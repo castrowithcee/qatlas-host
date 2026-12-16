@@ -117,6 +117,7 @@ type options struct {
 	hostBackupOff bool
 	rootless      bool
 	slowProbes    map[string][]SlowProbe
+	limits        map[string]ResourceLimits
 	patches       map[string][]PatchHint
 	windowSkips   map[string]SkippedWindows
 	joins         map[string]NetworkJoin
@@ -159,7 +160,7 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 	if s.Err == nil {
 		out = append(out, backupFindings(s)...)
 	}
-	out = append(out, slowProbeFindings(s.Name, o.slowProbes[s.Name])...)
+	out = append(append(out, slowProbeFindings(s.Name, o.slowProbes[s.Name])...), limitFindings(s.Name, o.limits[s.Name])...)
 	out = append(out, windowSkipFindings(s.Name, o.windowSkips[s.Name])...)
 	out = append(out, joinFindings(s.Name, o.joins[s.Name])...)
 

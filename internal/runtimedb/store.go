@@ -29,7 +29,7 @@ const File = "runtime.db"
 var migrationFiles embed.FS
 
 // schemaVersion is the number of embedded migrations and so the format number of the file.
-const schemaVersion = 2
+const schemaVersion = 3
 
 // Table is the retention of one table: rows whose time column is older than Keep are deleted. The time column
 // holds UTC unix seconds.
@@ -43,6 +43,7 @@ type Table struct {
 var Tables = []Table{
 	{Name: "container_metrics_raw", TimeColumn: "ts", Keep: 48 * time.Hour},
 	{Name: "container_metrics_hour", TimeColumn: "hour", Keep: 90 * 24 * time.Hour},
+	{Name: "limit_notices", TimeColumn: "ts", Keep: 7 * 24 * time.Hour},
 }
 
 var identifier = regexp.MustCompile(`^[a-z][a-z0-9_]*$`)

@@ -146,7 +146,7 @@ func folderReads(dir string) map[string][]any {
 // moreReads are the read commands TestReadAnswersHoldNoSecretValue covers beyond its own list: promotion,
 // stack folder and the wait, which answers at once for a version no service has.
 func moreReads(id, dir string) map[string][]any {
-	reads := map[string][]any{control.ChangesWaitCommand: {control.ChangesWaitArgs{Since: 1}}, control.StateCheckCommand: {nil}, control.StorageCommand: {nil}, control.ContainerMetricsSettingsCommand: {nil}, control.ContainerStatsCommand: {control.ContainerStatsArgs{Stack: "plain-stack", Seconds: 3600}}, control.BackupDumpsLastCommand: {nil}, control.StackMoveCheckCommand: {control.StackMoveCheckArgs{Stack: "plain-stack"}},
+	reads := map[string][]any{control.ChangesWaitCommand: {control.ChangesWaitArgs{Since: 1}}, control.StateCheckCommand: {nil}, control.StorageCommand: {nil}, control.ContainerMetricsSettingsCommand: {nil}, control.ContainerStatsCommand: {control.ContainerStatsArgs{Stack: "plain-stack", Seconds: 3600}}, control.ContainerLimitsCommand: {nil}, control.BackupDumpsLastCommand: {nil}, control.StackMoveCheckCommand: {control.StackMoveCheckArgs{Stack: "plain-stack"}},
 		control.StackImportCheckCommand:   {control.StackImportCheckArgs{Stack: "plain-stack", Folder: "/srv/demo"}},
 		control.BackupRestorePartsCommand: {control.RestorePartsArgs{Stack: "plain-stack"}}, control.StackRemovePlanCommand: {control.StackRemovePlanArgs{Stack: "plain-stack"}}}
 	maps.Copy(reads, promoteReads(id))

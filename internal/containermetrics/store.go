@@ -20,6 +20,8 @@ import (
 const (
 	rawTable  = "container_metrics_raw"
 	HourTable = "container_metrics_hour"
+	// noticeTable holds the warnings about the limits that were sent, see limitnotice.go.
+	noticeTable = "limit_notices"
 )
 
 const (
@@ -63,25 +65,28 @@ func countersOf(st cgroup.Stats) counters {
 }
 
 // Write stores one reading of the samples at the time at, in one transaction. A sample that is invalid, or a
-// time that is stored already for the container, is skipped.
-func (s *Store) Write(ctx context.Context, at time.Time, samples []Sample) error {
+// time that is stored already for the container, is skipped. Refused is set when the limit of the processes
+// refused one in a stored reading since the one before.
+func (s *Store) Write(ctx context.Context, at time.Time, samples []Sample) (refused bool, err error) {
 	if len(samples) == 0 {
-		return nil
+		return false, nil
 	}
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
-		return err
+		return false, err
 	}
 	defer func() { _ = tx.Rollback() }()
 	for _, m := range samples {
 		if !m.valid() {
 			continue
 		}
-		if err := insertRaw(ctx, tx, at.UTC().Unix(), m); err != nil {
-			return err
+		hits, err := insertRaw(ctx, tx, at.UTC().Unix(), m)
+		if err != nil {
+			return false, err
 		}
+		refused = refused || hits > 0
 	}
-	return tx.Commit()
+	return refused, tx.Commit()
 }
 
 // base is the last reading of a container before a time.
@@ -116,10 +121,12 @@ func increment(cur, prev int64, b base, sameID bool) int64 {
 	return cur - prev
 }
 
-func insertRaw(ctx context.Context, tx *sql.Tx, ts int64, m Sample) error {
+// insertRaw stores one reading and returns the processes the limit refused since the reading before, 0 when the
+// reading was stored before.
+func insertRaw(ctx context.Context, tx *sql.Tx, ts int64, m Sample) (int64, error) {
 	b, err := lastReading(ctx, tx, m, ts)
 	if err != nil {
-		return fmt.Errorf("read the last container metrics: %w", err)
+		return 0, fmt.Errorf("read the last container metrics: %w", err)
 	}
 	cur := countersOf(m.Stats)
 	sameID := b.have && b.id == m.ID
@@ -132,16 +139,19 @@ func insertRaw(ctx context.Context, tx *sql.Tx, ts int64, m Sample) error {
 		cpu = float64(cur[0]-b.cum[0]) / float64(dt.Microseconds()) * 100
 	}
 	st := m.Stats
-	_, err = tx.ExecContext(ctx, `INSERT OR IGNORE INTO `+rawTable+` (ts, stack, container, service, container_id, cpu_percent, memory, pids,
+	res, err := tx.ExecContext(ctx, `INSERT OR IGNORE INTO `+rawTable+` (ts, stack, container, service, container_id, cpu_percent, memory, pids,
 		memory_limit, pids_limit, cpu_limit_milli, oom, oom_kill, pids_hits, periods, throttled, throttled_usec,
 		t_cpu_usec, t_oom, t_oom_kill, t_pids_hits, t_periods, t_throttled, t_throttled_usec)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		ts, m.Stack, m.Container, m.Service, m.ID, cpu, st.MemoryNoCache, st.Pids, st.MemoryMax, st.PidsMax, st.CPULimitMilli,
 		inc[1], inc[2], inc[3], inc[4], inc[5], inc[6], cur[0], cur[1], cur[2], cur[3], cur[4], cur[5], cur[6])
 	if err != nil {
-		return fmt.Errorf("store container metrics: %w", err)
+		return 0, fmt.Errorf("store container metrics: %w", err)
 	}
-	return nil
+	if n, err := res.RowsAffected(); err != nil || n == 0 {
+		return 0, nil
+	}
+	return inc[3], nil
 }
 
 // Forget deletes everything stored for a stack, for a stack that was removed.
@@ -151,7 +161,7 @@ func (s *Store) Forget(ctx context.Context, stack string) error {
 		return err
 	}
 	defer func() { _ = tx.Rollback() }()
-	for _, t := range []string{rawTable, HourTable} {
+	for _, t := range []string{rawTable, HourTable, noticeTable} {
 		if _, err := tx.ExecContext(ctx, "DELETE FROM "+t+" WHERE stack = ?", stack); err != nil {
 			return fmt.Errorf("forget container metrics: %w", err)
 		}

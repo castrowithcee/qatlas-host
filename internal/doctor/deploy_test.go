@@ -12,6 +12,7 @@ import (
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/hookservice"
 	"github.com/castrowithcee/qatlas-host/packaging"
@@ -57,13 +58,14 @@ func (f *fixture) stored(name, content string) {
 func TestHealthyDeployService(t *testing.T) {
 	f := newFixture(t)
 	f.setUpDeploy()
+	f.answerLimits(control.ContainerLimitsResult{}) // the limits of the containers come from the service
 	r := f.run()
 	for _, x := range r.Findings {
 		if x.Severity != kit.SeverityOK && !notSetUp[x.ID] {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if _, ok := r.Find("deploy-setup"); ok || len(r.Findings) != 37 {
+	if _, ok := r.Find("deploy-setup"); ok || len(r.Findings) != 38 {
 		t.Fatalf("findings %v", severities(r))
 	}
 }
