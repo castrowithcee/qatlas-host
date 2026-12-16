@@ -107,7 +107,8 @@ func newControlInviteCommand(program *cobracli.Program, state *notRunning, secre
 			control.StationProposeUser + ". The key allows one forced command that registers the permanent key of the station and\n" +
 			"nothing else, and sshd refuses it after the end time; it is not a control station and answers no question. The\n" +
 			"token is not stored and not logged, and cannot be shown again: invite again if it is lost. --role is read, the\n" +
-			"default, for a station that only asks for the status and load of this host, or propose for one that may also\n" +
+			"default, for a station that only asks for the status, load, alerts, last backup and open updates\n" +
+			"of this host, or propose for one that may also\n" +
 			"send proposals, which change nothing until an administrator of this host applies them. --expires is a duration,\n" +
 			"default 1h, at most 24h. --address is what the station connects to, by default the first global address of this\n" +
 			"host. It first shows the sentence and the exact commands on standard error; without --confirm it stops there\n" +

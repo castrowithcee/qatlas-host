@@ -9,24 +9,26 @@
 │ Zuletzt abgefragt  2026-10-28 09:30:00                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Version          v1.4.0                                                                                              │
-│ CPU              12 %                                                                                                │
-│ Kerne            4                                                                                                   │
-│ Last 1/5/15 min  0.50 / 0.40 / 0.30                                                                                  │
-│ Speicher         2.0 GiB / 8.0 GiB  25 %                                                                             │
-│ Swap             0 B / 2.0 GiB  0 %                                                                                  │
-│ Alarme           2                                                                                                   │
-│ Letztes Backup   nicht ver╔═ Vorschlag: Updates einspielen ══════════════════════════════╗                           │
-│ Offene Updates   nicht ver║ ⚠ Dem Host web.example.org vorschlagen, alle verfügbaren     ║                           │
-╰───────────────────────────║   Updates einzuspielen?                                      ║───────────────────────────╯
-╭─ Dateisysteme ────────────║                                                              ║───────────────────────────╮
-│ /  40.0 GiB / 100.0 GiB  4║ Auf web.example.org ändert sich nichts, bis dort ein Admin   ║                           │
-╰───────────────────────────║ den Vorschlag übernimmt. Der Host prüft ihn mit seinen       ║───────────────────────────╯
-╭─ Alarme: Speicher voll, le║ eigenen Regeln und kann ihn ablehnen.                        ║───────────────────────────╮
-│ 2026-10-28 03:40:00  worke║                                                              ║                           │
-│ 2026-10-27 22:15:00  demo ║ [ ja, Vorschlag senden ]  [ enter abbrechen ]                ║                           │
-╰───────────────────────────║ y ja, Vorschlag senden  n/esc/enter abbrechen                ║───────────────────────────╯
-╭─ Kopplung ────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│ Version                  v1.4.0                                                                                      │
+│ CPU                      12 %                                                                                        │
+│ Kerne                    4                                                                                           │
+│ Last 1/5/15 min          0.50 / 0.40 / 0.30                                                                          │
+│ Speicher                 2.0 GiB / 8.0 GiB  25 %                                                                     │
+│ Swap                     0 B / 2.0 GiB  0 %                                                                          │
+│ Alarme                   2                                                                                           │
+│ Letztes Backup           2╔═ Vorschlag: Updates einspielen ══════════════════════════════╗                           │
+│ Offene Updates           7║ ⚠ Dem Host web.example.org vorschlagen, alle verfügbaren     ║                           │
+│ Neustart nötig           j║   Updates einzuspielen?                                      ║                           │
+│ Paketliste aktualisiert  2║                                                              ║                           │
+╰───────────────────────────║ Auf web.example.org ändert sich nichts, bis dort ein Admin   ║───────────────────────────╯
+╭─ Dateisysteme ────────────║ den Vorschlag übernimmt. Der Host prüft ihn mit seinen       ║───────────────────────────╮
+│ /  40.0 GiB / 100.0 GiB  4║ eigenen Regeln und kann ihn ablehnen.                        ║                           │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Alarme: Speicher voll, le║ [ ja, Vorschlag senden ]  [ enter abbrechen ]                ║───────────────────────────╮
+│ 2026-10-28 03:40:00  worke║ y ja, Vorschlag senden  n/esc/enter abbrechen                ║                           │
+│ 2026-10-27 22:15:00  demo ╚══════════════════════════════════════════════════════════════╝                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse                                 web.example.org                                                              │
 │ Port                                    22                                                                           │
 │ Typ des Host-Keys                       ssh-ed25519                                                                  │
@@ -39,6 +41,4 @@
 ╭─ Vorschläge ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt. Der Stand kommt jedes Mal vom Host.   │
 │                                                                                                                      │
-│ 10-28 09:00  offen: Den Dienst demo-app.service neu starten                                                          │
-│ 10-27 09:00  übernommen: Alle verfügbaren Updates einspielen                                                         │
-? Hilfe  k Aktionen                                                                                                39/45
+? Hilfe  k Aktionen                                                                                                39/47

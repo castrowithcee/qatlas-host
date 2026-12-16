@@ -92,7 +92,8 @@ func (m *Model) controlReadingLines(h control.HostEntry, w int) []string {
 	if h.Alerts.Available {
 		alerts = field{t.Lookup(textColCtlAlerts), fmt.Sprint(len(h.Alerts.Value)), kittui.StyleText}
 	}
-	fields = append(fields, alerts, field{t.Lookup(textColCtlBackup), na, kittui.StyleHint}, field{t.Lookup(textColCtlUpdates), na, kittui.StyleHint})
+	fields = append(fields, alerts)
+	fields = append(fields, m.controlBackupUpdateFields(h)...)
 	out := m.panelFields(fields, w)
 	if !h.Usage.Available {
 		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlNoReadings), w)...)

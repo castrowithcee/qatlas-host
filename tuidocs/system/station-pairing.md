@@ -11,7 +11,7 @@ Pairing joins two hosts without typing any key. The host to be led makes a token
 On the host to be led, {new} opens the invitation:
 
 - Station id: the name the station gets here. Empty makes one.
-- Role: read, the default, lets the station see status, load and alerts and change nothing. Propose lets it see the same and also propose changes. Only an admin on this host can run them, in the Proposals list.
+- Role: read, the default, lets the station see status, load, alerts, last backup and open updates and change nothing. Propose lets it see the same and also propose changes. Only an admin on this host can run them, in the Proposals list.
 - Valid for: such as 30m or 1h, at most 24h. The default is 1h.
 - Address: what the station connects to. Empty takes the first global address of this host.
 

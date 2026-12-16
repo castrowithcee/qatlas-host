@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
@@ -88,6 +89,8 @@ type Config struct {
 	resourceTicker func(time.Duration) (<-chan time.Time, func())
 	// oomEvents replaces the read of the kills for lack of memory through the root helper. Tests set it.
 	oomEvents func(context.Context, time.Time) (roothelper.OOMEvents, error)
+	// updatesRead replaces the read of the pending updates through the package manager. Tests set it.
+	updatesRead func(context.Context) (pkgmgr.Overview, error)
 	// security replaces the sources of the security watch and turns it on. Tests set it.
 	security *securityHooks
 	// profileEnv replaces the access of the building blocks of a profile to the host. Tests set it.

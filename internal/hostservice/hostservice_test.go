@@ -21,6 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 )
 
@@ -113,6 +114,8 @@ func startCfg(t *testing.T, peer func(net.Conn) (uint32, error), tweak func(stat
 		// Neither exists, so no test reads the recipes or the CrowdSec of the machine it runs on.
 		recipeState: filepath.Join(dir, "recipes.json"), cscliPath: filepath.Join(dir, "cscli"),
 		profileDir: filepath.Join(dir, "profile"),
+		// No test reads the package manager of the machine it runs on.
+		updatesRead: func(context.Context) (pkgmgr.Overview, error) { return pkgmgr.Overview{}, nil },
 	}
 	tweak(e.stateDir, &cfg)
 	ctx, cancel := context.WithCancel(context.Background())

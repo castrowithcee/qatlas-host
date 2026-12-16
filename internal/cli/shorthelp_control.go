@@ -8,7 +8,7 @@ var controlShortHelp = map[string]string{
 - invite prints a token, once, that a control station pastes to couple with this host; it needs root.
 - remove ends the access of a station at once and needs root.
 - redeem takes the token of another host and couples this host to it; it needs root and asks for the token without echo.
-- hosts shows the hosts this host is coupled to with state, version and load; it needs the purpose area control (sudo qhost area on control) and no sudo for administrators.
+- hosts shows the hosts this host is coupled to with state, version, load, alerts, last backup and open updates; it needs the purpose area control (sudo qhost area on control) and no sudo for administrators.
 - rekey swaps the key of this host on every coupled host without a new token; it needs root.
 - propose, proposals and withdraw send a coupled host a proposal, list the sent ones and take one back; no sudo.
 - Every request is in the action log with the id of the station.
@@ -24,7 +24,7 @@ Example:
 
 	"control invite": `invite runs the action control.invite of host apply as root and prints a token, once. The token holds the address and SSH port of this host, its host key fingerprint, the id and role the station gets, the end of the invitation and the private key of a single-use login. The public part of that key goes into the key file of the account of the role, qhost-control or qhost-control-propose; it can only register the permanent key of the station, and sshd refuses it after the end time.
 
-- --role read (the default) lets the station ask for the status and load of this host. --role propose also lets it send proposals of the kind host-change, list its own and withdraw them; they change nothing until an administrator of this host applies them.
+- --role read (the default) lets the station ask for the status, load, alerts, last backup and open updates of this host. --role propose also lets it send proposals of the kind host-change, list its own and withdraw them; they change nothing until an administrator of this host applies them.
 - --expires sets the lifetime (default 1h, at most 24h); --id the id of the station; --address what the station connects to.
 - The token is not stored or logged and cannot be shown again; invite again if it is lost.
 - Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
@@ -35,7 +35,7 @@ Example:
   sudo qhost control invite --id office --expires 30m --confirm
   sudo qhost control invite --id desk --role propose --confirm`,
 
-	"control hosts": `hosts shows each host this host is coupled to: its state (reachable, unreachable with the reason, or not checked yet), version, CPU, memory and disk of / in percent, and the time of the latest query. Alerts lists the processes the host ended for lack of memory in the last 24 hours with time, program and service, or none, and shows not available for a host that does not answer the question. Last backup and open updates show as not available, because the hosts have no question for them yet.
+	"control hosts": `hosts shows each host this host is coupled to: its state (reachable, unreachable with the reason, or not checked yet), version, CPU, memory and disk of / in percent, and the time of the latest query. Alerts lists the processes the host ended for lack of memory in the last 24 hours with time, program and service, or none, and shows not available for a host that does not answer the question. Last backup shows off, none yet, or the time of the last run with ok, failed or incomplete (and too old when it is overdue). Open updates shows the number, how many are security updates and whether a restart is needed, or unsupported. Both show not available for a host that does not answer the question.
 
 - While the purpose area control is on, the host service logs in to each host over SSH every 5 minutes and sends the fixed read questions only. With the area off it asks nobody.
 - --refresh asks the hosts now and waits up to 30 seconds.
