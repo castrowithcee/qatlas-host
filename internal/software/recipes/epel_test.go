@@ -33,7 +33,7 @@ func TestEPELKeysArePinnedPerMajorVersion(t *testing.T) {
 }
 
 func TestEPELStepWritesNothingForAptAndRefusesAnUnknownMajor(t *testing.T) {
-	for _, name := range []string{"restic", "borg"} {
+	for _, name := range []string{"restic", "borg", "fzf", "micro"} {
 		rec, _ := Default().Get(name)
 		if files, err := rec.Files("apt", nil); err != nil || len(files) != 0 {
 			t.Errorf("%s on apt: %v %v", name, files, err)
