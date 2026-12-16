@@ -2,8 +2,8 @@
 // permanent key of this instance, checks the host key against the pairing, asks the fixed questions of the
 // forced command and returns what the host answered. The host is not trusted: every answer line is bounded,
 // decoded strictly and checked, its texts are cleaned and its numbers limited before anything is shown. The
-// station only sends questions and, to swap its key, the public half of its new key, never anything else about
-// itself or another host.
+// station only sends questions, the proposals of a person and, to swap its key, the public half of its new key,
+// never anything else about itself or another host.
 package stationquery
 
 import (
@@ -137,7 +137,7 @@ func dial(ctx context.Context, p pairings.Pairing, signer ssh.Signer) (client *s
 	}
 	var mismatch bool
 	cfg := &ssh.ClientConfig{
-		User:              control.StationUser,
+		User:              control.StationLogin(p.Role),
 		Auth:              []ssh.AuthMethod{ssh.PublicKeys(signer)},
 		HostKeyAlgorithms: algs,
 		HostKeyCallback: func(_ string, _ net.Addr, k ssh.PublicKey) error {

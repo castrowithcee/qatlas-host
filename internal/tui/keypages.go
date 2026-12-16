@@ -18,6 +18,7 @@ const (
 	onNotify        = onDeploy + string(pageNotify)
 	onHostNotify    = onPlatform + string(pageHostNotify)
 	onStorage       = onPlatform + string(pageStorage)
+	onProfiles      = onPlatform + string(pageProfiles)
 	onUsers         = onHost + string(pageUsers)
 	onGroups        = onHost + string(pageGroups)
 	onJournal       = onHost + string(pageChanges)
@@ -33,6 +34,7 @@ const (
 	onResources     = string(areaMonitoring) + "/" + string(pageResources)
 	onBackups       = string(areaBackups) + "/" + string(bkTargets)
 	onBackupRegular = string(areaBackups) + "/" + string(bkRegular)
+	onControl       = string(areaControl) + "/" + string(areaControl)
 	onAssess        = string(areaSecurity) + "/" + string(secAssess)
 	onFirewall      = string(areaSecurity) + "/" + string(secFirewall)
 )
@@ -55,8 +57,9 @@ var actionPages = map[kittui.ActionID][]string{
 	actStackRestart: {onStacks, onContainers},
 	actSetupDeploy:  {onStacks, onDetail, onRuns, onContainers, onProposals},
 	actCancelRun:    {onStacks, onDetail, onRuns},
+	actStackRemove:  {onStacks, onDetail},
 	actFiles:        {onStacks, onDetail},
-	actFetch:        {onStacks},
+	actFetch:        {onStacks, onProfiles},
 	actRemote:       {onStacks},
 	actFollow:       {onStacks},
 	actFollowHost:   {onNotify},
@@ -88,6 +91,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actNetJoin:        {onDetail},
 	actNetLeave:       {onDetail},
 	actNetAdopt:       {onDetail},
+	actMoveCheck:      {onDetail},
+	actStackExport:    {onDetail},
 	actPromote:        {onDetail},
 	actMajor:          {onDetail},
 	actDataDirs:       {onDetail},
@@ -103,6 +108,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actApprove:        {onProposals, onHostProposals},
 	actHostReboot:     {onUpdates},
 	actReject:         {onProposals, onHostProposals},
+	// The proposals to a coupled host act in the view of a host in Control only.
+	actCtlUpdates: {onControl}, actCtlRecipe: {onControl}, actCtlService: {onControl}, actCtlWithdraw: {onControl},
 	// Pairing acts on Host > Control stations only.
 	actPair: {onStations}, actStationRekey: {onStations},
 	// The pages that choose an instance ask for it before a test as well.
@@ -110,6 +117,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actTest:     {onCreds, onWindow, onNotify, onHostNotify},
 	// Cleaning up acts on the Storage page only.
 	actStorageClean: {onStorage},
+	// The actions of the profile source act on the Profiles page only.
+	actProfileSource: {onProfiles}, actProfileSourceRemove: {onProfiles}, actProfileTake: {onProfiles},
 	// The service actions act on Host > Services only.
 	actServiceStart: {onServices}, actServiceStop: {onServices}, actServiceRestart: {onServices},
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},

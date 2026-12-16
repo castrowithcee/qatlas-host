@@ -234,12 +234,12 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  owners         an owner or group without an account at /etc/qhost-*, /var/lib/qhost-* and /run/qhost-* is\n" +
 	"                 an error, since the services read them as root and a later account would inherit the number\n" +
 	"  SELinux        only where SELinux is active, else no finding: an info finding shows its mode (enforcing or\n" +
-	"                 permissive); each qhost path that needs an SELinux label, today the folder\n" +
-	"                 /var/lib/qhost-control/.ssh with the keys of the control stations that sshd reads (type\n" +
-	"                 ssh_home_t), has its permanent rule in the local file contexts and carries the type in the whole\n" +
-	"                 folder. Another type is an error under enforcing and a warning under permissive, a missing rule\n" +
-	"                 alone a warning, since a relabel of the file system would take the type away. Where a deploy\n" +
-	"                 service or instance is set up, the policy module qhost is installed as this release has it (an\n" +
+	"                 permissive); each qhost path that needs an SELinux label, today the folders\n" +
+	"                 /var/lib/qhost-control/.ssh and /var/lib/qhost-control-propose/.ssh with the keys of the\n" +
+	"                 control stations that sshd reads (type ssh_home_t), has its permanent rule in the local file\n" +
+	"                 contexts and carries the type in the whole folder. Another type is an error under enforcing and a\n" +
+	"                 warning under permissive, a missing rule alone a warning, since a relabel of the file system\n" +
+	"                 would take the type away. Where a deploy service or instance is set up, the policy module qhost is installed as this release has it (an\n" +
 	"                 error under enforcing, a warning under permissive; unchecked without root)\n" +
 	"  access         a warning for each administrator account (in qhost and the admin group) that may run every command as root\n" +
 	"                 with sudo without a password or is in the group docker; a rule without a password for some\n" +
@@ -254,7 +254,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 configuration (until the receiver is set up, which then checks it) and the engine state of each source; a\n" +
 	"                 missing or empty file is none\n" +
 	"  program        /usr/local/bin/qhost exists; the running host and deploy services run its version; no service\n" +
-	"                 runs a program file that was replaced after its start\n\n" +
+	"                 runs a program file that was replaced after its start; on the RHEL family the link /usr/bin/qhost\n" +
+	"                 leads to the program, since sudo does not search /usr/local/bin there (a warning)\n\n" +
 	"A check whose prerequisite has a finding that is not ok is not run and shows as unchecked with the reason.\n\n" +
 	"Without sudo an administrator in the group qhost sees everything that is readable. The action log of the host\n" +
 	"service, the stored state of each deploy service and whether its engine answers are read through a read command\n" +
@@ -298,7 +299,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                   broken hash chain of the action log has no repair\n" +
 	"  transitions      the pending transition, with the code of 'qhost update migrate'; a step only the\n" +
 	"                   deploy service runs at its start by a restart of that service\n" +
-	"  program          a restart of each service that runs a replaced program file\n" +
+	"  program          a restart of each service that runs a replaced program file; the link /usr/bin/qhost if nothing\n" +
+	"                   is there, while something else there has no repair\n" +
 	"  SELinux          'semanage fcontext --add' (or --modify) with the type of the path, which needs the package\n" +
 	"                   policycoreutils-python-utils, then 'restorecon -R' on the folder; the policy module qhost with\n" +
 	"                   'semodule --install' from a copy in a new temporary folder; the mode of SELinux stays\n" +

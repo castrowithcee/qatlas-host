@@ -9,11 +9,11 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
-// The differences of the block updates. They name no value of the file.
+// The differences of the block updates, which the interface translates. They name no value of the file.
 const (
-	updatesOff         = "automatic updates are off on this host"
-	updatesOn          = "automatic updates are on, but the profile wants them off; qhost has no action that turns them off"
-	updatesUnsupported = "this host has no package manager with automatic updates that qhost knows"
+	UpdatesOff         = "automatic updates are off on this host"
+	UpdatesOn          = "automatic updates are on, but the profile wants them off; qhost has no action that turns them off"
+	UpdatesUnsupported = "this host has no package manager with automatic updates that qhost knows"
 )
 
 // Read returns the automatic updates of the host as pkgmgr.AutoUpdates.
@@ -29,11 +29,11 @@ func (updatesBlock) Compare(want *yaml.Node, have any) []string {
 	a, _ := have.(pkgmgr.AutoUpdates)
 	switch on := wantsUpdates(want); {
 	case on && !a.Supported:
-		return []string{updatesUnsupported}
+		return []string{UpdatesUnsupported}
 	case on && !a.Active:
-		return []string{updatesOff}
+		return []string{UpdatesOff}
 	case !on && a.Active:
-		return []string{updatesOn}
+		return []string{UpdatesOn}
 	}
 	return nil
 }

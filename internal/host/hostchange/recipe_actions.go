@@ -75,6 +75,7 @@ func (a recipeActions) parse(id string, args []string, noSettings bool) (recipe.
 	if !ok {
 		return recipe.Recipe{}, nil, Argf("%v", a.recipes.Unknown(args[0]))
 	}
+	rec = rec.For(pkgmgr.BackendName(a.env))
 	if noSettings {
 		if len(args) > 1 {
 			return recipe.Recipe{}, nil, Argf("%s takes the recipe name only", id)
@@ -219,6 +220,8 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		return []recipePart{p}, err
 	case recipe.Verify:
 		return []recipePart{a.verifyPart(st)}, nil
+	case recipe.Space:
+		return []recipePart{spacePart(st, values)}, nil
 	case recipe.TailscaleUp:
 		return []recipePart{loginPart(st, values, false)}, nil
 	case recipe.Stack:
@@ -307,6 +310,8 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 				return Plan{}, err
 			}
 			parts = append(parts, ps...)
+		case recipe.Space:
+			parts = append(parts, spacePart(st, values))
 		case recipe.Service:
 			restarts = append(restarts, restartPart(st.Unit))
 		case recipe.TailscaleUp:

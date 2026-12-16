@@ -38,6 +38,8 @@ type Planner interface {
 // Env is the access of the blocks to the host. The package profilehost builds the one of the real host; tests pass
 // an invented one.
 type Env struct {
+	// Root says the process runs as root, so blocks that need it can be read.
+	Root bool
 	// Updates reads the automatic updates, without root.
 	Updates func(ctx context.Context) (pkgmgr.AutoUpdates, error)
 	// SetUpUpdates returns the step that sets the automatic updates up on a host in the given state, at the place of

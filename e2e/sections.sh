@@ -15,6 +15,7 @@ install        setup_service
 install        scenario_host_service
 install        scenario_host_changes
 profiles       scenario_profiles
+profiles       scenario_profile_source
 packages       scenario_package_updates
 packages       scenario_package_auto_updates
 firewalld      scenario_firewalld
@@ -44,6 +45,7 @@ host-setup     scenario_host_setup
 host-resources scenario_host_resources
 software       scenario_software
 epel           scenario_epel
+tailscale      scenario_tailscale
 docker         scenario_docker
 docker-stack   scenario_software_stack
 traefik-routes scenario_traefik_routes
@@ -72,6 +74,7 @@ proxy-network  scenario_proxy_update
 proxy-network  scenario_proxy_by_hand
 proxy-network  scenario_proxy_compose
 proxy-network  scenario_proxy_leave
+stack-remove   scenario_stack_remove
 heal           scenario_repair_start
 heal           scenario_repair_attempt
 heal           scenario_container_monitor
@@ -166,6 +169,7 @@ host-setup     install
 host-resources install
 software       install
 epel           install
+tailscale      install
 docker         install
 docker-stack   install
 traefik-routes install
@@ -176,6 +180,7 @@ vpn            install
 instance       install
 deploy         base instance
 proxy-network  deploy
+stack-remove   deploy
 access         deploy
 tui-sudo       deploy
 backups        install
@@ -206,7 +211,9 @@ firewalld
 firewalld-containers
 software
 epel
+tailscale
 docker
+fail2ban
 '
 
 # scenario_sections prints the names of all sections.

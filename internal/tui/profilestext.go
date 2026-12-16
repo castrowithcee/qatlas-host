@@ -56,7 +56,7 @@ func profilesEnglish() map[kittui.TextID]string {
 		textProfileBlock:          "%s, from the layer %s: %s",
 		textProfileNote: "A higher layer that holds a building block replaces it as a whole, so each block comes from exactly one layer. " +
 			"The ports of the firewall mean exactly these ports: everything else is closed. A list of recipes means at least these recipes: " +
-			"qhost never removes a recipe because a profile does not name it. An assigned profile changes nothing on the host by itself.",
+			"qhost never removes a recipe because a profile does not name it. An assigned profile changes nothing on the host by itself: qhost compares it with the host and changes something only after your confirmation.",
 		textKeyProfileAssign:      "assign",
 		textKeyProfileRemove:      "remove",
 		textTitleProfileAssign:    "Assign a profile",
@@ -95,7 +95,7 @@ func profilesGerman() map[kittui.TextID]string {
 		textProfileBlock:          "%s, aus der Ebene %s: %s",
 		textProfileNote: "Eine höhere Ebene, die einen Baustein enthält, ersetzt ihn ganz, also kommt jeder Baustein aus genau einer Ebene. " +
 			"Die Ports der Firewall gelten genau so: alles andere ist geschlossen. Eine Liste von Rezepten heißt mindestens diese Rezepte: " +
-			"qhost entfernt nie ein Rezept, weil es im Profil fehlt. Ein zugewiesenes Profil ändert allein nichts am Host.",
+			"qhost entfernt nie ein Rezept, weil es im Profil fehlt. Ein zugewiesenes Profil ändert allein nichts am Host: qhost vergleicht es mit dem Host und ändert erst nach deiner Bestätigung etwas.",
 		textKeyProfileAssign:      "zuweisen",
 		textKeyProfileRemove:      "entfernen",
 		textTitleProfileAssign:    "Profil zuweisen",

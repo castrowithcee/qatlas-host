@@ -268,11 +268,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		registerNetworkCommands(registry, eng, cfg.StateDir, networkRemoverOf(cfg.Deployer), log)); err != nil {
 		return err
 	}
-	if err := registerBackupSizeCommands(registry, eng, cfg, secrets.Apply,
-		book.register, log); err != nil {
-		return err
-	}
-	if err := registerStackActionCommands(registry, eng, book.apply, log); err != nil {
+	if err := errors.Join(registerBackupSizeCommands(registry, eng, cfg, secrets.Apply, book.register, log),
+		registerStackActionCommands(registry, eng, book.apply, log)); err != nil {
 		return err
 	}
 	db := groupDB{group: cmp.Or(cfg.GroupFile, defaultGroupFile), passwd: cmp.Or(cfg.PasswdFile, defaultPasswdFile)}
@@ -293,7 +290,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, rootlessEngine(cfg.Engine), secrets.Apply, log); err != nil {
 		return err
 	}
-	if err := registerGrantCommands(registry, grantSvc); err != nil {
+	moves := newMoveCheck(eng, store, grantStore, cfg.Engine, cfg.Sizes, log)
+	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, moves)); err != nil {
 		return err
 	}
 	closeRuntime, err := registerStorage(registry, cfg, eng, logs, grantNow, log)
@@ -316,18 +314,18 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	defer closeDock()
 	repo.docker = dock
-	containers, err := registerContainerCommands(registry, repo, eng, book, dock, cfg, log)
+	containers, err := registerContainerCommands(registry, repo, eng, book, dock, cfg, moves, log)
 	if err != nil {
 		return err
 	}
 	grantSvc.containerStack, upd.grants, upd.changelog.waits.now = containers.ownStack, grantSvc, grantNow
 	projects, _ := cfg.Deployer.(projectRunner)
-	if err := registerInspectCommands(registry, repo, dock, projects, log, hooks); err != nil {
+	if err := errors.Join(registerInspectCommands(registry, repo, dock, projects, log, hooks), registerRemoveCommands(registry, eng, cfg, containers, grantStore)); err != nil {
 		return err
 	}
 	mon := newContainerMonitor(monitorConfig{
 		Docker: dock, Engine: eng, Clock: cfg.Clock, Interval: cfg.MonitorInterval, RepairDelays: cfg.RepairDelays, UnhealthyAfter: cfg.UnhealthyAfter, Log: log, Changed: eng.changes.Bump,
-		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) }, HTTPChecks: eng.httpChecks, Rootless: rootlessEngine(cfg.Engine),
+		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) }, HTTPChecks: eng.httpChecks, Rootless: rootlessEngine(cfg.Engine), Diagnose: failureDiagnosis(cfg.Deployer, eng, book),
 		Hook: func(ev MonitorEvent) {
 			logMonitorEvent(log, ev)
 			notifier.monitorEvent(ev)

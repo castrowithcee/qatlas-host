@@ -277,6 +277,7 @@ var refusals = map[string]refusal{
 	control.CodeNotUpdatable:     {code: output.CodeRuntime, next: "Resolve the cause named in the message (see 'qhost status' and 'qhost help stack-settings'), then run the command again."},
 	control.CodeBusy:             {code: output.CodeRuntime, next: "Run the command again in a moment."},
 	control.CodeHeadMoved:        {code: output.Code(control.CodeHeadMoved), next: "Read the changes again with 'qhost source changes <path>' and the head with 'qhost source list', then run the command again."},
+	control.CodePlanChanged:      {code: output.Code(control.CodePlanChanged), next: "Run the command again and read the plan it shows now."},
 	control.CodeNotChanged:       {code: output.Code(control.CodeNotChanged), next: "Read the changes again with 'qhost source changes <path>' and name only files it lists, then run the command again."},
 	control.CodePushRejected:     {code: output.Code(control.CodePushRejected), next: "Nothing was committed or reverted. If the remote branch moved, read the changes again with 'qhost source changes <path>' and run the command again. If the message names a refusal such as a protected branch, change the setting at the git platform first, or point the folder at another remote with 'qhost source remote <path> <ssh-url>'."},
 }

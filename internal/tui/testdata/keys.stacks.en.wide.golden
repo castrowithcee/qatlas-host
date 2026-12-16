@@ -34,13 +34,13 @@
                     ║   ctrl+r     restart           Restarts all containers of the stack.         ║                    
                     ║   g          resume            Takes the stack back into regular updates     ║                    
                     ║                                after a failed one.                           ║                    
+                    ║   Z          remove stack      Removes the stack for good after you typed    ║                    
+                    ║                                its name: containers, volumes, folder, data,  ║                    
+                    ║                                secrets, routes and webhooks. Runs and the    ║                    
+                    ║                                Git history stay.                             ║                    
                     ║                                                                              ║                    
                     ║ Everywhere                                                                   ║                    
-                    ║   ?/F9       help              Opens the help with topics and the keys of    ║                    
-                    ║                                this screen.                                  ║                    
-                    ║   :          commands          Opens the command line to run a command by    ║                    
-                    ║                                name.                                         ║                    
-                    ║ 1-20 of 28                                                                   ║                    
+                    ║ 1-19 of 29                                                                   ║                    
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

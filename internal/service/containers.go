@@ -57,6 +57,8 @@ type containerService struct {
 	wait time.Duration
 	// secrets redacts stack secret values that Compose interpolated into container text.
 	secrets *secretBook
+	// dumps makes the dumps of the databases in the containers.
+	dumps *dumpService
 }
 
 // text prepares free text of a container for an answer: every registered secret is redacted, then control
@@ -100,7 +102,7 @@ func labelList(v string) []string {
 }
 
 // registerContainerCommands registers the commands on the containers of the engine and the dumps of their databases.
-func registerContainerCommands(r *control.Registry, repo *repoService, eng *sourceSet, secrets *secretBook, d Docker, cfg Config, log *slog.Logger) (*containerService, error) {
+func registerContainerCommands(r *control.Registry, repo *repoService, eng *sourceSet, secrets *secretBook, d Docker, cfg Config, moves *moveCheck, log *slog.Logger) (*containerService, error) {
 	engine, wait := cfg.Engine, cfg.ContainerWait
 	if wait <= 0 {
 		wait = containerReadyWait
@@ -126,7 +128,7 @@ func registerContainerCommands(r *control.Registry, repo *repoService, eng *sour
 	if err := registerCheckSuggest(r, eng, d, engine); err != nil {
 		return nil, err
 	}
-	return s, registerDumpCommand(r, s, cfg)
+	return s, registerDumpCommand(r, s, cfg, moves)
 }
 
 // stackDirs maps the names of the stacks that own their name to their folders; onStack sees every stack of
