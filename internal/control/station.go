@@ -175,6 +175,9 @@ type StationInfo struct {
 	LastAccess  *time.Time `json:"last_access,omitempty"`
 	// KeepsBackupKeys says that the station keeps the keys of the backup targets of this host.
 	KeepsBackupKeys bool `json:"keeps_backup_keys,omitempty"`
+	// BackupKeyRecipient is the public key the host encrypts the backup keys to for this station; it tells which
+	// station holds which copy and is no secret. The answer goes to administrators only.
+	BackupKeyRecipient string `json:"backup_key_recipient,omitempty"`
 }
 
 // StationListResult answers StationListCommand, those of the role read first, each role in the order of its key file.

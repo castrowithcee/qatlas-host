@@ -9,13 +9,13 @@
   Dieser Host verbindet sich per SSH mit dem Einmal-Schlüssel des Tokens und    
   nimmt nur einen Host mit genau dem Schlüssel oben an, sonst bricht er ab,     
   bevor er etwas sendet. Dann sendet er den öffentlichen Teil seines eigenen    
-  dauerhaften Schlüssels, der beim ersten Mal entsteht, und behält Adresse,     
-  Port, Host-Schlüssel, Kennung und Rolle, wenn der andere Host ihn annimmt. Es 
-  bleibt kein Geheimnis zurück. Das Token gilt einmal.                          
+  dauerhaften Schlüssels und einen zweiten öffentlichen Schlüssel, mit dem nur  
+  die Backup-Schlüssel verschlüsselt werden. Beide entstehen beim ersten Mal. Er
+  behält Adresse, Port, Host-Schlüssel, Kennung und Rolle, wenn der andere Host 
+  ihn annimmt. Es bleibt kein Geheimnis zurück. Das Token gilt einmal.          
   Erwarteter Host-Schlüssel: ssh-ed25519 SHA256:demoDemoDemo                    
   Das Token endet um 2026-10-30 16:00:42 UTC.                                   
   $ sudo qhost control redeem --stdin --output json                             
-                                                                                
                                                                                 
                                                                                 
                                                                                 

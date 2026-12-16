@@ -1,6 +1,6 @@
 ---
 title: Leitstelle
-keywords: [Leitstelle, Hosts, gekoppelt, erreichbar, nicht erreichbar, Host-Key, Fingerabdruck, Auslastung, Alarme]
+keywords: [Leitstelle, Hosts, gekoppelt, erreichbar, nicht erreichbar, Host-Key, Fingerabdruck, Auslastung, Alarme, Backup-Schlüssel, verwahrt]
 ---
 # Leitstelle
 
@@ -21,6 +21,10 @@ Bei Verlust des Schlüssels oder Verdacht auf fremde Hände hilft der Tausch nic
 - {enter} öffnet die Ansicht des markierten Hosts: den Zustand mit Ursache und nächstem Schritt, die Messwerte (Kerne, Last, Speicher, Swap, Dateisysteme), die Alarme mit Zeit, Programm und Dienst und die Kopplung mit Adresse, Port, Typ und Fingerabdruck des Host-Keys, der Kennung dieser Leitstelle auf dem Host, der Rolle und der Zeit der Kopplung.
 - {reload} fragt die Hosts sofort ab und wartet auf ihre Antworten. Die Liste bleibt dabei bedienbar. In der Ansicht eines Hosts liest es auch die Vorschläge neu.
 - {search} filtert die Liste, {back} schließt die Ansicht oder löscht den Filter.
+
+Die Ansicht eines Hosts hat auch ein Feld Backup-Schlüssel. Wurde der Host so gekoppelt, dass seine Backup-Schlüssel verwahrt werden, listet das Feld jedes Backup-Ziel des Hosts mit „verwahrt seit“ und der Zeit, oder mit „offen“, solange der Host diesen Schlüssel noch nicht für diese Leitstelle verschlüsselt hat. Bei einem offenen Schlüssel führst du auf jenem Host `sudo qhost backup target keep-keys` aus oder wählst unter Backups, Ziele „Schlüssel verwahren“. „Nicht verwahrt“ heißt, dass die Kopplung ohne diese Wahl entstand, und „ältere Version“, dass der Host dafür zu alt ist. Eine Kopplung von vor dieser Version verwahrt nichts: Entferne sie und lade diese Leitstelle neu ein.
+
+{ctlshowkeys} zeigt die verwahrten Backup-Schlüssel des markierten Hosts im Klartext, auch wenn der Host nicht erreichbar ist. Dafür ist es da, nachdem ein Host verloren ging. sudo fragt nach deinem Passwort, dann bleiben die Schlüssel auf dem Bildschirm, bis du die Meldung schließt. Journal und Aktionsprotokoll halten nur fest, dass sie angezeigt wurden. Die Schlüssel öffnen die Repositorys der Ziele, nicht aber deren Adresse oder Zugang: Sichere diese selbst.
 
 Eine leere Liste heißt, dass noch kein Host gekoppelt ist. Koppele einen unter Host > Leitstellen mit "mit Host koppeln": Den Einladungstext gibt dir der Host, du fügst ihn dort ein.
 

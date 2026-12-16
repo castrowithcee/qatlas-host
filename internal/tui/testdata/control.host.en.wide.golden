@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         [ s show keys ]
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -35,10 +36,9 @@
 │ Host key fingerprint                                                                                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ This station has the role read on the host, so it can only look. To propose changes, an administrator of that host   │
-│ removes this station under Host > Control stations and invites it again with the role propose; then pair again under │
-│ Host > Control stations.                                                                                             │
+╭─ Backup keys ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ This host is of an older version and does not offer to keep its backup keys. After its update, remove this station   │
+│ on that host and invite it again.                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-esc back  m menu  R reload  q quit  ? help  k actions                                                         ↑/↓ scroll
+╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  39/43

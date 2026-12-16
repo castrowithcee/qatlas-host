@@ -2,6 +2,7 @@ package tui
 
 import (
 	"errors"
+	"strconv"
 	"strings"
 	"time"
 
@@ -36,6 +37,12 @@ const (
 	formStationPair   formKind = formStationInvite + 1
 )
 
+// The values of the choice that lets the station keep the backup keys of this host.
+const (
+	keepYes = "yes"
+	keepNo  = "no"
+)
+
 // defaultInviteExpiry is what the form offers for the life of a token.
 const defaultInviteExpiry = "1h"
 
@@ -46,6 +53,8 @@ func (m *Model) openStationInvite() tea.Cmd {
 			[]kittui.Choice{choice(pairtoken.RoleRead, textRoleRead), choice(pairtoken.RolePropose, textRolePropose)}, pairtoken.RoleRead),
 		textField("expires", textFieldStationExpires, textHintStationExpires, defaultInviteExpiry),
 		textField("address", textFieldStationAddress, textHintStationAddress, ""),
+		choiceField("keep", textFieldStationKeep, textHintStationKeep,
+			[]kittui.Choice{choice(keepYes, textYes), choice(keepNo, textNo)}, keepYes),
 	})
 	if f != nil {
 		f.form.SetLead(textLeadStationInvite)
@@ -115,10 +124,15 @@ func (m *Model) submitStationInvite(f *settingsForm, v map[kittui.FieldID]kittui
 	if role == pairtoken.RolePropose {
 		args = append(args, "--role="+role)
 	}
-	// The question does not say that the station keeps the backup keys, so it keeps none.
-	args = append(args, "--keep-backup-keys=false")
+	keep := v["keep"].Choice != keepNo
+	args = append(args, "--keep-backup-keys="+strconv.FormatBool(keep))
+	keepText := textWhatStationKeepNo
+	if keep {
+		keepText = textWhatStationKeepYes
+	}
 	question := m.text.Lookup(textAskStationInvite, shown, m.stationRoleWord(role), expires)
-	m.askSudo(sudoAsk{title: textTitleHostChange, question: question, consequence: m.text.Lookup(textWhatStationInvite, stationKeysFile(role)), args: args,
+	consequence := m.text.Lookup(textWhatStationInvite, stationKeysFile(role)) + " " + m.text.Lookup(keepText)
+	m.askSudo(sudoAsk{title: textTitleHostChange, question: question, consequence: consequence, args: args,
 		run: func() tea.Cmd {
 			return m.runStationCommand(HostRequest{Args: args}, textStationInviteFailed, func(out []byte) bool { return m.stationInvited(out, question) })
 		}})
@@ -210,15 +224,20 @@ func (m *Model) stationPaired(out []byte) bool {
 		Role        string `json:"role"`
 		KeyType     string `json:"host_key_type"`
 		Fingerprint string `json:"host_key_fingerprint"`
+		KeepsKeys   bool   `json:"keeps_backup_keys"`
 	}
 	if !(sudoRun{out: out}).decode(&v) || v.Address == "" || v.ID == "" {
 		return false
 	}
 	t := m.text
+	kept := textStationPairedNoKeep
+	if v.KeepsKeys {
+		kept = textStationPairedKeep
+	}
 	m.hostNotice(t.Lookup(textStationPaired, kittui.Escape(v.Address), v.Port), dialogLines([]string{
 		t.Lookup(textStationPairedAs, kittui.Escape(v.ID), kittui.Escape(v.Role)),
 		t.Lookup(textStationPairedKey, kittui.Escape(v.KeyType), kittui.Escape(v.Fingerprint)),
-		t.Lookup(textStationPairedNote)}))
+		t.Lookup(kept), t.Lookup(textStationPairedNote)}))
 	return true
 }
 

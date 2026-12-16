@@ -1,12 +1,7 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
-╭─ State ──────────────────────────────────────────────╮
-│ State         reachable                              │
-│ Last checked  2026-10-28 09:30:00                    │
-╰──────────────────────────────────────────────────────╯
-╭─ Readings ───────────────────────────────────────────╮
-│ Version          v1.4.0                              │
+                                         [ s show keys ]
 │ CPU              12 %                                │
 │ Cores            4                                   │
 │ Load 1/5/15 min  0.50 / 0.40 / 0.30                  │
@@ -32,6 +27,11 @@
 │ Paired since                    2026-10-20 08:00:00  │
 │ Host key fingerprint                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
+╰──────────────────────────────────────────────────────╯
+╭─ Backup keys ────────────────────────────────────────╮
+│ This host is of an older version and does not offer  │
+│ to keep its backup keys. After its update, remove    │
+│ this station on that host and invite it again.       │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────╮
 │ This station has the role read on the host, so it    │

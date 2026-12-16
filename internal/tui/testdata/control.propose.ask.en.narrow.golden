@@ -36,9 +36,9 @@
 │ Host key fingerprint                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯
-╭─ Proposals ──────────────────────────────────────────╮
-│ Nothing changes on the host until an administrator   │
-│ there applies a proposal. The state comes from the   │
-│ host each time.                                      │
-│                                                      │
-? help  k actions                                  39/48
+╭─ Backup keys ────────────────────────────────────────╮
+│ This host is of an older version and does not offer  │
+│ to keep its backup keys. After its update, remove    │
+│ this station on that host and invite it again.       │
+╰──────────────────────────────────────────────────────╯
+? help  k actions                                  39/53

@@ -1,7 +1,7 @@
 ---
 title: Pairing
 order: 15
-keywords: [pairing, token, invite, control station, couple, expires, single-use key, host key, replace key, rekey, key swap]
+keywords: [pairing, token, invite, backup keys, keep, control station, couple, expires, single-use key, host key, replace key, rekey, key swap]
 screens: ["title:title.stationinvite", "title:title.stationpair", "title:title.stationtoken"]
 ---
 # Pairing
@@ -14,17 +14,18 @@ On the host to be led, {new} opens the invitation:
 - Role: read, the default, lets the station see status, load and alerts and change nothing. Propose lets it see the same and also propose changes. Only an admin on this host can run them, in the Proposals list.
 - Valid for: such as 30m or 1h, at most 24h. The default is 1h.
 - Address: what the station connects to. Empty takes the first global address of this host.
+- Keep the backup keys: yes, the default, lets the station keep a copy of the key of every backup target of this host, encrypted so that only the station can read it. If this host is lost, the station shows the keys and the backups can be read again. It never gets access to the targets themselves. No keeps none. The question names the choice. Pairings made before this version keep no backup keys: remove the station under Host > Control stations and invite it again.
 
 {save} leads to the question with the exact `sudo qhost control invite` command. After {yes} the token appears once. Copy it whole before closing, it does not appear again.
 
-On the control station, {pair} opens a hidden field. Paste the token there. The question shows the address, port, host key and end time before `sudo qhost control redeem` runs. Afterwards the result shows what was paired.
+On the control station, {pair} opens a hidden field. Paste the token there. The question shows the address, port, host key and end time before `sudo qhost control redeem` runs. Afterwards the result shows what was paired and whether this host keeps the backup keys of the other one.
 
 In the background:
 
 - The token holds the address, the SSH port, the type and fingerprint of the host key, the id, the role, the end time and a single-use private key.
 - The host adds only the public half of that key to the key file of the account of the role, qhost-control for read or qhost-control-propose for propose, with the end time, which SSH enforces, and a command that can do nothing but register one permanent key.
 - The control station connects with it and accepts only a host with exactly the key fingerprint of the token. If it differs, it stops before it sends anything.
-- It then sends the public half of its own permanent key. The host replaces the single-use line by the line of the station. The token no longer works.
+- It then sends the public half of its own permanent key and a second public key that only the backup keys are encrypted to. This second key is made on first use and stays when the SSH key is replaced. The host replaces the single-use line by the line of the station. The token no longer works.
 - The token is kept nowhere and appears in no log. A token that was lost or has ended is replaced by a new one. The Changes tab takes an invitation back.
 
 ## Replacing the key

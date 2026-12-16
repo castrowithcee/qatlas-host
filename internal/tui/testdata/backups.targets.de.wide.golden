@@ -9,10 +9,10 @@
   auf diesem Host mit systemd-creds verschlüsselt. Das Werkzeug des Ziels muss installiert sein: sudo qhost software    
   install restic --confirm, oder borg statt restic.                                                                     
                                                                                                                         
-  NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG                                                     
-  ─────────────────────────────────────────────────────────────────                                                     
-> disk     Ordner  restic    /mnt/backup/restic           keine                                                         
-  offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort                                                      
+  NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG  VERWAHRT VON                                       
+  ───────────────────────────────────────────────────────────────────────────────                                       
+> disk     Ordner  restic    /mnt/backup/restic           keine      -                                                  
+  offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort   -                                                  
                                                                                                                         
                                                                                                                         
                                                                                                                         

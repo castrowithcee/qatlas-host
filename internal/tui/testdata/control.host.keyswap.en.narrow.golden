@@ -1,6 +1,7 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
+                                         [ s show keys ]
   web.example.org                                       
                                                         
 ╭─ State ──────────────────────────────────────────────╮
@@ -40,5 +41,4 @@
 │ control station. It is moved at its next contact     │
 │ while the purpose area control is on, or by the next │
 │ replacement of the key under Host > Control          │
-│ stations.                                            │
 esc back  m menu  R reload  q quit  ? help  k actions   

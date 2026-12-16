@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         [ s show keys ]
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -39,6 +40,5 @@
 │ This host still accepts only an older key of this control station. It is moved at its next contact while the purpose │
 │ area control is on, or by the next replacement of the key under Host > Control stations.                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ This station has the role read on the host, so it can only look. To propose changes, an administrator of that host   │
-esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  40/43
+╭─ Backup keys ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  39/47

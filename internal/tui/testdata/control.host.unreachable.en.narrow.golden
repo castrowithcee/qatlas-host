@@ -1,6 +1,7 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
+                                         [ s show keys ]
   db.example.org:2222                                   
                                                         
 ╭─ State ──────────────────────────────────────────────╮
@@ -37,8 +38,7 @@
 │ Host key fingerprint                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯
-╭─ Proposals ──────────────────────────────────────────╮
-│ This station has the role read on the host, so it    │
-│ can only look. To propose changes, an administrator  │
-│ of that host removes this station under Host >       │
+╭─ Backup keys ────────────────────────────────────────╮
+│ The host has not answered, so its targets are not    │
+│ known here. What this station kept before stays:     │
 esc back  m menu  R reload  q quit  ? help  k actions   

@@ -1,7 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                     [ z withdraw ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
+                     [ s show keys ] [ z withdraw ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -36,9 +36,9 @@
 │ Host key fingerprint                                                                                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Backup keys ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ This host is of an older version and does not offer to keep its backup keys. After its update, remove this station   │
+│ on that host and invite it again.                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Nothing changes on the host until an administrator there applies a proposal. The state comes from the host each      │
-│ time.                                                                                                                │
-│                                                                                                                      │
-│ 10-28 09:00  open: Restart the service demo-app.service                                                              │
-? help  k actions                                                                                                  39/46
+? help  k actions                                                                                                  39/50

@@ -107,7 +107,7 @@ func (s *server) stationList(c *call) (any, error) {
 		for _, k := range keys {
 			ids = append(ids, k.ID)
 			recipient, _ := k.Paired(account.Role)
-			res.Stations = append(res.Stations, control.StationInfo{ID: k.ID, Role: account.Role, Fingerprint: k.Fingerprint(), KeepsBackupKeys: recipient != ""})
+			res.Stations = append(res.Stations, control.StationInfo{ID: k.ID, Role: account.Role, Fingerprint: k.Fingerprint(), KeepsBackupKeys: recipient != "", BackupKeyRecipient: recipient})
 		}
 	}
 	last, err := auditlog.LastByStation(s.logDir, ids)
