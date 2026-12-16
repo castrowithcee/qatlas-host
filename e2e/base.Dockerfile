@@ -296,6 +296,21 @@ RUN set -eu; \
 	createrepo_c -q "$repo"; \
 	chmod -R a+rX /srv/e2e-tailscale
 
+# The copy of the CrowdSec Hub (stage crowdsec-mirror) and beside it a copy of the RPM package source of CrowdSec for the
+# section crowdsec: the real packages with the signature of CrowdSec, which the key of the recipe checks, and an index made
+# here. What the packages need is installed and stays in the image.
+COPY --from=crowdsec-mirror /srv/e2e-crowdsec /srv/e2e-crowdsec
+RUN set -eu; \
+	path=crowdsec/crowdsec/rpm_any/rpm_any/$(uname -m); repo=/srv/e2e-crowdsec/$path; \
+	mkdir -p "$repo"; \
+	dnf install -y gettext nftables; \
+	dnf download --repofrompath="e2e-crowdsec,https://packagecloud.io/$path" --disablerepo='*' --enablerepo=e2e-crowdsec \
+		--destdir "$repo" crowdsec crowdsec-firewall-bouncer-nftables; \
+	rpm -i --test --nosignature "$repo"/*.rpm; \
+	dnf clean all; \
+	createrepo_c -q "$repo"; \
+	chmod -R a+rX /srv/e2e-crowdsec
+
 # RHEL gives newuidmap and newgidmap file capabilities, which do not take effect in the simulated host; the setuid
 # bit, as on Debian, lets the rootless engine map its sub-IDs.
 RUN chmod u+s /usr/bin/newuidmap /usr/bin/newgidmap

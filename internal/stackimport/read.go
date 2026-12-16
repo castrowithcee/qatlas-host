@@ -22,6 +22,8 @@ type Options struct {
 	Passphrase string
 	// Folder is the folder that becomes the source with the stack at its root; empty means /srv/<stack>.
 	Folder string
+	// Into is the folder of a source that exists, in which the stack gets a folder of its name; Folder is not read then.
+	Into string
 	// TempDir is where the private folder of the preview is made, the folder of the system when empty.
 	TempDir string
 }
@@ -73,7 +75,7 @@ func readArchive(ctx context.Context, o Options, k *backuptarget.Unpacker, lim b
 
 	// The project name of the stack can come from the name of its folder.
 	name := ""
-	if service.ValidateStackDir(o.Folder) == nil {
+	if o.Into == "" && service.ValidateStackDir(o.Folder) == nil {
 		name = path.Base(o.Folder)
 	}
 	defs := newDefinitions(base, name)
@@ -81,7 +83,7 @@ func readArchive(ctx context.Context, o Options, k *backuptarget.Unpacker, lim b
 	if err != nil {
 		return Preview{}, err
 	}
-	p := preview(m, defs, o.Folder)
+	p := preview(m, defs, o)
 	p.File, p.SHA256, p.Size = o.File, sum, info.Size()
 	return p.clean(), nil
 }

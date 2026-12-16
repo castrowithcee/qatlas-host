@@ -59,19 +59,21 @@ type importRun struct {
 	volumes []string
 	dumps   bool
 	access  StackImportAccess
-	// asked says that the deploy service was asked to bind the folder, so it may know it.
+	// asked says that the deploy service was asked to bind the folder or to commit it, so it may know it.
 	asked bool
+	// commit is the commit of the import in a source that exists, revert the one that takes it back.
+	commit, revert string
 	// images are those that were here before, by reference, and built the images the Compose project had.
 	images map[string]bool
 	built  map[string]bool
 	looked bool
 }
 
-// runStackImportStep imports the stack. The arguments are the archive, the folder and the checksum. Whatever fails, also
-// an interrupt, is taken back before it returns.
+// runStackImportStep imports the stack. The arguments are the archive, the folder, the checksum and the source that
+// exists, if any. Whatever fails, also an interrupt, is taken back before it returns.
 func runStackImportStep(ctx context.Context, c Command) error {
-	r, _, err := parseStackImport(c.Argv[1:])
-	if err != nil || len(c.Argv) != 4 || len(c.Secret) == 0 {
+	r, enable, err := parseStackImport(c.Argv[1:])
+	if err != nil || enable || len(c.Secret) == 0 {
 		return fmt.Errorf("built-in step %s has the wrong arguments", c.Argv[0])
 	}
 	signals, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
@@ -81,22 +83,28 @@ func runStackImportStep(ctx context.Context, c Command) error {
 	return x.run(signals)
 }
 
+type importStep struct {
+	text string
+	do   func(context.Context) error
+}
+
+// steps are the steps of the import in their order. A source that exists gets the files last, so that they lie in it
+// uncommitted only for a short time.
+func (x *importRun) steps() []importStep {
+	files, volumes, dumps := importStep{"Copying the files of the stack", x.files}, importStep{"Creating and filling the volumes", x.fillVolumes}, importStep{"Placing the dumps", x.placeDumps}
+	out := []importStep{{"Unpacking and checking the archive", x.unpack}, {"Looking at what this host has", x.look}}
+	if x.r.Into != "" {
+		files.do = x.filesInto
+		out = append(out, volumes, dumps, files, importStep{"Committing the stack into the source", x.commitInto})
+	} else {
+		out = append(out, files, volumes, dumps, importStep{"Giving the deploy service access to the folder", x.grant}, importStep{"Binding the folder as a source", x.bind})
+	}
+	return append(out, importStep{"Pulling the images and loading the dumps", x.load}, importStep{"Starting the stack and waiting for its first run", x.start})
+}
+
 func (x *importRun) run(ctx context.Context) error {
 	defer os.RemoveAll(x.h.stage)
-	for _, s := range []struct {
-		text string
-		do   func(context.Context) error
-	}{
-		{"Unpacking and checking the archive", x.unpack},
-		{"Looking at what this host has", x.look},
-		{"Copying the files of the stack", x.files},
-		{"Creating and filling the volumes", x.fillVolumes},
-		{"Placing the dumps", x.placeDumps},
-		{"Giving the deploy service access to the folder", x.grant},
-		{"Binding the folder as a source", x.bind},
-		{"Pulling the images and loading the dumps", func(ctx context.Context) error { return stackImport.Load(ctx, x.parts) }},
-		{"Starting the stack and waiting for its first run", x.start},
-	} {
+	for _, s := range x.steps() {
 		_, _ = fmt.Fprintln(x.progress, s.text+" ...")
 		err := ctx.Err()
 		if err == nil {
@@ -212,17 +220,23 @@ func (x *importRun) own(name string, mode fs.FileMode) error {
 	return os.Chmod(name, mode)
 }
 
-// files completes the stack folder in the private folder and copies it to its place.
-func (x *importRun) files(ctx context.Context) error {
+// stackFolder gives the stack folder in the private folder and its secrets.env to root and returns it.
+func (x *importRun) stackFolder() (string, error) {
 	from := path.Join(x.h.stage, "stack")
 	info, err := os.Lstat(from)
 	if err != nil || !info.IsDir() {
-		return errors.New("the archive has no stack folder")
+		return "", errors.New("the archive has no stack folder")
 	}
 	if err := x.own(from, info.Mode().Perm()&0o755|0o700); err != nil {
-		return err
+		return "", err
 	}
-	if err := x.secrets(path.Join(from, secretsFile)); err != nil {
+	return from, x.secrets(path.Join(from, secretsFile))
+}
+
+// files completes the stack folder in the private folder and copies it to its place.
+func (x *importRun) files(ctx context.Context) error {
+	from, err := x.stackFolder()
+	if err != nil {
 		return err
 	}
 	if err := x.settings(from); err != nil {
@@ -332,8 +346,7 @@ func (x *importRun) fillVolumes(ctx context.Context) error {
 	return nil
 }
 
-// placeDumps puts the dumps where the deploy service reads them, then empties the private folder: the pull of the images
-// needs the space.
+// placeDumps puts the dumps where the deploy service reads them.
 func (x *importRun) placeDumps(context.Context) error {
 	dir := path.Join(x.h.dumps, x.parts.Stack)
 	if len(x.parts.Dumps) > 0 {
@@ -350,7 +363,15 @@ func (x *importRun) placeDumps(context.Context) error {
 			return fmt.Errorf("the dump of %s: %w", d.Service, err)
 		}
 	}
-	return os.RemoveAll(x.h.stage)
+	return nil
+}
+
+// load empties the private folder first: the images need the space.
+func (x *importRun) load(ctx context.Context) error {
+	if err := os.RemoveAll(x.h.stage); err != nil {
+		return err
+	}
+	return stackImport.Load(ctx, x.parts)
 }
 
 func (x *importRun) placeDump(from, to string) error {

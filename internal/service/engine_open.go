@@ -19,5 +19,5 @@ func engineOf(cfg Config) (dock Docker, closeDock func(), err error) {
 	if err != nil {
 		return nil, nil, fmt.Errorf("prepare the container engine client: %w", err)
 	}
-	return engineClient{client}, client.Close, nil
+	return engineClient{client, socket}, client.Close, nil
 }

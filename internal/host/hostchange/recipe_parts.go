@@ -67,18 +67,7 @@ func (a recipeActions) inversePart(ps recipePartState) (Plan, error) {
 	case partRefresh, partVerify, partProxyDown:
 		return Plan{}, nil
 	case partPkgInstall, partPkgRemove:
-		var st recipePkgState
-		if err := decodeState(ps.State, &st); err != nil {
-			return Plan{}, err
-		}
-		if len(st.Names) == 0 {
-			return Plan{}, nil
-		}
-		op := pkgmgr.OpRemove
-		if ps.Kind == partPkgRemove {
-			op = pkgmgr.OpInstall
-		}
-		return a.pkgPlan(op, st.Names, ps.Kind == partPkgRemove)
+		return a.inversePackages(ps)
 	case partServiceUp, partServiceDown, partRestart:
 		return a.inverseService(ps)
 	case partLogin:
@@ -97,9 +86,31 @@ func (a recipeActions) inversePart(ps recipePartState) (Plan, error) {
 	return Plan{}, fmt.Errorf("the recorded state holds the unknown part %q", ps.Kind)
 }
 
+// inversePackages removes what an install added, or installs again what a removal took away.
+func (a recipeActions) inversePackages(ps recipePartState) (Plan, error) {
+	var st recipePkgState
+	if err := decodeState(ps.State, &st); err != nil {
+		return Plan{}, err
+	}
+	if len(st.Names) == 0 {
+		return Plan{}, nil
+	}
+	if ps.Kind == partPkgInstall {
+		return a.pkgPlan(pkgmgr.OpRemove, st.Names, false)
+	}
+	plan, err := a.pkgPlan(pkgmgr.OpInstall, st.Names, true)
+	if err != nil {
+		return Plan{}, err
+	}
+	plan.Commands, err = a.installCommands(st.Names, st.Ordered)
+	return plan, err
+}
+
 // recipePkgState is the journal state of a package part: the packages the part changes, which the undo reverts.
 type recipePkgState struct {
 	Names []string `json:"names"`
+	// Ordered has an install take the packages one after the other; see recipe.Package.RPMOrdered.
+	Ordered bool `json:"ordered,omitempty"`
 }
 
 // pkgPlan installs (reinstall for an undo of a removal) or removes the packages. An install never upgrades a
@@ -155,13 +166,38 @@ func (a recipeActions) commandsFor(op pkgmgr.Operation, names []string) ([]Comma
 	return p.Commands, err
 }
 
+// installCommands are the commands that install names: one for all, or one for each where they are ordered.
+func (a recipeActions) installCommands(names []string, ordered bool) ([]Command, error) {
+	if !ordered {
+		return a.commandsFor(pkgmgr.OpInstall, names)
+	}
+	var out []Command
+	for _, n := range names {
+		c, err := a.commandsFor(pkgmgr.OpInstall, []string{n})
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, c...)
+	}
+	return out, nil
+}
+
+// ordered says the packages of p are installed one after the other on this host.
+func (a recipeActions) ordered(p recipe.Package) bool {
+	return p.RPMOrdered && pkgmgr.BackendName(a.env) == "dnf"
+}
+
 // pkgInstallPart installs the packages that are missing. A package that is there already, such as a library
 // other tools share, stays as it is and is not upgraded; the journal state names only what this run installs,
 // so the undo and the removal later touch nothing else. When nothing is missing the tool is there already and
 // is taken over, not installed.
-func (a recipeActions) pkgInstallPart(names []string, run *recipeRun) (recipePart, error) {
+func (a recipeActions) pkgInstallPart(p recipe.Package, run *recipeRun) (recipePart, error) {
+	names, ordered := p.Names, a.ordered(p)
 	plan, err := a.pkgPlan(pkgmgr.OpInstall, names, false)
 	if err != nil {
+		return recipePart{}, err
+	}
+	if plan.Commands, err = a.installCommands(names, ordered); err != nil {
 		return recipePart{}, err
 	}
 	plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
@@ -175,7 +211,7 @@ func (a recipeActions) pkgInstallPart(names []string, run *recipeRun) (recipePar
 		run.installed = missing
 		return json.Marshal(recipePkgState{Names: missing})
 	}
-	plan.Resolve = func(context.Context) ([]Command, error) { return a.commandsFor(pkgmgr.OpInstall, run.installed) }
+	plan.Resolve = func(context.Context) ([]Command, error) { return a.installCommands(run.installed, ordered) }
 	plan.Check = func(ctx context.Context) error {
 		_, missing, err := a.installedAmong(ctx, names)
 		if err != nil {
@@ -191,7 +227,9 @@ func (a recipeActions) pkgInstallPart(names []string, run *recipeRun) (recipePar
 
 // pkgRemovePart removes the packages qhost installed for the recipe and are still there; for a taken-over recipe
 // that is none. The undo installs them again.
-func (a recipeActions) pkgRemovePart(names []string, run *recipeRun) (recipePart, error) {
+func (a recipeActions) pkgRemovePart(rec recipe.Recipe, run *recipeRun) (recipePart, error) {
+	names := rec.Packages()
+	ordered := slices.ContainsFunc(rec.Steps, func(s recipe.Step) bool { p, ok := s.(recipe.Package); return ok && a.ordered(p) })
 	plan, err := a.pkgPlan(pkgmgr.OpRemove, names, false)
 	if err != nil {
 		return recipePart{}, err
@@ -206,7 +244,7 @@ func (a recipeActions) pkgRemovePart(names []string, run *recipeRun) (recipePart
 			}
 			run.removable = have
 		}
-		return json.Marshal(recipePkgState{Names: run.removable})
+		return json.Marshal(recipePkgState{Names: run.removable, Ordered: ordered})
 	}
 	plan.Resolve = func(context.Context) ([]Command, error) { return a.commandsFor(pkgmgr.OpRemove, run.removable) }
 	plan.Check = func(ctx context.Context) error {

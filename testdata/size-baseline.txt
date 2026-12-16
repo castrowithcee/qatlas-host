@@ -229,7 +229,7 @@ cx internal/service/sourcecmd_test.go:TestSourceAddStartsARepositoryWithTheConfi
 cx internal/service/sourcecmd_test.go:TestSourceRemoveKeepsKeysAndAllowsBindingAgain 18
 cx internal/service/sourcecmd_test.go:TestSourceRemoveReleasesOnlyTheBinding 20
 cx internal/service/sourcecommit_test.go:TestCommitTakesExactlyTheNamedPathsAndTheStacksRunAgain 17
-cx internal/service/sourcefolder.go:inspectService.handleFolderCommit 27
+cx internal/service/sourcefolder.go:inspectService.handleFolderCommit 24
 cx internal/service/sourcemove_test.go:TestMovePreviewListsTargetFilesAndExclusionsAndChangesNothing 17
 cx internal/service/sourceremote.go:inspectService.addFilesRemote 21
 cx internal/service/sourceremote_test.go:TestSourceCompareAndAddWithAnAddressKeepWhatTheRemoteVersions 20
@@ -440,8 +440,7 @@ len internal/service/runs.go:stackStatuses 66
 len internal/service/secrets.go:registerSecretCommands 107
 len internal/service/service.go:Run 226
 len internal/service/sourcecmd_test.go:TestSourceRemoveReleasesOnlyTheBinding 62
-len internal/service/sourcefolder.go:inspectService.handleFolderCommit 75
-len internal/service/sourcemove.go:mover.checkProject 65
+len internal/service/sourcefolder.go:inspectService.handleFolderCommit 69
 len internal/service/sourceremote.go:inspectService.addFilesRemote 71
 len internal/service/sourceremote_test.go:TestSourceCompareAndAddWithAnAddressKeepWhatTheRemoteVersions 74
 len internal/service/sources.go:sourceSet.resolve 62

@@ -75,6 +75,7 @@ func (s *removeService) remove(ctx context.Context, a control.StackRemoveArgs) (
 	if len(p.Blocked) > 0 {
 		return nil, control.NewError(control.CodeInvalid, "the stack cannot be removed; nothing was removed: "+strings.Join(p.Blocked, "; "))
 	}
+	git.Imported = p.imported
 	r := &removal{s: s, p: p, git: git, finish: a.Finish, res: control.StackRemoveResult{Stack: a.Stack, Parts: []control.StackRemovePart{}}}
 	if p.Nothing {
 		r.res.Complete = true
@@ -113,7 +114,7 @@ func (r *removal) commit(ctx context.Context) error {
 	if err := r.s.records.save(rec); err != nil {
 		return fmt.Errorf("the record of the removal cannot be written: %w", err)
 	}
-	commit, err := r.git.Commit(ctx, removalMessage(r.p.Stack))
+	commit, err := r.git.Commit(ctx, r.p.message())
 	if err != nil && commit == "" {
 		if r.p.t.rec == nil && !errors.Is(err, engine.ErrPushUnclear) {
 			if derr := r.s.records.drop(r.p.Stack); derr != nil {
@@ -181,9 +182,12 @@ func (r *removal) run(ctx context.Context) {
 	r.note(control.StackPartProxyNetwork, p.ProxyNetwork != "", r.leaveProxy(ctx), p.ProxyNetwork)
 	r.note(control.StackPartBackups, p.Backups > 0, r.purgeBackups(), fmt.Sprintf("%d", p.Backups))
 	r.note(control.StackPartDumps, p.Dumps, s.dumps.Drop(p.Stack), "")
-	gone, err := s.grants.RemoveStack(p.Stack)
-	r.note(control.StackPartGrants, len(gone) > 0, err, names(p.Grants))
-	r.note(control.StackPartPromoteRefs, len(p.PromoteRefs) > 0, r.dropPromoteRefs(ctx), names(p.PromoteRefs))
+	s.forgetMetrics(ctx, p.Stack)
+	if !p.imported {
+		gone, err := s.grants.RemoveStack(p.Stack)
+		r.note(control.StackPartGrants, len(gone) > 0, err, names(p.Grants))
+		r.note(control.StackPartPromoteRefs, len(p.PromoteRefs) > 0, r.dropPromoteRefs(ctx), names(p.PromoteRefs))
+	}
 
 	r.res.Complete = !slices.ContainsFunc(r.res.Parts, func(e control.StackRemovePart) bool {
 		return e.State == control.StackPartFailed || e.State == control.StackPartSkipped
@@ -214,7 +218,7 @@ func (r *removal) deleteFiles() error {
 }
 
 func (r *removal) follow(ctx context.Context) {
-	commit, err := r.git.Follow(ctx, removalMessage(r.p.Stack))
+	commit, err := r.git.Follow(ctx, r.p.message())
 	if commit != "" {
 		r.res.Commit = commit
 		rec := r.record()
@@ -286,4 +290,15 @@ func (r *removal) dropPromoteRefs(ctx context.Context) error {
 		}
 	}
 	return errors.Join(errs...)
+}
+
+// forgetMetrics deletes the stored container metrics of the stack. It is no part of the result: what a failure leaves
+// behind is deleted by the retention.
+func (s *removeService) forgetMetrics(ctx context.Context, stack string) {
+	if s.metrics == nil {
+		return
+	}
+	if err := s.metrics.Forget(ctx, stack); err != nil {
+		s.log.Warn("the container metrics of a removed stack cannot be deleted", "target", stack, "error", err.Error())
+	}
 }

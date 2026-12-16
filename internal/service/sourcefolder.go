@@ -70,13 +70,7 @@ func (s *inspectService) handleFolderCommit(ctx context.Context, raw json.RawMes
 		return nil, err
 	}
 
-	paths := make([]string, 0, len(plan.rawPlanned)+1)
-	for _, f := range plan.rawPlanned {
-		paths = append(paths, a.Folder+"/"+f)
-	}
-	if plan.ignore.Write && !slices.Contains(plan.rawPlanned, gitrepo.IgnoreName) {
-		paths = append(paths, a.Folder+"/"+gitrepo.IgnoreName)
-	}
+	paths := plan.pathsIn(a.Folder)
 	if s.headMoved(ctx, src, a.Head) {
 		return nil, commitAnswer(gitrepo.ErrHeadMoved)
 	}
@@ -95,6 +89,18 @@ func (s *inspectService) handleFolderCommit(ctx context.Context, raw json.RawMes
 		res.Committed[i] = shown(p, false)
 	}
 	return res, nil
+}
+
+// pathsIn are the files a commit of the planned folder holds once it lies at folder in a source.
+func (p *filePlan) pathsIn(folder string) []string {
+	paths := make([]string, 0, len(p.rawPlanned)+1)
+	for _, f := range p.rawPlanned {
+		paths = append(paths, folder+"/"+f)
+	}
+	if p.ignore.Write && !slices.Contains(p.rawPlanned, gitrepo.IgnoreName) {
+		paths = append(paths, folder+"/"+gitrepo.IgnoreName)
+	}
+	return paths
 }
 
 // headMoved reports whether the branch of the source is at another commit than head, or cannot be read. After a

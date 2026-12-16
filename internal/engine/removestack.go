@@ -174,6 +174,9 @@ type Removal struct {
 	wc   StackRemover
 	t    RemovalTarget
 	held bool
+	// Imported says that the removal takes an import back: nothing is remembered of the stack, so that it can be
+	// imported again.
+	Imported bool
 }
 
 // BeginRemoval takes the run slot of the stack; ErrRunActive while a run or other work has it.
@@ -391,6 +394,9 @@ func (r *Removal) landLocal(ctx context.Context, message string) (string, error)
 
 // forget leaves of the state of the stack what its history needs.
 func (r *Removal) forget() error {
+	if r.Imported {
+		return r.e.setStack(r.t.Name, nil)
+	}
 	return r.e.update(func(s State) (State, error) {
 		s = normalize(s)
 		if cur, ok := s.Stacks[r.t.Name]; ok {

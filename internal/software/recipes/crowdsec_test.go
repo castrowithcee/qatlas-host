@@ -4,7 +4,6 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
-	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -84,8 +83,27 @@ func TestCrowdSecSourceAndKeyArePinned(t *testing.T) {
 	if got := hex.EncodeToString(sum[:]); got != "cd5729fe6f95d29efc48f1cfe63e0d4a3088506cf99f3cf74b572c4b70429980" {
 		t.Errorf("the key changed: %s", got)
 	}
-	if _, err := crowdsecRecipe().Files("dnf", nil); !errors.Is(err, recipe.ErrNoSource) {
-		t.Errorf("dnf: %v", err)
+}
+
+func TestCrowdSecRPMSourceAndKeyArePinned(t *testing.T) {
+	rec := crowdsecRecipe()
+	values, err := rec.Check(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	files, err := rec.Files("dnf", values)
+	if err != nil || len(files) < 2 || files[0].Path != "/etc/yum.repos.d/qhost-crowdsec.repo" || files[1].Path != "/etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-crowdsec" {
+		t.Fatalf("%v %v", files, err)
+	}
+	want := "[qhost-crowdsec]\nname=qhost crowdsec\nbaseurl=https://packagecloud.io/crowdsec/crowdsec/rpm_any/rpm_any/$basearch\nenabled=1\ngpgcheck=1\n" +
+		"gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-crowdsec\n"
+	if got := string(files[0].Content); got != want {
+		t.Errorf("%q", got)
+	}
+	sum := sha256.Sum256(files[1].Content)
+	// The key of the RPM packages of CrowdSec, fingerprint 9082D8CACBBEB0DAB218BAB04C3D386C3CDF0DB4.
+	if got := hex.EncodeToString(sum[:]); got != "f660f2924c969b319864569f0ad5f9f97adc4bd75e28a5cbf9ea4cf2bf55c676" {
+		t.Errorf("the key changed: %s", got)
 	}
 }
 

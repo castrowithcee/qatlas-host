@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -49,7 +50,11 @@ func importOnHost(ctx context.Context, p stackimport.Preview, service bool) (sta
 		p = p.Unchecked("engines", u)
 	}
 	if err := checkPath(peers, p.Folder); err != nil {
-		p = p.Block(control.StackMoveIssue{Code: control.StackImportFolder, Reason: err.Error(), Fix: "Choose a folder that does not overlap one that is in use."})
+		overlap := control.StackMoveIssue{Code: control.StackImportFolder, Reason: err.Error(), Fix: "Choose a folder that does not overlap one that is in use."}
+		if p.Into.Path != "" {
+			overlap.Code, overlap.Fix = control.MoveTargetOverlaps, "Choose a source whose folders do not overlap a stack folder of another engine."
+		}
+		p = p.Block(overlap)
 	}
 	if err := checkStacks(peers, []control.SourceStack{{Name: p.Stack}}); err != nil {
 		p = p.Block(control.StackMoveIssue{Code: control.StackImportNameTaken, Reason: err.Error(), Fix: "Remove or rename the other stack first."})
@@ -94,15 +99,26 @@ func sameArchive(p stackimport.Preview, r hostchange.StackImportRequest) error {
 	if p.SHA256 != r.SHA256 {
 		return fmt.Errorf("the archive %s is not the file of the preview any more: its checksum is another one; look at the preview again", r.File)
 	}
+	if p.Folder != r.Folder {
+		return fmt.Errorf("the stack %s goes into the folder %s, not into %s", p.Stack, p.Folder, r.Folder)
+	}
 	return nil
+}
+
+func importOptions(r hostchange.StackImportRequest, passphrase string) stackimport.Options {
+	return stackimport.Options{File: r.File, Passphrase: passphrase, Folder: r.Folder, Into: r.Into}
 }
 
 func (stackImporter) Ready(ctx context.Context) error { return deployReady(ctx) }
 
 func (stackImporter) Check(ctx context.Context, r hostchange.StackImportRequest, passphrase string, service bool) error {
-	p, err := stackimport.Read(ctx, stackimport.Options{File: r.File, Passphrase: passphrase, Folder: r.Folder})
+	p, err := stackimport.Read(ctx, importOptions(r, passphrase))
 	if err == nil {
 		err = sameArchive(p, r)
+	}
+	if err == nil && r.Into != "" {
+		// The check of the service knows the remote only as of the last poll.
+		err = fetchSource(ctx, r.Into)
 	}
 	if err == nil {
 		p, err = importOnHost(ctx, p, service)
@@ -115,7 +131,7 @@ func (stackImporter) Check(ctx context.Context, r hostchange.StackImportRequest,
 
 func (stackImporter) Unpack(ctx context.Context, r hostchange.StackImportRequest, passphrase, dir string) (hostchange.StackImportParts, error) {
 	none := hostchange.StackImportParts{}
-	p, err := stackimport.Unpack(ctx, stackimport.Options{File: r.File, Passphrase: passphrase, Folder: r.Folder}, backuptarget.Unpack{Dest: dir})
+	p, err := stackimport.Unpack(ctx, importOptions(r, passphrase), backuptarget.Unpack{Dest: dir})
 	if err == nil {
 		err = sameArchive(p, r)
 	}
@@ -249,14 +265,17 @@ func (stackImporter) Start(ctx context.Context, stack string) (string, error) {
 }
 
 // Remove ends a run that works, removes the stack as 'qhost stack remove' does and unbinds the source. What the service
-// cannot delete of the folder, clear deletes, and the removal goes on once.
-func (stackImporter) Remove(ctx context.Context, folder, stack string, clear func() error) error {
+// cannot delete of the folder, clear deletes, and the removal goes on once. A source that was there before stays bound.
+func (stackImporter) Remove(ctx context.Context, r hostchange.StackImportRequest, stack string, clear func() error) (string, error) {
 	var list control.SourceListResult
 	if err := stackCall(ctx, client.CallTimeout, control.SourceListCommand, nil, &list); err != nil {
-		return err
+		return "", err
 	}
-	if !slices.ContainsFunc(list.Sources, func(s control.SourceStatus) bool { return s.Path == folder }) {
-		return nil
+	if !slices.ContainsFunc(list.Sources, func(s control.SourceStatus) bool { return s.Path == r.Source() }) {
+		if r.Into != "" {
+			return "", errors.New("the source " + r.Into + " is not bound any more")
+		}
+		return "", nil
 	}
 	// The service goes on with a load whose caller is gone.
 	_ = stackCall(ctx, client.CallTimeout, control.StackImportLoadCommand, control.StackImportLoadArgs{Stack: stack, Cancel: true}, &control.StackImportLoadResult{})
@@ -264,21 +283,26 @@ func (stackImporter) Remove(ctx context.Context, folder, stack string, clear fun
 	_ = stackCall(ctx, client.CallTimeout, control.CancelCommand, control.CancelArgs{Stack: stack}, &control.CancelResult{})
 	res, err := removeImported(ctx, stack)
 	if err != nil {
-		return err
+		return "", err
 	}
+	revert := res.Commit
 	if !res.Complete {
 		if err := clear(); err != nil {
-			return errors.Join(errors.New("the stack was not removed completely: "+openParts(res)), err)
+			return revert, errors.Join(errors.New("the stack was not removed completely: "+openParts(res)), err)
 		}
 		if res, err = removeImported(ctx, stack); err != nil {
-			return err
+			return revert, err
 		}
+		revert = cmp.Or(revert, res.Commit)
 		if !res.Complete {
-			return errors.New("the stack was not removed completely: " + openParts(res))
+			return revert, errors.New("the stack was not removed completely: " + openParts(res))
 		}
 	}
-	return whenReady(ctx, func() error {
-		return stackCall(ctx, client.CallTimeout, control.SourceRemoveCommand, control.SourceRemoveArgs{Path: folder}, &control.SourceRemoveResult{})
+	if r.Into != "" {
+		return revert, nil
+	}
+	return revert, whenReady(ctx, func() error {
+		return stackCall(ctx, client.CallTimeout, control.SourceRemoveCommand, control.SourceRemoveArgs{Path: r.Folder}, &control.SourceRemoveResult{})
 	})
 }
 

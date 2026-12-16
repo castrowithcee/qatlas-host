@@ -102,7 +102,7 @@ func moveCheckRows(res control.StackMoveCheckResult) []output.Row {
 	}
 	switch {
 	case res.CanImportIntoExisting():
-		add("import", "possible", "into an existing source or as a source of its own")
+		add("import", "possible", "into an existing source (stack import --into) or as a source of its own")
 	case res.UnconditionalBlock():
 		add("import", "blocked", "")
 	case res.BlockerUnchecked():

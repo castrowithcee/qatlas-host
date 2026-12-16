@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"runtime"
 	"slices"
 	"sync"
@@ -32,7 +33,7 @@ type importDeployer interface {
 	CreateServices(ctx context.Context, st stacks.Stack, services []string, log compose.Logger) error
 }
 
-// stackImport answers stack.import.check, stack.import.load and stack.import.start.
+// stackImport answers stack.import.check, stack.import.commit, stack.import.load and stack.import.start.
 type stackImport struct {
 	d       *dumpService
 	moves   *moveCheck
@@ -52,6 +53,7 @@ func registerStackImportCommands(r *control.Registry, d *dumpService, repo *repo
 		options: cfg.Registry, credential: registryCredentialFrom(moves.creds), loads: map[string]context.CancelFunc{}}
 	x.engine, _ = cfg.Deployer.(importDeployer)
 	return errors.Join(r.Register(control.StackImportCheckCommand, inStack(reading(x.handleCheck), stackField)),
+		r.Register(control.StackImportCommitCommand, inStack(changing(x.handleCommit), stackField)),
 		r.Register(control.StackImportLoadCommand, inStack(changing(x.handleLoad), stackField)),
 		r.Register(control.StackImportStartCommand, inStack(changing(x.handleStart), stackField)))
 }
@@ -67,6 +69,9 @@ func (x *stackImport) handleCheck(ctx context.Context, raw json.RawMessage) (any
 	if err := checkDirShape(a.Folder); err != nil {
 		return nil, control.NewError(control.CodeInvalid, err.Error())
 	}
+	if a.Into != "" && (checkDirShape(a.Into) != nil || a.Folder != filepath.Join(a.Into, a.Stack)) {
+		return nil, control.NewError(control.CodeInvalid, "the folder must be the one named like the stack in the source")
+	}
 	c := &importCheck{stackImport: x, res: control.StackImportCheckResult{Stack: a.Stack, Architecture: "linux/" + runtime.GOARCH,
 		Conflicts: []control.StackMoveIssue{}, Images: []control.StackImportImage{}}}
 	if rootlessEngine(x.moves.engine) {
@@ -74,7 +79,11 @@ func (x *stackImport) handleCheck(ctx context.Context, raw json.RawMessage) (any
 		return c.res, nil
 	}
 	c.names(a)
-	if err := c.folder(ctx, a.Folder); err != nil {
+	place := c.folder
+	if a.Into != "" {
+		place = c.source
+	}
+	if err := place(ctx, a); err != nil {
 		return nil, err
 	}
 	c.project(ctx, a)
@@ -107,7 +116,8 @@ func (c *importCheck) names(a control.StackImportCheckArgs) {
 }
 
 // folder asks whether the folder could be bound as a source.
-func (c *importCheck) folder(ctx context.Context, dir string) error {
+func (c *importCheck) folder(ctx context.Context, a control.StackImportCheckArgs) error {
+	dir := a.Folder
 	conf, _, err := c.d.c.eng.load()
 	if err != nil {
 		return err
