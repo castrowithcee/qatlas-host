@@ -201,8 +201,9 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # A package source on disk for the update tests, since the host has no internet when they run: the counterpart of the
 # Debian one above. Dummy packages in two versions: the old ones are installed, the new ones sit in the repository
 # /srv/e2e-rpm, where an advisory (updateinfo.xml) names qhost-e2e-security 1.1 as a security update. A third dummy
-# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe. restic, borgbackup and
-# fail2ban-server are real packages of EPEL, kept for the sections epel and fail2ban (see below). e2e/lib writes the .repo file, so the source is off until a
+# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe, and neither is mc, a stand-in for the
+# package of the distribution. restic, borgbackup, fzf, micro and fail2ban-server are real packages of EPEL, kept for the
+# sections epel and fail2ban (see below). e2e/lib writes the .repo file, so the source is off until a
 # test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
 RUN dnf install -y rpm-build createrepo_c && dnf clean all
 
@@ -217,7 +218,7 @@ RUN set -eu; \
 	repo=/srv/e2e-rpm; old=/var/lib/qhost-e2e/old; top=$(mktemp -d); \
 	mkdir -p "$repo" "$old"; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo" \
-		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo" "qhost-e2e-recipe 1.0 $repo"; do \
+		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo" "qhost-e2e-recipe 1.0 $repo" "mc 1.0 $repo"; do \
 		set -- $spec; \
 		printf 'Name: %s\nVersion: %s\nRelease: 1\nSummary: e2e dummy package\nLicense: MIT\nBuildArch: noarch\n%%description\ne2e dummy package\n%%files\n' \
 			"$1" "$2" >"$top/p.spec"; \
@@ -240,7 +241,7 @@ RUN set -eu; \
 	rm -f /tmp/updateinfo.xml
 
 # A copy of EPEL for the sections epel and fail2ban, which serve it on the simulated host for the metalink of the Fedora
-# project and for a mirror: the real restic, borgbackup and fail2ban-server packages with the signature of EPEL, which the
+# project and for a mirror: the real restic, borgbackup, fzf, micro and fail2ban-server packages with the signature of EPEL, which the
 # key of the recipe checks, an index made here, and a metalink that names it, as mirrors.fedoraproject.org does for a
 # mirror. With fail2ban-server comes fail2ban-selinux, which it needs where the targeted policy is installed. Everything the
 # packages need is installed and stays in the image, as for the package source of Docker below; they and the EPEL key are
@@ -253,10 +254,10 @@ RUN set -eu; \
 	dnf install -y epel-release; \
 	dnf config-manager --set-enabled crb; \
 	dnf install -y python3-systemd nftables policycoreutils-python-utils; \
-	dnf install -y restic borgbackup fail2ban-server; \
+	dnf install -y restic borgbackup fzf micro fail2ban-server; \
 	mkdir -p "$repo"; \
-	dnf download --destdir "$repo" restic borgbackup fail2ban-server fail2ban-selinux; \
-	rpm -e restic borgbackup $(rpm -qa 'fail2ban*'); \
+	dnf download --destdir "$repo" restic borgbackup fzf micro fail2ban-server fail2ban-selinux; \
+	rpm -e restic borgbackup fzf micro $(rpm -qa 'fail2ban*'); \
 	rm -rf /etc/fail2ban /var/lib/fail2ban; \
 	dnf remove -y epel-release; \
 	for key in $(rpm -qa gpg-pubkey --queryformat '%{NAME}-%{VERSION}-%{RELEASE} %{SUMMARY}\n' | awk 'tolower($0) ~ /epel/ { print $1 }'); do rpm -e "$key"; done; \
