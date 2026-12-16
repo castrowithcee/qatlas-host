@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Import a stack                                                                                                        
+                                                                                                                        
+A stack is set up here from the archive that 'export' wrote on another host. qhost reads the whole archive first and    
+shows you what the import would do. Nothing is changed before you confirm.                                              
+                                                                                                                        
+             ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+> File       ║ _                                                                                                       ║
+             ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+             Absolute path of the archive, a file that ends in .tar.age.                                                
+             ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Passphrase │ empty                                                                                                   │
+             ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+             ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Into       │ a new stack folder of its own                                                                         ▾ │
+             ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+             ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Folder     │ empty                                                                                                   │
+             ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+F2 save  esc discard  F9 help  F4 actions                                       tab next field  shift+tab previous field

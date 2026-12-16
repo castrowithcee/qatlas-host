@@ -4,71 +4,84 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 // The texts of importing a stack from the archive of an export.
 const (
-	textKeyStackImport       kittui.TextID = "key.stackimport"
-	textTitleStackImport     kittui.TextID = "title.stackimport"
-	textTitleImportPlan      kittui.TextID = "title.stackimportplan"
-	textLeadStackImport      kittui.TextID = "stackimport.lead"
-	textLeadImportLoading    kittui.TextID = "stackimport.leadloading"
-	textFieldImportFile      kittui.TextID = "stackimport.fieldfile"
-	textHintImportFile       kittui.TextID = "stackimport.hintfile"
-	textFieldImportPass      kittui.TextID = "stackimport.fieldpass"
-	textHintImportPass       kittui.TextID = "stackimport.hintpass"
-	textFieldImportFolder    kittui.TextID = "stackimport.fieldfolder"
-	textHintImportFolder     kittui.TextID = "stackimport.hintfolder"
-	textProblemImportAbs     kittui.TextID = "stackimport.problemabs"
-	textImportNoBackend      kittui.TextID = "stackimport.nobackend"
-	textImportUnreadable     kittui.TextID = "stackimport.unreadable"
-	textAskImportPlan        kittui.TextID = "stackimport.askplan"
-	textAskImportBlocked     kittui.TextID = "stackimport.askblocked"
-	textWhatImportPlan       kittui.TextID = "stackimport.whatplan"
-	textWhatImportBlocked    kittui.TextID = "stackimport.whatblocked"
-	textAskImport            kittui.TextID = "stackimport.ask"
-	textAskImportDeploy      kittui.TextID = "stackimport.askdeploy"
-	textWhatImport           kittui.TextID = "stackimport.what"
-	textImportInto           kittui.TextID = "stackimport.into"
-	textImportArchive        kittui.TextID = "stackimport.archive"
-	textImportStill          kittui.TextID = "stackimport.still"
-	textImportRunning        kittui.TextID = "stackimport.running"
-	textImportSHA            kittui.TextID = "stackimport.sha"
-	textImportNoService      kittui.TextID = "stackimport.noservice"
-	textHeadImportBlocks     kittui.TextID = "stackimport.head.blocks"
-	textImportDetail         kittui.TextID = "stackimport.detail"
-	textImportBlockUnchecked kittui.TextID = "stackimport.blockunchecked"
-	textHeadImportRights     kittui.TextID = "stackimport.head.rights"
-	textImportRightsNote     kittui.TextID = "stackimport.rightsnote"
-	textImportNoRights       kittui.TextID = "stackimport.norights"
-	textImportFullRight      kittui.TextID = "stackimport.fullright"
-	textImportMount          kittui.TextID = "stackimport.mount"
-	textImportMountRO        kittui.TextID = "stackimport.mountro"
-	textImportMountSocket    kittui.TextID = "stackimport.mountsocket"
-	textImportMountTarget    kittui.TextID = "stackimport.mounttarget"
-	textImportCommand        kittui.TextID = "stackimport.command"
-	textImportRight          kittui.TextID = "stackimport.right"
-	textImportOutside        kittui.TextID = "stackimport.outside"
-	textImportBuild          kittui.TextID = "stackimport.build"
-	textHeadImportImages     kittui.TextID = "stackimport.head.images"
-	textImportImage          kittui.TextID = "stackimport.image"
-	textImportImageLocal     kittui.TextID = "stackimport.image.local"
-	textImportImageAvailable kittui.TextID = "stackimport.image.available"
-	textImportImageOther     kittui.TextID = "stackimport.image.other"
-	textImportImageUnknown   kittui.TextID = "stackimport.image.unknown"
-	textHeadImportData       kittui.TextID = "stackimport.head.data"
-	textImportBytes          kittui.TextID = "stackimport.bytes"
-	textImportFolderData     kittui.TextID = "stackimport.folder"
-	textImportVolume         kittui.TextID = "stackimport.volume"
-	textImportVolumeEmpty    kittui.TextID = "stackimport.volumeempty"
-	textImportOmitted        kittui.TextID = "stackimport.omitted"
-	textHeadImportDumps      kittui.TextID = "stackimport.head.dumps"
-	textImportDumpLoad       kittui.TextID = "stackimport.dumpload"
-	textImportDumpSkip       kittui.TextID = "stackimport.dumpskip"
-	textHeadImportNotes      kittui.TextID = "stackimport.head.notes"
-	textImportOldUnchecked   kittui.TextID = "stackimport.oldunchecked"
-	textHeadImportUnchecked  kittui.TextID = "stackimport.head.unchecked"
-	textImportUnchecked      kittui.TextID = "stackimport.unchecked"
-	textHeadImportRoutes     kittui.TextID = "stackimport.head.routes"
-	textImportPort           kittui.TextID = "stackimport.port"
-	textImportPortOpen       kittui.TextID = "stackimport.portopen"
-	textImportPortReason     kittui.TextID = "stackimport.portreason"
+	textKeyStackImport          kittui.TextID = "key.stackimport"
+	textTitleStackImport        kittui.TextID = "title.stackimport"
+	textTitleImportPlan         kittui.TextID = "title.stackimportplan"
+	textLeadStackImport         kittui.TextID = "stackimport.lead"
+	textLeadImportLoading       kittui.TextID = "stackimport.leadloading"
+	textFieldImportFile         kittui.TextID = "stackimport.fieldfile"
+	textHintImportFile          kittui.TextID = "stackimport.hintfile"
+	textFieldImportPass         kittui.TextID = "stackimport.fieldpass"
+	textHintImportPass          kittui.TextID = "stackimport.hintpass"
+	textFieldImportFolder       kittui.TextID = "stackimport.fieldfolder"
+	textHintImportFolder        kittui.TextID = "stackimport.hintfolder"
+	textProblemImportAbs        kittui.TextID = "stackimport.problemabs"
+	textImportNoBackend         kittui.TextID = "stackimport.nobackend"
+	textImportUnreadable        kittui.TextID = "stackimport.unreadable"
+	textAskImportPlan           kittui.TextID = "stackimport.askplan"
+	textAskImportBlocked        kittui.TextID = "stackimport.askblocked"
+	textWhatImportPlan          kittui.TextID = "stackimport.whatplan"
+	textWhatImportBlocked       kittui.TextID = "stackimport.whatblocked"
+	textAskImport               kittui.TextID = "stackimport.ask"
+	textAskImportDeploy         kittui.TextID = "stackimport.askdeploy"
+	textWhatImport              kittui.TextID = "stackimport.what"
+	textImportInto              kittui.TextID = "stackimport.into"
+	textImportArchive           kittui.TextID = "stackimport.archive"
+	textImportStill             kittui.TextID = "stackimport.still"
+	textImportRunning           kittui.TextID = "stackimport.running"
+	textImportSHA               kittui.TextID = "stackimport.sha"
+	textImportNoService         kittui.TextID = "stackimport.noservice"
+	textHeadImportBlocks        kittui.TextID = "stackimport.head.blocks"
+	textImportDetail            kittui.TextID = "stackimport.detail"
+	textImportBlockUnchecked    kittui.TextID = "stackimport.blockunchecked"
+	textHeadImportRights        kittui.TextID = "stackimport.head.rights"
+	textImportRightsNote        kittui.TextID = "stackimport.rightsnote"
+	textImportNoRights          kittui.TextID = "stackimport.norights"
+	textImportFullRight         kittui.TextID = "stackimport.fullright"
+	textImportMount             kittui.TextID = "stackimport.mount"
+	textImportMountRO           kittui.TextID = "stackimport.mountro"
+	textImportMountSocket       kittui.TextID = "stackimport.mountsocket"
+	textImportMountTarget       kittui.TextID = "stackimport.mounttarget"
+	textImportCommand           kittui.TextID = "stackimport.command"
+	textImportRight             kittui.TextID = "stackimport.right"
+	textImportOutside           kittui.TextID = "stackimport.outside"
+	textImportBuild             kittui.TextID = "stackimport.build"
+	textHeadImportImages        kittui.TextID = "stackimport.head.images"
+	textImportImage             kittui.TextID = "stackimport.image"
+	textImportImageLocal        kittui.TextID = "stackimport.image.local"
+	textImportImageAvailable    kittui.TextID = "stackimport.image.available"
+	textImportImageOther        kittui.TextID = "stackimport.image.other"
+	textImportImageUnknown      kittui.TextID = "stackimport.image.unknown"
+	textHeadImportData          kittui.TextID = "stackimport.head.data"
+	textImportBytes             kittui.TextID = "stackimport.bytes"
+	textImportFolderData        kittui.TextID = "stackimport.folder"
+	textImportVolume            kittui.TextID = "stackimport.volume"
+	textImportVolumeEmpty       kittui.TextID = "stackimport.volumeempty"
+	textImportOmitted           kittui.TextID = "stackimport.omitted"
+	textHeadImportDumps         kittui.TextID = "stackimport.head.dumps"
+	textImportDumpLoad          kittui.TextID = "stackimport.dumpload"
+	textImportDumpSkip          kittui.TextID = "stackimport.dumpskip"
+	textHeadImportNotes         kittui.TextID = "stackimport.head.notes"
+	textImportOldUnchecked      kittui.TextID = "stackimport.oldunchecked"
+	textHeadImportUnchecked     kittui.TextID = "stackimport.head.unchecked"
+	textImportUnchecked         kittui.TextID = "stackimport.unchecked"
+	textHeadImportRoutes        kittui.TextID = "stackimport.head.routes"
+	textImportPort              kittui.TextID = "stackimport.port"
+	textImportPortOpen          kittui.TextID = "stackimport.portopen"
+	textImportPortReason        kittui.TextID = "stackimport.portreason"
+	textFieldImportInto         kittui.TextID = "stackimport.fieldinto"
+	textHintImportInto          kittui.TextID = "stackimport.hintinto"
+	textImportOwn               kittui.TextID = "stackimport.own"
+	textImportIntoLocal         kittui.TextID = "stackimport.intolocal"
+	textImportIntoRemote        kittui.TextID = "stackimport.intoremote"
+	textProblemImportFolderInto kittui.TextID = "stackimport.problemfolderinto"
+	textImportIntoNoService     kittui.TextID = "stackimport.intonoservice"
+	textAskImportInto           kittui.TextID = "stackimport.askinto"
+	textImportSourceOwn         kittui.TextID = "stackimport.source.own"
+	textImportSourceJoins       kittui.TextID = "stackimport.source.joins"
+	textImportSourcePush        kittui.TextID = "stackimport.source.push"
+	textImportSourceNoPush      kittui.TextID = "stackimport.source.nopush"
+	textHeadImportSource        kittui.TextID = "stackimport.head.source"
 )
 
 var stackImportTexts = map[kittui.TextID][2]string{
@@ -138,7 +151,7 @@ var stackImportTexts = map[kittui.TextID][2]string{
 		"The import makes the folder, copies the files, secrets, data and volumes of the stack, loads its dumps, pulls its images and starts it. If a step fails, it takes back everything it made. The archive and the old host never change.",
 		"Der Import legt den Ordner an, kopiert Dateien, Geheimnisse, Daten und Volumes des Stacks, lädt seine Dumps, holt seine Images und startet ihn. Scheitert ein Schritt, nimmt er alles zurück, was er angelegt hat. Das Archiv und der alte Host bleiben unverändert.",
 	},
-	textImportInto: {"Stack %s, into the new folder %s", "Stack %s, in den neuen Ordner %s"},
+	textImportInto: {"Stack %s, folder %s", "Stack %s, Ordner %s"},
 	textImportArchive: {
 		"Archive %s, %s, written %s by qhost %s on %s.",
 		"Archiv %s, %s, geschrieben am %s von qhost %s auf %s.",
@@ -233,8 +246,45 @@ var stackImportTexts = map[kittui.TextID][2]string{
 		"Routes and ports of the old host, not set up by the import (%d)",
 		"Routen und Ports des alten Hosts, vom Import nicht eingerichtet (%d)",
 	},
-	textImportPort:       {"Port %d of %s", "Port %d von %s"},
-	textImportPortOpen:   {"Port %d of %s, was open in the firewall", "Port %d von %s, war in der Firewall offen"},
+	textImportPort:      {"Port %d of %s", "Port %d von %s"},
+	textImportPortOpen:  {"Port %d of %s, was open in the firewall", "Port %d von %s, war in der Firewall offen"},
+	textFieldImportInto: {"Into", "Wohin"},
+	textHintImportInto: {
+		"A new stack folder of its own, or a source that exists, where the stack becomes a folder in one commit.",
+		"In einen neuen Stack-Ordner für sich oder in eine bestehende Quelle, in der der Stack in einem Commit zum Ordner wird.",
+	},
+	textImportOwn:        {"a new stack folder of its own", "ein neuer Stack-Ordner für sich"},
+	textImportIntoLocal:  {"into the source %s", "in die Quelle %s"},
+	textImportIntoRemote: {"into the source %s, with a remote", "in die Quelle %s, mit Remote"},
+	textProblemImportFolderInto: {
+		"A source is chosen, and the stack gets the folder named like it in the source. Leave this field empty.",
+		"Eine Quelle ist gewählt, und der Stack bekommt in ihr den Ordner mit seinem Namen. Lass dieses Feld leer.",
+	},
+	textImportIntoNoService: {
+		"The deploy service does not answer, so the source cannot be checked. An import into a source needs it: start the deploy service first, then read the preview again.",
+		"Der Deploy-Dienst antwortet nicht, darum lässt sich die Quelle nicht prüfen. Ein Import in eine Quelle braucht ihn: Starte zuerst den Deploy-Dienst und lies die Vorschau dann erneut.",
+	},
+	textAskImportInto: {
+		"Import the stack %s as the folder %[2]s of the source %[3]s, and let it do on this host what the preview lists?",
+		"Den Stack %s als Ordner %[2]s der Quelle %[3]s importieren und ihn auf diesem Host tun lassen, was die Vorschau aufführt?",
+	},
+	textImportSourceOwn: {
+		"The folder becomes a local source of its own without a remote.",
+		"Der Ordner wird eine lokale Quelle für sich ohne Remote.",
+	},
+	textImportSourceJoins: {
+		"The folder joins the source %s in one commit.",
+		"Der Ordner kommt in einem Commit in die Quelle %s.",
+	},
+	textImportSourcePush: {
+		"The folder joins the source %s in one commit, which is pushed to %s.",
+		"Der Ordner kommt in einem Commit in die Quelle %s, der nach %s gepusht wird.",
+	},
+	textImportSourceNoPush: {
+		"The folder joins the source %s in one commit. The source has no remote, so nothing is pushed.",
+		"Der Ordner kommt in einem Commit in die Quelle %s. Die Quelle hat kein Remote, darum wird nichts gepusht.",
+	},
+	textHeadImportSource: {"What to know of the source (%d)", "Was zur Quelle zu wissen ist (%d)"},
 	textImportPortReason: {"Port %d of %s, was open in the firewall: %s", "Port %d von %s, war in der Firewall offen: %s"},
 }
 

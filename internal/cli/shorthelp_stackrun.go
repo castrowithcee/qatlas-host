@@ -124,7 +124,7 @@ Example:
 	"stack move-check": `move-check shows what moving a stack to another host would take along, what blocks it and what it warns of.
 
 - The first lines say whether the stack can be exported and whether it can be imported into a source that exists.
-- Blocks stop the move: a stack that is the whole folder of its source (it can still be imported as a source of its own), a stack of a recipe, a stack of a rootless engine, changes not committed, a run going on, a bind mount or volume with its data outside the stack folder (system paths such as the Docker socket, network drives such as nfs and cifs included) and files the compose files need outside it (env_file, secrets, build context).
+- Blocks stop the move: a stack that is the whole folder of its source (only for 'stack import --into'; it can still be imported as a source of its own), a stack of a recipe, a stack of a rootless engine, changes not committed, a run going on, a bind mount or volume with its data outside the stack folder (system paths such as the Docker socket, network drives such as nfs and cifs included) and files the compose files need outside it (env_file, secrets, build context).
 - What could hide a block but could not be checked (a path with an unset variable, files named by include or extends, a compose file that cannot be read) is listed under 'not checked' and makes the answer 'not clear yet'.
 - Warnings name what stays behind: an absolute path to a folder inside the stack, external networks and volumes, volumes without a name, the way a database is dumped, the webhook, grants, promote_source of other stacks and registry logins (only the registry is named).
 - It also lists the routes, the published ports with the reason of the firewall and the images with their architecture. What could not be read is named under 'not checked' and is unknown, not empty.
@@ -148,6 +148,7 @@ Example:
 
 - It asks for the passphrase and shows a preview first. Read it: anyone can make an archive, and the stack gets the rights its files ask for on this host. --plan shows only the preview.
 - The import makes the folder /srv/<stack> (or --folder) as a source of its own, copies the data, fills the volumes, loads the dumps, starts the stack and waits for its first run.
+- --into <id|folder> puts the stack into a source that exists instead: one commit with its folder and settings, pushed when the source has a remote. If the import fails, another commit reverts it.
 - If a step fails or you press Ctrl-C, everything it made is taken back; the archive never changes.
 - Routes, ports, webhooks, grants and registry logins are not set up. ACLs and extended attributes do not move.
 - --enable-deploy sets up a missing deploy service first. Without --confirm nothing is imported (exit code 2). An agent cannot run it.
