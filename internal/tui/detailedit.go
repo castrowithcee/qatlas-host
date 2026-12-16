@@ -113,6 +113,8 @@ func (m *Model) detailOpener(id kittui.ActionID) func() tea.Cmd {
 		return m.openDetailFiles
 	case actMoveCheck:
 		return m.openMoveCheck
+	case actStatsPeriod:
+		return m.openNextStatsPeriod
 	}
 	return nil
 }
@@ -351,6 +353,7 @@ func (m *Model) detailHints() []kittui.Hint {
 		}
 	}
 	hints = append(hints, m.cancelHints()...)
+	hints = append(hints, m.statsHints()...)
 	hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeyUpdateRules, Priority: 3},
 		kittui.Hint{Action: actBackup, Label: textKeyBackupForm, Priority: 3},
 		kittui.Hint{Action: actCompose, Label: textKeyComposeForm, Priority: 3},

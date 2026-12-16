@@ -1,0 +1,50 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+4 Monitoring Software Network[Deployment]Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
+   ▸Overview   Update rules   Backup   Compose   Check  
+────────────────────────────────────────────────────────
+      [ B back to before update ] [ u update ] [ o log ]
+│ working under the account of the user.               │
+│ No grants for this stack.                            │
+╰──────────────────────────────────────────────────────╯
+╭─ Backups ────────────────────────────────────────────╮
+│ 20261030T140100Z-0123abcd                            │
+│   10-30 14:01  12.0 MiB                              │
+│ 20261023T031000Z-4567cdef                            │
+│   10-23 03:10  11.0 MiB                              │
+│ 20261016T031000Z-89abcdef                            │
+│   0 B  incomplete                                    │
+╰──────────────────────────────────────────────────────╯
+╭─ Resource use, last 7 days ──────────────────────────╮
+│ Values since 10-28 08:00: the history does not reach │
+│ back further.                                        │
+│ Peak is the highest value, usually at most is the    │
+│ value that stayed below in 95 of 100 readings. CPU:  │
+│ 100% is one core.                                    │
+│ The values of the whole stack are an upper limit:    │
+│ the hourly values add the highest value of each      │
+│ container, which may not have happened at the same   │
+│ time.                                                │
+│                                                      │
+│ Whole stack                                          │
+│   Memory     peak 1.1 GiB, usually at most 820.0 MiB │
+│   CPU        peak 170%, usually at most 55%          │
+│   Processes  peak 42, usually at most 32             │
+│                                                      │
+│ demo-stack-app-1                                     │
+│   Memory     peak 900.0 MiB, usually at most 600.0   │
+│   MiB, limit 1.0 GiB, 88% used                       │
+│   CPU        peak 130%, usually at most 40%, no      │
+│   limit                                              │
+│   Processes  peak 30, usually at most 22, limit 100, │
+│   30% used                                           │
+│                                                      │
+│ demo-stack-db-1                                      │
+│   Memory     peak 300.0 MiB, usually at most 250.0   │
+│   MiB, limit 512.0 MiB, 59% used                     │
+│   CPU        peak 80%, usually at most 20%, limit    │
+│   100%, 80% used                                     │
+│   Processes  peak 12, usually at most 10, no limit   │
+│   A limit was reached: memory limit 3 times (2       │
+│   processes ended); 5 new processes refused; CPU     │
+G check registries  R reload  q quit  ? help  k actions 

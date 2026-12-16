@@ -31,6 +31,9 @@ func (m *Model) pageAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		if id == actAdd {
 			return m.adoptAction()
 		}
+		if id == actStatsPeriod {
+			return m.nextStatsPeriod()
+		}
 	case areaStacks:
 		return m.stacksAction(id)
 	case areaSoftware:

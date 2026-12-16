@@ -76,6 +76,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actCommitMerge:  {onStacks},
 	// The container log opens from Containers and the stack detail, the service log from Runs.
 	actContainerLogs:  {onContainers, onDetail},
+	actStatsPeriod:    {onContainers, onDetail},
 	actSaveLog:        {onRuns, onContainers, onDetail, onHostLog},
 	actServiceLog:     {onRuns},
 	actLogLevel:       {onRuns},

@@ -141,6 +141,7 @@ var keyNotes = []keyNote{
 	{actNetAdopt, "Keeps a join of the compose file as the file of qhost as well, after asking.", "Hält einen Beitritt der Compose-Datei zusätzlich als Datei von qhost, nach Rückfrage."},
 	{actMoveCheck, "Shows what moving the stack to another host takes along and what stops it. It only reads.", "Zeigt, was der Umzug des Stacks auf einen anderen Host mitnimmt und was ihn aufhält. Das liest nur."},
 	{actStackExport, "Writes the stack into one new encrypted file, to move it to another host: asks for the file, checks the stack, shows a passphrase once and asks for its last group, then asks again. The stack stops unless you keep it running.", "Schreibt den Stack in eine neue verschlüsselte Datei, um ihn auf einen anderen Host zu ziehen: fragt nach der Datei, prüft den Stack, zeigt einmal eine Passphrase und fragt nach ihrer letzten Gruppe, dann fragt es nochmals. Der Stack wird angehalten, wenn du ihn nicht weiterlaufen lässt."},
+	{actStatsPeriod, "Changes the period of the resource use: 24 hours, 7 days, 30 days or 90 days. It only reads.", "Wechselt den Zeitraum der Auslastung: 24 Stunden, 7 Tage, 30 Tage oder 90 Tage. Das liest nur."},
 	{actMoveUp, "Moves the chosen entry one place up.", "Verschiebt den gewählten Eintrag um eine Stelle nach oben."},
 	{actMoveDown, "Moves the chosen entry one place down.", "Verschiebt den gewählten Eintrag um eine Stelle nach unten."},
 	{actSetupDeploy, "Sets up the deploy service that rolls out the stacks.", "Richtet den Deploy-Dienst ein, der die Stacks ausrollt."},

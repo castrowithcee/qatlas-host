@@ -90,7 +90,7 @@ func (m *Model) loadDetail(force bool) tea.Cmd {
 			return changelogMsg{stack: stack, gen: gen, res: res, err: err}
 		})
 	}
-	return tea.Batch(append(cmds, m.readMajorNotes(), m.readBackups(), m.readOrigin(), m.readDumps(), m.readSecrets(), m.readHooks(), m.readGrants(), m.readSizes(), m.readNetwork())...)
+	return tea.Batch(append(cmds, m.readMajorNotes(), m.readBackups(), m.readOrigin(), m.readDumps(), m.readSecrets(), m.readHooks(), m.readGrants(), m.readSizes(), m.readNetwork(), m.readStats())...)
 }
 
 func (m *Model) applyChangelog(msg changelogMsg) {
@@ -227,6 +227,7 @@ func (m *Model) detailLines(r stackRow, width int) []string {
 	section(textDetailHooks, func(w int) []string { return m.hookSectionLines(r, w) })
 	section(textDetailGrants, m.grantSectionLines)
 	section(textDetailBackups, m.backupLines)
+	lines = append(lines, m.stackStatsSection(width)...)
 	lines = append(lines, m.sizeSection(width)...)
 	section(textDetailRuns, func(w int) []string { return m.runLines(r.engine, r.name, w) })
 	section(textDetailCapabilities, func(w int) []string { return m.capabilityLines(r.name, w) })
