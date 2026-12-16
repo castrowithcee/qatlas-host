@@ -433,11 +433,11 @@ var backupTexts = map[kittui.TextID][2]string{
 }
 
 func backupTargetsEnglish() map[kittui.TextID]string {
-	return joinTexts(pickTexts(backupTexts, 0), keptKeysEnglish())
+	return joinTexts(pickTexts(backupTexts, 0), pickTexts(backupExistingTexts, 0), keptKeysEnglish())
 }
 
 func backupTargetsGerman() map[kittui.TextID]string {
-	return joinTexts(pickTexts(backupTexts, 1), keptKeysGerman())
+	return joinTexts(pickTexts(backupTexts, 1), pickTexts(backupExistingTexts, 1), keptKeysGerman())
 }
 
 // pickTexts takes the texts of one language from pairs of English and German.

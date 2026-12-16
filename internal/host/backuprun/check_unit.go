@@ -92,6 +92,10 @@ func (l layout) checkService(s Settings, t backuptarget.Target) (string, error) 
 	return w.text()
 }
 
+// ChecksOwnHost reports whether the content of the check service looks only at the snapshots of this host; a unit an
+// earlier release wrote does not.
+func ChecksOwnHost(unit string) bool { return strings.Contains(unit, "uname -n") }
+
 // checkSteps writes the commands of a run: the start, the check of the data, the choice of the files, the restore with
 // verification and, at the end, whatever happened, the result.
 func (l layout) checkSteps(w *unitWriter, s Settings, repo backuptarget.Repo) {

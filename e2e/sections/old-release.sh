@@ -26,6 +26,8 @@
 # numbers any more, the file in the data folder keeps them, the deploy service runs, status shows no pending
 # transition, the terminal interface answers, window set succeeds, and stack check reports the default backup of old-demo, which has no backup section but a data folder.
 # stack backup then saves old-demo as before the updates, and no list of backup targets exists.
+# The service of a weekly backup check of v0.12.0-rc.1, written as a file, keeps to the snapshots of its own host after
+# that update (transition backup-own-host).
 # The unit qhost-heavy-turn@.service of the sources is installed by that update, which no earlier self-update
 # knows, and runs as qhost.
 # A channel added by $old_release for the event failed has the events not-ready and ready after the update
@@ -378,6 +380,13 @@ $hook_signing_value
 		printf '%s\n' '[Unit]' 'Description=qhost: deadline of change $ro_id' '' '[Timer]' 'OnCalendar=2030-01-01 00:00:00 UTC' 'Persistent=true' \
 		'AccuracySec=1s' '' '[Install]' 'WantedBy=timers.target' >$ro_unit.timer" || fail 'cannot write the old order'
 	ro_timer=$(docker exec "$host" cat "$ro_unit.timer")
+	# The regular backup of v0.12.0-rc.1 to a folder: its weekly check takes the last snapshot of any host. The timers
+	# are missing, so nothing starts it, except that of the check, whose absence would be another transition.
+	ro_check=/etc/systemd/system/qhost-backup-check.service
+	docker exec "$host" sh -ec "printf '%s\n' '{\"format\":1,\"targets\":{\"old\":{\"kind\":\"local\",\"path\":\"/srv/e2e-old-backup\"}}}' >/etc/qhost/backup.json
+		printf '%s\n' '{\"format\":1,\"target\":\"old\",\"keep\":{\"daily\":7,\"weekly\":4,\"monthly\":12}}' >/etc/qhost/backup-regular.json
+		printf '%s\n' '[Service]' 'Type=oneshot' 'ExecStart=/bin/true runtime.db' >/etc/systemd/system/qhost-backup.service
+		printf '%s\n' '[Service]' 'Type=oneshot' 'ExecStart=/bin/true snapshots --tag qhost --latest 1' >$ro_check" || fail 'cannot write the old regular backup'
 	release_publish "$or_new"
 	since=$(docker exec "$host" date +%s)
 	out=$(as_admin 'sudo qhost update --yes --confirm 2>&1') || fail "the update of $or_fail failed: $out; journal: $(or_journal "$since")"
@@ -396,7 +405,11 @@ $hook_signing_value
 	printf '%s' "$ro_have" | grep -q '^RestrictAddressFamilies=AF_UNIX AF_NETLINK$' && ! printf '%s' "$ro_have" | grep -q 'PrivateNetwork' ||
 		fail "the service of the open order does not have the new text: $ro_have"
 	[ "$(docker exec "$host" cat "$ro_unit.timer")" = "$ro_timer" ] || fail 'the update changed the timer of the open order'
-	docker exec "$host" sh -ec "rm -f $ro_unit.service $ro_unit.timer; systemctl daemon-reload" || fail 'cannot remove the old order'
+	printf '%s\n%s\n' "$out" "$(or_journal "$since")" | grep -q 'transition backup-own-host: applied' ||
+		fail "neither the update nor the journal shows the transition backup-own-host: $out $(or_journal "$since")"
+	docker exec "$host" grep -qF -- '--host "$$h" --latest 1' "$ro_check" || fail "the weekly check does not keep to this host: $(docker exec "$host" cat "$ro_check")"
+	docker exec "$host" sh -ec "rm -f $ro_unit.service $ro_unit.timer $ro_check /etc/systemd/system/qhost-backup.service /etc/qhost/backup.json /etc/qhost/backup-regular.json
+		systemctl daemon-reload" || fail 'cannot remove the old order and the old regular backup'
 	or_moved
 	or_events
 	[ "$(or_owner /etc/qhost-deploy)" = root:root:755 ] || fail "/etc/qhost-deploy is $(or_owner /etc/qhost-deploy), want root:root:755"

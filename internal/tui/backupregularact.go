@@ -50,7 +50,7 @@ func (m *Model) regularOn() bool { return m.bk.reg.read && m.bk.reg.err == nil &
 
 func (m *Model) backupRegularFooter(common, nav []kittui.Hint) []kittui.Hint {
 	own := []kittui.Hint{{Action: actBackupOn, Label: textKeyBkOn, Priority: 3}}
-	if len(m.bk.reg.res.Snapshots) > 0 {
+	if _, list := m.bk.reg.listed(); len(list) > 0 {
 		own = append(own, kittui.Hint{Action: actBackupBrowse, Label: textKeyBkBrowse, Priority: 2},
 			kittui.Hint{Action: actBackupRestore, Label: textKeyBkRestore, Priority: 2},
 			kittui.Hint{Action: actBackupRestoreStack, Label: textKeyBkRestoreStack, Priority: 2},
@@ -69,7 +69,7 @@ func (m *Model) backupRegularFooter(common, nav []kittui.Hint) []kittui.Hint {
 
 func (m *Model) backupRegularBarActions() []kittui.BarAction {
 	out := []kittui.BarAction{barButton(actBackupOn, textKeyBkOn)}
-	if len(m.bk.reg.res.Snapshots) > 0 {
+	if _, list := m.bk.reg.listed(); len(list) > 0 {
 		out = append(out, barButton(actBackupBrowse, textKeyBkBrowse), barButton(actBackupRestore, textKeyBkRestore),
 			barButton(actBackupRestoreStack, textKeyBkRestoreStack))
 	}

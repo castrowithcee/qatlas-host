@@ -9,7 +9,7 @@ import (
 )
 
 // targetJobs are the jobs of the transient units qhost-backup-<target>-<job> that backuptarget runs.
-var targetJobs = []string{"init", "adopt", "check", "space", "browse", "restore", "export"}
+var targetJobs = []string{"init", "adopt", "check", "space", "snapshots", "browse", "restore", "export"}
 
 // requireTargetFree refuses to remove a target that the switched-on regular backup names, whether it runs or not, and
 // a target with an active unit: the run, the weekly check or a transient unit of a job. Waiting would hold sudo and the

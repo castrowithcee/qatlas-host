@@ -54,6 +54,8 @@ func registerBackupActions(r *Registry) error {
 	}
 	for _, d := range []Definition{
 		{ID: ActionBackupAddTarget, WantsSecret: true, PreviewSecret: backupPreviewSecret, Plan: planBackupAdd, Inverse: inverseBackupAdd},
+		{ID: ActionBackupAttachTarget, WantsSecret: true, PreviewSecret: backupPreviewSecret, Plan: planBackupAttach, Inverse: inverseBackupAdd},
+		{ID: ActionBackupListSnapshots, Plan: byName(planBackupListSnapshots)},
 		{ID: ActionBackupCheckTarget, Plan: byName(planBackupCheck)},
 		{ID: ActionBackupShowKey, Plan: byName(planBackupShowKey)},
 		{ID: ActionBackupKeepKeys, Plan: planBackupKeepKeys},
@@ -71,36 +73,64 @@ func registerBackupActions(r *Registry) error {
 // planBackupAdd sets up a target: <name> <kind> [key=value]..., the input as backuptarget.Input. A key that was not
 // confirmed refuses the plan, so nothing is set up without the confirmation.
 func planBackupAdd(args []string, secret []byte) (Plan, error) {
+	n, err := parseNewTarget(ActionBackupAddTarget, args, secret, backuptarget.ParseInput)
+	if err != nil {
+		return Plan{}, err
+	}
+	t := n.target
+	return n.plan(fmt.Sprintf("Set up the backup target %s at %s: encrypt %s with systemd-creds into %s, create the %s "+
+		"repository at the target with %s init and add the target to %s. Nothing secret is written in plain text.",
+		n.name, t.Repository(), n.what(), backuptarget.CredentialDir, t.Program(), t.Program(), backuptarget.FilePath),
+		"init", backuptarget.Repo.Init)
+}
+
+// newTarget is a target that is not listed yet, with its key and the content of its access credential.
+type newTarget struct {
+	name   string
+	target backuptarget.Target
+	in     backuptarget.Input
+	access []byte
+}
+
+// parseNewTarget reads the arguments <name> <kind> [key=value]... of the action and its secret input.
+func parseNewTarget(action string, args []string, secret []byte, input func([]byte) (backuptarget.Input, error)) (newTarget, error) {
 	if len(args) < 2 || !backuptarget.ValidName(args[0]) {
-		return Plan{}, Argf("%s takes the name of the target (1 to 32 lowercase letters, digits and dashes), its kind and its settings", ActionBackupAddTarget)
+		return newTarget{}, Argf("%s takes the name of the target (1 to 32 lowercase letters, digits and dashes), its kind and its settings", action)
 	}
-	name := args[0]
-	t, err := backuptarget.ParseArgs(args[1], args[2:])
-	if err != nil {
-		return Plan{}, Argf("%v", err)
+	n := newTarget{name: args[0]}
+	var err error
+	if n.target, err = backuptarget.ParseArgs(args[1], args[2:]); err != nil {
+		return newTarget{}, Argf("%v", err)
 	}
-	in, err := backuptarget.ParseInput(secret)
-	if err != nil {
-		return Plan{}, Argf("%v", err)
+	if n.in, err = input(secret); err != nil {
+		return newTarget{}, Argf("%v", err)
 	}
-	access, err := backuptarget.AccessContent(t, in.Access)
-	if err != nil {
-		return Plan{}, Argf("%v", err)
+	if n.access, err = backuptarget.AccessContent(n.target, n.in.Access); err != nil {
+		return newTarget{}, Argf("%v", err)
 	}
-	what := "the key of the backups"
-	if access != nil {
-		what += " and the access to the target"
+	return n, nil
+}
+
+// what names the secrets that are encrypted.
+func (n newTarget) what() string {
+	if n.access != nil {
+		return "the key of the backups and the access to the target"
 	}
+	return "the key of the backups"
+}
+
+// plan encrypts the secrets, runs the operation op of the tool in the unit of the job, which has to end well, and adds
+// the target to the list.
+func (n newTarget) plan(sentence, job string, op func(backuptarget.Repo) []string) (Plan, error) {
+	name := n.name
 	kept, keep, err := keepNewKey(name)
 	if err != nil {
 		return Plan{}, err
 	}
 	return Plan{
-		Sentence: fmt.Sprintf("Set up the backup target %s at %s: encrypt %s with systemd-creds into %s, create the %s "+
-			"repository at the target with %s init and add the target to %s. Nothing secret is written in plain text.",
-			name, t.Repository(), what, backuptarget.CredentialDir, t.Program(), t.Program(), backuptarget.FilePath) + kept,
-		Commands: append(targetCommands(name, t, in.Key, access, "init", backuptarget.Repo.Init), keep...),
-		Redact:   append(in.Secrets(), access),
+		Sentence: sentence + kept,
+		Commands: append(targetCommands(name, n.target, n.in.Key, n.access, job, op), keep...),
+		Redact:   append(n.in.Secrets(), n.access),
 		Capture: func(context.Context) (json.RawMessage, error) {
 			if err := refuseTakenTarget(name); err != nil {
 				return nil, err
@@ -218,16 +248,24 @@ func planBackupShowKey(name string) (Plan, error) {
 	}, nil
 }
 
-// planBackupCheck reads the list to build the commands of the target; the list is readable by the group qhost, so
-// the terminal interface builds the plan without root.
-func planBackupCheck(name string) (Plan, error) {
+// listedTarget reads the target from the list, which the group qhost may read, so the terminal interface builds the
+// plans that use it without root.
+func listedTarget(name string) (backuptarget.Target, error) {
 	st, err := backuptarget.Read(backupTargetsPath)
 	if err != nil {
-		return Plan{}, fmt.Errorf("read the backup targets: %w", err)
+		return backuptarget.Target{}, fmt.Errorf("read the backup targets: %w", err)
 	}
 	t, ok := st.Targets[name]
 	if !ok {
-		return Plan{}, Argf("there is no backup target %s", name)
+		return backuptarget.Target{}, Argf("there is no backup target %s", name)
+	}
+	return t, nil
+}
+
+func planBackupCheck(name string) (Plan, error) {
+	t, err := listedTarget(name)
+	if err != nil {
+		return Plan{}, err
 	}
 	var cmds []Command
 	what := "whether the repository opens with its key"
