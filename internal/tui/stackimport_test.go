@@ -15,6 +15,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/netshow"
 	"github.com/castrowithcee/qatlas-host/internal/stackarchive"
 	"github.com/castrowithcee/qatlas-host/internal/stackimport"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
@@ -61,8 +62,8 @@ func importPreviewOK() stackimport.Preview {
 		Commands:   []stackimport.Command{{Setting: "backup.command", Words: []string{"sh", "-c", "echo hi"}}},
 		Images:     []stackimport.Image{{Image: "demo/web:1.2", State: control.ImageLocal}, {Image: "demo/db:9", State: control.ImageOther}},
 		Warnings:   []stackarchive.Issue{{Code: "x", Reason: "a webhook calls this stack", Items: []string{"hook-1"}}},
-		Routes:     []stackarchive.Route{{Domain: "demo.example.org", Service: "web"}},
-		Ports:      []stackarchive.Port{{Service: "web", Port: 8080, Open: true, Reason: "demo site"}},
+		Routes:     []stackimport.Route{{Domain: "demo.example.org", Service: "web", Port: 80, Cert: "acme", Outcome: stackimport.Outcome{State: stackimport.StateSetUp}, DNS: netshow.DNSElsewhere, Addresses: []string{"192.0.2.9"}}},
+		Ports:      []stackimport.Port{{Service: "web", Port: 8080, Open: true, Reason: "demo site", Outcome: stackimport.Outcome{State: stackimport.StateSetUp}}},
 		NotChecked: []control.StackMoveUnchecked{{What: "files", Reason: "too many files"}}, HostChecked: true}
 }
 
@@ -148,8 +149,8 @@ func TestStackImportPreviewShowsWhatTheStackMayDo(t *testing.T) {
 		send(m, "pgdown")
 	}
 	for _, w := range []string{"WARNING: What the stack may do on this host", "!! web: privileged true", "!! web mounts /var/run/docker.sock", "(read-only)",
-		"The setting backup.command runs this command", "NOT for this architecture", "postgres db: loaded into the database", "demo.example.org leads to the service web",
-		"Port 8080 of web, was open in the firewall: demo site", "Notes of the export (1)", "Not checked, so the stack may do more than shown (1)"} {
+		"The setting backup.command runs this command", "NOT for this architecture", "postgres db: loaded into the database", "Route demo.example.org to the service web: is set up", "points to 192.0.2.9",
+		"Port 8080 of web, reason \"demo site\": is set up", "Notes of the export (1)", "Not checked, so the stack may do more than shown (1)"} {
 		if !strings.Contains(all, w) {
 			t.Errorf("the preview lacks %q:\n%s", w, all)
 		}

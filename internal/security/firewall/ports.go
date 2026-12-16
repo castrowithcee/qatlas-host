@@ -193,3 +193,11 @@ func Listening(fsys fs.FS) []Port {
 	sortPorts(out)
 	return out
 }
+
+// Published is Listening with the ports the containers publish, which come first of the same port and address. Docker can
+// publish a port without a socket on the host.
+func Published(fsys fs.FS, containers []Container) []Port {
+	out := append(containerPorts(containers), Listening(fsys)...)
+	sortPorts(out)
+	return out
+}

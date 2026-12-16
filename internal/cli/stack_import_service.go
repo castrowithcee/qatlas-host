@@ -37,7 +37,10 @@ func previewImport(ctx context.Context, o stackimport.Options) (stackimport.Prev
 	if err != nil {
 		return p, err
 	}
-	return importOnHost(ctx, p, deployReady(ctx) == nil)
+	if p, err = importOnHost(ctx, p, deployReady(ctx) == nil); err != nil {
+		return p, err
+	}
+	return p.AddDNS(importDNS(ctx, p)), nil
 }
 
 // importOnHost adds to a preview what this host says. Without the deploy service its conflicts are named as not checked.
@@ -58,6 +61,11 @@ func importOnHost(ctx context.Context, p stackimport.Preview, service bool) (sta
 	}
 	if err := checkStacks(peers, []control.SourceStack{{Name: p.Stack}}); err != nil {
 		p = p.Block(control.StackMoveIssue{Code: control.StackImportNameTaken, Reason: err.Error(), Fix: "Remove or rename the other stack first."})
+	}
+	facts, notes := importFacts(ctx, p, service)
+	p = p.AddHost(facts)
+	for _, n := range notes {
+		p = p.Unchecked("routes-ports", n)
 	}
 	if !service {
 		return p.Unchecked("deploy-service", "the deploy service does not answer, so conflicts with stacks, volumes and images of this host are checked only once it is set up, before anything of the stack is made"), nil
@@ -131,12 +139,13 @@ func (stackImporter) Check(ctx context.Context, r hostchange.StackImportRequest,
 
 func (stackImporter) Unpack(ctx context.Context, r hostchange.StackImportRequest, passphrase, dir string) (hostchange.StackImportParts, error) {
 	none := hostchange.StackImportParts{}
-	p, err := stackimport.Unpack(ctx, importOptions(r, passphrase), backuptarget.Unpack{Dest: dir})
+	archive, err := stackimport.Unpack(ctx, importOptions(r, passphrase), backuptarget.Unpack{Dest: dir})
 	if err == nil {
-		err = sameArchive(p, r)
+		err = sameArchive(archive, r)
 	}
+	p := archive
 	if err == nil {
-		p, err = importOnHost(ctx, p, true)
+		p, err = importOnHost(ctx, archive, true)
 	}
 	if err == nil {
 		err = refusedImport(p, true)
@@ -144,7 +153,9 @@ func (stackImporter) Unpack(ctx context.Context, r hostchange.StackImportRequest
 	if err != nil {
 		return none, err
 	}
-	return importParts(p), nil
+	parts := importParts(p)
+	parts.Setup = importSetup(archive)
+	return parts, nil
 }
 
 func importParts(p stackimport.Preview) hostchange.StackImportParts {

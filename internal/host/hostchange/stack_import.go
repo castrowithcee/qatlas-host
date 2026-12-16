@@ -60,6 +60,8 @@ type StackImportParts struct {
 	Versioned []string
 	// Images are the images the import may pull.
 	Images []string
+	// Setup looks at the host as it is then and tells what the import does with each route and port of the old host.
+	Setup func(context.Context) []StackImportSetup
 }
 
 // StackImportVolume is a named volume: its key in the compose files and its Docker name.
@@ -185,10 +187,10 @@ func planStackImport(args []string, secret []byte) (Plan, error) {
 		{Argv: []string{qhostProgram, "area", "on", "deploy"}},
 	}
 	argv := []string{stepStackImport, r.File, r.Folder, r.SHA256}
-	undone := "the stack may have new data since; remove it for good with 'sudo qhost stack remove <stack>'"
+	undone := "the stack may have new data since; remove it for good with 'sudo qhost stack remove <stack>', which also removes its routes and asks for each of its ports"
 	if r.Into != "" {
 		argv = append(argv, StackImportInto+r.Into)
-		undone += ", which commits its removal from the source"
+		undone += ", and commits its removal from the source"
 	} else {
 		undone += ", then unbind its folder with 'sudo qhost source remove " + r.Folder + "'"
 	}
@@ -255,7 +257,8 @@ func checkNewFolder(dir string) error {
 }
 
 const stackImportRights = "The stack may then do on this host whatever its compose files say, as the preview lists it. " +
-	"Routes and ports of the old host are not set up. "
+	"A service that gets a route joins the network with the proxy before the first run. Once that run succeeded, qhost adds the routes and opens the ports of the old host as the preview lists them, each as a change of its own (" +
+	ActionRouteAdd + ", " + ActionFirewallOpen + "); one that fails is taken back alone and the import stands. "
 
 func stackImportSentence(r StackImportRequest, enable bool) string {
 	var b strings.Builder
@@ -269,13 +272,13 @@ func stackImportSentence(r StackImportRequest, enable bool) string {
 			"Then it creates the named volumes and fills them, copies the files of the stack into the source with their owners as numbers and modes, " +
 			"commits the files that define the stack together with its settings file, pushes the commit when the source has a remote, " +
 			"pulls the images, loads the dumps into the databases, starts the stack and waits for its first run. " + stackImportRights +
-			"If a step fails or you interrupt it, qhost takes everything back that the import made, with the images it pulled, and reverts its commit with another one. " +
+			"If a step before that fails or you interrupt it, qhost takes everything back that the import made, with the images it pulled, and reverts its commit with another one. " +
 			"The source, its other stacks, the archive and the old host stay as they are."
 	}
 	b.WriteString("Import the stack of the archive " + r.File + " into the new folder " + r.Folder + ", which becomes a local source without a remote with the stack at its root. " +
 		"qhost opens the archive with its passphrase, unpacks it into a private folder and checks that it is the file you saw the preview of. " +
 		"Then it copies the files with their owners as numbers and modes, sets secrets.env and the settings of the stack, creates the named volumes and fills them, " +
 		"commits the files that define the stack, pulls the images, loads the dumps into the databases, starts the stack and waits for its first run. " + stackImportRights +
-		"If a step fails or you interrupt it, qhost takes everything back that the import made, with the images it pulled. The archive and the old host stay as they are.")
+		"If a step before that fails or you interrupt it, qhost takes everything back that the import made, with the images it pulled. The archive and the old host stay as they are.")
 	return b.String()
 }

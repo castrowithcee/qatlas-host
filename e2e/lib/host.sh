@@ -151,6 +151,22 @@ release_publish() {
 	docker cp "${2:-${work:-}/releases/$1}" "${prefix:-}-releases:/srv/releases/$1" || fail "cannot publish the test release $1"
 }
 
+# use_backup_image has the deploy service of $host, once it is set up, back up with the local helper image, which
+# load_backup_helper brings. The default image is not reachable there. A drop-in, which an update keeps, names it. It
+# also shortens the waits of the container monitor with the hidden flags (the product values are 30 s reading, unhealthy
+# after 1 min, repair after 1, 5 and 15 min), so the heal scenarios wait seconds, not minutes. Every wait stays at least
+# three readings, and a container needs about 120 s to turn unhealthy again after a restart (observe-demo). --run-gap
+# shortens the wait between two runs (product: at least 10 s, at most 15 min on a busy host), since the load of the
+# shared test machine says nothing about the simulated host.
+use_backup_image() {
+	docker exec "${host:-}" docker image inspect "${backup_image:-}" >/dev/null || fail "the host lacks the backup helper image ${backup_image:-}"
+	docker exec "${host:-}" sh -ec '
+		install -d /etc/systemd/system/qhost-deploy.service.d
+		printf "[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --backup-image '"${backup_image:-}"' --monitor-interval 5s --unhealthy-after 15s --repair-delays 15s,45s,150s --run-gap 2s,20s\n" >/etc/systemd/system/qhost-deploy.service.d/e2e.conf
+		systemctl daemon-reload' || fail 'cannot write the drop-in'
+	docker exec "${host:-}" systemctl restart qhost-deploy || fail 'cannot restart the deploy service'
+}
+
 # setup_service installs qhost from the fake release, checks the host service the installer started and the state
 # without a deploy service, then sets the deploy service up the way an administrator does. With the argument
 # default-backup-image the deploy service keeps the unit as installed and backs up with its default helper image;
@@ -225,19 +241,7 @@ setup_service() {
 	if docker exec "${host:-}" test -e /usr/local/lib/systemd/system/qhost-deploy.service; then fail 'a refused setup installed the unit'; fi
 	out=$(as_admin 'sudo qhost --output json deploy-service setup --confirm --yes 2>&1') || fail "the setup failed: $out"
 	printf '%s' "$out" | grep -q '"changed": *true' || fail "the first setup did not report a change: $out"
-	# The backup helper image is a local one, so a drop-in (which an update keeps) names it. It also shortens the
-	# waits of the container monitor with the hidden flags (the product values are 30 s reading, unhealthy after
-	# 1 min, repair after 1, 5 and 15 min), so the heal scenarios wait seconds, not minutes. Every wait stays at
-	# least three readings, and a container needs about 120 s to turn unhealthy again after a restart (observe-demo).
-	# --run-gap shortens the wait between two runs (product: at least 10 s, at most 15 min on a busy host), since
-	# the load of the shared test machine says nothing about the simulated host.
-	if [ "${1:-}" != default-backup-image ]; then
-		docker exec "${host:-}" sh -ec '
-			install -d /etc/systemd/system/qhost-deploy.service.d
-			printf "[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --backup-image '"${backup_image:-}"' --monitor-interval 5s --unhealthy-after 15s --repair-delays 15s,45s,150s --run-gap 2s,20s\n" >/etc/systemd/system/qhost-deploy.service.d/e2e.conf
-			systemctl daemon-reload' || fail 'cannot write the drop-in'
-		docker exec "${host:-}" systemctl restart qhost-deploy || fail 'cannot restart the deploy service'
-	fi
+	[ "${1:-}" = default-backup-image ] || use_backup_image
 	wait_for 'the deploy service channel' 20 docker exec "${host:-}" sh -c 'ls /run/qhost-deploy | grep -q sock'
 	wait_for 'the deploy service to answer' 20 qd status
 	out=$(as_admin 'sudo qhost --output json deploy-service setup --confirm --yes 2>&1') || fail "the repeated setup failed: $out"

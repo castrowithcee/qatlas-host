@@ -18,17 +18,38 @@ type HostPort struct {
 	Protocol string
 }
 
+// HostBinding is an entry of ports that takes ports of the host: its service and its address, empty for every address.
+// Profiled says that the service has profiles and .env turns none on, so that it does not start.
+type HostBinding struct {
+	HostPort
+	Service, IP string
+	Profiled    bool
+}
+
 // PublishedHostPorts lists the ports of the host the compose files of s publish on an address that is not a
-// loopback one, sorted, with udp, ranges and the variables of .env resolved. complete is false when an entry or a
-// file cannot be read, such as one with a variable without a value, or comes from a file that include or extends names: s may then publish any port.
+// loopback one, sorted; complete is that of HostBindings.
 func PublishedHostPorts(s Stack) (ports []HostPort, complete bool) {
+	bindings, complete := HostBindings(s)
+	for _, b := range bindings {
+		if !b.Loopback() && !slices.Contains(ports, b.HostPort) {
+			ports = append(ports, b.HostPort)
+		}
+	}
+	return ports, complete
+}
+
+// HostBindings lists the entries of ports of the compose files of s that name a port of the host, sorted, with udp,
+// ranges and the variables of .env resolved. complete is false when an entry or a file cannot be read, such as one with
+// a variable without a value, or comes from a file that include or extends names: s may then publish any port.
+func HostBindings(s Stack) (out []HostBinding, complete bool) {
 	complete = s.Err == nil && s.EnvErr == nil
 	for _, f := range s.ComposeFiles {
 		var doc struct {
 			Include  any `yaml:"include"`
 			Services map[string]struct {
-				Extends any   `yaml:"extends"`
-				Ports   []any `yaml:"ports"`
+				Extends  any   `yaml:"extends"`
+				Profiles any   `yaml:"profiles"`
+				Ports    []any `yaml:"ports"`
 			} `yaml:"services"`
 		}
 		data, err := readBounded(s.Dir, f)
@@ -37,42 +58,43 @@ func PublishedHostPorts(s Stack) (ports []HostPort, complete bool) {
 			continue
 		}
 		complete = complete && doc.Include == nil
-		for _, svc := range doc.Services {
+		for name, svc := range doc.Services {
 			complete = complete && svc.Extends == nil
 			for _, e := range svc.Ports {
-				p, published, ok := hostPortOf(e, s.Env)
+				b, published, ok := hostPortOf(e, s.Env)
+				b.Service, b.Profiled = name, svc.Profiles != nil && s.Env["COMPOSE_PROFILES"] == ""
 				switch {
 				case !ok:
 					complete = false
-				case published && !slices.Contains(ports, p):
-					ports = append(ports, p)
+				case published && !slices.Contains(out, b):
+					out = append(out, b)
 				}
 			}
 		}
 	}
-	slices.SortFunc(ports, func(a, b HostPort) int {
-		return cmp.Or(cmp.Compare(a.From, b.From), cmp.Compare(a.To, b.To), cmp.Compare(a.Protocol, b.Protocol))
+	slices.SortFunc(out, func(a, b HostBinding) int {
+		return cmp.Or(cmp.Compare(a.From, b.From), cmp.Compare(a.To, b.To), cmp.Compare(a.Protocol, b.Protocol), cmp.Compare(a.Service, b.Service), cmp.Compare(a.IP, b.IP))
 	})
-	return ports, complete
+	return out, complete
 }
 
 // hostPortOf reads one entry of ports in the short or long syntax. published is false for an entry that names no
-// port of the host or binds a loopback address; ok is false for one that cannot be read.
-func hostPortOf(v any, env map[string]string) (p HostPort, published, ok bool) {
-	var ip, host, proto string
+// port of the host; ok is false for one that cannot be read.
+func hostPortOf(v any, env map[string]string) (b HostBinding, published, ok bool) {
+	var host, proto string
 	switch t := v.(type) {
 	case int:
-		return p, false, true
+		return b, false, true
 	case string:
-		ip, host, proto, ok = shortPort(t, env)
+		b.IP, host, proto, ok = shortPort(t, env)
 	case map[string]any:
-		ip, host, proto, ok = longPort(t, env)
+		b.IP, host, proto, ok = longPort(t, env)
 	}
-	if !ok || host == "" || isLoopback(ip) {
-		return p, false, ok
+	if !ok || host == "" {
+		return b, false, ok
 	}
-	p, ok = portRange(host, proto)
-	return p, ok, ok
+	b.HostPort, ok = portRange(host, proto)
+	return b, ok, ok
 }
 
 // shortPort splits "[ip:]host:container[/protocol]"; host is empty without one.
@@ -114,3 +136,6 @@ func portRange(host, proto string) (HostPort, bool) {
 	ok := errA == nil && errB == nil && a >= 1 && a <= b && b <= 65535 && (proto == "tcp" || proto == "udp")
 	return HostPort{From: a, To: b, Protocol: proto}, ok
 }
+
+// Loopback tells whether the ports are bound to a loopback address, which only the host itself reaches.
+func (b HostBinding) Loopback() bool { return isLoopback(b.IP) }

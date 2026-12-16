@@ -150,7 +150,8 @@ Example:
 - The import makes the folder /srv/<stack> (or --folder) as a source of its own, copies the data, fills the volumes, loads the dumps, starts the stack and waits for its first run.
 - --into <id|folder> puts the stack into a source that exists instead: one commit with its folder and settings, pushed when the source has a remote. If the import fails, another commit reverts it.
 - If a step fails or you press Ctrl-C, everything it made is taken back; the archive never changes.
-- Routes, ports, webhooks, grants and registry logins are not set up. ACLs and extended attributes do not move.
+- Once the stack runs, the import adds its routes and opens its ports as the preview lists them; what is a conflict or fails is named with the command and does not take the import back.
+- Webhooks, grants and registry logins are not set up. ACLs and extended attributes do not move.
 - --enable-deploy sets up a missing deploy service first. Without --confirm nothing is imported (exit code 2). An agent cannot run it.
 
 Example:

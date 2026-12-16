@@ -47,7 +47,7 @@ func (h Host) Add(res control.StackMoveCheckResult) control.StackMoveCheckResult
 	} else {
 		for _, r := range l.Routes {
 			if r.Target.Kind == routes.KindStack && r.Target.Stack == res.Stack {
-				res.Routes = append(res.Routes, control.StackMoveRoute{Domain: r.Domain, Service: r.Target.Service})
+				res.Routes = append(res.Routes, control.StackMoveRoute{Domain: r.Domain, Service: r.Target.Service, Port: r.Target.Port, Cert: r.Cert})
 			}
 		}
 	}

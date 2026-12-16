@@ -30,11 +30,11 @@ const (
 	BlockFolderThere = "folder-exists"
 	BlockVolumeName  = "volume-name"
 	BlockSpace       = "space"
+	BlockPortTaken   = "port-taken"
 )
 
 // Preview is what an import would do on this host, for a person to decide on. Everything in it comes from the archive
-// and is printable; it never holds the value of a secret. Routes and Ports are those of the old host: the import sets
-// none of them up.
+// and is printable; it never holds the value of a secret.
 type Preview struct {
 	File   string `json:"file"`
 	SHA256 string `json:"sha256"`
@@ -62,8 +62,9 @@ type Preview struct {
 	Omitted       []string             `json:"omitted"`
 	Warnings      []stackarchive.Issue `json:"warnings"`
 	OldNotChecked []stackarchive.Issue `json:"old_not_checked"`
-	Routes        []stackarchive.Route `json:"routes"`
-	Ports         []stackarchive.Port  `json:"ports"`
+	// Routes and Ports are those of the old host, with what the import does with each.
+	Routes []Route `json:"routes"`
+	Ports  []Port  `json:"ports"`
 
 	// Mounts, Rights and OutsideFiles are what the containers get of this host besides their own folder.
 	Mounts       []stacks.HostMount `json:"mounts"`
@@ -85,6 +86,9 @@ type Preview struct {
 	secretKeys []string
 	// composeVolumes are the Docker names of the volumes of the compose files.
 	composeVolumes []string
+	// services are those of the compose files, bindings the ports of the host they publish.
+	services []string
+	bindings []stacks.HostBinding
 }
 
 // Dump is a dump of the archive. Load says it is loaded into the database of its service; Reason says why not.
@@ -191,7 +195,7 @@ func preview(m stackarchive.Manifest, d *definitions, o Options) Preview {
 		folder = path.Join(o.Into, m.Stack)
 	}
 	p := Preview{Folder: folder, Into: control.StackImportSourceInfo{Path: o.Into}, Stack: m.Stack, Created: m.Created, Version: m.Version, Commit: m.Commit, Architecture: m.Architecture, Stopped: m.Stopped,
-		Folders: m.Folders, Volumes: m.Volumes, Omitted: m.Omitted, Warnings: m.Warnings, OldNotChecked: m.NotChecked, Routes: m.Routes, Ports: m.Ports, Versioned: m.Versioned}
+		Folders: m.Folders, Volumes: m.Volumes, Omitted: m.Omitted, Warnings: m.Warnings, OldNotChecked: m.NotChecked, Versioned: m.Versioned}
 	for _, n := range d.sizes {
 		p.Bytes += n
 	}
@@ -216,6 +220,7 @@ func preview(m stackarchive.Manifest, d *definitions, o Options) Preview {
 	if st, ok := p.stack(d, m.Stack); ok {
 		p.scan(st, d, folder)
 	}
+	p.oldHost(m)
 	return p
 }
 
@@ -335,6 +340,7 @@ func (p *Preview) scan(st stacks.Stack, d *definitions, folder string) {
 	}
 	p.volumes(s)
 	p.commands(st, d)
+	p.hostPorts(st, d)
 }
 
 // volumes holds the volumes of the archive against those of the compose files: data in a volume of another name would
