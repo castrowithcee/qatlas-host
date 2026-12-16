@@ -196,12 +196,13 @@ func TestTimerStartsAtThePlaceAndCatchesUpAMissedRun(t *testing.T) {
 
 // resticUnitHashes are the SHA-256 of the units for restic as the release before the choice of the tool wrote them,
 // for the settings of TestTheUnitsForResticStayByteForByteAsBefore: a target with restic keeps its units unchanged.
-// A change of the step that copies the databases changes all four service hashes, not the check hashes.
+// A change of the step that copies the databases changes all four service hashes, not the check hashes. Both
+// are of units that keep to the snapshots of their own host.
 var resticUnitHashes = map[string][2]string{
-	"local": {"813eb9a5a65e28b87c181142165c1bda14e3c5ae838225b3c1579e6fb0028a52", "e8acba899d99d2bb249b1d26e9afc45cdf5a15dd6a45a21f5aad3ec4c08e663d"},
-	"sftp":  {"307336fe09e45fd6420e2cfa578e808d81c5e6a991e8618d5f2613976563f5d5", "205a134e92b0428457e832f91bd5bb06cfae7cae59daafcb43829f26d0295cab"},
-	"s3":    {"2842520b55652328a5f78ca320ffc42d69c05d1aff2c63e4204c6732d9f3415a", "6a8567bf9a09d933018a10ab8a15730fb74423b2a29625b565684ee8af994fbc"},
-	"rest":  {"ea2b7a9d0b034fbf83eeea4076ce9de3917c6046fa9583db9c409b30f39469ec", "007705793dc4204d056fecca503e3c1b0f4d643425f9b4238bec94c21e914862"},
+	"local": {"137c9bfa2a5848269133fcc64f0e46a977091998f68035fbb7dfe220a6c0ff27", "eeaad86ff0df4a921fce0562edc516dba1c059998deba8a1938e7b681f99488d"},
+	"sftp":  {"6a772239cbb350e6bb8a7f48de2adfb78a071bf64d145a4f74c07a0c7eb27cf1", "3af6ce48aeed7a13e986f9ee7e74900e6f64fdfdf0df38f62aaf768a56a0ed5f"},
+	"s3":    {"5d777bb6c5f215abf17e5f22c94804dc87d3f40a6992b616a9f66bbe10ba96d2", "d552612870c27940dbdfe9ccd480cff71f81bf2cbded6ea39caed6ade419d425"},
+	"rest":  {"6ba5f1b7ebdb3d5f4ec76f1d3beb733c354d81bf59453350ca45e0464085327b", "10936d0d4c86e20d8d80ea0143eab4d8f529a39a1d6a10d50304ee3ba8043a56"},
 }
 
 func TestTheUnitsForResticStayByteForByteAsBefore(t *testing.T) {

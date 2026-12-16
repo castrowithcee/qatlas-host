@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -27,6 +28,14 @@ const stackImportLong = "import runs the action stack.import as root and sets up
 	"another host. The stack gets a folder of its own, /srv/<stack> or the one of --folder, which the import makes: a local\n" +
 	"source without a remote with the stack at its root, also when it was one of several stacks before. Give the folder\n" +
 	"the name of the stack unless its compose files or .env set one, or the stack does not find its volumes.\n" +
+	"With --into the stack joins a source of the system engine that exists, named by its id or folder, as a new folder with\n" +
+	"the name of the stack. The folder and the settings file get one commit, named after you, which is pushed when the\n" +
+	"source has a remote; the preview says so. The files that were versioned on the old host are versioned again, but not\n" +
+	"data, secrets.env or the file of a secret. The blocks of 'qhost source move' apply as well: the source is one root\n" +
+	"stack or cannot be read, the folder or the settings file is there already, the name is taken or would change, .env\n" +
+	"holds secret-like keys and the source has a remote, an absolute path into the old folder. A stack that was the whole\n" +
+	"folder of its source can only be imported as a source of its own. The import also stops before it makes anything when\n" +
+	"the remote cannot be fetched, a merge is open in the source, or its .gitignore leaves the stack out.\n" +
 	"The passphrase of the archive is asked at the terminal without showing it; --passphrase-stdin reads it from standard\n" +
 	"input. It is in no argument, journal or log.\n" +
 	"The command first reads the whole archive and shows a preview; nothing of the data is written to disk for it. Anyone\n" +
@@ -46,16 +55,19 @@ const stackImportLong = "import runs the action stack.import as root and sets up
 	"output of a backup command is not loaded. Routes, ports, webhooks, grants, registry logins and external networks and\n" +
 	"volumes are not set up; a stack whose HTTP check needs a route counts as imported once it runs.\n" +
 	"If a step fails or you interrupt the import, it takes back everything it made, with the images it pulled, and says\n" +
-	"that nothing is left or names exactly what is and how to remove it. The archive and the old host never change.\n" +
+	"that nothing is left or names exactly what is and how to remove it. The archive and the old host never change. In a\n" +
+	"source of --into it reverts its commit with another one, pushed as well, and names both; the source, its other stacks\n" +
+	"and commits of others stay. When the remote refuses the push, there is no commit.\n" +
 	"After a kill -9 or a power cut half of the import can be left: run 'sudo qhost stack remove <stack>', then\n" +
 	"'sudo qhost source remove <folder>', delete the folder, and remove left volumes with 'docker volume rm'; the next\n" +
-	"import empties the private folder /var/lib/qhost-host/import.\n" +
+	"import empties the private folder /var/lib/qhost-host/import. After --into leave the source and its folder as they are,\n" +
+	"and delete the hidden folder .qhost-import in the source if it is there.\n" +
 	"The import needs Docker and the deploy service of the system engine. --enable-deploy sets the service up first when it\n" +
 	"is missing and turns the area deploy on; both stay when the import is taken back, and the conflicts with stacks and\n" +
 	"volumes are then checked right after that. An agent cannot run the import. See 'qhost help stack-move'."
 
 type stackImportFlags struct {
-	folder                  string
+	folder, into            string
 	enable, stdin, planOnly bool
 }
 
@@ -63,7 +75,7 @@ func newStackImportCommand(program *cobracli.Program, secrets *redact.Redactor) 
 	var gate *cobracli.Gate
 	var f stackImportFlags
 	cmd := &cobra.Command{
-		Use:   "import <file" + stackarchive.Suffix + "> [--folder <dir>] [--enable-deploy]",
+		Use:   "import <file" + stackarchive.Suffix + "> [--folder <dir> | --into <source>] [--enable-deploy]",
 		Short: "Set up a stack from an encrypted archive of another host, after a preview (needs root)",
 		Long:  stackImportLong,
 		Args: func(_ *cobra.Command, args []string) error {
@@ -77,6 +89,7 @@ func newStackImportCommand(program *cobracli.Program, secrets *redact.Redactor) 
 		},
 	}
 	cmd.Flags().StringVar(&f.folder, "folder", "", "folder the import makes for the stack; /srv/<stack> without it")
+	cmd.Flags().StringVar(&f.into, "into", "", "id or folder of a source of the system engine the stack joins as a new folder, instead of a source of its own")
 	cmd.Flags().BoolVar(&f.enable, "enable-deploy", false, "on a host without a deploy service: set it up first and turn the area deploy on, as part of the import")
 	cmd.Flags().BoolVar(&f.stdin, "passphrase-stdin", false, "read the passphrase of the archive from standard input")
 	cmd.Flags().BoolVar(&f.planOnly, "plan", false, "show the preview and change nothing")
@@ -95,6 +108,9 @@ func runStackImport(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 		return &cli.Failure{Code: output.CodePermission, Message: "a stack is imported by a person, who decides what the archive may do on this host",
 			NextStep: "Ask the person who runs the host to run 'sudo qhost stack import'."}
 	}
+	if err := f.resolveInto(c.Context()); err != nil {
+		return err
+	}
 	file, err := filepath.Abs(name)
 	if err != nil {
 		return err
@@ -105,7 +121,7 @@ func runStackImport(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 	}
 	secrets.Add(passphrase)
 	_, _ = fmt.Fprintln(c.ErrOrStderr(), "Reading and checking the archive ...")
-	p, err := readImportPreview(c.Context(), stackimport.Options{File: file, Passphrase: passphrase, Folder: f.folder})
+	p, err := readImportPreview(c.Context(), stackimport.Options{File: file, Passphrase: passphrase, Folder: f.folder, Into: f.into})
 	if err != nil {
 		return importUnreadable(err)
 	}
@@ -120,10 +136,7 @@ func runStackImport(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 		return &cli.Failure{Code: codeChangeRefused, Message: "the import needs the deploy service of the system engine, which does not answer; nothing was changed",
 			NextStep: "If it is not set up, run the command again with --enable-deploy, which sets it up first; else start it with 'sudo systemctl start " + serviceAccount + "'."}
 	}
-	action := []string{hostchange.ActionStackImport, p.File, p.Folder, p.SHA256}
-	if f.enable {
-		action = append(action, hostchange.StackImportEnableDeploy)
-	}
+	action := importAction(p, f.enable)
 	if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
 		return applyChange(c, program, secrets, action, 0, unconfirmed)
 	}
@@ -134,9 +147,21 @@ func runStackImport(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 	return gate.Run(cobracli.Request{Question: "Import the stack " + p.Stack + " and let it do on this host what the preview lists?", Changes: true}, func() error {
 		return applyChangeTo(c, program, secrets, action, 0, nil,
 			changeRun{live: c.ErrOrStderr(), secret: input, fields: func() []output.Field {
-				return []output.Field{{Name: "stack", Value: p.Stack}, {Name: "folder", Value: p.Folder}}
+				return []output.Field{{Name: "stack", Value: p.Stack}, {Name: "folder", Value: p.Folder}, {Name: "source", Value: cmp.Or(p.Into.Path, p.Folder)}}
 			}})
 	})
+}
+
+// importAction is the action that carries out the import of the preview.
+func importAction(p stackimport.Preview, enable bool) []string {
+	action := []string{hostchange.ActionStackImport, p.File, p.Folder, p.SHA256}
+	switch {
+	case p.Into.Path != "":
+		return append(action, hostchange.StackImportInto+p.Into.Path)
+	case enable:
+		return append(action, hostchange.StackImportEnableDeploy)
+	}
+	return action
 }
 
 func importUnreadable(err error) error {
@@ -189,7 +214,13 @@ func showImportPlan(c *cobra.Command, program *cobracli.Program, p stackimport.P
 var _ tui.StackImportBackend = (*engineBackend)(nil)
 
 // StackImportPreview is the preview of 'qhost stack import' for the user of the interface, who needs the right to read
-// the file. An empty folder is /srv/<stack>. The import itself is the action stack.import.
-func (b *engineBackend) StackImportPreview(ctx context.Context, file, passphrase, folder string) (stackimport.Preview, error) {
-	return previewImport(ctx, stackimport.Options{File: file, Passphrase: passphrase, Folder: folder})
+// the file. An empty folder is /srv/<stack>; into, when set, is the id or the folder of the source the stack joins, and
+// folder must be empty then. The import itself is the action stack.import.
+func (b *engineBackend) StackImportPreview(ctx context.Context, file, passphrase, folder, into string) (p stackimport.Preview, err error) {
+	if into != "" {
+		if into, err = importSource(ctx, into); err != nil {
+			return p, err
+		}
+	}
+	return previewImport(ctx, stackimport.Options{File: file, Passphrase: passphrase, Folder: folder, Into: into})
 }

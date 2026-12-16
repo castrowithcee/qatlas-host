@@ -9,6 +9,10 @@
 # succeeds: the database has the row, the data folder its file with the numeric owner, the volume its file, secrets.env
 # and the settings are the same, the first commit lacks the secret, and the run succeeded. A second import of the same
 # archive is refused and leaves the stack running. No journal or log of the second host holds the passphrase.
+# Then the stack is removed there and the same archive goes into a local source that exists and has a stack of its own:
+# with the port taken the import fails at its first run and its commit is reverted, the working copy is clean and nothing
+# of the stack is left; with the port free it succeeds with the same data in exactly one new commit, which holds the
+# folder and the settings and no secret. The other stack of the source runs on without a restart through both.
 # Needs install: the deploy service of the first host and the test release the second host installs.
 # Leaves the first host as before and removes the second one. Debian only, as the second host is not prepared for others.
 # Sourced by run.sh; defines only functions and constants.
@@ -18,6 +22,9 @@ sm_source=/srv/e2e-move-source
 sm_folder=/srv/$sm_stack
 sm_dropin=/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf
 sm_port=18090
+# The source of the second host that exists before the import, with the stack $sm_other.
+sm_target=/srv/e2e-move-target
+sm_other=move-other
 
 # sm_sql runs the SQL statement $1 in the database of the stack on $host and prints the plain result.
 sm_sql() {
@@ -123,6 +130,92 @@ EOF
 	docker exec "$host" sh -ec "printf 'kept in a volume\n' >/var/lib/docker/volumes/${sm_stack}_state/_data/state.txt" || fail 'cannot write into the volume'
 }
 
+# sm_take_port and sm_free_port occupy and free the port of the stack on $host.
+sm_take_port() {
+	docker exec "$host" docker run -d --name e2e-port -p "$sm_port:8080" "registry.$domain/demo/app:1.0.0" >/dev/null || fail 'cannot take the port'
+}
+sm_free_port() { docker exec "$host" docker rm -f e2e-port >/dev/null; }
+
+# sm_git runs git in the target source on $host.
+sm_git() { docker exec "$host" git -c safe.directory='*' -C "$sm_target" "$@"; }
+
+# sm_other_state prints the container of the other stack with its start, which any restart changes.
+sm_other_state() {
+	docker exec "$host" sh -c "docker inspect -f '{{.Id}} {{.State.Running}} {{.State.StartedAt}} {{.RestartCount}}' \$(docker ps -aq --filter label=com.docker.compose.project=$sm_other)"
+}
+
+# sm_data fails unless the stack in the folder $1 has the data, the secret and the owners of the first host.
+sm_data() {
+	[ "$(sm_sql 'select note from e2e_move')" = "$sm_row" ] || fail 'the database of the second host lacks the row'
+	[ "$(docker exec "$host" cat "$1/data/note.txt")" = 'the data of the app' ] || fail 'the data folder lacks its file'
+	[ "$(docker exec "$host" stat -c %u:%g:%a "$1/data/note.txt")" = 12345:12346:640 ] || fail "the file has another owner or mode: $(docker exec "$host" stat -c %u:%g:%a "$1/data/note.txt")"
+	[ "$(docker exec "$host" cat "/var/lib/docker/volumes/${sm_stack}_state/_data/state.txt")" = 'kept in a volume' ] || fail 'the volume lacks its file'
+	[ "$(docker exec "$host" cat "$1/secrets.env")" = "PG_PASSWORD=$sm_secret" ] || fail 'secrets.env is another one'
+	[ "$(docker exec "$host" stat -c %U:%a "$1/secrets.env")" = root:600 ] || fail 'secrets.env is not 0600 of root'
+	[ "$(docker exec "$host" stat -c %U:%a "$1")" = root:755 ] || fail 'the folder of the stack is not 0755 of root'
+	docker exec "$host" curl -sf --max-time 5 -o /dev/null "http://127.0.0.1:$sm_port/" || fail 'the app does not answer on its port'
+}
+
+# sm_make_target removes the imported stack with its source from the second host and makes the target source with the
+# other stack, which needs no port.
+sm_make_target() {
+	out=$(qd stack remove "$sm_stack" --confirm-stack "$sm_stack") || fail "stack remove of $sm_stack failed: $out"
+	out=$(qd source remove "$sm_folder" --yes) || fail "source remove of $sm_folder failed: $out"
+	docker exec "$host" rm -rf "$sm_folder"
+	docker exec "$host" docker image rm "$test_postgres_image" >/dev/null || fail 'cannot remove the image of the database'
+	docker exec "$host" mkdir -p "$sm_target/$sm_other" || fail 'cannot create the target source'
+	printf 'services:\n  app:\n    image: registry.%s/demo/app:1.0.0\n    restart: unless-stopped\n    environment:\n      DEMO_NAME: %s\n      DEMO_VERSION: 1.0.0\n' "$domain" "$sm_other" |
+		docker exec -i "$host" sh -ec "cat >'$sm_target/$sm_other/compose.yaml'"
+	docker exec "$host" sh -ec "cd '$sm_target' && git init -q -b main && git add -A && git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the $sm_other stack'" ||
+		fail 'cannot create the repository of the target source'
+	out=$(qd --output json source add "$sm_target" --yes) || fail "source add of $sm_target failed: $out"
+	wait_for 'the deploy service to answer' 30 qd status
+	wait_for "the first run of $sm_other" 120 stack_settled "$sm_other" succeeded
+}
+
+# sm_into imports the archive into the target source on the second host, first with the port taken.
+sm_into() {
+	step 'the stack leaves the second host, which gets a local source with another stack'
+	sm_make_target
+	sm_base=$(sm_git rev-parse HEAD)
+	sm_runs=$(sm_other_state)
+	out=$(sm_import "$sm_passphrase" --into "$sm_target" --plan) || fail "stack import --into --plan failed: $(sm_err)"
+	printf '%s' "$out" | jq -e --arg d "$sm_target" --arg s "$sm_stack" '.into.path == $d and .into.remote == false and .folder == $d + "/" + $s and .can_import' >/dev/null || fail "unexpected preview: $out"
+
+	step 'an import into that source whose port is taken is reverted and leaves the other stack running'
+	sm_take_port
+	if out=$(sm_import "$sm_passphrase" --into "$sm_target" --confirm --yes); then fail "an import without its port succeeded: $out"; fi
+	printf '%s %s' "$out" "$(sm_err)" | grep -q 'nothing is left' || fail "the failed import does not say that nothing is left: $out $(sm_err)"
+	printf '%s %s' "$out" "$(sm_err)" | grep -q "$(sm_git rev-parse HEAD)" || fail "the failed import does not name the commit that reverts it: $out $(sm_err)"
+	[ "$(sm_git rev-list --count "$sm_base..HEAD")" = 2 ] || fail "the failed import did not make a commit and its revert: $(sm_git log --oneline)"
+	sm_git log -1 --format=%s | grep -q "revert the import of stack $sm_stack" || fail "the last commit is no revert: $(sm_git log --oneline)"
+	[ "$(sm_git rev-parse 'HEAD^{tree}')" = "$(sm_git rev-parse "$sm_base^{tree}")" ] || fail 'the revert did not bring the source back'
+	[ -z "$(sm_git status --porcelain --untracked-files=all)" ] || fail "the source is not clean: $(sm_git status --porcelain)"
+	out=$(sm_objects)
+	[ -z "$out" ] || fail "the engine of the second host has parts of $sm_stack after the failed import into a source: $out"
+	for f in "$sm_target/$sm_stack" "$sm_target/.qhost-import" "$sm_target/.qhost-import-withdrawn" "$sm_target/.qatlas/qhost/$sm_stack.yaml" "/var/lib/qhost-deploy/restore/$sm_stack" \
+		"/var/lib/qhost-deploy/removals/$sm_stack.json" /var/lib/qhost-host/import; do
+		if docker exec "$host" test -e "$f"; then fail "the second host has $f after the failed import into a source"; fi
+	done
+	if docker exec "$host" docker image inspect "$test_postgres_image" >/dev/null 2>&1; then fail 'the failed import into a source left the image of the database'; fi
+	[ "$(sm_other_state)" = "$sm_runs" ] || fail "the other stack did not run on: $sm_runs, now $(sm_other_state)"
+	sm_free_port
+
+	step 'with the port free the stack joins the source in one commit and the other stack runs on'
+	sm_base=$(sm_git rev-parse HEAD)
+	out=$(sm_import "$sm_passphrase" --into "$sm_target" --confirm --yes) || fail "the import into a source failed: $out $(sm_err)"
+	stack_settled "$sm_stack" succeeded || fail "the first run did not succeed: $(qd status)"
+	sm_data "$sm_target/$sm_stack"
+	[ "$(sm_git rev-list --count "$sm_base..HEAD")" = 1 ] || fail "the import did not make exactly one commit: $(sm_git log --oneline)"
+	sm_git log -1 --format=%s | grep -q "Import stack $sm_stack by $admin" || fail "the commit does not name the person: $(sm_git log -1 --format=%s)"
+	out=$(sm_git show --format= --name-only HEAD | LC_ALL=C sort | tr '\n' ' ')
+	[ "$out" = ".qatlas/qhost/$sm_stack.yaml $sm_stack/.gitignore $sm_stack/compose.yaml " ] || fail "the commit holds other files: $out"
+	if sm_git log -p --all | grep -qF "$sm_secret"; then fail 'a commit of the source holds the secret'; fi
+	[ -z "$(sm_git status --porcelain --untracked-files=all)" ] || fail "the source is not clean: $(sm_git status --porcelain)"
+	if docker exec "$host" test -e "$sm_target/.qhost-import"; then fail 'the import left its hidden folder in the source'; fi
+	[ "$(sm_other_state)" = "$sm_runs" ] || fail "the other stack did not run on: $sm_runs, now $(sm_other_state)"
+}
+
 scenario_stack_move() {
 	sm_first=$host
 	sm_secret=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
@@ -166,29 +259,22 @@ scenario_stack_move() {
 	sm_nothing 'the refusals'
 
 	step 'an import whose port is taken fails at its first run and leaves nothing of the stack'
-	docker exec "$host" docker run -d --name e2e-port -p "$sm_port:8080" "registry.$domain/demo/app:1.0.0" >/dev/null || fail 'cannot take the port'
+	sm_take_port
 	if out=$(sm_import "$sm_passphrase" --enable-deploy --confirm --yes); then fail "an import without its port succeeded: $out"; fi
 	printf '%s %s' "$out" "$(sm_err)" | grep -q 'nothing is left' || fail "the failed import does not say that nothing is left: $out $(sm_err)"
 	sm_nothing 'the failed import'
 	docker exec "$host" docker image inspect "registry.$domain/demo/app:1.0.0" >/dev/null || fail 'the failed import removed an image that was there before'
 	[ "$(qd_stdout --output json source list | jq '[.. | strings | select(. == "'$sm_folder'")] | length')" = 0 ] || fail 'the failed import left its source'
-	docker exec "$host" docker rm -f e2e-port >/dev/null
+	sm_free_port
 
 	step 'with the port free the import sets up the stack with its data, its settings and its secret'
 	out=$(sm_import "$sm_passphrase" --confirm --yes) || fail "the import failed: $out $(sm_err)"
 	if printf '%s %s' "$out" "$(sm_err)" | grep -qF "$sm_passphrase"; then fail 'the import printed the passphrase'; fi
 	stack_settled "$sm_stack" succeeded || fail "the first run did not succeed: $(qd status)"
-	[ "$(sm_sql 'select note from e2e_move')" = "$sm_row" ] || fail 'the database of the second host lacks the row'
-	[ "$(docker exec "$host" cat "$sm_folder/data/note.txt")" = 'the data of the app' ] || fail 'the data folder lacks its file'
-	[ "$(docker exec "$host" stat -c %u:%g:%a "$sm_folder/data/note.txt")" = 12345:12346:640 ] || fail "the file has another owner or mode: $(docker exec "$host" stat -c %u:%g:%a "$sm_folder/data/note.txt")"
-	[ "$(docker exec "$host" cat "/var/lib/docker/volumes/${sm_stack}_state/_data/state.txt")" = 'kept in a volume' ] || fail 'the volume lacks its file'
-	[ "$(docker exec "$host" cat "$sm_folder/secrets.env")" = "PG_PASSWORD=$sm_secret" ] || fail 'secrets.env is another one'
-	[ "$(docker exec "$host" stat -c %U:%a "$sm_folder/secrets.env")" = root:600 ] || fail 'secrets.env is not 0600 of root'
-	[ "$(docker exec "$host" stat -c %U:%a "$sm_folder")" = root:755 ] || fail 'the folder of the stack is not 0755 of root'
+	sm_data "$sm_folder"
 	[ "$(docker exec "$host" cat "$sm_folder/.qatlas/qhost/$sm_stack.yaml")" = "$(docker exec "$sm_first" cat "$sm_source/.qatlas/qhost/$sm_stack.yaml")" ] || fail 'the settings are others'
 	out=$(docker exec "$host" git -c safe.directory='*' -C "$sm_folder" ls-files | sort | tr '\n' ' ')
 	[ "$out" = ".gitignore .qatlas/qhost/$sm_stack.yaml compose.yaml " ] || fail "the first commit holds other files: $out"
-	docker exec "$host" curl -sf --max-time 5 -o /dev/null "http://127.0.0.1:$sm_port/" || fail 'the app does not answer on its port'
 	for f in "/var/lib/qhost-deploy/restore/$sm_stack" /var/lib/qhost-host/import; do
 		if docker exec "$host" test -e "$f"; then fail "the import left $f"; fi
 	done
@@ -201,6 +287,8 @@ scenario_stack_move() {
 	if sm_import "$sm_passphrase" --confirm --yes >/dev/null; then fail 'the same stack was imported twice'; fi
 	[ "$(docker exec "$host" docker ps -q --filter "label=com.docker.compose.project=$sm_stack" | sort)" = "$sm_before" ] || fail 'the refused import changed the containers of the stack'
 	[ "$(sm_sql 'select note from e2e_move')" = "$sm_row" ] || fail 'the refused import changed the database'
+
+	sm_into
 
 	step 'the second host goes, and the first is as before'
 	trap - EXIT
@@ -219,5 +307,5 @@ scenario_stack_move() {
 	fi
 	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
 	restart_service
-	log "scenario: $sm_stack moved to a second host with its database, data, volumes, settings and secret; a failed import left nothing"
+	log "scenario: $sm_stack moved to a second host with its database, data, volumes, settings and secret; a failed import left nothing, also in a source that existed"
 }

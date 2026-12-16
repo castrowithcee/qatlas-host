@@ -21,7 +21,7 @@ func importText(p stackimport.Preview) string {
 			}
 		}
 	}
-	fmt.Fprintf(&b, "Import of the stack %s into %s\n", plainText(p.Stack), plainText(p.Folder))
+	fmt.Fprintf(&b, "Import of the stack %s into %s\n%s\n", plainText(p.Stack), plainText(p.Folder), importSourceText(p))
 	still := "it stood still meanwhile"
 	if !p.Stopped {
 		still = "it kept running meanwhile, so its files need not fit together"
@@ -43,10 +43,16 @@ func importText(p stackimport.Preview) string {
 		rights = []string{"nothing beyond a plain container was found"}
 	}
 	part("!! WHAT THE STACK MAY DO ON THIS HOST. Anyone can make an archive; read every line:", rights)
+	var notes []string
+	for _, n := range p.Notes {
+		notes = append(notes, importIssueText(n))
+	}
+	part("The source:", notes)
 	part("Images:", importImages(p))
 	part("Data:", importData(p))
 	part("Dumps:", importDumps(p))
-	var notes, unchecked []string
+	var unchecked []string
+	notes = nil
 	for _, w := range p.Warnings {
 		notes = append(notes, strings.TrimSuffix(w.Reason+": "+strings.Join(w.Items, ", "), ": "))
 	}
@@ -62,6 +68,20 @@ func importText(p stackimport.Preview) string {
 	part("Not checked, so the stack may do more than shown:", unchecked)
 	part("Routes and ports of the old host, not set up by the import:", importRoutes(p))
 	return b.String()
+}
+
+// importSourceText says what becomes of the folder, and that the import pushes when it does.
+func importSourceText(p stackimport.Preview) string {
+	switch into := p.Into; {
+	case into.Path == "":
+		return "The folder becomes a local source of its own without a remote."
+	case !p.HostChecked:
+		return "The folder joins the source " + plainText(into.Path) + "."
+	case into.Remote:
+		return "The folder joins the source " + plainText(into.Path) + " in one commit, which is pushed to " + plainText(into.URL) + "."
+	default:
+		return "The folder joins the source " + plainText(into.Path) + " in one commit. The source has no remote, so nothing is pushed."
+	}
 }
 
 func importRights(p stackimport.Preview) []string {

@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit  [Backups]  Überwachung   Software   Netzwerk   Deployment   Plattform                 
+   Ziele  (Regelmäßiges Backup)                                                                                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+     [ D ausschalten ] [ B jetzt sichern ] [ s Stack zurückholen ] [ F zurückholen ] [ b durchsuchen ] [ E einschalten ]
+╭─ Regelmäßiges Backup ──────────────────────────────────────────────────────────────────────────────── eingeschaltet ─╮
+│ Ziel: disk (restic)                                                                                                  │
+│ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                                                               │
+│ Letzter Lauf: gut beendet um 2026-03-04 01:00, Dauer 12m34s, gelesen 48.0 GiB, davon neue Daten 312.0 MiB            │
+│ Wöchentliche Prüfung: gut beendet um 2026-03-03 06:00, Dauer 1m35s. Sie las 5% der Daten und stellte 5 von 5         │
+│ zufälligen Dateien unversehrt wieder her.                                                                            │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+  Stände im Repository des Ziels disk, gelesen um 2026-03-04 12:00. Neu laden zeigt wieder die des regelmäßigen Backups.
+  Das Repository enthält auch Stände anderer Hosts: db. Jeder Host entfernt und prüft nur seine eigenen. Lass die Hosts 
+  zu verschiedenen Zeiten sichern, sonst kann einer das Backup eines anderen scheitern lassen.                          
+  STAND     HOST  ZEIT              GRÖßE    NEUE DATEN                                                                 
+  ─────────────────────────────────────────────────────                                                                 
+> 89abcdef  db    2026-03-03 01:00  4.0 KiB  512 B                                                                      
+  01234567  web   2026-03-02 01:00  -        -                                                                          
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+X exportieren  I Datei einspielen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                     ↑/↓ Auswählen

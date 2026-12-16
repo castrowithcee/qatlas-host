@@ -22,12 +22,17 @@ import (
 type backupExec struct {
 	calls []string
 	key   string
+	// snapshots is what the stand-in of the tool prints as the list of the snapshots.
+	snapshots string
 }
 
 func (e *backupExec) Run(_ context.Context, c hostchange.Command) ([]byte, error) {
 	e.calls = append(e.calls, c.Display())
 	if c.Argv[0] == "demo-decrypt" {
 		return []byte(e.key + "\n"), nil
+	}
+	if c.Argv[0] == "demo-snapshots" {
+		return []byte(e.snapshots + "\n"), nil
 	}
 	return nil, nil
 }
@@ -37,6 +42,18 @@ type backupCLIFixture struct {
 	input []byte
 	args  []string
 	key   string
+}
+
+// setUp is the plan of a stand-in that sets a target up with the program and keeps its arguments and input.
+func (f *backupCLIFixture) setUp(program string) func([]string, []byte) (hostchange.Plan, error) {
+	return func(args []string, secret []byte) (hostchange.Plan, error) {
+		if secret != nil && string(secret) != hostchange.DefaultPreviewSecret {
+			f.input = secret
+		}
+		f.args = args
+		return hostchange.Plan{Sentence: "Set up " + args[0] + ".", NotReversible: "demo",
+			Commands: []hostchange.Command{{Argv: []string{program, args[0]}}}}, nil
+	}
 }
 
 func inventedSecret(t *testing.T) string {
@@ -61,13 +78,11 @@ func newBackupCLIFixture(t *testing.T, answer func(key string) string, password 
 	f := &backupCLIFixture{exec: &backupExec{key: key}, key: key}
 	reg := hostchange.NewRegistry()
 	for _, d := range []hostchange.Definition{
-		{ID: hostchange.ActionBackupAddTarget, WantsSecret: true, Plan: func(args []string, secret []byte) (hostchange.Plan, error) {
-			if secret != nil && string(secret) != hostchange.DefaultPreviewSecret {
-				f.input = secret
-			}
-			f.args = args
-			return hostchange.Plan{Sentence: "Set up " + args[0] + ".", NotReversible: "demo",
-				Commands: []hostchange.Command{{Argv: []string{"demo-init", args[0]}}}}, nil
+		{ID: hostchange.ActionBackupAddTarget, WantsSecret: true, Plan: f.setUp("demo-init")},
+		{ID: hostchange.ActionBackupAttachTarget, WantsSecret: true, Plan: f.setUp("demo-open")},
+		{ID: hostchange.ActionBackupListSnapshots, Plan: func(args []string, _ []byte) (hostchange.Plan, error) {
+			return hostchange.Plan{Sentence: "List.", NotReversible: "demo", Live: true,
+				Commands: []hostchange.Command{{Argv: []string{"demo-snapshots", args[0]}}}}, nil
 		}},
 		{ID: hostchange.ActionBackupShowKey, Plan: func(args []string, _ []byte) (hostchange.Plan, error) {
 			return hostchange.Plan{Sentence: "Show the key.", NotReversible: "demo", Live: true,

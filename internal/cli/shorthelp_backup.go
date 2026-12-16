@@ -16,7 +16,7 @@ var backupShortHelp = map[string]string{
 Example:
   qhost backup target list`,
 
-	"backup target": `list reads the targets without sudo for an administrator in the group qhost. add, check, show-key, keep-keys and remove run as root.
+	"backup target": `list reads the targets without sudo for an administrator in the group qhost. add, check, snapshots, show-key, keep-keys and remove run as root.
 
 - Each change first shows the sentence and the exact commands and changes nothing without --confirm (exit code 2).
 - Each run is a journal entry and reaches the action log, never with the key or the access.
@@ -38,6 +38,7 @@ Example:
 - It shows a new key once; type its last group to confirm that you saved it, or nothing is set up.
 - It encrypts the key and the access, runs restic init and adds the target to the list.
 - The key is also encrypted for each control station that keeps the backup keys of this host; the sentence names them.
+- --existing uses a repository qhost made before, for example on a lost host: it asks for its key, opens it, creates nothing and lists its snapshots. The regular backup stays as it is.
 
 Example:
   sudo qhost backup target add disk local path=/srv/backup --confirm`,
@@ -48,6 +49,14 @@ Example:
 
 Example:
   sudo qhost backup target check offsite --confirm`,
+
+	"backup target snapshots": `snapshots opens the repository of a target with its key and lists the snapshots of every host that saves there, newest first.
+
+- It works for every target, also while the regular backup is off. It changes nothing. An agent cannot run it.
+- browse and restore take the IDs it lists.
+
+Example:
+  sudo qhost backup target snapshots offsite --confirm`,
 
 	"backup target show-key": `show-key decrypts the key of the backups of a target and shows it in the field key of the report.
 

@@ -29,7 +29,7 @@ func readActionSecret(id string, secrets *redact.Redactor) ([]byte, error) {
 		secrets.Add(in.Password)
 	}
 	var backup backuptarget.Input
-	if id == hostchange.ActionBackupAddTarget && json.Unmarshal(secret, &backup) == nil {
+	if (id == hostchange.ActionBackupAddTarget || id == hostchange.ActionBackupAttachTarget) && json.Unmarshal(secret, &backup) == nil {
 		for _, v := range backup.Secrets() {
 			secrets.Add(string(v))
 		}

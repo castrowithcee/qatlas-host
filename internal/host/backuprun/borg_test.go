@@ -27,10 +27,10 @@ func TestBorgServiceRunsTheSameStepsWithBorgAndItsOwnFolders(t *testing.T) {
 	}
 	for _, want := range []string{
 		`echo "R $$p"`, " borg create --json --exclude-caches --patterns-from /var/cache/qhost-backup/run/include ",
-		" '--exclude=sh:/home/*/.cache' ", " '::qhost-{now}'\n",
-		" forget /var/cache/qhost-backup/run/forget.out borg prune --glob-archives 'qhost-*' --keep-daily 7 --keep-weekly 4 --keep-monthly 12\n",
+		" '--exclude=sh:/home/*/.cache' ", " '::qhost-{hostname}-{now}'\n",
+		" borg-prune 7 4 12 borg\n",
 		" forget /var/cache/qhost-backup/run/compact.out borg compact\n",
-		" snapshots '" + strings.ReplaceAll(borgSnapshotFields, "$", "$$") + "' borg list --json --glob-archives 'qhost-*'\n",
+		" snapshots '" + strings.ReplaceAll(borgSnapshotFields, "$", "$$") + "' borg list --json --format '{hostname}' --glob-archives 'qhost-*'\n",
 		"# Written by qhost. The regular backup of the host: borg saves",
 	} {
 		if !strings.Contains(unit, want) {
@@ -103,7 +103,7 @@ func TestBorgCreateEndsWellWithWarningsAndFailsOnErrors(t *testing.T) {
 // borgList is what borg list --json prints for two archives, oldest first, in the local time of the host.
 const borgList = `{
     "archives": [
-        {"archive": "qhost-2026-12-01T03:00:00", "id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", "time": "2026-12-01T03:00:00.000000"},
+        {"archive": "qhost-2026-12-01T03:00:00", "hostname": "web", "id": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", "time": "2026-12-01T03:00:00.000000"},
         {"archive": "qhost-2026-12-02T03:00:00", "id": "89abcdef0123456789abcdef0123456789abcdef0123456789abcdef01234567", "time": "2026-12-02T03:00:00.000000"}
     ],
     "encryption": {"mode": "repokey"}
@@ -121,7 +121,7 @@ func TestTheListOfBorgIsSavedOnOneLineAndReadNewestFirst(t *testing.T) {
 	if err != nil || !ok || len(s.List) != 2 {
 		t.Fatalf("list %+v %v %v", s, ok, err)
 	}
-	if s.List[0].ID != "qhost-2026-12-02T03:00:00" || s.List[1].ID != "qhost-2026-12-01T03:00:00" || s.List[0].Summary != nil ||
+	if s.List[1].Host != "web" || s.List[0].ID != "qhost-2026-12-02T03:00:00" || s.List[1].ID != "qhost-2026-12-01T03:00:00" || s.List[0].Summary != nil ||
 		!s.List[1].Time.Equal(time.Date(2026, 12, 1, 3, 0, 0, 0, time.Local)) {
 		t.Errorf("snapshots %+v", s.List)
 	}
@@ -138,7 +138,7 @@ func borgCheckLayout(t *testing.T) (l layout, borg string, fake string) {
 	borg = filepath.Join(fake, "borg")
 	script := `#!/bin/sh
 case "$1" in
-list) if [ "$2" = --short ]; then cat "$FAKE/archives"; else [ "$4" = "::qhost-last" ] || exit 2; cat "$FAKE/ls"; fi ;;
+list) if [ "$2" = --glob-archives ]; then cat "$FAKE/archives"; else [ "$4" = "::qhost-last" ] || exit 2; cat "$FAKE/ls"; fi ;;
 extract) [ "$2" = "::qhost-last" ] || exit 2; [ ! -e "$FAKE/extract-fails" ] || { echo "Data integrity error" >&2; exit 2; }
   shift 2; for p in "$@"; do p=${p#pp:}; mkdir -p "$(dirname "$p")"; echo data > "$p"; done ;;
 esac
@@ -148,6 +148,17 @@ esac
 	}
 	t.Setenv("FAKE", fake)
 	return l, borg, fake
+}
+
+// shortHost is the name of this host as borg records it.
+func shortHost(t *testing.T) string {
+	t.Helper()
+	own, err := os.Hostname()
+	if err != nil {
+		t.Fatal(err)
+	}
+	own, _, _ = strings.Cut(own, ".")
+	return own
 }
 
 func runBorgCheckSteps(t *testing.T, l layout, borg, files string) error {
@@ -164,7 +175,7 @@ const borgListing = "d etc\n- etc/a.conf\n- etc/star*\nl etc/link\n- home/u/with
 
 func TestTheCheckOfBorgRestoresPlainFilesOfTheLastArchive(t *testing.T) {
 	l, borg, fake := borgCheckLayout(t)
-	writeFake(t, fake, "archives", "qhost-last\n")
+	writeFake(t, fake, "archives", shortHost(t)+" qhost-first\n"+shortHost(t)+" qhost-last\nother-host qhost-newer\n")
 	writeFake(t, fake, "ls", borgListing)
 	if err := runBorgCheckSteps(t, l, borg, "10"); err != nil {
 		t.Fatal(err)
@@ -186,7 +197,7 @@ func TestTheCheckOfBorgRestoresPlainFilesOfTheLastArchive(t *testing.T) {
 
 func TestTheCheckOfBorgWithoutAnArchiveOrWithAFailedExtract(t *testing.T) {
 	l, borg, fake := borgCheckLayout(t)
-	writeFake(t, fake, "archives", "")
+	writeFake(t, fake, "archives", "other-host qhost-last\n")
 	if err := runBorgCheckSteps(t, l, borg, "5"); err != nil {
 		t.Fatal(err)
 	}
@@ -195,7 +206,7 @@ func TestTheCheckOfBorgWithoutAnArchiveOrWithAFailedExtract(t *testing.T) {
 		t.Errorf("result %+v", r)
 	}
 	l, borg, fake = borgCheckLayout(t)
-	writeFake(t, fake, "archives", "qhost-last\n")
+	writeFake(t, fake, "archives", shortHost(t)+" qhost-last\n")
 	writeFake(t, fake, "ls", borgListing)
 	writeFake(t, fake, "extract-fails", "")
 	if err := runBorgCheckSteps(t, l, borg, "3"); err == nil {

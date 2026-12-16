@@ -22,8 +22,10 @@ const StackRemoveTimeout = time.Hour
 
 // StackRemovePlanArgs are the arguments of StackRemovePlanCommand. Imported says that the caller takes back an import
 // that did not finish: whatever lies in the folder and every volume of the Compose project came with it, so neither a
-// subfolder with a compose file of its own nor a configuration Compose cannot read blocks the removal. It counts only
-// until a run of the stack succeeded.
+// subfolder with a compose file of its own nor a configuration Compose cannot read blocks the removal. The commit is then
+// named as the revert of the import, the engine forgets the stack as if it never was there, and backups, grants and
+// settings of other stacks, which an import does not make, are left alone. It counts only until a run of the stack
+// succeeded.
 type StackRemovePlanArgs struct {
 	Stack    string `json:"stack"`
 	Imported bool   `json:"imported,omitempty"`

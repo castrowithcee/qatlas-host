@@ -138,8 +138,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actSkip: {onSetup},
 	// The pages of entries act in the full view of Monitoring > Logs only.
 	actLogsNext: {onLogs}, actLogsPrev: {onLogs},
-	// Checking a backup target and showing its key act on the Backups area only.
-	actBackupCheck: {onBackups}, actBackupShowKey: {onBackups}, actBackupKeepKeys: {onBackups},
+	// Checking a backup target, reading its snapshots and showing its key act on the Backups area only.
+	actBackupCheck: {onBackups}, actBackupSnapshots: {onBackups}, actBackupShowKey: {onBackups}, actBackupKeepKeys: {onBackups},
 	// Switching the regular backup on and off and running it act on its page only.
 	actBackupOn: {onBackupRegular}, actBackupOff: {onBackupRegular}, actBackupNow: {onBackupRegular}, actBackupAdopt: {onBackupRegular},
 	actBackupBrowse: {onBackupRegular}, actBackupRestore: {onBackupRegular}, actBackupRestoreStack: {onBackupRegular}, actBackupExport: {onBackupRegular}, actBackupImport: {onBackupRegular},

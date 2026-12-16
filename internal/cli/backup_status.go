@@ -45,7 +45,9 @@ func newBackupReadCommands(program *cobracli.Program, state *notRunning) []*cobr
 	snapshots := &cobra.Command{
 		Use:   "snapshots",
 		Short: "List the snapshots of the regular backup as its last run saw them (reads only)",
-		Long: "snapshots lists the snapshots of the regular backup, newest first, with their short ID, time, size and new data.\n" +
+		Long: "snapshots lists the snapshots of the regular backup, newest first, with their short ID, time, host, size and new data.\n" +
+			"The host differs from this one where other hosts save to the same repository; 'sudo qhost backup target snapshots' reads\n" +
+			"the list of any target now.\n" +
 			"The host service cannot open the repository, since only the backup unit decrypts its key: the unit lists the\n" +
 			"snapshots at the end of each run into " + backuprun.SnapshotsPath + ", so the list is as old as the last run, and a\n" +
 			"warning names why a run could not refresh it. Size is what the snapshot read, new data what it added to the\n" +
@@ -64,22 +66,26 @@ func newBackupReadCommands(program *cobracli.Program, state *notRunning) []*cobr
 			if res.SnapshotsMore > 0 {
 				_, _ = c.ErrOrStderr().Write([]byte("warning: the list is not complete, the oldest snapshots are left out\n"))
 			}
-			rows := []output.Row{}
-			for _, s := range res.Snapshots {
-				row := output.Row{"id": s.ID, "time": s.Time.UTC().Format(time.RFC3339), "size": "", "new_data": ""}
-				if s.Bytes > 0 {
-					row["size"], row["new_data"] = bytesText(uint64(s.Bytes)), bytesText(uint64(s.Added))
-				}
-				rows = append(rows, row)
-			}
-			return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{Columns: []string{"id", "time", "size", "new_data"}, Rows: rows})
+			return output.Encode(c.OutOrStdout(), program.Format(), snapshotRows(res.Snapshots))
 		},
 	}
 	return []*cobra.Command{status, snapshots}
 }
 
+func snapshotRows(list []control.HostBackupSnapshot) output.Collection {
+	rows := []output.Row{}
+	for _, s := range list {
+		row := output.Row{"id": s.ID, "time": s.Time.UTC().Format(time.RFC3339), "host": s.Host, "size": "", "new_data": ""}
+		if s.Bytes > 0 {
+			row["size"], row["new_data"] = bytesText(uint64(s.Bytes)), bytesText(uint64(s.Added))
+		}
+		rows = append(rows, row)
+	}
+	return output.Collection{Columns: []string{"id", "time", "host", "size", "new_data"}, Rows: rows}
+}
+
 var backupCheckHelp = "The weekly check of the backups reads a share of the repository's data with restic check, or with borg check\n" +
-	"checks all of it where the repository lies, and restores a few random files of the last snapshot into a private\n" +
+	"checks all of it where the repository lies, and restores a few random files of the last snapshot of this host into a private\n" +
 	"folder, compares them and deletes them. From the result it leaves in\n" +
 	"" + backuprun.CheckResultPath + " status shows check_result (none, ok, data-only when the repository held no snapshot\n" +
 	"to restore from yet, or failed), when the check ended, how long it took, check_data_percent (the share of the data it\n" +

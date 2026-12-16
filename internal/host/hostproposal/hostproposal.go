@@ -45,6 +45,8 @@ var notProposable = map[string]string{
 	hostchange.ActionFirewallTakeoverSetup: "taking the firewall over from another tool is decided by a person; it changes which firewall leads the host",
 	hostchange.ActionFirewallTakeoverOff:   "turning the other firewall off is decided by a person; a mistake there can cut off every remote login",
 	hostchange.ActionBackupAddTarget:       "a backup target is set up by a person, who saves its key and gives its access",
+	hostchange.ActionBackupAttachTarget:    "a backup target with an existing repository needs its key, which only a person gives",
+	hostchange.ActionBackupListSnapshots:   "listing the snapshots decrypts the key and access of the target, which only a person lets happen",
 	hostchange.ActionBackupShowKey:         "the key of the backups is shown to a person only",
 	hostchange.ActionBackupKeepKeys:        "encrypting the keys of the backups for control stations decrypts them, which only a person lets happen",
 	hostchange.ActionBackupCheckTarget:     "checking a backup target decrypts its key and access, which only a person lets happen",
