@@ -16,7 +16,8 @@ const agentHelp = "no questions; --yes answers the questions of every changing c
 
 // humanOnly are the changing command lines that a person runs at a terminal and that therefore take no --yes; the vault commands ask for a passphrase there.
 var humanOnly = map[string]bool{"proposal approve": true, "proposal reject": true, "proposal run": true, "host confirm": true,
-	"vault setup": true, "vault unlock": true, "vault strict": true, "vault passphrase": true, "vault recovery": true}
+	"vault setup": true, "vault unlock": true, "vault strict": true, "vault passphrase": true, "vault recovery": true,
+	"control backup-keys": true}
 
 // changingLines returns the command lines that have a tool entry of a class other than read.
 func changingLines() map[string]bool {

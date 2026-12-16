@@ -47,6 +47,8 @@ type backupState struct {
 	// page is the sub-tab shown; reg is the regular backup.
 	page backupPage
 	reg  regularBackup
+	// kept is the file of the kept backup keys, for the column of each target.
+	kept keptKeysState
 }
 
 // backupTargetsMsg carries a read of the list.
@@ -69,10 +71,11 @@ func (m *Model) readBackupTargets() tea.Cmd {
 	}
 	b.gen++
 	gen, src := b.gen, b.src
-	return func() tea.Msg {
+	read := func() tea.Msg {
 		st, err := src()
 		return backupTargetsMsg{gen: gen, st: st, err: err}
 	}
+	return tea.Batch(read, m.readKeptKeys(), m.readStations())
 }
 
 // applyTo takes a read of the list; a failed read keeps the list read before.
@@ -95,7 +98,7 @@ func (m *Model) backupList() *kittui.List {
 		return b.list
 	}
 	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColBkKind},
-		{Title: textColBkTool}, {Title: textColBkRepo, Flex: true}, {Title: textColBkLogin}}, Keys: listKeys(), Search: kittui.SearchNone,
+		{Title: textColBkTool}, {Title: textColBkRepo, Flex: true}, {Title: textColBkLogin}, {Title: textColBkKept, Optional: true}}, Keys: listKeys(), Search: kittui.SearchNone,
 		Empty: textBkEmpty}, m.keys, m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
@@ -135,7 +138,7 @@ func (m *Model) fillBackupTargets() {
 	for i, name := range names {
 		target := m.bk.st.Targets[name]
 		items[i] = kittui.ListItem{ID: kittui.ItemID(name), Cells: []string{kittui.Escape(name), t.Lookup(backupKindTexts[target.Kind]),
-			string(target.Program()), kittui.Escape(target.Repository()), t.Lookup(backupLoginText(target))}}
+			string(target.Program()), kittui.Escape(target.Repository()), t.Lookup(backupLoginText(target)), m.keptKeysCell(name)}}
 	}
 	if err := l.SetItems(items); err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
@@ -164,6 +167,7 @@ func (m *Model) backupTargetsView(width, height int) string {
 		head = append(head, m.line(detailMargin, kittui.StyleHint, t.Lookup(textBkReading), width))
 	}
 	head = append(head, "")
+	head = append(head, m.keptKeysHint(width)...)
 	head = head[:min(len(head), max(height-minListRows, 0))]
 	l := m.backupList()
 	if l == nil {
@@ -189,6 +193,7 @@ func (m *Model) backupTargetsKey(id kittui.ActionID) (tea.Cmd, bool) {
 
 func (m *Model) backupTargetsFooter(common, nav []kittui.Hint) []kittui.Hint {
 	own := []kittui.Hint{{Action: actAdd, Label: textKeyBkAdd, Priority: 3}}
+	own = append(own, m.keptKeysHints()...)
 	if _, _, ok := m.selectedBackupTarget(); ok {
 		own = append(own, kittui.Hint{Action: actBackupCheck, Label: textKeyBkCheck, Priority: 3},
 			kittui.Hint{Action: actBackupShowKey, Label: textKeyBkShowKey, Priority: 2},
@@ -199,6 +204,9 @@ func (m *Model) backupTargetsFooter(common, nav []kittui.Hint) []kittui.Hint {
 
 func (m *Model) backupTargetsBarActions() []kittui.BarAction {
 	out := []kittui.BarAction{barButton(actAdd, textKeyBkAdd)}
+	if m.keptKeysOpen() {
+		out = append(out, barButton(actBackupKeepKeys, textKeyBkKeepKeys))
+	}
 	if _, _, ok := m.selectedBackupTarget(); ok {
 		out = append(out, barButton(actBackupCheck, textKeyBkCheck), barButton(actBackupShowKey, textKeyBkShowKey),
 			kittui.BarAction{Action: actRemove, Label: textKeyRemove, Kind: kittui.ButtonDanger})
@@ -210,6 +218,10 @@ func (m *Model) backupTargetsBarActions() []kittui.BarAction {
 func (m *Model) backupTargetsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if id == actAdd {
 		return m.openForm(m.backupTargetForm()), true
+	}
+	if id == actBackupKeepKeys {
+		m.askBackupKeepKeys()
+		return nil, true
 	}
 	if id != actBackupCheck && id != actBackupShowKey && id != actRemove {
 		return nil, false

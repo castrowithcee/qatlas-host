@@ -38,7 +38,8 @@ type Recorder func(AuditEntry) error
 // Result is the report of an apply or an undo.
 type Result struct {
 	Entry Entry
-	// Warning is set when the change stands but the journal or the audit log could not be completed.
+	// Warning is set when the change stands but the journal or the audit log could not be completed, or its plan has a
+	// Notice.
 	Warning string
 }
 
@@ -271,7 +272,7 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 		problem = r.verify(ctx, j.plan, &e, scrub)
 	}
 	r.settle(ctx, j, &e, problem, failed, scrub)
-	res := Result{Entry: e}
+	res := Result{Entry: e, Warning: scrub(j.plan.notice(e))}
 	if err := r.Journal.Write(e); err != nil {
 		res.Warning = joinWarning(res.Warning, "the journal entry could not be completed: "+err.Error())
 	}
@@ -313,6 +314,14 @@ func (r *Runner) settle(ctx context.Context, j job, e *Entry, problem string, fa
 			e.Restored, e.Result = true, ResultRestored
 		}
 	}
+}
+
+// notice is the Notice of the plan for the entry e of a change that stands.
+func (p Plan) notice(e Entry) string {
+	if e.Result != ResultApplied || p.Notice == nil {
+		return ""
+	}
+	return p.Notice()
 }
 
 // verify runs the check of the plan and then orders taking the change back after its deadline. It returns the

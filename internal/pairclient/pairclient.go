@@ -7,6 +7,7 @@ package pairclient
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net"
@@ -32,23 +33,42 @@ const maxAnswer = 4 << 10
 // maxShown bounds the text of the other host that reaches a message.
 const maxShown = 200
 
-// Redeem pairs key, the permanent public key of this instance, with the host of tok and returns the id the host
-// registered it under. limit bounds the whole exchange. The error is a *control.Error: a failure before anything
+// Result is what the host answered to a pairing.
+type Result struct {
+	// ID is the id the host registered the station under.
+	ID string
+	// KeepsBackupKeys says that the host took the recipient and will encrypt its backup keys to it.
+	KeepsBackupKeys bool
+}
+
+// errFieldUnknown is the answer of a host of an earlier release to a recipient; it kept the invitation.
+var errFieldUnknown = errors.New("the host does not know the recipient of the backup keys")
+
+// Redeem pairs key, the permanent public key of this instance, with the host of tok. recipient is what the host shall
+// encrypt its backup keys to; a host of an earlier release refuses the request with it and is asked once more without
+// it. limit bounds the whole exchange. The error is a *control.Error: a failure before anything
 // was sent is certain, one after it (CodePairUnclear) leaves the other host possibly paired.
-func Redeem(ctx context.Context, tok pairtoken.Token, key ssh.PublicKey, limit time.Duration) (string, error) {
+func Redeem(ctx context.Context, tok pairtoken.Token, key ssh.PublicKey, recipient string, limit time.Duration) (Result, error) {
 	signer, err := ssh.ParsePrivateKey([]byte(tok.Key))
 	algs, known := HostKeyAlgorithms(tok.HostKeyType)
 	if err != nil || key.Type() != ssh.KeyAlgoED25519 || !known {
-		return "", control.NewError(control.CodeTokenInvalid, "the token holds a key or a host key type this program cannot use")
+		return Result{}, control.NewError(control.CodeTokenInvalid, "the token holds a key or a host key type this program cannot use")
 	}
 	ctx, cancel := context.WithTimeout(ctx, limit)
 	defer cancel()
-	client, err := connect(ctx, tok, signer, algs)
-	if err != nil {
-		return "", err
+	attempt := func(recipient string) (Result, error) {
+		client, err := connect(ctx, tok, signer, algs)
+		if err != nil {
+			return Result{}, err
+		}
+		defer func() { _ = client.Close() }()
+		return exchange(client, tok, key, recipient)
 	}
-	defer func() { _ = client.Close() }()
-	return exchange(client, tok, key)
+	res, err := attempt(recipient)
+	if errors.Is(err, errFieldUnknown) {
+		return attempt("")
+	}
+	return res, err
 }
 
 // HostKeyAlgorithms returns the one algorithm family the station accepts for the host key type of the token.
@@ -109,36 +129,38 @@ var errUnclear = control.NewError(control.CodePairUnclear,
 	"the key was sent, but no valid answer came back; the other host may be paired already")
 
 // exchange sends the request line and reads the one answer line.
-func exchange(client *ssh.Client, tok pairtoken.Token, key ssh.PublicKey) (string, error) {
-	line, err := json.Marshal(controlserve.PairRequest{V: control.Version, Key: strings.TrimSpace(string(ssh.MarshalAuthorizedKey(key)))})
+func exchange(client *ssh.Client, tok pairtoken.Token, key ssh.PublicKey, recipient string) (Result, error) {
+	line, err := json.Marshal(controlserve.PairRequest{V: control.Version, Key: strings.TrimSpace(string(ssh.MarshalAuthorizedKey(key))),
+		Escrow: recipient})
 	if err != nil {
-		return "", err
+		return Result{}, err
 	}
 	sess, err := client.NewSession()
 	if err != nil {
-		return "", unreachable("the host did not open a session")
+		return Result{}, unreachable("the host did not open a session")
 	}
 	defer func() { _ = sess.Close() }()
 	sess.Stdin = strings.NewReader(string(line) + "\n")
 	out, err := sess.StdoutPipe()
 	if err != nil {
-		return "", err
+		return Result{}, err
 	}
 	if err := sess.Shell(); err != nil {
-		return "", unreachable("the host did not start the pairing")
+		return Result{}, unreachable("the host did not start the pairing")
 	}
 	raw, err := io.ReadAll(io.LimitReader(out, maxAnswer+1))
 	if err != nil || len(raw) > maxAnswer {
-		return "", errUnclear
+		return Result{}, errUnclear
 	}
-	return parseAnswer(raw, tok.ID)
+	return parseAnswer(raw, tok.ID, recipient != "")
 }
 
 type answer struct {
 	V      int  `json:"v"`
 	OK     bool `json:"ok"`
 	Result *struct {
-		ID string `json:"id"`
+		ID     string `json:"id"`
+		Escrow bool   `json:"escrow"`
 	} `json:"result"`
 	Error *struct {
 		Code    string `json:"code"`
@@ -146,23 +168,28 @@ type answer struct {
 	} `json:"error"`
 }
 
-// parseAnswer reads exactly one line. Only a complete, well-formed answer decides; anything else is unclear.
-func parseAnswer(raw []byte, id string) (string, error) {
+// parseAnswer reads exactly one line. Only a complete, well-formed answer decides; anything else is unclear. asked
+// says that the request held a recipient.
+func parseAnswer(raw []byte, id string, asked bool) (Result, error) {
 	text, ok := strings.CutSuffix(string(raw), "\n")
 	var a answer
 	if !ok || strings.Contains(text, "\n") || control.DecodeStrict([]byte(text), &a) != nil || a.V != control.Version {
-		return "", errUnclear
+		return Result{}, errUnclear
 	}
 	switch {
-	case a.OK && a.Result != nil && a.Error == nil && a.Result.ID == id:
-		return id, nil
+	case a.OK && a.Result != nil && a.Error == nil && a.Result.ID == id && (asked || !a.Result.Escrow):
+		return Result{ID: id, KeepsBackupKeys: a.Result.Escrow}, nil
 	case !a.OK && a.Error != nil && a.Result == nil:
-		return "", refusal(a.Error.Code, a.Error.Message)
+		return Result{}, refusal(a.Error.Code, a.Error.Message, asked)
 	}
-	return "", errUnclear
+	return Result{}, errUnclear
 }
 
-func refusal(code, message string) error {
+// refusal is the error for a refusal of the host; asked is that of parseAnswer.
+func refusal(code, message string, asked bool) error {
+	if asked && code == control.CodeBadRequest {
+		return errFieldUnknown
+	}
 	if code == control.CodeNoInvitation {
 		return control.NewError(control.CodeNoInvitation,
 			"the host has no valid invitation for this token: it was used already, it expired or it was taken back")

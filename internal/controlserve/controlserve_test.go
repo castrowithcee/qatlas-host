@@ -69,7 +69,8 @@ func question(q string) string { return `{"v":1,"question":"` + q + `"}` + "\n" 
 func TestOnlyTheQuestionsOfTheListReachTheHostService(t *testing.T) {
 	h := &fakeHost{}
 	var input string
-	for _, q := range control.StationQuestions() {
+	allowed := append(control.StationQuestions(), control.StationBackupKeysCommand)
+	for _, q := range allowed {
 		input += question(q)
 	}
 	others := []string{"", "log.list", "host.record", "notify.add", "usage.stream", "stack.restart", "deploy", "no.such-question", "status;id"}
@@ -77,19 +78,19 @@ func TestOnlyTheQuestionsOfTheListReachTheHostService(t *testing.T) {
 		input += question(q)
 	}
 	answers := serve(t, h, input)
-	if len(answers) != len(control.StationQuestions())+len(others) {
+	if len(answers) != len(allowed)+len(others) {
 		t.Fatalf("answers = %+v", answers)
 	}
-	if strings.Join(h.asked, ",") != strings.Join(control.StationQuestions(), ",") {
+	if strings.Join(h.asked, ",") != strings.Join(allowed, ",") {
 		t.Fatalf("asked = %v", h.asked)
 	}
-	for i, q := range control.StationQuestions() {
+	for i, q := range allowed {
 		if a := answers[i]; !a.OK || a.V != control.Version || string(a.Result) != `{"asked":"`+q+`"}` {
 			t.Fatalf("answer to %s = %+v", q, a)
 		}
 	}
 	for i, q := range others {
-		if a := answers[len(control.StationQuestions())+i]; a.OK || a.Error == nil || a.Error.Code != control.CodeNotAllowed {
+		if a := answers[len(allowed)+i]; a.OK || a.Error == nil || a.Error.Code != control.CodeNotAllowed {
 			t.Fatalf("answer to %q = %+v", q, a)
 		}
 	}

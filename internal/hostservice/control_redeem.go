@@ -12,7 +12,7 @@ import (
 )
 
 // controlRedeem couples this host to the host that made the token, as a control station. It checks the form and the
-// end of the token with the clock of this host, makes the key of the instance on first use, connects, and keeps
+// end of the token with the clock of this host, makes the keys of the instance on first use, connects, and keeps
 // the pairing only after the other host registered the key. The token and the keys are never logged or kept; the
 // entry of the action log names the id of the station and the result.
 func (s *server) controlRedeem(c *call) (any, error) {
@@ -37,11 +37,15 @@ func (s *server) controlRedeem(c *call) (any, error) {
 	if err != nil {
 		return nil, s.redeemInternal("the key of this instance cannot be used", err)
 	}
+	escrow, err := pairings.LoadOrCreateEscrowKey(s.stateDir)
+	if err != nil {
+		return nil, s.redeemInternal("the key for the backup keys of other hosts cannot be used", err)
+	}
 	store, err := pairings.Open(s.stateDir)
 	if err != nil {
 		return nil, s.redeemInternal("the list of pairings cannot be used", err)
 	}
-	id, err := pairclient.Redeem(context.Background(), tok, signer.PublicKey(), pairclient.Limit)
+	paired, err := pairclient.Redeem(context.Background(), tok, signer.PublicKey(), escrow.Recipient(), pairclient.Limit)
 	if err != nil {
 		var ce *control.Error
 		if errors.As(err, &ce) {
@@ -50,12 +54,13 @@ func (s *server) controlRedeem(c *call) (any, error) {
 		return nil, s.redeemInternal("the pairing failed", err)
 	}
 	p := pairings.Pairing{Address: tok.Address, Port: tok.Port, HostKeyType: tok.HostKeyType, HostKeyFingerprint: tok.HostKeyFingerprint,
-		ID: id, Role: tok.Role, PairedAt: s.now().UTC(), KeyFingerprint: pairings.Fingerprint(signer)}
+		ID: paired.ID, Role: tok.Role, PairedAt: s.now().UTC(), KeyFingerprint: pairings.Fingerprint(signer)}
 	if err := store.Add(p); err != nil {
-		s.log.Error("the pairing stands on the other host but cannot be kept", "station", id, "error", err.Error())
+		s.log.Error("the pairing stands on the other host but cannot be kept", "station", paired.ID, "error", err.Error())
 		return nil, control.NewError(control.CodePairUnclear, "the other host registered this instance, but this host could not keep the pairing")
 	}
-	return control.RedeemResult{Address: p.Address, Port: p.Port, ID: id, Role: p.Role, KeyType: p.HostKeyType, Fingerprint: p.HostKeyFingerprint}, nil
+	return control.RedeemResult{Address: p.Address, Port: p.Port, ID: p.ID, Role: p.Role, KeyType: p.HostKeyType,
+		Fingerprint: p.HostKeyFingerprint, KeepsBackupKeys: paired.KeepsBackupKeys}, nil
 }
 
 // redeemInternal logs the cause and returns the fixed answer of an internal error.

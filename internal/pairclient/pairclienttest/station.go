@@ -16,6 +16,11 @@ const (
 	UsageAnswer  = `{"v":1,"ok":true,"result":{"cpu_percent":12.5,"cores":4,"memory":{"total_bytes":100,"used_bytes":40,"available_bytes":60}}}` + "\n"
 	// AlertsAnswer holds one entry, as a host with a kill in the last 24 hours answers.
 	AlertsAnswer = `{"v":1,"ok":true,"result":{"oom":[{"time":"2026-01-01T10:00:00Z","program":"demo","service":"demo-app.service"}]}}` + "\n"
+	// BackupAnswer is that of a host whose regular backup is on and ran well; UpdatesAnswer one with open updates.
+	BackupAnswer  = `{"v":1,"ok":true,"result":{"enabled":true,"last":{"finished":"2026-01-01T03:00:00Z","result":"ok"}}}` + "\n"
+	UpdatesAnswer = `{"v":1,"ok":true,"result":{"supported":true,"open":5,"security":2,"reboot_required":true}}` + "\n"
+	// NotAllowedAnswer is that of an older host to a question it does not know.
+	NotAllowedAnswer = `{"v":1,"ok":false,"error":{"code":"not-allowed","message":"a control station may not ask this question"}}` + "\n"
 )
 
 // Station is a fake coupled host: it accepts one key of the station, answers the read questions and swaps the key
@@ -38,7 +43,7 @@ type Station struct {
 func StartStation(t testing.TB, key ssh.PublicKey, id string, rekey func(key string) (answer string, swap bool)) *Station {
 	t.Helper()
 	s := &Station{id: id, key: key, rekey: rekey}
-	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, MaxLines: 3, Answer: s.answer})
+	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, MaxLines: 6, Answer: s.answer})
 	done := make(chan struct{})
 	t.Cleanup(func() { close(done) })
 	go func() {
@@ -80,6 +85,12 @@ func (s *Station) answer(line string) []byte {
 		return []byte(StatusAnswer)
 	case strings.Contains(line, `"alerts.read"`):
 		return []byte(AlertsAnswer)
+	case strings.Contains(line, `"backup.read"`):
+		return []byte(BackupAnswer)
+	case strings.Contains(line, `"updates.read"`):
+		return []byte(UpdatesAnswer)
+	case strings.Contains(line, `"station.backup-keys"`):
+		return []byte(NotAllowedAnswer)
 	case line == "":
 		return []byte("\n")
 	}

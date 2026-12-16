@@ -22,7 +22,7 @@ func testLayout(t *testing.T) layout {
 	if err != nil {
 		t.Skipf("the group of the test has no name: %v", err)
 	}
-	l := layout{cache: filepath.Join(dir, "cache"), state: filepath.Join(dir, "state"), metrics: filepath.Join(dir, "qhost", "metrics.db"), group: g.Name}
+	l := layout{cache: filepath.Join(dir, "cache"), state: filepath.Join(dir, "state"), metrics: filepath.Join(dir, "qhost", "metrics.db"), deploy: filepath.Join(dir, "lib", "qhost-deploy*"), group: g.Name}
 	for _, d := range []string{l.cache, l.state, filepath.Dir(l.metrics)} {
 		if err := os.MkdirAll(d, 0o700); err != nil {
 			t.Fatal(err)
@@ -128,6 +128,47 @@ func TestTheHistoryDatabaseIsCopiedWithItsLogOrLeftOut(t *testing.T) {
 		if got, _ := os.ReadFile(filepath.Join(l.staging(), f)); string(got) != "content of "+f {
 			t.Errorf("copy of %s: %q", f, got)
 		}
+	}
+}
+
+func TestTheRuntimeDatabasesOfTheInstancesAreCopiedWithoutFollowingLinks(t *testing.T) {
+	l := testLayout(t)
+	lib := filepath.Dir(filepath.Dir(l.deploy))
+	lib = filepath.Join(lib, "lib")
+	outside := filepath.Join(t.TempDir(), "secret")
+	if err := os.WriteFile(outside, []byte("not for the backup"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for _, d := range []string{"qhost-deploy", "qhost-deploy-bob", "qhost-deploy-eve"} {
+		if err := os.MkdirAll(filepath.Join(lib, d), 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, d := range []string{"qhost-deploy", "qhost-deploy-bob"} {
+		if err := os.WriteFile(filepath.Join(lib, d, runtimeFile), []byte("data of "+d), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(lib, "qhost-deploy-bob", runtimeFile+"-wal"), []byte("log of bob"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(outside, filepath.Join(lib, "qhost-deploy-eve", runtimeFile)); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(filepath.Join(lib, "qhost-deploy"), filepath.Join(lib, "qhost-deploy-link")); err != nil {
+		t.Fatal(err)
+	}
+	mustSh(t, l.initScript())
+	mustSh(t, l.captureScript(), stepMetrics, "/dev/null", "/bin/sh", "-c", l.metricsScript())
+	copies := map[string]string{"qhost-deploy.db": "data of qhost-deploy", "qhost-deploy-bob.db": "data of qhost-deploy-bob", "qhost-deploy-bob.db-wal": "log of bob"}
+	for name, want := range copies {
+		if got, _ := os.ReadFile(filepath.Join(l.staging(), "runtime", name)); string(got) != want {
+			t.Errorf("copy %s: %q, want %q", name, got, want)
+		}
+	}
+	entries, _ := os.ReadDir(filepath.Join(l.staging(), "runtime"))
+	if len(entries) != len(copies) {
+		t.Errorf("the staging folder holds %d files, want %d: a link was followed", len(entries), len(copies))
 	}
 }
 

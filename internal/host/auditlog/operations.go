@@ -23,6 +23,12 @@ const (
 	// OperationControlRedeem is the redemption of a token on the control station: the result and the id of the
 	// station, never the token or a key.
 	OperationControlRedeem = "control.redeem"
+	// OperationControlGroup is a change of the groups of the hosts of a control station: hosts put into a group or out
+	// of it, or a group renamed. The entry names no host and no group.
+	OperationControlGroup = "control.group"
+	// OperationControlBackupKeys is the display of the backup keys a control station keeps of its hosts. The entry
+	// names no host, no target and no key.
+	OperationControlBackupKeys = "control.backup-keys"
 	// OperationControlPropose, OperationControlWithdraw and OperationControlProposals are what this host, as a control
 	// station, asked a coupled host about its proposals there: one submitted, one withdrawn, the list read. The entry
 	// names the id of the station on that host, never the proposal, its content or the host.
@@ -78,6 +84,10 @@ const (
 	OperationSecurityChange = "security.change"
 	// OperationBackupRead is the read of the result and the snapshots of the regular backup.
 	OperationBackupRead = "backup.read"
+	// OperationUpdatesRead is the read of the number of open updates.
+	OperationUpdatesRead = "updates.read"
+	// OperationBackupKeysRead is the question of a control station for the backup keys encrypted to it.
+	OperationBackupKeysRead = "backup.keys-read"
 	// OperationProfileRead is the read of how the host differs from its assigned profiles.
 	OperationProfileRead = "profile.read"
 	// OperationProfileSourceRead is a read of the profile source or of one of its files, OperationProfileSourceChange
@@ -106,9 +116,9 @@ var knownOperations = map[string]bool{
 	OperationUsageHistorySettings: true, OperationResourceAlertsSettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
-	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true, OperationProfileRead: true,
+	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true, OperationUpdatesRead: true, OperationBackupKeysRead: true, OperationProfileRead: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
-	OperationControlRedeem: true, OperationControlRekey: true,
+	OperationControlRedeem: true, OperationControlRekey: true, OperationControlGroup: true, OperationControlBackupKeys: true,
 	OperationProfileSourceRead: true, OperationProfileSourceChange: true, OperationProfileSourceFetch: true,
 	OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
 }

@@ -35,6 +35,7 @@ func useVPNFixture(t *testing.T, wg bool, state string) *changeFixture {
 	old := vpnEnv
 	t.Cleanup(func() { vpnEnv = old })
 	vpnEnv = vpnEnvironment{statePath: path, wireGuardInstalled: func() bool { return wg },
+		hubFirewall: func(context.Context) error { return nil },
 		unit:        func(context.Context) (string, error) { return "active", nil },
 		interfaceUp: func() bool { return true },
 		handshakes:  func(context.Context) map[string]int64 { return nil }}
@@ -50,6 +51,17 @@ func TestVPNHubSetupInstallsTheRecipeFirstAndShowsBothPlans(t *testing.T) {
 	code, _, errOut = run(t, "vpn", "hub", "setup", "vpn.example.org", "--port", "51999", "--confirm")
 	if code != 0 || strings.Join(f.w.calls, ",") != "demo-recipe.install,demo-vpn.hub-setup" {
 		t.Fatalf("code %d, stderr %q, ran %v", code, errOut, f.w.calls)
+	}
+}
+
+func TestVPNHubSetupOnAHostWithoutUFWInstallsNothing(t *testing.T) {
+	f := useVPNFixture(t, false, "")
+	vpnEnv.hubFirewall = func(context.Context) error { return hostchange.Refusef("the hub needs ufw") }
+	for _, confirm := range [][]string{nil, {"--confirm"}} {
+		code, _, errOut := run(t, append([]string{"vpn", "hub", "setup", "vpn.example.org"}, confirm...)...)
+		if code == 0 || !strings.Contains(errOut, "the hub needs ufw") || strings.Contains(errOut, "recipe.install") || len(f.w.calls) != 0 {
+			t.Errorf("%v: code %d, stderr %q, ran %v", confirm, code, errOut, f.w.calls)
+		}
 	}
 }
 

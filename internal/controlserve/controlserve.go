@@ -56,8 +56,9 @@ const (
 // maxAnswerBytes bounds one answer line: an answer of the host service with the frame around it.
 const maxAnswerBytes = control.MaxResponseBytes + 1<<10
 
-// Ask asks the host service one question, a command of control.StationQuestion or control.StationProposalQuestion,
-// with its arguments, nil for none, and returns its result. A refusal of the service is a *control.Error.
+// Ask asks the host service one question, a command of control.StationQuestion or control.StationProposalQuestion or
+// control.StationBackupKeysCommand, with its arguments, nil for none, and returns its result. A refusal of the service
+// is a *control.Error.
 type Ask func(ctx context.Context, command string, args any) (json.RawMessage, error)
 
 type line struct {
@@ -128,7 +129,7 @@ func answer(ctx context.Context, raw []byte, ask Ask, rekey Register) (resp cont
 	if req.Question == control.StationRekeyCommand {
 		return rekeyAnswer(ctx, req.Key, rekey), true
 	}
-	if !control.StationQuestion(req.Question) && !control.StationProposalQuestion(req.Question) {
+	if !control.StationQuestion(req.Question) && req.Question != control.StationBackupKeysCommand && !control.StationProposalQuestion(req.Question) {
 		return failure(control.CodeNotAllowed, control.ErrNotAllowed().Message), false
 	}
 	args, ok := arguments(req)
