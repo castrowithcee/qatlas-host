@@ -214,7 +214,8 @@ func hostEntry(p pairings.Pairing, r stationquery.Result, checked bool) control.
 	e.Version = control.HostReading[string]{Available: r.Version.Available, Value: r.Version.Value}
 	e.Usage = control.HostReading[control.HostUsageResult]{Available: r.Usage.Available, Value: r.Usage.Value}
 	e.Alerts = control.HostReading[[]control.StationAlert]{Available: r.Alerts.Available, Value: r.Alerts.Value}
-	e.LastBackupAvailable, e.OpenUpdatesAvailable = r.LastBackup.Available, r.OpenUpdates.Available
+	e.LastBackup = control.HostReading[control.StationBackupResult]{Available: r.LastBackup.Available, Value: r.LastBackup.Value}
+	e.OpenUpdates = control.HostReading[control.HostUpdatesResult]{Available: r.OpenUpdates.Available, Value: r.OpenUpdates.Value}
 	return e
 }
 

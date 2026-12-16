@@ -78,6 +78,8 @@ const (
 	OperationSecurityChange = "security.change"
 	// OperationBackupRead is the read of the result and the snapshots of the regular backup.
 	OperationBackupRead = "backup.read"
+	// OperationUpdatesRead is the read of the number of open updates.
+	OperationUpdatesRead = "updates.read"
 	// OperationProfileRead is the read of how the host differs from its assigned profiles.
 	OperationProfileRead = "profile.read"
 	// OperationProfileSourceRead is a read of the profile source or of one of its files, OperationProfileSourceChange
@@ -106,7 +108,7 @@ var knownOperations = map[string]bool{
 	OperationUsageHistorySettings: true, OperationResourceAlertsSettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
-	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true, OperationProfileRead: true,
+	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true, OperationUpdatesRead: true, OperationProfileRead: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
 	OperationControlRedeem: true, OperationControlRekey: true,
 	OperationProfileSourceRead: true, OperationProfileSourceChange: true, OperationProfileSourceFetch: true,

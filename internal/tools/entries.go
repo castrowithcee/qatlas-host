@@ -279,7 +279,7 @@ var entries = []Entry{
 		object([]string{"token"}, props{"token": str()}), "control redeem"),
 	hostCmd("station.list", ClassRead, "List the control stations that may reach this host over SSH: id, role, fingerprint of the key and time of the latest access in the action log.", none, "control list"),
 	hostCmd("control.hosts", ClassRead, "Show the hosts this host is coupled to as a control station, with the result of the latest query: reachable or not "+
-		"(and why), version, load, and whether alerts, last backup and open updates are available (they are not yet). Needs the purpose area control; "+
+		"(and why), version, load, alerts, the last backup (off, none yet, or the time and result of the last run: ok, failed or incomplete, with a notice when it is too old) and the open updates (number, security updates, restart needed, or unsupported); each reading says whether the host gave it. Needs the purpose area control; "+
 		"refresh asks the hosts now. With the area off it answers that and lists no host. key_swap_open marks a host that does not hold the current key yet.",
 		object(nil, props{"refresh": boolean()}), "control hosts"),
 	hostCmd("control.rekey", ClassChange, "Swap the key of this host as a control station: make a new key, keep it with the older keys a coupled host still holds, "+
@@ -311,6 +311,9 @@ var entries = []Entry{
 		"size, new data, failed step and error text) and the snapshots that run listed (short ID, time, size, new data). Read from the files the backup unit leaves; "+
 		"never the repository, a key or a path. Switching it on, off and starting it are the host actions backup.enable, backup.disable and backup.run.",
 		none, "backup status", "backup snapshots"),
+	hostCmd("updates.read", ClassRead, "Count the open updates of the package manager of the host: whether it is supported, how many updates are open, how many of "+
+		"them are security updates, whether a restart is needed and when the package list was refreshed. Counts only, never a package name. "+
+		"The host service keeps a reading for 5 minutes; while a slow reading is in progress it answers updates-busy and the next question has the result.", none),
 	hostCmd("profile.compare", ClassRead, "Compare the wanted state of the assigned profiles with the host: per building block its layer, a status (fits, differs, needs-root, "+
 		"not-read, not-supported-yet), what differs, and the steps that would bring the host to it, each an action of the host with its arguments that a proposal can name. "+
 		"The host service compares every 15 minutes; refresh compares now. Empty without an assigned profile; never changes the host.",
