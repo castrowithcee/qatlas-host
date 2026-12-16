@@ -3,6 +3,7 @@ package tui
 import (
 	"cmp"
 	"context"
+	"slices"
 	"strings"
 	"time"
 
@@ -42,8 +43,12 @@ type regularBackup struct {
 	gen          int
 	read         bool
 	err          error
-	list         *kittui.List
-	lang         i18n.Lang
+	// shown is the list read from a target in place of the one the last run left; nil shows the latter.
+	shown *targetSnapshots
+	list  *kittui.List
+	lang  i18n.Lang
+	// hosts says the list has the column of the host.
+	hosts bool
 	// foreignSrc looks for backups qhost does not run; nil looks for none, as in tests.
 	foreignSrc func() backupforeign.Result
 	// stackArgs names the arguments of the restore of a stack; nil offers none.
@@ -105,19 +110,24 @@ func (msg backupRegularMsg) applyTo(m *Model) {
 	m.fillBackupSnapshots()
 }
 
-// backupSnapshotList is the list of the snapshots, built again when the language changed; nil where the kit refused it.
+// backupSnapshotList is the list of the snapshots, built again when the language changed or the snapshots turn out to be
+// of several hosts; nil where the kit refused it.
 func (m *Model) backupSnapshotList() *kittui.List {
 	r := &m.bk.reg
-	if r.list != nil && r.lang == m.lang {
+	hosts := r.severalHosts()
+	if r.list != nil && r.lang == m.lang && r.hosts == hosts {
 		return r.list
 	}
-	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColBkrSnapshot}, {Title: textColBkrTime, Flex: true},
-		{Title: textColBkrSize}, {Title: textColBkrAdded}}, Keys: listKeys(), Search: kittui.SearchNone, Empty: textBkrSnapEmpty}, m.keys, m.text)
+	columns := []kittui.Column{{Title: textColBkrSnapshot}, {Title: textColBkrTime, Flex: true}, {Title: textColBkrSize}, {Title: textColBkrAdded}}
+	if hosts {
+		columns = slices.Insert(columns, 1, kittui.Column{Title: textColBkrHost})
+	}
+	l, err := kittui.NewList(kittui.ListSpec{Columns: columns, Keys: listKeys(), Search: kittui.SearchNone, Empty: textBkrSnapEmpty}, m.keys, m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil
 	}
-	r.list, r.lang = l, m.lang
+	r.list, r.lang, r.hosts = l, m.lang, hosts
 	m.fillBackupSnapshots()
 	return l
 }
@@ -127,9 +137,14 @@ func (m *Model) fillBackupSnapshots() {
 	if l == nil {
 		return
 	}
-	items := make([]kittui.ListItem, len(m.bk.reg.res.Snapshots))
-	for i, s := range m.bk.reg.res.Snapshots {
-		items[i] = kittui.ListItem{ID: kittui.ItemID(s.ID), Cells: []string{kittui.Escape(s.ID), m.alertTime(s.Time), sizeCell(s.Bytes), sizeCell(s.Added)}}
+	_, list := m.bk.reg.listed()
+	items := make([]kittui.ListItem, len(list))
+	for i, s := range list {
+		cells := []string{kittui.Escape(s.ID), m.alertTime(s.Time), sizeCell(s.Bytes), sizeCell(s.Added)}
+		if m.bk.reg.hosts {
+			cells = slices.Insert(cells, 1, kittui.Escape(s.Host))
+		}
+		items[i] = kittui.ListItem{ID: kittui.ItemID(s.ID), Cells: cells}
 	}
 	if err := l.SetItems(items); err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
@@ -277,6 +292,9 @@ func (m *Model) checkLines(width int) []string {
 // regularSnapshotHead is the line above the list: how old the list is, why it was not refreshed and how many are left out.
 func (m *Model) regularSnapshotHead(width int) []string {
 	r, t := &m.bk.reg, m.text
+	if r.shown != nil {
+		return m.shownHead(width)
+	}
 	out := []string{""}
 	if r.res.SnapshotsAt != nil {
 		out = append(out, m.line(detailMargin, kittui.StyleHint, t.Lookup(textBkrSnapAt, m.alertTime(*r.res.SnapshotsAt)), width))
