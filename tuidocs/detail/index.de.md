@@ -4,7 +4,7 @@ keywords: [Stack-Details, Versionen, Backups, Webhooks, Freigaben, Update-Regeln
 ---
 # Stack-Details
 
-Die Details sind die Ansicht eines Stacks und stehen unter Deployment > Stacks, aus welcher Seite du sie auch geöffnet hast. Sie zeigen den Stack, den du in Stacks mit {enter} oder in Container und Läufe mit {stackdetail} gewählt hast: seinen Modus, Zustand und seine Befunde, dann je ein Feld für Image-Versionen, Container, Netz, Changelog, Major, Secrets, Webhooks, Freigaben, Backups, Größe, Letzte Läufe und Funktionen. Markierungen über den Feldern zeigen, solange sie zutreffen, einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung und übersprungene Versionen. Die Zeile Letztes Fenster nennt das Ergebnis des letzten Wartungsfensters für den Stack mit Zeit, dem Grund eines Überspringens und den Fenstern in Folge, die übersprungen wurden. Sie fehlt, bis ein Fenster dem Stack ein Ergebnis gegeben hat.
+Die Details sind die Ansicht eines Stacks und stehen unter Deployment > Stacks, aus welcher Seite du sie auch geöffnet hast. Sie zeigen den Stack, den du in Stacks mit {enter} oder in Container und Läufe mit {stackdetail} gewählt hast: seinen Modus, Zustand und seine Befunde, dann je ein Feld für Image-Versionen, Container, Netz, Changelog, Major, Secrets, Webhooks, Freigaben, Backups, Auslastung, Größe, Letzte Läufe und Funktionen. Markierungen über den Feldern zeigen, solange sie zutreffen, einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung und übersprungene Versionen. Die Zeile Letztes Fenster nennt das Ergebnis des letzten Wartungsfensters für den Stack mit Zeit, dem Grund eines Überspringens und den Fenstern in Folge, die übersprungen wurden. Sie fehlt, bis ein Fenster dem Stack ein Ergebnis gegeben hat.
 
 - {up}, {down}, {pageup}, {pagedown}, {first} und {last} blättern, und {up} ganz oben führt zur Unterreiter-Zeile. {reload} liest alles neu. {back} führt zurück dorthin, wo du sie geöffnet hast.
 
@@ -30,11 +30,14 @@ In der Übersicht öffnen diese Tasten ein Formular, eine Liste oder eine Frage.
 - {hookadd} und {hookremove} verwalten Webhooks. Sie wirken, sobald ein Webhook-Empfänger eingerichtet ist.
 - {grantadd} und {grantremove} verwalten Freigaben.
 - {containerlogs} öffnet das Log der Container und {files} die Dateien des Stack-Ordners.
+- {statsperiod} wechselt den Zeitraum des Feldes Auslastung. Das liest nur.
 
 Das Feld Major erscheint, solange eine neuere Major-Version bekannt ist. Es listet jedes Major-Release mit seinem Link und einem Auszug zu Breaking Changes und Migration, nie die ganze Note. Der Auszug ist Text des Release-Autors, steht unter einer Zeile, die das sagt, und kann einen Breaking Change übersehen: Lies die vollständigen Notes unter dem Link.
 
 {updatemajor} fragt zuerst. Über der Frage zeigt die Vorschau dieselben Auszüge und sagt, was die Prüfung des Stacks belegt: mit HTTP-Prüfung nur, dass ihr Ziel antwortet oder ihren Text enthält, ohne sie nur, dass die Container laufen. Ein Erfolg belegt keine gelungene Migration. Ja steht, sobald die Notes gelesen sind oder ihr Abruf gescheitert ist. Die Vorschau sagt dann „Release-Notes nicht gelesen“ und zeigt den Link, wenn einer bekannt ist.
 
+Das Feld Auslastung zeigt, was der Stack und jeder seiner Container in den letzten 24 Stunden, 7 Tagen (die erste Wahl), 30 Tagen oder 90 Tagen gebraucht haben: Speicher, CPU und Prozesse, je mit der Spitze und dem Wert, unter dem 95 von 100 Messungen blieben („meist höchstens“), und bei einem Container sein Limit oder „kein Limit“ und den Anteil des Limits, den die Spitze brauchte. Ab 80 % eines Limits ist die Zeile als Warnung markiert. Das Feld sagt auch, wenn ein Limit erreicht wurde, und ab wann es Werte gibt, wenn der Verlauf kürzer ist als der Zeitraum. Bei einem Zeitraum über zwei Tage sind die Werte des ganzen Stacks eine Obergrenze. Bei einem Dienst, der den Verlauf nicht führt, fehlt das Feld. Die CPU steht in Prozent eines Kerns, 100 % ist also ein Kern.
+
 Das Feld Größe warnt, wenn der freie Platz, an dem Backups liegen, unter dem erwarteten Backup liegt. Es erscheint, sobald der Dienst den Stack gemessen hat.
 
-Details: `qhost help stack-settings`, `qhost help backups`
+Details: `qhost help stack-settings`, `qhost help backups`, `man qhost-container-stats`

@@ -6,7 +6,7 @@ screens: [detail]
 ---
 # Stack detail
 
-The detail is the view of one stack and stands under Deployment > Stacks, whichever page you opened it from. It shows the stack you chose in Stacks with {enter}, or in Containers and Runs with {stackdetail}: its mode, state and findings, then one panel each for Image versions, Containers, Network, Changelog, Major, Secrets, Webhooks, Grants, Backups, Size, Last runs and Functions. Marks above the panels show, while they apply, a stopped stack, missing data directories, a failure, a repair, an observation and skipped versions. The line Last window gives the result of the last maintenance window for the stack, with its time, the reason of a skip and the windows skipped in a row; it is absent until a window gave the stack a result.
+The detail is the view of one stack and stands under Deployment > Stacks, whichever page you opened it from. It shows the stack you chose in Stacks with {enter}, or in Containers and Runs with {stackdetail}: its mode, state and findings, then one panel each for Image versions, Containers, Network, Changelog, Major, Secrets, Webhooks, Grants, Backups, Resource use, Size, Last runs and Functions. Marks above the panels show, while they apply, a stopped stack, missing data directories, a failure, a repair, an observation and skipped versions. The line Last window gives the result of the last maintenance window for the stack, with its time, the reason of a skip and the windows skipped in a row; it is absent until a window gave the stack a result.
 
 - {up}, {down}, {pageup}, {pagedown}, {first} and {last} scroll, and {up} at the top leads to the sub-tab line. {reload} reads everything again. {back} returns to where you opened it from.
 
@@ -32,11 +32,14 @@ On the overview these keys open a form, a list or a question. Nothing changes be
 - {hookadd} and {hookremove} manage webhooks. They work once a webhook receiver is set up.
 - {grantadd} and {grantremove} manage grants.
 - {containerlogs} opens the log of the containers and {files} the files of the stack folder.
+- {statsperiod} changes the period of the Resource use panel. It only reads.
 
 The Major panel appears while a newer major version is known. It lists each major release with its link and an excerpt about breaking changes and migration, never the whole note. The excerpt is text of the release author, shown under a line that says so, and it can miss a breaking change, so read the full notes at the link.
 
 {updatemajor} asks first. Above the question the preview shows the same excerpts and says what the check of the stack proves: with an HTTP check only that its target answers or contains its text, without one only that the containers run. A success does not prove a working migration. Yes stands once the notes are read or their read has failed. The preview then says "Release notes not read" and shows the link when one is known.
 
+The Resource use panel shows what the stack and each of its containers used over the last 24 hours, 7 days (the first choice), 30 days or 90 days: memory, CPU and processes, each with the peak and the value that stayed below in 95 of 100 readings ("usually at most"), and for a container its limit or "no limit" and the share of the limit the peak used. From 80% of a limit the line is marked as a warning. The panel also says when a limit was reached, and from when the values exist if the history is shorter than the period. For a period of more than two days the values of the whole stack are an upper limit. The panel is absent on a service that does not keep the history. CPU is in percent of one core, so 100% is one core.
+
 The Size panel warns when the free space where backups are kept is below the expected backup. It appears once the service has measured the stack.
 
-Details: `qhost help stack-settings`, `qhost help backups`
+Details: `qhost help stack-settings`, `qhost help backups`, `man qhost-container-stats`

@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
+────────────────────────────────────────────────────────────────────────────────
+                                         [ S stop ] [ ctrl+r restart ] [ o Log ]
+╭─ Healthcheck ────────────────────────────────────────────────────────────────╮
+│ kein Healthcheck                                                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Auslastung, letzte 7 Tage ──────────────────────────────────────────────────╮
+│ Werte seit 10-28 08:00: Der Verlauf reicht nicht weiter zurück.              │
+│ Spitze ist der höchste Wert, meist höchstens ist der Wert, unter dem 95 von  │
+│ 100 Messungen blieben. CPU: 100 % ist ein Kern.                              │
+│   Speicher  Spitze 900.0 MiB, meist höchstens 600.0 MiB, Limit 1.0 GiB, 88 % │
+│   genutzt                                                                    │
+│   CPU       Spitze 130%, meist höchstens 40%, kein Limit                     │
+│   Prozesse  Spitze 30, meist höchstens 22, Limit 100, 30 % genutzt           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Ports ──────────────────────────────────────────────────────────────────────╮
+│ 127.0.0.1:8080->8080/tcp                                                     │
+│ 9000/tcp                                                                     │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
+│ bind /srv/example/data:/data                                                 │
+esc Zurück  s start  R Neu laden  q Beenden  ? Hilfe  k Aktionen                
