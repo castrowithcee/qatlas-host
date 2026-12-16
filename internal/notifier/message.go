@@ -7,6 +7,8 @@ import (
 	"time"
 
 	kitnotify "github.com/castrowithcee/qatlas-kit/notify"
+
+	"github.com/castrowithcee/qatlas-host/internal/resourcecheck"
 )
 
 // Event is one thing to report. Type is one of the Event constants; Error is already redacted.
@@ -204,6 +206,9 @@ func failurePhrase(kind string) string {
 func causeNote(cause string) string {
 	if cause == CauseOOM {
 		return ", killed for lack of memory (oom)"
+	}
+	if n := resourcecheck.Note(cause); n != "" {
+		return ", " + n + " (" + cause + ")"
 	}
 	return ""
 }

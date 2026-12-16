@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/resourcecheck"
 	"github.com/castrowithcee/qatlas-kit/i18n"
 )
 
@@ -168,6 +169,47 @@ func TestDetailAndOverviewShowTheCauseOfAFailure(t *testing.T) {
 		}
 		if strings.Contains(got, "\x1b[31m") || strings.Contains(got, "Log: one") {
 			t.Errorf("%s %s: raw text or too many lines in\n%s", tt.lang, tt.kind, got)
+		}
+	}
+}
+
+func TestDetailShowsTheResourceAtItsLimitAndWhatWasNotChecked(t *testing.T) {
+	pids := &resourcecheck.Check{Bottlenecks: []resourcecheck.Bottleneck{{Kind: resourcecheck.Pids, Used: 253, Limit: 256, Hits: 12}}}
+	for _, tt := range []struct {
+		lang  i18n.Lang
+		cause string
+		check *resourcecheck.Check
+		want  []string
+	}{
+		{i18n.English, resourcecheck.Pids, pids, []string{"process limit reached, 0 restarts", "Processes: 253 of 256 in use, 12 could not start", "Open files cannot be determined"}},
+		{i18n.German, resourcecheck.Pids, pids, []string{"Prozessgrenze erreicht, 0 Neustarts", "Prozesse: 253 von 256 belegt", "Offene Dateien sind nicht ermittelbar"}},
+		{i18n.English, "", &resourcecheck.Check{Skipped: resourcecheck.SkippedCgroupV1}, []string{"the host uses cgroup v1"}},
+		{i18n.German, "", &resourcecheck.Check{Skipped: resourcecheck.SkippedCgroupV1}, []string{"Der Host nutzt cgroup v1"}},
+	} {
+		b := failedContainerBackend()
+		f := b.status.Engine.Stacks[1].Failure
+		f.Cause, f.Finding = tt.cause, &control.FailureFinding{State: "running", Resources: tt.check}
+		m := newTestModel(t, tt.lang, b, wideWidth, detailRows)
+		send(m, "down", "enter")
+		got := m.render()
+		for _, w := range tt.want {
+			if !strings.Contains(got, w) {
+				t.Errorf("%s: no %q in\n%s", tt.lang, w, got)
+			}
+		}
+	}
+}
+
+func TestEveryBottleneckHasATextInBothLanguages(t *testing.T) {
+	for _, lang := range []i18n.Lang{i18n.English, i18n.German} {
+		m := newTestModel(t, lang, demoBackend(), wideWidth, detailRows)
+		for kind := range causeTexts {
+			for _, place := range []string{resourcecheck.PlaceStack, resourcecheck.PlaceDocker} {
+				got := m.bottleneckText(resourcecheck.Bottleneck{Kind: kind, Place: place, Used: 2048, Limit: 4096, Hits: 3})
+				if got == "" || strings.Contains(got, "%!") || strings.Contains(got, "failresource.") {
+					t.Errorf("%s %s: %q", lang, kind, got)
+				}
+			}
 		}
 	}
 }

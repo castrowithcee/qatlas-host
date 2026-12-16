@@ -2,10 +2,10 @@
 // without access to the container engine. It serves root and the administrators of the service group, checks
 // the administrator right in the group database on every request, and keeps the action log as a hash chain in
 // its state directory; it is the only writer of that log. It also keeps the proposals of changes of the host,
-// which it checks without touching the host. It knows no package of the deploy part and never talks to the
+// which it checks without touching the host. Of the deploy part it knows the Git layer alone, and it never talks to the
 // container engine. It keeps the notification channels of the host with their credentials, in a vault once an
 // administrator set one up, and delivers to them, without any deploy instance, also the events the deploy
-// instances drop for it.
+// instances drop for it. It reads the Git repository that profiles are taken from and never writes to it.
 package hostservice
 
 import (
@@ -103,12 +103,12 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	go func() { defer close(histDone); hist.run(ctx) }()
 	secDone := s.startSecurity(ctx, cfg, now)
 	defer s.startResources(ctx, cfg, now)()
+	defer s.startProfiles(ctx, cfg, now)()
+	defer s.startProfileSource(ctx, cfg, now)()
 	log.Info("host service started")
 	sweepDone := s.startSweep(ctx)
-	s.hosts = &hostwatch.Watch{StateDir: cfg.StateDir, AreaFile: cmp.Or(cfg.areaFile, areas.FilePath), Log: log, KeyMu: &s.keyMu, Swapped: s.recordSwap}
-	if s.hosts.NewTick = cfg.hostsTicker; s.hosts.NewTick == nil {
-		s.hosts.NewTick = realTicker
-	}
+	s.hosts = &hostwatch.Watch{StateDir: cfg.StateDir, AreaFile: cmp.Or(cfg.areaFile, areas.FilePath), Log: log, KeyMu: &s.keyMu, Swapped: s.recordSwap,
+		NewTick: cmpTicker(cfg.hostsTicker)}
 	hostsDone := s.hosts.Start(ctx)
 	stationsDone := s.serveStations(ctx, cfg.StationEndpoints)
 	s.serve(ctx, l, "")
@@ -200,7 +200,9 @@ type server struct {
 	backupCheck *backupCheckWatch
 	// security is the watch for anomalies; nil while it is off.
 	security *securityWatch
-	vault    *hostvault.Store
+	// drift compares the assigned profiles with the host.
+	drift *profileWatch
+	vault *hostvault.Store
 	// keyMu lets one redemption, swap of the key or catch-up of a round change the keys and pairings of this
 	// instance at a time. It is held over network work and never together with the lock inside hostwatch.Watch.
 	keyMu sync.Mutex
@@ -210,6 +212,8 @@ type server struct {
 	recipes *recipe.Registry
 	// recipeState and cscliPath are where the list of bans looks for CrowdSec.
 	recipeState, cscliPath string
+	// profiles is the Git repository profiles are taken from; set before the first request.
+	profiles *profileSource
 
 	mu sync.Mutex
 	// conns maps every open connection to whether it serves a stream; stationConns counts those of the channels

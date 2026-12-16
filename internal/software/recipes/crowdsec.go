@@ -63,7 +63,7 @@ func crowdsecRecipe() recipe.Recipe {
 		// Any CrowdSec or bouncer that is there, also the distribution's packages, counts as there and is taken over:
 		// installing next to it would point its bouncer at another local API.
 		Others: [][]string{{"crowdsec"}, {"crowdsec-firewall-bouncer-nftables"}, {"crowdsec-firewall-bouncer-iptables"}, {"crowdsec-firewall-bouncer"}},
-		Clashes: []recipe.Clash{{Packages: []string{"fail2ban"}, Notice: recipe.Text{
+		Clashes: []recipe.Clash{{Packages: []string{"fail2ban", "fail2ban-server"}, Notice: recipe.Text{
 			EN: "fail2ban is installed on this host. CrowdSec and fail2ban both read the logins of this host, so with both running an address can be blocked twice, and lifting the block in one leaves the block of the other. qhost changes neither of them because of the other.",
 			DE: "fail2ban ist auf diesem Host installiert. CrowdSec und fail2ban werten beide die Anmeldungen dieses Hosts aus. Laufen beide, kann eine Adresse doppelt gesperrt werden, und wer die Sperre im einen aufhebt, lässt die Sperre im anderen stehen. qhost ändert keines der beiden wegen des anderen.",
 		}}},

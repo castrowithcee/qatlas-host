@@ -201,8 +201,8 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # A package source on disk for the update tests, since the host has no internet when they run: the counterpart of the
 # Debian one above. Dummy packages in two versions: the old ones are installed, the new ones sit in the repository
 # /srv/e2e-rpm, where an advisory (updateinfo.xml) names qhost-e2e-security 1.1 as a security update. A third dummy
-# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe. restic and borgbackup are real
-# packages of EPEL, kept for the section epel (see below). e2e/lib writes the .repo file, so the source is off until a
+# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe. restic, borgbackup and
+# fail2ban-server are real packages of EPEL, kept for the sections epel and fail2ban (see below). e2e/lib writes the .repo file, so the source is off until a
 # test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
 RUN dnf install -y rpm-build createrepo_c && dnf clean all
 
@@ -239,21 +239,25 @@ RUN set -eu; \
 	modifyrepo_c /tmp/updateinfo.xml "$repo/repodata"; \
 	rm -f /tmp/updateinfo.xml
 
-# A copy of EPEL for the section epel, which serves it on the simulated host for the metalink of the Fedora project and
-# for a mirror: the real restic and borgbackup packages with the signature of EPEL, which the key of the recipe checks, an
-# index made here, and a metalink that names it, as mirrors.fedoraproject.org does for a mirror. Everything the two packages
-# need is installed and stays in the image, as for the package source of Docker below; they and the EPEL key are taken out
-# again, so that the host has no EPEL. /srv/e2e-crb is the empty repository of the stand-in for CRB, whose .repo file the
+# A copy of EPEL for the sections epel and fail2ban, which serve it on the simulated host for the metalink of the Fedora
+# project and for a mirror: the real restic, borgbackup and fail2ban-server packages with the signature of EPEL, which the
+# key of the recipe checks, an index made here, and a metalink that names it, as mirrors.fedoraproject.org does for a
+# mirror. With fail2ban-server comes fail2ban-selinux, which it needs where the targeted policy is installed. Everything the
+# packages need is installed and stays in the image, as for the package source of Docker below; they and the EPEL key are
+# taken out again, so that the host has no EPEL. What fail2ban needs of the distribution is installed by name, so that dnf
+# does not take it away with fail2ban. /srv/e2e-crb is the empty repository of the stand-in for CRB, whose .repo file the
 # section writes.
 RUN set -eu; \
 	major=$(rpm -E %rhel); arch=$(uname -m); mirror=epel-mirror.qhoste2e.test; top=/srv/e2e-epel; \
 	repo=$top/pub/epel/$major/Everything/$arch; \
 	dnf install -y epel-release; \
 	dnf config-manager --set-enabled crb; \
-	dnf install -y restic borgbackup; \
+	dnf install -y python3-systemd nftables policycoreutils-python-utils; \
+	dnf install -y restic borgbackup fail2ban-server; \
 	mkdir -p "$repo"; \
-	dnf download --destdir "$repo" restic borgbackup; \
-	rpm -e restic borgbackup; \
+	dnf download --destdir "$repo" restic borgbackup fail2ban-server fail2ban-selinux; \
+	rpm -e restic borgbackup $(rpm -qa 'fail2ban*'); \
+	rm -rf /etc/fail2ban /var/lib/fail2ban; \
 	dnf remove -y epel-release; \
 	for key in $(rpm -qa gpg-pubkey --queryformat '%{NAME}-%{VERSION}-%{RELEASE} %{SUMMARY}\n' | awk 'tolower($0) ~ /epel/ { print $1 }'); do rpm -e "$key"; done; \
 	dnf config-manager --set-disabled crb; \

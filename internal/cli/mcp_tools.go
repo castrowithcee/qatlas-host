@@ -72,7 +72,7 @@ func mcpSchema(e tools.Entry) (json.RawMessage, error) {
 var mcpForeignHost = map[string]bool{
 	"host.proposal.list": true, "host.proposal.show": true, "host.file.read": true, "host.service.show": true,
 	"host.log.list": true, "host.auth.events": true, "host.alerts.read": true, "host.security.read": true,
-	"host.control.hosts": true,
+	"host.control.hosts": true, "host.profile.source": true, "host.profile.source.file": true, "host.profile.show": true,
 }
 
 func (m *mcpHost) run(ctx context.Context, e tools.Entry, args json.RawMessage) (json.RawMessage, error) {

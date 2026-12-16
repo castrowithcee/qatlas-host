@@ -5,8 +5,9 @@
 # container that SELinux confines, updates both services with the self-update to a second signed test release, checks
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
 # of 'qhost doctor' and a login of a control station over SSH, sets up the firewall for containers under firewalld and
-# requires its table loaded after a restart, installs CrowdSec with its recipe and requires a decision in the nftables table
-# of its bouncer, also after a reload of firewalld, and fails on every SELinux denial of the audit log since the first boot.
+# requires its table loaded after a restart, installs fail2ban from EPEL with its recipe and requires a ban in its own
+# nftables table, installs CrowdSec with its recipe and requires a decision in the nftables table of its bouncer, also
+# after a reload of firewalld, and fails on every SELinux denial of the audit log since the first boot.
 # The VM runs the GitHub releases fake of e2e/fakes itself and resolves github.com and api.github.com to it; Docker CE
 # comes from its RHEL repository, as on a real host, with its SELinux support switched on, so that containers run
 # confined (container_t); git comes from the distribution. semanage is not installed by the job: the run shows whether
@@ -15,7 +16,7 @@
 #
 #   e2e/selinux-vm.sh 9|10
 #
-# Needs the internet for the cloud image with its checksum and for Docker CE and CrowdSec in the VM, a usable /dev/kvm,
+# Needs the internet for the cloud image with its checksum and for Docker CE, EPEL and CrowdSec in the VM, a usable /dev/kvm,
 # qemu-system-x86_64, qemu-img, genisoimage, go with the module cache filled (go mod download), ssh, scp, ssh-keygen,
 # openssl, curl, sha256sum, python3.
 set -eu
@@ -372,6 +373,22 @@ firewalld_vm() {
 		fail "cannot set up firewalld in the VM: $(vm 'systemctl status firewalld docker --no-pager 2>&1 | head -n 30' 2>&1)"
 }
 
+# check_fail2ban installs the recipe fail2ban, which sets EPEL up, next to the running firewalld and requires that it bans
+# an address in its own nftables table, without a change to the rules of firewalld.
+check_fail2ban() {
+	log 'installing the recipe fail2ban in the VM'
+	before=$(vm 'firewall-cmd --list-all-zones 2>&1') || fail "cannot read the rules of firewalld: $before"
+	out=$(vm 'qhost --output json software install fail2ban --confirm 2>&1') || fail "software install fail2ban failed: $out"
+	wait_vm 'the jail sshd' 30 'fail2ban-client status sshd'
+	vm 'rpm -q fail2ban-firewalld' >/dev/null 2>&1 && fail 'the recipe fail2ban brought fail2ban-firewalld'
+	vm 'rpm -q fail2ban-selinux' >/dev/null || fail 'fail2ban came without its SELinux policy'
+	[ "$(vm 'ps -o label= -C fail2ban-server' | cut -d: -f3)" = fail2ban_t ] || fail "fail2ban does not run confined: $(vm 'ps -o label=,args= -C fail2ban-server' 2>&1)"
+	vm 'fail2ban-client set sshd banip 192.0.2.77' >/dev/null || fail 'fail2ban cannot ban an address'
+	wait_vm 'the ban in the nftables table of fail2ban' 15 'nft list table inet f2b-table | grep -qF 192.0.2.77'
+	[ "$(vm 'firewall-cmd --list-all-zones 2>&1')" = "$before" ] || fail 'fail2ban changed the rules of firewalld'
+	log 'fail2ban runs confined and bans in its own nftables table next to firewalld'
+}
+
 # check_crowdsec installs the recipe CrowdSec next to the running firewalld and requires that its bouncer blocks an address
 # in its own nftables table, which a reload of firewalld leaves as it is. An empty login for the central API of CrowdSec
 # keeps the package from registering this VM there.
@@ -472,6 +489,7 @@ self_update
 check_labels
 check_doctor
 check_station_login
+check_fail2ban
 check_crowdsec
 check_firewall_containers
 check_avc

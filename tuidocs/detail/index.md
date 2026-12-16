@@ -28,6 +28,7 @@ On the overview these keys open a form, a list or a question. Nothing changes be
 - {promote} takes over the versions of another stack.
 - {netjoin}, {netleave} and {netadopt} manage the join of a service to the proxy network. They work where the Network panel shows a state they act on.
 - {movecheck} shows what moving the stack to another host takes along and what stops it. It only reads.
+- {stackexport} writes the stack into an encrypted file, to move it to another host, after a passphrase and a question.
 - {hookadd} and {hookremove} manage webhooks. They work once a webhook receiver is set up.
 - {grantadd} and {grantremove} manage grants.
 - {containerlogs} opens the log of the containers and {files} the files of the stack folder.

@@ -117,6 +117,7 @@ func (r pkgReader) Installed(ctx context.Context, names []string) (map[string]st
 
 // detectRecipes finds every recipe of reg on the host.
 func detectRecipes(ctx context.Context, reg *recipe.Registry, rd recipe.Reader, st recipe.State, backend string) (softwareRead, error) {
+	reg = reg.For(backend)
 	out := softwareRead{backend: backend, reg: reg}
 	for _, name := range reg.Names() {
 		rec, _ := reg.Get(name)

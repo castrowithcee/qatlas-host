@@ -112,6 +112,7 @@ func startCfg(t *testing.T, peer func(net.Conn) (uint32, error), tweak func(stat
 		peerUID: peer,
 		// Neither exists, so no test reads the recipes or the CrowdSec of the machine it runs on.
 		recipeState: filepath.Join(dir, "recipes.json"), cscliPath: filepath.Join(dir, "cscli"),
+		profileDir: filepath.Join(dir, "profile"),
 	}
 	tweak(e.stateDir, &cfg)
 	ctx, cancel := context.WithCancel(context.Background())

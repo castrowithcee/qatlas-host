@@ -114,6 +114,8 @@ func (m *Model) overviewOpen() tea.Cmd {
 		m.sys.page = pageUpdates
 	case strings.HasPrefix(it.key, resourcesKey):
 		m.sys.page = pageResources
+	case it.key == profileKey:
+		m.set.page, m.set.form = pageProfiles, nil
 	}
 	if it.area == areaSecurity {
 		m.sec.page = secAssess
