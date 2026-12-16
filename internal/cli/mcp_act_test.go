@@ -199,7 +199,7 @@ func TestMCPActRefusesEverythingElse(t *testing.T) {
 	asUser(t, 1000)
 	var calls, names []string
 	for _, e := range tools.All() {
-		if e.Class != tools.ClassPropose && !mcpGrantable(e) {
+		if isCoupled(e) || e.Class != tools.ClassPropose && !mcpGrantable(e) {
 			names = append(names, e.Name)
 			calls = append(calls, mcpTool(toolAct, `{"name":"`+e.Name+`","arguments":{}}`))
 		}

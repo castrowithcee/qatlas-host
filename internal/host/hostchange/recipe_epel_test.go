@@ -14,12 +14,17 @@ import (
 // epelPlan plans the install of restic on an invented host of the RHEL family with the given files and packages.
 func epelPlan(t *testing.T, osRelease string, files map[string]string, rpms string) (Plan, error) {
 	t.Helper()
+	return epelRecipePlan(t, recipes.Restic(), osRelease, files, rpms)
+}
+
+func epelRecipePlan(t *testing.T, rec recipe.Recipe, osRelease string, files map[string]string, rpms string) (Plan, error) {
+	t.Helper()
 	fsys := fstest.MapFS{"etc/os-release": {Data: []byte(osRelease)}}
 	for p, c := range files {
 		fsys[p] = &fstest.MapFile{Data: []byte(c)}
 	}
 	env := pkgmgr.Env{FS: fsys, Run: func(context.Context, string, ...string) ([]byte, error) { return []byte(rpms), nil }}
-	reg, err := recipe.NewRegistry(recipes.Restic())
+	reg, err := recipe.NewRegistry(rec)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -27,7 +32,7 @@ func epelPlan(t *testing.T, osRelease string, files map[string]string, rpms stri
 	if err := RegisterRecipeActions(r, RecipeHost{Env: env, Recipes: reg}); err != nil {
 		t.Fatal(err)
 	}
-	return r.Describe(ActionRecipeInstall, []string{"restic"}, nil)
+	return r.Describe(ActionRecipeInstall, []string{rec.Name}, nil)
 }
 
 func commandLines(p Plan) string {
@@ -59,6 +64,22 @@ func TestInstallOnRockyWithoutEPELSetsItUpInTheSameStep(t *testing.T) {
 	// the repository file and its key are written before the package is installed
 	if strings.Index(cmds, "qhost-epel.repo") > strings.Index(cmds, "dnf -y install") {
 		t.Errorf("the source comes after the package:\n%s", cmds)
+	}
+}
+
+func TestFail2banOnTheRHELFamilyInstallsTheServerFromEPELWithoutTheFirewalldPackage(t *testing.T) {
+	for major, osRelease := range map[string]string{"9": rocky9, "10": "ID=almalinux\nVERSION_ID=\"10.0\"\n"} {
+		p, err := epelRecipePlan(t, recipes.Fail2ban(), osRelease, nil, "bash 0:5.1-1\n")
+		if err != nil {
+			t.Fatal(err)
+		}
+		cmds := commandLines(p)
+		if !strings.Contains(p.Sentence, "EPEL "+major) || !strings.Contains(cmds, "fail2ban-server python3-systemd nftables") || strings.Contains(cmds, "fail2ban python3-systemd") {
+			t.Errorf("release %s: %s\n%s", major, p.Sentence, cmds)
+		}
+		if strings.Contains(cmds, "firewall") {
+			t.Errorf("release %s: the install touches firewalld:\n%s", major, cmds)
+		}
 	}
 }
 

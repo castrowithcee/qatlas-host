@@ -109,7 +109,7 @@ func (s *server) stationList(c *call) (any, error) {
 			res.Stations = append(res.Stations, control.StationInfo{ID: k.ID, Role: account.Role, Fingerprint: k.Fingerprint()})
 		}
 	}
-	last, err := auditlog.LastByStation(s.logDir, ids)
+	last, err := auditlog.LastByStation(s.logDir, ids, uint32(os.Getuid()))
 	if err != nil {
 		return nil, fmt.Errorf("read the action log: %w", err)
 	}

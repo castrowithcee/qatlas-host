@@ -3,6 +3,8 @@ package recipes
 import (
 	"strings"
 	"testing"
+
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
 func fail2banFiles(t *testing.T, backend string, values map[string]string) string {
@@ -19,7 +21,11 @@ func fail2banFiles(t *testing.T, backend string, values map[string]string) strin
 	if err != nil {
 		t.Fatal(err)
 	}
+	checked[recipe.HostRHELMajor] = "9"
 	files, err := rec.Files(backend, checked)
+	if backend == "dnf" && len(files) == 4 {
+		files = files[2:] // after the source of EPEL and its key
+	}
 	if err != nil || len(files) != 2 || files[0].Path != "/etc/fail2ban/jail.d/qhost.local" || files[1].Path != "/etc/fail2ban/fail2ban.d/qhost.local" {
 		t.Fatalf("%v %v", files, err)
 	}
@@ -53,8 +59,11 @@ func TestFail2banRendersTheSettings(t *testing.T) {
 
 func TestFail2banInstallsItsPackagesAndService(t *testing.T) {
 	rec := Fail2ban()
-	if got := strings.Join(rec.Packages(), " "); got != "fail2ban python3-systemd nftables" {
-		t.Fatal(got)
+	// The package fail2ban of EPEL would make firewalld the ban action of every other jail.
+	for backend, want := range map[string]string{"apt": "fail2ban python3-systemd nftables", "dnf": "fail2ban-server python3-systemd nftables"} {
+		if got := strings.Join(rec.For(backend).Packages(), " "); got != want || !rec.InstallableOn(backend) {
+			t.Fatalf("%s: %s", backend, got)
+		}
 	}
 	if got := strings.Join(rec.Units(), " "); got != "fail2ban.service" {
 		t.Fatal(got)

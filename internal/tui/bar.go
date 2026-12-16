@@ -22,6 +22,9 @@ func (m *Model) barActions() []kittui.BarAction {
 	if m.clogShown() || (m.formShown() && !tabPage) || (m.modal != nil && m.modal.sheet()) {
 		return nil
 	}
+	if m.area == areaControl {
+		return m.controlBarActions()
+	}
 	return m.areaBarActions()
 }
 

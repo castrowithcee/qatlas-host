@@ -39,10 +39,19 @@ func (m *Model) pageAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		if run := m.securityAction(id); run != nil {
 			return run(), true
 		}
-	case areaBackups:
-		return m.backupsAction(id)
-	case areaNetwork:
-		return m.networkPageAction(id)
+	case areaBackups, areaNetwork, areaControl:
+		return m.ownAreaAction(id)
 	}
 	return nil, false
+}
+
+// ownAreaAction gives a key to the areas that are a screen of their own: Backups, Network and Control.
+func (m *Model) ownAreaAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
+	switch m.area {
+	case areaBackups:
+		return m.backupsAction(id)
+	case areaControl:
+		return m.controlAction(id)
+	}
+	return m.networkPageAction(id)
 }

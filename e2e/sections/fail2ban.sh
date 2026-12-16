@@ -12,24 +12,51 @@
 # sudo (a password prompt is answered when sudo asks one): fail2ban no longer bans the address and the list is empty.
 # With a short first block set with software configure, the second ban of the same address lasts twice as long.
 # Removing the recipe ends the section, and what the packages leave is purged, so the host has the packages it had before.
-# Debian only: on the RHEL family fail2ban comes from EPEL, which the local package source does not hold.
+# On the Rocky Linux hosts the packages come from the copy of EPEL that the section epel serves: the recipe sets EPEL up
+# and installs fail2ban-server without fail2ban-firewalld, so that firewalld stays out of every jail.
 # Needs install: the host service, the release and the journal of the host changes. The root helper, which alone
 # reads the bans, comes with an update only; the section sets it up with the repair of the doctor. It uses the
-# helpers of the section software.
+# helpers of the sections software and epel.
 # Sourced by run.sh; defines only functions and constants.
 
-# f2b_known prints the packages that dpkg knows on the host, installed or with configuration files left, sorted.
+# f2b_known prints the packages that the host knows, on Debian also those with configuration files left, sorted.
 f2b_known() {
-	docker exec "$host" dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | awk '$1 != "un" { print $2 }' | sort
+	case $host_os in
+	rocky*) docker exec "$host" rpm -qa --queryformat '%{NAME}\n' | grep -vx gpg-pubkey | sort -u ;;
+	*) docker exec "$host" dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | awk '$1 != "un" { print $2 }' | sort ;;
+	esac
 }
 
-# f2b_purge purges every package that dpkg knows now but did not at the start of the section, and the files of
+# f2b_source makes the packages of fail2ban available: the local package source on Debian, the copy of EPEL on Rocky.
+f2b_source() {
+	case $host_os in rocky*) epel_serve ;; *) packages_provide_updates ;; esac
+}
+
+# f2b_source_reset undoes f2b_source.
+f2b_source_reset() {
+	case $host_os in rocky*) epel_unserve ;; *) packages_reset_updates ;; esac
+}
+
+# f2b_by_hand installs fail2ban without qhost.
+f2b_by_hand() {
+	case $host_os in
+	rocky*)
+		docker exec "$host" sh -ec 'dnf install -y -q --nogpgcheck --repofrompath="byhand,file://$(echo /srv/e2e-epel/pub/epel/*/Everything/*)" fail2ban-server
+			rm -rf /var/cache/dnf/byhand*' ;;
+	*) docker exec "$host" env DEBIAN_FRONTEND=noninteractive apt-get install -y -q fail2ban python3-systemd nftables ;;
+	esac
+}
+
+# f2b_purge purges every package that the host knows now but did not at the start of the section, and the files of
 # fail2ban that no package owns.
 f2b_purge() {
 	f2b_extra=$(f2b_known | comm -13 "$work/fail2ban-packages" -)
 	if [ -n "$f2b_extra" ]; then
 		# The names go unquoted on purpose: one argument per package.
-		docker exec "$host" env DEBIAN_FRONTEND=noninteractive apt-get purge -y -q $f2b_extra >/dev/null || return 1
+		case $host_os in
+		rocky*) docker exec "$host" rpm -e $f2b_extra >/dev/null || return 1 ;;
+		*) docker exec "$host" env DEBIAN_FRONTEND=noninteractive apt-get purge -y -q $f2b_extra >/dev/null || return 1 ;;
+		esac
 	fi
 	docker exec "$host" rm -rf /etc/fail2ban /var/lib/fail2ban
 }
@@ -126,6 +153,8 @@ f2b_tui_lift() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
+	# tmux 3.2 of Rocky Linux 9 gives a detached session 80 columns whatever new-session asks for.
+	tui_tmux resize-window -t qdtui -x 120 -y 40 || fail 'cannot size the interface'
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_area security
 	tui_subtab_click Firewall sub-tab
@@ -163,19 +192,19 @@ f2b_tui_sudo_or_done() {
 # scenario_fail2ban runs the section; see its head.
 scenario_fail2ban() {
 	f2b_client=$prefix-fail2ban-client
+	case $host_os in rocky*) f2b_sshd=sshd f2b_package=fail2ban-server ;; *) f2b_sshd=ssh f2b_package=fail2ban ;; esac
 	step 'the root helper is set up the way an update sets it up, and sshd runs'
 	out=$(as_admin 'sudo qhost doctor --fix helper-unit.content --confirm --yes 2>&1') || true
 	[ "$(docker exec "$host" systemctl is-active qhost-helper.socket)" = active ] || fail "the doctor did not set up the root helper: $out"
-	wait_for 'sshd to run' 30 docker exec "$host" systemctl is-active --quiet ssh
+	wait_for 'sshd to run' 30 docker exec "$host" systemctl is-active --quiet "$f2b_sshd"
 	f2b_known >"$work/fail2ban-packages"
 	step 'no tool bans yet: the assessment names bans.none with the recipe fail2ban as its fix'
 	printf '%s' "$(f2b_assess)" | jq -e '[.findings[] | select(.id == "bans.none")] | length == 1 and .[0].fix.action == "recipe.install" and .[0].fix.args == ["fail2ban"]' >/dev/null ||
 		fail "the assessment lacks bans.none with its fix: $(f2b_assess)"
-	packages_provide_updates || fail 'cannot refresh the local package source'
+	f2b_source || fail 'cannot provide the package source of fail2ban'
 
 	step 'a fail2ban installed by hand is foreign: list and show name it so, bans reads it, install refuses it and changes nothing'
-	docker exec "$host" env DEBIAN_FRONTEND=noninteractive apt-get install -y -q fail2ban python3-systemd nftables >/dev/null ||
-		fail 'cannot install fail2ban by hand from the local package source'
+	f2b_by_hand >/dev/null || fail 'cannot install fail2ban by hand from the package source'
 	f2b_sum=$(f2b_etc_sum)
 	[ "$(software_status fail2ban)" = foreign ] || fail "software list shows $(software_status fail2ban) for a fail2ban that qhost did not install, want foreign"
 	out=$(as_admin 'qhost --output json software show fail2ban 2>&1') || fail "qhost software show fail2ban failed: $out"
@@ -185,12 +214,26 @@ scenario_fail2ban() {
 	printf '%s' "$out" | grep -q 'take it over' || fail "the refused software install does not point to take-over: $out"
 	[ "$(f2b_etc_sum)" = "$f2b_sum" ] || fail 'the refused software install changed /etc/fail2ban'
 	docker exec "$host" test ! -e /etc/qhost/recipes.json || fail 'the refused software install wrote the state file'
+
+	step 'software take-over leads the fail2ban that is there and changes nothing of it; ending the lead keeps it'
+	software_apply take-over fail2ban >/dev/null
+	[ "$(software_status fail2ban)" = taken-over ] || fail "software list shows $(software_status fail2ban) after the take-over, want taken-over"
+	software_apply remove fail2ban >/dev/null
+	[ -n "$(package_version "$f2b_package")" ] || fail 'software remove of a taken-over fail2ban removed its package'
+	[ "$(f2b_etc_sum)" = "$f2b_sum" ] || fail 'the take-over or its end changed /etc/fail2ban'
+	docker exec "$host" rm -f /etc/qhost/recipes.json
 	f2b_purge || fail 'cannot purge the fail2ban installed by hand'
 
 	step 'sudo qhost software install runs fail2ban with the file of qhost: the nftables action and the journal of the system'
 	flat=$(software_apply install fail2ban maxretry=3 bantime=5m)
 	[ -n "$(json_value "$flat" journal_id)" ] || fail "software install reports no journal entry: $flat"
 	[ "$(docker exec "$host" systemctl is-active fail2ban)" = active ] || fail 'fail2ban does not run after software install'
+	case $host_os in
+	rocky*)
+		docker exec "$host" test -e "$epel_repo" || fail 'software install fail2ban did not set EPEL up'
+		[ -z "$(package_version fail2ban-firewalld)" ] || fail 'software install fail2ban brought fail2ban-firewalld'
+		;;
+	esac
 	conf=$(docker exec "$host" cat /etc/fail2ban/jail.d/qhost.local) || fail 'software install did not write jail.d/qhost.local'
 	for want in '[sshd]' 'enabled = true' 'banaction = nftables-multiport' 'backend = systemd' 'bantime = 5m' 'bantime.increment = true' 'maxretry = 3' \
 		'ignoreip = 127.0.0.1/8 ::1'; do
@@ -266,12 +309,12 @@ scenario_fail2ban() {
 
 	step 'sudo qhost software remove removes the packages qhost installed'
 	software_apply remove fail2ban >/dev/null
-	for pkg in fail2ban python3-systemd nftables; do
+	for pkg in "$f2b_package" python3-systemd nftables; do
 		grep -qx "$pkg" "$work/fail2ban-packages" || [ -z "$(package_version "$pkg")" ] || fail "$pkg is still installed after software remove"
 	done
 	docker rm -f "$f2b_client" >/dev/null || fail 'cannot remove the client container'
 	f2b_purge || fail 'cannot purge what the packages of fail2ban left'
 	docker exec "$host" rm -f /etc/qhost/recipes.json
-	packages_reset_updates || fail 'cannot reset the package source'
+	f2b_source_reset || fail 'cannot reset the package source'
 	log "scenario: fail2ban banned $f2b_ip after failed SSH logins; the unban $unban_id and its undo are journaled"
 }
