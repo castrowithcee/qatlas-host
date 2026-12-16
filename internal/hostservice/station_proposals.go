@@ -6,16 +6,20 @@ import (
 	"fmt"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
 
 // stationCommand returns the command a control station of role may ask under name. The role is that of the account of
-// the peer, so the questions about proposals are out of reach for every station of the role read. They are in no
-// registry: nobody but a control station has them.
+// the peer, so the questions about proposals are out of reach for every station of the role read. They and the
+// question for the backup keys are in no registry: nobody but a control station has them.
 func (s *server) stationCommand(role, name string) (control.Command, bool) {
 	if control.StationQuestion(name) {
 		cmd, ok := s.commands.Lookup(name)
 		return cmd, ok && cmd.AccessFor(nil).Class == control.ClassRead
+	}
+	if name == control.StationBackupKeysCommand {
+		return control.Command{Class: control.ClassRead, Scope: control.ScopeHost, Handle: handler(s.stationBackupKeys(role))}, true
 	}
 	if role != control.StationRolePropose {
 		return control.Command{}, false
@@ -41,6 +45,8 @@ func stationArgs(command string) bool {
 // proposals.
 func (s *server) stationAction(command string) string {
 	switch command {
+	case control.StationBackupKeysCommand:
+		return auditlog.OperationBackupKeysRead
 	case control.StationProposeCommand:
 		command = control.ProposalSubmitCommand
 	case control.StationWithdrawCommand:

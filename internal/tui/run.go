@@ -152,6 +152,7 @@ func Run(opts Options) error {
 	}
 	m.ts.src = readTailscaleSystem
 	m.bk.src = readBackupTargetsSystem
+	m.bk.kept.src = readKeptKeysSystem
 	m.sw.src = readSoftwareSystem
 	m.sw.rt.src = readRoutesSystem(opts.Backend)
 	m.nb.src = readNetbirdSystem

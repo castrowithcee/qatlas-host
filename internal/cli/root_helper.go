@@ -115,8 +115,8 @@ func serviceUIDs() []uint32 {
 // them one way for all, and turns their refusals into those of the helper.
 type helperStations struct{}
 
-func (helperStations) Pair(id, key, role string, now time.Time) error {
-	err := hostchange.PairStation(id, key, role, now)
+func (helperStations) Pair(id, key, role, recipient string, now time.Time) error {
+	err := hostchange.PairStation(id, key, role, recipient, now)
 	switch {
 	case errors.Is(err, hostchange.ErrNoInvitation):
 		return roothelper.ErrNoInvitation

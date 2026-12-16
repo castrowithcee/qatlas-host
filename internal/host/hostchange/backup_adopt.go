@@ -134,7 +134,11 @@ func (h BackupHost) planAdopt(args []string, secret []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, Argf("%v", err)
 	}
-	setup := targetCommands(a.name, a.target, in.Key, access, "adopt", openToAdopt)
+	kept, keep, err := keepNewKey(a.name)
+	if err != nil {
+		return Plan{}, err
+	}
+	setup := append(targetCommands(a.name, a.target, in.Key, access, "adopt", openToAdopt), keep...)
 	commands := func(files []backupFile) []Command {
 		return slices.Concat(setup, h.enableCommands(files), a.offCommands())
 	}
@@ -142,7 +146,7 @@ func (h BackupHost) planAdopt(args []string, secret []byte) (Plan, error) {
 	var before map[string]bool
 	wasEnabled := false
 	return Plan{
-		Sentence: a.sentence(),
+		Sentence: a.sentence() + kept,
 		Commands: commands(h.preview(backuprun.ServicePath, backuprun.TimerPath, backuprun.SettingsPath,
 			backuprun.CheckServicePath, backuprun.CheckTimerPath)),
 		Redact: append(in.Secrets(), access),
@@ -158,7 +162,8 @@ func (h BackupHost) planAdopt(args []string, secret []byte) (Plan, error) {
 		Seal: func(ctx context.Context) (json.RawMessage, error) {
 			return json.Marshal(h.adoptedState(ctx, a, before, wasEnabled))
 		},
-		Check: func(ctx context.Context) error { return h.checkAdopt(ctx, a, files) },
+		Check:  func(ctx context.Context) error { return h.checkAdopt(ctx, a, files) },
+		Notice: func() string { return notKeptNotice(a.name) },
 	}, nil
 }
 
@@ -335,7 +340,7 @@ func (h BackupHost) inverseAdopt(prev json.RawMessage) (Plan, error) {
 	cmds = append(cmds, removeBackupCommands(st.Target)...)
 	return Plan{
 		Sentence: fmt.Sprintf("Give the backup %s back to what started it before: %s, switch off the regular backup of qhost and "+
-			"delete the units this change wrote, and remove the backup target %s with its encrypted key and access. The "+
+			"delete the units this change wrote, and remove the backup target %s with its encrypted key, the copies of it for control stations and its access. The "+
 			"repository with its snapshots and the settings in %s stay.", st.ID, old, st.Target, backuprun.SettingsPath),
 		Commands: cmds,
 		Check: func(context.Context) error {

@@ -3,10 +3,10 @@
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                [ d entfernen ] [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
-  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS                        LETZTER ZUGRIFF                                
-  ──────────────────────────────────────────────────────────────────────────────────────────                            
-> office   lesen     SHA256:╔═ Host ═══════════════════════════════════════════════════════╗                            
-  lab      anfragen  SHA256:║ Schlüssel ersetzt                                            ║                            
+  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS                        SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF            
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────        
+> office   lesen     SHA256:╔═ Host ═══════════════════════════════════════════════════════╗ 2026-10-28 09:30:00        
+  lab      anfragen  SHA256:║ Schlüssel ersetzt                                            ║ nie                        
                             ║                                                              ║                            
                             ║ Der neue Schlüssel ist auf 1 von 3 gekoppelten Hosts.        ║                            
                             ║                                                              ║                            

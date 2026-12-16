@@ -14,6 +14,7 @@ const (
 	textColRole          kittui.TextID = "col.role"
 	textColFingerprint   kittui.TextID = "col.fingerprint"
 	textColLastAccess    kittui.TextID = "col.lastaccess"
+	textColKeepsKeys     kittui.TextID = "col.keepskeys"
 	textStationsEmpty    kittui.TextID = "stations.empty"
 	textStationReading   kittui.TextID = "stations.reading"
 	textStationFailed    kittui.TextID = "stations.failed"
@@ -39,6 +40,7 @@ func stationEnglish() map[kittui.TextID]string {
 		textColRole:        "role",
 		textColFingerprint: "key fingerprint",
 		textColLastAccess:  "last access",
+		textColKeepsKeys:   "keys kept",
 		textStationsEmpty: "No control station is set up. A control station asks this host questions over SSH, either only to read or also to propose changes. " +
 			"Press {new} to invite one: this host makes a token that the other machine pastes to pair, or press {pair} to pair this host with another one. " +
 			"The lines of stations are in " + stationKeyFiles(" and ") + ", which only root can write.",
@@ -60,6 +62,7 @@ func stationGerman() map[kittui.TextID]string {
 		textColRole:        "Rolle",
 		textColFingerprint: "Fingerabdruck des Schlüssels",
 		textColLastAccess:  "letzter Zugriff",
+		textColKeepsKeys:   "Schlüssel verwahrt",
 		textStationsEmpty: "Keine Leitstelle eingerichtet. Eine Leitstelle stellt diesem Host über SSH Fragen, entweder nur lesend oder auch mit Änderungsvorschlägen. " +
 			"Drücke {new}, um eine einzuladen: Dieser Host erzeugt ein Token, das die andere Maschine zum Koppeln einfügt, oder drücke {pair}, um diesen Host mit einem anderen zu koppeln. " +
 			"Die Zeilen der Leitstellen stehen in " + stationKeyFiles(" und ") + ", die nur root schreiben kann.",

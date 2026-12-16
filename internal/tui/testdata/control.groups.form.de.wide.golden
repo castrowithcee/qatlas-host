@@ -1,0 +1,30 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Gruppe des Hosts                                                                                                      
+                                                                                                                        
+Eine Gruppe ordnet nur die Liste dieser Leitstelle. Sie geht nie an den Host und gibt niemandem ein Recht. Eine Gruppe  
+besteht, solange ihr ein Host zugeordnet ist.                                                                           
+                                                                                                                        
+                        ╔══════════════════════════════════════════════════════════════════════════════════════════════╗
+> Gruppe                ║ keine Gruppe                                                                               ▾ ║
+                        ╚══════════════════════════════════════════════════════════════════════════════════════════════╝
+                        Wähle eine Gruppe, keine Gruppe oder eine neue Gruppe.                                          
+                        ╭──────────────────────────────────────────────────────────────────────────────────────────────╮
+  Name der neuen Gruppe │ leer                                                                                         │
+                        ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen         tab Nächstes Feld  shift+tab Voriges Feld  3/3

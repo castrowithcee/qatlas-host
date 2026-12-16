@@ -85,6 +85,27 @@ func mustOpen(t *testing.T, e env) *pairings.Store {
 	return s
 }
 
+func TestRedeemingOffersTheKeyForTheBackupKeysAndSaysWhetherItWasTaken(t *testing.T) {
+	for answer, want := range map[string]bool{
+		`{"v":1,"ok":true,"result":{"id":"office","escrow":true}}` + "\n": true, `{"v":1,"ok":true,"result":{"id":"office"}}` + "\n": false,
+	} {
+		e := start(t, 0)
+		token, host := redeemToken(t, answer, time.Hour)
+		var res control.RedeemResult
+		if err := e.do(control.ControlRedeemCommand, control.RedeemArgs{Token: token}, &res); err != nil || res.KeepsBackupKeys != want {
+			t.Fatalf("result = %+v, %v", res, err)
+		}
+		key, err := pairings.LoadEscrowKey(e.stateDir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if line := <-host.Lines; !strings.Contains(line, `"escrow":"`+key.Recipient()+`"`) || strings.Contains(line, key.Text()) {
+			t.Fatal("the host did not get the public half alone")
+		}
+		noSecretInLog(t, e, token, key.Text())
+	}
+}
+
 func TestRedeemingRefusalsKeepNothing(t *testing.T) {
 	for name, c := range map[string]struct {
 		answer  string

@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
@@ -88,6 +89,8 @@ type Config struct {
 	resourceTicker func(time.Duration) (<-chan time.Time, func())
 	// oomEvents replaces the read of the kills for lack of memory through the root helper. Tests set it.
 	oomEvents func(context.Context, time.Time) (roothelper.OOMEvents, error)
+	// updatesRead replaces the read of the pending updates through the package manager. Tests set it.
+	updatesRead func(context.Context) (pkgmgr.Overview, error)
 	// security replaces the sources of the security watch and turns it on. Tests set it.
 	security *securityHooks
 	// profileEnv replaces the access of the building blocks of a profile to the host. Tests set it.
@@ -101,6 +104,9 @@ type Config struct {
 	// recipeState and cscliPath are the state file of the recipes and the program cscli, whose presence tells a
 	// CrowdSec that qhost does not lead; empty means recipe.StatePath and /usr/bin/cscli. Tests set them.
 	recipeState, cscliPath string
+	// backupTargets and backupKeys are the list of the backup targets and their keys encrypted for control stations;
+	// empty means backuptarget.FilePath and backuptarget.KeptKeysPath. Tests set them.
+	backupTargets, backupKeys string
 	// profileDir is the folder of the assigned profiles, profileGit and profileProbe reach the Git server of the profile
 	// source and profileTicker is the clock of its reads; empty means profile.Dir, internal/gitrepo, hostkey.Probe and
 	// time.NewTicker. Tests set them.

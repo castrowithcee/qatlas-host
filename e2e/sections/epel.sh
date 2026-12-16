@@ -1,5 +1,5 @@
 #!/bin/sh
-# Section epel: the recipes restic and borg on the Rocky Linux hosts, where their packages are only in EPEL. A copy of
+# Section epel: the recipes restic, borg, fzf and micro on the Rocky Linux hosts, where their packages are only in EPEL. A copy of
 # EPEL is built into the base image (see base.Dockerfile): the real packages with the signature of EPEL, an index and a
 # metalink that names it. The file server of the fakes serves it on the host for mirrors.fedoraproject.org, the
 # address of the metalink in the .repo file that qhost writes, and for the mirror the metalink names; the other package
@@ -8,8 +8,9 @@
 # nothing. With --confirm it then writes the .repo file and the key of EPEL, turns CRB on and installs the package from
 # the copy, whose signature the key checks; the undo takes all of it back, CRB included. A second install, of borg,
 # finds the .repo file of the first run, writes nothing of EPEL again and leaves the file as it was; removing both tools
-# keeps the file, as it does for every package source qhost wrote. The section puts the host back as it found it.
-# On Debian it does nothing: restic and borg are in the sources of the distribution, which the section software installs
+# keeps the file, as it does for every package source qhost wrote. fzf and micro install, are taken over and are removed with
+# the same source. The section puts the host back as it found it.
+# On Debian it does nothing: the four tools are in the sources of the distribution, which the section software installs
 # from.
 # Needs install: the host service and the release; the helpers of the section software.
 # Sourced by run.sh; defines only functions and constants.
@@ -60,7 +61,7 @@ scenario_epel() {
 	case $host_os in
 	rocky*) ;;
 	*)
-		log 'scenario: restic and borg come from the distribution on this host; nothing to do for EPEL'
+		log 'scenario: the tools of EPEL come from the distribution on this host; nothing to do for EPEL'
 		return 0
 		;;
 	esac
@@ -116,6 +117,22 @@ scenario_epel() {
 	[ -z "$(package_version borgbackup)$(package_version restic)" ] || fail 'software remove left a package'
 	docker exec "$host" test -e "$epel_repo" || fail 'software remove took the source of EPEL away'
 
+	step 'fzf and micro install from EPEL, are taken over when they are there, and removing a taken-over tool keeps it'
+	for tool in fzf micro; do
+		software_apply install "$tool" >/dev/null
+		docker exec "$host" "$tool" --version >/dev/null || fail "$tool does not run after software install $tool"
+		[ "$(software_status "$tool")" = installed ] || fail "software list shows $(software_status "$tool") for $tool, want installed"
+		software_apply remove "$tool" >/dev/null
+		[ -z "$(package_version "$tool")" ] || fail "$tool is still installed after software remove $tool"
+		docker exec "$host" dnf install -y -q "$tool" >/dev/null || fail "cannot install $tool by hand"
+		[ "$(software_status "$tool")" = foreign ] || fail "software list shows $(software_status "$tool") for $tool installed by hand, want foreign"
+		software_apply take-over "$tool" >/dev/null
+		[ "$(software_status "$tool")" = taken-over ] || fail "software list shows $(software_status "$tool") for $tool, want taken-over"
+		software_apply remove "$tool" >/dev/null
+		[ -n "$(package_version "$tool")" ] || fail "software remove of a taken-over $tool removed its package"
+		docker exec "$host" rpm -e "$tool" || fail "cannot remove $tool"
+	done
+
 	step 'a host that has EPEL from epel-release is left alone'
 	docker exec "$host" sh -ec 'cp '"$epel_repo"' /etc/yum.repos.d/epel.repo && rm -f '"$epel_repo"
 	out=$(as_admin 'sudo qhost software install restic 2>&1') && fail "software install without --confirm succeeded: $out"
@@ -123,5 +140,5 @@ scenario_epel() {
 	docker exec "$host" rm -f /etc/yum.repos.d/epel.repo
 
 	epel_unserve
-	log "scenario: restic installed with EPEL as $install_id and taken back, borg installed from the source that was there"
+	log "scenario: restic installed with EPEL as $install_id and taken back, borg, fzf and micro installed from the source that was there"
 }

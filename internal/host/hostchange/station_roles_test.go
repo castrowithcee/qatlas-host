@@ -25,7 +25,7 @@ func rolesFixture(t *testing.T, read, propose string) (f *fileFixture, readFile,
 func proposeInvite(t *testing.T, id string, expires time.Time) (line, blob string) {
 	t.Helper()
 	blob = newBlob(t)
-	return InviteLine(id, expires.UTC().Format(inviteExpiryLayout), blob, StationRolePropose) + "\n", blob
+	return InviteLine(id, expires.UTC().Format(inviteExpiryLayout), blob, StationRolePropose, false) + "\n", blob
 }
 
 func wantFile(t *testing.T, path, want string) {
@@ -89,7 +89,7 @@ func TestAnIDOrAKeyOfOneRoleIsRefusedForTheOther(t *testing.T) {
 			t.Errorf("%s: the step accepts", name)
 		}
 	}
-	if err := PairStation("desk", known, StationRolePropose, inviteNowFixed); !errors.Is(err, ErrKeyInUse) {
+	if err := PairStation("desk", known, StationRolePropose, "", inviteNowFixed); !errors.Is(err, ErrKeyInUse) {
 		t.Errorf("pairing with a key of the other file: %v", err)
 	}
 	wantFile(t, readFile, read)
@@ -102,10 +102,10 @@ func TestPairingAndSwapStayInTheFileOfTheRole(t *testing.T) {
 	read := readLine("office", other)
 	_, readFile, proposeFile, _ := rolesFixture(t, read, line)
 	key := newBlob(t)
-	if err := PairStation("desk", key, StationRoleRead, inviteNowFixed); !errors.Is(err, ErrNoInvitation) {
+	if err := PairStation("desk", key, StationRoleRead, "", inviteNowFixed); !errors.Is(err, ErrNoInvitation) {
 		t.Fatalf("an invitation of propose paired as read: %v", err)
 	}
-	if err := PairStation("desk", key, StationRolePropose, inviteNowFixed); err != nil {
+	if err := PairStation("desk", key, StationRolePropose, "", inviteNowFixed); err != nil {
 		t.Fatal(err)
 	}
 	wantFile(t, proposeFile, stationLine("desk", "ssh-ed25519 "+key+" role=propose"))
@@ -127,7 +127,7 @@ func TestPairingAndSwapStayInTheFileOfTheRole(t *testing.T) {
 	}
 	wantFile(t, proposeFile, stationLine("desk", "ssh-ed25519 "+next+" role=propose"))
 	wantFile(t, readFile, read)
-	if err := PairStation("desk", newBlob(t), "admin", inviteNowFixed); err == nil {
+	if err := PairStation("desk", newBlob(t), "admin", "", inviteNowFixed); err == nil {
 		t.Fatal("another role has a key file")
 	}
 }
@@ -137,7 +137,7 @@ func TestAnInvitationThatNamesTheOtherRoleCountsNowhere(t *testing.T) {
 	wrongInPropose, _ := inviteAt(t, "office", inviteNowFixed.Add(-time.Hour))
 	_, readFile, proposeFile, _ := rolesFixture(t, wrongInRead, wrongInPropose)
 	for _, c := range [][2]string{{"desk", StationRoleRead}, {"desk", StationRolePropose}, {"office", StationRolePropose}} {
-		if err := PairStation(c[0], newBlob(t), c[1], inviteNowFixed.Add(-2*time.Hour)); !errors.Is(err, ErrNoInvitation) {
+		if err := PairStation(c[0], newBlob(t), c[1], "", inviteNowFixed.Add(-2*time.Hour)); !errors.Is(err, ErrNoInvitation) {
 			t.Errorf("%v: %v", c, err)
 		}
 	}

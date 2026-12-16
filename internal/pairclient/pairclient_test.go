@@ -22,6 +22,8 @@ type fixture struct {
 	host *pairclienttest.Host
 	tok  pairtoken.Token
 	own  ssh.PublicKey
+	// recipient is what the station wants the backup keys encrypted to; empty sends none.
+	recipient string
 }
 
 func newFixture(t *testing.T, answer func(string) []byte) fixture {
@@ -34,8 +36,8 @@ func newFixture(t *testing.T, answer func(string) []byte) fixture {
 	return fixture{host: host, tok: tok, own: own.PublicKey()}
 }
 
-func (f fixture) redeem(limit time.Duration) (string, error) {
-	return Redeem(context.Background(), f.tok, f.own, testwait.Scale(limit))
+func (f fixture) redeem(limit time.Duration) (Result, error) {
+	return Redeem(context.Background(), f.tok, f.own, f.recipient, testwait.Scale(limit))
 }
 
 func answers(s string) func(string) []byte { return func(string) []byte { return []byte(s) } }
@@ -60,9 +62,9 @@ func noLine(t *testing.T, f fixture) {
 
 func TestRedeemSendsOnlyThePublicKeyAndReturnsTheId(t *testing.T) {
 	f := newFixture(t, answers(okAnswer))
-	id, err := f.redeem(5 * time.Second)
-	if err != nil || id != "office" {
-		t.Fatalf("redeem = %q, %v", id, err)
+	res, err := f.redeem(5 * time.Second)
+	if err != nil || res.ID != "office" {
+		t.Fatalf("redeem = %+v, %v", res, err)
 	}
 	want := `{"v":1,"key":"` + strings.TrimSpace(string(ssh.MarshalAuthorizedKey(f.own))) + `"}`
 	if got := <-f.host.Lines; got != want {
@@ -128,6 +130,7 @@ func TestAnAnswerThatIsNotOneValidLineIsUnclear(t *testing.T) {
 		"no line end":    `{"v":1,"ok":true,"result":{"id":"office"}}`,
 		"two lines":      okAnswer + okAnswer,
 		"unknown field":  `{"v":1,"ok":true,"result":{"id":"office"},"extra":1}` + "\n",
+		"escrow unasked": `{"v":1,"ok":true,"result":{"id":"office","escrow":true}}` + "\n",
 		"other version":  `{"v":2,"ok":true,"result":{"id":"office"}}` + "\n",
 		"other id":       `{"v":1,"ok":true,"result":{"id":"intruder"}}` + "\n",
 		"ok with error":  `{"v":1,"ok":true,"result":{"id":"office"},"error":{"code":"x","message":"y"}}` + "\n",
@@ -171,9 +174,9 @@ func TestRedeemLogsInAsTheAccountOfTheRoleOfTheToken(t *testing.T) {
 		host := pairclienttest.Start(t, pairclienttest.Options{Invite: invite.PublicKey(), Role: c.host, Answer: answers(okAnswer)})
 		tok := pairtoken.Token{Address: host.Address, Port: host.Port, HostKeyType: host.KeyType, HostKeyFingerprint: host.Fingerprint,
 			ID: "office", Role: c.token, Expires: time.Now().Add(time.Hour), Key: string(pem)}
-		id, err := Redeem(context.Background(), tok, own.PublicKey(), testwait.Scale(5*time.Second))
-		if c.ok && (err != nil || id != "office") {
-			t.Errorf("%+v: %q, %v", c, id, err)
+		res, err := Redeem(context.Background(), tok, own.PublicKey(), "", testwait.Scale(5*time.Second))
+		if c.ok && (err != nil || res.ID != "office") {
+			t.Errorf("%+v: %+v, %v", c, res, err)
 		}
 		if !c.ok {
 			wantCode(t, err, control.CodePairUnreachable)

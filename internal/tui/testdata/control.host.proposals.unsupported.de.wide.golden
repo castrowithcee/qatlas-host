@@ -1,22 +1,17 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                       [ x Einen Dienst neu starten ] [ p Rezept installieren ] [ u Updates einspielen ]
-                                                                                                                        
-╭─ Zustand ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Zustand            erreichbar                                                                                        │
-│ Zuletzt abgefragt  2026-10-28 09:30:00                                                                               │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Version          v1.4.0                                                                                              │
-│ CPU              12 %                                                                                                │
-│ Kerne            4                                                                                                   │
-│ Last 1/5/15 min  0.50 / 0.40 / 0.30                                                                                  │
-│ Speicher         2.0 GiB / 8.0 GiB  25 %                                                                             │
-│ Swap             0 B / 2.0 GiB  0 %                                                                                  │
-│ Alarme           2                                                                                                   │
-│ Letztes Backup   nicht verfügbar                                                                                     │
-│ Offene Updates   nicht verfügbar                                                                                     │
+   [ s Schlüssel zeigen ] [ g Gruppe ] [ x Einen Dienst neu starten ] [ p Rezept installieren ] [ u Updates einspielen ]
+│ CPU                      12 %                                                                                        │
+│ Kerne                    4                                                                                           │
+│ Last 1/5/15 min          0.50 / 0.40 / 0.30                                                                          │
+│ Speicher                 2.0 GiB / 8.0 GiB  25 %                                                                     │
+│ Swap                     0 B / 2.0 GiB  0 %                                                                          │
+│ Alarme                   2                                                                                           │
+│ Letztes Backup           2026-10-28 03:05:00 ok                                                                      │
+│ Offene Updates           7 (2 Sicherheit), Neustart                                                                  │
+│ Neustart nötig           ja                                                                                          │
+│ Paketliste aktualisiert  2026-10-28 06:00:00                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Dateisysteme ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                                                                                        │
@@ -32,8 +27,13 @@
 │ Kennung dieser Leitstelle auf dem Host  office                                                                       │
 │ Rolle                                   anfragen                                                                     │
 │ Gekoppelt seit                          2026-10-20 08:00:00                                                          │
+│ Gruppe                                  -                                                                            │
 │ Fingerabdruck des Host-Keys                                                                                          │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Backup-Schlüssel ───────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Dieser Host hat eine ältere Version und bietet nicht an, seine Backup-Schlüssel zu verwahren. Entferne diese         │
+│ Leitstelle nach dem Update auf jenem Host und lade sie dort neu ein.                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Vorschläge ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Auf dem Host ändert sich nichts, bis dort ein Admin einen Vorschlag übernimmt. Der Stand kommt jedes Mal vom Host.   │
@@ -41,4 +41,4 @@
 │ Die qhost-Version auf dem Host kennt keine Vorschläge einer Leitstelle.                                              │
 │ Nächster Schritt: Aktualisiere qhost auf dem Host und drücke dann R.                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  40/40
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  47/47

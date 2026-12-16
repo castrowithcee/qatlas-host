@@ -3,12 +3,10 @@
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                [ d entfernen ] [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
-  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS                        LETZTER ZUGRIFF                                
-  ──────────────────────────────────────────────────────────────────────────────────────────                            
-> office   lesen     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  2026-10-28 09:30:00                            
-  lab      anfragen  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  nie                                            
-                                                                                                                        
-                                                                                                                        
+  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS                        SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF            
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────        
+> office   lesen     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  nein                2026-10-28 09:30:00        
+  lab      anfragen  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  nein                nie                        
                                                                                                                         
                                                                                                                         
                             ╔═ Host ändern ════════════════════════════════════════════════╗                            
@@ -22,14 +20,16 @@
                             ║ Schlüssel der Leitstelle anmelden kann. Das Token mit dem    ║                            
                             ║ privaten Teil erscheint einmal auf dem nächsten Bildschirm   ║                            
                             ║ und wird nirgends gespeichert. Der Reiter Änderungen nimmt   ║                            
-                            ║ die Einladung zurück.                                        ║                            
+                            ║ die Einladung zurück. Die Leitstelle kann außerdem die       ║                            
+                            ║ Schlüssel der Backups dieses Hosts verwahren, jeden so       ║                            
+                            ║ verschlüsselt, dass nur sie ihn liest. Koppelt sie ohne      ║                            
+                            ║ dies, bleibt sie ohne die Schlüssel.                         ║                            
                             ║ $ sudo qhost control invite --confirm --output json          ║                            
-                            ║   --expires=1h --id=camp                                     ║                            
+                            ║   --expires=1h --id=camp --keep-backup-keys=true             ║                            
                             ║                                                              ║                            
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

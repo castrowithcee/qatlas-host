@@ -62,14 +62,16 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 		Long: "A control station reaches this host over SSH as a system account, which has no shell: its key in the key file of\n" +
 			"the account allows one forced command only, which answers a fixed list of questions and can swap the key of that\n" +
 			"station for a new one it sends, in its own line and nothing else. Each role has its own account, key file and\n" +
-			"channel: " + control.StationUser + " for the role read, whose stations ask for the status and load of this host, and\n" +
+			"channel: " + control.StationUser + " for the role read, whose stations ask for the status, load, alerts,\n" +
+			"last backup and open updates of this host, and\n" +
 			control.StationProposeUser + " for the role propose, whose stations may also send proposals of the kind host-change, list\n" +
 			"them and withdraw them, each station its own only; an administrator of this host decides on them as on any other\n" +
 			"('qhost help proposals'). The role comes from the account alone. The host service records every request with the\n" +
 			"id of the station in the action log ('qhost audit'). list shows the stations of both key files with their role,\n" +
 			"the fingerprint of their key and the time of their latest request; it needs no sudo for an administrator. invite\n" +
 			"prints a token, once, that a control station pastes to couple with this host: it holds a single-use key that is\n" +
-			"valid for 1 hour by default and can only register the permanent key of the station. When the station sends that\n" +
+			"valid for 1 hour by default and can only register the permanent key of the station. By default the station then also\n" +
+			"keeps the keys of the backup targets of this host, encrypted so that only the station reads them. When the station sends that\n" +
 			"key, the host service checks the invitation and has the root helper replace the line of the single-use key with\n" +
 			"the line of the station, so the token is used up; the root helper also removes expired invitations when the host\n" +
 			"service starts and every hour after. Both are in the action log. remove ends the access of a station at once,\n" +
@@ -77,8 +79,12 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"commands, a confirmation, the journal and undo of 'qhost host apply' (actions control.invite and\n" +
 			"control.remove). redeem is the other side: it takes the token of another host, checks its host key against the\n" +
 			"token and couples this host to it (needs sudo). hosts shows the coupled hosts with the latest result of the host\n" +
-			"service (state, version, load) while the purpose area control is on. rekey swaps the key of this host on every\n" +
-			"coupled host without a new token (needs sudo). propose sends a coupled host that gave this host the role propose a\n" +
+			"service (state, version, load, alerts, last backup, open updates, kept backup keys) while the purpose area control is on.\n" +
+			"backup-keys shows the keys of the backup targets this host keeps of its coupled hosts, also of one that is lost\n" +
+			"(needs sudo).\n" +
+			"rekey swaps the key of this host on every coupled host without a new token (needs sudo). group puts the coupled\n" +
+			"hosts into groups that only order the list of hosts, never sent to a host (needs sudo). propose sends a coupled\n" +
+			"host that gave this host the role propose a\n" +
 			"proposal to install its updates, install a recipe or restart a service, proposals lists them with their state and\n" +
 			"withdraw takes one back; they need no sudo, and nothing changes there until an administrator of that host applies\n" +
 			"a proposal. See 'qhost help host-admin'.",
@@ -86,7 +92,7 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 	}
 	group.AddCommand(newControlListCommand(program, state), newControlRemoveCommand(program, state, secrets),
 		newControlInviteCommand(program, state, secrets), newControlPairCommand(), newControlRedeemCommand(program, state, secrets), newControlHostsCommand(program, state),
-		newControlRekeyCommand(program, state), newControlProposeCommand(program, state), newControlProposalsCommand(program, state),
+		newControlRekeyCommand(program, state), newControlBackupKeysCommand(program, state, secrets), newControlGroupCommand(program, state), newControlProposeCommand(program, state), newControlProposalsCommand(program, state),
 		newControlWithdrawCommand(program, state), newControlServeCommand())
 	return group
 }
@@ -132,10 +138,10 @@ func newControlPairCommand() *cobra.Command {
 			if !control.ValidStationID(id) {
 				return errors.New("the id of the control station is not valid")
 			}
-			register := func(ctx context.Context, key string) (json.RawMessage, error) {
+			register := func(ctx context.Context, key, recipient string) (json.RawMessage, error) {
 				var out json.RawMessage
 				err := client.Do(client.WithStation(ctx, id), ownStationEndpoint(), controlserve.PairTimeout, control.StationPairCommand,
-					control.StationPairArgs{Key: key}, &out)
+					control.StationPairArgs{Key: key, Escrow: recipient}, &out)
 				return out, err
 			}
 			return controlserve.Pair(c.Context(), c.InOrStdin(), c.OutOrStdout(), register)

@@ -85,7 +85,7 @@ func (f *storageFixture) overview(t *testing.T) map[string]control.StorageInfo {
 func TestInstanceStorageOverviewNamesEveryStoreWithSizeOldestAndRetention(t *testing.T) {
 	f := newStorageFixture(t)
 	got := f.overview(t)
-	for _, key := range []string{"deploy/state.json", "deploy/runs", "audit", "service-log", "backups", "changelog-cache", "sizes.json"} {
+	for _, key := range []string{"deploy/state.json", "deploy/runs", "audit", "service-log", "backups", "changelog-cache", "sizes.json", "runtime.db"} {
 		if _, ok := got[key]; !ok {
 			t.Errorf("the overview lacks %s", key)
 		}
@@ -93,6 +93,9 @@ func TestInstanceStorageOverviewNamesEveryStoreWithSizeOldestAndRetention(t *tes
 	f.checkRetained(t, got)
 	if r := got["deploy/state.json"]; r.Retention.Count != 50 {
 		t.Errorf("deploy/state.json = %+v", r)
+	}
+	if r := got["runtime.db"]; r.SizeBytes == 0 || r.Oldest != nil {
+		t.Errorf("runtime.db = %+v", r)
 	}
 	if s := got["sizes.json"]; s.SizeBytes == 0 || !s.Retention.None() {
 		t.Errorf("sizes.json = %+v", s)
@@ -140,6 +143,9 @@ func TestInstanceStorageCleanupDeletesOnlyExpiredAndNeedsRoot(t *testing.T) {
 		if s.Code != "" {
 			t.Errorf("%s: %s %s", s.Key, s.Code, s.Message)
 		}
+	}
+	if _, ok := freed["runtime.db"]; !ok {
+		t.Error("the cleanup does not report the runtime data")
 	}
 	if freed["service-log"].FreedBytes == 0 || freed["changelog-cache"].FreedBytes == 0 {
 		t.Errorf("freed = %+v", freed)
