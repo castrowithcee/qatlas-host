@@ -34,12 +34,15 @@ type moveCheck struct {
 	log    *slog.Logger
 }
 
-func registerMoveCheckCommand(r *control.Registry, eng *sourceSet, creds *credentials.Store, g *grants.Store,
-	engineID string, sizes *stacksize.Service, log *slog.Logger) error {
+func newMoveCheck(eng *sourceSet, creds *credentials.Store, g *grants.Store, engineID string, sizes *stacksize.Service, log *slog.Logger) *moveCheck {
 	m := &moveCheck{eng: eng, creds: creds, grants: g, engine: cmp.Or(engineID, control.EngineSystem), log: log}
 	if sizes != nil && sizes.Measurer != nil {
 		m.images, _ = sizes.Measurer.Engine.(imageEngine)
 	}
+	return m
+}
+
+func registerMoveCheckCommand(r *control.Registry, m *moveCheck) error {
 	return r.Register(control.StackMoveCheckCommand, inStack(reading(m.handle), stackField))
 }
 
@@ -51,20 +54,23 @@ func (m *moveCheck) handle(ctx context.Context, raw json.RawMessage) (any, error
 	if !backup.ValidStack(a.Stack) {
 		return nil, control.NewError(control.CodeInvalid, "the stack name is not valid")
 	}
-	return m.check(ctx, a.Stack)
+	return m.check(ctx, a.Stack, false)
 }
 
 // moveRun is one check: the stack with its source and the result being built.
 type moveRun struct {
-	m     *moveCheck
-	ctx   context.Context
+	m   *moveCheck
+	ctx context.Context
+	// held says the caller holds the run slot of the stack, so the active run is its own.
+	held  bool
 	ref   stackRef
 	owned []stackRef
 	res   control.StackMoveCheckResult
 }
 
-// check is the whole check of one stack. The export asks it too, and refuses when res.CanExport is false.
-func (m *moveCheck) check(ctx context.Context, name string) (control.StackMoveCheckResult, error) {
+// check is the whole check of one stack. The export asks it too, and refuses when res.CanExport is false; held says the
+// caller holds the run slot of the stack.
+func (m *moveCheck) check(ctx context.Context, name string, held bool) (control.StackMoveCheckResult, error) {
 	owned, _, err := m.eng.ownedStacks()
 	if err != nil {
 		return control.StackMoveCheckResult{}, err
@@ -73,7 +79,7 @@ func (m *moveCheck) check(ctx context.Context, name string) (control.StackMoveCh
 		if o.st.Name != name {
 			continue
 		}
-		c := &moveRun{m: m, ctx: ctx, ref: o, owned: owned, res: control.StackMoveCheckResult{
+		c := &moveRun{m: m, ctx: ctx, held: held, ref: o, owned: owned, res: control.StackMoveCheckResult{
 			Stack: printable(name), Engine: m.engine, Blocks: []control.StackMoveIssue{}, Warnings: []control.StackMoveIssue{},
 		}}
 		c.blocks()
@@ -145,7 +151,7 @@ func (c *moveRun) blockWork() {
 	snap, err := c.ref.src.eng.Snapshot()
 	if err != nil {
 		c.notChecked(control.StackMoveRunActive, "the state of the runs could not be read", true)
-	} else if snap.Active[st.Name] != "" {
+	} else if snap.Active[st.Name] != "" && !c.held {
 		c.block(control.StackMoveRunActive, "a run of the stack is going on", "Wait for the run to end, or cancel it with 'qhost cancel <stack>'.", "")
 	}
 }

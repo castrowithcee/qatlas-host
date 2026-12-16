@@ -36,11 +36,11 @@
 ╭─ Webhooks ────────║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen   ║───────────────────╮
 │ Kein Webhook-Empfä║                                  anderen Host mitnimmt und was ihn aufhält.  ║                   │
 ╰───────────────────║                                  Das liest nur.                              ║───────────────────╯
-╭─ Freigaben ───────║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des   ║───────────────────╮
-│ Eine Freigabe gilt║                                  Bildschirms.                                ║                   │
-│ Keine Freigaben fü║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des    ║                   │
-╰───────────────────║                                  Bildschirms.                                ║───────────────────╯
-╭─ Backups ─────────║ 1-17 von 29                                                                  ║───────────────────╮
+╭─ Freigaben ───────║   Q          Export              Schreibt den Stack in eine neue             ║───────────────────╮
+│ Eine Freigabe gilt║                                  verschlüsselte Datei, um ihn auf einen      ║                   │
+│ Keine Freigaben fü║                                  anderen Host zu ziehen: fragt nach der      ║                   │
+╰───────────────────║                                  Datei, prüft den Stack, zeigt einmal eine   ║───────────────────╯
+╭─ Backups ─────────║ 1-15 von 30                                                                  ║───────────────────╮
 │ 20261030T140100Z-0║                                                                              ║                   │
 │   10-30 14:01  12.║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                   │
 │ 20261023T031000Z-4╚══════════════════════════════════════════════════════════════════════════════╝                   │

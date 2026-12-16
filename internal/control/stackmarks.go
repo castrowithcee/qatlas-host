@@ -1,6 +1,10 @@
 package control
 
-import "time"
+import (
+	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/resourcecheck"
+)
 
 // ObserveInfo is a running observation time: the update run and commit, when the time began and ends, and the
 // step the update took (the image version variable and its versions before and after). A field the service
@@ -31,7 +35,8 @@ type FailureInfo struct {
 	Kind      string    `json:"kind"`
 	Container string    `json:"container,omitempty"`
 	Since     time.Time `json:"since"`
-	// Cause is oom for a container killed for lack of memory, empty otherwise. Finding is what Docker said about
+	// Cause is oom for a container killed for lack of memory, or the kind of the resource at its limit (pids,
+	// memory, memory-high, cpu, disk, inodes), empty otherwise. Finding is what Docker said about
 	// the container when it failed, nil when it was not read.
 	Cause   string          `json:"cause,omitempty"`
 	Finding *FailureFinding `json:"finding,omitempty"`
@@ -47,6 +52,8 @@ type FailureFinding struct {
 	Restarts  int            `json:"restarts"`
 	Probes    []FailureProbe `json:"healthchecks,omitempty"`
 	Lines     []string       `json:"log_lines,omitempty"`
+	// Resources is the check of the resources of the container, nil when none was made.
+	Resources *resourcecheck.Check `json:"resources,omitempty"`
 }
 
 // FailureProbe is one result of a healthcheck.

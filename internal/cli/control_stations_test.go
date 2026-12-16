@@ -19,14 +19,14 @@ func TestControlListShowsStationsWithFingerprintAndLastAccess(t *testing.T) {
 	startFakeHostService(t, fakeHandlers{control.StationListCommand: func(json.RawMessage) any {
 		return control.StationListResult{Stations: []control.StationInfo{
 			{ID: "office", Role: "read", Fingerprint: "SHA256:examplefingerprint", LastAccess: &last},
-			{ID: "quiet", Role: "read"},
+			{ID: "quiet", Role: "propose"},
 		}}
 	}})
 	code, stdout, stderr := run(t, "control", "list", "--output", "json")
 	if code != 0 {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
-	for _, want := range []string{`"office"`, `SHA256:examplefingerprint`, `2030-03-04T05:06:07Z`, `"quiet"`, `"never"`} {
+	for _, want := range []string{`"office"`, `SHA256:examplefingerprint`, `2030-03-04T05:06:07Z`, `"quiet"`, `"never"`, `"read"`, `"propose"`} {
 		if !strings.Contains(stdout, want) {
 			t.Errorf("stdout lacks %s: %s", want, stdout)
 		}
@@ -98,8 +98,10 @@ func TestControlRemoveNeedsRootAndAValidID(t *testing.T) {
 }
 
 func TestTheActionOfTheRemovalFitsTheLinesOfTheKeyFile(t *testing.T) {
-	if hostchange.StationKeysPath() != control.StationKeysFile {
-		t.Fatalf("the action changes %s, the account reads %s", hostchange.StationKeysPath(), control.StationKeysFile)
+	for _, a := range control.StationAccounts() {
+		if hostchange.StationKeysPath(a.Role) != a.KeysFile() {
+			t.Fatalf("the action changes %s, the account reads %s", hostchange.StationKeysPath(a.Role), a.KeysFile())
+		}
 	}
 	line := stationkeys.Key{ID: "office", Type: "ssh-ed25519", Key: "AAAAexample", Comment: "demo"}.Line()
 	if !strings.HasPrefix(line, hostchange.StationLinePrefix("office")) {

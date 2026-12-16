@@ -112,7 +112,7 @@ func (n *notifyService) runEvent(ev engine.Event) {
 
 func notifyFinding(f engine.ContainerFinding) notifier.Finding {
 	out := notifier.Finding{Service: f.Service, State: f.State, Health: f.Health,
-		ExitCode: f.ExitCode, OOMKilled: f.OOMKilled, Restarts: f.Restarts, Lines: f.Lines}
+		ExitCode: f.ExitCode, OOMKilled: f.OOMKilled, Restarts: f.Restarts, Lines: f.Lines, Resources: f.Resources}
 	for _, p := range f.Probes {
 		out.Probes = append(out.Probes, notifier.Probe{ExitCode: p.ExitCode, Output: p.Output})
 	}

@@ -15,6 +15,7 @@ install        setup_service
 install        scenario_host_service
 install        scenario_host_changes
 profiles       scenario_profiles
+profiles       scenario_profile_source
 packages       scenario_package_updates
 packages       scenario_package_auto_updates
 firewalld      scenario_firewalld
@@ -212,6 +213,7 @@ software
 epel
 tailscale
 docker
+fail2ban
 '
 
 # scenario_sections prints the names of all sections.

@@ -75,6 +75,7 @@ func (a recipeActions) parse(id string, args []string, noSettings bool) (recipe.
 	if !ok {
 		return recipe.Recipe{}, nil, Argf("%v", a.recipes.Unknown(args[0]))
 	}
+	rec = rec.For(pkgmgr.BackendName(a.env))
 	if noSettings {
 		if len(args) > 1 {
 			return recipe.Recipe{}, nil, Argf("%s takes the recipe name only", id)

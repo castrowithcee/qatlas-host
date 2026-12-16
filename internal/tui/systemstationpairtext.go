@@ -1,11 +1,7 @@
 package tui
 
 import (
-	"fmt"
-
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
-
-	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
 // The texts of pairing on Host > Control stations: the token an invitation makes and the form that redeems it.
@@ -20,6 +16,8 @@ const (
 	textFieldStationID      kittui.TextID = "field.stationid"
 	textFieldStationExpires kittui.TextID = "field.stationexpires"
 	textFieldStationAddress kittui.TextID = "field.stationaddress"
+	textFieldStationRole    kittui.TextID = "field.stationrole"
+	textHintStationRole     kittui.TextID = "hint.stationrole"
 	textFieldStationToken   kittui.TextID = "field.stationtoken"
 	textHintStationID       kittui.TextID = "hint.stationid"
 	textHintStationExpires  kittui.TextID = "hint.stationexpires"
@@ -65,12 +63,15 @@ func stationPairEnglish() map[kittui.TextID]string {
 		textFieldStationID:      "Station id",
 		textFieldStationExpires: "Valid for",
 		textFieldStationAddress: "Address of this host",
-		textFieldStationToken:   "Token",
-		textHintStationID:       "The name the station gets here: lower-case letters, digits and dashes, at most 32. Empty makes one.",
-		textHintStationExpires:  "How long the token works, such as 30m or 1h, at most 24h.",
-		textHintStationAddress:  "What the station connects to. Empty takes the first global address of this host.",
-		textHintStationToken:    "The whole line that starts with qhost-pair-.",
-		textLeadStationInvite: "A token lets one other machine become a control station of this host: it may then ask read-only questions over SSH. " +
+		textFieldStationRole:    "Role",
+		textHintStationRole: "Read: the station sees status, load and alerts of this host and changes nothing. " +
+			"Propose: it sees the same and may also propose changes, which only an admin on this host can run.",
+		textFieldStationToken:  "Token",
+		textHintStationID:      "The name the station gets here: lower-case letters, digits and dashes, at most 32. Empty makes one.",
+		textHintStationExpires: "How long the token works, such as 30m or 1h, at most 24h.",
+		textHintStationAddress: "What the station connects to. Empty takes the first global address of this host.",
+		textHintStationToken:   "The whole line that starts with qhost-pair-.",
+		textLeadStationInvite: "A token lets one other machine become a control station of this host: it may then ask questions over SSH, as far as the role you choose allows. " +
 			"Nothing happens until you confirm with sudo. The token is shown once.",
 		textLeadStationPair: "Paste the token that the other host made. It stays hidden, is never stored and never part of a command line. " +
 			"Nothing is sent until you confirm with sudo.",
@@ -81,10 +82,10 @@ func stationPairEnglish() map[kittui.TextID]string {
 		textProblemStationToken:   "This is no pairing token. Copy the whole line from the other host.",
 		textProblemStationEnded:   "This token has ended. Make a new one on the other host.",
 
-		textAskStationInvite: "Invite a control station (id: %s, valid for %s)?",
+		textAskStationInvite: "Invite a control station (id: %s, role: %s, valid for %s)?",
 		textStationIDMade:    "made for you",
-		textWhatStationInvite: fmt.Sprintf("This host makes a single-use key and adds its public half to %s, with an end time that SSH enforces and a command that can only register the permanent key of the station. "+
-			"The token with the private half is shown once on the next screen and kept nowhere. The Changes tab takes the invitation back.", control.StationKeysFile),
+		textWhatStationInvite: ("This host makes a single-use key and adds its public half to %s, with an end time that SSH enforces and a command that can only register the permanent key of the station. " +
+			"The token with the private half is shown once on the next screen and kept nowhere. The Changes tab takes the invitation back."),
 		textStationTokenFor:     "Token for the control station %s",
 		textStationTokenOnce:    "It is shown only now and does not appear again. Copy it before closing, then paste it on the other host under Pair with a host or into 'sudo qhost control redeem'.",
 		textStationTokenEnds:    "It works once and ends at %s UTC. The station will connect to %s port %d.",
@@ -115,12 +116,15 @@ func stationPairGerman() map[kittui.TextID]string {
 		textFieldStationID:      "Kennung",
 		textFieldStationExpires: "Gültig für",
 		textFieldStationAddress: "Adresse dieses Hosts",
-		textFieldStationToken:   "Token",
-		textHintStationID:       "Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern und Bindestriche, höchstens 32. Leer erzeugt eine.",
-		textHintStationExpires:  "Wie lange das Token gilt, etwa 30m oder 1h, höchstens 24h.",
-		textHintStationAddress:  "Womit sich die Leitstelle verbindet. Leer nimmt die erste globale Adresse dieses Hosts.",
-		textHintStationToken:    "Die ganze Zeile, die mit qhost-pair- beginnt.",
-		textLeadStationInvite: "Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden: Er darf dann über SSH nur lesende Fragen stellen. " +
+		textFieldStationRole:    "Rolle",
+		textHintStationRole: "Lesen: Die Leitstelle sieht Zustand, Auslastung und Alarme dieses Hosts und ändert nichts. " +
+			"Anfragen: Sie sieht dasselbe und darf zusätzlich Änderungen vorschlagen, ausführen kann sie nur ein Admin auf diesem Host.",
+		textFieldStationToken:  "Token",
+		textHintStationID:      "Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern und Bindestriche, höchstens 32. Leer erzeugt eine.",
+		textHintStationExpires: "Wie lange das Token gilt, etwa 30m oder 1h, höchstens 24h.",
+		textHintStationAddress: "Womit sich die Leitstelle verbindet. Leer nimmt die erste globale Adresse dieses Hosts.",
+		textHintStationToken:   "Die ganze Zeile, die mit qhost-pair- beginnt.",
+		textLeadStationInvite: "Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden: Er darf dann über SSH Fragen stellen, so weit es die gewählte Rolle erlaubt. " +
 			"Erst nach deiner Bestätigung mit sudo passiert etwas. Das Token wird einmal gezeigt.",
 		textLeadStationPair: "Füge das Token ein, das der andere Host erzeugt hat. Es bleibt verdeckt, wird nie gespeichert und steht nie in einer Befehlszeile. " +
 			"Erst nach deiner Bestätigung mit sudo wird etwas gesendet.",
@@ -131,10 +135,10 @@ func stationPairGerman() map[kittui.TextID]string {
 		textProblemStationToken:   "Das ist kein Kopplungs-Token. Kopiere die ganze Zeile vom anderen Host.",
 		textProblemStationEnded:   "Dieses Token ist abgelaufen. Erzeuge auf dem anderen Host ein neues.",
 
-		textAskStationInvite: "Eine Leitstelle einladen (Kennung: %s, gültig für %s)?",
+		textAskStationInvite: "Eine Leitstelle einladen (Kennung: %s, Rolle: %s, gültig für %s)?",
 		textStationIDMade:    "wird erzeugt",
-		textWhatStationInvite: fmt.Sprintf("Dieser Host erzeugt einen Einmal-Schlüssel und trägt dessen öffentlichen Teil in %s ein, mit einer Endzeit, die SSH durchsetzt, und einem Befehl, der nur den dauerhaften Schlüssel der Leitstelle anmelden kann. "+
-			"Das Token mit dem privaten Teil erscheint einmal auf dem nächsten Bildschirm und wird nirgends gespeichert. Der Reiter Änderungen nimmt die Einladung zurück.", control.StationKeysFile),
+		textWhatStationInvite: ("Dieser Host erzeugt einen Einmal-Schlüssel und trägt dessen öffentlichen Teil in %s ein, mit einer Endzeit, die SSH durchsetzt, und einem Befehl, der nur den dauerhaften Schlüssel der Leitstelle anmelden kann. " +
+			"Das Token mit dem privaten Teil erscheint einmal auf dem nächsten Bildschirm und wird nirgends gespeichert. Der Reiter Änderungen nimmt die Einladung zurück."),
 		textStationTokenFor:     "Token für die Leitstelle %s",
 		textStationTokenOnce:    "Es erscheint nur jetzt und nicht wieder. Kopiere es vor dem Schließen und füge es dann auf dem anderen Host unter Mit Host koppeln oder in 'sudo qhost control redeem' ein.",
 		textStationTokenEnds:    "Es gilt einmal und endet um %s UTC. Die Leitstelle verbindet sich mit %s, Port %d.",

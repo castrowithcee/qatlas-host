@@ -7,8 +7,8 @@
 # qhost uninstall --purge then removes the state folders, the state and configuration of the instance, the users and
 # the groups. The test user, its home, its rootless engine and its container stay. Only old-release follows, which
 # installs an earlier release afresh.
-# The account of the control stations that selfupdate made goes with it. Needs selfupdate: the deploy unit it put
-# aside, the webhook receiver and that account. Needs rootless: the drop-in of the
+# The two accounts of the control stations that selfupdate made go with it. Needs selfupdate: the deploy unit it put
+# aside, the webhook receiver and those accounts. Needs rootless: the drop-in of the
 # instance with its stack folder. Needs backups: the regular backup it leaves switched on with its target in a folder
 # on the host. The uninstall removes its timer and unit and leaves its settings, the target, its encrypted key and the
 # repository in the folder; the scenario then puts them back. It also keeps the cache and state folders of the backup and its
@@ -39,16 +39,20 @@ rootless_kept() {
 		[ "$(as_rootless "docker inspect -f '{{.State.Running}}' $un_ct")" = true ]
 }
 
-# control_station_files succeeds when the account of the control stations and everything made for it is $1, present
-# or gone: the user, the group, the home with the key file, the entry as login shell, the rule and the channel.
+# control_station_files succeeds when the two accounts of the control stations and everything made for them is $1,
+# present or gone: the users, the groups, the homes with the key files, the entry as login shell, the rules and the
+# channels.
 control_station_files() {
-	for p in /var/lib/qhost-control /usr/local/bin/qhost-control-shell /etc/tmpfiles.d/qhost-control.conf /run/qhost-control; do
+	for p in /var/lib/qhost-control /var/lib/qhost-control-propose /usr/local/bin/qhost-control-shell /etc/tmpfiles.d/qhost-control.conf \
+		/etc/tmpfiles.d/qhost-control-propose.conf /run/qhost-control /run/qhost-control-propose; do
 		if docker exec "$host" test -e "$p" || docker exec "$host" test -L "$p"; then now=present; else now=gone; fi
 		[ "$now" = "$1" ] || fail "$p is $now, want $1"
 	done
 	for kind in id 'getent group'; do
-		if docker exec "$host" $kind qhost-control >/dev/null 2>&1; then now=present; else now=gone; fi
-		[ "$now" = "$1" ] || fail "'$kind qhost-control' is $now, want $1"
+		for account in qhost-control qhost-control-propose; do
+			if docker exec "$host" $kind $account >/dev/null 2>&1; then now=present; else now=gone; fi
+			[ "$now" = "$1" ] || fail "'$kind $account' is $now, want $1"
+		done
 	done
 }
 

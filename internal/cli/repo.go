@@ -242,26 +242,33 @@ func trustHostKey(c *cobra.Command, state *notRunning, url, fingerprint string) 
 	if err := repoCall(c, state, control.RepoProbeCommand, control.RepoProbeArgs{URL: url}, &probe); err != nil {
 		return probe, err
 	}
-	target := probe.Host
+	return probe, trustProbe(c, probe, fingerprint)
+}
+
+// probeTarget names the server of a probe, with its port where that is not the usual one.
+func probeTarget(probe control.RepoProbeResult) string {
 	if probe.Port != "22" {
-		target = fmt.Sprintf("%s:%s", probe.Host, probe.Port)
+		return fmt.Sprintf("%s:%s", probe.Host, probe.Port)
 	}
+	return probe.Host
+}
+
+// trustProbe returns nil once the operator trusts the host key of probe, see trustHostKey.
+func trustProbe(c *cobra.Command, probe control.RepoProbeResult, fingerprint string) error {
 	switch {
 	case fingerprint != "":
 		if fingerprint != probe.Fingerprint {
-			return probe, &cli.Failure{Code: output.CodeAuth, Message: fmt.Sprintf(
+			return &cli.Failure{Code: output.CodeAuth, Message: fmt.Sprintf(
 				"the host key of %s has fingerprint %s, not the expected %s; nothing was stored",
-				target, probe.Fingerprint, fingerprint),
+				probeTarget(probe), probe.Fingerprint, fingerprint),
 				NextStep: "Do not continue unless the difference is explained and verified out of band."}
 		}
 	case probe.Pinned:
 		// The operator confirmed exactly this key before.
 	default:
-		if err := confirmHostKey(c, target, probe); err != nil {
-			return probe, err
-		}
+		return confirmHostKey(c, probeTarget(probe), probe)
 	}
-	return probe, nil
+	return nil
 }
 
 // bindRepo grants the stack folder and has the service bind and clone it. It runs after the host key is

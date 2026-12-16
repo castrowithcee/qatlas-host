@@ -23,7 +23,8 @@ type MonitorEvent struct {
 	// Halted is set when the repair attempts did not end the failure; Attempts is how many were made.
 	Halted   bool
 	Attempts int
-	// Cause is notifier.CauseOOM on a failure whose container was killed for lack of memory, and
+	// Cause is notifier.CauseOOM on a failure whose container was killed for lack of memory, the kind of
+	// resourcecheck on one with a resource at its limit, and
 	// notifier.CauseBackupMissing on a halt because the update under observation could not be rolled back; Error
 	// then says why.
 	Cause, Error string

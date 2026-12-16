@@ -13,7 +13,8 @@ const Fail2banRecipeName = "fail2ban"
 
 // Fail2ban installs fail2ban and writes two files of its own, jail.d/qhost.local and fail2ban.d/qhost.local, so that the files and jails
 // that are there stay as they are; even the ban action is set for the jail sshd only. nftables is installed
-// itself, since apt may be set to skip the recommendations of fail2ban. python3-systemd and backend = systemd are used on every system, not only on
+// itself, since apt may be set to skip the recommendations of fail2ban. The RHEL family gets fail2ban-server of EPEL: the
+// package fail2ban there brings fail2ban-firewalld, which makes firewalld the ban action of every other jail. python3-systemd and backend = systemd are used on every system, not only on
 // Debian 12 (which has no auth.log): the recipe has no way to tell systems apart, and the journal exists
 // everywhere the recipe runs.
 func Fail2ban() recipe.Recipe {
@@ -25,10 +26,9 @@ func Fail2ban() recipe.Recipe {
 		Name:  Fail2banRecipeName,
 		Title: recipe.Text{EN: "fail2ban", DE: "fail2ban"},
 		Summary: recipe.Text{
-			EN: "Blocks addresses that fail to log in again and again. The blocks of its SSH protection are kept in their own nftables table, not among the ufw rules. Jails and files of an existing fail2ban stay as they are, qhost only adds its own files.",
-			DE: "Sperrt Adressen, die immer wieder falsche Anmeldungen versuchen. Die Sperren seines SSH-Schutzes stehen in einer eigenen nftables-Tabelle, nicht zwischen den ufw-Regeln. Jails und Dateien eines vorhandenen fail2ban bleiben, qhost ergänzt nur eigene Dateien.",
+			EN: "Blocks addresses that fail to log in again and again. The blocks of its SSH protection are kept in their own nftables table, not among the rules of ufw or firewalld. Jails and files of an existing fail2ban stay as they are, qhost only adds its own files. On RHEL, Rocky Linux and AlmaLinux it comes from EPEL, which qhost sets up after your confirmation if the host has none.",
+			DE: "Sperrt Adressen, die immer wieder falsche Anmeldungen versuchen. Die Sperren seines SSH-Schutzes stehen in einer eigenen nftables-Tabelle, nicht zwischen den Regeln von ufw oder firewalld. Jails und Dateien eines vorhandenen fail2ban bleiben, qhost ergänzt nur eigene Dateien. Auf RHEL, Rocky Linux und AlmaLinux kommt es aus EPEL, das qhost nach Ihrer Bestätigung einrichtet, wenn der Host es nicht hat.",
 		},
-		Backends: []string{"apt"}, // RHEL family: EPEL only
 		Clashes: []recipe.Clash{{Packages: []string{"crowdsec"}, Notice: recipe.Text{
 			EN: "CrowdSec is installed on this host. fail2ban and CrowdSec both read the logins of this host, so with both running an address can be blocked twice, and lifting the block in one leaves the block of the other. qhost changes neither of them because of the other.",
 			DE: "CrowdSec ist auf diesem Host installiert. fail2ban und CrowdSec werten beide die Anmeldungen dieses Hosts aus. Laufen beide, kann eine Adresse doppelt gesperrt werden, und wer die Sperre im einen aufhebt, lässt die Sperre im anderen stehen. qhost ändert keines der beiden wegen des anderen.",
@@ -62,7 +62,8 @@ func Fail2ban() recipe.Recipe {
 		Steps: []recipe.Step{
 			// About 2 KB for one block in the database of fail2ban, with the log lines it keeps, at 1000 blocks a day.
 			recipe.Space{Dir: "/var/lib/fail2ban", Setting: recipe.BanMemory, BytesPerDay: 2 << 20},
-			recipe.Package{Names: []string{"fail2ban", "python3-systemd", "nftables"}},
+			epelStep(),
+			recipe.Package{Names: []string{"fail2ban", "python3-systemd", "nftables"}, RPMNames: []string{"fail2ban-server", "python3-systemd", "nftables"}},
 			recipe.File{Path: "/etc/fail2ban/jail.d/qhost.local", Template: "fail2ban-qhost.local.tmpl"},
 			recipe.File{Path: "/etc/fail2ban/fail2ban.d/qhost.local", Template: "fail2ban-memory.local.tmpl"},
 			recipe.Service{Unit: "fail2ban.service"},
