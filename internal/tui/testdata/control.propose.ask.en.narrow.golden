@@ -9,24 +9,26 @@
 │ Last checked  2026-10-28 09:30:00                    │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Readings ───────────────────────────────────────────╮
-│ Version          v1.4.0                              │
-│ CPU              12 %                                │
-│ Cores            4                                   │
-│ Load 1/5/15 min  0.50 / 0.40 / 0.30                  │
-│ Memory           2.0 GiB / 8.0 GiB  25 %             │
-│ Swap             0 B / 2.0 GiB  0 %                  │
+│ Version               v1.4.0                         │
+│ CPU                   12 %                           │
+│ Cores                 4                              │
+│ Load 1/5/15 min       0.50 / 0.40 / 0.30             │
+│ Memory                2.0 GiB / 8.0 GiB  25 %        │
+│ Swap                  0 B / 2.0 GiB  0 %             │
 │ ╔═ Propose to install updates ═════════════════════╗ │
 │ ║ ⚠ Propose to web.example.org to install all      ║ │
 │ ║   available updates?                             ║ │
-╰─║                                                  ║─╯
-╭─║ Nothing changes on web.example.org until an      ║─╮
-│ ║ administrator there applies the proposal. That   ║ │
-╰─║ host checks it with its own rules and may refuse ║─╯
-╭─║ it.                                              ║─╮
 │ ║                                                  ║ │
-│ ║ [ yes, send the proposal ]  [ enter cancel ]     ║ │
-╰─║ y yes, send the proposal  n/esc/enter cancel     ║─╯
-╭─╚══════════════════════════════════════════════════╝─╮
+│ ║ Nothing changes on web.example.org until an      ║ │
+╰─║ administrator there applies the proposal. That   ║─╯
+╭─║ host checks it with its own rules and may refuse ║─╮
+│ ║ it.                                              ║ │
+╰─║                                                  ║─╯
+╭─║ [ yes, send the proposal ]  [ enter cancel ]     ║─╮
+│ ║ y yes, send the proposal  n/esc/enter cancel     ║ │
+│ ╚══════════════════════════════════════════════════╝ │
+╰──────────────────────────────────────────────────────╯
+╭─ Pairing ────────────────────────────────────────────╮
 │ Address                         web.example.org      │
 │ Port                            22                   │
 │ Host key type                   ssh-ed25519          │
@@ -39,6 +41,4 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────╮
 │ Nothing changes on the host until an administrator   │
-│ there applies a proposal. The state comes from the   │
-│ host each time.                                      │
-? help  k actions                                  39/49
+? help  k actions                                  39/51

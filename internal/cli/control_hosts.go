@@ -2,7 +2,6 @@ package cli
 
 import (
 	"errors"
-	"fmt"
 	"maps"
 	"slices"
 	"strings"
@@ -38,7 +37,12 @@ func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra
 			"service: reachable or not and why, the version, the load (CPU, memory, disk of /) and the time of the query.\n" +
 			"Alerts lists the processes the host ended for lack of memory in the last 24 hours, each with time, program and service\n" +
 			"('none' when there were no such processes), or '" + notAvailable + "' when the host does not answer the question, for instance\n" +
-			"an older version. The last backup and open updates are shown as '" + notAvailable + "': the hosts have no question for them yet.\n" +
+			"an older version. last_backup is 'off' when the regular backup is switched off, 'none yet' when it has not run, or the end of\n" +
+			"its last run (RFC 3339) with its result: ok, failed, or incomplete (saved, but dumps of databases failed), followed by\n" +
+			"'too old' when the run is older than expected. open_updates is the number of open updates, how many of them are security\n" +
+			"updates and whether a restart is needed, or 'unsupported' when qhost does not know the package manager of the host. Neither\n" +
+			"shows a target, an error text or a package name. The host reads the package manager at most every 5 minutes; while a slow reading\n" +
+			"runs, open_updates is the count before it, or '" + notAvailable + "' without one, and the next round has the new one.\n" +
 			"The host service logs in to each host over SSH every 5 minutes, but only while the purpose area control is on\n" +
 			"('sudo qhost area on control'), and sends it the fixed read questions only. --refresh asks the hosts now and waits\n" +
 			"up to 30 seconds for the answers. key_swap is open for a host that does not hold the current key of this host yet after\n" +
@@ -130,26 +134,7 @@ func hostsCollection(hosts []control.HostEntry) output.Collection {
 		if h.CheckedAt != nil {
 			row["checked"] = h.CheckedAt.UTC().Format(time.RFC3339)
 		}
-		if h.Version.Available {
-			row["version"] = h.Version.Value
-		}
-		if h.Alerts.Available {
-			row["alerts"] = alertsCell(h.Alerts.Value)
-		}
-		if h.Usage.Available {
-			u := h.Usage.Value
-			if u.CPUPercent != nil {
-				row["cpu"] = fmt.Sprintf("%.0f%%", *u.CPUPercent)
-			}
-			if m := u.Memory; m != nil && m.TotalBytes > 0 {
-				row["memory"] = fmt.Sprintf("%d%%", 100*m.UsedBytes/m.TotalBytes)
-			}
-			for _, f := range u.Filesystems {
-				if f.Mount == "/" && f.TotalBytes > 0 {
-					row["disk"] = fmt.Sprintf("%d%%", 100*f.UsedBytes/f.TotalBytes)
-				}
-			}
-		}
+		fillReadings(row, h)
 		out.Rows = append(out.Rows, row)
 	}
 	return out

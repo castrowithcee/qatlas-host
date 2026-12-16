@@ -37,8 +37,8 @@
                                                         
   This host logs in to each host in the list over SSH   
   every 5 minutes with its own key and asks only fixed  
-  read questions: version, load and alerts. It changes  
-  nothing on the hosts by itself: a proposal is sent    
-  only when you send one from the view of a host. Press 
-  R to ask them now.                                    
+  read questions: version, load, alerts, last backup and
+  open updates. It changes nothing on the hosts by      
+  itself: a proposal is sent only when you send one from
+  the view of a host. Press R to ask them now.          
 ? help  k actions                                    3/3

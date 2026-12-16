@@ -9,24 +9,26 @@
 │ Zuletzt abgefragt  2026-10-28 09:30:00               │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Messwerte ──────────────────────────────────────────╮
-│ Version          v1.4.0                              │
-│ CPU              12 %                                │
-│ Kerne            4                                   │
-│ Last 1/5/15 min  0.50 / 0.40 / 0.30                  │
-│ Speicher         2.0 GiB / 8.0 GiB  25 %             │
-│ Swap             0 B / 2.0 GiB  0 %                  │
+│ Version                  v1.4.0                      │
+│ CPU                      12 %                        │
+│ Kerne                    4                           │
+│ Last 1/5/15 min          0.50 / 0.40 / 0.30          │
+│ Speicher                 2.0 GiB / 8.0 GiB  25 %     │
+│ Swap                     0 B / 2.0 GiB  0 %          │
 │ ╔═ Vorschlag: Updates einspielen ══════════════════╗ │
 │ ║ ⚠ Dem Host web.example.org vorschlagen, alle     ║ │
 │ ║   verfügbaren Updates einzuspielen?              ║ │
-╰─║                                                  ║─╯
-╭─║ Auf web.example.org ändert sich nichts, bis dort ║─╮
-│ ║ ein Admin den Vorschlag übernimmt. Der Host      ║ │
-╰─║ prüft ihn mit seinen eigenen Regeln und kann ihn ║─╯
-╭─║ ablehnen.                                        ║─╮
 │ ║                                                  ║ │
-│ ║ [ ja, Vorschlag senden ]  [ enter abbrechen ]    ║ │
-╰─║ y ja, Vorschlag senden  n/esc/enter abbrechen    ║─╯
-╭─╚══════════════════════════════════════════════════╝─╮
+│ ║ Auf web.example.org ändert sich nichts, bis dort ║ │
+╰─║ ein Admin den Vorschlag übernimmt. Der Host      ║─╯
+╭─║ prüft ihn mit seinen eigenen Regeln und kann ihn ║─╮
+│ ║ ablehnen.                                        ║ │
+╰─║                                                  ║─╯
+╭─║ [ ja, Vorschlag senden ]  [ enter abbrechen ]    ║─╮
+│ ║ y ja, Vorschlag senden  n/esc/enter abbrechen    ║ │
+│ ╚══════════════════════════════════════════════════╝ │
+╰──────────────────────────────────────────────────────╯
+╭─ Kopplung ───────────────────────────────────────────╮
 │ Adresse                                 web.example… │
 │ Port                                    22           │
 │ Typ des Host-Keys                       ssh-ed25519  │
@@ -39,6 +41,4 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Vorschläge ─────────────────────────────────────────╮
 │ Auf dem Host ändert sich nichts, bis dort ein Admin  │
-│ einen Vorschlag übernimmt. Der Stand kommt jedes Mal │
-│ vom Host.                                            │
-? Hilfe  k Aktionen                                39/50
+? Hilfe  k Aktionen                                39/52

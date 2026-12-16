@@ -62,7 +62,8 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 		Long: "A control station reaches this host over SSH as a system account, which has no shell: its key in the key file of\n" +
 			"the account allows one forced command only, which answers a fixed list of questions and can swap the key of that\n" +
 			"station for a new one it sends, in its own line and nothing else. Each role has its own account, key file and\n" +
-			"channel: " + control.StationUser + " for the role read, whose stations ask for the status and load of this host, and\n" +
+			"channel: " + control.StationUser + " for the role read, whose stations ask for the status, load, alerts,\n" +
+			"last backup and open updates of this host, and\n" +
 			control.StationProposeUser + " for the role propose, whose stations may also send proposals of the kind host-change, list\n" +
 			"them and withdraw them, each station its own only; an administrator of this host decides on them as on any other\n" +
 			"('qhost help proposals'). The role comes from the account alone. The host service records every request with the\n" +
@@ -77,9 +78,10 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"commands, a confirmation, the journal and undo of 'qhost host apply' (actions control.invite and\n" +
 			"control.remove). redeem is the other side: it takes the token of another host, checks its host key against the\n" +
 			"token and couples this host to it (needs sudo). hosts shows the coupled hosts with the latest result of the host\n" +
-			"service (state, version, load) while the purpose area control is on. rekey swaps the key of this host on every\n" +
-			"coupled host without a new token (needs sudo). group puts the coupled hosts into groups that only order the list of\n" +
-			"hosts, never sent to a host (needs sudo). propose sends a coupled host that gave this host the role propose a\n" +
+			"service (state, version, load, alerts, last backup, open updates) while the purpose area control is on.\n" +
+			"rekey swaps the key of this host on every coupled host without a new token (needs sudo). group puts the coupled\n" +
+			"hosts into groups that only order the list of hosts, never sent to a host (needs sudo). propose sends a coupled\n" +
+			"host that gave this host the role propose a\n" +
 			"proposal to install its updates, install a recipe or restart a service, proposals lists them with their state and\n" +
 			"withdraw takes one back; they need no sudo, and nothing changes there until an administrator of that host applies\n" +
 			"a proposal. See 'qhost help host-admin'.",

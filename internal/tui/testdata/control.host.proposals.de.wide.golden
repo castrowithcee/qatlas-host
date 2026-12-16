@@ -2,15 +2,15 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
        [ g Gruppe ] [ z Zurückziehen ] [ x Einen Dienst neu starten ] [ p Rezept installieren ] [ u Updates einspielen ]
-│ Version          v1.4.0                                                                                              │
-│ CPU              12 %                                                                                                │
-│ Kerne            4                                                                                                   │
-│ Last 1/5/15 min  0.50 / 0.40 / 0.30                                                                                  │
-│ Speicher         2.0 GiB / 8.0 GiB  25 %                                                                             │
-│ Swap             0 B / 2.0 GiB  0 %                                                                                  │
-│ Alarme           2                                                                                                   │
-│ Letztes Backup   nicht verfügbar                                                                                     │
-│ Offene Updates   nicht verfügbar                                                                                     │
+│ Kerne                    4                                                                                           │
+│ Last 1/5/15 min          0.50 / 0.40 / 0.30                                                                          │
+│ Speicher                 2.0 GiB / 8.0 GiB  25 %                                                                     │
+│ Swap                     0 B / 2.0 GiB  0 %                                                                          │
+│ Alarme                   2                                                                                           │
+│ Letztes Backup           2026-10-28 03:05:00 ok                                                                      │
+│ Offene Updates           7 (2 Sicherheit), Neustart                                                                  │
+│ Neustart nötig           ja                                                                                          │
+│ Paketliste aktualisiert  2026-10-28 06:00:00                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Dateisysteme ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                                                                                        │
@@ -41,4 +41,4 @@
 │ 10-24 09:00  fehlgeschlagen: Den Dienst worker.service neu starten                                                   │
 │ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  46/46
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  48/48

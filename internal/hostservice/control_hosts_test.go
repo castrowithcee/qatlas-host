@@ -46,13 +46,19 @@ func startHosts(t *testing.T, areaOn bool, mutate func(*pairings.Pairing)) *host
 		if err != nil {
 			t.Fatal(err)
 		}
-		f.host = pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), MaxLines: 3, Answer: func(line string) []byte {
+		f.host = pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), MaxLines: 5, Answer: func(line string) []byte {
 			if strings.Contains(line, `"status"`) {
 				f.statuses.Add(1)
 				return []byte(hostStatusAnswer)
 			}
 			if strings.Contains(line, `"alerts.read"`) {
 				return []byte(hostAlertsAnswer)
+			}
+			if strings.Contains(line, `"backup.read"`) {
+				return []byte(pairclienttest.BackupAnswer)
+			}
+			if strings.Contains(line, `"updates.read"`) {
+				return []byte(pairclienttest.UpdatesAnswer)
 			}
 			return []byte(hostUsageAnswer)
 		}})
@@ -112,8 +118,15 @@ func TestHostsRefreshShowsAReachableHost(t *testing.T) {
 	if !h.Version.Available || h.Version.Value != "1.2.3" || !h.Usage.Available || h.Usage.Value.Cores != 4 {
 		t.Fatalf("readings = %+v", h)
 	}
-	if h.LastBackupAvailable || h.OpenUpdatesAvailable {
-		t.Fatalf("a reading without a question is available: %+v", h)
+}
+
+func TestHostsRefreshShowsTheLastBackupAndTheOpenUpdatesOfAHost(t *testing.T) {
+	h := startHosts(t, true, nil).hosts(t, true).Hosts[0]
+	if b := h.LastBackup; !b.Available || b.Value.Last == nil || b.Value.Last.Result != control.StationBackupOK || !b.Value.Enabled {
+		t.Fatalf("last backup = %+v", b)
+	}
+	if u := h.OpenUpdates; !u.Available || u.Value.Open != 5 || u.Value.Security != 2 || !u.Value.RebootRequired {
+		t.Fatalf("open updates = %+v", u)
 	}
 }
 

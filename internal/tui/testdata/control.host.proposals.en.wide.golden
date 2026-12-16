@@ -2,14 +2,14 @@
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                          [ g group ] [ z withdraw ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
-│ CPU              12 %                                                                                                │
-│ Cores            4                                                                                                   │
-│ Load 1/5/15 min  0.50 / 0.40 / 0.30                                                                                  │
-│ Memory           2.0 GiB / 8.0 GiB  25 %                                                                             │
-│ Swap             0 B / 2.0 GiB  0 %                                                                                  │
-│ Alerts           2                                                                                                   │
-│ Last backup      not available                                                                                       │
-│ Open updates     not available                                                                                       │
+│ Load 1/5/15 min       0.50 / 0.40 / 0.30                                                                             │
+│ Memory                2.0 GiB / 8.0 GiB  25 %                                                                        │
+│ Swap                  0 B / 2.0 GiB  0 %                                                                             │
+│ Alerts                2                                                                                              │
+│ Last backup           2026-10-28 03:05:00 ok                                                                         │
+│ Open updates          7 (2 security), restart                                                                        │
+│ Restart needed        yes                                                                                            │
+│ Package list updated  2026-10-28 06:00:00                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ File systems ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                                                                                        │
@@ -41,4 +41,4 @@
 │ 10-24 09:00  failed: Restart the service worker.service                                                              │
 │ Why a change failed is shown on that host only.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  47/47
+esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  49/49

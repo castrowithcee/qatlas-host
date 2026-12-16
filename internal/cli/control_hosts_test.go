@@ -104,3 +104,33 @@ func TestHostsShowTheAlertsOfAHostNewestFirstAndNoneWhenThereAreNone(t *testing.
 		}
 	}
 }
+
+func TestHostsShowTheLastBackupAndTheOpenUpdatesOfAHost(t *testing.T) {
+	at := time.Date(2030, 3, 4, 5, 6, 7, 0, time.UTC)
+	backup := func(b control.StationBackupResult) control.HostReading[control.StationBackupResult] {
+		return control.HostReading[control.StationBackupResult]{Available: true, Value: b}
+	}
+	updates := func(u control.HostUpdatesResult) control.HostReading[control.HostUpdatesResult] {
+		return control.HostReading[control.HostUpdatesResult]{Available: true, Value: u}
+	}
+	last := func(result string) *control.StationBackupLast {
+		return &control.StationBackupLast{Finished: at, Result: result}
+	}
+	rows := hostsCollection([]control.HostEntry{
+		{Name: "a", LastBackup: backup(control.StationBackupResult{}), OpenUpdates: updates(control.HostUpdatesResult{})},
+		{Name: "b", LastBackup: backup(control.StationBackupResult{Enabled: true, Notice: control.BackupNoticeMissing}),
+			OpenUpdates: updates(control.HostUpdatesResult{Supported: true})},
+		{Name: "c", LastBackup: backup(control.StationBackupResult{Enabled: true, Last: last(control.StationBackupIncomplete)}),
+			OpenUpdates: updates(control.HostUpdatesResult{Supported: true, Open: 5, Security: 2, RebootRequired: true})},
+		{Name: "d", LastBackup: backup(control.StationBackupResult{Enabled: true, Notice: control.BackupNoticeStale, Last: last(control.StationBackupOK)})},
+		{Name: "e"},
+	}).Rows
+	want := [][2]string{{"off", "unsupported"}, {"none yet", "0 open, 0 security"},
+		{"2030-03-04T05:06:07Z incomplete", "5 open, 2 security, restart needed"}, {"2030-03-04T05:06:07Z ok too old", "not available"},
+		{"not available", "not available"}}
+	for i, w := range want {
+		if rows[i]["last_backup"] != w[0] || rows[i]["open_updates"] != w[1] {
+			t.Errorf("row %d = %q, %q, want %q", i, rows[i]["last_backup"], rows[i]["open_updates"], w)
+		}
+	}
+}
