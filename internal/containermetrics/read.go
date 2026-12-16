@@ -78,6 +78,11 @@ type summary struct {
 // kept and the stored hours before that; such an hour counts whole when the period begins in it. A container
 // without a reading in the period is not listed.
 func (s *Store) Read(ctx context.Context, stack string, from, to time.Time) ([]Summary, error) {
+	out, _, err := s.ReadStack(ctx, stack, from, to)
+	return out, err
+}
+
+func (s *Store) read(ctx context.Context, stack string, from, to time.Time) (*summaries, error) {
 	f, t := from.UTC().Unix(), to.UTC().Unix()
 	// From this hour on every reading of a minute is still there.
 	var first int64
@@ -85,32 +90,35 @@ func (s *Store) Read(ctx context.Context, stack string, from, to time.Time) ([]S
 		return nil, fmt.Errorf("read container metrics: %w", err)
 	}
 	whole := (first + hour - 1) / hour * hour
-	by := summaries{}
+	by := newSummaries()
 	if err := s.readHours(ctx, by, stack, f, min(t, whole)); err != nil {
 		return nil, err
 	}
 	if err := s.readMinutes(ctx, by, stack, f, t, whole); err != nil {
 		return nil, err
 	}
-	out := make([]Summary, 0, len(by))
-	for _, x := range by {
+	return by, nil
+}
+
+// list returns the containers ordered by stack and container name.
+func (m *summaries) list() []Summary {
+	out := make([]Summary, 0, len(m.by))
+	for _, x := range m.by {
 		x.Memory, x.CPU, x.Pids = x.mem.stat(), x.cpu.stat(), x.p.stat()
 		out = append(out, x.Summary)
 	}
 	slices.SortFunc(out, func(a, b Summary) int {
 		return cmp.Or(cmp.Compare(a.Stack, b.Stack), cmp.Compare(a.Container, b.Container))
 	})
-	return out, nil
+	return out
 }
 
-type summaries map[key]*summary
-
-func (m summaries) get(stack, container string) *summary {
+func (m *summaries) get(stack, container string) *summary {
 	k := key{stack, container}
-	if m[k] == nil {
-		m[k] = &summary{Summary: Summary{Stack: stack, Container: container}}
+	if m.by[k] == nil {
+		m.by[k] = &summary{Summary: Summary{Stack: stack, Container: container}}
 	}
-	return m[k]
+	return m.by[k]
 }
 
 // filter is the condition and the argument that select a stack; col names the column.
@@ -121,7 +129,7 @@ func filter(col, stack string) (string, []any) {
 	return " AND " + col + " = ?", []any{stack}
 }
 
-func (s *Store) readHours(ctx context.Context, by summaries, stack string, from, to int64) error {
+func (s *Store) readHours(ctx context.Context, by *summaries, stack string, from, to int64) error {
 	where, args := filter("stack", stack)
 	rows, err := s.db.QueryContext(ctx, `SELECT hour, stack, container, service, samples, cpu_samples,
 		memory_min, memory_avg, memory_max, memory_p95, cpu_min, cpu_avg, cpu_max, cpu_p95, pids_min, pids_avg, pids_max, pids_p95,
@@ -149,12 +157,13 @@ func (s *Store) readHours(ctx context.Context, by summaries, stack string, from,
 		if cpu[0].Valid {
 			x.cpu.add(int(cn), cpu[0].Float64, cpu[1].Float64, cpu[2].Float64, cpu[3].Float64)
 		}
+		by.point(max(h, from), true, int(n), int(cn), m[2], m[3], cpu[2].Float64, cpu[3].Float64, cpu[0].Valid, p[2], p[3])
 		x.take(h+hour-1, service, lim, sum)
 	}
 	return rows.Err()
 }
 
-func (s *Store) readMinutes(ctx context.Context, by summaries, stack string, from, to, whole int64) error {
+func (s *Store) readMinutes(ctx context.Context, by *summaries, stack string, from, to, whole int64) error {
 	where, args := filter("r.stack", stack)
 	rows, err := s.db.QueryContext(ctx, `SELECT r.ts, r.stack, r.container, r.service, r.cpu_percent, r.memory, r.pids,
 		r.memory_limit, r.pids_limit, r.cpu_limit_milli, r.oom, r.oom_kill, r.pids_hits, r.periods, r.throttled, r.throttled_usec
@@ -182,6 +191,7 @@ func (s *Store) readMinutes(ctx context.Context, by summaries, stack string, fro
 		if cpu.Valid {
 			x.cpu.addMinute(cpu.Float64)
 		}
+		by.point(ts, false, 1, 1, float64(mem), float64(mem), cpu.Float64, cpu.Float64, cpu.Valid, float64(pids), float64(pids))
 		x.take(ts, service, lim, sum)
 	}
 	return rows.Err()

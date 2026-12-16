@@ -201,6 +201,8 @@ var entries = []Entry{
 	deployCmd("container.logs", ClassRead, ScopeDeploy, "Show the output of a container or of a stack.",
 		object(nil, props{"name": str(), "stack": str(), "since": timestamp(), "until": timestamp(), "tail": integer(),
 			"cursor": timestamp()}), "container logs"),
+	deployCmd("container.stats", ClassRead, ScopeStack, "Show the history of memory, CPU and processes of the containers of one stack over a period of 1 hour to 1825 days: peak, p95 (95 of 100 readings are not higher), limit and use (peak in percent of the limit) per container, the counters of the limits and the whole stack. Memory is in bytes without page cache, CPU in percent of one core (100 is one core). The stack adds the containers at each point in time; with hourly values it is an upper bound. oldest tells how far the data reaches.",
+		object([]string{"stack", "seconds"}, props{"stack": str(), "seconds": integer()}), "container stats"),
 	deployCmd("container.metrics.settings", ClassRead, ScopeDeploy, "Show how long the hourly values of the container metrics are kept; the readings of single minutes are kept for 48 hours.", none,
 		"container metrics-settings show"),
 	deployCmd("container.metrics.set", ClassChange, ScopeDeploy, "Set how long the hourly values of the container metrics are kept, from 7 days to 1825 days. A shorter retention deletes the surplus at once.",
