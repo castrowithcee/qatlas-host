@@ -10,6 +10,7 @@ var controlShortHelp = map[string]string{
 - redeem takes the token of another host and couples this host to it; it needs root and asks for the token without echo.
 - hosts shows the hosts this host is coupled to with state, version and load; it needs the purpose area control (sudo qhost area on control) and no sudo for administrators.
 - rekey swaps the key of this host on every coupled host without a new token; it needs root.
+- group set, group clear and group rename put the coupled hosts into named groups that only order the list of hosts and grant nothing; they need root.
 - propose, proposals and withdraw send a coupled host a proposal, list the sent ones and take one back; no sudo.
 - Every request is in the action log with the id of the station.
 
@@ -41,11 +42,39 @@ Example:
 - While the purpose area control is on, the host service logs in to each host over SSH every 5 minutes and sends the fixed read questions only. With the area off it asks nobody.
 - --refresh asks the hosts now and waits up to 30 seconds.
 - key_swap is open for a host that does not hold the current key of this host yet; the host service moves it at its next contact.
+- group is the group of the host on this control station. Rows are ordered by group, hosts without one last. --group <name> shows one group; --group "" shows the hosts without a group.
 - The host key must match the pairing; a changed key stops the query before anything is sent.
 
 Examples:
   qhost control hosts
-  qhost control hosts --refresh --output json`,
+  qhost control hosts --refresh --output json
+  qhost control hosts --group Family`,
+
+	"control group": `group sorts the hosts this host is coupled to into named groups, for example by owner. A group only orders the list on this control station: it is never sent to a host, shows nowhere else and grants no right. A group exists as long as a host belongs to it.
+
+- set puts hosts into a group, clear takes them out, rename gives a group a new name; all need root and change nothing on a host, so they ask for no confirmation.
+- Hosts are named as the column name of qhost control hosts shows them.
+- The action log records the change as control.group, without host or group name.
+
+Examples:
+  sudo qhost control group set Family --host 203.0.113.7 --host 203.0.113.8
+  sudo qhost control group rename Family Friends
+  sudo qhost control group clear --host 203.0.113.7`,
+
+	"control group set": `set puts each host named with --host into the group; a group that does not exist is made, and a host in another group moves. The name has 1 to 40 characters, none a control character; space at its ends is cut. If a host is not coupled, nothing changes.
+
+Example:
+  sudo qhost control group set Family --host 203.0.113.7 --host 203.0.113.8`,
+
+	"control group clear": `clear takes each host named with --host out of its group. A group without a host is gone.
+
+Example:
+  sudo qhost control group clear --host 203.0.113.7`,
+
+	"control group rename": `rename gives the group <old> the name <new> for all its hosts. It is refused if no host belongs to <old> or if another group already has the name <new>.
+
+Example:
+  sudo qhost control group rename Family Friends`,
 
 	"control redeem": `redeem couples this host to the host that made a token. Paste the token at the prompt (not shown), or pipe it in with --stdin; it is never an argument. The host service checks the form and the end of the token, then connects with the single-use key of the token as the account of its role (qhost-control or qhost-control-propose) and accepts only the host key named in the token. If the key differs, nothing is sent and both fingerprints are shown. Otherwise it sends the public key of this host and a second one for the backup keys, and only when the other host registered it, it keeps the pairing (address, port, host key, id, role, time; no secret).
 

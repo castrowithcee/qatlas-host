@@ -205,7 +205,7 @@ func (w *Watch) Hosts(refresh bool) (control.HostsResult, error) {
 
 func hostEntry(p pairings.Pairing, r stationquery.Result, checked bool) control.HostEntry {
 	e := control.HostEntry{Name: stationquery.Name(p), Address: p.Address, Port: p.Port, KeyType: p.HostKeyType,
-		Fingerprint: p.HostKeyFingerprint, StationID: p.ID, Role: p.Role, PairedAt: p.PairedAt, State: control.HostNotChecked}
+		Fingerprint: p.HostKeyFingerprint, StationID: p.ID, Role: p.Role, PairedAt: p.PairedAt, Group: p.Group, State: control.HostNotChecked}
 	if !checked {
 		return e
 	}

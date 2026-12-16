@@ -125,6 +125,8 @@ func (s *server) commandSpecs(st storage) []commandSpec {
 		{control.StationListCommand, auditlog.OperationControlStatus, control.ClassRead, s.stationList},
 		{control.HostsCommand, auditlog.OperationControlStatus, control.ClassRead, s.controlHosts},
 		{control.ControlRekeyCommand, auditlog.OperationControlRekey, control.ClassChange, s.controlRekey},
+		{control.ControlGroupSetCommand, auditlog.OperationControlGroup, control.ClassChange, s.controlGroupSet},
+		{control.ControlGroupRenameCommand, auditlog.OperationControlGroup, control.ClassChange, s.controlGroupRename},
 		{control.ControlProposeCommand, auditlog.OperationControlPropose, control.ClassPropose, s.controlPropose},
 		{control.ControlWithdrawCommand, auditlog.OperationControlWithdraw, control.ClassPropose, s.controlWithdraw},
 		{control.ControlProposalsCommand, auditlog.OperationControlProposals, control.ClassRead, s.controlProposals},

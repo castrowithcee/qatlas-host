@@ -44,6 +44,8 @@ type HostEntry struct {
 	Role        string    `json:"role"`
 	PairedAt    time.Time `json:"paired_at"`
 	KeySwapOpen bool      `json:"key_swap_open"`
+	// Group orders the hosts of this station and grants nothing; empty means none. It never leaves this host.
+	Group string `json:"group,omitempty"`
 
 	State     string     `json:"state"`
 	Reason    string     `json:"reason,omitempty"`
