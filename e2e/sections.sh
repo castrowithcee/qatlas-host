@@ -211,6 +211,7 @@ install
 packages
 firewalld
 firewalld-containers
+host-setup
 software
 epel
 tailscale
