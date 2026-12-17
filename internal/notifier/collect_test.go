@@ -119,6 +119,12 @@ var digestStart = time.Date(2026, 3, 1, 10, 0, 0, 0, time.UTC)
 
 func newCollectRig(t *testing.T, s *chatSender, list ...notifier.Channel) *collectRig {
 	t.Helper()
+	return newCollectRigLogos(t, s, nil, list...)
+}
+
+// newCollectRigLogos is newCollectRig with the logos the dispatcher attaches to its emails.
+func newCollectRigLogos(t *testing.T, s *chatSender, logos *notifier.Logos, list ...notifier.Channel) *collectRig {
+	t.Helper()
 	r := &collectRig{t: t, clock: &stepClock{now: digestStart}, send: s, list: list, logs: &lockedBuffer{}}
 	store := creds{}
 	for _, c := range list {
@@ -126,7 +132,7 @@ func newCollectRig(t *testing.T, s *chatSender, list ...notifier.Channel) *colle
 		store[notifier.KeyName(c.Name)] = demoKey
 	}
 	cfg := notifier.DispatchConfig{Sender: s, Channels: r.channels, Creds: store, Clock: r.clock,
-		Log: slog.New(slog.NewTextHandler(r.logs, nil)), Grace: 50 * time.Millisecond, Host: "qhost-demo.example.test"}
+		Log: slog.New(slog.NewTextHandler(r.logs, nil)), Grace: 50 * time.Millisecond, Host: "qhost-demo.example.test", Logos: logos}
 	notifier.SetIdle(&cfg, func(n int) { r.seen.Store(int64(n)) })
 	r.d = notifier.NewDispatcher(cfg)
 	t.Cleanup(r.d.Close)

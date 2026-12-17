@@ -22,7 +22,7 @@ const (
 	// (PatchKey) next to the variables; number 1 is still read, its keys are all variables.
 	fileSchema = 2
 	// settingsSchema is the format number of notify.json.
-	settingsSchema = 7
+	settingsSchema = 8
 	maxSeen        = 4096
 )
 
@@ -33,9 +33,9 @@ var (
 )
 
 // fileOlder are the older numbers of notify.json that are still read. Format 1 had no not-ready and ready
-// events, format 2 no check-failed, format 3 no send_logs, format 4 no digest settings and no patch-available, format 5 no resource-limit-near, format 6 no recurring-failure; see upgradeDoc. Only the
+// events, format 2 no check-failed, format 3 no send_logs, format 4 no digest settings and no patch-available, format 5 no resource-limit-near, format 6 no recurring-failure, format 7 no own look of an email; see upgradeDoc. Only the
 // newest format is written.
-var fileOlder = []int{1, 2, 3, 4, 5, 6}
+var fileOlder = []int{1, 2, 3, 4, 5, 6, 7}
 
 // seenOlder are the older numbers of notify-updates.json that are still read.
 var seenOlder = []int{1}
@@ -295,6 +295,9 @@ func upgradeDoc(d settingsDoc) settingsDoc {
 	if d.Schema == 6 {
 		d = addEventsFor(d, EventContainerFailed, EventRecurringFailure)
 		d.Schema = 7
+	}
+	if d.Schema == 7 {
+		d.Schema = 8
 	}
 	return d
 }

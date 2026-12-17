@@ -45,7 +45,7 @@ func changedChannel(c notifier.Channel, a control.NotifySetArgs) notifier.Channe
 	if len(a.ImmediateEvents) > 0 {
 		c.ImmediateEvents = a.ImmediateEvents
 	}
-	return c
+	return c.WithLook(a.SenderName, a.AccentColor, a.Footer, a.Logo, a.ClearLogo)
 }
 
 // handleSet changes the non-secret settings of an existing channel and leaves its credentials alone.
@@ -68,6 +68,9 @@ func (n *notifyService) handleSet(_ context.Context, raw json.RawMessage) (any, 
 	if a.User != "" && old.User == "" {
 		return nil, control.NewError(control.CodeInvalid, "a user cannot be added to a channel without one: its password cannot be set; remove the channel and add it again")
 	}
+	if a.ClearLogo && len(a.Logo) > 0 {
+		return nil, control.NewError(control.CodeInvalid, "a logo cannot be set and removed together")
+	}
 	c, err := notifier.Validate(changedChannel(old, a), nil)
 	var ie *notifier.InvalidError
 	if err != nil {
@@ -76,12 +79,18 @@ func (n *notifyService) handleSet(_ context.Context, raw json.RawMessage) (any, 
 		}
 		return nil, control.NewError(control.CodeInvalid, "the channel is not valid")
 	}
+	if err := n.storeLogo(c.Name, a.Logo); err != nil {
+		return nil, err
+	}
 	if err := n.settings.Replace(c); err != nil {
 		if errors.Is(err, notifier.ErrNotFound) {
 			return nil, errNoSuchChannel
 		}
 		n.log.Error("notification settings not stored", "error", err)
 		return nil, errNotifyUnreadable
+	}
+	if !c.Logo {
+		n.dropLogo(c.Name)
 	}
 	return channelInfo(c), nil
 }

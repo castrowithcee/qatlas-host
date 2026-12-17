@@ -22,9 +22,9 @@ Example:
 
 	"notify add": `add stores a channel. A name has 1 to 32 characters: lowercase letters, digits or '-', starting with a letter.
 
-- --type is webhook, slack, telegram or smtp. Webhook and slack take no settings; telegram takes --chat-id and optionally --base-url; smtp takes --host, --from and --to, optionally --port, --security and --user.
+- --type is webhook, slack, telegram or smtp. Webhook and slack take none; telegram takes --chat-id and optionally --base-url; smtp takes --host, --from and --to, optionally --port, --security, --user, --sender-name, --accent-color, --logo, --footer.
 - --events takes a comma list of succeeded, failed, rolled-back, rollback-failed, not-ready, ready, container-failed, recovered, recovery-failed, update-available, patch-available, check-failed, resource-limit-near and recurring-failure, and for a channel of the host also the events of the host that 'qhost help notifications' lists; default all of them.
-- --immediate-events sets events the channel gets at once, in addition to rollback-failed and recovery-failed, which always go at once; the channel collects its other events for 5 minutes from the first one and sends them as one table (a webhook gets each event at once). --digest-wait is ignored.
+- --immediate-events sets events the channel gets at once, in addition to rollback-failed and recovery-failed, which always go at once; the other events are collected for 5 minutes and sent as one table (not by a webhook).
 - --report off|daily|weekly: how often a channel of the host gets the security report, default weekly.
 - --send-logs adds the last 10 log lines of each container that was not ready to rolled-back and rollback-failed, and those of the failed container with its healthcheck output to container-failed. WARNING: a password or token the application prints itself is not replaced and leaves the host. Without it no log line is sent.
 - Secret parts are never an argument: they are asked for without echo, or piped on standard input.
@@ -34,8 +34,8 @@ Example:
 
 	"notify set": `set changes the settings of an existing channel that are not secret. Its secret parts stay in the credential store.
 
-- Settings: --events, --immediate-events, --send-logs, --report (channels of the host) and those of the type (smtp: --host, --port, --security, --from, --to, --user; telegram: --chat-id, --base-url).
-- Only the flags given change something. A list replaces the stored one, and a setting is replaced, never cleared; --send-logs=false turns the log lines off.
+- Settings: --events, --immediate-events, --send-logs, --report (channels of the host) and those of the type (smtp: --host, --port, --security, --from, --to, --user, --sender-name, --accent-color, --logo, --footer; telegram: --chat-id, --base-url).
+- Only the flags given change something. A list replaces the stored one, and a setting is replaced, never cleared; --send-logs=false turns the log lines off. The own look of an smtp channel (--sender-name, --accent-color, --logo, --footer) is the exception: an empty value removes the setting.
 - Narrowing --events drops the immediate events the channel no longer receives, unless --immediate-events is given. The result is checked like a new channel.
 - Name, type and secret parts cannot be changed, and an smtp channel without a user cannot get one: remove and add it again.
 - It needs sudo.
@@ -53,6 +53,7 @@ Example:
 
 	"notify test": `test sends a short message through the channel once, without retries, and reports the outcome.
 
+- An smtp channel with an own look sends the test message in it.
 - A failure carries the error class of the delivery, for example auth, unreachable, tls or timeout, as its exit code.
 - It needs sudo.
 

@@ -156,7 +156,7 @@ func TestNotifySetChangesAChannelTakenOverFromFormat4(t *testing.T) {
 		t.Fatalf("result = %+v", res)
 	}
 	raw, _ := os.ReadFile(filepath.Join(h.state, "notify.json"))
-	if !strings.Contains(string(raw), `"schema": 7`) || strings.Contains(string(raw), hookToken) {
+	if !strings.Contains(string(raw), `"schema": 8`) || strings.Contains(string(raw), hookToken) {
 		t.Fatalf("notify.json = %s", raw)
 	}
 }

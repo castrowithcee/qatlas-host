@@ -46,6 +46,8 @@ type DispatchConfig struct {
 	RunLog func(run, text string)
 	// Host is the name of this host in the HTML table of an email; empty means the name the system reports.
 	Host string
+	// Logos holds the logos of the channels; nil means none, and an email goes out without a logo.
+	Logos *Logos
 
 	// idle, when set, is told the number of collecting submits the digest goroutine has seen each time it
 	// starts to wait. Tests only.
@@ -269,7 +271,7 @@ func (d *Dispatcher) deliverDigest(j job) {
 // messageFor is the message of the events for the channel: one event as it is, several, or one with others that
 // settled, as the table of a digest.
 // An email also gets an HTML version with the table, left out when the template fails.
-func messageFor(c Channel, ps []pending, settled int, host string) kitnotify.Message {
+func messageFor(c Channel, ps []pending, settled int, host string, logo []byte) kitnotify.Message {
 	var m kitnotify.Message
 	var shown int
 	digest := len(ps) > 1 || settled > 0
@@ -281,14 +283,19 @@ func messageFor(c Channel, ps []pending, settled int, host string) kitnotify.Mes
 	default:
 		m = Message(ps[0].ev)
 	}
+	look := lookOf(c, len(logo) > 0)
 	switch {
 	case c.Type != TypeSMTP:
 	case !digest && ps[0].ev.Type == EventSecurityReport:
-		m.HTML = reportHTML(m, ps[0].ev)
+		m.HTML = reportHTML(m, ps[0].ev, look)
 	case digest:
-		m.HTML = digestHTML(m, ps, shown, settled, host)
+		m.HTML = digestHTML(m, ps, shown, settled, host, look)
 	default:
-		m.HTML = eventHTML(m, ps[0], host)
+		m.HTML = eventHTML(m, ps[0], host, look)
+	}
+	// The kit refuses images without HTML, so a logo goes only with the HTML that shows it.
+	if m.HTML != "" && len(logo) > 0 {
+		m.Images = []kitnotify.Image{{ID: LogoID, Data: logo}}
 	}
 	return m
 }
@@ -311,7 +318,11 @@ func (d *Dispatcher) send(ctx context.Context, c Channel, ps []pending, settled 
 			d.cfg.Log.Error("notification not delivered: the sender panicked", append(attrs, "panic", fmt.Sprint(p))...)
 		}
 	}()
-	err := Send(ctx, d.cfg.Sender, d.cfg.Creds, c, messageFor(c, ps, settled, d.cfg.Host))
+	logo, lerr := d.cfg.Logos.For(c)
+	if lerr != nil {
+		d.cfg.Log.Warn("the logo of the channel is not used", append(attrs, "error", lerr.Error())...)
+	}
+	err := Send(ctx, d.cfg.Sender, d.cfg.Creds, c, messageFor(c, ps, settled, d.cfg.Host, logo))
 	if err != nil {
 		d.cfg.Log.Warn("notification not delivered", append(attrs, "code", ErrorCode(err), "error", err.Error())...)
 		d.logRuns(ps, fmt.Sprintf("notification to channel %s not delivered: %s: %s", c.Name, ErrorCode(err), err.Error()))

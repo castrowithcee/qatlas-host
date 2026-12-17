@@ -163,7 +163,7 @@ func TestReportHTMLEscapesForeignTextAndKeepsTheNotes(t *testing.T) {
 	r := demoReport()
 	r.Notes = []string{`<script>alert("x")</script>`}
 	m := Message(Event{Type: EventSecurityReport, Report: r})
-	h := reportHTML(m, Event{Type: EventSecurityReport, Report: r})
+	h := reportHTML(m, Event{Type: EventSecurityReport, Report: r}, htmlLook{})
 	if h == "" || strings.Contains(h, "<script>") || !strings.Contains(h, "&lt;script&gt;") {
 		t.Fatalf("html:\n%s", h)
 	}

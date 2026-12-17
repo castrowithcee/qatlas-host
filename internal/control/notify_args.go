@@ -32,6 +32,13 @@ type NotifyAddArgs struct {
 	// Report is how often a channel of the host gets the security report: "off", "daily" or "weekly" (the
 	// default). A channel of a deploy instance has none and refuses it.
 	Report string `json:"report,omitempty"`
+	// SenderName, AccentColor ("#rrggbb"), Footer and Logo are the own look of an smtp channel, all optional and
+	// refused for another type. Logo is the content of a PNG or JPEG file of at most 32 KiB; the service checks and
+	// keeps it, the caller reads the file.
+	SenderName  string `json:"sender_name,omitempty"`
+	AccentColor string `json:"accent_color,omitempty"`
+	Footer      string `json:"footer,omitempty"`
+	Logo        []byte `json:"logo,omitempty"`
 }
 
 // NotifySetArgs are the arguments of NotifySetCommand: the name of an existing channel and the non-secret settings
@@ -54,6 +61,13 @@ type NotifySetArgs struct {
 	DigestWait      *int     `json:"digest_wait,omitempty"` // accepted and ignored, see NotifyAddArgs
 	ImmediateEvents []string `json:"immediate_events,omitempty"`
 	Report          string   `json:"report,omitempty"` // see NotifyAddArgs
+	// SenderName, AccentColor and Footer change the own look of an smtp channel like the other settings, except
+	// that an empty one clears the setting and nil leaves it. Logo replaces the stored logo, ClearLogo removes it.
+	SenderName  *string `json:"sender_name,omitempty"`
+	AccentColor *string `json:"accent_color,omitempty"`
+	Footer      *string `json:"footer,omitempty"`
+	Logo        []byte  `json:"logo,omitempty"`
+	ClearLogo   bool    `json:"clear_logo,omitempty"`
 }
 
 // NotifyNameArgs are the arguments of NotifyRemoveCommand and NotifyTestCommand.
@@ -77,4 +91,9 @@ type NotifyChannelInfo struct {
 	SendLogs        bool     `json:"send_logs,omitempty"`
 	ImmediateEvents []string `json:"immediate_events,omitempty"`
 	Report          string   `json:"report,omitempty"`
+	SenderName      string   `json:"sender_name,omitempty"`
+	AccentColor     string   `json:"accent_color,omitempty"`
+	Footer          string   `json:"footer,omitempty"`
+	// HasLogo tells that a logo is stored; the file itself is never listed.
+	HasLogo bool `json:"has_logo,omitempty"`
 }

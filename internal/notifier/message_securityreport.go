@@ -53,13 +53,13 @@ func reportSubject(r *SecurityReport) string {
 }
 
 // reportHTML is the HTML version of a report: the same sections as the text, each as a heading with a list.
-func reportHTML(m kitnotify.Message, ev Event) string {
+func reportHTML(m kitnotify.Message, ev Event, l htmlLook) string {
 	r := safeReport(ev.Report)
 	if r == nil {
 		return ""
 	}
 	_, secs := reportText(r)
-	return renderHTML(htmlData{Title: m.Subject, Sections: secs})
+	return renderHTML(htmlData{Title: m.Subject, Sections: secs}, l)
 }
 
 // reportText is the text of the report and the sections it was made of, with the lists shortened until the text
