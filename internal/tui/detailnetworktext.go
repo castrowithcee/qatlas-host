@@ -24,7 +24,7 @@ func detailNetworkEnglish() map[kittui.TextID]string {
 		textNetComposeNote: "The compose files of the stack hold the join themselves, so qhost passes no file.",
 		textNetServices:    "Services: %s",
 		textNetPath:        "File: %s",
-		textNetProblem:     "Problem: %s. The join does nothing.",
+		textNetProblem:     "Problem: %s. That join does nothing.",
 		textNetLines:       "To keep the join in the compose file instead, merge these lines into it:",
 	}
 }
@@ -38,7 +38,7 @@ func detailNetworkGerman() map[kittui.TextID]string {
 		textNetComposeNote: "Die Compose-Dateien des Stacks halten den Beitritt selbst, daher gibt qhost keine Datei mit.",
 		textNetServices:    "Dienste: %s",
 		textNetPath:        "Datei: %s",
-		textNetProblem:     "Problem: %s. Der Beitritt bewirkt nichts.",
+		textNetProblem:     "Problem: %s. Dieser Beitritt bewirkt nichts.",
 		textNetLines:       "Um den Beitritt stattdessen in der Compose-Datei zu halten, diese Zeilen dort einfügen:",
 	}
 }

@@ -2,7 +2,7 @@
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                       [ s überspringen ] [ enter Firewall einschalten ]
+                                               [ p Einrichtungsdatei ] [ s überspringen ] [ enter Firewall einschalten ]
 ╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Administrator mit SSH-Schlüssel: demo-admin                                                                          │
 │ Anmeldung mit dem Schlüssel getestet: erledigt                                                                       │

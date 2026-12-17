@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"slices"
@@ -429,5 +430,28 @@ func TestPreviewBlocksTheFolderTheEngineAndTheSpace(t *testing.T) {
 	p := Preview{Stack: "shop", Bytes: 1 << 62}
 	if p.space(t.TempDir()); !slices.Equal(codes(p), []string{BlockSpace}) {
 		t.Errorf("space: %+v", p.Blocks)
+	}
+}
+
+func TestPreviewBlocksAMissingSystemPath(t *testing.T) {
+	was := statHost
+	t.Cleanup(func() { statHost = was })
+	statHost = func(p string) (os.FileInfo, error) {
+		if p == "/etc/localtime" {
+			return nil, nil
+		}
+		return nil, fs.ErrNotExist
+	}
+	compose := "services:\n  app:\n    image: demo/app:1\n    volumes: [\"/etc/localtime:/a:ro\", \"/var/run/docker.sock:/s\"]\n"
+	p := previewOf(t, testManifest(), content(compose))
+	if len(p.Blocks) != 1 || p.Blocks[0].Code != BlockSystemPath || !slices.Equal(p.Blocks[0].Items, []string{"app: /var/run/docker.sock"}) {
+		t.Fatalf("blocks = %+v", p.Blocks)
+	}
+	if len(p.Mounts) != 2 || !p.Mounts[1].Socket {
+		t.Errorf("the socket is no longer named as a right: %+v", p.Mounts)
+	}
+	statHost = func(string) (os.FileInfo, error) { return nil, nil }
+	if p := previewOf(t, testManifest(), content(compose)); len(p.Blocks) != 0 {
+		t.Errorf("blocks = %+v", p.Blocks)
 	}
 }

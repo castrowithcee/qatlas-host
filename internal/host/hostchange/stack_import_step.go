@@ -63,9 +63,9 @@ type importRun struct {
 	asked bool
 	// commit is the commit of the import in a source that exists, revert the one that takes it back.
 	commit, revert string
-	// joined is the service that joined the network with the proxy before the first run, joinErr why none did.
-	joined  string
-	joinErr error
+	// joined are the services that joined the network with the proxy before the first run, joinErr why one did not.
+	joined  map[string]bool
+	joinErr map[string]error
 	// images are those that were here before, by reference, and built the images the Compose project had.
 	images map[string]bool
 	built  map[string]bool

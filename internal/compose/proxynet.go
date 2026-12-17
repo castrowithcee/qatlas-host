@@ -67,7 +67,7 @@ func (x *Executor) EnsureProxyNetwork(ctx context.Context, st stacks.Stack, log 
 	return nil
 }
 
-// proxyNetworkOwners names the stacks whose proxy network st needs: its own when it has a join that works, and
+// proxyNetworkOwners names the stacks whose proxy network st needs: its own when a service of it has a join that works, and
 // every one its compose files declare as an external network.
 func (x *Executor) proxyNetworkOwners(st stacks.Stack) ([]string, error) {
 	status, err := x.Joins.Status(st)
@@ -75,7 +75,7 @@ func (x *Executor) proxyNetworkOwners(st stacks.Stack) ([]string, error) {
 		return nil, fmt.Errorf("stack %s: %w", st.Name, err)
 	}
 	var owners []string
-	if status.State != appnet.StateNone && status.Problem == "" {
+	if len(status.Working()) > 0 {
 		owners = append(owners, st.Name)
 	}
 	view, err := stacks.ReadNetworks(st.Dir, st.ComposeFiles)

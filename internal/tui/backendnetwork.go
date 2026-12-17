@@ -12,7 +12,7 @@ import (
 type NetworkBackend interface {
 	StackNetwork(ctx context.Context, stack string) (control.StackNetworkResult, error)
 	StackNetworkJoin(ctx context.Context, stack, service string) (control.StackNetworkResult, error)
-	StackNetworkLeave(ctx context.Context, stack string) (control.StackNetworkResult, error)
+	StackNetworkLeave(ctx context.Context, stack, service string) (control.StackNetworkResult, error)
 	StackNetworkAdopt(ctx context.Context, stack, service string) (control.StackNetworkResult, error)
 }
 
@@ -31,8 +31,8 @@ func (b *ChannelBackend) StackNetworkJoin(ctx context.Context, stack, service st
 	return b.networkCall(ctx, control.StackNetworkJoinCommand, stack, service)
 }
 
-func (b *ChannelBackend) StackNetworkLeave(ctx context.Context, stack string) (control.StackNetworkResult, error) {
-	return b.networkCall(ctx, control.StackNetworkLeaveCommand, stack, "")
+func (b *ChannelBackend) StackNetworkLeave(ctx context.Context, stack, service string) (control.StackNetworkResult, error) {
+	return b.networkCall(ctx, control.StackNetworkLeaveCommand, stack, service)
 }
 
 func (b *ChannelBackend) StackNetworkAdopt(ctx context.Context, stack, service string) (control.StackNetworkResult, error) {

@@ -6,7 +6,10 @@
 //
 // The file is the whole record. It carries its format number as the top-level field x-qhost-format, which
 // Compose ignores like every x- field, so there is no second file that could drift from it. A file with an
-// unknown or missing number is refused and never rewritten.
+// unknown or missing number is refused and never rewritten. Format 1 joins exactly one service and is what
+// qhost still writes for one, so a host with one joined service keeps a file that every release reads. Format 2
+// names its services in x-qhost-joins and is written from the second service on; its services section holds
+// only those that can join now, so a service gone from the compose files does not keep the others out.
 package appnet
 
 import (
@@ -15,6 +18,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -29,9 +33,12 @@ import (
 
 const (
 	dirName = "networks"
-	// formatField carries the format number of the file; fileFormat is the one this version reads and writes.
+	// formatField carries the format number of the file; fileFormat is the newest one this version reads and
+	// writes, and formatOne is the earlier one it still reads and writes for a single service.
 	formatField = "x-qhost-format"
-	fileFormat  = 1
+	joinsField  = "x-qhost-joins"
+	fileFormat  = 2
+	formatOne   = 1
 	maxFileSize = 64 << 10
 )
 
@@ -42,6 +49,9 @@ var ErrNotJoinable = errors.New("the service cannot join the proxy network")
 // ErrNotAdoptable matches the refusal to take over a join the compose files do not hold, or to choose among
 // several services without a name.
 var ErrNotAdoptable = errors.New("the join cannot be taken over")
+
+// ErrNotJoined matches the refusal to end the join of a service that the file does not hold.
+var ErrNotJoined = errors.New("the service has no join of qhost's file")
 
 // State is how a stack is joined to its proxy network.
 type State string
@@ -60,11 +70,24 @@ type Status struct {
 	State State
 	// Network is the Docker network of the stack, whatever the state.
 	Network string
-	// Services are the services joined: the one of the file, or those the compose files join. Empty for none.
+	// Services are the services joined: those of the file, or those the compose files join. Empty for none.
 	Services []string
-	// Problem is set for StateFile when the file cannot be passed to Compose because its service is gone or
-	// cannot join any more; the file is then not passed and the join does nothing.
+	// Broken are the services of the file that are gone or cannot join any more; the file leaves them out and
+	// their join does nothing. The others join as before.
+	Broken []string
+	// Problem says why for each of Broken, empty when none is.
 	Problem string
+}
+
+// Working are the joined services whose join does something.
+func (s Status) Working() []string {
+	var out []string
+	for _, name := range s.Services {
+		if !slices.Contains(s.Broken, name) {
+			out = append(out, name)
+		}
+	}
+	return out
 }
 
 // Store keeps the files below the state directory of one deploy instance. A nil *Store has no joins.
@@ -98,10 +121,10 @@ func (s *Store) path(st stacks.Stack) string {
 	return filepath.Join(s.stateDir, dirName, sourceName(st), fileName(st))
 }
 
-// record is the file as read: the one service it joins and the bytes.
+// record is the file as read: the sorted services it joins and the bytes.
 type record struct {
-	service string
-	data    []byte
+	services []string
+	data     []byte
 }
 
 // read returns the record of st; nil when it has none. A file with an unknown or missing number is an error
@@ -140,19 +163,37 @@ func (s *Store) read(st stacks.Stack) (*record, error) {
 	if err := yaml.Unmarshal(data, &head); err != nil {
 		return nil, fmt.Errorf("%s: the file is damaged and holds no readable YAML; the file is left unchanged, move it aside to start afresh", path)
 	}
-	if err := formatnum.Check(path, formatField, head.Format, fileFormat); err != nil {
+	if err := formatnum.Check(path, formatField, head.Format, fileFormat, formatOne); err != nil {
 		return nil, err
 	}
+	joins, err := joinsOf(path, data, head.Format)
+	if err != nil {
+		return nil, err
+	}
+	return &record{services: joins, data: data}, nil
+}
+
+// joinsOf returns the sorted services the file of the given format joins.
+func joinsOf(path string, data []byte, format int) ([]string, error) {
 	var doc struct {
+		Joins    []string             `yaml:"x-qhost-joins"`
 		Services map[string]yaml.Node `yaml:"services"`
 	}
-	if err := yaml.Unmarshal(data, &doc); err != nil || len(doc.Services) != 1 {
-		return nil, fmt.Errorf("%s: the file does not join exactly one service; the file is left unchanged, move it aside to start afresh", path)
+	if err := yaml.Unmarshal(data, &doc); err != nil {
+		return nil, fmt.Errorf("%s: the file is damaged and holds no readable YAML; the file is left unchanged, move it aside to start afresh", path)
 	}
-	for name := range doc.Services {
-		return &record{service: name, data: data}, nil
+	joins := doc.Joins
+	if format == formatOne {
+		joins = slices.Collect(maps.Keys(doc.Services))
+		if len(joins) != 1 {
+			return nil, fmt.Errorf("%s: the file of format 1 does not join exactly one service; the file is left unchanged, move it aside to start afresh", path)
+		}
 	}
-	return nil, nil
+	slices.Sort(joins)
+	if len(joins) == 0 || len(slices.Compact(slices.Clone(joins))) != len(joins) {
+		return nil, fmt.Errorf("%s: the file does not name the services it joins in %s; the file is left unchanged, move it aside to start afresh", path, joinsField)
+	}
+	return joins, nil
 }
 
 // write replaces the file of st atomically, below folders made with rights for the owner only and without
@@ -195,7 +236,7 @@ func (s *Store) write(st stacks.Stack, data []byte) error {
 	return err
 }
 
-// Set joins service of st to its proxy network by writing the file, replacing a join of another service. It
+// Set joins service of st to its proxy network by writing the file, next to the joins it already holds. It
 // refuses a service that cannot join, see ErrNotJoinable, and a file with an unknown format number.
 func (s *Store) Set(st stacks.Stack, service string) error {
 	if err := usable(st); err != nil {
@@ -208,10 +249,37 @@ func (s *Store) Set(st stacks.Stack, service string) error {
 	if err := joinable(st.Name, service, view); err != nil {
 		return err
 	}
-	if _, err := s.read(st); err != nil {
+	rec, err := s.read(st)
+	if err != nil {
 		return err
 	}
-	return s.write(st, fileText(st.Name, service, view))
+	joins := []string{service}
+	if rec != nil {
+		joins = append(slices.Clone(rec.services), service)
+		slices.Sort(joins)
+		joins = slices.Compact(joins)
+	}
+	return s.write(st, fileText(st.Name, joins, view))
+}
+
+// RemoveService ends the join of one service and leaves the others; the file goes with the last one. A service
+// the file does not hold is refused with ErrNotJoined.
+func (s *Store) RemoveService(st stacks.Stack, service string) error {
+	rec, err := s.read(st)
+	if err != nil {
+		return err
+	}
+	if rec == nil || !slices.Contains(rec.services, service) {
+		return fmt.Errorf("%w: stack %s has no join of service %s in qhost's file", ErrNotJoined, st.Name, service)
+	}
+	if len(rec.services) == 1 {
+		return s.Remove(st)
+	}
+	view, err := stacks.ReadNetworks(st.Dir, st.ComposeFiles)
+	if err != nil {
+		return err
+	}
+	return s.write(st, fileText(st.Name, slices.DeleteFunc(slices.Clone(rec.services), func(n string) bool { return n == service }), view))
 }
 
 // Remove deletes the file of st. A stack without a file is no error; a file with an unknown format number is
@@ -250,10 +318,15 @@ func (s *Store) Status(st stacks.Stack) (Status, error) {
 	case len(in) > 0:
 		out.State, out.Services = StateCompose, in
 	case rec != nil:
-		out.State, out.Services = StateFile, []string{rec.service}
-		if err := joinable(st.Name, rec.service, view); err != nil {
-			out.Problem = err.Error()
+		out.State, out.Services = StateFile, rec.services
+		var problems []string
+		for _, name := range rec.services {
+			if err := joinable(st.Name, name, view); err != nil {
+				out.Broken = append(out.Broken, name)
+				problems = append(problems, err.Error())
+			}
 		}
+		out.Problem = strings.Join(problems, "; ")
 	}
 	return out, nil
 }
@@ -282,9 +355,9 @@ func (s *Store) Adopt(st stacks.Stack, service string) error {
 
 // With returns st with its file added as the last compose file, the way every call to docker compose must
 // get it. It returns st unchanged for a stack without a file, without reading its compose files, for a join
-// the compose files hold themselves, and for a file whose service cannot join any more. It rewrites the
-// file when the compose files changed what it must say, because the file is a function of them: the service
-// gets default named only while it has no network of its own.
+// the compose files hold themselves, and for a file none of whose services can join any more. It rewrites the
+// file when the compose files changed what it must say, because the file is a function of them: a service
+// gets default named only while it has no network of its own, and one that cannot join is left out.
 func (s *Store) With(st stacks.Stack) (stacks.Stack, error) {
 	if s == nil || st.Err != nil || st.Dir == "" {
 		return st, nil
@@ -297,10 +370,10 @@ func (s *Store) With(st stacks.Stack) (stacks.Stack, error) {
 	if err != nil {
 		return st, err
 	}
-	if len(joinedServices(st.Name, view)) > 0 || joinable(st.Name, rec.service, view) != nil {
+	if len(joinedServices(st.Name, view)) > 0 || len(joinableOf(st.Name, rec.services, view)) == 0 {
 		return st, nil
 	}
-	if want := fileText(st.Name, rec.service, view); !bytes.Equal(want, rec.data) {
+	if want := fileText(st.Name, rec.services, view); !bytes.Equal(want, rec.data) {
 		if err := s.write(st, want); err != nil {
 			return st, err
 		}

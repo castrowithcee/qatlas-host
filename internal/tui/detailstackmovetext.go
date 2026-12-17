@@ -87,6 +87,11 @@ var moveIssueTexts = map[string][4]string{
 		"Use a relative path such as ./data in the compose file.",
 		"Ein Ordner im Stack-Ordner wird mit einem absoluten Pfad eingebunden. Das stimmt auf dem anderen Host nur, wenn der Stack-Ordner dort denselben Pfad hat.",
 		"Nimm in der Compose-Datei einen relativen Pfad wie ./data."},
+	control.StackMoveSystemPath: {
+		"A service mounts a system path of the host, such as the Docker socket or the time zone. The path does not move with the stack, and the other host must have it.",
+		"Check that the other host has the path.",
+		"Ein Dienst bindet einen Systempfad des Hosts ein, etwa den Docker-Socket oder die Zeitzone. Der Pfad zieht nicht mit um, und der andere Host muss ihn haben.",
+		"Prüfe, dass der andere Host den Pfad hat."},
 	control.StackMoveUnreadable: {
 		"The stack cannot be read, so nothing of it can be checked.",
 		"Repair the stack first. The check of the stack names the problem.",
