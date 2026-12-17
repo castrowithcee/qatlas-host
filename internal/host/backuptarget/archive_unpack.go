@@ -22,6 +22,8 @@ type Unpack struct {
 	Dest string
 	// Selected are the absolute paths to take; none takes the whole archive.
 	Selected []string
+	// Optional are paths taken in addition to Selected when the archive holds them, and no error when it does not.
+	Optional []string
 	Limits
 	// Chown gives an entry the owner and group of the archive; nil uses os.Lchown. A zip archive has none.
 	Chown func(name string, uid, gid int) error
@@ -59,6 +61,10 @@ func UnpackArchive(name string, u Unpack) error {
 	for _, s := range u.Selected {
 		sel = append(sel, SelectedPath(s))
 	}
+	required := len(sel)
+	for _, s := range u.Optional {
+		sel = append(sel, SelectedPath(s))
+	}
 	hit := make([]bool, len(sel))
 	_, err = walkArchive(name, u.Limits, func(e Entry, r io.Reader) error {
 		taken := len(sel) == 0
@@ -75,7 +81,7 @@ func UnpackArchive(name string, u Unpack) error {
 	if err != nil {
 		return err
 	}
-	for i, ok := range hit {
+	for i, ok := range hit[:required] {
 		if !ok {
 			return fmt.Errorf("the archive holds nothing at %s", u.Selected[i])
 		}
