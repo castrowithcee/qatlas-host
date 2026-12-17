@@ -6,7 +6,7 @@
 # wrong passphrase is refused, the preview changes nothing, and an import without --enable-deploy stops before any change.
 # A port of the stack that is taken blocks the preview. An import without the external network of the app loads the dump and
 # fails at the first run, in docker compose up, and leaves nothing of the stack: no container, volume, network,
-# folder, source, drop-in entry, dump, private folder or pulled image. The archive has two routes and an open port with its
+# folder, source, drop-in entry, dump, private folder or pulled image. The archive has three routes, two of them to different services of the stack, and an open port with its
 # reason. With the network, Traefik and ufw on the second host the import succeeds although one of the domains has a route
 # there already, which is named: the other route is in the list, the proxy answers for it with the app, and the port is
 # open with its reason. The database has the row, the data folder its file with the numeric owner, the volume its file, secrets.env
@@ -31,6 +31,7 @@ sm_reason='e2e move port'
 sm_net=e2e-move-shared
 sm_domain=move.routes.test
 sm_taken=taken.routes.test
+sm_api=api.move.routes.test
 # The source of the second host that exists before the import, with the stack $sm_other.
 sm_target=/srv/e2e-move-target
 sm_other=move-other
@@ -112,6 +113,12 @@ services:
       interval: 2s
       timeout: 3s
       retries: 60
+  api:
+    image: registry.$domain/demo/app:1.0.0
+    restart: unless-stopped
+    environment:
+      DEMO_NAME: $sm_stack-api
+      DEMO_VERSION: 1.0.0
   app:
     image: registry.$domain/demo/app:1.0.0
     restart: unless-stopped
@@ -150,13 +157,14 @@ EOF
 	docker exec "$host" sh -ec "printf 'kept in a volume\n' >/var/lib/docker/volumes/${sm_stack}_state/_data/state.txt" || fail 'cannot write into the volume'
 }
 
-# sm_make_routes gives the stack of the first host two routes and opens its port. The first host has no proxy, so the list
+# sm_make_routes gives the stack of the first host three routes, one of them to its second service, and opens its port. The first host has no proxy, so the list
 # of routes is written as qhost writes it; the export only reads it.
 sm_make_routes() {
 	docker exec "$host" test ! -e /srv/qhost || fail 'the first host has /srv/qhost already'
 	sm_target_json="{\"kind\": \"stack\", \"stack\": \"$sm_stack\", \"service\": \"app\", \"port\": 8080}"
-	printf '{"version": 1, "routes": [{"domain": "%s", "target": %s, "cert": "internal"}, {"domain": "%s", "target": %s, "cert": "internal"}]}\n' \
-		"$sm_domain" "$sm_target_json" "$sm_taken" "$sm_target_json" |
+	sm_api_json="{\"kind\": \"stack\", \"stack\": \"$sm_stack\", \"service\": \"api\", \"port\": 8080}"
+	printf '{"version": 1, "routes": [{"domain": "%s", "target": %s, "cert": "internal"}, {"domain": "%s", "target": %s, "cert": "internal"}, {"domain": "%s", "target": %s, "cert": "internal"}]}\n' \
+		"$sm_domain" "$sm_target_json" "$sm_taken" "$sm_target_json" "$sm_api" "$sm_api_json" |
 		docker exec -i "$host" sh -ec 'mkdir -p /srv/qhost/stacks/.qhost && cat >/srv/qhost/stacks/.qhost/routes.json' || fail 'cannot write the list of routes'
 	docker exec "$host" ufw --force enable >/dev/null 2>&1 || fail 'ufw could not be turned on'
 	out=$(as_admin "sudo qhost host apply firewall.open $sm_port tcp '$sm_reason' --confirm 2>&1") || fail "firewall.open failed: $out"
@@ -178,12 +186,13 @@ sm_make_proxy() {
 # one run of the stack, which had $2 runs before.
 sm_set_up() {
 	[ "$(stack_run_count "$sm_stack")" = "$(($2 + 1))" ] || fail "the import did not make exactly one run, $2 were there before: $(qd stack runs "$sm_stack")"
-	printf '%s' "$1" | jq -e --arg d "$sm_domain" --arg t "$sm_taken" --arg p "$sm_port/tcp" '(.setup | map({key: .name, value: .}) | from_entries) as $s |
-		$s[$d].result == "set-up" and $s[$p].result == "set-up" and $s[$t].result == "not-set-up" and ($s[$t].command | contains("route add"))' >/dev/null || fail "unexpected setup: $1 $(sm_err)"
+	printf '%s' "$1" | jq -e --arg d "$sm_domain" --arg t "$sm_taken" --arg a "$sm_api" --arg p "$sm_port/tcp" '(.setup | map({key: .name, value: .}) | from_entries) as $s |
+		$s[$d].result == "set-up" and $s[$a].result == "set-up" and $s[$p].result == "set-up" and $s[$t].result == "not-set-up" and ($s[$t].command | contains("route add"))' >/dev/null || fail "unexpected setup: $1 $(sm_err)"
 	as_admin 'qhost route list' | grep -F "$sm_domain" | grep -q "$sm_stack" || fail "route list does not show the route: $(as_admin 'qhost route list')"
 	as_admin 'qhost route list' | grep -F "$sm_taken" | grep -q 9000 || fail "the route of the taken domain changed: $(as_admin 'qhost route list')"
 	docker exec "$host" ufw status | grep -F "$sm_port/tcp" | grep -qF "$sm_reason" || fail "the port is not open with its reason: $(docker exec "$host" ufw status)"
 	wait_for "the proxy to answer for $sm_domain with the app" 180 rt_answers "$sm_domain" "$sm_stack 1.0.0"
+	wait_for "the proxy to answer for $sm_api with the second service" 180 rt_answers "$sm_api" "$sm_stack-api 1.0.0"
 }
 
 # sm_first_run_failed fails unless the failed import, whose output is $1, got as far as its first run.
@@ -289,7 +298,7 @@ scenario_stack_move() {
 	sm_row=row-$(date +%s)
 	# A passphrase in the form qhost makes: eight groups of four of a-z and 2-7.
 	sm_passphrase=$(LC_ALL=C tr -dc 'a-z2-7' </dev/urandom | head -c 32 | sed 's/..../&-/g; s/-$//')
-	step 'a stack with a database, a data folder, volumes, settings, a secret, two routes and an open port runs on the first host'
+	step 'a stack with a database, a data folder, volumes, settings, a secret, three routes to two services and an open port runs on the first host'
 	sm_dropin_saved=$work/stack-move-stack-folders.conf
 	rm -f "$sm_dropin_saved"
 	if docker exec "$host" test -e "$sm_dropin"; then docker exec "$host" cat "$sm_dropin" >"$sm_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
@@ -321,7 +330,7 @@ scenario_stack_move() {
 	sm_err | grep -q 'passphrase does not open' || fail "the refusal does not name the passphrase: $(sm_err)"
 	out=$(sm_import "$sm_passphrase" --plan) || fail "stack import --plan failed: $(sm_err)"
 	printf '%s' "$out" | jq -e --arg s "$sm_stack" --arg d "$sm_folder" '.stack == $s and .folder == $d and .blocked == false and .host_checked == false and (.mounts | length) == 0 and
-		([.rights[].key] == ["external"]) and ([.routes[].code] == ["route-no-proxy", "route-no-proxy"]) and ([.ports[].code] == ["port-no-firewall"]) and ([.volumes[].name] | sort) == [$s + "_pgdata", $s + "_state"] and (.dumps | map(select(.load and .service == "db")) | length) == 1' >/dev/null || fail "unexpected preview: $out"
+		([.rights[].key] == ["external"]) and ([.routes[].code] == ["route-no-proxy", "route-no-proxy", "route-no-proxy"]) and ([.ports[].code] == ["port-no-firewall"]) and ([.volumes[].name] | sort) == [$s + "_pgdata", $s + "_state"] and (.dumps | map(select(.load and .service == "db")) | length) == 1' >/dev/null || fail "unexpected preview: $out"
 	if printf '%s' "$out" | grep -qF "$sm_secret"; then fail 'the preview shows the secret'; fi
 	if sm_import "$sm_passphrase" --confirm --yes >/dev/null; then fail 'an import without a deploy service succeeded'; fi
 	sm_err | grep -q -- '--enable-deploy' || fail "the refusal does not name --enable-deploy: $(sm_err)"
