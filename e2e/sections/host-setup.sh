@@ -215,9 +215,13 @@ hs_part_two_undo() {
 	[ -n "$hs_recipes_was" ] || docker exec "$host" rm -f /etc/qhost/recipes.json
 	packages_reset_updates || fail 'cannot reset the package source'
 	fwp_restore
-	# ufw keeps its empty chains and the jumps into them when it is off; drop them so the host is as found
-	docker exec "$host" sh -ec 'for t in iptables ip6tables; do "$t-save" | grep -v -e ufw | "$t-restore"; done' ||
-		fail 'cannot remove the chains ufw left'
+	# ufw keeps its empty chains and the jumps into them when it is off; drop them so the host is as found. Chain by
+	# chain, because restoring a whole table would add base chains, such as INPUT of nat, that the host did not have.
+	docker exec "$host" sh -ec 'for t in iptables ip6tables; do
+		"$t" -S | grep -E "^-A [A-Z]+ .*-j ufw" | sed "s/^-A/-D/" | while read -r r; do eval "\"$t\" $r"; done
+		for c in $("$t" -S | awk "/^-N ufw/ { print \$2 }"); do "$t" -F "$c"; done
+		for c in $("$t" -S | awk "/^-N ufw/ { print \$2 }"); do "$t" -X "$c"; done
+	done' || fail 'cannot remove the chains ufw left'
 	[ "$(docker exec "$host" ufw status | head -n 1)" = 'Status: inactive' ] || fail 'ufw is not off after the undo'
 	if docker exec "$host" test -e /etc/apt/apt.conf.d/52qhost-unattended-upgrades; then fail 'the undo left the file of the automatic updates'; fi
 	[ "$(docker exec "$host" systemctl is-active fail2ban 2>&1 || true)" != active ] || fail 'fail2ban still runs after the undo'
