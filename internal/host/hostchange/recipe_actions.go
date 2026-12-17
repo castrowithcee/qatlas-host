@@ -225,7 +225,7 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 	case recipe.TailscaleUp:
 		return []recipePart{loginPart(st, values, false)}, nil
 	case recipe.Stack:
-		return a.stackInstallParts(rec, values, run.enableDeploy)
+		return a.stackOrProxyInstallParts(rec, values, run.enableDeploy)
 	case recipe.CrowdSecReader:
 		return []recipePart{readerPart(rec)}, nil
 	case recipe.CrowdSecCollections:
@@ -372,6 +372,9 @@ func (a recipeActions) planRemove(args []string) (Plan, error) {
 // removeParts are the parts that undo the blocks of the recipe, and the closing sentence of the action.
 func (a recipeActions) removeParts(rec recipe.Recipe, run *recipeRun) ([]recipePart, string, error) {
 	if _, ok := rec.Stack(); ok {
+		if p, isProxy := proxyOf(rec.Name); isProxy {
+			return proxyRemoveParts(rec, p), "The volumes and the data the stack keeps in its folder stay, and so does its folder.", nil
+		}
 		return stackRemoveParts(rec), "The volumes and the data the stack keeps in its folder stay, and so does its folder.", nil
 	}
 	var parts []recipePart

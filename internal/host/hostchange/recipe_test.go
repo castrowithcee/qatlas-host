@@ -479,6 +479,9 @@ func isBlockCommand(c Command) bool {
 	case c.Builtin:
 		return slicesContains(stackStepNames, c.Argv[0]) ||
 			slicesContains([]string{stepFileWrite, stepFileRemove, stepFolderCreate, stepRecipeState, stepTailscaleLogout}, c.Argv[0])
+	case c.Argv[0] == "docker":
+		// a reverse proxy stack goes with its containers and network, and leaves no network of its range behind
+		return strings.Contains(c.Display(), " down --remove-orphans") && slicesContains(c.Argv, "compose") || strings.HasPrefix(c.Display(), "docker network rm ")
 	case c.Argv[0] == qhostProgram:
 		// the Stack block binds its folder as a source, and with --enable-deploy sets up the service and the area first
 		return slicesContains([]string{"source add", "deploy-service setup", "area on"}, strings.Join(c.Argv[1:3], " "))

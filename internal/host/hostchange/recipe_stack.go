@@ -120,6 +120,8 @@ type stackHeadState struct {
 	// the deploy service knows the stack; both are known only for the parts that set them.
 	Created   bool `json:"created,omitempty"`
 	Committed bool `json:"committed,omitempty"`
+	// Start says the undo also starts the stack after it commits the files; a reverse proxy that was removed must serve again.
+	Start bool `json:"start,omitempty"`
 }
 
 func stackCommand(step, name string, files []string) Command {
@@ -433,6 +435,10 @@ func inverseStack(ps recipePartState) (Plan, error) {
 		plan.Sentence = "Let the deploy service commit the files of the stack " + st.Recipe + " as they are now, so that the " +
 			"repository matches the folder again. A stack that is put back stays stopped until 'qhost stack start'."
 		plan.Commands = []Command{stackCommand(stepStackCommit, st.Recipe, st.Files)}
+	}
+	if st.Start {
+		plan.Sentence += " Start the stack " + st.Recipe + " with a run of the deploy service."
+		plan.Commands = append(plan.Commands, Command{Argv: []string{stepRouteApply, "start", st.Recipe}, Builtin: true})
 	}
 	if st.Created {
 		plan.Sentence += " Release the source " + recipe.StackRoot + " and remove its folder if nothing but its .git is in it, because this change made it."
