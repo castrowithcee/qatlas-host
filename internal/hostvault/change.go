@@ -101,14 +101,22 @@ func (s *Store) unlock(passphrase, recoveryKey string) error {
 	return s.opened()
 }
 
-// prove checks the passphrase of an open vault, or opens a locked one with it.
+// prove checks the passphrase of an open vault, or opens a locked one with it. A vault that a machine key opened
+// and that has not moved to the hybrid key yet is locked and opened again with the passphrase, because only an
+// unlock with it moves the key file and lets the bridge file go with the next new key.
 func (s *Store) prove(passphrase string) error {
 	state, err := s.v.State()
 	if err != nil {
 		return err
 	}
 	if state == vault.StateUnlocked {
-		return s.v.VerifyPassphrase(passphrase)
+		if err := s.v.VerifyPassphrase(passphrase); err != nil {
+			return err
+		}
+		if kit, err := s.v.Status(); err != nil || !kit.Bridge {
+			return err
+		}
+		s.v.Forget()
 	}
 	return s.unlock(passphrase, "")
 }

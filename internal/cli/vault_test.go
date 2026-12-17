@@ -119,7 +119,7 @@ func TestVaultRefusesWithoutATerminalAndReachesNoService(t *testing.T) {
 	vaultSecret = func(string) (string, error) { return "", vault.ErrNoTerminal }
 	t.Cleanup(func() { vaultSecret = old })
 	for _, args := range [][]string{{"vault", "setup"}, {"vault", "unlock"}, {"vault", "unlock", "--recovery-key"}, {"vault", "strict", "on"},
-		{"vault", "passphrase"}, {"vault", "recovery"}} {
+		{"vault", "passphrase"}, {"vault", "recovery"}, {"vault", "renew-keys"}} {
 		code, _, stderr := run(t, args...)
 		if code == 0 || !strings.Contains(stderr, "terminal") {
 			t.Fatalf("%v: code %d, stderr %q", args, code, stderr)
@@ -342,6 +342,22 @@ func TestVaultStatusNeedsNoSecretAndNamesCredentialsWithoutAVault(t *testing.T) 
 	fake.status = control.VaultStatusResult{State: control.VaultLocked, Strict: true, Reason: control.VaultReasonStrict}
 	fake.mu.Unlock()
 	if _, stdout, _ = run(t, "vault", "status"); !strings.Contains(stdout, "locked") || !strings.Contains(stdout, "strict") {
+		t.Fatalf("stdout %q", stdout)
+	}
+}
+
+func TestVaultStatusNamesTheOpenMoveToTheHybridKeyAndItsNextStep(t *testing.T) {
+	fake := newVaultFake()
+	fake.status = control.VaultStatusResult{State: control.VaultOpen, RenewKeys: true}
+	startFakeHostService(t, fake.handlers())
+	code, stdout, stderr := run(t, "vault", "status")
+	if code != 0 || !strings.Contains(stdout, "sudo qhost vault renew-keys") || !strings.Contains(stdout, "RENEW_KEYS  true") {
+		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
+	}
+	fake.mu.Lock()
+	fake.status.RenewKeys = false
+	fake.mu.Unlock()
+	if _, stdout, _ = run(t, "vault", "status"); strings.Contains(stdout, "renew-keys") {
 		t.Fatalf("stdout %q", stdout)
 	}
 }

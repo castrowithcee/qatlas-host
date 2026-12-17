@@ -36,6 +36,12 @@
 # ends its update not-ready: exit code 4, no rollback, the commit deployed, the observation running and the webhook
 # told not-ready. After a restart of the host, which makes /run afresh, the services start again and the start step
 # reports all three transitions as already recorded in its log.
+# Before all that, scenario_old_vault proves the vault of the last release that had one: $vault_release, built from its
+# tag, sets up a vault in the normal mode with a channel of the host holding a signing value; its real self-update
+# installs $ov_new, a test release of the sources, which opens the vault with the machine key without any other command,
+# keeps the signing value (the channel sends), shows renew_keys, renews the keys with the passphrase, and opens the
+# vault with the new machine key after a restart of the host service. It then uninstalls qhost with --purge, so the
+# rest of the section finds the host without qhost and without a vault.
 # Needs no other section, but a host without qhost: it runs alone or after uninstall, the last section of the full
 # run, whose leftover drop-in of the deploy unit it removes.
 # Sourced by run.sh; defines only functions and constants.
@@ -52,6 +58,12 @@ or_fail=v0.8.9
 or_new=v0.9.0
 # or_transitions is the folder of the log of the transitions on the host.
 or_transitions=/var/lib/qhost-host/transitions
+# ov_new is the version of the test release of the sources that scenario_old_vault installs, newer than $vault_release
+# and than every release the later steps publish as the newest stable one.
+ov_new=v0.13.0
+# ov_passphrase is the invented passphrase of the vault of scenario_old_vault; ov_key the machine key of the vault.
+ov_passphrase='e2e-not-a-real-passphrase'
+ov_key=/var/lib/qhost-host/vault/machine-key
 
 # old_release_build builds the release $1 from its tag in the code repository, signed and trusted like the test
 # releases of release_build, with the modules of its own go.mod.
@@ -65,6 +77,108 @@ old_release_build() {
 	sed "s|\"targets\": .*|\"targets\": [\"linux/$(host_arch)\"],|" \
 		"$src/release.json" >"$dir/release.json"
 	release_make "$src" "$dir/release.json" "$dir/overlay.json" "$1"
+}
+
+# ov_state succeeds when the vault status of the host service shows the state $1.
+ov_state() {
+	qd_stdout --output json vault status | jq -e --arg s "$1" '.state == $s' >/dev/null
+}
+
+# ov_renew_keys prints the value of renew_keys in the vault status.
+ov_renew_keys() {
+	qd_stdout --output json vault status | jq -r '.renew_keys'
+}
+
+# ov_send makes the channel ovhost send a test message and waits until the receiver recorded one more; the signing
+# value is not printed.
+ov_send() {
+	tests=$(or_test_count)
+	out=$(qd notify test ovhost) || fail "the channel ovhost cannot send: $out"
+	wait_for "the test message through the channel ovhost $1" 30 or_test_more "$tests"
+}
+
+# ov_tty runs sudo qhost --output json $@ --stdin as the administrator with the passphrase of the vault on standard
+# input and prints its standard output; script gives the call the controlling terminal that --stdin demands besides it.
+# Its standard error goes to that of the section, the answer with the recovery key only to the caller.
+ov_tty() {
+	printf '%s\n' "$ov_passphrase" | docker exec -i -u "$admin" "$host" sh -ec 'umask 077 && cat >/tmp/qhost-e2e-ov' ||
+		fail 'cannot hand over the passphrase'
+	ov_rc=0
+	docker exec -u "$admin" "$host" sh -c "rm -f /tmp/qhost-e2e-ov-out
+		script -qec 'sudo qhost --output json $* --stdin </tmp/qhost-e2e-ov >/tmp/qhost-e2e-ov-out' /dev/null" </dev/null >&2 || ov_rc=$?
+	docker exec "$host" cat /tmp/qhost-e2e-ov-out 2>/dev/null || :
+	docker exec "$host" rm -f /tmp/qhost-e2e-ov /tmp/qhost-e2e-ov-out
+	return $ov_rc
+}
+
+# scenario_old_vault proves that a vault of $vault_release, which holds a channel of the host, opens after the real
+# self-update without handwork, keeps the credential, and that the renewal of its keys works. It leaves the host without
+# qhost, as it found it.
+scenario_old_vault() {
+	step "$vault_release is built from its tag and installed with its installer, and the test release $ov_new is built from the sources"
+	if docker exec "$host" test -e /usr/local/bin/qhost; then
+		fail 'qhost is installed; the section old-release needs a host without it, so run it alone or after uninstall'
+	fi
+	old_release_build "$vault_release"
+	release_build "$ov_new"
+	release_publish "$vault_release"
+	# The newest stable release is the one of the installer, so the prerelease is named.
+	as_admin "curl -fsSL -o /tmp/install.sh https://github.com/castrowithcee/qatlas-host/releases/download/$vault_release/install.sh &&
+		sudo sh /tmp/install.sh $vault_release && rm -f /tmp/install.sh" || fail "the installer of $vault_release failed"
+	docker exec "$host" qhost version 2>&1 | grep -q "$vault_release" || fail "the installed version is not $vault_release: $(docker exec "$host" qhost version 2>&1)"
+	wait_for "the host service of $vault_release" 30 host_serving
+
+	step "$vault_release sets up a vault in the normal mode and holds the signing value of a channel of the host"
+	# The recovery key is in the answer on standard output; it is neither kept nor printed.
+	out=$(ov_tty vault setup) ||
+		fail "vault setup of $vault_release failed"
+	printf '%s' "$out" | jq -e '.state == "open" and (.recovery_key | length) > 0' >/dev/null || fail 'vault setup of the old release shows no open state with a recovery key'
+	docker exec "$host" test -s "$ov_key" || fail "vault setup of $vault_release stored no machine key"
+	ov_state open || fail "the vault of $vault_release is not open: $(qd_stdout --output json vault status)"
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add ovhost --type webhook --events failed) || fail "notify add of $vault_release failed: $out"
+	out=$(qd_stdout --output json vault status) || fail 'vault status of the old release failed'
+	printf '%s' "$out" | jq -e '.plain == 0' >/dev/null || fail "the old vault leaves credentials plain: $out"
+	ov_send "of $vault_release"
+	ov_sum=$(docker exec "$host" sha256sum "$ov_key") || fail 'cannot read the machine key'
+
+	step "the self-update of $vault_release installs $ov_new; the vault opens with the machine key and keeps the signing value"
+	release_publish "$ov_new"
+	out=$(as_admin 'sudo qhost update --yes --confirm 2>&1') || fail "the update of $vault_release failed: $out"
+	docker exec "$host" qhost version 2>&1 | grep -q "$ov_new" || fail "the installed version is not $ov_new: $(docker exec "$host" qhost version 2>&1)"
+	wait_for 'the host service after the update' 60 host_serving
+	wait_for 'the vault open after the update' 30 ov_state open
+	[ "$(docker exec "$host" sha256sum "$ov_key")" = "$ov_sum" ] || fail 'the update changed the machine key'
+	ov_send "after the update"
+	[ "$(ov_renew_keys)" = true ] || fail "the status of the vault does not show renew_keys after the update: $(qd_stdout --output json vault status)"
+
+	step 'sudo qhost vault renew-keys renews the keys; the vault opens with the new machine key after a restart'
+	out=$(ov_tty vault renew-keys) ||
+		fail 'vault renew-keys failed'
+	printf '%s' "$out" | jq -e '(.recovery_key | length) > 0' >/dev/null || fail 'vault renew-keys shows no recovery key'
+	[ "$(ov_renew_keys)" = false ] || fail "the status of the vault still shows renew_keys: $(qd_stdout --output json vault status)"
+	[ "$(docker exec "$host" sha256sum "$ov_key")" != "$ov_sum" ] || fail 'vault renew-keys did not renew the machine key'
+	ov_state open || fail "the vault is not open after the renewal: $(qd_stdout --output json vault status)"
+	docker exec "$host" systemctl restart qhost || fail 'cannot restart the host service'
+	wait_for 'the host service after its restart' 60 host_serving
+	wait_for 'the vault open with the new machine key' 30 ov_state open
+	[ "$(ov_renew_keys)" = false ] || fail 'renew_keys is back after the restart'
+	ov_send 'after the restart'
+	log "scenario: the vault of $vault_release opened after the update, kept its signing value, renewed its keys and opened with the new machine key"
+
+	step 'qhost is uninstalled with --purge and the test releases are removed, so that the rest of the section finds the host as before'
+	# The program is copied away first, because uninstall deletes it, as in the section uninstall.
+	docker exec "$host" cp /usr/local/bin/qhost /root/qhost.vault.copy || fail 'cannot copy the program'
+	out=$(as_admin 'sudo qhost uninstall --yes --confirm 2>&1') || fail "uninstall failed: $out"
+	out=$(as_admin 'sudo /root/qhost.vault.copy uninstall --purge --yes --confirm 2>&1') || fail "uninstall --purge failed: $out"
+	docker exec "$host" rm -f /root/qhost.vault.copy
+	for p in /usr/local/bin/qhost /var/lib/qhost-host /etc/systemd/system/qhost.service.d/20-vault-machine-key.conf; do
+		if docker exec "$host" test -e "$p"; then fail "uninstall --purge left $p: $out"; fi
+	done
+	docker exec "$host" systemctl daemon-reload || fail 'cannot reload systemd'
+	# The newest stable release of the releases fake is the one of the installer in scenario_old_update.
+	docker exec "$prefix-releases" rm -rf "/srv/releases/$vault_release" "/srv/releases/$ov_new" || fail 'cannot remove the test releases'
 }
 
 # or_failing_build builds the test release $or_fail of the sources, the way release_build does after it built

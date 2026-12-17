@@ -280,7 +280,7 @@ func TestLargeFileIsRemovedOnlyPermanently(t *testing.T) {
 		}
 		return c, err
 	}
-	send(m, "esc")
+	send(m, "esc", "esc") // a reload keeps the filter, so it takes its own esc
 	send(m, "R")
 	mark(t, m, "dump.sql")
 	send(m, "d")

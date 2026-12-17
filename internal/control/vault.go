@@ -47,12 +47,14 @@ const (
 
 // VaultStatusResult answers VaultStatusCommand. Strict says the vault opens only by a person and has no machine key.
 // Reason is set while the vault is locked. Plain counts the credentials that lie unencrypted: all of them without a
-// vault, or what an interrupted setup left behind.
+// vault, or what an interrupted setup left behind. RenewKeys says the move of the vault to a hybrid key is still open,
+// because a key still is an X25519 key; an older service never sets it.
 type VaultStatusResult struct {
-	State  string `json:"state"`
-	Strict bool   `json:"strict,omitempty"`
-	Reason string `json:"reason,omitempty"`
-	Plain  int    `json:"plain,omitempty"`
+	State     string `json:"state"`
+	Strict    bool   `json:"strict,omitempty"`
+	Reason    string `json:"reason,omitempty"`
+	Plain     int    `json:"plain,omitempty"`
+	RenewKeys bool   `json:"renew_keys,omitempty"`
 }
 
 // VaultSetupArgs are the arguments of VaultSetupCommand: the passphrase of the new vault and whether it opens only
