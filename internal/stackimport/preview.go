@@ -332,6 +332,7 @@ func (p *Preview) scan(st stacks.Stack, d *definitions, folder string) {
 	for _, i := range s.Images {
 		p.Images = append(p.Images, Image{Image: i})
 	}
+	p.systemPaths()
 	p.unclear("unresolved", "these depend on a variable whose value is not certain, such as one of secrets.env", s.Unresolved)
 	p.unclear("included-files", "qhost does not follow these, so what they bring in is not shown", s.Skipped)
 	p.unclear("compose-files", "these cannot be read or hold more than one document", s.Unreadable)

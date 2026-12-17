@@ -125,7 +125,7 @@ func TestStackImportEveryIssueCodeHasATextInBothLanguages(t *testing.T) {
 		control.StackImportVolume, control.StackImportFolder, control.StackImportArchitecture, control.StackImportSettings,
 		control.StackImportIgnored, control.StackImportSource, control.MoveRootStack, control.MoveSourceUnreadable, control.MoveTargetName,
 		control.MoveTargetExists, control.MoveTargetOverlaps, control.MoveProjectName, control.MoveAbsoluteBind, control.MoveSecretsInEnv,
-		stackimport.BlockUnreadable, stackimport.BlockProjectName, stackimport.BlockFolderThere, stackimport.BlockVolumeName, stackimport.BlockSpace}
+		stackimport.BlockUnreadable, stackimport.BlockProjectName, stackimport.BlockFolderThere, stackimport.BlockVolumeName, stackimport.BlockSpace, stackimport.BlockSystemPath}
 	for _, lang := range []i18n.Lang{i18n.English, i18n.German} {
 		m := newTestModel(t, lang, demoBackend(), wideWidth, 40)
 		for _, code := range codes {

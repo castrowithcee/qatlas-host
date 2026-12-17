@@ -22,6 +22,8 @@ const (
 	StackMoveOutsideFile = "outside-file"
 	// StackMoveAbsoluteBind: a bind mount names a path inside the stack folder as an absolute path.
 	StackMoveAbsoluteBind = "absolute-bind-mount"
+	// StackMoveSystemPath: a bind mount names a system path of the fixed list; it does not move and the other host needs it.
+	StackMoveSystemPath = "system-path"
 	// StackMoveUnreadable: the stack cannot be read.
 	StackMoveUnreadable = "stack-unreadable"
 

@@ -2,7 +2,7 @@
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                         [ enter Administrator anlegen ]
+                                                                 [ p Einrichtungsdatei ] [ enter Administrator anlegen ]
 ╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Administrator mit SSH-Schlüssel: offen                                                                               │
 │ Anmeldung mit dem Schlüssel getestet: offen                                                                          │
@@ -18,8 +18,8 @@
                                                                                                                         
   Danach meldest du dich in einer neuen Sitzung mit deinem Schlüssel als dieser Benutzer an, um es zu testen.           
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
+  Oder drücke p und füge eine Einrichtungsdatei ein: qhost prüft sie, zeigt, was sie tut, und führt nach einer          
+  Bestätigung alles aus, soweit es in dieser Anmeldung geht.                                                            
                                                                                                                         
                                                                                                                         
                                                                                                                         

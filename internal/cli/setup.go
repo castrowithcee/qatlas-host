@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"slices"
 	"time"
@@ -14,6 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/firstsetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/security/firewall"
 	"github.com/castrowithcee/qatlas-host/internal/tui"
 )
@@ -40,6 +42,17 @@ const setupLong = "Opens the terminal interface on the page Security > First set
 	"   CrowdSec runs).\n" +
 	"9. The purpose areas: which of Deployment and Control this host shows (see 'qhost help areas').\n\n" +
 	"The setup ends with a list of what is still open and where to do it, and points to backups and the VPN.\n\n" +
+	"Setup from a file: --file <path> reads a setup file (a regular file of at most 64 KiB, see 'qhost help profiles'),\n" +
+	"and p on the page takes the same text pasted. qhost checks it against the host and shows per entry whether it runs,\n" +
+	"is done already, does not fit (with the reason), is not part of the setup (with the place to do it) or is skipped,\n" +
+	"with every change and its exact commands. A new administrator without a password in the file gets one typed or a\n" +
+	"random one shown once; a password in the file is set and never stored, and the page reminds you that it stands in\n" +
+	"plain text in your local file. One confirmation runs all changes this login can run, one after another, with the\n" +
+	"steps above as actions of 'qhost host apply'; a change that fails stops the rest. Where a step needs a new login\n" +
+	"(the test of the administrator, a new port, the firewall), the run stops there: in the new login the confirmation\n" +
+	"of the port or the firewall is asked as usual, then give the file again with --file or paste it. Each time the file\n" +
+	"is checked and shown again and needs its own confirmation. The page then lists what the file left open and where to\n" +
+	"do it. The file is read into memory only, never written, and overwritten once it is checked.\n\n" +
 	"It needs root and a terminal on standard input and output. Only a person runs it: --agent and a process without a\n" +
 	"terminal are refused."
 
@@ -67,7 +80,20 @@ var firstSetupSource = func() *tui.FirstSetup {
 			_ = recordLocalCtx(context.Background(), control.LocalAreaSwitch, err)
 			return err
 		},
+		OpenPorts: setupOpenPorts,
 	}
+}
+
+// setupOpenPorts lists the ports ufw opens for everyone, as firewall.open counts them, and says whether firewall.open
+// can keep its list of open ports, which lives in the folder of the deploy service.
+func setupOpenPorts() ([]string, bool) {
+	var open []string
+	rules, _ := hostfirewall.ReadUFWRules(hostfirewall.SystemEnv().FS)
+	for _, p := range hostfirewall.OpenPorts(rules) {
+		open = append(open, fmt.Sprintf("%d/%s", p.Port, p.Protocol))
+	}
+	_, err := os.Stat("/etc/qhost-deploy")
+	return open, err == nil
 }
 
 // readFirewallFacts reads which firewall leads and whether Docker's ports still pass ufw. The firewall for containers
@@ -85,7 +111,8 @@ func readFirewallFacts(ctx context.Context, f *firstsetup.Facts) {
 }
 
 func newSetupCommand(program *cobracli.Program) *cobra.Command {
-	return &cobra.Command{
+	var file string
+	cmd := &cobra.Command{
 		Use:   "setup",
 		Short: "Secure a new host step by step: an administrator with an SSH key, then no login with a password or as root, then firewall, updates, fail2ban and areas (needs root)",
 		Long:  setupLong,
@@ -107,7 +134,23 @@ func newSetupCommand(program *cobracli.Program) *cobra.Command {
 				return err
 			}
 			opts.FirstSetup = firstSetupSource()
+			if c.Flags().Changed("file") {
+				if opts.FirstSetup.File, err = readSetupFile(file); err != nil {
+					return err
+				}
+			}
 			return startInterface(opts, "sudo qhost setup")
 		},
 	}
+	cmd.Flags().StringVar(&file, "file", "", "a setup file to check and show on the page; it runs after one confirmation and is never stored")
+	return cmd
+}
+
+// readSetupFile reads the setup file of --file, a regular file up to the size of a profile. Its errors never carry
+// file content.
+func readSetupFile(path string) ([]byte, error) {
+	if path == "" || path == "-" {
+		return nil, usageFailure("--file needs the path of the setup file", "Give the path, for example sudo qhost setup --file setup.yaml.")
+	}
+	return readProfileFile(path)
 }

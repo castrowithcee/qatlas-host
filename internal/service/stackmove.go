@@ -157,8 +157,7 @@ func (c *moveRun) blockWork() {
 }
 
 // blockBinds blocks data and files outside the stack folder: they stay behind, and the stack does not start
-// without the files. System paths such as the Docker socket count like any other path, as nothing on the other
-// host is known to match them.
+// without the files. A system path of the fixed list only warns, one warning for each service and path.
 func (c *moveRun) blockBinds() {
 	scan := stacks.ScanMove(c.ref.st)
 	if len(scan.OutsideBinds) > 0 {
@@ -168,6 +167,10 @@ func (c *moveRun) blockBinds() {
 	if len(scan.OutsideFiles) > 0 {
 		c.block(control.StackMoveOutsideFile, "the compose files need files outside the stack folder, and the stack does not start on the other host without them",
 			"Put the files into the stack folder and name them with a relative path, in the compose file yourself.", "", scan.OutsideFiles...)
+	}
+	for _, item := range scan.SystemBinds {
+		c.warn(control.StackMoveSystemPath, "a bind mount names a system path of the host, which does not move with the stack, and the other host must have it",
+			"Check that the other host has the path.", item)
 	}
 	c.warn(control.StackMoveAbsoluteBind, "a bind mount names a path inside the stack folder as an absolute path, which is right on the other host only if the folder has the same path there",
 		"Use a relative path such as ./data in the compose file.", scan.InsideAbsBinds...)
