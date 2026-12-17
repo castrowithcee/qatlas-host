@@ -26,7 +26,8 @@ const (
 )
 
 // StackNetworkArgs are the arguments of the four commands. Service is required by join; adopt needs it only
-// when several services of the compose files join the network; show and leave ignore it.
+// when several services of the compose files join the network; leave ends only the join of that service when
+// it is set and every join of the stack when it is empty; show ignores it.
 type StackNetworkArgs struct {
 	Stack   string `json:"stack"`
 	Service string `json:"service,omitempty"`
@@ -37,6 +38,12 @@ type StackNetworkArgs struct {
 type NetworkCandidate struct {
 	Service string `json:"service"`
 	Reason  string `json:"reason,omitempty"`
+}
+
+// NetworkRoute is a route of the reverse proxy that leads to a service of the stack.
+type NetworkRoute struct {
+	Service string `json:"service"`
+	Domain  string `json:"domain"`
 }
 
 // StackNetworkResult answers the four commands with the state after the command. State says where the join
@@ -59,4 +66,7 @@ type StackNetworkResult struct {
 	Notice   string   `json:"notice,omitempty"`
 
 	Candidates []NetworkCandidate `json:"candidates,omitempty"`
+	// Routes are the routes that lead to the joined services, set by show and by leave for the services it
+	// ends, so that a question can name what stops answering.
+	Routes []NetworkRoute `json:"routes,omitempty"`
 }

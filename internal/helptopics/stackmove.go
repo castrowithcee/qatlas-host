@@ -25,7 +25,7 @@ The complete text is in the manual: man qhost.`
 const stackMoveTopic = `A stack moves from one host to another as a whole, through one encrypted file that you carry yourself. No host talks to the other. The old host keeps the stack until you remove it, so a failed move loses nothing.
 
 1. Check on the old host:
-- qhost stack move-check <stack> lists what blocks the move and what stays behind, such as external networks, webhooks, grants and registry logins. Clear the blocks first.
+- qhost stack move-check <stack> lists what blocks the move and what stays behind, such as external networks, webhooks, grants and registry logins. Clear the blocks first. A system path of the host (the Docker socket, /etc/localtime, /etc/timezone, /proc, /sys, /dev) only warns, and the import blocks when the new host lacks it; any other folder outside the stack folder blocks.
 
 2. Export on the old host:
 - sudo qhost stack export <stack> <file.tar.age> --confirm stops the stack, dumps its databases, writes the file and shows the passphrase once. Save it apart from the file. The stack stays stopped, so that the new host gets the last state.

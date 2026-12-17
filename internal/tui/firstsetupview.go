@@ -21,7 +21,7 @@ func (m *Model) fsView(width, height int) string {
 		lines = append(m.fsRows(width), "")
 	}
 	lines = append(lines, m.heading(textFsNext, width))
-	for i, text := range m.fsTexts(phase, acts) {
+	for i, text := range append(m.fsTexts(phase, acts), m.fsFileTexts(phase)...) {
 		style := kittui.StyleText
 		if i > 0 {
 			style = kittui.StyleHint
@@ -153,6 +153,12 @@ func (m *Model) fsKey() kittui.TextID {
 	return ""
 }
 
+// fsFileKey says the page takes a setup file now.
+func (m *Model) fsFileKey() bool {
+	p, _ := m.fsNext()
+	return m.fsFileOK(p)
+}
+
 // fsSkippable says the page offers an optional step, which s leaves for later.
 func (m *Model) fsSkippable() bool {
 	p, _ := m.fsNext()
@@ -167,6 +173,9 @@ func (m *Model) fsHints() []kittui.Hint {
 	if m.fsSkippable() {
 		hints = append(hints, kittui.Hint{Action: actSkip, Label: textKeySkip, Priority: 3})
 	}
+	if m.fsFileKey() {
+		hints = append(hints, kittui.Hint{Action: actFsFile, Label: textKeyFsFile, Priority: 4})
+	}
 	return hints
 }
 
@@ -178,16 +187,22 @@ func (m *Model) fsBarActions() []kittui.BarAction {
 	if m.fsSkippable() {
 		out = append(out, barButton(actSkip, textKeySkip))
 	}
+	if m.fsFileKey() {
+		out = append(out, barButton(actFsFile, textKeyFsFile))
+	}
 	return out
 }
 
-// fsAction is a key on the page: enter runs the next step where this session has one, s leaves an optional one.
+// fsAction is a key on the page: enter runs the next step where this session has one, s leaves an optional one, p
+// asks for a setup file.
 func (m *Model) fsAction(id kittui.ActionID) func() tea.Cmd {
 	switch {
 	case id == actEnter && m.fsKey() != "":
 		return m.fsRun
 	case id == actSkip && m.fsSkippable():
 		return m.fsSkip
+	case id == actFsFile && m.fsFileKey():
+		return m.fsFileForm
 	}
 	return nil
 }

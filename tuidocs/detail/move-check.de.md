@@ -16,7 +16,7 @@ Noch unklar heißt, dass ein Teil, in dem sich eine Sperre verbergen kann, nicht
 Unter dem Urteil stehen:
 
 - **Sperren** halten den Umzug auf. Jede sagt, warum, was zu tun ist und welche Namen sie betrifft. Eine Sperre, die nur den Import in eine bestehende Quelle aufhält, lässt den Import als eigene Quelle offen.
-- **Warnungen** halten den Umzug nicht auf, nennen aber, was auf diesem Host zurückbleibt, etwa Webhooks, Freigaben, Anmeldungen bei Registries oder externe Netze und Volumes.
+- **Warnungen** halten den Umzug nicht auf, nennen aber, was auf diesem Host zurückbleibt, etwa Webhooks, Freigaben, Anmeldungen bei Registries oder externe Netze und Volumes. Ein Systempfad wie der Docker-Socket oder die Zeitzone des Hosts (/var/run/docker.sock, /run/docker.sock, /etc/localtime, /etc/timezone sowie /proc, /sys und /dev mit allem darunter) warnt nur: Er zieht nicht mit um, und der andere Host muss ihn haben. Jeder andere Ordner außerhalb des Stack-Ordners sperrt.
 - **Routen**, **Ports** und **Images** sind das, was mitgeht. Ein Port zeigt, ob die Firewall jedem den Zugriff erlaubt, und ihren Grund dafür. Ein Image zeigt seine Architektur, die zum anderen Host passen muss.
 - **Konnte nicht geprüft werden** nennt jeden Teil, der sich nicht lesen ließ, mit dem Grund.
 

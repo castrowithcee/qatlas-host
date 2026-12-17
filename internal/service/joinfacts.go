@@ -16,7 +16,7 @@ type networkProber interface {
 }
 
 // joinFacts collects, by stack name, how the join of each stack in list to its proxy network stands. A stack
-// without a join causes no engine call; without a reachable engine a joined stack reports only its problem.
+// without a working join causes no engine call; without a reachable engine a joined stack reports only its problem.
 func (r *repoService) joinFacts(ctx context.Context, list []stacks.Stack) map[string]stackcheck.NetworkJoin {
 	if r.joins == nil {
 		return nil
@@ -33,7 +33,7 @@ func (r *repoService) joinFacts(ctx context.Context, list []stacks.Stack) map[st
 		if status.State == appnet.StateFile {
 			j.File = printable(r.joins.Path(st))
 		}
-		if status.Problem == "" {
+		if len(status.Working()) > 0 {
 			if !listed {
 				listed, running = true, r.runningContainers(ctx)
 			}
@@ -51,7 +51,7 @@ func (r *repoService) joinFacts(ctx context.Context, list []stacks.Stack) map[st
 func (r *repoService) joinOnEngine(ctx context.Context, st stacks.Stack, status appnet.Status, running []dockerContainer, j *stackcheck.NetworkJoin) {
 	var mine []dockerContainer
 	for _, c := range running {
-		if c.project == st.Name && slices.Contains(status.Services, c.service) {
+		if c.project == st.Name && slices.Contains(status.Working(), c.service) {
 			mine = append(mine, c)
 		}
 	}

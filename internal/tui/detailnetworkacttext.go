@@ -20,6 +20,11 @@ const (
 	textAskNetJoin      kittui.TextID = "ask.netjoin"
 	textWhatNetJoin     kittui.TextID = "what.netjoin"
 	textAskNetLeave     kittui.TextID = "ask.netleave"
+	textAskNetLeaveOne  kittui.TextID = "ask.netleaveone"
+	textWhatNetLeaveOne kittui.TextID = "what.netleaveone"
+	textDoneNetLeaveOne kittui.TextID = "done.netleaveone"
+	textNetLeaveRoutes  kittui.TextID = "network.leaveroutes"
+	textNetAllServices  kittui.TextID = "network.allservices"
 	textWhatNetLeave    kittui.TextID = "what.netleave"
 	textAskNetAdopt     kittui.TextID = "ask.netadopt"
 	textWhatNetAdopt    kittui.TextID = "what.netadopt"
@@ -47,8 +52,13 @@ func detailNetworkActEnglish() map[kittui.TextID]string {
 		textNetNotJoinable:  "Cannot join: %s",
 		textNetNotSelect:    "%s cannot join the network: %s",
 		textAskNetJoin:      "Join the service %s of the stack %s to its proxy network?",
-		textWhatNetJoin:     "The join takes effect at the next rollout of the stack, the running containers stay as they are until then. A join of another service is replaced.",
+		textWhatNetJoin:     "The join takes effect at the next rollout of the stack, the running containers stay as they are until then. The joins of other services stay.",
 		textAskNetLeave:     "End the join of the stack %s to its proxy network?",
+		textAskNetLeaveOne:  "End the join of the service %s of the stack %s to its proxy network?",
+		textWhatNetLeaveOne: "The other services stay joined and the network stays. The service leaves the network at the next rollout of the stack.",
+		textDoneNetLeaveOne: "The join of the service %s of the stack %s ends at the next rollout.",
+		textNetLeaveRoutes:  "These routes stop answering: %s.",
+		textNetAllServices:  "all services",
 		textWhatNetLeave:    "The running containers of the stack are disconnected from the network immediately, and the network is removed. The service keeps its other networks.",
 		textAskNetAdopt:     "Keep the join of the service %s of the stack %s as the file of qhost too?",
 		textWhatNetAdopt:    "The compose file is not changed. Remove its lines yourself afterwards, and the join stays as the file of qhost from the next rollout on.",
@@ -77,8 +87,13 @@ func detailNetworkActGerman() map[kittui.TextID]string {
 		textNetNotJoinable:  "Kann nicht beitreten: %s",
 		textNetNotSelect:    "%s kann dem Netz nicht beitreten: %s",
 		textAskNetJoin:      "Den Dienst %s des Stacks %s seinem Proxy-Netz beitreten lassen?",
-		textWhatNetJoin:     "Der Beitritt wirkt mit dem nächsten Rollout des Stacks, bis dahin bleiben die laufenden Container, wie sie sind. Ein Beitritt eines anderen Dienstes wird ersetzt.",
+		textWhatNetJoin:     "Der Beitritt wirkt mit dem nächsten Rollout des Stacks, bis dahin bleiben die laufenden Container, wie sie sind. Die Beitritte anderer Dienste bleiben.",
 		textAskNetLeave:     "Den Beitritt des Stacks %s zu seinem Proxy-Netz beenden?",
+		textAskNetLeaveOne:  "Den Beitritt des Dienstes %s des Stacks %s zu seinem Proxy-Netz beenden?",
+		textWhatNetLeaveOne: "Die anderen Dienste bleiben beigetreten, und das Netz bleibt. Der Dienst verlässt das Netz mit dem nächsten Rollout des Stacks.",
+		textDoneNetLeaveOne: "Der Beitritt des Dienstes %s des Stacks %s endet mit dem nächsten Rollout.",
+		textNetLeaveRoutes:  "Diese Routen antworten dann nicht mehr: %s.",
+		textNetAllServices:  "alle Dienste",
 		textWhatNetLeave:    "Die laufenden Container des Stacks werden sofort vom Netz getrennt, und das Netz wird entfernt. Der Dienst behält seine anderen Netze.",
 		textAskNetAdopt:     "Den Beitritt des Dienstes %s des Stacks %s auch als Datei von qhost halten?",
 		textWhatNetAdopt:    "Die Compose-Datei wird nicht geändert. Entferne danach ihre Zeilen selbst, dann bleibt der Beitritt ab dem nächsten Rollout als Datei von qhost bestehen.",

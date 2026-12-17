@@ -64,7 +64,7 @@ func (a recipeActions) inversePart(ps recipePartState) (Plan, error) {
 			return Plan{}, nil
 		}
 		return inverseFileWrite(ps.State)
-	case partRefresh, partVerify, partProxyDown:
+	case partRefresh, partVerify, partProxyDown, partProxyNetwork:
 		return Plan{}, nil
 	case partPkgInstall, partPkgRemove:
 		return a.inversePackages(ps)

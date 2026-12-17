@@ -7,7 +7,8 @@
 # 404 and is not in the network of route-b, so route-b stays out of reach. qhost route remove takes the route away:
 # the request is no longer answered by route-a and the proxy leaves the network. A third stack, route-l, carries
 # Traefik labels of its own: qhost route list shows them as found labels, and neither its files, its container nor
-# its network change. Between the two, scenario_proxy_switch moves the routes to Caddy and back (see there). Whatever the section started is removed at its end and when it fails.
+# its network change. A stack with two services, route-m, has a route to each: both answer, also after the stack is rolled out again, and
+# ending the join of one service leaves the other answering. Between the two, scenario_proxy_switch moves the routes to Caddy and back (see there). Whatever the section started is removed at its end and when it fails.
 # Debian only. Needs install: the host service and the release with the recipe.
 # Leaves the host as before: no stacks of the section, no source /srv/qhost/stacks, no recipe state of Traefik.
 # Sourced by run.sh; defines only functions and constants.
@@ -97,6 +98,8 @@ rt_cleanup() {
 	log 'scenario: removing what the section traefik-routes started'
 	as_admin "sudo qhost route remove a.$rt_domain --confirm" >/dev/null 2>&1 || true
 	as_admin "sudo qhost route remove h.$rt_domain --confirm" >/dev/null 2>&1 || true
+	as_admin "sudo qhost route remove m.$rt_domain --confirm" >/dev/null 2>&1 || true
+	as_admin "sudo qhost route remove n.$rt_domain --confirm" >/dev/null 2>&1 || true
 	# The way of an admin comes before the hard cleanup, which would hide why it failed.
 	for proxy in traefik caddy; do
 		if [ "$(software_status "$proxy")" != missing ]; then
@@ -107,10 +110,10 @@ rt_cleanup() {
 	docker exec "$host" docker rm -f "$rt_hostsvc" >/dev/null 2>&1 || true
 	docker rm -f "$prefix-rt-outside" >/dev/null 2>&1 || true
 	fwp_restore >/dev/null 2>&1 || true
-	for name in route-a route-b route-l; do
+	for name in route-a route-b route-l route-m; do
 		qd stack network leave "$name" >/dev/null 2>&1 || true
 	done
-	for name in route-a route-b route-l traefik caddy; do
+	for name in route-a route-b route-l route-m traefik caddy; do
 		docker exec "$host" docker compose -p "$name" down --remove-orphans >/dev/null 2>&1 || true
 		docker exec "$host" docker network rm "qhost-proxy-$name" >/dev/null 2>&1 || true
 	done
@@ -189,7 +192,45 @@ scenario_traefik_routes() {
 	wait_for 'the proxy to stop answering for a.routes.test' 90 rt_unanswered a.$rt_domain
 	as_admin 'qhost route list' | grep -qF "a.$rt_domain" && fail 'route list still shows the removed route'
 	log 'scenario: a.routes.test answered with route-a over HTTPS, route-b stayed out of reach, and the removal ended it'
+	rt_two_services
 	rt_host_route
+}
+
+# rt_two_services_compose prints the compose file of a stack with two services, web and api, that answer with their own names.
+rt_two_services_compose() {
+	for svc in web api; do
+		[ "$svc" = web ] && printf 'services:\n'
+		printf '  %s:\n    image: registry.%s/demo/app:1.0.0\n    restart: unless-stopped\n    environment:\n      DEMO_NAME: route-m-%s\n      DEMO_VERSION: 1.0.0\n' \
+			"$svc" "$domain" "$svc"
+	done
+}
+
+# rt_two_services: two domains lead to the two services of one stack, and both answer, also after the stack is rolled out again.
+rt_two_services() {
+	step 'a stack with two services has a route to each, and both domains answer, also after the stack is rolled out again'
+	rt_two_services_compose | rt_commit route-m
+	rt_deploy route-m
+	out=$(as_admin "sudo qhost --output json route add m.$rt_domain stack route-m web 8080 --cert internal --confirm 2>&1") || fail "route add for web failed: $out"
+	out=$(as_admin "sudo qhost --output json route add n.$rt_domain stack route-m api 8080 --cert internal --confirm 2>&1") || fail "route add for api failed: $out"
+	wait_for 'the route files to be committed' 120 rt_git_clean
+	out=$(qd --output json stack network show route-m) || fail "stack network show failed: $out"
+	printf '%s' "$out" | jq -e '.services == ["api","web"]' >/dev/null || fail "the join does not hold both services: $out"
+	rt_deploy route-m
+	wait_for 'the run of the proxy that the commit started' 240 stack_free traefik
+	rt_deploy traefik
+	wait_for 'the proxy to answer for m.routes.test with the web service' 90 rt_answers m.$rt_domain 'route-m-web 1.0.0'
+	wait_for 'the proxy to answer for n.routes.test with the api service' 90 rt_answers n.$rt_domain 'route-m-api 1.0.0'
+	rt_deploy route-m
+	wait_for 'm.routes.test to answer after the new rollout' 90 rt_answers m.$rt_domain 'route-m-web 1.0.0'
+	wait_for 'n.routes.test to answer after the new rollout' 90 rt_answers n.$rt_domain 'route-m-api 1.0.0'
+
+	step 'ending the join of one service leaves the other joined, and the routes are taken away again'
+	out=$(as_admin 'sudo qhost --output json stack network leave route-m api 2>&1') || fail "stack network leave of one service failed: $out"
+	out=$(qd --output json stack network show route-m) || fail "stack network show failed: $out"
+	printf '%s' "$out" | jq -e '.services == ["web"]' >/dev/null || fail "the join of web did not stay alone: $out"
+	as_admin "sudo qhost route remove m.$rt_domain --confirm" >/dev/null 2>&1 || fail 'route remove of m failed'
+	as_admin "sudo qhost route remove n.$rt_domain --confirm" >/dev/null 2>&1 || fail 'route remove of n failed'
+	wait_for 'the route files to be committed' 120 rt_git_clean
 }
 
 # rt_outside_reaches succeeds when a container of the test network, outside the host, gets an answer from the demo service
@@ -280,7 +321,8 @@ rt_stack_running() {
 # scenario_proxy_switch moves the proxy from Traefik to Caddy and back with two routes, one to the app route-a and one to
 # the service on the host. After each switch the same two requests are answered as before, the list of routes and the
 # network of route-a are as they were, and the second install of a proxy is refused while one is led. It ends with Traefik
-# installed and no route, as scenario_traefik_routes left it.
+# installed and no route, as scenario_traefik_routes left it. A last step removes Traefik, undoes and repeats the removal,
+# installs Caddy, which answers a route, and installs Traefik again.
 scenario_proxy_switch() {
 	[ -n "$rt_started" ] || fail 'the stacks of the section traefik-routes are not there'
 	step 'a route to route-a and a route to a demo service on the host are added, and Traefik answers both'
@@ -331,7 +373,29 @@ scenario_proxy_switch() {
 	wait_for 'the route files to be committed' 120 rt_git_clean
 	docker exec "$host" docker rm -f "$rt_hostsvc" >/dev/null
 	fwp_restore
-	log 'scenario: the routes to route-a and to the host were answered by Traefik, by Caddy and by Traefik again, with the list and the network unchanged'
+
+	step 'software remove traefik frees the network range, its undo runs Traefik again, and software install caddy runs'
+	out=$(as_admin 'sudo qhost --output json software remove traefik --confirm 2>&1') || fail "software remove traefik failed: $out"
+	[ -z "$(rt_containers traefik)" ] || fail 'a container of traefik runs after the removal'
+	docker exec "$host" docker network inspect traefik_default >/dev/null 2>&1 && fail 'the network traefik_default is left after the removal'
+	rm_id=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$rm_id" ] || fail "software remove traefik reports no journal entry: $out"
+	out=$(as_admin "sudo qhost --output json host undo $rm_id --confirm 2>&1") || fail "undo of software remove traefik failed: $out"
+	wait_for 'Traefik to run again after the undo of its removal' 180 rt_proxy_running
+	out=$(as_admin 'sudo qhost --output json software remove traefik --confirm 2>&1') || fail "software remove traefik after the undo failed: $out"
+	[ -z "$(rt_containers traefik)" ] || fail 'a container of traefik runs after the second removal'
+	out=$(as_admin 'sudo qhost --output json software install caddy --confirm 2>&1') || fail "software install caddy after the removal failed: $out"
+	wait_for 'Caddy to run' 240 rt_stack_running caddy
+	out=$(as_admin "sudo qhost --output json route add a.$rt_domain stack route-a app 8080 --cert internal --confirm 2>&1") || fail "route add failed: $out"
+	wait_for 'Caddy to answer the route a' 120 rt_answers a.$rt_domain 'route-a 1.0.0'
+	as_admin "sudo qhost route remove a.$rt_domain --confirm" >/dev/null 2>&1 || fail 'route remove of a failed'
+	wait_for 'the route files to be committed' 120 rt_git_clean
+
+	step 'Caddy is removed and Traefik installed again, as the section found it'
+	out=$(as_admin 'sudo qhost --output json software remove caddy --confirm 2>&1') || fail "software remove caddy failed: $out"
+	out=$(as_admin 'sudo qhost --output json software install traefik --confirm 2>&1') || fail "software install traefik after the removal failed: $out"
+	wait_for 'the proxy stack to run' 180 rt_proxy_running
+	log 'scenario: the routes to route-a and to the host were answered by Traefik, by Caddy and by Traefik again, with the list and the network unchanged; Caddy ran after the removal of Traefik'
 }
 
 scenario_traefik_labels() {
