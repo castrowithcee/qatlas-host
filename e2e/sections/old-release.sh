@@ -97,6 +97,20 @@ ov_send() {
 	wait_for "the test message through the channel ovhost $1" 30 or_test_more "$tests"
 }
 
+# ov_tty runs sudo qhost --output json $@ --stdin as the administrator with the passphrase of the vault on standard
+# input and prints its standard output; script gives the call the controlling terminal that --stdin demands besides it.
+# Its standard error goes to that of the section, the answer with the recovery key only to the caller.
+ov_tty() {
+	printf '%s\n' "$ov_passphrase" | docker exec -i -u "$admin" "$host" sh -ec 'umask 077 && cat >/tmp/qhost-e2e-ov' ||
+		fail 'cannot hand over the passphrase'
+	ov_rc=0
+	docker exec -u "$admin" "$host" sh -c "rm -f /tmp/qhost-e2e-ov-out
+		script -qec 'sudo qhost --output json $* --stdin </tmp/qhost-e2e-ov >/tmp/qhost-e2e-ov-out' /dev/null" </dev/null >&2 || ov_rc=$?
+	docker exec "$host" cat /tmp/qhost-e2e-ov-out 2>/dev/null || :
+	docker exec "$host" rm -f /tmp/qhost-e2e-ov /tmp/qhost-e2e-ov-out
+	return $ov_rc
+}
+
 # scenario_old_vault proves that a vault of $vault_release, which holds a channel of the host, opens after the real
 # self-update without handwork, keeps the credential, and that the renewal of its keys works. It leaves the host without
 # qhost, as it found it.
@@ -116,7 +130,7 @@ scenario_old_vault() {
 
 	step "$vault_release sets up a vault in the normal mode and holds the signing value of a channel of the host"
 	# The recovery key is in the answer on standard output; it is neither kept nor printed.
-	out=$(printf '%s\n' "$ov_passphrase" | docker exec -i "$host" qhost --output json vault setup --stdin 2>/dev/null) ||
+	out=$(ov_tty vault setup) ||
 		fail "vault setup of $vault_release failed"
 	printf '%s' "$out" | jq -e '.state == "open" and (.recovery_key | length) > 0' >/dev/null || fail 'vault setup of the old release shows no open state with a recovery key'
 	docker exec "$host" test -s "$ov_key" || fail "vault setup of $vault_release stored no machine key"
@@ -140,7 +154,7 @@ $hook_signing_value
 	[ "$(ov_renew_keys)" = true ] || fail "the status of the vault does not show renew_keys after the update: $(qd_stdout --output json vault status)"
 
 	step 'sudo qhost vault renew-keys renews the keys; the vault opens with the new machine key after a restart'
-	out=$(printf '%s\n' "$ov_passphrase" | docker exec -i "$host" qhost --output json vault renew-keys --stdin 2>/dev/null) ||
+	out=$(ov_tty vault renew-keys) ||
 		fail 'vault renew-keys failed'
 	printf '%s' "$out" | jq -e '(.recovery_key | length) > 0' >/dev/null || fail 'vault renew-keys shows no recovery key'
 	[ "$(ov_renew_keys)" = false ] || fail "the status of the vault still shows renew_keys: $(qd_stdout --output json vault status)"
