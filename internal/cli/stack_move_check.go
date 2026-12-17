@@ -29,13 +29,15 @@ func newMoveCheckCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"exists. It changes nothing: no file is written, no container is touched, nothing is fetched. No value of .env,\n" +
 			"secrets.env or of a command is shown. Blocks: root-stack (only for the import into an existing source),\n" +
 			"recipe-stack, engine-not-system, uncommitted-changes, run-active, outside-bind-mount (as 'service: path': an\n" +
-			"absolute path, a path that leaves the folder with .., ~ or a link that leads out, system paths included, and a\n" +
-			"named volume whose data lies outside or on a network drive such as nfs or cifs), outside-file (env_file,\n" +
+			"absolute path, a path that leaves the folder with .., ~ or a link that leads out, except the system paths\n" +
+			"named under warnings, and a named volume whose data lies outside or on a network drive such as nfs or cifs), outside-file (env_file,\n" +
 			"label_file, configs, secrets, build context or Dockerfile outside the folder) and stack-unreadable. A part\n" +
 			"that could hide a block but could not be checked (changes, run, a path with an unset variable, a file that\n" +
 			"include or extends names, a compose file that cannot be read) is listed under not checked and makes export\n" +
 			"and import 'not clear yet'.\n" +
-			"Warnings: absolute-bind-mount (an absolute path inside the folder), external-network, external-volume,\n" +
+			"Warnings: system-path (one per service and path: /var/run/docker.sock, /run/docker.sock, /etc/localtime,\n" +
+			"/etc/timezone, and /proc, /sys and /dev with all below; the path does not move and the other host must have it),\n" +
+			"absolute-bind-mount (an absolute path inside the folder), external-network, external-volume,\n" +
 			"anonymous-volume, dump-way (command or stop; the setting moves with the stack), webhook, grants,\n" +
 			"promote-source, registry-login (only the registry is named). It runs without sudo for an administrator in the\n" +
 			"group qhost.",
