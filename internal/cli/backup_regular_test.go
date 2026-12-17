@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
+	"github.com/castrowithcee/qatlas-host/internal/runtimedb"
 )
 
 // useRegularBackupActions runs as root with stand-ins of the actions of the regular backup that keep the arguments
@@ -23,7 +24,8 @@ func useRegularBackupActions(t *testing.T) (got map[string][]string, settings st
 	got = map[string][]string{}
 	reg := hostchange.NewRegistry()
 	for _, id := range []string{hostchange.ActionBackupEnable, hostchange.ActionBackupDisable, hostchange.ActionBackupRun, hostchange.ActionBackupSettings,
-		hostchange.ActionBackupBrowse, hostchange.ActionBackupRestoreFiles, hostchange.ActionBackupRestoreStack} {
+		hostchange.ActionBackupBrowse, hostchange.ActionBackupRestoreFiles, hostchange.ActionBackupRestoreStack,
+		hostchange.ActionBackupExport, hostchange.ActionBackupImportFiles, hostchange.ActionBackupImportStack} {
 		if err := reg.Register(hostchange.Definition{ID: id, Plan: func(args []string, _ []byte) (hostchange.Plan, error) {
 			got[id] = args
 			return hostchange.Plan{Sentence: "Demo.", NotReversible: "demo", Commands: []hostchange.Command{{Argv: []string{"demo", id}}}}, nil
@@ -91,8 +93,9 @@ func TestBackupSettingsReplaceOnlyWhatIsGiven(t *testing.T) {
 }
 
 // The paths the regular backup always leaves out name files of packages that the host part cannot import.
-func TestTheRegularBackupLeavesOutTheMachineKeyAndTheLiveHistory(t *testing.T) {
-	for _, p := range []string{hostvault.MachineKeyPath, filepath.Join("/var/lib/qhost", hostservice.MetricsFile)} {
+func TestTheRegularBackupLeavesOutTheMachineKeyAndTheLiveDatabases(t *testing.T) {
+	for _, p := range []string{hostvault.MachineKeyPath, filepath.Join("/var/lib/qhost", hostservice.MetricsFile),
+		filepath.Join("/var/lib/qhost-deploy*", runtimedb.File)} {
 		if !slices.Contains(backuprun.FixedExclude, p) {
 			t.Errorf("%s is not left out of the regular backup", p)
 		}

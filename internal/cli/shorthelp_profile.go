@@ -4,9 +4,12 @@ package cli
 var profileShortHelp = map[string]string{
 	"profile": `A profile is a YAML file that says what a host should look like. Every file starts with the version of its format.
 
-- check reads a file or pasted text and says per entry whether it fits, does not fit, or is valid but not supported on this host yet.
+- check reads a file or pasted text and says per entry whether it fits, differs from this host, does not fit the format, or is valid but not supported yet. Only updates is compared with the host today.
 - template prints a commented template to fill in, in English or German.
-- Both only read text: nothing runs, no network, no sudo, nothing changes on the host.
+- check and template use no network and no sudo, and nothing changes on the host.
+- assign and unassign give a layer (base, role or deviation) its one profile or take it away, with sudo. show merges the layers per building block and names the layer of each.
+- compare shows where the host differs from its assigned profiles, and apply brings it there after --confirm, with sudo.
+- source takes profiles from a Git repository, with or without a remote.
 - A plain password is allowed only in a one-time setup file and is never stored or printed. See 'qhost help profiles'.
 
 Example:
@@ -14,8 +17,8 @@ Example:
 
 	"profile check": `check reads a file, or standard input, and prints one line per entry.
 
-- fits: the entry is valid and this host supports it. does-not-fit: the reason follows, without any value from the file. not-supported-yet: valid, but this host cannot apply it yet.
-- A missing, unknown or newer format version refuses the whole file. Exit code 1 if an entry does not fit.
+- fits: the entry is valid and, for updates, this host is as it wants. differs: valid, but this host is not as it wants; the message says what differs. not-read: the state of the host could not be read. does-not-fit: the reason follows, without any value from the file. not-supported-yet: valid, but qhost cannot compare or apply it yet.
+- A missing, unknown or newer format version refuses the whole file. Exit code 1 if an entry does not fit, 0 when the host only differs.
 - --setup reads the file as a one-time setup file that may hold the admin password in plain text. It is checked for its form only and never stored or printed.
 
 Examples:
@@ -31,4 +34,50 @@ Examples:
 
 Example:
   qhost profile template --language de > host.yaml`,
+
+	"profile assign": `assign gives a layer its profile, from a file or standard input, and replaces the one it had.
+
+- The layers are base (what every host needs), role (the purpose of the host) and deviation (what only this host has differently).
+- The file is checked first, and a profile with a password or an entry that does not fit is refused. It is written to /etc/qhost/profile/<layer>.yaml.
+- It needs sudo and shows the commands first; without --confirm it changes nothing (exit code 2). An assigned profile changes nothing on the host by itself.
+
+Example:
+  sudo qhost profile assign role web.yaml --confirm`,
+
+	"profile unassign": `unassign takes the profile away from a layer.
+
+- It needs sudo and shows the commands first; without --confirm it changes nothing (exit code 2).
+- The journal keeps the file, so that sudo qhost host undo puts it back.
+
+Example:
+  sudo qhost profile unassign deviation --confirm`,
+
+	"profile show": `show merges the assigned profiles and prints each building block with the layer it comes from.
+
+- A higher layer that holds a building block replaces it as a whole, so each block has exactly one layer.
+- A profile taken from the profile source also shows its file and commit.
+- A host without an assigned profile prints nothing. It runs without sudo for an administrator in the group qhost.
+
+Example:
+  qhost profile show --output json`,
+
+	"profile compare": `compare shows where this host differs from its assigned profiles.
+
+- One row per building block: the layer, the status, what differs and the change that fixes it. Statuses: fits, differs, needs-root, not-read, not-supported-yet.
+- A row that differs without a change is only shown: qhost has no action for it, or someone else leads that setup.
+- It changes nothing. Without sudo it leaves out what only root can read (needs-root). A host without an assigned profile prints nothing.
+
+Examples:
+  qhost profile compare --output json
+  sudo qhost profile compare`,
+
+	"profile apply": `apply brings this host to its assigned profiles.
+
+- It runs the changes that compare shows, all or only those of one building block, each with its own journal entry and undo.
+- It needs sudo and shows every sentence and command first; without --confirm it changes nothing (exit code 2).
+- The first change that does not stand ends the run; the ones before it stay.
+
+Examples:
+  sudo qhost profile apply
+  sudo qhost profile apply updates --confirm`,
 }

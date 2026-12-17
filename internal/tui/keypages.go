@@ -18,6 +18,7 @@ const (
 	onNotify        = onDeploy + string(pageNotify)
 	onHostNotify    = onPlatform + string(pageHostNotify)
 	onStorage       = onPlatform + string(pageStorage)
+	onProfiles      = onPlatform + string(pageProfiles)
 	onUsers         = onHost + string(pageUsers)
 	onGroups        = onHost + string(pageGroups)
 	onJournal       = onHost + string(pageChanges)
@@ -33,7 +34,9 @@ const (
 	onResources     = string(areaMonitoring) + "/" + string(pageResources)
 	onBackups       = string(areaBackups) + "/" + string(bkTargets)
 	onBackupRegular = string(areaBackups) + "/" + string(bkRegular)
+	onControl       = string(areaControl) + "/" + string(areaControl)
 	onAssess        = string(areaSecurity) + "/" + string(secAssess)
+	onFirewall      = string(areaSecurity) + "/" + string(secFirewall)
 )
 
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
@@ -54,8 +57,9 @@ var actionPages = map[kittui.ActionID][]string{
 	actStackRestart: {onStacks, onContainers},
 	actSetupDeploy:  {onStacks, onDetail, onRuns, onContainers, onProposals},
 	actCancelRun:    {onStacks, onDetail, onRuns},
+	actStackRemove:  {onStacks, onDetail},
 	actFiles:        {onStacks, onDetail},
-	actFetch:        {onStacks},
+	actFetch:        {onStacks, onProfiles},
 	actRemote:       {onStacks},
 	actFollow:       {onStacks},
 	actFollowHost:   {onNotify},
@@ -72,6 +76,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actCommitMerge:  {onStacks},
 	// The container log opens from Containers and the stack detail, the service log from Runs.
 	actContainerLogs:  {onContainers, onDetail},
+	actStatsPeriod:    {onContainers, onDetail},
 	actSaveLog:        {onRuns, onContainers, onDetail, onHostLog},
 	actServiceLog:     {onRuns},
 	actLogLevel:       {onRuns},
@@ -87,6 +92,9 @@ var actionPages = map[kittui.ActionID][]string{
 	actNetJoin:        {onDetail},
 	actNetLeave:       {onDetail},
 	actNetAdopt:       {onDetail},
+	actMoveCheck:      {onDetail},
+	actStackExport:    {onDetail},
+	actStackImport:    {onStacks},
 	actPromote:        {onDetail},
 	actMajor:          {onDetail},
 	actDataDirs:       {onDetail},
@@ -102,6 +110,10 @@ var actionPages = map[kittui.ActionID][]string{
 	actApprove:        {onProposals, onHostProposals},
 	actHostReboot:     {onUpdates},
 	actReject:         {onProposals, onHostProposals},
+	// The proposals to a coupled host act in the view of a host in Control only.
+	actCtlUpdates: {onControl}, actCtlRecipe: {onControl}, actCtlService: {onControl}, actCtlWithdraw: {onControl}, actCtlShowKeys: {onControl},
+	// Groups of the hosts act on the list and the view of a host in Control.
+	actCtlGroup: {onControl}, actCtlGroupRename: {onControl},
 	// Pairing acts on Host > Control stations only.
 	actPair: {onStations}, actStationRekey: {onStations},
 	// The pages that choose an instance ask for it before a test as well.
@@ -109,6 +121,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actTest:     {onCreds, onWindow, onNotify, onHostNotify},
 	// Cleaning up acts on the Storage page only.
 	actStorageClean: {onStorage},
+	// The actions of the profile source act on the Profiles page only.
+	actProfileSource: {onProfiles}, actProfileSourceRemove: {onProfiles}, actProfileTake: {onProfiles},
 	// The service actions act on Host > Services only.
 	actServiceStart: {onServices}, actServiceStop: {onServices}, actServiceRestart: {onServices},
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},
@@ -116,21 +130,27 @@ var actionPages = map[kittui.ActionID][]string{
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
 	// Marking an origin as known acts on Security > Unusual activity only.
 	actKnown: {onAnomalies},
+	// Lifting a ban acts on Security > Firewall only, and the way from the number of bans on Security > Assessment.
+	actUnban: {onFirewall}, actShowBans: {onAssess},
+	// Closing SSH to the VPN and opening it again act on Security > SSH only.
+	actSSHVPN: {onSSH},
 	// Leaving a step of the first setup acts on its page only.
 	actSkip: {onSetup}, actFsFile: {onSetup},
 	// The pages of entries act in the full view of Monitoring > Logs only.
 	actLogsNext: {onLogs}, actLogsPrev: {onLogs},
-	// Checking a backup target and showing its key act on the Backups area only.
-	actBackupCheck: {onBackups}, actBackupShowKey: {onBackups},
+	// Checking a backup target, reading its snapshots and showing its key act on the Backups area only.
+	actBackupCheck: {onBackups}, actBackupSnapshots: {onBackups}, actBackupShowKey: {onBackups}, actBackupKeepKeys: {onBackups},
 	// Switching the regular backup on and off and running it act on its page only.
 	actBackupOn: {onBackupRegular}, actBackupOff: {onBackupRegular}, actBackupNow: {onBackupRegular}, actBackupAdopt: {onBackupRegular},
-	actBackupBrowse: {onBackupRegular}, actBackupRestore: {onBackupRegular}, actBackupRestoreStack: {onBackupRegular},
+	actBackupBrowse: {onBackupRegular}, actBackupRestore: {onBackupRegular}, actBackupRestoreStack: {onBackupRegular}, actBackupExport: {onBackupRegular}, actBackupImport: {onBackupRegular},
 	// The recipe actions act on Software only.
 	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware},
 	// The fix and accept actions act on Security > Assessment only.
 	actAssessFix: {onAssess}, actAssessAccept: {onAssess},
 	// Joining a hub, taking an answer, adding a device, taking a WireGuard over and removing a member act on Network > VPN only.
 	actVPNJoin: {onVPN}, actVPNAccept: {onVPN}, actVPNMemberRemove: {onVPN}, actVPNDevice: {onVPN}, actVPNTakeOver: {onVPN},
+	// Moving the hub away, importing a package and checking the DNS name of the hub act on Network > VPN only.
+	actVPNMove: {onVPN}, actVPNImport: {onVPN}, actVPNDNS: {onVPN},
 }
 
 // withPages ties the actions of table to their pages.

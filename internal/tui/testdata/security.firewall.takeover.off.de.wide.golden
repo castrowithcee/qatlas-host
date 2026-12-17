@@ -1,20 +1,20 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
+   ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                         [ e Port-Grund ]
 ╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────── nftables ─╮
 │ Firewall: nftables                                                                                                   │
 │ Wer sie führt: ein anderes Werkzeug führt sie, qhost bewertet sie nur                                                │
-│ Regeln: gelesen                                                                                                      │
-│ Docker nutzt: Docker ist n╔═ Host ändern ════════════════════════════════════════════════╗                           │
-╰───────────────────────────║ ⚠ Firewall von nftables übernehmen, Schritt 2 von 2:         ║───────────────────────────╯
-  qhost führt diese Firewall║   nftables abschalten?                                       ║r festhalten, warum ein Port
-  offen ist: qhost bewahrt d║                                                              ║                            
-╭─ Erreichbare Ports ───────║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║─────────────────────── 1 ─╮
-│ 22/tcp    0.0.0.0         ║ machen.                                                      ║                           │
-╰───────────────────────────║ Schritt 1 ist erledigt: ufw ist neben nftables an. Öffne     ║───────────────────────────╯
-                            ║ jetzt ein weiteres Terminal und prüfe, dass du dich noch     ║                            
+│ Regeln: gelesen           ╔═ Host ändern ════════════════════════════════════════════════╗                           │
+│ Docker nutzt: Docker ist n║ ⚠ Firewall von nftables übernehmen, Schritt 2 von 2:         ║                           │
+╰───────────────────────────║   nftables abschalten?                                       ║───────────────────────────╯
+  qhost führt diese Firewall║                                                              ║r festhalten, warum ein Port
+  offen ist: qhost bewahrt d║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
+╭─ Erreichbare Ports ───────║ machen.                                                      ║─────────────────────── 1 ─╮
+│ 22/tcp    0.0.0.0         ║ Schritt 1 ist erledigt: ufw ist neben nftables an. Öffne     ║                           │
+╰───────────────────────────║ jetzt ein weiteres Terminal und prüfe, dass du dich noch     ║───────────────────────────╯
                             ║ anmelden kannst.                                             ║                            
                             ║ qhost löscht die Regeln von nftables für eingehende          ║                            
                             ║ Verbindungen und verhindert, dass seine Dienste sie beim     ║                            

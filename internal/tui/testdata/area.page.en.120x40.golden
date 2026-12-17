@@ -1,6 +1,6 @@
 ◆ qhost                                                                                                       [esc] back
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [⚙ Platform]                   
->  General   Schedule   Host channels   Storage  (Areas)                                                                
+>  General   Schedule   Host channels   Storage  (Areas)  Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Deployment ──────────────────────────────────────────────────────────────────────────────────────────────── hidden ─╮
 │ Deployment is hidden: no stacks, runs, containers, proposals or settings of the deploy service instances. A deploy   │

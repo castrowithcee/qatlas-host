@@ -8,6 +8,8 @@ screens: [deployment/containers]
 
 The list shows every container of the host, grouped as own stack, foreign project or single containers, with name, state, image, uptime and restarts. It reads the container engine again every few seconds.
 
+The restarts are those the container engine made itself. The column "by qhost, 7 d" counts how often qhost restarted the container in the last 7 days because it or its stack had failed. A number that keeps growing means that the container fails again and again: look at its log.
+
 - {enter} opens the detail of the marked container, or folds the marked group.
 - {left} and {right} fold and unfold groups, {search} filters the list.
 - {containerlogs} opens the log of the marked container.

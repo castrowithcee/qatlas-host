@@ -12,42 +12,6 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// settingsPage is one page of the Settings area, shown under its sub-tab.
-type settingsPage string
-
-const (
-	pageGeneral    settingsPage = "general"
-	pageCreds      settingsPage = "credentials"
-	pageSchedule   settingsPage = "schedule"
-	pageWindow     settingsPage = "window"
-	pageNotify     settingsPage = "notifications"
-	pageHooks      settingsPage = "webhooks"
-	pageBackups    settingsPage = "backups"
-	pageHostNotify settingsPage = "hostnotifications"
-	pageStorage    settingsPage = "storage"
-	pageAreas      settingsPage = "areas"
-)
-
-type settingsEntry struct {
-	page  settingsPage
-	title kittui.TextID
-}
-
-// settingsPages are the pages in the order of their sub-tabs under Deployment and Platform, with the text of their
-// title.
-var settingsPages = []settingsEntry{
-	{pageGeneral, textPageGeneral},
-	{pageCreds, textPageCreds},
-	{pageSchedule, textPageSchedule},
-	{pageWindow, textPageWindow},
-	{pageNotify, textPageNotify},
-	{pageHooks, textPageHooks},
-	{pageBackups, textPageBackups},
-	{pageHostNotify, textPageHostNotify},
-	{pageStorage, textPageStorage},
-	{pageAreas, textPageAreas},
-}
-
 // settingsState is what the Settings area holds. page is the sub-tab shown; it stays while the area is left.
 // gen separates the answers of a page that was left from those of the page shown.
 type settingsState struct {
@@ -107,6 +71,10 @@ type settingsState struct {
 	storage   part
 	stores    storageList
 	storeList *kittui.List
+
+	// profiles is the read of the Profiles page, profilePage what it answered.
+	profiles    part
+	profilePage profilePage
 
 	// vault is the read of the vault of the host service for the Host channels page, vaultInfo what it answered.
 	vault     part
@@ -290,6 +258,8 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		return read(&s.backups, func() (any, error) { return b.HostBackup(m.ctx) })
 	case pageStorage:
 		return read(&s.storage, m.storageReader())
+	case pageProfiles:
+		return read(&s.profiles, m.profileReader())
 	}
 	return nil
 }
@@ -311,6 +281,8 @@ func (s *settingsState) pagePart(p settingsPage) *part {
 		return &s.backups
 	case pageStorage:
 		return &s.storage
+	case pageProfiles:
+		return &s.profiles
 	}
 	return nil
 }
@@ -352,6 +324,8 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 		s.backupInfo = res
 	case storageList:
 		m.setStores(res)
+	case profilePage:
+		s.profilePage = res
 	}
 }
 
@@ -760,6 +734,8 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 		own = append(own, m.storageHints()...)
 	case pageAreas:
 		own = append(own, m.areaHints()...)
+	case pageProfiles:
+		own = append(own, m.profileHints()...)
 	}
 	hints := append(own, back)
 	if s.activeList() != nil {

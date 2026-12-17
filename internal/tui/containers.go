@@ -43,6 +43,8 @@ type containerState struct {
 	base   *kittui.List
 	lists  map[string]*kittui.List
 	engine string
+	// stats is the history shown in the stack detail or the container detail, see detailstats.go.
+	stats statsState
 }
 
 // containerView is the detail of one container, opened from the list. engine is where the container runs, empty
@@ -56,6 +58,8 @@ type containerView struct {
 	err             error
 	top, total      int
 	rows            int
+	// stack is the own stack the container belongs to, empty for any other container.
+	stack string
 }
 
 type containersMsg struct {
@@ -87,6 +91,7 @@ func containerColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []
 		{Title: textColImage, Flex: true},
 		{Title: textColUptime, Optional: true},
 		{Title: textColRestarts, Optional: true},
+		{Title: textColQhostRestarts, Optional: true},
 	}
 }
 
@@ -234,8 +239,8 @@ func (m *Model) fillContainers() {
 			word, tone := m.stateWord(c.State)
 			m.ctTones[word] = tone
 			names = append(names, c.Name)
-			entries = append(entries, ctEntry{ref: ctRef{name: c.Name, engine: engine, readOnly: g.ReadOnly},
-				item: kittui.ListItem{Group: title, Cells: []string{c.Name, word, c.Image, m.uptimeText(c.UptimeSeconds), fmt.Sprint(c.Restarts)}}})
+			entries = append(entries, ctEntry{ref: ctRef{name: c.Name, engine: engine, readOnly: g.ReadOnly, stack: ownStack(g)},
+				item: kittui.ListItem{Group: title, Cells: []string{c.Name, word, c.Image, m.uptimeText(c.UptimeSeconds), fmt.Sprint(c.Restarts), control.CountText(c.QhostRestarts)}}})
 		}
 	}
 	// The IDs are unique over all sections, so a name that two engines have stays two rows.
@@ -266,6 +271,14 @@ func (m *Model) fillContainers() {
 	}
 }
 
+// ownStack is the stack of a group of own containers, empty for any other group.
+func ownStack(g control.ContainerGroup) string {
+	if g.Kind == control.ContainerKindOwn {
+		return g.Name
+	}
+	return ""
+}
+
 // openContainer shows the detail of the container id of the list. A container of an engine without a deploy
 // service has none: no service can read it.
 func (m *Model) openContainer(id kittui.ItemID) tea.Cmd {
@@ -273,8 +286,8 @@ func (m *Model) openContainer(id kittui.ItemID) tea.Cmd {
 	if !ok || ref.readOnly {
 		return nil
 	}
-	m.ctv = containerView{open: true, name: ref.name, engine: ref.engine, gen: m.ctv.gen + 1}
-	return m.readContainer()
+	m.ctv = containerView{open: true, name: ref.name, engine: ref.engine, stack: ref.stack, gen: m.ctv.gen + 1}
+	return tea.Batch(m.readContainer(), m.readStats())
 }
 
 // readContainer reads the container the detail shows, unless a read is under way.
@@ -381,6 +394,7 @@ func (m *Model) containerLines(width int) []string {
 		{t.Lookup(textCtFieldImage), d.Image, kittui.StyleText},
 		{t.Lookup(textCtFieldUptime), m.uptimeText(d.UptimeSeconds), kittui.StyleText},
 		{t.Lookup(textCtFieldRestarts), fmt.Sprint(d.Restarts), kittui.StyleText},
+		{t.Lookup(textCtFieldQhostRestarts), control.CountText(d.QhostRestarts), kittui.StyleText},
 	}
 	if d.Health != "" {
 		fields = append(fields, field{t.Lookup(textCtFieldHealth), d.Health, kittui.StyleText})
@@ -411,6 +425,7 @@ func (m *Model) containerLines(width int) []string {
 		section(textCtEnvFiles, plain(d.EnvFiles))
 	}
 	section(textCtHealth, func(w int) []string { return m.healthLines(d.HealthCheck, w) })
+	lines = append(lines, m.containerStatsSection(width)...)
 	section(textCtPorts, plain(portTexts(d.Ports)))
 	section(textCtMounts, plain(m.mountTexts(d.Mounts)))
 	section(textCtNetworks, plain(networkTexts(d.Networks)))

@@ -40,7 +40,8 @@ const backupLong = "The backups of the host go to targets off the host with rest
 	"Only root and the administrators of the group qhost may use these commands. Backups of a stack before an update are a different thing, see 'qhost stack backup'."
 
 const backupTargetLong = "list reads the list of the targets and needs no sudo for an administrator in the group qhost. add, check,\n" +
-	"show-key and remove run the actions backup.add-target, backup.check-target, backup.show-key and backup.remove-target\n" +
+	"snapshots, show-key, keep-keys and remove run the actions backup.add-target (backup.attach-target with --existing),\n" +
+	"backup.check-target, backup.list-snapshots, backup.show-key, backup.keep-keys and backup.remove-target\n" +
 	"of 'sudo qhost host apply' as root: each first shows the sentence and the exact commands on standard error and\n" +
 	"without --confirm stops there with exit code 2. Each run is a journal entry and reaches the action log, never\n" +
 	"with the key or the access. An agent cannot propose any of them. See 'qhost help host-admin'."
@@ -70,13 +71,14 @@ func newHostBackupCommand(program *cobracli.Program, state *notRunning, secrets 
 		RunE:  func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	target.AddCommand(newBackupTargetListCommand(program), newBackupTargetAddCommand(program, secrets),
-		newBackupTargetCheckCommand(program, secrets), newBackupTargetShowKeyCommand(program, secrets),
-		newBackupTargetRemoveCommand(program, secrets))
+		newBackupTargetCheckCommand(program, secrets), newBackupTargetSnapshotsCommand(program, secrets), newBackupTargetShowKeyCommand(program, secrets),
+		newBackupTargetKeepKeysCommand(program, secrets), newBackupTargetRemoveCommand(program, secrets))
 	group.AddCommand(target)
 	group.AddCommand(newBackupRegularCommands(program, state, secrets)...)
 	group.AddCommand(newBackupFoundCommand(program), newBackupAdoptCommand(program, secrets),
 		newBackupBrowseCommand(program, secrets), newBackupRestoreCommand(program, secrets),
-		newBackupRestoreStackCommand(program, secrets))
+		newBackupRestoreStackCommand(program, secrets), newBackupExportCommand(program, secrets), newBackupArchiveCommand(program),
+		newBackupImportCommand(program, secrets), newBackupImportStackCommand(program, secrets))
 	return group
 }
 
@@ -187,8 +189,9 @@ func newBackupTargetRemoveCommand(program *cobracli.Program, secrets *redact.Red
 		Use:   "remove <name>",
 		Short: "Remove a target and its encrypted key from the host (needs root)",
 		Long: "remove runs the action backup.remove-target as root: it deletes the encrypted key and access of the target and\n" +
-			"takes it off the list. The repository at the target stays with its backups; from then on only the key you\n" +
-			"saved opens it. The change cannot be undone.",
+			"takes it off the list, with the copies of the key for control stations; a station that fetched the key keeps it.\n" +
+			"The repository at the target stays with its backups; from then on only the key you saved opens it. The change\n" +
+			"cannot be undone.",
 		Args: exactlyOne("target name"),
 		RunE: func(c *cobra.Command, args []string) error {
 			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupRemoveTarget, args[:1], changeRun{live: c.ErrOrStderr()})

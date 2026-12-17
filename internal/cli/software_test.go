@@ -37,7 +37,11 @@ func useSoftwareEnv(t *testing.T, installed map[string]string, st recipe.State) 
 		},
 		Now: time.Now,
 	}
-	softwareEnv = softwareEnvironment{recipes: func() *recipe.Registry { return reg }, pkg: func() pkgmgr.Env { return env },
+	cols, err := recipe.NewCollections(reg, recipes.WebHost())
+	if err != nil {
+		t.Fatal(err)
+	}
+	softwareEnv = softwareEnvironment{recipes: func() *recipe.Registry { return reg }, collections: func() *recipe.Collections { return cols }, pkg: func() pkgmgr.Env { return env },
 		readState: func() (recipe.State, error) { return st, nil }}
 }
 

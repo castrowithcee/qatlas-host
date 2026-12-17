@@ -43,6 +43,12 @@ func (m *Model) stackFolderAction(id kittui.ActionID) (tea.Cmd, bool) {
 	if id == actCancelRun {
 		return m.cancelRunKey()
 	}
+	if id == actStackRemove {
+		return m.removeStackKey()
+	}
+	if id == actStackImport && !m.set.keyOpen {
+		return m.openStackImport(), true
+	}
 	if id != actSecure || m.set.keyOpen {
 		return m.folderAction(id)
 	}

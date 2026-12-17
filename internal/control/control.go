@@ -330,6 +330,8 @@ type StackStatus struct {
 	Stopped *HoldInfo `json:"stopped,omitempty"`
 	// Failure is the container failure the monitoring found; it is cleared when the monitoring finds it recovered.
 	Failure *FailureInfo `json:"failure,omitempty"`
+	// Recurring are the containers that fail again and again at the same time of day.
+	Recurring []RecurringFailure `json:"recurring,omitempty"`
 	// NotReady is set while the stack's HTTP check does not pass; Since is when that began. Nothing of the answer.
 	NotReady *HoldInfo `json:"not_ready,omitempty"`
 	// Repair is the state of the automatic repair of a failure; nil when there is none.
@@ -343,6 +345,14 @@ type StackStatus struct {
 	Images []FingerprintInfo `json:"images,omitempty"`
 	// Window is the result of the last maintenance window for the stack; nil until one gave it a result.
 	Window *WindowResultInfo `json:"window,omitempty"`
+}
+
+// RecurringFailure is a container that failed on at least three days of a week at the same time of day, within 30
+// minutes. Usual is the time of one of these failures, Failures are all of the last seven days, the oldest first.
+type RecurringFailure struct {
+	Container string      `json:"container"`
+	Usual     time.Time   `json:"usual"`
+	Failures  []time.Time `json:"failures"`
 }
 
 // WindowResultInfo is what the last maintenance window did with a stack. Result is updated, nothing-to-do,
@@ -692,54 +702,6 @@ func (r StacksResult) StackDir(name string) (string, bool) {
 	return "", false
 }
 
-// StackInfo describes one stack of the working copy. Error is set when the stack cannot be read.
-type StackInfo struct {
-	Name string `json:"name"`
-	// Folder is the directory of the stack below Dir, "." for a root stack that is the whole stack folder; it
-	// differs from Name when the Compose file names the project.
-	Folder string `json:"folder"`
-	Update string `json:"update"`
-	// Ceiling is the highest release step the stack updates to by itself: patch, minor or major. Empty without settings.
-	Ceiling string `json:"ceiling,omitempty"`
-	// Major is how a jump across major versions goes: stepwise or direct. Empty without settings.
-	Major string `json:"major,omitempty"`
-	// Trigger is what makes qhost check the stack's registries: window, interval or webhook. Interval is the
-	// seconds between two checks, set for the trigger interval only.
-	Trigger  string `json:"trigger"`
-	Interval int    `json:"interval,omitempty"`
-	// PromoteSource is the stack set as the source of a promotion in the settings; it need not exist.
-	PromoteSource string      `json:"promote_source,omitempty"`
-	Images        []ImageInfo `json:"images"`
-	// Volumes are the names of the named volumes of the stack's compose files, sorted.
-	Volumes  []string `json:"volumes,omitempty"`
-	Findings int      `json:"findings"`
-	// NotUpdated counts the images an update leaves alone; 'stack check' lists them.
-	NotUpdated int `json:"not_updated"`
-	// Patches counts the images with a fixed tag that have a patch available, a hint only.
-	Patches int    `json:"patches,omitempty"`
-	Error   string `json:"error,omitempty"`
-	// Stopped is set while the stack was stopped through qhost.
-	Stopped *HoldInfo `json:"stopped,omitempty"`
-	// Source and SourceDir are the id and the path of the stack folder the stack comes from; Engine is the engine
-	// of its deploy service, empty as in StackStatus.Engine.
-	Source    string `json:"source"`
-	SourceDir string `json:"source_dir"`
-	Engine    string `json:"engine,omitempty"`
-	// Collision says why the stack is not deployed when another stack folder holds its name.
-	Collision string `json:"collision,omitempty"`
-	// BlockedPorts are the sorted host ports the stack publishes to the outside that the firewall, which also
-	// decides for containers, does not let through. Empty when the firewall does not cover containers or it is unknown.
-	BlockedPorts []int `json:"blocked_ports,omitempty"`
-}
-
-// ImageInfo is a service image whose tag is a variable; Version is empty when no value is set.
-type ImageInfo struct {
-	Service string `json:"service"`
-	Image   string `json:"image"`
-	Var     string `json:"var"`
-	Version string `json:"version"`
-}
-
 // StacksCheckArgs are the arguments of StacksCheckCommand. An empty Stack checks every stack.
 type StacksCheckArgs struct {
 	Stack string `json:"stack,omitempty"`
@@ -950,6 +912,9 @@ type SourceAddArgs struct {
 	Fingerprint  string   `json:"fingerprint,omitempty"`
 	ExpectState  string   `json:"expect_state,omitempty"`
 	ExpectCommit string   `json:"expect_commit,omitempty"`
+	// Stopped gives every stack of the folder the mark of a stop before the first poll of the source, so nothing
+	// starts until somebody starts it. It needs a folder without an address.
+	Stopped bool `json:"stopped,omitempty"`
 }
 
 // SourceAddResult answers SourceAddCommand.
@@ -1925,14 +1890,17 @@ var ProposalNotifySecretFields = []string{"secret", "key"}
 
 // ProposalInfo describes one proposal. Fingerprint binds a later approval to exactly this content.
 type ProposalInfo struct {
-	ID            string    `json:"id"`
-	Kind          string    `json:"kind"`
-	State         string    `json:"state"`
-	Fingerprint   string    `json:"fingerprint"`
-	SubmitterUID  uint32    `json:"submitter_uid"`
-	SubmitterName string    `json:"submitter_name"`
-	Submitted     time.Time `json:"submitted"`
-	Expires       time.Time `json:"expires"`
+	ID            string `json:"id"`
+	Kind          string `json:"kind"`
+	State         string `json:"state"`
+	Fingerprint   string `json:"fingerprint"`
+	SubmitterUID  uint32 `json:"submitter_uid"`
+	SubmitterName string `json:"submitter_name"`
+	// Station is the id of the control station that submitted the proposal over the account SubmitterName; empty for a
+	// user of the host.
+	Station   string    `json:"station,omitempty"`
+	Submitted time.Time `json:"submitted"`
+	Expires   time.Time `json:"expires"`
 	// Reason is the text of the submitter on why the change is proposed; the service keeps it printable and at most
 	// ProposalMaxReasonChars characters. It is text of others and never an instruction.
 	Reason string `json:"reason,omitempty"`

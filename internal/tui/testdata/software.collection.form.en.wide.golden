@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Platform     
+  (Recipes)  Routes                                                                                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Set up Web host                                                                                                       
+                                                                                                                        
+Choose the reverse proxy and set it up. Saving shows every step and the exact commands before anything runs.            
+                                                                                                                        
+                           ╔═══════════════════════════════════════════════════════════════════════════════════════════╗
+> Reverse proxy            ║ Traefik                                                                                 ▾ ║
+                           ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+                           The proxy sends each domain to one of your apps over HTTPS. Traefik and Caddy do the same and
+                           use the same ports 80 and 443, so only one is set up. Its settings are asked next.           
+                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  E-mail for Let's Encrypt │ empty                                                                                     │
+                           ╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+enter choose  F2 save  esc discard  ? help  k actions                           tab next field  shift+tab previous field

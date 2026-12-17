@@ -42,7 +42,7 @@ func TestInviteAppendsOneLineAndUndoTakesItBack(t *testing.T) {
 		t.Fatal(err)
 	}
 	got, _ := os.ReadFile(path)
-	if want := before + "\n" + InviteLine(args[0], args[1], args[2]) + "\n"; string(got) != want {
+	if want := before + "\n" + InviteLine(args[0], args[1], args[2], "read", false) + "\n"; string(got) != want {
 		t.Fatalf("file after invite:\n%s\nwant:\n%s", got, want)
 	}
 	if strings.Contains(f.journalText(t), "PRIVATE") || !res.Entry.Reversible {

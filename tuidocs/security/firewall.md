@@ -6,7 +6,7 @@ screens: [security/firewall]
 ---
 # Firewall
 
-Shows which firewall leads the host and which ports can be reached from outside. Where qhost leads the firewall, you can also open and close ports here.
+Shows which firewall leads the host and which ports can be reached from outside. Where qhost leads the firewall, you can also open and close ports here. This is the first section, Rules and ports. The second section, Blocked addresses, has its own page.
 
 The first panel names the firewall (ufw, firewalld, nftables, iptables, the firewall of Plesk, or none found), who leads it, whether the rules were read, and whether Docker works through iptables or nftables. Who leads it is one of three: qhost can lead it, qhost only assesses it, or another tool such as Plesk leads it. In the last two qhost never changes a rule. A firewall outside the host, such as one in the panel of your provider, cannot be seen from here.
 

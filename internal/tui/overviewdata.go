@@ -57,6 +57,8 @@ func stackAttention(r stackRow) (kittui.TextID, bool) {
 // changes or a last run that did not become ready; false when it has none.
 func stackWarning(r stackRow) (kittui.TextID, bool) {
 	switch {
+	case r.limitNear > 0 && r.limitNear == r.warnings:
+		return textOvReasonLimitNear, true
 	case r.warnings > 0:
 		return textOvReasonWarnings, true
 	case len(r.blocked) > 0:
@@ -256,7 +258,7 @@ func (m *Model) hostHints() []ovLine {
 	if h, ok := m.rebootHint(); ok {
 		out = append(out, h)
 	}
-	return append(out, m.alertHints()...)
+	return append(append(out, m.alertHints()...), m.profileHint()...)
 }
 
 // deployHints lists what needs attention in Deployment: a missing or silent deploy service and the stacks that need it.
@@ -273,7 +275,7 @@ func (m *Model) deployHints(rows []stackRow) []ovLine {
 	}
 	for _, r := range rows {
 		if reason, ok := stackAttention(r); ok {
-			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: t.Lookup(reason),
+			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: m.attentionWord(r, reason),
 				tone: kittui.StyleFail, stack: stackRef{r.engine, r.name}, area: areaStacks})
 		}
 	}

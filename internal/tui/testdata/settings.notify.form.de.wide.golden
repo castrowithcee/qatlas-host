@@ -13,10 +13,10 @@
              ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Ereignisse ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed  [ ] recovered   ║
              ║  [ ] recovery-failed  [ ] update-available  [ ] patch-available  [ ] not-ready  [ ] ready               ║
-             ║  [ ] check-failed                                                                                       ║
+             ║  [ ] check-failed  [ ] resource-limit-near (Container nahe an einem Limit)                              ║
+             ║  [ ] recurring-failure (wiederkehrend)                                                                  ║
              ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝
              Leertaste hakt an; nichts angehakt heißt alle                                                              
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

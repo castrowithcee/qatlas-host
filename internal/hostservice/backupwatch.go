@@ -243,7 +243,7 @@ func (w *backupWatch) view() control.HostBackupResult {
 				res.SnapshotsMore = len(list.List) - i
 				break
 			}
-			e := control.HostBackupSnapshot{ID: s.ID, Time: s.Time}
+			e := control.HostBackupSnapshot{ID: s.ID, Time: s.Time, Host: backupText(s.Host, 255)}
 			if s.Summary != nil {
 				e.Bytes, e.Added = s.Summary.TotalBytesProcessed, s.Summary.DataAdded
 			}
@@ -263,11 +263,15 @@ func (w *backupWatch) view() control.HostBackupResult {
 }
 
 // backupRead answers with the regular backup as the files of its last run tell it.
-func (s *server) backupRead(*call) (any, error) {
-	if s.backup == nil {
-		return control.HostBackupResult{Snapshots: []control.HostBackupSnapshot{}}, nil
+func (s *server) backupRead(c *call) (any, error) {
+	res := control.HostBackupResult{Snapshots: []control.HostBackupSnapshot{}}
+	if s.backup != nil {
+		res = s.backup.view()
 	}
-	return s.backup.view(), nil
+	if c.forStation {
+		return res.ForStation(), nil
+	}
+	return res, nil
 }
 
 // viewCheck adds the last result of the weekly check, if the host service watches it.

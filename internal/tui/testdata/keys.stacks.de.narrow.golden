@@ -13,6 +13,17 @@
   ║ >            Engine.                             ║u…
   ║   n          hinzufügen                          ║  
   ║              Legt einen neuen Eintrag an.        ║  
+  ║   Q          Import                              ║  
+  ║              Richtet einen Stack aus dem         ║  
+  ║              verschlüsselten Archiv eines        ║  
+  ║              Exports auf einem anderen Host ein: ║  
+  ║              fragt nach der Datei, ihrer         ║  
+  ║              Passphrase und dem neuen Ordner,    ║  
+  ║              liest das Archiv und zeigt eine     ║  
+  ║              Vorschau, was der Stack auf diesem  ║  
+  ║              Host darf, dann fragt es nochmals.  ║  
+  ║              Es geht auch auf einer leeren       ║  
+  ║              Seite.                              ║  
   ║   tab        nächstes Feld                       ║  
   ║              Setzt den Fokus auf den nächsten    ║  
   ║              Teil des Bildschirms.               ║  
@@ -20,27 +31,16 @@
   ║              Setzt den Fokus auf den vorigen     ║  
   ║              Teil des Bildschirms.               ║  
   ║   Stackzeile                                     ║  
+  ║   enter      Öffnen oder bestä…                  ║  
+  ║              Öffnet den Stack.                   ║  
+  ║   /          Suchen                              ║  
+  ║              Durchsucht den angezeigten Text     ║  
+  ║              oder die Liste.                     ║  
   ║   space      markieren                           ║  
   ║              Setzt oder entfernt das Häkchen am  ║  
   ║              gewählten Eintrag.                  ║  
   ║   u          update                              ║  
-  ║              Setzt den Stack auf die neuesten    ║  
-  ║              Versionen, die seine Regeln         ║  
-  ║              erlauben.                           ║  
-  ║   a          deploy                              ║  
-  ║              Rollt den Stack sofort aus seinem   ║  
-  ║              Repository aus.                     ║  
-  ║   G          Registries prüfen                   ║  
-  ║              Sucht in den Registries nach        ║  
-  ║              neueren Images des Stacks.          ║  
-  ║   p          pause                               ║  
-  ║              Hält den Stack von Updates ab, bis  ║  
-  ║              du die Pause aufhebst.              ║  
-  ║   P          unpause                             ║  
-  ║              Lässt den Stack wieder              ║  
-  ║              aktualisieren.                      ║  
-  ║   y          pin                                 ║  
-  ║ 1-10 von 24                                      ║  
+  ║ 1-8 von 30                                       ║  
   ║                                                  ║  
   ║ enter ausführen  / Suchen  esc/k Schließen       ║  
   ╚══════════════════════════════════════════════════╝  

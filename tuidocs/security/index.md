@@ -10,7 +10,7 @@ The main point for what protects the host from the outside. It has five pages, a
 
 - **Assessment:** what needs attention on the host, most urgent first, with a score above the list. Findings can be fixed where qhost can, or accepted with a reason.
 - **SSH:** how people may log in to this host, and the button that allows SSH keys only.
-- **Firewall:** which firewall leads the host and which ports can be reached from outside. Opening and closing ports needs a reason and a confirmation.
+- **Firewall:** two sections. Rules and ports shows which firewall leads the host and which ports can be reached from outside. Opening and closing ports needs a reason and a confirmation. Blocked addresses lists what fail2ban and CrowdSec block and lifts a block after a confirmation.
 - **Unusual activity:** what the security watch found: logins from new places, many failed logins, logins as root, new administrators, new SSH keys and newly opened ports. An administrator can mark a place as known.
 - **First setup:** secures a new host step by step: an administrator with an SSH key, a test of the login, then no login with a password or as root, then firewall, automatic updates, fail2ban and the parts of qhost, each skippable. It runs with `sudo qhost setup`.
 

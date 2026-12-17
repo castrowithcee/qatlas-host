@@ -105,8 +105,8 @@ func controlEnglish() map[kittui.TextID]string {
 		textCtlAsking:  "Asking the hosts now. This can take a while; the list stays usable.",
 		textCtlEmpty: "No host is coupled to this control station. To couple one, open Host > Control stations and choose 'pair with a host' there. " +
 			"The host gives you an invitation to paste there.",
-		textCtlBackground: "This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read questions: version, load and alerts. " +
-			"It changes nothing on the hosts. Press {reload} to ask them now.",
+		textCtlBackground: "This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read questions: version, load, alerts, last backup, open updates and the encrypted backup keys this station may keep. " +
+			"It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host. Press {reload} to ask them now.",
 		textCtlNoChannel: "The hosts cannot be read here: the interface does not reach the host service.",
 		textCtlFailed:    "The hosts cannot be read: %s",
 		textCtlStale:     "The last read failed. The list shows what was read before.",
@@ -156,8 +156,8 @@ func controlGerman() map[kittui.TextID]string {
 		textCtlAsking:  "Die Hosts werden jetzt abgefragt. Das kann dauern, die Liste bleibt bedienbar.",
 		textCtlEmpty: "Keine Hosts mit dieser Leitstelle gekoppelt. Zum Koppeln öffne Host > Leitstellen und wähle dort 'mit Host koppeln'. " +
 			"Den Einladungstext gibt dir der Host, du fügst ihn dort ein.",
-		textCtlBackground: "Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur feste Lesefragen: Version, Auslastung und Alarme. " +
-			"Er ändert nichts auf den Hosts. Mit {reload} fragst du sie sofort ab.",
+		textCtlBackground: "Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates und die verschlüsselten Backup-Schlüssel, die diese Leitstelle verwahren darf. " +
+			"Er ändert von sich aus nichts auf den Hosts: Ein Vorschlag geht nur raus, wenn du ihn in der Ansicht eines Hosts sendest. Mit {reload} fragst du sie sofort ab.",
 		textCtlNoChannel: "Die Hosts lassen sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
 		textCtlFailed:    "Die Hosts lassen sich nicht lesen: %s",
 		textCtlStale:     "Das letzte Lesen ist fehlgeschlagen. Die Liste zeigt, was vorher gelesen wurde.",

@@ -52,6 +52,10 @@ type settingsForm struct {
 	group *hostadmin.Group
 	// rekey is the host key a rekey form is about.
 	rekey *rekeyFlow
+	// src is the profile source a host key form is about.
+	src *profileSourceFlow
+	// removal is the stack a form of removing a stack is about.
+	removal *stackRemoveFlow
 	// folder is the folder a form of Host > Folders changes.
 	folder *hostadmin.Folder
 	// hprop is the proposal of the host a password form belongs to.
@@ -60,12 +64,18 @@ type settingsForm struct {
 	engine string
 	// titleArg is the name of the host the title of the form names.
 	titleArg string
+	// file is the archive file a restore from a file reads.
+	file string
 	// setup is what the stack of a grant form has set up.
 	setup *grantSetup
 	// csug is the suggested HTTP check of a check form.
 	csug *checkSuggest
 	// bk is what the forms of a new backup target collected.
 	bk *backupDraft
+	// xp is what the forms of the export of a stack collected.
+	xp *exportDraft
+	// imp is what the form of the import of a stack collected.
+	imp *importDraft
 	// rcp is the recipe a form of Software sets up.
 	rcp *recipeForm
 	as  *assessForm // the finding a reason form of the Assessment page is about

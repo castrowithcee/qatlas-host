@@ -1,0 +1,40 @@
+◆ qhost                                           v1.2.3
+  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+────────────────────────────────────────────────────────
+  ⚠ Soll es mit dem Stack demo-stack weitergehen, im    
+    Ordner /srv/demo-stack, nachdem du gelesen hast, was
+    er auf diesem Host darf?                            
+                                                        
+  Bisher wurde nichts geändert. Jeder kann ein Archiv   
+  erzeugen, und sein Stack läuft mit den Rechten, die   
+  seine Dateien verlangen. Lies jede Zeile, vor allem   
+  die Warnungen. Blättere mit den Pfeiltasten.          
+                                                        
+    Stack demo-stack, Ordner /srv/demo-stack            
+    Der Ordner wird eine lokale Quelle für sich ohne    
+    Remote.                                             
+    Archiv /home/ada/demo-stack.tar.age, 5.0 MiB,       
+    geschrieben am 2026-11-02T09:00:00Z von qhost v1.2.3
+    auf amd64.                                          
+    Der Stack stand beim Export still.                  
+    SHA-256 der Datei:                                  
+    abababababababababababababababababababababababababab
+    abababababab                                        
+                                                        
+  WARNUNG: Was der Stack auf diesem Host darf           
+    Jeder kann ein Archiv erzeugen. Lies jede Zeile,    
+    bevor du bestätigst.                                
+    !! web: privileged true (volle Kontrolle über diesen
+    Host)                                               
+    !! web bindet /var/run/docker.sock ein, das den     
+    Socket der Container-Engine erreicht (volle         
+    Kontrolle über diesen Host)                         
+    ! db bindet den Ordner /etc/hosts dieses Hosts ein  
+    (nur lesend)                                        
+    ! Die Einstellung backup.command führt diesen Befehl
+    aus: "sh" "-c" "echo hi"                            
+    ! web: cap_add NET_ADMIN                            
+                                                        
+  Images (2)                                            
+y ja, ausfü…  n/esc/enter abbrechen  ? Hilfe  k Aktionen

@@ -188,7 +188,7 @@ func (r *evRig) send(s *evStream, ev docker.Event) {
 	r.t.Helper()
 	select {
 	case s.ch <- ev:
-	case <-time.After(5 * time.Second):
+	case <-time.After(testwait.Scale(5 * time.Second)):
 		r.t.Fatal("the monitor does not read its event stream")
 	}
 }
@@ -258,6 +258,8 @@ func TestMonitorStreamLossFallsBackToTheTickAndResumesSinceTheLastEvent(t *testi
 	r.waitFor("the second open", func() bool { _, opens := dock.counts(); return opens == 2 })
 	opened := r.clock.Now()
 	at := opened.Add(-time.Second)
+	// the monitor takes the open time from the clock after Events returns, so move the clock only once it reads
+	r.send(first, webEvent("1", "exec_start", time.Time{}))
 	r.clock.fire(2 * time.Second) // nobody waits for it; it only moves the clock
 	r.send(first, webEvent("1", "start", opened.Add(time.Second)))
 	r.waitFor("the settle wait", func() bool { return r.clock.count(eventSettle) == 1 })

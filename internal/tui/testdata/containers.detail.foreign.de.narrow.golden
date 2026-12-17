@@ -5,12 +5,13 @@
                                           [ n übernehmen ] [ s start ] [ o Log ]
   legacy-blog-db-1                                                              
                                                                                 
-  Gruppe     fremdes Projekt legacy-blog                                        
-  Zustand    gestoppt (exited)                                                  
-  Image      example.invalid/db:15                                              
-  Laufzeit   -                                                                  
-  Neustarts  0                                                                  
-  Ordner     /srv/demo-foreign                                                  
+  Gruppe                          fremdes Projekt legacy-blog                   
+  Zustand                         gestoppt (exited)                             
+  Image                           example.invalid/db:15                         
+  Laufzeit                        -                                             
+  Neustarts                       0                                             
+  Neustarts durch qhost (7 Tage)  -                                             
+  Ordner                          /srv/demo-foreign                             
                                                                                 
 ╭─ Compose-Dateien ────────────────────────────────────────────────────────────╮
 │ /srv/demo-foreign/compose.yaml                                               │
@@ -20,5 +21,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Healthcheck ────────────────────────────────────────────────────────────────╮
 │ kein Healthcheck                                                             │
-╰──────────────────────────────────────────────────────────────────────────────╯
 esc Zurück  S stop  ctrl+r restart  R Neu laden  q Beenden  ? Hilfe  k Aktionen 

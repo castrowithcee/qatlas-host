@@ -11,30 +11,30 @@
 > Backups for this stack ║ on                                                                                        ▾ ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
                          off stops the automatic backups of this stack before a run; the lists below stay as they are   
-                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Data directories       │ none                                                                                        │
-                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                     ╔═ Actions ════════════════════════════════════════════════════════════════════╗───────────────────╮
-  Volumes           ║ / search…                                                                    ║s)                 │
+  Data directories  ║ / search…                                                                    ║                   │
                     ║                                                                              ║───────────────────╯
                     ║ This screen                                                                  ║───────────────────╮
-  Command           ║ > F2         save            Saves your changes.                             ║                   │
-                    ║   tab        next field      Moves to the next field of the form.            ║───────────────────╯
-                    ║   shift+tab  previous field  Moves to the previous field of the form.        ║───────────────────╮
-  Other database    ║                                                                              ║                 ▾ │
-                    ║ Everywhere                                                                   ║───────────────────╯
-                    ║   ?/F9       help            Opens the help with topics and the keys of this ║───────────────────╮
-  Keep (number)     ║                              screen.                                         ║                   │
-                    ║   :          commands        Opens the command line to run a command by      ║───────────────────╯
-                    ║                              name.                                           ║───────────────────╮
-  Maximum age (days)║   F3         running work    Lists the work under way and how the last work  ║                   │
-                    ║                              ended.                                          ║───────────────────╯
-                    ║   ctrl+c     quit            Ends the program at once, without asking.       ║                    
+  Volumes           ║ > enter      open or confirm  Opens the choices of the field, or takes the   ║s)                 │
+                    ║ >                             marked entry.                                  ║───────────────────╯
+                    ║   F2         save             Saves your changes.                            ║───────────────────╮
+  Command           ║   tab        next field       Moves to the next field of the form.           ║                   │
+                    ║   shift+tab  previous field   Moves to the previous field of the form.       ║───────────────────╯
+                    ║                                                                              ║───────────────────╮
+  Other database    ║ Everywhere                                                                   ║                 ▾ │
+                    ║   ?/F9       help             Opens the help with topics and the keys of     ║───────────────────╯
+                    ║                               this screen.                                   ║───────────────────╮
+  Keep (number)     ║   :          commands         Opens the command line to run a command by     ║                   │
+                    ║                               name.                                          ║───────────────────╯
+                    ║   F3         running work     Lists the work under way and how the last work ║───────────────────╮
+  Maximum age (days)║                               ended.                                         ║                   │
+                    ║   ctrl+c     quit             Ends the program at once, without asking.      ║───────────────────╯
+                    ║   esc        back             Goes back one step or closes what is open.     ║                    
+                    ║   k/F4       actions          Lists every action of this screen with its key ║                    
+                    ║                               and a sentence on what it does.                ║                    
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

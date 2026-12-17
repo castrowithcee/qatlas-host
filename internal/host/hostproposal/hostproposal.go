@@ -26,6 +26,8 @@ var notProposable = map[string]string{
 	hostchange.ActionUserSetAdmin:          "administrator rights are given by a person, not proposed",
 	hostchange.ActionUserEndProcesses:      "ending the processes of a user is decided by a person; it cannot be undone",
 	hostchange.ActionFileWrite:             "file contents are never part of a proposal; agents get no access to files",
+	hostchange.ActionProfileAssign:         "a profile is free text that a person provides; agents get no access to files",
+	hostchange.ActionProfileTake:           "which state of the profile source becomes the wanted state of the host is decided by a person",
 	hostchange.ActionFileCreateFolder:      "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionFileRename:            "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionFileCopy:              "files and folders are changed by a person; agents get no access to files",
@@ -43,20 +45,31 @@ var notProposable = map[string]string{
 	hostchange.ActionFirewallTakeoverSetup: "taking the firewall over from another tool is decided by a person; it changes which firewall leads the host",
 	hostchange.ActionFirewallTakeoverOff:   "turning the other firewall off is decided by a person; a mistake there can cut off every remote login",
 	hostchange.ActionBackupAddTarget:       "a backup target is set up by a person, who saves its key and gives its access",
+	hostchange.ActionBackupAttachTarget:    "a backup target with an existing repository needs its key, which only a person gives",
+	hostchange.ActionBackupListSnapshots:   "listing the snapshots decrypts the key and access of the target, which only a person lets happen",
 	hostchange.ActionBackupShowKey:         "the key of the backups is shown to a person only",
+	hostchange.ActionBackupKeepKeys:        "encrypting the keys of the backups for control stations decrypts them, which only a person lets happen",
 	hostchange.ActionBackupCheckTarget:     "checking a backup target decrypts its key and access, which only a person lets happen",
 	hostchange.ActionFirewallOpenFrom:      "the reason of the rule is free text; a route to a port on the host opens it with a fixed reason instead",
 	hostchange.ActionBackupBrowse:          "listing a snapshot decrypts the key and access of the target, which only a person lets happen",
 	hostchange.ActionBackupRestoreFiles:    "restoring overwrites files and decrypts the key and access of the target, which only a person decides",
 	hostchange.ActionBackupRestoreStack:    "restoring a stack replaces its data and stops it, which only a person decides",
+	hostchange.ActionBackupExport:          "an archive holds every secret of the host in one file, which only a person lets be written",
+	hostchange.ActionBackupImportFiles:     "restoring from an archive file overwrites files, and its content is not trusted, which only a person decides",
+	hostchange.ActionBackupImportStack:     "restoring a stack from an archive file replaces its data and stops it, which only a person decides",
+	hostchange.ActionStackExport:           "the archive of a stack holds its secrets and data and stops it, and its passphrase is shown to a person only",
+	hostchange.ActionStackImport:           "an archive from elsewhere decides what runs on this host with which rights, which only a person lets happen",
 	hostchange.ActionBackupRemoveTarget:    "removing a backup target deletes its key from the host and is decided by a person",
 	hostchange.ActionBackupSettings:        "the paths the backup saves and leaves out are free content, which a person chooses",
 	hostchange.ActionBackupDisable:         "switching the regular backup off leaves the host without backups and is decided by a person",
 	hostchange.ActionBackupAdopt:           "taking over a backup needs the key of its repository, which only a person gives",
 	hostchange.ActionNetworkPublic:         "turning the lookup of the public address on lets an outside service learn the address of the host and is decided by a person",
 	hostchange.ActionVPNHubRemove:          "removing the hub deletes its private key and cuts every member off; it cannot be undone and is decided by a person",
+	hostchange.ActionVPNHubExport:          "the moving package holds the private key of the hub; only a person makes it, with a password of their own",
+	hostchange.ActionVPNHubImport:          "importing a moving package makes this host the hub with the key of the old one and is decided by a person",
 	hostchange.ActionVPNMemberInvite:       "an invitation lets a new host into the VPN; a person makes it and hands it over",
 	hostchange.ActionVPNMemberAdd:          "the answer of a new host is free text that a person pastes; it lets the host into the VPN",
+	hostchange.ActionSSHCloseExternal:      "closing SSH to the outside can lock everyone out when the VPN fails and is decided by a person, who is at hand to confirm it from the VPN",
 	hostchange.ActionVPNMemberRemove:       "who may reach the hosts through the VPN is decided by a person; a proposal never touches it",
 	hostchange.ActionVPNJoin:               "the invitation is free text from the hub that a person pastes; joining makes a private key on this host",
 	hostchange.ActionVPNDeviceAdd:          "adding a device makes a private key that only the person at the terminal may see, or takes a key the person pastes",
@@ -132,6 +145,26 @@ func refuseByArgs(action string, args []string) error {
 func makesSecret(name string) bool {
 	rec, ok := recipes.Default().Get(name)
 	return ok && len(rec.MadeSecrets()) > 0
+}
+
+// CheckRecipeElsewhere refuses to propose the install of the recipe name to another host when this program knows the
+// recipe and a proposal without settings cannot carry what it needs. It leaves out every rule that depends on the
+// system of this host. The other host decides itself, so a recipe this program does not know passes.
+func CheckRecipeElsewhere(name string) error {
+	rec, ok := recipes.Default().Get(name)
+	if !ok {
+		return nil
+	}
+	if makesSecret(name) {
+		return fmt.Errorf("%s cannot be proposed: its install makes a key in the vault of that host, which an administrator does there", name)
+	}
+	if _, err := rec.Check(nil); err != nil {
+		return fmt.Errorf("%s cannot be proposed without its settings: %w", name, err)
+	}
+	if err := rec.RequireSecrets(nil); err != nil {
+		return fmt.Errorf("%s cannot be proposed without its secret, which an administrator enters on that host: %w", name, err)
+	}
+	return nil
 }
 
 // View is the plan of a proposal as the person sees it before approving: the sentence and the commands, the

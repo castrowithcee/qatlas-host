@@ -130,3 +130,25 @@ func TestAResultIsTooOldAfterTheLongestGapOfTheDaysPlusADay(t *testing.T) {
 		}
 	}
 }
+
+func TestTheOutputOfTheToolNamesTheHostsThatShareTheRepository(t *testing.T) {
+	out := "Warning: Permanently added 'backup.example.org' to the list of known hosts.\n" +
+		`[{"time":"2030-01-01T03:00:00Z","hostname":"web","id":"0123456789abcdef","short_id":"01234567"},` +
+		`{"time":"2030-01-02T03:00:00Z","hostname":"db.example.org","id":"89abcdef01234567","short_id":"89abcdef"}]` + "\n"
+	list, err := ParseSnapshotOutput(out)
+	if err != nil || len(list) != 2 || list[0].ID != "89abcdef" || list[0].Host != "db.example.org" {
+		t.Fatalf("%+v %v", list, err)
+	}
+	if got := OtherHosts(list, "db.example.org"); !slices.Equal(got, []string{"web"}) {
+		t.Errorf("others %q", got)
+	}
+	if got := OtherHosts(list, "web.example.org"); !slices.Equal(got, []string{"db.example.org"}) {
+		t.Errorf("others %q: borg records web for web.example.org", got)
+	}
+	if list, err := ParseSnapshotOutput("[]\n"); err != nil || len(list) != 0 {
+		t.Errorf("an empty repository: %v %v", list, err)
+	}
+	if _, err := ParseSnapshotOutput("Fatal: wrong password\n"); err == nil {
+		t.Error("an output without a list was read")
+	}
+}

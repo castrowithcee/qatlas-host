@@ -4,7 +4,7 @@ package cli
 var vpnShortHelp = map[string]string{
 	"vpn": `The VPN connects your own hosts and devices through your own WireGuard network. One host is its hub, your other hosts join it as members.
 
-- hub setup, show and remove make this host the hub, show it with its state, or take it away again.
+- hub setup, show and remove make this host the hub, show it with its state, or take it away again. hub export, import and dns move the hub to another host without touching its members and devices.
 - members invite, accept, list and remove let hosts in on the hub; join and answer run on the new host.
 - devices add and remove give your phone or laptop a configuration for its WireGuard app, on the hub.
 - detect shows the VPNs on this host; take-over makes a WireGuard that is there the hub or a member.
@@ -17,6 +17,7 @@ Example:
 
 - setup installs WireGuard if it is missing, makes the key of the hub, opens the port in ufw and starts the interface qhost0.
 - show reads the state without root. remove takes the hub away.
+- export, import and dns move the hub to another host: the members and devices connect again without a change.
 - Only ufw is supported as the firewall. qhost sets no DNS record: the name must point to this host.
 
 Example:
@@ -44,11 +45,39 @@ Example:
 	"vpn hub remove": `remove takes the hub away from this host.
 
 - It stops the interface, deletes the ufw forwarding rule, closes the port and deletes the configuration with the private key and the state file. A rule you removed by hand is skipped, and a port that was open before a takeover stays open.
-- Forwarding stays on and WireGuard stays installed. Members can no longer connect; a new hub makes a new key.
+- Forwarding stays on and WireGuard stays installed. Members can no longer connect, unless the hub was moved first with export and import and the DNS name points to the new host; a new hub makes a new key.
 - It cannot be undone. Without --confirm it shows the plan and exits with code 2. Run it with sudo.
 
 Example:
   sudo qhost vpn hub remove`,
+
+	"vpn hub export": `export writes an encrypted moving package of the hub to a new file, on the old hub.
+
+- The package holds the private key of the hub, its DNS name, network, port and every host and device with its internet setting. Only the password you choose opens it (at least 12 characters, asked twice at the terminal, never an argument).
+- The file is new, belongs to you and has mode 0600. Nothing changes on this host: the hub keeps running until you remove it.
+- Whoever has the file and the password can run your hub: keep them apart and delete the file after the move. An agent cannot run it.
+- Admins: the action vpn.hub-export reads the key as root; PBKDF2-HMAC-SHA256 with 600000 iterations, then AES-256-GCM. Without --confirm it shows the plan and exits with code 2. Run it with sudo.
+
+Example:
+  sudo qhost vpn hub export ./hub-move.pkg`,
+
+	"vpn hub import": `import makes this host the hub from a moving package, so that no member and no device changes.
+
+- It asks for the password, opens the package, shows what it holds and sets this host up like 'hub setup' does, but with the key and members of the old hub. Without --confirm nothing changes (exit code 2).
+- It refuses a host that is a hub or a member already. WireGuard is installed first when it is missing.
+- Afterwards it says whether the DNS name points to this host. Point the DNS name here, check it with 'qhost vpn hub dns', then run 'sudo qhost vpn hub remove' on the old hub, which deletes its key.
+- 'sudo qhost host undo' takes the import back. An agent cannot run it. Run it with sudo.
+
+Example:
+  sudo qhost vpn hub import ./hub-move.pkg`,
+
+	"vpn hub dns": `dns says whether the DNS name of the hub points to this host.
+
+- It compares the addresses of the name with those of this host's interfaces, and with its public address only if you turned that lookup on ('sudo qhost network public on').
+- It says: points here, still points elsewhere (with the addresses), or not known (no record, or the lookup failed). It sets no record and needs no sudo.
+
+Example:
+  qhost vpn hub dns`,
 
 	"vpn members": `members lets your own hosts into the network of the hub, in three steps.
 

@@ -1,0 +1,44 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+5 Software Network Deployment[Control]Platform      
+────────────────────────────────────────────────────────
+            [ p install a recipe ] [ u install updates ]
+│ Package list updated  2026-10-28 06:00:00            │
+╰──────────────────────────────────────────────────────╯
+╭─ File systems ───────────────────────────────────────╮
+│ /  40.0 GiB / 100.0 GiB  40 %                        │
+╰──────────────────────────────────────────────────────╯
+╭─ Alerts: out of memory, last 24 h ───────────────────╮
+│ 2026-10-28 03:40:00  worker                          │
+│ 2026-10-27 22:15:00  demo (demo-app.service)         │
+╰──────────────────────────────────────────────────────╯
+╭─ Pairing ────────────────────────────────────────────╮
+│ Address                         web.example.org      │
+│ Port                            22                   │
+│ Host key type                   ssh-ed25519          │
+│ ID of this station on the host  office               │
+│ Role                            propose              │
+│ Paired since                    2026-10-20 08:00:00  │
+│ Group                           -                    │
+│ Host key fingerprint                                 │
+│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
+╰──────────────────────────────────────────────────────╯
+╭─ Backup keys ────────────────────────────────────────╮
+│ This host is of an older version and does not offer  │
+│ to keep its backup keys. After its update, remove    │
+│ this station on that host and invite it again.       │
+╰──────────────────────────────────────────────────────╯
+╭─ Proposals ──────────────────────────────────────────╮
+│ Nothing changes on the host until an administrator   │
+│ there applies a proposal. The state comes from the   │
+│ host each time.                                      │
+│                                                      │
+│ 10-28 09:00  open: Restart the service demo-app.ser… │
+│ 10-27 09:00  applied: Install all available updates  │
+│ 10-26 09:00  rejected: Install the recipe fail2ban   │
+│   Reason of the administrator: Not before the        │
+│   maintenance window.                                │
+│ 10-25 09:00  withdrawn: Install all available updat… │
+│ 10-24 09:00  failed: Restart the service worker.ser… │
+│ Why a change failed is shown on that host only.      │
+╰──────────────────────────────────────────────────────╯
+esc back  z withdraw  q quit  ? help  k actions         

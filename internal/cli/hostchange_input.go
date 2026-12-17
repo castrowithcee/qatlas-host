@@ -16,7 +16,7 @@ import (
 // redactor.
 func readActionSecret(id string, secrets *redact.Redactor) ([]byte, error) {
 	read := readChangeSecret
-	if id == hostchange.ActionFileWrite || id == hostchange.ActionRecipeTmuxConfig {
+	if id == hostchange.ActionFileWrite || id == hostchange.ActionRecipeTmuxConfig || id == hostchange.ActionProfileAssign {
 		read = readFileContent
 	}
 	secret, err := read(stdinStream())
@@ -29,10 +29,18 @@ func readActionSecret(id string, secrets *redact.Redactor) ([]byte, error) {
 		secrets.Add(in.Password)
 	}
 	var backup backuptarget.Input
-	if id == hostchange.ActionBackupAddTarget && json.Unmarshal(secret, &backup) == nil {
+	if (id == hostchange.ActionBackupAddTarget || id == hostchange.ActionBackupAttachTarget) && json.Unmarshal(secret, &backup) == nil {
 		for _, v := range backup.Secrets() {
 			secrets.Add(string(v))
 		}
+	}
+	var export hostchange.StackExportInput
+	if id == hostchange.ActionStackExport && json.Unmarshal(secret, &export) == nil {
+		secrets.Add(export.Passphrase)
+	}
+	var imported hostchange.StackImportInput
+	if id == hostchange.ActionStackImport && json.Unmarshal(secret, &imported) == nil {
+		secrets.Add(imported.Passphrase)
 	}
 	return secret, nil
 }

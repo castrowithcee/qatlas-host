@@ -26,6 +26,8 @@
 # numbers any more, the file in the data folder keeps them, the deploy service runs, status shows no pending
 # transition, the terminal interface answers, window set succeeds, and stack check reports the default backup of old-demo, which has no backup section but a data folder.
 # stack backup then saves old-demo as before the updates, and no list of backup targets exists.
+# The service of a weekly backup check of v0.12.0-rc.1, written as a file, keeps to the snapshots of its own host after
+# that update (transition backup-own-host).
 # The unit qhost-heavy-turn@.service of the sources is installed by that update, which no earlier self-update
 # knows, and runs as qhost.
 # A channel added by $old_release for the event failed has the events not-ready and ready after the update
@@ -331,8 +333,12 @@ $hook_signing_value
 
 	step "$mid_release is killed hard, and its socket and lock stay with the numbers of the removed account"
 	# SIGKILL gives the service no chance to remove them; the stop only keeps systemd from restarting it meanwhile.
-	docker exec "$host" sh -ec 'systemctl kill --signal=SIGKILL qhost-deploy; systemctl stop qhost-deploy' ||
-		fail "cannot kill the deploy service of $mid_release"
+	# systemctl kill reports an error when the cgroup goes away before it reached every process, so the end of the main
+	# process decides: code 2 is killed by a signal, a service that still runs has code 0.
+	docker exec "$host" sh -ec 'systemctl kill --signal=SIGKILL qhost-deploy || true; systemctl stop qhost-deploy' ||
+		fail "cannot stop the killed deploy service of $mid_release"
+	out=$(docker exec "$host" systemctl show --property=ExecMainCode,ExecMainStatus qhost-deploy | sort | paste -sd ' ' -)
+	[ "$out" = 'ExecMainCode=2 ExecMainStatus=9' ] || fail "the deploy service of $mid_release was not killed by SIGKILL: $out"
 	docker exec "$host" chown "$or_uid:$or_gid" /run/qhost-deploy/control.sock /run/qhost-deploy/control.sock.lock ||
 		fail "the killed service did not leave its socket and lock: $(docker exec "$host" ls -l /run/qhost-deploy 2>&1)"
 
@@ -374,6 +380,13 @@ $hook_signing_value
 		printf '%s\n' '[Unit]' 'Description=qhost: deadline of change $ro_id' '' '[Timer]' 'OnCalendar=2030-01-01 00:00:00 UTC' 'Persistent=true' \
 		'AccuracySec=1s' '' '[Install]' 'WantedBy=timers.target' >$ro_unit.timer" || fail 'cannot write the old order'
 	ro_timer=$(docker exec "$host" cat "$ro_unit.timer")
+	# The regular backup of v0.12.0-rc.1 to a folder: its weekly check takes the last snapshot of any host. The timers
+	# are missing, so nothing starts it, except that of the check, whose absence would be another transition.
+	ro_check=/etc/systemd/system/qhost-backup-check.service
+	docker exec "$host" sh -ec "printf '%s\n' '{\"format\":1,\"targets\":{\"old\":{\"kind\":\"local\",\"path\":\"/srv/e2e-old-backup\"}}}' >/etc/qhost/backup.json
+		printf '%s\n' '{\"format\":1,\"target\":\"old\",\"keep\":{\"daily\":7,\"weekly\":4,\"monthly\":12}}' >/etc/qhost/backup-regular.json
+		printf '%s\n' '[Service]' 'Type=oneshot' 'ExecStart=/bin/true runtime.db' >/etc/systemd/system/qhost-backup.service
+		printf '%s\n' '[Service]' 'Type=oneshot' 'ExecStart=/bin/true snapshots --tag qhost --latest 1' >$ro_check" || fail 'cannot write the old regular backup'
 	release_publish "$or_new"
 	since=$(docker exec "$host" date +%s)
 	out=$(as_admin 'sudo qhost update --yes --confirm 2>&1') || fail "the update of $or_fail failed: $out; journal: $(or_journal "$since")"
@@ -392,7 +405,11 @@ $hook_signing_value
 	printf '%s' "$ro_have" | grep -q '^RestrictAddressFamilies=AF_UNIX AF_NETLINK$' && ! printf '%s' "$ro_have" | grep -q 'PrivateNetwork' ||
 		fail "the service of the open order does not have the new text: $ro_have"
 	[ "$(docker exec "$host" cat "$ro_unit.timer")" = "$ro_timer" ] || fail 'the update changed the timer of the open order'
-	docker exec "$host" sh -ec "rm -f $ro_unit.service $ro_unit.timer; systemctl daemon-reload" || fail 'cannot remove the old order'
+	printf '%s\n%s\n' "$out" "$(or_journal "$since")" | grep -q 'transition backup-own-host: applied' ||
+		fail "neither the update nor the journal shows the transition backup-own-host: $out $(or_journal "$since")"
+	docker exec "$host" grep -qF -- '--host "$$h" --latest 1' "$ro_check" || fail "the weekly check does not keep to this host: $(docker exec "$host" cat "$ro_check")"
+	docker exec "$host" sh -ec "rm -f $ro_unit.service $ro_unit.timer $ro_check /etc/systemd/system/qhost-backup.service /etc/qhost/backup.json /etc/qhost/backup-regular.json
+		systemctl daemon-reload" || fail 'cannot remove the old order and the old regular backup'
 	or_moved
 	or_events
 	[ "$(or_owner /etc/qhost-deploy)" = root:root:755 ] || fail "/etc/qhost-deploy is $(or_owner /etc/qhost-deploy), want root:root:755"
@@ -493,12 +510,13 @@ $hook_signing_value
 or_state_format() {
 	step 'the engine state of the old release was taken over and is written in format 4'
 	state=$(docker exec "$host" cat "$or_state") || fail "cannot read $or_state"
-	printf '%s' "$state" | jq -e --arg run "$or_run" '.schema == 4 and ([.runs[].id] | index($run)) != null' >/dev/null ||
-		fail "the state is not in format 4 with the run $or_run: $(printf '%s' "$state" | jq -c '{schema, runs: [.runs[].id]}')"
+	printf '%s' "$state" | jq -e --arg run "$or_run" '.schema == 5 and ([.runs[].id] | index($run)) != null' >/dev/null ||
+		fail "the state is not in format 5 with the run $or_run: $(printf '%s' "$state" | jq -c '{schema, runs: [.runs[].id]}')"
 }
 
 # or_notify_extended checks that the channel of $old_release, which chose failed, now also has not-ready and ready,
-# and that the one that chose update-available has check-failed and patch-available while the first has neither.
+# and that the one that chose update-available has check-failed and patch-available while the first has neither. The one that has
+# every event also has resource-limit-near and recurring-failure, and the two that chose neither of them nor container-failed have not.
 or_notify_extended() {
 	step 'the channel added by the old release for failed has not-ready and ready after the update'
 	line=$(qd_stdout notify list --engine system | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd_stdout notify list --engine system)"
@@ -514,6 +532,15 @@ or_notify_extended() {
 	printf '%s' "$line" | grep -q 'patch-available' || fail "the channel oldupdates has no patch-available after the update: $line"
 	line=$(qd_stdout notify list --engine system | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd_stdout notify list --engine system)"
 	if printf '%s' "$line" | grep -q 'patch-available'; then fail "the channel oldhook, which has no update-available, got patch-available: $line"; fi
+	step 'the channel added by the old release for every event has resource-limit-near and recurring-failure after the update, the ones that chose neither container-failed nor every event have not'
+	line=$(qd_stdout notify list --engine system | grep '^oldall ') || fail "the channel oldall is gone after the update: $(qd_stdout notify list --engine system)"
+	for ev in resource-limit-near recurring-failure; do
+		printf '%s' "$line" | grep -q "$ev" || fail "the channel oldall has no $ev after the update: $line"
+	done
+	for name in oldhook oldupdates; do
+		line=$(qd_stdout notify list --engine system | grep "^$name ") || fail "the channel $name is gone after the update: $(qd_stdout notify list --engine system)"
+		if printf '%s' "$line" | grep -qE 'resource-limit-near|recurring-failure'; then fail "the channel $name, which has no container-failed, got its added events: $line"; fi
+	done
 }
 
 # or_notify_logs_off checks that the channels of $old_release have the log-lines setting off after the update: list
@@ -546,7 +573,7 @@ or_notify_host() {
 		printf '%s\n' "$out" | grep -q "^$name " || fail "the host has no channel $name after the update: $out"
 	done
 	printf '%s\n' "$out" | grep '^oldhook ' | grep -q 'failed' || fail "the channel oldhook of the host lost failed: $out"
-	for ev in backup-failed backup-done backup-check-failed security-alert security-finding; do
+	for ev in backup-failed backup-done backup-check-failed resource-limit-near recurring-failure security-alert security-finding; do
 		printf '%s\n' "$out" | grep '^oldall ' | grep -q -- "$ev" || fail "the channel oldall of the host, which had every event, has no $ev after the update: $out"
 		if printf '%s\n' "$out" | grep '^oldhook ' | grep -q -- "$ev"; then fail "the channel oldhook of the host, which chose failed, got $ev: $out"; fi
 	done

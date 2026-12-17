@@ -121,6 +121,19 @@ func (e *monEngine) RecordMonitor(stack string, f *engine.Failure, services []st
 	return nil
 }
 
+// RecordFailureCause mirrors the engine: only the open failure f gets the cause.
+func (e *monEngine) RecordFailureCause(stack string, f engine.Failure) (bool, error) {
+	cur, ok := e.states[stack]
+	if e.err != nil || !ok || cur.Failure == nil || cur.Failure.Kind != f.Kind || !cur.Failure.Since.Equal(f.Since) {
+		return false, e.err
+	}
+	next := *cur.Failure
+	next.Cause, next.Finding = f.Cause, f.Finding
+	cur.Failure = &next
+	e.states[stack] = cur
+	return true, nil
+}
+
 // RecordReadiness mirrors the engine: a busy slot or another last run refuses without an error.
 func (e *monEngine) RecordReadiness(stack, run string, r *engine.Readiness) (bool, error) {
 	if e.err != nil {

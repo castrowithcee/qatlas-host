@@ -30,6 +30,8 @@ func (w *backupWorld) Run(_ context.Context, c Command) ([]byte, error) {
 	w.calls = append(w.calls, c.Display())
 	w.stdins[c.Display()] = string(c.Secret)
 	switch {
+	case c.Builtin && c.Argv[0] == stepBackupKeys:
+		return nil, runBackupKeysStep(context.Background(), c, w.decrypt, systemFileOps)
 	case c.Builtin:
 		return nil, runBackupTargetStep(c, systemFileOps)
 	case c.Argv[0] == "systemd-creds" && c.Argv[1] == "encrypt":
@@ -46,6 +48,15 @@ func (w *backupWorld) Run(_ context.Context, c Command) ([]byte, error) {
 		return []byte("Fatal: create repository failed"), errors.New("exit status 1")
 	}
 	return nil, nil
+}
+
+// decrypt returns the key that encrypt received for the target.
+func (w *backupWorld) decrypt(_ context.Context, target string) (string, error) {
+	cred := backuptarget.KeyCredential(target)
+	if _, err := os.Stat(filepath.Join(w.credDir, cred)); err != nil {
+		return "", err
+	}
+	return w.stdins[Command{Argv: backuptarget.EncryptArgv(cred), Secret: []byte("x"), SecretLabel: backupKeyLabel}.Display()], nil
 }
 
 type backupFixture struct {
@@ -277,6 +288,7 @@ func TestBackupCheckAndRemoveBuildTheirCommandsFromTheList(t *testing.T) {
 		t.Error("a check of an unknown target was planned")
 	}
 
+	f.useServices(nil)
 	f.w.calls = nil
 	res, err := f.runner.Apply(context.Background(), ActionBackupRemoveTarget, []string{"cloud"}, nil)
 	if err != nil || res.Entry.Result != ResultApplied || res.Entry.Reversible || res.Entry.Check != CheckPassed {
@@ -284,7 +296,7 @@ func TestBackupCheckAndRemoveBuildTheirCommandsFromTheList(t *testing.T) {
 	}
 	sameList(t, "remove", f.w.calls, []string{
 		"rm -f /etc/credstore.encrypted/qhost-backup-cloud.key /etc/credstore.encrypted/qhost-backup-cloud.access",
-		"[builtin] backup-target delete cloud"})
+		"[builtin] backup-target delete cloud", "[builtin] backup-keys delete cloud"})
 	if !strings.Contains(res.Entry.Sentence, "repository at the target stays") {
 		t.Errorf("sentence %q", res.Entry.Sentence)
 	}

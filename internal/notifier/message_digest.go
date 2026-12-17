@@ -23,7 +23,7 @@ var states = map[string]string{
 	EventLoginNewOrigin: "login from a new address", EventLoginRoot: "root login", EventLoginFailures: "failed logins",
 	EventAdminAdded: "new administrator", EventSSHKeyAdded: "new SSH key", EventPortOpened: "new open port",
 	EventSecurityAlert: "critical security finding", EventSecurityFinding: "security finding",
-	EventBackupFailed: "backup failed", EventBackupDone: "backup done", EventBackupCheckFailed: "backup check failed",
+	EventResourceLimitNear: "near a limit", EventRecurringFailure: "fails again and again", EventBackupFailed: "backup failed", EventBackupDone: "backup done", EventBackupCheckFailed: "backup check failed",
 }
 
 // digestMessage writes the notification of collected events as a table with one row per event, in the order
@@ -78,6 +78,8 @@ func stateOf(ev Event) string {
 	switch {
 	case ev.Type == EventContainerFailed:
 		s = failurePhrase(ev.Kind) + causeNote(ev.Cause)
+	case ev.Type == EventResourceLimitNear:
+		s = "near its " + ev.Resource + " limit"
 	case s == "":
 		s = ev.Type
 	}

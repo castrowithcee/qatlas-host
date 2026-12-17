@@ -13,6 +13,8 @@ func (m *Model) pageLines(width, height int) []string {
 		return m.hostBackupLines(width)
 	case pageAreas:
 		return m.areaLines(width)
+	case pageProfiles:
+		return m.profileLines(width)
 	}
 	return nil
 }

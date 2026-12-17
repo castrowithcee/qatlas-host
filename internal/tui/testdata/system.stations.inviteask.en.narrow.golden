@@ -1,24 +1,24 @@
-◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+◆ qhost                                              ⠋ Run web-shop 0:42  v1.2.3
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
 ────────────────────────────────────────────────────────────────────────────────
       [ d remove ] [ u replace key ] [ p pair with a host ] [ n invite station ]
-  STATION  ROLE  KEY FINGERPRINT                             LAST ACCESS        
-  ──────╔═ Change the host ════════════════════════════════════════════╗────────
-> office║ ⚠ Invite a control station (id: camp, valid for 1h)?         ║09:30:00
-  lab   ║                                                              ║        
-        ║ This host makes a single-use key and adds its public half to ║        
-        ║ /var/lib/qhost-control/.ssh/authorized_keys, with an end     ║        
-        ║ time that SSH enforces and a command that can only register  ║        
-        ║ the permanent key of the station. The token with the private ║        
-        ║ half is shown once on the next screen and kept nowhere. The  ║        
-        ║ Changes tab takes the invitation back.                       ║        
-        ║ $ sudo qhost control invite --confirm --output json          ║        
-        ║   --expires=1h --id=camp                                     ║        
-        ║                                                              ║        
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-        ║ y yes, with sudo  n/esc/enter cancel                         ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+  ⚠ Invite a control station (id: camp, role: read, valid for 1h)?              
+                                                                                
+  This host makes a single-use key and adds its public half to /var/lib/qhost-  
+  control/.ssh/authorized_keys, with an end time that SSH enforces and a command
+  that can only register the permanent key of the station. The token with the   
+  private half is shown once on the next screen and kept nowhere. The Changes   
+  tab takes the invitation back. The station can also keep the keys of the      
+  backups of this host, each encrypted so that only the station reads it. A     
+  station that pairs without this stays without them.                           
+  $ sudo qhost control invite --confirm --output json --expires=1h --id=camp    
+    --keep-backup-keys=true                                                     
                                                                                 
                                                                                 
-? help  k actions                                                            1/2
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+y yes, with sudo  n/esc/enter cancel  k actions                                 

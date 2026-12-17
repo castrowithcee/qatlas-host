@@ -268,11 +268,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		registerNetworkCommands(registry, eng, cfg.StateDir, networkRemoverOf(cfg.Deployer), log)); err != nil {
 		return err
 	}
-	if err := registerBackupSizeCommands(registry, eng, cfg, secrets.Apply,
-		book.register, log); err != nil {
-		return err
-	}
-	if err := registerStackActionCommands(registry, eng, book.apply, log); err != nil {
+	if err := errors.Join(registerBackupSizeCommands(registry, eng, cfg, secrets.Apply, book.register, log),
+		registerStackActionCommands(registry, eng, book.apply, log)); err != nil {
 		return err
 	}
 	db := groupDB{group: cmp.Or(cfg.GroupFile, defaultGroupFile), passwd: cmp.Or(cfg.PasswdFile, defaultPasswdFile)}
@@ -293,14 +290,16 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, rootlessEngine(cfg.Engine), secrets.Apply, log); err != nil {
 		return err
 	}
-	if err := registerGrantCommands(registry, grantSvc); err != nil {
+	moves := newMoveCheck(eng, store, grantStore, cfg.Engine, cfg.Sizes, log)
+	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, moves)); err != nil {
 		return err
 	}
-	if cfg.StateDir != "" {
-		if err := registerStorageCommands(registry, &storageService{stateDir: cfg.StateDir, sources: eng, logs: logs, backups: cfg.Backups, now: grantNow}); err != nil {
-			return err
-		}
+	metrics, closeRuntime, err := registerStorage(registry, cfg, eng, logs, grantNow, log)
+	if err != nil {
+		return err
 	}
+	defer closeRuntime()
+	repo.limits = metrics.limits
 	repo.stopped = func(name string) *control.HoldInfo {
 		if st, ok, err := eng.Stack(name); err == nil && ok && st.Stopped != nil {
 			return &control.HoldInfo{Since: st.Stopped.Since}
@@ -316,21 +315,23 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	defer closeDock()
 	repo.docker = dock
-	containers, err := registerContainerCommands(registry, repo, eng, book, dock, cfg, log)
+	containers, err := registerContainerCommands(registry, repo, eng, book, dock, cfg, moves, log)
 	if err != nil {
 		return err
 	}
-	grantSvc.containerStack, upd.grants, upd.changelog.waits.now = containers.ownStack, grantSvc, grantNow
+	grantSvc.containerStack, upd.grants, upd.changelog.waits.now, containers.history = containers.ownStack, grantSvc, grantNow, metrics.history
+	eng.history.Store(metrics.history)
 	projects, _ := cfg.Deployer.(projectRunner)
-	if err := registerInspectCommands(registry, repo, dock, projects, log, hooks); err != nil {
+	if err := errors.Join(registerInspectCommands(registry, repo, dock, projects, log, hooks), registerRemoveCommands(registry, eng, cfg, containers, grantStore, metrics.store)); err != nil {
 		return err
 	}
+	bundler := newFailureBundler(metrics.history, notifier.monitorEvent, notifier.recurring, log)
 	mon := newContainerMonitor(monitorConfig{
 		Docker: dock, Engine: eng, Clock: cfg.Clock, Interval: cfg.MonitorInterval, RepairDelays: cfg.RepairDelays, UnhealthyAfter: cfg.UnhealthyAfter, Log: log, Changed: eng.changes.Bump,
-		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) }, HTTPChecks: eng.httpChecks, Rootless: rootlessEngine(cfg.Engine),
+		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) }, HTTPChecks: eng.httpChecks, Rootless: rootlessEngine(cfg.Engine), Diagnose: failureDiagnosis(cfg.Deployer, eng, book), History: metrics.history, Bundler: bundler,
 		Hook: func(ev MonitorEvent) {
 			logMonitorEvent(log, ev)
-			notifier.monitorEvent(ev)
+			bundler.event(ev)
 			if cfg.OnMonitorEvent != nil {
 				cfg.OnMonitorEvent(ev)
 			}
@@ -342,9 +343,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		eng.run(ctx)
 	}()
 	defer func() { <-engineDone }()
-	defer background(ctx, mon.run)()
-	defer background(ctx, cfg.Sizes.Run)()
-	defer background(ctx, win.sched.Run)()
+	sampler := metrics.sampler(dock, cfg.Clock, func() map[string]string { return repo.stackDirs(log, nil) }, notifier.limitNear, log)
+	defer backgrounds(ctx, mon.run, cfg.Sizes.Run, win.sched.Run, sampler.run)()
 	if cfg.pollHook != nil {
 		cfg.pollHook(poll)
 	}

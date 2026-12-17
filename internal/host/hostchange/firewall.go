@@ -76,6 +76,8 @@ type firewallState struct {
 	File     fileState   `json:"file"`
 	Rules    []fileState `json:"rules,omitempty"`
 	Firewall string      `json:"firewall,omitempty"`
+	// SSH lets the change close the port of the SSH server; only ssh.close-external sets it, with a rule for the VPN.
+	SSH bool `json:"ssh,omitempty"`
 	firewalldState
 }
 
@@ -336,7 +338,7 @@ func (c *firewallChange) capture(ctx context.Context) (json.RawMessage, error) {
 		return nil, Refusef("this change is for %s, but %s leads the firewall of this host now, so qhost changes nothing", c.st.Firewall, kind)
 	}
 	if _, err := os.Stat(c.h.Root + firewallDir); err != nil {
-		return nil, Refusef("%s does not exist; qhost does not create it. Set up the deploy service first with 'sudo qhost deploy setup'", firewallDir)
+		return nil, Refusef("%s does not exist; qhost does not create it. Set up the deploy service first with 'sudo qhost deploy-service setup'", firewallDir)
 	}
 	if kind == fwFirewalld {
 		if err := c.captureFirewalld(ctx); err != nil {
@@ -383,7 +385,7 @@ func (c *firewallChange) apply(ctx context.Context, ports []hostfirewall.OpenPor
 	case at < 0:
 		return nil, Refusef("nothing to close: ufw has no rule that opens port %d (%s) for everyone", st.Port, st.Protocol)
 	}
-	if err := c.h.refuseSSHPort(ctx, st.Port); err != nil {
+	if err := c.h.refuseSSHPort(ctx, st.Port); err != nil && !st.SSH {
 		return nil, err
 	}
 	st.Reason = ports[at].Reason

@@ -80,6 +80,13 @@ const (
 	textFailureUnhealthy     kittui.TextID = "failure.unhealthy"
 	textFailureRestartLoop   kittui.TextID = "failure.restartloop"
 	textFailureMissing       kittui.TextID = "failure.missing"
+	textDetailCause          kittui.TextID = "detail.cause"
+	textFailureMemory        kittui.TextID = "failure.memory"
+	textFailureExit          kittui.TextID = "failure.exit"
+	textFailureProbe         kittui.TextID = "failure.probe"
+	textFailureProbeText     kittui.TextID = "failure.probetext"
+	textFailureRestarts      kittui.TextID = "failure.restarts"
+	textFailureLog           kittui.TextID = "failure.log"
 	textDetailImages         kittui.TextID = "detail.images"
 	textImageFacts           kittui.TextID = "image.facts"
 	textImageMissing         kittui.TextID = "image.missing"
@@ -143,6 +150,13 @@ func detailEnglish() map[kittui.TextID]string {
 		textFailureUnhealthy:     "unhealthy",
 		textFailureRestartLoop:   "restart loop",
 		textFailureMissing:       "missing",
+		textDetailCause:          "Cause",
+		textFailureMemory:        "killed for lack of memory",
+		textFailureExit:          "exit code %d",
+		textFailureProbe:         "healthcheck exit code %d",
+		textFailureProbeText:     "Healthcheck: %s",
+		textFailureRestarts:      "%d restarts",
+		textFailureLog:           "Log: %s",
 		textStoppedHint:          "The stack stays stopped: commits, the maintenance window and updates leave it out. {stackstart} starts it and lifts the mark.",
 		textDataDirsIntro:        "Missing below %s:",
 		textKeyDataDirs:          "create data directories",
@@ -227,6 +241,13 @@ func detailGerman() map[kittui.TextID]string {
 		textFailureUnhealthy:     "nicht gesund",
 		textFailureRestartLoop:   "Neustartschleife",
 		textFailureMissing:       "fehlt",
+		textDetailCause:          "Ursache",
+		textFailureMemory:        "wegen Speichermangel beendet",
+		textFailureExit:          "Exit-Code %d",
+		textFailureProbe:         "Healthcheck mit Exit-Code %d",
+		textFailureProbeText:     "Healthcheck: %s",
+		textFailureRestarts:      "%d Neustarts",
+		textFailureLog:           "Log: %s",
 		textStoppedHint:          "Der Stack bleibt gestoppt: Commits, das Wartungsfenster und Updates lassen ihn aus. {stackstart} startet ihn und hebt die Markierung auf.",
 		textDataDirsIntro:        "Fehlend unter %s:",
 		textKeyDataDirs:          "Datenordner anlegen",

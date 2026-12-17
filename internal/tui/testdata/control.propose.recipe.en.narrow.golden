@@ -1,0 +1,30 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+5 Software Network Deployment[Control]Platform      
+────────────────────────────────────────────────────────
+  Propose to install a recipe                           
+                                                        
+Proposes to install a software recipe with its default  
+settings.                                               
+                                                        
+                    ╔══════════════════════════════════╗
+> Recipe            ║ borg                           ▾ ║
+                    ╚══════════════════════════════════╝
+                    Only recipes that can be installed  
+                    without settings are offered.       
+                    ╭──────────────────────────────────╮
+  Reason (optional) │ empty                            │
+                    ╰──────────────────────────────────╯
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+[ F2 save ]  [ esc discard ]                            
+enter choose  F2 save  esc discard  ? help  k actions   

@@ -1,6 +1,7 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   Overview Host[Security]Backups Monitoring Software Network Deployment Platform
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
+   ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
                                                                [ e port reason ]
 ╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
@@ -20,5 +21,4 @@
 │ nftables inet filter input (both): ct state established accept               │
 │   -> not needed: ufw blocks incoming connections by default too              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-  qhost does not take this firewall over, because it would have to guess what   
 m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose

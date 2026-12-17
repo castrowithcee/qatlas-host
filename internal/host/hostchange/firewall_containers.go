@@ -95,7 +95,7 @@ func (c *containerSetup) capture(ctx context.Context) (json.RawMessage, error) {
 		return nil, err
 	}
 	if _, err := os.Stat(c.h.Root + firewallDir); err != nil {
-		return nil, Refusef("%s does not exist; qhost does not create it. Set up the deploy service first with 'sudo qhost deploy setup'", firewallDir)
+		return nil, Refusef("%s does not exist; qhost does not create it. Set up the deploy service first with 'sudo qhost deploy-service setup'", firewallDir)
 	}
 	if err := refuseDockerBackend(hostfirewall.DockerBackend(c.h.Env.FS)); err != nil {
 		return nil, err

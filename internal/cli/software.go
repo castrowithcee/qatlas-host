@@ -28,12 +28,18 @@ import (
 
 // softwareEnv is what list and show read: the recipes of this build, the package manager and the state file.
 // Production code never changes it; tests replace it so that no real host is read.
-var softwareEnv = softwareEnvironment{recipes: recipes.Default, pkg: pkgmgr.SystemEnv, readState: readRecipeStateFile}
+var softwareEnv = softwareEnvironment{recipes: recipes.Default, collections: recipes.Collections, pkg: pkgmgr.SystemEnv, readState: readRecipeStateFile}
 
 type softwareEnvironment struct {
-	recipes   func() *recipe.Registry
-	pkg       func() pkgmgr.Env
-	readState func() (recipe.State, error)
+	recipes     func() *recipe.Registry
+	collections func() *recipe.Collections
+	pkg         func() pkgmgr.Env
+	readState   func() (recipe.State, error)
+}
+
+// hostRecipes are the recipes with the package names of this host.
+func (e softwareEnvironment) hostRecipes() *recipe.Registry {
+	return e.recipes().For(pkgmgr.BackendName(e.pkg()))
 }
 
 // readRecipeStateFile reads the state file without creating it: a host without a recipe has none.
@@ -87,7 +93,9 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 			"removes only the packages qhost installed, and take-over only records that qhost leads a tool that is\n" +
 			"already there. switch replaces the reverse proxy that qhost leads (Traefik or Caddy) by the other recipe: it stops and\n" +
 			"removes the old proxy, because both need the ports 80 and 443, starts the new one with a file for every route and keeps\n" +
-			"the list of routes, the networks of your apps and the data of both proxies. A tool that is there stays as it is until you take it over. A secret setting is never an\n" +
+			"the list of routes, the networks of your apps and the data of both proxies. A tool that is there stays as it is until you take it over.\n" +
+			"install also takes the collection web-host: Docker, the reverse proxy of proxy=<traefik|caddy> and fail2ban in this order, each as its\n" +
+			"own change and journal entry, so if one stops, the finished ones stay. A secret setting is never an\n" +
 			"argument: install, configure and take-over read it with --secrets-stdin as a JSON object on standard\n" +
 			"input and hand it to the vault of the host service first. Only root and the administrators of the group qhost may use these\n" +
 			"commands. See 'qhost help software-recipes'.",
@@ -97,7 +105,7 @@ func newSoftwareCommand(program *cobracli.Program, state *notRunning, secrets *r
 	cmd.AddCommand(newSoftwareListCommand(program), newSoftwareShowCommand(program), newSoftwareBansCommand(program, state),
 		newSoftwareUnbanCommand(program, secrets),
 		newSoftwareChangeCommand(program, state, secrets, "install", hostchange.ActionRecipeInstall, true,
-			"Install the tool of a recipe and set it up (needs root)"),
+			"Install the tool of a recipe, or a collection such as web-host, and set it up (needs root)"),
 		newSoftwareChangeCommand(program, state, secrets, "configure", hostchange.ActionRecipeConfigure, true,
 			"Change the settings of a tool that qhost leads (needs root)"),
 		newSoftwareChangeCommand(program, state, secrets, "remove", hostchange.ActionRecipeRemove, false,
@@ -125,7 +133,7 @@ func newSoftwareListCommand(program *cobracli.Program) *cobra.Command {
 }
 
 func softwareList(ctx context.Context, f output.Format) (output.Collection, error) {
-	reg := softwareEnv.recipes()
+	reg := softwareEnv.hostRecipes()
 	st, err := softwareEnv.readState()
 	if err != nil {
 		return output.Collection{}, hostError("software list", err)
@@ -180,7 +188,7 @@ func newSoftwareShowCommand(program *cobracli.Program) *cobra.Command {
 }
 
 func softwareShow(ctx context.Context, f output.Format, name string) (output.Object, error) {
-	reg := softwareEnv.recipes()
+	reg := softwareEnv.hostRecipes()
 	rec, ok := reg.Get(name)
 	if !ok {
 		return output.Object{}, usageFailure(reg.Unknown(name).Error(), "Run 'qhost software list' for the recipes.")
@@ -189,11 +197,11 @@ func softwareShow(ctx context.Context, f output.Format, name string) (output.Obj
 	if err != nil {
 		return output.Object{}, hostError("software show", err)
 	}
+	be := pkgmgr.BackendName(softwareEnv.pkg())
 	d, err := recipe.Detect(ctx, softwareReader{softwareEnv.pkg()}, rec, st)
 	if err != nil {
 		return output.Object{}, hostError("software show", err)
 	}
-	be := pkgmgr.BackendName(softwareEnv.pkg())
 	origin, settings := "", map[string]string(nil)
 	if d.Entry != nil {
 		origin, settings = string(d.Entry.Origin), d.Entry.Settings
@@ -266,6 +274,9 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 		Short: short,
 		Args:  args,
 		RunE: func(c *cobra.Command, args []string) error {
+			if col, ok := softwareEnv.collections().Get(args[0]); ok && verb == "install" {
+				return installCollection(c, program, col, args[1:], collectionFlags{secretsStdin, enableDeploy}, gate)
+			}
 			secret, err := givenSecrets(verb, settings, secretsStdin, args, secrets)
 			if err != nil {
 				return err

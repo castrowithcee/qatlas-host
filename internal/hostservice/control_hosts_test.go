@@ -31,6 +31,8 @@ type hostsFixture struct {
 	statuses atomic.Int32
 	area     string
 	tick     chan time.Time
+	// backupKeys is the answer to the question for the backup keys; empty means that of an older host.
+	backupKeys atomic.Value
 }
 
 // startHosts starts the service with the pairing in place before it runs; with areaOn the purpose area is on.
@@ -46,13 +48,25 @@ func startHosts(t *testing.T, areaOn bool, mutate func(*pairings.Pairing)) *host
 		if err != nil {
 			t.Fatal(err)
 		}
-		f.host = pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), MaxLines: 3, Answer: func(line string) []byte {
+		f.host = pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), MaxLines: 6, Answer: func(line string) []byte {
 			if strings.Contains(line, `"status"`) {
 				f.statuses.Add(1)
 				return []byte(hostStatusAnswer)
 			}
 			if strings.Contains(line, `"alerts.read"`) {
 				return []byte(hostAlertsAnswer)
+			}
+			if strings.Contains(line, `"backup.read"`) {
+				return []byte(pairclienttest.BackupAnswer)
+			}
+			if strings.Contains(line, `"updates.read"`) {
+				return []byte(pairclienttest.UpdatesAnswer)
+			}
+			if strings.Contains(line, `"station.backup-keys"`) {
+				if s, ok := f.backupKeys.Load().(string); ok {
+					return []byte(s)
+				}
+				return []byte(pairclienttest.NotAllowedAnswer)
 			}
 			return []byte(hostUsageAnswer)
 		}})
@@ -112,8 +126,15 @@ func TestHostsRefreshShowsAReachableHost(t *testing.T) {
 	if !h.Version.Available || h.Version.Value != "1.2.3" || !h.Usage.Available || h.Usage.Value.Cores != 4 {
 		t.Fatalf("readings = %+v", h)
 	}
-	if h.LastBackupAvailable || h.OpenUpdatesAvailable {
-		t.Fatalf("a reading without a question is available: %+v", h)
+}
+
+func TestHostsRefreshShowsTheLastBackupAndTheOpenUpdatesOfAHost(t *testing.T) {
+	h := startHosts(t, true, nil).hosts(t, true).Hosts[0]
+	if b := h.LastBackup; !b.Available || b.Value.Last == nil || b.Value.Last.Result != control.StationBackupOK || !b.Value.Enabled {
+		t.Fatalf("last backup = %+v", b)
+	}
+	if u := h.OpenUpdates; !u.Available || u.Value.Open != 5 || u.Value.Security != 2 || !u.Value.RebootRequired {
+		t.Fatalf("open updates = %+v", u)
 	}
 }
 
@@ -191,21 +212,5 @@ func TestHostsDropARemovedPairing(t *testing.T) {
 func TestHostsNeverAnswerTheQuestionsOfAStation(t *testing.T) {
 	if control.StationQuestion(control.HostsCommand) {
 		t.Fatal("a control station may ask control.hosts")
-	}
-}
-
-func TestAHostWithoutResultIsNotCheckedYet(t *testing.T) {
-	e := hostEntry(pairings.Pairing{Address: "198.51.100.7", Port: 22, ID: "office"}, stationquery.Result{}, false)
-	if e.State != control.HostNotChecked || e.CheckedAt != nil || e.Name != "198.51.100.7" || e.Version.Available {
-		t.Fatalf("entry = %+v", e)
-	}
-}
-
-func TestARoundThatRunsIsJoinedNotStartedAgain(t *testing.T) {
-	w := &hostWatch{}
-	running := make(chan struct{})
-	w.running = running
-	if w.join() != (<-chan struct{})(running) {
-		t.Fatal("a second round was started")
 	}
 }

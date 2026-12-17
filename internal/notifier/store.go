@@ -22,7 +22,7 @@ const (
 	// (PatchKey) next to the variables; number 1 is still read, its keys are all variables.
 	fileSchema = 2
 	// settingsSchema is the format number of notify.json.
-	settingsSchema = 5
+	settingsSchema = 7
 	maxSeen        = 4096
 )
 
@@ -33,9 +33,9 @@ var (
 )
 
 // fileOlder are the older numbers of notify.json that are still read. Format 1 had no not-ready and ready
-// events, format 2 no check-failed, format 3 no send_logs, format 4 no digest settings and no patch-available; see upgradeDoc. Only the
+// events, format 2 no check-failed, format 3 no send_logs, format 4 no digest settings and no patch-available, format 5 no resource-limit-near, format 6 no recurring-failure; see upgradeDoc. Only the
 // newest format is written.
-var fileOlder = []int{1, 2, 3, 4}
+var fileOlder = []int{1, 2, 3, 4, 5, 6}
 
 // seenOlder are the older numbers of notify-updates.json that are still read.
 var seenOlder = []int{1}
@@ -265,7 +265,8 @@ func CheckFormat(stateDir string) error {
 // upgradeDoc turns an older document into the newest format, one format after the other. From format 1 a channel
 // that selected failed also selects not-ready and ready; from format 2 a channel that selected update-available
 // also selects check-failed; from format 3 every channel has send_logs off; from format 4 every channel that
-// selected update-available also selects patch-available. A channel that selected something else, or nothing,
+// selected update-available also selects patch-available; from format 5 every channel that selected container-failed
+// also selects resource-limit-near, and from format 6 also recurring-failure. A channel that selected something else, or nothing,
 // is left as it is. The quiet time of format 4 and 5 is dropped when a channel is read, see Channel.UnmarshalJSON. A later format adds its step as one more call below.
 func upgradeDoc(d settingsDoc) settingsDoc {
 	if d.Schema == 1 {
@@ -287,6 +288,14 @@ func upgradeDoc(d settingsDoc) settingsDoc {
 		d = addEventsFor(d, EventUpdateAvailable, EventPatchAvailable)
 		d.Schema = 5
 	}
+	if d.Schema == 5 {
+		d = addEventsFor(d, EventContainerFailed, EventResourceLimitNear)
+		d.Schema = 6
+	}
+	if d.Schema == 6 {
+		d = addEventsFor(d, EventContainerFailed, EventRecurringFailure)
+		d.Schema = 7
+	}
 	return d
 }
 
@@ -296,7 +305,7 @@ func addEventsFor(d settingsDoc, has string, add ...string) settingsDoc {
 		if !c.Subscribes(has) {
 			continue
 		}
-		if ev, err := NormalizeEvents(append(slices.Clone(c.Events), add...)); err == nil {
+		if ev, err := NormalizeHostEvents(append(slices.Clone(c.Events), add...)); err == nil {
 			d.Channels[i].Events = ev
 		}
 	}

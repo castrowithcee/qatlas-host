@@ -120,6 +120,8 @@ type repoService struct {
 	probe func(ctx context.Context, host, port string) (hostkey.Key, error)
 	// portsFile is the list of ports the firewall lets through; tests replace it.
 	portsFile string
+	// limits assesses the limits of the running containers; nil means none are assessed.
+	limits *limitsService
 	hostFacts
 }
 
@@ -256,7 +258,7 @@ func (s *repoService) handleSet(ctx context.Context, raw json.RawMessage) (any, 
 	}
 	if existing != nil {
 		existing.eng.Wake()
-	} else if _, err := s.set.add(src, conf, rev); err != nil {
+	} else if _, err := s.set.add(src, conf, rev, nil); err != nil {
 		return nil, err
 	}
 	return control.RepoSetResult{URL: a.URL, Dir: a.Dir, Fingerprint: key.Fingerprint, Head: head, Cloned: cloned}, nil

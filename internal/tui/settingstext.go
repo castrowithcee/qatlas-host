@@ -154,6 +154,8 @@ const (
 	textEventRecoveryFailed    kittui.TextID = "event.recoveryfailed"
 	textEventUpdateAvailable   kittui.TextID = "event.updateavailable"
 	textEventCheckFailed       kittui.TextID = "event.checkfailed"
+	textEventLimitNear         kittui.TextID = "event.limitnear"
+	textEventRecurring         kittui.TextID = "event.recurring"
 	textEventPatchAvailable    kittui.TextID = "event.patchavailable"
 	textEventRebootRequired    kittui.TextID = "event.rebootrequired"
 	textEventChangeTakenBack   kittui.TextID = "event.changetakenback"
@@ -477,6 +479,8 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventRecoveryFailed:    "recovery-failed",
 		textEventUpdateAvailable:   "update-available",
 		textEventCheckFailed:       "check-failed",
+		textEventLimitNear:         "resource-limit-near",
+		textEventRecurring:         "recurring-failure",
 		textEventPatchAvailable:    "patch-available",
 		textEventRebootRequired:    "reboot-required",
 		textEventChangeTakenBack:   "change-taken-back",
@@ -803,6 +807,8 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventRecoveryFailed:    "recovery-failed",
 		textEventUpdateAvailable:   "update-available",
 		textEventCheckFailed:       "check-failed",
+		textEventLimitNear:         "resource-limit-near (Container nahe an einem Limit)",
+		textEventRecurring:         "recurring-failure (wiederkehrend)",
 		textEventPatchAvailable:    "patch-available",
 		textEventRebootRequired:    "reboot-required (Neustart nötig)",
 		textEventChangeTakenBack:   "change-taken-back (Änderung zurückgenommen)",

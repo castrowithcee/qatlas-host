@@ -5,10 +5,12 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/castrowithcee/qatlas-host/internal/containermetrics"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/grants"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/runtimedb"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -31,6 +33,10 @@ func StateRefusals(stateDir string) []error {
 	if err := grants.CheckFormat(stateDir); err != nil {
 		errs = append(errs, err)
 	}
+	// Not a part of the core state: a runtime database this version refuses never stops the service.
+	if err := runtimedb.CheckFormat(stateDir); err != nil {
+		errs = append(errs, err)
+	}
 	return errs
 }
 
@@ -46,6 +52,7 @@ func coreRefusals(stateDir string) []error {
 	add(formatnum.CheckFile(filepath.Join(stateDir, legacyFile), "version", legacyVersion))
 	errs = append(errs, notifier.CheckFormats(stateDir)...)
 	add(window.CheckFormat(stateDir))
+	add(containermetrics.CheckFormat(stateDir))
 	data, err := os.ReadFile(sources)
 	if err != nil {
 		// A read error is in the list already, from the check of the number above.

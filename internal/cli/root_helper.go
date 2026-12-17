@@ -32,9 +32,10 @@ func newRootHelperCommand() *cobra.Command {
 			"(auth-events: login attempts over SSH since a point in time; oom-events: the processes the kernel ended for\n" +
 			"lack of memory since a point in time, with time, program and service; ssh-keys: the fingerprints in the authorized_keys\n" +
 			"files of all local users; fail2ban-bans: the jail, address and times of the bans of fail2ban; station-pair:\n" +
-			"the line of a control station with its key in place of its valid invitation in " + control.StationKeysFile + ";\n" +
+			"the line of a control station with its key in place of its valid invitation in the key file of\n" +
+			"its role, below the home of " + control.StationUser + " or " + control.StationProposeUser + ";\n" +
 			"station-rekey: the new key of a control station in place of the old one in its only line there, nothing else\n" +
-			"of the line or the file changed; station-sweep: the removal of the expired invitations there),\n" +
+			"of the line or the file changed; station-sweep: the removal of the expired invitations in both files),\n" +
 			"writes the answer and ends. It refuses an unknown task and every input outside the\n" +
 			"schema of its task, and its answer holds only the named fields, never a log line or a key. It first checks that root\n" +
 			"or the host service's user is on the other end of the connection and lowers its capabilities to those of the\n" +
@@ -110,12 +111,12 @@ func serviceUIDs() []uint32 {
 	return []uint32{uint32(uid)}
 }
 
-// helperStations gives the root helper the key file of the control stations through the host changes, which write
-// it one way for all, and turns their refusals into those of the helper.
+// helperStations gives the root helper the key files of the control stations through the host changes, which write
+// them one way for all, and turns their refusals into those of the helper.
 type helperStations struct{}
 
-func (helperStations) Pair(id, key string, now time.Time) error {
-	err := hostchange.PairStation(id, key, now)
+func (helperStations) Pair(id, key, role, recipient string, now time.Time) error {
+	err := hostchange.PairStation(id, key, role, recipient, now)
 	switch {
 	case errors.Is(err, hostchange.ErrNoInvitation):
 		return roothelper.ErrNoInvitation
@@ -125,8 +126,8 @@ func (helperStations) Pair(id, key string, now time.Time) error {
 	return err
 }
 
-func (helperStations) Rekey(id, key string) error {
-	err := hostchange.RekeyStation(id, key)
+func (helperStations) Rekey(id, key, role string) error {
+	err := hostchange.RekeyStation(id, key, role)
 	switch {
 	case errors.Is(err, hostchange.ErrNotRekeyable):
 		return roothelper.ErrNoStation

@@ -18,8 +18,21 @@ const (
 var Tools = []Tool{ToolRestic, ToolBorg}
 
 // Tag marks the snapshots of the regular backup: the tag of restic, the start of the archive names of borg
-// (Tag-<time>). The retention touches no other snapshot.
+// (Tag-<host>-<time>). The retention touches no other snapshot and none of another host.
 const Tag = "qhost"
+
+// archiveTime is the pattern of the time at the end of an archive name. With it the pattern of the host web does not
+// match the archives of the host web-2.
+const archiveTime = "[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*"
+
+// borgPruneScript keeps $1 days, $2 weeks and $3 months of the archives of this host; the rest is the borg command. borg
+// prunes by name only, so an archive of this host that an earlier release named Tag-<time> first gets the host into its
+// name. borg names a host by the part before the first dot.
+const borgPruneScript = `d=$1; w=$2; m=$3; shift 3; h=$(uname -n); h=${h%%.*}; ` +
+	`old=$("$@" list --glob-archives "` + Tag + `-` + archiveTime + `" --format "{hostname} {archive}{NL}") || exit 1; ` +
+	`echo "$old" | while read -r o a; do if [ "$o" = "$h" ]; then ` +
+	`"$@" rename "::$a" "` + Tag + `-$h-${a#` + Tag + `-}" < /dev/null || exit 1; fi; done || exit 1; ` +
+	`"$@" prune --glob-archives "` + Tag + `-$h-` + archiveTime + `" --keep-daily "$d" --keep-weekly "$w" --keep-monthly "$m"`
 
 // Program is the tool of the target; a target listed without one uses restic.
 func (t Target) Program() Tool {
@@ -129,7 +142,7 @@ func (r Repo) Backup(from string, exclude []string) []string {
 		for _, p := range exclude {
 			argv = append(argv, "--exclude=sh:"+p)
 		}
-		return append(argv, "::"+Tag+"-{now}")
+		return append(argv, "::"+Tag+"-{hostname}-{now}")
 	}
 	argv := append(r.Base(), "backup", "--json", "--tag", Tag, "--exclude-caches", "--files-from-verbatim", from)
 	for _, p := range exclude {
@@ -138,12 +151,19 @@ func (r Repo) Backup(from string, exclude []string) []string {
 	return argv
 }
 
-// Forget removes the snapshots marked with Tag beyond the last one of so many days, weeks and months. restic frees
-// their space in the same run; borg frees it with Compact.
+// resticForgetScript runs the restic command for the snapshots of this host only: grouping by host alone would apply the
+// retention of this host to the snapshots of the others as well.
+const resticForgetScript = `"$@" --host "$(uname -n)"`
+
+// Forget removes the snapshots of this host marked with Tag beyond the last one of so many days, weeks and months. restic
+// frees the space in the same run, borg with Compact.
 func (r Repo) Forget(daily, weekly, monthly int) []string {
-	keep := []string{"--keep-daily", strconv.Itoa(daily), "--keep-weekly", strconv.Itoa(weekly), "--keep-monthly", strconv.Itoa(monthly)}
-	return r.run(append([]string{"forget", "--prune", "--tag", Tag, "--group-by", "host"}, keep...),
-		append([]string{"prune", "--glob-archives", Tag + "-*"}, keep...))
+	d, w, m := strconv.Itoa(daily), strconv.Itoa(weekly), strconv.Itoa(monthly)
+	if r.Target.Program() == ToolBorg {
+		return append([]string{"/bin/sh", "-c", borgPruneScript, "borg-prune", d, w, m}, r.Base()...)
+	}
+	argv := append([]string{"/bin/sh", "-c", resticForgetScript, "restic-forget"}, r.Base()...)
+	return append(argv, "forget", "--prune", "--tag", Tag, "--group-by", "host", "--keep-daily", d, "--keep-weekly", w, "--keep-monthly", m)
 }
 
 // Compact frees the space of the snapshots Forget removed; nil for restic, whose forget does it.
@@ -154,10 +174,10 @@ func (r Repo) Compact() []string {
 	return nil
 }
 
-// Snapshots lists the snapshots marked with Tag as JSON: for restic an array of snapshots, for borg an object
-// whose field archives holds them.
+// Snapshots lists the snapshots of every host marked with Tag as JSON: for restic an array of snapshots, for borg an
+// object whose field archives holds them, each with the host the format adds.
 func (r Repo) Snapshots() []string {
-	return r.run([]string{"snapshots", "--json", "--tag", Tag}, []string{"list", "--json", "--glob-archives", Tag + "-*"})
+	return r.run([]string{"snapshots", "--json", "--tag", Tag}, []string{"list", "--json", "--format", "{hostname}", "--glob-archives", Tag + "-*"})
 }
 
 // Check checks the repository. restic reads percent of the data and verifies it. borg cannot read a share: it
@@ -193,8 +213,9 @@ func (r Repo) Extract(snapshot, folder string, paths ...string) []string {
 	return append(argv, snapshot)
 }
 
-// ExportTar writes the snapshot, or only the absolute folder path in it, as a tar archive to standard output.
-func (r Repo) ExportTar(snapshot, path string) []string {
+// Export writes the snapshot, or only the absolute folder path in it ("/" is all of it), as an archive of the format
+// (FormatTar or FormatZip) to standard output. borg writes only tar, whatever the format asks for (NativeArchive).
+func (r Repo) Export(snapshot, path, format string) []string {
 	if r.Target.Program() == ToolBorg {
 		argv := r.run(nil, []string{"export-tar", "::" + snapshot, "-"})
 		if p := strings.TrimPrefix(path, "/"); p != "" {
@@ -202,7 +223,7 @@ func (r Repo) ExportTar(snapshot, path string) []string {
 		}
 		return argv
 	}
-	return r.run([]string{"dump", "--archive", "tar", snapshot, path}, nil)
+	return r.run([]string{"dump", "--archive", format, snapshot, path}, nil)
 }
 
 // snapshotRef is how a snapshot is named to the tool: the ID of a restic snapshot, the name of a borg archive of the

@@ -34,7 +34,7 @@ func TestBackupAdoptTakesOverBorgByTimerAndUndoGivesItBack(t *testing.T) {
 	}
 	// The retention and the lists of qhost touch only its own archives, so the archives of the old backup stay.
 	service := f.read(t, backuprun.ServicePath)
-	for _, want := range []string{"borg prune --glob-archives '" + backuptarget.Tag + "-*' ", "borg list --json --glob-archives '" + backuptarget.Tag + "-*'"} {
+	for _, want := range []string{" prune --glob-archives \"" + backuptarget.Tag + "-$$h-", "borg list --json --format '{hostname}' --glob-archives '" + backuptarget.Tag + "-*'"} {
 		if !strings.Contains(service, want) {
 			t.Errorf("the service lacks %q:\n%s", want, service)
 		}

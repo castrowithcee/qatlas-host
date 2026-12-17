@@ -2,12 +2,14 @@ package hostservice
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"log/slog"
 	"net"
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -183,7 +185,10 @@ func TestBackupWatchTellsTheNoticeOnlyWhileTheBackupIsOn(t *testing.T) {
 }
 
 // startBackupService starts a host service that reads a backup that is on, whose last run failed.
-func startBackupService(t *testing.T) env {
+func startBackupService(t *testing.T) env { return startBackupServiceAs(t, 4100) }
+
+// startBackupServiceAs is startBackupService with the peer of the user ID uid.
+func startBackupServiceAs(t *testing.T, uid uint32) env {
 	t.Helper()
 	dir := t.TempDir()
 	r := &backupRig{dir: dir, now: time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)}
@@ -196,7 +201,7 @@ func startBackupService(t *testing.T) env {
 		}
 	}
 	cfg := r.config()
-	return startWith(t, func(net.Conn) (uint32, error) { return 4100, nil }, func(c *Config) { c.notifySender = &fakeSender{}; c.Backup = &cfg })
+	return startWith(t, func(net.Conn) (uint32, error) { return uid, nil }, func(c *Config) { c.notifySender = &fakeSender{}; c.Backup = &cfg })
 }
 
 func TestBackupReadAnswersWithTheResultAndTheSnapshots(t *testing.T) {
@@ -245,5 +250,23 @@ func TestBackupViewCarriesTheWeeklyCheckCutToPrintableText(t *testing.T) {
 	c := w.view().Check
 	if c == nil || c.OK || c.FailedStep != "restore" || c.Seconds != 60 || c.FilesChosen != 4 || c.FilesRestored != 3 || c.DataPercent != 5 || c.Error != "bad?[31m" {
 		t.Fatalf("check %+v", c)
+	}
+}
+
+func TestBackupReadForAControlStationHoldsOnlyTheNoticeAndTheResultOfTheLastRun(t *testing.T) {
+	e := startBackupServiceAs(t, stationUID)
+	var res json.RawMessage
+	if err := ask(context.Background(), e.endpoint, testStation, control.HostBackupCommand, nil, &res); err != nil {
+		t.Fatal(err)
+	}
+	var got control.StationBackupResult
+	if err := control.DecodeStrict(res, &got); err != nil {
+		t.Fatalf("%s: %v", res, err)
+	}
+	if !got.Enabled || got.Notice != control.BackupNoticeFailed || got.Last == nil || got.Last.Result != control.StationBackupFailed {
+		t.Fatalf("answer = %s", res)
+	}
+	if strings.Contains(string(res), "disk") || strings.Contains(string(res), "snapshots") {
+		t.Fatalf("answer leaks more than the reduction: %s", res)
 	}
 }

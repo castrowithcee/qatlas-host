@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/netip"
 	"strconv"
 	"time"
 )
@@ -115,6 +116,9 @@ func (r *Runner) Confirm(journalID string, loginStart func() (time.Time, error))
 	if err := r.confirmPort(e); err != nil {
 		return Entry{}, err
 	}
+	if err := r.confirmVPNLogin(e); err != nil {
+		return Entry{}, err
+	}
 	e.ConfirmedAt = r.Now().UTC()
 	if err := r.Journal.Write(e); err != nil {
 		return Entry{}, err
@@ -141,6 +145,30 @@ func (r *Runner) confirmPort(e Entry) error {
 	}
 	if got != want {
 		return fmt.Errorf("%w: this login came in on port %d; only a login on the new port %d shows that it can be reached", ErrNoNewLogin, got, want)
+	}
+	return nil
+}
+
+// confirmVPNLogin refuses to confirm the closing of SSH from a login that did not come through the VPN, because only
+// such a login shows that SSH can still be reached once it is closed to the outside.
+func (r *Runner) confirmVPNLogin(e Entry) error {
+	if e.Action != ActionSSHCloseExternal || len(e.Args) != 1 {
+		return nil
+	}
+	network, err := netip.ParsePrefix(e.Args[0])
+	if err != nil {
+		return fmt.Errorf("the change names no network: %q", e.Args[0])
+	}
+	if r.LoginAddr == nil {
+		return fmt.Errorf("%w: there is no way to find the address of the login", ErrNoNewLogin)
+	}
+	from, err := r.LoginAddr()
+	if err != nil {
+		return fmt.Errorf("%w: %w", ErrNoNewLogin, err)
+	}
+	if !network.Contains(from) {
+		return fmt.Errorf("%w: this login came from %s, which is outside the network of the VPN %s; only a login through the VPN shows that SSH can still be reached after it was closed to the outside",
+			ErrNoNewLogin, from, network)
 	}
 	return nil
 }

@@ -1,6 +1,7 @@
 package stationkeys
 
 import (
+	"cmp"
 	"encoding/base64"
 	"strings"
 	"time"
@@ -15,15 +16,20 @@ const ExpiryLayout = "20060102150405Z"
 
 // Invitation is the line of a single-use key that lets one control station register its permanent key:
 //
-//	restrict,expiry-time="<UTC>",command="/usr/local/bin/qhost control pair <id>" ssh-ed25519 <key> role=read
+//	restrict,expiry-time="<UTC>",command="/usr/local/bin/qhost control pair <id>" ssh-ed25519 <key> role=<role> [escrow=yes]
 //
 // It starts with another option than a station line, so Parse never reads it as a station and the host service
-// never lets its key ask a question. sshd enforces the expiry itself.
+// never lets its key ask a question. sshd enforces the expiry itself. The role must be the one of the account whose
+// key file holds the line; it grants nothing. escrow=yes lets the station name a recipient for the backup keys.
 type Invitation struct {
 	ID      string
 	Expires time.Time
 	// Key is the base64 blob of an ssh-ed25519 public key.
 	Key string
+	// Role is the role of the account; empty means control.StationRoleRead.
+	Role string
+	// KeepKeys lets the station keep the backup keys of this host.
+	KeepKeys bool
 }
 
 // InvitationPrefix is what every invitation line of the id starts with, up to and including the key type.
@@ -33,10 +39,20 @@ func InvitationPrefix(id string, expires time.Time) string {
 }
 
 // Line returns the line of i, without a newline.
-func (i Invitation) Line() string { return InvitationPrefix(i.ID, i.Expires) + i.Key + " role=read" }
+func (i Invitation) Line() string {
+	escrow := ""
+	if i.KeepKeys {
+		escrow = escrowAllowed
+	}
+	return InvitationPrefix(i.ID, i.Expires) + i.Key + " " + commentOf(cmp.Or(i.Role, control.StationRoleRead), escrow)
+}
 
-// ParseInvitation reads one line of exactly the form of Invitation.Line; every other line reports false.
-func ParseInvitation(line string) (Invitation, bool) {
+// RoleComment is the comment that names role at the end of the lines the host writes.
+func RoleComment(role string) string { return "role=" + role }
+
+// ParseInvitation reads one line of exactly the form of Invitation.Line for role; every other line, that of another
+// role included, reports false.
+func ParseInvitation(line, role string) (Invitation, bool) {
 	rest, ok := strings.CutPrefix(line, `restrict,expiry-time="`)
 	if !ok {
 		return Invitation{}, false
@@ -54,10 +70,11 @@ func ParseInvitation(line string) (Invitation, bool) {
 		return Invitation{}, false
 	}
 	key, tail, _ := strings.Cut(rest, " ")
-	if !keyPattern.MatchString(key) || tail != "role=read" {
+	inv := Invitation{ID: id, Expires: expires, Key: key, Role: role, KeepKeys: tail == commentOf(role, escrowAllowed)}
+	if !keyPattern.MatchString(key) || (tail != RoleComment(role) && !inv.KeepKeys) {
 		return Invitation{}, false
 	}
-	return Invitation{ID: id, Expires: expires, Key: key}, true
+	return inv, true
 }
 
 // maxBlob bounds the base64 blob of a key a station registers; an ssh-ed25519 key has 68 characters.

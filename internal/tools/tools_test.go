@@ -119,3 +119,32 @@ func TestSourceCommitRefusesForceArgument(t *testing.T) {
 		t.Error("force accepted")
 	}
 }
+
+// Only a person removes a stack: the schema must refuse what the service needs to do it, so MCP cannot ask for it.
+func TestStackRemoveRefusesTheConfirmation(t *testing.T) {
+	e, ok := Lookup("stack.remove")
+	if !ok {
+		t.Fatal("stack.remove is not in the table")
+	}
+	for _, bad := range []string{`{"stack":"demo","confirm":"demo"}`, `{"stack":"demo","fingerprint":"x"}`} {
+		if err := jsonschema.ValidateJSON(e.Schema, []byte(bad)); err == nil {
+			t.Errorf("%s accepted", bad)
+		}
+	}
+}
+
+// The history of the container metrics is readable over MCP, in the scope of its stack.
+func TestContainerStatsIsAReadOfTheStack(t *testing.T) {
+	e, ok := Lookup("container.stats")
+	if !ok || e.Class != ClassRead || e.Scope != ScopeStack || e.Description == "" || len(e.CLI) != 1 || e.CLI[0] != "container stats" {
+		t.Fatalf("entry = %+v, %v", e, ok)
+	}
+	if err := jsonschema.ValidateJSON(e.Schema, []byte(`{"stack":"demo","seconds":604800}`)); err != nil {
+		t.Errorf("valid arguments refused: %v", err)
+	}
+	for _, bad := range []string{`{}`, `{"stack":"demo"}`, `{"stack":"demo","seconds":"7d"}`, `{"stack":"demo","seconds":3600,"x":1}`} {
+		if err := jsonschema.ValidateJSON(e.Schema, []byte(bad)); err == nil {
+			t.Errorf("%s accepted", bad)
+		}
+	}
+}

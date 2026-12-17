@@ -58,6 +58,8 @@ type Options struct {
 	HostUsage HostUsage
 	// HostStorage reads the stores of the host service for Settings; nil leaves them out.
 	HostStorage HostStorage
+	// HostProfiles reads the profile source of the host service for the Profiles page; nil leaves it out.
+	HostProfiles HostProfileSource
 	// HostAlerts reads the processes the kernel ended for lack of memory for the Overview; nil leaves them out.
 	HostAlerts HostAlerts
 	// HostsReader reads the coupled hosts for the Control area; nil shows that they cannot be read.
@@ -141,6 +143,8 @@ func Run(opts Options) error {
 	}
 	m.rebootSrc = readRebootNeeded
 	m.alerts.src = readAlertsFrom(opts.HostAlerts)
+	m.alerts.compare, _ = opts.HostAlerts.(ProfileCompare)
+	m.set.profilePage.host = opts.HostProfiles
 	m.bk.reg.src = readBackupRegularFrom(opts.HostBackups)
 	m.bk.reg.foreignSrc = readForeignBackupsSystem
 	if p, ok := opts.Backend.(StackRestorePlanner); ok {
@@ -148,10 +152,12 @@ func Run(opts Options) error {
 	}
 	m.ts.src = readTailscaleSystem
 	m.bk.src = readBackupTargetsSystem
+	m.bk.kept.src = readKeptKeysSystem
 	m.sw.src = readSoftwareSystem
 	m.sw.rt.src = readRoutesSystem(opts.Backend)
 	m.nb.src = readNetbirdSystem
 	m.ts.vpn.src = readVPNSystem
+	m.ts.vpn.dnsSrc = checkNameSystem
 	m.ts.nw.src = readNetShowSystem
 	m.sec.fw.src, m.sec.fw.takeSrc = readFirewallSystem, readTakeoverSystem
 	m.sec.as.src = readAssessSystem

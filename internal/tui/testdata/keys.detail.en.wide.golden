@@ -31,16 +31,16 @@
 ╰───────────────────║                                  stack.                                      ║───────────────────╯
 ╭─ Secrets ─────────║   z          grant               Allows a user to run an action on the       ║───────────────────╮
 │ API_SIGNING_KEY   ║                                  stack.                                      ║                   │
-│ DB_PASSWORD       ║   tab        next field          Moves the focus to the next part of the     ║                   │
-╰───────────────────║                                  screen.                                     ║───────────────────╯
-╭─ Webhooks ────────║   shift+tab  previous field      Moves the focus to the previous part of the ║───────────────────╮
-│ No webhook receive║                                  screen.                                     ║                   │
-╰───────────────────║   M          take versions of …  Takes the versions of another stack over    ║───────────────────╯
-╭─ Grants ──────────║                                  into this one.                              ║───────────────────╮
-│ A grant applies to║                                                                              ║                   │
-│ No grants for this║ Everywhere                                                                   ║                   │
-╰───────────────────║   ?/F9       help                Opens the help with topics and the keys of  ║───────────────────╯
-╭─ Backups ─────────║ 1-17 of 25                                                                   ║───────────────────╮
+│ DB_PASSWORD       ║   X          move check          Shows what moving the stack to another host ║                   │
+╰───────────────────║                                  takes along and what stops it. It only      ║───────────────────╯
+╭─ Webhooks ────────║                                  reads.                                      ║───────────────────╮
+│ No webhook receive║   Q          export              Writes the stack into one new encrypted     ║                   │
+╰───────────────────║                                  file, to move it to another host: asks for  ║───────────────────╯
+╭─ Grants ──────────║                                  the file, checks the stack, shows a         ║───────────────────╮
+│ A grant applies to║                                  passphrase once and asks for its last       ║                   │
+│ No grants for this║                                  group, then asks again. The stack stops     ║                   │
+╰───────────────────║                                  unless you keep it running.                 ║───────────────────╯
+╭─ Backups ─────────║ 1-16 of 30                                                                   ║───────────────────╮
 │ 20261030T140100Z-0║                                                                              ║                   │
 │   10-30 14:01  12.║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │ 20261023T031000Z-4╚══════════════════════════════════════════════════════════════════════════════╝                   │

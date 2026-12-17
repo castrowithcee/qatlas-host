@@ -64,6 +64,9 @@ var entries = []Entry{
 	deployCmd("stack.network.leave", ClassChange, ScopeStack, "End the join of a stack to its network with the reverse proxy and remove the network; it takes effect at the next rollout.", stackArg, "stack network leave"),
 	deployCmd("stack.network.adopt", ClassChange, ScopeStack, "Keep a join the compose files of a stack hold as qhost's file too, so it stays when the lines are removed from the compose file.",
 		object([]string{"stack"}, props{"stack": str(), "service": str()}), "stack network adopt"),
+	deployCmd("stack.remove.plan", ClassRead, ScopeStack, "Show what removing a stack would delete and what would stay; changes nothing.", stackArg),
+	// The schema leaves out confirm and fingerprint, without which the service refuses: only a person removes a stack.
+	deployCmd("stack.remove", ClassChange, ScopeStack, "Remove a stack for good with its data. For a person at the command line or the terminal interface only.", stackArg, "stack remove"),
 	deployCmd("stack.settings.get", ClassRead, ScopeStack, "Read the settings of a stack.", stackArg),
 	deployCmd("stack.settings.set", ClassChange, ScopeStack, "Replace the settings of a stack.",
 		object([]string{"stack", "settings"}, props{"stack": str(), "settings": anyObject()}), "stack settings set"),
@@ -140,6 +143,17 @@ var entries = []Entry{
 	deployCmd("backup.dumps.last", ClassRead, ScopeDeploy, "Read how each stack has its data saved consistently (dump by image, command, short stop or files) and what the last run of the dumps did for it, without dump contents.", none, "backup dumps"),
 	deployCmd("backup.restore.parts", ClassRead, ScopeDeploy, "Read what the restore of a stack from the regular backup puts back: "+
 		"its data folders, its own volumes with their folders and its database containers by kind.", stackArg),
+	deployCmd("stack.export.prepare", ClassChange, ScopeStack, "Stop a stack and dump its databases for an encrypted archive that moves it to another host; only root runs it, through the action stack.export.",
+		object([]string{"stack", "file"}, props{"stack": str(), "file": str(), "keep_running": boolean(), "check_only": boolean()})),
+	deployCmd("stack.export.finish", ClassChange, ScopeStack, "End the export of a stack: remove its dumps and, after a failure, start the stack again; only root runs it.",
+		object([]string{"stack"}, props{"stack": str(), "start": boolean(), "commit": str(), "keep_running": boolean()})),
+	deployCmd("stack.import.check", ClassRead, ScopeStack, "Report what on this host stands against the import of a stack from an archive, as a source of its own or into a source that exists, and whether its images can be had for this architecture; changes nothing.",
+		object([]string{"stack", "folder"}, props{"stack": str(), "folder": str(), "into": str(), "volumes": strList(), "images": strList(), "secret_keys": strList()})),
+	deployCmd("stack.import.commit", ClassChange, ScopeStack, "Commit the folder and the settings of an imported stack into a source that exists, with the stack stopped and a push when the source has a remote; only root runs it, during the import.",
+		object([]string{"stack", "source"}, props{"stack": str(), "source": str(), "versioned": strList(), "sudo_uid": integer()})),
+	deployCmd("stack.import.load", ClassChange, ScopeStack, "Pull the images of an imported stack that never ran and load the dumps that were left for its databases; only root runs it, during the import.",
+		object([]string{"stack"}, props{"stack": str(), "services": strList(), "cancel": boolean()})),
+	deployCmd("stack.import.start", ClassChange, ScopeStack, "Start the first run of an imported stack; only root runs it, during the import.", stackArg),
 	deployCmd("backup.dump.load", ClassChange, ScopeDeploy, "Load the dump a restore of a stack left in the state folder into its database "+
 		"container, which is started first when it does not run; root runs it during the restore.",
 		object([]string{"stack", "service"}, props{"stack": str(), "service": str()})),
@@ -147,6 +161,7 @@ var entries = []Entry{
 		object([]string{"stack", "id", "confirm"}, props{"stack": str(), "id": str(), "confirm": boolean()}), "stack backup restore"),
 	deployCmd("stack.size.get", ClassRead, ScopeStack, "Read the last measured sizes of the data, volumes and images of one stack or all stacks.",
 		object(nil, props{"stack": str()}), "stack size"),
+	deployCmd("stack.move-check", ClassRead, ScopeStack, "Report what the move of a stack to another host takes along, what blocks it and what it warns of; changes nothing.", stackArg, "stack move-check"),
 	deployCmd("stack.size.measure", ClassRead, ScopeStack, "Measure the data, volumes and images of a stack now and keep the result.", stackArg, "stack size"),
 	deployCmd("secret.set", ClassChange, ScopeStack, "Write a secret of a stack.",
 		object([]string{"stack", "key", "value"}, props{"stack": str(), "key": str(), "value": str()}), "stack secret set"),
@@ -193,6 +208,14 @@ var entries = []Entry{
 	deployCmd("container.logs", ClassRead, ScopeDeploy, "Show the output of a container or of a stack.",
 		object(nil, props{"name": str(), "stack": str(), "since": timestamp(), "until": timestamp(), "tail": integer(),
 			"cursor": timestamp()}), "container logs"),
+	deployCmd("container.stats", ClassRead, ScopeStack, "Show the history of memory, CPU and processes of the containers of one stack over a period of 1 hour to 1825 days: peak, p95 (95 of 100 readings are not higher), limit and use (peak in percent of the limit) per container, the counters of the limits and the whole stack. Memory is in bytes without page cache, CPU in percent of one core (100 is one core). The stack adds the containers at each point in time; with hourly values it is an upper bound. oldest tells how far the data reaches.",
+		object([]string{"stack", "seconds"}, props{"stack": str(), "seconds": integer()}), "container stats"),
+	deployCmd("container.limits", ClassRead, ScopeDeploy, "Assess the limits of the running containers of all stacks of this instance from the history of the last 24 hours: a resource (memory, processes, cpu) is near its limit when it stayed at 80 percent of the limit that is set now or more for 10 minutes in a row, or, for processes, when the limit refused one. Answers per container the resources near their limit with peak, limit, percent and the last time, and the resources without a limit (memory and processes only), each with a suggested limit as a line for the compose file, from the history of up to 30 days; a suggestion from less than 24 hours of history is preliminary. Lists only containers with something to report.", none,
+		"doctor"),
+	deployCmd("container.metrics.settings", ClassRead, ScopeDeploy, "Show how long the hourly values of the container metrics are kept; the readings of single minutes are kept for 48 hours.", none,
+		"container metrics-settings show"),
+	deployCmd("container.metrics.set", ClassChange, ScopeDeploy, "Set how long the hourly values of the container metrics are kept, from 7 days to 1825 days. A shorter retention deletes the surplus at once.",
+		object([]string{"hour_seconds"}, props{"hour_seconds": integer()}), "container metrics-settings set"),
 	deployCmd("service.log", ClassRead, ScopeDeploy, "Show the log of the deploy service.",
 		object(nil, props{"source": str(), "since": timestamp(), "level": str(), "tail": integer(), "cursor": str()}), "service log"),
 	deployCmd("log.list", ClassRead, ScopeDeploy, "List the entries of the action log of the deploy service, newest first.",
@@ -248,6 +271,16 @@ var entries = []Entry{
 		"host usage-history-settings set"),
 	hostCmd("usage.history.settings", ClassRead, "Show whether the history of the host load is on and how long each resolution is kept.", none,
 		"host usage-history-settings show"),
+	hostCmd("profile.source", ClassRead, "Show the Git repository profiles are taken from, its last state with each file, its public key and how each layer compares with it.", none,
+		"profile source status", "profile source key"),
+	hostCmd("profile.source.file", ClassRead, "Show a profile of the profile source as the last state has it; a file that does not fit is named without its content.",
+		object([]string{"path"}, props{"path": str(), "commit": str()}), "profile source show"),
+	hostCmd("profile.source.probe", ClassChange, "Show the host key the Git server of an SSH address presents for the profile source.",
+		object([]string{"url"}, props{"url": str(), "allow_changed": boolean()})),
+	hostCmd("profile.source.set", ClassChange, "Set the Git repository profiles are taken from: an SSH address with the confirmed fingerprint of its host key, or a folder on this host.",
+		object([]string{"source"}, props{"source": str(), "fingerprint": str()}), "profile source set"),
+	hostCmd("profile.source.remove", ClassChange, "Remove the profile source with its deploy key and its copy; the profiles of the layers stay.", none, "profile source remove"),
+	hostCmd("profile.source.fetch", ClassChange, "Read the profile source now; nothing it holds has an effect by itself.", none, "profile source fetch"),
 	hostCmd("resource.alerts", ClassRead, "Show the scarce resources that are active now: disk space or inodes of a file system, memory with swap, CPU load, and disks forecast to fill up, each with level, since when, last value and threshold.", none,
 		"host resource-alerts"),
 	hostCmd("resource.alerts.settings", ClassRead, "Show the thresholds and hold times of the resource alerts and the disk forecast.", none,
@@ -261,12 +294,27 @@ var entries = []Entry{
 		object([]string{"token"}, props{"token": str()}), "control redeem"),
 	hostCmd("station.list", ClassRead, "List the control stations that may reach this host over SSH: id, role, fingerprint of the key and time of the latest access in the action log.", none, "control list"),
 	hostCmd("control.hosts", ClassRead, "Show the hosts this host is coupled to as a control station, with the result of the latest query: reachable or not "+
-		"(and why), version, load, and whether alerts, last backup and open updates are available (they are not yet). Needs the purpose area control; "+
+		"(and why), version, load, alerts, the last backup (off, none yet, or the time and result of the last run: ok, failed or incomplete, with a notice when it is too old) the open updates (number, security updates, restart needed, or unsupported) and the targets whose backup key is kept here or open; each reading says whether the host gave it. Needs the purpose area control; "+
 		"refresh asks the hosts now. With the area off it answers that and lists no host. key_swap_open marks a host that does not hold the current key yet.",
 		object(nil, props{"refresh": boolean()}), "control hosts"),
 	hostCmd("control.rekey", ClassChange, "Swap the key of this host as a control station: make a new key, keep it with the older keys a coupled host still holds, "+
 		"and have each coupled host take it in place of the old one. Answers the new fingerprint and, per host, swapped or the reason it stays open.",
 		none, "control rekey"),
+	hostCmd("control.backup-keys", ClassChange, "Show a person in plain text the backup keys this control station keeps of its hosts, also of one that is gone, all or those of one host. "+
+		"The command line refuses an agent.", object(nil, props{"host": str()}), "control backup-keys"),
+	hostCmd("control.group.set", ClassChange, "Put coupled hosts, named as control.hosts names them, into a group of this control station, or out of any group with an empty group. "+
+		"A group only orders the hosts here and grants nothing; it is never sent to a host.",
+		object([]string{"hosts", "group"}, props{"hosts": strList(), "group": str()}), "control group set", "control group clear"),
+	hostCmd("control.group.rename", ClassChange, "Rename a group of the hosts of this control station.",
+		object([]string{"from", "to"}, props{"from": str(), "to": str()}), "control group rename"),
+	hostCmd("control.propose", ClassPropose, "Propose one change to a host this host is coupled to as a control station with the role propose: all updates, the install of a recipe "+
+		"or the restart of a service. Exactly one of updates, recipe and restart_service; host is the name control.hosts answers. Nothing changes there until an administrator of that host applies it.",
+		object([]string{"host"}, props{"host": str(), "updates": boolean(), "recipe": str(), "restart_service": str(), "reason": str()}),
+		"control propose updates", "control propose recipe", "control propose restart-service"),
+	hostCmd("control.proposals", ClassRead, "List the proposals this host sent as a control station to a coupled host, newest first, with their state. Asks that host over SSH each time.",
+		object([]string{"host"}, props{"host": str()}), "control proposals"),
+	hostCmd("control.withdraw", ClassPropose, "Withdraw an open proposal this host sent as a control station to a coupled host.",
+		object([]string{"host", "id"}, props{"host": str(), "id": str()}), "control withdraw"),
 	hostCmd("storage", ClassRead, "Show every store of the host service: its size, its oldest entry and how long it keeps its data.", none, "storage show"),
 	hostCmd("storage.cleanup", ClassChange, "Apply the retention of every store of the host service at once and compact the history database. Deletes only what the retention would delete anyway.", none, "storage clean"),
 	hostCmd("auth.events", ClassRead, "Read the SSH login attempts of the host since a time (RFC 3339, default 24 hours back, at most 31 days): time, user, "+
@@ -285,6 +333,13 @@ var entries = []Entry{
 		"size, new data, failed step and error text) and the snapshots that run listed (short ID, time, size, new data). Read from the files the backup unit leaves; "+
 		"never the repository, a key or a path. Switching it on, off and starting it are the host actions backup.enable, backup.disable and backup.run.",
 		none, "backup status", "backup snapshots"),
+	hostCmd("updates.read", ClassRead, "Count the open updates of the package manager of the host: whether it is supported, how many updates are open, how many of "+
+		"them are security updates, whether a restart is needed and when the package list was refreshed. Counts only, never a package name. "+
+		"The host service keeps a reading for 5 minutes; while a slow reading is in progress it answers updates-busy and the next question has the result.", none),
+	hostCmd("profile.compare", ClassRead, "Compare the wanted state of the assigned profiles with the host: per building block its layer, a status (fits, differs, needs-root, "+
+		"not-read, not-supported-yet), what differs, and the steps that would bring the host to it, each an action of the host with its arguments that a proposal can name. "+
+		"The host service compares every 15 minutes; refresh compares now. Empty without an assigned profile; never changes the host.",
+		object(nil, props{"refresh": boolean()}), "profile compare"),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
 	hostCmd("software.bans", ClassRead, "List the addresses the blocking tools of the recipes block, fail2ban and CrowdSec: tool, jail, address, since and until. "+
@@ -418,6 +473,9 @@ var entries = []Entry{
 	local("host.area.switch", ClassRoot, ScopeHost, "Show or hide a purpose area of the host; nothing is stopped or removed.",
 		object([]string{"area", "on"}, props{"area": str(), "on": boolean()}), "area on", "area off"),
 	local("host.area.show", ClassRead, ScopeHost, "Show which purpose areas of the host are on.", none, "area show"),
+	local("host.profile.show", ClassRead, ScopeHost, "Show the wanted state of the host per building block with the layer it comes from.", none, "profile show"),
+	local("host.profile.apply", ClassRoot, ScopeHost, "Bring the host to the wanted state of its assigned profiles: every planned step, or only those of one building block, each as its own change with journal and undo.",
+		object(nil, props{"block": str()}), "profile apply"),
 	local("host.schedule.show", ClassRead, ScopeHost, "Show the places of the schedule of the host: backup, deployment and updates of the host.",
 		none, "schedule show"),
 	local("host.schedule.set", ClassRoot, ScopeHost, "Change the anchor, gap, weekdays, deployment duration or zone of the schedule of the host; the host window follows the deployment place.",

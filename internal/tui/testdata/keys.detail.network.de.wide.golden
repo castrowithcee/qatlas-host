@@ -33,14 +33,14 @@
 │   1.5.0  Spring re║                                  wieder her.                                 ║                   │
 │     Adds a dark th║   z          freigeben           Erlaubt einem Benutzer, eine Aktion auf dem ║                   │
 │                   ║                                  Stack auszuführen.                          ║                   │
-│     - faster start║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des   ║                   │
-│     - fixes the up║                                  Bildschirms.                                ║                   │
-│   1.4.3  2026-10-2║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des    ║                   │
-│     Fixes a crash ║                                  Bildschirms.                                ║                   │
-│   mehr unter https║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║                   │
-╰───────────────────║                                  Stacks in diesen.                           ║───────────────────╯
-╭─ Geheimnisse ─────║   Netz                                                                       ║───────────────────╮
-│ API_SIGNING_KEY   ║ 1-17 von 27                                                                  ║                   │
+│     - faster start║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen   ║                   │
+│     - fixes the up║                                  anderen Host mitnimmt und was ihn aufhält.  ║                   │
+│   1.4.3  2026-10-2║                                  Das liest nur.                              ║                   │
+│     Fixes a crash ║   Q          Export              Schreibt den Stack in eine neue             ║                   │
+│   mehr unter https║                                  verschlüsselte Datei, um ihn auf einen      ║                   │
+╰───────────────────║                                  anderen Host zu ziehen: fragt nach der      ║───────────────────╯
+╭─ Geheimnisse ─────║                                  Datei, prüft den Stack, zeigt einmal eine   ║───────────────────╮
+│ API_SIGNING_KEY   ║ 1-15 von 32                                                                  ║                   │
 │ DB_PASSWORD       ║                                                                              ║                   │
 ╰───────────────────║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║───────────────────╯
 ╭─ Webhooks ────────╚══════════════════════════════════════════════════════════════════════════════╝───────────────────╮

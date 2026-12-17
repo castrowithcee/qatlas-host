@@ -584,10 +584,10 @@ func (c *collector) containers() Part {
 	p.Data = res
 	var b strings.Builder
 	for _, g := range res.Groups {
-		fmt.Fprintf(&b, "%s %s  engine %s  %s  restarts %d\n", g.Kind, g.Name, orDash(g.Engine), g.State, g.Restarts)
+		fmt.Fprintf(&b, "%s %s  engine %s  %s  restarts %d  by qhost %s\n", g.Kind, g.Name, orDash(g.Engine), g.State, g.Restarts, control.CountText(g.QhostRestarts))
 		for _, ct := range g.Containers {
-			fmt.Fprintf(&b, "  %s  %s  %s (%s)  health %s  up %ds  restarts %d\n", ct.Name, ct.Image, ct.State,
-				ct.EngineState, orDash(ct.Health), ct.UptimeSeconds, ct.Restarts)
+			fmt.Fprintf(&b, "  %s  %s  %s (%s)  health %s  up %ds  restarts %d  by qhost %s\n", ct.Name, ct.Image, ct.State,
+				ct.EngineState, orDash(ct.Health), ct.UptimeSeconds, ct.Restarts, control.CountText(ct.QhostRestarts))
 		}
 	}
 	if len(res.Groups) == 0 {

@@ -89,7 +89,11 @@ func createVPNConfig(config func(privateKey string) []byte) error {
 	if raw, err := base64.StdEncoding.DecodeString(key); err != nil || len(raw) != 32 {
 		return errors.New("wg genkey did not return a private key")
 	}
-	content := string(config(key))
+	return writeNewVPNConfig(config(key))
+}
+
+// writeNewVPNConfig creates the configuration of the interface with the content, root only (0600), never over a file.
+func writeNewVPNConfig(content []byte) error {
 	path := vpnPath(vpnhub.ConfigPath)
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		return err
@@ -106,7 +110,7 @@ func createVPNConfig(config func(privateKey string) []byte) error {
 	f := os.NewFile(uintptr(fd), path)
 	defer f.Close()
 	if err = f.Chmod(0o600); err == nil {
-		_, err = f.WriteString(content)
+		_, err = f.Write(content)
 	}
 	if err == nil {
 		err = f.Sync()

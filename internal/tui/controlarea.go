@@ -15,8 +15,10 @@ import (
 )
 
 // areaControl lists the hosts this host is coupled to as a control station, with the result of the latest query of
-// the host service. It appears only while the purpose area control is on, between Deployment and Platform. It
-// only reads: the host service asks the hosts, a reload here asks them at once, and nothing is changed on them.
+// the host service. It appears only while the purpose area control is on, between Deployment and Platform. The list
+// only reads: the host service asks the hosts, a reload here asks them at once. The view of a host that gave this
+// station the role propose also sends proposals and lists them (see controlproposals.go); nothing changes on that
+// host until an administrator there applies one.
 const areaControl kittui.AreaID = "control"
 
 // HostsReader reads the coupled hosts from the host service; refresh asks the hosts now and waits for their answers.
@@ -51,6 +53,8 @@ type controlState struct {
 	open             bool
 	openID           kittui.ItemID
 	top, total, rows int
+	props            ctlProps
+	grp              ctlGroupWork
 }
 
 // controlHostsMsg carries a read of the hosts.
@@ -79,9 +83,9 @@ func newHostList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, err
 		}}, {Title: textColCtlVersion, Optional: true},
 		{Title: textColCtlCPU, Optional: true, Right: true}, {Title: textColCtlMemory, Optional: true, Right: true},
 		{Title: textColCtlDisk, Optional: true, Right: true}, {Title: textColCtlChecked, Optional: true},
-		{Title: textColCtlAlerts, Optional: true, Right: true}, {Title: textColCtlBackup, Optional: true, Dimmed: true},
-		{Title: textColCtlUpdates, Optional: true, Dimmed: true, Flex: true}},
-		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNoValue}, keys, text)
+		{Title: textColCtlAlerts, Optional: true, Right: true}, {Title: textColCtlBackup, Optional: true, Dimmed: true, Tone: readingTone(text)},
+		{Title: textColCtlUpdates, Optional: true, Dimmed: true, Flex: true, Tone: readingTone(text)}},
+		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNoValue, NoGroup: textCtlNoGroup}, keys, text)
 	if err == nil {
 		l.SetFocused(true)
 	}
@@ -210,6 +214,7 @@ func (m *Model) fillHosts(hosts []control.HostEntry) {
 	}
 	none, na := t.Lookup(textNoValue), t.Lookup(textCtlNotAvail)
 	items := make([]kittui.ListItem, len(hosts))
+	grouped := false
 	for i, id := range uniqueIDs(names) {
 		h := hosts[i]
 		version, cpu, mem, disk := none, none, none, none
@@ -227,12 +232,14 @@ func (m *Model) fillHosts(hosts []control.HostEntry) {
 		if h.KeySwapOpen {
 			swap = t.Lookup(textCtlSwapOpen)
 		}
-		items[i] = kittui.ListItem{ID: id, Cells: []string{kittui.Escape(h.Name), m.controlWord(h), swap, version, cpu, mem, disk, m.controlChecked(h), alerts, na, na}}
+		grouped = grouped || h.Group != ""
+		items[i] = kittui.ListItem{ID: id, Group: h.Group, SearchText: h.Group, Cells: []string{kittui.Escape(h.Name), m.controlWord(h), swap, version, cpu, mem, disk, m.controlChecked(h), alerts, m.backupCell(h), m.updatesCell(h)}}
 		c.byID[id] = h
 	}
 	if err := c.list.SetItems(items); err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 	}
+	c.list.SetGrouped(grouped) // flat while no host has a group
 }
 
 // controlError is the sentence of a failed read.
@@ -304,11 +311,16 @@ func (m *Model) selectedHost() (control.HostEntry, bool) {
 func (m *Model) openHost(id kittui.ItemID) tea.Cmd {
 	if _, ok := m.ctl.byID[id]; ok {
 		m.ctl.open, m.ctl.openID, m.ctl.top = true, id, 0
+		return m.startProposals()
 	}
 	return nil
 }
 
-func (m *Model) closeHost() { m.ctl.open, m.ctl.openID, m.ctl.top = false, "", 0 }
+// closeHost leaves the view; the proposals read for it are dropped, and so is any answer still on its way.
+func (m *Model) closeHost() {
+	m.ctl.open, m.ctl.openID, m.ctl.top = false, "", 0
+	m.ctl.props = ctlProps{gen: m.ctl.props.gen + 1}
+}
 
 // controlBack is Esc: it closes the view of a host, else it leaves the list as in every list.
 func (m *Model) controlBack(msg tea.KeyPressMsg) {
@@ -323,9 +335,9 @@ func (m *Model) controlBack(msg tea.KeyPressMsg) {
 func (m *Model) controlFooter(common, nav []kittui.Hint) []kittui.Hint {
 	if m.ctl.open {
 		back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
-		return append(append([]kittui.Hint{back}, common...), scrollHints()...)
+		return append(append(append([]kittui.Hint{back}, m.controlHints()...), common...), scrollHints()...)
 	}
-	return m.listFooter(m.ctl.list, len(m.ctl.byID), textKeyDetails, common, nav)
+	return m.listFooter(m.ctl.list, len(m.ctl.byID), textKeyDetails, append(m.controlGroupHints(), common...), nav)
 }
 
 // controlScroll moves the open view by a scroll key; it leads to the tab line from the top.

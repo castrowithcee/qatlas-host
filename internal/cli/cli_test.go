@@ -81,7 +81,7 @@ func TestManpage(t *testing.T) {
 }
 
 func TestCommandTree(t *testing.T) {
-	stackCommands := []string{"backup", "cancel", "changelog", "check", "datadir", "deploy", "list", "log", "network", "pause", "pin", "promote", "restart", "resume", "rollback", "runs",
+	stackCommands := []string{"backup", "cancel", "changelog", "check", "datadir", "deploy", "export", "import", "list", "log", "move-check", "network", "pause", "pin", "promote", "remove", "restart", "resume", "rollback", "runs",
 		"secret", "settings", "size", "start", "stop", "unpause", "unpin", "update", "updates"}
 	root, _, _, err := newRoot()
 	if err != nil {
@@ -95,7 +95,7 @@ func TestCommandTree(t *testing.T) {
 		}
 	}
 	slices.Sort(top)
-	want := []string{"agent-guide", "area", "audit", "backup", "container", "control", "credential", "deploy-service", "diagnose", "doctor", "grant", "heavy", "hook", "hook-service", "host", "key", "logs", "manpage", "network", "notify", "profile", "proposal", "repo", "root-helper", "route", "run", "schedule", "security", "service", "setup", "software", "source", "stack", "status", "storage", "tui", "uninstall", "update", "vault", "version", "vpn", "window"}
+	want := []string{"agent-guide", "area", "audit", "backup", "container", "control", "credential", "deploy-service", "diagnose", "doctor", "grant", "heavy", "hook", "hook-service", "host", "key", "logs", "manpage", "mcp", "network", "notify", "profile", "proposal", "repo", "root-helper", "route", "run", "schedule", "security", "service", "setup", "software", "source", "stack", "status", "storage", "tui", "uninstall", "update", "vault", "version", "vpn", "window"}
 	// Cobra adds help and completion itself; they are not part of the qhost surface.
 	var got []string
 	for _, n := range top {

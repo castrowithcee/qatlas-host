@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/netshow"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpndetect"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
@@ -59,6 +60,9 @@ type vpnState struct {
 	gen    int
 	loaded bool
 	st     vpnRead
+	// dnsSrc checks where a DNS name points; nil checks nothing, as in tests. dns is the last check.
+	dnsSrc func(context.Context, string) (netshow.NameCheck, error)
+	dns    vpnDNS
 	// err is the last failed read; the state of the read before stays shown.
 	err error
 }
@@ -127,6 +131,7 @@ func (m *Model) vpnPanel(width int) []string {
 	lines := m.vpnHubPanel(width)
 	if m.ts.vpn.loaded && m.ts.vpn.st.hub != nil {
 		lines = append(append(lines, ""), m.vpnMembersPanel(width)...)
+		lines = append(append(lines, ""), m.vpnMovePanel(width)...)
 	}
 	if found := m.vpnFoundPanel(width); len(found) > 0 {
 		lines = append(append(lines, ""), found...)
@@ -178,7 +183,8 @@ func (m *Model) vpnHints() []kittui.Hint {
 	case st.hub == nil && st.membership != nil:
 		return []kittui.Hint{{Action: actCopy, Label: textKeyVPNCopyAnswer, Priority: 3}}
 	case st.hub == nil:
-		h := []kittui.Hint{{Action: actAdd, Label: textKeyVPNSetup, Priority: 3}, {Action: actVPNJoin, Label: textKeyVPNJoin, Priority: 3}}
+		h := []kittui.Hint{{Action: actAdd, Label: textKeyVPNSetup, Priority: 3}, {Action: actVPNJoin, Label: textKeyVPNJoin, Priority: 3},
+			{Action: actVPNImport, Label: textKeyVPNImport, Priority: 4}}
 		if len(st.takeOverCandidates()) > 0 {
 			h = append(h, kittui.Hint{Action: actVPNTakeOver, Label: textKeyVPNTakeOver, Priority: 3})
 		}
@@ -217,6 +223,9 @@ func (m *Model) vpnAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 			question: t.Lookup(textAskVPNRemove, kittui.Escape(m.ts.vpn.st.hub.DNSName)), final: t.Lookup(textWhatVPNRemove),
 			then: func(bool) tea.Cmd { return m.readVPN() }}, nil)
 		return nil, true
+	}
+	if cmd, ok := m.vpnMoveAction(id); ok {
+		return cmd, true
 	}
 	return m.vpnMemberAction(id)
 }
@@ -270,13 +279,14 @@ func (m *Model) askWithWireGuard(f *settingsForm, setup hostAsk, installQuestion
 		return nil
 	}
 	install := hostAsk{id: hostchange.ActionRecipeInstall, args: []string{recipes.WireGuardRecipeName}, next: &setup,
-		then: func(bool) tea.Cmd { return m.readVPN() }, question: installQuestion}
+		then: func(bool) tea.Cmd { return m.readVPN() }, question: installQuestion, mask: append([][]byte{setup.secret}, setup.mask...)}
 	first, refusal := m.planHost(install)
 	second, refusal2 := m.planHost(setup)
 	if refusal == "" {
 		refusal = refusal2
 	}
 	if refusal != "" {
+		install.wipe()
 		f.problem(refusal, t.Lookup(textFormFix))
 		return nil
 	}

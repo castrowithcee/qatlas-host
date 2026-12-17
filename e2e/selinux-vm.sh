@@ -5,7 +5,9 @@
 # container that SELinux confines, updates both services with the self-update to a second signed test release, checks
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
 # of 'qhost doctor' and a login of a control station over SSH, sets up the firewall for containers under firewalld and
-# requires its table loaded after a restart, and fails on every SELinux denial of the audit log since the first boot.
+# requires its table loaded after a restart, installs fail2ban from EPEL with its recipe and requires a ban in its own
+# nftables table, installs CrowdSec with its recipe and requires a decision in the nftables table of its bouncer, also
+# after a reload of firewalld, and fails on every SELinux denial of the audit log since the first boot.
 # The VM runs the GitHub releases fake of e2e/fakes itself and resolves github.com and api.github.com to it; Docker CE
 # comes from its RHEL repository, as on a real host, with its SELinux support switched on, so that containers run
 # confined (container_t); git comes from the distribution. semanage is not installed by the job: the run shows whether
@@ -14,7 +16,7 @@
 #
 #   e2e/selinux-vm.sh 9|10
 #
-# Needs the internet for the cloud image with its checksum and for Docker CE in the VM, a usable /dev/kvm,
+# Needs the internet for the cloud image with its checksum and for Docker CE, EPEL and CrowdSec in the VM, a usable /dev/kvm,
 # qemu-system-x86_64, qemu-img, genisoimage, go with the module cache filled (go mod download), ssh, scp, ssh-keygen,
 # openssl, curl, sha256sum, python3.
 set -eu
@@ -252,7 +254,8 @@ install_qhost() {
 	printf '%s' "$out" | grep -q '"host_version": *"v0.1.0"' || fail "qhost status does not show the version v0.1.0: $out"
 
 	out=$(vm 'qhost --output json deploy-service setup --confirm --yes 2>&1') || fail "the setup of the deploy service failed: $out"
-	printf '%s' "$out" | grep -q 'semodule --install qhost.cil' || fail "the setup of the deploy service did not install the policy module: $out"
+	# The installer has installed the policy module already, so the setup only finds it.
+	vm 'semodule -l' | grep -qx qhost || fail "the policy module qhost is missing after the setup of the deploy service: $out"
 	printf '%s' "$out" | grep -q '"changed": *true' || fail "the setup of the deploy service reported no change: $out"
 	wait_vm 'the deploy service channel' 30 'ls /run/qhost-deploy | grep -q sock'
 	[ "$(vm systemctl is-active qhost-deploy)" = active ] || fail 'the deploy service is not active'
@@ -267,6 +270,8 @@ self_update() {
 	hpid=$(vm systemctl show -p MainPID --value qhost)
 	dpid=$(vm systemctl show -p MainPID --value qhost-deploy)
 	log 'updating qhost to v0.2.0 with the self-update'
+	# An earlier release made no link for sudo, so the update has to.
+	vm 'rm /usr/bin/qhost' || fail 'the installation made no link /usr/bin/qhost'
 	out=$(vm 'qhost update --yes --confirm 2>&1') || fail "qhost update failed: $out"
 	wait_vm 'the updated services' 60 'systemctl is-active -q qhost && systemctl is-active -q qhost-deploy &&
 		qhost --output json status 2>&1 | grep -q "\"deploy_service\": *\"running\""'
@@ -275,7 +280,8 @@ self_update() {
 	printf '%s' "$out" | grep -q '"host_version": *"v0.2.0"' || fail "the host service does not run v0.2.0: $out"
 	[ "$(vm systemctl show -p MainPID --value qhost)" != "$hpid" ] || fail 'the update did not restart the host service'
 	[ "$(vm systemctl show -p MainPID --value qhost-deploy)" != "$dpid" ] || fail 'the update did not restart the deploy service'
-	log 'both services run v0.2.0 after the self-update'
+	out=$(vm 'sudo qhost status 2>&1') || fail "sudo does not find qhost after the update: $out"
+	log 'both services run v0.2.0 after the self-update, and sudo finds qhost'
 }
 
 # label_type prints the SELinux type of the path $1 in the VM.
@@ -311,10 +317,13 @@ check_labels() {
 	modules=$(vm 'semodule -l 2>&1') || fail "cannot list the policy modules: $modules"
 	printf '%s\n' "$modules" | grep -qx 'qhost' || fail "the policy module qhost is not loaded: $modules"
 	rules=$(vm 'semanage fcontext -l -C 2>&1') || fail "cannot list the local rules: $rules"
-	printf '%s\n' "$rules" | grep -F '/var/lib/qhost-control/\.ssh(/.*)?' | grep -q ssh_home_t ||
-		fail "the rule of the key folder of the control stations is missing: $rules"
+	for a in qhost-control qhost-control-propose; do
+		printf '%s\n' "$rules" | grep -F "/var/lib/$a/\.ssh(/.*)?" | grep -q ssh_home_t ||
+			fail "the rule of the key folder of $a is missing: $rules"
+	done
 	printf '%s\n' "$rules" | grep -F "$stacks(/.*)?" | grep -q container_file_t || fail "the rule of the stack folder is missing: $rules"
-	for p in /var/lib/qhost-control/.ssh /var/lib/qhost-control/.ssh/authorized_keys; do
+	for p in /var/lib/qhost-control/.ssh /var/lib/qhost-control/.ssh/authorized_keys \
+		/var/lib/qhost-control-propose/.ssh /var/lib/qhost-control-propose/.ssh/authorized_keys; do
 		[ "$(label_type "$p")" = ssh_home_t ] || fail "$p is not ssh_home_t: $(vm "ls -Zd $p")"
 	done
 	for p in $stacks $stacks/.git $stacks/web $stacks/web/compose.yaml $stacks/web/data $stacks/web/data/written; do
@@ -339,18 +348,21 @@ if bad or not mode or not any(r["id"].startswith("folders-") for r in mine):
 	log 'qhost doctor shows SELinux enforcing and no SELinux finding'
 }
 
-# check_station_login adds a control station by hand, as long as there is no pairing, and requires that it logs in
-# over SSH as qhost-control and reads the status, so sshd reads its key from the key folder under SELinux.
+# check_station_login adds a control station of each role by hand, as long as there is no pairing, and requires that
+# it logs in over SSH as the account of its role and reads the status, so sshd reads its key from the key folder of
+# the account under SELinux.
 check_station_login() {
-	wait_vm 'the channel of the control stations' 30 'ls /run/qhost-control | grep -q sock'
-	vm 'rm -f /root/station /root/station.pub && ssh-keygen -q -t ed25519 -N "" -C qhost-selinux-vm-station -f /root/station &&
-		printf "restrict,command=\"/usr/local/bin/qhost control serve selinux-vm\" %s\n" "$(cut -d " " -f 1,2 /root/station.pub)" \
-		>>/var/lib/qhost-control/.ssh/authorized_keys' || fail 'cannot add the station'
-	out=$(vm 'printf "{\"v\":1,\"question\":\"status\"}\n" | ssh -i /root/station -o BatchMode=yes -o IdentitiesOnly=yes \
-		-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10 qhost-control@127.0.0.1 2>&1') ||
-		fail "the station cannot log in over SSH: $out"
-	printf '%s' "$out" | tr -d ' \n' | grep -q '"ok":true' || fail "the station does not read the status over SSH: $out"
-	log 'a control station logs in over SSH as qhost-control and reads the status'
+	for a in qhost-control qhost-control-propose; do
+		wait_vm "the channel of $a" 30 "ls /run/$a | grep -q sock"
+		vm "rm -f /root/station /root/station.pub && ssh-keygen -q -t ed25519 -N '' -C qhost-selinux-vm-station -f /root/station &&
+			printf 'restrict,command=\"/usr/local/bin/qhost control serve selinux-vm-${a##*-}\" %s\n' \"\$(cut -d ' ' -f 1,2 /root/station.pub)\" \
+			>>/var/lib/$a/.ssh/authorized_keys" || fail "cannot add the station of $a"
+		out=$(vm "printf '{\"v\":1,\"question\":\"status\"}\n' | ssh -i /root/station -o BatchMode=yes -o IdentitiesOnly=yes \
+			-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10 $a@127.0.0.1 2>&1") ||
+			fail "the station cannot log in over SSH as $a: $out"
+		printf '%s' "$out" | tr -d ' \n' | grep -q '"ok":true' || fail "the station does not read the status over SSH as $a: $out"
+		log "a control station logs in over SSH as $a and reads the status"
+	done
 }
 
 # firewalld_vm installs and starts firewalld, as on a Rocky Linux host, and restarts Docker so that it adds its rules
@@ -359,6 +371,40 @@ firewalld_vm() {
 	log 'installing firewalld in the VM'
 	vm 'dnf -y -q install firewalld && systemctl enable firewalld && systemctl start firewalld && systemctl restart docker' ||
 		fail "cannot set up firewalld in the VM: $(vm 'systemctl status firewalld docker --no-pager 2>&1 | head -n 30' 2>&1)"
+}
+
+# check_fail2ban installs the recipe fail2ban, which sets EPEL up, next to the running firewalld and requires that it bans
+# an address in its own nftables table, without a change to the rules of firewalld.
+check_fail2ban() {
+	log 'installing the recipe fail2ban in the VM'
+	before=$(vm 'firewall-cmd --list-all-zones 2>&1') || fail "cannot read the rules of firewalld: $before"
+	out=$(vm 'qhost --output json software install fail2ban --confirm 2>&1') || fail "software install fail2ban failed: $out"
+	wait_vm 'the jail sshd' 30 'fail2ban-client status sshd'
+	vm 'rpm -q fail2ban-firewalld' >/dev/null 2>&1 && fail 'the recipe fail2ban brought fail2ban-firewalld'
+	vm 'rpm -q fail2ban-selinux' >/dev/null || fail 'fail2ban came without its SELinux policy'
+	[ "$(vm 'ps -o label= -C fail2ban-server' | cut -d: -f3)" = fail2ban_t ] || fail "fail2ban does not run confined: $(vm 'ps -o label=,args= -C fail2ban-server' 2>&1)"
+	vm 'fail2ban-client set sshd banip 192.0.2.77' >/dev/null || fail 'fail2ban cannot ban an address'
+	wait_vm 'the ban in the nftables table of fail2ban' 15 'nft list table inet f2b-table | grep -qF 192.0.2.77'
+	[ "$(vm 'firewall-cmd --list-all-zones 2>&1')" = "$before" ] || fail 'fail2ban changed the rules of firewalld'
+	log 'fail2ban runs confined and bans in its own nftables table next to firewalld'
+}
+
+# check_crowdsec installs the recipe CrowdSec next to the running firewalld and requires that its bouncer blocks an address
+# in its own nftables table, which a reload of firewalld leaves as it is. An empty login for the central API of CrowdSec
+# keeps the package from registering this VM there.
+check_crowdsec() {
+	log 'installing the recipe crowdsec in the VM'
+	vm 'mkdir -p /etc/crowdsec && install -m 600 /dev/null /etc/crowdsec/online_api_credentials.yaml' || fail 'cannot prepare CrowdSec in the VM'
+	out=$(vm 'qhost --output json software install crowdsec --confirm 2>&1') || fail "software install crowdsec failed: $out"
+	for unit in crowdsec crowdsec-firewall-bouncer; do
+		[ "$(vm systemctl is-active $unit)" = active ] || fail "$unit does not run: $(vm "journalctl --no-pager -n 30 -u $unit" 2>&1)"
+	done
+	vm 'cscli decisions add --ip 192.0.2.44 --duration 30m --reason "e2e by hand"' >/dev/null 2>&1 || fail 'cscli cannot add a decision'
+	wait_vm 'the decision in the nftables table of the bouncer' 60 'nft list table ip crowdsec | grep -qwF 192.0.2.44'
+	vm 'firewall-cmd --reload' >/dev/null || fail 'firewalld does not reload'
+	out=$(vm 'nft list table ip crowdsec 2>&1') || fail "the reload of firewalld removed the table of the bouncer: $out"
+	printf '%s' "$out" | grep -qwF 192.0.2.44 || fail "the reload of firewalld emptied the table of the bouncer: $out"
+	log 'CrowdSec and its bouncer run, and the table of the bouncer outlives a reload of firewalld'
 }
 
 # check_firewall_containers sets up the firewall for containers, restarts the VM, and requires that its unit loads the
@@ -443,5 +489,7 @@ self_update
 check_labels
 check_doctor
 check_station_login
+check_fail2ban
+check_crowdsec
 check_firewall_containers
 check_avc

@@ -70,6 +70,8 @@ func (w *vpnWorld) runOther(ctx context.Context, c Command) ([]byte, error) {
 	switch {
 	case c.Builtin && c.Argv[0] == stepVPNMember:
 		return nil, runVPNMemberStep(c)
+	case c.Builtin && c.Argv[0] == stepVPNMove:
+		return runVPNMoveStep(c)
 	case c.Builtin && c.Argv[0] == stepVPNDevice:
 		return runVPNDeviceStep(c)
 	case c.Argv[0] == "systemctl":
@@ -501,5 +503,35 @@ func TestVPNStepRefusesWrongArguments(t *testing.T) {
 		if err := runVPNHubStep(Command{Argv: argv, Builtin: true}); err == nil {
 			t.Errorf("accepted %v", argv)
 		}
+	}
+}
+
+func TestVPNHubIsRefusedWhereFirewalldIsTheFirewall(t *testing.T) {
+	for name, c := range map[string]struct {
+		kind, osRelease string
+		refused         bool
+	}{
+		"firewalld leads":                   {"firewalld", "ID=debian\n", true},
+		"RHEL family without a firewall":    {"none", "ID=rocky\nVERSION_ID=\"9.4\"\n", true},
+		"RHEL family with ufw":              {"ufw", "ID=rocky\nVERSION_ID=\"9.4\"\n", false},
+		"another system without a firewall": {"none", "ID=debian\n", false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			w, r := newVPNFixture(t)
+			w.fw.kind = c.kind
+			files := map[string]string{"etc/os-release": c.osRelease}
+			if c.kind != "ufw" {
+				files["etc/ufw/ufw.conf"] = "ENABLED=no\n"
+			}
+			for p, content := range files {
+				if err := os.WriteFile(w.fw.path(p), []byte(content), 0o600); err != nil {
+					t.Fatal(err)
+				}
+			}
+			_, err := r.Registry.Describe(ActionVPNHubSetup, setupArgs, nil)
+			if refused := err != nil && strings.Contains(err.Error(), "needs ufw"); refused != c.refused {
+				t.Errorf("refused %v, want %v: %v", refused, c.refused, err)
+			}
+		})
 	}
 }

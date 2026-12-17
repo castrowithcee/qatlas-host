@@ -1,6 +1,9 @@
 package backuptarget
 
 import (
+	"os"
+	"os/exec"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -86,7 +89,7 @@ func ops(r Repo) map[string][]string {
 	return map[string][]string{
 		"init": r.Init(), "open": r.Open(), "backup": r.Backup("/run/include", []string{"/srv/scratch"}), "forget": r.Forget(7, 4, 12),
 		"snapshots": r.Snapshots(), "check": r.Check(5), "extract": r.Extract("qhost-1", "/restore", "/etc/hosts"),
-		"export-tar": r.ExportTar("qhost-1", "/srv/stack"),
+		"export-tar": r.Export("qhost-1", "/srv/stack", FormatTar),
 	}
 }
 
@@ -96,7 +99,7 @@ func TestBothToolsOfferTheSameOperationsThroughOneLayer(t *testing.T) {
 		r := Repo{Name: "disk", Target: tg, Dir: "/run/credentials/demo.service/", Cache: "/var/cache/demo"}
 		for op, argv := range ops(r) {
 			word := opWords[op][tool]
-			if !slices.Contains(argv, string(tool)) || !slices.Contains(argv, word) {
+			if !slices.Contains(argv, string(tool)) || !strings.Contains(strings.Join(argv, " "), word) {
 				t.Errorf("%s %s: %q lacks %s", tool, op, argv, word)
 			}
 			if strings.Contains(strings.Join(argv, " "), "secret") {
@@ -114,13 +117,13 @@ func TestEachToolGetsTheArgumentsOfItsOperations(t *testing.T) {
 	restic := Repo{Name: "disk", Target: mustParse(t, "local", "path=/srv/backup"), Dir: "/run/c/", Cache: "/var/cache/demo"}
 	for name, tc := range map[string]struct{ got, want []string }{
 		"borg create": {borg.Backup("/run/include", []string{"/home/*/.cache"})[4:], []string{"borg", "create", "--json", "--exclude-caches",
-			"--patterns-from", "/run/include", "--exclude=sh:/home/*/.cache", "::qhost-{now}"}},
-		"borg prune":       {borg.Forget(7, 4, 12), []string{"borg", "prune", "--glob-archives", "qhost-*", "--keep-daily", "7", "--keep-weekly", "4", "--keep-monthly", "12"}},
+			"--patterns-from", "/run/include", "--exclude=sh:/home/*/.cache", "::qhost-{hostname}-{now}"}},
+		"borg prune":       {borg.Forget(7, 4, 12)[3:], []string{"borg-prune", "7", "4", "12", "borg"}},
 		"borg extract":     {borg.Extract("qhost-1", "/restore", "/etc/hosts"), []string{"env", "--chdir=/restore", "borg", "extract", "::qhost-1", "pp:etc/hosts"}},
-		"borg export-tar":  {borg.ExportTar("qhost-1", "/"), []string{"borg", "export-tar", "::qhost-1", "-"}},
+		"borg export-tar":  {borg.Export("qhost-1", "/", FormatZip), []string{"borg", "export-tar", "::qhost-1", "-"}},
 		"borg read-only":   {Repo{Target: borg.Target, ReadOnly: true}.Check(5), []string{"borg", "--bypass-lock", "check"}},
 		"restic extract":   {restic.Extract("0123abcd", "/restore", "/etc/hosts")[7:], []string{"restore", "--verify", "--target", "/restore", "--include", "/etc/hosts", "0123abcd"}},
-		"restic export":    {restic.ExportTar("0123abcd", "/srv/stack")[7:], []string{"dump", "--archive", "tar", "0123abcd", "/srv/stack"}},
+		"restic export":    {restic.Export("0123abcd", "/srv/stack", FormatTar)[7:], []string{"dump", "--archive", "tar", "0123abcd", "/srv/stack"}},
 		"restic read-only": {Repo{Target: restic.Target, ReadOnly: true}.Check(5)[6:], []string{"--no-lock", "check", "--read-data-subset=5%"}},
 	} {
 		if !slices.Equal(tc.got, tc.want) {
@@ -129,6 +132,54 @@ func TestEachToolGetsTheArgumentsOfItsOperations(t *testing.T) {
 	}
 	if borg.Target.DataPercent(5) != 100 || restic.Target.DataPercent(5) != 5 {
 		t.Error("the share of the data a check reads is wrong")
+	}
+}
+
+func TestResticForgetsOnlyTheSnapshotsOfThisHost(t *testing.T) {
+	own, err := os.Hostname()
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "restic"), []byte("#!/bin/sh\necho \"$*\"\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	argv := Repo{Name: "disk", Target: mustParse(t, "local", "path=/srv/backup"), Dir: "/run/c/"}.Forget(7, 4, 12)
+	cmd := exec.Command(argv[0], argv[1:]...)
+	cmd.Env = append(os.Environ(), "PATH="+dir+":"+os.Getenv("PATH"))
+	out, err := cmd.CombinedOutput()
+	if want := " --keep-monthly 12 --host " + own + "\n"; err != nil || !strings.HasSuffix(string(out), want) {
+		t.Errorf("%v: %q lacks %q", err, out, want)
+	}
+}
+
+func TestBorgPrunesOnlyTheArchivesOfThisHostAndNamesItInItsOldOnes(t *testing.T) {
+	own, err := os.Hostname()
+	if err != nil {
+		t.Fatal(err)
+	}
+	own, _, _ = strings.Cut(own, ".")
+	dir := t.TempDir()
+	script := `#!/bin/sh
+echo "$*" >> "$FAKE/calls"
+if [ "$1" = list ]; then echo "` + own + ` qhost-2030-01-02T03:04:05"; echo "other-host qhost-2030-01-03T03:04:05"; fi
+`
+	if err := os.WriteFile(filepath.Join(dir, "borg"), []byte(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	argv := Repo{Name: "disk", Target: mustParse(t, "local", "path=/srv/backup", "tool=borg"), Dir: "/run/c/"}.Forget(7, 4, 12)
+	cmd := exec.Command(argv[0], argv[1:]...)
+	cmd.Env = append(os.Environ(), "FAKE="+dir, "PATH="+dir+":"+os.Getenv("PATH"))
+	if out, err := cmd.CombinedOutput(); err != nil {
+		t.Fatalf("%v: %s", err, out)
+	}
+	calls, _ := os.ReadFile(filepath.Join(dir, "calls"))
+	date := "[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T*"
+	want := "list --glob-archives qhost-" + date + " --format {hostname} {archive}{NL}\n" +
+		"rename ::qhost-2030-01-02T03:04:05 qhost-" + own + "-2030-01-02T03:04:05\n" +
+		"prune --glob-archives qhost-" + own + "-" + date + " --keep-daily 7 --keep-weekly 4 --keep-monthly 12\n"
+	if string(calls) != want {
+		t.Errorf("calls:\n%s\nwant:\n%s", calls, want)
 	}
 }
 

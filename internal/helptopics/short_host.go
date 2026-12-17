@@ -10,6 +10,7 @@ const proposalsShort = `A proposal asks for a change of the setup or of the host
 - The fingerprint identifies exactly the content; approval is accepted only for the content you saw.
 - The kind source-changes names a stack folder, commit or discard, and its files as paths; the service binds it to the head and a hash of each file, and an approval after a change is refused with proposal-changed. Only root sees the diff.
 - The kind command (shell commands) is off until root turns it on with sudo qhost proposal commands enable, and nothing checks or undoes it.
+- A control station of the role propose may submit the kind host-change; its proposals name it as the submitter.
 - At most 20 open proposals per submitter, 64 KiB each; an open proposal expires after 14 days.
 
 Examples:
@@ -74,7 +75,7 @@ The complete text is in the manual: man qhost.`
 
 const deploySetupShort = `qhost runs as two services: the host service as the system user qhost without access to the container engine, and the deploy service, which rolls out the stacks as root confined by a systemd sandbox.
 
-- The installer sets up the host service only; sudo qhost deploy-service setup [--confirm] [--yes] sets up the deploy service and shows what it does first. The terminal interface offers it with G.
+- The installer sets up the host service with its root helper, not the deploy service; sudo qhost deploy-service setup [--confirm] [--yes] sets up the deploy service and shows what it does first. The terminal interface offers it with G.
 - Until then, commands that need the deploy service end with exit code 3 and qhost status shows it as not set up.
 - Each rootless Docker engine gets its own instance: qhost deploy-service setup --rootless <user>.
 - sudo qhost uninstall [--purge] removes both services after showing what it does.

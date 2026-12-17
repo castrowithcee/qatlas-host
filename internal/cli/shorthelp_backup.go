@@ -16,7 +16,7 @@ var backupShortHelp = map[string]string{
 Example:
   qhost backup target list`,
 
-	"backup target": `list reads the targets without sudo for an administrator in the group qhost. add, check, show-key and remove run as root.
+	"backup target": `list reads the targets without sudo for an administrator in the group qhost. add, check, snapshots, show-key, keep-keys and remove run as root.
 
 - Each change first shows the sentence and the exact commands and changes nothing without --confirm (exit code 2).
 - Each run is a journal entry and reaches the action log, never with the key or the access.
@@ -37,6 +37,8 @@ Example:
 - A secret is never an argument: --ssh-key-file names the private key of sftp with auth=key, passwords and S3 keys are asked for at the terminal.
 - It shows a new key once; type its last group to confirm that you saved it, or nothing is set up.
 - It encrypts the key and the access, runs restic init and adds the target to the list.
+- The key is also encrypted for each control station that keeps the backup keys of this host; the sentence names them.
+- --existing uses a repository qhost made before, for example on a lost host: it asks for its key, opens it, creates nothing and lists its snapshots. The regular backup stays as it is.
 
 Example:
   sudo qhost backup target add disk local path=/srv/backup --confirm`,
@@ -48,6 +50,14 @@ Example:
 Example:
   sudo qhost backup target check offsite --confirm`,
 
+	"backup target snapshots": `snapshots opens the repository of a target with its key and lists the snapshots of every host that saves there, newest first.
+
+- It works for every target, also while the regular backup is off. It changes nothing. An agent cannot run it.
+- browse and restore take the IDs it lists.
+
+Example:
+  sudo qhost backup target snapshots offsite --confirm`,
+
 	"backup target show-key": `show-key decrypts the key of the backups of a target and shows it in the field key of the report.
 
 - The journal and the action log record that it was shown, never the key. An agent cannot run it.
@@ -55,9 +65,20 @@ Example:
 Example:
   sudo qhost backup target show-key offsite --confirm`,
 
+	"backup target keep-keys": `keep-keys encrypts the key of every target for every control station that keeps the backup keys of this host, so that only that station reads it.
+
+- Run it once after coupling a station to a host that has targets already; a target set up later is covered by itself.
+- The station fetches the keys and shows them with 'sudo qhost control backup-keys' when this host is lost.
+- A copy for a station that no longer keeps the keys is removed. For a station coupled without keeping them, remove it and invite it again.
+- No key is shown or logged. An agent cannot run it.
+
+Example:
+  sudo qhost backup target keep-keys --confirm`,
+
 	"backup target remove": `remove deletes the encrypted key and access of a target and takes it off the list.
 
 - The repository at the target stays; only the key you saved opens it. It cannot be undone.
+- The copies of the key for control stations go too; a station that fetched the key keeps it.
 
 Example:
   sudo qhost backup target remove offsite --confirm`,
@@ -170,4 +191,44 @@ Examples:
 
 Example:
   sudo qhost backup restore-stack offsite 1a2b3c4d shop --confirm`,
+
+	"backup export": `export writes a snapshot, or a folder of it, as a tar or zip archive file on this host.
+
+- The suffix of the file chooses the format: .tar or .zip. borg writes tar only; qhost makes the zip from its stream (hard links become symbolic links, zip keeps no owners).
+- The file is new: mode 0600, owned by the user behind sudo, put under its name only when complete. An existing file is never overwritten and no link is followed.
+- The archive holds the secrets of the host in plain (keys, passwords, tokens). Keep it private and delete it when it is no longer needed.
+- Without --confirm nothing happens (exit code 2). An agent cannot run it.
+
+Examples:
+  sudo qhost backup export offsite 1a2b3c4d /srv/exports/host.tar --confirm
+  sudo qhost backup export offsite 1a2b3c4d /srv/exports/app.zip --path /srv/app --confirm`,
+
+	"backup archive": `archive checks an archive file (tar or zip) and lists what it holds, without unpacking it.
+
+- It shows path, kind, size, mode and owner of each entry, and refuses what an import would refuse: a name with .., a device, a pipe, a compressed archive, too many entries or more data than fits on the disk.
+- With paths, it also says which of them the archive does not hold.
+- It needs no root, only the right to read the file.
+
+Example:
+  qhost backup archive /srv/exports/host.tar /etc/hosts`,
+
+	"backup import": `import brings files and folders of an archive file (tar or zip) back, to their old place or into a folder.
+
+- Look at the archive with 'qhost backup archive' first; name the paths as it lists them. With --to <folder> each lands below it with its full path; the path / takes the whole archive into the folder.
+- The archive is not trusted: it is checked, then unpacked into a private folder (0700, root), where nothing may lie outside it. setuid and setgid bits are dropped. Only then is it copied over what exists.
+- A tar archive keeps owner and mode; a zip archive has no owners, so its files belong to root.
+- The sentence names every path that is overwritten; without --confirm nothing happens (exit code 2). Overwritten files are not kept. An agent cannot run it.
+
+Examples:
+  sudo qhost backup import /srv/exports/host.tar /etc/hosts --confirm
+  sudo qhost backup import /srv/exports/host.zip / --to /srv/restored --confirm`,
+
+	"backup import-stack": `import-stack brings a stack of the system engine back from an archive file (tar or zip).
+
+- It works like restore-stack: the deploy service names the folders, volumes and databases, the archive is checked and unpacked into a private folder first, and only then does the stack stop and get its data and dumps back.
+- The archive must hold those paths with their full paths, as an export of a whole snapshot does.
+- If a step after the stop fails, the stack stays stopped. The replaced data is not kept. An agent cannot run it.
+
+Example:
+  sudo qhost backup import-stack /srv/exports/host.tar shop --confirm`,
 }

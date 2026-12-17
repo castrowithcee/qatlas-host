@@ -36,7 +36,9 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 			"amount to keys only and no login as root. It also shows the ports SSH listens on, whether they differ from\n" +
 			"port 22, whether qhost leads the firewall (ufw), the port this SSH login came in on (0 when unknown), and a free port between 10000 and 32767 to move SSH to, chosen at random and no well-known port.\n" +
 			"A change of ssh.port that waits for its confirmation shows with its journal id and new port (port_trial_id,\n" +
-			"port_trial; empty and 0 when none waits).\n" +
+			"port_trial; empty and 0 when none waits). ssh_external says who can reach SSH from the network: everyone, vpn (qhost closed it to\n" +
+			"the network of the VPN, named in vpn_network) or empty when unknown or the host has no VPN; ssh_close_id is the change of\n" +
+			"ssh.close-external that waits for its confirmation.\n" +
 			"Reading them needs root. It changes nothing; the actions ssh.harden, ssh.port and ssh.port-finish of\n" +
 			"'qhost host apply' change them (see 'qhost help host-admin').",
 		Args: cobra.NoArgs,
@@ -55,6 +57,7 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 			suggested, _ := suggestSSHPort()
 			loginPort, _ := callerLoginPort()
 			trialID, trial := sshPortTrial()
+			external, network := sshExternalState(c.Context())
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
 				{Name: "password_authentication", Value: e.PasswordAuthentication},
 				{Name: "kbd_interactive_authentication", Value: e.KbdInteractiveAuthentication},
@@ -68,9 +71,31 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 				{Name: "login_port", Value: loginPort},
 				{Name: "port_trial_id", Value: trialID},
 				{Name: "port_trial", Value: trial},
+				{Name: "ssh_external", Value: string(external)},
+				{Name: "vpn_network", Value: network},
+				{Name: "ssh_close_id", Value: sshCloseTrialID()},
 			}})
 		},
 	}
+}
+
+// sshExternalState is who can reach SSH from the network and the network of the VPN of this host, as ssh.close-external sees them.
+var sshExternalState = func(ctx context.Context) (hostchange.SSHExternal, string) {
+	return hostchange.DefaultVPNHost().SSHExternalState(ctx)
+}
+
+// sshCloseTrialID is the journal id of the closing of SSH that waits for its confirmation, empty when none waits.
+func sshCloseTrialID() string {
+	j, err := changeEnv.openJournal()
+	if err != nil {
+		return ""
+	}
+	entries, err := j.List()
+	if err != nil {
+		return ""
+	}
+	e, _ := hostchange.SSHCloseTrial(entries)
+	return e.ID
 }
 
 // sshPortTrial is the change of ssh.port in the journal that waits for its confirmation: its journal id and new port,

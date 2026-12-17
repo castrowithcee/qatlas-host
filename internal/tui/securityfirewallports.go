@@ -64,6 +64,9 @@ func (m *Model) firewallHints() []kittui.Hint {
 	if m.sec.page != secFirewall {
 		return nil
 	}
+	if m.bansShown() {
+		return m.bansHints()
+	}
 	var hints []kittui.Hint
 	if m.takeoverOffered() {
 		hints = append(hints, kittui.Hint{Action: actAdd, Label: textKeyFwTakeover, Priority: 3})
@@ -94,6 +97,9 @@ func (m *Model) firewallBarActions() []kittui.BarAction {
 
 // firewallAction is the action of a key on the Firewall page; nil for a key that is none there.
 func (m *Model) firewallAction(id kittui.ActionID) func() tea.Cmd {
+	if m.bansShown() {
+		return m.bansAction(id)
+	}
 	if id == actAdd && m.takeoverOffered() {
 		return m.askTakeoverSetup
 	}
@@ -178,8 +184,8 @@ func (m *Model) submitFirewall(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		}
 	case formFwReason:
 		return m.submitFirewallReason(f, v)
-	case formStackPort:
-		return m.submitStackPort(f, v)
+	case formStackPort, formStackExport, formStackExportKey, formStackImport:
+		return m.submitStackFileForm(f, v)
 	default:
 		port, proto, _ := strings.Cut(string(v[fieldFwClose].Choice), "/")
 		a = hostAsk{id: hostchange.ActionFirewallClose, args: []string{port, proto}, danger: true, question: t.Lookup(textAskFwClose, port, proto, string(m.sec.fw.rep.Kind))}

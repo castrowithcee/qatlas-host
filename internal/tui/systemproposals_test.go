@@ -491,3 +491,20 @@ func TestGoldenStartNoticeOfBothKinds(t *testing.T) {
 		}
 	}
 }
+
+func TestProposalOfAControlStationNamesTheStationInsteadOfTheAccount(t *testing.T) {
+	for lang, want := range map[i18n.Lang]string{i18n.English: "Proposal h-0002 from control station camp", i18n.German: "Vorschlag h-0002 von Leitstelle camp"} {
+		m, _ := systemModel(t, lang, wideWidth, 40)
+		h := demoHostProposals(t)
+		h.list[1].Station = "camp"
+		toProposalsPage(t, m, h)
+		if screen := flat(m.render()); !strings.Contains(screen, "camp") {
+			t.Errorf("the list lacks the station:\n%s", screen)
+		}
+		send(m, "down", "enter")
+		screen := flat(m.render())
+		if !strings.Contains(screen, want) || strings.Contains(screen, "(1000)") {
+			t.Errorf("the view lacks %q or shows the account:\n%s", want, screen)
+		}
+	}
+}

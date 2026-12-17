@@ -14,23 +14,23 @@
   Changelog                                                                                                             
     APP_VERSION  1.4.2 -> 1.5.0                                                                                         
       source example/app                                                                                                
-      1.5.0  Spring release  2026-10-29                                                                                 
-        Adds a dark theme.                                                                                              
-                    ╔═ Actions ════════════════════════════════════════════════════════════════════╗                    
-        - faster sta║ / search…                                                                    ║                    
-        - fixes the ║                                                                              ║                    
-      1.4.3  2026-10║ This screen                                                                  ║                    
-        Fixes a cras║ > y       yes, do it  Confirms the question.                                 ║                    
-      more at https:║   n/esc   cancel      Declines the question.                                 ║                    
+      1.5.0  Spring ╔═ Actions ════════════════════════════════════════════════════════════════════╗                    
+        Adds a dark ║ / search…                                                                    ║                    
                     ║                                                                              ║                    
+        - faster sta║ This screen                                                                  ║                    
+        - fixes the ║ > y       yes, do it       Confirms the question.                            ║                    
+      1.4.3  2026-10║   n/esc   cancel           Declines the question.                            ║                    
+        Fixes a cras║   enter   open or confirm  Gives the preselected answer of the question.     ║                    
+      more at https:║                                                                              ║                    
                     ║ Everywhere                                                                   ║                    
-                    ║   ?/F9    help        Opens the help with topics and the keys of this        ║                    
-                    ║                       screen.                                                ║                    
-                    ║   ctrl+c  quit        Ends the program at once, without asking.              ║                    
+                    ║   ?/F9    help             Opens the help with topics and the keys of this   ║                    
+                    ║                            screen.                                           ║                    
+                    ║   ctrl+c  quit             Ends the program at once, without asking.         ║                    
+                    ║   k/F4    actions          Lists every action of this screen with its key    ║                    
+                    ║                            and a sentence on what it does.                   ║                    
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

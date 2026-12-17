@@ -81,7 +81,8 @@ func (m *Model) submitVPNDevice(f *settingsForm, v map[kittui.FieldID]kittui.For
 		args, question = append(args, key), t.Lookup(textAskVPNDeviceOwn, kittui.Escape(name))
 	}
 	ask := hostAsk{id: hostchange.ActionVPNDeviceAdd, args: args, question: question, capture: &bytes.Buffer{},
-		then: func(bool) tea.Cmd { return m.readVPN() }}
+		shown: func(out []byte) bool { return m.showDevice(name, out) },
+		then:  func(bool) tea.Cmd { return m.readVPN() }}
 	if internet {
 		ask.note = t.Lookup(textNoteVPNDeviceNet)
 	}
@@ -96,7 +97,7 @@ func (m *Model) submitVPNDevice(f *settingsForm, v map[kittui.FieldID]kittui.For
 func (m *Model) captured(a hostAsk, plain func([]byte, error) tea.Cmd) func([]byte, error) tea.Cmd {
 	return func(out []byte, err error) tea.Cmd {
 		defer clear(a.capture.Bytes())
-		if report, ok := parseReport(out); !ok || report.Result != hostchange.ResultApplied || !m.showDevice(a.args[0], a.capture.Bytes()) {
+		if report, ok := parseReport(out); !ok || report.Result != hostchange.ResultApplied || a.shown == nil || !a.shown(a.capture.Bytes()) {
 			return plain(out, err)
 		}
 		return tea.Batch(m.loadSystem(true), m.afterHostChange(), a.then(true))

@@ -22,14 +22,20 @@ func TestHostSSHShowsTheEffectiveValues(t *testing.T) {
 	for _, e := range []hostchange.Entry{
 		{ID: "20300102T020000.000000Z-aaaaaa", Action: hostchange.ActionSSHPort, Args: []string{"21111"}, Result: hostchange.ResultApplied, RevertAt: at, ConfirmedAt: at},
 		{ID: "20300102T021000.000000Z-bbbbbb", Action: hostchange.ActionSSHPort, Args: []string{"23456"}, Result: hostchange.ResultApplied, RevertAt: at},
+		{ID: "20300102T022500.000000Z-dddddd", Action: hostchange.ActionSSHCloseExternal, Args: []string{"192.0.2.0/24"}, Result: hostchange.ResultApplied, RevertAt: at},
 		{ID: "20300102T022000.000000Z-cccccc", Action: "user.add-key", Args: []string{"demo-user"}, Result: hostchange.ResultApplied, RevertAt: at},
 	} {
 		if err := j.Write(e); err != nil {
 			t.Fatal(err)
 		}
 	}
-	old, oldSuggest, oldUFW := sshEffective, suggestSSHPort, sshUFWLeads
-	t.Cleanup(func() { sshEffective, suggestSSHPort, sshUFWLeads = old, oldSuggest, oldUFW })
+	old, oldSuggest, oldUFW, oldExternal := sshEffective, suggestSSHPort, sshUFWLeads, sshExternalState
+	t.Cleanup(func() {
+		sshEffective, suggestSSHPort, sshUFWLeads, sshExternalState = old, oldSuggest, oldUFW, oldExternal
+	})
+	sshExternalState = func(context.Context) (hostchange.SSHExternal, string) {
+		return hostchange.SSHExternalVPN, "192.0.2.0/24"
+	}
 	sshUFWLeads = func(context.Context) bool { return true }
 	sshEffective = func(context.Context) (hostadmin.SSHEffective, error) {
 		return hostadmin.SSHEffective{PasswordAuthentication: "no", KbdInteractiveAuthentication: "no",
@@ -39,7 +45,8 @@ func TestHostSSHShowsTheEffectiveValues(t *testing.T) {
 	code, out, errOut := run(t, "host", "ssh", "--output", "json")
 	compact := strings.ReplaceAll(out, " ", "")
 	for _, want := range []string{`"hardened":true`, `"ports":["22","23456"]`, `"port_changed":true`, `"suggested_port":17171`, `"ufw_leads":true`, `"login_port":0`,
-		`"port_trial_id":"20300102T021000.000000Z-bbbbbb"`, `"port_trial":23456`} {
+		`"port_trial_id":"20300102T021000.000000Z-bbbbbb"`, `"port_trial":23456`,
+		`"ssh_external":"vpn"`, `"vpn_network":"192.0.2.0/24"`, `"ssh_close_id":"20300102T022500.000000Z-dddddd"`} {
 		if code != 0 || errOut != "" || !strings.Contains(compact, want) {
 			t.Fatalf("code %d, stdout %q, stderr %q, want %s", code, out, errOut, want)
 		}

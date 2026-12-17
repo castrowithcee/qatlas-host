@@ -24,7 +24,7 @@
                    ╭───────────────────────────────────────────────────────────────────────────────────────────────────╮
   Immediate events │  [ ] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed            │
                    │  [ ] recovered  [ ] recovery-failed  [ ] update-available  [ ] patch-available  [ ] not-ready     │
-                   │  [ ] ready  [ ] check-failed                                                                      │
+                   │  [ ] ready  [ ] check-failed  [ ] resource-limit-near  [ ] recurring-failure                      │
                    ╰───────────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
                                                                                                                         

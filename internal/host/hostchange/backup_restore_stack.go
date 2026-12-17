@@ -232,25 +232,52 @@ func checkStackFolder(dir string) error {
 	return nil
 }
 
+// stackSource is where the data of a stack restore comes from: a snapshot of a target or an archive file.
+type stackSource struct {
+	// from names it in the sentence, first says how the paths of the stack are brought into the private folder.
+	from  string
+	first func(what string) string
+	// extract is the command that brings the paths into the private folder; check runs at capture and refuses a source
+	// that is gone or lacks a path.
+	extract func(paths []string) Command
+	check   func(paths []string) error
+}
+
 func planBackupRestoreStack(args []string, _ []byte) (Plan, error) {
 	name, t, snapshot, err := restoreSource(ActionBackupRestoreStack, args)
 	if err != nil {
 		return Plan{}, err
 	}
-	if len(args) < 4 || !restoreStack.MatchString(args[2]) {
-		return Plan{}, Argf("%s takes the target, the snapshot, the name of a stack and the parts the deploy service names", ActionBackupRestoreStack)
+	src := stackSource{
+		from: fmt.Sprintf("the snapshot %s of the backup target %s at %s", snapshot, name, t.Repository()),
+		first: func(what string) string {
+			return fmt.Sprintf("The %s first restores %s into the private folder %s and reads them again against the repository, and qhost checks that each is there",
+				t.Program(), what, RestoreStage)
+		},
+		extract: func(paths []string) Command {
+			return Command{Argv: backuptarget.UnitArgv(name, t, "restore", func(r backuptarget.Repo) []string { return r.Extract(snapshot, RestoreStage, paths...) })}
+		},
+		check: func([]string) error { return requireListedTarget(name) },
 	}
-	stack := args[2]
-	p, err := parseStackParts(args[3:])
+	return planStackRestore(ActionBackupRestoreStack, src, args[2:])
+}
+
+// planStackRestore plans the restore of a stack from a source; args are the name of the stack and its parts.
+func planStackRestore(action string, src stackSource, args []string) (Plan, error) {
+	if len(args) < 2 || !restoreStack.MatchString(args[0]) {
+		return Plan{}, Argf("%s takes the source, the name of a stack and the parts the deploy service names", action)
+	}
+	stack, want := args[0], args[1:]
+	p, err := parseStackParts(want)
 	if err != nil {
 		return Plan{}, err
 	}
 	return Plan{
-		Sentence:      stackRestoreSentence(name, t, snapshot, stack, p),
-		Commands:      restoreStackCommands(name, t, snapshot, stack, p),
+		Sentence:      stackRestoreSentence(src, stack, p),
+		Commands:      restoreStackCommands(src, stack, p),
 		NotReversible: "the data of the stack that is replaced is not kept",
 		Capture: func(ctx context.Context) (json.RawMessage, error) {
-			if err := requireListedTarget(name); err != nil {
+			if err := src.check(restoredPaths(stack, p)); err != nil {
 				return nil, err
 			}
 			now, err := stackRestore.Parts(ctx, stack)
@@ -258,16 +285,25 @@ func planBackupRestoreStack(args []string, _ []byte) (Plan, error) {
 				return nil, Refusef("the deploy service of the system engine cannot name the parts of the stack %s: %v; "+
 					"only a stack of the system engine can be restored this way, the folders of another with 'qhost backup restore'", stack, err)
 			}
-			want, err := RestoreStackParts(now)
+			have, err := RestoreStackParts(now)
 			if err != nil {
 				return nil, err
 			}
-			if !slices.Equal(want, args[3:]) {
+			if !slices.Equal(have, want) {
 				return nil, Refusef("the folders, volumes or databases of the stack %s are not those shown any more; show the restore again", stack)
 			}
 			return nil, checkStackDests(p.dests())
 		},
 	}, nil
+}
+
+// restoredPaths are the paths a restore of the stack brings out of the source: its places and the files of its dumps.
+func restoredPaths(stack string, p stackParts) []string {
+	paths := p.dests()
+	for _, d := range p.dumps {
+		paths = append(paths, dumpFile(stack, d))
+	}
+	return paths
 }
 
 // checkStackDests refuses a place that is or leads through a link, or is no folder.
@@ -283,9 +319,9 @@ func checkStackDests(dests []string) error {
 	return nil
 }
 
-func stackRestoreSentence(name string, t backuptarget.Target, snapshot, stack string, p stackParts) string {
+func stackRestoreSentence(src stackSource, stack string, p stackParts) string {
 	var b strings.Builder
-	fmt.Fprintf(&b, "Restore the stack %s from the snapshot %s of the backup target %s at %s. ", stack, snapshot, name, t.Repository())
+	fmt.Fprintf(&b, "Restore the stack %s from %s. ", stack, src.from)
 	what := slices.Clone(p.folders)
 	for _, v := range p.volumes {
 		what = append(what, "the volume "+v+" ("+volumeData(v)+")")
@@ -293,8 +329,7 @@ func stackRestoreSentence(name string, t backuptarget.Target, snapshot, stack st
 	if len(p.dumps) > 0 {
 		what = append(what, "the dumps of its databases")
 	}
-	fmt.Fprintf(&b, "The %s first restores %s into the private folder %s and reads them again against the repository, and qhost checks "+
-		"that each is there. Only then does the deploy service stop the stack", t.Program(), strings.Join(what, ", "), RestoreStage)
+	fmt.Fprintf(&b, "%s. Only then does the deploy service stop the stack", src.first(strings.Join(what, ", ")))
 	if len(p.dests()) > 0 {
 		b.WriteString(", and qhost empties each of these folders and copies the content of the snapshot into it with owner and mode (cp -a); " +
 			"what is in them now is not kept")
@@ -329,15 +364,12 @@ func stackRestoreSentence(name string, t backuptarget.Target, snapshot, stack st
 
 // restoreStackCommands extract and check everything before the stack stops; only then are the places emptied and
 // filled, the dumps loaded and the stack started.
-func restoreStackCommands(name string, t backuptarget.Target, snapshot, stack string, p stackParts) []Command {
-	paths := p.dests()
-	for _, d := range p.dumps {
-		paths = append(paths, dumpFile(stack, d))
-	}
+func restoreStackCommands(src stackSource, stack string, p stackParts) []Command {
+	paths := restoredPaths(stack, p)
 	cmds := []Command{
 		{Argv: []string{"rm", "-rf", "--", RestoreStage}},
 		{Argv: []string{"mkdir", "-p", "-m", "0700", "--", RestoreStage}},
-		{Argv: backuptarget.UnitArgv(name, t, "restore", func(r backuptarget.Repo) []string { return r.Extract(snapshot, RestoreStage, paths...) })},
+		src.extract(paths),
 	}
 	for _, x := range paths {
 		// The tools report success for a path that is not in the snapshot, so each one is looked for.

@@ -14,6 +14,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/vpnhub"
 )
 
@@ -91,11 +92,13 @@ func VPNHubSetupArgs(s vpnhub.Settings) []string {
 // RegisterVPNActions adds the VPN actions, reading the host through h.
 func RegisterVPNActions(r *Registry, h VPNHost) error {
 	for _, d := range []Definition{
-		{ID: ActionVPNHubSetup, Plan: h.planSetup, Inverse: h.inverse}, {ID: ActionVPNHubRemove, Plan: h.planRemove},
+		{ID: ActionVPNHubSetup, Plan: h.planSetup, Inverse: h.inverseGuarded}, {ID: ActionVPNHubRemove, Plan: h.planRemove},
 		{ID: ActionVPNMemberInvite, Plan: h.planInvite, Inverse: h.inverse}, {ID: ActionVPNMemberAdd, Plan: h.planMemberAdd, Inverse: h.inverse},
-		{ID: ActionVPNMemberRemove, Plan: h.planMemberRemove, Inverse: h.inverse}, {ID: ActionVPNJoin, Plan: h.planJoin, Inverse: h.inverse},
+		{ID: ActionVPNMemberRemove, Plan: h.planMemberRemove, Inverse: h.inverse}, {ID: ActionVPNJoin, Plan: h.planJoin, Inverse: h.inverseGuarded},
 		{ID: ActionVPNDeviceAdd, Plan: h.planDeviceAdd, Inverse: h.inverse},
-		{ID: ActionVPNTakeOver, Plan: h.planTakeOver, Inverse: h.inverse},
+		{ID: ActionVPNTakeOver, Plan: h.planTakeOver, Inverse: h.inverseGuarded},
+		{ID: ActionVPNHubExport, WantsSecret: true, Plan: h.planExport},
+		{ID: ActionVPNHubImport, WantsSecret: true, PreviewSecret: previewMoveInput, Plan: h.planImport, Inverse: h.inverseGuarded},
 	} {
 		if err := r.Register(d); err != nil {
 			return err
@@ -119,22 +122,14 @@ func (h VPNHost) planSetup(args []string, _ []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
-	sysctl, err := planFileWriteWith(FileArgs(vpnPath(vpnhub.SysctlPath)), []byte(vpnhub.SysctlContent), captureFile)
-	if err != nil {
-		return Plan{}, err
-	}
 	stateFile, err := planFileWriteWith(FileArgs(h.statePath()), state, captureFile)
 	if err != nil {
 		return Plan{}, err
 	}
-	port := h.Firewall.ufwPortPlan(true, &firewallState{Port: s.Port, Protocol: "udp", Reason: vpnhub.FirewallReason})
-	svc, err := h.serviceUpPart()
+	config := h.configPart([]string{stepVPNHub, "config-write", s.HubAddress().String(), fmt.Sprint(s.Port)}, s.Network)
+	parts, err := h.hubParts(s, config, stateFile, false)
 	if err != nil {
 		return Plan{}, err
-	}
-	parts := []recipePart{
-		{vpnPartConfig, h.configPart([]string{stepVPNHub, "config-write", s.HubAddress().String(), fmt.Sprint(s.Port)}, s.Network)}, {vpnPartSysctl, sysctl}, {vpnPartForward, h.forwardPart()},
-		{vpnPartRoute, h.routePart(s.Network, true)}, {vpnPartPort, port}, {vpnPartService, svc}, {vpnPartState, stateFile},
 	}
 	sentence := fmt.Sprintf("Make this host the hub of your own WireGuard network, reachable as %s. qhost makes the private key of the hub "+
 		"on this host with wg genkey and keeps it only in %s (root only); it is never shown, journaled or logged. It turns on forwarding "+
@@ -145,6 +140,43 @@ func (h VPNHost) planSetup(args []string, _ []byte) (Plan, error) {
 		s.DNSName, vpnhub.ConfigPath, vpnhub.SysctlPath, s.Network, s.Port, vpnhub.FirewallReason, vpnhub.Interface, vpnhub.Unit,
 		vpnhub.StatePath, s.HubAddress().Addr())
 	return composePlan(sentence, nil, parts), nil
+}
+
+// CheckHubFirewall refuses a host that cannot be the hub because firewalld is its firewall: one that firewalld leads, or
+// one of the RHEL family without ufw. It reads what every user may read, so the plan of a hub refuses before WireGuard is
+// installed. Any other host without ufw is refused when the change reads the firewall.
+func (h VPNHost) CheckHubFirewall(ctx context.Context) error {
+	env := h.Firewall.Env
+	if env.FS == nil || hostfirewall.UFWEnabled(ctx, env) {
+		return nil
+	}
+	if rhel, _ := pkgmgr.RHELFacts(env.FS); rhel == "" && !hostfirewall.FirewalldLeads(ctx, env) {
+		return nil
+	}
+	return Refusef("the hub of your own VPN needs ufw as the firewall of its host, and ufw is not on here: a host with firewalld, " +
+		"the firewall of RHEL, Rocky Linux and AlmaLinux, cannot be the hub. Set the hub up on a host with Debian or Ubuntu; this host can join it with qhost vpn join")
+}
+
+// hubParts are the parts of a new hub around the part that makes its configuration with the key and the part that records
+// it: forwarding, the ufw rule inside the network, with internet the one to the outside, the port and the unit.
+func (h VPNHost) hubParts(s vpnhub.Settings, config, state Plan, internet bool) ([]recipePart, error) {
+	if err := h.CheckHubFirewall(context.Background()); err != nil {
+		return nil, err
+	}
+	sysctl, err := planFileWriteWith(FileArgs(vpnPath(vpnhub.SysctlPath)), []byte(vpnhub.SysctlContent), captureFile)
+	if err != nil {
+		return nil, err
+	}
+	svc, err := h.serviceUpPart()
+	if err != nil {
+		return nil, err
+	}
+	port := h.Firewall.ufwPortPlan(true, &firewallState{Port: s.Port, Protocol: "udp", Reason: vpnhub.FirewallReason})
+	parts := []recipePart{{vpnPartConfig, config}, {vpnPartSysctl, sysctl}, {vpnPartForward, h.forwardPart()}, {vpnPartRoute, h.routePart(s.Network, true)}}
+	if internet {
+		parts = append(parts, recipePart{vpnPartInternetRoute, h.ufwRoutePart(s.Network, true, true)})
+	}
+	return append(parts, recipePart{vpnPartPort, port}, recipePart{vpnPartService, svc}, recipePart{vpnPartState, state}), nil
 }
 
 // configPart makes the key and the configuration with the built-in step argv, of a hub or of a member. It refuses
@@ -412,10 +444,10 @@ func (h VPNHost) planRemove(args []string, _ []byte) (Plan, error) {
 	}...)
 	sentence := fmt.Sprintf("Remove the WireGuard hub %s from this host: stop and turn off %s, delete the ufw forwarding rule for %s, %s, "+
 		"and delete %s, %s (with the private key of the hub) and %s. Forwarding of IPv4 stays on, since other services may need it. "+
-		"Members can no longer connect, and a new hub makes a new key.",
+		"Members can no longer connect, and a new hub makes a new key. Members whose SSH is open only through the VPN lose their access.",
 		st.Hub.DNSName, vpnhub.Unit, s.Network, port, vpnhub.SysctlPath, vpnhub.ConfigPath, vpnhub.StatePath)
 	extra, more := h.hubRemoveEgress(st, s.Network)
-	return composePlan(sentence+more, nil, slices.Insert(parts, 2, extra...)), nil
+	return composePlan(sentence+more, h.refuseWhileSSHViaVPN, slices.Insert(parts, 2, extra...)), nil
 }
 
 // removePortPart closes the port of the hub, unless a rule opened it before qhost took the hub over; it returns what

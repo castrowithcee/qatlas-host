@@ -23,6 +23,8 @@ This tab lists the notification channels with name, type, events and target. A c
 - A slack, telegram or smtp channel collects all other events. From the first one on it waits 5 minutes, the same for every channel, then sends what came in as one message with a table of subject, state and time (UTC).
 - What settles in those 5 minutes drops out of the table. A container that failed and runs again, or a stack that was not ready and is ready again, is no news after all, and the message only counts how many events were left out. If nothing is left, no message is sent.
 - The events of a run, such as deployed or run failed, always stay in the table.
+- resource-limit-near is collected like the rest: a container stayed at 80% of a limit or more for 10 minutes, or the limit of its processes refused a process. It comes once for each container, resource and limit while the situation lasts, also across a restart of the deploy service, with the peak, the limit and a suggested limit for the compose file. A container without a limit sends nothing.
+- recurring-failure comes when a container failed on at least 3 days of a week at the same time of day. From then on its single failures no longer come one by one on any channel but as a summary every 7 days, until 7 days pass without one. If the restarts do not help (recovery-failed) or the stack stays not ready for 15 minutes, that is still reported. Select it together with container-failed, or these failures stay silent.
 - Immediate events add events this channel gets at once, so you do not wait 5 minutes for them. Collected events are kept in memory only: when the deploy service stops it sends them first.
 
 The secret parts of a channel are hidden and never shown again.

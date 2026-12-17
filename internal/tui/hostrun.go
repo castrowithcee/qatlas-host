@@ -258,6 +258,9 @@ func (m *Model) runHostSecret(req HostRequest, mask [][]byte, after func(out []b
 			wipe()
 			return func() tea.Msg { return hostRanMsg{after: after, err: err} }
 		}
+		if req.Capture != nil {
+			cmd.Stderr = req.Capture
+		}
 		return m.runHostBackground(cmd, append([][]byte{secret}, mask...), after)
 	})
 }

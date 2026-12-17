@@ -199,14 +199,19 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 belongs to root:root with mode 0755; /var/lib/qhost-deploy to root with mode 0700; the user and\n" +
 	"                 group qhost-deploy of earlier setups are gone; the credential store below /var/lib/qhost-deploy\n" +
 	"                 (credentials/, deploy-key* and credentials/*) is private: owner root, mode 0700 for the folder and 0600\n" +
-	"                 for the files, regular files with one name, no link, no other entry\n" +
+	"                 for the files, regular files with one name, no link, no other entry; the service is asked for the\n" +
+	"                 limits of its running containers (without root): a container that stayed at 80 percent of a limit\n" +
+	"                 or more for 10 minutes, or whose process limit refused a process, is a warning with a suggested\n" +
+	"                 limit, and the containers without a memory or process limit are one info line; a service that\n" +
+	"                 does not run or has no history is unchecked, with the reason\n" +
 	"  deploy instances  for each rootless engine set up with 'deploy-service setup --rootless', else one info\n" +
 	"                 finding says so: the template unit equals the one of this release; qhost-deploy@<user> is\n" +
 	"                 active; linger is on; the user has subordinate ids; /run/qhost-deploy-<user> is <user>:qhost\n" +
 	"                 with mode 2750 and /var/lib/qhost-deploy-<user> belongs to the user with mode 0700; the engine\n" +
 	"                 socket accepts a connection (checked as root, nothing is sent); the user is in neither qhost nor\n" +
 	"                 docker; every stored file of the instance that this version refuses is an error of its own; its\n" +
-	"                 credential store is private as that of the system engine, with the user of the instance as owner\n" +
+	"                 credential store is private as that of the system engine, with the user of the instance as owner;\n" +
+	"                 the limits of its containers are checked as for the system engine\n" +
 	"  webhook receiver only when 'hook-service setup' ran, else one info finding says so: the unit equals the\n" +
 	"                 one of this release and is valid; systemd reports it active; the tmpfiles rule and the marker\n" +
 	"                 folders /run/qhost-hook and /run/qhost-hook/<instance> are as the setup makes them;\n" +
@@ -234,12 +239,12 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  owners         an owner or group without an account at /etc/qhost-*, /var/lib/qhost-* and /run/qhost-* is\n" +
 	"                 an error, since the services read them as root and a later account would inherit the number\n" +
 	"  SELinux        only where SELinux is active, else no finding: an info finding shows its mode (enforcing or\n" +
-	"                 permissive); each qhost path that needs an SELinux label, today the folder\n" +
-	"                 /var/lib/qhost-control/.ssh with the keys of the control stations that sshd reads (type\n" +
-	"                 ssh_home_t), has its permanent rule in the local file contexts and carries the type in the whole\n" +
-	"                 folder. Another type is an error under enforcing and a warning under permissive, a missing rule\n" +
-	"                 alone a warning, since a relabel of the file system would take the type away. Where a deploy\n" +
-	"                 service or instance is set up, the policy module qhost is installed as this release has it (an\n" +
+	"                 permissive); each qhost path that needs an SELinux label, today the folders\n" +
+	"                 /var/lib/qhost-control/.ssh and /var/lib/qhost-control-propose/.ssh with the keys of the\n" +
+	"                 control stations that sshd reads (type ssh_home_t), has its permanent rule in the local file\n" +
+	"                 contexts and carries the type in the whole folder. Another type is an error under enforcing and a\n" +
+	"                 warning under permissive, a missing rule alone a warning, since a relabel of the file system\n" +
+	"                 would take the type away. Where a deploy service or instance is set up, the policy module qhost is installed as this release has it (an\n" +
 	"                 error under enforcing, a warning under permissive; unchecked without root)\n" +
 	"  access         a warning for each administrator account (in qhost and the admin group) that may run every command as root\n" +
 	"                 with sudo without a password or is in the group docker; a rule without a password for some\n" +
@@ -254,7 +259,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 configuration (until the receiver is set up, which then checks it) and the engine state of each source; a\n" +
 	"                 missing or empty file is none\n" +
 	"  program        /usr/local/bin/qhost exists; the running host and deploy services run its version; no service\n" +
-	"                 runs a program file that was replaced after its start\n\n" +
+	"                 runs a program file that was replaced after its start; on the RHEL family the link /usr/bin/qhost\n" +
+	"                 leads to the program, since sudo does not search /usr/local/bin there (a warning)\n\n" +
 	"A check whose prerequisite has a finding that is not ok is not run and shows as unchecked with the reason.\n\n" +
 	"Without sudo an administrator in the group qhost sees everything that is readable. The action log of the host\n" +
 	"service, the stored state of each deploy service and whether its engine answers are read through a read command\n" +
@@ -298,7 +304,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                   broken hash chain of the action log has no repair\n" +
 	"  transitions      the pending transition, with the code of 'qhost update migrate'; a step only the\n" +
 	"                   deploy service runs at its start by a restart of that service\n" +
-	"  program          a restart of each service that runs a replaced program file\n" +
+	"  program          a restart of each service that runs a replaced program file; the link /usr/bin/qhost if nothing\n" +
+	"                   is there, while something else there has no repair\n" +
 	"  SELinux          'semanage fcontext --add' (or --modify) with the type of the path, which needs the package\n" +
 	"                   policycoreutils-python-utils, then 'restorecon -R' on the folder; the policy module qhost with\n" +
 	"                   'semodule --install' from a copy in a new temporary folder; the mode of SELinux stays\n" +

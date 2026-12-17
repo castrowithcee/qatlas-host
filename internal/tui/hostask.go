@@ -61,12 +61,17 @@ type hostAsk struct {
 	// capture, when set, takes the standard error of the change, which holds the configuration of a device with its
 	// private key. A change that stood shows it through showDevice; the buffer is overwritten when the run is over.
 	capture *bytes.Buffer
+	// shown, with capture, takes what the change that stood wrote to the standard error and says whether it dealt with
+	// it; the result is then not shown in its place.
+	shown func(captured []byte) bool
 	// revertAfter, when set, is the deadline (such as 10m) after which the root helper takes the change back unless a new
 	// login confirms it.
 	revertAfter string
 	// doneBack, when set, is the note of the result of a change with a deadline, given the journal ID, in place of the
 	// standard one.
 	doneBack func(journalID string) string
+	// doneNote, when set, is the note of a result that stood, in place of the standard one.
+	doneNote string
 }
 
 // wipe overwrites the secret of the change and of the changes chained to it.
@@ -241,6 +246,9 @@ func (m *Model) hostResult(r hostReport, a hostAsk) {
 			if a.doneBack != nil {
 				note.Text = a.doneBack(r.JournalID)
 			}
+		}
+		if a.doneNote != "" && !a.undo {
+			note = kittui.DialogLine{Text: a.doneNote, Style: kittui.StyleHint}
 		}
 	case hostchange.ResultRefused:
 		title, note = t.Lookup(textHostRefused, r.Error), kittui.DialogLine{Text: t.Lookup(textHostRefusedNote), Style: kittui.StyleWarn}

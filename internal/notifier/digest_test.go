@@ -56,7 +56,7 @@ func TestSettingsInFormat4LoadWithoutImmediateEvents(t *testing.T) {
 }
 
 func TestEveryOlderSettingsFormatIsRead(t *testing.T) {
-	for schema := 1; schema <= 4; schema++ {
+	for schema := 1; schema <= 6; schema++ {
 		dir := t.TempDir()
 		doc := fmt.Sprintf(`{"schema": %d, "channels": [{"name": "chat", "type": "slack", "events": ["failed", "rollback-failed"]}]}`, schema)
 		if err := os.WriteFile(filepath.Join(dir, "notify.json"), []byte(doc), 0o600); err != nil {

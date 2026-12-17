@@ -90,7 +90,7 @@ func (m *Model) loadDetail(force bool) tea.Cmd {
 			return changelogMsg{stack: stack, gen: gen, res: res, err: err}
 		})
 	}
-	return tea.Batch(append(cmds, m.readMajorNotes(), m.readBackups(), m.readOrigin(), m.readDumps(), m.readSecrets(), m.readHooks(), m.readGrants(), m.readSizes(), m.readNetwork())...)
+	return tea.Batch(append(cmds, m.readMajorNotes(), m.readBackups(), m.readOrigin(), m.readDumps(), m.readSecrets(), m.readHooks(), m.readGrants(), m.readSizes(), m.readNetwork(), m.readStats())...)
 }
 
 func (m *Model) applyChangelog(msg changelogMsg) {
@@ -227,6 +227,7 @@ func (m *Model) detailLines(r stackRow, width int) []string {
 	section(textDetailHooks, func(w int) []string { return m.hookSectionLines(r, w) })
 	section(textDetailGrants, m.grantSectionLines)
 	section(textDetailBackups, m.backupLines)
+	lines = append(lines, m.stackStatsSection(width)...)
 	lines = append(lines, m.sizeSection(width)...)
 	section(textDetailRuns, func(w int) []string { return m.runLines(r.engine, r.name, w) })
 	section(textDetailCapabilities, func(w int) []string { return m.capabilityLines(r.name, w) })
@@ -286,7 +287,7 @@ func (m *Model) summaryLines(r stackRow, width int) []string {
 	if failedVersions != "" {
 		labelWidth = max(labelWidth, lipgloss.Width(failedLabel))
 	}
-	windowLabel := m.windowLabel(r, &labelWidth)
+	windowLabel, recurring := m.windowLabel(r, &labelWidth), m.recurringOf(r.engine, r.name, &labelWidth)
 	row := func(label string, style kittui.TextStyle, value string) string {
 		return "  " + m.styles.Render(kittui.StyleHint, kittui.Pad(label, labelWidth)) + "  " +
 			m.styles.Render(style, m.styles.Truncate(kittui.Escape(value), max(width-labelWidth-4, 1)))
@@ -297,7 +298,9 @@ func (m *Model) summaryLines(r stackRow, width int) []string {
 	}
 	if failure != nil {
 		out = append(out, row(failLabel, kittui.StyleFail, m.failureText(*failure)))
+		out = append(out, m.failureCauseLines(*failure, row)...)
 	}
+	out = append(out, m.recurringLines(recurring, row)...)
 	if repair != nil {
 		style, text := m.repairText(*repair)
 		out = append(out, row(repairLabel, style, text))
@@ -334,30 +337,6 @@ func (m *Model) repairText(r control.RepairInfo) (kittui.TextStyle, string) {
 		return kittui.StyleWarn, t.Lookup(textRepairNext, r.Attempts, r.Max, r.Next.In(m.loc).Format(lastRunLayout))
 	}
 	return kittui.StyleWarn, t.Lookup(textRepairAttempts, r.Attempts, r.Max)
-}
-
-// failureOf is the container failure the status reports for a stack, nil when it reports none.
-func (m *Model) failureOf(engine, stack string) *control.FailureInfo {
-	for i, st := range m.snap.status.Engine.Stacks {
-		if st.Name == stack && inEngine(st.Engine, engine) && primary(m.snap.status.Engine.Stacks, i) {
-			return st.Failure
-		}
-	}
-	return nil
-}
-
-// failureText is the kind, container and start of a failure as one line; the kind falls back to the raw word.
-func (m *Model) failureText(f control.FailureInfo) string {
-	t := m.text
-	kind := f.Kind
-	if id, ok := failureKinds[f.Kind]; ok {
-		kind = t.Lookup(id)
-	}
-	container := f.Container
-	if container == "" {
-		container = t.Lookup(textNoValue)
-	}
-	return t.Lookup(textFailureLine, kind, container, f.Since.In(m.loc).Format(lastRunLayout))
 }
 
 // versionItem is one image version variable of a stack.

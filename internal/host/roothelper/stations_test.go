@@ -22,13 +22,13 @@ type fakeStations struct {
 	removed []string
 }
 
-func (s *fakeStations) Pair(id, key string, now time.Time) error {
-	s.pairs = append(s.pairs, id+" "+key+" "+now.Format(time.RFC3339))
+func (s *fakeStations) Pair(id, key, role, recipient string, now time.Time) error {
+	s.pairs = append(s.pairs, strings.TrimSpace(role+" "+id+" "+key+" "+now.Format(time.RFC3339)+" "+recipient))
 	return s.err
 }
 
-func (s *fakeStations) Rekey(id, key string) error {
-	s.rekeys = append(s.rekeys, id+" "+key)
+func (s *fakeStations) Rekey(id, key, role string) error {
+	s.rekeys = append(s.rekeys, role+" "+id+" "+key)
 	return s.err
 }
 
@@ -65,7 +65,7 @@ func TestStationPairTakesAnIDAndAnEd25519KeyOnly(t *testing.T) {
 	if resp, _ := f.serve(t, pairRequest("office", key)); resp.Error != "" || string(resp.Result) != "{}" {
 		t.Fatalf("answer = %+v", resp)
 	}
-	if want := "office " + key + " " + testNow.Format(time.RFC3339); len(st.pairs) != 1 || st.pairs[0] != want {
+	if want := "read office " + key + " " + testNow.Format(time.RFC3339); len(st.pairs) != 1 || st.pairs[0] != want {
 		t.Fatalf("pairs = %v", st.pairs)
 	}
 	for name, req := range map[string]string{
@@ -132,7 +132,7 @@ func TestStationRekeyTakesAnIDAndAnEd25519KeyOnly(t *testing.T) {
 	if resp, _ := f.serve(t, stationRequest(TaskStationRekey, "office", key)); resp.Error != "" || string(resp.Result) != "{}" {
 		t.Fatalf("answer = %+v", resp)
 	}
-	if len(st.rekeys) != 1 || st.rekeys[0] != "office "+key {
+	if len(st.rekeys) != 1 || st.rekeys[0] != "read office "+key {
 		t.Fatalf("rekeys = %v", st.rekeys)
 	}
 	for name, req := range map[string]string{
@@ -172,5 +172,33 @@ func TestStationRekeyPassesItsRefusalsOnAndFailsWithoutTheKeyFile(t *testing.T) 
 	f.helper.Stations = nil
 	if resp, _ := f.serve(t, stationRequest(TaskStationRekey, "office", key)); resp.Error != CodeFailed {
 		t.Fatalf("without the key file: %+v", resp)
+	}
+}
+
+func TestTheRoleOfAStationTaskIsProposeOrLeftOut(t *testing.T) {
+	f, st, key := stationFixture(t)
+	withRole := func(task, role string) string {
+		return `{"task":"` + task + `","args":{"id":"desk","key":"` + key + `","role":"` + role + `"}}`
+	}
+	for _, task := range []string{TaskStationPair, TaskStationRekey} {
+		if resp, _ := f.serve(t, withRole(task, "propose")); resp.Error != "" {
+			t.Errorf("%s: %+v", task, resp)
+		}
+		for _, role := range []string{"read", "admin", "../x"} {
+			if resp, _ := f.serve(t, withRole(task, role)); resp.Error != CodeInvalidRequest {
+				t.Errorf("%s as %q: %+v", task, role, resp)
+			}
+		}
+	}
+	if len(st.pairs) != 1 || !strings.HasPrefix(st.pairs[0], "propose desk ") || len(st.rekeys) != 1 || st.rekeys[0] != "propose desk "+key {
+		t.Fatalf("pairs %v, rekeys %v", st.pairs, st.rekeys)
+	}
+}
+
+func TestTheClientLeavesTheRoleReadOut(t *testing.T) {
+	for role, want := range map[string]string{"read": `{"id":"desk","key":"K"}`, "propose": `{"id":"desk","key":"K","role":"propose"}`} {
+		if data, err := json.Marshal(newStationArgs("desk", "K", role)); err != nil || string(data) != want {
+			t.Errorf("%s: %s, %v", role, data, err)
+		}
 	}
 }

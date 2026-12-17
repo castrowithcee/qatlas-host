@@ -44,7 +44,7 @@ func TestFirewallPageShowsTheReasonOfAPort(t *testing.T) {
 func TestFirewallOpenFormAsksWithTheReasonAndTheCommand(t *testing.T) {
 	m, f := fwOpenForm(t, i18n.English, fwReasonJSON, seq(keys("n"), typed("8080"), keys("tab", "tab"), typed("demo blog"), keys("f2"))...)
 	s := flat(m.render())
-	for _, w := range []string{"Open port 8080 (tcp) in the firewall (ufw) for everyone? Reason: demo blog", "ufw allow 8080/tcp", "demo blog"} {
+	for _, w := range []string{"Open port 8080 (tcp) in the firewall (ufw) for everyone?", "Reason: demo blog", "ufw allow 8080/tcp", "demo blog"} {
 		if m.modal == nil || !strings.Contains(s, w) {
 			t.Fatalf("question lacks %q:\n%s", w, s)
 		}

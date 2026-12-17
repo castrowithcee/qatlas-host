@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
+   ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                        [ e port reason ]
 ╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────── nftables ─╮
@@ -27,7 +28,6 @@
 ╭─ Ports that can be reached ────────────────────────────────────────────────────────────────────────────────────── 1 ─╮
 │ 22/tcp    0.0.0.0         host: sshd (root)  let through                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

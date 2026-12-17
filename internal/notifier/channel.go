@@ -101,6 +101,7 @@ const (
 	// CauseCancelled is a failed, rolled-back or rollback-failed run that an operator cancelled.
 	CauseCancelled = "cancelled"
 	// CauseOOM is a container-failed whose container was killed for lack of memory shortly before.
+	// A container-failed with a resource at its limit carries the kind of resourcecheck instead.
 	CauseOOM = "oom"
 	// CauseKernel is a reboot-required event whose reason is a newer installed kernel than the running one, with no
 	// package named.
@@ -116,7 +117,7 @@ const (
 
 // AllEvents lists every event in the order settings and answers show them.
 var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRollbackFailed, EventContainerFailed, EventRecovered,
-	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed}
+	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed, EventResourceLimitNear, EventRecurringFailure}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
 var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
@@ -157,7 +158,7 @@ type Channel struct {
 	To       []string `json:"to,omitempty"`
 	ChatID   string   `json:"chat_id,omitempty"`
 	BaseURL  string   `json:"base_url,omitempty"`
-	// SendLogs adds the last log lines of the containers that were not ready to rolled-back and
+	// SendLogs adds the last log lines of the containers that were not ready or failed to container-failed, rolled-back and
 	// rollback-failed. Off unless the operator turns it on: container logs are foreign text and the message
 	// leaves the host.
 	SendLogs bool `json:"send_logs,omitempty"`

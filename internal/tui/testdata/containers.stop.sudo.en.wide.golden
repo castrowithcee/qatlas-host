@@ -3,15 +3,15 @@
    Stacks   Runs  (Containers)  Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  [ S stop ] [ ctrl+r restart ] [ o log ]
-      NAME               STATE       IMAGE                      UPTIME  RESTARTS                                        
-      ──────────────────────────────────────────────────────────────────────────                                        
+      NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QHOST, 7 D                         
+      ─────────────────────────────────────────────────────────────────────────────────────────                         
   ▾ ■ foreign project legacy-blog (2)                                                                                   
-      legacy-blog-db-1   stopped     example.invalid/db:15      -       0                                               
-      legacy-blog-web-1  ok          example.invalid/blog:2     5d1h    0                                               
+      legacy-blog-db-1   stopped     example.invalid/db:15      -       0         -                                     
+      legacy-blog-web-1  ok          example.invalid/blog:2     5d1h    0         -                                     
   ▾ ■ foreign project wiki [conflict: name of a stack, other folder] (1)                                                
-      wiki-app-1         restarting  example.invalid/wiki:1     -       14                                              
+      wiki-app-1         restarting  example.invalid/wiki:1     -       14        -                                     
   ▾ ■ own stack demo-stack (2)                                                                                          
->     demo-stack-app-1   ok          example.invalid/app:1.4.2  3h2m    0                                               
+>     demo-stack-app-1   ok          example.invalid/app:1.4.2  3h2m    0         0                                     
       demo-stack-db-1    unh╔═ stop ═══════════════════════════════════════════════════════╗                            
   ▾ ■ single containers (1) ║ ⚠ Stop container demo-stack-app-1 (own stack demo-stack)?    ║                            
       example-cache      ok ║                                                              ║                            

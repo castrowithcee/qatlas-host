@@ -5,20 +5,20 @@
   Leitstelle einladen                                                           
                                                                                 
 Mit einem Token kann ein anderer Rechner Leitstelle dieses Hosts werden: Er darf
-dann über SSH nur lesende Fragen stellen. Erst nach deiner Bestätigung mit sudo 
-passiert etwas. Das Token wird einmal gezeigt.                                  
+dann über SSH Fragen stellen, so weit es die gewählte Rolle erlaubt. Erst nach  
+deiner Bestätigung mit sudo passiert etwas. Das Token wird einmal gezeigt.      
                                                                                 
-                       ╔═══════════════════════════════════════════════════════╗
-> Kennung              ║ _                                                     ║
-                       ╚═══════════════════════════════════════════════════════╝
-                       Der Name der Leitstelle hier: Kleinbuchstaben, Ziffern   
-                       und Bindestriche, höchstens 32. Leer erzeugt eine.       
-                       ╭───────────────────────────────────────────────────────╮
-  Gültig für           │ 1h                                                    │
-                       ╰───────────────────────────────────────────────────────╯
-                       ╭───────────────────────────────────────────────────────╮
-  Adresse dieses Hosts │ leer                                                  │
-                       ╰───────────────────────────────────────────────────────╯
+                             ╔═════════════════════════════════════════════════╗
+> Kennung                    ║ _                                               ║
+                             ╚═════════════════════════════════════════════════╝
+                             Der Name der Leitstelle hier: Kleinbuchstaben,     
+                             Ziffern und Bindestriche, höchstens 32. Leer       
+                             erzeugt eine.                                      
+                             ╭─────────────────────────────────────────────────╮
+  Rolle                      │ lesen                                         ▾ │
+                             ╰─────────────────────────────────────────────────╯
+  …                                                                             
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen             tab Nächstes Feld

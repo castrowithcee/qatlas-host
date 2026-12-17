@@ -37,9 +37,10 @@ var builtinSteps = map[string]bool{
 	stepFileRename: true, stepFileCopy: true, stepFileRemove: true, stepFileRemoveCopy: true, stepFileRestoreTree: true,
 	stepStationRemove: true, stepStationInvite: true, stepEndProcesses: true, stepFolderACLEdit: true, stepFolderACLRestore: true,
 	stepFolderACLGroup: true, stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true, stepStackSecrets: true, stepStackRelease: true,
-	stepBackupTarget: true, stepBackupCron: true, stepVPNHub: true, stepVPNMember: true, stepVPNDevice: true, stepVPNTakeOver: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
+	stepBackupTarget: true, stepBackupKeys: true, stepBackupCron: true, stepVPNHub: true, stepVPNMove: true, stepVPNMember: true, stepVPNDevice: true, stepVPNTakeOver: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
 	stepRouteApply: true, stepRouteRestore: true,
 	stepStackRestoreStop: true, stepStackRestoreData: true, stepStackDumpLoad: true, stepStackRestoreStart: true,
+	stepBackupExport: true, stepBackupUnpack: true, stepStackExport: true, stepStackImport: true,
 }
 
 // accountLookup resolves the user a built-in step works for.
@@ -54,7 +55,8 @@ func systemAccount(name string) (hostadmin.Account, error) {
 var commandSteps = map[string]func(Command) error{stepStationRemove: runStationStep, stepStationInvite: runStationStep, stepVPNHub: runVPNHubStep, stepVPNMember: runVPNMemberStep,
 	stepStackRestoreStop: runStackRestoreStep, stepStackRestoreData: runStackRestoreStep, stepStackDumpLoad: runStackRestoreStep,
 	stepStackRestoreStart: runStackRestoreStep,
-	stepVPNTakeOver:       runVPNTakeOverStep}
+	stepVPNTakeOver:       runVPNTakeOverStep,
+	stepBackupExport:      runBackupExportStep, stepBackupUnpack: runBackupUnpackStep, stepStackExport: runStackExportStep}
 
 func runBuiltin(c Command, lookup accountLookup) error {
 	switch {

@@ -33,6 +33,9 @@ type sshPortState struct {
 	// trialID and trial are the change of ssh.port that waits for its confirmation and its new port, from the journal.
 	trialID string
 	trial   int
+	// external is who can reach SSH from the network (everyone, vpn or empty), network the network of the VPN of this host
+	// (empty without a VPN) and closeID the closing of SSH that waits for its confirmation.
+	external, network, closeID string
 }
 
 type sshPortStep int

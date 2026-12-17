@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Plattform                 
+  (Rezepte)  Routen                                                                                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Web-Host einrichten                                                                                                   
+                                                                                                                        
+Wähle den Reverse-Proxy und richte ihn ein. Speichern zeigt jeden Schritt und die genauen Befehle, bevor etwas läuft.   
+                                                                                                                        
+                           ╔═══════════════════════════════════════════════════════════════════════════════════════════╗
+> Reverse-Proxy            ║ Traefik                                                                                 ▾ ║
+                           ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+                           Der Proxy leitet jede Domain per HTTPS zu einer deiner Apps. Traefik und Caddy leisten       
+                           dasselbe und brauchen dieselben Ports 80 und 443, deshalb wird nur einer eingerichtet. Seine 
+                           Einstellungen werden danach abgefragt.                                                       
+                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  E-Mail für Let's Encrypt │ leer                                                                                      │
+                           ╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen              tab Nächstes Feld  shift+tab Voriges Feld

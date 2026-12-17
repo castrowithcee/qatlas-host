@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net/netip"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -32,7 +33,7 @@ const codeChangeRefused output.Code = "change-refused"
 var changeEnv = changeEnvironment{
 	registry: hostchange.Default, exec: hostchange.SystemExecutor{},
 	journalDir: hostchange.DefaultJournalDir, now: time.Now, sudoUID: sudoUID, record: recordChange, vault: hostRecipeVault{},
-	unitDir: roothelper.DefaultUnitDir, stampDir: roothelper.DefaultStampDir, loginStart: callerLoginStart, loginPort: callerLoginPort,
+	unitDir: roothelper.DefaultUnitDir, stampDir: roothelper.DefaultStampDir, loginStart: callerLoginStart, loginPort: callerLoginPort, loginAddr: callerLoginAddr,
 }
 
 type changeEnvironment struct {
@@ -56,6 +57,8 @@ type changeEnvironment struct {
 	loginStart func() (time.Time, error)
 	// loginPort tells the port of the host that the login of the caller came in on; nil means it cannot be found.
 	loginPort func() (int, error)
+	// loginAddr tells the address that the login of the caller came from; nil means it cannot be found.
+	loginAddr func() (netip.Addr, error)
 }
 
 // sudoUID is SUDO_UID as control.SudoUIDFromEnv reads it: 0 counts as root itself, so the journal and the
@@ -85,7 +88,7 @@ func (e changeEnvironment) liveRunner(j *hostchange.Journal, w io.Writer) *hostc
 func (e changeEnvironment) runner(j *hostchange.Journal) *hostchange.Runner {
 	return &hostchange.Runner{
 		Registry: e.registry(), Journal: j, Exec: e.exec, Now: e.now, SudoUID: e.sudoUID(), Record: e.record, Vault: e.vault,
-		OrderRevert: e.orders().Add, LoginPort: e.loginPort,
+		OrderRevert: e.orders().Add, LoginPort: e.loginPort, LoginAddr: e.loginAddr,
 	}
 }
 

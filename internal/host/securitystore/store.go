@@ -1,7 +1,7 @@
 // Package securitystore keeps what the security watch of the host service needs between two looks, in its own
 // SQLite database: the origins of logins, the last seen administrators, SSH keys and open ports, the history of the
-// anomalies, and the findings and the daily score of the security assessment, the history with a retention. The host
-// service is its only writer.
+// anomalies and of the bans of the blocking tools, and the findings and the daily score of the security assessment,
+// the history with a retention. The host service is its only writer.
 package securitystore
 
 import (
@@ -24,14 +24,14 @@ import (
 var migrationFiles embed.FS
 
 // schemaVersion is the number of embedded migrations and so the format number of the file.
-const schemaVersion = 2
+const schemaVersion = 3
 
 // File is the database inside the state directory of the host service.
 const File = "security.db"
 
-// Retention is how long the history of the anomalies, the findings that went away and the score are kept. Origins,
-// the last seen state and the open findings are kept as long as they hold, since one that aged out would be reported
-// as new again.
+// Retention is how long the history of the anomalies, the bans that ended, the findings that went away and the score
+// are kept. Origins, the last seen state, the open bans and the open findings are kept as long as they hold, since one
+// that aged out would be reported as new again.
 const Retention = 90 * 24 * time.Hour
 
 // The kinds of an anomaly.
@@ -113,10 +113,10 @@ func (s *Store) Oldest(ctx context.Context) (t time.Time, ok bool, err error) {
 	return time.Unix(ts.Int64, 0).UTC(), true, nil
 }
 
-// Prune deletes the anomalies, the findings that went away and the scores older than Retention at now.
+// Prune deletes the anomalies, the bans and findings that went away and the scores older than Retention at now.
 func (s *Store) Prune(ctx context.Context, now time.Time) error {
 	cut := now.Add(-Retention).Unix()
-	for _, q := range []string{"DELETE FROM anomaly WHERE ts < ?", "DELETE FROM finding WHERE gone_at < ?", "DELETE FROM score WHERE ts < ?"} {
+	for _, q := range []string{"DELETE FROM anomaly WHERE ts < ?", "DELETE FROM finding WHERE gone_at < ?", "DELETE FROM score WHERE ts < ?", "DELETE FROM ban WHERE gone_at < ?"} {
 		if _, err := s.db.ExecContext(ctx, q, cut); err != nil {
 			return err
 		}

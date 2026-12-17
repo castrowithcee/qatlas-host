@@ -49,7 +49,8 @@ func TestAWrittenEventIsReadBackRedactedAndWithoutTheFieldsOfTheDispatcher(t *te
 		Type: notifier.EventRolledBack, Stack: "web", Run: "run-1", Commit: "0123456789abcdef", Error: "pull with " + secret + " failed",
 		Items: []notifier.Item{{Variable: "APP_VERSION", Current: "1.0", Available: "1.1"}}, Kind: "exited", Container: "web-1",
 		Since: since, Time: since.Add(time.Minute), Restarted: true, Attempts: 2, Cause: notifier.CauseObservation,
-		Findings:     []notifier.Finding{{Service: "app", State: "exited", ExitCode: 1, Lines: []string{"token " + secret}}},
+		Findings: []notifier.Finding{{Service: "app", State: "exited", ExitCode: 1, Lines: []string{"token " + secret},
+			Probes: []notifier.Probe{{ExitCode: 1, Output: "refused " + secret}}}},
 		FindingsMore: 3, DuringStack: "db", DuringRun: "run-0", SendLogs: true, Delivered: func(bool) {},
 	}
 	if err := Write(dir, ev, secrets); err != nil {
@@ -66,11 +67,12 @@ func TestAWrittenEventIsReadBackRedactedAndWithoutTheFieldsOfTheDispatcher(t *te
 	want := ev
 	want.SendLogs, want.Delivered = false, nil
 	want.Error = "pull with " + redact.Marker + " failed"
-	want.Findings = []notifier.Finding{{Service: "app", State: "exited", ExitCode: 1, Lines: []string{"token " + redact.Marker}}}
+	want.Findings = []notifier.Finding{{Service: "app", State: "exited", ExitCode: 1, Lines: []string{"token " + redact.Marker},
+		Probes: []notifier.Probe{{ExitCode: 1, Output: "refused " + redact.Marker}}}}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("read back\n%+v\nwant\n%+v", got, want)
 	}
-	if ev.Findings[0].Lines[0] == want.Findings[0].Lines[0] {
+	if ev.Findings[0].Lines[0] == want.Findings[0].Lines[0] || ev.Findings[0].Probes[0].Output == want.Findings[0].Probes[0].Output {
 		t.Fatal("the redaction changed the event of the caller")
 	}
 }
@@ -114,6 +116,63 @@ func TestTheWriterFollowsNoLinkAndRefusesATooLargeEvent(t *testing.T) {
 	}
 	if entries, _ := os.ReadDir(real); len(entries) != 0 {
 		t.Fatalf("the refused events left %v", entries)
+	}
+}
+
+func TestAnEventOfFormat1IsRead(t *testing.T) {
+	ev, err := Decode("event.json", []byte(`{"schema":1,"type":"rolled-back","stack":"web","findings":[{"service":"app","state":"exited",`+
+		`"exit_code":1,"oom_killed":false,"restarts":2,"log_lines":["last line"]}]}`))
+	if err != nil || ev.Stack != "web" || len(ev.Findings) != 1 || ev.Findings[0].Lines[0] != "last line" || ev.Findings[0].Probes != nil {
+		t.Fatalf("event = %+v, %v", ev, err)
+	}
+}
+
+func TestAnEventOfFormat2IsRead(t *testing.T) {
+	ev, err := Decode("event.json", []byte(`{"schema":2,"type":"container-failed","stack":"web","kind":"exited","container":"web-app-1"}`))
+	if err != nil || ev.Type != notifier.EventContainerFailed || ev.Container != "web-app-1" || ev.Limit != nil {
+		t.Fatalf("event = %+v, %v", ev, err)
+	}
+}
+
+func TestAnEventOfFormat3IsRead(t *testing.T) {
+	ev, err := Decode("event.json", []byte(`{"schema":3,"type":"resource-limit-near","stack":"web","container":"web-app-1","resource":"memory","limit":{"peak":9,"limit":10,"percent":90,"suggested":20,"compose":"mem_limit: 20"}}`))
+	if err != nil || ev.Limit == nil || ev.Recurring != nil {
+		t.Fatalf("event = %+v, %v", ev, err)
+	}
+}
+
+func TestARecurringFailureEventKeepsItsFailures(t *testing.T) {
+	dir := t.TempDir()
+	in := notifier.Event{Type: notifier.EventRecurringFailure, Stack: "web", Container: "web-app-1",
+		Recurring: &notifier.RecurringInfo{Usual: "03:00", Summary: true, More: 2, Failures: []notifier.RecurringTime{{At: "2030-01-02 03:00"}, {At: "2030-01-03 14:00", Other: true}}}}
+	if err := Write(dir, in, nil); err != nil {
+		t.Fatal(err)
+	}
+	name, data := readOnly(t, dir)
+	out, err := Decode(name, data)
+	if err != nil || !reflect.DeepEqual(out.Recurring, in.Recurring) || out.Container != in.Container {
+		t.Fatalf("event = %+v, %v", out, err)
+	}
+}
+
+func TestAResourceLimitNearEventKeepsItsResourceAndLimit(t *testing.T) {
+	dir := t.TempDir()
+	in := notifier.Event{Type: notifier.EventResourceLimitNear, Stack: "web", Container: "web-app-1", Resource: "memory",
+		Limit: &notifier.LimitInfo{Peak: 900, Limit: 1000, Percent: 90, Suggested: 2000, Compose: "mem_limit: 2g"}}
+	if err := Write(dir, in, nil); err != nil {
+		t.Fatal(err)
+	}
+	entries, err := os.ReadDir(dir)
+	if err != nil || len(entries) != 1 {
+		t.Fatalf("entries = %v, %v", entries, err)
+	}
+	data, err := os.ReadFile(filepath.Join(dir, entries[0].Name()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := Decode(entries[0].Name(), data)
+	if err != nil || out.Resource != "memory" || out.Limit == nil || *out.Limit != *in.Limit {
+		t.Fatalf("event = %+v, %v", out, err)
 	}
 }
 

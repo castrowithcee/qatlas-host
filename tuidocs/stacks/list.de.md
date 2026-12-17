@@ -8,7 +8,7 @@ Jeder Stack-Ordner ist eine Zeile mit seiner Art (Klon oder lokal) und seinem le
 
 Auf einer Ordnerzeile:
 
-- {new} fügt einen Stack-Ordner hinzu. {enter}, {left} und {right} klappen den Ordner zu und auf.
+- {new} fügt einen Stack-Ordner hinzu, {stackimport} richtet einen Stack aus einem Archiv ein. {enter}, {left} und {right} klappen den Ordner zu und auf.
 - {fetch} ruft das Remote jetzt ab und {edit} öffnet den Deploy-Schlüssel des Ordners. Beides nur bei einem Klon.
 - {remote} fügt einem lokalen Ordner ein Remote hinzu.
 - {merge} mergt den Remote in die lokalen Commits eines solchen Ordners, nach einer Vorschau, und pusht den Merge.
@@ -22,6 +22,7 @@ Auf einer Stack-Zeile:
 - {enter} öffnet den Stack oder den Fortschritt des Updates, das für ihn läuft. {toggle} markiert ihn für eine Aktion.
 - {stackupdate}, {deploy} und die weiteren Buchstabentasten der Fußzeile führen eine Aktion auf den markierten Stacks aus, sonst auf dem gewählten.
 - {cancelrun} bricht den Lauf des gewählten Stacks nach einer Frage ab. Es wird nur angeboten, solange der Stack einen laufenden Lauf hat.
+- {stackremove} entfernt den gewählten Stack endgültig mit seinen Daten, nachdem du seinen Namen getippt hast. Es wird für Stacks der System-Engine angeboten, auch für einen, der als entfernt markiert ist.
 - {check} fragt die Registries für die markierten Stacks ab, sonst für den gewählten, jeden in seiner Engine. {checkall} fragt sie für alle Stacks aller Engines ab, die du lesen darfst. Beide ändern nichts an den Stacks.
 - Ein Stack, dessen letzte Wartungsfenster mindestens zweimal in Folge übersprungen endeten, zeigt in der Spalte Befunde „N Fenster in Folge übersprungen“ in der Warnfarbe. Seine Details nennen den Grund.
 - Ein Stack, dessen Ordner nicht committete Änderungen hat, zeigt in der Spalte Befunde „nicht committet“ in der Warnfarbe, und der Kopf trägt dieselbe Marke. {changes} öffnet die Änderungen des Ordners mit den Dateien des Stacks markiert, {commit} committet den ganzen Ordner nach einer Frage, die jede Datei nennt, und der Befehl `:diff` ist ein weiterer Name von `:changes`. {changes} steht auch in der Aktionsleiste.

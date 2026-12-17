@@ -75,6 +75,7 @@ func (a recipeActions) parse(id string, args []string, noSettings bool) (recipe.
 	if !ok {
 		return recipe.Recipe{}, nil, Argf("%v", a.recipes.Unknown(args[0]))
 	}
+	rec = rec.For(pkgmgr.BackendName(a.env))
 	if noSettings {
 		if len(args) > 1 {
 			return recipe.Recipe{}, nil, Argf("%s takes the recipe name only", id)
@@ -199,7 +200,7 @@ func (a recipeActions) clashTail(rec recipe.Recipe) string {
 func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map[string]string, run *recipeRun) ([]recipePart, error) {
 	switch st := s.(type) {
 	case recipe.Package:
-		p, err := a.pkgInstallPart(st.Names, run)
+		p, err := a.pkgInstallPart(st, run)
 		return []recipePart{p}, err
 	case recipe.Source:
 		files, err := fileParts(rec, s, pkgmgr.BackendName(a.env), a.withHost(values), true)
@@ -219,6 +220,8 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		return []recipePart{p}, err
 	case recipe.Verify:
 		return []recipePart{a.verifyPart(st)}, nil
+	case recipe.Space:
+		return []recipePart{spacePart(st, values)}, nil
 	case recipe.TailscaleUp:
 		return []recipePart{loginPart(st, values, false)}, nil
 	case recipe.Stack:
@@ -307,6 +310,8 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 				return Plan{}, err
 			}
 			parts = append(parts, ps...)
+		case recipe.Space:
+			parts = append(parts, spacePart(st, values))
 		case recipe.Service:
 			restarts = append(restarts, restartPart(st.Unit))
 		case recipe.TailscaleUp:
@@ -386,7 +391,7 @@ func (a recipeActions) removeParts(rec recipe.Recipe, run *recipeRun) ([]recipeP
 		}
 		parts = append(parts, p)
 	}
-	pk, err := a.pkgRemovePart(rec.Packages(), run)
+	pk, err := a.pkgRemovePart(rec, run)
 	tail := "Only what qhost installed is removed: for a recipe it took over, that is nothing, and it only ends its lead. " +
 		"Configuration files and package sources that qhost wrote stay, so a later install finds them."
 	return append(parts, pk), tail, err

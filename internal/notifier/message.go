@@ -7,6 +7,8 @@ import (
 	"time"
 
 	kitnotify "github.com/castrowithcee/qatlas-kit/notify"
+
+	"github.com/castrowithcee/qatlas-host/internal/resourcecheck"
 )
 
 // Event is one thing to report. Type is one of the Event constants; Error is already redacted.
@@ -48,6 +50,10 @@ type Event struct {
 	// key fingerprint or the protocol and port, and the failed attempts of EventLoginFailures.
 	User, Address, Detail string
 	Count                 int
+	// Limit describes the container of EventResourceLimitNear, whose name is Container and whose resource is Resource.
+	Limit *LimitInfo
+	// Recurring describes the failures of the container of EventRecurringFailure, whose name is Container.
+	Recurring *RecurringInfo
 	// Backup describes the run of EventBackupFailed and EventBackupDone; its error text is Error.
 	Backup *BackupInfo
 	// Kind, Container and Since describe a container failure, for EventContainerFailed, EventRecovered and
@@ -132,8 +138,11 @@ type body struct {
 	Address string `json:"address,omitempty"`
 	Detail  string `json:"detail,omitempty"`
 	Count   int    `json:"count,omitempty"`
-	// Backup is set on backup-failed and backup-done.
-	Backup *BackupInfo `json:"backup,omitempty"`
+	// Backup is set on backup-failed and backup-done, Limit on resource-limit-near,
+	// Recurring on recurring-failure.
+	Backup    *BackupInfo    `json:"backup,omitempty"`
+	Limit     *LimitInfo     `json:"limit,omitempty"`
+	Recurring *RecurringInfo `json:"recurring,omitempty"`
 	// The fields of a container failure; since and at are RFC 3339 times in UTC.
 	Kind      string `json:"kind,omitempty"`
 	Container string `json:"container,omitempty"`
@@ -204,6 +213,9 @@ func failurePhrase(kind string) string {
 func causeNote(cause string) string {
 	if cause == CauseOOM {
 		return ", killed for lack of memory (oom)"
+	}
+	if n := resourcecheck.Note(cause); n != "" {
+		return ", " + n + " (" + cause + ")"
 	}
 	return ""
 }
@@ -313,7 +325,7 @@ func TestMessage() kitnotify.Message {
 // webhookBody is the JSON body of an event.
 func webhookBody(ev Event) body {
 	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Instance: ev.Instance, Items: ev.Items, Patches: ev.Patches, Packages: ev.Packages, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
-		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction, Backup: ev.Backup}
+		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction, Backup: ev.Backup, Limit: ev.Limit, Recurring: ev.Recurring}
 	switch ev.Type {
 	case EventChangeTakenBack:
 		b.Action, b.Sentence, b.JournalID, b.At = ev.Action, ev.Sentence, ev.JournalID, utc(ev.Time)
@@ -327,6 +339,8 @@ func webhookBody(ev Event) body {
 		}
 	case EventResourceWarning, EventResourceCritical, EventResourceResolved:
 		resourceBody(&b, ev)
+	case EventResourceLimitNear, EventRecurringFailure:
+		b.Container, b.Resource, b.At = ev.Container, ev.Resource, utc(ev.Time)
 	case EventLoginNewOrigin, EventLoginRoot, EventLoginFailures, EventAdminAdded, EventSSHKeyAdded, EventPortOpened:
 		b.User, b.Address, b.Detail, b.Count, b.At = ev.User, ev.Address, ev.Detail, ev.Count, utc(ev.Time)
 	case EventSecurityAlert, EventSecurityFinding:
@@ -338,6 +352,8 @@ func webhookBody(ev Event) body {
 	case EventContainerFailed, EventRecovered, EventRecoveryFailed:
 		b.Kind, b.Container, b.Since = ev.Kind, ev.Container, utc(ev.Since)
 		switch ev.Type {
+		case EventContainerFailed:
+			b.Findings = safeFindings(ev)
 		case EventRecovered:
 			b.At, b.Restarted = utc(ev.Time), ev.Restarted
 		case EventRecoveryFailed:

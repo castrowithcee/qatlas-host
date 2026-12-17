@@ -2,10 +2,10 @@
 // without access to the container engine. It serves root and the administrators of the service group, checks
 // the administrator right in the group database on every request, and keeps the action log as a hash chain in
 // its state directory; it is the only writer of that log. It also keeps the proposals of changes of the host,
-// which it checks without touching the host. It knows no package of the deploy part and never talks to the
+// which it checks without touching the host. Of the deploy part it knows the Git layer alone, and it never talks to the
 // container engine. It keeps the notification channels of the host with their credentials, in a vault once an
 // administrator set one up, and delivers to them, without any deploy instance, also the events the deploy
-// instances drop for it.
+// instances drop for it. It reads the Git repository that profiles are taken from and never writes to it.
 package hostservice
 
 import (
@@ -30,11 +30,13 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
+	"github.com/castrowithcee/qatlas-host/internal/hostwatch"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
@@ -78,12 +80,14 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 		now = time.Now
 	}
 	s := newServer(cfg, log, audit, now)
+	s.updates = newUpdatesCache(ctx, now, log, cfg.updatesRead)
 	if cfg.Backup != nil {
 		s.backup = &backupWatch{cfg: *cfg.Backup, now: now, state: cfg.StateDir, log: log}
 		s.backupCheck = newBackupCheckWatch(*cfg.Backup, cfg.StateDir, now, log)
 	}
 	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown, cfg.HookSetUp, cfg.Hooks),
 		proposals.IDPrefix(control.HostProposalIDPrefix))
+	s.proposals = store
 	if s.commands, s.actions, err = s.registry(store); err != nil {
 		return err
 	}
@@ -95,21 +99,20 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	// the channel, which keeps a second service away.
 	s.vault = openVault(cfg, secrets, log)
 	defer s.startNotify(ctx, cfg, secrets, now)()
-	hist := s.newHistory(log, cfg, now)
-	s.history, s.now = hist, now
+	s.history, s.now = s.newHistory(log, cfg, now), now
 	histDone := make(chan struct{})
-	go func() { defer close(histDone); hist.run(ctx) }()
+	go func() { defer close(histDone); s.history.run(ctx) }()
 	secDone := s.startSecurity(ctx, cfg, now)
 	defer s.startResources(ctx, cfg, now)()
+	defer s.startProfiles(ctx, cfg, now)()
+	defer s.startProfileSource(ctx, cfg, now)()
 	log.Info("host service started")
 	sweepDone := s.startSweep(ctx)
-	s.hosts = &hostWatch{stateDir: cfg.StateDir, areaFile: cmp.Or(cfg.areaFile, areas.FilePath), log: log, keyMu: &s.keyMu, swapped: s.recordSwap}
-	if s.hosts.newTick = cfg.hostsTicker; s.hosts.newTick == nil {
-		s.hosts.newTick = realTicker
-	}
-	hostsDone := s.hosts.start(ctx)
-	stationsDone := s.serveStations(ctx, cfg.StationEndpoint)
-	s.serve(ctx, l, false)
+	s.hosts = &hostwatch.Watch{StateDir: cfg.StateDir, AreaFile: cmp.Or(cfg.areaFile, areas.FilePath), Log: log, KeyMu: &s.keyMu, Swapped: s.recordSwap,
+		NewTick: cmpTicker(cfg.hostsTicker)}
+	hostsDone := s.hosts.Start(ctx)
+	stationsDone := s.serveStations(ctx, cfg.StationEndpoints)
+	s.serve(ctx, l, "")
 	stationsDone()
 	sweepDone()
 	secDone()
@@ -129,12 +132,13 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
 		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), resourceCfg: newResourceSettings(cfg.StateDir), usageSource: usage.NewSource(),
 		ticker: cfg.ticker, inviteTicker: cfg.inviteTicker, newSampler: cfg.sampler,
-		db:          admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
-		conns:       map[net.Conn]bool{},
-		stationHome: cmp.Or(cfg.stationHome, control.StationHome), stationOwner: cfg.stationOwner,
+		db:       admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
+		conns:    map[net.Conn]bool{},
+		stations: stationAccounts(cfg.stationHomes), stationOwner: cfg.stationOwner, stationConns: map[string]int{},
 	}
 	s.recipes = cmp.Or(cfg.recipes, recipes.Default())
 	s.recipeState, s.cscliPath = cmp.Or(cfg.recipeState, recipe.StatePath), cmp.Or(cfg.cscliPath, "/usr/bin/cscli")
+	s.backupTargets, s.backupKeys = cmp.Or(cfg.backupTargets, backuptarget.FilePath), cmp.Or(cfg.backupKeys, backuptarget.KeptKeysPath)
 	s.helper = roothelper.Client{Socket: cfg.helperSocket}
 	if cfg.usage != nil {
 		s.usageSource = *cfg.usage
@@ -162,6 +166,8 @@ type server struct {
 	audit    auditLogger
 	logDir   string
 	stateDir string
+	// proposals are the proposals the host service keeps; set before the first request.
+	proposals *proposals.Store
 	// commandSwitch is nil only in tests that never call a command.
 	commandSwitch *proposals.CommandSwitch
 	// historyCfg is the settings file of the usage history.
@@ -178,8 +184,8 @@ type server struct {
 	history *collector
 	now     func() time.Time
 	db      admins.Database
-	// stationHome and stationOwner say where the key file of the control stations is and who must own it.
-	stationHome  string
+	// stations are the accounts of the control stations with their key files, which stationOwner must own.
+	stations     []stationAccount
 	stationOwner uint32
 	commands     *control.Registry
 	actions      map[string]string
@@ -192,32 +198,40 @@ type server struct {
 	resources   *resourceWatch
 	// backup watches the result of the regular backup; nil without Config.Backup.
 	backup *backupWatch
+	// updates caches the reading of the open updates; nil in tests that never ask for it.
+	updates *updatesCache
 	// backupCheck watches the result of the weekly check of the backups; nil without Config.Backup.CheckResultPath.
 	backupCheck *backupCheckWatch
 	// security is the watch for anomalies; nil while it is off.
 	security *securityWatch
-	vault    *hostvault.Store
+	// drift compares the assigned profiles with the host.
+	drift *profileWatch
+	vault *hostvault.Store
 	// keyMu lets one redemption, swap of the key or catch-up of a round change the keys and pairings of this
-	// instance at a time. It is held over network work and never together with hostWatch.mu.
+	// instance at a time. It is held over network work and never together with the lock inside hostwatch.Watch.
 	keyMu sync.Mutex
 	// hosts asks the hosts this instance is coupled to; set before the first request.
-	hosts *hostWatch
+	hosts *hostwatch.Watch
 	// recipes are the recipes whose secret settings the vault takes.
 	recipes *recipe.Registry
 	// recipeState and cscliPath are where the list of bans looks for CrowdSec.
 	recipeState, cscliPath string
+	// backupTargets and backupKeys are the list of the backup targets and their keys encrypted for control stations.
+	backupTargets, backupKeys string
+	// profiles is the Git repository profiles are taken from; set before the first request.
+	profiles *profileSource
 
 	mu sync.Mutex
-	// conns maps every open connection to whether it serves a stream; stationConns counts those of the channel
-	// of the control stations among them.
+	// conns maps every open connection to whether it serves a stream; stationConns counts those of the channels
+	// of the control stations among them, by role.
 	conns        map[net.Conn]bool
-	stationConns int
+	stationConns map[string]int
 	streams      int
 }
 
-// serve accepts connections on l, the channel of the control stations when station is set, until ctx ends, then
-// closes l and every open connection and waits for its handlers. It owns l.
-func (s *server) serve(ctx context.Context, l net.Listener, station bool) {
+// serve accepts connections on l, the channel of the control stations of the role channel or, when that is empty, of
+// the administrators, until ctx ends, then closes l and every open connection and waits for its handlers. It owns l.
+func (s *server) serve(ctx context.Context, l net.Listener, channel string) {
 	stop := context.AfterFunc(ctx, func() {
 		_ = l.Close()
 		s.mu.Lock()
@@ -251,12 +265,12 @@ func (s *server) serve(ctx context.Context, l net.Listener, station bool) {
 			}
 			continue
 		}
-		if ctx.Err() != nil || !s.track(conn, station) {
+		if ctx.Err() != nil || !s.track(conn, channel) {
 			_ = conn.Close()
 			continue
 		}
 		wg.Add(1)
-		go func() { defer wg.Done(); s.handle(ctx, conn, station) }()
+		go func() { defer wg.Done(); s.handle(ctx, conn, channel) }()
 	}
 }
 
@@ -288,25 +302,25 @@ func (s *server) refuse(conn net.Conn, uid uint32, start time.Time, e *control.E
 	linger(conn)
 }
 
-// handle serves one connection of the channel of the control stations when station is set, else of the channel
-// of the administrators.
-func (s *server) handle(ctx context.Context, conn net.Conn, station bool) {
+// handle serves one connection of the channel serve describes.
+func (s *server) handle(ctx context.Context, conn net.Conn, channel string) {
 	defer func() {
-		s.untrack(conn, station)
+		s.untrack(conn, channel)
 		_ = conn.Close()
 	}()
 	// The peer is checked before anything is read from it; the answers are fixed, so nothing a peer sent is echoed.
-	// The control station account is told by its user ID alone, on either channel, and never counts as an
-	// administrator; its channel serves nobody else.
+	// A control station account and its role are told by its user ID alone, and it never counts as an administrator;
+	// its channel serves nobody else, the account of the other role included.
 	uid, err := s.peer(conn)
+	account, isStation := s.stationOf(uid)
 	switch {
 	case err != nil:
 		s.refuse(conn, noUID, time.Now(), control.ErrNoAccess())
 		return
-	case s.isStation(uid):
-		s.serveStation(ctx, conn, uid)
+	case isStation && (channel == "" || channel == account.Role):
+		s.serveStation(ctx, conn, uid, account)
 		return
-	case station:
+	case isStation || channel != "":
 		s.refuse(conn, uid, time.Now(), control.ErrNoAccess())
 		return
 	case !s.admitted(uid):

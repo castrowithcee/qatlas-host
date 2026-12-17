@@ -15,6 +15,7 @@
     "unit": "packaging/qhost.service",
     "groups": [],
     "addInstallingUser": true,
-    "writableConfig": false
+    "writableConfig": false,
+    "postInstall": ["update", "postinstall"]
   }
 }

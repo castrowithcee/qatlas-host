@@ -5,8 +5,9 @@
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
 // actions of services.go, the package actions of packages.go, the recipe actions of recipe_actions.go, the ban
 // action of fail2ban.go, the firewall actions of firewall.go and firewall_takeover.go, the restart of reboot.go, the
-// backup target actions of backup_targets.go and the actions of the WireGuard hub, its members and the takeover of a
-// WireGuard that is there in vpn_hub.go, vpn_member.go and vpn_takeover.go.
+// backup target actions of backup_targets.go, the profile actions of profile_assign.go and the actions of the WireGuard hub,
+// its members and the takeover of a WireGuard that is there in vpn_hub.go, vpn_member.go and vpn_takeover.go, and the
+// export and the import of a stack in stack_export.go and stack_import.go.
 package hostchange
 
 import (
@@ -97,6 +98,9 @@ type Plan struct {
 	// commands depend on the state Capture read, such as the packages that are not installed yet. Commands then
 	// is what a preview shows and must name at least everything Resolve may return. Resolve changes nothing.
 	Resolve func(ctx context.Context) ([]Command, error)
+	// Notice, when set, is asked once the change stands for what the person has to know about its result, empty for
+	// nothing. It joins the warning of the report and must not hold a secret.
+	Notice func() string
 	// Live says that the output of the commands is shown while they run, when the runner has a terminal for it.
 	Live bool
 	// NotReversible is the reason the change cannot be undone; empty means the definition's Inverse applies.
@@ -105,6 +109,9 @@ type Plan struct {
 	// safe on any intermediate state, so the runner restores also when the first command failed. Without it
 	// a failed first command counts as having changed nothing.
 	PartialSteps bool
+	// TakesBack says that a command that fails took back what it did and says in its error what is left, so the
+	// runner adds nothing to it.
+	TakesBack bool
 	// RevertAfter, when set, is the deadline after which the root helper takes the change back unless it is
 	// confirmed; the runner orders this only once the change stands. Only a reversible change can have one.
 	RevertAfter time.Duration
@@ -282,11 +289,15 @@ func DefaultWithFirewall(fw FirewallHost) *Registry {
 			return RegisterFirewallTakeoverActions(r, TakeoverHost{FirewallHost: fw})
 		},
 		func(r *Registry) error { return RegisterSecurityActions(r, DefaultSecurityHost()) },
+		func(r *Registry) error { return RegisterProfileActions(r, DefaultProfileHost()) },
 		registerBackupActions,
+		registerStackExportAction,
+		registerStackImportAction,
 		func(r *Registry) error { return RegisterVPNActions(r, DefaultVPNHost()) },
 		RegisterNetworkActions,
 		func(r *Registry) error { return RegisterFirewallFromActions(r, fw) },
 		RegisterRouteActions,
+		func(r *Registry) error { return RegisterSSHExternalActions(r, VPNHost{Firewall: fw}) },
 	} {
 		if err := register(r); err != nil {
 			panic(err)

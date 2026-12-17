@@ -2,16 +2,16 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
    Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS                                       
-      ───────────────────────────────────────────────────────────────────────────                                       
+      NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS  DURCH QHOST, 7 T.                    
+      ──────────────────────────────────────────────────────────────────────────────────────────────                    
 > ▸ ■ eigener Stack demo-stack (2)                                                                                      
   ▾ ■ einzelne Container (1)                                                                                            
-      example-cache      ok        example.invalid/cache:7    45s       0                                               
+      example-cache      ok        example.invalid/cache:7    45s       0          -                                    
   ▾ ■ fremdes Projekt legacy-blog (2)                                                                                   
-      legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0                                               
-      legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0                                               
+      legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0          -                                    
+      legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0          -                                    
   ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner] (1)                                            
-      wiki-app-1         Neustart  example.invalid/wiki:1     -         14                                              
+      wiki-app-1         Neustart  example.invalid/wiki:1     -         14         -                                    
                                                                                                                         
                                                                                                                         
                                                                                                                         

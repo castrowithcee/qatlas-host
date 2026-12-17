@@ -19,14 +19,15 @@ const (
 	// File holds, in the state folder of the host service, the hosts this instance is coupled to.
 	File = "control-pairings.json"
 	// fileSchema is the format number of control-pairings.json. Format 1 names no key: every pairing holds the one
-	// key of format 1 of the key file.
-	fileSchema = 2
+	// key of format 1 of the key file. Formats 1 and 2 hold no group.
+	fileSchema = 3
 )
 
 // Pairing is one host this instance is coupled to. It names the host and the key it presented, and holds no
 // secret: the single-use key and the token are gone once the pairing stands. KeyFingerprint is the SHA256
 // fingerprint of the key of this instance the host holds; TryingKeyFingerprint, when set, is a key sent in a swap
-// whose outcome is not known, so the host holds one of the two.
+// whose outcome is not known, so the host holds one of the two. Group is a name for sorting the hosts and carries
+// no right; it never leaves this instance.
 type Pairing struct {
 	Address              string    `json:"address"`
 	Port                 int       `json:"port"`
@@ -37,6 +38,7 @@ type Pairing struct {
 	PairedAt             time.Time `json:"paired_at"`
 	KeyFingerprint       string    `json:"key_fingerprint,omitempty"`
 	TryingKeyFingerprint string    `json:"trying_key_fingerprint,omitempty"`
+	Group                string    `json:"group,omitempty"`
 }
 
 // samePairing reports whether a and b are the same pairing, so a host paired again in between is not touched.
@@ -64,7 +66,7 @@ func Open(stateDir string) (*Store, error) {
 		Encode:   func(d doc) ([]byte, error) { return json.MarshalIndent(d, "", "  ") },
 		Decode: func(b []byte) (doc, error) {
 			var d doc
-			if err := formatnum.CheckJSON(path, "schema", b, fileSchema, 1); err != nil {
+			if err := formatnum.CheckJSON(path, "schema", b, fileSchema, 1, 2); err != nil {
 				return d, err
 			}
 			return d, strictDecode(b, &d)
@@ -76,27 +78,31 @@ func Open(stateDir string) (*Store, error) {
 	return &Store{store: st, stateDir: stateDir}, nil
 }
 
-// validate checks the number and that a pairing names its key exactly in the current format.
+// validate checks the number and that a pairing names its key and its group only as its format allows.
 func validate(path string, d doc) error {
-	if err := formatnum.Check(path, "schema", d.Schema, fileSchema, 1); err != nil {
+	if err := formatnum.Check(path, "schema", d.Schema, fileSchema, 1, 2); err != nil {
 		return err
 	}
 	for _, p := range d.Pairings {
 		if (p.KeyFingerprint == "") != (d.Schema == 1) || (d.Schema == 1 && p.TryingKeyFingerprint != "") {
 			return fmt.Errorf("%s is damaged: a pairing does not name its key as format %d does", path, d.Schema)
 		}
+		if p.Group != "" && d.Schema < 3 {
+			return fmt.Errorf("%s is damaged: a pairing holds a group, which format %d does not", path, d.Schema)
+		}
 	}
 	return nil
 }
 
-// upgrade returns d in the current format. Every pairing of format 1 holds the current key: the pairings are
-// written in the current format before the key file ever holds a second key.
+// upgrade returns d in the current format. Format 2 only gets the number. Every pairing of format 1 holds the
+// current key: the pairings are written in the current format before the key file ever holds a second key.
 func (s *Store) upgrade(d doc) (doc, error) {
 	if d.Schema == fileSchema {
 		return d, nil
 	}
+	from := d.Schema
 	d.Schema, d.Pairings = fileSchema, slices.Clone(d.Pairings)
-	if len(d.Pairings) == 0 {
+	if len(d.Pairings) == 0 || from > 1 {
 		return d, nil
 	}
 	keys, err := LoadKeys(s.stateDir)
@@ -141,7 +147,11 @@ func (s *Store) Add(p Pairing) error {
 			p.KeyFingerprint = Fingerprint(keys.Current)
 		}
 		list := slices.DeleteFunc(d.Pairings, func(o Pairing) bool {
-			return o.HostKeyFingerprint == p.HostKeyFingerprint || (o.Address == p.Address && o.Port == p.Port)
+			same := o.HostKeyFingerprint == p.HostKeyFingerprint || (o.Address == p.Address && o.Port == p.Port)
+			if same && p.Group == "" {
+				p.Group = o.Group // a host paired again keeps its group
+			}
+			return same
 		})
 		return doc{Schema: fileSchema, Pairings: append(list, p)}, nil
 	})
@@ -162,7 +172,7 @@ func (s *Store) SetKey(p Pairing, key, trying string) error {
 	return err
 }
 
-// upgradeFile writes a file of format 1 in the current format and leaves any other as it is.
+// upgradeFile writes a file of an older format in the current format and leaves any other as it is.
 func (s *Store) upgradeFile() error {
 	d, _, err := s.store.LoadVersioned()
 	if errors.Is(err, fs.ErrNotExist) || (err == nil && d.Schema == fileSchema) {
@@ -175,15 +185,16 @@ func (s *Store) upgradeFile() error {
 	return err
 }
 
-// CheckFormat checks the format numbers of both files in stateDir, changing nothing. A file that does not exist
+// CheckFormat checks the format numbers of all files in stateDir, changing nothing. A file that does not exist
 // passes.
 func CheckFormat(stateDir string) []error {
 	var errs []error
 	for _, f := range []struct {
 		name   string
 		schema int
-	}{{File, fileSchema}, {KeyFile, keySchema}} {
-		if err := formatnum.CheckFile(filepath.Join(stateDir, f.name), "schema", f.schema, 1); err != nil {
+		older  []int
+	}{{File, fileSchema, []int{1, 2}}, {KeyFile, keySchema, []int{1}}, {EscrowKeyFile, escrowKeySchema, nil}, {BackupKeysFile, backupKeysSchema, nil}} {
+		if err := formatnum.CheckFile(filepath.Join(stateDir, f.name), "schema", f.schema, f.older...); err != nil {
 			errs = append(errs, err)
 		}
 	}

@@ -5,12 +5,13 @@
                                                [ n adopt ] [ s start ] [ o log ]
   legacy-blog-db-1                                                              
                                                                                 
-  group     foreign project legacy-blog                                         
-  state     stopped (exited)                                                    
-  image     example.invalid/db:15                                               
-  uptime    -                                                                   
-  restarts  0                                                                   
-  folder    /srv/demo-foreign                                                   
+  group                       foreign project legacy-blog                       
+  state                       stopped (exited)                                  
+  image                       example.invalid/db:15                             
+  uptime                      -                                                 
+  restarts                    0                                                 
+  restarts by qhost (7 days)  -                                                 
+  folder                      /srv/demo-foreign                                 
                                                                                 
 ╭─ Compose files ──────────────────────────────────────────────────────────────╮
 │ /srv/demo-foreign/compose.yaml                                               │
@@ -20,5 +21,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Health check ───────────────────────────────────────────────────────────────╮
 │ no health check                                                              │
-╰──────────────────────────────────────────────────────────────────────────────╯
 esc back  S stop  ctrl+r restart  m menu  R reload  q quit  ? help  k actions   

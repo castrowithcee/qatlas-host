@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
+   ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
                                                                 [ e Port-Grund ]
 ╭─ Firew╔═ Host ändern ════════════════════════════════════════════════╗ables ─╮
@@ -15,8 +16,7 @@
 ╭─ Errei║ qhost löscht die Regeln von nftables für eingehende          ║─── 1 ─╮
 │ 22/tcp║ Verbindungen und verhindert, dass seine Dienste sie beim     ║       │
 ╰───────║ nächsten Start laden. Danach entscheidet allein ufw, welche  ║───────╯
-        ║ Verbindungen hereinkommen. Antworte mit Nein, um beide       ║        
-        ║ Zeilen 1-7 von 16                                            ║        
+        ║ Zeilen 1-6 von 16                                            ║        
         ║                                                              ║        
         ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
         ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        

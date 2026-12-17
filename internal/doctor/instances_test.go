@@ -12,6 +12,7 @@ import (
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/packaging"
 )
@@ -58,6 +59,7 @@ func (f *fixture) setUpInstance() *calls {
 func TestHealthyInstance(t *testing.T) {
 	f := newFixture(t)
 	f.setUpInstance()
+	f.answerLimits(control.ContainerLimitsResult{}) // the limits of the containers come from the service
 	r := f.run()
 	n := 0
 	for _, x := range r.Findings {
@@ -68,7 +70,7 @@ func TestHealthyInstance(t *testing.T) {
 			}
 		}
 	}
-	if _, ok := r.Find("instances-setup"); ok || n != 10 {
+	if _, ok := r.Find("instances-setup"); ok || n != 11 {
 		t.Fatalf("%d findings of the instance, %v", n, severities(r))
 	}
 }

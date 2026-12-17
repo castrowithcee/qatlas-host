@@ -76,14 +76,14 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 		Short: "Add a notification channel; its secret parts are read from the terminal or stdin",
 		Long: "add stores a channel. A name has 1 to 32 characters: lowercase letters, digits or '-', starting with a\n" +
 			"letter. --events takes a comma list of succeeded, failed, rolled-back, rollback-failed, not-ready, ready,\n" +
-			"container-failed, recovered, recovery-failed, update-available, patch-available and check-failed, and for a channel of the host also reboot-required, change-taken-back, oom-killed, service-failed, service-recovered, login-new-origin, login-root, login-failures, admin-added, ssh-key-added, port-opened, backup-failed, backup-done, backup-check-failed, resource-warning, resource-critical, resource-resolved, security-alert and security-finding; without it the channel receives all of them.\n\n" +
+			"container-failed, recovered, recovery-failed, update-available, patch-available, check-failed, resource-limit-near and recurring-failure, and for a channel of the host also reboot-required, change-taken-back, oom-killed, service-failed, service-recovered, login-new-origin, login-root, login-failures, admin-added, ssh-key-added, port-opened, backup-failed, backup-done, backup-check-failed, resource-warning, resource-critical, resource-resolved, security-alert and security-finding; without it the channel receives all of them.\n\n" +
 			"Settings by type: webhook and slack take none; telegram takes --chat-id and optionally --base-url (the\n" +
 			"address of a Bot API server); smtp takes --host, --from and --to (a comma list or repeated), optionally\n" +
 			"--port, --security starttls (default) or tls, and --user.\n\n" +
 			"--send-logs adds the last 10 log lines of each container that was not ready to rolled-back and rollback-failed\n" +
-			"for this channel. WARNING: log lines are text of the containers. qhost replaces only the secrets of the stack\n" +
-			"in them, not a password or token the application prints itself, and the message leaves the host. Turn it on\n" +
-			"only for a channel you trust with that. Without it, which is the default, no log line is sent.\n\n" +
+			"and those of the failed container with its healthcheck output to container-failed, for this channel. WARNING:\n" +
+			"log lines are text of the containers. qhost replaces only the secrets of the stack in them, not a password\n" +
+			"or token the application prints itself, and the message leaves the host. Turn it on only for a channel you trust with that. Without it, which is the default, no log line is sent.\n\n" +
 			"The secret parts are never an argument or a flag value. At a terminal each is asked for without echo.\n" +
 			"Piped on standard input, they are lines in this order, the last without a line end being fine:\n" +
 			"  webhook   line 1: the https URL, line 2: the signing key\n" +
@@ -148,7 +148,7 @@ func addNotifyAddFlags(add *cobra.Command, a *control.NotifyAddArgs) {
 	deprecatedDigestWait(f, &a.DigestWait)
 	f.StringSliceVar(&a.ImmediateEvents, "immediate-events", nil, "events sent at once, comma separated, among the events of the channel; "+
 		"rollback-failed and recovery-failed always are")
-	f.BoolVar(&a.SendLogs, "send-logs", false, "add the last container log lines to rolled-back and rollback-failed (off by default, see the warning in the help)")
+	f.BoolVar(&a.SendLogs, "send-logs", false, "add the last container log lines to rolled-back, rollback-failed and container-failed (off by default, see the warning in the help)")
 	f.StringVar(&a.Report, "report", "", "host channels: how often the security report is sent, off, daily or weekly (default weekly)")
 }
 

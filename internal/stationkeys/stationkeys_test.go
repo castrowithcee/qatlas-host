@@ -81,7 +81,7 @@ func TestReadReturnsTheStationsInOrderAndSkipsForeignLines(t *testing.T) {
 	a := Key{ID: "first", Type: "ssh-ed25519", Key: exampleKey}
 	b := Key{ID: "second", Type: "ssh-ed25519", Key: exampleKey, Comment: "x"}
 	home := writeKeys(t, "# note\n"+a.Line()+"\nssh-ed25519 "+exampleKey+" someone\n"+b.Line()+"\n", 0o644)
-	got, err := Read(home, uint32(os.Getuid()))
+	got, _, err := Read(home, "read", uint32(os.Getuid()))
 	if err != nil || len(got) != 2 || got[0] != a || got[1] != b {
 		t.Fatalf("Read = %+v, %v", got, err)
 	}
@@ -128,7 +128,7 @@ func TestReadDoubtMeansAnError(t *testing.T) {
 		},
 	} {
 		home, owner := f(t)
-		if keys, err := Read(home, owner); err == nil {
+		if keys, _, err := Read(home, "read", owner); err == nil {
 			t.Errorf("%s: read %+v", name, keys)
 		}
 	}

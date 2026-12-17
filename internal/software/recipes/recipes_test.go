@@ -64,7 +64,8 @@ func TestTestRecipeIsValidAndUsableWhenAsked(t *testing.T) {
 
 func TestWorkToolRecipes(t *testing.T) {
 	reg := Default()
-	for _, name := range []string{"fzf", "mc", "micro"} {
+	// RHEL, Rocky Linux and AlmaLinux ship mc themselves; fzf and micro are only in EPEL.
+	for name, epel := range map[string]bool{"fzf": true, "mc": false, "micro": true} {
 		rec, ok := reg.Get(name)
 		if !ok {
 			t.Fatalf("recipe %s is not registered", name)
@@ -72,8 +73,14 @@ func TestWorkToolRecipes(t *testing.T) {
 		if err := rec.Validate(); err != nil {
 			t.Fatal(err)
 		}
-		if rec.InstallableOn("dnf") || !rec.InstallableOn("apt") {
+		if !rec.InstallableOn("dnf") || !rec.InstallableOn("apt") {
 			t.Fatalf("%s has the wrong backends", name)
+		}
+		if files, err := rec.Files("apt", nil); err != nil || len(files) != 0 {
+			t.Fatalf("%s writes %v on apt: %v", name, files, err)
+		}
+		if _, ok := rec.Steps[0].(recipe.EPEL); ok != epel {
+			t.Fatalf("%s sets EPEL up: %v, want %v", name, ok, epel)
 		}
 		if p := rec.Packages(); len(p) != 1 || p[0] != name {
 			t.Fatalf("%s installs %v", name, p)
@@ -96,6 +103,9 @@ func TestTailscaleRecipe(t *testing.T) {
 		}
 		if !bytes.Contains(files[1].Content, []byte("BEGIN PGP PUBLIC KEY BLOCK")) || !bytes.Contains(files[0].Content, []byte("https://pkgs.tailscale.com/")) {
 			t.Fatalf("%s: source or key is wrong: %s", backend, files[0].Content)
+		}
+		if backend == "dnf" && !bytes.Contains(files[0].Content, []byte("\nbaseurl=https://pkgs.tailscale.com/stable/rhel/$releasever/$basearch\nenabled=1\ngpgcheck=1\n")) {
+			t.Fatalf("the source does not follow the release or check signatures: %s", files[0].Content)
 		}
 	}
 }
@@ -200,6 +210,18 @@ func TestNetbirdRecipeRefusesBadValues(t *testing.T) {
 	for _, bad := range []string{"http://netbird.example.org", withLogin.String(), "https://netbird.example.org/a?b=1"} {
 		if _, err := rec.Check(map[string]string{"management-url": bad}); err == nil {
 			t.Errorf("management server %q was accepted", bad)
+		}
+	}
+}
+
+func TestWireGuardInstallsThePackageOfTheDistributionOnBothFamilies(t *testing.T) {
+	rec, ok := Default().Get(WireGuardRecipeName)
+	if !ok || len(rec.Packages()) != 1 || rec.Packages()[0] != "wireguard-tools" || len(rec.Steps) != 1 {
+		t.Fatalf("%+v", rec)
+	}
+	for _, backend := range []string{"apt", "dnf"} {
+		if files, err := rec.Files(backend, nil); !rec.InstallableOn(backend) || err != nil || len(files) != 0 {
+			t.Errorf("%s: %v %v", backend, files, err)
 		}
 	}
 }

@@ -9,12 +9,15 @@
 # A decision made by hand with cscli is set by the bouncer in its nftables table and in no other rule. qhost software
 # bans lists it without sudo, read from the local API with the key of the vault; sudo qhost software unban crowdsec
 # changes nothing without --confirm, deletes the decision with it as a journal entry, and the undo makes it again.
+# Logs of failed SSH logins that CrowdSec reads once get their address a decision of four hours, and a longer one when
+# the same address comes back.
 # Removing the recipe removes the packages qhost installed, the bouncer qhost-reader and its key; what the packages
 # leave is purged, so the host has the packages it had before.
 # Deviation of the test environment only: the host cannot reach the central API of CrowdSec, so every install here
 # answers the question of the package about it (debconf crowdsec/capi) with no. On a real host the package registers
 # with the central API, which no test can do without the internet.
-# Debian only: the recipe has no package source for the RHEL family.
+# On the Rocky Linux hosts the packages come from the copy of the RPM package source of CrowdSec, whose signature the key
+# of the recipe checks. The package asks no question there; its registration fails without the internet and is passed over.
 # Needs install: the host service, its vault, the release and the journal of the host changes. software bans also
 # asks the root helper for fail2ban, which comes with an update only; the section sets it up with the repair of the
 # doctor, as the section fail2ban does. It uses the helpers of the section software.
@@ -30,7 +33,7 @@ cs_serve() {
 	docker exec "$host" sh -c "echo '127.0.0.1 $cs_names # qhost-e2e-crowdsec' >>/etc/hosts"
 	docker exec -d "$host" sh -c 'echo $$ >/run/qhost-e2e-crowdsec.pid && exec /usr/local/bin/e2e-fakes files /srv/e2e-crowdsec'
 	wait_for 'the copy of the package source of CrowdSec' 20 docker exec "$host" curl -fsS -o /dev/null \
-		https://packagecloud.io/crowdsec/crowdsec/debian/dists/bookworm/InRelease
+		"https://packagecloud.io/crowdsec/crowdsec/$cs_index"
 }
 
 # cs_unserve undoes cs_serve and the answer of cs_no_capi.
@@ -41,20 +44,61 @@ cs_unserve() {
 		grep -v qhost-e2e-crowdsec /etc/hosts >/tmp/hosts.e2e
 		cat /tmp/hosts.e2e >/etc/hosts
 		rm -f /tmp/hosts.e2e
-		echo PURGE | debconf-communicate crowdsec >/dev/null || true'
+		if command -v debconf-communicate >/dev/null; then echo PURGE | debconf-communicate crowdsec >/dev/null || true; fi'
 }
 
 # cs_no_capi answers the question of the package about the central API with no; see the head of the section.
 cs_no_capi() {
+	case $host_os in rocky*) return 0 ;; esac
 	echo 'crowdsec crowdsec/capi boolean false' | docker exec -i "$host" debconf-set-selections
 }
 
-# cs_known prints the packages that dpkg knows on the host, installed or with configuration files left, sorted.
-cs_known() {
-	docker exec "$host" dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | awk '$1 != "un" { print $2 }' | sort
+# cs_by_hand installs CrowdSec without qhost, from its package source.
+cs_by_hand() {
+	case $host_os in
+	rocky*)
+		docker exec "$host" sh -ec 'dnf install -y --nogpgcheck --disablerepo="*" --enablerepo=byhand \
+			--repofrompath="byhand,https://packagecloud.io/crowdsec/crowdsec/rpm_any/rpm_any/$(uname -m)" crowdsec
+			rm -rf /var/cache/dnf/byhand*'
+		;;
+	*)
+		docker exec "$host" sh -ec '
+			curl -fsSL -o /etc/apt/keyrings/crowdsec.asc https://packagecloud.io/crowdsec/crowdsec/gpgkey
+			echo "deb [signed-by=/etc/apt/keyrings/crowdsec.asc] https://packagecloud.io/crowdsec/crowdsec/debian bookworm main" \
+				>/etc/apt/sources.list.d/crowdsec.list
+			apt-get update -qq -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/crowdsec.list -o Dir::Etc::sourceparts=- \
+				-o APT::Get::List-Cleanup=0
+			env DEBIAN_FRONTEND=noninteractive apt-get install -y -q crowdsec'
+		;;
+	esac
 }
 
-# cs_purge purges every package that dpkg knows now but did not at the start of the section, and what CrowdSec leaves
+# cs_source_drop removes the package source of CrowdSec, the one made by hand or the one of qhost, with its key and cache.
+cs_source_drop() {
+	case $host_os in
+	rocky*)
+		docker exec "$host" sh -ec '
+			rm -rf /etc/yum.repos.d/qhost-crowdsec.repo /etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-crowdsec /var/cache/dnf/qhost-crowdsec*
+			for key in $(rpm -qa gpg-pubkey --queryformat "%{NAME}-%{VERSION}-%{RELEASE} %{SUMMARY}\n" | awk "tolower(\$0) ~ /crowdsec/ { print \$1 }"); do
+				rpm -e "$key"
+			done'
+		;;
+	*)
+		docker exec "$host" sh -c 'rm -f /etc/apt/sources.list.d/crowdsec.list /etc/apt/keyrings/crowdsec.asc \
+			/etc/apt/sources.list.d/qhost-crowdsec.sources /etc/apt/keyrings/qhost-crowdsec.asc /var/lib/apt/lists/packagecloud.io_*'
+		;;
+	esac
+}
+
+# cs_known prints the packages that the host knows, on Debian also those with configuration files left, sorted.
+cs_known() {
+	case $host_os in
+	rocky*) docker exec "$host" rpm -qa --queryformat '%{NAME}\n' | grep -vx gpg-pubkey | sort -u ;;
+	*) docker exec "$host" dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | awk '$1 != "un" { print $2 }' | sort ;;
+	esac
+}
+
+# cs_purge purges every package that the host knows now but did not at the start of the section, and what CrowdSec leaves
 # that no package owns: the timer of the hub update, the tables of the bouncer, the files and the links of units the
 # packages enabled.
 cs_purge() {
@@ -63,7 +107,10 @@ cs_purge() {
 	cs_extra=$(cs_known | comm -13 "$work/crowdsec-packages" -)
 	if [ -n "$cs_extra" ]; then
 		# The names go unquoted on purpose: one argument per package.
-		docker exec "$host" env DEBIAN_FRONTEND=noninteractive apt-get purge -y -q $cs_extra >/dev/null || return 1
+		case $host_os in
+		rocky*) docker exec "$host" rpm -e $cs_extra >/dev/null || return 1 ;;
+		*) docker exec "$host" env DEBIAN_FRONTEND=noninteractive apt-get purge -y -q $cs_extra >/dev/null || return 1 ;;
+		esac
 	fi
 	docker exec "$host" sh -c 'rm -rf /etc/crowdsec /var/lib/crowdsec /var/log/crowdsec*
 		find /etc/systemd/system -xtype l -name "crowdsec*" -delete && systemctl daemon-reload'
@@ -105,20 +152,36 @@ cs_lists() {
 	printf '%s' "$1" | grep -qF "\"tool\":\"crowdsec\",\"jail\":\"cscli\",\"address\":\"$2\""
 }
 
+# cs_attack lets CrowdSec read a log of failed SSH logins from the address $1 once.
+cs_attack() {
+	docker exec "$host" sh -ec '
+		now=$(date "+%b %e %H:%M:%S")
+		for i in 1 2 3 4 5 6 7 8; do
+			echo "$now host sshd[4$i]: Failed password for invalid user demo$i from $1 port 4242 ssh2"
+		done >/tmp/e2e-attack.log
+		crowdsec -c /etc/crowdsec/config.yaml -dsn file:///tmp/e2e-attack.log -type syslog -no-api
+		rm /tmp/e2e-attack.log' sh "$1" >"$work/crowdsec-attack.log" 2>&1 ||
+		fail "CrowdSec cannot read the log of failed logins: $(tail -n 20 "$work/crowdsec-attack.log")"
+}
+
+# cs_hours succeeds when the longest decision for the address $1 has at least $2 and less than $3 hours left.
+cs_hours() {
+	docker exec "$host" cscli decisions list --ip "$1" -o json | tr -d ' \n' | grep -o '"duration":"[0-9]*h' | grep -o '[0-9]*' |
+		sort -n | tail -n 1 | awk -v min="$2" -v max="$3" '{ ok = $1 >= min && $1 < max } END { exit !ok }'
+}
+
 # scenario_crowdsec runs the section; see its head.
 scenario_crowdsec() {
+	case $host_os in
+	rocky*) cs_index=rpm_any/rpm_any/$(docker exec "$host" uname -m)/repodata/repomd.xml ;;
+	*) cs_index=debian/dists/bookworm/InRelease ;;
+	esac
 	cs_serve
 	cs_known >"$work/crowdsec-packages"
 	cs_no_capi
 
 	step 'a CrowdSec installed by hand is foreign: install refuses it and changes nothing'
-	out=$(docker exec "$host" sh -ec '
-		curl -fsSL -o /etc/apt/keyrings/crowdsec.asc https://packagecloud.io/crowdsec/crowdsec/gpgkey
-		echo "deb [signed-by=/etc/apt/keyrings/crowdsec.asc] https://packagecloud.io/crowdsec/crowdsec/debian bookworm main" \
-			>/etc/apt/sources.list.d/crowdsec.list
-		apt-get update -qq -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/crowdsec.list -o Dir::Etc::sourceparts=- \
-			-o APT::Get::List-Cleanup=0
-		env DEBIAN_FRONTEND=noninteractive apt-get install -y -q crowdsec' 2>&1) ||
+	out=$(cs_by_hand 2>&1) ||
 		fail "cannot install CrowdSec by hand from its package source: $(printf '%s' "$out" | tail -n 40)"
 	cs_sum=$(cs_etc_sum)
 	[ "$(software_status crowdsec)" = foreign ] || fail "software list shows $(software_status crowdsec) for a CrowdSec that qhost did not install, want foreign"
@@ -127,7 +190,7 @@ scenario_crowdsec() {
 	[ "$(cs_etc_sum)" = "$cs_sum" ] || fail 'the refused software install changed /etc/crowdsec'
 	docker exec "$host" test ! -e /etc/qhost/recipes.json || fail 'the refused software install wrote the state file'
 	cs_purge || fail 'cannot purge the CrowdSec installed by hand'
-	docker exec "$host" sh -c 'rm -f /etc/apt/sources.list.d/crowdsec.list /etc/apt/keyrings/crowdsec.asc /var/lib/apt/lists/packagecloud.io_*'
+	cs_source_drop || fail 'cannot remove the package source of CrowdSec'
 
 	step 'sudo qhost software install runs CrowdSec and its bouncer with the files of qhost and gives qhost its read access'
 	packages_provide_updates || fail 'cannot refresh the local package source'
@@ -196,6 +259,17 @@ scenario_crowdsec() {
 	software_apply unban crowdsec "$cs_ip" >/dev/null
 	if cs_decided "$cs_ip"; then fail "cscli still lists a decision for $cs_ip after the second unban"; fi
 
+	step 'an address that attacks again is blocked longer than the first time'
+	cs_back=203.0.113.7
+	cs_attack "$cs_back"
+	if ! (wait_for "the first decision for $cs_back" 30 cs_hours "$cs_back" 3 4); then
+		fail "CrowdSec does not block $cs_back for four hours: $(docker exec "$host" cscli decisions list -a 2>&1)"
+	fi
+	cs_attack "$cs_back"
+	if ! (wait_for "a longer decision for $cs_back" 30 cs_hours "$cs_back" 7 169); then
+		fail "CrowdSec does not block $cs_back longer the second time: $(docker exec "$host" cscli decisions list -a 2>&1)"
+	fi
+
 	step 'sudo qhost software remove removes the packages qhost installed, the bouncer qhost-reader and its key'
 	flat=$(software_apply remove crowdsec)
 	remove_id=$(json_value "$flat" journal_id)
@@ -208,8 +282,8 @@ scenario_crowdsec() {
 	# The key leaves the vault only after cscli deleted the bouncer, and cscli is gone with the packages.
 	[ "$(cs_vault_plain)" = "$plain" ] || fail 'the read key of qhost is still in the vault of the host service after software remove'
 	cs_purge || fail 'cannot purge what the packages of CrowdSec left'
-	docker exec "$host" rm -f /etc/apt/sources.list.d/qhost-crowdsec.sources /etc/apt/keyrings/qhost-crowdsec.asc /etc/qhost/recipes.json
-	docker exec "$host" sh -c 'rm -f /var/lib/apt/lists/packagecloud.io_*'
+	docker exec "$host" rm -f /etc/qhost/recipes.json
+	cs_source_drop || fail 'cannot remove the package source of CrowdSec'
 	packages_reset_updates || fail 'cannot reset the package source'
 	cs_unserve || fail 'cannot stop serving the copy of CrowdSec'
 	log "scenario: CrowdSec installed as $install_id and removed as $remove_id; its bouncer set the decision for $cs_ip in nftables, lifted as $unban_id"

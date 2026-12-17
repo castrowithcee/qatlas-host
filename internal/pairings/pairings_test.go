@@ -51,7 +51,7 @@ func TestAFileOfAnotherFormatNumberIsRefusedAndKept(t *testing.T) {
 			t.Fatalf("%s key: %v", name, err)
 		}
 		pairs := filepath.Join(dir, File)
-		doc := `{"schema":3,"pairings":[]}`
+		doc := `{"schema":4,"pairings":[]}`
 		if name == "missing" {
 			doc = `{"pairings":[]}`
 		}

@@ -2,6 +2,8 @@ package main
 
 import (
 	"os"
+	"os/exec"
+	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/archtest"
@@ -170,15 +172,15 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "root-helper-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/roothelper"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostchange"),
+			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostchange", "internal/host/rootresult"),
 			Hint: "the root helper runs as root and reaches the host only through the read model and, for its task revert, the undo " +
 				"of a journaled change, so its reach stays the fixed task list",
 		},
 		{
 			Name:  "hostchange-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostchange"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/hostfirewall", "internal/host/hostsecurity", "internal/host/backuptarget", "internal/host/backuprun", "internal/host/vpnhub", "internal/host/netshow", "internal/backupforeign", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/formatnum", "internal/formatnum/formatnumtest"),
-			Hint:  "the host changes read the host through hostadmin, hostservices, pkgmgr, hostfirewall, hostsecurity and backupforeign, turn the recipes of internal/software, the backup targets, the regular backup, the VPN hub and the network display into actions and import no other package of the module",
+			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/hostfirewall", "internal/host/hostsecurity", "internal/host/profile", "internal/host/backuptarget", "internal/host/backuprun", "internal/host/vpnhub", "internal/host/netshow", "internal/backupforeign", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/keyescrow", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Hint:  "the host changes read the host through hostadmin, hostservices, pkgmgr, hostfirewall, hostsecurity, profile and backupforeign, turn the recipes of internal/software, the backup targets, the regular backup, the VPN hub and the network display into actions, encrypt backup keys for a control station and import no other package of the module",
 		},
 		{
 			Name:  "host-service-reads-the-tool-table-in-tests-only",
@@ -201,14 +203,45 @@ func TestArchitecture(t *testing.T) {
 	}...), nil)
 }
 
+// TestControlStationBuildsWithoutHostAdministration builds the packages of the control station for macOS and keeps
+// the packages that change a host out of them, so a station can run on a PC.
+func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
+	pkgs := []string{"./internal/control", "./internal/client", "./internal/stationquery", "./internal/pairclient", "./internal/pairings",
+		"./internal/pairtoken", "./internal/hostwatch"}
+	run := func(args ...string) string {
+		cmd := exec.Command("go", args...)
+		cmd.Env = append(os.Environ(), "GOOS=darwin", "CGO_ENABLED=0")
+		out, err := cmd.CombinedOutput()
+		if err != nil {
+			t.Fatalf("go %s: %v\n%s", args[0], err, out)
+		}
+		return string(out)
+	}
+	run(append([]string{"build"}, pkgs...)...)
+	const module = "github.com/castrowithcee/qatlas-host/"
+	// What is left of internal/host is data and measures the protocol carries.
+	allowed := map[string]bool{"internal/host/auditlog": true, "internal/host/resourcealert": true, "internal/host/rootresult": true, "internal/host/usage": true}
+	for _, dep := range strings.Fields(run(append([]string{"list", "-deps"}, pkgs...)...)) {
+		if p, ok := strings.CutPrefix(dep, module); ok && (strings.HasPrefix(p, "internal/host/") || strings.HasPrefix(p, "internal/software/")) && !allowed[p] {
+			t.Errorf("a package of the control station depends on %s", p)
+		}
+	}
+}
+
 // hostRules keep the host part and the host service, with what it may read, apart from the deploy part.
 func hostRules() []archtest.Rule {
 	return []archtest.Rule{
 		{
+			Name:  "keyescrow-imports-nothing-of-the-module",
+			Files: archtest.Files{Under: []string{"internal/keyescrow"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports(),
+			Hint:  "the encryption of backup keys serves a led host and a control station alike and knows neither",
+		},
+		{
 			Name:  "host-part-imports-only-its-own-packages",
 			Files: archtest.Files{Under: []string{"internal/host"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/...", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/backupforeign", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
-			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part; the software recipes are the one package family it reads, to turn them into actions, and the read model of the backups that exist without qhost the one other, to take one over",
+			Check: archtest.AllowImports("internal/host/...", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/backupforeign", "internal/keyescrow", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
+			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part; the software recipes are the one package family it reads, to turn them into actions, and the read model of the backups that exist without qhost the one other, to take one over; the encryption of backup keys for a control station knows no package at all",
 		},
 		{
 			Name:  "software-recipes-sit-below-the-host-changes",
@@ -227,12 +260,13 @@ func hostRules() []archtest.Rule {
 			Files: archtest.Files{Under: []string{"internal/hostservice"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/control", "internal/client", "internal/channeltest", "internal/admins", "internal/host/auditlog",
 				"internal/logview", "internal/proposals", "internal/host/hostproposal", "internal/host/usage", "internal/host/usagehistory", "internal/host/resourcealert", "internal/tools", "internal/notifier", "internal/credentials",
-				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/host/roothelper", "internal/host/hostservices", "internal/host/backuprun", "internal/host/hostadmin", "internal/host/securitystore", "internal/security/firewall", "internal/stationkeys", "internal/testwait",
-				"internal/security/assess", "internal/host/pkgmgr", "internal/schedule", "internal/window", "internal/heavy",
+				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/host/roothelper", "internal/host/hostservices", "internal/host/backuprun", "internal/host/backuptarget", "internal/host/hostadmin", "internal/host/securitystore", "internal/security/firewall", "internal/stationkeys", "internal/testwait",
+				"internal/security/assess", "internal/host/pkgmgr", "internal/host/profile", "internal/host/profilehost", "internal/schedule", "internal/window", "internal/heavy",
 				"internal/software/recipe", "internal/software/recipes",
-				"internal/pairclient", "internal/pairclient/pairclienttest", "internal/pairings", "internal/pairtoken", "internal/stationquery", "internal/areas"),
+				"internal/pairclient", "internal/pairclient/pairclienttest", "internal/pairings", "internal/keyescrow", "internal/pairtoken", "internal/stationquery", "internal/hostwatch", "internal/areas",
+				"internal/gitrepo", "internal/hostkey", "internal/hostkey/hostkeytest", "internal/host/profile"),
 			Hint: "the host service knows the wire protocol, the administrator check, the action log with its shared log views, the shared proposal store, the check of host proposals, the usage history store, " +
-				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, the client of the root helper, the reader of the system services, the reader of the accounts, the store of the security watch, the reader of the listening ports, the files the regular backup leaves, the security assessment with the reader of the updates, the schedule of the host with its window and the line of heavy tasks for the security report, the key file of the control stations, the software recipes whose secret settings its vault takes, the pairing with another host and its records, the query of the paired hosts, the purpose area switch, and nothing else of the deploy part or the command surface; " +
+				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, the client of the root helper, the reader of the system services, the reader of the accounts, the store of the security watch, the reader of the listening ports, the files the regular backup leaves, the list of the backup targets with their keys encrypted for control stations, the security assessment with the reader of the updates, the schedule of the host with its window and the line of heavy tasks for the security report, the key file of the control stations, the encryption of backup keys to a station, the software recipes whose secret settings its vault takes, the pairing with another host and its records, the rounds that query the paired hosts, the purpose area switch, the reader of Git repositories with the check of a server's host key and the profile format for the profile source, which it only reads, the assigned profiles with their comparison with the host, and nothing else of the deploy part or the command surface; " +
 				"it reaches the actions of the host only through that check, never the runner",
 		},
 		{

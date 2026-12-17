@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
+  (Ziele)  Regelmäßiges Backup                                                  
+────────────────────────────────────────────────────────────────────────────────
+       [ b Stände ] [ h prüfen ] [ v Schlüssel verwahren ] [ n Ziel hinzufügen ]
+  Die Backups dieses Hosts gehen an diese Ziele, je mit restic oder borg. Beim  
+  Einrichten eines Ziels entsteht dort sein Repository, und sein Schlüssel      
+  erscheint einmal: Verwahre ihn außerhalb dieses Hosts, sonst lassen sich die  
+  Backups nach dem Verlust des Hosts nicht mehr lesen. Die Liste enthält kein   
+  Geheimnis. Schlüssel und Zugang jedes Ziels liegen auf diesem Host mit        
+  systemd-creds verschlüsselt. Das Werkzeug des Ziels muss installiert sein:    
+  sudo qhost software install restic --confirm, oder borg statt restic.         
+                                                                                
+  Eine Leitstelle, die die Backup-Schlüssel dieses Hosts verwahrt, hat von      
+  manchen Schlüsseln noch keine Kopie. Verwahre sie jetzt, um die Kopien        
+  anzulegen: Jeder Schlüssel wird auf diesem Host so verschlüsselt, dass nur    
+  diese Leitstelle ihn lesen kann.                                              
+                                                                                
+  NAME     ART     WERKZEUG  REPOSITORY                   ANMELDUNG             
+  ─────────────────────────────────────────────────────────────────             
+> disk     Ordner  restic    /mnt/backup/restic           keine                 
+  offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort              
+                                                                                
+s Schlüssel zeigen  d entfernen  R Neu laden  q Beenden  ? Hilfe  k Aktionen    

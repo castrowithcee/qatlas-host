@@ -25,7 +25,14 @@ type Step interface {
 }
 
 // Package installs packages with the package manager of the host, and removes them again.
-type Package struct{ Names []string }
+type Package struct {
+	Names []string
+	// RPMNames are the names on a host of dnf where they differ from Names; Recipe.For puts them in place.
+	RPMNames []string
+	// RPMOrdered has dnf install the packages one after the other in the order of Names, each in a transaction of its
+	// own: within one transaction rpm orders only by dependencies, which a script of a package may not declare.
+	RPMOrdered bool
+}
 
 // Source adds a package source with its signing key, for apt in the deb822 format and for dnf as a .repo file.
 // A source may give one of the two forms; a host of the other family refuses the recipe. The keys are part of
@@ -95,7 +102,7 @@ func (p Package) validate() error {
 	if len(p.Names) == 0 {
 		return fmt.Errorf("a package step names no package")
 	}
-	for _, n := range p.Names {
+	for _, n := range slices.Concat(p.Names, p.RPMNames) {
 		if err := pkgmgr.ValidPackage(n); err != nil {
 			return err
 		}

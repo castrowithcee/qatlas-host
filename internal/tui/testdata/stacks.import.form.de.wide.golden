@@ -1,0 +1,24 @@
+◆ qhost                                                                                             v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Einen Stack importieren                                                                                               
+                                                                                                                        
+Hier wird ein Stack aus dem Archiv eingerichtet, das 'Export' auf einem anderen Host geschrieben hat. qhost liest zuerst
+das ganze Archiv und zeigt dir, was der Import tun würde. Vor deiner Bestätigung ändert sich nichts.                    
+                                                                                                                        
+             ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Datei      ║ _                                                                                                       ║
+             ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+             Absoluter Pfad des Archivs, einer Datei, die auf .tar.age endet.                                           
+             ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Passphrase │ leer                                                                                                    │
+             ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+             ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Ordner     │ leer                                                                                                    │
+             ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen                             tab Nächstes Feld  shift+tab Voriges Feld

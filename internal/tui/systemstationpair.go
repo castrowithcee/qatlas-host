@@ -2,6 +2,7 @@ package tui
 
 import (
 	"errors"
+	"strconv"
 	"strings"
 	"time"
 
@@ -36,14 +37,24 @@ const (
 	formStationPair   formKind = formStationInvite + 1
 )
 
+// The values of the choice that lets the station keep the backup keys of this host.
+const (
+	keepYes = "yes"
+	keepNo  = "no"
+)
+
 // defaultInviteExpiry is what the form offers for the life of a token.
 const defaultInviteExpiry = "1h"
 
 func (m *Model) openStationInvite() tea.Cmd {
 	f := m.newSettingsForm(formStationInvite, textTitleStationInvite, []kittui.FormField{
 		textField("id", textFieldStationID, textHintStationID, ""),
+		choiceField("role", textFieldStationRole, textHintStationRole,
+			[]kittui.Choice{choice(pairtoken.RoleRead, textRoleRead), choice(pairtoken.RolePropose, textRolePropose)}, pairtoken.RoleRead),
 		textField("expires", textFieldStationExpires, textHintStationExpires, defaultInviteExpiry),
 		textField("address", textFieldStationAddress, textHintStationAddress, ""),
+		choiceField("keep", textFieldStationKeep, textHintStationKeep,
+			[]kittui.Choice{choice(keepYes, textYes), choice(keepNo, textNo)}, keepYes),
 	})
 	if f != nil {
 		f.form.SetLead(textLeadStationInvite)
@@ -71,9 +82,24 @@ func (m *Model) stationIDTaken(id string) bool {
 	return false
 }
 
+// submitStationForm submits the form of the invitation or of the pairing, or of a proposal to a coupled host.
+func (m *Model) submitStationForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if f.kind == formCtlGroup || f.kind == formCtlGroupRename {
+		return m.submitGroupForm(f, v)
+	}
+	if f.kind >= formCtlUpdates {
+		return m.submitCtlForm(f, v)
+	}
+	if f.kind == formStationPair {
+		return m.submitStationPair(f, v)
+	}
+	return m.submitStationInvite(f, v)
+}
+
 func (m *Model) submitStationInvite(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	text := func(id string) string { return strings.TrimSpace(v[kittui.FieldID(id)].Text) }
 	id, expires, address := text("id"), text("expires"), text("address")
+	role := string(v["role"].Choice)
 	var ps []kittui.FormProblem
 	switch {
 	case id != "" && !control.ValidStationID(id):
@@ -98,8 +124,18 @@ func (m *Model) submitStationInvite(f *settingsForm, v map[kittui.FieldID]kittui
 	if address != "" {
 		args = append(args, "--address="+address)
 	}
-	question := m.text.Lookup(textAskStationInvite, shown, expires)
-	m.askSudo(sudoAsk{title: textTitleHostChange, question: question, consequence: m.text.Lookup(textWhatStationInvite), args: args,
+	if role == pairtoken.RolePropose {
+		args = append(args, "--role="+role)
+	}
+	keep := v["keep"].Choice != keepNo
+	args = append(args, "--keep-backup-keys="+strconv.FormatBool(keep))
+	keepText := textWhatStationKeepNo
+	if keep {
+		keepText = textWhatStationKeepYes
+	}
+	question := m.text.Lookup(textAskStationInvite, shown, m.stationRoleWord(role), expires)
+	consequence := m.text.Lookup(textWhatStationInvite, stationKeysFile(role)) + " " + m.text.Lookup(keepText)
+	m.askSudo(sudoAsk{title: textTitleHostChange, question: question, consequence: consequence, args: args,
 		run: func() tea.Cmd {
 			return m.runStationCommand(HostRequest{Args: args}, textStationInviteFailed, func(out []byte) bool { return m.stationInvited(out, question) })
 		}})
@@ -191,15 +227,20 @@ func (m *Model) stationPaired(out []byte) bool {
 		Role        string `json:"role"`
 		KeyType     string `json:"host_key_type"`
 		Fingerprint string `json:"host_key_fingerprint"`
+		KeepsKeys   bool   `json:"keeps_backup_keys"`
 	}
 	if !(sudoRun{out: out}).decode(&v) || v.Address == "" || v.ID == "" {
 		return false
 	}
 	t := m.text
+	kept := textStationPairedNoKeep
+	if v.KeepsKeys {
+		kept = textStationPairedKeep
+	}
 	m.hostNotice(t.Lookup(textStationPaired, kittui.Escape(v.Address), v.Port), dialogLines([]string{
 		t.Lookup(textStationPairedAs, kittui.Escape(v.ID), kittui.Escape(v.Role)),
 		t.Lookup(textStationPairedKey, kittui.Escape(v.KeyType), kittui.Escape(v.Fingerprint)),
-		t.Lookup(textStationPairedNote)}))
+		t.Lookup(kept), t.Lookup(textStationPairedNote)}))
 	return true
 }
 

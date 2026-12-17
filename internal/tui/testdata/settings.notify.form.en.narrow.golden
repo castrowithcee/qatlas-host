@@ -4,9 +4,7 @@
 ────────────────────────────────────────────────────────
   Add a notification channel                            
                                                         
-         ╭─────────────────────────────────────────────╮
-  Name   │ deploy-hook                                 │
-         ╰─────────────────────────────────────────────╯
+  …                                                     
          ╭─────────────────────────────────────────────╮
   Type   │ webhook                                   ▾ │
          ╰─────────────────────────────────────────────╯
@@ -16,6 +14,8 @@
          ║  [ ] recovered  [ ] recovery-failed         ║
          ║  [ ] update-available  [ ] patch-available  ║
          ║  [ ] not-ready  [ ] ready  [ ] check-failed ║
+         ║  [ ] resource-limit-near                    ║
+         ║  [ ] recurring-failure                      ║
          ╚═════════════════════════════════════════════╝
          space ticks; none ticked means all             
                                                         

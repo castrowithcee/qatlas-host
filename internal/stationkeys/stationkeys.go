@@ -1,12 +1,13 @@
-// Package stationkeys reads and writes the lines of the key file of the control station account. Each station is
-// one line:
+// Package stationkeys reads and writes the lines of the key file of a control station account. Each station is one
+// line:
 //
 //	restrict,command="/usr/local/bin/qhost control serve <id>" <type> <key> [<comment>]
 //
 // The id and the forced command are the whole line before the key; no other option is accepted, so a line that
-// anybody wrote differently grants nothing in the host service. The role is not part of the line: the only role
-// is reading, and a later role goes into the comment, which is free text, until it needs more. The same lines
-// serve the list and the removal of stations.
+// anybody wrote differently grants nothing in the host service. The role of a station is that of the account whose
+// key file holds the line, never a part of the line; the comment is free text, in which Key.Paired reads what pairing
+// wrote. The same lines serve the list and the
+// removal of stations.
 package stationkeys
 
 import (
@@ -90,16 +91,11 @@ func Parse(line string) (Key, bool) {
 	return k, true
 }
 
-// Read returns the stations in the key file below home, in file order; a line of another form is skipped. The
+// Read returns the stations and the invitations in the key file below home, each in file order; a line of another form
+// is skipped, and so is an invitation that names another role than role, that of the account the file belongs to. The
 // file belongs to somebody else, so it is read without following a link, as a regular file of at most MaxSize
 // owned by owner and writable by nobody else; anything else, a missing file included, is an error.
-func Read(home string, owner uint32) ([]Key, error) {
-	keys, _, err := ReadAll(home, owner)
-	return keys, err
-}
-
-// ReadAll is Read that also returns the invitations of the key file, in file order.
-func ReadAll(home string, owner uint32) ([]Key, []Invitation, error) {
+func Read(home, role string, owner uint32) ([]Key, []Invitation, error) {
 	data, err := readFile(home, owner)
 	if err != nil {
 		return nil, nil, err
@@ -109,7 +105,7 @@ func ReadAll(home string, owner uint32) ([]Key, []Invitation, error) {
 	for _, line := range strings.Split(string(data), "\n") {
 		if k, ok := Parse(line); ok {
 			keys = append(keys, k)
-		} else if inv, ok := ParseInvitation(line); ok {
+		} else if inv, ok := ParseInvitation(line, role); ok {
 			invs = append(invs, inv)
 		}
 	}

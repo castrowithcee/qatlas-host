@@ -102,6 +102,15 @@ func (d *Deployer) BackupSpace(ctx context.Context, st stacks.Stack, backup bool
 
 // Pull implements engine.Deployer.
 func (d *Deployer) Pull(ctx context.Context, st stacks.Stack, set map[string]string, log *engine.Log) error {
+	return d.pull(ctx, st, set, log)
+}
+
+// PullImages pulls the images of the stack as its files name them.
+func (d *Deployer) PullImages(ctx context.Context, st stacks.Stack, log Logger) error {
+	return d.pull(ctx, st, nil, log)
+}
+
+func (d *Deployer) pull(ctx context.Context, st stacks.Stack, set map[string]string, log Logger) error {
 	if err := d.Exec.PullVersions(ctx, st, set, log); err != nil {
 		return err
 	}
@@ -134,6 +143,11 @@ func (d *Deployer) Check(ctx context.Context, st stacks.Stack, log *engine.Log) 
 // Diagnose implements engine.FailureDiagnoser.
 func (d *Deployer) Diagnose(ctx context.Context, st stacks.Stack, log *engine.Log) engine.Findings {
 	return d.Exec.diagnose(ctx, st, log)
+}
+
+// DiagnoseContainer reads why one container failed; see Executor.diagnoseContainer.
+func (d *Deployer) DiagnoseContainer(ctx context.Context, id, stackDir string) (engine.ContainerFinding, error) {
+	return d.Exec.diagnoseContainer(ctx, id, stackDir)
 }
 
 // Restore implements engine.Deployer.

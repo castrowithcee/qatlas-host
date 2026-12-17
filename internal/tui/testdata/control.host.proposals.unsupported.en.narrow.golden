@@ -1,0 +1,44 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+5 Software Network Deployment[Control]Platform      
+────────────────────────────────────────────────────────
+            [ p install a recipe ] [ u install updates ]
+│ Swap                  0 B / 2.0 GiB  0 %             │
+│ Alerts                2                              │
+│ Last backup           2026-10-28 03:05:00 ok         │
+│ Open updates          7 (2 security), restart        │
+│ Restart needed        yes                            │
+│ Package list updated  2026-10-28 06:00:00            │
+╰──────────────────────────────────────────────────────╯
+╭─ File systems ───────────────────────────────────────╮
+│ /  40.0 GiB / 100.0 GiB  40 %                        │
+╰──────────────────────────────────────────────────────╯
+╭─ Alerts: out of memory, last 24 h ───────────────────╮
+│ 2026-10-28 03:40:00  worker                          │
+│ 2026-10-27 22:15:00  demo (demo-app.service)         │
+╰──────────────────────────────────────────────────────╯
+╭─ Pairing ────────────────────────────────────────────╮
+│ Address                         web.example.org      │
+│ Port                            22                   │
+│ Host key type                   ssh-ed25519          │
+│ ID of this station on the host  office               │
+│ Role                            propose              │
+│ Paired since                    2026-10-20 08:00:00  │
+│ Group                           -                    │
+│ Host key fingerprint                                 │
+│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
+╰──────────────────────────────────────────────────────╯
+╭─ Backup keys ────────────────────────────────────────╮
+│ This host is of an older version and does not offer  │
+│ to keep its backup keys. After its update, remove    │
+│ this station on that host and invite it again.       │
+╰──────────────────────────────────────────────────────╯
+╭─ Proposals ──────────────────────────────────────────╮
+│ Nothing changes on the host until an administrator   │
+│ there applies a proposal. The state comes from the   │
+│ host each time.                                      │
+│                                                      │
+│ The version of qhost on that host does not know      │
+│ proposals from a control station.                    │
+│ Next step: Update qhost on that host, then press R.  │
+╰──────────────────────────────────────────────────────╯
+esc back  s show keys  q quit  ? help  k actions        

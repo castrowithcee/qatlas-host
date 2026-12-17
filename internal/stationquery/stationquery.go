@@ -2,8 +2,8 @@
 // permanent key of this instance, checks the host key against the pairing, asks the fixed questions of the
 // forced command and returns what the host answered. The host is not trusted: every answer line is bounded,
 // decoded strictly and checked, its texts are cleaned and its numbers limited before anything is shown. The
-// station only sends questions and, to swap its key, the public half of its new key, never anything else about
-// itself or another host.
+// station only sends questions, the proposals of a person and, to swap its key, the public half of its new key,
+// never anything else about itself or another host.
 package stationquery
 
 import (
@@ -72,11 +72,13 @@ type Result struct {
 	Reason    Reason
 	CheckedAt time.Time
 
-	Version Reading[string]
-	Usage   Reading[control.HostUsageResult]
-	Alerts  Reading[[]control.StationAlert]
-	// LastBackup and OpenUpdates have no question yet: they are never available.
-	LastBackup, OpenUpdates Reading[struct{}]
+	Version     Reading[string]
+	Usage       Reading[control.HostUsageResult]
+	Alerts      Reading[[]control.StationAlert]
+	LastBackup  Reading[control.StationBackupResult]
+	OpenUpdates Reading[control.HostUpdatesResult]
+	// BackupKeys are encrypted to this station; nothing but their form is checked.
+	BackupKeys Reading[control.StationBackupKeysResult]
 }
 
 // Name is how a host is called: its address, with the port when it is not 22.
@@ -137,7 +139,7 @@ func dial(ctx context.Context, p pairings.Pairing, signer ssh.Signer) (client *s
 	}
 	var mismatch bool
 	cfg := &ssh.ClientConfig{
-		User:              control.StationUser,
+		User:              control.StationLogin(p.Role),
 		Auth:              []ssh.AuthMethod{ssh.PublicKeys(signer)},
 		HostKeyAlgorithms: algs,
 		HostKeyCallback: func(_ string, _ net.Addr, k ssh.PublicKey) error {
@@ -252,9 +254,13 @@ func converse(client *ssh.Client, res *Result) error {
 		}
 		res.Alerts = Reading[[]control.StationAlert]{Available: true, Value: cleanAlerts(a.OOM)}
 	}
+	if err := askReadings(in, br, res); err != nil {
+		return err
+	}
 	if br.Buffered() > 0 {
 		return reasonError(ReasonInvalidAnswer)
 	}
+	askBackupKeys(in, br, res)
 	return nil
 }
 

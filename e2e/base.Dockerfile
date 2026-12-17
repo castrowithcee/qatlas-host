@@ -201,10 +201,12 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # A package source on disk for the update tests, since the host has no internet when they run: the counterpart of the
 # Debian one above. Dummy packages in two versions: the old ones are installed, the new ones sit in the repository
 # /srv/e2e-rpm, where an advisory (updateinfo.xml) names qhost-e2e-security 1.1 as a security update. A third dummy
-# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe. restic and borgbackup are real
-# packages of EPEL, kept for the section epel (see below). e2e/lib writes the .repo file, so the source is off until a
+# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe, and neither is mc, a stand-in for the
+# package of the distribution, nor wireguard-tools, the real one; systemd-resolved, which it needs, is in the image. restic,
+# borgbackup, fzf, micro and fail2ban-server are real packages of EPEL, kept for the sections epel and fail2ban (see
+# below). e2e/lib writes the .repo file, so the source is off until a
 # test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
-RUN dnf install -y rpm-build createrepo_c && dnf clean all
+RUN dnf install -y rpm-build createrepo_c systemd-resolved && dnf clean all
 
 # The service of the automatic updates, installed with its timer off like unattended-upgrades on Debian: the host
 # reaches no package source of the internet when the tests run.
@@ -217,7 +219,7 @@ RUN set -eu; \
 	repo=/srv/e2e-rpm; old=/var/lib/qhost-e2e/old; top=$(mktemp -d); \
 	mkdir -p "$repo" "$old"; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo" \
-		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo" "qhost-e2e-recipe 1.0 $repo"; do \
+		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo" "qhost-e2e-recipe 1.0 $repo" "mc 1.0 $repo"; do \
 		set -- $spec; \
 		printf 'Name: %s\nVersion: %s\nRelease: 1\nSummary: e2e dummy package\nLicense: MIT\nBuildArch: noarch\n%%description\ne2e dummy package\n%%files\n' \
 			"$1" "$2" >"$top/p.spec"; \
@@ -226,6 +228,8 @@ RUN set -eu; \
 	done; \
 	rm -rf "$top"; \
 	rpm -i "$old"/*.rpm; \
+	dnf download --destdir "$repo" wireguard-tools; \
+	rpm -i --test "$repo"/wireguard-tools-*.rpm; \
 	createrepo_c -q "$repo"; \
 	printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<updates>' \
 		'<update from="qhost-e2e" status="stable" type="security" version="1">' \
@@ -239,21 +243,25 @@ RUN set -eu; \
 	modifyrepo_c /tmp/updateinfo.xml "$repo/repodata"; \
 	rm -f /tmp/updateinfo.xml
 
-# A copy of EPEL for the section epel, which serves it on the simulated host for the metalink of the Fedora project and
-# for a mirror: the real restic and borgbackup packages with the signature of EPEL, which the key of the recipe checks, an
-# index made here, and a metalink that names it, as mirrors.fedoraproject.org does for a mirror. Everything the two packages
-# need is installed and stays in the image, as for the package source of Docker below; they and the EPEL key are taken out
-# again, so that the host has no EPEL. /srv/e2e-crb is the empty repository of the stand-in for CRB, whose .repo file the
+# A copy of EPEL for the sections epel and fail2ban, which serve it on the simulated host for the metalink of the Fedora
+# project and for a mirror: the real restic, borgbackup, fzf, micro and fail2ban-server packages with the signature of EPEL, which the
+# key of the recipe checks, an index made here, and a metalink that names it, as mirrors.fedoraproject.org does for a
+# mirror. With fail2ban-server comes fail2ban-selinux, which it needs where the targeted policy is installed. Everything the
+# packages need is installed and stays in the image, as for the package source of Docker below; they and the EPEL key are
+# taken out again, so that the host has no EPEL. What fail2ban needs of the distribution is installed by name, so that dnf
+# does not take it away with fail2ban. /srv/e2e-crb is the empty repository of the stand-in for CRB, whose .repo file the
 # section writes.
 RUN set -eu; \
 	major=$(rpm -E %rhel); arch=$(uname -m); mirror=epel-mirror.qhoste2e.test; top=/srv/e2e-epel; \
 	repo=$top/pub/epel/$major/Everything/$arch; \
 	dnf install -y epel-release; \
 	dnf config-manager --set-enabled crb; \
-	dnf install -y restic borgbackup; \
+	dnf install -y python3-systemd nftables policycoreutils-python-utils; \
+	dnf install -y restic borgbackup fzf micro fail2ban-server; \
 	mkdir -p "$repo"; \
-	dnf download --destdir "$repo" restic borgbackup; \
-	rpm -e restic borgbackup; \
+	dnf download --destdir "$repo" restic borgbackup fzf micro fail2ban-server fail2ban-selinux; \
+	rpm -e restic borgbackup fzf micro $(rpm -qa 'fail2ban*'); \
+	rm -rf /etc/fail2ban /var/lib/fail2ban; \
 	dnf remove -y epel-release; \
 	for key in $(rpm -qa gpg-pubkey --queryformat '%{NAME}-%{VERSION}-%{RELEASE} %{SUMMARY}\n' | awk 'tolower($0) ~ /epel/ { print $1 }'); do rpm -e "$key"; done; \
 	dnf config-manager --set-disabled crb; \
@@ -271,15 +279,41 @@ RUN set -eu; \
 	mkdir -p /srv/e2e-crb && createrepo_c -q /srv/e2e-crb; \
 	chmod -R a+rX /srv/e2e-epel /srv/e2e-crb
 
+# A copy of the package source of Tailscale for the section tailscale: the real package of this release with the signature
+# of Tailscale, which the key of the recipe checks, and an index made here. What the package needs is installed and stays
+# in the image; the package itself is not installed.
+RUN set -eu; \
+	repo=/srv/e2e-tailscale/stable/rhel/$(rpm -E %rhel)/$(uname -m); \
+	mkdir -p "$repo"; \
+	printf '[e2e-tailscale]\nname=tailscale\nbaseurl=https://pkgs.tailscale.com/stable/rhel/%s/$basearch\ngpgcheck=0\n' "$(rpm -E %rhel)" \
+		>/etc/yum.repos.d/e2e-tailscale.repo; \
+	dnf install -y iptables iproute; \
+	dnf download --destdir "$repo" tailscale; \
+	dnf install -y "$repo"/tailscale*.rpm; \
+	rpm -e tailscale; \
+	rm -rf /etc/yum.repos.d/e2e-tailscale.repo /etc/default/tailscaled* /var/lib/tailscale; \
+	dnf clean all; \
+	createrepo_c -q "$repo"; \
+	chmod -R a+rX /srv/e2e-tailscale
+
+# The copy of the CrowdSec Hub (stage crowdsec-mirror) and beside it a copy of the RPM package source of CrowdSec for the
+# section crowdsec: the real packages with the signature of CrowdSec, which the key of the recipe checks, and an index made
+# here. What the packages need is installed and stays in the image.
+COPY --from=crowdsec-mirror /srv/e2e-crowdsec /srv/e2e-crowdsec
+RUN set -eu; \
+	path=crowdsec/crowdsec/rpm_any/rpm_any/$(uname -m); repo=/srv/e2e-crowdsec/$path; \
+	mkdir -p "$repo"; \
+	dnf install -y gettext nftables; \
+	dnf download --repofrompath="e2e-crowdsec,https://packagecloud.io/$path" --disablerepo='*' --enablerepo=e2e-crowdsec \
+		--destdir "$repo" crowdsec crowdsec-firewall-bouncer-nftables; \
+	rpm -i --test --nosignature "$repo"/*.rpm; \
+	dnf clean all; \
+	createrepo_c -q "$repo"; \
+	chmod -R a+rX /srv/e2e-crowdsec
+
 # RHEL gives newuidmap and newgidmap file capabilities, which do not take effect in the simulated host; the setuid
 # bit, as on Debian, lets the rootless engine map its sub-IDs.
 RUN chmod u+s /usr/bin/newuidmap /usr/bin/newgidmap
-
-# Temporary: qhost does not yet find itself under sudo on RHEL, whose secure_path lacks /usr/local/bin. Until it
-# does, the host extends secure_path.
-RUN printf 'Defaults secure_path = /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n' \
-		>/etc/sudoers.d/00-secure-path \
-	&& chmod 0440 /etc/sudoers.d/00-secure-path
 
 RUN mkdir -p /etc/docker \
 	&& echo '{"registry-mirrors": ["https://registry.qhoste2e.test"]}' >/etc/docker/daemon.json

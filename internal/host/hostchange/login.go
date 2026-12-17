@@ -3,6 +3,7 @@ package hostchange
 import (
 	"errors"
 	"fmt"
+	"net/netip"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -43,25 +44,49 @@ func LoginStart(proc string, pid int) (time.Time, error) {
 // LoginPort returns the port of the host that the SSH login of the process pid came in on, as sshd told the
 // program it started for the connection in SSH_CONNECTION. It finds the login the same way as LoginStart.
 func LoginPort(proc string, pid int) (int, error) {
-	below, _, err := sshLogin(proc, pid)
+	f, err := sshConnection(proc, pid)
 	if err != nil {
 		return 0, err
 	}
+	port, err := strconv.Atoi(f[3])
+	if err != nil {
+		return 0, errors.New("the SSH login does not say which port it came in on")
+	}
+	return port, nil
+}
+
+// LoginAddr returns the address the SSH login of the process pid came from, as sshd told the program it started for the
+// connection in SSH_CONNECTION.
+func LoginAddr(proc string, pid int) (netip.Addr, error) {
+	f, err := sshConnection(proc, pid)
+	if err != nil {
+		return netip.Addr{}, err
+	}
+	a, err := netip.ParseAddr(f[0])
+	if err != nil {
+		return netip.Addr{}, errors.New("the SSH login does not say where it came from")
+	}
+	return a.Unmap(), nil
+}
+
+// sshConnection returns client address, client port, server address and server port of the login of pid.
+func sshConnection(proc string, pid int) ([]string, error) {
+	below, _, err := sshLogin(proc, pid)
+	if err != nil {
+		return nil, err
+	}
 	env, err := os.ReadFile(filepath.Join(proc, strconv.Itoa(below), "environ"))
 	if err != nil {
-		return 0, fmt.Errorf("process %d: %w", below, err)
+		return nil, fmt.Errorf("process %d: %w", below, err)
 	}
 	for _, v := range strings.Split(string(env), "\x00") {
 		if conn, ok := strings.CutPrefix(v, "SSH_CONNECTION="); ok {
-			// client address, client port, server address, server port
 			if f := strings.Fields(conn); len(f) == 4 {
-				if port, err := strconv.Atoi(f[3]); err == nil {
-					return port, nil
-				}
+				return f, nil
 			}
 		}
 	}
-	return 0, errors.New("the SSH login does not say which port it came in on")
+	return nil, errors.New("the SSH login does not say where it came from")
 }
 
 // sshLogin walks up from pid to the nearest sshd process and returns the process just below it, which sshd

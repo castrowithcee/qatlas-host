@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net/netip"
 	"strings"
 	"time"
 )
@@ -37,7 +38,8 @@ type Recorder func(AuditEntry) error
 // Result is the report of an apply or an undo.
 type Result struct {
 	Entry Entry
-	// Warning is set when the change stands but the journal or the audit log could not be completed.
+	// Warning is set when the change stands but the journal or the audit log could not be completed, or its plan has a
+	// Notice.
 	Warning string
 }
 
@@ -61,6 +63,9 @@ type Runner struct {
 	// LoginPort tells the port of the host that the SSH login of the caller came in on; Confirm needs it for a change
 	// of the SSH port only, and nil means it cannot be found.
 	LoginPort func() (int, error)
+	// LoginAddr tells the address that the SSH login of the caller came from; Confirm needs it for the closing of SSH
+	// to the outside only, and nil means it cannot be found.
+	LoginAddr func() (netip.Addr, error)
 	// Live receives the output of the commands of a plan that asks for it (Plan.Live) while they run; nil
 	// keeps the output out of sight, as for every other plan.
 	Live io.Writer
@@ -69,28 +74,37 @@ type Runner struct {
 // Apply runs an action. An error means nothing was changed; a change that failed or was taken back is a
 // Result whose Entry.Result says so.
 func (r *Runner) Apply(ctx context.Context, id string, args []string, secret []byte) (Result, error) {
-	def, ok := r.Registry.Lookup(id)
-	if !ok {
-		return Result{}, fmt.Errorf("unknown action %q", id)
-	}
-	plan, err := def.Plan(args, secret)
+	j, err := r.jobOf(id, args, secret)
 	if err != nil {
 		return Result{}, err
 	}
+	return r.run(ctx, j)
+}
+
+// jobOf plans an action and refuses what Apply refuses before it looks at the host.
+func (r *Runner) jobOf(id string, args []string, secret []byte) (job, error) {
+	def, ok := r.Registry.Lookup(id)
+	if !ok {
+		return job{}, fmt.Errorf("unknown action %q", id)
+	}
+	plan, err := def.Plan(args, secret)
+	if err != nil {
+		return job{}, err
+	}
 	reversible := plan.NotReversible == ""
 	if reversible && def.Inverse == nil {
-		return Result{}, fmt.Errorf("action %s declares neither an inverse nor a reason", id)
+		return job{}, fmt.Errorf("action %s declares neither an inverse nor a reason", id)
 	}
 	if r.RevertAfter != 0 {
 		plan.RevertAfter = r.RevertAfter
 	}
 	if err := CheckRevertAfter(plan); err != nil {
-		return Result{}, err
+		return job{}, err
 	}
 	if plan.RevertAfter > 0 && r.OrderRevert == nil {
-		return Result{}, errors.New("this program cannot take a change back after a deadline")
+		return job{}, errors.New("this program cannot take a change back after a deadline")
 	}
-	return r.run(ctx, job{
+	return job{
 		action: id, args: args, plan: plan, secret: secret, reversible: reversible,
 		restore: func(prev json.RawMessage) (Plan, error) {
 			if !reversible {
@@ -98,7 +112,32 @@ func (r *Runner) Apply(ctx context.Context, id string, args []string, secret []b
 			}
 			return def.Inverse(prev)
 		},
-	})
+	}, nil
+}
+
+type runnerKey struct{}
+
+// applyWithin runs another action from a built-in step, whose run holds the lock of the journal: with its own entry, its
+// own way back and its own place in the audit log. An error says that the change does not stand.
+func applyWithin(ctx context.Context, id string, args ...string) error {
+	r, ok := ctx.Value(runnerKey{}).(*Runner)
+	if !ok {
+		return errors.New("there is no run to carry out " + id)
+	}
+	j, err := r.jobOf(id, args, nil)
+	if err != nil {
+		return err
+	}
+	res, err := r.runLocked(ctx, j)
+	switch {
+	case err != nil:
+		return err
+	case res.Entry.Result == ResultRestored:
+		return errors.New(res.Entry.Error + "; the previous state is back")
+	case res.Entry.Result != ResultApplied:
+		return errors.New(res.Entry.Error)
+	}
+	return nil
 }
 
 // PreviewUndo builds the plan of the undo of a journal entry without locking or changing anything. It refuses
@@ -224,7 +263,7 @@ func (r *Runner) run(ctx context.Context, j job) (Result, error) {
 }
 
 func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
-	ctx = withRecipeVault(withActor(ctx, r.SudoUID), r.Vault)
+	ctx = context.WithValue(withRecipeVault(withActor(ctx, r.SudoUID), r.Vault), runnerKey{}, r)
 	for _, c := range j.plan.Commands {
 		if err := validateCommand(c); err != nil {
 			return Result{}, err
@@ -260,31 +299,14 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 				problem, failed = "record the resulting state: "+scrub(serr.Error()), len(j.plan.Commands)
 			}
 		} else {
-			prev, e.Previous = sealed, sealed
+			e.Previous = sealed
 		}
 	}
 	if problem == "" {
 		problem = r.verify(ctx, j.plan, &e, scrub)
 	}
-	e.Result = ResultApplied
-	switch {
-	case problem != "" && failed == 0 && !j.plan.PartialSteps:
-		// No step of this plan stood, so there is nothing of this run to take back. Restoring anyway could
-		// act on a state this run did not make, such as an account of the same name that appeared since
-		// the previous state was recorded.
-		e.Error = problem + "; nothing was taken back because no step of this change completed"
-		e.Result = ResultFailed
-	case problem != "":
-		e.Error = problem
-		e.Result = ResultFailed
-		if rerr := r.restore(ctx, j, prev, scrub); rerr != "" {
-			e.Error += "; restore failed: " + rerr
-		} else {
-			e.Restored, e.Result = true, ResultRestored
-		}
-	}
-
-	res := Result{Entry: e}
+	r.settle(ctx, j, &e, problem, failed, scrub)
+	res := Result{Entry: e, Warning: scrub(j.plan.notice(e))}
 	if err := r.Journal.Write(e); err != nil {
 		res.Warning = joinWarning(res.Warning, "the journal entry could not be completed: "+err.Error())
 	}
@@ -302,6 +324,38 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 		}
 	}
 	return res, nil
+}
+
+// settle sets the result of a run: without a problem the change stands, else it is taken back from the previous state of
+// the entry. failed is the index of the command that failed.
+func (r *Runner) settle(ctx context.Context, j job, e *Entry, problem string, failed int, scrub func(string) string) {
+	e.Result = ResultApplied
+	switch {
+	case problem == "":
+	case j.plan.TakesBack:
+		e.Error, e.Result = problem, ResultFailed
+	case failed == 0 && !j.plan.PartialSteps:
+		// No step of this plan stood, so there is nothing of this run to take back. Restoring anyway could
+		// act on a state this run did not make, such as an account of the same name that appeared since
+		// the previous state was recorded.
+		e.Error = problem + "; nothing was taken back because no step of this change completed"
+		e.Result = ResultFailed
+	default:
+		e.Error, e.Result = problem, ResultFailed
+		if rerr := r.restore(ctx, j, e.Previous, scrub); rerr != "" {
+			e.Error += "; restore failed: " + rerr
+		} else {
+			e.Restored, e.Result = true, ResultRestored
+		}
+	}
+}
+
+// notice is the Notice of the plan for the entry e of a change that stands.
+func (p Plan) notice(e Entry) string {
+	if e.Result != ResultApplied || p.Notice == nil {
+		return ""
+	}
+	return p.Notice()
 }
 
 // verify runs the check of the plan and then orders taking the change back after its deadline. It returns the

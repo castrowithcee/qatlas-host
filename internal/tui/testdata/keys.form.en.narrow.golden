@@ -4,44 +4,44 @@
    Overview   Update rules   ▸Backup   Compose   Check  
 ────────────────────────────────────────────────────────
   Backup of a stack                                     
-                                                        
-  Backup of the stack demo-stack. Update rules, check   
-  and compose files stay as they are.                   
-                                                        
-                     ╔═════════════════════════════════╗
-> ╔═ Actions ════════════════════════════════════════╗ ║
-  ║ / search…                                        ║ ║
-  ║                                                  ║═╝
-  ║ This screen                                      ║f 
-  ║ > F2         save                                ║s 
-  ║ >            Saves your changes.                 ║  
-  ║   tab        next field                          ║─╮
-  ║              Moves to the next field of the      ║ │
-  ║              form.                               ║─╯
-  ║   shift+tab  previous field                      ║─╮
-  ║              Moves to the previous field of the  ║ │
-  ║              form.                               ║ │
+  ╔═ Actions ════════════════════════════════════════╗  
+  ║ / search…                                        ║  
+  ║                                                  ║  
+  ║ This screen                                      ║  
+  ║ > enter      open or confirm                     ║═╗
+> ║ >            Opens the choices of the field, or  ║ ║
+  ║ >            takes the marked entry.             ║ ║
+  ║   F2         save                                ║═╝
+  ║              Saves your changes.                 ║f 
+  ║   tab        next field                          ║s 
+  ║              Moves to the next field of the      ║  
+  ║              form.                               ║─╮
+  ║   shift+tab  previous field                      ║ │
+  ║              Moves to the previous field of the  ║─╯
+  ║              form.                               ║─╮
   ║                                                  ║ │
-  ║ Everywhere                                       ║─╯
-  ║   ?/F9       help                                ║─╮
-  ║              Opens the help with topics and the  ║ │
-  ║              keys of this screen.                ║─╯
-  ║   :          commands                            ║─╮
-  ║              Opens the command line to run a     ║ │
-  ║              command by name.                    ║─╯
-  ║   F3         running work                        ║─╮
-  ║              Lists the work under way and how    ║ │
-  ║              the last work ended.                ║─╯
-  ║   ctrl+c     quit                                ║─╮
-  ║              Ends the program at once, without   ║ │
-  ║              asking.                             ║─╯
+  ║ Everywhere                                       ║ │
+  ║   ?/F9       help                                ║ │
+  ║              Opens the help with topics and the  ║─╯
+  ║              keys of this screen.                ║─╮
+  ║   :          commands                            ║ │
+  ║              Opens the command line to run a     ║─╯
+  ║              command by name.                    ║─╮
+  ║   F3         running work                        ║ │
+  ║              Lists the work under way and how    ║─╯
+  ║              the last work ended.                ║─╮
+  ║   ctrl+c     quit                                ║ │
+  ║              Ends the program at once, without   ║─╯
+  ║              asking.                             ║─╮
+  ║   esc        back                                ║ │
+  ║              Goes back one step or closes what   ║─╯
+  ║              is open.                            ║  
+  ║   k/F4       actions                             ║  
+  ║              Lists every action of this screen   ║  
+  ║              with its key and a sentence on what ║  
+  ║              it does.                            ║  
   ║                                                  ║  
   ║ enter run  / search  esc/k close    ↑ up  ↓ down ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
 [ F2 save ]  [ esc discard ]                            
 enter choose  F2 save  esc discard  ? help  k actions   

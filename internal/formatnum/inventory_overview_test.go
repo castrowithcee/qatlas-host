@@ -38,11 +38,15 @@ var overview = map[string]struct {
 	"notify-follow-allow.json (host service)": {Service: "host", Key: "notify-follow-allow.json", Dirs: []string{"notifier"}},
 	"notify-channels.json (host service)":     {Service: "host", Key: "notify-channels.json", Dirs: []string{"notifier"}},
 	"usage-history.json":                      {Service: "host", Key: "usage-history.json", Dirs: []string{"hostservice", "host/usagehistory"}},
+	"container-metrics.json":                  {Service: "deploy", Key: "container-metrics.json", Dirs: []string{"service", "containermetrics"}},
 	"metrics.db (SQLite: application_id, then the migration history)": {Service: "host", Key: "metrics.db", Dirs: []string{"hostservice"}},
+	"runtime.db (SQLite: application_id, then the migration history)": {Service: "deploy", Key: "runtime.db", Dirs: []string{"service", "runtimedb"}},
 	"security.db (SQLite: the migration history)":                     {Service: "host", Key: "security.db", Dirs: []string{"hostservice", "host/securitystore"}},
 
 	"/etc/qhost-deploy/window.json":                                                     {Reason: "a file below /etc, which no service keeps data in"},
 	"/etc/qhost-deploy/backup.json":                                                     {Reason: "a file below /etc, which no service keeps data in"},
+	"/etc/qhost/profile/<layer>.origin.json":                                            {Reason: "a file below /etc, which no service keeps data in"},
+	"profile-source.json":                                                               {Reason: "the one profile source with its last state, which its own commands show, not a store to size or trim"},
 	"/etc/qhost/areas.json":                                                             {Reason: "a file below /etc, which no service keeps data in"},
 	"/etc/qhost/schedule.json":                                                          {Reason: "a file below /etc, which no service keeps data in"},
 	"/var/spool/qhost-events/<instance>/<time>-<id>.json":                               {Reason: "events a deploy instance hands to the host service, removed once read; no state folder"},
@@ -60,9 +64,14 @@ var overview = map[string]struct {
 	"journal/<id>.json":                                                                 {Reason: "the journal is below /var/lib/qhost-host, root 0700, which no service may read"},
 	"stacks-repo.json (earlier format, read for the transition)":                        {Reason: "a format of an earlier release that is only read"},
 	"control-pairings.json":                                                             {Reason: "the hosts this instance is coupled to; no list or storage view shows them yet"},
+	"removals/<stack>.json":                                                             {Reason: "the record of an unfinished removal, a few lines that go when the removal is complete"},
 	"dumps/result.json":                                                                 {Reason: "the last dump of each database and the result of the run, replaced by the next run; no storage view lists it yet"},
 	"/var/lib/qhost-backup/dumps (host service)":                                        {Reason: "a summary of the last dumps that the backup unit hands to the host service, a few lines that no list or storage view shows"},
+	"<file>.tar.age (manifest.json, its first entry)":                                   {Reason: "a file the admin names and carries to another host, not in a state folder"},
 	"control-key.json":                                                                  {Reason: "the permanent SSH key of this instance as a control station; it is never listed or measured"},
+	"control-backup-keys.json":                                                          {Reason: "the backup keys of the coupled hosts, encrypted; nothing trims them, because a key is needed just when its host is lost"},
+	"/etc/qhost/backup-keys.json":                                                       {Reason: "a file below /etc, which no service keeps data in"},
+	"control-escrow-key.json":                                                           {Reason: "the key this instance reads the backup keys of its coupled hosts with; it is never listed or measured"},
 }
 
 // stringLiterals returns every string literal of the non-test sources in the packages below internal/.

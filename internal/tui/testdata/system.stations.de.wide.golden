@@ -3,10 +3,10 @@
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                [ d entfernen ] [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
-  KENNUNG  ROLLE  FINGERABDRUCK DES SCHLÜSSELS                        LETZTER ZUGRIFF                                   
-  ───────────────────────────────────────────────────────────────────────────────────────                               
-> office   read   SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  2026-10-28 09:30:00                               
-  lab      read   SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  nie                                               
+  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS                        SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF            
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────        
+> office   lesen     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  nein                2026-10-28 09:30:00        
+  lab      anfragen  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  nein                nie                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

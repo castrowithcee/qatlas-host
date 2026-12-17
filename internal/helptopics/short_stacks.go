@@ -53,6 +53,8 @@ const containersShort = `qhost container list and show read the containers of th
 - qhost container logs <name> reads the output; --since, --until, --tail and --follow narrow it, and secret values are masked.
 - --metrics adds CPU and memory; an action asks first, and without a terminal --yes is required.
 - The failure monitor checks own stacks on container events and repairs a failure by restarts.
+- qhost container stats <stack> shows the peaks and typical values of CPU, memory and processes over a period.
+- qhost container metrics-settings sets how long the history of the container resources is kept.
 
 Examples:
 - qhost container list --metrics

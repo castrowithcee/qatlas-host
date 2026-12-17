@@ -4,7 +4,8 @@
 # interface started without sudo sets up a target in a folder in its area Backups: the key shows once, a wrong last
 # group sets up nothing, the right one asks with the commands, sudo -v asks for the password and restic init creates
 # the repository. The interface then checks the target, shows the same key again through sudo and removes the target,
-# whose repository stays. The command line in a terminal sets up an SFTP target on the git platform with an SSH key
+# whose repository stays; with the key of that repository it sets the target up again and lists a snapshot of another
+# host in it, while a wrong key sets up nothing. The command line in a terminal sets up an SFTP target on the git platform with an SSH key
 # made for the scenario the same way; show-key needs sudo, check shows the free space and opens the repository, and
 # remove keeps the repository. Neither the key nor the access stands in plain text in the list, below the encrypted
 # credentials, in the system journal or in a log or the state of qhost. A backup with restic that was set up without
@@ -29,6 +30,27 @@ bt_ssh_key=/root/e2e-backup-target-key
 # bt_key_on_screen prints the key of the backups the screen shows: eight groups of four lowercase letters and digits.
 bt_key_on_screen() {
 	tui_screen | grep -oE '[a-z2-7]{4}(-[a-z2-7]{4}){7}' | head -n 1
+}
+
+# bt_attach_form leads the interface through the forms of a target e2e-local with the repository that exists in
+# bt_local, types the key $1 and answers the question of the change with yes.
+bt_attach_form() {
+	tui_send n
+	tui_wait 'New backup target' 10
+	tui_type e2e-local
+	tui_send Down Down Down Right
+	tui_wait 'use an existing one' 10
+	tui_send F2
+	tui_wait 'Backup target e2e-local' 10
+	tui_type "$bt_local"
+	tui_send F2
+	tui_wait 'Key of the repository of e2e-local' 10
+	tui_type "$1"
+	tui_has "$1" && fail "the form shows the key that was typed: $(tui_screen)"
+	tui_send F2
+	tui_wait 'the regular backup is' 15
+	tui_has 'qhost-backup-e2e-local-adopt' || fail "the question does not show that the repository is opened: $(tui_screen)"
+	tui_send y
 }
 
 # bt_listed prints the row of the target $1 as qhost backup target list shows it to the administrator without sudo,
@@ -196,6 +218,28 @@ scenario_backup_target_tui() {
 	tui_wait 'No target yet. Add one to start.' 15
 	bt_nothing_set_up e2e-local
 	docker exec "$host" test -f "$bt_local/config" || fail "removing the target deleted the repository in $bt_local"
+
+	step 'a wrong key of the repository that exists sets up nothing'
+	docker exec -e RESTIC_PASSWORD="$bt_key" "$host" restic --no-cache -q -r "$bt_local" backup --host e2e-lost --tag qhost /etc/hostname >/dev/null 2>&1 ||
+		fail 'cannot save a snapshot of another host to the repository'
+	bt_attach_form "${bt_key%????}0000"
+	bt_tui_wait 'Failed, previous state restored' 120
+	tui_send Enter
+	tui_wait 'No target yet. Add one to start.' 15
+	bt_nothing_set_up e2e-local
+
+	step 'with its key the interface sets the target up again without restic init and lists the snapshot of the other host'
+	bt_attach_form "$bt_key"
+	bt_tui_wait 'Snapshots in the repository of the target e2e-local' 180
+	tui_wait 'Done: Set up the backup target e2e-local' 15
+	tui_excerpt 'Snapshots in the repository of the target e2e-local' 20
+	tui_send Enter
+	tui_wait 'snapshots of other hosts: e2e-lost' 15
+	tui_has "$bt_key" && fail "the key is on the screen after the set-up: $(tui_screen)"
+	bt_listed e2e-local | jq -e --arg r "$bt_local" '.repository == $r' >/dev/null || fail "backup target list does not show e2e-local: $(bt_listed e2e-local)"
+	br_status | jq -e '.enabled == false' >/dev/null || fail "setting up the target switched the regular backup on: $(br_status)"
+	out=$(as_admin 'sudo qhost backup target remove e2e-local --confirm 2>&1') || fail "backup target remove e2e-local failed: $out"
+	bt_nothing_set_up e2e-local
 	tui_send Escape
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
@@ -206,7 +250,7 @@ scenario_backup_target_tui() {
 	docker exec "$host" rm -rf "${bt_local%/*}"
 	docker exec "$host" usermod -p '!' "$admin" || fail "cannot lock the password of $admin again"
 	docker exec -u "$admin" "$host" sudo -K || fail "cannot remove the sudo timestamp of $admin"
-	log "scenario: the interface set up, checked, showed and removed the target e2e-local"
+	log "scenario: the interface set up, checked, showed and removed the target e2e-local and set it up again with its key"
 }
 
 # bt_sftp_add starts backup target add of the SFTP target with sudo in a fresh terminal of the administrator, which
@@ -508,6 +552,8 @@ $hook_signing_value
 	br_in_snapshot /var/lib/qhost-host/vault/machine-key && fail 'the snapshot holds the machine key of the vault'
 	br_in_snapshot "$br_marker_stack" && fail "the snapshot holds $br_marker_stack, below a folder backups"
 	br_in_snapshot /var/lib/qhost/metrics.db && fail 'the snapshot holds the live history database'
+	br_in_snapshot /var/lib/qhost-deploy/runtime.db && fail 'the snapshot holds the live runtime database'
+	br_in_snapshot /var/cache/qhost-backup/host/runtime/qhost-deploy.db || fail 'the snapshot holds no copy of the runtime database'
 	docker exec "$host" sh -c "rm -f $br_marker_etc $br_marker_stack; rmdir ${br_marker_stack%/*} ${br_marker_stack%/*/*} 2>/dev/null; true"
 
 	step 'a repository that is gone fails the next run, which the receiver hears of at once as backup-failed'
@@ -520,12 +566,48 @@ $hook_signing_value
 	docker exec "$host" sh -c "test ! -e $br_repo && mv $br_repo.gone $br_repo" || fail 'cannot move the repository back'
 	br_run ok 240
 	br_status | jq -e '.notice == ""' >/dev/null || fail "backup status warns after a good run: $(br_status)"
-	step 'the weekly check reads the healthy repository and restores random files: the result is green and shows in the status'
+
+	step 'a second target with the same repository lists the snapshots of this and of another host, and a restore from it works'
+	# The snapshots of the other host are the newest and hold no file, so a weekly check that took one would choose none.
+	# They are of the same day, so a retention that touched them would keep only one.
+	docker exec -e RESTIC_PASSWORD="$br_key" "$host" sh -ec "mkdir -p /mnt/e2e-empty
+		for i in 1 2; do restic --no-cache -q -r $br_repo backup --host e2e-other --tag qhost /mnt/e2e-empty; done" >/dev/null 2>&1 ||
+		fail 'cannot save a snapshot of another host to the repository'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost backup target add e2e-second local path=$br_repo --existing --confirm; echo add-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for backup target add --existing'
+	tui_wait 'Key of the backups in the repository' 30
+	tui_type "$br_key"
+	tui_send Enter
+	tui_wait 'add-exit=' 180
+	tui_has 'add-exit=0' || fail "backup target add --existing failed: $(tui_screen)"
+	tui_has 'also holds snapshots of e2e-other' || fail "backup target add --existing does not name the other host: $(tui_screen)"
+	tui_has "$br_key" && fail 'the key is on the screen of backup target add --existing'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	out=$(as_admin 'sudo qhost --output json backup target snapshots e2e-second --confirm 2>/dev/null') || fail "backup target snapshots failed: $out"
+	printf '%s' "$out" | jq -e '.other_hosts == ["e2e-other"] and (.snapshots | length >= 2) and .snapshots[0].host == "e2e-other"' >/dev/null ||
+		fail "backup target snapshots does not list both hosts: $out"
+	br_snap=$(printf '%s' "$out" | jq -r '[.snapshots[] | select(.host != "e2e-other")][0].id')
+	out=$(as_admin "sudo qhost backup restore e2e-second $br_snap /etc/hostname --to /mnt/e2e-second --confirm 2>&1") || fail "backup restore from e2e-second failed: $out"
+	docker exec "$host" sh -c 'cmp -s /etc/hostname /mnt/e2e-second/etc/hostname && rm -rf /mnt/e2e-second' || fail 'the restore from e2e-second did not bring the file back'
+	out=$(as_admin 'sudo qhost backup target remove e2e-second --confirm 2>&1') || fail "backup target remove e2e-second failed: $out"
+
+	step 'the weekly check reads the healthy repository and restores random files of this host: the result is green and shows in the status'
 	docker exec "$host" test -f /etc/systemd/system/qhost-backup-check.timer || fail 'backup enable wrote no timer of the weekly check'
 	bc_run ok 240
 	bc_status | jq -e '.check_failed_step == "" and .check_target == "e2e-regular" and .check_data_percent > 0 and .check_files_chosen > 0 and .check_files_restored == .check_files_chosen' >/dev/null ||
 		fail "backup status does not show a weekly check that read and restored well: $(bc_status)"
 	[ "$(docker exec "$host" find /var/cache/qhost-backup-check -mindepth 1 -maxdepth 1 -name 'restore*' | wc -l)" = 0 ] || fail 'the weekly check left restored files behind'
+
+
+	step 'the retention of this host leaves the snapshots of the other host alone'
+	br_run ok 240
+	br_other=$(docker exec -e RESTIC_PASSWORD="$br_key" "$host" restic --no-cache -r "$br_repo" snapshots --host e2e-other --json 2>/dev/null | jq -r '.[].short_id')
+	[ "$(printf '%s\n' "$br_other" | grep -c .)" = 2 ] || fail "the retention touched the snapshots of the other host, which had 2: $br_other"
+	# shellcheck disable=SC2086 # one word per snapshot
+	docker exec -e RESTIC_PASSWORD="$br_key" "$host" restic --no-cache -q -r "$br_repo" forget $br_other >/dev/null 2>&1 ||
+		fail "cannot remove the snapshots $br_other of the other host"
+	docker exec "$host" rmdir /mnt/e2e-empty
 
 	step 'an index lost from the repository fails the next weekly check, which the receiver hears of at once as backup-check-failed'
 	# The index, not a pack: restic before 0.17 retries a missing pack for up to 15 minutes when check reads data.
@@ -546,11 +628,15 @@ $hook_signing_value
 bb_path=/srv/git/e2e-backups-borg
 bb_name=e2e-borg
 
-# bb_borg runs borg as root on the host against the repository of the target bb_name with the arguments $@.
-bb_borg() {
+# bb_run runs the command $@ as root on the host with the environment borg needs for the repository of the target
+# bb_name; bb_borg runs borg with the arguments $@ that way.
+bb_run() {
 	docker exec -e BORG_PASSPHRASE="$bb_key" -e BORG_RELOCATED_REPO_ACCESS_IS_OK=yes \
 		-e BORG_RSH="ssh -i $bt_ssh_key -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
-		-e BORG_REPO="ssh://e2e-backup@git.$domain:22$bb_path" "$host" borg "$@"
+		-e BORG_REPO="ssh://e2e-backup@git.$domain:22$bb_path" "$host" "$@"
+}
+bb_borg() {
+	bb_run borg "$@"
 }
 
 # bba_repo is a local borg repository of an old backup that the timer bba_unit of the administrator runs, with its
@@ -671,6 +757,21 @@ scenario_backup_borg() {
 		fail "backup status does not show a weekly check with borg that read and restored well: $(bc_status)"
 	[ "$(docker exec "$host" find /var/cache/qhost-backup-check -mindepth 1 -maxdepth 1 -name 'restore*' | wc -l)" = 0 ] || fail 'the weekly check left restored files behind'
 	bt_secret_absent "$bb_key" "the key of $bb_name"
+
+	step 'another host saves to the borg repository: the retention keeps its archive and gives an old archive of this host the host in its name'
+	bb_own=$(docker exec "$host" hostname -s) || fail 'cannot read the name of the host'
+	case $bb_last in "qhost-$bb_own-"*) ;; *) fail "the archive $bb_last does not name the host $bb_own" ;; esac
+	bb_old=qhost-${bb_last#"qhost-$bb_own-"}
+	bb_borg rename "::$bb_last" "$bb_old" || fail "cannot give $bb_last the name of an earlier release"
+	bb_run unshare --uts sh -c 'hostname e2e-other && exec borg create "::qhost-e2e-other-{now}" /etc/hostname' ||
+		fail 'cannot save an archive of another host'
+	br_run ok 300
+	bb_list=$(bb_borg list --short) || fail "borg list failed: $bb_list"
+	printf '%s\n' "$bb_list" | grep -q '^qhost-e2e-other-' || fail "the retention removed the archive of the other host: $bb_list"
+	printf '%s\n' "$bb_list" | grep -qxF "$bb_old" && fail "the old archive of this host has no host in its name: $bb_list"
+	printf '%s\n' "$bb_list" | grep -q "^qhost-$bb_own-" || fail "no archive of this host is left: $bb_list"
+	as_admin 'qhost --output json backup snapshots 2>/dev/null' | jq -e '[.. | objects | select(has("id")) | .host] | index("e2e-other") != null' >/dev/null ||
+		fail "backup snapshots does not name the other host: $(as_admin 'qhost --output json backup snapshots 2>&1')"
 
 	step 'the backup goes back to e2e-regular, and the borg target, its repository, the SSH key and borg are put away'
 	out=$(as_admin 'sudo qhost backup enable e2e-regular --confirm 2>&1') || fail "backup enable e2e-regular failed: $out"

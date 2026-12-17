@@ -97,12 +97,7 @@ func (s Sources) Collect(ctx context.Context) (Report, error) {
 	if r.Routes, err = s.Routes(); err != nil {
 		problem("routes", err)
 	}
-	r.Public = Public{Enabled: st.PublicLookup, URL: st.LookupURL()}
-	if st.PublicLookup {
-		if r.Public.Addr, err = PublicAddress(ctx, s.Fetch, r.Public.URL); err != nil {
-			r.Public.Err = err.Error()
-		}
-	}
+	r.Public = s.public(ctx, st)
 	names, sources := map[string][]string{}, []string{}
 	routed, err := s.RouteDomains()
 	if err != nil {
@@ -117,6 +112,18 @@ func (s Sources) Collect(ctx context.Context) (Report, error) {
 	slices.Sort(sources)
 	r.Domains = s.checkAll(ctx, sources, names, r.hereAddrs())
 	return r, nil
+}
+
+// public asks for the public address only when the state says the lookup is on.
+func (s Sources) public(ctx context.Context, st State) Public {
+	p := Public{Enabled: st.PublicLookup, URL: st.LookupURL()}
+	if st.PublicLookup {
+		var err error
+		if p.Addr, err = PublicAddress(ctx, s.Fetch, p.URL); err != nil {
+			p.Err = err.Error()
+		}
+	}
+	return p
 }
 
 func addSource(names map[string][]string, order []string, domain, source string) []string {

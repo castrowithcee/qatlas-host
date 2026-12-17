@@ -20,12 +20,40 @@ type fakeHosts struct {
 	err     error
 	reads   int
 	refresh []bool
+	// props is what the proposals of the host answer; listErr and sendErr make the list and a proposal or withdrawal fail.
+	props     []control.StationProposal
+	listErr   error
+	sendErr   error
+	lists     int
+	proposed  []control.ControlProposeArgs
+	withdrawn []control.ControlWithdrawArgs
 }
 
 func (f *fakeHosts) ControlHosts(_ context.Context, refresh bool) (control.HostsResult, error) {
 	f.reads++
 	f.refresh = append(f.refresh, refresh)
 	return f.res, f.err
+}
+
+func (f *fakeHosts) ControlProposals(_ context.Context, _ string) (control.StationProposalsResult, error) {
+	f.lists++
+	return control.StationProposalsResult{Proposals: f.props}, f.listErr
+}
+
+func (f *fakeHosts) ControlPropose(_ context.Context, a control.ControlProposeArgs) (control.StationProposal, error) {
+	if f.sendErr != nil {
+		return control.StationProposal{}, f.sendErr
+	}
+	f.proposed = append(f.proposed, a)
+	return control.StationProposal{ID: "p-1", State: control.ProposalOpen}, nil
+}
+
+func (f *fakeHosts) ControlWithdraw(_ context.Context, a control.ControlWithdrawArgs) (control.StationProposal, error) {
+	if f.sendErr != nil {
+		return control.StationProposal{}, f.sendErr
+	}
+	f.withdrawn = append(f.withdrawn, a)
+	return control.StationProposal{ID: a.ID, State: control.ProposalWithdrawn}, nil
 }
 
 // demoHosts are three invented hosts: one that answered, one whose key changed and one not asked yet.
@@ -46,6 +74,11 @@ func demoHosts() *fakeHosts {
 		Filesystems: []usage.Filesystem{{Mount: "/", Device: "/dev/sda1", Type: "ext4", TotalBytes: 100 << 30, UsedBytes: 40 << 30, FreeBytes: 60 << 30}}}}
 	up.Alerts = control.HostReading[[]control.StationAlert]{Available: true, Value: []control.StationAlert{
 		{Time: at(27, 22, 15), Program: "demo", Service: "demo-app.service"}, {Time: at(28, 3, 40), Program: "worker"}}}
+	listed := at(28, 6, 0)
+	up.LastBackup = control.HostReading[control.StationBackupResult]{Available: true, Value: control.StationBackupResult{Enabled: true,
+		Last: &control.StationBackupLast{Finished: at(28, 3, 5), Result: control.StationBackupOK}}}
+	up.OpenUpdates = control.HostReading[control.HostUpdatesResult]{Available: true, Value: control.HostUpdatesResult{Supported: true,
+		Open: 7, Security: 2, RebootRequired: true, ListUpdated: &listed}}
 	bad.State, bad.Reason, bad.CheckedAt = control.HostUnreachable, "host-key", &checked
 	fresh.State = control.HostNotChecked
 	return &fakeHosts{res: control.HostsResult{AreaOn: true, Hosts: []control.HostEntry{up, bad, fresh}}}
@@ -95,7 +128,7 @@ func TestControlListShowsTheThreeStates(t *testing.T) {
 	m.loc = time.UTC
 	screen := flat(m.render())
 	for _, want := range []string{"web.example.org", "reachable", "v1.4.0", "12 %", "25 %", "40 %", "db.example.org:2222",
-		"unreachable: host key changed", "new.example.org", "not checked yet", "not available", "2026-10-28 09:30:00", "never", "every 5 minutes"} {
+		"unreachable: host key changed", "new.example.org", "not checked yet", "not available", "2026-10-28 09:30:00", "never", "every 5 minutes", "2026-10-28 ok", "7 (2 security), restart"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the list lacks %q:\n%s", want, m.render())
 		}
@@ -175,7 +208,8 @@ func TestControlHostViewShowsEveryField(t *testing.T) {
 	for _, want := range []string{"web.example.org", "State", "reachable", "Cores", "0.50 / 0.40 / 0.30", "2.0 GiB / 8.0 GiB 25 %", "Swap",
 		"File systems", "40.0 GiB / 100.0 GiB 40 %", "Address", "Port", "ssh-ed25519", "SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234",
 		"ID of this station on the host", "office", "Paired since", "2026-10-20 08:00:00",
-		"Alerts: out of memory", "2026-10-27 22:15:00", "demo (demo-app.service)", "2026-10-28 03:40:00", "worker"} {
+		"Alerts: out of memory", "2026-10-27 22:15:00", "demo (demo-app.service)", "2026-10-28 03:40:00", "worker",
+		"2026-10-28 03:05:00 ok", "7 (2 security), restart", "Restart needed", "Package list updated", "2026-10-28 06:00:00"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the view lacks %q:\n%s", want, m.render())
 		}

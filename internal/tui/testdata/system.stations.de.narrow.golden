@@ -3,10 +3,10 @@
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
 ────────────────────────────────────────────────────────────────────────────────
        [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
-  KENNUNG  ROLLE  FINGERABDRUCK DES SCHLÜSSELS               LETZTER ZUGRIFF    
+  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS            LETZTER ZUGRIFF    
   ──────────────────────────────────────────────────────────────────────────────
-> office   read   SHA256:AbCdEf0123456789AbCdEf0123456789A…  2026-10-28 09:30:00
-  lab      read   SHA256:ZyXwVu9876543210ZyXwVu9876543210Z…  nie                
+> office   lesen     SHA256:AbCdEf0123456789AbCdEf01234567…  2026-10-28 09:30:00
+  lab      anfragen  SHA256:ZyXwVu9876543210ZyXwVu98765432…  nie                
                                                                                 
                                                                                 
                                                                                 

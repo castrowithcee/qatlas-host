@@ -17,6 +17,7 @@ func checkLayout(t *testing.T) (l layout, restic string, fake string) {
 	fake = t.TempDir()
 	restic = filepath.Join(fake, "restic")
 	script := `#!/bin/sh
+case "$*" in *"--host $(uname -n)"*) ;; *) echo "not limited to this host: $*" >&2; exit 1 ;; esac
 case "$1" in
 snapshots) cat "$FAKE/snapshots" ;;
 ls) cat "$FAKE/ls" ;;
@@ -204,7 +205,7 @@ func TestCheckServiceHasATurnOfItsOwnReadsDataAndRestoresIntoItsOwnFolder(t *tes
 	for _, want := range []string{
 		" check '--read-data-subset=12%%'\n", " 7 ", " --no-lock ",
 		"--password-file /run/credentials/" + CheckServiceUnit + "/qhost-backup-disk.key",
-		" snapshots --json --tag qhost --latest 1",
+		` snapshots --json --tag qhost --host "$$h" --latest 1`,
 		" result disk 12 7\n",
 	} {
 		if !strings.Contains(unit, want) {

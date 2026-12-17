@@ -20,6 +20,7 @@ func nftRules(ctx context.Context, env Env) (*rulesets, error) {
 func parseNft(text string) *rulesets {
 	v4, v6 := &ruleset{accept: true}, &ruleset{accept: true}
 	counts := map[*ruleset]int{}
+	chains := readNftChains(text)
 	var fam, table string
 	var cur []*ruleset
 	for _, line := range strings.Split(text, "\n") {
@@ -37,11 +38,7 @@ func parseNft(text string) *rulesets {
 				rs.accept = !strings.Contains(line, "policy drop")
 			}
 		case cur != nil:
-			if ru, ok := parseNftRule(line); ok {
-				for _, rs := range cur {
-					rs.rules = append(rs.rules, ru)
-				}
-			}
+			addNftRule(cur, line, chains, fam+" "+table)
 		}
 	}
 	for rs, n := range counts {
@@ -50,6 +47,41 @@ func parseNft(text string) *rulesets {
 		}
 	}
 	return &rulesets{v4, v6}
+}
+
+// addNftRule adds a rule line to the sets, unless it only jumps to a chain that does nothing.
+func addNftRule(sets []*ruleset, line string, chains []nftChain, key string) {
+	ru, ok := parseNftRule(line)
+	if !ok || ru.jump != "" && !nftEffective(chains, key, ru.jump, map[string]bool{}) {
+		return
+	}
+	for _, rs := range sets {
+		rs.rules = append(rs.rules, ru)
+	}
+}
+
+// nftEffective says whether a chain does something: a rule of its own, or a jump to a chain that does. A chain that is
+// not listed counts as effective, as does any doubt. A cycle adds nothing by itself; path holds the chains being read.
+func nftEffective(chains []nftChain, key, name string, path map[string]bool) bool {
+	id := key + " " + name
+	if path[id] {
+		return false
+	}
+	path[id] = true
+	defer delete(path, id)
+	found := false
+	for _, c := range chains {
+		if c.key() != key || c.name != name {
+			continue
+		}
+		found = true
+		for _, l := range c.lines {
+			if ru, ok := parseNftRule(l); ok && (ru.jump == "" || nftEffective(chains, key, ru.jump, path)) {
+				return true
+			}
+		}
+	}
+	return !found
 }
 
 func familySets(fam string, v4, v6 *ruleset) []*ruleset {
@@ -125,7 +157,7 @@ func (s *nftScan) step(w string) {
 		s.verdict = w
 	case "jump", "goto":
 		s.verdict, s.ru.unclear = w, true
-		s.next()
+		s.ru.jump = s.next()
 	default:
 		if !nftNoise[w] && !isPortWord(w) && !strings.Contains(w, "/") {
 			s.ru.unclear = true

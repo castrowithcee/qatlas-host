@@ -14,13 +14,16 @@ import (
 
 // fakeHost answers every question with its name and records what it was asked, the keys of a swap included.
 type fakeHost struct {
-	asked  []string
+	asked []string
+	// args are the arguments of each question as JSON.
+	args   []string
 	err    error
 	rekeys []string
 }
 
-func (h *fakeHost) ask(_ context.Context, command string) (json.RawMessage, error) {
-	h.asked = append(h.asked, command)
+func (h *fakeHost) ask(_ context.Context, command string, args any) (json.RawMessage, error) {
+	raw, _ := json.Marshal(args)
+	h.asked, h.args = append(h.asked, command), append(h.args, string(raw))
 	if h.err != nil {
 		return nil, h.err
 	}
@@ -38,8 +41,13 @@ func (h *fakeHost) rekey(_ context.Context, key string) (json.RawMessage, error)
 // serve runs a session over the lines of input and returns its answers.
 func serve(t *testing.T, h *fakeHost, input string) []control.Response {
 	t.Helper()
+	return serveRole(t, h, control.StationRoleRead, input)
+}
+
+func serveRole(t *testing.T, h *fakeHost, role, input string) []control.Response {
+	t.Helper()
 	var out bytes.Buffer
-	if err := Serve(context.Background(), strings.NewReader(input), &out, h.ask, h.rekey); err != nil {
+	if err := Serve(context.Background(), strings.NewReader(input), &out, role, h.ask, h.rekey); err != nil {
 		t.Fatal(err)
 	}
 	var answers []control.Response
@@ -61,7 +69,8 @@ func question(q string) string { return `{"v":1,"question":"` + q + `"}` + "\n" 
 func TestOnlyTheQuestionsOfTheListReachTheHostService(t *testing.T) {
 	h := &fakeHost{}
 	var input string
-	for _, q := range control.StationQuestions() {
+	allowed := append(control.StationQuestions(), control.StationBackupKeysCommand)
+	for _, q := range allowed {
 		input += question(q)
 	}
 	others := []string{"", "log.list", "host.record", "notify.add", "usage.stream", "stack.restart", "deploy", "no.such-question", "status;id"}
@@ -69,19 +78,19 @@ func TestOnlyTheQuestionsOfTheListReachTheHostService(t *testing.T) {
 		input += question(q)
 	}
 	answers := serve(t, h, input)
-	if len(answers) != len(control.StationQuestions())+len(others) {
+	if len(answers) != len(allowed)+len(others) {
 		t.Fatalf("answers = %+v", answers)
 	}
-	if strings.Join(h.asked, ",") != strings.Join(control.StationQuestions(), ",") {
+	if strings.Join(h.asked, ",") != strings.Join(allowed, ",") {
 		t.Fatalf("asked = %v", h.asked)
 	}
-	for i, q := range control.StationQuestions() {
+	for i, q := range allowed {
 		if a := answers[i]; !a.OK || a.V != control.Version || string(a.Result) != `{"asked":"`+q+`"}` {
 			t.Fatalf("answer to %s = %+v", q, a)
 		}
 	}
 	for i, q := range others {
-		if a := answers[len(control.StationQuestions())+i]; a.OK || a.Error == nil || a.Error.Code != control.CodeNotAllowed {
+		if a := answers[len(allowed)+i]; a.OK || a.Error == nil || a.Error.Code != control.CodeNotAllowed {
 			t.Fatalf("answer to %q = %+v", q, a)
 		}
 	}
@@ -109,7 +118,7 @@ func TestARequestIsDecodedStrictly(t *testing.T) {
 
 func TestALineBeyondTheLimitEndsTheSession(t *testing.T) {
 	h := &fakeHost{}
-	long := `{"v":1,"question":"` + strings.Repeat("a", MaxLineBytes) + `"}` + "\n"
+	long := `{"v":1,"question":"` + strings.Repeat("a", control.StationMaxRequest(control.StationRoleRead)) + `"}` + "\n"
 	answers := serve(t, h, long+question(control.StatusCommand))
 	if len(answers) != 1 || answers[0].Error == nil || answers[0].Error.Code != control.CodeTooLarge || len(h.asked) != 0 {
 		t.Fatalf("answers = %+v, asked %v", answers, h.asked)
@@ -131,7 +140,7 @@ func TestASessionThatRunsOutOfTimeIsToldSo(t *testing.T) {
 	cancel()
 	var out bytes.Buffer
 	h := &fakeHost{}
-	if err := Serve(ctx, r, &out, h.ask, h.rekey); err != nil {
+	if err := Serve(ctx, r, &out, control.StationRoleRead, h.ask, h.rekey); err != nil {
 		t.Fatal(err)
 	}
 	if !strings.Contains(out.String(), `"code":"`+CodeLimit+`"`) {

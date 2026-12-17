@@ -46,7 +46,7 @@ func (m *Model) commands() []kittui.Command {
 var goActions = map[kittui.ActionID]bool{
 	actMenu: true, actDoctor: true, actContainerLogs: true, actServiceLog: true, actStackDetail: true, actFiles: true,
 	actChanges: true, actHistory: true, actShowCommit: true, actRights: true, actBackup: true, actCompose: true,
-	actCheckForm: true,
+	actCheckForm: true, actMoveCheck: true, actStackExport: true, actStackImport: true,
 }
 
 func commandKind(id kittui.ActionID) kittui.CommandKind {
@@ -108,6 +108,7 @@ func (m *Model) commandHints() []kittui.Hint {
 	if _, ok := m.detailStack(); ok && m.area == areaDetail && m.pick == nil && m.set.form == nil && m.modal == nil {
 		hints = append(hints, kittui.Hint{Action: actPromote, Label: textKeyPromote})
 	}
+	hints = append(hints, m.removeHints()...)
 	if l := m.set.activeList(); l != nil && m.area == areaSettings && m.focus() == kittui.ZoneRows {
 		if _, ok := l.Selected(); ok {
 			hints = append(hints, kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch})

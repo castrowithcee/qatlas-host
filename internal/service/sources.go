@@ -14,12 +14,14 @@ import (
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	"github.com/castrowithcee/qatlas-kit/configfile"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/failurehistory"
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
@@ -253,6 +255,8 @@ type sourceSet struct {
 	// engine is what every source's engine starts from; StateDir, Source, Lock, Refs and Logger are its own.
 	engine engine.Config
 	log    *slog.Logger
+	// history has the recurring failures for the status; nil without a runtime database.
+	history atomic.Pointer[failurehistory.Store]
 	// changes counts the changes of the engine state and of the containers, see changeSignal.
 	changes changeSignal
 
@@ -403,25 +407,6 @@ func (s *sourceSet) newSourceConfig(conf sourcesConfig, url, dir string) (source
 		}
 	}
 	return c, nil
-}
-
-// add stores a further source and starts its engine.
-func (s *sourceSet) add(c sourceConfig, conf sourcesConfig, rev configfile.Revision) (*source, error) {
-	src, err := s.newSource(c)
-	if err != nil {
-		return nil, err
-	}
-	conf.Sources = append(slices.Clone(conf.Sources), c)
-	if _, err := s.store.SaveIfUnchanged(conf, rev); err != nil {
-		return nil, errors.New("the source configuration cannot be written")
-	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.list = append(s.list, src)
-	if s.ctx != nil && !s.closed {
-		s.start(src)
-	}
-	return src, nil
 }
 
 // convert replaces the stored source that has the id of c with c and runs a new engine on the state the old one

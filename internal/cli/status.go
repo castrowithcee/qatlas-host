@@ -261,6 +261,7 @@ var refusals = map[string]refusal{
 	control.CodeStackAction:      {code: output.CodeRuntime, next: "Check the containers with 'qhost container list' and the service log; a start does not create missing containers."},
 	control.CodeNotPaused:        {code: output.CodeInvalidRequest, next: "Check the stack with 'qhost status'; only a paused stack can be resumed."},
 	control.CodeLocalChanges:     {code: output.CodeRuntime, next: "Resolve the local changes in the working copy of the stack; the stack is skipped until then."},
+	control.CodeNoMetrics:        {code: output.CodeRuntime, next: "Run 'qhost doctor' to find why the runtime database cannot be used."},
 	control.CodeNoSuchStack:      {code: output.CodeNotFound, next: "List the stacks with 'qhost stack list'; deploy one that is listed but never deployed with 'qhost stack deploy <stack>'."},
 	control.CodeNoSettings:       {code: output.CodeNotFound, next: "Nothing to remove; set update or check with the TUI or 'qhost stack settings set'."},
 	control.CodeNoSuchRun:        {code: output.CodeNotFound, next: "List the runs with 'qhost stack runs'."},
@@ -277,6 +278,7 @@ var refusals = map[string]refusal{
 	control.CodeNotUpdatable:     {code: output.CodeRuntime, next: "Resolve the cause named in the message (see 'qhost status' and 'qhost help stack-settings'), then run the command again."},
 	control.CodeBusy:             {code: output.CodeRuntime, next: "Run the command again in a moment."},
 	control.CodeHeadMoved:        {code: output.Code(control.CodeHeadMoved), next: "Read the changes again with 'qhost source changes <path>' and the head with 'qhost source list', then run the command again."},
+	control.CodePlanChanged:      {code: output.Code(control.CodePlanChanged), next: "Run the command again and read the plan it shows now."},
 	control.CodeNotChanged:       {code: output.Code(control.CodeNotChanged), next: "Read the changes again with 'qhost source changes <path>' and name only files it lists, then run the command again."},
 	control.CodePushRejected:     {code: output.Code(control.CodePushRejected), next: "Nothing was committed or reverted. If the remote branch moved, read the changes again with 'qhost source changes <path>' and run the command again. If the message names a refusal such as a protected branch, change the setting at the git platform first, or point the folder at another remote with 'qhost source remote <path> <ssh-url>'."},
 }

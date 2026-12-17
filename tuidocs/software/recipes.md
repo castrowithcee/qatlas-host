@@ -2,7 +2,7 @@
 title: Recipes
 order: 13
 keywords: [software, recipe, install, take over, settings, remove, package, vault, secret]
-screens: ["software/software", "title:title.recipe"]
+screens: ["software/software", "title:title.recipe", "title:title.collection"]
 ---
 # Recipes
 
@@ -21,6 +21,7 @@ The list shows every recipe of this version with its state on this host, read wi
 - Every action asks with the exact commands. {yes} hands the terminal to `sudo qhost host apply`, so the change is a journal entry that Host > Changes can undo. With a secret setting it runs `sudo qhost software <verb> --secrets-stdin` instead: the secret goes on standard input to the vault of the host service, never into a command.
 - Removing removes only the packages qhost installed. Configuration files stay, and a taken-over tool keeps everything.
 - Traefik and Caddy are two reverse proxies that need the same ports 80 and 443, so only one can be installed. To change from one to the other and keep all routes, run `sudo qhost software switch caddy` (or `traefik`) in a terminal: it stops the old proxy, starts the new one with a file for every route and keeps your apps' networks. Domains are not served for a few seconds while it starts. Installing the second one here is refused with this hint.
+- Web host is a collection: it sets up Docker, a reverse proxy of your choice (Traefik or Caddy) and fail2ban in this order. It stands in the list among the recipes; {enter} opens it and shows what would happen to each tool, and {recipeinstall} asks for the proxy and its settings. A tool that is already there is taken over, not replaced, and one that qhost leads stays as it is. Each tool is its own change with its own journal entry: if one stops, the ones before it stay and the report names the one that stopped. After your confirmation {yes} hands the terminal to `sudo qhost software install web-host proxy=<your choice> --confirm`; you can run the same command yourself, and without `--confirm` it only shows what it would do.
 - {reload} reads the list again.
 
 Details: `qhost help software-recipes`.

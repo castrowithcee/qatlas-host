@@ -13,6 +13,24 @@ var programShortHelp = map[string]string{
 Example:
   qhost status`,
 
+	"mcp": `mcp serves qhost to an agent over the Model Context Protocol on standard input and output, with no network port.
+
+- It runs as the calling user and offers four tools: functions_search, functions_describe and functions_invoke only read; functions_act submits or withdraws a proposal and runs the actions a standing grant of the user covers.
+- Every request it makes names the origin mcp. A user without access to the services gets the error no-access.
+- Results with content from logs, containers or repositories carry untrusted: true; a result over 256 KiB is cut and carries truncated: true.
+- Standard output carries only the protocol; diagnostics go to standard error. qhost help mcp-setup shows the setup, also over SSH.
+
+Example:
+  qhost mcp`,
+
+	"mcp check": `check shows whether the calling user reaches the host service and the deploy service, and warns when an agent under this user would practically be root: sudo without a password, or the group docker.
+
+- Run it as the user the agent runs under. It never asks for a password, and qhost refuses nothing because of a warning.
+- The exit code is 0 also without access or with a risk; a script reads the fields with --output json.
+
+Example:
+  qhost mcp check`,
+
 	"tui": `tui opens the terminal interface. 'qhost' without a command at a terminal opens it too.
 
 - Its main points are switched with the left and right keys on the tab line or with the menu (m): Overview, Host, Security, Monitoring, Network (only where a Tailscale or NetBird client is found), Deployment and Platform. ? opens the help, R reads the service again, q quits.

@@ -21,6 +21,7 @@ import (
 type ctRef struct {
 	name, engine string
 	readOnly     bool
+	stack        string
 }
 
 // ctSection is one engine in the Containers area.

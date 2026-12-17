@@ -42,8 +42,8 @@ const (
 const onVPN = string(areaNetwork) + "/" + string(netVPN)
 
 func vpnKeys() []kittui.Action {
-	return []kittui.Action{act(actVPNJoin, kittui.LevelLetter, textKeyVPNJoin, "J"), act(actVPNAccept, kittui.LevelLetter, textKeyVPNAccept, "A"),
-		act(actVPNMemberRemove, kittui.LevelLetter, textKeyVPNMemberRemove, "x"), act(actVPNDevice, kittui.LevelLetter, textKeyVPNDevice, "D")}
+	return append(vpnMoveKeys(), []kittui.Action{act(actVPNJoin, kittui.LevelLetter, textKeyVPNJoin, "J"), act(actVPNAccept, kittui.LevelLetter, textKeyVPNAccept, "A"),
+		act(actVPNMemberRemove, kittui.LevelLetter, textKeyVPNMemberRemove, "x"), act(actVPNDevice, kittui.LevelLetter, textKeyVPNDevice, "D")}...)
 }
 
 // openInvites are the invitations that can still be answered.
@@ -95,6 +95,7 @@ func (m *Model) vpnHubHints() []kittui.Hint {
 	if len(s.openInvites()) > 0 {
 		h = append(h, kittui.Hint{Action: actCopy, Label: textKeyVPNCopyInvite, Priority: 3})
 	}
+	h = append(h, kittui.Hint{Action: actVPNMove, Label: textKeyVPNMove, Priority: 4}, kittui.Hint{Action: actVPNDNS, Label: textKeyVPNDNS, Priority: 4})
 	return append(h, kittui.Hint{Action: actRemove, Label: textKeyVPNRemove, Priority: 4})
 }
 

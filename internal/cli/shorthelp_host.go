@@ -42,6 +42,8 @@ Example:
 - Groups are the stacks of this host (own), other Compose projects (foreign) and containers of no project (single).
 - list, show and logs change nothing; start, stop and restart act on one container after a question.
 - list, show and logs need no sudo for an administrator in the group qhost; start, stop and restart need sudo, except a restart that a grant for container.restart covers.
+- stats shows the peaks and typical values of CPU, memory and processes of a stack over a period.
+- metrics-settings sets how long the history of the container resources is kept.
 - See 'qhost help containers'.
 
 Example:
@@ -50,7 +52,8 @@ Example:
 	"container list": `list shows each group with its kind, name, state, uptime and restart count, and below a stack or project its containers with their images.
 
 - The state is the worst of the group: unhealthy, restarting, stopped, starting, running or ok.
-- --metrics adds CPU and memory of the running containers and may wait up to two minutes.
+- restarts counts those of the container engine, qhost_restarts those qhost made in the last 7 days to repair a failure.
+- --metrics adds CPU and memory of the running containers and may wait up to two minutes; the history with peaks is 'qhost container stats'.
 - On a host with several deploy services it asks all of them; each entry shows its engine.
 - As root it also lists containers of Docker engines without a deploy service, read-only; without root it says they are shown only with sudo.
 - A foreign project with the name of a stack of this host, started from another folder, is marked as a conflict.
@@ -67,6 +70,44 @@ Example:
 
 Example:
   qhost container logs --stack shop --tail 50`,
+
+	"container stats": `stats shows, for each container of a stack, memory, CPU and processes over a period: the peak, p95, the limit and the use of the limit.
+
+- --since sets the period back from now, 1h to 1825d (default 7d).
+- p95 means 95 of 100 readings were not higher: what is typical without a rare spike. Use is the peak in percent of the limit; '-' means no limit.
+- Memory is without page cache; CPU is in percent of one core (100 is one core).
+- The last column counts what the limits did; the rows of the stack add the containers at each point in time.
+- A period older than 48 hours uses hourly values, so the stack is an upper bound; the command says from when the data exists.
+- It needs no sudo for an administrator in the group qhost; --engine chooses the deploy service when several have the stack.
+
+Example:
+  qhost container stats shop --since 30d`,
+
+	"container metrics-settings": `The deploy service reads CPU, memory and processes of the running containers of its stacks every minute.
+
+- The readings of single minutes are kept for 48 hours, then one value per hour (lowest, mean, highest, 95th percentile); the hours are kept for 90 days by default.
+- --hours sets 7d to 1825d; a shorter retention deletes the surplus at once, and the running service follows without a restart.
+- set needs sudo; show needs no sudo for an administrator in the group qhost.
+
+Example:
+  sudo qhost container metrics-settings set --hours 180d`,
+
+	"container metrics-settings show": `show names how long the readings of the minutes and the hourly values of the container metrics are kept.
+
+- Every deploy service keeps its own history: without --engine the system engine is used, else the only instance.
+- It needs no sudo for an administrator in the group qhost.
+
+Example:
+  qhost container metrics-settings show`,
+
+	"container metrics-settings set": `set changes how long the hourly values of the container metrics are kept, from 7d to 1825d.
+
+- A shorter retention deletes the surplus at once and cannot be undone. The readings of single minutes always stay 48 hours.
+- --engine chooses the deploy service when there are several.
+- Run it with sudo.
+
+Example:
+  sudo qhost container metrics-settings set --hours 180d`,
 
 	"container show": `show takes the name or the ID of a container and shows its group, state, ports, mounts, networks and labels.
 

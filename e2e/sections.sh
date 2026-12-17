@@ -14,6 +14,8 @@ base           scenario_compose_integration
 install        setup_service
 install        scenario_host_service
 install        scenario_host_changes
+profiles       scenario_profiles
+profiles       scenario_profile_source
 packages       scenario_package_updates
 packages       scenario_package_auto_updates
 firewalld      scenario_firewalld
@@ -44,12 +46,14 @@ host-setup     scenario_host_setup_file
 host-resources scenario_host_resources
 software       scenario_software
 epel           scenario_epel
+tailscale      scenario_tailscale
 docker         scenario_docker
 docker-stack   scenario_software_stack
 traefik-routes scenario_traefik_routes
 traefik-routes scenario_proxy_switch
 traefik-routes scenario_traefik_labels
 fail2ban       scenario_fail2ban
+web-host       scenario_web_host
 crowdsec       scenario_crowdsec
 vpn            scenario_vpn_takeover
 vpn            scenario_vpn_hub
@@ -62,6 +66,7 @@ deploy         scenario_deploy
 deploy         scenario_containers
 deploy         scenario_container_logs
 deploy         scenario_read_access
+deploy         scenario_mcp
 deploy         scenario_proposals
 deploy         scenario_container_actions
 deploy         scenario_stack_actions
@@ -70,6 +75,8 @@ proxy-network  scenario_proxy_update
 proxy-network  scenario_proxy_by_hand
 proxy-network  scenario_proxy_compose
 proxy-network  scenario_proxy_leave
+stack-remove   scenario_stack_remove
+stack-move     scenario_stack_move
 heal           scenario_repair_start
 heal           scenario_repair_attempt
 heal           scenario_container_monitor
@@ -96,6 +103,7 @@ backups        scenario_backup_adopt
 backups        scenario_backup_regular
 backups        scenario_backup_dumps
 backups        scenario_backup_borg
+backup-archive scenario_backup_archive
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates
@@ -155,6 +163,7 @@ scenario_needs='
 base
 install
 packages       install
+profiles       install
 firewalld      install
 firewalld-containers install
 host-tui       install
@@ -162,18 +171,23 @@ host-setup     install
 host-resources install
 software       install
 epel           install
+tailscale      install
 docker         install
 docker-stack   install
 traefik-routes install
 fail2ban       install
+web-host       install
 crowdsec       install
 vpn            install
 instance       install
 deploy         base instance
 proxy-network  deploy
+stack-remove   deploy
+stack-move     install
 access         deploy
 tui-sudo       deploy
 backups        install
+backup-archive backups
 heal           deploy
 update         deploy
 window         update
@@ -200,7 +214,10 @@ firewalld
 firewalld-containers
 software
 epel
+tailscale
 docker
+fail2ban
+crowdsec
 '
 
 # scenario_sections prints the names of all sections.

@@ -27,8 +27,10 @@ func useInviteHost(t *testing.T, setUp bool) {
 	root := t.TempDir()
 	useControlHost(t, root)
 	if setUp {
-		if made, err := controlHost(root, nil).Apply(context.Background()); err != nil || len(made) == 0 {
-			t.Fatalf("setup: %v %v", made, err)
+		for _, a := range control.StationAccounts() {
+			if made, err := controlHost(root, a, nil).Apply(context.Background()); err != nil || len(made) == 0 {
+				t.Fatalf("setup: %v %v", made, err)
+			}
 		}
 	}
 	oldRoot, oldHost := controlAccountRoot, inviteHost
@@ -77,6 +79,38 @@ func TestControlInviteShowsThePlanFirstThenPrintsTheTokenOnce(t *testing.T) {
 	noSecretLeft(t, f, errOut)
 }
 
+func TestControlInviteGivesTheRoleProposeToTheActionAndTheToken(t *testing.T) {
+	f := newChangeFixture(t, 0)
+	useInviteHost(t, true)
+	code, out, errOut := run(t, "control", "invite", "--id", "desk", "--role", "propose", "--confirm", "--output", "json")
+	if code != 0 || !strings.Contains(errOut, "the role propose") {
+		t.Fatalf("code %d, stderr %q", code, errOut)
+	}
+	tok, err := pairtoken.Decode(decode(t, out)["token"].(string))
+	if err != nil || tok.Role != pairtoken.RolePropose || tok.ID != "desk" {
+		t.Fatalf("token = %+v, %v", tok, err)
+	}
+	if call := strings.Fields(f.w.calls[0]); len(call) < 5 || call[4] != "propose" {
+		t.Fatalf("ran %q", f.w.calls)
+	}
+	noSecretLeft(t, f, errOut)
+}
+
+func TestControlInviteNeedsTheAccountOfTheRole(t *testing.T) {
+	f := newChangeFixture(t, 0)
+	useInviteHost(t, false)
+	read, _ := control.StationAccountOf(control.StationRoleRead)
+	if _, err := controlHost(controlAccountRoot, read, nil).Apply(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if code, _, errOut := run(t, "control", "invite", "--role", "propose", "--confirm"); code == 0 || !strings.Contains(errOut, "user qhost-control-propose") || len(f.w.calls) != 0 {
+		t.Fatalf("propose: code %d, stderr %q, ran %v", code, errOut, f.w.calls)
+	}
+	if code, _, errOut := run(t, "control", "invite", "--confirm"); code != 0 {
+		t.Fatalf("read: code %d, stderr %q", code, errOut)
+	}
+}
+
 // checkInviteToken checks the token against the command the action ran: same key, same end.
 func checkInviteToken(t *testing.T, tok pairtoken.Token, call string) {
 	t.Helper()
@@ -88,7 +122,8 @@ func checkInviteToken(t *testing.T, tok pairtoken.Token, call string) {
 		t.Fatal(err)
 	}
 	f := strings.Fields(call)
-	if want := base64.StdEncoding.EncodeToString(signer.PublicKey().Marshal()); f[len(f)-1] != want {
+	// The call is the name of the step, the id, the expiry, the key and what follows it.
+	if want := base64.StdEncoding.EncodeToString(signer.PublicKey().Marshal()); f[3] != want {
 		t.Fatal("the key in the token is not the key the action adds")
 	}
 	if f[2] != tok.Expires.Format(stationkeys.ExpiryLayout) || tok.Expires.Sub(time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)) > 31*time.Minute {
@@ -135,12 +170,14 @@ func TestControlInviteNeedsRootAPersonAValidOptionsAndTheAccount(t *testing.T) {
 }
 
 func TestTheActionOfTheInvitationFitsTheLineOfTheKeyFile(t *testing.T) {
-	inv := stationkeys.Invitation{ID: "office", Expires: time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC), Key: "AAAAexample"}
-	if got := hostchange.InviteLine("office", inv.Expires.Format(stationkeys.ExpiryLayout), inv.Key); got != inv.Line() {
-		t.Fatalf("the action writes %q, stationkeys %q", got, inv.Line())
-	}
-	if _, ok := stationkeys.Parse(inv.Line()); ok {
-		t.Fatal("an invitation is read as a station")
+	for _, a := range control.StationAccounts() {
+		inv := stationkeys.Invitation{ID: "office", Expires: time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC), Key: "AAAAexample", Role: a.Role}
+		if got := hostchange.InviteLine("office", inv.Expires.Format(stationkeys.ExpiryLayout), inv.Key, a.Role, false); got != inv.Line() {
+			t.Fatalf("the action writes %q, stationkeys %q", got, inv.Line())
+		}
+		if _, ok := stationkeys.Parse(inv.Line()); ok {
+			t.Fatal("an invitation is read as a station")
+		}
 	}
 	if control.StationProgram != "/usr/local/bin/qhost" {
 		t.Fatal("the action repeats the path of the program")
