@@ -91,6 +91,9 @@ func TestRestorePlanOfAFolderAboveNamesTheLockedPartsAndTakesTheMachineID(t *tes
 	if !strings.Contains(plan.Sentence, reasonDisks) || !strings.Contains(plan.Sentence, "another folder") {
 		t.Errorf("sentence: %s", plan.Sentence)
 	}
+	if !plan.Live {
+		t.Error("the plan does not show the parts it leaves out while it runs")
+	}
 	idx := func(prefix string) int {
 		return slices.IndexFunc(lines, func(l string) bool { return strings.HasPrefix(l, prefix) })
 	}
@@ -104,7 +107,7 @@ func TestRestorePlanWithoutLockedPartsOrIntoAFolderHasNoOriginStep(t *testing.T)
 	for _, args := range [][]string{{"/", "/etc/hosts", "/srv/app"}, {"/srv/restored", "/etc"}, {"/srv/restored", "/etc/fstab"}} {
 		plan, lines := restoreLines(t, args...)
 		if strings.Contains(strings.Join(lines, "\n"), stepBackupOrigin) || strings.Contains(strings.Join(lines, "\n"), "machine-id") ||
-			strings.Contains(plan.Sentence, "another server") {
+			strings.Contains(plan.Sentence, "another server") || plan.Live {
 			t.Errorf("%v:\n%s\n%s", args, strings.Join(lines, "\n"), plan.Sentence)
 		}
 	}
@@ -116,7 +119,7 @@ func TestImportPlanOfAFolderAboveHasTheOriginStep(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !slices.Contains(displays(plan.Commands), builtinPrefix+stepBackupOrigin+" /etc") || !strings.Contains(plan.Sentence, reasonDisks) {
+	if !slices.Contains(displays(plan.Commands), builtinPrefix+stepBackupOrigin+" /etc") || !strings.Contains(plan.Sentence, reasonDisks) || !plan.Live {
 		t.Errorf("%v\n%s", displays(plan.Commands), plan.Sentence)
 	}
 }

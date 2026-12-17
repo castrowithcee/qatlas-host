@@ -208,6 +208,8 @@ func planBackupRestoreFiles(args []string, _ []byte) (Plan, error) {
 			strings.Join(paths, ", "), snapshot, name, t.Repository(), place, t.Program(), RestoreStage, note),
 		Commands:      restoreFilesCommands(name, t, snapshot, items, guard),
 		NotReversible: "the files that are overwritten are not kept",
+		// The parts held back from another server are named as the step runs, so the output is shown.
+		Live: len(originPaths(items)) > 0,
 		Capture: func(context.Context) (json.RawMessage, error) {
 			if err := requireListedTarget(name); err != nil {
 				return nil, err
