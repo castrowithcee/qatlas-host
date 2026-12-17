@@ -14,6 +14,8 @@
 # deleted with its home, and the password and keys of root are as before. The password of
 # the new administrator is a pending change at its first login, which the section checks and then clears with chage,
 # because the change itself is a dialog of PAM outside what this section proves.
+# On the simulated Rocky Linux hosts the section ends after the required steps: SSH is hardened through the unit sshd,
+# the closing list names the port, and part 2 (ufw, apt) is left to the Debian host. The host is put back the same way.
 # Needs install: the host service, which the changes report to. The simulated host has an administrator of the
 # scenario, which has no password and no SSH key, so root is the only account that can start the setup.
 # Sourced by run.sh; defines only functions and constants.
@@ -28,6 +30,8 @@ hs_start() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 140 -y 40 "env LANG=C.UTF-8 sh -c '$1; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux as root'
+	# The tmux of Rocky Linux 9 keeps a detached session at 80 by 24 despite -x and -y.
+	tui_tmux resize-window -t qdtui -x 140 -y 40 || fail 'cannot size the window of tmux'
 }
 
 # hs_quit leaves the interface with q and checks it ended well.
@@ -77,6 +81,14 @@ hs_undo() {
 		'[.. | objects | select(.action? == $a and .result == "applied" and ((.undone_by // "") == "") and ((.undo_of // "") == "") and ([.id] | inside($before) | not))] | reverse | .[].id'); do
 		out=$(qd host undo "$hs_id" --confirm) || fail "host undo $hs_id of $1 failed: $out"
 	done
+}
+
+# hs_keys_only succeeds when the methods offered are the key and nothing that takes a password. On Debian that is
+# exactly publickey; the RHEL family also offers gssapi-with-mic, which needs a Kerberos ticket and no password.
+hs_keys_only() {
+	hs_offered=$(hs_methods)
+	if [ "$host_os" = debian ]; then [ "$hs_offered" = publickey ]; return; fi
+	case ",$hs_offered," in *,password,* | *,keyboard-interactive,*) return 1 ;; *,publickey,*) return 0 ;; *) return 1 ;; esac
 }
 
 hs_dropin_gone() { ! docker exec "$host" test -e /etc/ssh/sshd_config.d/00-qhost-hardening.conf; }
@@ -281,8 +293,12 @@ EOF2
 	step 'skipping every offered optional step puts each on the closing list with its way'
 	tui_wait 'The first setup is done' 30
 	hs_skip_all
-	for hs_way in 'SSH port: Security > SSH' 'Firewall: Security > Firewall' 'Automatic security updates: Host > Updates' \
-		'Blocking of failed logins: Software, recipe fail2ban' 'Not part of this setup'; do
+	hs_ways="'SSH port: Security > SSH'"
+	if [ "$host_os" = debian ]; then
+		hs_ways="$hs_ways 'Firewall: Security > Firewall' 'Automatic security updates: Host > Updates' 'Blocking of failed logins: Software, recipe fail2ban' 'Not part of this setup'"
+	fi
+	eval "set -- $hs_ways"
+	for hs_way in "$@"; do
 		tui_has "$hs_way" || fail "the closing list lacks '$hs_way': $(tui_screen)"
 	done
 	tui_has 'VPN' || fail "the closing list does not point to the VPN: $(tui_screen)"
@@ -295,7 +311,7 @@ EOF2
 	out=$(hs_ssh "$hs_name") || fail "the key does not log $hs_name in after the setup: $out"
 	if out=$(hs_ssh root); then fail 'the key logs root in after the setup'; fi
 	if out=$(hs_ssh_password); then fail 'the password logs the administrator in after the setup'; fi
-	[ "$(hs_methods)" = publickey ] || fail "the server offers $(hs_methods) after the setup, not only publickey"
+	hs_keys_only || fail "the server offers $(hs_methods) after the setup, not only keys"
 	docker exec "$host" sshd -T | grep -qx 'permitrootlogin no' || fail 'sshd -T does not report permitrootlogin no'
 	case $(hs_root_hash | cut -d: -f1) in '!'*) ;; *) fail 'the password of root is not locked' ;; esac
 
@@ -306,12 +322,14 @@ EOF2
 		tui_has "$hs_row" || fail "the page lacks '$hs_row': $(tui_screen)"
 	done
 	hs_quit
-	hs_start 'sudo qhost setup'
-	hs_part_two
+	if [ "$host_os" = debian ]; then
+		hs_start 'sudo qhost setup'
+		hs_part_two
+	fi
 	if grep -qF "$hs_pw" "$tui_log"; then fail 'the password of the administrator is on a captured screen'; fi
 
 	step 'the host is put back as it was found'
-	hs_part_two_undo
+	[ "$host_os" != debian ] || hs_part_two_undo
 	hs_undo user.lock
 	hs_undo ssh.harden
 	docker exec "$host" pkill -u "$hs_name" || true
@@ -331,5 +349,5 @@ EOF2
 	wait_for 'the hardening to be gone' 30 hs_dropin_gone
 	wait_for 'the server to offer the password again' 30 hs_password_offered
 	unset tui_user
-	log "scenario: sudo qhost setup made $hs_name the administrator with a key, SSH took keys only, root has a locked password and no login, and part 2 listed skipped steps as open and ran whole with a confirmed firewall, automatic updates and fail2ban"
+	log "scenario: sudo qhost setup made $hs_name the administrator with a key, SSH took keys only, root has a locked password and no login, and on Debian part 2 listed skipped steps as open and ran whole with a confirmed firewall, automatic updates and fail2ban"
 }

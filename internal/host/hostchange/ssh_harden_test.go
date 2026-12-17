@@ -7,6 +7,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -24,6 +25,10 @@ type sshWorld struct {
 	calls []string
 	// stuck makes sshd -T report password login on whatever the drop-in says.
 	stuck bool
+	// loaded lists the services systemctl show reports as loaded; nil means ssh.service, as on Debian.
+	loaded []string
+	// socket makes ssh.socket active, as on Ubuntu from 22.10.
+	socket bool
 }
 
 func (w *sshWorld) path(p string) string { return filepath.Join(w.root, p) }
@@ -39,7 +44,20 @@ func (w *sshWorld) Run(_ context.Context, c Command) ([]byte, error) {
 	return nil, nil
 }
 
-func (w *sshWorld) sshdT(context.Context, string, ...string) ([]byte, error) {
+func (w *sshWorld) sshdT(_ context.Context, name string, args ...string) ([]byte, error) {
+	switch call := name + " " + strings.Join(args, " "); {
+	case call == "systemctl is-active ssh.socket":
+		return []byte(map[bool]string{true: "active\n", false: "inactive\n"}[w.socket]), nil
+	case strings.HasPrefix(call, "systemctl show -p LoadState --value "):
+		loaded := w.loaded
+		if loaded == nil {
+			loaded = []string{"ssh.service"}
+		}
+		if slices.Contains(loaded, args[len(args)-1]) {
+			return []byte("loaded\n"), nil
+		}
+		return []byte("not-found\n"), nil
+	}
 	out := "passwordauthentication yes\nkbdinteractiveauthentication yes\npermitrootlogin yes\npubkeyauthentication yes\n"
 	if _, err := os.Stat(w.path(SSHDropIn)); err == nil && !w.stuck {
 		out = "passwordauthentication no\nkbdinteractiveauthentication no\npermitrootlogin no\npubkeyauthentication yes\n"
@@ -204,5 +222,46 @@ func TestSSHHardenTakesNoArguments(t *testing.T) {
 	f := newSSHFixture(t, includeLine, true)
 	if _, err := f.runner.Registry.Describe(ActionSSHHarden, []string{"x"}, nil); err == nil {
 		t.Fatal("accepted")
+	}
+}
+
+// TestSSHHardenReloadsTheUnitOfTheHost covers Debian, Ubuntu with ssh.socket and the RHEL family, both ways.
+func TestSSHHardenReloadsTheUnitOfTheHost(t *testing.T) {
+	for name, tc := range map[string]struct {
+		loaded []string
+		socket bool
+		unit   string
+	}{
+		"debian":        {nil, false, "ssh"},
+		"ubuntu socket": {[]string{"ssh.service", "sshd.service"}, true, "ssh"},
+		"rhel":          {[]string{"sshd.service"}, false, "sshd"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			f := newSSHFixture(t, includeLine, true)
+			f.loaded, f.socket = tc.loaded, tc.socket
+			res, err := f.runner.Apply(t.Context(), ActionSSHHarden, nil, nil)
+			if err != nil || res.Entry.Result != ResultApplied {
+				t.Fatalf("apply: %v %+v", err, res.Entry)
+			}
+			reload := "systemctl reload " + tc.unit
+			if got := f.calls[len(f.calls)-1]; got != reload {
+				t.Errorf("last call after harden = %q, want %q", got, reload)
+			}
+			f.calls = nil
+			if u, err := f.runner.Undo(t.Context(), res.Entry.ID); err != nil || u.Entry.Result != ResultApplied {
+				t.Fatalf("undo: %v %+v", err, u.Entry)
+			}
+			if got := f.calls[len(f.calls)-1]; got != reload {
+				t.Errorf("last call after undo = %q, want %q", got, reload)
+			}
+		})
+	}
+}
+
+func TestSSHHardenRefusesWithoutAnSSHUnit(t *testing.T) {
+	f := newSSHFixture(t, includeLine, true)
+	f.loaded = []string{"other.service"}
+	if _, err := f.runner.Apply(t.Context(), ActionSSHHarden, nil, nil); err == nil || !strings.Contains(err.Error(), "neither ssh.service nor sshd.service") {
+		t.Fatalf("err = %v", err)
 	}
 }
