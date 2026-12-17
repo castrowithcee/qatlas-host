@@ -90,14 +90,14 @@ func TestMoveCheckOfAPlainStackBlocksNothing(t *testing.T) {
 }
 
 func TestMoveCheckBlocksABindMountOutsideTheFolder(t *testing.T) {
-	compose := moveApp + "    volumes:\n      - ./data:/data\n      - /var/run/docker.sock:/var/run/docker.sock\n      - ../shared:/s\n      - ~/x:/x\n"
+	compose := moveApp + "    volumes:\n      - ./data:/data\n      - /srv/other:/o\n      - ../shared:/s\n      - ~/x:/x\n"
 	h, _ := moveHarness(t, map[string]string{"web/compose.yaml": compose})
 	res := moveCheck(t, h, "web")
 	b := moveIssue(res.Blocks, control.StackMoveOutsideBind)
 	if b == nil || len(b.Items) != 3 || b.Condition != "" || res.CanExport() || b.Fix == "" || b.Reason == "" {
 		t.Fatalf("block = %+v, res %+v", b, res)
 	}
-	if !slices.Contains(b.Items, "app: /var/run/docker.sock") || !slices.Contains(b.Items, "app: ~/x") {
+	if !slices.Contains(b.Items, "app: /srv/other") || !slices.Contains(b.Items, "app: ~/x") {
 		t.Fatalf("items = %v", b.Items)
 	}
 }
@@ -290,5 +290,23 @@ func TestMoveCheckWarnsOfAnAbsoluteBindInsideTheFolder(t *testing.T) {
 	w := moveIssue(res.Warnings, control.StackMoveAbsoluteBind)
 	if w == nil || !slices.Equal(w.Items, []string{"app: " + dir + "/web/data"}) || moveIssue(res.Blocks, control.StackMoveOutsideBind) != nil {
 		t.Fatalf("res = %+v", res)
+	}
+}
+
+func TestMoveCheckWarnsOfEachSystemPath(t *testing.T) {
+	compose := moveApp + "    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n      - /etc/localtime:/etc/localtime:ro\n"
+	h, _ := moveHarness(t, map[string]string{"web/compose.yaml": compose})
+	res := moveCheck(t, h, "web")
+	var items []string
+	for _, w := range res.Warnings {
+		if w.Code == control.StackMoveSystemPath {
+			if w.Reason == "" || w.Fix == "" || len(w.Items) != 1 {
+				t.Fatalf("warning = %+v", w)
+			}
+			items = append(items, w.Items...)
+		}
+	}
+	if !slices.Equal(items, []string{"app: /etc/localtime", "app: /var/run/docker.sock"}) || moveIssue(res.Blocks, control.StackMoveOutsideBind) != nil {
+		t.Fatalf("items = %v, res = %+v", items, res)
 	}
 }

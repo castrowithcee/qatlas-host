@@ -20,12 +20,12 @@ func scanOf(t *testing.T, compose string, extra map[string]string) (MoveScan, St
 
 func TestScanMoveOutsideBinds(t *testing.T) {
 	compose := "services:\n  app:\n    image: demo/app:1\n    volumes:\n" +
-		"      - ./data:/data\n      - /var/run/docker.sock:/var/run/docker.sock\n      - /etc/localtime:/etc/localtime:ro\n" +
+		"      - ./data:/data\n      - /etc/localtime.d:/a\n      - /devices:/b\n      - /proc/../srv:/c\n      - /dev/../etc/localtime:/d\n" +
 		"      - ../shared:/shared\n      - ~/notes:/notes\n      - ./sub/../kept:/kept\n" +
 		"      - type: bind\n        source: /srv/other\n        target: /other\n" +
 		"      - ${DATA_ROOT}/db:/db\n"
 	got, s := scanOf(t, compose, map[string]string{".env": "DATA_ROOT=/mnt/hidden-value\n"})
-	want := []string{"app: ${DATA_ROOT}/db", "app: /etc/localtime", "app: /srv/other", "app: /var/run/docker.sock", "app: ~/notes",
+	want := []string{"app: ${DATA_ROOT}/db", "app: /devices", "app: /etc/localtime.d", "app: /etc/localtime", "app: /srv", "app: /srv/other", "app: ~/notes",
 		"app: " + filepath.Join(filepath.Dir(s.Dir), "shared")}
 	slices.Sort(want)
 	if !slices.Equal(got.OutsideBinds, want) {
@@ -133,5 +133,26 @@ func TestScanMoveMergesExternalVolumesByKey(t *testing.T) {
 	got, _ := scanOf(t, base, map[string]string{"compose.override.yaml": override})
 	if !slices.Equal(got.ExternalVolumes, []string{"demo-shared", "plain"}) {
 		t.Fatalf("external = %v", got.ExternalVolumes)
+	}
+}
+
+func TestScanMoveSystemPathsOnlyWarn(t *testing.T) {
+	compose := "services:\n  app:\n    image: demo/app:1\n    volumes:\n" +
+		"      - /var/run/docker.sock:/a\n      - /run/docker.sock:/b\n      - /etc/localtime:/c:ro\n      - /etc/timezone:/d\n" +
+		"      - /proc:/e\n      - /sys/fs/cgroup:/f\n      - /dev/dri//:/g\n      - type: bind\n        source: /etc//localtime\n        target: /h\n"
+	got, _ := scanOf(t, compose, nil)
+	want := []string{"app: /dev/dri", "app: /etc/localtime", "app: /etc/timezone", "app: /proc", "app: /run/docker.sock", "app: /sys/fs/cgroup", "app: /var/run/docker.sock"}
+	if !slices.Equal(got.SystemBinds, want) || len(got.OutsideBinds) != 0 {
+		t.Fatalf("system = %v, outside = %v", got.SystemBinds, got.OutsideBinds)
+	}
+}
+
+func TestScanMoveALinkLeadingToASystemPathBlocks(t *testing.T) {
+	s := one(t, map[string]string{"compose.yaml": "services:\n  app:\n    image: demo/app:1\n    volumes:\n      - ./link:/x\n"})
+	if err := os.Symlink("/etc/localtime", filepath.Join(s.Dir, "link")); err != nil {
+		t.Fatal(err)
+	}
+	if got := ScanMove(s); len(got.SystemBinds) != 0 || !slices.Equal(got.OutsideBinds, []string{"app: " + filepath.Join(s.Dir, "link")}) {
+		t.Fatalf("scan = %+v", got)
 	}
 }

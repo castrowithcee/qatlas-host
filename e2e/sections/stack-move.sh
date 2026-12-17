@@ -1,6 +1,6 @@
 #!/bin/sh
 # Section stack-move: a stack moves from one simulated host to another through an encrypted archive. The stack of the
-# first host is one of a local source and has a PostgreSQL database in a named volume, an app with a data folder, a second volume,
+# first host is one of a local source and has a PostgreSQL database in a named volume, an app with a data folder, a second volume, /etc/localtime,
 # settings and a secrets.env. Its export stops it and writes a file that holds neither the secret nor the row of the
 # database in the clear. A second host of the same image, with Docker and only the installed qhost, gets the file. There a
 # wrong passphrase is refused, the preview changes nothing, and an import without --enable-deploy stops before any change.
@@ -93,10 +93,17 @@ sm_second_host() {
 	as_admin 'curl -fsSL -o /tmp/install.sh https://github.com/castrowithcee/qatlas-host/releases/latest/download/install.sh &&
 		sudo sh /tmp/install.sh && rm -f /tmp/install.sh' >/dev/null 2>&1 || fail 'the installer failed on the second host'
 	wait_for 'the host service of the second host' 30 docker exec "$host" sh -c 'ls /run/qhost | grep -q sock'
+	sm_localtime >/dev/null || fail 'cannot make /etc/localtime on the second host'
+}
+
+# sm_localtime makes sure $host has /etc/localtime, which the stack mounts, and prints "made" when it had to make it.
+sm_localtime() {
+	docker exec "$host" sh -c 'test -e /etc/localtime || { : >/etc/localtime && echo made; }'
 }
 
 # sm_make_stack makes the source with the stack on the first host and waits for its first run.
 sm_make_stack() {
+	sm_localtime_made=$(sm_localtime) || fail 'cannot make /etc/localtime on the first host'
 	docker exec "$host" sh -ec "rm -rf '$sm_source' && mkdir -p '$sm_source/$sm_stack/data' '$sm_source/.qatlas/qhost'" || fail 'cannot create the source'
 	cat <<EOF | docker exec -i "$host" sh -ec "cat >'$sm_source/$sm_stack/compose.yaml'"
 services:
@@ -126,6 +133,7 @@ services:
     volumes:
       - ./data:/data
       - state:/state
+      - /etc/localtime:/etc/localtime:ro
 
 volumes:
   pgdata: {}
@@ -320,7 +328,7 @@ scenario_stack_move() {
 	if sm_import aaaa-aaaa-aaaa-aaaa-aaaa-aaaa-aaaa-aaaa --confirm --yes >/dev/null; then fail 'a wrong passphrase opened the archive'; fi
 	sm_err | grep -q 'passphrase does not open' || fail "the refusal does not name the passphrase: $(sm_err)"
 	out=$(sm_import "$sm_passphrase" --plan) || fail "stack import --plan failed: $(sm_err)"
-	printf '%s' "$out" | jq -e --arg s "$sm_stack" --arg d "$sm_folder" '.stack == $s and .folder == $d and .blocked == false and .host_checked == false and (.mounts | length) == 0 and
+	printf '%s' "$out" | jq -e --arg s "$sm_stack" --arg d "$sm_folder" '.stack == $s and .folder == $d and .blocked == false and .host_checked == false and ([.mounts[].path] == ["/etc/localtime"]) and (.mounts | all(.socket | not)) and ([.warnings[].code] | index("system-path") != null) and
 		([.rights[].key] == ["external"]) and ([.routes[].code] == ["route-no-proxy", "route-no-proxy"]) and ([.ports[].code] == ["port-no-firewall"]) and ([.volumes[].name] | sort) == [$s + "_pgdata", $s + "_state"] and (.dumps | map(select(.load and .service == "db")) | length) == 1' >/dev/null || fail "unexpected preview: $out"
 	if printf '%s' "$out" | grep -qF "$sm_secret"; then fail 'the preview shows the secret'; fi
 	if sm_import "$sm_passphrase" --confirm --yes >/dev/null; then fail 'an import without a deploy service succeeded'; fi
@@ -373,6 +381,7 @@ scenario_stack_move() {
 	host=$sm_first
 	rm -f "$work/move.tar.age"
 	docker exec "$host" rm -f "/home/$admin/move.tar.age"
+	if [ "$sm_localtime_made" = made ]; then docker exec "$host" rm -f /etc/localtime; fi
 	docker exec "$host" docker compose -p "$sm_stack" down --remove-orphans -v >/dev/null 2>&1 || true
 	docker exec "$host" docker network rm "$sm_net" >/dev/null || fail 'cannot remove the external network'
 	out=$(qd --output json source remove "$sm_source" --yes) || fail "source remove of $sm_source failed: $out"
