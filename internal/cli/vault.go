@@ -52,7 +52,8 @@ func newVaultCommand(program *cobracli.Program, state *notRunning, secrets *reda
 			"sudo for an administrator in the group qhost; every other command needs sudo. See 'qhost help host-vault'.",
 	}
 	group.AddCommand(newVaultStatus(program, state), newVaultSetup(program, state, secrets), newVaultUnlock(program, state, secrets),
-		newVaultStrict(program, state, secrets), newVaultPassphrase(program, state, secrets), newVaultRecovery(program, state, secrets))
+		newVaultStrict(program, state, secrets), newVaultPassphrase(program, state, secrets), newVaultRecovery(program, state, secrets),
+		newVaultRenewKeys(program, state, secrets))
 	return group
 }
 

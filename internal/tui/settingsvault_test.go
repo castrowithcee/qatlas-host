@@ -250,3 +250,31 @@ func TestGoldenVaultRecoveryKeyShownOnce(t *testing.T) {
 	noLeak(t, screen, hiddenA)
 	checkGolden(t, "settings.vault.recovery.en.wide.golden", screen+"\n")
 }
+
+func TestVaultRenewKeysIsOfferedOnlyWhileTheMoveIsOpen(t *testing.T) {
+	m := newSettingsModel(t, vaultBackend(control.VaultStatusResult{State: control.VaultOpen})())
+	send(m, toHostNotify...)
+	send(m, "$")
+	if strings.Contains(m.render(), "Renew keys") {
+		t.Fatalf("the action is offered without an open move:\n%s", m.render())
+	}
+}
+
+func TestVaultRenewKeysRunsTheCommandAndShowsTheNewRecoveryKeyOnce(t *testing.T) {
+	m, f := sudoDetailModel(t, i18n.English, vaultBackend(control.VaultStatusResult{State: control.VaultOpen, RenewKeys: true})(), wideWidth, 40)
+	recovery := "recovery-" + strings.Repeat("n", 8)
+	f.report = `{"recovery_key":"` + recovery + `","machine_key_file":"/x/machine-key"}`
+	send(m, toHostNotify...)
+	send(m, "$", "right", "right", "right", "right", "down")
+	send(m, typed(hiddenA)...)
+	send(m, "f2", "y")
+	args := []string{"vault", "renew-keys", "--stdin", "--output", "json"}
+	if got := string(secretRun(t, f, args)); got != hiddenA {
+		t.Fatalf("standard input %q", got)
+	}
+	noValueIn(t, f, hiddenA, recovery)
+	contains(t, m, "The keys are renewed.", recovery)
+	if n := strings.Count(m.render(), recovery); n != 1 {
+		t.Fatalf("the recovery key shows %d times:\n%s", n, m.render())
+	}
+}

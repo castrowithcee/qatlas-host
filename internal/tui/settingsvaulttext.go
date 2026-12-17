@@ -40,6 +40,10 @@ const (
 	textVaultActStrictOff  kittui.TextID = "vault.act.strictoff"
 	textVaultActPass       kittui.TextID = "vault.act.pass"
 	textVaultActRecovery   kittui.TextID = "vault.act.recovery"
+	textVaultActRenew      kittui.TextID = "vault.act.renew"
+	textAskVaultRenew      kittui.TextID = "ask.vaultrenew"
+	textWhatVaultRenew     kittui.TextID = "what.vaultrenew"
+	textDoneVaultRenew     kittui.TextID = "done.vaultrenew"
 	textProblemVaultEmpty  kittui.TextID = "problem.vaultempty"
 	textProblemVaultRepeat kittui.TextID = "problem.vaultrepeat"
 	textAskVaultSetup      kittui.TextID = "ask.vaultsetup"
@@ -107,6 +111,10 @@ func vaultFormEnglish() map[kittui.TextID]string {
 		textVaultActStrictOff:  "strict off: machine key opens it",
 		textVaultActPass:       "change the passphrase",
 		textVaultActRecovery:   "replace the recovery key",
+		textVaultActRenew:      "Renew keys",
+		textAskVaultRenew:      "Renew the keys of the vault?",
+		textWhatVaultRenew:     "The recovery key is replaced and, unless the vault is strict, a new machine key is made and stored where only root reads it. The old keys stop working at once. The new recovery key is shown once.",
+		textDoneVaultRenew:     "The keys are renewed.",
 		textProblemVaultEmpty:  "Enter a value.",
 		textProblemVaultRepeat: "The two entries differ.",
 		textAskVaultSetup:      "Set up the vault with this passphrase?",
@@ -175,6 +183,10 @@ func vaultFormGerman() map[kittui.TextID]string {
 		textVaultActStrictOff:  "streng aus: Maschinenschlüssel öffnet ihn",
 		textVaultActPass:       "Passphrase ändern",
 		textVaultActRecovery:   "Wiederherstellungsschlüssel ersetzen",
+		textVaultActRenew:      "Schlüssel erneuern",
+		textAskVaultRenew:      "Die Schlüssel des Tresors erneuern?",
+		textWhatVaultRenew:     "Der Wiederherstellungsschlüssel wird ersetzt und, außer im strengen Modus, entsteht ein neuer Maschinenschlüssel, der dort liegt, wo nur root ihn liest. Die alten Schlüssel gelten sofort nicht mehr. Der neue Wiederherstellungsschlüssel erscheint einmal.",
+		textDoneVaultRenew:     "Die Schlüssel sind erneuert.",
 		textProblemVaultEmpty:  "Gib einen Wert ein.",
 		textProblemVaultRepeat: "Die beiden Eingaben sind verschieden.",
 		textAskVaultSetup:      "Den Tresor mit dieser Passphrase einrichten?",

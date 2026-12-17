@@ -183,3 +183,54 @@ func TestRenewingTheKeysEndsTheOpenMove(t *testing.T) {
 	wantRenew(t, s, false)
 	wantValues(t, s, lv.values)
 }
+
+// TestRenewingTheKeysOfAVaultTheMachineKeyOpened covers the usual host: the service opened the vault with the
+// machine key, which does not move the key file. The new recovery key moves it, a new machine key ends the open move,
+// and the new machine key opens the vault again.
+func TestRenewingTheKeysOfAVaultTheMachineKeyOpened(t *testing.T) {
+	dir := stateDir(t)
+	lv := newLegacyVault(t, dir, false, moveNotStarted)
+	s, _, err := open(t, dir, append([]byte(nil), lv.machine...))
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantRenew(t, s, true)
+	keys, err := s.NewRecoveryKey(lv.pass)
+	if err != nil || keys.Recovery == "" {
+		t.Fatalf("new recovery key: %v", err)
+	}
+	wantRenew(t, s, true) // the old machine key still holds the X25519 key
+	machine, err := s.SetStrict(lv.pass, false)
+	if err != nil || len(machine.Machine) == 0 {
+		t.Fatalf("new machine key: %v", err)
+	}
+	wantRenew(t, s, false)
+	wantValues(t, s, lv.values)
+	s2, _, err := open(t, dir, append([]byte(nil), machine.Machine...))
+	if err != nil {
+		t.Fatalf("the new machine key does not open the vault: %v", err)
+	}
+	wantValues(t, s2, lv.values)
+	wantRenew(t, s2, false)
+	s3, _, _ := open(t, dir, nil)
+	if err := s3.Unlock("", keys.Recovery); err != nil {
+		t.Fatalf("the new recovery key does not open the vault: %v", err)
+	}
+	wantValues(t, s3, lv.values)
+}
+
+// TestRenewingTheKeysOfAnOpenStrictVaultEndsTheMove opens a strict vault with the recovery key, which does not move
+// the key file: the passphrase and a new recovery key do.
+func TestRenewingTheKeysOfAnOpenStrictVaultEndsTheMove(t *testing.T) {
+	dir := stateDir(t)
+	lv := newLegacyVault(t, dir, true, moveFilesWritten)
+	s, _, _ := open(t, dir, nil)
+	if err := s.Unlock("", lv.recovery); err != nil { // a recovery key opens it without moving the key file
+		t.Fatal(err)
+	}
+	if _, err := s.NewRecoveryKey(lv.pass); err != nil {
+		t.Fatal(err)
+	}
+	wantRenew(t, s, false)
+	wantValues(t, s, lv.values)
+}

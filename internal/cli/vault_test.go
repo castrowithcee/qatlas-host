@@ -119,7 +119,7 @@ func TestVaultRefusesWithoutATerminalAndReachesNoService(t *testing.T) {
 	vaultSecret = func(string) (string, error) { return "", vault.ErrNoTerminal }
 	t.Cleanup(func() { vaultSecret = old })
 	for _, args := range [][]string{{"vault", "setup"}, {"vault", "unlock"}, {"vault", "unlock", "--recovery-key"}, {"vault", "strict", "on"},
-		{"vault", "passphrase"}, {"vault", "recovery"}} {
+		{"vault", "passphrase"}, {"vault", "recovery"}, {"vault", "renew-keys"}} {
 		code, _, stderr := run(t, args...)
 		if code == 0 || !strings.Contains(stderr, "terminal") {
 			t.Fatalf("%v: code %d, stderr %q", args, code, stderr)

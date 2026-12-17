@@ -40,6 +40,7 @@ const (
 	vaultActOff      = "strictoff"
 	vaultActPass     = "pass"
 	vaultActRecov    = "recovery"
+	vaultActRenew    = "renew"
 )
 
 // readVault reads the status for the Host channels page; a second read of its own leaves the list of channels alone.
@@ -198,10 +199,13 @@ func (m *Model) vaultUnlockForm() *settingsForm {
 }
 
 func (m *Model) vaultChangeForm() *settingsForm {
+	actions := []kittui.Choice{choice(vaultActOn, textVaultActStrictOn), choice(vaultActOff, textVaultActStrictOff),
+		choice(vaultActPass, textVaultActPass), choice(vaultActRecov, textVaultActRecovery)}
+	if m.set.vaultInfo.RenewKeys {
+		actions = append(actions, choice(vaultActRenew, textVaultActRenew))
+	}
 	return m.newSettingsForm(formVaultChange, textTitleVaultChange, []kittui.FormField{
-		{ID: "action", Kind: kittui.FieldChoice, Label: textFieldVaultAction, Hint: textHintVaultAction, Choices: []kittui.Choice{
-			choice(vaultActOn, textVaultActStrictOn), choice(vaultActOff, textVaultActStrictOff),
-			choice(vaultActPass, textVaultActPass), choice(vaultActRecov, textVaultActRecovery)}},
+		{ID: "action", Kind: kittui.FieldChoice, Label: textFieldVaultAction, Hint: textHintVaultAction, Choices: actions},
 		maskedField("passphrase", textFieldVaultPass, textHintVaultSecret),
 		maskedField("new", textFieldVaultNew, textHintVaultNew),
 		maskedField("repeat", textFieldVaultRepeat, textHintVaultNew),
@@ -270,6 +274,9 @@ func (m *Model) vaultChangeRun(action string, value func(string) string, need fu
 		same("new", "repeat")
 		return vaultRun{kind: "passphrase", ask: textAskVaultPass, what: textWhatVaultPass, done: textDoneVaultPass,
 			args: []string{"vault", "passphrase", "--stdin", "--output", "json"}, input: value("passphrase") + "\n" + value("new")}
+	case vaultActRenew:
+		return vaultRun{kind: "recovery", ask: textAskVaultRenew, what: textWhatVaultRenew, done: textDoneVaultRenew, danger: true,
+			args: []string{"vault", "renew-keys", "--stdin", "--output", "json"}, input: value("passphrase")}
 	}
 	return vaultRun{kind: "recovery", ask: textAskVaultRecovery, what: textWhatVaultRecovery, done: textDoneVaultRecovery, danger: true,
 		args: []string{"vault", "recovery", "--stdin", "--output", "json"}, input: value("passphrase")}
