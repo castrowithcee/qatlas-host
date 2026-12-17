@@ -2,7 +2,6 @@ package tui
 
 import (
 	"regexp"
-	"strconv"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -177,6 +176,7 @@ func (m *Model) notifyDetailForm(basics control.NotifyAddArgs) *settingsForm {
 				Choices: []kittui.Choice{choice("starttls", textSecStartTLS), choice("tls", textSecTLS)}},
 			textField("user", textFieldUser, textHintUser, ""), notifySecretFields(basics.Type)[0],
 			textField("from", textFieldFrom, textHintFrom, ""), textField("to", textFieldTo, textHintTo, "")}
+		fields = append(fields, lookFields(m, control.NotifyChannelInfo{}, false)...)
 	}
 	fields = append(append(fields, m.immediateFields(basics.Type, nil, textHintImmediateAdd)...), notifyLogsField())
 	fields = append(fields, m.reportFields(control.NotifyReportWeekly)...)
@@ -369,6 +369,7 @@ func (m *Model) submitNotifyDetail(f *settingsForm, v map[kittui.FieldID]kittui.
 		}
 		return s
 	}
+	logo := ""
 	args.SendLogs, args.Report = v["send_logs"].Choice == choiceOn, string(v["report"].Choice)
 	switch args.Type {
 	case control.NotifyWebhook:
@@ -378,24 +379,9 @@ func (m *Model) submitNotifyDetail(f *settingsForm, v map[kittui.FieldID]kittui.
 	case control.NotifyTelegram:
 		args.Secret, args.ChatID, args.BaseURL = needSecret("secret"), require("chat_id"), text("base_url")
 	case control.NotifySMTP:
-		args.Host, args.From, args.User = require("host"), require("from"), text("user")
-		args.Security, args.To = string(v["security"].Choice), splitList(text("to"))
-		if len(args.To) == 0 {
-			ps = append(ps, m.bad("to", textProblemRequired))
-		}
-		if p := text("port"); p != "" {
-			n, err := strconv.Atoi(p)
-			if err != nil || n < 1 || n > 65535 {
-				ps = append(ps, m.bad("port", textProblemPort))
-			}
-			args.Port = n
-		}
-		switch {
-		case args.User != "":
-			args.Secret = needSecret("secret")
-		case secret("secret") != "":
-			ps = append(ps, m.bad("secret", textProblemPasswordNoUser))
-		}
+		var sps []kittui.FormProblem
+		logo, sps = m.smtpAddArgs(&args, v)
+		ps = append(ps, sps...)
 	}
 	if args.ImmediateEvents = immediateValues(v, args.Type); len(ps) > 0 {
 		f.problems(ps...)
@@ -405,7 +391,7 @@ func (m *Model) submitNotifyDetail(f *settingsForm, v map[kittui.FieldID]kittui.
 	m.askSetting(settingChange{title: textTitleNotify, question: m.text.Lookup(textAskNotifyAdd, args.Name, args.Type),
 		consequence: m.notifyAddConsequence(args), op: opNotifyAdd, name: args.Name,
 		direct: func(b Backend) (any, error) { return b.NotifyAdd(ctx, args) },
-		args:   m.settingsArgs(notifyAddCommand(args)),
+		args:   m.settingsArgs(notifyAddCommand(args, logo)),
 		input:  secretInput(notifyAddInput(args)),
 		decode: decodeNotifyAdd})
 	return nil

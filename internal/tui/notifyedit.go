@@ -130,7 +130,7 @@ func (m *Model) notifyEditForm(c control.NotifyChannelInfo) *settingsForm {
 		fields = append(fields, textField("chat_id", textFieldChatID, textHintChatID, c.ChatID),
 			textField("base_url", textFieldBaseURL, textHintBaseURL, c.BaseURL))
 	case control.NotifySMTP:
-		fields = append(fields, smtpEditFields(c)...)
+		fields = append(fields, m.smtpEditFields(c)...)
 	}
 	f := m.newSettingsForm(formNotifyEdit, textTitleNotifyEdit, fields)
 	if f != nil {
@@ -139,7 +139,7 @@ func (m *Model) notifyEditForm(c control.NotifyChannelInfo) *settingsForm {
 	return f
 }
 
-func smtpEditFields(c control.NotifyChannelInfo) []kittui.FormField {
+func (m *Model) smtpEditFields(c control.NotifyChannelInfo) []kittui.FormField {
 	port := ""
 	if c.Port > 0 {
 		port = strconv.Itoa(c.Port)
@@ -156,12 +156,14 @@ func smtpEditFields(c control.NotifyChannelInfo) []kittui.FormField {
 	if c.User != "" {
 		fields = append(fields, textField("user", textFieldUser, textHintUser, c.User))
 	}
-	return append(fields, textField("from", textFieldFrom, textHintFrom, c.From), textField("to", textFieldTo, textHintTo, strings.Join(c.To, ",")))
+	fields = append(fields, textField("from", textFieldFrom, textHintFrom, c.From), textField("to", textFieldTo, textHintTo, strings.Join(c.To, ",")))
+	return append(fields, lookFields(m, c, true)...)
 }
 
-// notifySetArgs reads the edit form into the arguments of notify.set; what is empty stays unchanged. Events are sent
+// notifySetArgs reads the edit form into the arguments of notify.set and the logo path for the command; what is empty
+// stays unchanged, except the own look of an smtp channel, where empty removes the value. Events are sent
 // only when ticked differently from what the channel receives now.
-func (m *Model) notifySetArgs(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) (control.NotifySetArgs, []kittui.FormProblem) {
+func (m *Model) notifySetArgs(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) (control.NotifySetArgs, string, []kittui.FormProblem) {
 	c := *f.edit
 	text := func(id string) string { return strings.TrimSpace(v[kittui.FieldID(id)].Text) }
 	a := control.NotifySetArgs{Name: c.Name, Host: text("host"), From: text("from"), User: text("user"), ChatID: text("chat_id"),
@@ -185,11 +187,17 @@ func (m *Model) notifySetArgs(f *settingsForm, v map[kittui.FieldID]kittui.FormV
 	if ticked := idStrings(v["events"].Selected); len(ticked) > 0 && !slices.Equal(ticked, stored) {
 		a.Events = ticked
 	}
-	return a, ps
+	logo := ""
+	if c.Type == control.NotifySMTP {
+		var lps []kittui.FormProblem
+		logo, lps = m.setLook(&a, c, text)
+		ps = append(ps, lps...)
+	}
+	return a, logo, ps
 }
 
 func (m *Model) submitNotifyEdit(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
-	args, ps := m.notifySetArgs(f, v)
+	args, logo, ps := m.notifySetArgs(f, v)
 	if len(ps) > 0 {
 		f.problems(ps...)
 		return nil
@@ -201,13 +209,13 @@ func (m *Model) submitNotifyEdit(f *settingsForm, v map[kittui.FieldID]kittui.Fo
 			info, err := b.NotifySet(ctx, args)
 			return notifyChanged{info}, err
 		},
-		args:   m.settingsArgs(notifySetCommand(args)),
+		args:   m.settingsArgs(notifySetCommand(args, logo)),
 		decode: decodeNotifyChanged})
 	return nil
 }
 
 // notifySetCommand is `notify set` for the settings of the arguments; there is no secret part in it.
-func notifySetCommand(a control.NotifySetArgs) []string {
+func notifySetCommand(a control.NotifySetArgs, logoPath string) []string {
 	argv := []string{"notify", "set"}
 	list := func(flag string, v []string) {
 		if len(v) > 0 {
@@ -229,6 +237,7 @@ func notifySetCommand(a control.NotifySetArgs) []string {
 			argv = append(argv, flag.name, flag.value)
 		}
 	}
+	argv = append(argv, setLookFlags(a, logoPath)...)
 	return append(argv, "--output", "json", "--", a.Name)
 }
 
