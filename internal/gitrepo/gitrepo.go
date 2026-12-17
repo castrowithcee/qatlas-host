@@ -384,16 +384,6 @@ func (r *Repo) runIO(ctx context.Context, inRepo bool, outLimit int, extraEnv []
 	return stdout.String(), nil
 }
 
-// runFailure is a failed git call; code is git's exit status, -1 when git did not run to its end.
-type runFailure struct {
-	text   string
-	code   int
-	stdout string
-	stderr string
-}
-
-func (f *runFailure) Error() string { return f.text }
-
 // baseOptions switches off everything repository-defined code could hang on and the transports other than
 // SSH. safe.directory admits the working copy when another user owns it; git honours it only from protected
 // configuration such as the command line, and compares it with the resolved path.
@@ -419,6 +409,7 @@ func (r *Repo) baseOptions() []string {
 		"-c", "transfer.fsckObjects=true",
 		"-c", "gc.auto=0",
 		"-c", "maintenance.auto=false",
+		"-c", "advice.diverging=false",
 	)
 }
 
@@ -439,6 +430,8 @@ func (r *Repo) environment(tmp string) []string {
 		"GIT_CONFIG_GLOBAL=/dev/null",
 		"GIT_TERMINAL_PROMPT=0",
 		"GIT_OPTIONAL_LOCKS=0",
+		// Advice crowds out the error and the hint qhost adds to it; git before 2.46 ignores this.
+		"GIT_ADVICE=0",
 		"GIT_ALLOW_PROTOCOL=" + protocols,
 		"GIT_CEILING_DIRECTORIES=" + filepath.Dir(r.dir),
 		"SSH_AUTH_SOCK=",
@@ -494,18 +487,4 @@ func lookIn(path, name string) (string, error) {
 		}
 	}
 	return "", exec.ErrNotFound
-}
-
-var userinfoRe = regexp.MustCompile(`(?i)\b([a-z][a-z0-9+.-]*://)[^/@\s'"]*@`)
-
-// failureText is git's stderr on one line, without URL userinfo and cut to a short length.
-func failureText(runErr error, stderr string) string {
-	text := strings.Join(strings.Fields(userinfoRe.ReplaceAllString(stderr, "${1}")), " ")
-	if text == "" {
-		text = runErr.Error()
-	}
-	if len(text) > maxErrorText {
-		text = text[:maxErrorText] + "..."
-	}
-	return text
 }
