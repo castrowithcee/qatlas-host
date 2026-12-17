@@ -71,7 +71,8 @@ func Open(stateDir string, onSecret func(...string), workFactor int) (*Store, er
 	v, err := vault.New(vault.Options{
 		Dir: filepath.Join(stateDir, Dir),
 		Files: vault.Files{Key: "key.passphrase", RecoveryKey: "key.recovery", MachineKey: machineKeyFile,
-			Recipient: "recipient", Document: "document", Pending: "pending"},
+			Bridge: "key.bridge", PreviousKey: "key.previous", Recipient: "recipient", Document: "document",
+			Pending: "pending"},
 		Schemas:    []int{schema},
 		WorkFactor: workFactor,
 	})
