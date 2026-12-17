@@ -40,7 +40,6 @@ const (
 	RouteNoPort      = "route-no-port"
 	RouteService     = "route-service"
 	RouteNoProxy     = "route-no-proxy"
-	RouteSecond      = "route-second-service"
 	RouteUnreadable  = "route-unreadable"
 	PortThere        = "port-there"
 	PortClosed       = "port-closed"
@@ -98,7 +97,6 @@ var outcomes = map[string]Outcome{
 	RouteNoPort:      {State: StateNotPossible, Why: "the archive does not name the port or the certificate of the route", Fix: "Look them up on the old host with 'qhost route list', then add the route with its port."},
 	RouteService:     {State: StateNotPossible, Why: "the compose files of the stack have no such service", Fix: "Add a route to a service the stack has with 'sudo qhost route add'."},
 	RouteNoProxy:     {State: StateNotPossible, Why: "this host has no reverse proxy of qhost", Fix: "Install one with 'sudo qhost software install traefik' or 'sudo qhost software install caddy', before the import or after it, then add the route."},
-	RouteSecond:      {State: StateNotPossible, Why: "qhost joins only one service of a stack to the network with the proxy, and another route leads to one already", Fix: "Let one service of the stack answer all its domains, or publish the port of this one and add a route to the host."},
 	RouteUnreadable:  {State: StateUnchecked, Why: "the list of routes of this host cannot be read, so nobody can tell whether the domain is free", Fix: "The import looks again as root before it adds the route."},
 	PortThere:        {State: StateThere, Why: "the firewall of this host has the port open already"},
 	PortClosed:       {State: StateClosed, Why: "the firewall of the old host did not have it open, so it stays as it is"},
@@ -225,21 +223,13 @@ type Host struct {
 // taken. It may be called again with a later look at the host on the preview it was first called on.
 func (p Preview) AddHost(h Host) Preview {
 	p.Routes, p.Ports, p.Blocks, p.NotChecked = slices.Clone(p.Routes), slices.Clone(p.Ports), slices.Clone(p.Blocks), slices.Clone(p.NotChecked)
-	seen, joined := map[string]bool{}, ""
+	seen := map[string]bool{}
 	for i := range p.Routes {
 		r := &p.Routes[i]
 		if r.State == StateSetUp {
 			p.routeOn(h, r, seen[r.Domain])
 		}
 		seen[r.Domain] = true
-		if !r.pending() {
-			continue
-		}
-		// The join of a second service would replace that of the first, whose routes would then lead nowhere.
-		if joined = cmp.Or(joined, r.Service); r.Service != joined {
-			r.set(RouteSecond, joined)
-			r.Command = ""
-		}
 	}
 	for i := range p.Ports {
 		if x := &p.Ports[i]; x.State == StateSetUp {

@@ -138,11 +138,8 @@ func (a recipeActions) switchGuard(oldRec, newRec recipe.Recipe, target proxy) f
 // stack is written, with the routes committed together with it; the state file changes once.
 func (a recipeActions) switchParts(oldRec recipe.Recipe, old proxy, newRec recipe.Recipe, target proxy, values map[string]string) ([]recipePart, error) {
 	removeOld := stackRemoveParts(oldRec)
-	down := recipePart{partProxyDown, Plan{
-		Sentence: fmt.Sprintf("Take the containers and the network of %s away with 'docker compose down' (no -v: volumes stay), so that its ports and "+
-			"its network range are free for %s.", old.title, target.title),
-		Commands: []Command{{Argv: []string{"docker", "compose", "--project-directory", old.stackDir(), "down", "--remove-orphans"}}},
-	}}
+	down := proxyDownPart(old, fmt.Sprintf("Take the containers and the network of %s away with 'docker compose down' (no -v: volumes stay), so that its ports and "+
+		"its network range are free for %s.", old.title, target.title))
 	install, err := a.stackInstallParts(newRec, values, false)
 	if err != nil {
 		return nil, err
@@ -288,9 +285,18 @@ func removeProxyRoutes(ctx context.Context, name string) error {
 	return stackService.Commit(ctx, recipe.StackRoot, files)
 }
 
-// runProxyRouteStep runs the steps of the switch: "proxy <recipe> <stack files...>" writes the routes and commits them with
+// runProxyRouteStep runs the steps of the switch and of the removal of a proxy: "start <recipe>" starts a run of its stack, "proxy <recipe> <stack files...>" writes the routes and commits them with
 // the files of the stack, "unproxy <recipe>" takes them away again.
 func runProxyRouteStep(ctx context.Context, args []string, bad error) error {
+	if args[0] == "start" {
+		if len(args) != 2 {
+			return bad
+		}
+		if _, ok := proxyOf(args[1]); !ok {
+			return bad
+		}
+		return stackService.Deploy(ctx, args[1])
+	}
 	if args[0] == "unproxy" {
 		if len(args) != 2 {
 			return bad
@@ -309,5 +315,5 @@ func runProxyRouteStep(ctx context.Context, args []string, bad error) error {
 }
 
 func isProxyVerb(argv []string) bool {
-	return len(argv) > 2 && (argv[1] == "proxy" || argv[1] == "unproxy")
+	return len(argv) > 2 && (argv[1] == "proxy" || argv[1] == "unproxy" || argv[1] == "start")
 }

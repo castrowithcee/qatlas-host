@@ -10,8 +10,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// The changes of the Network section of the stack detail: join a service, end the join and take over a join of
-// the compose file. Each runs the command of 'qhost stack network' as root directly or else through sudo, after
+// The changes of the Network section of the stack detail: join a service, end the join of one service or of all,
+// and take over a join of the compose file. Each runs the command of 'qhost stack network' as root directly or else through sudo, after
 // a confirmation, and none starts a run: a join takes effect at the next rollout, which the detail offers.
 
 const (
@@ -32,7 +32,7 @@ func networkKeys() []kittui.Action {
 }
 
 // networkActs says whether the change id acts on the join as it is now: a service joins where no join or the
-// file of qhost is, the join of the file ends, and the join of the compose file is taken over.
+// file of qhost is, the joins of the file end, and the join of the compose file is taken over.
 func (m *Model) networkActs(id kittui.ActionID) bool {
 	n := &m.detail.net
 	if !n.loaded {
@@ -153,22 +153,55 @@ func (m *Model) pickedNetworkJoin(stack, service string) {
 		decode: decodeNetwork(netJoin, service)})
 }
 
+// leaveAll is the ID of the entry of the list that ends the joins of every service; no service is called so.
+const leaveAll = "*"
+
+// askNetworkLeave asks to end the join; where several services join, a list asks which one, or all.
 func (m *Model) askNetworkLeave() tea.Cmd {
 	stack := m.networkTarget(actNetLeave)
 	if stack == "" {
 		return nil
 	}
+	services := m.detail.net.res.Services
+	if len(services) > 1 {
+		items := []kittui.ListItem{{ID: leaveAll, Cells: []string{m.text.Lookup(textNetAllServices)}}}
+		for _, s := range services {
+			items = append(items, kittui.ListItem{ID: kittui.ItemID(s), Cells: []string{s}})
+		}
+		m.pick = m.newPicker(pickNetLeave, stack, textTitleNetLeave, []kittui.Column{{Title: textColNetService}}, textNetPickNone, items)
+		return nil
+	}
+	m.askNetworkLeaveOf(stack, "")
+	return nil
+}
+
+// askNetworkLeaveOf asks to end the join of service, or of every service when it is empty, and names the routes
+// that stop answering with it.
+func (m *Model) askNetworkLeaveOf(stack, service string) {
 	engine := m.stackEngineOf(stack)
 	ctx := m.engineCtx(engine)
-	m.askSetting(settingChange{title: textTitleNetLeave, question: m.text.Lookup(textAskNetLeave, stack),
-		consequence: m.text.Lookup(textWhatNetLeave), danger: true, op: opNetwork, name: stack,
+	question, what := m.text.Lookup(textAskNetLeave, stack), m.text.Lookup(textWhatNetLeave)
+	args := []string{"stack", "network", "leave", "--output", "json", "--", stack}
+	if service != "" {
+		question, what = m.text.Lookup(textAskNetLeaveOne, service, stack), m.text.Lookup(textWhatNetLeaveOne)
+		args = append(args, service)
+	}
+	var domains []string
+	for _, r := range m.detail.net.res.Routes {
+		if service == "" || r.Service == service {
+			domains = append(domains, r.Domain)
+		}
+	}
+	if len(domains) > 0 {
+		what += " " + m.text.Lookup(textNetLeaveRoutes, strings.Join(domains, ", "))
+	}
+	m.askSetting(settingChange{title: textTitleNetLeave, question: question, consequence: what, danger: true, op: opNetwork, name: stack,
 		direct: func(b Backend) (any, error) {
-			res, err := b.(NetworkBackend).StackNetworkLeave(ctx, stack)
-			return networkDone{netLeave, "", res}, err
+			res, err := b.(NetworkBackend).StackNetworkLeave(ctx, stack, service)
+			return networkDone{netLeave, service, res}, err
 		},
-		args:   m.engineArgs(engine, []string{"stack", "network", "leave", "--output", "json", "--", stack}),
-		decode: decodeNetwork(netLeave, "")})
-	return nil
+		args:   m.engineArgs(engine, args),
+		decode: decodeNetwork(netLeave, service)})
 }
 
 func (m *Model) askNetworkAdopt(stack, service string) {
@@ -230,6 +263,11 @@ func (n networkDone) finish(m *Model, done func(string, ...string)) tea.Cmd {
 		}
 		if res.Note != "" {
 			details = append(details, t.Lookup(textNetLeftBehind, res.Note))
+		}
+		if n.service != "" {
+			done(t.Lookup(textDoneNetLeaveOne, n.service, res.Stack), details...)
+			m.offerNetworkDeploy(res.Stack)
+			break
 		}
 		done(t.Lookup(textDoneNetLeave, res.Stack), details...)
 	case netAdopt:
