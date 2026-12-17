@@ -18,7 +18,7 @@ Not clear yet means that a part which can hide a block could not be checked. Cle
 Below the verdict:
 
 - **Blocks** stop the move. Each one says why, what to do and which names it concerns. A block marked as stopping only the import into a source that exists leaves the import as a source of its own open.
-- **Warnings** do not stop the move, but name what stays behind on this host, such as webhooks, grants, logins for registries or external networks and volumes.
+- **Warnings** do not stop the move, but name what stays behind on this host, such as webhooks, grants, logins for registries or external networks and volumes. A system path such as the Docker socket or the time zone of the host (/var/run/docker.sock, /run/docker.sock, /etc/localtime, /etc/timezone, and /proc, /sys and /dev with all below) only warns: it does not move, and the other host must have it. Any other folder outside the stack folder is a block.
 - **Routes**, **ports** and **images** are what goes along. A port shows whether the firewall lets everyone reach it and the reason the firewall has for it. An image shows its architecture, which must fit the other host.
 - **Could not be checked** names every part that could not be read, with the reason.
 

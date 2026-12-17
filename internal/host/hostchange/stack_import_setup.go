@@ -91,39 +91,43 @@ func (x *importRun) changes(ctx, work context.Context, list []StackImportSetup, 
 	}
 }
 
-// join has the service that gets a route join the network with the proxy before the first run, which then has it without
-// another rollout. The import goes on without it; taking the import back removes the join and the network with the stack.
+// join has each service that gets a route join the network with the proxy before the first run, which then has it
+// without another rollout. The import goes on without it; taking the import back removes the joins and the network
+// with the stack.
 func (x *importRun) join(ctx context.Context) {
 	if x.parts.Setup == nil {
 		return
 	}
+	x.joined, x.joinErr = map[string]bool{}, map[string]error{}
 	for _, s := range x.parts.Setup(ctx) {
 		if s.Kind != SetupRoute || len(s.Action) == 0 {
 			continue
 		}
 		r, err := parseRoute(s.Action[1:])
-		if err == nil {
-			x.say("The service " + r.Target.Service + " joins the network with the proxy ...")
-			err = joinProxyNetwork(ctx, r.Target)
+		if err != nil {
+			continue
 		}
-		if x.joinErr = err; err == nil {
-			x.joined = r.Target.Service
+		if service := r.Target.Service; !x.joined[service] && x.joinErr[service] == nil {
+			x.say("The service " + service + " joins the network with the proxy ...")
+			if err = joinProxyNetwork(ctx, r.Target); err != nil {
+				x.joinErr[service] = err
+			} else {
+				x.joined[service] = true
+			}
 		}
-		// All routes the import sets up lead to one service.
-		return
 	}
 }
 
 // reach marks a route that stands but whose service the first run did not join to the network with the proxy.
 func (x *importRun) reach(s *StackImportSetup) {
 	r, err := parseRoute(s.Action[1:])
-	if err == nil && r.Target.Service == x.joined {
+	if err == nil && x.joined[r.Target.Service] {
 		return
 	}
 	s.Result, s.Command = SetupPending, "sudo qhost stack deploy "+x.parts.Stack
 	s.Reason = "the route is in the list, but its service joins the network with the proxy only when the stack is rolled out again"
-	if x.joinErr != nil {
-		s.Reason += ", since it could not before the first run: " + x.joinErr.Error()
+	if err == nil && x.joinErr[r.Target.Service] != nil {
+		s.Reason += ", since it could not before the first run: " + x.joinErr[r.Target.Service].Error()
 	}
 }
 

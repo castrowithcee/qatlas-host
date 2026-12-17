@@ -17,8 +17,8 @@ func (b *engineBackend) StackNetworkJoin(ctx context.Context, stack, service str
 	return onStack(b, ctx, stack, func(c *tui.ChannelBackend) (networkResult, error) { return c.StackNetworkJoin(ctx, stack, service) })
 }
 
-func (b *engineBackend) StackNetworkLeave(ctx context.Context, stack string) (networkResult, error) {
-	return onStack(b, ctx, stack, func(c *tui.ChannelBackend) (networkResult, error) { return c.StackNetworkLeave(ctx, stack) })
+func (b *engineBackend) StackNetworkLeave(ctx context.Context, stack, service string) (networkResult, error) {
+	return onStack(b, ctx, stack, func(c *tui.ChannelBackend) (networkResult, error) { return c.StackNetworkLeave(ctx, stack, service) })
 }
 
 func (b *engineBackend) StackNetworkAdopt(ctx context.Context, stack, service string) (networkResult, error) {

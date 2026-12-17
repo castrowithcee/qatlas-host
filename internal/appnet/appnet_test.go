@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -344,5 +345,135 @@ func TestCandidatesListEveryServiceWithTheReasonItCannotJoin(t *testing.T) {
 	}
 	if got[2].Service != "ok" {
 		t.Errorf("order = %v", got)
+	}
+}
+
+// formatOneFile is the file as the releases before format 2 wrote it for one service.
+const formatOneFile = "# Kept by qhost, not part of the stack's repository. It joins the service web to the network qhost-proxy-demo that\n" +
+	"# it shares with the reverse proxy, and docker compose gets it as its last file. Change it with qhost,\n" +
+	"# not by hand: qhost rewrites it when the compose files change.\n" +
+	"x-qhost-format: 1\nservices:\n  web:\n    networks:\n      default: {}\n      qhost-proxy-demo:\n        aliases:\n          - web.demo.qhost\n" +
+	"networks:\n  qhost-proxy-demo:\n    external: true\n"
+
+func TestFileOfFormat1IsReadKeptAndWrittenAgainForOneService(t *testing.T) {
+	st, s, _ := newStack(t, plain)
+	formatnumtest.Seed(t, s.path(st), formatOneFile)
+	status, err := s.Status(st)
+	if err != nil || status.State != StateFile || len(status.Services) != 1 || status.Services[0] != "web" || status.Problem != "" {
+		t.Fatalf("Status = %+v, %v", status, err)
+	}
+	if _, err := s.With(st); err != nil {
+		t.Fatal(err)
+	}
+	if data, _ := os.ReadFile(s.path(st)); string(data) != formatOneFile {
+		t.Fatalf("a read of format 1 rewrote the file:\n%s", data)
+	}
+	// Joining the same service again writes what the earlier releases wrote.
+	if err := s.Set(st, "web"); err != nil {
+		t.Fatal(err)
+	}
+	if data, _ := os.ReadFile(s.path(st)); string(data) != formatOneFile {
+		t.Fatalf("file:\n%s", data)
+	}
+	// A second service lifts it to format 2 and keeps the first.
+	if err := s.Set(st, "db"); err != nil {
+		t.Fatal(err)
+	}
+	if status, _ := s.Status(st); len(status.Services) != 2 || status.Services[0] != "db" || status.Services[1] != "web" {
+		t.Fatalf("Status = %+v", status)
+	}
+}
+
+func TestSecondServiceKeepsTheFirst(t *testing.T) {
+	st, s, _ := newStack(t, plain)
+	for _, service := range []string{"web", "db", "web"} {
+		if err := s.Set(st, service); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got, err := s.With(st)
+	if err != nil || len(got.ExtraComposeFiles) != 1 {
+		t.Fatalf("With = %v, %v", got.ExtraComposeFiles, err)
+	}
+	data, _ := os.ReadFile(got.ExtraComposeFiles[0])
+	for _, want := range []string{"x-qhost-format: 2\n", "x-qhost-joins: [db, web]\n", "- web.demo.qhost", "- db.demo.qhost"} {
+		if !strings.Contains(string(data), want) {
+			t.Errorf("file lacks %q:\n%s", want, data)
+		}
+	}
+}
+
+func TestLeavingOneServiceKeepsTheOtherAndTheLastRemovesTheFile(t *testing.T) {
+	st, s, _ := newStack(t, plain)
+	for _, service := range []string{"web", "db"} {
+		if err := s.Set(st, service); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := s.RemoveService(st, "web"); err != nil {
+		t.Fatal(err)
+	}
+	status, _ := s.Status(st)
+	if status.State != StateFile || len(status.Services) != 1 || status.Services[0] != "db" {
+		t.Fatalf("Status = %+v", status)
+	}
+	if data, _ := os.ReadFile(s.path(st)); !strings.Contains(string(data), "x-qhost-format: 1\n") || strings.Contains(string(data), "web") {
+		t.Fatalf("file:\n%s", data)
+	}
+	if err := s.RemoveService(st, "web"); !errors.Is(err, ErrNotJoined) {
+		t.Fatalf("RemoveService of a service without a join = %v", err)
+	}
+	if err := s.RemoveService(st, "db"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(s.path(st)); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("the file of the last service is still there: %v", err)
+	}
+}
+
+func TestGoneServiceIsReportedAloneAndDoesNotKeepTheOtherOut(t *testing.T) {
+	st, s, _ := newStack(t, plain)
+	for _, service := range []string{"web", "db"} {
+		if err := s.Set(st, service); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(st.Dir, "compose.yaml"), []byte("services:\n  db:\n    image: a\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	status, err := s.Status(st)
+	if err != nil || !slices.Equal(status.Broken, []string{"web"}) || !slices.Equal(status.Working(), []string{"db"}) || !strings.Contains(status.Problem, `no service "web"`) {
+		t.Fatalf("Status = %+v, %v", status, err)
+	}
+	got, err := s.With(st)
+	if err != nil || len(got.ExtraComposeFiles) != 1 {
+		t.Fatalf("With = %v, %v", got.ExtraComposeFiles, err)
+	}
+	data, _ := os.ReadFile(got.ExtraComposeFiles[0])
+	if strings.Contains(string(data), "web.demo.qhost") || !strings.Contains(string(data), "db.demo.qhost") || !strings.Contains(string(data), "x-qhost-joins: [db, web]") {
+		t.Fatalf("file:\n%s", data)
+	}
+}
+
+func TestServiceThatComesBackIsPassedAgain(t *testing.T) {
+	st, s, _ := newStack(t, plain)
+	for _, service := range []string{"web", "db"} {
+		if err := s.Set(st, service); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(st.Dir, "compose.yaml"), []byte("services:\n  db:\n    image: a\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.With(st); err != nil {
+		t.Fatal(err)
+	}
+	// The join of web is still recorded and is passed again.
+	if err := os.WriteFile(filepath.Join(st.Dir, "compose.yaml"), []byte(plain), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	got, _ := s.With(st)
+	if data, _ := os.ReadFile(got.ExtraComposeFiles[0]); !strings.Contains(string(data), "web.demo.qhost") {
+		t.Fatalf("file:\n%s", data)
 	}
 }

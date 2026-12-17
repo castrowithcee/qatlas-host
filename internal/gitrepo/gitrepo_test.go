@@ -209,7 +209,8 @@ func TestEnvironmentIsFresh(t *testing.T) {
 		got[k] = v
 	}
 	wantKeys := []string{"PATH", "HOME", "XDG_CONFIG_HOME", "TMPDIR", "LC_ALL", "GIT_CONFIG_NOSYSTEM", "GIT_CONFIG_GLOBAL",
-		"GIT_TERMINAL_PROMPT", "GIT_OPTIONAL_LOCKS", "GIT_ALLOW_PROTOCOL", "GIT_CEILING_DIRECTORIES", "SSH_AUTH_SOCK", "GIT_SSH_COMMAND"}
+		"GIT_TERMINAL_PROMPT", "GIT_OPTIONAL_LOCKS", "GIT_ADVICE", "GIT_ALLOW_PROTOCOL", "GIT_CEILING_DIRECTORIES", "SSH_AUTH_SOCK",
+		"GIT_SSH_COMMAND"}
 	if len(got) != len(wantKeys) || len(env) != len(wantKeys) {
 		t.Fatalf("environment = %v", env)
 	}
@@ -377,6 +378,25 @@ func TestFailureTextRedactsUserinfo(t *testing.T) {
 	}
 }
 
+func TestEnvironmentSwitchesAdviceOff(t *testing.T) {
+	r, _ := Open(Config{Local: true}, "/x")
+	if !slices.Contains(r.environment(t.TempDir()), "GIT_ADVICE=0") {
+		t.Fatal("GIT_ADVICE=0 missing")
+	}
+	if !slices.Contains(r.baseOptions(), "advice.diverging=false") {
+		t.Fatal("advice.diverging=false missing")
+	}
+}
+
+func TestFailureTextDropsAdvice(t *testing.T) {
+	stderr := "hint: Diverging branches can't be fast-forwarded, you need to either:\nhint:\n" +
+		"hint:   git merge --no-ff\n  hint: Disable this message with \"git config set advice.diverging false\"\n" +
+		"fatal: Not possible to fast-forward, aborting.\n"
+	if got := failureText(errors.New("exit 128"), stderr); got != "fatal: Not possible to fast-forward, aborting." {
+		t.Fatalf("got %q", got)
+	}
+}
+
 func TestRemoteURL(t *testing.T) {
 	f := newRemote(t)
 	r, _ := cloneFixture(t, f)
@@ -523,8 +543,12 @@ func TestFastForwardRefusesDivergence(t *testing.T) {
 	if err := r.Fetch(ctx); err != nil {
 		t.Fatal(err)
 	}
-	if err := r.FastForward(ctx, next); err == nil {
+	err := r.FastForward(ctx, next)
+	if err == nil {
 		t.Fatal("fast-forward of a diverged branch succeeded")
+	}
+	if strings.Contains(err.Error(), "hint:") || strings.Contains(err.Error(), "git merge") {
+		t.Fatalf("the error carries advice of git: %v", err)
 	}
 	if h, _ := r.Head(ctx); h != local {
 		t.Fatal("HEAD moved")
