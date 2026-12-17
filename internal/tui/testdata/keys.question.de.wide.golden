@@ -26,12 +26,12 @@
                     ║   ?/F9    Hilfe               Öffnet die Hilfe mit Themen und den Tasten     ║                    
                     ║                               dieses Bildschirms.                            ║                    
                     ║   ctrl+c  Beenden             Beendet das Programm sofort, ohne Rückfrage.   ║                    
-                    ║   k/F4    Aktionen            Listet jede Aktion dieses Bildschirms mit      ║                    
-                    ║                               ihrer Taste und einem Satz dazu auf.           ║                    
+                    ║   k/F4    Aktionen            Listet die Aktionen dieses Bildschirms und die ║                    
+                    ║                               überall gültigen auf, jede mit Taste und einem ║                    
+                    ║                               Satz.                                          ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

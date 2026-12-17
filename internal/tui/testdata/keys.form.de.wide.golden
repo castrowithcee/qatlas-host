@@ -23,20 +23,20 @@
                     ║ Überall                                                                      ║───────────────────╯
                     ║   ?/F9       Hilfe               Öffnet die Hilfe mit Themen und den Tasten  ║───────────────────╮
   Andere Datenbank  ║                                  dieses Bildschirms.                         ║                 ▾ │
-                    ║   :          Befehle             Öffnet die Befehlszeile, um einen Befehl    ║───────────────────╯
-                    ║                                  über seinen Namen auszuführen.              ║───────────────────╮
+                    ║   :          Befehle             Öffnet eine Seite oder führt eine Aktion    ║───────────────────╯
+                    ║                                  aus, jeweils über den Namen.                ║───────────────────╮
   Aufbewahren (Anzah║   F3         laufende Arbeit     Listet die laufende Arbeit und wie die      ║                   │
                     ║                                  letzte Arbeit endete.                       ║───────────────────╯
                     ║   ctrl+c     Beenden             Beendet das Programm sofort, ohne           ║───────────────────╮
   Höchstalter (Tage)║                                  Rückfrage.                                  ║                   │
                     ║   esc        Zurück              Geht einen Schritt zurück oder schließt,    ║───────────────────╯
                     ║                                  was offen ist.                              ║                    
-                    ║   k/F4       Aktionen            Listet jede Aktion dieses Bildschirms mit   ║                    
-                    ║                                  ihrer Taste und einem Satz dazu auf.        ║                    
+                    ║   k/F4       Aktionen            Listet die Aktionen dieses Bildschirms und  ║                    
+                    ║                                  die überall gültigen auf, jede mit Taste    ║                    
+                    ║                                  und einem Satz.                             ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
