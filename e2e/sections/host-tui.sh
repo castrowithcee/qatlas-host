@@ -36,8 +36,18 @@
 # Sourced by run.sh; defines only functions and constants.
 
 # tui_browse_mark marks the entry $1 of the folder the file browser shows: / filters by the name, enter keeps the
-# filter, and the marked row must then be the entry.
+# filter, and the marked row must then be the entry. A filter the browser kept across a reload is cleared first, since
+# / would add to it.
 tui_browse_mark() {
+	if tui_screen | grep -q '^/ '; then
+		tui_send Escape
+		i=0
+		while tui_screen | grep -q '^/ '; do
+			i=$((i + 1))
+			[ "$i" -lt 40 ] || fail "esc does not clear the filter of the file browser: $(tui_screen)"
+			sleep 0.25
+		done
+	fi
 	tui_send /
 	tui_type "$1"
 	tui_send Enter
