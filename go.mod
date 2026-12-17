@@ -6,7 +6,7 @@ require (
 	charm.land/bubbletea/v2 v2.3.0
 	charm.land/lipgloss/v2 v2.1.1
 	filippo.io/age v1.4.0
-	github.com/castrowithcee/qatlas-kit v0.52.0
+	github.com/castrowithcee/qatlas-kit v0.54.0
 	github.com/charmbracelet/colorprofile v0.4.3
 	github.com/charmbracelet/x/ansi v0.12.0
 	github.com/spf13/cobra v1.10.2
