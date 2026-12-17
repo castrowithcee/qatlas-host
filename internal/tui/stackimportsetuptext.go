@@ -106,11 +106,6 @@ var importOutcomeTexts = map[string][4]string{
 		"Install one with 'sudo qhost software install traefik' or 'sudo qhost software install caddy', before the import or after it, then add the route.",
 		"Dieser Host hat keinen Reverse Proxy von qhost.",
 		"Installiere einen mit 'sudo qhost software install traefik' oder 'sudo qhost software install caddy', vor dem Import oder danach, dann füge die Route hinzu."},
-	stackimport.RouteSecond: {
-		"qhost joins only one service of a stack to the network with the proxy, and another route leads to one already.",
-		"Let one service of the stack answer all its domains, or publish the port of this one and add a route to the host.",
-		"qhost verbindet nur einen Dienst eines Stacks mit dem Netz des Proxys, und eine andere Route führt schon zu einem.",
-		"Lass einen Dienst des Stacks alle seine Domains beantworten, oder veröffentliche den Port dieses Dienstes und füge eine Route zum Host hinzu."},
 	stackimport.RouteUnreadable: {
 		"The list of routes of this host cannot be read, so nobody can tell whether the domain is free. The import looks again as root before it adds the route.", "",
 		"Die Liste der Routen dieses Hosts lässt sich nicht lesen, darum lässt sich nicht sagen, ob die Domain frei ist. Der Import sieht als root noch einmal nach, bevor er die Route hinzufügt.", ""},

@@ -7,6 +7,7 @@ import (
 	"io"
 	"maps"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
@@ -23,6 +24,9 @@ type MoveScan struct {
 	// network type (nfs, cifs). A path written with a variable is given as written. Paths below the folder are
 	// not listed, whatever way they are written.
 	OutsideBinds []string
+	// SystemBinds are the bind-mount sources that name a system path of the fixed list, see SystemPath, as "service:
+	// path". They do not move and the other host must have them, but they hold no data of the stack.
+	SystemBinds []string
 	// OutsideFiles are the files the compose files need that lie outside the stack folder: env_file, label_file,
 	// configs.file, secrets.file, build.context and build.dockerfile.
 	OutsideFiles []string
@@ -43,9 +47,9 @@ type MoveScan struct {
 
 // scanner collects the sets of one ScanMove.
 type scanner struct {
-	s                                                       Stack
-	outside, outFiles, insideAbs, anon, unresolved, skipped map[string]bool
-	vols                                                    map[string]*volState
+	s                                                               Stack
+	outside, system, outFiles, insideAbs, anon, unresolved, skipped map[string]bool
+	vols                                                            map[string]*volState
 	// outsideOf tells whether the source of a bind mount or a file lies outside the stack folder, see outsideDir.
 	outsideOf func(src string) (string, bool)
 	// document, when set, replaces a compose file before it is scanned and may refuse it. visit, when set, sees every
@@ -67,7 +71,7 @@ func ScanMove(s Stack) MoveScan { return newScanner(s).scan() }
 
 func newScanner(s Stack) *scanner {
 	sc := &scanner{s: s, vols: map[string]*volState{}, outsideOf: func(src string) (string, bool) { return outsideDir(s.Dir, src) }}
-	for _, m := range []*map[string]bool{&sc.outside, &sc.outFiles, &sc.insideAbs, &sc.anon, &sc.unresolved, &sc.skipped} {
+	for _, m := range []*map[string]bool{&sc.outside, &sc.system, &sc.outFiles, &sc.insideAbs, &sc.anon, &sc.unresolved, &sc.skipped} {
 		*m = map[string]bool{}
 	}
 	return sc
@@ -116,6 +120,7 @@ func (sc *scanner) scan() MoveScan {
 		}
 	}
 	res.OutsideBinds, res.OutsideFiles, res.InsideAbsBinds = sortedKeys(sc.outside), sortedKeys(sc.outFiles), sortedKeys(sc.insideAbs)
+	res.SystemBinds = sortedKeys(sc.system)
 	res.ExternalVolumes, res.AnonymousVolumes = sortedKeys(ext), sortedKeys(sc.anon)
 	res.Unresolved, res.Skipped = sortedKeys(sc.unresolved), sortedKeys(sc.skipped)
 	sort.Strings(res.Unreadable)
@@ -325,11 +330,18 @@ func (sc *scanner) volume(svc string, v any) {
 	if strings.Contains(raw, "$") {
 		p = raw // a value of .env never shows
 	}
-	if out {
-		sc.outside[svc+": "+p] = true
-	} else {
-		sc.insideAbs[svc+": "+p] = true
+	sc.bucket(out, src)[svc+": "+p] = true
+}
+
+// bucket is the set a bind source belongs to: inside the folder as an absolute path, a system path of the list, or outside.
+func (sc *scanner) bucket(out bool, src string) map[string]bool {
+	switch {
+	case out && SystemPath(src):
+		return sc.system
+	case out:
+		return sc.outside
 	}
+	return sc.insideAbs
 }
 
 // outsideDir tells whether the bind source src lies outside dir, and returns it cleaned (a "~" source as written).
@@ -357,4 +369,21 @@ func outsideDir(dir, src string) (string, bool) {
 
 func within(dir, p string) bool {
 	return p == dir || strings.HasPrefix(p, strings.TrimSuffix(dir, "/")+"/")
+}
+
+// systemPaths are the files of the host that every host has and that hold no data of a stack; a folder below systemTrees
+// counts too.
+var (
+	systemPaths = []string{"/var/run/docker.sock", "/run/docker.sock", "/etc/localtime", "/etc/timezone"}
+	systemTrees = []string{"/proc", "/sys", "/dev"}
+)
+
+// SystemPath tells whether src, an absolute path, is on the fixed list of system paths. The cleaned path is compared, and
+// a path with ".." never counts, so it cannot lead into the list.
+func SystemPath(src string) bool {
+	if !filepath.IsAbs(src) || slices.Contains(strings.Split(src, "/"), "..") {
+		return false
+	}
+	p := filepath.Clean(src)
+	return slices.Contains(systemPaths, p) || slices.ContainsFunc(systemTrees, func(t string) bool { return p == t || strings.HasPrefix(p, t+"/") })
 }

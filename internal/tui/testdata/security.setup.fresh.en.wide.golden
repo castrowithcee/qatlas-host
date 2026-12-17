@@ -2,7 +2,7 @@
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Assessment   SSH   Firewall   Unusual activity  (First setup)                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                          [ enter create administrator ]
+                                                                         [ p setup file ] [ enter create administrator ]
 ╭─ First setup ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Administrator with SSH key: open                                                                                     │
 │ Login with the key tested: open                                                                                      │
@@ -18,8 +18,8 @@
                                                                                                                         
   Afterwards you log in as this user with your key in a new session to test it.                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
+  Or press p and paste a setup file: qhost checks it, shows what it does and runs all of it after one confirmation, as  
+  far as this login can.                                                                                                
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -2,7 +2,7 @@
   Overview Host[Security]Backups Monitoring Software +3›
   Assessment SSH Firewall Unusual activity(First setup) 
 ────────────────────────────────────────────────────────
-                   [ s skip ] [ enter turn on firewall ]
+  [ p setup file ] [ s skip ] [ enter turn on firewall ]
 ╭─ First setup ────────────────────────────────────────╮
 │ Administrator with SSH key: demo-admin               │
 │ Login with the key tested: done                      │

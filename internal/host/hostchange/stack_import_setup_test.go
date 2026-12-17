@@ -238,3 +238,28 @@ func TestOpenPortsReadsTheFirewallThatLeads(t *testing.T) {
 		t.Error("a host without a firewall")
 	}
 }
+
+func TestStackImportJoinsEachServiceOfItsRoutesBeforeTheFirstRun(t *testing.T) {
+	w, _ := newSetupWorld(t)
+	setup := w.parts.Setup
+	w.parts.Setup = func(ctx context.Context) []StackImportSetup {
+		list := setup(ctx)
+		for i := range list {
+			if list[i].Name == "b.example.org" {
+				list[i].Action = []string{ActionRouteAdd, "b.example.org", "acme", "stack", "shop", "api", "8080"}
+			}
+		}
+		return list
+	}
+	stacks := stackService.(*fakeStacks)
+	done, _ := w.applySetup()
+	for _, name := range []string{"a.example.org", "b.example.org"} {
+		if done[name].Result != SetupDone {
+			t.Errorf("%s: %+v", name, done[name])
+		}
+	}
+	slices.Sort(stacks.joins)
+	if joins := slices.Compact(stacks.joins); !slices.Equal(joins, []string{"shop/api", "shop/web"}) {
+		t.Errorf("joins = %q", stacks.joins)
+	}
+}
