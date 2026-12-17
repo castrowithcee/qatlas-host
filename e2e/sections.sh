@@ -154,6 +154,7 @@ first-setup    scenario_tui_check
 selfupdate     scenario_selfupdate
 control        scenario_control_pairing
 uninstall      scenario_uninstall
+old-release    scenario_old_vault
 old-release    scenario_old_update
 old-release    scenario_old_reboot
 '

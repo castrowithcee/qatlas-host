@@ -23,6 +23,7 @@ The line above the list shows the vault that encrypts the credentials of the hos
 - Without a vault, and with credentials stored unencrypted, the line says so. {vault} sets the vault up: you choose a passphrase twice and whether the host service opens the vault itself after a restart with a machine key that only root reads, or only a person does (strict). The recovery key appears once in the result. Keep it where the server does not hold it.
 - A locked vault means the host's channels cannot send. {vault} opens it with the passphrase or the recovery key, pasted into a hidden field and handed on directly, never stored on the server.
 - With an open vault, {vault} switches between the machine key and the strict way, changes the passphrase or replaces the recovery key. Each asks for the passphrase.
+- While the vault still holds an X25519 key, a note says so and {vault} offers Renew keys: it asks for the passphrase, replaces the recovery key, shown once, and, unless the vault is strict, the machine key. The note then goes.
 - Without root, the question shows the `sudo qhost vault` command that runs.
 
 Details: `qhost help host-vault`, `man qhost-vault`.
