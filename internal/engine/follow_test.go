@@ -157,3 +157,18 @@ func TestPollErrorAndRefusalsOfADivergedBranchNameTheCommand(t *testing.T) {
 		t.Fatalf("recorded poll error = %q", snap.State.PollError)
 	}
 }
+
+func TestPollErrorKeepsTheCommandAfterALongErrorOfGit(t *testing.T) {
+	r := divergedRig(t)
+	gitText := "fast-forward failed: " + strings.Repeat("noise ", 200) + "fatal: Not possible to fast-forward, aborting."
+	r.copy.set(func(f *fakeCopy) { f.ffErr = errors.New(gitText) })
+	if _, err := r.eng.Poll(context.Background()); err == nil {
+		t.Fatal("poll succeeded")
+	}
+	snap, _ := r.eng.Snapshot()
+	// The service shows at most 300 characters of a poll error.
+	shown := snap.State.PollError[:min(300, len(snap.State.PollError))]
+	if !strings.Contains(shown, followHint) || !strings.Contains(snap.State.PollError, "fast-forward failed: noise") {
+		t.Fatalf("recorded poll error = %q", snap.State.PollError)
+	}
+}
