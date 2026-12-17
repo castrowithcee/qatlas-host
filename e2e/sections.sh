@@ -42,6 +42,7 @@ host-tui       scenario_ssh_harden
 host-tui       scenario_ssh_port
 host-tui       scenario_security_assess
 host-setup     scenario_host_setup
+host-setup     scenario_host_setup_file
 host-resources scenario_host_resources
 software       scenario_software
 epel           scenario_epel
@@ -154,6 +155,7 @@ first-setup    scenario_tui_check
 selfupdate     scenario_selfupdate
 control        scenario_control_pairing
 uninstall      scenario_uninstall
+old-release    scenario_old_vault
 old-release    scenario_old_update
 old-release    scenario_old_reboot
 '

@@ -33,6 +33,7 @@ const (
 	pickPromote
 	pickNetJoin
 	pickNetAdopt
+	pickNetLeave
 )
 
 // picker is the list a person chooses one secret or one backup from.
@@ -256,6 +257,8 @@ func (m *Model) picked(id kittui.ItemID) tea.Cmd {
 		m.pickedNetworkJoin(stack, key)
 	case pickNetAdopt:
 		m.askNetworkAdopt(stack, key)
+	case pickNetLeave:
+		m.askNetworkLeaveOf(stack, strings.TrimPrefix(key, leaveAll))
 	case pickBackup:
 		b := p.backups[id]
 		details := []string{b.Created.In(m.loc).Format(lastRunLayout), humanSize(b.Size)}

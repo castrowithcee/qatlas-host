@@ -14,6 +14,7 @@ const profilesShort = `A profile is a YAML file that says what a host should loo
 - qhost profile compare shows where the host differs from it, with the change that fixes each difference. sudo qhost profile apply runs those changes after --confirm.
 - qhost profile source takes profiles from a Git repository, with a remote over SSH or as a folder on this host. A new state shows up as a deviation and is taken only by a person.
 - A plain password is allowed only in a one-time setup file (check --setup). It is never stored and never printed.
+- sudo qhost setup --file <file> applies a setup file in the first setup after one confirmation and lists what stays open.
 
 Examples:
 - qhost profile template > host.yaml
@@ -22,6 +23,7 @@ Examples:
 - qhost profile show
 - qhost profile compare
 - qhost profile source status
+- sudo qhost setup --file setup.yaml
 
 The complete text is in the manual: man qhost.`
 
@@ -35,6 +37,7 @@ Building blocks of format 1 (each is an entry of the file):
 - recipes: a list of recipe names.
 - areas: a list of purpose areas to show; deploy is the only one today.
 qhost checks the format of all of them. A block is supported once qhost can read the actual state of the host and plan the change; today that is updates, whose change is updates.auto-setup: security updates only, no restart, at the place Updates of the host of the schedule. qhost has no action that turns automatic updates off, so automatic: false on a host that has them on is only shown. check shows every other valid entry as not-supported-yet.
+A one-time setup file is applied by the first setup: sudo qhost setup --file <file>, or p on its page with the text pasted, checks the file against the host, shows per entry what fits and every change with its commands, runs what fits after one confirmation and lists the rest with where to do it in qhost (see qhost setup --help).
 
 Checking:
 - qhost profile check [file] reads the file or standard input (up to 64 KiB) and prints entry, status and message. The status is fits, differs (valid, but the host is not as the entry wants, with what differs), not-read (the state of the host could not be read), does-not-fit or not-supported-yet. An unknown entry or field, a field given twice, anchors, and several YAML documents do not fit. Exit code 1 if an entry does not fit, 0 when the host only differs.

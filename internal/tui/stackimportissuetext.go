@@ -120,6 +120,11 @@ var importIssueTexts = map[string][4]string{
 		"Export the stack again on the old host.",
 		"Der Stack fände seine Daten nicht, weil seine Volumes andere Namen haben als im Archiv.",
 		"Exportiere den Stack auf dem alten Host erneut."},
+	stackimport.BlockSystemPath: {
+		"A system path that the stack mounts is not on this host, and Docker would make an empty folder there.",
+		"Make the path on this host, or remove the mount on the old host and export the stack again.",
+		"Ein Systempfad, den der Stack einbindet, fehlt auf diesem Host, und Docker legte dort einen leeren Ordner an.",
+		"Lege den Pfad auf diesem Host an oder entferne die Einbindung auf dem alten Host und exportiere den Stack erneut."},
 	stackimport.BlockSpace: {
 		"There is not enough free space for the data of the archive: the import takes at most half of the free space of a disk.",
 		"Free space on the disk, or name a folder on another one.",

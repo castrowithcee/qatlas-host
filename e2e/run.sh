@@ -61,6 +61,8 @@ old_release=v0.6.0
 # The published release between $old_release and the test release: it brings the transitions that move the deploy
 # service to root itself, and is the one whose self-update the follow-up transitions of the sources are proven on.
 mid_release=v0.8.1
+# The last published release with a vault, a prerelease; scenario_old_vault builds it from its tag.
+vault_release=v0.12.0-rc.3
 tags='1.0.0 1.0.1 1.1.0 2.0.0 2.1.0-rc.1 3.0.0 4.0.0 5.0.0'
 unhealthy_tags='4.0.0'
 # The registry with a login: private.$domain, image demo/app, these tags; the user is fixed and the token is made per run.
@@ -290,6 +292,7 @@ deps() {
 	log "base images ready: $(host_image) $(base_image git) $(base_image skopeo)"
 	old_modules "$old_release"
 	old_modules "$mid_release"
+	old_modules "$vault_release"
 }
 
 # old_modules loads the Go modules of the release $1 into the module cache, which its offline build needs.

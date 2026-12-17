@@ -138,7 +138,7 @@ var actionPages = map[kittui.ActionID][]string{
 	// Closing SSH to the VPN and opening it again act on Security > SSH only.
 	actSSHVPN: {onSSH},
 	// Leaving a step of the first setup acts on its page only.
-	actSkip: {onSetup},
+	actSkip: {onSetup}, actFsFile: {onSetup},
 	// The pages of entries act in the full view of Monitoring > Logs only.
 	actLogsNext: {onLogs}, actLogsPrev: {onLogs},
 	// Checking a backup target, reading its snapshots and showing its key act on the Backups area only.

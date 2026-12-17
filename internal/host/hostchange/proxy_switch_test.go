@@ -56,6 +56,7 @@ func newSwitchWorld(t *testing.T) (*recipeWorld, *fakeStacks, *switchExec) {
 
 func TestSwitchProxyMovesTheRoutesToCaddyAndBack(t *testing.T) {
 	w, f, e := newSwitchWorld(t)
+	f.deployed = nil
 	list := w.file("srv/stacks/" + routeListRel)
 	res := w.mustApply(ActionProxySwitch, recipe.CaddyRecipeName)
 	if !res.Entry.Reversible {
