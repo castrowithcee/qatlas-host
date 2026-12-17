@@ -1,0 +1,40 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
+────────────────────────────────────────────────────────────────────────────────
+  ⚠ 2 Projekte nacheinander in die Quelle /srv/stacks-example verschieben?      
+                                                                                
+  Jedes Projekt wird heruntergefahren, sein Ordner im selben Dateisystem in die 
+  Quelle umbenannt, committet (und gepusht, wenn die Quelle ein Remote hat) und 
+  dort deployt. Vor jedem Projekt wird die Vorschau neu genommen, ein dann      
+  gesperrtes Projekt wird übersprungen. Ein gescheitertes Projekt wird          
+  zurückgenommen, das nächste folgt; ein Rückweg, der nicht fertig wird, hält   
+  den Rest an. Daten werden nie kopiert oder gelöscht.                          
+                                                                                
+  /srv/demo-foreign -> /srv/stacks-example/demo-foreign (kein Container läuft)  
+    ausgelassen: data                                                           
+                                                                                
+  /srv/old-shop-example -> /srv/stacks-example/old-shop-example (während des    
+  Umzugs aus)                                                                   
+    ausgelassen: data                                                           
+                                                                                
+    $ sudo qhost source move --into /srv/stacks-example --yes --output json --  
+      /srv/demo-foreign /srv/old-shop-example                                   
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen         ↑/↓ Scrollen

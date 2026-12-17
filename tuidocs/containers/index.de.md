@@ -13,6 +13,7 @@ Die Neustarts sind die, die die Container-Engine selbst gemacht hat. Die Spalte 
 - {containerlogs} öffnet das Log des markierten Containers.
 - {stackstart}, {stackstop} und {stackrestart} starten, stoppen oder starten den markierten Container neu, nach einer Frage, bei der Abbrechen die Standardantwort ist. Ohne Root zeigt die Frage den Befehl, der über sudo läuft.
 - {new} übernimmt das fremde Projekt der markierten Zeile, siehe die Seite zum Übernehmen eines Projekts.
+- {adoptmulti} verschiebt mehrere fremde Projekte in eine Quelle, gewählt in einer Tabelle, siehe die Seite zum Übernehmen mehrerer Projekte.
 - {stackdetail} öffnet die Details des eigenen Stacks des markierten Containers oder der Gruppe.
 - {reload} liest die Liste sofort neu, {menu} wechselt den Bereich.
 

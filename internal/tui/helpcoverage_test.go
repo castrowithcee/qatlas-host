@@ -28,12 +28,12 @@ var helpStateTable = []string{
 	"deployment/stacks/setup", "detail/setup", "deployment/runs/setup", "deployment/containers/setup", "deployment/proposals/setup",
 	"detail/clog", "deployment/containers/clog", "deployment/runs/clog",
 	"deployment/stacks/key", "deployment/stacks/changes", "deployment/stacks/history", "deployment/stacks/progress",
-	"deployment/stacks/preview", "detail/pick", "deployment/containers/detail", "deployment/proposals/preview",
+	"deployment/stacks/preview", "detail/pick", "deployment/containers/detail", "deployment/containers/adoptmulti", "deployment/proposals/preview",
 	"deployment/runs/log", "host/users/pick", "host/folders/rights", "host/folders/preview", "security/firewall/bans",
 }
 
 // helpOtherTitles are the titles of dialogs and forms whose text ID does not start with "title.".
-var helpOtherTitles = []string{string(textSetupTitle), string(textTitleMove), string(textSettingDoneTitle), string(textTitleDiscardChange)}
+var helpOtherTitles = []string{string(textSetupTitle), string(textTitleMove), string(textTitleMulti), string(textSettingDoneTitle), string(textTitleDiscardChange)}
 
 // helpScreenTable is every screen ID the interface can name: areas, tabs, states, the dialogs and forms of the
 // text catalog and the stack actions.
