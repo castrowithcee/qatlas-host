@@ -797,8 +797,9 @@ bd_dump=/var/lib/qhost-deploy/dumps/$bd_stack/db.sql
 bd_dropin=/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf
 # bd_marker is a file of /etc the scenario deletes and restores from the snapshot.
 bd_marker=/etc/e2e-restore-marker
-# bd_locked is a part of /etc that never comes back to its old place from another server, bd_keep a file next to it that
-# does. /etc/default stands for /etc: the whole of /etc cannot be copied in the container, whose hosts and hostname are mounts.
+# bd_locked is a part of /etc that never comes back to its old place from another server, bd_keep a file next to it. Both
+# come back from a snapshot of this server; another server is proved in backup-archive, because a changed machine-id here
+# would also lock the encrypted key of the target. /etc/default stands for /etc, whose hosts and hostname are mounts here.
 bd_locked=/etc/default/grub
 bd_keep=/etc/default/e2e-origin-keep
 
@@ -890,21 +891,11 @@ EOF
 	out=$(as_admin "sudo qhost backup restore e2e-regular $snapshot $bd_locked --confirm 2>&1") || fail "the restore of $bd_locked from this server failed: $out"
 	[ "$(docker exec "$host" cat "$bd_locked")" = locked ] || fail "$bd_locked is not back after the restore from this server"
 
-	step 'a snapshot of another server brings a folder of /etc back without the locked parts, refuses one named by itself and still brings it into a folder'
-	bd_id=$(docker exec "$host" cat /etc/machine-id) || fail 'cannot read the machine-id'
-	bd_failed=
-	docker exec "$host" sh -c "printf 'ffffffffffffffffffffffffffffffff\n' >/etc/machine-id; rm -f $bd_locked $bd_keep" || fail 'cannot change the machine-id'
-	out=$(as_admin "sudo qhost backup restore e2e-regular $snapshot $bd_locked --confirm 2>&1") && bd_failed="a locked part of another server was restored by itself: $out"
-	[ -z "${bd_failed:-}" ] && { printf '%s' "$out" | grep -q 'another folder' || bd_failed="the refusal does not name another folder: $out"; }
-	[ -z "${bd_failed:-}" ] && { out=$(as_admin "sudo qhost backup restore e2e-regular $snapshot /etc/default --confirm 2>&1") || bd_failed="the restore of /etc/default of another server failed: $out"; }
-	[ -z "${bd_failed:-}" ] && { docker exec "$host" test ! -e "$bd_locked" || bd_failed="the restore of /etc/default of another server brought $bd_locked back"; }
-	[ -z "${bd_failed:-}" ] && { [ "$(docker exec "$host" cat "$bd_keep")" = keep ] || bd_failed='the restore of /etc/default of another server did not bring the other files back'; }
-	[ -z "${bd_failed:-}" ] && { printf '%s' "$out" | grep -qF "left out $bd_locked" || bd_failed="the output does not name the part that was left out: $out"; }
-	[ -z "${bd_failed:-}" ] && { out=$(as_admin "sudo qhost backup restore e2e-regular $snapshot $bd_locked --to /mnt/e2e-origin --confirm 2>&1") || bd_failed="the restore into a folder failed: $out"; }
-	[ -z "${bd_failed:-}" ] && { [ "$(docker exec "$host" cat "/mnt/e2e-origin$bd_locked")" = locked ] || bd_failed='the locked part did not come back into a folder'; }
-	printf '%s\n' "$bd_id" | docker exec -i "$host" sh -c 'cat >/etc/machine-id' || fail 'cannot put the machine-id back'
-	docker exec "$host" rm -rf /mnt/e2e-origin
-	[ -z "${bd_failed:-}" ] || fail "$bd_failed"
+	step 'a folder of /etc that holds a locked part comes back whole from a snapshot of this server'
+	docker exec "$host" rm -f "$bd_locked" "$bd_keep"
+	out=$(as_admin "sudo qhost backup restore e2e-regular $snapshot /etc/default --confirm 2>&1") || fail "the restore of /etc/default from this server failed: $out"
+	[ "$(docker exec "$host" cat "$bd_locked")" = locked ] && [ "$(docker exec "$host" cat "$bd_keep")" = keep ] || fail "/etc/default is not back whole after the restore from this server"
+	printf '%s' "$out" | grep -q 'left out /' && fail "the restore from this server left something out: $out"
 	docker exec "$host" rm -f "$bd_locked" "$bd_keep"
 
 	step 'the table is dropped and the stack is restored from the snapshot: it runs and the table is back'
