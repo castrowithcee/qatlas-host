@@ -3,6 +3,8 @@ package gitrepo
 import (
 	"bytes"
 	"errors"
+	"regexp"
+	"strings"
 	"time"
 )
 
@@ -47,3 +49,33 @@ func (c *capped) Write(p []byte) (int, error) {
 }
 
 func (c *capped) String() string { return c.buf.String() }
+
+// runFailure is a failed git call; code is git's exit status, -1 when git did not run to its end.
+type runFailure struct {
+	text   string
+	code   int
+	stdout string
+	stderr string
+}
+
+func (f *runFailure) Error() string { return f.text }
+
+var userinfoRe = regexp.MustCompile(`(?i)\b([a-z][a-z0-9+.-]*://)[^/@\s'"]*@`)
+
+// failureText is git's stderr on one line, without advice lines and URL userinfo and cut to a short length.
+func failureText(runErr error, stderr string) string {
+	var kept []string
+	for _, line := range strings.Split(stderr, "\n") {
+		if !strings.HasPrefix(strings.TrimSpace(line), "hint:") {
+			kept = append(kept, line)
+		}
+	}
+	text := strings.Join(strings.Fields(userinfoRe.ReplaceAllString(strings.Join(kept, "\n"), "${1}")), " ")
+	if text == "" {
+		text = runErr.Error()
+	}
+	if len(text) > maxErrorText {
+		text = text[:maxErrorText] + "..."
+	}
+	return text
+}
