@@ -469,6 +469,17 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 	check(w.runner.Registry, w.recipe.Name)
 }
 
+// isBuiltinBlockCommand reports whether the built-in step c is one of a block; a reverse proxy stack also starts a run
+// after its commit.
+func isBuiltinBlockCommand(c Command) bool {
+	if c.Argv[0] == stepRouteApply {
+		_, isProxy := proxyOf(c.Argv[len(c.Argv)-1])
+		return len(c.Argv) == 3 && c.Argv[1] == "start" && isProxy
+	}
+	return slicesContains(stackStepNames, c.Argv[0]) ||
+		slicesContains([]string{stepFileWrite, stepFileRemove, stepFolderCreate, stepRecipeState, stepTailscaleLogout}, c.Argv[0])
+}
+
 // isBlockCommand reports whether c is what a block of a recipe runs: a file, state, sign-out or CrowdSec reader step of qhost, the sign-in of the TailscaleUp
 // block, cscli with collections of the fixed table, a systemctl verb for a service block, or the non-interactive apt-get line of the package manager layer.
 func isBlockCommand(c Command) bool {
@@ -477,8 +488,7 @@ func isBlockCommand(c Command) bool {
 	case c.Builtin && (c.Argv[0] == stepCrowdSecReaderAdd || c.Argv[0] == stepCrowdSecReaderDelete), c.Argv[0] == "cscli":
 		return isCrowdSecBlockCommand(c)
 	case c.Builtin:
-		return slicesContains(stackStepNames, c.Argv[0]) ||
-			slicesContains([]string{stepFileWrite, stepFileRemove, stepFolderCreate, stepRecipeState, stepTailscaleLogout}, c.Argv[0])
+		return isBuiltinBlockCommand(c)
 	case c.Argv[0] == "docker":
 		// a reverse proxy stack goes with its containers and network, and leaves no network of its range behind
 		return strings.Contains(c.Display(), " down --remove-orphans") && slicesContains(c.Argv, "compose") || strings.HasPrefix(c.Display(), "docker network rm ")

@@ -81,6 +81,23 @@ func TestInstallProxyRemovesTheNetworkOfTheRemovedOne(t *testing.T) {
 	}
 }
 
+// A proxy that comes back with the files of its last run gets no run from the commit alone, so the install starts one.
+func TestInstallProxyAfterTheRemovalOfTheOtherStartsARun(t *testing.T) {
+	w, f, _ := newSwitchWorld(t)
+	w.mustApply(ActionProxySwitch, recipe.CaddyRecipeName)
+	w.mustApply(ActionProxySwitch, recipe.TraefikRecipeName)
+	w.mustApply(ActionRecipeRemove, recipe.TraefikRecipeName)
+	f.deployed = nil
+	plan, err := w.runner.Registry.Preview(ActionRecipeInstall, []string{recipe.CaddyRecipeName})
+	if err != nil || !strings.Contains(commandsText(plan.Commands), stepRouteApply+" start caddy") {
+		t.Fatalf("the preview does not start caddy: %v %s", err, commandsText(plan.Commands))
+	}
+	w.mustApply(ActionRecipeInstall, recipe.CaddyRecipeName)
+	if len(f.deployed) != 1 || f.deployed[0] != recipe.CaddyRecipeName {
+		t.Errorf("runs after the install: %v, want one of caddy", f.deployed)
+	}
+}
+
 func TestInstallProxyKeepsANetworkThatIsNotQhostsToRemove(t *testing.T) {
 	left := dockerNetwork{ID: "id-left", Name: "traefik_default", Project: "traefik", Key: "default", Subnets: []string{routes.ProxySubnet}}
 	busy := left
