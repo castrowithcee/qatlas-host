@@ -280,7 +280,8 @@ rt_stack_running() {
 # scenario_proxy_switch moves the proxy from Traefik to Caddy and back with two routes, one to the app route-a and one to
 # the service on the host. After each switch the same two requests are answered as before, the list of routes and the
 # network of route-a are as they were, and the second install of a proxy is refused while one is led. It ends with Traefik
-# installed and no route, as scenario_traefik_routes left it.
+# installed and no route, as scenario_traefik_routes left it. A last step removes Traefik, undoes and repeats the removal,
+# installs Caddy, which answers a route, and installs Traefik again.
 scenario_proxy_switch() {
 	[ -n "$rt_started" ] || fail 'the stacks of the section traefik-routes are not there'
 	step 'a route to route-a and a route to a demo service on the host are added, and Traefik answers both'
@@ -331,7 +332,29 @@ scenario_proxy_switch() {
 	wait_for 'the route files to be committed' 120 rt_git_clean
 	docker exec "$host" docker rm -f "$rt_hostsvc" >/dev/null
 	fwp_restore
-	log 'scenario: the routes to route-a and to the host were answered by Traefik, by Caddy and by Traefik again, with the list and the network unchanged'
+
+	step 'software remove traefik frees the network range, its undo runs Traefik again, and software install caddy runs'
+	out=$(as_admin 'sudo qhost --output json software remove traefik --confirm 2>&1') || fail "software remove traefik failed: $out"
+	[ -z "$(rt_containers traefik)" ] || fail 'a container of traefik runs after the removal'
+	docker exec "$host" docker network inspect traefik_default >/dev/null 2>&1 && fail 'the network traefik_default is left after the removal'
+	rm_id=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$rm_id" ] || fail "software remove traefik reports no journal entry: $out"
+	out=$(as_admin "sudo qhost --output json host undo $rm_id --confirm 2>&1") || fail "undo of software remove traefik failed: $out"
+	wait_for 'Traefik to run again after the undo of its removal' 180 rt_proxy_running
+	out=$(as_admin 'sudo qhost --output json software remove traefik --confirm 2>&1') || fail "software remove traefik after the undo failed: $out"
+	[ -z "$(rt_containers traefik)" ] || fail 'a container of traefik runs after the second removal'
+	out=$(as_admin 'sudo qhost --output json software install caddy --confirm 2>&1') || fail "software install caddy after the removal failed: $out"
+	wait_for 'Caddy to run' 240 rt_stack_running caddy
+	out=$(as_admin "sudo qhost --output json route add a.$rt_domain stack route-a app 8080 --cert internal --confirm 2>&1") || fail "route add failed: $out"
+	wait_for 'Caddy to answer the route a' 120 rt_answers a.$rt_domain 'route-a 1.0.0'
+	as_admin "sudo qhost route remove a.$rt_domain --confirm" >/dev/null 2>&1 || fail 'route remove of a failed'
+	wait_for 'the route files to be committed' 120 rt_git_clean
+
+	step 'Caddy is removed and Traefik installed again, as the section found it'
+	out=$(as_admin 'sudo qhost --output json software remove caddy --confirm 2>&1') || fail "software remove caddy failed: $out"
+	out=$(as_admin 'sudo qhost --output json software install traefik --confirm 2>&1') || fail "software install traefik after the removal failed: $out"
+	wait_for 'the proxy stack to run' 180 rt_proxy_running
+	log 'scenario: the routes to route-a and to the host were answered by Traefik, by Caddy and by Traefik again, with the list and the network unchanged; Caddy ran after the removal of Traefik'
 }
 
 scenario_traefik_labels() {
