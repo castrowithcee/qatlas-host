@@ -16,13 +16,14 @@ const followHint = "run 'sudo qhost source follow-remote <id|path>' to follow th
 // errDiverged is the refusal of a change that needs the working copy to follow a new commit it cannot reach.
 var errDiverged = errors.New("the working copy has commits the branch lacks and cannot follow a new commit; nothing was pushed; " + followHint)
 
-// followFailure adds followHint to a failed fast-forward when the branch has commits the remote commit lacks.
+// followFailure puts followHint before a failed fast-forward when the branch has commits the remote commit lacks,
+// so that cutting a long error from git short never drops it.
 func followFailure(ctx context.Context, wc WorkingCopy, head, remote string, err error) error {
 	if err == nil {
 		return nil
 	}
 	if ok, aerr := wc.IsAncestor(ctx, head, remote); aerr == nil && !ok {
-		return fmt.Errorf("%w; %s", err, followHint)
+		return fmt.Errorf("%s; %w", followHint, err)
 	}
 	return err
 }

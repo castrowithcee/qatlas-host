@@ -409,6 +409,7 @@ func (r *Repo) baseOptions() []string {
 		"-c", "transfer.fsckObjects=true",
 		"-c", "gc.auto=0",
 		"-c", "maintenance.auto=false",
+		"-c", "advice.diverging=false",
 	)
 }
 
@@ -429,6 +430,8 @@ func (r *Repo) environment(tmp string) []string {
 		"GIT_CONFIG_GLOBAL=/dev/null",
 		"GIT_TERMINAL_PROMPT=0",
 		"GIT_OPTIONAL_LOCKS=0",
+		// Advice crowds out the error and the hint qhost adds to it; git before 2.46 ignores this.
+		"GIT_ADVICE=0",
 		"GIT_ALLOW_PROTOCOL=" + protocols,
 		"GIT_CEILING_DIRECTORIES=" + filepath.Dir(r.dir),
 		"SSH_AUTH_SOCK=",

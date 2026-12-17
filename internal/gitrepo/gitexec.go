@@ -62,9 +62,15 @@ func (f *runFailure) Error() string { return f.text }
 
 var userinfoRe = regexp.MustCompile(`(?i)\b([a-z][a-z0-9+.-]*://)[^/@\s'"]*@`)
 
-// failureText is git's stderr on one line, without URL userinfo and cut to a short length.
+// failureText is git's stderr on one line, without advice lines and URL userinfo and cut to a short length.
 func failureText(runErr error, stderr string) string {
-	text := strings.Join(strings.Fields(userinfoRe.ReplaceAllString(stderr, "${1}")), " ")
+	var kept []string
+	for _, line := range strings.Split(stderr, "\n") {
+		if !strings.HasPrefix(strings.TrimSpace(line), "hint:") {
+			kept = append(kept, line)
+		}
+	}
+	text := strings.Join(strings.Fields(userinfoRe.ReplaceAllString(strings.Join(kept, "\n"), "${1}")), " ")
 	if text == "" {
 		text = runErr.Error()
 	}
