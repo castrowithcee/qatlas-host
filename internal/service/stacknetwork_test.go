@@ -10,6 +10,8 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/compose"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
@@ -190,4 +192,48 @@ func TestNetworkLeaveWithoutADeployerSaysHowToRemoveTheNetwork(t *testing.T) {
 	h := bound(t, &fakeDeployer{})
 	netDo(t, h, control.StackNetworkJoinCommand, "app")
 	wantText(t, "note", netDo(t, h, control.StackNetworkLeaveCommand, "").Note, "docker network rm qhost-proxy-plain-stack")
+}
+
+func TestNetworkTwoServicesJoinAndOneLeavesWhileTheOtherStays(t *testing.T) {
+	dep := &netDeployer{}
+	h := bound(t, dep)
+	writeCompose(t, h, netPlain+"  api:\n    image: registry.example.test/demo/api:1\n")
+	root := t.TempDir()
+	old := recipe.StackRoot
+	recipe.StackRoot = root
+	t.Cleanup(func() { recipe.StackRoot = old })
+	list := routes.List{Version: routes.FormatVersion, Routes: []routes.Route{
+		{Domain: "www.example.test", Cert: routes.CertACME, Target: routes.Target{Kind: routes.KindStack, Stack: "plain-stack", Service: "app", Port: 80}},
+		{Domain: "api.example.test", Cert: routes.CertACME, Target: routes.Target{Kind: routes.KindStack, Stack: "plain-stack", Service: "api", Port: 80}},
+	}}
+	if err := routes.WriteFile(filepath.Join(root, routes.ListRel), list); err != nil {
+		t.Fatal(err)
+	}
+
+	netDo(t, h, control.StackNetworkJoinCommand, "app")
+	both := netDo(t, h, control.StackNetworkJoinCommand, "api")
+	wantNet(t, both, control.NetworkStateFile, true, "api", "app")
+	wantText(t, "lines", both.Lines, "api.plain-stack.qhost", "app.plain-stack.qhost")
+
+	shown := netDo(t, h, control.StackNetworkShowCommand, "")
+	if len(shown.Routes) != 2 {
+		t.Fatalf("show names the routes %+v", shown.Routes)
+	}
+	left := netDo(t, h, control.StackNetworkLeaveCommand, "api")
+	wantNet(t, left, control.NetworkStateFile, true, "app")
+	if len(left.Routes) != 1 || left.Routes[0].Domain != "api.example.test" {
+		t.Fatalf("leave names the routes %+v", left.Routes)
+	}
+	wantText(t, "notice", left.Notice, "next rollout", "other services stay joined")
+	if len(dep.removed) != 0 {
+		t.Fatalf("the network was removed for %v", dep.removed)
+	}
+	_, err := netCall(t, h, control.StackNetworkLeaveCommand, "plain-stack", "api")
+	wantCode(t, err, control.CodeInvalid)
+
+	last := netDo(t, h, control.StackNetworkLeaveCommand, "app")
+	wantNet(t, last, control.NetworkStateNone, true)
+	if len(dep.removed) != 1 {
+		t.Fatalf("the network was not removed with the last join: %v", dep.removed)
+	}
 }

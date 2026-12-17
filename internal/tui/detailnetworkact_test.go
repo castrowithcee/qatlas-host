@@ -23,8 +23,8 @@ func (f *fakeBackend) StackNetworkJoin(ctx context.Context, stack, service strin
 	})
 }
 
-func (f *fakeBackend) StackNetworkLeave(ctx context.Context, stack string) (control.StackNetworkResult, error) {
-	if err := f.actCtx(ctx, "netleave", stack); err != nil {
+func (f *fakeBackend) StackNetworkLeave(ctx context.Context, stack, service string) (control.StackNetworkResult, error) {
+	if err := f.actCtx(ctx, "netleave", strings.TrimSuffix(stack+"/"+service, "/")); err != nil {
 		return control.StackNetworkResult{}, err
 	}
 	return f.changeNetwork(func(r *control.StackNetworkResult) {
@@ -272,4 +272,26 @@ func TestGoldenNetworkLeaveQuestion(t *testing.T) {
 
 func TestGoldenNetworkKeys(t *testing.T) {
 	goldenScreens(t, "keys.detail.network", detailRows, networkBackend(networkStates["file"]), "enter", "k")
+}
+
+// Where two services join, the end of a join asks which, and the question names the routes that stop answering.
+func TestNetworkLeaveOfOneOfTwoServicesNamesItsRoutes(t *testing.T) {
+	res := networkStates["file"]
+	res.Services = []string{"api", "app"}
+	res.Routes = []control.NetworkRoute{{Service: "app", Domain: "www.example.test"}, {Service: "api", Domain: "api.example.test"}}
+	b := networkBackend(res)()
+	m := newTestModel(t, i18n.English, b, wideWidth, 80)
+	m.euid = func() int { return 0 }
+	send(m, toDetail...)
+	send(m, "E")
+	contains(t, m, "all services", "api", "app")
+	send(m, "down", "enter")
+	containsDialog(t, m, "End the join of the service api of the stack demo-stack", "stay joined", "api.example.test")
+	if strings.Contains(m.render(), "www.example.test") {
+		t.Fatalf("the question names the route of another service:\n%s", m.render())
+	}
+	send(m, "y")
+	if got := b.actions(); !slices.Equal(got, []string{"netleave:demo-stack/api"}) {
+		t.Fatalf("calls %v", got)
+	}
 }

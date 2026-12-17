@@ -77,7 +77,7 @@ func TestEveryStateOfARoute(t *testing.T) {
 	}
 }
 
-func TestOnlyRoutesToOneServiceAreSetUp(t *testing.T) {
+func TestRoutesToSeveralServicesAreAllSetUp(t *testing.T) {
 	list := []stackarchive.Route{shopRoute(), shopRoute(), shopRoute(), shopRoute()}
 	list[0].Domain = "taken.example.test"
 	list[0].Service = "db"
@@ -90,10 +90,10 @@ func TestOnlyRoutesToOneServiceAreSetUp(t *testing.T) {
 	for _, r := range p.Routes {
 		codes = append(codes, r.Code)
 	}
-	if want := []string{RouteTaken, "", RouteSecond, ""}; !slices.Equal(codes, want) {
+	if want := []string{RouteTaken, "", "", ""}; !slices.Equal(codes, want) {
 		t.Errorf("codes %q, want %q", codes, want)
 	}
-	if s := p.Setup()[2]; s.Result != hostchange.SetupNot || s.Action != nil || !strings.Contains(s.Reason, "(web)") {
+	if s := p.Setup()[2]; s.Reason != "" || len(s.Action) == 0 {
 		t.Errorf("the route to the second service: %+v", s)
 	}
 }

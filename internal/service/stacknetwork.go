@@ -80,7 +80,7 @@ func (s *networkService) handler(op func(ctx context.Context, st stacks.Stack, a
 // stack and its services.
 func (s *networkService) answer(err error, what string) error {
 	switch {
-	case errors.Is(err, appnet.ErrNotJoinable), errors.Is(err, appnet.ErrNotAdoptable):
+	case errors.Is(err, appnet.ErrNotJoinable), errors.Is(err, appnet.ErrNotAdoptable), errors.Is(err, appnet.ErrNotJoined):
 		return control.NewError(control.CodeInvalid, printable(err.Error()))
 	case formatnum.Is(err):
 		return control.NewError(control.CodeInternal, printable(err.Error()))
@@ -101,9 +101,11 @@ func (s *networkService) state(st stacks.Stack) (control.StackNetworkResult, err
 	}
 	if status.State == appnet.StateFile {
 		res.File = s.store.Path(st)
-		// A file whose service cannot join has no lines to offer; Problem says why.
-		if lines, err := appnet.Lines(st, status.Services[0]); err == nil {
-			res.Lines = lines
+		// Services that cannot join have no lines to offer; Problem says why.
+		if working := status.Working(); len(working) > 0 {
+			if lines, err := appnet.Lines(st, working...); err == nil {
+				res.Lines = lines
+			}
 		}
 	}
 	return res, nil
@@ -114,6 +116,7 @@ func (s *networkService) show(_ context.Context, st stacks.Stack, _ control.Stac
 	if err != nil {
 		return nil, s.answer(err, "read")
 	}
+	res.Routes = routesOfStack(st.Name, res.Services...)
 	cands, err := appnet.Candidates(st)
 	if err != nil {
 		return nil, s.answer(err, "read")
@@ -150,10 +153,16 @@ func (s *networkService) join(_ context.Context, st stacks.Stack, a control.Stac
 	return res, nil
 }
 
-func (s *networkService) leave(ctx context.Context, st stacks.Stack, _ control.StackNetworkArgs) (any, error) {
+func (s *networkService) leave(ctx context.Context, st stacks.Stack, a control.StackNetworkArgs) (any, error) {
 	before, err := s.state(st)
 	if err != nil {
 		return nil, s.answer(err, "read")
+	}
+	if a.Service != "" && before.State == control.NetworkStateFile && len(before.Services) > 1 {
+		return s.leaveService(st, before, a.Service)
+	}
+	if a.Service != "" && !slices.Contains(before.Services, a.Service) {
+		return nil, s.answer(fmt.Errorf("%w: stack %s has no join of service %s", appnet.ErrNotJoined, st.Name, a.Service), "removed")
 	}
 	if err := s.store.Remove(st); err != nil {
 		return nil, s.answer(err, "removed")
@@ -177,10 +186,29 @@ func (s *networkService) leave(ctx context.Context, st stacks.Stack, _ control.S
 		return res, nil
 	}
 	res.Changed = true
+	res.Routes = routesOfStack(st.Name)
 	res.Notice = "The join ends now for the running containers: qhost disconnects the containers of this stack from the network and removes it. " +
 		"At the next rollout ('qhost stack deploy " + printable(st.Name) + "' starts one) docker compose no longer gets the file. " +
 		"The service keeps its other networks. To keep the join, put the lines into the compose file of the stack."
 	_, res.Note = s.removeNetwork(ctx, st)
+	return res, nil
+}
+
+// leaveService ends the join of one service of several. The network stays for the others; the containers of
+// the service leave it at the next rollout, which is when Compose stops passing its join.
+func (s *networkService) leaveService(st stacks.Stack, before control.StackNetworkResult, service string) (any, error) {
+	if err := s.store.RemoveService(st, service); err != nil {
+		return nil, s.answer(err, "removed")
+	}
+	res, err := s.state(st)
+	if err != nil {
+		return nil, s.answer(err, "read")
+	}
+	res.Changed = true
+	res.Routes = routesOfStack(st.Name, service)
+	res.Lines, _ = appnet.Lines(st, service)
+	res.Notice = fmt.Sprintf("Service %s no longer joins the network %s. It leaves the network at the next rollout of the stack ('qhost stack deploy %s' starts one); "+
+		"the other services stay joined. To keep the join, put the lines into the compose file of the stack.", printable(service), printable(before.Network), printable(st.Name))
 	return res, nil
 }
 

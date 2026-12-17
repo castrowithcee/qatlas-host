@@ -2,6 +2,7 @@ package appnet
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"go.yaml.in/yaml/v3"
@@ -26,43 +27,62 @@ func yamlKey(s string) string {
 	return strings.TrimSpace(string(b))
 }
 
-// body is the YAML that joins service to the proxy network of the stack: the networks of the service and the
+// body is the YAML that joins services to the proxy network of the stack: the networks of each service and the
 // external network. Compose merges the networks of a service over the files by name, so a service without
 // networks of its own needs default named, or the join would replace the network it has implicitly; a service
-// with networks of its own keeps them, and default must not be added to it. The service takes Alias in the
-// proxy network, so a route can name it without the risk of another stack's service of the same name.
-func body(stack, service string, view stacks.NetworkView) string {
+// with networks of its own keeps them, and default must not be added to it. Each service takes its own Alias in
+// the proxy network, so a route can name it without the risk of another stack's service of the same name.
+func body(stack string, services []string, view stacks.NetworkView) string {
 	net := NetworkName(stack)
 	var b strings.Builder
-	fmt.Fprintf(&b, "services:\n  %s:\n    networks:\n", yamlKey(service))
-	if len(view.Services[service].Networks) == 0 {
-		b.WriteString("      default: {}\n")
+	b.WriteString("services:\n")
+	for _, service := range services {
+		fmt.Fprintf(&b, "  %s:\n    networks:\n", yamlKey(service))
+		if len(view.Services[service].Networks) == 0 {
+			b.WriteString("      default: {}\n")
+		}
+		fmt.Fprintf(&b, "      %s:\n        aliases:\n          - %s\n", yamlKey(net), yamlKey(Alias(stack, service)))
 	}
-	fmt.Fprintf(&b, "      %s:\n        aliases:\n          - %s\nnetworks:\n  %s:\n    external: true\n",
-		yamlKey(net), yamlKey(Alias(stack, service)), yamlKey(net))
+	fmt.Fprintf(&b, "networks:\n  %s:\n    external: true\n", yamlKey(net))
 	return b.String()
 }
 
-// Lines returns the YAML to put into the compose file of the stack so that service joins the proxy network
+// Lines returns the YAML to put into the compose file of the stack so that services join the proxy network
 // without the file qhost keeps. It fails for a service that cannot join, as Set does.
-func Lines(st stacks.Stack, service string) (string, error) {
+func Lines(st stacks.Stack, services ...string) (string, error) {
 	view, err := stacks.ReadNetworks(st.Dir, st.ComposeFiles)
 	if err != nil {
 		return "", err
 	}
-	if err := joinable(st.Name, service, view); err != nil {
-		return "", err
+	for _, service := range services {
+		if err := joinable(st.Name, service, view); err != nil {
+			return "", err
+		}
 	}
-	return body(st.Name, service, view), nil
+	return body(st.Name, services, view), nil
 }
 
-// fileText is the content of the file qhost keeps for the join: the format number, a note for readers and the
-// body.
-func fileText(stack, service string, view stacks.NetworkView) []byte {
-	head := fmt.Sprintf("# Kept by qhost, not part of the stack's repository. It joins the service %s to the network %s that\n"+
-		"# it shares with the reverse proxy, and docker compose gets it as its last file. Change it with qhost,\n"+
-		"# not by hand: qhost rewrites it when the compose files change.\n%s: %d\n", service, NetworkName(stack), formatField, fileFormat)
-	return []byte(head + body(stack, service, view))
+// joinableOf are the services of joins that can join now.
+func joinableOf(stack string, joins []string, view stacks.NetworkView) []string {
+	return slices.DeleteFunc(slices.Clone(joins), func(n string) bool { return joinable(stack, n, view) != nil })
+}
+
+// fileText is the content of the file qhost keeps for the joins: the format number, a note for readers and the
+// body of the services that can join. One service gives format 1, byte for byte as every release wrote it;
+// more give format 2, which also names the services that cannot join now, so that they stay recorded.
+func fileText(stack string, joins []string, view stacks.NetworkView) []byte {
+	note := "# Kept by qhost, not part of the stack's repository. It joins %s to the network %s that\n" +
+		"# it shares with the reverse proxy, and docker compose gets it as its last file. Change it with qhost,\n" +
+		"# not by hand: qhost rewrites it when the compose files change.\n"
+	if len(joins) == 1 {
+		return []byte(fmt.Sprintf(note+"%s: %d\n", "the service "+joins[0], NetworkName(stack), formatField, formatOne) + body(stack, joins, view))
+	}
+	keys := make([]string, len(joins))
+	for i, j := range joins {
+		keys[i] = yamlKey(j)
+	}
+	head := fmt.Sprintf(note+"%s: %d\n%s: [%s]\n", "the services "+strings.Join(joins, ", "), NetworkName(stack), formatField, fileFormat, joinsField, strings.Join(keys, ", "))
+	return []byte(head + body(stack, joinableOf(stack, joins, view), view))
 }
 
 // joinable says why service cannot join the proxy network, or nil.
