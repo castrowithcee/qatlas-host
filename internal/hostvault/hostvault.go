@@ -299,6 +299,11 @@ func (s *Store) Status() (control.VaultStatusResult, error) {
 	default:
 		res.State, res.Reason = control.VaultLocked, s.reason
 	}
+	kit, err := s.v.Status()
+	if err != nil {
+		return control.VaultStatusResult{}, err
+	}
+	res.RenewKeys = kit.Bridge
 	res.Strict, err = s.strict()
 	return res, err
 }

@@ -98,7 +98,15 @@ func (m *Model) vaultLines(width int) []string {
 	case !s.vault.loaded:
 		return nil
 	}
-	info := s.vaultInfo
+	lines := m.vaultStateLines(width)
+	if s.vaultInfo.RenewKeys {
+		lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textVaultRenew), width)...)
+	}
+	return lines
+}
+
+func (m *Model) vaultStateLines(width int) []string {
+	t, info := m.text, m.set.vaultInfo
 	switch {
 	case info.State == control.VaultLocked:
 		return m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textVaultLocked, m.vaultReason(info.Reason)), width)

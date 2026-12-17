@@ -16,6 +16,7 @@ const (
 	textVaultReasonWrong   kittui.TextID = "vault.reason.wrong"
 	textVaultReasonFailed  kittui.TextID = "vault.reason.failed"
 	textVaultWaiting       kittui.TextID = "vault.waiting"
+	textVaultRenew         kittui.TextID = "vault.renew"
 	textTitleVaultSetup    kittui.TextID = "title.vaultsetup"
 	textTitleVaultUnlock   kittui.TextID = "title.vaultunlock"
 	textTitleVaultChange   kittui.TextID = "title.vaultchange"
@@ -77,6 +78,7 @@ func vaultStateEnglish() map[kittui.TextID]string {
 		textVaultReasonWrong:  "the machine key does not open it",
 		textVaultReasonFailed: "it could not be read, see the log of the host service",
 		textVaultWaiting:      "The vault has not been read yet.",
+		textVaultRenew:        "Keys: a key of the vault is still an X25519 key, so its move to the hybrid key that also resists future quantum computers is open. The vault works as before. The action Renew keys on this page, or sudo qhost vault renew-keys, finishes it.",
 	}
 }
 
@@ -144,6 +146,7 @@ func vaultStateGerman() map[kittui.TextID]string {
 		textVaultReasonWrong:  "der Maschinenschlüssel öffnet ihn nicht",
 		textVaultReasonFailed: "er ließ sich nicht lesen, siehe das Log des Host-Dienstes",
 		textVaultWaiting:      "Der Tresor wurde noch nicht gelesen.",
+		textVaultRenew:        "Schlüssel: Ein Schlüssel des Tresors ist noch ein X25519-Schlüssel, daher ist seine Umstellung auf den hybriden Schlüssel offen, der auch künftigen Quantencomputern standhält. Der Tresor funktioniert wie bisher. Die Aktion Schlüssel erneuern auf dieser Seite oder sudo qhost vault renew-keys schließt sie ab.",
 	}
 }
 

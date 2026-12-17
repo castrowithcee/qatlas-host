@@ -33,6 +33,7 @@ func TestHostChannelsShowTheStateOfTheVault(t *testing.T) {
 		"none":    {control.VaultStatusResult{State: control.VaultNone}, "Vault: not set up"},
 		"open":    {control.VaultStatusResult{State: control.VaultOpen}, "Vault: open."},
 		"strict":  {control.VaultStatusResult{State: control.VaultOpen, Strict: true}, "Vault: open, strict"},
+		"renew":   {control.VaultStatusResult{State: control.VaultOpen, RenewKeys: true}, "Renew keys"},
 		"nokey":   {control.VaultStatusResult{State: control.VaultLocked, Reason: control.VaultReasonNoMachineKey}, "systemd passed no machine key"},
 		"unknown": {control.VaultStatusResult{State: control.VaultOpen}, "Host channels"},
 	} {

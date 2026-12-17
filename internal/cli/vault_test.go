@@ -346,6 +346,22 @@ func TestVaultStatusNeedsNoSecretAndNamesCredentialsWithoutAVault(t *testing.T) 
 	}
 }
 
+func TestVaultStatusNamesTheOpenMoveToTheHybridKeyAndItsNextStep(t *testing.T) {
+	fake := newVaultFake()
+	fake.status = control.VaultStatusResult{State: control.VaultOpen, RenewKeys: true}
+	startFakeHostService(t, fake.handlers())
+	code, stdout, stderr := run(t, "vault", "status")
+	if code != 0 || !strings.Contains(stdout, "sudo qhost vault renew-keys") || !strings.Contains(stdout, "RENEW_KEYS  true") {
+		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
+	}
+	fake.mu.Lock()
+	fake.status.RenewKeys = false
+	fake.mu.Unlock()
+	if _, stdout, _ = run(t, "vault", "status"); strings.Contains(stdout, "renew-keys") {
+		t.Fatalf("stdout %q", stdout)
+	}
+}
+
 func TestNotifyAddOffersTheVaultAtATerminalWithoutOne(t *testing.T) {
 	fake := newVaultFake()
 	h := &hostChannelsFake{}
