@@ -77,8 +77,8 @@ func TestServiceRunsTheStepsWithTheScopeTheExclusionsAndTheRetention(t *testing.
 			}
 		}
 	}
-	if execs != 9 {
-		t.Errorf("%d steps, want init, dumps, packages, metrics, include, backup, forget, snapshots and the result:\n%s", execs, unit)
+	if execs != 7 {
+		t.Errorf("%d steps, want init, dumps, packages, metrics, include, one for backup to snapshots and the result:\n%s", execs, unit)
 	}
 	for _, want := range []string{
 		" packages /var/cache/qhost-backup/host/packages.txt dpkg --get-selections\n",
@@ -86,17 +86,41 @@ func TestServiceRunsTheStepsWithTheScopeTheExclusionsAndTheRetention(t *testing.
 		" backup --json --tag qhost --exclude-caches --files-from-verbatim /var/cache/qhost-backup/run/include ",
 		" --exclude=/var/lib/qhost-host/vault/machine-key '--exclude=/var/lib/qhost-deploy*/backups' --exclude=/var/lib/qhost/metrics.db ",
 		" '--exclude=/var/lib/qhost-deploy*/runtime.db' '--exclude=/var/lib/qhost-deploy*/runtime.db-wal' '--exclude=/var/lib/qhost-deploy*/runtime.db-shm' ",
-		" '--exclude=/home/*/.cache' --exclude=/root/.cache --exclude=/srv/scratch\n",
+		" '--exclude=/home/*/.cache' --exclude=/root/.cache --exclude=/srv/scratch ",
 		" restic --cache-dir /var/cache/qhost-backup/restic --password-file /run/credentials/qhost-backup.service/qhost-backup-disk.key --repo /srv/backup ",
-		" forget --prune --tag qhost --group-by host --keep-daily 3 --keep-weekly 2 --keep-monthly 1\n",
+		" forget --prune --tag qhost --group-by host --keep-daily 3 --keep-weekly 2 --keep-monthly 1 ",
 		" result disk\n",
-		"ExecStart=-/bin/sh -c ",
 		" snapshots '" + snapshotFields + "' restic --cache-dir ",
 		" snapshots --json --tag qhost\n",
 	} {
 		if !strings.Contains(unit, want) {
 			t.Errorf("the unit lacks %q:\n%s", want, unit)
 		}
+	}
+}
+
+func TestOnlyOneCommandReadsTheCredentialsOfTheTarget(t *testing.T) {
+	s := NewSettings()
+	s.Target = "disk"
+	for _, tool := range []string{"restic", "borg"} {
+		tg := target(t, "local", "path=/srv/backup", "tool="+tool)
+		check, err := CheckService(s, tg)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for name, unit := range map[string]string{"backup": service(t, s, tg), "check": check} {
+			if !KeepsCredentials(unit) {
+				t.Errorf("%s with %s has other than one ExecStart=:\n%s", name, tool, unit)
+			}
+			for _, l := range strings.Split(unit, "\n") {
+				if strings.HasPrefix(l, "ExecStartPre=") && (strings.Contains(l, "/run/credentials/") || strings.Contains(l, " "+tool+" ")) {
+					t.Errorf("%s with %s reaches the target before ExecStart=: %q", name, tool, l)
+				}
+			}
+		}
+	}
+	if KeepsCredentials("[Service]\nExecStart=/bin/a\nExecStart=/bin/b\n") {
+		t.Error("a unit with two commands counts as one")
 	}
 }
 
@@ -197,12 +221,12 @@ func TestTimerStartsAtThePlaceAndCatchesUpAMissedRun(t *testing.T) {
 // resticUnitHashes are the SHA-256 of the units for restic as the release before the choice of the tool wrote them,
 // for the settings of TestTheUnitsForResticStayByteForByteAsBefore: a target with restic keeps its units unchanged.
 // A change of the step that copies the databases changes all four service hashes, not the check hashes. Both
-// are of units that keep to the snapshots of their own host.
+// are of units that keep to the snapshots of their own host and read the credentials in one command.
 var resticUnitHashes = map[string][2]string{
-	"local": {"137c9bfa2a5848269133fcc64f0e46a977091998f68035fbb7dfe220a6c0ff27", "eeaad86ff0df4a921fce0562edc516dba1c059998deba8a1938e7b681f99488d"},
-	"sftp":  {"6a772239cbb350e6bb8a7f48de2adfb78a071bf64d145a4f74c07a0c7eb27cf1", "3af6ce48aeed7a13e986f9ee7e74900e6f64fdfdf0df38f62aaf768a56a0ed5f"},
-	"s3":    {"5d777bb6c5f215abf17e5f22c94804dc87d3f40a6992b616a9f66bbe10ba96d2", "d552612870c27940dbdfe9ccd480cff71f81bf2cbded6ea39caed6ade419d425"},
-	"rest":  {"6ba5f1b7ebdb3d5f4ec76f1d3beb733c354d81bf59453350ca45e0464085327b", "10936d0d4c86e20d8d80ea0143eab4d8f529a39a1d6a10d50304ee3ba8043a56"},
+	"local": {"1ce5aa4f14cd94b2911eef6a1eb8bb6aada4fa18ec83cf13f6934d77f049be4c", "ceef1f2e9569ea29470fdfa9321d005a6d8b09933e115c7f4637ec50771271cc"},
+	"sftp":  {"e85fd92bb46d210a34b9e5536f65b23814bdbba6825623c89947577fc3e117be", "46d2cd13cf629753fb0a7941ca1ded6ac6e4a85bd9ea0f0397d7a5009eb95364"},
+	"s3":    {"b7634dc69b74b47be22dbb4a60dc73640fc43a60c76d79833b11dc3ff77132e4", "ce4f19c14fe7c6888ac7e1bd75be86f1f0e8ba4ea1761da1c0f1fa5fd5b2f2e4"},
+	"rest":  {"76b95716ab92a10f8b5eecb855658899e7ffecff8d140a95dd8cbbfba0418cb0", "db015f5f76bfd25db6d39325b5da1a1f3fbb73d34e5ae5e2a80a3fa65315f007"},
 }
 
 func TestTheUnitsForResticStayByteForByteAsBefore(t *testing.T) {

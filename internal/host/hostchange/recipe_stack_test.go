@@ -62,6 +62,8 @@ func (f *fakeStacks) JoinProxyNetwork(_ context.Context, stack, service string) 
 	return f.joinState, nil
 }
 
+func (f *fakeStacks) Start(ctx context.Context, name string) error { return f.Deploy(ctx, name) }
+
 func (f *fakeStacks) Deploy(_ context.Context, name string) error {
 	f.deployed = append(f.deployed, name)
 	return nil
@@ -421,11 +423,27 @@ func TestEveryStackCommandBelongsToABlock(t *testing.T) {
 func TestStackStepsRefuseWrongArguments(t *testing.T) {
 	for _, argv := range [][]string{
 		{stepStackCommit}, {stepStackCommit, "demo-box"}, {stepStackCommit, "demo-box", "../x"}, {stepStackCommit, "Bad Name", "a"},
-		{stepStackStop, "demo-box", "a"}, {stepStackStop},
+		{stepStackStop, "demo-box", "a"}, {stepStackStop}, {stepStackStart, "demo-box", "a"}, {stepStackStart},
 	} {
 		if err := runStackStep(Command{Argv: argv, Builtin: true}); err == nil || errors.Is(err, errNoStackService) {
 			t.Errorf("%v: %v", argv, err)
 		}
+	}
+}
+
+// A recipe that comes back with the files of its last run gets no run from the commit alone, so the install starts one.
+func TestStackInstallAfterTheRemovalStartsOneRun(t *testing.T) {
+	w, f := newStackWorld(t)
+	w.mustApply(ActionRecipeInstall, demoStack)
+	w.mustApply(ActionRecipeRemove, demoStack)
+	f.deployed = nil
+	plan, err := w.runner.Registry.Preview(ActionRecipeInstall, []string{demoStack})
+	if err != nil || !strings.Contains(plan.Sentence, "A run is started too") || !strings.Contains(commandsText(plan.Commands), stepStackStart+" "+demoStack) {
+		t.Fatalf("the preview does not tell of the run: %v %q", err, plan.Sentence)
+	}
+	w.mustApply(ActionRecipeInstall, demoStack)
+	if len(f.deployed) != 1 || f.deployed[0] != demoStack {
+		t.Fatalf("runs after the install: %v, want one of %s", f.deployed, demoStack)
 	}
 }
 
@@ -533,10 +551,10 @@ func TestStackSecretsGoToTheServiceAndNeverIntoTheJournal(t *testing.T) {
 	}
 }
 
-func TestStackWithoutGivenSecretsStartsNoRun(t *testing.T) {
+func TestStackWithoutGivenSecretsWritesNone(t *testing.T) {
 	w, f := newStackWorld(t)
 	w.mustApply(ActionRecipeInstall, demoStack)
-	if len(f.secrets) != 0 || len(f.deployed) != 0 {
+	if len(f.secrets) != 0 || len(f.deployed) != 1 {
 		t.Fatalf("secrets %v deployed %v", f.secrets, f.deployed)
 	}
 }

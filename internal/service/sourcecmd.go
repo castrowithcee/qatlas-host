@@ -131,11 +131,8 @@ func confirmedFiles(files []string, plan *filePlan, access *control.SourceAccess
 // plans the files again and refuses, creating nothing, when the folder no longer holds the confirmed list. The
 // caller holds setMu and closes plan. A folder that joins a remote goes through addFilesRemote instead.
 func (s *inspectService) addFiles(ctx context.Context, a control.SourceAddArgs, plan *filePlan, access *control.SourceAccess) (any, error) {
-	if err := confirmedFiles(a.Files, plan, access); err != nil {
-		return nil, err
-	}
 	// Fail before .git exists when the folder cannot be bound.
-	if _, err := stoppedStacks(a); err != nil {
+	if err := confirmedAdd(a, plan, access); err != nil {
 		return nil, err
 	}
 	conf, _, err := s.repo.set.load()
@@ -158,7 +155,7 @@ func (s *inspectService) addFiles(ctx context.Context, a control.SourceAddArgs, 
 // bindLocal binds the repository in the folder as a local source and returns its id and head.
 func (s *inspectService) bindLocal(ctx context.Context, a control.SourceAddArgs) (id, head string, err error) {
 	set, dir := s.repo.set, a.Path
-	stopped, err := stoppedStacks(a)
+	stopped, err := stoppedStacks(a.Path, a.Stopped)
 	if err != nil {
 		return "", "", err
 	}

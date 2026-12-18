@@ -41,7 +41,7 @@ updates:
 
 # Rezepte zum Installieren, mit Namen.
 # recipes:
-#   - beispiel-rezept
+#   - docker
 
 # Zweckbereiche, die angezeigt werden: heute gibt es nur "deploy".
 # areas:

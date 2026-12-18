@@ -8,9 +8,9 @@
 > Ordner ║ /srv/stacks-example_                                                                                        ║
          ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
          absoluter Pfad; er ╔═ Änderungen verwerfen ═══════════════════════════════════════╗                            
-                            ║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║                            
-                            ║                                                              ║                            
-                            ║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║                            
+         ╭──────────────────║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║───────────────────────────╮
+  Stacks │ starten          ║                                                              ║                         ▾ │
+         ╰──────────────────║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║───────────────────────────╯
                             ║                                                              ║                            
                             ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
                             ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            

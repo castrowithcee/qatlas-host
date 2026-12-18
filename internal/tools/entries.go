@@ -154,8 +154,8 @@ var entries = []Entry{
 	deployCmd("stack.import.load", ClassChange, ScopeStack, "Pull the images of an imported stack that never ran and load the dumps that were left for its databases; only root runs it, during the import.",
 		object([]string{"stack"}, props{"stack": str(), "services": strList(), "cancel": boolean()})),
 	deployCmd("stack.import.start", ClassChange, ScopeStack, "Start the first run of an imported stack; only root runs it, during the import.", stackArg),
-	deployCmd("backup.dump.load", ClassChange, ScopeDeploy, "Load the dump a restore of a stack left in the state folder into its database "+
-		"container, which is started first when it does not run; root runs it during the restore.",
+	deployCmd("backup.restore.create", ClassChange, ScopeDeploy, "Create the containers, networks and volumes a stopped stack lacks, without starting it; root runs it during the restore.", stackArg),
+	deployCmd("backup.dump.load", ClassChange, ScopeDeploy, "Load the dump a restore of a stack left in the state folder into its database container, which is started first when it does not run; root runs it during the restore.",
 		object([]string{"stack", "service"}, props{"stack": str(), "service": str()})),
 	deployCmd("backup.restore", ClassChange, ScopeStack, "Replace the data of a stack with a backup.",
 		object([]string{"stack", "id", "confirm"}, props{"stack": str(), "id": str(), "confirm": boolean()}), "stack backup restore"),

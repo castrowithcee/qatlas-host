@@ -96,8 +96,16 @@ func (m *Model) fsOptionalAsk(a firstsetup.Action, ask *hostAsk) {
 		ask.question = t.Lookup(textAskAuto, m.selectWord(req.Select), m.askBootWord(req.Reboot))
 		ask.lead = m.autoAskLead(s.st.Auto, place, req)
 	case hostchange.ActionRecipeInstall:
-		ask.question = t.Lookup(textAskRcpInstall, firstsetup.BanRecipe)
+		ask.question = t.Lookup(textAskRcpInstall, a.Args[0])
+		if slices.Contains(a.Args, hostchange.OptionEnableDeploy) {
+			ask.lead = []kittui.DialogLine{{Text: t.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn}}
+		}
+		if a.Args[0] != firstsetup.BanRecipe {
+			return
+		}
 		ask.lead = []kittui.DialogLine{{Text: t.Lookup(textAskFsBans, fail2banDefault("bantime"), fail2banDefault("maxretry"), fail2banDefault("findtime"))}}
+	case hostchange.ActionRecipeTakeOver:
+		ask.question = t.Lookup(textAskRcpTakeOver, a.Args[0])
 	}
 }
 

@@ -35,6 +35,8 @@ type dumpService struct {
 	// load and volumes serve the restore of a stack; without either it is not available.
 	load    dbdump.Load
 	volumes RestoreVolumes
+	// creator makes the containers of a stack this host lacks.
+	creator stackCreator
 	// running lets one run at a time dump, a second is refused as busy.
 	running sync.Mutex
 }
@@ -55,10 +57,12 @@ func registerDumpCommand(r *control.Registry, c *containerService, cfg Config, m
 	if cfg.Sizes != nil && cfg.Sizes.Measurer != nil && cfg.Sizes.Measurer.Engine != nil {
 		d.volumes = cfg.Sizes.Measurer.Engine
 	}
+	d.creator, _ = cfg.Deployer.(stackCreator)
 	c.dumps = d
 	for name, cmd := range map[string]control.Command{
 		control.BackupDumpsCommand: changing(d.handle), control.BackupDumpsLastCommand: reading(d.handleLast),
 		control.BackupRestorePartsCommand: reading(d.handleParts), control.BackupDumpLoadCommand: changing(d.handleLoad),
+		control.BackupRestoreCreateCommand: changing(d.handleCreate),
 	} {
 		if err := r.Register(name, cmd); err != nil {
 			return err

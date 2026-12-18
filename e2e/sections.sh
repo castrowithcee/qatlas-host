@@ -44,6 +44,7 @@ host-tui       scenario_ssh_port
 host-tui       scenario_security_assess
 host-setup     scenario_host_setup
 host-setup     scenario_host_setup_file
+host-setup     scenario_host_setup_recipes
 host-resources scenario_host_resources
 software       scenario_software
 epel           scenario_epel
@@ -105,6 +106,7 @@ backups        scenario_backup_regular
 backups        scenario_backup_dumps
 backups        scenario_backup_borg
 backup-archive scenario_backup_archive
+backup-archive scenario_backup_fresh
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates
@@ -220,8 +222,11 @@ software
 epel
 tailscale
 docker
+traefik-routes
 fail2ban
 crowdsec
+backups
+backup-archive
 '
 
 # scenario_sections prints the names of all sections.
