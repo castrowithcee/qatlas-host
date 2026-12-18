@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
 )
@@ -115,7 +116,7 @@ func runSourceInspect(c *cobra.Command, program *cobracli.Program, state *notRun
 // gitNotWritableWarning is for a rootless engine; the service of the system engine is root and needs no access.
 const gitNotWritableWarning = "warning: the service cannot write .git; source add sets the group permissions"
 
-func structuredFormat(f output.Format) bool { return f == output.FormatJSON || f == output.FormatTOON }
+func structuredFormat(f output.Format) bool { return clitext.Structured(f) }
 
 // inspectSource validates the arguments, asks the service and adds what only this client can tell.
 func inspectSource(c *cobra.Command, state *notRunning, path, url string, include []string) (control.SourceInspectResult, error) {

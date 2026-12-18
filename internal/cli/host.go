@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/admins"
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 )
@@ -268,13 +269,7 @@ func folderResult(format output.Format, path string) (output.Object, error) {
 func listValue(f output.Format, list []string) any { return listValueSep(f, list, ",") }
 
 func listValueSep(f output.Format, list []string, sep string) any {
-	if list == nil {
-		list = []string{}
-	}
-	if f == output.FormatJSON {
-		return list
-	}
-	return strings.Join(list, sep)
+	return clitext.ListValue(f, list, sep)
 }
 
 // triState renders a value that may be unknown: absent in JSON, "unknown" in the other formats.

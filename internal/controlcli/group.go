@@ -1,4 +1,4 @@
-package cli
+package controlcli
 
 import (
 	"errors"
@@ -11,13 +11,12 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
-	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
 const groupNote = "A group only orders the hosts on this control station: it is never sent to a host and grants nothing."
 
-func newControlGroupCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
+func newGroupCommand(program *cobracli.Program, env Env) *cobra.Command {
 	group := &cobra.Command{
 		Use:   "group",
 		Short: "Put the coupled hosts into groups on this control station, or rename a group (needs root)",
@@ -26,11 +25,11 @@ func newControlGroupCommand(program *cobracli.Program, state *notRunning) *cobra
 			"sudo and change nothing on any host, so they ask for no confirmation.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
-	group.AddCommand(newControlGroupSetCommand(program, state), newControlGroupClearCommand(program, state), newControlGroupRenameCommand(program, state))
+	group.AddCommand(newGroupSetCommand(program, env), newGroupClearCommand(program, env), newGroupRenameCommand(program, env))
 	return group
 }
 
-func newControlGroupSetCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
+func newGroupSetCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var hosts []string
 	cmd := &cobra.Command{
 		Use:   "set <group> --host <name> [--host <name>]",
@@ -40,7 +39,7 @@ func newControlGroupSetCommand(program *cobracli.Program, state *notRunning) *co
 			"If a host is not coupled, nothing changes.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
-			return changeGroups(c, program, state, "control group set", args[0], hosts)
+			return changeGroups(c, program, env, "control group set", args[0], hosts)
 		},
 	}
 	cmd.Flags().StringArrayVar(&hosts, "host", nil, "name of a coupled host as 'qhost control hosts' shows it; repeat for more hosts")
@@ -48,7 +47,7 @@ func newControlGroupSetCommand(program *cobracli.Program, state *notRunning) *co
 	return cmd
 }
 
-func newControlGroupClearCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
+func newGroupClearCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var hosts []string
 	cmd := &cobra.Command{
 		Use:   "clear --host <name> [--host <name>]",
@@ -57,7 +56,7 @@ func newControlGroupClearCommand(program *cobracli.Program, state *notRunning) *
 			"If a host is not coupled, nothing changes.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
-			return changeGroups(c, program, state, "control group clear", "", hosts)
+			return changeGroups(c, program, env, "control group clear", "", hosts)
 		},
 	}
 	cmd.Flags().StringArrayVar(&hosts, "host", nil, "name of a coupled host as 'qhost control hosts' shows it; repeat for more hosts")
@@ -65,7 +64,7 @@ func newControlGroupClearCommand(program *cobracli.Program, state *notRunning) *
 	return cmd
 }
 
-func newControlGroupRenameCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
+func newGroupRenameCommand(program *cobracli.Program, env Env) *cobra.Command {
 	return &cobra.Command{
 		Use:   "rename <old> <new>",
 		Short: "Give a group a new name (needs root)",
@@ -73,25 +72,33 @@ func newControlGroupRenameCommand(program *cobracli.Program, state *notRunning) 
 			"name <new>; 'qhost control hosts' shows the groups. " + groupNote,
 		Args: cobra.ExactArgs(2),
 		RunE: func(c *cobra.Command, args []string) error {
-			if err := requireRoot("control group rename"); err != nil {
+			b, err := env.open(c, "group", "control group rename", true)
+			if err != nil {
 				return err
 			}
-			err := callFor(c.Context(), control.GroupTimeout, hostEndpoint(), control.ControlGroupRenameCommand, control.GroupRenameArgs{From: args[0], To: args[1]}, nil)
-			if err != nil {
-				return groupFailure(err, state)
+			defer b.Close()
+			if err := b.Open(c.Context(), false); err != nil {
+				return err
+			}
+			if err := b.Run(c.Context(), control.GroupTimeout, control.ControlGroupRenameCommand, control.GroupRenameArgs{From: args[0], To: args[1]}, nil); err != nil {
+				return groupFailure(b, err)
 			}
 			return groupDone(c, program, "renamed", args[0]+" -> "+args[1])
 		},
 	}
 }
 
-func changeGroups(c *cobra.Command, program *cobracli.Program, state *notRunning, what, group string, hosts []string) error {
-	if err := requireRoot(what); err != nil {
+func changeGroups(c *cobra.Command, program *cobracli.Program, env Env, what, group string, hosts []string) error {
+	b, err := env.open(c, "group", what, true)
+	if err != nil {
 		return err
 	}
-	err := callFor(c.Context(), control.GroupTimeout, hostEndpoint(), control.ControlGroupSetCommand, control.GroupSetArgs{Hosts: hosts, Group: group}, nil)
-	if err != nil {
-		return groupFailure(err, state)
+	defer b.Close()
+	if err := b.Open(c.Context(), false); err != nil {
+		return err
+	}
+	if err := b.Run(c.Context(), control.GroupTimeout, control.ControlGroupSetCommand, control.GroupSetArgs{Hosts: hosts, Group: group}, nil); err != nil {
+		return groupFailure(b, err)
 	}
 	if group == "" {
 		return groupDone(c, program, "cleared", strings.Join(hosts, ", "))
@@ -105,13 +112,10 @@ func groupDone(c *cobra.Command, program *cobracli.Program, result, detail strin
 }
 
 // groupFailure names the next step of a refused group change; a code of another command is left to hostFailure.
-func groupFailure(err error, state *notRunning) error {
-	if errors.Is(err, client.ErrNotRunning) {
-		state.seen = true
-	}
+func groupFailure(b Backend, err error) error {
 	var remote *control.Error
 	if !errors.As(err, &remote) {
-		return hostFailure(err)
+		return b.Failure(err)
 	}
 	f := &cli.Failure{Code: output.CodeUsage, Message: remote.Message, Usage: true, Cause: err}
 	switch remote.Code {
@@ -122,9 +126,9 @@ func groupFailure(err error, state *notRunning) error {
 	case control.CodeNoSuchGroup:
 		f.NextStep = "'qhost control hosts' shows the groups that exist."
 	case control.CodeGroupTaken:
-		f.NextStep = "Pick a name no other group has, or put the hosts into that group with 'sudo qhost control group set'."
+		f.NextStep = onThisHost(b, "Pick a name no other group has, or put the hosts into that group with 'sudo qhost control group set'.")
 	default:
-		return hostFailure(err)
+		return b.Failure(err)
 	}
 	return f
 }

@@ -1,7 +1,6 @@
-package cli
+package controlcli
 
 import (
-	"errors"
 	"fmt"
 	"strings"
 
@@ -10,7 +9,6 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
-	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -38,7 +36,7 @@ var rekeyRefusals = map[string]string{
 	control.CodeNotAllowed: "That host does not know this station any more. Couple again with a new token from it.",
 }
 
-func newControlRekeyCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
+func newRekeyCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var gate *cobracli.Gate
 	cmd := &cobra.Command{
 		Use:   "rekey",
@@ -58,36 +56,37 @@ func newControlRekeyCommand(program *cobracli.Program, state *notRunning) *cobra
 			"then make a new token there with 'sudo qhost control invite' and redeem it here with 'sudo qhost control redeem'.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
-			if err := requireRoot("control rekey"); err != nil {
+			b, err := env.open(c, "rekey", "control rekey", true)
+			if err != nil {
 				return err
 			}
+			defer b.Close()
 			if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
 				_, _ = fmt.Fprintln(c.ErrOrStderr(), "Swap the SSH key of this host as a control station: make a new key, keep the old one "+
 					"until no host holds it, and have each coupled host take the new key in place of the old one.")
 				return unconfirmed
 			}
+			if err := b.Open(c.Context(), false); err != nil {
+				return err
+			}
 			var res control.RekeyResult
-			err := callFor(c.Context(), control.RekeyTimeout, hostEndpoint(), control.ControlRekeyCommand, nil, &res)
-			if errors.Is(err, client.ErrNotRunning) {
-				state.seen = true
+			if err := b.Run(c.Context(), control.RekeyTimeout, control.ControlRekeyCommand, nil, &res); err != nil {
+				return b.Failure(err)
 			}
-			if err != nil {
-				return hostFailure(err)
-			}
-			_, _ = fmt.Fprintln(c.ErrOrStderr(), rekeySummary(res))
-			return output.Encode(c.OutOrStdout(), program.Format(), rekeyCollection(res.Hosts))
+			_, _ = fmt.Fprintln(c.ErrOrStderr(), onThisHost(b, rekeySummary(res)))
+			return output.Encode(c.OutOrStdout(), program.Format(), rekeyCollection(b, res.Hosts))
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
 }
 
-func rekeyCollection(hosts []control.RekeyHost) output.Collection {
+func rekeyCollection(b Backend, hosts []control.RekeyHost) output.Collection {
 	out := output.Collection{Columns: []string{"name", "station", "result", "reason", "next_step"}}
 	for _, h := range hosts {
 		row := output.Row{"name": h.Name, "station": h.StationID, "result": "swapped", "reason": "", "next_step": ""}
 		if !h.Swapped {
-			row["result"], row["reason"], row["next_step"] = "open", h.Reason, rekeyNextStep(h)
+			row["result"], row["reason"], row["next_step"] = "open", h.Reason, onThisHost(b, rekeyNextStep(h))
 			if h.Code != "" {
 				row["reason"] = h.Reason + " (" + h.Code + ")"
 			}

@@ -91,9 +91,8 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(newControlListCommand(program, state), newControlRemoveCommand(program, state, secrets),
-		newControlInviteCommand(program, state, secrets), newControlPairCommand(), newControlRedeemCommand(program, state, secrets), newControlHostsCommand(program, state),
-		newControlRekeyCommand(program, state), newControlBackupKeysCommand(program, state, secrets), newControlGroupCommand(program, state), newControlProposeCommand(program, state), newControlProposalsCommand(program, state),
-		newControlWithdrawCommand(program, state), newControlServeCommand())
+		newControlInviteCommand(program, state, secrets), newControlPairCommand(), newControlServeCommand())
+	group.AddCommand(controlCommands(program, state, secrets)...)
 	return group
 }
 

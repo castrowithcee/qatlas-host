@@ -208,6 +208,8 @@ func TestArchitecture(t *testing.T) {
 func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
 	pkgs := []string{"./internal/control", "./internal/client", "./internal/stationquery", "./internal/pairclient", "./internal/pairings",
 		"./internal/pairtoken", "./internal/hostwatch", "./internal/station", "./internal/ownstation"}
+	// The commands of the station also reach the software recipes, to refuse a recipe for another host that needs a person.
+	commands := []string{"./internal/controlcli", "./internal/clitext"}
 	run := func(args ...string) string {
 		cmd := exec.Command("go", args...)
 		cmd.Env = append(os.Environ(), "GOOS=darwin", "CGO_ENABLED=0")
@@ -217,13 +219,17 @@ func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
 		}
 		return string(out)
 	}
-	run(append([]string{"build"}, pkgs...)...)
+	run(append([]string{"build"}, append(pkgs, commands...)...)...)
 	const module = "github.com/castrowithcee/qatlas-host/"
 	// What is left of internal/host is data and measures the protocol carries.
 	allowed := map[string]bool{"internal/host/auditlog": true, "internal/host/resourcealert": true, "internal/host/rootresult": true, "internal/host/usage": true}
-	for _, dep := range strings.Fields(run(append([]string{"list", "-deps"}, pkgs...)...)) {
-		if p, ok := strings.CutPrefix(dep, module); ok && (strings.HasPrefix(p, "internal/host/") || strings.HasPrefix(p, "internal/software/")) && !allowed[p] {
-			t.Errorf("a package of the control station depends on %s", p)
+	recipeParts := map[string]bool{"internal/host/pkgmgr": true, "internal/software/recipe": true, "internal/software/recipes": true, "internal/software/routes": true}
+	for group, list := range [][]string{pkgs, commands} {
+		for _, dep := range strings.Fields(run(append([]string{"list", "-deps"}, list...)...)) {
+			p, ok := strings.CutPrefix(dep, module)
+			if ok && (strings.HasPrefix(p, "internal/host/") || strings.HasPrefix(p, "internal/software/")) && !allowed[p] && !(group == 1 && recipeParts[p]) {
+				t.Errorf("a package of the control station depends on %s", p)
+			}
 		}
 	}
 }

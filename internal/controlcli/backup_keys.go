@@ -1,4 +1,4 @@
-package cli
+package controlcli
 
 import (
 	"fmt"
@@ -9,12 +9,13 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
-	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-func newControlBackupKeysCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
+func newBackupKeysCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var host string
 	cmd := &cobra.Command{
 		Use:   "backup-keys [--host <name>]",
@@ -29,36 +30,41 @@ func newControlBackupKeysCommand(program *cobracli.Program, state *notRunning, s
 			"records that the keys were shown, never a key. An agent cannot run it.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
-			if err := requireRoot("control backup-keys"); err != nil {
+			b, err := env.open(c, "backup-keys", "control backup-keys", true)
+			if err != nil {
 				return err
 			}
+			defer b.Close()
 			if program.Agent() {
 				return &cli.Failure{Code: output.CodePermission, Message: "the kept backup keys are shown to a person, not to an agent",
-					NextStep: "Ask the person who runs this host to run 'sudo qhost control backup-keys'."}
+					NextStep: onThisHost(b, "Ask the person who runs this host to run 'sudo qhost control backup-keys'.")}
 			}
-			var res control.ControlBackupKeysResult
-			if err := hostCall(c, state, control.ControlBackupKeysCommand, control.ControlBackupKeysArgs{Host: host}, &res); err != nil {
+			if err := b.Open(c.Context(), false); err != nil {
 				return err
 			}
+			var res control.ControlBackupKeysResult
+			if err := b.Run(c.Context(), client.CallTimeout, control.ControlBackupKeysCommand, control.ControlBackupKeysArgs{Host: host}, &res); err != nil {
+				return b.Failure(err)
+			}
 			if len(res.Keys) == 0 && host != "" {
-				return usageFailure("this host keeps no backup key of a host called "+host,
+				return clitext.UsageFailure("this host keeps no backup key of a host called "+host,
 					"Run the command without --host to see the hosts whose keys are kept.")
 			}
-			return showBackupKeys(c, program, secrets, res)
+			return showBackupKeys(c, program, env, res)
 		},
 	}
 	cmd.Flags().StringVar(&host, "host", "", "show only the keys of this host")
 	return cmd
 }
 
-func showBackupKeys(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, res control.ControlBackupKeysResult) error {
+func showBackupKeys(c *cobra.Command, program *cobracli.Program, env Env, res control.ControlBackupKeysResult) error {
 	out := output.Collection{Columns: []string{"host", "target", "key", "kept_at", "coupled", "host_key_fingerprint"}}
 	unread := 0
 	for _, k := range res.Keys {
 		if k.Key == "" {
 			unread++
 		} else {
-			secrets.Add(k.Key)
+			env.Secrets.Add(k.Key)
 		}
 		out.Rows = append(out.Rows, output.Row{"host": k.Host, "target": k.Target, "key": k.Key, "kept_at": k.KeptAt.UTC().Format(time.RFC3339),
 			"coupled": k.Coupled, "host_key_fingerprint": k.Fingerprint})

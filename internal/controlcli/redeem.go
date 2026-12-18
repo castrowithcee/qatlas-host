@@ -1,4 +1,4 @@
-package cli
+package controlcli
 
 import (
 	"bufio"
@@ -13,15 +13,14 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
-	"github.com/castrowithcee/qatlas-kit/redact"
 	"github.com/castrowithcee/qatlas-kit/vault"
 
-	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/pairtoken"
 )
 
-func newControlRedeemCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
+func newRedeemCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var stdin bool
 	cmd := &cobra.Command{
 		Use:   "redeem [--stdin]",
@@ -41,42 +40,43 @@ func newControlRedeemCommand(program *cobracli.Program, state *notRunning, secre
 			"a short time; for a second try, make a new token on the other host. An agent cannot run it.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
-			if err := requireRoot("control redeem"); err != nil {
+			b, err := env.open(c, "redeem", "control redeem", true)
+			if err != nil {
 				return err
 			}
+			defer b.Close()
 			if program.Agent() {
 				return &cli.Failure{Code: output.CodePermission, Message: "coupling to a host is for a person, not for an agent",
-					NextStep: "Ask the person who runs this host to run 'sudo qhost control redeem'."}
+					NextStep: onThisHost(b, "Ask the person who runs this host to run 'sudo qhost control redeem'.")}
 			}
-			return redeem(c, program, state, secrets, stdin)
+			if err := b.Open(c.Context(), true); err != nil {
+				return err
+			}
+			return redeem(c, program, env, b, stdin)
 		},
 	}
 	cmd.Flags().BoolVar(&stdin, "stdin", false, "read the token as one line from standard input instead of the terminal; refused when standard input is a terminal")
 	return cmd
 }
 
-func redeem(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor, stdin bool) error {
-	read := func() ([]string, error) { return readVaultSecrets(c, false, secretPrompt{text: "Pairing token"}) }
+func redeem(c *cobra.Command, program *cobracli.Program, env Env, b Backend, stdin bool) error {
+	read := func() (string, error) { return env.readSecret("Pairing token") }
 	if stdin {
-		read = readTokenStdin
+		read = env.readTokenStdin
 	}
-	values, err := read()
+	token, err := read()
 	if err != nil {
 		var f *cli.Failure
 		if errors.As(err, &f) && errors.Is(f.Cause, vault.ErrNoTerminal) {
-			return usageFailure("the token is asked from a person at a terminal, and none is attached",
+			return clitext.UsageFailure("the token is asked from a person at a terminal, and none is attached",
 				"Run the command at a terminal, or pipe the token in with --stdin.")
 		}
 		return err
 	}
-	secrets.Add(values...)
+	env.Secrets.Add(token)
 	var res control.RedeemResult
-	err = callFor(c.Context(), control.RedeemTimeout, hostEndpoint(), control.ControlRedeemCommand, control.RedeemArgs{Token: values[0]}, &res)
-	if errors.Is(err, client.ErrNotRunning) {
-		state.seen = true
-	}
-	if err != nil {
-		return redeemFailure(err, values[0])
+	if err = b.Run(c.Context(), control.RedeemTimeout, control.ControlRedeemCommand, control.RedeemArgs{Token: token}, &res); err != nil {
+		return redeemFailure(b, err, token)
 	}
 	fmt.Fprintf(c.ErrOrStderr(), "Coupled with %s port %d as the station %s.\n", res.Address, res.Port, res.ID)
 	kept := "This host keeps no backup keys of that host: its invitation does not allow it, or its version is too old for it."
@@ -92,11 +92,11 @@ func redeem(c *cobra.Command, program *cobracli.Program, state *notRunning, secr
 
 const newToken = "Make a new token on the other host with 'sudo qhost control invite' and redeem it within its time."
 
-// redeemFailure names what happened and the next step; a code of another command is left to hostFailure.
-func redeemFailure(err error, token string) error {
+// redeemFailure names what happened and the next step; a code of another command is left to the backend.
+func redeemFailure(b Backend, err error, token string) error {
 	var remote *control.Error
 	if !errors.As(err, &remote) {
-		return hostFailure(err)
+		return b.Failure(err)
 	}
 	f := &cli.Failure{Code: output.CodeRuntime, Message: remote.Message, Cause: err}
 	switch remote.Code {
@@ -117,7 +117,7 @@ func redeemFailure(err error, token string) error {
 	case control.CodePairUnclear:
 		f.NextStep = unclearNextStep(token)
 	default:
-		return hostFailure(err)
+		return b.Failure(err)
 	}
 	return f
 }
@@ -132,21 +132,43 @@ func unclearNextStep(token string) string {
 		" is listed, remove it with 'sudo qhost control remove " + id + "' and invite again; if not, " + newToken
 }
 
+// readSecret asks a person at the terminal for one value without echo.
+func (e Env) readSecret(what string) (string, error) {
+	prompt := what + " (input is hidden): "
+	v, err := e.Terminal.Secret(prompt)
+	if err != nil {
+		return "", noTerminalFailure(err)
+	}
+	if v == "" {
+		return "", clitext.UsageFailure("the entry is empty", "Run the command again and enter a value.")
+	}
+	return v, nil
+}
+
+func noTerminalFailure(err error) error {
+	if errors.Is(err, vault.ErrNoTerminal) {
+		return &cli.Failure{Code: output.CodeUsage, Usage: true, Cause: err,
+			Message:  "the vault asks a person at a terminal, and none is attached",
+			NextStep: "Run the command at a terminal, for example over SSH, or use 'qhost tui' (Platform > Host channels)."}
+	}
+	return &cli.Failure{Code: output.CodeRuntime, Message: "cannot read the value from the terminal", NextStep: "Run the command again.", Cause: err}
+}
+
 // readTokenStdin reads the token as one line from standard input. Unlike a secret of the vault it needs no person
 // at a terminal: root couples the host, and a script of root may hand the token over.
-func readTokenStdin() ([]string, error) {
-	in := stdinStream()
-	if f, ok := in.(*os.File); ok && isTerminal(f) {
-		return nil, usageFailure("--stdin reads what a program hands over, not what a person types",
+func (e Env) readTokenStdin() (string, error) {
+	in := e.Terminal.Stdin()
+	if f, ok := in.(*os.File); ok && e.Terminal.IsTerminal(f) {
+		return "", clitext.UsageFailure("--stdin reads what a program hands over, not what a person types",
 			"Run the command without --stdin to be asked at the terminal.")
 	}
 	line, err := bufio.NewReader(io.LimitReader(in, pairtoken.MaxSize+2)).ReadString('\n')
 	if err != nil && !errors.Is(err, io.EOF) {
-		return nil, &cli.Failure{Code: output.CodeRuntime, Message: "cannot read from standard input", NextStep: "Run the command again.", Cause: err}
+		return "", &cli.Failure{Code: output.CodeRuntime, Message: "cannot read from standard input", NextStep: "Run the command again.", Cause: err}
 	}
 	line = strings.TrimSpace(line)
 	if line == "" {
-		return nil, usageFailure("standard input must hold the token on one line", "Hand over the token as one line.")
+		return "", clitext.UsageFailure("standard input must hold the token on one line", "Hand over the token as one line.")
 	}
-	return []string{line}, nil
+	return line, nil
 }

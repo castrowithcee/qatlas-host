@@ -149,6 +149,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"service/dumps_restore.go", "none: it opens the folder a restore left a dump in through nofollow to read the dump and writes nothing"},
 	{"service/stackimport_commit.go", "the settings file of an imported stack as its archive holds it, whose version field stacks checks"},
 	{"service/stackremove_files.go", "deletes the folder and the settings file of a removed stack and writes nothing"},
+	{"controlcli/terminal.go", "opens /dev/tty to see whether the process has a terminal of its own and writes nothing"},
 	{"ownstation/lock.go", "the lock file of the own control station, which holds no content"},
 	{"pairings/storage.go", "puts the documents of the package into the files of the host service; store.go, key.go, escrowkey.go and backupkeys.go hold their numbers"},
 	{"stationkeys/stationkeys.go", "only reads the key file of the control stations, in OpenSSH format; opening its folder is all it does"},
