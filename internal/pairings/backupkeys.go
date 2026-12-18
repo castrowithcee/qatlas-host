@@ -1,16 +1,12 @@
 package pairings
 
 import (
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
 	"maps"
-	"path/filepath"
 	"slices"
 	"time"
-
-	"github.com/castrowithcee/qatlas-kit/configfile"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/keyescrow"
@@ -43,35 +39,28 @@ type backupKeysDoc struct {
 	Keys   []BackupKey `json:"keys"`
 }
 
-func openBackupKeys(stateDir string) (*configfile.Store[backupKeysDoc], error) {
-	path := filepath.Join(stateDir, BackupKeysFile)
-	return configfile.NewStore(path, configfile.Codec[backupKeysDoc]{
-		Validate: func(d backupKeysDoc) error {
-			for _, k := range d.Keys {
-				if k.HostKeyFingerprint == "" || k.Target == "" || k.Sealed == "" || len(k.Sealed) > keyescrow.MaxSealed {
-					return fmt.Errorf("%s is damaged", path)
-				}
+var backupKeysForm = form[backupKeysDoc]{
+	name: BackupKeysFile,
+	decode: func(where string, b []byte) (backupKeysDoc, error) {
+		var d backupKeysDoc
+		if err := formatnum.CheckJSON(where, "schema", b, backupKeysSchema); err != nil {
+			return d, err
+		}
+		return d, strictDecode(b, &d)
+	},
+	validate: func(where string, d backupKeysDoc) error {
+		for _, k := range d.Keys {
+			if k.HostKeyFingerprint == "" || k.Target == "" || k.Sealed == "" || len(k.Sealed) > keyescrow.MaxSealed {
+				return fmt.Errorf("%s is damaged", where)
 			}
-			return formatnum.Check(path, "schema", d.Schema, backupKeysSchema)
-		},
-		Encode: func(d backupKeysDoc) ([]byte, error) { return json.MarshalIndent(d, "", "  ") },
-		Decode: func(b []byte) (backupKeysDoc, error) {
-			var d backupKeysDoc
-			if err := formatnum.CheckJSON(path, "schema", b, backupKeysSchema); err != nil {
-				return d, err
-			}
-			return d, strictDecode(b, &d)
-		},
-	})
+		}
+		return formatnum.Check(where, "schema", d.Schema, backupKeysSchema)
+	},
 }
 
 // BackupKeys returns the kept keys in the order they came.
-func BackupKeys(stateDir string) ([]BackupKey, error) {
-	st, err := openBackupKeys(stateDir)
-	if err != nil {
-		return nil, err
-	}
-	d, _, err := st.LoadVersioned()
+func BackupKeys(files Storage) ([]BackupKey, error) {
+	d, err := backupKeysForm.load(files)
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil, nil
 	}
@@ -81,12 +70,8 @@ func BackupKeys(stateDir string) ([]BackupKey, error) {
 // KeepBackupKeys keeps what the host called host with the key fingerprint sent: sealed keys by target. It returns since
 // when each key is kept, and for a target without one the reason. A host that somebody took over must not destroy the
 // key of an older backup, so a new key of a target comes beside the older ones, nothing is ever dropped or replaced,
-// and past the bounds nothing is added. Without anything new the file is not written.
-func KeepBackupKeys(stateDir string, key keyescrow.Key, host, fingerprint string, sealed map[string]string, now time.Time) (kept map[string]time.Time, problems map[string]error, err error) {
-	st, err := openBackupKeys(stateDir)
-	if err != nil {
-		return nil, nil, err
-	}
+// and past the bounds nothing is added. Without anything new nothing is written.
+func KeepBackupKeys(files Storage, key keyescrow.Key, host, fingerprint string, sealed map[string]string, now time.Time) (kept map[string]time.Time, problems map[string]error, err error) {
 	add := func(d backupKeysDoc) backupKeysDoc {
 		d.Schema, d.Keys = backupKeysSchema, slices.Clone(d.Keys)
 		kept, problems = map[string]time.Time{}, map[string]error{}
@@ -100,14 +85,14 @@ func KeepBackupKeys(stateDir string, key keyescrow.Key, host, fingerprint string
 		}
 		return d
 	}
-	old, _, err := st.LoadVersioned()
+	old, err := backupKeysForm.load(files)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return nil, nil, err
 	}
 	if next := add(old); len(next.Keys) == len(old.Keys) {
 		return kept, problems, nil
 	}
-	if _, err := st.Update(func(d backupKeysDoc) (backupKeysDoc, error) { return add(d), nil }); err != nil {
+	if err := backupKeysForm.change(files, func(d backupKeysDoc) (backupKeysDoc, error) { return add(d), nil }); err != nil {
 		return nil, nil, err
 	}
 	return kept, problems, nil

@@ -10,11 +10,8 @@ import (
 // Rotate makes a new current key and keeps it before it is sent anywhere, with every key of this instance a
 // pairing may still hold; the pairings of format 1 are first written in the current format, naming the key they
 // hold. It returns the keys it kept.
-func Rotate(stateDir string) (Keys, error) {
-	s, err := Open(stateDir)
-	if err != nil {
-		return Keys{}, err
-	}
+func Rotate(files Storage) (Keys, error) {
+	s := Open(files)
 	if err := s.upgradeFile(); err != nil {
 		return Keys{}, err
 	}
@@ -22,7 +19,7 @@ func Rotate(stateDir string) (Keys, error) {
 	if err != nil {
 		return Keys{}, err
 	}
-	keys, err := LoadKeys(stateDir)
+	keys, err := LoadKeys(files)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return Keys{}, err
 	}
@@ -30,23 +27,19 @@ func Rotate(stateDir string) (Keys, error) {
 	if err != nil {
 		return Keys{}, err
 	}
-	if err := writeKeys(stateDir, text, keys.texts(append([]ssh.Signer{keys.Current}, keys.Older...), named)); err != nil {
+	if err := writeKeys(files, text, keys.texts(append([]ssh.Signer{keys.Current}, keys.Older...), named)); err != nil {
 		return Keys{}, err
 	}
-	return LoadKeys(stateDir)
+	return LoadKeys(files)
 }
 
 // Prune drops the older keys that no pairing names any more and leaves the key file as it is when there are none.
-func Prune(stateDir string) error {
-	s, err := Open(stateDir)
+func Prune(files Storage) error {
+	named, err := Open(files).named()
 	if err != nil {
 		return err
 	}
-	named, err := s.named()
-	if err != nil {
-		return err
-	}
-	keys, err := LoadKeys(stateDir)
+	keys, err := LoadKeys(files)
 	if err != nil {
 		return err
 	}
@@ -54,7 +47,7 @@ func Prune(stateDir string) error {
 	if len(kept) == len(keys.Older) {
 		return nil
 	}
-	return writeKeys(stateDir, keys.text[Fingerprint(keys.Current)], kept)
+	return writeKeys(files, keys.text[Fingerprint(keys.Current)], kept)
 }
 
 // named returns the fingerprints of the keys the pairings hold or may hold.

@@ -36,7 +36,7 @@ func startCoupled(t *testing.T, areaOn bool, role string, answer func(line strin
 		if err := os.MkdirAll(stateDir, 0o700); err != nil {
 			t.Fatal(err)
 		}
-		signer, err := pairings.LoadOrCreateKey(stateDir)
+		signer, err := pairings.LoadOrCreateKey(pairings.Folder(stateDir))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -47,11 +47,7 @@ func startCoupled(t *testing.T, areaOn bool, role string, answer func(line strin
 			mutate(&p)
 		}
 		f.name = net.JoinHostPort(p.Address, itoa(p.Port))
-		store, err := pairings.Open(stateDir)
-		if err == nil {
-			err = store.Add(p)
-		}
-		if err != nil {
+		if err := pairings.Open(pairings.Folder(stateDir)).Add(p); err != nil {
 			t.Fatal(err)
 		}
 		c.areaFile = area

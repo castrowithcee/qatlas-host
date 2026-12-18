@@ -1,4 +1,4 @@
-package hostservice
+package station
 
 import (
 	"cmp"
@@ -12,27 +12,27 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stationquery"
 )
 
-// controlBackupKeys shows root the backup keys this station keeps of its hosts. It reads files only, so it works with
-// the purpose area off and for a host that is gone.
-func (s *server) controlBackupKeys(c *call) (any, error) {
-	var a control.ControlBackupKeysArgs
-	if err := decodeArgs(c.args, &a); err != nil {
-		return nil, err
-	}
-	kept, err := pairings.BackupKeys(s.stateDir)
+// listBytes bounds one list, so that the answer of the host service stays below control.MaxResponseBytes.
+const listBytes = control.MaxResponseBytes - 4<<10
+
+// BackupKeys returns the backup keys this station keeps of its hosts. It only reads, so it works with the purpose area
+// off and for a host that is gone.
+func (s *Station) BackupKeys(a control.ControlBackupKeysArgs) (control.ControlBackupKeysResult, error) {
+	var none control.ControlBackupKeysResult
+	kept, err := pairings.BackupKeys(s.Hosts.Files)
 	if err != nil {
-		return nil, s.redeemInternal("the kept backup keys cannot be read", err)
+		return none, s.Internal("the kept backup keys cannot be read", err)
 	}
 	if len(kept) == 0 {
 		return control.ControlBackupKeysResult{Keys: []control.ControlBackupKey{}}, nil
 	}
 	open, err := s.backupKeyReader()
 	if err != nil {
-		return nil, s.redeemInternal("the key for the backup keys of other hosts cannot be used", err)
+		return none, s.Internal("the key for the backup keys of other hosts cannot be used", err)
 	}
 	names, err := s.coupledNames()
 	if err != nil {
-		return nil, s.redeemInternal("the list of pairings cannot be used", err)
+		return none, s.Internal("the list of pairings cannot be used", err)
 	}
 	var keys []control.ControlBackupKey
 	for _, k := range kept {
@@ -48,7 +48,7 @@ func (s *server) controlBackupKeys(c *call) (any, error) {
 	return boundBackupKeys(keys)
 }
 
-// boundBackupKeys is the answer with the first keys that fit into stationListBytes.
+// boundBackupKeys is the answer with the first keys that fit into listBytes.
 func boundBackupKeys(keys []control.ControlBackupKey) (control.ControlBackupKeysResult, error) {
 	res := control.ControlBackupKeysResult{Keys: []control.ControlBackupKey{}}
 	size := 0
@@ -57,7 +57,7 @@ func boundBackupKeys(keys []control.ControlBackupKey) (control.ControlBackupKeys
 		if err != nil {
 			return res, err
 		}
-		if size += len(raw) + 1; size > stationListBytes {
+		if size += len(raw) + 1; size > listBytes {
 			res.More = true
 			break
 		}
@@ -68,8 +68,8 @@ func boundBackupKeys(keys []control.ControlBackupKey) (control.ControlBackupKeys
 
 // backupKeyReader returns what reads a kept key, empty for one that this station cannot read, which without its own
 // key is each.
-func (s *server) backupKeyReader() (func(pairings.BackupKey) string, error) {
-	key, err := pairings.LoadEscrowKey(s.stateDir)
+func (s *Station) backupKeyReader() (func(pairings.BackupKey) string, error) {
+	key, err := pairings.LoadEscrowKey(s.Hosts.Files)
 	if errors.Is(err, fs.ErrNotExist) {
 		return func(pairings.BackupKey) string { return "" }, nil
 	}
@@ -79,7 +79,7 @@ func (s *server) backupKeyReader() (func(pairings.BackupKey) string, error) {
 	return func(k pairings.BackupKey) string {
 		plain, err := key.Open(k.Sealed, k.Target)
 		if err != nil {
-			s.log.Warn("a kept backup key cannot be read", "host", k.Host, "target", k.Target, "error", err.Error())
+			s.Hosts.Log.Warn("a kept backup key cannot be read", "host", k.Host, "target", k.Target, "error", err.Error())
 			return ""
 		}
 		return plain
@@ -87,12 +87,8 @@ func (s *server) backupKeyReader() (func(pairings.BackupKey) string, error) {
 }
 
 // coupledNames are the names of the coupled hosts by the fingerprint of their host key.
-func (s *server) coupledNames() (map[string]string, error) {
-	store, err := pairings.Open(s.stateDir)
-	if err != nil {
-		return nil, err
-	}
-	list, err := store.List()
+func (s *Station) coupledNames() (map[string]string, error) {
+	list, err := pairings.Open(s.Hosts.Files).List()
 	if err != nil {
 		return nil, err
 	}

@@ -26,22 +26,18 @@ type swapFixture struct {
 func newSwapFixture(t *testing.T, rekey func(string) (string, bool)) *swapFixture {
 	t.Helper()
 	dir := t.TempDir()
-	old, err := pairings.LoadOrCreateKey(dir)
+	old, err := pairings.LoadOrCreateKey(pairings.Folder(dir))
 	if err != nil {
 		t.Fatal(err)
 	}
 	host := pairclienttest.StartStation(t, old.PublicKey(), "office", rekey)
 	p := pairings.Pairing{Address: host.Address, Port: host.Port, HostKeyType: host.KeyType, HostKeyFingerprint: host.Fingerprint,
 		ID: "office", Role: "read", KeyFingerprint: pairings.Fingerprint(old)}
-	store, err := pairings.Open(dir)
-	if err == nil {
-		err = store.Add(p)
-	}
-	if err != nil {
+	if err := pairings.Open(pairings.Folder(dir)).Add(p); err != nil {
 		t.Fatal(err)
 	}
 	f := &swapFixture{host: host, pairing: p, old: pairings.Keys{Current: old}}
-	if f.keys, err = pairings.Rotate(dir); err != nil {
+	if f.keys, err = pairings.Rotate(pairings.Folder(dir)); err != nil {
 		t.Fatal(err)
 	}
 	return f

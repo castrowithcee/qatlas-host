@@ -148,6 +148,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"service/dumps_restore.go", "none: it opens the folder a restore left a dump in through nofollow to read the dump and writes nothing"},
 	{"service/stackimport_commit.go", "the settings file of an imported stack as its archive holds it, whose version field stacks checks"},
 	{"service/stackremove_files.go", "deletes the folder and the settings file of a removed stack and writes nothing"},
+	{"pairings/storage.go", "puts the documents of the package into the files of the host service; store.go, key.go, escrowkey.go and backupkeys.go hold their numbers"},
 	{"stationkeys/stationkeys.go", "only reads the key file of the control stations, in OpenSSH format; opening its folder is all it does"},
 	{"stacks/secretswrite.go", "secrets.env, an env file read by Docker Compose"},
 	{"uninstall/firewall.go", "removes qhost's block from after.rules and after6.rules of ufw, files in the format of ufw"},

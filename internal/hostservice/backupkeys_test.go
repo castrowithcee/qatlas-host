@@ -139,7 +139,7 @@ func (f *hostsFixture) kept(t *testing.T, host string) control.ControlBackupKeys
 func startKept(t *testing.T) (f *hostsFixture, name, key string) {
 	t.Helper()
 	f = startHosts(t, true, nil)
-	own, err := pairings.LoadOrCreateEscrowKey(f.env.stateDir)
+	own, err := pairings.LoadOrCreateEscrowKey(pairings.Folder(f.env.stateDir))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -197,7 +197,7 @@ func TestRootSeesAKeptBackupKeyThatNoLogAndNoFileHolds(t *testing.T) {
 
 func TestAKeptBackupKeyOutlivesTheSwapOfTheKeyAndThePairing(t *testing.T) {
 	f, name, key := startKept(t)
-	if _, err := pairings.Rotate(f.env.stateDir); err != nil {
+	if _, err := pairings.Rotate(pairings.Folder(f.env.stateDir)); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(f.env.stateDir, pairings.File), []byte(`{"schema":1,"pairings":[]}`), 0o600); err != nil {

@@ -5,10 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
-	"os"
-	"path/filepath"
-
-	"github.com/castrowithcee/qatlas-kit/configfile"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/keyescrow"
@@ -28,11 +24,10 @@ type escrowKeyDoc struct {
 }
 
 // LoadOrCreateEscrowKey returns the key for the backup keys of the coupled hosts and makes it on first use, never
-// over an existing file or link; a damaged file or one of another format number is refused and kept.
-func LoadOrCreateEscrowKey(stateDir string) (keyescrow.Key, error) {
-	path := filepath.Join(stateDir, EscrowKeyFile)
+// over an existing document; a damaged one or one of another format number is refused and kept.
+func LoadOrCreateEscrowKey(files Storage) (keyescrow.Key, error) {
 	for range 2 {
-		key, err := LoadEscrowKey(stateDir)
+		key, err := LoadEscrowKey(files)
 		if err == nil || !errors.Is(err, fs.ErrNotExist) {
 			return key, err
 		}
@@ -43,17 +38,17 @@ func LoadOrCreateEscrowKey(stateDir string) (keyescrow.Key, error) {
 		if err != nil {
 			return keyescrow.Key{}, err
 		}
-		if err := configfile.WriteNewPrivateFile(path, data); err != nil && !errors.Is(err, fs.ErrExist) {
+		if err := create(files, EscrowKeyFile, data); err != nil {
 			return keyescrow.Key{}, err
 		}
 	}
-	return keyescrow.Key{}, fmt.Errorf("%s cannot be created", path)
+	return keyescrow.Key{}, fmt.Errorf("%s cannot be created", files.Where(EscrowKeyFile))
 }
 
-// LoadEscrowKey reads the key of LoadOrCreateEscrowKey; a missing file is fs.ErrNotExist.
-func LoadEscrowKey(stateDir string) (keyescrow.Key, error) {
-	path := filepath.Join(stateDir, EscrowKeyFile)
-	data, err := os.ReadFile(path)
+// LoadEscrowKey reads the key of LoadOrCreateEscrowKey; a missing document is fs.ErrNotExist.
+func LoadEscrowKey(files Storage) (keyescrow.Key, error) {
+	path := files.Where(EscrowKeyFile)
+	data, err := files.Read(EscrowKeyFile)
 	if err != nil {
 		return keyescrow.Key{}, err
 	}

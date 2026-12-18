@@ -78,11 +78,7 @@ func checkKept(t *testing.T, e env, token string) {
 
 func mustOpen(t *testing.T, e env) *pairings.Store {
 	t.Helper()
-	s, err := pairings.Open(e.stateDir)
-	if err != nil {
-		t.Fatal(err)
-	}
-	return s
+	return pairings.Open(pairings.Folder(e.stateDir))
 }
 
 func TestRedeemingOffersTheKeyForTheBackupKeysAndSaysWhetherItWasTaken(t *testing.T) {
@@ -95,7 +91,7 @@ func TestRedeemingOffersTheKeyForTheBackupKeysAndSaysWhetherItWasTaken(t *testin
 		if err := e.do(control.ControlRedeemCommand, control.RedeemArgs{Token: token}, &res); err != nil || res.KeepsBackupKeys != want {
 			t.Fatalf("result = %+v, %v", res, err)
 		}
-		key, err := pairings.LoadEscrowKey(e.stateDir)
+		key, err := pairings.LoadEscrowKey(pairings.Folder(e.stateDir))
 		if err != nil {
 			t.Fatal(err)
 		}

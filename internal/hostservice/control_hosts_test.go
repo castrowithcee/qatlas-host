@@ -44,7 +44,7 @@ func startHosts(t *testing.T, areaOn bool, mutate func(*pairings.Pairing)) *host
 		if err := os.MkdirAll(stateDir, 0o700); err != nil {
 			t.Fatal(err)
 		}
-		signer, err := pairings.LoadOrCreateKey(stateDir)
+		signer, err := pairings.LoadOrCreateKey(pairings.Folder(stateDir))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -75,11 +75,7 @@ func startHosts(t *testing.T, areaOn bool, mutate func(*pairings.Pairing)) *host
 		if mutate != nil {
 			mutate(&p)
 		}
-		store, err := pairings.Open(stateDir)
-		if err == nil {
-			err = store.Add(p)
-		}
-		if err != nil {
+		if err := pairings.Open(pairings.Folder(stateDir)).Add(p); err != nil {
 			t.Fatal(err)
 		}
 		c.areaFile = f.area

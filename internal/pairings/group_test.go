@@ -13,9 +13,8 @@ func nameOf(p Pairing) string { return p.Address }
 func openWith(t *testing.T, addrs ...string) (*Store, string) {
 	t.Helper()
 	dir := t.TempDir()
-	s, err := Open(dir)
-	ok(t, err)
-	_, err = LoadOrCreateKey(dir)
+	s := Open(Folder(dir))
+	_, err := LoadOrCreateKey(Folder(dir))
 	ok(t, err)
 	for i, a := range addrs {
 		ok(t, s.Add(Pairing{Address: a, Port: 22, HostKeyFingerprint: "SHA256:" + a, ID: "id" + string(rune('a'+i))}))
@@ -40,8 +39,7 @@ func TestPairingsOfFormat2AreReadAndTakeAGroupInFormat3(t *testing.T) {
 		`"paired_at":"2030-01-02T03:04:05Z","key_fingerprint":"SHA256:k"}]}`
 	path := filepath.Join(dir, File)
 	ok(t, os.WriteFile(path, []byte(doc), 0o600))
-	s, err := Open(dir)
-	ok(t, err)
+	s := Open(Folder(dir))
 	if got := groupsOf(t, s); got != "a=" {
 		t.Fatalf("list = %s", got)
 	}
@@ -60,8 +58,7 @@ func TestAGroupIsNotAllowedBeforeFormat3(t *testing.T) {
 		doc := `{"schema":` + schema + `,"pairings":[{"address":"a","port":22,"host_key_type":"t","host_key_fingerprint":"f","id":"x","role":"read",` +
 			`"paired_at":"2030-01-02T03:04:05Z","group":"Family"}]}`
 		ok(t, os.WriteFile(filepath.Join(dir, File), []byte(doc), 0o600))
-		s, err := Open(dir)
-		ok(t, err)
+		s := Open(Folder(dir))
 		if _, err := s.List(); err == nil {
 			t.Fatalf("format %s: a group was read", schema)
 		}

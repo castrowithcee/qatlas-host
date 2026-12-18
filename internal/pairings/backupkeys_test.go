@@ -24,7 +24,7 @@ type keptFixture struct {
 func newKeptFixture(t *testing.T) keptFixture {
 	t.Helper()
 	dir := t.TempDir()
-	key, err := LoadOrCreateEscrowKey(dir)
+	key, err := LoadOrCreateEscrowKey(Folder(dir))
 	ok(t, err)
 	return keptFixture{t, dir, key}
 }
@@ -38,14 +38,14 @@ func (f keptFixture) seal(target, key string) string {
 
 func (f keptFixture) keep(host string, after time.Duration, sealed map[string]string) (map[string]time.Time, map[string]error) {
 	f.t.Helper()
-	kept, problems, err := KeepBackupKeys(f.dir, f.key, host, "SHA256:"+host, sealed, keptNow.Add(after))
+	kept, problems, err := KeepBackupKeys(Folder(f.dir), f.key, host, "SHA256:"+host, sealed, keptNow.Add(after))
 	ok(f.t, err)
 	return kept, problems
 }
 
 func (f keptFixture) count() int {
 	f.t.Helper()
-	keys, err := BackupKeys(f.dir)
+	keys, err := BackupKeys(Folder(f.dir))
 	ok(f.t, err)
 	return len(keys)
 }
@@ -126,11 +126,11 @@ func TestADamagedOrNewerFileOfTheKeptKeysIsRefusedAndKept(t *testing.T) {
 	} {
 		f := newKeptFixture(t)
 		ok(t, os.WriteFile(filepath.Join(f.dir, BackupKeysFile), []byte(c.content), 0o600))
-		_, _, err := KeepBackupKeys(f.dir, f.key, "a", "SHA256:a", map[string]string{"disk": f.seal("disk", "invented-key")}, keptNow)
+		_, _, err := KeepBackupKeys(Folder(f.dir), f.key, "a", "SHA256:a", map[string]string{"disk": f.seal("disk", "invented-key")}, keptNow)
 		if err == nil || errors.Is(err, formatnum.ErrFormat) != c.format {
 			t.Errorf("%s: %v", name, err)
 		}
-		if _, err := BackupKeys(f.dir); err == nil {
+		if _, err := BackupKeys(Folder(f.dir)); err == nil {
 			t.Errorf("%s: it was read", name)
 		}
 		if errs := CheckFormat(f.dir); (len(errs) == 1) != c.format {

@@ -46,11 +46,7 @@ func (s *Store) SetGroup(group string, hosts []string, name func(Pairing) string
 			return err
 		}
 	}
-	_, err := s.store.Update(func(d doc) (doc, error) {
-		d, err := s.upgrade(d)
-		if err != nil {
-			return d, err
-		}
+	return s.change(func(d doc, _ currentKey) (doc, error) {
 		for _, h := range hosts {
 			i := indexOfHost(d.Pairings, h, name)
 			if i < 0 {
@@ -60,7 +56,6 @@ func (s *Store) SetGroup(group string, hosts []string, name func(Pairing) string
 		}
 		return d, nil
 	})
-	return err
 }
 
 func indexOfHost(list []Pairing, host string, name func(Pairing) string) int {
@@ -79,11 +74,7 @@ func (s *Store) RenameGroup(from, to string) error {
 	if err != nil {
 		return err
 	}
-	_, err = s.store.Update(func(d doc) (doc, error) {
-		d, err := s.upgrade(d)
-		if err != nil {
-			return d, err
-		}
+	return s.change(func(d doc, _ currentKey) (doc, error) {
 		found := false
 		for _, p := range d.Pairings {
 			found = found || p.Group == from
@@ -101,5 +92,4 @@ func (s *Store) RenameGroup(from, to string) error {
 		}
 		return d, nil
 	})
-	return err
 }

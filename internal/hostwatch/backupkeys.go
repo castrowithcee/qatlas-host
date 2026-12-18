@@ -59,11 +59,11 @@ func (w *Watch) keep(p pairings.Pairing, r stationquery.Result, sealed map[strin
 	if len(sealed) == 0 {
 		return nil, nil
 	}
-	key, err := pairings.LoadEscrowKey(w.StateDir)
+	key, err := pairings.LoadEscrowKey(w.Files)
 	if err != nil {
 		return nil, err
 	}
-	kept, problems, err := pairings.KeepBackupKeys(w.StateDir, key, stationquery.Name(p), p.HostKeyFingerprint, sealed, r.CheckedAt)
+	kept, problems, err := pairings.KeepBackupKeys(w.Files, key, stationquery.Name(p), p.HostKeyFingerprint, sealed, r.CheckedAt)
 	if len(problems) > 0 {
 		var open []string
 		for _, target := range slices.Sorted(maps.Keys(problems)) {

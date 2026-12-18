@@ -36,15 +36,12 @@ func startRekey(t *testing.T, rekey func(string) (string, bool)) *rekeyFixture {
 			t.Fatal(err)
 		}
 		var err error
-		if f.old, err = pairings.LoadOrCreateKey(stateDir); err != nil {
+		if f.old, err = pairings.LoadOrCreateKey(pairings.Folder(stateDir)); err != nil {
 			t.Fatal(err)
 		}
 		f.host = pairclienttest.StartStation(t, f.old.PublicKey(), "office", rekey)
-		store, err := pairings.Open(stateDir)
-		if err == nil {
-			err = store.Add(pairings.Pairing{Address: f.host.Address, Port: f.host.Port, HostKeyType: f.host.KeyType,
-				HostKeyFingerprint: f.host.Fingerprint, ID: "office", Role: "read", PairedAt: serviceNow})
-		}
+		err = pairings.Open(pairings.Folder(stateDir)).Add(pairings.Pairing{Address: f.host.Address, Port: f.host.Port, HostKeyType: f.host.KeyType,
+			HostKeyFingerprint: f.host.Fingerprint, ID: "office", Role: "read", PairedAt: serviceNow})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -72,7 +69,7 @@ func (f *rekeyFixture) state(t *testing.T) (pairings.Pairing, pairings.Keys) {
 	if err != nil || len(list) != 1 {
 		t.Fatalf("pairings = %+v, %v", list, err)
 	}
-	keys, err := pairings.LoadKeys(f.env.stateDir)
+	keys, err := pairings.LoadKeys(pairings.Folder(f.env.stateDir))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -1,0 +1,132 @@
+package hostservice
+
+import (
+	"cmp"
+	"context"
+	"log/slog"
+	"os"
+	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/areas"
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/hostwatch"
+	"github.com/castrowithcee/qatlas-host/internal/pairings"
+	"github.com/castrowithcee/qatlas-host/internal/station"
+)
+
+// newStation is this host as a control station, with its state in the files of the state folder.
+func (s *server) newStation(cfg Config, log *slog.Logger) *station.Station {
+	areaFile := cmp.Or(cfg.areaFile, areas.FilePath)
+	areaOn := func() bool {
+		on, _, err := areas.Enabled(areaFile, areas.Control, func() bool { return false })
+		return err == nil && on
+	}
+	return &station.Station{Now: s.now, Internal: s.stationInternal, Hosts: &hostwatch.Watch{Files: pairings.Folder(cfg.StateDir), AreaOn: areaOn,
+		Log: log, KeyMu: &s.keyMu, Swapped: s.recordSwap, NewTick: cmpTicker(cfg.hostsTicker)}}
+}
+
+// stationInternal logs the cause and returns the fixed answer of an internal error.
+func (s *server) stationInternal(what string, err error) error {
+	s.log.Error(what, slog.String("error", err.Error()))
+	return control.NewError(control.CodeInternal, what+"; see the log of the host service")
+}
+
+// recordSwap records that the host of p took the current key, with the id this instance has there.
+func (s *server) recordSwap(p pairings.Pairing, start time.Time) {
+	if control.ValidStationID(p.ID) {
+		s.record(auditlog.Fields{ClientUID: uint32(os.Getuid()), Action: auditlog.OperationControlRekey, Station: p.ID}, start, "")
+	}
+}
+
+// controlHosts answers control.hosts from the results in memory, after a round when asked to refresh.
+func (s *server) controlHosts(c *call) (any, error) {
+	var a control.HostsArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.Hosts.Hosts(a.Refresh)
+}
+
+// controlRedeem couples this host to the host that made the token, as a control station. The entry of the action log
+// names the id of the station and the result, never the token.
+func (s *server) controlRedeem(c *call) (any, error) {
+	var a control.RedeemArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	tok, err := station.ReadToken(a.Token)
+	if err != nil {
+		return nil, err
+	}
+	c.station = tok.ID
+	return s.station.Redeem(context.Background(), tok)
+}
+
+// controlRekey swaps the key of this instance on every coupled host.
+func (s *server) controlRekey(c *call) (any, error) {
+	if err := decodeArgs(c.args, &struct{}{}); err != nil {
+		return nil, err
+	}
+	return s.station.Rekey()
+}
+
+// controlGroupSet puts the hosts into a group of this station, or out of any group.
+func (s *server) controlGroupSet(c *call) (any, error) {
+	var a control.GroupSetArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	if len(a.Hosts) == 0 {
+		return nil, badRequest()
+	}
+	return struct{}{}, s.station.SetGroup(a)
+}
+
+// controlGroupRename renames a group of this station.
+func (s *server) controlGroupRename(c *call) (any, error) {
+	var a control.GroupRenameArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return struct{}{}, s.station.RenameGroup(a)
+}
+
+// controlPropose submits a proposal to a coupled host. The entry of the action log names the id this host has there.
+func (s *server) controlPropose(c *call) (any, error) {
+	var a control.ControlProposeArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.Propose(a, c.atStation)
+}
+
+// controlWithdraw withdraws a proposal of this host on a coupled host.
+func (s *server) controlWithdraw(c *call) (any, error) {
+	var a control.ControlWithdrawArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.Withdraw(a, c.atStation)
+}
+
+// controlProposals lists the proposals of this host on a coupled host.
+func (s *server) controlProposals(c *call) (any, error) {
+	var a control.ControlProposalsArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.Proposals(a, c.atStation)
+}
+
+// atStation names the id of this host on a coupled host in the entry of the action log.
+func (c *call) atStation(id string) { c.station = id }
+
+// controlBackupKeys shows root the backup keys this station keeps of its hosts.
+func (s *server) controlBackupKeys(c *call) (any, error) {
+	var a control.ControlBackupKeysArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.BackupKeys(a)
+}
