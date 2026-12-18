@@ -86,3 +86,18 @@ func TestRecurringFailureNamesTheTimesAndTheCommonCause(t *testing.T) {
 		t.Fatalf("state = %q", got)
 	}
 }
+
+func TestHostChannelOfFormat11StaysReadableWithoutALook(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(channelsDoc("11")), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s, err := OpenHostSettings(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := s.Get("some")
+	if err != nil || !slices.Equal(c.Events, []string{"failed", "ready"}) || c.SenderName != "" || c.Logo {
+		t.Fatalf("some = %+v, %v", c, err)
+	}
+}
