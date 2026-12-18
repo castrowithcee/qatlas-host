@@ -20,6 +20,12 @@ test_caddy_image=registry.${domain:-}/e2e/caddy:test
 # test_postgres_image is the real PostgreSQL image in the registry of the environment (run.sh pushes it, postgres_test_path).
 test_postgres_image=registry.${domain:-}/${postgres_test_path:-}
 
+# docker_restart restarts Docker on the host and clears its start counter first: the unit allows three starts in a
+# minute, which sections that follow each other and the restarts of qhost itself exceed.
+docker_restart() {
+	docker exec "${host:-}" sh -c 'systemctl reset-failed docker && systemctl restart docker'
+}
+
 known_hosts_sum() {
 	docker exec "${host:-}" sh -c 'sha256sum /var/lib/qhost-deploy/known_hosts 2>/dev/null || echo none'
 }

@@ -255,12 +255,11 @@ hs_firewalld() {
 	hs_quit
 }
 
-# hs_firewalld_off turns the firewalld off that the image starts at boot, so that no firewall leads the host, and keeps
-# what hs_firewalld_undo puts back.
+# hs_firewalld_off checks that no firewall leads the host, as the image has firewalld off, and keeps what
+# hs_firewalld_undo puts back.
 hs_firewalld_off() {
 	fwd_save
-	hs_fwd_was=$(docker exec "$host" systemctl is-active firewalld || true)
-	docker exec "$host" systemctl disable --now firewalld >/dev/null 2>&1 || fail 'cannot stop firewalld'
+	[ "$(docker exec "$host" systemctl is-active firewalld 2>&1 || true)" != active ] || fail 'firewalld runs before the setup'
 	hs_fwd_off=yes
 }
 
@@ -270,9 +269,7 @@ hs_firewalld_undo() {
 	[ "$(docker exec "$host" systemctl is-active firewalld 2>&1 || true)" != active ] || fail 'firewalld still runs after the undo'
 	[ "$(docker exec "$host" systemctl is-enabled firewalld 2>&1 || true)" = disabled ] || fail 'firewalld starts at boot after the undo'
 	fwd_restore
-	docker exec "$host" systemctl enable firewalld >/dev/null 2>&1 || fail 'cannot let firewalld start at boot again'
-	if [ "$hs_fwd_was" = active ]; then docker exec "$host" systemctl start firewalld || fail 'cannot start firewalld again'; fi
-	docker exec "$host" systemctl restart docker || fail 'cannot restart Docker after the undo'
+	docker_restart || fail 'cannot restart Docker after the undo'
 	wait_for 'Docker to run after the undo' 60 docker exec "$host" docker info
 	hs_fwd_off=
 }
@@ -595,6 +592,11 @@ hs_recipes_diagnose() {
 	log "scenario: software: $(as_admin 'qhost software list --output table 2>&1')"
 	log "scenario: journal: $(as_admin 'sudo qhost host journal --output table 2>&1' | cut -c 1-200)"
 	log "scenario: containers: $(docker exec "$host" docker ps -a --format '{{.Names}} {{.Image}} {{.Status}}' 2>&1)"
+	log "scenario: runs: $(qd stack runs traefik)"
+	for hs_run in $(qd stack runs traefik | grep -o '[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}' | head -n 3); do
+		log "scenario: log of the run $hs_run: $(qd stack log "$hs_run" | tail -n 60)"
+	done
+	log "scenario: log of Traefik: $(docker exec "$host" docker logs --tail 40 traefik-traefik-1 2>&1)"
 	log "scenario: ufw: $(docker exec "$host" ufw status 2>&1)"
 	log "scenario: journal of the deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 40 --no-pager 2>&1)"
 }

@@ -83,7 +83,7 @@ fct_restore() {
 		systemctl disable --now $fct_unit >/dev/null 2>&1; rm -f /etc/systemd/system/$fct_unit $fct_file
 		systemctl reset-failed $fct_unit >/dev/null 2>&1; nft delete table inet qhost >/dev/null 2>&1; true"
 	fwd_restore
-	docker exec "$host" systemctl restart docker >/dev/null 2>&1 || true
+	docker_restart >/dev/null 2>&1 || true
 	fct_until 60 docker exec "$host" docker info || true
 }
 
@@ -103,7 +103,7 @@ scenario_firewalld_containers() {
 	docker exec "$host" systemctl start firewalld >/dev/null 2>&1 || fct_setup_fail 'firewalld could not be started on the simulated host'
 	fct_until 30 docker exec "$host" firewall-cmd --state || fct_setup_fail 'firewalld does not run on the simulated host'
 	# Docker sets up its rules for firewalld when it starts; at boot it starts after firewalld.
-	docker exec "$host" systemctl restart docker >/dev/null 2>&1 || fct_setup_fail 'Docker could not be restarted after firewalld'
+	docker_restart >/dev/null 2>&1 || fct_setup_fail 'Docker could not be restarted after firewalld'
 	fct_until 60 docker exec "$host" docker info || fct_setup_fail 'Docker does not run after its restart under firewalld'
 	docker run -d --name "$fct_client" --label "$label" --network "$net" "$(host_image)" sleep infinity >/dev/null ||
 		fct_setup_fail 'cannot start the client container outside the host'

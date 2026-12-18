@@ -442,6 +442,25 @@ git_host_key() {
 	docker exec "$prefix-git" cat /etc/ssh/ssh_host_ed25519_key.pub
 }
 
+# docker_start_failed ends the setup with what shows why Docker, named $1, does not run on the host.
+docker_start_failed() {
+	for unit in containerd docker; do
+		log "$unit.service: $(docker exec "$host" systemctl status --no-pager -n 0 "$unit" 2>&1 || true)"
+		log "journal of $unit.service: $(docker exec "$host" journalctl -u "$unit" -n 40 --no-pager -o short-precise 2>&1 || true)"
+	done
+	fail "timeout waiting for $1"
+}
+
+# wait_docker_boot waits for Docker, named $1, on a host that has just been started for the first time. The limit of
+# a single try ends a call that Docker accepts but never answers.
+wait_docker_boot() {
+	boot_deadline=$(($(date +%s) + 60 * ${TEST_WAIT_SCALE:-1}))
+	until timeout 10 docker exec "$host" docker info >/dev/null 2>&1; do
+		[ "$(date +%s)" -lt "$boot_deadline" ] || docker_start_failed "$1"
+		sleep 0.25
+	done
+}
+
 prepare_host() {
 	wait_for 'the host to boot' 90 host_booted
 	docker cp "$work/ctx/certs/ca.crt" "$host:$ca_dir/$prefix-ca.crt"
@@ -451,7 +470,7 @@ prepare_host() {
 	docker cp "$work/ctx/certs/ca.crt" "$host:/etc/docker/certs.d/registry.$domain/ca.crt"
 	docker exec "$host" mkdir -p "/etc/docker/certs.d/private.$domain"
 	docker cp "$work/ctx/certs/ca.crt" "$host:/etc/docker/certs.d/private.$domain/ca.crt"
-	wait_for 'the inner Docker daemon' 60 docker exec "$host" docker info
+	wait_docker_boot 'the inner Docker daemon'
 
 	wait_for 'the git host key' 30 git_host_key
 	ssh_dir=$work/ssh-admin

@@ -91,7 +91,7 @@ sm_second_host() {
 	docker exec "$host" $ca_update >/dev/null
 	docker exec "$host" mkdir -p "/etc/docker/certs.d/registry.$domain"
 	docker cp "$work/ctx/certs/ca.crt" "$host:/etc/docker/certs.d/registry.$domain/ca.crt"
-	wait_for 'the engine of the second host' 60 docker exec "$host" docker info
+	wait_docker_boot 'the engine of the second host'
 	as_admin 'curl -fsSL -o /tmp/install.sh https://github.com/castrowithcee/qatlas-host/releases/latest/download/install.sh &&
 		sudo sh /tmp/install.sh && rm -f /tmp/install.sh' >/dev/null 2>&1 || fail 'the installer failed on the second host'
 	wait_for 'the host service of the second host' 30 docker exec "$host" sh -c 'ls /run/qhost | grep -q sock'

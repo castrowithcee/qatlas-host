@@ -253,14 +253,14 @@ rt_fw_begin() {
 	rt_fwd=1
 	docker exec "$host" systemctl start firewalld >/dev/null 2>&1 || fail 'firewalld could not be started'
 	wait_for 'firewalld to run' 30 docker exec "$host" firewall-cmd --state
-	docker exec "$host" systemctl restart docker >/dev/null 2>&1 || fail 'Docker could not be restarted after firewalld'
+	docker_restart >/dev/null 2>&1 || fail 'Docker could not be restarted after firewalld'
 	wait_for 'Docker to run after firewalld' 60 docker exec "$host" docker info
 }
 rt_fw_end() {
 	[ -n "$rt_fwd" ] || return 0
 	rt_fwd=
 	fwd_restore
-	docker exec "$host" systemctl restart docker >/dev/null 2>&1 || fail 'Docker could not be restarted without firewalld'
+	docker_restart >/dev/null 2>&1 || fail 'Docker could not be restarted without firewalld'
 	wait_for 'Docker to run without firewalld' 60 docker exec "$host" docker info
 }
 

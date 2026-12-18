@@ -63,7 +63,8 @@ type fakeCopy struct {
 	// Fetch.
 	fetchGate     chan struct{}
 	fetchIn       chan struct{}
-	onStatus      func(*fakeCopy) // called with mu held
+	onStatus      func(*fakeCopy) // called with mu held, after the status is read
+	onRemoteHead  func(*fakeCopy) // called with mu held, after the remote head is read
 	onCommit      func(*fakeCopy) // called with mu held after CommitFile built a commit
 	calls         []string
 	fastForwarded int
@@ -270,18 +271,14 @@ func (f *fakeCopy) Head(context.Context) (string, error) {
 	defer f.mu.Unlock()
 	return f.head, nil
 }
-func (f *fakeCopy) RemoteHead(context.Context) (string, error) {
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	return f.base(), nil
-}
 func (f *fakeCopy) Status(context.Context) ([]gitrepo.Change, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
+	changes := slices.Clone(f.changes)
 	if f.onStatus != nil {
 		f.onStatus(f)
 	}
-	return slices.Clone(f.changes), nil
+	return changes, nil
 }
 
 // Diff answers a fixed text for a path of the status; Discard drops the entries of its paths from it.

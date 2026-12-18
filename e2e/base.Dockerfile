@@ -214,7 +214,8 @@ RUN dnf install -y dnf-automatic && dnf clean all
 
 # firewalld with its default backend nftables, installed and stopped like ufw on Debian: only the section firewalld starts
 # it, so that no other section runs behind a firewall, and puts it back stopped.
-RUN dnf install -y firewalld && dnf clean all
+# The package enables it; at boot it would race with the first start of Docker, which asks it for a zone.
+RUN dnf install -y firewalld && dnf clean all && systemctl disable firewalld
 RUN set -eu; \
 	repo=/srv/e2e-rpm; old=/var/lib/qhost-e2e/old; top=$(mktemp -d); \
 	mkdir -p "$repo" "$old"; \
