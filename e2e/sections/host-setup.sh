@@ -31,7 +31,10 @@
 # scenario_host_setup_recipes sets up the recipes of a setup file on a second simulated host without Docker and deploy
 # service: the file names Traefik, Docker and the ports 80 and 443. A file with an unknown recipe is refused and names it.
 # One confirmation installs Docker, then Traefik with the deploy service, and opens both ports with their reason. ufw is
-# on before, so that nothing waits for a login. The host goes at the end.
+# on before, so that nothing waits for a login. The same host then proves the choice of the shipped profiles: an
+# administrator with a key and a password ends the step Admin, and in its login the interface offers the base secure-base
+# and the role web host with Traefik. One confirmation hardens SSH, locks root, opens the port of SSH next to the web ports
+# and installs fail2ban. The host goes at the end.
 # Needs install: the host service, which the changes report to. It uses the helpers of the sections docker, software and
 # traefik-routes. The simulated host has an administrator of the
 # scenario, which has no password and no SSH key, so root is the only account that can start the setup.
@@ -642,11 +645,40 @@ scenario_host_setup_recipes() {
 		docker exec "$host" ufw status | grep -E "^$hs_port/tcp " | grep -qF 'e2e web' || fail "ufw does not hold the port $hs_port with its reason: $(docker exec "$host" ufw status)"
 	done
 
+	step 'shipped profiles: the base and the role Traefik are chosen in the interface of an administrator and run after one y'
+	hs_profile_pw=Hs-$(openssl rand -hex 10)
+	docker exec "$host" sh -ec "useradd -m -s /bin/bash -G sudo,qhost '$hs_name' && printf '%s:%s\\n' '$hs_name' '$hs_profile_pw' | chpasswd &&
+		install -d -m 700 -o '$hs_name' /home/$hs_name/.ssh &&
+		ssh-keygen -q -t ed25519 -N '' -C e2e-profile -f /tmp/e2e-profile-key && install -m 600 -o '$hs_name' /tmp/e2e-profile-key.pub /home/$hs_name/.ssh/authorized_keys &&
+		rm -f /tmp/e2e-profile-key /tmp/e2e-profile-key.pub" || fail 'cannot make the administrator of the profile steps'
+	packages_provide_updates || fail 'cannot refresh the local package source'
+	hs_start "su $hs_name -c \"sudo qhost setup\""
+	tui_wait "[sudo] password for $hs_name" 30
+	tui_type "$hs_profile_pw"
+	tui_send Enter
+	tui_wait 'P shipped profile' 60
+	tui_send P
+	tui_wait 'Setup from a profile of qhost' 15
+	# Base secure-base is preselected; the role steps from None to Traefik.
+	tui_send Tab Right
+	tui_send F2
+	tui_wait 'Set up the host from the profiles?' 60
+	tui_has 'What the profiles ask for:' || fail "the overview does not name the profiles: $(tui_screen)"
+	if tui_has 'Setup from a file' || tui_has 'the setup file'; then fail "the overview of a shipped profile speaks of a file: $(tui_screen)"; fi
+	tui_send y
+	tui_wait 'Done: ' 420
+	tui_send Enter
+	hs_quit
+	docker exec "$host" test -e /etc/ssh/sshd_config.d/00-qhost-hardening.conf || fail 'the base did not harden SSH'
+	docker exec "$host" passwd -S root | grep -q '^root L' || fail 'the base did not lock the password of root'
+	docker exec "$host" ufw status | grep -E '^22/tcp ' | grep -qF 'SSH' || fail "ufw does not hold the port 22 with its reason: $(docker exec "$host" ufw status)"
+	[ "$(docker exec "$host" systemctl is-active fail2ban)" = active ] || fail 'fail2ban does not run after the base'
+
 	step 'setup file with recipes: the second host goes'
 	trap - EXIT
 	docker rm -f -v "$host" >/dev/null
 	docker volume rm "$host-docker" "$host-containerd" >/dev/null
 	host=$hs_main_host
 	unset tui_user hs_rows
-	log 'scenario: a setup file installed Docker and Traefik with the deploy service and opened the ports 80 and 443'
+	log 'scenario: a setup file installed Docker and Traefik with the deploy service and opened the ports 80 and 443, and the shipped base and role Traefik hardened SSH, opened the port 22 and installed fail2ban'
 }
