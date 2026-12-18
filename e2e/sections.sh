@@ -139,6 +139,7 @@ source-local   scenario_source_files
 source-local   scenario_source_git_root_only
 source-git     scenario_source_remote
 source-git     scenario_source_move
+source-git     scenario_source_move_several
 source-git     scenario_source_follow
 source-git     scenario_source_merge
 source-git     scenario_tui_move
@@ -154,6 +155,7 @@ first-setup    scenario_tui_check
 selfupdate     scenario_selfupdate
 control        scenario_control_pairing
 uninstall      scenario_uninstall
+old-release    scenario_old_vault
 old-release    scenario_old_update
 old-release    scenario_old_reboot
 '
@@ -212,6 +214,7 @@ install
 packages
 firewalld
 firewalld-containers
+host-setup
 software
 epel
 tailscale

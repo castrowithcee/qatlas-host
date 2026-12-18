@@ -1,0 +1,40 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
+  Stacks Runs(Containers)Proposals | Credentials Maintenance window +3›         
+────────────────────────────────────────────────────────────────────────────────
+                                                              [ x tick movable ]
+  Target source: /srv/stacks-example                                            
+      FOLDER                 ENGINE  RUNNING  STATE                             
+      ──────────────────────────────────────────────────────────────────────────
+> [ ] /srv/demo-foreign      system        1  movable                           
+  [ ] -                      system        1  not possible: the containers carr…
+  [ ] /srv/old-shop-example  system        1  movable, downtime                 
+  [ ] /srv/tidy-app-example  system        0  other-filesystem: different file …
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+enter preview  / search  esc back  space tick  q quit  ? help  k actions        

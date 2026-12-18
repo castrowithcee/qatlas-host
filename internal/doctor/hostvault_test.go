@@ -48,6 +48,15 @@ func TestCredentialsWithoutAVaultAreAnInfoAndAnOpenVaultIsOk(t *testing.T) {
 	f.want("host-vault", kit.SeverityOK)
 }
 
+func TestAnOpenMoveToTheHybridKeyIsAnInfoWithTheRenewalAsNextStep(t *testing.T) {
+	f := newFixture(t)
+	a := f.asAdmin()
+	a.vault(control.VaultStatusResult{State: control.VaultOpen, RenewKeys: true})
+	if got := f.want("host-vault.renew-keys", kit.SeverityInfo); !strings.Contains(got.NextStep, "sudo qhost vault renew-keys") {
+		t.Errorf("finding %+v", got)
+	}
+}
+
 func TestMachineKeyFolderAndFileMustBeRootsAlone(t *testing.T) {
 	f := newFixture(t)
 	f.dir("/var/lib/qhost-host", 0o700)

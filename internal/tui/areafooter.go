@@ -21,12 +21,14 @@ func (m *Model) listAreaFooter(common, nav []kittui.Hint) []kittui.Hint {
 	switch {
 	case m.area == areaSoftware:
 		return m.softwareFooter(common, nav)
+	case m.admShown():
+		return m.listFooter(m.adm.list, len(m.adm.rows), textKeyMultiPreview, append([]kittui.Hint{back}, append(m.multiHints(), common...)...), nav)
 	case m.area == areaContainers && m.ctv.open:
 		return append(append(append([]kittui.Hint{back, containerLogsHint()},
 			append(append(append(containerActionHints(), m.adoptHints()...), m.stackDetailHints()...), m.statsHints()...)...), common...), scrollHints()...)
 	case m.area == areaContainers:
 		if len(m.ctRows) > 0 {
-			common = append(append([]kittui.Hint{containerLogsHint()}, append(append(containerActionHints(), m.adoptHints()...), m.stackDetailHints()...)...), common...)
+			common = append(append([]kittui.Hint{containerLogsHint()}, append(append(containerActionHints(), m.adoptHints()...), m.stackDetailHints()...)...), append(m.multiOpenHints(), common...)...)
 		}
 		return m.listFooter(m.ctList, len(m.ctRows), textKeyDetails, common, nav)
 	case m.pv.open:

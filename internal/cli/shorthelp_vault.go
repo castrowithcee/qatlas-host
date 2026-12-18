@@ -4,7 +4,7 @@ package cli
 var vaultShortHelp = map[string]string{
 	"vault": `The vault encrypts the credentials of the host service, such as the secret parts of the channels of the host.
 
-- status shows whether it is set up, open or locked; setup creates it, unlock opens a locked one, strict chooses how it opens after a restart, passphrase and recovery change the keys.
+- status shows whether it is set up, open or locked; setup creates it, unlock opens a locked one, strict chooses how it opens after a restart, passphrase, recovery and renew-keys change the keys.
 - The passphrase and the recovery key are asked for at the terminal, never as an argument; without a terminal the commands refuse.
 - status needs no sudo for an administrator in the group qhost; the rest needs sudo. See 'qhost help host-vault'.
 
@@ -57,4 +57,13 @@ Example:
 
 Example:
   sudo qhost vault recovery`,
+
+	"vault renew-keys": `renew-keys replaces the recovery key and the machine key of a vault that still holds an X25519 key.
+
+- It asks for the passphrase at the terminal and shows the new recovery key once; keep it where the server does not hold it.
+- Unless the vault is strict, it also stores a new machine key. The old keys stop working at once.
+- status shows renew_keys while it is due.
+
+Example:
+  sudo qhost vault renew-keys`,
 }

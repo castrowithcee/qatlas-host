@@ -50,8 +50,7 @@ func (m *Model) reloadPlain() tea.Cmd {
 func (m *Model) listTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	switch {
 	case m.area == areaContainers && !m.ctv.open:
-		open, handled := m.ctUpdate(msg)
-		return m.openContainer(open), handled
+		return m.ctKey(msg)
 	case m.area == areaRuns:
 		open, handled := m.runsList.Update(msg)
 		return m.openLog(open), handled

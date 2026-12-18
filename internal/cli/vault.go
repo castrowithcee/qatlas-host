@@ -52,9 +52,15 @@ func newVaultCommand(program *cobracli.Program, state *notRunning, secrets *reda
 			"sudo for an administrator in the group qhost; every other command needs sudo. See 'qhost help host-vault'.",
 	}
 	group.AddCommand(newVaultStatus(program, state), newVaultSetup(program, state, secrets), newVaultUnlock(program, state, secrets),
-		newVaultStrict(program, state, secrets), newVaultPassphrase(program, state, secrets), newVaultRecovery(program, state, secrets))
+		newVaultStrict(program, state, secrets), newVaultPassphrase(program, state, secrets), newVaultRecovery(program, state, secrets),
+		newVaultRenewKeys(program, state, secrets))
 	return group
 }
+
+const (
+	vaultRenewCommand = "sudo qhost vault renew-keys"
+	vaultRenewNotice  = "a key of the vault is still an X25519 key; renew the keys with '" + vaultRenewCommand + "'"
+)
 
 func newVaultStatus(program *cobracli.Program, state *notRunning) *cobra.Command {
 	return &cobra.Command{
@@ -62,7 +68,9 @@ func newVaultStatus(program *cobracli.Program, state *notRunning) *cobra.Command
 		Short: "Show whether the vault is set up, open or locked",
 		Long: "status shows the state of the vault: none (no vault; the credentials lie unencrypted, readable by the host service\n" +
 			"only), locked or open. A locked vault shows why: strict (only a person opens it), no-machine-key, wrong-machine-key\n" +
-			"or failed (the log of the host service tells why). plain counts the credentials that lie unencrypted.",
+			"or failed (the log of the host service tells why). plain counts the credentials that lie unencrypted. renew_keys is\n" +
+			"true while the move of the vault to the hybrid key is open, because a key still is an X25519 key; the next step\n" +
+			"then is '" + vaultRenewCommand + "'.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := routeNotify(c, ""); err != nil {
@@ -76,9 +84,12 @@ func newVaultStatus(program *cobracli.Program, state *notRunning) *cobra.Command
 			if res.Reason != "" {
 				fields = append(fields, output.Field{Name: "reason", Value: res.Reason})
 			}
-			fields = append(fields, output.Field{Name: "plain", Value: res.Plain})
+			fields = append(fields, output.Field{Name: "plain", Value: res.Plain}, output.Field{Name: "renew_keys", Value: res.RenewKeys})
 			if res.State == control.VaultNone && res.Plain > 0 {
 				fields = append(fields, output.Field{Name: "notice", Value: "credentials without a vault"})
+			}
+			if res.RenewKeys {
+				fields = append(fields, output.Field{Name: "next_step", Value: vaultRenewNotice})
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
 		},

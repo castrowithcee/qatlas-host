@@ -89,6 +89,9 @@ func (m *Model) adoptTargetForm(src foreignSource, targets []control.SourceStatu
 
 // submitAdoptTarget goes on as before for a source of its own, else asks for the preview of the move.
 func (m *Model) submitAdoptTarget(v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	if m.set.form != nil && m.set.form.kind == formAdoptMulti {
+		return m.submitAdoptMulti(v)
+	}
 	flow := m.set.move
 	target := string(v["target"].Choice)
 	if flow == nil || target == "" {
@@ -276,4 +279,31 @@ func (m *Model) moveDone(res moveOutcome, done func(string, ...string)) []tea.Cm
 	}
 	m.tell(textTitleMove, text, details)
 	return cmds
+}
+
+// moveResult is an answer of the preview or the run of a move, of one project or of several: it takes the place of the
+// form or the flow it belongs to, and says whether applying the setting ends there.
+type moveResult interface {
+	applyMove(m *Model, done func(string, ...string)) (cmds []tea.Cmd, stop bool)
+}
+
+func (r movePreviewed) applyMove(m *Model, _ func(string, ...string)) ([]tea.Cmd, bool) {
+	m.set.form = nil
+	m.showMovePreview(r.flow)
+	return nil, true
+}
+
+func (r moveOutcome) applyMove(m *Model, done func(string, ...string)) ([]tea.Cmd, bool) {
+	m.set.move = nil
+	return m.moveDone(r, done), false
+}
+
+func (r multiPreviewed) applyMove(m *Model, _ func(string, ...string)) ([]tea.Cmd, bool) {
+	m.set.form = nil
+	m.openMulti(r)
+	return nil, true
+}
+
+func (r multiMoved) applyMove(m *Model, done func(string, ...string)) ([]tea.Cmd, bool) {
+	return m.multiDone(r, done), false
 }

@@ -71,7 +71,8 @@ func Open(stateDir string, onSecret func(...string), workFactor int) (*Store, er
 	v, err := vault.New(vault.Options{
 		Dir: filepath.Join(stateDir, Dir),
 		Files: vault.Files{Key: "key.passphrase", RecoveryKey: "key.recovery", MachineKey: machineKeyFile,
-			Recipient: "recipient", Document: "document", Pending: "pending"},
+			Bridge: "key.bridge", PreviousKey: "key.previous", Recipient: "recipient", Document: "document",
+			Pending: "pending"},
 		Schemas:    []int{schema},
 		WorkFactor: workFactor,
 	})
@@ -298,6 +299,11 @@ func (s *Store) Status() (control.VaultStatusResult, error) {
 	default:
 		res.State, res.Reason = control.VaultLocked, s.reason
 	}
+	kit, err := s.v.Status()
+	if err != nil {
+		return control.VaultStatusResult{}, err
+	}
+	res.RenewKeys = kit.Bridge
 	res.Strict, err = s.strict()
 	return res, err
 }

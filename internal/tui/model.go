@@ -176,6 +176,7 @@ type Model struct {
 	ct      containerState
 	cw      changeWaits
 	ctv     containerView
+	adm     adoptMulti
 	ctList  *kittui.List
 	ctTones map[string]kittui.TextStyle
 	ctRows  map[kittui.ItemID]ctRef
@@ -619,7 +620,7 @@ func (m *Model) input() kittui.InputFocus {
 		case m.ctv.open:
 			return kittui.InputNavigation
 		}
-		return m.ctList.Input()
+		return m.ctInput()
 	case areaRuns:
 		if m.log.open {
 			return m.log.view.Input()
@@ -738,7 +739,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actProfileSource, actProfileSourceRemove, actProfileTake, actHostReboot, actACL, actPair, actStationRekey, actCtlUpdates, actCtlRecipe, actCtlService, actCtlWithdraw, actCtlGroup, actCtlGroupRename, actCtlShowKeys, actBackupKeepKeys,
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actProfileSource, actProfileSourceRemove, actProfileTake, actHostReboot, actACL, actPair, actStationRekey, actCtlUpdates, actCtlRecipe, actCtlService, actCtlWithdraw, actCtlGroup, actCtlGroupRename, actCtlShowKeys, actBackupKeepKeys,
 			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupSnapshots, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actUnban, actShowBans, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt, actSkip, actFsFile, actVPNJoin, actVPNAccept, actVPNMemberRemove, actVPNDevice, actVPNTakeOver, actSSHVPN, actVPNMove, actVPNImport, actVPNDNS, actBackupBrowse, actBackupRestore, actBackupRestoreStack, actBackupExport, actBackupImport:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
@@ -780,11 +781,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 				}
 				return m.enter(m.detailOrigin())
 			case areaContainers:
-				if m.ctv.open {
-					m.ctv = containerView{gen: m.ctv.gen}
-					return nil
-				}
-				m.back(m.ctList, msg)
+				m.ctBack(msg)
 				return nil
 			case areaRuns:
 				switch {
@@ -845,9 +842,9 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		m.topEdge(handled, msg)
 		return cmd
 	case m.area == areaContainers && !m.ctv.open:
-		open, handled := m.ctUpdate(msg)
+		cmd, handled := m.ctKey(msg)
 		m.topEdge(handled, msg)
-		return m.openContainer(open)
+		return cmd
 	case m.area == areaRuns && m.log.open:
 		m.log.view.Update(msg)
 	case m.area == areaRuns:
@@ -1214,9 +1211,7 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 		spec.Position = m.settingsPosition()
 		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
 	case m.area == areaContainers:
-		if !m.ctv.open {
-			spec.Position = m.ctList.Position()
-		}
+		spec.Position = m.ctPosition()
 		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
 	case m.area == areaProposals:
 		if !m.pv.open {

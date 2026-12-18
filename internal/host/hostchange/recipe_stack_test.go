@@ -162,10 +162,13 @@ func newStackWorld(t *testing.T) (*recipeWorld, *fakeStacks) {
 		t.Fatal(err)
 	}
 	w.runner.Registry = r
-	oldRoot, oldSvc, oldDocker := recipe.StackRoot, stackService, dockerInstalled
+	oldRoot, oldSvc, oldDocker, oldNets := recipe.StackRoot, stackService, dockerInstalled, listDockerNetworks
+	listDockerNetworks = func(context.Context) ([]dockerNetwork, error) { return nil, nil }
 	f := &fakeStacks{root: filepath.Join(w.root, "srv", "stacks"), committed: map[string]string{}, secrets: map[string]string{}}
 	recipe.StackRoot, stackService, currentFake, dockerInstalled = f.root, f, f, func() bool { return true }
-	t.Cleanup(func() { recipe.StackRoot, stackService, currentFake, dockerInstalled = oldRoot, oldSvc, nil, oldDocker })
+	t.Cleanup(func() {
+		recipe.StackRoot, stackService, currentFake, dockerInstalled, listDockerNetworks = oldRoot, oldSvc, nil, oldDocker, oldNets
+	})
 	return w, f
 }
 

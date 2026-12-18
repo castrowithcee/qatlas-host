@@ -120,6 +120,9 @@ func (m *Model) groupOf(name, engine string) (control.ContainerGroup, bool) {
 // markedGroup is the group the Containers area points at: the group of the open detail or of the marked
 // container, or the marked group row.
 func (m *Model) markedGroup() (control.ContainerGroup, bool) {
+	if m.admShown() {
+		return control.ContainerGroup{}, false
+	}
 	if m.ctv.open {
 		return m.groupOf(m.ctv.name, m.ctv.engine)
 	}

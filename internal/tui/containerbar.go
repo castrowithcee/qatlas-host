@@ -9,6 +9,9 @@ import (
 // containerBarActions are the actions of the Containers list and detail that the marked or open container
 // allows now, in the order of their weight. A group row has none but taking over a foreign project.
 func (m *Model) containerBarActions() []kittui.BarAction {
+	if m.admShown() {
+		return m.multiBarActions()
+	}
 	var bar []kittui.BarAction
 	if state, ok := m.containerState(); ok {
 		bar = append(bar, kittui.BarAction{Action: actContainerLogs, Label: textKeyLog})

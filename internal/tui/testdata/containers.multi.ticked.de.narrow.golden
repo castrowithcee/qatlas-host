@@ -1,0 +1,40 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
+────────────────────────────────────────────────────────────────────────────────
+                          [ Z markierte verschieben ] [ x bewegliche markieren ]
+  Zielquelle: /srv/stacks-example                                               
+      ORDNER                 ENGINE  LAUFEND  ZUSTAND                           
+      ──────────────────────────────────────────────────────────────────────────
+> [x] /srv/demo-foreign      system        1  beweglich                         
+  [ ] -                      system        1  nicht möglich: die Container trag…
+  [x] /srv/old-shop-example  system        1  beweglich, Ausfallzeit            
+  [ ] /srv/tidy-app-example  system        0  other-filesystem: different file …
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+enter Vorschau  / Suchen  esc Zurück  space markieren  ? Hilfe  k Aktionen      
