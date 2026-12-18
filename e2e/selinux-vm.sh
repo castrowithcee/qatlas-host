@@ -457,7 +457,7 @@ check_firewall_enable() {
 	id=$(ssh_change firewall.enable)
 	# The start of a login is known to the second.
 	sleep 2
-	out=$(vm "qhost host confirm $id 2>&1") || fail "a new login cannot confirm the firewall: $out"
+	out=$(vm_confirm "$id") || fail "a new login cannot confirm the firewall: $out"
 	[ "$(vm 'systemctl is-active firewalld; systemctl is-enabled firewalld' | tr '\n' ' ')" = 'active enabled ' ] || fail 'firewalld does not run or does not start at boot'
 	log 'firewalld is on with SSH open, confirmed from a new login'
 }
