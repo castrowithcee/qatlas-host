@@ -409,13 +409,6 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 	if err != nil {
 		return res, err
 	}
-	changes, err := b.Copy.Status(ctx)
-	if err != nil {
-		return res, err
-	}
-	// A list that cannot be read here is read again below, where its error counts.
-	list, _ := stacks.Load(b.Dir)
-	local := classify(changes, list)
 
 	var note string
 	var ffErr error
@@ -434,10 +427,17 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 	}
 	res.Head, res.RemoteHead = head, remote
 
-	list, err = stacks.Load(b.Dir)
+	// The status is read after the list: a stack whose files are just being written, not committed yet, must show
+	// its local changes, or it would start from a folder no commit holds.
+	list, err := stacks.Load(b.Dir)
 	if err != nil {
 		return res, fmt.Errorf("read stacks: %w", err)
 	}
+	changes, err := b.Copy.Status(ctx)
+	if err != nil {
+		return res, err
+	}
+	local := classify(changes, list)
 	snap, err := e.snapshot()
 	if err != nil {
 		return res, err
@@ -798,11 +798,11 @@ func (e *Engine) Trigger(ctx context.Context, name string) (RunInfo, error) {
 // runnable reads the stack from the working copy and refuses it as Trigger does. It returns the stack and the
 // working copy's HEAD. The caller holds the working-copy lock.
 func (e *Engine) runnable(ctx context.Context, b Binding, name string) (stacks.Stack, string, error) {
+	list, loadErr := stacks.Load(b.Dir) // before the status, as in poll
 	changes, err := b.Copy.Status(ctx)
 	if err != nil {
 		return stacks.Stack{}, "", err
 	}
-	list, loadErr := stacks.Load(b.Dir)
 	if local := classify(changes, list); len(local[folderOf(list, name)]) > 0 {
 		return stacks.Stack{}, "", fmt.Errorf("%w: %s", ErrLocalChanges, e.localDetail(local[folderOf(list, name)]))
 	}
@@ -1097,16 +1097,16 @@ func (e *Engine) WithStack(ctx context.Context, name, label string,
 			return err
 		}
 		defer e.lock.Unlock()
+		list, loadErr := stacks.Load(b.Dir) // before the status, as in poll
 		changes, err := b.Copy.Status(ctx)
 		if err != nil {
 			return err
 		}
-		list, err := stacks.Load(b.Dir)
 		if local := classify(changes, list); len(local[folderOf(list, name)]) > 0 {
 			return fmt.Errorf("%w: %s", ErrLocalChanges, e.localDetail(local[folderOf(list, name)]))
 		}
-		if err != nil {
-			return fmt.Errorf("read stacks: %w", err)
+		if loadErr != nil {
+			return fmt.Errorf("read stacks: %w", loadErr)
 		}
 		i := slices.IndexFunc(list, func(s stacks.Stack) bool { return s.Name == name })
 		switch {

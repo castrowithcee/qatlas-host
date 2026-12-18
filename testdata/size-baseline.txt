@@ -292,8 +292,8 @@ file internal/compose/datadirs.go 518
 file internal/control/control.go 2073
 file internal/credentials/credentials.go 581
 file internal/diagnose/diagnose.go 623
-file internal/engine/engine.go 1151
-file internal/engine/engine_test.go 1321
+file internal/engine/engine.go 1143
+file internal/engine/engine_test.go 1318
 file internal/gitrepo/remote.go 650
 file internal/host/hostchange/filemove.go 534
 file internal/host/hostchange/filetree.go 952
@@ -365,7 +365,7 @@ len internal/datadir/datadir.go:createOne 69
 len internal/deploysetup/hook.go:Host.PlanHook 98
 len internal/deploysetup/hook_test.go:TestHookSetupCreatesEverythingAndRepeatsWithoutChange 62
 len internal/deploysetup/instance.go:Host.PlanInstance 90
-len internal/engine/engine.go:Engine.poll 209
+len internal/engine/engine.go:Engine.poll 201
 len internal/engine/repair_test.go:TestRepairIsRefusedWhereItMustNotRun 62
 len internal/engine/return.go:Engine.Return 64
 len internal/engine/return_test.go:TestReturnRefusalsChangeNothing 82

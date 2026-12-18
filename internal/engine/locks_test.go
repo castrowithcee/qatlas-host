@@ -91,8 +91,8 @@ func TestParallelFetchDoesNotMoveTheFastForward(t *testing.T) {
 	r.copy.set(func(f *fakeCopy) {
 		f.remote = commit(2)
 		f.folders[[2]string{commit(1), commit(2)}] = []string{"web"}
-		f.onStatus = func(f *fakeCopy) {
-			f.remote, f.onStatus = commit(3), nil
+		f.onRemoteHead = func(f *fakeCopy) {
+			f.remote, f.onRemoteHead = commit(3), nil
 		}
 	})
 	res := r.poll()
@@ -163,4 +163,14 @@ func TestCommandsAnswerBusyWhileAnUpdateCommits(t *testing.T) {
 	if st := r.stack("web"); st.Deployed != commit(2001) {
 		t.Fatalf("web = %+v", st)
 	}
+}
+
+func (f *fakeCopy) RemoteHead(context.Context) (string, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	remote := f.base()
+	if f.onRemoteHead != nil {
+		f.onRemoteHead(f)
+	}
+	return remote, nil
 }

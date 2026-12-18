@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 func dirtyWeb(r *rig) {
@@ -124,5 +125,42 @@ func TestFilesOutsideTheStacksAreCommittedAndHoldNothing(t *testing.T) {
 	}
 	if len(r.dep.got()) != before {
 		t.Fatalf("a run started: %v", r.dep.got())
+	}
+}
+
+// A stack whose files are written while the engine reads the working copy is in no commit yet, so it must not run.
+func TestStackWrittenWhileTheStatusIsReadDoesNotRun(t *testing.T) {
+	for name, read := range map[string]func(r *rig){
+		"poll":    func(r *rig) { r.poll() },
+		"trigger": func(r *rig) { _, _ = r.eng.Trigger(context.Background(), "proxy") },
+		"stack work": func(r *rig) {
+			err := r.eng.WithStack(context.Background(), "proxy", "backup", func(context.Context, stacks.Stack, string) error {
+				r.t.Error("the work began")
+				return nil
+			})
+			if err == nil {
+				r.t.Error("the work was not refused")
+			}
+		},
+		"update": func(r *rig) {
+			_, _ = r.eng.Update(context.Background(), "proxy", []VersionStep{step("1.0.0", "1.1.0")})
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			r := newRig(t, "web")
+			r.deployAll()
+			r.copy.set(func(f *fakeCopy) {
+				f.onStatus = func(f *fakeCopy) {
+					writeStack(t, r.wc, "proxy")
+					f.changes = []gitrepo.Change{{Code: "??", Path: "proxy/compose.yaml"}, {Code: "??", Path: "proxy/.env"}}
+					f.onStatus = nil
+				}
+			})
+			read(r)
+			r.eng.Wait()
+			if got := r.dep.got(); len(got) != 0 {
+				t.Fatalf("runs of files no commit holds: %v", got)
+			}
+		})
 	}
 }
