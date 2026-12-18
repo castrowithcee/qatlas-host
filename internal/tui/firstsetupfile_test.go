@@ -247,3 +247,48 @@ func TestSetupFileRefusedLaterInTheChainReadsTheHostAgain(t *testing.T) {
 	}
 	lacks(t, "page", flat(m.render()), "Automatic security updates: switched on")
 }
+
+func TestSetupFromAShippedProfileIsOfferedOnlyOnceAnAdministratorExists(t *testing.T) {
+	m, _ := setupModel(t, i18n.English, wideWidth, 80, 0, &fakeSetup{st: freshHost()})
+	send(m, "P")
+	if m.set.form != nil || m.fsProfileKey() {
+		t.Fatalf("a profile is offered without an administrator:\n%s", m.render())
+	}
+	m, _ = setupModel(t, i18n.English, wideWidth, 80, 1001, &fakeSetup{st: openBasics(securedHost(22))})
+	lacks(t, "page", flat(m.render()), "P shipped profile")
+}
+
+func TestSetupFromAShippedProfileShowsItsOwnOverviewAndRunsAfterOneConfirmation(t *testing.T) {
+	h := &fakeSetup{st: openBasics(securedHost(22)), login: 22}
+	m, f := setupModel(t, i18n.English, wideWidth, 80, 1001, h)
+	send(m, "P")
+	if m.set.form == nil || m.set.form.kind != formFsProfile {
+		t.Fatalf("no form for the profiles:\n%s", m.render())
+	}
+	lacks(t, "form", flat(m.render()), "Setup from a profile of qhost", "Base", "Role")
+	m.submitFsProfile(m.set.form, map[kittui.FieldID]kittui.FormValue{
+		fieldFsBase: {Choice: "secure-base"}, fieldFsRole: {Choice: "web-host-traefik"}})
+	screen := flat(m.render())
+	lacks(t, "overview", screen, "Setup from a profile of qhost", "Set up the host from the profiles?", "What the profiles ask for:",
+		"- firewall: runs", "- recipes: runs", "Turn on the firewall")
+	fsHasNot(t, "overview", screen, "the setup file", "the file", "Setup from a file", "Give the file")
+	// The firewall waits for a confirmation from a new login: the page says to choose the profiles again.
+	h.st.UFW, h.st.FirewallTrial = true, "demo-trial"
+	send(m, "y")
+	if got := applyActions(f); len(got) == 0 || got[len(got)-1] != "firewall.enable" {
+		t.Fatalf("ran %q", got)
+	}
+	send(m, "esc")
+	screen = flat(m.render())
+	lacks(t, "page", screen, "choose the base and the role again with P")
+	fsHasNot(t, "page", screen, "paste the file", "--file")
+}
+
+func TestSetupFromAShippedProfileNeedsABaseOrARole(t *testing.T) {
+	m, f := setupModel(t, i18n.English, wideWidth, 80, 1001, &fakeSetup{st: openBasics(securedHost(22)), login: 22})
+	send(m, "P")
+	m.submitFsProfile(m.set.form, map[kittui.FieldID]kittui.FormValue{fieldFsBase: {Choice: choiceNone}, fieldFsRole: {Choice: choiceNone}})
+	if m.set.form == nil || m.modal != nil || len(f.reqs) != 0 {
+		t.Fatalf("an empty choice went on:\n%s", m.render())
+	}
+}

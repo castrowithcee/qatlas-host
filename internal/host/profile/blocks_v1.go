@@ -106,6 +106,10 @@ func (firewallBlock) Validate(n *yaml.Node, _ Options) []string {
 	if !ok {
 		return append(probs, "ports is missing")
 	}
+	// An empty list is valid here: the firewall is on and nothing more is open.
+	if p.Kind == yaml.SequenceNode && len(p.Content) == 0 {
+		return probs
+	}
 	items, lp := list(p, "ports", maxPorts)
 	probs = append(probs, lp...)
 	for i, it := range items {
