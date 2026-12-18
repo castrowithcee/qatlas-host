@@ -200,6 +200,7 @@ func planBackupRestoreFiles(args []string, _ []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
+	note += originNote(items)
 	return Plan{
 		Sentence: fmt.Sprintf("Restore %s from the snapshot %s of the backup target %s at %s %s. The %s first restores them into the private folder %s "+
 			"and reads them again against the repository; only when all of them are there and intact are they copied over what exists, "+
@@ -207,6 +208,8 @@ func planBackupRestoreFiles(args []string, _ []byte) (Plan, error) {
 			strings.Join(paths, ", "), snapshot, name, t.Repository(), place, t.Program(), RestoreStage, note),
 		Commands:      restoreFilesCommands(name, t, snapshot, items, guard),
 		NotReversible: "the files that are overwritten are not kept",
+		// The parts held back from another server are named as the step runs, so the output is shown.
+		Live: len(originPaths(items)) > 0,
 		Capture: func(context.Context) (json.RawMessage, error) {
 			if err := requireListedTarget(name); err != nil {
 				return nil, err
@@ -240,6 +243,7 @@ func restoreFilesCommands(name string, t backuptarget.Target, snapshot string, i
 	for i, it := range items {
 		paths[i] = it.Path
 	}
+	paths = originExtract(paths, items)
 	extract := Command{Argv: backuptarget.UnitArgv(name, t, "restore", func(r backuptarget.Repo) []string { return r.Extract(snapshot, RestoreStage, paths...) })}
 	return stagedRestore(extract, items, guardDropIn)
 }
@@ -256,6 +260,7 @@ func stagedRestore(extract Command, items []restoreItem, guardDropIn bool) []Com
 		// The tools report success for a path that is not in the snapshot, so each one is looked for.
 		cmds = append(cmds, Command{Argv: []string{"find", path.Join(RestoreStage, it.Path), "-maxdepth", "0"}})
 	}
+	cmds = append(cmds, originSteps(items)...)
 	if guardDropIn {
 		// Decided just before the copy: without the key file the extracted drop-in is dropped from the private folder.
 		cmds = append(cmds, Command{Argv: []string{"sh", "-c", `[ -e "$1" ] || rm -f -- "$2"`, "sh", vaultKeyPath, RestoreStage + VaultDropIn}})

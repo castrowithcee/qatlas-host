@@ -797,6 +797,11 @@ bd_dump=/var/lib/qhost-deploy/dumps/$bd_stack/db.sql
 bd_dropin=/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf
 # bd_marker is a file of /etc the scenario deletes and restores from the snapshot.
 bd_marker=/etc/e2e-restore-marker
+# bd_locked is a part of /etc that never comes back to its old place from another server, bd_keep a file next to it. Both
+# come back from a snapshot of this server; another server is proved in backup-archive, because a changed machine-id here
+# would also lock the encrypted key of the target. /etc/default stands for /etc, whose hosts and hostname are mounts here.
+bd_locked=/etc/default/grub
+bd_keep=/etc/default/e2e-origin-keep
 
 # bd_container prints the id and the start time of the running containers of the stack.
 bd_container() {
@@ -852,6 +857,8 @@ EOF
 	bd_before=$(bd_container)
 	docker exec "$host" sh -ec "printf 'restore me\n' >$bd_marker && chown 0:0 $bd_marker && chmod 0640 $bd_marker" || fail "cannot write $bd_marker"
 	bd_marker_state=$(docker exec "$host" stat -c '%a %u:%g' "$bd_marker")
+	docker exec "$host" test ! -e "$bd_locked" || fail "the simulated host has $bd_locked already"
+	docker exec "$host" sh -ec "mkdir -p /etc/default && printf 'locked\n' >$bd_locked && printf 'keep\n' >$bd_keep" || fail "cannot write $bd_locked"
 
 	step 'a run of the regular backup ends well and shows the stack as dumped, and the container ran on throughout'
 	br_run ok 300
@@ -878,6 +885,18 @@ EOF
 	docker exec "$host" test ! -e /var/lib/qhost-host/restore || fail 'the private folder of the restore is still there'
 	as_admin 'sudo qhost --output json host journal 2>/dev/null' | jq -e --arg p "$bd_marker" '[.. | objects | select(.action? == "backup.restore-files" and .result? == "applied" and (.sentence | contains($p)))] | length > 0' >/dev/null ||
 		fail 'the restore is not in the journal with its path'
+
+	step 'a locked part of /etc comes back to its old place from a snapshot of this server, also when it is named by itself'
+	docker exec "$host" rm -f "$bd_locked"
+	out=$(as_admin "sudo qhost backup restore e2e-regular $snapshot $bd_locked --confirm 2>&1") || fail "the restore of $bd_locked from this server failed: $out"
+	[ "$(docker exec "$host" cat "$bd_locked")" = locked ] || fail "$bd_locked is not back after the restore from this server"
+
+	step 'a folder of /etc that holds a locked part comes back whole from a snapshot of this server'
+	docker exec "$host" rm -f "$bd_locked" "$bd_keep"
+	out=$(as_admin "sudo qhost backup restore e2e-regular $snapshot /etc/default --confirm 2>&1") || fail "the restore of /etc/default from this server failed: $out"
+	[ "$(docker exec "$host" cat "$bd_locked")" = locked ] && [ "$(docker exec "$host" cat "$bd_keep")" = keep ] || fail "/etc/default is not back whole after the restore from this server"
+	printf '%s' "$out" | grep -q 'left out /' && fail "the restore from this server left something out: $out"
+	docker exec "$host" rm -f "$bd_locked" "$bd_keep"
 
 	step 'the table is dropped and the stack is restored from the snapshot: it runs and the table is back'
 	bd_sql 'drop table e2e_dump' >/dev/null || fail 'cannot drop the table'

@@ -51,6 +51,7 @@ Example:
 
 	"source move": `move shows what moving the project in <folder> into the source <source> would do, and does it after you confirm.
 
+- Several folders move one after the other into the same source after one question; a project that fails is taken back and the next one follows, and a way back that does not finish stops the rest.
 - Without --yes and without a terminal it is the preview only and changes nothing.
 - The preview shows the target folder, the files a commit takes, the check of the stack and the blocks and warnings with cause and fix. Blocks stop the move.
 - The folder is renamed into the source; data is never copied or deleted. --include <path> takes a file into the commit.

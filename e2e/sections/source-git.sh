@@ -420,6 +420,72 @@ scenario_source_move() {
 	log 'scenario: source move previewed, moved a running project into a source with a remote and took a failed move back, and the source followed the remote'
 }
 
+# scenario_source_move_several proves source move with several folders in one call. Three foreign Compose projects run
+# outside every source, the middle one from an image tag that exists only on the host, so its run at the new place fails
+# at the pull. One call moves them in order: the first and the last lie in the source and run there, the middle one is
+# taken back and runs in its old folder, the result of each project is in the output and the exit code is 1. The
+# projects are removed from the source and the remote again at the end.
+scenario_source_move_several() {
+	into=/opt/stacks
+	mbase=/opt/qd-move-several
+	mimage=registry.$domain/demo/app
+	mfirst=$mbase/multi-a mmid=$mbase/multi-b mlast=$mbase/multi-c
+
+	step 'three foreign Compose projects run outside every source, the middle one from an image only the host has'
+	docker exec "$host" rm -rf "$mbase" || fail "cannot clear $mbase"
+	docker exec "$host" sh -ec "docker pull -q $mimage:1.0.0 >/dev/null && docker tag $mimage:1.0.0 $mimage:local-only" ||
+		fail 'cannot tag the image only on the host'
+	move_project "$mfirst" 1.0.0
+	move_project "$mmid" local-only
+	move_project "$mlast" 1.0.0
+	several_source_status=$(folder_git "$into" status --porcelain)
+	mid_sum=$(tree_sums "$mmid")
+
+	step 'one call moves the three folders: the middle one is taken back, the others stay, the exit code is 1'
+	rc=0
+	out=$(qd_stdout --output json source move "$mfirst" "$mmid" "$mlast" --into "$into" --yes) || rc=$?
+	[ "$rc" = 1 ] || fail "source move of three folders exited $rc, not 1: $out $(cat "$work/qd-stderr.log")"
+	printf '%s' "$out" | jq -e --arg a "$mfirst" --arg b "$mmid" --arg c "$mlast" --arg i "$into" \
+		'([.projects[] | .path] == [$a, $b, $c]) and
+		(.projects[0].outcome == "moved" and .projects[0].location == ($i + "/multi-a")) and
+		(.projects[1].outcome == "rolled-back" and .projects[1].location == $b and (.projects[1].reason | length) > 0) and
+		(.projects[2].outcome == "moved" and .projects[2].location == ($i + "/multi-c")) and
+		([.projects[] | select((.remaining // []) | length > 0)] | length) == 0' >/dev/null ||
+		fail "unexpected result of the move of three folders: $out"
+
+	step 'the first and the last project run in the source, the middle one in its old folder'
+	for n in multi-a multi-c; do
+		wait_for "the project $n" 60 stack_healthy "$n"
+		[ "$(docker exec "$host" docker ps --filter label=com.docker.compose.project="$n" --format '{{.Label "com.docker.compose.project.working_dir"}}' | sort -u)" = "$into/$n" ] ||
+			fail "$n does not run in the source"
+		if docker exec "$host" test -e "$mbase/$n"; then fail "the old folder of $n is still there"; fi
+	done
+	wait_for 'the project multi-b in its old folder' 60 stack_healthy multi-b
+	[ "$(docker exec "$host" docker ps --filter label=com.docker.compose.project=multi-b --format '{{.Label "com.docker.compose.project.working_dir"}}' | sort -u)" = "$mmid" ] ||
+		fail 'multi-b does not run in its old folder'
+	[ "$(tree_sums "$mmid")" = "$mid_sum" ] || fail 'the old folder of multi-b changed'
+	if docker exec "$host" test -e "$into/multi-b"; then fail 'multi-b is still in the source'; fi
+	several_head=$(remote_head "$move_url")
+	[ -z "$(remote_git ls-tree --name-only "$several_head" multi-b)" ] || fail 'the remote still holds multi-b'
+	[ -n "$(remote_git ls-tree --name-only "$several_head" multi-a)" ] && [ -n "$(remote_git ls-tree --name-only "$several_head" multi-c)" ] ||
+		fail 'the remote lacks multi-a or multi-c'
+
+	step 'the moved projects are removed from the source and the remote again'
+	for n in multi-a multi-b multi-c; do
+		docker exec "$host" docker compose -p "$n" down -v >/dev/null 2>&1 || fail "cannot remove the containers of $n"
+	done
+	as_admin "cd ~/stacks && git pull -q --ff-only && git rm -rq multi-a multi-c &&
+		git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Remove the moved projects' && git push -q origin main" ||
+		fail 'cannot remove the moved projects from the remote'
+	cleaned=$(remote_head "$move_url")
+	restart_service
+	source_follows 'the source to drop the moved projects' "$into" "$cleaned" 180
+	docker exec "$host" rm -rf "$into/multi-a" "$into/multi-c" "$mbase"
+	docker exec "$host" docker rmi "$mimage:local-only" >/dev/null 2>&1 || true
+	[ "$(folder_git "$into" status --porcelain)" = "$several_source_status" ] || fail "the clean-up left changes in the source: $(folder_git "$into" status --porcelain)"
+	log 'scenario: source move took three folders in one call, took the failing middle one back and exited 1'
+}
+
 # source_poll_names_follow succeeds when the poll error of the source $1 names source follow-remote.
 source_poll_names_follow() {
 	qd --output json source list | jq -e --arg p "$1" '.sources[] | select(.path == $p) | .poll_error // "" | contains("source follow-remote")' >/dev/null

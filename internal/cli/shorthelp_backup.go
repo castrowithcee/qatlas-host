@@ -174,6 +174,7 @@ Example:
 
 - Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.
 - The whole selection is extracted into a private folder and read again against the repository first; only then is it copied over what exists, with owner and mode.
+- A snapshot from another server (its /etc/machine-id is not the one of this host, or it has none; the host name does not count) never brings back to their old place the parts of /etc that depend on the old server, such as fstab, network, machine-id, cloud, boot and accounts. They are named with their reason, one named by itself is refused, and with --to <folder> they always come back.
 - The sentence names every path that is overwritten; without --confirm nothing happens (exit code 2). Overwritten files are not kept; it cannot be undone.
 - An agent cannot run it.
 
@@ -216,6 +217,7 @@ Example:
 
 - Look at the archive with 'qhost backup archive' first; name the paths as it lists them. With --to <folder> each lands below it with its full path; the path / takes the whole archive into the folder.
 - The archive is not trusted: it is checked, then unpacked into a private folder (0700, root), where nothing may lie outside it. setuid and setgid bits are dropped. Only then is it copied over what exists.
+- An archive from another server (its /etc/machine-id is not the one of this host, or it has none) never brings back to their old place the parts of /etc that depend on the old server. They are named with their reason, one named by itself is refused, and with --to <folder> they always come back.
 - A tar archive keeps owner and mode; a zip archive has no owners, so its files belong to root.
 - The sentence names every path that is overwritten; without --confirm nothing happens (exit code 2). Overwritten files are not kept. An agent cannot run it.
 

@@ -28,11 +28,13 @@ func (m *Model) pageAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case areaRuns:
 		return m.runsAction(id)
 	case areaContainers:
-		if id == actAdd {
+		switch id {
+		case actAdd:
 			return m.adoptAction()
-		}
-		if id == actStatsPeriod {
+		case actStatsPeriod:
 			return m.nextStatsPeriod()
+		default:
+			return m.adoptMultiAction(id)
 		}
 	case areaStacks:
 		return m.stacksAction(id)

@@ -17,6 +17,9 @@ ba_dir=/srv/e2e-archive
 ba_out=/srv/e2e-archive-out
 ba_back=/srv/e2e-archive-back
 ba_evil=/srv/e2e-archive-evil
+# ba_origin holds the trees of the archives of the origin check, ba_locked is the file in a locked part of /etc that they carry.
+ba_origin=/srv/e2e-archive-origin
+ba_locked=/etc/modprobe.d/e2e-origin.conf
 
 # ba_listed succeeds when the archive $1 lists the path $2, as qhost backup archive shows it to the administrator.
 ba_listed() {
@@ -96,7 +99,29 @@ scenario_backup_archive() {
 	docker exec "$host" test ! -e /var/lib/qhost-host/restore || fail 'a refused import left the private folder behind'
 	docker exec "$host" sh -c 'test ! -e /var/lib/qhost-host/e2e-archive-escape && test ! -e /srv/e2e-archive-escape' || fail 'an entry of the hostile archive was written outside the private folder'
 
+	step 'an archive of this server brings /etc back whole, an archive of another server brings it back without the locked parts'
+	docker exec "$host" test -d /etc/modprobe.d && ba_modprobe=yes || ba_modprobe=no
+	docker exec "$host" sh -ec "mkdir -p $ba_origin/same/etc/modprobe.d $ba_origin/other/etc/modprobe.d &&
+		cp /etc/machine-id $ba_origin/same/etc/machine-id && printf 'same\n' >$ba_origin/same/etc/e2e-origin-keep && printf 'same\n' >$ba_origin/same$ba_locked &&
+		printf 'ffffffffffffffffffffffffffffffff\n' >$ba_origin/other/etc/machine-id && printf 'other\n' >$ba_origin/other/etc/e2e-origin-keep &&
+		printf 'other\n' >$ba_origin/other$ba_locked && printf 'e2e-foreign\n' >$ba_origin/other/etc/fstab &&
+		tar -C $ba_origin/same -cf $ba_origin/same.tar etc && tar -C $ba_origin/other -cf $ba_origin/other.tar etc" || fail 'cannot make the archives of the origin check'
+	out=$(as_admin "sudo qhost backup import '$ba_origin/same.tar' /etc --confirm 2>&1") || fail "the import of /etc of this server failed: $out"
+	[ "$(docker exec "$host" cat $ba_locked)" = same ] || fail 'the import of /etc of this server did not bring the locked part back'
+	docker exec "$host" rm -f $ba_locked
+	out=$(as_admin "sudo qhost backup import '$ba_origin/other.tar' /etc/fstab --confirm 2>&1") && fail "a locked part of another server was imported by itself: $out"
+	printf '%s' "$out" | grep -q 'is not restored to its old place.*another folder' || fail "the refusal does not name the way into another folder: $out"
+	out=$(as_admin "sudo qhost backup import '$ba_origin/other.tar' /etc --confirm 2>&1") || fail "the import of /etc of another server failed: $out"
+	[ "$(docker exec "$host" cat /etc/e2e-origin-keep)" = other ] || fail 'the import of /etc of another server did not bring the other files back'
+	docker exec "$host" test ! -e $ba_locked || fail 'the import of /etc of another server brought a locked part back'
+	docker exec "$host" sh -c 'grep -qs e2e-foreign /etc/fstab' && fail 'the import of /etc of another server overwrote fstab'
+	printf '%s' "$out" | grep -q 'left out /etc/fstab' || fail "the output does not name the part that was left out: $out"
+	out=$(as_admin "sudo qhost backup import '$ba_origin/other.tar' /etc/fstab --to $ba_back --confirm 2>&1") || fail "the import of a locked part into a folder failed: $out"
+	[ "$(docker exec "$host" cat $ba_back/etc/fstab)" = e2e-foreign ] || fail 'a locked part did not come back into another folder'
+
 	step 'the host is put back as it was found'
-	docker exec "$host" rm -rf "$ba_dir" "$ba_out" "$ba_back" "$ba_evil"
+	docker exec "$host" rm -f /etc/e2e-origin-keep "$ba_locked"
+	[ "$ba_modprobe" = yes ] || docker exec "$host" rmdir /etc/modprobe.d 2>/dev/null || true
+	docker exec "$host" rm -rf "$ba_dir" "$ba_out" "$ba_back" "$ba_evil" "$ba_origin"
 	log 'scenario: a folder of the snapshot was exported as tar and as zip, 0600 and owned by the administrator, never over a file, and both imports brought it back; a name that leads out was refused'
 }

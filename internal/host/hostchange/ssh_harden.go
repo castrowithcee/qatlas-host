@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
@@ -73,9 +74,18 @@ func RegisterSSHActions(r *Registry, h SSHHost) error {
 	return nil
 }
 
-// sshState is the journaled state: the drop-in before the change.
+// sshState is the journaled state: the drop-in before the change and the unit that ran SSH. A state without a unit
+// comes from before qhost knew the RHEL family and means ssh.
 type sshState struct {
 	File fileState `json:"file"`
+	Unit string    `json:"unit,omitempty"`
+}
+
+func (s sshState) unit() string {
+	if s.Unit == "" {
+		return "ssh"
+	}
+	return s.Unit
 }
 
 func (h SSHHost) planHarden(args []string, _ []byte) (Plan, error) {
@@ -88,31 +98,22 @@ func (h SSHHost) planHarden(args []string, _ []byte) (Plan, error) {
 		return Plan{}, err
 	}
 	var state sshState
+	cmds := []Command{
+		{Argv: []string{stepFileWrite, path}, Builtin: true, Secret: input, SecretLabel: contentLabel},
+		{Argv: []string{"sshd", "-t"}},
+		{Argv: []string{"systemctl", "reload", "ssh"}}, // the preview; Resolve names the unit of the host
+	}
 	return Plan{
 		Sentence: "Make the SSH server accept logins with a key only: no password, no keyboard-interactive login and no login as root. " +
-			"qhost writes " + SSHDropIn + ", checks the configuration with sshd -t and sshd -T, and reloads ssh. " +
-			"Sessions that are open stay open.",
-		Commands: []Command{
-			{Argv: []string{stepFileWrite, path}, Builtin: true, Secret: input, SecretLabel: contentLabel},
-			{Argv: []string{"sshd", "-t"}},
-			{Argv: []string{"systemctl", "reload", "ssh"}},
+			"qhost writes " + SSHDropIn + ", checks the configuration with sshd -t and sshd -T, and reloads ssh " +
+			"(the unit sshd on RHEL, Rocky Linux and AlmaLinux). Sessions that are open stay open.",
+		Commands: cmds,
+		Resolve: func(context.Context) ([]Command, error) {
+			return append(slices.Clone(cmds[:2]), Command{Argv: []string{"systemctl", "reload", state.unit()}}), nil
 		},
 		PartialSteps: true,
 		Redact:       [][]byte{[]byte(sshDropInContent)},
-		Capture: func(ctx context.Context) (json.RawMessage, error) {
-			if err := h.refuseUnsafe(ctx); err != nil {
-				return nil, err
-			}
-			fst, err := captureFile(path)
-			if err != nil {
-				return nil, err
-			}
-			if fst.Existed && string(fst.Content) == sshDropInContent {
-				return nil, Refusef("SSH is already hardened by qhost: %s has this content", SSHDropIn)
-			}
-			state = sshState{File: fst}
-			return json.Marshal(state)
-		},
+		Capture:      func(ctx context.Context) (json.RawMessage, error) { return h.captureHarden(ctx, path, &state) },
 		Seal: func(context.Context) (json.RawMessage, error) {
 			after, err := resultOf(path)
 			if err != nil {
@@ -121,21 +122,44 @@ func (h SSHHost) planHarden(args []string, _ []byte) (Plan, error) {
 			state.File.After = &after
 			return json.Marshal(state)
 		},
-		Check: func(ctx context.Context) error {
-			if err := checkWritten(state.File, []byte(sshDropInContent)); err != nil {
-				return err
-			}
-			out, err := h.Env.Run(ctx, "sshd", "-T")
-			if err != nil {
-				return err
-			}
-			if !hostadmin.ParseSSHEffective(out).Hardened() {
-				return errors.New("sshd -T does not report key-only login without root login after the change; " +
-					"another setting read before the drop-in wins")
-			}
-			return nil
-		},
+		Check: func(ctx context.Context) error { return h.checkHarden(ctx, state.File) },
 	}, nil
+}
+
+// captureHarden refuses an unsafe or already hardened host and records the drop-in and the unit that runs SSH in state.
+func (h SSHHost) captureHarden(ctx context.Context, path string, state *sshState) (json.RawMessage, error) {
+	if err := h.refuseUnsafe(ctx); err != nil {
+		return nil, err
+	}
+	fst, err := captureFile(path)
+	if err != nil {
+		return nil, err
+	}
+	if fst.Existed && string(fst.Content) == sshDropInContent {
+		return nil, Refusef("SSH is already hardened by qhost: %s has this content", SSHDropIn)
+	}
+	unit, err := h.sshUnit(ctx)
+	if err != nil {
+		return nil, err
+	}
+	*state = sshState{File: fst, Unit: unit}
+	return json.Marshal(state)
+}
+
+// checkHarden checks the drop-in as written and that sshd reads it as the winning setting.
+func (h SSHHost) checkHarden(ctx context.Context, written fileState) error {
+	if err := checkWritten(written, []byte(sshDropInContent)); err != nil {
+		return err
+	}
+	out, err := h.Env.Run(ctx, "sshd", "-T")
+	if err != nil {
+		return err
+	}
+	if !hostadmin.ParseSSHEffective(out).Hardened() {
+		return errors.New("sshd -T does not report key-only login without root login after the change; " +
+			"another setting read before the drop-in wins")
+	}
+	return nil
 }
 
 // refuseUnsafe refuses when the drop-in would not count or the admin who runs this could lock themselves out.
@@ -208,10 +232,13 @@ func (h SSHHost) inverseHarden(prev json.RawMessage) (Plan, error) {
 	if err := checkFileState(st.File); err != nil || st.File.Path != h.Root+SSHDropIn {
 		return Plan{}, errors.New("the recorded state of the SSH drop-in is not usable")
 	}
-	cmds := []Command{{Argv: []string{"systemctl", "reload", "ssh"}}}
-	sentence := fmt.Sprintf("Put %s back as it was and reload ssh.", SSHDropIn)
+	if st.unit() != "ssh" && st.unit() != "sshd" {
+		return Plan{}, errors.New("the recorded SSH unit is not usable")
+	}
+	cmds := []Command{{Argv: []string{"systemctl", "reload", st.unit()}}}
+	sentence := fmt.Sprintf("Put %s back as it was and reload %s.", SSHDropIn, st.unit())
 	if !st.File.Existed {
-		sentence = fmt.Sprintf("Remove %s, which the change created, and reload ssh.", SSHDropIn)
+		sentence = fmt.Sprintf("Remove %s, which the change created, and reload %s.", SSHDropIn, st.unit())
 	}
 	if st.File.Existed || st.File.After == nil || st.File.After.Exists {
 		input, err := json.Marshal(st.File)
