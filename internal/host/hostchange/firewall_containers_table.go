@@ -88,7 +88,7 @@ func (s *tableSetup) commands() []Command {
 	var cmds []Command
 	for _, p := range t.Added {
 		for _, l := range p.Layers {
-			cmds = append(cmds, firewalldCommand(zone, l, true, p.spec()))
+			cmds = append(cmds, firewalldCommand(zone, l, true, "port", p.spec()))
 		}
 	}
 	write := func(path string, content []byte) {

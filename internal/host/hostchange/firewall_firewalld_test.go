@@ -18,6 +18,8 @@ type firewalldWorld struct {
 	// keepNothing accepts changes and keeps none, as when another tool reverts them.
 	keepNothing bool
 	changes     int
+	// ssh are the configurations of the zone with the service ssh, which opens port 22.
+	ssh []string
 }
 
 func (f *firewalldWorld) run(args []string, change bool) ([]byte, error) {
@@ -28,11 +30,20 @@ func (f *firewalldWorld) run(args []string, change bool) ([]byte, error) {
 	if len(args) == 1 && args[0] == "--get-default-zone" {
 		return []byte("public\n"), nil
 	}
+	if len(args) == 1 && args[0] == "--info-service=ssh" {
+		return []byte("ssh\n  ports: 22/tcp\n"), nil
+	}
 	if len(args) != 2 || args[0] != "--zone=public" {
 		return []byte("Error: INVALID_ZONE"), errors.New("exit status 112")
 	}
 	if args[1] == "--list-ports" {
 		return []byte(strings.Join(f.ports[layer], " ") + "\n"), nil
+	}
+	if args[1] == "--list-services" {
+		if slices.Contains(f.ssh, layer) {
+			return []byte("cockpit ssh\n"), nil
+		}
+		return []byte("cockpit\n"), nil
 	}
 	if !change {
 		return nil, errors.New("exit status 2")
@@ -41,13 +52,24 @@ func (f *firewalldWorld) run(args []string, change bool) ([]byte, error) {
 	if f.keepNothing {
 		return nil, nil
 	}
-	if p, ok := strings.CutPrefix(args[1], "--add-port="); ok && !slices.Contains(f.ports[layer], p) {
+	f.change(layer, args[1])
+	return nil, nil
+}
+
+// change does what the option asks in one configuration of the zone.
+func (f *firewalldWorld) change(layer, option string) {
+	switch option {
+	case "--remove-service=ssh":
+		f.ssh = slices.DeleteFunc(f.ssh, func(l string) bool { return l == layer })
+	case "--add-service=ssh":
+		f.ssh = append(f.ssh, layer)
+	}
+	if p, ok := strings.CutPrefix(option, "--add-port="); ok && !slices.Contains(f.ports[layer], p) {
 		f.ports[layer] = append(f.ports[layer], p)
 	}
-	if p, ok := strings.CutPrefix(args[1], "--remove-port="); ok {
+	if p, ok := strings.CutPrefix(option, "--remove-port="); ok {
 		f.ports[layer] = slices.DeleteFunc(f.ports[layer], func(q string) bool { return q == p })
 	}
-	return nil, nil
 }
 
 // newFirewalldFixture is a host that firewalld leads, with the SSH port 2222 open in both configurations.
@@ -282,5 +304,30 @@ func TestFirewallPreviewOfTheRegistryFollowsTheGivenHost(t *testing.T) {
 		if !slices.Equal(got, want) {
 			t.Errorf("%s: preview commands %q, want %q", kind, got, want)
 		}
+	}
+}
+
+func TestFirewalldCloseRemovesTheServiceOfSSHOnceSSHMoved(t *testing.T) {
+	w, r := newFirewalldFixture(t)
+	w.firewalld.ssh = []string{layerRuntime, layerPermanent}
+	res, err := r.Apply(t.Context(), ActionFirewallClose, []string{"22", "tcp"}, nil)
+	if err != nil || res.Entry.Result != ResultApplied || res.Entry.Check != CheckPassed {
+		t.Fatalf("%v %+v", err, res.Entry)
+	}
+	if got := w.firewallCmds(); !slices.Equal(got, []string{"firewall-cmd --zone=public --remove-service=ssh", "firewall-cmd --permanent --zone=public --remove-service=ssh"}) {
+		t.Errorf("commands %q", got)
+	}
+	if got := w.list(t); len(got) != 1 || got[0].Port != 2222 {
+		t.Errorf("list %+v", got)
+	}
+	w.calls = nil
+	if u, err := r.Undo(t.Context(), res.Entry.ID); err != nil || u.Entry.Result != ResultApplied {
+		t.Fatalf("undo: %v %+v", err, u.Entry)
+	}
+	if len(w.firewalld.ssh) != 2 {
+		t.Errorf("the service is not back: %q", w.firewallCmds())
+	}
+	if got := w.list(t); len(got) != 1 {
+		t.Errorf("the undo lists a port that a service opens: %+v", got)
 	}
 }
