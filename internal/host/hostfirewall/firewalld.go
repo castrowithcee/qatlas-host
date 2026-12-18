@@ -52,6 +52,26 @@ func FirewalldPorts(ctx context.Context, env Env, zone string, permanent bool) (
 	return strings.Fields(string(out)), nil
 }
 
+// FirewalldRichRules lists the rich rules of a zone as firewalld writes them, one per line, from the running firewall
+// or, with permanent, from the configuration firewalld loads when it starts.
+func FirewalldRichRules(ctx context.Context, env Env, zone string, permanent bool) ([]string, error) {
+	args := []string{"--zone=" + zone, "--list-rich-rules"}
+	if permanent {
+		args = append([]string{"--permanent"}, args...)
+	}
+	out, err := env.Run(ctx, FirewallCmd, args...)
+	if err != nil {
+		return nil, fmt.Errorf("firewall-cmd %s: %w", strings.Join(args, " "), err)
+	}
+	var rules []string
+	for _, l := range strings.Split(string(out), "\n") {
+		if l = strings.TrimSpace(l); l != "" {
+			rules = append(rules, l)
+		}
+	}
+	return rules, nil
+}
+
 // FirewalldOpenPorts reduces the ports of a zone to the single tcp and udp ports, with the reasons kept in
 // ReasonsFile, like OpenPorts for ufw. Ranges and other protocols are left out. The ports that a service of the zone
 // opens, such as ssh, are not in the list.

@@ -528,8 +528,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 		}
 		if old.Stopped != nil {
 			v.start = false
-			v.findings = append([]Finding{{Kind: FindingStopped, Detail: "stopped by the operator since " +
-				old.Stopped.Since.UTC().Format(time.RFC3339) + "; no run starts until 'qhost stack start'"}}, v.findings...)
+			v.findings = append([]Finding{stoppedFinding(old)}, v.findings...)
 		}
 		verdicts[st.Name] = v
 	}

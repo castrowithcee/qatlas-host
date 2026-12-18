@@ -11,9 +11,9 @@
            ● /srv/example/wiki/                         
          absolute path; it is only inspected, nothing   
          changes before the questions                   
-                                                        
-                                                        
-                                                        
+         ╭─────────────────────────────────────────────╮
+  Stacks │ start                                     ▾ │
+         ╰─────────────────────────────────────────────╯
                                                         
                                                         
                                                         

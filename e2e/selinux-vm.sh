@@ -4,8 +4,9 @@
 # that the host service and the deploy service start, binds a stack folder whose stack writes into a bound folder from a
 # container that SELinux confines, updates both services with the self-update to a second signed test release, checks
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
-# of 'qhost doctor' and a login of a control station over SSH, moves SSH to another port and
-# back, sets up the firewall for containers under firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with its recipe and requires a ban in its own
+# of 'qhost doctor' and a login of a control station over SSH, moves SSH to another port and back, restores the data of a
+# stack from its local backup by hand and in the rollback of a failed run, sets up the firewall for containers under
+# firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with its recipe and requires a ban in its own
 # nftables table, installs CrowdSec with its recipe and requires a decision in the nftables table of its bouncer, also
 # after a reload of firewalld, and fails on every SELinux denial of the audit log since the first boot.
 # The VM runs the GitHub releases fake of e2e/fakes itself and resolves github.com and api.github.com to it; Docker CE
@@ -435,6 +436,85 @@ check_ssh_port() {
 	log "SSH moved to port $ssh_new and back under SELinux and firewalld"
 }
 
+# vault_runs prints how many finished runs of the stack vault have the result $1.
+vault_runs() {
+	vm "qhost stack runs vault 2>/dev/null | grep -c ' $1'" || true
+}
+
+# vault_commit commits everything in the stack folder as root and has the deploy service look at it at once.
+vault_commit() {
+	vm "cd $stacks && git add -A && git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m '$1' &&
+		systemctl restart qhost-deploy" || fail "cannot commit in the stack folder: $1"
+}
+
+# vault_data prints the state of both data places of the stack vault: the marker and every state it started in.
+vault_data() {
+	vm "cd $stacks/vault/data && cat marker log && cd \"\$(docker volume inspect -f '{{.Mountpoint}}' vault_keep)\" && cat marker log" |
+		sort | uniq | tr '\n' ' '
+}
+
+# check_restore adds the stack vault, which keeps data in a bound folder and in a volume, and requires that a restore of
+# its local backup and the rollback of a failed run bring both back. At each start its container appends to a file in both
+# places, so it must be able to read and write what the restore made.
+check_restore() {
+	mkdir "$work/vault"
+	cat >"$work/vault/compose.yaml" <<EOF
+services:
+  vault:
+    image: $stack_image
+    command: ["sh", "-c", "echo \$\$VAULT_STATE >>/data/log && echo \$\$VAULT_STATE >>/keep/log && exec sleep 2147483647"]
+    stop_grace_period: 1s
+    environment:
+      VAULT_STATE: \${VAULT_STATE}
+    healthcheck:
+      test: ["CMD-SHELL", "test \$\$VAULT_STATE = good"]
+      interval: 2s
+      retries: 2
+    volumes:
+      - ./data:/data
+      - keep:/keep
+volumes:
+  keep: {}
+EOF
+	echo VAULT_STATE=good >"$work/vault/.env"
+	echo data/ >"$work/vault/.gitignore"
+	printf 'version: 1\nbackup:\n  paths:\n    - data\n  volumes:\n    - keep\n' >"$work/vault.yaml"
+	vm "mkdir -p $stacks/vault/data $stacks/.qatlas/qhost" &&
+		scp -q -F "$work/ssh_config" "$work/vault/compose.yaml" "$work/vault/.env" "$work/vault/.gitignore" "vm:$stacks/vault/" ||
+		fail 'cannot write the stack vault'
+	vault_commit 'Add the stack vault'
+	wait_vm 'the first run of vault' 240 "qhost stack runs vault | grep -q ' succeeded'"
+	# The rules come after the first run, which would look for the volume before it exists.
+	scp -q -F "$work/ssh_config" "$work/vault.yaml" "vm:$stacks/.qatlas/qhost/vault.yaml" || fail 'cannot write the settings of vault'
+	vault_commit 'Back the stack vault up'
+	wait_vm 'the deploy service to know vault' 60 'qhost stack check vault'
+
+	vm "echo before | tee $stacks/vault/data/marker >\"\$(docker volume inspect -f '{{.Mountpoint}}' vault_keep)/marker\"" ||
+		fail 'cannot write the data of vault'
+	out=$(vm 'qhost --output json stack backup create vault 2>&1') || fail "stack backup create failed: $out"
+	id=$(printf '%s\n' "$out" | sed -n 's/.*"backup": *"\([^"]*\)".*/\1/p')
+	printf '%s' "$out" | grep -q '"items": *2' || fail "the backup does not hold the folder and the volume: $out"
+	vm "echo after | tee $stacks/vault/data/marker >\"\$(docker volume inspect -f '{{.Mountpoint}}' vault_keep)/marker\"" ||
+		fail 'cannot change the data of vault'
+	out=$(vm "qhost stack backup restore vault $id --yes 2>&1") || fail "stack backup restore failed: $out"
+	[ "$(vault_data)" = 'before good ' ] || fail "the restore did not bring the data of vault back: $(vault_data)"
+	wait_vm 'vault to run on the restored data' 30 'docker ps --filter label=com.docker.compose.project=vault --filter health=healthy | grep -q vault'
+	log 'stack backup restore brings the folder and the volume of a stack back'
+
+	[ "$(vault_runs rolled-back)" = 0 ] || fail "vault was rolled back before its failure: $(vm 'qhost stack runs vault 2>&1')"
+	vm "echo VAULT_STATE=bad >$stacks/vault/.env" || fail 'cannot break vault'
+	vault_commit 'Break the stack vault'
+	i=0
+	until [ "$(vault_runs rolled-back)" = 1 ]; do
+		i=$((i + 1))
+		[ "$i" -lt 240 ] || fail "timeout waiting for the rollback of vault: $(vm 'qhost stack runs vault 2>&1')"
+		sleep 1
+	done
+	[ "$(vault_data)" = 'before good ' ] || fail "the rollback did not bring the data of vault back: $(vault_data)"
+	wait_vm 'vault to run after the rollback' 30 'docker ps --filter label=com.docker.compose.project=vault --filter health=healthy | grep -q vault'
+	log 'the rollback of a failed run brings the folder and the volume of a stack back'
+}
+
 # firewalld_vm installs and starts firewalld, as on a Rocky Linux host, and restarts Docker so that it adds its rules
 # to it. The image does not hold it, and the check does not rely on it.
 firewalld_vm() {
@@ -560,6 +640,7 @@ check_labels
 check_doctor
 check_station_login
 check_ssh_port
+check_restore
 check_fail2ban
 check_crowdsec
 check_firewall_containers

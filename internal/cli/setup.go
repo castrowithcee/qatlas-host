@@ -47,7 +47,9 @@ const setupLong = "Opens the terminal interface on the page Security > First set
 	"is done already, does not fit (with the reason), is not part of the setup (with the place to do it) or is skipped,\n" +
 	"with every change and its exact commands. A new administrator without a password in the file gets one typed or a\n" +
 	"random one shown once; a password in the file is set and never stored, and the page reminds you that it stands in\n" +
-	"plain text in your local file. One confirmation runs all changes this login can run, one after another, with the\n" +
+	"plain text in your local file. The recipes of the file are installed, taken over where the tool is there already, or\n" +
+	"kept where qhost leads them; a container recipe such as a reverse proxy sets up the deploy service first where none\n" +
+	"is, and the ports of the file are opened after them. One confirmation runs all changes this login can run, one after another, with the\n" +
 	"steps above as actions of 'qhost host apply'; a change that fails stops the rest. Where a step needs a new login\n" +
 	"(the test of the administrator, a new port, the firewall), the run stops there: in the new login the confirmation\n" +
 	"of the port or the firewall is asked as usual, then give the file again with --file or paste it. Each time the file\n" +
@@ -62,6 +64,7 @@ var firstSetupSource = func() *tui.FirstSetup {
 	host.Facts = func(ctx context.Context) firstsetup.Facts {
 		f := firstsetup.ReadFacts(ctx)
 		readFirewallFacts(ctx, &f)
+		f.NoDeploy = !deployInstalled()
 		f.AreasOpen = !deployPresent() && !slices.ContainsFunc(areas.Known, func(a string) bool { return readAreaState(a).Chosen })
 		return f
 	}

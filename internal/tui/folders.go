@@ -68,8 +68,8 @@ type addFlow struct {
 	include []string
 	// engine is the Docker engine the folder is taken over into: the engine the person chose, or that of the
 	// proposal. It is empty on a host with one engine. engineSet says the inspection was made for it.
-	engine    string
-	engineSet bool
+	engine             string
+	engineSet, stopped bool
 	// selinux is the mode of SELinux where it is active, which labels the folder; labelWarning is set when adding
 	// bound the folder without its label.
 	selinux      string
@@ -553,17 +553,17 @@ func applyFolder(ctx context.Context, b Backend, host Folders, flow *addFlow) (a
 	}
 	switch res.Case {
 	case control.SourceCaseClone, control.SourceCaseAdopt:
-		set, err := b.RepoSet(ctx, control.RepoSetArgs{URL: flow.url, Dir: path, Fingerprint: flow.probe.Fingerprint})
+		set, err := b.RepoSet(ctx, control.RepoSetArgs{URL: flow.url, Dir: path, Fingerprint: flow.probe.Fingerprint, Stopped: flow.stopped})
 		return set, kept(err)
 	case control.SourceCaseFiles:
-		args := control.SourceAddArgs{Path: path, Files: res.PlannedFiles, Include: flow.include}
+		args := control.SourceAddArgs{Path: path, Files: res.PlannedFiles, Include: flow.include, Stopped: flow.stopped}
 		if c := flow.cmp; c != nil {
 			args.URL, args.Fingerprint, args.ExpectState, args.ExpectCommit = flow.url, flow.probe.Fingerprint, c.State, c.Commit
 		}
 		added, err := b.SourceAdd(ctx, args)
 		return added, kept(err)
 	}
-	added, err := b.SourceAdd(ctx, control.SourceAddArgs{Path: path})
+	added, err := b.SourceAdd(ctx, control.SourceAddArgs{Path: path, Stopped: flow.stopped})
 	return added, kept(err)
 }
 

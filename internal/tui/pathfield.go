@@ -34,7 +34,7 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 func (m *Model) folderForm() *settingsForm {
 	prio := m.folderPriority()
 	f := m.newSettingsForm(formFolder, textTitleFolderAdd, []kittui.FormField{
-		pathField("path", textFieldFolderPath, textHintFolderPath, kittui.PathDirs, prio),
+		pathField("path", textFieldFolderPath, textHintFolderPath, kittui.PathDirs, prio), folderStartField(),
 	})
 	if f != nil {
 		for _, p := range prio {
@@ -179,6 +179,9 @@ func (m *Model) foldPriority() {
 		return
 	}
 	if err := next.form.SetValue("path", f.form.Values()["path"]); err != nil {
+		return
+	}
+	if err := next.form.SetValue("start", f.form.Values()["start"]); err != nil {
 		return
 	}
 	if f.cancel != nil {

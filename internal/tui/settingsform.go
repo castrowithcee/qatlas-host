@@ -201,7 +201,7 @@ func (m *Model) submitForm() tea.Cmd {
 	case formGeneral:
 		return m.submitGeneral(f)
 	case formFolder:
-		return m.submitFolder(f, text("path"))
+		return m.submitFolderForm(f, text("path"))
 	case formFolderURL:
 		return m.submitFolderURL(f, text("url"))
 	case formFolderInclude:

@@ -486,6 +486,9 @@ type ResumeResult struct {
 // DeployArgs are the arguments of DeployCommand.
 type DeployArgs struct {
 	Stack string `json:"stack"`
+	// First also starts the first run of a stack that is stopped and was never deployed. Only the explicit deploy of a
+	// person sets it, never a proposal, a grant or an agent.
+	First bool `json:"first,omitempty"`
 }
 
 // DeployResult answers DeployCommand with the run that was started.
@@ -636,6 +639,8 @@ type RepoSetArgs struct {
 	URL         string `json:"url"`
 	Dir         string `json:"dir"`
 	Fingerprint string `json:"fingerprint"`
+	// Stopped binds a folder with every stack it holds stopped, as SourceAddArgs.Stopped does.
+	Stopped bool `json:"stopped,omitempty"`
 }
 
 // RepoSetResult answers RepoSetCommand.

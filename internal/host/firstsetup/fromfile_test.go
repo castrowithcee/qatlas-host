@@ -44,7 +44,7 @@ const (
 	sshPart    = "ssh:\n  harden: true\n  port: random"
 	fwPart     = "firewall:\n  ports:\n    - {port: 443, reason: web traffic}\n    - {port: 53, proto: udp, reason: dns}"
 	updPart    = "updates:\n  automatic: true"
-	recipePart = "recipes: [fail2ban, nginx]"
+	recipePart = "recipes: [fail2ban, traefik]"
 	areaPart   = "areas: [deploy]"
 )
 
@@ -91,7 +91,7 @@ func TestFileFreshHostRunsUpToTheMoveOfThePort(t *testing.T) {
 		}
 	}
 	if len(p.Open) != 1 || p.Open[0].Entry != "recipes" || p.Open[0].Way == "" {
-		t.Fatalf("open %+v: only the other recipes are open", p.Open)
+		t.Fatalf("open %+v: only the proxy without Docker is open", p.Open)
 	}
 }
 
@@ -129,11 +129,11 @@ func TestFileRunsTheRestOnAHostWithFirewall(t *testing.T) {
 	in := fileInput()
 	in.OpenPorts = []string{"443/tcp"}
 	p := plan(t, s, in, adminPart, sshPart, fwPart, updPart, recipePart, areaPart)
-	want := []string{"firewall.containers", "firewall.open", "updates.auto-setup", "recipe.install"}
+	want := []string{"firewall.containers", "updates.auto-setup", "recipe.install", "firewall.open"}
 	if got := actionIDs(p.Actions); !slices.Equal(got, want) || p.Wait != WaitNone {
 		t.Fatalf("actions %v wait %q", got, p.Wait)
 	}
-	if o := p.Actions[1]; o.Args[0] != "53" || o.Args[1] != "udp" || o.Args[2] != "dns" {
+	if o := p.Actions[3]; o.Args[0] != "53" || o.Args[1] != "udp" || o.Args[2] != "dns" {
 		t.Fatalf("open %v", o.Args)
 	}
 	if want := map[string]bool{"deploy": true, "control": false}; fmt.Sprint(p.Areas) != fmt.Sprint(want) {
@@ -234,7 +234,7 @@ func TestFileInvalidEntryIsOpenWhileTheRestRuns(t *testing.T) {
 func TestFileFirewallAndUpdatesAndRecipesRules(t *testing.T) {
 	s := doneRequired(freshState())
 	s.Port, s.Ports, s.OtherFirewall = PortMoved, []int{40222}, "nftables"
-	p := plan(t, s, fileInput(), fwPart, "updates:\n  automatic: false", "recipes: [nginx]")
+	p := plan(t, s, fileInput(), fwPart, "updates:\n  automatic: false", "recipes: [traefik]")
 	if status(p, "firewall") != EntryElsewhere || p.Open[0].Entry != "firewall" || p.Open[0].Way != "Security > Firewall" {
 		t.Fatalf("%+v", p)
 	}
