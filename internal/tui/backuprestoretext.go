@@ -33,9 +33,11 @@ var backupRestoreTexts = map[kittui.TextID][2]string{
 	textTitleBkRestore: {"Restore from the snapshot %s", "Aus dem Stand %s wiederherstellen"},
 	textLeadBkRestore: {
 		"Name a file or folder of the snapshot with its full path, such as /etc/hosts or /srv/app, and where it comes back: / puts it back to its old place, " +
-			"a folder puts it below that folder with its full path. Browse the snapshot first to see the paths.",
+			"a folder puts it below that folder with its full path. Browse the snapshot first to see the paths. " +
+			"If the snapshot is from another server, the parts of /etc that depend on the old server do not come back to the old place, only into another folder.",
 		"Nenne eine Datei oder einen Ordner des Stands mit vollem Pfad, etwa /etc/hosts oder /srv/app, und wohin sie zurückkommen: / stellt sie an den alten Ort, " +
-			"ein Ordner legt sie darunter mit vollem Pfad ab. Durchsuche den Stand zuerst, um die Pfade zu sehen.",
+			"ein Ordner legt sie darunter mit vollem Pfad ab. Durchsuche den Stand zuerst, um die Pfade zu sehen. " +
+			"Stammt der Stand von einem anderen Server, kommen Teile von /etc, die am alten Server hängen, nicht an den alten Ort zurück, nur in einen anderen Ordner.",
 	},
 	textFieldBkrPath: {"Path in the snapshot", "Pfad im Stand"},
 	textHintBkrPath:  {"absolute, without a wildcard", "absolut, ohne Platzhalter"},

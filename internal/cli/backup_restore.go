@@ -20,7 +20,11 @@ const backupRestoreLong = "restore runs the action backup.restore-files as root 
 	"selection is extracted into a private folder and read again against the repository; then each path is copied over the\n" +
 	"old one with its owner and mode, file by file, and files that are not in the snapshot stay. The sentence lists every\n" +
 	"path; without --confirm the command stops there with exit code 2 and changes nothing. The overwritten files are not kept\n" +
-	"and the change cannot be undone. The run is a journal entry, never with the key. An agent cannot run it."
+	"and the change cannot be undone. A snapshot counts as from this server only when its /etc/machine-id is the one of this\n" +
+	"host; a different or missing one counts as another server's, whatever the host name. Then a restore to the old place leaves\n" +
+	"out the parts of /etc that belong to the old server (disks, network, machine-id, cloud, boot, accounts, credentials, packages,\n" +
+	"SELinux), names each with its reason, and refuses one named by itself; into another folder with --to they always come back.\n" +
+	"The run is a journal entry, never with the key. An agent cannot run it."
 
 func newBackupBrowseCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate

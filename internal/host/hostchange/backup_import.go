@@ -128,6 +128,7 @@ func planBackupImportFiles(args []string, _ []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
+	note += originNote(items)
 	place := "to the old place"
 	if to != "/" {
 		place = "below " + to + ", each with its full path"
@@ -137,6 +138,7 @@ func planBackupImportFiles(args []string, _ []byte) (Plan, error) {
 			"which is overwritten file by file with the owner and mode of a tar archive (a zip archive has no owners, so its files belong to root). "+
 			"Files that are not in the archive stay.%s", strings.Join(paths, ", "), file, place, unpackRules, note),
 		Commands:      stagedRestore(unpackCommand(file, paths), items, guard),
+		Live:          len(originPaths(items)) > 0,
 		NotReversible: "the files that are overwritten are not kept",
 		Capture: func(context.Context) (json.RawMessage, error) {
 			if err := checkImportSource(file, paths); err != nil {
@@ -186,7 +188,11 @@ func runBackupUnpackStep(c Command) error {
 	if err != nil {
 		return fmt.Errorf("read the free space: %w", err)
 	}
-	if err := backuptarget.UnpackArchive(c.Argv[1], backuptarget.Unpack{Dest: unpackStage, Selected: c.Argv[2:], Limits: lim, Chown: unpackChown}); err != nil {
+	u := backuptarget.Unpack{Dest: unpackStage, Selected: c.Argv[2:], Limits: lim, Chown: unpackChown}
+	if len(u.Selected) > 0 {
+		u.Optional = []string{machineIDPath} // tells the origin of the archive; the restore does not take it
+	}
+	if err := backuptarget.UnpackArchive(c.Argv[1], u); err != nil {
 		return fmt.Errorf("the archive %s could not be unpacked: %w", c.Argv[1], err)
 	}
 	return nil
