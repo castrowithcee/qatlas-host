@@ -442,6 +442,16 @@ git_host_key() {
 	docker exec "$prefix-git" cat /etc/ssh/ssh_host_ed25519_key.pub
 }
 
+# docker_up succeeds once Docker answers on the host. On Rocky Linux firewalld may refuse the zone Docker asks for at
+# the first boot, and the tries that follow use up the starts systemd allows, so a failed unit is started again.
+docker_up() {
+	docker exec "$host" docker info && return
+	if docker exec "$host" systemctl is-failed -q docker.service; then
+		docker exec "$host" sh -c 'systemctl reset-failed docker.service docker.socket; systemctl start docker.service' || true
+	fi
+	return 1
+}
+
 # docker_start_failed ends the setup with what shows why Docker does not run on the host.
 docker_start_failed() {
 	for unit in containerd docker; do
@@ -460,7 +470,7 @@ prepare_host() {
 	docker cp "$work/ctx/certs/ca.crt" "$host:/etc/docker/certs.d/registry.$domain/ca.crt"
 	docker exec "$host" mkdir -p "/etc/docker/certs.d/private.$domain"
 	docker cp "$work/ctx/certs/ca.crt" "$host:/etc/docker/certs.d/private.$domain/ca.crt"
-	(wait_for 'the inner Docker daemon' $((60 * ${TEST_WAIT_SCALE:-1})) docker exec "$host" docker info) || docker_start_failed
+	(wait_for 'the inner Docker daemon' $((60 * ${TEST_WAIT_SCALE:-1})) docker_up) || docker_start_failed
 
 	wait_for 'the git host key' 30 git_host_key
 	ssh_dir=$work/ssh-admin
