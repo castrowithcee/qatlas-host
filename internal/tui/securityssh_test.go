@@ -19,12 +19,12 @@ func sshPortJSON(ports string, ufw bool, login int) string {
 
 // sshTrialJSON is sshPortJSON with the change trial of ssh.port to 40222 waiting, unless trial is empty.
 func sshTrialJSON(ports string, ufw bool, login int, trial string) string {
-	u := "false"
+	led := `""`
 	if ufw {
-		u = "true"
+		led = `"ufw"`
 	}
 	return `{"password_authentication":"no","kbd_interactive_authentication":"no","permit_root_login":"no","pubkey_authentication":"yes","hardened":true,` +
-		`"ports":[` + ports + `],"port_changed":` + map[bool]string{true: "true", false: "false"}[ports != `"22"`] + `,"suggested_port":24680,"ufw_leads":` + u +
+		`"ports":[` + ports + `],"port_changed":` + map[bool]string{true: "true", false: "false"}[ports != `"22"`] + `,"suggested_port":24680,"firewall_leads":` + led +
 		`,"login_port":` + map[bool]string{true: "40222", false: "0"}[login != 0] +
 		`,"port_trial_id":"` + trial + `","port_trial":` + map[bool]string{true: "40222", false: "0"}[trial != ""] + `}`
 }

@@ -38,6 +38,8 @@ func (m *Model) fsOptValue(step firstsetup.Step) string {
 	switch {
 	case step == firstsetup.StepFirewall && st.UFW:
 		return t.Lookup(textFsFwOn)
+	case step == firstsetup.StepFirewall && st.Firewalld:
+		return t.Lookup(textFsFwOnFwd)
 	case step == firstsetup.StepFirewall && st.OtherFirewall != "":
 		return t.Lookup(textFsFwOther, st.OtherFirewall)
 	case step == firstsetup.StepUpdates && st.Auto.Active:
@@ -65,7 +67,7 @@ func (m *Model) fsOfferTexts(acts []firstsetup.Action) []string {
 	case firstsetup.StepPort:
 		return []string{t.Lookup(textFsComplete, st.Admin), t.Lookup(textFsPortOffer)}
 	case firstsetup.StepFirewall:
-		return []string{t.Lookup(textFsFirewall, m.fsSSHPorts()), t.Lookup(textFsFirewallThen, sshRevertAfter)}
+		return []string{t.Lookup(textFsFirewall, st.Firewall, m.fsSSHPorts()), t.Lookup(textFsFirewallThen, sshRevertAfter)}
 	case firstsetup.StepContainers:
 		return []string{t.Lookup(textFsContainers), t.Lookup(textFsContainersThen)}
 	case firstsetup.StepUpdates:

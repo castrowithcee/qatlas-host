@@ -54,6 +54,7 @@ func stacksOfSource(ctx context.Context, w io.Writer, path string) []string {
 
 // encodeAdded writes the result of 'source add' with the sizes of the stacks the source now holds.
 func encodeAdded(c *cobra.Command, program *cobracli.Program, path string, fields []output.Field) error {
+	noteStopped(c)
 	sizes := measureStacks(c.Context(), c.ErrOrStderr(), stacksOfSource(c.Context(), c.ErrOrStderr(), path)...)
 	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: append(fields, sizeFields(program.Format(), sizes)...)})
 }

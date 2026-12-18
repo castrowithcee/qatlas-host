@@ -12,6 +12,7 @@ const (
 	textFsSkipped        kittui.TextID = "fs.skipped"
 	textFsNotHere        kittui.TextID = "fs.nothere"
 	textFsFwOn           kittui.TextID = "fs.fw.on"
+	textFsFwOnFwd        kittui.TextID = "fs.fw.on.firewalld"
 	textFsFwOther        kittui.TextID = "fs.fw.other"
 	textFsAreasChosen    kittui.TextID = "fs.areas.chosen"
 	textFsFirewall       kittui.TextID = "fs.firewall"
@@ -46,17 +47,20 @@ const (
 	textKeyFsAreas       kittui.TextID = "key.fsareas"
 	textAskFsFirewall    kittui.TextID = "ask.fs.firewall"
 	textAskFsFwWhat      kittui.TextID = "ask.fs.fw.what"
-	textAskFsFwBack      kittui.TextID = "ask.fs.fw.back"
-	textAskFsFwConfirm   kittui.TextID = "ask.fs.fw.confirm"
-	textAskFsBans        kittui.TextID = "ask.fs.bans"
-	textAskFsAreas       kittui.TextID = "ask.fs.areas"
-	textWhatFsAreas      kittui.TextID = "what.fs.areas"
-	textFsAreaShow       kittui.TextID = "fs.area.show"
-	textFsAreaHide       kittui.TextID = "fs.area.hide"
-	textTitleFsAreas     kittui.TextID = "title.fsareas"
-	textLeadFsAreas      kittui.TextID = "lead.fsareas"
-	textFieldFsAreas     kittui.TextID = "field.fsareas"
-	textHintFsAreas      kittui.TextID = "hint.fsareas"
+	// textFwCanEnable is the hint of the Firewall page where no firewall leads.
+	textFwCanEnable    kittui.TextID = "fw.can.enable"
+	textAskFsFwDocker  kittui.TextID = "ask.fs.fw.docker"
+	textAskFsFwBack    kittui.TextID = "ask.fs.fw.back"
+	textAskFsFwConfirm kittui.TextID = "ask.fs.fw.confirm"
+	textAskFsBans      kittui.TextID = "ask.fs.bans"
+	textAskFsAreas     kittui.TextID = "ask.fs.areas"
+	textWhatFsAreas    kittui.TextID = "what.fs.areas"
+	textFsAreaShow     kittui.TextID = "fs.area.show"
+	textFsAreaHide     kittui.TextID = "fs.area.hide"
+	textTitleFsAreas   kittui.TextID = "title.fsareas"
+	textLeadFsAreas    kittui.TextID = "lead.fsareas"
+	textFieldFsAreas   kittui.TextID = "field.fsareas"
+	textHintFsAreas    kittui.TextID = "hint.fsareas"
 )
 
 func firstSetupOptEnglish() map[kittui.TextID]string {
@@ -69,10 +73,11 @@ func firstSetupOptEnglish() map[kittui.TextID]string {
 		textFsSkipped:       "skipped",
 		textFsNotHere:       "not offered on this system",
 		textFsFwOn:          "on (ufw)",
+		textFsFwOnFwd:       "on (firewalld)",
 		textFsFwOther:       "%s leads, see Security > Firewall",
 		textFsAreasChosen:   "chosen",
-		textFsFirewall: "Turn on the firewall ufw. It blocks every incoming connection except the ports you open. " +
-			"qhost opens SSH on port %s first, so your login keeps working.",
+		textFsFirewall: "Turn on the firewall %[1]s. It blocks every incoming connection except the ports you open. " +
+			"qhost opens SSH on port %[2]s first, so your login keeps working.",
 		textFsFirewallThen: "Then confirm it from a new SSH login: without that, qhost turns the firewall off again after %s.",
 		textFsFwConfirm: "The firewall is on and SSH stays open on port %s. Confirm it from a new SSH login: open a new connection, " +
 			"run sudo qhost setup there and confirm.",
@@ -112,9 +117,11 @@ func firstSetupMoreEnglish() map[kittui.TextID]string {
 		textKeyFsUpdates:    "set up updates",
 		textKeyFsBans:       "install fail2ban",
 		textKeyFsAreas:      "choose parts",
-		textAskFsFirewall:   "Turn on the firewall ufw?",
-		textAskFsFwWhat: "ufw is installed if it is missing, SSH on port %s is opened first, all other incoming connections are blocked " +
-			"and ufw starts at boot. Ports of your services stay closed until you open them under Security > Firewall.",
+		textAskFsFirewall:   "Turn on the firewall %s?",
+		textAskFsFwWhat: "%[1]s is installed if it is missing, SSH on port %[2]s is opened first, all other incoming connections are blocked " +
+			"and %[1]s starts at boot. Ports of your services stay closed until you open them under Security > Firewall.",
+		textFwCanEnable:    "No firewall leads this host. Press n to turn %s on; SSH stays open, and without a confirmation from a new login it is turned off again.",
+		textAskFsFwDocker:  "If Docker runs, it is restarted so that it joins firewalld: its containers stop for a moment, and one without a restart policy stays stopped.",
 		textAskFsFwBack:    "Unless a new login confirms the change within %s, it is taken back, so a mistake cannot lock you out.",
 		textAskFsFwConfirm: "Confirm the firewall?",
 		textAskFsBans:      "fail2ban blocks an address for %[1]s after %[2]s failed SSH logins within %[3]s.",
@@ -139,10 +146,11 @@ func firstSetupOptGerman() map[kittui.TextID]string {
 		textFsSkipped:       "übersprungen",
 		textFsNotHere:       "auf diesem System nicht angeboten",
 		textFsFwOn:          "an (ufw)",
+		textFsFwOnFwd:       "an (firewalld)",
 		textFsFwOther:       "%s führt, siehe Sicherheit > Firewall",
 		textFsAreasChosen:   "gewählt",
-		textFsFirewall: "Schalte die Firewall ufw ein. Sie blockiert jede eingehende Verbindung außer den Ports, die du öffnest. " +
-			"qhost öffnet zuerst SSH auf Port %s, damit deine Anmeldung weiter klappt.",
+		textFsFirewall: "Schalte die Firewall %[1]s ein. Sie blockiert jede eingehende Verbindung außer den Ports, die du öffnest. " +
+			"qhost öffnet zuerst SSH auf Port %[2]s, damit deine Anmeldung weiter klappt.",
 		textFsFirewallThen: "Bestätige sie danach aus einer neuen SSH-Anmeldung. Ohne das schaltet qhost die Firewall nach %s wieder aus.",
 		textFsFwConfirm: "Die Firewall ist an, SSH bleibt auf Port %s offen. Bestätige sie aus einer neuen SSH-Anmeldung: Öffne eine neue " +
 			"Verbindung, führe dort sudo qhost setup aus und bestätige.",
@@ -182,9 +190,11 @@ func firstSetupMoreGerman() map[kittui.TextID]string {
 		textKeyFsUpdates:    "Updates einrichten",
 		textKeyFsBans:       "fail2ban installieren",
 		textKeyFsAreas:      "Bereiche wählen",
-		textAskFsFirewall:   "Die Firewall ufw einschalten?",
-		textAskFsFwWhat: "ufw wird installiert, falls es fehlt, SSH auf Port %s wird zuerst geöffnet, alle anderen eingehenden Verbindungen werden " +
-			"blockiert und ufw startet beim Hochfahren. Ports deiner Dienste bleiben zu, bis du sie unter Sicherheit > Firewall öffnest.",
+		textAskFsFirewall:   "Die Firewall %s einschalten?",
+		textAskFsFwWhat: "%[1]s wird installiert, falls es fehlt, SSH auf Port %[2]s wird zuerst geöffnet, alle anderen eingehenden Verbindungen werden " +
+			"blockiert und %[1]s startet beim Hochfahren. Ports deiner Dienste bleiben zu, bis du sie unter Sicherheit > Firewall öffnest.",
+		textFwCanEnable:    "Keine Firewall führt diesen Host. Drücke n, um %s einzuschalten. SSH bleibt offen, und ohne Bestätigung aus einer neuen Anmeldung wird sie wieder ausgeschaltet.",
+		textAskFsFwDocker:  "Läuft Docker, wird es neu gestartet, damit es sich bei firewalld anmeldet: Seine Container stoppen kurz, und einer ohne Neustart-Regel bleibt gestoppt.",
 		textAskFsFwBack:    "Bestätigt keine neue Anmeldung die Änderung innerhalb von %s, wird sie zurückgenommen, damit ein Fehler dich nicht aussperrt.",
 		textAskFsFwConfirm: "Die Firewall bestätigen?",
 		textAskFsBans:      "fail2ban sperrt eine Adresse für %[1]s nach %[2]s fehlgeschlagenen SSH-Anmeldungen innerhalb von %[3]s.",

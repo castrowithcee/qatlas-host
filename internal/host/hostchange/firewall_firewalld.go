@@ -39,7 +39,9 @@ const zonePlaceholder = "<default-zone>"
 // file of reasons before the change, nil when the change leaves it as it is, and Table the file of the table of the
 // firewall for containers before the change while it is set up (firewall_table.go).
 type firewalldState struct {
-	Zone    string     `json:"zone,omitempty"`
+	Zone string `json:"zone,omitempty"`
+	// Service is the service of the zone the closing removes instead of a port: ssh, once SSH left the port it opens.
+	Service string     `json:"service,omitempty"`
 	Layers  []string   `json:"layers,omitempty"`
 	Kept    string     `json:"kept_reason,omitempty"`
 	Reasons *fileState `json:"reasons,omitempty"`
@@ -57,16 +59,17 @@ func firewalldOpenSentence(port int, proto, reason string) string {
 func firewalldCloseSentence(port int, proto string) string {
 	return fmt.Sprintf("Close port %d (%s) in the firewall: firewalld leads this host, so qhost runs firewall-cmd to remove the port from "+
 		"the default zone of firewalld, in the running firewall and in its permanent configuration, removes its reason from %s and then "+
-		"writes the list of open ports to %s. Whatever listens on this port can no longer be reached from the internet, unless a service "+
-		"of the zone such as ssh opens it; qhost does not change services. The port of the SSH server is never closed. "+
+		"writes the list of open ports to %s. Where the service ssh of the zone opens the port, qhost removes that service instead. "+
+		"Whatever listens on this port can no longer be reached from the internet, unless another service of the zone opens it; qhost "+
+		"does not change other services. The port of the SSH server is never closed. "+
 		"Undo opens the port again with the same reason.", port, proto, hostfirewall.ReasonsFile, hostfirewall.PortsFile)
 }
 
-// firewalldCommand adds or removes the port spec, such as 8080/tcp, in one configuration of the zone.
-func firewalldCommand(zone, layer string, open bool, spec string) Command {
-	op := "--remove-port="
+// firewalldCommand adds or removes the port spec, such as 8080/tcp, or the service in one configuration of the zone.
+func firewalldCommand(zone, layer string, open bool, kind, spec string) Command {
+	op := "--remove-" + kind + "="
 	if open {
-		op = "--add-port="
+		op = "--add-" + kind + "="
 	}
 	argv := []string{hostfirewall.FirewallCmd}
 	if layer == layerPermanent {
@@ -84,11 +87,23 @@ func (c *firewallChange) firewalldCommands() []Command {
 	if len(layers) == 0 {
 		layers = []string{layerRuntime, layerPermanent}
 	}
+	kind := "port"
+	if c.st.Service != "" {
+		kind = "service"
+	}
 	var cmds []Command
 	for _, l := range layers {
-		cmds = append(cmds, firewalldCommand(zone, l, c.open, strconv.Itoa(c.st.Port)+"/"+c.st.Protocol))
+		cmds = append(cmds, firewalldCommand(zone, l, c.open, kind, c.st.entry()))
 	}
 	return cmds
+}
+
+// entry is what the change adds to or removes from the zone: the port or the service.
+func (st firewallState) entry() string {
+	if st.Service != "" {
+		return st.Service
+	}
+	return strconv.Itoa(st.Port) + "/" + st.Protocol
 }
 
 func (c *firewallChange) reasonsCommand() Command {
@@ -132,7 +147,11 @@ func (c *firewallChange) captureFirewalld(ctx context.Context) error {
 	if err != nil {
 		return Refusef("the rules of the firewall cannot be read: %v", err)
 	}
-	layers := c.layersToChange(ports, undo)
+	entries, err := c.zoneEntries(ctx, ports, undo)
+	if err != nil {
+		return err
+	}
+	layers := c.layersToChange(entries, undo)
 	// A file of another format or a damaged one is never overwritten.
 	reasons, _, err := hostfirewall.ReadReasons(c.h.Env.FS)
 	if err != nil {
@@ -147,7 +166,7 @@ func (c *firewallChange) captureFirewalld(ctx context.Context) error {
 		st.Kept, want = current, st.Reason
 	case len(layers) == 0:
 		return Refusef("nothing to close: the zone %s of firewalld does not list port %d (%s); qhost does not close a port that a service "+
-			"of the zone, such as ssh, opens", st.Zone, st.Port, st.Protocol)
+			"of the zone other than ssh opens", st.Zone, st.Port, st.Protocol)
 	default:
 		if err := c.h.refuseSSHPort(ctx, st.Port); err != nil {
 			return err
@@ -165,7 +184,7 @@ func (c *firewallChange) captureFirewalld(ctx context.Context) error {
 // layersToChange are the configurations whose port differs from what the change wants; an undo keeps to the
 // configurations its change touched.
 func (c *firewallChange) layersToChange(ports map[string][]string, undo bool) []string {
-	key := strconv.Itoa(c.st.Port) + "/" + c.st.Protocol
+	key := c.st.entry()
 	var layers []string
 	for _, l := range []string{layerRuntime, layerPermanent} {
 		if slices.Contains(ports[l], key) != c.open && (!undo || slices.Contains(c.st.Layers, l)) {
@@ -197,7 +216,7 @@ func (c *firewallChange) firewalldFiles(running []string, reasons []hostfirewall
 	}
 	key := strconv.Itoa(st.Port) + "/" + st.Protocol
 	open := slices.Contains(running, key)
-	if slices.Contains(st.Layers, layerRuntime) {
+	if st.Service == "" && slices.Contains(st.Layers, layerRuntime) {
 		open = c.open
 	}
 	running = slices.DeleteFunc(slices.Clone(running), func(p string) bool { return p == key })
@@ -221,12 +240,15 @@ func (c *firewallChange) firewalldFiles(running []string, reasons []hostfirewall
 
 // checkFirewalld checks the configurations the change touched and, once resolved, the file of reasons.
 func (c *firewallChange) checkFirewalld(ctx context.Context) error {
-	st := c.st
-	ports, err := c.h.firewalldPorts(ctx, st.Zone)
+	st, read := c.st, c.h.firewalldPorts
+	if st.Service != "" {
+		read = c.h.firewalldServices
+	}
+	ports, err := read(ctx, st.Zone)
 	if err != nil {
 		return err
 	}
-	key, state := strconv.Itoa(st.Port)+"/"+st.Protocol, "closed"
+	key, state := st.entry(), "closed"
 	if c.open {
 		state = "open"
 	}
@@ -251,7 +273,7 @@ func (h FirewallHost) checkRecordedFirewalld(st firewallState) error {
 	bad := errors.New("the recorded state of firewalld is not usable")
 	switch st.Firewall {
 	case fwUFW:
-		if st.firewalldState.Zone != "" || len(st.Layers) > 0 || st.Kept != "" || st.Reasons != nil {
+		if st.firewalldState.Zone+st.Service != "" || len(st.Layers) > 0 || st.Kept != "" || st.Reasons != nil {
 			return bad
 		}
 		return nil
@@ -259,7 +281,7 @@ func (h FirewallHost) checkRecordedFirewalld(st firewallState) error {
 	default:
 		return bad
 	}
-	if !hostfirewall.ValidZone(st.Zone) || !validLayers(st.Layers) {
+	if !hostfirewall.ValidZone(st.Zone) || !validLayers(st.Layers) || !validClosedService(st) {
 		return bad
 	}
 	if st.Kept != "" {

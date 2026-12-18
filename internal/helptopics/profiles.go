@@ -34,10 +34,10 @@ Building blocks of format 1 (each is an entry of the file):
 - ssh: harden (key login only, no root login) and port, a number from 1 to 65535 or random for a random port from a sensible range.
 - firewall: ports, each with port, proto (tcp or udp) and a reason that says why it is open.
 - updates: automatic, whether security updates are installed automatically.
-- recipes: a list of recipe names.
+- recipes: a list of recipe names, as qhost software list shows them. check and the first setup refuse a name this version of qhost does not know and name it.
 - areas: a list of purpose areas to show; deploy is the only one today.
 qhost checks the format of all of them. A block is supported once qhost can read the actual state of the host and plan the change; today that is updates, whose change is updates.auto-setup: security updates only, no restart, at the place Updates of the host of the schedule. qhost has no action that turns automatic updates off, so automatic: false on a host that has them on is only shown. check shows every other valid entry as not-supported-yet.
-A one-time setup file is applied by the first setup: sudo qhost setup --file <file>, or p on its page with the text pasted, checks the file against the host, shows per entry what fits and every change with its commands, runs what fits after one confirmation and lists the rest with where to do it in qhost (see qhost setup --help).
+A one-time setup file is applied by the first setup: sudo qhost setup --file <file>, or p on its page with the text pasted, checks the file against the host, shows per entry what fits and every change with its commands, runs what fits after one confirmation (recipes are installed, taken over where the tool is there already, or kept where qhost leads them) and lists the rest with where to do it in qhost (see qhost setup --help).
 
 Checking:
 - qhost profile check [file] reads the file or standard input (up to 64 KiB) and prints entry, status and message. The status is fits, differs (valid, but the host is not as the entry wants, with what differs), not-read (the state of the host could not be read), does-not-fit or not-supported-yet. An unknown entry or field, a field given twice, anchors, and several YAML documents do not fit. Exit code 1 if an entry does not fit, 0 when the host only differs.

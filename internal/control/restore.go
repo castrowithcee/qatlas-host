@@ -7,6 +7,14 @@ import "time"
 // the database containers by Compose service. It takes RestorePartsArgs, answers RestoreParts and changes nothing.
 const BackupRestorePartsCommand = "backup.restore.parts"
 
+// BackupRestoreCreateCommand creates what a stopped stack lacks before its data comes back: its containers with their
+// networks and volumes, as its compose files describe them, without starting anything. It takes RestorePartsArgs and
+// answers RestoreCreated. Only root runs it, during a restore.
+const BackupRestoreCreateCommand = "backup.restore.create"
+
+// RestoreCreateTimeout is how long a client should wait for BackupRestoreCreateCommand, which may pull the images.
+const RestoreCreateTimeout = time.Hour
+
 // BackupDumpLoadCommand loads the dump a restore left for a database container of a stack into it, from the folder
 // dbdump.StageDirName of the state folder: it starts the container when it does not run and runs the load tool of
 // the image inside it. It takes DumpLoadArgs and answers DumpLoadArgs. Only root runs it, during a restore.
@@ -31,12 +39,23 @@ type RestoreParts struct {
 	// AnonymousVolumes says a container of the stack uses an anonymous volume, which a restore leaves as it is:
 	// its name changes with the container.
 	AnonymousVolumes bool `json:"anonymous_volumes,omitempty"`
+	// Create says the stack has no container here or lacks one of Volumes, so BackupRestoreCreateCommand comes before
+	// the data; First that it was never deployed, so a first run starts it instead of a start.
+	Create bool `json:"create,omitempty"`
+	First  bool `json:"first,omitempty"`
 }
 
-// RestoreVolume is a named volume of the stack: the Docker volume and its folder on the host.
+// RestoreCreated answers BackupRestoreCreateCommand with the volumes of the stack a restore fills.
+type RestoreCreated struct {
+	Volumes []RestoreVolume `json:"volumes"`
+}
+
+// RestoreVolume is a named volume of the stack: the Docker volume and its folder on the host, which is empty for one that
+// is Missing.
 type RestoreVolume struct {
 	Name       string `json:"name"`
 	Mountpoint string `json:"mountpoint"`
+	Missing    bool   `json:"missing,omitempty"`
 }
 
 // RestoreDump is a database container of the stack by its Compose service, the database by its image and the name of

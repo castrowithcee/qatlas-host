@@ -15,7 +15,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
-// ActionFirewallEnable turns ufw on where no firewall leads the host: it installs ufw when it is missing, opens the
+// ActionFirewallEnable turns the firewall of the system on where none leads the host: firewalld on the RHEL family
+// (firewall_enable_firewalld.go), ufw on Debian and Ubuntu. For ufw it installs ufw when it is missing, opens the
 // ports of the SSH server with a reason, blocks incoming connections by default and turns ufw on. It takes no
 // argument. Unless a new login confirms it within FirewallEnableRevertAfter, the root helper takes it back, so that a
 // mistake cannot lock the admin out. Ports that Docker publishes are not opened here: the firewall for containers
@@ -39,6 +40,11 @@ type enableState struct {
 	Files     []fileState `json:"files"`
 	Installed bool        `json:"installed,omitempty"`
 	Unit      string      `json:"unit,omitempty"`
+	// Firewall is fwFirewalld for a change of firewalld; empty is ufw. Zone is its default zone and Docker says that
+	// Docker runs and restarts with the firewall.
+	Firewall string `json:"firewall,omitempty"`
+	Zone     string `json:"zone,omitempty"`
+	Docker   bool   `json:"docker,omitempty"`
 }
 
 func (h FirewallHost) enableFiles() []string {
@@ -58,6 +64,9 @@ type enableChange struct {
 func (h FirewallHost) planEnable(args []string, _ []byte) (Plan, error) {
 	if len(args) != 0 {
 		return Plan{}, Argf("%s takes no argument", ActionFirewallEnable)
+	}
+	if hostfirewall.ToEnable(h.Env.FS) == fwFirewalld {
+		return h.planEnableFirewalld(), nil
 	}
 	c := &enableChange{h: h}
 	if h.Env.FS != nil {
@@ -107,21 +116,16 @@ func (c *enableChange) commands(preview bool) []Command {
 
 func (c *enableChange) capture(ctx context.Context) (json.RawMessage, error) {
 	h := c.h
-	be := pkgmgr.Detect(pkgmgr.Env{FS: h.Env.FS})
-	if be == nil || be.Name() != "apt" {
-		return nil, Refusef("qhost turns on ufw on Debian and Ubuntu only. On a host of the RHEL family firewalld is the firewall: " +
-			"turn it on yourself, and qhost then leads it")
+	if hostfirewall.ToEnable(h.Env.FS) != fwUFW {
+		return nil, Refusef("qhost turns on ufw on Debian and Ubuntu and firewalld on the RHEL family; this host is neither")
 	}
 	if err := h.refuseLedFirewall(ctx); err != nil {
 		return nil, err
 	}
-	ssh, err := h.SSHPorts(ctx)
-	if err != nil || len(ssh) == 0 {
-		return nil, Refusef("qhost cannot read the port of the SSH server (sshd -T), so it cannot keep your login open and does not turn the firewall on")
+	var err error
+	if c.ports, err = h.portsToKeep(ctx); err != nil {
+		return nil, err
 	}
-	c.ports = slices.Clone(ssh)
-	slices.Sort(c.ports)
-	c.ports = slices.Compact(c.ports)
 	c.st.Installed = !hostfirewall.PackageInstalled(h.Env.FS, ufwPackage)
 	if !c.st.Installed {
 		out, _ := h.Env.Run(ctx, "systemctl", "is-enabled", ufwPackage)
@@ -133,6 +137,17 @@ func (c *enableChange) capture(ctx context.Context) (json.RawMessage, error) {
 		return nil, err
 	}
 	return json.Marshal(c.st)
+}
+
+// portsToKeep are the ports of the SSH server, which stay open; without them the firewall would cut the login.
+func (h FirewallHost) portsToKeep(ctx context.Context) ([]int, error) {
+	ssh, err := h.SSHPorts(ctx)
+	if err != nil || len(ssh) == 0 {
+		return nil, Refusef("qhost cannot read the port of the SSH server (sshd -T), so it cannot keep your login open and does not turn the firewall on")
+	}
+	ports := slices.Clone(ssh)
+	slices.Sort(ports)
+	return slices.Compact(ports), nil
 }
 
 // captureFiles reads the files before the change and, where the folder of the list exists, builds the list after it.
@@ -180,6 +195,8 @@ func (h FirewallHost) refuseLedFirewall(ctx context.Context) error {
 	switch {
 	case hostfirewall.UFWEnabled(ctx, h.Env):
 		return Refusef("ufw is turned on already, so there is nothing to do")
+	case hostfirewall.ToEnable(h.Env.FS) == fwFirewalld && hostfirewall.FirewalldLeads(ctx, h.Env):
+		return Refusef("firewalld is turned on already, so there is nothing to do")
 	case hostfirewall.PleskLeads(h.Env.FS):
 		other = "the firewall module of Plesk"
 	case hostfirewall.FirewalldLeads(ctx, h.Env):
@@ -191,7 +208,7 @@ func (h FirewallHost) refuseLedFirewall(ctx context.Context) error {
 	default:
 		return nil
 	}
-	return Refusef("another firewall (%s) leads this host, and qhost only assesses it: it turns ufw on only where no firewall leads, "+
+	return Refusef("another firewall (%s) leads this host, and qhost only assesses it: it turns a firewall on only where none leads, "+
 		"so that two firewalls never fight over the rules", other)
 }
 
@@ -261,12 +278,23 @@ func (c *enableChange) check(ctx context.Context) error {
 	return nil
 }
 
-// inverseEnable turns ufw off and puts the recorded files back. Its Commands are also the way back from a failed change.
+// inverseEnable takes the change back in the firewall it was made in.
 func (h FirewallHost) inverseEnable(prev json.RawMessage) (Plan, error) {
 	var st enableState
 	if err := decodeState(prev, &st); err != nil {
 		return Plan{}, err
 	}
+	switch st.Firewall {
+	case "":
+		return h.inverseEnableUFW(st)
+	case fwFirewalld:
+		return h.inverseEnableFirewalld(st)
+	}
+	return Plan{}, fmt.Errorf("the recorded state of the firewall is not usable")
+}
+
+// inverseEnableUFW turns ufw off and puts the recorded files back. Its Commands are also the way back from a failed change.
+func (h FirewallHost) inverseEnableUFW(st enableState) (Plan, error) {
 	bad := fmt.Errorf("the recorded state of ufw is not usable")
 	if st.Unit != "" && st.Unit != "enabled" && st.Unit != "disabled" || st.Installed && st.Unit != "" || len(st.Files) == 0 {
 		return Plan{}, bad

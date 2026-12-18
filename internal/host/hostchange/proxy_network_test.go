@@ -25,8 +25,8 @@ func TestRemoveProxyTakesTheNetworkAwayAndUndoStartsItAgain(t *testing.T) {
 		t.Fatalf("docker %v", e.docker)
 	}
 	checkDownBeforeFiles(t, w.calls)
-	if w.file("srv/stacks/traefik/compose.yaml") != "" || w.file("srv/stacks/traefik/dynamic/qhost-app.example.org.yml") == "" {
-		t.Error("the files of the recipe stay or the data goes")
+	if w.file("srv/stacks/traefik/compose.yaml") != "" || w.file("srv/stacks/traefik/dynamic/qhost-app.example.org.yml") != "" {
+		t.Error("the files of the recipe or of the routes stay")
 	}
 	undo, err := w.runner.Undo(context.Background(), res.Entry.ID)
 	if err != nil || undo.Entry.Result != ResultApplied {
@@ -89,7 +89,7 @@ func TestInstallProxyAfterTheRemovalOfTheOtherStartsARun(t *testing.T) {
 	w.mustApply(ActionRecipeRemove, recipe.TraefikRecipeName)
 	f.deployed = nil
 	plan, err := w.runner.Registry.Preview(ActionRecipeInstall, []string{recipe.CaddyRecipeName})
-	if err != nil || !strings.Contains(commandsText(plan.Commands), stepRouteApply+" start caddy") {
+	if err != nil || !strings.Contains(commandsText(plan.Commands), stepStackStart+" caddy") {
 		t.Fatalf("the preview does not start caddy: %v %s", err, commandsText(plan.Commands))
 	}
 	w.mustApply(ActionRecipeInstall, recipe.CaddyRecipeName)

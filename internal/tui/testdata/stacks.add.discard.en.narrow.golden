@@ -9,9 +9,9 @@
          ╚═════════════════════════════════════════════╝
   ╔═ Discard the changes ════════════════════════════╗  
   ║ ⚠ Discard the changes to this form?              ║  
-  ║                                                  ║  
-  ║ The changes you made here are lost.              ║  
-  ║                                                  ║  
+  ║                                                  ║─╮
+  ║ The changes you made here are lost.              ║ │
+  ║                                                  ║─╯
   ║ [ yes, do it ]  [ enter cancel ]                 ║  
   ║ y yes, do it  n/esc/enter cancel                 ║  
   ╚══════════════════════════════════════════════════╝  

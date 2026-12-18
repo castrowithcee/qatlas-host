@@ -44,6 +44,20 @@ func runsAnswer(err error) error {
 	return err
 }
 
+// deployStack starts a manual run. A stopped stack is refused, but with a.First one that was never deployed starts its
+// first run.
+func deployStack(ctx context.Context, eng *sourceSet, a control.DeployArgs) (engine.RunInfo, error) {
+	info, err := eng.Trigger(ctx, a.Stack)
+	if !a.First || !errors.Is(err, engine.ErrStackStopped) {
+		return info, err
+	}
+	first, ferr := routed(eng, a.Stack, func(e *engine.Engine) (engine.RunInfo, error) { return e.FirstRun(ctx, a.Stack) })
+	if errors.Is(ferr, engine.ErrRanBefore) {
+		return info, err
+	}
+	return first, ferr
+}
+
 func registerRunCommands(r *control.Registry, eng *sourceSet, version string, started time.Time, window func() *control.WindowResult, hostBackupOff func() bool) error {
 	commands := map[string]control.Command{
 		control.StatusCommand: reading(func(ctx context.Context, _ json.RawMessage) (any, error) {
@@ -54,7 +68,7 @@ func registerRunCommands(r *control.Registry, eng *sourceSet, version string, st
 			if err := decodeArgs(raw, &a); err != nil {
 				return nil, err
 			}
-			info, err := eng.Trigger(ctx, a.Stack)
+			info, err := deployStack(ctx, eng, a)
 			if err != nil {
 				return nil, runsAnswer(err)
 			}

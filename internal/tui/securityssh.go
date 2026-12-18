@@ -16,7 +16,7 @@ import (
 // The SSH port is moved in steps the page leads through, so that nobody needs to know the action IDs: n opens the form
 // (which opens the port in ufw, where qhost leads it, and lets SSH listen on both ports for a trial), then n confirms
 // the waiting change with the confirmation of the Overview, then n finishes (SSH on the new port only, the old port
-// closed in ufw). The finish is offered only once the confirmation is there and this login came in on the new port;
+// closed in the firewall). The finish is offered only once the confirmation is there and this login came in on the new port;
 // the actions refuse in every other case, and their refusal is shown.
 
 const formSSHPort formKind = 914
@@ -28,7 +28,8 @@ type sshPortState struct {
 	ports     []int
 	changed   bool
 	suggested int
-	ufwLeads  bool
+	// fwLeads says that ufw or firewalld leads, where qhost opens and closes the ports.
+	fwLeads   bool
 	loginPort int
 	// trialID and trial are the change of ssh.port that waits for its confirmation and its new port, from the journal.
 	trialID string
@@ -101,7 +102,7 @@ func (m *Model) sshPortAction() tea.Cmd {
 	f := m.newSettingsForm(formSSHPort, textTitleSSHPort, []kittui.FormField{textField(fieldSSHPort, textFieldSSHPort, textHintSSHPort, suggested)})
 	if f != nil {
 		lead := textLeadSSHPortForeig
-		if m.sec.port.ufwLeads {
+		if m.sec.port.fwLeads {
 			lead = textLeadSSHPortUFW
 		}
 		f.form.SetLead(lead)
@@ -121,7 +122,7 @@ func (m *Model) submitSSHPort(f *settingsForm, v map[kittui.FieldID]kittui.FormV
 		then:     func(bool) tea.Cmd { return tea.Batch(m.readSSH(), m.readRevert()) }}
 	move.lead = []kittui.DialogLine{{Text: t.Lookup(textAskSSHPortBack, port, sshRevertAfter), Style: kittui.StyleWarn}}
 	ask := move
-	if m.sec.port.ufwLeads {
+	if m.sec.port.fwLeads {
 		plan, refusal := m.planHost(move)
 		if refusal != "" {
 			f.problems(kittui.FormProblem{Field: fieldSSHPort, Cause: refusal, NextStep: t.Lookup(textFormFix)})
@@ -145,7 +146,7 @@ func (m *Model) submitSSHPort(f *settingsForm, v map[kittui.FieldID]kittui.FormV
 	return nil
 }
 
-// askSSHFinish asks to let SSH listen on this login's port only; where qhost leads ufw it then closes the old port.
+// askSSHFinish asks to let SSH listen on this login's port only; where qhost leads the firewall it then closes the old port.
 func (m *Model) askSSHFinish() tea.Cmd {
 	t, p := m.text, m.sec.port
 	port := strconv.Itoa(p.loginPort)
@@ -159,7 +160,7 @@ func (m *Model) askSSHFinish() tea.Cmd {
 		then: func(bool) tea.Cmd { return m.readSSH() }}
 	finish.lead = []kittui.DialogLine{{Text: t.Lookup(textAskSSHFinishWhat, port)}}
 	switch {
-	case p.ufwLeads && len(old) == 1:
+	case p.fwLeads && len(old) == 1:
 		finish.next = &hostAsk{id: hostchange.ActionFirewallClose, args: []string{old[0], "tcp"}, danger: true, question: t.Lookup(textAskSSHClose, old[0]),
 			then: func(bool) tea.Cmd { return m.readSSH() }}
 		finish.lead = append(finish.lead, kittui.DialogLine{Text: t.Lookup(textAskSSHFinishUFW, old[0]), Style: kittui.StyleWarn})
@@ -211,7 +212,7 @@ func (m *Model) sshPortLines(width int) []string {
 	}
 	if step != portConfirmed {
 		hint(t.Lookup(textSecPortProvider), kittui.StyleWarn)
-		if !p.ufwLeads {
+		if !p.fwLeads {
 			hint(t.Lookup(textSecPortForeignFW), kittui.StyleWarn)
 		}
 	}

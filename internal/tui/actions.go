@@ -487,7 +487,7 @@ func (m *Model) step() tea.Cmd {
 func callService(ctx context.Context, b Backend, kind actionKind, stack string, p plan) (any, error) {
 	switch kind {
 	case kindDeploy:
-		return b.Deploy(ctx, stack)
+		return deployByPerson(ctx, b, stack)
 	case kindUpdate:
 		return b.Update(ctx, p.updateArgs(stack))
 	case kindPause:

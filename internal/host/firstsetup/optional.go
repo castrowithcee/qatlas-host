@@ -7,6 +7,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // The optional steps come after the required ones. The person may skip each; a step that is done, or that does not
@@ -28,11 +30,13 @@ const BanRecipe = "fail2ban"
 
 // Facts is what the optional steps read from the host. The zero value has every optional step done.
 type Facts struct {
-	// Apt says the host has apt: qhost turns ufw on there only.
-	Apt bool
+	// Firewall names the firewall firewall.enable turns on here, ufw or firewalld; empty for none.
+	Firewall string
 	// Bans says the host has a package manager the ban recipe installs with.
 	Bans bool
-	// OtherFirewall names a firewall other than ufw that leads the host (firewalld, nftables, iptables or plesk).
+	// Firewalld says firewalld leads the firewall, as ufw does on Debian and Ubuntu; OtherFirewall names a firewall
+	// other than these two (nftables, iptables or plesk).
+	Firewalld     bool
 	OtherFirewall string
 	// ContainersOff says ufw leads and the ports Docker publishes still pass in front of it, where qhost can change that.
 	ContainersOff bool
@@ -40,6 +44,12 @@ type Facts struct {
 	Auto pkgmgr.AutoUpdates
 	// BanTool names the running tool that bans addresses (fail2ban or crowdsec); empty when none runs.
 	BanTool string
+	// Backend is the package manager of the host, "apt" or "dnf"; empty when qhost knows none.
+	Backend string
+	// Recipes is what the host has of each recipe, by name; a recipe that could not be read is missing.
+	Recipes map[string]recipe.Detection
+	// NoDeploy says no deploy service is set up.
+	NoDeploy bool
 	// AreasOpen says no purpose area has a choice yet and no deploy service is set up.
 	AreasOpen bool
 }
@@ -49,7 +59,7 @@ func ReadFacts(ctx context.Context) Facts {
 	env := pkgmgr.SystemEnv()
 	fw := hostfirewall.SystemEnv()
 	be := pkgmgr.Detect(env)
-	f := Facts{Apt: be != nil && be.Name() == "apt", Bans: be != nil}
+	f := Facts{Firewall: hostfirewall.ToEnable(fw.FS), Bans: be != nil, Backend: pkgmgr.BackendName(env), Recipes: readRecipes(ctx, env)}
 	if auto, err := pkgmgr.ReadAuto(ctx, env); err == nil {
 		f.Auto = auto
 	}
@@ -62,10 +72,38 @@ func ReadFacts(ctx context.Context) Facts {
 	return f
 }
 
+// Leads says that a firewall qhost opens and closes ports in leads the host.
+func (s State) Leads() bool { return s.UFW || s.Firewalld }
+
+// readRecipes detects every recipe of the build. Without the state file of the recipes it finds none, so that nothing
+// is taken for a tool of somebody else.
+func readRecipes(ctx context.Context, env pkgmgr.Env) map[string]recipe.Detection {
+	st, err := recipe.ReadState()
+	if err != nil {
+		return nil
+	}
+	out := map[string]recipe.Detection{}
+	reg := recipes.Default().For(pkgmgr.BackendName(env))
+	for _, name := range reg.Names() {
+		rec, _ := reg.Get(name)
+		if d, err := recipe.Detect(ctx, packages{env}, rec, st); err == nil {
+			out[name] = d
+		}
+	}
+	return out
+}
+
+// packages reads the installed packages for the detection of the recipes.
+type packages struct{ env pkgmgr.Env }
+
+func (p packages) Installed(ctx context.Context, names []string) (map[string]string, error) {
+	return pkgmgr.Installed(ctx, p.env, names)
+}
+
 func (s State) doneOptional(step Step) bool {
 	switch step {
 	case StepFirewall:
-		return s.UFW || s.OtherFirewall != "" || !s.Apt
+		return s.Leads() || s.OtherFirewall != "" || s.Firewall == ""
 	case StepContainers:
 		return !(s.UFW && s.ContainersOff)
 	case StepUpdates:

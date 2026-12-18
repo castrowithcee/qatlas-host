@@ -111,11 +111,10 @@ func (c Collection) PlanWith(reg *Registry, find Finder, choice, settings map[st
 			return nil, err
 		}
 		rec, _ := reg.Get(name)
-		d, err := find(rec)
+		step, err := memberOf(rec, find)
 		if err != nil {
 			return nil, err
 		}
-		step := Member{Recipe: name, Do: doFor(d)}
 		if s.Choice() {
 			if _, err := rec.Check(settings); err != nil {
 				return nil, err
@@ -128,6 +127,29 @@ func (c Collection) PlanWith(reg *Registry, find Finder, choice, settings map[st
 		steps = append(steps, step)
 	}
 	return steps, nil
+}
+
+// Members says in the order of names what happens to each recipe, as a collection of them would do it without any
+// settings. A name that is no recipe is an error.
+func Members(reg *Registry, find Finder, names []string) ([]Member, error) {
+	out := make([]Member, 0, len(names))
+	for _, n := range names {
+		rec, ok := reg.Get(n)
+		if !ok {
+			return nil, reg.Unknown(n)
+		}
+		m, err := memberOf(rec, find)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, m)
+	}
+	return out, nil
+}
+
+func memberOf(rec Recipe, find Finder) (Member, error) {
+	d, err := find(rec)
+	return Member{Recipe: rec.Name, Do: doFor(d)}, err
 }
 
 func doFor(d Detection) Do {

@@ -87,6 +87,24 @@ func TestStackServiceStopWaitsForTheRunThatIsActive(t *testing.T) {
 	}
 }
 
+func TestStackServiceStartTakesTheRunThatIsActive(t *testing.T) {
+	old := stackRetryEvery
+	stackRetryEvery = time.Millisecond
+	t.Cleanup(func() { stackRetryEvery = old })
+	asked := 0
+	startFakeService(t, fakeHandlers{
+		control.DeployCommand: func(json.RawMessage) any {
+			if asked++; asked < 3 {
+				return control.NewError(control.CodeNoSuchStack, "no such stack")
+			}
+			return control.NewError(control.CodeRunActive, "a run of the stack is active")
+		},
+	})
+	if err := (stackService{}).Start(context.Background(), "box"); err != nil || asked != 3 {
+		t.Fatalf("err %v asked %d", err, asked)
+	}
+}
+
 func TestStackServiceWaitsForTheStackBeforeItWritesASecretAndStartsARun(t *testing.T) {
 	old := stackRetryEvery
 	stackRetryEvery = time.Millisecond

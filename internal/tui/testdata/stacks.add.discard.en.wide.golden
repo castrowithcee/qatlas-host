@@ -8,9 +8,9 @@
 > Folder ║ /srv/stacks-example_                                                                                        ║
          ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
          absolute path; it i╔═ Discard the changes ════════════════════════════════════════╗                            
-                            ║ ⚠ Discard the changes to this form?                          ║                            
-                            ║                                                              ║                            
-                            ║ The changes you made here are lost.                          ║                            
+         ╭──────────────────║ ⚠ Discard the changes to this form?                          ║───────────────────────────╮
+  Stacks │ start            ║                                                              ║                         ▾ │
+         ╰──────────────────║ The changes you made here are lost.                          ║───────────────────────────╯
                             ║                                                              ║                            
                             ║ [ yes, do it ]  [ enter cancel ]                             ║                            
                             ║ y yes, do it  n/esc/enter cancel                             ║                            

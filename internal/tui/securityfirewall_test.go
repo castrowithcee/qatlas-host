@@ -166,3 +166,23 @@ func TestGoldenSecurityFirewall(t *testing.T) {
 		}
 	}
 }
+
+func TestFirewallPageTurnsTheFirewallOfTheSystemOn(t *testing.T) {
+	none := `{"kind":"none","control":"can-lead","active":false,"rules":"read","can_enable":"firewalld","notes":[],"note_items":[],"ports":[` +
+		`{"port":24680,"protocol":"tcp","origin":"host","service":"sshd","reach":"open"},{"port":24680,"protocol":"tcp","origin":"host","service":"sshd","reach":"open"}]}`
+	m, _, _ := firewallModel(t, i18n.English, 1000, none, "")
+	if screen := flat(m.render()); !strings.Contains(screen, "Press n to turn firewalld on") || strings.Contains(screen, "this page only reads") {
+		t.Errorf("the page does not name the way:\n%s", screen)
+	}
+	send(m, "n")
+	screen := flat(m.render())
+	for _, w := range []string{"Turn on the firewall firewalld?", "SSH on port 24680", "If Docker runs, it is restarted", "taken back"} {
+		if !strings.Contains(screen, w) {
+			t.Errorf("the question lacks %q:\n%s", w, screen)
+		}
+	}
+	m, _, _ = firewallModel(t, i18n.English, 1000, strings.Replace(none, `"can_enable":"firewalld",`, "", 1), "")
+	if send(m, "n"); m.modal != nil {
+		t.Error("the page offers to turn on a firewall this system does not have")
+	}
+}
