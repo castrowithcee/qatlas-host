@@ -26,6 +26,7 @@ Example:
 - A missing or empty folder is cloned from --url, or without --url created as an empty stack folder without a remote; a clone is taken over, a repository without a remote is bound locally, a folder of files gets a first commit of the files its stacks refer to.
 - Files left out go into a block of the .gitignore; --include <path> chooses an unclear file in advance.
 - --expect-effect applies exactly the effect that 'source inspect' showed; --engine names the Docker engine.
+- --stopped keeps the stacks of the folder stopped, so that on a fresh host none starts before 'qhost backup restore-stack' brought its data; 'qhost stack deploy' starts one without.
 - Run it with sudo. --yes never confirms a host key.
 
 Examples:

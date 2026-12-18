@@ -31,7 +31,7 @@ func TestFormTabRunsOverFieldsThenButtons(t *testing.T) {
 func TestEnterOnSaveSavesAndEnterOnDiscardClosesAnUnchangedForm(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, toFolders...)
-	send(m, "n", "tab")
+	send(m, "n", "tab", "tab")
 	send(m, "enter") // Save with no values: refused with a problem, the form stays.
 	if !formOpen(m) || m.modal != nil {
 		t.Fatal("save of an empty form")

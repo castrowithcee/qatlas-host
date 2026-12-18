@@ -143,6 +143,9 @@ func (f *addFlow) sudoArgs() []string {
 		return append(append(args, end...), path, f.url)
 	}
 	args := []string{"source", "add"}
+	if f.stopped {
+		args = append(args, "--stopped")
+	}
 	switch f.res.Case {
 	case control.SourceCaseClone, control.SourceCaseAdopt:
 		args = append(args, "--url", f.url, "--fingerprint", f.probe.Fingerprint, "--expect-effect", f.effect)

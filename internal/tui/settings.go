@@ -19,8 +19,9 @@ type settingsState struct {
 	// engine is the instance chosen for the pages of credentials and notification channels; empty before a choice.
 	engine string
 	gen    int
-	// busy is set while a write is under way; the interface takes no key but quit then.
-	busy bool
+	// busy is set while a write is under way; the interface takes no key but quit then. addStopped is the answer of the
+	// last folder form, see keepStopped.
+	busy, addStopped bool
 	// work is what the write under way does, for the line of the form.
 	work workState
 	form *settingsForm

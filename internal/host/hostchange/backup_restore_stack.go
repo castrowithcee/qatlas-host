@@ -3,13 +3,9 @@ package hostchange
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
-	"io/fs"
 	"os"
-	"os/exec"
 	"path"
-	"path/filepath"
 	"regexp"
 	"slices"
 	"strings"
@@ -32,16 +28,20 @@ const (
 	// dockerVolumes is where the system engine keeps its volumes and the regular backup saves them.
 	dockerVolumes = "/var/lib/docker/volumes"
 
-	stepStackRestoreStop  = "stack-restore-stop"
-	stepStackRestoreData  = "stack-restore-data"
-	stepStackDumpLoad     = "stack-dump-load"
-	stepStackRestoreStart = "stack-restore-start"
+	stepStackRestoreStop   = "stack-restore-stop"
+	stepStackRestoreCreate = "stack-restore-create"
+	stepStackRestoreData   = "stack-restore-data"
+	stepStackDumpLoad      = "stack-dump-load"
+	stepStackRestoreStart  = "stack-restore-start"
+	stepStackRestoreFirst  = "stack-restore-first-run"
 
 	// stackDataTimeout bounds the copy of one folder or volume, stackCallTimeout a stop or start of the stack and
-	// stackLoadTimeout the load of one dump.
-	stackDataTimeout = 6 * time.Hour
-	stackCallTimeout = 15 * time.Minute
-	stackLoadTimeout = 2*time.Hour + time.Minute
+	// stackLoadTimeout the load of one dump. stackCreateTimeout bounds the creation of a stack, which may pull its images;
+	// its first run has a limit of its own, below stackDataTimeout.
+	stackDataTimeout   = 6 * time.Hour
+	stackCallTimeout   = 15 * time.Minute
+	stackLoadTimeout   = 2*time.Hour + time.Minute
+	stackCreateTimeout = time.Hour + time.Minute
 
 	// The ways a stack has its database saved, the DumpWay values of the deploy service.
 	wayDump    = "dump"
@@ -59,10 +59,16 @@ type StackParts struct {
 	Dumps   []StackDump
 	// Anonymous says a container of the stack uses an anonymous volume, which a restore leaves as it is.
 	Anonymous bool
+	// Create says the stack has no container on this host or lacks a volume, so it is created before its data comes back;
+	// First that it was never deployed, so its first run starts it.
+	Create, First bool
 }
 
-// StackVolume is a Docker volume and its folder on the host.
-type StackVolume struct{ Name, Mountpoint string }
+// StackVolume is a Docker volume and its folder on the host, which is empty for one that is Missing.
+type StackVolume struct {
+	Name, Mountpoint string
+	Missing          bool
+}
 
 // StackDump is a database container by its Compose service, the kind of its database and the name of the file of its
 // dump in the folder of the stack.
@@ -74,6 +80,10 @@ type StackRestore interface {
 	// Stop stops the stack and keeps it stopped until Start; Start starts it and checks it.
 	Stop(ctx context.Context, stack string) error
 	Start(ctx context.Context, stack string) error
+	// Create makes the containers, networks and volumes the stopped stack lacks, starts none and answers its volumes.
+	Create(ctx context.Context, stack string) ([]StackVolume, error)
+	// FirstRun starts the first run of a stack that was never deployed and waits for its end.
+	FirstRun(ctx context.Context, stack string) error
 	// LoadDump loads the dump left in the state folder of the service into the database container of service.
 	LoadDump(ctx context.Context, stack, service string) error
 }
@@ -83,8 +93,12 @@ type noStackRestore struct{}
 func (noStackRestore) Parts(context.Context, string) (StackParts, error) {
 	return StackParts{}, errNoStackService
 }
-func (noStackRestore) Stop(context.Context, string) error             { return errNoStackService }
-func (noStackRestore) Start(context.Context, string) error            { return errNoStackService }
+func (noStackRestore) Stop(context.Context, string) error     { return errNoStackService }
+func (noStackRestore) Start(context.Context, string) error    { return errNoStackService }
+func (noStackRestore) FirstRun(context.Context, string) error { return errNoStackService }
+func (noStackRestore) Create(context.Context, string) ([]StackVolume, error) {
+	return nil, errNoStackService
+}
 func (noStackRestore) LoadDump(context.Context, string, string) error { return errNoStackService }
 
 var stackRestore StackRestore = noStackRestore{}
@@ -106,7 +120,8 @@ func volumeData(name string) string { return path.Join(dockerVolumes, name, "_da
 
 // RestoreStackParts turns the answer of the deploy service into the arguments of ActionBackupRestoreStack after
 // the stack: way=<way>, then folder=<path>, volume=<name> and dump=<kind>/<service>/<file> for each, and anonymous=yes
-// when the stack uses anonymous volumes. It refuses a volume
+// when the stack uses anonymous volumes. new=<name> follows the volumes for each one this host lacks, and create=yes and
+// first=yes say that the stack is created and that its first run starts it. It refuses a volume
 // that lies elsewhere than where the regular backup saves the volumes.
 func RestoreStackParts(p StackParts) ([]string, error) {
 	out := []string{"way=" + p.Way}
@@ -114,16 +129,27 @@ func RestoreStackParts(p StackParts) ([]string, error) {
 		out = append(out, "folder="+f)
 	}
 	for _, v := range p.Volumes {
-		if v.Mountpoint != volumeData(v.Name) {
+		if !v.Missing && v.Mountpoint != volumeData(v.Name) {
 			return nil, Refusef("the volume %s lies at %s, which the regular backup does not save; only volumes in %s can be restored", v.Name, v.Mountpoint, dockerVolumes)
 		}
 		out = append(out, "volume="+v.Name)
+	}
+	for _, v := range p.Volumes {
+		if v.Missing {
+			out = append(out, "new="+v.Name)
+		}
 	}
 	for _, d := range p.Dumps {
 		out = append(out, "dump="+d.Kind+"/"+d.Service+"/"+d.File)
 	}
 	if p.Anonymous {
 		out = append(out, "anonymous=yes")
+	}
+	if p.Create {
+		out = append(out, "create=yes")
+	}
+	if p.First {
+		out = append(out, "first=yes")
 	}
 	return out, nil
 }
@@ -136,6 +162,9 @@ type stackParts struct {
 	dumps   []StackDump
 	// anonymous says the stack uses anonymous volumes, which are not restored.
 	anonymous bool
+	// create and first are as in StackParts; missing are the volumes among volumes this host lacks.
+	create, first bool
+	missing       []string
 }
 
 // dests are the places the restore empties and fills: the folders, then the folders of the volumes.
@@ -176,13 +205,16 @@ func parseStackParts(args []string) (stackParts, error) {
 			return p, err
 		}
 	}
+	if len(p.missing) > 0 && !p.create {
+		return p, Argf("new=<name> needs create=yes")
+	}
 	if len(p.folders)+len(p.volumes)+len(p.dumps) == 0 {
 		return p, Refusef("the stack has no data folder, no volume and no dump of a database to restore")
 	}
 	return p, nil
 }
 
-// add takes one part after the way: folder=, volume= or dump=.
+// add takes one part after the way.
 func (p *stackParts) add(a string) error {
 	kind, value, _ := strings.Cut(a, "=")
 	switch kind {
@@ -196,11 +228,13 @@ func (p *stackParts) add(a string) error {
 			return Argf("%s is not the name of a Docker volume", value)
 		}
 		p.volumes = append(p.volumes, value)
-	case "anonymous":
-		if value != "yes" || p.anonymous {
-			return Argf("%s is not anonymous=yes once", a)
+	case "new":
+		if !slices.Contains(p.volumes, value) {
+			return Argf("new=%s does not name a volume named before", value)
 		}
-		p.anonymous = true
+		p.missing = append(p.missing, value)
+	case "anonymous", "create", "first":
+		return p.mark(kind, value)
 	case "dump":
 		f := strings.Split(value, "/")
 		if p.way != wayDump || len(f) != 3 || !restoreKind.MatchString(f[0]) || !restoreService.MatchString(f[1]) || !restoreDumpFile.MatchString(f[2]) ||
@@ -209,7 +243,23 @@ func (p *stackParts) add(a string) error {
 		}
 		p.dumps = append(p.dumps, StackDump{Kind: f[0], Service: f[1], File: f[2]})
 	default:
-		return Argf("%s is not one of folder=, volume=, dump= and anonymous=", a)
+		return Argf("%s is not one of folder=, volume=, new=, dump=, anonymous=, create= and first=", a)
+	}
+	return nil
+}
+
+// mark takes one of the parts that only say yes.
+func (p *stackParts) mark(kind, value string) error {
+	if value != "yes" {
+		return Argf("%s=%s is not %s=yes", kind, value, kind)
+	}
+	switch kind {
+	case "anonymous":
+		p.anonymous = true
+	case "create":
+		p.create = true
+	case "first":
+		p.first = true
 	}
 	return nil
 }
@@ -330,6 +380,13 @@ func stackRestoreSentence(src stackSource, stack string, p stackParts) string {
 		what = append(what, "the dumps of its databases")
 	}
 	fmt.Fprintf(&b, "%s. Only then does the deploy service stop the stack", src.first(strings.Join(what, ", ")))
+	if p.create {
+		b.WriteString(" and create what this host lacks of it, its containers, networks and volumes, as its compose files describe them, " +
+			"without starting anything")
+		if len(p.missing) > 0 {
+			b.WriteString(" (new volumes: " + strings.Join(p.missing, ", ") + ")")
+		}
+	}
 	if len(p.dests()) > 0 {
 		b.WriteString(", and qhost empties each of these folders and copies the content of the snapshot into it with owner and mode (cp -a); " +
 			"what is in them now is not kept")
@@ -357,7 +414,13 @@ func stackRestoreSentence(src stackSource, stack string, p stackParts) string {
 	default:
 		b.WriteString("qhost knows no database of the stack by its image, so there is no dump to load: the folders and volumes bring its data back. ")
 	}
-	b.WriteString("Last the deploy service starts the stack and checks it. If a step after the stop fails, the stack stays stopped, " +
+	if p.first {
+		b.WriteString("The stack was never deployed here, so last the deploy service starts its first run, which deploys the state its " +
+			"source has now, and waits for its end. ")
+	} else {
+		b.WriteString("Last the deploy service starts the stack and checks it. ")
+	}
+	b.WriteString("If a step after the stop fails, the stack stays stopped, " +
 		"so that it never runs on data that is only partly restored.")
 	return b.String()
 }
@@ -383,92 +446,22 @@ func restoreStackCommands(src stackSource, stack string, p stackParts) []Command
 		}
 	}
 	cmds = append(cmds, Command{Argv: []string{stepStackRestoreStop, stack}, Builtin: true})
+	if p.create {
+		cmds = append(cmds, Command{Argv: append([]string{stepStackRestoreCreate, stack}, p.volumes...), Builtin: true})
+	}
 	for _, d := range p.dests() {
 		cmds = append(cmds, Command{Argv: []string{stepStackRestoreData, stack, d}, Builtin: true})
 	}
 	for _, d := range p.dumps {
 		cmds = append(cmds, Command{Argv: []string{stepStackDumpLoad, stack, d.Service}, Builtin: true})
 	}
-	cmds = append(cmds, Command{Argv: []string{stepStackRestoreStart, stack}, Builtin: true})
+	start := stepStackRestoreStart
+	if p.first {
+		start = stepStackRestoreFirst
+	}
+	cmds = append(cmds, Command{Argv: []string{start, stack}, Builtin: true})
 	if len(p.dumps) > 0 {
 		cmds = append(cmds, Command{Argv: []string{"rm", "-rf", "--", stage}})
 	}
 	return append(cmds, Command{Argv: []string{"rm", "-rf", "--", RestoreStage}})
-}
-
-func runStackRestoreStep(c Command) error {
-	bad := fmt.Errorf("built-in step %s has the wrong arguments", c.Argv[0])
-	if len(c.Argv) < 2 || !restoreStack.MatchString(c.Argv[1]) {
-		return bad
-	}
-	stack := c.Argv[1]
-	switch {
-	case c.Argv[0] == stepStackRestoreStop && len(c.Argv) == 2:
-		ctx, cancel := context.WithTimeout(context.Background(), stackCallTimeout)
-		defer cancel()
-		return stackRestore.Stop(ctx, stack)
-	case c.Argv[0] == stepStackRestoreData && len(c.Argv) == 3 && checkCleanPath(c.Argv[2]) == nil:
-		ctx, cancel := context.WithTimeout(context.Background(), stackDataTimeout)
-		defer cancel()
-		return haltAfter(stack, replaceStackData(ctx, RestoreStage+c.Argv[2], c.Argv[2]))
-	case c.Argv[0] == stepStackDumpLoad && len(c.Argv) == 3 && restoreService.MatchString(c.Argv[2]):
-		ctx, cancel := context.WithTimeout(context.Background(), stackLoadTimeout)
-		defer cancel()
-		return haltAfter(stack, stackRestore.LoadDump(ctx, stack, c.Argv[2]))
-	case c.Argv[0] == stepStackRestoreStart && len(c.Argv) == 2:
-		ctx, cancel := context.WithTimeout(context.Background(), stackCallTimeout)
-		defer cancel()
-		if err := stackRestore.Start(ctx, stack); err != nil {
-			return haltAfter(stack, fmt.Errorf("the stack did not start or its check failed after the restore: %w", err))
-		}
-		return nil
-	}
-	return bad
-}
-
-// haltAfter stops the stack again after err, which a step after the stop met, and says that it stays stopped.
-func haltAfter(stack string, err error) error {
-	if err == nil {
-		return nil
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), stackCallTimeout)
-	defer cancel()
-	if serr := stackRestore.Stop(ctx, stack); serr != nil {
-		return fmt.Errorf("%w; the stack %s could not be stopped again either (%v): stop it with 'sudo qhost stack stop %s' "+
-			"before it runs on data that may be only partly restored", err, stack, serr, stack)
-	}
-	return fmt.Errorf("%w; the stack %s stays stopped, since its data may be only partly restored: fix the cause and restore it again, "+
-		"or start it as it is with 'sudo qhost stack start %s'", err, stack, stack)
-}
-
-// replaceStackData empties dest and copies the folder src into it with owner and mode. dest must not be or lead
-// through a link; a missing dest is created.
-func replaceStackData(ctx context.Context, src, dest string) error {
-	if info, err := os.Lstat(src); err != nil || !info.IsDir() {
-		return fmt.Errorf("%s is not a folder of the snapshot", dest)
-	}
-	if err := checkStackDests([]string{dest}); err != nil {
-		return err
-	}
-	switch _, err := os.Lstat(dest); {
-	case errors.Is(err, fs.ErrNotExist):
-		if err := os.MkdirAll(dest, 0o755); err != nil {
-			return err
-		}
-	case err != nil:
-		return err
-	}
-	entries, err := os.ReadDir(dest)
-	if err != nil {
-		return err
-	}
-	for _, e := range entries {
-		if err := os.RemoveAll(filepath.Join(dest, e.Name())); err != nil {
-			return fmt.Errorf("empty %s: %w", dest, err)
-		}
-	}
-	if out, err := exec.CommandContext(ctx, "cp", "-a", "-T", "--", src, dest).CombinedOutput(); err != nil {
-		return fmt.Errorf("copy %s into %s: %v: %s", src, dest, err, strings.TrimSpace(string(out)))
-	}
-	return nil
 }

@@ -11,9 +11,9 @@
            ● /srv/example/wiki/                         
          absoluter Pfad; er wird nur geprüft, vor den   
          Fragen ändert sich nichts                      
-                                                        
-                                                        
-                                                        
+         ╭─────────────────────────────────────────────╮
+  Stacks │ starten                                   ▾ │
+         ╰─────────────────────────────────────────────╯
                                                         
                                                         
                                                         

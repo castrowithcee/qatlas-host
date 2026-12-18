@@ -91,6 +91,7 @@ func (m *Model) afterURL(url string) tea.Cmd {
 // afterInspection goes on after the inspection of a folder: a clone whose address is known goes to the probe of the
 // host key, else the engine is asked and the question of the case follows.
 func (m *Model) afterInspection(flow *addFlow) tea.Cmd {
+	m.keepStopped(flow)
 	if flow.url != "" && flow.res.Case == control.SourceCaseClone {
 		return m.probeFolder()
 	}

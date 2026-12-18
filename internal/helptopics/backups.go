@@ -52,7 +52,7 @@ Restore:
 - A restore in an engine with another user namespace is refused as a whole before the stack is stopped or anything is emptied, also when it is the rollback of a deployment run; the run then stops with a failed rollback and the stack stays stopped. There is no option to override it. A namespace that cannot be read counts as another one. A backup from before the namespace was recorded counts as made by the system engine: it restores there and is refused in a rootless engine.
 - The command output is not restored; the settings have no restore command.
 - A restore that fails after the first target was emptied leaves the stack stopped, because it would run on incomplete data.
-- A volume must exist before it is backed up or restored; deploy the stack first.
+- A volume must exist before it is backed up or restored; deploy the stack first. A restore from the regular backup (qhost backup restore-stack) creates a missing volume itself.
 
 Return:
 - qhost stack rollback takes the id of a successful or not-ready update run by qhost from qhost stack runs; an older run is fine. The image version variables that update changed go back to their value before it; other variables stay.

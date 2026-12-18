@@ -28,3 +28,13 @@ func TestExistingVolumesComparesWholeNames(t *testing.T) {
 		t.Fatalf("%q, %v", got, err)
 	}
 }
+
+func TestCreateStackCreatesEverythingAndStartsNothing(t *testing.T) {
+	r := &fakeRunner{}
+	if err := (&Deployer{Exec: &Executor{Runner: r}}).CreateStack(context.Background(), newStack(t, false), &fakeLog{}); err != nil {
+		t.Fatal(err)
+	}
+	if line := strings.Join(r.calls[0].Args, " "); len(r.calls) != 1 || !strings.HasSuffix(line, " up --no-start") {
+		t.Fatalf("calls = %q", line)
+	}
+}
