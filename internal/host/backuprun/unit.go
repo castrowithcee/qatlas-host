@@ -112,7 +112,8 @@ func credentials(w *unitWriter, repo backuptarget.Repo) {
 
 // steps writes the commands of a run: the start, the dumps of the databases, the package list, the copy of the history database, the list of
 // the paths that exist, the backup, the retention and the list of the snapshots, and at the end, whatever happened, the result.
-// borg frees the space of the retention in a second command of the step forget.
+// borg frees the space of the retention in a second command of the step forget. The steps from the backup to the list
+// of the snapshots share one ExecStart=.
 func (l layout) steps(w *unitWriter, s Settings, repo backuptarget.Repo, packages []string) {
 	sh := []string{"/bin/sh", "-c"}
 	capture := func(step, out string) []string { return append(sh, l.captureScript(), step, out) }
@@ -123,16 +124,21 @@ func (l layout) steps(w *unitWriter, s Settings, repo backuptarget.Repo, package
 	w.exec("ExecStartPre=", append(capture(stepMetrics, "/dev/null"), append(sh, l.metricsScript())...)...)
 	include := append(append(sh, includeScript(borg), stepInclude), s.IncludeAll()...)
 	w.exec("ExecStartPre=", append(append(capture(stepInclude, l.run()+"/include"), include...), l.staging())...)
-	w.exec("ExecStart=", append(capture(stepBackup, l.run()+"/backup.out"), repo.Backup(l.run()+"/include", s.ExcludeAll())...)...)
-	w.exec("ExecStart=", append(capture(stepForget, l.run()+"/forget.out"), repo.Forget(s.Keep.Daily, s.Keep.Weekly, s.Keep.Monthly)...)...)
+	// Everything that reads the credentials of the target is one command, see chain.
+	commands := [][]string{
+		append(capture(stepBackup, l.run()+"/backup.out"), repo.Backup(l.run()+"/include", s.ExcludeAll())...),
+		append(capture(stepForget, l.run()+"/forget.out"), repo.Forget(s.Keep.Daily, s.Keep.Weekly, s.Keep.Monthly)...),
+	}
 	if compact := repo.Compact(); compact != nil {
-		w.exec("ExecStart=", append(capture(stepForget, l.run()+"/compact.out"), compact...)...)
+		commands = append(commands, append(capture(stepForget, l.run()+"/compact.out"), compact...))
 	}
 	fields := snapshotFields
 	if borg {
 		fields = borgSnapshotFields
 	}
-	w.exec("ExecStart=-", append(append(sh, l.snapshotsScript(), stepSnapshots, fields), repo.Snapshots()...)...)
+	// The list of the snapshots is the last command and always ends well.
+	commands = append(commands, append(append(sh, l.snapshotsScript(), stepSnapshots, fields), repo.Snapshots()...))
+	w.exec("ExecStart=", chain(commands...)...)
 	w.exec("ExecStopPost=", append(sh, l.resultScript(borg), "result", s.Target)...)
 }
 

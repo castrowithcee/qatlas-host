@@ -153,8 +153,6 @@ f2b_tui_lift() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	# tmux 3.2 of Rocky Linux 9 gives a detached session 80 columns whatever new-session asks for.
-	tui_tmux resize-window -t qdtui -x 120 -y 40 || fail 'cannot size the interface'
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_area security
 	tui_subtab_click Firewall sub-tab

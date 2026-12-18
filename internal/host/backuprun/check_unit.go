@@ -106,10 +106,11 @@ func (l layout) checkSteps(w *unitWriter, s Settings, repo backuptarget.Repo) {
 		program, pick, restore = borgSelectProgram, l.borgSelectScript(), l.borgRestoreScript()
 	}
 	w.exec("ExecStartPre=", append(sh, l.checkInitScript())...)
-	w.exec("ExecStart=", append(capture(stepCheck, l.run()+"/check.out"), repo.Check(s.CheckData())...)...)
 	selectCmd := append(append(sh, pick, stepSelect, strconv.Itoa(s.CheckFileCount()), program), base...)
-	w.exec("ExecStart=", append(capture(stepSelect, "/dev/null"), selectCmd...)...)
-	w.exec("ExecStart=", append(capture(stepRestore, l.run()+"/restore.out"), append(append(sh, restore, stepRestore), base...)...)...)
+	w.exec("ExecStart=", chain(
+		append(capture(stepCheck, l.run()+"/check.out"), repo.Check(s.CheckData())...),
+		append(capture(stepSelect, "/dev/null"), selectCmd...),
+		append(capture(stepRestore, l.run()+"/restore.out"), append(append(sh, restore, stepRestore), base...)...))...)
 	w.exec("ExecStopPost=", append(sh, l.checkResultScript(), "result", s.Target, strconv.Itoa(repo.Target.DataPercent(s.CheckData())),
 		strconv.Itoa(s.CheckFileCount()))...)
 }

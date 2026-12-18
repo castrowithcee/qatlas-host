@@ -248,7 +248,7 @@ func TestBackupSettingsChangeTheRunningServiceOnlyWhileItIsOn(t *testing.T) {
 	}
 	f.apply(t, ActionBackupEnable, BackupEnableArgs("disk", []string{"mon"}, 60, "local")...)
 	service := f.read(t, backuprun.ServicePath)
-	if !strings.Contains(service, " /data /var/cache/qhost-backup/host\n") || !strings.Contains(service, "--keep-daily 3 --keep-weekly 2 --keep-monthly 1\n") {
+	if !strings.Contains(service, " /data /var/cache/qhost-backup/host\n") || !strings.Contains(service, "--keep-daily 3 --keep-weekly 2 --keep-monthly 1 ") {
 		t.Errorf("enable lost the settings:\n%s", service)
 	}
 	f.apply(t, ActionBackupSettings, "keep-daily=7", "keep-weekly=4", "keep-monthly=12")
