@@ -19,7 +19,7 @@ func newBackupKeysCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var host string
 	cmd := &cobra.Command{
 		Use:   "backup-keys [--host <name>]",
-		Short: "Show the backup keys this host keeps of the hosts it is coupled to (needs root)",
+		Short: "Show the backup keys this host keeps of the hosts it is coupled to (needs root, but not for your own control station)",
 		Long: "Shows in plain text the keys of the backup targets that this host, as a control station, keeps of its coupled hosts,\n" +
 			"so that the backups of a host can still be read when the host is lost. It shows hosts that are no longer coupled\n" +
 			"(coupled is false) and targets that are gone there as well. If a target had several keys, the newest stands first.\n" +
@@ -27,7 +27,7 @@ func newBackupKeysCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"save them yourself. This host keeps a key only when the invitation of the other host allowed it, and fetches it\n" +
 			"within 5 minutes while the purpose area control is on; backup_keys of 'qhost control hosts' shows which are\n" +
 			"kept. --host shows one host, named as 'qhost control hosts' names it or did when the key was kept. The action log\n" +
-			"records that the keys were shown, never a key. An agent cannot run it.",
+			"records that the keys were shown, never a key. An agent cannot run it." + ownHelp,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			b, err := env.open(c, "backup-keys", "control backup-keys", true)
@@ -39,7 +39,7 @@ func newBackupKeysCommand(program *cobracli.Program, env Env) *cobra.Command {
 				return &cli.Failure{Code: output.CodePermission, Message: "the kept backup keys are shown to a person, not to an agent",
 					NextStep: onThisHost(b, "Ask the person who runs this host to run 'sudo qhost control backup-keys'.")}
 			}
-			if err := b.Open(c.Context(), false); err != nil {
+			if err := b.Open(c, false); err != nil {
 				return err
 			}
 			var res control.ControlBackupKeysResult

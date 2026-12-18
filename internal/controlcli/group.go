@@ -19,10 +19,10 @@ const groupNote = "A group only orders the hosts on this control station: it is 
 func newGroupCommand(program *cobracli.Program, env Env) *cobra.Command {
 	group := &cobra.Command{
 		Use:   "group",
-		Short: "Put the coupled hosts into groups on this control station, or rename a group (needs root)",
+		Short: "Put the coupled hosts into groups on this control station, or rename a group (needs root, but not for your own control station)",
 		Long: "Groups order the hosts this host is coupled to as a control station: 'qhost control hosts' shows them by group and\n" +
 			"filters with --group. " + groupNote + " A group exists as long as a host belongs to it. set, clear and rename need\n" +
-			"sudo and change nothing on any host, so they ask for no confirmation.",
+			"sudo and change nothing on any host, so they ask for no confirmation." + ownHelp,
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(newGroupSetCommand(program, env), newGroupClearCommand(program, env), newGroupRenameCommand(program, env))
@@ -33,7 +33,7 @@ func newGroupSetCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var hosts []string
 	cmd := &cobra.Command{
 		Use:   "set <group> --host <name> [--host <name>]",
-		Short: "Put coupled hosts into a group, named as 'qhost control hosts' names them (needs root)",
+		Short: "Put coupled hosts into a group, named as 'qhost control hosts' names them (needs root, but not for your own control station)",
 		Long: "Puts each host named with --host into the group; a group that does not exist yet is made, and a host that was in\n" +
 			"another group moves. The name has 1 to 40 characters, none a control character; space at its ends is cut. " + groupNote + "\n" +
 			"If a host is not coupled, nothing changes.",
@@ -51,7 +51,7 @@ func newGroupClearCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var hosts []string
 	cmd := &cobra.Command{
 		Use:   "clear --host <name> [--host <name>]",
-		Short: "Take coupled hosts out of their group (needs root)",
+		Short: "Take coupled hosts out of their group (needs root, but not for your own control station)",
 		Long: "Takes each host named with --host out of its group. A group without a host is gone. " + groupNote + "\n" +
 			"If a host is not coupled, nothing changes.",
 		Args: cobra.NoArgs,
@@ -67,7 +67,7 @@ func newGroupClearCommand(program *cobracli.Program, env Env) *cobra.Command {
 func newGroupRenameCommand(program *cobracli.Program, env Env) *cobra.Command {
 	return &cobra.Command{
 		Use:   "rename <old> <new>",
-		Short: "Give a group a new name (needs root)",
+		Short: "Give a group a new name (needs root, but not for your own control station)",
 		Long: "Renames the group <old> for all its hosts. It is refused if no host belongs to <old> or if another group has the\n" +
 			"name <new>; 'qhost control hosts' shows the groups. " + groupNote,
 		Args: cobra.ExactArgs(2),
@@ -77,7 +77,7 @@ func newGroupRenameCommand(program *cobracli.Program, env Env) *cobra.Command {
 				return err
 			}
 			defer b.Close()
-			if err := b.Open(c.Context(), false); err != nil {
+			if err := b.Open(c, false); err != nil {
 				return err
 			}
 			if err := b.Run(c.Context(), control.GroupTimeout, control.ControlGroupRenameCommand, control.GroupRenameArgs{From: args[0], To: args[1]}, nil); err != nil {
@@ -94,7 +94,7 @@ func changeGroups(c *cobra.Command, program *cobracli.Program, env Env, what, gr
 		return err
 	}
 	defer b.Close()
-	if err := b.Open(c.Context(), false); err != nil {
+	if err := b.Open(c, false); err != nil {
 		return err
 	}
 	if err := b.Run(c.Context(), control.GroupTimeout, control.ControlGroupSetCommand, control.GroupSetArgs{Hosts: hosts, Group: group}, nil); err != nil {

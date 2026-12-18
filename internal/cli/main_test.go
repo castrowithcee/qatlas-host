@@ -30,6 +30,12 @@ func TestMain(m *testing.M) {
 		station.Dir = filepath.Join(dir, "absent-"+a.Role)
 		return station
 	}
+	// The control station of the host service answers every test of its commands; the own one never lies in a real home.
+	controlAreaFile = filepath.Join(dir, "areas.json")
+	if err := os.WriteFile(controlAreaFile, []byte(`{"schema":1,"areas":{"control":true}}`), 0o600); err != nil {
+		panic(err)
+	}
+	controlOwnDir = filepath.Join(dir, "own-control")
 	// No test makes a real account; one that needs the setup sets its own host.
 	controlSetup.Run = func(context.Context, string, ...string) error { return errors.New("no account tools in tests") }
 	// No test reaches the real systemd; a test that checks the commands sets its own runner.

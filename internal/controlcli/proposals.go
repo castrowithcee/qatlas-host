@@ -20,7 +20,7 @@ const coupledHelp = "\n\n--host is the name 'qhost control hosts' shows. The hos
 	"of the pairing, accepts only the host key of the pairing and waits up to 20 seconds. It needs the purpose area control\n" +
 	"('sudo qhost area on control') and a pairing with the role propose; a host that gave the role read invites this host\n" +
 	"again with 'sudo qhost control invite --role propose'. Nothing is kept on this host but an entry in the action log\n" +
-	"('qhost audit') with the id this host has there, never the content. An administrator in the group qhost needs no sudo."
+	"('qhost audit') with the id this host has there, never the content. An administrator in the group qhost needs no sudo." + ownHelp
 
 // proposeHelp ends the long help of every command that sends a proposal to a coupled host.
 const proposeHelp = " Nothing changes on that host until an administrator there applies the proposal with sudo;\n" +
@@ -159,7 +159,7 @@ func (e Env) openCoupled(c *cobra.Command, name, host string, check func() error
 			return nil, err
 		}
 	}
-	if err := b.Open(c.Context(), false); err != nil {
+	if err := b.Open(c, false); err != nil {
 		b.Close()
 		return nil, err
 	}

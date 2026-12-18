@@ -51,7 +51,8 @@ func newHostsCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"'sudo qhost control rekey'; the host service moves it at its next contact. group is the group of the host on this\n" +
 			"control station ('sudo qhost control group set'): the rows are ordered by group, hosts without one last, and --group\n" +
 			"shows one group only, or with --group \"\" the hosts without a group. The host service answers; an administrator\n" +
-			"in the group qhost needs no sudo.",
+			"in the group qhost needs no sudo. Your own control station keeps the answers in the memory of the process only, so it always asks\n" +
+			"the hosts now, with or without --refresh." + ownHelp,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			b, err := env.open(c, "hosts", "control hosts", false)
@@ -59,7 +60,7 @@ func newHostsCommand(program *cobracli.Program, env Env) *cobra.Command {
 				return err
 			}
 			defer b.Close()
-			if err := b.Open(c.Context(), false); err != nil {
+			if err := b.Open(c, false); err != nil {
 				return err
 			}
 			var res control.HostsResult

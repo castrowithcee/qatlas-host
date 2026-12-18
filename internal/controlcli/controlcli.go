@@ -28,8 +28,9 @@ type Backend interface {
 	Allow(action string, root bool) error
 	// Own says the own control station of the person answers, not the host service. Its texts name no service and no sudo.
 	Own() bool
-	// Open makes the backend ready.
-	Open(ctx context.Context, first bool) error
+	// Open makes the backend ready, for the own station asking for its passphrase at the terminal. The command that
+	// couples is the one that may make the own station first.
+	Open(c *cobra.Command, first bool) error
 	// Close ends what Open started.
 	Close()
 }
@@ -38,6 +39,8 @@ type Backend interface {
 type Terminal struct {
 	// Secret reads a line at the terminal without echo, with vault.ErrNoTerminal when none is attached.
 	Secret func(prompt string) (string, error)
+	// Hidden is Secret that gives up with the error of ctx, so that Ctrl-C ends the question and gives the echo back.
+	Hidden func(ctx context.Context, prompt string) (string, error)
 	// Stdin is standard input.
 	Stdin func() io.Reader
 	// IsTerminal says f is a terminal.
@@ -48,27 +51,41 @@ type Terminal struct {
 
 // DefaultTerminal is the terminal of the process.
 func DefaultTerminal() Terminal {
-	return Terminal{Secret: vault.ReadPassphrase, Stdin: func() io.Reader { return os.Stdin }, IsTerminal: isTerminal, Controlling: controllingTerminal}
+	return Terminal{Secret: vault.ReadPassphrase, Hidden: vault.ReadHidden, Stdin: func() io.Reader { return os.Stdin },
+		IsTerminal: isTerminal, Controlling: controllingTerminal}
 }
 
 // Env is what the commands get from the program that holds them.
 type Env struct {
-	// Choose returns the backend that answers the command called name, such as "hosts", without starting it.
-	Choose   func(c *cobra.Command, name string) (Backend, error)
+	// Service answers where the host service of qhost runs; nil in a program without it.
+	Service Backend
+	// Facts are what the choice between the host service and the own station reads of the machine.
+	Facts Facts
+	// Dir is the folder of the own station; empty is ownstation.DefaultDir.
+	Dir      string
 	Secrets  *redact.Redactor
 	Terminal Terminal
+	// Choose replaces the choice; tests set it.
+	Choose func(c *cobra.Command, name string) (Backend, error)
+
+	agent func() bool
 }
 
 // Commands are the commands of a control station, to add to 'qhost control'.
 func Commands(program *cobracli.Program, env Env) []*cobra.Command {
+	env.agent = program.Agent
 	return []*cobra.Command{newRedeemCommand(program, env), newHostsCommand(program, env), newRekeyCommand(program, env),
 		newBackupKeysCommand(program, env), newGroupCommand(program, env), newProposeCommand(program, env), newProposalsCommand(program, env),
-		newWithdrawCommand(program, env)}
+		newWithdrawCommand(program, env), newPassphraseCommand(program, env)}
 }
 
 // open chooses the backend of the command called name and checks who may run it. The caller closes it.
 func (e Env) open(c *cobra.Command, name, action string, root bool) (Backend, error) {
-	b, err := e.Choose(c, name)
+	choose := e.choose
+	if e.Choose != nil {
+		choose = e.Choose
+	}
+	b, err := choose(c, name)
 	if err != nil {
 		return nil, err
 	}
@@ -77,6 +94,12 @@ func (e Env) open(c *cobra.Command, name, action string, root bool) (Backend, er
 	}
 	return b, nil
 }
+
+// ownHelp ends the long help of the commands that the own control station of a user answers as well.
+const ownHelp = "\n\nWhere the host service is not the control station of this computer, or there is none, your own control station answers\n" +
+	"instead, without root and without sudo: its keys, the hosts it is coupled to and the backup keys it keeps lie in a vault\n" +
+	"in ~/.qatlas/qhost/control that a passphrase asked at the terminal opens ('qhost control passphrase' changes it), on\n" +
+	"Linux and on macOS. The first 'qhost control redeem' makes it and shows its recovery key once."
 
 // onThisHost says in the text of a command what holds for the own station of a person: no sudo and no service. A command
 // that runs on a coupled host keeps its sudo, so only what runs here is named.
@@ -87,7 +110,14 @@ func onThisHost(b Backend, text string) string {
 	return ownText.Replace(text)
 }
 
+// ownText says what changes where no service runs: no sudo, no log of a service, and no round of its own, since the open
+// swap of a key moves when the person asks the hosts.
 var ownText = strings.NewReplacer(
+	"It is moved at its next contact while the purpose area control is on, or by the next 'sudo qhost control rekey'.",
+	"It is moved by the next 'qhost control hosts' or 'qhost control rekey'.",
+	"They are moved at their next contact while the purpose area control is on, or by the next 'sudo qhost control rekey';",
+	"They are moved by the next 'qhost control hosts' or 'qhost control rekey';",
+	"Read the cause with 'journalctl -u qhost', then run 'sudo qhost control rekey' again.", "Run 'qhost control rekey' again.",
 	"'sudo qhost control redeem'", "'qhost control redeem'",
 	"'sudo qhost control rekey'", "'qhost control rekey'",
 	"'sudo qhost control group set'", "'qhost control group set'",

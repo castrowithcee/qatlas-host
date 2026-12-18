@@ -53,6 +53,8 @@ Example:
 
 	"control redeem": `redeem couples this host to the host that made a token. Paste the token at the prompt (not shown), or pipe it in with --stdin; it is never an argument. The host service checks the form and the end of the token, then connects with the single-use key of the token as the account of its role (qhost-control or qhost-control-propose) and accepts only the host key named in the token. If the key differs, nothing is sent and both fingerprints are shown. Otherwise it sends the public key of this host and a second one for the backup keys, and only when the other host registered it, it keeps the pairing (address, port, host key, id, role, time; no secret).
 
+Without root: where the host service is not a control station, or there is none, redeem makes your own control station in ~/.qatlas/qhost/control. It asks for a passphrase twice at the terminal, shows the recovery key once on standard error and keeps its keys, hosts and backup keys in a vault there.
+
 - The token works once and for a short time: after use, expiry or removal, make a new one on the other host.
 - If no clear answer arrives after the key was sent, the other host may be paired: check it with qhost control list there.
 - When the invitation allows it, this host keeps the keys of the backup targets of the other host, for the day that host is lost; keeps_backup_keys in the result says whether it does.
@@ -128,4 +130,8 @@ Example:
 
 Example:
   qhost control withdraw h-0123456789abcdef --host 198.51.100.7`,
+	"control passphrase": `passphrase changes the passphrase of your own control station, the vault in ~/.qatlas/qhost/control. It asks at the terminal, without echo, for the current passphrase, or with --recovery-key for the recovery key, then twice for the new passphrase. The recovery key stays valid. Neither is an argument, an environment variable or standard input. It never touches the control station of a host service, and an agent cannot run it.
+
+Example:
+  qhost control passphrase --recovery-key`,
 }

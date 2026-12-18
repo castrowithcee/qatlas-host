@@ -193,3 +193,28 @@ func (s *Station) Close() {
 	}
 	s.Lock()
 }
+
+// EnsureRecoveryKey makes the recovery key of an open station that has none, since Create ended before it did, and
+// returns it once. It returns nothing for a station that has one.
+func (s *Station) EnsureRecoveryKey() (recoveryKey string, err error) {
+	if !s.open() {
+		return "", vault.ErrLocked
+	}
+	if _, err := os.Lstat(filepath.Join(s.v.Dir(), recoveryKeyFile)); !errors.Is(err, fs.ErrNotExist) {
+		return "", err
+	}
+	if recoveryKey, err = s.v.NewRecoveryKey(); err == nil {
+		err = syncDir(s.v.Dir())
+	}
+	return recoveryKey, err
+}
+
+// Exists says dir holds a station, of which a part may be missing, and writes nothing.
+func Exists(dir string) (bool, error) {
+	v, err := vault.New(vaultOptions(dir, 0))
+	if err != nil {
+		return false, err
+	}
+	state, err := v.State()
+	return state != vault.StateAbsent, err
+}

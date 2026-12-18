@@ -55,6 +55,41 @@ jobs:
         run: |
           GOOS=linux GOARCH=amd64 go build -o /dev/null .
           GOOS=linux GOARCH=arm64 go build -o /dev/null .
+          GOOS=darwin GOARCH=amd64 CGO_ENABLED=0 go build -o /dev/null .
+          GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -o /dev/null .
+
+  # The program for macOS holds the commands of a control station only. It is vetted and tested on a macOS runner for
+  # the packages it contains, which scripts/test-run does not run there, and then called as built.
+  macos:
+    name: macos
+    runs-on: macos-latest
+    timeout-minutes: 20
+    env:
+      TEST_WAIT_SCALE: "3"
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Dependencies
+        run: go mod download
+      - name: Vet and test the packages of the program
+        run: |
+          pkgs=$(go list -deps . | grep '^github.com/castrowithcee/qatlas-host/internal/')
+          go vet $pkgs
+          go test $pkgs
+      - name: Call the program
+        run: |
+          go build -o qhost .
+          ./qhost version
+          ./qhost control --help
+          if ./qhost stack list; then
+            echo "a command of a host must not be available on macOS"
+            exit 1
+          fi
 
   # Targeted scenarios: each entry runs its sections only when a pull request changes a path matching its
   # pattern. The sections of the update path run on changes to that path, the sections of the TUI on changes to

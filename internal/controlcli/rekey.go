@@ -40,7 +40,7 @@ func newRekeyCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var gate *cobracli.Gate
 	cmd := &cobra.Command{
 		Use:   "rekey",
-		Short: "Swap the SSH key of this host as a control station on every coupled host, without coupling again (needs root)",
+		Short: "Swap the SSH key of this host as a control station on every coupled host, without coupling again (needs root, but not for your own control station)",
 		Long: "This host logs in to the hosts it is coupled to with an SSH key of its own. rekey replaces that key without a new\n" +
 			"token: the host service makes a new key and saves it first, keeping the old one. Then it logs in to each coupled host\n" +
 			"with the old key over the same connection as always, checks the host key against the pairing, and sends the public half\n" +
@@ -53,7 +53,7 @@ func newRekeyCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"It first shows what it will do; without --confirm it stops there with exit code 2.\n\n" +
 			"If the key is lost or may be in the hands of someone else, rekey does not help: whoever has the old key could swap it\n" +
 			"too. Instead, on each coupled host run 'qhost control list' and remove this station with 'sudo qhost control remove <id>',\n" +
-			"then make a new token there with 'sudo qhost control invite' and redeem it here with 'sudo qhost control redeem'.",
+			"then make a new token there with 'sudo qhost control invite' and redeem it here with 'sudo qhost control redeem'." + ownHelp,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			b, err := env.open(c, "rekey", "control rekey", true)
@@ -66,7 +66,7 @@ func newRekeyCommand(program *cobracli.Program, env Env) *cobra.Command {
 					"until no host holds it, and have each coupled host take the new key in place of the old one.")
 				return unconfirmed
 			}
-			if err := b.Open(c.Context(), false); err != nil {
+			if err := b.Open(c, false); err != nil {
 				return err
 			}
 			var res control.RekeyResult

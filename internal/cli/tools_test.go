@@ -34,6 +34,7 @@ var notFunctions = map[string]string{
 	"deploy-service started":  "is the step after the start of the deploy service unit, which removes the account of earlier releases",
 	"control serve":           "is the forced command of the control station account, which answers its questions on standard input and output",
 	"control invite":          "gives a person a token to couple a control station; an agent never gets access to who may reach the host",
+	"control passphrase":      "a person changes the passphrase of the own control station at a terminal; an agent never opens it",
 	"vault renew-keys":        "a person renews the recovery key and the machine key at a terminal and keeps the new recovery key; an agent has vault.recovery and vault.mode",
 	"backup target add":       "a person sets up a backup target and confirms that the key shown once is saved; an agent never sees the key",
 	"network domain add":      "changes the host as root; an agent proposes the action network.domain-add, and an admin applies it with sudo",

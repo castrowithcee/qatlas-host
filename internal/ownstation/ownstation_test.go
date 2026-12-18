@@ -260,3 +260,37 @@ func TestNoFileHoldsASecretOrIsOpenToOthers(t *testing.T) {
 		t.Fatalf("only %d files were read", count)
 	}
 }
+
+func TestAStationThatLostItsRecoveryKeyMakesOneAfterTheUnlock(t *testing.T) {
+	s, dir, recoveryKey := created(t)
+	key, err := s.EnsureRecoveryKey()
+	if key != "" || err != nil {
+		t.Fatalf("a station with one made %q, %v", key, err)
+	}
+	// Create ended before the recovery key, or somebody removed it.
+	ok(t, os.Remove(filepath.Join(dir, recoveryKeyFile)))
+	other := openAt(t, dir)
+	if _, err := other.EnsureRecoveryKey(); !errors.Is(err, vault.ErrLocked) {
+		t.Fatalf("locked: %v", err)
+	}
+	ok(t, other.Unlock(passphrase))
+	fresh, err := other.EnsureRecoveryKey()
+	if err != nil || fresh == "" || fresh == recoveryKey {
+		t.Fatalf("made %q, %v", fresh, err)
+	}
+	if again, err := other.EnsureRecoveryKey(); again != "" || err != nil {
+		t.Fatalf("a second time made %q, %v", again, err)
+	}
+	ok(t, openAt(t, dir).ResetPassphrase(fresh, "second"))
+}
+
+func TestAFolderHoldsAStationOnceItIsMade(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "control")
+	if found, err := Exists(dir); found || err != nil {
+		t.Fatalf("before: %v, %v", found, err)
+	}
+	_, dir, _ = created(t)
+	if found, err := Exists(dir); !found || err != nil {
+		t.Fatalf("after: %v, %v", found, err)
+	}
+}

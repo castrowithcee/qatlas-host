@@ -10,7 +10,7 @@ import (
 )
 
 func TestArchitecture(t *testing.T) {
-	archtest.Check(t, os.DirFS("."), append(hostRules(), []archtest.Rule{
+	archtest.Check(t, os.DirFS("."), append(append(hostRules(), commandRules()...), []archtest.Rule{
 		{
 			Name:  "service-stays-below-the-command-surface",
 			Files: archtest.Files{Under: []string{"internal/service"}, Tests: archtest.WithTests},
@@ -231,6 +231,19 @@ func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
 				t.Errorf("a package of the control station depends on %s", p)
 			}
 		}
+	}
+}
+
+// commandRules keep the commands of a control station, which also run on macOS, free of what administers a host.
+func commandRules() []archtest.Rule {
+	return []archtest.Rule{
+		{
+			Name:  "control-commands-build-for-every-system",
+			Files: archtest.Files{Under: []string{"internal/controlcli", "internal/clitext"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/areas", "internal/client", "internal/clitext", "internal/control", "internal/ownstation", "internal/pairclient/pairclienttest",
+				"internal/pairtoken", "internal/software/recipes", "internal/station"),
+			Hint: "the commands of a control station also run in the program for macOS, so they reach the host service only through the backend they are given and know no package of the host administration or of the command surface of a host",
+		},
 	}
 }
 

@@ -11,7 +11,9 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/redact"
+	"github.com/castrowithcee/qatlas-kit/vault"
 
+	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/controlcli"
 )
@@ -36,17 +38,28 @@ func (hostService) Allow(action string, root bool) error {
 	return hostEnv.requireAdmin()
 }
 
-func (hostService) Own() bool                        { return false }
-func (hostService) Open(context.Context, bool) error { return nil }
-func (hostService) Close()                           {}
+func (hostService) Own() bool                       { return false }
+func (hostService) Open(*cobra.Command, bool) error { return nil }
+func (hostService) Close()                          {}
+
+// controlAreaFile and controlOwnDir are the file of the purpose areas and the folder of the own control station; tests
+// replace them, so that no test reads or makes a real one.
+var (
+	controlAreaFile = areas.FilePath
+	controlOwnDir   = ""
+)
 
 // controlCommands are the commands of a control station of 'qhost control'. The terminal is read through the variables
 // the other commands of the vault read, so a test replaces both at once.
 func controlCommands(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) []*cobra.Command {
+	facts := controlcli.HostFacts(controlAreaFile)
+	facts.Euid = func() int { return hostEnv.euid() }
 	return controlcli.Commands(program, controlcli.Env{
-		Choose:  func(*cobra.Command, string) (controlcli.Backend, error) { return hostService{state}, nil },
+		Service: hostService{state},
+		Facts:   facts,
+		Dir:     controlOwnDir,
 		Secrets: secrets,
-		Terminal: controlcli.Terminal{Secret: func(prompt string) (string, error) { return vaultSecret(prompt) },
+		Terminal: controlcli.Terminal{Secret: func(prompt string) (string, error) { return vaultSecret(prompt) }, Hidden: vault.ReadHidden,
 			Stdin: func() io.Reader { return stdinStream() }, IsTerminal: func(f *os.File) bool { return isTerminal(f) },
 			Controlling: func() bool { return controllingTerminal() }},
 	})

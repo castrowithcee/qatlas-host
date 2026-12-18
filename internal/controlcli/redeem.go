@@ -2,6 +2,7 @@ package controlcli
 
 import (
 	"bufio"
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -24,8 +25,8 @@ func newRedeemCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var stdin bool
 	cmd := &cobra.Command{
 		Use:   "redeem [--stdin]",
-		Short: "Couple this host to another host with a token from 'qhost control invite' (needs root)",
-		Long: "Pastes the token of another host to couple this host to it as a control station. The token is read from the\n" +
+		Short: "Couple this host to another host with a token from 'qhost control invite' (needs root, but not for your own control station)",
+		Long: "Pastes the token of another host to couple this host, or your own control station, to it. The token is read from the\n" +
 			"terminal without echo, or with --stdin as one line from a program; it is never an argument, because arguments\n" +
 			"show in the shell history and in the process list. The host service of this host checks the form and the end of\n" +
 			"the token with its clock, makes its own SSH key on first use, connects to the address and SSH port of the token\n" +
@@ -37,7 +38,7 @@ func newRedeemCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"again with a new token. Only when the other host has registered the key does this host keep the\n" +
 			"pairing: address, port, host key, id, role and time, no secret. The token and the single-use key are kept\n" +
 			"nowhere and never logged. The action log of this host records the result and the id. A token works once and for\n" +
-			"a short time; for a second try, make a new token on the other host. An agent cannot run it.",
+			"a short time; for a second try, make a new token on the other host. An agent cannot run it." + ownHelp,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			b, err := env.open(c, "redeem", "control redeem", true)
@@ -49,7 +50,7 @@ func newRedeemCommand(program *cobracli.Program, env Env) *cobra.Command {
 				return &cli.Failure{Code: output.CodePermission, Message: "coupling to a host is for a person, not for an agent",
 					NextStep: onThisHost(b, "Ask the person who runs this host to run 'sudo qhost control redeem'.")}
 			}
-			if err := b.Open(c.Context(), true); err != nil {
+			if err := b.Open(c, true); err != nil {
 				return err
 			}
 			return redeem(c, program, env, b, stdin)
@@ -60,7 +61,7 @@ func newRedeemCommand(program *cobracli.Program, env Env) *cobra.Command {
 }
 
 func redeem(c *cobra.Command, program *cobracli.Program, env Env, b Backend, stdin bool) error {
-	read := func() (string, error) { return env.readSecret("Pairing token") }
+	read := func() (string, error) { return env.readSecret(c.Context(), b.Own(), "Pairing token") }
 	if stdin {
 		read = env.readTokenStdin
 	}
@@ -132,10 +133,14 @@ func unclearNextStep(token string) string {
 		" is listed, remove it with 'sudo qhost control remove " + id + "' and invite again; if not, " + newToken
 }
 
-// readSecret asks a person at the terminal for one value without echo.
-func (e Env) readSecret(what string) (string, error) {
+// readSecret asks a person at the terminal for one value without echo. The own station asks so that Ctrl-C ends the question.
+func (e Env) readSecret(ctx context.Context, own bool, what string) (string, error) {
 	prompt := what + " (input is hidden): "
-	v, err := e.Terminal.Secret(prompt)
+	read := e.Terminal.Secret
+	if own {
+		read = func(prompt string) (string, error) { return e.Terminal.Hidden(ctx, prompt) }
+	}
+	v, err := read(prompt)
 	if err != nil {
 		return "", noTerminalFailure(err)
 	}
