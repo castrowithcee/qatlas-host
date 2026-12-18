@@ -7,7 +7,7 @@
 # lists both archives without sudo. An import of the tar file puts the changed and the removed file back to their old
 # place with their content and owner; an import of the zip file puts the folder below another folder, owned by root, as
 # a zip file has no owners. A tar file with a name that leads out of its folder is refused by the check and by the
-# import, and nothing outside is created. It puts the host back as it found it. Debian only, as the section backups.
+# import, and nothing outside is created. It puts the host back as it found it.
 # Needs backups: the target e2e-regular in a folder, its key $br_key and the regular backup that works.
 # Sourced by run.sh; defines only functions and constants.
 
