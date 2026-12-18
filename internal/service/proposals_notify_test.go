@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 
@@ -34,7 +35,7 @@ func TestNotifyChannelProposalIsStoredCanonically(t *testing.T) {
 		t.Fatal(err)
 	}
 	got, _ = h.show(info.ID)
-	if err := json.Unmarshal(got.Content, &c); err != nil || len(c.Events) != len(notifier.AllEvents) {
+	if err := json.Unmarshal(got.Content, &c); err != nil || len(c.Events) != len(notifier.AllEvents)-1 || slices.Contains(c.Events, notifier.EventProposalSubmitted) {
 		t.Fatalf("all events are written out: %s", got.Content)
 	}
 }

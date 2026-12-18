@@ -39,7 +39,7 @@ func TestHostChannelWithAllEventsGetsRebootRequiredOnUpdate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := eventsOf(t, s, "all"); !slices.Equal(got, HostEvents) {
+	if got := eventsOf(t, s, "all"); !slices.Equal(got, defaultEvents(HostEvents)) {
 		t.Fatalf("all = %v", got)
 	}
 	if got := eventsOf(t, s, "some"); !slices.Equal(got, []string{"failed", "ready"}) {
@@ -58,7 +58,7 @@ func TestHostChannelOfFormat3GetsTheAlertEventsOnUpdate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := eventsOf(t, s, "all"); !slices.Equal(got, HostEvents) {
+	if got := eventsOf(t, s, "all"); !slices.Equal(got, defaultEvents(HostEvents)) {
 		t.Fatalf("all = %v", got)
 	}
 	if got := eventsOf(t, s, "some"); !slices.Equal(got, []string{"failed", "ready"}) {
@@ -103,7 +103,7 @@ func TestInstanceChannelsDoNotSelectRebootRequired(t *testing.T) {
 	if c, err := Validate(Channel{Name: "ops", Type: TypeTelegram, ChatID: "-1001"}, nil); err != nil || slices.Contains(c.Events, EventRebootRequired) {
 		t.Fatalf("%v %v", c.Events, err)
 	}
-	if c, err := ValidateHost(Channel{Name: "ops", Type: TypeTelegram, ChatID: "-1001"}, nil); err != nil || !slices.Equal(c.Events, HostEvents) {
+	if c, err := ValidateHost(Channel{Name: "ops", Type: TypeTelegram, ChatID: "-1001"}, nil); err != nil || !slices.Equal(c.Events, defaultEvents(HostEvents)) {
 		t.Fatalf("%v %v", c.Events, err)
 	}
 }

@@ -155,6 +155,22 @@ func TestARecurringFailureEventKeepsItsFailures(t *testing.T) {
 	}
 }
 
+func TestAProposalEventKeepsItsFormsAndAFileOfFormat4IsRead(t *testing.T) {
+	dir := t.TempDir()
+	in := notifier.NewProposalEvent(notifier.AreaDeploy, "stack-settings", "alice", "", "web", time.Date(2030, 1, 24, 12, 0, 0, 0, time.UTC))
+	if err := Write(dir, in, nil); err != nil {
+		t.Fatal(err)
+	}
+	name, data := readOnly(t, dir)
+	out, err := Decode(name, data)
+	if err != nil || out.Type != notifier.EventProposalSubmitted || out.Stack != "web" || !reflect.DeepEqual(out.Proposal, in.Proposal) {
+		t.Fatalf("event = %+v, %v", out, err)
+	}
+	if ev, err := Decode("event.json", []byte(`{"schema":4,"type":"recurring-failure","stack":"web","container":"web-app-1"}`)); err != nil || ev.Container != "web-app-1" {
+		t.Fatalf("event = %+v, %v", ev, err)
+	}
+}
+
 func TestAResourceLimitNearEventKeepsItsResourceAndLimit(t *testing.T) {
 	dir := t.TempDir()
 	in := notifier.Event{Type: notifier.EventResourceLimitNear, Stack: "web", Container: "web-app-1", Resource: "memory",
