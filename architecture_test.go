@@ -207,7 +207,7 @@ func TestArchitecture(t *testing.T) {
 // the packages that change a host out of them, so a station can run on a PC.
 func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
 	pkgs := []string{"./internal/control", "./internal/client", "./internal/stationquery", "./internal/pairclient", "./internal/pairings",
-		"./internal/pairtoken", "./internal/hostwatch", "./internal/station"}
+		"./internal/pairtoken", "./internal/hostwatch", "./internal/station", "./internal/ownstation"}
 	run := func(args ...string) string {
 		cmd := exec.Command("go", args...)
 		cmd.Env = append(os.Environ(), "GOOS=darwin", "CGO_ENABLED=0")
@@ -236,6 +236,13 @@ func hostRules() []archtest.Rule {
 			Files: archtest.Files{Under: []string{"internal/keyescrow"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports(),
 			Hint:  "the encryption of backup keys serves a led host and a control station alike and knows neither",
+		},
+		{
+			Name:  "control-station-knows-neither-a-service-nor-a-surface",
+			Files: archtest.Files{Under: []string{"internal/station", "internal/ownstation", "internal/hostwatch", "internal/pairings"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/control", "internal/formatnum", "internal/hostwatch", "internal/keyescrow", "internal/pairclient", "internal/pairclient/pairclienttest",
+				"internal/pairings", "internal/pairtoken", "internal/station", "internal/stationquery"),
+			Hint: "the host service and the own control station of a person share what a control station does, so it knows neither the host service, the purpose areas of a host nor the command surface",
 		},
 		{
 			Name:  "host-part-imports-only-its-own-packages",

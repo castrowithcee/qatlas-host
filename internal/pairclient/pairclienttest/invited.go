@@ -1,0 +1,130 @@
+package pairclienttest
+
+import (
+	"encoding/json"
+	"fmt"
+	"strings"
+	"sync"
+	"testing"
+	"time"
+
+	"golang.org/x/crypto/ssh"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/keyescrow"
+	"github.com/castrowithcee/qatlas-host/internal/pairtoken"
+)
+
+// Invited is a fake host with an open invitation for the role propose. It registers the key of the station that redeems
+// Token and from then on answers it: the questions of Station, its proposals and its backup key.
+type Invited struct {
+	*Station
+	Token string
+	// OnPair, when set, runs after the host registered a key and before it answers.
+	OnPair func()
+
+	mu        sync.Mutex
+	recipient string
+	backupKey string
+	proposals []control.StationProposal
+}
+
+// StartInvited runs the host until the test ends. The invitation is for the station id; backupKey is the key of the
+// backup target disk.
+func StartInvited(t testing.TB, id, backupKey string) *Invited {
+	t.Helper()
+	invite, pem := NewKey(t)
+	h := &Invited{Station: &Station{id: id, key: invite.PublicKey()}, backupKey: backupKey}
+	h.run(t, control.StationRolePropose, h.answer)
+	token, err := pairtoken.Encode(pairtoken.Token{Address: h.Address, Port: h.Port, HostKeyType: h.KeyType, HostKeyFingerprint: h.Fingerprint,
+		ID: id, Role: control.StationRolePropose, Expires: time.Now().Add(time.Hour), Key: string(pem)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h.Token = token
+	return h
+}
+
+func (h *Invited) answer(line string) []byte {
+	var req struct {
+		Question string
+		Key      string
+		Escrow   string
+		Args     json.RawMessage
+	}
+	switch _ = json.Unmarshal([]byte(line), &req); {
+	case line == "":
+		return []byte{}
+	case req.Question == "" && req.Key != "":
+		return h.pair(req.Key, req.Escrow)
+	case req.Question == control.StationBackupKeysCommand:
+		return h.sealed()
+	case req.Question == control.StationProposeCommand, req.Question == control.StationWithdrawCommand, req.Question == control.StationProposalsCommand:
+		return h.propose(req.Question, req.Args)
+	}
+	return h.Station.answer(line)
+}
+
+func (h *Invited) pair(key, recipient string) []byte {
+	k, _, _, _, err := ssh.ParseAuthorizedKey([]byte(key))
+	if err != nil {
+		return refuse("bad-key")
+	}
+	h.mu.Lock()
+	h.recipient = recipient
+	h.mu.Unlock()
+	h.Station.mu.Lock()
+	h.key = k
+	h.Station.mu.Unlock()
+	if h.OnPair != nil {
+		h.OnPair()
+	}
+	return result(map[string]any{"id": h.id, "escrow": recipient != ""})
+}
+
+func (h *Invited) sealed() []byte {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	text, err := keyescrow.Seal(h.recipient, "disk", h.backupKey)
+	if err != nil {
+		return refuse("internal")
+	}
+	return result(control.StationBackupKeysResult{Kept: true, Targets: []control.StationBackupKey{{Target: "disk", Sealed: text}}})
+}
+
+func (h *Invited) propose(question string, args json.RawMessage) []byte {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	switch question {
+	case control.StationProposeCommand:
+		var a control.StationProposeArgs
+		_ = json.Unmarshal(args, &a)
+		p := control.StationProposal{ID: fmt.Sprintf("%s%016d", control.HostProposalIDPrefix, len(h.proposals)), State: control.ProposalOpen,
+			Action: a.Action, Args: a.Args, Reason: a.Reason, Submitted: time.Now().UTC(), Expires: time.Now().Add(time.Hour).UTC()}
+		h.proposals = append(h.proposals, p)
+		return result(p)
+	case control.StationWithdrawCommand:
+		var a control.ProposalIDArgs
+		_ = json.Unmarshal(args, &a)
+		for i := range h.proposals {
+			if h.proposals[i].ID == a.ID {
+				h.proposals[i].State = control.ProposalWithdrawn
+				return result(h.proposals[i])
+			}
+		}
+		return refuse("no-such-proposal")
+	}
+	return result(control.StationProposalsResult{Proposals: h.proposals})
+}
+
+func result(v any) []byte {
+	raw, err := json.Marshal(v)
+	if err != nil {
+		return refuse("internal")
+	}
+	return []byte(`{"v":1,"ok":true,"result":` + string(raw) + "}\n")
+}
+
+func refuse(code string) []byte {
+	return []byte(strings.ReplaceAll(`{"v":1,"ok":false,"error":{"code":"CODE","message":"x"}}`+"\n", "CODE", code))
+}

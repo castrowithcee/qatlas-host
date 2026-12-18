@@ -43,7 +43,14 @@ type Station struct {
 func StartStation(t testing.TB, key ssh.PublicKey, id string, rekey func(key string) (answer string, swap bool)) *Station {
 	t.Helper()
 	s := &Station{id: id, key: key, rekey: rekey}
-	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, MaxLines: 6, Answer: s.answer})
+	s.run(t, "", s.answer)
+	return s
+}
+
+// run starts the host for the role and collects what it reads.
+func (s *Station) run(t testing.TB, role string, answer func(line string) []byte) {
+	t.Helper()
+	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, Role: role, MaxLines: 6, Answer: answer})
 	done := make(chan struct{})
 	t.Cleanup(func() { close(done) })
 	go func() {
@@ -58,7 +65,6 @@ func StartStation(t testing.TB, key ssh.PublicKey, id string, rekey func(key str
 			}
 		}
 	}()
-	return s
 }
 
 // Holds reports whether the host accepts k.
