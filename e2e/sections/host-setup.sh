@@ -40,8 +40,6 @@ hs_start() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 140 -y "${hs_rows:-40}" "env LANG=C.UTF-8 sh -c '$1; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux as root'
-	# The tmux of Rocky Linux 9 keeps a detached session at 80 by 24 despite -x and -y.
-	tui_tmux resize-window -t qdtui -x 140 -y "${hs_rows:-40}" || fail 'cannot size the window of tmux'
 }
 
 # hs_quit leaves the interface with q and checks it ended well.
