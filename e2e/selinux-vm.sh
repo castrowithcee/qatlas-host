@@ -377,6 +377,14 @@ vm_new() {
 	ssh -n -F "$work/ssh_config" -p "$new_port" vm "$@"
 }
 
+# vm_confirm confirms the change $1 in a new login with a terminal, which the confirmation asks for; more options of ssh
+# follow.
+vm_confirm() {
+	change=$1
+	shift
+	ssh -tt -F "$work/ssh_config" "$@" vm "qhost host confirm $change" </dev/null 2>&1
+}
+
 ssh_labelled() {
 	vm 'semanage port -l -C' | grep -E '^ssh_port_t +tcp ' | grep -qw "$ssh_new"
 }
@@ -413,7 +421,7 @@ check_ssh_port() {
 	id=$(ssh_change ssh.port "$ssh_new" --revert-after 10m)
 	# The start of a login is known to the second.
 	sleep 2
-	out=$(vm_new "qhost host confirm $id 2>&1") || fail "a login on port $ssh_new cannot confirm the change: $out"
+	out=$(vm_confirm "$id" -p "$new_port") || fail "a login on port $ssh_new cannot confirm the change: $out"
 	ssh_via=vm_new
 	finish=$(ssh_change ssh.port-finish "$ssh_new")
 	if vm true 2>/dev/null; then fail 'SSH still answers on port 22 after the move'; fi
