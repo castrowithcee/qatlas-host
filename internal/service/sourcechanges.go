@@ -74,7 +74,8 @@ func shownDiff(text string, truncated bool) (string, bool) {
 // The list is a read. The diff shows file contents, and discard and commit change files, so all three are root's alone.
 func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 	commands := map[string]control.Command{
-		control.SourceChangesCommand: changesHandler(eng),
+		control.SourceChangesCommand:    changesHandler(eng),
+		control.SourceChangesAllCommand: changesAllHandler(eng),
 		control.SourceDiffCommand: changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.SourceDiffArgs
 			if err := decodeArgs(raw, &a); err != nil {
