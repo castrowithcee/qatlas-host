@@ -73,6 +73,7 @@ sm_diagnose() {
 	log "scenario: containers: $(docker exec "$host" docker ps -a --format '{{.Names}} {{.Image}} {{.Status}}' 2>&1)"
 	log "scenario: volumes: $(docker exec "$host" docker volume ls 2>&1)"
 	log "scenario: routes: $(as_admin 'qhost route list 2>&1')"
+	log "scenario: state and runs of the proxy: $(qd stack runs traefik) $(qd --output json status | jq -c '[.. | objects | select(.name? == "traefik")]' 2>&1)"
 	log "scenario: journal of the deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 60 --no-pager -o cat 2>&1)"
 }
 
