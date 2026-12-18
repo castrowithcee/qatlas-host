@@ -92,7 +92,7 @@ func TestAnImportIntoASourceNeedsItsRemote(t *testing.T) {
 		t.Errorf("a remote that answers: %v", err)
 	}
 	answer = control.NewError(control.CodeRemote, "no route")
-	if err := (stackImporter{}).Check(context.Background(), r, f.pass, true); err == nil || !strings.Contains(err.Error(), "no route") {
+	if err := (stackImporter{}).Check(context.Background(), r, f.pass, true); err == nil || !strings.Contains(err.Error(), "no route") || !strings.Contains(err.Error(), "qhost repo fetch --dir "+source) {
 		t.Errorf("a remote that does not answer: %v", err)
 	}
 	r.Folder = filepath.Join(source, "store")

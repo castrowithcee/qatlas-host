@@ -43,7 +43,7 @@ func (f *stackImportFlags) resolveInto(ctx context.Context) (err error) {
 // made anything. A source without a remote only has to be readable.
 func fetchSource(ctx context.Context, source string) error {
 	if err := stackCall(ctx, remoteCallLimit, control.RepoFetchCommand, control.RepoFetchArgs{Dir: source}, &control.RepoFetchResult{}); err != nil {
-		return fmt.Errorf("the source %s cannot be brought up to date, so it takes no commit: %w", source, err)
+		return fmt.Errorf("the source %s cannot be brought up to date, so it takes no commit; repair the way to its remote, check it with 'sudo qhost repo fetch --dir %s', then import again: %w", source, source, err)
 	}
 	return nil
 }
