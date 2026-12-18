@@ -225,7 +225,6 @@ hs_part_two() {
 # and confirms it in a new login of the administrator.
 hs_firewalld() {
 	step 'the firewall step as root: firewalld goes on with SSH open and waits for a new login, which keeps the login of the key working'
-	fwd_save
 	hs_offer 'Turn on the firewall firewalld.'
 	tui_send Enter
 	tui_wait 'Turn on the firewall firewalld?' 15
@@ -256,12 +255,26 @@ hs_firewalld() {
 	hs_quit
 }
 
-# hs_firewalld_undo takes the firewall back through the journal and puts back what hs_firewalld found.
+# hs_firewalld_off turns the firewalld off that the image starts at boot, so that no firewall leads the host, and keeps
+# what hs_firewalld_undo puts back.
+hs_firewalld_off() {
+	fwd_save
+	hs_fwd_was=$(docker exec "$host" systemctl is-active firewalld || true)
+	docker exec "$host" systemctl disable --now firewalld >/dev/null 2>&1 || fail 'cannot stop firewalld'
+	hs_fwd_off=yes
+}
+
+# hs_firewalld_undo takes the firewall back through the journal and puts back what hs_firewalld_off found.
 hs_firewalld_undo() {
 	hs_undo firewall.enable
 	[ "$(docker exec "$host" systemctl is-active firewalld 2>&1 || true)" != active ] || fail 'firewalld still runs after the undo'
+	[ "$(docker exec "$host" systemctl is-enabled firewalld 2>&1 || true)" = disabled ] || fail 'firewalld starts at boot after the undo'
 	fwd_restore
+	docker exec "$host" systemctl enable firewalld >/dev/null 2>&1 || fail 'cannot let firewalld start at boot again'
+	if [ "$hs_fwd_was" = active ]; then docker exec "$host" systemctl start firewalld || fail 'cannot start firewalld again'; fi
+	docker exec "$host" systemctl restart docker || fail 'cannot restart Docker after the undo'
 	wait_for 'Docker to run after the undo' 60 docker exec "$host" docker info
+	hs_fwd_off=
 }
 
 # hs_part_two_undo puts the host back as part 2 left it.
@@ -318,7 +331,7 @@ EOF2
 # hs_restore puts the host back as hs_prepare found it: what part 2 and the first part did is undone through the
 # journal, the administrator is deleted with its home, and the password and keys of root are as before.
 hs_restore() {
-	if [ "$host_os" = debian ]; then hs_part_two_undo; else hs_firewalld_undo; fi
+	if [ "$host_os" = debian ]; then hs_part_two_undo; elif [ -n "${hs_fwd_off:-}" ]; then hs_firewalld_undo; fi
 	hs_undo user.lock
 	hs_undo ssh.harden
 	docker exec "$host" pkill -u "$hs_name" || true
@@ -369,6 +382,7 @@ hs_check_secured() {
 scenario_host_setup() {
 	step 'root is the only account that can start: the administrator of the scenario has no SSH key, root has a password and a key'
 	hs_prepare host-setup
+	[ "$host_os" = debian ] || hs_firewalld_off
 
 	step 'sudo qhost setup as root opens the page with every required step open and offers the setup file'
 	hs_start 'sudo qhost setup'
