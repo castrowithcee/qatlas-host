@@ -55,6 +55,18 @@ func (s Stack) refersTo(rel string) bool {
 	return slices.ContainsFunc(s.Refs.Dirs, func(p string) bool { return strings.HasPrefix(rel, p+"/") })
 }
 
+// Uses tells whether the compose files of the stack name the file rel, a path from the repository root, or a
+// folder it lies in. A reference to the whole repository, such as a build context, does not count: it says
+// nothing about a single file.
+func (s Stack) Uses(rel string) bool {
+	for _, list := range [][]string{s.Refs.Files, s.Refs.Writable, s.Refs.Secrets} {
+		if slices.Contains(list, rel) {
+			return true
+		}
+	}
+	return slices.ContainsFunc(s.Refs.Dirs, func(p string) bool { return strings.HasPrefix(rel, p+"/") })
+}
+
 // WritableFileMounts returns the bind-mount sources of the stack, relative to Dir, that are existing files
 // mounted writable: they may hold data, but a backup saves only folders.
 func (s Stack) WritableFileMounts() []string {
