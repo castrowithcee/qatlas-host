@@ -29,6 +29,8 @@ const (
 
 	stepStackCommit = "stack-commit"
 	stepStackStop   = "stack-stop"
+	// stepStackStart starts a run of a stack whose files were just committed.
+	stepStackStart = "stack-start"
 	// stepStackRelease unbinds the source and removes its folder, but only where it holds nothing but its .git.
 	stepStackRelease = "stack-release"
 
@@ -52,6 +54,8 @@ type StackService interface {
 	Changed(ctx context.Context, root string, files []string) ([]string, error)
 	Commit(ctx context.Context, root string, files []string) error
 	Stop(ctx context.Context, stack string) error
+	// Start starts a run of a stack whose files were just committed; a run the commit started already will do.
+	Start(ctx context.Context, stack string) error
 	// SetSecret writes a key of secrets.env of the stack, which Git never holds; Deploy starts a run of the stack.
 	SetSecret(ctx context.Context, stack, key, value string) error
 	// Release unbinds the source at root; no file is touched.
@@ -72,6 +76,7 @@ func (noStackService) Changed(context.Context, string, []string) ([]string, erro
 }
 func (noStackService) Commit(context.Context, string, []string) error { return errNoStackService }
 func (noStackService) Stop(context.Context, string) error             { return errNoStackService }
+func (noStackService) Start(context.Context, string) error            { return errNoStackService }
 func (noStackService) SetSecret(context.Context, string, string, string) error {
 	return errNoStackService
 }
@@ -120,7 +125,8 @@ type stackHeadState struct {
 	// the deploy service knows the stack; both are known only for the parts that set them.
 	Created   bool `json:"created,omitempty"`
 	Committed bool `json:"committed,omitempty"`
-	// Start says the undo also starts the stack after it commits the files; a reverse proxy that was removed must serve again.
+	// Start says the undo also starts the stack after it commits the files; a reverse proxy that was removed must
+	// serve again.
 	Start bool `json:"start,omitempty"`
 }
 
@@ -151,6 +157,8 @@ func runStackStep(c Command) error {
 		return setStackSecrets(ctx, c.Argv[1], c.Secret)
 	case c.Argv[0] == stepStackStop && len(files) == 0:
 		return stackService.Stop(ctx, c.Argv[1])
+	case c.Argv[0] == stepStackStart && len(files) == 0:
+		return stackService.Start(ctx, c.Argv[1])
 	case c.Argv[0] == stepStackCommit && len(files) > 0:
 		return stackService.Commit(ctx, recipe.StackRoot, files)
 	}
@@ -205,7 +213,18 @@ func (a recipeActions) stackInstallParts(rec recipe.Recipe, values map[string]st
 		parts = append(parts, p)
 	}
 	halt := stackHaltPlan(rec.Name, names)
-	parts = append(parts, stackCommitPart(rec.Name, names))
+	commit := stackCommitPart(rec.Name, names)
+	// A recipe that was removed comes back with the files of its last run, and such a commit alone starts no run.
+	commit.plan.Sentence += " A run is started too, because a commit of files equal to those of the last run starts none."
+	alone := commit.plan.Commands
+	commit.plan.Commands = append(slices.Clone(alone), stackCommand(stepStackStart, rec.Name, nil))
+	commit.plan.Resolve = func(ctx context.Context) ([]Command, error) {
+		if len(givenSecrets(ctx, rec)) > 0 {
+			return alone, nil // writing the secrets starts the run
+		}
+		return commit.plan.Commands, nil
+	}
+	parts = append(parts, commit)
 	if sp, ok := stackSecretsPart(rec); ok {
 		parts = append(parts, sp)
 	}
@@ -438,7 +457,7 @@ func inverseStack(ps recipePartState) (Plan, error) {
 	}
 	if st.Start {
 		plan.Sentence += " Start the stack " + st.Recipe + " with a run of the deploy service."
-		plan.Commands = append(plan.Commands, Command{Argv: []string{stepRouteApply, "start", st.Recipe}, Builtin: true})
+		plan.Commands = append(plan.Commands, stackCommand(stepStackStart, st.Recipe, nil))
 	}
 	if st.Created {
 		plan.Sentence += " Release the source " + recipe.StackRoot + " and remove its folder if nothing but its .git is in it, because this change made it."
