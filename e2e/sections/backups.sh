@@ -16,6 +16,11 @@
 # The section also proves the dumps of the databases: a PostgreSQL stack in a local source runs through a regular
 # backup, whose snapshot holds its dump with a known row, while the container is neither stopped nor recreated. It
 # puts the host back as it found it. On the Rocky Linux hosts restic and borg come from the copy of EPEL (section epel).
+# The regular backup with restic and with borg saves what the scope adds to /etc: the description of the host
+# (host.json in the saved data), a crontab, a file of /usr/local and the key files of the control stations, and not
+# the files of qhost in /usr/local. With restic host.json is JSON of format 1 with the system, CPU, system engine,
+# accounts, firewall and version of qhost, names the values it could not read (logged) and holds none of the secrets
+# made up at run time in a unit, a crontab, a .env file and a password.
 # Sourced by run.sh; defines only functions and constants.
 
 # bt_list is the list of the targets, bt_creds the folder of their encrypted credentials; bt_local is the folder of the
@@ -247,10 +252,11 @@ scenario_backup_target_tui() {
 
 	step 'with its key the interface sets the target up again without restic init and lists the snapshot of the other host'
 	bt_attach_form "$bt_key"
-	bt_tui_wait 'Snapshots in the repository of the target e2e-local' 180
-	tui_wait 'Done: Set up the backup target e2e-local' 15
-	tui_excerpt 'Snapshots in the repository of the target e2e-local' 20
+	# The message covers the list below the panel until it is closed.
+	bt_tui_wait 'Done: Set up the backup target e2e-local' 180
 	tui_send Enter
+	tui_wait 'Snapshots in the repository of the target e2e-local' 15
+	tui_excerpt 'Snapshots in the repository of the target e2e-local' 20
 	tui_wait 'snapshots of other hosts: e2e-lost' 15
 	tui_has "$bt_key" && fail "the key is on the screen after the set-up: $(tui_screen)"
 	bt_listed e2e-local | jq -e --arg r "$bt_local" '.repository == $r' >/dev/null || fail "backup target list does not show e2e-local: $(bt_listed e2e-local)"
@@ -511,6 +517,111 @@ br_in_snapshot() {
 	docker exec -e RESTIC_PASSWORD="$br_key" "$host" restic --no-cache -r "$br_repo" ls --tag qhost latest 2>/dev/null | grep -qxF -- "$1"
 }
 
+# The files the regular backup must save beyond /etc: br_fx_cron is a crontab (Debian keeps them below
+# /var/spool/cron/crontabs, Rocky directly below /var/spool/cron), br_fx_local a file of /usr/local, br_fx_keys the key
+# files of the accounts of the control stations, br_fx_user an account with a password, br_fx_unit an own unit that is
+# switched on and br_fx_env a .env file. The made-up secrets in the unit, crontab, .env and password must not reach
+# host.json. br_fx_staged is the description in the saved data.
+br_fx_user=e2e-scope-user
+br_fx_unit=/etc/systemd/system/e2e-scope-unit.service
+br_fx_env_dir=/srv/e2e-scope-stack
+br_fx_local=/usr/local/share/e2e-scope-marker
+br_fx_staged=/var/cache/qhost-backup/host/host.json
+br_fx_key_paths='/var/lib/qhost-control/.ssh/authorized_keys /var/lib/qhost-control-propose/.ssh/authorized_keys'
+
+# br_fx_mkdir makes the folder $1 and notes the folders it had to make, newest first, in $br_fx_dirs.
+br_fx_mkdir() {
+	br_d=$1
+	br_made=
+	while ! docker exec "$host" test -d "$br_d"; do
+		br_made="$br_made $br_d"
+		br_d=${br_d%/*}
+	done
+	docker exec "$host" mkdir -p "$1" || fail "cannot make $1"
+	br_fx_dirs="$br_made $br_fx_dirs"
+}
+
+# br_fx_make writes the files and the account of the section and the secrets of the description, before a run.
+br_fx_make() {
+	br_fx_dirs=
+	br_fx_made_keys=
+	br_fx_secrets=
+	for br_n in unit cron env password; do
+		br_fx_secrets="$br_fx_secrets e2e-fx-$br_n-$(od -An -N8 -tx1 /dev/urandom | tr -d ' \n')"
+	done
+	set -- $br_fx_secrets
+	br_fx_s_unit=$1 br_fx_s_cron=$2 br_fx_s_env=$3 br_fx_s_pass=$4
+	case $host_os in rocky*) br_fx_cron=/var/spool/cron/$br_fx_user ;; *) br_fx_cron=/var/spool/cron/crontabs/$br_fx_user ;; esac
+	br_fx_mkdir "${br_fx_cron%/*}"
+	br_fx_mkdir "$br_fx_env_dir"
+	docker exec "$host" useradd -m -s /usr/sbin/nologin "$br_fx_user" || fail 'cannot make the account of the section'
+	printf '%s:%s\n' "$br_fx_user" "$br_fx_s_pass" | docker exec -i "$host" chpasswd || fail 'cannot give the account a password'
+	br_fx_hash=$(docker exec "$host" getent shadow "$br_fx_user" | cut -d: -f2)
+	[ ${#br_fx_hash} -gt 8 ] || fail 'the account of the section has no password hash'
+	docker exec "$host" sh -ec "
+		printf '%s\n' '0 0 1 1 * true # $br_fx_s_cron' >$br_fx_cron
+		chmod 600 $br_fx_cron
+		printf 'TOKEN=%s\n' '$br_fx_s_env' >$br_fx_env_dir/.env
+		printf '%s\n' 'saved' >$br_fx_local
+		printf '%s\n' '[Unit]' 'Description=scope fixture' '[Service]' 'Type=oneshot' 'RemainAfterExit=yes' \
+			'Environment=E2E_TOKEN=$br_fx_s_unit' 'ExecStart=/bin/true $br_fx_s_unit' '[Install]' 'WantedBy=multi-user.target' >$br_fx_unit
+		systemctl daemon-reload
+		systemctl enable $br_fx_unit" >/dev/null 2>&1 || fail 'cannot make the files of the scope proof'
+	br_fx_expect="$br_fx_staged $br_fx_cron $br_fx_local"
+	for br_k in $br_fx_key_paths; do
+		docker exec "$host" test -f "$br_k" && br_fx_expect="$br_fx_expect $br_k"
+	done
+	case $br_fx_expect in *authorized_keys*) return 0 ;; esac
+	br_k=${br_fx_key_paths%% *}
+	br_fx_mkdir "${br_k%/*}"
+	docker exec "$host" sh -c "printf '%s\n' 'ssh-ed25519 AAAAE2eFixtureNotAKey e2e-scope-fixture' >$br_k" || fail "cannot make $br_k"
+	br_fx_made_keys=$br_k
+	br_fx_expect="$br_fx_expect $br_k"
+}
+
+# br_fx_remove puts the host back as it was before br_fx_make.
+br_fx_remove() {
+	docker exec "$host" sh -c "systemctl disable $br_fx_unit >/dev/null 2>&1; rm -f $br_fx_unit $br_fx_cron $br_fx_local $br_fx_env_dir/.env $br_fx_made_keys
+		systemctl daemon-reload; userdel -r $br_fx_user >/dev/null 2>&1; true"
+	for br_d in $br_fx_dirs; do docker exec "$host" rmdir "$br_d" 2>/dev/null || true; done
+}
+
+# br_fx_check_list fails unless the listing $1 of the newest snapshot, one absolute path per line, holds what the scope
+# adds and leaves out the files of qhost in /usr/local.
+br_fx_check_list() {
+	for br_p in $br_fx_expect; do
+		printf '%s\n' "$1" | grep -qxF -- "$br_p" || fail "the snapshot does not hold $br_p"
+	done
+	if printf '%s\n' "$1" | grep -qxF /usr/local/bin/qhost; then fail 'the snapshot holds /usr/local/bin/qhost'; fi
+	if printf '%s\n' "$1" | grep -q '^/usr/local/lib/systemd/system/qhost'; then fail 'the snapshot holds a unit of qhost from /usr/local'; fi
+}
+
+# br_fx_check_json fails unless the description $1 is JSON of format 1 with the values the section needs, and holds none
+# of the secrets of br_fx_make. It logs the values it could not read.
+br_fx_check_json() {
+	printf '%s' "$1" | jq -e '.format == 1 and (.system.distribution.id | length > 0) and (.hardware.cpu.cores > 0) and
+		(.software.docker_engines | map(select(.id == "system")) | length == 1) and (.access.accounts | length > 0) and
+		(.network.firewall.tool | length > 0) and (.qhost.version | length > 0)' >/dev/null ||
+		fail "host.json lacks a required value: $(printf '%s' "$1" | jq -c '{format, system: .system.distribution, cpu: .hardware.cpu.cores, engines: .software.docker_engines, firewall: .network.firewall.tool, qhost: .qhost.version, unavailable}' 2>&1)"
+	br_fx_un=$(printf '%s' "$1" | jq -c '.unavailable')
+	log "scenario: host.json lists as unavailable: $br_fx_un"
+	for br_n in system.distribution hardware.cpu software.docker_engines.system access.accounts network.firewall qhost.version; do
+		printf '%s' "$1" | jq -e --arg n "$br_n" '[.unavailable[] | select(.name == $n)] | length == 0' >/dev/null ||
+			fail "host.json names $br_n as unavailable: $br_fx_un"
+	done
+	for br_s in $br_fx_secrets "$br_fx_hash"; do
+		if printf '%s' "$1" | grep -qF -- "$br_s"; then fail 'host.json holds a secret of the scope proof'; fi
+	done
+}
+
+# br_fx_restic_list prints the paths of the newest snapshot of the regular backup, br_fx_restic_json the description in it.
+br_fx_restic_list() {
+	docker exec -e RESTIC_PASSWORD="$br_key" "$host" restic --no-cache -r "$br_repo" ls --tag qhost latest 2>/dev/null
+}
+br_fx_restic_json() {
+	docker exec -e RESTIC_PASSWORD="$br_key" "$host" restic --no-cache -r "$br_repo" dump --tag qhost latest "$br_fx_staged" 2>/dev/null
+}
+
 # scenario_backup_regular proves the regular backup with a folder on the host as target. backup enable writes the timer
 # and the unit, backup run starts the unit, and its result shows as a snapshot with a file of /etc in it and without the
 # machine key of the vault and the files below a folder backups of a deploy state. A repository that is gone fails the
@@ -560,7 +671,13 @@ $hook_signing_value
 	step 'backup run saves the scope: the result and a snapshot show, a file of /etc is in it, the excluded paths are not'
 	docker exec "$host" sh -ec "printf 'saved\n' >$br_marker_etc; mkdir -p ${br_marker_stack%/*}; printf 'left out\n' >$br_marker_stack" ||
 		fail 'cannot make the files of the scenario'
+	br_fx_make
 	br_run ok 240
+	br_fx_list=$(br_fx_restic_list)
+	br_fx_json=$(br_fx_restic_json)
+	br_fx_remove
+	br_fx_check_list "$br_fx_list"
+	br_fx_check_json "$br_fx_json"
 	br_status | jq -e '.last_result == "ok" and .last_failed_step == ""' >/dev/null || fail "backup status does not show a run that ended well: $(br_status)"
 	out=$(as_admin 'qhost --output json backup snapshots 2>/dev/null') || fail "backup snapshots failed: $out"
 	[ "$(printf '%s' "$out" | jq '[.. | objects | select(has("id"))] | length')" -ge 1 ] || fail "backup snapshots shows no snapshot: $out"
@@ -759,11 +876,15 @@ scenario_backup_borg() {
 	br_status | jq -e --arg n "$bb_name" '.enabled == true and .target == $n and .tool == "borg"' >/dev/null ||
 		fail "backup status does not show the backup on for $bb_name with borg: $(br_status)"
 	docker exec "$host" sh -ec "printf 'saved by borg\n' >$br_marker_etc" || fail 'cannot make the file of the scenario'
+	br_fx_make
 	br_run ok 300
 	br_status | jq -e '.last_result == "ok" and .last_failed_step == ""' >/dev/null || fail "backup status does not show a run with borg that ended well: $(br_status)"
 	out=$(as_admin 'qhost --output json backup snapshots 2>/dev/null') || fail "backup snapshots failed: $out"
 	[ "$(printf '%s' "$out" | jq '[.. | objects | select(has("id"))] | length')" -ge 1 ] || fail "backup snapshots shows no archive of borg: $out"
 	bb_last=$(bb_borg list --short --last 1) || fail "borg list failed: $bb_last"
+	br_fx_list=$(bb_borg list --short "::$bb_last" | sed 's|^|/|')
+	br_fx_remove
+	br_fx_check_list "$br_fx_list"
 	bb_borg list --short "::$bb_last" | grep -qxF "${br_marker_etc#/}" || fail "the archive $bb_last does not hold $br_marker_etc"
 	if bb_borg list --short "::$bb_last" | grep -qxF var/lib/qhost-host/vault/machine-key; then fail 'the archive holds the machine key of the vault'; fi
 	docker exec "$host" rm -f "$br_marker_etc"

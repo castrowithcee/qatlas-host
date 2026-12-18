@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 )
 
@@ -81,5 +82,15 @@ func TestBackupStatusNeedsAnAdministrator(t *testing.T) {
 		if code, _, errOut := run(t, "backup", c); code != 1 || !strings.Contains(errOut, "reserved for administrators") {
 			t.Errorf("%s: code %d, stderr %q", c, code, errOut)
 		}
+	}
+}
+
+func TestBackupStatusListsTheScopeFromTheDefault(t *testing.T) {
+	useHostFixture(t, 1000)
+	startFakeService(t, fakeHandlers{})
+	startFakeHostService(t, fakeBackup(control.HostBackupResult{}))
+	code, out, _ := run(t, "backup", "status", "--output", "json")
+	if want := `"scope":"` + strings.Join(backuprun.DefaultInclude, ", ") + `"`; code != 0 || !strings.Contains(out, want) {
+		t.Errorf("code %d, want %s in %q", code, want, out)
 	}
 }

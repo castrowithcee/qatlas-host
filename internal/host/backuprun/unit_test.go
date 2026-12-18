@@ -72,21 +72,24 @@ func TestServiceRunsTheStepsWithTheScopeTheExclusionsAndTheRetention(t *testing.
 	for _, l := range strings.Split(unit, "\n") {
 		if strings.HasPrefix(l, "ExecStart") || strings.HasPrefix(l, "ExecStopPost=") {
 			execs++
-			if !strings.HasPrefix(strings.TrimPrefix(l[strings.Index(l, "=")+1:], "-"), "/bin/sh -c '") && l != dumpsStep {
+			if !strings.HasPrefix(strings.TrimPrefix(l[strings.Index(l, "=")+1:], "-"), "/bin/sh -c '") && l != dumpsStep && l != describeStep {
 				t.Errorf("a step does not start with the shell: %q", l)
 			}
 		}
 	}
-	if execs != 7 {
-		t.Errorf("%d steps, want init, dumps, packages, metrics, include, one for backup to snapshots and the result:\n%s", execs, unit)
+	if execs != 8 {
+		t.Errorf("%d steps, want init, dumps, packages, metrics, description, include, one for backup to snapshots and the result:\n%s", execs, unit)
 	}
 	for _, want := range []string{
 		" packages /var/cache/qhost-backup/host/packages.txt dpkg --get-selections\n",
-		" include /etc /home /root /srv /opt /var/lib/docker/volumes /var/lib/qhost '/var/lib/qhost-deploy*' /var/lib/qhost-host/journal '/data/*' /var/cache/qhost-backup/host\n",
+		" include /etc /home /root /srv /opt /var/lib/docker/volumes /var/lib/qhost '/var/lib/qhost-deploy*' /var/lib/qhost-host/journal /usr/local /var/spool/cron " +
+			"/var/lib/qhost-control/.ssh/authorized_keys /var/lib/qhost-control-propose/.ssh/authorized_keys '/data/*' /var/cache/qhost-backup/host\n",
 		" backup --json --tag qhost --exclude-caches --files-from-verbatim /var/cache/qhost-backup/run/include ",
 		" --exclude=/var/lib/qhost-host/vault/machine-key '--exclude=/var/lib/qhost-deploy*/backups' --exclude=/var/lib/qhost/metrics.db ",
 		" '--exclude=/var/lib/qhost-deploy*/runtime.db' '--exclude=/var/lib/qhost-deploy*/runtime.db-wal' '--exclude=/var/lib/qhost-deploy*/runtime.db-shm' ",
-		" '--exclude=/home/*/.cache' --exclude=/root/.cache --exclude=/srv/scratch ",
+		" --exclude=/usr/local/bin/qhost --exclude=/usr/local/bin/qhost-control-shell --exclude=/usr/local/lib/systemd/system/qhost.service " +
+			"'--exclude=/usr/local/lib/systemd/system/qhost-*' --exclude=/usr/local/share/man/man1/qhost.1 '--exclude=/usr/local/share/man/man1/qhost-*.1' " +
+			"--exclude=/usr/local/share/doc/qhost '--exclude=/home/*/.cache' --exclude=/root/.cache --exclude=/srv/scratch ",
 		" restic --cache-dir /var/cache/qhost-backup/restic --password-file /run/credentials/qhost-backup.service/qhost-backup-disk.key --repo /srv/backup ",
 		" forget --prune --tag qhost --group-by host --keep-daily 3 --keep-weekly 2 --keep-monthly 1 ",
 		" result disk\n",
@@ -124,20 +127,42 @@ func TestOnlyOneCommandReadsTheCredentialsOfTheTarget(t *testing.T) {
 	}
 }
 
-// dumpsStep is the one step that runs qhost, with full rights and without failing the backup.
-const dumpsStep = "ExecStartPre=-+/usr/local/bin/qhost backup dumps"
+// The steps that run qhost: outside the sandbox and without failing the backup, the description with two capabilities.
+const (
+	dumpsStep    = "ExecStartPre=-+/usr/local/bin/qhost backup dumps"
+	describeStep = "ExecStartPre=-+/usr/bin/setpriv --bounding-set=-all,+dac_read_search,+net_admin --inh-caps=-all /usr/local/bin/qhost backup describe"
+)
 
-func TestServiceRunsQhostOnlyForTheDumpsBeforeTheBackupAndNeverFailsOnThem(t *testing.T) {
+func TestServiceRunsQhostOnlyBeforeTheBackupAndNeverFailsOnIt(t *testing.T) {
+	s := NewSettings()
+	s.Target = "disk"
+	for _, tool := range []string{"restic", "borg"} {
+		unit := service(t, s, target(t, "local", "path=/srv/backup", "tool="+tool))
+		if strings.Count(unit, "/usr/local/bin/qhost ") != 3 || !lines(unit)[dumpsStep] || !lines(unit)[describeStep] {
+			t.Fatalf("qhost runs other than in %q and %q:\n%s", dumpsStep, describeStep, unit)
+		}
+		last := -1
+		for _, step := range []string{"ExecStartPre=/bin/sh -c 'rm -rf ", dumpsStep, " packages /var/cache/", " metrics /dev/null ", describeStep, " include /var/cache/", "ExecStart="} {
+			at := strings.Index(unit, step)
+			if at <= last {
+				t.Fatalf("the step %q is not in its place:\n%s", step, unit)
+			}
+			last = at
+		}
+	}
+}
+
+func TestOnlyAServiceWithTheDescriptionCountsAsDescribing(t *testing.T) {
 	s := NewSettings()
 	s.Target = "disk"
 	unit := service(t, s, target(t, "local", "path=/srv/backup"))
-	if strings.Count(unit, "/usr/local/bin/qhost") != 1 || !lines(unit)[dumpsStep] {
-		t.Fatalf("qhost runs other than in %q:\n%s", dumpsStep, unit)
+	if !Describes(unit) || Describes(strings.Replace(unit, describeStep+"\n", "", 1)) {
+		t.Error("the step of the description is not told apart")
 	}
-	init, dumps, packages := strings.Index(unit, "ExecStartPre=/bin/sh -c 'rm -rf "), strings.Index(unit, dumpsStep),
-		strings.Index(unit, "ExecStartPre=/bin/sh -c "+"'"+"out=$$1")
-	if init < 0 || dumps < init || packages < dumps {
-		t.Fatalf("the dumps do not run after the start and before the package list:\n%s", unit)
+	l := hostLayout
+	if StagingDir != l.staging() || RunDir != l.run() || !strings.Contains(l.metricsScript(), " "+MetricsCopy+";") ||
+		!strings.Contains(l.metricsScript(), " "+RuntimeCopies+"/") {
+		t.Error("the description reads and writes elsewhere than the steps of the unit")
 	}
 }
 
@@ -220,13 +245,13 @@ func TestTimerStartsAtThePlaceAndCatchesUpAMissedRun(t *testing.T) {
 
 // resticUnitHashes are the SHA-256 of the units for restic as the release before the choice of the tool wrote them,
 // for the settings of TestTheUnitsForResticStayByteForByteAsBefore: a target with restic keeps its units unchanged.
-// A change of the step that copies the databases changes all four service hashes, not the check hashes. Both
+// A change of a step before the backup or of the scope changes all four service hashes, not the check hashes. Both
 // are of units that keep to the snapshots of their own host and read the credentials in one command.
 var resticUnitHashes = map[string][2]string{
-	"local": {"1ce5aa4f14cd94b2911eef6a1eb8bb6aada4fa18ec83cf13f6934d77f049be4c", "ceef1f2e9569ea29470fdfa9321d005a6d8b09933e115c7f4637ec50771271cc"},
-	"sftp":  {"e85fd92bb46d210a34b9e5536f65b23814bdbba6825623c89947577fc3e117be", "46d2cd13cf629753fb0a7941ca1ded6ac6e4a85bd9ea0f0397d7a5009eb95364"},
-	"s3":    {"b7634dc69b74b47be22dbb4a60dc73640fc43a60c76d79833b11dc3ff77132e4", "ce4f19c14fe7c6888ac7e1bd75be86f1f0e8ba4ea1761da1c0f1fa5fd5b2f2e4"},
-	"rest":  {"76b95716ab92a10f8b5eecb855658899e7ffecff8d140a95dd8cbbfba0418cb0", "db015f5f76bfd25db6d39325b5da1a1f3fbb73d34e5ae5e2a80a3fa65315f007"},
+	"local": {"4789b4c1220081dbd7dd46c1fbfeec38f9e7ca7a7e4e7ede11e94441be06dc3f", "ceef1f2e9569ea29470fdfa9321d005a6d8b09933e115c7f4637ec50771271cc"},
+	"sftp":  {"3a9a4477ba6b2d660c2e0ba1feba2c46b8f4b7e1720eb6c790b37b17dc221bbf", "46d2cd13cf629753fb0a7941ca1ded6ac6e4a85bd9ea0f0397d7a5009eb95364"},
+	"s3":    {"33d6aab0c4219d25643371258850f7b3b7dd90dfae8dc2837a148784c60be274", "ce4f19c14fe7c6888ac7e1bd75be86f1f0e8ba4ea1761da1c0f1fa5fd5b2f2e4"},
+	"rest":  {"74c083f345df3cf78d180c15154c572527c61b96c02d10b6e5620503d648ca16", "db015f5f76bfd25db6d39325b5da1a1f3fbb73d34e5ae5e2a80a3fa65315f007"},
 }
 
 func TestTheUnitsForResticStayByteForByteAsBefore(t *testing.T) {

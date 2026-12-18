@@ -3,6 +3,7 @@ package hostchange
 import (
 	"context"
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
@@ -56,5 +57,37 @@ func TestServicesOfAnEarlierReleaseAreRenewedToKeepTheCredentials(t *testing.T) 
 		if _, err := f.host.RenewServices(context.Background()); err != nil {
 			t.Fatal(err)
 		}
+	}
+}
+
+// The service of the release before the description keeps its credentials and has the settings of a person, which stay.
+func TestAServiceOfAnEarlierReleaseIsRenewedToDescribeTheHost(t *testing.T) {
+	f := newRegularFixture(t)
+	ctx := context.Background()
+	if missing, err := f.host.DescriptionMissing(); missing || err != nil {
+		t.Fatalf("missing = %v, %v while the backup is off", missing, err)
+	}
+	f.apply(t, ActionBackupEnable, BackupEnableArgs("disk", []string{"mon"}, 60, "UTC")...)
+	s := backuprun.NewSettings()
+	s.Include, s.Exclude = []string{"/data"}, []string{"/srv/scratch"}
+	f.apply(t, ActionBackupSettings, s.Args()...)
+	want := f.read(t, backuprun.ServicePath)
+	if missing, err := f.host.DescriptionMissing(); missing || err != nil {
+		t.Fatalf("missing = %v, %v for a new service", missing, err)
+	}
+	old := strings.Replace(want, "ExecStartPre=-+"+strings.Join(backuprun.DescribeCommand, " ")+"\n", "", 1)
+	old = strings.Replace(old, " /usr/local /var/spool/cron ", " ", 1)
+	if old == want || os.WriteFile(f.host.path(backuprun.ServicePath), []byte(old), 0o644) != nil {
+		t.Fatal("the service of the earlier release could not be made")
+	}
+	if missing, err := f.host.DescriptionMissing(); !missing || err != nil {
+		t.Fatalf("missing = %v, %v for an old service", missing, err)
+	}
+	undo, err := f.host.RenewService(ctx)
+	if got := f.read(t, backuprun.ServicePath); err != nil || got != want || !strings.Contains(got, " /data ") || !strings.Contains(got, "--exclude=/srv/scratch ") {
+		t.Fatalf("renew: %v\n%s", err, got)
+	}
+	if err := undo(ctx); err != nil || f.read(t, backuprun.ServicePath) != old {
+		t.Fatalf("undo: %v", err)
 	}
 }

@@ -109,12 +109,12 @@ func (h BackupHost) planEnable(args []string, _ []byte) (Plan, error) {
 		Sentence: fmt.Sprintf("Switch on the regular backup of the host to the backup target %s at %s (systemd time): write the "+
 			"service %s and the timer %s and start the timer. The system then runs the tool of the target, restic or borg, as root in a sandbox that reads "+
 			"everything, writes only its cache, its result %s and, for a folder on the host, the folder of the target, and reaches only the target; qhost does not run the backup. "+
-			"Only before it, %s runs as root outside the sandbox and lets every deploy service dump the databases of its stacks; a failed dump does not stop the backup. "+
+			"Before it, two steps run qhost as root outside the sandbox: %s lets every deploy service dump the databases of its stacks, and %s writes a description of the host (system, hardware, software, accounts, network, without a secret) into the saved data; a failed step does not stop the backup. "+
 			"Once a week, never beside a backup, a second service %s with the timer %s checks the backups: it reads a part of the "+
 			"data from the target (borg checks all of it where it lies), restores a few random files of the last snapshot into a private folder, verifies them and "+
 			"deletes them, in a sandbox that writes only its own folders and its result %s. "+
 			"The choice of the target is kept in %s.", target, calendar, backuprun.ServicePath, backuprun.TimerPath,
-			backuprun.ResultPath, strings.Join(backuprun.DumpsCommand, " "), backuprun.CheckServicePath, backuprun.CheckTimerPath, backuprun.CheckResultPath, backuprun.SettingsPath),
+			backuprun.ResultPath, strings.Join(backuprun.DumpsCommand, " "), strings.Join(backuprun.DescribeCommand[len(backuprun.DescribeCommand)-3:], " "), backuprun.CheckServicePath, backuprun.CheckTimerPath, backuprun.CheckResultPath, backuprun.SettingsPath),
 		Commands: h.enableCommands(h.preview(backuprun.ServicePath, backuprun.TimerPath, backuprun.SettingsPath,
 			backuprun.CheckServicePath, backuprun.CheckTimerPath)),
 		NotReversible: "it is switched off again with " + ActionBackupDisable,

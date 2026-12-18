@@ -10,15 +10,15 @@
 │ GiB, d║                                                              ║       │
 │ Wöchen║ Das System startet die Backup-Unit im Hintergrund. Sie       ║e las  │
 │ 5% der║ wartet auf ihren Platz unter den schweren Aufgaben des Hosts ║her.   │
-╰───────║ und beginnt womöglich später. Sie legt einen Stand an und    ║───────╯
-        ║ entfernt die Stände jenseits der Aufbewahrung. Das Ergebnis  ║        
-  Stände║ erscheint hier nach dem Ende, lade die Seite neu, um es zu   ║        
-  Umfang║ lesen.                                                       ║e und 12
-  monatl║ $ systemctl start --no-block -- qhost-backup.service         ║        
-  STAND ║                                                              ║        
-  ──────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-> a1b2c3║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
-  e5f6a7╚══════════════════════════════════════════════════════════════╝        
+│ Jedes ║ und beginnt womöglich später. Sie legt einen Stand an und    ║       │
+│ /var/l║ entfernt die Stände jenseits der Aufbewahrung. Das Ergebnis  ║       │
+│ /var/l║ erscheint hier nach dem Ende, lade die Seite neu, um es zu   ║st-    │
+│ contro║ lesen.                                                       ║       │
+│ propos║ $ systemctl start --no-block -- qhost-backup.service         ║       │
+│ (host.║                                                              ║on     │
+  STAND ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+  ──────║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+> a1b2c3╚══════════════════════════════════════════════════════════════╝        
+  e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                 
   c9d0e1f2  2026-03-02 01:00  -         -                                       
-                                                                                
 ? Hilfe  k Aktionen                                                             

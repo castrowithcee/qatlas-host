@@ -27,7 +27,8 @@
 # transition, the terminal interface answers, window set succeeds, and stack check reports the default backup of old-demo, which has no backup section but a data folder.
 # stack backup then saves old-demo as before the updates, and no list of backup targets exists.
 # The service of a weekly backup check of v0.12.0-rc.1, written as a file, keeps to the snapshots of its own host after
-# that update (transition backup-own-host), and the service of the backup reads its credentials in one command.
+# that update (transition backup-own-host), and the service of the backup reads its credentials in one command and
+# has the step that describes the host (transition backup-description renews the service of an existing backup).
 # The unit qhost-heavy-turn@.service of the sources is installed by that update, which no earlier self-update
 # knows, and runs as qhost.
 # A channel added by $old_release for the event failed has the events not-ready and ready after the update
@@ -523,6 +524,8 @@ $hook_signing_value
 		fail "neither the update nor the journal shows the transition backup-own-host: $out $(or_journal "$since")"
 	docker exec "$host" grep -qF -- '--host "$$h" --latest 1' "$ro_check" || fail "the weekly check does not keep to this host: $(docker exec "$host" cat "$ro_check")"
 	[ "$(docker exec "$host" grep -c '^ExecStart=' /etc/systemd/system/qhost-backup.service)" = 1 ] || fail 'the renewed backup reads the credentials of its target in more than one command'
+	docker exec "$host" grep -qE '^ExecStartPre=-\+.* backup describe$' /etc/systemd/system/qhost-backup.service ||
+		fail "the renewed backup has no step that describes the host: $(docker exec "$host" cat /etc/systemd/system/qhost-backup.service)"
 	docker exec "$host" sh -ec "rm -f $ro_unit.service $ro_unit.timer $ro_check /etc/systemd/system/qhost-backup.service /etc/qhost/backup.json /etc/qhost/backup-regular.json
 		systemctl daemon-reload" || fail 'cannot remove the old order and the old regular backup'
 	or_moved
