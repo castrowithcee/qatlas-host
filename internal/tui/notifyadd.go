@@ -52,7 +52,7 @@ func (m *Model) notifyAddConsequence(a control.NotifyAddArgs) string {
 }
 
 // notifyAddCommand is `notify add` for a channel without its secret parts; they go on standard input.
-func notifyAddCommand(a control.NotifyAddArgs) []string {
+func notifyAddCommand(a control.NotifyAddArgs, logoPath string) []string {
 	argv := []string{"notify", "add", "--type", a.Type}
 	if len(a.Events) > 0 {
 		argv = append(argv, "--events", strings.Join(a.Events, ","))
@@ -72,6 +72,7 @@ func notifyAddCommand(a control.NotifyAddArgs) []string {
 	if a.Port != 0 {
 		argv = append(argv, "--port", strconv.Itoa(a.Port))
 	}
+	argv = append(argv, addLookFlags(a, logoPath)...)
 	return append(argv, "--output", "json", "--", a.Name)
 }
 
@@ -102,4 +103,42 @@ func decodeNotifyAdd(r sudoRun) (any, bool) {
 		return nil, false
 	}
 	return control.NotifyChannelInfo{Name: v.Name, Type: v.Type, Events: splitList(v.Events)}, true
+}
+
+// smtpAddArgs reads the smtp fields of the detail form, with the own look, into the arguments; it returns the logo path
+// for the command and what is wrong.
+func (m *Model) smtpAddArgs(args *control.NotifyAddArgs, v map[kittui.FieldID]kittui.FormValue) (string, []kittui.FormProblem) {
+	text := func(id string) string { return strings.TrimSpace(v[kittui.FieldID(id)].Text) }
+	var ps []kittui.FormProblem
+	require := func(id string) string {
+		s := text(id)
+		if s == "" {
+			ps = append(ps, m.bad(id, textProblemRequired))
+		}
+		return s
+	}
+	args.Host, args.From, args.User = require("host"), require("from"), text("user")
+	args.Security, args.To = string(v["security"].Choice), splitList(text("to"))
+	if len(args.To) == 0 {
+		ps = append(ps, m.bad("to", textProblemRequired))
+	}
+	if p := text("port"); p != "" {
+		n, err := strconv.Atoi(p)
+		if err != nil || n < 1 || n > 65535 {
+			ps = append(ps, m.bad("port", textProblemPort))
+		}
+		args.Port = n
+	}
+	secret := v["secret"].Text
+	switch {
+	case args.User != "":
+		if !validCredentialValue(secret) {
+			ps = append(ps, m.bad("secret", textProblemSecret))
+		}
+		args.Secret = secret
+	case secret != "":
+		ps = append(ps, m.bad("secret", textProblemPasswordNoUser))
+	}
+	logo, lps := m.addLook(args, text)
+	return logo, append(ps, lps...)
 }

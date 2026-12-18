@@ -46,7 +46,7 @@ func changedChannel(c notifier.Channel, a control.NotifySetArgs) notifier.Channe
 	if a.Report != "" {
 		c.Report = a.Report
 	}
-	return c
+	return c.WithLook(a.SenderName, a.AccentColor, a.Footer, a.Logo, a.ClearLogo)
 }
 
 // notifySet changes the non-secret settings of a channel of the host and leaves its credentials alone.
@@ -73,9 +73,15 @@ func (s *server) notifySet(c *call) (any, error) {
 	if a.User != "" && old.User == "" {
 		return nil, control.NewError(control.CodeInvalid, "a user cannot be added to a channel without one: its password cannot be set; remove the channel and add it again")
 	}
+	if a.ClearLogo && len(a.Logo) > 0 {
+		return nil, control.NewError(control.CodeInvalid, "a logo cannot be set and removed together")
+	}
 	ch, err := notifier.ValidateHost(changedChannel(old, a), nil)
 	if err != nil {
 		return nil, invalidChannel(err)
+	}
+	if err := n.storeLogo(ch.Name, a.Logo); err != nil {
+		return nil, err
 	}
 	if err := n.settings.Replace(ch); err != nil {
 		if errors.Is(err, notifier.ErrNotFound) {
@@ -83,6 +89,9 @@ func (s *server) notifySet(c *call) (any, error) {
 		}
 		n.log.Error("notification settings of the host not stored", "error", err)
 		return nil, errNotifyUnreadable
+	}
+	if !ch.Logo {
+		n.dropLogo(ch.Name)
 	}
 	return channelInfo(ch), nil
 }

@@ -150,8 +150,8 @@ func TestNewHostChannelGetsAWeeklyReportAndInstanceChannelsHaveNone(t *testing.T
 }
 
 func TestNotifyCommandsCarryTheReport(t *testing.T) {
-	set := notifySetCommand(control.NotifySetArgs{Name: "x", Report: control.NotifyReportOff})
-	add := notifyAddCommand(control.NotifyAddArgs{Name: "x", Type: control.NotifySlack, Report: control.NotifyReportDaily})
+	set := notifySetCommand(control.NotifySetArgs{Name: "x", Report: control.NotifyReportOff}, "")
+	add := notifyAddCommand(control.NotifyAddArgs{Name: "x", Type: control.NotifySlack, Report: control.NotifyReportDaily}, "")
 	if !slices.Contains(set, "--report") || !slices.Contains(add, "--report") || !slices.Contains(set, "off") || !slices.Contains(add, "daily") {
 		t.Fatalf("set %q, add %q", set, add)
 	}

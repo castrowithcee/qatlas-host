@@ -186,9 +186,10 @@ func TestGeneralSavesUsageLineAndFooterRows(t *testing.T) {
 }
 
 func TestFooterWithTwoRowsKeepsHintsTheOneRowDrops(t *testing.T) {
-	one := newTestModel(t, i18n.English, demoBackend(), narrowWidth, goldenRows)
-	two := newTestModel(t, i18n.English, demoBackend(), narrowWidth, goldenRows)
-	two.prefs.FooterRows = 2
+	// The second line opens only while the workspace keeps kittui.FooterMinWorkspace rows.
+	one := newTestModel(t, i18n.English, demoBackend(), narrowWidth, 30)
+	two := newTestModel(t, i18n.English, demoBackend(), narrowWidth, 30)
+	one.prefs.FooterRows, two.prefs.FooterRows = 1, 2
 	lines := func(m *Model) []string { return strings.Split(strings.TrimRight(m.render(), "\n"), "\n") }
 	a, b := lines(one), lines(two)
 	if len(a) != len(b) {
@@ -205,17 +206,17 @@ func TestPreferencesHoldTheUsageLineAndFooterAcrossARestart(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p := uiprefs.Default(schema); !p.UsageLine || p.FooterRows != 1 {
-		t.Fatalf("defaults %+v, want the line on and one footer row", p)
+	if p := uiprefs.Default(schema); !p.UsageLine || p.FooterRows != 2 {
+		t.Fatalf("defaults %+v, want the line on and two footer rows", p)
 	}
 	path := t.TempDir() + "/ui.yaml"
 	p := uiprefs.Default(schema)
-	p.UsageLine, p.FooterRows = false, 2
+	p.UsageLine, p.FooterRows = false, 1
 	if err := uiprefs.Save(path, p, schema); err != nil {
 		t.Fatal(err)
 	}
 	got, warnings := uiprefs.Load(path, schema)
-	if len(warnings) != 0 || got.UsageLine || got.FooterRows != 2 {
+	if len(warnings) != 0 || got.UsageLine || got.FooterRows != 1 {
 		t.Fatalf("read back %+v with %v", got, warnings)
 	}
 }

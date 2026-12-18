@@ -25,8 +25,8 @@
   ║              Opens the help with topics and the  ║─╯
   ║              keys of this screen.                ║─╮
   ║   :          commands                            ║ │
-  ║              Opens the command line to run a     ║─╯
-  ║              command by name.                    ║─╮
+  ║              Goes to a page or runs an action by ║─╯
+  ║              its name.                           ║─╮
   ║   F3         running work                        ║ │
   ║              Lists the work under way and how    ║─╯
   ║              the last work ended.                ║─╮
@@ -37,9 +37,9 @@
   ║              Goes back one step or closes what   ║─╯
   ║              is open.                            ║  
   ║   k/F4       actions                             ║  
-  ║              Lists every action of this screen   ║  
-  ║              with its key and a sentence on what ║  
-  ║              it does.                            ║  
+  ║              Lists the actions of this screen    ║  
+  ║              and those that work everywhere,     ║  
+  ║              each with its key and a sentence.   ║  
   ║                                                  ║  
   ║ enter run  / search  esc/k close    ↑ up  ↓ down ║  
   ╚══════════════════════════════════════════════════╝  

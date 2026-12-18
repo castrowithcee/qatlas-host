@@ -8,9 +8,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"net"
-	"net/mail"
-	"net/url"
 	"regexp"
 	"slices"
 	"strings"
@@ -167,6 +164,12 @@ type Channel struct {
 	// Report is how often the channel gets the security report: ReportOff, ReportDaily or ReportWeekly. Only a
 	// channel of the host has it; Validate fills in ReportWeekly for one that has none.
 	Report string `json:"report,omitempty"`
+	// The own look of an email, smtp only and all optional: the display name of the sender, the accent color as
+	// #rrggbb, the one-line footer, and whether a logo is stored for the channel (see Logos).
+	SenderName  string `json:"sender_name,omitempty"`
+	AccentColor string `json:"accent_color,omitempty"`
+	Footer      string `json:"footer,omitempty"`
+	Logo        bool   `json:"logo,omitempty"`
 	// host is set while a channel of the host is validated; it is never stored.
 	host bool
 }
@@ -379,9 +382,13 @@ func Validate(c Channel, s *Secrets) (Channel, error) {
 	return checkReport(c)
 }
 
-// checkReport checks the report setting, which only a channel of the host has and which defaults to weekly, and
+// checkReport checks the own look of an email and the report setting, which only a channel of the host has and which defaults to weekly, and
 // goes on with the immediate events.
 func checkReport(c Channel) (Channel, error) {
+	c, err := checkLook(c)
+	if err != nil {
+		return c, err
+	}
 	switch {
 	case !c.host && c.Report != "":
 		return c, invalid("the report setting belongs to the channels of the host only")
@@ -396,44 +403,6 @@ func checkReport(c Channel) (Channel, error) {
 // plain reports whether s is valid text without control characters.
 func plain(s string) bool {
 	return utf8.ValidString(s) && strings.IndexFunc(s, unicode.IsControl) < 0
-}
-
-func checkAddress(s string) error {
-	a, err := mail.ParseAddress(s)
-	if err != nil || a.Address != s || len(s) > 254 {
-		return errors.New("address")
-	}
-	return nil
-}
-
-// checkURL accepts an absolute http or https address without user information. The kit decides at delivery
-// which hosts may use plain http. A base URL may not carry a query or fragment.
-func checkURL(raw, what string, base bool) error {
-	bad := invalid(what + " must be an absolute https address without user information")
-	if raw == "" || len(raw) > credentials.MaxValueBytes || !plain(raw) {
-		return bad
-	}
-	u, err := url.Parse(raw)
-	if err != nil || u.Host == "" || u.User != nil || u.Fragment != "" {
-		return bad
-	}
-	// The kit sends plain http only to the local machine; refusing it here keeps a channel from being stored
-	// that could never deliver.
-	if u.Scheme != "https" && (u.Scheme != "http" || !loopback(u.Hostname())) {
-		return bad
-	}
-	if base && (u.RawQuery != "" || len(raw) > maxFieldLen) {
-		return bad
-	}
-	return nil
-}
-
-func loopback(host string) bool {
-	if host == "localhost" {
-		return true
-	}
-	ip := net.ParseIP(host)
-	return ip != nil && ip.IsLoopback()
 }
 
 // CredentialReader returns the value of a stored credential.
@@ -494,7 +463,7 @@ func Kit(c Channel, creds CredentialReader) (kitnotify.Channel, error) {
 			sec = kitnotify.ImplicitTLS
 		}
 		return kitnotify.SMTP{Host: c.Host, Port: c.Port, Security: sec, User: c.User, Password: password,
-			From: c.From, To: slices.Clone(c.To)}, nil
+			From: kitFrom(c), To: slices.Clone(c.To)}, nil
 	}
 	return nil, errors.New("unknown channel type")
 }

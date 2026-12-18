@@ -79,7 +79,7 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 			"container-failed, recovered, recovery-failed, update-available, patch-available, check-failed, resource-limit-near and recurring-failure, and for a channel of the host also reboot-required, change-taken-back, oom-killed, service-failed, service-recovered, login-new-origin, login-root, login-failures, admin-added, ssh-key-added, port-opened, backup-failed, backup-done, backup-check-failed, resource-warning, resource-critical, resource-resolved, security-alert and security-finding; without it the channel receives all of them.\n\n" +
 			"Settings by type: webhook and slack take none; telegram takes --chat-id and optionally --base-url (the\n" +
 			"address of a Bot API server); smtp takes --host, --from and --to (a comma list or repeated), optionally\n" +
-			"--port, --security starttls (default) or tls, and --user.\n\n" +
+			"--port, --security starttls (default) or tls, and --user." + notifyAddLookHelp + "\n\n" +
 			"--send-logs adds the last 10 log lines of each container that was not ready to rolled-back and rollback-failed\n" +
 			"and those of the failed container with its healthcheck output to container-failed, for this channel. WARNING:\n" +
 			"log lines are text of the containers. qhost replaces only the secrets of the stack in them, not a password\n" +
@@ -150,6 +150,7 @@ func addNotifyAddFlags(add *cobra.Command, a *control.NotifyAddArgs) {
 		"rollback-failed and recovery-failed always are")
 	f.BoolVar(&a.SendLogs, "send-logs", false, "add the last container log lines to rolled-back, rollback-failed and container-failed (off by default, see the warning in the help)")
 	f.StringVar(&a.Report, "report", "", "host channels: how often the security report is sent, off, daily or weekly (default weekly)")
+	addLookFlags(f, a)
 }
 
 // reportNeedsHost refuses --report for a channel of a deploy instance, which has no security report.
@@ -352,6 +353,7 @@ func channelSettings(ch control.NotifyChannelInfo) string {
 	add("to", strings.Join(ch.To, ","))
 	add("chat_id", ch.ChatID)
 	add("base_url", ch.BaseURL)
+	lookSettings(ch, add)
 	if ch.SendLogs {
 		add("send_logs", "on")
 	}

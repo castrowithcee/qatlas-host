@@ -32,6 +32,7 @@ type notifyService struct {
 	seen     *notifier.Seen
 	creds    *credentials.Store
 	disp     *notifier.Dispatcher
+	logos    *notifier.Logos
 	test     notifier.Sender
 	secrets  *redact.Redactor
 	log      *slog.Logger
@@ -74,10 +75,11 @@ func newNotifyService(stateDir, eventDir string, creds *credentials.Store, opts 
 	if err != nil {
 		return nil, err
 	}
-	n := &notifyService{settings: settings, seen: seen, creds: creds, test: test, secrets: secrets, log: log,
+	logos := notifier.OpenLogos(stateDir)
+	n := &notifyService{settings: settings, seen: seen, logos: &logos, creds: creds, test: test, secrets: secrets, log: log,
 		follow: follow, eventDir: eventDir, sending: map[[2]string]string{}}
 	n.disp = notifier.NewDispatcher(notifier.DispatchConfig{
-		Sender: sender, Channels: settings.List, Creds: creds, Log: log, Clock: clock, RunLog: n.runLog,
+		Sender: sender, Channels: settings.List, Creds: creds, Log: log, Clock: clock, RunLog: n.runLog, Logos: n.logos,
 	})
 	return n, nil
 }
@@ -280,6 +282,7 @@ func channelInfo(c notifier.Channel) control.NotifyChannelInfo {
 		Name: c.Name, Type: c.Type, Events: c.Events, Host: c.Host, Port: c.Port, Security: c.Security,
 		User: c.User, From: c.From, To: c.To, ChatID: c.ChatID, BaseURL: c.BaseURL, SendLogs: c.SendLogs,
 		ImmediateEvents: c.ImmediateEvents,
+		SenderName:      c.SenderName, AccentColor: c.AccentColor, Footer: c.Footer, HasLogo: c.Logo,
 	}
 }
 
@@ -304,7 +307,8 @@ func addedChannel(a control.NotifyAddArgs) notifier.Channel {
 	c := notifier.Channel{
 		Name: a.Name, Type: a.Type, Events: a.Events, Host: a.Host, Port: a.Port, Security: a.Security,
 		User: a.User, From: a.From, To: a.To, ChatID: a.ChatID, BaseURL: a.BaseURL, SendLogs: a.SendLogs,
-		ImmediateEvents: a.ImmediateEvents,
+		ImmediateEvents: a.ImmediateEvents, SenderName: a.SenderName, AccentColor: a.AccentColor, Footer: a.Footer,
+		Logo: len(a.Logo) > 0,
 	}
 	// An event list that is not valid is left for Validate to refuse.
 	if ev, err := notifier.NormalizeEvents(c.Events); err == nil {
@@ -336,6 +340,7 @@ func (n *notifyService) handleAdd(_ context.Context, raw json.RawMessage) (any, 
 	}
 	// A leftover of an interrupted removal must not outlive the new channel.
 	n.dropCredentials(c.Name)
+	n.dropLogo(c.Name)
 	if a.Secret != "" {
 		if err := n.creds.Set(notifier.SecretName(c.Name), a.Secret); err != nil {
 			return nil, n.credentialFailure(err)
@@ -347,8 +352,13 @@ func (n *notifyService) handleAdd(_ context.Context, raw json.RawMessage) (any, 
 			return nil, n.credentialFailure(err)
 		}
 	}
+	if err := n.storeLogo(c.Name, a.Logo); err != nil {
+		n.dropCredentials(c.Name)
+		return nil, err
+	}
 	if err := n.settings.Add(c); err != nil {
 		n.dropCredentials(c.Name)
+		n.dropLogo(c.Name)
 		if errors.As(err, &ie) {
 			return nil, control.NewError(control.CodeInvalid, ie.Text)
 		}
@@ -402,6 +412,7 @@ func (n *notifyService) handleRemove(_ context.Context, raw json.RawMessage) (an
 		return nil, errNotifyUnreadable
 	}
 	n.dropCredentials(a.Name)
+	n.dropLogo(a.Name)
 	return struct{}{}, nil
 }
 
@@ -424,7 +435,11 @@ func (n *notifyService) handleTest(ctx context.Context, raw json.RawMessage) (an
 	}
 	ctx, cancel := context.WithTimeout(ctx, control.NotifyTestTimeout)
 	defer cancel()
-	if err := notifier.Send(ctx, n.test, n.creds, c, notifier.TestMessage()); err != nil {
+	logo, lerr := n.logos.For(c)
+	if lerr != nil {
+		n.log.Warn("the logo of the channel is not used", "channel", c.Name, "error", lerr)
+	}
+	if err := notifier.Send(ctx, n.test, n.creds, c, notifier.TestMessageFor(c, logo)); err != nil {
 		if errors.Is(err, notifier.ErrCredentials) {
 			n.log.Error("notification credentials not readable", "channel", c.Name)
 			return nil, errNotifyCredentials
@@ -432,4 +447,28 @@ func (n *notifyService) handleTest(ctx context.Context, raw json.RawMessage) (an
 		return nil, control.NewError(notifier.ErrorCode(err), n.secrets.Apply(err.Error()))
 	}
 	return control.NotifyTestResult{Name: c.Name, Type: c.Type}, nil
+}
+
+// storeLogo keeps the logo of a channel, checked; no logo is nothing to store.
+func (n *notifyService) storeLogo(name string, logo []byte) error {
+	if len(logo) == 0 {
+		return nil
+	}
+	err := n.logos.Save(name, logo)
+	var ie *notifier.InvalidError
+	switch {
+	case err == nil:
+		return nil
+	case errors.As(err, &ie):
+		return control.NewError(control.CodeInvalid, ie.Text)
+	}
+	n.log.Error("notification logo not stored", "channel", name, "error", err)
+	return errNotifyUnreadable
+}
+
+// dropLogo removes the logo of a channel; what is not there is no failure.
+func (n *notifyService) dropLogo(name string) {
+	if err := n.logos.Remove(name); err != nil {
+		n.log.Warn("notification logo not removed", "channel", name, "error", err)
+	}
 }

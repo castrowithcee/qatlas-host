@@ -7,14 +7,16 @@
 <title>{{.Title}}</title>
 </head>
 <body style="margin:0;padding:16px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4">
-<h1 style="margin:0 0 12px;font-size:18px;font-weight:600">{{.Title}}</h1>
+{{if .Accent}}<div style="border-top:4px solid {{.Accent}};max-width:720px;margin:0 0 12px"></div>
+{{end}}{{if .LogoSrc}}<p style="margin:0 0 12px"><img src="{{.LogoSrc}}" alt="{{.Alt}}" style="display:block;max-width:240px;max-height:48px;height:auto;width:auto"></p>
+{{end}}<h1 style="margin:0 0 12px;font-size:18px;font-weight:600">{{.Title}}</h1>
 {{if .Rows}}<table role="presentation" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%;max-width:720px">
 <thead>
 <tr>
-<th align="left" style="padding:6px 10px;border-bottom:2px solid #888888;font-weight:600">Subject</th>
-<th align="left" style="padding:6px 10px;border-bottom:2px solid #888888;font-weight:600">State</th>
-<th align="left" style="padding:6px 10px;border-bottom:2px solid #888888;font-weight:600">Time</th>
-<th align="left" style="padding:6px 10px;border-bottom:2px solid #888888;font-weight:600">Host</th>
+<th align="left" style="padding:6px 10px;border-bottom:2px solid {{.Rule}};font-weight:600">Subject</th>
+<th align="left" style="padding:6px 10px;border-bottom:2px solid {{.Rule}};font-weight:600">State</th>
+<th align="left" style="padding:6px 10px;border-bottom:2px solid {{.Rule}};font-weight:600">Time</th>
+<th align="left" style="padding:6px 10px;border-bottom:2px solid {{.Rule}};font-weight:600">Host</th>
 </tr>
 </thead>
 <tbody>
@@ -33,5 +35,6 @@
 {{end}}{{end}}{{if .More}}<p style="margin:12px 0 0">&hellip; and {{.More}} more</p>
 {{end}}{{if .Note}}<p style="margin:12px 0 0">{{.Note}}</p>
 {{end}}{{if .Details}}<p style="margin:12px 0 0;white-space:pre-wrap;word-break:break-word">{{.Details}}</p>
+{{end}}{{if .Footer}}<p style="margin:16px 0 0;font-size:12px;opacity:.7;word-break:break-word">{{.Footer}}</p>
 {{end}}</body>
 </html>

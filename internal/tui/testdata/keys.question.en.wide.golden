@@ -26,12 +26,12 @@
                     ║   ?/F9    help             Opens the help with topics and the keys of this   ║                    
                     ║                            screen.                                           ║                    
                     ║   ctrl+c  quit             Ends the program at once, without asking.         ║                    
-                    ║   k/F4    actions          Lists every action of this screen with its key    ║                    
-                    ║                            and a sentence on what it does.                   ║                    
+                    ║   k/F4    actions          Lists the actions of this screen and those that   ║                    
+                    ║                            work everywhere, each with its key and a          ║                    
+                    ║                            sentence.                                         ║                    
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

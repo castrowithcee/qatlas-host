@@ -94,7 +94,7 @@ func TestWebhookEditHasNoImmediateEvents(t *testing.T) {
 
 func TestNotifySetCommandCarriesNoSecret(t *testing.T) {
 	got := notifySetCommand(control.NotifySetArgs{Name: "ops-mail", Events: []string{"failed", "ready"},
-		ImmediateEvents: []string{"failed"}, Host: "mail.example.test", Port: 25, To: []string{"a@example.test", "b@example.test"}})
+		ImmediateEvents: []string{"failed"}, Host: "mail.example.test", Port: 25, To: []string{"a@example.test", "b@example.test"}}, "")
 	want := []string{"notify", "set", "--events", "failed,ready", "--immediate-events", "failed", "--to", "a@example.test,b@example.test",
 		"--port", "25", "--host", "mail.example.test", "--output", "json", "--", "ops-mail"}
 	if !slices.Equal(got, want) {

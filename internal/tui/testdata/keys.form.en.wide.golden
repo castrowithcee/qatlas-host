@@ -24,14 +24,14 @@
   Other database    ║ Everywhere                                                                   ║                 ▾ │
                     ║   ?/F9       help             Opens the help with topics and the keys of     ║───────────────────╯
                     ║                               this screen.                                   ║───────────────────╮
-  Keep (number)     ║   :          commands         Opens the command line to run a command by     ║                   │
-                    ║                               name.                                          ║───────────────────╯
-                    ║   F3         running work     Lists the work under way and how the last work ║───────────────────╮
-  Maximum age (days)║                               ended.                                         ║                   │
-                    ║   ctrl+c     quit             Ends the program at once, without asking.      ║───────────────────╯
-                    ║   esc        back             Goes back one step or closes what is open.     ║                    
-                    ║   k/F4       actions          Lists every action of this screen with its key ║                    
-                    ║                               and a sentence on what it does.                ║                    
+  Keep (number)     ║   :          commands         Goes to a page or runs an action by its name.  ║                   │
+                    ║   F3         running work     Lists the work under way and how the last work ║───────────────────╯
+                    ║                               ended.                                         ║───────────────────╮
+  Maximum age (days)║   ctrl+c     quit             Ends the program at once, without asking.      ║                   │
+                    ║   esc        back             Goes back one step or closes what is open.     ║───────────────────╯
+                    ║   k/F4       actions          Lists the actions of this screen and those     ║                    
+                    ║                               that work everywhere, each with its key and a  ║                    
+                    ║                               sentence.                                      ║                    
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

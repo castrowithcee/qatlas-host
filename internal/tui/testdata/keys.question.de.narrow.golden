@@ -30,9 +30,9 @@
   ║           Beendet das Programm sofort, ohne      ║  
   ║           Rückfrage.                             ║  
   ║   k/F4    Aktionen                               ║  
-  ║           Listet jede Aktion dieses Bildschirms  ║  
-  ║           mit ihrer Taste und einem Satz dazu    ║  
-  ║           auf.                                   ║  
+  ║           Listet die Aktionen dieses Bildschirms ║  
+  ║           und die überall gültigen auf, jede mit ║  
+  ║           Taste und einem Satz.                  ║  
   ║                                                  ║  
   ║ enter ausführen  / Suchen  esc/k Schließen       ║  
   ╚══════════════════════════════════════════════════╝  

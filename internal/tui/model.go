@@ -1191,7 +1191,7 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 		Width: m.width, Height: m.height, Product: productName, Icon: icons.logo, Status: m.marks(),
 		Areas: m.frameAreas(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
 		Message: m.message(), Footer: append(m.footer(), m.helpHint()), Bar: m.barActions(),
-		Usage: m.usage.values, FooterRows: m.footerRows(), Position: m.controlPosition(),
+		Usage: m.usage.values, FooterRows: m.footerRows(), FooterLook: kittui.FooterPlain, Position: m.controlPosition(),
 	}
 	switch {
 	case m.clogShown(), m.doctorShown():
