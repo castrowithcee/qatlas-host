@@ -236,6 +236,12 @@ sm_data() {
 	docker exec "$host" curl -sf --max-time 5 -o /dev/null "http://127.0.0.1:$sm_port/" || fail 'the app does not answer on its port'
 }
 
+# sm_run_proxy starts a run of the proxy and keeps its id in $sm_run; it fails while another run is active.
+sm_run_proxy() { out=$(qd --output json stack deploy traefik) && sm_run=$(json_values "$out" run | head -n 1) && [ -n "$sm_run" ]; }
+
+# sm_run_works succeeds once the run $1 stops its stack for the backup, the first step that changes something.
+sm_run_works() { qd stack log "$1" | grep -q ' step .*stop'; }
+
 # sm_make_target removes the imported stack with its source from the second host and makes the target source with the
 # other stack, which needs no port.
 sm_make_target() {
@@ -250,11 +256,15 @@ sm_make_target() {
 		docker exec -i "$host" sh -ec "cat >'$sm_target/$sm_other/compose.yaml'"
 	docker exec "$host" sh -ec "cd '$sm_target' && git init -q -b main && git add -A && git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the $sm_other stack'" ||
 		fail 'cannot create the repository of the target source'
+	# Binding the folder restarts the deploy service, which must not cut off a run in progress and so pause its stack.
+	# The run has to work already: one that still waits for its turn is dropped without harm.
+	wait_for 'a run of the proxy to start' 60 sm_run_proxy
+	wait_for 'the run of the proxy to work' 60 sm_run_works "$sm_run"
 	out=$(qd --output json source add "$sm_target" --yes) || fail "source add of $sm_target failed: $out"
 	wait_for 'the deploy service to answer' 30 qd status
 	wait_for "the first run of $sm_other" 120 stack_settled "$sm_other" succeeded
-	# Binding and unbinding a folder restart the service, which must not cut off the run the removed routes started.
-	qd --output json status | jq -e '[.. | objects | select(.name? == "traefik" and .paused? != null)] == []' >/dev/null || fail 'the proxy stack is paused'
+	wait_for 'the run of the proxy to end' 60 stack_idle traefik
+	qd stack log "$sm_run" | grep -q ' result succeeded' || fail "the restart of the service cut off the run of the proxy: $(qd stack log "$sm_run")"
 }
 
 # sm_into imports the archive into the target source on the second host, first without the external network.
