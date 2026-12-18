@@ -461,6 +461,11 @@ docker_start_failed() {
 	fail 'the inner Docker daemon does not run'
 }
 
+# wait_docker_boot waits for Docker, named $1, on a host that has just been started for the first time.
+wait_docker_boot() {
+	(wait_for "$1" $((60 * ${TEST_WAIT_SCALE:-1})) docker_up) || docker_start_failed
+}
+
 prepare_host() {
 	wait_for 'the host to boot' 90 host_booted
 	docker cp "$work/ctx/certs/ca.crt" "$host:$ca_dir/$prefix-ca.crt"
@@ -470,7 +475,7 @@ prepare_host() {
 	docker cp "$work/ctx/certs/ca.crt" "$host:/etc/docker/certs.d/registry.$domain/ca.crt"
 	docker exec "$host" mkdir -p "/etc/docker/certs.d/private.$domain"
 	docker cp "$work/ctx/certs/ca.crt" "$host:/etc/docker/certs.d/private.$domain/ca.crt"
-	(wait_for 'the inner Docker daemon' $((60 * ${TEST_WAIT_SCALE:-1})) docker_up) || docker_start_failed
+	wait_docker_boot 'the inner Docker daemon'
 
 	wait_for 'the git host key' 30 git_host_key
 	ssh_dir=$work/ssh-admin
