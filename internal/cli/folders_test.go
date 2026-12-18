@@ -5,6 +5,7 @@ import (
 
 	"context"
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
@@ -38,6 +39,9 @@ type hostDouble struct {
 	instanceList []deploysetup.Instance
 	// alice is the channel of the rootless engine that useRootless sets up.
 	alice localipc.ServiceEndpoint
+	// idleWaits counts the waits for the runs before a restart, and runErr is their answer.
+	idleWaits int
+	runErr    error
 }
 
 // rootlessDefault is the host double whose rootless engine of alice the source helpers act on, or nil for the
@@ -97,6 +101,10 @@ func useFolderHost(t *testing.T) *hostDouble {
 		waitService: func(context.Context) error {
 			d.waited++
 			return nil
+		},
+		waitNoRun: func(context.Context, io.Writer) error {
+			d.idleWaits++
+			return d.runErr
 		},
 		readOnly: func(path string) (bool, error) {
 			d.checked = append(d.checked, path)

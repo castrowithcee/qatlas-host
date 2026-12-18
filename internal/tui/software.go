@@ -2,9 +2,6 @@ package tui
 
 import (
 	"context"
-	"errors"
-	"io/fs"
-	"os"
 	"strings"
 	"time"
 
@@ -98,16 +95,7 @@ func readSoftwareSystem(ctx context.Context) (softwareRead, error) {
 }
 
 // readRecipeState reads the state file without creating it: a host without a recipe has none.
-func readRecipeState() (recipe.State, error) {
-	data, err := os.ReadFile(recipe.StatePath)
-	if errors.Is(err, fs.ErrNotExist) {
-		return recipe.NewState(), nil
-	}
-	if err != nil {
-		return recipe.State{}, err
-	}
-	return recipe.ParseState(data)
-}
+func readRecipeState() (recipe.State, error) { return recipe.ReadState() }
 
 type pkgReader struct{ env pkgmgr.Env }
 

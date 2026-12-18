@@ -49,16 +49,19 @@ func RenderOverride(service string, stacks []string) []byte {
 }
 
 // SyncOverride makes the folder of the proxy stack hold the file for the stacks of l, or none when no route leads
-// to a stack. It never touches a file of that name that qhost did not write. It reports whether it wrote or
-// removed the file.
+// to a stack. It never touches a file of that name that qhost did not write, which is an error only when a route needs
+// the file. It reports whether it wrote or removed the file.
 func SyncOverride(dir, service string, l List) (bool, error) {
 	path := filepath.Join(dir, OverrideFile)
 	info, err := os.Lstat(path)
 	exists := err == nil
+	stacks := l.Stacks()
 	if exists && !(info.Mode().IsRegular() && hasMarker(path)) {
+		if len(stacks) == 0 {
+			return false, nil
+		}
 		return false, fmt.Errorf("%s was not written by qhost; move it away or join the networks of the stacks in it yourself", path)
 	}
-	stacks := l.Stacks()
 	if len(stacks) == 0 {
 		if !exists {
 			return false, nil

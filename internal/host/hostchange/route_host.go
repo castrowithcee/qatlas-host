@@ -11,8 +11,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 )
 
-// A route to a service on the host reaches it on the gateway of the network of the proxy, so ufw must let that network
-// in on the port, and no other sender. route.add opens the port for routes.ProxySubnet as part of its steps, route.remove
+// A route to a service on the host reaches it on the gateway of the network of the proxy, so the firewall must let that
+// network in on the port, and no other sender: ufw here, firewalld in route_firewalld.go. route.add opens the port for routes.ProxySubnet as part of its steps, route.remove
 // closes it when no other route to the host uses the port, and an undo does the opposite of what the action did.
 
 // routeReasonPrefix starts the comment of every rule a route opens; route.remove closes only rules that carry it.
@@ -29,6 +29,9 @@ type routeRule struct {
 	Rule fromRule `json:"rule"`
 	// Op is "open" when the action opened the rule and "close" when it deleted it.
 	Op string `json:"op"`
+	// Zone and Layers are the zone and the configurations of firewalld that the action changed, empty for ufw.
+	Zone   string   `json:"zone,omitempty"`
+	Layers []string `json:"layers,omitempty"`
 }
 
 func routeRuleOf(port int, reason string) fromRule {
@@ -79,7 +82,11 @@ type routeHost struct {
 func (c *routeHost) wrap(p Plan) Plan {
 	step, capture, check := p.Commands, p.Capture, p.Check
 	if !c.remove {
-		p.Commands = append([]Command{fromAllowCommand(routeRuleOf(c.port, routeReason(c.domain)))}, step...)
+		r := routeRule{Rule: routeRuleOf(c.port, routeReason(c.domain)), Op: "open"}
+		if c.h.leading() == fwFirewalld {
+			r.Zone, r.Layers = zonePlaceholder, []string{layerRuntime, layerPermanent}
+		}
+		p.Commands = append(r.commands(c.h, true), step...)
 	}
 	p.Capture = func(ctx context.Context) (json.RawMessage, error) {
 		raw, err := capture(ctx)
@@ -101,9 +108,9 @@ func (c *routeHost) wrap(p Plan) Plan {
 		case c.rule == nil:
 			return step, nil
 		case c.rule.Op == "open":
-			return append([]Command{fromAllowCommand(c.rule.Rule)}, step...), nil
+			return append(c.rule.commands(c.h, true), step...), nil
 		}
-		return append(append([]Command{}, step...), fromDeleteCommand(c.rule.Rule)), nil
+		return append(append([]Command{}, step...), c.rule.commands(c.h, false)...), nil
 	}
 	p.Check = func(ctx context.Context) error {
 		if err := check(ctx); err != nil {
@@ -112,7 +119,7 @@ func (c *routeHost) wrap(p Plan) Plan {
 		if c.rule == nil {
 			return nil
 		}
-		return c.h.checkFrom(ctx, c.rule.Op == "open", c.rule.Rule)
+		return c.rule.check(ctx, c.h, c.rule.Op == "open")
 	}
 	return p
 }
@@ -122,7 +129,8 @@ func (c *routeHost) decide(ctx context.Context) (*routeRule, error) {
 	if c.remove {
 		return c.decideClose(ctx)
 	}
-	if err := c.h.ufwLeads(ctx); err != nil {
+	kind, err := c.h.backend(ctx)
+	if err != nil {
 		return nil, fmt.Errorf("a route to a service on the host needs the firewall rule for the proxy: %w", err)
 	}
 	addrs, err := hostAddrs()
@@ -131,6 +139,9 @@ func (c *routeHost) decide(ctx context.Context) (*routeRule, error) {
 	}
 	if err := proxySubnetClash(addrs); err != nil {
 		return nil, err
+	}
+	if kind == fwFirewalld {
+		return c.decideFirewalld(ctx, c.port)
 	}
 	rules, err := c.h.readFromRules()
 	if err != nil {
@@ -174,8 +185,12 @@ func (c *routeHost) decideClose(ctx context.Context) (*routeRule, error) {
 	if port == 0 {
 		return nil, nil
 	}
-	if err := c.h.ufwLeads(ctx); err != nil {
-		return nil, nil // without ufw leading there is no rule of qhost to delete
+	kind, err := c.h.backend(ctx)
+	if err != nil {
+		return nil, nil // without a firewall that qhost leads there is no rule of qhost to delete
+	}
+	if kind == fwFirewalld {
+		return c.decideFirewalld(ctx, port)
 	}
 	rules, err := c.h.readFromRules()
 	if err != nil {
@@ -196,12 +211,10 @@ func (st routeState) undoRule(h FirewallHost) ([]Command, func(context.Context) 
 	if st.Firewall == nil {
 		return nil, nil, nil
 	}
-	r := st.Firewall.Rule
-	if err := checkFromRule(r); err != nil || (st.Firewall.Op != "open" && st.Firewall.Op != "close") {
-		return nil, nil, fmt.Errorf("the recorded firewall rule is not usable")
+	r := *st.Firewall
+	if err := r.usable(); err != nil {
+		return nil, nil, err
 	}
-	if st.Firewall.Op == "open" {
-		return []Command{fromDeleteCommand(r)}, func(ctx context.Context) error { return h.checkFrom(ctx, false, r) }, nil
-	}
-	return []Command{fromAllowCommand(r)}, func(ctx context.Context) error { return h.checkFrom(ctx, true, r) }, nil
+	open := r.Op == "close"
+	return r.commands(h, open), func(ctx context.Context) error { return r.check(ctx, h, open) }, nil
 }

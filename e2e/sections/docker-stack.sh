@@ -3,7 +3,8 @@
 # the test recipe test-stack shows its plan without a change, then software install writes its files to
 # /srv/qhost/stacks, which qhost creates as a local source, the deploy service commits them and the stack runs with its
 # setting and its secret (the secret is in secrets.env, not in Git). Removing stops the stack, removes the files with a
-# commit and keeps secrets.env; the source is released afterwards, so later sections see the host as before.
+# commit and keeps secrets.env. Installed again with the same settings the stack runs again; the source is released
+# afterwards, so later sections see the host as before.
 # Debian only. Needs install: the host service and the release with the recipe; the helpers of the section software.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -109,6 +110,14 @@ scenario_software_stack() {
 	[ "$(recipe_stack_git rev-list --count HEAD)" -gt "$commits_before" ] || fail 'the removal made no commit'
 	recipe_stack_git ls-tree -r --name-only HEAD | grep -q '^test-stack/' && fail 'the commit of the removal still holds files of the stack'
 	[ -z "$(recipe_stack_git status --porcelain --untracked-files=all | grep -v secrets.env)" ] || fail 'the stack source has uncommitted changes after the removal'
+
+	step 'the same recipe installed again with the same settings runs without a further step'
+	docker exec "$host" docker compose -p test-stack down --remove-orphans >/dev/null 2>&1 || fail 'cannot take the containers of the stack away'
+	software_apply install test-stack greeting=hi >/dev/null
+	recipe_stack_wait 'the stack installed again to run' 180 recipe_stack_running
+	docker exec "$host" grep -qx 'GREETING=hi' "$stack_dir/.env" || fail 'the setting did not reach the .env of the stack installed again'
+	software_apply remove test-stack >/dev/null
+	recipe_stack_wait 'no container of the stack to run' 120 recipe_stack_stopped
 
 	step 'the source and the leftovers of the stack are taken away, so later sections see the host as before'
 	docker exec "$host" docker compose -p test-stack down --remove-orphans >/dev/null 2>&1 || true

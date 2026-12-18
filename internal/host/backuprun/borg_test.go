@@ -27,9 +27,9 @@ func TestBorgServiceRunsTheSameStepsWithBorgAndItsOwnFolders(t *testing.T) {
 	}
 	for _, want := range []string{
 		`echo "R $$p"`, " borg create --json --exclude-caches --patterns-from /var/cache/qhost-backup/run/include ",
-		" '--exclude=sh:/home/*/.cache' ", " '::qhost-{hostname}-{now}'\n",
-		" borg-prune 7 4 12 borg\n",
-		" forget /var/cache/qhost-backup/run/compact.out borg compact\n",
+		" '--exclude=sh:/home/*/.cache' ", " '::qhost-{hostname}-{now}' ",
+		" borg-prune 7 4 12 borg ",
+		" forget /var/cache/qhost-backup/run/compact.out borg compact ",
 		" snapshots '" + strings.ReplaceAll(borgSnapshotFields, "$", "$$") + "' borg list --json --format '{hostname}' --glob-archives 'qhost-*'\n",
 		"# Written by qhost. The regular backup of the host: borg saves",
 	} {
@@ -45,7 +45,7 @@ func TestBorgServiceRunsTheSameStepsWithBorgAndItsOwnFolders(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"Environment=BORG_BASE_DIR=/var/cache/qhost-backup-check/borg\n", " borg --bypass-lock check\n",
+	for _, want := range []string{"Environment=BORG_BASE_DIR=/var/cache/qhost-backup-check/borg\n", " borg --bypass-lock check ",
 		" result disk 100 5\n", " list --format "} {
 		if !strings.Contains(check, want) {
 			t.Errorf("the check lacks %q:\n%s", want, check)

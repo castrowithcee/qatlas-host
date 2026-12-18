@@ -15,7 +15,7 @@
 # The section also proves borg as the tool of an SFTP target: the git platform runs borg serve (scenario_backup_borg).
 # The section also proves the dumps of the databases: a PostgreSQL stack in a local source runs through a regular
 # backup, whose snapshot holds its dump with a known row, while the container is neither stopped nor recreated. It
-# puts the host back as it found it. Debian only: the section is not in scenario_rhel.
+# puts the host back as it found it. On the Rocky Linux hosts restic and borg come from the copy of EPEL (section epel).
 # Sourced by run.sh; defines only functions and constants.
 
 # bt_list is the list of the targets, bt_creds the folder of their encrypted credentials; bt_local is the folder of the
@@ -26,6 +26,23 @@ bt_creds=/etc/credstore.encrypted
 bt_local=/srv/e2e-backups/local
 bt_sftp_path=/srv/git/e2e-backups
 bt_ssh_key=/root/e2e-backup-target-key
+
+# bt_source makes the packages of restic and borg available: the local package source on Debian, the copy of EPEL on
+# Rocky.
+bt_source() {
+	case $host_os in rocky*) epel_serve ;; *) packages_provide_updates ;; esac
+}
+
+# bt_source_reset undoes bt_source. It keeps the state of the recipes, which epel_unserve removes: the host keeps restic.
+bt_source_reset() {
+	case $host_os in
+	rocky*)
+		docker exec "$host" cp -p /etc/qhost/recipes.json /etc/qhost/recipes.json.e2e && epel_unserve &&
+			docker exec "$host" mv /etc/qhost/recipes.json.e2e /etc/qhost/recipes.json
+		;;
+	*) packages_reset_updates ;;
+	esac
+}
 
 # bt_key_on_screen prints the key of the backups the screen shows: eight groups of four lowercase letters and digits.
 bt_key_on_screen() {
@@ -123,9 +140,9 @@ scenario_backup_target_tui() {
 	[ -z "$(bt_creds_of '*')" ] || fail "credentials of a target exist before the first target: $(bt_creds_of '*')"
 
 	step 'the recipe restic installs the restic of the distribution'
-	packages_provide_updates || fail 'cannot refresh the local package source'
+	bt_source || fail 'cannot refresh the local package source'
 	out=$(as_admin 'sudo qhost --output json software install restic --confirm 2>&1') || fail "software install restic failed: $out"
-	packages_reset_updates || fail 'cannot reset the package source'
+	bt_source_reset || fail 'cannot reset the package source'
 	out=$(docker exec "$host" restic version 2>&1) || fail "restic does not run on the host: $out"
 	log "scenario: $out"
 
@@ -712,9 +729,9 @@ scenario_backup_borg() {
 	: >"$tui_log"
 
 	step 'the recipe borg installs the borg of the distribution, and the git platform has borg for borg serve'
-	packages_provide_updates || fail 'cannot refresh the local package source'
+	bt_source || fail 'cannot refresh the local package source'
 	out=$(as_admin 'sudo qhost --output json software install borg --confirm 2>&1') || fail "software install borg failed: $out"
-	packages_reset_updates || fail 'cannot reset the package source'
+	bt_source_reset || fail 'cannot reset the package source'
 	docker exec "$host" borg --version >/dev/null 2>&1 || fail 'borg does not run on the host'
 	docker exec "$prefix-git" borg --version >/dev/null 2>&1 || fail 'borg is not on the git platform, which must run borg serve'
 	bb_adopt
@@ -781,9 +798,9 @@ scenario_backup_borg() {
 	bt_sftp_key_drop
 	docker exec "$prefix-git" rm -rf "$bb_path"
 	docker exec "$host" rm -rf /root/.config/borg /root/.cache/borg
-	packages_provide_updates || fail 'cannot refresh the local package source'
+	bt_source || fail 'cannot refresh the local package source'
 	out=$(as_admin 'sudo qhost --output json software remove borg --confirm 2>&1') || fail "software remove borg failed: $out"
-	packages_reset_updates || fail 'cannot reset the package source'
+	bt_source_reset || fail 'cannot reset the package source'
 	br_run ok 300
 	bc_run ok 300
 	log 'scenario: the regular backup with borg over SFTP saved the scope, the weekly check restored files from the archive, and the host is back to e2e-regular with restic'
