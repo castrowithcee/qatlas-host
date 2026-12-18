@@ -14,7 +14,13 @@ func nftRules(ctx context.Context, env Env) (*rulesets, error) {
 	return parseNft(string(out)), nil
 }
 
-// parseNft reads the chains of the input hook. The tables of Docker are not the firewall of the host and are
+// filtersInput says whether the line with type, hook and policy is that of a chain that decides which packets reach
+// the host. A chain of another type, such as nat, decides nothing about that.
+func filtersInput(head string) bool {
+	return strings.HasPrefix(head, "type filter ") && strings.Contains(head, " hook input ")
+}
+
+// parseNft reads the filter chains of the input hook. The tables of Docker are not the firewall of the host and are
 // left out. A family with more than one such chain is not assessed: a packet must pass all of them, which this
 // reading does not follow.
 func parseNft(text string) *rulesets {
@@ -31,7 +37,7 @@ func parseNft(text string) *rulesets {
 			fam, table = f[1], f[2]
 		case len(f) == 3 && f[0] == "chain", line == "}":
 			cur = nil
-		case strings.HasPrefix(line, "type ") && strings.Contains(line, "hook input") && !strings.HasPrefix(table, "docker"):
+		case filtersInput(line) && !strings.HasPrefix(table, "docker"):
 			cur = familySets(fam, v4, v6)
 			for _, rs := range cur {
 				counts[rs]++
