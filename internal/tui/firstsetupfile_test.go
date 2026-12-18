@@ -266,8 +266,12 @@ func TestSetupFromAShippedProfileShowsItsOwnOverviewAndRunsAfterOneConfirmation(
 		t.Fatalf("no form for the profiles:\n%s", m.render())
 	}
 	lacks(t, "form", flat(m.render()), "Setup from a profile of qhost", "Base", "Role")
-	m.submitFsProfile(m.set.form, map[kittui.FieldID]kittui.FormValue{
-		fieldFsBase: {Choice: "secure-base"}, fieldFsRole: {Choice: "web-host-traefik"}})
+	// The base is preselected, and the first step of the role is Traefik.
+	send(m, "tab", "right")
+	if form := flat(m.render()); !strings.Contains(form, "Role Web host with Docker and Traefik") {
+		t.Fatalf("the first step of the role is not Traefik:\n%s", form)
+	}
+	send(m, "f2")
 	screen := flat(m.render())
 	lacks(t, "overview", screen, "Setup from a profile of qhost", "Set up the host from the profiles?", "What the profiles ask for:",
 		"- firewall: runs", "- recipes: runs", "Turn on the firewall")
