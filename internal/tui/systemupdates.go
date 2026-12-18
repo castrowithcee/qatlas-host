@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"time"
 
@@ -18,7 +19,7 @@ import (
 // setup of the automatic updates (systemautoupdates.go).
 
 // updatesPage is what the updates page holds. gen separates the answer of a read that was overtaken; read says an
-// overview is held, err that the last read failed.
+// overview is held, err that the last read failed, noList names the package source whose list was never loaded.
 type updatesPage struct {
 	list    *kittui.List
 	tones   map[string]kittui.TextStyle
@@ -28,6 +29,7 @@ type updatesPage struct {
 	read    bool
 	reading bool
 	err     error
+	noList  string
 }
 
 // updatesMsg carries a read of the updates.
@@ -78,8 +80,11 @@ func (m *Model) applyUpdates(msg updatesMsg) {
 	if msg.gen != p.gen {
 		return
 	}
-	p.reading, p.err = false, msg.err
-	if msg.err != nil {
+	p.reading, p.err, p.noList = false, msg.err, ""
+	if noList := (*pkgmgr.NoListError)(nil); errors.As(msg.err, &noList) {
+		p.err, p.noList = nil, noList.Source
+	}
+	if p.err != nil {
 		return
 	}
 	p.ov, p.auto, p.read = msg.ov, msg.auto, true
@@ -147,11 +152,14 @@ func (m *Model) ageText(d time.Duration) string {
 // updatesHead are the lines above the list: the age of the package list and a restart that is due.
 func (m *Model) updatesHead(width int) []string {
 	p, t := &m.sys.upd, m.text
-	age := t.Lookup(textUpdAgeUnknown)
-	if !p.ov.ListUpdated.IsZero() {
+	age, style := t.Lookup(textUpdAgeUnknown), kittui.StyleText
+	switch {
+	case p.noList != "":
+		age, style = t.Lookup(textUpdNoList, p.noList), kittui.StyleWarn
+	case !p.ov.ListUpdated.IsZero():
 		age = t.Lookup(textUpdAge, m.ageText(p.ov.ListAge))
 	}
-	head := m.wrapped(detailMargin, kittui.StyleText, age, width)
+	head := m.wrapped(detailMargin, style, age, width)
 	if r := p.ov.Reboot; r.Required {
 		note := t.Lookup(textUpdReboot)
 		switch {
@@ -194,6 +202,9 @@ func (m *Model) updatesView(width, height int) string {
 			head = append(m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textUpdFailed, p.err.Error()), width), head...)
 		}
 		head = head[:min(len(head), max(height-minListRows, 0))]
+		if p.noList != "" {
+			return strings.Join(head, "\n")
+		}
 		return strings.Join(append(head, m.listView(p.list, width, max(height-len(head), 1), len(head))), "\n")
 	}
 	return strings.Join(lines[:min(len(lines), height)], "\n")
@@ -209,7 +220,7 @@ func (m *Model) updatesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	if l == nil {
 		return append(own, common...)
 	}
-	own = append(append(own, updatesHints()...), kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
+	own = append(append(own, m.sys.upd.updatesHints()...), kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
 	if m.reboot.read && m.reboot.r.Required {
 		own = append(own, kittui.Hint{Action: actHostReboot, Label: textKeyHostReboot, Priority: 3})
 	}

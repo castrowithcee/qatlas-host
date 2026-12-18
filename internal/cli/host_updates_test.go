@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -52,6 +53,30 @@ func TestHostUpdatesWithoutBackendSaysSo(t *testing.T) {
 	useUpdatesEnv(t, "ID=plan9\n", fstest.MapFS{})
 	_, out, _ := run(t, "host", "updates", "--output", "table")
 	if !strings.Contains(out, "not supported on this system yet") {
+		t.Errorf("output:\n%s", out)
+	}
+}
+
+func TestHostUpdatesWithoutAPackageListNamesTheSourceAndTheNextStep(t *testing.T) {
+	useHostFixture(t, 0)
+	useUpdatesEnv(t, "ID=rocky\n", fstest.MapFS{})
+	read := updatesEnv
+	updatesEnv = func() pkgmgr.Env {
+		env := read()
+		env.Run = func(_ context.Context, _ string, args ...string) ([]byte, error) {
+			if args[0] != "--cacheonly" {
+				return nil, nil
+			}
+			return nil, errors.New("dnf: exit status 1: Error: Cache-only enabled but no cache for 'demo-baseos'")
+		}
+		return env
+	}
+	code, out, errOut := run(t, "host", "updates", "--output", "json")
+	if code != 0 || errOut != "" || !strings.Contains(out, `"list_missing":"demo-baseos"`) || strings.Contains(out, `"updates"`) ||
+		!strings.Contains(out, "sudo qhost host apply packages.refresh --confirm") || strings.Contains(out, "Cache-only") {
+		t.Errorf("code %d, stderr %q, output:\n%s", code, errOut, out)
+	}
+	if _, out, _ := run(t, "host", "updates", "--output", "table"); !strings.Contains(out, "unknown") || strings.Contains(out, "none") {
 		t.Errorf("output:\n%s", out)
 	}
 }
