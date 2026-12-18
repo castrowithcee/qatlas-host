@@ -16,8 +16,6 @@ const (
 	releaseTimeout = 5 * time.Second
 	// developmentVersion is what a build without a release version reports; it is never checked.
 	developmentVersion = "dev"
-	// fieldRelease is the General field of the check.
-	fieldRelease = "release_check"
 )
 
 // releaseState is what the header knows about releases. last lives in memory only, so every session checks once.
@@ -93,15 +91,4 @@ func (m *Model) releaseMarks() []kittui.StatusMark {
 			Short: []string{r.latest}, Rank: kittui.MarkBeforeBack, Action: actSelfUpdate})
 	}
 	return marks
-}
-
-// releaseField is the General switch of the check.
-func (m *Model) releaseField() kittui.FormField {
-	on := mouseChoiceOff
-	if m.prefs.ReleaseCheck {
-		on = mouseChoiceOn
-	}
-	return kittui.FormField{ID: fieldRelease, Kind: kittui.FieldChoice, Label: textFieldRelease, Hint: textHintRelease,
-		Choices: []kittui.Choice{choice(mouseChoiceOn, kittui.TextValueOn), choice(mouseChoiceOff, kittui.TextValueOff)},
-		Value:   kittui.FormValue{Choice: kittui.ChoiceID(on)}}
 }

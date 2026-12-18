@@ -3,22 +3,22 @@
  (Allgemein)Zeitplan Host-Kanäle Speicher Bereiche +1›  
 ────────────────────────────────────────────────────────
                      ╔═════════════════════════════════╗
-> Design             ║ catppuccin mocha              ▾ ║
+> Theme              ║ catppuccin mocha              ▾ ║
                      ╚═════════════════════════════════╝
-                     die Farben der Oberfläche          
-  ╔═ Beenden ════════════════════════════════════════╗─╮
-  ║ ⚠ Trotzdem beenden?                              ║ │
-  ║                                                  ║─╯
-  ║ Das Beenden verliert oder bricht ab, was hier    ║─╮
-  ║ steht.                                           ║ │
-  ║ Das offene Formular hat Änderungen, die nicht    ║─╯
-  ║ gespeichert sind. Sie gehen verloren.            ║─╮
+                     Die Farben der Oberfläche; terminal
+  ╔═ Beenden ════════════════════════════════════════╗  
+  ║ ⚠ Trotzdem beenden?                              ║─╮
   ║                                                  ║ │
-  ║ [ Beenden ]  [ enter Bleiben ]                   ║─╯
-  ║ y Beenden  n/esc/enter Bleiben                   ║─╮
-  ╚══════════════════════════════════════════════════╝ │
-                     ╰─────────────────────────────────╯
-  …                                                     
+  ║ Das Beenden verliert oder bricht ab, was hier    ║─╯
+  ║ steht.                                           ║─╮
+  ║ Das offene Formular hat Änderungen, die nicht    ║ │
+  ║ gespeichert sind. Sie gehen verloren.            ║─╯
+  ║                                                  ║─╮
+  ║ [ Beenden ]  [ enter Bleiben ]                   ║ │
+  ║ y Beenden  n/esc/enter Bleiben                   ║─╯
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     
 [ ? Hilfe ] [ k Aktionen ]                              

@@ -37,32 +37,6 @@ const (
 	textKeyPrevPage            kittui.TextID = "key.prevpage"
 	textKeyNextPage            kittui.TextID = "key.nextpage"
 	textPageGeneral            kittui.TextID = "page.general"
-	textFieldTheme             kittui.TextID = "field.theme"
-	textHintTheme              kittui.TextID = "hint.theme"
-	textFieldStartArea         kittui.TextID = "field.startarea"
-	textHintStartArea          kittui.TextID = "hint.startarea"
-	textFieldLanguage          kittui.TextID = "field.language"
-	textHintLanguage           kittui.TextID = "hint.language"
-	textFieldMouse             kittui.TextID = "field.mouse"
-	textHintMouse              kittui.TextID = "hint.mouse"
-	textLangEnglish            kittui.TextID = "lang.english"
-	textLangGerman             kittui.TextID = "lang.german"
-	textLangSystem             kittui.TextID = "lang.system"
-	textFieldIcons             kittui.TextID = "field.icons"
-	textHintIcons              kittui.TextID = "hint.icons"
-	textFieldEditor            kittui.TextID = "field.editor"
-	textHintEditor             kittui.TextID = "hint.editor"
-	textIconsUnicode           kittui.TextID = "icons.unicode"
-	textIconsNerdFont          kittui.TextID = "icons.nerdfont"
-	textIconsNone              kittui.TextID = "icons.none"
-	textFieldNavigation        kittui.TextID = "field.navigation"
-	textHintNavigation         kittui.TextID = "hint.navigation"
-	textNavTabs                kittui.TextID = "navigation.tabs"
-	textNavPathLine            kittui.TextID = "navigation.pathline"
-	textNavPathHeader          kittui.TextID = "navigation.header"
-	textNavHeaderChoice        kittui.TextID = "navigation.choice"
-	textMouseOn                kittui.TextID = "mouse.on"
-	textMouseOff               kittui.TextID = "mouse.off"
 	textGeneralSaved           kittui.TextID = "general.saved"
 	textGeneralSavedStart      kittui.TextID = "general.saved.start"
 	textGeneralCannotSave      kittui.TextID = "general.cannotsave"
@@ -366,34 +340,8 @@ func settingsEnglish() map[kittui.TextID]string {
 		textKeyPrevPage:            "previous page",
 		textKeyNextPage:            "next page",
 		textPageGeneral:            "General",
-		textFieldTheme:             "Theme",
-		textHintTheme:              "the colors of the interface",
-		textFieldStartArea:         "Start area",
-		textHintStartArea:          "the area shown at start; applies from the next start",
-		textFieldLanguage:          "Language",
-		textHintLanguage:           "the language of the interface; system follows the device",
-		textFieldMouse:             "Mouse",
-		textHintMouse:              "with the mouse on, hold Shift to select text",
-		textLangEnglish:            "English",
-		textLangGerman:             "Deutsch",
-		textLangSystem:             "System",
-		textFieldIcons:             "Icons",
-		textHintIcons:              "nerd font needs a patched terminal font; ASCII terminals show none",
-		textFieldEditor:            "Editor",
-		textHintEditor:             "the command line of your editor; empty takes VISUAL, EDITOR, then micro, nano or vi",
-		textIconsUnicode:           "Unicode",
-		textIconsNerdFont:          "Nerd Font",
-		textIconsNone:              "none",
-		textFieldNavigation:        "Navigation",
-		textHintNavigation:         "how the areas and tabs are shown; applies at once",
-		textNavTabs:                "tabs",
-		textNavPathLine:            "path line",
-		textNavPathHeader:          "path in the header",
-		textNavHeaderChoice:        "area choice in the header",
-		textMouseOn:                "on",
-		textMouseOff:               "off",
 		textGeneralSaved:           "The settings are saved.",
-		textGeneralSavedStart:      "The settings are saved. The start area applies from the next start.",
+		textGeneralSavedStart:      "The settings are saved. The start view applies from the next start.",
 		textGeneralCannotSave:      "The settings cannot be saved here: this device has no place for them.",
 		textGeneralSaveFailed:      "The settings could not be saved: %s",
 		textCredsEmpty:             "No credentials stored; qhost works anonymously. {new} adds one.",
@@ -694,34 +642,8 @@ func settingsGerman() map[kittui.TextID]string {
 		textKeyPrevPage:            "vorherige Seite",
 		textKeyNextPage:            "nächste Seite",
 		textPageGeneral:            "Allgemein",
-		textFieldTheme:             "Design",
-		textHintTheme:              "die Farben der Oberfläche",
-		textFieldStartArea:         "Startbereich",
-		textHintStartArea:          "der Bereich beim Start; gilt ab dem nächsten Start",
-		textFieldLanguage:          "Sprache",
-		textHintLanguage:           "die Sprache der Oberfläche; System folgt dem Gerät",
-		textFieldMouse:             "Maus",
-		textHintMouse:              "bei eingeschalteter Maus Text mit gedrückter Umschalttaste markieren",
-		textLangEnglish:            "English",
-		textLangGerman:             "Deutsch",
-		textLangSystem:             "System",
-		textFieldNavigation:        "Navigation",
-		textHintNavigation:         "wie Bereiche und Reiter erscheinen; gilt sofort",
-		textNavTabs:                "Reiter",
-		textNavPathLine:            "Pfadzeile",
-		textNavPathHeader:          "Pfad in der Kopfzeile",
-		textNavHeaderChoice:        "Bereichsauswahl in der Kopfzeile",
-		textFieldIcons:             "Symbole",
-		textHintIcons:              "Nerd Font braucht eine gepatchte Terminalschrift; ASCII-Terminals zeigen keine",
-		textFieldEditor:            "Editor",
-		textHintEditor:             "die Befehlszeile deines Editors; leer nimmt VISUAL, EDITOR, dann micro, nano oder vi",
-		textIconsUnicode:           "Unicode",
-		textIconsNerdFont:          "Nerd Font",
-		textIconsNone:              "keine",
-		textMouseOn:                "an",
-		textMouseOff:               "aus",
 		textGeneralSaved:           "Die Einstellungen sind gespeichert.",
-		textGeneralSavedStart:      "Die Einstellungen sind gespeichert. Der Startbereich gilt ab dem nächsten Start.",
+		textGeneralSavedStart:      "Die Einstellungen sind gespeichert. Die Startansicht gilt ab dem nächsten Start.",
 		textGeneralCannotSave:      "Die Einstellungen können hier nicht gespeichert werden: Dieses Gerät hat keinen Ort dafür.",
 		textGeneralSaveFailed:      "Die Einstellungen konnten nicht gespeichert werden: %s",
 		textCredsEmpty:             "Keine Zugangsdaten gespeichert; qhost arbeitet anonym. {new} legt eine an.",

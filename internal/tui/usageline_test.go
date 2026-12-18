@@ -173,10 +173,10 @@ func TestGeneralSavesUsageLineAndFooterRows(t *testing.T) {
 	m.prefs.UsageLine = true
 	drain(m, m.usageCmd())
 	send(m, toGeneral...)
-	contains(t, m, "Usage line", "Footer", "two lines")
-	// theme, start, language, mouse, icons, navigation, editor, then the usage line and the footer
-	send(m, "down", "down", "down", "down", "down", "down", "down", "right") // usage line off
-	send(m, "down", "right")                                                 // footer: one line
+	contains(t, m, "usage line", "footer", "up to two lines")
+	toGeneralField(t, m, uiprefs.FieldUsageLine)
+	send(m, "right")         // off
+	send(m, "down", "right") // footer: one line
 	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].UsageLine || s.calls[0].FooterRows != 1 {
 		t.Fatalf("saved %+v, want the line off and one footer row", s.calls)

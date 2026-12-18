@@ -3,20 +3,20 @@
  (Allgemein)Zeitplan Host-Kanäle Speicher Bereiche +1›  
 ────────────────────────────────────────────────────────
                      ╔═════════════════════════════════╗
-> Design             ║ terminal                      ▾ ║
+> Theme              ║ terminal                      ▾ ║
                      ╚═════════════════════════════════╝
-                     die Farben der Oberfläche          
-                     ╭─────────────────────────────────╮
-  Startbereich       │ Deployment                    ▾ │
-                     ╰─────────────────────────────────╯
+                     Die Farben der Oberfläche; terminal
+                     übernimmt die Ihres Terminals.     
                      ╭─────────────────────────────────╮
   Sprache            │ English                       ▾ │
                      ╰─────────────────────────────────╯
                      ╭─────────────────────────────────╮
-  Maus               │ an                            ▾ │
+  Startansicht       │ Deployment                    ▾ │
+                     ╰─────────────────────────────────╯
+                     ╭─────────────────────────────────╮
+  Navigation         │ Reiter                        ▾ │
                      ╰─────────────────────────────────╯
   …                                                     
-                                                        
                                                         
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     
