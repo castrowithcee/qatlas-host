@@ -653,7 +653,7 @@ scenario_host_setup_recipes() {
 		fail 'cannot make the administrator of the profile steps'
 	packages_provide_updates || fail 'cannot refresh the local package source'
 	hs_admin_setup
-	tui_wait 'P shipped profile' 60
+	tui_wait_action 'P shipped profile' 60
 	tui_send P
 	tui_wait 'Setup from a profile of qhost' 15
 	# Base secure-base is preselected; the role steps from None to Traefik.
