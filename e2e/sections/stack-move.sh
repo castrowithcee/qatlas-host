@@ -16,6 +16,9 @@
 # without the network the import fails at its first run and its commit is reverted, the working copy is clean and nothing
 # of the stack is left; with the network it succeeds with the same data in exactly one new commit, which holds the
 # folder and the settings and no secret. The other stack of the source runs on without a restart through both.
+# At last that source gets a remote that only SSH reaches, and the stack comes into it once more: while the remote cannot
+# be reached the import stops before it changes anything and names the way out, the commit of an import whose first run
+# fails and its revert both reach the remote, and so does the one commit of the import that works.
 # Needs install: the deploy service of the first host and the test release the second host installs. It uses the helpers
 # of the sections access (fwp_restore), software and traefik-routes (the answers of a proxy).
 # Leaves the first host as before and removes the second one. Debian only, as the second host is not prepared for others.
@@ -35,6 +38,8 @@ sm_api=api.move.routes.test
 # The source of the second host that exists before the import, with the stack $sm_other.
 sm_target=/srv/e2e-move-target
 sm_other=move-other
+# The repository at the git server that source gets as its remote; it has no commit before.
+sm_repo=stacks7
 
 # sm_sql runs the SQL statement $1 in the database of the stack on $host and prints the plain result.
 sm_sql() {
@@ -242,15 +247,21 @@ sm_run_proxy() { out=$(qd --output json stack deploy traefik) && sm_run=$(json_v
 # sm_run_works succeeds once the run $1 stops its stack for the backup, the first step that changes something.
 sm_run_works() { qd stack log "$1" | grep -q ' step .*stop'; }
 
-# sm_make_target removes the imported stack with its source from the second host and makes the target source with the
-# other stack, which needs no port.
-sm_make_target() {
+# sm_remove removes the imported stack from the second host with its route, its port and the image of its database, so that
+# a failed import after it has to remove the image it pulled.
+sm_remove() {
 	out=$(qd stack remove "$sm_stack" --confirm-stack "$sm_stack" --close-port "$sm_port/tcp") || fail "stack remove of $sm_stack failed: $out"
 	if as_admin 'qhost route list' | grep -qF "$sm_domain"; then fail 'the removal left the route of the stack'; fi
 	if docker exec "$host" ufw status | grep -qF "$sm_port/tcp"; then fail 'the removal left the port of the stack open'; fi
+	docker exec "$host" docker image rm "$test_postgres_image" >/dev/null || fail 'cannot remove the image of the database'
+}
+
+# sm_make_target removes the imported stack with its source from the second host and makes the target source with the
+# other stack, which needs no port.
+sm_make_target() {
+	sm_remove
 	out=$(qd source remove "$sm_folder" --yes) || fail "source remove of $sm_folder failed: $out"
 	docker exec "$host" rm -rf "$sm_folder"
-	docker exec "$host" docker image rm "$test_postgres_image" >/dev/null || fail 'cannot remove the image of the database'
 	docker exec "$host" mkdir -p "$sm_target/$sm_other" || fail 'cannot create the target source'
 	printf 'services:\n  app:\n    image: registry.%s/demo/app:1.0.0\n    restart: unless-stopped\n    environment:\n      DEMO_NAME: %s\n      DEMO_VERSION: 1.0.0\n' "$domain" "$sm_other" |
 		docker exec -i "$host" sh -ec "cat >'$sm_target/$sm_other/compose.yaml'"
@@ -267,16 +278,11 @@ sm_make_target() {
 	qd stack log "$sm_run" | grep -q ' result succeeded' || fail "the restart of the service cut off the run of the proxy: $(qd stack log "$sm_run")"
 }
 
-# sm_into imports the archive into the target source on the second host, first without the external network.
-sm_into() {
-	step 'the stack leaves the second host, which gets a local source with another stack'
-	sm_make_target
+# sm_into_fails imports the archive into the target source without the external network and requires that the source is as
+# before with a commit and its revert, and that nothing else is left.
+sm_into_fails() {
 	sm_base=$(sm_git rev-parse HEAD)
 	sm_runs=$(sm_other_state)
-	out=$(sm_import "$sm_passphrase" --into "$sm_target" --plan) || fail "stack import --into --plan failed: $(sm_err)"
-	printf '%s' "$out" | jq -e --arg d "$sm_target" --arg s "$sm_stack" '.into.path == $d and .into.remote == false and .folder == $d + "/" + $s and .can_import' >/dev/null || fail "unexpected preview: $out"
-
-	step 'an import into that source whose first run fails is reverted and leaves the other stack running'
 	docker exec "$host" docker network rm "$sm_net" >/dev/null || fail 'cannot remove the external network'
 	if out=$(sm_import "$sm_passphrase" --into "$sm_target" --confirm --yes); then fail "an import without its external network succeeded: $out"; fi
 	sm_first_run_failed "$out"
@@ -295,8 +301,10 @@ sm_into() {
 	if docker exec "$host" docker image inspect "$test_postgres_image" >/dev/null 2>&1; then fail 'the failed import into a source left the image of the database'; fi
 	[ "$(sm_other_state)" = "$sm_runs" ] || fail "the other stack did not run on: $sm_runs, now $(sm_other_state)"
 	docker exec "$host" docker network create "$sm_net" >/dev/null || fail 'cannot create the external network'
+}
 
-	step 'with the network the stack joins the source in one commit and the other stack runs on'
+# sm_into_works imports the archive into the target source and requires exactly one commit without a secret.
+sm_into_works() {
 	sm_base=$(sm_git rev-parse HEAD)
 	sm_count=$(stack_run_count "$sm_stack")
 	out=$(sm_import "$sm_passphrase" --into "$sm_target" --confirm --yes) || fail "the import into a source failed: $out $(sm_err)"
@@ -311,6 +319,57 @@ sm_into() {
 	[ -z "$(sm_git status --porcelain --untracked-files=all)" ] || fail "the source is not clean: $(sm_git status --porcelain)"
 	if docker exec "$host" test -e "$sm_target/.qhost-import"; then fail 'the import left its hidden folder in the source'; fi
 	[ "$(sm_other_state)" = "$sm_runs" ] || fail "the other stack did not run on: $sm_runs, now $(sm_other_state)"
+}
+
+# sm_into imports the archive into the target source on the second host, first without the external network.
+sm_into() {
+	step 'the stack leaves the second host, which gets a local source with another stack'
+	sm_make_target
+	out=$(sm_import "$sm_passphrase" --into "$sm_target" --plan) || fail "stack import --into --plan failed: $(sm_err)"
+	printf '%s' "$out" | jq -e --arg d "$sm_target" --arg s "$sm_stack" '.into.path == $d and .into.remote == false and .folder == $d + "/" + $s and .can_import' >/dev/null || fail "unexpected preview: $out"
+
+	step 'an import into that source whose first run fails is reverted and leaves the other stack running'
+	sm_into_fails
+
+	step 'with the network the stack joins the source in one commit and the other stack runs on'
+	sm_into_works
+}
+
+# sm_remote_is fails unless the branch at the git server is at the head of the target source; $1 says after what.
+sm_remote_is() {
+	out=$(docker exec -u git "$prefix-git" git -C "/srv/git/$sm_repo.git" rev-parse refs/heads/main 2>&1) || fail "the remote has no branch after $1: $out"
+	[ "$out" = "$(sm_git rev-parse HEAD)" ] || fail "the remote is at $out after $1, the source has: $(sm_git log --oneline)"
+}
+
+# sm_into_remote gives the target source a remote over SSH and imports the archive into it once more: while the remote is
+# away, without the external network, and with it.
+sm_into_remote() {
+	step 'the source gets a remote over SSH, and an import while the remote cannot be reached changes nothing and names the way out'
+	sm_remove
+	register_folder_key "$sm_target"
+	sm_url=git@git.$domain:$sm_repo.git
+	out=$(qd --output json source remote "$sm_target" "$sm_url" --fingerprint "$(git_ed25519_fingerprint)" --yes) || fail "source remote failed: $out"
+	sm_remote_is 'source remote'
+	out=$(sm_import "$sm_passphrase" --into "$sm_target" --plan) || fail "stack import --into --plan failed: $(sm_err)"
+	printf '%s' "$out" | jq -e --arg d "$sm_target" --arg u "$sm_url" '.into.path == $d and .into.remote and .into.url == $u and .can_import' >/dev/null || fail "unexpected preview: $out"
+	sm_base=$(sm_git rev-parse HEAD)
+	docker network disconnect "$net" "$prefix-git" || fail 'cannot take the git server away'
+	if out=$(sm_import "$sm_passphrase" --into "$sm_target" --confirm --yes); then fail "an import into a source without its remote succeeded: $out"; fi
+	docker network connect --alias "git.$domain" "$net" "$prefix-git" || fail 'cannot bring the git server back'
+	printf '%s %s' "$out" "$(sm_err)" | grep -q 'sudo qhost repo fetch' || fail "the refusal does not name the way out: $out $(sm_err)"
+	[ "$(sm_git rev-parse HEAD)" = "$sm_base" ] || fail "the refused import made a commit: $(sm_git log --oneline)"
+	[ -z "$(sm_git status --porcelain --untracked-files=all)" ] || fail "the source is not clean: $(sm_git status --porcelain)"
+	out=$(sm_objects)
+	[ -z "$out" ] || fail "the engine of the second host has parts of $sm_stack after the refused import: $out"
+	out=$(qd repo fetch --dir "$sm_target") || fail "repo fetch does not reach the remote again: $out"
+
+	step 'an import whose first run fails pushes its commit and the revert'
+	sm_into_fails
+	sm_remote_is 'the failed import'
+
+	step 'with the network the one commit of the import reaches the remote'
+	sm_into_works
+	sm_remote_is 'the import'
 }
 
 scenario_stack_move() {
@@ -395,6 +454,7 @@ scenario_stack_move() {
 	[ "$(sm_sql 'select note from e2e_move')" = "$sm_row" ] || fail 'the refused import changed the database'
 
 	sm_into
+	sm_into_remote
 
 	step 'the second host goes, and the first is as before'
 	trap - EXIT
@@ -415,5 +475,5 @@ scenario_stack_move() {
 	fi
 	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
 	restart_service
-	log "scenario: $sm_stack moved to a second host with its database, data, volumes, settings, secret, route and port; a failed import left nothing, also in a source that existed"
+	log "scenario: $sm_stack moved to a second host with its database, data, volumes, settings, secret, route and port; a failed import left nothing, also in a source that existed, and an import into a source with a remote was pushed"
 }
