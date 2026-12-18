@@ -37,6 +37,24 @@ func (h BackupHost) OwnHostMissing() (bool, error) {
 	return err == nil && cur.Existed && !backuprun.ChecksOwnHost(string(cur.Content)), err
 }
 
+// KeptCredentialsMissing reports whether the regular backup is switched on with a service or a weekly check an earlier
+// release wrote, whose later steps find no credentials of the target with systemd 252 of RHEL 9.
+func (h BackupHost) KeptCredentialsMissing() (bool, error) {
+	for _, p := range []string{backuprun.ServicePath, backuprun.CheckServicePath} {
+		if _, err := os.Lstat(h.path(p)); errors.Is(err, fs.ErrNotExist) {
+			continue
+		}
+		cur, err := captureFile(h.path(p))
+		if err != nil {
+			return false, err
+		}
+		if cur.Existed && !backuprun.KeepsCredentials(string(cur.Content)) {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
 // RenewServices is RenewService for the service of the backup and the service of its weekly check.
 func (h BackupHost) RenewServices(ctx context.Context) (undo func(context.Context) error, err error) {
 	return h.renew(ctx, h.serviceFile, h.checkServiceFile)

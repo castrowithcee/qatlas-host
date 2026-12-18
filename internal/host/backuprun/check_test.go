@@ -203,7 +203,7 @@ func TestCheckServiceHasATurnOfItsOwnReadsDataAndRestoresIntoItsOwnFolder(t *tes
 		t.Error("the check takes the turn of the backup, so both could run together")
 	}
 	for _, want := range []string{
-		" check '--read-data-subset=12%%'\n", " 7 ", " --no-lock ",
+		" check '--read-data-subset=12%%' ", " 7 ", " --no-lock ",
 		"--password-file /run/credentials/" + CheckServiceUnit + "/qhost-backup-disk.key",
 		` snapshots --json --tag qhost --host "$$h" --latest 1`,
 		" result disk 12 7\n",

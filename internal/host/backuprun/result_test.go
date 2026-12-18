@@ -111,6 +111,30 @@ func TestAFailedStepIsNamedWithTheEndOfItsErrors(t *testing.T) {
 	}
 }
 
+func TestTheChainedStepsRunInOrderAndEndAtTheFirstThatFails(t *testing.T) {
+	l := testLayout(t)
+	mustSh(t, l.initScript())
+	log := filepath.Join(filepath.Dir(l.cache), "log")
+	step := func(name, script string) []string {
+		return []string{"/bin/sh", "-c", l.captureScript(), name, l.run() + "/" + name + ".out", "/bin/sh", "-c", script, name, log, "a b", "", "$HOME", "3"}
+	}
+	const note = `echo "$0 $# $2|$3|$4|$5" >> "$1"`
+	good := chain(step(stepBackup, note), step(stepForget, note), []string{"true"})
+	mustSh(t, good[2], good[3:]...)
+	bad := chain(step(stepBackup, note+"; echo locked >&2; exit 7"), step(stepForget, note))
+	if _, err := sh(t, bad[2], bad[3:]...); err == nil || err.(*exec.ExitError).ExitCode() != 7 {
+		t.Errorf("the chain ended with %v, want the code 7 of its failed step", err)
+	}
+	const words = " 5 a b||$HOME|3\n"
+	if got, _ := os.ReadFile(log); string(got) != "backup"+words+"forget"+words+"backup"+words {
+		t.Errorf("the steps ran as\n%s", got)
+	}
+	mustSh(t, l.resultScript(false), "result", "disk")
+	if r := readResult(t, l); r.FailedStep != stepBackup || !strings.Contains(r.Error, "locked") {
+		t.Errorf("result %+v", r)
+	}
+}
+
 func TestTheHistoryDatabaseIsCopiedWithItsLogOrLeftOut(t *testing.T) {
 	l := testLayout(t)
 	mustSh(t, l.initScript())
