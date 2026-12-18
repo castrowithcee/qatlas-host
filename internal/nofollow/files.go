@@ -5,6 +5,7 @@ import (
 	"io/fs"
 	"math/rand/v2"
 	"os"
+	"runtime"
 	"strconv"
 	"strings"
 
@@ -125,7 +126,8 @@ func (d *Dir) RemoveAll(name string) error {
 	if err == nil || errors.Is(err, fs.ErrNotExist) {
 		return nil
 	}
-	if !errors.Is(err, unix.EISDIR) {
+	// macOS reports a folder as EPERM, which a file that cannot be removed gives as well; Sub refuses that one.
+	if !errors.Is(err, unix.EISDIR) && (runtime.GOOS != "darwin" || !errors.Is(err, unix.EPERM)) {
 		return err
 	}
 	sub, err := d.Sub(name)
