@@ -53,6 +53,9 @@ type Entry struct {
 	Time     time.Time
 	// Target is the target of a link: as written for a symbolic link, a path below the folder for a hard link.
 	Target string
+	// ACL and DefaultACL are the ACLs of the entry as the kernel keeps them, with the numbers of the old host; nil when
+	// the archive has none and badACL when it has one that cannot be read.
+	ACL, DefaultACL []byte
 }
 
 // Limits bound what an archive may be before anything is written.
@@ -144,6 +147,7 @@ func (s *tarSource) Next() (Entry, io.Reader, error) {
 			return Entry{}, nil, fmt.Errorf("%q is a special entry (type %q: a device, pipe or sparse file), which qhost does not restore", h.Name, string(h.Typeflag))
 		}
 		e.Path = h.Name
+		e.ACL, e.DefaultACL = archiveACLs(h)
 		return e, s.r, nil
 	}
 }

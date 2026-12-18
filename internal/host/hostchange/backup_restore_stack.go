@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"os"
 	"path"
-	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -14,7 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 )
 
-// ActionBackupRestoreStack brings a stack of the system engine back from a snapshot: <target> <snapshot> <stack>
+// ActionBackupRestoreStack brings a stack back from a snapshot: <target> <snapshot> <stack>
 // followed by the parts RestoreStackParts makes of the answer of the deploy service.
 const ActionBackupRestoreStack = "backup.restore-stack"
 
@@ -50,237 +49,42 @@ const (
 	wayFiles   = "files"
 )
 
-// StackParts is what the deploy service names for the restore of a stack: the way it saves its database, its
-// data folders, its volumes and, for the way dump, its databases.
-type StackParts struct {
-	Way     string
-	Folders []string
-	Volumes []StackVolume
-	Dumps   []StackDump
-	// Anonymous says a container of the stack uses an anonymous volume, which a restore leaves as it is.
-	Anonymous bool
-	// Create says the stack has no container on this host or lacks a volume, so it is created before its data comes back;
-	// First that it was never deployed, so its first run starts it.
-	Create, First bool
-}
-
-// StackVolume is a Docker volume and its folder on the host, which is empty for one that is Missing.
-type StackVolume struct {
-	Name, Mountpoint string
-	Missing          bool
-}
-
-// StackDump is a database container by its Compose service, the kind of its database and the name of the file of its
-// dump in the folder of the stack.
-type StackDump struct{ Service, Kind, File string }
-
-// StackRestore is what the restore of a stack asks of the deploy service of the system engine.
+// StackRestore is what the restore of a stack asks of the deploy service of its engine: engine is empty for the system
+// engine, else rootless:<user>.
 type StackRestore interface {
-	Parts(ctx context.Context, stack string) (StackParts, error)
+	// Parts names the parts of the stack. Those of a rootless engine come with IDs the system gives its user, checked
+	// against the host and not taken from the deploy service alone.
+	Parts(ctx context.Context, engine, stack string) (StackParts, error)
 	// Stop stops the stack and keeps it stopped until Start; Start starts it and checks it.
-	Stop(ctx context.Context, stack string) error
-	Start(ctx context.Context, stack string) error
+	Stop(ctx context.Context, engine, stack string) error
+	Start(ctx context.Context, engine, stack string) error
 	// Create makes the containers, networks and volumes the stopped stack lacks, starts none and answers its volumes.
-	Create(ctx context.Context, stack string) ([]StackVolume, error)
+	Create(ctx context.Context, engine, stack string) ([]StackVolume, error)
 	// FirstRun starts the first run of a stack that was never deployed and waits for its end.
-	FirstRun(ctx context.Context, stack string) error
+	FirstRun(ctx context.Context, engine, stack string) error
 	// LoadDump loads the dump left in the state folder of the service into the database container of service.
-	LoadDump(ctx context.Context, stack, service string) error
+	LoadDump(ctx context.Context, engine, stack, service string) error
 }
 
 type noStackRestore struct{}
 
-func (noStackRestore) Parts(context.Context, string) (StackParts, error) {
+func (noStackRestore) Parts(context.Context, string, string) (StackParts, error) {
 	return StackParts{}, errNoStackService
 }
-func (noStackRestore) Stop(context.Context, string) error     { return errNoStackService }
-func (noStackRestore) Start(context.Context, string) error    { return errNoStackService }
-func (noStackRestore) FirstRun(context.Context, string) error { return errNoStackService }
-func (noStackRestore) Create(context.Context, string) ([]StackVolume, error) {
+func (noStackRestore) Stop(context.Context, string, string) error     { return errNoStackService }
+func (noStackRestore) Start(context.Context, string, string) error    { return errNoStackService }
+func (noStackRestore) FirstRun(context.Context, string, string) error { return errNoStackService }
+func (noStackRestore) Create(context.Context, string, string) ([]StackVolume, error) {
 	return nil, errNoStackService
 }
-func (noStackRestore) LoadDump(context.Context, string, string) error { return errNoStackService }
+func (noStackRestore) LoadDump(context.Context, string, string, string) error {
+	return errNoStackService
+}
 
 var stackRestore StackRestore = noStackRestore{}
 
 // SetStackRestore connects the restore of a stack to the deploy service; the command line does it at start.
 func SetStackRestore(s StackRestore) { stackRestore = s }
-
-var (
-	volumeName = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}$`)
-	// The names of the dumps as the deploy service keeps them: a folder per stack, a file per Compose service.
-	restoreStack    = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,62}$`)
-	restoreService  = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$`)
-	restoreKind     = regexp.MustCompile(`^[a-z]{1,20}$`)
-	restoreDumpFile = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_.-]{0,80}$`)
-)
-
-// volumeData is the folder of the content of a volume of the system engine.
-func volumeData(name string) string { return path.Join(dockerVolumes, name, "_data") }
-
-// RestoreStackParts turns the answer of the deploy service into the arguments of ActionBackupRestoreStack after
-// the stack: way=<way>, then folder=<path>, volume=<name> and dump=<kind>/<service>/<file> for each, and anonymous=yes
-// when the stack uses anonymous volumes. new=<name> follows the volumes for each one this host lacks, and create=yes and
-// first=yes say that the stack is created and that its first run starts it. It refuses a volume
-// that lies elsewhere than where the regular backup saves the volumes.
-func RestoreStackParts(p StackParts) ([]string, error) {
-	out := []string{"way=" + p.Way}
-	for _, f := range p.Folders {
-		out = append(out, "folder="+f)
-	}
-	for _, v := range p.Volumes {
-		if !v.Missing && v.Mountpoint != volumeData(v.Name) {
-			return nil, Refusef("the volume %s lies at %s, which the regular backup does not save; only volumes in %s can be restored", v.Name, v.Mountpoint, dockerVolumes)
-		}
-		out = append(out, "volume="+v.Name)
-	}
-	for _, v := range p.Volumes {
-		if v.Missing {
-			out = append(out, "new="+v.Name)
-		}
-	}
-	for _, d := range p.Dumps {
-		out = append(out, "dump="+d.Kind+"/"+d.Service+"/"+d.File)
-	}
-	if p.Anonymous {
-		out = append(out, "anonymous=yes")
-	}
-	if p.Create {
-		out = append(out, "create=yes")
-	}
-	if p.First {
-		out = append(out, "first=yes")
-	}
-	return out, nil
-}
-
-// stackParts are the parts of the restore of a stack.
-type stackParts struct {
-	way     string
-	folders []string
-	volumes []string
-	dumps   []StackDump
-	// anonymous says the stack uses anonymous volumes, which are not restored.
-	anonymous bool
-	// create and first are as in StackParts; missing are the volumes among volumes this host lacks.
-	create, first bool
-	missing       []string
-}
-
-// dests are the places the restore empties and fills: the folders, then the folders of the volumes.
-func (p stackParts) dests() []string {
-	out := slices.Clone(p.folders)
-	for _, v := range p.volumes {
-		out = append(out, volumeData(v))
-	}
-	return out
-}
-
-// dumpFile is the file of the dump of d in the state folder of the deploy service, as the snapshot holds it.
-func dumpFile(stack string, d StackDump) string {
-	return path.Join(DeployDumpDir, stack, d.File)
-}
-
-// stageDir is the folder the restore leaves the dumps of stack in for the deploy service.
-func stageDir(stack string) string { return path.Join(DeployStageDir, stack) }
-
-// parseStackParts checks the parts lexically. A folder is absolute and clean, at least two levels deep, in no
-// system or locked place and not among the folders of qhost or Docker; the deploy service names it at capture.
-func parseStackParts(args []string) (stackParts, error) {
-	var p stackParts
-	if len(args) == 0 || !strings.HasPrefix(args[0], "way=") {
-		return p, Argf("%s takes the way the stack saves its database first, as way=<way>", ActionBackupRestoreStack)
-	}
-	p.way = strings.TrimPrefix(args[0], "way=")
-	if !slices.Contains([]string{wayDump, wayCommand, wayStop, wayFiles}, p.way) {
-		return p, Argf("the way %s is not one of dump, command, stop and files", p.way)
-	}
-	seen := map[string]bool{}
-	for _, a := range args[1:] {
-		if seen[a] {
-			return p, Argf("%s is named twice", a)
-		}
-		seen[a] = true
-		if err := p.add(a); err != nil {
-			return p, err
-		}
-	}
-	if len(p.missing) > 0 && !p.create {
-		return p, Argf("new=<name> needs create=yes")
-	}
-	if len(p.folders)+len(p.volumes)+len(p.dumps) == 0 {
-		return p, Refusef("the stack has no data folder, no volume and no dump of a database to restore")
-	}
-	return p, nil
-}
-
-// add takes one part after the way.
-func (p *stackParts) add(a string) error {
-	kind, value, _ := strings.Cut(a, "=")
-	switch kind {
-	case "folder":
-		if err := checkStackFolder(value); err != nil {
-			return err
-		}
-		p.folders = append(p.folders, value)
-	case "volume":
-		if !volumeName.MatchString(value) {
-			return Argf("%s is not the name of a Docker volume", value)
-		}
-		p.volumes = append(p.volumes, value)
-	case "new":
-		if !slices.Contains(p.volumes, value) {
-			return Argf("new=%s does not name a volume named before", value)
-		}
-		p.missing = append(p.missing, value)
-	case "anonymous", "create", "first":
-		return p.mark(kind, value)
-	case "dump":
-		f := strings.Split(value, "/")
-		if p.way != wayDump || len(f) != 3 || !restoreKind.MatchString(f[0]) || !restoreService.MatchString(f[1]) || !restoreDumpFile.MatchString(f[2]) ||
-			slices.ContainsFunc(p.dumps, func(d StackDump) bool { return d.Service == f[1] }) {
-			return Argf("dump=%s does not name a database by its kind, Compose service and file once, as way=dump allows", value)
-		}
-		p.dumps = append(p.dumps, StackDump{Kind: f[0], Service: f[1], File: f[2]})
-	default:
-		return Argf("%s is not one of folder=, volume=, new=, dump=, anonymous=, create= and first=", a)
-	}
-	return nil
-}
-
-// mark takes one of the parts that only say yes.
-func (p *stackParts) mark(kind, value string) error {
-	if value != "yes" {
-		return Argf("%s=%s is not %s=yes", kind, value, kind)
-	}
-	switch kind {
-	case "anonymous":
-		p.anonymous = true
-	case "create":
-		p.create = true
-	case "first":
-		p.first = true
-	}
-	return nil
-}
-
-func checkStackFolder(dir string) error {
-	if err := checkRestorePath(dir); err != nil {
-		return err
-	}
-	switch {
-	case strings.Count(dir, "/") < 2 || IsSystemPath(dir):
-		return Refusef("%s is no data folder of a stack: it is a system folder or a folder right below /", dir)
-	case lockedReason(dir) != "":
-		return Refusef("%s is locked: %s", dir, lockedReason(dir))
-	}
-	for _, own := range []string{deployStateDir, dockerVolumes, "/var/lib/qhost", "/var/lib/qhost-host"} {
-		if lexicallyUnder(own, dir) || lexicallyUnder(dir, own) {
-			return Refusef("%s is no data folder of a stack: it lies in or above %s", dir, own)
-		}
-	}
-	return nil
-}
 
 // stackSource is where the data of a stack restore comes from: a snapshot of a target or an archive file.
 type stackSource struct {
@@ -288,9 +92,11 @@ type stackSource struct {
 	from  string
 	first func(what string) string
 	// extract is the command that brings the paths into the private folder; check runs at capture and refuses a source
-	// that is gone or lacks a path.
-	extract func(paths []string) Command
+	// that is gone or lacks a path. owners keeps the numbers of the owners and the ACLs exactly as the old host had them.
+	extract func(paths []string, owners bool) Command
 	check   func(paths []string) error
+	// files reads what the source says about the host it comes from, for a stack of a rootless engine.
+	files func(ctx context.Context) (originFiles, error)
 }
 
 func planBackupRestoreStack(args []string, _ []byte) (Plan, error) {
@@ -304,10 +110,14 @@ func planBackupRestoreStack(args []string, _ []byte) (Plan, error) {
 			return fmt.Sprintf("The %s first restores %s into the private folder %s and reads them again against the repository, and qhost checks that each is there",
 				t.Program(), what, RestoreStage)
 		},
-		extract: func(paths []string) Command {
-			return Command{Argv: backuptarget.UnitArgv(name, t, "restore", func(r backuptarget.Repo) []string { return r.Extract(snapshot, RestoreStage, paths...) })}
+		extract: func(paths []string, owners bool) Command {
+			return Command{Argv: backuptarget.UnitArgv(name, t, "restore", func(r backuptarget.Repo) []string {
+				r.NumericIDs = owners
+				return r.Extract(snapshot, RestoreStage, paths...)
+			})}
 		},
 		check: func([]string) error { return requireListedTarget(name) },
+		files: func(ctx context.Context) (originFiles, error) { return snapshotFiles(ctx, name, t, snapshot) },
 	}
 	return planStackRestore(ActionBackupRestoreStack, src, args[2:])
 }
@@ -322,6 +132,9 @@ func planStackRestore(action string, src stackSource, args []string) (Plan, erro
 	if err != nil {
 		return Plan{}, err
 	}
+	if p.rootless() {
+		return planRootlessRestore(src, stack, p, want), nil
+	}
 	return Plan{
 		Sentence:      stackRestoreSentence(src, stack, p),
 		Commands:      restoreStackCommands(src, stack, p),
@@ -330,21 +143,25 @@ func planStackRestore(action string, src stackSource, args []string) (Plan, erro
 			if err := src.check(restoredPaths(stack, p)); err != nil {
 				return nil, err
 			}
-			now, err := stackRestore.Parts(ctx, stack)
-			if err != nil {
-				return nil, Refusef("the deploy service of the system engine cannot name the parts of the stack %s: %v; "+
-					"only a stack of the system engine can be restored this way, the folders of another with 'qhost backup restore'", stack, err)
-			}
-			have, err := RestoreStackParts(now)
-			if err != nil {
-				return nil, err
-			}
-			if !slices.Equal(have, want) {
-				return nil, Refusef("the folders, volumes or databases of the stack %s are not those shown any more; show the restore again", stack)
-			}
-			return nil, checkStackDests(p.dests())
+			return nil, requireStackParts(ctx, stack, p, want)
 		},
 	}, nil
+}
+
+// requireStackParts asks the deploy service of the engine again and refuses parts that are not the ones of the arguments.
+func requireStackParts(ctx context.Context, stack string, p stackParts, want []string) error {
+	now, err := stackRestore.Parts(ctx, p.engine, stack)
+	if err != nil {
+		return Refusef("the deploy service of the %s engine cannot name the parts of the stack %s: %v", p.engineName(), stack, err)
+	}
+	have, err := RestoreStackParts(now)
+	if err != nil {
+		return err
+	}
+	if !slices.Equal(have, want) {
+		return Refusef("the folders, volumes or databases of the stack %s are not those shown any more; show the restore again", stack)
+	}
+	return checkStackDests(p.dests())
 }
 
 // restoredPaths are the paths a restore of the stack brings out of the source: its places and the files of its dumps.
@@ -374,7 +191,7 @@ func stackRestoreSentence(src stackSource, stack string, p stackParts) string {
 	fmt.Fprintf(&b, "Restore the stack %s from %s. ", stack, src.from)
 	what := slices.Clone(p.folders)
 	for _, v := range p.volumes {
-		what = append(what, "the volume "+v+" ("+volumeData(v)+")")
+		what = append(what, "the volume "+v+" ("+p.volumeData(v)+")")
 	}
 	if len(p.dumps) > 0 {
 		what = append(what, "the dumps of its databases")
@@ -388,10 +205,11 @@ func stackRestoreSentence(src stackSource, stack string, p stackParts) string {
 		}
 	}
 	if len(p.dests()) > 0 {
-		b.WriteString(", and qhost empties each of these folders and copies the content of the snapshot into it with owner and mode (cp -a); " +
+		b.WriteString(", and qhost empties each of these folders and copies the content of the snapshot into it with owner and mode" + p.copied() + "; " +
 			"what is in them now is not kept")
 	}
 	b.WriteString(". ")
+	b.WriteString(p.ownersSentence())
 	if p.anonymous {
 		b.WriteString("The stack also keeps data in anonymous volumes, whose names change with their containers; they are not restored. ")
 	}
@@ -432,7 +250,7 @@ func restoreStackCommands(src stackSource, stack string, p stackParts) []Command
 	cmds := []Command{
 		{Argv: []string{"rm", "-rf", "--", RestoreStage}},
 		{Argv: []string{"mkdir", "-p", "-m", "0700", "--", RestoreStage}},
-		src.extract(paths),
+		src.extract(paths, false),
 	}
 	for _, x := range paths {
 		// The tools report success for a path that is not in the snapshot, so each one is looked for.

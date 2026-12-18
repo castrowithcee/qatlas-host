@@ -27,6 +27,8 @@ type Unpack struct {
 	Limits
 	// Chown gives an entry the owner and group of the archive; nil uses os.Lchown. A zip archive has none.
 	Chown func(name string, uid, gid int) error
+	// ACLs keeps the ACLs of a tar archive, with the numbers of the old host; they are dropped otherwise.
+	ACLs bool
 }
 
 // Unpacker unpacks the entries that Place gets one by one, as UnpackArchive does for a whole file. The entries come from
@@ -87,6 +89,24 @@ func UnpackArchive(name string, u Unpack) error {
 		}
 	}
 	return k.Finish()
+}
+
+// ReadArchiveFiles reads the small files at the absolute paths from the archive in one pass, none larger than limit. A
+// path the archive does not hold as a file is missing in the answer.
+func ReadArchiveFiles(name string, lim Limits, limit int64, paths ...string) (map[string][]byte, error) {
+	out := map[string][]byte{}
+	_, err := walkArchive(name, lim, func(e Entry, r io.Reader) error {
+		if e.Kind != EntryFile || !slices.Contains(paths, "/"+e.Path) {
+			return nil
+		}
+		if e.Size > limit {
+			return fmt.Errorf("%s in the archive is larger than %d bytes", e.Path, limit)
+		}
+		data, err := io.ReadAll(io.LimitReader(r, limit))
+		out["/"+e.Path] = data
+		return err
+	})
+	return out, err
 }
 
 // Place writes one entry below Dest.
@@ -163,6 +183,9 @@ func (k *Unpacker) writeFile(e Entry, dest string, r io.Reader) error {
 	if err := k.setOwner(dest, e); err != nil {
 		return err
 	}
+	if err := k.setACLs(dest, e); err != nil {
+		return err
+	}
 	return os.Chtimes(dest, e.Time, e.Time)
 }
 
@@ -200,6 +223,9 @@ func (k *Unpacker) Finish() error {
 			return err
 		}
 		if err := k.setOwner(dest, e); err != nil {
+			return err
+		}
+		if err := k.setACLs(dest, e); err != nil {
 			return err
 		}
 		if err := os.Chtimes(dest, e.Time, e.Time); err != nil {

@@ -31,7 +31,9 @@ const backupDumpsLong = "dumps asks every deploy service of the host, the one of
 	"the state of qhost. The service of the regular backup runs this command as root before every backup; a dump that\n" +
 	"fails does not stop the backup, which then saves the files of that database as they are. The command needs\n" +
 	"root, lists every database with its state and ends with an error when a dump failed or a deploy service could\n" +
-	"not be asked.\n\n" +
+	"not be asked. While a backup runs, it also records for the backup which user and group IDs the containers of each\n" +
+	"rootless engine have on this host, with its stacks and their folders, so that they can be restored on another host;\n" +
+	"an engine that cannot be asked keeps its last record, and a warning names it.\n\n" +
 	"dumps --last changes nothing and needs no root: it asks every deploy service how each of its stacks has its data\n" +
 	"saved consistently and what the last run did for it. way is dump (a database known by the image, dumped while it\n" +
 	"runs), command (the stack setting backup.database runs backup.command while the stack runs), stop (the setting\n" +
@@ -62,6 +64,7 @@ func newBackupDumpsCommand(program *cobracli.Program, state *notRunning) *cobra.
 				control.BackupDumpsCommand, nil)
 			rows, failed := dumpRows(c, replies)
 			writeDumpsSummary(c, replies)
+			recordEngines(c, targets)
 			if err := output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
 				Columns: []string{"engine", "stack", "service", "kind", "state", "size", "file", "error"}, Rows: rows}); err != nil {
 				return err

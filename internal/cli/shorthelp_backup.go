@@ -191,17 +191,19 @@ Examples:
   sudo qhost backup restore offsite 1a2b3c4d /etc/hosts --confirm
   sudo qhost backup restore offsite 1a2b3c4d /srv/app --to /srv/restored --confirm`,
 
-	"backup restore-stack": `restore-stack brings a stack of the system engine back from a snapshot of a target.
+	"backup restore-stack": `restore-stack brings a stack back from a snapshot of a target, into the engine it is bound to here.
 
 - The deploy service names the data folders, the volumes and the databases of the stack; the sentence lists them all.
 - Everything is extracted into a private folder and checked first; only then does the stack stop and its folders and volumes get the content of the snapshot.
 - Each database the deploy service knows by its image gets its dump loaded, with the credentials of its container. A stack with its own command or a short stop has no dump. Anonymous volumes are not restored; a database in one comes back through its dump.
 - On a host where the stack has no containers or lacks a volume, they are created first without a start, so it never runs without its data. Bind its folder with 'qhost source add --stopped' before.
 - The stack starts and is checked at the end, one that was never deployed with its first run; if a step after the stop fails, it stays stopped.
+- A stack of a rootless engine also comes back on another host: every owner gets the number it has in the range of the engine here. What cannot move is named before the stack stops, and nothing is changed. --engine chooses the engine when several have the stack.
 - The replaced data is not kept; it cannot be undone. An agent cannot run it.
 
-Example:
-  sudo qhost backup restore-stack offsite 1a2b3c4d shop --confirm`,
+Examples:
+  sudo qhost backup restore-stack offsite 1a2b3c4d shop --confirm
+  sudo qhost backup restore-stack offsite 1a2b3c4d shop --engine rootless:alice --confirm`,
 
 	"backup export": `export writes a snapshot, or a folder of it, as a tar or zip archive file on this host.
 
@@ -235,10 +237,11 @@ Examples:
   sudo qhost backup import /srv/exports/host.tar /etc/hosts --confirm
   sudo qhost backup import /srv/exports/host.zip / --to /srv/restored --confirm`,
 
-	"backup import-stack": `import-stack brings a stack of the system engine back from an archive file (tar or zip).
+	"backup import-stack": `import-stack brings a stack back from an archive file (tar or zip), into the engine it is bound to here.
 
 - It works like restore-stack: the deploy service names the folders, volumes and databases, the archive is checked and unpacked into a private folder first, and only then does the stack stop and get its data and dumps back. What a fresh host lacks of the stack is created first, without a start.
 - The archive must hold those paths with their full paths, as an export of a whole snapshot does.
+- For a stack of a rootless engine it must be a tar of a whole snapshot, also from another host: it records the range of the old engine, and every owner gets its number in the range here.
 - If a step after the stop fails, the stack stays stopped. The replaced data is not kept. An agent cannot run it.
 
 Example:
