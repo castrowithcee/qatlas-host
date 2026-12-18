@@ -253,6 +253,8 @@ sm_make_target() {
 	out=$(qd --output json source add "$sm_target" --yes) || fail "source add of $sm_target failed: $out"
 	wait_for 'the deploy service to answer' 30 qd status
 	wait_for "the first run of $sm_other" 120 stack_settled "$sm_other" succeeded
+	# Binding and unbinding a folder restart the service, which must not cut off the run the removed routes started.
+	qd --output json status | jq -e '[.. | objects | select(.name? == "traefik" and .paused? != null)] == []' >/dev/null || fail 'the proxy stack is paused'
 }
 
 # sm_into imports the archive into the target source on the second host, first without the external network.
