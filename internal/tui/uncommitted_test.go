@@ -101,21 +101,21 @@ func TestChangesOpenFromAStackRow(t *testing.T) {
 // A row of a folder without changes offers neither key; the keys say so.
 func TestChangesAreNotOfferedOnACleanFolder(t *testing.T) {
 	m, _ := uncommittedModel(t, i18n.English, demoBackend(), true, wideWidth)
-	for _, h := range m.footer() {
+	for _, h := range m.footerHints() {
 		if h.Action == actChanges || h.Action == actCommit {
 			t.Fatalf("the footer offers %s on a clean host", h.Action)
 		}
 	}
 	if slices.ContainsFunc(m.stacksButtons(), func(a kittui.Hint) bool { return a.Action == actChanges }) {
-		t.Fatal("the bar offers the changes on a clean host")
+		t.Fatal("the footer offers the changes on a clean host")
 	}
 }
 
 // The bar offers the changes on the row of a stack of a folder that has some.
-func TestBarOffersChangesOnAStackRow(t *testing.T) {
+func TestFooterOffersChangesOnAStackRow(t *testing.T) {
 	m, _ := uncommittedModel(t, i18n.English, uncommittedBackend(), true, wideWidth)
 	if !slices.ContainsFunc(m.stacksButtons(), func(a kittui.Hint) bool { return a.Action == actChanges }) {
-		t.Fatalf("the bar lacks the changes: %+v", m.stacksButtons())
+		t.Fatalf("the footer lacks the changes: %+v", m.stacksButtons())
 	}
 }
 
@@ -256,7 +256,7 @@ func goldenUncommitted(t *testing.T, prefix string, root bool, setup func(*fakeB
 	}
 }
 
-// The row with the word, the mark of the header and the bar with the changes.
+// The row with the word, the mark of the header and the footer with the changes.
 func TestGoldenStacksUncommitted(t *testing.T) {
 	goldenUncommitted(t, "stacks.uncommitted", true, nil, nil)
 }

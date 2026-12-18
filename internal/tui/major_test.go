@@ -41,7 +41,7 @@ func TestTheTableShowsTheUpdateAndTheMajorTogether(t *testing.T) {
 	}
 }
 
-func TestTheMajorActionStandsInTheBarOnlyWithAMajor(t *testing.T) {
+func TestTheMajorActionStandsInTheFooterOnlyWithAMajor(t *testing.T) {
 	m := newTestModel(t, i18n.English, majorBackend(), wideWidth, 40)
 	send(m, "enter")
 	if got := buttonIDs(m); len(got) == 0 || !slices.Contains(got, actMajor) {

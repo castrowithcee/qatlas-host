@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
    Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                  [ n übernehmen ] [ s start ] [ o Log ]
   legacy-blog-db-1                                                                                                      
                                                                                                                         
   Gruppe                          fremdes Projekt legacy-blog                                                           
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc Zurück  S stop  ctrl+r restart  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                     ↑/↓ Scrollen
+[ o Log ] [ s start ] [ n übernehmen ] [ esc Zurück ] [ S stop ] [ ctrl+r restart ] [ m Menü ] [ R Neu laden ]          
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                    ↑/↓ Scrollen

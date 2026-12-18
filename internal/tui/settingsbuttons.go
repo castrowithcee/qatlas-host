@@ -65,7 +65,7 @@ func (m *Model) notifyButtons(ready bool) []kittui.Hint {
 	return out
 }
 
-// hooksButtons is the setup while there is none; the form of the address needs no button once the receiver is set up.
+// hooksButtons is the setup while there is none; the form of the address needs no action once the receiver is set up.
 func (m *Model) hooksButtons() []kittui.Hint {
 	if !m.set.hooks.loaded || m.set.hooks.err != nil || m.set.hookInfo.SetUp {
 		return nil

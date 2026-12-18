@@ -2,7 +2,6 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-                                      [ e automatic updates ] [ l refresh list ]
   Automatic updates                                                             
   Already running here without qhost, through the system's service unattended-  
   upgrades. Taking them over keeps that service and adds qhost's own settings on
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-/ search  m menu  R reload  q quit  ? help  k actions                 ↑/↓ choose
+[ l refresh list ] [ e automatic updates ] [ / search ] [ m menu ] [ R reload ] 
+[ q quit ] [ ? help ] [ k actions ]                                   ↑/↓ choose

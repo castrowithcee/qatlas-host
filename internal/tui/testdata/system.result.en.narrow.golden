@@ -2,7 +2,6 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
  (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-                                        [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
       ─────────────────────────────────────────────────────────────             
   ▾ ■ Users (3)                                                                 
@@ -13,12 +12,13 @@
       ro║ Journal entry 20261102T090000-0001. Host > Changes takes it  ║        
       da║ back.                                                        ║        
       no║                                                              ║        
-╭─ cleo ║ Check: passed.                                               ║───────╮
-│ Home: ║                                                              ║       │
-│ Primar║ [ enter close ]                                              ║       │
-│ Furthe║ n/esc/enter close                                            ║       │
-│ Access╚══════════════════════════════════════════════════════════════╝       │
+        ║ Check: passed.                                               ║        
+╭─ cleo ║                                                              ║───────╮
+│ Home: ║ [ enter close ]                                              ║       │
+│ Primar║ n/esc/enter close                                            ║       │
+│ Furthe╚══════════════════════════════════════════════════════════════╝       │
+│ Access: no administrator                                                     │
 │ Login: unknown                                                               │
 │ Login state and SSH keys are shown to root only.                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-? help  k actions                                                            3/6
+[ ? help ] [ k actions ]                                                     3/6

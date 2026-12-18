@@ -3,7 +3,6 @@
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                            │
@@ -47,4 +46,5 @@
 │   Limit                                              │
 │   Ein Limit wurde erreicht: Speicherlimit 3-mal (2   │
 │   Prozesse beendet); 5 neue Prozesse abgelehnt; CPU  │
-R Neu laden  q Beenden  ? Hilfe  k Aktionen             
+[ o Log ] [ u update ] [ B zurück auf Stand davor ]     
+[ s Einstellungen entfernen ] [ ? Hilfe ] [ k Aktionen ]

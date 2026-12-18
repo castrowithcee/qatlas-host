@@ -1,7 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                   [ s show keys ] [ o way ] [ g group ]
   db.example.org:2222                                                                                                   
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -41,4 +40,5 @@
 │ The host has not answered, so its targets are not known here. What this station kept before stays: show keys lists   │
 │ it, also when the host is lost.                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  39/44
+╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+[ g group ] [ o way ] [ s show keys ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     40/44

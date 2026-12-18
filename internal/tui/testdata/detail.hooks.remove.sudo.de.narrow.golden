@@ -3,7 +3,6 @@
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch, Webhook                         
@@ -61,4 +60,5 @@
 │ Deploy  geht                                         │
 │   Compose starts the stack from compose.yaml         │
 │ Update  geht, automatisch                            │
-? Hilfe  k Aktionen                                57/72
+│   the maintenance window updates APP_VERSION by      │
+[ ? Hilfe ] [ k Aktionen ]                         58/72

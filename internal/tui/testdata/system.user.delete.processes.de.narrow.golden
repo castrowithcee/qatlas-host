@@ -2,7 +2,6 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
  (Benutzer)Gruppen Ordner Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
-                                 [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN           
       ──╔═ Host ändern ════════════════════════════════════════════════╗        
   ▾ ■ Be║ ⚠ cleo zuerst sperren und die laufenden Prozesse beenden,    ║        
@@ -13,12 +12,13 @@
       ro║ Zu beendende Prozesse (1), zuerst per Abmeldung, dann mit    ║        
       da║ SIGTERM:                                                     ║        
       no║ 4711 sleep 600                                               ║        
-╭─ cleo ║ $ usermod -L -e 1 cleo                                       ║───────╮
-│ Home: ║ $ [builtin] end-processes cleo                               ║       │
-│ Primär║ $ userdel cleo                                               ║       │
-│ Weiter║                                                              ║       │
-│ Zugang║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
-│ Login:║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
-│ Login-╚══════════════════════════════════════════════════════════════╝       │
+        ║ $ usermod -L -e 1 cleo                                       ║        
+╭─ cleo ║ $ [builtin] end-processes cleo                               ║───────╮
+│ Home: ║ $ userdel cleo                                               ║       │
+│ Primär║                                                              ║       │
+│ Weiter║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
+│ Zugang║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
+│ Login:╚══════════════════════════════════════════════════════════════╝       │
+│ Login-Zustand und SSH-Schlüssel sieht nur root.                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-? Hilfe  k Aktionen                                                          3/6
+[ ? Hilfe ] [ k Aktionen ]                                                   3/6

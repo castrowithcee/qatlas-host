@@ -8,11 +8,11 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// detailButtonOrder is the order of the bar of the stack detail, the most important action first.
+// detailButtonOrder is the order of the main actions of the stack detail, the most important action first.
 var detailButtonOrder = []kittui.ActionID{actContainerLogs, actUpdate, actMajor, actCancelRun, actRollback, actDataDirs, actOpenPort, actRemoveSettings, actCheck}
 
-// detailButtons are the actions of the footer of the overview of the detail that stand in the bar, and only
-// those that can act on the stack now. The keys of the form pages lead to pages, not into the bar.
+// detailButtons are the main actions of the overview of the detail, only those that can act on the stack now. The
+// keys that lead to the form pages are none of them.
 func (m *Model) detailButtons() []kittui.Hint {
 	if m.formTab() {
 		return nil

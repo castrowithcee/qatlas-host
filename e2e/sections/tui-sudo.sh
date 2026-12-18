@@ -695,7 +695,7 @@ scenario_tui_secrets() {
 	tui_send Escape
 	tui_wait 'CURRENT' 10
 	tui_area deployment/creds
-	tui_wait 'd remove' 10
+	tui_wait_action 'd remove' 10
 	tui_send n
 	tui_wait 'Set a credential' 10
 	tui_send Tab

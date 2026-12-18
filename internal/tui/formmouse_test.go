@@ -138,6 +138,7 @@ func TestNoClickActsWhileAKeyIsCaptured(t *testing.T) {
 
 func TestAFormTargetOfAnEarlierFrameDoesNotAct(t *testing.T) {
 	m := newFormMouseModel(t, seq(toFolders, keys("n"))...)
+	m.prefs.FooterRows = 1 // no button of the page behind stands where the button of the form stood
 	x, y := cellOf(t, m, discardButton)
 	m.set.form = nil
 	m.render() // the Settings page: the old button target is gone

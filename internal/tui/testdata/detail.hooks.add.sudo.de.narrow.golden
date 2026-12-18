@@ -3,7 +3,6 @@
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch, Webhook                         
@@ -26,19 +25,19 @@
 │     - faster start                                   │
 │     - fixes the upload limit                         │
 │   1.4.3  2026-10-20                                  │
+│     Fixes a crash on empty input.                    │
 │ ╔═ Webhook anlegen ════════════════════════════════╗ │
-│ ║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║ │
-╰─║                                                  ║─╯
-╭─║ Es entsteht eine geheime Adresse. Sie wird       ║─╮
+╰─║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║─╯
+╭─║                                                  ║─╮
+│ ║ Es entsteht eine geheime Adresse. Sie wird       ║ │
 │ ║ danach einmal gezeigt und ist nicht wieder       ║ │
-│ ║ lesbar.                                          ║ │
-╰─║ $ sudo qhost hook add --output json --           ║─╯
-╭─║   demo-stack                                     ║─╮
-│ ║                                                  ║ │
-╰─║ [ ja, mit sudo ]  [ enter abbrechen ]            ║─╯
-╭─║ y ja, mit sudo  n/esc/enter abbrechen            ║─╮
+╰─║ lesbar.                                          ║─╯
+╭─║ $ sudo qhost hook add --output json --           ║─╮
+│ ║   demo-stack                                     ║ │
+╰─║                                                  ║─╯
+╭─║ [ ja, mit sudo ]  [ enter abbrechen ]            ║─╮
+│ ║ y ja, mit sudo  n/esc/enter abbrechen            ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-│ Agenten, der unter seinem Konto arbeitet.            │
 │ Keine Freigaben für diesen Stack.                    │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
@@ -61,4 +60,5 @@
 │   Compose starts the stack from compose.yaml         │
 │ Update  geht, automatisch                            │
 │   the maintenance window updates APP_VERSION by      │
-? Hilfe  k Aktionen                                57/71
+│   itself                                             │
+[ ? Hilfe ] [ k Aktionen ]                         58/71

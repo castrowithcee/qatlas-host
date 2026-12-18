@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network Deployment[Platform]  
   General Schedule(Host channels)Storage Areas Profiles 
 ────────────────────────────────────────────────────────
-       [ d remove ] [ s send test ] [ e edit ] [ n add ]
     Vault: LOCKED, only a person opens it. The          
     credentials of the host cannot be used, so its      
     channels cannot send. $ opens it with the passphrase
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-$ vault  esc back  R reload  q quit  ? help  k actions  
+[ n add ] [ e edit ] [ s send test ] [ d remove ]       
+[ $ vault ] [ esc back ] [ ? help ] [ k actions ]       

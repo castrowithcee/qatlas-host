@@ -2,12 +2,12 @@
   ‹+5 Software Netzwerk Deployment[Plattform]           
   Allgemein Zeitplan(Host-Kanäle)Speicher Bereiche +1›  
 ────────────────────────────────────────────────────────
-         [ s Test senden ] [ e ändern ] [ n hinzufügen ]
     Tresor: offen. Er verschlüsselt die Zugangsdaten des
     Hosts und öffnet sich nach einem Neustart selbst.   
   NAME       TYP      EREIGNISSE  BERICHT  ZIEL         
   ─────────────────────────────────────────────         
-> ╔═ Benachrichtigungen ═════════════════════════════╗  
+> host-hook  webhook  failed      täglich  -            
+  ╔═ Benachrichtigungen ═════════════════════════════╗  
   ║ ⚠ Eine Testnachricht über host-hook senden?      ║  
   ║                                                  ║  
   ║ Eine kurze Nachricht geht einmal an den Kanal,   ║  
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-? Hilfe  k Aktionen                                  1/1
+[ ? Hilfe ] [ k Aktionen ]                           1/1

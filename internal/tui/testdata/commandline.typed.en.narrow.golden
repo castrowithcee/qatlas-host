@@ -2,13 +2,13 @@
   ║ : res_                                           ║  
  (║                                                  ║  
 ──║ > do resume             Resume the marke…      g ║──
-  ║   do restart stack      Restart the cont… ctrl+r ║ ]
-  ║   do restore backup     Choose a backup …      l ║  
-  ║   do resource period    Change the perio…      W ║──
-> ║   go network addresses  Open the page Ad…        ║g 
+  ║   do restart stack      Restart the cont… ctrl+r ║  
+  ║   do restore backup     Choose a backup …      l ║──
+> ║   do resource period    Change the perio…      W ║g 
+  ║   go network addresses  Open the page Ad…        ║  
   ║                                                  ║  
   ║ enter open or confirm  esc back                  ║  
   ╚══════════════════════════════════════════════════╝  
-  [ ] web-shop     5.2.0,…  6.0.0 (n…  runn…  none      
   [ ] wiki         1.41.0   unchecked  pinn…  2 warnings
-enter details  / search  space tick  ? help  k actions  
+[ a deploy ] [ u update ] [ p pause ] [ enter details ] 
+[ ? help ] [ k actions ]                                

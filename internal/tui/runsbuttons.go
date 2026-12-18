@@ -2,8 +2,8 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// runsButtons are the actions of the Runs list or its open log that stand in the bar, in the order of their
-// weight; the footer leaves them out. They are those the footer hints, so only what works on the marked row.
+// runsButtons are the main actions of the Runs list or its open log in the order of their weight, only what works on
+// the marked row.
 func (m *Model) runsButtons() []kittui.Hint {
 	if m.log.open {
 		if m.log.view.Searching() || m.log.view.FilterOpen() {

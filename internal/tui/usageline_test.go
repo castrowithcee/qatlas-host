@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"os"
 	"strings"
 	"testing"
 
@@ -172,16 +173,16 @@ func TestGeneralSavesUsageLineAndFooterRows(t *testing.T) {
 	m.prefs.UsageLine = true
 	drain(m, m.usageCmd())
 	send(m, toGeneral...)
-	contains(t, m, "Usage line", "Footer", "one line")
+	contains(t, m, "Usage line", "Footer", "two lines")
 	// theme, start, language, mouse, icons, navigation, editor, then the usage line and the footer
 	send(m, "down", "down", "down", "down", "down", "down", "down", "right") // usage line off
-	send(m, "down", "right")                                                 // footer: two lines
+	send(m, "down", "right")                                                 // footer: one line
 	send(m, save...)
-	if len(s.calls) != 1 || s.calls[0].UsageLine || s.calls[0].FooterRows != 2 {
-		t.Fatalf("saved %+v, want the line off and two footer rows", s.calls)
+	if len(s.calls) != 1 || s.calls[0].UsageLine || s.calls[0].FooterRows != 1 {
+		t.Fatalf("saved %+v, want the line off and one footer row", s.calls)
 	}
-	if m.usage.on || m.footerRows() != 2 {
-		t.Fatalf("not applied at once: chain %v, footer rows %d", m.usage.on, m.footerRows())
+	if m.usage.on || m.prefs.FooterRows != 1 {
+		t.Fatalf("not applied at once: chain %v, footer rows %d", m.usage.on, m.prefs.FooterRows)
 	}
 }
 
@@ -218,5 +219,22 @@ func TestPreferencesHoldTheUsageLineAndFooterAcrossARestart(t *testing.T) {
 	got, warnings := uiprefs.Load(path, schema)
 	if len(warnings) != 0 || got.UsageLine || got.FooterRows != 1 {
 		t.Fatalf("read back %+v with %v", got, warnings)
+	}
+}
+
+// A preferences file keeps the chosen number of footer lines; one that names none gets two.
+func TestAPreferencesFileOfAnEarlierVersionKeepsItsFooterRows(t *testing.T) {
+	schema, err := PrefsSchema()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for content, want := range map[string]int{"mouse: true\n": 2, "footer: 1\n": 1, "footer: 2\n": 2} {
+		path := t.TempDir() + "/ui.yaml"
+		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if got, warnings := uiprefs.Load(path, schema); len(warnings) != 0 || got.FooterRows != want {
+			t.Errorf("%q: %d footer rows, want %d (%v)", content, got.FooterRows, want, warnings)
+		}
 	}
 }

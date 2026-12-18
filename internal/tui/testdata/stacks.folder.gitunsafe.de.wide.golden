@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                 [ d lösen ] [ e Deploy-Schlüssel ] [ F jetzt abrufen ] [ n hinzufügen ]
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   lokal                                               Abruf fehlgeschlagen: the workin…
@@ -21,4 +20,5 @@
 │ In diesem Ordner läuft kein Git: .git is owned by qhost, not by root                                                 │
 │ Bis sein .git abgesichert ist, wird daraus nichts abgerufen oder ausgerollt.                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter Details  / Suchen  space markieren  E absichern  h Verlauf  I Dateien  R Neu laden  q Beenden  ? Hilfe  k Aktionen
+[ n hinzufügen ] [ F jetzt abrufen ] [ e Deploy-Schlüssel ] [ d lösen ] [ enter Details ] [ / Suchen ]                  
+[ space markieren ] [ E absichern ] [ h Verlauf ] [ I Dateien ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                         [ S stop ] [ ctrl+r restart ] [ o Log ]
                                                                                 
 ╭─ Healthcheck ────────────────────────────────────────────────────────────────╮
 │ kein Healthcheck                                                             │
@@ -21,4 +20,5 @@
 │ 9000/tcp                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
-esc Zurück  s start  R Neu laden  q Beenden  ? Hilfe  k Aktionen                
+[ o Log ] [ ctrl+r restart ] [ S stop ] [ esc Zurück ] [ s start ]              
+[ a Stack-Details ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]    

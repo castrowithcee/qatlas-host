@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
    Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                 [ S stop ] [ ctrl+r restart ] [ o Log ]
   Laufzeit                        3h2m                                                                                  
   Neustarts                       0                                                                                     
   Neustarts durch qhost (7 Tage)  0                                                                                     
@@ -37,4 +36,5 @@
 │ APP_MODE                                                                                                             │
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  s start  a Stack-Details  W Zeitraum  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen              39/39
+[ o Log ] [ ctrl+r restart ] [ S stop ] [ esc Zurück ] [ s start ] [ a Stack-Details ] [ W Zeitraum ] [ m Menü ]        
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                             ↑/↓ Scrollen  39/39

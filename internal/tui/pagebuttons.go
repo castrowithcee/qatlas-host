@@ -8,30 +8,41 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// pageButtons are the actions of the shown screen for the action bar of the frame. An area whose screen has
-// actions of its own adds them here; the footer leaves out the hints of the actions that stand in the bar.
+// pageButtons are the main actions of the shown screen, the most important first. An area whose screen has actions
+// of its own adds them here. The file browser and the doctor name theirs in their own hints.
 func (m *Model) pageButtons() []kittui.Hint {
-	if m.doctorShown() {
-		return barHints(m.dv.view.BarActions())
-	}
-	if b := m.shownBrowser(); b != nil {
-		return barHints(b.BarActions())
-	}
-	// The form of a tab page is the page itself and keeps the bar of its tab.
+	// The form of a tab page is the page itself and leaves the buttons of its tab while it has no focus.
 	tabPage := m.area == areaSettings && m.formShown() && m.set.form.tabPage()
-	if m.clogShown() || (m.formShown() && !tabPage) || (m.modal != nil && m.modal.sheet()) {
+	switch {
+	case m.modal != nil, m.doctorShown(), m.clogShown(), m.formShown() && !tabPage, m.formFocused(),
+		m.input() == kittui.InputText, m.shownBrowser() != nil:
 		return nil
-	}
-	if m.area == areaControl {
+	case m.area == areaControl:
 		return m.controlHints()
 	}
 	return m.areaButtons()
 }
 
+// footerHints are the hints of the footer: the main actions of the page with the first one as the primary button,
+// then the other keys. The main actions stay longer than the rest where the room runs short.
+func (m *Model) footerHints() []kittui.Hint {
+	buttons := slices.Clone(m.pageButtons())
+	for i := range buttons {
+		buttons[i].Priority = 1
+	}
+	if len(buttons) > 0 && buttons[0].Button == kittui.ButtonNormal {
+		buttons[0].Button = kittui.ButtonPrimary
+	}
+	rest := slices.DeleteFunc(slices.Clone(m.footer()), func(h kittui.Hint) bool {
+		return slices.ContainsFunc(buttons, func(b kittui.Hint) bool { return b.Action == h.Action })
+	})
+	return append(buttons, rest...)
+}
+
 // areaButtons are the actions of the area's own screen, once no page covers it.
 func (m *Model) areaButtons() []kittui.Hint {
 	switch {
-	case m.stacksButtonsShown():
+	case m.area == areaStacks:
 		return m.stacksButtons()
 	case m.area == areaDetail && m.pick == nil:
 		if _, ok := m.rows[m.chosen]; ok {
@@ -109,7 +120,7 @@ func (m *Model) actionClick(id kittui.ActionID) tea.Cmd {
 	return nil
 }
 
-// browserClick runs a click on a button of the action bar through the file browser that offers the action, as its
+// browserClick runs a click on a button of the footer through the file browser that offers the action, as its
 // key does; false where no shown browser offers it.
 func (m *Model) browserClick(id kittui.ActionID) (tea.Cmd, bool) {
 	v := m.shownFiles()
@@ -122,20 +133,4 @@ func (m *Model) browserClick(id kittui.ActionID) (tea.Cmd, bool) {
 	}
 	m.setZone(kittui.ZoneRows)
 	return m.fileResult(v, r), true
-}
-
-func barHints(bar []kittui.BarAction) []kittui.Hint {
-	var out []kittui.Hint
-	for _, a := range bar {
-		out = append(out, kittui.Hint{Action: a.Action, Label: a.Label, Button: a.Kind})
-	}
-	return out
-}
-
-func barActions(hints []kittui.Hint) []kittui.BarAction {
-	var out []kittui.BarAction
-	for _, h := range hints {
-		out = append(out, kittui.BarAction{Action: h.Action, Label: h.Label, Kind: h.Button})
-	}
-	return out
 }

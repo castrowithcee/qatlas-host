@@ -22,7 +22,7 @@ func listClickModel(t *testing.T, b *fakeBackend, to ...string) *Model {
 // addTagFilterByClick adds one entry to the open editor: the add hint opens the entry form, save takes it.
 func addTagFilterByClick(t *testing.T, m *Model, pattern string) {
 	t.Helper()
-	clickOn(t, m, "n add  e")
+	clickOn(t, m, "[ n add ]")
 	if m.set.form.editor.entry == nil {
 		t.Fatal("a click on add did not open the entry")
 	}

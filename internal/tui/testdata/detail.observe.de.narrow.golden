@@ -3,7 +3,6 @@
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-                 [ s Einstellungen entfernen ] [ o Log ]
   mail-relay                                            
                                                         
   Modus        manuell                                  
@@ -44,4 +43,5 @@
 │ Keine Backups.                                       │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Letzte Läufe ───────────────────────────────────────╮
-R Neu laden  q Beenden  ? Hilfe  k Aktionen             
+[ o Log ] [ s Einstellungen entfernen ]                 
+[ G Registries prüfen ] [ ? Hilfe ] [ k Aktionen ]      

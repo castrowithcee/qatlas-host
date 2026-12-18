@@ -1,7 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
 >  Host ▾ ›[Benutzer ▾]                                 
 ────────────────────────────────────────────────────────
-         [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN       DOCKER  LOGIN    
       ──────────────────────────────────────────────────
   ▾ ■ Benutzer (3)                                      
@@ -11,4 +10,5 @@
 │ Home: /home/ada                                      │
 │ Primäre Gruppe: ada                                  │
 ╰──────────────────────────────────────────────────────╯
-enter ändern  / Suchen  q Beenden  ? Hilfe  k Aktionen  
+[ n neuer Benutzer ] [ e/enter ändern ] [ d löschen ]   
+[ / Suchen ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]   

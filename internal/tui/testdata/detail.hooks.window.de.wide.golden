@@ -3,7 +3,6 @@
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -61,4 +60,5 @@
 │   Compose starts the stack from compose.yaml                                                                         │
 │ Update  geht, automatisch                                                                                            │
 │   the maintenance window updates APP_VERSION by itself                                                               │
-e Update-Regeln  b Backup  p Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                   
+[ o Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
+[ e Update-Regeln ] [ b Backup ] [ p Compose ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                 

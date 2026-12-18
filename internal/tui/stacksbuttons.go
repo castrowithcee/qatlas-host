@@ -6,7 +6,7 @@ import (
 )
 
 // stacksButtonsShown reports whether the Stacks area draws its list or its deploy key view, the screens whose
-// actions stand in the bar; the file browser, the changes view and every page over them keep their own.
+// main actions stacksButtons gives; the file browser, the changes view and every page over them keep their own.
 func (m *Model) stacksButtonsShown() bool {
 	switch {
 	case m.area != areaStacks, !m.loaded, m.setupShown(), m.modal != nil, m.clogShown(), m.formShown():
@@ -18,8 +18,14 @@ func (m *Model) stacksButtonsShown() bool {
 }
 
 // stacksButtons are the actions of the marked row of the Stacks area that work now, the most important
-// first; the footer keeps the rest.
+// first.
 func (m *Model) stacksButtons() []kittui.Hint {
+	if c := m.shownChanges(); c != nil {
+		return m.changesButtons(c)
+	}
+	if !m.stacksButtonsShown() {
+		return nil
+	}
 	if m.set.keyOpen {
 		return []kittui.Hint{pageButton(actEdit, textKeySetKey)}
 	}

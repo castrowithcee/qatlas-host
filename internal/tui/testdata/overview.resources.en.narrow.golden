@@ -36,5 +36,5 @@
   web-shop     10-30 12:00  rolled back                 
   photo-album  10-29 03:10  rollback failed             
   demo-stack   10-29 02:00  failed                      
-                                                        
-enter open  esc back  q quit  ? help  k actions         
+[ enter open ] [ esc back ] [ m menu ] [ R reload ]     
+[ q quit ] [ ? help ] [ k actions ]           ↑/↓ choose

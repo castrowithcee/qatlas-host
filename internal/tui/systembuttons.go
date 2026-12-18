@@ -5,8 +5,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// systemButtons are the actions of the System area that go for the marked row, in the order of the bar, the
-// most important first. It follows the logic of the key line, which leaves these out while the bar shows them.
+// systemButtons are the actions of the System area that go for the marked row, the most important first.
 func (m *Model) systemButtons() []kittui.Hint {
 	if !m.systemButtonsOpen() {
 		return nil

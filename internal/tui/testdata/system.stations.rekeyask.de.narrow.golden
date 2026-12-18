@@ -2,7 +2,6 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
 ────────────────────────────────────────────────────────────────────────────────
-       [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
   ⚠ Den Schlüssel dieses Hosts als Leitstelle auf jedem gekoppelten Host        
     ersetzen?                                                                   
                                                                                 
@@ -21,4 +20,5 @@
   Entferne dann diese Leitstelle auf jedem gekoppelten Host und koppele jeden   
   mit einem neuen Token neu.                                                    
   $ sudo qhost control rekey --confirm --output json                            
-y ja, mit sudo  n/esc/enter abbrechen  k Aktionen                               
+                                                                                
+[ y ja, mit sudo ] [ n/esc/enter abbrechen ] [ k Aktionen ]                     

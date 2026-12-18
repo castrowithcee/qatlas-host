@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
 >  Stacks   Runs   Containers   Proposals  |  Credentials  (Maintenance window)  Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                         [ I instance ] [ n own window ]
   Instance: system                                                                                                      
 ╭─ system ─────────────────────────────────────────────────────────────────────────────────────────────── host window ─╮
 │ days: sun                                                                                                            │
@@ -27,4 +26,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-← previous page  → next page  d follow host  esc back  m menu  R reload  q quit  ? help  k actions                      
+[ n own window ] [ I instance ] [ ← previous page ] [ → next page ] [ d follow host ] [ esc back ] [ m menu ]           
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                                        

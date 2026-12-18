@@ -3,7 +3,6 @@
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
 │ Volume db: mindestens 2.0 GiB                        │
 │ Images (1): 180.0 MiB, Layer, die Images teilen,     │
 │ zählen je Image                                      │
@@ -21,4 +20,5 @@
 │ fehlgeschlagen  10-29 02:00  poll  850ms             │
 │   20261029T020000Z-00000010                          │
 │   compose pull failed: registry unreachable          │
-R Neu laden  q Beenden  ? Hilfe  k Aktionen             
+[ o Log ] [ u update ] [ B zurück auf Stand davor ]     
+[ s Einstellungen entfernen ] [ ? Hilfe ] [ k Aktionen ]

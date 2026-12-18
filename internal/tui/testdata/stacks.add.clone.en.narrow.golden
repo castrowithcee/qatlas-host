@@ -20,5 +20,5 @@
     The folder is created with owner root:root and mode 
     0755.                                               
     The host key is stored and the repository is cloned 
-    into the folder.                                    
-y continue  n/esc/enter cancel  ? help  k actions  19/23
+[ y continue ] [ n/esc/enter cancel ] [ ? help ]        
+[ k actions ]                          ↑/↓ scroll  18/23

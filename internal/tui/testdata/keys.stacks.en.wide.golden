@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                            [ K check all ] [ G check registries ] [ p pause ] [ u update ] [ a deploy ]
       STACK        C╔═ Actions ════════════════════════════════════════════════════════════════════╗FINDINGS            
       ──────────────║ / search…                                                                    ║──────────          
 > [ ] demo-stack   1║                                                                              ║1 warning           
@@ -21,17 +20,17 @@
                     ║   shift+tab  previous field    Moves the focus to the previous part of the   ║                    
                     ║                                screen.                                       ║                    
                     ║   Stack row                                                                  ║                    
+                    ║   a          deploy            Rolls out the stack from its repository right ║                    
+                    ║                                away.                                         ║                    
+                    ║   u          update            Moves the stack to the newest versions its    ║                    
+                    ║                                rules allow.                                  ║                    
+                    ║   p          pause             Stops the stack from being updated until you  ║                    
+                    ║                                lift the pause.                               ║                    
+                    ║   G          check registries  Looks for newer images of the stack at the    ║                    
+                    ║                                registries.                                   ║                    
                     ║   enter      open or confirm   Opens the stack.                              ║                    
                     ║   /          search            Searches the text or list in view.            ║                    
                     ║   space      tick              Ticks or unticks the selected entry.          ║                    
-                    ║   u          update            Moves the stack to the newest versions its    ║                    
-                    ║                                rules allow.                                  ║                    
-                    ║   a          deploy            Rolls out the stack from its repository right ║                    
-                    ║                                away.                                         ║                    
-                    ║   G          check registries  Looks for newer images of the stack at the    ║                    
-                    ║                                registries.                                   ║                    
-                    ║   p          pause             Stops the stack from being updated until you  ║                    
-                    ║                                lift the pause.                               ║                    
                     ║   P          unpause           Lets the stack be updated again.              ║                    
                     ║   y          pin               Keeps the stack on its current version.       ║                    
                     ║   Y          unpin             Lets the stack move to newer versions again.  ║                    
@@ -44,4 +43,5 @@
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-enter details  / search  space tick  n add  Q import  m menu  R reload  q quit  ? help  k actions        ↑/↓ choose  1/6
+[ a deploy ] [ u update ] [ p pause ] [ G check registries ] [ K check all ] [ enter details ] [ / search ]             
+[ space tick ] [ n add ] [ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        ↑/↓ choose  1/6

@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
  (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
-   [ G check registries ] [ ! cancel run ] [ p pause ] [ u update ] [ a deploy ]
       STACK                 CURRENT         AVAILABLE      STATE     FINDINGS   
       ───────────────────────────────────────────────────────────────────────   
 > [ ] a-running-media-srv   1.4.2           1.5.0          running   none       
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-enter details  / search  space tick  R reload  q quit  ? help  k actions        
+[ a deploy ] [ u update ] [ p pause ] [ ! cancel run ] [ G check registries ]   
+[ K check all ] [ enter details ] [ / search ] [ ? help ] [ k actions ]         

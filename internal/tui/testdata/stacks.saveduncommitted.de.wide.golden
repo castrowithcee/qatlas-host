@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                        [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ N Änderungen ] [ u update ] [ a deploy ]
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   lokal                                               Abruf fehlgeschlagen: the workin…
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
 Gespeichert, noch nicht committet. + committet den Ordner.                                                              
-enter Details  / Suchen  space markieren  + committen  n hinzufügen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen
+[ a deploy ] [ u update ] [ N Änderungen ] [ p pause ] [ G Registries prüfen ] [ K Alle prüfen ] [ enter Details ]      
+[ / Suchen ] [ space markieren ] [ + committen ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]               

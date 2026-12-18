@@ -21,4 +21,4 @@
     foreign/compose.yaml, ein Deploy übergäbe /srv/demo-foreign/compose.yml     
     Env-Dateien: Die laufenden Container nutzen /srv/demo-foreign/.env, ein     
     Deploy übergäbe -                                                           
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  19/35
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/35

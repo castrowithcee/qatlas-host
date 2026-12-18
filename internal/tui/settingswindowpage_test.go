@@ -27,7 +27,7 @@ func TestWindowPageHasNoFormAndPointsToTheSchedule(t *testing.T) {
 	}
 }
 
-func TestTheBarOfTheWindowPageActs(t *testing.T) {
+func TestTheActionsOfTheWindowPageAct(t *testing.T) {
 	m := windowPageModel(t, toWindow...)
 	if !strings.Contains(m.render(), "[ n own window ]") {
 		t.Fatalf("no bar on the page:\n%s", m.render())

@@ -1,7 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
-            [ p install a recipe ] [ u install updates ]
 │ Last backup           2026-10-28 03:05:00 ok         │
 │ Open updates          7 (2 security), restart        │
 │ Restart needed        yes                            │
@@ -41,4 +40,5 @@
 │ proposals from a control station.                    │
 │ Next step: Update qhost on that host, then press R.  │
 ╰──────────────────────────────────────────────────────╯
-esc back  s show keys  q quit  ? help  k actions        
+[ u install updates ] [ p install a recipe ]            
+[ x restart a service ] [ ? help ] [ k actions ]        

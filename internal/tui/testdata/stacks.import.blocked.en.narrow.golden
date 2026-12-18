@@ -37,4 +37,4 @@
     ! db mounts the folder /etc/hosts of this host      
     (read-only)                                         
     ! The setting backup.command runs this command: "sh"
-n/esc/enter close  ? help  k actions   ↑/↓ scroll  35/69
+[ n/esc/enter close ] [ ? help ] [ k actions ]     35/69

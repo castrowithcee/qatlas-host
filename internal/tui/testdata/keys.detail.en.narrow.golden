@@ -3,37 +3,36 @@
  (Stacks)Runs Containers Proposals | Credentials +4›    
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-      [ B back to before update ] [ u update ] [ o log ]
   ╔═ Actions ════════════════════════════════════════╗  
   ║ / search…                                        ║  
   ║                                                  ║  
   ║ This screen                                      ║  
-  ║ > u          update                              ║  
-  ║ >            Moves the stack to the newest       ║  
-╭─║ >            versions its rules allow.           ║─╮
-│ ║   G          check registries                    ║ │
-│ ║              Looks for newer images of the stack ║ │
-╰─║              at the registries.                  ║─╯
+  ║ > o          log                                 ║  
+  ║ >            Shows the output of the container,  ║  
+╭─║ >            or of the whole stack.              ║─╮
+│ ║   u          update                              ║ │
+│ ║              Moves the stack to the newest       ║ │
+╰─║              versions its rules allow.           ║─╯
 ╭─║   B          back to before up…                  ║─╮
 │ ║              Returns the stack to the state      ║ │
 ╰─║              before its last update.             ║─╯
-╭─║   e          edit                                ║─╮
+╭─║   s          clear settings                      ║─╮
+│ ║              Removes all settings of the stack   ║ │
+│ ║              after asking.                       ║ │
+│ ║   G          check registries                    ║ │
+│ ║              Looks for newer images of the stack ║ │
+│ ║              at the registries.                  ║ │
+│ ║   e          edit                                ║ │
 │ ║              Edits the selected item.            ║ │
 │ ║   b          backup                              ║ │
 │ ║              Opens the backup settings of the    ║ │
 │ ║              stack.                              ║ │
-│ ║   p          compose                             ║ │
-│ ║              Opens the compose file settings of  ║ │
+╰─║   p          compose                             ║─╯
+╭─║              Opens the compose file settings of  ║─╮
 │ ║              the stack.                          ║ │
 │ ║   H          checks                              ║ │
-│ ║              Opens the checks that decide        ║ │
-│ ║              whether the stack runs well.        ║ │
-╰─║   s          clear settings                      ║─╯
-╭─║              Removes all settings of the stack   ║─╮
-│ ║              after asking.                       ║ │
-│ ║   o          log                                 ║ │
-╰─║              Shows the output of the container,  ║─╯
-╭─║              or of the whole stack.              ║─╮
+╰─║              Opens the checks that decide        ║─╯
+╭─║              whether the stack runs well.        ║─╮
 │ ║   I          files                               ║ │
 │ ║              Opens the files of the stack        ║ │
 ╰─║              folder.                             ║─╯
@@ -44,4 +43,5 @@
 ╰─║                                                  ║─╯
 ╭─║ enter run  / search  esc/k close    ↑ up  ↓ down ║─╮
 │ ╚══════════════════════════════════════════════════╝ │
-G check registries  R reload  q quit  ? help  k actions 
+[ o log ] [ u update ] [ B back to before update ]      
+[ s clear settings ] [ ? help ] [ k actions ]           

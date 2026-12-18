@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Runs(Containers)Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
-                                               [ n adopt ] [ s start ] [ o log ]
 ╔═ Engine system ══════════════════════════════════════════════════════════════╗
 ║       NAME               STATE       IMAGE                  UPTIME  RESTARTS ║
 ║       ────────────────────────────────────────────────────────────────────── ║
@@ -21,4 +20,5 @@
 │       ────────────────────────────────────────────────────────────────────── │
 │       old-shop-web-1  stopped  example.inv…  -       0         -             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-enter details  / search  S stop  R reload  q quit  ? help  k actions            
+[ o log ] [ s start ] [ n adopt ] [ enter details ] [ / search ] [ S stop ]     
+[ ctrl+r restart ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]  

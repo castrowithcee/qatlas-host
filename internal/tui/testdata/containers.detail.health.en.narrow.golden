@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Runs(Containers)Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
-                                         [ S stop ] [ ctrl+r restart ] [ o log ]
   demo-stack-app-1                                                              
                                                                                 
   group                       own stack demo-stack                              
@@ -21,4 +20,5 @@
 │   line 2                                                                     │
 │   line 3                                                                     │
 │   line 4                                                                     │
-esc back  s start  a stack detail  m menu  R reload  q quit  ? help  k actions  
+[ o log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ]                
+[ a stack detail ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]  

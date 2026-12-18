@@ -1,7 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ o way ] [ g group ] [ z withdraw ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -41,4 +40,5 @@
 │ Host key fingerprint                                                                                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-? help  k actions                                                                                                  39/55
+╭─ Backup keys ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+[ ? help ] [ k actions ]                                                                                           40/55

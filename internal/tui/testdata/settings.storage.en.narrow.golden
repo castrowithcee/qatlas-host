@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network Deployment[Platform]  
   General Schedule Host channels(Storage)Areas Profiles 
 ────────────────────────────────────────────────────────
-                                          [ u clean up ]
   SERVICE        NAME                 SIZE  RETENTION   
   ──────────────────────────────────────────────────────
 > Host           Usage history     3.0 MiB  raw 24h, mi…
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-esc back  m menu  R reload  q quit  ? help  k actions   
+[ u clean up ] [ esc back ] [ m menu ] [ R reload ]     
+[ q quit ] [ ? help ] [ k actions ]      ↑/↓ choose  1/4

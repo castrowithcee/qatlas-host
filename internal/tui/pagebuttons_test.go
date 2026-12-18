@@ -6,23 +6,20 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-func TestTheFileBrowserShowsItsActionsInTheBarAndAClickRunsThem(t *testing.T) {
+func TestTheFileBrowserShowsItsActionsInTheFooterAndAClickRunsThem(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	fakeHostFolders(m, 42)
 	toFolderPage(t, m)
 	m.mouseOn = true
 	screen := m.render()
 	if !strings.Contains(screen, "[ n new ]") || !strings.Contains(screen, "[ e edit ]") {
-		t.Fatalf("the bar does not show the actions of the browser\n%s", screen)
+		t.Fatalf("the footer does not show the actions of the browser\n%s", screen)
 	}
 	if strings.Contains(screen, "esc up") {
 		t.Fatalf("the browser still draws a button below its list\n%s", screen)
-	}
-	lines := strings.Split(screen, "\n")
-	if strings.Contains(strings.Join(lines[len(lines)-3:], "\n"), "n new") {
-		t.Fatalf("the footer repeats an action of the bar\n%s", screen)
 	}
 	if formOpen(m) {
 		t.Fatal("a form is open before the click")
@@ -33,7 +30,7 @@ func TestTheFileBrowserShowsItsActionsInTheBarAndAClickRunsThem(t *testing.T) {
 	}
 }
 
-// buttonNames reads the actions of the bar of the frame in the order of their weight.
+// buttonNames reads the actions of the footer of the frame in the order of their weight.
 func buttonNames(m *Model) []string {
 	var out []string
 	for _, a := range m.pageButtons() {
@@ -42,7 +39,7 @@ func buttonNames(m *Model) []string {
 	return out
 }
 
-func TestTheContainerBarShowsOnlyWhatTheMarkedContainerAllows(t *testing.T) {
+func TestTheContainerActionsShowOnlyWhatTheMarkedContainerAllows(t *testing.T) {
 	for _, tt := range []struct {
 		name, container string
 		detail          bool
@@ -60,34 +57,33 @@ func TestTheContainerBarShowsOnlyWhatTheMarkedContainerAllows(t *testing.T) {
 				send(m, "enter")
 			}
 			if got := buttonNames(m); !slices.Equal(got, tt.want) {
-				t.Fatalf("bar = %v, want %v", got, tt.want)
+				t.Fatalf("actions = %v, want %v", got, tt.want)
 			}
 		})
 	}
 }
 
-func TestTheContainerBarOffersOnlyAdoptOnAForeignGroupRow(t *testing.T) {
+func TestTheContainerActionsOfferOnlyAdoptOnAForeignGroupRow(t *testing.T) {
 	m := ctModel(t, containersBackend())
 	send(m, "home", "left")
 	if got := buttonNames(m); !slices.Equal(got, []string{"new"}) {
-		t.Fatalf("bar = %v", got)
+		t.Fatalf("actions = %v", got)
 	}
 }
 
-func TestAClickOnAContainerBarButtonActsLikeItsKeyAndTheFooterDoesNotRepeatIt(t *testing.T) {
+func TestAClickOnAContainerButtonActsLikeItsKey(t *testing.T) {
 	b := containersBackend()
 	m := ctModel(t, b)
 	m.mouseOn = true
 	selectContainer(t, m, "demo-stack-app-1")
 	screen := m.render()
+	if !strings.Contains(footerText(m), "[ o log ]") || strings.Count(screen, "ctrl+r restart") != 1 {
+		t.Fatalf("the actions do not stand once, in the footer\n%s", screen)
+	}
 	for _, want := range []string{"[ o log ]", "[ ctrl+r restart ]", "[ S stop ]"} {
 		if !strings.Contains(screen, want) {
-			t.Fatalf("the bar misses %q\n%s", want, screen)
+			t.Fatalf("the footer misses %q\n%s", want, screen)
 		}
-	}
-	lines := strings.Split(screen, "\n")
-	if foot := strings.Join(lines[len(lines)-3:], "\n"); strings.Contains(foot, "stop") || strings.Contains(foot, "restart") {
-		t.Fatalf("the footer repeats an action of the bar\n%s", screen)
 	}
 	clickOn(t, m, "[ S stop ]")
 	if m.modal == nil || m.modal.kind != modalAsk {
@@ -95,15 +91,47 @@ func TestAClickOnAContainerBarButtonActsLikeItsKeyAndTheFooterDoesNotRepeatIt(t 
 	}
 }
 
-func TestTheContainerBarCutsFromTheLeftOnANarrowScreen(t *testing.T) {
+func TestTheContainerFooterKeepsTheFirstOnANarrowScreen(t *testing.T) {
 	m := newTestModel(t, i18n.English, containersBackend(), 40, 24)
 	m.euid = func() int { return 0 }
 	send(m, "go:containers")
 	selectContainer(t, m, "legacy-blog-web-1")
 	m.mouseOn = true
 	screen := m.render()
-	// The one-line footer has no room for the cut action; the action overview lists it.
-	if !strings.Contains(screen, "[ o log ]") || strings.Contains(screen, "[ n adopt ]") || !strings.HasSuffix(strings.TrimSpace(footerLine(m)), "k actions") {
-		t.Fatalf("a narrow bar does not cut from the left and keep the keys hint\n%s", screen)
+	if !strings.Contains(screen, "[ o log ]") || strings.Contains(screen, "[ n adopt ]") || !strings.Contains(screen, "[ k actions ]") {
+		t.Fatalf("a narrow footer does not keep the most important action and the action overview\n%s", screen)
+	}
+	send(m, "k", "/", "a", "d", "o", "p", "t")
+	contains(t, m, "adopt")
+}
+
+// No screen has an action bar above its content: every main action stands in the footer or, where the room runs
+// short, in the action overview, and the first one is the only primary button.
+func TestEveryMainActionIsInTheFooterOrTheActionOverview(t *testing.T) {
+	for _, st := range commandStates() {
+		m := commandModel(t, i18n.English, st)
+		m.width, m.height = narrowWidth, 30
+		spec := m.frameSpec()
+		if len(spec.Bar) != 0 {
+			t.Errorf("%s: an action bar: %+v", st.name, spec.Bar)
+		}
+		screen, _ := m.overviewLists(m.pageKeys())
+		foot := footerText(m)
+		buttons := m.pageButtons()
+		for i, b := range buttons {
+			key, _ := m.pageKeys().KeyLabel(b.Action)
+			shown := strings.Contains(foot, "[ "+key+" "+m.text.Lookup(b.Label)+" ]")
+			listed := slices.ContainsFunc(screen, func(r kittui.ActionOverviewRow) bool { return r.Action == b.Action })
+			if !shown && !listed {
+				t.Errorf("%s: %s is neither in the footer nor in the action overview\n%s", st.name, b.Action, foot)
+			}
+			h := spec.Footer[i]
+			if h.Action != b.Action || (h.Button == kittui.ButtonPrimary) != (i == 0 && b.Button == kittui.ButtonNormal) {
+				t.Errorf("%s: footer entry %d is %+v, want %s", st.name, i, h, b.Action)
+			}
+		}
+		if !strings.Contains(foot, "actions ]") {
+			t.Errorf("%s: the footer lost the action overview\n%s", st.name, foot)
+		}
 	}
 }

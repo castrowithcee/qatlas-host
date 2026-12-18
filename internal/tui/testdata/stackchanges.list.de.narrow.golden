@@ -3,7 +3,6 @@
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   Nicht committete Änderungen in /srv/stacks-example    
-  [ Unterschied ]  [ verwerfen ]  [ committen ]         
                                                         
   DATEI                    ART       STACK              
   ─────────────────────────────────────────────         
@@ -21,4 +20,5 @@
   der Daten enthält, gehören dem Host und sind nie Teil 
   davon. Neue Dateien in einem schreibgeschützt         
   eingebundenen Konfigurationsordner gehören dazu.      
-enter Unterschied  / Suchen  ? Hilfe  k Aktionen        
+[ + committen ] [ d verwerfen ] [ enter Unterschied ]   
+[ / Suchen ] [ esc Zurück ] [ ? Hilfe ] [ k Aktionen ]  

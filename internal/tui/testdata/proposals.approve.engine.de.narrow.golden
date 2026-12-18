@@ -20,5 +20,5 @@
     Engine: rootless:alice                                                      
     Container des Ordners laufen in der Engine system, nicht in rootless:alice. 
     Ein Deploy würde in rootless:alice eine zweite Gruppe starten und die       
-    anderen weiterlaufen lassen; nichts verschiebt sie.                         
-y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Aktionen  19/54
+[ y ja, ausführen ] [ w mit Remote ] [ n/esc/enter abbrechen ] [ ? Hilfe ]      
+[ k Aktionen ]                                               ↑/↓ Scrollen  18/54

@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
-    amd64.                                              
     The stack stood still while it was exported.        
     SHA-256 of the file:                                
     abababababababababababababababababababababababababab
@@ -57,4 +56,5 @@
       Detail: permission denied                         
     Port 9090 of web: stays closed                      
       The firewall of the old host did not have it open.
-y yes, do it  n/esc/enter cancel  ? help  k actions     
+[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ]      
+[ k actions ]                          ↑/↓ scroll  69/69

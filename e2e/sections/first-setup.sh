@@ -165,7 +165,7 @@ scenario_tui_setup() {
 
 	step 'Deployment > Credentials: a registry credential is set after a question'
 	tui_area deployment/creds
-	tui_wait 'd remove' 10
+	tui_wait_action 'd remove' 10
 	tui_send n
 	tui_wait 'Set a credential' 10
 	tui_send Tab
@@ -224,7 +224,7 @@ scenario_tui_setup() {
 	step 'Deployment > Notifications: a webhook channel is added and its test message is sent'
 	own_channels
 	tui_area deployment/notify
-	tui_wait 's send test' 10
+	tui_wait_action 's send test' 10
 	tui_send n
 	tui_wait 'Add a notification channel' 10
 	tui_type tui-hook

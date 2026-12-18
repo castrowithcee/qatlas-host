@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network Deployment[Platform]  
   General Schedule Host channels(Storage)Areas Profiles 
 ────────────────────────────────────────────────────────
-                                          [ u clean up ]
   SERVICE        NAME                 SIZE  RETENTION   
   ──────────────────────────────────────────────────────
 > ╔═ Clean up stored data ═══════════════════════════╗i…
@@ -21,4 +20,5 @@
   ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
-? help  k actions                                    1/4
+                                                        
+[ ? help ] [ k actions ]                             1/4

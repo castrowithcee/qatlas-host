@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network Deployment[Platform]  
   General Schedule(Host channels)Storage Areas Profiles 
 ────────────────────────────────────────────────────────
-       [ d remove ] [ s send test ] [ e edit ] [ n add ]
     Vault: open. It encrypts the credentials of the host
     and opens by itself after a restart.                
   NAME       TYPE     EVENTS  REPORT  TARGET            
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-$ vault  esc back  R reload  q quit  ? help  k actions  
+[ n add ] [ e edit ] [ s send test ] [ d remove ]       
+[ $ vault ] [ esc back ] [ ? help ] [ k actions ]       
