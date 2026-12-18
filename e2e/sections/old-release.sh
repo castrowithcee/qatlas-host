@@ -27,7 +27,7 @@
 # transition, the terminal interface answers, window set succeeds, and stack check reports the default backup of old-demo, which has no backup section but a data folder.
 # stack backup then saves old-demo as before the updates, and no list of backup targets exists.
 # The service of a weekly backup check of v0.12.0-rc.1, written as a file, keeps to the snapshots of its own host after
-# that update (transition backup-own-host).
+# that update (transition backup-own-host), and the service of the backup reads its credentials in one command.
 # The unit qhost-heavy-turn@.service of the sources is installed by that update, which no earlier self-update
 # knows, and runs as qhost.
 # A channel added by $old_release for the event failed has the events not-ready and ready after the update
@@ -499,7 +499,7 @@ $hook_signing_value
 	ro_check=/etc/systemd/system/qhost-backup-check.service
 	docker exec "$host" sh -ec "printf '%s\n' '{\"format\":1,\"targets\":{\"old\":{\"kind\":\"local\",\"path\":\"/srv/e2e-old-backup\"}}}' >/etc/qhost/backup.json
 		printf '%s\n' '{\"format\":1,\"target\":\"old\",\"keep\":{\"daily\":7,\"weekly\":4,\"monthly\":12}}' >/etc/qhost/backup-regular.json
-		printf '%s\n' '[Service]' 'Type=oneshot' 'ExecStart=/bin/true runtime.db' >/etc/systemd/system/qhost-backup.service
+		printf '%s\n' '[Service]' 'Type=oneshot' 'ExecStart=/bin/true runtime.db' 'ExecStart=/bin/true' >/etc/systemd/system/qhost-backup.service
 		printf '%s\n' '[Service]' 'Type=oneshot' 'ExecStart=/bin/true snapshots --tag qhost --latest 1' >$ro_check" || fail 'cannot write the old regular backup'
 	release_publish "$or_new"
 	since=$(docker exec "$host" date +%s)
@@ -522,6 +522,7 @@ $hook_signing_value
 	printf '%s\n%s\n' "$out" "$(or_journal "$since")" | grep -q 'transition backup-own-host: applied' ||
 		fail "neither the update nor the journal shows the transition backup-own-host: $out $(or_journal "$since")"
 	docker exec "$host" grep -qF -- '--host "$$h" --latest 1' "$ro_check" || fail "the weekly check does not keep to this host: $(docker exec "$host" cat "$ro_check")"
+	[ "$(docker exec "$host" grep -c '^ExecStart=' /etc/systemd/system/qhost-backup.service)" = 1 ] || fail 'the renewed backup reads the credentials of its target in more than one command'
 	docker exec "$host" sh -ec "rm -f $ro_unit.service $ro_unit.timer $ro_check /etc/systemd/system/qhost-backup.service /etc/qhost/backup.json /etc/qhost/backup-regular.json
 		systemctl daemon-reload" || fail 'cannot remove the old order and the old regular backup'
 	or_moved

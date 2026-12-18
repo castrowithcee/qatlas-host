@@ -58,7 +58,7 @@ func TestBackupEnableWithABorgTargetWritesUnitsThatRunBorg(t *testing.T) {
 		strings.Contains(service, "restic") {
 		t.Errorf("service:\n%s", service)
 	}
-	if !strings.Contains(check, " borg --bypass-lock check\n") || strings.Contains(check, "restic") {
+	if !strings.Contains(check, " borg --bypass-lock check ") || strings.Contains(check, "restic") {
 		t.Errorf("check:\n%s", check)
 	}
 }

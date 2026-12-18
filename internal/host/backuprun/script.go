@@ -57,6 +57,26 @@ func (l layout) captureScript() string {
 		`if [ "$rc" -ne 0 ]; then echo "$0" > ` + r + `/failed; fi; exit "$rc"`
 }
 
+// chainScript runs the commands of chain one after the other and ends with the code of the first that fails. step
+// turns the words of one command, the first $1 after the count, into its own arguments.
+const chainScript = `step() { n=$1; shift; c=$#; for w do [ "$n" -gt 0 ] || break; n=$((n-1)); set -- "$@" "$w"; done; shift "$c"; "$@"; }; ` +
+	`while [ "$#" -gt 0 ]; do step "$@" || exit "$?"; shift "$(($1+1))"; done`
+
+// chain is the one command that runs the commands in their order up to the first that fails. The steps that read the
+// credentials of the target need it: systemd 252 of RHEL 9 takes the credentials of a unit with a mount namespace of
+// its own away after the first ExecStart=.
+func chain(commands ...[]string) []string {
+	out := []string{"/bin/sh", "-c", chainScript, "steps"}
+	for _, c := range commands {
+		out = append(append(out, strconv.Itoa(len(c))), c...)
+	}
+	return out
+}
+
+// KeepsCredentials reports whether the content of a service unit reads the credentials of the target in one command
+// only (chain); a unit an earlier release wrote does not.
+func KeepsCredentials(unit string) bool { return strings.Count(unit, "\nExecStart=") == 1 }
+
 // includeScript prints the paths of its arguments that exist, with the wildcards of each expanded, so restic reads
 // them verbatim; for borg each line is the root of a pattern file (R <path>). The arguments hold no space
 // (CheckPath), so the unquoted expansion only expands wildcards.
