@@ -38,8 +38,8 @@ sm_api=api.move.routes.test
 # The source of the second host that exists before the import, with the stack $sm_other.
 sm_target=/srv/e2e-move-target
 sm_other=move-other
-# The repository at the git server that source gets as its remote; it has no commit before.
-sm_repo=stacks7
+# The repository at the git server that source gets as its remote; the section makes and removes it.
+sm_repo=stacks-move
 
 # sm_sql runs the SQL statement $1 in the database of the stack on $host and prints the plain result.
 sm_sql() {
@@ -346,6 +346,8 @@ sm_remote_is() {
 sm_into_remote() {
 	step 'the source gets a remote over SSH, and an import while the remote cannot be reached changes nothing and names the way out'
 	sm_remove
+	docker exec "$prefix-git" su git -s /bin/sh -c "rm -rf /srv/git/$sm_repo.git && git init -q --bare --initial-branch=main /srv/git/$sm_repo.git" ||
+		fail "cannot create the repository $sm_repo"
 	register_folder_key "$sm_target"
 	sm_url=git@git.$domain:$sm_repo.git
 	out=$(qd --output json source remote "$sm_target" "$sm_url" --fingerprint "$(git_ed25519_fingerprint)" --yes) || fail "source remote failed: $out"
@@ -353,6 +355,7 @@ sm_into_remote() {
 	out=$(sm_import "$sm_passphrase" --into "$sm_target" --plan) || fail "stack import --into --plan failed: $(sm_err)"
 	printf '%s' "$out" | jq -e --arg d "$sm_target" --arg u "$sm_url" '.into.path == $d and .into.remote and .into.url == $u and .can_import' >/dev/null || fail "unexpected preview: $out"
 	sm_base=$(sm_git rev-parse HEAD)
+	sm_runs=$(sm_other_state)
 	docker network disconnect "$net" "$prefix-git" || fail 'cannot take the git server away'
 	if out=$(sm_import "$sm_passphrase" --into "$sm_target" --confirm --yes); then fail "an import into a source without its remote succeeded: $out"; fi
 	docker network connect --alias "git.$domain" "$net" "$prefix-git" || fail 'cannot bring the git server back'
@@ -361,6 +364,7 @@ sm_into_remote() {
 	[ -z "$(sm_git status --porcelain --untracked-files=all)" ] || fail "the source is not clean: $(sm_git status --porcelain)"
 	out=$(sm_objects)
 	[ -z "$out" ] || fail "the engine of the second host has parts of $sm_stack after the refused import: $out"
+	[ "$(sm_other_state)" = "$sm_runs" ] || fail "the other stack did not run on: $sm_runs, now $(sm_other_state)"
 	out=$(qd repo fetch --dir "$sm_target") || fail "repo fetch does not reach the remote again: $out"
 
 	step 'an import whose first run fails pushes its commit and the revert'
@@ -370,6 +374,7 @@ sm_into_remote() {
 	step 'with the network the one commit of the import reaches the remote'
 	sm_into_works
 	sm_remote_is 'the import'
+	docker exec "$prefix-git" rm -rf "/srv/git/$sm_repo.git" || fail "cannot remove the repository $sm_repo"
 }
 
 scenario_stack_move() {

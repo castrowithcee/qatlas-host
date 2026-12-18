@@ -40,7 +40,5 @@ empty_repo stacks4
 empty_repo stacks5
 # A repository without a commit for the folder that gets its remote in the terminal interface.
 empty_repo stacks6
-# A repository without a commit for the source of the second host that imports a moved stack.
-empty_repo stacks7
 
 exec /usr/sbin/sshd -D -e
