@@ -1,7 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                     [ s Schlüssel zeigen ] [ g Gruppe ]
+                                                                           [ s Schlüssel zeigen ] [ o Weg ] [ g Gruppe ]
   web.example.org                                                                                                       
                                                                                                                         
 ╭─ Zustand ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -31,6 +31,8 @@
 ╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse                                 web.example.org                                                              │
 │ Port                                    22                                                                           │
+│ Über qrelay                             -                                                                            │
+│ Zuletzt genutzter Weg                   -                                                                            │
 │ Typ des Host-Keys                       ssh-ed25519                                                                  │
 │ Kennung dieser Leitstelle auf dem Host  office                                                                       │
 │ Rolle                                   lesen                                                                        │
@@ -41,4 +43,6 @@
 │                                                                                                                      │
 │ Schlüsseltausch  offen                                                                                               │
 │ Dieser Host nimmt noch nur einen älteren Schlüssel dieser Leitstelle an. Er wird beim nächsten Kontakt nachgezogen,  │
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  39/50
+│ solange der Zweckbereich Leitstelle an ist, oder beim nächsten Tausch des Schlüssels unter Host > Leitstellen.       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  43/52

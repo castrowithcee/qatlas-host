@@ -63,9 +63,8 @@ func (m *Model) openStationInvite() tea.Cmd {
 }
 
 func (m *Model) openStationPair() tea.Cmd {
-	f := m.newSettingsForm(formStationPair, textTitleStationPair, []kittui.FormField{
-		maskedField("token", textFieldStationToken, textHintStationToken),
-	})
+	f := m.newSettingsForm(formStationPair, textTitleStationPair,
+		append([]kittui.FormField{maskedField("token", textFieldStationToken, textHintStationToken)}, relayFields(nil)...))
 	if f != nil {
 		f.form.SetLead(textLeadStationPair)
 	}
@@ -86,6 +85,9 @@ func (m *Model) stationIDTaken(id string) bool {
 func (m *Model) submitStationForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	if f.kind == formCtlGroup || f.kind == formCtlGroupRename {
 		return m.submitGroupForm(f, v)
+	}
+	if f.kind == formCtlRoute {
+		return m.submitRouteForm(f, v)
 	}
 	if f.kind >= formCtlUpdates {
 		return m.submitCtlForm(f, v)
@@ -145,22 +147,33 @@ func (m *Model) submitStationInvite(f *settingsForm, v map[kittui.FieldID]kittui
 func (m *Model) submitStationPair(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	text := strings.TrimSpace(v["token"].Text)
 	tok, err := pairtoken.Decode(text)
+	flags, relay, only, ps := m.relayFlags(v)
 	switch {
 	case err != nil:
-		f.problems(m.bad("token", textProblemStationToken))
-		return nil
+		ps = append(ps, m.bad("token", textProblemStationToken))
 	case tok.Expired(m.now()):
-		f.problems(m.bad("token", textProblemStationEnded))
+		ps = append(ps, m.bad("token", textProblemStationEnded))
+	}
+	if len(ps) > 0 {
+		f.problems(ps...)
 		return nil
 	}
 	m.dropForm()
 	t := m.text
-	args := []string{"control", "redeem", "--stdin", "--output", "json"}
+	args := append([]string{"control", "redeem", "--stdin", "--output", "json"}, flags...)
 	secret := []byte(text + "\n")
 	lead := dialogLines([]string{t.Lookup(textStationPairHost, kittui.Escape(tok.HostKeyType), kittui.Escape(tok.HostKeyFingerprint)),
 		t.Lookup(textStationPairEnds, tok.Expires.UTC().Format("2006-01-02 15:04:05"))})
+	question := t.Lookup(textAskStationPair, kittui.Escape(tok.Address), tok.Port, kittui.Escape(tok.ID))
+	if relay != nil {
+		way := kittui.Escape(relay.Person + "/" + relay.Machine + "/" + relay.Service)
+		lead = append(lead, dialogLines([]string{t.Lookup(textStationPairRelayNote, way)})...)
+		if only {
+			question = t.Lookup(textAskStationPairRelay, kittui.Escape(relay.Machine), kittui.Escape(tok.ID))
+		}
+	}
 	m.askSudo(sudoAsk{title: textTitleHostChange, lead: lead, args: args, drop: func() { zeroAll(secret) },
-		question:    t.Lookup(textAskStationPair, kittui.Escape(tok.Address), tok.Port, kittui.Escape(tok.ID)),
+		question:    question,
 		consequence: t.Lookup(textWhatStationPair),
 		run: func() tea.Cmd {
 			return m.runStationCommand(HostRequest{Args: args, Secret: secret}, textStationPairFailed, m.stationPaired)
@@ -228,8 +241,9 @@ func (m *Model) stationPaired(out []byte) bool {
 		KeyType     string `json:"host_key_type"`
 		Fingerprint string `json:"host_key_fingerprint"`
 		KeepsKeys   bool   `json:"keeps_backup_keys"`
+		Name        string `json:"name"`
 	}
-	if !(sudoRun{out: out}).decode(&v) || v.Address == "" || v.ID == "" {
+	if !(sudoRun{out: out}).decode(&v) || (v.Address == "" && v.Name == "") || v.ID == "" {
 		return false
 	}
 	t := m.text
@@ -237,7 +251,11 @@ func (m *Model) stationPaired(out []byte) bool {
 	if v.KeepsKeys {
 		kept = textStationPairedKeep
 	}
-	m.hostNotice(t.Lookup(textStationPaired, kittui.Escape(v.Address), v.Port), dialogLines([]string{
+	paired := t.Lookup(textStationPaired, kittui.Escape(v.Address), v.Port)
+	if v.Address == "" {
+		paired = t.Lookup(textStationPairedRelay, kittui.Escape(v.Name))
+	}
+	m.hostNotice(paired, dialogLines([]string{
 		t.Lookup(textStationPairedAs, kittui.Escape(v.ID), kittui.Escape(v.Role)),
 		t.Lookup(textStationPairedKey, kittui.Escape(v.KeyType), kittui.Escape(v.Fingerprint)),
 		t.Lookup(kept), t.Lookup(textStationPairedNote)}))

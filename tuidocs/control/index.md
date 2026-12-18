@@ -24,6 +24,7 @@ If the key is lost or may be in other hands, replacing it does not help: whoever
 - {reload} asks the hosts now and waits for their answers. The list stays usable meanwhile. In the view of a host it reads the proposals again as well.
 - {search} filters the list by host and by group name, {back} closes the view or clears the filter.
 - {ctlgroup} puts the host into a group. With groups the list stands in sections, see Groups.
+- {ctlroute} sets how this host reaches the host: directly, over qrelay or both. The column Way shows the one used last, see Way to the host.
 
 The view of a host also has a panel Backup keys. If the host was paired with the backup keys kept, the panel lists each backup target of the host with "kept since" and the time, or "open" while the host has not yet encrypted that key for this station. For an open key, run `sudo qhost backup target keep-keys` on that host, or choose "keep keys" under Backups, targets. "Not kept" means the pairing was made without it, and "older version" that the host is too old to offer it. A pairing made before this version keeps nothing: remove it and invite this station again.
 

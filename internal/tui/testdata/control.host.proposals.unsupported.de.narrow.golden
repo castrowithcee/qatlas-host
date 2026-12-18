@@ -2,8 +2,6 @@
   ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
 ────────────────────────────────────────────────────────
       [ p Rezept installieren ] [ u Updates einspielen ]
-│ Letztes Backup           2026-10-28 03:05:00 ok      │
-│ Offene Updates           7 (2 Sicherheit), Neustart  │
 │ Neustart nötig           ja                          │
 │ Paketliste aktualisiert  2026-10-28 06:00:00         │
 ╰──────────────────────────────────────────────────────╯
@@ -17,6 +15,8 @@
 ╭─ Kopplung ───────────────────────────────────────────╮
 │ Adresse                                 web.example… │
 │ Port                                    22           │
+│ Über qrelay                             -            │
+│ Zuletzt genutzter Weg                   -            │
 │ Typ des Host-Keys                       ssh-ed25519  │
 │ Kennung dieser Leitstelle auf dem Host  office       │
 │ Rolle                                   anfragen     │

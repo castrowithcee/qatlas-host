@@ -1,15 +1,15 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                             [ g group ]
+                                                                                                   [ o way ] [ g group ]
   Key swap open: a host still accepts only an older key of this control station. It is moved at its next contact while  
   the purpose area control is on, or by the next replacement of the key under Host > Control stations.                  
                                                                                                                         
-  HOST                 STATE                          KEY SWAP  VERSION   CPU  MEMORY  DISK /  CHECKED                  
-  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────      
-> web.example.org      reachable                      open      v1.4.0   12 %    25 %    40 %  2026-10-28 09:30:00      
-  db.example.org:2222  unreachable: host key changed  -         -           -       -       -  2026-10-28 09:30:00      
-  new.example.org      not checked yet                -         -           -       -       -  never                    
+  HOST                 STATE                          KEY SWAP  VERSION   CPU  MEMORY  DISK /  CHECKED              WAY 
+  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+> web.example.org      reachable                      open      v1.4.0   12 %    25 %    40 %  2026-10-28 09:30:00  -   
+  db.example.org:2222  unreachable: host key changed  -         -           -       -       -  2026-10-28 09:30:00  -   
+  new.example.org      not checked yet                -         -           -       -       -  never                -   
                                                                                                                         
                                                                                                                         
                                                                                                                         

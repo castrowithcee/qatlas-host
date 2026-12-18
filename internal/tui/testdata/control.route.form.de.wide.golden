@@ -1,0 +1,34 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Weg zum Host                                                                                                          
+                                                                                                                        
+Wie diese Leitstelle den Host erreicht: direkt unter seiner Adresse, über qrelay oder beides. Bei beidem wird zuerst der
+direkte Weg versucht und qrelay, wenn keine Verbindung zustande kommt. Der Host-Schlüssel wird auf jedem Weg geprüft,   
+und ein falscher führt nie zum anderen Weg. Es wird nichts an den Host gesendet.                                        
+                                                                                                                        
+                    ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Änderung          ║ Wege setzen                                                                                    ▾ ║
+                    ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
+                    Die unten genannten Wege setzen oder den Weg über qrelay entfernen.                                 
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Person in qrelay  │ bob                                                                                              │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Rechner in qrelay │ web                                                                                              │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Dienst in qrelay  │ ssh                                                                                              │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Nur über qrelay   │ nein                                                                                           ▾ │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Direkte Adresse   │ web.example.org                                                                                  │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen         tab Nächstes Feld  shift+tab Voriges Feld  1/4
