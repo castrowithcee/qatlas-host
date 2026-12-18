@@ -2,8 +2,6 @@
   ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
 ────────────────────────────────────────────────────────
       [ p Rezept installieren ] [ u Updates einspielen ]
-╭─ Dateisysteme ───────────────────────────────────────╮
-│ /  40.0 GiB / 100.0 GiB  40 %                        │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Alarme: Speicher voll, letzte 24 h ─────────────────╮
 │ 2026-10-28 03:40:00  worker                          │
@@ -12,6 +10,8 @@
 ╭─ Kopplung ───────────────────────────────────────────╮
 │ Adresse                                 web.example… │
 │ Port                                    22           │
+│ Über qrelay                             -            │
+│ Zuletzt genutzter Weg                   -            │
 │ Typ des Host-Keys                       ssh-ed25519  │
 │ Kennung dieser Leitstelle auf dem Host  office       │
 │ Rolle                                   anfragen     │

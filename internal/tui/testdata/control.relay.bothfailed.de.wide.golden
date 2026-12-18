@@ -1,0 +1,44 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                           [ s Schlüssel zeigen ] [ o Weg ] [ g Gruppe ]
+  db.example.org:2222                                                                                                   
+                                                                                                                        
+╭─ Zustand ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Zustand            nicht erreichbar                                                                                  │
+│ Zuletzt abgefragt  2026-10-28 09:30:00                                                                               │
+│                                                                                                                      │
+│ Beide Wege sind gescheitert: Es gibt keine direkte Verbindung, und qrelay lässt diese Leitstelle nicht verbinden:    │
+│ Ihr Benutzer hat nicht das Recht oder nicht den Zugang zum Client von qrelay. qrelay meldete: no right assigned to   │
+│ this user                                                                                                            │
+│                                                                                                                      │
+│ Nächster Schritt: Der Host-Dienst verbindet als Benutzer qhost: Nimm ihn mit 'sudo usermod -aG qrelay-users qhost'   │
+│ in die Gruppe qrelay-users auf, ordne das Recht mit 'sudo qrelay right assign' zu, führe 'sudo systemctl restart     │
+│ qhost' aus, dann drücke R.                                                                                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Messwerte ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Version         -                                                                                                    │
+│ CPU             -                                                                                                    │
+│ Alarme          nicht verfügbar                                                                                      │
+│ Letztes Backup  nicht verfügbar                                                                                      │
+│ Offene Updates  nicht verfügbar                                                                                      │
+│                                                                                                                      │
+│ Der Host hat noch nicht geantwortet, darum gibt es keine Messwerte.                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Adresse                                 db.example.org                                                               │
+│ Port                                    2222                                                                         │
+│ Über qrelay                             bob/db/ssh                                                                   │
+│ Zuletzt genutzter Weg                   -                                                                            │
+│ Typ des Host-Keys                       ssh-ed25519                                                                  │
+│ Kennung dieser Leitstelle auf dem Host  office                                                                       │
+│ Rolle                                   lesen                                                                        │
+│ Gekoppelt seit                          2026-10-20 08:00:00                                                          │
+│ Gruppe                                  -                                                                            │
+│ Fingerabdruck des Host-Keys                                                                                          │
+│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Backup-Schlüssel ───────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Der Host hat nicht geantwortet, darum sind seine Ziele hier nicht bekannt. Was diese Leitstelle schon verwahrt,      │
+│ bleibt: Schlüssel zeigen listet es auf, auch wenn der Host verloren ist.                                             │
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  39/45

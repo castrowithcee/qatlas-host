@@ -35,9 +35,11 @@ type HostsResult struct {
 // is on. The readings are available only when the host
 // answered them.
 type HostEntry struct {
-	Name        string    `json:"name"`
+	Name string `json:"name"`
+	// Address and Port are the direct way, empty for a host that is reached over qrelay only. Relay is the way over qrelay.
 	Address     string    `json:"address"`
 	Port        int       `json:"port"`
+	Relay       *Relay    `json:"relay,omitempty"`
 	KeyType     string    `json:"host_key_type"`
 	Fingerprint string    `json:"host_key_fingerprint"`
 	StationID   string    `json:"station_id"`
@@ -47,9 +49,14 @@ type HostEntry struct {
 	// Group orders the hosts of this station and grants nothing; empty means none. It never leaves this host.
 	Group string `json:"group,omitempty"`
 
-	State     string     `json:"state"`
-	Reason    string     `json:"reason,omitempty"`
-	CheckedAt *time.Time `json:"checked_at,omitempty"`
+	// Route is the way the latest query that came through took: RouteDirect or RouteRelay, empty before the first one.
+	Route string `json:"route,omitempty"`
+
+	State  string `json:"state"`
+	Reason string `json:"reason,omitempty"`
+	// ReasonDetail is what qrelay said, cleaned, when Reason is one of the CodeRelay constants.
+	ReasonDetail string     `json:"reason_detail,omitempty"`
+	CheckedAt    *time.Time `json:"checked_at,omitempty"`
 
 	// DisplayName is the display name the host gave itself, empty when it has none. It is content of another host.
 	DisplayName string `json:"display_name,omitempty"`

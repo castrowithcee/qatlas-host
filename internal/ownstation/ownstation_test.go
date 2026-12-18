@@ -82,7 +82,7 @@ func redeemWith(t *testing.T, s *Station, token string) (control.RedeemResult, e
 	t.Helper()
 	tok, err := station.ReadToken(token)
 	ok(t, err)
-	return core(t, s).Redeem(t.Context(), tok)
+	return core(t, s).Redeem(t.Context(), tok, control.RedeemArgs{})
 }
 
 func hosts(t *testing.T, s *Station, refresh bool) []control.HostEntry {

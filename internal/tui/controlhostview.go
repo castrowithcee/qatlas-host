@@ -2,6 +2,7 @@ package tui
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -70,6 +71,15 @@ func (m *Model) controlStateLines(h control.HostEntry, w int) []string {
 	reason := t.Lookup(why)
 	if why == textCtlWhyOther {
 		reason = t.Lookup(why, kittui.Escape(h.Reason))
+	}
+	if slices.Contains(relayReasons, h.Reason) {
+		// With an address both ways failed. What qrelay said is text of another program, shown as text only.
+		if h.Address != "" {
+			reason = t.Lookup(textCtlWhyBoth) + " " + strings.ToLower(reason[:1]) + reason[1:]
+		}
+		if h.ReasonDetail != "" {
+			reason += " " + t.Lookup(textCtlRelaySaid, kittui.Escape(h.ReasonDetail))
+		}
 	}
 	out = append(out, "")
 	out = append(out, m.wrapped(detailIndent, kittui.StyleText, reason, w)...)
@@ -160,8 +170,13 @@ func (m *Model) controlPairingLines(h control.HostEntry, w int) []string {
 	if h.Group != "" {
 		group = kittui.Escape(h.Group)
 	}
+	address, port := t.Lookup(textNoValue), t.Lookup(textNoValue)
+	if h.Address != "" {
+		address, port = h.Address, fmt.Sprint(h.Port)
+	}
 	out := m.panelFields([]field{
-		{t.Lookup(textCtlFAddress), h.Address, kittui.StyleText}, {t.Lookup(textCtlFPort), fmt.Sprint(h.Port), kittui.StyleText},
+		{t.Lookup(textCtlFAddress), address, kittui.StyleText}, {t.Lookup(textCtlFPort), port, kittui.StyleText},
+		{t.Lookup(textCtlFRelay), m.relayWord(h.Relay), kittui.StyleText}, {t.Lookup(textCtlFRoute), m.wayWord(h.Route), kittui.StyleText},
 		{t.Lookup(textCtlFKeyType), h.KeyType, kittui.StyleText}, {t.Lookup(textCtlFStation), h.StationID, kittui.StyleText},
 		{t.Lookup(textCtlFRole), m.stationRoleWord(h.Role), kittui.StyleText}, {t.Lookup(textCtlFPaired), paired, kittui.StyleText},
 		{t.Lookup(textCtlFGroup), group, kittui.StyleText}}, w)

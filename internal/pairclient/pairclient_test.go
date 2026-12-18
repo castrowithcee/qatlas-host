@@ -37,7 +37,7 @@ func newFixture(t *testing.T, answer func(string) []byte) fixture {
 }
 
 func (f fixture) redeem(limit time.Duration) (Result, error) {
-	return Redeem(context.Background(), f.tok, f.own, f.recipient, testwait.Scale(limit))
+	return Redeem(context.Background(), f.tok, nil, f.own, f.recipient, testwait.Scale(limit))
 }
 
 func answers(s string) func(string) []byte { return func(string) []byte { return []byte(s) } }
@@ -174,7 +174,7 @@ func TestRedeemLogsInAsTheAccountOfTheRoleOfTheToken(t *testing.T) {
 		host := pairclienttest.Start(t, pairclienttest.Options{Invite: invite.PublicKey(), Role: c.host, Answer: answers(okAnswer)})
 		tok := pairtoken.Token{Address: host.Address, Port: host.Port, HostKeyType: host.KeyType, HostKeyFingerprint: host.Fingerprint,
 			ID: "office", Role: c.token, Expires: time.Now().Add(time.Hour), Key: string(pem)}
-		res, err := Redeem(context.Background(), tok, own.PublicKey(), "", testwait.Scale(5*time.Second))
+		res, err := Redeem(context.Background(), tok, nil, own.PublicKey(), "", testwait.Scale(5*time.Second))
 		if c.ok && (err != nil || res.ID != "office") {
 			t.Errorf("%+v: %+v, %v", c, res, err)
 		}

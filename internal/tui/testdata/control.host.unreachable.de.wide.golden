@@ -1,7 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                     [ s Schlüssel zeigen ] [ g Gruppe ]
+                                                                           [ s Schlüssel zeigen ] [ o Weg ] [ g Gruppe ]
   db.example.org:2222                                                                                                   
                                                                                                                         
 ╭─ Zustand ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -27,6 +27,8 @@
 ╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse                                 db.example.org                                                               │
 │ Port                                    2222                                                                         │
+│ Über qrelay                             -                                                                            │
+│ Zuletzt genutzter Weg                   -                                                                            │
 │ Typ des Host-Keys                       ssh-ed25519                                                                  │
 │ Kennung dieser Leitstelle auf dem Host  office                                                                       │
 │ Rolle                                   lesen                                                                        │
@@ -39,6 +41,4 @@
 │ Der Host hat nicht geantwortet, darum sind seine Ziele hier nicht bekannt. Was diese Leitstelle schon verwahrt,      │
 │ bleibt: Schlüssel zeigen listet es auf, auch wenn der Host verloren ist.                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Vorschläge ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Diese Leitstelle hat auf dem Host die Rolle lesen und kann nur zusehen. Für Vorschläge entfernt ein Admin des Hosts  │
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  39/42
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  39/44

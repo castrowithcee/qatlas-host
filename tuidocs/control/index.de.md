@@ -22,6 +22,7 @@ Bei Verlust des Schlüssels oder Verdacht auf fremde Hände hilft der Tausch nic
 - {reload} fragt die Hosts sofort ab und wartet auf ihre Antworten. Die Liste bleibt dabei bedienbar. In der Ansicht eines Hosts liest es auch die Vorschläge neu.
 - {search} filtert die Liste nach Host und Gruppenname, {back} schließt die Ansicht oder löscht den Filter.
 - {ctlgroup} setzt den Host in eine Gruppe. Mit Gruppen steht die Liste in Abschnitten, siehe Gruppen.
+- {ctlroute} legt fest, wie dieser Host den Host erreicht: direkt, über qrelay oder beides. Die Spalte Weg zeigt den zuletzt genutzten, siehe Weg zum Host.
 
 Die Ansicht eines Hosts hat auch ein Feld Backup-Schlüssel. Wurde der Host so gekoppelt, dass seine Backup-Schlüssel verwahrt werden, listet das Feld jedes Backup-Ziel des Hosts mit „verwahrt seit“ und der Zeit, oder mit „offen“, solange der Host diesen Schlüssel noch nicht für diese Leitstelle verschlüsselt hat. Bei einem offenen Schlüssel führst du auf jenem Host `sudo qhost backup target keep-keys` aus oder wählst unter Backups, Ziele „Schlüssel verwahren“. „Nicht verwahrt“ heißt, dass die Kopplung ohne diese Wahl entstand, und „ältere Version“, dass der Host dafür zu alt ist. Eine Kopplung von vor dieser Version verwahrt nichts: Entferne sie und lade diese Leitstelle neu ein.
 

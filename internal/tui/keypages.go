@@ -116,7 +116,7 @@ var actionPages = map[kittui.ActionID][]string{
 	// The proposals to a coupled host act in the view of a host in Control only.
 	actCtlUpdates: {onControl}, actCtlRecipe: {onControl}, actCtlService: {onControl}, actCtlWithdraw: {onControl}, actCtlShowKeys: {onControl},
 	// Groups of the hosts act on the list and the view of a host in Control.
-	actCtlGroup: {onControl}, actCtlGroupRename: {onControl},
+	actCtlGroup: {onControl}, actCtlGroupRename: {onControl}, actCtlRoute: {onControl},
 	// Pairing acts on Host > Control stations only.
 	actPair: {onStations}, actStationRekey: {onStations},
 	// The pages that choose an instance ask for it before a test as well.

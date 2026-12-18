@@ -26,6 +26,8 @@ const (
 	// OperationControlGroup is a change of the groups of the hosts of a control station: hosts put into a group or out
 	// of it, or a group renamed. The entry names no host and no group.
 	OperationControlGroup = "control.group"
+	// OperationControlRoute is a change of the ways a control station takes to a host. The entry names no host and no way.
+	OperationControlRoute = "control.route"
 	// OperationControlBackupKeys is the display of the backup keys a control station keeps of its hosts. The entry
 	// names no host, no target and no key.
 	OperationControlBackupKeys = "control.backup-keys"
@@ -118,7 +120,7 @@ var knownOperations = map[string]bool{
 	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
 	OperationSecurityRead: true, OperationSecurityChange: true, OperationBackupRead: true, OperationUpdatesRead: true, OperationBackupKeysRead: true, OperationProfileRead: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
-	OperationControlRedeem: true, OperationControlRekey: true, OperationControlGroup: true, OperationControlBackupKeys: true,
+	OperationControlRedeem: true, OperationControlRekey: true, OperationControlGroup: true, OperationControlRoute: true, OperationControlBackupKeys: true,
 	OperationProfileSourceRead: true, OperationProfileSourceChange: true, OperationProfileSourceFetch: true,
 	OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
 }

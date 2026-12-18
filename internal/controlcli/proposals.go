@@ -213,7 +213,9 @@ func coupledFailure(b Backend, err error, host string) error {
 	case remote.Code == control.CodeCoupledUnclear:
 		r = refusal{code: output.CodeRuntime, next: "Look with " + list + " whether it arrived before you send it again."}
 	case !ok:
-		return b.Failure(err)
+		if r, ok = relaySteps[remote.Code]; !ok {
+			return b.Failure(err)
+		}
 	}
 	return &cli.Failure{Code: r.code, Message: remote.Message, NextStep: onThisHost(b, r.next), Usage: r.usage, Cause: err}
 }

@@ -20,7 +20,9 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/controlserve"
+	"github.com/castrowithcee/qatlas-host/internal/pairings"
 	"github.com/castrowithcee/qatlas-host/internal/pairtoken"
+	"github.com/castrowithcee/qatlas-host/internal/stationdial"
 )
 
 // Limit bounds the whole exchange: the limit of the other host for a pairing and a little more, so that its answer
@@ -44,25 +46,26 @@ type Result struct {
 // errFieldUnknown is the answer of a host of an earlier release to a recipient; it kept the invitation.
 var errFieldUnknown = errors.New("the host does not know the recipient of the backup keys")
 
-// Redeem pairs key, the permanent public key of this instance, with the host of tok. recipient is what the host shall
+// Redeem pairs key, the permanent public key of this instance, with the host of tok: at its address, unless that is empty,
+// and over relay, unless that is nil. recipient is what the host shall
 // encrypt its backup keys to; a host of an earlier release refuses the request with it and is asked once more without
 // it. limit bounds the whole exchange. The error is a *control.Error: a failure before anything
 // was sent is certain, one after it (CodePairUnclear) leaves the other host possibly paired.
-func Redeem(ctx context.Context, tok pairtoken.Token, key ssh.PublicKey, recipient string, limit time.Duration) (Result, error) {
+func Redeem(ctx context.Context, tok pairtoken.Token, relay *pairings.Relay, key ssh.PublicKey, recipient string, limit time.Duration) (Result, error) {
 	signer, err := ssh.ParsePrivateKey([]byte(tok.Key))
-	algs, known := HostKeyAlgorithms(tok.HostKeyType)
+	_, known := stationdial.HostKeyAlgorithms(tok.HostKeyType)
 	if err != nil || key.Type() != ssh.KeyAlgoED25519 || !known {
 		return Result{}, control.NewError(control.CodeTokenInvalid, "the token holds a key or a host key type this program cannot use")
 	}
 	ctx, cancel := context.WithTimeout(ctx, limit)
 	defer cancel()
 	attempt := func(recipient string) (Result, error) {
-		client, err := connect(ctx, tok, signer, algs)
+		conn, err := connect(ctx, tok, relay, signer)
 		if err != nil {
 			return Result{}, err
 		}
-		defer func() { _ = client.Close() }()
-		return exchange(client, tok, key, recipient)
+		defer conn.Close()
+		return exchange(conn.Client, tok, key, recipient)
 	}
 	res, err := attempt(recipient)
 	if errors.Is(err, errFieldUnknown) {
@@ -71,54 +74,26 @@ func Redeem(ctx context.Context, tok pairtoken.Token, key ssh.PublicKey, recipie
 	return res, err
 }
 
-// HostKeyAlgorithms returns the one algorithm family the station accepts for the host key type of the token.
-func HostKeyAlgorithms(keyType string) ([]string, bool) {
-	switch {
-	case keyType == ssh.KeyAlgoRSA:
-		return []string{ssh.KeyAlgoRSASHA512, ssh.KeyAlgoRSASHA256}, true
-	case keyType == ssh.KeyAlgoED25519, strings.HasPrefix(keyType, "ecdsa-sha2-"):
-		return []string{keyType}, true
-	}
-	return nil, false
-}
-
-func connect(ctx context.Context, tok pairtoken.Token, signer ssh.Signer, algs []string) (*ssh.Client, error) {
-	var mismatch error
-	cfg := &ssh.ClientConfig{
-		User:              control.StationLogin(tok.Role),
-		Auth:              []ssh.AuthMethod{ssh.PublicKeys(signer)},
-		HostKeyAlgorithms: algs,
-		HostKeyCallback: func(_ string, _ net.Addr, k ssh.PublicKey) error {
-			if got := ssh.FingerprintSHA256(k); k.Type() != tok.HostKeyType || got != tok.HostKeyFingerprint {
-				mismatch = control.NewError(control.CodeHostKeyMismatch, fmt.Sprintf(
-					"the host presented the host key %s, but the token names %s; nothing was sent", got, tok.HostKeyFingerprint))
-				return mismatch
-			}
-			return nil
-		},
+func connect(ctx context.Context, tok pairtoken.Token, relay *pairings.Relay, signer ssh.Signer) (*stationdial.Conn, error) {
+	conn, err := stationdial.Dial(ctx, stationdial.Target{Address: tok.Address, Port: tok.Port, Relay: relay, HostKeyType: tok.HostKeyType,
+		HostKeyFingerprint: tok.HostKeyFingerprint, User: control.StationLogin(tok.Role)}, signer)
+	if err == nil {
+		return conn, nil
 	}
 	addr := net.JoinHostPort(tok.Address, strconv.Itoa(tok.Port))
-	conn, err := (&net.Dialer{}).DialContext(ctx, "tcp", addr)
-	if err != nil {
+	var d *stationdial.Error
+	switch {
+	case !errors.As(err, &d) || d.Kind == stationdial.NoConnection:
 		return nil, unreachable("no connection to " + addr)
+	case d.Kind == stationdial.RelayFailed:
+		return nil, control.NewError(d.Code, control.RelayText(d.Code, CleanTo(d.Said, 2*maxShown), tok.Address != ""))
+	case d.Kind == stationdial.HostKey:
+		return nil, control.NewError(control.CodeHostKeyMismatch, fmt.Sprintf(
+			"the host presented the host key %s, but the token names %s; nothing was sent", d.Presented, tok.HostKeyFingerprint))
+	case d.Kind == stationdial.Rejected:
+		return nil, unreachable("the host did not accept the single-use key of the token: it was used already, it expired or it was taken back")
 	}
-	// The deadline and the end of ctx close the connection, so no step below can wait longer than the limit.
-	if dl, ok := ctx.Deadline(); ok {
-		_ = conn.SetDeadline(dl)
-	}
-	context.AfterFunc(ctx, func() { _ = conn.Close() })
-	sc, chans, reqs, err := ssh.NewClientConn(conn, addr, cfg)
-	if err != nil {
-		_ = conn.Close()
-		if mismatch != nil {
-			return nil, mismatch
-		}
-		if strings.Contains(err.Error(), "unable to authenticate") {
-			return nil, unreachable("the host did not accept the single-use key of the token: it was used already, it expired or it was taken back")
-		}
-		return nil, unreachable("the SSH login to " + addr + " failed")
-	}
-	return ssh.NewClient(sc, chans, reqs), nil
+	return nil, unreachable("the SSH login to " + addr + " failed")
 }
 
 func unreachable(msg string) *control.Error {

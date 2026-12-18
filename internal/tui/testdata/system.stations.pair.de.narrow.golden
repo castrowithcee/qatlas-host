@@ -8,17 +8,17 @@ Füge das Token ein, das der andere Host erzeugt hat. Es bleibt verdeckt, wird
 nie gespeichert und steht nie in einer Befehlszeile. Erst nach deiner           
 Bestätigung mit sudo wird etwas gesendet.                                       
                                                                                 
-        ╔══════════════════════════════════════════════════════════════════════╗
-> Token ║ _                                                                    ║
-        ╚══════════════════════════════════════════════════════════════════════╝
-        Die ganze Zeile, die mit qhost-pair- beginnt.                           
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+                    ╔══════════════════════════════════════════════════════════╗
+> Token             ║ _                                                        ║
+                    ╚══════════════════════════════════════════════════════════╝
+                    Die ganze Zeile, die mit qhost-pair- beginnt.               
+                    ╭──────────────────────────────────────────────────────────╮
+  Person in qrelay  │ leer                                                     │
+                    ╰──────────────────────────────────────────────────────────╯
+                    ╭──────────────────────────────────────────────────────────╮
+  Rechner in qrelay │ leer                                                     │
+                    ╰──────────────────────────────────────────────────────────╯
+  …                                                                             
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen             tab Nächstes Feld

@@ -33,12 +33,12 @@ const (
 
 func controlKeys() []kittui.Action {
 	return []kittui.Action{act(actCtlUpdates, kittui.LevelLetter, textKeyCtlUpdates, "u"), act(actCtlRecipe, kittui.LevelLetter, textKeyCtlRecipe, "p"),
-		act(actCtlService, kittui.LevelLetter, textKeyCtlService, "x"), act(actCtlWithdraw, kittui.LevelLetter, textKeyCtlWithdraw, "z")}
+		act(actCtlService, kittui.LevelLetter, textKeyCtlService, "x"), act(actCtlWithdraw, kittui.LevelLetter, textKeyCtlWithdraw, "z"), controlRouteKey()}
 }
 
 // controlHints are the keys of the open host view that propose; none for a host that gave this station the role read.
 func (m *Model) controlHints() []kittui.Hint {
-	return append(append(m.controlProposeHints(), m.controlGroupHints()...), m.controlKeysHints()...)
+	return append(append(m.controlProposeHints(), m.controlHostHints()...), m.controlKeysHints()...)
 }
 
 // controlProposeHints are the proposing keys of controlHints.
@@ -78,8 +78,8 @@ func (m *Model) controlAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if cmd, handled := m.controlKeysAction(id); handled {
 		return cmd, true
 	}
-	if id == actCtlGroup || id == actCtlGroupRename {
-		return m.controlGroupAction(id), true
+	if cmd, handled := m.controlOrderAction(id); handled {
+		return cmd, true
 	}
 	h, ok := m.openHostEntry()
 	switch {

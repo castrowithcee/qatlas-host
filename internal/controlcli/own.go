@@ -238,7 +238,7 @@ func ask(ctx context.Context, s *station.Station, command string, raw json.RawMe
 			if err != nil {
 				return nil, err
 			}
-			return s.Redeem(ctx, tok)
+			return s.Redeem(ctx, tok, a)
 		})
 	case control.HostsCommand:
 		// The results live in the memory of this process only, so there are none that are not asked for now.
@@ -254,6 +254,10 @@ func ask(ctx context.Context, s *station.Station, command string, raw json.RawMe
 		})
 	case control.ControlGroupRenameCommand:
 		return decoded(raw, func(a control.GroupRenameArgs) (any, error) { return struct{}{}, s.RenameGroup(a) })
+	case control.ControlRouteSetCommand:
+		return decoded(raw, func(a control.RouteSetArgs) (any, error) { return s.SetRoute(a) })
+	case control.ControlRouteClearCommand:
+		return decoded(raw, func(a control.RouteClearArgs) (any, error) { return s.ClearRoute(a) })
 	case control.ControlProposeCommand:
 		return decoded(raw, func(a control.ControlProposeArgs) (any, error) { return s.Propose(a, none) })
 	case control.ControlWithdrawCommand:

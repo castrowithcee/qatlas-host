@@ -1,0 +1,20 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+5 Software Network Deployment[Control]Platform      
+────────────────────────────────────────────────────────
+                                   [ o way ] [ g group ]
+  HOST                 STATE                    KEY SWAP
+  ──────────────────────────────────────────────────────
+> web.example.org      reachable                -       
+  db.example.org:2222  unreachable: qrelay de…  -       
+  new.example.org      not checked yet          -       
+  laptop (alice)       reachable                -       
+                                                        
+                                                        
+  This host logs in to each host in the list over SSH   
+  every 5 minutes with its own key and asks only fixed  
+  read questions: version, load, alerts, last backup,   
+  open updates and the encrypted backup keys this       
+  station may keep. It changes nothing on the hosts by  
+  itself: a proposal is sent only when you send one from
+  the view of a host. Press R to ask them now.          
+enter details  / search  q quit  ? help  k actions      

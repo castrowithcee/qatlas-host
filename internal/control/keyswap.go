@@ -16,7 +16,7 @@ type RekeyResult struct {
 
 // RekeyHost is the outcome of the swap on one coupled host. Swapped is true when the host holds the new key. Else
 // the swap stays open and Reason is a fixed word: one of the reasons of an unreachable host (no-connection,
-// host-key, rejected, invalid-answer, timeout), refused with the code of the host in Code, unclear when the key was
+// host-key, rejected, invalid-answer, timeout or a CodeRelay constant, with what qrelay said in Detail), refused with the code of the host in Code, unclear when the key was
 // sent without a clear answer, or not-saved when nothing was sent because this host could not keep its state.
 type RekeyHost struct {
 	Name        string `json:"name"`
@@ -25,6 +25,9 @@ type RekeyHost struct {
 	Swapped     bool   `json:"swapped"`
 	Reason      string `json:"reason,omitempty"`
 	Code        string `json:"code,omitempty"`
+	Detail      string `json:"detail,omitempty"`
+	// Direct says that the host has a direct way, which with a reason of qrelay failed as well.
+	Direct bool `json:"direct,omitempty"`
 }
 
 // RekeyTimeout is how long a client should wait for ControlRekeyCommand: a round that holds the keys may finish

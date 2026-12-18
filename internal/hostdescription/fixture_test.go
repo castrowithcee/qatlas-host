@@ -109,7 +109,9 @@ func newFixture(t *testing.T, osRelease string) *fixture {
 	f.write("etc/qhost/recipes.json", `{"format":1,"recipes":{"restic":{"origin":"installed","settings":{"key":"`+f.secret()+`"}}}}`)
 	f.write("var/lib/qhost-control/.ssh/authorized_keys", `restrict,command="/usr/local/bin/qhost control serve station-1" ssh-ed25519 `+
 		"AAAAC3NzaC1"+f.secret()+" "+f.secret()+"\n")
-	f.write("var/lib/qhost/control-pairings.json", `{"schema":3,"pairings":[{"address":"other.example.org","port":22,"host_key_type":"ssh-ed25519",
+	f.write("var/lib/qhost/control-pairings.json", `{"schema":4,"pairings":[{"address":"other.example.org","port":22,"host_key_type":"ssh-ed25519",
+		"host_key_fingerprint":"`+f.secret()+`","id":"`+f.secret()+`","role":"read","paired_at":"2030-01-01T00:00:00Z","key_fingerprint":"`+f.secret()+`"},
+		{"relay":{"service":"ssh","person":"`+f.secret()+`","machine":"tower"},"host_key_type":"ssh-ed25519",
 		"host_key_fingerprint":"`+f.secret()+`","id":"`+f.secret()+`","role":"read","paired_at":"2030-01-01T00:00:00Z","key_fingerprint":"`+f.secret()+`"}]}`)
 	f.programs()
 	f.history(filepath.Join(staging, "metrics.db"))

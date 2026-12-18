@@ -170,6 +170,12 @@ func (w *Watch) round() {
 	}
 	kept := w.keepBackupKeys(list, next)
 	w.mu.Lock()
+	for k, r := range next {
+		if r.Route == "" { // no way came about, so the last one used stays
+			r.Route = w.results[k].Route
+			next[k] = r
+		}
+	}
 	w.results, w.kept = next, kept
 	w.mu.Unlock()
 }
@@ -210,12 +216,13 @@ func (w *Watch) Hosts(refresh bool) (control.HostsResult, error) {
 
 func hostEntry(p pairings.Pairing, r stationquery.Result, checked bool) control.HostEntry {
 	e := control.HostEntry{Name: stationquery.Name(p), Address: p.Address, Port: p.Port, KeyType: p.HostKeyType,
-		Fingerprint: p.HostKeyFingerprint, StationID: p.ID, Role: p.Role, PairedAt: p.PairedAt, Group: p.Group, State: control.HostNotChecked}
+		Fingerprint: p.HostKeyFingerprint, StationID: p.ID, Role: p.Role, PairedAt: p.PairedAt, Group: p.Group, Relay: (*control.Relay)(p.Relay), State: control.HostNotChecked}
 	if !checked {
 		return e
 	}
 	at := r.CheckedAt
 	e.CheckedAt, e.State, e.Reason = &at, string(r.State), string(r.Reason)
+	e.ReasonDetail, e.Route = r.Detail, r.Route
 	e.DisplayName = r.DisplayName
 	e.Version = control.HostReading[string]{Available: r.Version.Available, Value: r.Version.Value}
 	e.Usage = control.HostReading[control.HostUsageResult]{Available: r.Usage.Available, Value: r.Usage.Value}

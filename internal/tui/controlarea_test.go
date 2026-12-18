@@ -124,7 +124,7 @@ func TestControlAreaLeavesWhenTheHostServiceSaysItIsOff(t *testing.T) {
 }
 
 func TestControlListShowsTheThreeStates(t *testing.T) {
-	m := controlModel(t, i18n.English, demoHosts(), 170, 20)
+	m := controlModel(t, i18n.English, demoHosts(), 180, 20)
 	m.loc = time.UTC
 	screen := flat(m.render())
 	for _, want := range []string{"web.example.org", "reachable", "v1.4.0", "12 %", "25 %", "40 %", "db.example.org:2222",

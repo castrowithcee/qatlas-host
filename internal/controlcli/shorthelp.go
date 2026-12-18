@@ -9,9 +9,9 @@ var ShortHelp = map[string]string{
 - key_swap is open for a host that does not hold the current key of this host yet; the host service moves it at its next contact.
 - group is the group of the host on this control station. Rows are ordered by group, hosts without one last. --group <name> shows one group; --group "" shows the hosts without a group.
 - The host key must match the pairing; a changed key stops the query before anything is sent.
+- relay names the way over qrelay, route the way used last (direct or relay).
 
 Examples:
-  qhost control hosts
   qhost control hosts --refresh --output json
   qhost control hosts --group Family`,
 
@@ -51,18 +51,44 @@ Example:
 Example:
   sudo qhost control group rename Family Friends`,
 
+	"control route": `route changes how this control station reaches a coupled host: directly at its address, over qrelay, or both. qrelay connects machines that cannot reach each other, such as a host behind a home router.
+
+- With both ways the direct one is tried first, for 5 seconds, then qrelay. A direct way that failed is left out for 10 minutes, unless qrelay fails as well.
+- The host key is checked on each way. A wrong one, or a refused login, ends the connection without a try of the other way.
+- Nothing is sent to the host. The action log records the change as control.route, without host or way.
+- Where the client of qrelay runs as a service of the system, the user of the control station needs the group qrelay-users and an assigned right (sudo qrelay right assign). For the host service that is the user qhost, and it needs a restart after joining the group.
+- An agent cannot run it.
+
+Examples:
+  sudo qhost control route set --host 203.0.113.7 --relay-person Ada --relay-machine tower
+  sudo qhost control route clear --host 203.0.113.7`,
+
+	"control route set": `set changes the ways its flags name and leaves the rest. --relay-person, --relay-machine and --relay-service (ssh without it) are the names that qrelay right list shows. --address is the direct way, with the SSH port unless it is 22. --relay-only takes the direct way away; use it when the address leads to another machine from here, such as a private one.
+
+- A host without an address is named after its machine and person in qrelay, so its name may change; the output shows it.
+
+Examples:
+  sudo qhost control route set --host 192.0.2.7 --relay-person Ada --relay-machine tower --relay-only
+  sudo qhost control route set --host "tower (Ada)" --address host.example.org:2222`,
+
+	"control route clear": `clear takes the way over qrelay away, so that the host is reached directly only. It is refused for a host without a direct address.
+
+Example:
+  sudo qhost control route clear --host 203.0.113.7`,
+
 	"control redeem": `redeem couples this host to the host that made a token. Paste the token at the prompt (not shown), or pipe it in with --stdin; it is never an argument. The host service checks the form and the end of the token, then connects with the single-use key of the token as the account of its role (qhost-control or qhost-control-propose) and accepts only the host key named in the token. If the key differs, nothing is sent and both fingerprints are shown. Otherwise it sends the public key of this host and a second one for the backup keys, and only when the other host registered it, it keeps the pairing (address, port, host key, id, role, time; no secret).
 
 Without root: where the host service is not a control station, or there is none, redeem makes your own control station in ~/.qatlas/qhost/control. It asks for a passphrase twice at the terminal, shows the recovery key once on standard error and keeps its keys, hosts and backup keys in a vault there.
 
-- The token works once and for a short time: after use, expiry or removal, make a new one on the other host.
+- The token works once and for a short time; make a new one on the other host.
 - If no clear answer arrives after the key was sent, the other host may be paired: check it with qhost control list there.
-- When the invitation allows it, this host keeps the keys of the backup targets of the other host, for the day that host is lost; keeps_backup_keys in the result says whether it does.
-- The result is in the action log of this host with the id, never the token.
-- An agent cannot run it.
+- keeps_backup_keys in the result says whether this host keeps the keys of the backup targets of the other host.
+- The action log records the result with the id. An agent cannot run it.
+- --relay-person and --relay-machine couple a host over qrelay; --relay-only leaves out the address in the token.
 
-Example:
-  sudo qhost control redeem`,
+Examples:
+  sudo qhost control redeem
+  sudo qhost control redeem --relay-person Ada --relay-machine tower --relay-only`,
 
 	"control rekey": `rekey makes a new SSH key for this host as a control station, saves it first and keeps the old one. It then logs in to each coupled host with the old key, checks the host key against the pairing and sends only the public half of the new key. The host puts the new key in place of the old one in the line of this station; this host confirms with a login with the new key.
 

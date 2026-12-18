@@ -18,7 +18,7 @@ On the host to be led, {new} opens the invitation:
 
 {save} leads to the question with the exact `sudo qhost control invite` command. After {yes} the token appears once. Copy it whole before closing, it does not appear again.
 
-On the control station, {pair} opens a hidden field. Paste the token there. The question shows the address, port, host key and end time before `sudo qhost control redeem` runs. Afterwards the result shows what was paired and whether this host keeps the backup keys of the other one.
+On the control station, {pair} opens a hidden field. Paste the token there. The question shows the address, port, host key and end time before `sudo qhost control redeem` runs. Below the token, Person, Machine and Service in qrelay are optional: they name the host in qrelay when this host does not reach it directly, and Only over qrelay leaves out the address of the token (see Way to the host in Control). Afterwards the result shows what was paired and whether this host keeps the backup keys of the other one.
 
 In the background:
 

@@ -65,7 +65,7 @@ func TestStationRekeyShowsTheReasonAndNextStepOfAFailure(t *testing.T) {
 
 func TestControlMarksAnOpenKeySwapInListAndView(t *testing.T) {
 	h := openSwapHosts()
-	m := controlModel(t, i18n.English, h, wideWidth, 44)
+	m := controlModel(t, i18n.English, h, wideWidth, 48)
 	screen := flat(m.render())
 	for _, want := range []string{"Key swap", "open", "Key swap open: a host still accepts only an older key"} {
 		if !strings.Contains(screen, want) {
@@ -84,7 +84,7 @@ func TestGoldenControlListKeySwap(t *testing.T) {
 }
 
 func TestGoldenControlHostKeySwap(t *testing.T) {
-	goldenControl(t, "control.host.keyswap", 44, openSwapHosts, "enter")
+	goldenControl(t, "control.host.keyswap", 48, openSwapHosts, "enter")
 }
 
 func TestGoldenSystemStationRekeyAsk(t *testing.T) {

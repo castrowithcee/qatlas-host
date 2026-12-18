@@ -1,5 +1,5 @@
-// Package controlcli holds the commands of 'qhost control' that a control station runs: redeem, hosts, group, rekey,
-// propose, proposals, withdraw and backup-keys. They ask a Backend, the host service of this host or the own control
+// Package controlcli holds the commands of 'qhost control' that a control station runs: redeem, hosts, group, route,
+// rekey, propose, proposals, withdraw and backup-keys. They ask a Backend, the host service of this host or the own control
 // station of the person, and show the same output either way. It builds for every system.
 package controlcli
 
@@ -75,7 +75,7 @@ type Env struct {
 func Commands(program *cobracli.Program, env Env) []*cobra.Command {
 	env.agent = program.Agent
 	return []*cobra.Command{newRedeemCommand(program, env), newHostsCommand(program, env), newRekeyCommand(program, env),
-		newBackupKeysCommand(program, env), newGroupCommand(program, env), newProposeCommand(program, env), newProposalsCommand(program, env),
+		newBackupKeysCommand(program, env), newGroupCommand(program, env), newRouteCommand(program, env), newProposeCommand(program, env), newProposalsCommand(program, env),
 		newWithdrawCommand(program, env), newPassphraseCommand(program, env)}
 }
 
@@ -121,5 +121,7 @@ var ownText = strings.NewReplacer(
 	"'sudo qhost control redeem'", "'qhost control redeem'",
 	"'sudo qhost control rekey'", "'qhost control rekey'",
 	"'sudo qhost control group set'", "'qhost control group set'",
+	"'sudo qhost control route set'", "'qhost control route set'",
+	serviceRight, ownRight,
 	"'sudo qhost control backup-keys'", "'qhost control backup-keys'",
 )

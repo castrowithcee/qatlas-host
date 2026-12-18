@@ -90,6 +90,9 @@ func rekeyCollection(b Backend, hosts []control.RekeyHost) output.Collection {
 			if h.Code != "" {
 				row["reason"] = h.Reason + " (" + h.Code + ")"
 			}
+			if text := control.RelayText(h.Reason, h.Detail, h.Direct); text != "" {
+				row["next_step"] = text + ". " + row["next_step"].(string)
+			}
 		}
 		out.Rows = append(out.Rows, row)
 	}
@@ -97,6 +100,9 @@ func rekeyCollection(b Backend, hosts []control.RekeyHost) output.Collection {
 }
 
 func rekeyNextStep(h control.RekeyHost) string {
+	if r, ok := relaySteps[h.Reason]; ok {
+		return r.next + " " + rekeyAgain
+	}
 	if h.Reason != "refused" {
 		return rekeyNextSteps[h.Reason]
 	}

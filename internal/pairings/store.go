@@ -17,18 +17,20 @@ const (
 	// File holds, in the state folder of the host service, the hosts this instance is coupled to.
 	File = "control-pairings.json"
 	// fileSchema is the format number of control-pairings.json. Format 1 names no key: every pairing holds the one
-	// key of format 1 of the key file. Formats 1 and 2 hold no group.
-	fileSchema = 3
+	// key of format 1 of the key file. Formats 1 and 2 hold no group, and before format 4 every pairing is direct.
+	fileSchema = 4
 )
 
 // Pairing is one host this instance is coupled to. It names the host and the key it presented, and holds no
 // secret: the single-use key and the token are gone once the pairing stands. KeyFingerprint is the SHA256
 // fingerprint of the key of this instance the host holds; TryingKeyFingerprint, when set, is a key sent in a swap
 // whose outcome is not known, so the host holds one of the two. Group is a name for sorting the hosts and carries
-// no right; it never leaves this instance.
+// no right; it never leaves this instance. Relay, when set, is a way over qrelay; only then Address and Port may be
+// missing.
 type Pairing struct {
-	Address              string    `json:"address"`
-	Port                 int       `json:"port"`
+	Address              string    `json:"address,omitempty"`
+	Port                 int       `json:"port,omitempty"`
+	Relay                *Relay    `json:"relay,omitempty"`
 	HostKeyType          string    `json:"host_key_type"`
 	HostKeyFingerprint   string    `json:"host_key_fingerprint"`
 	ID                   string    `json:"id"`
@@ -60,7 +62,7 @@ var pairingsForm = form[doc]{
 	name: File,
 	decode: func(where string, b []byte) (doc, error) {
 		var d doc
-		if err := formatnum.CheckJSON(where, "schema", b, fileSchema, 1, 2); err != nil {
+		if err := formatnum.CheckJSON(where, "schema", b, fileSchema, 1, 2, 3); err != nil {
 			return d, err
 		}
 		return d, strictDecode(b, &d)
@@ -68,9 +70,9 @@ var pairingsForm = form[doc]{
 	validate: validate,
 }
 
-// validate checks the number and that a pairing names its key and its group only as its format allows.
+// validate checks the number and that a pairing names its key, its group and its ways only as its format allows.
 func validate(path string, d doc) error {
-	if err := formatnum.Check(path, "schema", d.Schema, fileSchema, 1, 2); err != nil {
+	if err := formatnum.Check(path, "schema", d.Schema, fileSchema, 1, 2, 3); err != nil {
 		return err
 	}
 	for _, p := range d.Pairings {
@@ -79,6 +81,12 @@ func validate(path string, d doc) error {
 		}
 		if p.Group != "" && d.Schema < 3 {
 			return fmt.Errorf("%s is damaged: a pairing holds a group, which format %d does not", path, d.Schema)
+		}
+		if p.Relay != nil && d.Schema < 4 {
+			return fmt.Errorf("%s is damaged: a pairing holds a way over qrelay, which format %d does not", path, d.Schema)
+		}
+		if err := p.checkRoute(); err != nil && d.Schema >= 4 {
+			return fmt.Errorf("%s is damaged: %w", path, err)
 		}
 	}
 	return nil
@@ -95,7 +103,7 @@ func (s *Store) currentKey() (string, error) {
 	return Fingerprint(keys.Current), nil
 }
 
-// upgrade returns d in the current format. Format 2 only gets the number. Every pairing of format 1 holds the
+// upgrade returns d in the current format. Formats 2 and 3 only get the number. Every pairing of format 1 holds the
 // current key: the pairings are written in the current format before the key document ever holds a second key.
 func upgrade(d doc, current currentKey) (doc, error) {
 	if d.Schema == fileSchema {
@@ -146,8 +154,8 @@ func (s *Store) List() ([]Pairing, error) {
 	return up.Pairings, err
 }
 
-// Add keeps p, holding the current key when p names none. A pairing with the same address and port, or the same
-// host key, is the same host and is replaced.
+// Add keeps p, holding the current key when p names none. A pairing with the same host key, or one reached the same way,
+// is the same host and is replaced. A host with the same host key keeps its way over qrelay when p names none.
 func (s *Store) Add(p Pairing) error {
 	return s.change(func(d doc, current currentKey) (doc, error) {
 		if p.KeyFingerprint == "" {
@@ -158,7 +166,10 @@ func (s *Store) Add(p Pairing) error {
 			p.KeyFingerprint = fp
 		}
 		list := slices.DeleteFunc(d.Pairings, func(o Pairing) bool {
-			same := o.HostKeyFingerprint == p.HostKeyFingerprint || (o.Address == p.Address && o.Port == p.Port)
+			same := o.HostKeyFingerprint == p.HostKeyFingerprint || sameRoute(o, p)
+			if o.HostKeyFingerprint == p.HostKeyFingerprint && p.Relay == nil {
+				p.Relay = o.Relay
+			}
 			if same && p.Group == "" {
 				p.Group = o.Group // a host paired again keeps its group
 			}
@@ -200,7 +211,7 @@ func CheckFormat(stateDir string) []error {
 		name   string
 		schema int
 		older  []int
-	}{{File, fileSchema, []int{1, 2}}, {KeyFile, keySchema, []int{1}}, {EscrowKeyFile, escrowKeySchema, nil}, {BackupKeysFile, backupKeysSchema, nil}} {
+	}{{File, fileSchema, []int{1, 2, 3}}, {KeyFile, keySchema, []int{1}}, {EscrowKeyFile, escrowKeySchema, nil}, {BackupKeysFile, backupKeysSchema, nil}} {
 		if err := formatnum.CheckFile(filepath.Join(stateDir, f.name), "schema", f.schema, f.older...); err != nil {
 			errs = append(errs, err)
 		}

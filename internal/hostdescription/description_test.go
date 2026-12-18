@@ -133,7 +133,7 @@ func checkShared(t *testing.T, d Description) {
 	eq("interfaces", d.Network.Interfaces, []Interface{{Name: "eth0", Addresses: []string{"192.0.2.10/24"}}})
 	eq("port", d.Network.Ports[0], Port{Protocol: "tcp", Address: "0.0.0.0", Port: 22, Origin: "host", Account: "root", Reach: "open"})
 	eq("qhost", d.Qhost, Qhost{Version: "1.2.3", Areas: map[string]bool{"deploy": true, "control": false}, DeployServices: []string{},
-		Stations: []Station{{ID: "station-1", Role: "read"}}, ControlledHosts: []string{"other.example.org"}})
+		Stations: []Station{{ID: "station-1", Role: "read"}}, ControlledHosts: []string{"other.example.org", "tower"}})
 	// Hours of 50 and 100 percent of two cores.
 	eq("load", []any{d.Needs.Host.CPUCores, d.Needs.Host.MemoryBytes}, []any{Values{1.5, 2}, Values{750, 1000}})
 	st := d.Needs.Stacks[0]

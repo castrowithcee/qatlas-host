@@ -19,7 +19,7 @@ import (
 const ReasonUnsupported Reason = "unsupported"
 
 // ProposalError says why a question about proposals has no result. Code and Message are the cleaned ones of the host
-// and set only for ReasonRefused. With every reason but ReasonUnclear the host stored and withdrew nothing.
+// for ReasonRefused; with a reason of the way over qrelay Message is what qrelay said, cleaned. With every reason but ReasonUnclear the host stored and withdrew nothing.
 type ProposalError struct {
 	Reason        Reason
 	Code, Message string
@@ -104,12 +104,13 @@ func askProposals(ctx context.Context, p pairings.Pairing, keys pairings.Keys, q
 		}
 		req.Args = raw
 	}
-	client, done, _, err := login(ctx, p, keys)
+	conn, _, err := login(ctx, p, keys)
 	if err != nil {
-		return nil, &ProposalError{Reason: reasonOf(ctx, err)}
+		reason, detail := failed(ctx, err)
+		return nil, &ProposalError{Reason: reason, Message: detail}
 	}
-	defer done()
-	sh, err := openShell(client)
+	defer conn.Close()
+	sh, err := openShell(conn.Client)
 	if err != nil {
 		return nil, &ProposalError{Reason: reasonOf(ctx, err)}
 	}

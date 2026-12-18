@@ -16,7 +16,7 @@ Auf dem Host, der geführt werden soll, öffnet {new} die Einladung:
 
 {save} führt zur Frage mit dem genauen Befehl `sudo qhost control invite`. Nach {yes} erscheint das Token einmal. Kopiere es ganz, bevor du schließt, es erscheint nicht wieder.
 
-Auf der Leitstelle öffnet {pair} ein verdecktes Feld. Füge dort das Token ein. Die Frage zeigt Adresse, Port, Host-Schlüssel und Endzeit, bevor `sudo qhost control redeem` läuft. Danach zeigt das Ergebnis, was gekoppelt wurde und ob dieser Host die Backup-Schlüssel des anderen verwahrt.
+Auf der Leitstelle öffnet {pair} ein verdecktes Feld. Füge dort das Token ein. Die Frage zeigt Adresse, Port, Host-Schlüssel und Endzeit, bevor `sudo qhost control redeem` läuft. Unter dem Token sind Person, Rechner und Dienst in qrelay optional: Sie nennen den Host in qrelay, wenn dieser Host ihn nicht direkt erreicht, und Nur über qrelay lässt die Adresse des Tokens weg (siehe Weg zum Host in Leitstelle). Danach zeigt das Ergebnis, was gekoppelt wurde und ob dieser Host die Backup-Schlüssel des anderen verwahrt.
 
 Im Hintergrund:
 

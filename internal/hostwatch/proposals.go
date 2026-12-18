@@ -124,6 +124,9 @@ func proposalError(p pairings.Pairing, err error, what string) error {
 	}
 	name := stationquery.Name(p)
 	code, text := control.CodeCoupledUnreachable, "no connection to "+name+"; nothing was sent"
+	if relay := control.RelayText(string(e.Reason), e.Message, p.Address != ""); relay != "" {
+		return control.NewError(string(e.Reason), name+": nothing was sent; "+relay)
+	}
 	switch e.Reason {
 	case stationquery.ReasonHostKey:
 		code, text = control.CodeHostKeyMismatch, "the host key of "+name+" is not the one of the pairing; nothing was sent"

@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/controlserve"
 	"github.com/castrowithcee/qatlas-host/internal/pairclient"
 	"github.com/castrowithcee/qatlas-host/internal/pairings"
+	"github.com/castrowithcee/qatlas-host/internal/stationdial"
 )
 
 // The reasons a swap stays open, besides those of Query.
@@ -40,6 +41,8 @@ type SwapResult struct {
 	Trying  string
 	Reason  Reason
 	Code    string
+	// Detail is what qrelay said, as in Result.
+	Detail string
 }
 
 // Swap moves the host of p to the current key of keys through the forced command of this station. It logs in with
@@ -52,18 +55,19 @@ func Swap(ctx context.Context, p pairings.Pairing, keys pairings.Keys, beforeSen
 	current := pairings.Fingerprint(keys.Current)
 	first, cancel := context.WithTimeout(ctx, Limit+swapAnswerLimit)
 	defer cancel()
-	client, done, fp, err := login(first, p, keys)
+	conn, fp, err := login(first, p, keys)
 	if err != nil {
-		return SwapResult{Reason: reasonOf(first, err)}
+		reason, detail := failed(first, err)
+		return SwapResult{Reason: reason, Detail: detail}
 	}
-	defer done()
+	defer conn.Close()
 	if fp == current {
-		if err := confirm(client); err != nil {
+		if err := confirm(conn.Client); err != nil {
 			return SwapResult{Reason: reasonOf(first, err)}
 		}
 		return SwapResult{Swapped: true, Holds: current}
 	}
-	res := send(first, client, p, fp, keys.Current, beforeSend)
+	res := send(first, conn.Client, p, fp, keys.Current, beforeSend)
 	if res.Reason != "" {
 		return res
 	}
@@ -72,21 +76,21 @@ func Swap(ctx context.Context, p pairings.Pairing, keys pairings.Keys, beforeSen
 
 // login logs in to the host of p with the first of candidates the host accepts and returns its fingerprint. A login
 // sends no question, so a key the host does not accept costs nothing but the try.
-func login(ctx context.Context, p pairings.Pairing, keys pairings.Keys) (client *ssh.Client, done func(), fp string, err error) {
+func login(ctx context.Context, p pairings.Pairing, keys pairings.Keys) (conn *stationdial.Conn, fp string, err error) {
 	for _, fp := range candidates(p, pairings.Fingerprint(keys.Current)) {
 		signer := keys.Find(fp)
 		if signer == nil {
 			continue
 		}
-		client, done, err := dial(ctx, p, signer)
+		conn, err := dial(ctx, p, signer)
 		if err == nil {
-			return client, done, fp, nil
+			return conn, fp, nil
 		}
-		if r := reasonOf(ctx, err); r != ReasonRejected {
-			return nil, nil, "", reasonError(r)
+		if reasonOf(ctx, err) != ReasonRejected {
+			return nil, "", err
 		}
 	}
-	return nil, nil, "", reasonError(ReasonRejected)
+	return nil, "", reasonError(ReasonRejected)
 }
 
 // candidates are the fingerprints of the keys to log in with, in order and each once.
@@ -135,10 +139,10 @@ func send(ctx context.Context, client *ssh.Client, p pairings.Pairing, holds str
 func confirmNew(ctx context.Context, p pairings.Pairing, next ssh.Signer, sent SwapResult) SwapResult {
 	ctx, cancel := context.WithTimeout(ctx, Limit)
 	defer cancel()
-	client, done, err := dial(ctx, p, next)
+	conn, err := dial(ctx, p, next)
 	if err == nil {
-		defer done()
-		err = confirm(client)
+		defer conn.Close()
+		err = confirm(conn.Client)
 	}
 	if err != nil {
 		sent.Reason = ReasonUnclear

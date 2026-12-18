@@ -1,0 +1,44 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+5 Software Network Deployment[Control]Platform      
+────────────────────────────────────────────────────────
+                                   [ o way ] [ g group ]
+  HOST                 STATE                    KEY SWAP
+  ──────────────────────────────────────────────────────
+> web.example.org      reachable                -       
+  db.example.org:2222  unreachable: qrelay de…  -       
+  new.example.org      not checked yet          -       
+  laptop (alice)       reachable                -       
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+  ╔═ Way to the host ════════════════════════════════╗  
+  ║ ⚠ Take the way over qrelay away from the host    ║  
+  ║   web.example.org?                               ║  
+  ║                                                  ║  
+  ║ This only changes how this control station       ║  
+  ║ reaches the host. Nothing is sent to it. With    ║  
+  ║ both ways the direct one is tried first, for 5   ║  
+  ║ seconds, and qrelay when no connection comes     ║  
+  ║ about. The host key is checked on each way, and  ║  
+  ║ a wrong key never leads to the other way.        ║  
+  ║ $ sudo qhost control route clear --output json   ║  
+  ║   --host=web.example.org                         ║  
+  ║                                                  ║  
+  ║ [ yes, with sudo ]  [ enter cancel ]             ║  
+  ║ y yes, with sudo  n/esc/enter cancel             ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+  This host logs in to each host in the list over SSH   
+  every 5 minutes with its own key and asks only fixed  
+  read questions: version, load, alerts, last backup,   
+  open updates and the encrypted backup keys this       
+  station may keep. It changes nothing on the hosts by  
+  itself: a proposal is sent only when you send one from
+  the view of a host. Press R to ask them now.          
+? help  k actions                                    1/4

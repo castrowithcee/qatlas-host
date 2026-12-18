@@ -1,0 +1,44 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+────────────────────────────────────────────────────────
+                                  [ o Weg ] [ g Gruppe ]
+  HOST                 ZUSTAND           SCHLÜSSELTAUSCH
+  ──────────────────────────────────────────────────────
+> web.example.org      erreichbar        -              
+  db.example.org:2222  nicht erreichba…  -              
+  new.example.org      noch nicht abge…  -              
+  laptop (alice)       erreichbar        -              
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+  ╔═ Weg zum Host ═══════════════════════════════════╗  
+  ║ ⚠ Den Weg über qrelay vom Host web.example.org   ║  
+  ║   entfernen?                                     ║  
+  ║                                                  ║  
+  ║ Das ändert nur, wie diese Leitstelle den Host    ║  
+  ║ erreicht. Es wird nichts an ihn gesendet. Bei    ║  
+  ║ beiden Wegen wird zuerst der direkte 5 Sekunden  ║  
+  ║ lang versucht und qrelay, wenn keine Verbindung  ║  
+  ║ zustande kommt. Der Host-Schlüssel wird auf      ║  
+  ║ jedem Weg geprüft, und ein falscher führt nie    ║  
+  ║ zum anderen Weg.                                 ║  
+  ║ $ sudo qhost control route clear --output json   ║  
+  ║   --host=web.example.org                         ║  
+  ║                                                  ║  
+  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║  
+  ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+  Dieser Host meldet sich bei jedem Host der Liste alle 
+  5 Minuten per SSH mit seinem eigenen Schlüssel an und 
+  stellt nur feste Lesefragen: Version, Auslastung,     
+  Alarme, letztes Backup, offene Updates und die        
+  verschlüsselten Backup-Schlüssel, die diese Leitstelle
+  verwahren darf. Er ändert von sich aus nichts auf den 
+  Hosts: Ein Vorschlag geht nur raus, wenn du ihn in der
+  Ansicht eines Hosts sendest. Mit R fragst du sie      
+  sofort ab.                                            
+? Hilfe  k Aktionen                                  1/4

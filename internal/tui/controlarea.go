@@ -56,6 +56,7 @@ type controlState struct {
 	top, total, rows int
 	props            ctlProps
 	grp              ctlGroupWork
+	route            string // the host the open route form is about
 }
 
 // controlHostsMsg carries a read of the hosts.
@@ -83,7 +84,7 @@ func newHostList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, err
 			return kittui.StyleText
 		}}, {Title: textColCtlVersion, Optional: true},
 		{Title: textColCtlCPU, Optional: true, Right: true}, {Title: textColCtlMemory, Optional: true, Right: true},
-		{Title: textColCtlDisk, Optional: true, Right: true}, {Title: textColCtlChecked, Optional: true},
+		{Title: textColCtlDisk, Optional: true, Right: true}, {Title: textColCtlChecked, Optional: true}, {Title: textColCtlRoute, Optional: true},
 		{Title: textColCtlAlerts, Optional: true, Right: true}, {Title: textColCtlBackup, Optional: true, Dimmed: true, Tone: readingTone(text)},
 		{Title: textColCtlUpdates, Optional: true, Dimmed: true, Flex: true, Tone: readingTone(text)}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNoValue, NoGroup: textCtlNoGroup}, keys, text)
@@ -193,6 +194,14 @@ func controlReason(reason string) (short, why, next kittui.TextID) {
 		return textCtlShortInvalid, textCtlWhyInvalid, textCtlNextInvalid
 	case "timeout":
 		return textCtlShortTimeout, textCtlWhyTimeout, textCtlNextTimeout
+	case control.CodeRelayMissing:
+		return textCtlShortRelayMissing, textCtlWhyRelayMissing, textCtlNextRelayMissing
+	case control.CodeRelayDenied:
+		return textCtlShortRelayDenied, textCtlWhyRelayDenied, textCtlNextRelayDenied
+	case control.CodeRelayNotFound:
+		return textCtlShortRelayNotFound, textCtlWhyRelayNotFound, textCtlNextRelayNotFound
+	case control.CodeRelayUnreachable:
+		return textCtlShortRelayDown, textCtlWhyRelayDown, textCtlNextRelayDown
 	}
 	return textCtlShortOther, textCtlWhyOther, textCtlNextTimeout
 }
@@ -244,7 +253,7 @@ func (m *Model) fillHosts(hosts []control.HostEntry) {
 			swap = t.Lookup(textCtlSwapOpen)
 		}
 		grouped = grouped || h.Group != ""
-		items[i] = kittui.ListItem{ID: id, Group: h.Group, SearchText: h.Group, Cells: []string{controlHostLabel(h), m.controlWord(h), swap, version, cpu, mem, disk, m.controlChecked(h), alerts, m.backupCell(h), m.updatesCell(h)}}
+		items[i] = kittui.ListItem{ID: id, Group: h.Group, SearchText: h.Group, Cells: []string{controlHostLabel(h), m.controlWord(h), swap, version, cpu, mem, disk, m.controlChecked(h), m.wayWord(h.Route), alerts, m.backupCell(h), m.updatesCell(h)}}
 		c.byID[id] = h
 	}
 	if err := c.list.SetItems(items); err != nil {
@@ -348,7 +357,7 @@ func (m *Model) controlFooter(common, nav []kittui.Hint) []kittui.Hint {
 		back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 		return append(append(append([]kittui.Hint{back}, m.controlHints()...), common...), scrollHints()...)
 	}
-	return m.listFooter(m.ctl.list, len(m.ctl.byID), textKeyDetails, append(m.controlGroupHints(), common...), nav)
+	return m.listFooter(m.ctl.list, len(m.ctl.byID), textKeyDetails, append(m.controlHostHints(), common...), nav)
 }
 
 // controlScroll moves the open view by a scroll key; it leads to the tab line from the top.

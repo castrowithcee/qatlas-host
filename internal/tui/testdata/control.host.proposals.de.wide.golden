@@ -2,8 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
        [ g Gruppe ] [ z Zurückziehen ] [ x Einen Dienst neu starten ] [ p Rezept installieren ] [ u Updates einspielen ]
-│ Alarme                   2                                                                                           │
-│ Letztes Backup           2026-10-28 03:05:00 ok                                                                      │
 │ Offene Updates           7 (2 Sicherheit), Neustart                                                                  │
 │ Neustart nötig           ja                                                                                          │
 │ Paketliste aktualisiert  2026-10-28 06:00:00                                                                         │
@@ -18,6 +16,8 @@
 ╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse                                 web.example.org                                                              │
 │ Port                                    22                                                                           │
+│ Über qrelay                             -                                                                            │
+│ Zuletzt genutzter Weg                   -                                                                            │
 │ Typ des Host-Keys                       ssh-ed25519                                                                  │
 │ Kennung dieser Leitstelle auf dem Host  office                                                                       │
 │ Rolle                                   anfragen                                                                     │
@@ -41,4 +41,4 @@
 │ 10-24 09:00  fehlgeschlagen: Den Dienst worker.service neu starten                                                   │
 │ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  s Schlüssel zeigen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                  ↑/↓ Scrollen  52/52
+esc Zurück  o Weg  s Schlüssel zeigen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen           ↑/↓ Scrollen  54/54
