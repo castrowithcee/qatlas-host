@@ -2,14 +2,10 @@ package hostchange
 
 import (
 	"context"
-	"encoding/json"
-	"errors"
 	"fmt"
-	"os"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
-	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 )
 
 // ActionProxySwitch is "proxy.switch <traefik|caddy>": the reverse proxy that qhost leads is replaced by the other
@@ -144,19 +140,6 @@ func (a recipeActions) switchParts(oldRec recipe.Recipe, old proxy, newRec recip
 	if err != nil {
 		return nil, err
 	}
-	_, names, _ := stackOf(newRec, "", values)
-	for i, p := range install {
-		if p.kind == partStackCommit {
-			install[i].kind = partProxyRoutes
-			install[i].plan.Capture = func(context.Context) (json.RawMessage, error) {
-				return json.Marshal(stackHeadState{Recipe: target.recipe})
-			}
-			install[i].plan.Sentence = fmt.Sprintf("Write the file of each route for %s and the file that joins it to the network of each stack a route leads to, "+
-				"and let the deploy service commit them with the files of the stack. The list of routes is not changed. The stack then rolls out by itself.", target.title)
-			install[i].plan.Commands = []Command{{Argv: append([]string{stepRouteApply, "proxy", target.recipe}, names...), Builtin: true}}
-			install[i].plan.Resolve = nil
-		}
-	}
 	parts := append([]recipePart{removeOld[0], down}, removeOld[1:]...)
 	parts = append(parts, install...)
 	state, err := switchStatePart(old, target, values)
@@ -190,7 +173,7 @@ func switchSentence(old, target proxy, values map[string]string, parts []recipeP
 	s := fmt.Sprintf("Switch the reverse proxy from %s to %s. Both use the ports 80 and 443, so %s is stopped and removed first: from then until %s runs, "+
 		"usually some seconds, no domain is served. %s", old.title, target.title, old.title, target.title, joinSentences(parts))
 	s += fmt.Sprintf(" The list of routes, the networks of your app stacks and the data of both proxies stay: %s gets a file for every route and joins the same "+
-		"networks; the certificates of %s are not used by %s, which gets new ones. Undo puts the files of %s back and stops %s; %s stays stopped until "+
+		"networks; the certificates of %s are not used by %s, which gets new ones. Undo puts the files of %s back, with a file for every route of the list as it is then, and stops %s; %s stays stopped until "+
 		"'qhost stack start %s'.", target.title, old.title, target.title, old.title, target.title, old.title, old.recipe)
 	if len(values) > 0 {
 		s += " Settings carried over: " + settingsText(values) + "."
@@ -214,98 +197,4 @@ func settingsText(values map[string]string) string {
 		out = append(out, k+"="+v)
 	}
 	return strings.Join(out, ", ")
-}
-
-// switchProxyRoutes writes the routes of the list for the proxy of recipe name, which has its files in the stack
-// folder, and commits them with those files in one go. Nothing runs before the commit, so the proxy starts with
-// every route in place; then a run of the stack is started.
-func switchProxyRoutes(ctx context.Context, name string, stackFiles []string) error {
-	p, ok := proxyOf(name)
-	if !ok {
-		return fmt.Errorf("built-in step %s has the wrong arguments", stepRouteApply)
-	}
-	if bound, err := stackService.Bound(ctx, recipe.StackRoot); err != nil || !bound {
-		return fmt.Errorf("%s is not a source of the deploy service: %v", recipe.StackRoot, err)
-	}
-	data, err := routes.ReadFile(routeListPath())
-	if err != nil {
-		return err
-	}
-	l, err := routes.Decode(data)
-	if err != nil {
-		return err
-	}
-	files := stackPaths(p.recipe, stackFiles)
-	if err := writeProxyRoutes(ctx, p, l, &files); err != nil {
-		return err
-	}
-	if err := stackService.Commit(ctx, recipe.StackRoot, files); err != nil {
-		return err
-	}
-	// The commit alone starts no run when the files equal those of an earlier run of this stack, as on the way back.
-	return stackService.Start(ctx, p.recipe)
-}
-
-// inverseProxyRoutes removes what the part wrote: the files of the routes and the file that joins the proxy to the
-// networks, which qhost marked as its own, and commits that.
-func inverseProxyRoutes(ps recipePartState) (Plan, error) {
-	var st stackHeadState
-	if err := decodeState(ps.State, &st); err != nil {
-		return Plan{}, err
-	}
-	if _, ok := proxyOf(st.Recipe); !ok {
-		return Plan{}, errors.New("the recorded state of the proxy is not usable")
-	}
-	return Plan{Sentence: "Remove the files of the routes and the join of the networks that qhost wrote for " + st.Recipe + ", and let the deploy service commit that.",
-		Commands: []Command{{Argv: []string{stepRouteApply, "unproxy", st.Recipe}, Builtin: true}}}, nil
-}
-
-// removeProxyRoutes takes the files of the routes of a proxy away and commits that. The folder of the routes goes when
-// it is empty.
-func removeProxyRoutes(ctx context.Context, name string) error {
-	p, ok := proxyOf(name)
-	if !ok {
-		return fmt.Errorf("built-in step %s has the wrong arguments", stepRouteApply)
-	}
-	var files []string
-	changed, err := p.format.Sync(p.routesDir(), routes.List{}, routeGateway)
-	if err != nil {
-		return err
-	}
-	for _, n := range changed {
-		files = append(files, p.recipe+"/"+p.dir+"/"+n)
-	}
-	joined, err := routes.SyncOverride(p.stackDir(), p.recipe, routes.List{})
-	if joined {
-		files = append(files, p.recipe+"/"+routes.OverrideFile)
-	}
-	if err != nil {
-		return err
-	}
-	_ = os.Remove(p.routesDir())
-	return stackService.Commit(ctx, recipe.StackRoot, files)
-}
-
-// runProxyRouteStep runs the steps of the switch of a proxy: "proxy <recipe> <stack files...>" writes the routes and
-// commits them with the files of the stack, "unproxy <recipe>" takes them away again.
-func runProxyRouteStep(ctx context.Context, args []string, bad error) error {
-	if args[0] == "unproxy" {
-		if len(args) != 2 {
-			return bad
-		}
-		return removeProxyRoutes(ctx, args[1])
-	}
-	if len(args) < 3 {
-		return bad
-	}
-	for _, f := range args[2:] {
-		if !recipe.ValidStackFile(f) {
-			return bad
-		}
-	}
-	return switchProxyRoutes(ctx, args[1], args[2:])
-}
-
-func isProxyVerb(argv []string) bool {
-	return len(argv) > 2 && (argv[1] == "proxy" || argv[1] == "unproxy")
 }

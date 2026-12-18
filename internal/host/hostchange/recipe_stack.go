@@ -224,6 +224,9 @@ func (a recipeActions) stackInstallParts(rec recipe.Recipe, values map[string]st
 		}
 		return commit.plan.Commands, nil
 	}
+	if p, ok := proxyOf(rec.Name); ok {
+		commit = proxyCommitPart(commit, p, names)
+	}
 	parts = append(parts, commit)
 	if sp, ok := stackSecretsPart(rec); ok {
 		parts = append(parts, sp)
@@ -454,6 +457,10 @@ func inverseStack(ps recipePartState) (Plan, error) {
 		plan.Sentence = "Let the deploy service commit the files of the stack " + st.Recipe + " as they are now, so that the " +
 			"repository matches the folder again. A stack that is put back stays stopped until 'qhost stack start'."
 		plan.Commands = []Command{stackCommand(stepStackCommit, st.Recipe, st.Files)}
+		if p, ok := proxyOf(st.Recipe); ok {
+			plan.Sentence += " Where the proxy is back, the files of the routes are written from the list of routes as it is now." + p.differing()
+			plan.Commands = []Command{proxyRoutesCommand(verbProxy, p, st.Files)}
+		}
 	}
 	if st.Start {
 		plan.Sentence += " Start the stack " + st.Recipe + " with a run of the deploy service."

@@ -471,6 +471,9 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 
 // isBuiltinBlockCommand reports whether the built-in step c is one of a block.
 func isBuiltinBlockCommand(c Command) bool {
+	if c.Argv[0] == stepRouteApply {
+		return isProxyVerb(c.Argv) // a reverse proxy stack goes and comes with the files of the routes
+	}
 	return slicesContains(stackStepNames, c.Argv[0]) ||
 		slicesContains([]string{stepFileWrite, stepFileRemove, stepFolderCreate, stepRecipeState, stepTailscaleLogout}, c.Argv[0])
 }

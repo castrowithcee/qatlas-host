@@ -97,6 +97,7 @@ rt_cleanup() {
 	rt_started=
 	log 'scenario: removing what the section traefik-routes started'
 	as_admin "sudo qhost route remove a.$rt_domain --confirm" >/dev/null 2>&1 || true
+	as_admin "sudo qhost route remove b.$rt_domain --confirm" >/dev/null 2>&1 || true
 	as_admin "sudo qhost route remove h.$rt_domain --confirm" >/dev/null 2>&1 || true
 	as_admin "sudo qhost route remove m.$rt_domain --confirm" >/dev/null 2>&1 || true
 	as_admin "sudo qhost route remove n.$rt_domain --confirm" >/dev/null 2>&1 || true
@@ -322,7 +323,7 @@ rt_stack_running() {
 # the service on the host. After each switch the same two requests are answered as before, the list of routes and the
 # network of route-a are as they were, and the second install of a proxy is refused while one is led. It ends with Traefik
 # installed and no route, as scenario_traefik_routes left it. A last step removes Traefik, undoes and repeats the removal,
-# installs Caddy, which answers a route, and installs Traefik again.
+# installs Caddy, which answers a route, and, after the list of routes changed without a proxy, installs Traefik again.
 scenario_proxy_switch() {
 	[ -n "$rt_started" ] || fail 'the stacks of the section traefik-routes are not there'
 	step 'a route to route-a and a route to a demo service on the host are added, and Traefik answers both'
@@ -391,10 +392,26 @@ scenario_proxy_switch() {
 	as_admin "sudo qhost route remove a.$rt_domain --confirm" >/dev/null 2>&1 || fail 'route remove of a failed'
 	wait_for 'the route files to be committed' 120 rt_git_clean
 
-	step 'Caddy is removed and Traefik installed again, as the section found it'
+	step 'a proxy that goes takes its route files along, and Traefik installed again serves the routes the list has then'
+	out=$(as_admin "sudo qhost --output json route add a.$rt_domain stack route-a app 8080 --cert internal --confirm 2>&1") || fail "route add failed: $out"
 	out=$(as_admin 'sudo qhost --output json software remove caddy --confirm 2>&1') || fail "software remove caddy failed: $out"
+	out=$(docker exec "$host" sh -c 'cd /srv/qhost/stacks/caddy && ls -d routes/qhost-* compose.override.yaml 2>/dev/null' || true)
+	[ -z "$out" ] || fail "the removed proxy left files of the routes: $out"
+	rt_git ls-tree -r --name-only HEAD | grep '^caddy/' && fail 'the commit still has files of the removed proxy'
+	as_admin "sudo qhost route remove a.$rt_domain --confirm" >/dev/null 2>&1 || fail 'route remove of a without a proxy failed'
+	out=$(as_admin "sudo qhost --output json route add b.$rt_domain stack route-b app 8080 --cert internal --confirm 2>&1") || fail "route add without a proxy failed: $out"
+	rt_deploy route-b
 	out=$(as_admin 'sudo qhost --output json software install traefik --confirm 2>&1') || fail "software install traefik after the removal failed: $out"
 	wait_for 'the proxy stack to run' 180 rt_proxy_running
+	wait_for 'Traefik to answer the new route' 120 rt_answers b.$rt_domain 'route-b 1.0.0'
+	rt_unanswered a.$rt_domain || fail 'Traefik serves a route that is not in the list any more'
+	out=$(docker exec "$host" ls /srv/qhost/stacks/traefik/dynamic)
+	[ "$out" = qhost-b.routes.test.yml ] || fail "Traefik has other route files than the list: $out"
+
+	step 'the route is removed again, as the section found it'
+	as_admin "sudo qhost route remove b.$rt_domain --confirm" >/dev/null 2>&1 || fail 'route remove of b failed'
+	wait_for 'the route files to be committed' 120 rt_git_clean
+	wait_for 'Traefik to stop answering for b.routes.test' 90 rt_unanswered b.$rt_domain
 	log 'scenario: the routes to route-a and to the host were answered by Traefik, by Caddy and by Traefik again, with the list and the network unchanged; Caddy ran after the removal of Traefik'
 }
 
