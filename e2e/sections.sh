@@ -43,6 +43,7 @@ host-tui       scenario_ssh_port
 host-tui       scenario_security_assess
 host-setup     scenario_host_setup
 host-setup     scenario_host_setup_file
+host-setup     scenario_host_setup_recipes
 host-resources scenario_host_resources
 software       scenario_software
 epel           scenario_epel

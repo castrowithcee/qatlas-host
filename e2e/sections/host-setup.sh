@@ -26,7 +26,12 @@
 # qhost kept no copy of the file. The file lies in the directory of the section and goes with it; the host is put back
 # as in the first scenario. The steps of the first scenario that this one repeats (port, closing list, second start)
 # are not run again.
-# Needs install: the host service, which the changes report to. The simulated host has an administrator of the
+# scenario_host_setup_recipes sets up the recipes of a setup file on a second simulated host without Docker and deploy
+# service: the file names Traefik, Docker and the ports 80 and 443. A file with an unknown recipe is refused and names it.
+# One confirmation installs Docker, then Traefik with the deploy service, and opens both ports with their reason. ufw is
+# on before, so that nothing waits for a login. The host goes at the end.
+# Needs install: the host service, which the changes report to. It uses the helpers of the sections docker, software and
+# traefik-routes. The simulated host has an administrator of the
 # scenario, which has no password and no SSH key, so root is the only account that can start the setup.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -519,4 +524,65 @@ scenario_host_setup_file() {
 	step 'setup file: the host is put back as it was found'
 	hs_restore
 	log "scenario: sudo qhost setup --file ran the file in three logins, created $hs_name with its key, hardened SSH, locked root, turned ufw on with port $hs_fw_port and its reason, set up the automatic updates and fail2ban, listed the unknown entry and the SSH port as open, and kept neither the file nor its password"
+}
+
+# hs_recipes_diagnose logs what shows why the recipes of the setup file did not all run.
+hs_recipes_diagnose() {
+	log 'scenario: the recipes of the setup file did not behave as expected; their diagnosis follows'
+	log "scenario: screen: $(tui_screen 2>&1)"
+	log "scenario: software: $(as_admin 'qhost software list --output table 2>&1')"
+	log "scenario: journal: $(as_admin 'sudo qhost host journal --output table 2>&1' | cut -c 1-200)"
+	log "scenario: containers: $(docker exec "$host" docker ps -a --format '{{.Names}} {{.Image}} {{.Status}}' 2>&1)"
+	log "scenario: ufw: $(docker exec "$host" ufw status 2>&1)"
+	log "scenario: journal of the deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 40 --no-pager 2>&1)"
+}
+
+scenario_host_setup_recipes() {
+	if [ "$host_os" != debian ]; then
+		log 'scenario: the recipes of a setup file are proved on Debian only, as the ports need ufw'
+		return
+	fi
+	step 'setup file with recipes: an unknown recipe is refused by its name'
+	hs_main_host=$host
+	docker_nodocker_start
+	trap 'hs_recipes_diagnose' EXIT
+	tui_log=$work/tui-host-setup-recipes-screens.log
+	: >"$tui_log"
+	hs_rows=90
+	hs_file=/root/e2e-recipes.yaml
+	if out=$(printf 'format: 1\nrecipes: [docker, nginx]\n' | docker exec -i "$host" qhost profile check --setup 2>&1); then fail "an unknown recipe was accepted: $out"; fi
+	printf '%s' "$out" | grep -q 'nginx.* is not a recipe' || fail "the refusal does not name the recipe: $out"
+
+	step 'setup file with recipes: one y installs Docker, then Traefik with the deploy service, and opens the ports 80 and 443'
+	docker exec "$host" ufw --force enable >/dev/null 2>&1 || fail 'ufw could not be turned on'
+	printf 'format: 1\nfirewall:\n  ports:\n    - {port: 80, reason: e2e web}\n    - {port: 443, reason: e2e web}\nrecipes: [traefik, docker]\n' |
+		docker exec -i "$host" sh -c "cat >'$hs_file' && chmod 600 '$hs_file'" || fail 'cannot write the setup file'
+	# The file server for download.docker.com holds port 443, which Traefik publishes: it goes once Docker is installed.
+	docker exec -d "$host" sh -c 'until dpkg-query -W -f "\${Status}" docker-compose-plugin 2>/dev/null | grep -q "install ok installed"; do sleep 0.2; done
+		pkill -f "e2e-fakes fil[e]s"'
+	hs_start "sudo qhost setup --file $hs_file"
+	tui_wait 'Set up the host from the file?' 60
+	tui_has '- recipes: runs' || fail "the overview does not show the recipes as running: $(tui_screen)"
+	tui_send y
+	tui_wait 'Done: ' 420
+	tui_send Enter
+	tui_wait 'Not done by the setup file' 60
+	if tui_has 'Entry recipes' || tui_has 'Software > Recipes ('; then fail "the page lists a recipe as open: $(tui_screen)"; fi
+	hs_quit
+	for hs_recipe in docker traefik; do
+		[ "$(software_status "$hs_recipe")" = installed ] || fail "software list shows $(software_status "$hs_recipe") for $hs_recipe, want installed"
+	done
+	[ "$(docker exec "$host" systemctl is-active qhost-deploy)" = active ] || fail 'the deploy service does not run after the setup file'
+	wait_for 'the Traefik stack to run' 180 rt_stack_running traefik
+	for hs_port in 80 443; do
+		docker exec "$host" ufw status | grep -E "^$hs_port/tcp " | grep -qF 'e2e web' || fail "ufw does not hold the port $hs_port with its reason: $(docker exec "$host" ufw status)"
+	done
+
+	step 'setup file with recipes: the second host goes'
+	trap - EXIT
+	docker rm -f -v "$host" >/dev/null
+	docker volume rm "$host-docker" "$host-containerd" >/dev/null
+	host=$hs_main_host
+	unset tui_user hs_rows
+	log 'scenario: a setup file installed Docker and Traefik with the deploy service and opened the ports 80 and 443'
 }
