@@ -1,8 +1,13 @@
 package tui
 
-import kittui "github.com/castrowithcee/qatlas-kit/tui"
+import (
+	"maps"
 
-// The texts of choosing unclear files into the first commit of a folder of files.
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+)
+
+// The texts of choosing unclear files into the first commit of a folder of files; the catalog takes those of its stacks
+// staying stopped along.
 const (
 	textAnswerChoose  kittui.TextID = "answer.choose"
 	textTitleInclude  kittui.TextID = "title.include"
@@ -18,7 +23,7 @@ const (
 )
 
 func includeEnglish() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	out := map[kittui.TextID]string{
 		textAnswerChoose:      "choose files",
 		textTitleInclude:      "Choose unclear files",
 		textFieldInclude:      "Files to take",
@@ -30,10 +35,12 @@ func includeEnglish() map[kittui.TextID]string {
 		textUnclearForm:       "%s (%s)",
 		textExcludedChoosable: "%s: %s, can be chosen with qhost source move --include",
 	}
+	maps.Copy(out, folderStartEnglish())
+	return out
 }
 
 func includeGerman() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	out := map[kittui.TextID]string{
 		textAnswerChoose:      "Dateien wählen",
 		textTitleInclude:      "Unklare Dateien wählen",
 		textFieldInclude:      "Dateien übernehmen",
@@ -45,4 +52,6 @@ func includeGerman() map[kittui.TextID]string {
 		textUnclearForm:       "%s (%s)",
 		textExcludedChoosable: "%s: %s, mit qhost source move --include wählbar",
 	}
+	maps.Copy(out, folderStartGerman())
+	return out
 }

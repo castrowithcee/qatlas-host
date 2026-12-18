@@ -99,13 +99,13 @@ func newSourceAddCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 		},
 	}
 	add.Flags().StringVar(&url, "url", "", "SSH address of the repository to clone, to expect as origin, or to join a folder of files with; a missing or empty folder without it is created empty")
-	add.Flags().StringVar(&fingerprint, "fingerprint", "",
-		"expected SHA256 fingerprint of the server's host key; required without a terminal")
+	add.Flags().StringVar(&fingerprint, "fingerprint", "", "expected SHA256 fingerprint of the server's host key; required without a terminal")
 	add.Flags().StringVar(&engine, "engine", "", "Docker engine of the stack folder: system (default) or rootless:<user>")
 	add.Flags().StringVar(&expectEffect, "expect-effect", "",
 		"effect fingerprint from 'source inspect'; refuses with state-changed, changing nothing, when the effect differs now")
 	add.Flags().StringArrayVar(&include, "include", nil, includeUsage)
 	remoteFlags(add, &expectState, &expectCommit)
+	addStoppedFlag(add)
 	gate = program.AddGate(add, cobracli.Gates{Question: true})
 	return add
 }
@@ -322,7 +322,7 @@ func executeSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 		return err
 	}
 	var added control.SourceAddResult
-	if err := credentialCall(c, state, control.SourceAddCommand, control.SourceAddArgs{Path: path}, &added); err != nil {
+	if err := credentialCall(c, state, control.SourceAddCommand, control.SourceAddArgs{Path: path, Stopped: stacksStopped(c)}, &added); err != nil {
 		return err
 	}
 	return encodeAdded(c, program, path, []output.Field{
@@ -367,7 +367,7 @@ func executeSourceFiles(c *cobra.Command, program *cobracli.Program, state *notR
 		return err
 	}
 	var added control.SourceAddResult
-	args := control.SourceAddArgs{Path: path, Files: shown.PlannedFiles, Include: include}
+	args := control.SourceAddArgs{Path: path, Files: shown.PlannedFiles, Include: include, Stopped: stacksStopped(c)}
 	callService := credentialCall
 	if remote != nil {
 		args.URL, args.Fingerprint, args.ExpectState, args.ExpectCommit = remote.address, remote.fingerprint, remote.cmp.State, remote.cmp.Commit

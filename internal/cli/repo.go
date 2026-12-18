@@ -278,7 +278,7 @@ func bindRepo(c *cobra.Command, state *notRunning, url, dir string, probe contro
 	if err := prepareFolder(c, dir, create); err != nil {
 		return res, err
 	}
-	args := control.RepoSetArgs{URL: url, Dir: dir, Fingerprint: probe.Fingerprint}
+	args := control.RepoSetArgs{URL: url, Dir: dir, Fingerprint: probe.Fingerprint, Stopped: stacksStopped(c)}
 	err := repoCall(c, state, control.RepoSetCommand, args, &res)
 	return res, err
 }

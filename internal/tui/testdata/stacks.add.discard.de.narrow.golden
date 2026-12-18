@@ -9,9 +9,9 @@
          ╚═════════════════════════════════════════════╝
   ╔═ Änderungen verwerfen ═══════════════════════════╗  
   ║ ⚠ Die Änderungen an diesem Formular verwerfen?   ║  
-  ║                                                  ║  
-  ║ Die Änderungen, die Sie hier gemacht haben,      ║  
-  ║ gehen verloren.                                  ║  
+  ║                                                  ║─╮
+  ║ Die Änderungen, die Sie hier gemacht haben,      ║ │
+  ║ gehen verloren.                                  ║─╯
   ║                                                  ║  
   ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
   ║ y ja, ausführen  n/esc/enter abbrechen           ║  

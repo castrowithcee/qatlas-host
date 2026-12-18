@@ -597,7 +597,7 @@ func (s *inspectService) addFilesRemote(ctx context.Context, a control.SourceAdd
 	if string(cmp.State) != a.ExpectState || cmp.Commit != a.ExpectCommit {
 		return nil, errRemoteChanged
 	}
-	if err := confirmedFiles(a.Files, plan, access); err != nil {
+	if err := confirmedAdd(a, plan, access); err != nil {
 		return nil, err
 	}
 	switch cmp.State {
@@ -628,11 +628,7 @@ func (s *inspectService) addFilesRemote(ctx context.Context, a control.SourceAdd
 		}
 		pushed = true
 	}
-	conf, rev, err := r.set.load()
-	if err != nil {
-		return nil, err
-	}
-	if _, err := r.set.add(rc, conf, rev, nil); err != nil {
+	if err := r.set.addConfirmed(rc, a); err != nil {
 		return nil, err
 	}
 	return control.SourceAddResult{ID: rc.ID, Path: a.Path, Kind: control.SourceKindRemote, Head: commit, Files: plan.committedFiles(), Pushed: pushed}, nil

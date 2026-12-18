@@ -3,6 +3,7 @@ package engine
 import (
 	"context"
 	"errors"
+	"time"
 )
 
 // ErrRanBefore refuses work that is only for a stack that never ran.
@@ -30,6 +31,9 @@ func (s StackState) awaitsFirstRun() bool {
 	return s.Stopped != nil && s.Deployed == "" && s.LastRun == nil
 }
 
+// NeverDeployed tells whether no run of the stack has ended well yet.
+func (s StackState) NeverDeployed() bool { return s.Deployed == "" }
+
 // AwaitsFirstRun refuses a stack that is not stopped or ran before.
 func (e *Engine) AwaitsFirstRun(name string) error {
 	cur, _, err := e.Stack(name)
@@ -39,8 +43,9 @@ func (e *Engine) AwaitsFirstRun(name string) error {
 	return err
 }
 
-// FirstRun clears the stopped mark of a stack that never ran and starts its run as Trigger does, in one step: no poll
-// comes between the two. When the run does not start, the mark stays.
+// FirstRun clears the stopped mark of a stack that was never deployed and starts its run as Trigger does, in one step: no
+// poll comes between the two. When the run does not start, the mark stays. A stack that is not stopped or was deployed
+// before is refused with ErrRanBefore.
 func (e *Engine) FirstRun(ctx context.Context, name string) (RunInfo, error) {
 	if e.cfg.Deployer == nil {
 		return RunInfo{}, ErrNoDeployer
@@ -57,8 +62,12 @@ func (e *Engine) FirstRun(ctx context.Context, name string) (RunInfo, error) {
 	if err != nil {
 		return RunInfo{}, err
 	}
-	if err := e.AwaitsFirstRun(name); err != nil {
+	cur, _, err := e.Stack(name)
+	if err != nil {
 		return RunInfo{}, err
+	}
+	if cur.Stopped == nil || !cur.NeverDeployed() {
+		return RunInfo{}, ErrRanBefore
 	}
 	if err := e.MarkStopped([]string{name}, false); err != nil {
 		return RunInfo{}, err
@@ -68,4 +77,14 @@ func (e *Engine) FirstRun(ctx context.Context, name string) (RunInfo, error) {
 		return info, errors.Join(err, e.MarkStopped([]string{name}, true))
 	}
 	return info, nil
+}
+
+// stoppedFinding says since when the stack is stopped and what starts it. One that was never deployed may have no
+// containers to start.
+func stoppedFinding(s StackState) Finding {
+	way := "no run starts until 'qhost stack start'"
+	if s.NeverDeployed() {
+		way = "it was never deployed: restore its data from a backup, or start it without with 'qhost stack deploy'"
+	}
+	return Finding{Kind: FindingStopped, Detail: "stopped by the operator since " + s.Stopped.Since.UTC().Format(time.RFC3339) + "; " + way}
 }
