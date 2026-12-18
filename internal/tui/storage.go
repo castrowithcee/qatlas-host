@@ -159,13 +159,6 @@ func (m *Model) storageHints() []kittui.Hint {
 	return []kittui.Hint{{Action: actStorageClean, Label: textKeyStorageClean, Priority: 3}}
 }
 
-func (m *Model) storageBar() []kittui.BarAction {
-	if !m.storageReady() {
-		return nil
-	}
-	return []kittui.BarAction{barAction(actStorageClean, textKeyStorageClean, kittui.ButtonNormal)}
-}
-
 func (m *Model) storageAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if id != actStorageClean || !m.storageReady() {
 		return nil, false

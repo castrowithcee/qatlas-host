@@ -67,11 +67,11 @@ func (m *Model) backupsFooter(common, nav []kittui.Hint) []kittui.Hint {
 	return m.backupTargetsFooter(common, nav)
 }
 
-func (m *Model) backupsBarActions() []kittui.BarAction {
+func (m *Model) backupsButtons() []kittui.Hint {
 	if m.bk.page == bkRegular {
-		return m.backupRegularBarActions()
+		return m.backupRegularButtons()
 	}
-	return m.backupTargetsBarActions()
+	return m.backupTargetsButtons()
 }
 
 // backupsAction runs a key of the page shown; handled is false for a key it has no action for.

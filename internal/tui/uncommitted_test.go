@@ -106,7 +106,7 @@ func TestChangesAreNotOfferedOnACleanFolder(t *testing.T) {
 			t.Fatalf("the footer offers %s on a clean host", h.Action)
 		}
 	}
-	if slices.ContainsFunc(m.stacksBarActions(), func(a kittui.BarAction) bool { return a.Action == actChanges }) {
+	if slices.ContainsFunc(m.stacksButtons(), func(a kittui.Hint) bool { return a.Action == actChanges }) {
 		t.Fatal("the bar offers the changes on a clean host")
 	}
 }
@@ -114,8 +114,8 @@ func TestChangesAreNotOfferedOnACleanFolder(t *testing.T) {
 // The bar offers the changes on the row of a stack of a folder that has some.
 func TestBarOffersChangesOnAStackRow(t *testing.T) {
 	m, _ := uncommittedModel(t, i18n.English, uncommittedBackend(), true, wideWidth)
-	if !slices.ContainsFunc(m.stacksBarActions(), func(a kittui.BarAction) bool { return a.Action == actChanges }) {
-		t.Fatalf("the bar lacks the changes: %+v", m.stacksBarActions())
+	if !slices.ContainsFunc(m.stacksButtons(), func(a kittui.Hint) bool { return a.Action == actChanges }) {
+		t.Fatalf("the bar lacks the changes: %+v", m.stacksButtons())
 	}
 }
 

@@ -8,14 +8,14 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// barActions are the actions of the shown screen for the action bar of the frame. An area whose screen has
+// pageButtons are the actions of the shown screen for the action bar of the frame. An area whose screen has
 // actions of its own adds them here; the footer leaves out the hints of the actions that stand in the bar.
-func (m *Model) barActions() []kittui.BarAction {
+func (m *Model) pageButtons() []kittui.Hint {
 	if m.doctorShown() {
-		return m.dv.view.BarActions()
+		return barHints(m.dv.view.BarActions())
 	}
 	if b := m.shownBrowser(); b != nil {
-		return b.BarActions()
+		return barHints(b.BarActions())
 	}
 	// The form of a tab page is the page itself and keeps the bar of its tab.
 	tabPage := m.area == areaSettings && m.formShown() && m.set.form.tabPage()
@@ -23,40 +23,49 @@ func (m *Model) barActions() []kittui.BarAction {
 		return nil
 	}
 	if m.area == areaControl {
-		return m.controlBarActions()
+		return m.controlHints()
 	}
-	return m.areaBarActions()
+	return m.areaButtons()
 }
 
-// areaBarActions are the actions of the area's own screen, once no page covers it.
-func (m *Model) areaBarActions() []kittui.BarAction {
+// areaButtons are the actions of the area's own screen, once no page covers it.
+func (m *Model) areaButtons() []kittui.Hint {
 	switch {
-	case m.stacksBarShown():
-		return m.stacksBarActions()
+	case m.stacksButtonsShown():
+		return m.stacksButtons()
 	case m.area == areaDetail && m.pick == nil:
 		if _, ok := m.rows[m.chosen]; ok {
-			return m.detailBarActions()
+			return m.detailButtons()
 		}
 	case m.area == areaContainers:
-		return m.containerBarActions()
+		return m.containerButtons()
 	case m.area == areaRuns:
-		return m.runsBarActions()
+		return m.runsButtons()
 	case m.area == areaProposals && m.pv.open:
-		return m.proposalBarActions()
+		return m.proposalButtons()
 	case m.area == areaSettings:
-		return m.settingsBarActions()
+		return m.settingsButtons()
 	case m.area == areaSystem:
-		return m.systemBarActions()
+		return m.systemButtons()
 	case m.area == areaSecurity:
-		return m.securityBarActions()
+		return m.securityButtons()
 	case m.area == areaBackups:
-		return m.backupsBarActions()
+		return m.backupsButtons()
 	case m.area == areaSoftware:
-		return m.softwareBarActions()
+		return m.softwareButtons()
 	case m.area == areaNetwork:
-		return m.networkBarActions()
+		return m.networkButtons()
 	}
 	return nil
+}
+
+func pageButton(a kittui.ActionID, label kittui.TextID) kittui.Hint {
+	return kittui.Hint{Action: a, Label: label}
+}
+
+// dangerButton is the button of an action that destroys.
+func dangerButton(a kittui.ActionID, label kittui.TextID) kittui.Hint {
+	return kittui.Hint{Action: a, Label: label, Button: kittui.ButtonDanger}
 }
 
 // shownFiles is the place whose browser the workspace draws, nil while another page covers it.
@@ -91,7 +100,7 @@ func (m *Model) shownBrowser() *kittui.FileBrowser {
 // actionClick is a click on a button or hint that stands for an action: the shown file browser runs its own
 // actions, any other takes the way of the key.
 func (m *Model) actionClick(id kittui.ActionID) tea.Cmd {
-	if cmd, ok := m.barClick(id); ok {
+	if cmd, ok := m.browserClick(id); ok {
 		return cmd
 	}
 	if key, ok := m.keyOf(id); ok {
@@ -100,9 +109,9 @@ func (m *Model) actionClick(id kittui.ActionID) tea.Cmd {
 	return nil
 }
 
-// barClick runs a click on a button of the action bar through the file browser that offers the action, as its
+// browserClick runs a click on a button of the action bar through the file browser that offers the action, as its
 // key does; false where no shown browser offers it.
-func (m *Model) barClick(id kittui.ActionID) (tea.Cmd, bool) {
+func (m *Model) browserClick(id kittui.ActionID) (tea.Cmd, bool) {
 	v := m.shownFiles()
 	if v == nil || v.browser == nil || !slices.ContainsFunc(v.browser.BarActions(), func(a kittui.BarAction) bool { return a.Action == id }) {
 		return nil, false
@@ -113,4 +122,20 @@ func (m *Model) barClick(id kittui.ActionID) (tea.Cmd, bool) {
 	}
 	m.setZone(kittui.ZoneRows)
 	return m.fileResult(v, r), true
+}
+
+func barHints(bar []kittui.BarAction) []kittui.Hint {
+	var out []kittui.Hint
+	for _, a := range bar {
+		out = append(out, kittui.Hint{Action: a.Action, Label: a.Label, Button: a.Kind})
+	}
+	return out
+}
+
+func barActions(hints []kittui.Hint) []kittui.BarAction {
+	var out []kittui.BarAction
+	for _, h := range hints {
+		out = append(out, kittui.BarAction{Action: h.Action, Label: h.Label, Kind: h.Button})
+	}
+	return out
 }

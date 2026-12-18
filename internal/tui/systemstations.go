@@ -227,10 +227,10 @@ func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	return append(append(own, common...), nav...)
 }
 
-func (m *Model) stationBarActions() []kittui.BarAction {
-	out := []kittui.BarAction{barButton(actAdd, textKeyInvite), barButton(actPair, textKeyPair), barButton(actStationRekey, textKeyStationRekey)}
+func (m *Model) stationButtons() []kittui.Hint {
+	out := []kittui.Hint{pageButton(actAdd, textKeyInvite), pageButton(actPair, textKeyPair), pageButton(actStationRekey, textKeyStationRekey)}
 	if _, ok := m.selectedStation(); ok {
-		out = append(out, kittui.BarAction{Action: actRemove, Label: textKeyRemove, Kind: kittui.ButtonDanger})
+		out = append(out, dangerButton(actRemove, textKeyRemove))
 	}
 	return out
 }

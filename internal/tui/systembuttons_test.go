@@ -11,7 +11,7 @@ import (
 
 func systemBarIDs(m *Model) []kittui.ActionID {
 	var ids []kittui.ActionID
-	for _, a := range m.systemBarActions() {
+	for _, a := range m.systemButtons() {
 		ids = append(ids, a.Action)
 	}
 	return ids
@@ -22,7 +22,7 @@ func TestSystemPagesBarOnlyTheActionsThatGoForTheRow(t *testing.T) {
 	if got, want := systemBarIDs(m), []kittui.ActionID{actAdd, actEdit, actRemove}; !slices.Equal(got, want) {
 		t.Fatalf("users: %v, want %v", got, want)
 	}
-	if b := m.systemBarActions(); b[2].Kind != kittui.ButtonDanger {
+	if b := m.systemButtons(); b[2].Button != kittui.ButtonDanger {
 		t.Errorf("delete is not a danger button")
 	}
 	m.setZone(kittui.ZoneSubtabs)
@@ -63,12 +63,12 @@ func TestSystemPagesBarOnlyTheActionsThatGoForTheRow(t *testing.T) {
 func TestSystemBarHoldsNothingWhileAFormOrASearchTakesTheKeys(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	send(m, "/")
-	if got := m.barActions(); len(got) != 0 {
+	if got := m.pageButtons(); len(got) != 0 {
 		t.Fatalf("search: %v, want none", got)
 	}
 	send(m, "esc", "n")
-	if !formOpen(m) || len(m.barActions()) != 0 {
-		t.Fatalf("form open %v, bar %v, want a form and no bar", formOpen(m), m.barActions())
+	if !formOpen(m) || len(m.pageButtons()) != 0 {
+		t.Fatalf("form open %v, bar %v, want a form and no bar", formOpen(m), m.pageButtons())
 	}
 }
 
@@ -104,7 +104,7 @@ func TestSystemBarGivesWayFromTheLeftAtNarrowWidth(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, 40, 40)
 	m.setZone(kittui.ZoneSubtabs)
 	send(m, "right", "down")
-	if len(m.systemBarActions()) != 4 {
+	if len(m.systemButtons()) != 4 {
 		t.Fatal("the group has no four actions")
 	}
 	screen := m.render()

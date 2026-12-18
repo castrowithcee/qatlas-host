@@ -106,13 +106,11 @@ func (p *updatesPage) updatesHints() []kittui.Hint {
 		{Action: actUpdatesSecurity, Label: textKeyUpdSecurity, Priority: 3}}
 }
 
-// updatesBarActions are the buttons of the updates page.
-func (m *Model) updatesBarActions() []kittui.BarAction {
-	var out []kittui.BarAction
+// updatesButtons are the buttons of the updates page.
+func (m *Model) updatesButtons() []kittui.Hint {
+	var out []kittui.Hint
 	if m.sys.updatesList() != nil {
-		for _, h := range m.sys.upd.updatesHints() {
-			out = append(out, barButton(h.Action, h.Label))
-		}
+		out = m.sys.upd.updatesHints()
 	}
-	return append(append(out, m.rebootBarActions()...), m.autoBarActions()...)
+	return append(append(out, m.rebootButtons()...), m.autoButtons()...)
 }

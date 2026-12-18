@@ -33,10 +33,10 @@ func TestTheFileBrowserShowsItsActionsInTheBarAndAClickRunsThem(t *testing.T) {
 	}
 }
 
-// barLabels reads the actions of the bar of the frame in the order of their weight.
-func barLabels(m *Model) []string {
+// buttonNames reads the actions of the bar of the frame in the order of their weight.
+func buttonNames(m *Model) []string {
 	var out []string
-	for _, a := range m.barActions() {
+	for _, a := range m.pageButtons() {
 		out = append(out, string(a.Action))
 	}
 	return out
@@ -59,7 +59,7 @@ func TestTheContainerBarShowsOnlyWhatTheMarkedContainerAllows(t *testing.T) {
 			if tt.detail {
 				send(m, "enter")
 			}
-			if got := barLabels(m); !slices.Equal(got, tt.want) {
+			if got := buttonNames(m); !slices.Equal(got, tt.want) {
 				t.Fatalf("bar = %v, want %v", got, tt.want)
 			}
 		})
@@ -69,7 +69,7 @@ func TestTheContainerBarShowsOnlyWhatTheMarkedContainerAllows(t *testing.T) {
 func TestTheContainerBarOffersOnlyAdoptOnAForeignGroupRow(t *testing.T) {
 	m := ctModel(t, containersBackend())
 	send(m, "home", "left")
-	if got := barLabels(m); !slices.Equal(got, []string{"new"}) {
+	if got := buttonNames(m); !slices.Equal(got, []string{"new"}) {
 		t.Fatalf("bar = %v", got)
 	}
 }

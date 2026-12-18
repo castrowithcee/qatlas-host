@@ -9,7 +9,7 @@ import (
 
 func runsBarIDs(m *Model) []string {
 	var ids []string
-	for _, a := range m.barActions() {
+	for _, a := range m.pageButtons() {
 		ids = append(ids, string(a.Action))
 	}
 	return ids

@@ -13,7 +13,7 @@ import (
 
 func proposalBarLabels(m *Model) []tui.TextID {
 	var ids []tui.TextID
-	for _, a := range m.barActions() {
+	for _, a := range m.pageButtons() {
 		ids = append(ids, a.Label)
 	}
 	return ids
@@ -55,7 +55,7 @@ func TestProposalBarShowsButtonsWithoutRepeatingThemInTheFooterAndAClickActs(t *
 	if !formOpen(m) {
 		t.Fatalf("a click on expiry did not open the form the key opens\n%s", m.render())
 	}
-	if len(m.barActions()) != 0 {
+	if len(m.pageButtons()) != 0 {
 		t.Fatal("the bar stands over a form")
 	}
 }

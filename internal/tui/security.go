@@ -240,29 +240,29 @@ func (m *Model) securityFooter(common, nav []kittui.Hint) []kittui.Hint {
 	return append(append(m.securityHints(), common...), nav...)
 }
 
-func (m *Model) securityBarActions() []kittui.BarAction {
+func (m *Model) securityButtons() []kittui.Hint {
 	switch m.sec.page {
 	case secAssess:
-		return m.assessBarActions()
+		return m.assessHints()
 	case secAnomalies:
 		if m.knownOffered() {
-			return []kittui.BarAction{barButton(actKnown, textKeyKnown)}
+			return []kittui.Hint{pageButton(actKnown, textKeyKnown)}
 		}
 		return nil
 	case secFirewall:
-		return m.firewallBarActions()
+		return m.firewallHints()
 	case secSetup:
-		return m.fsBarActions()
+		return m.fsHints()
 	}
-	var out []kittui.BarAction
+	var out []kittui.Hint
 	if m.sshHardenable() {
-		out = append(out, barButton(actEdit, textKeySSHHarden))
+		out = append(out, pageButton(actEdit, textKeySSHHarden))
 	}
 	if m.sshPortOffered() {
-		out = append(out, barButton(actAdd, m.sshPortLabel()))
+		out = append(out, pageButton(actAdd, m.sshPortLabel()))
 	}
 	if m.sshVPNOffered() {
-		out = append(out, barButton(actSSHVPN, m.sshVPNLabel()))
+		out = append(out, pageButton(actSSHVPN, m.sshVPNLabel()))
 	}
 	return out
 }

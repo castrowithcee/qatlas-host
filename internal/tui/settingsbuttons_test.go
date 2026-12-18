@@ -12,7 +12,7 @@ import (
 // barKeys are the actions of the Settings bar in order.
 func barKeys(m *Model) []kittui.ActionID {
 	var ids []kittui.ActionID
-	for _, a := range m.barActions() {
+	for _, a := range m.pageButtons() {
 		ids = append(ids, a.Action)
 	}
 	return ids

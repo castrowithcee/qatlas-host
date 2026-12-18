@@ -75,13 +75,6 @@ func (m *Model) followLabel() kittui.TextID {
 	return textKeyFollowHost
 }
 
-func (m *Model) followBar() []kittui.BarAction {
-	if !m.followShown() {
-		return nil
-	}
-	return []kittui.BarAction{barAction(actFollowHost, m.followLabel(), kittui.ButtonNormal)}
-}
-
 // askFollowSwitch asks to switch the setting to the other value.
 func (m *Model) askFollowSwitch() tea.Cmd {
 	if !m.followShown() {

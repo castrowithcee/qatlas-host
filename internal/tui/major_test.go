@@ -44,12 +44,12 @@ func TestTheTableShowsTheUpdateAndTheMajorTogether(t *testing.T) {
 func TestTheMajorActionStandsInTheBarOnlyWithAMajor(t *testing.T) {
 	m := newTestModel(t, i18n.English, majorBackend(), wideWidth, 40)
 	send(m, "enter")
-	if got := barIDs(m); len(got) == 0 || !slices.Contains(got, actMajor) {
+	if got := buttonIDs(m); len(got) == 0 || !slices.Contains(got, actMajor) {
 		t.Fatalf("bar with a major: %v", got)
 	}
 	m = newTestModel(t, i18n.English, demoBackend(), wideWidth, 40)
 	send(m, "enter")
-	if got := barIDs(m); slices.Contains(got, actMajor) {
+	if got := buttonIDs(m); slices.Contains(got, actMajor) {
 		t.Fatalf("bar without a major: %v", got)
 	}
 }
