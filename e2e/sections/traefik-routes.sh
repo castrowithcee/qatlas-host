@@ -9,13 +9,17 @@
 # Traefik labels of its own: qhost route list shows them as found labels, and neither its files, its container nor
 # its network change. A stack with two services, route-m, has a route to each: both answer, also after the stack is rolled out again, and
 # ending the join of one service leaves the other answering. Between the two, scenario_proxy_switch moves the routes to Caddy and back (see there). Whatever the section started is removed at its end and when it fails.
-# Debian only. Needs install: the host service and the release with the recipe.
+# On the Rocky Linux hosts firewalld leads the firewall during the whole section and Docker is restarted after it, as at
+# boot; on Debian ufw is on for the steps with a route to the host.
+# Needs install: the host service and the release with the recipe. Uses the helpers fwp_restore of the section access and
+# fwd_save and fwd_restore of the section firewalld.
 # Leaves the host as before: no stacks of the section, no source /srv/qhost/stacks, no recipe state of Traefik.
 # Sourced by run.sh; defines only functions and constants.
 
 rt_domain=routes.test
 rt_started=
 rt_hostsvc=rt-hostsvc
+rt_fwd=
 
 # rt_git runs git in the local source of the stacks as root, which owns its .git.
 rt_git() {
@@ -110,7 +114,7 @@ rt_cleanup() {
 	done
 	docker exec "$host" docker rm -f "$rt_hostsvc" >/dev/null 2>&1 || true
 	docker rm -f "$prefix-rt-outside" >/dev/null 2>&1 || true
-	fwp_restore >/dev/null 2>&1 || true
+	rt_ufw_off >/dev/null 2>&1 || true
 	for name in route-a route-b route-l route-m; do
 		qd stack network leave "$name" >/dev/null 2>&1 || true
 	done
@@ -126,6 +130,7 @@ rt_cleanup() {
 		docker exec "$host" rm -f "$rt_dropin" || fail 'cannot remove the stack folders drop-in'
 	fi
 	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
+	rt_fw_end
 }
 
 scenario_traefik_routes() {
@@ -137,6 +142,7 @@ scenario_traefik_routes() {
 	if docker exec "$host" test -e "$rt_dropin"; then docker exec "$host" cat "$rt_dropin" >"$rt_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
 	trap 'rt_diagnose; rt_cleanup' EXIT
 	rt_started=1
+	rt_fw_begin
 	[ "$(software_status traefik)" = missing ] || fail "software list shows $(software_status traefik) for traefik, want missing"
 
 	step 'software install traefik writes the stack and the proxy runs, with its ports and without a Docker socket'
@@ -240,16 +246,64 @@ rt_outside_reaches() {
 	docker exec "$prefix-rt-outside" curl -s --max-time 5 -o /dev/null "http://$rt_host_ip:8080/"
 }
 
-# rt_ufw_8080 prints the lines of ufw status that name port 8080.
-rt_ufw_8080() {
-	docker exec "$host" ufw status | grep -F 8080/tcp
+# rt_fw_begin has firewalld lead the Rocky Linux host, with Docker started after it, and rt_fw_end puts both back.
+rt_fw_begin() {
+	[ "$host_os" != debian ] || return 0
+	fwd_save
+	rt_fwd=1
+	docker exec "$host" systemctl start firewalld >/dev/null 2>&1 || fail 'firewalld could not be started'
+	wait_for 'firewalld to run' 30 docker exec "$host" firewall-cmd --state
+	docker exec "$host" systemctl restart docker >/dev/null 2>&1 || fail 'Docker could not be restarted after firewalld'
+	wait_for 'Docker to run after firewalld' 60 docker exec "$host" docker info
+}
+rt_fw_end() {
+	[ -n "$rt_fwd" ] || return 0
+	rt_fwd=
+	fwd_restore
+	docker exec "$host" systemctl restart docker >/dev/null 2>&1 || fail 'Docker could not be restarted without firewalld'
+	wait_for 'Docker to run without firewalld' 60 docker exec "$host" docker info
 }
 
-# rt_host_route proves the target "host": the proxy reaches a service on the host, ufw opens the port for the proxy
+# rt_ufw_on and rt_ufw_off turn ufw on and back off on Debian; on the Rocky Linux hosts firewalld runs already.
+rt_ufw_on() {
+	[ "$host_os" = debian ] || return 0
+	docker exec "$host" ufw --force enable >/dev/null 2>&1 || fail 'ufw could not be turned on'
+}
+rt_ufw_off() {
+	[ "$host_os" = debian ] || return 0
+	fwp_restore
+}
+
+# rt_fw_8080 prints every rule of the firewall that names port 8080; of firewalld those of both configurations.
+rt_fw_8080() {
+	case $host_os in
+	debian) docker exec "$host" ufw status | grep -F 8080/tcp ;;
+	*) docker exec "$host" sh -c 'for p in "" --permanent; do firewall-cmd $p --list-ports; firewall-cmd $p --list-rich-rules; done' | grep -w 8080 ;;
+	esac
+}
+
+# rt_fw_for_proxy fails unless the firewall lets the network of the proxy, and nobody else, in on port 8080, with the reason.
+rt_fw_for_proxy() {
+	rules=$(rt_fw_8080) || fail 'the firewall shows no rule for port 8080'
+	if [ "$host_os" = debian ]; then
+		printf '%s\n' "$rules" | grep -qE 'ALLOW +10\.213\.42\.0/24' || fail "the rule for port 8080 does not name the proxy network: $rules"
+		printf '%s\n' "$rules" | grep -q 'reverse proxy route to h.routes.test' || fail "the rule for port 8080 lacks its reason: $rules"
+		printf '%s\n' "$rules" | grep -qE 'ALLOW +Anywhere' && fail "port 8080 is open for everyone: $rules"
+		return 0
+	fi
+	want='rule family="ipv4" source address="10.213.42.0/24" port port="8080" protocol="tcp" accept'
+	[ "$rules" = "$want
+$want" ] || fail "firewalld does not have just the rule for the proxy network in both configurations: $rules"
+	out=$(as_admin 'sudo qhost --output json host firewall 2>&1') || true
+	printf '%s' "$out" | jq -e '[.ports[] | select(.port == 8080 and .reason == "reverse proxy route to h.routes.test")] | length > 0' >/dev/null ||
+		fail "host firewall does not show port 8080 with its reason: $out"
+}
+
+# rt_host_route proves the target "host": the proxy reaches a service on the host, the firewall opens the port for the proxy
 # network only, and the removal of the route closes it again.
 rt_host_route() {
-	step 'ufw is on, a demo service listens on port 8080 of the host, and a container outside the host cannot reach it'
-	docker exec "$host" ufw --force enable >/dev/null 2>&1 || fail 'ufw could not be turned on'
+	step 'the firewall is on, a demo service listens on port 8080 of the host, and a container outside the host cannot reach it'
+	rt_ufw_on
 	docker exec "$host" docker run -d --name "$rt_hostsvc" --network host -e DEMO_NAME=host-svc -e DEMO_VERSION=1.0.0 \
 		"registry.$domain/demo/app:1.0.0" >/dev/null || fail 'cannot start the demo service on the host'
 	wait_for 'the demo service on the host' 60 docker exec "$host" curl -sf --max-time 5 -o /dev/null http://127.0.0.1:8080/
@@ -259,15 +313,12 @@ rt_host_route() {
 		fail 'cannot start the outside container'
 	! rt_outside_reaches || fail "port 8080 of the host answers a container outside before the route"
 
-	step 'qhost route add sends h.routes.test to port 8080 on the host and opens ufw for the proxy network only'
+	step 'qhost route add sends h.routes.test to port 8080 on the host and opens the firewall for the proxy network only'
 	out=$(as_admin "sudo qhost --output json route add h.$rt_domain host 8080 --cert internal --confirm 2>&1") || fail "route add to the host failed: $out"
 	wait_for 'the route files to be committed' 120 rt_git_clean
 	rt_git show HEAD:traefik/dynamic/qhost-h.routes.test.yml | grep -qF 'http://10.213.42.1:8080' ||
 		fail "the file of the route does not lead to the gateway of the proxy network: $(rt_git show HEAD:traefik/dynamic/qhost-h.routes.test.yml)"
-	rules=$(rt_ufw_8080) || fail "ufw status shows no rule for port 8080: $(docker exec "$host" ufw status)"
-	printf '%s\n' "$rules" | grep -qE 'ALLOW +10\.213\.42\.0/24' || fail "the rule for port 8080 does not name the proxy network: $rules"
-	printf '%s\n' "$rules" | grep -q 'reverse proxy route to h.routes.test' || fail "the rule for port 8080 lacks its reason: $rules"
-	printf '%s\n' "$rules" | grep -qE 'ALLOW +Anywhere' && fail "port 8080 is open for everyone: $rules"
+	rt_fw_for_proxy
 
 	step 'the route answers over HTTPS with the service on the host, and the port stays closed to the outside'
 	wait_for 'the proxy to answer for h.routes.test with the host service' 90 rt_answers h.$rt_domain 'host-svc 1.0.0'
@@ -277,11 +328,11 @@ rt_host_route() {
 	as_admin "sudo qhost route remove h.$rt_domain --confirm" >/dev/null 2>&1 || fail 'route remove of the host route failed'
 	wait_for 'the route files to be committed' 120 rt_git_clean
 	wait_for 'the proxy to stop answering for h.routes.test' 90 rt_unanswered h.$rt_domain
-	! rt_ufw_8080 >/dev/null || fail "ufw still has a rule for port 8080: $(rt_ufw_8080)"
+	! rt_fw_8080 >/dev/null || fail "the firewall still has a rule for port 8080: $(rt_fw_8080)"
 	docker exec "$host" docker rm -f "$rt_hostsvc" >/dev/null
 	docker rm -f "$prefix-rt-outside" >/dev/null
-	fwp_restore
-	log 'scenario: h.routes.test answered with the service on the host, ufw let in the proxy network only, and the removal closed the port'
+	rt_ufw_off
+	log 'scenario: h.routes.test answered with the service on the host, the firewall let in the proxy network only, and the removal closed the port'
 }
 
 # ps_caddy_running succeeds when the Caddy stack ran at least once and its container is up.
@@ -327,7 +378,7 @@ rt_stack_running() {
 scenario_proxy_switch() {
 	[ -n "$rt_started" ] || fail 'the stacks of the section traefik-routes are not there'
 	step 'a route to route-a and a route to a demo service on the host are added, and Traefik answers both'
-	docker exec "$host" ufw --force enable >/dev/null 2>&1 || fail 'ufw could not be turned on'
+	rt_ufw_on
 	docker exec "$host" docker run -d --name "$rt_hostsvc" --network host -e DEMO_NAME=host-svc -e DEMO_VERSION=1.0.0 \
 		"registry.$domain/demo/app:1.0.0" >/dev/null || fail 'cannot start the demo service on the host'
 	wait_for 'the demo service on the host' 60 docker exec "$host" curl -sf --max-time 5 -o /dev/null http://127.0.0.1:8080/
@@ -351,7 +402,7 @@ scenario_proxy_switch() {
 	rt_git ls-tree -r --name-only HEAD | grep -qx 'caddy/routes/qhost-a.routes.test.caddy' || fail "the commit lacks the file of the route a: $(rt_git ls-tree -r --name-only HEAD)"
 	rt_git ls-tree -r --name-only HEAD | grep -qx 'caddy/routes/qhost-h.routes.test.caddy' || fail 'the commit lacks the file of the route h'
 	rt_git show HEAD:caddy/routes/qhost-h.routes.test.caddy | grep -qF 'http://10.213.42.1:8080' || fail 'the route h does not lead to the gateway of the proxy network'
-	rt_ufw_8080 | grep -qE 'ALLOW +10\.213\.42\.0/24' || fail "the rule of ufw for port 8080 changed: $(rt_ufw_8080)"
+	rt_fw_for_proxy
 	[ "$(as_admin 'qhost route list' | grep -F routes.test)" = "$(printf '%s\n' "$routes_before" | grep -F routes.test)" ] || fail 'qhost route list shows other routes after the switch'
 	as_admin 'qhost route list' | grep -F 'running container caddy-caddy-1' && fail 'route list shows the Caddy of qhost as a Caddy it did not set up'
 
@@ -373,7 +424,7 @@ scenario_proxy_switch() {
 	as_admin "sudo qhost route remove h.$rt_domain --confirm" >/dev/null 2>&1 || fail 'route remove of h failed'
 	wait_for 'the route files to be committed' 120 rt_git_clean
 	docker exec "$host" docker rm -f "$rt_hostsvc" >/dev/null
-	fwp_restore
+	rt_ufw_off
 
 	step 'software remove traefik frees the network range, its undo runs Traefik again, and software install caddy runs'
 	out=$(as_admin 'sudo qhost --output json software remove traefik --confirm 2>&1') || fail "software remove traefik failed: $out"
