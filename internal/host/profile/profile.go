@@ -68,6 +68,9 @@ type Options struct {
 	// Setup reads the file as a one-time setup file, the only kind that may carry a plain password. The
 	// password is never stored or printed.
 	Setup bool
+	// KnownRecipes refuses a recipe that this version does not have. A stored profile is read without it, so that an
+	// assigned profile written for another version stays readable.
+	KnownRecipes bool
 }
 
 // ErrFormat marks a file whose format version cannot be read; the text names the cause without any value.

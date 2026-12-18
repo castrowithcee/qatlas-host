@@ -14,8 +14,10 @@
 # deleted with its home, and the password and keys of root are as before. The password of
 # the new administrator is a pending change at its first login, which the section checks and then clears with chage,
 # because the change itself is a dialog of PAM outside what this section proves.
-# On the simulated Rocky Linux hosts the section ends after the required steps: SSH is hardened through the unit sshd,
-# the closing list names the port, and part 2 (ufw, apt) is left to the Debian host. The host is put back the same way.
+# On the simulated Rocky Linux hosts SSH is hardened through the unit sshd, the closing list names the port and the
+# firewall, and of part 2 the second start as root runs the firewall: firewalld goes on with SSH open, the login still
+# works and a new login of the administrator confirms it. The rest of part 2 (apt) is left to the Debian host. The host is
+# put back the same way. The take-back of firewalld at its deadline is proved in selinux-vm.sh.
 # scenario_host_setup_file sets up a host that has only root from a setup file given with --file: the file holds the
 # administrator with key and password, ssh.harden, the firewall with one port and its reason, the automatic updates,
 # fail2ban and an entry that does not exist. The overview shows each entry, and one confirmation per login runs every
@@ -26,7 +28,12 @@
 # qhost kept no copy of the file. The file lies in the directory of the section and goes with it; the host is put back
 # as in the first scenario. The steps of the first scenario that this one repeats (port, closing list, second start)
 # are not run again.
-# Needs install: the host service, which the changes report to. The simulated host has an administrator of the
+# scenario_host_setup_recipes sets up the recipes of a setup file on a second simulated host without Docker and deploy
+# service: the file names Traefik, Docker and the ports 80 and 443. A file with an unknown recipe is refused and names it.
+# One confirmation installs Docker, then Traefik with the deploy service, and opens both ports with their reason. ufw is
+# on before, so that nothing waits for a login. The host goes at the end.
+# Needs install: the host service, which the changes report to. It uses the helpers of the sections docker, software and
+# traefik-routes. The simulated host has an administrator of the
 # scenario, which has no password and no SSH key, so root is the only account that can start the setup.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -214,6 +221,62 @@ hs_part_two() {
 	hs_quit
 }
 
+# hs_firewalld runs the firewall step of part 2 from the page of the second start as root on a host of the RHEL family,
+# and confirms it in a new login of the administrator.
+hs_firewalld() {
+	step 'the firewall step as root: firewalld goes on with SSH open and waits for a new login, which keeps the login of the key working'
+	hs_offer 'Turn on the firewall firewalld.'
+	tui_send Enter
+	tui_wait 'Turn on the firewall firewalld?' 15
+	tui_has 'If Docker runs' || fail "the question does not say what happens to Docker: $(tui_screen)"
+	tui_send y
+	hs_done
+	hs_quit
+	[ "$(docker exec "$host" systemctl is-active firewalld)" = active ] || fail 'firewalld is not active after the step'
+	[ "$(docker exec "$host" systemctl is-enabled firewalld)" = enabled ] || fail 'firewalld does not start at boot after the step'
+	docker exec "$host" firewall-cmd --list-services | grep -qw ssh || fail "firewalld does not let SSH in: $(docker exec "$host" firewall-cmd --list-all)"
+	wait_for 'Docker to run again' 60 docker exec "$host" docker info
+	out=$(hs_ssh "$hs_name") || fail "the key does not log $hs_name in with firewalld on: $out"
+	if hs_fw_confirmed; then fail 'the firewall is confirmed before any new login'; fi
+
+	step 'a new login of the administrator confirms the firewall in the page'
+	# a login confirms only if it began after the change, and the start of a login is known to the second
+	sleep 2
+	hs_admin_setup
+	tui_wait 'The firewall is on and SSH stays open on port' 30
+	tui_send Enter
+	tui_wait 'Confirm the firewall?' 10
+	tui_send y
+	tui_wait 'The change stays' 60
+	wait_for 'the journal to show the firewall as confirmed' 30 hs_fw_confirmed
+	tui_wait 'Optional: move SSH' 30
+	hs_skip_all
+	if tui_has 'Firewall: Security'; then fail "the closing list names the firewall although the step is done: $(tui_screen)"; fi
+	hs_quit
+}
+
+# hs_firewalld_off turns the firewalld off that the image starts at boot, so that no firewall leads the host, and keeps
+# what hs_firewalld_undo puts back.
+hs_firewalld_off() {
+	fwd_save
+	hs_fwd_was=$(docker exec "$host" systemctl is-active firewalld || true)
+	docker exec "$host" systemctl disable --now firewalld >/dev/null 2>&1 || fail 'cannot stop firewalld'
+	hs_fwd_off=yes
+}
+
+# hs_firewalld_undo takes the firewall back through the journal and puts back what hs_firewalld_off found.
+hs_firewalld_undo() {
+	hs_undo firewall.enable
+	[ "$(docker exec "$host" systemctl is-active firewalld 2>&1 || true)" != active ] || fail 'firewalld still runs after the undo'
+	[ "$(docker exec "$host" systemctl is-enabled firewalld 2>&1 || true)" = disabled ] || fail 'firewalld starts at boot after the undo'
+	fwd_restore
+	docker exec "$host" systemctl enable firewalld >/dev/null 2>&1 || fail 'cannot let firewalld start at boot again'
+	if [ "$hs_fwd_was" = active ]; then docker exec "$host" systemctl start firewalld || fail 'cannot start firewalld again'; fi
+	docker exec "$host" systemctl restart docker || fail 'cannot restart Docker after the undo'
+	wait_for 'Docker to run after the undo' 60 docker exec "$host" docker info
+	hs_fwd_off=
+}
+
 # hs_part_two_undo puts the host back as part 2 left it.
 hs_part_two_undo() {
 	hs_undo recipe.install
@@ -268,7 +331,7 @@ EOF2
 # hs_restore puts the host back as hs_prepare found it: what part 2 and the first part did is undone through the
 # journal, the administrator is deleted with its home, and the password and keys of root are as before.
 hs_restore() {
-	[ "$host_os" != debian ] || hs_part_two_undo
+	if [ "$host_os" = debian ]; then hs_part_two_undo; elif [ -n "${hs_fwd_off:-}" ]; then hs_firewalld_undo; fi
 	hs_undo user.lock
 	hs_undo ssh.harden
 	docker exec "$host" pkill -u "$hs_name" || true
@@ -319,6 +382,7 @@ hs_check_secured() {
 scenario_host_setup() {
 	step 'root is the only account that can start: the administrator of the scenario has no SSH key, root has a password and a key'
 	hs_prepare host-setup
+	[ "$host_os" = debian ] || hs_firewalld_off
 
 	step 'sudo qhost setup as root opens the page with every required step open and offers the setup file'
 	hs_start 'sudo qhost setup'
@@ -371,9 +435,9 @@ scenario_host_setup() {
 	step 'skipping every offered optional step puts each on the closing list with its way'
 	tui_wait 'The first setup is done' 30
 	hs_skip_all
-	hs_ways="'SSH port: Security > SSH'"
+	hs_ways="'SSH port: Security > SSH' 'Firewall: Security > Firewall'"
 	if [ "$host_os" = debian ]; then
-		hs_ways="$hs_ways 'Firewall: Security > Firewall' 'Automatic security updates: Host > Updates' 'Blocking of failed logins: Software, recipe fail2ban' 'Not part of this setup'"
+		hs_ways="$hs_ways 'Automatic security updates: Host > Updates' 'Blocking of failed logins: Software, recipe fail2ban' 'Not part of this setup'"
 	fi
 	eval "set -- $hs_ways"
 	for hs_way in "$@"; do
@@ -398,6 +462,9 @@ scenario_host_setup() {
 	if [ "$host_os" = debian ]; then
 		hs_start 'sudo qhost setup'
 		hs_part_two
+	else
+		hs_start 'sudo qhost setup'
+		hs_firewalld
 	fi
 	if grep -qF "$hs_pw" "$tui_log"; then fail 'the password of the administrator is on a captured screen'; fi
 
@@ -519,4 +586,65 @@ scenario_host_setup_file() {
 	step 'setup file: the host is put back as it was found'
 	hs_restore
 	log "scenario: sudo qhost setup --file ran the file in three logins, created $hs_name with its key, hardened SSH, locked root, turned ufw on with port $hs_fw_port and its reason, set up the automatic updates and fail2ban, listed the unknown entry and the SSH port as open, and kept neither the file nor its password"
+}
+
+# hs_recipes_diagnose logs what shows why the recipes of the setup file did not all run.
+hs_recipes_diagnose() {
+	log 'scenario: the recipes of the setup file did not behave as expected; their diagnosis follows'
+	log "scenario: screen: $(tui_screen 2>&1)"
+	log "scenario: software: $(as_admin 'qhost software list --output table 2>&1')"
+	log "scenario: journal: $(as_admin 'sudo qhost host journal --output table 2>&1' | cut -c 1-200)"
+	log "scenario: containers: $(docker exec "$host" docker ps -a --format '{{.Names}} {{.Image}} {{.Status}}' 2>&1)"
+	log "scenario: ufw: $(docker exec "$host" ufw status 2>&1)"
+	log "scenario: journal of the deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 40 --no-pager 2>&1)"
+}
+
+scenario_host_setup_recipes() {
+	if [ "$host_os" != debian ]; then
+		log 'scenario: the recipes of a setup file are proved on Debian only, as the ports need ufw'
+		return
+	fi
+	step 'setup file with recipes: an unknown recipe is refused by its name'
+	hs_main_host=$host
+	docker_nodocker_start
+	trap 'hs_recipes_diagnose' EXIT
+	tui_log=$work/tui-host-setup-recipes-screens.log
+	: >"$tui_log"
+	hs_rows=90
+	hs_file=/root/e2e-recipes.yaml
+	if out=$(printf 'format: 1\nrecipes: [docker, nginx]\n' | docker exec -i "$host" qhost profile check --setup 2>&1); then fail "an unknown recipe was accepted: $out"; fi
+	printf '%s' "$out" | grep -q 'nginx.* is not a recipe' || fail "the refusal does not name the recipe: $out"
+
+	step 'setup file with recipes: one y installs Docker, then Traefik with the deploy service, and opens the ports 80 and 443'
+	docker exec "$host" ufw --force enable >/dev/null 2>&1 || fail 'ufw could not be turned on'
+	printf 'format: 1\nfirewall:\n  ports:\n    - {port: 80, reason: e2e web}\n    - {port: 443, reason: e2e web}\nrecipes: [traefik, docker]\n' |
+		docker exec -i "$host" sh -c "cat >'$hs_file' && chmod 600 '$hs_file'" || fail 'cannot write the setup file'
+	# The file server for download.docker.com holds port 443, which Traefik publishes: it goes once Docker is installed.
+	docker exec -d "$host" sh -c 'until dpkg-query -W -f "\${Status}" docker-compose-plugin 2>/dev/null | grep -q "install ok installed"; do sleep 0.2; done
+		pkill -f "e2e-fakes fil[e]s"'
+	hs_start "sudo qhost setup --file $hs_file"
+	tui_wait 'Set up the host from the file?' 60
+	tui_has '- recipes: runs' || fail "the overview does not show the recipes as running: $(tui_screen)"
+	tui_send y
+	tui_wait 'Done: ' 420
+	tui_send Enter
+	tui_wait 'Not done by the setup file' 60
+	if tui_has 'Entry recipes' || tui_has 'Software > Recipes ('; then fail "the page lists a recipe as open: $(tui_screen)"; fi
+	hs_quit
+	for hs_recipe in docker traefik; do
+		[ "$(software_status "$hs_recipe")" = installed ] || fail "software list shows $(software_status "$hs_recipe") for $hs_recipe, want installed"
+	done
+	[ "$(docker exec "$host" systemctl is-active qhost-deploy)" = active ] || fail 'the deploy service does not run after the setup file'
+	wait_for 'the Traefik stack to run' 180 rt_stack_running traefik
+	for hs_port in 80 443; do
+		docker exec "$host" ufw status | grep -E "^$hs_port/tcp " | grep -qF 'e2e web' || fail "ufw does not hold the port $hs_port with its reason: $(docker exec "$host" ufw status)"
+	done
+
+	step 'setup file with recipes: the second host goes'
+	trap - EXIT
+	docker rm -f -v "$host" >/dev/null
+	docker volume rm "$host-docker" "$host-containerd" >/dev/null
+	host=$hs_main_host
+	unset tui_user hs_rows
+	log 'scenario: a setup file installed Docker and Traefik with the deploy service and opened the ports 80 and 443'
 }

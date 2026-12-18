@@ -452,3 +452,10 @@ func TestFolderAddAsRootRunsNoSudo(t *testing.T) {
 		t.Fatalf("requests %+v, adds %v", f.reqs, b.sourceAdds)
 	}
 }
+
+func TestFolderAddWithoutRootShowsTheOptionThatKeepsTheStacksStopped(t *testing.T) {
+	f := &addFlow{res: control.SourceInspectResult{Path: repoDir, Case: control.SourceCaseLocal}, effect: effectExample, stopped: true}
+	if got := f.sudoArgs(); !slices.Equal(got, []string{"source", "add", "--stopped", "--expect-effect", effectExample, "--yes", "--output", "json", "--", repoDir}) {
+		t.Fatalf("args %q", got)
+	}
+}

@@ -10,17 +10,24 @@ import (
 	"testing"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
 type routeExec struct {
 	runs int
 	ufw  *routeUfw
+	fwd  *routeFirewalld
 }
 
 func (e *routeExec) Run(_ context.Context, c Command) ([]byte, error) {
 	e.runs++
-	if !c.Builtin {
+	switch {
+	case c.Argv[0] == hostfirewall.FirewallCmd:
+		return nil, e.fwd.change(c)
+	case c.Builtin && c.Argv[0] == stepFileWrite:
+		return nil, e.fwd.write(c)
+	case !c.Builtin:
 		return nil, e.ufw.run(c)
 	}
 	return nil, runRouteStep(c)

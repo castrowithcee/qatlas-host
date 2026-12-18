@@ -176,20 +176,12 @@ func proxyRemoveParts(rec recipe.Recipe, p proxy) []recipePart {
 }
 
 // stackOrProxyInstallParts are the parts of the install of a container recipe; a reverse proxy gets the part that clears
-// a network left behind after the part that binds the source, because that one refuses a host without Docker first. Its
-// commit also starts a run: a proxy that was removed or switched away comes back with the files of its last run, and
-// such a commit alone starts none.
+// a network left behind after the part that binds the source, because that one refuses a host without Docker first.
 func (a recipeActions) stackOrProxyInstallParts(rec recipe.Recipe, values map[string]string, enable bool) ([]recipePart, error) {
 	parts, err := a.stackInstallParts(rec, values, enable)
 	p, isProxy := proxyOf(rec.Name)
 	if !isProxy || err != nil {
 		return parts, err
-	}
-	for i := range parts {
-		if parts[i].kind == partStackCommit {
-			parts[i].plan.Sentence += fmt.Sprintf(" A run of %s is started too, because a commit of files equal to those of its last run starts none.", p.title)
-			parts[i].plan.Commands = append(parts[i].plan.Commands, Command{Argv: []string{stepRouteApply, "start", p.recipe}, Builtin: true})
-		}
 	}
 	return append(parts[:1:1], append([]recipePart{leftoverNetworkPart(p)}, parts[1:]...)...), nil
 }

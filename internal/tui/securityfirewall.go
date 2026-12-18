@@ -186,6 +186,8 @@ func (m *Model) firewallView(width, height int) string {
 	switch {
 	case m.reasonsKept():
 		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFwReadsOnlyRules), width)...)
+	case m.enableOffered():
+		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFwCanEnable, r.CanEnable), width)...)
 	case !m.firewallLed():
 		lines = append(lines, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textFwCannotChange), width)...)
 	}

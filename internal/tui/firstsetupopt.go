@@ -3,8 +3,6 @@ package tui
 import (
 	"fmt"
 	"slices"
-	"strconv"
-	"strings"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -86,14 +84,7 @@ func (m *Model) fsOptionalAsk(a firstsetup.Action, ask *hostAsk) {
 	t, s := m.text, &m.sec.setup
 	switch a.ID {
 	case hostchange.ActionFirewallEnable:
-		ports := make([]string, len(s.st.Ports))
-		for i, p := range s.st.Ports {
-			ports[i] = strconv.Itoa(p)
-		}
-		ask.question, ask.revertAfter = t.Lookup(textAskFsFirewall), sshRevertAfter
-		ask.lead = []kittui.DialogLine{{Text: t.Lookup(textAskFsFwWhat, strings.Join(ports, ", "))},
-			{Text: t.Lookup(textAskFsFwBack, sshRevertAfter), Style: kittui.StyleWarn}}
-		ask.doneBack = func(string) string { return t.Lookup(textFsFwDone, sshRevertAfter) }
+		m.enableAsk(ask, s.st.Firewall, m.fsSSHPorts())
 	case hostchange.ActionFirewallContainers:
 		ask.question = t.Lookup(textAskFwContainers)
 		// Asking is enough to leave the step: a refusal (no Docker service, another backend) means there is nothing to
@@ -105,8 +96,16 @@ func (m *Model) fsOptionalAsk(a firstsetup.Action, ask *hostAsk) {
 		ask.question = t.Lookup(textAskAuto, m.selectWord(req.Select), m.askBootWord(req.Reboot))
 		ask.lead = m.autoAskLead(s.st.Auto, place, req)
 	case hostchange.ActionRecipeInstall:
-		ask.question = t.Lookup(textAskRcpInstall, firstsetup.BanRecipe)
+		ask.question = t.Lookup(textAskRcpInstall, a.Args[0])
+		if slices.Contains(a.Args, hostchange.OptionEnableDeploy) {
+			ask.lead = []kittui.DialogLine{{Text: t.Lookup(textRcpEnableDeploy), Style: kittui.StyleWarn}}
+		}
+		if a.Args[0] != firstsetup.BanRecipe {
+			return
+		}
 		ask.lead = []kittui.DialogLine{{Text: t.Lookup(textAskFsBans, fail2banDefault("bantime"), fail2banDefault("maxretry"), fail2banDefault("findtime"))}}
+	case hostchange.ActionRecipeTakeOver:
+		ask.question = t.Lookup(textAskRcpTakeOver, a.Args[0])
 	}
 }
 

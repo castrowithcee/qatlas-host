@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -410,5 +412,31 @@ func TestEffectSignatureChangesWithTheEnginesOfConflictsAndNotCheckedEngines(t *
 	}
 	if effectSignature(flow("")) != effectSignature(flow("system")) {
 		t.Fatal("an answer without an engine is the engine of the service")
+	}
+}
+
+func TestFolderAddKeepsTheStacksStoppedWhenChosen(t *testing.T) {
+	for dir, stopped := range map[string]func(b *fakeBackend) bool{
+		repoDir:  func(b *fakeBackend) bool { return len(b.sourceAdds) == 1 && b.sourceAdds[0].Stopped },
+		filesDir: func(b *fakeBackend) bool { return len(b.sourceAdds) == 1 && b.sourceAdds[0].Stopped },
+		adoptDir: func(b *fakeBackend) bool { return len(b.repoSet) == 1 && b.repoSet[0].Stopped },
+	} {
+		b := foldersBackend()
+		b.dirKeys = map[string]control.KeyResult{adoptDir: {Fingerprint: fingerprint}}
+		m := newSettingsModel(t, b)
+		keys := addKeys(dir)
+		send(m, keys[:len(keys)-1]...)
+		if err := m.set.form.form.SetValue("start", kittui.FormValue{Choice: "stopped"}); err != nil {
+			t.Fatal(err)
+		}
+		send(m, keys[len(keys)-1])
+		contains(t, m, "Its stacks stay stopped.")
+		send(m, "y")
+		if dir == adoptDir {
+			send(m, "y", "y")
+		}
+		if !stopped(b) {
+			t.Errorf("%s: adds %+v, binds %+v", dir, b.sourceAdds, b.repoSet)
+		}
 	}
 }

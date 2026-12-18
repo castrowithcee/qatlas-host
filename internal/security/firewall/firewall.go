@@ -115,10 +115,12 @@ type Report struct {
 	Rules         RulesState `json:"rules"`
 	DockerBackend string     `json:"docker_backend,omitempty"`
 	// ContainerFirewall is one of the Containers states; empty when Docker is not installed.
-	ContainerFirewall string   `json:"container_firewall,omitempty"`
-	Ports             []Port   `json:"ports"`
-	Notes             []string `json:"notes"`
-	Items             []Note   `json:"note_items"`
+	ContainerFirewall string `json:"container_firewall,omitempty"`
+	Ports             []Port `json:"ports"`
+	// CanEnable names the firewall qhost can turn on here, ufw or firewalld; empty while one leads the host.
+	CanEnable string   `json:"can_enable,omitempty"`
+	Notes     []string `json:"notes"`
+	Items     []Note   `json:"note_items"`
 }
 
 // Read builds the report. containers are the running containers of the deploy services; nil when none could be
@@ -127,6 +129,9 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 	d := detect(ctx, env)
 	r := Report{Kind: d.kind, Control: controlOf(d.kind), Active: d.kind != KindNone, Ports: []Port{}, Notes: []string{}, Items: []Note{}}
 	r.AddNotes(d.notes...)
+	if d.kind == KindNone {
+		r.CanEnable = hostfirewall.ToEnable(env.FS)
+	}
 	rs := d.loaded
 	r.Rules = RulesRead
 	if rs == nil {

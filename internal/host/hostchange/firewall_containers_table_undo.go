@@ -89,7 +89,7 @@ func (u *tableUndo) closeCommands(ports []addedPort) []Command {
 	var cmds []Command
 	for _, p := range ports {
 		for _, l := range p.Layers {
-			cmds = append(cmds, firewalldCommand(u.st.Table.Zone, l, false, p.spec()))
+			cmds = append(cmds, firewalldCommand(u.st.Table.Zone, l, false, "port", p.spec()))
 		}
 	}
 	return cmds

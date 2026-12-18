@@ -16,13 +16,9 @@ import (
 
 // refusePortUnsafe refuses a host where the drop-in would not decide the ports alone or sshd could not listen on a
 // new port.
-func (h SSHHost) refusePortUnsafe(ctx context.Context) error {
+func (h SSHHost) refusePortUnsafe() error {
 	if err := h.refuseNoDropIn(SSHPortDropIn); err != nil {
 		return err
-	}
-	if data, err := fs.ReadFile(h.Env.FS, "sys/fs/selinux/enforce"); err == nil && strings.TrimSpace(string(data)) == "1" {
-		return Refusef("SELinux is enforcing on this host, and sshd may listen only on ports of the type ssh_port_t; qhost does " +
-			"not change the SELinux policy, so change the port by hand after 'semanage port -a -t ssh_port_t -p tcp <port>'")
 	}
 	return h.refusePortSetElsewhere()
 }
@@ -50,16 +46,22 @@ func (h SSHHost) refusePortSetElsewhere() error {
 	return nil
 }
 
-// socketMode tells whether ssh.socket starts SSH, as on Ubuntu from 22.10, or ssh.service runs it.
-func (h SSHHost) socketMode(ctx context.Context) (bool, error) {
-	if out, _ := h.Env.Run(ctx, "systemctl", "is-active", "ssh.socket"); strings.TrimSpace(string(out)) == "active" {
-		return true, nil
+// socketMode tells whether ssh.socket starts SSH, as on Ubuntu from 22.10, and names the unit that runs it, see sshUnit.
+func (h SSHHost) socketMode(ctx context.Context) (socket bool, unit string, err error) {
+	active := func(name string) bool {
+		out, _ := h.Env.Run(ctx, "systemctl", "is-active", name)
+		return strings.TrimSpace(string(out)) == "active"
 	}
-	if out, _ := h.Env.Run(ctx, "systemctl", "show", "-p", "LoadState", "--value", "ssh.service"); strings.TrimSpace(string(out)) == "loaded" {
-		return false, nil
+	if active("ssh.socket") {
+		return true, "ssh", nil
 	}
-	return false, Refusef("systemd runs neither ssh.socket nor ssh.service on this host; qhost changes the port of SSH on " +
-		"Debian and Ubuntu, where SSH runs as one of them")
+	if unit, err = h.sshUnit(ctx); err != nil {
+		return false, "", err
+	}
+	if unit == "sshd" && active("sshd.socket") {
+		return false, "", Refusef("sshd.socket starts SSH on this host; qhost changes the port there only when sshd.service runs SSH")
+	}
+	return false, unit, nil
 }
 
 // sshUnit names the systemd unit that runs SSH: ssh on Debian and Ubuntu, also where ssh.socket starts it, sshd on the

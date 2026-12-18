@@ -121,8 +121,8 @@ func checkSwitchedToCaddy(t *testing.T, w *recipeWorld, list string) {
 	if w.file(root+routeListRel) != list {
 		t.Error("the list of routes changed")
 	}
-	if w.file(root+"traefik/dynamic/qhost-app.example.org.yml") == "" {
-		t.Error("the data of the old proxy was removed")
+	if w.file(root+"traefik/dynamic/qhost-app.example.org.yml") != "" || w.file(root+"traefik/compose.override.yaml") != "" {
+		t.Error("the old proxy keeps files of the routes")
 	}
 }
 

@@ -71,10 +71,11 @@ func TestSyncOverrideWritesChangesRemovesAndKeepsForeign(t *testing.T) {
 	if err := os.WriteFile(path, []byte("services: {}\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	for _, c := range []List{l, {}} {
-		if _, err := SyncOverride(dir, "traefik", c); err == nil {
-			t.Error("a foreign file was changed")
-		}
+	if _, err := SyncOverride(dir, "traefik", l); err == nil {
+		t.Error("a foreign file in the way of a route was not named")
+	}
+	if ch, err := SyncOverride(dir, "traefik", List{}); err != nil || ch {
+		t.Errorf("a foreign file no route needs: %v %v", ch, err)
 	}
 	if b, _ := os.ReadFile(path); string(b) != "services: {}\n" {
 		t.Errorf("foreign file now %q", b)

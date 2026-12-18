@@ -14,6 +14,7 @@ import (
 type fakeRestore struct {
 	parts             StackParts
 	loadErr, startErr error
+	created           []StackVolume
 	calls             []string
 }
 
@@ -24,6 +25,14 @@ func (f *fakeRestore) Stop(_ context.Context, stack string) error {
 }
 func (f *fakeRestore) Start(_ context.Context, stack string) error {
 	f.calls = append(f.calls, "start "+stack)
+	return f.startErr
+}
+func (f *fakeRestore) Create(_ context.Context, stack string) ([]StackVolume, error) {
+	f.calls = append(f.calls, "create "+stack)
+	return f.created, nil
+}
+func (f *fakeRestore) FirstRun(_ context.Context, stack string) error {
+	f.calls = append(f.calls, "first-run "+stack)
 	return f.startErr
 }
 func (f *fakeRestore) LoadDump(_ context.Context, stack, service string) error {
@@ -267,5 +276,59 @@ func TestReplaceStackDataMakesTheFolderEqualToTheSnapshot(t *testing.T) {
 	}
 	if _, err := os.Lstat(filepath.Join(dest, "pg", "table")); err != nil {
 		t.Errorf("the target of the link was touched: %v", err)
+	}
+}
+
+func TestRestoreOfAStackThisHostLacksCreatesItBeforeTheDataAndEndsWithItsFirstRun(t *testing.T) {
+	restoreTargets(t)
+	p := StackParts{Way: wayDump, Folders: []string{"/srv/stacks/shop/data"}, Volumes: []StackVolume{{Name: "shop_db", Missing: true}},
+		Dumps: []StackDump{{Service: "db", Kind: "postgresql", File: "db.sql"}}, Create: true, First: true}
+	parts, err := RestoreStackParts(p)
+	if want := []string{"way=dump", "folder=/srv/stacks/shop/data", "volume=shop_db", "dump=postgresql/db/db.sql"}; err != nil ||
+		!slices.Equal(parts, []string{want[0], want[1], want[2], "new=shop_db", want[3], "create=yes", "first=yes"}) {
+		t.Fatalf("parts %q, %v", parts, err)
+	}
+	plan, err := planBackupRestoreStack(append([]string{"disk", "0123abcd", "shop"}, parts...), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var steps []string
+	for _, l := range displays(plan.Commands) {
+		if s, ok := strings.CutPrefix(l, builtinPrefix); ok {
+			steps = append(steps, s)
+		}
+	}
+	if want := []string{"stack-restore-stop shop", "stack-restore-create shop shop_db", "stack-restore-data shop /srv/stacks/shop/data",
+		"stack-restore-data shop " + volumeData("shop_db"), "stack-dump-load shop db", "stack-restore-first-run shop"}; !slices.Equal(steps, want) {
+		t.Errorf("steps %q", steps)
+	}
+	for _, want := range []string{"without starting anything (new volumes: shop_db)", "never deployed here", "stays stopped"} {
+		if !strings.Contains(plan.Sentence, want) {
+			t.Errorf("the sentence does not say %q: %s", want, plan.Sentence)
+		}
+	}
+	for name, bad := range map[string][]string{"new without volume": {"way=files", "folder=/srv/stacks/shop/data", "new=shop_db", "create=yes"},
+		"new without create": {"way=files", "volume=shop_db", "new=shop_db"}, "create no": {"way=files", "volume=shop_db", "create=no"}} {
+		if _, err := parseStackParts(bad); err == nil {
+			t.Errorf("%s was accepted", name)
+		}
+	}
+}
+
+func TestACreatedVolumeInAnotherPlaceLeavesTheStackStopped(t *testing.T) {
+	f := useFakeRestore(t)
+	step := Command{Argv: []string{stepStackRestoreCreate, "shop", "shop_db"}, Builtin: true}
+	f.created = []StackVolume{{Name: "shop_db", Mountpoint: volumeData("shop_db")}}
+	if err := runStackRestoreStep(step); err != nil || !slices.Equal(f.calls, []string{"create shop"}) {
+		t.Fatalf("%v, %q", err, f.calls)
+	}
+	f.created, f.calls = []StackVolume{{Name: "shop_db", Mountpoint: "/mnt/docker/volumes/shop_db/_data"}}, nil
+	if err := runStackRestoreStep(step); err == nil || !strings.Contains(err.Error(), "stays stopped") || !slices.Equal(f.calls, []string{"create shop", "stop shop"}) {
+		t.Fatalf("%v, %q", err, f.calls)
+	}
+	f.startErr, f.calls = errors.New("rolled back"), nil
+	if err := runStackRestoreStep(Command{Argv: []string{stepStackRestoreFirst, "shop"}, Builtin: true}); err == nil ||
+		!slices.Equal(f.calls, []string{"first-run shop", "stop shop"}) {
+		t.Fatalf("%v, %q", err, f.calls)
 	}
 }
