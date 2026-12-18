@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"slices"
@@ -41,11 +42,20 @@ type fakeDocker struct {
 	uidMap, gidMap string
 	// namespaceErr makes the namespace read fail.
 	namespaceErr error
+	// inputs holds what each helper container that reads an archive got on its standard input.
+	inputs []string
 }
 
 func (f *fakeDocker) Run(_ context.Context, c compose.Command) (compose.Result, error) {
 	f.calls = append(f.calls, c)
 	sum := summary(c)
+	if c.Stdin != nil {
+		in, err := io.ReadAll(c.Stdin)
+		if err != nil {
+			return compose.Result{}, err
+		}
+		f.inputs = append(f.inputs, string(in))
+	}
 	if f.fail != nil {
 		if err := f.fail(sum); err != nil {
 			return compose.Result{Output: []byte("boom")}, err
@@ -243,6 +253,11 @@ func helperLine(mounts []string, argv string) string {
 		line += " --mount " + m
 	}
 	return line + " " + DefaultImage + " " + argv
+}
+
+// readerLine is the call of a helper container that reads an archive on its standard input.
+func readerLine(mounts []string, argv string) string {
+	return strings.Replace(helperLine(mounts, argv), "docker run ", "docker run --interactive ", 1)
 }
 
 func TestCreateRunsTheExactSequence(t *testing.T) {
@@ -609,7 +624,7 @@ func TestListIgnoresForeignEntriesAndOrdersNewestFirst(t *testing.T) {
 
 const unpack = `sh -c set -e
 find /data -mindepth 1 -maxdepth 1 -exec rm -rf {} +
-exec tar --numeric-owner -xpf "/backup/$1" -C /data sh `
+exec tar --numeric-owner -xpf - -C /data`
 
 func TestNewManagerPassesTheSocket(t *testing.T) {
 	for socket, want := range map[string]string{"/run/demo/docker.sock": "DOCKER_HOST=unix:///run/demo/docker.sock", "": "DOCKER_HOST=unix:///var/run/docker.sock"} {
@@ -646,13 +661,12 @@ func TestRestoreRunsTheExactSequence(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	e.docker.calls = nil
+	e.docker.calls, e.docker.inputs = nil, nil
 	got, err := e.m.Restore(context.Background(), e.stack(), res.Meta.ID, e.log)
 	if err != nil || got.ID != res.Meta.ID {
 		t.Fatalf("restore: %+v, %v", got, err)
 	}
 	dir := filepath.Join(e.root, "demo", res.Meta.ID)
-	ro := "type=bind,source=" + dir + ",target=/backup,readonly"
 	rw := func(rel string) string { return "type=bind,source=" + filepath.Join(e.dir, rel) + ",target=/data" }
 	vol := "type=volume,source=demo_pgdata,target=/data"
 	equal(t, e.docker.summaries(), []string{
@@ -661,14 +675,23 @@ func TestRestoreRunsTheExactSequence(t *testing.T) {
 		helperLine(nil, namespaceCall),
 		"compose ps --all --format json",
 		"compose stop",
-		helperLine([]string{ro}, "tar -tf /backup/path-0.tar"),
-		helperLine([]string{ro}, "tar -tf /backup/path-1.tar"),
-		helperLine([]string{ro}, "tar -tf /backup/volume-0.tar"),
-		helperLine([]string{rw("data/db"), ro}, unpack+"path-0.tar"),
-		helperLine([]string{rw("data/files"), ro}, unpack+"path-1.tar"),
-		helperLine([]string{vol, ro}, unpack+"volume-0.tar"),
+		readerLine(nil, "tar -tf -"),
+		readerLine(nil, "tar -tf -"),
+		readerLine(nil, "tar -tf -"),
+		readerLine([]string{rw("data/db")}, unpack),
+		readerLine([]string{rw("data/files")}, unpack),
+		readerLine([]string{vol}, unpack),
 		"compose up -d --remove-orphans",
 	})
+	var archives []string
+	for _, f := range []string{"path-0.tar", "path-1.tar", "volume-0.tar"} {
+		data, err := os.ReadFile(filepath.Join(dir, f))
+		if err != nil {
+			t.Fatal(err)
+		}
+		archives = append(archives, string(data))
+	}
+	equal(t, e.docker.inputs, append(archives, archives...))
 }
 
 func TestRestoreOfAStoppedStackLeavesItStopped(t *testing.T) {
@@ -703,7 +726,15 @@ func TestRestoreFailureBeforeTheFirstWipeStartsTheStack(t *testing.T) {
 	e := newEnv(t, rulesYAML)
 	res, _ := e.create()
 	e.docker.calls = nil
-	e.docker.fail = failOn("tar -tf /backup/volume-0.tar")
+	verified := 0
+	e.docker.fail = func(s string) error {
+		if strings.HasSuffix(s, "tar -tf -") {
+			if verified++; verified == 3 {
+				return errors.New("damaged archive")
+			}
+		}
+		return nil
+	}
 	if _, err := e.m.Restore(context.Background(), e.stack(), res.Meta.ID, e.log); err == nil {
 		t.Fatal("restore succeeded")
 	}
@@ -723,7 +754,7 @@ func TestRestoreFailureAfterTheWipeLeavesTheStackStopped(t *testing.T) {
 	res, _ := e.create()
 	e.docker.calls = nil
 	e.docker.fail = func(s string) error {
-		if strings.Contains(s, "rm -rf") && strings.HasSuffix(s, "path-1.tar") {
+		if strings.Contains(s, "rm -rf") && strings.Contains(s, filepath.Join(e.dir, "data/files")) {
 			return &compose.ExitError{Code: 1}
 		}
 		return nil
@@ -733,7 +764,7 @@ func TestRestoreFailureAfterTheWipeLeavesTheStackStopped(t *testing.T) {
 		t.Fatalf("err = %v", err)
 	}
 	for _, s := range e.docker.summaries() {
-		if strings.HasPrefix(s, "compose up") || strings.Contains(s, "volume-0.tar") && strings.Contains(s, "rm -rf") {
+		if strings.HasPrefix(s, "compose up") || strings.Contains(s, "demo_pgdata") && strings.Contains(s, "rm -rf") {
 			t.Fatalf("unexpected call %q", s)
 		}
 	}
@@ -800,16 +831,19 @@ func TestRestoreRefusesALinkedTarget(t *testing.T) {
 	}
 }
 
-func TestCreateNeverMountsTheBackupDirectoryAndLeavesNoContainerFiles(t *testing.T) {
+func TestNoContainerMountsTheBackupDirectoryAndAFailedArchiveLeavesNoFile(t *testing.T) {
 	e := newEnv(t, rulesYAML)
 	res, err := e.create()
 	if err != nil {
 		t.Fatal(err)
 	}
+	if _, err := e.m.Restore(context.Background(), e.stack(), res.Meta.ID, e.log); err != nil {
+		t.Fatal(err)
+	}
 	for _, c := range e.docker.calls {
 		for _, a := range c.Args {
 			if strings.Contains(a, "target=/backup") || strings.Contains(a, e.root) {
-				t.Fatalf("create mounted the store: %q", summary(c))
+				t.Fatalf("a container mounts the store: %q", summary(c))
 			}
 		}
 	}
