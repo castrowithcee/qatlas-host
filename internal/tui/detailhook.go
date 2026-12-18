@@ -137,7 +137,7 @@ func (m *Model) openHookPick() tea.Cmd {
 		items[i] = kittui.ListItem{ID: kittui.ItemID(h.ID), Cells: []string{h.ID}}
 	}
 	m.pick = m.newPicker(pickHook, stack, textTitleHookRemove, []kittui.Column{{Title: textColHookID}},
-		textHooksNone, items)
+		textHooksNoneToRemove, items)
 	return nil
 }
 

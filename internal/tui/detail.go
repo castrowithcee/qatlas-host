@@ -536,7 +536,7 @@ func (m *Model) runLines(engine, stack string, width int) []string {
 		}
 	}
 	if len(mine) == 0 {
-		return []string{m.line(detailIndent, kittui.StyleHint, m.text.Lookup(textRunsEmpty), width)}
+		return m.wrapped(detailIndent, kittui.StyleHint, m.text.Lookup(textRunsEmpty), width)
 	}
 	var out []string
 	for _, r := range mine[:min(len(mine), detailRuns)] {

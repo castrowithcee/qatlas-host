@@ -2,7 +2,7 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
    Stacks   Runs  (Containers)  Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  No containers on this host.                                                                                           
+  No containers on this host. Deploying a stack creates them.                                                           
                                                                                                                         
                                                                                                                         
                                                                                                                         
