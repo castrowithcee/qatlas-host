@@ -646,16 +646,13 @@ scenario_host_setup_recipes() {
 	done
 
 	step 'shipped profiles: the base and the role Traefik are chosen in the interface of an administrator and run after one y'
-	hs_profile_pw=Hs-$(openssl rand -hex 10)
-	docker exec "$host" sh -ec "useradd -m -s /bin/bash -G sudo,qhost '$hs_name' && printf '%s:%s\\n' '$hs_name' '$hs_profile_pw' | chpasswd &&
-		install -d -m 700 -o '$hs_name' /home/$hs_name/.ssh &&
-		ssh-keygen -q -t ed25519 -N '' -C e2e-profile -f /tmp/e2e-profile-key && install -m 600 -o '$hs_name' /tmp/e2e-profile-key.pub /home/$hs_name/.ssh/authorized_keys &&
-		rm -f /tmp/e2e-profile-key /tmp/e2e-profile-key.pub" || fail 'cannot make the administrator of the profile steps'
+	hs_pw=Hs-$(openssl rand -hex 10)
+	docker exec "$host" sh -ec "useradd -m -s /bin/bash -G sudo,qhost '$hs_name' && printf '%s:%s\\n' '$hs_name' '$hs_pw' | chpasswd &&
+		install -d -m 700 '$hs_dir' && ssh-keygen -q -t ed25519 -N '' -C e2e-profile -f '$hs_dir/key' &&
+		install -d -m 700 -o '$hs_name' /home/$hs_name/.ssh && install -m 600 -o '$hs_name' '$hs_dir/key.pub' /home/$hs_name/.ssh/authorized_keys" ||
+		fail 'cannot make the administrator of the profile steps'
 	packages_provide_updates || fail 'cannot refresh the local package source'
-	hs_start "su $hs_name -c \"sudo qhost setup\""
-	tui_wait "[sudo] password for $hs_name" 30
-	tui_type "$hs_profile_pw"
-	tui_send Enter
+	hs_admin_setup
 	tui_wait 'P shipped profile' 60
 	tui_send P
 	tui_wait 'Setup from a profile of qhost' 15
