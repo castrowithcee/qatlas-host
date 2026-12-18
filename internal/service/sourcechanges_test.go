@@ -170,7 +170,7 @@ func TestDiffAndDiscardAreRootOnlyAndTheListIsForAdministrators(t *testing.T) {
 		t.Fatalf(".env = %q", got)
 	}
 	for name, want := range map[string]control.Class{
-		control.SourceChangesCommand: control.ClassRead, control.SourceDiffCommand: control.ClassChange,
+		control.SourceChangesCommand: control.ClassRead, control.SourceChangesAllCommand: control.ClassRead, control.SourceDiffCommand: control.ClassChange,
 		control.SourceDiscardCommand: control.ClassChange,
 	} {
 		c, ok := seen.Load().Lookup(name)
