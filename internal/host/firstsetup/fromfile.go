@@ -68,6 +68,9 @@ type FileInput struct {
 	// NoPortList says firewall.open refuses on this host: the folder of the deploy service, where it keeps the list of
 	// open ports, is missing. The ports of the file then stay open.
 	NoPortList bool
+	// Refusal says why the plan of an action is refused on this host, "" when it is not; nil asks nobody. A refused recipe
+	// stays open, and the rest of the file runs.
+	Refusal func(id string, args []string) string
 	// KnownAreas are the purpose areas of this version.
 	KnownAreas []string
 }

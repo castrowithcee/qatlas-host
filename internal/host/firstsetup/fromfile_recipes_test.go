@@ -113,3 +113,31 @@ func TestFileWithAnUnknownRecipeNamesItAndRunsNone(t *testing.T) {
 		t.Fatalf("entry %+v", e)
 	}
 }
+
+// A plan that the host refuses, such as a package source for an unknown release, leaves that recipe and those that need
+// it open; the rest runs.
+func TestFileLeavesARecipeOpenWhosePlanTheHostRefuses(t *testing.T) {
+	in := noListInput()
+	in.Refusal = func(_ string, args []string) string {
+		if args[0] == "docker" {
+			return "unknown release"
+		}
+		return ""
+	}
+	p := plan(t, readyState(), in, "recipes: [docker, tmux, traefik]")
+	wantLines(t, p, "recipe.install tmux")
+	var reasons []string
+	for _, o := range p.Open {
+		if o.Entry == "recipes" {
+			reasons = append(reasons, o.Reason)
+		}
+	}
+	if len(reasons) != 2 || reasons[0] != "docker: unknown release" || !strings.HasPrefix(reasons[1], "traefik: it needs Docker") {
+		t.Fatalf("open %q", reasons)
+	}
+}
+
+func TestFileSetsUpTheDeployServiceWithTheFirstContainerOnly(t *testing.T) {
+	p := plan(t, readyState(), noListInput(), "recipes: [docker, traefik, netbird]")
+	wantLines(t, p, "recipe.install docker", "recipe.install traefik --enable-deploy", "recipe.install netbird")
+}

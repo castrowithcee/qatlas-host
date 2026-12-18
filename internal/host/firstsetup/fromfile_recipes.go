@@ -37,14 +37,19 @@ func (b *fileBuilder) recipes() {
 	runs, open := false, []string{}
 	for _, m := range members {
 		rec, _ := reg.Get(m.Recipe)
-		if reason := b.recipeOpen(reg, rec, m.Do); reason != "" {
+		if m.Do == recipe.DoKeep {
+			continue
+		}
+		reason, act := b.recipeOpen(reg, rec, m.Do), b.recipeAction(rec, m.Do)
+		if reason == "" && b.in.Refusal != nil {
+			reason = b.in.Refusal(act.ID, act.Args)
+		}
+		if reason != "" {
 			open = append(open, m.Recipe+": "+reason)
 			continue
 		}
-		if m.Do != recipe.DoKeep {
-			b.acts = append(b.acts, b.recipeAction(rec, m.Do))
-			runs = true
-		}
+		b.acts = append(b.acts, act)
+		runs = true
 	}
 	for _, reason := range open {
 		b.openEntry("recipes", reason, wayAllRecipes)
@@ -93,9 +98,6 @@ func (b *fileBuilder) findRecipe(rec recipe.Recipe) (recipe.Detection, error) {
 // recipeOpen says why a recipe stays open: the action would refuse it here, or it needs an answer the file cannot hold.
 func (b *fileBuilder) recipeOpen(reg *recipe.Registry, rec recipe.Recipe, do recipe.Do) string {
 	_, container := rec.Stack()
-	if do == recipe.DoKeep {
-		return ""
-	}
 	if do == recipe.DoTakeOver {
 		if container {
 			return "it is there and not led by qhost; move it away first"
@@ -177,7 +179,7 @@ func (b *fileBuilder) recipeAction(rec recipe.Recipe, do recipe.Do) Action {
 		a.ID = hostchange.ActionRecipeTakeOver
 		return a
 	}
-	if _, container := rec.Stack(); container && (b.s.NoDeploy || b.in.NoPortList) {
+	if _, container := rec.Stack(); container && (b.s.NoDeploy || b.in.NoPortList) && !b.deployComes() {
 		a.Args = append(a.Args, hostchange.OptionEnableDeploy)
 	}
 	return a
