@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"strconv"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/routes"
 )
@@ -107,8 +108,12 @@ func planRouteAdd(args []string) (Plan, error) {
 	if r.Target.Kind == routes.KindHost {
 		gw, _ := routes.ProxyGateway()
 		join = fmt.Sprintf(" The proxy reaches the service on %s, the host as seen from the network %s of the proxy stack.", gw, routes.ProxySubnet)
-		fw = fmt.Sprintf(" qhost also opens port %d (tcp) in ufw for the network %s only (ufw allow from, with the comment %q), "+
-			"so that nothing else can reach the port from outside. Your Compose files do not change.", r.Target.Port, routes.ProxySubnet, routeReason(r.Domain))
+		how := fmt.Sprintf("in ufw for the network %s only (ufw allow from, with the comment %q)", routes.ProxySubnet, routeReason(r.Domain))
+		if routeFirewall().leading() == fwFirewalld {
+			how = fmt.Sprintf("in firewalld for the network %s only (a rich rule of the default zone, in the running firewall and in the permanent "+
+				"configuration; the reason %q goes into %s, where the port has none yet)", routes.ProxySubnet, routeReason(r.Domain), hostfirewall.ReasonsFile)
+		}
+		fw = fmt.Sprintf(" qhost also opens port %d (tcp) %s, so that nothing else can reach the port from outside. Your Compose files do not change.", r.Target.Port, how)
 	}
 	p := routePlan(fmt.Sprintf("Add the route from %s to %s (certificate: %s) to the list of routes in the stack repository, "+
 		"write its file in the folder of the proxy stack (dynamic/ for Traefik, routes/ for Caddy), and let the deploy service "+
@@ -131,8 +136,8 @@ func planRouteRemove(args []string) (Plan, error) {
 	}
 	p := routePlan(fmt.Sprintf("Remove the route for %s from the list of routes, remove its file for the proxy that qhost wrote (and have Caddy reload), "+
 		"and let the deploy service commit both. When it was the last route to its stack, the proxy leaves the network of that stack. "+
-		"The app and its network stay. When it led to a port on the host and no other route uses that port, qhost also deletes the ufw "+
-		"rule that opened the port for the proxy network (ufw --force delete allow from, shown when the command runs).", d), []string{"remove", d})
+		"The app and its network stay. When it led to a port on the host and no other route uses that port, qhost also deletes the "+
+		"rule of the firewall, ufw or firewalld, that opened the port for the proxy network (the command is shown when it runs).", d), []string{"remove", d})
 	return (&routeHost{h: routeFirewall(), remove: true, domain: d}).wrap(p), nil
 }
 

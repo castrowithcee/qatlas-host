@@ -23,13 +23,7 @@ func secretEnvKey(key string) string { return strings.ToUpper(strings.ReplaceAll
 // secrets.env of the stack and starts a run. The values reach the step only through the context of this process
 // and its standard input, never an argument or the journal. There is no part for a recipe without a secret.
 func stackSecretsPart(rec recipe.Recipe) (recipePart, bool) {
-	var keys []string
-	for _, s := range rec.Settings {
-		if s.Secret() {
-			keys = append(keys, s.Key)
-		}
-	}
-	if len(keys) == 0 {
+	if !slices.ContainsFunc(rec.Settings, recipe.Setting.Secret) {
 		return recipePart{}, false
 	}
 	command := func(secret []byte) Command {
@@ -40,12 +34,7 @@ func stackSecretsPart(rec recipe.Recipe) (recipePart, bool) {
 			"holds, and start a run so that the stack uses them. Their values are never shown or logged.",
 		Commands: []Command{command([]byte("{}"))},
 		Resolve: func(ctx context.Context) ([]Command, error) {
-			given := map[string]string{}
-			for _, k := range keys {
-				if v := recipeSecret(ctx, k); v != "" {
-					given[k] = v
-				}
-			}
+			given := givenSecrets(ctx, rec)
 			if len(given) == 0 {
 				return nil, nil
 			}
@@ -53,6 +42,20 @@ func stackSecretsPart(rec recipe.Recipe) (recipePart, bool) {
 			return []Command{command(raw)}, err
 		},
 	}}, true
+}
+
+// givenSecrets are the secret settings of the recipe that this process was given, by key.
+func givenSecrets(ctx context.Context, rec recipe.Recipe) map[string]string {
+	given := map[string]string{}
+	for _, s := range rec.Settings {
+		if !s.Secret() {
+			continue
+		}
+		if v := recipeSecret(ctx, s.Key); v != "" {
+			given[s.Key] = v
+		}
+	}
+	return given
 }
 
 // setStackSecrets writes the given secrets into secrets.env of the stack and starts a run.

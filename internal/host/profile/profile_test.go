@@ -212,3 +212,14 @@ func TestBlockWithPlannerFits(t *testing.T) {
 		t.Fatalf("%+v", e)
 	}
 }
+
+func TestUnknownRecipeIsRefusedOnlyWhereAsked(t *testing.T) {
+	data := []byte("format: 1\nrecipes: [docker, demo-tool]\n")
+	r, err := Check(data, Options{KnownRecipes: true})
+	if err != nil || r.Fits() || !strings.Contains(r.Entries[0].Message, `recipes[1]: "demo-tool" is not a recipe`) {
+		t.Fatalf("%v %+v", err, r.Entries)
+	}
+	if r, err = Check(data, Options{}); err != nil || !r.Fits() {
+		t.Fatalf("a stored profile: %v %+v", err, r.Entries)
+	}
+}

@@ -53,7 +53,7 @@ func newProfileCommand(program *cobracli.Program, state *notRunning, secrets *re
 			if err != nil {
 				return err
 			}
-			report, err := profile.CheckHost(c.Context(), data, profile.Options{Setup: setup}, profileHost())
+			report, err := profile.CheckHost(c.Context(), data, profile.Options{Setup: setup, KnownRecipes: true}, profileHost())
 			if err != nil {
 				return &cli.Failure{Code: output.CodeInvalidRequest, Message: err.Error(),
 					NextStep: "Fix the file as the message says and check again; 'qhost profile template' prints a file to start from.", Cause: err}

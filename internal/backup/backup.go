@@ -18,6 +18,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 
@@ -523,12 +524,20 @@ func dataMount(t target, readOnly bool) (string, error) {
 	return bindMount(t.abs, "/data", readOnly)
 }
 
-func (m *Manager) runHelper(ctx context.Context, log Logger, stackAbs, what string, mounts []string, argv ...string) error {
+// runHelper runs argv in a helper container that reads the archive file on its standard input. No container mounts
+// the folder of the backups: SELinux denies a confined container to read it, and its label stays as it is.
+func (m *Manager) runHelper(ctx context.Context, log Logger, stackAbs, what, file string, mounts []string, argv ...string) error {
 	args, err := m.helper(mounts, argv...)
 	if err != nil {
 		return err
 	}
-	c := compose.Command{Name: "docker", Args: args, Dir: stackAbs, Env: m.Exec.Env, Stdout: io.Discard}
+	f, err := os.Open(file)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	args = slices.Insert(args, 1, "--interactive")
+	c := compose.Command{Name: "docker", Args: args, Dir: stackAbs, Env: m.Exec.Env, Stdin: f, Stdout: io.Discard}
 	res, err := m.Exec.Do(ctx, log, c, m.timeout(), what)
 	if err != nil {
 		if text := strings.TrimSpace(string(res.Output)); text != "" {
@@ -540,18 +549,14 @@ func (m *Manager) runHelper(ctx context.Context, log Logger, stackAbs, what stri
 }
 
 func (m *Manager) verify(ctx context.Context, log Logger, stackAbs, dir string, t target) error {
-	in, err := bindMount(dir, "/backup", true)
-	if err != nil {
-		return err
-	}
-	return m.runHelper(ctx, log, stackAbs, "backup verify", []string{in}, "tar", "-tf", "/backup/"+t.File)
+	return m.runHelper(ctx, log, stackAbs, "backup verify", filepath.Join(dir, t.File), nil, "tar", "-tf", "-")
 }
 
-// emptyAndUnpack is the only script a helper container runs. The archive name is its argument, never part of
-// the script text. It empties /data, the mounted target and nothing else, and unpacks the archive there.
+// emptyAndUnpack empties /data, the mounted target and nothing else, and unpacks the archive on its standard input
+// there. It is constant.
 const emptyAndUnpack = `set -e
 find /data -mindepth 1 -maxdepth 1 -exec rm -rf {} +
-exec tar --numeric-owner -xpf "/backup/$1" -C /data`
+exec tar --numeric-owner -xpf - -C /data`
 
 func (m *Manager) extract(ctx context.Context, log Logger, stackAbs, dir string, t target) error {
 	if t.Kind == KindPath {
@@ -573,11 +578,7 @@ func (m *Manager) extract(ctx context.Context, log Logger, stackAbs, dir string,
 	if err != nil {
 		return err
 	}
-	in, err := bindMount(dir, "/backup", true)
-	if err != nil {
-		return err
-	}
-	return m.runHelper(ctx, log, stackAbs, "backup restore", []string{dst, in}, "sh", "-c", emptyAndUnpack, "sh", t.File)
+	return m.runHelper(ctx, log, stackAbs, "backup restore", filepath.Join(dir, t.File), []string{dst}, "sh", "-c", emptyAndUnpack)
 }
 
 // mkdirBelow creates the missing tail of rel below root, one level at a time, never through a link.

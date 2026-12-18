@@ -8,7 +8,6 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
-	"github.com/castrowithcee/qatlas-host/internal/host/profile"
 )
 
 // Where to catch up a step in qhost. The required steps have none: the setup asks for them again.
@@ -158,19 +157,22 @@ func (b *fileBuilder) firewall() {
 			b.acts = append(b.acts, b.s.OptionalActions(st)...)
 		}
 	}
-	b.firewallPorts(fw.Ports)
 }
 
-// firewallPorts opens the ports of the file that are not open yet, where firewall.open can keep its list.
-func (b *fileBuilder) firewallPorts(ports []profile.FirewallPort) {
+// firewallPorts opens the ports of the file that are not open yet, where firewall.open can keep its list: in the folder
+// of the deploy service, which is there or comes with a recipe before.
+func (b *fileBuilder) firewallPorts() {
+	if !slices.Contains(b.declared["firewall"], StepFirewall) {
+		return
+	}
 	var open []Action
-	for _, p := range ports {
+	for _, p := range b.v.Firewall.Ports {
 		key := fmt.Sprintf("%d/%s", p.Port, p.Proto)
 		if !slices.Contains(b.in.OpenPorts, key) {
 			open = append(open, Action{Step: StepFirewall, ID: hostchange.ActionFirewallOpen, Args: []string{fmt.Sprint(p.Port), p.Proto, p.Reason}})
 		}
 	}
-	if len(open) > 0 && b.in.NoPortList {
+	if len(open) > 0 && b.in.NoPortList && !b.deployComes() {
 		reason := "ports are opened only once the deploy service is set up (sudo qhost deploy-service setup)"
 		b.openEntry("firewall", reason, wayFirewall)
 		if b.s.Done(StepFirewall) && b.s.Done(StepContainers) {
@@ -204,24 +206,6 @@ func (b *fileBuilder) updates() {
 	default:
 		b.declare("updates", StepUpdates)
 		b.acts = append(b.acts, b.s.AutoAction(b.in.Days, b.in.Start, b.in.Zone))
-	}
-}
-
-func (b *fileBuilder) recipes() {
-	if b.v.Recipes == nil {
-		return
-	}
-	hasBan := slices.Contains(b.v.Recipes, BanRecipe)
-	if len(b.v.Recipes) > 1 || !hasBan {
-		b.openEntry("recipes", "recipes other than "+BanRecipe+" are not part of the setup", wayAllRecipes)
-	}
-	if !hasBan {
-		b.set(EntryResult{Name: "recipes", Status: EntryElsewhere, Reason: "only " + BanRecipe + " is part of the setup", Way: wayAllRecipes})
-		return
-	}
-	b.declare("recipes", StepBans)
-	if !b.s.Done(StepBans) {
-		b.acts = append(b.acts, b.s.OptionalActions(StepBans)...)
 	}
 }
 
