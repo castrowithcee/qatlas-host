@@ -223,6 +223,8 @@ docker
 traefik-routes
 fail2ban
 crowdsec
+backups
+backup-archive
 '
 
 # scenario_sections prints the names of all sections.

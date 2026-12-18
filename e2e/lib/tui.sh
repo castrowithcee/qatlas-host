@@ -215,8 +215,11 @@ tui_page() {
 	sleep 0.3
 }
 
+# tui_tmux runs tmux as the user of the interface. tmux 3.2 of Rocky Linux 9 gives a detached session 80 columns
+# whatever new-session asks for, so a session started as 'new-session -d -s qdtui -x <columns> -y <rows>' is sized again.
 tui_tmux() {
-	docker exec -u "${tui_user:-${admin:-}}" "${host:-}" tmux -L qdtui "$@"
+	docker exec -u "${tui_user:-${admin:-}}" "${host:-}" tmux -L qdtui "$@" || return
+	[ "$1" != new-session ] || docker exec -u "${tui_user:-${admin:-}}" "${host:-}" tmux -L qdtui resize-window -t qdtui -x "$6" -y "$8"
 }
 
 # tui_screen prints the screen and appends it to the capture log, which the first-setup section searches for
