@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"net"
 	"os"
-	"regexp"
 	"strings"
 	"time"
 
@@ -46,10 +45,6 @@ func readSSHD(c *cobra.Command) (sshdinfo.Info, error) {
 	}
 	return sshdinfo.Read(out, os.ReadFile)
 }
-
-var hostNamePattern = regexp.MustCompile(`^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$`)
-
-func validAddress(a string) bool { return net.ParseIP(a) != nil || hostNamePattern.MatchString(a) }
 
 // defaultAddress is the first global address of an interface of this host, IPv4 before IPv6. A host behind NAT
 // or with a name for its address is reached by another one, which --address sets.
@@ -167,7 +162,7 @@ func checkInviteOptions(o *inviteOptions) error {
 		return usageFailure("the role of a control station is read or propose", "Leave out --role for read, or use --role propose.")
 	case o.lifetime <= 0 || o.lifetime > hostchange.MaxInviteLifetime:
 		return usageFailure("--expires must be more than 0 and at most 24h", "Use a duration such as 30m, 1h or 24h.")
-	case o.address != "" && !validAddress(o.address):
+	case o.address != "" && !control.ValidHostAddress(o.address):
 		return usageFailure("--address is an IP address or a host name without a port", "Give the address as 203.0.113.7 or host.example.org.")
 	}
 	return nil

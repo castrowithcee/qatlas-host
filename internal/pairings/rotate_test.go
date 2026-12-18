@@ -73,7 +73,7 @@ func TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap(t *testing.T) {
 // for the service alone with no temporary file left.
 func checkRotated(t *testing.T, dir, fp string) {
 	t.Helper()
-	if got := readFile(t, dir, File); !strings.Contains(got, `"schema": 3`) || !strings.Contains(got, fp) {
+	if got := readFile(t, dir, File); !strings.Contains(got, `"schema": 4`) || !strings.Contains(got, fp) {
 		t.Fatalf("pairings after the swap = %s", got)
 	}
 	if info, err := os.Stat(filepath.Join(dir, KeyFile)); err != nil || info.Mode().Perm() != 0o600 {

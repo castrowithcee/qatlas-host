@@ -23,8 +23,9 @@ import (
 
 func newRedeemCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var stdin bool
+	var flags relayFlags
 	cmd := &cobra.Command{
-		Use:   "redeem [--stdin]",
+		Use:   "redeem [--stdin] [--relay-person <person> --relay-machine <machine> [--relay-service <service>] [--relay-only]]",
 		Short: "Couple this host to another host with a token from 'qhost control invite' (needs root, but not for your own control station)",
 		Long: "Pastes the token of another host to couple this host, or your own control station, to it. The token is read from the\n" +
 			"terminal without echo, or with --stdin as one line from a program; it is never an argument, because arguments\n" +
@@ -38,9 +39,19 @@ func newRedeemCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"again with a new token. Only when the other host has registered the key does this host keep the\n" +
 			"pairing: address, port, host key, id, role and time, no secret. The token and the single-use key are kept\n" +
 			"nowhere and never logged. The action log of this host records the result and the id. A token works once and for\n" +
-			"a short time; for a second try, make a new token on the other host. An agent cannot run it." + ownHelp,
+			"a short time; for a second try, make a new token on the other host. An agent cannot run it.\n\n" +
+			"A host that this one does not reach directly, for example behind a home router, is coupled and reached over qrelay:\n" +
+			"--relay-person and --relay-machine name it there. " + routeNote + "\n" +
+			"'sudo qhost control route set' changes the ways later." + ownHelp,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
+			relay, err := flags.relay(c)
+			if err != nil {
+				return err
+			}
+			if flags.only && relay == nil {
+				return clitext.UsageFailure("--relay-only needs the way over qrelay", "Give --relay-person and --relay-machine as well.")
+			}
 			b, err := env.open(c, "redeem", "control redeem", true)
 			if err != nil {
 				return err
@@ -53,14 +64,15 @@ func newRedeemCommand(program *cobracli.Program, env Env) *cobra.Command {
 			if err := b.Open(c, true); err != nil {
 				return err
 			}
-			return redeem(c, program, env, b, stdin)
+			return redeem(c, program, env, b, stdin, control.RedeemArgs{Relay: relay, RelayOnly: flags.only})
 		},
 	}
 	cmd.Flags().BoolVar(&stdin, "stdin", false, "read the token as one line from standard input instead of the terminal; refused when standard input is a terminal")
+	flags.add(cmd, "do not use the address in the token, only qrelay; for an address that does not lead to the host from here")
 	return cmd
 }
 
-func redeem(c *cobra.Command, program *cobracli.Program, env Env, b Backend, stdin bool) error {
+func redeem(c *cobra.Command, program *cobracli.Program, env Env, b Backend, stdin bool, args control.RedeemArgs) error {
 	read := func() (string, error) { return env.readSecret(c.Context(), b.Own(), "Pairing token") }
 	if stdin {
 		read = env.readTokenStdin
@@ -75,11 +87,16 @@ func redeem(c *cobra.Command, program *cobracli.Program, env Env, b Backend, std
 		return err
 	}
 	env.Secrets.Add(token)
+	args.Token = token
 	var res control.RedeemResult
-	if err = b.Run(c.Context(), control.RedeemTimeout, control.ControlRedeemCommand, control.RedeemArgs{Token: token}, &res); err != nil {
+	if err = b.Run(c.Context(), control.RedeemTimeout, control.ControlRedeemCommand, args, &res); err != nil {
 		return redeemFailure(b, err, token)
 	}
-	fmt.Fprintf(c.ErrOrStderr(), "Coupled with %s port %d as the station %s.\n", res.Address, res.Port, res.ID)
+	where := fmt.Sprintf("%s port %d", res.Address, res.Port)
+	if res.Address == "" {
+		where = res.Name + " over qrelay"
+	}
+	fmt.Fprintf(c.ErrOrStderr(), "Coupled with %s as the station %s.\n", where, res.ID)
 	kept := "This host keeps no backup keys of that host: its invitation does not allow it, or its version is too old for it."
 	if res.KeepsBackupKeys {
 		kept = "This host keeps the keys of the backup targets of that host."
@@ -88,7 +105,7 @@ func redeem(c *cobra.Command, program *cobracli.Program, env Env, b Backend, std
 	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{{Name: "address", Value: res.Address},
 		{Name: "port", Value: res.Port}, {Name: "id", Value: res.ID}, {Name: "role", Value: res.Role},
 		{Name: "host_key_type", Value: res.KeyType}, {Name: "host_key_fingerprint", Value: res.Fingerprint},
-		{Name: "keeps_backup_keys", Value: res.KeepsBackupKeys}}})
+		{Name: "keeps_backup_keys", Value: res.KeepsBackupKeys}, {Name: "name", Value: res.Name}, {Name: "relay", Value: relayCell(res.Relay)}}})
 }
 
 const newToken = "Make a new token on the other host with 'sudo qhost control invite' and redeem it within its time."
@@ -117,8 +134,15 @@ func redeemFailure(b Backend, err error, token string) error {
 		f.NextStep = newToken
 	case control.CodePairUnclear:
 		f.NextStep = unclearNextStep(token)
+	case control.CodeRouteInvalid:
+		f.Code, f.Usage = output.CodeUsage, true
+		f.NextStep = "Nothing was sent, so the token still works. 'qrelay right list' shows the names in qrelay."
 	default:
-		return b.Failure(err)
+		r, ok := relaySteps[remote.Code]
+		if !ok {
+			return b.Failure(err)
+		}
+		f.Code, f.NextStep = r.code, onThisHost(b, r.next)+" Nothing was sent, so the token still works within its time."
 	}
 	return f
 }

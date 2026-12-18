@@ -1,6 +1,9 @@
 package controlcli
 
 import (
+	"cmp"
+	"fmt"
+	"io"
 	"maps"
 	"slices"
 	"strings"
@@ -50,40 +53,55 @@ func newHostsCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"up to 30 seconds for the answers. key_swap is open for a host that does not hold the current key of this host yet after\n" +
 			"'sudo qhost control rekey'; the host service moves it at its next contact. group is the group of the host on this\n" +
 			"control station ('sudo qhost control group set'): the rows are ordered by group, hosts without one last, and --group\n" +
-			"shows one group only, or with --group \"\" the hosts without a group. The host service answers; an administrator\n" +
+			"shows one group only, or with --group \"\" the hosts without a group. relay is the way to the host over qrelay as\n" +
+			"person/machine/service, empty without one ('sudo qhost control route set'), and route is the way the latest query that came\n" +
+			"through took: direct or relay. When qrelay does not connect, reason says what it answered, and the next step follows on\n" +
+			"standard error. The host service answers; an administrator\n" +
 			"in the group qhost needs no sudo. Your own control station keeps the answers in the memory of the process only, so it always asks\n" +
 			"the hosts now, with or without --refresh." + ownHelp,
 		Args: cobra.NoArgs,
-		RunE: func(c *cobra.Command, _ []string) error {
-			b, err := env.open(c, "hosts", "control hosts", false)
-			if err != nil {
-				return err
-			}
-			defer b.Close()
-			if err := b.Open(c, false); err != nil {
-				return err
-			}
-			var res control.HostsResult
-			if err := b.Run(c.Context(), control.HostsTimeout, control.HostsCommand, control.HostsArgs{Refresh: refresh}, &res); err != nil {
-				return b.Failure(err)
-			}
-			if !res.AreaOn {
-				return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
-					{Name: "area_control", Value: "off"},
-					{Name: "next_step", Value: "Run 'sudo qhost area on control' to ask the coupled hosts."}}})
-			}
-			hosts := res.Hosts
-			if c.Flags().Changed("group") {
-				if hosts, err = inGroup(hosts, strings.TrimSpace(group)); err != nil {
-					return err
-				}
-			}
-			return output.Encode(c.OutOrStdout(), program.Format(), hostsCollection(hosts))
-		},
+		RunE: func(c *cobra.Command, _ []string) error { return showHosts(c, program, env, refresh, group) },
 	}
 	cmd.Flags().BoolVar(&refresh, "refresh", false, "Ask the hosts now instead of showing the latest result")
 	cmd.Flags().StringVar(&group, "group", "", "Show only the hosts of this group; an empty name shows the hosts without a group")
 	return cmd
+}
+
+func showHosts(c *cobra.Command, program *cobracli.Program, env Env, refresh bool, group string) error {
+	b, err := env.open(c, "hosts", "control hosts", false)
+	if err != nil {
+		return err
+	}
+	defer b.Close()
+	if err := b.Open(c, false); err != nil {
+		return err
+	}
+	var res control.HostsResult
+	if err := b.Run(c.Context(), control.HostsTimeout, control.HostsCommand, control.HostsArgs{Refresh: refresh}, &res); err != nil {
+		return b.Failure(err)
+	}
+	if !res.AreaOn {
+		return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
+			{Name: "area_control", Value: "off"},
+			{Name: "next_step", Value: "Run 'sudo qhost area on control' to ask the coupled hosts."}}})
+	}
+	hosts := res.Hosts
+	if c.Flags().Changed("group") {
+		if hosts, err = inGroup(hosts, strings.TrimSpace(group)); err != nil {
+			return err
+		}
+	}
+	relayHints(c.ErrOrStderr(), b, hosts)
+	return output.Encode(c.OutOrStdout(), program.Format(), hostsCollection(hosts))
+}
+
+// relayHints writes the next step for each host that qrelay does not connect.
+func relayHints(w io.Writer, b Backend, hosts []control.HostEntry) {
+	for _, h := range hosts {
+		if r, ok := relaySteps[h.Reason]; ok {
+			fmt.Fprintf(w, "%s: %s\n", h.Name, onThisHost(b, r.next))
+		}
+	}
 }
 
 // inGroup returns the hosts of group, or those without one when it is empty. A group no host has is an error that names
@@ -124,10 +142,10 @@ func byGroup(hosts []control.HostEntry) []control.HostEntry {
 
 func hostsCollection(hosts []control.HostEntry) output.Collection {
 	hosts = byGroup(hosts)
-	out := output.Collection{Columns: []string{"name", "group", "state", "reason", "version", "cpu", "memory", "disk", "alerts", "last_backup", "open_updates", "backup_keys", "checked", "key_swap"}}
+	out := output.Collection{Columns: []string{"name", "group", "state", "reason", "version", "cpu", "memory", "disk", "alerts", "last_backup", "open_updates", "backup_keys", "checked", "key_swap", "route", "relay"}}
 	for _, h := range hosts {
 		row := output.Row{"name": h.Name, "group": h.Group, "state": h.State, "reason": "", "version": notAvailable, "cpu": notAvailable, "memory": notAvailable,
-			"disk": notAvailable, "alerts": notAvailable, "last_backup": notAvailable, "open_updates": notAvailable, "backup_keys": notAvailable, "checked": "never", "key_swap": ""}
+			"disk": notAvailable, "alerts": notAvailable, "last_backup": notAvailable, "open_updates": notAvailable, "backup_keys": notAvailable, "checked": "never", "key_swap": "", "route": h.Route, "relay": relayCell(h.Relay)}
 		if h.KeySwapOpen {
 			row["key_swap"] = "open"
 		}
@@ -135,7 +153,7 @@ func hostsCollection(hosts []control.HostEntry) output.Collection {
 		case control.HostNotChecked:
 			row["state"] = "not checked yet"
 		case control.HostUnreachable:
-			row["reason"] = unreachableReasons[h.Reason]
+			row["reason"] = cmp.Or(unreachableReasons[h.Reason], control.RelayText(h.Reason, h.ReasonDetail, h.Address != ""))
 		}
 		if h.CheckedAt != nil {
 			row["checked"] = h.CheckedAt.UTC().Format(time.RFC3339)

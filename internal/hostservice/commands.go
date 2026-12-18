@@ -128,6 +128,8 @@ func (s *server) commandSpecs(st storage) []commandSpec {
 		{control.ControlBackupKeysCommand, auditlog.OperationControlBackupKeys, control.ClassChange, s.controlBackupKeys},
 		{control.ControlGroupSetCommand, auditlog.OperationControlGroup, control.ClassChange, s.controlGroupSet},
 		{control.ControlGroupRenameCommand, auditlog.OperationControlGroup, control.ClassChange, s.controlGroupRename},
+		{control.ControlRouteSetCommand, auditlog.OperationControlRoute, control.ClassChange, s.controlRouteSet},
+		{control.ControlRouteClearCommand, auditlog.OperationControlRoute, control.ClassChange, s.controlRouteClear},
 		{control.ControlProposeCommand, auditlog.OperationControlPropose, control.ClassPropose, s.controlPropose},
 		{control.ControlWithdrawCommand, auditlog.OperationControlWithdraw, control.ClassPropose, s.controlWithdraw},
 		{control.ControlProposalsCommand, auditlog.OperationControlProposals, control.ClassRead, s.controlProposals},

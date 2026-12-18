@@ -60,7 +60,7 @@ func (s *server) controlRedeem(c *call) (any, error) {
 		return nil, err
 	}
 	c.station = tok.ID
-	return s.station.Redeem(context.Background(), tok)
+	return s.station.Redeem(context.Background(), tok, a)
 }
 
 // controlRekey swaps the key of this instance on every coupled host.
@@ -90,6 +90,24 @@ func (s *server) controlGroupRename(c *call) (any, error) {
 		return nil, err
 	}
 	return struct{}{}, s.station.RenameGroup(a)
+}
+
+// controlRouteSet changes the ways to a coupled host.
+func (s *server) controlRouteSet(c *call) (any, error) {
+	var a control.RouteSetArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.SetRoute(a)
+}
+
+// controlRouteClear takes the way over qrelay to a coupled host away.
+func (s *server) controlRouteClear(c *call) (any, error) {
+	var a control.RouteClearArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.ClearRoute(a)
 }
 
 // controlPropose submits a proposal to a coupled host. The entry of the action log names the id this host has there.

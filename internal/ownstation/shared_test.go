@@ -45,7 +45,7 @@ func TestTwoOpenStationsLoseNothingToEachOther(t *testing.T) {
 		redeems = append(redeems, func() error {
 			tok, err := station.ReadToken(h.Token)
 			if err == nil {
-				_, err = c.Redeem(t.Context(), tok)
+				_, err = c.Redeem(t.Context(), tok, control.RedeemArgs{})
 			}
 			return err
 		})

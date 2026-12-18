@@ -33,7 +33,7 @@ func groupsOf(t *testing.T, s *Store) string {
 	return strings.Join(out, ",")
 }
 
-func TestPairingsOfFormat2AreReadAndTakeAGroupInFormat3(t *testing.T) {
+func TestPairingsOfFormat2AreReadAndTakeAGroupInTheCurrentFormat(t *testing.T) {
 	dir := t.TempDir()
 	doc := `{"schema":2,"pairings":[{"address":"a","port":22,"host_key_type":"t","host_key_fingerprint":"f","id":"x","role":"read",` +
 		`"paired_at":"2030-01-02T03:04:05Z","key_fingerprint":"SHA256:k"}]}`
@@ -47,7 +47,7 @@ func TestPairingsOfFormat2AreReadAndTakeAGroupInFormat3(t *testing.T) {
 		t.Fatal("a file of format 2 was written by a read")
 	}
 	ok(t, s.SetGroup("Family", []string{"a"}, nameOf))
-	if got := readFile(t, dir, File); !strings.Contains(got, `"schema": 3`) || !strings.Contains(got, `"group": "Family"`) || !strings.Contains(got, "SHA256:k") {
+	if got := readFile(t, dir, File); !strings.Contains(got, `"schema": 4`) || !strings.Contains(got, `"group": "Family"`) || !strings.Contains(got, "SHA256:k") {
 		t.Fatalf("file = %s", got)
 	}
 }

@@ -37,3 +37,15 @@ func TestAHostEntryCarriesTheDisplayNameOfTheResult(t *testing.T) {
 		t.Fatalf("entry = %+v", e)
 	}
 }
+
+func TestAHostWithoutAnAddressHasItsOwnKeyAndShowsItsWays(t *testing.T) {
+	relay := &pairings.Relay{Service: "ssh", Person: "Ada", Machine: "tower"}
+	one, two := pairings.Pairing{Relay: relay, HostKeyFingerprint: "SHA256:one"}, pairings.Pairing{Relay: relay, HostKeyFingerprint: "SHA256:two"}
+	if Key(one) == Key(two) {
+		t.Fatal("two hosts share one key")
+	}
+	e := hostEntry(one, stationquery.Result{State: stationquery.StateReachable, Route: control.RouteRelay}, true)
+	if e.Name != "tower (Ada)" || e.Address != "" || e.Relay == nil || e.Relay.Machine != "tower" || e.Route != control.RouteRelay {
+		t.Fatalf("entry = %+v", e)
+	}
+}

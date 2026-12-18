@@ -1,5 +1,6 @@
-// Package stationdial connects a control station to a host: it logs in over SSH and accepts only the host key the
-// station expects, so nothing is sent to another host.
+// Package stationdial connects a control station to a host, directly or over qrelay: it logs in over SSH and accepts
+// only the host key the station expects, on every way, so nothing is sent to another host. It sends no question, so the
+// way changes only before the first one.
 package stationdial
 
 import (
@@ -9,13 +10,19 @@ import (
 	"strconv"
 	"strings"
 
+	"time"
+
 	"golang.org/x/crypto/ssh"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/pairings"
 )
 
-// Target is the host to connect to and the host key it has to present.
+// Target is the host to connect to, by its address, over qrelay or both, and the host key it has to present.
 type Target struct {
 	Address            string
 	Port               int
+	Relay              *pairings.Relay
 	HostKeyType        string
 	HostKeyFingerprint string
 	// User is the account on the host to log in as.
@@ -25,7 +32,9 @@ type Target struct {
 // Conn is an open login. Close ends it.
 type Conn struct {
 	Client *ssh.Client
-	stop   func() bool
+	// Route is the way it took: control.RouteDirect or control.RouteRelay.
+	Route string
+	stop  func() bool
 }
 
 // Close ends the connection.
@@ -47,6 +56,8 @@ const (
 	HostKey
 	// Rejected: the host did not accept the key of the login.
 	Rejected
+	// RelayFailed: the way over qrelay did not come about, and neither did the direct one, where there is one.
+	RelayFailed
 )
 
 // Error is the only error of Dial.
@@ -54,7 +65,10 @@ type Error struct {
 	Kind Kind
 	// Presented is the fingerprint of the other key the host presented.
 	Presented string
-	err       error
+	// Code is one of the control.CodeRelay constants and Said what qrelay said, which the caller cleans before it shows
+	// it. Both belong to RelayFailed.
+	Code, Said string
+	err        error
 }
 
 func (e *Error) Error() string { return "no login on the host: " + e.err.Error() }
@@ -73,8 +87,9 @@ func HostKeyAlgorithms(keyType string) ([]string, bool) {
 
 var errHostKey = errors.New("another host key than expected")
 
-// Dial logs in to t with signer. The deadline and the end of ctx close the connection, so no step on it can wait longer.
-func Dial(ctx context.Context, t Target, signer ssh.Signer) (*Conn, error) {
+// login logs in to t on one way with signer. limit bounds the login, 0 does not; the deadline and the end of ctx close the
+// connection, so no step on it can wait longer.
+func (t Target) login(ctx context.Context, route string, limit time.Duration, signer ssh.Signer) (*Conn, error) {
 	algs, ok := HostKeyAlgorithms(t.HostKeyType)
 	if !ok {
 		return nil, &Error{Kind: HostKey, err: errHostKey}
@@ -92,30 +107,53 @@ func Dial(ctx context.Context, t Target, signer ssh.Signer) (*Conn, error) {
 			return nil
 		},
 	}
-	addr := net.JoinHostPort(t.Address, strconv.Itoa(t.Port))
-	conn, err := (&net.Dialer{}).DialContext(ctx, "tcp", addr)
+	attempt, cancel := ctx, context.CancelFunc(func() {})
+	if limit > 0 {
+		attempt, cancel = context.WithTimeout(ctx, limit)
+	}
+	defer cancel()
+	conn, err := t.open(attempt, route)
+	if err != nil {
+		return nil, err
+	}
+	if dl, ok := attempt.Deadline(); ok {
+		_ = conn.SetDeadline(dl)
+	}
+	release := context.AfterFunc(attempt, func() { _ = conn.Close() })
+	sc, chans, reqs, err := ssh.NewClientConn(conn, "", cfg)
+	if !release() && err == nil {
+		err = attempt.Err()
+	}
+	if err != nil {
+		_ = conn.Close()
+		return nil, loginError(conn, presented, err)
+	}
+	dl, _ := ctx.Deadline()
+	_ = conn.SetDeadline(dl)
+	return &Conn{Client: ssh.NewClient(sc, chans, reqs), Route: route, stop: context.AfterFunc(ctx, func() { _ = conn.Close() })}, nil
+}
+
+func (t Target) open(ctx context.Context, route string) (net.Conn, error) {
+	if route == control.RouteRelay {
+		return openRelay(*t.Relay)
+	}
+	conn, err := (&net.Dialer{}).DialContext(ctx, "tcp", net.JoinHostPort(t.Address, strconv.Itoa(t.Port)))
 	if err != nil {
 		return nil, &Error{Kind: NoConnection, err: err}
 	}
-	if dl, ok := ctx.Deadline(); ok {
-		_ = conn.SetDeadline(dl)
-	}
-	stop := context.AfterFunc(ctx, func() { _ = conn.Close() })
-	sc, chans, reqs, err := ssh.NewClientConn(conn, addr, cfg)
-	if err != nil {
-		stop()
-		_ = conn.Close()
-		return nil, &Error{Kind: loginKind(presented, err), Presented: presented, err: err}
-	}
-	return &Conn{Client: ssh.NewClient(sc, chans, reqs), stop: stop}, nil
+	return conn, nil
 }
 
-func loginKind(presented string, err error) Kind {
+// loginError is the error for a login on conn, which is closed, that failed with err.
+func loginError(conn net.Conn, presented string, err error) error {
 	switch {
 	case presented != "":
-		return HostKey
+		return &Error{Kind: HostKey, Presented: presented, err: err}
 	case strings.Contains(err.Error(), "unable to authenticate"):
-		return Rejected
+		return &Error{Kind: Rejected, err: err}
 	}
-	return NoLogin
+	if r, ok := conn.(*relayConn); ok {
+		return r.failure(err)
+	}
+	return &Error{Kind: NoLogin, err: err}
 }

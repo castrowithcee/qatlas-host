@@ -252,10 +252,16 @@ func commandRules() []archtest.Rule {
 func stationRules() []archtest.Rule {
 	return []archtest.Rule{
 		{
-			Name:  "stationdial-imports-nothing-of-the-module",
+			Name:  "stationdial-knows-the-ways-to-a-host-only",
 			Files: archtest.Files{Under: []string{"internal/stationdial"}},
-			Check: archtest.AllowImports(),
-			Hint:  "the login of a control station on a host knows neither the questions, the pairing nor the protocol",
+			Check: archtest.AllowImports("internal/control", "internal/pairings"),
+			Hint:  "the login of a control station on a host knows the names of the ways and the form of the way over qrelay, neither the questions nor who asks",
+		},
+		{
+			Name:  "stations-start-a-program-in-stationdial-only",
+			Files: archtest.Files{Under: []string{"internal/stationquery", "internal/pairclient", "internal/hostwatch", "internal/station", "internal/ownstation", "internal/pairings", "internal/controlcli"}, Except: []string{"internal/pairclient/pairclienttest"}},
+			Check: archtest.ForbidImportPaths(archtest.Exact("os/exec")),
+			Hint:  "qrelay is the one program a control station starts, and stationdial passes it checked names as single arguments",
 		},
 		{
 			Name:  "stations-reach-a-host-through-stationdial-only",

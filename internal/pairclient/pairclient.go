@@ -20,6 +20,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/controlserve"
+	"github.com/castrowithcee/qatlas-host/internal/pairings"
 	"github.com/castrowithcee/qatlas-host/internal/pairtoken"
 	"github.com/castrowithcee/qatlas-host/internal/stationdial"
 )
@@ -45,11 +46,12 @@ type Result struct {
 // errFieldUnknown is the answer of a host of an earlier release to a recipient; it kept the invitation.
 var errFieldUnknown = errors.New("the host does not know the recipient of the backup keys")
 
-// Redeem pairs key, the permanent public key of this instance, with the host of tok. recipient is what the host shall
+// Redeem pairs key, the permanent public key of this instance, with the host of tok: at its address, unless that is empty,
+// and over relay, unless that is nil. recipient is what the host shall
 // encrypt its backup keys to; a host of an earlier release refuses the request with it and is asked once more without
 // it. limit bounds the whole exchange. The error is a *control.Error: a failure before anything
 // was sent is certain, one after it (CodePairUnclear) leaves the other host possibly paired.
-func Redeem(ctx context.Context, tok pairtoken.Token, key ssh.PublicKey, recipient string, limit time.Duration) (Result, error) {
+func Redeem(ctx context.Context, tok pairtoken.Token, relay *pairings.Relay, key ssh.PublicKey, recipient string, limit time.Duration) (Result, error) {
 	signer, err := ssh.ParsePrivateKey([]byte(tok.Key))
 	_, known := stationdial.HostKeyAlgorithms(tok.HostKeyType)
 	if err != nil || key.Type() != ssh.KeyAlgoED25519 || !known {
@@ -58,7 +60,7 @@ func Redeem(ctx context.Context, tok pairtoken.Token, key ssh.PublicKey, recipie
 	ctx, cancel := context.WithTimeout(ctx, limit)
 	defer cancel()
 	attempt := func(recipient string) (Result, error) {
-		conn, err := connect(ctx, tok, signer)
+		conn, err := connect(ctx, tok, relay, signer)
 		if err != nil {
 			return Result{}, err
 		}
@@ -72,8 +74,8 @@ func Redeem(ctx context.Context, tok pairtoken.Token, key ssh.PublicKey, recipie
 	return res, err
 }
 
-func connect(ctx context.Context, tok pairtoken.Token, signer ssh.Signer) (*stationdial.Conn, error) {
-	conn, err := stationdial.Dial(ctx, stationdial.Target{Address: tok.Address, Port: tok.Port, HostKeyType: tok.HostKeyType,
+func connect(ctx context.Context, tok pairtoken.Token, relay *pairings.Relay, signer ssh.Signer) (*stationdial.Conn, error) {
+	conn, err := stationdial.Dial(ctx, stationdial.Target{Address: tok.Address, Port: tok.Port, Relay: relay, HostKeyType: tok.HostKeyType,
 		HostKeyFingerprint: tok.HostKeyFingerprint, User: control.StationLogin(tok.Role)}, signer)
 	if err == nil {
 		return conn, nil
@@ -83,6 +85,8 @@ func connect(ctx context.Context, tok pairtoken.Token, signer ssh.Signer) (*stat
 	switch {
 	case !errors.As(err, &d) || d.Kind == stationdial.NoConnection:
 		return nil, unreachable("no connection to " + addr)
+	case d.Kind == stationdial.RelayFailed:
+		return nil, control.NewError(d.Code, control.RelayText(d.Code, CleanTo(d.Said, 2*maxShown), tok.Address != ""))
 	case d.Kind == stationdial.HostKey:
 		return nil, control.NewError(control.CodeHostKeyMismatch, fmt.Sprintf(
 			"the host presented the host key %s, but the token names %s; nothing was sent", d.Presented, tok.HostKeyFingerprint))

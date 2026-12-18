@@ -14,7 +14,7 @@ func TestTheProgramForMacOSAnswersVersionAndHelpAndRefusesWhatLeadsAHost(t *test
 		t.Fatalf("version: code %d, %q", code, out)
 	}
 	code, out, _ := run("control", "--help")
-	for _, want := range []string{"redeem", "hosts", "passphrase", "rekey", "propose"} {
+	for _, want := range []string{"redeem", "hosts", "passphrase", "rekey", "route", "propose"} {
 		if code != 0 || !strings.Contains(out, want) {
 			t.Fatalf("control --help lacks %q: code %d, %q", want, code, out)
 		}

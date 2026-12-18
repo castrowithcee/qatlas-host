@@ -7,15 +7,21 @@ import "time"
 // Only root may send it. Its arguments are RedeemArgs.
 const ControlRedeemCommand = "control.redeem"
 
-// RedeemArgs carries the token, a secret that is used once and kept nowhere.
+// RedeemArgs carries the token, a secret that is used once and kept nowhere, and the way over qrelay to the host.
+// RelayOnly leaves out the address of the token, for the pairing and later.
 type RedeemArgs struct {
-	Token string `json:"token"`
+	Token     string `json:"token"`
+	Relay     *Relay `json:"relay,omitempty"`
+	RelayOnly bool   `json:"relay_only,omitempty"`
 }
 
 // RedeemResult answers ControlRedeemCommand with what the pairing names; it holds no secret.
 type RedeemResult struct {
+	// Name is what HostEntry calls the host. Address and Port are empty for one that is reached over qrelay only.
+	Name        string `json:"name"`
 	Address     string `json:"address"`
 	Port        int    `json:"port"`
+	Relay       *Relay `json:"relay,omitempty"`
 	ID          string `json:"id"`
 	Role        string `json:"role"`
 	KeyType     string `json:"host_key_type"`
@@ -28,7 +34,7 @@ type RedeemResult struct {
 // and a little more.
 const RedeemTimeout = 4 * time.Minute
 
-// The codes of a refused redemption. A refusal of the other host that is none of these is CodePairRefused; an
+// The codes of a refused redemption, with CodeRouteInvalid and the CodeRelay constants. A refusal of the other host that is none of these is CodePairRefused; an
 // answer that never came is CodePairUnclear.
 const (
 	// CodeTokenInvalid: the text is no token this program reads, or it holds something unusable.

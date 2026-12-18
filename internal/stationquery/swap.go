@@ -41,6 +41,8 @@ type SwapResult struct {
 	Trying  string
 	Reason  Reason
 	Code    string
+	// Detail is what qrelay said, as in Result.
+	Detail string
 }
 
 // Swap moves the host of p to the current key of keys through the forced command of this station. It logs in with
@@ -55,7 +57,8 @@ func Swap(ctx context.Context, p pairings.Pairing, keys pairings.Keys, beforeSen
 	defer cancel()
 	conn, fp, err := login(first, p, keys)
 	if err != nil {
-		return SwapResult{Reason: reasonOf(first, err)}
+		reason, detail := failed(first, err)
+		return SwapResult{Reason: reason, Detail: detail}
 	}
 	defer conn.Close()
 	if fp == current {
@@ -83,8 +86,8 @@ func login(ctx context.Context, p pairings.Pairing, keys pairings.Keys) (conn *s
 		if err == nil {
 			return conn, fp, nil
 		}
-		if r := reasonOf(ctx, err); r != ReasonRejected {
-			return nil, "", reasonError(r)
+		if reasonOf(ctx, err) != ReasonRejected {
+			return nil, "", err
 		}
 	}
 	return nil, "", reasonError(ReasonRejected)

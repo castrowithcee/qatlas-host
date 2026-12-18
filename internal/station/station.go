@@ -39,9 +39,16 @@ func ReadToken(text string) (pairtoken.Token, error) {
 
 // Redeem couples this station to the host that made tok. It checks the end of the token with the clock of this host,
 // makes the keys of the instance on first use, connects, and keeps the pairing only after the other host registered the
-// key. The token and the keys are never logged or kept.
-func (s *Station) Redeem(ctx context.Context, tok pairtoken.Token) (control.RedeemResult, error) {
+// key. The token and the keys are never logged or kept. The ways are those of a.
+func (s *Station) Redeem(ctx context.Context, tok pairtoken.Token, a control.RedeemArgs) (control.RedeemResult, error) {
 	var none control.RedeemResult
+	relay, err := relayOf(a)
+	if err != nil {
+		return none, err
+	}
+	if a.RelayOnly {
+		tok.Address, tok.Port = "", 0
+	}
 	if tok.Expired(s.Now()) {
 		return none, control.NewError(control.CodeTokenExpired, "the invitation ended at "+tok.Expires.UTC().Format("2006-01-02 15:04:05")+" UTC by the clock of this host")
 	}
@@ -55,7 +62,7 @@ func (s *Station) Redeem(ctx context.Context, tok pairtoken.Token) (control.Rede
 	if err != nil {
 		return none, s.Internal("the key for the backup keys of other hosts cannot be used", err)
 	}
-	paired, err := pairclient.Redeem(ctx, tok, signer.PublicKey(), escrow.Recipient(), pairclient.Limit)
+	paired, err := pairclient.Redeem(ctx, tok, relay, signer.PublicKey(), escrow.Recipient(), pairclient.Limit)
 	if err != nil {
 		var ce *control.Error
 		if errors.As(err, &ce) {
@@ -63,13 +70,13 @@ func (s *Station) Redeem(ctx context.Context, tok pairtoken.Token) (control.Rede
 		}
 		return none, s.Internal("the pairing failed", err)
 	}
-	p := pairings.Pairing{Address: tok.Address, Port: tok.Port, HostKeyType: tok.HostKeyType, HostKeyFingerprint: tok.HostKeyFingerprint,
+	p := pairings.Pairing{Address: tok.Address, Port: tok.Port, Relay: relay, HostKeyType: tok.HostKeyType, HostKeyFingerprint: tok.HostKeyFingerprint,
 		ID: paired.ID, Role: tok.Role, PairedAt: s.Now().UTC(), KeyFingerprint: pairings.Fingerprint(signer)}
 	if err := pairings.Open(s.Hosts.Files).Add(p); err != nil {
 		s.Hosts.Log.Error("the pairing stands on the other host but cannot be kept", "station", paired.ID, "error", err.Error())
 		return none, control.NewError(control.CodePairUnclear, "the other host registered this instance, but this host could not keep the pairing")
 	}
-	return control.RedeemResult{Address: p.Address, Port: p.Port, ID: p.ID, Role: p.Role, KeyType: p.HostKeyType,
+	return control.RedeemResult{Name: stationquery.Name(p), Address: p.Address, Port: p.Port, Relay: a.Relay, ID: p.ID, Role: p.Role, KeyType: p.HostKeyType,
 		Fingerprint: p.HostKeyFingerprint, KeepsBackupKeys: paired.KeepsBackupKeys}, nil
 }
 
@@ -91,7 +98,7 @@ func (s *Station) Rekey() (control.RekeyResult, error) {
 	for _, p := range list {
 		r := results[hostwatch.Key(p)]
 		res.Hosts = append(res.Hosts, control.RekeyHost{Name: stationquery.Name(p), StationID: p.ID, Fingerprint: p.HostKeyFingerprint,
-			Swapped: r.Swapped, Reason: string(r.Reason), Code: r.Code})
+			Swapped: r.Swapped, Reason: string(r.Reason), Code: r.Code, Detail: r.Detail, Direct: p.Address != ""})
 	}
 	return res, nil
 }
