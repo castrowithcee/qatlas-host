@@ -227,6 +227,7 @@ fail2ban
 crowdsec
 backups
 backup-archive
+host-tui
 '
 
 # scenario_sections prints the names of all sections.

@@ -66,6 +66,10 @@ func (m *Model) askUpdatesAction(id kittui.ActionID) tea.Cmd {
 			final: t.Lookup(textWhatUpdRefresh) + " " + wait, then: then}, nil)
 		return nil
 	}
+	if p.noList != "" {
+		m.warn(t.Lookup(textUpdNoList, p.noList))
+		return nil
+	}
 	security := id == actUpdatesSecurity
 	list := p.installable(security)
 	if len(list) == 0 {
@@ -91,9 +95,13 @@ func (m *Model) askUpdatesAction(id kittui.ActionID) tea.Cmd {
 	return nil
 }
 
-// updatesHints are the keys of the actions of the updates page.
-func updatesHints() []kittui.Hint {
-	return []kittui.Hint{{Action: actUpdatesRefresh, Label: textKeyUpdRefresh, Priority: 3},
+// updatesHints are the keys of the actions of the updates page: only the refresh while a package list is not loaded.
+func (p *updatesPage) updatesHints() []kittui.Hint {
+	refresh := kittui.Hint{Action: actUpdatesRefresh, Label: textKeyUpdRefresh, Priority: 3}
+	if p.noList != "" {
+		return []kittui.Hint{refresh}
+	}
+	return []kittui.Hint{refresh,
 		{Action: actUpdatesInstall, Label: textKeyUpdInstall, Priority: 3},
 		{Action: actUpdatesSecurity, Label: textKeyUpdSecurity, Priority: 3}}
 }
@@ -102,7 +110,7 @@ func updatesHints() []kittui.Hint {
 func (m *Model) updatesBarActions() []kittui.BarAction {
 	var out []kittui.BarAction
 	if m.sys.updatesList() != nil {
-		for _, h := range updatesHints() {
+		for _, h := range m.sys.upd.updatesHints() {
 			out = append(out, barButton(h.Action, h.Label))
 		}
 	}

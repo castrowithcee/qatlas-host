@@ -13,6 +13,7 @@ const (
 	textUpdFailed      kittui.TextID = "updates.failed"
 	textUpdUnsupported kittui.TextID = "updates.unsupported"
 	textUpdEmpty       kittui.TextID = "updates.empty"
+	textUpdNoList      kittui.TextID = "updates.nolist"
 	textUpdSecurity    kittui.TextID = "updates.security"
 	textUpdNormal      kittui.TextID = "updates.normal"
 	textUpdHeld        kittui.TextID = "updates.held"
@@ -46,6 +47,7 @@ func updatesEnglish() map[kittui.TextID]string {
 		textUpdFailed:      "The updates cannot be read: %s",
 		textUpdUnsupported: "Updates are not supported on this system yet. Only systems with the package manager apt, such as Ubuntu and Debian, or dnf, such as Rocky Linux and AlmaLinux, are shown so far.",
 		textUpdEmpty:       "No updates are available. The software of this host is up to date, as far as its package list knows.",
+		textUpdNoList:      "The package list of the source %s is not loaded yet, so it is unknown which updates are available. This is normal on a new server. Press l to refresh the list.",
 		textUpdSecurity:    "security",
 		textUpdNormal:      "update",
 		textUpdHeld:        "held back: %s",
@@ -80,6 +82,7 @@ func updatesGerman() map[kittui.TextID]string {
 		textUpdFailed:      "Die Updates lassen sich nicht lesen: %s",
 		textUpdUnsupported: "Updates werden auf diesem System noch nicht unterstützt. Bisher werden nur Systeme mit der Paketverwaltung apt gezeigt, etwa Ubuntu und Debian, oder dnf, etwa Rocky Linux und AlmaLinux.",
 		textUpdEmpty:       "Es sind keine Updates verfügbar. Die Software dieses Hosts ist auf dem Stand, den seine Paketliste kennt.",
+		textUpdNoList:      "Die Paketliste der Quelle %s ist noch nicht geladen, daher ist nicht bekannt, welche Updates verfügbar sind. Auf einem neuen Server ist das normal. Drücken Sie l, um die Liste aufzufrischen.",
 		textUpdSecurity:    "Sicherheit",
 		textUpdNormal:      "Update",
 		textUpdHeld:        "zurückgehalten: %s",

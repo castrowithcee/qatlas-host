@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview[Host]Security Backups Monitoring Software Network Deployment Platform
+  Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
+────────────────────────────────────────────────────────────────────────────────
+                                      [ e automatic updates ] [ l refresh list ]
+  Automatic updates                                                             
+  Already running here without qhost, through the system's service unattended-  
+  upgrades. Taking them over keeps that service and adds qhost's own settings on
+  top. Files of the system are not changed.                                     
+  Set before qhost: the daily run is switched on, the timer apt-daily-          
+  upgrade.timer is active.                                                      
+  Once set up, they start sun at 05:00 (UTC), in the place "Updates of the host"
+  of the schedule, which comes after the backup and the deployment.             
+                                                                                
+  The package list of the source demo-baseos is not loaded yet, so it is unknown
+  which updates are available. This is normal on a new server. Press l to       
+  refresh the list.                                                             
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+/ search  m menu  R reload  q quit  ? help  k actions                 ↑/↓ choose
