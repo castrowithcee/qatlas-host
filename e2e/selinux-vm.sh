@@ -5,7 +5,8 @@
 # bound folder from a container that SELinux confines, updates both services with the self-update to a second signed test release, checks
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
 # of 'qhost doctor' and a login of a control station over SSH, moves SSH to another port and back, restores the data of a
-# stack from its local backup by hand and in the rollback of a failed run, sets up the firewall for containers under
+# stack from its local backup by hand and in the rollback of a failed run, moves a stack with a folder, a volume and a
+# database through an encrypted archive into a folder of its own and into the source it came from, sets up the firewall for containers under
 # firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with its recipe and requires a ban in its own
 # nftables table, installs CrowdSec with its recipe and requires a decision in the nftables table of its bouncer, also
 # after a reload of firewalld, and fails on every SELinux denial of the audit log since the first boot.
@@ -34,6 +35,7 @@ stacks=/srv/stacks
 # The port SSH moves to in the VM.
 ssh_new=24680
 stack_image=public.ecr.aws/docker/library/busybox:1.36
+db_image=public.ecr.aws/docker/library/postgres:17.6-alpine
 
 fail() {
 	printf 'selinux-vm: %s\n' "$*" >&2
@@ -542,6 +544,88 @@ EOF
 	log 'the rollback of a failed run brings the folder and the volume of a stack back'
 }
 
+# mover_sql runs the SQL statement $1 in the database of the stack mover and prints the plain result.
+mover_sql() {
+	vm "docker exec \$(docker ps -q --filter label=com.docker.compose.project=mover --filter label=com.docker.compose.service=db) psql -h 127.0.0.1 -U postgres -tAc \"$1\""
+}
+
+# mover_remove removes the stack mover with its containers and volumes, so that only the archive has its data.
+mover_remove() {
+	out=$(vm 'qhost stack remove mover --confirm-stack mover 2>&1') || fail "stack remove of mover failed: $out"
+	out=$(vm "docker ps -aq --filter label=com.docker.compose.project=mover; docker volume ls -q | grep '^mover_'; ls -d $stacks/mover 2>/dev/null; true")
+	[ -z "$out" ] || fail "the removal left parts of mover: $out"
+}
+
+# mover_import imports the archive with the further arguments $2 and requires the stack in the folder $1 with its data,
+# confined containers that can write there, and the labels any other stack folder has.
+mover_import() {
+	dir=$1
+	out=$(vm "printf '%s\n' '$mover_pass' | qhost --output json stack import /root/mover.tar.age --passphrase-stdin $2 --confirm --yes 2>&1") ||
+		fail "stack import $2 failed: $out"
+	wait_vm 'the app of mover to write after its import' 60 "test \$(grep -c start $dir/data/log) = 2"
+	wait_vm 'the database of mover' 60 "docker ps --filter label=com.docker.compose.project=mover --filter health=healthy | grep -q db"
+	[ "$(mover_sql 'select note from move')" = 'kept in the database' ] || fail 'the import did not bring the row of the database'
+	out=$(vm "cat $dir/data/marker; cat \"\$(docker volume inspect -f '{{.Mountpoint}}' mover_keep)/marker\"; grep -c start \"\$(docker volume inspect -f '{{.Mountpoint}}' mover_keep)/log\"" | tr '\n' ' ')
+	[ "$out" = 'in the folder in the volume 2 ' ] || fail "the import did not bring the folder and the volume: $out"
+	for p in $dir $dir/compose.yaml $dir/secrets.env $dir/data $dir/data/marker $dir/data/log; do
+		[ "$(label_type "$p")" = container_file_t ] || fail "$p is not container_file_t after the import: $(vm "ls -Zd $p")"
+	done
+	labels=$(vm 'docker inspect --format "{{.ProcessLabel}}" $(docker ps -q --filter label=com.docker.compose.project=mover)') || fail 'cannot read the labels of mover'
+	if printf '%s\n' "$labels" | grep -v ':container_t:'; then fail "a container of mover does not run confined: $labels"; fi
+}
+
+# check_move moves the stack mover, which has a bound folder, a volume and a database, through an archive: it is exported
+# and removed, then imported into a new folder of its own, removed again and imported into the source it came from.
+check_move() {
+	mkdir "$work/mover"
+	mover_pass=$(LC_ALL=C tr -dc 'a-z2-7' </dev/urandom | head -c 32 | sed 's/..../&-/g; s/-$//')
+	cat >"$work/mover/compose.yaml" <<EOF
+services:
+  db:
+    image: $db_image
+    environment:
+      POSTGRES_PASSWORD: \${PG_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 2s
+      retries: 60
+  app:
+    image: $stack_image
+    command: ["sh", "-c", "echo start >>/data/log && echo start >>/keep/log && exec sleep 2147483647"]
+    stop_grace_period: 1s
+    volumes:
+      - ./data:/data
+      - keep:/keep
+volumes:
+  pgdata: {}
+  keep: {}
+EOF
+	printf 'data/\nsecrets.env\n' >"$work/mover/.gitignore"
+	(umask 077 && printf 'PG_PASSWORD=%s\n' "$(openssl rand -hex 16)" >"$work/mover/secrets.env")
+	vm "mkdir -p $stacks/mover/data" &&
+		scp -q -F "$work/ssh_config" "$work/mover/compose.yaml" "$work/mover/.gitignore" "$work/mover/secrets.env" "vm:$stacks/mover/" ||
+		fail 'cannot write the stack mover'
+	vault_commit 'Add the stack mover'
+	wait_vm 'the first run of mover' 240 "qhost stack runs mover | grep -q ' succeeded'"
+	mover_sql "create table move (note text); insert into move values ('kept in the database')" >/dev/null || fail 'cannot write the row of mover'
+	vm "echo in the folder >$stacks/mover/data/marker && echo in the volume >\"\$(docker volume inspect -f '{{.Mountpoint}}' mover_keep)/marker\"" ||
+		fail 'cannot write the data of mover'
+
+	out=$(vm "printf '{\"passphrase\":\"%s\",\"confirm\":\"%s\"}' '$mover_pass' '${mover_pass##*-}' |
+		qhost --output json host apply stack.export mover /root/mover.tar.age --confirm 2>&1") || fail "the export of mover failed: $out"
+	mover_remove
+	mover_import /srv/mover ''
+	log 'a stack with a folder, a volume and a database moves into a folder of its own'
+
+	mover_remove
+	out=$(vm 'qhost source remove /srv/mover --yes 2>&1') || fail "source remove of /srv/mover failed: $out"
+	vm 'rm -rf /srv/mover' || fail 'cannot remove /srv/mover'
+	mover_import $stacks/mover "--into $stacks"
+	log 'the same archive goes into a source that exists'
+}
+
 # check_fail2ban installs the recipe fail2ban, which sets EPEL up, next to the running firewalld and requires that it bans
 # an address in its own nftables table, without a change to the rules of firewalld.
 check_fail2ban() {
@@ -660,6 +744,7 @@ check_doctor
 check_station_login
 check_ssh_port
 check_restore
+check_move
 check_fail2ban
 check_crowdsec
 check_firewall_containers

@@ -320,9 +320,10 @@ func (x *importRun) makeFolder() error {
 }
 
 // copy copies the folder from over the folder to with owners, modes, times and links, but not with the SELinux labels of
-// the private folder: the files get those of their new place.
+// the private folder: the files get those of their new place. cp -a --no-preserve=context would still copy the label, as
+// the extended attribute security.selinux.
 func (x *importRun) copy(ctx context.Context, from, to string) error {
-	_, err := x.h.run(ctx, "cp", "-a", "--no-preserve=context", "-T", "--", from, to)
+	_, err := x.h.run(ctx, "cp", "-dR", "--preserve=mode,ownership,timestamps,links", "-T", "--", from, to)
 	return err
 }
 

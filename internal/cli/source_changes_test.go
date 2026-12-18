@@ -73,7 +73,7 @@ func TestSourceChangesDiffAndDiscardCallTheService(t *testing.T) {
 func TestSourceChangesCommandsRefuseBadArgumentsBeforeCallingTheService(t *testing.T) {
 	var seen []json.RawMessage
 	svc := startFakeService(t, withStatus(changesHandlers(&seen), []string{"/srv/stacks"}, "web"))
-	for _, args := range [][]string{{"source", "discard", "/srv/stacks"}, {"source", "discard"}, {"source", "changes"},
+	for _, args := range [][]string{{"source", "discard", "/srv/stacks"}, {"source", "discard"},
 		{"source", "changes", "a", "b"}, {"source", "diff", "/srv/stacks"}, {"source", "changes", "web"},
 		{"source", "changes", "/srv/stacks/../x"}, {"source", "discard", "web", ".env"}} {
 		if code, _, stderr := run(t, args...); code == 0 || stderr == "" {

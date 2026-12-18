@@ -62,13 +62,15 @@ Example:
 Example:
   sudo qhost source move /home/alice/shop --into /opt/stacks`,
 
-	"source changes": `changes lists the files of a stack folder that differ from the last commit, with kind and stack.
+	"source changes": `changes lists the files of a stack folder that differ from the last commit, with kind and stack. Without a folder it lists all stack folders, grouped by stack.
 
+- Without a folder each group is ready to commit or names the reason: a conflict, an active run, a stack that does not load, or a file that cannot be committed.
 - A change in a stack keeps that stack out of a run until it is committed or discarded.
 - Root and administrators in the group qhost may read; run it without sudo.
 - --output json gives the list as data.
 
-Example:
+Examples:
+  qhost source changes
   qhost source changes opt-stacks`,
 
 	"source diff": `diff shows what one file of a stack folder changed against the last commit as a unified diff.
