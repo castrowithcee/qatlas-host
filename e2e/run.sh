@@ -442,28 +442,23 @@ git_host_key() {
 	docker exec "$prefix-git" cat /etc/ssh/ssh_host_ed25519_key.pub
 }
 
-# docker_up succeeds once Docker answers on the host. On Rocky Linux firewalld may refuse the zone Docker asks for at
-# the first boot, and the tries that follow use up the starts systemd allows, so a failed unit is started again.
-docker_up() {
-	docker exec "$host" docker info && return
-	if docker exec "$host" systemctl is-failed -q docker.service; then
-		docker exec "$host" sh -c 'systemctl reset-failed docker.service docker.socket; systemctl start docker.service' || true
-	fi
-	return 1
-}
-
-# docker_start_failed ends the setup with what shows why Docker does not run on the host.
+# docker_start_failed ends the setup with what shows why Docker, named $1, does not run on the host.
 docker_start_failed() {
 	for unit in containerd docker; do
 		log "$unit.service: $(docker exec "$host" systemctl status --no-pager -n 0 "$unit" 2>&1 || true)"
 		log "journal of $unit.service: $(docker exec "$host" journalctl -u "$unit" -n 40 --no-pager -o short-precise 2>&1 || true)"
 	done
-	fail 'the inner Docker daemon does not run'
+	fail "timeout waiting for $1"
 }
 
-# wait_docker_boot waits for Docker, named $1, on a host that has just been started for the first time.
+# wait_docker_boot waits for Docker, named $1, on a host that has just been started for the first time. The limit of
+# a single try ends a call that Docker accepts but never answers.
 wait_docker_boot() {
-	(wait_for "$1" $((60 * ${TEST_WAIT_SCALE:-1})) docker_up) || docker_start_failed
+	boot_deadline=$(($(date +%s) + 60 * ${TEST_WAIT_SCALE:-1}))
+	until timeout 10 docker exec "$host" docker info >/dev/null 2>&1; do
+		[ "$(date +%s)" -lt "$boot_deadline" ] || docker_start_failed "$1"
+		sleep 0.25
+	done
 }
 
 prepare_host() {

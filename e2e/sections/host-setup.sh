@@ -255,12 +255,11 @@ hs_firewalld() {
 	hs_quit
 }
 
-# hs_firewalld_off turns the firewalld off that the image starts at boot, so that no firewall leads the host, and keeps
-# what hs_firewalld_undo puts back.
+# hs_firewalld_off checks that no firewall leads the host, as the image has firewalld off, and keeps what
+# hs_firewalld_undo puts back.
 hs_firewalld_off() {
 	fwd_save
-	hs_fwd_was=$(docker exec "$host" systemctl is-active firewalld || true)
-	docker exec "$host" systemctl disable --now firewalld >/dev/null 2>&1 || fail 'cannot stop firewalld'
+	[ "$(docker exec "$host" systemctl is-active firewalld 2>&1 || true)" != active ] || fail 'firewalld runs before the setup'
 	hs_fwd_off=yes
 }
 
@@ -270,8 +269,6 @@ hs_firewalld_undo() {
 	[ "$(docker exec "$host" systemctl is-active firewalld 2>&1 || true)" != active ] || fail 'firewalld still runs after the undo'
 	[ "$(docker exec "$host" systemctl is-enabled firewalld 2>&1 || true)" = disabled ] || fail 'firewalld starts at boot after the undo'
 	fwd_restore
-	docker exec "$host" systemctl enable firewalld >/dev/null 2>&1 || fail 'cannot let firewalld start at boot again'
-	if [ "$hs_fwd_was" = active ]; then docker exec "$host" systemctl start firewalld || fail 'cannot start firewalld again'; fi
 	docker_restart || fail 'cannot restart Docker after the undo'
 	wait_for 'Docker to run after the undo' 60 docker exec "$host" docker info
 	hs_fwd_off=
