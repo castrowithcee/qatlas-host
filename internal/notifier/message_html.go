@@ -6,6 +6,8 @@ import (
 	"strings"
 
 	kitnotify "github.com/castrowithcee/qatlas-kit/notify"
+
+	"github.com/castrowithcee/qatlas-host/internal/displayname"
 )
 
 //go:embed message_html.tmpl
@@ -63,19 +65,20 @@ func renderHTML(d htmlData, l htmlLook) string {
 	return b.String()
 }
 
-// htmlRows are the rows of the table for the events, with host in each.
-func htmlRows(ps []pending, host string) []htmlRow {
+// htmlRows are the rows of the table for the events, with host in each: the display name with the host name, or
+// the host name alone.
+func htmlRows(ps []pending, host, name string) []htmlRow {
 	var rows []htmlRow
 	for _, p := range ps {
-		rows = append(rows, htmlRow{cell(subjectOf(p.ev).String()), cell(stateOf(p.ev)), utc(p.at), cell(host)})
+		rows = append(rows, htmlRow{cell(subjectOf(p.ev).String()), cell(stateOf(p.ev)), utc(p.at), cell(displayname.Label(name, host))})
 	}
 	return rows
 }
 
 // digestHTML is the HTML version of a digest: the rows the text shows, the count of the rest and the note on
 // the settled events.
-func digestHTML(m kitnotify.Message, ps []pending, shown, settled int, host string, l htmlLook) string {
-	d := htmlData{Title: m.Subject, Rows: htmlRows(ps[:shown], host), More: len(ps) - shown}
+func digestHTML(m kitnotify.Message, ps []pending, shown, settled int, host, name string, l htmlLook) string {
+	d := htmlData{Title: m.Subject, Rows: htmlRows(ps[:shown], host, name), More: len(ps) - shown}
 	if settled > 0 {
 		d.Note = settledNote(settled)
 	}
@@ -83,8 +86,8 @@ func digestHTML(m kitnotify.Message, ps []pending, shown, settled int, host stri
 }
 
 // eventHTML is the HTML version of a single event: one row, and the text of the message below it.
-func eventHTML(m kitnotify.Message, p pending, host string, l htmlLook) string {
-	return renderHTML(htmlData{Title: m.Subject, Rows: htmlRows([]pending{p}, host), Details: m.Text}, l)
+func eventHTML(m kitnotify.Message, p pending, host, name string, l htmlLook) string {
+	return renderHTML(htmlData{Title: m.Subject, Rows: htmlRows([]pending{p}, host, name), Details: m.Text}, l)
 }
 
 // withLook gives an email of a channel with an own look its HTML version and the logo, and leaves any other message

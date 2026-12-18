@@ -36,6 +36,9 @@ func runService(t *testing.T, cfg Config) localipc.ServiceEndpoint {
 	if cfg.StateDir == "" {
 		cfg.StateDir = filepath.Join(t.TempDir(), "state")
 	}
+	if cfg.DisplayNameFile == "" {
+		cfg.DisplayNameFile = filepath.Join(t.TempDir(), "display-name.json")
+	}
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan error, 1)
 	go func() { done <- Run(ctx, quiet, cfg) }()

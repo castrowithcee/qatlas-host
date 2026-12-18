@@ -31,7 +31,7 @@ func (m *Model) controlHostLines(width int) []string {
 	if !ok {
 		return m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textCtlGone), width)
 	}
-	lines := []string{"  " + m.styles.TitleLine(h.Name, "", max(width-2, 1)), ""}
+	lines := []string{"  " + m.styles.TitleLine(controlHostLabel(h), "", max(width-2, 1)), ""}
 	panel := func(title kittui.TextID, build func(width int) []string) {
 		lines = append(lines, m.framed(t.Lookup(title), "", width, 0, build)...)
 	}

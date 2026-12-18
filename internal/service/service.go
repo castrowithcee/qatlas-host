@@ -22,6 +22,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
 	"github.com/castrowithcee/qatlas-host/internal/dbdump"
 	"github.com/castrowithcee/qatlas-host/internal/deploylog"
+	"github.com/castrowithcee/qatlas-host/internal/displayname"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/grants"
@@ -109,6 +110,9 @@ type Config struct {
 	// WindowHostFile is the file of the host window every instance follows unless it has an own window; empty
 	// means window.HostFilePath. Tests point it into a temporary folder.
 	WindowHostFile string
+	// DisplayNameFile is the file of the display name of the host that the notifications show; empty means
+	// displayname.FilePath. Tests point it into a temporary folder.
+	DisplayNameFile string
 	// WindowHostPoll is how often the service looks whether that file changed; zero means ten seconds. Tests shorten it.
 	WindowHostPoll time.Duration
 	// HeavyLine is the abstract socket name of the host's line of heavy tasks the maintenance window takes its turn
@@ -205,7 +209,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		}
 	}
 	started := time.Now().UTC().Truncate(time.Second)
-	notifier, err := newNotifyService(cfg.StateDir, cfg.EventDir, store, cfg.Notify, credSecrets, cfg.Version, cfg.Clock, log)
+	notifier, err := newNotifyService(cfg.StateDir, cfg.EventDir, cmp.Or(cfg.DisplayNameFile, displayname.FilePath), store, cfg.Notify, credSecrets, cfg.Version, cfg.Clock, log)
 	if err != nil {
 		return fmt.Errorf("prepare the notifications: %w", err)
 	}

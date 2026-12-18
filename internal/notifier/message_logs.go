@@ -17,14 +17,14 @@ const textMargin = 100
 // JSON body of a webhook keeps all lines.
 func MessageWithLogs(ev Event) kitnotify.Message {
 	ev.SendLogs = true
-	full := Message(ev)
+	full := WithHostLine(Message(ev), ev)
 	m := full
 	ev.Findings = slices.Clone(ev.Findings)
 	for i := range ev.Findings {
 		ev.Findings[i].Lines = slices.Clone(ev.Findings[i].Lines)
 	}
 	for textUnits(m) > kitnotify.MaxText-textMargin && dropOldest(ev.Findings) {
-		m = Message(ev)
+		m = WithHostLine(Message(ev), ev)
 	}
 	m.JSON = full.JSON
 	return m

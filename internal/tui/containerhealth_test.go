@@ -137,7 +137,7 @@ func TestChannelBackendAsksForTheHealthCheckUnmasked(t *testing.T) {
 	done := make(chan error, 1)
 	go func() {
 		done <- service.Run(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)), service.Config{Version: "9.9.9", Endpoint: ep,
-			StateDir: filepath.Join(t.TempDir(), "state"), PeerCheck: func(net.Conn) (uint32, error) { return 0, nil }, Docker: revealDocker{}})
+			StateDir: filepath.Join(t.TempDir(), "state"), DisplayNameFile: filepath.Join(t.TempDir(), "display-name.json"), PeerCheck: func(net.Conn) (uint32, error) { return 0, nil }, Docker: revealDocker{}})
 	}()
 	t.Cleanup(func() { cancel(); <-done })
 	channeltest.WaitReady(t, ep)

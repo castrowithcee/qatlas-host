@@ -44,6 +44,7 @@ var overview = map[string]struct {
 	"security.db (SQLite: the migration history)":                     {Service: "host", Key: "security.db", Dirs: []string{"hostservice", "host/securitystore"}},
 
 	"/etc/qhost-deploy/window.json":                                                     {Reason: "a file below /etc, which no service keeps data in"},
+	"/etc/qhost-deploy/display-name.json":                                               {Reason: "a file below /etc, which no service keeps data in"},
 	"/etc/qhost-deploy/backup.json":                                                     {Reason: "a file below /etc, which no service keeps data in"},
 	"/etc/qhost/profile/<layer>.origin.json":                                            {Reason: "a file below /etc, which no service keeps data in"},
 	"profile-source.json":                                                               {Reason: "the one profile source with its last state, which its own commands show, not a store to size or trim"},

@@ -71,6 +71,7 @@ func (m *Model) generalForm() *settingsForm {
 	fields = append(fields, m.usageFields()...)
 	fields = append(fields, m.historyFields()...)
 	fields = append(fields, m.metricsFields()...)
+	fields = append(fields, m.displayNameFields()...)
 	fields = append(fields, m.releaseField(), m.sudoField())
 	return m.newSettingsForm(formGeneral, textPageGeneral, fields)
 }
@@ -87,7 +88,8 @@ func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
 	v := f.form.Values()
 	histArgs, cause := m.historyChange(v)
 	metricsArgs, metricsCause := m.metricsChange(v)
-	if cause = cmp.Or(cause, metricsCause); cause != "" {
+	nameArgs, nameCause := m.displayNameChange(v)
+	if cause = cmp.Or(cause, metricsCause, nameCause); cause != "" {
 		f.problem(cause, t.Lookup(textFormFix))
 		return nil
 	}
@@ -116,6 +118,9 @@ func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
 	}
 	for _, args := range metricsArgs {
 		asks = append(asks, func(then func()) { m.askMetrics(args, then) })
+	}
+	if nameArgs != nil {
+		asks = append(asks, func(then func()) { m.askDisplayName(nameArgs, then) })
 	}
 	askInOrder(asks)
 	return cmd

@@ -3,22 +3,22 @@
   (General)  Schedule   Host channels   Storage   Areas   Profiles              
 ────────────────────────────────────────────────────────────────────────────────
   …                                                                             
-                         ╭─────────────────────────────────────────────────────╮
-  Usage history          │ the settings file /var/lib/qhost/usage-history.json │
-                         │ of the usage history cannot be used (invalid). Fix  │
-                         │ or remove the file; until then the host service     │
-                         │ runs without a history (the settings file cannot be │
-                         │ used, so there is no history and no change here)    │
-                         ╰─────────────────────────────────────────────────────╯
                          ╔═════════════════════════════════════════════════════╗
-> Check for new versions ║ off                                               ▾ ║
+> Display name           ║ _                                                   ║
                          ╚═════════════════════════════════════════════════════╝
-                         Asks GitHub for a newer stable release at start and at 
-                         most once a day, and shows it in the header;           
-                         QHOST_NO_UPDATE_CHECK=1 turns it off                   
+                         a short name for people, such as Shop production, shown
+                         next to the host name in messages; changing it needs   
+                         sudo                                                   
+                         ╭─────────────────────────────────────────────────────╮
+  Check for new versions │ off                                               ▾ │
+                         ╰─────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────╮
   Forget sudo after      │ 5 min                                             ▾ │
                          ╰─────────────────────────────────────────────────────╯
                                                                                 
+                                                                                
+                                                                                
+                                                                                
+                                                                                
 [ F2 save ]  [ esc discard ]                                                    
-enter choose  F2 save  esc discard  ? help  k actions             tab next field
+F2 save  esc discard  F9 help  F4 actions                         tab next field

@@ -41,6 +41,37 @@ Example:
 Example:
   sudo qhost host journal`,
 
+	"host display-name": `display-name shows, sets or clears the display name of the host: a short text for people, such as Shop production, that notifications show next to the host name of the system.
+
+- The name is empty by default, at most 64 characters, without control characters. The host name of the system is never changed.
+- It is the file /etc/qhost-deploy/display-name.json; a change applies without a restart.
+
+Example:
+  qhost host display-name show`,
+
+	"host display-name show": `show prints the display name of the host.
+
+- It reads /etc/qhost-deploy/display-name.json; a missing file means no name.
+- It changes nothing and needs no sudo.
+
+Example:
+  qhost host display-name show`,
+
+	"host display-name set": `set stores the display name of the host.
+
+- It writes /etc/qhost-deploy/display-name.json and needs sudo. The name is at most 64 characters, without control characters.
+- A file that cannot be used is never overwritten.
+
+Example:
+  sudo qhost host display-name set "Shop production"`,
+
+	"host display-name clear": `clear removes the display name of the host, so messages show the host name alone.
+
+- It writes /etc/qhost-deploy/display-name.json and needs sudo.
+
+Example:
+  sudo qhost host display-name clear`,
+
 	"host ssh": `ssh shows the settings with which the SSH server lets people log in and whether they amount to keys only and no login as root.
 
 - It reads them with sshd -T, which needs root, and changes nothing. The action ssh.harden of 'host apply' changes them.

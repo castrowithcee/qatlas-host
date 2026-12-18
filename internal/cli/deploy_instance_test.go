@@ -246,7 +246,7 @@ func TestStatusShowsEveryInstance(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan error, 1)
 	go func() {
-		done <- service.Run(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)), service.Config{Version: "7.7.7", Endpoint: ep,
+		done <- service.Run(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)), service.Config{DisplayNameFile: filepath.Join(t.TempDir(), "display-name.json"), Version: "7.7.7", Endpoint: ep,
 			StateDir: filepath.Join(t.TempDir(), "state"), PeerCheck: func(net.Conn) (uint32, error) { return 0, nil }})
 	}()
 	t.Cleanup(func() { cancel(); <-done })

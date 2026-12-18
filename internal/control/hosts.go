@@ -51,6 +51,9 @@ type HostEntry struct {
 	Reason    string     `json:"reason,omitempty"`
 	CheckedAt *time.Time `json:"checked_at,omitempty"`
 
+	// DisplayName is the display name the host gave itself, empty when it has none. It is content of another host.
+	DisplayName string `json:"display_name,omitempty"`
+
 	Version HostReading[string]          `json:"version"`
 	Usage   HostReading[HostUsageResult] `json:"usage"`
 

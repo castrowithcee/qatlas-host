@@ -8,6 +8,7 @@ import (
 
 	kitnotify "github.com/castrowithcee/qatlas-kit/notify"
 
+	"github.com/castrowithcee/qatlas-host/internal/displayname"
 	"github.com/castrowithcee/qatlas-host/internal/resourcecheck"
 )
 
@@ -78,6 +79,9 @@ type Event struct {
 	// DuringStack and DuringRun, or DuringAction for work that is no run, name the work of another stack that
 	// went on when the monitor found the event.
 	DuringStack, DuringRun, DuringAction string
+	// DisplayName is the display name of the host and HostName its system host name, both set by the Dispatcher
+	// at sending time. Without a name a message is as it is without these fields.
+	DisplayName, HostName string
 	// SendLogs is set by the Dispatcher for a channel that turned log lines on; without it the lines of the
 	// findings are never part of a message.
 	SendLogs bool
@@ -161,6 +165,8 @@ type body struct {
 	DuringStack  string `json:"during_stack,omitempty"`
 	DuringRun    string `json:"during_run,omitempty"`
 	DuringAction string `json:"during_action,omitempty"`
+	// DisplayName is the display name of the host, when it has one.
+	DisplayName string `json:"display_name,omitempty"`
 }
 
 const shortCommit = 12
@@ -232,7 +238,8 @@ func failedRun(ev Event) string {
 	return "Run " + ev.Run + " failed at commit " + short(ev.Commit)
 }
 
-// Message writes the notification of an event: a subject, a short text and the JSON body of a webhook.
+// Message writes the notification of an event: a subject, a short text and the JSON body of a webhook. The JSON
+// body of a host with a display name carries it; its first line of the text is added by WithHostLine.
 func Message(ev Event) kitnotify.Message {
 	raw, _ := json.Marshal(webhookBody(ev))
 	ev.Stack = originStack(ev)
@@ -303,6 +310,17 @@ func Message(ev Event) kitnotify.Message {
 	return kitnotify.Message{Event: ev.Type, Subject: subject, Text: strings.Join(text, "\n"), JSON: raw}
 }
 
+// hostLine is the first line of a message from a host with a display name.
+func hostLine(name, host string) string { return "Host: " + displayname.Label(name, host) }
+
+// WithHostLine puts the host line before the text of m when the event of m carries a display name.
+func WithHostLine(m kitnotify.Message, ev Event) kitnotify.Message {
+	if ev.DisplayName != "" {
+		m.Text = hostLine(ev.DisplayName, ev.HostName) + "\n" + m.Text
+	}
+	return m
+}
+
 // originStack is the stack name as the text shows it: with the rootless engine the event came from, so it is
 // told apart from a stack of the same name elsewhere.
 func originStack(ev Event) string {
@@ -325,7 +343,7 @@ func TestMessage() kitnotify.Message {
 // webhookBody is the JSON body of an event.
 func webhookBody(ev Event) body {
 	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Instance: ev.Instance, Items: ev.Items, Patches: ev.Patches, Packages: ev.Packages, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
-		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction, Backup: ev.Backup, Limit: ev.Limit, Recurring: ev.Recurring}
+		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction, Backup: ev.Backup, Limit: ev.Limit, Recurring: ev.Recurring, DisplayName: ev.DisplayName}
 	switch ev.Type {
 	case EventChangeTakenBack:
 		b.Action, b.Sentence, b.JournalID, b.At = ev.Action, ev.Sentence, ev.JournalID, utc(ev.Time)

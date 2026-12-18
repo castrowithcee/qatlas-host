@@ -44,7 +44,7 @@ func securityReportMessage(ev Event) (string, []string) {
 	if r == nil {
 		return "Host: security report", []string{"No report data."}
 	}
-	text, _ := reportText(r)
+	text, _ := reportText(r, leadOf(ev))
 	return reportSubject(r), []string{text}
 }
 
@@ -58,19 +58,36 @@ func reportHTML(m kitnotify.Message, ev Event, l htmlLook) string {
 	if r == nil {
 		return ""
 	}
-	_, secs := reportText(r)
-	return renderHTML(htmlData{Title: m.Subject, Sections: secs}, l)
+	_, secs := reportText(r, leadOf(ev))
+	d := htmlData{Title: m.Subject, Sections: secs}
+	if ev.DisplayName != "" {
+		d.Note = hostLine(ev.DisplayName, ev.HostName)
+	}
+	return renderHTML(d, l)
+}
+
+// leadOf is the host line the message of ev starts with, empty without a display name.
+func leadOf(ev Event) string {
+	if ev.DisplayName == "" {
+		return ""
+	}
+	return hostLine(ev.DisplayName, ev.HostName) + "\n"
 }
 
 // reportText is the text of the report and the sections it was made of, with the lists shortened until the text
-// fits the limit of the chat services.
-func reportText(r *SecurityReport) (string, []htmlSection) {
+// below the line lead fits the limit of the chat services.
+func reportText(r *SecurityReport, lead string) (string, []htmlSection) {
 	var text string
 	var secs []htmlSection
+	// The subject counts too, but only when a host line is there, so a report without a name is cut as before.
+	subject := ""
+	if lead != "" {
+		subject = reportSubject(r)
+	}
 	for _, limit := range []int{maxReportList, 10, 5, 2, 0} {
 		secs = reportSections(r, limit)
 		text = sectionsText(secs)
-		if textUnits(kitnotify.Message{Text: text}) <= kitnotify.MaxText-textMargin {
+		if textUnits(kitnotify.Message{Subject: subject, Text: lead + text}) <= kitnotify.MaxText-textMargin {
 			break
 		}
 	}

@@ -36,6 +36,8 @@ type freeSwitch struct {
 	hist histState
 	// metrics are the retentions of the container metrics of the deploy services (see containermetrics.go).
 	metrics []metricsRead
+	// display is the display name of the host, read with the switch (see displayname.go).
+	display displayRead
 }
 
 // freeSwitchMsg carries the answer of a read of the switch.
@@ -44,6 +46,7 @@ type freeSwitchMsg struct {
 	err     error
 	hist    histState
 	metrics []metricsRead
+	display displayRead
 }
 
 // readFreeSwitch reads the switch off the event loop.
@@ -51,14 +54,14 @@ func (m *Model) readFreeSwitch() tea.Cmd {
 	h, ctx, b, jobs := m.hostProps, m.ctx, m.backend, m.metricsJobs()
 	return func() tea.Msg {
 		res, err := h.CommandsStatus(ctx)
-		return freeSwitchMsg{res: res, err: err, hist: readHistory(ctx, h), metrics: readMetrics(b, jobs)}
+		return freeSwitchMsg{res: res, err: err, hist: readHistory(ctx, h), metrics: readMetrics(b, jobs), display: readDisplayName(ctx, b)}
 	}
 }
 
 // applyFreeSwitch takes a read of the switch. The General form shows it, so a form without unsaved changes is
 // built again.
 func (m *Model) applyFreeSwitch(msg freeSwitchMsg) {
-	m.free = freeSwitch{known: msg.err == nil, enabled: msg.err == nil && msg.res.Enabled, hist: msg.hist, metrics: msg.metrics}
+	m.free = freeSwitch{known: msg.err == nil, enabled: msg.err == nil && msg.res.Enabled, hist: msg.hist, metrics: msg.metrics, display: msg.display}
 	m.refreshGeneral()
 }
 

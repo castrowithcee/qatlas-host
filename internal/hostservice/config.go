@@ -34,6 +34,9 @@ type Config struct {
 	// GroupFile and PasswdFile are the group database of the administrator check; empty means /etc/group and
 	// /etc/passwd.
 	GroupFile, PasswdFile string
+	// DisplayNameFile is the file of the display name of the host; empty means displayname.FilePath. Tests point it
+	// into a temporary folder.
+	DisplayNameFile string
 	// Now returns the current time; nil means the system clock.
 	Now func() time.Time
 	// History is the configuration of the usage history; nil means the settings file in the state directory,

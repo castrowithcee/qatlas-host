@@ -46,6 +46,9 @@ type DispatchConfig struct {
 	RunLog func(run, text string)
 	// Host is the name of this host in the HTML table of an email; empty means the name the system reports.
 	Host string
+	// DisplayName, if set, returns the display name of the host. It is called for every delivery, so a change
+	// applies without a restart; it returns "" when there is none or it cannot be read.
+	DisplayName func() string
 	// Logos holds the logos of the channels; nil means none, and an email goes out without a logo.
 	Logos *Logos
 
@@ -272,16 +275,21 @@ func (d *Dispatcher) deliverDigest(j job) {
 // settled, as the table of a digest.
 // An email also gets an HTML version with the table, left out when the template fails.
 func messageFor(c Channel, ps []pending, settled int, host string, logo []byte) kitnotify.Message {
+	name := nameOf(ps)
 	var m kitnotify.Message
 	var shown int
 	digest := len(ps) > 1 || settled > 0
+	lead := ""
+	if name != "" {
+		lead = hostLine(name, host)
+	}
 	switch {
 	case digest:
-		m, shown = digestCut(ps, settled)
+		m, shown = digestCut(ps, settled, lead)
 	case c.SendLogs:
 		m = MessageWithLogs(ps[0].ev)
 	default:
-		m = Message(ps[0].ev)
+		m = WithHostLine(Message(ps[0].ev), ps[0].ev)
 	}
 	look := lookOf(c, len(logo) > 0)
 	switch {
@@ -289,9 +297,9 @@ func messageFor(c Channel, ps []pending, settled int, host string, logo []byte) 
 	case !digest && ps[0].ev.Type == EventSecurityReport:
 		m.HTML = reportHTML(m, ps[0].ev, look)
 	case digest:
-		m.HTML = digestHTML(m, ps, shown, settled, host, look)
+		m.HTML = digestHTML(m, ps, shown, settled, host, name, look)
 	default:
-		m.HTML = eventHTML(m, ps[0], host, look)
+		m.HTML = eventHTML(m, ps[0], host, name, look)
 	}
 	// The kit refuses images without HTML, so a logo goes only with the HTML that shows it.
 	if m.HTML != "" && len(logo) > 0 {
@@ -322,7 +330,7 @@ func (d *Dispatcher) send(ctx context.Context, c Channel, ps []pending, settled 
 	if lerr != nil {
 		d.cfg.Log.Warn("the logo of the channel is not used", append(attrs, "error", lerr.Error())...)
 	}
-	err := Send(ctx, d.cfg.Sender, d.cfg.Creds, c, messageFor(c, ps, settled, d.cfg.Host, logo))
+	err := Send(ctx, d.cfg.Sender, d.cfg.Creds, c, messageFor(c, d.named(ps), settled, d.cfg.Host, logo))
 	if err != nil {
 		d.cfg.Log.Warn("notification not delivered", append(attrs, "code", ErrorCode(err), "error", err.Error())...)
 		d.logRuns(ps, fmt.Sprintf("notification to channel %s not delivered: %s: %s", c.Name, ErrorCode(err), err.Error()))
@@ -363,4 +371,28 @@ func ErrorCode(err error) string {
 		return string(ke.Code)
 	}
 	return "runtime"
+}
+
+// named returns the events with the display name of the host set, read now. The events of the caller are not changed.
+func (d *Dispatcher) named(ps []pending) []pending {
+	if d.cfg.DisplayName == nil {
+		return ps
+	}
+	name := d.cfg.DisplayName()
+	if name == "" {
+		return ps
+	}
+	out := slices.Clone(ps)
+	for i := range out {
+		out[i].ev.DisplayName, out[i].ev.HostName = name, d.cfg.Host
+	}
+	return out
+}
+
+// nameOf is the display name the events carry; all of them carry the same one.
+func nameOf(ps []pending) string {
+	if len(ps) == 0 {
+		return ""
+	}
+	return ps[0].ev.DisplayName
 }

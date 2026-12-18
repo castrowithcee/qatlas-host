@@ -104,6 +104,8 @@ func (s *chatSender) messages(channel string) []kitnotify.Message {
 
 // collectRig is a dispatcher over a step clock whose channels the test can change.
 type collectRig struct {
+	// name is the display name of the host the dispatcher reads at every delivery.
+	name      atomicString
 	t         *testing.T
 	clock     *stepClock
 	send      *chatSender
@@ -134,6 +136,7 @@ func newCollectRigLogos(t *testing.T, s *chatSender, logos *notifier.Logos, list
 	cfg := notifier.DispatchConfig{Sender: s, Channels: r.channels, Creds: store, Clock: r.clock,
 		Log: slog.New(slog.NewTextHandler(r.logs, nil)), Grace: 50 * time.Millisecond, Host: "qhost-demo.example.test", Logos: logos}
 	notifier.SetIdle(&cfg, func(n int) { r.seen.Store(int64(n)) })
+	cfg.DisplayName = func() string { return r.name.Load() }
 	r.d = notifier.NewDispatcher(cfg)
 	t.Cleanup(r.d.Close)
 	return r
@@ -433,4 +436,14 @@ func TestDeliveredTellsWhetherAChannelReceivedTheEvent(t *testing.T) {
 			}
 		})
 	}
+}
+
+// atomicString is a string that the test sets while the dispatcher reads it.
+type atomicString struct{ v atomic.Value }
+
+func (a *atomicString) Store(s string) { a.v.Store(s) }
+
+func (a *atomicString) Load() string {
+	s, _ := a.v.Load().(string)
+	return s
 }

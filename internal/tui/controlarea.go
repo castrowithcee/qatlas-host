@@ -12,6 +12,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/displayname"
 )
 
 // areaControl lists the hosts this host is coupled to as a control station, with the result of the latest query of
@@ -203,6 +204,16 @@ func (m *Model) controlChecked(h control.HostEntry) string {
 	return h.CheckedAt.In(m.loc).Format("2006-01-02 15:04:05")
 }
 
+// controlHostLabel is how a host is called in the list and in its view: the display name it gave itself with the
+// name this station knows it by beside it, or that name alone when the host gave none or both are the same. The
+// display name is content of another host, already checked when it was received, and is escaped again here.
+func controlHostLabel(h control.HostEntry) string {
+	if h.DisplayName == "" || h.DisplayName == h.Name {
+		return kittui.Escape(h.Name)
+	}
+	return displayname.Label(kittui.Escape(h.DisplayName), kittui.Escape(h.Name))
+}
+
 // fillHosts sets the rows of the list. Every text comes from another host, already cleaned by the host service, and
 // is escaped again before it is drawn.
 func (m *Model) fillHosts(hosts []control.HostEntry) {
@@ -233,7 +244,7 @@ func (m *Model) fillHosts(hosts []control.HostEntry) {
 			swap = t.Lookup(textCtlSwapOpen)
 		}
 		grouped = grouped || h.Group != ""
-		items[i] = kittui.ListItem{ID: id, Group: h.Group, SearchText: h.Group, Cells: []string{kittui.Escape(h.Name), m.controlWord(h), swap, version, cpu, mem, disk, m.controlChecked(h), alerts, m.backupCell(h), m.updatesCell(h)}}
+		items[i] = kittui.ListItem{ID: id, Group: h.Group, SearchText: h.Group, Cells: []string{controlHostLabel(h), m.controlWord(h), swap, version, cpu, mem, disk, m.controlChecked(h), alerts, m.backupCell(h), m.updatesCell(h)}}
 		c.byID[id] = h
 	}
 	if err := c.list.SetItems(items); err != nil {
