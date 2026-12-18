@@ -14,7 +14,6 @@ import (
 	"io"
 	"net"
 	"strconv"
-	"strings"
 	"time"
 
 	"golang.org/x/crypto/ssh"
@@ -23,6 +22,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/displayname"
 	"github.com/castrowithcee/qatlas-host/internal/pairclient"
 	"github.com/castrowithcee/qatlas-host/internal/pairings"
+	"github.com/castrowithcee/qatlas-host/internal/stationdial"
 )
 
 // Limit bounds one query of a host from the connection to the last answer.
@@ -113,6 +113,7 @@ func (e reasonError) Error() string { return string(e) }
 
 func reasonOf(ctx context.Context, err error) Reason {
 	var r reasonError
+	var d *stationdial.Error
 	dl, ok := ctx.Deadline()
 	switch {
 	// The deadline of the connection can fire a moment before ctx reports its end.
@@ -120,64 +121,27 @@ func reasonOf(ctx context.Context, err error) Reason {
 		return ReasonTimeout
 	case errors.As(err, &r):
 		return Reason(r)
+	case errors.As(err, &d) && d.Kind == stationdial.HostKey:
+		return ReasonHostKey
+	case errors.As(err, &d) && d.Kind == stationdial.Rejected:
+		return ReasonRejected
 	}
 	return ReasonNoConnection
 }
 
 func ask(ctx context.Context, p pairings.Pairing, signer ssh.Signer, res *Result) error {
-	client, done, err := dial(ctx, p, signer)
+	conn, err := dial(ctx, p, signer)
 	if err != nil {
 		return err
 	}
-	defer done()
-	return converse(client, res)
+	defer conn.Close()
+	return converse(conn.Client, res)
 }
 
-// dial logs in to the host of p with signer and accepts only the host key of the pairing, so nothing is sent to
-// another host. The deadline and the end of ctx close the connection, so no step on it can wait longer; done
-// closes it.
-func dial(ctx context.Context, p pairings.Pairing, signer ssh.Signer) (client *ssh.Client, done func(), err error) {
-	algs, ok := pairclient.HostKeyAlgorithms(p.HostKeyType)
-	if !ok {
-		return nil, nil, reasonError(ReasonHostKey)
-	}
-	var mismatch bool
-	cfg := &ssh.ClientConfig{
-		User:              control.StationLogin(p.Role),
-		Auth:              []ssh.AuthMethod{ssh.PublicKeys(signer)},
-		HostKeyAlgorithms: algs,
-		HostKeyCallback: func(_ string, _ net.Addr, k ssh.PublicKey) error {
-			if k.Type() != p.HostKeyType || ssh.FingerprintSHA256(k) != p.HostKeyFingerprint {
-				mismatch = true
-				return errors.New("host key mismatch")
-			}
-			return nil
-		},
-	}
-	addr := net.JoinHostPort(p.Address, strconv.Itoa(p.Port))
-	conn, err := (&net.Dialer{}).DialContext(ctx, "tcp", addr)
-	if err != nil {
-		return nil, nil, err
-	}
-	if dl, ok := ctx.Deadline(); ok {
-		_ = conn.SetDeadline(dl)
-	}
-	stop := context.AfterFunc(ctx, func() { _ = conn.Close() })
-	sc, chans, reqs, err := ssh.NewClientConn(conn, addr, cfg)
-	if err != nil {
-		stop()
-		_ = conn.Close()
-	}
-	switch {
-	case mismatch:
-		return nil, nil, reasonError(ReasonHostKey)
-	case err != nil && strings.Contains(err.Error(), "unable to authenticate"):
-		return nil, nil, reasonError(ReasonRejected)
-	case err != nil:
-		return nil, nil, err
-	}
-	client = ssh.NewClient(sc, chans, reqs)
-	return client, func() { stop(); _ = client.Close() }, nil
+// dial logs in to the host of p with signer. The deadline and the end of ctx close the connection; Close closes it.
+func dial(ctx context.Context, p pairings.Pairing, signer ssh.Signer) (*stationdial.Conn, error) {
+	return stationdial.Dial(ctx, stationdial.Target{Address: p.Address, Port: p.Port, HostKeyType: p.HostKeyType,
+		HostKeyFingerprint: p.HostKeyFingerprint, User: control.StationLogin(p.Role)}, signer)
 }
 
 // shell is one session of the forced command, with its input and a reader of its output.

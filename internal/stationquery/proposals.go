@@ -104,12 +104,12 @@ func askProposals(ctx context.Context, p pairings.Pairing, keys pairings.Keys, q
 		}
 		req.Args = raw
 	}
-	client, done, _, err := login(ctx, p, keys)
+	conn, _, err := login(ctx, p, keys)
 	if err != nil {
 		return nil, &ProposalError{Reason: reasonOf(ctx, err)}
 	}
-	defer done()
-	sh, err := openShell(client)
+	defer conn.Close()
+	sh, err := openShell(conn.Client)
 	if err != nil {
 		return nil, &ProposalError{Reason: reasonOf(ctx, err)}
 	}

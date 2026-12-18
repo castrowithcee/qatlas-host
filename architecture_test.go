@@ -3,6 +3,7 @@ package main
 import (
 	"os"
 	"os/exec"
+	"slices"
 	"strings"
 	"testing"
 
@@ -10,7 +11,7 @@ import (
 )
 
 func TestArchitecture(t *testing.T) {
-	archtest.Check(t, os.DirFS("."), append(append(hostRules(), commandRules()...), []archtest.Rule{
+	archtest.Check(t, os.DirFS("."), append(slices.Concat(hostRules(), commandRules(), stationRules()), []archtest.Rule{
 		{
 			Name:  "service-stays-below-the-command-surface",
 			Files: archtest.Files{Under: []string{"internal/service"}, Tests: archtest.WithTests},
@@ -207,7 +208,7 @@ func TestArchitecture(t *testing.T) {
 // the packages that change a host out of them, so a station can run on a PC.
 func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
 	pkgs := []string{"./internal/control", "./internal/client", "./internal/stationquery", "./internal/pairclient", "./internal/pairings",
-		"./internal/pairtoken", "./internal/hostwatch", "./internal/station", "./internal/ownstation"}
+		"./internal/pairtoken", "./internal/hostwatch", "./internal/station", "./internal/stationdial", "./internal/ownstation"}
 	// The commands of the station also reach the software recipes, to refuse a recipe for another host that needs a person.
 	commands := []string{"./internal/controlcli", "./internal/clitext"}
 	run := func(args ...string) string {
@@ -243,6 +244,24 @@ func commandRules() []archtest.Rule {
 			Check: archtest.AllowImports("internal/areas", "internal/client", "internal/clitext", "internal/control", "internal/ownstation", "internal/pairclient/pairclienttest",
 				"internal/pairtoken", "internal/software/recipes", "internal/station"),
 			Hint: "the commands of a control station also run in the program for macOS, so they reach the host service only through the backend they are given and know no package of the host administration or of the command surface of a host",
+		},
+	}
+}
+
+// stationRules keep one place that connects a control station to a host.
+func stationRules() []archtest.Rule {
+	return []archtest.Rule{
+		{
+			Name:  "stationdial-imports-nothing-of-the-module",
+			Files: archtest.Files{Under: []string{"internal/stationdial"}},
+			Check: archtest.AllowImports(),
+			Hint:  "the login of a control station on a host knows neither the questions, the pairing nor the protocol",
+		},
+		{
+			Name:  "stations-reach-a-host-through-stationdial-only",
+			Files: archtest.Files{Under: []string{"internal/stationquery", "internal/pairclient", "internal/hostwatch", "internal/station", "internal/ownstation", "internal/controlcli"}, Except: []string{"internal/pairclient/pairclienttest"}},
+			Check: archtest.ForbidSelectors("golang.org/x/crypto/ssh", "Dial", "NewClientConn", "InsecureIgnoreHostKey"),
+			Hint:  "stationdial checks the host key on every way to a host and decides about the next way, so no other package of a control station opens a connection",
 		},
 	}
 }
