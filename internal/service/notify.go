@@ -14,6 +14,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
+	"github.com/castrowithcee/qatlas-host/internal/displayname"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 )
@@ -47,7 +48,7 @@ type notifyService struct {
 	appendLog atomic.Pointer[func(run, text string) error]
 }
 
-func newNotifyService(stateDir, eventDir string, creds *credentials.Store, opts notify.Options, secrets *redact.Redactor,
+func newNotifyService(stateDir, eventDir, displayNameFile string, creds *credentials.Store, opts notify.Options, secrets *redact.Redactor,
 	version string, clock notifier.Clock, log *slog.Logger) (*notifyService, error) {
 	settings, err := notifier.OpenSettings(stateDir)
 	if err != nil {
@@ -79,7 +80,7 @@ func newNotifyService(stateDir, eventDir string, creds *credentials.Store, opts 
 	n := &notifyService{settings: settings, seen: seen, logos: &logos, creds: creds, test: test, secrets: secrets, log: log,
 		follow: follow, eventDir: eventDir, sending: map[[2]string]string{}}
 	n.disp = notifier.NewDispatcher(notifier.DispatchConfig{
-		Sender: sender, Channels: settings.List, Creds: creds, Log: log, Clock: clock, RunLog: n.runLog, Logos: n.logos,
+		Sender: sender, Channels: settings.List, Creds: creds, Log: log, Clock: clock, RunLog: n.runLog, Logos: n.logos, DisplayName: displayname.Reader(displayNameFile, log),
 	})
 	return n, nil
 }

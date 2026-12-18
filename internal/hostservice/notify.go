@@ -1,6 +1,7 @@
 package hostservice
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -12,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
+	"github.com/castrowithcee/qatlas-host/internal/displayname"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
@@ -43,7 +45,7 @@ type hostNotify struct {
 
 // newHostNotify opens the channels of the host in stateDir with their credentials in creds. sender replaces the
 // senders of the notification kit when it is set.
-func newHostNotify(stateDir, version string, creds *hostvault.Store, secrets *redact.Redactor, sender notifier.Sender, log *slog.Logger) (*hostNotify, error) {
+func newHostNotify(stateDir, displayNameFile, version string, creds *hostvault.Store, secrets *redact.Redactor, sender notifier.Sender, log *slog.Logger) (*hostNotify, error) {
 	settings, err := notifier.OpenHostSettings(stateDir)
 	if err != nil {
 		return nil, err
@@ -62,7 +64,8 @@ func newHostNotify(stateDir, version string, creds *hostvault.Store, secrets *re
 	}
 	logos := notifier.OpenLogos(stateDir)
 	n := &hostNotify{settings: settings, creds: creds, test: test, secrets: secrets, log: log, logos: &logos}
-	n.disp = notifier.NewDispatcher(notifier.DispatchConfig{Sender: sender, Channels: settings.List, Creds: creds, Log: log, Logos: n.logos})
+	n.disp = notifier.NewDispatcher(notifier.DispatchConfig{Sender: sender, Channels: settings.List, Creds: creds, Log: log, Logos: n.logos,
+		DisplayName: displayname.Reader(displayNameFile, log)})
 	return n, nil
 }
 
@@ -72,7 +75,7 @@ func openNotify(cfg Config, creds *hostvault.Store, secrets *redact.Redactor, lo
 	var n *hostNotify
 	err := errors.New("the credential store of the host service cannot be used")
 	if creds != nil {
-		n, err = newHostNotify(cfg.StateDir, cfg.Version, creds, secrets, cfg.notifySender, log)
+		n, err = newHostNotify(cfg.StateDir, cmp.Or(cfg.DisplayNameFile, displayname.FilePath), cfg.Version, creds, secrets, cfg.notifySender, log)
 	}
 	if err != nil {
 		log.Error("the notification channels of the host cannot be used, the service goes on without them", "error", err)

@@ -31,28 +31,32 @@ var states = map[string]string{
 // because they settled each other. A text over the limit of the chat services ends after the rows that fit
 // with "… and N more". A digest never goes to a webhook, so it has no JSON.
 func digestMessage(ps []pending, settled int) kitnotify.Message {
-	m, _ := digestCut(ps, settled)
+	m, _ := digestCut(ps, settled, "")
 	return m
 }
 
 // digestCut is digestMessage and the number of rows its text shows.
-func digestCut(ps []pending, settled int) (kitnotify.Message, int) {
-	m := kitnotify.Message{Subject: "Summary of " + eventCount(len(ps)), Text: digestText(ps, settled, len(ps))}
+func digestCut(ps []pending, settled int, lead string) (kitnotify.Message, int) {
+	m := kitnotify.Message{Subject: "Summary of " + eventCount(len(ps)), Text: digestText(ps, settled, len(ps), lead)}
 	if textUnits(m) <= kitnotify.MaxText-textMargin {
 		return m, len(ps)
 	}
 	// The longest cut text that fits: its length grows with the number of rows shown.
 	shown := sort.Search(len(ps)-1, func(n int) bool {
-		m.Text = digestText(ps, settled, n+1)
+		m.Text = digestText(ps, settled, n+1, lead)
 		return textUnits(m) > kitnotify.MaxText-textMargin
 	})
-	m.Text = digestText(ps, settled, shown)
+	m.Text = digestText(ps, settled, shown, lead)
 	return m, shown
 }
 
-// digestText is the table of the first n events and the line on the settled ones.
-func digestText(ps []pending, settled, n int) string {
+// digestText is the table of the first n events and the line on the settled ones, below the line lead if it is
+// not empty.
+func digestText(ps []pending, settled, n int, lead string) string {
 	var b strings.Builder
+	if lead != "" {
+		b.WriteString(lead + "\n")
+	}
 	b.WriteString("Subject | State | Time")
 	for _, p := range ps[:n] {
 		b.WriteString("\n" + cell(subjectOf(p.ev).String()) + " | " + cell(stateOf(p.ev)) + " | " + utc(p.at))

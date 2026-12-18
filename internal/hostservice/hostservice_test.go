@@ -113,7 +113,7 @@ func startCfg(t *testing.T, peer func(net.Conn) (uint32, error), tweak func(stat
 		peerUID: peer,
 		// Neither exists, so no test reads the recipes or the CrowdSec of the machine it runs on.
 		recipeState: filepath.Join(dir, "recipes.json"), cscliPath: filepath.Join(dir, "cscli"),
-		profileDir: filepath.Join(dir, "profile"),
+		profileDir: filepath.Join(dir, "profile"), DisplayNameFile: filepath.Join(dir, "display-name.json"),
 		// No test reads the package manager of the machine it runs on.
 		updatesRead: func(context.Context) (pkgmgr.Overview, error) { return pkgmgr.Overview{}, nil },
 	}
@@ -222,7 +222,7 @@ func TestAPeerWithoutCredentialsIsRefused(t *testing.T) {
 	done := make(chan error, 1)
 	go func() {
 		done <- Run(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)), Config{Endpoint: endpoint, History: &usagehistory.Config{},
-			StateDir: filepath.Join(t.TempDir(), "state"), peerUID: func(net.Conn) (uint32, error) { return 0, errors.New("unknown") }})
+			StateDir: filepath.Join(t.TempDir(), "state"), DisplayNameFile: filepath.Join(t.TempDir(), "display-name.json"), peerUID: func(net.Conn) (uint32, error) { return 0, errors.New("unknown") }})
 	}()
 	defer func() { cancel(); <-done }()
 	channeltest.WaitReady(t, endpoint)

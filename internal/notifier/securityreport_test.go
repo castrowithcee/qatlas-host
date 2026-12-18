@@ -194,3 +194,24 @@ func TestFindingMessagesNameTheFindingWhyItCountsAndWhatToDo(t *testing.T) {
 		t.Errorf("subject = %q", m.Subject)
 	}
 }
+
+func TestReportTextWithTheLongestHostLineStaysWithinTheLimit(t *testing.T) {
+	// The length of the findings moves the cut of the lists across the limit, so some length lands where only the
+	// host line makes the text too long.
+	for size := 20; size <= 200; size += 3 {
+		r := demoReport()
+		r.New, r.Recent = nil, nil
+		for i := range 60 {
+			r.New = append(r.New, SecurityFinding{Subject: strings.Repeat("x", size) + string(rune('a'+i%26)), Urgency: "note"})
+			r.Fixed = append(r.Fixed, SecurityFinding{Subject: strings.Repeat("y", size), Urgency: "note"})
+		}
+		ev := Event{Type: EventSecurityReport, Report: r, DisplayName: strings.Repeat("N", 64), HostName: strings.Repeat("h", 63) + ".example.net"}
+		m := WithHostLine(Message(ev), ev)
+		if !strings.HasPrefix(m.Text, "Host: "+ev.DisplayName+" ("+ev.HostName+")\n") {
+			t.Fatalf("text starts %q", m.Text[:80])
+		}
+		if n := textUnits(m); n > kitnotify.MaxText-textMargin {
+			t.Fatalf("size %d: text has %d units", size, n)
+		}
+	}
+}

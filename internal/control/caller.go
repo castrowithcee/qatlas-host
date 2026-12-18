@@ -40,6 +40,8 @@ const (
 	LocalHookServiceSetup   = "hook-service.setup"
 	LocalDeployServiceSetup = "deploy-service.setup"
 	LocalBackupHost         = "backup.host"
+	// LocalDisplayName sets or clears the display name of the host.
+	LocalDisplayName = "display-name"
 	// LocalAreaSwitch shows or hides a purpose area of the host.
 	LocalAreaSwitch    = "area.switch"
 	LocalUpdateInstall = "update.install"
@@ -59,7 +61,7 @@ const (
 // ValidLocalAction reports whether action is one of the Local constants.
 func ValidLocalAction(action string) bool {
 	switch action {
-	case LocalHookAdd, LocalHookRemove, LocalHookServiceSetup, LocalDeployServiceSetup, LocalBackupHost, LocalAreaSwitch,
+	case LocalHookAdd, LocalHookRemove, LocalHookServiceSetup, LocalDeployServiceSetup, LocalBackupHost, LocalDisplayName, LocalAreaSwitch,
 		LocalUpdateInstall, LocalFolderGrant, LocalFolderPermissions, LocalSourceMove, LocalScheduleUpdates, LocalScheduleBackup:
 		return true
 	}

@@ -141,7 +141,7 @@ func TestADroppedEventReachesTheHostChannelThatSelectedItAndIsRemoved(t *testing
 	if err != nil {
 		t.Fatal(err)
 	}
-	n, err := newHostNotify(state, "v9.9.9", creds, secrets, sender, slog.New(slog.NewTextHandler(&lockedBuffer{}, nil)))
+	n, err := newHostNotify(state, filepath.Join(state, "display-name.json"), "v9.9.9", creds, secrets, sender, slog.New(slog.NewTextHandler(&lockedBuffer{}, nil)))
 	if err != nil {
 		t.Fatal(err)
 	}

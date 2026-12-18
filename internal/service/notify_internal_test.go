@@ -69,7 +69,7 @@ func (e *noticeEnv) start(t *testing.T) *notifyService {
 		t.Fatal(err)
 	}
 	log := slog.New(redactHandler{next: slog.NewTextHandler(&lockedWriter{mu: &e.mu, w: e.logs}, nil), r: &secrets})
-	n, err := newNotifyService(e.dir, e.eventDir, store, e.opts, &secrets, "test", nil, log)
+	n, err := newNotifyService(e.dir, e.eventDir, filepath.Join(e.dir, "display-name.json"), store, e.opts, &secrets, "test", nil, log)
 	if err != nil {
 		t.Fatal(err)
 	}

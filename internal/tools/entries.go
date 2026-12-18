@@ -256,7 +256,7 @@ var entries = []Entry{
 			"sudo_uid": integer(), "journal_id": str(), "undo_of": str(), "proposal_id": str()}), "host apply", "host undo", "proposal run"),
 	hostCmd("host.local", ClassChange, "Record a change that a local function of the class root made without the journal of host changes.",
 		object([]string{"action", "result"}, props{"action": str(), "result": str()}),
-		"hook add", "hook remove", "hook-service setup", "deploy-service setup", "stack backup host off", "stack backup host on", "area on", "area off", "update",
+		"hook add", "hook remove", "hook-service setup", "deploy-service setup", "stack backup host off", "stack backup host on", "host display-name set", "host display-name clear", "area on", "area off", "update",
 		"source add", "source secure", "source move", "repo set"),
 	hostCmd("proposal.commands.set", ClassChange, "Turn the switch for proposals of free commands on or off.",
 		object([]string{"enabled"}, props{"enabled": boolean()}), "proposal commands enable", "proposal commands disable"),

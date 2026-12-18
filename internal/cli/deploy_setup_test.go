@@ -241,7 +241,7 @@ func startHost(t *testing.T, admin bool) string {
 	done := make(chan error, 1)
 	go func() {
 		done <- hostservice.Run(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)),
-			hostservice.Config{Version: "8.8.8", Endpoint: ep, StateDir: state, GroupFile: group, PasswdFile: passwd})
+			hostservice.Config{DisplayNameFile: filepath.Join(t.TempDir(), "display-name.json"), Version: "8.8.8", Endpoint: ep, StateDir: state, GroupFile: group, PasswdFile: passwd})
 	}()
 	t.Cleanup(func() { cancel(); <-done })
 	channeltest.WaitReady(t, ep)

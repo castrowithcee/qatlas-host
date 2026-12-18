@@ -260,7 +260,7 @@ func TestEventsReachTheHostChannelsThatSelectedThem(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	n, err := newHostNotify(dir, "v9.9.9", creds, secrets, sender, slog.New(redactHandler{next: slog.NewTextHandler(logs, nil), r: secrets}))
+	n, err := newHostNotify(dir, filepath.Join(dir, "display-name.json"), "v9.9.9", creds, secrets, sender, slog.New(redactHandler{next: slog.NewTextHandler(logs, nil), r: secrets}))
 	if err != nil {
 		t.Fatal(err)
 	}
