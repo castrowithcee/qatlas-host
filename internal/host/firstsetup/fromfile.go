@@ -97,7 +97,7 @@ type FilePlan struct {
 // file: call it again from each new session with a freshly read State. An error means the file as a whole cannot
 // be read (see profile.ErrFormat); the text has no value of the file.
 func (s State) FromFile(data []byte, in FileInput) (FilePlan, error) {
-	rep, vals, err := profile.Parse(data, profile.Options{Setup: true})
+	rep, vals, err := profile.Parse(data, profile.Options{Setup: true, KnownRecipes: true})
 	if err != nil {
 		return FilePlan{}, err
 	}
@@ -135,6 +135,7 @@ func (b *fileBuilder) run(rep profile.Report) {
 	b.firewall()
 	b.updates()
 	b.recipes()
+	b.firewallPorts()
 	b.areas()
 	b.cut()
 	b.openSteps()

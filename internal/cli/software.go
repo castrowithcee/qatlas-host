@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"io/fs"
 	"os"
 	"slices"
 	"strings"
@@ -43,16 +42,7 @@ func (e softwareEnvironment) hostRecipes() *recipe.Registry {
 }
 
 // readRecipeStateFile reads the state file without creating it: a host without a recipe has none.
-func readRecipeStateFile() (recipe.State, error) {
-	data, err := os.ReadFile(recipe.StatePath)
-	if errors.Is(err, fs.ErrNotExist) {
-		return recipe.NewState(), nil
-	}
-	if err != nil {
-		return recipe.State{}, err
-	}
-	return recipe.ParseState(data)
-}
+func readRecipeStateFile() (recipe.State, error) { return recipe.ReadState() }
 
 type softwareReader struct{ env pkgmgr.Env }
 
