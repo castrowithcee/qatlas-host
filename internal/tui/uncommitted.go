@@ -83,7 +83,7 @@ func findingsCell(r stackRow, t kittui.Translator, tones map[string]kittui.TextS
 func (m *Model) uncommittedMarks() []kittui.StatusMark {
 	for _, n := range m.snap.changes {
 		if n > 0 {
-			return []kittui.StatusMark{{Kind: kittui.StatusWarn, Text: m.text.Lookup(textFolderUncommitted)}}
+			return []kittui.StatusMark{{Kind: kittui.StatusWarn, Text: m.text.Lookup(textFolderUncommitted), Action: actMarkChanges}}
 		}
 	}
 	return nil

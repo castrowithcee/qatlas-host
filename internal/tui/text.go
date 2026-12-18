@@ -79,7 +79,6 @@ const (
 	textStateFailedS        kittui.TextID = "state.failed.short"
 	textAvailNotComparableS kittui.TextID = "avail.notcomparable.short"
 
-	textHeaderRefreshing   kittui.TextID = "header.refreshing"
 	textHeaderWindowOpen   kittui.TextID = "header.windowopen"
 	textHeaderWindowShut   kittui.TextID = "header.windowshut"
 	textHeaderWindowOpenS  kittui.TextID = "header.windowopen.short"
@@ -405,7 +404,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsNotUpdated:   "%d not updated",
 			textFindingsPatches:      "%d patch available",
 
-			textHeaderRefreshing:   "refreshing",
 			textHeaderWindowOpen:   "maintenance window open",
 			textHeaderWindowShut:   "maintenance window closed",
 			textHeaderWindowOpenS:  "window open",
@@ -607,7 +605,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsNotUpdated:   "%d nicht aktualisiert",
 			textFindingsPatches:      "%d Patch verfügbar",
 
-			textHeaderRefreshing:   "wird aktualisiert",
 			textHeaderWindowOpen:   "Wartungsfenster offen",
 			textHeaderWindowShut:   "Wartungsfenster zu",
 			textHeaderWindowOpenS:  "Fenster offen",
