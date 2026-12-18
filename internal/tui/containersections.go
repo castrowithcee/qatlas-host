@@ -315,6 +315,9 @@ func (m *Model) ctSectionsView(width, height int) string {
 // ctSelected is the container the marked row stands for; false for a group row and for a row of an engine
 // without a deploy service, which no key acts on.
 func (m *Model) ctSelected() (ctRef, bool) {
+	if m.admShown() {
+		return ctRef{}, false
+	}
 	id, found := m.ctList.Selected()
 	ref, known := m.ctRows[id]
 	return ref, found && known && !ref.readOnly

@@ -1,0 +1,40 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
+  Stacks Runs(Containers)Proposals | Credentials Maintenance window +3›         
+────────────────────────────────────────────────────────────────────────────────
+  ⚠ Move 2 projects into the source /srv/stacks-example, one after the other?   
+                                                                                
+  Each project goes down, its folder is renamed into the source on the same file
+  system, committed (and pushed when the source has a remote) and deployed      
+  there. The preview is taken again before each project, and a project that is  
+  blocked by then is skipped. A project that fails is taken back, and the next  
+  one follows; a way back that does not finish stops the rest. Data is never    
+  copied or deleted.                                                            
+                                                                                
+  /srv/demo-foreign -> /srv/stacks-example/demo-foreign (no container is        
+  running)                                                                      
+    left out: data                                                              
+                                                                                
+  /srv/old-shop-example -> /srv/stacks-example/old-shop-example (down while it  
+  moves)                                                                        
+    left out: data                                                              
+                                                                                
+    $ sudo qhost source move --into /srv/stacks-example --yes --output json --  
+      /srv/demo-foreign /srv/old-shop-example                                   
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+y yes, do it  n/esc/enter cancel  ? help  k actions                   ↑/↓ scroll

@@ -208,7 +208,7 @@ func (m *Model) submitForm() tea.Cmd {
 		return m.submitFolderInclude(v)
 	case formFolderEngine:
 		return m.submitFolderEngine(v)
-	case formAdoptTarget:
+	case formAdoptTarget, formAdoptMulti:
 		return m.submitAdoptTarget(v)
 	case formProposalReject:
 		return m.submitProposalReject(f, text("reason"))

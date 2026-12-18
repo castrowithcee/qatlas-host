@@ -15,6 +15,7 @@ The restarts are those the container engine made itself. The column "by qhost, 7
 - {containerlogs} opens the log of the marked container.
 - {stackstart}, {stackstop} and {stackrestart} start, stop or restart the marked container after a question, where cancel is the default answer. Without root the question shows the command that runs through sudo.
 - {new} takes over the foreign project of the marked row, see the page on adopting a project.
+- {adoptmulti} moves several foreign projects into one source, chosen in a table, see the page on adopting several projects.
 - {stackdetail} opens the detail of the own stack of the marked container or group.
 - {reload} reads the list now, {menu} switches the area.
 

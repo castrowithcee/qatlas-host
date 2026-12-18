@@ -128,28 +128,6 @@ func issueCodesOf(list []control.SourceMoveIssue) []string {
 	return out
 }
 
-// executeMove moves the project, or takes back what it did, and reports either.
-func executeMove(c *cobra.Command, program *cobracli.Program, state *notRunning, res control.SourceMoveResult) error {
-	m := &moveRun{c: c, ctx: c.Context(), res: res, path: res.Path, into: res.Into, target: res.Target,
-		folder: filepath.Base(res.Path), project: res.NewProject, wasRunning: len(res.Running) > 0, state: state}
-	if err := m.check(); err != nil {
-		return err
-	}
-	before, err := m.runIDs()
-	if err != nil {
-		return folderFailure("cannot read the runs of the stack "+m.project+"; nothing was changed", err)
-	}
-	m.ignore = readFileState(filepath.Join(m.path, ".gitignore"))
-	if err := m.forward(before); err != nil {
-		m.cause = err
-		// The way back runs to its end even when the command is interrupted.
-		m.ctx = context.WithoutCancel(m.ctx)
-		m.rollback()
-	}
-	recordMove(context.WithoutCancel(c.Context()), m.failedStep, m.cause)
-	return m.report(program.Format())
-}
-
 // check compares the preview with the folder as it is now. Nothing is changed by then.
 func (m *moveRun) check() error {
 	if f := m.previewMismatch(); f != "" {

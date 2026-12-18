@@ -410,13 +410,12 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 	case control.ProposalInfo:
 		done(t.Lookup(textDonePropRejected, kittui.Escape(proposalShort(res.ID))))
 		cmds = append(cmds, m.reloadNow(), m.readProposal())
-	case movePreviewed:
-		s.form = nil
-		m.showMovePreview(res.flow)
-		return nil
-	case moveOutcome:
-		s.move = nil
-		cmds = append(cmds, m.moveDone(res, done)...)
+	case moveResult:
+		more, stop := res.applyMove(m, done)
+		if stop {
+			return nil
+		}
+		cmds = append(cmds, more...)
 	case inspected:
 		s.form, s.add = nil, res.flow
 		return m.afterInspection(res.flow)

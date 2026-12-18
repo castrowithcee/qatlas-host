@@ -39,6 +39,14 @@ const moveLong = "move shows what moving the project in <folder> into the source
 	"secrets.env, a link, a folder and a path outside the folder are refused with the reason and nothing\n" +
 	"changes; a chosen file with a secret in it is still checked before a push.\n" +
 	"A block means the move cannot be done as it is; each block names its code, the reason and what to do.\n" +
+	"Several folders: with more than one <folder> the projects move one after the other into the same <source>,\n" +
+	"after one question that names each project with its target, its downtime and the files that stay out of the\n" +
+	"commit; the command needs sudo once. A block in any folder stops the command before anything changes.\n" +
+	"Right before the turn of a project the preview is taken again, and a project that is blocked now is skipped\n" +
+	"with the reason. A project whose move failed is taken back completely and the next one follows; when a way\n" +
+	"back does not finish the command stops, the rest is not attempted, and remaining says what to do by hand.\n" +
+	"The result of each folder is moved, rolled-back, skipped or not-attempted (rollback-incomplete for the one\n" +
+	"that stopped it); the command exits 1 unless every project moved. --include takes one folder only.\n" +
 	"Blocks: root-stack (the source is one root stack), source-unreadable, target-exists, target-overlaps,\n" +
 	"target-name (a leading dot, or other characters than letters, digits, ., _ and -), other-filesystem,\n" +
 	"engine-differs (the project runs in another Docker engine than the source), name-taken (a stack of that\n" +
@@ -80,17 +88,20 @@ func newSourceMoveCommand(program *cobracli.Program, state *notRunning) *cobra.C
 	var include []string
 	var gate *cobracli.Gate
 	move := &cobra.Command{
-		Use:   "move <folder> --into <id|path> [--yes]",
-		Short: "Move a Compose project into an existing source after a preview, with the way back when a step fails",
+		Use:   "move <folder>... --into <id|path> [--yes]",
+		Short: "Move Compose projects into an existing source after a preview, with the way back when a step fails",
 		Long:  moveLong,
 		Args: func(_ *cobra.Command, args []string) error {
-			if len(args) != 1 {
-				return usageFailure("source move takes exactly one argument, the path of the project folder",
-					"Run 'qhost source move <folder> --into <source>'.")
+			if len(args) < 1 {
+				return usageFailure("source move takes the path of at least one project folder",
+					"Run 'qhost source move <folder>... --into <source>'.")
 			}
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
+			if len(args) > 1 {
+				return runSourceMoveBatch(c, program, gate, state, args, into, include)
+			}
 			return runSourceMove(c, program, gate, state, args[0], into, include)
 		},
 	}

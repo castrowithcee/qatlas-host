@@ -214,6 +214,7 @@ func (m *Model) applyContainers(msg containersMsg) {
 	}
 	m.ct.err, m.ct.loaded, m.ct.groups, m.ct.down, m.ct.unread = nil, true, msg.res.Groups, msg.res.NotChecked, msg.res.EnginesUnread
 	m.fillContainers()
+	m.pruneMulti()
 	m.foldPriority()
 }
 
@@ -320,6 +321,8 @@ func (m *Model) applyContainer(msg containerDetailMsg) {
 func (m *Model) containersView(width, height int) string {
 	m.scrollNote = ""
 	switch {
+	case m.adm.open:
+		return m.adoptMultiView(width, height)
 	case m.ctv.open:
 		return m.containerDetailView(width, height)
 	case !m.ct.loaded && m.ct.err != nil:
