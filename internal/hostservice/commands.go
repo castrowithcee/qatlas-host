@@ -146,7 +146,7 @@ func badRequest() *control.Error {
 }
 
 func (s *server) status(*call) (any, error) {
-	return StatusResult{Version: s.version, StartedAt: s.started}, nil
+	return StatusResult{Version: s.version, StartedAt: s.started, DisplayName: s.displayName()}, nil
 }
 
 // logList returns the parsed fields of entries only, never a raw line, and at most control.HostLogMaxLimit of

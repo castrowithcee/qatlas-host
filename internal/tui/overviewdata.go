@@ -135,7 +135,11 @@ func (m *Model) count(ok bool, n int) string {
 func (m *Model) hostSection(_ []stackRow, _ bool) (ovSection, bool) {
 	t := m.text
 	word, tone := m.hostServiceWord()
-	lines := []ovLine{{key: "svc:host", label: t.Lookup(textOvServiceHost), word: t.Lookup(word), tone: tone, area: areaSystem}}
+	var lines []ovLine
+	if d := m.free.display; d.known && d.info.Name != "" {
+		lines = append(lines, ovLine{key: "host:name", label: t.Lookup(textOvDisplayName), word: kittui.Escape(d.info.Name), tone: kittui.StyleText, area: areaPlatform})
+	}
+	lines = append(lines, ovLine{key: "svc:host", label: t.Lookup(textOvServiceHost), word: t.Lookup(word), tone: tone, area: areaSystem})
 	prop := ovLine{key: "host:proposals", label: t.Lookup(textOvCardProposals), word: t.Lookup(textNoValue), tone: kittui.StyleHint, area: areaSystem}
 	if hp := &m.sys.prop; hp.read && hp.err == nil {
 		n := openProposals(hp.items)

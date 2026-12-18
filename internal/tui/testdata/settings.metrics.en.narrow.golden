@@ -13,12 +13,12 @@
                          container, 7d to 1825d, such as 90d; minute values     
                          always stay 48 hours                                   
                          ╭─────────────────────────────────────────────────────╮
-  Check for new versions │ off                                               ▾ │
+  Display name           │ empty                                               │
                          ╰─────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────╮
-  Forget sudo after      │ 5 min                                             ▾ │
+  Check for new versions │ off                                               ▾ │
                          ╰─────────────────────────────────────────────────────╯
-                                                                                
+  …                                                                             
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    
 F2 save  esc discard  F9 help  F4 actions                         tab next field

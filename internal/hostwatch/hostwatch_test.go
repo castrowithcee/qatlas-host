@@ -29,3 +29,11 @@ func TestAClientWaitsLongerThanOneQuestionToAHost(t *testing.T) {
 		t.Fatalf("a client waits %s, a question takes up to %s", control.CoupledTimeout, stationquery.Limit)
 	}
 }
+
+func TestAHostEntryCarriesTheDisplayNameOfTheResult(t *testing.T) {
+	p := pairings.Pairing{Address: "198.51.100.7", Port: 22, ID: "office"}
+	e := hostEntry(p, stationquery.Result{State: stationquery.StateReachable, DisplayName: "Shop production"}, true)
+	if e.DisplayName != "Shop production" || e.Name != "198.51.100.7" {
+		t.Fatalf("entry = %+v", e)
+	}
+}

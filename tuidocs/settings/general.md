@@ -1,12 +1,12 @@
 ---
 title: General
 order: 1
-keywords: [general, new versions, update check, usage line, footer, theme, language, mouse, icons, editor, navigation, free proposals, usage history, container metrics, retention, sudo, password]
-screens: ["platform/general", "title:title.freeswitch", "title:title.history", "title:title.metrics"]
+keywords: [general, new versions, update check, usage line, footer, theme, language, mouse, icons, editor, navigation, free proposals, usage history, container metrics, display name, host name, retention, sudo, password]
+screens: ["platform/general", "title:title.freeswitch", "title:title.history", "title:title.metrics", "title:title.displayname"]
 ---
 # General
 
-This tab is one form with the preferences of this interface: Theme, Start area, Language, Mouse, Icons, Navigation, Editor, Usage line, Footer, Check for new versions and Forget sudo after. Free proposals and Usage history appear too once the host service has answered, and Keep container metrics once a deploy service has.
+This tab is one form with the preferences of this interface: Theme, Start area, Language, Mouse, Icons, Navigation, Editor, Usage line, Footer, Check for new versions and Forget sudo after. Free proposals and Usage history appear too once the host service has answered, and Keep container metrics once a deploy service has. Display name belongs to the host, not to this device, and follows them.
 
 - {next} and {prev} move between the fields.
 - {left} and {right} choose a value in a field with choices. Text fields take typing.
@@ -22,4 +22,6 @@ Free proposals lets agents propose commands that qhost does not check and cannot
 Usage history turns the record of the host load on or off and sets how long raw values, minutes and hours are kept, each coarser level at least as long as the finer one. Saving a change asks and runs with sudo, after Free proposals if both changed.
 Keep container metrics sets how long a deploy service keeps the hourly values of its containers: CPU, memory and processes, with the lowest, mean, highest and 95th percentile of each hour. Allowed are 7d to 1825d, such as 90d (the default); the values of single minutes always stay 48 hours. A shorter time deletes the surplus data at once and cannot be undone. With several deploy services the form has one field each, named by its Docker engine (`system`, `rootless:<user>`). A service that is not set up, cannot be reached or is too old for this setting has no field. If its settings file cannot be used, the field only shows the message. Saving a change asks and runs with sudo, one question per changed service, after the ones above.
 
-Details: `qhost help proposals`, `man qhost-proposal-commands`, `man qhost-host-usage-history-settings`, `qhost container metrics-settings --help`.
+Display name is a short name for people, such as Shop production, at most 64 characters without control characters, empty by default. Messages of the host and of every deploy service show it next to the host name, which never changes, the Overview shows it, and a control station that asks this host lists the host under it. Saving a changed value asks and runs `sudo qhost host display-name set` or `clear`, after the ones above; a service follows at once. Without sudo the form shows the value and the question asks for it. If the file cannot be used, the field only shows the message.
+
+Details: `qhost help notifications`, `qhost host display-name --help`, `qhost help proposals`, `man qhost-proposal-commands`, `man qhost-host-usage-history-settings`, `qhost container metrics-settings --help`.

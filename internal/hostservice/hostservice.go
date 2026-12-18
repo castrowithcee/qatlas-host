@@ -29,6 +29,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/admins"
 	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/displayname"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
@@ -58,6 +59,9 @@ const noUID = ^uint32(0)
 type StatusResult struct {
 	Version   string    `json:"version"`
 	StartedAt time.Time `json:"started_at"`
+	// DisplayName is the display name of the host, empty when it has none; a client of an older version has no
+	// such field and a station treats that as no name.
+	DisplayName string `json:"display_name,omitempty"`
 }
 
 // Run serves the channel until ctx ends.
@@ -129,7 +133,7 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 		peer = localipc.PeerUID
 	}
 	s := &server{
-		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
+		version: cfg.Version, started: now().UTC(), displayName: displayname.Reader(cmp.Or(cfg.DisplayNameFile, displayname.FilePath), log), log: log, peer: peer, audit: audit,
 		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), resourceCfg: newResourceSettings(cfg.StateDir), usageSource: usage.NewSource(),
 		ticker: cfg.ticker, inviteTicker: cfg.inviteTicker, newSampler: cfg.sampler,
 		db:       admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
@@ -159,13 +163,15 @@ type auditLogger interface {
 }
 
 type server struct {
-	version  string
-	started  time.Time
-	log      *slog.Logger
-	peer     func(net.Conn) (uint32, error)
-	audit    auditLogger
-	logDir   string
-	stateDir string
+	version string
+	started time.Time
+	// displayName reads the display name of the host afresh; empty when there is none.
+	displayName func() string
+	log         *slog.Logger
+	peer        func(net.Conn) (uint32, error)
+	audit       auditLogger
+	logDir      string
+	stateDir    string
 	// proposals are the proposals the host service keeps; set before the first request.
 	proposals *proposals.Store
 	// commandSwitch is nil only in tests that never call a command.

@@ -1,10 +1,10 @@
 ---
 title: Allgemein
-keywords: [Allgemein, neue Versionen, Update-Prüfung, Auslastungszeile, Fußzeile, Design, Sprache, Maus, Symbole, Editor, Navigation, Freie Vorschläge, Verlauf der Auslastung, Container-Metriken, Aufbewahrung, sudo, Passwort]
+keywords: [Allgemein, neue Versionen, Update-Prüfung, Auslastungszeile, Fußzeile, Design, Sprache, Maus, Symbole, Editor, Navigation, Freie Vorschläge, Verlauf der Auslastung, Container-Metriken, Anzeigename, Hostname, Aufbewahrung, sudo, Passwort]
 ---
 # Allgemein
 
-Dieser Reiter ist ein Formular mit den Voreinstellungen dieser Oberfläche: Design, Startbereich, Sprache, Maus, Symbole, Navigation, Editor, Auslastungszeile, Fußzeile, Auf neue Versionen prüfen und sudo vergessen nach. Freie Vorschläge und Verlauf der Auslastung erscheinen ebenfalls, sobald der Host-Dienst geantwortet hat, und Container-Metriken behalten, sobald ein Deploy-Dienst geantwortet hat.
+Dieser Reiter ist ein Formular mit den Voreinstellungen dieser Oberfläche: Design, Startbereich, Sprache, Maus, Symbole, Navigation, Editor, Auslastungszeile, Fußzeile, Auf neue Versionen prüfen und sudo vergessen nach. Freie Vorschläge und Verlauf der Auslastung erscheinen ebenfalls, sobald der Host-Dienst geantwortet hat, und Container-Metriken behalten, sobald ein Deploy-Dienst geantwortet hat. Anzeigename gehört zum Host, nicht zu diesem Gerät, und folgt ihnen.
 
 - {next} und {prev} wechseln zwischen den Feldern.
 - {left} und {right} wählen einen Wert in einem Feld mit Auswahl. Textfelder nehmen Eingaben.
@@ -20,4 +20,6 @@ Freie Vorschläge lässt Agenten Befehle vorschlagen, die qhost nicht prüft und
 Verlauf der Auslastung schaltet die Aufzeichnung der Host-Last an oder aus und legt fest, wie lange Rohwerte, Minuten und Stunden behalten werden, jede gröbere Stufe mindestens so lange wie die feinere. Speichern einer Änderung fragt nach und läuft mit sudo, nach Freie Vorschläge, wenn sich beide ändern.
 Container-Metriken behalten legt fest, wie lange ein Deploy-Dienst die Stundenwerte seiner Container behält: CPU, Speicher und Prozesse, je Stunde mit niedrigstem, mittlerem und höchstem Wert und dem 95. Perzentil. Erlaubt sind 7d bis 1825d, etwa 90d (Vorgabe); die Werte einzelner Minuten bleiben immer 48 Stunden. Eine kürzere Zeit löscht das Überzählige sofort, das lässt sich nicht rückgängig machen. Bei mehreren Deploy-Diensten hat das Formular je Dienst ein Feld, benannt nach seiner Docker-Engine (`system`, `rootless:<user>`). Ein Dienst, der nicht eingerichtet, nicht erreichbar oder für diese Einstellung zu alt ist, hat kein Feld. Ist seine Einstellungsdatei nicht nutzbar, zeigt das Feld nur die Meldung. Speichern einer Änderung fragt nach und läuft mit sudo, je geändertem Dienst eine Frage, nach den oben genannten.
 
-Details: `qhost help proposals`, `man qhost-proposal-commands`, `man qhost-host-usage-history-settings`, `qhost container metrics-settings --help`.
+Anzeigename ist ein kurzer Name für Menschen, etwa Shop production, höchstens 64 Zeichen ohne Steuerzeichen, standardmäßig leer. Nachrichten des Hosts und jedes Deploy-Dienstes nennen ihn neben dem Hostnamen, der sich nie ändert, die Übersicht zeigt ihn, und eine Leitstelle, die diesen Host abfragt, führt den Host unter ihm. Speichern einer geänderten Eingabe fragt nach und läuft mit `sudo qhost host display-name set` oder `clear`, nach den oben genannten. Ein Dienst folgt sofort. Ohne sudo zeigt das Formular den Wert, und die Rückfrage verlangt sudo. Ist die Datei nicht nutzbar, zeigt das Feld nur die Meldung.
+
+Details: `qhost help notifications`, `qhost host display-name --help`, `qhost help proposals`, `man qhost-proposal-commands`, `man qhost-host-usage-history-settings`, `qhost container metrics-settings --help`.

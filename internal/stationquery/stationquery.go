@@ -20,6 +20,7 @@ import (
 	"golang.org/x/crypto/ssh"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/displayname"
 	"github.com/castrowithcee/qatlas-host/internal/pairclient"
 	"github.com/castrowithcee/qatlas-host/internal/pairings"
 )
@@ -72,7 +73,10 @@ type Result struct {
 	Reason    Reason
 	CheckedAt time.Time
 
-	Version     Reading[string]
+	Version Reading[string]
+	// DisplayName is the display name the host gave itself: empty when it gave none, an older version does not know
+	// the field or the name is not valid text. It is content of another host.
+	DisplayName string
 	Usage       Reading[control.HostUsageResult]
 	Alerts      Reading[[]control.StationAlert]
 	LastBackup  Reading[control.StationBackupResult]
@@ -225,12 +229,15 @@ func converse(client *ssh.Client, res *Result) error {
 	}
 	if status != nil {
 		var s struct {
-			Version string `json:"version"`
+			Version     string `json:"version"`
+			DisplayName string `json:"display_name"`
 		}
 		if json.Unmarshal(status, &s) != nil {
 			return reasonError(ReasonInvalidAnswer)
 		}
 		res.Version = Reading[string]{Available: true, Value: pairclient.Clean(s.Version)}
+		// An invalid name is no name, never a cleaned one.
+		res.DisplayName, _ = displayname.Parse(s.DisplayName)
 	}
 	usage, err := roundTrip(in, br, control.HostUsageCommand)
 	if err != nil {

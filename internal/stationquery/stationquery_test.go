@@ -326,3 +326,26 @@ func TestTheNewReadingsAreUnavailableWhenRefusedOrNotPlausible(t *testing.T) {
 		}
 	}
 }
+
+// The display name of a host is content of another host: a valid name is taken, an invalid one counts as none, and a
+// host of an earlier release without the field stays readable.
+func TestQueryReadsDisplayNameOnlyWhenValid(t *testing.T) {
+	cases := []struct{ name, field, want string }{
+		{"valid", `"display_name":"Shop production"`, "Shop production"},
+		{"padded", `"display_name":"  Shop  "`, "Shop"},
+		{"control", `"display_name":"Shop\u001b[31m"`, ""},
+		{"bidi", `"display_name":"Shop\u202eprod"`, ""},
+		{"too long", `"display_name":"` + strings.Repeat("x", 65) + `"`, ""},
+		{"empty", `"display_name":""`, ""},
+		{"earlier release", `"started_at":"2026-01-01T00:00:00Z"`, ""},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			status := `{"v":1,"ok":true,"result":{"version":"1.2.3",` + c.field + `}}` + "\n"
+			r := newFixture(t, byQuestion(status, usageOK)).query()
+			if r.State != StateReachable || !r.Version.Available || r.DisplayName != c.want {
+				t.Fatalf("result = %+v, want name %q", r, c.want)
+			}
+		})
+	}
+}

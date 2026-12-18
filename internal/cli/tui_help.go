@@ -1,7 +1,7 @@
 package cli
 
 // tuiLongOverview is the part of the long help that describes the Overview area.
-const tuiLongOverview = "Overview shows the load of the host, CPU, load, memory, swap and each file system, live while it is\n" +
+const tuiLongOverview = "Overview shows the display name of the host when it has one, the load of the host, CPU, load, memory, swap and each file system, live while it is\n" +
 	"open, then cards that count the stacks by state, updates, unhealthy containers and open proposals, the\n" +
 	"services, the stacks that need attention and the latest runs; enter on a card or line opens its page or\n" +
 	"stack, and esc leads back. A change made with host apply --revert-after that nobody confirmed yet shows\n" +
