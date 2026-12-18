@@ -252,10 +252,11 @@ scenario_backup_target_tui() {
 
 	step 'with its key the interface sets the target up again without restic init and lists the snapshot of the other host'
 	bt_attach_form "$bt_key"
-	bt_tui_wait 'Snapshots in the repository of the target e2e-local' 180
-	tui_wait 'Done: Set up the backup target e2e-local' 15
-	tui_excerpt 'Snapshots in the repository of the target e2e-local' 20
+	# The message covers the list below the panel until it is closed.
+	bt_tui_wait 'Done: Set up the backup target e2e-local' 180
 	tui_send Enter
+	tui_wait 'Snapshots in the repository of the target e2e-local' 15
+	tui_excerpt 'Snapshots in the repository of the target e2e-local' 20
 	tui_wait 'snapshots of other hosts: e2e-lost' 15
 	tui_has "$bt_key" && fail "the key is on the screen after the set-up: $(tui_screen)"
 	bt_listed e2e-local | jq -e --arg r "$bt_local" '.repository == $r' >/dev/null || fail "backup target list does not show e2e-local: $(bt_listed e2e-local)"
