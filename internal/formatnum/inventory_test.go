@@ -138,6 +138,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"gitrepo/init.go", "git metadata in the working copy, git's format"},
 	{"gitrepo/preview.go", "git metadata in the working copy, git's format"},
 	{"gitrepo/remote.go", "git metadata in the working copy, git's format"},
+	{"gitrepo/unfit.go", "opens changed files of the working copy for reading only"},
 	{"hookservice/service.go", "empty marker files, which hold no content"},
 	{"hostservice/instanceevents.go", "removes the event files of the deploy instances after reading them and writes none"},
 	{"hostservice/profilesource_read.go", "the deploy key of the profile source in OpenSSH format, in a file only while git runs, and the copy of the repository, git's format"},
