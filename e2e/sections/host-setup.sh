@@ -247,7 +247,7 @@ hs_firewalld() {
 	tui_send y
 	tui_wait 'The change stays' 60
 	wait_for 'the journal to show the firewall as confirmed' 30 hs_fw_confirmed
-	tui_send Enter
+	tui_wait 'Optional: move SSH' 30
 	hs_skip_all
 	if tui_has 'Firewall: Security'; then fail "the closing list names the firewall although the step is done: $(tui_screen)"; fi
 	hs_quit
