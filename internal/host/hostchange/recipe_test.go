@@ -22,7 +22,7 @@ import (
 const demoUnit = "demo-tool.service"
 
 // stackStepNames are the built-in steps of the Stack block, which the fake host runs as qhost does.
-var stackStepNames = []string{stepStackCommit, stepStackStop, stepStackSecrets, stepStackRelease}
+var stackStepNames = []string{stepStackCommit, stepStackStop, stepStackStart, stepStackSecrets, stepStackRelease}
 
 // recipeWorld is an invented host for the recipe actions: a dpkg database, a systemd and a file tree below a
 // temporary folder, which the executor changes as the commands say. The state file lives in the same tree.
@@ -469,13 +469,8 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 	check(w.runner.Registry, w.recipe.Name)
 }
 
-// isBuiltinBlockCommand reports whether the built-in step c is one of a block; a reverse proxy stack also starts a run
-// after its commit.
+// isBuiltinBlockCommand reports whether the built-in step c is one of a block.
 func isBuiltinBlockCommand(c Command) bool {
-	if c.Argv[0] == stepRouteApply {
-		_, isProxy := proxyOf(c.Argv[len(c.Argv)-1])
-		return len(c.Argv) == 3 && c.Argv[1] == "start" && isProxy
-	}
 	return slicesContains(stackStepNames, c.Argv[0]) ||
 		slicesContains([]string{stepFileWrite, stepFileRemove, stepFolderCreate, stepRecipeState, stepTailscaleLogout}, c.Argv[0])
 }

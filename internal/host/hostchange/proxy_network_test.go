@@ -89,7 +89,7 @@ func TestInstallProxyAfterTheRemovalOfTheOtherStartsARun(t *testing.T) {
 	w.mustApply(ActionRecipeRemove, recipe.TraefikRecipeName)
 	f.deployed = nil
 	plan, err := w.runner.Registry.Preview(ActionRecipeInstall, []string{recipe.CaddyRecipeName})
-	if err != nil || !strings.Contains(commandsText(plan.Commands), stepRouteApply+" start caddy") {
+	if err != nil || !strings.Contains(commandsText(plan.Commands), stepStackStart+" caddy") {
 		t.Fatalf("the preview does not start caddy: %v %s", err, commandsText(plan.Commands))
 	}
 	w.mustApply(ActionRecipeInstall, recipe.CaddyRecipeName)

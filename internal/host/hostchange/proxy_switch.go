@@ -154,6 +154,7 @@ func (a recipeActions) switchParts(oldRec recipe.Recipe, old proxy, newRec recip
 			install[i].plan.Sentence = fmt.Sprintf("Write the file of each route for %s and the file that joins it to the network of each stack a route leads to, "+
 				"and let the deploy service commit them with the files of the stack. The list of routes is not changed. The stack then rolls out by itself.", target.title)
 			install[i].plan.Commands = []Command{{Argv: append([]string{stepRouteApply, "proxy", target.recipe}, names...), Builtin: true}}
+			install[i].plan.Resolve = nil
 		}
 	}
 	parts := append([]recipePart{removeOld[0], down}, removeOld[1:]...)
@@ -242,7 +243,7 @@ func switchProxyRoutes(ctx context.Context, name string, stackFiles []string) er
 		return err
 	}
 	// The commit alone starts no run when the files equal those of an earlier run of this stack, as on the way back.
-	return stackService.Deploy(ctx, p.recipe)
+	return stackService.Start(ctx, p.recipe)
 }
 
 // inverseProxyRoutes removes what the part wrote: the files of the routes and the file that joins the proxy to the
@@ -285,18 +286,9 @@ func removeProxyRoutes(ctx context.Context, name string) error {
 	return stackService.Commit(ctx, recipe.StackRoot, files)
 }
 
-// runProxyRouteStep runs the steps of the switch and of the removal of a proxy: "start <recipe>" starts a run of its stack, "proxy <recipe> <stack files...>" writes the routes and commits them with
-// the files of the stack, "unproxy <recipe>" takes them away again.
+// runProxyRouteStep runs the steps of the switch of a proxy: "proxy <recipe> <stack files...>" writes the routes and
+// commits them with the files of the stack, "unproxy <recipe>" takes them away again.
 func runProxyRouteStep(ctx context.Context, args []string, bad error) error {
-	if args[0] == "start" {
-		if len(args) != 2 {
-			return bad
-		}
-		if _, ok := proxyOf(args[1]); !ok {
-			return bad
-		}
-		return stackService.Deploy(ctx, args[1])
-	}
 	if args[0] == "unproxy" {
 		if len(args) != 2 {
 			return bad
@@ -315,5 +307,5 @@ func runProxyRouteStep(ctx context.Context, args []string, bad error) error {
 }
 
 func isProxyVerb(argv []string) bool {
-	return len(argv) > 2 && (argv[1] == "proxy" || argv[1] == "unproxy" || argv[1] == "start")
+	return len(argv) > 2 && (argv[1] == "proxy" || argv[1] == "unproxy")
 }
