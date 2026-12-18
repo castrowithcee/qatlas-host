@@ -34,9 +34,9 @@ const setupLong = "Opens the terminal interface on the page Security > First set
 	"   'sudo qhost setup' confirms it and finishes the move with ssh.port-finish.\n\n" +
 	"After that the setup offers more basics, one step at a time. Each shows what it recommends, runs only after your\n" +
 	"answer and can be skipped with s; a step that is done is shown as done and not offered:\n\n" +
-	"6. firewall.enable turns ufw on with SSH open (Debian and Ubuntu, where no other firewall leads), taken back after\n" +
-	"   10 minutes unless a new login confirms it ('sudo qhost setup' there). With Docker, firewall.containers follows.\n" +
-	"   Another firewall (nftables, iptables, firewalld, Plesk) is not taken over here: see Security > Firewall.\n" +
+	"6. firewall.enable turns ufw (Debian and Ubuntu) or firewalld (RHEL family) on with SSH open, where no other\n" +
+	"   firewall leads, taken back after 10 minutes unless a new login confirms it ('sudo qhost setup' there). With Docker, firewall.containers follows.\n" +
+	"   Another firewall (nftables, iptables, Plesk) is not taken over here: see Security > Firewall.\n" +
 	"7. updates.auto-setup sets up automatic security updates without restart, at the time of the schedule.\n" +
 	"8. recipe.install fail2ban blocks addresses with repeated failed logins (apt systems; skipped where fail2ban or\n" +
 	"   CrowdSec runs).\n" +

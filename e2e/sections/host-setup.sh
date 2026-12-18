@@ -14,8 +14,10 @@
 # deleted with its home, and the password and keys of root are as before. The password of
 # the new administrator is a pending change at its first login, which the section checks and then clears with chage,
 # because the change itself is a dialog of PAM outside what this section proves.
-# On the simulated Rocky Linux hosts the section ends after the required steps: SSH is hardened through the unit sshd,
-# the closing list names the port, and part 2 (ufw, apt) is left to the Debian host. The host is put back the same way.
+# On the simulated Rocky Linux hosts SSH is hardened through the unit sshd, the closing list names the port and the
+# firewall, and of part 2 the second start as root runs the firewall: firewalld goes on with SSH open, the login still
+# works and a new login of the administrator confirms it. The rest of part 2 (apt) is left to the Debian host. The host is
+# put back the same way. The take-back of firewalld at its deadline is proved in selinux-vm.sh.
 # scenario_host_setup_file sets up a host that has only root from a setup file given with --file: the file holds the
 # administrator with key and password, ssh.harden, the firewall with one port and its reason, the automatic updates,
 # fail2ban and an entry that does not exist. The overview shows each entry, and one confirmation per login runs every
@@ -219,6 +221,62 @@ hs_part_two() {
 	hs_quit
 }
 
+# hs_firewalld runs the firewall step of part 2 from the page of the second start as root on a host of the RHEL family,
+# and confirms it in a new login of the administrator.
+hs_firewalld() {
+	step 'the firewall step as root: firewalld goes on with SSH open and waits for a new login, which keeps the login of the key working'
+	hs_offer 'Turn on the firewall firewalld.'
+	tui_send Enter
+	tui_wait 'Turn on the firewall firewalld?' 15
+	tui_has 'If Docker runs' || fail "the question does not say what happens to Docker: $(tui_screen)"
+	tui_send y
+	hs_done
+	hs_quit
+	[ "$(docker exec "$host" systemctl is-active firewalld)" = active ] || fail 'firewalld is not active after the step'
+	[ "$(docker exec "$host" systemctl is-enabled firewalld)" = enabled ] || fail 'firewalld does not start at boot after the step'
+	docker exec "$host" firewall-cmd --list-services | grep -qw ssh || fail "firewalld does not let SSH in: $(docker exec "$host" firewall-cmd --list-all)"
+	wait_for 'Docker to run again' 60 docker exec "$host" docker info
+	out=$(hs_ssh "$hs_name") || fail "the key does not log $hs_name in with firewalld on: $out"
+	if hs_fw_confirmed; then fail 'the firewall is confirmed before any new login'; fi
+
+	step 'a new login of the administrator confirms the firewall in the page'
+	# a login confirms only if it began after the change, and the start of a login is known to the second
+	sleep 2
+	hs_admin_setup
+	tui_wait 'The firewall is on and SSH stays open on port' 30
+	tui_send Enter
+	tui_wait 'Confirm the firewall?' 10
+	tui_send y
+	tui_wait 'The change stays' 60
+	wait_for 'the journal to show the firewall as confirmed' 30 hs_fw_confirmed
+	tui_wait 'Optional: move SSH' 30
+	hs_skip_all
+	if tui_has 'Firewall: Security'; then fail "the closing list names the firewall although the step is done: $(tui_screen)"; fi
+	hs_quit
+}
+
+# hs_firewalld_off turns the firewalld off that the image starts at boot, so that no firewall leads the host, and keeps
+# what hs_firewalld_undo puts back.
+hs_firewalld_off() {
+	fwd_save
+	hs_fwd_was=$(docker exec "$host" systemctl is-active firewalld || true)
+	docker exec "$host" systemctl disable --now firewalld >/dev/null 2>&1 || fail 'cannot stop firewalld'
+	hs_fwd_off=yes
+}
+
+# hs_firewalld_undo takes the firewall back through the journal and puts back what hs_firewalld_off found.
+hs_firewalld_undo() {
+	hs_undo firewall.enable
+	[ "$(docker exec "$host" systemctl is-active firewalld 2>&1 || true)" != active ] || fail 'firewalld still runs after the undo'
+	[ "$(docker exec "$host" systemctl is-enabled firewalld 2>&1 || true)" = disabled ] || fail 'firewalld starts at boot after the undo'
+	fwd_restore
+	docker exec "$host" systemctl enable firewalld >/dev/null 2>&1 || fail 'cannot let firewalld start at boot again'
+	if [ "$hs_fwd_was" = active ]; then docker exec "$host" systemctl start firewalld || fail 'cannot start firewalld again'; fi
+	docker exec "$host" systemctl restart docker || fail 'cannot restart Docker after the undo'
+	wait_for 'Docker to run after the undo' 60 docker exec "$host" docker info
+	hs_fwd_off=
+}
+
 # hs_part_two_undo puts the host back as part 2 left it.
 hs_part_two_undo() {
 	hs_undo recipe.install
@@ -273,7 +331,7 @@ EOF2
 # hs_restore puts the host back as hs_prepare found it: what part 2 and the first part did is undone through the
 # journal, the administrator is deleted with its home, and the password and keys of root are as before.
 hs_restore() {
-	[ "$host_os" != debian ] || hs_part_two_undo
+	if [ "$host_os" = debian ]; then hs_part_two_undo; elif [ -n "${hs_fwd_off:-}" ]; then hs_firewalld_undo; fi
 	hs_undo user.lock
 	hs_undo ssh.harden
 	docker exec "$host" pkill -u "$hs_name" || true
@@ -324,6 +382,7 @@ hs_check_secured() {
 scenario_host_setup() {
 	step 'root is the only account that can start: the administrator of the scenario has no SSH key, root has a password and a key'
 	hs_prepare host-setup
+	[ "$host_os" = debian ] || hs_firewalld_off
 
 	step 'sudo qhost setup as root opens the page with every required step open and offers the setup file'
 	hs_start 'sudo qhost setup'
@@ -376,9 +435,9 @@ scenario_host_setup() {
 	step 'skipping every offered optional step puts each on the closing list with its way'
 	tui_wait 'The first setup is done' 30
 	hs_skip_all
-	hs_ways="'SSH port: Security > SSH'"
+	hs_ways="'SSH port: Security > SSH' 'Firewall: Security > Firewall'"
 	if [ "$host_os" = debian ]; then
-		hs_ways="$hs_ways 'Firewall: Security > Firewall' 'Automatic security updates: Host > Updates' 'Blocking of failed logins: Software, recipe fail2ban' 'Not part of this setup'"
+		hs_ways="$hs_ways 'Automatic security updates: Host > Updates' 'Blocking of failed logins: Software, recipe fail2ban' 'Not part of this setup'"
 	fi
 	eval "set -- $hs_ways"
 	for hs_way in "$@"; do
@@ -403,6 +462,9 @@ scenario_host_setup() {
 	if [ "$host_os" = debian ]; then
 		hs_start 'sudo qhost setup'
 		hs_part_two
+	else
+		hs_start 'sudo qhost setup'
+		hs_firewalld
 	fi
 	if grep -qF "$hs_pw" "$tui_log"; then fail 'the password of the administrator is on a captured screen'; fi
 

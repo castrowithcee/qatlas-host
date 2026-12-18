@@ -17,7 +17,7 @@ import (
 // openBasics is a secured host on which every optional step is open: apt, no firewall, automatic updates that qhost
 // can set up, no tool that bans addresses and no choice of the purpose areas.
 func openBasics(st firstsetup.State) firstsetup.State {
-	st.Facts = firstsetup.Facts{Apt: true, Bans: true, AreasOpen: true,
+	st.Facts = firstsetup.Facts{Firewall: "ufw", Bans: true, AreasOpen: true,
 		Auto: pkgmgr.AutoUpdates{Supported: true, Backend: "apt", Package: "unattended-upgrades"}}
 	return st
 }

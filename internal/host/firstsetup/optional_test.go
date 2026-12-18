@@ -12,7 +12,7 @@ import (
 
 // basics is a host on which every optional step is open.
 func basics() State {
-	return State{Port: PortDefault, Facts: Facts{Apt: true, Bans: true, AreasOpen: true,
+	return State{Port: PortDefault, Facts: Facts{Firewall: "ufw", Bans: true, AreasOpen: true,
 		Auto: pkgmgr.AutoUpdates{Supported: true, Backend: "apt", Package: "unattended-upgrades"}}}
 }
 
@@ -48,7 +48,7 @@ func TestOptionalStepsThatAreDoneOrNotNeededAreNotOffered(t *testing.T) {
 	}
 	s = basics()
 	s.OtherFirewall = "nftables"
-	s.Apt = false
+	s.Firewall = ""
 	if !s.Done(StepFirewall) || s.Done(StepBans) {
 		t.Error("a host of the RHEL family is offered the firewall ufw or not the recipe that bans addresses")
 	}
@@ -116,9 +116,9 @@ func TestDetectReadsTheFactsAndTheWaitingFirewall(t *testing.T) {
 	w := newWorld(t)
 	w.entries = []hostchange.Entry{{ID: "demo-fw", Action: hostchange.ActionFirewallEnable, Result: hostchange.ResultApplied, RevertAt: time.Now()}}
 	h := w.host()
-	h.Facts = func(context.Context) Facts { return Facts{Apt: true, BanTool: "fail2ban"} }
+	h.Facts = func(context.Context) Facts { return Facts{Firewall: "ufw", BanTool: "fail2ban"} }
 	s, err := h.Detect(context.Background())
-	if err != nil || s.FirewallTrial != "demo-fw" || !s.Apt || s.BanTool != "fail2ban" {
+	if err != nil || s.FirewallTrial != "demo-fw" || s.Firewall != "ufw" || s.BanTool != "fail2ban" {
 		t.Fatalf("%+v %v", s, err)
 	}
 }
