@@ -26,7 +26,10 @@ const backupRestoreStackLong = "restore-stack runs the action backup.restore-sta
 	"and volume is emptied and filled from the snapshot with owner and mode. Then each database container starts alone and\n" +
 	"its dump is loaded with the tool of its image (psql, mariadb or mysql, mongorestore --drop, the data file of Redis),\n" +
 	"with the credentials of the container, never on a command line. Last the deploy service starts the stack and checks\n" +
-	"it. A stack that saves its database with its own command or a short stop has no dump: its folders and volumes bring\n" +
+	"it. On a host that has no container of the stack or lacks one of its volumes the deploy service first creates them as the\n" +
+	"compose files describe them, without starting anything, so the stack never runs without its data; a stack that was\n" +
+	"never deployed then ends with its first run, after which its state counts as deployed. Bind its folder with\n" +
+	"'qhost source add --stopped' before, so that no poll starts it. A stack that saves its database with its own command or a short stop has no dump: its folders and volumes bring\n" +
 	"it back. Anonymous volumes are not restored, since their names change with their containers: a database that keeps its\n" +
 	"data in one comes back through its dump, and the sentence says when the stack uses one. A stack without a data folder,\n" +
 	"a volume and a dump is refused. If a step after the stop fails, the stack stays stopped and the error says why. The\n" +
@@ -73,9 +76,9 @@ func (b *engineBackend) RestoreStackArgs(ctx context.Context, target, snapshot, 
 var _ tui.StackRestorePlanner = (*engineBackend)(nil)
 
 func stackPartsOf(p control.RestoreParts) hostchange.StackParts {
-	out := hostchange.StackParts{Way: p.Way, Folders: p.Folders, Anonymous: p.AnonymousVolumes}
+	out := hostchange.StackParts{Way: p.Way, Folders: p.Folders, Anonymous: p.AnonymousVolumes, Create: p.Create, First: p.First}
 	for _, v := range p.Volumes {
-		out.Volumes = append(out.Volumes, hostchange.StackVolume{Name: v.Name, Mountpoint: v.Mountpoint})
+		out.Volumes = append(out.Volumes, hostchange.StackVolume(v))
 	}
 	for _, d := range p.Dumps {
 		out.Dumps = append(out.Dumps, hostchange.StackDump{Service: d.Service, Kind: d.Kind, File: d.File})
@@ -128,6 +131,20 @@ func (stackRestore) Start(ctx context.Context, stack string) error {
 	return whenReady(ctx, func() error {
 		return stackCall(ctx, control.StackActionTimeout, control.StackStartCommand, control.StackActionArgs{Stack: stack}, &control.StackActionResult{})
 	})
+}
+
+func (stackRestore) Create(ctx context.Context, stack string) ([]hostchange.StackVolume, error) {
+	var res control.RestoreCreated
+	err := whenReady(ctx, func() error {
+		return stackCall(ctx, control.RestoreCreateTimeout, control.BackupRestoreCreateCommand, control.RestorePartsArgs{Stack: stack}, &res)
+	})
+	return stackPartsOf(control.RestoreParts{Volumes: res.Volumes}).Volumes, err
+}
+
+// FirstRun starts the first run as the import of a stack does. A run whose HTTP check did not answer counts as started.
+func (stackRestore) FirstRun(ctx context.Context, stack string) error {
+	_, err := stackImporter{}.Start(ctx, stack)
+	return err
 }
 
 func (stackRestore) LoadDump(ctx context.Context, stack, service string) error {

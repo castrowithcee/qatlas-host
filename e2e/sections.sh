@@ -104,6 +104,7 @@ backups        scenario_backup_regular
 backups        scenario_backup_dumps
 backups        scenario_backup_borg
 backup-archive scenario_backup_archive
+backup-archive scenario_backup_fresh
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates

@@ -40,6 +40,7 @@ var builtinSteps = map[string]bool{
 	stepBackupTarget: true, stepBackupKeys: true, stepBackupCron: true, stepVPNHub: true, stepVPNMove: true, stepVPNMember: true, stepVPNDevice: true, stepVPNTakeOver: true, stepCrowdSecReaderAdd: true, stepCrowdSecReaderDelete: true, stepContainerBlock: true,
 	stepRouteApply: true, stepRouteRestore: true,
 	stepStackRestoreStop: true, stepStackRestoreData: true, stepStackDumpLoad: true, stepStackRestoreStart: true,
+	stepStackRestoreCreate: true, stepStackRestoreFirst: true,
 	stepBackupExport: true, stepBackupUnpack: true, stepBackupOrigin: true, stepStackExport: true, stepStackImport: true,
 }
 
@@ -54,9 +55,9 @@ func systemAccount(name string) (hostadmin.Account, error) {
 // commandSteps are the built-in steps that need nothing but their command.
 var commandSteps = map[string]func(Command) error{stepStationRemove: runStationStep, stepStationInvite: runStationStep, stepVPNHub: runVPNHubStep, stepVPNMember: runVPNMemberStep,
 	stepStackRestoreStop: runStackRestoreStep, stepStackRestoreData: runStackRestoreStep, stepStackDumpLoad: runStackRestoreStep,
-	stepStackRestoreStart: runStackRestoreStep,
-	stepVPNTakeOver:       runVPNTakeOverStep,
-	stepBackupExport:      runBackupExportStep, stepBackupUnpack: runBackupUnpackStep, stepStackExport: runStackExportStep}
+	stepStackRestoreStart: runStackRestoreStep, stepStackRestoreCreate: runStackRestoreStep, stepStackRestoreFirst: runStackRestoreStep,
+	stepVPNTakeOver:  runVPNTakeOverStep,
+	stepBackupExport: runBackupExportStep, stepBackupUnpack: runBackupUnpackStep, stepStackExport: runStackExportStep}
 
 func runBuiltin(c Command, lookup accountLookup) error {
 	switch {
