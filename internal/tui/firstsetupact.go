@@ -242,7 +242,7 @@ func (m *Model) fsPortForm() tea.Cmd {
 	f := m.newSettingsForm(formFsPort, textTitleSSHPort, []kittui.FormField{textField(fieldSSHPort, textFieldSSHPort, textHintSSHPort, suggested)})
 	if f != nil {
 		lead := textLeadSSHPortForeig
-		if s.st.UFW {
+		if s.st.Leads() {
 			lead = textLeadSSHPortUFW
 		}
 		f.form.SetLead(lead)

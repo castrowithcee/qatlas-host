@@ -351,12 +351,12 @@ func createAction(in Input) (Action, error) {
 }
 
 // portActions continues a move that started and, only when a port is chosen, starts one. The firewall steps appear
-// only where ufw leads: ssh.port refuses a port that ufw keeps shut, and the old port is closed after the move.
+// only where ufw or firewalld leads: ssh.port refuses a port that it keeps shut, and the old port is closed after the move.
 func (s State) portActions(want int) ([]Action, error) {
 	switch s.Port {
 	case PortBoth:
 		out := []Action{{Step: StepPort, ID: hostchange.ActionSSHPortFinish, Args: []string{strconv.Itoa(s.NewPort)}, FromPort: s.NewPort}}
-		if s.UFW {
+		if s.Leads() {
 			out = append(out, Action{Step: StepPort, ID: hostchange.ActionFirewallClose, Args: []string{strconv.Itoa(s.OldPort), "tcp"}})
 		}
 		return out, nil
@@ -369,7 +369,7 @@ func (s State) portActions(want int) ([]Action, error) {
 		}
 		p := strconv.Itoa(want)
 		var out []Action
-		if s.UFW {
+		if s.Leads() {
 			out = append(out, Action{Step: StepPort, ID: hostchange.ActionFirewallOpen, Args: []string{p, "tcp", hostchange.SSHPortReason}})
 		}
 		return append(out, Action{Step: StepPort, ID: hostchange.ActionSSHPort, Args: []string{p}}), nil

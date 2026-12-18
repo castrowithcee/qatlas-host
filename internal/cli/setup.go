@@ -84,12 +84,20 @@ var firstSetupSource = func() *tui.FirstSetup {
 	}
 }
 
-// setupOpenPorts lists the ports ufw opens for everyone, as firewall.open counts them, and says whether firewall.open
+// setupOpenPorts lists the ports ufw or firewalld opens for everyone, as firewall.open counts them, and says whether firewall.open
 // can keep its list of open ports, which lives in the folder of the deploy service.
 func setupOpenPorts() ([]string, bool) {
 	var open []string
-	rules, _ := hostfirewall.ReadUFWRules(hostfirewall.SystemEnv().FS)
-	for _, p := range hostfirewall.OpenPorts(rules) {
+	ctx, env := context.Background(), hostfirewall.SystemEnv()
+	rules, _ := hostfirewall.ReadUFWRules(env.FS)
+	ports := hostfirewall.OpenPorts(rules)
+	if hostfirewall.FirewalldLeads(ctx, env) {
+		if zone, err := hostfirewall.FirewalldDefaultZone(ctx, env); err == nil {
+			listed, _ := hostfirewall.FirewalldPorts(ctx, env, zone, false)
+			ports = hostfirewall.FirewalldOpenPorts(listed, nil)
+		}
+	}
+	for _, p := range ports {
 		open = append(open, fmt.Sprintf("%d/%s", p.Port, p.Protocol))
 	}
 	_, err := os.Stat("/etc/qhost-deploy")
@@ -102,6 +110,8 @@ func readFirewallFacts(ctx context.Context, f *firstsetup.Facts) {
 	r := firewall.Read(ctx, firewall.SystemEnv(), nil)
 	switch r.Kind {
 	case firewall.KindNone, firewall.KindUFW:
+	case firewall.KindFirewalld:
+		f.Firewalld = true
 	default:
 		f.OtherFirewall = string(r.Kind)
 	}

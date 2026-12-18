@@ -38,6 +38,8 @@ func (m *Model) fsOptValue(step firstsetup.Step) string {
 	switch {
 	case step == firstsetup.StepFirewall && st.UFW:
 		return t.Lookup(textFsFwOn)
+	case step == firstsetup.StepFirewall && st.Firewalld:
+		return t.Lookup(textFsFwOnFwd)
 	case step == firstsetup.StepFirewall && st.OtherFirewall != "":
 		return t.Lookup(textFsFwOther, st.OtherFirewall)
 	case step == firstsetup.StepUpdates && st.Auto.Active:

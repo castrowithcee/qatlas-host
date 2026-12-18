@@ -32,7 +32,9 @@ type Facts struct {
 	Apt bool
 	// Bans says the host has a package manager the ban recipe installs with.
 	Bans bool
-	// OtherFirewall names a firewall other than ufw that leads the host (firewalld, nftables, iptables or plesk).
+	// Firewalld says firewalld leads the firewall, as ufw does on Debian and Ubuntu; OtherFirewall names a firewall
+	// other than these two (nftables, iptables or plesk).
+	Firewalld     bool
 	OtherFirewall string
 	// ContainersOff says ufw leads and the ports Docker publishes still pass in front of it, where qhost can change that.
 	ContainersOff bool
@@ -62,10 +64,13 @@ func ReadFacts(ctx context.Context) Facts {
 	return f
 }
 
+// Leads says that a firewall qhost opens and closes ports in leads the host.
+func (s State) Leads() bool { return s.UFW || s.Firewalld }
+
 func (s State) doneOptional(step Step) bool {
 	switch step {
 	case StepFirewall:
-		return s.UFW || s.OtherFirewall != "" || !s.Apt
+		return s.Leads() || s.OtherFirewall != "" || !s.Apt
 	case StepContainers:
 		return !(s.UFW && s.ContainersOff)
 	case StepUpdates:
