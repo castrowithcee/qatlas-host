@@ -21,10 +21,17 @@ import (
 var (
 	sshEffective   = hostadmin.ReadSSHEffective
 	suggestSSHPort = func() (int, error) { return hostchange.SuggestSSHPort(os.DirFS("/"), rand.IntN) }
-	// sshUFWLeads says qhost leads the firewall of the host (ufw, not led by Plesk), as firewall.open and firewall.close do.
-	sshUFWLeads = func(ctx context.Context) bool {
+	// sshLedFirewall names the firewall qhost opens and closes ports in, ufw or firewalld, empty for none.
+	sshLedFirewall = func(ctx context.Context) string {
 		env := hostfirewall.SystemEnv()
-		return !hostfirewall.PleskLeads(env.FS) && hostfirewall.UFWEnabled(ctx, env)
+		switch {
+		case hostfirewall.PleskLeads(env.FS):
+		case hostfirewall.UFWEnabled(ctx, env):
+			return "ufw"
+		case hostfirewall.FirewalldLeads(ctx, env):
+			return "firewalld"
+		}
+		return ""
 	}
 )
 
@@ -34,7 +41,8 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 		Short: "Show how the SSH server lets people log in and its ports (needs root)",
 		Long: "Shows the settings the SSH server uses to let people log in, as 'sshd -T' reports them, and whether they\n" +
 			"amount to keys only and no login as root. It also shows the ports SSH listens on, whether they differ from\n" +
-			"port 22, whether qhost leads the firewall (ufw), the port this SSH login came in on (0 when unknown), and a free port between 10000 and 32767 to move SSH to, chosen at random and no well-known port.\n" +
+			"port 22, which firewall qhost leads (firewall_leads: ufw or firewalld, empty\n" +
+			"for none or another one), the port this SSH login came in on (0 when unknown), and a free port between 10000 and 32767 to move SSH to, chosen at random and no well-known port.\n" +
 			"A change of ssh.port that waits for its confirmation shows with its journal id and new port (port_trial_id,\n" +
 			"port_trial; empty and 0 when none waits). ssh_external says who can reach SSH from the network: everyone, vpn (qhost closed it to\n" +
 			"the network of the VPN, named in vpn_network) or empty when unknown or the host has no VPN; ssh_close_id is the change of\n" +
@@ -55,6 +63,7 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 				ports[i] = strconv.Itoa(p)
 			}
 			suggested, _ := suggestSSHPort()
+			led := sshLedFirewall(c.Context())
 			loginPort, _ := callerLoginPort()
 			trialID, trial := sshPortTrial()
 			external, network := sshExternalState(c.Context())
@@ -67,7 +76,8 @@ func newHostSSHCommand(program *cobracli.Program) *cobra.Command {
 				{Name: "ports", Value: listValue(program.Format(), ports)},
 				{Name: "port_changed", Value: e.PortChanged()},
 				{Name: "suggested_port", Value: suggested},
-				{Name: "ufw_leads", Value: sshUFWLeads(c.Context())},
+				{Name: "ufw_leads", Value: led == "ufw"},
+				{Name: "firewall_leads", Value: led},
 				{Name: "login_port", Value: loginPort},
 				{Name: "port_trial_id", Value: trialID},
 				{Name: "port_trial", Value: trial},

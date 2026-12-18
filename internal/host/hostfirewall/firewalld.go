@@ -74,7 +74,7 @@ func FirewalldRichRules(ctx context.Context, env Env, zone string, permanent boo
 
 // FirewalldOpenPorts reduces the ports of a zone to the single tcp and udp ports, with the reasons kept in
 // ReasonsFile, like OpenPorts for ufw. Ranges and other protocols are left out. The ports that a service of the zone
-// opens, such as ssh, are not in the list: qhost does not change services.
+// opens, such as ssh, are not in the list.
 func FirewalldOpenPorts(ports []string, reasons []PortReason) []OpenPort {
 	var out []OpenPort
 	seen := map[string]bool{}
@@ -105,6 +105,37 @@ func FirewalldPort(s string) (int, string, bool) {
 	return n, proto, true
 }
 
+// FirewalldServices lists the services of a zone, such as ssh, from the running firewall or, with permanent, from the
+// configuration firewalld loads when it starts.
+func FirewalldServices(ctx context.Context, env Env, zone string, permanent bool) ([]string, error) {
+	args := []string{"--zone=" + zone, "--list-services"}
+	if permanent {
+		args = append([]string{"--permanent"}, args...)
+	}
+	out, err := env.Run(ctx, FirewallCmd, args...)
+	if err != nil {
+		return nil, fmt.Errorf("firewall-cmd %s: %w", strings.Join(args, " "), err)
+	}
+	return strings.Fields(string(out)), nil
+}
+
+// FirewalldServicePorts lists the ports a service opens.
+func FirewalldServicePorts(ctx context.Context, env Env, service string) ([]string, error) {
+	if !serviceName.MatchString(service) {
+		return nil, fmt.Errorf("%q is no service of firewalld", service)
+	}
+	info, err := env.Run(ctx, FirewallCmd, "--info-service="+service)
+	if err != nil {
+		return nil, fmt.Errorf("firewall-cmd --info-service: %w", err)
+	}
+	for _, line := range strings.Split(string(info), "\n") {
+		if v, ok := strings.CutPrefix(strings.TrimSpace(line), "ports:"); ok {
+			return strings.Fields(v), nil
+		}
+	}
+	return nil, nil
+}
+
 // FirewalldLetsIn says the running zone lets everyone in on a tcp port: a port or range of the zone, or a port of a
 // service of the zone. Rich rules are not read, so a port they alone open counts as closed.
 func FirewalldLetsIn(ctx context.Context, env Env, zone string, port int) (bool, error) {
@@ -112,22 +143,13 @@ func FirewalldLetsIn(ctx context.Context, env Env, zone string, port int) (bool,
 	if err != nil {
 		return false, err
 	}
-	out, err := env.Run(ctx, FirewallCmd, "--zone="+zone, "--list-services")
+	services, err := FirewalldServices(ctx, env, zone, false)
 	if err != nil {
-		return false, fmt.Errorf("firewall-cmd --list-services: %w", err)
+		return false, err
 	}
-	for _, s := range strings.Fields(string(out)) {
-		if !serviceName.MatchString(s) {
-			continue
-		}
-		info, err := env.Run(ctx, FirewallCmd, "--info-service="+s)
-		if err != nil {
-			continue
-		}
-		for _, line := range strings.Split(string(info), "\n") {
-			if v, ok := strings.CutPrefix(strings.TrimSpace(line), "ports:"); ok {
-				ports = append(ports, strings.Fields(v)...)
-			}
+	for _, s := range services {
+		if more, err := FirewalldServicePorts(ctx, env, s); err == nil {
+			ports = append(ports, more...)
 		}
 	}
 	for _, p := range ports {

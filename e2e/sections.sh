@@ -19,6 +19,7 @@ profiles       scenario_profile_source
 packages       scenario_package_updates
 packages       scenario_package_auto_updates
 firewalld      scenario_firewalld
+firewalld      scenario_firewalld_ssh
 firewalld-containers scenario_firewalld_containers
 host-tui       scenario_tui_system
 host-tui       scenario_tui_changes

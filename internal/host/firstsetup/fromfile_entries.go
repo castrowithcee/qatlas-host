@@ -142,7 +142,7 @@ func (b *fileBuilder) firewall() {
 			return
 		}
 	}
-	if b.s.OtherFirewall != "" || (!b.s.UFW && !b.s.Apt) {
+	if b.s.OtherFirewall != "" || (!b.s.Leads() && !b.s.Apt) {
 		reason := "this host cannot use ufw"
 		if b.s.OtherFirewall != "" {
 			reason = b.s.OtherFirewall + " leads the firewall"

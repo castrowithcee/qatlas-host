@@ -4,9 +4,9 @@
 # that the host service and the deploy service start, binds a stack folder whose stack writes into a bound folder from a
 # container that SELinux confines, updates both services with the self-update to a second signed test release, checks
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
-# of 'qhost doctor' and a login of a control station over SSH, restores the data of a stack from its local backup by hand
-# and in the rollback of a failed run, sets up the firewall for containers under firewalld and
-# requires its table loaded after a restart, installs fail2ban from EPEL with its recipe and requires a ban in its own
+# of 'qhost doctor' and a login of a control station over SSH, moves SSH to another port and back, restores the data of a
+# stack from its local backup by hand and in the rollback of a failed run, sets up the firewall for containers under
+# firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with its recipe and requires a ban in its own
 # nftables table, installs CrowdSec with its recipe and requires a decision in the nftables table of its bouncer, also
 # after a reload of firewalld, and fails on every SELinux denial of the audit log since the first boot.
 # The VM runs the GitHub releases fake of e2e/fakes itself and resolves github.com and api.github.com to it; Docker CE
@@ -31,6 +31,8 @@ prefix=qhost-selinux-vm
 # The stack folder of the run with its stack web, whose container writes into its bound data folder. The image comes
 # from the public mirror of the Docker library on ECR, whose anonymous pulls are not limited like those of Docker Hub.
 stacks=/srv/stacks
+# The port SSH moves to in the VM.
+ssh_new=24680
 stack_image=public.ecr.aws/docker/library/busybox:1.36
 
 fail() {
@@ -118,8 +120,13 @@ make_seed() {
 		fail 'cannot write the seed image'
 }
 
+free_port() {
+	python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])'
+}
+
 boot() {
-	port=$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
+	port=$(free_port)
+	new_port=$(free_port)
 	cat >"$work/ssh_config" <<EOF
 Host vm
 	HostName 127.0.0.1
@@ -140,7 +147,7 @@ EOF
 	qemu-system-x86_64 -name qhost-selinux-vm -machine q35,accel=kvm -cpu host -smp 2 -m 3072 \
 		-drive "file=$work/disk.qcow2,if=virtio,format=qcow2" \
 		-drive "file=$work/seed.iso,if=virtio,format=raw,readonly=on" \
-		-netdev "user,id=net0,hostfwd=tcp:127.0.0.1:$port-:22" -device virtio-net-pci,netdev=net0 \
+		-netdev "user,id=net0,hostfwd=tcp:127.0.0.1:$port-:22,hostfwd=tcp:127.0.0.1:$new_port-:$ssh_new" -device virtio-net-pci,netdev=net0 \
 		-display none -serial "file:$work/console.log" -daemonize -pidfile "$work/qemu.pid" || fail 'cannot start the VM'
 	log "VM started, SSH on 127.0.0.1:$port"
 	# slirp accepts the connection before the guest listens, so a try can hang in the banner exchange.
@@ -366,6 +373,69 @@ check_station_login() {
 	done
 }
 
+# vm_new runs a command in a new login on the new port of SSH, from outside the VM and through firewalld.
+vm_new() {
+	ssh -n -F "$work/ssh_config" -p "$new_port" vm "$@"
+}
+
+# vm_confirm confirms the change $1 in a new login with a terminal, which the confirmation asks for; more options of ssh
+# follow.
+vm_confirm() {
+	change=$1
+	shift
+	ssh -tt -F "$work/ssh_config" "$@" vm "qhost host confirm $change" </dev/null 2>&1
+}
+
+ssh_labelled() {
+	vm 'semanage port -l -C' | grep -E '^ssh_port_t +tcp ' | grep -qw "$ssh_new"
+}
+
+# ssh_taken_back succeeds when SSH left the new port and the port lost the SELinux type of SSH.
+ssh_taken_back() {
+	! vm "ss -Hltn 'sport = :$ssh_new' | grep -q ." && ! ssh_labelled
+}
+
+# ssh_change applies the action $1 with its arguments through $ssh_via and prints the id of its journal entry.
+ssh_change() {
+	out=$($ssh_via "qhost --output json host apply $* --confirm 2>&1") || fail "host apply $* failed: $out"
+	printf '%s' "$out" | tr -d ' \n' | sed -n 's/.*"journal_id":"\([^"]*\)".*/\1/p'
+}
+
+# check_ssh_port moves SSH to another port while SELinux enforces and firewalld runs: the new port gets the type of SSH
+# and can be reached from outside, and without a confirmation the revert service of the root helper takes back the port
+# and its type. A second change is confirmed and finished from a login on the new port, the closing of port 22 removes
+# the service ssh from firewalld, and undoing the three changes brings port 22 back and removes the type.
+check_ssh_port() {
+	ssh_via=vm
+	ssh_change firewall.open "$ssh_new" tcp "'SSH server'" >/dev/null
+	id=$(ssh_change ssh.port "$ssh_new" --revert-after 1m)
+	ssh_labelled || fail "port $ssh_new did not get the SELinux type of SSH: $(vm 'semanage port -l -C' 2>&1)"
+	vm_new true || fail "SSH does not answer on port $ssh_new"
+	i=0
+	until ssh_taken_back; do
+		i=$((i + 1))
+		[ "$i" -lt 150 ] || fail "the change of the SSH port was not taken back: $(vm "semanage port -l -C; ss -Hltn; journalctl --no-pager -o cat -u qhost-revert-$id.service" 2>&1)"
+		sleep 1
+	done
+	log 'the SSH port and its SELinux type were taken back at the deadline'
+
+	id=$(ssh_change ssh.port "$ssh_new" --revert-after 10m)
+	# The start of a login is known to the second.
+	sleep 2
+	out=$(vm_confirm "$id" -p "$new_port") || fail "a login on port $ssh_new cannot confirm the change: $out"
+	ssh_via=vm_new
+	finish=$(ssh_change ssh.port-finish "$ssh_new")
+	if vm true 2>/dev/null; then fail 'SSH still answers on port 22 after the move'; fi
+	close=$(ssh_change firewall.close 22 tcp)
+	if vm_new 'firewall-cmd --list-services; firewall-cmd --permanent --list-services' | grep -qw ssh; then fail 'firewalld still has the service ssh'; fi
+	for id in "$close" "$finish" "$id"; do
+		out=$(vm_new "qhost host undo $id --confirm 2>&1") || fail "the undo of $id failed: $out"
+	done
+	wait_vm 'SSH on port 22 again' 30 true
+	ssh_taken_back || fail "the undo left the new port or its SELinux type: $(vm 'semanage port -l -C; ss -Hltn' 2>&1)"
+	log "SSH moved to port $ssh_new and back under SELinux and firewalld"
+}
+
 # vault_runs prints how many finished runs of the stack vault have the result $1.
 vault_runs() {
 	vm "qhost stack runs vault 2>/dev/null | grep -c ' $1'" || true
@@ -569,6 +639,7 @@ self_update
 check_labels
 check_doctor
 check_station_login
+check_ssh_port
 check_restore
 check_fail2ban
 check_crowdsec

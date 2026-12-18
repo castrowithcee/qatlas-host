@@ -12,6 +12,7 @@ const (
 	textFsSkipped        kittui.TextID = "fs.skipped"
 	textFsNotHere        kittui.TextID = "fs.nothere"
 	textFsFwOn           kittui.TextID = "fs.fw.on"
+	textFsFwOnFwd        kittui.TextID = "fs.fw.on.firewalld"
 	textFsFwOther        kittui.TextID = "fs.fw.other"
 	textFsAreasChosen    kittui.TextID = "fs.areas.chosen"
 	textFsFirewall       kittui.TextID = "fs.firewall"
@@ -69,6 +70,7 @@ func firstSetupOptEnglish() map[kittui.TextID]string {
 		textFsSkipped:       "skipped",
 		textFsNotHere:       "not offered on this system",
 		textFsFwOn:          "on (ufw)",
+		textFsFwOnFwd:       "on (firewalld)",
 		textFsFwOther:       "%s leads, see Security > Firewall",
 		textFsAreasChosen:   "chosen",
 		textFsFirewall: "Turn on the firewall ufw. It blocks every incoming connection except the ports you open. " +
@@ -139,6 +141,7 @@ func firstSetupOptGerman() map[kittui.TextID]string {
 		textFsSkipped:       "übersprungen",
 		textFsNotHere:       "auf diesem System nicht angeboten",
 		textFsFwOn:          "an (ufw)",
+		textFsFwOnFwd:       "an (firewalld)",
 		textFsFwOther:       "%s führt, siehe Sicherheit > Firewall",
 		textFsAreasChosen:   "gewählt",
 		textFsFirewall: "Schalte die Firewall ufw ein. Sie blockiert jede eingehende Verbindung außer den Ports, die du öffnest. " +

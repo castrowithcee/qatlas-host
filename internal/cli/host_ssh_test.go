@@ -29,14 +29,14 @@ func TestHostSSHShowsTheEffectiveValues(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	old, oldSuggest, oldUFW, oldExternal := sshEffective, suggestSSHPort, sshUFWLeads, sshExternalState
+	old, oldSuggest, oldLed, oldExternal := sshEffective, suggestSSHPort, sshLedFirewall, sshExternalState
 	t.Cleanup(func() {
-		sshEffective, suggestSSHPort, sshUFWLeads, sshExternalState = old, oldSuggest, oldUFW, oldExternal
+		sshEffective, suggestSSHPort, sshLedFirewall, sshExternalState = old, oldSuggest, oldLed, oldExternal
 	})
 	sshExternalState = func(context.Context) (hostchange.SSHExternal, string) {
 		return hostchange.SSHExternalVPN, "192.0.2.0/24"
 	}
-	sshUFWLeads = func(context.Context) bool { return true }
+	sshLedFirewall = func(context.Context) string { return "ufw" }
 	sshEffective = func(context.Context) (hostadmin.SSHEffective, error) {
 		return hostadmin.SSHEffective{PasswordAuthentication: "no", KbdInteractiveAuthentication: "no",
 			PermitRootLogin: "no", PubkeyAuthentication: "yes", Ports: []int{22, 23456}}, nil
@@ -44,7 +44,7 @@ func TestHostSSHShowsTheEffectiveValues(t *testing.T) {
 	suggestSSHPort = func() (int, error) { return 17171, nil }
 	code, out, errOut := run(t, "host", "ssh", "--output", "json")
 	compact := strings.ReplaceAll(out, " ", "")
-	for _, want := range []string{`"hardened":true`, `"ports":["22","23456"]`, `"port_changed":true`, `"suggested_port":17171`, `"ufw_leads":true`, `"login_port":0`,
+	for _, want := range []string{`"hardened":true`, `"ports":["22","23456"]`, `"port_changed":true`, `"suggested_port":17171`, `"ufw_leads":true`, `"firewall_leads":"ufw"`, `"login_port":0`,
 		`"port_trial_id":"20300102T021000.000000Z-bbbbbb"`, `"port_trial":23456`,
 		`"ssh_external":"vpn"`, `"vpn_network":"192.0.2.0/24"`, `"ssh_close_id":"20300102T022500.000000Z-dddddd"`} {
 		if code != 0 || errOut != "" || !strings.Contains(compact, want) {
