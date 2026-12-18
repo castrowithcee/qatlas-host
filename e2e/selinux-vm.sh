@@ -1,7 +1,7 @@
 #!/bin/sh
 # SELinux check of qhost in a virtual machine: boots the official Rocky Linux cloud image (GenericCloud) of the release
 # $1 (9 or 10) with SELinux enforcing under KVM, installs qhost from a signed test release with its installer, checks
-# that the host service and the deploy service start, binds a stack folder whose stack writes into a bound folder from a
+# that the host service and the deploy service start, turns firewalld on, binds a stack folder whose stack writes into a bound folder from a
 # container that SELinux confines, updates both services with the self-update to a second signed test release, checks
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
 # of 'qhost doctor' and a login of a control station over SSH, moves SSH to another port and
@@ -427,12 +427,31 @@ check_ssh_port() {
 	log "SSH moved to port $ssh_new and back under SELinux and firewalld"
 }
 
-# firewalld_vm installs and starts firewalld, as on a Rocky Linux host, and restarts Docker so that it adds its rules
-# to it. The image does not hold it, and the check does not rely on it.
-firewalld_vm() {
-	log 'installing firewalld in the VM'
-	vm 'dnf -y -q install firewalld && systemctl enable firewalld && systemctl start firewalld && systemctl restart docker' ||
-		fail "cannot set up firewalld in the VM: $(vm 'systemctl status firewalld docker --no-pager 2>&1 | head -n 30' 2>&1)"
+# check_firewall_enable turns firewalld on with firewall.enable, as the first setup does on a host without a firewall: the
+# package comes, SSH stays open and Docker is restarted into it. Nobody confirms the first change, so the revert service
+# of the root helper turns firewalld off and removes the package again. A new login confirms the second one, and
+# firewalld stays for the checks after this one.
+check_firewall_enable() {
+	ssh_via=vm
+	if vm 'rpm -q firewalld' >/dev/null 2>&1; then fail 'firewalld is on the image, so the check would not prove its installation'; fi
+	id=$(ssh_change firewall.enable --revert-after 1m)
+	[ "$(vm firewall-cmd --state)" = running ] || fail 'firewalld does not run after firewall.enable'
+	vm 'docker info' >/dev/null || fail 'Docker does not run after firewall.enable'
+	i=0
+	while vm 'systemctl is-active -q firewalld || rpm -q firewalld >/dev/null'; do
+		i=$((i + 1))
+		[ "$i" -lt 180 ] || fail "firewalld was not taken back: $(vm "journalctl --no-pager -o cat -u qhost-revert-$id.service" 2>&1)"
+		sleep 1
+	done
+	wait_vm 'Docker after the take-back' 60 'docker info'
+	log 'firewalld and its package were taken back at the deadline'
+
+	id=$(ssh_change firewall.enable)
+	# The start of a login is known to the second.
+	sleep 2
+	out=$(vm "qhost host confirm $id 2>&1") || fail "a new login cannot confirm the firewall: $out"
+	[ "$(vm 'systemctl is-active firewalld; systemctl is-enabled firewalld' | tr '\n' ' ')" = 'active enabled ' ] || fail 'firewalld does not run or does not start at boot'
+	log 'firewalld is on with SSH open, confirmed from a new login'
 }
 
 # check_fail2ban installs the recipe fail2ban, which sets EPEL up, next to the running firewalld and requires that it bans
@@ -543,9 +562,9 @@ build_test_files
 make_seed
 boot
 prepare_vm
-firewalld_vm
 check_avc_detection
 install_qhost
+check_firewall_enable
 bind_stack
 self_update
 check_labels

@@ -25,7 +25,7 @@ func fileInput() FileInput {
 func freshState() State {
 	f, t := false, false
 	return State{Users: []hostadmin.User{{Name: "root", Locked: &f, Expired: &t}}, Port: PortDefault, Ports: []int{22},
-		Facts: Facts{Apt: true, Bans: true, AreasOpen: true, Auto: pkgmgr.AutoUpdates{Supported: true}}}
+		Facts: Facts{Firewall: "ufw", Bans: true, AreasOpen: true, Auto: pkgmgr.AutoUpdates{Supported: true}}}
 }
 
 func doneRequired(s State) State {

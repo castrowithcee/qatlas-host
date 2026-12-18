@@ -125,9 +125,9 @@ var importOutcomeTexts = map[string][4]string{
 		"Prüfe auf dem alten Host, wofür der Port da ist."},
 	stackimport.PortNoFirewall: {
 		"qhost does not lead the firewall of this host.",
-		"Turn on ufw with 'sudo qhost host apply firewall.enable --confirm', or open the port in the firewall you use.",
+		"Turn on ufw or firewalld with 'sudo qhost host apply firewall.enable --confirm', or open the port in the firewall you use.",
 		"qhost führt die Firewall dieses Hosts nicht.",
-		"Schalte ufw mit 'sudo qhost host apply firewall.enable --confirm' ein oder öffne den Port in der Firewall, die du nutzt."},
+		"Schalte ufw oder firewalld mit 'sudo qhost host apply firewall.enable --confirm' ein oder öffne den Port in der Firewall, die du nutzt."},
 	stackimport.PortUnreadable: {
 		"The ports the firewall has open cannot be read. The import looks again as root before it opens the port.", "",
 		"Die offenen Ports der Firewall lassen sich nicht lesen. Der Import sieht als root noch einmal nach, bevor er den Port öffnet.", ""},
