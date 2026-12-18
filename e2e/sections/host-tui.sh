@@ -1749,7 +1749,7 @@ ssh_port_undone() {
 scenario_ssh_port() {
 	case $host_os in
 	rocky*)
-		log 'scenario: ssh.port needs ufw; nothing to do on this host'
+		log 'scenario: the section firewalld covers ssh.port on this host'
 		return 0
 		;;
 	esac
