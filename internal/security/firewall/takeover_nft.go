@@ -8,13 +8,13 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
 
-// nftChain is one chain of 'nft list ruleset': hook is empty for a chain that only jumps lead to, head is its line
-// with type, hook and policy, and lines are its rules.
+// nftChain is one chain of 'nft list ruleset': head is its line with type, hook and policy, empty for a chain that
+// only jumps lead to, and lines are its rules.
 type nftChain struct {
-	family, table, name, hook string
-	accept                    bool
-	head                      string
-	lines                     []string
+	family, table, name string
+	accept              bool
+	head                string
+	lines               []string
 }
 
 func (c nftChain) key() string   { return c.family + " " + c.table }
@@ -36,9 +36,6 @@ func (c nftChain) significant() bool {
 // setHead reads the line with type, hook and policy.
 func (c *nftChain) setHead(line string) {
 	c.head, c.accept = line, !strings.Contains(line, "policy drop")
-	if i := strings.Index(line, " hook "); i >= 0 {
-		c.hook = strings.Fields(line[i+6:])[0]
-	}
 }
 
 // readNftChains reads the chains of every table. It counts braces outside quotes, so sets and maps whose elements
@@ -122,25 +119,25 @@ func madeWithIptables(text string) bool {
 	return len(nativeInputs(chains)) == 0 && len(iptablesInputs(chains)) > 0
 }
 
-// nativeInputs are the input chains of nftables itself that do something.
+// nativeInputs are the input chains of nftables itself that filter and do something.
 func nativeInputs(chains []nftChain) []nftChain {
 	ipt := iptablesTables(chains)
 	var out []nftChain
 	for _, c := range chains {
-		if c.hook == "input" && !ignoredTable(c.table) && !ipt[c.key()] && c.significant() {
+		if filtersInput(c.head) && !ignoredTable(c.table) && !ipt[c.key()] && c.significant() {
 			out = append(out, c)
 		}
 	}
 	return out
 }
 
-// iptablesInputs are the chains INPUT made with iptables that hold rules other than those of ufw and of the tools
-// that ban addresses.
+// iptablesInputs are the filtering chains INPUT made with iptables that hold rules other than those of ufw and of
+// the tools that ban addresses.
 func iptablesInputs(chains []nftChain) []nftChain {
 	ipt := iptablesTables(chains)
 	var out []nftChain
 	for _, c := range chains {
-		if !ipt[c.key()] || c.name != "INPUT" {
+		if !ipt[c.key()] || c.name != "INPUT" || !filtersInput(c.head) {
 			continue
 		}
 		for _, l := range c.lines {
