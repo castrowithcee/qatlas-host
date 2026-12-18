@@ -94,7 +94,7 @@ func TestRegularBackupSwitchOnChoosesTheTargetAndAsksWithTheTimeOfTheSchedule(t 
 	}
 	send(m, "right", "f2")
 	if screen := flat(m.render()); m.modal == nil || !strings.Contains(screen, "to the target offsite") ||
-		!strings.Contains(screen, "systemctl daemon-reload") || !strings.Contains(screen, "at sun 01:00 UTC") {
+		!strings.Contains(screen, "file-write /etc/systemd/system/qhost-backup.service") || !strings.Contains(screen, "at sun 01:00 UTC") {
 		t.Fatalf("the question lacks the target, the time or the command:\n%s", screen)
 	}
 	send(m, "y")
@@ -283,5 +283,15 @@ func TestRegularBackupBrowseAsksToListTheSnapshot(t *testing.T) {
 	send(m, "y")
 	if args := f.lastArgs(t); args[len(args)-1] != "a1b2c3d4" {
 		t.Fatalf("arguments %q", args)
+	}
+}
+
+func TestRegularBackupPageListsTheScopeAndTheDescriptionOfTheHost(t *testing.T) {
+	m, _ := regularModel(t, i18n.English, wideWidth, 40, regularOn())
+	screen := flat(m.render())
+	for _, want := range []string{"Every backup saves:", "/usr/local", "/var/spool/cron", "authorized_keys", "host.json", "leaves out the files of qhost"} {
+		if !strings.Contains(screen, want) {
+			t.Errorf("the page lacks %q:\n%s", want, screen)
+		}
 	}
 }

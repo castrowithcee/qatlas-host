@@ -14,6 +14,15 @@ func (d *Deployer) CreateServices(ctx context.Context, st stacks.Stack, services
 	return d.Exec.pulling(ctx, st, log, orDefault(d.Exec.UpTimeout, DefaultUpTimeout), "up --no-start", words...)
 }
 
+// CreateStack creates every container of the stack with its networks and volumes, also the external networks of the
+// proxy, as Up does, without starting anything.
+func (d *Deployer) CreateStack(ctx context.Context, st stacks.Stack, log Logger) error {
+	if err := d.Exec.EnsureProxyNetwork(ctx, st, log); err != nil {
+		return err
+	}
+	return d.Exec.pulling(ctx, st, log, orDefault(d.Exec.UpTimeout, DefaultUpTimeout), "up --no-start", "up", "--no-start")
+}
+
 // ExistingVolumes returns those of names the engine has a volume of.
 func (d *Deployer) ExistingVolumes(ctx context.Context, names []string, log Logger) ([]string, error) {
 	have, err := d.Exec.stdoutLines(ctx, log, d.Exec.engineCall("volume", "ls", "--format", "{{.Name}}"), "docker volume ls")

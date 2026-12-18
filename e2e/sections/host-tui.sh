@@ -32,6 +32,8 @@
 # ssh.port-finish there leaves only the new port, and firewall.close closes port 22 in ufw.
 # The assessment of Security > Assessment lists SSH with a password as critical after the question with the exact sudo command,
 # ssh.harden removes the finding, security.accept moves it to the accepted ones with its reason, and the undos bring it back.
+# On the Rocky Linux hosts Host > Updates first names the package source whose list was never loaded; the stand-in for
+# Tailscale and the move of the SSH port are left out there.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -557,6 +559,7 @@ scenario_tui_services() {
 scenario_tui_updates() {
 	tui_log=$work/tui-updates-screens.log
 	: >"$tui_log"
+	case $host_os in rocky*) tui_updates_no_list ;; esac
 	packages_provide_updates || fail 'cannot refresh the local package source'
 
 	step 'the interface without sudo lists the security update and the regular one'
@@ -571,7 +574,7 @@ scenario_tui_updates() {
 	step 'l asks to refresh the package list with the command, and n drops the question'
 	tui_send l
 	tui_wait 'Refresh the list of available packages?' 10
-	tui_has 'apt-get' || fail "the question does not show the command: $(tui_screen)"
+	tui_has "$(package_tool)" || fail "the question does not show the command: $(tui_screen)"
 	tui_send n
 	tui_wait 'qhost-e2e-security' 10
 
@@ -583,8 +586,8 @@ scenario_tui_updates() {
 	tui_send y
 	tui_wait 'Done: Install the' 180
 	tui_send Enter
-	[ "$(docker exec "$host" dpkg-query -W -f '${Version}' qhost-e2e-security)" = 1.1 ] || fail 'qhost-e2e-security was not updated'
-	[ "$(docker exec "$host" dpkg-query -W -f '${Version}' qhost-e2e-regular)" = 1.0 ] || fail 'the security update installed qhost-e2e-regular'
+	[ "$(package_version qhost-e2e-security)" = 1.1 ] || fail 'qhost-e2e-security was not updated'
+	[ "$(package_version qhost-e2e-regular)" = 1.0 ] || fail 'the security update installed qhost-e2e-regular'
 	tui_updates_gone qhost-e2e-security
 	tui_has 'qhost-e2e-regular' || fail "the page lost qhost-e2e-regular: $(tui_screen)"
 
@@ -595,8 +598,8 @@ scenario_tui_updates() {
 	tui_send y
 	tui_wait 'Done: Install all' 180
 	tui_send Enter
-	[ "$(docker exec "$host" dpkg-query -W -f '${Version}' qhost-e2e-regular)" = 1.1 ] || fail 'qhost-e2e-regular was not updated'
-	[ -z "$(docker exec "$host" apt list --upgradable 2>/dev/null | grep '^qhost-e2e')" ] || fail 'a dummy package is still upgradable'
+	[ "$(package_version qhost-e2e-regular)" = 1.1 ] || fail 'qhost-e2e-regular was not updated'
+	[ -z "$(tui_upgradable | grep '^qhost-e2e')" ] || fail 'a dummy package is still upgradable'
 	tui_updates_gone qhost-e2e-regular
 
 	step 'the action log names the administrator behind sudo for both runs'
@@ -613,6 +616,41 @@ scenario_tui_updates() {
 	log 'scenario: the interface without sudo installed the security update and then the rest through sudo, and the action log names the administrator'
 }
 
+# tui_upgradable prints the packages the package manager itself lists as upgradable, one per line.
+tui_upgradable() {
+	case $host_os in
+	rocky*) docker exec "$host" dnf --cacheonly -q repoquery --upgrades --queryformat '%{name}\n' 2>/dev/null ;;
+	*) docker exec "$host" apt list --upgradable 2>/dev/null ;;
+	esac
+}
+
+# tui_updates_no_list proves Host > Updates and qhost host updates on a host of the RHEL family whose package lists were
+# never loaded, as the simulated host has them outside packages_provide_updates: both name the source and the refresh,
+# and neither shows the message of dnf or says that there are no updates. The automatic updates stay on the page.
+tui_updates_no_list() {
+	step 'without a package list Host > Updates and qhost host updates name the source and the refresh'
+	out=$(as_admin 'dnf --cacheonly -q repoquery --upgrades 2>&1') && fail "the host has a package list already: $out"
+	nl_source=$(printf '%s' "$out" | sed -n "s/.*no cache for '\([^']*\)'.*/\1/p")
+	[ -n "$nl_source" ] || fail "dnf does not name the source without a cache: $out"
+	out=$(as_admin 'qhost --output json host updates 2>&1') || fail "qhost host updates without a package list failed: $out"
+	printf '%s' "$out" | jq -e --arg s "$nl_source" '.list_missing == $s and has("updates") == false and (.note | contains("packages.refresh"))' >/dev/null ||
+		fail "qhost host updates does not name the source $nl_source and the refresh: $out"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area host/updates
+	tui_wait "The package list of the source $nl_source is not loaded yet" 30
+	tui_has 'refresh list' || fail "the page does not offer the refresh: $(tui_screen)"
+	tui_has 'Automatic updates' || fail "the page does not show the automatic updates: $(tui_screen)"
+	tui_has 'Cache-only' && fail "the page shows the message of dnf: $(tui_screen)"
+	tui_has 'No updates are available' && fail "the page says that there are no updates: $(tui_screen)"
+	tui_send l
+	tui_wait 'Refresh the list of available packages?' 10
+	tui_send n
+	tui_tmux kill-server >/dev/null 2>&1 || true
+}
+
 # tui_updates_gone waits up to 30 seconds until the package $1 is no longer on the screen of Host > Updates, which
 # reads again after a run.
 tui_updates_gone() {
@@ -625,16 +663,18 @@ tui_updates_gone() {
 }
 
 # scenario_tui_auto_updates sets up the automatic updates on Host > Updates of the interface without sudo. The host
-# has unattended-upgrades installed with its timers off, so the setup installs nothing. systemd must report the days and
+# has unattended-upgrades, on Rocky dnf-automatic, installed with its timers off, so the setup installs nothing. systemd must report the days and
 # the time of the place Updates of the host for the timer of the run; Changes then undoes the setup, which removes
 # the three files of qhost and puts the timers back to off.
 scenario_tui_auto_updates() {
 	tui_log=$work/tui-auto-updates-screens.log
 	: >"$tui_log"
-	au_timer=apt-daily-upgrade.timer
-	au_conf=/etc/apt/apt.conf.d/52qhost-unattended-upgrades
+	case $host_os in
+	rocky*) au_timer=dnf-automatic.timer au_conf=/etc/dnf/qhost-automatic.conf ;;
+	*) au_timer=apt-daily-upgrade.timer au_conf=/etc/apt/apt.conf.d/52qhost-unattended-upgrades ;;
+	esac
 	au_dropin=/etc/systemd/system/$au_timer.d/50-qhost.conf
-	au_service_dropin=/etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.conf
+	au_service_dropin=/etc/systemd/system/${au_timer%.timer}.service.d/50-qhost.conf
 	au_place=$(as_admin 'qhost --output json schedule show 2>&1') || fail "qhost schedule show failed: $au_place"
 	au_start=$(printf '%s' "$au_place" | jq -r '[.. | objects | select(.place? == "host-updates")][0].start')
 	au_days=$(printf '%s' "$au_place" | jq -r '[.. | objects | select(.place? == "host-updates")][0].days')
@@ -1160,13 +1200,26 @@ scenario_free_command_proposal() {
 
 # scenario_tui_reboot_needed proves the hint of a restart the host needs. With /run/reboot-required and a package
 # list in place the Overview names the package and Host > Updates shows it with the button B; B asks with the
-# command and the answer n ends it without a restart. The files are removed at the end, so no later step differs.
+# command and the answer n ends it without a restart. The files are removed at the end, so no later step differs. On
+# Rocky dnf needs-restarting reports the restart, without a package, once linux-firmware is newer than the boot; a dummy
+# package of that name stands in for it.
 scenario_tui_reboot_needed() {
 	tui_log=$work/tui-reboot-needed-screens.log
 	: >"$tui_log"
-	rn_pkg=e2e-demo-kernel
-	docker exec "$host" sh -ec "printf '*** System restart required ***\n' >/run/reboot-required; printf '%s\n' '$rn_pkg' >/run/reboot-required.pkgs" ||
-		fail 'cannot make the restart marker'
+	case $host_os in
+	rocky*)
+		rn_pkg=linux-firmware rn_overview='Host restart' rn_updates='needs a restart'
+		[ -z "$(package_version "$rn_pkg")" ] || fail "the simulated host has $rn_pkg already"
+		docker exec "$host" sh -ec 'd=$(mktemp -d); printf "Name: linux-firmware\nVersion: 1.0\nRelease: 1\nSummary: e2e dummy package\nLicense: MIT\nBuildArch: noarch\n%%description\ne2e dummy package\n%%files\n" >"$d/p.spec"
+			rpmbuild -bb --quiet --define "_topdir $d" "$d/p.spec" >/dev/null 2>&1; rpm -i "$d"/RPMS/noarch/*.rpm; rm -rf "$d"' ||
+			fail 'cannot install the package that needs a restart'
+		;;
+	*)
+		rn_pkg=e2e-demo-kernel rn_overview=$rn_pkg rn_updates="Asked for by: $rn_pkg"
+		docker exec "$host" sh -ec "printf '*** System restart required ***\n' >/run/reboot-required; printf '%s\n' '$rn_pkg' >/run/reboot-required.pkgs" ||
+			fail 'cannot make the restart marker'
+		;;
+	esac
 
 	step 'the Overview names the restart and its package, Host > Updates shows the package and the button'
 	tui_tmux kill-server >/dev/null 2>&1 || true
@@ -1174,9 +1227,9 @@ scenario_tui_reboot_needed() {
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_wait "Host restart" 15
-	tui_has "$rn_pkg" || fail "the Overview does not name $rn_pkg: $(tui_screen)"
+	tui_has "$rn_overview" || fail "the Overview does not show $rn_overview: $(tui_screen)"
 	tui_area host/updates
-	tui_wait "Asked for by: $rn_pkg" 15
+	tui_wait "$rn_updates" 15
 	tui_wait_action 'B restart host' 10
 
 	step 'B asks with the command and n ends it without a restart'
@@ -1191,7 +1244,10 @@ scenario_tui_reboot_needed() {
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 	tui_tmux kill-server >/dev/null 2>&1 || true
-	docker exec "$host" rm -f /run/reboot-required /run/reboot-required.pkgs
+	case $host_os in
+	rocky*) docker exec "$host" rpm -e "$rn_pkg" || fail "cannot remove $rn_pkg" ;;
+	*) docker exec "$host" rm -f /run/reboot-required /run/reboot-required.pkgs ;;
+	esac
 	log "scenario: the interface showed the restart of $rn_pkg on the Overview and on Updates and cancelled the question of B"
 }
 
@@ -1346,6 +1402,12 @@ tn_stop() {
 # takes the panel away again. That
 # the sign-in itself works is proven by the unit tests, since it needs a control server.
 scenario_tui_network() {
+	case $host_os in
+	rocky*)
+		log 'scenario: the stand-in for Tailscale is a package of the Debian host; the section tailscale covers the recipe on this host'
+		return 0
+		;;
+	esac
 	tui_log=$work/tui-network-screens.log
 	: >"$tui_log"
 	tn_state=/var/lib/qhost-e2e/tailscale-state
@@ -1639,7 +1701,8 @@ scenario_ssh_harden() {
 	printf '%s' "$flat" | grep -q '"result":"applied"' || fail "ssh.harden was not applied: $out"
 	printf '%s' "$flat" | grep -q '"revert_at":"20' || fail "ssh.harden reports no deadline: $out"
 	docker exec "$host" grep -qx 'PasswordAuthentication no' /etc/ssh/sshd_config.d/00-qhost-hardening.conf || fail 'the drop-in lacks PasswordAuthentication no'
-	out=$(ssh_methods)
+	# The SSH server of the RHEL family also offers the Kerberos logins of GSSAPI, which need no password of the host.
+	out=$(ssh_methods | tr ',' '\n' | grep -v '^gssapi-' | paste -sd , -)
 	[ "$out" = publickey ] || fail "the server offers $out after the hardening, not only publickey"
 	docker exec "$host" sshd -T | grep -qx 'permitrootlogin no' || fail 'sshd -T does not report permitrootlogin no'
 
@@ -1684,6 +1747,12 @@ ssh_port_undone() {
 # firewall.close closes port 22 in ufw. The scenario drives the host with docker exec, so losing port 22 cuts off no
 # step; it puts SSH back on port 22, closes the new port and turns ufw off again.
 scenario_ssh_port() {
+	case $host_os in
+	rocky*)
+		log 'scenario: the section firewalld covers ssh.port on this host'
+		return 0
+		;;
+	esac
 	sp_dir=/home/$admin/.e2e-ssh-port sp_conf=/etc/ssh/sshd_config.d/00-qhost-port.conf
 	as_admin "rm -rf '$sp_dir' && mkdir '$sp_dir' && ssh-keygen -q -t ed25519 -N '' -C e2e-ssh-port -f '$sp_dir/key' &&
 		mkdir -p ~/.ssh && cat '$sp_dir/key.pub' >>~/.ssh/authorized_keys" || fail 'cannot make the login key'

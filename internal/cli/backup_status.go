@@ -27,7 +27,8 @@ func newBackupReadCommands(program *cobracli.Program, state *notRunning) []*cobr
 		Short: "Show whether the regular backup is on, its target, schedule and the result of its last run (reads only)",
 		Long: "status asks the host service for the regular backup and changes nothing. It shows whether the backup is switched\n" +
 			"on, its target and the tool of the target (from " + backuptarget.FilePath + "), the time and weekdays of the\n" +
-			"backup place of the schedule and, from the result the last run left in " + backuprun.ResultPath + ", when it ended, how long it took, how much it read, how much of that was new\n" +
+			"backup place of the schedule, the scope every backup saves (scope, besides the description of the host and the list\n" +
+			"of the packages; 'qhost backup settings' adds paths) and, from the result the last run left in " + backuprun.ResultPath + ", when it ended, how long it took, how much it read, how much of that was new\n" +
 			"data and, for a run that failed, the step that failed and the end of its error text. last_dumps_failed names the\n" +
 			"databases whose dump failed before the run ('qhost backup dumps'); the run saved their files as they are. notice says what the\n" +
 			"Overview warns about while the backup is on: missing (no usable result yet), failed (the last run did not end\n" +
@@ -120,6 +121,7 @@ func backupTargetTool(name string) string {
 func backupStatusFields(res control.HostBackupResult, tool, place string) []output.Field {
 	fields := []output.Field{{Name: "enabled", Value: res.Enabled}, {Name: "target", Value: res.Target}, {Name: "tool", Value: tool},
 		{Name: "schedule", Value: place},
+		{Name: "scope", Value: strings.Join(backuprun.DefaultInclude, ", ")},
 		{Name: "notice", Value: res.Notice}}
 	last := res.Last
 	if last == nil {

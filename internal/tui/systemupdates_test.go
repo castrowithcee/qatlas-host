@@ -73,6 +73,44 @@ func TestUpdatesShowAFailedRead(t *testing.T) {
 	}
 }
 
+// noListOverview is what a fresh host of the RHEL family answers before its package lists were ever loaded.
+func noListOverview() (pkgmgr.Overview, error) {
+	return pkgmgr.Overview{Supported: true, Backend: "dnf", Updates: []pkgmgr.Update{}}, &pkgmgr.NoListError{Source: "demo-baseos"}
+}
+
+func TestUpdatesNameTheSourceWithoutAListAndOfferTheRefresh(t *testing.T) {
+	m, _ := systemModel(t, i18n.English, wideWidth, 40)
+	ov, err := noListOverview()
+	toUpdatesPage(t, m, ov, err)
+	screen := m.render()
+	for _, want := range []string{"demo-baseos is not loaded yet", "refresh list", "Automatic updates"} {
+		if !strings.Contains(screen, want) {
+			t.Errorf("the updates page lacks %q:\n%s", want, screen)
+		}
+	}
+	for _, never := range []string{"No updates are available", "cannot be read", "install all"} {
+		if strings.Contains(screen, never) {
+			t.Errorf("the updates page shows %q:\n%s", never, screen)
+		}
+	}
+	send(m, "I")
+	if strings.Contains(m.render(), "as listed below?") {
+		t.Errorf("an install was offered without a package list:\n%s", m.render())
+	}
+	m.updatesSrc = func(context.Context) (pkgmgr.Overview, error) { return demoUpdates(), nil }
+	send(m, "R")
+	if screen := m.render(); strings.Contains(screen, "demo-baseos") || !strings.Contains(screen, "libdemo1") {
+		t.Errorf("the page keeps the missing list after a read that worked:\n%s", screen)
+	}
+}
+
+func TestGoldenSystemUpdatesWithoutAList(t *testing.T) {
+	goldenSystem(t, "system.updates.nolist", func(t *testing.T, m *Model) {
+		ov, err := noListOverview()
+		toUpdatesPage(t, m, ov, err)
+	})
+}
+
 func TestGoldenSystemUpdates(t *testing.T) {
 	goldenSystem(t, "system.updates", func(t *testing.T, m *Model) { toUpdatesPage(t, m, demoUpdates(), nil) })
 }

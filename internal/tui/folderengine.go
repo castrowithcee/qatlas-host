@@ -88,11 +88,12 @@ func otherEngines(flow *addFlow) []string {
 // engineLines are the engine the folder is taken over into, and the warning when containers of the folder run
 // in another engine. The warning does not block anything.
 func (m *Model) engineLines(flow *addFlow, width int) []string {
+	lines := m.stoppedLines(flow, width)
 	if flow.engine == "" {
-		return nil
+		return lines
 	}
 	t := m.text
-	lines := m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textDetailEngine, flow.engine), width)
+	lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textDetailEngine, flow.engine), width)...)
 	if other := otherEngines(flow); len(other) > 0 {
 		lines = append(lines, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textEngineDiffers, strings.Join(other, ", "), flow.engine, flow.engine), width)...)
 	}

@@ -88,6 +88,10 @@ func (m *Model) fsTakeFile() tea.Cmd {
 func (m *Model) fsFileInput(password []byte) firstsetup.FileInput {
 	s := &m.sec.setup
 	in := firstsetup.FileInput{Password: password, OpenPorts: s.ports, NoPortList: s.noPortList, KnownAreas: hostareas.Known}
+	in.Refusal = func(id string, args []string) string {
+		_, refusal := m.planHost(hostAsk{id: id, args: args})
+		return refusal
+	}
 	if s.src.SuggestPort != nil {
 		in.SuggestPort = s.src.SuggestPort()
 	}

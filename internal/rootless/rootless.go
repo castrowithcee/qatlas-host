@@ -332,6 +332,15 @@ func query(ctx context.Context, path string, uid uint32, dial Dialer, timeout ti
 	}
 }
 
+// SetUp returns the users of the user database at passwd that have a rootless Docker engine set up, running or not.
+func SetUp(passwd string) ([]User, error) {
+	users, err := ReadUsers(passwd)
+	if err != nil {
+		return nil, err
+	}
+	return slices.DeleteFunc(users, func(u User) bool { return !setUp(u) }), nil
+}
+
 // setUp reports whether the user has a user unit docker.service, the mark of a rootless Docker setup.
 func setUp(u User) bool {
 	if u.Home == "" || !filepath.IsAbs(u.Home) {

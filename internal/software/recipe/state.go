@@ -3,8 +3,11 @@ package recipe
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io/fs"
 	"maps"
+	"os"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 )
@@ -49,6 +52,18 @@ type State struct {
 
 // NewState is an empty state.
 func NewState() State { return State{Format: StateFormat, Recipes: map[string]Entry{}} }
+
+// ReadState reads the state file of the host; a host without one has an empty state.
+func ReadState() (State, error) {
+	data, err := os.ReadFile(StatePath)
+	if errors.Is(err, fs.ErrNotExist) {
+		return NewState(), nil
+	}
+	if err != nil {
+		return State{}, err
+	}
+	return ParseState(data)
+}
 
 // ParseState reads the state file. An empty file counts as no state; another format number, an unknown field
 // or a bad entry is refused and the file is never read in part.

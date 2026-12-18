@@ -8,7 +8,6 @@ import (
 	"io/fs"
 	"os"
 	"slices"
-	"strconv"
 	"strings"
 	"time"
 
@@ -52,12 +51,16 @@ var (
 
 // sshPortState is the journaled state: the ports before the change and both drop-ins before it.
 type sshPortState struct {
-	Port   int        `json:"port"`
-	Ports  []int      `json:"ports"`
-	Socket bool       `json:"socket"`
-	NewDir bool       `json:"new_dir,omitempty"`
-	Config fileState  `json:"config"`
-	Unit   *fileState `json:"unit,omitempty"`
+	Port   int   `json:"port"`
+	Ports  []int `json:"ports"`
+	Socket bool  `json:"socket"`
+	// Service is the unit of SSH, sshd on the RHEL family; empty is ssh. Label says the change gave the port the SELinux
+	// type of SSH.
+	Service string     `json:"service,omitempty"`
+	Label   bool       `json:"selinux_label,omitempty"`
+	NewDir  bool       `json:"new_dir,omitempty"`
+	Config  fileState  `json:"config"`
+	Unit    *fileState `json:"unit,omitempty"`
 }
 
 // sshPortChange is one run of a port action: Capture fills in what the host is, Resolve turns it into commands.
@@ -70,6 +73,8 @@ type sshPortChange struct {
 	hosts        []string
 	want         []int
 	config, unit []byte
+	// label are the steps that give the port the SELinux type of SSH, none where SELinux does not run.
+	label []Command
 }
 
 func (h SSHHost) planPort(finish bool) func([]string, []byte) (Plan, error) {
@@ -85,7 +90,10 @@ func (h SSHHost) planPort(finish bool) func([]string, []byte) (Plan, error) {
 		if err != nil {
 			return Plan{}, err
 		}
-		c := &sshPortChange{h: h, finish: finish, st: sshPortState{Port: port}}
+		c := &sshPortChange{h: h, finish: finish, st: sshPortState{Port: port, Service: h.previewService()}}
+		if !finish && h.selinuxActive() {
+			c.label = h.labelCommands(port)
+		}
 		plan := Plan{
 			Sentence:     c.sentence(),
 			Commands:     c.preview(),
@@ -106,10 +114,16 @@ func (c *sshPortChange) sentence() string {
 	p := c.st.Port
 	files := fmt.Sprintf("qhost writes %s, and on a host where ssh.socket starts SSH (Ubuntu 22.10 and later) also %s, "+
 		"checks the configuration with sshd -t and reloads ssh or restarts ssh.socket. Sessions that are open stay open.", SSHPortDropIn, SSHSocketDropIn)
+	if c.st.Service == "sshd" {
+		files = fmt.Sprintf("qhost writes %s, checks the configuration with sshd -t and reloads sshd. Sessions that are open stay open.", SSHPortDropIn)
+	}
 	if c.finish {
 		return fmt.Sprintf("Let the SSH server listen on port %d only and drop the old port, the second step of moving SSH to port %d. "+
 			"%s It runs only from a login that came in on port %d, once the change of ssh.port is confirmed. Then close the old port "+
 			"in the firewall: with firewall.close where ufw or firewalld leads it, by hand in any other firewall and at the provider.", p, p, files, p)
+	}
+	if len(c.label) > 0 {
+		files = labelSentence(p) + files
 	}
 	return fmt.Sprintf("Let the SSH server listen on port %d next to its current port, the first step of moving SSH to port %d. %s "+
 		"Where ufw or firewalld leads the firewall, port %d must be open in it first (firewall.open %d tcp); another firewall is not changed by qhost. %s "+
@@ -128,38 +142,41 @@ func (c *sshPortChange) commands() []Command {
 		return Command{Argv: []string{stepFileWrite, c.h.Root + path}, Builtin: true, Secret: in, SecretLabel: contentLabel}
 	}
 	preview := c.config == nil
-	cmds := []Command{write(SSHPortDropIn, c.config, preview)}
+	cmds := append(slices.Clone(c.label), write(SSHPortDropIn, c.config, preview))
 	if c.st.Socket {
 		if c.st.NewDir {
 			cmds = append(cmds, Command{Argv: []string{stepFolderCreate, c.h.Root + sshSocketDir}, Builtin: true})
 		}
 		cmds = append(cmds, write(SSHSocketDropIn, c.unit, preview))
 	}
-	return append(append(cmds, Command{Argv: []string{"sshd", "-t"}}), reloadSSH(c.st.Socket)...)
+	return append(append(cmds, Command{Argv: []string{"sshd", "-t"}}), reloadSSH(c.st.Socket, c.st.Service)...)
 }
 
 // preview names every step either kind of host runs.
 func (c *sshPortChange) preview() []Command {
+	if c.st.Service == "sshd" {
+		return c.commands()
+	}
 	both := *c
 	both.st.Socket, both.st.NewDir = true, true
-	return append(both.commands(), reloadSSH(false)...)
+	return append(both.commands(), reloadSSH(false, "")...)
 }
 
 // reloadSSH makes SSH read its configuration again. A socket learns new addresses only when it is started anew;
 // restarting it ends the listening ssh.service, which the next connection starts again, and keeps open sessions.
-func reloadSSH(socket bool) []Command {
+func reloadSSH(socket bool, service string) []Command {
 	if socket {
 		return []Command{{Argv: []string{"systemctl", "daemon-reload"}}, {Argv: []string{"systemctl", "restart", "ssh.socket"}}}
 	}
-	return []Command{{Argv: []string{"systemctl", "reload", "ssh"}}}
+	return []Command{{Argv: []string{"systemctl", "reload", sshState{Unit: service}.unit()}}}
 }
 
 func (c *sshPortChange) capture(ctx context.Context) (json.RawMessage, error) {
 	h := c.h
-	if err := h.refusePortUnsafe(ctx); err != nil {
+	if err := h.refusePortUnsafe(); err != nil {
 		return nil, err
 	}
-	socket, err := h.socketMode(ctx)
+	socket, service, err := h.socketMode(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -172,7 +189,7 @@ func (c *sshPortChange) capture(ctx context.Context) (json.RawMessage, error) {
 			return nil, err
 		}
 	}
-	c.st.Ports, c.st.Socket = ports, socket
+	c.st.Ports, c.st.Socket, c.st.Service = ports, socket, service
 	if c.finish {
 		err = c.finishTarget(ctx)
 	} else {
@@ -200,7 +217,7 @@ func (c *sshPortChange) startTarget(ctx context.Context) error {
 	}
 	c.want = []int{ports[0], p}
 	slices.Sort(c.want)
-	return nil
+	return c.captureLabel(ctx)
 }
 
 func (c *sshPortChange) finishTarget(ctx context.Context) error {
@@ -270,7 +287,7 @@ func (c *sshPortChange) captureFiles() (json.RawMessage, error) {
 	return json.Marshal(c.st)
 }
 
-func (c *sshPortChange) seal(context.Context) (json.RawMessage, error) {
+func (c *sshPortChange) seal(ctx context.Context) (json.RawMessage, error) {
 	after, err := resultOf(c.st.Config.Path)
 	if err != nil {
 		return nil, err
@@ -283,6 +300,7 @@ func (c *sshPortChange) seal(context.Context) (json.RawMessage, error) {
 		}
 		c.st.Unit.After = &after
 	}
+	c.sealLabel(ctx)
 	return json.Marshal(c.st)
 }
 
@@ -311,50 +329,4 @@ func (c *sshPortChange) check(ctx context.Context) error {
 		return fmt.Errorf("ssh.socket listens on the ports %v after the change, not %v", got, c.want)
 	}
 	return nil
-}
-
-func (h SSHHost) inversePort(prev json.RawMessage) (Plan, error) {
-	var st sshPortState
-	if err := decodeState(prev, &st); err != nil {
-		return Plan{}, err
-	}
-	bad := errors.New("the recorded state of the SSH port is not usable")
-	files := []fileState{st.Config}
-	paths := []string{h.Root + SSHPortDropIn}
-	if st.Socket != (st.Unit != nil) || len(st.Ports) == 0 {
-		return Plan{}, bad
-	}
-	if st.Unit != nil {
-		files, paths = append(files, *st.Unit), append(paths, h.Root+SSHSocketDropIn)
-	}
-	var cmds []Command
-	for i, f := range files {
-		if checkFileState(f) != nil || f.Path != paths[i] {
-			return Plan{}, bad
-		}
-		if !f.Existed && f.After != nil && !f.After.Exists {
-			continue // the change never wrote it
-		}
-		input, err := json.Marshal(f)
-		if err != nil {
-			return Plan{}, err
-		}
-		label := previousContentLabel
-		if !f.Existed {
-			label = recordedStateLabel
-		}
-		cmds = append(cmds, Command{Argv: []string{stepFileRestore, f.Path}, Builtin: true, Secret: input, SecretLabel: label})
-	}
-	cmds = append(cmds, reloadSSH(st.Socket)...)
-	if st.NewDir {
-		cmds = append(cmds, Command{Argv: []string{stepFolderRemove, h.Root + sshSocketDir}, Builtin: true})
-	}
-	ports := make([]string, len(st.Ports))
-	for i, p := range st.Ports {
-		ports[i] = strconv.Itoa(p)
-	}
-	sentence := fmt.Sprintf("Take the change of the SSH port back: put %s and, where ssh.socket starts SSH, %s back as they were "+
-		"and reload ssh, so that SSH listens on port %s again. Sessions that are open stay open.", SSHPortDropIn, SSHSocketDropIn,
-		strings.Join(ports, " and "))
-	return Plan{Sentence: sentence, Commands: cmds}, nil
 }

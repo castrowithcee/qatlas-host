@@ -41,7 +41,7 @@ updates:
 
 # Recipes to install, by name.
 # recipes:
-#   - example-recipe
+#   - docker
 
 # Purpose areas to show: only "deploy" exists today.
 # areas:

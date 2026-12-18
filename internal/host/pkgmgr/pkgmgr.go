@@ -7,6 +7,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
@@ -133,15 +134,25 @@ func BackendName(env Env) string {
 	return ""
 }
 
-// Read returns the overview of the host. A host without a backend yields Supported false and no error.
+// NoListError says that the package manager has no package list yet for one of its sources, as on a fresh server.
+// Which updates are open is unknown until OpRefresh loads it. A package manager names the first such source only.
+type NoListError struct{ Source string }
+
+func (e *NoListError) Error() string {
+	return "the package list of the source " + e.Source + " is not loaded yet; refresh the list of packages"
+}
+
+// Read returns the overview of the host. A host without a backend yields Supported false and no error. With a
+// NoListError the overview holds everything but the updates.
 func Read(ctx context.Context, env Env) (Overview, error) {
 	be := Detect(env)
 	if be == nil {
 		return Overview{Updates: []Update{}}, nil
 	}
-	ups, err := be.Updates(ctx, env)
-	if err != nil {
-		return Overview{}, err
+	ups, listErr := be.Updates(ctx, env)
+	var noList *NoListError
+	if listErr != nil && !errors.As(listErr, &noList) {
+		return Overview{}, listErr
 	}
 	reboot, err := be.Reboot(env)
 	if err != nil {
@@ -152,7 +163,7 @@ func Read(ctx context.Context, env Env) (Overview, error) {
 	if !o.ListUpdated.IsZero() {
 		o.ListAge = max(0, env.Now().Sub(o.ListUpdated))
 	}
-	return o, nil
+	return o, listErr
 }
 
 // SortUpdates puts security updates first and held packages last, each group ordered by package name.

@@ -6,6 +6,8 @@ import (
 
 	"go.yaml.in/yaml/v3"
 	"golang.org/x/crypto/ssh"
+
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 const (
@@ -154,8 +156,18 @@ type recipesBlock struct{}
 
 func (recipesBlock) Name() string { return "recipes" }
 
-func (recipesBlock) Validate(n *yaml.Node, _ Options) []string {
-	return validateNames(n, "recipes", recipeName.MatchString)
+func (recipesBlock) Validate(n *yaml.Node, o Options) []string {
+	items, probs := list(n, "recipes", maxListed)
+	known := recipes.Default()
+	for i, it := range items {
+		key := fmt.Sprintf("recipes[%d]", i)
+		if p := stringField(it, key, 64, recipeName.MatchString); p != nil {
+			probs = append(probs, p...)
+		} else if _, ok := known.Get(it.Value); !ok && o.KnownRecipes {
+			probs = append(probs, key+": "+known.Unknown(it.Value).Error())
+		}
+	}
+	return probs
 }
 
 type areasBlock struct{}

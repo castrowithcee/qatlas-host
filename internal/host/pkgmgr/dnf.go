@@ -36,12 +36,24 @@ func (dnf) PackageName() *regexp.Regexp { return rpmPackageName }
 // nothing needs root (a normal user reads the system cache with --cacheonly).
 var dnfRead = []string{"--cacheonly", "-q"}
 
+// noListRe reads the source from the message dnf ends a --cacheonly read with when that source was never refreshed:
+// dnf4 quotes its id with ', dnf5 with ".
+var noListRe = regexp.MustCompile(`Cache-only enabled but no cache for (?:repository )?['"]([A-Za-z0-9._:-]+)['"]`)
+
+// dnfReadError turns the failure of a read without a cache into a NoListError.
+func dnfReadError(err error) error {
+	if m := noListRe.FindStringSubmatch(err.Error()); m != nil {
+		return &NoListError{Source: m[1]}
+	}
+	return err
+}
+
 // Updates lists the upgrades in the cache and marks the ones that an advisory of type security names. dnf has
 // no kept-back state that is readable, so no update is held.
 func (dnf) Updates(ctx context.Context, env Env) ([]Update, error) {
 	out, err := env.Run(ctx, "dnf", append(slices.Clone(dnfRead), "repoquery", "--upgrades", "--queryformat", `%{name} %{evr} %{arch}\n`)...)
 	if err != nil {
-		return nil, err
+		return nil, dnfReadError(err)
 	}
 	ups := parseDnfUpgrades(string(out))
 	if len(ups) == 0 {
@@ -49,7 +61,7 @@ func (dnf) Updates(ctx context.Context, env Env) ([]Update, error) {
 	}
 	adv, err := env.Run(ctx, "dnf", append(slices.Clone(dnfRead), "updateinfo", "list", "--security")...)
 	if err != nil {
-		return nil, err
+		return nil, dnfReadError(err)
 	}
 	sec := parseDnfSecurity(string(adv))
 	have, err := rpmInstalled(ctx, env)

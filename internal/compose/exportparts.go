@@ -15,7 +15,8 @@ import (
 type StackVolume struct {
 	Key, Name string
 	External  bool
-	// Exists says Docker has the volume; Driver, Mountpoint and Options are set only then.
+	// Exists says Docker has the volume; Mountpoint is set only then. Without it Driver and Options are what the compose
+	// files ask for, an empty Driver for the default.
 	Exists             bool
 	Driver, Mountpoint string
 	// Options says the volume has driver options, so its data may lie elsewhere than in its folder.
@@ -38,8 +39,10 @@ func (e SizeEngine) StackVolumes(ctx context.Context, st stacks.Stack) ([]StackV
 	}
 	var cfg struct {
 		Volumes map[string]struct {
-			Name     string `json:"name"`
-			External bool   `json:"external"`
+			Name     string            `json:"name"`
+			External bool              `json:"external"`
+			Driver   string            `json:"driver"`
+			Options  map[string]string `json:"driver_opts"`
 		} `json:"volumes"`
 	}
 	if err := json.Unmarshal(raw, &cfg); err != nil {
@@ -64,7 +67,8 @@ func (e SizeEngine) StackVolumes(ctx context.Context, st stacks.Stack) ([]StackV
 		if v.Name == "" {
 			return nil, fmt.Errorf("docker compose config: volume %q has no resolved name", key)
 		}
-		vols = append(vols, StackVolume{Key: key, Name: v.Name, External: v.External, Exists: exists[v.Name]})
+		vols = append(vols, StackVolume{Key: key, Name: v.Name, External: v.External, Exists: exists[v.Name],
+			Driver: v.Driver, Options: len(v.Options) > 0})
 		keys[key] = true
 		delete(others, v.Name)
 	}

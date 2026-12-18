@@ -104,10 +104,10 @@ func newRouteAddCommand(program *cobracli.Program, secrets *redact.Redactor) *co
 			"does. That, and the proxy's join, take effect at the next rollout of the stack ('qhost stack deploy <stack>') and of the\n" +
 			"proxy. A stack whose compose files join that network themselves is refused with what to add. The proxy reaches the\n" +
 			"service as <service>.<stack>.qhost, so equal service names in two stacks stay apart. A target on the host is reached on\n" +
-			"the gateway of the proxy network (10.213.42.1): qhost opens the port in ufw for that network only, with the reason\n" +
-			"\"reverse proxy route to <domain>\", and refuses when ufw is not on or the host uses that range already. It first shows the sentence and the\n" +
-			"exact commands on standard error; without --confirm it stops there with exit code 2. 'qhost host undo' takes the\n" +
-			"change back.\n\n" + routeNote,
+			"the gateway of the proxy network (10.213.42.1): qhost opens the port in ufw or firewalld for that network only, with\n" +
+			"the reason \"reverse proxy route to <domain>\", and refuses when neither is on or the host uses that range already. It\n" +
+			"first shows the sentence and the exact commands on standard error; without --confirm it stops there with exit code 2.\n" +
+			"'qhost host undo' takes the change back.\n\n" + routeNote,
 		Args:    cobra.MinimumNArgs(3),
 		Example: "  sudo qhost route add app.example.org stack shop web 8080 --confirm\n  sudo qhost route add admin.example.org host 9000 --confirm",
 		RunE: func(c *cobra.Command, args []string) error {
@@ -131,7 +131,7 @@ func newRouteRemoveCommand(program *cobracli.Program, secrets *redact.Redactor) 
 		Short: "Remove the route of a domain (needs root)",
 		Long: "remove runs the action route.remove of 'qhost host apply' as root: it removes the route from the list and the file for\n" +
 			"proxy that qhost wrote for it, and lets the deploy service commit both. When it was the last route to a port on the\n" +
-			"host, the ufw rule for the proxy network is deleted. When it was the last route to a stack, the\n" +
+			"host, the firewall rule for the proxy network is deleted. When it was the last route to a stack, the\n" +
 			"proxy leaves the network of that stack at its next rollout. The app and its network stay. It first shows the sentence\n" +
 			"and the exact commands on standard error; without --confirm it stops there with exit code 2. 'qhost host undo' takes\n" +
 			"the change back.\n\n" + routeNote,

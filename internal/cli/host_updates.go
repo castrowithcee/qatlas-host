@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -12,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
 )
@@ -46,16 +48,25 @@ func newHostUpdatesCommand(program *cobracli.Program) *cobra.Command {
 
 func updatesResult(ctx context.Context, f output.Format) (output.Object, error) {
 	o, err := pkgmgr.Read(ctx, updatesEnv())
-	if err != nil {
+	var noList *pkgmgr.NoListError
+	if err != nil && !errors.As(err, &noList) {
 		return output.Object{}, hostError("host updates", err)
 	}
-	note := ""
+	note, missing := "", ""
 	if !o.Supported {
 		note = "Updates are not supported on this system yet."
 	}
 	listUpdated, updates := any(nil), any(o.Updates)
 	if f != output.FormatJSON {
 		listUpdated, updates = "unknown", updatesText(o.Updates)
+	}
+	if noList != nil {
+		missing = noList.Source
+		note = "The package list of the source " + missing + " is not loaded yet, so the updates are unknown. Load it with 'sudo qhost host apply " +
+			hostchange.ActionPackagesRefresh + " --confirm'."
+		if updates = nil; f != output.FormatJSON {
+			updates = "unknown"
+		}
 	}
 	if !o.ListUpdated.IsZero() {
 		listUpdated = o.ListUpdated.UTC().Format(time.RFC3339)
@@ -69,6 +80,7 @@ func updatesResult(ctx context.Context, f output.Format) (output.Object, error) 
 		{Name: "backend", Value: o.Backend},
 		{Name: "list_updated", Value: listUpdated},
 		{Name: "list_age_seconds", Value: int64(o.ListAge.Seconds())},
+		{Name: "list_missing", Value: missing},
 		{Name: "reboot_required", Value: o.Reboot.Required},
 		{Name: "reboot_reason", Value: o.Reboot.Reason},
 		{Name: "reboot_packages", Value: listValue(f, o.Reboot.Packages)},

@@ -177,7 +177,7 @@ func (x *stackExport) sourceParts(ctx context.Context, name string, res *control
 	if rules == nil {
 		return st, nil
 	}
-	dirs, err := x.d.restoreFolders(st, rules.Paths)
+	dirs, err := x.d.restoreFolders(st, rules.Paths, false)
 	for _, dir := range dirs {
 		if rel, rerr := filepath.Rel(filepath.Join(res.Source, res.Folder), dir); rerr == nil {
 			res.Folders = append(res.Folders, rel)

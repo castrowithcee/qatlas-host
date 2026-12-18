@@ -77,6 +77,9 @@ func (h folderHost) dropEntry(ctx context.Context, dir string) error {
 	if !hasEntry(string(data), dir) {
 		return nil
 	}
+	if err := h.waitNoRun(ctx, io.Discard); err != nil {
+		return err
+	}
 	var kept strings.Builder
 	for line := range strings.Lines(string(data)) {
 		if strings.TrimSpace(line) != folderEntry(dir) {

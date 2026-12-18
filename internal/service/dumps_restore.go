@@ -48,20 +48,42 @@ func (d *dumpService) handleParts(ctx context.Context, raw json.RawMessage) (any
 		return nil, err
 	}
 	res := control.RestoreParts{Stack: st.Name, Folders: []string{}, Volumes: []control.RestoreVolume{}, Dumps: []control.RestoreDump{}}
-	if rules := stacks.ManualBackup(st).Rules; rules != nil {
-		if res.Folders, err = d.restoreFolders(st, rules.Paths); err != nil {
+	all, err := d.c.docker.List(ctx)
+	if err != nil {
+		return nil, d.c.dockerAnswer(err)
+	}
+	state, _, err := d.c.eng.Stack(st.Name)
+	if err != nil {
+		return nil, d.restoreFailed(st.Name, "the state of the stack cannot be read", err)
+	}
+	bare := !slices.ContainsFunc(all, func(ct docker.Container) bool { return ct.Labels[projectLabel] == st.Name })
+	res.First = state.NeverDeployed()
+	if rules := restoreRules(st, bare); rules != nil {
+		if res.Folders, err = d.restoreFolders(st, rules.Paths, bare); err != nil {
 			return nil, err
 		}
 		if res.Volumes, err = d.restoreVolumes(ctx, st, rules.Volumes); err != nil {
 			return nil, err
 		}
 	}
-	all, err := d.c.docker.List(ctx)
-	if err != nil {
-		return nil, d.c.dockerAnswer(err)
+	res.Create = bare || slices.ContainsFunc(res.Volumes, func(v control.RestoreVolume) bool { return v.Missing })
+	planned := all
+	if bare {
+		if planned, err = d.plannedContainers(ctx, st); err != nil {
+			return nil, err
+		}
 	}
-	var kinds []string
-	for _, ct := range all {
+	kinds := d.restoreDumps(st, planned, &res)
+	res.AnonymousVolumes = d.anonymousVolumes(ctx, st.Name, all)
+	if res.Way = stackWay(st, kinds); res.Way != control.DumpWayDump {
+		res.Dumps = []control.RestoreDump{}
+	}
+	return res, fitAnswer(res, "the parts of the stack are too many for one answer")
+}
+
+// restoreDumps adds the dumps of the databases among the containers to res and returns their kinds.
+func (d *dumpService) restoreDumps(st stacks.Stack, containers []docker.Container, res *control.RestoreParts) (kinds []string) {
+	for _, ct := range containers {
 		service, kind := ct.Labels[serviceLabel], dbdump.Detect(ct.Image)
 		if !d.ownDatabase(st.Name, ct) || slices.ContainsFunc(res.Dumps, func(r control.RestoreDump) bool { return r.Service == service }) {
 			continue
@@ -72,11 +94,7 @@ func (d *dumpService) handleParts(ctx context.Context, raw json.RawMessage) (any
 		}
 	}
 	slices.SortFunc(res.Dumps, func(a, b control.RestoreDump) int { return strings.Compare(a.Service, b.Service) })
-	res.AnonymousVolumes = d.anonymousVolumes(ctx, st.Name, all)
-	if res.Way = stackWay(st, kinds); res.Way != control.DumpWayDump {
-		res.Dumps = []control.RestoreDump{}
-	}
-	return res, fitAnswer(res, "the parts of the stack are too many for one answer")
+	return kinds
 }
 
 // anonymousVolume is the name Docker gives a volume a container makes without a name.
@@ -107,8 +125,9 @@ func (d *dumpService) restoreFailed(stack, what string, err error) error {
 	return control.NewError(control.CodeBackupFailed, what+": "+printable(d.c.freeText(control.ContainerKindOwn, stack)(err.Error())))
 }
 
-// restoreFolders are the data folders of paths that exist, below the folder of the stack and never through a link.
-func (d *dumpService) restoreFolders(st stacks.Stack, paths []string) ([]string, error) {
+// restoreFolders are the data folders of paths below the folder of the stack, never through a link: those that exist, and
+// with missing also the others, which the restore makes.
+func (d *dumpService) restoreFolders(st stacks.Stack, paths []string, missing bool) ([]string, error) {
 	abs, err := filepath.Abs(st.Dir)
 	if err != nil {
 		return nil, d.restoreFailed(st.Name, "the folder of the stack cannot be read", err)
@@ -119,14 +138,15 @@ func (d *dumpService) restoreFolders(st stacks.Stack, paths []string) ([]string,
 		if err != nil {
 			return nil, d.restoreFailed(st.Name, "the data folder "+printable(rel)+" cannot be used", err)
 		}
-		if exists {
+		if exists || missing {
 			out = append(out, dir)
 		}
 	}
 	return out, nil
 }
 
-// restoreVolumes are the Docker volumes of the volume keys with their folders on the host; each must exist.
+// restoreVolumes are the Docker volumes of the volume keys with their folders on the host; one that does not exist yet is
+// missing when the stack makes it itself as a plain local volume.
 func (d *dumpService) restoreVolumes(ctx context.Context, st stacks.Stack, keys []string) ([]control.RestoreVolume, error) {
 	out := []control.RestoreVolume{}
 	if len(keys) == 0 {
@@ -143,19 +163,27 @@ func (d *dumpService) restoreVolumes(ctx context.Context, st stacks.Stack, keys 
 		}
 		mount, err := d.volumes.VolumeMountpoint(ctx, name)
 		if err != nil {
-			return nil, d.restoreFailed(st.Name, "the Docker volume "+printable(name)+" does not exist or cannot be inspected; deploy the stack first", err)
+			if err := d.creatable(ctx, st, key, err); err != nil {
+				return nil, err
+			}
+			out = append(out, control.RestoreVolume{Name: name, Missing: true})
+			continue
 		}
 		out = append(out, control.RestoreVolume{Name: name, Mountpoint: mount})
 	}
 	return out, nil
 }
 
+// ownContainer reports whether ct is a container of the own stack.
+func (d *dumpService) ownContainer(stack string, ct docker.Container) bool {
+	class, _ := classify(ct.Labels[projectLabel], ct.Labels["com.docker.compose.project.working_dir"], d.c.stackDirs())
+	return class == control.ContainerKindOwn && ct.Labels[projectLabel] == stack
+}
+
 // ownDatabase reports whether ct is a database container of the own stack, of a kind qhost loads, whose service
 // can name the file of its dump.
 func (d *dumpService) ownDatabase(stack string, ct docker.Container) bool {
-	class, _ := classify(ct.Labels[projectLabel], ct.Labels["com.docker.compose.project.working_dir"], d.c.stackDirs())
-	return class == control.ContainerKindOwn && ct.Labels[projectLabel] == stack &&
-		dbdump.Detect(ct.Image) != "" && dbdump.ValidService(ct.Labels[serviceLabel])
+	return d.ownContainer(stack, ct) && dbdump.Detect(ct.Image) != "" && dbdump.ValidService(ct.Labels[serviceLabel])
 }
 
 // handleLoad answers backup.dump.load under the run slot of the stack, so no run starts the stack meanwhile.

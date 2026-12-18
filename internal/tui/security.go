@@ -125,7 +125,7 @@ func (m *Model) readSSH() tea.Cmd {
 			Ports    []string `json:"ports"`
 			Changed  bool     `json:"port_changed"`
 			Suggest  int      `json:"suggested_port"`
-			UFWLeads bool     `json:"ufw_leads"`
+			Leads    string   `json:"firewall_leads"`
 			Login    int      `json:"login_port"`
 			TrialID  string   `json:"port_trial_id"`
 			Trial    int      `json:"port_trial"`
@@ -139,7 +139,7 @@ func (m *Model) readSSH() tea.Cmd {
 		}
 		s.eff = hostadmin.SSHEffective{PasswordAuthentication: v.Password, KbdInteractiveAuthentication: v.Kbd,
 			PermitRootLogin: v.Root, PubkeyAuthentication: v.Pubkey}
-		s.port = sshPortState{changed: v.Changed, suggested: v.Suggest, ufwLeads: v.UFWLeads, loginPort: v.Login, trialID: v.TrialID, trial: v.Trial,
+		s.port = sshPortState{changed: v.Changed, suggested: v.Suggest, fwLeads: v.Leads != "", loginPort: v.Login, trialID: v.TrialID, trial: v.Trial,
 			external: v.External, network: v.Network, closeID: v.CloseID}
 		for _, p := range v.Ports {
 			if n, err := strconv.Atoi(p); err == nil {

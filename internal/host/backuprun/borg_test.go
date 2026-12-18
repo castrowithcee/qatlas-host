@@ -27,7 +27,8 @@ func TestBorgServiceRunsTheSameStepsWithBorgAndItsOwnFolders(t *testing.T) {
 	}
 	for _, want := range []string{
 		`echo "R $$p"`, " borg create --json --exclude-caches --patterns-from /var/cache/qhost-backup/run/include ",
-		" '--exclude=sh:/home/*/.cache' ", " '::qhost-{hostname}-{now}' ",
+		" /usr/local /var/spool/cron /var/lib/qhost-control/.ssh/authorized_keys /var/lib/qhost-control-propose/.ssh/authorized_keys ",
+		" --exclude=sh:/usr/local/bin/qhost ", " '--exclude=sh:/usr/local/lib/systemd/system/qhost-*' ", " '--exclude=sh:/home/*/.cache' ", " '::qhost-{hostname}-{now}' ",
 		" borg-prune 7 4 12 borg ",
 		" forget /var/cache/qhost-backup/run/compact.out borg compact ",
 		" snapshots '" + strings.ReplaceAll(borgSnapshotFields, "$", "$$") + "' borg list --json --format '{hostname}' --glob-archives 'qhost-*'\n",

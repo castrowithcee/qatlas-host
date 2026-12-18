@@ -26,7 +26,24 @@ type portWorld struct {
 	// firewalld runs with the default zone public, which lets in the ports and the service ssh named here.
 	firewalld bool
 	fwdPorts  string
+	// rhel is a host of the RHEL family: sshd.service runs SSH and SELinux enforces. labels are the local SELinux types.
+	rhel      bool
+	labels    []string
 	loginPort int
+	// failCall makes the command with this beginning fail.
+	failCall string
+}
+
+// onRHEL makes the host one of the RHEL family, with semanage or without its package.
+func (w *portWorld) onRHEL(t *testing.T, semanage bool) {
+	t.Helper()
+	w.rhel = true
+	w.write(t, "/sys/fs/selinux/enforce", "1\n")
+	w.write(t, "/etc/os-release", "ID=rocky\nID_LIKE=\"rhel centos fedora\"\nVERSION_ID=9.9\n")
+	w.write(t, "/usr/bin/dnf", "")
+	if semanage {
+		w.write(t, "/usr/sbin/semanage", "")
+	}
 }
 
 func (w *portWorld) path(p string) string { return filepath.Join(w.root, p) }
@@ -44,6 +61,15 @@ func (w *portWorld) write(t *testing.T, p, content string) {
 func (w *portWorld) Run(_ context.Context, c Command) ([]byte, error) {
 	if !c.Builtin {
 		w.calls = append(w.calls, strings.Join(c.Argv, " "))
+		if c.Argv[0] == "semanage" {
+			port := c.Argv[len(c.Argv)-1]
+			if w.labels = slices.DeleteFunc(w.labels, func(l string) bool { return l == port }); c.Argv[2] == "--add" {
+				w.labels = append(w.labels, port)
+			}
+		}
+		if w.failCall != "" && strings.HasPrefix(w.calls[len(w.calls)-1], w.failCall) {
+			return nil, errors.New("exit status 1")
+		}
 		return nil, nil
 	}
 	w.calls = append(w.calls, c.Argv[0]+" "+strings.TrimPrefix(c.Argv[1], w.root))
@@ -65,6 +91,9 @@ func (w *portWorld) lines(p, key string) []string {
 }
 
 func (w *portWorld) env(_ context.Context, name string, args ...string) ([]byte, error) {
+	if name == "firewall-cmd" {
+		return w.firewallCmd(args...)
+	}
 	switch call := name + " " + strings.Join(args, " "); call {
 	case "sshd -T":
 		ports := w.lines(SSHPortDropIn, "Port ")
@@ -73,23 +102,21 @@ func (w *portWorld) env(_ context.Context, name string, args ...string) ([]byte,
 		}
 		return []byte("passwordauthentication yes\nport " + strings.Join(ports, "\nport ") + "\n"), nil
 	case "systemctl is-active ssh.socket":
+		return []byte(map[bool]string{true: "active\n", false: "inactive\n"}[w.socket && !w.rhel]), nil
+	case "systemctl is-active sshd.socket":
 		return []byte(map[bool]string{true: "active\n", false: "inactive\n"}[w.socket]), nil
+	case "semanage port --list --noheading":
+		return []byte("mongod_port_t                  tcp      27017-27019, 28017-28019\nssh_port_t                     tcp      " +
+			strings.Join(append(slices.Clone(w.labels), "22"), ", ") + "\nunreserved_port_t              tcp      61001-65535, 1024-32767\n" +
+			"unreserved_port_t              udp      61000-65535\n"), nil
+	case "systemctl show -p LoadState --value sshd.service":
+		return []byte("loaded\n"), nil
 	case "systemctl is-active ufw":
 		return []byte(map[bool]string{true: "active\n", false: "inactive\n"}[w.ufw]), nil
 	case "systemctl is-active firewalld":
 		return []byte(map[bool]string{true: "active\n", false: "inactive\n"}[w.firewalld]), nil
-	case "firewall-cmd --get-default-zone":
-		return []byte("public\n"), nil
-	case "firewall-cmd --zone=public --list-ports":
-		return []byte(w.fwdPorts + "\n"), nil
-	case "firewall-cmd --zone=public --list-services":
-		return []byte("dhcpv6-client ssh\n"), nil
-	case "firewall-cmd --info-service=ssh":
-		return []byte("ssh\n  ports: 22/tcp\n  includes: \n"), nil
-	case "firewall-cmd --info-service=dhcpv6-client":
-		return []byte("dhcpv6-client\n  ports: 546/udp\n"), nil
 	case "systemctl show -p LoadState --value ssh.service":
-		return []byte("loaded\n"), nil
+		return []byte(map[bool]string{true: "not-found\n", false: "loaded\n"}[w.rhel]), nil
 	case "systemctl show -p Listen --value ssh.socket":
 		listens := w.lines(SSHSocketDropIn, "ListenStream=")
 		if len(listens) == 0 {
@@ -99,6 +126,18 @@ func (w *portWorld) env(_ context.Context, name string, args ...string) ([]byte,
 	default:
 		return nil, fmt.Errorf("unexpected call %q", call)
 	}
+}
+
+func (w *portWorld) firewallCmd(args ...string) ([]byte, error) {
+	out, ok := map[string]string{
+		"--get-default-zone": "public\n", "--zone=public --list-ports": w.fwdPorts + "\n",
+		"--zone=public --list-services": "dhcpv6-client ssh\n", "--info-service=ssh": "ssh\n  ports: 22/tcp\n  includes: \n",
+		"--info-service=dhcpv6-client": "dhcpv6-client\n  ports: 546/udp\n",
+	}[strings.Join(args, " ")]
+	if !ok {
+		return nil, fmt.Errorf("unexpected call of firewall-cmd %q", args)
+	}
+	return []byte(out), nil
 }
 
 type portFixture struct {
@@ -248,14 +287,15 @@ func TestSSHPortRefusesWhatCouldLockOutOrNotCount(t *testing.T) {
 		"address in a drop-in": {"23456", func(t *testing.T, w *portWorld) {
 			w.write(t, "/etc/ssh/sshd_config.d/60-demo.conf", "ListenAddress=0.0.0.0\n")
 		}, "sets ListenAddress"},
-		"no include":             {"23456", func(t *testing.T, w *portWorld) { w.write(t, sshConfig, "#Port 22\n") }, "does not include"},
-		"SELinux enforcing":      {"23456", func(t *testing.T, w *portWorld) { w.write(t, "/sys/fs/selinux/enforce", "1\n") }, "ssh_port_t"},
-		"port in use":            {"8080", nil, "another program listens on port 8080"},
-		"port of SSH":            {"22", nil, "listens on port 22 already"},
-		"closed in ufw":          {"23456", func(_ *testing.T, w *portWorld) { w.ufw = true }, "firewall.open 23456 tcp"},
-		"closed in firewalld":    {"23456", func(_ *testing.T, w *portWorld) { w.firewalld, w.fwdPorts = true, "8080/tcp 23000-23100/udp" }, "firewalld leads the firewall and does not let port 23456 (tcp) in yet"},
-		"open change":            {"24000", func(t *testing.T, w *portWorld) { w.write(t, SSHPortDropIn, "Port 22\nPort 23456\n") }, "from a single port"},
-		"finish without a start": {"23456", nil, "ends a move that ssh.port started"},
+		"no include":                      {"23456", func(t *testing.T, w *portWorld) { w.write(t, sshConfig, "#Port 22\n") }, "does not include"},
+		"port of a service under SELinux": {"27017", func(t *testing.T, w *portWorld) { w.onRHEL(t, true) }, "type mongod_port_t"},
+		"sshd.socket":                     {"23456", func(t *testing.T, w *portWorld) { w.onRHEL(t, true); w.socket = true }, "sshd.socket starts SSH"},
+		"port in use":                     {"8080", nil, "another program listens on port 8080"},
+		"port of SSH":                     {"22", nil, "listens on port 22 already"},
+		"closed in ufw":                   {"23456", func(_ *testing.T, w *portWorld) { w.ufw = true }, "firewall.open 23456 tcp"},
+		"closed in firewalld":             {"23456", func(_ *testing.T, w *portWorld) { w.firewalld, w.fwdPorts = true, "8080/tcp 23000-23100/udp" }, "firewalld leads the firewall and does not let port 23456 (tcp) in yet"},
+		"open change":                     {"24000", func(t *testing.T, w *portWorld) { w.write(t, SSHPortDropIn, "Port 22\nPort 23456\n") }, "from a single port"},
+		"finish without a start":          {"23456", nil, "ends a move that ssh.port started"},
 	} {
 		f := newPortFixture(t, false)
 		if tc.setup != nil {

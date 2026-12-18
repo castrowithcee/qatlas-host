@@ -34,9 +34,22 @@ func (e SizeEngine) VolumeNames(ctx context.Context, st stacks.Stack) (map[strin
 	return e.Exec.VolumeNames(ctx, st, quietLog{})
 }
 
-// ImageRefs lists the images the Compose file names, services without an image excluded. The rendered
-// configuration holds interpolated values, so only the image fields are kept.
+// ImageRefs lists the images the Compose file names, services without an image excluded.
 func (e SizeEngine) ImageRefs(ctx context.Context, st stacks.Stack) ([]string, error) {
+	images, err := e.ServiceImages(ctx, st)
+	if err != nil {
+		return nil, err
+	}
+	var out []string
+	for _, image := range images {
+		out = append(out, image)
+	}
+	return out, nil
+}
+
+// ServiceImages maps each service of the Compose file that names an image to it; a service of an inactive profile is
+// left out. The rendered configuration holds interpolated values, so only the image fields are kept.
+func (e SizeEngine) ServiceImages(ctx context.Context, st stacks.Stack) (map[string]string, error) {
 	raw, err := e.Exec.renderConfig(ctx, st, quietLog{})
 	if err != nil {
 		return nil, err
@@ -49,10 +62,10 @@ func (e SizeEngine) ImageRefs(ctx context.Context, st stacks.Stack) ([]string, e
 	if err := json.Unmarshal(raw, &cfg); err != nil {
 		return nil, errors.New("docker compose config: unexpected output")
 	}
-	var out []string
-	for _, s := range cfg.Services {
+	out := map[string]string{}
+	for name, s := range cfg.Services {
 		if imageNameRe.MatchString(s.Image) {
-			out = append(out, s.Image)
+			out[name] = s.Image
 		}
 	}
 	return out, nil
