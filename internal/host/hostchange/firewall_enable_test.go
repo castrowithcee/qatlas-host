@@ -223,6 +223,23 @@ func TestFirewallEnableAllowsFirewallRulesOfBanLists(t *testing.T) {
 	}
 }
 
+// opensPublishedPort tells whether a call names the published port 8080 as a word of its own; the paths in the calls
+// hold the random number of the temporary folder.
+func opensPublishedPort(call string) bool {
+	return slices.ContainsFunc(strings.Fields(call), func(w string) bool { return w == "8080" || w == "8080/tcp" })
+}
+
+func TestOpensPublishedPortIgnoresPaths(t *testing.T) {
+	for call, want := range map[string]bool{
+		"ufw allow 8080/tcp": true, "ufw allow proto tcp to any port 8080": true, "ufw allow 22/tcp": false,
+		"[builtin] file-write /tmp/TestFirewall451880802/001/host/etc/ufw/user.rules": false,
+	} {
+		if got := opensPublishedPort(call); got != want {
+			t.Errorf("%q: %v, want %v", call, got, want)
+		}
+	}
+}
+
 func TestFirewallEnableLeavesContainerPortsToTheContainerFirewall(t *testing.T) {
 	w, r := newEnableFixture(t, true)
 	w.containers = containerWorld{
@@ -247,7 +264,7 @@ func TestFirewallEnableLeavesContainerPortsToTheContainerFirewall(t *testing.T) 
 	if _, err := r.Apply(t.Context(), ActionFirewallEnable, nil, nil); err != nil {
 		t.Fatal(err)
 	}
-	if strings.Contains(strings.Join(w.calls, "\n"), "8080") {
+	if slices.ContainsFunc(w.calls, opensPublishedPort) {
 		t.Errorf("published ports are opened by %s, not here: %q", ActionFirewallContainers, w.calls)
 	}
 	// ufw is on now, so the firewall for containers can open what Docker publishes.
