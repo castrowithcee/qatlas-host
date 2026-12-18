@@ -36,3 +36,25 @@ func TestServicesOfAnEarlierReleaseAreRenewedToKeepToTheOwnHost(t *testing.T) {
 		t.Fatalf("undo: %v", err)
 	}
 }
+
+func TestServicesOfAnEarlierReleaseAreRenewedToKeepTheCredentials(t *testing.T) {
+	f := newRegularFixture(t)
+	if missing, err := f.host.KeptCredentialsMissing(); missing || err != nil {
+		t.Fatalf("missing = %v, %v while the backup is off", missing, err)
+	}
+	f.apply(t, ActionBackupEnable, BackupEnableArgs("disk", []string{"mon"}, 60, "UTC")...)
+	for _, p := range []string{backuprun.ServicePath, backuprun.CheckServicePath} {
+		if missing, err := f.host.KeptCredentialsMissing(); missing || err != nil {
+			t.Fatalf("missing = %v, %v for new services", missing, err)
+		}
+		if err := os.WriteFile(f.host.path(p), []byte("[Service]\nExecStart=/bin/true\nExecStart=/bin/true\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if missing, err := f.host.KeptCredentialsMissing(); !missing || err != nil {
+			t.Fatalf("missing = %v, %v for an old %s", missing, err, p)
+		}
+		if _, err := f.host.RenewServices(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
