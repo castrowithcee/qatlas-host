@@ -30,8 +30,8 @@ func folderArg(path string) error {
 func newSourceChangesCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var engine string
 	cmd := &cobra.Command{
-		Use:   "changes <id|path>",
-		Short: "List the uncommitted changes of a stack folder with their kind",
+		Use:   "changes [<id|path>]",
+		Short: "List the uncommitted changes of a stack folder, or of all of them by stack",
 		Long: "changes lists the files of the stack folder that differ from the last commit, for all its stacks in one list, each\n" +
 			"with its path below the folder, its kind (modified, new, which is not versioned yet or added, deleted, or\n" +
 			"conflict, an unresolved merge) and the stack it lies in, empty for a file outside the stacks. An operation left\n" +
@@ -39,15 +39,18 @@ func newSourceChangesCommand(program *cobracli.Program, state *notRunning) *cobr
 			"A change in a stack keeps that stack out of a run until it is committed or discarded with 'qhost source\n" +
 			"discard'; a file outside the stacks holds nothing back. It changes nothing. Root and\n" +
 			"administrators in the group qhost may read; run it without sudo. --output json gives the list as data.\n\n" +
-			wrapHelp(changesNote),
+			wrapHelp(changesAllNote) + "\n\n" + wrapHelp(changesNote),
 		Args: func(_ *cobra.Command, args []string) error {
-			if len(args) != 1 {
-				return usageFailure("source changes takes exactly one argument, the id or path of the stack folder",
-					"Run 'qhost source changes <id|path>'.")
+			if len(args) > 1 {
+				return usageFailure("source changes takes at most one argument, the id or path of the stack folder",
+					"Run 'qhost source changes <id|path>', or without an argument for all stack folders.")
 			}
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
+			if len(args) == 0 {
+				return listAllChanges(c, program, state, engine)
+			}
 			path, err := routeSource(c, state, engine, args[0])
 			if err != nil {
 				return err

@@ -138,8 +138,9 @@ func TestShowIsRootOnlyAndTheLogIsForAdministrators(t *testing.T) {
 // folderReads are the read commands that name a bound stack folder.
 func folderReads(dir string) map[string][]any {
 	return map[string][]any{
-		control.SourceChangesCommand: {control.SourceChangesArgs{Path: dir}},
-		control.SourceLogCommand:     {control.SourceLogArgs{Path: dir}},
+		control.SourceChangesCommand:    {control.SourceChangesArgs{Path: dir}},
+		control.SourceChangesAllCommand: {nil},
+		control.SourceLogCommand:        {control.SourceLogArgs{Path: dir}},
 	}
 }
 
