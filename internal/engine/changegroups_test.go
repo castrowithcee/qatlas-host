@@ -118,3 +118,44 @@ func TestGroupedChangesNameWhatHoldsAGroupAndLeaveTheOthersReady(t *testing.T) {
 		}
 	}
 }
+
+func stateOf(t *testing.T, r *rig) string {
+	t.Helper()
+	got, err := r.eng.GroupedChanges(t.Context())
+	if err != nil || len(got.Groups) != 1 {
+		t.Fatalf("groups = %+v, %v", got.Groups, err)
+	}
+	return got.Groups[0].State
+}
+
+func TestGroupedChangesStateFollowsTheFilesNotTheHead(t *testing.T) {
+	r := newRig(t, "web")
+	r.deployAll()
+	env := filepath.Join(r.wc, "web", ".env")
+	write := func(text string) {
+		if err := os.WriteFile(env, []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("A=1\n")
+	r.copy.set(func(f *fakeCopy) { f.changes = []gitrepo.Change{{Code: " M", Path: "web/.env"}} })
+	first := stateOf(t, r)
+	if len(first) != 64 || stateOf(t, r) != first {
+		t.Fatalf("state = %q, then %q", first, stateOf(t, r))
+	}
+	r.copy.set(func(f *fakeCopy) { f.head = commit(2) })
+	if got := stateOf(t, r); got != first {
+		t.Errorf("a moved head changed the state: %q", got)
+	}
+	write("A=2\n")
+	if got := stateOf(t, r); got == first || got == "" {
+		t.Errorf("a changed content kept the state: %q", got)
+	}
+	// A file that cannot be hashed leaves the state empty and the group listed.
+	if err := os.Remove(env); err != nil {
+		t.Fatal(err)
+	}
+	if got := stateOf(t, r); got != "" {
+		t.Errorf("state of a vanished file = %q", got)
+	}
+}
