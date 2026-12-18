@@ -9,6 +9,11 @@
 │ Last run: ended well at 2026-03-04 01:00, took 12m34s, read 48.0 GiB, 312.0 MiB of it new data                       │
 │ Weekly check: ended well at 2026-03-03 06:00, took 1m35s. It read 5% of the data and restored 5 of 5 random files    │
 │ intact.                                                                                                              │
+│ Every backup saves: /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes, /var/lib/qhost, /var/lib/qhost-deploy*, │
+│ /var/lib/qhost-host/journal, /usr/local, /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys,               │
+│ /var/lib/qhost-control-propose/.ssh/authorized_keys. It also saves a description of the host (host.json: system,     │
+│ hardware, software, accounts, network and the setup of qhost, never a secret) and the list of installed packages. Of │
+│ /usr/local it leaves out the files of qhost.                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
   Snapshots as the last run saw them, at 2026-03-04 01:00                                                               
@@ -19,11 +24,6 @@
 > a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                                                                       
   e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                                                         
   c9d0e1f2  2026-03-02 01:00  -         -                                                                               
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,11 +1,12 @@
 #!/bin/sh
 # SELinux check of qhost in a virtual machine: boots the official Rocky Linux cloud image (GenericCloud) of the release
 # $1 (9 or 10) with SELinux enforcing under KVM, installs qhost from a signed test release with its installer, checks
-# that the host service and the deploy service start, binds a stack folder whose stack writes into a bound folder from a
-# container that SELinux confines, updates both services with the self-update to a second signed test release, checks
+# that the host service and the deploy service start, turns firewalld on, binds a stack folder whose stack writes into a
+# bound folder from a container that SELinux confines, updates both services with the self-update to a second signed test release, checks
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
-# of 'qhost doctor' and a login of a control station over SSH, sets up the firewall for containers under firewalld and
-# requires its table loaded after a restart, installs fail2ban from EPEL with its recipe and requires a ban in its own
+# of 'qhost doctor' and a login of a control station over SSH, moves SSH to another port and back, restores the data of a
+# stack from its local backup by hand and in the rollback of a failed run, sets up the firewall for containers under
+# firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with its recipe and requires a ban in its own
 # nftables table, installs CrowdSec with its recipe and requires a decision in the nftables table of its bouncer, also
 # after a reload of firewalld, and fails on every SELinux denial of the audit log since the first boot.
 # The VM runs the GitHub releases fake of e2e/fakes itself and resolves github.com and api.github.com to it; Docker CE
@@ -30,6 +31,8 @@ prefix=qhost-selinux-vm
 # The stack folder of the run with its stack web, whose container writes into its bound data folder. The image comes
 # from the public mirror of the Docker library on ECR, whose anonymous pulls are not limited like those of Docker Hub.
 stacks=/srv/stacks
+# The port SSH moves to in the VM.
+ssh_new=24680
 stack_image=public.ecr.aws/docker/library/busybox:1.36
 
 fail() {
@@ -117,8 +120,13 @@ make_seed() {
 		fail 'cannot write the seed image'
 }
 
+free_port() {
+	python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])'
+}
+
 boot() {
-	port=$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
+	port=$(free_port)
+	new_port=$(free_port)
 	cat >"$work/ssh_config" <<EOF
 Host vm
 	HostName 127.0.0.1
@@ -139,7 +147,7 @@ EOF
 	qemu-system-x86_64 -name qhost-selinux-vm -machine q35,accel=kvm -cpu host -smp 2 -m 3072 \
 		-drive "file=$work/disk.qcow2,if=virtio,format=qcow2" \
 		-drive "file=$work/seed.iso,if=virtio,format=raw,readonly=on" \
-		-netdev "user,id=net0,hostfwd=tcp:127.0.0.1:$port-:22" -device virtio-net-pci,netdev=net0 \
+		-netdev "user,id=net0,hostfwd=tcp:127.0.0.1:$port-:22,hostfwd=tcp:127.0.0.1:$new_port-:$ssh_new" -device virtio-net-pci,netdev=net0 \
 		-display none -serial "file:$work/console.log" -daemonize -pidfile "$work/qemu.pid" || fail 'cannot start the VM'
 	log "VM started, SSH on 127.0.0.1:$port"
 	# slirp accepts the connection before the guest listens, so a try can hang in the banner exchange.
@@ -365,12 +373,173 @@ check_station_login() {
 	done
 }
 
-# firewalld_vm installs and starts firewalld, as on a Rocky Linux host, and restarts Docker so that it adds its rules
-# to it. The image does not hold it, and the check does not rely on it.
-firewalld_vm() {
-	log 'installing firewalld in the VM'
-	vm 'dnf -y -q install firewalld && systemctl enable firewalld && systemctl start firewalld && systemctl restart docker' ||
-		fail "cannot set up firewalld in the VM: $(vm 'systemctl status firewalld docker --no-pager 2>&1 | head -n 30' 2>&1)"
+# vm_new runs a command in a new login on the new port of SSH, from outside the VM and through firewalld.
+vm_new() {
+	ssh -n -F "$work/ssh_config" -p "$new_port" vm "$@"
+}
+
+# vm_confirm confirms the change $1 in a new login with a terminal, which the confirmation asks for; more options of ssh
+# follow.
+vm_confirm() {
+	change=$1
+	shift
+	ssh -tt -F "$work/ssh_config" "$@" vm "qhost host confirm $change" </dev/null 2>&1
+}
+
+ssh_labelled() {
+	vm 'semanage port -l -C' | grep -E '^ssh_port_t +tcp ' | grep -qw "$ssh_new"
+}
+
+# ssh_taken_back succeeds when SSH left the new port and the port lost the SELinux type of SSH.
+ssh_taken_back() {
+	! vm "ss -Hltn 'sport = :$ssh_new' | grep -q ." && ! ssh_labelled
+}
+
+# ssh_change applies the action $1 with its arguments through $ssh_via and prints the id of its journal entry.
+ssh_change() {
+	out=$($ssh_via "qhost --output json host apply $* --confirm 2>&1") || fail "host apply $* failed: $out"
+	printf '%s' "$out" | tr -d ' \n' | sed -n 's/.*"journal_id":"\([^"]*\)".*/\1/p'
+}
+
+# check_ssh_port moves SSH to another port while SELinux enforces and firewalld runs: the new port gets the type of SSH
+# and can be reached from outside, and without a confirmation the revert service of the root helper takes back the port
+# and its type. A second change is confirmed and finished from a login on the new port, the closing of port 22 removes
+# the service ssh from firewalld, and undoing the three changes brings port 22 back and removes the type.
+check_ssh_port() {
+	ssh_via=vm
+	ssh_change firewall.open "$ssh_new" tcp "'SSH server'" >/dev/null
+	id=$(ssh_change ssh.port "$ssh_new" --revert-after 1m)
+	ssh_labelled || fail "port $ssh_new did not get the SELinux type of SSH: $(vm 'semanage port -l -C' 2>&1)"
+	vm_new true || fail "SSH does not answer on port $ssh_new"
+	i=0
+	until ssh_taken_back; do
+		i=$((i + 1))
+		[ "$i" -lt 150 ] || fail "the change of the SSH port was not taken back: $(vm "semanage port -l -C; ss -Hltn; journalctl --no-pager -o cat -u qhost-revert-$id.service" 2>&1)"
+		sleep 1
+	done
+	log 'the SSH port and its SELinux type were taken back at the deadline'
+
+	id=$(ssh_change ssh.port "$ssh_new" --revert-after 10m)
+	# The start of a login is known to the second.
+	sleep 2
+	out=$(vm_confirm "$id" -p "$new_port") || fail "a login on port $ssh_new cannot confirm the change: $out"
+	ssh_via=vm_new
+	finish=$(ssh_change ssh.port-finish "$ssh_new")
+	if vm true 2>/dev/null; then fail 'SSH still answers on port 22 after the move'; fi
+	close=$(ssh_change firewall.close 22 tcp)
+	if vm_new 'firewall-cmd --list-services; firewall-cmd --permanent --list-services' | grep -qw ssh; then fail 'firewalld still has the service ssh'; fi
+	for id in "$close" "$finish" "$id"; do
+		out=$(vm_new "qhost host undo $id --confirm 2>&1") || fail "the undo of $id failed: $out"
+	done
+	wait_vm 'SSH on port 22 again' 30 true
+	ssh_taken_back || fail "the undo left the new port or its SELinux type: $(vm 'semanage port -l -C; ss -Hltn' 2>&1)"
+	log "SSH moved to port $ssh_new and back under SELinux and firewalld"
+}
+
+# check_firewall_enable turns firewalld on with firewall.enable, as the first setup does on a host without a firewall: the
+# package comes, SSH stays open and Docker is restarted into it. Nobody confirms the first change, so the revert service
+# of the root helper turns firewalld off and removes the package again. A new login confirms the second one, and
+# firewalld stays for the checks after this one.
+check_firewall_enable() {
+	ssh_via=vm
+	if vm 'rpm -q firewalld' >/dev/null 2>&1; then fail 'firewalld is on the image, so the check would not prove its installation'; fi
+	id=$(ssh_change firewall.enable --revert-after 1m)
+	[ "$(vm firewall-cmd --state)" = running ] || fail 'firewalld does not run after firewall.enable'
+	vm 'docker info' >/dev/null || fail 'Docker does not run after firewall.enable'
+	i=0
+	while vm 'systemctl is-active -q firewalld || rpm -q firewalld >/dev/null'; do
+		i=$((i + 1))
+		[ "$i" -lt 180 ] || fail "firewalld was not taken back: $(vm "journalctl --no-pager -o cat -u qhost-revert-$id.service" 2>&1)"
+		sleep 1
+	done
+	wait_vm 'Docker after the take-back' 60 'docker info'
+	log 'firewalld and its package were taken back at the deadline'
+
+	id=$(ssh_change firewall.enable)
+	# The start of a login is known to the second.
+	sleep 2
+	out=$(vm_confirm "$id") || fail "a new login cannot confirm the firewall: $out"
+	[ "$(vm 'systemctl is-active firewalld; systemctl is-enabled firewalld' | tr '\n' ' ')" = 'active enabled ' ] || fail 'firewalld does not run or does not start at boot'
+	log 'firewalld is on with SSH open, confirmed from a new login'
+}
+
+# vault_runs prints how many finished runs of the stack vault have the result $1.
+vault_runs() {
+	vm "qhost stack runs vault 2>/dev/null | grep -c ' $1'" || true
+}
+
+# vault_commit commits everything in the stack folder as root and has the deploy service look at it at once.
+vault_commit() {
+	vm "cd $stacks && git add -A && git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m '$1' &&
+		systemctl restart qhost-deploy" || fail "cannot commit in the stack folder: $1"
+}
+
+# vault_data prints the state of both data places of the stack vault: the marker and every state it started in.
+vault_data() {
+	vm "cd $stacks/vault/data && cat marker log && cd \"\$(docker volume inspect -f '{{.Mountpoint}}' vault_keep)\" && cat marker log" |
+		sort | uniq | tr '\n' ' '
+}
+
+# check_restore adds the stack vault, which keeps data in a bound folder and in a volume, and requires that a restore of
+# its local backup and the rollback of a failed run bring both back. At each start its container appends to a file in both
+# places, so it must be able to read and write what the restore made.
+check_restore() {
+	mkdir "$work/vault"
+	cat >"$work/vault/compose.yaml" <<EOF
+services:
+  vault:
+    image: $stack_image
+    command: ["sh", "-c", "echo \$\$VAULT_STATE >>/data/log && echo \$\$VAULT_STATE >>/keep/log && exec sleep 2147483647"]
+    stop_grace_period: 1s
+    environment:
+      VAULT_STATE: \${VAULT_STATE}
+    healthcheck:
+      test: ["CMD-SHELL", "test \$\$VAULT_STATE = good"]
+      interval: 2s
+      retries: 2
+    volumes:
+      - ./data:/data
+      - keep:/keep
+volumes:
+  keep: {}
+EOF
+	echo VAULT_STATE=good >"$work/vault/.env"
+	echo data/ >"$work/vault/.gitignore"
+	printf 'version: 1\nbackup:\n  paths:\n    - data\n  volumes:\n    - keep\n' >"$work/vault.yaml"
+	vm "mkdir -p $stacks/vault/data $stacks/.qatlas/qhost" &&
+		scp -q -F "$work/ssh_config" "$work/vault/compose.yaml" "$work/vault/.env" "$work/vault/.gitignore" "vm:$stacks/vault/" ||
+		fail 'cannot write the stack vault'
+	vault_commit 'Add the stack vault'
+	wait_vm 'the first run of vault' 240 "qhost stack runs vault | grep -q ' succeeded'"
+	# The rules come after the first run, which would look for the volume before it exists.
+	scp -q -F "$work/ssh_config" "$work/vault.yaml" "vm:$stacks/.qatlas/qhost/vault.yaml" || fail 'cannot write the settings of vault'
+	vault_commit 'Back the stack vault up'
+	wait_vm 'the deploy service to know vault' 60 'qhost stack check vault'
+
+	vm "echo before | tee $stacks/vault/data/marker >\"\$(docker volume inspect -f '{{.Mountpoint}}' vault_keep)/marker\"" ||
+		fail 'cannot write the data of vault'
+	out=$(vm 'qhost --output json stack backup create vault 2>&1') || fail "stack backup create failed: $out"
+	id=$(printf '%s\n' "$out" | sed -n 's/.*"backup": *"\([^"]*\)".*/\1/p')
+	printf '%s' "$out" | grep -q '"items": *2' || fail "the backup does not hold the folder and the volume: $out"
+	vm "echo after | tee $stacks/vault/data/marker >\"\$(docker volume inspect -f '{{.Mountpoint}}' vault_keep)/marker\"" ||
+		fail 'cannot change the data of vault'
+	out=$(vm "qhost stack backup restore vault $id --yes 2>&1") || fail "stack backup restore failed: $out"
+	[ "$(vault_data)" = 'before good ' ] || fail "the restore did not bring the data of vault back: $(vault_data)"
+	wait_vm 'vault to run on the restored data' 30 'docker ps --filter label=com.docker.compose.project=vault --filter health=healthy | grep -q vault'
+	log 'stack backup restore brings the folder and the volume of a stack back'
+
+	[ "$(vault_runs rolled-back)" = 0 ] || fail "vault was rolled back before its failure: $(vm 'qhost stack runs vault 2>&1')"
+	vm "echo VAULT_STATE=bad >$stacks/vault/.env" || fail 'cannot break vault'
+	vault_commit 'Break the stack vault'
+	i=0
+	until [ "$(vault_runs rolled-back)" = 1 ]; do
+		i=$((i + 1))
+		[ "$i" -lt 240 ] || fail "timeout waiting for the rollback of vault: $(vm 'qhost stack runs vault 2>&1')"
+		sleep 1
+	done
+	[ "$(vault_data)" = 'before good ' ] || fail "the rollback did not bring the data of vault back: $(vault_data)"
+	wait_vm 'vault to run after the rollback' 30 'docker ps --filter label=com.docker.compose.project=vault --filter health=healthy | grep -q vault'
+	log 'the rollback of a failed run brings the folder and the volume of a stack back'
 }
 
 # check_fail2ban installs the recipe fail2ban, which sets EPEL up, next to the running firewalld and requires that it bans
@@ -481,14 +650,16 @@ build_test_files
 make_seed
 boot
 prepare_vm
-firewalld_vm
 check_avc_detection
 install_qhost
+check_firewall_enable
 bind_stack
 self_update
 check_labels
 check_doctor
 check_station_login
+check_ssh_port
+check_restore
 check_fail2ban
 check_crowdsec
 check_firewall_containers

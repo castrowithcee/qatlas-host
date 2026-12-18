@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/firstsetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
 const fsFilePassword = "demo-file-pw-48"
@@ -189,6 +190,21 @@ func TestSetupFileGivenAtTheStartWaitsForTheConfirmationOfThePortAndIsOverwritte
 	fsFileLeaks(t, m, f, fsFilePassword)
 	if got := applyActions(f); len(got) != 0 {
 		t.Fatalf("ran %q before the confirmation", got)
+	}
+}
+
+func TestSetupFileRunsItsRecipesInOrderBeforeThePorts(t *testing.T) {
+	st := openBasics(securedHost(24680))
+	st.UFW, st.NoDeploy, st.Backend = true, true, "apt"
+	st.Recipes = map[string]recipe.Detection{"tmux": {Status: recipe.Foreign}}
+	m, f := setupModel(t, i18n.English, wideWidth, 120, 1001, &fakeSetup{st: st, login: 24680})
+	pasteFile(t, m, setupFile(t, "firewall:\n  ports: [{port: 443, reason: web}]", "recipes: [traefik, tmux, docker]"))
+	lacks(t, "overview", flat(m.render()), "- recipes: runs", "1. Install docker?", "2. Hand tmux to qhost?", "3. Install traefik?",
+		"This host has no deploy service yet", "4. Open port 443")
+	send(m, "y")
+	want := []string{"recipe.install docker", "recipe.take-over tmux", "recipe.install traefik --enable-deploy", "firewall.open 443 tcp web"}
+	if got := applyActions(f); !slices.Equal(got, want) {
+		t.Fatalf("ran %q, want %q", got, want)
 	}
 }
 

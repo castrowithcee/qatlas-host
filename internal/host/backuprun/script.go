@@ -32,8 +32,8 @@ var hostLayout = layout{cache: CacheDir, state: StateDir, metrics: metricsDB, gr
 // run holds the files of the current run; the result step removes it.
 func (l layout) run() string { return l.cache + "/run" }
 
-// staging holds what the backup saves besides the paths of the host: the package list and the copies of the
-// history database and of the runtime databases.
+// staging holds what the backup saves besides the paths of the host: the package list, the copies of the
+// history database and of the runtime databases and the description of the host.
 func (l layout) staging() string { return l.cache + "/host" }
 
 func (l layout) result() string { return l.state + "/result" }
@@ -100,9 +100,9 @@ func (l layout) metricsScript() string {
 		`cmp -s "$m" "$c" && if [ -e "$m-wal" ]; then cmp -s "$m-wal" "$c-wal"; fi && return 0; ` +
 		`i=$((i+1)); if [ "$i" -ge 10 ]; then rm -f "$c" "$c-wal"; ` +
 		`echo "$m changed during 10 copies and is left out of this backup" >&2; return 0; fi; sleep 3; done; }; ` +
-		`copydb ` + l.metrics + ` ` + l.staging() + `/metrics.db; mkdir -p ` + l.staging() + `/runtime; ` +
+		`copydb ` + l.metrics + ` ` + l.staging() + `/` + metricsCopy + `; mkdir -p ` + l.staging() + `/` + runtimeCopies + `; ` +
 		`for d in ` + l.deploy + `; do [ -d "$d" ] && [ ! -L "$d" ] && copydb "$d/` + runtimeFile + `" ` +
-		l.staging() + `/runtime/"${d##*/}".db; done; exit 0`
+		l.staging() + `/` + runtimeCopies + `/"${d##*/}".db; done; exit 0`
 }
 
 // SavesRuntimeData reports whether the content of the service unit copies the runtime databases; a unit an earlier

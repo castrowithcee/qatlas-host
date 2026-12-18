@@ -189,3 +189,36 @@ func TestDebianStillRefusesRpmNames(t *testing.T) {
 		t.Fatal("ValidPackage must take the widest form and refuse a dash")
 	}
 }
+
+func TestReadDnfWithoutACacheNamesTheSource(t *testing.T) {
+	// The messages of dnf 4.14 (release 9) and 4.20 (release 10), and the form of dnf5.
+	for msg, want := range map[string]string{
+		"Error: Cache-only enabled but no cache for 'baseos'":                        "baseos",
+		"Error: Cache-only enabled but no cache for 'qhost-epel'":                    "qhost-epel",
+		`Cache-only enabled but no cache for repository "updates"`:                   "updates",
+		"Error: Failed to download metadata for repo 'baseos': Cannot prepare cache": "",
+	} {
+		for _, failing := range []string{"repoquery --upgrades", "updateinfo list --security"} {
+			env := dnfEnv(t, "rocky9", nil, exitErr{1})
+			read := env.Run
+			env.Run = func(ctx context.Context, name string, args ...string) ([]byte, error) {
+				if name == "dnf" && strings.Contains(strings.Join(args, " "), failing) {
+					return nil, errors.New("dnf: exit status 1: " + msg)
+				}
+				return read(ctx, name, args...)
+			}
+			o, err := Read(context.Background(), env)
+			var noList *NoListError
+			switch {
+			case want == "":
+				if err == nil || errors.As(err, &noList) {
+					t.Errorf("%s, %q: %v, want the error of dnf", failing, msg, err)
+				}
+			case !errors.As(err, &noList) || noList.Source != want:
+				t.Errorf("%s, %q: %v, want the source %s", failing, msg, err, want)
+			case !o.Supported || o.Backend != "dnf" || len(o.Updates) != 0 || !o.Reboot.Required:
+				t.Errorf("%s: the overview beside the missing list is %+v", failing, o)
+			}
+		}
+	}
+}

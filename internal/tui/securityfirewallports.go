@@ -74,6 +74,9 @@ func (m *Model) firewallHints() []kittui.Hint {
 	if m.reasonsKept() {
 		return append(hints, kittui.Hint{Action: actEdit, Label: textKeyFwReason, Priority: 3})
 	}
+	if m.enableOffered() {
+		return append(hints, kittui.Hint{Action: actAdd, Label: textKeyFsFirewall, Priority: 3})
+	}
 	if !m.firewallLed() {
 		return hints
 	}
@@ -102,6 +105,9 @@ func (m *Model) firewallAction(id kittui.ActionID) func() tea.Cmd {
 	}
 	if id == actAdd && m.takeoverOffered() {
 		return m.askTakeoverSetup
+	}
+	if id == actAdd && m.enableOffered() {
+		return m.askEnableFirewall
 	}
 	if id == actEdit && m.reasonsKept() {
 		return func() tea.Cmd { return m.openForm(m.firewallReasonForm()) }

@@ -10,12 +10,12 @@
 │ GiB, davon neue Daten 312.0 MiB                                              │
 │ Wöchentliche Prüfung: gut beendet um 2026-03-03 06:00, Dauer 1m35s. Sie las  │
 │ 5% der Daten und stellte 5 von 5 zufälligen Dateien unversehrt wieder her.   │
-╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                                
-  Stände im Repository des Ziels disk, gelesen um 2026-03-04 12:00. Neu laden   
-  zeigt wieder die des regelmäßigen Backups.                                    
-  Das Repository enthält auch Stände anderer Hosts: db. Jeder Host entfernt und 
-  prüft nur seine eigenen. Lass die Hosts zu verschiedenen Zeiten sichern, sonst
+│ Jedes Backup sichert: /etc, /home, /root, /srv, /opt,                        │
+│ /var/lib/docker/volumes, /var/lib/qhost, /var/lib/qhost-deploy*,             │
+│ /var/lib/qhost-host/journal, /usr/local, /var/spool/cron, /var/lib/qhost-    │
+│ control/.ssh/authorized_keys, /var/lib/qhost-control-                        │
+│ propose/.ssh/authorized_keys. Dazu kommen eine Beschreibung des Hosts        │
+│ (host.json: System, Hardware, Software, Konten, Netz und Einrichtung von     │
   STAND     HOST  ZEIT              GRÖßE    NEUE DATEN                         
   ─────────────────────────────────────────────────────                         
 > 89abcdef  db    2026-03-03 01:00  4.0 KiB  512 B                              

@@ -41,3 +41,25 @@ func TestAStackMarkedBeforeTheFirstPollWaitsForItsFirstRun(t *testing.T) {
 		t.Fatalf("again: %v", err)
 	}
 }
+
+func TestAStackWhoseFirstRunFailedCanStillHaveItsFirstRunWhenItIsStopped(t *testing.T) {
+	r := newRig(t, "web")
+	err := r.eng.update(func(s State) (State, error) {
+		s = normalize(s)
+		s.Stacks["web"] = StackState{Stopped: &Hold{Since: r.eng.cfg.Clock.Now()}, LastRun: &RunRecord{ID: "20260101T000000Z-00000001", Stack: "web", Commit: commit(1), Result: ResultFailed}}
+		return s, nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := r.eng.AwaitsFirstRun("web"); !errors.Is(err, ErrRanBefore) {
+		t.Fatalf("an import takes a stack that ran: %v", err)
+	}
+	if _, err := r.eng.FirstRun(context.Background(), "web"); err != nil {
+		t.Fatal(err)
+	}
+	r.eng.Wait()
+	if st := r.stack("web"); st.Stopped != nil || st.Deployed != commit(1) {
+		t.Fatalf("after the run: %+v", st)
+	}
+}

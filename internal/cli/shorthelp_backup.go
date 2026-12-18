@@ -87,7 +87,7 @@ Example:
 
 - It writes a service and a timer of systemd; the system runs restic, not qhost.
 - The run reads every file, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target.
-- It saves /etc, /home, /root, /srv, /opt, the Docker volumes, the state of qhost and the package list.
+- It saves /etc, /home, /root, /srv, /opt, /usr/local without the files of qhost, the crontabs, the Docker volumes, the state of qhost, the key files of the control stations, the package list and a description of the host. status lists the scope.
 
 Example:
   sudo qhost backup enable offsite --confirm`,
@@ -125,6 +125,15 @@ Example:
 Examples:
   sudo qhost backup dumps
   qhost backup dumps --last`,
+
+	"backup describe": `describe writes a description of this host into the running backup; the service of the regular backup starts it, not a person.
+
+- It names the system, hardware, size and load, software, accounts, network, firewall and the setup of qhost, so you can compare a new server before a restore.
+- It never holds passwords, keys, tokens or the content of units, crontabs and .env files.
+- A value that cannot be read is named in unavailable; the backup goes on either way.
+
+Example:
+  sudo qhost backup run --confirm`,
 
 	"backup status": `status shows whether the regular backup is on, its target and schedule and the result of its last run.
 
@@ -187,7 +196,8 @@ Examples:
 - The deploy service names the data folders, the volumes and the databases of the stack; the sentence lists them all.
 - Everything is extracted into a private folder and checked first; only then does the stack stop and its folders and volumes get the content of the snapshot.
 - Each database the deploy service knows by its image gets its dump loaded, with the credentials of its container. A stack with its own command or a short stop has no dump. Anonymous volumes are not restored; a database in one comes back through its dump.
-- The stack starts and is checked at the end; if a step after the stop fails, it stays stopped.
+- On a host where the stack has no containers or lacks a volume, they are created first without a start, so it never runs without its data. Bind its folder with 'qhost source add --stopped' before.
+- The stack starts and is checked at the end, one that was never deployed with its first run; if a step after the stop fails, it stays stopped.
 - The replaced data is not kept; it cannot be undone. An agent cannot run it.
 
 Example:
@@ -227,7 +237,7 @@ Examples:
 
 	"backup import-stack": `import-stack brings a stack of the system engine back from an archive file (tar or zip).
 
-- It works like restore-stack: the deploy service names the folders, volumes and databases, the archive is checked and unpacked into a private folder first, and only then does the stack stop and get its data and dumps back.
+- It works like restore-stack: the deploy service names the folders, volumes and databases, the archive is checked and unpacked into a private folder first, and only then does the stack stop and get its data and dumps back. What a fresh host lacks of the stack is created first, without a start.
 - The archive must hold those paths with their full paths, as an export of a whole snapshot does.
 - If a step after the stop fails, the stack stays stopped. The replaced data is not kept. An agent cannot run it.
 

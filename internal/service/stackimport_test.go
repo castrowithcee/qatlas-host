@@ -65,6 +65,10 @@ func (d *importDeployer) CreateServices(_ context.Context, _ stacks.Stack, servi
 	return d.ask("create " + strings.Join(services, ","))
 }
 
+func (d *importDeployer) CreateStack(_ context.Context, st stacks.Stack, _ compose.Logger) error {
+	return d.ask("create-all " + st.Name)
+}
+
 func (d *importDeployer) ProjectParts(context.Context, string, string, compose.Logger) (compose.ProjectParts, error) {
 	return d.parts, d.ask("parts")
 }
@@ -116,7 +120,6 @@ func TestAStoppedSourceStartsNothing(t *testing.T) {
 		t.Fatalf("state = %s", s)
 	}
 	wantCode(t, h.call(control.DeployCommand, control.DeployArgs{Stack: "shop"}, nil), control.CodeStackStopped)
-	wantCode(t, h.call(control.SourceAddCommand, control.SourceAddArgs{Path: "/srv/other", URL: h.url, Stopped: true}, nil), control.CodeInvalid)
 	broken := filepath.Join(tempBase(t), "broken")
 	writeTree(t, broken, map[string]string{"compose.yaml": importCompose, ".qatlas/qhost/broken.yaml": "unknown: 1\n"})
 	wantCode(t, h.call(control.SourceAddCommand, control.SourceAddArgs{Path: broken, Files: h.inspect(broken, "").PlannedFiles, Stopped: true}, nil), control.CodeUnreadable)

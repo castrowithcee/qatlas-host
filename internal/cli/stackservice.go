@@ -131,6 +131,18 @@ func whenReady(ctx context.Context, call func() error) error {
 	}
 }
 
+// Start starts a run of the stack. A run that is active is the one the commit before started, so it is not waited for.
+func (stackService) Start(ctx context.Context, stack string) error {
+	return whenReady(ctx, func() error {
+		err := stackCall(ctx, remoteCallLimit, control.DeployCommand, control.DeployArgs{Stack: stack}, &control.DeployResult{})
+		var remote *control.Error
+		if errors.As(err, &remote) && remote.Code == control.CodeRunActive {
+			return nil
+		}
+		return err
+	})
+}
+
 // SetSecret writes one key of secrets.env of the stack through the service, which keeps it out of Git.
 func (stackService) SetSecret(ctx context.Context, stack, key, value string) error {
 	return whenReady(ctx, func() error {

@@ -196,9 +196,9 @@ func TestFirewallEnableRefusals(t *testing.T) {
 		"iptables by hand": {func(w *enableWorld) { w.iptables = "-P INPUT DROP\n-A INPUT -p tcp --dport 22 -j ACCEPT\n" }, "iptables"},
 		"unknown ssh port": {func(w *enableWorld) { w.sshErr = errors.New("sshd not found") }, "SSH server"},
 		"no ssh port":      {func(w *enableWorld) { w.sshPorts = nil }, "SSH server"},
-		"rhel family": {func(w *enableWorld) {
-			_ = os.WriteFile(w.path("etc/os-release"), []byte("ID=rocky\nID_LIKE=\"rhel centos fedora\"\n"), 0o644)
-		}, "RHEL"},
+		"neither apt nor dnf": {func(w *enableWorld) {
+			_ = os.WriteFile(w.path("etc/os-release"), []byte("ID=alpine\n"), 0o644)
+		}, "is neither"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			w, r := newEnableFixture(t, false)

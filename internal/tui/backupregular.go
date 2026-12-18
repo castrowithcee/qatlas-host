@@ -15,6 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/backupforeign"
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 )
 
 // The regular backup of the host is the second page of the Backups area. It shows the result the host service reads
@@ -217,7 +218,8 @@ func (m *Model) regularLines(width int, style kittui.TextStyle) []string {
 	if n, ok := backupNoticeTexts[r.res.Notice]; ok && r.res.Enabled {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, m.styles.Glyph(kittui.GlyphWarning)+" "+t.Lookup(n), width)...)
 	}
-	return out
+	// The scope comes last, so a low window cuts it and not the results.
+	return append(out, m.wrapped(detailIndent, style, t.Lookup(textBkrScope, strings.Join(backuprun.DefaultInclude, ", ")), width)...)
 }
 
 // lastRunLines tell the last result: when it ended, how long it took, how much it read and added, or what failed.

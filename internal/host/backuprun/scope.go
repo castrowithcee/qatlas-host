@@ -5,11 +5,18 @@ import "slices"
 // DefaultInclude is what every regular backup saves: enough to build the host again on a fresh server, whose
 // system comes from its installation. The state of qhost is its own state, that of every deploy service (with *,
 // so a rootless instance added later is saved too) and the journal of the changes of the host; its configuration
-// lies in /etc. A path that does not exist on the host is left out of the run.
+// lies in /etc. The key files of the accounts of the control stations (control.StationAccount, which the host part
+// cannot import; a test of the command surface holds them together) hold public keys only. A path that does not exist
+// on the host is left out of the run.
 var DefaultInclude = []string{
-	"/etc", "/home", "/root", "/srv", "/opt", "/var/lib/docker/volumes",
+	"/etc", "/home", "/root", "/srv", "/opt", DockerVolumes,
 	"/var/lib/qhost", "/var/lib/qhost-deploy*", "/var/lib/qhost-host/journal",
+	"/usr/local", "/var/spool/cron",
+	"/var/lib/qhost-control/.ssh/authorized_keys", "/var/lib/qhost-control-propose/.ssh/authorized_keys",
 }
+
+// DockerVolumes holds the volumes of the system engine.
+const DockerVolumes = "/var/lib/docker/volumes"
 
 // metricsDB is the history database of the host service, written while the backup runs. The backup leaves the
 // live file out and saves a copy that the service unit makes first (see the scripts). It is hostservice.MetricsFile
@@ -30,13 +37,17 @@ const machineKey = "/var/lib/qhost-host/vault/machine-key"
 
 // FixedExclude is left out of every regular backup, whatever a person adds: the machine key of the vault, which
 // must not leave the host next to the vault it opens, the backups of the stacks before an update, which stay local,
-// the live history database and the live runtime databases, of which a consistent copy is saved, and the caches of the users. Folders marked
-// with a CACHEDIR.TAG are left out as well (--exclude-caches).
+// the live history database and the live runtime databases, of which a consistent copy is saved, the files of qhost
+// in /usr/local, which its installation brings back, and the caches of the users. Folders marked with a CACHEDIR.TAG
+// are left out as well (--exclude-caches).
 var FixedExclude = []string{
 	machineKey,
 	"/var/lib/qhost-deploy*/backups",
 	metricsDB, metricsDB + "-wal", metricsDB + "-shm",
 	deployState + "/" + runtimeFile, deployState + "/" + runtimeFile + "-wal", deployState + "/" + runtimeFile + "-shm",
+	"/usr/local/bin/qhost", "/usr/local/bin/qhost-control-shell",
+	"/usr/local/lib/systemd/system/qhost.service", "/usr/local/lib/systemd/system/qhost-*",
+	"/usr/local/share/man/man1/qhost.1", "/usr/local/share/man/man1/qhost-*.1", "/usr/local/share/doc/qhost",
 	"/home/*/.cache", "/root/.cache",
 }
 

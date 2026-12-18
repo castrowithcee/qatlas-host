@@ -276,13 +276,14 @@ func TestPortActions(t *testing.T) {
 		want []string
 		from int
 	}{
-		"not wanted": {State{Port: PortDefault}, 0, nil, 0},
-		"start":      {State{Port: PortDefault}, 24680, []string{"ssh.port 24680"}, 0},
-		"start ufw":  {State{Port: PortDefault, UFW: true}, 24680, []string{"firewall.open 24680 tcp SSH server", "ssh.port 24680"}, 0},
-		"trial":      {State{Port: PortTrial, NewPort: 24680, OldPort: 22}, 24680, nil, 0},
-		"finish":     {State{Port: PortBoth, NewPort: 24680, OldPort: 22}, 0, []string{"ssh.port-finish 24680"}, 24680},
-		"finish ufw": {State{Port: PortBoth, NewPort: 24680, OldPort: 22, UFW: true}, 0, []string{"ssh.port-finish 24680", "firewall.close 22 tcp"}, 24680},
-		"moved":      {State{Port: PortMoved}, 24680, nil, 0},
+		"not wanted":      {State{Port: PortDefault}, 0, nil, 0},
+		"start":           {State{Port: PortDefault}, 24680, []string{"ssh.port 24680"}, 0},
+		"start ufw":       {State{Port: PortDefault, UFW: true}, 24680, []string{"firewall.open 24680 tcp SSH server", "ssh.port 24680"}, 0},
+		"start firewalld": {State{Port: PortDefault, Facts: Facts{Firewalld: true}}, 24680, []string{"firewall.open 24680 tcp SSH server", "ssh.port 24680"}, 0},
+		"trial":           {State{Port: PortTrial, NewPort: 24680, OldPort: 22}, 24680, nil, 0},
+		"finish":          {State{Port: PortBoth, NewPort: 24680, OldPort: 22}, 0, []string{"ssh.port-finish 24680"}, 24680},
+		"finish ufw":      {State{Port: PortBoth, NewPort: 24680, OldPort: 22, UFW: true}, 0, []string{"ssh.port-finish 24680", "firewall.close 22 tcp"}, 24680},
+		"moved":           {State{Port: PortMoved}, 24680, nil, 0},
 	} {
 		t.Run(name, func(t *testing.T) {
 			s := tc.s

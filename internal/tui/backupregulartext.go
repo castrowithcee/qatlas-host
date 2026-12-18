@@ -41,6 +41,7 @@ const (
 	textBkrSnapMore      kittui.TextID = "bkr.snapmore"
 	textBkrSnapEmpty     kittui.TextID = "bkr.snapempty"
 	textBkrSettings      kittui.TextID = "bkr.settings"
+	textBkrScope         kittui.TextID = "bkr.scope"
 	textBkrNotOn         kittui.TextID = "bkr.noton"
 	textBkrNeedTarget    kittui.TextID = "bkr.needtarget"
 	textColBkrSnapshot   kittui.TextID = "bkr.colsnapshot"
@@ -162,6 +163,10 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 		"Scope, exceptions and retention (7 daily, 4 weekly and 12 monthly snapshots at first) change with: sudo qhost backup settings --help.",
 		"Umfang, Ausnahmen und Aufbewahrung (zunächst 7 tägliche, 4 wöchentliche und 12 monatliche Stände) ändern sich mit: sudo qhost backup settings --help.",
 	},
+	textBkrScope: {
+		"Every backup saves: %s. It also saves a description of the host (host.json: system, hardware, software, accounts, network and the setup of qhost, never a secret) and the list of installed packages. Of /usr/local it leaves out the files of qhost.",
+		"Jedes Backup sichert: %s. Dazu kommen eine Beschreibung des Hosts (host.json: System, Hardware, Software, Konten, Netz und Einrichtung von qhost, nie ein Geheimnis) und die Liste der installierten Pakete. Von /usr/local fehlen die Dateien von qhost.",
+	},
 	textBkrNotOn: {
 		"The regular backup is not switched on.",
 		"Das regelmäßige Backup ist nicht eingeschaltet.",
@@ -189,8 +194,8 @@ var backupRegularTexts = map[kittui.TextID][2]string{
 		"Das regelmäßige Backup an das Ziel %s (%s) einschalten, zur Zeit %s?",
 	},
 	textWhatBkEnable: {
-		"qhost writes a service and a timer of systemd. From then on the system runs the tool of the target (restic or borg) as root in a sandbox that reads everything, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target; qhost does not run the backup itself. One step runs qhost before each backup, as root outside the sandbox: it asks every deploy service to dump the databases of its stacks while they run, inside each database container with the credentials from that container's own environment, and keeps the last dump of each in its state folder, which the backup saves. A stack set to a short stop is stopped for a moment to copy its data. A failed dump does not stop the backup. Switch it off again with the key on this page.",
-		"qhost schreibt einen Dienst und einen Timer von systemd. Danach führt das System das Werkzeug des Ziels (restic oder borg) als root in einer Sandbox aus, die alles liest, nur ihren Cache, ihr Ergebnis und bei einem Ordner auf dem Host den Ordner des Ziels schreibt und nur das Ziel erreicht. qhost führt das Backup nicht selbst aus. Ein Schritt führt vor jedem Backup qhost aus, als root außerhalb der Sandbox: Er lässt jeden Deploy-Dienst die Datenbanken seiner Stacks sichern, während sie laufen, im jeweiligen Datenbank-Container mit den Zugangsdaten aus dessen eigener Umgebung, und legt den letzten Dump je Datenbank im Zustandsordner des Dienstes ab, den das Backup sichert. Ein Stack mit kurzem Stopp wird für einen Moment angehalten, um seine Daten zu kopieren. Ein gescheiterter Dump hält das Backup nicht auf. Mit der Taste dieser Seite schaltest du es wieder aus.",
+		"qhost writes a service and a timer of systemd. From then on the system runs the tool of the target (restic or borg) as root in a sandbox that reads everything, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target; qhost does not run the backup itself. Before each backup two steps run qhost as root outside the sandbox: one asks every deploy service to dump the databases of its stacks while they run, inside each database container with the credentials from that container's own environment, and keeps the last dump of each in its state folder, which the backup saves, the other writes host.json, a description of the host without a secret. A stack set to a short stop is stopped for a moment to copy its data. A failed step does not stop the backup. Switch it off again with the key on this page.",
+		"qhost schreibt einen Dienst und einen Timer von systemd. Danach führt das System das Werkzeug des Ziels (restic oder borg) als root in einer Sandbox aus, die alles liest, nur ihren Cache, ihr Ergebnis und bei einem Ordner auf dem Host den Ordner des Ziels schreibt und nur das Ziel erreicht. qhost führt das Backup nicht selbst aus. Vor jedem Backup führen zwei Schritte qhost aus, als root außerhalb der Sandbox: Einer lässt jeden Deploy-Dienst die Datenbanken seiner Stacks sichern, während sie laufen, im jeweiligen Datenbank-Container mit den Zugangsdaten aus dessen eigener Umgebung, und legt den letzten Dump je Datenbank im Zustandsordner des Dienstes ab, den das Backup sichert, der andere schreibt host.json, eine Beschreibung des Hosts ohne Geheimnis. Ein Stack mit kurzem Stopp wird für einen Moment angehalten, um seine Daten zu kopieren. Ein gescheiterter Schritt hält das Backup nicht auf. Mit der Taste dieser Seite schaltest du es wieder aus.",
 	},
 	textAskBkOff: {
 		"Switch off the regular backup (target %s)?",

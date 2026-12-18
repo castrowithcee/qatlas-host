@@ -256,9 +256,7 @@ func (s *repoService) handleSet(ctx context.Context, raw json.RawMessage) (any, 
 	if err != nil {
 		return nil, gitFailure(err)
 	}
-	if existing != nil {
-		existing.eng.Wake()
-	} else if _, err := s.set.add(src, conf, rev, nil); err != nil {
+	if err := s.bind(existing, src, conf, rev, a); err != nil {
 		return nil, err
 	}
 	return control.RepoSetResult{URL: a.URL, Dir: a.Dir, Fingerprint: key.Fingerprint, Head: head, Cloned: cloned}, nil

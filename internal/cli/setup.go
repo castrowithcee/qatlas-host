@@ -34,9 +34,9 @@ const setupLong = "Opens the terminal interface on the page Security > First set
 	"   'sudo qhost setup' confirms it and finishes the move with ssh.port-finish.\n\n" +
 	"After that the setup offers more basics, one step at a time. Each shows what it recommends, runs only after your\n" +
 	"answer and can be skipped with s; a step that is done is shown as done and not offered:\n\n" +
-	"6. firewall.enable turns ufw on with SSH open (Debian and Ubuntu, where no other firewall leads), taken back after\n" +
-	"   10 minutes unless a new login confirms it ('sudo qhost setup' there). With Docker, firewall.containers follows.\n" +
-	"   Another firewall (nftables, iptables, firewalld, Plesk) is not taken over here: see Security > Firewall.\n" +
+	"6. firewall.enable turns ufw (Debian and Ubuntu) or firewalld (RHEL family) on with SSH open, where no other\n" +
+	"   firewall leads, taken back after 10 minutes unless a new login confirms it ('sudo qhost setup' there). With Docker, firewall.containers follows.\n" +
+	"   Another firewall (nftables, iptables, Plesk) is not taken over here: see Security > Firewall.\n" +
 	"7. updates.auto-setup sets up automatic security updates without restart, at the time of the schedule.\n" +
 	"8. recipe.install fail2ban blocks addresses with repeated failed logins (apt systems; skipped where fail2ban or\n" +
 	"   CrowdSec runs).\n" +
@@ -47,7 +47,9 @@ const setupLong = "Opens the terminal interface on the page Security > First set
 	"is done already, does not fit (with the reason), is not part of the setup (with the place to do it) or is skipped,\n" +
 	"with every change and its exact commands. A new administrator without a password in the file gets one typed or a\n" +
 	"random one shown once; a password in the file is set and never stored, and the page reminds you that it stands in\n" +
-	"plain text in your local file. One confirmation runs all changes this login can run, one after another, with the\n" +
+	"plain text in your local file. The recipes of the file are installed, taken over where the tool is there already, or\n" +
+	"kept where qhost leads them; a container recipe such as a reverse proxy sets up the deploy service first where none\n" +
+	"is, and the ports of the file are opened after them. One confirmation runs all changes this login can run, one after another, with the\n" +
 	"steps above as actions of 'qhost host apply'; a change that fails stops the rest. Where a step needs a new login\n" +
 	"(the test of the administrator, a new port, the firewall), the run stops there: in the new login the confirmation\n" +
 	"of the port or the firewall is asked as usual, then give the file again with --file or paste it. Each time the file\n" +
@@ -62,6 +64,7 @@ var firstSetupSource = func() *tui.FirstSetup {
 	host.Facts = func(ctx context.Context) firstsetup.Facts {
 		f := firstsetup.ReadFacts(ctx)
 		readFirewallFacts(ctx, &f)
+		f.NoDeploy = !deployInstalled()
 		f.AreasOpen = !deployPresent() && !slices.ContainsFunc(areas.Known, func(a string) bool { return readAreaState(a).Chosen })
 		return f
 	}
@@ -84,12 +87,20 @@ var firstSetupSource = func() *tui.FirstSetup {
 	}
 }
 
-// setupOpenPorts lists the ports ufw opens for everyone, as firewall.open counts them, and says whether firewall.open
+// setupOpenPorts lists the ports ufw or firewalld opens for everyone, as firewall.open counts them, and says whether firewall.open
 // can keep its list of open ports, which lives in the folder of the deploy service.
 func setupOpenPorts() ([]string, bool) {
 	var open []string
-	rules, _ := hostfirewall.ReadUFWRules(hostfirewall.SystemEnv().FS)
-	for _, p := range hostfirewall.OpenPorts(rules) {
+	ctx, env := context.Background(), hostfirewall.SystemEnv()
+	rules, _ := hostfirewall.ReadUFWRules(env.FS)
+	ports := hostfirewall.OpenPorts(rules)
+	if hostfirewall.FirewalldLeads(ctx, env) {
+		if zone, err := hostfirewall.FirewalldDefaultZone(ctx, env); err == nil {
+			listed, _ := hostfirewall.FirewalldPorts(ctx, env, zone, false)
+			ports = hostfirewall.FirewalldOpenPorts(listed, nil)
+		}
+	}
+	for _, p := range ports {
 		open = append(open, fmt.Sprintf("%d/%s", p.Port, p.Protocol))
 	}
 	_, err := os.Stat("/etc/qhost-deploy")
@@ -102,6 +113,8 @@ func readFirewallFacts(ctx context.Context, f *firstsetup.Facts) {
 	r := firewall.Read(ctx, firewall.SystemEnv(), nil)
 	switch r.Kind {
 	case firewall.KindNone, firewall.KindUFW:
+	case firewall.KindFirewalld:
+		f.Firewalld = true
 	default:
 		f.OtherFirewall = string(r.Kind)
 	}

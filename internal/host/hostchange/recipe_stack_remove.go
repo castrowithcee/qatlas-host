@@ -28,7 +28,11 @@ func stackRemoveParts(rec recipe.Recipe) []recipePart {
 			return json.Marshal(stackHeadState{Recipe: rec.Name, Files: filesOf(run.existing, rec.Name)})
 		},
 	}
-	return []recipePart{{partStackHead, stop}, stackRemoveFilesPart(paths, run), stackCommitPart(rec.Name, names)}
+	commit := stackCommitPart(rec.Name, names)
+	if p, ok := proxyOf(rec.Name); ok {
+		commit = proxyLeavePart(commit, p, names)
+	}
+	return []recipePart{{partStackHead, stop}, stackRemoveFilesPart(paths, run), commit}
 }
 
 func existingOf(paths []string) []string {
