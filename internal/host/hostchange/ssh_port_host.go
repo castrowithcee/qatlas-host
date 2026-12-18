@@ -62,6 +62,17 @@ func (h SSHHost) socketMode(ctx context.Context) (bool, error) {
 		"Debian and Ubuntu, where SSH runs as one of them")
 }
 
+// sshUnit names the systemd unit that runs SSH: ssh on Debian and Ubuntu, also where ssh.socket starts it, sshd on the
+// RHEL family.
+func (h SSHHost) sshUnit(ctx context.Context) (string, error) {
+	for _, unit := range []string{"ssh", "sshd"} {
+		if out, _ := h.Env.Run(ctx, "systemctl", "show", "-p", "LoadState", "--value", unit+".service"); strings.TrimSpace(string(out)) == "loaded" {
+			return unit, nil
+		}
+	}
+	return "", Refusef("systemd has neither ssh.service nor sshd.service on this host, so qhost cannot reload SSH")
+}
+
 // sshdPorts are the ports in the configuration of sshd, sorted.
 func (h SSHHost) sshdPorts(ctx context.Context) ([]int, error) {
 	out, err := h.Env.Run(ctx, "sshd", "-T")
