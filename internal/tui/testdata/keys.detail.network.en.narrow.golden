@@ -16,9 +16,9 @@
 ╰─║              at the registries.                  ║─╯
 ╭─║   B          back to before up…                  ║─╮
 │ ║              Returns the stack to the state      ║ │
-╰─║              before its last update.             ║─╯
-╭─║   e          edit                                ║─╮
-│ ║              Edits the selected item.            ║ │
+│ ║              before its last update.             ║ │
+╰─║   e          edit                                ║─╯
+╭─║              Edits the selected item.            ║─╮
 │ ║   b          backup                              ║ │
 │ ║              Opens the backup settings of the    ║ │
 │ ║              stack.                              ║ │
@@ -27,9 +27,9 @@
 │ ║              the stack.                          ║ │
 │ ║   H          checks                              ║ │
 │ ║              Opens the checks that decide        ║ │
-╰─║              whether the stack runs well.        ║─╯
-╭─║   s          clear settings                      ║─╮
-│ ║              Removes all settings of the stack   ║ │
+│ ║              whether the stack runs well.        ║ │
+╰─║   s          clear settings                      ║─╯
+╭─║              Removes all settings of the stack   ║─╮
 │ ║              after asking.                       ║ │
 │ ║   o          log                                 ║ │
 │ ║              Shows the output of the container,  ║ │
@@ -39,9 +39,9 @@
 │ ║              folder.                             ║ │
 │ ║   n          add                                 ║ │
 │ ║              Creates a new item.                 ║ │
-╰─║   d          remove                              ║─╯
-╭─║ 1-11 of 32                                       ║─╮
-│ ║                                                  ║ │
+│ ║   d          remove                              ║ │
+╰─║ 1-11 of 32                                       ║─╯
+╭─║                                                  ║─╮
 │ ║ enter run  / search  esc/k close    ↑ up  ↓ down ║ │
-╰─╚══════════════════════════════════════════════════╝─╯
+│ ╚══════════════════════════════════════════════════╝ │
 G check registries  R reload  q quit  ? help  k actions 

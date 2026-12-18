@@ -15,7 +15,7 @@
 │   1.4.2 -> 1.5.0  Update verfügbar                                           │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────────────────────────────╮
-│ Keine Container dieses Stacks.                                               │
+│ Keine Container dieses Stacks. Sein Deploy legt sie an.                      │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                                                  │
@@ -40,9 +40,9 @@
 ╭─ Freigaben ──────────────────────────────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem  │
 │ Konto arbeitet.                                                              │
-│ Keine Freigaben für diesen Stack.                                            │
+│ Keine Freigaben für diesen Stack. z gibt einem Benutzer eine Aktion darauf   │
+│ frei.                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                                                    │
-│   10-30 14:01  12.0 MiB                                                      │
 G Registries prüfen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                

@@ -16,9 +16,9 @@
 ╰─║              Sucht in den Registries nach        ║─╯
 ╭─║              neueren Images des Stacks.          ║─╮
 │ ║   B          zurück auf Stand …                  ║ │
-╰─║              Setzt den Stack auf den Stand vor   ║─╯
-╭─║              seinem letzten Update zurück.       ║─╮
-│ ║   e          ändern                              ║ │
+│ ║              Setzt den Stack auf den Stand vor   ║ │
+╰─║              seinem letzten Update zurück.       ║─╯
+╭─║   e          ändern                              ║─╮
 │ ║              Bearbeitet den gewählten Eintrag.   ║ │
 │ ║   b          Backup                              ║ │
 │ ║              Öffnet die Sicherungseinstellungen  ║ │
@@ -28,20 +28,20 @@
 │ ║              des Stacks.                         ║ │
 │ ║   H          Prüfung                             ║ │
 │ ║              Öffnet die Prüfungen, die           ║ │
-╰─║              entscheiden, ob der Stack gut       ║─╯
-╭─║              läuft.                              ║─╮
-│ ║   s          Einstellungen ent…                  ║ │
+│ ║              entscheiden, ob der Stack gut       ║ │
+╰─║              läuft.                              ║─╯
+╭─║   s          Einstellungen ent…                  ║─╮
 │ ║              Entfernt alle Einstellungen des     ║ │
-╰─║              Stacks, nach Rückfrage.             ║─╯
-╭─║   o          Log                                 ║─╮
-│ ║              Zeigt die Ausgabe des Containers    ║ │
+│ ║              Stacks, nach Rückfrage.             ║ │
+╰─║   o          Log                                 ║─╯
+╭─║              Zeigt die Ausgabe des Containers    ║─╮
 │ ║              oder des ganzen Stacks.             ║ │
-╰─║   I          Dateien                             ║─╯
-╭─║              Öffnet die Dateien des              ║─╮
-│ ║              Stack-Ordners.                      ║ │
+│ ║   I          Dateien                             ║ │
+╰─║              Öffnet die Dateien des              ║─╯
+╭─║              Stack-Ordners.                      ║─╮
 │ ║   n          hinzufügen                          ║ │
 │ ║ 1-10 von 30                                      ║ │
-╰─║                                                  ║─╯
-╭─║ enter ausführen  / Suchen  esc/k Schließen       ║─╮
-│ ╚══════════════════════════════════════════════════╝ │
+│ ║                                                  ║ │
+│ ║ enter ausführen  / Suchen  esc/k Schließen       ║ │
+╰─╚══════════════════════════════════════════════════╝─╯
 R Neu laden  q Beenden  ? Hilfe  k Aktionen             
