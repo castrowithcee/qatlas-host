@@ -311,3 +311,15 @@ func TestBackupRescheduleMovesOnlyATimerThatIsThere(t *testing.T) {
 		t.Errorf("calls %q", f.w.calls)
 	}
 }
+
+func TestBackupEnableSentenceNamesBothStepsBeforeTheBackup(t *testing.T) {
+	plan, err := BackupHost{}.planEnable(BackupEnableArgs("disk", []string{"mon"}, 90, "UTC"), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{strings.Join(backuprun.DumpsCommand, " "), "/usr/local/bin/qhost backup describe", "description of the host"} {
+		if !strings.Contains(plan.Sentence, want) {
+			t.Errorf("the sentence lacks %q: %s", want, plan.Sentence)
+		}
+	}
+}

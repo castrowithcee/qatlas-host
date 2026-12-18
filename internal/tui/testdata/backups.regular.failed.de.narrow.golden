@@ -15,7 +15,7 @@
 │ Fehler der Prüfung: ciphertext verification failed                           │
 │ ⚠ Der letzte Lauf endete nicht gut, die neuesten Daten sind womöglich nicht  │
 │ gesichert. Die Übersicht warnt, bis ein Lauf gut endet.                      │
-╰──────────────────────────────────────────────────────────────────────────────╯
+│ Jedes Backup sichert: /etc, /home, /root, /srv, /opt,                        │
   STAND     ZEIT              GRÖßE     NEUE DATEN                              
   ────────────────────────────────────────────────                              
 > a1b2c3d4  2026-03-04 01:00  48.0 GiB  312.0 MiB                               

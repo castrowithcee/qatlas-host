@@ -2,6 +2,7 @@ package cli
 
 import (
 	"slices"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -24,14 +25,13 @@ var backupEnableLong = "enable runs the action backup.enable as root: it switche
 	"target too. The system runs each backup: restic as root in a sandbox that reads every file, writes only its cache\n" +
 	backuprun.CacheDir + ", its result " + backuprun.ResultPath + " and, for a folder on the host, the folder of the target, and reaches only the target, with the key and\n" +
 	"the access of the target through LoadCredentialEncrypted=. It waits for its turn among the heavy tasks of the host\n" +
-	"(" + backuprun.HeavyTurn + "), lets every deploy service dump the databases of its stacks ('qhost backup dumps', the one\n" +
-	"step that runs qhost, as root outside the sandbox; a failed dump does not stop the backup), saves the list of the\n" +
-	"installed packages, a consistent copy of the history\n" +
-	"database of the host service and the scope, and then removes the snapshots beyond the retention with restic\n" +
-	"forget --prune. The scope is /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes and the state of qhost\n" +
-	"(/var/lib/qhost, /var/lib/qhost-deploy*, /var/lib/qhost-host/journal); the machine key of the vault, the backups\n" +
-	"of the stacks before an update and caches are always left out. 'qhost backup settings' extends the scope, leaves\n" +
-	"out more and sets the retention. Without --confirm it shows the sentence and the commands and exits with code 2."
+	"(" + backuprun.HeavyTurn + "), lets every deploy service dump the databases of its stacks ('qhost backup dumps') and\n" +
+	"describes the host ('qhost backup describe'), the two steps that run qhost, as root outside the sandbox; a failed\n" +
+	"step does not stop the backup. It saves the list of the installed packages, the description of the host, a consistent\n" +
+	"copy of the history database of the host service and the scope, and then removes the snapshots beyond the retention\n" +
+	"with restic forget --prune. The scope is " + strings.Join(backuprun.DefaultInclude, ", ") + "; the machine key of the\n" +
+	"vault, the backups of the stacks before an update, the files of qhost in /usr/local and caches are always left out.\n" +
+	"'qhost backup settings' extends the scope, leaves out more and sets the retention. Without --confirm it shows the sentence and the commands and exits with code 2."
 
 func newBackupRegularCommands(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) []*cobra.Command {
 	enable := backupChangeCommand(program, secrets, &cobra.Command{

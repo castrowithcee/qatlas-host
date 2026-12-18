@@ -87,7 +87,7 @@ Example:
 
 - It writes a service and a timer of systemd; the system runs restic, not qhost.
 - The run reads every file, writes only its cache, its result and, for a folder on the host, the folder of the target, and reaches only the target.
-- It saves /etc, /home, /root, /srv, /opt, the Docker volumes, the state of qhost and the package list.
+- It saves /etc, /home, /root, /srv, /opt, /usr/local without the files of qhost, the crontabs, the Docker volumes, the state of qhost, the key files of the control stations, the package list and a description of the host. status lists the scope.
 
 Example:
   sudo qhost backup enable offsite --confirm`,

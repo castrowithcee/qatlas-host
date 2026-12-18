@@ -7,16 +7,16 @@
 │ Target: none chosen yet                                                      │
 │ Time: sun 01:00 UTC (the backup place of the schedule)                       │
 │ Last run: none yet                                                           │
+│ Every backup saves: /etc, /home, /root, /srv, /opt, /var/lib/docker/volumes, │
+│ /var/lib/qhost, /var/lib/qhost-deploy*, /var/lib/qhost-host/journal,         │
+│ /usr/local, /var/spool/cron, /var/lib/qhost-control/.ssh/authorized_keys,    │
+│ /var/lib/qhost-control-propose/.ssh/authorized_keys. It also saves a         │
+│ description of the host (host.json: system, hardware, software, accounts,    │
+│ network and the setup of qhost, never a secret) and the list of installed    │
+│ packages. Of /usr/local it leaves out the files of qhost.                    │
 ╰──────────────────────────────────────────────────────────────────────────────╯
                                                                                 
-  Scope, exceptions and retention (7 daily, 4 weekly and 12 monthly snapshots at
-  first) change with: sudo qhost backup settings --help.                        
   No snapshot listed yet. The list fills after a run.                           
-                                                                                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
                                                                                 
                                                                                 
                                                                                 
