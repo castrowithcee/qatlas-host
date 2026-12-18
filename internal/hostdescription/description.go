@@ -238,7 +238,7 @@ type Qhost struct {
 	// DeployServices are the engines with a deploy service.
 	DeployServices []string `json:"deploy_services,omitzero"`
 	// Stations are the control stations that reach this host, ControlledHosts the addresses of the hosts that this
-	// host reaches as a control station.
+	// host reaches as a control station, or the machine in qrelay of one without an address.
 	Stations        []Station `json:"control_stations,omitzero"`
 	ControlledHosts []string  `json:"controlled_hosts,omitzero"`
 }

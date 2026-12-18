@@ -171,7 +171,11 @@ func (h Host) controlledHosts(context.Context) ([]string, error) {
 		return nil, err
 	}
 	for _, p := range list {
-		name, err := plain(p.Address)
+		address := p.Address
+		if address == "" && p.Relay != nil {
+			address = p.Relay.Machine // reached over qrelay only
+		}
+		name, err := plain(address)
 		if err != nil {
 			return nil, err
 		}
