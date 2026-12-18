@@ -126,6 +126,15 @@ Examples:
   sudo qhost backup dumps
   qhost backup dumps --last`,
 
+	"backup describe": `describe writes a description of this host into the running backup; the service of the regular backup starts it, not a person.
+
+- It names the system, hardware, size and load, software, accounts, network, firewall and the setup of qhost, so you can compare a new server before a restore.
+- It never holds passwords, keys, tokens or the content of units, crontabs and .env files.
+- A value that cannot be read is named in unavailable; the backup goes on either way.
+
+Example:
+  sudo qhost backup run --confirm`,
+
 	"backup status": `status shows whether the regular backup is on, its target and schedule and the result of its last run.
 
 - It reads through the host service, without sudo: when the last run ended, how long it took, size, new data, the failed step, the error and the stacks whose dump failed (last_dumps_failed).

@@ -34,10 +34,39 @@ const (
 )
 
 // DumpsCommand lets the deploy services dump the databases of their stacks before the backup saves their state. It
-// is the one step that runs qhost and the one outside the sandbox (+), since it talks to the deploy services, which
+// runs outside the sandbox (+), as only DescribeCommand does besides it, since it talks to the deploy services, which
 // talk to the container engines. Its failure (-), qhost missing included, never stops the backup: the files of the
 // databases are then saved as they are.
 var DumpsCommand = []string{"/usr/local/bin/qhost", "backup", "dumps"}
+
+// DescribeCommand writes the description of the host into the staging folder. It runs outside the sandbox (+), which
+// would keep it from the firewall, the package manager and systemd, and setpriv takes every capability but two from it:
+// dac_read_search reads every file and net_admin is what nft and iptables need to list rules. setpriv does not set
+// no-new-privs, because SELinux then denies the package manager its own domain. Like DumpsCommand it never stops the
+// backup (-).
+var DescribeCommand = []string{"/usr/bin/setpriv", "--bounding-set=-all,+dac_read_search,+net_admin", "--inh-caps=-all",
+	"/usr/local/bin/qhost", "backup", "describe"}
+
+// Describes reports whether the content of the service unit describes the host (DescribeCommand); a unit an earlier
+// release wrote does not, and its scope lacks the paths that came with the description.
+func Describes(unit string) bool { return strings.Contains(unit, strings.Join(DescribeCommand, " ")) }
+
+// What the steps before DescribeCommand leave for it, and where it writes.
+const (
+	// RunDir holds the files of the current run and exists only during one.
+	RunDir = CacheDir + "/run"
+	// StagingDir is saved with every backup.
+	StagingDir = CacheDir + "/host"
+	// DescriptionPath is the description of the host in StagingDir.
+	DescriptionPath = StagingDir + "/host.json"
+	// MetricsCopy is the copy of the history database of the host service, RuntimeCopies the folder with the copy of the
+	// runtime database of each deploy instance, named after its state folder; both may have a write-ahead log beside them.
+	MetricsCopy   = StagingDir + "/" + metricsCopy
+	RuntimeCopies = StagingDir + "/" + runtimeCopies
+
+	metricsCopy   = "metrics.db"
+	runtimeCopies = "runtime"
+)
 
 // HeavyTurn is the turn of the backup in the line of heavy tasks; the run starts once the unit has it.
 var HeavyTurn = ownunits.Instance(ownunits.HeavyTurn, "backup")
@@ -53,9 +82,9 @@ func Timer(calendar string) string {
 
 // Service is the service unit of the regular backup with the settings s to their target t; packages is the
 // command that lists the installed packages (PackageList). It first lets the deploy services dump the databases of
-// the stacks (DumpsCommand), then runs the tool of the target as root in a sandbox that reads everything, writes only
-// its cache and state folders (and the folder of a local target) and reaches only the target as far as systemd can
-// express it. The credentials of the target reach the tool only through LoadCredentialEncrypted=.
+// the stacks (DumpsCommand) and describes the host (DescribeCommand), then runs the tool of the target as root in a
+// sandbox that reads everything, writes only its cache and state folders (and the folder of a local target) and reaches
+// only the target as far as systemd can express it. The credentials of the target reach the tool only through LoadCredentialEncrypted=.
 func Service(s Settings, t backuptarget.Target, packages []string) (string, error) {
 	return hostLayout.service(s, t, packages)
 }
@@ -76,7 +105,7 @@ func (l layout) service(s Settings, t backuptarget.Target, packages []string) (s
 	w := &unitWriter{}
 	w.line("# Written by qhost. The regular backup of the host: " + string(t.Program()) + " saves the scope to the target " + s.Target + ",")
 	w.line("# then forgets the snapshots beyond the retention. qhost writes this file and reads the result; it runs only the",
-		"# dumps of the databases of the stacks first, and the backup runs on when they fail.")
+		"# dumps of the databases of the stacks and the description of the host first, and the backup runs on when they fail.")
 	w.line("[Unit]", "Description=qhost regular backup of the host to the target "+s.Target)
 	w.line("Wants="+HeavyTurn, "After="+HeavyTurn)
 	limits := network(t)
@@ -110,8 +139,9 @@ func credentials(w *unitWriter, repo backuptarget.Repo) {
 	}
 }
 
-// steps writes the commands of a run: the start, the dumps of the databases, the package list, the copy of the history database, the list of
-// the paths that exist, the backup, the retention and the list of the snapshots, and at the end, whatever happened, the result.
+// steps writes the commands of a run: the start, the dumps of the databases, the package list, the copy of the history
+// database, the description of the host, the list of the paths that exist, the backup, the retention and the list of the
+// snapshots, and at the end, whatever happened, the result.
 // borg frees the space of the retention in a second command of the step forget. The steps from the backup to the list
 // of the snapshots share one ExecStart=.
 func (l layout) steps(w *unitWriter, s Settings, repo backuptarget.Repo, packages []string) {
@@ -122,6 +152,7 @@ func (l layout) steps(w *unitWriter, s Settings, repo backuptarget.Repo, package
 	w.exec("ExecStartPre=-+", DumpsCommand...)
 	w.exec("ExecStartPre=", append(capture(stepPackages, l.staging()+"/packages.txt"), packages...)...)
 	w.exec("ExecStartPre=", append(capture(stepMetrics, "/dev/null"), append(sh, l.metricsScript())...)...)
+	w.exec("ExecStartPre=-+", DescribeCommand...)
 	include := append(append(sh, includeScript(borg), stepInclude), s.IncludeAll()...)
 	w.exec("ExecStartPre=", append(append(capture(stepInclude, l.run()+"/include"), include...), l.staging())...)
 	// Everything that reads the credentials of the target is one command, see chain.
