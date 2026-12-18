@@ -54,6 +54,9 @@ type folderHost struct {
 	instances func() ([]deploysetup.Instance, error)
 	// waitService returns once the control socket of the service answers.
 	waitService func(ctx context.Context) error
+	// waitNoRun returns once the service has no run in progress that a restart would cut off, and says on notice
+	// what it waits for.
+	waitNoRun func(ctx context.Context, notice io.Writer) error
 	// readOnly reports whether the file system of a path lies read-only.
 	readOnly func(path string) (bool, error)
 	// sameFS reports whether two existing paths lie on the same file system, as a rename between them needs.
@@ -79,6 +82,7 @@ var folders = folderHost{
 		return deploysetup.Instances(deploySetup.host.Root)
 	},
 	waitService: waitForService,
+	waitNoRun:   waitForNoRun,
 	readOnly:    pathOnReadOnlyFS,
 	sameFS:      pathsOnSameFS,
 	lchown:      os.Lchown,
@@ -165,7 +169,7 @@ func folderFailure(message string, cause error) error {
 
 // grant makes the stack folder usable by the service: it creates a missing folder when create is set, gives it the
 // SELinux label of the containers where SELinux is active, adds the folder to the drop-in and, when anything changed,
-// reloads systemd, restarts the service and waits for its control socket. The caller has confirmed the path before it
+// reloads systemd, restarts the service once no run is in progress and waits for its control socket. The caller has confirmed the path before it
 // passes create. A label that could not be set is a warning on notice: the folder is bound all the same.
 func (h folderHost) grant(ctx context.Context, dir string, create bool, notice io.Writer) error {
 	labelErr, err := h.grantFolder(ctx, dir, create, notice)
@@ -207,6 +211,11 @@ func (h folderHost) grantFolder(ctx context.Context, dir string, create bool, no
 		_, _ = fmt.Fprintf(notice, "Created the stack folder %s (owner %s:%s, mode %04o).\n", dir, t.account(), t.account(), folderMode)
 	}
 	labelErr = labelStackFolder(ctx, dir, notice)
+	if data, _ := os.ReadFile(h.dropIn(t)); created || !hasEntry(string(data), dir) {
+		if err := h.waitNoRun(ctx, notice); err != nil {
+			return nil, err
+		}
+	}
 	added, err := h.addToDropIn(t, dir)
 	if err != nil {
 		return nil, err
