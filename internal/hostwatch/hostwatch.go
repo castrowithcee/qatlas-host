@@ -11,7 +11,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/pairings"
 	"github.com/castrowithcee/qatlas-host/internal/stationquery"
@@ -31,13 +30,14 @@ const (
 // the latest result of each in memory. A round never runs twice at once: a request that comes while one runs
 // waits for that one.
 type Watch struct {
-	StateDir string
-	// AreaFile is the file of the purpose areas, read at the start of every round and every request.
-	AreaFile string
-	Log      *slog.Logger
-	NewTick  func(time.Duration) (<-chan time.Time, func())
+	// Files keeps the keys and pairings of this instance.
+	Files pairings.Storage
+	// AreaOn reports whether the purpose area control is on. It is asked at the start of every round and every request.
+	AreaOn  func() bool
+	Log     *slog.Logger
+	NewTick func(time.Duration) (<-chan time.Time, func())
 	// KeyMu is the lock of the owner over the keys and pairings; Swapped records a host that moved to the current key.
-	KeyMu   *sync.Mutex
+	KeyMu   sync.Locker
 	Swapped func(pairings.Pairing, time.Time)
 
 	ctx context.Context
@@ -53,31 +53,38 @@ type Watch struct {
 // Key identifies the host of p among the results.
 func Key(p pairings.Pairing) string { return p.HostKeyFingerprint + "|" + stationquery.Name(p) }
 
-func (w *Watch) areaOn() bool {
-	on, _, err := areas.Enabled(w.AreaFile, areas.Control, func() bool { return false })
-	return err == nil && on
-}
-
 // Start runs the rounds until ctx ends; the returned function waits for them.
 func (w *Watch) Start(ctx context.Context) (wait func()) {
+	wait = w.Attach(ctx)
+	w.Poll()
+	return wait
+}
+
+// Attach ends every question to a host with ctx. It comes before any other call and starts no round by itself; the
+// returned function waits for the rounds.
+func (w *Watch) Attach(ctx context.Context) (wait func()) {
 	w.ctx = ctx
+	return w.wg.Wait
+}
+
+// Poll runs a round now and then one after each interval.
+func (w *Watch) Poll() {
 	tick, stop := w.NewTick(hostsInterval)
 	w.wg.Go(func() {
 		defer stop()
 		for {
 			select {
 			case <-w.join():
-			case <-ctx.Done():
+			case <-w.ctx.Done():
 				return
 			}
 			select {
-			case <-ctx.Done():
+			case <-w.ctx.Done():
 				return
 			case <-tick:
 			}
 		}
 	})
-	return w.wg.Wait
 }
 
 // join returns a channel that closes when a round that started after the call ended or, when one runs already,
@@ -102,14 +109,10 @@ func (w *Watch) join() <-chan struct{} {
 
 // list returns the pairings, or none with the area off.
 func (w *Watch) list() ([]pairings.Pairing, error) {
-	if !w.areaOn() {
+	if !w.AreaOn() {
 		return nil, nil
 	}
-	store, err := pairings.Open(w.StateDir)
-	if err != nil {
-		return nil, err
-	}
-	return store.List()
+	return pairings.Open(w.Files).List()
 }
 
 // prepare returns the pairings and the keys of this instance, after it moved each pairing with an open swap to the
@@ -121,10 +124,10 @@ func (w *Watch) prepare() ([]pairings.Pairing, pairings.Keys, error) {
 	if err != nil || len(list) == 0 {
 		return nil, pairings.Keys{}, err
 	}
-	if _, err := pairings.LoadOrCreateKey(w.StateDir); err != nil {
+	if _, err := pairings.LoadOrCreateKey(w.Files); err != nil {
 		return nil, pairings.Keys{}, err
 	}
-	keys, err := pairings.LoadKeys(w.StateDir)
+	keys, err := pairings.LoadKeys(w.Files)
 	if err != nil || !slices.ContainsFunc(list, keys.SwapOpen) {
 		return list, keys, err
 	}
@@ -132,7 +135,7 @@ func (w *Watch) prepare() ([]pairings.Pairing, pairings.Keys, error) {
 	if list, err = w.list(); err != nil {
 		return nil, pairings.Keys{}, err
 	}
-	keys, err = pairings.LoadKeys(w.StateDir)
+	keys, err = pairings.LoadKeys(w.Files)
 	return list, keys, err
 }
 
@@ -183,13 +186,13 @@ func (w *Watch) Hosts(refresh bool) (control.HostsResult, error) {
 		case <-w.ctx.Done():
 		}
 	}
-	res := control.HostsResult{AreaOn: w.areaOn(), Hosts: []control.HostEntry{}}
+	res := control.HostsResult{AreaOn: w.AreaOn(), Hosts: []control.HostEntry{}}
 	list, err := w.list()
 	if err != nil {
 		w.Log.Warn("the list of pairings cannot be read", "error", err.Error())
 		return control.HostsResult{}, errors.New("the list of pairings cannot be read")
 	}
-	keys, err := pairings.LoadKeys(w.StateDir)
+	keys, err := pairings.LoadKeys(w.Files)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		w.Log.Warn("the keys of this instance cannot be read", "error", err.Error())
 		return control.HostsResult{}, errors.New("the keys of this instance cannot be read")
@@ -227,11 +230,7 @@ func hostEntry(p pairings.Pairing, r stationquery.Result, checked bool) control.
 // returns the result of each moved pairing by Key. The caller holds KeyMu.
 func (w *Watch) SwapOpen(keys pairings.Keys, list []pairings.Pairing) map[string]stationquery.SwapResult {
 	out := map[string]stationquery.SwapResult{}
-	store, err := pairings.Open(w.StateDir)
-	if err != nil {
-		w.Log.Error("the list of pairings cannot be used", "error", err.Error())
-		return out
-	}
+	store := pairings.Open(w.Files)
 	current := pairings.Fingerprint(keys.Current)
 	var mu sync.Mutex
 	keep := func(p pairings.Pairing, holds, trying string) error {
@@ -266,7 +265,7 @@ func (w *Watch) SwapOpen(keys pairings.Keys, list []pairings.Pairing) map[string
 		})
 	}
 	wg.Wait()
-	if err := pairings.Prune(w.StateDir); err != nil {
+	if err := pairings.Prune(w.Files); err != nil {
 		w.Log.Warn("the older keys of this instance cannot be dropped", "error", err.Error())
 	}
 	return out

@@ -37,6 +37,7 @@
 # host by name; qhost control proposals lists it as open, the first host rejects it with a reason, and the list shows
 # it as rejected with that reason. A proposal for the updates is withdrawn with qhost control withdraw, the first host
 # shows it as withdrawn and nothing applied it. The area control of the second host goes back to what it was.
+# Then a user of the second host without root couples an own control station; see control-own.sh.
 # The second host runs only for this section, without the volumes of the first host.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -264,6 +265,7 @@ scenario_control_pairing() {
 
 	scenario_control_keys_end
 	scenario_control_propose
+	scenario_control_own
 
 	step 'with the area control off the first host lists nothing, the second host invites and the first redeems the token'
 	cs_id=e2e-hosts

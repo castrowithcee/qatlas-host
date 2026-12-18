@@ -15,7 +15,7 @@ import (
 // Coupled returns the pairing of the host called name, as control.HostEntry.Name, when this station may propose there.
 // With another role the pairing comes with the error, so the caller can still name it.
 func (w *Watch) Coupled(name string) (pairings.Pairing, error) {
-	if !w.areaOn() {
+	if !w.AreaOn() {
 		return pairings.Pairing{}, control.NewError(control.CodeControlAreaOff, "the purpose area control is off on this host")
 	}
 	list, err := w.list()
@@ -72,7 +72,7 @@ func (w *Watch) Proposals(p pairings.Pairing) (control.StationProposalsResult, e
 }
 
 func (w *Watch) keys() (pairings.Keys, error) {
-	keys, err := pairings.LoadKeys(w.StateDir)
+	keys, err := pairings.LoadKeys(w.Files)
 	if err != nil {
 		w.Log.Warn("the keys of this instance cannot be read", "error", err.Error())
 		return keys, control.NewError(control.CodeInternal, "the keys of this instance cannot be read")

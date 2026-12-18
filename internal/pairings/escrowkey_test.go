@@ -14,12 +14,12 @@ import (
 
 func TestTheKeyForTheBackupKeysIsMadeOnceAndASwapOfTheSSHKeyLeavesItAlone(t *testing.T) {
 	dir := t.TempDir()
-	if _, err := LoadEscrowKey(dir); !errors.Is(err, fs.ErrNotExist) {
+	if _, err := LoadEscrowKey(Folder(dir)); !errors.Is(err, fs.ErrNotExist) {
 		t.Fatalf("without a file: %v", err)
 	}
-	_, err := LoadOrCreateKey(dir)
+	_, err := LoadOrCreateKey(Folder(dir))
 	ok(t, err)
-	key, err := LoadOrCreateEscrowKey(dir)
+	key, err := LoadOrCreateEscrowKey(Folder(dir))
 	ok(t, err)
 	if info, err := os.Stat(filepath.Join(dir, EscrowKeyFile)); err != nil || info.Mode().Perm() != 0o600 {
 		t.Fatalf("key file: %v, %v", info, err)
@@ -27,10 +27,10 @@ func TestTheKeyForTheBackupKeysIsMadeOnceAndASwapOfTheSSHKeyLeavesItAlone(t *tes
 	before := readFile(t, dir, EscrowKeyFile)
 	sealed, err := keyescrow.Seal(key.Recipient(), "nas", "invented-backup-key")
 	ok(t, err)
-	_, err = Rotate(dir)
+	_, err = Rotate(Folder(dir))
 	ok(t, err)
-	ok(t, Prune(dir))
-	again, err := LoadOrCreateEscrowKey(dir)
+	ok(t, Prune(Folder(dir)))
+	again, err := LoadOrCreateEscrowKey(Folder(dir))
 	ok(t, err)
 	if got, err := again.Open(sealed, "nas"); err != nil || got != "invented-backup-key" || readFile(t, dir, EscrowKeyFile) != before {
 		t.Fatalf("after the swap: %v", err)
@@ -51,7 +51,7 @@ func TestADamagedOrNewerKeyForTheBackupKeysIsRefusedAndKept(t *testing.T) {
 	} {
 		dir := t.TempDir()
 		ok(t, os.WriteFile(filepath.Join(dir, EscrowKeyFile), []byte(c.content), 0o600))
-		_, err := LoadOrCreateEscrowKey(dir)
+		_, err := LoadOrCreateEscrowKey(Folder(dir))
 		if err == nil || errors.Is(err, formatnum.ErrFormat) != c.format || strings.Contains(err.Error(), other.Text()[:20]) {
 			t.Errorf("%s: %v", name, err)
 		}
@@ -67,7 +67,7 @@ func TestADamagedOrNewerKeyForTheBackupKeysIsRefusedAndKept(t *testing.T) {
 func TestTheKeyForTheBackupKeysIsNeverWrittenOverALink(t *testing.T) {
 	dir := t.TempDir()
 	ok(t, os.Symlink(filepath.Join(dir, "elsewhere"), filepath.Join(dir, EscrowKeyFile)))
-	if _, err := LoadOrCreateEscrowKey(dir); err == nil {
+	if _, err := LoadOrCreateEscrowKey(Folder(dir)); err == nil {
 		t.Fatal("a link was accepted")
 	}
 	if _, err := os.Lstat(filepath.Join(dir, "elsewhere")); err == nil {

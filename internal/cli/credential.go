@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
 )
@@ -28,9 +29,7 @@ var (
 	readHidden  = func(f *os.File) ([]byte, error) { return term.ReadPassword(int(f.Fd())) }
 )
 
-func usageFailure(message, next string) error {
-	return &cli.Failure{Code: output.CodeUsage, Message: message, NextStep: next, Usage: true}
-}
+func usageFailure(message, next string) error { return clitext.UsageFailure(message, next) }
 
 func newCredentialCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor) *cobra.Command {
 	group := &cobra.Command{

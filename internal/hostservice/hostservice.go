@@ -27,7 +27,6 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/admins"
-	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/displayname"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
@@ -37,10 +36,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
-	"github.com/castrowithcee/qatlas-host/internal/hostwatch"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
+	"github.com/castrowithcee/qatlas-host/internal/station"
 )
 
 // DefaultStateDir is the state directory of the host service under systemd's StateDirectory convention.
@@ -112,9 +111,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	defer s.startProfileSource(ctx, cfg, now)()
 	log.Info("host service started")
 	sweepDone := s.startSweep(ctx)
-	s.hosts = &hostwatch.Watch{StateDir: cfg.StateDir, AreaFile: cmp.Or(cfg.areaFile, areas.FilePath), Log: log, KeyMu: &s.keyMu, Swapped: s.recordSwap,
-		NewTick: cmpTicker(cfg.hostsTicker)}
-	hostsDone := s.hosts.Start(ctx)
+	s.station = s.newStation(cfg, log)
+	hostsDone := s.station.Hosts.Start(ctx)
 	stationsDone := s.serveStations(ctx, cfg.StationEndpoints)
 	s.serve(ctx, l, "")
 	stationsDone()
@@ -216,8 +214,8 @@ type server struct {
 	// keyMu lets one redemption, swap of the key or catch-up of a round change the keys and pairings of this
 	// instance at a time. It is held over network work and never together with the lock inside hostwatch.Watch.
 	keyMu sync.Mutex
-	// hosts asks the hosts this instance is coupled to; set before the first request.
-	hosts *hostwatch.Watch
+	// station is this host as a control station; set before the first request.
+	station *station.Station
 	// recipes are the recipes whose secret settings the vault takes.
 	recipes *recipe.Registry
 	// recipeState and cscliPath are where the list of bans looks for CrowdSec.

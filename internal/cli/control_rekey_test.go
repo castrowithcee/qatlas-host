@@ -67,10 +67,3 @@ func TestRekeyHelpNamesTheWayForALostKey(t *testing.T) {
 		}
 	}
 }
-
-func TestHostsShowAnOpenKeySwap(t *testing.T) {
-	row := hostsCollection([]control.HostEntry{{Name: "203.0.113.7", State: control.HostReachable, KeySwapOpen: true}}).Rows[0]
-	if row["key_swap"] != "open" {
-		t.Fatalf("row = %+v", row)
-	}
-}

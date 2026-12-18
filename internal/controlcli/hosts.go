@@ -1,7 +1,6 @@
-package cli
+package controlcli
 
 import (
-	"errors"
 	"maps"
 	"slices"
 	"strings"
@@ -12,7 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
-	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -27,7 +26,7 @@ var unreachableReasons = map[string]string{
 	"timeout":        "the host did not answer in time",
 }
 
-func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
+func newHostsCommand(program *cobracli.Program, env Env) *cobra.Command {
 	var refresh bool
 	var group string
 	cmd := &cobra.Command{
@@ -52,17 +51,21 @@ func newControlHostsCommand(program *cobracli.Program, state *notRunning) *cobra
 			"'sudo qhost control rekey'; the host service moves it at its next contact. group is the group of the host on this\n" +
 			"control station ('sudo qhost control group set'): the rows are ordered by group, hosts without one last, and --group\n" +
 			"shows one group only, or with --group \"\" the hosts without a group. The host service answers; an administrator\n" +
-			"in the group qhost needs no sudo.",
-		Args:    cobra.NoArgs,
-		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
+			"in the group qhost needs no sudo. Your own control station keeps the answers in the memory of the process only, so it always asks\n" +
+			"the hosts now, with or without --refresh." + ownHelp,
+		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
-			var res control.HostsResult
-			err := callFor(c.Context(), control.HostsTimeout, hostEndpoint(), control.HostsCommand, control.HostsArgs{Refresh: refresh}, &res)
-			if errors.Is(err, client.ErrNotRunning) {
-				state.seen = true
-			}
+			b, err := env.open(c, "hosts", "control hosts", false)
 			if err != nil {
-				return hostFailure(err)
+				return err
+			}
+			defer b.Close()
+			if err := b.Open(c, false); err != nil {
+				return err
+			}
+			var res control.HostsResult
+			if err := b.Run(c.Context(), control.HostsTimeout, control.HostsCommand, control.HostsArgs{Refresh: refresh}, &res); err != nil {
+				return b.Failure(err)
 			}
 			if !res.AreaOn {
 				return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
@@ -99,7 +102,7 @@ func inGroup(hosts []control.HostEntry, group string) ([]control.HostEntry, erro
 		if delete(names, ""); len(names) > 0 {
 			have = "the groups are " + strings.Join(slices.Sorted(maps.Keys(names)), ", ")
 		}
-		return nil, usageFailure("no host belongs to the group "+group, "Name a group that exists: "+have+".")
+		return nil, clitext.UsageFailure("no host belongs to the group "+group, "Name a group that exists: "+have+".")
 	}
 	return out, nil
 }

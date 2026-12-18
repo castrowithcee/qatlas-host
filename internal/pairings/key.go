@@ -1,6 +1,7 @@
 // Package pairings keeps what this host holds as a control station: its own SSH keys, its key for the backup keys of
-// the coupled hosts and the hosts it is coupled to. All live in the state folder of the host service and hold no
-// secret of another host. The host service serializes every change of the files.
+// the coupled hosts and the hosts it is coupled to. All live in a Storage, for the host service the files of its state
+// folder, and hold no secret of another host. The owner of the Storage serializes the steps that change more than one
+// document.
 package pairings
 
 import (
@@ -11,10 +12,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
-	"os"
-	"path/filepath"
 
-	"github.com/castrowithcee/qatlas-kit/configfile"
 	"golang.org/x/crypto/ssh"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
@@ -57,13 +55,11 @@ func (k Keys) Find(fp string) ssh.Signer {
 	return nil
 }
 
-// LoadOrCreateKey returns the current key of this instance and makes it on first use. The file is created with
-// access for the service alone, never over an existing file or link; a file of another format number is refused
-// and kept.
-func LoadOrCreateKey(stateDir string) (ssh.Signer, error) {
-	path := filepath.Join(stateDir, KeyFile)
+// LoadOrCreateKey returns the current key of this instance and makes it on first use, never over an existing document; one
+// of another format number is refused and kept.
+func LoadOrCreateKey(files Storage) (ssh.Signer, error) {
 	for range 2 {
-		keys, err := LoadKeys(stateDir)
+		keys, err := LoadKeys(files)
 		if err == nil {
 			return keys.Current, nil
 		}
@@ -76,19 +72,19 @@ func LoadOrCreateKey(stateDir string) (ssh.Signer, error) {
 			data, err = json.Marshal(keyDoc{Schema: keySchema, PrivateKey: text})
 		}
 		if err == nil {
-			err = configfile.WriteNewPrivateFile(path, data)
+			err = create(files, KeyFile, data)
 		}
-		if err != nil && !errors.Is(err, fs.ErrExist) {
+		if err != nil {
 			return nil, err
 		}
 	}
-	return nil, fmt.Errorf("%s cannot be created", path)
+	return nil, fmt.Errorf("%s cannot be created", files.Where(KeyFile))
 }
 
-// LoadKeys reads the keys of this instance; a missing file is fs.ErrNotExist.
-func LoadKeys(stateDir string) (Keys, error) {
-	path := filepath.Join(stateDir, KeyFile)
-	data, err := os.ReadFile(path)
+// LoadKeys reads the keys of this instance; a missing document is fs.ErrNotExist.
+func LoadKeys(files Storage) (Keys, error) {
+	path := files.Where(KeyFile)
+	data, err := files.Read(KeyFile)
 	if err != nil {
 		return Keys{}, err
 	}
@@ -139,34 +135,11 @@ func (k Keys) texts(list []ssh.Signer, named map[string]bool) []string {
 	return out
 }
 
-// writeKeys replaces the key file with current and older, in PEM form.
-func writeKeys(stateDir, current string, older []string) error {
+// writeKeys replaces the keys with current and older, in PEM form.
+func writeKeys(files Storage, current string, older []string) error {
 	data, err := json.Marshal(keyDoc{Schema: keySchema, PrivateKey: current, OlderKeys: older})
 	if err != nil {
 		return err
 	}
-	return replaceKeys(stateDir, data)
-}
-
-// replaceKeys writes data as the key file: a new private file next to it, synced and renamed over it, so the file
-// holds either the old or the new keys, never follows a link and leaves no copy of a dropped key behind.
-func replaceKeys(stateDir string, data []byte) error {
-	path := filepath.Join(stateDir, KeyFile)
-	tmp := path + ".new"
-	if err := os.Remove(tmp); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return err
-	}
-	if err := configfile.WriteNewPrivateFile(tmp, data); err != nil {
-		return err
-	}
-	if err := os.Rename(tmp, path); err != nil {
-		_ = os.Remove(tmp)
-		return err
-	}
-	dir, err := os.Open(stateDir)
-	if err != nil {
-		return err
-	}
-	defer func() { _ = dir.Close() }()
-	return dir.Sync()
+	return files.Change(KeyFile, func([]byte) ([]byte, error) { return data, nil })
 }

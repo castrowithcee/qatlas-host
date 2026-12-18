@@ -46,9 +46,8 @@ func ok(t *testing.T, err error) {
 func TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap(t *testing.T) {
 	dir := t.TempDir()
 	key, pairs := writeFormat1(t, dir)
-	s, err := Open(dir)
-	ok(t, err)
-	signer, err := LoadOrCreateKey(dir)
+	s := Open(Folder(dir))
+	signer, err := LoadOrCreateKey(Folder(dir))
 	ok(t, err)
 	list, err := s.List()
 	if err != nil || len(list) != 1 || list[0].ID != "office" || list[0].KeyFingerprint != Fingerprint(signer) {
@@ -57,12 +56,12 @@ func TestPairingsOfFormat1AreReadAndNotWrittenWithoutASwap(t *testing.T) {
 	if errs := CheckFormat(dir); len(errs) != 0 {
 		t.Fatalf("CheckFormat = %v", errs)
 	}
-	ok(t, Prune(dir))
+	ok(t, Prune(Folder(dir)))
 	if readFile(t, dir, KeyFile) != string(key) || readFile(t, dir, File) != string(pairs) {
 		t.Fatal("a file of format 1 was written without a swap")
 	}
 
-	keys, err := Rotate(dir)
+	keys, err := Rotate(Folder(dir))
 	ok(t, err)
 	if len(keys.Older) != 1 || Fingerprint(keys.Older[0]) != Fingerprint(signer) || !keys.SwapOpen(list[0]) {
 		t.Fatalf("keys after the swap = %+v", keys)
@@ -87,31 +86,30 @@ func checkRotated(t *testing.T, dir, fp string) {
 
 func TestOlderKeysAreDroppedOnceNoPairingNamesThem(t *testing.T) {
 	dir := t.TempDir()
-	first, err := LoadOrCreateKey(dir)
+	first, err := LoadOrCreateKey(Folder(dir))
 	ok(t, err)
-	s, err := Open(dir)
-	ok(t, err)
+	s := Open(Folder(dir))
 	p := Pairing{Address: "203.0.113.7", Port: 22, HostKeyType: "ssh-ed25519", HostKeyFingerprint: "SHA256:one", ID: "office", PairedAt: time.Now()}
 	ok(t, s.Add(p))
-	second, err := Rotate(dir)
+	second, err := Rotate(Folder(dir))
 	ok(t, err)
 	// The host may hold the second key after an unclear try; a third key must keep both.
 	ok(t, s.SetKey(p, Fingerprint(first), Fingerprint(second.Current)))
-	third, err := Rotate(dir)
+	third, err := Rotate(Folder(dir))
 	ok(t, err)
 	if len(third.Older) != 2 || third.Find(Fingerprint(first)) == nil || third.Find(Fingerprint(second.Current)) == nil {
 		t.Fatalf("older keys = %d", len(third.Older))
 	}
 	ok(t, s.SetKey(p, Fingerprint(second.Current), ""))
-	ok(t, Prune(dir))
-	keys, err := LoadKeys(dir)
+	ok(t, Prune(Folder(dir)))
+	keys, err := LoadKeys(Folder(dir))
 	ok(t, err)
 	if len(keys.Older) != 1 || keys.Find(Fingerprint(first)) != nil || Fingerprint(keys.Current) != Fingerprint(third.Current) {
 		t.Fatalf("keys = %+v", keys)
 	}
 	ok(t, s.SetKey(p, Fingerprint(third.Current), ""))
-	ok(t, Prune(dir))
-	keys, err = LoadKeys(dir)
+	ok(t, Prune(Folder(dir)))
+	keys, err = LoadKeys(Folder(dir))
 	if err != nil || len(keys.Older) != 0 || strings.Contains(readFile(t, dir, KeyFile), "older_keys") {
 		t.Fatalf("keys = %+v", keys)
 	}
@@ -123,10 +121,7 @@ func TestAPairingOfFormat2MustNameItsKey(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, File), []byte(doc), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	s, err := Open(dir)
-	if err != nil {
-		t.Fatal(err)
-	}
+	s := Open(Folder(dir))
 	if _, err := s.List(); err == nil {
 		t.Fatal("a pairing without its key was read")
 	}

@@ -13,11 +13,11 @@ import (
 
 func TestTheKeyIsMadeOnceForTheServiceAlone(t *testing.T) {
 	dir := t.TempDir()
-	a, err := LoadOrCreateKey(dir)
+	a, err := LoadOrCreateKey(Folder(dir))
 	if err != nil {
 		t.Fatal(err)
 	}
-	b, err := LoadOrCreateKey(dir)
+	b, err := LoadOrCreateKey(Folder(dir))
 	if err != nil || !bytes.Equal(a.PublicKey().Marshal(), b.PublicKey().Marshal()) {
 		t.Fatalf("second load = %v, %v", b, err)
 	}
@@ -32,7 +32,7 @@ func TestTheKeyIsNeverWrittenOverALink(t *testing.T) {
 	if err := os.Symlink(target, filepath.Join(dir, KeyFile)); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := LoadOrCreateKey(dir); err == nil {
+	if _, err := LoadOrCreateKey(Folder(dir)); err == nil {
 		t.Fatal("a key was made over a link")
 	}
 	if _, err := os.Lstat(target); err == nil {
@@ -47,7 +47,7 @@ func TestAFileOfAnotherFormatNumberIsRefusedAndKept(t *testing.T) {
 		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		if _, err := LoadOrCreateKey(dir); !errors.Is(err, formatnum.ErrFormat) {
+		if _, err := LoadOrCreateKey(Folder(dir)); !errors.Is(err, formatnum.ErrFormat) {
 			t.Fatalf("%s key: %v", name, err)
 		}
 		pairs := filepath.Join(dir, File)
@@ -58,10 +58,7 @@ func TestAFileOfAnotherFormatNumberIsRefusedAndKept(t *testing.T) {
 		if err := os.WriteFile(pairs, []byte(doc), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		s, err := Open(dir)
-		if err != nil {
-			t.Fatal(err)
-		}
+		s := Open(Folder(dir))
 		if _, err := s.List(); !errors.Is(err, formatnum.ErrFormat) {
 			t.Fatalf("%s list: %v", name, err)
 		}
@@ -82,11 +79,8 @@ func TestAFileOfAnotherFormatNumberIsRefusedAndKept(t *testing.T) {
 
 func TestAPairingOfTheSameHostReplacesItsEntry(t *testing.T) {
 	dir := t.TempDir()
-	s, err := Open(dir)
-	if err != nil {
-		t.Fatal(err)
-	}
-	key, err := LoadOrCreateKey(dir)
+	s := Open(Folder(dir))
+	key, err := LoadOrCreateKey(Folder(dir))
 	if err != nil {
 		t.Fatal(err)
 	}

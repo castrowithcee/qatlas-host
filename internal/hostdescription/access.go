@@ -166,11 +166,7 @@ func (h Host) controlledHosts(context.Context) ([]string, error) {
 	if _, err := os.Stat(dir); errors.Is(err, fs.ErrNotExist) {
 		return out, nil
 	}
-	st, err := pairings.Open(dir)
-	if err != nil {
-		return nil, err
-	}
-	list, err := st.List()
+	list, err := pairings.Open(pairings.Folder(dir)).List()
 	if err != nil {
 		return nil, err
 	}

@@ -10,8 +10,6 @@ import (
 	"slices"
 	"time"
 
-	"github.com/castrowithcee/qatlas-kit/configfile"
-
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 )
 
@@ -51,31 +49,23 @@ type doc struct {
 	Pairings []Pairing `json:"pairings"`
 }
 
-// Store is the list of pairings. No file means none; nothing is written before the first pairing, and a file of
+// Store is the list of pairings. No document means none; nothing is written before the first pairing, and a document of
 // format 1 is written in the current format only by a change.
-type Store struct {
-	store    *configfile.Store[doc]
-	stateDir string
-}
+type Store struct{ files Storage }
 
-// Open prepares the list in stateDir.
-func Open(stateDir string) (*Store, error) {
-	path := filepath.Join(stateDir, File)
-	st, err := configfile.NewStore(path, configfile.Codec[doc]{
-		Validate: func(d doc) error { return validate(path, d) },
-		Encode:   func(d doc) ([]byte, error) { return json.MarshalIndent(d, "", "  ") },
-		Decode: func(b []byte) (doc, error) {
-			var d doc
-			if err := formatnum.CheckJSON(path, "schema", b, fileSchema, 1, 2); err != nil {
-				return d, err
-			}
-			return d, strictDecode(b, &d)
-		},
-	})
-	if err != nil {
-		return nil, err
-	}
-	return &Store{store: st, stateDir: stateDir}, nil
+// Open returns the list in files.
+func Open(files Storage) *Store { return &Store{files: files} }
+
+var pairingsForm = form[doc]{
+	name: File,
+	decode: func(where string, b []byte) (doc, error) {
+		var d doc
+		if err := formatnum.CheckJSON(where, "schema", b, fileSchema, 1, 2); err != nil {
+			return d, err
+		}
+		return d, strictDecode(b, &d)
+	},
+	validate: validate,
 }
 
 // validate checks the number and that a pairing names its key and its group only as its format allows.
@@ -94,9 +84,20 @@ func validate(path string, d doc) error {
 	return nil
 }
 
+// currentKey returns the fingerprint of the current key of this instance.
+type currentKey func() (string, error)
+
+func (s *Store) currentKey() (string, error) {
+	keys, err := LoadKeys(s.files)
+	if err != nil {
+		return "", err
+	}
+	return Fingerprint(keys.Current), nil
+}
+
 // upgrade returns d in the current format. Format 2 only gets the number. Every pairing of format 1 holds the
-// current key: the pairings are written in the current format before the key file ever holds a second key.
-func (s *Store) upgrade(d doc) (doc, error) {
+// current key: the pairings are written in the current format before the key document ever holds a second key.
+func upgrade(d doc, current currentKey) (doc, error) {
 	if d.Schema == fileSchema {
 		return d, nil
 	}
@@ -105,26 +106,40 @@ func (s *Store) upgrade(d doc) (doc, error) {
 	if len(d.Pairings) == 0 || from > 1 {
 		return d, nil
 	}
-	keys, err := LoadKeys(s.stateDir)
+	fp, err := current()
 	if err != nil {
 		return d, err
 	}
 	for i := range d.Pairings {
-		d.Pairings[i].KeyFingerprint = Fingerprint(keys.Current)
+		d.Pairings[i].KeyFingerprint = fp
 	}
 	return d, nil
 }
 
-// List returns the pairings in the order they were made. Without a key file, a pairing of format 1 names no key.
+// change replaces the list, in the current format, by what edit returns. The key is read before, since a change of one
+// document must not read another.
+func (s *Store) change(edit func(doc, currentKey) (doc, error)) error {
+	fp, keyErr := s.currentKey()
+	current := func() (string, error) { return fp, keyErr }
+	return pairingsForm.change(s.files, func(d doc) (doc, error) {
+		d, err := upgrade(d, current)
+		if err != nil {
+			return d, err
+		}
+		return edit(d, current)
+	})
+}
+
+// List returns the pairings in the order they were made. Without a key, a pairing of format 1 names none.
 func (s *Store) List() ([]Pairing, error) {
-	d, _, err := s.store.LoadVersioned()
+	d, err := pairingsForm.load(s.files)
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil, nil
 	}
 	if err != nil {
 		return nil, err
 	}
-	up, err := s.upgrade(d)
+	up, err := upgrade(d, s.currentKey)
 	if errors.Is(err, fs.ErrNotExist) {
 		return d.Pairings, nil
 	}
@@ -134,17 +149,13 @@ func (s *Store) List() ([]Pairing, error) {
 // Add keeps p, holding the current key when p names none. A pairing with the same address and port, or the same
 // host key, is the same host and is replaced.
 func (s *Store) Add(p Pairing) error {
-	_, err := s.store.Update(func(d doc) (doc, error) {
-		d, err := s.upgrade(d)
-		if err != nil {
-			return d, err
-		}
+	return s.change(func(d doc, current currentKey) (doc, error) {
 		if p.KeyFingerprint == "" {
-			keys, err := LoadKeys(s.stateDir)
+			fp, err := current()
 			if err != nil {
 				return d, err
 			}
-			p.KeyFingerprint = Fingerprint(keys.Current)
+			p.KeyFingerprint = fp
 		}
 		list := slices.DeleteFunc(d.Pairings, func(o Pairing) bool {
 			same := o.HostKeyFingerprint == p.HostKeyFingerprint || (o.Address == p.Address && o.Port == p.Port)
@@ -155,34 +166,30 @@ func (s *Store) Add(p Pairing) error {
 		})
 		return doc{Schema: fileSchema, Pairings: append(list, p)}, nil
 	})
-	return err
 }
 
 // SetKey records that the host of p holds key and, when trying is not empty, may hold trying instead.
 func (s *Store) SetKey(p Pairing, key, trying string) error {
-	_, err := s.store.Update(func(d doc) (doc, error) {
-		d, err := s.upgrade(d)
+	return s.change(func(d doc, _ currentKey) (doc, error) {
 		for i, o := range d.Pairings {
 			if samePairing(o, p) {
 				d.Pairings[i].KeyFingerprint, d.Pairings[i].TryingKeyFingerprint = key, trying
 			}
 		}
-		return d, err
+		return d, nil
 	})
-	return err
 }
 
-// upgradeFile writes a file of an older format in the current format and leaves any other as it is.
+// upgradeFile writes a document of an older format in the current format and leaves any other as it is.
 func (s *Store) upgradeFile() error {
-	d, _, err := s.store.LoadVersioned()
+	d, err := pairingsForm.load(s.files)
 	if errors.Is(err, fs.ErrNotExist) || (err == nil && d.Schema == fileSchema) {
 		return nil
 	}
 	if err != nil {
 		return err
 	}
-	_, err = s.store.Update(s.upgrade)
-	return err
+	return s.change(func(d doc, _ currentKey) (doc, error) { return d, nil })
 }
 
 // CheckFormat checks the format numbers of all files in stateDir, changing nothing. A file that does not exist

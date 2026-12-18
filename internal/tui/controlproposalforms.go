@@ -11,7 +11,6 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
-	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
@@ -120,7 +119,7 @@ func (m *Model) openCtlForm(kind formKind, title, lead kittui.TextID, fields []k
 func (m *Model) openCtlRecipe() tea.Cmd {
 	var choices []kittui.Choice
 	for _, name := range recipes.Default().Names() {
-		if hostproposal.CheckRecipeElsewhere(name) == nil {
+		if recipes.CheckElsewhere(name) == nil {
 			choices = append(choices, kittui.Choice{ID: kittui.ChoiceID(name), Label: dataLabel(name)})
 		}
 	}
