@@ -1,0 +1,26 @@
+# qhost-Profil "web-host-traefik", Formatversion 1. Das ist eine Rolle: der Zweck des Hosts, ein Web-Host
+# mit Docker und Traefik als Reverse-Proxy.
+#
+# Nutze sie mit der Grundlage "secure-base", oder gib sie mit "qhost profile show web-host-traefik" aus und
+# ändere deine Kopie. Eine Rolle ersetzt einen Baustein der Grundlage ganz, darum nennt diese fail2ban und
+# den SSH-Port erneut: Ohne sie verlöre der Host beides. Sie hat bewusst keinen Eintrag "admin", weil ein
+# Profil, das qhost mitliefert, deinen SSH-Schlüssel nicht enthalten kann.
+
+format: 1
+
+recipes:
+  - docker
+  - traefik
+  - fail2ban
+
+firewall:
+  ports:
+    - port: 22
+      proto: tcp
+      reason: "SSH"
+    - port: 80
+      proto: tcp
+      reason: "Webzugriff, unverschlüsselt"
+    - port: 443
+      proto: tcp
+      reason: "Webzugriff, verschlüsselt"
