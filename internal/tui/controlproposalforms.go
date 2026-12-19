@@ -2,6 +2,7 @@ package tui
 
 import (
 	"errors"
+	"slices"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -31,9 +32,16 @@ const (
 	formCtlWithdraw formKind = 983
 )
 
+// The forms of the proposals for a stack; they follow formCtlWithdraw and formCtlRoute.
+const (
+	formCtlRestart formKind = 987
+	formCtlUpdate  formKind = 988
+	formCtlDeploy  formKind = 989
+)
+
 func controlKeys() []kittui.Action {
-	return []kittui.Action{act(actCtlUpdates, kittui.LevelLetter, textKeyCtlUpdates, "u"), act(actCtlRecipe, kittui.LevelLetter, textKeyCtlRecipe, "p"),
-		act(actCtlService, kittui.LevelCtrl, textKeyCtlService, "ctrl+r"), act(actCtlWithdraw, kittui.LevelLetter, textKeyCtlWithdraw, "x"), controlRouteKey()}
+	return []kittui.Action{act(actCtlUpdates, kittui.LevelLetter, textKeyCtlUpdates, "I"), act(actCtlRecipe, kittui.LevelLetter, textKeyCtlRecipe, "p"),
+		act(actCtlService, kittui.LevelLetter, textKeyCtlService, "S"), act(actCtlWithdraw, kittui.LevelLetter, textKeyCtlWithdraw, "x"), controlRouteKey()}
 }
 
 // controlHints are the keys of the open host view that propose; none for a host that gave this station the role read.
@@ -48,15 +56,19 @@ func (m *Model) controlProposeHints() []kittui.Hint {
 	}
 	hints := []kittui.Hint{{Action: actCtlUpdates, Label: textKeyCtlUpdates, Priority: 3}, {Action: actCtlRecipe, Label: textKeyCtlRecipe, Priority: 3},
 		{Action: actCtlService, Label: textKeyCtlService, Priority: 3}}
+	hints = append(hints, m.controlStackHints()...)
 	if len(m.openProposals()) > 0 {
 		hints = append(hints, kittui.Hint{Action: actCtlWithdraw, Label: textKeyCtlWithdraw, Priority: 2})
 	}
 	return hints
 }
 
+// proposeActions are the keys of the open host view that open a proposal or a withdrawal.
+var proposeActions = []kittui.ActionID{actCtlUpdates, actCtlRecipe, actCtlService, actCtlWithdraw, actUpdate, actDeploy, actStackRestart}
+
 // openProposals are the proposals the host lists as open.
-func (m *Model) openProposals() []control.StationProposal {
-	var open []control.StationProposal
+func (m *Model) openProposals() []control.CoupledProposal {
+	var open []control.CoupledProposal
 	for _, p := range m.ctl.props.list {
 		if p.State == control.ProposalOpen {
 			open = append(open, p)
@@ -75,7 +87,7 @@ func (m *Model) controlAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	}
 	h, ok := m.openHostEntry()
 	switch {
-	case id != actCtlUpdates && id != actCtlRecipe && id != actCtlService && id != actCtlWithdraw:
+	case !slices.Contains(proposeActions, id):
 		return nil, false
 	case !ok || !canPropose(h) || m.proposer() == nil:
 		return nil, true
@@ -84,6 +96,8 @@ func (m *Model) controlAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return nil, true
 	}
 	switch id {
+	case actUpdate, actDeploy, actStackRestart:
+		return m.openCtlStack(id), true
 	case actCtlUpdates:
 		return m.openCtlForm(formCtlUpdates, textTitleCtlUpdates, textLeadCtlUpdates, nil), true
 	case actCtlRecipe:
@@ -165,7 +179,16 @@ func (m *Model) submitCtlForm(f *settingsForm, v map[kittui.FieldID]kittui.FormV
 		}
 	case formCtlWithdraw:
 		return m.askCtlWithdraw(f, string(v["proposal"].Choice))
+	default:
+		question = m.ctlStackArgs(f.kind, string(v["stack"].Choice), &a)
 	}
+	return m.confirmCtl(f, a, question, problems)
+}
+
+// confirmCtl checks the reason and opens the question of a proposal that names the host.
+func (m *Model) confirmCtl(f *settingsForm, a control.ControlProposeArgs, question string, problems []kittui.FormProblem) tea.Cmd {
+	t, host := m.text, a.Host
+	shown := kittui.Escape(host)
 	if !validCtlReason(a.Reason) {
 		problems = append(problems, m.bad("reason", textProblemCtlReason))
 	}
@@ -178,16 +201,22 @@ func (m *Model) submitCtlForm(f *settingsForm, v map[kittui.FieldID]kittui.FormV
 	if a.Reason != "" {
 		lead = dialogLines([]string{t.Lookup(textCtlReasonLine, kittui.Escape(a.Reason))})
 	}
-	m.askCtl(f.title, question, t.Lookup(textWhatCtlSend, shown), textAnswerCtlSend, lead, func() tea.Cmd { return m.sendCtl(host, false, a, "") })
+	m.askCtl(f.title, question, t.Lookup(textWhatCtlSend, shown), textAnswerCtlSend, lead, func() tea.Cmd { return m.sendCtl(host, false, a, "", "") })
 	return nil
 }
 
+// askCtlWithdraw asks about the withdrawal of proposal id. A proposal for a stack goes to the deploy service of its
+// engine, so the engine travels with it.
 func (m *Model) askCtlWithdraw(f *settingsForm, id string) tea.Cmd {
 	t, host := m.text, m.ctl.props.host
 	m.dropForm()
 	shown := kittui.Escape(host)
+	var engine string
+	if i := slices.IndexFunc(m.openProposals(), func(p control.CoupledProposal) bool { return p.ID == id }); i >= 0 {
+		engine = m.openProposals()[i].Engine
+	}
 	m.askCtl(f.title, t.Lookup(textAskCtlWithdraw, kittui.Escape(id), shown), t.Lookup(textWhatCtlWithdr, shown), textAnswerCtlWithd, nil,
-		func() tea.Cmd { return m.sendCtl(host, true, control.ControlProposeArgs{}, id) })
+		func() tea.Cmd { return m.sendCtl(host, true, control.ControlProposeArgs{}, id, engine) })
 	return nil
 }
 
@@ -205,7 +234,7 @@ func (m *Model) askCtl(title kittui.TextID, question, consequence string, answer
 
 // sendCtl sends a proposal, or withdraws proposal id, once, off the event loop. After a result that may have changed the
 // host it reads the list in the same run; a failure that sent nothing does not.
-func (m *Model) sendCtl(host string, withdraw bool, a control.ControlProposeArgs, id string) tea.Cmd {
+func (m *Model) sendCtl(host string, withdraw bool, a control.ControlProposeArgs, id, engine string) tea.Cmd {
 	p, pr := m.proposer(), &m.ctl.props
 	if p == nil || pr.sending {
 		return nil
@@ -215,7 +244,7 @@ func (m *Model) sendCtl(host string, withdraw bool, a control.ControlProposeArgs
 	return func() tea.Msg {
 		var err error
 		if withdraw {
-			_, err = p.ControlWithdraw(ctx, control.ControlWithdrawArgs{Host: host, ID: id})
+			_, err = p.ControlWithdraw(ctx, control.ControlWithdrawArgs{Host: host, ID: id, Engine: engine})
 		} else {
 			_, err = p.ControlPropose(ctx, a)
 		}

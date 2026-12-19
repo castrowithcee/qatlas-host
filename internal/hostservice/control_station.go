@@ -116,7 +116,7 @@ func (s *server) controlPropose(c *call) (any, error) {
 	if err := decodeArgs(c.args, &a); err != nil {
 		return nil, err
 	}
-	return s.station.Propose(a, c.atStation)
+	return s.station.ProposeChange(a, c.atStation)
 }
 
 // controlWithdraw withdraws a proposal of this host on a coupled host.
@@ -125,7 +125,7 @@ func (s *server) controlWithdraw(c *call) (any, error) {
 	if err := decodeArgs(c.args, &a); err != nil {
 		return nil, err
 	}
-	return s.station.Withdraw(a, c.atStation)
+	return s.station.WithdrawChange(a, c.atStation)
 }
 
 // controlProposals lists the proposals of this host on a coupled host.

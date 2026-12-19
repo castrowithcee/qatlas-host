@@ -27,18 +27,18 @@
 │ ║ [ ja, Vorschlag senden ]  [ enter abbrechen ]    ║ │
 │ ║ y ja, Vorschlag senden  n/esc/enter abbrechen    ║ │
 ╰─╚══════════════════════════════════════════════════╝─╯
+╭─ Stacks ─────────────────────────────────────────────╮
+│ shop  gestört                                        │
+│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, Update auf 16.2;   │
+│   letzter Lauf: failed 10-28 03:05                   │
+│ web  läuft                                           │
+│   1.2.3, Update auf 1.3.0; letzter Lauf: ok 10-28    │
+│   03:05                                              │
+│ blog  rootless:alice  pausiert                       │
+│ mail  rootless:alice  gesperrt                       │
+│   4.1                                                │
+╰──────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────╮
 │ Adresse                                 web.example… │
 │ Port                                    22           │
-│ Über qrelay                             -            │
-│ Zuletzt genutzter Weg                   -            │
-│ Typ des Host-Keys                       ssh-ed25519  │
-│ Kennung dieser Leitstelle auf dem Host  office       │
-│ Rolle                                   anfragen     │
-│ Gekoppelt seit                          2026-10-20 … │
-│ Gruppe                                  -            │
-│ Fingerabdruck des Host-Keys                          │
-│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
-╰──────────────────────────────────────────────────────╯
-╭─ Backup-Schlüssel ───────────────────────────────────╮
-[ ? Hilfe ] [ k Aktionen ]                         40/60
+[ ? Hilfe ] [ k Aktionen ]                         40/73

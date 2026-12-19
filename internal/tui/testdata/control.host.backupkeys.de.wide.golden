@@ -27,6 +27,9 @@
 │ 2026-10-28 03:40:00  worker                                                                                          │
 │ 2026-10-27 22:15:00  demo (demo-app.service)                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Dieser Host meldet seine Stacks nicht. Aktualisiere qhost dort, um sie zu sehen.                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse                                 web.example.org                                                              │
 │ Port                                    22                                                                           │
@@ -52,9 +55,6 @@
 │ diese Leitstelle unter Host > Leitstellen und lädt sie mit der Rolle anfragen neu ein, danach koppelst du unter Host │
 │ > Leitstellen neu.                                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
 [ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]       
 [ k Aktionen ]                                                                                              ↑/↓ Scrollen

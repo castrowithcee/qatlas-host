@@ -1,9 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-│ CPU                   12 %                                                                                           │
-│ Cores                 4                                                                                              │
-│ Load 1/5/15 min       0.50 / 0.40 / 0.30                                                                             │
 │ Memory                2.0 GiB / 8.0 GiB  25 %                                                                        │
 │ Swap                  0 B / 2.0 GiB  0 %                                                                             │
 │ Alerts                2                                                                                              │
@@ -18,6 +15,9 @@
 ╭─ Alerts: out of memory, last 24 h ───────────────────────────────────────────────────────────────────────────────────╮
 │ 2026-10-28 03:40:00  worker                                                                                          │
 │ 2026-10-27 22:15:00  demo (demo-app.service)                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ This host does not report its stacks. Update qhost there to see them.                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Pairing ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Address                         web.example.org                                                                      │
@@ -41,4 +41,4 @@
 │ removes this station under Host > Control stations and invites it again with the role propose; then pair again under │
 │ Host > Control stations.                                                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ g group ] [ o way ] [ s show keys ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     48/48
+[ g group ] [ o way ] [ s show keys ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     51/51

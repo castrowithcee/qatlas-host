@@ -222,6 +222,10 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 /etc/tmpfiles.d/qhost-events.conf and the folders /var/spool/qhost-events (root:qhost, 0751),\n" +
 	"                 /var/spool/qhost-events/system (root:qhost, 2770) and /var/spool/qhost-events/<user> of each\n" +
 	"                 instance (<user>:qhost, 2770) are as the setup makes them\n" +
+	"  stacks for control stations  where a deploy service or an instance is set up: the tmpfiles rule\n" +
+	"                 /etc/tmpfiles.d/qhost-stations.conf and the folders below /run/qhost-stations, one per role and\n" +
+	"                 in it system and rootless-<user> (owned by the user of the service and the group of the account\n" +
+	"                 of the role, 2750), are as the setup makes them\n" +
 	"  docker engines the group docker exists, else one info finding says there is no system engine; docker is\n" +
 	"                 active; /var/run/docker.sock accepts a connection (checked as root, nothing is sent); a\n" +
 	"                 rootless engine without a deploy service that is set up but cannot be asked is a warning\n" +

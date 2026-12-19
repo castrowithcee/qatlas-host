@@ -24,9 +24,9 @@ const inviteSweepEvery = time.Hour
 //
 // The id comes from the forced command of the key line, which sshd sets; it serves attribution and the log. The
 // only right a single-use key gets is to trade exactly its own invitation, while it is valid, for one key. An
-// invitation is no station, so it answers no question (stationListed). The service cannot write the key file,
+// invitation is no station, so it answers no question (stationkeys.Accounts.Listed). The service cannot write the key file,
 // which belongs to root: the root helper does, and checks the invitation again.
-func (s *server) stationPair(fields auditlog.Fields, account stationAccount, req stationRequest) (auditlog.Fields, string, control.Response, bool) {
+func (s *server) stationPair(fields auditlog.Fields, account stationkeys.Account, req control.StationRequest) (auditlog.Fields, string, control.Response, bool) {
 	fields.Action = auditlog.OperationControlPair
 	fail := func(e *control.Error) (auditlog.Fields, string, control.Response, bool) {
 		return fields, e.Code, failure(e), false
@@ -85,17 +85,17 @@ func pairArgs(raw json.RawMessage) (control.StationPairArgs, bool) {
 // pairable returns the invitation the station id may register key with now, or why it may not. The key file of the
 // account must hold a valid invitation of the id, no key file of the stations a station of it, and key may be no key of them, the single-use key
 // of the invitation included. Any doubt about a file means no invitation.
-func (s *server) pairable(account stationAccount, id, key string) (stationkeys.Invitation, *control.Error) {
+func (s *server) pairable(account stationkeys.Account, id, key string) (stationkeys.Invitation, *control.Error) {
 	var none stationkeys.Invitation
-	_, own, err := s.stationKeys(account)
+	_, own, err := s.stations.Keys(account)
 	// The first valid one counts, as it does for the root helper.
 	at := slices.IndexFunc(own, func(i stationkeys.Invitation) bool { return i.ID == id && i.Expires.After(s.now()) })
 	if err != nil || at < 0 {
 		return none, control.ErrNoInvitation()
 	}
 	var known bool
-	for _, a := range s.stations {
-		keys, invs, err := s.stationKeysOrNone(a)
+	for _, a := range s.stations.List {
+		keys, invs, err := s.stations.KeysOrNone(a)
 		if err != nil || slices.ContainsFunc(keys, func(k stationkeys.Key) bool { return k.ID == id }) {
 			return none, control.ErrNoInvitation()
 		}
@@ -151,11 +151,11 @@ func (s *server) startSweep(ctx context.Context) (wait func()) {
 // a host without them never calls the helper. Each removed invitation is an entry with the id of its station; the
 // client of the entries is the service itself.
 func (s *server) sweepInvitations(ctx context.Context) {
-	expired := func(a stationAccount) bool {
-		_, invs, err := s.stationKeys(a)
+	expired := func(a stationkeys.Account) bool {
+		_, invs, err := s.stations.Keys(a)
 		return err == nil && slices.ContainsFunc(invs, func(i stationkeys.Invitation) bool { return !i.Expires.After(s.now()) })
 	}
-	if !slices.ContainsFunc(s.stations, expired) {
+	if !slices.ContainsFunc(s.stations.List, expired) {
 		return
 	}
 	start := time.Now()

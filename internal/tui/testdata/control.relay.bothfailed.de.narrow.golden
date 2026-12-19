@@ -30,15 +30,15 @@
 │ Der Host hat noch nicht geantwortet, darum gibt es   │
 │ keine Messwerte.                                     │
 ╰──────────────────────────────────────────────────────╯
+╭─ Stacks ─────────────────────────────────────────────╮
+│ Der Host hat nicht geantwortet, seine Stacks sind    │
+│ daher nicht bekannt.                                 │
+╰──────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────╮
 │ Adresse                                 db.example.… │
 │ Port                                    2222         │
 │ Über qrelay                             bob/db/ssh   │
 │ Zuletzt genutzter Weg                   -            │
 │ Typ des Host-Keys                       ssh-ed25519  │
-│ Kennung dieser Leitstelle auf dem Host  office       │
-│ Rolle                                   lesen        │
-│ Gekoppelt seit                          2026-10-20 … │
-│ Gruppe                                  -            │
 [ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ]           
 [ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 

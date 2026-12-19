@@ -1,10 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
-│ Alerts                2                              │
-│ Last backup           2026-10-28 03:05:00 ok         │
-│ Open updates          7 (2 security), restart        │
-│ Restart needed        yes                            │
 │ Package list updated  2026-10-28 06:00:00            │
 ╰──────────────────────────────────────────────────────╯
 ╭─ File systems ───────────────────────────────────────╮
@@ -13,6 +9,10 @@
 ╭─ Alerts: out of memory, last 24 h ───────────────────╮
 │ 2026-10-28 03:40:00  worker                          │
 │ 2026-10-27 22:15:00  demo (demo-app.service)         │
+╰──────────────────────────────────────────────────────╯
+╭─ Stacks ─────────────────────────────────────────────╮
+│ This host does not report its stacks. Update qhost   │
+│ there to see them.                                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Pairing ────────────────────────────────────────────╮
 │ Address                         web.example.org      │

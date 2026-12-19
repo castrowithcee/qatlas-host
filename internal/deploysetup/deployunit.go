@@ -7,6 +7,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/sysservice"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/eventdrop"
 )
 
@@ -50,13 +51,23 @@ func startedLine() string {
 	return "ExecStartPost=-+" + sysservice.ServicePaths(Program, "").Program + " deploy-service started"
 }
 
+// stationLines are the writable folders of the channels for the control stations; a unit of an earlier release lacks them.
+func stationLines() []string {
+	var out []string
+	for _, a := range control.StationAccounts() {
+		ep, _ := a.DeployEndpoint(control.EngineSystem)
+		out = append(out, "ReadWritePaths=-"+ep.Dir)
+	}
+	return out
+}
+
 // ValidateDeployUnit checks the unit of the deploy service of the system engine: no user, group or additional
 // capability, and every line of the sandbox. A line may only be missing or wrong, never replaced by another that
 // widens the sandbox: a second CapabilityBoundingSet= or ReadWritePaths= is refused, and so is any ExecStartPre=
 // line but the one that prepares the service and any ExecStartPost= line but the step after the start.
 func ValidateDeployUnit(unit []byte) error {
 	want := deployUnitLines()
-	allowed := append(slices.Clone(want), startedLine())
+	allowed := append(append(slices.Clone(want), startedLine()), stationLines()...)
 	var got []string
 	for _, l := range strings.Split(string(unit), "\n") {
 		got = append(got, strings.TrimSpace(l))

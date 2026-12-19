@@ -5,6 +5,7 @@ package cli
 // runs only deployServiceTransitions. stackGitTransition stays out of this list: migrate runs while the service of
 // the earlier release still runs, which may write the .git it would secure. notifyHostTransition stays out of the
 // start step: it relies on the restart of the host service that follows migrate. So do controlAccountTransition and
-// controlProposeAccountTransition, which the deploy service has no use for.
+// controlProposeAccountTransition, which the deploy service has no use for. stationChannelsTransition needs both
+// accounts and stays out too: a service cannot change the units it started from.
 var transitions = []transition{deployRootTransition, orphanIDsTransition, notifyHostTransition, heavyTurnTransition, backupCheckTransition, backupRuntimeTransition, backupOwnHostTransition, backupCredentialsTransition, backupDescriptionTransition, controlAccountTransition, revertUnitTransition,
-	controlProposeAccountTransition}
+	controlProposeAccountTransition, stationChannelsTransition}

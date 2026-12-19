@@ -5,13 +5,15 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 // The texts of the proposal kind stack-action. The question, the consequence and the labels of the content are
 // those of stack-hold.
 const (
-	textPropKindAction    kittui.TextID = "prop.kind.action"
-	textPropActionStart   kittui.TextID = "prop.action.start"
-	textPropActionStop    kittui.TextID = "prop.action.stop"
-	textPropActionRestart kittui.TextID = "prop.action.restart"
-	textPropActionDeploy  kittui.TextID = "prop.action.deploy"
-	textPropActionCancel  kittui.TextID = "prop.action.cancel"
-	textDonePropAction    kittui.TextID = "done.propaction"
+	textPropKindAction     kittui.TextID = "prop.kind.action"
+	textPropActionStart    kittui.TextID = "prop.action.start"
+	textPropActionStop     kittui.TextID = "prop.action.stop"
+	textPropActionRestart  kittui.TextID = "prop.action.restart"
+	textPropActionDeploy   kittui.TextID = "prop.action.deploy"
+	textPropActionCancel   kittui.TextID = "prop.action.cancel"
+	textPropActionUpdate   kittui.TextID = "prop.action.update"
+	textPropActionNoUpdate kittui.TextID = "prop.action.noupdate"
+	textDonePropAction     kittui.TextID = "done.propaction"
 )
 
 func proposalActionEnglish() map[kittui.TextID]string {
@@ -30,7 +32,10 @@ func proposalActionEnglish() map[kittui.TextID]string {
 			"A run that already stopped the stack or went further is ROLLED BACK: its data is restored from the backup of the run, " +
 			"and a commit that puts the stack folder back is pushed to the branch. That commit counts as failed, " +
 			"so no automatic run starts for it until someone deploys. Without a run in progress the command is refused.",
-		textDonePropAction: "Ran %s on the stack %s.",
+		textPropActionUpdate: "Stack %s: updated within its update rule, one step per version. Each step pulls the new version, stops the stack and backs it up if it has backup rules, " +
+			"commits and pushes the change of the .env file, then starts and checks the stack; a failed step is rolled back. Versions now offered by the stored check:",
+		textPropActionNoUpdate: "The stored update check offers no update within the rule of the stack any more. The proposal cannot be approved; reject it.",
+		textDonePropAction:     "Ran %s on the stack %s.",
 	}
 }
 
@@ -50,6 +55,9 @@ func proposalActionGerman() map[kittui.TextID]string {
 			"Ein Lauf, der den Stack schon gestoppt hat oder weiter ist, wird ZURÜCKGEROLLT: Seine Daten werden aus dem Backup des Laufs wiederhergestellt, " +
 			"und ein Commit, der den Stack-Ordner zurücksetzt, wird in den Branch gepusht. Dieser Commit gilt als gescheitert, " +
 			"darum startet dafür kein automatischer Lauf, bis jemand ausrollt. Ohne laufenden Lauf wird der Befehl abgelehnt.",
-		textDonePropAction: "%s auf dem Stack %s ausgeführt.",
+		textPropActionUpdate: "Stack %s: Update innerhalb seiner Update-Regel, ein Schritt je Version. Jeder Schritt holt die neue Version, stoppt den Stack und sichert ihn, wenn er Backup-Regeln hat, " +
+			"committet und pusht die Änderung der .env-Datei, startet und prüft dann den Stack. Ein gescheiterter Schritt wird zurückgerollt. Versionen, die die gespeicherte Prüfung jetzt anbietet:",
+		textPropActionNoUpdate: "Die gespeicherte Update-Prüfung bietet innerhalb der Regel des Stacks kein Update mehr an. Der Vorschlag kann nicht freigegeben werden, lehne ihn ab.",
+		textDonePropAction:     "%s auf dem Stack %s ausgeführt.",
 	}
 }

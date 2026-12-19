@@ -137,3 +137,23 @@ func TestDatabaseResolvesNamesAndIDs(t *testing.T) {
 		t.Fatal("an unreadable database must be an error")
 	}
 }
+
+func TestInAdminGroupNeedsNoServiceGroupAndCountsThePrimaryGroup(t *testing.T) {
+	dir := t.TempDir()
+	db := Database{Group: filepath.Join(dir, "group"), Passwd: filepath.Join(dir, "passwd")}
+	if ok, err := db.InAdminGroup("example-admin"); ok || err == nil {
+		t.Fatalf("without a database: %v, %v", ok, err)
+	}
+	groups := "sudo:x:27:example-admin\nqhost:x:990:example-reader\n"
+	users := "example-admin:x:4100:4100::/:/bin/sh\nexample-primary:x:4101:27::/:/bin/sh\nexample-reader:x:4102:4102::/:/bin/sh\n"
+	for _, f := range []struct{ path, content string }{{db.Group, groups}, {db.Passwd, users}} {
+		if err := os.WriteFile(f.path, []byte(f.content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for name, want := range map[string]bool{"example-admin": true, "example-primary": true, "example-reader": false, "unknown": false, "": false} {
+		if got, err := db.InAdminGroup(name); err != nil || got != want {
+			t.Errorf("%q: %v, %v", name, got, err)
+		}
+	}
+}

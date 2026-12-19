@@ -4,9 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 
 	tea "charm.land/bubbletea/v2"
 
+	"github.com/castrowithcee/qatlas-kit/approval"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -19,6 +21,7 @@ var actionEffectText = map[string]kittui.TextID{
 	control.StackActionRestart: textPropActionRestart,
 	control.StackActionDeploy:  textPropActionDeploy,
 	control.StackActionCancel:  textPropActionCancel,
+	control.StackActionUpdate:  textPropActionUpdate,
 }
 
 // loadAction reads the content of a stack-action proposal into eff and returns it as JSON for the list of values;
@@ -34,7 +37,8 @@ func (eff *kindEffect) loadAction(content json.RawMessage) ([]byte, bool) {
 	return raw, true
 }
 
-// actionKindEffect checks that the stack of the proposal still exists. It only reads.
+// actionKindEffect checks that the stack of the proposal still exists and, for an update, which versions the stored
+// update check offers now. It only reads.
 func actionKindEffect(ctx context.Context, b Backend, eff *kindEffect) error {
 	st, err := b.Status(ctx)
 	if err != nil {
@@ -43,11 +47,36 @@ func actionKindEffect(ctx context.Context, b Backend, eff *kindEffect) error {
 	engine := EngineOf(ctx)
 	for _, s := range st.Engine.Stacks {
 		if s.Name == eff.stack && (engine == "" || s.Engine == "" || s.Engine == engine) {
-			return nil
+			return pendingUpdates(ctx, b, eff)
 		}
 	}
 	eff.noStack = true
 	return errors.New("the stack does not exist")
+}
+
+// pendingUpdates lists in eff the versions an update of the stack takes now, according to the stored check, as
+// 'qhost stack update' takes them. An update that finds none is refused.
+func pendingUpdates(ctx context.Context, b Backend, eff *kindEffect) error {
+	if eff.stackAction.Action != control.StackActionUpdate {
+		return nil
+	}
+	eff.changes = nil
+	list, err := b.Updates(ctx, control.UpdatesArgs{Stack: eff.stack})
+	if err != nil {
+		return err
+	}
+	for _, su := range list.Stacks {
+		for _, it := range su.Items {
+			if it.Status == "update" && it.Selected != "" {
+				eff.changes = append(eff.changes, approval.Change{Path: it.Variable, Before: it.Current, After: it.Selected})
+			}
+		}
+	}
+	if len(eff.changes) == 0 {
+		eff.changed = textPropActionNoUpdate
+		return errUpdateChanged
+	}
+	return nil
 }
 
 // actionContentLines is what the proposal holds, every value in full.
@@ -67,7 +96,11 @@ func (m *Model) actionEffectLines(eff *kindEffect, width int) []string {
 	if eff.stackAction.Action == control.StackActionCancel {
 		style = kittui.StyleWarn
 	}
-	return m.wrapped(detailIndent, style, m.text.Lookup(actionEffectText[eff.stackAction.Action], eff.stack), width)
+	lines := m.wrapped(detailIndent, style, m.text.Lookup(actionEffectText[eff.stackAction.Action], eff.stack), width)
+	for _, ch := range eff.changes {
+		lines = append(lines, m.wrapped(detailIndent+3, kittui.StyleOK, fmt.Sprintf("%s: %s -> %s", ch.Path, ch.Before, ch.After), width)...)
+	}
+	return lines
 }
 
 // approveAction asks for the approval of an open stack-action proposal with its effect shown. Nothing changes
@@ -103,10 +136,32 @@ func applyAction(ctx context.Context, b Backend, c control.ProposalStackAction) 
 		_, err = b.StackRestart(ctx, c.Stack)
 	case control.StackActionDeploy:
 		_, err = b.Deploy(ctx, c.Stack)
+	case control.StackActionUpdate:
+		var res control.UpdateRunResult
+		if res, err = b.Update(ctx, control.UpdateRunArgs{Stacks: []string{c.Stack}}); err == nil {
+			err = updateRunError(res)
+		}
 	default:
 		_, err = b.(CancelBackend).Cancel(ctx, c.Stack)
 	}
 	return err
+}
+
+// updateRunError is the failure of a run of updates, as 'qhost stack update' counts it: a refused stack or a step that did
+// not end in place. A step that ends not-ready counts as done and holds the later ones back.
+func updateRunError(res control.UpdateRunResult) error {
+	for _, s := range res.Stacks {
+		held := false
+		failed := s.Error != ""
+		for _, st := range s.Steps {
+			failed = failed || !(st.Result == "succeeded" || st.Result == "not-ready" || held && st.Result == "")
+			held = held || st.Result == "not-ready"
+		}
+		if failed {
+			return errors.New("the update did not complete")
+		}
+	}
+	return nil
 }
 
 // decodeActionApplied reads what `proposal approve` prints for a stack-action proposal.

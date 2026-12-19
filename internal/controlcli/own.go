@@ -259,9 +259,9 @@ func ask(ctx context.Context, s *station.Station, command string, raw json.RawMe
 	case control.ControlRouteClearCommand:
 		return decoded(raw, func(a control.RouteClearArgs) (any, error) { return s.ClearRoute(a) })
 	case control.ControlProposeCommand:
-		return decoded(raw, func(a control.ControlProposeArgs) (any, error) { return s.Propose(a, none) })
+		return decoded(raw, func(a control.ControlProposeArgs) (any, error) { return s.ProposeChange(a, none) })
 	case control.ControlWithdrawCommand:
-		return decoded(raw, func(a control.ControlWithdrawArgs) (any, error) { return s.Withdraw(a, none) })
+		return decoded(raw, func(a control.ControlWithdrawArgs) (any, error) { return s.WithdrawChange(a, none) })
 	case control.ControlProposalsCommand:
 		return decoded(raw, func(a control.ControlProposalsArgs) (any, error) { return s.Proposals(a, none) })
 	case control.ControlBackupKeysCommand:

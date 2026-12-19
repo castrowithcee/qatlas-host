@@ -1,20 +1,20 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      HOST                 STATE                          KEY SWAP  VERSION   CPU  MEMORY  DISK /  CHECKED              
-      ────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+      HOST                 STATE                          KEY SWAP        FAILING  VERSION   CPU  MEMORY  DISK /        
+      ──────────────────────────────────────────────────────────────────────────────────────────────────────────        
   ▾ ■ Customers (1)                                                                                                     
->     web.example.org      reachable                      -         v1.4.0   12 %    25 %    40 %  2026-10-28 09:30:00  
+>     web.example.org      reachable                      -         not available  v1.4.0   12 %    25 %    40 %        
   ▾ ■ Family (1)                                                                                                        
-      db.example.org:2222  unreachable: host key changed  -         -           -       -       -  2026-10-28 09:30:00  
+      db.example.org:2222  unreachable: host key changed  -         not available  -           -       -       -        
   ▾ ■ Without a group (1)                                                                                               
-      new.example.org      not checked yet                -         -           -       -       -  never                
+      new.example.org      not checked yet                -         not available  -           -       -       -        
                                                                                                                         
                                                                                                                         
                                                                                                                         
   This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read         
-  questions: version, load, alerts, last backup, open updates and the encrypted backup keys this station may keep. It   
-  changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host. Press R to 
-  ask them now.                                                                                                         
+  questions: version, load, alerts, last backup, open updates, stacks and the encrypted backup keys this station may    
+  keep. It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host.   
+  Press R to ask them now.                                                                                              
 [ g group ] [ r rename group ] [ o way ] [ enter details ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]   
 [ k actions ]                                                                                            ↑/↓ choose  1/3

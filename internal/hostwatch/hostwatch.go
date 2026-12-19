@@ -229,6 +229,10 @@ func hostEntry(p pairings.Pairing, r stationquery.Result, checked bool) control.
 	e.Alerts = control.HostReading[[]control.StationAlert]{Available: r.Alerts.Available, Value: r.Alerts.Value}
 	e.LastBackup = control.HostReading[control.StationBackupResult]{Available: r.LastBackup.Available, Value: r.LastBackup.Value}
 	e.OpenUpdates = control.HostReading[control.HostUpdatesResult]{Available: r.OpenUpdates.Available, Value: r.OpenUpdates.Value}
+	if st := r.Stacks; st.Available {
+		e.Stacks = control.HostReading[control.HostStacks]{Available: true, Value: control.HostStacks{Stacks: st.Value.Stacks, Failing: st.Value.Failing(),
+			Unanswered: st.Value.Unanswered, More: st.Value.More}}
+	}
 	return e
 }
 

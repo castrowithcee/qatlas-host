@@ -43,9 +43,9 @@ const (
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
 // question and the standard actions of the kit stay without pages.
 var actionPages = map[kittui.ActionID][]string{
-	actUpdate:   {onStacks, onDetail},
+	actUpdate:   {onStacks, onDetail, onControl},
 	actCheck:    {onStacks, onDetail},
-	actDeploy:   {onStacks},
+	actDeploy:   {onStacks, onControl},
 	actPause:    {onStacks},
 	actUnpause:  {onStacks},
 	actPin:      {onStacks},
@@ -55,7 +55,7 @@ var actionPages = map[kittui.ActionID][]string{
 	// Stacks starts, stops and restarts the containers of a stack, Containers those of the marked container.
 	actStackStart:   {onStacks, onContainers},
 	actStackStop:    {onStacks, onContainers},
-	actStackRestart: {onStacks, onContainers},
+	actStackRestart: {onStacks, onContainers, onControl},
 	actSetupDeploy:  {onStacks, onChanges, onDetail, onRuns, onContainers, onProposals},
 	actCancelRun:    {onStacks, onDetail, onRuns},
 	actStackRemove:  {onStacks, onDetail},
@@ -120,7 +120,7 @@ var actionPages = map[kittui.ActionID][]string{
 	// Groups of the hosts act on the list and the view of a host in Control.
 	actCtlGroup: {onControl}, actCtlRoute: {onControl},
 	// Pairing acts on Host > Control stations only.
-	actPair: {onStations}, actStationRekey: {onStations},
+	actPair: {onStations}, actStationRekey: {onStations}, actStationAccess: {onStations},
 	// The pages that choose an instance ask for it before a test as well.
 	actInstance: {onCreds, onWindow, onNotify, onHostLog},
 	actTest:     {onCreds, onWindow, onNotify, onHostNotify},

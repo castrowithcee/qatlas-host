@@ -27,6 +27,10 @@
 │ 2026-10-28 03:40:00  worker                          │
 │ 2026-10-27 22:15:00  demo (demo-app.service)         │
 ╰──────────────────────────────────────────────────────╯
+╭─ Stacks ─────────────────────────────────────────────╮
+│ This host does not report its stacks. Update qhost   │
+│ there to see them.                                   │
+╰──────────────────────────────────────────────────────╯
 ╭─ Pairing ────────────────────────────────────────────╮
 │ Address                         web.example.org      │
 │ Port                            22                   │
@@ -36,9 +40,5 @@
 │ ID of this station on the host  office               │
 │ Role                            read                 │
 │ Paired since                    2026-10-20 08:00:00  │
-│ Group                           -                    │
-│ Host key fingerprint                                 │
-│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
-╰──────────────────────────────────────────────────────╯
 [ g group ] [ o way ] [ s show keys ] [ esc back ]      
 [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

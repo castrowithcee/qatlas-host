@@ -5,6 +5,8 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-kit/i18n"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -104,5 +106,53 @@ func TestGoldenProposalsViewStackAction(t *testing.T) {
 				checkGolden(t, "proposals.view.action."+name+"."+size+".golden", screen+"\n")
 			})
 		}
+	}
+}
+
+// updateActionBackend has one open update proposal of a control station for the stack demo, as its only one below those
+// of kindsBackend, and a stored check that offers a version for it.
+func updateActionBackend(offered bool) *fakeBackend {
+	b := stackActionBackend()
+	b.proposals = b.proposals[:stackActionFirstRow]
+	s := at(30, 5, 0)
+	b.proposals = append(b.proposals, control.ProposalInfo{ID: "p-0040", Kind: control.ProposalKindStackAction, State: control.ProposalOpen,
+		Fingerprint: "fp-p-0040", SubmitterUID: 4301, SubmitterName: "qhost-control-propose", Station: "office", Submitted: s, Expires: s.Add(control.ProposalLifetime)})
+	b.proposalContents["p-0040"] = `{"stack":"demo","action":"update"}`
+	status := "current"
+	if offered {
+		status = "update"
+	}
+	b.updates = control.UpdatesResult{Stacks: []control.StackUpdates{{Name: "demo", Items: []control.UpdateInfo{
+		{Variable: "APP_VERSION", Current: "1.4.2", Selected: "1.5.0", Status: status}}}}}
+	return b
+}
+
+func TestUpdateActionShowsTheVersionsAndRunsTheUpdateOfTheStackAlone(t *testing.T) {
+	b := updateActionBackend(true)
+	m := proposalOpen(t, b, true, stackActionFirstRow)
+	contains(t, m, "control station office", "within its update rule", "APP_VERSION: 1.4.2 -> 1.5.0")
+	send(m, "y")
+	send(m, "y")
+	if len(b.updateArgs) != 1 || b.updateArgs[0].Version != "" || !slices.Equal(b.updateArgs[0].Stacks, []string{"demo"}) ||
+		len(b.proposalResults) != 1 || !b.proposalResults[0].Applied {
+		t.Fatalf("update %+v, results %+v", b.updateArgs, b.proposalResults)
+	}
+}
+
+func TestUpdateActionCannotBeApprovedWithoutAnOfferedUpdate(t *testing.T) {
+	b := updateActionBackend(false)
+	m := proposalOpen(t, b, true, stackActionFirstRow)
+	contains(t, m, "offers no update")
+	send(m, "y")
+	if len(b.proposalApproves) != 0 || len(b.updateArgs) != 0 {
+		t.Fatal("an approval went through")
+	}
+}
+
+func TestProposalListNamesTheControlStationOfAStackProposal(t *testing.T) {
+	for lang, want := range map[i18n.Lang]string{i18n.English: "control station office", i18n.German: "Leitstelle office"} {
+		m := proposalModel(t, lang, updateActionBackend(true), true, 120, 41)
+		send(m, "go:proposals")
+		contains(t, m, want)
 	}
 }

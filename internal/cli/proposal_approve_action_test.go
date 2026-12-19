@@ -2,6 +2,7 @@ package cli
 
 import (
 	"encoding/json"
+	"maps"
 	"strings"
 	"sync"
 	"testing"
@@ -19,6 +20,9 @@ type actionApproveEnv struct {
 	hasStack    bool
 	result      control.ProposalResultArgs
 	runErr      *control.Error
+	// updates is what the stored check offers, updateArgs what the update was asked for.
+	updates    []control.UpdateInfo
+	updateArgs control.UpdateRunArgs
 }
 
 func (e *actionApproveEnv) note(s string) {
@@ -85,7 +89,24 @@ func startActionApproveEnv(t *testing.T, env *actionApproveEnv) {
 		control.DeployCommand:       run(control.DeployCommand, control.DeployResult{ID: "20300110T120000Z-0000000a", Stack: "web"}),
 		control.CancelCommand:       run(control.CancelCommand, control.CancelResult{Stack: "web", Run: "20300110T120000Z-0000000a"}),
 	}
+	maps.Copy(handlers, env.updateHandlers())
 	startFakeService(t, handlers)
+}
+
+// updateHandlers answer the check of the updates of the stack and its update.
+func (e *actionApproveEnv) updateHandlers() fakeHandlers {
+	return fakeHandlers{
+		control.UpdatesListCommand: func(json.RawMessage) any {
+			e.note("updates")
+			return control.UpdatesResult{Stacks: []control.StackUpdates{{Name: "web", Items: e.updates}}}
+		},
+		control.UpdateRunCommand: func(raw json.RawMessage) any {
+			e.note(control.UpdateRunCommand)
+			_ = json.Unmarshal(raw, &e.updateArgs)
+			return control.UpdateRunResult{Stacks: []control.StackUpdateRun{{Name: "web", Steps: []control.UpdateStepInfo{
+				{Variable: "APP_VERSION", From: "1.0.0", To: "1.1.0", Result: "succeeded"}}}}}
+		},
+	}
 }
 
 func actionContent(action string) control.ProposalStackAction {
@@ -172,5 +193,35 @@ func TestStackActionApproveDeclinedAndFailedKeepsTheResultAndNeedsAPerson(t *tes
 	before := env.history()
 	if code, _, _ := run(t, "proposal", "approve", approveID, "--agent"); code == 0 || env.history() != before {
 		t.Fatalf("agent: code %d, order %q", code, env.history())
+	}
+}
+
+func TestAnUpdateProposalShowsTheVersionsItTakesAndRunsTheUpdateOfTheStackAlone(t *testing.T) {
+	useFolderHost(t)
+	env := &actionApproveEnv{content: actionContent(control.StackActionUpdate), hasStack: true,
+		updates: []control.UpdateInfo{{Variable: "APP_VERSION", Current: "1.0.0", Selected: "1.1.0", Status: "update"},
+			{Variable: "DB_VERSION", Current: "16.1", Status: "current"}}}
+	startActionApproveEnv(t, env)
+	useTerminalStdin(t, "y\n")
+	code, stdout, stderr := run(t, "proposal", "approve", approveID, "--output", "json")
+	if code != 0 || !strings.Contains(stderr, "APP_VERSION 1.0.0 -> 1.1.0") || strings.Contains(stderr, "DB_VERSION") {
+		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
+	}
+	if want := (control.UpdateRunArgs{Stacks: []string{"web"}}); env.updateArgs.Version != "" || len(env.updateArgs.Stacks) != 1 || env.updateArgs.Stacks[0] != want.Stacks[0] {
+		t.Fatalf("update asked for %+v", env.updateArgs)
+	}
+	if !env.result.Applied || !strings.Contains(env.history(), "approve,"+control.UpdateRunCommand+",result") {
+		t.Fatalf("order %q, result %+v", env.history(), env.result)
+	}
+}
+
+func TestAnUpdateProposalWithNothingOfferedAnyMoreChangesNothing(t *testing.T) {
+	useFolderHost(t)
+	env := &actionApproveEnv{content: actionContent(control.StackActionUpdate), hasStack: true,
+		updates: []control.UpdateInfo{{Variable: "APP_VERSION", Current: "1.1.0", Status: "current"}}}
+	startActionApproveEnv(t, env)
+	useTerminalStdin(t, "y\n")
+	if code, _, _ := run(t, "proposal", "approve", approveID, "--output", "json"); code == 0 || strings.Contains(env.history(), "approve,") {
+		t.Fatalf("code %d, order %q", code, env.history())
 	}
 }

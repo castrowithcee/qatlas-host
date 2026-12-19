@@ -294,9 +294,9 @@ var entries = []Entry{
 		object([]string{"token"}, props{"token": str()}), "control redeem"),
 	hostCmd("station.list", ClassRead, "List the control stations that may reach this host over SSH: id, role, fingerprint of the key and time of the latest access in the action log.", none, "control list"),
 	hostCmd("control.hosts", ClassRead, "Show the hosts this host is coupled to as a control station, with the result of the latest query: reachable or not "+
-		"(and why), version, load, alerts, the last backup (off, none yet, or the time and result of the last run: ok, failed or incomplete, with a notice when it is too old) the open updates (number, security updates, restart needed, or unsupported) and the targets whose backup key is kept here or open; each reading says whether the host gave it. Needs the purpose area control; "+
+		"(and why), version, load, alerts, the last backup (off, none yet, or the time and result of the last run: ok, failed or incomplete, with a notice when it is too old) the open updates (number, security updates, restart needed, or unsupported) the targets whose backup key is kept here or open, and the stacks of the host (name, engine, state, versions, offered update, last run) with the number of failing ones; each reading says whether the host gave it. Needs the purpose area control; "+
 		"refresh asks the hosts now. With the area off it answers that and lists no host. key_swap_open marks a host that does not hold the current key yet.",
-		object(nil, props{"refresh": boolean()}), "control hosts"),
+		object(nil, props{"refresh": boolean()}), "control hosts", "control stacks"),
 	hostCmd("control.rekey", ClassChange, "Swap the key of this host as a control station: make a new key, keep it with the older keys a coupled host still holds, "+
 		"and have each coupled host take it in place of the old one. Answers the new fingerprint and, per host, swapped or the reason it stays open.",
 		none, "control rekey"),
@@ -307,14 +307,6 @@ var entries = []Entry{
 		object([]string{"hosts", "group"}, props{"hosts": strList(), "group": str()}), "control group set", "control group clear"),
 	hostCmd("control.group.rename", ClassChange, "Rename a group of the hosts of this control station.",
 		object([]string{"from", "to"}, props{"from": str(), "to": str()}), "control group rename"),
-	hostCmd("control.propose", ClassPropose, "Propose one change to a host this host is coupled to as a control station with the role propose: all updates, the install of a recipe "+
-		"or the restart of a service. Exactly one of updates, recipe and restart_service; host is the name control.hosts answers. Nothing changes there until an administrator of that host applies it.",
-		object([]string{"host"}, props{"host": str(), "updates": boolean(), "recipe": str(), "restart_service": str(), "reason": str()}),
-		"control propose updates", "control propose recipe", "control propose restart-service"),
-	hostCmd("control.proposals", ClassRead, "List the proposals this host sent as a control station to a coupled host, newest first, with their state. Asks that host over SSH each time.",
-		object([]string{"host"}, props{"host": str()}), "control proposals"),
-	hostCmd("control.withdraw", ClassPropose, "Withdraw an open proposal this host sent as a control station to a coupled host.",
-		object([]string{"host", "id"}, props{"host": str(), "id": str()}), "control withdraw"),
 	hostCmd("storage", ClassRead, "Show every store of the host service: its size, its oldest entry and how long it keeps its data.", none, "storage show"),
 	hostCmd("storage.cleanup", ClassChange, "Apply the retention of every store of the host service at once and compact the history database. Deletes only what the retention would delete anyway.", none, "storage clean"),
 	hostCmd("auth.events", ClassRead, "Read the SSH login attempts of the host since a time (RFC 3339, default 24 hours back, at most 31 days): time, user, "+

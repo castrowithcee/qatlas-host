@@ -23,6 +23,20 @@ type Submitter struct {
 	Station string
 }
 
+type submitterKey struct{}
+
+// WithSubmitter returns ctx carrying by, which a Normalizer reads with SubmitterOf for a kind whose rules depend on who
+// submits.
+func WithSubmitter(ctx context.Context, by Submitter) context.Context {
+	return context.WithValue(ctx, submitterKey{}, by)
+}
+
+// SubmitterOf returns the submitter of the request ctx belongs to; the zero Submitter when it carries none.
+func SubmitterOf(ctx context.Context) Submitter {
+	by, _ := ctx.Value(submitterKey{}).(Submitter)
+	return by
+}
+
 // owns reports whether r is a proposal of by. A proposal of a control station whose coupling ended belongs to nobody.
 func (by Submitter) owns(r record) bool {
 	return r.SubmitterUID == by.UID && r.Station == by.Station && !r.StationEnded
@@ -107,7 +121,7 @@ func (s *Store) announce(o Owned) {
 
 // store checks, normalizes and stores the proposal of by.
 func (s *Store) store(ctx context.Context, by Submitter, a control.ProposalSubmitArgs) (Owned, error) {
-	rec, err := s.newRecord(ctx, by, a)
+	rec, err := s.newRecord(WithSubmitter(ctx, by), by, a)
 	if err != nil {
 		return Owned{}, err
 	}
@@ -188,6 +202,23 @@ func (s *Store) EndStation(id string) error {
 		}
 	}
 	return nil
+}
+
+// Stations returns the ids of the control stations that have proposals of their own, ended ones left out.
+func (s *Store) Stations() ([]string, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	all, _, err := s.load()
+	if err != nil {
+		return nil, err
+	}
+	var ids []string
+	for _, r := range all {
+		if r.Station != "" && !r.StationEnded && !slices.Contains(ids, r.Station) {
+			ids = append(ids, r.Station)
+		}
+	}
+	return ids, nil
 }
 
 func sortNewest(all []record) {

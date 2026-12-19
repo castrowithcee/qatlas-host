@@ -15,7 +15,6 @@ import (
 	"github.com/castrowithcee/qatlas-kit/notify"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
-	"github.com/castrowithcee/qatlas-host/internal/admins"
 	"github.com/castrowithcee/qatlas-host/internal/appnet"
 	"github.com/castrowithcee/qatlas-host/internal/changelog"
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -40,6 +39,12 @@ type Config struct {
 	Version string
 	// Endpoint is the channel to listen on; control.DeployEndpoint() in production.
 	Endpoint localipc.ServiceEndpoint
+	// StationEndpoints are the channels for the control stations by role, opened where their directory exists.
+	StationEndpoints map[string]localipc.ServiceEndpoint
+	// stationHomes are the homes of the control station accounts by role and stationOwner the owner of their key
+	// files; tests set them. Nothing means the real homes and root.
+	stationHomes map[string]string
+	stationOwner uint32
 	// StateDir holds the credential store; it is required. DefaultStateDir in production.
 	StateDir string
 	// PeerCheck admits the peers of the channel and tells their user. Nil means the user the kernel reports; tests
@@ -283,19 +288,21 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return fmt.Errorf("prepare the grants: %w", err)
 	}
 	grantSvc := &grantService{
-		store: grantStore, users: admins.Database{Group: db.group, Passwd: db.passwd}, now: grantNow,
+		store: grantStore, users: db.database(), now: grantNow,
 		stackKnown: eng.hasStack, stackSetup: eng.stackSetupWith(cfg.HostBackupOff), log: log,
 	}
 	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc,
 		currentSettings: eng.currentSettings, stackStatus: eng.stackStatus, updateBase: eng.updateBase, rollbackCheck: eng.rollbackCheck, bindChanges: eng.sourceBindings(), ownWindow: win.ownWindow, credentialKnown: credentialKnown(store), submitted: notifier.submit}
-	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
+	props := proposalStore(cfg.StateDir, db.passwd, proposalNow, hooks)
+	if err := props.Register(registry); err != nil {
 		return err
 	}
 	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, rootlessEngine(cfg.Engine), secrets.Apply, log); err != nil {
 		return err
 	}
 	moves := newMoveCheck(eng, store, grantStore, cfg.Engine, cfg.Sizes, log)
-	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, moves)); err != nil {
+	stations := newStationService(cfg, db, eng, props, log)
+	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, moves), stations.register(registry, cfg.StateDir)); err != nil {
 		return err
 	}
 	metrics, closeRuntime, err := registerStorage(registry, cfg, eng, logs, grantNow, log)
@@ -360,12 +367,10 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if cfg.registryHook != nil {
 		cfg.registryHook(registry)
 	}
-	check := cfg.PeerCheck
-	if check == nil {
-		check = kernelPeer
-	}
+	stations.audit = audit
+	defer background(ctx, stations.run)()
 	log.Info("service started")
-	serve(ctx, l, registry, check, db.authorize, grantSvc.cover, eng.runHolds, log, audit)
+	serve(ctx, l, registry, peerCheck(cfg), db.authorize, grantSvc.cover, eng.runHolds, log, audit)
 	log.Info("service stopped")
 	return nil
 }

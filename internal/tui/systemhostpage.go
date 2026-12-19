@@ -38,6 +38,8 @@ func (m *Model) hostPageAction(id kittui.ActionID) func() tea.Cmd {
 		return m.openStationPair
 	case m.sys.page == pageStations && id == actStationRekey:
 		return m.askStationRekey
+	case m.sys.page == pageStations && id == actStationAccess:
+		return m.openStationAccess
 	}
 	return nil
 }

@@ -295,10 +295,10 @@ func TestPlanNeverAddsTheServiceUserToQhost(t *testing.T) {
 	}
 }
 
-// makeEventFolders makes the folders of the events rule when line creates it, like the real systemd-tmpfiles.
+// makeEventFolders makes the folders of the events rule and of that of the control stations when line creates it, like the real systemd-tmpfiles.
 func (f *fakeHost) makeEventFolders(line string) {
 	conf, ok := strings.CutPrefix(line, "systemd-tmpfiles --create ")
-	if !ok || !strings.HasSuffix(conf, "qhost-events.conf") {
+	if !ok || !strings.HasSuffix(conf, "qhost-events.conf") && conf != StationsTmpfilesConf {
 		return
 	}
 	for _, l := range strings.Split(f.read(conf), "\n") {

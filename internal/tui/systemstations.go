@@ -38,9 +38,12 @@ type stationPage struct {
 	byID  map[kittui.ItemID]control.StationInfo
 	items []control.StationInfo
 	gen   int
-	read  bool
-	stale bool
-	err   error
+	// access are the instances with a switch for the answers about stacks; accessGen drops an overtaken read.
+	access    []stationAccess
+	accessGen int
+	read      bool
+	stale     bool
+	err       error
 }
 
 // hostStationsMsg carries a read of the list.
@@ -182,6 +185,7 @@ func (m *Model) stationsView(width, height int) string {
 	if len(head) > 0 {
 		head = append(head, "")
 	}
+	head = append(head, m.stationAccessLines(width)...)
 	head = head[:min(len(head), max(height-minListRows, 0))]
 	view := m.listView(p.list, width, max(height-len(head), 1), len(head))
 	return strings.Join(append(head, view), "\n")
@@ -201,7 +205,7 @@ func (m *Model) selectedStation() (control.StationInfo, bool) {
 // showStations reads the stations when the page opens for the first time and after a change from here.
 func (m *Model) showStations() tea.Cmd {
 	if p := &m.sys.stn; !p.read || p.stale {
-		return m.readStations()
+		return tea.Batch(m.readStations(), m.readStationAccess())
 	}
 	return nil
 }
@@ -212,7 +216,7 @@ func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	if p.list.Searching() {
 		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
 	}
-	own = append(own, kittui.Hint{Action: actAdd, Label: textKeyInvite, Priority: 3}, kittui.Hint{Action: actPair, Label: textKeyPair, Priority: 3},
+	own = append(append(own, m.stationAccessHints()...), kittui.Hint{Action: actAdd, Label: textKeyInvite, Priority: 3}, kittui.Hint{Action: actPair, Label: textKeyPair, Priority: 3},
 		kittui.Hint{Action: actStationRekey, Label: textKeyStationRekey, Priority: 3})
 	if len(p.items) == 0 {
 		return append(own, common...)
@@ -229,6 +233,9 @@ func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 
 func (m *Model) stationButtons() []kittui.Hint {
 	out := []kittui.Hint{pageButton(actAdd, textKeyInvite), pageButton(actPair, textKeyPair), pageButton(actStationRekey, textKeyStationRekey)}
+	if len(m.sys.stn.access) > 0 {
+		out = append(out, pageButton(actStationAccess, textKeyStationAccess))
+	}
 	if _, ok := m.selectedStation(); ok {
 		out = append(out, dangerButton(actRemove, textKeyRemove))
 	}

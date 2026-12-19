@@ -1,15 +1,13 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-│ Restart needed        yes                                                                                            │
-│ Package list updated  2026-10-28 06:00:00                                                                            │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ File systems ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ /  40.0 GiB / 100.0 GiB  40 %                                                                                        │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Alerts: out of memory, last 24 h ───────────────────────────────────────────────────────────────────────────────────╮
-│ 2026-10-28 03:40:00  worker                                                                                          │
-│ 2026-10-27 22:15:00  demo (demo-app.service)                                                                         │
+│ shop  failing                                                                                                        │
+│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, update to 16.2; last run: failed 10-28 03:05                                       │
+│ web  running                                                                                                         │
+│   1.2.3, update to 1.3.0; last run: ok 10-28 03:05                                                                   │
+│ blog  rootless:alice  paused                                                                                         │
+│ mail  rootless:alice  blocked                                                                                        │
+│   4.1                                                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Pairing ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Address                         web.example.org                                                                      │
@@ -32,13 +30,15 @@
 │ Nothing changes on the host until an administrator there applies a proposal. The state comes from the host each      │
 │ time.                                                                                                                │
 │                                                                                                                      │
+│ 10-28 10:00  open: Update the stack web                                                                              │
 │ 10-28 09:00  open: Restart the service demo-app.service                                                              │
 │ 10-27 09:00  applied: Install all available updates                                                                  │
+│ 10-26 09:00  applied: Restart the stack blog (rootless:alice)                                                        │
 │ 10-26 09:00  rejected: Install the recipe fail2ban                                                                   │
 │   Reason of the administrator: Not before the maintenance window.                                                    │
 │ 10-25 09:00  withdrawn: Install all available updates                                                                │
 │ 10-24 09:00  failed: Restart the service worker.service                                                              │
 │ Why a change failed is shown on that host only.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ u install updates ] [ p install a recipe ] [ ctrl+r restart a service ] [ x withdraw ] [ g group ] [ o way ]          
-[ s show keys ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]               ↑/↓ scroll  55/55
+[ I install updates ] [ p install a recipe ] [ S restart a service ] [ ctrl+r restart stack ] [ u update stack ]        
+[ a deploy stack ] [ x withdraw ] [ g group ] [ o way ] [ s show keys ] [ esc back ] [ q quit ] [ ? help ] [ k actions ]

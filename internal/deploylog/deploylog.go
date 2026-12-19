@@ -1,8 +1,8 @@
-// Package deploylog is the action log of a deploy service: one entry per request on its channel, with the user,
-// the command, its class and scope, the stack, the grant it ran under, the result and the duration. It is the
-// kit's auditlog with an entry type of its own, because a deploy request names a command with a class and a
-// stack where the host service logs a fixed action. An entry never holds an argument, a result payload or a
-// secret.
+// Package deploylog is the action log of a deploy service: one entry per request on its channels, with the user,
+// the command, its class and scope, the stack, the grant it ran under, the control station behind it, the result and
+// the duration. It is the kit's auditlog with an entry type of its own, because a deploy request names a command with
+// a class and a stack where the host service logs a fixed action. An entry never holds an argument, a result payload
+// or a secret.
 package deploylog
 
 import (
@@ -66,6 +66,8 @@ type Entry struct {
 	Grant string `json:"grant,omitempty"`
 	// Override is the lock the request overrode, one of the control.Override values; empty when none.
 	Override string `json:"override,omitempty"`
+	// Station is the id of the control station a request on a channel for the control stations named.
+	Station string `json:"station,omitempty"`
 	// Caller is what the client claimed about the process behind the request; display only.
 	control.Caller
 }
@@ -87,6 +89,8 @@ type Fields struct {
 	Grant string
 	// Override is the lock the request overrode, empty for none.
 	Override string
+	// Station is the id of the control station behind the request, empty for none.
+	Station string
 	// Caller is copied as the client sent it.
 	Caller control.Caller
 }
@@ -96,7 +100,7 @@ func (f Fields) entry() Entry {
 	e := Entry{
 		Format: EntryFormat, ClientUID: &uid, Command: f.Command, Stack: f.Stack, ErrorCode: f.ErrorCode,
 		Result: ResultSuccess, DurationMS: f.Duration.Milliseconds(), Origin: control.NormalizeOrigin(f.Origin),
-		Grant: f.Grant, Override: f.Override, Caller: f.Caller,
+		Grant: f.Grant, Override: f.Override, Station: f.Station, Caller: f.Caller,
 	}
 	if f.Class != 0 {
 		e.Class = f.Class.String()
@@ -156,13 +160,15 @@ func (e Entry) Validate() error {
 	return e.validateMarks()
 }
 
-// validateMarks checks the grant and the override a request may carry.
+// validateMarks checks the grant, the override and the control station a request may carry.
 func (e Entry) validateMarks() error {
 	switch {
 	case e.Grant != "" && !control.ValidGrantID(e.Grant):
 		return errors.New("grant has an invalid form")
 	case e.Override != "" && !control.ValidOverride(e.Override):
 		return errors.New("override is not a known value")
+	case e.Station != "" && !control.ValidStationID(e.Station):
+		return errors.New("station has an invalid form")
 	}
 	return nil
 }

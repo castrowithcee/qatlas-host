@@ -20,8 +20,11 @@ func controlDialogCases() []screenCase {
 		{id: "title:title.ctlgrouprename", window: true, open: controlOpen(demoGroupHosts, "home", "r")},
 		{id: "title:title.ctlroute", window: true, open: controlOpen(demoHosts, "end", "o")},
 		{id: "title:title.ctlrecipe", window: true, open: controlOpen(demoProposeHosts, "enter", "p")},
-		{id: "title:title.ctlservice", window: true, open: controlOpen(demoProposeHosts, "enter", "ctrl+r")},
-		{id: "title:title.ctlupdates", window: true, open: controlOpen(demoProposeHosts, "enter", "u")},
+		{id: "title:title.ctlservice", window: true, open: controlOpen(demoProposeHosts, "enter", "S")},
+		{id: "title:title.ctlupdates", window: true, open: controlOpen(demoProposeHosts, "enter", "I")},
+		{id: "title:title.ctlstrestart", window: true, open: controlOpen(demoProposeHosts, "enter", "ctrl+r")},
+		{id: "title:title.ctlstupdate", window: true, open: controlOpen(demoProposeHosts, "enter", "u")},
+		{id: "title:title.ctlstdeploy", window: true, open: controlOpen(demoProposeHosts, "enter", "a")},
 		{id: "title:title.ctlwithdraw", window: true, open: controlOpen(demoProposeHosts, "enter", "x")},
 		{id: "title:title.ctlshowkeys", window: true, open: controlOpen(keysHost, "enter", "s")},
 		{id: "title:title.ctlkeysshown", window: true, open: func(t *testing.T, m *Model) {

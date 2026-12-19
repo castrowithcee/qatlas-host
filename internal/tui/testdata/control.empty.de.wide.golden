@@ -5,7 +5,7 @@
   Den Einladungstext gibt dir der Host, du fügst ihn dort ein.                                                          
                                                                                                                         
   Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur
-  feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates und die verschlüsselten Backup-         
+  feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates, Stacks und die verschlüsselten Backup- 
   Schlüssel, die diese Leitstelle verwahren darf. Er ändert von sich aus nichts auf den Hosts: Ein Vorschlag geht nur   
   raus, wenn du ihn in der Ansicht eines Hosts sendest. Mit R fragst du sie sofort ab.                                  
                                                                                                                         

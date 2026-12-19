@@ -50,7 +50,7 @@ func StartStation(t testing.TB, key ssh.PublicKey, id string, rekey func(key str
 // run starts the host for the role and collects what it reads.
 func (s *Station) run(t testing.TB, role string, answer func(line string) []byte) {
 	t.Helper()
-	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, Role: role, MaxLines: 6, Answer: answer})
+	s.Host = Start(t, Options{Accepts: s.accepts, Down: s.Down.Load, Role: role, MaxLines: 7, Answer: answer})
 	done := make(chan struct{})
 	t.Cleanup(func() { close(done) })
 	go func() {

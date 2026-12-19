@@ -19,8 +19,8 @@
 # lists nothing while the purpose area control is off, turns it on and lists the second host as reachable with its
 # version, none for the alerts it has no kills for, off for the last backup, which is not set up, and the count of its
 # open updates. Then the second host becomes an older host: its qhost is replaced by a build of the sources whose list
-# of questions of a control station lacks the alerts, backup, updates and backup keys questions, and the list shows it
-# as reachable with these four as not available: an older host without the questions is no error.
+# of questions of a control station lacks the alerts, backup, updates, backup keys and stacks questions, and the list shows
+# it as reachable with these five as not available: an older host without the questions is no error.
 # Before that the first host puts the second into a group with sudo qhost control group set: the list shows the group
 # and filters by it, the group is renamed and cleared again, and the rename of a group that does not exist fails.
 # After the second host removed the station, the list shows it as unreachable with the reason that its key is rejected.
@@ -37,6 +37,7 @@
 # host by name; qhost control proposals lists it as open, the first host rejects it with a reason, and the list shows
 # it as rejected with that reason. A proposal for the updates is withdrawn with qhost control withdraw, the first host
 # shows it as withdrawn and nothing applied it. The area control of the second host goes back to what it was.
+# The station also sees the stacks of the first host and proposes changes to them; see control-stacks.sh.
 # Then a user of the second host without root couples an own control station; see control-own.sh.
 # Then the second host couples the first over a stand-in for qrelay and reaches it by that way; see control-relay.sh.
 # The second host runs only for this section, without the volumes of the first host.
@@ -118,7 +119,7 @@ hosts_unreachable() {
 }
 
 # station_make_older replaces the qhost of the second host by a build of the sources that does not know the alerts,
-# backup, updates and backup keys questions of a control station, and restarts its host service. The build stays offline
+# backup, updates, backup keys and stacks questions of a control station, and restarts its host service. The build stays offline
 # like release_make.
 station_make_older() {
 	dir=$work/olderbuild
@@ -127,8 +128,10 @@ station_make_older() {
 	grep -q '^var stationQuestions = \[\]string{StatusCommand, HostUsageCommand}$' "$dir/station.go" || fail 'cannot drop the alerts question from the build of the older host'
 	sed 's/^const StationBackupKeysCommand = .*/const StationBackupKeysCommand = "station.none"/' "$root/internal/control/station_backupkeys.go" >"$dir/keys.go"
 	grep -q '^const StationBackupKeysCommand = "station.none"$' "$dir/keys.go" || fail 'cannot drop the backup keys question from the build of the older host'
-	printf '{"Replace":{"%s":"%s","%s":"%s"}}' "$root/internal/control/station.go" "$dir/station.go" \
-		"$root/internal/control/station_backupkeys.go" "$dir/keys.go" >"$dir/overlay.json"
+	sed 's/^const StationStacksCommand = .*/const StationStacksCommand = "station.no-stacks"/' "$root/internal/control/station_stacks.go" >"$dir/stacks.go"
+	grep -q '^const StationStacksCommand = "station.no-stacks"$' "$dir/stacks.go" || fail 'cannot drop the stacks question from the build of the older host'
+	printf '{"Replace":{"%s":"%s","%s":"%s","%s":"%s"}}' "$root/internal/control/station.go" "$dir/station.go" \
+		"$root/internal/control/station_backupkeys.go" "$dir/keys.go" "$root/internal/control/station_stacks.go" "$dir/stacks.go" >"$dir/overlay.json"
 	(cd "$root" && GOOS=linux GOARCH=$(host_arch) CGO_ENABLED=0 GOPROXY=off GOTOOLCHAIN=local GOFLAGS="${GOFLAGS:+$GOFLAGS }-overlay=$dir/overlay.json" \
 		go build -o "$dir/qhost" .) || fail 'cannot build the older host'
 	docker cp "$dir/qhost" "$cp_station:/usr/local/bin/qhost.new" && docker exec "$cp_station" sh -c 'chmod 755 /usr/local/bin/qhost.new && mv /usr/local/bin/qhost.new /usr/local/bin/qhost' ||
@@ -293,6 +296,7 @@ scenario_control_pairing() {
 	[ "$(hosts_field alerts)" = none ] || fail "the list does not show the alerts of the second host as none: '$(hosts_field alerts)'"
 	[ "$(hosts_field last_backup)" = off ] || fail "the list does not show the last backup of the second host as off: '$(hosts_field last_backup)'"
 	wait_for 'the open updates of the second host to be listed' 120 hosts_updates_counted
+	[ "$(hosts_field stacks)" = '0, 0 failing' ] || fail "the list does not show the second host without stacks: '$(hosts_field stacks)'"
 	[ "$(hosts_field backup_keys)" = 'no target' ] || fail "the list does not say that the second host has no backup target: '$(hosts_field backup_keys)'"
 
 	step 'the first host puts the second into a group, the list shows and filters by it, and the group is renamed'
@@ -307,11 +311,11 @@ scenario_control_pairing() {
 	as_admin "sudo qhost control group clear --host '$n'" >/dev/null 2>"$work/invite.err" || fail "cannot clear the group: $(cat "$work/invite.err")"
 	[ -z "$(hosts_field group)" ] || [ "$(hosts_field group)" = null ] || fail "the group is still shown: '$(hosts_field group)'"
 
-	step 'the second host runs an older qhost without the alerts, backup, updates and backup keys questions and the list still shows it as reachable'
+	step 'the second host runs an older qhost without the alerts, backup, updates, backup keys and stacks questions and the list still shows it as reachable'
 	station_make_older
 	wait_for 'the older second host to be listed as reachable' 60 hosts_reachable
 	wait_for 'the alerts of the older second host to be listed as not available' 60 hosts_alerts_unavailable
-	for f in last_backup open_updates backup_keys; do
+	for f in last_backup open_updates backup_keys stacks; do
 		[ "$(hosts_field $f)" = 'not available' ] || fail "the list does not show $f of the older second host as not available: '$(hosts_field $f)'"
 	done
 
@@ -349,6 +353,8 @@ scenario_control_propose() {
 	printf '%s' "$out" | jq -e '.ok == false and .error.code == "not-allowed"' >/dev/null || fail "the station of the role read was not refused: $out"
 	as_admin 'qhost --output json audit --action control.refuse --limit 100' | tr -d ' \n' | grep -q "\"station\":\"$cp_id\"" ||
 		fail 'the action log does not name the station that was refused'
+
+	scenario_control_stacks_read
 
 	step 'the first host invites the second with the role propose, in the key file of its own account'
 	out=$(as_admin "sudo qhost control remove $cp_id --confirm 2>&1") || fail "remove failed: $out"
@@ -438,13 +444,16 @@ scenario_control_propose() {
 		fail "the second host could not withdraw $cp_wid: $(cat "$work/invite.err")"
 	[ "$(station_listed "$cp_wid" state)" = withdrawn ] || fail "the list of the second host does not show $cp_wid as withdrawn"
 	[ "$(prop_state "$cp_wid")" = withdrawn ] || fail "the proposal $cp_wid is $(prop_state "$cp_wid") on the first host, want withdrawn"
+	scenario_control_stacks
 	if [ "$cp_area_was" = off ]; then
 		docker exec -u "$admin" "$cp_station" sudo qhost area off control >/dev/null || fail 'cannot turn the area control off on the second host'
 	fi
 
 	step 'the group and the station are removed again'
 	docker exec "$host" groupdel "$cp_group" || fail "cannot remove the group $cp_group"
+	control_open_session
 	out=$(as_admin "sudo qhost control remove $cp_prop --confirm 2>&1") || fail "remove failed: $out"
+	control_session_ended
 	station_user=
 	if docker exec "$host" grep -q "$cp_prop" "$propose_keys"; then fail 'the key file of the role propose still holds the station'; fi
 	for c in "$cp_station" "$host"; do

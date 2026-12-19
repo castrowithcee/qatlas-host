@@ -61,7 +61,7 @@ func newUninstallCommand(program *cobracli.Program) *cobra.Command {
 			"Uninstalling needs root. It first shows what it will do and the exact commands; without --confirm it\n" +
 			"stops there and changes nothing. With --confirm it asks for confirmation on a terminal, and --yes answers\n" +
 			"the question. The system instance's drop folder /var/spool/qhost-events/system and the rule\n" +
-			"/etc/tmpfiles.d/qhost-events.conf are deleted; the spool folder /var/spool/qhost-events goes with --purge only. A removal that stopped at a step continues from there when run again.\n" +
+			"/etc/tmpfiles.d/qhost-events.conf are deleted, and so are /etc/tmpfiles.d/qhost-stations.conf and /run/qhost-stations; the spool folder /var/spool/qhost-events goes with --purge only. A removal that stopped at a step continues from there when run again.\n" +
 			"Every deploy service instance for a rootless engine that is set up (see 'qhost help deploy-setup') is stopped and\n" +
 			"disabled with systemctl disable --now, and its /etc/tmpfiles.d/qhost-deploy-<user>.conf, channel directory\n" +
 			"/run/qhost-deploy-<user>, drop folder /var/spool/qhost-events/<user> and drop-in directory (only if empty) are deleted, and last the template unit\n" +

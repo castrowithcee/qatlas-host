@@ -4,6 +4,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
 // userDialogCases are the dialogs and forms of the accounts in the System area, over the invented accounts.
@@ -69,6 +71,11 @@ func groupDialogCases() []screenCase {
 		{id: "title:title.readroot", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			toFolderPage(t, m)
 			browseTo(t, m, "/etc/secret-demo")
+		})},
+		{id: "title:title.stationaccess", window: true, open: station(func(_ *testing.T, m *Model) {
+			m.snap.engines = []string{control.EngineSystem, "rootless:alice", "rootless:bob"}
+			m.backend = accessBackend{m.backend.(*fakeBackend), map[string]control.StationAccessInfo{"rootless:alice": {}, "rootless:bob": {On: true}}}
+			send(m, "R", "s")
 		})},
 		{id: "title:title.stationinvite", window: true, open: station(func(_ *testing.T, m *Model) { send(m, "n") })},
 		{id: "title:title.stationtoken", window: true, open: station(func(t *testing.T, m *Model) {

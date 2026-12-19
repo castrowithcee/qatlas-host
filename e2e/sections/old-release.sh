@@ -30,7 +30,7 @@
 # that update (transition backup-own-host), and the service of the backup reads its credentials in one command and
 # has the step that describes the host (transition backup-description renews the service of an existing backup).
 # The unit qhost-heavy-turn@.service of the sources is installed by that update, which no earlier self-update
-# knows, and runs as qhost.
+# knows, and runs as qhost. It also gives the deploy service its channels for the control stations.
 # A channel added by $old_release for the event failed has the events not-ready and ready after the update
 # (notification format 3 reads format 1), a channel for update-available has check-failed and patch-available and one for failed alone
 # has neither, and a stack of a local source whose HTTP check stays red after the start
@@ -579,6 +579,7 @@ $hook_signing_value
 	tui_tmux kill-server >/dev/null 2>&1 || true
 
 	or_heavy_turn
+	or_station_channels
 	or_notify_extended
 	or_notify_logs_off
 	or_notify_host
@@ -596,6 +597,18 @@ or_heavy_turn() {
 		fail 'the unit of the heavy turn is missing or differs from the sources'
 	heavy_user=$(docker exec "$host" systemctl show -p User --value "qhost-heavy-turn@$heavy_kind.service")
 	[ "$heavy_user" = qhost ] || fail "the unit of the heavy turn does not run as qhost: $heavy_user"
+}
+
+# or_station_channels checks that the update gave the deploy service its channels for the control stations: the folders
+# of both roles and an open socket in each.
+or_station_channels() {
+	step 'the update gave the deploy service its channels for the control stations'
+	for or_role in read:qhost-control propose:qhost-control-propose; do
+		or_dir=/run/qhost-stations/${or_role%%:*}/system
+		[ "$(docker exec "$host" stat -c '%U:%G %a' "$or_dir")" = "root:${or_role#*:} 2750" ] ||
+			fail "$or_dir is $(docker exec "$host" stat -c '%U:%G %a' "$or_dir" 2>&1)"
+		wait_for "the channel in $or_dir" 30 docker exec "$host" test -S "$or_dir/control.sock"
+	done
 }
 
 # or_vault_none checks that the update set up no vault, although the channels of $old_release carry credentials (those

@@ -47,6 +47,7 @@ var storagePlainFiles = []struct{ key, name string }{
 	{"window.json", "Maintenance window"},
 	{"sizes.json", "Stack sizes"},
 	{notifier.FollowFile, "Following the host channels"},
+	{stationAccessFile, "Access of the control stations"},
 	{containermetrics.SettingsFile, "Container metrics settings"},
 }
 

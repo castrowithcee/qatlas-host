@@ -44,6 +44,7 @@ func (m *Model) controlHostLines(width int) []string {
 	if h.Alerts.Available && len(h.Alerts.Value) > 0 {
 		panel(textCtlPanelAlerts, func(w int) []string { return m.controlAlertLines(h.Alerts.Value, w) })
 	}
+	panel(textCtlPanelStacks, func(w int) []string { return m.controlStackPanel(h, w) })
 	panel(textCtlPanelPairing, func(w int) []string { return m.controlPairingLines(h, w) })
 	panel(textCtlPanelBackupKeys, func(w int) []string { return m.controlBackupKeyLines(h, w) })
 	panel(textCtlPanelProposals, func(w int) []string { return m.controlProposalLines(h, w) })

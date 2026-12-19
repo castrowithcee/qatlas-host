@@ -100,7 +100,7 @@ const (
 )
 
 func controlProposalsEnglish() map[kittui.TextID]string {
-	return joinTexts(ctlFormsEnglish(), ctlViewEnglish())
+	return joinTexts(ctlFormsEnglish(), ctlViewEnglish(), ctlStacksEnglish())
 }
 
 func ctlFormsEnglish() map[kittui.TextID]string {
@@ -190,7 +190,7 @@ func ctlViewEnglish() map[kittui.TextID]string {
 }
 
 func controlProposalsGerman() map[kittui.TextID]string {
-	return joinTexts(ctlFormsGerman(), ctlViewGerman())
+	return joinTexts(ctlFormsGerman(), ctlViewGerman(), ctlStacksGerman())
 }
 
 func ctlFormsGerman() map[kittui.TextID]string {

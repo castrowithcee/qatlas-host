@@ -1,0 +1,30 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Propose to deploy a stack                                                                                             
+                                                                                                                        
+Proposes to roll out a stack from its repository. Nothing happens on the host until an administrator there approves the 
+proposal.                                                                                                               
+                                                                                                                        
+                    ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Stack             ║ shop, failing                                                                                  ▾ ║
+                    ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
+                    Stacks the host reported, with their engine when it is not the system one.                          
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Reason (optional) │ empty                                                                                            │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field

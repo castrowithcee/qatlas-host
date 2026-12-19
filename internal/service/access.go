@@ -28,6 +28,8 @@ func (db groupDB) authorize(uid uint32, access control.Access) error {
 	return admins.Authorize(uid, admin, access)
 }
 
-func (db groupDB) admin(uid uint32) (bool, error) {
-	return admins.Database{Group: db.group, Passwd: db.passwd}.Admin(uid)
+func (db groupDB) admin(uid uint32) (bool, error) { return db.database().Admin(uid) }
+
+func (db groupDB) database() admins.Database {
+	return admins.Database{Group: db.group, Passwd: db.passwd}
 }

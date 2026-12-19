@@ -21,12 +21,15 @@ type fakeHosts struct {
 	reads   int
 	refresh []bool
 	// props is what the proposals of the host answer; listErr and sendErr make the list and a proposal or withdrawal fail.
-	props     []control.StationProposal
-	listErr   error
-	sendErr   error
-	lists     int
-	proposed  []control.ControlProposeArgs
-	withdrawn []control.ControlWithdrawArgs
+	props []control.StationProposal
+	// stackProps and listed shape the part of the list for stacks.
+	stackProps []control.StationStackProposal
+	listed     control.ControlProposalsResult
+	listErr    error
+	sendErr    error
+	lists      int
+	proposed   []control.ControlProposeArgs
+	withdrawn  []control.ControlWithdrawArgs
 }
 
 func (f *fakeHosts) ControlHosts(_ context.Context, refresh bool) (control.HostsResult, error) {
@@ -35,9 +38,11 @@ func (f *fakeHosts) ControlHosts(_ context.Context, refresh bool) (control.Hosts
 	return f.res, f.err
 }
 
-func (f *fakeHosts) ControlProposals(_ context.Context, _ string) (control.StationProposalsResult, error) {
+func (f *fakeHosts) ControlProposals(_ context.Context, _ string) (control.ControlProposalsResult, error) {
 	f.lists++
-	return control.StationProposalsResult{Proposals: f.props}, f.listErr
+	res := f.listed
+	res.Proposals, res.StackProposals = f.props, f.stackProps
+	return res, f.listErr
 }
 
 func (f *fakeHosts) ControlPropose(_ context.Context, a control.ControlProposeArgs) (control.StationProposal, error) {
@@ -124,7 +129,7 @@ func TestControlAreaLeavesWhenTheHostServiceSaysItIsOff(t *testing.T) {
 }
 
 func TestControlListShowsTheThreeStates(t *testing.T) {
-	m := controlModel(t, i18n.English, demoHosts(), 180, 20)
+	m := controlModel(t, i18n.English, demoHosts(), 200, 20)
 	m.loc = time.UTC
 	screen := flat(m.render())
 	for _, want := range []string{"web.example.org", "reachable", "v1.4.0", "12 %", "25 %", "40 %", "db.example.org:2222",
@@ -136,7 +141,7 @@ func TestControlListShowsTheThreeStates(t *testing.T) {
 }
 
 func TestControlListInGerman(t *testing.T) {
-	m := controlModel(t, i18n.German, demoHosts(), 170, 20)
+	m := controlModel(t, i18n.German, demoHosts(), 190, 20)
 	contains(t, m, "Leitstelle", "erreichbar", "nicht erreichbar: Host-Key geändert", "noch nicht abgefragt", "nicht verfügbar", "alle 5 Minuten")
 }
 

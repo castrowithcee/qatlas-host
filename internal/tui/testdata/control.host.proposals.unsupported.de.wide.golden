@@ -1,21 +1,21 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-│ Last 1/5/15 min          0.50 / 0.40 / 0.30                                                                          │
-│ Speicher                 2.0 GiB / 8.0 GiB  25 %                                                                     │
-│ Swap                     0 B / 2.0 GiB  0 %                                                                          │
-│ Alarme                   2                                                                                           │
-│ Letztes Backup           2026-10-28 03:05:00 ok                                                                      │
-│ Offene Updates           7 (2 Sicherheit), Neustart                                                                  │
-│ Neustart nötig           ja                                                                                          │
-│ Paketliste aktualisiert  2026-10-28 06:00:00                                                                         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Dateisysteme ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Alarme: Speicher voll, letzte 24 h ─────────────────────────────────────────────────────────────────────────────────╮
 │ 2026-10-28 03:40:00  worker                                                                                          │
 │ 2026-10-27 22:15:00  demo (demo-app.service)                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Stacks ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ shop  gestört                                                                                                        │
+│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, Update auf 16.2; letzter Lauf: failed 10-28 03:05                                  │
+│ web  läuft                                                                                                           │
+│   1.2.3, Update auf 1.3.0; letzter Lauf: ok 10-28 03:05                                                              │
+│ blog  rootless:alice  pausiert                                                                                       │
+│ mail  rootless:alice  gesperrt                                                                                       │
+│   4.1                                                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse                                 web.example.org                                                              │
@@ -40,5 +40,5 @@
 │ Die qhost-Version auf dem Host kennt keine Vorschläge einer Leitstelle.                                              │
 │ Nächster Schritt: Aktualisiere qhost auf dem Host und drücke dann R.                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ u Updates einspielen ] [ p Rezept installieren ] [ ctrl+r Einen Dienst neu starten ] [ g Gruppe ] [ o Weg ]           
-[ s Schlüssel zeigen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]          49/49
+[ I Updates einspielen ] [ p Rezept installieren ] [ S Einen Dienst neu starten ] [ ctrl+r Stack neu starten ]          
+[ u Stack aktualisieren ] [ a Stack ausrollen ] [ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ] [ ? Hilfe ] [ k Aktionen ]

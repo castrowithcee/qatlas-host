@@ -41,7 +41,7 @@ func useOldDeployHost(t *testing.T, euid int) (root string, commands, chowns *[]
 			if strings.HasPrefix(line, "systemd-tmpfiles") && strings.Contains(line, "fail") {
 				return errors.New("failed")
 			}
-			if strings.HasPrefix(line, "systemd-tmpfiles --create ") && strings.HasSuffix(line, "qhost-events.conf") {
+			if strings.HasPrefix(line, "systemd-tmpfiles --create ") && (strings.HasSuffix(line, "qhost-events.conf") || strings.HasSuffix(line, "qhost-stations.conf")) {
 				return makeRuleFolders(root, args[1])
 			}
 			if line == "userdel qhost-deploy" {

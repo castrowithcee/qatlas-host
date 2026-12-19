@@ -11,6 +11,9 @@ const (
 	StackActionRestart = "restart"
 	StackActionDeploy  = "deploy"
 	StackActionCancel  = "cancel"
+	// StackActionUpdate updates the stack within its update rule. Only a control station proposes it; a user of the
+	// host proposes the kind update-version, so it is not one of StackActions.
+	StackActionUpdate = "update"
 )
 
 // StackActions lists the actions of a ProposalStackAction.

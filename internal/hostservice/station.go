@@ -2,15 +2,12 @@ package hostservice
 
 import (
 	"bufio"
-	"cmp"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io/fs"
 	"net"
 	"os"
-	"slices"
 	"time"
 
 	"github.com/castrowithcee/qatlas-kit/localipc"
@@ -24,72 +21,6 @@ import (
 // own count, so control stations never take the place of an administrator or of a station of the other role.
 const maxStationConns = 2
 
-// stationRequest is everything a request of the control station account may hold; any other field refuses it.
-// Only the commands of stationArgs carry arguments.
-type stationRequest struct {
-	V       int             `json:"v"`
-	Command string          `json:"command"`
-	Args    json.RawMessage `json:"args,omitempty"`
-	Station string          `json:"station"`
-}
-
-// stationAccount is an account of the control stations with the home that holds its key file.
-type stationAccount struct {
-	control.StationAccount
-	home string
-}
-
-// stationAccounts returns the accounts of control.StationAccounts; homes replaces their homes by role.
-func stationAccounts(homes map[string]string) []stationAccount {
-	var out []stationAccount
-	for _, a := range control.StationAccounts() {
-		out = append(out, stationAccount{a, cmp.Or(homes[a.Role], a.Home())})
-	}
-	return out
-}
-
-// stationOf returns the control station account with the user ID uid per the passwd file as it is now, which is all
-// that decides about the role of a station. Any doubt means none, one ID for two accounts included, and root never is
-// one.
-func (s *server) stationOf(uid uint32) (stationAccount, bool) {
-	var found []stationAccount
-	for _, a := range s.stations {
-		id, ok, err := s.db.UID(a.User)
-		if err != nil {
-			return stationAccount{}, false
-		}
-		if ok && id == uid {
-			found = append(found, a)
-		}
-	}
-	if uid == 0 || len(found) != 1 {
-		return stationAccount{}, false
-	}
-	return found[0], true
-}
-
-// stationListed reports whether the control station id has a line in the key file of the account right now. The
-// file is read at every request, so removing the line also ends a session that is open; any doubt about the file
-// means no.
-func (s *server) stationListed(account stationAccount, id string) bool {
-	keys, _, err := s.stationKeys(account)
-	return err == nil && slices.ContainsFunc(keys, func(k stationkeys.Key) bool { return k.ID == id })
-}
-
-// stationKeys returns the stations and invitations in the key file of the account.
-func (s *server) stationKeys(account stationAccount) ([]stationkeys.Key, []stationkeys.Invitation, error) {
-	return stationkeys.Read(account.home, account.Role, s.stationOwner)
-}
-
-// stationKeysOrNone is stationKeys for an account that may not be set up, which has none.
-func (s *server) stationKeysOrNone(account stationAccount) ([]stationkeys.Key, []stationkeys.Invitation, error) {
-	keys, invs, err := s.stationKeys(account)
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil, nil, nil
-	}
-	return keys, invs, err
-}
-
 // stationList lists the control stations of the key files with the time of their latest access, which the action
 // log holds. An account without a key file has none. It names no key and no path.
 func (s *server) stationList(c *call) (any, error) {
@@ -98,8 +29,8 @@ func (s *server) stationList(c *call) (any, error) {
 	}
 	res := control.StationListResult{Stations: []control.StationInfo{}}
 	var ids []string
-	for _, account := range s.stations {
-		keys, _, err := s.stationKeysOrNone(account)
+	for _, account := range s.stations.List {
+		keys, _, err := s.stations.KeysOrNone(account)
 		if err != nil {
 			s.log.Warn("the key file of the control stations cannot be read", "role", account.Role, "error", err.Error())
 			return nil, errors.New("the key file of the control stations cannot be read")
@@ -126,7 +57,7 @@ func (s *server) stationList(c *call) (any, error) {
 // function waits for that.
 func (s *server) serveStations(ctx context.Context, channels map[string]localipc.ServiceEndpoint) (wait func()) {
 	var waits []func()
-	for _, account := range s.stations {
+	for _, account := range s.stations.List {
 		if ep, ok := channels[account.Role]; ok {
 			waits = append(waits, s.serveStationChannel(ctx, account.Role, ep))
 		}
@@ -158,7 +89,7 @@ func (s *server) serveStationChannel(ctx context.Context, role string, ep locali
 // serveStation answers the requests of the control station account with the user ID uid, one per line, until the peer
 // ends, a request fails to read or the account is gone. It grants the commands of stationCommand for the role of the
 // account and the swap of the own key only.
-func (s *server) serveStation(ctx context.Context, conn net.Conn, uid uint32, account stationAccount) {
+func (s *server) serveStation(ctx context.Context, conn net.Conn, uid uint32, account stationkeys.Account) {
 	br := bufio.NewReaderSize(conn, 4096)
 	for first := true; ; first = false {
 		wait := control.IdleTimeout
@@ -172,7 +103,7 @@ func (s *server) serveStation(ctx context.Context, conn net.Conn, uid uint32, ac
 			s.readFailed(ctx, conn, uid, start, err)
 			return
 		}
-		if now, ok := s.stationOf(uid); !ok || now.Role != account.Role {
+		if now, ok := s.stations.Of(uid); !ok || now.Role != account.Role {
 			s.refuse(conn, uid, start, control.ErrNoAccess())
 			return
 		}
@@ -192,12 +123,12 @@ func (s *server) serveStation(ctx context.Context, conn net.Conn, uid uint32, ac
 // name the control station once its id has a valid form, and its error code, empty for success. A question
 // outside the list is refused alike whether the service knows the command or not; a pairing goes to stationPair, a
 // swap of the key to stationRekey.
-func (s *server) dispatchStation(uid uint32, account stationAccount, raw []byte) (fields auditlog.Fields, code string, resp control.Response, keep bool) {
+func (s *server) dispatchStation(uid uint32, account stationkeys.Account, raw []byte) (fields auditlog.Fields, code string, resp control.Response, keep bool) {
 	fields = auditlog.Fields{ClientUID: uid, Action: auditlog.OperationControlRequest}
 	fail := func(e *control.Error, keep bool) (auditlog.Fields, string, control.Response, bool) {
 		return fields, e.Code, failure(e), keep
 	}
-	var req stationRequest
+	var req control.StationRequest
 	if control.DecodeStrict(raw, &req) != nil || !control.ValidStationID(req.Station) ||
 		(len(req.Args) > 0 && !stationArgs(req.Command)) {
 		return fail(control.NewError(control.CodeBadRequest, "request is not a valid question"), false)
@@ -206,7 +137,7 @@ func (s *server) dispatchStation(uid uint32, account stationAccount, raw []byte)
 	if req.Command == control.StationPairCommand {
 		return s.stationPair(fields, account, req)
 	}
-	if !s.stationListed(account, req.Station) {
+	if !s.stations.Listed(account, req.Station) {
 		fields.Action = auditlog.OperationControlRefuse
 		return fail(control.ErrNotAllowed(), false)
 	}

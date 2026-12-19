@@ -4,17 +4,17 @@
   Key swap open: a host still accepts only an older key of this control station. It is moved at its next contact while  
   the purpose area control is on, or by the next replacement of the key under Host > Control stations.                  
                                                                                                                         
-  HOST                 STATE                          KEY SWAP  VERSION   CPU  MEMORY  DISK /  CHECKED              WAY 
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> web.example.org      reachable                      open      v1.4.0   12 %    25 %    40 %  2026-10-28 09:30:00  -   
-  db.example.org:2222  unreachable: host key changed  -         -           -       -       -  2026-10-28 09:30:00  -   
-  new.example.org      not checked yet                -         -           -       -       -  never                -   
+  HOST                 STATE                          KEY SWAP        FAILING  VERSION   CPU  MEMORY  DISK /            
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────────            
+> web.example.org      reachable                      open      not available  v1.4.0   12 %    25 %    40 %            
+  db.example.org:2222  unreachable: host key changed  -         not available  -           -       -       -            
+  new.example.org      not checked yet                -         not available  -           -       -       -            
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
   This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read         
-  questions: version, load, alerts, last backup, open updates and the encrypted backup keys this station may keep. It   
-  changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host. Press R to 
-  ask them now.                                                                                                         
+  questions: version, load, alerts, last backup, open updates, stacks and the encrypted backup keys this station may    
+  keep. It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host.   
+  Press R to ask them now.                                                                                              
 [ g group ] [ o way ] [ enter details ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     1/3
