@@ -1059,7 +1059,7 @@ func (m *Model) navKey(id kittui.ActionID, msg tea.KeyPressMsg, focus kittui.Inp
 	return m.zoneKey(id)
 }
 
-// footer is the key line of the screen.
+// footer is the key line of the screen without the weight of the main actions, see footerHints.
 func (m *Model) footer() []kittui.Hint {
 	if m.modal != nil {
 		if m.modal.sheet() {
@@ -1190,8 +1190,8 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 	spec := kittui.FrameSpec{
 		Width: m.width, Height: m.height, Product: productName, Icon: icons.logo, Status: m.marks(),
 		Areas: m.frameAreas(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
-		Message: m.message(), Footer: append(m.footer(), m.helpHint()), Bar: m.barActions(),
-		Usage: m.usage.values, FooterRows: m.footerRows(), FooterLook: kittui.FooterPlain, Position: m.controlPosition(),
+		Message: m.message(), Footer: append(m.footerHints(), m.helpHint()),
+		Usage: m.usage.values, FooterRows: m.prefs.FooterRows, Position: m.controlPosition(),
 	}
 	switch {
 	case m.clogShown(), m.doctorShown():

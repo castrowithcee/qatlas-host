@@ -1,7 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
 ────────────────────────────────────────────────────────
-                                  [ o Weg ] [ g Gruppe ]
   Schlüsseltausch offen: Ein Host nimmt noch nur einen  
   älteren Schlüssel dieser Leitstelle an. Er wird beim  
   nächsten Kontakt nachgezogen, solange der Zweckbereich
@@ -17,4 +16,5 @@
                                                         
                                                         
                                                         
-enter Details  / Suchen  q Beenden  ? Hilfe  k Aktionen 
+[ g Gruppe ] [ o Weg ] [ enter Details ] [ / Suchen ]   
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

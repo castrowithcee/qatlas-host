@@ -42,7 +42,7 @@ func (m *Model) cancelTarget() (runRow, bool) {
 	case areaStacks:
 		id, ok := m.list.Selected()
 		r, isStack := m.rows[id]
-		if !ok || !isStack || !m.stacksBarShown() || m.set.keyOpen {
+		if !ok || !isStack || !m.stacksButtonsShown() || m.set.keyOpen {
 			return runRow{}, false
 		}
 		return m.activeRunOf(r.name, r.engine)
@@ -63,14 +63,6 @@ func (m *Model) cancelTarget() (runRow, bool) {
 func (m *Model) cancelHints() []kittui.Hint {
 	if _, ok := m.cancelTarget(); ok {
 		return []kittui.Hint{{Action: actCancelRun, Label: textKeyCancelRun, Priority: 2}}
-	}
-	return nil
-}
-
-// cancelBarActions is the same for the action bar.
-func (m *Model) cancelBarActions() []kittui.BarAction {
-	if _, ok := m.cancelTarget(); ok {
-		return []kittui.BarAction{{Action: actCancelRun, Label: textKeyCancelRun}}
 	}
 	return nil
 }

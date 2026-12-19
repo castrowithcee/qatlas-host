@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Assessment   SSH   Firewall   Unusual activity  (First setup)                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                 [ P shipped profile ] [ p setup file ] [ s skip ] [ enter change port ]
 ╭─ First setup ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Administrator with SSH key: demo-admin                                                                               │
 │ Login with the key tested: done                                                                                      │
@@ -29,4 +28,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-m menu  R reload  q quit  ? help  k actions                                                                   ↑/↓ choose
+[ enter change port ] [ s skip ] [ p setup file ] [ P shipped profile ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]   
+[ k actions ]                                                                                                 ↑/↓ choose

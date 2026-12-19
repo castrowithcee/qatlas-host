@@ -374,7 +374,7 @@ func TestBrowserFooterOffersTheChangeKeys(t *testing.T) {
 	m, _ := changeModel(t, "/srv/media", 1, 0)
 	mark(t, m, "motd.txt")
 	var got []kittui.ActionID
-	for _, h := range m.footer() {
+	for _, h := range m.footerHints() {
 		got = append(got, h.Action)
 	}
 	for _, want := range []kittui.ActionID{actEdit, actAdd, actRename, actCopy, actRemove} {

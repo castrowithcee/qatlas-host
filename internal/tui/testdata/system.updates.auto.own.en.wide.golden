@@ -2,7 +2,6 @@
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                  [ e automatic updates ] [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
   Automatic updates                                                                                                     
   Set up by qhost. They install all updates, and the host is not restarted.                                             
   They start sun at 05:00 (UTC), in the place "Updates of the host" of the schedule, which comes after the backup and   
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-/ search  m menu  R reload  q quit  ? help  k actions                                                    ↑/↓ choose  1/3
+[ l refresh list ] [ I install all ] [ s install security ] [ B restart host ] [ e automatic updates ] [ / search ]     
+[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                              ↑/↓ choose  1/3

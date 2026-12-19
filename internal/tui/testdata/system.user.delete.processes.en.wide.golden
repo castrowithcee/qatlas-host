@@ -2,7 +2,6 @@
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
   (Users)  Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS                                                     
       ─────────────────────────────────────────────────────────────                                                     
   ▾ ■ Users (3)                                                                                                         
@@ -12,7 +11,8 @@
   ▾ ■ System accounts (3)                                                                                               
       root       0      no                  no      unknown                                                             
       daemon     1      no                  no      unknown                                                             
-      nobody     65534  no  ╔═ Change the host ════════════════════════════════════════════╗                            
+      nobody     65534  no                  no      unknown                                                             
+                            ╔═ Change the host ════════════════════════════════════════════╗                            
                             ║ ⚠ Lock cleo and end its running processes first, which       ║                            
                             ║   cannot be undone. Delete the user cleo. The home and its   ║                            
                             ║   files stay.                                                ║                            
@@ -37,4 +37,4 @@
 │ Login: unknown                                                                                                       │
 │ Login state and SSH keys are shown to root only.                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-? help  k actions                                                                                                    3/6
+[ ? help ] [ k actions ]                                                                                             3/6

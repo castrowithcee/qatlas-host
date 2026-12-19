@@ -222,7 +222,7 @@ func TestTheKeyViewBelongsToTheStacksAreaAndLeavesWithEsc(t *testing.T) {
 // hintLabels are the labels of the key line, the ones a click can take.
 func hintLabels(m *Model) []string {
 	var out []string
-	for _, h := range m.footer() {
+	for _, h := range m.footerHints() {
 		out = append(out, m.text.Lookup(h.Label))
 	}
 	return out
@@ -259,7 +259,7 @@ func TestFolderRowHintsNameWhatActs(t *testing.T) {
 			if got := len(m.tickedStacks()) > 0; got != c.ticked && !c.stackRow {
 				t.Fatalf("ticked stacks: %v", got)
 			}
-			footer := hintActions(m.footer())
+			footer := hintActions(m.footerHints())
 			if !slices.Contains(footer, actToggle) {
 				t.Errorf("the footer lacks the tick: %v", footer)
 			}
@@ -331,7 +331,7 @@ func TestFolderRowHintsMatchWhatActs(t *testing.T) {
 			t.Fatalf("%s: not on a folder row", st.name)
 		}
 		helped := namedActions(probe.helpScreen(), probe.commandHints())
-		named := namedActions(probe.footer(), probe.helpScreen(), probe.commandHints())
+		named := namedActions(probe.footerHints(), probe.helpScreen(), probe.commandHints())
 		focus, keys, all := probe.input(), probe.pageKeys(), probe.keys.Actions()
 		release(probe)
 		for _, a := range all {

@@ -129,24 +129,12 @@ func (m *Model) profileHints() []kittui.Hint {
 	}
 	hints := []kittui.Hint{{Action: actAdd, Label: textKeyProfileAssign, Priority: 3}}
 	if len(m.set.profilePage.assigned) > 0 {
-		hints = append(hints, kittui.Hint{Action: actRemove, Label: textKeyProfileRemove, Priority: 3})
+		hints = append(hints, kittui.Hint{Action: actRemove, Label: textKeyProfileRemove, Priority: 3, Button: kittui.ButtonDanger})
 	}
 	if _, _, ok := m.driftStep(); ok {
 		hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeyProfileApply, Priority: 3})
 	}
 	return append(hints, m.sourceHints()...)
-}
-
-func (m *Model) profileBar() []kittui.BarAction {
-	var bar []kittui.BarAction
-	for _, h := range m.profileHints() {
-		kind := kittui.ButtonNormal
-		if h.Action == actRemove || h.Action == actProfileSourceRemove {
-			kind = kittui.ButtonDanger
-		}
-		bar = append(bar, barAction(h.Action, h.Label, kind))
-	}
-	return bar
 }
 
 // profileAction opens the form to assign a profile or to remove the one of a layer, or asks for the next change that

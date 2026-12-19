@@ -2,7 +2,6 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
 ────────────────────────────────────────────────────────────────────────────────
-      [ d remove ] [ u replace key ] [ p pair with a host ] [ n invite station ]
   ⚠ Replace the key of this host as a control station on every coupled host?    
                                                                                 
   This host makes a new key and saves it first, keeping the old one. Then it    
@@ -21,4 +20,5 @@
   $ sudo qhost control rekey --confirm --output json                            
                                                                                 
                                                                                 
-y yes, with sudo  n/esc/enter cancel  k actions                                 
+                                                                                
+[ y yes, with sudo ] [ n/esc/enter cancel ] [ k actions ]                       

@@ -27,4 +27,4 @@ Proposes to install all updates that are available on the host when an administr
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-F2 save  esc discard  ? help  k actions                                         tab next field  shift+tab previous field
+[ F2 save ] [ esc discard ] [ ? help ] [ k actions ]                            tab next field  shift+tab previous field

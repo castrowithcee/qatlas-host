@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                          [ Z markierte verschieben ] [ x bewegliche markieren ]
   Zielquelle: /srv/stacks-example                                               
       ORDNER                 ENGINE  LAUFEND  ZUSTAND                           
       ──────────────────────────────────────────────────────────────────────────
@@ -37,4 +36,5 @@
                                                                                 
                                                                                 
                                                                                 
-enter Vorschau  / Suchen  esc Zurück  space markieren  ? Hilfe  k Aktionen      
+[ x bewegliche markieren ] [ Z markierte verschieben ] [ enter Vorschau ]       
+[ / Suchen ] [ esc Zurück ] [ space markieren ] [ ? Hilfe ] [ k Aktionen ]      

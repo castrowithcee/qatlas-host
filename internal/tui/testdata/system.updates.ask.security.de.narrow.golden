@@ -2,7 +2,6 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
-       [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
   ⚠ Die unten aufgeführten Sicherheitsupdates einspielen?                       
                                                                                 
   Nur diese Pakete werden aktualisiert, sonst nichts. Das kann mehrere Minuten  
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-y ja, mit sudo  n/esc/enter abbrechen  k Aktionen                               
+                                                                                
+[ y ja, mit sudo ] [ n/esc/enter abbrechen ] [ k Aktionen ]                     

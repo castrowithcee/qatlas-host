@@ -36,5 +36,5 @@
     "-c" "echo hi"                                      
     ! web: cap_add NET_ADMIN                            
                                                         
-  Images (2)                                            
-y yes, do it  n/esc/enter cancel  ? help  k actions     
+[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ]      
+[ k actions ]                          ↑/↓ scroll  34/65

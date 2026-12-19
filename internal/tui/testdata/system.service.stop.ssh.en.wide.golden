@@ -2,7 +2,6 @@
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Users   Groups   Folders   Proposals   Changes   Log   Updates   Control stations  (Services)                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                            [ D boot off ] [ ctrl+r restart ] [ S stop ]
   SERVICE             STATE    AT BOOT      DESCRIPTION                                                                 
   ─────────────────────────────────────────────────────────────────────────────────────                                 
   demo-batch.service  failed   when needed  Demo nightly batch job                                                      
@@ -10,6 +9,7 @@
   qhost-hook.service  running  yes          managed by qhost, Webhook receiver of qhost                                 
 > ssh.service         running  yes          OpenBSD Secure Shell server                                                 
   demo-idle.service   stopped  no           Demo idle service                                                           
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? help  k actions                                                                                                    4/5
+[ ? help ] [ k actions ]                                                                                             4/5

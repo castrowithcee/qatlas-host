@@ -3,7 +3,6 @@
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                 
    ▸Rules and ports   Blocked addresses                                         
 ────────────────────────────────────────────────────────────────────────────────
-                                      [ e port reason ] [ n take over firewall ]
 ╭─ Firew╔═ Change the host ════════════════════════════════════════════╗ables ─╮
 │ Firewa║ ⚠ Take over the firewall from nftables, step 1 of 2: turn    ║       │
 │ Who le║   ufw on with the rules shown?                               ║       │
@@ -16,9 +15,10 @@
 │ nftabl║ yet.                                                         ║       │
 │   -> u║ Before the time is up, log in anew from another terminal and ║       │
 │ nftabl║ run sudo qhost host confirm <id> (the Overview lists it), or ║       │
-│   -> n║ lines 1-7 of 12                                              ║       │
-╰───────║                                                              ║───────╯
-  Press ║ [ yes, with sudo ]  [ enter cancel ]                         ║. Step 1
-  turns ║ y yes, with sudo  n/esc/enter cancel                         ║s       
-  nftabl╚══════════════════════════════════════════════════════════════╝takes   
-? help  k actions                                                               
+│   -> n║ qhost takes this step back. The deadline is 10m.             ║       │
+╰───────║ lines 1-8 of 12                                              ║───────╯
+  Press ║                                                              ║. Step 1
+  turns ║ [ yes, with sudo ]  [ enter cancel ]                         ║s       
+  nftabl║ y yes, with sudo  n/esc/enter cancel                         ║takes   
+  the st╚══════════════════════════════════════════════════════════════╝        
+[ ? help ] [ k actions ]                                                        

@@ -359,7 +359,7 @@ scenario_tui() {
 	tui_wait 'Your own VPN (WireGuard hub)' 10
 	tui_send Right
 	for name in demo-stack demo-cache demo-paused demo-pinned; do tui_wait "$name" 30; done
-	tui_wait 'q quit' 10
+	tui_wait_action 'q quit' 10
 	# The interface opens with the focus on the tab line.
 	tui_wait 'previous area' 10
 	log 'scenario: interface open, stacks listed'
@@ -382,7 +382,7 @@ scenario_tui() {
 	tui_send Enter
 	tui_wait 'Update demo-cache?' 15
 	tui_send n
-	tui_wait 'q quit' 10
+	tui_wait_action 'q quit' 10
 	log 'scenario: the command line asked before the update and n cancelled it'
 
 	step 'the detail of demo-cache lists the major notes as an excerpt, and * asks with it and says what the check proves'
@@ -405,7 +405,7 @@ scenario_tui() {
 	tui_excerpt 'Update demo-cache to major' 14
 	tui_send n
 	tui_send Escape
-	tui_wait 'q quit' 10
+	tui_wait_action 'q quit' 10
 	[ "$(stack_images demo-cache)" = "$image:1.0.1" ] || fail "demo-cache changed by the major question: $(stack_images demo-cache)"
 	log 'scenario: the major question of demo-cache was cancelled'
 
@@ -502,7 +502,7 @@ scenario_tui() {
 	tui_wait 'Update 2 stacks?' 15
 	tui_wait '  demo-pinned' 15
 	# The question offers yes only once the changelogs of both stacks are read; an earlier y is ignored.
-	tui_wait 'y yes, do it' 60
+	tui_wait_action 'y yes, do it' 60
 	log 'scenario: update question of two stacks:'
 	tui_excerpt 'Update 2 stacks' 14
 	[ "$(stack_images demo-paused)" = "$image:1.0.0" ] && [ "$(stack_images demo-pinned)" = "$image:1.0.0" ] ||
@@ -831,7 +831,7 @@ scenario_tui() {
 	tui_wait 'Zeitplan' 10
 	tui_area deployment/stacks
 	tui_wait 'Läufe' 10
-	tui_wait 'q Beenden' 10
+	tui_wait_action 'q Beenden' 10
 	log 'scenario: the interface switched to Deutsch when the General page was saved:'
 	tui_excerpt 'qhost' 4
 	tui_send q
@@ -841,7 +841,7 @@ scenario_tui() {
 		fail 'cannot start tmux for the interface'
 	tui_wait Übersicht 30
 	tui_wait 'Überwachung' 30
-	tui_wait 'q Beenden' 10
+	tui_wait_action 'q Beenden' 10
 	tui_area platform/general
 	tui_wait 'Startbereich' 10
 	tui_send Tab Tab
@@ -869,7 +869,7 @@ scenario_tui() {
 	tui_wait 'Platform ▾ ›' 10
 	tui_has "$tui_icon_deployment Deployment" && fail "the tab line stays after the path line was chosen: $(tui_screen)"
 	tui_send Escape
-	tui_wait 'm menu' 10
+	tui_wait_action 'm menu' 10
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 	tui_tmux kill-server >/dev/null 2>&1 || true

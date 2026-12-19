@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
 >  Stacks   Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen  (Webhooks)  Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                              [ n Empfänger einrichten ]
 ╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────────── nicht eingerichtet ─╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse qhost sofort einen Stack    │
 │ prüfen. Eine erste Einrichtung lauscht nur auf diesem Host, auf 127.0.0.1:8480, wenn unten keine andere Adresse      │
@@ -20,5 +19,6 @@
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                         
+                                                                                                                        
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-? Hilfe  k Aktionen                                                                                                     
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

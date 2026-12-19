@@ -159,17 +159,14 @@ func usageOf(mem *usage.Memory) hostmetrics.Usage {
 	return u
 }
 
-// footerRows is the preference as the frame takes it.
-func (m *Model) footerRows() int { return max(m.prefs.FooterRows, 1) }
-
 // usageFields are the General fields of the usage line and the footer.
 func (m *Model) usageFields() []kittui.FormField {
-	usage, footer := mouseChoiceOff, "1"
+	usage, footer := mouseChoiceOff, "2"
 	if m.prefs.UsageLine {
 		usage = mouseChoiceOn
 	}
-	if m.footerRows() == 2 {
-		footer = "2"
+	if m.prefs.FooterRows == 1 {
+		footer = "1"
 	}
 	return []kittui.FormField{
 		{ID: fieldUsage, Kind: kittui.FieldChoice, Label: textFieldUsage, Hint: textHintUsage,

@@ -8,49 +8,45 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-func barIDs(m *Model) []kittui.ActionID {
+func buttonIDs(m *Model) []kittui.ActionID {
 	var ids []kittui.ActionID
-	for _, a := range m.barActions() {
+	for _, a := range m.pageButtons() {
 		ids = append(ids, a.Action)
 	}
 	return ids
 }
 
-func TestTheDetailBarOffersOnlyPossibleActionsInOrder(t *testing.T) {
+func TestTheDetailActionsOfferOnlyPossibleActionsInOrder(t *testing.T) {
 	m := newTestModel(t, i18n.English, dataDirBackend(), wideWidth, 40)
 	send(m, "enter")
 	stack, _ := m.detailStack()
 	m.runData = nil
-	if got := barIDs(m); len(got) != 5 || got[0] != actContainerLogs || got[1] != actUpdate || got[2] != actDataDirs || got[3] != actRemoveSettings || got[4] != actCheck {
-		t.Fatalf("bar without a rollback: %v", got)
+	if got := buttonIDs(m); len(got) != 5 || got[0] != actContainerLogs || got[1] != actUpdate || got[2] != actDataDirs || got[3] != actRemoveSettings || got[4] != actCheck {
+		t.Fatalf("actions without a rollback: %v", got)
 	}
 	m.runData = []runRow{{stack: stack, engine: m.stackEngineOf(stack), trigger: "update", result: "succeeded"}}
-	if got := barIDs(m); len(got) != 6 || got[2] != actRollback || got[3] != actDataDirs {
-		t.Fatalf("bar with a rollback: %v", got)
+	if got := buttonIDs(m); len(got) != 6 || got[2] != actRollback || got[3] != actDataDirs {
+		t.Fatalf("actions with a rollback: %v", got)
 	}
 	m = newTestModel(t, i18n.English, settingsBackend(), wideWidth, 40)
 	send(m, "enter")
 	m.runData = nil
-	if got := barIDs(m); len(got) != 4 {
-		t.Fatalf("bar without a finding: %v", got)
+	if got := buttonIDs(m); len(got) != 4 {
+		t.Fatalf("actions without a finding: %v", got)
 	}
 	send(m, "e")
-	if got := barIDs(m); len(got) != 0 {
-		t.Fatalf("bar over a form: %v", got)
+	if got := buttonIDs(m); len(got) != 0 {
+		t.Fatalf("actions over a form: %v", got)
 	}
 }
 
-func TestTheDetailBarIsNotRepeatedInTheFooterAndAClickRunsTheAction(t *testing.T) {
+func TestTheDetailActionsStandInTheFooterAndAClickRunsTheAction(t *testing.T) {
 	m := newTestModel(t, i18n.English, dataDirBackend(), wideWidth, 40)
 	send(m, "enter")
 	m.mouseOn = true
 	screen := m.render()
 	if !strings.Contains(screen, "[ s clear settings ]") {
-		t.Fatalf("the bar lacks the removal of the settings\n%s", screen)
-	}
-	lines := strings.Split(screen, "\n")
-	if strings.Contains(strings.Join(lines[len(lines)-3:], "\n"), "clear settings") {
-		t.Fatalf("the footer repeats an action of the bar\n%s", screen)
+		t.Fatalf("the footer lacks the removal of the settings\n%s", screen)
 	}
 	clickOn(t, m, "[ s clear settings ]")
 	if m.modal == nil {
@@ -58,16 +54,16 @@ func TestTheDetailBarIsNotRepeatedInTheFooterAndAClickRunsTheAction(t *testing.T
 	}
 }
 
-func TestTheDetailBarShortensOnANarrowWidth(t *testing.T) {
+func TestTheDetailFooterShortensOnANarrowWidth(t *testing.T) {
 	m := newTestModel(t, i18n.English, dataDirBackend(), 50, 40)
 	send(m, "enter")
 	m.mouseOn = true
 	screen := m.render()
 	if strings.Contains(screen, "data dirs ]") && strings.Contains(screen, "log ]") {
-		t.Fatalf("the narrow bar keeps every button\n%s", screen)
+		t.Fatalf("the narrow footer keeps every button\n%s", screen)
 	}
 	if !strings.Contains(screen, "log ]") {
-		t.Fatalf("the narrow bar lost the important ones\n%s", screen)
+		t.Fatalf("the narrow footer lost the important ones\n%s", screen)
 	}
 }
 
@@ -75,7 +71,7 @@ func TestUpdateInTheDetailStartsThePlanOfTheShownStack(t *testing.T) {
 	m := newTestModel(t, i18n.English, dataDirBackend(), wideWidth, 40)
 	send(m, "enter")
 	stack, _ := m.detailStack()
-	if got := barIDs(m); len(got) < 2 || got[1] != actUpdate {
+	if got := buttonIDs(m); len(got) < 2 || got[1] != actUpdate {
 		t.Fatalf("update is not right after logs: %v", got)
 	}
 	m.mouseOn = true
@@ -98,9 +94,9 @@ func TestUpdateIsMissingFromTheDetailWithoutAnUpdate(t *testing.T) {
 	r := m.rows[m.chosen]
 	r.avail = availUpToDate
 	m.rows[m.chosen] = r
-	for _, id := range barIDs(m) {
+	for _, id := range buttonIDs(m) {
 		if id == actUpdate {
-			t.Fatal("update stands in the bar without an update")
+			t.Fatal("update stands in the footer without an update")
 		}
 	}
 	send(m, "u")

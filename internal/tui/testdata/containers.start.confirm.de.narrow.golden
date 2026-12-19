@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                          [ n übernehmen ] [ s start ] [ o Log ]
       NAME               ZUSTAND   IMAGE                     LAUFZEIT  NEUSTARTS
       ──────────────────────────────────────────────────────────────────────────
   ▾ ■ eigener Stack demo-stack (2)                                              
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-? Hilfe  k Aktionen                                                          4/6
+                                                                                
+[ ? Hilfe ] [ k Aktionen ]                                                   4/6

@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Plattform                 
 >  Rezepte  (Routen)                                                                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                               [ d Route entfernen ] [ n Route anlegen ]
   DOMAIN            ZIEL                                  ZERTIFIKAT                                                    
   ─────────────────────────────────────────────────────────────────────────                                             
   app.example.org   Dienst web von Stack shop, Port 8080  vom Proxy erzeugt                                             
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                                        ↑/↓ Auswählen
+                                                                                                                        
+[ n Route anlegen ] [ d Route entfernen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]           

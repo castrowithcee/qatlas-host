@@ -2,7 +2,6 @@
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                 [ P Profil von qhost ] [ p Einrichtungsdatei ] [ s überspringen ] [ enter Port ändern ]
 ╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Administrator mit SSH-Schlüssel: demo-admin                                                                          │
 │ Anmeldung mit dem Schlüssel getestet: erledigt                                                                       │
@@ -29,4 +28,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                                        ↑/↓ Auswählen
+[ enter Port ändern ] [ s überspringen ] [ p Einrichtungsdatei ] [ P Profil von qhost ] [ m Menü ] [ R Neu laden ]      
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                   ↑/↓ Auswählen

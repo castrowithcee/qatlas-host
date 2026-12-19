@@ -19,6 +19,6 @@ die genauen Befehle, bevor etwas läuft.
   E-Mail für Let's Encrypt │ leer                                              │
                            ╰───────────────────────────────────────────────────╯
                                                                                 
-                                                                                
 [ F2 speichern ]  [ esc Verwerfen ]                                             
-enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen               
+[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
+[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld

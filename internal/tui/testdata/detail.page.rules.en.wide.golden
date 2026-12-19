@@ -31,10 +31,10 @@
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Tag filters            │ APP_VERSION → ^1\.[0-9.]+$                                                                  │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
-                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Changelog repositories │ APP_VERSION → example/app                                                                   │
-                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
                                                                                                                         
+                                                                                                                        
+                                                                                                                        
 [ F2 save ]  [ esc discard ]                                                                                            
-← previous page  → next page  e update rules  b backup  p compose  esc back  R reload  q quit  ? help  k actions        
+[ ← previous page ] [ → next page ] [ e update rules ] [ b backup ] [ p compose ] [ H checks ] [ esc back ] [ m menu ]  
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                                        

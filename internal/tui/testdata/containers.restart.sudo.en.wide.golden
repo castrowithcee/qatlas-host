@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
    Stacks   Runs  (Containers)  Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                 [ S stop ] [ ctrl+r restart ] [ o log ]
       NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QHOST, 7 D                         
       ─────────────────────────────────────────────────────────────────────────────────────────                         
   ▾ ■ foreign project legacy-blog (2)                                                                                   
@@ -13,8 +12,9 @@
   ▾ ■ own stack demo-stack (2)                                                                                          
       demo-stack-app-1   ok          example.invalid/app:1.4.2  3h2m    0         0                                     
       demo-stack-db-1    unhealthy   example.invalid/db:16      1m      2         2                                     
-  ▾ ■ single containers (1) ╔═ restart ════════════════════════════════════════════════════╗                            
->     example-cache      ok ║ ⚠ Restart container example-cache (single container)?        ║                            
+  ▾ ■ single containers (1)                                                                                             
+>     example-cache      ok ╔═ restart ════════════════════════════════════════════════════╗                            
+                            ║ ⚠ Restart container example-cache (single container)?        ║                            
                             ║                                                              ║                            
                             ║ Stops the container as stop does, starts it again and waits  ║                            
                             ║ up to a minute until it runs and, if it has a health check,  ║                            
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? help  k actions                                                                                                    6/6
+[ ? help ] [ k actions ]                                                                                             6/6

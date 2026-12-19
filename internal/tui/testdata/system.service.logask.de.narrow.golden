@@ -2,16 +2,16 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+2 Ordner Vorschläge Änderungen Protokoll Updates Leitstellen(Dienste)       
 ────────────────────────────────────────────────────────────────────────────────
-                               [ D autostart aus ] [ ctrl+r restart ] [ S stop ]
 ╭─ demo-web.service ───────────────────────────────────────────────────────────╮
 │ Beschreibung: Demo web server                                                │
 │ Zustand: läuft (systemd: active, running)                                    │
-│ Seit: ╔═ Als root lesen ═════════════════════════════════════════════╗       │
-│ Starte║ ⚠ Nur root darf das Log von demo-web.service lesen. Mit sudo ║       │
-│       ║   lesen?                                                     ║       │
-│ Letzte║                                                              ║       │
-│ Das Lo║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║       │
-╰───────║ $ sudo qhost host service --output json --lines 20 --        ║───────╯
+│ Seit: 2023-11-14 22:13                                                       │
+│ Starte╔═ Als root lesen ═════════════════════════════════════════════╗       │
+│       ║ ⚠ Nur root darf das Log von demo-web.service lesen. Mit sudo ║       │
+│ Letzte║   lesen?                                                     ║       │
+│ Das Lo║                                                              ║       │
+╰───────║ sudo fragt nach deinem Passwort. Es wird nichts geändert.    ║───────╯
+        ║ $ sudo qhost host service --output json --lines 20 --        ║        
         ║   demo-web.service                                           ║        
         ║                                                              ║        
         ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-? Hilfe  k Aktionen                                                             
+[ ? Hilfe ] [ k Aktionen ]                                                      

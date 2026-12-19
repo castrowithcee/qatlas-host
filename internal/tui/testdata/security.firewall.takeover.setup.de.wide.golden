@@ -3,7 +3,6 @@
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung                                                       
    ▸Regeln und Ports   Gesperrte Adressen                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                              [ e Port-Grund ] [ n Firewall übernehmen ]
 ╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────── nftables ─╮
 │ Firewall: nftables                                                                                                   │
 │ Wer sie führt: ein anderes Werkzeug führt sie, qhost bewertet sie nur                                                │
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? Hilfe  k Aktionen                                                                                                     
+                                                                                                                        
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

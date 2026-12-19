@@ -18,7 +18,7 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
   qhost-hook.service is a service of qhost. qhost manages it itself (see qhost  
   doctor and qhost update), so this page offers no action for it.               
-enter open  / search  m menu  R reload  q quit  ? help  k actions            3/5
+[ enter open ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]       
+[ k actions ]                                                    ↑/↓ choose  3/5

@@ -3,7 +3,6 @@
  (Stacks)Runs Containers Proposals | Credentials +4›    
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-      [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                            
                                                         
   ╔═ Done ═══════════════════════════════════════════╗  
@@ -21,4 +20,5 @@
 │ ╚══════════════════════════════════════════════════╝ │
 │   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
-? help  k actions                                  17/81
+╭─ Containers ─────────────────────────────────────────╮
+[ ? help ] [ k actions ]                           18/81

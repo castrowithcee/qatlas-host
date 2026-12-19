@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Stack-Einstellungen                                                     p-0011
                                                                                 
   von          ana (1001)                                                       
@@ -21,4 +20,5 @@
     !! backup.command[2]                                                        
        - vorher:  -                                                             
        + nachher: "tar czf /backup/demo.tgz /srv/demo && curl -T                
-esc Zurück  space Inhalt zeigen  R Neu laden  q Beenden  ? Hilfe  k Aktionen    
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ space Inhalt zeigen ] [ m Menü ]
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     ↑/↓ Scrollen  18/30

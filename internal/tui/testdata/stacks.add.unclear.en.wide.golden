@@ -21,4 +21,4 @@
     They stay out unless you choose them; choosing replans the folder. A chosen file with secret content is still       
     checked before anything is pushed.                                                                                  
     [ ] demo/acme.json: writable-file                                                                                   
-y yes, do it  w with a remote  c choose files  n/esc/enter cancel  ? help  k actions                   ↑/↓ scroll  19/40
+[ y yes, do it ] [ w with a remote ] [ c choose files ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]            19/40

@@ -19,6 +19,6 @@ Der Benutzer muss das Startpasswort beim ersten Login ändern.
                   Optional. Öffentliche Schlüssel einfügen, einer je Zeile. Sie 
                   werden nicht angezeigt.                                       
                                                                                 
-                                                                                
 [ F2 speichern ]  [ esc Verwerfen ]                                             
-enter Neue Zeile  F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen            
+[ enter Neue Zeile ] [ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ]            
+[ F4 Aktionen ]                        tab Nächstes Feld  shift+tab Voriges Feld

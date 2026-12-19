@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
    Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                          [ N ablehnen ] [ A freigeben ]
   Rückweg                                                                                                         p-0030
                                                                                                                         
   Begründung: The update of the demo app broke the login.                                                               
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? Hilfe  k Aktionen                                                                                                     
+                                                                                                                        
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

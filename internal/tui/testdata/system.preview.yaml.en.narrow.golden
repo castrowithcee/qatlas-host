@@ -19,6 +19,6 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
 [ / search ]  [ w wrap lines off ]  [1;44m[ # line numbers on ][m         [90mlines 1-7 of 7[m
-[1;34m/[m [90msearch[m  [1;34mw[m [90mwrap lines[m  [1;34m#[m [90mline numbers[m  [1;34mesc[m [90mback[m  [1;34mq[m [90mquit[m  [1;34m?[m [90mhelp[m  [1;34mk[m [90mactions[m     
+[1;34m / [m[7m search [m  [1;34m w [m[7m wrap lines [m  [1;34m # [m[7m line numbers [m  [1;34m e [m[7m edit [m  [1;34m esc [m[7m back [m         
+[1;34m m [m[7m menu [m  [1;34m R [m[7m reload [m  [1;34m q [m[7m quit [m  [1;34m ? [m[7m help [m  [1;34m k [m[7m actions [m            [90m↑[m[90m/[m[90m↓[m [90mscroll[m

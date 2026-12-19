@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Stack-Versionen übernehmen                                              p-0020
                                                                                 
   von          ana (1001)                                                       
@@ -21,4 +20,5 @@
     Arbeitskopie. Rollt sie vorher einen anderen Commit aus, wird nichts        
     angewendet.                                                                 
     APP_VERSION: 1.4.2 -> 1.5.0                                                 
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/27
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/27

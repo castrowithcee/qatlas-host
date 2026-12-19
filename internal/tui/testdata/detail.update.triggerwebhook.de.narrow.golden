@@ -15,10 +15,10 @@
                           was qhost nach Updates suchen lässt: das              
                           Wartungsfenster, eine regelmäßige Abfrage oder nur ein
                           Webhook                                               
-                          ╭────────────────────────────────────────────────────╮
-  Abstand (Sekunden)      │ 60                                                 │
-                          ╰────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
+                                                                                
+                                                                                
 [ F2 speichern ]  [ esc Verwerfen ]                                             
-enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen               
+[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
+[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld

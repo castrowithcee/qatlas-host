@@ -2,7 +2,6 @@
 [90m   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 [m
 [90m   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  [m
 [90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
-[90m                                          i  Rechte   d  Löschen   c  Kopieren   r  Umbenennen   n  Neu   e  bearbeiten [m
 [90m  Wurzel / etc                                                                                                          [m
 [90m/ hosts                                                                                                                 [m
 [90m  NAME                         GRÖßE  GEÄNDERT          RECHTE     BESITZER                                             [m
@@ -37,4 +36,5 @@
 [90m                                                                                                                        [m
 [90m                                                                                                                        [m
 [90m                                                                                                                        [m
-[90m? Hilfe  k Aktionen                                                                                                     [m
+[90m                                                                                                                        [m
+[90m ?  Hilfe    k  Aktionen                                                                                                [m

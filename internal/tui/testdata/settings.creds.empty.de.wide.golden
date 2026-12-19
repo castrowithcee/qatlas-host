@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
    Stacks   Läufe   Container   Vorschläge  | (Zugangsdaten)  Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                        [ n hinzufügen ]
   Keine Zugangsdaten gespeichert; qhost arbeitet anonym. n legt eine an.                                                
                                                                                                                         
                                                                                                                         
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-d entfernen  esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                               ↑/↓ Auswählen
+                                                                                                                        
+[ n hinzufügen ] [ d entfernen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     

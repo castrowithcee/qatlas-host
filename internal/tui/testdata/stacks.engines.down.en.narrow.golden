@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
-                   [ p pause ] [ u update ] [ a deploy ]
 ╔═ Engine system ══════════════════════════════════════╗
 ║           STACK                    CURRENT  AVAILABL ║
 ║           ────────────────────────────────────────── ║
@@ -27,4 +26,5 @@
                                                         
                                                         
                                                         
-enter details  / search  space tick  ? help  k actions  
+[ a deploy ] [ u update ] [ p pause ] [ enter details ] 
+[ ? help ] [ k actions ]                                

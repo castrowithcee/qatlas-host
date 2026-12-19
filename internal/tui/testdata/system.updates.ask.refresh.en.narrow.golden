@@ -2,23 +2,23 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-  [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
   Automatic updates: running without qhost. Time of their place: sun at 05:00   
   (UTC).                                                                        
-        ╔═ Change the host ════════════════════════════════════════════╗        
-  The li║ ⚠ Refresh the list of available packages?                    ║ince are
-  not sh║                                                              ║        
-  This h║ The package manager asks the package sources, over the       ║ntil    
-  then t║ network, which updates exist. Nothing is installed. Its      ║hen the 
-  automa║ output shows here while it runs. If another update is        ║        
-        ║ running, it waits up to 10 minutes for it to finish.         ║        
-  PACKAG║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
-  ──────║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
-> libdem║                                                              ║        
-  demo-t║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-  demo-s║ y yes, with sudo  n/esc/enter cancel                         ║        
+                                                                                
+  The li╔═ Change the host ════════════════════════════════════════════╗ince are
+  not sh║ ⚠ Refresh the list of available packages?                    ║        
+  This h║                                                              ║ntil    
+  then t║ The package manager asks the package sources, over the       ║hen the 
+  automa║ network, which updates exist. Nothing is installed. Its      ║        
+        ║ output shows here while it runs. If another update is        ║        
+  PACKAG║ running, it waits up to 10 minutes for it to finish.         ║        
+  ──────║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+> libdem║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
+  demo-t║                                                              ║        
+  demo-s║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+        ║ y yes, with sudo  n/esc/enter cancel                         ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 
-? help  k actions                                                            1/3
+[ ? help ] [ k actions ]                                                     1/3

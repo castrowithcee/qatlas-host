@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
-[ d release ] [ e deploy key ] [ F fetch now ] [ n add ]
           STACK                    CURRENT  AVAILABLE  S
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   local               …
@@ -21,4 +20,5 @@
 error: the fetch of /srv/stacks-example failed: the     
 service refused the request: cannot reach               
 git.example.test: connection refused                    
-enter details  / search  space tick  ? help  k actions  
+[ n add ] [ F fetch now ] [ e deploy key ] [ d release ]
+[ enter details ] [ / search ] [ ? help ] [ k actions ] 

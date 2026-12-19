@@ -2,7 +2,6 @@
   ‹+5 Software Netzwerk Deployment[Plattform]           
   ‹+1 Zeitplan Host-Kanäle(Speicher)Bereiche Profile    
 ────────────────────────────────────────────────────────
-                                         [ u aufräumen ]
   DIENST         NAME                GRÖßE  AUFBEWAHRUNG
   ──────────────────────────────────────────────────────
 > Host           Usage history     3.0 MiB  raw 24h, mi…
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Aktionen 
+[ u aufräumen ] [ esc Zurück ] [ m Menü ]               
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

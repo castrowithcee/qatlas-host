@@ -3,7 +3,6 @@
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
    ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                       [ e port reason ]
 ╭─ Firewall ──────────────────────────────────────────────────────────────────────────────────────────────── nftables ─╮
 │ Firewall: nftables                                                                                                   │
 │ Who leads it: another tool leads it, qhost only assesses it                                                          │
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-m menu  R reload  q quit  ? help  k actions                                                                   ↑/↓ choose
+                                                                                                                        
+[ e port reason ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                 ↑/↓ choose

@@ -287,15 +287,11 @@ func (m *Model) softwareFooter(common, nav []kittui.Hint) []kittui.Hint {
 	return append(append(own, common...), nav...)
 }
 
-func (m *Model) softwareBarActions() []kittui.BarAction {
+func (m *Model) softwareButtons() []kittui.Hint {
 	if m.sw.page == swRoutes {
-		return m.routeBarActions()
+		return m.routeHints()
 	}
-	var out []kittui.BarAction
-	for _, h := range m.recipeHints() {
-		out = append(out, barButton(h.Action, h.Label))
-	}
-	return out
+	return m.recipeHints()
 }
 
 // softwareView draws the list, or the view of one recipe.

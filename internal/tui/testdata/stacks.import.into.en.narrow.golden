@@ -36,5 +36,5 @@
     (read-only)                                         
     ! The setting backup.command runs this command: "sh"
     "-c" "echo hi"                                      
-    ! web: cap_add NET_ADMIN                            
-y yes, do it  n/esc/enter cancel  ? help  k actions     
+[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ]      
+[ k actions ]                          ↑/↓ scroll  34/74

@@ -54,7 +54,7 @@ func TestKTypesInATextFieldAndF4OpensTheActionOverview(t *testing.T) {
 func TestAClickOnTheActionsHintOpensTheActionOverview(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	m.mouseOn = true
-	if !endsWithHint(m, "k actions") {
+	if !endsWithHint(m, "[ k actions ]") {
 		t.Fatalf("the footer does not end with the keys hint: %q", footerLine(m))
 	}
 	x, y := cellOf(t, m, "k actions")
@@ -67,7 +67,7 @@ func TestAClickOnTheActionsHintOpensTheActionOverview(t *testing.T) {
 func TestTheFooterHintOfTheActionOverviewNamesF4InATextField(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	send(m, "/")
-	if !endsWithHint(m, "F4 actions") {
+	if !endsWithHint(m, "[ F4 actions ]") {
 		t.Fatalf("the footer in a text field: %q", footerLine(m))
 	}
 }

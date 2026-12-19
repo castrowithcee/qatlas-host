@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
-                   [ p pause ] [ u update ] [ a deploy ]
   ╔═ Aktionen ═══════════════════════════════════════╗E 
   ║ / suchen…                                        ║──
 > ║                                                  ║u…
@@ -31,17 +30,18 @@
   ║              Setzt den Fokus auf den vorigen     ║  
   ║              Teil des Bildschirms.               ║  
   ║   Stackzeile                                     ║  
-  ║   enter      Öffnen oder bestä…                  ║  
-  ║              Öffnet den Stack.                   ║  
-  ║   /          Suchen                              ║  
-  ║              Durchsucht den angezeigten Text     ║  
-  ║              oder die Liste.                     ║  
-  ║   space      markieren                           ║  
-  ║              Setzt oder entfernt das Häkchen am  ║  
-  ║              gewählten Eintrag.                  ║  
+  ║   a          deploy                              ║  
+  ║              Rollt den Stack sofort aus seinem   ║  
+  ║              Repository aus.                     ║  
   ║   u          update                              ║  
-  ║ 1-8 von 30                                       ║  
+  ║              Setzt den Stack auf die neuesten    ║  
+  ║              Versionen, die seine Regeln         ║  
+  ║              erlauben.                           ║  
+  ║   p          pause                               ║  
+  ║              Hält den Stack von Updates ab, bis  ║  
+  ║ 1-7 von 30                                       ║  
   ║                                                  ║  
   ║ enter ausführen  / Suchen  esc/k Schließen       ║  
   ╚══════════════════════════════════════════════════╝  
-enter Details  / Suchen  ? Hilfe  k Aktionen            
+[ a deploy ] [ u update ] [ p pause ] [ enter Details ] 
+[ ? Hilfe ] [ k Aktionen ]                              

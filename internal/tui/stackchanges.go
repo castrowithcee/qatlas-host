@@ -256,36 +256,30 @@ func (m *Model) stackChangesFooter(c *stackChanges) []kittui.Hint {
 		}
 		return []kittui.Hint{back}
 	}
-	var own []kittui.Hint
-	for _, b := range m.changesButtons(c) {
-		if b.Action != actEnter {
-			own = append(own, kittui.Hint{Action: b.Action, Label: b.Label, Priority: 2})
-		}
-	}
-	return m.listFooter(c.list, len(c.res.Changes), textKeyDiff, append(own, back), nil)
+	return m.listFooter(c.list, len(c.res.Changes), textKeyDiff, []kittui.Hint{back}, nil)
 }
 
-// changesButtons are the actions of the list that its button row offers to a click.
+// changesButtons are the actions of the list that work now, the most important first.
 func (m *Model) changesButtons(c *stackChanges) []kittui.Hint {
+	if c.diff != nil {
+		return nil
+	}
 	var out []kittui.Hint
 	merge := c.openMerge()
-	if _, ok := m.selectedChange(); ok {
-		out = append(out, kittui.Hint{Action: actEnter, Label: textKeyDiff})
-		if !merge {
-			out = append(out, kittui.Hint{Action: actRemove, Label: textKeyDiscard})
-		}
-	}
 	if len(c.res.Changes) > 0 && !merge {
-		out = append(out, kittui.Hint{Action: actCommit, Label: textKeyCommit})
+		out = append(out, pageButton(actCommit, textKeyCommit))
+	}
+	if _, ok := m.selectedChange(); ok && !merge {
+		out = append(out, dangerButton(actRemove, textKeyDiscard))
 	}
 	out = append(out, m.resolveButtons(c)...)
 	if c.hasConflict() {
-		out = append(out, kittui.Hint{Action: actAbort, Label: textKeyAbort})
+		out = append(out, pageButton(actAbort, textKeyAbort))
 	}
 	return out
 }
 
-// stackChangesView draws the view in width by height cells: the folder, a row of buttons, the list and what a commit
+// stackChangesView draws the view in width by height cells: the folder, the list and what a commit
 // takes, or the diff.
 func (m *Model) stackChangesView(c *stackChanges, width, height int) string {
 	t := m.text
@@ -302,30 +296,11 @@ func (m *Model) stackChangesView(c *stackChanges, width, height int) string {
 	if c.res.Truncated {
 		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textChangesCut), width)...)
 	}
-	if buttons := m.changesButtons(c); len(buttons) > 0 {
-		head = append(head, m.buttonRow(buttons, len(head)), "")
-	}
+	head = append(head, "")
 	foot := append([]string{""}, m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textChangesNote), width)...)
 	view := m.listView(c.list, width, max(height-len(head)-len(foot), 1), len(head))
 	out := strings.Split(strings.Join(append(append(head, view), foot...), "\n"), "\n")
 	return strings.Join(out[:min(len(out), height)], "\n")
-}
-
-// buttonRow draws buttons on one line at row y of the workspace; a click on one takes the way of its key.
-func (m *Model) buttonRow(buttons []kittui.Hint, y int) string {
-	var line string
-	var targets []kittui.Target
-	x := detailMargin
-	for _, b := range buttons {
-		label := m.text.Lookup(b.Label)
-		cell := m.styles.Button(kittui.ButtonNormal, label, false)
-		w := len([]rune("[ " + label + " ]"))
-		targets = append(targets, kittui.Target{Rect: kittui.Rect{X: x, Width: w, Height: 1}, Action: b.Action})
-		line += "  " + cell
-		x += w + 2
-	}
-	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: x, Height: 1}, targets: targets})
-	return line
 }
 
 // diffView draws the diff: the file, a note where it is cut, then the text or why there is none.

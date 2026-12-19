@@ -196,22 +196,22 @@ func TestDetailPageSaveAsksWithOldAndNewAndRefusesWithoutAChange(t *testing.T) {
 	wantPage(t, m, tabRules, formUpdate, true)
 }
 
-func TestDetailBarKeepsTheActionsAndLeavesThePagesOut(t *testing.T) {
+func TestDetailKeepsTheMainActionsAndLeavesThePagesOut(t *testing.T) {
 	m := newSettingsModel(t, dataDirBackend())
 	send(m, "enter")
-	got := barIDs(m)
+	got := buttonIDs(m)
 	for _, want := range []kittui.ActionID{actDataDirs, actRemoveSettings} {
 		if !slices.Contains(got, want) {
-			t.Fatalf("the bar lacks %s: %v", want, got)
+			t.Fatalf("the footer lacks %s: %v", want, got)
 		}
 	}
 	for _, page := range []kittui.ActionID{actEdit, actBackup, actCompose, actCheckForm} {
 		if slices.Contains(got, page) {
-			t.Fatalf("the bar holds the page key %s: %v", page, got)
+			t.Fatalf("the footer holds the page key %s: %v", page, got)
 		}
 	}
 	send(m, "e")
-	if got := barIDs(m); len(got) != 0 {
+	if got := buttonIDs(m); len(got) != 0 {
 		t.Fatalf("a form page has a bar: %v", got)
 	}
 	// On a form page the actions of the overview do nothing.

@@ -2,14 +2,14 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   Benutzer Gruppen(Ordner)Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
-                                                [ a Zugriffsliste ] [ e ändern ]
 ╭─ /srv/media ─────────────────────────────────────────────────────────────────╮
-│ Art: O╔═ Host ändern ════════════════════════════════════════════════╗       │
-│ Besitz║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║       │
-│ Gruppe║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║       │
-│ Alle a║   Gruppe lesen, alle anderen nichts.                         ║       │
-│ Modus:║                                                              ║       │
-╰───────║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║───────╯
+│ Art: Ordner                                                                  │
+│ Besitz╔═ Host ändern ════════════════════════════════════════════════╗       │
+│ Gruppe║ ⚠ /srv/media und alles darunter ändern: Besitzer cleo,       ║       │
+│ Alle a║   Gruppe media. Der Besitzer darf lesen und schreiben, die   ║       │
+│ Modus:║   Gruppe lesen, alle anderen nichts.                         ║       │
+╰───────║                                                              ║───────╯
+        ║ 42 Einträge ändern sich: der Ordner und alles darunter.      ║        
         ║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
         ║ machen.                                                      ║        
         ║ $ chown -R -h -- cleo:media /srv/media                       ║        
@@ -21,4 +21,4 @@
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
-? Hilfe  k Aktionen                                                             
+[ ? Hilfe ] [ k Aktionen ]                                                      

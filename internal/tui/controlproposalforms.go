@@ -54,14 +54,6 @@ func (m *Model) controlProposeHints() []kittui.Hint {
 	return hints
 }
 
-func (m *Model) controlBarActions() []kittui.BarAction {
-	var bar []kittui.BarAction
-	for _, h := range m.controlHints() {
-		bar = append(bar, barButton(h.Action, h.Label))
-	}
-	return bar
-}
-
 // openProposals are the proposals the host lists as open.
 func (m *Model) openProposals() []control.StationProposal {
 	var open []control.StationProposal

@@ -21,4 +21,4 @@ happens until you confirm with sudo. The token is shown once.
                                                                                 
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    
-F2 save  esc discard  F9 help  F4 actions                         tab next field
+[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]            tab next field

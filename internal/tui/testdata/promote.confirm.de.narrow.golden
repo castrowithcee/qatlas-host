@@ -3,7 +3,6 @@
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   ⚠ Die Image-Versionen von demo-stack auf die setzen,  
     die mail-relay betreibt?                            
                                                         
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-y ja, ausführen  n/esc/enter abbrechen  k Aktionen      
+[ y ja, ausführen ] [ n/esc/enter abbrechen ]           
+[ k Aktionen ]                                          

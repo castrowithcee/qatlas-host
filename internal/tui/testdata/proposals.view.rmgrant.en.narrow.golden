@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ N reject ] [ A approve ]
   grant removal                                                           p-0051
                                                                                 
   from       ana (1001)                                                         
@@ -21,4 +20,5 @@
     holds for every agent under this account.                                   
                                                                                 
                                                                                 
-esc back  m menu  R reload  q quit  ? help  k actions                 ↑/↓ scroll
+[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ ? help ] [ k actions ]                                              ↑/↓ scroll

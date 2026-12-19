@@ -1,6 +1,5 @@
 ◆ qhost   Host ▾ ›[Benutzer ▾]                                                ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                         [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN                                                   
       ───────────────────────────────────────────────────────────────                                                   
   ▾ ■ Benutzer (3)                                                                                                      
@@ -11,4 +10,5 @@
 │ Primäre Gruppe: ada                                                                                                  │
 │ Weitere Gruppen: -                                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter ändern  / Suchen  tab Zone  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen  enter Öffnen oder bestätigen  1/6
+[ n neuer Benutzer ] [ e/enter ändern ] [ d löschen ] [ / Suchen ] [ tab Zone ] [ m Menü ] [ R Neu laden ] [ q Beenden ]
+[ ? Hilfe ] [ k Aktionen ]                                              enter Öffnen oder bestätigen  ↑/↓ Auswählen  1/6

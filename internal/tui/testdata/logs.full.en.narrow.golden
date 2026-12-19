@@ -2,7 +2,6 @@
   Overview Host Security Backups[Monitoring]Software Network Deployment Platform
   (Logs)  Alerts                                                                
 ────────────────────────────────────────────────────────────────────────────────
-                                                    [ N next page ] [ f filter ]
   Page 1 of 2, 2 entries match. Service: demo-failing.service, severity: all,   
   since: 24h, until: now, text: -.                                              
   Read with: sudo qhost logs --full --service=demo-failing.service --page=1 --  
@@ -21,4 +20,5 @@
 │ the message tells how: exit-code (the program quit with an error), signal    │
 │ (it was killed), timeout (it did not answer in time) or start-limit-hit (it  │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-esc summary  / search  m menu  R reload  q quit  ? help  k actions           1/2
+[ f filter ] [ N next page ] [ esc summary ] [ / search ] [ m menu ]            
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]                 ↑/↓ choose  1/2

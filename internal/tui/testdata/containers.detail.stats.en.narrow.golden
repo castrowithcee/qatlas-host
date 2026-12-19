@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Runs(Containers)Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
-                                         [ S stop ] [ ctrl+r restart ] [ o log ]
                                                                                 
 ╭─ Health check ───────────────────────────────────────────────────────────────╮
 │ no health check                                                              │
@@ -21,4 +20,5 @@
 │ 9000/tcp                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
-esc back  s start  a stack detail  W period  R reload  q quit  ? help  k actions
+[ o log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ]                
+[ a stack detail ] [ W period ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]

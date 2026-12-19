@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
-    abababababababababababababababababababababababababab
     abababababab                                        
                                                         
   WARNUNG: Was der Stack auf diesem Host darf           
@@ -57,4 +56,5 @@
     Port 9090 von web: bleibt geschlossen               
       Die Firewall des alten Hosts hatte ihn nicht      
       offen.                                            
-y ja, ausfü…  n/esc/enter abbrechen  ? Hilfe  k Aktionen
+[ y ja, ausführen ] [ n/esc/enter abbrechen ]           
+[ ? Hilfe ] [ k Aktionen ]           ↑/↓ Scrollen  72/72

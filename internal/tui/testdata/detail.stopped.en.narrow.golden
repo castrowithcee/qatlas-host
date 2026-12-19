@@ -3,7 +3,6 @@
  (Stacks)Runs Containers Proposals | Credentials +4›    
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-   [ G check registries ] [ s clear settings ] [ o log ]
   mail-relay                                            
                                                         
   mode      manual                                      
@@ -44,4 +43,5 @@
 ╭─ Backups ────────────────────────────────────────────╮
 │ No backups.                                          │
 ╰──────────────────────────────────────────────────────╯
-e update rules  R reload  q quit  ? help  k actions     
+[ o log ] [ s clear settings ] [ G check registries ]   
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]        

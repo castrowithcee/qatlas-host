@@ -92,8 +92,8 @@ func TestTheKeyInContainersNeedsAContainerOfAStack(t *testing.T) {
 		}
 	}
 	selectIn(t, m, "", "demo-stack-db-1")
-	if !slices.ContainsFunc(m.footer(), func(h kittui.Hint) bool { return h.Action == actStackDetail }) {
-		t.Fatalf("footer %v lacks the key", m.footer())
+	if !slices.ContainsFunc(m.footerHints(), func(h kittui.Hint) bool { return h.Action == actStackDetail }) {
+		t.Fatalf("footer %v lacks the key", m.footerHints())
 	}
 	send(m, "a")
 	wantDetail(t, m, "", "demo-stack", areaContainers)
@@ -109,8 +109,8 @@ func TestTheKeyInRunsOpensTheStackOfTheMarkedRun(t *testing.T) {
 		send(m, "down")
 	}
 	marked, _ := m.runsList.Selected()
-	if !slices.ContainsFunc(m.footer(), func(h kittui.Hint) bool { return h.Action == actStackDetail }) {
-		t.Fatalf("footer %v lacks the key", m.footer())
+	if !slices.ContainsFunc(m.footerHints(), func(h kittui.Hint) bool { return h.Action == actStackDetail }) {
+		t.Fatalf("footer %v lacks the key", m.footerHints())
 	}
 	send(m, "a")
 	wantDetail(t, m, ctAlice, "wiki", areaRuns)

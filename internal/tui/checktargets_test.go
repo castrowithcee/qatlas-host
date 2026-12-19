@@ -129,14 +129,14 @@ func TestRegistryCheckWithGrant(t *testing.T) {
 	}
 }
 
-// The stack bar and footer offer both checks, and the open stack offers its own.
-func TestRegistryCheckIsInBarAndFooter(t *testing.T) {
+// The footer offers both checks, and the open stack offers its own.
+func TestRegistryCheckIsInTheFooter(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 40)
 	m.mouseOn = true
 	screen := m.render()
 	for _, want := range []string{"[ G check registries ]", "[ K check all ]"} {
 		if !strings.Contains(screen, want) {
-			t.Fatalf("the bar lacks %q:\n%s", want, screen)
+			t.Fatalf("the footer lacks %q:\n%s", want, screen)
 		}
 	}
 	send(m, "enter")

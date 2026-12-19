@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Platform]    
    General   Schedule   Host channels  (Storage)  Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                          [ u clean up ]
   SERVICE        NAME                    SIZE  OLDEST ENTRY      RETENTION                                              
   ──────────────────────────────────────────────────────────────────────────────────────────────                        
 > Host           Usage history        3.0 MiB  2026-10-02 03:04  raw 24h, minutes 7d, hours 365d                        
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? help  k actions                                                                                                    1/4
+                                                                                                                        
+[ ? help ] [ k actions ]                                                                                             1/4

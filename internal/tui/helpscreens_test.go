@@ -103,7 +103,15 @@ func TestF9OpensTheHelpOverAFormAndKeepsTheInput(t *testing.T) {
 
 func headerLine(m *Model) string { return strings.SplitN(m.render(), "\n", 2)[0] }
 
-// footerLine is the last line of the screen, the one line of the footer.
+// footerText are the lines of the footer, up to two.
+func footerText(m *Model) string {
+	spec := m.frameSpec()
+	lines := strings.Split(strings.TrimRight(m.render(), "\n"), "\n")
+	room := m.frame().Workspace(spec)
+	return strings.Join(lines[max(len(lines)-2, room.Y+room.Height):], "\n")
+}
+
+// footerLine is the last line of the screen.
 func footerLine(m *Model) string {
 	lines := strings.Split(strings.TrimRight(m.render(), "\n"), "\n")
 	return lines[len(lines)-1]

@@ -21,4 +21,4 @@
     The host key is stored and the clone is taken over with its address.                                                
     9 paths get the group of the service account with group write; the owner stays                                      
     The folder is added to the systemd drop-in of the service, which restarts once.                                     
-y continue  n/esc/enter cancel  ? help  k actions                                                             ↑/↓ scroll
+[ y continue ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                                ↑/↓ scroll

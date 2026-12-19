@@ -88,7 +88,7 @@ func TestAFooterAnswerInTheNarrowFallbackIsClickable(t *testing.T) {
 		m.mouseOn = true
 		send(m, "a")
 		m.render()
-		x, y := cellOf(t, m, "y yes")
+		x, y := cellOf(t, m, "[ y ")
 		clickAt(m, x, y)
 		if got := b.actions(); !slices.Equal(got, []string{"deploy:demo-stack"}) {
 			t.Fatalf("width %d: calls = %v", width, got)

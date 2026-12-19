@@ -2,7 +2,6 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen  (Dienste)                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                          [ ctrl+r restart ] [ s start ]
   DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                                                     
   ───────────────────────────────────────────────────────────────────────────────────────────────────                   
 > demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job                                           
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter öffnen  / Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                           ↑/↓ Auswählen  1/5
+[ s start ] [ ctrl+r restart ] [ enter öffnen ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]       
+[ k Aktionen ]                                                                                        ↑/↓ Auswählen  1/5

@@ -37,4 +37,4 @@ The entries are read with sudo qhost logs --full and these values; an empty fiel
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-F2 save  esc discard  F9 help  F4 actions                                       tab next field  shift+tab previous field
+[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]                          tab next field  shift+tab previous field

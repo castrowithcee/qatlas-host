@@ -2,7 +2,6 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Benutzer   Gruppen   Ordner  (Vorschläge)  Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                          [ N ablehnen ] [ A ausführen ]
   VORSCHLAG  ART            VON  BEGRÜNDUNG                                 EINGEREICHT  LÄUFT AB     ZUSTAND           
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────        
   h-0001     Host-Änderung  ben  Cleo needs to build images for the demo …  10-30 16:00  11-13 16:00  offen             
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter Details  / Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                          ↑/↓ Auswählen  5/5
+[ A ausführen ] [ N ablehnen ] [ enter Details ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]      
+[ k Aktionen ]                                                                                        ↑/↓ Auswählen  5/5

@@ -21,4 +21,4 @@
                                                                                 
   Effect if applied now                                                         
     The webhook receiver (listens on 127.0.0.1:8099, 2 hooks) is restarted, so  
-y approve  n/esc/enter close  ? help  k actions                ↑/↓ scroll  19/23
+[ y approve ] [ n/esc/enter close ] [ ? help ] [ k actions ]   ↑/↓ scroll  19/23

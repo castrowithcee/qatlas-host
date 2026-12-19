@@ -142,13 +142,6 @@ func (m *Model) vaultHints() []kittui.Hint {
 	return []kittui.Hint{{Action: actVault, Label: textKeyVault, Priority: 3}}
 }
 
-func (m *Model) vaultBar() []kittui.BarAction {
-	if m.set.page != pageHostNotify || !m.set.vault.loaded {
-		return nil
-	}
-	return []kittui.BarAction{barAction(actVault, textKeyVault, kittui.ButtonNormal)}
-}
-
 // vaultKeys is the key of the vault, a letter-level action of the Host channels page.
 func vaultKeys() []kittui.Action {
 	return []kittui.Action{act(actVault, kittui.LevelLetter, textKeyVault, "$")}

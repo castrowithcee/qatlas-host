@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
-[ d release ] [ e deploy key ] [ F fetch now ] [ n add ]
           STACK                    CURRENT  AVAILABLE  S
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   local               …
@@ -21,4 +20,5 @@
 │ Nothing is fetched or deployed from it until its     │
 │ .git is secured.                                     │
 ╰──────────────────────────────────────────────────────╯
-enter details  / search  space tick  ? help  k actions  
+[ n add ] [ F fetch now ] [ e deploy key ] [ d release ]
+[ enter details ] [ / search ] [ ? help ] [ k actions ] 

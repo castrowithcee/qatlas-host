@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Benachrichtigungskanal                                                  p-0014
                                                                                 
   von          ana (1001)                                                       
@@ -21,4 +20,5 @@
     to[0]: "ops@example.test"                                                   
     to[1]: "dev@example.test"                                                   
     type: "smtp"                                                                
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/23
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/23

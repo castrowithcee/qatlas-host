@@ -2,11 +2,11 @@
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                              [ d remove ] [ u replace key ] [ p pair with a host ] [ n invite station ]
   STATION  ROLE     KEY FINGERPRINT                                     KEYS KEPT  LAST ACCESS                          
   ────────────────────────────────────────────────────────────────────────────────────────────────────                  
 > office   read     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  no         2026-10-28 09:30:00                  
   lab      propose  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  no         never                                
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? help  k actions                                                                                                    1/2
+[ ? help ] [ k actions ]                                                                                             1/2

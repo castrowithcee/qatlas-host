@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
 > ‹+6 Benachrichtigungen(Webhooks)Backups               
 ────────────────────────────────────────────────────────
-                              [ n Empfänger einrichten ]
 ╭─ Webhooks ────────────────────── nicht eingerichtet ─╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er     │
 │ ╔═ Webhook-Empfänger ══════════════════════════════╗ │
@@ -20,5 +19,6 @@
   ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
   ╚══════════════════════════════════════════════════╝  
                                                         
+                                                        
 [ F2 speichern ]  [ esc Verwerfen ]                     
-? Hilfe  k Aktionen                                     
+[ ? Hilfe ] [ k Aktionen ]                              

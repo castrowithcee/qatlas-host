@@ -2,7 +2,6 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
 ────────────────────────────────────────────────────────────────────────────────
-       [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
   ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: lesen, gültig für 1h)?      
                                                                                 
   Dieser Host erzeugt einen Einmal-Schlüssel und trägt dessen öffentlichen Teil 
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-y ja, mit sudo  n/esc/enter abbrechen  k Aktionen                               
+                                                                                
+[ y ja, mit sudo ] [ n/esc/enter abbrechen ] [ k Aktionen ]                     

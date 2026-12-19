@@ -2,7 +2,6 @@
   ‹+5 Software Netzwerk Deployment[Plattform]           
   Allgemein Zeitplan(Host-Kanäle)Speicher Bereiche +1›  
 ────────────────────────────────────────────────────────
-         [ s Test senden ] [ e ändern ] [ n hinzufügen ]
     Zugangsdaten ohne Tresor: 2 Zugangsdaten des Hosts  
     liegen unverschlüsselt. $ richtet einen Tresor ein, 
     der sie verschlüsselt.                              
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Aktionen 
+[ n hinzufügen ] [ e ändern ] [ s Test senden ]         
+[ d entfernen ] [ $ Tresor ] [ ? Hilfe ] [ k Aktionen ] 
