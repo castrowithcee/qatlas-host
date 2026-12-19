@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n add target ] [ h check ] [ b snapshots ] [ s show key ] [ d remove ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]  
+[ n add target ] [ t check ] [ b snapshots ] [ s show key ] [ d remove ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]  
 [ k actions ]                                                                                                 ↑/↓ choose

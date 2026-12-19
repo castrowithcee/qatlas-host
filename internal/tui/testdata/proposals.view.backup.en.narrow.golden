@@ -20,5 +20,5 @@
     Nothing is changed in its files.                                            
     The stack has 2 backups now. Afterwards the backups beyond its retention    
     limits are deleted for good, oldest first.                                  
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                              ↑/↓ scroll

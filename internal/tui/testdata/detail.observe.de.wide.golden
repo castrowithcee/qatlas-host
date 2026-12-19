@@ -43,5 +43,5 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Nicht geprüft.                                                                                                       │
-[ o Log ] [ s Einstellungen entfernen ] [ G Registries prüfen ] [ e Update-Regeln ] [ b Backup ] [ p Compose ]          
+[ l Log ] [ s Einstellungen entfernen ] [ G Registries prüfen ] [ e Update-Regeln ] [ b Backup ] [ p Compose ]          
 [ n Geheimnis setzen ] [ d Geheimnis löschen ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                 

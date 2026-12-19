@@ -20,5 +20,5 @@
 │ failed  10-29 02:00  poll  850ms                     │
 │   20261029T020000Z-00000010                          │
 │   compose pull failed: registry unreachable          │
-[ o log ] [ u update ] [ B back to before update ]      
+[ l log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

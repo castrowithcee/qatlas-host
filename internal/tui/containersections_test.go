@@ -109,7 +109,7 @@ func TestContainersReadOnlySectionHasNoActions(t *testing.T) {
 	send(m, "go:containers")
 	contains(t, m, "Engine rootless:carol, read-only", "no deploy service", "old-shop-web-1", "ghost")
 	selectIn(t, m, ctCarol, "ghost")
-	send(m, "s", "S", "ctrl+r", "o", "enter", "A")
+	send(m, "s", "S", "ctrl+r", "l", "enter", "A")
 	if m.modal != nil || m.ctv.open || m.clog.open || len(b.actions()) != 0 || b.called("container") != 0 || b.called("containerlogs") != 0 {
 		t.Fatalf("a key acted on a read-only row: modal %v, detail %v, log %v, actions %v, reads %d, logs %d", m.modal != nil, m.ctv.open, m.clog.open, b.actions(), b.called("container"), b.called("containerlogs"))
 	}

@@ -12,7 +12,7 @@ import (
 var (
 	toSecretForm = keys("enter", "n")
 	toSecretPick = keys("enter", "d")
-	toRestore    = keys("enter", "l")
+	toRestore    = keys("enter", "o")
 )
 
 func secretFormKeys() []string {
@@ -165,7 +165,7 @@ func TestBackupIsRestoredAfterConfirmation(t *testing.T) {
 	if len(b.restores) != 0 {
 		t.Fatal("restored by the default answer")
 	}
-	send(m, "l", "enter", "y")
+	send(m, "o", "enter", "y")
 	if want := []control.BackupRestoreArgs{{Stack: "demo-stack", ID: olderBackup, Confirm: true}}; !slices.Equal(b.restores, want) {
 		t.Fatalf("restores %v", b.restores)
 	}
@@ -195,7 +195,7 @@ func TestRestoreWithoutAnOlderBackupSaysSo(t *testing.T) {
 func TestDetailChangesKeysDoNothingInStacks(t *testing.T) {
 	b := settingsBackend()
 	m := newSettingsModel(t, b)
-	send(m, "d", "l")
+	send(m, "d", "o")
 	if m.modal != nil || m.pick != nil || m.set.form != nil || len(b.actions()) != 0 {
 		t.Fatal("a detail key acted in the Stacks area")
 	}

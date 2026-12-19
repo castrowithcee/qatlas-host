@@ -20,5 +20,5 @@
     expiry of the grant: after the end of 2030-01-31 (UTC)                      
     backup of the stack: set up                                                 
     health check of the stack: not set up                                       
-[ A approve ] [ N reject ] [ e expiry ] [ esc back ] [ m menu ] [ R reload ]    
+[ y approve ] [ x reject ] [ e expiry ] [ esc back ] [ m menu ] [ R reload ]    
 [ q quit ] [ ? help ] [ k actions ]                            ↑/↓ scroll  18/20

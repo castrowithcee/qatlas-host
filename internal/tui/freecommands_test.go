@@ -85,7 +85,7 @@ func TestGoldenSystemProposalFreeDetailSwitchOff(t *testing.T) {
 func TestGoldenSystemProposalFreeQuestion(t *testing.T) {
 	goldenSystem(t, "system.proposal.free.ask", func(t *testing.T, m *Model) {
 		toFreeProposal(t, m, demoFreeProposals(t, true))
-		send(m, "A")
+		send(m, "y")
 	})
 }
 
@@ -98,7 +98,7 @@ func TestGoldenSystemProposalFreeResult(t *testing.T) {
 				m, f := systemModel(t, lang, width, rows)
 				toFreeProposal(t, m, demoFreeProposals(t, true))
 				f.report, f.runErr = freeReport, exitError(t, 1)
-				send(m, "A", "y")
+				send(m, "y", "y")
 				screen := m.render()
 				checkScreen(t, screen, width, rows)
 				checkGolden(t, "system.proposal.free.result."+name+"."+size+".golden", screen+"\n")
@@ -112,7 +112,7 @@ func TestFreeRunAsksWithTheCountAndRunsExactlyTheProposedArguments(t *testing.T)
 	toFreeProposal(t, m, demoFreeProposals(t, true))
 	f.report = freeReport
 	f.runErr = exitError(t, 1)
-	send(m, "A")
+	send(m, "y")
 	screen := flat(m.render())
 	for _, want := range []string{"Run the 3 commands of proposal h-0005 as root?", "nothing checks them",
 		"$ sudo qhost proposal run h-0005 --fingerprint fp-h-0005 --confirm --output json"} {
@@ -143,7 +143,7 @@ func TestFreeRunShowsExitCodeAndOutputPerCommandAndWhatDidNotRun(t *testing.T) {
 	toFreeProposal(t, m, h)
 	f.report = freeReport
 	f.runErr = exitError(t, 1)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	screen := flat(m.render())
 	for _, want := range []string{"command 2 of 3 did not succeed, 1 did not run", "1. systemctl restart demo-app.service", "exit code 0",
 		"2. echo cleanup done", "exit code 3", "cleanup failed: demo-cache busy", "3. rm -f /var/tmp/demo-cache.tmp", "did not run",
@@ -161,7 +161,7 @@ func TestFreeRunWithoutReportExplainsTheFailure(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toFreeProposal(t, m, demoFreeProposals(t, true))
 	f.report, f.runErr = "", exitError(t, 3)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	if screen := flat(m.render()); !strings.Contains(screen, "was not changed as asked") {
 		t.Fatalf("a run without a report says nothing:\n%s", screen)
 	}
@@ -175,7 +175,7 @@ func TestFreeProposalOffersNoRunWhileTheSwitchIsOff(t *testing.T) {
 			t.Fatalf("the footer offers a run: %+v", hint)
 		}
 	}
-	send(m, "A")
+	send(m, "y")
 	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(flat(m.render()), "Running is off") {
 		t.Fatalf("a key ran or asked while the switch is off:\n%s", m.render())
 	}
@@ -233,7 +233,7 @@ func TestFreeRunResultEscapesTheOutputOfACommand(t *testing.T) {
 	toFreeProposal(t, m, demoFreeProposals(t, true))
 	f.report = `{"journal_id":"j-1","result":"applied","commands":[{"command":"echo x","ran":true,"exit_code":0,` +
 		`"output":"line\u001b[2Jone","truncated":true,"timed_out":false}]}`
-	send(m, "A", "y")
+	send(m, "y", "y")
 	raw := m.render()
 	if strings.Contains(raw, "\x1b[2J") {
 		t.Fatalf("a control character of the output reached the screen")

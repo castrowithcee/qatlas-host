@@ -20,5 +20,5 @@
 │   last result 2030-01-02 03:04:06, exit code 1: line 1                       │
 │ demo-stack-db-1  unhealthy                                                   │
 │   example.invalid/db:16  1m                                                  │
-[ o log ] [ u update ] [ B back to before update ] [ s clear settings ]         
+[ l log ] [ u update ] [ B back to before update ] [ s clear settings ]         
 [ G check registries ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]         

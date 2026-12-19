@@ -57,7 +57,7 @@ func TestFolderAndSettingsActionsWithoutRootRunTheirCommand(t *testing.T) {
 			[]string{"credential", "delete", "--yes", "--output", "json", "--", "registry.docker.io"}, "The credential registry.docker.io is deleted."},
 		{"notify remove", settingsBackend, nil, seq(toNotify, keys("down", "d")), `{"name":"ops-mail","removed":true}`,
 			[]string{"notify", "remove", "--yes", "--output", "json", "--", "ops-mail"}, "The channel ops-mail is removed."},
-		{"notify test", settingsBackend, nil, seq(toNotify, keys("s")), `{"name":"ops-hook","type":"webhook","sent":true}`,
+		{"notify test", settingsBackend, nil, seq(toNotify, keys("t")), `{"name":"ops-hook","type":"webhook","sent":true}`,
 			[]string{"notify", "test", "--output", "json", "--", "ops-hook"}, "The test message through ops-hook was delivered."},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
@@ -139,7 +139,7 @@ func TestFolderAndSettingsActionsWithoutRootShowTheMessageOfTheCommand(t *testin
 		{"schedule set", settingsBackend, nil, seq(toSchedule, retype("02:30"), keys("f2", "y"))},
 		{"credential delete", settingsBackend, nil, seq(toCreds, keys("d", "y"))},
 		{"notify remove", settingsBackend, nil, seq(toNotify, keys("down", "d", "y"))},
-		{"notify test", settingsBackend, nil, seq(toNotify, keys("s", "y"))},
+		{"notify test", settingsBackend, nil, seq(toNotify, keys("t", "y"))},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			m, f := sudoDetailModel(t, i18n.English, tt.backend(), wideWidth, 40)
@@ -166,7 +166,7 @@ func TestFolderAndSettingsActionsWithoutRootCancelledRunNothing(t *testing.T) {
 		"key generate":      {keyHost, nil, toFolderKeyForm},
 		"credential delete": {settingsBackend, nil, seq(toCreds, keys("d"))},
 		"notify remove":     {settingsBackend, nil, seq(toNotify, keys("down", "d"))},
-		"notify test":       {settingsBackend, nil, seq(toNotify, keys("s"))},
+		"notify test":       {settingsBackend, nil, seq(toNotify, keys("t"))},
 	} {
 		t.Run(name, func(t *testing.T) {
 			b := tt.backend()
@@ -216,7 +216,7 @@ func TestGoldenSudoScheduleQuestion(t *testing.T) {
 }
 
 func TestGoldenSudoNotifyTestQuestion(t *testing.T) {
-	goldenSudoSettings(t, "settings.notify.test.sudo", settingsBackend, seq(toNotify, keys("s"))...)
+	goldenSudoSettings(t, "settings.notify.test.sudo", settingsBackend, seq(toNotify, keys("t"))...)
 }
 
 func TestGoldenSudoCredentialDeleteQuestion(t *testing.T) {

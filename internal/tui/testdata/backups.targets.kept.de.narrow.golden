@@ -20,5 +20,5 @@
 > disk     Ordner  restic    /mnt/backup/restic           keine                 
   offsite  SFTP    restic    sftp:u100@192.0.2.10:restic  Passwort              
                                                                                 
-[ n Ziel hinzufügen ] [ v Schlüssel verwahren ] [ h prüfen ] [ b Stände ]       
+[ n Ziel hinzufügen ] [ v Schlüssel verwahren ] [ t prüfen ] [ b Stände ]       
 [ s Schlüssel zeigen ] [ d entfernen ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 

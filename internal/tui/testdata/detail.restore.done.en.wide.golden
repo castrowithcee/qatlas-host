@@ -20,5 +20,5 @@
 │ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
 │   source example/app                                                                                                 │
 Backup 20261023T031000Z-4567cdef restored for the stack demo-stack.                                                     
-[ o log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
+[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
 [ b backup ] [ p compose ] [ n set secret ] [ d delete secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

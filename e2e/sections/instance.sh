@@ -247,7 +247,7 @@ scenario_service_log() {
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_area deployment/runs
 	tui_wait 'No runs yet.' 10
-	tui_send v
+	tui_send l
 	tui_wait 'Service log' 10
 	tui_wait 'WARN maintenance window: the stacks cannot be read; nothing is checked or updated' 20
 	log 'scenario: the service log of the interface shows the warning:'

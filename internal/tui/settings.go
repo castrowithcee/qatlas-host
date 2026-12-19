@@ -628,7 +628,7 @@ func (m *Model) askSheet(title kittui.TextID, question, consequence string, body
 		spec.Notice, spec.Details = true, dialogLines([]string{consequence})
 		spec.Answers = []kittui.Answer{{Action: actNo, Label: textAnswerClose}}
 	}
-	dialog, err := newDialog(spec, m.pageKeys(), m.text)
+	dialog, err := m.newDialog(spec)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return
@@ -642,10 +642,10 @@ func (m *Model) tell(title kittui.TextID, text string, details []string) {
 		m.result = text
 		return
 	}
-	dialog, err := newDialog(kittui.DialogSpec{Title: title, Question: text, Notice: true,
+	dialog, err := m.newDialog(kittui.DialogSpec{Title: title, Question: text, Notice: true,
 		Details: dialogLines(details),
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
-		Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), m.text)
+		Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return

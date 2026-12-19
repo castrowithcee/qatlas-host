@@ -20,5 +20,5 @@
 │ Fix: qhost runs the host change ssh.harden with sudo, after you confirm. You │
 │ can undo it in Host > Changes.                                               │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ F fix it ] [ a accept ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]         
+[ F fix it ] [ y accept ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]         
 [ k actions ]                                                         ↑/↓ choose

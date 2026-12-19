@@ -37,4 +37,4 @@
        +++ b/demo-stack/compose.yaml                                                                                    
        @@ -1 +1 @@                                                                                                      
        -image: web:1                                                                                                    
-[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]  35/36
+[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]  35/36
