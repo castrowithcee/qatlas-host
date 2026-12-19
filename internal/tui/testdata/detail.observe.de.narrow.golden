@@ -22,7 +22,8 @@
 │   3.1  aktuell                                       │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────╮
-│ Keine Container dieses Stacks.                       │
+│ Keine Container dieses Stacks. Sein Deploy legt sie  │
+│ an.                                                  │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────╮
 │ Nie auf Updates geprüft, daher gibt es keine         │
@@ -38,10 +39,9 @@
 ╭─ Freigaben ──────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden    │
 │ Agenten, der unter seinem Konto arbeitet.            │
-│ Keine Freigaben für diesen Stack.                    │
+│ Keine Freigaben für diesen Stack. z gibt einem       │
+│ Benutzer eine Aktion darauf frei.                    │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ Keine Backups.                                       │
-╰──────────────────────────────────────────────────────╯
-╭─ Letzte Läufe ───────────────────────────────────────╮
 R Neu laden  q Beenden  ? Hilfe  k Aktionen             

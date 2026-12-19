@@ -102,7 +102,7 @@ func (m *Model) stackContainerLines(engine, stack string, width int) []string {
 		}
 	}
 	if !found {
-		out = append(out, m.line(detailIndent, kittui.StyleHint, t.Lookup(textCtNoneOfStack), width))
+		out = append(out, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtNoneOfStack), width)...)
 	}
 	return out
 }

@@ -15,7 +15,8 @@
 │   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────╮
-│ No containers of this stack.                         │
+│ No containers of this stack. Deploying it creates    │
+│ them.                                                │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                          │
@@ -41,7 +42,8 @@
 ╭─ Grants ─────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent       │
 │ working under the account of the user.               │
-│ No grants for this stack.                            │
+│ No grants for this stack. z grants a user an action  │
+│ on it.                                               │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                            │
@@ -59,6 +61,4 @@
 │   compose pull failed: registry unreachable          │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Functions ──────────────────────────────────────────╮
-│ Deploy  works                                        │
-│   Compose starts the stack from compose.yaml         │
 G check registries  R reload  q quit  ? help  k actions 

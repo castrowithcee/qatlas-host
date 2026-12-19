@@ -16,9 +16,9 @@
 ╰─║ Der Dienst behält seine anderen Netze.           ║─╯
 ╭─║                                                  ║─╮
 │ ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ │
-╰─║ y ja, ausführen  n/esc/enter abbrechen           ║─╯
-╭─╚══════════════════════════════════════════════════╝─╮
+│ ║ y ja, ausführen  n/esc/enter abbrechen           ║ │
+╰─╚══════════════════════════════════════════════════╝─╯
+╭─ Netz ───────────────────────────────────────────────╮
 │ qhost-proxy-demo-stack  Datei von qhost              │
 │ Dienste: app                                         │
-│ Datei: /var/lib/qhost/join/demo-stack.yaml           │
-? Hilfe  k Aktionen                                17/83
+? Hilfe  k Aktionen                                17/85

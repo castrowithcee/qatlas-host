@@ -50,7 +50,7 @@ func detailGrantEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textDetailGrants:              "Grants",
 		textGrantsNote:                "A grant applies to the user and to every agent working under the account of the user.",
-		textGrantsNone:                "No grants for this stack.",
+		textGrantsNone:                "No grants for this stack. {grantadd} grants a user an action on it.",
 		textGrantsProblem:             "The grants cannot be read, so none of them counts: %s",
 		textGrantsNoUsers:             "No user has access to qhost. Give a user access under Host > Users.",
 		textGrantsNoneToRemove:        "This stack has no grant to withdraw.",
@@ -95,7 +95,7 @@ func detailGrantGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textDetailGrants:              "Freigaben",
 		textGrantsNote:                "Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.",
-		textGrantsNone:                "Keine Freigaben für diesen Stack.",
+		textGrantsNone:                "Keine Freigaben für diesen Stack. {grantadd} gibt einem Benutzer eine Aktion darauf frei.",
 		textGrantsProblem:             "Die Freigaben sind nicht lesbar, deshalb zählt keine: %s",
 		textGrantsNoUsers:             "Kein Benutzer hat Zugang zu qhost. Gib einem Benutzer Zugang unter Host > Benutzer.",
 		textGrantsNoneToRemove:        "Dieser Stack hat keine Freigabe zum Entziehen.",

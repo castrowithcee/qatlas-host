@@ -41,7 +41,7 @@ func proposalHostEnglish() map[kittui.TextID]string {
 		textColProposal:   "proposal",
 
 		textHostPropReading:   "Reading the proposals of the host service...",
-		textHostPropEmpty:     "No administrator proposed a change to the host.",
+		textHostPropEmpty:     "No proposals for the host. Administrators and agents submit them with 'qhost proposal submit', and control stations send them.",
 		textHostPropNoChannel: "The proposals cannot be read here: the interface does not reach the host service.",
 		textHostPropFailed:    "The proposals cannot be read: %s",
 		textHostPropStale:     "The host or a proposal changed since the list was read. Press {reload} to read it again.",
@@ -74,7 +74,7 @@ func proposalHostGerman() map[kittui.TextID]string {
 		textColProposal:   "Vorschlag",
 
 		textHostPropReading:   "Die Vorschläge des Host-Dienstes werden gelesen...",
-		textHostPropEmpty:     "Kein Administrator hat eine Änderung am Host vorgeschlagen.",
+		textHostPropEmpty:     "Keine Vorschläge für den Host. Administratoren und Agenten reichen sie mit „qhost proposal submit“ ein, und Leitstellen senden sie.",
 		textHostPropNoChannel: "Die Vorschläge lassen sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
 		textHostPropFailed:    "Die Vorschläge lassen sich nicht lesen: %s",
 		textHostPropStale:     "Der Host oder ein Vorschlag hat sich geändert, seit die Liste gelesen wurde. Drücke {reload}, um sie neu zu lesen.",
