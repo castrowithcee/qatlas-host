@@ -79,9 +79,7 @@ func htmlRows(ps []pending, host, name string) []htmlRow {
 // the settled events.
 func digestHTML(m kitnotify.Message, ps []pending, shown, settled int, host, name string, l htmlLook) string {
 	d := htmlData{Title: m.Subject, Rows: htmlRows(ps[:shown], host, name), More: len(ps) - shown}
-	if settled > 0 {
-		d.Note = settledNote(settled)
-	}
+	d.Note = digestNote(ps, settled, " ")
 	return renderHTML(d, l)
 }
 

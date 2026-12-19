@@ -197,7 +197,7 @@ func (b *fileBuilder) updates() {
 	case u == nil:
 	case !u.Automatic:
 		b.covered[StepUpdates] = true
-		b.set(EntryResult{Name: "updates", Status: EntrySkipped, Reason: "automatic updates stay off, as the file says"})
+		b.set(EntryResult{Name: "updates", Status: EntrySkipped, Reason: "automatic updates stay off, as asked"})
 	case b.s.Done(StepUpdates):
 		b.declare("updates", StepUpdates)
 	case len(b.in.Days) == 0:

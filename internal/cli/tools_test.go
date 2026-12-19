@@ -19,6 +19,7 @@ var notFunctions = map[string]string{
 	"logs":                    "reads the system log of the host with the rights of an admin; agents never read it through this command",
 	"profile check":           "reads a profile file or text locally and answers from the text alone, no service is asked",
 	"profile template":        "prints a text of the program that reads no service",
+	"profile list":            "lists the profiles of the program, which read no service",
 	"profile assign":          "changes the host as root and takes the profile text from a file or standard input; an agent gets no access to files, and the action profile.assign is not proposable",
 	"profile unassign":        "changes the host as root; an agent proposes the action profile.unassign, and an admin applies it with sudo",
 	"profile source take":     "changes the host as root; which state of the profile source becomes the wanted state is decided by a person, the action profile.take is not proposable",

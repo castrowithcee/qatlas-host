@@ -66,6 +66,8 @@ type setupState struct {
 	file []byte
 	// fromFile says a setup file ran in this session; fileOpen is what it left open.
 	fromFile bool
+	// profile says that setup was a shipped profile, not a file, so the texts name it so.
+	profile  bool
 	fileOpen []firstsetup.OpenPoint
 }
 

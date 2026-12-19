@@ -2,6 +2,7 @@ package proposals
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"slices"
 	"strings"
@@ -65,8 +66,47 @@ func (s *Store) room(all []record, by Submitter) error {
 	return nil
 }
 
+// Submission is a proposal the store kept, as far as a notice of it may tell: never its reason or its content, apart
+// from the stack the content names.
+type Submission struct {
+	Kind string
+	// Sender is the user name of the submitter, Station the id of the control station when one submitted.
+	Sender, Station string
+	// Stack is the stack the proposal names, empty when it names none.
+	Stack   string
+	Expires time.Time
+}
+
+// OnSubmitted makes the store call f, in the goroutine of the submission and after the proposal is stored and the
+// store is unlocked, for every proposal it kept: not for one it refused. A failure of f, a panic included, never fails
+// the submission.
+func OnSubmitted(f func(Submission)) Option { return func(s *Store) { s.onSubmitted = f } }
+
 // SubmitAs is Submit for the submitter by. The caller bounds the size of a.
 func (s *Store) SubmitAs(ctx context.Context, by Submitter, a control.ProposalSubmitArgs) (Owned, error) {
+	o, err := s.store(ctx, by, a)
+	if err == nil && s.onSubmitted != nil {
+		s.announce(o)
+	}
+	return o, err
+}
+
+// announce tells onSubmitted of the stored proposal o.
+func (s *Store) announce(o Owned) {
+	defer func() {
+		if p := recover(); p != nil {
+			s.log.Error("proposals: the notice of a new proposal failed", "panic", fmt.Sprint(p))
+		}
+	}()
+	var c struct {
+		Stack string `json:"stack"`
+	}
+	_ = json.Unmarshal(o.Content, &c)
+	s.onSubmitted(Submission{Kind: o.Kind, Sender: o.SubmitterName, Station: o.Station, Stack: c.Stack, Expires: o.Expires})
+}
+
+// store checks, normalizes and stores the proposal of by.
+func (s *Store) store(ctx context.Context, by Submitter, a control.ProposalSubmitArgs) (Owned, error) {
 	rec, err := s.newRecord(ctx, by, a)
 	if err != nil {
 		return Owned{}, err

@@ -1,0 +1,25 @@
+# qhost profile "secure-base", format version 1. This is the base of a host: what every host needs.
+#
+# Use it as it is, or print it with "qhost profile show secure-base" and change your copy.
+# It has no "admin" entry on purpose: a profile that qhost ships cannot hold your SSH key.
+# The first setup creates the administrator, and a profile you write yourself may name one.
+
+format: 1
+
+# Log in with a key only, no password, no root login. The port stays 22, because the roles
+# name the SSH port in their firewall entry.
+ssh:
+  harden: true
+
+# The firewall is on and nothing more is open. qhost opens the port of SSH itself
+# when it turns the firewall on, so that your login stays possible.
+firewall:
+  ports: []
+
+# Install security updates automatically.
+updates:
+  automatic: true
+
+# fail2ban bans addresses that guess passwords again and again.
+recipes:
+  - fail2ban

@@ -60,6 +60,7 @@ func (m *Model) fsFileForm() tea.Cmd {
 func (m *Model) submitFsFile(_ *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	data := []byte(v[fieldFsFile].Text)
 	m.dropForm()
+	m.sec.setup.profile = false
 	return m.fsPlanFile(data)
 }
 
@@ -74,7 +75,7 @@ func (m *Model) fsTakeFile() tea.Cmd {
 	switch phase {
 	case setupAdmin, setupStep, setupOffer, setupDone:
 		data := s.file
-		s.file = nil
+		s.file, s.profile = nil, false
 		return m.fsPlanFile(data)
 	case setupPortConfirm, setupFirewallConfirm:
 		return nil
@@ -271,7 +272,7 @@ func (m *Model) fsOverview(plan firstsetup.FilePlan, password []byte, random boo
 	finish := func() { s.fromFile, s.fileOpen = true, plan.Open }
 	if len(run.asks) == 0 && len(run.areas) == 0 {
 		finish()
-		m.fsFileNotice(t.Lookup(textFsFileNothing), lead)
+		m.fsFileNotice(m.fsWording(textFsFileNothing, textFsProfileNothing), lead)
 		return
 	}
 	if n := len(run.asks); n > 0 {
@@ -291,7 +292,7 @@ func (m *Model) fsOverview(plan firstsetup.FilePlan, password []byte, random boo
 		}
 		return m.runHostChange(run.asks[0])
 	}
-	m.fsAskFile(t.Lookup(textAskFsFile), t.Lookup(textFsFileWhat, len(run.asks)+len(run.areas)), run, lead, yes)
+	m.fsAskFile(m.fsWording(textAskFsFile, textAskFsProfile), t.Lookup(textFsFileWhat, len(run.asks)+len(run.areas)), run, lead, yes)
 }
 
 // fsAreaLabel is the label of a purpose area.
@@ -306,7 +307,7 @@ func fsAreaLabel(area string) kittui.TextID {
 
 // fsAskFile shows the one question of the run. The overview can be long, so the details scroll with the keys too.
 func (m *Model) fsAskFile(question, consequence string, run fsFileRun, lead []kittui.DialogLine, yes func() tea.Cmd) {
-	spec := kittui.DialogSpec{Title: textTitleFsFile, Question: question, Consequence: consequence, Details: lead,
+	spec := kittui.DialogSpec{Title: m.fsTitle(), Question: question, Consequence: consequence, Details: lead,
 		Irreversible: run.irreversible, Answers: []kittui.Answer{{Action: actYes, Label: textAnswerRunChange}, {Action: actNo, Label: textAnswerCancel}},
 		Default: actNo, Keys: fsScrollKeys()}
 	if run.danger {
@@ -318,7 +319,7 @@ func (m *Model) fsAskFile(question, consequence string, run fsFileRun, lead []ki
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return
 	}
-	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleFsFile), dialog: dialog, yes: yes, drop: run.wipe}
+	m.modal = &modal{kind: modalAsk, screen: titleScreen(m.fsTitle()), dialog: dialog, yes: yes, drop: run.wipe}
 }
 
 // fsFileNotice shows the overview of a file of which nothing runs in this login.
@@ -326,13 +327,13 @@ func (m *Model) fsFileNotice(title string, lines []kittui.DialogLine) {
 	if len(lines) == 0 {
 		lines = []kittui.DialogLine{{Text: m.text.Lookup(textFsNothing)}}
 	}
-	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleFsFile, Question: title, Notice: true, Details: lines,
+	dialog, err := newDialog(kittui.DialogSpec{Title: m.fsTitle(), Question: title, Notice: true, Details: lines,
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: fsScrollKeys()}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return
 	}
-	m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleFsFile), dialog: dialog}
+	m.modal = &modal{kind: modalAsk, screen: titleScreen(m.fsTitle()), dialog: dialog}
 }
 
 func fsScrollKeys() kittui.DialogKeys {
@@ -349,7 +350,7 @@ func (m *Model) fsFileTexts(phase setupPhase) []string {
 	case s.file != nil && (phase == setupPortConfirm || phase == setupFirewallConfirm):
 		out = append(out, t.Lookup(textFsFileWaits))
 	case s.fromFile && slices.Contains([]setupPhase{setupWait, setupContinue, setupPortLogin, setupFirewallConfirm}, phase):
-		out = append(out, t.Lookup(textFsFileAgain))
+		out = append(out, m.fsWording(textFsFileAgain, textFsProfileAgain))
 	}
 	if open := m.fsOpenTexts(s.fileOpen); len(open) > 0 {
 		out = append(out, strings.Join(open, "\n"))

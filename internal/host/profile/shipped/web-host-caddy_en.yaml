@@ -1,0 +1,26 @@
+# qhost profile "web-host-caddy", format version 1. This is a role: the purpose of the host, a web host
+# with Docker and Caddy as the reverse proxy.
+#
+# Use it with the base "secure-base", or print it with "qhost profile show web-host-caddy" and change your copy.
+# A role replaces a building block of the base as a whole, so this one names fail2ban and the SSH port
+# again: without them the host would lose both. It has no "admin" entry on purpose, because a profile that
+# qhost ships cannot hold your SSH key.
+
+format: 1
+
+recipes:
+  - docker
+  - caddy
+  - fail2ban
+
+firewall:
+  ports:
+    - port: 22
+      proto: tcp
+      reason: "SSH"
+    - port: 80
+      proto: tcp
+      reason: "web traffic, plain"
+    - port: 443
+      proto: tcp
+      reason: "web traffic, encrypted"
