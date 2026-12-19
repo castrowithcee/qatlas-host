@@ -272,6 +272,21 @@ func TestInstanceSetupListsUsersAndAsksWithWarningAndSteps(t *testing.T) {
 	contains(t, m, "deploy service for the rootless engine of demo_ops is set up and started")
 }
 
+func TestLongStepsOfAnInstanceSetupScrollWithTheKeys(t *testing.T) {
+	d := instanceDeploy()
+	steps := make([]string, 40)
+	for i := range steps {
+		steps[i] = fmt.Sprintf("invented step %d", i+1)
+	}
+	d.instanceCommands["demo_ops"] = steps
+	m, _ := instanceModel(t, i18n.English, d, 0, wideWidth, 30)
+	send(m, "O", "r", "d", "e", "m", "o", "_", "o", "p", "s", "enter")
+	for range steps {
+		send(m, "down")
+	}
+	contains(t, m, "$ invented step 40")
+}
+
 func TestInstanceSetupAcceptsATypedNameOutsideTheList(t *testing.T) {
 	d := instanceDeploy()
 	d.users = nil

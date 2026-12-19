@@ -115,7 +115,7 @@ scenario_rootless_instance() {
 	log 'scenario: the question of the interface:'
 	tui_excerpt "Set up the deploy service for the rootless engine" 16
 	# The steps are longer than the dialog, which scrolls to the last one.
-	tui_send End
+	for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do tui_send Down; done
 	tui_wait "systemctl enable --now $ri_unit" 10
 	tui_send y
 	tui_wait "the deploy service for the rootless engine of $rootless_user is set up and started" 90
