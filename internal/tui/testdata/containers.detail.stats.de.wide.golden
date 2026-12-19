@@ -36,5 +36,5 @@
 │ APP_MODE                                                                                                             │
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ o Log ] [ ctrl+r restart ] [ S stop ] [ esc Zurück ] [ s start ] [ a Stack-Details ] [ W Zeitraum ] [ m Menü ]        
+[ l Log ] [ ctrl+r restart ] [ S stop ] [ esc Zurück ] [ s start ] [ a Stack-Details ] [ W Zeitraum ] [ m Menü ]        
 [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                             ↑/↓ Scrollen  39/39

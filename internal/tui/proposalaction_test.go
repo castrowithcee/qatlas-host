@@ -52,7 +52,7 @@ func TestActionApproveRunsTheActionAndKeepsTheResult(t *testing.T) {
 		t.Run(action, func(t *testing.T) {
 			b := stackActionBackend()
 			m := proposalOpen(t, b, true, stackActionFirstRow+i)
-			send(m, "A")
+			send(m, "y")
 			contains(t, m, "and run "+action+" on the stack demo?")
 			if slices.Contains(b.actions(), action+":demo") || len(b.proposalApproves) != 0 {
 				t.Fatal("something changed before the answer")
@@ -76,7 +76,7 @@ func TestActionCannotBeApprovedWhenTheStackIsGone(t *testing.T) {
 	b.status.Engine.Stacks = nil
 	m := proposalOpen(t, b, true, stackActionFirstRow)
 	contains(t, m, "does not exist")
-	send(m, "A")
+	send(m, "y")
 	if len(b.proposalApproves) != 0 {
 		t.Fatal("an approval went through")
 	}
@@ -85,7 +85,7 @@ func TestActionCannotBeApprovedWhenTheStackIsGone(t *testing.T) {
 func TestActionWithoutRootAsksToRunTheCommandThroughSudo(t *testing.T) {
 	b := stackActionBackend()
 	m := proposalOpen(t, b, false, stackActionFirstRow)
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "and run start on the stack demo?", "proposal approve p-0020 --fingerprint fp-p-0020 --confirm")
 }
 

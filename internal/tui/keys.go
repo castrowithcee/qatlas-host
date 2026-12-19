@@ -59,7 +59,7 @@ const (
 	actAdd                    = kittui.ActionNew
 	actRemove                 = kittui.ActionDelete
 	actEdit                   = kittui.ActionEdit
-	// actRename renames the group marked on Host > Groups.
+	// actRename renames the group marked on Host > Groups and the group in focus on Control.
 	actRename = kittui.ActionRename
 	// actCopy copies the entry marked in the file browser of Host > Folders.
 	actCopy = kittui.ActionCopy
@@ -207,18 +207,18 @@ func keyTable() []kittui.Action {
 		std(actRemove, textKeyRemove),
 		std(actEdit, textKeyEdit),
 		std(actRename, textKeyRename),
-		act(actTest, kittui.LevelLetter, textKeyTest, "s"),
+		act(actTest, kittui.LevelLetter, textKeyTest, "t"),
 		act(actRemote, kittui.LevelLetter, textKeyRemote, "A"),
 		act(actWithRemote, kittui.LevelConfirm, textAnswerWithRemote, "w"),
 		act(actChoose, kittui.LevelConfirm, textAnswerChoose, "c"),
 		act(actRollback, kittui.LevelLetter, textKeyRollback, "B"),
 		act(actRollbackData, kittui.LevelConfirm, textAnswerRollbackData, "d"),
 		act(actRollbackKeep, kittui.LevelConfirm, textAnswerRollbackKeep, "v"),
-		act(actRestore, kittui.LevelLetter, textKeyRestore, "l"),
+		act(actRestore, kittui.LevelLetter, textKeyRestore, "o"),
 		act(actDataDirs, kittui.LevelLetter, textKeyDataDirs, "D"),
-		act(actContainerLogs, kittui.LevelLetter, textKeyLog, "o"),
-		act(actServiceLog, kittui.LevelLetter, textKeySvcLog, "v"),
-		act(actLogLevel, kittui.LevelLetter, textKeyLogLevel, "l"),
+		act(actContainerLogs, kittui.LevelLetter, textKeyLog, "l"),
+		act(actServiceLog, kittui.LevelLetter, textKeySvcLog, "l"),
+		act(actLogLevel, kittui.LevelLetter, textKeyLogLevel, "o"),
 		act(actSaveLog, kittui.LevelLetter, textKeySaveLog, "A"),
 		act(actDiagnose, kittui.LevelLetter, textKeyDiagnose, "D"),
 		act(actBackup, kittui.LevelLetter, textKeyBackupForm, "b"),
@@ -228,13 +228,13 @@ func keyTable() []kittui.Action {
 		act(actMoveUp, kittui.LevelLetter, textKeyMoveUp, "K"),
 		act(actMoveDown, kittui.LevelLetter, textKeyMoveDown, "J"),
 		act(actSetupDeploy, kittui.LevelLetter, textKeySetupDeploy, "O"),
-		act(actApprove, kittui.LevelLetter, textKeyApprove, "A"),
-		act(actReject, kittui.LevelLetter, textKeyReject, "N"),
+		act(actApprove, kittui.LevelLetter, textKeyApprove, "y"),
+		act(actReject, kittui.LevelLetter, textKeyReject, "x"),
 		act(actInstance, kittui.LevelLetter, textKeyInstance, "I"),
 		act(actHookAdd, kittui.LevelLetter, textKeyHookAdd, "h"),
 		act(actHookRemove, kittui.LevelLetter, textKeyHookRemove, "j"),
 		act(actGrantAdd, kittui.LevelLetter, textKeyGrantAdd, "z"),
-		act(actGrantRemove, kittui.LevelLetter, textKeyGrantRemove, "x"),
+		act(actGrantRemove, kittui.LevelLetter, textKeyGrantRemove, "g"),
 		act(actRootless, kittui.LevelConfirm, textAnswerSetupRootless, "r"),
 		act(actYes, kittui.LevelConfirm, textAnswerYes, "y"),
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),

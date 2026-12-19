@@ -43,5 +43,5 @@
 │ Keine Freigaben für diesen Stack. z gibt einem Benutzer eine Aktion darauf frei.                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-[ o Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
+[ l Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
 [ e Update-Regeln ] [ b Backup ] [ p Compose ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                 

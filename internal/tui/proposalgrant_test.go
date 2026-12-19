@@ -101,7 +101,7 @@ func TestGrantApproveRunsTheCommandWithFingerprintAndExpiry(t *testing.T) {
 		t.Fatalf("the form stays open:\n%s", m.render())
 	}
 	contains(t, m, "expiry of the grant: after the end of 2030-01-15 (UTC)", "You set this expiry")
-	send(m, "A")
+	send(m, "y")
 	args := []string{"proposal", "approve", "p-0020", "--fingerprint", "fp-p-0020", "--expires", "2030-01-15", "--confirm", "--output", "json"}
 	says(t, m, "Approve proposal p-0020 and add this grant?", "> "+grantReason, "backup of the stack: set up")
 	showsCommand(t, m, args)
@@ -119,7 +119,7 @@ func TestGrantApproveRunsTheCommandWithFingerprintAndExpiry(t *testing.T) {
 func TestGrantApproveWithoutDateLeavesOutTheFlag(t *testing.T) {
 	m, f := sudoProposalOpen(t, i18n.English, grantBackend(grantContent(control.GrantActionUpdateCheck, "", grantReason)), grantRow, map[string]string{
 		"proposal approve": `{"proposal":"p-0020","id":"g-0a1b2c3d","user":"ana","action":"update.check","stack":"demo","expires":"","replaced":false}`})
-	send(m, "A", "y")
+	send(m, "y", "y")
 	wantCommands(t, m, f, []string{"proposal", "approve", "p-0020", "--fingerprint", "fp-p-0020", "--confirm", "--output", "json"})
 }
 
@@ -165,7 +165,7 @@ func TestGrantExpiryStaysWhenTheProposalIsReadAgain(t *testing.T) {
 func TestGrantCanBeRejected(t *testing.T) {
 	b := grantBackend(grantContent(control.GrantActionStackRestart, "", grantReason))
 	m := grantOpen(t, b, true)
-	send(m, "N", "f2", "y")
+	send(m, "x", "f2", "y")
 	if len(b.proposalRejects) != 1 || b.proposalRejects[0].ID != "p-0020" || len(b.proposalApproves) != 0 {
 		t.Fatalf("rejects = %+v", b.proposalRejects)
 	}
@@ -187,7 +187,7 @@ func TestGoldenProposalsGrantList(t *testing.T) {
 }
 
 func TestGoldenProposalsGrantApprove(t *testing.T) {
-	goldenGrant(t, "proposals.approve.grant", true, "A")
+	goldenGrant(t, "proposals.approve.grant", true, "y")
 }
 
 // goldenGrant draws the grant proposal after keys; the detail is opened first unless keys start with the list

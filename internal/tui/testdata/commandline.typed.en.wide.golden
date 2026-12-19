@@ -3,7 +3,7 @@
  (Stacks)Changes Runs Contai║                                                              ║bhooks Backups              
 ────────────────────────────║ > do resume             Resume the marked or ticked …      g ║────────────────────────────
       STACK        CURRENT  ║   do restart stack      Restart the containers of th… ctrl+r ║        FINDINGS            
-      ──────────────────────║   do restore backup     Choose a backup of the stack…      l ║──────────────────          
+      ──────────────────────║   do restore backup     Choose a backup of the stack…      o ║──────────────────          
 > [ ] demo-stack   1.4.2    ║   do resource period    Change the period of the res…      W ║        1 warning           
   [ ] mail-relay   3.1      ║   go network addresses  Open the page Addresses of t…        ║        none                
   [ ] old-tool     -        ║                                                              ║        none                

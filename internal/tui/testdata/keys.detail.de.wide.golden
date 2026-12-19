@@ -7,7 +7,7 @@
                     ║ / suchen…                                                                    ║                    
   Modus    automatis║                                                                              ║                    
   Zustand  deployt  ║ Dieser Bildschirm                                                            ║                    
-  Befunde  1 Warnung║ > o          Log                 Zeigt die Ausgabe des Containers oder des   ║                    
+  Befunde  1 Warnung║ > l          Log                 Zeigt die Ausgabe des Containers oder des   ║                    
                     ║ >                                ganzen Stacks.                              ║                    
 ╭─ Image-Versionen ─║   u          update              Setzt den Stack auf die neuesten Versionen, ║───────────────────╮
 │ APP_VERSION  examp║                                  die seine Regeln erlauben.                  ║                   │
@@ -28,7 +28,7 @@
 │     Fixes a crash ║   n          hinzufügen          Legt einen neuen Eintrag an.                ║                   │
 │   mehr unter https║   d          entfernen           Löscht den gewählten Eintrag nach einer     ║                   │
 ╰───────────────────║                                  Rückfrage.                                  ║───────────────────╯
-╭─ Geheimnisse ─────║   l          Backup einspielen   Stellt die Daten einer Sicherung des Stacks ║───────────────────╮
+╭─ Geheimnisse ─────║   o          Backup einspielen   Stellt die Daten einer Sicherung des Stacks ║───────────────────╮
 │ API_SIGNING_KEY   ║                                  wieder her.                                 ║                   │
 │ DB_PASSWORD       ║   z          freigeben           Erlaubt einem Benutzer, eine Aktion auf dem ║                   │
 ╰───────────────────║                                  Stack auszuführen.                          ║───────────────────╯
@@ -43,5 +43,5 @@
 │ 20261030T140100Z-0║                                                                              ║                   │
 │   10-30 14:01  12.║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                   │
 │ 20261023T031000Z-4╚══════════════════════════════════════════════════════════════════════════════╝                   │
-[ o Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
+[ l Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
 [ e Update-Regeln ] [ b Backup ] [ p Compose ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                 

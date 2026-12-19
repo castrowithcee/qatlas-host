@@ -107,7 +107,7 @@ func TestFolderAndSettingsChangesWithoutRootAreHandedToSudo(t *testing.T) {
 	}{
 		{"fetch", "fetch:" + stackDir, foldersBackend, onStackFolder, keys("F", "y"), "sudo-fake qhost-fake repo fetch"},
 		{"release", "sourceremove:" + stackDir, foldersBackend, onStackFolder, keys("d", "y"), "sudo-fake qhost-fake source remove"},
-		{"notify test", "notifytest:ops-hook", settingsBackend, nil, seq(toNotify, keys("s", "y")), "sudo-fake qhost-fake notify test"},
+		{"notify test", "notifytest:ops-hook", settingsBackend, nil, seq(toNotify, keys("t", "y")), "sudo-fake qhost-fake notify test"},
 		{"credential delete", "creddel:registry.docker.io", settingsBackend, nil, seq(toCreds, keys("d", "y")), "sudo-fake qhost-fake credential delete"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {

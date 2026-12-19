@@ -24,7 +24,7 @@ func TestProposalApproveEmptyFolderWithAddressClonesAsRoot(t *testing.T) {
 	b := emptyProposals()
 	m := proposalOpen(t, b, true, 1)
 	contains(t, m, "case: clone")
-	send(m, "A")
+	send(m, "y")
 	// The address is known, so the clone is not asked again: the host key is.
 	contains(t, m, "Trust this host key for", proposalURL)
 	send(m, "y")
@@ -50,7 +50,7 @@ func TestProposalApproveEmptyFolderWithAddressClonesWithoutRoot(t *testing.T) {
 		}
 		return plain(argv)
 	}
-	send(m, "A")
+	send(m, "y")
 	// The address is known, so the clone is not asked again: the host key is.
 	contains(t, m, "Read the host key of the server of", proposalURL)
 	send(m, "f2", "y", "y")
@@ -66,7 +66,7 @@ func TestProposalApproveEmptyFolderWithAddressClonesWithoutRoot(t *testing.T) {
 func TestProposalApproveEmptyFolderWithoutAddressCreatesItAsRoot(t *testing.T) {
 	b := emptyProposals()
 	m := proposalOpen(t, b, true, 0)
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "Approve proposal p-0005 and apply these changes to "+emptyDir+"?", "no remote")
 	if strings.Contains(m.render(), "clone a repository") {
 		t.Fatalf("the clone is offered:\n%s", m.render())
@@ -88,7 +88,7 @@ func TestProposalApproveEmptyFolderWithoutAddressCreatesItWithoutRoot(t *testing
 	b := emptyProposals()
 	m, f := sudoProposalOpen(t, i18n.English, b, 0, map[string]string{
 		"source inspect": inspectJSON(t, b.inspects[emptyDir], true, nil), "proposal approve": emptyAdded})
-	send(m, "A")
+	send(m, "y")
 	says(t, m, "Approve proposal p-0005 and apply these changes to "+emptyDir+"?")
 	args := approveArgsOf("p-0005", "--expect-effect", effectExample)
 	showsCommand(t, m, args)

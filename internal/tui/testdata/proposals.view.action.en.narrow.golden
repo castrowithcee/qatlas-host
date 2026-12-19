@@ -20,5 +20,5 @@
     stopped the stack or went further is ROLLED BACK: its data is restored from 
     the backup of the run, and a commit that puts the stack folder back is      
     pushed to the branch. That commit counts as failed, so no automatic run     
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                       ↑/↓ scroll  18/20

@@ -20,5 +20,5 @@
     unverändert weiter. Ein Lauf, der den Stack schon gestoppt hat oder weiter  
     ist, wird ZURÜCKGEROLLT: Seine Daten werden aus dem Backup des Laufs        
     wiederhergestellt, und ein Commit, der den Stack-Ordner zurücksetzt, wird in
-[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/21

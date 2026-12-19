@@ -20,5 +20,5 @@
     !! This version is above the ceiling of the stack. The update rules would   
     not take it on their own.                                                   
     !! qhost does not detect changes in how the app is built or configured, such
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                       ↑/↓ scroll  18/24

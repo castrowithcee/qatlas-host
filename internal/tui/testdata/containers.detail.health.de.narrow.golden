@@ -20,5 +20,5 @@
 ╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
 │ keine                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ o Log ] [ s start ] [ n übernehmen ] [ esc Zurück ] [ S stop ]                
+[ l Log ] [ s start ] [ n übernehmen ] [ esc Zurück ] [ S stop ]                
 [ ctrl+r restart ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     

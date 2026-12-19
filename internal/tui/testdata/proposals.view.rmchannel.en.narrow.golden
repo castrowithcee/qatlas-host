@@ -20,5 +20,5 @@
     to: the address kept in the credential store, which is not shown here. A    
     person can add the channel again.                                           
     WARNING: Afterwards these events reach no channel: failed.                  
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                              ↑/↓ scroll

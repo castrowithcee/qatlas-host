@@ -20,5 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n add ] [ e edit ] [ s send test ] [ d remove ] [ $ vault ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]
+[ n add ] [ e edit ] [ t send test ] [ d remove ] [ $ vault ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]
 [ k actions ]                                                                                            ↑/↓ choose  1/1

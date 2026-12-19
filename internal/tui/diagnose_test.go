@@ -63,7 +63,7 @@ func TestDiagnoseWorksOnlyInTheServiceLog(t *testing.T) {
 	b := clogBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, goldenRows)
 	send(m, "D")                                                               // runs list
-	send(m, "go:containers", "down", "down", "down", "down", "down", "o", "D") // container log
+	send(m, "go:containers", "down", "down", "down", "down", "down", "l", "D") // container log
 	send(m, "esc", "go:runs", "down", "enter", "D")                            // run log
 	if len(*got) != 0 || b.diagCalls != 0 {
 		t.Fatalf("saved %d, built %d", len(*got), b.diagCalls)
@@ -97,7 +97,7 @@ func TestGoldenDiagnoseSaved(t *testing.T) {
 			t.Run(name+"."+size, func(t *testing.T) {
 				m := newTestModel(t, lang, svcBackend(), width, goldenRows)
 				m.now = func() time.Time { return clogStart.Add(time.Hour) }
-				send(m, "go:runs", "v", "D")
+				send(m, "go:runs", "l", "D")
 				screen := m.render()
 				checkScreen(t, screen, width, goldenRows)
 				checkGolden(t, "diagnosesaved."+name+"."+size+".golden", screen+"\n")

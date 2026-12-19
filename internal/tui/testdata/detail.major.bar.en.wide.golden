@@ -36,5 +36,5 @@
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-[ o log ] [ u update ] [ N Update to newest ] [ B back to before update ] [ s clear settings ] [ G check registries ]   
+[ l log ] [ u update ] [ N Update to newest ] [ B back to before update ] [ s clear settings ] [ G check registries ]   
 [ e update rules ] [ b backup ] [ p compose ] [ n set secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]         

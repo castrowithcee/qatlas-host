@@ -25,9 +25,9 @@ func commandStates() []commandState {
 		{"detail", detailGrantBackend, []string{"down", "enter"}, false}, {"detail form", detailGrantBackend, []string{"down", "enter", "b"}, false},
 		{"detail text field", detailGrantBackend, []string{"down", "enter", "n"}, true},
 		{"runs", svcBackend, []string{"go:runs"}, false}, {"run log", svcBackend, []string{"go:runs", "enter"}, false},
-		{"service log", svcBackend, []string{"go:runs", "v"}, false},
+		{"service log", svcBackend, []string{"go:runs", "l"}, false},
 		{"containers", containersBackend, []string{"go:containers"}, false}, {"container", containersBackend, []string{"go:containers", "enter"}, false},
-		{"container log", clogBackend, []string{"go:containers", "o"}, false},
+		{"container log", clogBackend, []string{"go:containers", "l"}, false},
 		{"proposals", proposalBackend, []string{"go:proposals"}, false}, {"proposal", proposalBackend, []string{"go:proposals", "enter"}, false},
 	}
 	// The tab line and the sub-tab line have the focus.

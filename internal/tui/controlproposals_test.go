@@ -67,7 +67,7 @@ func TestControlProposalsRoleReadHasNoFormsAndNoRead(t *testing.T) {
 	h.props = demoProposals()
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
 	contains(t, m, "role read", "invites it again with the role propose")
-	send(m, "u", "p", "x", "z")
+	send(m, "u", "p", "ctrl+r", "x")
 	if h.lists != 0 || m.set.form != nil || m.modal != nil {
 		t.Fatalf("a host with the role read: %d reads, form %v, question %v", h.lists, m.set.form != nil, m.modal != nil)
 	}
@@ -113,13 +113,13 @@ func TestControlProposeRecipeOffersOnlyWhatCanBeProposed(t *testing.T) {
 func TestControlProposeServiceNeedsTheFullName(t *testing.T) {
 	h := demoProposeHosts()
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	send(m, seq(keys("x"), typed("nginx"), keys("f2"))...)
+	send(m, seq(keys("ctrl+r"), typed("nginx"), keys("f2"))...)
 	contains(t, m, "full name of one service")
 	if m.set.form == nil || len(h.proposed) != 0 {
 		t.Fatal("a short name went on")
 	}
 	m = proposeModel(t, i18n.English, h, wideWidth, 80)
-	send(m, seq(keys("x"), typed("nginx.service"), keys("f2"))...)
+	send(m, seq(keys("ctrl+r"), typed("nginx.service"), keys("f2"))...)
 	contains(t, m, "Propose to web.example.org to restart", "nginx.service?")
 	send(m, "y")
 	if len(h.proposed) != 1 || h.proposed[0].RestartService != "nginx.service" {
@@ -140,7 +140,7 @@ func TestControlProposeReasonIsChecked(t *testing.T) {
 func TestControlWithdrawOffersOpenProposalsOnly(t *testing.T) {
 	h := demoProposeHosts()
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	send(m, "z")
+	send(m, "x")
 	contains(t, m, "Withdraw a proposal", "Restart the service demo-app.service")
 	send(m, "f2")
 	contains(t, m, "Withdraw the proposal \"hp-6\" on web.example.org?")
@@ -151,7 +151,7 @@ func TestControlWithdrawOffersOpenProposalsOnly(t *testing.T) {
 	h2 := demoProposeHosts()
 	h2.props = h2.props[1:]
 	m = proposeModel(t, i18n.English, h2, wideWidth, 80)
-	send(m, "z")
+	send(m, "x")
 	if m.set.form != nil || !strings.Contains(m.notice, "no open proposal") {
 		t.Fatalf("no open proposal: form %v, notice %q", m.set.form != nil, m.notice)
 	}
