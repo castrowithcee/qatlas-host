@@ -296,19 +296,22 @@ em_nothing() {
 		"$em_state/restore/$em_stack" "$em_state/removals/$em_stack.json" "$em_state/sources/srv-$em_stack" /var/lib/qhost-host/import; do
 		if docker exec "$host" test -e "$f"; then fail "the second host has $f after $1"; fi
 	done
-	if docker exec "$host" grep -rqsxF -- "ReadWritePaths=-$em_folder" "$em_dropins"; then fail "the deploy service can still write $em_folder after $1"; fi
 	if list_has_path "$em_folder"; then fail "$em_folder is still a source after $1"; fi
 }
+
+# em_writes prints the folders the deploy service of the engine may write; 'source remove' leaves an entry on purpose.
+em_writes() { docker exec "$host" sh -c "cat '$em_dropins/10-stack-folders.conf' 2>/dev/null || true"; }
 
 # em_fails requires that the import with the options $2.. fails at its first run and leaves the engine and the host as
 # before; $1 names it.
 em_fails() {
 	em_what=$1
 	shift
-	em_before=$(em_engine_has)
+	em_before=$(em_engine_has) em_writes_before=$(em_writes)
 	if out=$(sm_import "$em_pass" "$@" --confirm --yes); then fail "$em_what succeeded: $out"; fi
 	sm_first_run_failed "$out"
 	[ "$(em_engine_has)" = "$em_before" ] || fail "$em_what left the engine in another state: before $em_before, now $(em_engine_has)"
+	[ "$(em_writes)" = "$em_writes_before" ] || fail "$em_what changed the folders the deploy service may write: before $em_writes_before, now $(em_writes)"
 	em_nothing "$em_what"
 }
 
