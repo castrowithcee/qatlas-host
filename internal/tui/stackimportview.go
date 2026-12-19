@@ -24,6 +24,7 @@ func (m *Model) importLines(p stackimport.Preview, width int) []string {
 	}
 	text := func(style kittui.TextStyle, s string) []string { return m.wrapped(detailIndent, style, s, width) }
 	lines := append([]string{""}, text(kittui.StyleText, t.Lookup(textImportInto, p.Stack, p.Folder))...)
+	lines = append(lines, m.importEngineLines(p, width)...)
 	lines = append(lines, m.importSourceLines(p, width)...)
 	lines = append(lines, text(kittui.StyleText, t.Lookup(textImportArchive, p.File, humanSize(p.Size), p.Created.UTC().Format(time.RFC3339), p.Version, p.Architecture))...)
 	lines = append(lines, text(kittui.StyleHint, t.Lookup(still))...)
@@ -82,6 +83,19 @@ func (m *Model) importIssueLines(list []control.StackMoveIssue, style kittui.Tex
 		if len(i.Items) > 0 {
 			lines = append(lines, m.wrapped(detailIndent+2, kittui.StyleHint, t.Lookup(textMcItems, strings.Join(i.Items, ", ")), width)...)
 		}
+	}
+	return lines
+}
+
+// importEngineLines name a rootless engine the stack goes into and the ranges its owners move between.
+func (m *Model) importEngineLines(p stackimport.Preview, width int) []string {
+	if !p.Rootless() {
+		return nil
+	}
+	t := m.text
+	lines := m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textImportEngine, kittui.Escape(p.Engine)), width)
+	if o := p.Owners; o != nil {
+		lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textImportOwners, o.From.UID.Arg(), o.From.GID.Arg(), o.To.UID.Arg(), o.To.GID.Arg()), width)...)
 	}
 	return lines
 }
@@ -266,10 +280,23 @@ func (m *Model) importOldHostLines(p stackimport.Preview, width int) []string {
 	}
 	for _, n := range p.NotChecked {
 		if !n.Blocker {
-			unchecked = append(unchecked, t.Lookup(textImportUnchecked, n.What, n.Reason))
+			unchecked = append(unchecked, m.importUncheckedText(n))
 		}
 	}
 	section(kittui.StyleHint, textHeadImportNotes, notes)
 	section(kittui.StyleWarn, textHeadImportUnchecked, unchecked)
 	return lines
+}
+
+// importUncheckedText says what could not be checked. The ports below the first a user may listen on have words of
+// their own, after the number and the list the service's reason carries; any other part shows the words of the service.
+func (m *Model) importUncheckedText(n control.StackMoveUnchecked) string {
+	t := m.text
+	_, after, ok1 := strings.Cut(n.Reason, "ports from ")
+	first, _, _ := strings.Cut(after, " ")
+	_, ports, ok2 := strings.Cut(n.Reason, "publish these: ")
+	if n.What != importUncheckedLowPort || !ok1 || !ok2 {
+		return t.Lookup(textImportUnchecked, n.What, n.Reason)
+	}
+	return t.Lookup(textImportLowPorts, kittui.Escape(first), kittui.Escape(ports))
 }

@@ -32,11 +32,14 @@ var fakeImports = struct {
 	res   map[*fakeBackend]stackimport.Preview
 	err   map[*fakeBackend]error
 	asked map[*fakeBackend][]string
-}{res: map[*fakeBackend]stackimport.Preview{}, err: map[*fakeBackend]error{}, asked: map[*fakeBackend][]string{}}
+	// engine is the engine the interface named for the preview.
+	engine map[*fakeBackend]string
+}{res: map[*fakeBackend]stackimport.Preview{}, err: map[*fakeBackend]error{}, asked: map[*fakeBackend][]string{}, engine: map[*fakeBackend]string{}}
 
-func (f *fakeBackend) StackImportPreview(_ context.Context, file, passphrase, folder, into string) (stackimport.Preview, error) {
+func (f *fakeBackend) StackImportPreview(ctx context.Context, file, passphrase, folder, into string) (stackimport.Preview, error) {
 	fakeImports.Lock()
 	defer fakeImports.Unlock()
+	fakeImports.engine[f] = EngineOf(ctx)
 	fakeImports.asked[f] = []string{file, passphrase, folder, into}
 	return fakeImports.res[f], fakeImports.err[f]
 }

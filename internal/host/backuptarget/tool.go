@@ -54,6 +54,9 @@ type Repo struct {
 	Cache string
 	// ReadOnly takes no lock in the repository, so the run only reads, even from a folder it may not write.
 	ReadOnly bool
+	// NumericIDs lets Extract keep the numbers of the owners as the old host had them. borg otherwise gives a file to the
+	// account of this host with the name of the old owner; restic always keeps the number.
+	NumericIDs bool
 }
 
 // Env is the environment the tool needs: S3 for restic takes the access key from the credentials file it names;
@@ -200,7 +203,11 @@ func (t Target) DataPercent(percent int) int {
 // borg restores into the current folder, so the command first changes into the folder.
 func (r Repo) Extract(snapshot, folder string, paths ...string) []string {
 	if r.Target.Program() == ToolBorg {
-		argv := append(append([]string{"env", "--chdir=" + folder}, r.Base()...), "extract", "::"+snapshot)
+		argv := append(append([]string{"env", "--chdir=" + folder}, r.Base()...), "extract")
+		if r.NumericIDs {
+			argv = append(argv, "--numeric-ids")
+		}
+		argv = append(argv, "::"+snapshot)
 		for _, p := range paths {
 			argv = append(argv, "pp:"+strings.TrimPrefix(p, "/"))
 		}
@@ -211,6 +218,15 @@ func (r Repo) Extract(snapshot, folder string, paths ...string) []string {
 		argv = append(argv, "--include", p)
 	}
 	return append(argv, snapshot)
+}
+
+// Cat prints the content of the file at the absolute path of the snapshot.
+func (r Repo) Cat(snapshot, path string) []string {
+	if r.Target.Program() == ToolBorg {
+		r.ReadOnly = true
+		return r.run(nil, []string{"extract", "--stdout", "::" + snapshot, "pp:" + strings.TrimPrefix(path, "/")})
+	}
+	return r.run([]string{"dump", snapshot, path}, nil)
 }
 
 // Export writes the snapshot, or only the absolute folder path in it ("/" is all of it), as an archive of the format

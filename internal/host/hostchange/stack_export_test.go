@@ -24,6 +24,15 @@ type fakeExport struct {
 	checkErr, prepErr, finalErr error
 	abortErr                    error
 	calls                       []string
+	engine                      *RootlessEngine
+}
+
+func (f *fakeExport) Engine(ctx context.Context, id string) (context.Context, *RootlessEngine, error) {
+	f.calls = append(f.calls, "engine "+id)
+	if f.engine == nil {
+		return ctx, nil, errors.New("no such engine")
+	}
+	return ctx, f.engine, nil
 }
 
 func (f *fakeExport) Check(context.Context, StackExportRequest) error {

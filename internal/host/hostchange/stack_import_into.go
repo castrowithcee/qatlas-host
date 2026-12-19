@@ -8,6 +8,8 @@ import (
 	"os"
 	"path"
 	"strings"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/ownermap"
 )
 
 // StackImportPlace is the hidden folder of a source from which the deploy service takes the stack: the stack folder under
@@ -33,6 +35,16 @@ func (x *importRun) filesInto(ctx context.Context) error {
 		return err
 	}
 	place := x.place()
+	to := path.Join(place, path.Base(x.r.Folder))
+	if x.eng != nil {
+		if err := x.stageInto(ctx, from); err != nil {
+			return err
+		}
+		if x.folder, err = os.Lstat(to); err != nil {
+			return err
+		}
+		return stackImport.Label(ctx, x.r.Into, to)
+	}
 	// An import that was killed may have left one.
 	if err := os.RemoveAll(place); err != nil {
 		return err
@@ -44,7 +56,6 @@ func (x *importRun) filesInto(ctx context.Context) error {
 	if err := os.WriteFile(path.Join(place, ".gitignore"), []byte("*\n"), 0o600); err != nil {
 		return err
 	}
-	to := path.Join(place, path.Base(x.r.Folder))
 	if err := x.copy(ctx, from, to); err != nil {
 		return err
 	}
@@ -68,14 +79,18 @@ func (x *importRun) commitInto(ctx context.Context) (err error) {
 	if x.commit, err = stackImport.Commit(ctx, x.r, x.parts); err != nil {
 		return err
 	}
-	return os.RemoveAll(x.place())
+	return x.remove(ctx, x.place())
 }
 
 // taken withdraws the hidden folder and tells whether the deploy service took the stack out of it. Once it is withdrawn
 // the service cannot take it any more, also when a call to it is still under way.
-func (x *importRun) taken() bool {
+func (x *importRun) taken(ctx context.Context) bool {
 	gone := x.withdrawn()
-	if err := errors.Join(os.RemoveAll(gone), os.Rename(x.place(), gone)); err != nil {
+	withdraw := func() error { return errors.Join(os.RemoveAll(gone), os.Rename(x.place(), gone)) }
+	if x.eng != nil {
+		withdraw = func() error { return x.inside(ctx, ownermap.JobWithdraw, x.place()) }
+	}
+	if withdraw() != nil {
 		return true
 	}
 	_, err := os.Lstat(path.Join(gone, path.Base(x.r.Folder)))
@@ -95,7 +110,6 @@ func (x *importRun) reverted() string {
 
 // stuckInto is stuck for a source that exists.
 func (x *importRun) stuckInto(cause, err error) error {
-	_ = os.RemoveAll(x.withdrawn())
 	todo := []string{"'sudo qhost stack remove " + x.parts.Stack + "'"}
 	for _, v := range x.volumes {
 		todo = append(todo, "'sudo docker volume rm "+v+"' if it is still there")

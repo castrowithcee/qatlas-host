@@ -10,8 +10,6 @@ const (
 	StackMoveRootStack = "root-stack"
 	// StackMoveRecipe: the stack belongs to a recipe of qhost.
 	StackMoveRecipe = "recipe-stack"
-	// StackMoveNotSystem: the stack runs in a rootless engine.
-	StackMoveNotSystem = "engine-not-system"
 	// StackMoveUncommitted: the stack folder has changes that are not committed.
 	StackMoveUncommitted = "uncommitted-changes"
 	// StackMoveRunActive: a run of the stack is going on.

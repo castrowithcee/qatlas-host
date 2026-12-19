@@ -28,8 +28,8 @@ import (
 // newStackPassphrase makes the passphrase of an archive; tests replace it to know what to confirm.
 var newStackPassphrase = hostchange.NewStackPassphrase
 
-const stackExportLong = "export runs the action stack.export as root and writes a stack of the system engine into one encrypted archive file,\n" +
-	"to move it to another host: bring the file there yourself, for example with scp. The archive holds the whole stack\n" +
+const stackExportLong = "export runs the action stack.export as root and writes a stack into one encrypted archive file, to move it to\n" +
+	"another host: bring the file there yourself, for example with scp. The archive holds the whole stack\n" +
 	"folder with secrets.env and the data folders (without .git), the settings of the stack, the content of its named\n" +
 	"volumes, a fresh dump of each database qhost knows by its image, and a manifest with the commit, the images and\n" +
 	"their fingerprints, the routes, the published ports with the reason of the firewall and the warnings of\n" +
@@ -46,11 +46,17 @@ const stackExportLong = "export runs the action stack.export as root and writes 
 	"backup.database command gets the output of its command in place of the dumps.\n" +
 	"What 'qhost stack move-check' lists as a block refuses the export before anything stops, and so does a volume with a\n" +
 	"driver or options of its own. The regular backup and the backups before updates are not touched. Without --confirm\n" +
-	"the command stops at the sentence with exit code 2. An agent cannot run it."
+	"the command stops at the sentence with exit code 2. An agent cannot run it.\n" +
+	"The files of a stack of a rootless engine belong to numbers of the range of its user. The archive names that range and\n" +
+	"keeps the ACLs, and it goes only into a rootless engine of the other host, where every owner gets the number it has\n" +
+	"there. Root reads only what belongs to the range and follows no link on any level of a path: a file of another account\n" +
+	"in the stack folder or a volume, also one of root, refuses the export with its name before anything stops. A route to a\n" +
+	"port of the host that such a stack publishes is written into the archive, but the import only names it."
 
 func newStackExportCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate
 	var keep bool
+	var engine string
 	cmd := &cobra.Command{
 		Use:   "export <stack> <file" + stackarchive.Suffix + "> [--keep-running]",
 		Short: "Write a stack with its data, secrets and dumps into an encrypted archive, to move it to another host (needs root)",
@@ -74,9 +80,17 @@ func newStackExportCommand(program *cobracli.Program, secrets *redact.Redactor) 
 				return err
 			}
 			r := hostchange.StackExportRequest{Stack: args[0], File: file, KeepRunning: keep}
+			t, err := folders.locate(c.Context(), c.ErrOrStderr(), engine, stackItem(r.Stack))
+			if err != nil {
+				return err
+			}
 			action := []string{hostchange.ActionStackExport, r.Stack, r.File}
 			if keep {
 				action = append(action, hostchange.StackExportKeepRunning)
+			}
+			if t.inst != nil {
+				r.Engine = t.id()
+				action = append(action, hostchange.StackExportEngine+r.Engine)
 			}
 			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 			if unconfirmed != nil {
@@ -92,6 +106,7 @@ func newStackExportCommand(program *cobracli.Program, secrets *redact.Redactor) 
 	}
 	cmd.Flags().BoolVar(&keep, "keep-running", false, "do not stop the stack; the files in the archive then need not fit together")
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	addEngineFlag(cmd, &engine, stackEngineUsage, stackEngineNote)
 	return cmd
 }
 
@@ -103,10 +118,15 @@ func askStackPassphrase(c *cobra.Command, r hostchange.StackExportRequest, secre
 		return nil, usageFailure("exporting a stack shows a passphrase to a person at a terminal, and none is attached",
 			"Run the command at a terminal, for example over SSH.")
 	}
-	parts, err := prepareExport(c.Context(), r, true)
+	ctx, rootless, err := stepEngine(c.Context(), r.Engine)
+	var parts control.StackExportParts
+	if err == nil {
+		r.Rootless = rootless
+		parts, err = checkExport(ctx, r)
+	}
 	if err != nil {
 		return nil, &cli.Failure{Code: output.CodeRuntime, Message: err.Error(), Cause: err,
-			NextStep: "Nothing was changed. See 'qhost stack move-check " + r.Stack + "' for what blocks the export; only a stack of the system engine can be exported."}
+			NextStep: "Nothing was changed. See 'qhost stack move-check " + r.Stack + "' for what blocks the export."}
 	}
 	passphrase, err := newStackPassphrase()
 	if err != nil {
@@ -129,7 +149,7 @@ func askStackPassphrase(c *cobra.Command, r hostchange.StackExportRequest, secre
 	return json.Marshal(in)
 }
 
-// prepareExport asks the deploy service of the system engine to prepare the export or only to check it; tests replace it.
+// prepareExport asks the deploy service of the engine of the stack to prepare the export or only to check it; tests replace it.
 var prepareExport = func(ctx context.Context, r hostchange.StackExportRequest, checkOnly bool) (control.StackExportParts, error) {
 	limit := control.StackExportTimeout + time.Minute
 	if checkOnly {
@@ -150,18 +170,30 @@ var finishExport = func(ctx context.Context, a control.StackExportFinishArgs) er
 	return stackCall(ctx, limit, control.StackExportFinishCommand, a, &control.StackExportFinishArgs{})
 }
 
-// stackExporter lets the export of a stack reach the deploy service of the system engine.
+// checkExport checks everything that can refuse the export and changes nothing. The deploy service of a rootless engine
+// cannot read the files of its containers, so the check looks at the owner of every file itself.
+func checkExport(ctx context.Context, r hostchange.StackExportRequest) (control.StackExportParts, error) {
+	parts, err := prepareExport(ctx, r, true)
+	if err == nil && r.Rootless != nil {
+		content := exportContent(parts, r)
+		content.Live = true // the stack still runs
+		err = stackarchive.Check(ctx, content)
+	}
+	return parts, err
+}
+
+// stackExporter lets the export of a stack reach the deploy service of its engine.
 type stackExporter struct{}
 
 func init() { hostchange.SetStackExport(stackExporter{}) }
 
 func (stackExporter) Check(ctx context.Context, r hostchange.StackExportRequest) error {
-	_, err := prepareExport(ctx, r, true)
+	_, err := checkExport(ctx, r)
 	return err
 }
 
 func (e stackExporter) Prepare(ctx context.Context, r hostchange.StackExportRequest) (hostchange.StackExportParts, error) {
-	before, err := prepareExport(ctx, r, true)
+	before, err := checkExport(ctx, r)
 	if err != nil {
 		return hostchange.StackExportParts{}, err
 	}
@@ -170,7 +202,7 @@ func (e stackExporter) Prepare(ctx context.Context, r hostchange.StackExportRequ
 	if err != nil && !errors.As(err, &answered) && before.Running && !r.KeepRunning {
 		// Without an answer the service may have stopped the stack and not started it again.
 		if aerr := e.Abort(ctx, r.Stack, true); aerr != nil {
-			err = fmt.Errorf("%w; the stack may be stopped and could not be started again (%v): start it with 'sudo qhost stack start %s'", err, aerr, r.Stack)
+			err = fmt.Errorf("%w; the stack may be stopped and could not be started again (%v): start it with %s", err, aerr, r.StartCommand())
 		}
 	}
 	if err != nil {
@@ -240,5 +272,9 @@ func exportContent(p control.StackExportParts, r hostchange.StackExportRequest) 
 	for _, n := range p.Check.NotChecked {
 		m.NotChecked = append(m.NotChecked, stackarchive.Issue{Code: n.What, Reason: n.Reason})
 	}
-	return stackarchive.Content{Manifest: m, Source: p.Source, StackDir: p.Folder, Settings: p.Settings, Volumes: volumes, Dumps: p.DumpDir, Live: r.KeepRunning}
+	c := stackarchive.Content{Manifest: m, Source: p.Source, StackDir: p.Folder, Settings: p.Settings, Volumes: volumes, Dumps: p.DumpDir, Live: r.KeepRunning}
+	if r.Rootless != nil {
+		c.Rootless, c.Manifest.Engine = &r.Rootless.IDs, r.Engine
+	}
+	return c
 }

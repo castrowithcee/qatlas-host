@@ -38,6 +38,7 @@ var notFunctions = map[string]string{
 	"control passphrase":      "a person changes the passphrase of the own control station at a terminal; an agent never opens it",
 	"vault renew-keys":        "a person renews the recovery key and the machine key at a terminal and keeps the new recovery key; an agent has vault.recovery and vault.mode",
 	"backup describe":         "is a step of the service of the regular backup, which writes the description of the host into the running backup",
+	"backup in-engine":        "is a step of the restore of a stack, which runs in the user namespace of a rootless engine",
 	"backup target add":       "a person sets up a backup target and confirms that the key shown once is saved; an agent never sees the key",
 	"network domain add":      "changes the host as root; an agent proposes the action network.domain-add, and an admin applies it with sudo",
 	"network domain remove":   "changes the host as root; an agent proposes the action network.domain-remove, and an admin applies it with sudo",

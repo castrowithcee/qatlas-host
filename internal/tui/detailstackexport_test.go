@@ -143,13 +143,13 @@ func TestDetailStackExportShowsAFailedCheckAndABadFile(t *testing.T) {
 	}
 }
 
-func TestDetailStackExportOffersNoPathForAnotherEngine(t *testing.T) {
+func TestDetailStackExportOfARootlessStackOpensTheForm(t *testing.T) {
 	m := newTestModel(t, i18n.English, moveCheckBackend(control.StackMoveCheckResult{}, nil)(), wideWidth, 80)
 	send(m, "enter")
-	m.detail.engine = "rootless:ada"
+	m.detail.engine = aliceEngine
 	send(m, "Q")
-	if m.set.form != nil || !strings.Contains(flat(m.render()), "Only a stack of the system engine") {
-		t.Fatalf("a rootless stack opens the form:\n%s", m.render())
+	if m.set.form == nil || m.set.form.kind != formStackExport {
+		t.Fatalf("a rootless stack opens no form:\n%s", m.render())
 	}
 }
 

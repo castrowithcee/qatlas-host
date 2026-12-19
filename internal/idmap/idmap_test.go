@@ -78,3 +78,42 @@ func TestOutside(t *testing.T) {
 		t.Fatal("the all-ones ID is not mapped")
 	}
 }
+
+func TestInsideIsTheWayBack(t *testing.T) {
+	m, err := ParseArg("0:1000:1,1:100000:65536")
+	if err != nil || m.Arg() != "0:1000:1,1:100000:65536" {
+		t.Fatal(m, err)
+	}
+	for _, id := range []uint64{0, 1, 999, 65536} {
+		out, _ := m.Outside(id)
+		if in, ok := m.Inside(out); !ok || in != id {
+			t.Errorf("%d became %d, %v", id, in, ok)
+		}
+	}
+	for _, id := range []uint64{0, 999, 1001, 99999, 165536} {
+		if in, ok := m.Inside(id); ok {
+			t.Errorf("%d is in no range, got %d", id, in)
+		}
+	}
+}
+
+func TestCheckRefusesWhatNoNamespaceHas(t *testing.T) {
+	for _, bad := range []string{"", "0:1000:0", "0:1000", "0:4294967295:1", "0:1:4294967295", "0:18446744073709551615:1", "0:1000:5,9:1004:5", "0:1:5,4:100:5", "a:b:c"} {
+		if m, err := ParseArg(bad); err == nil {
+			t.Errorf("%q gave %v", bad, m)
+		}
+	}
+}
+
+func TestCovers(t *testing.T) {
+	own := []Range{{Outside: 1000, Count: 1}, {Outside: 100000, Count: 100}, {Outside: 100100, Count: 100}}
+	for arg, want := range map[string]bool{"0:1000:1,1:100000:200": true, "0:1000:1,1:100000:201": false, "0:0:1": false, "0:1000:2": false, "0:100050:100": true} {
+		m, err := ParseArg(arg)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if Covers(own, m) != want {
+			t.Errorf("%s: want %v", arg, want)
+		}
+	}
+}

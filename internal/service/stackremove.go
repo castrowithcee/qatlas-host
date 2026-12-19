@@ -76,25 +76,28 @@ func registerRemoveCommands(r *control.Registry, eng *sourceSet, cfg Config, c *
 		r.Register(control.StackRemoveCommand, inStack(changing(s.handleRemove), stackField)))
 }
 
-// check refuses what no removal is made for.
-func (s *removeService) check(stack string) error {
+// check refuses what no removal is made for. Of a rootless engine only an import that never ran is taken back, with the
+// help of the caller for the files of its containers.
+func (s *removeService) check(stack string, imported bool) error {
 	switch {
 	case !backup.ValidStack(stack):
 		return control.NewError(control.CodeInvalid, "the stack name is not valid")
-	case s.rootless:
-		return control.NewError(control.CodeInvalid, "stacks of a rootless engine cannot be removed with this command; it removes stacks of the system engine only")
+	case s.rootless && !imported:
+		return errRootlessRemoval
 	case s.engine == nil || s.records.stateDir == "":
 		return control.NewError(control.CodeNoDeployer, "stacks cannot be removed in this version")
 	}
 	return nil
 }
 
+var errRootlessRemoval = control.NewError(control.CodeInvalid, "stacks of a rootless engine cannot be removed with this command; it removes stacks of the system engine only")
+
 func (s *removeService) handlePlan(ctx context.Context, raw json.RawMessage) (any, error) {
 	var a control.StackRemovePlanArgs
 	if err := decodeArgs(raw, &a); err != nil {
 		return nil, err
 	}
-	if err := s.check(a.Stack); err != nil {
+	if err := s.check(a.Stack, a.Imported); err != nil {
 		return nil, err
 	}
 	p, err := s.plan(ctx, a.Stack, a.Imported)

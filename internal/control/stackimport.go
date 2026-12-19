@@ -40,8 +40,6 @@ const StackImportCheckTimeout = 2 * time.Minute
 
 // The codes of the conflicts of StackImportCheckResult.
 const (
-	// StackImportNotSystem: the service serves a rootless engine.
-	StackImportNotSystem = "engine-not-system"
 	// StackImportNameTaken: a source has a stack of this name.
 	StackImportNameTaken = "name-taken"
 	// StackImportRemoving: a removal of a stack of this name did not finish.

@@ -135,10 +135,10 @@ func TestMoveCheckBlocksARecipeStack(t *testing.T) {
 	}
 }
 
-func TestMoveCheckBlocksAStackOfARootlessEngine(t *testing.T) {
+func TestMoveCheckLetsAStackOfARootlessEngineGo(t *testing.T) {
 	h, _ := moveHarness(t, map[string]string{"web/compose.yaml": moveApp}, func(c *service.Config) { c.Engine = "rootless:alice" })
 	res := moveCheck(t, h, "web")
-	if moveIssue(res.Blocks, control.StackMoveNotSystem) == nil || res.Engine != "rootless:alice" || res.CanExport() {
+	if res.Engine != "rootless:alice" || !res.CanExport() || !res.CanImportIntoExisting() {
 		t.Fatalf("res = %+v", res)
 	}
 }

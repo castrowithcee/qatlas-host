@@ -35,7 +35,7 @@ func importFacts(ctx context.Context, p stackimport.Preview, service bool) (h st
 	if service {
 		containers, _ = firewallContainers(ctx)
 	}
-	h.Listening = firewall.Published(firewallEnv().FS, containers)
+	h.Listening, h.Unprivileged = firewall.Published(firewallEnv().FS, containers), unprivilegedPort()
 	if len(p.Routes) > 0 {
 		notes = importRouteFacts(ctx, &h, service)
 	}
