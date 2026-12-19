@@ -161,13 +161,13 @@ func containerEnglish() map[kittui.TextID]string {
 		textCtKindSingle:    "single container",
 
 		textCtLoading:        "Reading the containers…",
-		textCtEmpty:          "No containers on this host.",
-		textCtNoneOfStack:    "No containers of this stack.",
+		textCtEmpty:          "No containers on this host. Deploying a stack creates them.",
+		textCtNoneOfStack:    "No containers of this stack. Deploying it creates them.",
 		textCtNone:           "none",
 		textCtReadOnly:       "read-only",
 		textCtEngineReadOnly: "Engine %s, read-only",
 		textCtReadOnlyNote:   "This engine has no deploy service: its containers are only shown, and no key acts on them.",
-		textCtEngineEmpty:    "No containers in this engine.",
+		textCtEngineEmpty:    "No containers in this engine. Deploying a stack creates them.",
 		textCtNoSudo:         "Engines without a deploy service are shown only with sudo.",
 
 		textCtFieldGroup:         "group",
@@ -297,13 +297,13 @@ func containerGerman() map[kittui.TextID]string {
 		textCtKindSingle:    "einzelner Container",
 
 		textCtLoading:        "Container werden gelesen…",
-		textCtEmpty:          "Keine Container auf diesem Host.",
-		textCtNoneOfStack:    "Keine Container dieses Stacks.",
+		textCtEmpty:          "Keine Container auf diesem Host. Ein Deploy eines Stacks legt sie an.",
+		textCtNoneOfStack:    "Keine Container dieses Stacks. Sein Deploy legt sie an.",
 		textCtNone:           "keine",
 		textCtReadOnly:       "nur lesend",
 		textCtEngineReadOnly: "Engine %s, nur lesen",
 		textCtReadOnlyNote:   "Diese Engine hat keinen Deploy-Dienst: Ihre Container werden nur gezeigt, keine Taste wirkt auf sie.",
-		textCtEngineEmpty:    "Keine Container in dieser Engine.",
+		textCtEngineEmpty:    "Keine Container in dieser Engine. Ein Deploy eines Stacks legt sie an.",
 		textCtNoSudo:         "Engines ohne Deploy-Dienst werden nur mit sudo gezeigt.",
 
 		textCtFieldGroup:         "Gruppe",

@@ -92,6 +92,7 @@ var uncheckedScreens = []string{
 	"title:title.fsareas",
 	"title:title.fsfile",
 	"title:title.fsfilepassword",
+	"title:title.fsprofile",
 	"title:title.fwclose",
 	"title:title.fwopen",
 	"title:title.fwreason",

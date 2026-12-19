@@ -4,8 +4,8 @@
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
       [ B back to before update ] [ u update ] [ o log ]
-│ working under the account of the user.               │
-│ No grants for this stack.                            │
+│ No grants for this stack. z grants a user an action  │
+│ on it.                                               │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                            │

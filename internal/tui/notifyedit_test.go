@@ -118,3 +118,19 @@ func TestOnlyChannelsOfTheHostOfferTheResourceEvents(t *testing.T) {
 		}
 	}
 }
+
+// A channel without a stored list shows every event of its page ticked but proposal-submitted, which is offered on
+// both pages and ticked only on purpose.
+func TestProposalSubmittedIsOfferedButNotTickedByDefault(t *testing.T) {
+	m := newSettingsModel(t, settingsBackend())
+	for _, page := range []settingsPage{pageNotify, pageHostNotify} {
+		m.set.page = page
+		if !slices.Contains(m.channelEvents(), control.NotifyEventProposalSubmitted) {
+			t.Errorf("page %v does not offer proposal-submitted", page)
+		}
+		def := m.defaultEvents()
+		if slices.Contains(def, control.NotifyEventProposalSubmitted) || len(def) != len(m.channelEvents())-1 {
+			t.Errorf("page %v ticks %v", page, def)
+		}
+	}
+}

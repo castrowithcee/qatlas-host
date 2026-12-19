@@ -16,9 +16,9 @@
 ╰─║ Source mail-relay at commit 89abcdef0123: last   ║─╯
 ╭─║ run succeeded, healthy.                          ║─╮
 │ ║ The image fingerprints are not compared (setting ║ │
-╰─║ lines 1-3 of 5                                   ║─╯
-╭─║                                                  ║─╮
-│ ║ [ yes, do it ]  [ enter cancel ]                 ║ │
+│ ║ lines 1-3 of 5                                   ║ │
+╰─║                                                  ║─╯
+╭─║ [ yes, do it ]  [ enter cancel ]                 ║─╮
 │ ║ y yes, do it  n/esc/enter cancel                 ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-? help  k actions                                  17/72
+? help  k actions                                  17/74

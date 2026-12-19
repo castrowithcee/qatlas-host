@@ -246,14 +246,14 @@ scenario_service_log() {
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_area deployment/runs
-	tui_wait 'No runs recorded.' 10
+	tui_wait 'No runs yet.' 10
 	tui_send v
 	tui_wait 'Service log' 10
 	tui_wait 'WARN maintenance window: the stacks cannot be read; nothing is checked or updated' 20
 	log 'scenario: the service log of the interface shows the warning:'
 	tui_excerpt 'Service log' 6
 	tui_send Escape
-	tui_wait 'No runs recorded.' 10
+	tui_wait 'No runs yet.' 10
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 	tui_tmux kill-server >/dev/null 2>&1 || true

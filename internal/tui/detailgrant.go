@@ -291,7 +291,7 @@ func (m *Model) openGrantPick() tea.Cmd {
 		items[i] = kittui.ListItem{ID: kittui.ItemID(g.ID), Cells: []string{g.User, m.grantActionText(g.Action), m.grantExpiryText(g.Expires)}}
 	}
 	m.pick = m.newPicker(pickGrant, stack, textTitleGrantRemove, []kittui.Column{{Title: textColUser}, {Title: textColAction},
-		{Title: textColExpires, Flex: true}}, textGrantsNone, items)
+		{Title: textColExpires, Flex: true}}, textGrantsNoneToRemove, items)
 	return nil
 }
 

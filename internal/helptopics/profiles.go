@@ -9,6 +9,7 @@ func init() {
 const profilesShort = `A profile is a YAML file that says what a host should look like. It starts with the version of its format, and older versions stay readable.
 
 - qhost profile template prints a commented template to fill in, in English or German (--language de).
+- qhost profile list names the profiles that come with qhost: the base secure-base and the roles web-host-traefik and web-host-caddy. qhost profile show <name> prints one as a file to change. The first setup offers them too, once an administrator exists.
 - qhost profile check <file> says per entry whether it fits, differs from this host, does not fit the format or is valid but not supported yet. Only updates is compared with the host today. No network, no sudo, nothing changes.
 - qhost profile assign <base|role|deviation> [file] and qhost profile unassign <layer> give a layer its profile or take it away, with sudo. qhost profile show prints the wanted state of the host per building block with the layer it comes from.
 - qhost profile compare shows where the host differs from it, with the change that fixes each difference. sudo qhost profile apply runs those changes after --confirm.
@@ -18,6 +19,8 @@ const profilesShort = `A profile is a YAML file that says what a host should loo
 
 Examples:
 - qhost profile template > host.yaml
+- qhost profile list
+- qhost profile show secure-base > base.yaml
 - qhost profile check host.yaml
 - sudo qhost profile assign role host.yaml
 - qhost profile show
@@ -32,7 +35,7 @@ const profilesTopic = `A profile is a YAML file that says what a host should loo
 Building blocks of format 1 (each is an entry of the file):
 - admin: the user (user), the public SSH keys (keys, at least one) and, only in a one-time setup file, the password (password). The password serves sudo only; the login uses the key.
 - ssh: harden (key login only, no root login) and port, a number from 1 to 65535 or random for a random port from a sensible range.
-- firewall: ports, each with port, proto (tcp or udp) and a reason that says why it is open.
+- firewall: ports, each with port, proto (tcp or udp) and a reason that says why it is open. An empty list (ports: []) means the firewall is on and nothing more is open. A file with an empty list is refused by an older qhost.
 - updates: automatic, whether security updates are installed automatically.
 - recipes: a list of recipe names, as qhost software list shows them. check and the first setup refuse a name this version of qhost does not know and name it.
 - areas: a list of purpose areas to show; deploy is the only one today.
@@ -68,6 +71,11 @@ Profile source:
 - qhost profile source show <file> prints a file at that commit, and with --layer its difference to the profile of the layer. A file that does not fit is not printed.
 - sudo qhost profile source take <layer> <file> shows the difference, the commit and the commands. With --commit <that commit> --confirm it gives the layer exactly that file, as the host change profile.take with journal and undo; if the state changed in between, it stops. It records the file and the commit in /etc/qhost/profile/<layer>.origin.json. Assigning another file or unassigning removes that record, and undo puts it back with the profile. An agent may never propose it.
 - A new state never has an effect by itself. status shows each layer taken from the source as unchanged, new-state-available (the file differs from the profile of the layer), removed-in-source (the layer keeps its profile) or unknown.
+
+Shipped profiles:
+- qhost brings a base and roles in the binary. secure-base: hardened SSH (the port stays 22), the firewall on with nothing more open, automatic updates and the recipe fail2ban. web-host-traefik and web-host-caddy: the recipes docker, the proxy and fail2ban, and the ports 22, 80 and 443 with a reason each. A role replaces a block of the base as a whole, so it names fail2ban and the SSH port again.
+- None of them holds an administrator, a key or a password. They carry no admin on purpose, so the first setup asks for one first.
+- qhost profile list lists them, qhost profile show <name> prints one as a commented file (--language de for German), which you can save, change and assign. Choosing them in the first setup changes nothing before the overview is confirmed.
 
 Template:
 - qhost profile template prints the commented template, in English or with --language de in German. It holds placeholders only; fill them in, delete what you do not want, and check the file.

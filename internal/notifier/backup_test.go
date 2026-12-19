@@ -21,7 +21,7 @@ func TestHostChannelOfFormat5GetsTheBackupEventsOnUpdate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := eventsOf(t, s, "all"); !slices.Equal(got, HostEvents) || !slices.Contains(got, EventBackupDone) {
+	if got := eventsOf(t, s, "all"); !slices.Equal(got, defaultEvents(HostEvents)) || !slices.Contains(got, EventBackupDone) {
 		t.Fatalf("all = %v", got)
 	}
 	if got := eventsOf(t, s, "some"); !slices.Equal(got, []string{"failed", "ready"}) {
@@ -79,7 +79,7 @@ func TestHostChannelOfFormat8GetsBackupCheckFailedOnUpdate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := eventsOf(t, s, "all"); !slices.Equal(got, HostEvents) || !slices.Contains(got, EventBackupCheckFailed) {
+	if got := eventsOf(t, s, "all"); !slices.Equal(got, defaultEvents(HostEvents)) || !slices.Contains(got, EventBackupCheckFailed) {
 		t.Fatalf("all = %v", got)
 	}
 	if got := eventsOf(t, s, "some"); !slices.Equal(got, []string{"failed", "ready"}) {
