@@ -221,9 +221,9 @@ func (m *Model) showStationToken(token string, tok pairtoken.Token) {
 	ends := tok.Expires.UTC().Format("2006-01-02 15:04:05")
 	details := dialogLines([]string{kittui.Escape(token), "", t.Lookup(textStationTokenOnce),
 		t.Lookup(textStationTokenEnds, ends, kittui.Escape(tok.Address), tok.Port), t.Lookup(textStationTokenAdmin)})
-	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleStationToken, Question: t.Lookup(textStationTokenFor, kittui.Escape(tok.ID)),
+	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleStationToken, Question: t.Lookup(textStationTokenFor, kittui.Escape(tok.ID)),
 		Notice: true, Details: details, Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
-		Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), t)
+		Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 		return

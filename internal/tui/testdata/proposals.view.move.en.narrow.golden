@@ -20,5 +20,5 @@
     gets the folder /srv/stacks/web.                                            
     While it moves it is stopped for a short time, then started again from the  
     new folder. If a step fails, everything is taken back.                      
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                       ↑/↓ scroll  18/20

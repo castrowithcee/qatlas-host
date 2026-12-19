@@ -376,11 +376,11 @@ func TestChannelTestAndRemovalAskFirst(t *testing.T) {
 	b := settingsBackend()
 	m := newSettingsModel(t, b)
 	send(m, toNotify...)
-	send(m, "s", "n", "d", "n")
+	send(m, "t", "n", "d", "n")
 	if len(b.actions()) != 0 {
 		t.Fatalf("calls %v", b.actions())
 	}
-	send(m, "s", "y")
+	send(m, "t", "y")
 	contains(t, m, "ops-hook was delivered")
 	send(m, "enter", "down", "d", "y")
 	if got := b.actions(); !slices.Equal(got, []string{"notifytest:ops-hook", "notifyremove:ops-mail"}) {
@@ -420,7 +420,7 @@ func TestSettingsKeysDoNothingOutsideTheirPage(t *testing.T) {
 	}
 	send(m, toSubtabs...)
 	send(m, "right")
-	send(m, "b", "F", "O", "s")
+	send(m, "b", "F", "O", "t")
 	if m.modal != nil || m.set.form != nil && m.set.form.kind != formSchedule || len(b.actions()) != 0 || m.set.page != pageSchedule {
 		t.Fatalf("a settings key acted outside its page: page %q", m.set.page)
 	}

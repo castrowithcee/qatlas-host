@@ -39,8 +39,8 @@ func TestAClickOutsideAQuestionAnswersLikeEscAndNeverADanger(t *testing.T) {
 
 func TestADialogWithBackAsItsAnswerGetsCloseOutside(t *testing.T) {
 	m, _ := newMouseModel(t)
-	d, err := newDialog(kittui.DialogSpec{Title: textAnswerYes, Question: "Name?", Input: &kittui.DialogInput{},
-		Answers: []kittui.Answer{{Action: actEnter, Label: textAnswerYes}, {Action: actBack, Label: textAnswerCancel}}}, m.keys, m.text)
+	d, err := m.newDialog(kittui.DialogSpec{Title: textAnswerYes, Question: "Name?", Input: &kittui.DialogInput{},
+		Answers: []kittui.Answer{{Action: actEnter, Label: textAnswerYes}, {Action: actBack, Label: textAnswerCancel}}})
 	if err != nil {
 		t.Fatal(err)
 	}

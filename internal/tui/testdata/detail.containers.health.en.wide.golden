@@ -36,5 +36,5 @@
 │   more at https://example.invalid/app/releases                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Secrets ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-[ o log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
+[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
 [ b backup ] [ p compose ] [ n set secret ] [ d delete secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

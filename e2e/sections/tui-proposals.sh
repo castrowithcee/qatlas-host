@@ -151,8 +151,8 @@ scenario_tui_proposals() {
 	tui_has "$id1" || fail "the view does not show $id1: $(tui_screen)"
 	[ "$(prop_state "$id1")" = open ] || fail 'the proposal is not open before the approval'
 
-	step 'A leads through the host key to the question, the address of the proposal being the clone; nothing is bound before yes'
-	tui_send A
+	step 'y leads through the host key to the question, the address of the proposal being the clone; nothing is bound before yes'
+	tui_send y
 	tui_wait 'Trust this host key for' 60
 	tui_has "$(git_ed25519_fingerprint)" || fail "the host key question does not show the fingerprint: $(tui_screen)"
 	tui_send y
@@ -184,7 +184,7 @@ scenario_tui_proposals() {
 	# A folder with a file is a folder of files and no longer a missing one to clone into: the effect differs.
 	docker exec "$host" sh -ec "mkdir -p '$pb' && chmod 0755 '$pb' && printf 'late\\n' >'$pb/late.txt' && chmod 0644 '$pb/late.txt'" ||
 		fail "cannot change the folder $pb"
-	tui_send A
+	tui_send y
 	tui_wait 'changed since it was shown; nothing was applied' 30
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	[ "$(prop_state "$id2")" = open ] || fail "the refused proposal is not open: $(prop_state "$id2")"
@@ -250,7 +250,7 @@ scenario_tui_proposal_kinds() {
 		tui_wait 'The backup command runs on the host later' 10
 	fi
 	[ "$(prop_state "$id")" = open ] || fail 'the settings proposal is not open before the approval'
-	tui_send A
+	tui_send y
 	tui_wait "and apply these settings to the stack $pk_stack?" 30
 	[ "$(prop_state "$id")" = open ] || fail 'the settings proposal left the state open before yes'
 	[ "$(docker exec "$host" cat "$pk_file")" = "$pk_yaml" ] || fail 'the settings changed before yes'
@@ -282,7 +282,7 @@ scenario_tui_proposal_kinds() {
 	tui_wait 'Effect if applied now' 30
 	tui_wait 'The maintenance window of the host would change:' 10
 	tui_wait "after:  \"$pk_new_start\"" 10
-	tui_send A
+	tui_send y
 	tui_wait 'and set this maintenance window?' 30
 	[ "$(window_field start)" = "$pk_start" ] || fail 'the window changed before yes'
 	tui_send y
@@ -309,7 +309,7 @@ scenario_tui_proposal_kinds() {
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
 	tui_wait 'The channel would be added' 10
-	tui_send A
+	tui_send y
 	tui_wait 'Secret parts of the channel' 30
 	tui_wait 'Webhook URL' 10
 	tui_type "$pk_hook_url"

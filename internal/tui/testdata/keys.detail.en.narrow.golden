@@ -7,7 +7,7 @@
   ║ / search…                                        ║  
   ║                                                  ║  
   ║ This screen                                      ║  
-  ║ > o          log                                 ║  
+  ║ > l          log                                 ║  
   ║ >            Shows the output of the container,  ║  
 ╭─║ >            or of the whole stack.              ║─╮
 │ ║   u          update                              ║ │
@@ -43,5 +43,5 @@
 │ ║                                                  ║ │
 │ ║ enter run  / search  esc/k close    ↑ up  ↓ down ║ │
 ╰─╚══════════════════════════════════════════════════╝─╯
-[ o log ] [ u update ] [ B back to before update ]      
+[ l log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

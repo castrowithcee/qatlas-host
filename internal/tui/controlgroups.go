@@ -16,8 +16,7 @@ import (
 // renaming go through `sudo qhost control group`, asked like every change of the host, and the list is read again after.
 
 const (
-	actCtlGroup       kittui.ActionID = "ctlgroup"
-	actCtlGroupRename kittui.ActionID = "ctlgrouprename"
+	actCtlGroup kittui.ActionID = "ctlgroup"
 
 	formCtlGroup       formKind = 984
 	formCtlGroupRename formKind = 985
@@ -34,7 +33,7 @@ const (
 type ctlGroupWork struct{ host, group string }
 
 func controlGroupKeys() []kittui.Action {
-	return []kittui.Action{act(actCtlGroup, kittui.LevelLetter, textKeyCtlGroup, "g"), act(actCtlGroupRename, kittui.LevelLetter, textKeyCtlGroupRename, "b")}
+	return []kittui.Action{act(actCtlGroup, kittui.LevelLetter, textKeyCtlGroup, "g")}
 }
 
 // groupSubject is the host the group actions work on, the open one or the marked one; none on a group row.
@@ -63,7 +62,7 @@ func (m *Model) controlGroupHints() []kittui.Hint {
 		hints = append(hints, kittui.Hint{Action: actCtlGroup, Label: textKeyCtlGroup, Priority: 3})
 	}
 	if m.groupInFocus() != "" {
-		hints = append(hints, kittui.Hint{Action: actCtlGroupRename, Label: textKeyCtlGroupRename, Priority: 3})
+		hints = append(hints, kittui.Hint{Action: actRename, Label: textKeyCtlGroupRename, Priority: 3})
 	}
 	return hints
 }
@@ -82,7 +81,7 @@ func (m *Model) groupNames() []string {
 
 // controlGroupAction opens the form of a group key; a key that does not apply does nothing.
 func (m *Model) controlGroupAction(id kittui.ActionID) tea.Cmd {
-	if id == actCtlGroupRename {
+	if id == actRename {
 		old := m.groupInFocus()
 		if old == "" {
 			return nil

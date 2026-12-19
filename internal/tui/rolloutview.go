@@ -276,9 +276,9 @@ func (m *Model) tellRollout() {
 		}
 		details = append(details, kittui.DialogLine{Text: t.Lookup(textProgressNoticeStack, row.name, word), Style: tone})
 	}
-	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleRolloutDone, Question: text, Notice: true, Details: details,
+	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleRolloutDone, Question: text, Notice: true, Details: details,
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}, {Action: actShowLog, Label: textAnswerResult}}, Default: actNo,
-		Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), t)
+		Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 		return

@@ -20,5 +20,5 @@
     (action log, service log, release note cache) are deleted for good, as each 
     store would delete them itself at its next write. Entries inside their      
     retention are kept. A deleted entry cannot be restored. Backups, run        
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                       ↑/↓ scroll  18/19

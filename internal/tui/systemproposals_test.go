@@ -229,7 +229,7 @@ func TestApprovingAsksLikeAChangeByHandAndRunsApplyOverSudo(t *testing.T) {
 	h := demoHostProposals(t)
 	toProposalsPage(t, m, h)
 	f.report = appliedReport(hostchange.ActionUserSetDocker)
-	send(m, "A")
+	send(m, "y")
 	screen := flat(m.render())
 	for _, want := range []string{"Apply proposal h-0001 to the host:", "full control over this host", "$ ", "usermod"} {
 		if !strings.Contains(screen, want) {
@@ -264,11 +264,11 @@ func TestApprovingAnythingElseThanAnOpenProposalIsRefused(t *testing.T) {
 	h := demoHostProposals(t)
 	toProposalsPage(t, m, h)
 	markProposal(t, m, propFolder)
-	send(m, "A")
+	send(m, "y")
 	if m.modal != nil || len(f.reqs) != 0 || !strings.Contains(m.render(), "no longer open") {
 		t.Fatalf("a proposal that is not open was offered:\n%s", m.render())
 	}
-	send(m, "N")
+	send(m, "x")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("rejecting a proposal that is not open was offered")
 	}
@@ -281,7 +281,7 @@ func TestApprovingANewUserAsksForThePasswordAndKeepsItOnStandardInput(t *testing
 	markProposal(t, m, propCreate)
 	f.report = appliedReport(hostchange.ActionUserCreate)
 	hidden := []string{hiddenA}
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "Initial password")
 	send(m, seq(typed(hiddenA), keys("down"), typed(hiddenA))...)
 	noLeak(t, m.render(), hidden...)
@@ -327,7 +327,7 @@ func TestCancelledApprovalRunsNothingAndDropsItsSecret(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toProposalsPage(t, m, demoHostProposals(t))
 	markProposal(t, m, propCreate)
-	send(m, "A")
+	send(m, "y")
 	send(m, seq(typed(hiddenA), keys("down"), typed(hiddenA), keys("f2"))...)
 	if m.modal == nil || m.modal.drop == nil {
 		t.Fatalf("no question that drops its secret:\n%s", m.render())
@@ -355,7 +355,7 @@ func TestRejectingAsksAndRunsProposalRejectOverSudo(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	h := demoHostProposals(t)
 	toProposalsPage(t, m, h)
-	send(m, "N")
+	send(m, "x")
 	if screen := flat(m.render()); !strings.Contains(screen, "Reject proposal h-0001?") || !strings.Contains(screen, "$ qhost proposal reject h-0001") {
 		t.Fatalf("no question:\n%s", m.render())
 	}
@@ -375,7 +375,7 @@ func TestRejectingThatFailsIsExplained(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	toProposalsPage(t, m, demoHostProposals(t))
 	f.runErr = exitError(t, 3)
-	send(m, "N", "y")
+	send(m, "x", "y")
 	if screen := flat(m.render()); !strings.Contains(screen, "was not changed as asked") {
 		t.Fatalf("a failed rejection says nothing:\n%s", screen)
 	}

@@ -65,14 +65,14 @@ func newTUICommand() *cobra.Command {
 			"sub-tabs below the tab line: Stacks lists every stack with its current and available version, update\n" +
 			"mode, state, last run and findings, under a row for each stack folder with its kind and last poll, and\n" +
 			"enter opens the detail of a stack with its image versions, changelog, backups and last runs, as sections\n" +
-			"under Stacks, which . also opens on its container in Containers or its run in Runs, and esc leaves for\n" +
+			"under Stacks, which a also opens on its container in Containers or its run in Runs, and esc leaves for\n" +
 			"where it opened; Runs lists the runs, and enter opens the log of a run, which follows a run in progress;\n" +
 			"Containers lists every container of the host; Proposals lists the proposals of agents; behind them stand\n" +
 			"the settings of the deploy service instances: Credentials, Maintenance window, Notifications, Webhooks\n" +
 			"and Backups. Platform holds what applies to the whole host or this device: General (the preferences of\n" +
 			"this device and the display name of the host), Schedule, Host channels, Storage and Areas. Host lists the users and groups of the host,\n" +
-			"its latest changes and the action log of the host service and of each deploy service (H chooses the\n" +
-			"service, W saves its entries).\n" +
+			"its latest changes and the action log of the host service and of each deploy service (I chooses the\n" +
+			"service, A saves its entries).\n" +
 			"? opens the help, R reads the service again, q quits. 'qhost' without a command at a terminal opens it too.\n\n" +
 			"The sub-tabs of an area are a second line under the tab line. From the tab line, down leads to it, and\n" +
 			"there left and right choose the sub-tab with wrap-around and show its content at once; down, enter or\n" +
@@ -81,7 +81,7 @@ func newTUICommand() *cobra.Command {
 			"or choosing another sub-tab or area, first asks whether to discard them. Click a sub-tab to choose it.\n\n" +
 			"In Deployment > Stacks the keys act on the stack under the cursor, or on the stacks ticked with space, one stack\n" +
 			"after another: u update, a deploy, p pause, P unpause, y pin, Y unpin, g resume (only for a stack paused\n" +
-			"after a failed rollback), ^ asking the registries about the stack and $ about all stacks. Every action first asks:\n" +
+			"after a failed rollback), G asking the registries about the stack and K about all stacks. Every action first asks:\n" +
 			"y runs it, n, esc and enter cancel. The update question lists the version change of each variable and\n" +
 			"the changelog, and a newer major version is flagged as not installed automatically. A failed stack does\n" +
 			"not stop the others; the result lists every stack, the stacks that failed stay ticked, and l opens the\n" +
@@ -91,11 +91,11 @@ func newTUICommand() *cobra.Command {
 			"stand in the result) and offers with data, which restores the backup\n" +
 			"that update made and loses everything written since, or version only, which keeps the data and may leave\n" +
 			"it to a version that does not understand it; without a backup of the run only version only is offered. y\n" +
-			"then runs qhost stack rollback through sudo, and the stack stays pinned until I unpins it.\n\n" +
-			"The stack folders are managed in Deployment > Stacks too: a adds a folder (with the steps of qhost source add; an\n" +
+			"then runs qhost stack rollback through sudo, and the stack stays pinned until Y unpins it.\n\n" +
+			"The stack folders are managed in Deployment > Stacks too: n adds a folder (with the steps of qhost source add; an\n" +
 			"empty host starts there), and on a folder row F fetches it, d releases it after a question and e shows,\n" +
 			"generates or stores its deploy key; a folder with no remote has no key to offer. The private key is\n" +
-			"never shown. On the row of a local folder O adds a remote: it asks for the SSH address, the host key and\n" +
+			"never shown. On the row of a local folder A adds a remote: it asks for the SSH address, the host key and\n" +
 			"the deploy key (without one, the key view opens), then compares the folder with the repository. A\n" +
 			"repository without a commit receives the history, an equal one is taken over, and for a different one\n" +
 			"the paths are listed and the state of the host is put on it as one commit after your answer. Secret-like\n" +
@@ -106,11 +106,11 @@ func newTUICommand() *cobra.Command {
 			"shows the exact sudo qhost source add or source remote with the confirmed fingerprint. That command\n" +
 			"changes nothing and says so when the folder or its remote changed since it was shown.\n\n" +
 			"Host lists the local users and groups of the host, read from its account files, so it works without the\n" +
-			"deploy service; Users, Groups, Folders, Proposals, Changes, Log, Updates, Control stations and Services are its sub-tabs. On Users, a creates a user with an initial\n" +
+			"deploy service; Users, Groups, Folders, Proposals, Changes, Log, Updates, Control stations and Services are its sub-tabs. On Users, n creates a user with an initial\n" +
 			"password that must be changed at the first login, e or enter offers the changes of the marked user\n" +
-			"(administrator, Docker, groups, password, SSH keys, lock and unlock) and x deletes it, keeping its home\n" +
-			"unless deleting it is chosen. On Groups, a creates a group, e or enter adds and removes members of the\n" +
-			"marked group, several at once, n renames it and x deletes it. On Folders, enter chooses a folder and e\n" +
+			"(administrator, Docker, groups, password, SSH keys, lock and unlock) and d deletes it, keeping its home\n" +
+			"unless deleting it is chosen. On Groups, n creates a group, e or enter adds and removes members of the\n" +
+			"marked group, several at once, r renames it and d deletes it. On Folders, enter chooses a folder and e\n" +
 			"changes its owner, group and what the owner, the group and everyone else may (nothing, read, or read and\n" +
 			"write), optionally for everything below it, which names the number of entries first. Every change shows a\n" +
 			"sentence and the exact commands; y hands the terminal to sudo qhost host apply, which asks for the password\n" +
@@ -122,7 +122,7 @@ func newTUICommand() *cobra.Command {
 			"change asks to undo it with the sentence and the exact commands, and y runs sudo qhost host undo; a change\n" +
 			"that cannot be undone says why instead. Proposals lists the proposals of administrators for the host, shows\n" +
 			"the sentence, the exact commands and a proposed key, marks Docker rights and changes of root, system\n" +
-			"accounts, groups and paths in red, and A approves through sudo qhost host apply --proposal, N rejects.\n" +
+			"accounts, groups and paths in red, and y approves through sudo qhost host apply --proposal, x rejects.\n" +
 			"Log shows the action log of the host service with the result of\n" +
 			"the check of its chain of hashes; it is read when the page opens for the first time, after a change and on R.\n\n" +
 			"Monitoring > Logs shows the system log of the host: a summary of the errors and warnings per service with\n" +
@@ -143,7 +143,7 @@ func newTUICommand() *cobra.Command {
 			"counts as set up. The interface always starts. A deploy service that does not exist, is set up but not\n" +
 			"running, or refuses the channel is no failure: the Deployment pages say\n" +
 			"which of the three it is, and Host and Platform stay usable. With y after a question the interface can set it up\n" +
-			"(G; without sudo through sudo qhost deploy-service setup). For a service that is set up and does not answer, G opens the findings of the doctor on the deploy service instead.\n" +
+			"(O; without sudo through sudo qhost deploy-service setup). For a service that is set up and does not answer, O opens the findings of the doctor on the deploy service instead.\n" +
 			"The command :doctor opens the findings of every check of qhost doctor on every page; the key in its footer repairs the marked finding after a question with its plan, through sudo qhost doctor --fix without root, and R checks again. The service log in Host names why the service does not answer.\n" +
 			"Missing rights, such as no access to the channel, still end before the interface draws. Device-local preferences are read from ~/.qatlas/qhost/tui.yaml; a missing file means\n" +
 			"the defaults. Change them in Platform > General (theme, start area, language, icons and mouse)\n" +

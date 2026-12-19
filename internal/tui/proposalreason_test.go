@@ -24,7 +24,7 @@ func TestReasonOpensTheViewAndTheQuestion(t *testing.T) {
 	if view := m.render(); !strings.Contains(view, "why proposed: The demo stacks live in this folder") {
 		t.Fatalf("the view lacks the reason:\n%s", view)
 	}
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "Why proposed: “The demo stacks live in this folder")
 	if got := m.askedWithReason("", "Q?"); got != "Q?" {
 		t.Fatalf("question without reason = %q", got)

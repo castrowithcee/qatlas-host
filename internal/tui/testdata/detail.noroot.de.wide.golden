@@ -43,5 +43,5 @@
 │   20261030T140200Z-0000000c                                                                                          │
 │ fehlgeschlagen  10-29 02:00  poll  850ms                                                                             │
 │   20261029T020000Z-00000010                                                                                          │
-[ o Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
+[ l Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
 [ e Update-Regeln ] [ b Backup ] [ p Compose ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                 

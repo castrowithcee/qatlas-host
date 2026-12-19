@@ -145,8 +145,8 @@ func TestGoldenLogSaved(t *testing.T) {
 		keys  []string
 	}{
 		"run":       {demoBackend, []string{"go:runs", "down", "enter", "A"}},
-		"container": {clogBackend, []string{"go:containers", "down", "down", "down", "down", "down", "o", "A"}},
-		"service":   {svcBackend, []string{"go:runs", "v", "A"}},
+		"container": {clogBackend, []string{"go:containers", "down", "down", "down", "down", "down", "l", "A"}},
+		"service":   {svcBackend, []string{"go:runs", "l", "A"}},
 	}
 	for kind, tt := range logs {
 		for name, lang := range goldenLangs {

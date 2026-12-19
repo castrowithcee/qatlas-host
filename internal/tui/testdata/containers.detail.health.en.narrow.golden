@@ -20,5 +20,5 @@
 │   line 2                                                                     │
 │   line 3                                                                     │
 │   line 4                                                                     │
-[ o log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ]                
+[ l log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ]                
 [ a stack detail ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]  

@@ -107,9 +107,9 @@ func (m *Model) showHostKeys(host string) func(sudoRun) tea.Cmd {
 			lines = append(lines, kittui.DialogLine{Text: t.Lookup(textCtlKeysShownNone), Style: kittui.StyleHint})
 		}
 		lines = append(lines, kittui.DialogLine{}, kittui.DialogLine{Text: t.Lookup(textCtlKeysShownNote), Style: kittui.StyleHint})
-		dialog, err := newDialog(kittui.DialogSpec{Title: textTitleCtlKeysShown, Question: t.Lookup(textCtlKeysShownFor, kittui.Escape(host)), Notice: true,
+		dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleCtlKeysShown, Question: t.Lookup(textCtlKeysShownFor, kittui.Escape(host)), Notice: true,
 			Details: lines, Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
-			Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), t)
+			Keys: kittui.DialogKeys{Enter: actEnter}})
 		if err != nil {
 			m.failure = t.Lookup(kittui.TextError, err.Error())
 			return nil

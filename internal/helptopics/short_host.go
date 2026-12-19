@@ -54,7 +54,7 @@ const hostTUIShort = `Host in the terminal interface shows the users and groups 
 - Every change shows a sentence, the exact commands and y or n; y hands the terminal to sudo qhost host apply, which asks for the password itself.
 - Passwords and SSH keys are typed into a hidden field and reach the command on standard input only.
 - Changes shows the latest 50 changes and undoes one; Log shows the latest 200 entries of the action log with the result of qhost audit verify.
-- Proposals lists proposals of administrators; A approves and N rejects after a question.
+- Proposals lists proposals of administrators; y approves and x rejects after a question.
 
 Example:
 - sudo qhost tui
@@ -75,7 +75,7 @@ The complete text is in the manual: man qhost.`
 
 const deploySetupShort = `qhost runs as two services: the host service as the system user qhost without access to the container engine, and the deploy service, which rolls out the stacks as root confined by a systemd sandbox.
 
-- The installer sets up the host service with its root helper, not the deploy service; sudo qhost deploy-service setup [--confirm] [--yes] sets up the deploy service and shows what it does first. The terminal interface offers it with G.
+- The installer sets up the host service with its root helper, not the deploy service; sudo qhost deploy-service setup [--confirm] [--yes] sets up the deploy service and shows what it does first. The terminal interface offers it with O.
 - Until then, commands that need the deploy service end with exit code 3 and qhost status shows it as not set up.
 - Each rootless Docker engine gets its own instance: qhost deploy-service setup --rootless <user>.
 - sudo qhost uninstall [--purge] removes both services after showing what it does.

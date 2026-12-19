@@ -84,7 +84,7 @@ func TestFinalQuestionsShowTheirConsequenceInWarnColour(t *testing.T) {
 		words := strings.Fields(m.text.Lookup(what))
 		return styleBefore(t, m.render(), strings.Join(words[:min(len(words), 2)], " "))
 	}
-	plain := colored([][]string{toNotify, {"s"}}, textWhatNotifyTest)
+	plain := colored([][]string{toNotify, {"t"}}, textWhatNotifyTest)
 	cases := []struct {
 		name string
 		keys [][]string

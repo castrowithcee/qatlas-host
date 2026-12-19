@@ -84,12 +84,12 @@ func TestSettingsActionsShowAndRunItsActionsInTheFooter(t *testing.T) {
 	send(m, toNotify...)
 	m.mouseOn = true
 	screen := m.render()
-	for _, want := range []string{"[ n add ]", "[ e edit ]", "[ s send test ]", "[ d remove ]"} {
+	for _, want := range []string{"[ n add ]", "[ e edit ]", "[ t send test ]", "[ d remove ]"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the footer lacks %q\n%s", want, screen)
 		}
 	}
-	clickOn(t, m, "[ s send test ]")
+	clickOn(t, m, "[ t send test ]")
 	if m.modal == nil {
 		t.Fatalf("a click on test did not ask what the key asks\n%s", m.render())
 	}

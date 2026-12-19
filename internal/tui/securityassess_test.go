@@ -113,7 +113,7 @@ func TestAssessFixAsksWithTheExactCommandAndReadsAgain(t *testing.T) {
 
 func TestAssessAcceptNeedsAReasonAndAsksWithTheCommand(t *testing.T) {
 	m, f, _ := assessModel(t, i18n.English, 0, asRootJSON, asRootJSON)
-	send(m, seq(keys("a"), keys("f2"))...)
+	send(m, seq(keys("y"), keys("f2"))...)
 	if s := flat(m.render()); m.modal != nil || !strings.Contains(s, "a reason is required") {
 		t.Fatalf("an empty reason was not refused at the field:\n%s", s)
 	}

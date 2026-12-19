@@ -43,5 +43,5 @@
 ╭─ Backups ────────────────────────────────────────────╮
 │ No backups.                                          │
 ╰──────────────────────────────────────────────────────╯
-[ o log ] [ s clear settings ] [ G check registries ]   
+[ l log ] [ s clear settings ] [ G check registries ]   
 [ R reload ] [ q quit ] [ ? help ] [ k actions ]        
