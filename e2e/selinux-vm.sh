@@ -5,7 +5,7 @@
 # bound folder from a container that SELinux confines, updates both services with the self-update to a second signed test release, checks
 # the SELinux rules and labels of the key folder of the control stations and of the stack folder, the SELinux findings
 # of 'qhost doctor' and a login of a control station over SSH, moves SSH to another port and back, restores the data of a
-# stack from its local backup by hand and in the rollback of a failed run, moves a stack with a folder, a volume and a
+# stack from its local backup by hand and in the rollback of a failed run and from an archive file without labels, moves a stack with a folder, a volume and a
 # database through an encrypted archive into a folder of its own and into the source it came from, sets up the firewall for containers under
 # firewalld and requires its table loaded after a restart, installs fail2ban from EPEL with its recipe and requires a ban in its own
 # nftables table, installs CrowdSec with its recipe and requires a decision in the nftables table of its bouncer, also
@@ -482,6 +482,27 @@ vault_data() {
 		sort | uniq | tr '\n' ' '
 }
 
+# check_archive brings the data of the running stack vault and a file of /etc back from a tar file, which carries no
+# labels: the container must read and write its folder and its volume again, and each file has the type of its place.
+check_archive() {
+	vault_keep=$(vm "docker volume inspect -f '{{.Mountpoint}}' vault_keep") || fail 'vault has no volume'
+	vm "echo archived >/etc/e2e-archived.conf && tar -C / -cf /root/vault.tar ${stacks#/}/vault/data ${vault_keep#/} etc/e2e-archived.conf" ||
+		fail 'cannot make the archive of vault'
+	archive_folder=$(label_type $stacks/vault/data/marker) archive_volume=$(label_type "$vault_keep/marker") archive_etc=$(label_type /etc/e2e-archived.conf)
+	vm "echo after | tee $stacks/vault/data/marker >'$vault_keep/marker'; rm /etc/e2e-archived.conf" || fail 'cannot change the data of vault'
+	out=$(vm 'qhost backup import-stack /root/vault.tar vault --confirm 2>&1') || fail "import-stack of vault failed: $out"
+	[ "$(vault_data)" = 'before good ' ] || fail "import-stack did not bring the data of vault back: $(vault_data)"
+	wait_vm 'vault to run on the data of the archive' 30 'docker ps --filter label=com.docker.compose.project=vault --filter health=healthy | grep -q vault'
+	out=$(vm 'docker exec $(docker ps -q --filter label=com.docker.compose.project=vault) sh -c "cat /data/marker /keep/marker && touch /data/log /keep/log" 2>&1') ||
+		fail "the container of vault cannot use the data of the archive: $out; labels: $(vm "ls -Z $stacks/vault/data '$vault_keep'")"
+	out=$(vm "qhost backup import /root/vault.tar /etc/e2e-archived.conf $stacks/vault/data/marker '$vault_keep/marker' --confirm 2>&1") || fail "backup import failed: $out"
+	for f in "$stacks/vault/data/marker $archive_folder" "$vault_keep/marker $archive_volume" "/etc/e2e-archived.conf $archive_etc"; do
+		[ "$(label_type "${f% *}")" = "${f##* }" ] || fail "${f% *} has the type $(label_type "${f% *}") after the import, want ${f##* }"
+	done
+	vm 'rm /root/vault.tar /etc/e2e-archived.conf' || fail 'cannot remove the archive of vault'
+	log "an archive file brings a stack and single files back with the types $archive_folder, $archive_volume and $archive_etc of their places"
+}
+
 # check_restore adds the stack vault, which keeps data in a bound folder and in a volume, and requires that a restore of
 # its local backup and the rollback of a failed run bring both back. At each start its container appends to a file in both
 # places, so it must be able to read and write what the restore made.
@@ -529,6 +550,7 @@ EOF
 	[ "$(vault_data)" = 'before good ' ] || fail "the restore did not bring the data of vault back: $(vault_data)"
 	wait_vm 'vault to run on the restored data' 30 'docker ps --filter label=com.docker.compose.project=vault --filter health=healthy | grep -q vault'
 	log 'stack backup restore brings the folder and the volume of a stack back'
+	check_archive
 
 	[ "$(vault_runs rolled-back)" = 0 ] || fail "vault was rolled back before its failure: $(vm 'qhost stack runs vault 2>&1')"
 	vm "echo VAULT_STATE=bad >$stacks/vault/.env" || fail 'cannot break vault'

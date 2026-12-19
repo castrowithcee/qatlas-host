@@ -106,7 +106,7 @@ func (p stackParts) copied() string {
 	if p.rootless() {
 		return ""
 	}
-	return " (cp -a)"
+	return " (cp -a, under SELinux with the label of the folder)"
 }
 
 // ownersSentence says what happens to the owners of a stack of a rootless engine.

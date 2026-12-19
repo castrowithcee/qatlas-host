@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/exec"
 	"path"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -28,8 +29,9 @@ const (
 	exportUIDMark    = "uid="
 	// exportUIDPreview stands for the user behind sudo where the plan is only shown.
 	exportUIDPreview = exportUIDMark + "SUDO_UID"
-	// The ways the archive comes out of the tool: as it is, or made from the tar stream of a tool that has no zip.
+	// The ways the archive comes out of the tool: as it is, or made from its tar stream.
 	exportNative    = "native"
+	exportTarToTar  = "tar-to-tar"
 	exportTarToZip  = "tar-to-zip"
 	exportTimeout   = stackDataTimeout
 	exportErrorTail = 2048
@@ -83,8 +85,12 @@ func planBackupExport(args []string, _ []byte) (Plan, error) {
 		return Plan{}, err
 	}
 	way := exportNative
-	if !t.NativeArchive(format) {
+	switch {
+	case t.NativeArchive():
+	case format == backuptarget.FormatZip:
 		way = exportTarToZip
+	default:
+		way = exportTarToTar
 	}
 	produce := backuptarget.UnitArgv(name, t, "export", func(r backuptarget.Repo) []string { return r.Export(snapshot, where, format) })
 	commands := func(uid string) []Command {
@@ -112,9 +118,12 @@ func exportSentence(name string, t backuptarget.Target, snapshot, where, file, f
 		what = where + " of the snapshot " + snapshot
 	}
 	how := fmt.Sprintf("The %s opens the repository with the key and writes the %s archive", t.Program(), format)
-	if way == exportTarToZip {
+	switch way {
+	case exportTarToTar:
+		how += ", from which qhost leaves out devices and pipes"
+	case exportTarToZip:
 		how = fmt.Sprintf("The %s has no zip format, so it writes a tar stream, which qhost turns into a zip archive as it comes (a hard link becomes a symbolic link, "+
-			"and zip keeps no owners)", t.Program())
+			"zip keeps no owners, and devices and pipes are left out)", t.Program())
 	}
 	return fmt.Sprintf("Export %s of the backup target %s at %s into the new file %s. %s: qhost writes it into a hidden temporary file next to it, "+
 		"with the mode 0600 and the user that ran sudo as its owner, and only when it is complete is it put under its name, so an interrupted run leaves no half file there. "+
@@ -140,7 +149,7 @@ func checkExportFile(file string) error {
 // arguments are the owner (uid=<n>), the way the archive comes out of the tool, the file and the command.
 func runBackupExportStep(c Command) error {
 	bad := fmt.Errorf("built-in step %s has the wrong arguments", c.Argv[0])
-	if len(c.Argv) < 5 || !strings.HasPrefix(c.Argv[1], exportUIDMark) || (c.Argv[2] != exportNative && c.Argv[2] != exportTarToZip) {
+	if len(c.Argv) < 5 || !strings.HasPrefix(c.Argv[1], exportUIDMark) || !slices.Contains([]string{exportNative, exportTarToTar, exportTarToZip}, c.Argv[2]) {
 		return bad
 	}
 	uid, err := strconv.Atoi(strings.TrimPrefix(c.Argv[1], exportUIDMark))
@@ -154,17 +163,20 @@ func runBackupExportStep(c Command) error {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), exportTimeout)
 	defer cancel()
-	return backuptarget.WriteExport(file, uid, func(w io.Writer) error { return runExportTool(ctx, produce, c.Argv[2] == exportTarToZip, w) },
+	return backuptarget.WriteExport(file, uid, func(w io.Writer) error { return runExportTool(ctx, produce, exportConvert[c.Argv[2]], w) },
 		func(name string) error { return backuptarget.CheckFormat(name, format) })
 }
 
-func runExportTool(ctx context.Context, produce Command, toZip bool, w io.Writer) error {
+// exportConvert are the ways that make the archive from the tar stream of the tool.
+var exportConvert = map[string]func(io.Writer, io.Reader) error{exportTarToTar: backuptarget.CopyTar, exportTarToZip: backuptarget.TarToZip}
+
+func runExportTool(ctx context.Context, produce Command, convert func(io.Writer, io.Reader) error, w io.Writer) error {
 	cmd := systemCommand(ctx, produce)
 	var stderr tailBuffer
 	cmd.Stderr = &stderr
 	var err error
-	if toZip {
-		err = pipeToZip(cmd, w)
+	if convert != nil {
+		err = pipeThrough(cmd, convert, w)
 	} else {
 		cmd.Stdout = w
 		err = cmd.Run()
@@ -175,9 +187,9 @@ func runExportTool(ctx context.Context, produce Command, toZip bool, w io.Writer
 	return nil
 }
 
-// pipeToZip turns the tar stream the command prints into a zip archive in w. The rest of the stream, the padding after
+// pipeThrough makes the archive in w from the tar stream the command prints. The rest of the stream, the padding after
 // the last entry, is read too, so that the command ends well.
-func pipeToZip(cmd *exec.Cmd, w io.Writer) error {
+func pipeThrough(cmd *exec.Cmd, convert func(io.Writer, io.Reader) error, w io.Writer) error {
 	out, err := cmd.StdoutPipe()
 	if err != nil {
 		return err
@@ -185,7 +197,7 @@ func pipeToZip(cmd *exec.Cmd, w io.Writer) error {
 	if err := cmd.Start(); err != nil {
 		return err
 	}
-	convErr := backuptarget.TarToZip(w, out)
+	convErr := convert(w, out)
 	_, _ = io.Copy(io.Discard, out)
 	return errors.Join(convErr, cmd.Wait())
 }
