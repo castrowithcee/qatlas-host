@@ -234,7 +234,7 @@ acc_first_setup() {
 	step 'Deployment > Notifications: a webhook channel is added and its test message is sent'
 	own_channels
 	tui_area deployment/notify
-	tui_wait 's send test' 10
+	tui_wait_action 's send test' 10
 	tui_send n
 	tui_wait 'Add a notification channel' 10
 	tui_type acceptance-hook

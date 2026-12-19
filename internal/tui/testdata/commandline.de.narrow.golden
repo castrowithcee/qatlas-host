@@ -2,13 +2,13 @@
   ║ : Befehl suchen oder ausführen…                  ║rm
  (║                                                  ║  
 ──║ > go übersicht    Den Bereich Übersicht öffnen   ║──
-  ║   go host         Den Bereich Host öffnen        ║ ]
-  ║   go sicherheit   Den Bereich Sicherheit öffnen  ║E 
-  ║   go backups      Den Bereich Backups öffnen     ║──
-> ║   go überwachung  Den Bereich Überwachung öffn…  ║u…
+  ║   go host         Den Bereich Host öffnen        ║E 
+  ║   go sicherheit   Den Bereich Sicherheit öffnen  ║──
+> ║   go backups      Den Bereich Backups öffnen     ║u…
+  ║   go überwachung  Den Bereich Überwachung öffn…  ║  
   ║   go software     Den Bereich Software öffnen    ║  
-  ║   go netzwerk     Den Bereich Netzwerk öffnen    ║  
-  ║ 1-7 von 138                                      ║er
-  ║                                                  ║  
-  ║ enter Öffnen oder bestätigen  esc Zurück         ║u…
-en╚══════════════════════════════════════════════════╝  
+  ║   go netzwerk     Den Bereich Netzwerk öffnen    ║er
+  ║ 1-7 von 138                                      ║  
+  ║                                                  ║u…
+[ ║ enter Öffnen oder bestätigen  esc Zurück         ║] 
+[ ╚══════════════════════════════════════════════════╝  

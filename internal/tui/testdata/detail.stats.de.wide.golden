@@ -3,7 +3,6 @@
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
 │     - faster start                                                                                                   │
 │     - fixes the upload limit                                                                                         │
 │   1.4.3  2026-10-20                                                                                                  │
@@ -47,4 +46,5 @@
 │   Prozesse  Spitze 30, meist höchstens 22, Limit 100, 30 % genutzt                                                   │
 │                                                                                                                      │
 │ demo-stack-db-1                                                                                                      │
-W Zeitraum  e Update-Regeln  b Backup  p Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen       
+[ o Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ] [ W Zeitraum ]
+[ e Update-Regeln ] [ b Backup ] [ p Compose ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                 

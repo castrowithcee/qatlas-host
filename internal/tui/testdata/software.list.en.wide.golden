@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Platform     
   (Recipes)  Routes                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                           [ I install ]
   RECIPE       STATE      VERSION  DESCRIPTION                                                                          
   ────────────────────────────────────────────────────────────────────────────────────                                  
   Demo editor  present    3.1-2    An invented tool for the tests.                                                      
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter details  m menu  R reload  q quit  ? help  k actions                                                    ↑/↓ choose
+                                                                                                                        
+[ I install ] [ enter details ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                   ↑/↓ choose

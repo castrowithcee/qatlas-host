@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
    Stacks   Runs  (Containers)  Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                       [ n adopt ] [ s start ] [ o log ]
   legacy-blog-db-1                                                                                                      
                                                                                                                         
   group                       foreign project legacy-blog                                                               
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc back  S stop  ctrl+r restart  m menu  R reload  q quit  ? help  k actions                                 ↑/↓ scroll
+[ o log ] [ s start ] [ n adopt ] [ esc back ] [ S stop ] [ ctrl+r restart ] [ m menu ] [ R reload ] [ q quit ]         
+[ ? help ] [ k actions ]                                                                                      ↑/↓ scroll

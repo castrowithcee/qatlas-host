@@ -9,37 +9,9 @@ import (
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 )
 
-// navigationTexts are the navigation forms the interface offers, in the order the field shows them.
-var navigationTexts = []struct {
-	id    string
-	label kittui.TextID
-}{
-	{uiprefs.NavigationTabs, textNavTabs},
-	{uiprefs.NavigationPathLine, textNavPathLine},
-	{uiprefs.NavigationPathHeader, textNavPathHeader},
-	{uiprefs.NavigationHeaderChoice, textNavHeaderChoice},
-}
-
-// navigations lists the form names for the preferences schema.
+// navigations are the navigation forms the interface offers, in the order the field shows them.
 func navigations() []string {
-	var out []string
-	for _, n := range navigationTexts {
-		out = append(out, n.id)
-	}
-	return out
-}
-
-// navigationField is the Navigation choice of the General page; an empty value shows the default form.
-func navigationField(value string) kittui.FormField {
-	if value == "" {
-		value = uiprefs.NavigationTabs
-	}
-	var choices []kittui.Choice
-	for _, n := range navigationTexts {
-		choices = append(choices, choice(n.id, n.label))
-	}
-	return kittui.FormField{ID: "navigation", Kind: kittui.FieldChoice, Label: textFieldNavigation,
-		Hint: textHintNavigation, Choices: choices, Value: kittui.FormValue{Choice: kittui.ChoiceID(value)}}
+	return []string{uiprefs.NavigationTabs, uiprefs.NavigationPathLine, uiprefs.NavigationPathHeader, uiprefs.NavigationHeaderChoice}
 }
 
 // navForm maps the stored form name to the frame's form; an empty or unknown name is the tab line.

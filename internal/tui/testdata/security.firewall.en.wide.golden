@@ -3,7 +3,6 @@
 >  Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
    ▸Rules and ports   Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         [ n open port ]
 ╭─ Firewall ───────────────────────────────────────────────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                                                        │
 │ Who leads it: qhost can lead it                                                                                      │
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-m menu  R reload  q quit  ? help  k actions                                                                   ↑/↓ choose
+                                                                                                                        
+[ n open port ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                   ↑/↓ choose

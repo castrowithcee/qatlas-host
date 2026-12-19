@@ -188,23 +188,6 @@ func (m *Model) fsHints() []kittui.Hint {
 	return hints
 }
 
-func (m *Model) fsBarActions() []kittui.BarAction {
-	var out []kittui.BarAction
-	if l := m.fsKey(); l != "" {
-		out = append(out, barButton(actEnter, l))
-	}
-	if m.fsSkippable() {
-		out = append(out, barButton(actSkip, textKeySkip))
-	}
-	if m.fsFileKey() {
-		out = append(out, barButton(actFsFile, textKeyFsFile))
-	}
-	if m.fsProfileKey() {
-		out = append(out, barButton(actFsProfile, textKeyFsProfile))
-	}
-	return out
-}
-
 // fsAction is a key on the page: enter runs the next step where this session has one, s leaves an optional one, p
 // asks for a setup file, P for a shipped profile.
 func (m *Model) fsAction(id kittui.ActionID) func() tea.Cmd {

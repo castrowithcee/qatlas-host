@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   ‹+3 Vorschläge |(Zugangsdaten)Wartungsfenster +3›     
 ────────────────────────────────────────────────────────
-                                           [ I Instanz ]
   Es gibt mehrere Deploy-Dienste, und keiner ist der    
   Standard. I wählt die Instanz, deren Einstellungen    
   diese Seite zeigt.                                    
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Aktionen 
+[ I Instanz ] [ n hinzufügen ] [ esc Zurück ]           
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

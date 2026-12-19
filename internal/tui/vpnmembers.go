@@ -96,7 +96,7 @@ func (m *Model) vpnHubHints() []kittui.Hint {
 		h = append(h, kittui.Hint{Action: actCopy, Label: textKeyVPNCopyInvite, Priority: 3})
 	}
 	h = append(h, kittui.Hint{Action: actVPNMove, Label: textKeyVPNMove, Priority: 4}, kittui.Hint{Action: actVPNDNS, Label: textKeyVPNDNS, Priority: 4})
-	return append(h, kittui.Hint{Action: actRemove, Label: textKeyVPNRemove, Priority: 4})
+	return append(h, kittui.Hint{Action: actRemove, Label: textKeyVPNRemove, Priority: 4, Button: kittui.ButtonDanger})
 }
 
 // vpnMembersPanel lists the members with their last contact and the invitations with the text to copy.

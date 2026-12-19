@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                              [ K check all ] [ G check registries ] [ p pause ] [ N changes ] [ u update ] [ a deploy ]
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   local                                               poll failed: the working copy ha…
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter details  / search  space tick  + commit  n add  Q import  m menu  R reload  q quit  ? help  k actions          1/6
+[ a deploy ] [ u update ] [ N changes ] [ p pause ] [ G check registries ] [ K check all ] [ enter details ]            
+[ / search ] [ space tick ] [ + commit ] [ n add ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]          

@@ -203,14 +203,14 @@ func (m *Model) backupTargetsFooter(common, nav []kittui.Hint) []kittui.Hint {
 	return append(append(own, common...), nav...)
 }
 
-func (m *Model) backupTargetsBarActions() []kittui.BarAction {
-	out := []kittui.BarAction{barButton(actAdd, textKeyBkAdd)}
+func (m *Model) backupTargetsButtons() []kittui.Hint {
+	out := []kittui.Hint{pageButton(actAdd, textKeyBkAdd)}
 	if m.keptKeysOpen() {
-		out = append(out, barButton(actBackupKeepKeys, textKeyBkKeepKeys))
+		out = append(out, pageButton(actBackupKeepKeys, textKeyBkKeepKeys))
 	}
 	if _, _, ok := m.selectedBackupTarget(); ok {
-		out = append(out, barButton(actBackupCheck, textKeyBkCheck), barButton(actBackupSnapshots, textKeyBkSnapshots), barButton(actBackupShowKey, textKeyBkShowKey),
-			kittui.BarAction{Action: actRemove, Label: textKeyRemove, Kind: kittui.ButtonDanger})
+		out = append(out, pageButton(actBackupCheck, textKeyBkCheck), pageButton(actBackupSnapshots, textKeyBkSnapshots), pageButton(actBackupShowKey, textKeyBkShowKey),
+			dangerButton(actRemove, textKeyRemove))
 	}
 	return out
 }

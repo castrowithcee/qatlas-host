@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Stack-Ordner                                                            p-0005
                                                                                 
   Begründung: The demo stacks live in this folder and should be deployed from   
@@ -21,4 +20,5 @@
     Die Wirkung dieses Vorschlags wird bei der Freigabe berechnet. Dafür fragt  
     sudo nach deinem Passwort, und bis zu deiner Bestätigung ändert sich nichts.
                                                                                 
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     ↑/↓ Scrollen
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                            ↑/↓ Scrollen

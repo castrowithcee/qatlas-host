@@ -2,23 +2,23 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                         [ S stop ] [ ctrl+r restart ] [ o Log ]
       NAME               ZUSTAND   IMAGE                     LAUFZEIT  NEUSTARTS
-      ──╔═ restart ════════════════════════════════════════════════════╗────────
-  ▾ ■ ei║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
+      ──────────────────────────────────────────────────────────────────────────
+  ▾ ■ ei╔═ restart ════════════════════════════════════════════════════╗        
+      de║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
       de║   (restart)?                                                 ║        
-      de║                                                              ║        
-  ▾ ■ ei║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
->     ex║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
-  ▾ ■ fr║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
+  ▾ ■ ei║                                                              ║        
+>     ex║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
+  ▾ ■ fr║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
+      le║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
       le║ nicht erreichbar.                                            ║        
-      le║ Zustand: ok (running)                                        ║        
-  ▾ ■ fr║ $ sudo qhost container restart --yes --output json --        ║ (1)    
-      wi║   feedfacecafe                                               ║4       
+  ▾ ■ fr║ Zustand: ok (running)                                        ║ (1)    
+      wi║ $ sudo qhost container restart --yes --output json --        ║4       
+        ║   feedfacecafe                                               ║        
         ║                                                              ║        
         ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
         ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
-? Hilfe  k Aktionen                                                          3/6
+[ ? Hilfe ] [ k Aktionen ]                                                   3/6

@@ -3,7 +3,6 @@
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
 │   1.4.2 -> 1.5.0  Update verfügbar                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -13,4 +12,5 @@
 │ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
 │   Quelle example/app                                                                                                 │
 │   1.5.0  Spring release  2026-10-29                                                                                  │
-e Update-Regeln  b Backup  p Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                   
+[ o Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
+[ e Update-Regeln ] [ b Backup ] [ p Compose ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                 

@@ -95,8 +95,8 @@ func TestDetailDropsAnswersOfAStackThatWasLeft(t *testing.T) {
 }
 
 func TestDetailScrollsAndKeepsItsPlace(t *testing.T) {
-	// The key line of the detail needs this width to leave the counter room at its end.
-	m := newTestModel(t, i18n.English, demoBackend(), footerWidth, 14)
+	// This width and height leave the counter room at the end of the second footer line.
+	m := newTestModel(t, i18n.English, demoBackend(), footerWidth, 16)
 	send(m, "enter")
 	first := m.render()
 	if !strings.Contains(first, "demo-stack") || !strings.Contains(first, fmt.Sprintf("/%d", m.detail.total)) {
@@ -479,7 +479,7 @@ func TestNarrowAndWideLayoutsKeepTheirWidth(t *testing.T) {
 }
 
 func TestDetailSectionsStandInClosedPanelsAndTheCounterFollowsTheScroll(t *testing.T) {
-	const width, rows = footerWidth, 14 // see TestDetailScrollsAndKeepsItsPlace
+	const width, rows = footerWidth, 16 // see TestDetailScrollsAndKeepsItsPlace
 	tall := newTestModel(t, i18n.English, demoBackend(), width, 120)
 	send(tall, "enter")
 	tall.render()

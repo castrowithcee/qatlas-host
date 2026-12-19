@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
    Stacks  (Läufe)  Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                     [ A Log speichern ]
   demo-stack                                                                      erfolgreich  20261030T140200Z-0000000c
   step deploy                                                                                                           
   info pull example/app:1.4.2                                                                                           
@@ -11,4 +10,5 @@
   info all services healthy                                                                                             
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 5-9 von 9
 Log gespeichert unter /home/demo/qhost/qhost-run-20261030T140200Z-0000000c-20261030-180000.log                          
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  R Neu laden  q Beenden  ? Hilfe  k Aktionen       
+[ A Log speichern ] [ / Suchen ] [ L mitlaufen ] [ T Zeitraum ] [ w Zeilen umbrechen ] [ t Zeitstempel ] [ m Menü ]     
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                    ↑/↓ Scrollen

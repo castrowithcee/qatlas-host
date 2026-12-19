@@ -6,28 +6,28 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// containerBarActions are the actions of the Containers list and detail that the marked or open container
+// containerButtons are the actions of the Containers list and detail that the marked or open container
 // allows now, in the order of their weight. A group row has none but taking over a foreign project.
-func (m *Model) containerBarActions() []kittui.BarAction {
+func (m *Model) containerButtons() []kittui.Hint {
 	if m.admShown() {
-		return m.multiBarActions()
+		return m.multiButtons()
 	}
-	var bar []kittui.BarAction
+	var out []kittui.Hint
 	if state, ok := m.containerState(); ok {
-		bar = append(bar, kittui.BarAction{Action: actContainerLogs, Label: textKeyLog})
+		out = append(out, kittui.Hint{Action: actContainerLogs, Label: textKeyLog})
 		if state == control.ContainerStopped {
-			bar = append(bar, kittui.BarAction{Action: actStackStart, Label: textKeyStart})
+			out = append(out, kittui.Hint{Action: actStackStart, Label: textKeyStart})
 		} else {
-			bar = append(bar, kittui.BarAction{Action: actStackRestart, Label: textKeyRestart}, kittui.BarAction{Action: actStackStop, Label: textKeyStop})
+			out = append(out, kittui.Hint{Action: actStackRestart, Label: textKeyRestart}, kittui.Hint{Action: actStackStop, Label: textKeyStop})
 		}
 	} else if m.ctv.open {
 		// The detail is not read yet: the log needs no state.
-		bar = append(bar, kittui.BarAction{Action: actContainerLogs, Label: textKeyLog})
+		out = append(out, kittui.Hint{Action: actContainerLogs, Label: textKeyLog})
 	}
 	if len(m.adoptHints()) > 0 {
-		bar = append(bar, kittui.BarAction{Action: actAdd, Label: textKeyAdopt})
+		out = append(out, kittui.Hint{Action: actAdd, Label: textKeyAdopt})
 	}
-	return bar
+	return out
 }
 
 // containerState is the state of the open container, or of the one the list marks; ok is false on a group row

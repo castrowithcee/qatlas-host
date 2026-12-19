@@ -313,14 +313,6 @@ func (m *Model) netShowHints() []kittui.Hint {
 	return append(hints, kittui.Hint{Action: actEdit, Label: label, Priority: 3})
 }
 
-func (m *Model) netShowBarActions() []kittui.BarAction {
-	var out []kittui.BarAction
-	for _, h := range m.netShowHints() {
-		out = append(out, barButton(h.Action, h.Label))
-	}
-	return out
-}
-
 // netShowAction runs a key of the tab; handled is false for a key it has no action for.
 func (m *Model) netShowAction(id kittui.ActionID) (tea.Cmd, bool) {
 	if !m.ts.nw.loaded {
@@ -405,11 +397,11 @@ var netDeviationText = map[netshow.Kind]kittui.TextID{
 	netshow.DevCertNone: textNSOvNoCert,
 }
 
-func (m *Model) networkBarActions() []kittui.BarAction {
+func (m *Model) networkButtons() []kittui.Hint {
 	if m.ts.nw.page == netAddresses {
-		return m.netShowBarActions()
+		return m.netShowHints()
 	}
-	return m.vpnBarActions()
+	return m.vpnHints()
 }
 
 func (m *Model) networkFooter(common, nav []kittui.Hint) []kittui.Hint {

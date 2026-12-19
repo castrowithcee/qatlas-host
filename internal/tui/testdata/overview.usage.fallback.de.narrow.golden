@@ -8,7 +8,7 @@
   Swap             1.0 GiB / 2.0 GiB  50 %              
   /srv/example     95.0 GiB / 100.0 GiB  95 %           
   Alle 30 s gelesen: Der Host-Dienst hat keinen Live-Str
-  Deployment ───────────────────────────────────────────
-  Hinweise                                              
-> photo-album  Rollback                                 
-enter öffnen  esc Zurück  q Beenden  ? Hilfe  k Aktionen
+                                                        
+                                                        
+[ enter öffnen ] [ esc Zurück ] [ m Menü ]              
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

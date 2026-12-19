@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
-             [ r Umbenennen ] [ n Neu ] [ e bearbeiten ]
   /srv/stacks-example                                   
   NAME         GRÖßE  GEÄNDERT          RECHTE          
   ───────────────────────────────────────────────       
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-c Kopieren  d Löschen  ? Hilfe  k Aktionen              
+[ e bearbeiten ] [ n Neu ] [ r Umbenennen ]             
+[ c Kopieren ] [ d Löschen ] [ ? Hilfe ] [ k Aktionen ] 

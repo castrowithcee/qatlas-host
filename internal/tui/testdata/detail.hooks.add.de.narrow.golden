@@ -3,7 +3,6 @@
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch, Webhook                         
@@ -27,17 +26,17 @@
 │     - faster start                                   │
 │     - fixes the upload limit                         │
 │   1.4.3  2026-10-20                                  │
+│     Fixes a crash on empty input.                    │
 │ ╔═ Webhook anlegen ════════════════════════════════╗ │
-│ ║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║ │
-╰─║                                                  ║─╯
-╭─║ Es entsteht eine geheime Adresse. Sie wird       ║─╮
+╰─║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║─╯
+╭─║                                                  ║─╮
+│ ║ Es entsteht eine geheime Adresse. Sie wird       ║ │
 │ ║ danach einmal gezeigt und ist nicht wieder       ║ │
-│ ║ lesbar.                                          ║ │
-╰─║                                                  ║─╯
-╭─║ [ ja, ausführen ]  [ enter abbrechen ]           ║─╮
-│ ║ y ja, ausführen  n/esc/enter abbrechen           ║ │
-╰─╚══════════════════════════════════════════════════╝─╯
-╭─ Freigaben ──────────────────────────────────────────╮
+╰─║ lesbar.                                          ║─╯
+╭─║                                                  ║─╮
+│ ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ │
+╰─║ y ja, ausführen  n/esc/enter abbrechen           ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
 │ Eine Freigabe gilt für den Benutzer und für jeden    │
 │ Agenten, der unter seinem Konto arbeitet.            │
 │ Keine Freigaben für diesen Stack. z gibt einem       │
@@ -61,4 +60,5 @@
 ╭─ Funktionen ─────────────────────────────────────────╮
 │ Deploy  geht                                         │
 │   Compose starts the stack from compose.yaml         │
-? Hilfe  k Aktionen                                57/73
+│ Update  geht, automatisch                            │
+[ ? Hilfe ] [ k Aktionen ]                         58/73

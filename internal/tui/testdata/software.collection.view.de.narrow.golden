@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung[Software]Netzwerk Deployment Plattform
   (Rezepte)  Routen                                                             
 ────────────────────────────────────────────────────────────────────────────────
-                                                              [ I installieren ]
 ╭─ Web-Host ───────────────────────────────────────────── teilweise vorhanden ─╮
 │ Docker, ein Reverse-Proxy nach Wahl (Traefik oder Caddy) und fail2ban in     │
 │ einem Zug, in dieser Reihenfolge. Vorhandene Werkzeuge werden übernommen,    │
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen    ↑/↓ Auswählen
+[ I installieren ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]      
+[ ? Hilfe ] [ k Aktionen ]                                         ↑/↓ Auswählen

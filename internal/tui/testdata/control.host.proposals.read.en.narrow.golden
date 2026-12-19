@@ -1,7 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
-                   [ s show keys ] [ o way ] [ g group ]
 │ Alerts                2                              │
 │ Last backup           2026-10-28 03:05:00 ok         │
 │ Open updates          7 (2 security), restart        │
@@ -41,4 +40,5 @@
 │ propose; then pair again under Host > Control        │
 │ stations.                                            │
 ╰──────────────────────────────────────────────────────╯
-esc back  m menu  R reload  q quit  ? help  k actions   
+[ g group ] [ o way ] [ s show keys ] [ esc back ]      
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]        

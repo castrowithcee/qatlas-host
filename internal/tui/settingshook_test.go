@@ -227,7 +227,7 @@ func TestWebhooksPageIsTheFormWithTheFocusOutside(t *testing.T) {
 	}
 }
 
-func TestWebhooksPageWithoutReceiverShowsTheEmptyFormAndSetsUpFromTheBar(t *testing.T) {
+func TestWebhooksPageWithoutReceiverShowsTheEmptyFormAndSetsUpFromTheFooter(t *testing.T) {
 	b := hookBackend(HookServiceInfo{})()
 	m := newTestModel(t, i18n.English, b, wideWidth, 30)
 	m.mouseOn = true

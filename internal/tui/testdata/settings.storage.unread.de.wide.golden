@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Plattform]                
    Allgemein   Zeitplan   Host-Kanäle  (Speicher)  Bereiche   Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         [ u aufräumen ]
   Deploy rootless:alice konnte nicht gelesen werden: keine Verbindung zum Dienst: not running. Seine Speicher werden    
   nicht gezeigt.                                                                                                        
   DIENST  NAME             GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                                                        
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                       ↑/↓ Auswählen  1/1
+                                                                                                                        
+[ u aufräumen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]    ↑/↓ Auswählen  1/1

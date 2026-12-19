@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   Stacks(Läufe)Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
-                                     [ A Log speichern ]
   demo-stack      erfolgreich  20261030T140200Z-0000000c
   info pull example/app:1.4.2                           
   info up -d finished                                   
@@ -11,4 +10,5 @@
 [ L an ]  [ / ]  [ T alle ]  [ w aus ]  Zeilen 6-9 von 9
 Log gespeichert unter /home/demo/qhost/qhost-run-       
 20261030T140200Z-0000000c-20261030-180000.log           
-/ Suchen  L mitlaufen  q Beenden  ? Hilfe  k Aktionen   
+[ A Log speichern ] [ / Suchen ] [ L mitlaufen ]        
+[ T Zeitraum ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 

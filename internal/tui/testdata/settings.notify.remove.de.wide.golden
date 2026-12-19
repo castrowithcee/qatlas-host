@@ -2,12 +2,12 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
    Stacks   Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster  (Benachrichtigungen)  Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                       [ F Host folgen ] [ d entfernen ] [ s Test senden ] [ e ändern ] [ n hinzufügen ]
   Diese Instanz sendet über ihre eigenen Kanäle unten, nicht über die des Hosts.                                        
   NAME      TYP      EREIGNISSE          BERICHT  ZIEL                                                                  
   ─────────────────────────────────────────────────────────────────────────────────────────                             
   ops-hook  webhook  failed,rolled-back           -                                                                     
-> ops-mail  smtp     alle   ╔═ Benachrichtigungen ═════════════════════════════════════════╗                            
+> ops-mail  smtp     alle                         mail.example.test:587 -> ops@example.test                             
+                            ╔═ Benachrichtigungen ═════════════════════════════════════════╗                            
                             ║ ⚠ Den Kanal ops-mail entfernen?                              ║                            
                             ║                                                              ║                            
                             ║ Der Kanal und seine gespeicherten Geheimnisse werden         ║                            
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? Hilfe  k Aktionen                                                                                                  2/2
+[ ? Hilfe ] [ k Aktionen ]                                                                                           2/2

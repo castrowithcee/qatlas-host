@@ -2,7 +2,6 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
-       [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
   Automa╔═ Host ändern ════════════════════════════════════════════════╗        
   Nicht ║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║ ist    
   nicht ║   mit Neustart, wenn ein Update ihn braucht?                 ║ung.    
@@ -16,9 +15,10 @@
   von al║ qhost schreibt drei eigene Dateien. Dateien des Systems,     ║erlangt 
   von: l║ etwa die Einstellungen des Pakets, bleiben unverändert:      ║        
         ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║        
-  PAKET ║ Zeilen 1-5 von 33                                            ║        
-  ──────║                                                              ║────    
-> libdem║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-  demo-t║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
-  demo-s╚══════════════════════════════════════════════════════════════╝eilt    
-? Hilfe  k Aktionen                                                          1/3
+  PAKET ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║        
+  ──────║ Zeilen 1-6 von 33                                            ║────    
+> libdem║                                                              ║        
+  demo-t║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+  demo-s║ y ja, mit sudo  n/esc/enter abbrechen                        ║eilt    
+        ╚══════════════════════════════════════════════════════════════╝        
+[ ? Hilfe ] [ k Aktionen ]                                                   1/3

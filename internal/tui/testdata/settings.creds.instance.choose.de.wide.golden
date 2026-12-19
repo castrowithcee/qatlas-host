@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
    Stacks   Läufe   Container   Vorschläge  | (Zugangsdaten)  Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                           [ I Instanz ]
   Es gibt mehrere Deploy-Dienste, und keiner ist der Standard. I wählt die Instanz, deren Einstellungen diese Seite     
   zeigt.                                                                                                                
                                                                                                                         
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-n hinzufügen  d entfernen  esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                 ↑/↓ Auswählen
+[ I Instanz ] [ n hinzufügen ] [ d entfernen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]      
+[ k Aktionen ]                                                                                             ↑/↓ Auswählen

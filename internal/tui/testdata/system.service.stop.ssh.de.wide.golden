@@ -2,7 +2,6 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen  (Dienste)                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                       [ D autostart aus ] [ ctrl+r restart ] [ S stop ]
   DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                                                     
   ───────────────────────────────────────────────────────────────────────────────────────────────────                   
   demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job                                           
@@ -10,6 +9,7 @@
   qhost-hook.service  läuft           ja               von qhost verwaltet, Webhook receiver of qhost                   
 > ssh.service         läuft           ja               OpenBSD Secure Shell server                                      
   demo-idle.service   gestoppt        nein             Demo idle service                                                
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? Hilfe  k Aktionen                                                                                                  4/5
+[ ? Hilfe ] [ k Aktionen ]                                                                                           4/5

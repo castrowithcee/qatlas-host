@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Plattform]                
    Allgemein   Zeitplan  (Host-Kanäle)  Speicher   Bereiche   Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                           [ $ Tresor ] [ n hinzufügen ]
     Tresor: offen. Er verschlüsselt die Zugangsdaten des Hosts und öffnet sich nach einem Neustart selbst.              
   Keine Benachrichtigungskanäle. n legt einen an.                                                                       
                                                                                                                         
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-e ändern  s Test senden  d entfernen  esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen      ↑/↓ Auswählen
+[ n hinzufügen ] [ $ Tresor ] [ e ändern ] [ s Test senden ] [ d entfernen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]  
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                   ↑/↓ Auswählen

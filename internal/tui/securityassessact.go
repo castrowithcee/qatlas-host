@@ -56,14 +56,6 @@ func (m *Model) assessHints() []kittui.Hint {
 	return append(out, kittui.Hint{Action: actAssessAccept, Label: textKeyAsAccept, Priority: 3})
 }
 
-func (m *Model) assessBarActions() []kittui.BarAction {
-	var out []kittui.BarAction
-	for _, h := range m.assessHints() {
-		out = append(out, barButton(h.Action, h.Label))
-	}
-	return out
-}
-
 // assessAction is the action of a key on the page; nil for a key that is none there or does not apply to the marked row.
 func (m *Model) assessAction(id kittui.ActionID) func() tea.Cmd {
 	if !slices.ContainsFunc(m.assessHints(), func(h kittui.Hint) bool { return h.Action == id }) {

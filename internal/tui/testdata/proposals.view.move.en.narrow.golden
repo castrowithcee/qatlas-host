@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ N reject ] [ A approve ]
   move into a source                                                      p-0015
                                                                                 
   from       ana (1001)                                                         
@@ -21,4 +20,5 @@
     gets the folder /srv/stacks/web.                                            
     While it moves it is stopped for a short time, then started again from the  
     new folder. If a step fails, everything is taken back.                      
-esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  18/20
+[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ ? help ] [ k actions ]                                       ↑/↓ scroll  18/20

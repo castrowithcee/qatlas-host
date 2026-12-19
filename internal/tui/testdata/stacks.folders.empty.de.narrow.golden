@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
-                   [ p pause ] [ u update ] [ a deploy ]
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/empty-example (0)   lokal               …
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-enter Details  / Suchen  ? Hilfe  k Aktionen            
+[ a deploy ] [ u update ] [ p pause ] [ enter Details ] 
+[ ? Hilfe ] [ k Aktionen ]                              

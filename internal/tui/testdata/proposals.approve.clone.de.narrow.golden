@@ -21,4 +21,4 @@
     Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.
     Keine Rechteänderung: Der Dienst kann bereits schreiben.                    
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal 
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  19/20
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/20

@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
-  mit den Dateien des Hosts auf die Historie des Remotes
   und pusht ihn; die Historie des Remotes bleibt        
   erhalten und wird nie überschrieben.                  
                                                         
@@ -37,4 +36,5 @@
       1111111111111111111111111111111111111111 --yes    
       --output json -- /srv/local-example               
       ssh://git.example.test/ops/local-example.git      
-y setzen un…  n/esc/enter abbrechen  ? Hilfe  k Aktionen
+[ y setzen und pushen ] [ n/esc/enter abbrechen ]       
+[ ? Hilfe ] [ k Aktionen ]           ↑/↓ Scrollen  41/41

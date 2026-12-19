@@ -3,27 +3,26 @@
   (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                          [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack        ╔═ Actions ════════════════════════════════════════════════════════════════════╗                    
                     ║ / search…                                                                    ║                    
   mode      automati║                                                                              ║                    
   state     deployed║ This screen                                                                  ║                    
-  findings  1 warnin║ > u          update              Moves the stack to the newest versions its  ║                    
-                    ║ >                                rules allow.                                ║                    
-╭─ Image versions ──║   G          check registries    Looks for newer images of the stack at the  ║───────────────────╮
-│ APP_VERSION  examp║                                  registries.                                 ║                   │
+  findings  1 warnin║ > o          log                 Shows the output of the container, or of    ║                    
+                    ║ >                                the whole stack.                            ║                    
+╭─ Image versions ──║   u          update              Moves the stack to the newest versions its  ║───────────────────╮
+│ APP_VERSION  examp║                                  rules allow.                                ║                   │
 │   1.4.2 -> 1.5.0  ║   B          back to before up…  Returns the stack to the state before its   ║                   │
 ╰───────────────────║                                  last update.                                ║───────────────────╯
-╭─ Containers ──────║   e          edit                Edits the selected item.                    ║───────────────────╮
-│ No containers of t║   b          backup              Opens the backup settings of the stack.     ║                   │
-╰───────────────────║   p          compose             Opens the compose file settings of the      ║───────────────────╯
-╭─ Changelog ───────║                                  stack.                                      ║───────────────────╮
-│ APP_VERSION  1.4.2║   H          checks              Opens the checks that decide whether the    ║                   │
-│   source example/a║                                  stack runs well.                            ║                   │
-│   1.5.0  Spring re║   s          clear settings      Removes all settings of the stack after     ║                   │
-│     Adds a dark th║                                  asking.                                     ║                   │
-│                   ║   o          log                 Shows the output of the container, or of    ║                   │
-│     - faster start║                                  the whole stack.                            ║                   │
+╭─ Containers ──────║   s          clear settings      Removes all settings of the stack after     ║───────────────────╮
+│ No containers of t║                                  asking.                                     ║                   │
+╰───────────────────║   G          check registries    Looks for newer images of the stack at the  ║───────────────────╯
+╭─ Changelog ───────║                                  registries.                                 ║───────────────────╮
+│ APP_VERSION  1.4.2║   e          edit                Edits the selected item.                    ║                   │
+│   source example/a║   b          backup              Opens the backup settings of the stack.     ║                   │
+│   1.5.0  Spring re║   p          compose             Opens the compose file settings of the      ║                   │
+│     Adds a dark th║                                  stack.                                      ║                   │
+│                   ║   H          checks              Opens the checks that decide whether the    ║                   │
+│     - faster start║                                  stack runs well.                            ║                   │
 │     - fixes the up║   I          files               Opens the files of the stack folder.        ║                   │
 │   1.4.3  2026-10-2║   n          add                 Creates a new item.                         ║                   │
 │     Fixes a crash ║   d          remove              Deletes the selected item, after asking.    ║                   │
@@ -44,4 +43,5 @@
 │ 20261030T140100Z-0║                                                                              ║                   │
 │   10-30 14:01  12.║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │ 20261023T031000Z-4╚══════════════════════════════════════════════════════════════════════════════╝                   │
-e update rules  b backup  p compose  n set secret  d delete secret  R reload  q quit  ? help  k actions                 
+[ o log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
+[ b backup ] [ p compose ] [ n set secret ] [ d delete secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

@@ -2,7 +2,6 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                               [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
   Keine Leitstelle eingerichtet. Eine Leitstelle stellt diesem Host über SSH Fragen, entweder nur lesend oder auch mit  
   Änderungsvorschlägen. Drücke n, um eine einzuladen: Dieser Host erzeugt ein Token, das die andere Maschine zum Koppeln
   einfügt, oder drücke p, um diesen Host mit einem anderen zu koppeln. Die Zeilen der Leitstellen stehen in             
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                                                     
+[ n Leitstelle einladen ] [ p mit Host koppeln ] [ u Schlüssel ersetzen ] [ m Menü ] [ R Neu laden ] [ q Beenden ]      
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

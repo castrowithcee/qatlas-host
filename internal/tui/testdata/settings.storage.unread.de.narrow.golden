@@ -2,7 +2,6 @@
   ‹+5 Software Netzwerk Deployment[Plattform]           
   ‹+1 Zeitplan Host-Kanäle(Speicher)Bereiche Profile    
 ────────────────────────────────────────────────────────
-                                         [ u aufräumen ]
   Deploy rootless:alice konnte nicht gelesen werden:    
   keine Verbindung zum Dienst: not running. Seine       
   Speicher werden nicht gezeigt.                        
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Aktionen 
+[ u aufräumen ] [ esc Zurück ] [ m Menü ]               
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

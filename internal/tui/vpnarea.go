@@ -197,18 +197,6 @@ func (m *Model) vpnFooter(common, nav []kittui.Hint) []kittui.Hint {
 	return append(append(m.vpnHints(), common...), nav...)
 }
 
-func (m *Model) vpnBarActions() []kittui.BarAction {
-	var out []kittui.BarAction
-	for _, h := range m.vpnHints() {
-		if h.Action == actRemove {
-			out = append(out, kittui.BarAction{Action: h.Action, Label: h.Label, Kind: kittui.ButtonDanger})
-			continue
-		}
-		out = append(out, barButton(h.Action, h.Label))
-	}
-	return out
-}
-
 // vpnAction runs a key of the tab; handled is false for a key it has no action for.
 func (m *Model) vpnAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if !m.vpnHubKnown() {

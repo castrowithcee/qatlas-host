@@ -68,7 +68,7 @@ func (m *Model) removeTarget() (name, engine string, ok bool) {
 	case areaStacks:
 		id, sel := m.list.Selected()
 		r, isStack := m.rows[id]
-		if !sel || !isStack || !m.stacksBarShown() || m.set.keyOpen {
+		if !sel || !isStack || !m.stacksButtonsShown() || m.set.keyOpen {
 			return "", "", false
 		}
 		return r.name, r.engine, true

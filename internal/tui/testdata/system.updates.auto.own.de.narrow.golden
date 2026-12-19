@@ -2,7 +2,6 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
-       [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
   Automatische Updates                                                          
   Von qhost eingerichtet. Sie installieren alle Updates, und der Host wird nicht
   neu gestartet.                                                                
@@ -21,4 +20,5 @@
 > libdemo1     1.2.3-1      1.2.4-1    Sicherheit                               
   demo-tools   2.0-1        2.1-1      Update                                   
   demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt    
-/ Suchen  B Host neu starten  R Neu laden  q Beenden  ? Hilfe  k Aktionen       
+[ l Liste auffrischen ] [ I alle einspielen ] [ s Sicherheit einspielen ]       
+[ B Host neu starten ] [ e automatische Updates ] [ ? Hilfe ] [ k Aktionen ]    

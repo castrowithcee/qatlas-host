@@ -15,10 +15,10 @@
                            ╚═══════════════════════════════════════════════════╝
                            aus stoppt die automatischen Backups dieses Stacks   
                            vor einem Lauf; die Listen unten bleiben erhalten    
-                           ╭───────────────────────────────────────────────────╮
-  Datenordner              │ data                                              │
-                           ╰───────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
+                                                                                
+                                                                                
 [ F2 speichern ]  [ esc Verwerfen ]                                             
-enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen               
+[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
+[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld

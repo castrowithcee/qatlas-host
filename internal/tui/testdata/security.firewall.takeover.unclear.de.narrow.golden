@@ -3,7 +3,6 @@
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
-                                                                [ e Port-Grund ]
 ╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
 │ Firewall: nftables                                                           │
 │ Wer sie führt: ein anderes Werkzeug führt sie, qhost bewertet sie nur        │
@@ -21,4 +20,5 @@
 │   -> ufw allow 443/tcp                                                       │
 │ nftables inet filter input (both): ct state established accept               │
 │   -> nicht nötig: ufw sperrt eingehende Verbindungen von sich aus auch       │
-m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen
+[ e Port-Grund ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]           
+[ k Aktionen ]                                                     ↑/↓ Auswählen

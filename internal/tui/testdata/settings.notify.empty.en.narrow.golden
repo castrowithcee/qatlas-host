@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
   ‹+5 Maintenance window(Notifications)Webhooks Backups 
 ────────────────────────────────────────────────────────
-                             [ F follow host ] [ n add ]
   This instance sends through its own channels below,   
   not through those of the host.                        
   No notification channels. n adds one.                 
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-e edit  esc back  R reload  q quit  ? help  k actions   
+[ n add ] [ F follow host ] [ e edit ] [ esc back ]     
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]        

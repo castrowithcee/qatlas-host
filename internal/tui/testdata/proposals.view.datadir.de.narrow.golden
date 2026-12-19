@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Datenordner                                                             p-0021
                                                                                 
   von          ana (1001)                                                       
@@ -21,4 +20,5 @@
     Eigentümer 999:999 und Modus 0750:                                          
       data/db  Container-Benutzer 999:999, Host-Besitzer 999:999                
       logs  Besitzer 999:999                                                    
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/22
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/22

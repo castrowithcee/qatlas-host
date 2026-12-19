@@ -67,17 +67,17 @@ func (m *Model) backupRegularFooter(common, nav []kittui.Hint) []kittui.Hint {
 	return append(append(own, common...), nav...)
 }
 
-func (m *Model) backupRegularBarActions() []kittui.BarAction {
-	out := []kittui.BarAction{barButton(actBackupOn, textKeyBkOn)}
+func (m *Model) backupRegularButtons() []kittui.Hint {
+	out := []kittui.Hint{pageButton(actBackupOn, textKeyBkOn)}
 	if _, list := m.bk.reg.listed(); len(list) > 0 {
-		out = append(out, barButton(actBackupBrowse, textKeyBkBrowse), barButton(actBackupRestore, textKeyBkRestore),
-			barButton(actBackupRestoreStack, textKeyBkRestoreStack))
+		out = append(out, pageButton(actBackupBrowse, textKeyBkBrowse), pageButton(actBackupRestore, textKeyBkRestore),
+			pageButton(actBackupRestoreStack, textKeyBkRestoreStack))
 	}
 	if len(m.bk.reg.foreign.Findings) > 0 {
-		out = append(out, barButton(actBackupAdopt, textKeyBkAdopt))
+		out = append(out, pageButton(actBackupAdopt, textKeyBkAdopt))
 	}
 	if m.regularOn() {
-		out = append(out, barButton(actBackupNow, textKeyBkNow), kittui.BarAction{Action: actBackupOff, Label: textKeyBkOff, Kind: kittui.ButtonDanger})
+		out = append(out, pageButton(actBackupNow, textKeyBkNow), dangerButton(actBackupOff, textKeyBkOff))
 	}
 	return out
 }

@@ -2,17 +2,17 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
  (Benutzer)Gruppen Ordner Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
-                                 [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN           
       ───────────────────────────────────────────────────────────────           
   ▾ ■ Benutzer (3)                                                              
-      ad╔═ Host ändern ════════════════════════════════════════════════╗        
-      be║ ⚠ cleo zum Administrator mit Zugang zu qhost machen.         ║        
->     cl║                                                              ║        
-  ▾ ■ Sy║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║        
-      ro║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║        
-      da║ rückgängig machen.                                           ║        
-      no║ $ usermod -aG sudo,qhost cleo                                ║        
+      ada           1000   ja              ja      unbekannt                    
+      be╔═ Host ändern ════════════════════════════════════════════════╗        
+>     cl║ ⚠ cleo zum Administrator mit Zugang zu qhost machen.         ║        
+  ▾ ■ Sy║                                                              ║        
+      ro║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║        
+      da║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║        
+      no║ rückgängig machen.                                           ║        
+        ║ $ usermod -aG sudo,qhost cleo                                ║        
 ╭─ cleo ║                                                              ║───────╮
 │ Home: ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
 │ Primär║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
@@ -21,4 +21,4 @@
 │ Login: unbekannt                                                             │
 │ Login-Zustand und SSH-Schlüssel sieht nur root.                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-? Hilfe  k Aktionen                                                          3/6
+[ ? Hilfe ] [ k Aktionen ]                                                   3/6

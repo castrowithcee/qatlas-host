@@ -1,7 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-       [ g Gruppe ] [ z Zurückziehen ] [ x Einen Dienst neu starten ] [ p Rezept installieren ] [ u Updates einspielen ]
 │ Offene Updates           7 (2 Sicherheit), Neustart                                                                  │
 │ Neustart nötig           ja                                                                                          │
 │ Paketliste aktualisiert  2026-10-28 06:00:00                                                                         │
@@ -41,4 +40,5 @@
 │ 10-24 09:00  fehlgeschlagen: Den Dienst worker.service neu starten                                                   │
 │ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  o Weg  s Schlüssel zeigen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen           ↑/↓ Scrollen  54/54
+[ u Updates einspielen ] [ p Rezept installieren ] [ x Einen Dienst neu starten ] [ z Zurückziehen ] [ g Gruppe ]       
+[ o Weg ] [ s Schlüssel zeigen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     

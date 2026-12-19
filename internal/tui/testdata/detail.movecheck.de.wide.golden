@@ -44,4 +44,4 @@
     Pfade, die von einer Variable ohne Wert abhängen, daher sind sie nicht geprüft: ${DATA}/db                          
       Hier kann sich eine Sperre verbergen, der Umzug ist daher erst nach der Prüfung klar.                             
     Firewall-Ports: Die Liste ließ sich nicht lesen, oder der Host hat keine.                                           
-n/esc/enter schließen  ? Hilfe  k Aktionen                                                                  ↑/↓ Scrollen
+[ n/esc/enter schließen ] [ ? Hilfe ] [ k Aktionen ]                                                        ↑/↓ Scrollen

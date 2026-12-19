@@ -3,22 +3,22 @@
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
+                                                        
   ╔═ Backup einspielen ══════════════════════════════╗  
   ║ ⚠ Das Backup 20261023T031000Z-4567cdef des       ║  
   ║   Stacks demo-stack einspielen?                  ║  
   ║                                                  ║  
-  ║ Der Stack wird gestoppt und seine aktuellen      ║  
-╭─║ Daten werden mit dem Backup überschrieben.       ║─╮
+╭─║ Der Stack wird gestoppt und seine aktuellen      ║─╮
+│ ║ Daten werden mit dem Backup überschrieben.       ║ │
 │ ║ Danach wird der Stack wieder gestartet. Das      ║ │
-│ ║ lässt sich nicht rückgängig machen.              ║ │
-╰─║ 10-23 03:10                                      ║─╯
-╭─║ 11.0 MiB                                         ║─╮
+╰─║ lässt sich nicht rückgängig machen.              ║─╯
+╭─║ 10-23 03:10                                      ║─╮
+│ ║ 11.0 MiB                                         ║ │
 │ ║                                                  ║ │
-│ ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ │
-╰─║ y ja, ausführen  n/esc/enter abbrechen           ║─╯
-╭─╚══════════════════════════════════════════════════╝─╮
-│ APP_VERSION  1.4.2 -> 1.5.0                          │
+╰─║ [ ja, ausführen ]  [ enter abbrechen ]           ║─╯
+╭─║ y ja, ausführen  n/esc/enter abbrechen           ║─╮
+│ ╚══════════════════════════════════════════════════╝ │
 │   Quelle example/app                                 │
-? Hilfe  k Aktionen                                17/74
+│   1.5.0  Spring release  2026-10-29                  │
+[ ? Hilfe ] [ k Aktionen ]                         18/74

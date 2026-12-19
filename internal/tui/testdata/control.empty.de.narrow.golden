@@ -10,5 +10,5 @@
   5 Minuten per SSH mit seinem eigenen Schlüssel an und 
   stellt nur feste Lesefragen: Version, Auslastung,     
   Alarme, letztes Backup, offene Updates und die        
-  verschlüsselten Backup-Schlüssel, die diese Leitstelle
-m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     
+[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]    
+[ k Aktionen ]                                          

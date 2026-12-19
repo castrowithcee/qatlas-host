@@ -1,7 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                  [ o Weg ] [ g Gruppe ]
   Schlüsseltausch offen: Ein Host nimmt noch nur einen älteren Schlüssel dieser Leitstelle an. Er wird beim nächsten    
   Kontakt nachgezogen, solange der Zweckbereich Leitstelle an ist, oder beim nächsten Tausch des Schlüssels unter Host >
   Leitstellen.                                                                                                          
@@ -17,4 +16,5 @@
   feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates und die verschlüsselten Backup-         
   Schlüssel, die diese Leitstelle verwahren darf. Er ändert von sich aus nichts auf den Hosts: Ein Vorschlag geht nur   
   raus, wenn du ihn in der Ansicht eines Hosts sendest. Mit R fragst du sie sofort ab.                                  
-enter Details  / Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                          ↑/↓ Auswählen  1/3
+[ g Gruppe ] [ o Weg ] [ enter Details ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]              
+[ k Aktionen ]                                                                                        ↑/↓ Auswählen  1/3

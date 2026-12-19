@@ -64,7 +64,7 @@ func (m *Model) sourceHints() []kittui.Hint {
 	if len(m.sourceFiles()) > 0 {
 		hints = append(hints, kittui.Hint{Action: actProfileTake, Label: textKeyProfileTake, Priority: 3})
 	}
-	return append(hints, kittui.Hint{Action: actProfileSourceRemove, Label: textKeyProfileSourceEnd, Priority: 3})
+	return append(hints, kittui.Hint{Action: actProfileSourceRemove, Label: textKeyProfileSourceEnd, Priority: 3, Button: kittui.ButtonDanger})
 }
 
 // sourceFiles are the files of the last state that fit as a stored profile.

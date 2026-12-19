@@ -3,12 +3,12 @@
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Nicht committete Änderungen in /srv/stacks-example                                                                    
-  [ Unterschied ]  [ verwerf╔═ Committen ══════════════════════════════════════════════════╗                            
-                            ║ ⚠ 2 Dateien von /srv/stacks-example committen?               ║                            
-  DATEI                    A║                                                              ║                            
-  ──────────────────────────║ qhost prüft, dass jeder Stack der Dateien noch lädt und kein ║                            
-> demo-stack/.env          g║ Secret mitgeht, committet sie, wie sie jetzt sind, und pusht ║                            
-  demo-stack/compose.yaml  g║ den Commit. Danach rollt der normale Lauf ihre Stacks aus.   ║                            
+                            ╔═ Committen ══════════════════════════════════════════════════╗                            
+  DATEI                    A║ ⚠ 2 Dateien von /srv/stacks-example committen?               ║                            
+  ──────────────────────────║                                                              ║                            
+> demo-stack/.env          g║ qhost prüft, dass jeder Stack der Dateien noch lädt und kein ║                            
+  demo-stack/compose.yaml  g║ Secret mitgeht, committet sie, wie sie jetzt sind, und pusht ║                            
+                            ║ den Commit. Danach rollt der normale Lauf ihre Stacks aus.   ║                            
                             ║ demo-stack/.env                                              ║                            
                             ║ demo-stack/compose.yaml                                      ║                            
                             ║ $ sudo qhost source commit --head                            ║                            
@@ -21,4 +21,4 @@
   Ein Commit nimmt alle Date╚══════════════════════════════════════════════════════════════╝inem Bind-Mount, der Daten  
   enthält, gehören dem Host und sind nie Teil davon. Neue Dateien in einem schreibgeschützt eingebundenen               
   Konfigurationsordner gehören dazu.                                                                                    
-? Hilfe  k Aktionen                                                                                                     
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

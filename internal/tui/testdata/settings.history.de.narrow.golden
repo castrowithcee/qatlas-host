@@ -3,22 +3,22 @@
   (Allgemein)  Zeitplan   Host-Kanäle   Speicher   Bereiche   Profile           
 ────────────────────────────────────────────────────────────────────────────────
   …                                                                             
-                            ╭──────────────────────────────────────────────────╮
-  Fußzeile                  │ eine Zeile                                     ▾ │
-                            ╰──────────────────────────────────────────────────╯
-                            ╔══════════════════════════════════════════════════╗
-> Verlauf der Auslastung    ║ an                                             ▾ ║
-                            ╚══════════════════════════════════════════════════╝
-                            zeichnet die Last des Hosts auf; aus beendet das    
-                            Aufzeichnen, vorhandene Daten altern aus            
-                            ╭──────────────────────────────────────────────────╮
-  Rohwerte behalten         │ 1d                                               │
-                            ╰──────────────────────────────────────────────────╯
-                            ╭──────────────────────────────────────────────────╮
-  Minuten behalten          │ 7d                                               │
-                            ╰──────────────────────────────────────────────────╯
+                         ╭─────────────────────────────────────────────────────╮
+  Freie Vorschläge       │ aus                                               ▾ │
+                         ╰─────────────────────────────────────────────────────╯
+                         ╔═════════════════════════════════════════════════════╗
+> Verlauf der Auslastung ║ an                                                ▾ ║
+                         ╚═════════════════════════════════════════════════════╝
+                         zeichnet die Last des Hosts auf; aus beendet das       
+                         Aufzeichnen, vorhandene Daten altern aus               
+                         ╭─────────────────────────────────────────────────────╮
+  Rohwerte behalten      │ 1d                                                  │
+                         ╰─────────────────────────────────────────────────────╯
+                         ╭─────────────────────────────────────────────────────╮
+  Minuten behalten       │ 7d                                                  │
+                         ╰─────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
-                                                                                
 [ F2 speichern ]  [ esc Verwerfen ]                                             
-enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen               
+[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]              
+[ k Aktionen ]                         tab Nächstes Feld  shift+tab Voriges Feld

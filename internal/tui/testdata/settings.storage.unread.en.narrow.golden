@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network Deployment[Platform]  
   General Schedule Host channels(Storage)Areas Profiles 
 ────────────────────────────────────────────────────────
-                                          [ u clean up ]
   Deploy rootless:alice could not be read: cannot talk  
   to the service: not running. Its stores are not shown.
   SERVICE  NAME              SIZE  RETENTION            
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-esc back  m menu  R reload  q quit  ? help  k actions   
+[ u clean up ] [ esc back ] [ m menu ] [ R reload ]     
+[ q quit ] [ ? help ] [ k actions ]      ↑/↓ choose  1/1
