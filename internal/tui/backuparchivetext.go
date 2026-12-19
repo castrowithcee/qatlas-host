@@ -73,11 +73,11 @@ var backupArchiveTexts = map[kittui.TextID][2]string{
 	},
 	textLeadBkImportPick: {
 		"The archive passed the check. Choose what comes back, as the archive names it (all of it only into a folder), and where: / puts it back to its old place, a folder puts it below that folder " +
-			"with its full path. Or name a stack of the system engine: its data folders, volumes and dumps then come back, as for a snapshot. " +
+			"with its full path. Or name a stack of the system engine or of a rootless engine, and choose the engine where several have it: its data folders, volumes and dumps then come back, as for a snapshot. " +
 			"A tar file keeps owner and mode, a zip file has no owners, so its files belong to root. The command line lists every entry: qhost backup archive. " +
 			"If the archive is from another server, the parts of /etc that depend on the old server do not come back to the old place, only into another folder.",
 		"Das Archiv hat die Prüfung bestanden. Wähle, was zurückkommt, wie das Archiv es nennt (alles nur in einen Ordner), und wohin: / stellt es an den alten Ort, ein Ordner legt es darunter " +
-			"mit vollem Pfad ab. Oder nenne einen Stack der System-Engine: Dann kommen seine Datenordner, Volumes und Dumps zurück, wie bei einem Stand. " +
+			"mit vollem Pfad ab. Oder nenne einen Stack der System-Engine oder einer rootless Engine und wähle die Engine, wenn mehrere ihn haben: Dann kommen seine Datenordner, Volumes und Dumps zurück, wie bei einem Stand. " +
 			"Eine tar-Datei behält Besitzer und Rechte, eine zip-Datei hat keine Besitzer, ihre Dateien gehören root. Die Kommandozeile listet jeden Eintrag: qhost backup archive. " +
 			"Stammt das Archiv von einem anderen Server, kommen Teile von /etc, die am alten Server hängen, nicht an den alten Ort zurück, nur in einen anderen Ordner.",
 	},

@@ -6,7 +6,7 @@ screens: ["title:title.stackexport", "title:title.stackexportkey"]
 ---
 # Export a stack
 
-{stackexport} writes the stack into one new encrypted file, to move it to another host. It works for a stack of the system engine. The file holds the stack folder with its secrets, its data, its volumes and a fresh dump of its databases.
+{stackexport} writes the stack into one new encrypted file, to move it to another host. It works for a stack of the system engine and of a rootless engine. The archive of a rootless stack names the range of the user and group IDs of its engine and goes only into a rootless engine of the other host, where every owner gets the number it has there. A file of another account in the stack folder or a volume refuses the export with its name before anything stops. The file holds the stack folder with its secrets, its data, its volumes and a fresh dump of its databases.
 
 1. In the first form, give the file: an absolute path of a new file that ends in .tar.age. Choose whether the stack stops while it is exported. Stopping is the default and keeps files and databases consistent; keeping it running does not.
 2. {save} checks the file and the move check of the stack. If the stack cannot be exported, the form says why, and no passphrase is made. The move check ({movecheck}) shows what to do.

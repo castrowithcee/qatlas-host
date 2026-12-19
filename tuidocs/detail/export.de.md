@@ -4,7 +4,7 @@ keywords: [Export, Umzug, anderer Host, Archiv, Passphrase, verschlüsselt, scp]
 ---
 # Einen Stack exportieren
 
-{stackexport} schreibt den Stack in eine neue verschlüsselte Datei, um ihn auf einen anderen Host zu ziehen. Es geht für einen Stack der System-Engine. Die Datei enthält den Stack-Ordner mit seinen Geheimnissen, seine Daten, seine Volumes und einen frischen Dump seiner Datenbanken.
+{stackexport} schreibt den Stack in eine neue verschlüsselte Datei, um ihn auf einen anderen Host zu ziehen. Es geht für einen Stack der System-Engine und einer rootless Engine. Das Archiv eines rootless Stacks nennt den Bereich der Benutzer- und Gruppen-IDs seiner Engine und geht nur in eine rootless Engine des anderen Hosts, wo jeder Besitzer die Nummer bekommt, die er dort hat. Eine Datei eines anderen Kontos im Stack-Ordner oder in einem Volume lässt den Export mit ihrem Namen scheitern, bevor etwas stoppt. Die Datei enthält den Stack-Ordner mit seinen Geheimnissen, seine Daten, seine Volumes und einen frischen Dump seiner Datenbanken.
 
 1. Im ersten Formular nennst du die Datei: ein absoluter Pfad einer neuen Datei, die auf .tar.age endet. Du wählst, ob der Stack während des Exports anhält. Anhalten ist die Vorgabe und hält Dateien und Datenbanken zusammenpassend, Weiterlaufen nicht.
 2. {save} prüft die Datei und die Umzugsprüfung des Stacks. Lässt sich der Stack nicht exportieren, sagt das Formular warum, und es wird keine Passphrase erzeugt. Die Umzugsprüfung ({movecheck}) zeigt, was zu tun ist.

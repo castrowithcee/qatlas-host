@@ -20,7 +20,8 @@ const formBackupRestoreStack formKind = 936
 const actBackupRestoreStack kittui.ActionID = "bkrestack"
 
 // StackRestorePlanner names the arguments of the action backup.restore-stack from the parts the deploy service of the
-// system engine names for the stack; a backend without it offers no restore of a stack.
+// engine of the stack names for it: the engine WithEngine names for ctx, else the system engine. A backend without it
+// offers no restore of a stack.
 type StackRestorePlanner interface {
 	RestoreStackArgs(ctx context.Context, target, snapshot, stack string) ([]string, error)
 }
@@ -46,7 +47,8 @@ func (m *Model) openBackupRestoreStack() tea.Cmd {
 		m.notice = m.text.Lookup(kittui.TextWarning, m.text.Lookup(cause))
 		return nil
 	}
-	f := m.newSettingsForm(formBackupRestoreStack, textTitleBkRestoreStack, []kittui.FormField{textField("stack", textFieldBkrStack, textHintBkrStack, "")})
+	f := m.newSettingsForm(formBackupRestoreStack, textTitleBkRestoreStack,
+		append([]kittui.FormField{textField("stack", textFieldBkrStack, textHintBkrStack, "")}, m.restoreEngineFields()...))
 	if f != nil {
 		f.form.SetLead(textLeadBkRestoreStack)
 		f.titleArg = snapshot
@@ -71,7 +73,10 @@ func (m *Model) submitBackupRestoreStack(f *settingsForm, v map[kittui.FieldID]k
 		f.problem(m.text.Lookup(textBkrStackUnavailable), m.text.Lookup(textFormFix))
 		return nil
 	}
-	ctx := m.ctx
+	ctx, ok := m.restoreCtx(f, v, stack)
+	if !ok {
+		return nil
+	}
 	return func() tea.Msg {
 		args, err := plan(ctx, target, snapshot, stack)
 		return restoreStackMsg{snapshot: snapshot, args: args, err: err}
@@ -118,7 +123,7 @@ func (m *Model) restoreStackQuestion(args []string) string {
 func (m *Model) stackPartsText(parts []string) (places []string, tail string) {
 	t := m.text
 	var dbs []string
-	way, anonymous := "", false
+	way, engine, uids, gids, anonymous := "", "", "", "", false
 	for _, a := range parts {
 		kind, value, _ := strings.Cut(a, "=")
 		switch kind {
@@ -126,6 +131,12 @@ func (m *Model) stackPartsText(parts []string) (places []string, tail string) {
 			way = value
 		case "anonymous":
 			anonymous = true
+		case "engine":
+			engine = value
+		case "user-ids":
+			uids = value
+		case "group-ids":
+			gids = value
 		case "folder":
 			places = append(places, kittui.Escape(value))
 		case "volume":
@@ -147,6 +158,9 @@ func (m *Model) stackPartsText(parts []string) (places []string, tail string) {
 	}
 	if anonymous {
 		tail += " " + t.Lookup(textBkrStackAnonymous)
+	}
+	if engine != "" {
+		tail = " " + t.Lookup(textBkrStackEngine, kittui.Escape(engine), kittui.Escape(uids), kittui.Escape(gids)) + tail
 	}
 	return places, tail
 }

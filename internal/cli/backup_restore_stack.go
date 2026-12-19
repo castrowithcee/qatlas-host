@@ -79,9 +79,10 @@ func restoreStackArgs(ctx context.Context, engine, target, snapshot, stack strin
 	return append([]string{target, snapshot, stack}, parts...), nil
 }
 
-// RestoreStackArgs implements tui.StackRestorePlanner.
+// RestoreStackArgs implements tui.StackRestorePlanner. The engine the interface named for ctx has the stack; without
+// one the system engine does.
 func (b *engineBackend) RestoreStackArgs(ctx context.Context, target, snapshot, stack string) ([]string, error) {
-	return restoreStackArgs(ctx, "", target, snapshot, stack)
+	return restoreStackArgs(ctx, tui.EngineOf(ctx), target, snapshot, stack)
 }
 
 var _ tui.StackRestorePlanner = (*engineBackend)(nil)

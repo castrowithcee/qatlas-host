@@ -236,11 +236,12 @@ var _ tui.StackImportBackend = (*engineBackend)(nil)
 
 // StackImportPreview is the preview of 'qhost stack import' for the user of the interface, who needs the right to read
 // the file. An empty folder is /srv/<stack>; into, when set, is the id or the folder of the source the stack joins, and
-// folder must be empty then. The import itself is the action stack.import.
+// folder must be empty then. The engine the interface named for ctx is the one of --engine. The import itself is the
+// action stack.import.
 func (b *engineBackend) StackImportPreview(ctx context.Context, file, passphrase, folder, into string) (p stackimport.Preview, err error) {
-	engine := ""
+	engine := tui.EngineOf(ctx)
 	if into != "" {
-		if into, engine, err = importSource(ctx, into, ""); err != nil {
+		if into, engine, err = importSource(ctx, into, engine); err != nil {
 			return p, err
 		}
 	}

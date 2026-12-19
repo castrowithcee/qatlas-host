@@ -23,6 +23,7 @@ const (
 	textHeadMovePorts     kittui.TextID = "movecheck.head.ports"
 	textHeadMoveImages    kittui.TextID = "movecheck.head.images"
 	textHeadMoveUnchecked kittui.TextID = "movecheck.head.unchecked"
+	textMcEngine          kittui.TextID = "movecheck.engine"
 	textMcExport          kittui.TextID = "movecheck.export"
 	textMcImport          kittui.TextID = "movecheck.import"
 	textMcExportOK        kittui.TextID = "movecheck.export.ok"
@@ -172,6 +173,7 @@ func moveCheckEnglish() map[kittui.TextID]string {
 		textHeadMovePorts:     "Ports the stack publishes (%d)",
 		textHeadMoveImages:    "Images (%d)",
 		textHeadMoveUnchecked: "Could not be checked (%d)",
+		textMcEngine:          "Rootless engine",
 		textMcExport:          "Export to another host",
 		textMcImport:          "Import into a source that exists",
 		textMcExportOK:        "possible",
@@ -217,6 +219,7 @@ func moveCheckGerman() map[kittui.TextID]string {
 		textHeadMovePorts:     "Ports, die der Stack veröffentlicht (%d)",
 		textHeadMoveImages:    "Images (%d)",
 		textHeadMoveUnchecked: "Konnte nicht geprüft werden (%d)",
+		textMcEngine:          "Rootless Engine",
 		textMcExport:          "Export auf einen anderen Host",
 		textMcImport:          "Import in eine bestehende Quelle",
 		textMcExportOK:        "möglich",

@@ -56,14 +56,14 @@ func fillImportInto(m *Model) {
 	send(m, seq(typed(importFile), keys("tab"), typed(importPassphrase), keys("tab", "right", "f2"))...)
 }
 
-func TestStackImportFormOffersTheSourcesOfTheSystemEngine(t *testing.T) {
+func TestStackImportFormOffersTheSourcesOfEveryEngineWithTheSystemEngineFirst(t *testing.T) {
 	m, _ := stackImportModel(t, i18n.English, importIntoBackend(importIntoPreview(), nil)())
 	screen := flat(m.render())
-	if !strings.Contains(screen, "a new stack folder of its own") || strings.Contains(screen, rootlessDir) {
+	if !strings.Contains(screen, "a new stack folder of its own") {
 		t.Fatalf("the choice is wrong:\n%s", screen)
 	}
 	got := m.importTargets()
-	if len(got) != 2 || got[0].Path != intoSources()[0] || got[1].Path != intoSources()[1] {
+	if len(got) != 3 || got[0].Path != intoSources()[0] || got[1].Path != intoSources()[1] || got[2].Path != rootlessDir {
 		t.Fatalf("targets %v", got)
 	}
 	m, _ = stackImportModel(t, i18n.English, importBackend(importPreviewOK(), nil)())
