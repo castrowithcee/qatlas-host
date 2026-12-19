@@ -15,10 +15,10 @@
 ╰─║ lässt sich nicht rückgängig machen.              ║─╯
 ╭─║ 10-23 03:10                                      ║─╮
 │ ║ 11.0 MiB                                         ║ │
-╰─║                                                  ║─╯
-╭─║ [ ja, ausführen ]  [ enter abbrechen ]           ║─╮
-│ ║ y ja, ausführen  n/esc/enter abbrechen           ║ │
+│ ║                                                  ║ │
+╰─║ [ ja, ausführen ]  [ enter abbrechen ]           ║─╯
+╭─║ y ja, ausführen  n/esc/enter abbrechen           ║─╮
 │ ╚══════════════════════════════════════════════════╝ │
+│   Quelle example/app                                 │
 │   1.5.0  Spring release  2026-10-29                  │
-│     Adds a dark theme.                               │
-[ ? Hilfe ] [ k Aktionen ]                         18/72
+[ ? Hilfe ] [ k Aktionen ]                         18/74

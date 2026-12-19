@@ -14,7 +14,8 @@
 │   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────╮
-│ No containers of this stack.                         │
+│ No containers of this stack. Deploying it creates    │
+│ them.                                                │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────╮
 │ error: this needs root; quit and run sudo qhost      │
@@ -30,7 +31,8 @@
 ╭─ Grants ─────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent       │
 │ working under the account of the user.               │
-│ No grants for this stack.                            │
+│ No grants for this stack. z grants a user an action  │
+│ on it.                                               │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                            │
@@ -41,7 +43,5 @@
 │   0 B  incomplete                                    │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Last runs ──────────────────────────────────────────╮
-│ succeeded  10-30 14:02  update  48s                  │
-│   20261030T140200Z-0000000c                          │
 [ o log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

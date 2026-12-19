@@ -14,10 +14,10 @@
 │   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────╮
-│ No containers of this stack.                         │
+│ No containers of this stack. Deploying it creates    │
+│ them.                                                │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                          │
 Backup 20261023T031000Z-4567cdef restored for the stack 
 demo-stack.                                             
 [ o log ] [ u update ] [ B back to before update ]      

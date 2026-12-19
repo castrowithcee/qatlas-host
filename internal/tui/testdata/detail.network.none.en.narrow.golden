@@ -14,7 +14,8 @@
 │   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────╮
-│ No containers of this stack.                         │
+│ No containers of this stack. Deploying it creates    │
+│ them.                                                │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Network ────────────────────────────────────────────╮
 │ No join: no service of this stack shares a network   │
@@ -42,6 +43,5 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Grants ─────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent       │
-│ working under the account of the user.               │
 [ o log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

@@ -14,7 +14,8 @@
 │   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────╮
-│ No containers of this stack.                         │
+│ No containers of this stack. Deploying it creates    │
+│ them.                                                │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Network ────────────────────────────────────────────╮
 │ qhost-proxy-demo-stack  qhost file                   │
@@ -42,6 +43,5 @@
 ╭─ Secrets ────────────────────────────────────────────╮
 │ API_SIGNING_KEY                                      │
 │ DB_PASSWORD                                          │
-╰──────────────────────────────────────────────────────╯
 [ o log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

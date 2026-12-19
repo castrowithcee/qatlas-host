@@ -14,7 +14,8 @@
 │   1.4.2 -> 1.5.0  Update verfügbar                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────╮
-│ Keine Container dieses Stacks.                       │
+│ Keine Container dieses Stacks. Sein Deploy legt sie  │
+│ an.                                                  │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Netz ───────────────────────────────────────────────╮
 │ Kein Beitritt: Kein Dienst dieses Stacks teilt ein   │
@@ -42,6 +43,5 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Freigaben ──────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden    │
-│ Agenten, der unter seinem Konto arbeitet.            │
 [ o Log ] [ u update ] [ B zurück auf Stand davor ]     
 [ s Einstellungen entfernen ] [ ? Hilfe ] [ k Aktionen ]

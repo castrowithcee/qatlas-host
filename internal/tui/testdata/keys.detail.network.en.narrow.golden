@@ -15,9 +15,9 @@
 ╰─║              versions its rules allow.           ║─╯
 ╭─║   B          back to before up…                  ║─╮
 │ ║              Returns the stack to the state      ║ │
-╰─║              before its last update.             ║─╯
-╭─║   s          clear settings                      ║─╮
-│ ║              Removes all settings of the stack   ║ │
+│ ║              before its last update.             ║ │
+╰─║   s          clear settings                      ║─╯
+╭─║              Removes all settings of the stack   ║─╮
 │ ║              after asking.                       ║ │
 │ ║   G          check registries                    ║ │
 │ ║              Looks for newer images of the stack ║ │
@@ -26,9 +26,9 @@
 │ ║              Edits the selected item.            ║ │
 │ ║   b          backup                              ║ │
 │ ║              Opens the backup settings of the    ║ │
-╰─║              stack.                              ║─╯
-╭─║   p          compose                             ║─╮
-│ ║              Opens the compose file settings of  ║ │
+│ ║              stack.                              ║ │
+╰─║   p          compose                             ║─╯
+╭─║              Opens the compose file settings of  ║─╮
 │ ║              the stack.                          ║ │
 │ ║   H          checks                              ║ │
 │ ║              Opens the checks that decide        ║ │
@@ -38,10 +38,10 @@
 │ ║              folder.                             ║ │
 │ ║   n          add                                 ║ │
 │ ║              Creates a new item.                 ║ │
-╰─║   d          remove                              ║─╯
-╭─║ 1-11 of 32                                       ║─╮
-│ ║                                                  ║ │
+│ ║   d          remove                              ║ │
+╰─║ 1-11 of 32                                       ║─╯
+╭─║                                                  ║─╮
 │ ║ enter run  / search  esc/k close    ↑ up  ↓ down ║ │
-╰─╚══════════════════════════════════════════════════╝─╯
+│ ╚══════════════════════════════════════════════════╝ │
 [ o log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

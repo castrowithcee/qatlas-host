@@ -15,10 +15,10 @@
 ╰─║ Mit Daten: Alles seit diesem Update Geschriebene ║─╯
 ╭─║ geht verloren.                                   ║─╮
 │ ║ Nur Version: Die Daten bleiben, die alte Version ║ │
-╰─║ versteht migrierte Daten womöglich nicht.        ║─╯
-╭─║ Zeilen 1-6 von 8                                 ║─╮
-│ ║                                                  ║ │
+│ ║ versteht migrierte Daten womöglich nicht.        ║ │
+╰─║ Zeilen 1-6 von 8                                 ║─╯
+╭─║                                                  ║─╮
 │ ║ [ nur Version ]  [ enter abbrechen ]             ║ │
 │ ║ v nur Version  n/esc/enter abbrechen             ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-[ ? Hilfe ] [ k Aktionen ]                         18/72
+[ ? Hilfe ] [ k Aktionen ]                         18/74

@@ -14,7 +14,8 @@
 │   1.4.2 -> 1.5.0  Update verfügbar                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────╮
-│ Keine Container dieses Stacks.                       │
+│ Keine Container dieses Stacks. Sein Deploy legt sie  │
+│ an.                                                  │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                          │
@@ -26,19 +27,20 @@
 │     - fixes the upload limit                         │
 │   1.4.3  2026-10-20                                  │
 │     Fixes a crash on empty input.                    │
-│   mehr unter https://example.invalid/app/releases    │
-╰─╔═ Webhook anlegen ════════════════════════════════╗─╯
-╭─║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║─╮
-│ ║                                                  ║ │
+│ ╔═ Webhook anlegen ════════════════════════════════╗ │
+╰─║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║─╯
+╭─║                                                  ║─╮
 │ ║ Es entsteht eine geheime Adresse. Sie wird       ║ │
-╰─║ danach einmal gezeigt und ist nicht wieder       ║─╯
-╭─║ lesbar.                                          ║─╮
-│ ║                                                  ║ │
-╰─║ [ ja, ausführen ]  [ enter abbrechen ]           ║─╯
-╭─║ y ja, ausführen  n/esc/enter abbrechen           ║─╮
-│ ╚══════════════════════════════════════════════════╝ │
+│ ║ danach einmal gezeigt und ist nicht wieder       ║ │
+╰─║ lesbar.                                          ║─╯
+╭─║                                                  ║─╮
+│ ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ │
+╰─║ y ja, ausführen  n/esc/enter abbrechen           ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+│ Eine Freigabe gilt für den Benutzer und für jeden    │
 │ Agenten, der unter seinem Konto arbeitet.            │
-│ Keine Freigaben für diesen Stack.                    │
+│ Keine Freigaben für diesen Stack. z gibt einem       │
+│ Benutzer eine Aktion darauf frei.                    │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                            │
@@ -59,6 +61,4 @@
 │ Deploy  geht                                         │
 │   Compose starts the stack from compose.yaml         │
 │ Update  geht, automatisch                            │
-│   the maintenance window updates APP_VERSION by      │
-│   itself                                             │
-[ ? Hilfe ] [ k Aktionen ]                         58/71
+[ ? Hilfe ] [ k Aktionen ]                         58/73

@@ -20,7 +20,8 @@
 │   3.1  aktuell                                       │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────╮
-│ Keine Container dieses Stacks.                       │
+│ Keine Container dieses Stacks. Sein Deploy legt sie  │
+│ an.                                                  │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────╮
 │ Nie auf Updates geprüft, daher gibt es keine         │
@@ -36,12 +37,11 @@
 ╭─ Freigaben ──────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden    │
 │ Agenten, der unter seinem Konto arbeitet.            │
-│ Keine Freigaben für diesen Stack.                    │
+│ Keine Freigaben für diesen Stack. z gibt einem       │
+│ Benutzer eine Aktion darauf frei.                    │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ Keine Backups.                                       │
 ╰──────────────────────────────────────────────────────╯
-╭─ Letzte Läufe ───────────────────────────────────────╮
-│ erfolgreich  10-28 03:10  poll  31s                  │
 [ o Log ] [ s Einstellungen entfernen ]                 
 [ G Registries prüfen ] [ ? Hilfe ] [ k Aktionen ]      

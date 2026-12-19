@@ -79,7 +79,6 @@ const (
 	textStateFailedS        kittui.TextID = "state.failed.short"
 	textAvailNotComparableS kittui.TextID = "avail.notcomparable.short"
 
-	textHeaderRefreshing   kittui.TextID = "header.refreshing"
 	textHeaderWindowOpen   kittui.TextID = "header.windowopen"
 	textHeaderWindowShut   kittui.TextID = "header.windowshut"
 	textHeaderWindowOpenS  kittui.TextID = "header.windowopen.short"
@@ -405,7 +404,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsNotUpdated:   "%d not updated",
 			textFindingsPatches:      "%d patch available",
 
-			textHeaderRefreshing:   "refreshing",
 			textHeaderWindowOpen:   "maintenance window open",
 			textHeaderWindowShut:   "maintenance window closed",
 			textHeaderWindowOpenS:  "window open",
@@ -435,7 +433,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textColTrigger:       "trigger",
 			textColDuration:      "duration",
 			textColTag:           "tag",
-			textRunsEmpty:        "No runs recorded.",
+			textRunsEmpty:        "No runs yet. A run starts when a commit changes a stack, or with a deploy, an update or a rollback.",
 			textRunsOnly:         "Runs of %s only. {filter} shows all stacks.",
 			textRunsNoStack:      "Choose a stack in Stacks first.",
 			textLogLoading:       "Loading the log…",
@@ -607,7 +605,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsNotUpdated:   "%d nicht aktualisiert",
 			textFindingsPatches:      "%d Patch verfügbar",
 
-			textHeaderRefreshing:   "wird aktualisiert",
 			textHeaderWindowOpen:   "Wartungsfenster offen",
 			textHeaderWindowShut:   "Wartungsfenster zu",
 			textHeaderWindowOpenS:  "Fenster offen",
@@ -637,7 +634,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textColTrigger:       "Auslöser",
 			textColDuration:      "Dauer",
 			textColTag:           "Tag",
-			textRunsEmpty:        "Keine Läufe aufgezeichnet.",
+			textRunsEmpty:        "Noch keine Läufe. Ein Lauf startet, wenn ein Commit einen Stack ändert, oder mit einem Deploy, Update oder Rollback.",
 			textRunsOnly:         "Nur Läufe von %s. {filter} zeigt alle Stacks.",
 			textRunsNoStack:      "Wähle zuerst einen Stack unter Stacks.",
 			textLogLoading:       "Log wird geladen…",

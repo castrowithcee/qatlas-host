@@ -15,9 +15,9 @@
 ╰─║              Versionen, die seine Regeln         ║─╯
 ╭─║              erlauben.                           ║─╮
 │ ║   B          zurück auf Stand …                  ║ │
-╰─║              Setzt den Stack auf den Stand vor   ║─╯
-╭─║              seinem letzten Update zurück.       ║─╮
-│ ║   s          Einstellungen ent…                  ║ │
+│ ║              Setzt den Stack auf den Stand vor   ║ │
+╰─║              seinem letzten Update zurück.       ║─╯
+╭─║   s          Einstellungen ent…                  ║─╮
 │ ║              Entfernt alle Einstellungen des     ║ │
 │ ║              Stacks, nach Rückfrage.             ║ │
 │ ║   G          Registries prüfen                   ║ │
@@ -26,9 +26,9 @@
 │ ║   e          ändern                              ║ │
 │ ║              Bearbeitet den gewählten Eintrag.   ║ │
 │ ║   b          Backup                              ║ │
-╰─║              Öffnet die Sicherungseinstellungen  ║─╯
-╭─║              des Stacks.                         ║─╮
-│ ║   p          Compose                             ║ │
+│ ║              Öffnet die Sicherungseinstellungen  ║ │
+╰─║              des Stacks.                         ║─╯
+╭─║   p          Compose                             ║─╮
 │ ║              Öffnet die Compose-Einstellungen    ║ │
 │ ║              des Stacks.                         ║ │
 │ ║   H          Prüfung                             ║ │
@@ -38,10 +38,10 @@
 │ ║   I          Dateien                             ║ │
 │ ║              Öffnet die Dateien des              ║ │
 │ ║              Stack-Ordners.                      ║ │
-╰─║   n          hinzufügen                          ║─╯
-╭─║ 1-10 von 32                                      ║─╮
-│ ║                                                  ║ │
+│ ║   n          hinzufügen                          ║ │
+╰─║ 1-10 von 32                                      ║─╯
+╭─║                                                  ║─╮
 │ ║ enter ausführen  / Suchen  esc/k Schließen       ║ │
-╰─╚══════════════════════════════════════════════════╝─╯
+│ ╚══════════════════════════════════════════════════╝ │
 [ o Log ] [ u update ] [ B zurück auf Stand davor ]     
 [ s Einstellungen entfernen ] [ ? Hilfe ] [ k Aktionen ]

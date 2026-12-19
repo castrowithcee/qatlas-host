@@ -2,7 +2,7 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-  Keine Container auf diesem Host.                                              
+  Keine Container auf diesem Host. Ein Deploy eines Stacks legt sie an.         
                                                                                 
                                                                                 
                                                                                 
