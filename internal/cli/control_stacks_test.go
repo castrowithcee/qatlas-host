@@ -80,7 +80,11 @@ func TestTheForcedCommandAsksTheDeployServicesWithAChannelOfItsRole(t *testing.T
 	serveFake(t, system, fakeHandlers{control.StationStacksCommand: answer})
 	asked := serveFake(t, alice, fakeHandlers{control.StationStacksCommand: answer})
 	ask := func() control.StationStacksResult {
-		return controlserve.Stacks(client.WithStation(context.Background(), "office"), stationStackSources(ownStationAccount()))
+		res, err := controlserve.Stacks(client.WithStation(context.Background(), "office"), stationStackSources(ownStationAccount()))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return res
 	}
 	res := ask()
 	// Carol and dave are no administrators, so that their instances do not answer stays untold.

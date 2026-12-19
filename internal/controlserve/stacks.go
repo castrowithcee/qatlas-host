@@ -26,23 +26,44 @@ type StackSource struct {
 
 // Stacks asks every source at the same time and joins what they answer, of which only checked values pass. A source
 // that does not answer in time marks the result as incomplete; one that does not answer control stations leaves no
-// trace.
-func Stacks(ctx context.Context, sources []StackSource) control.StationStacksResult {
+// trace. The error is control.ErrNotAllowed for a station that is no longer coupled, which the services tell at once.
+func Stacks(ctx context.Context, sources []StackSource) (control.StationStacksResult, error) {
+	ctx, ended := context.WithCancelCause(ctx)
+	defer ended(nil)
 	ctx, cancel := context.WithTimeout(ctx, StacksTimeout)
 	defer cancel()
 	answers := make(chan control.StationStacksResult, len(sources))
 	for _, s := range sources {
-		go func() { answers <- askStacks(ctx, s) }()
+		go func() { answers <- askStacks(ctx, s, ended) }()
 	}
 	out := control.StationStacksResult{Stacks: []control.StationStack{}}
 	for range sources {
 		out = out.Join(<-answers)
 	}
-	return out
+	return out, refusedStation(ctx)
 }
 
-func askStacks(ctx context.Context, s StackSource) control.StationStacksResult {
+// refusedStation is control.ErrNotAllowed when a deploy service said that the station is not coupled.
+func refusedStation(ctx context.Context) error {
+	var refused *control.Error
+	if errors.As(context.Cause(ctx), &refused) {
+		return refused
+	}
+	return nil
+}
+
+// notCoupled ends the question when err is the refusal of a station that is not coupled. A private service is not trusted
+// with it.
+func notCoupled(s StackSource, err error, ended context.CancelCauseFunc) {
+	var refused *control.Error
+	if !s.Private && errors.As(err, &refused) && refused.Code == control.CodeNotAllowed {
+		ended(control.ErrNotAllowed())
+	}
+}
+
+func askStacks(ctx context.Context, s StackSource, ended context.CancelCauseFunc) control.StationStacksResult {
 	res, err := s.Ask(ctx)
+	notCoupled(s, err, ended)
 	var refused *control.Error
 	switch {
 	case err == nil:
