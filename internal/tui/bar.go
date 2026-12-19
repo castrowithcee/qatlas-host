@@ -111,6 +111,5 @@ func (m *Model) barClick(id kittui.ActionID) (tea.Cmd, bool) {
 	if !ok {
 		return nil, false
 	}
-	m.setZone(kittui.ZoneRows)
 	return m.fileResult(v, r), true
 }

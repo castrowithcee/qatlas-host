@@ -122,7 +122,7 @@ func (m *Model) pathZones() []kittui.FocusZone {
 // zoneKey handles the keys that move the focus between the lines of the navigation and the work area.
 func (m *Model) zoneKey(id kittui.ActionID) (tea.Cmd, bool) {
 	switch {
-	case m.area == areaOverview && m.focus() == kittui.ZoneRows:
+	case m.area == areaOverview && m.focus() == kittui.ZoneRows && id != actMenu:
 		if cmd, handled := m.overviewKey(id); handled {
 			return cmd, true
 		}
