@@ -280,40 +280,71 @@ func TestCommandsCarryAKindAndThePrefixFilters(t *testing.T) {
 
 // Every sub-tab is a go target that opens its page, with no key in its key column, and only while its area is
 // shown. Every area is run in both languages.
+// Every page has a go command that opens it from each area and from the detail of a stack.
 func TestSubTabCommandsOpenThePage(t *testing.T) {
-	for _, tc := range []struct {
-		lang i18n.Lang
-		area kittui.AreaID
-	}{{i18n.English, areaHost}, {i18n.German, areaHost}, {i18n.English, areaDeployment}, {i18n.German, areaDeployment},
-		{i18n.English, areaPlatform}, {i18n.German, areaPlatform}} {
-		for _, a := range areas() {
-			if a.ID != tc.area {
-				continue
-			}
-			for _, tab := range a.Tabs {
-				m := newTestModel(t, tc.lang, demoBackend(), wideWidth, 30)
-				var c kittui.Command
-				for _, cmd := range m.commands() {
-					if cmd.Area == a.ID && cmd.Tab == tab.ID {
-						c = cmd
-					}
-				}
-				if c.Name == "" || c.Kind != kittui.CommandGo || c.Action != "" {
-					t.Fatalf("%s %s: command %+v", a.ID, tab.ID, c)
-				}
-				drain(m, m.enter(areaOverview))
-				runCommand(m, "go "+c.Name)
-				if m.cmdline == nil {
-					t.Fatalf("%q ran from outside its area", c.Name)
-				}
-				send(m, "esc")
-				drain(m, m.enterArea(a.ID))
-				runCommand(m, "go "+c.Name)
-				if m.cmdline != nil || m.activeTab() != tab.ID {
-					t.Errorf("%q: line open %v, tab %q, want %q", c.Name, m.cmdline != nil, m.activeTab(), tab.ID)
-				}
-			}
+	en := newTestModel(t, i18n.English, detailGrantBackend(), wideWidth, 30)
+	for _, from := range areaIDs(en) {
+		openEveryTab(t, en, string(from), func() { drain(en, en.enterArea(from)) })
+	}
+	openEveryTab(t, en, "detail", func() {
+		drain(en, en.enterArea(areaOverview))
+		drain(en, en.enter(areaStacks))
+		send(en, "home", "down", "enter")
+		if en.area != areaDetail {
+			t.Fatalf("the detail did not open: area %s", en.area)
 		}
+	})
+	de := newTestModel(t, i18n.German, detailGrantBackend(), wideWidth, 30)
+	openEveryTab(t, de, "overview", func() { drain(de, de.enterArea(areaOverview)) })
+	release(en, de)
+}
+
+// openEveryTab runs the command of every sub-tab of the shown areas, each after start has shown the place to leave.
+func openEveryTab(t *testing.T, m *Model, from string, start func()) {
+	t.Helper()
+	for _, c := range tabCommands(m) {
+		m.modal = nil
+		start()
+		m.modal = nil // a page that only root can read says so when it is shown, as there is no sudo here
+		runCommand(m, "go "+c.Name)
+		if m.cmdline != nil || m.tabArea() != c.Area || m.activeTab() != c.Tab {
+			t.Fatalf("%s from %s: line open %v, shows %s %s", c.Name, from, m.cmdline != nil, m.tabArea(), m.activeTab())
+		}
+	}
+}
+
+// tabCommands are the commands of the sub-tabs, one for every sub-tab of the shown areas.
+func tabCommands(m *Model) []kittui.Command {
+	var out []kittui.Command
+	for _, c := range m.commands() {
+		if c.Tab != "" && c.Kind == kittui.CommandGo {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+// A form with input asks before a command leaves it, as a change of the area does.
+func TestSubTabCommandAsksBeforeItDropsAForm(t *testing.T) {
+	m := newTestModel(t, i18n.English, detailGrantBackend(), wideWidth, 30)
+	drain(m, m.openTab(areaPlatform, kittui.TabID(pageSchedule)))
+	send(m, "down", "9")
+	if m.set.form == nil || !m.set.form.form.Changed() {
+		t.Fatalf("the form holds no input:\n%s", m.render())
+	}
+	drain(m, m.commandDone(kittui.Command{Area: areaHost, Tab: kittui.TabID(pageUsers)}, true))
+	if m.modal == nil || m.area != areaSettings {
+		t.Fatalf("the input was dropped without a question: area %s", m.area)
+	}
+	send(m, "y")
+	if m.area != areaSystem {
+		t.Errorf("area %s after the answer", m.area)
+	}
+}
+
+func TestShowBansOnlyOpens(t *testing.T) {
+	if k := commandKind(actShowBans); k != kittui.CommandGo {
+		t.Errorf("show bans is %v", k)
 	}
 }
 

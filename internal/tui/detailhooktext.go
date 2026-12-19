@@ -30,7 +30,7 @@ func detailHookEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textDetailHooks:       "Webhooks",
 		textHooksNoReceiver:   "No webhook receiver is set up. Set it up under Deployment > Webhooks.",
-		textHooksNone:         "No webhook for this stack.",
+		textHooksNone:         "No webhook for this stack. {hookadd} adds one.",
 		textHooksWindow:       "The update trigger is Maintenance window: a hook acts only with the trigger Polling or Webhook only.",
 		textHooksNoneToRemove: "This stack has no webhook to remove.",
 		textKeyHookAdd:        "add hook",
@@ -54,7 +54,7 @@ func detailHookGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textDetailHooks:       "Webhooks",
 		textHooksNoReceiver:   "Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.",
-		textHooksNone:         "Kein Webhook für diesen Stack.",
+		textHooksNone:         "Kein Webhook für diesen Stack. {hookadd} legt einen an.",
 		textHooksWindow:       "Der Auslöser ist Wartungsfenster: Ein Hook wirkt erst mit dem Auslöser Abfrage oder Nur Webhook.",
 		textHooksNoneToRemove: "Dieser Stack hat keinen Webhook zum Entfernen.",
 		textKeyHookAdd:        "Hook anlegen",
