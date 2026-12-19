@@ -20,6 +20,8 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
 var update = flag.Bool("update", false, "rewrite the golden files")
@@ -72,7 +74,8 @@ func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, 
 		t.Fatal(err)
 	}
 	// The System area reads the processes of an empty table, not those of the machine.
-	m.proc = t.TempDir()
+	m.sys.proc = t.TempDir()
+	useDemoSystem(m)
 	m.Update(tea.WindowSizeMsg{Width: width, Height: height})
 	fixTimers(t, m)
 	load(t, m)
@@ -83,6 +86,14 @@ func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, 
 
 // testNow is the clock of a test model: 42 seconds into the active run of the demo backend.
 var testNow = time.Date(2026, 10, 30, 15, 0, 42, 0, time.UTC)
+
+// useDemoSystem lets the System area read the invented updates and services, not the package manager and systemd of
+// the machine, which take seconds.
+func useDemoSystem(m *Model) {
+	m.updatesSrc = func(context.Context) (pkgmgr.Overview, error) { return demoUpdates(), nil }
+	m.autoSrc = autoSource(demoAutoForeign(), nil)
+	m.sys.svc.reader = hostservices.Reader{Exec: (&fakeServices{}).exec}
+}
 
 // fixTimers makes the model record its timers and read the fixed clock testNow.
 func fixTimers(t *testing.T, m *Model) {

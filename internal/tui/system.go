@@ -77,11 +77,13 @@ type systemState struct {
 	gen             int
 	loading, loaded bool
 	err             error
-	users           []hostadmin.User
-	groups          []hostadmin.Group
-	userList        *kittui.List
-	groupList       *kittui.List
-	userByID        map[kittui.ItemID]hostadmin.User
+	// proc is the process file system read for the processes of a user; empty is /proc, tests set their own.
+	proc      string
+	users     []hostadmin.User
+	groups    []hostadmin.Group
+	userList  *kittui.List
+	groupList *kittui.List
+	userByID  map[kittui.ItemID]hostadmin.User
 	// busy is set while a change runs in the background after sudo took the password on the terminal.
 	busy bool
 	// changes is the choice of a change for the user changeFor, nil while none is open.

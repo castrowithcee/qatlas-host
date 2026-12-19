@@ -26,7 +26,7 @@ const (
 )
 
 func (m *Model) userHost() hostchange.UserHost {
-	proc := m.proc
+	proc := m.sys.proc
 	if proc == "" {
 		proc = "/proc"
 	}

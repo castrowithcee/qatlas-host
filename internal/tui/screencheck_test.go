@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"context"
 	"errors"
 	"flag"
 	"fmt"
@@ -17,8 +16,6 @@ import (
 	"github.com/castrowithcee/qatlas-kit/tuitest"
 
 	"github.com/castrowithcee/qatlas-host/internal/datadir"
-	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
-	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
 // screenCase opens one screen of the interface on invented data. The screens of tuitest.Check run at the same time
@@ -113,12 +110,9 @@ func newScreenModel(t *testing.T, env tuitest.Env, b *fakeBackend) *Model {
 	if err != nil {
 		t.Fatal(err)
 	}
-	m.proc = t.TempDir()
+	m.sys.proc = t.TempDir()
 	m.makeDirs = func(datadir.Request) (datadir.Result, error) { return datadir.Result{}, nil }
-	// The System area reads the invented updates and services, not the package manager and systemd of the machine.
-	m.updatesSrc = func(context.Context) (pkgmgr.Overview, error) { return demoUpdates(), nil }
-	m.autoSrc = autoSource(demoAutoForeign(), nil)
-	m.sys.svc.reader = hostservices.Reader{Exec: (&fakeServices{}).exec}
+	useDemoSystem(m)
 	// Commands as root are built but never run: the hook only records them.
 	m.root = (&fakeRoot{root: true, reports: func(argv []string) string {
 		if slices.Contains(argv, "journal") {
