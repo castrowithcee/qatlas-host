@@ -1,0 +1,24 @@
+◆ qhost                                                       ⠋ Run web-shop 19:00:30  v1.2.3  ● uncommitted  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
+  Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Commit 4 changes one after the other and roll each out?                                                             
+                                                                                                                        
+  Each entry gets a commit of its own, which is pushed where the folder has a remote. The next one starts when its run  
+  has ended. A stack that fails is taken back and the rest goes on. After a push that fails the rest of that folder does
+  not start. An entry that changed meanwhile is left out.                                                               
+                                                                                                                        
+  demo-stack  /srv/stacks-example                                                                                       
+    demo-stack/.env  modified                                                                                           
+    demo-stack/compose.yaml  modified                                                                                   
+                                                                                                                        
+  mail-relay  /srv/stacks-example                                                                                       
+    mail-relay/.env  modified                                                                                           
+                                                                                                                        
+  shop, shop-worker  /srv/stacks-example                                                                                
+    shared/app.env  modified                                                                                            
+                                                                                                                        
+  Other files  /srv/stacks-example                                                                                      
+    README.md  modified                                                                                                 
+                                                                                                                        
+[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                                       ↑/↓ scroll  19/24

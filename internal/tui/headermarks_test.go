@@ -30,12 +30,11 @@ func TestAClickOnAStateOfTheHeaderOpensItsPage(t *testing.T) {
 		mark    string
 		folders int
 		tab     kittui.TabID
-		changes bool
 	}{
-		{"repository poll failed", 1, kittui.TabID(areaStacks), false},
-		{"uncommitted", 1, kittui.TabID(areaStacks), true},
-		{"uncommitted", 2, kittui.TabID(areaStacks), false},
-		{"Maintenance active", 1, kittui.TabID(pageWindow), false},
+		{"repository poll failed", 1, kittui.TabID(areaStacks)},
+		{"uncommitted", 1, kittui.TabID(areaChanges)},
+		{"uncommitted", 2, kittui.TabID(areaChanges)},
+		{"Maintenance active", 1, kittui.TabID(pageWindow)},
 	} {
 		m := markModel(t, tc.folders)
 		// The header has no room for every state, so only the one to click stays.
@@ -47,8 +46,8 @@ func TestAClickOnAStateOfTheHeaderOpensItsPage(t *testing.T) {
 		}
 		drain(m, m.enterArea(areaHost))
 		clickOn(t, m, tc.mark)
-		if m.tabArea() != areaDeployment || m.activeTab() != tc.tab || (m.shownChanges() != nil) != tc.changes {
-			t.Errorf("%s with %d folders: shows %s %s, changes %v", tc.mark, tc.folders, m.tabArea(), m.activeTab(), m.shownChanges() != nil)
+		if m.tabArea() != areaDeployment || m.activeTab() != tc.tab {
+			t.Errorf("%s with %d folders: shows %s %s", tc.mark, tc.folders, m.tabArea(), m.activeTab())
 		}
 	}
 }

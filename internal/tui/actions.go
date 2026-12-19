@@ -139,8 +139,8 @@ type previewMsg struct {
 	err   error
 }
 
-// busy reports whether a sequence of calls runs.
-func (m *Model) busy() bool { return m.run != nil }
+// busy reports whether a sequence of calls or a commit of chosen changes runs.
+func (m *Model) busy() bool { return m.run != nil || m.chg.ro.running }
 
 // targets are the stacks an action applies to: the ticked ones in list order, or the one under the cursor.
 func (m *Model) targets() (names, engines []string) {

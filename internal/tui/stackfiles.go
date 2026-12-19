@@ -194,9 +194,9 @@ func (m *Model) stacksAction(id kittui.ActionID) (tea.Cmd, bool) {
 	v := m.shownStackFiles()
 	switch {
 	case id == actChanges:
-		return m.openFolderChanges(v)
+		return m.openFolderChanges(v, false)
 	case id == actCommit:
-		return m.commitFolder(v)
+		return m.openFolderChanges(v, true)
 	case id == actHistory:
 		return m.openFolderHistory(v)
 	case v == nil && id == actFiles:
@@ -230,8 +230,7 @@ func (m *Model) stacksBack(msg tea.KeyPressMsg) tea.Cmd {
 		return nil
 	}
 	if c := m.shownChanges(); c != nil {
-		m.changesBack(c, msg)
-		return nil
+		return m.changesBack(c, msg)
 	}
 	v := m.shownStackFiles()
 	if v == nil {

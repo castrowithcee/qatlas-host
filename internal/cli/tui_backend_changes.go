@@ -13,6 +13,10 @@ func (b *engineBackend) SourceChanges(ctx context.Context, path string) (control
 	return onFolder(b, ctx, path, false, func(c *tui.ChannelBackend) (control.SourceChangesResult, error) { return c.SourceChanges(ctx, path) })
 }
 
+func (b *engineBackend) SourceChangesAll(ctx context.Context) (control.SourceChangesAllResult, error) {
+	return onInstance(b, ctx, func(c *tui.ChannelBackend) (control.SourceChangesAllResult, error) { return c.SourceChangesAll(ctx) })
+}
+
 func (b *engineBackend) SourceDiff(ctx context.Context, path, file string) (control.SourceDiffResult, error) {
 	return onFolder(b, ctx, path, false, func(c *tui.ChannelBackend) (control.SourceDiffResult, error) { return c.SourceDiff(ctx, path, file) })
 }

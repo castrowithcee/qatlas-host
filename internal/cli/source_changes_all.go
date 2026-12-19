@@ -17,7 +17,8 @@ const changesAllNote = "Without a folder it lists every bound stack folder of ev
 	"reason why not: conflict, run-active, unreadable (the stack does not load), not-regular (such as a link), secret-like " +
 	"(only with a remote, because the commit is pushed) or too-many-files (more than one commit takes). Stacks that share a " +
 	"changed file are one group, the settings of a stack count as its file, and files of no stack are a group of their own per " +
-	"folder. head is the commit to pass to 'qhost source commit'. A folder that cannot be read shows the error, and the " +
+	"folder. state is a hash of the paths, kinds and contents of the files of the group, the same whatever the head is; " +
+	"empty when a file cannot be hashed. head is the commit to pass to 'qhost source commit'. A folder that cannot be read shows the error, and the " +
 	"others are listed. A remote that refuses the push is only known at the commit."
 
 // engineFolderChanges is the grouped changes of one stack folder with the engine whose deploy service holds it.
@@ -87,6 +88,9 @@ func addChangeGroup(add func(name string, value any), p string, g control.Source
 		add(p+"stacks", strings.Join(g.Stacks, ", "))
 	}
 	add(p+"ready", g.Ready)
+	if g.State != "" {
+		add(p+"state", g.State)
+	}
 	if !g.Ready {
 		add(p+"reason", g.Reason)
 		add(p+"detail", g.Detail)

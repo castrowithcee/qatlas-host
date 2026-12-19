@@ -1,0 +1,24 @@
+◆ qhost      ⠋ Run web-shop 19:00:30  v1.2.3  [esc] back
+  ‹+4 Monitoring Software Network[Deployment]Platform   
+  Stacks(Changes)Runs Containers Proposals +5›          
+────────────────────────────────────────────────────────
+  The changes of /srv/local-example could not be read:  
+  cannot open the repository                            
+      STACK                        FILES  STATE         
+      ───────────────────────────────────────────────── 
+> [x] ▾ demo-stack                 2      ready         
+  [x]     demo-stack/.env                 modified      
+  [x]     demo-stack/compose.yaml         modified      
+  [ ] ▸ mail-relay                 1      ready         
+  [ ] ▸ shop, shop-worker          1      ready         
+  [ ] ▸ wiki                       1      run under way 
+  [ ] ▸ Other files                1      ready         
+                                                        
+                                                        
+╭─ demo-stack ───────────────────────────────── ready ─╮
+│ /srv/stacks-example                                  │
+│ + commits these files as one commit, pushes it where │
+│ the folder has a remote, and rolls the stack out.    │
+╰──────────────────────────────────────────────────────╯
+[ + commit ] [ a all ready ] [ N folder ]               
+[ enter files ] [ / search ] [ ? help ] [ k actions ]   

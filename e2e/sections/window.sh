@@ -778,7 +778,11 @@ scenario_tui() {
 	sleep 0.5
 	tui_has 'previous area' && fail "Tab does not lead from the tab line to the sub-tab line: $(tui_screen)"
 	tui_send Right
+	tui_wait changes 10 tui_page_shown
+	tui_send Right
 	tui_wait 'STARTED' 10
+	tui_send Left
+	tui_wait changes 10 tui_page_shown
 	tui_send Left
 	tui_wait 'CURRENT' 10
 	tui_send Tab
@@ -792,7 +796,9 @@ scenario_tui() {
 	tui_wait 'CURRENT' 10
 	tui_send Home
 	tui_send Up
-	# The sub-tab line has the focus: Right shows the next page, and the list shows no cursor row.
+	# The sub-tab line has the focus: Right shows the next page, the second one is Runs, and the list shows no cursor row.
+	tui_send Right
+	tui_wait changes 10 tui_page_shown
 	tui_send Right
 	tui_wait 'STARTED' 10
 	tui_has 'previous area' && fail "Up from the first row went past the sub-tab line: $(tui_screen)"

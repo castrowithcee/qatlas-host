@@ -66,7 +66,7 @@ func folderChanges(ctx context.Context, src *source) control.SourceFolderChanges
 }
 
 func changeGroup(g engine.ChangeGroup, operation string) control.SourceChangeGroup {
-	out := control.SourceChangeGroup{Stacks: make([]string, len(g.Stacks)), Files: make([]control.SourceChange, len(g.Changes))}
+	out := control.SourceChangeGroup{State: g.State, Stacks: make([]string, len(g.Stacks)), Files: make([]control.SourceChange, len(g.Changes))}
 	for i, name := range g.Stacks {
 		out.Stacks[i] = printable(name)
 	}
