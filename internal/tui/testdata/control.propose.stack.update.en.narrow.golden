@@ -1,0 +1,30 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+5 Software Network Deployment[Control]Platform      
+────────────────────────────────────────────────────────
+  Propose to update a stack                             
+                                                        
+Proposes to update a stack to the versions its update   
+rule allows. Only stacks with an update are offered.    
+Nothing happens on the host until an administrator there
+approves the proposal.                                  
+                                                        
+                    ╔══════════════════════════════════╗
+> Stack             ║ shop, failing                  ▾ ║
+                    ╚══════════════════════════════════╝
+                    Stacks the host reported, with their
+                    engine when it is not the system    
+                    one.                                
+                    ╭──────────────────────────────────╮
+  Reason (optional) │ empty                            │
+                    ╰──────────────────────────────────╯
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+[ F2 save ]  [ esc discard ]                            
+[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] 
+[ k actions ]   tab next field  shift+tab previous field

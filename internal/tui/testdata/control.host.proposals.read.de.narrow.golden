@@ -1,10 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
 ────────────────────────────────────────────────────────
-│ Letztes Backup           2026-10-28 03:05:00 ok      │
-│ Offene Updates           7 (2 Sicherheit), Neustart  │
-│ Neustart nötig           ja                          │
-│ Paketliste aktualisiert  2026-10-28 06:00:00         │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Dateisysteme ───────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                        │
@@ -12,6 +8,10 @@
 ╭─ Alarme: Speicher voll, letzte 24 h ─────────────────╮
 │ 2026-10-28 03:40:00  worker                          │
 │ 2026-10-27 22:15:00  demo (demo-app.service)         │
+╰──────────────────────────────────────────────────────╯
+╭─ Stacks ─────────────────────────────────────────────╮
+│ Dieser Host meldet seine Stacks nicht. Aktualisiere  │
+│ qhost dort, um sie zu sehen.                         │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────╮
 │ Adresse                                 web.example… │

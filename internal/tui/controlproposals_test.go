@@ -27,6 +27,8 @@ func demoProposeHosts() *fakeHosts {
 	h := demoHosts()
 	h.res.Hosts[0].Role = "propose"
 	h.props = demoProposals()
+	h.stackProps = demoStackProposals()
+	h.res.Hosts[0].Stacks = control.HostReading[control.HostStacks]{Available: true, Value: demoStacks()}
 	return h
 }
 
@@ -67,7 +69,7 @@ func TestControlProposalsRoleReadHasNoFormsAndNoRead(t *testing.T) {
 	h.props = demoProposals()
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
 	contains(t, m, "role read", "invites it again with the role propose")
-	send(m, "u", "p", "ctrl+r", "x")
+	send(m, "I", "p", "S", "x")
 	if h.lists != 0 || m.set.form != nil || m.modal != nil {
 		t.Fatalf("a host with the role read: %d reads, form %v, question %v", h.lists, m.set.form != nil, m.modal != nil)
 	}
@@ -81,13 +83,13 @@ func TestControlProposalsRoleReadHasNoFormsAndNoRead(t *testing.T) {
 func TestControlProposeUpdatesAsksNamingTheHostAndSendsOnYes(t *testing.T) {
 	h := demoProposeHosts()
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	send(m, seq(keys("u"), typed("patchday"), keys("f2"))...)
+	send(m, seq(keys("I"), typed("patchday"), keys("f2"))...)
 	contains(t, m, "Propose to web.example.org to install", "Reason: patchday", "Nothing changes on web.example.org")
 	send(m, "n")
 	if len(h.proposed) != 0 || m.modal != nil {
 		t.Fatalf("cancelling sent %v", h.proposed)
 	}
-	send(m, seq(keys("u", "f2", "y"))...)
+	send(m, seq(keys("I", "f2", "y"))...)
 	if len(h.proposed) != 1 || !h.proposed[0].Updates || h.proposed[0].Host != "web.example.org" || h.proposed[0].Reason != "" {
 		t.Fatalf("sent %+v", h.proposed)
 	}
@@ -113,13 +115,13 @@ func TestControlProposeRecipeOffersOnlyWhatCanBeProposed(t *testing.T) {
 func TestControlProposeServiceNeedsTheFullName(t *testing.T) {
 	h := demoProposeHosts()
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	send(m, seq(keys("ctrl+r"), typed("nginx"), keys("f2"))...)
+	send(m, seq(keys("S"), typed("nginx"), keys("f2"))...)
 	contains(t, m, "full name of one service")
 	if m.set.form == nil || len(h.proposed) != 0 {
 		t.Fatal("a short name went on")
 	}
 	m = proposeModel(t, i18n.English, h, wideWidth, 80)
-	send(m, seq(keys("ctrl+r"), typed("nginx.service"), keys("f2"))...)
+	send(m, seq(keys("S"), typed("nginx.service"), keys("f2"))...)
 	contains(t, m, "Propose to web.example.org to restart", "nginx.service?")
 	send(m, "y")
 	if len(h.proposed) != 1 || h.proposed[0].RestartService != "nginx.service" {
@@ -130,7 +132,7 @@ func TestControlProposeServiceNeedsTheFullName(t *testing.T) {
 func TestControlProposeReasonIsChecked(t *testing.T) {
 	h := demoProposeHosts()
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	send(m, seq(keys("u"), typed(strings.Repeat("a", 501)), keys("f2"))...)
+	send(m, seq(keys("I"), typed(strings.Repeat("a", 501)), keys("f2"))...)
 	contains(t, m, "at most 500 characters")
 	if len(h.proposed) != 0 || m.modal != nil {
 		t.Fatal("a reason that is too long went on")
@@ -139,6 +141,7 @@ func TestControlProposeReasonIsChecked(t *testing.T) {
 
 func TestControlWithdrawOffersOpenProposalsOnly(t *testing.T) {
 	h := demoProposeHosts()
+	h.stackProps = nil
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
 	send(m, "x")
 	contains(t, m, "Withdraw a proposal", "Restart the service demo-app.service")
@@ -149,7 +152,7 @@ func TestControlWithdrawOffersOpenProposalsOnly(t *testing.T) {
 		t.Fatalf("withdrawn %+v", h.withdrawn)
 	}
 	h2 := demoProposeHosts()
-	h2.props = h2.props[1:]
+	h2.stackProps, h2.props = nil, h2.props[1:]
 	m = proposeModel(t, i18n.English, h2, wideWidth, 80)
 	send(m, "x")
 	if m.set.form != nil || !strings.Contains(m.notice, "no open proposal") {
@@ -183,13 +186,13 @@ func TestControlUnclearSendIsNotRepeatedAndReadsTheList(t *testing.T) {
 	h := demoProposeHosts()
 	h.sendErr = &control.Error{Code: control.CodeCoupledUnclear, Message: "no valid answer"}
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	send(m, "u", "f2", "y")
+	send(m, "I", "f2", "y")
 	contains(t, m, "The request to web.example.org failed", "may have arrived", "never sent again by itself")
 	if h.lists != 2 {
 		t.Fatalf("%d reads, want the list read after an unclear answer", h.lists)
 	}
 	h.sendErr = &control.Error{Code: control.CodeCoupledUnreachable, Message: "x"}
-	send(m, "esc", "u", "f2", "y")
+	send(m, "esc", "I", "f2", "y")
 	if h.lists != 2 {
 		t.Fatal("the list was read after a failure that sent nothing")
 	}
@@ -200,7 +203,7 @@ func TestControlRefusalAndForeignTextAreEscaped(t *testing.T) {
 	h.sendErr = &control.Error{Code: control.CodeCoupledRefused, Message: "no \x1b[31mway (not-allowed)"}
 	h.props[0].Args = []string{"evil\x1b]0;x\a.service"}
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	send(m, "u", "f2", "y")
+	send(m, "I", "f2", "y")
 	contains(t, m, "The host refused: no")
 	if screen := m.render(); strings.Contains(screen, "\x1b[31mway") || strings.Contains(screen, "\a") {
 		t.Fatalf("a control sequence of the host reached the screen:\n%q", screen)
@@ -222,7 +225,7 @@ func TestControlAnswersOfAClosedOrChangedViewAreDropped(t *testing.T) {
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
 	gen := m.ctl.props.gen
 	send(m, "esc")
-	m.Update(ctlPropListMsg{gen: gen, host: "web.example.org", res: control.StationProposalsResult{Proposals: demoProposals()}})
+	m.Update(ctlPropListMsg{gen: gen, host: "web.example.org", res: control.ControlProposalsResult{StationProposalsResult: control.StationProposalsResult{Proposals: demoProposals()}}})
 	m.Update(ctlSentMsg{ctlPropListMsg: ctlPropListMsg{gen: gen, host: "web.example.org"}})
 	if m.modal != nil || m.ctl.props.read || m.ctl.props.list != nil {
 		t.Fatalf("an answer of a closed view was taken: %+v", m.ctl.props)
@@ -233,7 +236,7 @@ func TestControlAnswersOfAClosedOrChangedViewAreDropped(t *testing.T) {
 	}
 	send(m, "enter")
 	m.Update(ctlPropListMsg{gen: gen, host: "web.example.org"})
-	if len(m.ctl.props.list) != len(demoProposals()) {
+	if len(m.ctl.props.list) != len(demoProposals())+len(demoStackProposals()) {
 		t.Fatal("an answer of an earlier view replaced the list")
 	}
 }

@@ -18,7 +18,7 @@ For an open stack settings or window proposal the effect comes first and lists o
 - {reload} reads the proposal again.
 - {back} returns to the list.
 
-The effect is only read, never applied. Read every value, especially a backup command, which runs on the host later.
+For a stack action from a control station to update, the effect lists the variable with the version in force and the version the update would set, as the stored update check offers it now. If it offers none, approving is refused. The effect is only read, never applied. Read every value, especially a backup command, which runs on the host later.
 Without root, the effect of a stack folder is worked out when you approve it, and the sudo password is asked then.
 {approve} and {reject} are refused with a note when the proposal is no longer open or this version cannot approve it. If the content cannot be read or this version cannot show the kind, the screen says so.
 

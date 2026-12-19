@@ -8,7 +8,7 @@ var controlShortHelp = map[string]string{
 - invite prints a token, once, that a control station pastes to couple with this host; it needs root.
 - remove ends the access of a station; it and stacks-access need root.
 - redeem takes the token of another host and couples this host to it; it needs root and asks for the token without echo.
-- hosts shows the hosts this host is coupled to with state, version, load, alerts, last backup and open updates; it needs the purpose area control (sudo qhost area on control) and no sudo for administrators.
+- hosts shows the hosts this host is coupled to with state, version, load, alerts, last backup, open updates and stacks; it needs the purpose area control (sudo qhost area on control) and no sudo for administrators.
 - rekey swaps the key of this host on every coupled host without a new token; backup-keys shows the kept backup keys of the coupled hosts, also of a lost one; both need root.
 - group puts the coupled hosts into named groups that only order the list; route sets how a host is reached, directly or over qrelay. Both need root.
 - propose, proposals and withdraw send a coupled host a proposal, list the sent ones and take one back; no sudo.

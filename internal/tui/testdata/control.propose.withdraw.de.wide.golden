@@ -7,7 +7,7 @@ Schließt einen offenen Vorschlag dieser Leitstelle auf dem Host. Ein Vorschlag,
 hat, bleibt, wie er ist.                                                                                                
                                                                                                                         
             ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Vorschlag ║ 10-28 09:00  Den Dienst demo-app.service neu starten                                                   ▾ ║
+> Vorschlag ║ 10-28 10:00  Den Stack web aktualisieren                                                               ▾ ║
             ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
             Nur offene Vorschläge lassen sich zurückziehen.                                                             
                                                                                                                         

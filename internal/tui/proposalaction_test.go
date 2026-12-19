@@ -5,6 +5,8 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-kit/i18n"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -129,7 +131,7 @@ func TestUpdateActionShowsTheVersionsAndRunsTheUpdateOfTheStackAlone(t *testing.
 	b := updateActionBackend(true)
 	m := proposalOpen(t, b, true, stackActionFirstRow)
 	contains(t, m, "control station office", "within its update rule", "APP_VERSION: 1.4.2 -> 1.5.0")
-	send(m, "A")
+	send(m, "y")
 	send(m, "y")
 	if len(b.updateArgs) != 1 || b.updateArgs[0].Version != "" || !slices.Equal(b.updateArgs[0].Stacks, []string{"demo"}) ||
 		len(b.proposalResults) != 1 || !b.proposalResults[0].Applied {
@@ -141,8 +143,16 @@ func TestUpdateActionCannotBeApprovedWithoutAnOfferedUpdate(t *testing.T) {
 	b := updateActionBackend(false)
 	m := proposalOpen(t, b, true, stackActionFirstRow)
 	contains(t, m, "offers no update")
-	send(m, "A")
+	send(m, "y")
 	if len(b.proposalApproves) != 0 || len(b.updateArgs) != 0 {
 		t.Fatal("an approval went through")
+	}
+}
+
+func TestProposalListNamesTheControlStationOfAStackProposal(t *testing.T) {
+	for lang, want := range map[i18n.Lang]string{i18n.English: "control station office", i18n.German: "Leitstelle office"} {
+		m := proposalModel(t, lang, updateActionBackend(true), true, 120, 41)
+		send(m, "go:proposals")
+		contains(t, m, want)
 	}
 }

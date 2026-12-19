@@ -31,6 +31,8 @@ func (m *Model) detailButtons() []kittui.Hint {
 // update of the stack the overview of the detail shows, or on a container; false where none does.
 func (m *Model) stackAction(id kittui.ActionID) (tea.Cmd, bool) {
 	switch {
+	case m.area == areaControl:
+		return m.controlAction(id)
 	case m.stackKeyActs(id):
 		return m.beginAction(actionKinds[id]), true
 	case m.area == areaDetail && id == actUpdate && m.pick == nil && !m.formTab():

@@ -82,7 +82,7 @@ func newHostList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, err
 				return kittui.StyleWarn
 			}
 			return kittui.StyleText
-		}}, {Title: textColCtlVersion, Optional: true},
+		}}, {Title: textColCtlFailing, Optional: true, Right: true, Tone: failingTone(text)}, {Title: textColCtlVersion, Optional: true},
 		{Title: textColCtlCPU, Optional: true, Right: true}, {Title: textColCtlMemory, Optional: true, Right: true},
 		{Title: textColCtlDisk, Optional: true, Right: true}, {Title: textColCtlChecked, Optional: true}, {Title: textColCtlRoute, Optional: true},
 		{Title: textColCtlAlerts, Optional: true, Right: true}, {Title: textColCtlBackup, Optional: true, Dimmed: true, Tone: readingTone(text)},
@@ -253,7 +253,7 @@ func (m *Model) fillHosts(hosts []control.HostEntry) {
 			swap = t.Lookup(textCtlSwapOpen)
 		}
 		grouped = grouped || h.Group != ""
-		items[i] = kittui.ListItem{ID: id, Group: h.Group, SearchText: h.Group, Cells: []string{controlHostLabel(h), m.controlWord(h), swap, version, cpu, mem, disk, m.controlChecked(h), m.wayWord(h.Route), alerts, m.backupCell(h), m.updatesCell(h)}}
+		items[i] = kittui.ListItem{ID: id, Group: h.Group, SearchText: h.Group, Cells: []string{controlHostLabel(h), m.controlWord(h), swap, m.failingCell(h), version, cpu, mem, disk, m.controlChecked(h), m.wayWord(h.Route), alerts, m.backupCell(h), m.updatesCell(h)}}
 		c.byID[id] = h
 	}
 	if err := c.list.SetItems(items); err != nil {

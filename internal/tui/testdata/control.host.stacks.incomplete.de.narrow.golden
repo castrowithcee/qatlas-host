@@ -1,0 +1,60 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+────────────────────────────────────────────────────────
+  web.example.org                                       
+                                                        
+╭─ Zustand ────────────────────────────────────────────╮
+│ Zustand            erreichbar                        │
+│ Zuletzt abgefragt  2026-10-28 09:30:00               │
+╰──────────────────────────────────────────────────────╯
+╭─ Messwerte ──────────────────────────────────────────╮
+│ Version                  v1.4.0                      │
+│ CPU                      12 %                        │
+│ Kerne                    4                           │
+│ Last 1/5/15 min          0.50 / 0.40 / 0.30          │
+│ Speicher                 2.0 GiB / 8.0 GiB  25 %     │
+│ Swap                     0 B / 2.0 GiB  0 %          │
+│ Alarme                   2                           │
+│ Letztes Backup           2026-10-28 03:05:00 ok      │
+│ Offene Updates           7 (2 Sicherheit), Neustart  │
+│ Neustart nötig           ja                          │
+│ Paketliste aktualisiert  2026-10-28 06:00:00         │
+╰──────────────────────────────────────────────────────╯
+╭─ Dateisysteme ───────────────────────────────────────╮
+│ /  40.0 GiB / 100.0 GiB  40 %                        │
+╰──────────────────────────────────────────────────────╯
+╭─ Alarme: Speicher voll, letzte 24 h ─────────────────╮
+│ 2026-10-28 03:40:00  worker                          │
+│ 2026-10-27 22:15:00  demo (demo-app.service)         │
+╰──────────────────────────────────────────────────────╯
+╭─ Stacks ─────────────────────────────────────────────╮
+│ shop  gestört                                        │
+│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, Update auf 16.2;   │
+│   letzter Lauf: failed 10-28 03:05                   │
+│ web  läuft                                           │
+│   1.2.3, Update auf 1.3.0; letzter Lauf: ok 10-28    │
+│   03:05                                              │
+│ blog  rootless:alice  pausiert                       │
+│ mail  rootless:alice  gesperrt                       │
+│   4.1                                                │
+│                                                      │
+│ Die Liste ist unvollständig: Ein Deploy-Dienst des   │
+│ Hosts hat nicht geantwortet oder ließ sich nicht     │
+│ vollständig lesen.                                   │
+│                                                      │
+│ Die Liste ist gekürzt: Der Host hat mehr Stacks, als │
+│ er meldet.                                           │
+│                                                      │
+│ Diese Leitstelle hat die Rolle lesen und sieht die   │
+│ Stacks nur. Für Vorschläge braucht sie die Rolle     │
+│ anfragen, siehe Vorschläge unten.                    │
+╰──────────────────────────────────────────────────────╯
+╭─ Kopplung ───────────────────────────────────────────╮
+│ Adresse                                 web.example… │
+│ Port                                    22           │
+│ Über qrelay                             -            │
+│ Zuletzt genutzter Weg                   -            │
+│ Typ des Host-Keys                       ssh-ed25519  │
+│ Kennung dieser Leitstelle auf dem Host  office       │
+[ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ]           
+[ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 

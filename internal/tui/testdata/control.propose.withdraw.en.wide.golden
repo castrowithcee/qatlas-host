@@ -6,7 +6,7 @@
 Closes an open proposal of this station on the host. A proposal that an administrator decided already stays as it is.   
                                                                                                                         
            ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Proposal ║ 10-28 09:00  Restart the service demo-app.service                                                       ▾ ║
+> Proposal ║ 10-28 10:00  Update the stack web                                                                       ▾ ║
            ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
            Only open proposals can be withdrawn.                                                                        
                                                                                                                         

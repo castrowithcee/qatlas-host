@@ -20,12 +20,12 @@ import (
 // StationProposer asks a coupled host about the proposals of this station through the host service. A HostsReader
 // may implement it; the view of a host offers proposals only then.
 type StationProposer interface {
-	ControlProposals(ctx context.Context, host string) (control.StationProposalsResult, error)
+	ControlProposals(ctx context.Context, host string) (control.ControlProposalsResult, error)
 	ControlPropose(ctx context.Context, args control.ControlProposeArgs) (control.StationProposal, error)
 	ControlWithdraw(ctx context.Context, args control.ControlWithdrawArgs) (control.StationProposal, error)
 }
 
-func (h *HostChannel) ControlProposals(ctx context.Context, host string) (res control.StationProposalsResult, err error) {
+func (h *HostChannel) ControlProposals(ctx context.Context, host string) (res control.ControlProposalsResult, err error) {
 	err = client.Do(ctx, h.endpoint, control.CoupledTimeout, control.ControlProposalsCommand, control.ControlProposalsArgs{Host: host}, &res)
 	return res, err
 }
@@ -49,8 +49,10 @@ type ctlProps struct {
 	reading bool
 	sending bool
 	err     error
-	list    []control.StationProposal
-	more    bool
+	list    []control.CoupledProposal
+	// more says older proposals are left out; stacksGone, stacksMore and stacksPart say the same of the proposals for
+	// stacks: the host gave none, left older ones out, or a deploy service did not answer.
+	more, stacksGone, stacksMore, stacksPart bool
 }
 
 // ctlPropListMsg carries a read of the list; ctlSentMsg the result of a proposal or a withdrawal and, after a
@@ -58,7 +60,7 @@ type ctlProps struct {
 type ctlPropListMsg struct {
 	gen  int
 	host string
-	res  control.StationProposalsResult
+	res  control.ControlProposalsResult
 	err  error
 }
 
@@ -130,7 +132,8 @@ func (m *Model) takeList(msg ctlPropListMsg) {
 	pr := &m.ctl.props
 	pr.read, pr.err = true, msg.err
 	if msg.err == nil {
-		pr.list, pr.more = msg.res.Proposals, msg.res.More
+		pr.list, pr.more = msg.res.Merged(), msg.res.More
+		pr.stacksGone, pr.stacksMore, pr.stacksPart = msg.res.StacksUnavailable, msg.res.StackMore, msg.res.StackUnanswered
 	}
 }
 
@@ -203,10 +206,13 @@ func (m *Model) ctlFailure(err error) (why, next string) {
 }
 
 // ctlKind is the change of a proposal in words.
-func (m *Model) ctlKind(p control.StationProposal) string {
+func (m *Model) ctlKind(p control.CoupledProposal) string {
 	t, arg := m.text, ""
 	if len(p.Args) > 0 {
 		arg = kittui.Escape(p.Args[0])
+	}
+	if id, ok := stackKinds[p.Action]; ok {
+		return t.Lookup(id, stackLabel(p.Stack, p.Engine))
 	}
 	switch {
 	case p.Action == "packages.upgrade":
@@ -218,6 +224,10 @@ func (m *Model) ctlKind(p control.StationProposal) string {
 	}
 	return t.Lookup(textCtlKindOther, kittui.Escape(p.Action+" "+strings.Join(p.Args, " ")))
 }
+
+// stackKinds are the changes of a proposal for a stack, by the action Merged gives it.
+var stackKinds = map[string]kittui.TextID{"stack." + control.StackActionRestart: textCtlKindRestart,
+	"stack." + control.StackActionUpdate: textCtlKindUpdate, "stack." + control.StackActionDeploy: textCtlKindDeploy}
 
 // ctlState is the state of a proposal in words and its tone.
 func (m *Model) ctlState(state string) (string, kittui.TextStyle) {
@@ -258,7 +268,8 @@ func (m *Model) controlProposalLines(h control.HostEntry, w int) []string {
 	case !pr.read:
 		return append(append(out, ""), m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlPropReading), w)...)
 	case len(pr.list) == 0 && pr.err == nil:
-		return append(append(out, ""), m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textCtlPropNone), w)...)
+		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textCtlPropNone), w)...)
+		return append(out, m.ctlProposalNotes(w)...)
 	}
 	return append(out, m.ctlProposalRows(w)...)
 }
@@ -280,11 +291,32 @@ func (m *Model) ctlProposalRows(w int) []string {
 		}
 		failed = failed || p.State == control.ProposalFailed
 	}
-	if pr.more {
-		out = append(out, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlPropMore), w)...)
-	}
+	out = append(out, m.ctlProposalNotes(w)...)
 	if failed {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlPropFailedNote), w)...)
 	}
 	return out
+}
+
+// ctlProposalNotes say that the list is not complete.
+func (m *Model) ctlProposalNotes(w int) []string {
+	pr := &m.ctl.props
+	var out []string
+	for _, n := range []struct {
+		on bool
+		id kittui.TextID
+	}{{pr.more, textCtlPropMore}, {pr.stacksGone, textCtlPropNoStacks}, {pr.stacksMore, textCtlPropStacksMore}, {pr.stacksPart, textCtlPropStacksPart}} {
+		if n.on {
+			out = append(out, m.wrapped(detailIndent, kittui.StyleHint, m.text.Lookup(n.id), w)...)
+		}
+	}
+	return out
+}
+
+// stackLabel names a stack for a sentence: the engine follows in brackets unless it is the system one.
+func stackLabel(name, engine string) string {
+	if tag := engineTag(engine); tag != "" {
+		return kittui.Escape(name) + " (" + kittui.Escape(tag) + ")"
+	}
+	return kittui.Escape(name)
 }

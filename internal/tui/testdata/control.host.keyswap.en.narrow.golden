@@ -27,6 +27,10 @@
 │ 2026-10-28 03:40:00  worker                          │
 │ 2026-10-27 22:15:00  demo (demo-app.service)         │
 ╰──────────────────────────────────────────────────────╯
+╭─ Stacks ─────────────────────────────────────────────╮
+│ This host does not report its stacks. Update qhost   │
+│ there to see them.                                   │
+╰──────────────────────────────────────────────────────╯
 ╭─ Pairing ────────────────────────────────────────────╮
 │ Address                         web.example.org      │
 │ Port                            22                   │
@@ -40,9 +44,5 @@
 │ Host key fingerprint                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 │                                                      │
-│ Key swap  open                                       │
-│ This host still accepts only an older key of this    │
-│ control station. It is moved at its next contact     │
-│ while the purpose area control is on, or by the next │
 [ g group ] [ o way ] [ s show keys ] [ esc back ]      
 [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

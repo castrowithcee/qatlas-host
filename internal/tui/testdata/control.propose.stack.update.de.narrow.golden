@@ -1,0 +1,30 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+────────────────────────────────────────────────────────
+  Vorschlag: Stack aktualisieren                        
+                                                        
+Schlägt vor, einen Stack auf die Versionen zu setzen,   
+die seine Update-Regel erlaubt. Angeboten werden nur    
+Stacks mit einem Update. Auf dem Host geschieht nichts, 
+bis dort ein Admin den Vorschlag freigibt.              
+                                                        
+                   ╔═══════════════════════════════════╗
+> Stack            ║ shop, gestört                   ▾ ║
+                   ╚═══════════════════════════════════╝
+                   Stacks, die der Host gemeldet hat,   
+                   mit ihrer Engine, wenn sie nicht     
+                   system ist.                          
+                   ╭───────────────────────────────────╮
+  Grund (optional) │ leer                              │
+                   ╰───────────────────────────────────╯
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                     
+[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ]  
+[ ? Hilfe ] [ k Aktionen ]             tab Nächstes Feld

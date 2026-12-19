@@ -29,7 +29,8 @@ const actStationRekey kittui.ActionID = "rekeystation"
 
 // stationKeys are the actions of the control stations page beyond the standard ones.
 func stationKeys() []kittui.Action {
-	return []kittui.Action{act(actPair, kittui.LevelLetter, textKeyPair, "p"), act(actStationRekey, kittui.LevelLetter, textKeyStationRekey, "u")}
+	return []kittui.Action{act(actPair, kittui.LevelLetter, textKeyPair, "p"), act(actStationRekey, kittui.LevelLetter, textKeyStationRekey, "u"),
+		act(actStationAccess, kittui.LevelLetter, textKeyStationAccess, "s")}
 }
 
 const (
@@ -85,6 +86,9 @@ func (m *Model) stationIDTaken(id string) bool {
 func (m *Model) submitStationForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	if f.kind == formCtlGroup || f.kind == formCtlGroupRename {
 		return m.submitGroupForm(f, v)
+	}
+	if f.kind == formStationAccess {
+		return m.submitStationAccess(v)
 	}
 	if f.kind == formCtlRoute {
 		return m.submitRouteForm(f, v)

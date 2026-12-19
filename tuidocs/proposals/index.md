@@ -14,7 +14,7 @@ Proposals are changes that people without root submitted for you to review. Noth
 - {reload} reads the list again.
 - {menu} switches to another area and {quit} leaves.
 
-Each row shows the kind, who submitted it (a person, or a control station as "control station <id>"), when, when it expires and its state: open, approving, applied, failed, rejected, withdrawn or expired. Only open proposals can be decided.
+Each row shows the kind, who submitted it (a person, or a control station as "control station <id>"), when, when it expires and its state: open, approving, applied, failed, rejected, withdrawn or expired. Only open proposals can be decided. A control station with the role propose may also propose a restart, an update or a deploy of a stack, as a proposal of the kind stack action; nothing happens to the stack before you approve it.
 After the start, a notice tells you how many open proposals wait.
 
 Details: `qhost help proposals`, `man qhost-proposal`.

@@ -1,0 +1,30 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Vorschlag: Stack ausrollen                                                                                            
+                                                                                                                        
+Schlägt vor, einen Stack aus seinem Repository auszurollen. Auf dem Host geschieht nichts, bis dort ein Admin den       
+Vorschlag freigibt.                                                                                                     
+                                                                                                                        
+                   ╔═══════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Stack            ║ shop, gestört                                                                                   ▾ ║
+                   ╚═══════════════════════════════════════════════════════════════════════════════════════════════════╝
+                   Stacks, die der Host gemeldet hat, mit ihrer Engine, wenn sie nicht system ist.                      
+                   ╭───────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Grund (optional) │ leer                                                                                              │
+                   ╰───────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ] [ k Aktionen ]                      tab Nächstes Feld

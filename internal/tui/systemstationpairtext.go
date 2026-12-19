@@ -70,8 +70,8 @@ func stationPairEnglish() map[kittui.TextID]string {
 		textFieldStationExpires: "Valid for",
 		textFieldStationAddress: "Address of this host",
 		textFieldStationRole:    "Role",
-		textHintStationRole: "Read: the station sees status, load, alerts, last backup and open updates of this host and changes nothing. " +
-			"Propose: it sees the same and may also propose changes, which only an admin on this host can run.",
+		textHintStationRole: "Read: the station sees status, load, alerts, last backup, open updates and the stacks of this host and changes nothing. " +
+			"Propose: it sees the same and may also propose changes, such as updates, a service restart or a restart, update or deploy of a stack, which only an admin on this host can run.",
 		textFieldStationKeep: "Keep the backup keys",
 		textHintStationKeep: "Yes: the station keeps a copy of the key of every backup target of this host, encrypted so that only the station can read it. " +
 			"If this host is lost, the station shows the keys and the backups can be read again. It never gets access to the targets themselves. No: it keeps none.",
@@ -130,8 +130,8 @@ func stationPairGerman() map[kittui.TextID]string {
 		textFieldStationExpires: "Gültig für",
 		textFieldStationAddress: "Adresse dieses Hosts",
 		textFieldStationRole:    "Rolle",
-		textHintStationRole: "Lesen: Die Leitstelle sieht Zustand, Auslastung, Alarme, letztes Backup und offene Updates dieses Hosts und ändert nichts. " +
-			"Anfragen: Sie sieht dasselbe und darf zusätzlich Änderungen vorschlagen, ausführen kann sie nur ein Admin auf diesem Host.",
+		textHintStationRole: "Lesen: Die Leitstelle sieht Zustand, Auslastung, Alarme, letztes Backup, offene Updates und die Stacks dieses Hosts und ändert nichts. " +
+			"Anfragen: Sie sieht dasselbe und darf zusätzlich Änderungen vorschlagen, etwa Updates, den Neustart eines Dienstes oder Neustart, Update oder Deploy eines Stacks, ausführen kann sie nur ein Admin auf diesem Host.",
 		textFieldStationKeep: "Backup-Schlüssel verwahren",
 		textHintStationKeep: "Ja: Die Leitstelle verwahrt eine Kopie des Schlüssels jedes Backup-Ziels dieses Hosts, so verschlüsselt, dass nur sie sie lesen kann. " +
 			"Geht dieser Host verloren, zeigt sie die Schlüssel, und die Backups lassen sich wieder lesen. Zu den Zielen selbst bekommt sie keinen Zugang. Nein: Sie verwahrt keinen.",

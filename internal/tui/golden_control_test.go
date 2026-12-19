@@ -54,11 +54,51 @@ func TestGoldenControlHostProposalsUnsupported(t *testing.T) {
 }
 
 func TestGoldenControlProposeForms(t *testing.T) {
-	for name, key := range map[string]string{"updates": "u", "recipe": "p", "service": "ctrl+r", "withdraw": "x"} {
+	for name, key := range map[string]string{"updates": "I", "recipe": "p", "service": "S", "withdraw": "x"} {
 		goldenControl(t, "control.propose."+name, 30, demoProposeHosts, "enter", key)
 	}
 }
 
 func TestGoldenControlProposeAsk(t *testing.T) {
-	goldenControl(t, "control.propose.ask", 44, demoProposeHosts, "enter", "u", "f2")
+	goldenControl(t, "control.propose.ask", 44, demoProposeHosts, "enter", "I", "f2")
+}
+
+func TestGoldenControlStacksList(t *testing.T) {
+	goldenControl(t, "control.list.stacks", goldenRows+6, demoStackHosts)
+}
+
+func TestGoldenControlStacksHost(t *testing.T) {
+	goldenControl(t, "control.host.stacks", 60, demoStackHosts, "enter")
+}
+
+func TestGoldenControlStacksOlderHost(t *testing.T) {
+	goldenControl(t, "control.host.stacks.old", 60, demoHosts, "enter")
+}
+
+func TestGoldenControlStacksIncomplete(t *testing.T) {
+	goldenControl(t, "control.host.stacks.incomplete", 60, func() *fakeHosts {
+		h := demoStackHosts()
+		st := demoStacks()
+		st.Unanswered, st.More = true, true
+		h.res.Hosts[0].Stacks.Value = st
+		return h
+	}, "enter")
+}
+
+func TestGoldenControlStackForms(t *testing.T) {
+	for name, key := range map[string]string{"restart": "ctrl+r", "update": "u", "deploy": "a"} {
+		goldenControl(t, "control.propose.stack."+name, 30, demoProposeHosts, "enter", key)
+	}
+}
+
+func TestGoldenControlStackAsk(t *testing.T) {
+	goldenControl(t, "control.propose.stack.ask", 44, demoProposeHosts, "enter", "u", "f2")
+}
+
+func TestGoldenControlMixedProposals(t *testing.T) {
+	goldenControl(t, "control.host.proposals.mixed", 90, func() *fakeHosts {
+		h := demoProposeHosts()
+		h.listed = control.ControlProposalsResult{StackUnanswered: true}
+		return h
+	}, "enter", "end")
 }

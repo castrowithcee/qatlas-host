@@ -1,12 +1,12 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  HOST                 STATE                       KEY SWAP  VERSION   CPU  MEMORY  DISK /  CHECKED              WAY    
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> web.example.org      reachable                   -         v1.4.0   12 %    25 %    40 %  2026-10-28 09:30:00  direct 
-  db.example.org:2222  unreachable: qrelay denied  -         -           -       -       -  2026-10-28 09:30:00  -      
-  new.example.org      not checked yet             -         -           -       -       -  never                -      
-  laptop (alice)       reachable                   -         -           -       -       -  never                qrelay 
+  HOST                 STATE                       KEY SWAP        FAILING  VERSION   CPU  MEMORY  DISK /               
+  ───────────────────────────────────────────────────────────────────────────────────────────────────────               
+> web.example.org      reachable                   -         not available  v1.4.0   12 %    25 %    40 %               
+  db.example.org:2222  unreachable: qrelay denied  -         not available  -           -       -       -               
+  new.example.org      not checked yet             -         not available  -           -       -       -               
+  laptop (alice)       reachable                   -         not available  -           -       -       -               
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -38,7 +38,7 @@
                                                                                                                         
                                                                                                                         
   This host logs in to each host in the list over SSH every 5 minutes with its own key and asks only fixed read         
-  questions: version, load, alerts, last backup, open updates and the encrypted backup keys this station may keep. It   
-  changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host. Press R to 
-  ask them now.                                                                                                         
+  questions: version, load, alerts, last backup, open updates, stacks and the encrypted backup keys this station may    
+  keep. It changes nothing on the hosts by itself: a proposal is sent only when you send one from the view of a host.   
+  Press R to ask them now.                                                                                              
 [ ? help ] [ k actions ]                                                                                             1/4

@@ -1,15 +1,15 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
 ────────────────────────────────────────────────────────
-│ Neustart nötig           ja                          │
-│ Paketliste aktualisiert  2026-10-28 06:00:00         │
-╰──────────────────────────────────────────────────────╯
-╭─ Dateisysteme ───────────────────────────────────────╮
-│ /  40.0 GiB / 100.0 GiB  40 %                        │
-╰──────────────────────────────────────────────────────╯
-╭─ Alarme: Speicher voll, letzte 24 h ─────────────────╮
-│ 2026-10-28 03:40:00  worker                          │
-│ 2026-10-27 22:15:00  demo (demo-app.service)         │
+│ shop  gestört                                        │
+│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, Update auf 16.2;   │
+│   letzter Lauf: failed 10-28 03:05                   │
+│ web  läuft                                           │
+│   1.2.3, Update auf 1.3.0; letzter Lauf: ok 10-28    │
+│   03:05                                              │
+│ blog  rootless:alice  pausiert                       │
+│ mail  rootless:alice  gesperrt                       │
+│   4.1                                                │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────╮
 │ Adresse                                 web.example… │
@@ -40,5 +40,5 @@
 │ Nächster Schritt: Aktualisiere qhost auf dem Host    │
 │ und drücke dann R.                                   │
 ╰──────────────────────────────────────────────────────╯
-[ u Updates einspielen ] [ p Rezept installieren ]      
+[ I Updates einspielen ] [ p Rezept installieren ]      
 [ ? Hilfe ] [ k Aktionen ]                              

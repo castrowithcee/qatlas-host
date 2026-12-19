@@ -27,6 +27,10 @@
 │ 2026-10-28 03:40:00  worker                          │
 │ 2026-10-27 22:15:00  demo (demo-app.service)         │
 ╰──────────────────────────────────────────────────────╯
+╭─ Stacks ─────────────────────────────────────────────╮
+│ Dieser Host meldet seine Stacks nicht. Aktualisiere  │
+│ qhost dort, um sie zu sehen.                         │
+╰──────────────────────────────────────────────────────╯
 ╭─ Kopplung ───────────────────────────────────────────╮
 │ Adresse                                 web.example… │
 │ Port                                    22           │
@@ -36,9 +40,5 @@
 │ Kennung dieser Leitstelle auf dem Host  office       │
 │ Rolle                                   lesen        │
 │ Gekoppelt seit                          2026-10-20 … │
-│ Gruppe                                  -            │
-│ Fingerabdruck des Host-Keys                          │
-│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
-╰──────────────────────────────────────────────────────╯
 [ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ]           
 [ esc Zurück ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ] 

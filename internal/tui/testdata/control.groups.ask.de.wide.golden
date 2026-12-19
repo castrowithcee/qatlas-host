@@ -1,14 +1,14 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      HOST                 ZUSTAND                              SCHLÜSSELTAUSCH  VERSION   CPU  SPEICHER  PLATTE /      
-      ────────────────────────────────────────────────────────────────────────────────────────────────────────────      
+      HOST                 ZUSTAND                              SCHLÜSSELTAUSCH          GESTÖRT  VERSION   CPU         
+      ─────────────────────────────────────────────────────────────────────────────────────────────────────────         
   ▾ ■ Customers (1)                                                                                                     
-      web.example.org      erreichbar                           -                v1.4.0   12 %      25 %      40 %      
+      web.example.org      erreichbar                           -                nicht verfügbar  v1.4.0   12 %         
   ▾ ■ Family (1)                                                                                                        
-      db.example.org:2222  nicht erreichbar: Host-Key geändert  -                -           -         -         -      
+      db.example.org:2222  nicht erreichbar: Host-Key geändert  -                nicht verfügbar  -           -         
   ▾ ■ Ohne Gruppe (1)                                                                                                   
->     new.example.org      noch nicht abgefragt                 -                -           -         -         -      
+>     new.example.org      noch nicht abgefragt                 -                nicht verfügbar  -           -         
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -38,7 +38,7 @@
                                                                                                                         
                                                                                                                         
   Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur
-  feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates und die verschlüsselten Backup-         
+  feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates, Stacks und die verschlüsselten Backup- 
   Schlüssel, die diese Leitstelle verwahren darf. Er ändert von sich aus nichts auf den Hosts: Ein Vorschlag geht nur   
   raus, wenn du ihn in der Ansicht eines Hosts sendest. Mit R fragst du sie sofort ab.                                  
 [ ? Hilfe ] [ k Aktionen ]                                                                                           3/3

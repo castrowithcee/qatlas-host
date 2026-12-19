@@ -134,7 +134,7 @@ func (m *Model) reloadSystemPage() tea.Cmd {
 	case pageUpdates:
 		return m.readUpdates()
 	case pageStations:
-		return m.readStations()
+		return tea.Batch(m.readStations(), m.readStationAccess())
 	case pageServices:
 		return m.reloadServices()
 	case pageFolders:

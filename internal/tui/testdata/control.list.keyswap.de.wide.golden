@@ -5,15 +5,15 @@
   Kontakt nachgezogen, solange der Zweckbereich Leitstelle an ist, oder beim nächsten Tausch des Schlüssels unter Host >
   Leitstellen.                                                                                                          
                                                                                                                         
-  HOST                 ZUSTAND                              SCHLÜSSELTAUSCH  VERSION   CPU  SPEICHER  PLATTE /          
-  ────────────────────────────────────────────────────────────────────────────────────────────────────────────          
-> web.example.org      erreichbar                           offen            v1.4.0   12 %      25 %      40 %          
-  db.example.org:2222  nicht erreichbar: Host-Key geändert  -                -           -         -         -          
-  new.example.org      noch nicht abgefragt                 -                -           -         -         -          
+  HOST                 ZUSTAND                              SCHLÜSSELTAUSCH          GESTÖRT  VERSION   CPU  SPEICHER   
+  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────   
+> web.example.org      erreichbar                           offen            nicht verfügbar  v1.4.0   12 %      25 %   
+  db.example.org:2222  nicht erreichbar: Host-Key geändert  -                nicht verfügbar  -           -         -   
+  new.example.org      noch nicht abgefragt                 -                nicht verfügbar  -           -         -   
                                                                                                                         
                                                                                                                         
   Dieser Host meldet sich bei jedem Host der Liste alle 5 Minuten per SSH mit seinem eigenen Schlüssel an und stellt nur
-  feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates und die verschlüsselten Backup-         
+  feste Lesefragen: Version, Auslastung, Alarme, letztes Backup, offene Updates, Stacks und die verschlüsselten Backup- 
   Schlüssel, die diese Leitstelle verwahren darf. Er ändert von sich aus nichts auf den Hosts: Ein Vorschlag geht nur   
   raus, wenn du ihn in der Ansicht eines Hosts sendest. Mit R fragst du sie sofort ab.                                  
 [ g Gruppe ] [ o Weg ] [ enter Details ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]              
