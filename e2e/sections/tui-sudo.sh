@@ -1083,7 +1083,7 @@ EOF2
 	for cs_want in 'commit-a +succeeded' 'commit-b +rolled back' 'commit-c +succeeded'; do
 		tui_screen | grep -Eq "$cs_want" || fail "the result does not say '$cs_want': $(tui_screen)"
 	done
-	cs_log=$(docker exec "$host" git -C "$cs_base" log --reverse --format=commit --name-only "$cs_head..HEAD" | grep . | tr '\n' ' ')
+	cs_log=$(docker exec "$host" git -C "$cs_base" log --reverse --format=tformat:commit --name-only "$cs_head..HEAD" | grep . | tr '\n' ' ')
 	[ "$cs_log" = 'commit commit-a/.env commit commit-b/.env commit commit-b/.env commit commit-c/.env ' ] ||
 		fail "the history does not hold a commit for each stack and the revert of the second: $cs_log"
 	[ "$(docker exec "$host" git -C "$cs_base" log --format=%s "$cs_head..HEAD" | grep -c '^Revert')" = 1 ] ||
