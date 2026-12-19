@@ -159,6 +159,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"service/stackimport_commit.go", "the settings file of an imported stack as its archive holds it, whose version field stacks checks"},
 	{"service/stackremove_files.go", "deletes the folder and the settings file of a removed stack and writes nothing"},
 	{"controlcli/terminal.go", "opens /dev/tty to see whether the process has a terminal of its own and writes nothing"},
+	{"pairclient/pairclienttest/handover.go", "the archive a stand-in for a host makes in tests, in the folder of the handover"},
 	{"pairclient/pairclienttest/relay.go", "the calls of the stand-in for qrelay in tests, read by the same test"},
 	{"ownstation/lock.go", "the lock file of the own control station, which holds no content"},
 	{"pairings/storage.go", "puts the documents of the package into the files of the host service; store.go, key.go, escrowkey.go and backupkeys.go hold their numbers"},
