@@ -14,8 +14,9 @@ import (
 
 const (
 	// ActionStackImport makes a stack of an archive of stack.export a source of its own on this host, or a folder of a
-	// source that exists: <file> <folder> <sha256 of the file> [enable-deploy | into=<source>]. Its secret input is StackImportInput. It runs what a file
-	// from elsewhere says, so it cannot be proposed.
+	// source that exists: <file> <folder> <sha256 of the file> [enable-deploy | into=<source>]
+	// [engine=rootless:<user>]. Its secret input is StackImportInput. It runs what a file from elsewhere says, so it cannot
+	// be proposed.
 	ActionStackImport = "stack.import"
 
 	// StackImportEnableDeploy is the argument that lets the import set up the deploy service first when it is missing.
@@ -24,6 +25,10 @@ const (
 	// StackImportInto begins the argument that names the folder of the source the stack goes into; <folder> is then the
 	// folder named like the stack in it.
 	StackImportInto = "into="
+
+	// StackImportEngine begins the argument that names the rootless engine the stack goes into; without it, it goes into the
+	// system engine. The deploy service of a rootless engine must be there, so enable-deploy does not go with it.
+	StackImportEngine = "engine="
 
 	// StackImportStage is the private folder the archive is unpacked into.
 	StackImportStage = "/var/lib/qhost-host/import"
@@ -44,7 +49,8 @@ type StackImportInput struct {
 
 // StackImportRequest is one import: the archive, the folder of the stack, and the checksum of the archive the person saw
 // the preview of. The folder becomes a source with the stack at its root, or lies in the source Into when that is set.
-type StackImportRequest struct{ File, Folder, SHA256, Into string }
+// Engine is the rootless engine it goes into, empty for the system engine.
+type StackImportRequest struct{ File, Folder, SHA256, Into, Engine string }
 
 // Source is the folder of the source that has the stack after the import.
 func (r StackImportRequest) Source() string { return cmp.Or(r.Into, r.Folder) }
@@ -74,8 +80,11 @@ type StackImportAccess struct {
 }
 
 // StackImporter is what an import needs besides the root steps: the reading of the archive and the deploy service of
-// the system engine.
+// its engine.
 type StackImporter interface {
+	// Engine returns ctx for the other calls about a stack of the engine and, for a rootless one, what root has to know of
+	// it: its IDs are those the system gives its user, not only the word of its deploy service.
+	Engine(ctx context.Context, engine string) (context.Context, *RootlessEngine, error)
 	// Ready tells why the deploy service cannot be asked, nil when it answers.
 	Ready(ctx context.Context) error
 	// Check reads the archive and refuses an import that Unpack would refuse; it changes nothing. Without service it
@@ -107,6 +116,9 @@ type StackImporter interface {
 
 type noStackImport struct{}
 
+func (noStackImport) Engine(ctx context.Context, _ string) (context.Context, *RootlessEngine, error) {
+	return ctx, nil, errNoStackService
+}
 func (noStackImport) Ready(context.Context) error { return errNoStackService }
 func (noStackImport) Check(context.Context, StackImportRequest, string, bool) error {
 	return errNoStackService
@@ -143,15 +155,18 @@ func registerStackImportAction(r *Registry) error {
 }
 
 func parseStackImport(args []string) (r StackImportRequest, enable bool, err error) {
-	extra := ""
-	if len(args) == 4 {
-		extra = args[3]
-	}
-	into, isInto := strings.CutPrefix(extra, StackImportInto)
-	if len(args) < 3 || len(args) > 4 || (len(args) == 4 && extra != StackImportEnableDeploy && !isInto) {
-		return r, false, Argf("%s takes the archive, the folder of the stack, the SHA-256 checksum of the archive and at most one of %s and %s<source>", ActionStackImport, StackImportEnableDeploy, StackImportInto)
+	bad := Argf("%s takes the archive, the folder of the stack, the SHA-256 checksum of the archive, at most one of %s and %s<source>, and %s%s<user>, which does not go with %s",
+		ActionStackImport, StackImportEnableDeploy, StackImportInto, StackImportEngine, RootlessPrefix, StackImportEnableDeploy)
+	if len(args) < 3 {
+		return r, false, bad
 	}
 	r = StackImportRequest{File: args[0], Folder: args[1], SHA256: args[2]}
+	if enable, err = r.extras(args[3:]); err != nil {
+		return r, false, err
+	}
+	if enable && r.Into+r.Engine != "" {
+		return r, false, bad
+	}
 	if !stackImportSum.MatchString(r.SHA256) {
 		return r, false, Argf("%s is not a SHA-256 checksum; 'qhost stack import --plan' shows the one of the archive", r.SHA256)
 	}
@@ -161,16 +176,37 @@ func parseStackImport(args []string) (r StackImportRequest, enable bool, err err
 	if err := checkStackFolder(r.Folder); err != nil {
 		return r, false, Refusef("%s cannot become the folder of a source: %v", r.Folder, err)
 	}
-	if isInto {
-		r.Into = into
-		if err := checkCleanPath(into); err != nil {
+	if r.Into != "" {
+		if err := checkCleanPath(r.Into); err != nil {
 			return r, false, err
 		}
-		if path.Dir(r.Folder) != into {
-			return r, false, Argf("%s does not lie directly in the source %s", r.Folder, into)
+		if path.Dir(r.Folder) != r.Into {
+			return r, false, Argf("%s does not lie directly in the source %s", r.Folder, r.Into)
 		}
 	}
-	return r, extra == StackImportEnableDeploy, nil
+	return r, enable, nil
+}
+
+// extras reads the arguments behind the checksum, each at most once.
+func (r *StackImportRequest) extras(args []string) (enable bool, err error) {
+	for _, x := range args {
+		into, isInto := strings.CutPrefix(x, StackImportInto)
+		engine, isEngine := strings.CutPrefix(x, StackImportEngine)
+		switch {
+		case isInto && into != "" && r.Into == "":
+			r.Into = into
+		case isEngine && r.Engine == "":
+			if err := checkRootlessID(engine); err != nil {
+				return false, err
+			}
+			r.Engine = engine
+		case x == StackImportEnableDeploy && !enable:
+			enable = true
+		default:
+			return false, Argf("%s does not take %q here", ActionStackImport, x)
+		}
+	}
+	return enable, nil
 }
 
 func planStackImport(args []string, secret []byte) (Plan, error) {
@@ -187,12 +223,11 @@ func planStackImport(args []string, secret []byte) (Plan, error) {
 		{Argv: []string{qhostProgram, "area", "on", "deploy"}},
 	}
 	argv := []string{stepStackImport, r.File, r.Folder, r.SHA256}
-	undone := "the stack may have new data since; remove it for good with 'sudo qhost stack remove <stack>', which also removes its routes and asks for each of its ports"
 	if r.Into != "" {
 		argv = append(argv, StackImportInto+r.Into)
-		undone += ", and commits its removal from the source"
-	} else {
-		undone += ", then unbind its folder with 'sudo qhost source remove " + r.Folder + "'"
+	}
+	if r.Engine != "" {
+		argv = append(argv, StackImportEngine+r.Engine)
 	}
 	step := Command{Argv: argv, Builtin: true, Secret: []byte(in.Passphrase), SecretLabel: stackImportPassphrase}
 	preview := []Command{step}
@@ -207,7 +242,7 @@ func planStackImport(args []string, secret []byte) (Plan, error) {
 		TakesBack: true,
 		Redact:    [][]byte{[]byte(in.Passphrase)},
 
-		NotReversible: undone,
+		NotReversible: stackImportUndone(r),
 		Resolve: func(context.Context) ([]Command, error) {
 			if needSetup {
 				return preview, nil
@@ -221,9 +256,25 @@ func planStackImport(args []string, secret []byte) (Plan, error) {
 	}, nil
 }
 
+func stackImportUndone(r StackImportRequest) string {
+	const data = "the stack may have new data since; "
+	if r.Engine != "" {
+		return data + "take it down with its volumes as the user of the engine with 'docker compose down -v', then unbind its source with 'sudo qhost source remove " + r.Source() +
+			"', or delete the folder in a source that other stacks use and commit that"
+	}
+	undone := data + "remove it for good with 'sudo qhost stack remove <stack>', which also removes its routes and asks for each of its ports"
+	if r.Into != "" {
+		return undone + ", and commits its removal from the source"
+	}
+	return undone + ", then unbind its folder with 'sudo qhost source remove " + r.Folder + "'"
+}
+
 // captureStackImport refuses an import that would fail, before anything is made, and tells whether the deploy service has
 // to be set up first.
 func captureStackImport(ctx context.Context, r StackImportRequest, enable bool, passphrase string) (needSetup bool, err error) {
+	if r.Engine != "" {
+		return false, captureRootlessImport(ctx, r, passphrase)
+	}
 	if !dockerInstalled() {
 		return false, Refusef("a stack runs in containers and this host has no Docker engine. Install Docker first with the recipe docker: " +
 			"sudo qhost software install docker. qhost changed nothing")
@@ -261,6 +312,9 @@ const stackImportRights = "The stack may then do on this host whatever its compo
 	ActionRouteAdd + ", " + ActionFirewallOpen + "); one that fails is taken back alone and the import stands. "
 
 func stackImportSentence(r StackImportRequest, enable bool) string {
+	if r.Engine != "" {
+		return rootlessImportSentence(r)
+	}
 	var b strings.Builder
 	if enable {
 		b.WriteString("If the deploy service is not set up, set it up first with 'qhost deploy-service setup' and turn the area deploy on " +

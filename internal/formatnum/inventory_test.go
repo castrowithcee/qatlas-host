@@ -96,6 +96,7 @@ var stores = []store{
 	{"service", "service/dumps.go", "dumps/result.json", "format", true, number{Const: "dumpResultFormat", Current: 1}},
 	{"service", "service/stackremove_record.go", "removals/<stack>.json", "format", true, number{Const: "removalFormat", Current: 1}},
 	{"backuprun", "host/backuprun/dumps.go", "/var/lib/qhost-backup/dumps (host service)", "format", true, number{Const: "DumpsFormat", Current: 1}},
+	{"backuprun", "host/backuprun/engines.go", "engines.json of the last backup and of the running one", "format", true, number{Const: "EnginesFormat", Current: 1}},
 	{"stackarchive", "stackarchive/read.go", "<file>.tar.age (manifest.json, its first entry)", "format", true, number{Const: "manifestFormat", Current: 1}},
 	{"eventdrop", "eventdrop/eventdrop.go", "/var/spool/qhost-events/<instance>/<time>-<id>.json", "schema", true, number{Const: "fileSchema", Current: 4, Older: []int{1, 2, 3}, Tests: map[int]string{1: "TestAnEventOfFormat1IsRead", 2: "TestAnEventOfFormat2IsRead", 3: "TestAnEventOfFormat3IsRead"}}},
 }
@@ -109,8 +110,10 @@ var exceptions = []struct{ Source, Reason string }{
 	{"host/backuptarget/archive_export.go", "a tar or zip archive the tool writes, put once under a new name the admin chooses; qhost never reads it back as state"},
 	{"host/backuptarget/archive_unpack.go", "the entries of a tar or zip archive, unpacked as they are into a private folder for a restore"},
 	{"host/hostchange/stack_import_into.go", "the files of an imported stack and an ignore file in git's format, in a hidden folder of its source until the deploy service takes them"},
+	{"host/hostchange/stack_import_rootless.go", "the files of an imported stack for a rootless engine, as stack_import_step.go and stack_import_into.go put them"},
 	{"host/hostchange/stack_import_step.go", "the files of an imported stack as its archive holds them, and the dumps the deploy service loads"},
 	{"stackimport/definitions.go", "the definition files of an archive in a private folder that is deleted once the preview is read"},
+	{"stackarchive/owners.go", "nothing: it reads the owners and ACLs for the archive that write.go writes"},
 	{"stackarchive/write.go", "the archive of a stack: it reads folders through nofollow and writes into a file its caller opened; read.go holds the number of the manifest"},
 	{"dbdump/store.go", "the dump files of the databases, in the formats of their tools, and the result file, whose number service/dumps.go puts into the bytes it hands over"},
 	{"dbdump/drop.go", "deletes the dumps of a removed stack and writes nothing"},

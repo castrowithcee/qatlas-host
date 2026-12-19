@@ -18,6 +18,7 @@ import (
 	"filippo.io/age"
 	"golang.org/x/sys/unix"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/ownermap"
 	"github.com/castrowithcee/qatlas-host/internal/nofollow"
 )
 
@@ -42,6 +43,9 @@ type Content struct {
 	Volumes map[string]string
 	// Dumps is the folder of the dump files of the manifest.
 	Dumps string
+	// Rootless is the range of the rootless engine the stack runs in, nil for the system engine. Its user can change the
+	// folders at any time, so nothing is read that does not belong to the range, however it got there.
+	Rootless *ownermap.Namespace
 	// Live says the stack may write while it is read: a file that shrinks is filled with zeros to the size it had and
 	// one that is gone is left out. Without it both end the export, since the data was to stand still.
 	Live bool
@@ -50,9 +54,9 @@ type Content struct {
 // Write writes the archive of c, encrypted with passphrase, into w. It reads everything once before it writes, so a name
 // no import accepts ends it early and the manifest names what is left out.
 func Write(ctx context.Context, w io.Writer, passphrase string, c Content) error {
-	c.Manifest.Format = manifestFormat
-	scan := &archiver{ctx: ctx, live: c.Live, omitted: []string{}}
-	if err := scan.content(c); err != nil {
+	c.Manifest.Format, c.Manifest.IDs = manifestFormat, c.Rootless
+	scan, err := look(ctx, c)
+	if err != nil {
 		return err
 	}
 	c.Manifest.Omitted = scan.omitted
@@ -72,7 +76,8 @@ func Write(ctx context.Context, w io.Writer, passphrase string, c Content) error
 	if err != nil {
 		return fmt.Errorf("start the encryption: %w", err)
 	}
-	a := &archiver{ctx: ctx, live: c.Live, tw: tar.NewWriter(enc), links: map[fileID]string{}}
+	a := newArchiver(ctx, c)
+	a.tw = tar.NewWriter(enc)
 	if err := a.tw.WriteHeader(&tar.Header{Typeflag: tar.TypeReg, Name: ManifestName, Mode: 0o600, Size: int64(len(data)), ModTime: c.Manifest.Created}); err != nil {
 		return err
 	}
@@ -100,6 +105,28 @@ type archiver struct {
 	skip    []string
 	// links maps a file with several names to its first entry.
 	links map[fileID]string
+	// ids is Content.Rootless, and foreign collects what does not belong to it while nothing is written.
+	ids     *ownermap.Namespace
+	foreign ownermap.Problems
+}
+
+func newArchiver(ctx context.Context, c Content) *archiver {
+	return &archiver{ctx: ctx, live: c.Live, omitted: []string{}, links: map[fileID]string{}, ids: c.Rootless}
+}
+
+// Check reads the names and, for a rootless engine, the owners and ACLs of everything Write would put into the archive,
+// and refuses what Write would refuse. It changes nothing.
+func Check(ctx context.Context, c Content) error {
+	_, err := look(ctx, c)
+	return err
+}
+
+func look(ctx context.Context, c Content) (*archiver, error) {
+	a := newArchiver(ctx, c)
+	if err := a.content(c); err != nil {
+		return nil, err
+	}
+	return a, a.foreignErr()
 }
 
 func (a *archiver) content(c Content) error {
@@ -134,7 +161,7 @@ func (a *archiver) content(c Content) error {
 }
 
 func (a *archiver) root(base, rel, name string) error {
-	dir, err := nofollow.Open(base, rel)
+	dir, err := a.open(base, rel)
 	if err != nil {
 		return err
 	}
@@ -148,7 +175,7 @@ func (a *archiver) single(base, rel, name string) error {
 	if sub == "." {
 		sub = ""
 	}
-	dir, err := nofollow.Open(base, sub)
+	dir, err := a.open(base, sub)
 	if err != nil {
 		return err
 	}
@@ -164,11 +191,16 @@ func (a *archiver) single(base, rel, name string) error {
 }
 
 func (a *archiver) folder(dir *nofollow.Dir, name string) error {
-	info, err := dir.Stat()
+	f, err := dir.File()
 	if err != nil {
 		return err
 	}
-	if err := a.add(info, &tar.Header{Typeflag: tar.TypeDir, Name: name + "/"}); err != nil {
+	defer f.Close()
+	info, err := f.Stat()
+	if err != nil {
+		return err
+	}
+	if err := a.add(info, f, &tar.Header{Typeflag: tar.TypeDir, Name: name + "/"}); err != nil {
 		return err
 	}
 	names, err := dir.Names()
@@ -209,6 +241,9 @@ func (a *archiver) child(dir *nofollow.Dir, base, name string) error {
 		if hasControl(to) {
 			return fmt.Errorf("the link %q has a control character in its target, which no import accepts; change it first", name)
 		}
+		if err := a.holds(ownermap.Owners{UID: int(info.UID), GID: int(info.GID)}, name); err != nil {
+			return err
+		}
 		return a.write(&tar.Header{Typeflag: tar.TypeSymlink, Name: name, Linkname: to, Mode: 0o777, Uid: int(info.UID), Gid: int(info.GID)})
 	case !info.Mode.IsRegular():
 		a.omitted = append(a.omitted, name)
@@ -218,7 +253,7 @@ func (a *archiver) child(dir *nofollow.Dir, base, name string) error {
 }
 
 func (a *archiver) file(dir *nofollow.Dir, base, name string) error {
-	if a.tw == nil {
+	if a.tw == nil && a.ids == nil {
 		return a.write(&tar.Header{Name: name})
 	}
 	// O_NONBLOCK: a pipe that took the place of the file must not hold the export.
@@ -238,13 +273,18 @@ func (a *archiver) file(dir *nofollow.Dir, base, name string) error {
 	if st.Nlink > 1 {
 		id := fileID{uint64(st.Dev), st.Ino}
 		if first, ok := a.links[id]; ok {
-			return a.add(info, &tar.Header{Typeflag: tar.TypeLink, Name: name, Linkname: first})
+			return a.add(info, f, &tar.Header{Typeflag: tar.TypeLink, Name: name, Linkname: first})
 		}
 		a.links[id] = name
 	}
-	if err := a.add(info, &tar.Header{Typeflag: tar.TypeReg, Name: name, Size: info.Size()}); err != nil {
+	if err := a.add(info, f, &tar.Header{Typeflag: tar.TypeReg, Name: name, Size: info.Size()}); err != nil || a.tw == nil {
 		return err
 	}
+	return a.data(f, info, name)
+}
+
+// data copies the content of the open file f, as large as info says.
+func (a *archiver) data(f *os.File, info fs.FileInfo, name string) error {
 	n, err := io.Copy(a.tw, io.LimitReader(ctxReader{a.ctx, f}, info.Size()))
 	if err != nil {
 		return fmt.Errorf("copy %s: %w", name, err)
@@ -259,13 +299,18 @@ func (a *archiver) file(dir *nofollow.Dir, base, name string) error {
 	return nil
 }
 
-// add writes the entry h with the owner, mode and time of info.
-func (a *archiver) add(info fs.FileInfo, h *tar.Header) error {
+// add writes the entry h with the owner, mode and time of info, and for a rootless engine with the ACLs of the open f.
+func (a *archiver) add(info fs.FileInfo, f *os.File, h *tar.Header) error {
 	st, ok := info.Sys().(*syscall.Stat_t)
 	if !ok {
 		return errors.New("the owner of a file cannot be read")
 	}
 	h.Mode, h.Uid, h.Gid, h.ModTime = int64(st.Mode&0o7777), int(st.Uid), int(st.Gid), info.ModTime()
+	if a.ids != nil {
+		if err := a.owners(f, h); err != nil {
+			return err
+		}
+	}
 	return a.write(h)
 }
 

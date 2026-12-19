@@ -19,13 +19,16 @@ import (
 )
 
 const (
-	// ActionStackExport writes a stack of the system engine into an encrypted archive for the move to another host:
-	// <stack> <file> [keep-running]. Its secret input is StackExportInput. It puts the secrets and the data of the stack
-	// into one file, so it cannot be proposed.
+	// ActionStackExport writes a stack into an encrypted archive for the move to another host: <stack> <file>
+	// [keep-running] [engine=rootless:<user>], without an engine one of the system engine. Its secret input is
+	// StackExportInput. It puts the secrets and the data of the stack into one file, so it cannot be proposed.
 	ActionStackExport = "stack.export"
 
 	// StackExportKeepRunning is the argument that leaves the stack running.
 	StackExportKeepRunning = "keep-running"
+
+	// StackExportEngine begins the argument that names the rootless engine of the stack.
+	StackExportEngine = "engine="
 
 	// DeployExportDir holds the dumps of an export until the archive is written, a folder per stack.
 	DeployExportDir = deployStateDir + "/export"
@@ -59,6 +62,26 @@ func NewStackPassphrase() (string, error) { return backuptarget.NewKey() }
 type StackExportRequest struct {
 	Stack, File string
 	KeepRunning bool
+	// Engine is the rootless engine of the stack, empty for the system engine, and Rootless what StackExporter.Engine
+	// found of it.
+	Engine   string
+	Rootless *RootlessEngine
+}
+
+// StartCommand is the command that starts the stack again, in quotes.
+func (r StackExportRequest) StartCommand() string {
+	if r.Engine == "" {
+		return "'sudo qhost stack start " + r.Stack + "'"
+	}
+	return "'sudo qhost stack start " + r.Stack + " --engine " + r.Engine + "'"
+}
+
+// dumps is the folder the deploy service leaves the dumps in.
+func (r StackExportRequest) dumps() string {
+	if r.Rootless == nil {
+		return path.Join(DeployExportDir, r.Stack)
+	}
+	return path.Join(rootlessState(r.Rootless.User), path.Base(DeployExportDir), r.Stack)
 }
 
 // StackExportParts is a prepared stack.
@@ -77,9 +100,12 @@ type StackExportParts struct {
 	Verify func(r io.Reader, passphrase string) error
 }
 
-// StackExporter is what the export asks of the deploy service of the system engine.
+// StackExporter is what the export asks of the deploy service of the engine of the stack.
 type StackExporter interface {
-	// Check refuses an export that Prepare would refuse and changes nothing.
+	// Engine is StackImporter.Engine.
+	Engine(ctx context.Context, engine string) (context.Context, *RootlessEngine, error)
+	// Check refuses an export that Prepare would refuse and changes nothing. For a rootless engine it also looks at the
+	// owner of every file.
 	Check(ctx context.Context, r StackExportRequest) error
 	// Prepare dumps the databases and, unless the stack keeps running, stops it. After an error the stack is as it was.
 	Prepare(ctx context.Context, r StackExportRequest) (StackExportParts, error)
@@ -91,6 +117,9 @@ type StackExporter interface {
 
 type noStackExport struct{}
 
+func (noStackExport) Engine(ctx context.Context, _ string) (context.Context, *RootlessEngine, error) {
+	return ctx, nil, errNoStackService
+}
 func (noStackExport) Check(context.Context, StackExportRequest) error { return errNoStackService }
 func (noStackExport) Prepare(context.Context, StackExportRequest) (StackExportParts, error) {
 	return StackExportParts{}, errNoStackService
@@ -110,10 +139,25 @@ func registerStackExportAction(r *Registry) error {
 }
 
 func parseStackExport(args []string) (StackExportRequest, error) {
-	if len(args) < 2 || len(args) > 3 || (len(args) == 3 && args[2] != StackExportKeepRunning) {
-		return StackExportRequest{}, Argf("%s takes the stack, the file to write and at most %s", ActionStackExport, StackExportKeepRunning)
+	bad := Argf("%s takes the stack, the file to write, at most %s and at most %s%s<user>", ActionStackExport, StackExportKeepRunning, StackExportEngine, RootlessPrefix)
+	if len(args) < 2 {
+		return StackExportRequest{}, bad
 	}
-	r := StackExportRequest{Stack: args[0], File: args[1], KeepRunning: len(args) == 3}
+	r := StackExportRequest{Stack: args[0], File: args[1]}
+	for _, x := range args[2:] {
+		engine, isEngine := strings.CutPrefix(x, StackExportEngine)
+		switch {
+		case isEngine && r.Engine == "":
+			if err := checkRootlessID(engine); err != nil {
+				return r, err
+			}
+			r.Engine = engine
+		case x == StackExportKeepRunning && !r.KeepRunning:
+			r.KeepRunning = true
+		default:
+			return r, bad
+		}
+	}
 	if !restoreStack.MatchString(r.Stack) {
 		return r, Argf("%s is not the name of a stack", r.Stack)
 	}
@@ -152,7 +196,11 @@ func planStackExport(args []string, secret []byte) (Plan, error) {
 		how = StackExportKeepRunning
 	}
 	commands := func(uid string) []Command {
-		return []Command{{Argv: []string{stepStackExport, uid, how, r.Stack, r.File}, Builtin: true, Secret: []byte(in.Passphrase), SecretLabel: stackExportPassphrase}}
+		argv := []string{stepStackExport, uid, how, r.Stack, r.File}
+		if r.Engine != "" {
+			argv = append(argv, r.Engine)
+		}
+		return []Command{{Argv: argv, Builtin: true, Secret: []byte(in.Passphrase), SecretLabel: stackExportPassphrase}}
 	}
 	return Plan{
 		Sentence: stackExportSentence(r),
@@ -161,12 +209,16 @@ func planStackExport(args []string, secret []byte) (Plan, error) {
 		Resolve: func(ctx context.Context) ([]Command, error) {
 			return commands(exportUIDMark + strconv.Itoa(ActingUID(ctx))), nil
 		},
-		NotReversible: "the archive stays where it is; delete it by hand when it is no longer needed, and start a stopped stack with 'sudo qhost stack start " + r.Stack + "'",
+		NotReversible: "the archive stays where it is; delete it by hand when it is no longer needed, and start a stopped stack with " + r.StartCommand(),
 		Capture: func(ctx context.Context) (json.RawMessage, error) {
 			if err := checkExportFile(r.File); err != nil {
 				return nil, err
 			}
-			if err := stackExport.Check(ctx, r); err != nil {
+			ctx, err := r.reach(ctx)
+			if err == nil {
+				err = stackExport.Check(ctx, r)
+			}
+			if err != nil {
 				return nil, Refusef("%v", err)
 			}
 			return nil, nil
@@ -174,15 +226,31 @@ func planStackExport(args []string, secret []byte) (Plan, error) {
 	}, nil
 }
 
+// reach returns ctx for the deploy service of the engine of the stack and notes a rootless engine.
+func (r *StackExportRequest) reach(ctx context.Context) (context.Context, error) {
+	if r.Engine == "" {
+		return ctx, nil
+	}
+	var err error
+	if ctx, r.Rootless, err = stackExport.Engine(ctx, r.Engine); err == nil && r.Rootless == nil {
+		err = fmt.Errorf("%s is no rootless engine", r.Engine)
+	}
+	return ctx, err
+}
+
 func stackExportSentence(r StackExportRequest) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "Export the stack %s into the new file %s, to move it to another host. ", r.Stack, r.File)
+	if r.Engine != "" {
+		fmt.Fprintf(&b, "It runs in the rootless engine %s. The archive names the range of its user and group IDs, so that the files get the right owners in a rootless engine of the other host, the only kind it goes into. "+
+			"Every file must belong to that range: one of another account of this host ends the export with its name before anything stops, and no link is followed. ", r.Engine)
+	}
 	if r.KeepRunning {
 		b.WriteString("The stack keeps running: its databases are dumped, then its files are read while it may write, so the files in the archive need not fit together. " +
 			"Without " + StackExportKeepRunning + " the stack stands still meanwhile. ")
 	} else {
 		b.WriteString("The deploy service first stops everything of the stack but its databases, dumps the databases and then stops them too, so that all data fits together. " +
-			"The stack stays stopped afterwards, so that nothing is written that the archive lacks; 'sudo qhost stack start " + r.Stack + "' starts it again. " +
+			"The stack stays stopped afterwards, so that nothing is written that the archive lacks; " + r.StartCommand() + " starts it again. " +
 			"If a step fails, the stack starts again when it ran before. ")
 	}
 	b.WriteString("The archive holds the whole stack folder with secrets.env and the data folders, the settings of the stack, its named volumes, the dumps, and a list of its images, routes and ports. " +
@@ -191,23 +259,36 @@ func stackExportSentence(r StackExportRequest) string {
 	return b.String()
 }
 
-// runStackExportStep prepares the stack, writes the archive and reads it back. Whatever fails after the stop, the stack
-// starts again when it ran before; that holds for an interrupt, too, which is why the signals are caught. The arguments
-// are the owner (uid=<n>), stop or keep-running, the stack and the file.
-func runStackExportStep(c Command) (err error) {
-	bad := fmt.Errorf("built-in step %s has the wrong arguments", c.Argv[0])
-	if len(c.Argv) != 5 || !strings.HasPrefix(c.Argv[1], exportUIDMark) || !slices.Contains([]string{stackExportStop, StackExportKeepRunning}, c.Argv[2]) {
-		return bad
+// parseExportStep reads the arguments of the step: the owner (uid=<n>), stop or keep-running, the stack, the file and the
+// rootless engine, if it is one.
+func parseExportStep(c Command) (uid int, r StackExportRequest, ok bool) {
+	if len(c.Argv) < 5 || len(c.Argv) > 6 || !strings.HasPrefix(c.Argv[1], exportUIDMark) || !slices.Contains([]string{stackExportStop, StackExportKeepRunning}, c.Argv[2]) {
+		return 0, r, false
 	}
 	uid, err := strconv.Atoi(strings.TrimPrefix(c.Argv[1], exportUIDMark))
-	if err != nil || uid < 0 || !restoreStack.MatchString(c.Argv[3]) || checkStackArchiveFile(c.Argv[4]) != nil || len(c.Secret) == 0 {
-		return bad
+	r = StackExportRequest{Stack: c.Argv[3], File: c.Argv[4], KeepRunning: c.Argv[2] == StackExportKeepRunning}
+	if len(c.Argv) == 6 {
+		if r.Engine = c.Argv[5]; checkRootlessID(r.Engine) != nil {
+			return 0, r, false
+		}
 	}
-	r := StackExportRequest{Stack: c.Argv[3], File: c.Argv[4], KeepRunning: c.Argv[2] == StackExportKeepRunning}
+	return uid, r, err == nil && uid >= 0 && restoreStack.MatchString(r.Stack) && checkStackArchiveFile(r.File) == nil && len(c.Secret) > 0
+}
+
+// runStackExportStep prepares the stack, writes the archive and reads it back. Whatever fails after the stop, the stack
+// starts again when it ran before; that holds for an interrupt, too, which is why the signals are caught.
+func runStackExportStep(c Command) (err error) {
+	uid, r, ok := parseExportStep(c)
+	if !ok {
+		return fmt.Errorf("built-in step %s has the wrong arguments", c.Argv[0])
+	}
 	signals, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 	defer stop()
 	ctx, cancel := context.WithTimeout(signals, stackDataTimeout)
 	defer cancel()
+	if ctx, err = r.reach(ctx); err != nil {
+		return err
+	}
 	// The preparation ends on its own and then says how the stack was, which an interrupted call would not.
 	parts, err := stackExport.Prepare(context.WithoutCancel(ctx), r)
 	if err != nil {
@@ -215,10 +296,10 @@ func runStackExportStep(c Command) (err error) {
 	}
 	defer func() {
 		if err != nil {
-			err = abortStackExport(r, parts.Running && !r.KeepRunning, err)
+			err = abortStackExport(ctx, r, parts.Running && !r.KeepRunning, err)
 		}
 	}()
-	if err := checkStackParts(r.Stack, parts); err != nil {
+	if err := checkStackParts(r, parts); err != nil {
 		return err
 	}
 	passphrase := string(c.Secret)
@@ -235,14 +316,18 @@ func runStackExportStep(c Command) (err error) {
 }
 
 // checkStackParts refuses folders that are not where the deploy service keeps them, since root reads them.
-func checkStackParts(stack string, p StackExportParts) error {
+func checkStackParts(r StackExportRequest, p StackExportParts) error {
+	volumes := dockerVolumes
+	if r.Rootless != nil {
+		volumes = r.Rootless.Volumes
+	}
 	for _, v := range p.Volumes {
-		if !volumeName.MatchString(v.Name) || v.Mountpoint != volumeData(v.Name) {
-			return fmt.Errorf("the volume %s does not lie in %s", v.Name, dockerVolumes)
+		if !volumeName.MatchString(v.Name) || v.Mountpoint != path.Join(volumes, v.Name, "_data") {
+			return fmt.Errorf("the volume %s does not lie in %s", v.Name, volumes)
 		}
 	}
-	if p.Dumps != path.Join(DeployExportDir, stack) {
-		return fmt.Errorf("the dumps do not lie in %s", DeployExportDir)
+	if p.Dumps != r.dumps() {
+		return fmt.Errorf("the dumps do not lie in %s", path.Dir(r.dumps()))
 	}
 	return checkCleanPath(p.Source)
 }
@@ -257,18 +342,18 @@ func readBack(name, passphrase string, verify func(io.Reader, string) error) err
 }
 
 // abortStackExport puts the stack back after cause and says how it stands.
-func abortStackExport(r StackExportRequest, start bool, cause error) error {
+func abortStackExport(ctx context.Context, r StackExportRequest, start bool, cause error) error {
 	if errors.Is(cause, context.Canceled) {
 		cause = errors.New("the export was interrupted")
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), stackCallTimeout)
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), stackCallTimeout)
 	defer cancel()
 	err := stackExport.Abort(ctx, r.Stack, start)
 	switch {
 	case err != nil && start:
-		return fmt.Errorf("%w; the stack %s did not start again (%v): start it with 'sudo qhost stack start %s'", cause, r.Stack, err, r.Stack)
+		return fmt.Errorf("%w; the stack %s did not start again (%v): start it with %s", cause, r.Stack, err, r.StartCommand())
 	case err != nil:
-		return fmt.Errorf("%w; the dumps of the export could not be removed from %s: %v", cause, DeployExportDir, err)
+		return fmt.Errorf("%w; the dumps of the export could not be removed from %s: %v", cause, path.Dir(r.dumps()), err)
 	case start:
 		return fmt.Errorf("%w; the stack %s was started again", cause, r.Stack)
 	}

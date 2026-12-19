@@ -57,11 +57,6 @@ var moveIssueTexts = map[string][4]string{
 		"Install the recipe on the other host instead of moving the stack.",
 		"Der Stack gehört zu einem Rezept von qhost, das ihn auf jedem Host selbst einrichtet.",
 		"Installiere das Rezept auf dem anderen Host, statt den Stack zu verschieben."},
-	control.StackMoveNotSystem: {
-		"The stack runs in a rootless engine, and only stacks of the system engine can move.",
-		"Move only stacks of the system engine.",
-		"Der Stack läuft in einer Rootless-Engine, und nur Stacks der System-Engine lassen sich verschieben.",
-		"Verschiebe nur Stacks der System-Engine."},
 	control.StackMoveUncommitted: {
 		"The stack folder has changes that are not committed, and the move takes only the committed state.",
 		"Commit the changes or discard them.",

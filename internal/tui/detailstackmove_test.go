@@ -159,7 +159,7 @@ func TestDetailMoveCheckShowsTheError(t *testing.T) {
 
 // Every code of the service has a text in both languages, the German one different from the English.
 func TestEveryMoveCheckCodeHasATextInBothLanguages(t *testing.T) {
-	issues := []string{control.StackMoveRootStack, control.StackMoveRecipe, control.StackMoveNotSystem, control.StackMoveUncommitted,
+	issues := []string{control.StackMoveRootStack, control.StackMoveRecipe, control.StackMoveUncommitted,
 		control.StackMoveRunActive, control.StackMoveOutsideBind, control.StackMoveOutsideFile, control.StackMoveAbsoluteBind, control.StackMoveSystemPath,
 		control.StackMoveUnreadable, control.StackMoveExternalNetwork, control.StackMoveExternalVolume, control.StackMoveAnonymousVolume,
 		control.StackMoveDumpWay, control.StackMoveWebhook, control.StackMoveGrants, control.StackMovePromoteSource, control.StackMoveRegistryLogin}

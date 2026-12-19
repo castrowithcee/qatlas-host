@@ -5,6 +5,7 @@ package stackmove
 
 import (
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -46,8 +47,8 @@ func (h Host) Add(res control.StackMoveCheckResult) control.StackMoveCheckResult
 		unknown("routes", "the list of routes could not be read")
 	} else {
 		for _, r := range l.Routes {
-			if r.Target.Kind == routes.KindStack && r.Target.Stack == res.Stack {
-				res.Routes = append(res.Routes, control.StackMoveRoute{Domain: r.Domain, Service: r.Target.Service, Port: r.Target.Port, Cert: r.Cert})
+			if service, ok := routeService(r.Target, res); ok {
+				res.Routes = append(res.Routes, control.StackMoveRoute{Domain: r.Domain, Service: service, Port: r.Target.Port, Cert: r.Cert})
 			}
 		}
 	}
@@ -62,6 +63,19 @@ func (h Host) Add(res control.StackMoveCheckResult) control.StackMoveCheckResult
 			Fix:    "Add a webhook for the stack on the other host with 'qhost hook add' and enter its address where the old one was called.", Items: ids})
 	}
 	return res
+}
+
+// routeService is the service of the stack a route leads to. The proxy reaches a stack of a rootless engine only through a
+// port of the host that the stack publishes.
+func routeService(t routes.Target, res control.StackMoveCheckResult) (string, bool) {
+	if !strings.HasPrefix(res.Engine, "rootless:") {
+		return t.Service, t.Kind == routes.KindStack && t.Stack == res.Stack
+	}
+	i := slices.IndexFunc(res.Ports, func(p control.StackMovePort) bool { return t.Kind == routes.KindHost && p.Port == t.Port })
+	if i < 0 {
+		return "", false
+	}
+	return res.Ports[i].Service, true
 }
 
 // ports sets Open and Reason of the published ports from the list of the firewall.

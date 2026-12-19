@@ -145,8 +145,13 @@ func partsOfRestore(c *cobra.Command, engine, stack string) ([]string, error) {
 
 // restoreEngineHint says how a stack gets an engine on this host, and which rootless engines it can have.
 func restoreEngineHint() string {
-	hint := "Bind the folder of the stack first with 'sudo qhost source add <folder> --stopped'; a stack that ran in a rootless engine needs one here too: add --engine " +
-		rootlessPrefix + "<user>. "
+	return "Bind the folder of the stack first with 'sudo qhost source add <folder> --stopped'; a stack that ran in a rootless engine needs one here too: add --engine " +
+		rootlessPrefix + "<user>. " + rootlessEngineHint()
+}
+
+// rootlessEngineHint names the rootless engines of this host and how one gets a deploy service.
+func rootlessEngineHint() string {
+	hint := ""
 	has := map[string]bool{}
 	var ready, missing []string
 	list, err := folders.instances()

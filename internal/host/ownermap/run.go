@@ -22,7 +22,16 @@ const (
 	JobClear = "clear"
 	// JobCheck only checks that JobPlace could work on the folders (Writable).
 	JobCheck = "check"
+	// JobStrip empties the folders but for the repository of a source and its settings (Strip).
+	JobStrip = "strip"
+	// JobWithdraw renames the folders, so that nothing finds them under their name (Withdraw).
+	JobWithdraw = "withdraw"
+	// JobPrune removes the folders that are empty, in their order, and leaves the others (Prune).
+	JobPrune = "prune"
 )
+
+// folderJobs are the jobs that do the same with each of their folders.
+var folderJobs = map[string]func(string) error{JobClear: Clear, JobCheck: Writable, JobStrip: Strip, JobWithdraw: Withdraw, JobPrune: Prune}
 
 // HelperCommand is the hidden command of qhost that Run starts and that calls Serve.
 var HelperCommand = []string{"backup", "in-engine"}
@@ -103,17 +112,17 @@ func Serve(job string, folders []string, in io.Reader) error {
 	if len(folders) == 0 || job == JobPlace && len(folders) != 1 {
 		return errors.New("the step takes the folders it works on, one to fill")
 	}
-	switch job {
-	case JobPlace:
+	if job == JobPlace {
 		return Place(folders[0], in)
-	case JobClear, JobCheck:
-		do := map[string]func(string) error{JobClear: Clear, JobCheck: Writable}[job]
-		for _, f := range folders {
-			if err := do(f); err != nil {
-				return err
-			}
-		}
-		return nil
 	}
-	return fmt.Errorf("unknown step %q", job)
+	do := folderJobs[job]
+	if do == nil {
+		return fmt.Errorf("unknown step %q", job)
+	}
+	for _, f := range folders {
+		if err := do(f); err != nil {
+			return err
+		}
+	}
+	return nil
 }

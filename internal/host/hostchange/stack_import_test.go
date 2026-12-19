@@ -45,6 +45,17 @@ type importWorld struct {
 	into      string
 	unclear   bool
 	committed bool
+
+	// eng is the rootless engine of the import; asUser counts what Docker was asked with the rights of its user.
+	eng    *RootlessEngine
+	asUser int
+}
+
+func (w *importWorld) Engine(ctx context.Context, id string) (context.Context, *RootlessEngine, error) {
+	if w.eng == nil || id != RootlessPrefix+w.eng.User {
+		return ctx, nil, errors.New("no deploy service is set up for " + id)
+	}
+	return ctx, w.eng, nil
 }
 
 func (w *importWorld) step(name string) error {
@@ -218,6 +229,9 @@ func (w *importWorld) apply(extra ...string) (Result, error) {
 	in, _ := json.Marshal(StackImportInput{Passphrase: w.pass})
 	if w.into != "" {
 		extra = append(extra, StackImportInto+w.into)
+	}
+	if w.eng != nil {
+		extra = append(extra, StackImportEngine+RootlessPrefix+w.eng.User)
 	}
 	res, err := w.runner.Apply(context.Background(), ActionStackImport, append([]string{w.file, w.folder, strings.Repeat("ab", 32)}, extra...), in)
 	b, _ := json.Marshal(res)

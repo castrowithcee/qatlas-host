@@ -8,6 +8,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"golang.org/x/sys/unix"
@@ -21,7 +22,7 @@ func Place(dest string, r io.Reader) error { return place(dest, r, nil) }
 
 // place is Place with the function that gives an entry its owner, which tests replace.
 func place(dest string, r io.Reader, chown func(name string, uid, gid int) error) error {
-	root, err := emptied(dest, true)
+	root, err := emptied(dest, true, nil)
 	if err != nil {
 		return err
 	}
@@ -51,7 +52,7 @@ func place(dest string, r io.Reader, chown func(name string, uid, gid int) error
 
 // Clear removes the folder dest with everything in it, as Place would reach it; a missing one is no error.
 func Clear(dest string) error {
-	root, err := emptied(dest, false)
+	root, err := emptied(dest, false, nil)
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil
 	}
@@ -59,15 +60,52 @@ func Clear(dest string) error {
 		return err
 	}
 	_ = root.Close()
-	parent, err := openFolder(filepath.Dir(dest), false)
+	return inParent(dest, "remove", func(parent int, base string) error { return unix.Unlinkat(parent, base, unix.AT_REMOVEDIR) })
+}
+
+// inParent does something to the entry name in its open folder.
+func inParent(name, what string, do func(parent int, base string) error) error {
+	parent, err := openFolder(filepath.Dir(name), false)
 	if err != nil {
 		return err
 	}
 	defer unix.Close(parent)
-	if err := unix.Unlinkat(parent, filepath.Base(dest), unix.AT_REMOVEDIR); err != nil {
-		return fmt.Errorf("remove %s: %w", dest, err)
+	if err := do(parent, filepath.Base(name)); err != nil {
+		return fmt.Errorf("%s %s: %w", what, printable(name), err)
 	}
 	return nil
+}
+
+// kept are the names Strip leaves: the repository of a source and the folder of its settings.
+var kept = []string{".git", ".qatlas"}
+
+// Strip empties the folder but for kept.
+func Strip(dest string) error {
+	root, err := emptied(dest, false, kept)
+	if err != nil {
+		return err
+	}
+	return root.Close()
+}
+
+// Withdrawn ends the name Withdraw gives a folder.
+const Withdrawn = "-withdrawn"
+
+// Withdraw puts Withdrawn behind the name of the folder and removes one that has that name already.
+func Withdraw(dest string) error {
+	if err := Clear(dest + Withdrawn); err != nil {
+		return err
+	}
+	return inParent(dest, "rename", func(parent int, base string) error { return unix.Renameat(parent, base, parent, base+Withdrawn) })
+}
+
+// Prune removes the folder dest if it is empty; one that is not, or is gone, is no error.
+func Prune(dest string) error {
+	err := inParent(dest, "remove", func(parent int, base string) error { return unix.Unlinkat(parent, base, unix.AT_REMOVEDIR) })
+	if errors.Is(err, unix.ENOTEMPTY) || errors.Is(err, fs.ErrExist) || errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	return err
 }
 
 // Writable reports an error when Place could not empty and fill dest, without changing anything: a link on the way, a
@@ -165,8 +203,8 @@ func readNames(fd int, name string) ([]string, error) {
 	return f.Readdirnames(-1)
 }
 
-// emptied opens dest and deletes everything in it.
-func emptied(dest string, create bool) (*os.Root, error) {
+// emptied opens dest and deletes everything in it but the names in keep.
+func emptied(dest string, create bool, keep []string) (*os.Root, error) {
 	fd, err := openFolder(dest, create)
 	if err != nil {
 		return nil, err
@@ -178,7 +216,7 @@ func emptied(dest string, create bool) (*os.Root, error) {
 	}
 	names, err := readNames(fd, dest)
 	for _, n := range names {
-		if err == nil {
+		if err == nil && !slices.Contains(keep, n) {
 			err = root.RemoveAll(n)
 		}
 	}

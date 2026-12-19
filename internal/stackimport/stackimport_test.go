@@ -26,6 +26,8 @@ import (
 type item struct {
 	name, data, link string
 	typ              byte
+	uid, gid         int
+	acl              string
 }
 
 func dir(name string) item         { return item{name: name + "/", typ: tar.TypeDir} }
@@ -74,7 +76,10 @@ func archive(t *testing.T, m any, pass string, items []item) []byte {
 	}
 	tw := tar.NewWriter(enc)
 	for _, it := range append([]item{{name: "manifest.json", data: string(data)}}, items...) {
-		h := &tar.Header{Name: it.name, Linkname: it.link, Typeflag: it.typ, Mode: 0o644, Size: int64(len(it.data)), Format: tar.FormatPAX}
+		h := &tar.Header{Name: it.name, Linkname: it.link, Typeflag: it.typ, Mode: 0o644, Size: int64(len(it.data)), Format: tar.FormatPAX, Uid: it.uid, Gid: it.gid}
+		if it.acl != "" {
+			h.PAXRecords = map[string]string{"SCHILY.acl.access": it.acl}
+		}
 		if it.typ == tar.TypeDir {
 			h.Mode = 0o755
 		}

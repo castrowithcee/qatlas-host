@@ -17,7 +17,8 @@ func demoHost() Host {
 			return routes.List{Routes: []routes.Route{
 				{Domain: "shop.example.test", Target: routes.Target{Kind: routes.KindStack, Stack: "shop", Service: "web", Port: 8080}, Cert: routes.CertACME},
 				{Domain: "other.example.test", Target: routes.Target{Kind: routes.KindStack, Stack: "other", Service: "web"}},
-				{Domain: "host.example.test", Target: routes.Target{Kind: routes.KindHost}},
+				{Domain: "host.example.test", Target: routes.Target{Kind: routes.KindHost, Port: 9090}, Cert: routes.CertACME},
+				{Domain: "more.example.test", Target: routes.Target{Kind: routes.KindHost, Port: 9091}},
 			}}, nil
 		},
 		Firewall: func() (hostfirewall.PortsList, error) {
@@ -76,5 +77,8 @@ func TestAddMatchesTheInstanceOfARootlessEngine(t *testing.T) {
 	res := demoHost().Add(r)
 	if len(res.Warnings) != 1 || !slices.Equal(res.Warnings[0].Items, []string{"h-00000002"}) {
 		t.Fatalf("warnings = %+v", res.Warnings)
+	}
+	if !slices.Equal(res.Routes, []control.StackMoveRoute{{Domain: "host.example.test", Service: "web", Port: 9090, Cert: "acme"}}) {
+		t.Fatalf("routes = %+v", res.Routes)
 	}
 }

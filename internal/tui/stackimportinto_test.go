@@ -121,7 +121,7 @@ func TestStackImportIntoNeedsTheServiceAndAsksNothing(t *testing.T) {
 
 // Every code a block or note of an import can have shows its own text in both languages.
 func TestStackImportEveryIssueCodeHasATextInBothLanguages(t *testing.T) {
-	codes := []string{control.StackImportNotSystem, control.StackImportNameTaken, control.StackImportRemoving, control.StackImportProject,
+	codes := []string{control.StackImportNameTaken, control.StackImportRemoving, control.StackImportProject,
 		control.StackImportVolume, control.StackImportFolder, control.StackImportArchitecture, control.StackImportSettings,
 		control.StackImportIgnored, control.StackImportSource, control.MoveRootStack, control.MoveSourceUnreadable, control.MoveTargetName,
 		control.MoveTargetExists, control.MoveTargetOverlaps, control.MoveProjectName, control.MoveAbsoluteBind, control.MoveSecretsInEnv,

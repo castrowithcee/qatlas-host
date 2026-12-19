@@ -186,7 +186,7 @@ func (m *Model) askImport(d importDraft, p stackimport.Preview) tea.Cmd {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 		return nil
 	}
-	args := []string{p.File, p.Folder, p.SHA256}
+	args := p.ActionArgs(!p.HostChecked)
 	note := ""
 	ask, askArgs := textAskImport, []any{kittui.Escape(p.Stack), kittui.Escape(p.Folder)}
 	switch {
@@ -194,10 +194,8 @@ func (m *Model) askImport(d importDraft, p stackimport.Preview) tea.Cmd {
 		m.failure = t.Lookup(kittui.TextError, t.Lookup(textImportIntoNoService))
 		return nil
 	case p.Into.Path != "":
-		args = append(args, hostchange.StackImportInto+p.Into.Path)
 		ask, askArgs = textAskImportInto, append(askArgs, kittui.Escape(p.Into.Path))
-	case !p.HostChecked:
-		args = append(args, hostchange.StackImportEnableDeploy)
+	case !p.HostChecked && !p.Rootless():
 		note = t.Lookup(textAskImportDeploy)
 	}
 	a := hostAsk{id: hostchange.ActionStackImport, args: args, secret: secret, mask: [][]byte{[]byte(d.passphrase)}, danger: true, live: true,

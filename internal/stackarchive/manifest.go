@@ -1,12 +1,14 @@
 // Package stackarchive is the file that moves one stack to another host: a tar stream encrypted as a whole with age
 // and a passphrase. Its first entry is manifest.json, then come stack/ (the stack folder), settings.yaml (the settings
 // of the stack), volumes/<key>/ (the content of each named volume) and dumps/<file> (the dumps of its databases). Owner
-// and mode are kept as numbers and links as links, so the decrypted stream is a tar the import of the backups accepts.
+// and mode are kept as numbers and links as links, for a rootless engine also the ACLs, so the decrypted stream is a tar the import of the backups accepts.
 package stackarchive
 
 import (
 	"regexp"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/ownermap"
 )
 
 // Suffix ends the name of every archive: a tar encrypted with age, which the program age opens as well.
@@ -35,6 +37,9 @@ type Manifest struct {
 	// Engine is the kind of the container engine, Architecture the platform of the host as "os/architecture".
 	Engine       string `json:"engine"`
 	Architecture string `json:"architecture"`
+	// IDs is the range of a rootless engine, from which the owners and ACLs of the archive are numbers; nil for the system
+	// engine. A release that does not know it refuses every archive of a rootless engine by Engine, so the format is one.
+	IDs *ownermap.Namespace `json:"ids,omitempty"`
 	// Stopped says the stack stood still while its data was read. Without it the parts of the archive need not fit
 	// together, and only the dumps hold a consistent state of the databases.
 	Stopped bool    `json:"stopped"`

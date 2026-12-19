@@ -14,11 +14,12 @@ import (
 func newBackupInEngineCommand() *cobra.Command {
 	return &cobra.Command{
 		Use:    ownermap.HelperCommand[1] + " <step> <folder>...",
-		Short:  "Write the data of a restore with the rights of a rootless engine; a step of 'restore-stack'",
+		Short:  "Write or remove data with the rights of a rootless engine; a step of 'restore-stack' and 'stack import'",
 		Hidden: true,
-		Long: "in-engine is the step of 'qhost backup restore-stack' and 'import-stack' that qhost starts inside the user\n" +
-			"namespace of a rootless engine, with no right beyond it. place empties a folder and fills it from standard input,\n" +
-			"clear removes folders, and check only tells whether place could work on them. No link in the path of a folder is\n" +
+		Long: "in-engine is the step of 'qhost backup restore-stack', 'import-stack' and 'qhost stack import' that qhost starts\n" +
+			"inside the user namespace of a rootless engine, with no right beyond it. place empties a folder and fills it from\n" +
+			"standard input, clear removes folders, strip empties them but for .git and .qatlas, withdraw renames them, prune\n" +
+			"removes empty ones, and check only tells whether place could work on them. No link in the path of a folder is\n" +
 			"followed. Outside of such a namespace it refuses; it is no command for a person.",
 		Args: cobra.MinimumNArgs(2),
 		RunE: func(c *cobra.Command, args []string) error {

@@ -431,3 +431,21 @@ func TestExportIsForRootOnly(t *testing.T) {
 		t.Error("a grant can cover the export")
 	}
 }
+
+func TestExportOfARootlessEngineNamesItsVolumes(t *testing.T) {
+	h, x := exportHarness(t, nil, func(c *service.Config) { c.Engine = "rootless:alice" })
+	const volumes = "/home/alice/.local/share/docker/volumes/"
+	vol := plainVolume("pgdata")
+	vol.Mountpoint = volumes + "web_pgdata/_data"
+	x.vols = []compose.StackVolume{vol}
+	a := exportArgs()
+	a.CheckOnly = true
+	res, err := prepareExport(h, a)
+	if err != nil || res.Check.Engine != "rootless:alice" || len(res.Volumes) != 1 || res.Volumes[0].Mountpoint != vol.Mountpoint {
+		t.Fatalf("%+v, %v", res, err)
+	}
+	x.vols[0].Mountpoint = volumes + "other/_data"
+	if _, err := prepareExport(h, a); err == nil || !strings.Contains(err.Error(), "only volumes in") {
+		t.Errorf("a volume elsewhere: %v", err)
+	}
+}

@@ -16,6 +16,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
+	"github.com/castrowithcee/qatlas-host/internal/host/ownermap"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/stackarchive"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
@@ -25,7 +26,8 @@ import (
 const (
 	BlockUnreadable  = "stack-unreadable"
 	BlockProjectName = "project-name"
-	BlockEngine      = control.StackImportNotSystem
+	BlockEngine      = "engine"
+	BlockOwners      = "owners"
 	BlockFolder      = control.StackImportFolder
 	BlockFolderThere = "folder-exists"
 	BlockVolumeName  = "volume-name"
@@ -41,6 +43,10 @@ type Preview struct {
 	Size   int64  `json:"size"`
 	Folder string `json:"folder"`
 	Stack  string `json:"stack"`
+	// Engine is the engine of this host the stack goes into, empty when a block says why there is none. Owners are the
+	// ranges of the old and the new rootless engine, from the one to the other all owners and ACLs move.
+	Engine string          `json:"engine"`
+	Owners *ownermap.Shift `json:"owners,omitempty"`
 	// Into is the source that exists the stack goes into, with an empty path for a source of its own. Its Remote says that
 	// the import pushes a commit; only AddCheck tells it. Notes are what is worth knowing of that source.
 	Into  control.StackImportSourceInfo `json:"into,omitzero"`
@@ -84,6 +90,8 @@ type Preview struct {
 	Versioned []string `json:"-"`
 	// secretKeys are the secret-like keys with a value in .env.
 	secretKeys []string
+	// volumeDir is where the engine keeps its volumes.
+	volumeDir string
 	// composeVolumes are the Docker names of the volumes of the compose files.
 	composeVolumes []string
 	// services are those of the compose files, bindings the ports of the host they publish.
@@ -189,7 +197,7 @@ func (p *Preview) unclear(what, reason string, items []string) {
 }
 
 // preview puts the preview together from the manifest and the files of the stack.
-func preview(m stackarchive.Manifest, d *definitions, o Options) Preview {
+func preview(m stackarchive.Manifest, d *definitions, o Options, own *owners) Preview {
 	folder := cmp.Or(o.Folder, "/srv/"+m.Stack)
 	if o.Into != "" {
 		folder = path.Join(o.Into, m.Stack)
@@ -206,9 +214,7 @@ func preview(m stackarchive.Manifest, d *definitions, o Options) Preview {
 		}
 		p.Dumps = append(p.Dumps, e)
 	}
-	if m.Engine != control.EngineSystem {
-		p.block(BlockEngine, "the stack ran in the engine "+m.Engine+", and only stacks of the system engine are imported", "Export the stack from a system engine.")
-	}
+	p.engine(own)
 	p.intoSource()
 	if !p.target(folder) {
 		folder = p.proposed()
@@ -278,8 +284,8 @@ const (
 
 // space compares the data with the disks it goes to.
 func (p *Preview) space(folder string) {
-	for _, dir := range []string{folder, stateDir, dockerVolumes} {
-		if dir == dockerVolumes && len(p.Volumes) == 0 {
+	for _, dir := range []string{folder, stateDir, p.volumeDir} {
+		if dir == p.volumeDir && (dir == "" || len(p.Volumes) == 0) {
 			continue
 		}
 		limit, err := backuptarget.FreeSpaceLimit(dir)

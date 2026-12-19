@@ -35,15 +35,23 @@ func RootlessStageDir(user, stack string) string {
 	return path.Join(rootlessState(user), path.Base(DeployStageDir), stack)
 }
 
+// checkRootlessID refuses anything but the id of a rootless engine.
+func checkRootlessID(id string) error {
+	user, ok := strings.CutPrefix(id, RootlessPrefix)
+	if !ok || !backuprun.ValidEngineUser(user) {
+		return Argf("engine=%s does not name a rootless engine as %s<user>", id, RootlessPrefix)
+	}
+	return nil
+}
+
 // addEngine takes one of the parts that describe a rootless engine and refuses any other.
 func (p *stackParts) addEngine(kind, value string) error {
 	switch kind {
 	case "engine":
-		user, ok := strings.CutPrefix(value, RootlessPrefix)
-		if !ok || !backuprun.ValidEngineUser(user) {
-			return Argf("engine=%s does not name a rootless engine as %s<user>", value, RootlessPrefix)
+		if err := checkRootlessID(value); err != nil {
+			return err
 		}
-		p.engine, p.owner.User = value, user
+		p.engine, p.owner.User = value, strings.TrimPrefix(value, RootlessPrefix)
 	case "stack-folder", "volume-folder":
 		if err := checkRestorePath(value); err != nil {
 			return err

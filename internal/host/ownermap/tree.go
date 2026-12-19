@@ -23,41 +23,21 @@ const paxXattr = "SCHILY.xattr."
 // have for a person, the path they come from.
 type Tree struct{ Dir, Name string }
 
-// maxProblems is how many numbers a refusal names.
-const maxProblems = 20
-
 // CheckTrees reads the owners and ACLs of everything in the trees and returns nil when all of them can move. The error
 // names each number that cannot, with the first entry that has it. Nothing is changed.
 func (s Shift) CheckTrees(ctx context.Context, trees []Tree) error {
-	var problems []string
-	seen := map[idError]bool{}
+	var problems Problems
 	for _, t := range trees {
 		err := walk(ctx, t.Dir, func(e entry) error {
 			_, err := s.header(e)
-			for _, one := range split(err) {
-				var id *idError
-				if errors.As(one, &id) {
-					if seen[*id] {
-						continue
-					}
-					seen[*id] = true
-				}
-				problems = append(problems, fmt.Sprintf("%v (for example %s)", one, printable(filepath.Join(t.Name, e.rel))))
-			}
+			problems.Add(err, filepath.Join(t.Name, e.rel))
 			return nil
 		})
 		if err != nil {
 			return err
 		}
 	}
-	if len(problems) == 0 {
-		return nil
-	}
-	more := ""
-	if n := len(problems) - maxProblems; n > 0 {
-		problems, more = problems[:maxProblems], fmt.Sprintf("; and %d more", n)
-	}
-	return errors.New(strings.Join(problems, "; ") + more)
+	return problems.Err()
 }
 
 // split returns the errors joined in err.

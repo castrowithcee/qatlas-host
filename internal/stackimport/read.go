@@ -24,6 +24,8 @@ type Options struct {
 	Folder string
 	// Into is the folder of a source that exists, in which the stack gets a folder of its name; Folder is not read then.
 	Into string
+	// Engine chooses the engine the stack goes into; nil is the system engine.
+	Engine EngineChoice
 	// TempDir is where the private folder of the preview is made, the folder of the system when empty.
 	TempDir string
 }
@@ -35,8 +37,9 @@ func Read(ctx context.Context, o Options) (Preview, error) {
 	return readArchive(ctx, o, nil, backuptarget.Limits{MaxEntries: backuptarget.MaxEntries})
 }
 
-// Unpack is Read that also unpacks the archive into u.Dest, with its data and with the owners of the archive. The content
-// of u.Dest may be used only when it returns without an error.
+// Unpack is Read that also unpacks the archive into u.Dest, with its data and with the owners of the archive, or for a
+// rootless engine those they have in that engine, and then with the ACLs. The content of u.Dest may be used only when it
+// returns without an error.
 func Unpack(ctx context.Context, o Options, u backuptarget.Unpack) (Preview, error) {
 	k, err := backuptarget.NewUnpacker(u)
 	if err != nil {
@@ -79,11 +82,12 @@ func readArchive(ctx context.Context, o Options, k *backuptarget.Unpacker, lim b
 		name = path.Base(o.Folder)
 	}
 	defs := newDefinitions(base, name)
-	m, sum, err := decrypt(ctx, f, o.Passphrase, lim, defs.visitor(k))
+	own := &owners{choice: o.Engine}
+	m, sum, err := decrypt(ctx, f, o.Passphrase, lim, own.visitor(defs.visitor(k), k != nil))
 	if err != nil {
 		return Preview{}, err
 	}
-	p := preview(m, defs, o)
+	p := preview(m, defs, o, own)
 	p.File, p.SHA256, p.Size = o.File, sum, info.Size()
 	return p.clean(), nil
 }

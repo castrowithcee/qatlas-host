@@ -42,7 +42,10 @@ func Check(n Namespace) (Namespace, error) {
 }
 
 // Shift moves owners from the engine From to the engine To.
-type Shift struct{ From, To Namespace }
+type Shift struct {
+	From Namespace `json:"from"`
+	To   Namespace `json:"to"`
+}
 
 // The kinds of a number.
 const (
@@ -67,17 +70,24 @@ func (e *idError) Error() string {
 	return fmt.Sprintf("the %s ID %d, %d in the containers, does not fit into the range of the engine here", e.kind, e.id, e.inside)
 }
 
+func (s Shift) to(kind string) idmap.Map {
+	if kind == kindGroup {
+		return s.To.GID
+	}
+	return s.To.UID
+}
+
 // inside turns the number id of the old host into the ID in the containers, if the new range holds that one.
 func (s Shift) inside(kind string, id uint32) (uint32, error) {
-	from, to := s.From.UID, s.To.UID
+	from := s.From.UID
 	if kind == kindGroup {
-		from, to = s.From.GID, s.To.GID
+		from = s.From.GID
 	}
 	in, ok := from.Inside(uint64(id))
 	if !ok {
 		return 0, &idError{kind: kind, id: id, foreign: true}
 	}
-	if _, ok := to.Outside(in); !ok {
+	if _, ok := s.to(kind).Outside(in); !ok {
 		return 0, &idError{kind: kind, id: id, inside: in}
 	}
 	return uint32(in), nil
@@ -97,7 +107,9 @@ const (
 )
 
 // acl returns the ACL raw with the IDs of its named entries as they are in the containers.
-func (s Shift) acl(raw []byte) ([]byte, error) {
+func (s Shift) acl(raw []byte) ([]byte, error) { return s.mapACL(raw, s.inside) }
+
+func (s Shift) mapACL(raw []byte, number func(kind string, id uint32) (uint32, error)) ([]byte, error) {
 	if len(raw) < aclHeader || (len(raw)-aclHeader)%aclEntry != 0 || binary.LittleEndian.Uint32(raw) != aclVersion {
 		return nil, errors.New("the ACL is not in a form qhost understands")
 	}
@@ -113,7 +125,7 @@ func (s Shift) acl(raw []byte) ([]byte, error) {
 		default:
 			continue
 		}
-		id, err := s.inside(kind, binary.LittleEndian.Uint32(out[p+4:]))
+		id, err := number(kind, binary.LittleEndian.Uint32(out[p+4:]))
 		if err != nil {
 			errs = append(errs, err)
 			continue

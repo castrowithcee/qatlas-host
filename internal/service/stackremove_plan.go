@@ -41,12 +41,8 @@ func (s *removeService) plan(ctx context.Context, name string, imported bool) (*
 	if t.listed {
 		s.secrets.register(t.st)
 	}
-	if imported {
-		st, _, err := t.src.eng.Stack(name)
-		if err != nil {
-			return nil, err
-		}
-		imported = st.Deployed == ""
+	if imported, err = s.neverRan(t, imported); err != nil {
+		return nil, err
 	}
 	p := &removalPlan{t: t, imported: imported, StackRemovePlan: control.StackRemovePlan{
 		Stack: name, Listed: t.listed, Resumed: t.rec != nil, Source: t.src.conf.Path, Blocked: []string{}, Keeps: []control.StackRemoveKept{},
@@ -67,6 +63,18 @@ func (s *removeService) plan(ctx context.Context, name string, imported bool) (*
 	p.keepAlways()
 	p.Fingerprint = p.fingerprint()
 	return p, nil
+}
+
+// neverRan tells whether the stack is one of an import that is taken back, which a stack that ran never is.
+func (s *removeService) neverRan(t removeTarget, imported bool) (bool, error) {
+	if !imported {
+		return false, nil
+	}
+	st, _, err := t.src.eng.Stack(t.st.Name)
+	if err != nil {
+		return false, err
+	}
+	return st.Deployed == "", s.check(t.st.Name, st.Deployed == "")
 }
 
 // fingerprint covers everything the plan shows but the reasons that keep it from running, which are checked again, and

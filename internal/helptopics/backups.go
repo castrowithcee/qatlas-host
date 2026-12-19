@@ -53,7 +53,7 @@ Restore:
 - The command output is not restored; the settings have no restore command.
 - A restore that fails after the first target was emptied leaves the stack stopped, because it would run on incomplete data.
 - A volume must exist before it is backed up or restored; deploy the stack first. A restore from the regular backup (qhost backup restore-stack) creates a missing volume itself.
-- These backups stay on their host. The regular backup also moves a stack of a rootless engine to another host: qhost backup restore-stack and import-stack give every owner the number it has in the range of the engine there.
+- These backups stay on their host. The regular backup also moves a stack of a rootless engine to another host: qhost backup restore-stack and import-stack give every owner the number it has in the range of the engine there. qhost stack export and import move it in one file.
 
 Return:
 - qhost stack rollback takes the id of a successful or not-ready update run by qhost from qhost stack runs; an older run is fine. The image version variables that update changed go back to their value before it; other variables stay.

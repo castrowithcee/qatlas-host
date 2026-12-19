@@ -7,25 +7,29 @@ import (
 	"io/fs"
 	"os"
 	"path"
-	"slices"
 	"strings"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/ownermap"
 )
 
 // undo takes back what the import made, after cause, and says how the host stands. It does not depend on the context of
 // the import, which may have ended.
 func (x *importRun) undo(cause error) error {
 	_, _ = fmt.Fprintln(x.progress, "The import failed; taking everything back ...")
-	ctx, cancel := context.WithTimeout(context.Background(), stackDataTimeout)
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(x.ctx), stackDataTimeout)
 	defer cancel()
-	clear := x.clearFolder
+	clear := func() error { return x.clearFolder(ctx) }
 	if x.r.Into != "" {
-		x.asked = x.taken() && x.asked
-		clear = x.removeFolder
+		x.asked = x.taken(ctx) && x.asked
+		clear = func() error { return x.removeFolder(ctx) }
 	}
 	if x.asked {
 		var err error
 		if x.revert, err = stackImport.Remove(ctx, x.r, x.parts.Stack, clear); err != nil {
 			// The stack may still run on the folder and the volumes, so neither goes.
+			if x.r.Into != "" {
+				_ = x.remove(ctx, x.withdrawn())
+			}
 			return x.stuck(cause, err)
 		}
 	}
@@ -40,24 +44,21 @@ func (x *importRun) undo(cause error) error {
 		keep(stackImport.Revoke(ctx, x.r.Folder, x.access), "the access of the deploy service to the folder", "'sudo qhost doctor' names what is missing")
 	}
 	if x.r.Into != "" {
-		keep(os.RemoveAll(x.withdrawn()), "the hidden folder "+x.withdrawn(), "delete it with 'sudo rm -r "+x.withdrawn()+"'")
+		keep(x.remove(ctx, x.withdrawn()), "the hidden folder "+x.withdrawn(), "delete it with 'sudo rm -r "+x.withdrawn()+"'")
 	} else if x.folder != nil {
-		keep(x.removeFolder(), "the folder "+x.r.Folder, "look at what is in it, then delete it with 'sudo rm -r "+x.r.Folder+"'")
+		keep(x.removeFolder(ctx), "the folder "+x.r.Folder, "look at what is in it, then delete it with 'sudo rm -r "+x.r.Folder+"'")
 	}
-	for _, dir := range slices.Backward(x.parents) {
-		// One that somebody uses meanwhile is not empty and stays.
-		_ = os.Remove(dir)
-	}
+	x.removeParents(ctx)
 	for _, v := range x.volumes {
 		there, err := x.volumeThere(ctx, v)
 		if there {
 			_, err = x.h.run(ctx, "docker", "volume", "rm", "--", v)
 		}
-		keep(err, "the volume "+v, "delete it with 'sudo docker volume rm "+v+"'")
+		keep(err, "the volume "+v, "delete it with "+x.docker("volume rm "+v))
 	}
 	if x.dumps {
 		dir := path.Join(x.h.dumps, x.parts.Stack)
-		keep(os.RemoveAll(dir), "the dumps in "+dir, "delete them with 'sudo rm -r "+dir+"'")
+		keep(x.remove(ctx, dir), "the dumps in "+dir, "delete them with 'sudo rm -r "+dir+"'")
 	}
 	notes = append(notes, x.removeImages(ctx)...)
 	keep(os.RemoveAll(x.h.stage), "the private folder "+x.h.stage, "the next import empties it")
@@ -75,6 +76,9 @@ func (x *importRun) undo(cause error) error {
 
 // stuck is the error of an import whose stack the deploy service did not let go.
 func (x *importRun) stuck(cause, err error) error {
+	if x.eng != nil {
+		return x.stuckEngine(cause, err)
+	}
 	if x.r.Into != "" {
 		return x.stuckInto(cause, err)
 	}
@@ -107,7 +111,7 @@ func (x *importRun) checkOwnFolder() error {
 	return nil
 }
 
-func (x *importRun) removeFolder() error {
+func (x *importRun) removeFolder(ctx context.Context) error {
 	err := x.checkOwnFolder()
 	if errors.Is(err, fs.ErrNotExist) {
 		return nil
@@ -115,13 +119,19 @@ func (x *importRun) removeFolder() error {
 	if err != nil {
 		return err
 	}
+	if x.eng != nil {
+		return x.clearEngineFolder(ctx)
+	}
 	return os.RemoveAll(x.r.Folder)
 }
 
 // clearFolder empties the folder but for the repository and the settings, which the deploy service needs to finish.
-func (x *importRun) clearFolder() error {
+func (x *importRun) clearFolder(ctx context.Context) error {
 	if err := x.checkOwnFolder(); err != nil {
 		return err
+	}
+	if x.eng != nil {
+		return x.inside(ctx, ownermap.JobStrip, x.r.Folder)
 	}
 	entries, err := os.ReadDir(x.r.Folder)
 	if err != nil {

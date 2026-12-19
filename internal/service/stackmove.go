@@ -123,10 +123,6 @@ func (c *moveRun) blocks() {
 		c.block(control.StackMoveRecipe, "the stack belongs to a recipe of qhost, which sets it up on every host itself",
 			"Install the recipe on the other host instead of moving the stack.", "")
 	}
-	if rootlessEngine(c.m.engine) {
-		c.block(control.StackMoveNotSystem, "the stack runs in a rootless engine; only stacks of the system engine move",
-			"Move only stacks of the system engine.", "")
-	}
 	c.blockWork()
 	c.blockBinds()
 }
