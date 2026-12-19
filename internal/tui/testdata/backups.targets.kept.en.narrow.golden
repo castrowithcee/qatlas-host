@@ -20,5 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-[ n add target ] [ v keep keys ] [ h check ] [ b snapshots ] [ s show key ]     
+[ n add target ] [ v keep keys ] [ t check ] [ b snapshots ] [ s show key ]     
 [ d remove ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

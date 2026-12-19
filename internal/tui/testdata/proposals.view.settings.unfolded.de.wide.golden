@@ -36,5 +36,5 @@
     !! backup.command[1]: "-c"                                                                                          
     !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                               
     https://backup.example.test/upload/end-of-the-command"                                                              
-[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ space Inhalt ausblenden ] [ m Menü ] [ R Neu laden ] [ q Beenden ]      
+[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ space Inhalt ausblenden ] [ m Menü ] [ R Neu laden ] [ q Beenden ]      
 [ ? Hilfe ] [ k Aktionen ]                                                                           ↑/↓ Scrollen  34/39

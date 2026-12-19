@@ -20,5 +20,5 @@
     !! backup.command[2]                                                        
        - before: -                                                              
        + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz
-[ A approve ] [ N reject ] [ esc back ] [ space hide content ] [ m menu ]       
+[ y approve ] [ x reject ] [ esc back ] [ space hide content ] [ m menu ]       
 [ R reload ] [ q quit ] [ ? help ] [ k actions ]               ↑/↓ scroll  18/41

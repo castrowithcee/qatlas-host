@@ -20,5 +20,5 @@
     to[0]: "ops@example.test"                                                   
     to[1]: "dev@example.test"                                                   
     type: "smtp"                                                                
-[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/23

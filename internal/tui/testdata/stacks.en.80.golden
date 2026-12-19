@@ -20,5 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-[ a deploy ] [ u update ] [ p pause ] [ ! cancel run ] [ G check registries ]   
+[ a deploy ] [ u update ] [ p pause ] [ x cancel run ] [ G check registries ]   
 [ K check all ] [ enter details ] [ / search ] [ ? help ] [ k actions ]         

@@ -88,7 +88,7 @@ func TestLeftAndRightLeaveAnOpenLog(t *testing.T) {
 	}
 	// The log of a whole stack opens from the stack detail.
 	m = newTestModel(t, i18n.English, clogBackend(), ctWide, ctWideRows)
-	send(m, "enter", "o")
+	send(m, "enter", "l")
 	if !m.clog.open || m.clog.stack == "" {
 		t.Fatalf("no stack log: %+v", m.clog)
 	}

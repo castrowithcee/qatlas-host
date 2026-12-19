@@ -3,7 +3,7 @@
  (║                                                  ║  
 ──║ > do resume             Resume the marke…      g ║──
   ║   do restart stack      Restart the cont… ctrl+r ║  
-  ║   do restore backup     Choose a backup …      l ║──
+  ║   do restore backup     Choose a backup …      o ║──
 > ║   do resource period    Change the perio…      W ║g 
   ║   go network addresses  Open the page Ad…        ║  
   ║                                                  ║  

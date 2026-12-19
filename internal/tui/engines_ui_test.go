@@ -378,7 +378,7 @@ func TestNotificationsFollowTheChosenInstance(t *testing.T) {
 	if screen := m.render(); !strings.Contains(screen, "alice-hook") || strings.Contains(screen, "ops-hook") {
 		t.Fatalf("not the instance of alice:\n%s", screen)
 	}
-	send(m, "s", "y")
+	send(m, "t", "y")
 	if !slices.Contains(b.engineLog, "notifytest:alice-hook@rootless:alice") {
 		t.Fatalf("log %v", b.engineLog)
 	}

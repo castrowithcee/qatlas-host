@@ -77,10 +77,10 @@ func TestAClickOnAContainerButtonActsLikeItsKey(t *testing.T) {
 	m.mouseOn = true
 	selectContainer(t, m, "demo-stack-app-1")
 	screen := m.render()
-	if !strings.Contains(footerText(m), "[ o log ]") || strings.Count(screen, "ctrl+r restart") != 1 {
+	if !strings.Contains(footerText(m), "[ l log ]") || strings.Count(screen, "ctrl+r restart") != 1 {
 		t.Fatalf("the actions do not stand once, in the footer\n%s", screen)
 	}
-	for _, want := range []string{"[ o log ]", "[ ctrl+r restart ]", "[ S stop ]"} {
+	for _, want := range []string{"[ l log ]", "[ ctrl+r restart ]", "[ S stop ]"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the footer misses %q\n%s", want, screen)
 		}
@@ -98,7 +98,7 @@ func TestTheContainerFooterKeepsTheFirstOnANarrowScreen(t *testing.T) {
 	selectContainer(t, m, "legacy-blog-web-1")
 	m.mouseOn = true
 	screen := m.render()
-	if !strings.Contains(screen, "[ o log ]") || strings.Contains(screen, "[ n adopt ]") || !strings.Contains(screen, "[ k actions ]") {
+	if !strings.Contains(screen, "[ l log ]") || strings.Contains(screen, "[ n adopt ]") || !strings.Contains(screen, "[ k actions ]") {
 		t.Fatalf("a narrow footer does not keep the most important action and the action overview\n%s", screen)
 	}
 	send(m, "k", "/", "a", "d", "o", "p", "t")

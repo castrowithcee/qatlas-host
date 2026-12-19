@@ -20,5 +20,5 @@
     The pause was set because: rollback of demo failed (run 20261029T031000Z-   
     0000000a)                                                                   
                                                                                 
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                              ↑/↓ scroll

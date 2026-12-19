@@ -46,5 +46,5 @@
 │   Processes  peak 12, usually at most 10, no limit   │
 │   A limit was reached: memory limit 3 times (2       │
 │   processes ended); 5 new processes refused; CPU     │
-[ o log ] [ u update ] [ B back to before update ]      
+[ l log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

@@ -36,5 +36,5 @@
 │ No webhook receiver is set up. Set it up under Deployment > Webhooks.                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 warning: The stack demo-stack has no settings. It is already deploy only; nothing was removed.                          
-[ o log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
+[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
 [ b backup ] [ p compose ] [ n set secret ] [ d delete secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

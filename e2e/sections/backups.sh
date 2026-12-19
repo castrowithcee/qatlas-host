@@ -213,7 +213,7 @@ scenario_backup_target_tui() {
 
 	step 'the interface checks the target through sudo: the repository opens with its key'
 	bt_tui_target
-	tui_send h
+	tui_send t
 	tui_wait 'Check the backup target e2e-local' 15
 	tui_send y
 	bt_tui_wait 'Done: Check the backup target e2e-local' 120

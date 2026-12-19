@@ -20,5 +20,5 @@
     Diese Versionen würden gesetzt:                                             
        APP_VERSION: 2.0.0 -> 1.9.0                                              
        DB_VERSION: 16.2 -> 16.1                                                 
-[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/22

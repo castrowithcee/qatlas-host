@@ -37,4 +37,4 @@
       does not work: backup                                                                                             
       warning secrets-env-not-ignored: secrets.env is not listed in .gitignore                                          
       not resolvable: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env                            
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]    ↑/↓ scroll  35/44
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]    ↑/↓ scroll  35/44

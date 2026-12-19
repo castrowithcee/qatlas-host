@@ -197,7 +197,7 @@ func TestChoiceWithoutRootAndARemoteSendsItToTheComparison(t *testing.T) {
 func TestProposalApproveWithAChoiceAsRoot(t *testing.T) {
 	b := withUnclear(approveBackend())
 	m := proposalOpen(t, b, true, 0)
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "Unclear files (2)", "[ ] "+unclearData)
 	chooseFirst(m)
 	contains(t, m, "[x] "+unclearData)
@@ -224,7 +224,7 @@ func TestProposalApproveWithAChoiceWithoutRootBindsItToTheApproval(t *testing.T)
 		}
 		return filesJSON
 	}
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "[ ] "+unclearData)
 	showsCommand(t, m, approveArgsOf("p-0005", "--expect-effect", effectExample))
 	chooseFirst(m)

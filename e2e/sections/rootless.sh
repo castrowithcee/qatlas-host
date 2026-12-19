@@ -431,7 +431,7 @@ scenario_tui_engine_choice() {
 	tui_wait "path: $tc_pdir" 10
 	tui_has "$tc_id" || fail "the view does not show $tc_id: $(tui_screen)"
 	tui_has "$tc_engine" || fail "the view does not show the engine $tc_engine: $(tui_screen)"
-	tui_send A
+	tui_send y
 	tui_wait "Approve proposal $tc_id and apply these changes to $tc_pdir?" 30
 	tui_has "engine: $tc_engine" || fail "the approval does not show the engine: $(tui_screen)"
 	[ "$(prop_state "$tc_id")" = open ] || fail 'the proposal left the state open before the last answer'

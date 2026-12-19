@@ -43,5 +43,5 @@
 ╭─ Geheimnisse ────────────────────────────────────────╮
 │ API_SIGNING_KEY                                      │
 │ DB_PASSWORD                                          │
-[ o Log ] [ u update ] [ B zurück auf Stand davor ]     
+[ l Log ] [ u update ] [ B zurück auf Stand davor ]     
 [ s Einstellungen entfernen ] [ ? Hilfe ] [ k Aktionen ]
