@@ -25,19 +25,19 @@ var refusals = map[string]kittui.TextID{
 	control.CodeRunActive: textRefusedRunActive,
 }
 
-// diffMsg carries the diff of the file the view asked for.
+// diffMsg carries the diff of the file that pane asked for.
 type diffMsg struct {
-	gen int
-	res control.SourceDiffResult
-	err error
+	pane *diffPane
+	gen  int
+	res  control.SourceDiffResult
+	err  error
 }
 
 func (msg diffMsg) applyTo(m *Model) {
-	d := m.sf.changes.diff
-	if d == nil || msg.gen != m.sf.changes.diffGen {
+	if msg.pane.diff == nil || msg.gen != msg.pane.diffGen {
 		return
 	}
-	m.fillDiff(d, msg.res.Diff, msg.res.Truncated, msg.err)
+	m.fillDiff(msg.pane.diff, msg.res.Diff, msg.res.Truncated, msg.err)
 }
 
 // fillDiff turns what was read into the text view of the diff d, or into the note why there is none.
@@ -56,33 +56,37 @@ func (m *Model) fillDiff(d *changeDiff, diff string, truncated bool, err error) 
 	d.text, d.truncated = v, truncated
 }
 
-// askDiff shows the diff of the marked file: as root at once, otherwise after the question of sudo qhost source diff.
+// askDiff shows the diff of the marked file.
 func (m *Model) askDiff() tea.Cmd {
 	ch, ok := m.selectedChange()
-	cb, can := m.backend.(ChangesBackend)
-	if !ok || !can {
+	if !ok {
 		return nil
 	}
-	c, t := &m.sf.changes, m.text
-	f := c.folder
-	begin := func() int {
-		c.diffGen++
-		c.diff = &changeDiff{file: ch.Path, reading: true}
-		return c.diffGen
+	c := &m.sf.changes
+	return m.askDiffOf(&c.diffPane, c.folder.Engine, c.folder.Path, ch.Path)
+}
+
+// askDiffOf shows the diff of file in the stack folder in pane: as root at once, otherwise after the question of sudo
+// qhost source diff.
+func (m *Model) askDiffOf(pane *diffPane, engine, folder, file string) tea.Cmd {
+	cb, can := m.backend.(ChangesBackend)
+	if !can {
+		return nil
 	}
+	t := m.text
 	if m.euid() == 0 {
-		gen, ctx := begin(), m.engineCtx(f.Engine)
+		gen, ctx := pane.begin(file), m.engineCtx(engine)
 		return func() tea.Msg {
-			res, err := cb.SourceDiff(ctx, f.Path, ch.Path)
-			return diffMsg{gen: gen, res: res, err: err}
+			res, err := cb.SourceDiff(ctx, folder, file)
+			return diffMsg{pane: pane, gen: gen, res: res, err: err}
 		}
 	}
 	var gen int
-	m.askSudo(sudoAsk{title: textTitleDiff, question: t.Lookup(textAskDiff, ch.Path), consequence: t.Lookup(textWhatDiff),
-		args:  m.engineArgs(f.Engine, []string{"source", "diff", "--output", "json", "--", f.Path, ch.Path}),
-		begin: func() { gen = begin() },
+	m.askSudo(sudoAsk{title: textTitleDiff, question: t.Lookup(textAskDiff, file), consequence: t.Lookup(textWhatDiff),
+		args:  m.engineArgs(engine, []string{"source", "diff", "--output", "json", "--", folder, file}),
+		begin: func() { gen = pane.begin(file) },
 		done: func(r sudoRun) tea.Cmd {
-			msg := diffMsg{gen: gen}
+			msg := diffMsg{pane: pane, gen: gen}
 			if !r.decode(&msg.res) || msg.res.File == "" {
 				msg.err = sudoProblem(r.problem)
 			}

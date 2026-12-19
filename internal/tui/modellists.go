@@ -35,11 +35,17 @@ func (m *Model) refillLists() {
 	if m.prop.loaded {
 		m.fillProposals()
 	}
+	if m.chg.read.loaded {
+		m.fillChangesPage()
+	}
 	m.refillHosts()
 }
 
-// reloadPlain asks the coupled hosts now when Control is shown.
+// reloadPlain asks the coupled hosts now when Control is shown, and the changes when their page is.
 func (m *Model) reloadPlain() tea.Cmd {
+	if m.area == areaChanges {
+		return m.readChangesPage()
+	}
 	if m.area == areaControl {
 		return tea.Batch(m.readHosts(true), m.readProposals())
 	}
@@ -49,6 +55,8 @@ func (m *Model) reloadPlain() tea.Cmd {
 // listTyped gives a key to the list of the area that has the text focus, which opens its row on enter.
 func (m *Model) listTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	switch {
+	case m.area == areaChanges:
+		return m.changesPageTyped(msg)
 	case m.area == areaContainers && !m.ctv.open:
 		return m.ctKey(msg)
 	case m.area == areaRuns:

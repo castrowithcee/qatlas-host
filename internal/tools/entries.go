@@ -124,7 +124,7 @@ var entries = []Entry{
 	deployCmd("source.abort", ClassChange, ScopeDeploy, "Abort a merge, rebase or other operation left open in a stack folder, as the conflict was read.",
 		object([]string{"path"}, props{"path": str(), "operation": str(), "files": strList()}), "source abort"),
 	deployCmd("source.commit", ClassChange, ScopeDeploy, "Commit the named local changes of a stack folder, with a push when the source has a remote.",
-		object([]string{"path", "files", "head"}, props{"path": str(), "files": strList(), "head": str()}), "source commit"),
+		object([]string{"path", "files", "head"}, props{"path": str(), "files": strList(), "head": str()}), "source commit", "source rollout"),
 	deployCmd("source.resolve", ClassChange, ScopeDeploy, "Resolve one unmerged file of a merge left open in a stack folder, taking mine, theirs or the file as it is.",
 		object([]string{"path", "file", "take", "head", "merge_head"}, props{"path": str(), "file": str(), "take": str(), "head": str(), "merge_head": str()}), "source resolve"),
 	deployCmd("source.commit-merge", ClassChange, ScopeDeploy, "Commit a merge whose files are all resolved, with a push when the source has a remote.",

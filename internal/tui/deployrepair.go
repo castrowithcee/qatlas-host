@@ -52,18 +52,19 @@ func (m *Model) clearOutage() {
 	m.notSetUp, m.outage = false, outage{}
 }
 
-// refreshed takes a refresh and returns what follows it: a read that was asked for meanwhile.
+// refreshed takes a refresh and returns what follows it: the changes while their page shows, and a
+// read that was asked for meanwhile.
 func (m *Model) refreshed(msg refreshMsg) tea.Cmd {
 	m.readChoice()
 	before := m.hostItems()
 	m.apply(msg)
 	m.noteHostEnds(before)
-	edge := m.armWindowEdge()
+	after := tea.Batch(m.armWindowEdge(), m.changesRefreshed())
 	if m.stale {
 		m.stale = false
-		return tea.Batch(edge, m.reload())
+		return tea.Batch(after, m.reload())
 	}
-	return edge
+	return after
 }
 
 // downBody says why the service does not answer and what to do about it.

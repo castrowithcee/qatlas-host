@@ -44,11 +44,15 @@ type SourceFolderChanges struct {
 
 // SourceChangeGroup is the changes of one stack, or of several stacks that share a changed file. A group without
 // a stack holds the files of the folder that belong to none. Reason is empty exactly when Ready is true; Detail
-// explains it in words, naming the stack or file it is about.
+// explains it in words, naming the stack or file it is about. State is a sha256 over the paths, kinds and
+// contents of the files of the group, independent of the head, so it tells whether the group is still as it was
+// seen; it is empty when a file cannot be hashed (a link out of the folder, too large, gone) or the group has more
+// than MaxDiscardPaths files. It holds no content.
 type SourceChangeGroup struct {
 	Stacks []string       `json:"stacks"`
 	Ready  bool           `json:"ready"`
 	Reason string         `json:"reason,omitempty"`
 	Detail string         `json:"detail,omitempty"`
+	State  string         `json:"state,omitempty"`
 	Files  []SourceChange `json:"files"`
 }

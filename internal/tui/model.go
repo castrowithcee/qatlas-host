@@ -173,7 +173,8 @@ type Model struct {
 	// clog is the output of a container or stack, shown in the area it was opened from.
 	clog containerLog
 	// sf is the file browser over one stack folder, shown in the Stacks area.
-	sf stackFiles
+	sf  stackFiles
+	chg changesPage // Deployment > Changes
 	// The Containers area: the list read, its rows and the container whose detail is open.
 	ct      containerState
 	cw      changeWaits
@@ -741,7 +742,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actProfileSource, actProfileSourceRemove, actProfileTake, actHostReboot, actACL, actPair, actStationRekey, actCtlUpdates, actCtlRecipe, actCtlService, actCtlWithdraw, actCtlGroup, actCtlRoute, actCtlShowKeys, actBackupKeepKeys,
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actTickReady, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actProfileSource, actProfileSourceRemove, actProfileTake, actHostReboot, actACL, actPair, actStationRekey, actCtlUpdates, actCtlRecipe, actCtlService, actCtlWithdraw, actCtlGroup, actCtlRoute, actCtlShowKeys, actBackupKeepKeys,
 			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupSnapshots, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actUnban, actShowBans, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt, actSkip, actFsFile, actFsProfile, actVPNJoin, actVPNAccept, actVPNMemberRemove, actVPNDevice, actVPNTakeOver, actSSHVPN, actVPNMove, actVPNImport, actVPNDNS, actBackupBrowse, actBackupRestore, actBackupRestoreStack, actBackupExport, actBackupImport:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
@@ -967,6 +968,8 @@ func (m *Model) readArea(area kittui.AreaID) tea.Cmd {
 		return tea.Batch(m.startContainers(), m.followContainerLog())
 	case areaRuns:
 		return m.followLog()
+	case areaChanges:
+		return m.readChangesPage()
 	case areaSettings:
 		return m.showPage(false)
 	case areaSystem:
@@ -1108,7 +1111,7 @@ func (m *Model) footer() []kittui.Hint {
 			common...), nav...)
 	case m.area == areaDetail:
 		return m.detailFooter(common)
-	case m.area == areaContainers, m.area == areaProposals, m.area == areaSoftware:
+	case m.area == areaContainers, m.area == areaProposals, m.area == areaSoftware, m.area == areaChanges:
 		return m.listAreaFooter(common, nav)
 	case m.area == areaRuns && m.log.open:
 		if m.log.view.Searching() || m.log.view.FilterOpen() {
@@ -1193,7 +1196,7 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 		Width: m.width, Height: m.height, Product: productName, Icon: icons.logo, Status: m.marks(),
 		Areas: m.frameAreas(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
 		Message: m.message(), Footer: append(m.footerHints(), m.helpHint()),
-		Usage: m.usage.values, FooterRows: m.prefs.FooterRows, Position: m.controlPosition(),
+		Usage: m.usage.values, FooterRows: m.prefs.FooterRows, Position: m.changesPagePosition(),
 	}
 	switch {
 	case m.clogShown(), m.doctorShown():

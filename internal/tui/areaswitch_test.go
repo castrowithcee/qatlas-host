@@ -130,7 +130,7 @@ func TestShowingWithoutAServiceLeadsIntoTheSetup(t *testing.T) {
 	m, _ := deployModel(t, i18n.English, d, 0, wideWidth, goldenRows, false)
 	toAreasPage(t, m)
 	send(m, "e")
-	contains(t, m, "Show Deployment?", "No deploy service is set up yet")
+	containsFlat(t, m, "Show Deployment?", "No deploy service is set up yet")
 	send(m, "y")
 	if !slices.Equal(d.areaWrites, []bool{true}) {
 		t.Fatalf("writes %v", d.areaWrites)

@@ -5,7 +5,7 @@ var sourceShortHelp = map[string]string{
 	"source": `The source commands work on the stack folders of the host.
 
 - list, changes and log need no sudo for an administrator in the group qhost.
-- inspect, add, move, compare, remote, remove, diff, show, discard, abort, resolve, commit-merge, follow-remote and merge-remote need sudo.
+- inspect, add, move, compare, remote, remove, diff, show, discard, abort, rollout, resolve, commit-merge, follow-remote and merge-remote need sudo.
 - See 'qhost help sources'.
 
 Example:
@@ -128,6 +128,17 @@ Example:
 
 Example:
   sudo qhost source commit opt-stacks shop/compose.yaml --head <commit>`,
+
+	"source rollout": `rollout commits the chosen groups of changes one after the other, each as one commit that is pushed, and waits for the run of each stack before the next group.
+
+- Name a group as <folder>:<stack>[@<state>]; the state is the one 'source changes' shows, and a group that changed since is not started. <folder>: means the files of no stack.
+- A group that fails is rolled back as always and the next goes on; a refused push stops the later groups of its folder.
+- The result per group is succeeded, rolled back, failed, not ready, committed, no run, unknown, interrupted or not started, with the reason; the exit code is 1 unless all succeeded.
+- --progress json writes one JSON line per change to standard error. It asks first (default no); without a terminal it needs --yes, with --agent always.
+- Run it with sudo, which asks once.
+
+Example:
+  sudo qhost source rollout opt-stacks:shop opt-stacks:db --yes`,
 
 	"source follow-remote": `follow-remote lets a stack folder whose working copy has commits the remote branch lacks follow the remote again.
 

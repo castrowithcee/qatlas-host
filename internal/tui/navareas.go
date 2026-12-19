@@ -8,13 +8,13 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// The tab line shows the Overview, one area for each part of qhost that has a page, and the Platform. The screens
-// of the interface (Model.area) stand under them as sub-tabs: Stacks, Runs, Containers, Proposals and the Settings
-// pages of the deploy service instances under Deployment, the System pages under Host, but those of monitorPages
-// under Monitoring, and the other Settings pages under Platform. The Security screen has the sub-tabs SSH and Firewall
-// and the Backups screen the sub-tabs Targets and Regular backup, which are their pages, not screens of their own. The
-// Overview, Software, Network and Control are a screen and an area alike; the stack detail stands under Deployment >
-// Stacks with its pages as sections, whichever screen it was opened from.
+// The tab line shows the Overview, one area for each part of qhost that has a page, and the Platform. The screens of
+// the interface (Model.area) stand under them as sub-tabs: Stacks, Changes, Runs, Containers, Proposals and the
+// Settings pages of the deploy service instances under Deployment, the System pages under Host, but those of
+// monitorPages under Monitoring, and the other Settings pages under Platform. The Security screen has the sub-tabs
+// SSH and Firewall and the Backups screen the sub-tabs Targets and Regular backup, which are their pages, not screens
+// of their own. The Overview, Software, Network and Control are a screen and an area alike; the stack detail stands
+// under Deployment > Stacks with its pages as sections, whichever screen it was opened from.
 const (
 	areaHost       kittui.AreaID = "host"
 	areaDeployment kittui.AreaID = "deployment"
@@ -43,7 +43,7 @@ type deployList struct {
 
 // deployLists are the screens of Deployment that are sub-tabs of their own; its Settings pages follow them.
 var deployLists = []deployList{
-	{areaStacks, textAreaStacks}, {areaRuns, textAreaRuns}, {areaContainers, textAreaContainers}, {areaProposals, textAreaProposals},
+	{areaStacks, textAreaStacks}, {areaChanges, textAreaChanges}, {areaRuns, textAreaRuns}, {areaContainers, textAreaContainers}, {areaProposals, textAreaProposals},
 }
 
 // deploymentTabs are the sub-tabs of Deployment: its lists, then the settings of the instances as a group.

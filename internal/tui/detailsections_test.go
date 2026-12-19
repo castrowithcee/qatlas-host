@@ -125,7 +125,7 @@ func TestTheArrowKeysStepTheSectionsAndTheSubtabsLeaveTheDetail(t *testing.T) {
 	send(m, "up")
 	wantZone(t, m, kittui.ZoneSubtabs)
 	send(m, "right")
-	if m.area != areaRuns {
+	if m.area != areaChanges {
 		t.Fatalf("right on the sub-tab line leads to %s", m.area)
 	}
 }

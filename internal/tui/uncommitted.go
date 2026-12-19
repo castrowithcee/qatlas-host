@@ -13,7 +13,7 @@ import (
 )
 
 // Uncommitted changes of a stack folder reach the rest of the interface here: the word on the row of a stack, the mark
-// of the header, the keys on a row, and the answers that lead from a refusal or a save to the view Changes.
+// of the header, the keys on a row, and the answers that lead from a refusal or a save to Deployment > Changes.
 
 // findingLocalChanges is the finding of a stack the service skips for uncommitted changes; it has the name of the code
 // of the refusal.
@@ -22,7 +22,7 @@ const findingLocalChanges = control.CodeLocalChanges
 // commitKey is the key of actCommit, named in the hint after a save.
 const commitKey = "+"
 
-// actShowChanges is the answer of a result that leads to the view Changes.
+// actShowChanges is the answer of a result that leads to Deployment > Changes.
 const actShowChanges kittui.ActionID = "showchanges"
 
 func uncommittedKeys() []kittui.Action {
@@ -131,16 +131,6 @@ func (m *Model) changedFolderOf(stack, engine string) (control.SourceStatus, boo
 	return found[0], true
 }
 
-// commitFolder is the key to commit on a stack folder, a stack row or the browser over a folder: it opens the view,
-// and the question of the commit follows once the list is read, so it names every file.
-func (m *Model) commitFolder(v *fileView) (tea.Cmd, bool) {
-	cmd, handled := m.openFolderChanges(v)
-	if c := m.shownChanges(); c != nil {
-		c.commitAsk = true
-	}
-	return cmd, handled
-}
-
 // afterChangesRead selects the file of the stack the view was opened for and asks the commit the key asked for.
 func (m *Model) afterChangesRead(c *stackChanges) {
 	want, ask := c.want, c.commitAsk
@@ -156,13 +146,10 @@ func (m *Model) afterChangesRead(c *stackChanges) {
 	}
 }
 
-// showChangesOf opens the view Changes of the folder f from anywhere, as the answer of a result does.
+// showChangesOf opens Deployment > Changes on the stack of the folder f from anywhere, as the answer of a result does.
 func (m *Model) showChangesOf(f control.SourceStatus, stack string) tea.Cmd {
 	m.dropForm()
-	cmd := m.enter(areaStacks)
-	m.sf.progress.open, m.sf.history.open = false, false
-	m.closeStackFiles()
-	return tea.Batch(cmd, m.openChangesOf(f, stack))
+	return m.openChangesPage(&changesWant{engine: f.Engine, folder: f.Path, stack: stack})
 }
 
 // offerChanges adds to the answers of a summary the one that opens the changes of the folder of the first stack that
