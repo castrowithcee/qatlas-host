@@ -16,11 +16,11 @@ const (
 	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event,
 	// number 2 no change-taken-back, number 3 no oom-killed, service-failed and service-recovered, number 4 none of
 	// the security events, number 5 no backup events, number 6 no resource events and number 7 no security-alert,
-	// security-finding and report setting, number 8 no backup-check-failed, number 9 no resource-limit-near and number 10 no recurring-failure and number 11 no own look of an email; all are still read, see upgradeHostDoc, and only the newest is written.
-	hostSettingsSchema = 12
+	// security-finding and report setting, number 8 no backup-check-failed, number 9 no resource-limit-near and number 10 no recurring-failure and number 11 no own look of an email and number 12 no proposal-submitted; all are still read, see upgradeHostDoc, and only the newest is written.
+	hostSettingsSchema = 13
 )
 
-var hostFileOlder = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}
+var hostFileOlder = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}
 
 // The events each format added to the channels of the host.
 var (
@@ -72,8 +72,7 @@ func CheckHostFormat(stateDir string) error {
 
 // upgradeHostDoc turns the older formats into the newest, see withHostEvents.
 func upgradeHostDoc(d settingsDoc) settingsDoc {
-	// The events of the instances before format 10; formats 10 and 11 added one each, format 11 recurring-failure.
-	had := slices.DeleteFunc(slices.Clone(AllEvents), func(e string) bool { return slices.Contains(format10Events, e) || e == EventRecurringFailure })
+	had := eventsBeforeFormat10()
 	if d.Schema == 1 {
 		d.Channels, d.Schema = withHostEvents(d.Channels, had, EventRebootRequired), 2
 	}
@@ -114,8 +113,9 @@ func upgradeHostDoc(d settingsDoc) settingsDoc {
 		d = addEventsFor(d, EventContainerFailed, EventRecurringFailure)
 		d.Schema = 11
 	}
-	if d.Schema == 11 {
-		d.Schema = 12
+	if d.Schema == 11 || d.Schema == 12 {
+		// Format 13 only knows proposal-submitted, which no channel of an older format selected and none gets.
+		d.Schema = 13
 	}
 	// A channel without the setting, which is every one of an older format, gets the default.
 	for i := range d.Channels {
@@ -124,6 +124,12 @@ func upgradeHostDoc(d settingsDoc) settingsDoc {
 		}
 	}
 	return d
+}
+
+// eventsBeforeFormat10 are the events of the instances before format 10, the ones a channel with every event selected;
+// formats 10 and 11 added one each, format 11 recurring-failure. An opt-in event is never one of them.
+func eventsBeforeFormat10() []string {
+	return slices.DeleteFunc(defaultEvents(AllEvents), func(e string) bool { return slices.Contains(format10Events, e) || e == EventRecurringFailure })
 }
 
 // withHostEvents gives the events in add to every channel that selected every event of had, which is what a channel

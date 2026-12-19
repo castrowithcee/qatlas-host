@@ -55,6 +55,8 @@ type Event struct {
 	Limit *LimitInfo
 	// Recurring describes the failures of the container of EventRecurringFailure, whose name is Container.
 	Recurring *RecurringInfo
+	// Proposal describes the proposal of EventProposalSubmitted; its stack is Stack.
+	Proposal *ProposalInfo
 	// Backup describes the run of EventBackupFailed and EventBackupDone; its error text is Error.
 	Backup *BackupInfo
 	// Kind, Container and Since describe a container failure, for EventContainerFailed, EventRecovered and
@@ -147,6 +149,8 @@ type body struct {
 	Backup    *BackupInfo    `json:"backup,omitempty"`
 	Limit     *LimitInfo     `json:"limit,omitempty"`
 	Recurring *RecurringInfo `json:"recurring,omitempty"`
+	// Proposal is set on proposal-submitted, with the stack in Stack when the proposal names one.
+	Proposal *ProposalInfo `json:"proposal,omitempty"`
 	// The fields of a container failure; since and at are RFC 3339 times in UTC.
 	Kind      string `json:"kind,omitempty"`
 	Container string `json:"container,omitempty"`
@@ -241,8 +245,7 @@ func failedRun(ev Event) string {
 // Message writes the notification of an event: a subject, a short text and the JSON body of a webhook. The JSON
 // body of a host with a display name carries it; its first line of the text is added by WithHostLine.
 func Message(ev Event) kitnotify.Message {
-	raw, _ := json.Marshal(webhookBody(ev))
-	ev.Stack = originStack(ev)
+	raw, ev := rawAndOrigin(ev)
 	var subject string
 	var text []string
 	switch ev.Type {
@@ -330,6 +333,17 @@ func originStack(ev Event) string {
 	return ev.Stack + " (rootless engine of " + ev.Instance + ")"
 }
 
+// rawAndOrigin is the webhook JSON of ev and ev with the stack as the text shows it. The texts of a proposal event are
+// limited to their forms first.
+func rawAndOrigin(ev Event) ([]byte, Event) {
+	if ev.Type == EventProposalSubmitted {
+		ev = cleanProposal(ev)
+	}
+	raw, _ := json.Marshal(webhookBody(ev))
+	ev.Stack = originStack(ev)
+	return raw, ev
+}
+
 // TestMessage is what a test sends.
 func TestMessage() kitnotify.Message {
 	text := "This is a test message from the qhost service. If you can read it, the channel works."
@@ -343,7 +357,7 @@ func TestMessage() kitnotify.Message {
 // webhookBody is the JSON body of an event.
 func webhookBody(ev Event) body {
 	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Instance: ev.Instance, Items: ev.Items, Patches: ev.Patches, Packages: ev.Packages, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
-		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction, Backup: ev.Backup, Limit: ev.Limit, Recurring: ev.Recurring, DisplayName: ev.DisplayName}
+		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction, Backup: ev.Backup, Limit: ev.Limit, Recurring: ev.Recurring, Proposal: ev.Proposal, DisplayName: ev.DisplayName}
 	switch ev.Type {
 	case EventChangeTakenBack:
 		b.Action, b.Sentence, b.JournalID, b.At = ev.Action, ev.Sentence, ev.JournalID, utc(ev.Time)

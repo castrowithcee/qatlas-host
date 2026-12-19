@@ -45,12 +45,21 @@ type proposalHooks struct {
 	ownWindow func() (bool, error)
 	// credentialKnown tells whether a credential of that name is stored; it reads names, never values.
 	credentialKnown func(name string) (bool, error)
+	// submitted hands the event of a new proposal to the channels; nil means none.
+	submitted func(notifier.Event) bool
 }
 
 // registerProposalCommands keeps the proposals of the service in a store below stateDir and registers its
 // commands.
 func registerProposalCommands(r *control.Registry, stateDir, passwd string, now func() time.Time, h *proposalHooks) error {
-	return proposals.New(stateDir, passwd, now, h.log, h.normalize).Register(r)
+	return proposals.New(stateDir, passwd, now, h.log, h.normalize, proposals.OnSubmitted(h.notifySubmission)).Register(r)
+}
+
+// notifySubmission tells the channels of a proposal the store kept. It sends nothing of its reason or content.
+func (p *proposalHooks) notifySubmission(s proposals.Submission) {
+	if p.submitted != nil {
+		p.submitted(notifier.NewProposalEvent(notifier.AreaDeploy, s.Kind, s.Sender, s.Station, s.Stack, s.Expires))
+	}
 }
 
 var invalid = proposals.Invalid

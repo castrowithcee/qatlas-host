@@ -32,7 +32,7 @@ func (b *fileBuilder) result(name string) EntryResult {
 	if done {
 		return EntryResult{Name: name, Status: EntryDone}
 	}
-	return EntryResult{Name: name, Status: EntrySkipped, Reason: "the file asks for nothing the setup does here"}
+	return EntryResult{Name: name, Status: EntrySkipped, Reason: "it asks for nothing the setup does here"}
 }
 
 // runs says a step has an action or is under way: a move of the port or a firewall that wait for their login.
@@ -95,9 +95,9 @@ func (b *fileBuilder) openSteps() {
 		switch r, bad := b.results[stepEntries[st]]; {
 		case reason != "":
 		case bad && r.Status == EntryNoFit:
-			reason = "the entry of the file does not fit"
+			reason = "the entry does not fit"
 		default:
-			reason = "the file does not cover this step"
+			reason = "nothing asks for this step"
 		}
 		b.plan.Open = append(b.plan.Open, OpenPoint{Step: st, Reason: reason, Way: stepWays[st]})
 	}

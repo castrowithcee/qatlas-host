@@ -7,6 +7,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
 
@@ -30,6 +31,14 @@ func (s *server) stationCommand(role, name string) (control.Command, bool) {
 		control.StationProposalsCommand: s.stationProposals,
 	}[name]
 	return control.Command{Class: control.ClassPropose, Scope: control.ScopeHost, Handle: handler(handle)}, ok
+}
+
+// notifySubmission tells the channels of the host of a proposal the store kept, from a user of the host or a control
+// station. It sends nothing of its reason or content; the channels may be off.
+func (s *server) notifySubmission(p proposals.Submission) {
+	if s.notify != nil {
+		s.notify.submit(notifier.NewProposalEvent(notifier.AreaHost, p.Kind, p.Sender, p.Station, p.Stack, p.Expires))
+	}
 }
 
 // stationArgs reports whether a request of a control station for command carries arguments.

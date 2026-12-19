@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"encoding/json"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -34,7 +35,7 @@ func init() {
 }
 
 func addProfileLayerCommands(group *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor) {
-	group.AddCommand(newProfileAssign(program, secrets), newProfileUnassign(program, secrets), newProfileShow(program), newProfileCompare(program), newProfileApply(program),
+	group.AddCommand(newProfileAssign(program, secrets), newProfileUnassign(program, secrets), newProfileShow(program), newProfileList(program), newProfileCompare(program), newProfileApply(program),
 		newProfileSourceCommand(program, state, secrets))
 }
 
@@ -94,15 +95,25 @@ func newProfileUnassign(program *cobracli.Program, secrets *redact.Redactor) *co
 }
 
 func newProfileShow(program *cobracli.Program) *cobra.Command {
-	return &cobra.Command{
-		Use:   "show",
-		Short: "Show the wanted state of the host per building block with its layer",
+	var lang string
+	cmd := &cobra.Command{
+		Use:   "show [name] [--language en|de]",
+		Short: "Show the wanted state of the host per building block with its layer, or print a shipped profile as a file",
 		Long: "show merges the assigned profiles and prints, for each building block, the layer it comes from and its wanted value.\n" +
 			"When the profile of a layer was taken from the profile source, it also names the file and the commit.\n" +
 			"A host without an assigned profile prints nothing. It needs no sudo for an administrator in the group qhost, and it\n" +
-			"changes nothing.",
-		Args: cobra.NoArgs,
-		RunE: func(c *cobra.Command, _ []string) error {
+			"changes nothing. With the name of a shipped profile (see 'qhost profile list') it prints that profile as a commented\n" +
+			"file instead, in English or with --language de in German, to save, change and assign.",
+		Args: cobra.MaximumNArgs(1),
+		RunE: func(c *cobra.Command, args []string) error {
+			if len(args) == 1 {
+				data, err := profile.ShippedText(args[0], lang)
+				if err != nil {
+					return usageFailure(err.Error(), "Use a name from 'qhost profile list' and --language en or --language de.")
+				}
+				_, err = c.OutOrStdout().Write(data)
+				return err
+			}
 			res, err := profileShow(program.Format())
 			if err != nil {
 				return err
@@ -110,6 +121,8 @@ func newProfileShow(program *cobracli.Program) *cobra.Command {
 			return output.Encode(c.OutOrStdout(), program.Format(), res)
 		},
 	}
+	cmd.Flags().StringVar(&lang, "language", "en", "language of a shipped profile: "+strings.Join(profile.Languages, " or "))
+	return cmd
 }
 
 // profileShow merges the assigned profiles into the wanted state, one row per building block. The value is the

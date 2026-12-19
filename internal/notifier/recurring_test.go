@@ -29,7 +29,7 @@ func TestSettingsInFormat6GiveContainerFailedChannelsRecurringFailure(t *testing
 
 func TestHostChannelOfFormat10GetsRecurringFailureOnUpdate(t *testing.T) {
 	dir := t.TempDir()
-	all := slices.DeleteFunc(slices.Clone(HostEvents), func(e string) bool { return e == EventRecurringFailure })
+	all := slices.DeleteFunc(slices.Clone(HostEvents), func(e string) bool { return e == EventRecurringFailure || e == EventProposalSubmitted })
 	doc := strings.Replace(channelsDoc("10"), oldAll, `["`+strings.Join(all, `","`)+`"]`, 1)
 	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(doc), 0o600); err != nil {
 		t.Fatal(err)
@@ -38,7 +38,7 @@ func TestHostChannelOfFormat10GetsRecurringFailureOnUpdate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := eventsOf(t, s, "all"); !slices.Equal(got, HostEvents) {
+	if got := eventsOf(t, s, "all"); !slices.Equal(got, defaultEvents(HostEvents)) {
 		t.Fatalf("all = %v", got)
 	}
 	if got := eventsOf(t, s, "some"); !slices.Equal(got, []string{"failed", "ready"}) {

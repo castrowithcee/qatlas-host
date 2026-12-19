@@ -25,6 +25,9 @@ func subjectOf(ev Event) Subject {
 		return Subject{Area: "host", Name: "restart"}
 	case EventChangeTakenBack:
 		return Subject{Area: "host", Name: "change " + ev.JournalID}
+	case EventProposalSubmitted:
+		// No event settles it, so every proposal stays in the digest.
+		return proposalSubject(ev)
 	case EventSecurityAlert, EventSecurityFinding:
 		if ev.Issue != nil {
 			return Subject{Area: "security", Name: ev.Issue.Subject}

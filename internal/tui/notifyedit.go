@@ -71,6 +71,12 @@ func (m *Model) channelEvents() []string {
 	return out
 }
 
+// defaultEvents are the events a channel without a stored list receives: all of the page but proposal-submitted, which
+// a channel gets only when it selects it.
+func (m *Model) defaultEvents() []string {
+	return slices.DeleteFunc(m.channelEvents(), func(e string) bool { return e == control.NotifyEventProposalSubmitted })
+}
+
 func (m *Model) eventChoices() []kittui.Choice {
 	var out []kittui.Choice
 	for _, e := range notifyEvents {
@@ -119,7 +125,7 @@ func immediateValues(v map[kittui.FieldID]kittui.FormValue, typ string) []string
 func (m *Model) notifyEditForm(c control.NotifyChannelInfo) *settingsForm {
 	events := c.Events
 	if len(events) == 0 {
-		events = m.channelEvents()
+		events = m.defaultEvents()
 	}
 	fields := []kittui.FormField{{ID: "events", Kind: kittui.FieldMultiple, Label: textFieldEvents, Hint: textHintEventsEdit,
 		Choices: m.eventChoices(), Value: kittui.FormValue{Selected: choiceIDs(events)}}}
@@ -182,7 +188,7 @@ func (m *Model) notifySetArgs(f *settingsForm, v map[kittui.FieldID]kittui.FormV
 	}
 	stored := c.Events
 	if len(stored) == 0 {
-		stored = m.channelEvents()
+		stored = m.defaultEvents()
 	}
 	if ticked := idStrings(v["events"].Selected); len(ticked) > 0 && !slices.Equal(ticked, stored) {
 		a.Events = ticked

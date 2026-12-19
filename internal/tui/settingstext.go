@@ -144,6 +144,7 @@ const (
 	textEventPortOpened        kittui.TextID = "event.portopened"
 	textEventSecurityAlert     kittui.TextID = "event.securityalert"
 	textEventSecurityFinding   kittui.TextID = "event.securityfinding"
+	textEventProposal          kittui.TextID = "event.proposal"
 	textEventBackupFailed      kittui.TextID = "event.backupfailed"
 	textEventBackupDone        kittui.TextID = "event.backupdone"
 	textEventBackupCheckFailed kittui.TextID = "event.backupcheckfailed"
@@ -443,6 +444,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventPortOpened:        "port-opened",
 		textEventSecurityAlert:     "security-alert",
 		textEventSecurityFinding:   "security-finding",
+		textEventProposal:          "proposal-submitted",
 		textEventBackupFailed:      "backup-failed",
 		textEventBackupDone:        "backup-done",
 		textEventBackupCheckFailed: "backup-check-failed",
@@ -454,7 +456,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textFieldType:              "Type",
 		textHintType:               "left and right choose",
 		textFieldEvents:            "Events",
-		textHintEvents:             "space ticks; none ticked means all",
+		textHintEvents:             "space ticks; none ticked means all but proposal-submitted",
 		textTypeWebhook:            "webhook",
 		textTypeSlack:              "slack",
 		textTypeTelegram:           "telegram",
@@ -745,6 +747,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventPortOpened:        "port-opened (neuer offener Port)",
 		textEventSecurityAlert:     "security-alert (neuer kritischer Befund, sofort)",
 		textEventSecurityFinding:   "security-finding (neuer wichtiger Befund oder Hinweis)",
+		textEventProposal:          "proposal-submitted (Vorschlag)",
 		textEventBackupFailed:      "backup-failed (Backup fehlgeschlagen)",
 		textEventBackupDone:        "backup-done (Backup erledigt)",
 		textEventBackupCheckFailed: "backup-check-failed (Prüfung der Backups fehlgeschlagen, sofort)",
@@ -756,7 +759,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textFieldType:              "Typ",
 		textHintType:               "links und rechts wählen",
 		textFieldEvents:            "Ereignisse",
-		textHintEvents:             "Leertaste hakt an; nichts angehakt heißt alle",
+		textHintEvents:             "Leertaste hakt an; nichts angehakt heißt alle außer proposal-submitted",
 		textTypeWebhook:            "webhook",
 		textTypeSlack:              "slack",
 		textTypeTelegram:           "telegram",

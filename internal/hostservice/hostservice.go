@@ -89,7 +89,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 		s.backupCheck = newBackupCheckWatch(*cfg.Backup, cfg.StateDir, now, log)
 	}
 	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown, cfg.HookSetUp, cfg.Hooks),
-		proposals.IDPrefix(control.HostProposalIDPrefix))
+		proposals.IDPrefix(control.HostProposalIDPrefix), proposals.OnSubmitted(s.notifySubmission))
 	s.proposals = store
 	if s.commands, s.actions, err = s.registry(store); err != nil {
 		return err

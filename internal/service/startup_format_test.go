@@ -38,7 +38,7 @@ func TestCheckStateNamesTheUnreadableCoreFile(t *testing.T) {
 	for name, tc := range map[string]struct{ file, doc string }{
 		"sources":       {sourcesFile, `{"version":3,"sources":[]}`},
 		"legacy":        {legacyFile, `{"url":"` + exampleURL + `","dir":"/srv/stacks"}`},
-		"notifications": {"notify.json", `{"schema":9}`},
+		"notifications": {"notify.json", `{"schema":10}`},
 		"window":        {"window.json", `{"days":["mon"]}`},
 		"engine state":  {filepath.Join(sourcesDir, id, "deploy", "state.json"), `{"schema":9}`},
 	} {

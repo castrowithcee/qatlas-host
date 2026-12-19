@@ -43,7 +43,7 @@ func TestHostChannelOfFormat9GetsResourceLimitNearOnUpdate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := eventsOf(t, s, "all"); !slices.Equal(got, HostEvents) || !slices.Contains(got, EventResourceLimitNear) {
+	if got := eventsOf(t, s, "all"); !slices.Equal(got, defaultEvents(HostEvents)) || !slices.Contains(got, EventResourceLimitNear) {
 		t.Fatalf("all = %v", got)
 	}
 	if got := eventsOf(t, s, "some"); !slices.Equal(got, []string{"failed", "ready"}) {
@@ -62,7 +62,7 @@ func TestHostChannelOfFormat1GetsEveryLaterEventIncludingResourceLimitNear(t *te
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := eventsOf(t, s, "all"); !slices.Equal(got, HostEvents) {
+	if got := eventsOf(t, s, "all"); !slices.Equal(got, defaultEvents(HostEvents)) {
 		t.Fatalf("all = %v", got)
 	}
 }
