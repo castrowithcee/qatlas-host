@@ -357,8 +357,8 @@ func TestRegroupStartsTheInterfaceAgainWithTheGroup(t *testing.T) {
 // The help of tui names the key that sets up the deploy service, not the one of the diagnosis.
 func TestTUIHelpNamesTheSetupKey(t *testing.T) {
 	long := newTUICommand().Long
-	if !strings.Contains(long, "set it up\n(G;") || strings.Contains(long, "(D;") {
-		t.Fatalf("help of tui does not name G for setting up the deploy service:\n%s", long)
+	if !strings.Contains(long, "set it up\n(O;") || strings.Contains(long, "(D;") {
+		t.Fatalf("help of tui does not name O for setting up the deploy service:\n%s", long)
 	}
 }
 
