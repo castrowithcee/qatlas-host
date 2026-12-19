@@ -51,12 +51,21 @@ func (m *Model) areaBarActions() []kittui.BarAction {
 		return m.securityBarActions()
 	case m.area == areaBackups:
 		return m.backupsBarActions()
-	case m.area == areaSoftware:
-		return m.softwareBarActions()
-	case m.area == areaNetwork:
-		return m.networkBarActions()
+	case m.area == areaSoftware, m.area == areaNetwork, m.area == areaChanges:
+		return m.ownAreaBar()
 	}
 	return nil
+}
+
+// ownAreaBar are the actions of Software, Network and Changes, whose hints name them.
+func (m *Model) ownAreaBar() []kittui.BarAction {
+	switch m.area {
+	case areaSoftware:
+		return m.softwareBarActions()
+	case areaChanges:
+		return m.changesPageBar()
+	}
+	return m.networkBarActions()
 }
 
 // shownFiles is the place whose browser the workspace draws, nil while another page covers it.

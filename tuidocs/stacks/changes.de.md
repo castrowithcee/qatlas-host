@@ -1,8 +1,8 @@
 ---
-title: Nicht committete Änderungen
+title: Änderungen eines Ordners
 keywords: [Änderungen, nicht committet, committen, geändert, neu, gelöscht]
 ---
-# Nicht committete Änderungen
+# Änderungen eines Ordners
 
 Die Ansicht listet die Dateien eines Stack-Ordners, die von seinem letzten Commit abweichen, jede als geändert, neu, gelöscht oder, bei einem offenen Konflikt, ! Konflikt markiert, mit ihrem Stack, leer bei einer Datei außerhalb der Stacks.
 
@@ -23,6 +23,6 @@ Im Diff:
 
 Eine gekürzte Liste lässt sich hier nicht committen.
 
-Die Ansicht öffnet sich mit {changes} von einer Ordnerzeile, von einer Stack-Zeile des Ordners und aus dem Dateibrowser des Ordners, auf einer Stack-Zeile mit den Dateien dieses Stacks markiert. {commit} öffnet dort die Ansicht und fragt den Commit aller Dateien. Ein Deploy, ein Update, eine Änderung der Einstellungen oder ein Vorschlag, den der Dienst wegen nicht committeter Änderungen ablehnt, endet mit der Antwort „Änderungen zeigen“, die die Ansicht öffnet. Im Ergebnis eines Updates tut {changes} dasselbe.
+Die Ansicht öffnet sich mit {changes} von einer Ordnerzeile, aus dem Dateibrowser des Ordners und von einer Zeile in Deployment > Änderungen, wohin {back} zurückführt. {commit} auf einer Ordnerzeile oder im Dateibrowser öffnet sie und fragt den Commit aller Dateien. Einzelne Stacks committest du in Deployment > Änderungen, siehe „Stack für Stack committen“.
 
 Details: `qhost help sources`, `man qhost-source-changes`.

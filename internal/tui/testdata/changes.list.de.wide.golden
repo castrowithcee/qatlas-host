@@ -1,0 +1,24 @@
+◆ qhost                                                ⠋ Lauf web-shop 19:00:30  v1.2.3  ● nicht committet  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+  Stacks(Änderungen)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                        [ N Ordner ] [ a alle bereiten ] [ + committen ]
+  Die Änderungen von /srv/local-example waren nicht lesbar: cannot open the repository                                  
+      STACK                        ORDNER               DATEIEN  ZUSTAND                                                
+      ───────────────────────────────────────────────────────────────────────                                           
+> [x] ▾ demo-stack                 /srv/stacks-example  2        bereit                                                 
+  [x]     demo-stack/.env                                        geändert                                               
+  [x]     demo-stack/compose.yaml                                geändert                                               
+  [ ] ▸ mail-relay                 /srv/stacks-example  1        bereit                                                 
+  [ ] ▸ shop, shop-worker          /srv/stacks-example  1        bereit                                                 
+  [ ] ▸ wiki                       /srv/stacks-example  1        Lauf im Gang                                           
+  [ ] ▸ Andere Dateien             /srv/stacks-example  1        bereit                                                 
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+╭─ demo-stack ──────────────────────────────────────────────────────────────────────────────────────────────── bereit ─╮
+│ /srv/stacks-example                                                                                                  │
+│ + committet diese Dateien als einen Commit, pusht ihn bei einem Ordner mit Remote und rollt den Stack aus.           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+enter Dateien  / Suchen  space markieren  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen         ↑/↓ Auswählen  1/7

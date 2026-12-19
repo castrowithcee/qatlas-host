@@ -1,0 +1,24 @@
+◆ qhost                                                       ⠋ Run web-shop 19:00:30  v1.2.3  ● uncommitted  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
+  Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                               [ N folder ] [ a all ready ] [ + commit ]
+  The changes of /srv/local-example could not be read: cannot open the repository                                       
+      STACK                        FOLDER               FILES  STATE                                                    
+      ──────────────────────────────────────────────────────────────────────                                            
+> [x] ▾ demo-stack                 /srv/stacks-example  2      ready                                                    
+  [x]     demo-stack/.env                                      modified                                                 
+  [x]     demo-stack/compose.yaml                              modified                                                 
+  [ ] ▸ mail-relay                 /srv/stacks-example  1      ready                                                    
+  [ ] ▸ shop, shop-worker          /srv/stacks-example  1      ready                                                    
+  [ ] ▸ wiki                       /srv/stacks-example  1      run under way                                            
+  [ ] ▸ Other files                /srv/stacks-example  1      ready                                                    
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+╭─ demo-stack ───────────────────────────────────────────────────────────────────────────────────────────────── ready ─╮
+│ /srv/stacks-example                                                                                                  │
+│ + commits these files as one commit, pushes it where the folder has a remote, and rolls the stack out.               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+enter files  / search  space tick  m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose  1/7

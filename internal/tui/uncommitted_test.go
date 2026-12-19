@@ -73,29 +73,27 @@ func TestUncommittedFindingIsAWarningWord(t *testing.T) {
 	}
 }
 
-// = and :changes open the changes of the folder with the file of the stack marked; :diff is the same.
+// wantChangesPage fails unless Deployment > Changes shows with the stack marked and ticked.
+func wantChangesPage(t *testing.T, m *Model, stack string) {
+	t.Helper()
+	if g, _, ok := m.selectedChangeRow(); m.area != areaChanges || !ok || !slices.Equal(g.Stacks, []string{stack}) {
+		t.Fatalf("the changes of %s did not open:\n%s", stack, m.render())
+	}
+	wantTicked(t, m, stack)
+}
+
+// The key and :changes open Deployment > Changes with the stack marked and ticked; :diff is the same.
 func TestChangesOpenFromAStackRow(t *testing.T) {
 	for _, open := range []func(*Model){func(m *Model) { send(m, "N") }, func(m *Model) { runCommand(m, "changes") },
 		func(m *Model) { runCommand(m, "diff") }} {
 		m, _ := uncommittedModel(t, i18n.English, uncommittedBackend(), true, wideWidth)
 		open(m)
-		if m.shownChanges() == nil || m.sf.changes.folder.Path != stackDir {
-			t.Fatalf("the changes did not open:\n%s", m.render())
-		}
-		if ch, ok := m.selectedChange(); !ok || ch.Stack != "demo-stack" {
-			t.Fatalf("marked %+v", ch)
-		}
+		wantChangesPage(t, m, "demo-stack")
 	}
 	m, _ := uncommittedModel(t, i18n.English, uncommittedBackend(), true, wideWidth)
 	selectStack(t, m, "mail-relay")
 	send(m, "N")
-	if ch, _ := m.selectedChange(); ch.Path != "mail-relay/.env" {
-		t.Fatalf("the file of the marked stack is not marked: %+v", ch)
-	}
-	send(m, "esc")
-	if m.shownChanges() != nil {
-		t.Fatal("esc did not leave the changes for the list")
-	}
+	wantChangesPage(t, m, "mail-relay")
 }
 
 // A row of a folder without changes offers neither key; the keys say so.
@@ -119,31 +117,26 @@ func TestBarOffersChangesOnAStackRow(t *testing.T) {
 	}
 }
 
-// > and :commit on a stack row ask to commit the folder and name every file, as the question of the view does.
-func TestCommitFromAStackRowAsksForTheFolder(t *testing.T) {
+// The key and :commit on a stack row ask to commit that stack alone, with its files and the one command, also as root.
+func TestCommitFromAStackRowAsksForTheStack(t *testing.T) {
 	for name, commit := range map[string]func(*Model){"key": func(m *Model) { send(m, "+") }, "command": func(m *Model) { runCommand(m, "commit") }} {
 		t.Run(name, func(t *testing.T) {
 			b := uncommittedBackend()
-			m, _ := uncommittedModel(t, i18n.English, b, true, wideWidth)
+			m, f := uncommittedModel(t, i18n.English, b, true, wideWidth)
 			commit(m)
 			if m.modal == nil {
 				t.Fatalf("no question:\n%s", m.render())
 			}
-			containsFlat(t, m, "Commit 3 files", envFile, composeFile, "mail-relay/.env")
-			if len(b.commits) != 0 {
-				t.Fatal("the commit ran before the answer")
+			containsFlat(t, m, "Commit demo-stack and roll it out?", envFile, composeFile)
+			if strings.Contains(m.render(), "mail-relay/.env") || len(f.bgs) != 0 {
+				t.Fatalf("another stack goes along, or something ran before the answer:\n%s", m.render())
 			}
 			send(m, "y")
-			if len(b.commits) != 1 || b.commits[0].Path != stackDir || len(b.commits[0].Files) != 3 {
-				t.Fatalf("commits %+v", b.commits)
+			got := commandsOf(f)
+			if len(b.commits) != 0 || len(got) != 1 || !strings.HasPrefix(got[0][len(got[0])-1], stackDir+":demo-stack@") {
+				t.Fatalf("commits %+v, commands %q", b.commits, got)
 			}
 		})
-	}
-	sudo, f := uncommittedModel(t, i18n.English, uncommittedBackend(), false, wideWidth)
-	send(sudo, "+")
-	showsCommand(t, sudo, []string{"source", "commit", "--head", commitA, "--output", "json", "--", stackDir, envFile, composeFile, "mail-relay/.env"})
-	if len(commandsOf(f)) != 0 {
-		t.Fatal("sudo ran before the answer")
 	}
 }
 
@@ -156,9 +149,7 @@ func TestRefusedDeployLeadsToTheChanges(t *testing.T) {
 	send(m, "a", "y")
 	containsFlat(t, m, "the stack has local changes", "show changes")
 	send(m, "e")
-	if m.shownChanges() == nil || m.sf.changes.folder.Path != stackDir {
-		t.Fatalf("the answer did not open the changes:\n%s", m.render())
-	}
+	wantChangesPage(t, m, "demo-stack")
 
 	sudo, f := uncommittedModel(t, i18n.English, uncommittedBackend(), false, wideWidth)
 	f.reports, f.runErr = func([]string) string { return "" }, errors.New("exit status 1")
@@ -166,9 +157,7 @@ func TestRefusedDeployLeadsToTheChanges(t *testing.T) {
 	send(sudo, "a", "y")
 	containsFlat(t, sudo, "show changes")
 	send(sudo, "e")
-	if sudo.shownChanges() == nil {
-		t.Fatalf("the answer of the sudo way did not open the changes:\n%s", sudo.render())
-	}
+	wantChangesPage(t, sudo, "demo-stack")
 
 	other, o := uncommittedModel(t, i18n.English, uncommittedBackend(), false, wideWidth)
 	o.reports, o.runErr = func([]string) string { return "" }, errors.New("exit status 1")
@@ -187,9 +176,7 @@ func TestRefusedUpdateLeadsToTheChanges(t *testing.T) {
 	send(m, "u", "y")
 	containsFlat(t, m, "refused: the stack has local changes", "N changes")
 	send(m, "N")
-	if m.shownChanges() == nil {
-		t.Fatalf("the answer did not open the changes:\n%s", m.render())
-	}
+	wantChangesPage(t, m, "demo-stack")
 }
 
 // A refused change of settings or of a proposal tells the refusal with the answer, from the service and through sudo.
@@ -202,9 +189,7 @@ func TestRefusedSettingLeadsToTheChanges(t *testing.T) {
 			m.settingFailed(settingMsg{gen: m.set.gen, name: "demo-stack", err: err})
 			containsFlat(t, m, "Uncommitted changes", "commit or discard them", "show changes")
 			send(m, "e")
-			if m.shownChanges() == nil {
-				t.Fatalf("the answer did not open the changes:\n%s", m.render())
-			}
+			wantChangesPage(t, m, "demo-stack")
 		})
 	}
 	clean, _ := uncommittedModel(t, i18n.English, demoBackend(), true, wideWidth)

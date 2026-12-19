@@ -11,9 +11,9 @@ import (
 )
 
 // The view Changes of a stack folder in the Stacks area: the uncommitted changes as source.changes lists them, the
-// diff of one, a commit of all of them and the discard of one. It opens on the row of a folder with changes and in
-// the browser over it, and esc leaves it for where it was opened. The list is what the service names, so
-// secrets.env, data folders and new files below a bind mount never appear in it.
+// diff of one, a commit of all of them and the discard of one. It opens on the row of a folder with changes, in the
+// browser over it and from a row of Deployment > Changes, and esc leaves it for where it was opened. The list is what
+// the service names, so secrets.env, data folders and new files below a bind mount never appear in it.
 
 // actChanges opens the view; actCommit commits every file it lists.
 const (
@@ -22,28 +22,68 @@ const (
 )
 
 func changesKeys() []kittui.Action {
-	return append([]kittui.Action{act(actChanges, kittui.LevelLetter, textKeyChanges, "N"), act(actCommit, kittui.LevelLetter, textKeyCommit, commitKey)}, append(abortKeys(), resolveKeys()...)...)
+	return append([]kittui.Action{act(actChanges, kittui.LevelLetter, textKeyChanges, "N"), act(actCommit, kittui.LevelLetter, textKeyCommit, commitKey)}, append(changesPageKeys(), append(abortKeys(), resolveKeys()...)...)...)
 }
 
 // opChanges labels the writes of the view; no branch reads it, so it shares the one of the return.
 const opChanges = opReturn
 
 // stackChanges is the view while open is set: the folder, the list as read last with the head of the folder it was
-// read at, and the diff shown, nil while the list is shown. gen and diffGen separate a read from an older one.
+// read at. gen separates a read from an older one.
 type stackChanges struct {
-	open    bool
-	folder  control.SourceStatus
-	list    *kittui.List
-	read    part
-	res     control.SourceChangesResult
-	head    string
-	gen     int
-	diff    *changeDiff
-	diffGen int
+	open   bool
+	folder control.SourceStatus
+	list   *kittui.List
+	read   part
+	res    control.SourceChangesResult
+	head   string
+	gen    int
+	diffPane
+	// fromPage is set while the view was opened from Deployment > Changes, where esc leads back to.
+	fromPage bool
 	// want is the stack whose file the list marks once read, commitAsk set while the commit it was opened for waits
 	// for the list.
 	want      string
 	commitAsk bool
+}
+
+// diffPane is the diff a view shows over its list, nil while the list is shown. diffGen separates a read from an older
+// one.
+type diffPane struct {
+	diff    *changeDiff
+	diffGen int
+}
+
+// begin shows file as being read and returns the generation of the read.
+func (p *diffPane) begin(file string) int {
+	p.diffGen++
+	p.diff = &changeDiff{file: file, reading: true}
+	return p.diffGen
+}
+
+// back closes the diff unless esc still clears a search in it.
+func (p *diffPane) back(msg tea.KeyPressMsg) {
+	if p.diff.text == nil || !p.diff.text.Update(msg) {
+		p.diff = nil
+		p.diffGen++
+	}
+}
+
+// input is the input focus of the diff shown.
+func (p *diffPane) input() kittui.InputFocus {
+	if p.diff.text != nil {
+		return p.diff.text.Input()
+	}
+	return kittui.InputNavigation
+}
+
+// hints are the keys of the diff shown.
+func (p *diffPane) hints() []kittui.Hint {
+	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
+	if p.diff.text != nil {
+		return append(p.diff.text.Hints(), back)
+	}
+	return []kittui.Hint{back}
 }
 
 // changeDiff is the diff of one file: read, failed with note, or shown in text.
@@ -68,9 +108,10 @@ func (m *Model) folderChanged(f control.SourceStatus) bool {
 	return m.snap.changes[stackRef{f.Engine, f.Path}] > 0
 }
 
-// openFolderChanges opens the view for the folder of the browser v, or of the marked row where v is nil. A folder
-// without changes says so.
-func (m *Model) openFolderChanges(v *fileView) (tea.Cmd, bool) {
+// openFolderChanges opens the view for the folder of the browser v, or of the marked folder row where v is nil; the
+// row of a stack leads to Deployment > Changes with the stack ticked. A folder without changes says so. commit asks
+// the commit as well, once the changes are read.
+func (m *Model) openFolderChanges(v *fileView, commit bool) (tea.Cmd, bool) {
 	f, ok := m.sf.folder, v != nil
 	stack := ""
 	if !ok {
@@ -85,8 +126,12 @@ func (m *Model) openFolderChanges(v *fileView) (tea.Cmd, bool) {
 	case !m.folderChanged(f):
 		m.warn(m.text.Lookup(textChangesFolderClean, f.Path))
 		return nil, true
+	case stack != "":
+		return m.openChangesPage(&changesWant{engine: f.Engine, folder: f.Path, stack: stack, commit: commit}), true
 	}
-	return m.openChangesOf(f, stack), true
+	cmd := m.openChangesOf(f, "")
+	m.sf.changes.commitAsk = commit
+	return cmd, true
 }
 
 // openChangesOf opens the view for the folder f; stack, when set, is the stack whose file the list marks.
@@ -106,7 +151,7 @@ func (m *Model) openChangesOf(f control.SourceStatus, stack string) tea.Cmd {
 		c.res, c.head = control.SourceChangesResult{}, ""
 		m.fillChanges()
 	}
-	c.open, c.folder, c.diff, c.want, c.commitAsk = true, f, nil, stack, false
+	c.open, c.folder, c.diff, c.want, c.commitAsk, c.fromPage = true, f, nil, stack, false, false
 	// The accounts are what the editor of a conflict file runs as under root.
 	return tea.Batch(m.readChanges(), m.loadSystem(false))
 }
@@ -163,22 +208,26 @@ func (m *Model) fillChanges() {
 	c, t := &m.sf.changes, m.text
 	items := make([]kittui.ListItem, len(c.res.Changes))
 	for i, ch := range c.res.Changes {
-		kind := ch.Kind
-		switch ch.Kind {
-		case control.ChangeModified:
-			kind = t.Lookup(textChangeModified)
-		case control.ChangeNew:
-			kind = t.Lookup(textChangeNew)
-		case control.ChangeDeleted:
-			kind = t.Lookup(textChangeDeleted)
-		case control.ChangeConflict:
-			kind = "! " + t.Lookup(textChangeConflict)
-		}
-		items[i] = kittui.ListItem{ID: kittui.ItemID(ch.Path), Cells: []string{ch.Path, kind, ch.Stack}}
+		items[i] = kittui.ListItem{ID: kittui.ItemID(ch.Path), Cells: []string{ch.Path, changeKind(t, ch.Kind), ch.Stack}}
 	}
 	if err := c.list.SetItems(items); err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 	}
+}
+
+// changeKind is the word for the kind of a change.
+func changeKind(t kittui.Translator, kind string) string {
+	switch kind {
+	case control.ChangeModified:
+		return t.Lookup(textChangeModified)
+	case control.ChangeNew:
+		return t.Lookup(textChangeNew)
+	case control.ChangeDeleted:
+		return t.Lookup(textChangeDeleted)
+	case control.ChangeConflict:
+		return "! " + t.Lookup(textChangeConflict)
+	}
+	return kind
 }
 
 // selectedChange is the change under the cursor of the list.
@@ -196,10 +245,7 @@ func (m *Model) selectedChange() (control.SourceChange, bool) {
 // changesInput is the input focus of the view.
 func (m *Model) changesInput(c *stackChanges) kittui.InputFocus {
 	if c.diff != nil {
-		if c.diff.text != nil {
-			return c.diff.text.Input()
-		}
-		return kittui.InputNavigation
+		return c.input()
 	}
 	return c.list.Input()
 }
@@ -234,27 +280,26 @@ func (m *Model) changesAction(c *stackChanges, id kittui.ActionID) (tea.Cmd, boo
 }
 
 // changesBack is esc in the view: it clears a search, closes the diff, and leaves the view from the list.
-func (m *Model) changesBack(c *stackChanges, msg tea.KeyPressMsg) {
+func (m *Model) changesBack(c *stackChanges, msg tea.KeyPressMsg) tea.Cmd {
 	if c.diff != nil {
-		if c.diff.text == nil || !c.diff.text.Update(msg) {
-			c.diff = nil
-			c.diffGen++
-		}
-		return
+		c.back(msg)
+		return nil
 	}
-	if _, handled := c.list.Update(msg); !handled {
-		c.open = false
+	if _, handled := c.list.Update(msg); handled {
+		return nil
 	}
+	c.open = false
+	if c.fromPage {
+		return m.showTab(areaDeployment, kittui.TabID(areaChanges), false)
+	}
+	return nil
 }
 
 // stackChangesFooter are the own keys of the view.
 func (m *Model) stackChangesFooter(c *stackChanges) []kittui.Hint {
 	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
-	if d := c.diff; d != nil {
-		if d.text != nil {
-			return append(d.text.Hints(), back)
-		}
-		return []kittui.Hint{back}
+	if c.diff != nil {
+		return c.hints()
 	}
 	var own []kittui.Hint
 	for _, b := range m.changesButtons(c) {

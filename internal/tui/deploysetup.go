@@ -68,7 +68,7 @@ func (m *Model) setupShown() bool {
 		return false
 	}
 	switch m.area {
-	case areaStacks, areaRuns, areaContainers, areaProposals, areaDetail:
+	case areaStacks, areaChanges, areaRuns, areaContainers, areaProposals, areaDetail:
 		return true
 	}
 	return false

@@ -44,7 +44,7 @@ func TestTheTabLineShowsTheAreasInTheirOrder(t *testing.T) {
 var pagePlaces = map[kittui.AreaID][]kittui.TabID{
 	areaHost:       {"users", "groups", "folders", "proposals", "changes", "log", "updates", "stations", "services"},
 	areaMonitoring: {"logs", "resources"},
-	areaDeployment: {"stacks", "runs", "containers", "proposals", "credentials", "window", "notifications", "webhooks",
+	areaDeployment: {"stacks", "changes", "runs", "containers", "proposals", "credentials", "window", "notifications", "webhooks",
 		"backups"},
 	areaPlatform: {"general", "schedule", "hostnotifications", "storage", "areas", "profiles"},
 	areaSecurity: {"assess", "ssh", "firewall", "anomalies", "setup"},

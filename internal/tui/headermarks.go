@@ -40,12 +40,8 @@ func (m *Model) markClick(id kittui.ActionID) (cmd tea.Cmd, ok bool) {
 	case actMarkPoll:
 		return m.openTab(areaDeployment, kittui.TabID(areaStacks)), true
 	case actMarkChanges:
-		// Several folders with changes have no view of their own: the list names them.
-		f, one := m.changedFolderOf("", "")
-		if !one {
-			return m.openTab(areaDeployment, kittui.TabID(areaStacks)), true
-		}
-		return m.leaveForm(func() tea.Cmd { return m.showChangesOf(f, "") }), true
+		m.chg.toList()
+		return m.openTab(areaDeployment, kittui.TabID(areaChanges)), true
 	case actMarkWindow:
 		return m.openTab(areaDeployment, kittui.TabID(pageWindow)), true
 	}

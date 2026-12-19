@@ -1,0 +1,24 @@
+◆ qhost                                                       ⠋ Run web-shop 19:00:30  v1.2.3  ● uncommitted  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
+  Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                               [ N folder ] [ a all ready ] [ + commit ]
+  The changes of /srv/local-example could not be read: cannot open the repository                                       
+      STACK                FOLDER               FILES  STATE                                                            
+      ──────────────────────────────────────────────────────────────                                                    
+  [ ] ▸ demo-stack         /srv/stacks-example  2      ready                                                            
+  [ ] ▸ mail-relay         /srv/stacks-example  1      ready                                                            
+  [ ] ▸ shop, shop-worker  /srv/stacks-example  1      ready                                                            
+> [ ] ▸ wiki               /srv/stacks-example  1      run under way                                                    
+  [ ] ▸ Other files        /srv/stacks-example  1      ready                                                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+╭─ wiki ─────────────────────────────────────────────────────────────────────────────────────────────── run under way ─╮
+│ /srv/stacks-example                                                                                                  │
+│ invented detail of run-active                                                                                        │
+│ N opens the folder, where a change is discarded and a conflict settled.                                              │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+enter files  / search  space tick  m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose  4/5

@@ -1,6 +1,6 @@
 ◆ qhost                     ╔═ Befehle ════════════════════════════════════════════════════╗⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicher║ : res_                                                       ║  Plattform                 
-  (Stacks)  Läufe   Containe║                                                              ║gungen   Webhooks   Backups 
+ (Stacks)Änderungen Läufe Co║                                                              ║ngen Webhooks Backups       
 ────────────────────────────║ > do wiederaufnehmen      Die markierten oder angeha…      g ║────────────────────────────
                             ║   do stack neu starten    Die Container der markiert… ctrl+r ║ ] [ u update ] [ a deploy ]
       STACK        VERSION  ║   do backup einspielen    Ein Backup des Stacks zum …      l ║                BEFUNDE     

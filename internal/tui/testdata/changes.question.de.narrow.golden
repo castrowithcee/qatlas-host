@@ -1,0 +1,24 @@
+◆ qhost   ⠋ Lauf web-shop 19:00:30  v1.2.3  [esc] Zurück
+  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
+  Stacks(Änderungen)Läufe Container Vorschläge +5›      
+────────────────────────────────────────────────────────
+  ⚠ 4 Änderungen nacheinander committen und jede        
+    ausrollen?                                          
+                                                        
+  Jeder Eintrag bekommt einen eigenen Commit, der bei   
+  einem Ordner mit Remote gepusht wird. Der nächste     
+  beginnt, wenn der Lauf beendet ist. Ein gescheiterter 
+  Stack wird zurückgenommen, die übrigen laufen weiter. 
+  Nach einem gescheiterten Push beginnt der Rest dieses 
+  Ordners nicht. Ein inzwischen geänderter Eintrag wird 
+  ausgelassen.                                          
+                                                        
+  demo-stack  /srv/stacks-example                       
+    demo-stack/.env  geändert                           
+    demo-stack/compose.yaml  geändert                   
+                                                        
+  mail-relay  /srv/stacks-example                       
+    mail-relay/.env  geändert                           
+                                                        
+  shop, shop-worker  /srv/stacks-example                
+y ja, ausfü…  n/esc/enter abbrechen  ? Hilfe  k Aktionen

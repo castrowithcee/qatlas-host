@@ -1,0 +1,24 @@
+◆ qhost   ⠋ Lauf web-shop 19:00:30  v1.2.3  [esc] Zurück
+  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
+  Stacks(Änderungen)Läufe Container Vorschläge +5›      
+────────────────────────────────────────────────────────
+        [ N Ordner ] [ a alle bereiten ] [ + committen ]
+  Die Änderungen von /srv/local-example waren nicht     
+  lesbar: cannot open the repository                    
+      STACK                DATEIEN  ZUSTAND             
+      ──────────────────────────────────────────        
+  [ ] ▸ demo-stack         2        bereit              
+  [ ] ▸ mail-relay         1        bereit              
+  [ ] ▸ shop, shop-worker  1        bereit              
+> [ ] ▸ wiki               1        Lauf im Gang        
+  [ ] ▸ Andere Dateien     1        bereit              
+                                                        
+                                                        
+                                                        
+╭─ wiki ──────────────────────────────── Lauf im Gang ─╮
+│ /srv/stacks-example                                  │
+│ invented detail of run-active                        │
+│ N öffnet den Ordner. Dort lässt sich eine Änderung   │
+│ verwerfen und ein Konflikt lösen.                    │
+╰──────────────────────────────────────────────────────╯
+enter Dateien  / Suchen  ? Hilfe  k Aktionen            

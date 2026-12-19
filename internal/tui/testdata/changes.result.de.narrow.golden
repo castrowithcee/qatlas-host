@@ -1,0 +1,24 @@
+◆ qhost   ⠋ Lauf web-shop 19:00:30  v1.2.3  [esc] Zurück
+  ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
+  Stacks(Änderungen)Läufe Container Vorschläge +5›      
+────────────────────────────────────────────────────────
+  Committen und ausrollen                               
+                                                        
+  STACK        ERGEBNIS        BEGRÜNDUNG               
+  ──────────────────────────────────────────────────────
+  demo-stack   erfolgreich                              
+> mail-relay   zurückgerollt   the container exited     
+  shop         nicht begonnen  changed since it was sel…
+╭─ mail-relay ───────────────────────── zurückgerollt ─╮
+│ /srv/stacks-example                                  │
+│ Commit 222222222222                                  │
+│ Lauf 20261031T100100Z-mail-relay                     │
+│ the container exited                                 │
+╰──────────────────────────────────────────────────────╯
+  Log des Laufs 20261031T100100Z-mail-relay             
+  step   run mail-relay at 222222222222 (commit)        
+  result rolled-back                                    
+                                                        
+                                                        
+[ L an ]  [ / ]  [ w aus ]  [ t aus ]   Zeilen 1-2 von 2
+enter Log  / Suchen  L mitlaufen  ? Hilfe  k Aktionen   
