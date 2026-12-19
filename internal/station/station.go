@@ -1,5 +1,5 @@
 // Package station is what a control station does with the hosts it is coupled to: it redeems a token, swaps its key,
-// groups the hosts, sends proposals and shows the backup keys it keeps. It knows neither where the state lies nor who
+// groups the hosts, sends proposals, leads the handover of stacks and shows the backup keys it keeps. It knows neither where the state lies nor who
 // asks, so the host service and a person's own control station share it.
 package station
 
@@ -23,6 +23,8 @@ type Station struct {
 	Now   func() time.Time
 	// Internal returns the answer for an error of the station itself, where what says what failed.
 	Internal func(what string, err error) error
+
+	transfers transfers
 }
 
 // ReadToken decodes the token of an invitation and checks its form.

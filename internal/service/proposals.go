@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"log/slog"
+	"slices"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/backup"
@@ -106,6 +107,9 @@ func (p *proposalHooks) normalize(ctx context.Context, kind string, content json
 	}
 	if kind == control.ProposalKindSourceChanges {
 		return p.normalizeSourceChanges(ctx, content)
+	}
+	if slices.Contains(control.HandoverProposalKinds(), kind) {
+		return p.normalizeHandover(ctx, kind, content)
 	}
 	if n, ok := proposalNormalizers[kind]; ok {
 		return n(p, content)

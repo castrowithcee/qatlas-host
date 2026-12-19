@@ -37,6 +37,13 @@ const (
 	OperationControlPropose   = "control.propose"
 	OperationControlWithdraw  = "control.withdraw"
 	OperationControlProposals = "control.proposals"
+	// The steps of a handover of a stack this host, as a control station, leads between two coupled hosts. The entry names
+	// the id of the station on the source, on the target when the source is not coupled, never the stack, a host, the key
+	// or the receipt.
+	OperationControlHandoverStart    = "control.handover.start"
+	OperationControlHandoverContinue = "control.handover.continue"
+	OperationControlHandoverShow     = "control.handover.show"
+	OperationControlHandoverCancel   = "control.handover.cancel"
 
 	// OperationHostChange is a change of the host that root made with a registered action. Its entry names
 	// the human behind sudo as the client and the action in Host, never an argument.
@@ -123,12 +130,14 @@ var knownOperations = map[string]bool{
 	OperationControlRedeem: true, OperationControlRekey: true, OperationControlGroup: true, OperationControlRoute: true, OperationControlBackupKeys: true,
 	OperationProfileSourceRead: true, OperationProfileSourceChange: true, OperationProfileSourceFetch: true,
 	OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
+	OperationControlHandoverStart: true, OperationControlHandoverContinue: true, OperationControlHandoverShow: true, OperationControlHandoverCancel: true,
 }
 
 // stationSide are the actions this host takes as a control station: their entries name its id on another host, so
 // they are no access of a station of that id here.
 var stationSide = map[string]bool{
 	OperationControlRedeem: true, OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
+	OperationControlHandoverStart: true, OperationControlHandoverContinue: true, OperationControlHandoverShow: true, OperationControlHandoverCancel: true,
 }
 
 // KnownOperation reports whether action is one of the Operation constants.

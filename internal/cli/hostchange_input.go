@@ -37,10 +37,12 @@ func readActionSecret(id string, secrets *redact.Redactor) ([]byte, error) {
 	var export hostchange.StackExportInput
 	if id == hostchange.ActionStackExport && json.Unmarshal(secret, &export) == nil {
 		secrets.Add(export.Passphrase)
+		secrets.Add(export.Receipt)
 	}
 	var imported hostchange.StackImportInput
 	if id == hostchange.ActionStackImport && json.Unmarshal(secret, &imported) == nil {
 		secrets.Add(imported.Passphrase)
+		secrets.Add(imported.Identity)
 	}
 	return secret, nil
 }

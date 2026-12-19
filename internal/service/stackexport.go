@@ -64,6 +64,13 @@ func checkExportStack(name string) error {
 	return nil
 }
 
+func validExportFile(a control.StackExportArgs) bool {
+	if a.Handover {
+		return a.File == ""
+	}
+	return filepath.IsAbs(a.File) && filepath.Clean(a.File) == a.File
+}
+
 func (x *stackExport) handlePrepare(ctx context.Context, raw json.RawMessage) (any, error) {
 	var a control.StackExportArgs
 	if err := decodeArgs(raw, &a); err != nil {
@@ -72,7 +79,7 @@ func (x *stackExport) handlePrepare(ctx context.Context, raw json.RawMessage) (a
 	if err := checkExportStack(a.Stack); err != nil {
 		return nil, err
 	}
-	if !filepath.IsAbs(a.File) || filepath.Clean(a.File) != a.File {
+	if !validExportFile(a) {
 		return nil, control.NewError(control.CodeInvalid, "the file of the archive is not an absolute, clean path")
 	}
 	if x.engine == nil || x.stopper == nil || x.d.exec == nil || !filepath.IsAbs(x.dumps.store.Dir) {
@@ -145,8 +152,10 @@ func (x *stackExport) parts(ctx context.Context, a control.StackExportArgs, held
 	if res.Volumes, err = x.volumes(ctx, st); err != nil {
 		return res, st, err
 	}
-	if err := x.checkFile(a.File, res.Volumes); err != nil {
-		return res, st, err
+	if !a.Handover {
+		if err := x.checkFile(a.File, res.Volumes); err != nil {
+			return res, st, err
+		}
 	}
 	for _, img := range res.Check.Images {
 		// An image the engine does not have has no fingerprint.
@@ -365,29 +374,12 @@ func (x *stackExport) dumpAll(ctx context.Context, stack string, all []docker.Co
 // state returns the containers of the stack and whether it runs. A stack the operator stopped does not, also when one of
 // its containers was started by hand.
 func (x *stackExport) state(ctx context.Context, stack string) ([]docker.Container, bool, error) {
-	all, err := x.containers(ctx, stack)
+	all, err := x.d.c.stackContainers(ctx, stack)
 	if err != nil {
 		return nil, false, err
 	}
 	cur, _, err := x.d.c.eng.Stack(stack)
 	return all, cur.Stopped == nil && slices.ContainsFunc(all, isUp), err
-}
-
-// containers are the containers of the own stack, in the order of their services.
-func (x *stackExport) containers(ctx context.Context, stack string) ([]docker.Container, error) {
-	all, err := x.d.c.docker.List(ctx)
-	if err != nil {
-		return nil, x.d.c.dockerAnswer(err)
-	}
-	dirs := x.d.c.stackDirs()
-	all = slices.DeleteFunc(all, func(ct docker.Container) bool {
-		class, _ := classify(ct.Labels[projectLabel], ct.Labels["com.docker.compose.project.working_dir"], dirs)
-		return class != control.ContainerKindOwn || ct.Labels[projectLabel] != stack
-	})
-	slices.SortStableFunc(all, func(a, b docker.Container) int {
-		return strings.Compare(a.Labels[serviceLabel], b.Labels[serviceLabel])
-	})
-	return all, nil
 }
 
 func isUp(ct docker.Container) bool {
@@ -475,7 +467,7 @@ func (x *stackExport) unchanged(ctx context.Context, a control.StackExportFinish
 	if a.KeepRunning {
 		return nil
 	}
-	all, err := x.containers(ctx, a.Stack)
+	all, err := x.d.c.stackContainers(ctx, a.Stack)
 	if err == nil && slices.ContainsFunc(all, isUp) {
 		err = control.NewError(control.CodeStackAction, "the stack was started while the archive was written, so its data did not stand still; export it again")
 	}

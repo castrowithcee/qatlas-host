@@ -267,5 +267,21 @@ func ask(ctx context.Context, s *station.Station, command string, raw json.RawMe
 	case control.ControlBackupKeysCommand:
 		return decoded(raw, func(a control.ControlBackupKeysArgs) (any, error) { return s.BackupKeys(a) })
 	}
+	return askHandover(s, command, raw)
+}
+
+// askHandover is ask for the commands about handovers.
+func askHandover(s *station.Station, command string, raw json.RawMessage) (any, error) {
+	none := func(string) {}
+	switch command {
+	case control.ControlHandoverStartCommand:
+		return decoded(raw, func(a control.ControlHandoverStartArgs) (any, error) { return s.StartHandover(a, none) })
+	case control.ControlHandoverContinueCommand:
+		return decoded(raw, func(a control.ControlHandoverArgs) (any, error) { return s.ContinueHandover(a, none) })
+	case control.ControlHandoverShowCommand:
+		return decoded(raw, func(a control.ControlHandoverArgs) (any, error) { return s.ShowHandover(a, none) })
+	case control.ControlHandoverCancelCommand:
+		return decoded(raw, func(a control.ControlHandoverArgs) (any, error) { return s.CancelHandover(a, none) })
+	}
 	return nil, control.NewError(control.CodeUnknownCommand, "the control station does not know the command "+command)
 }

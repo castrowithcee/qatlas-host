@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
+────────────────────────────────────────────────────────────────────────────────
+  ⚠ Den Stack shop für den Host host-b exportieren? Lies unten die ganze        
+    Wirkung.                                                                    
+                                                                                
+  Der Stack steht ab dem Export still, bis er auf dem anderen Host läuft oder   
+  die Übergabe endet. Alles von ihm kommt ins Archiv, mit Secrets und Daten.    
+  Vergleiche zuerst den Fingerabdruck des Schlüssels.                           
+                                                                                
+  Fingerabdruck des Schlüssels des anderen Hosts                                
+    SHA256:0+6sm3NzeI16bF9PQEwZWeY3EnfjzschH/5z5dwwfXI                          
+    Vergleiche ihn mit dem Fingerabdruck, den der andere Host zeigt. Weichen sie
+    ab, lehne den Vorschlag ab: Das Archiv wäre für einen anderen Host.         
+                                                                                
+  Proposal p-0030, kind stack-handover-export, from station office, submitted   
+  2026-10-30 15:00, expires 2026-11-06 15:00:                                   
+    handover: m-00000000000000000000000000000001                                
+    stack:    shop                                                              
+    station:  office leads the handover and carries the archive, which it cannot
+  read                                                                          
+    target:   host-b (the name the control station gives it; nothing proves it) 
+[ y weiter ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]          19/24

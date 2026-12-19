@@ -11,6 +11,7 @@ import (
 	"path"
 	"syscall"
 
+	"github.com/castrowithcee/qatlas-host/internal/handover"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/stackarchive"
@@ -20,6 +21,9 @@ import (
 type Options struct {
 	File       string
 	Passphrase string
+	// Identity is the private key that opens the archive of a handover, in the text form of age; File then lies in the
+	// folder of the handover, which may belong to the user of a rootless engine.
+	Identity string
 	// Folder is the folder that becomes the source with the stack at its root; empty means /srv/<stack>.
 	Folder string
 	// Into is the folder of a source that exists, in which the stack gets a folder of its name; Folder is not read then.
@@ -58,7 +62,7 @@ func Unpack(ctx context.Context, o Options, u backuptarget.Unpack) (Preview, err
 }
 
 func readArchive(ctx context.Context, o Options, k *backuptarget.Unpacker, lim backuptarget.Limits) (Preview, error) {
-	f, err := os.OpenFile(o.File, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK|syscall.O_CLOEXEC, 0)
+	f, err := o.open()
 	if err != nil {
 		return Preview{}, fmt.Errorf("open the archive: %w", err)
 	}
@@ -83,25 +87,39 @@ func readArchive(ctx context.Context, o Options, k *backuptarget.Unpacker, lim b
 	}
 	defs := newDefinitions(base, name)
 	own := &owners{choice: o.Engine}
-	m, sum, err := decrypt(ctx, f, o.Passphrase, lim, own.visitor(defs.visitor(k), k != nil))
+	m, sum, err := decrypt(ctx, f, o.decrypt, lim, own.visitor(defs.visitor(k), k != nil))
 	if err != nil {
 		return Preview{}, err
 	}
 	p := preview(m, defs, o, own)
-	p.File, p.SHA256, p.Size = o.File, sum, info.Size()
+	p.File, p.SHA256, p.Size, p.Receipt = o.File, sum, info.Size(), m.Receipt
 	return p.clean(), nil
+}
+
+func (o Options) open() (*os.File, error) {
+	if o.Identity != "" {
+		return handover.OpenArchive(path.Dir(o.File), os.O_RDONLY)
+	}
+	return os.OpenFile(o.File, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK|syscall.O_CLOEXEC, 0)
+}
+
+func (o Options) decrypt(w io.Writer, r io.Reader) (stackarchive.Manifest, error) {
+	if o.Identity != "" {
+		return stackarchive.DecryptWith(w, r, o.Identity)
+	}
+	return stackarchive.Decrypt(w, r, o.Passphrase)
 }
 
 var errStopped = errors.New("the archive was refused")
 
-// decrypt decrypts the archive r and verifies its plain tar on the way. It returns the manifest and the checksum of r.
-func decrypt(ctx context.Context, r io.Reader, passphrase string, lim backuptarget.Limits, visit Visit) (stackarchive.Manifest, string, error) {
+// decrypt decrypts the archive r with open and verifies its plain tar on the way. It returns the manifest and the checksum of r.
+func decrypt(ctx context.Context, r io.Reader, open func(io.Writer, io.Reader) (stackarchive.Manifest, error), lim backuptarget.Limits, visit Visit) (stackarchive.Manifest, string, error) {
 	sum := sha256.New()
 	in := io.TeeReader(ctxReader{ctx, r}, sum)
 	pr, pw := io.Pipe()
 	ended := make(chan error, 1)
 	go func() {
-		_, err := stackarchive.Decrypt(pw, in, passphrase)
+		_, err := open(pw, in)
 		_ = pw.CloseWithError(err)
 		ended <- err
 	}()

@@ -1,6 +1,6 @@
 // Package controlserve is the forced command of the control station accounts: it reads the questions of a control
 // station as JSON lines from standard input, asks the host service for those of the fixed lists, the deploy services for
-// the stacks, or the host service to swap the key of the station, and writes each answer as one JSON line to standard output. Whether the role of the station may
+// the stacks and their handovers, or the host service to swap the key of the station, and writes each answer as one JSON line to standard output. Whether the role of the station may
 // ask a question about proposals is left to the host service, which takes the role from the account and logs a
 // refusal. The control station is not trusted: a request is decoded strictly and bounded in size, a session in
 // questions and time, and no answer carries a path, an error text of this host or anything about another control
@@ -33,9 +33,10 @@ type Request struct {
 
 // The limits of one session.
 const (
-	// MaxPairLineBytes bounds the line of a pairing; control.StationMaxRequest bounds that of a question.
+	// MaxPairLineBytes bounds the line of a pairing; control.StationMaxQuestion bounds that of a question.
 	MaxPairLineBytes = 1 << 10
-	// MaxQuestions bounds the questions of one session; the session ends after the answer to the last one.
+	// MaxQuestions bounds the questions of one session; the session ends after the answer to the last one. An answered
+	// piece of an archive does not count, so only SessionTimeout bounds those.
 	MaxQuestions = 64
 	// IdleTimeout bounds the wait for the next question.
 	IdleTimeout = time.Minute
@@ -68,13 +69,13 @@ type line struct {
 
 // Serve answers questions from in on out until in ends, a request cannot be read, a limit is reached, the key of the
 // station was swapped through rekey or ctx ends. role is that of the account this process runs as; it bounds the
-// size of a request and refuses the role read the questions about proposals for stacks. It returns only an error of writing out.
+// size of a request and refuses the role read the questions about proposals for stacks and handovers. It returns only an error of writing out.
 func Serve(ctx context.Context, in io.Reader, out io.Writer, role string, ask Ask, rekey Register) error {
 	ctx, cancel := context.WithTimeout(ctx, SessionTimeout)
 	defer cancel()
 	lines := make(chan line)
-	go read(ctx, in, control.StationMaxRequest(role), lines)
-	for n := 1; ; n++ {
+	go read(ctx, in, control.StationMaxFrame(role), lines)
+	for n := 0; ; {
 		idle := time.NewTimer(IdleTimeout)
 		var l line
 		select {
@@ -94,8 +95,11 @@ func Serve(ctx context.Context, in io.Reader, out io.Writer, role string, ask As
 		case l.err != nil:
 			return write(out, failure(control.CodeBadRequest, "the request is incomplete"))
 		}
-		resp, last := answer(ctx, l.raw, role, ask, rekey)
-		if err := write(out, resp); err != nil || last || n >= MaxQuestions {
+		resp, end := answer(ctx, l.raw, role, ask, rekey)
+		if end != sessionPiece {
+			n++
+		}
+		if err := write(out, resp); err != nil || end == sessionEnds || n >= MaxQuestions {
 			return err
 		}
 	}
@@ -117,24 +121,37 @@ func read(ctx context.Context, in io.Reader, limit int, lines chan<- line) {
 	}
 }
 
-// answer answers one request line and reports whether it ends the session.
-func answer(ctx context.Context, raw []byte, role string, ask Ask, rekey Register) (resp control.Response, last bool) {
+// What an answer means for the session: it goes on, it goes on and the question does not count, or it ends.
+type sessionStep int
+
+const (
+	sessionGoesOn sessionStep = iota
+	sessionPiece
+	sessionEnds
+)
+
+// answer answers one request line of a station of role and says what that means for the session.
+func answer(ctx context.Context, raw []byte, role string, ask Ask, rekey Register) (control.Response, sessionStep) {
 	var req Request
-	if control.DecodeStrict(raw, &req) != nil || (req.Key != nil && req.Question != control.StationRekeyCommand) {
-		return failure(control.CodeBadRequest, "the request is not a valid question"), false
+	err := control.DecodeStrict(raw, &req)
+	if len(raw) > control.StationMaxQuestion(role, req.Question) {
+		return failure(control.CodeTooLarge, "the request is too large"), sessionEnds
+	}
+	if err != nil || (req.Key != nil && req.Question != control.StationRekeyCommand) {
+		return failure(control.CodeBadRequest, "the request is not a valid question"), sessionGoesOn
 	}
 	if req.V != control.Version {
-		return failure(control.CodeVersion, fmt.Sprintf("the protocol version is not supported; this host speaks version %d", control.Version)), false
+		return failure(control.CodeVersion, fmt.Sprintf("the protocol version is not supported; this host speaks version %d", control.Version)), sessionGoesOn
 	}
 	if req.Question == control.StationRekeyCommand {
-		return rekeyAnswer(ctx, req.Key, rekey), true
+		return rekeyAnswer(ctx, req.Key, rekey), sessionEnds
 	}
 	if !known(req.Question, role) {
-		return failure(control.CodeNotAllowed, control.ErrNotAllowed().Message), false
+		return failure(control.CodeNotAllowed, control.ErrNotAllowed().Message), sessionGoesOn
 	}
 	args, ok := arguments(req)
 	if !ok {
-		return failure(control.CodeBadRequest, "the request is not a valid question"), false
+		return failure(control.CodeBadRequest, "the request is not a valid question"), sessionGoesOn
 	}
 	ctx, cancel := context.WithTimeout(ctx, AskTimeout)
 	defer cancel()
@@ -142,24 +159,31 @@ func answer(ctx context.Context, raw []byte, role string, ask Ask, rekey Registe
 	var refused *control.Error
 	switch {
 	case errors.As(err, &refused):
-		return refusal(req.Question, refused), false
+		return refusal(req.Question, refused), sessionGoesOn
 	case errors.Is(err, control.ErrTooLarge):
-		return failure(control.CodeTooLarge, "the request is too large"), false
+		return failure(control.CodeTooLarge, "the request is too large"), sessionGoesOn
 	case err != nil:
-		return failure(CodeUnavailable, "the host service is not available"), false
+		return failure(CodeUnavailable, "the host service is not available"), sessionGoesOn
+	case control.StationHandoverTransfer(req.Question):
+		return control.Response{V: control.Version, OK: true, Result: result}, sessionPiece
 	}
-	return control.Response{V: control.Version, OK: true, Result: result}, false
+	return control.Response{V: control.Version, OK: true, Result: result}, sessionGoesOn
 }
 
-// known reports whether question is one of the fixed lists. One about a proposal for a stack is none for the role read,
-// whatever engine it names, since the refusals of the deploy services would tell which engines there are.
+// known reports whether question is one of the fixed lists. One about a proposal for a stack
+// or a handover is none for the role read, whatever engine
+// it names, since the refusals of the deploy services would tell which engines there are.
 func known(question, role string) bool {
 	return control.StationQuestion(question) || control.StationProposalQuestion(question) ||
-		role == control.StationRolePropose && control.StationStackProposalQuestion(question) || question == control.StationBackupKeysCommand || question == control.StationStacksCommand
+		role == control.StationRolePropose && (control.StationStackProposalQuestion(question) || control.StationHandoverQuestion(question)) ||
+		question == control.StationBackupKeysCommand || question == control.StationStacksCommand
 }
 
 // arguments decodes the arguments of req strictly, so nothing but their fields reaches the host service.
 func arguments(req Request) (args any, ok bool) {
+	if control.StationHandoverQuestion(req.Question) {
+		return control.DecodeStationHandover(req.Question, req.Args)
+	}
 	switch req.Question {
 	case control.StationProposeCommand:
 		var a control.StationProposeArgs
@@ -185,6 +209,9 @@ func arguments(req Request) (args any, ok bool) {
 // is ours, but for what the check of a proposal says about it: that check reads nothing from the host.
 func refusal(question string, e *control.Error) control.Response {
 	code := codeOf(e.Code)
+	if control.StationHandoverQuestion(question) {
+		return handoverRefusal(question, code)
+	}
 	if control.StationStackProposalQuestion(question) {
 		switch code {
 		case control.CodeInvalid, control.CodeProposalLimit:

@@ -16,7 +16,7 @@ import (
 // With another role the pairing comes with the error, so the caller can still name it.
 func (w *Watch) Coupled(name string) (pairings.Pairing, error) {
 	if !w.AreaOn() {
-		return pairings.Pairing{}, control.NewError(control.CodeControlAreaOff, "the purpose area control is off on this host")
+		return pairings.Pairing{}, errAreaOff()
 	}
 	list, err := w.list()
 	if err != nil {

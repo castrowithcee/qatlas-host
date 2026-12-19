@@ -25,11 +25,15 @@ type stackKindEffect struct {
 	owner string
 }
 
-// stackKindWords is the name of the proposal kinds stack-action, stack-promote and stack-datadir.
+// stackKindWords is the name of the proposal kinds stack-action, stack-promote, stack-datadir and those of a handover.
 var stackKindWords = map[string]kittui.TextID{
 	control.ProposalKindStackAction:  textPropKindAction,
 	control.ProposalKindStackPromote: textPropKindPromote,
 	control.ProposalKindStackDatadir: textPropKindDatadir,
+
+	control.ProposalKindStackHandoverExport: textPropKindHandoverExport,
+	control.ProposalKindStackHandoverImport: textPropKindHandoverImport,
+	control.ProposalKindStackHandoverRemove: textPropKindHandoverRemove,
 }
 
 // loadPromote reads the content of a stack-promote proposal into eff and returns it as JSON for the list of values;

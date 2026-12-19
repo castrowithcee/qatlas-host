@@ -1,5 +1,5 @@
-// Package stackarchive is the file that moves one stack to another host: a tar stream encrypted as a whole with age
-// and a passphrase. Its first entry is manifest.json, then come stack/ (the stack folder), settings.yaml (the settings
+// Package stackarchive is the file that moves one stack to another host: a tar stream encrypted as a whole with age,
+// with a passphrase or for the key of one host. Its first entry is manifest.json, then come stack/ (the stack folder), settings.yaml (the settings
 // of the stack), volumes/<key>/ (the content of each named volume) and dumps/<file> (the dumps of its databases). Owner
 // and mode are kept as numbers and links as links, for a rootless engine also the ACLs, so the decrypted stream is a tar the import of the backups accepts.
 package stackarchive
@@ -57,6 +57,9 @@ type Manifest struct {
 	Warnings []Issue  `json:"warnings"`
 	// NotChecked are the parts the check before the export could not read: what they hold is unknown, not empty.
 	NotChecked []Issue `json:"not_checked"`
+	// Receipt is a random value that proves to the old host that the archive was opened. Only WriteFor sets it, and it is
+	// shown nowhere. A release that does not know it cannot open such an archive at all, so the format is one.
+	Receipt string `json:"receipt,omitempty"`
 }
 
 // Image is an image of the stack. ID and Digests are empty when the engine did not have it locally.

@@ -251,6 +251,7 @@ func (m *Model) stoppedSection(r stackRow, width int) []string {
 		if !since.IsZero() {
 			lines = append(lines, m.line(detailIndent, kittui.StyleWarn, t.Lookup(textStoppedSince, since.In(m.loc).Format(lastRunLayout)), width))
 		}
+		lines = append(lines, m.handoverStopLines(r, width)...)
 		return append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textStoppedHint), width)...)
 	})
 }

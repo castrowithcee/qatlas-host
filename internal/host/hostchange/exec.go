@@ -69,6 +69,8 @@ func runSystemBuiltin(ctx context.Context, c Command) ([]byte, error) {
 	switch c.Argv[0] {
 	case stepCrowdSecReaderAdd, stepCrowdSecReaderDelete:
 		return nil, runCrowdSecStep(ctx, c)
+	case stepStackExport:
+		return nil, runStackExportStep(ctx, c)
 	case stepStackImport:
 		return nil, runStackImportStep(ctx, c)
 	case stepBackupKeys:

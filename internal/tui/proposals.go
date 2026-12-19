@@ -31,6 +31,8 @@ type proposalState struct {
 	// deployDone and hostDone are set once the deploy service and the host service answered, or failed to, at
 	// the start; the notice waits for both.
 	deployDone, hostDone bool
+	// hov are the handovers under way by their row in the list, which shows them after the proposals.
+	hov map[kittui.ItemID]control.HandoverInfo
 }
 
 // proposalView is one proposal opened from the list, with the effect worked out when it was read.
@@ -40,7 +42,9 @@ type proposalView struct {
 	// engine is the engine of the deploy service that stores the proposal; empty on a host with one engine.
 	engine string
 	// gen tells the answer of the proposal that was left from that of the current one.
-	gen        int
+	gen int
+	// hov is the row of the handover that is open in place of a proposal; empty for a proposal.
+	hov        kittui.ItemID
 	err        error
 	info       control.ProposalShowResult
 	content    control.ProposalSourceAdd
@@ -205,7 +209,7 @@ func (m *Model) fillProposals() {
 			m.reasonCell(p.Reason), m.proposalTime(p.Submitted), m.proposalTime(p.Expires), word}}
 		m.propByID[id] = p
 	}
-	if err := m.propList.SetItems(items); err != nil {
+	if err := m.propList.SetItems(append(items, m.handoverItems()...)); err != nil {
 		m.prop.err = err
 	}
 }
@@ -255,6 +259,9 @@ func (m *Model) proposalTime(t time.Time) string {
 
 // openProposal shows the proposal id of the list, read at once.
 func (m *Model) openProposal(id kittui.ItemID) tea.Cmd {
+	if h, ok := m.prop.hov[id]; ok {
+		return m.openHandover(id, h)
+	}
 	p, ok := m.propByID[id]
 	if !ok {
 		return nil
@@ -267,7 +274,7 @@ func (m *Model) openProposal(id kittui.ItemID) tea.Cmd {
 // the check a stack folder added by hand gets. Nothing changes on the host.
 func (m *Model) readProposal() tea.Cmd {
 	v := &m.pv
-	if !v.open {
+	if !v.open || v.hov != "" {
 		return nil
 	}
 	v.loading = true
@@ -353,7 +360,7 @@ func (m *Model) proposalsView(width, height int) string {
 func (m *Model) proposalDetailView(width, height int) string {
 	v := &m.pv
 	v.foldAt = -1
-	lines := m.proposalLines(width)
+	lines := m.proposalOrHandoverLines(width)
 	v.total, v.rows = len(lines), height
 	v.top = max(min(v.top, v.total-v.rows), 0)
 	if v.total > v.rows {
@@ -389,7 +396,7 @@ func (m *Model) proposalLines(width int) []string {
 		return m.kindProposalLines(lines, width)
 	}
 	if p.Kind != control.ProposalKindSourceAdd {
-		return append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textPropKindUnknown), width)...)
+		return m.otherProposalLines(lines, width)
 	}
 	if v.contentBad {
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropContentBad), width)...)
@@ -417,4 +424,12 @@ func (m *Model) proposalLines(width int) []string {
 		return lines
 	}
 	return append(lines, m.inspectionLines(v.flow, width)...)
+}
+
+// otherProposalLines is the content of a proposal of a handover, or that the kind is not known to this version.
+func (m *Model) otherProposalLines(lines []string, width int) []string {
+	if isHandoverKind(m.pv.info.Kind) {
+		return append(lines, m.handoverContentLines(width)...)
+	}
+	return append(lines, m.wrapped(detailIndent, kittui.StyleHint, m.text.Lookup(textPropKindUnknown), width)...)
 }

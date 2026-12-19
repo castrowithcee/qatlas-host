@@ -122,3 +122,24 @@ func TestANewStationDoesNotInheritTheProposalsOfItsID(t *testing.T) {
 		t.Fatal("others lost their proposals")
 	}
 }
+
+func TestTheServiceFollowsAndClosesAProposalOfAnybody(t *testing.T) {
+	h := newHarness(t)
+	s := h.p
+	o, err := h.submitAs(office)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{control.ProposalOpen, control.ProposalWithdrawn, control.ProposalWithdrawn} {
+		if st, err := s.State(o.ID); err != nil || st != want {
+			t.Fatalf("%s, %v; want %s", st, err, want)
+		}
+		if err := s.Close(o.ID); err != nil {
+			t.Fatal(err)
+		}
+	}
+	gone := "p-0123456789abcdef"
+	if st, err := s.State(gone); err != nil || st != "" || s.Close(gone) != nil {
+		t.Fatalf("a proposal that is gone: %q, %v", st, err)
+	}
+}

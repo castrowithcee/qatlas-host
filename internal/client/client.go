@@ -113,7 +113,7 @@ func (c *Client) Call(ctx context.Context, command string, args, result any) err
 	// an answer to read.
 	limit := control.MaxRequestBytes
 	if req.Station != "" {
-		limit = control.StationMaxRequest(control.StationRolePropose)
+		limit = control.StationMaxQuestion(control.StationRolePropose, command)
 	}
 	writeErr := control.WriteFrame(c.conn, req, limit)
 	raw, err := control.ReadFrame(c.br, control.MaxResponseBytes)

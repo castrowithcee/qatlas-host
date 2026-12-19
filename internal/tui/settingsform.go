@@ -55,6 +55,8 @@ type settingsForm struct {
 	src *profileSourceFlow
 	// removal is the stack a form of removing a stack is about.
 	removal *stackRemoveFlow
+	// hov is the approval of a handover that a form belongs to.
+	hov *handoverFlow
 	// folder is the folder a form of Host > Folders changes.
 	folder *hostadmin.Folder
 	// hprop is the proposal of the host a password form belongs to.

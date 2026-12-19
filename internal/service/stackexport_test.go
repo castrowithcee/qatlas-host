@@ -342,6 +342,20 @@ func TestExportRefusesBeforeAnythingStops(t *testing.T) {
 	}
 }
 
+func TestTheExportOfAHandoverNamesNoFile(t *testing.T) {
+	h, _ := exportHarness(t, nil)
+	for _, tc := range []struct {
+		file     string
+		handover bool
+		ok       bool
+	}{{"", true, true}, {"/srv/x.tar.age", true, false}, {"", false, false}} {
+		_, err := prepareExport(h, control.StackExportArgs{Stack: "web", File: tc.file, Handover: tc.handover, CheckOnly: true})
+		if (err == nil) != tc.ok {
+			t.Errorf("%+v: %v", tc, err)
+		}
+	}
+}
+
 func TestExportCheckOnlyChangesNothing(t *testing.T) {
 	h, x := exportHarness(t, nil)
 	a := exportArgs()

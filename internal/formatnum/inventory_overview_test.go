@@ -34,6 +34,7 @@ var overview = map[string]struct {
 
 	"proposals/<id>.json":                     {Service: "host", Key: "proposals", Dirs: []string{"hostservice"}},
 	"proposal-commands.json":                  {Service: "host", Key: "proposal-commands.json", Dirs: []string{"hostservice"}},
+	"handover/<id>/record.json":               {Service: "deploy", Key: "handover", Dirs: []string{"handover"}},
 	"station-access.json":                     {Service: "deploy", Key: "station-access.json", Dirs: []string{"service"}},
 	"notify-follow.json":                      {Service: "deploy", Key: "notify-follow.json", Dirs: []string{"notifier"}},
 	"notify-follow-allow.json (host service)": {Service: "host", Key: "notify-follow-allow.json", Dirs: []string{"notifier"}},

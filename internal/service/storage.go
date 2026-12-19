@@ -21,6 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/deploylog"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/failurehistory"
+	"github.com/castrowithcee/qatlas-host/internal/handover"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/runtimedb"
 )
@@ -36,6 +37,7 @@ const (
 	storeBackups    = "backups"
 	storeChangelog  = "changelog-cache"
 	storeRuntime    = runtimedb.File
+	storeHandover   = handover.DirName
 )
 
 // storagePlainFiles are the stores that are one file with no retention.
@@ -151,6 +153,9 @@ func (s *storageService) overview() (any, error) {
 		if fi, err := os.Stat(filepath.Join(s.stateDir, f.key)); err == nil && fi.Mode().IsRegular() {
 			out.Stores = append(out.Stores, storeInfo(f.key, f.name, fi.Size(), time.Time{}, control.StorageRetention{}))
 		}
+	}
+	if size, oldest := treeUsage(filepath.Join(s.stateDir, storeHandover)); size > 0 {
+		out.Stores = append(out.Stores, storeInfo(storeHandover, "Stack handovers", size, oldest, control.StorageRetention{Detail: "until the handover ends"}))
 	}
 	if s.runtime != nil {
 		info, err := s.runtimeInfo()

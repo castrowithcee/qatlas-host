@@ -248,9 +248,15 @@ func commandRules() []archtest.Rule {
 	}
 }
 
-// stationRules keep one place that connects a control station to a host.
+// stationRules keep one place that connects a control station to a host, and what it leads apart from the service.
 func stationRules() []archtest.Rule {
 	return []archtest.Rule{
+		{
+			Name:  "handover-knows-the-proposals-and-the-archive-only",
+			Files: archtest.Files{Under: []string{"internal/handover"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/control", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/nofollow", "internal/proposals"),
+			Hint:  "the handovers sit below the service, which hands them the stacks and the store of the proposals, so root uses their files without the service",
+		},
 		{
 			Name:  "stationdial-knows-the-ways-to-a-host-only",
 			Files: archtest.Files{Under: []string{"internal/stationdial"}},
@@ -285,7 +291,7 @@ func hostRules() []archtest.Rule {
 			Name:  "control-station-knows-neither-a-service-nor-a-surface",
 			Files: archtest.Files{Under: []string{"internal/station", "internal/ownstation", "internal/hostwatch", "internal/pairings"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/control", "internal/formatnum", "internal/hostwatch", "internal/keyescrow", "internal/pairclient", "internal/pairclient/pairclienttest",
-				"internal/pairings", "internal/pairtoken", "internal/station", "internal/stationquery"),
+				"internal/pairings", "internal/pairtoken", "internal/station", "internal/stationquery", "internal/testwait"),
 			Hint: "the host service and the own control station of a person share what a control station does, so it knows neither the host service, the purpose areas of a host nor the command surface",
 		},
 		{

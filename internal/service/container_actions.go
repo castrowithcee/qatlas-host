@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"slices"
+	"strings"
 	"time"
 
 	"github.com/castrowithcee/qatlas-kit/docker"
@@ -160,4 +162,21 @@ func (s *containerService) containerRunAnswer(err error) error {
 	}
 	s.log.Error("container action failed")
 	return control.NewError(control.CodeInternal, "the container action failed")
+}
+
+// stackContainers are the containers of the own stack, in the order of their services.
+func (s *containerService) stackContainers(ctx context.Context, stack string) ([]docker.Container, error) {
+	all, err := s.docker.List(ctx)
+	if err != nil {
+		return nil, s.dockerAnswer(err)
+	}
+	dirs := s.stackDirs()
+	all = slices.DeleteFunc(all, func(ct docker.Container) bool {
+		class, _ := classify(ct.Labels[projectLabel], ct.Labels["com.docker.compose.project.working_dir"], dirs)
+		return class != control.ContainerKindOwn || ct.Labels[projectLabel] != stack
+	})
+	slices.SortStableFunc(all, func(a, b docker.Container) int {
+		return strings.Compare(a.Labels[serviceLabel], b.Labels[serviceLabel])
+	})
+	return all, nil
 }

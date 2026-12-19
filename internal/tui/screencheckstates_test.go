@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"slices"
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
@@ -68,6 +69,7 @@ func stateCases() []screenCase {
 			send(m, "go:containers", "M")
 		}},
 		{id: "deployment/proposals/preview", backend: proposalBackend, open: pressKeys("go:proposals", "enter")},
+		{id: "deployment/proposals/handover", backend: handoverBackend, open: pressKeys(seq(keys("go:proposals"), slices.Repeat(keys("down"), hovFirstRow+4), keys("enter"))...)},
 		{id: "host/users/pick", open: pressKeys("go:system", "enter")},
 		{id: "host/folders/rights", open: pressKeys("tab:host/folders", "i")},
 		{id: "host/folders/preview", open: pressKeys(preview...)},

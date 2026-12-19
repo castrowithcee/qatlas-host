@@ -48,6 +48,8 @@ type sudoAsk struct {
 	// run, where set, runs on y in place of the command and of done: it runs the commands itself, as the sequence
 	// of a stack action does.
 	run func() tea.Cmd
+	// live lets what the command writes to standard error reach the terminal while it runs, as the progress of a long one.
+	live bool
 	// done gets the end of the run.
 	done func(sudoRun) tea.Cmd
 	// drop, where set, runs on every other answer.
@@ -112,6 +114,9 @@ func (m *Model) askSudo(a sudoAsk) {
 		if a.input != nil {
 			return m.readSudoInput(a)
 		}
+		if a.live {
+			return m.runSudoLive(a.args, a.done)
+		}
 		return m.runSudo(a.args, a.done)
 	}
 	if a.body != nil {
@@ -131,6 +136,13 @@ func (m *Model) askSudo(a sudoAsk) {
 // runSudo hands the terminal to `sudo qhost args` and gives done the answer.
 func (m *Model) runSudo(args []string, done func(sudoRun) tea.Cmd) tea.Cmd {
 	return m.runSudoInput(args, nil, done)
+}
+
+// runSudoLive is runSudo for a command that shows its progress on the terminal while it runs.
+func (m *Model) runSudoLive(args []string, done func(sudoRun) tea.Cmd) tea.Cmd {
+	return m.runHost(HostRequest{Args: args, Live: true}, func(out []byte, err error) tea.Cmd {
+		return done(sudoRun{out: out, problem: m.sudoProblem(out, err), code: commandCode(err)})
+	})
 }
 
 // runSudoInput is runSudo for a command with standard input. Standard input belongs to the password prompt of sudo,

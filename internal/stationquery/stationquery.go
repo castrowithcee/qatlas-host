@@ -2,8 +2,8 @@
 // permanent key of this instance, checks the host key against the pairing, asks the fixed questions of the
 // forced command and returns what the host answered. The host is not trusted: every answer line is bounded,
 // decoded strictly and checked, its texts are cleaned and its numbers limited before anything is shown. The
-// station only sends questions, the proposals of a person and, to swap its key, the public half of its new key,
-// never anything else about itself or another host.
+// station only sends questions, the proposals of a person and, to swap its key, the public half of its new key. Only a
+// handover a person began tells a host something of another one: its name here, and the encrypted archive.
 package stationquery
 
 import (

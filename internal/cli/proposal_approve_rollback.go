@@ -38,6 +38,10 @@ func addChoiceFlags(c *cobra.Command, o *approveOptions) {
 	c.Flags().StringVar(&o.expires, "expires", "", "grant: last day the grant holds, YYYY-MM-DD (UTC); may keep or shorten the requested expiry, never extend it")
 	c.Flags().BoolVar(&o.keepData, "keep-data", false, "rollback: leave the data as it is")
 	c.Flags().BoolVar(&o.restoreData, "restore-data", false, "rollback: restore the backup the update made; the data written since is lost")
+	c.Flags().StringVar(&o.folder, "folder", "", "stack-handover-import: folder the import makes for the stack; /srv/<stack> without it")
+	c.Flags().StringVar(&o.into, "into", "", "stack-handover-import: id or folder of a source the stack joins as a new folder, instead of a source of its own")
+	c.Flags().StringVar(&o.confirmStack, "confirm-stack", "", "stack-handover-remove: repeat the name of the stack to confirm the removal without a question")
+	c.Flags().StringArrayVar(&o.closePorts, "close-port", nil, "stack-handover-remove: close this port in the firewall, as <port>/<tcp|udp>; repeat it for each port")
 }
 
 // forKind refuses the flags that belong to another kind than the proposal's.
@@ -48,6 +52,10 @@ func (o approveOptions) forKind(id, kind string) error {
 		return usageFailure("--expires applies to proposals of the kind grant only", fix)
 	case (o.keepData || o.restoreData) && kind != control.ProposalKindRollback:
 		return usageFailure("--keep-data and --restore-data apply to proposals of the kind rollback only", fix)
+	case o.folder+o.into != "" && kind != control.ProposalKindStackHandoverImport:
+		return usageFailure("--folder and --into apply to proposals of the kind "+control.ProposalKindStackHandoverImport+" only", fix)
+	case (o.confirmStack != "" || len(o.closePorts) > 0) && kind != control.ProposalKindStackHandoverRemove:
+		return usageFailure("--confirm-stack and --close-port apply to proposals of the kind "+control.ProposalKindStackHandoverRemove+" only", fix)
 	}
 	return nil
 }

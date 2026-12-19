@@ -60,7 +60,7 @@ func stationLine(id string) string {
 }
 
 // startStations starts the service of engine with two deployed stacks, of which root is the peer of the harness.
-func startStations(t *testing.T, engine string) *stationRig {
+func startStations(t *testing.T, engine string, opts ...func(*service.Config)) *stationRig {
 	t.Helper()
 	r := &stationRig{peers: &peers{}, channels: map[string]localipc.ServiceEndpoint{}, homes: map[string]string{}}
 	passwd := filepath.Join(t.TempDir(), "passwd")
@@ -75,11 +75,11 @@ func startStations(t *testing.T, engine string) *stationRig {
 	}
 	var seen atomic.Pointer[control.Registry]
 	base := withPeers(t, r.peers, &seen)
-	r.harness = boundWith(t, &fakeDeployer{}, nil, base, func(c *service.Config) {
+	r.harness = boundWith(t, &fakeDeployer{}, nil, append([]func(*service.Config){base, func(c *service.Config) {
 		r.group = c.GroupFile
 		c.PasswdFile, c.StationEndpoints, c.Engine = passwd, r.channels, engine
 		service.StationsIn(c, r.homes, uint32(os.Getuid()))
-	})
+	}}, opts...)...)
 	r.writeGroups("example-admin")
 	for role := range r.homes {
 		r.writeKeys(role, stationLine("office"))

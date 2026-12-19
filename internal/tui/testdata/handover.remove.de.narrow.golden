@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
+────────────────────────────────────────────────────────────────────────────────
+  ⚠ Den Stack shop von diesem Host entfernen, nachdem er an host-b übergeben    
+    wurde? Lies unten die ganze Wirkung.                                        
+                                                                                
+  Der andere Host hat den ersten Lauf des Stacks gemeldet. Sieh ihn dir dort an,
+  bevor du weitermachst. Das Entfernen lässt sich nicht zurücknehmen. Als       
+  Nächstes tippst du den Namen und entscheidest je offenem Port.                
+  Proposal p-0032, kind stack-handover-remove, from station office, submitted   
+  2026-10-30 13:00, expires 2026-11-06 13:00:                                   
+    stack:    shop                                                              
+    target:   host-b (the name the control station gives it; nothing proves it) 
+  Goes:                                                                         
+    container shop-web-1                                                        
+    volume shop-data                                                            
+  Stays:                                                                        
+    port 8080/tcp stays open in the firewall unless you have it closed          
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+[ y weiter ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   ↑/↓ Scrollen

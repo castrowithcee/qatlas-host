@@ -76,6 +76,9 @@ func (x *importRun) undo(cause error) error {
 
 // stuck is the error of an import whose stack the deploy service did not let go.
 func (x *importRun) stuck(cause, err error) error {
+	if h := StackHandoverOf(x.ctx); h != nil {
+		h.Stuck = true
+	}
 	if x.eng != nil {
 		return x.stuckEngine(cause, err)
 	}

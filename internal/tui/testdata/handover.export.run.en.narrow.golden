@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
+────────────────────────────────────────────────────────────────────────────────
+  stack handover: export                                                  p-0030
+        ╔═ Handover: export ═══════════════════════════════════════════╗        
+  from  ║ ⚠ Approve proposal p-0030 and export the stack shop for      ║        
+  submit║   host-b now?                                                ║        
+  expire║                                                              ║        
+  state ║ Yes runs the command shown. It stops the stack, exports it   ║        
+        ║ encrypted for the key of the other host and keeps the        ║        
+  Propos║ archive for the control station to fetch. If the proposal or ║        
+  stack ║ the effect differs from what you read, nothing is done. The  ║        
+  other ║ progress shows on the terminal.                              ║        
+  key fi║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║        
+    Comp║   --confirm --expect-effect SHA256:effectfingerprintexample  ║ows in  
+    Depl║   --output json                                              ║be the  
+    same║                                                              ║        
+        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+  Effect║ y yes, with sudo  n/esc/enter cancel                         ║        
+    The ╚══════════════════════════════════════════════════════════════╝th root 
+    can: the move check, the preview of the import or the plan of the removal.  
+                                                                                
+[ ? help ] [ k actions ]                                                        

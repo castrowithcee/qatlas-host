@@ -3,6 +3,7 @@ package proposals
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -163,6 +164,36 @@ func (s *Store) WithdrawOwn(by Submitter, id string) (Owned, error) {
 	}
 	rec.State = control.ProposalWithdrawn
 	return s.owned(rec), nil
+}
+
+// State returns the state of the proposal id as it is shown, empty when there is none.
+func (s *Store) State(id string) (string, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	rec, err := s.find(id)
+	var ce *control.Error
+	if errors.As(err, &ce) && ce.Code == control.CodeNotFound {
+		return "", nil
+	}
+	if err != nil {
+		return "", err
+	}
+	return s.stateOf(rec), nil
+}
+
+// Close withdraws the proposal id for the service that submitted it, whoever it belongs to. One that is no longer open or
+// gone is no error.
+func (s *Store) Close(id string) error {
+	if st, err := s.State(id); err != nil || st != control.ProposalOpen {
+		return err
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	rec, err := s.find(id)
+	if err != nil || s.stateOf(rec) != control.ProposalOpen {
+		return err
+	}
+	return s.transition(rec, control.ProposalWithdrawn)
 }
 
 // ListOwn returns the proposals of by, the newest first.

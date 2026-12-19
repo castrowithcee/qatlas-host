@@ -91,9 +91,14 @@ func Proposals(ctx context.Context, p pairings.Pairing, keys pairings.Keys) (con
 	return res, nil
 }
 
-// askProposals asks one question in a session of its own. A question with arguments changes something on the host, so
-// whatever goes wrong once it may have been sent is ReasonUnclear.
+// askProposals is askOnce for a question about proposals: one with arguments changes something on the host.
 func askProposals(ctx context.Context, p pairings.Pairing, keys pairings.Keys, question string, args any) (json.RawMessage, error) {
+	return askOnce(ctx, p, keys, question, args, args != nil)
+}
+
+// askOnce asks one question in a session of its own. With changes it changes something on the host, so whatever goes
+// wrong once it may have been sent is ReasonUnclear.
+func askOnce(ctx context.Context, p pairings.Pairing, keys pairings.Keys, question string, args any, changes bool) (json.RawMessage, error) {
 	ctx, cancel := context.WithTimeout(ctx, Limit)
 	defer cancel()
 	req := controlserve.Request{V: control.Version, Question: question}
@@ -124,11 +129,11 @@ func askProposals(ctx context.Context, p pairings.Pairing, keys pairings.Keys, q
 	case resp.OK && resp.Error == nil && len(resp.Result) > 0:
 		return resp.Result, nil
 	case !resp.OK && resp.Error != nil && len(resp.Result) == 0:
-		return nil, refusedProposal(resp.Error, args != nil)
+		return nil, refusedProposal(resp.Error, changes)
 	default:
 		err = reasonError(ReasonInvalidAnswer)
 	}
-	if args != nil {
+	if changes {
 		return nil, &ProposalError{Reason: ReasonUnclear}
 	}
 	return nil, &ProposalError{Reason: reasonOf(ctx, err)}

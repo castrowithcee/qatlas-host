@@ -342,7 +342,8 @@ func newProposalShow(program *cobracli.Program, state *notRunning) *cobra.Comman
 			"command it prints the commands and the reason word for word as text of the submitter, with control\n" +
 			"characters replaced, and the notice: unchecked, no computed effect, no undo. For a proposal of the kind grant it\n" +
 			"prints the user, action, stack and expiry, whether the stack has a backup and a check set up, and the reason in\n" +
-			"quotes as text of the submitter, with control characters replaced.",
+			"quotes as text of the submitter, with control characters replaced. For a handover of a stack it prints the fingerprint\n" +
+			"of the key to compare with the other host; 'sudo qhost proposal approve' shows the whole effect before it asks.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := routeProposal(c, state, engine, args[0]); err != nil {
@@ -353,7 +354,7 @@ func newProposalShow(program *cobracli.Program, state *notRunning) *cobra.Comman
 				return err
 			}
 			format := program.Format()
-			fields := withProposalEngine(c, res.ID, proposalFields(format, res.ProposalInfo))
+			fields := append(withProposalEngine(c, res.ID, proposalFields(format, res.ProposalInfo)), handoverProposalFields(res)...)
 			if res.Kind == control.ProposalKindHostChange {
 				fields = append(fields, hostChangeFields(program, res)...)
 			}

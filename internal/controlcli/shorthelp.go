@@ -204,6 +204,45 @@ Example:
 
 Example:
   qhost control withdraw h-0123456789abcdef --host 198.51.100.7`,
+
+	"control handover": `handover leads the move of a stack from one coupled host (source) to another (target). The target makes a key for this one move, the source encrypts the stack for it, and this host passes the archive on through its memory without being able to read it. An administrator approves three steps: the export on the source, the import on the target and the removal from the source.
+
+- start begins, continue does the next step, show tells how it stands, cancel ends it.
+- After a failure, a rejection or an expiry the source starts the stack again, never while it may run on the target.
+- Both hosts need the role propose for this host. It keeps nothing itself: id, hosts and engines are enough to go on.
+- Compare the fingerprint of the key and the checksum of the archive on both hosts before you approve: qhost stack handover list. More: qhost help stack-move.
+
+Examples:
+  qhost control handover start shop --from 198.51.100.7 --to 203.0.113.7
+  qhost control handover continue --id <id> --from 198.51.100.7 --to 203.0.113.7 --wait 2h`,
+
+	"control handover start": `start has the host --to make a key for the move and proposes the export of the stack to the host --from. Nothing changes until an administrator there approves; then the stack stops and stays stopped until the handover ends. The output names the id, standard error the command that goes on.
+
+- --engine is the engine on the source (system or rootless:<user>), --to-engine the one on the target, by default the same. A stack never changes the kind of its engine.
+- It expires after 48 hours. A host of an earlier release takes no handover; the command says so.
+
+Example:
+  qhost control handover start shop --from 198.51.100.7 --to 203.0.113.7`,
+
+	"control handover continue": `continue does the one step the states of both hosts allow: start or resume the transfer, propose the import, hand the receipt of the target to the source and propose the removal, or end a failed handover, the target first. Where a proposal waits for an administrator it only says so. It can be repeated at any time.
+
+- The host service transfers in the background; a second call starts no second transfer. With your own control station the transfer runs as long as the command runs.
+- --wait 30m goes on with every step until an approval is missing, the handover is over or the time is up, with the progress on standard error.
+- It fails when a host does not answer, a step is refused, or the handover ended without moving the stack.
+
+Example:
+  qhost control handover continue --id <id> --from 198.51.100.7 --to 203.0.113.7 --wait 2h`,
+
+	"control handover show": `show asks both hosts and changes nothing: the state on both sides, what is next and on which host, the progress, the fingerprint of the key and the checksum of the archive. next is approve, wait, transfer, propose-import, propose-removal, end, retry, cancel, decide or done.
+
+Example:
+  qhost control handover show --id <id> --from 198.51.100.7 --to 203.0.113.7 --output json`,
+
+	"control handover cancel": `cancel ends a handover on the target first and then on the source, which deletes the archive and starts the stack again when it ran before. The source is left as it is when the import runs or succeeded, or when the target does not answer and may have the whole archive: the stack would run on both hosts. It can be repeated.
+
+Example:
+  qhost control handover cancel --id <id> --from 198.51.100.7 --to 203.0.113.7`,
+
 	"control passphrase": `passphrase changes the passphrase of your own control station, the vault in ~/.qatlas/qhost/control. It asks at the terminal, without echo, for the current passphrase, or with --recovery-key for the recovery key, then twice for the new passphrase. The recovery key stays valid. Neither is an argument, an environment variable or standard input. It never touches the control station of a host service, and an agent cannot run it.
 
 Example:
