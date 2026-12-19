@@ -1,6 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
 ────────────────────────────────────────────────────────────────────────────────
   Wartungsfenster                                                         p-0012
                                                                                 
@@ -20,5 +20,5 @@
        - vorher:  "03:00"                                                       
        + nachher: "02:30"                                                       
                                                                                 
-[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ space Inhalt zeigen ] [ m Menü ]
+[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ space Inhalt zeigen ] [ m Menü ]
 [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     ↑/↓ Scrollen  18/19

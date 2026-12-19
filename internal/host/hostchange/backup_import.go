@@ -17,12 +17,14 @@ const (
 	// ActionBackupImportFiles restores paths of an archive: <file> <to> <path>..., where <to> is "/" for the old place or
 	// a folder, below which each path comes back with its full path. The path "/" takes the whole archive into a folder.
 	ActionBackupImportFiles = "backup.import-files"
-	// ActionBackupImportStack restores a stack of the system engine from an archive: <file> <stack> followed by the parts
+	// ActionBackupImportStack restores a stack from an archive: <file> <stack> followed by the parts
 	// RestoreStackParts makes of the answer of the deploy service, as ActionBackupRestoreStack takes them.
 	ActionBackupImportStack = "backup.import-stack"
 
 	// stepBackupUnpack checks the archive Argv[1] and unpacks the paths Argv[2:] (all without) into the private folder.
 	stepBackupUnpack = "backup-unpack"
+	// stepBackupUnpackACLs is stepBackupUnpack with the ACLs of a tar archive.
+	stepBackupUnpackACLs = "backup-unpack-acls"
 )
 
 // unpackStage is the folder an archive is unpacked into; tests replace it.
@@ -162,10 +164,15 @@ func planBackupImportStack(args []string, _ []byte) (Plan, error) {
 		first: func(what string) string {
 			return unpackRules + "Asked for are " + what + ", and qhost checks that each is there"
 		},
-		extract: func(paths []string) Command {
-			return unpackCommand(file, paths)
+		extract: func(paths []string, owners bool) Command {
+			c := unpackCommand(file, paths)
+			if owners {
+				c.Argv[0] = stepBackupUnpackACLs
+			}
+			return c
 		},
 		check: func(paths []string) error { return checkImportSource(file, paths) },
+		files: func(context.Context) (originFiles, error) { return archiveFiles(file) },
 	}
 	return planStackRestore(ActionBackupImportStack, src, args[1:])
 }
@@ -188,7 +195,7 @@ func runBackupUnpackStep(c Command) error {
 	if err != nil {
 		return fmt.Errorf("read the free space: %w", err)
 	}
-	u := backuptarget.Unpack{Dest: unpackStage, Selected: c.Argv[2:], Limits: lim, Chown: unpackChown}
+	u := backuptarget.Unpack{Dest: unpackStage, Selected: c.Argv[2:], Limits: lim, Chown: unpackChown, ACLs: c.Argv[0] == stepBackupUnpackACLs}
 	if len(u.Selected) > 0 {
 		u.Optional = []string{machineIDPath} // tells the origin of the archive; the restore does not take it
 	}

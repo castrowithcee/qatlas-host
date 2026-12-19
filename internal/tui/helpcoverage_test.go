@@ -14,7 +14,7 @@ import (
 var helpStateTable = []string{
 	"deployment/stacks/setup", "detail/setup", "deployment/runs/setup", "deployment/containers/setup", "deployment/proposals/setup",
 	"detail/clog", "deployment/containers/clog", "deployment/runs/clog",
-	"deployment/stacks/key", "deployment/stacks/changes", "deployment/stacks/history", "deployment/stacks/progress",
+	"deployment/stacks/key", "deployment/stacks/changes", "deployment/changes/setup", "deployment/changes/progress", "deployment/stacks/history", "deployment/stacks/progress",
 	"deployment/stacks/preview", "detail/pick", "deployment/containers/detail", "deployment/containers/adoptmulti", "deployment/proposals/preview",
 	"deployment/runs/log", "host/users/pick", "host/folders/rights", "host/folders/preview", "security/firewall/bans",
 }

@@ -1,6 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                                    
@@ -20,5 +20,5 @@
 │   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: line 1                  │
 │ demo-stack-db-1  ungesund                                                    │
 │   example.invalid/db:16  1m                                                  │
-[ o Log ] [ u update ] [ B zurück auf Stand davor ]                             
+[ l Log ] [ u update ] [ B zurück auf Stand davor ]                             
 [ s Einstellungen entfernen ] [ G Registries prüfen ] [ ? Hilfe ] [ k Aktionen ]

@@ -1,6 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
 ────────────────────────────────────────────────────────────────────────────────
   Stack-Ordner                                                            p-0004
                                                                                 
@@ -20,5 +20,5 @@
     Ordner: /srv/new-example                                                    
     Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines    
     Repositorys)                                                                
-[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/29

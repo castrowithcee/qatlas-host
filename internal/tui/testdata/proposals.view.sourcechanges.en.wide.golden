@@ -1,6 +1,6 @@
 ◆ qhost                                                           ⠋ Run web-shop 0:42  v1.2.3  ● uncommitted  [esc] back
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   local changes                                                                                                   p-0030
                                                                                                                         
@@ -37,4 +37,4 @@
        +++ b/demo-stack/compose.yaml                                                                                    
        @@ -1 +1 @@                                                                                                      
        -image: web:1                                                                                                    
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]    ↑/↓ scroll  35/36
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]    ↑/↓ scroll  35/36

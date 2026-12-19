@@ -50,7 +50,12 @@ func (m *Model) quitLosses() []string {
 			out = append(out, t.Lookup(textQuitRest, t.Lookup(kindTexts[r.plan.kind].word), len(rest)))
 		}
 	}
-	if m.sys.busy {
+	if m.chg.ro.running {
+		out = append(out, t.Lookup(textQuitRollout, m.rolloutLabel()))
+		if rest := m.rolloutRest(); len(rest) > 0 {
+			out = append(out, t.Lookup(textQuitRest, t.Lookup(textKeyCommit), len(rest)))
+		}
+	} else if m.sys.busy {
 		out = append(out, t.Lookup(textQuitRoot))
 	} else if m.changing() {
 		out = append(out, t.Lookup(textQuitWrite))
@@ -77,7 +82,12 @@ func (m *Model) goingOn() []string {
 			notes = append(notes, t.Lookup(textQuitNotRun, word, strings.Join(names, ", ")))
 		}
 	}
-	if m.sys.busy {
+	if m.chg.ro.running {
+		notes = append(notes, t.Lookup(textQuitRolloutNote, kittui.Escape(m.rolloutLabel())))
+		if rest := m.rolloutRest(); len(rest) > 0 {
+			notes = append(notes, t.Lookup(textQuitNotRun, t.Lookup(textKeyCommit), kittui.Escape(strings.Join(rest, ", "))))
+		}
+	} else if m.sys.busy {
 		notes = append(notes, t.Lookup(textQuitRootNote))
 	} else if m.changing() {
 		notes = append(notes, t.Lookup(textQuitWriteNote))

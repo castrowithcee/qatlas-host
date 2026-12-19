@@ -64,6 +64,7 @@ func screenCases() []screenCase {
 	cases = append(cases, watchDialogCases()...)
 	cases = append(cases, proposalDialogCases()...)
 	cases = append(cases, vpnDialogCases()...)
+	cases = append(cases, rolloutDialogCases()...)
 	return cases
 }
 
@@ -158,6 +159,8 @@ func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
 	} else {
 		openPlace(c.id)(tt, m)
 	}
+	// A question that follows the key of yes takes that key only after a pause.
+	pause(m)
 	m.render()
 	if !slices.Contains(m.helpScreens(), c.id) {
 		tt.Fatalf("%s: the model shows %v, not this screen", env, m.helpScreens())

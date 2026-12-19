@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:00  v1.2.3  [esc] back
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   mail-relay                                                                                                            
@@ -43,5 +43,5 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Functions ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Not checked.                                                                                                         │
-[ o log ] [ s clear settings ] [ G check registries ] [ e update rules ] [ b backup ] [ p compose ] [ H checks ]        
-[ n set secret ] [ d delete secret ] [ l restore backup ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]   
+[ l log ] [ s clear settings ] [ G check registries ] [ e update rules ] [ b backup ] [ p compose ] [ H checks ]        
+[ n set secret ] [ d delete secret ] [ o restore backup ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]   

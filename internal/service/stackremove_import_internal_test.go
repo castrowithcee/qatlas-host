@@ -15,6 +15,12 @@ import (
 // An import is taken back completely: a stack at the root of its own local source that never ran, with volumes that
 // were made before it, a subfolder that looks like a stack and a configuration Compose refuses.
 func TestRemoveTakesBackAnImportThatNeverRan(t *testing.T) {
+	for _, rootless := range []bool{false, true} {
+		takesBackAnImport(t, rootless)
+	}
+}
+
+func takesBackAnImport(t *testing.T, rootless bool) {
 	r := newRemoveRig(t, kindLocal, map[string]string{"compose.yaml": "name: shop\n" + shopCompose, ".env": "A=1\n", ".gitignore": "data/\nsecrets.env\n",
 		"examples/compose.yaml": "services: {}\n", ".qatlas/qhost/shop.yaml": "version: 2\n"})
 	src := r.eng.sources()[0]
@@ -30,6 +36,7 @@ func TestRemoveTakesBackAnImportThatNeverRan(t *testing.T) {
 	if p := r.getPlan(); len(p.Blocked) != 2 || !p.Root {
 		t.Fatalf("plan = %+v", p)
 	}
+	r.rootless = rootless
 	args := control.StackRemoveArgs{Stack: "shop", Confirm: "shop", Finish: true, Imported: true}
 	plan, err := r.handlePlan(r.ctx, json.RawMessage(`{"stack":"shop","imported":true}`))
 	if err != nil {
@@ -120,4 +127,7 @@ func TestRemoveIgnoresTheMarkOfAnImportOnceTheStackRan(t *testing.T) {
 	if err != nil || len(plan.(control.StackRemovePlan).Blocked) != 1 {
 		t.Fatalf("plan = %+v, %v", plan, err)
 	}
+	r.rootless = true
+	_, err = r.handlePlan(r.ctx, json.RawMessage(`{"stack":"shop","imported":true}`))
+	r.wantCode(err, control.CodeInvalid, "rootless")
 }

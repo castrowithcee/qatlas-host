@@ -68,7 +68,7 @@ func TestRemoveHookProposalCannotBeApprovedWhenTheWebhookIsGone(t *testing.T) {
 	b.hooks["demo"] = nil
 	m := proposalOpen(t, b, true, removeHookRow)
 	containsFlat(t, m, "The webhook does not exist any more")
-	send(m, "A")
+	send(m, "y")
 	noProposalChange(t, b)
 	if m.modal != nil {
 		t.Fatalf("a question opened:\n%s", m.render())
@@ -78,7 +78,7 @@ func TestRemoveHookProposalCannotBeApprovedWhenTheWebhookIsGone(t *testing.T) {
 func TestRemoveHookApproveRunsTheCommandWithTheFingerprintShown(t *testing.T) {
 	b := removeHookBackend(false)
 	m, f := sudoProposalOpen(t, i18n.English, b, removeHookRow, map[string]string{"proposal approve": `{"proposal":"h-0060","id":"h-0a1b2c3d","removed":true}`})
-	send(m, "A")
+	send(m, "y")
 	args := approveArgsOf("h-0060")
 	says(t, m, "Approve proposal h-0060 and remove the webhook h-0a1b2c3d? Its secret address stops working", "reads the proposal and what it acts on again")
 	showsCommand(t, m, args)

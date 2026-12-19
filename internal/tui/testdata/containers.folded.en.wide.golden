@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-   Stacks   Runs  (Containers)  Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QHOST, 7 D                         
       ─────────────────────────────────────────────────────────────────────────────────────────                         
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n adopt ] [ enter details ] [ / search ] [ o log ] [ s start ] [ S stop ] [ ctrl+r restart ] [ M adopt several ]      
+[ n adopt ] [ enter details ] [ / search ] [ l log ] [ s start ] [ S stop ] [ ctrl+r restart ] [ M adopt several ]      
 [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                              ↑/↓ choose  1/6

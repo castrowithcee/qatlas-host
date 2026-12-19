@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-   Stacks   Runs   Containers   Proposals  |  Credentials   Maintenance window  (Notifications)  Webhooks   Backups     
+  Stacks Changes Runs Containers Proposals | Credentials Maintenance window(Notifications)Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   This instance sends through its own channels below, not through those of the host.                                    
   No notification channels. n adds one.                                                                                 
@@ -20,5 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ n add ] [ F follow host ] [ e edit ] [ s send test ] [ d remove ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]     
+[ n add ] [ F follow host ] [ e edit ] [ t send test ] [ d remove ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]     
 [ ? help ] [ k actions ]                                                                                      ↑/↓ choose

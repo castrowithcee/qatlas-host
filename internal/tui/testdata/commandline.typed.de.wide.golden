@@ -1,9 +1,9 @@
 ◆ qhost                     ╔═ Befehle ════════════════════════════════════════════════════╗⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicher║ : res_                                                       ║  Plattform                 
-  (Stacks)  Läufe   Containe║                                                              ║gungen   Webhooks   Backups 
+ (Stacks)Änderungen Läufe Co║                                                              ║ngen Webhooks Backups       
 ────────────────────────────║ > do wiederaufnehmen      Die markierten oder angeha…      g ║────────────────────────────
       STACK        VERSION  ║   do stack neu starten    Die Container der markiert… ctrl+r ║                BEFUNDE     
-      ──────────────────────║   do backup einspielen    Ein Backup des Stacks zum …      l ║─────────────────────────── 
+      ──────────────────────║   do backup einspielen    Ein Backup des Stacks zum …      o ║─────────────────────────── 
 > [ ] demo-stack   1.4.2    ║   do auslastung zeitraum  Den Zeitraum der Auslastun…      W ║02              1 Warnung   
   [ ] mail-relay   3.1      ║   go netzwerk adressen    Die Seite Adressen des Ber…        ║10              keine       
   [ ] old-tool     -        ║   do tresor               Den Tresor der Host-Zugang…      $ ║                keine       

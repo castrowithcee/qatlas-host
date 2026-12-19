@@ -41,4 +41,4 @@
 │ Next step: Update qhost on that host, then press R.  │
 ╰──────────────────────────────────────────────────────╯
 [ u install updates ] [ p install a recipe ]            
-[ x restart a service ] [ ? help ] [ k actions ]        
+[ ctrl+r restart a service ] [ ? help ] [ k actions ]   

@@ -62,7 +62,7 @@ func (m *Model) helpState() string {
 		return "clog"
 	}
 	switch {
-	case m.area == areaStacks:
+	case m.area == areaStacks, m.area == areaChanges:
 		return m.stacksState()
 	case m.area == areaSystem:
 		return m.systemState()
@@ -80,9 +80,10 @@ func (m *Model) helpState() string {
 	return ""
 }
 
+// stacksState is the state of Stacks or of Changes.
 func (m *Model) stacksState() string {
 	switch {
-	case m.shownProgress() != nil:
+	case m.shownProgress() != nil, m.shownRollout() != nil:
 		return "progress"
 	case m.set.keyOpen:
 		return "key"

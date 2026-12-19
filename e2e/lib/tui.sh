@@ -55,7 +55,7 @@ tui_menu_open() {
 # tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, security,
 # security/anomalies, software, network, network/addresses or main/page: backups/ targets or regular; host/ users,
 # groups, folders, proposals, changes, log, updates, stations or services; monitoring/ logs or resources; deployment/
-# stacks, runs, containers, proposals, creds, window, notify, hooks or backups; platform/ general, schedule,
+# stacks, changes, runs, containers, proposals, creds, window, notify, hooks or backups; platform/ general, schedule,
 # hostnotify, storage, areas or profiles. The titles are those of the language on the screen: the main point line shows
 # Übersicht in German.
 tui_place() {
@@ -81,7 +81,7 @@ tui_place() {
 	host/groups) tp_sub='Groups|Gruppen' ;;
 	host/folders) tp_sub='Folders|Ordner' ;;
 	host/proposals | deployment/proposals) tp_sub='Proposals|Vorschläge' ;;
-	host/changes) tp_sub='Changes|Änderungen' ;;
+	host/changes | deployment/changes) tp_sub='Changes|Änderungen' ;;
 	host/log) tp_sub='Log|Protokoll' ;;
 	host/updates) tp_sub=Updates ;;
 	host/stations) tp_sub='Control stations|Leitstellen' ;;
@@ -130,12 +130,14 @@ tui_area() {
 	sleep 0.3
 }
 
-# tui_page_shown tells whether the page $1 (containers or stacks) is shown, by the head row of its list in either
-# language: the selected sub-tab is marked by its style alone.
+# tui_page_shown tells whether the page $1 (containers, stacks or the changes of Deployment) is shown, by the head row
+# of its list in either language: the selected sub-tab is marked by its style alone. Without a change the page of the
+# changes has no list but a sentence.
 tui_page_shown() {
 	case $1 in
 	containers) tui_screen | grep -qE 'NAME .*(UPTIME|LAUFZEIT)' ;;
 	stacks) tui_screen | grep -qE 'STACK .*(CURRENT|VERSION)' ;;
+	changes) tui_screen | grep -qE 'STACK .*(FILES|DATEIEN)|No uncommitted changes|Keine nicht committeten Änderungen' ;;
 	*) fail "tui_page_shown: unknown page '$1'" ;;
 	esac
 }
@@ -148,7 +150,7 @@ tui_main_shown() {
 	host) tm_want='(Users|Benutzer) .*(Groups|Gruppen)' ;;
 	security) tm_want='SSH .*Firewall' ;;
 	monitoring) tm_want='Logs .*(Alerts|Alarme)' ;;
-	deployment) tm_want='Stacks .*(Runs|Läufe)' ;;
+	deployment) tm_want='Stacks.*(Runs|Läufe)' ;;
 	backups) tm_want='(Targets|Ziele) .*(Regular backup|Regelmäßiges Backup)' ;;
 	platform) tm_want='(General|Allgemein) .*(Schedule|Zeitplan)' ;;
 	software) tm_want='(Recipes|Rezepte) .*(Routes|Routen)' ;;
@@ -229,8 +231,18 @@ tui_screen() {
 }
 
 # tui_send sends Escape as its CSI u sequence: a lone ESC byte waits for a following key and merges with it into
-# Alt+key, which the interface ignores, while the full sequence reads as Escape at once.
+# Alt+key, which the interface ignores, while the full sequence reads as Escape at once. A question that comes after
+# y takes y only after the key was quiet for 0.8 seconds, so a y after a y waits before it answers.
+# Enter may go to the password prompt of sudo, which the interface does not see, and so does not end that wait.
 tui_send() {
+	case "$*" in
+	y*)
+		[ -z "${tui_sent_yes:-}" ] || sleep 1
+		tui_sent_yes=1
+		;;
+	Enter | Down | Up | PageDown | PageUp | Home | End) ;;
+	*) tui_sent_yes= ;;
+	esac
 	tui_send_esc=
 	case "${1-}" in -*) ;; *)
 		for tui_send_key in "$@"; do

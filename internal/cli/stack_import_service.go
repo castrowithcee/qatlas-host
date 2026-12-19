@@ -20,12 +20,12 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
-// stackImporter lets the import of a stack read the archive and reach the deploy service of the system engine.
+// stackImporter lets the import of a stack read the archive and reach the deploy service of its engine.
 type stackImporter struct{}
 
 func init() { hostchange.SetStackImport(stackImporter{}) }
 
-// deployReady tells why the deploy service of the system engine does not answer.
+// deployReady tells why the deploy service does not answer.
 func deployReady(ctx context.Context) error {
 	return stackCall(ctx, client.CallTimeout, control.StatusCommand, nil, &control.StatusResult{})
 }
@@ -37,15 +37,26 @@ func previewImport(ctx context.Context, o stackimport.Options) (stackimport.Prev
 	if err != nil {
 		return p, err
 	}
+	if ctx, _, err = atEngine(ctx, p.Engine); err != nil {
+		return p, err
+	}
 	if p, err = importOnHost(ctx, p, deployReady(ctx) == nil); err != nil {
 		return p, err
 	}
 	return p.AddDNS(importDNS(ctx, p)), nil
 }
 
-// importOnHost adds to a preview what this host says. Without the deploy service its conflicts are named as not checked.
+// importOnHost adds to a preview what this host says. Without the deploy service its conflicts are named as not checked. An
+// archive that fits no engine of the host is refused as it is.
 func importOnHost(ctx context.Context, p stackimport.Preview, service bool) (stackimport.Preview, error) {
-	peers, err := folders.askPeers(ctx, engineTarget{})
+	if p.Engine == "" {
+		return p, nil
+	}
+	ctx, engine, err := atEngine(ctx, p.Engine)
+	if err != nil {
+		return p, err
+	}
+	peers, err := folders.askPeers(ctx, engine)
 	if err != nil {
 		p = p.Unchecked("engines", "the other container engines of this host cannot be listed: "+err.Error())
 	}
@@ -113,14 +124,14 @@ func sameArchive(p stackimport.Preview, r hostchange.StackImportRequest) error {
 	return nil
 }
 
-func importOptions(r hostchange.StackImportRequest, passphrase string) stackimport.Options {
-	return stackimport.Options{File: r.File, Passphrase: passphrase, Folder: r.Folder, Into: r.Into}
+func importOptions(ctx context.Context, r hostchange.StackImportRequest, passphrase string) stackimport.Options {
+	return stackimport.Options{File: r.File, Passphrase: passphrase, Folder: r.Folder, Into: r.Into, Engine: importEngine(ctx, cmp.Or(r.Engine, control.EngineSystem))}
 }
 
 func (stackImporter) Ready(ctx context.Context) error { return deployReady(ctx) }
 
 func (stackImporter) Check(ctx context.Context, r hostchange.StackImportRequest, passphrase string, service bool) error {
-	p, err := stackimport.Read(ctx, importOptions(r, passphrase))
+	p, err := stackimport.Read(ctx, importOptions(ctx, r, passphrase))
 	if err == nil {
 		err = sameArchive(p, r)
 	}
@@ -139,7 +150,7 @@ func (stackImporter) Check(ctx context.Context, r hostchange.StackImportRequest,
 
 func (stackImporter) Unpack(ctx context.Context, r hostchange.StackImportRequest, passphrase, dir string) (hostchange.StackImportParts, error) {
 	none := hostchange.StackImportParts{}
-	archive, err := stackimport.Unpack(ctx, importOptions(r, passphrase), backuptarget.Unpack{Dest: dir})
+	archive, err := stackimport.Unpack(ctx, importOptions(ctx, r, passphrase), backuptarget.Unpack{Dest: dir, ACLs: r.Engine != ""})
 	if err == nil {
 		err = sameArchive(archive, r)
 	}

@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   rollback                                                                                                        p-0030
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]           ↑/↓ scroll
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]           ↑/↓ scroll

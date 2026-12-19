@@ -9,6 +9,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
 // The move check of the stack detail shows 'qhost stack move-check' as a sheet of its own: the verdict first, then
@@ -146,10 +147,13 @@ func (m *Model) moveVerdict(res control.StackMoveCheckResult, width int) []strin
 	case !res.CanImportIntoExisting():
 		imp, impTone = textMcImportOwn, kittui.StyleWarn
 	}
-	lines := []string{
-		m.pair(detailIndent, t.Lookup(textMcExport), t.Lookup(export), tone, width),
-		m.pair(detailIndent, t.Lookup(textMcImport), t.Lookup(imp), impTone, width),
+	var lines []string
+	if strings.HasPrefix(res.Engine, hostchange.RootlessPrefix) {
+		lines = append(lines, m.pair(detailIndent, t.Lookup(textMcEngine), kittui.Escape(res.Engine), kittui.StyleText, width))
 	}
+	lines = append(lines,
+		m.pair(detailIndent, t.Lookup(textMcExport), t.Lookup(export), tone, width),
+		m.pair(detailIndent, t.Lookup(textMcImport), t.Lookup(imp), impTone, width))
 	if res.BlockerUnchecked() && !res.UnconditionalBlock() {
 		lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textMcUnclearNote), width)...)
 	}

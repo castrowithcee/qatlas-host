@@ -1,6 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks(Läufe)Container Vorschläge | Zugangsdaten +4›  
+  Stacks Änderungen(Läufe)Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
   STACK        START        ERGEBNIS                    
   ─────────────────────────────────────────────────     
@@ -10,5 +10,5 @@
   photo-album  10-29 03:10  Rollback fehlgeschlagen     
   demo-stack   10-29 02:00  fehlgeschlagen              
   mail-relay   10-28 03:10  erfolgreich                 
-[ ! Lauf abbrechen ] [ v Dienstlog ] [ f dieser Stack ] 
+[ x Lauf abbrechen ] [ l Dienstlog ] [ f dieser Stack ] 
 [ enter Log ] [ / Suchen ] [ ? Hilfe ] [ k Aktionen ]   

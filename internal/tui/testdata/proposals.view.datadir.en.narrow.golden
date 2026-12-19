@@ -1,6 +1,6 @@
 ◆ qhost                                                       v1.2.3  [esc] back
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
   data directories                                                        p-0021
                                                                                 
@@ -20,5 +20,5 @@
     with owner 999:999 and mode 0750:                                           
       data/db  container user 999:999, host owner 999:999                       
       logs  owner 999:999                                                       
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                       ↑/↓ scroll  18/22

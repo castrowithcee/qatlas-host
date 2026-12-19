@@ -1,6 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   mail-relay                                                                                                            
@@ -43,5 +43,5 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
-[ o Log ] [ s Einstellungen entfernen ] [ G Registries prüfen ] [ e Update-Regeln ] [ b Backup ] [ p Compose ]          
+[ l Log ] [ s Einstellungen entfernen ] [ G Registries prüfen ] [ e Update-Regeln ] [ b Backup ] [ p Compose ]          
 [ n Geheimnis setzen ] [ d Geheimnis löschen ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                 

@@ -4,6 +4,7 @@ import (
 	"errors"
 	"io/fs"
 	"os"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -66,10 +67,15 @@ func newBackupDescribeCommand(program *cobracli.Program) *cobra.Command {
 			}
 			names := make([]string, 0, len(d.Unavailable))
 			for _, u := range d.Unavailable {
-				names = append(names, u.Name)
+				// A path of the host may hold bytes that no text format shows.
+				names = append(names, strings.ToValidUTF8(u.Name, "\uFFFD"))
+			}
+			var unavailable any = names
+			if len(names) > 0 && !structuredFormat(program.Format()) {
+				unavailable = strings.Join(names, ", ")
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
-				{Name: "file", Value: describePath}, {Name: "unavailable", Value: names}}})
+				{Name: "file", Value: describePath}, {Name: "unavailable", Value: unavailable}}})
 		},
 	}
 }

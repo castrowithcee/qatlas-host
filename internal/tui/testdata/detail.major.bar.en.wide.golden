@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                                                                            
@@ -36,5 +36,5 @@
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-[ o log ] [ u update ] [ N Update to newest ] [ B back to before update ] [ s clear settings ] [ G check registries ]   
+[ l log ] [ u update ] [ N Update to newest ] [ B back to before update ] [ s clear settings ] [ G check registries ]   
 [ e update rules ] [ b backup ] [ p compose ] [ n set secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]         

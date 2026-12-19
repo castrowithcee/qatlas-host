@@ -51,7 +51,7 @@ func TestKindSettingsApproveWithoutRootRunsTheCommand(t *testing.T) {
 	b := kindsBackend()
 	m, f := sudoProposalOpen(t, i18n.English, b, kindSettingsRow, map[string]string{
 		"proposal approve": `{"proposal":"p-0011","stack":"demo","changed":true,"commit":"0123456789abcdef"}`})
-	send(m, "A")
+	send(m, "y")
 	args := approveArgsOf("p-0011")
 	says(t, m, "Approve proposal p-0011 and apply these settings to the stack demo?", "These settings would change:", "!! backup.command[0]")
 	showsCommand(t, m, args)
@@ -72,7 +72,7 @@ func TestKindWindowApproveWithoutRootRunsTheCommand(t *testing.T) {
 	b := kindsBackend()
 	m, f := sudoProposalOpen(t, i18n.English, b, kindWindowRow, map[string]string{
 		"proposal approve": `{"proposal":"p-0012","days":"mon,thu","start":"02:30","duration":"2h","zone":"UTC","open":false,"next_opening":"2026-11-23T02:30:00Z"}`})
-	send(m, "A")
+	send(m, "y")
 	args := approveArgsOf("p-0012")
 	says(t, m, "Approve proposal p-0012 and set this maintenance window?")
 	showsCommand(t, m, args)
@@ -88,7 +88,7 @@ func TestKindApproveWithoutRootCancelRunsNothing(t *testing.T) {
 	for _, row := range []int{kindSettingsRow, kindWindowRow} {
 		b := kindsBackend()
 		m, f := sudoProposalOpen(t, i18n.English, b, row, nil)
-		send(m, "A", "n")
+		send(m, "y", "n")
 		if len(f.reqs) != 0 || m.set.busy || m.modal != nil {
 			t.Fatalf("row %d: requests %+v, busy %v", row, f.reqs, m.set.busy)
 		}
@@ -106,7 +106,7 @@ func TestKindApproveWithoutRootShowsAFailureAndReadsTheProposalAgain(t *testing.
 	f.stderr = "qhost: invalid-request: the proposal is not the one that was shown; nothing was applied\n"
 	f.runErr = exitCode(t, "1")
 	before := b.called("proposal")
-	send(m, "A", "y")
+	send(m, "y", "y")
 	contains(t, m, "qhost reported: the proposal is not the one that was shown")
 	if b.called("proposal") <= before {
 		t.Fatal("the proposal was not read again")
@@ -177,7 +177,7 @@ func TestProposalRejectWithoutRoot(t *testing.T) {
 			b := approveBackend()
 			m, f := sudoProposalOpen(t, i18n.English, b, 0, map[string]string{
 				"proposal reject": `{"id":"p-0005","kind":"source-add","state":"rejected","submitter":"ana","submitter_uid":1001}`})
-			send(m, "N")
+			send(m, "x")
 			send(m, typed(tt.reason)...)
 			send(m, "f2")
 			says(t, m, "Reject proposal p-0005?")
@@ -198,7 +198,7 @@ func TestProposalRejectWithoutRoot(t *testing.T) {
 func TestProposalRejectWithoutRootCancelRunsNothing(t *testing.T) {
 	b := approveBackend()
 	m, f := sudoProposalOpen(t, i18n.English, b, 0, nil)
-	send(m, "N", "f2", "n")
+	send(m, "x", "f2", "n")
 	if len(f.reqs) != 0 || m.set.busy || len(b.proposalRejects) != 0 {
 		t.Fatalf("requests %+v, busy %v", f.reqs, m.set.busy)
 	}
@@ -209,7 +209,7 @@ func TestSourceAddApproveWithoutRootFiles(t *testing.T) {
 	m, f := sudoProposalOpen(t, i18n.English, b, 0, map[string]string{
 		"source inspect":   inspectJSON(t, b.inspects[filesDir], false, nil),
 		"proposal approve": filesJSON})
-	send(m, "A")
+	send(m, "y")
 	says(t, m, "Approve proposal p-0005 and apply these changes to "+filesDir+"?", "demo/compose.yaml")
 	args := approveArgsOf("p-0005", "--expect-effect", effectExample)
 	showsCommand(t, m, args)
@@ -226,7 +226,7 @@ func TestSourceAddApproveWithoutRootCloneBindsAddressHostKeyAndEffect(t *testing
 	m, f := sudoProposalOpen(t, i18n.English, b, 1, map[string]string{
 		"source inspect": inspectJSON(t, b.inspects[cloneDir], true, nil), "repo probe": probeJSON,
 		"proposal approve": cloneJSON})
-	send(m, "A", "y")
+	send(m, "y", "y")
 	contains(t, m, proposalURL)
 	send(m, "f2", "y")
 	contains(t, m, "Trust this host key for", fingerprint)
@@ -245,7 +245,7 @@ func TestSourceAddApproveWithoutRootCancelRunsNothingMore(t *testing.T) {
 	b := approveBackend()
 	m, f := sudoProposalOpen(t, i18n.English, b, 0, map[string]string{
 		"source inspect": inspectJSON(t, b.inspects[filesDir], false, nil)})
-	send(m, "A", "n")
+	send(m, "y", "n")
 	wantCommands(t, m, f, inspectArgs(filesDir))
 	if m.set.busy || m.modal != nil {
 		t.Fatal("the flow was not ended")
@@ -257,7 +257,7 @@ func TestSourceAddApproveWithoutRootExplainsAChangedState(t *testing.T) {
 	b := approveBackend()
 	m, f := sudoProposalOpen(t, i18n.English, b, 0, map[string]string{
 		"source inspect": inspectJSON(t, b.inspects[filesDir], false, nil)})
-	send(m, "A")
+	send(m, "y")
 	f.stderr = "qhost: state-changed: the effect of the proposal changed since it was shown; nothing was applied\n"
 	f.runErr = exitCode(t, "1")
 	before := b.called("proposal")
@@ -276,7 +276,7 @@ func TestSourceAddApproveWithoutRootShowsOtherFailures(t *testing.T) {
 	b := approveBackend()
 	m, f := sudoProposalOpen(t, i18n.English, b, 0, map[string]string{
 		"source inspect": inspectJSON(t, b.inspects[filesDir], false, nil)})
-	send(m, "A")
+	send(m, "y")
 	f.stderr = "qhost: config-missing: the folder has no deploy key; nothing was applied\n"
 	f.runErr = exitCode(t, "1")
 	send(m, "y")
@@ -286,7 +286,7 @@ func TestSourceAddApproveWithoutRootShowsOtherFailures(t *testing.T) {
 func TestProposalKeysWithoutRootGermanText(t *testing.T) {
 	b := kindsBackend()
 	m, _ := sudoProposalOpen(t, i18n.German, b, kindWindowRow, nil)
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "sudo qhost proposal approve p-0012")
 }
 
@@ -313,14 +313,14 @@ func goldenSudoProposal(t *testing.T, prefix string, backend func() *fakeBackend
 
 func TestGoldenSudoProposalSettings(t *testing.T) {
 	goldenSudoProposal(t, "proposals.sudo.settings", kindsBackend, kindSettingsRow, nil,
-		func(_ *testing.T, m *Model, _ *fakeRoot) { send(m, "A") })
+		func(_ *testing.T, m *Model, _ *fakeRoot) { send(m, "y") })
 }
 
 func TestGoldenSudoProposalChannel(t *testing.T) {
 	goldenSudoProposal(t, "proposals.sudo.channel", channelBackend, channelHookRow, nil,
 		func(t *testing.T, m *Model, _ *fakeRoot) {
 			hidden := []string{hiddenA, hiddenB}
-			sendHidden(t, m, hidden, "A")
+			sendHidden(t, m, hidden, "y")
 			sendHidden(t, m, hidden, typed(hiddenA)...)
 			sendHidden(t, m, hidden, "down")
 			sendHidden(t, m, hidden, typed(hiddenB)...)
@@ -332,7 +332,7 @@ func TestGoldenSudoProposalChannel(t *testing.T) {
 func TestGoldenSudoProposalReject(t *testing.T) {
 	goldenSudoProposal(t, "proposals.sudo.reject", approveBackend, 0, nil,
 		func(_ *testing.T, m *Model, _ *fakeRoot) {
-			send(m, seq(keys("N"), typed("not this host"), keys("f2"))...)
+			send(m, seq(keys("x"), typed("not this host"), keys("f2"))...)
 		})
 }
 
@@ -342,7 +342,7 @@ func filesReplies(t *testing.T, b *fakeBackend) map[string]string {
 
 func TestGoldenSudoProposalFiles(t *testing.T) {
 	goldenSudoProposal(t, "proposals.sudo.files", approveBackend, 0, filesReplies,
-		func(_ *testing.T, m *Model, _ *fakeRoot) { send(m, "A") })
+		func(_ *testing.T, m *Model, _ *fakeRoot) { send(m, "y") })
 }
 
 func TestGoldenSudoProposalChanged(t *testing.T) {
@@ -351,7 +351,7 @@ func TestGoldenSudoProposalChanged(t *testing.T) {
 			return map[string]string{"source inspect": inspectJSON(t, b.inspects[filesDir], false, nil)}
 		},
 		func(t *testing.T, m *Model, f *fakeRoot) {
-			send(m, "A")
+			send(m, "y")
 			f.stderr = "qhost: state-changed: the effect of the proposal changed since it was shown; nothing was applied\n"
 			f.runErr = exitCode(t, "1")
 			send(m, "y")
@@ -369,7 +369,7 @@ func TestSourceAddApproveWithoutRootFilesWithAddressOffersOnlyTheRemote(t *testi
 	m, f := sudoProposalOpen(t, i18n.English, b, 0, map[string]string{
 		"source inspect": inspectJSON(t, b.inspects[filesDir], false, nil), "repo probe": probeJSON,
 		"source compare": compareJSON(t, cmp), "proposal approve": filesJSON})
-	send(m, "A")
+	send(m, "y")
 	screen := m.render()
 	if !strings.Contains(screen, "y with a remote") {
 		t.Fatalf("the remote is not offered:\n%s", screen)
@@ -398,6 +398,6 @@ func TestSourceAddApproveWithoutRootFilesWithoutAddressOffersBoth(t *testing.T) 
 	b := approveBackend()
 	m, _ := sudoProposalOpen(t, i18n.English, b, 0, map[string]string{
 		"source inspect": inspectJSON(t, b.inspects[filesDir], false, nil)})
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "y yes", "w with a remote")
 }

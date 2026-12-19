@@ -54,7 +54,7 @@ func TestGoldenControlHostProposalsUnsupported(t *testing.T) {
 }
 
 func TestGoldenControlProposeForms(t *testing.T) {
-	for name, key := range map[string]string{"updates": "u", "recipe": "p", "service": "x", "withdraw": "z"} {
+	for name, key := range map[string]string{"updates": "u", "recipe": "p", "service": "ctrl+r", "withdraw": "x"} {
 		goldenControl(t, "control.propose."+name, 30, demoProposeHosts, "enter", key)
 	}
 }

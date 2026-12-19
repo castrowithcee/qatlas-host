@@ -2,6 +2,8 @@ package tui
 
 import (
 	"context"
+	"crypto/sha256"
+	"fmt"
 	"slices"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -110,6 +112,50 @@ type fakeChanges struct {
 	mergeCommits []control.SourceCommitMergeArgs
 	follows      []control.SourceFollowRemoteArgs
 	merges       []control.SourceMergeRemoteArgs
+	// allChanges is what source.changes.all answers by engine; without an entry the groups come from changes.
+	allChanges map[string]control.SourceChangesAllResult
+}
+
+// SourceChangesAll groups the files of every folder of the engine by their stack, each group ready.
+func (f *fakeBackend) SourceChangesAll(ctx context.Context) (control.SourceChangesAllResult, error) {
+	engine := EngineOf(ctx)
+	if err := f.act("sourcechangesall", engine); err != nil {
+		return control.SourceChangesAllResult{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if res, ok := f.allChanges[engine]; ok {
+		return res, nil
+	}
+	var res control.SourceChangesAllResult
+	for _, src := range f.status.Engine.Sources {
+		if src.Engine != "" && engine != "" && src.Engine != engine {
+			continue
+		}
+		folder := control.SourceFolderChanges{ID: src.ID, Path: src.Path, Head: src.Head, Groups: []control.SourceChangeGroup{}}
+		for _, c := range f.changes[src.Path] {
+			stacks := []string{}
+			if c.Stack != "" {
+				stacks = append(stacks, c.Stack)
+			}
+			i := slices.IndexFunc(folder.Groups, func(g control.SourceChangeGroup) bool { return slices.Equal(g.Stacks, stacks) })
+			if i < 0 {
+				i = len(folder.Groups)
+				folder.Groups = append(folder.Groups, control.SourceChangeGroup{Stacks: stacks, Ready: true})
+			}
+			folder.Groups[i].Files = append(folder.Groups[i].Files, c)
+		}
+		for i := range folder.Groups {
+			folder.Groups[i].State = stateOfFiles(folder.Groups[i].Files)
+		}
+		res.Folders = append(res.Folders, folder)
+	}
+	return res, nil
+}
+
+// stateOfFiles is an invented state of a group: the same files have the same one.
+func stateOfFiles(files []control.SourceChange) string {
+	return fmt.Sprintf("%x", sha256.Sum256(fmt.Append(nil, files)))
 }
 
 func (f *fakeBackend) SourceDiff(_ context.Context, path, file string) (control.SourceDiffResult, error) {

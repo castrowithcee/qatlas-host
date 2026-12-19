@@ -1,6 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-   Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   demo-stack-app-1                                                                                                      
                                                                                                                         
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ o Log ] [ ctrl+r restart ] [ S stop ] [ esc Zurück ] [ s start ] [ a Stack-Details ] [ m Menü ] [ R Neu laden ]       
+[ l Log ] [ ctrl+r restart ] [ S stop ] [ esc Zurück ] [ s start ] [ a Stack-Details ] [ m Menü ] [ R Neu laden ]       
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                    ↑/↓ Scrollen

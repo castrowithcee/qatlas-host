@@ -15,12 +15,14 @@ func (m *Model) ownAreaFooter(common, nav []kittui.Hint) []kittui.Hint {
 	return m.securityFooter(common, nav)
 }
 
-// listAreaFooter is the key line of the Containers, Proposals and Software areas, each a list that opens a detail.
+// listAreaFooter is the key line of the Containers, Proposals, Changes and Software areas, each a list that opens a detail.
 func (m *Model) listAreaFooter(common, nav []kittui.Hint) []kittui.Hint {
 	back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 	switch {
 	case m.area == areaSoftware:
 		return m.softwareFooter(common, nav)
+	case m.area == areaChanges:
+		return m.changesPageFooter(common, nav)
 	case m.admShown():
 		return m.listFooter(m.adm.list, len(m.adm.rows), textKeyMultiPreview, append([]kittui.Hint{back}, append(m.multiHints(), common...)...), nav)
 	case m.area == areaContainers && m.ctv.open:

@@ -10,6 +10,7 @@ const (
 	onPlatform      = string(areaPlatform) + "/"
 	onStacks        = onDeploy + string(areaStacks)
 	onDetail        = string(areaDetail)
+	onChanges       = onDeploy + string(areaChanges)
 	onRuns          = onDeploy + string(areaRuns)
 	onContainers    = onDeploy + string(areaContainers)
 	onProposals     = onDeploy + string(areaProposals)
@@ -55,7 +56,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actStackStart:   {onStacks, onContainers},
 	actStackStop:    {onStacks, onContainers},
 	actStackRestart: {onStacks, onContainers},
-	actSetupDeploy:  {onStacks, onDetail, onRuns, onContainers, onProposals},
+	actSetupDeploy:  {onStacks, onChanges, onDetail, onRuns, onContainers, onProposals},
 	actCancelRun:    {onStacks, onDetail, onRuns},
 	actStackRemove:  {onStacks, onDetail},
 	actFiles:        {onStacks, onDetail},
@@ -66,8 +67,9 @@ var actionPages = map[kittui.ActionID][]string{
 	actMerge:        {onStacks},
 	actRekey:        {onStacks},
 	actSecure:       {onStacks},
-	actChanges:      {onStacks},
-	actCommit:       {onStacks},
+	actChanges:      {onStacks, onChanges},
+	actCommit:       {onStacks, onChanges},
+	actTickReady:    {onChanges},
 	actHistory:      {onStacks},
 	actShowCommit:   {onStacks},
 	actAbort:        {onStacks},
@@ -116,7 +118,7 @@ var actionPages = map[kittui.ActionID][]string{
 	// The proposals to a coupled host act in the view of a host in Control only.
 	actCtlUpdates: {onControl}, actCtlRecipe: {onControl}, actCtlService: {onControl}, actCtlWithdraw: {onControl}, actCtlShowKeys: {onControl},
 	// Groups of the hosts act on the list and the view of a host in Control.
-	actCtlGroup: {onControl}, actCtlGroupRename: {onControl}, actCtlRoute: {onControl},
+	actCtlGroup: {onControl}, actCtlRoute: {onControl},
 	// Pairing acts on Host > Control stations only.
 	actPair: {onStations}, actStationRekey: {onStations},
 	// The pages that choose an instance ask for it before a test as well.
@@ -154,7 +156,20 @@ var actionPages = map[kittui.ActionID][]string{
 	actVPNJoin: {onVPN}, actVPNAccept: {onVPN}, actVPNMemberRemove: {onVPN}, actVPNDevice: {onVPN}, actVPNTakeOver: {onVPN},
 	// Moving the hub away, importing a package and checking the DNS name of the hub act on Network > VPN only.
 	actVPNMove: {onVPN}, actVPNImport: {onVPN}, actVPNDNS: {onVPN},
+	// The keys of the log view and of the text view act on the pages that can show one, so that t is free for a test.
+	kittui.ActionLogFollow: logPages, kittui.ActionLogTimestamps: logPages, kittui.ActionLogFilter: logPages,
+	kittui.ActionTextNumbers: textPages, kittui.ActionTextReveal: textPages,
+	kittui.ActionLogNextMatch: viewPages, kittui.ActionLogPrevMatch: viewPages, kittui.ActionLogWrap: viewPages,
 }
+
+// logPages show a log view: the log of a container, a stack, a run or the service, and the progress of an update
+// or of the commit of several stacks.
+// textPages show a text view: a file of the file browser or the changes of a file.
+var (
+	logPages  = []string{onStacks, onChanges, onDetail, onRuns, onContainers}
+	textPages = []string{onStacks, onChanges, onDetail, onFolders, onBackupRegular}
+	viewPages = []string{onStacks, onChanges, onDetail, onRuns, onContainers, onFolders, onBackupRegular}
+)
 
 // withPages ties the actions of table to their pages.
 func withPages(table []kittui.Action) []kittui.Action {

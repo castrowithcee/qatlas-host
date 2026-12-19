@@ -1,6 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
- (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
    ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                                    
@@ -44,5 +44,5 @@
 │ 20261030T140100Z-0123abcd                                                    │
 │   10-30 14:01  12.0 MiB                                                      │
 │ 20261023T031000Z-4567cdef                                                    │
-[ o log ] [ u update ] [ B back to before update ] [ s clear settings ]         
+[ l log ] [ u update ] [ B back to before update ] [ s clear settings ]         
 [ G check registries ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]         

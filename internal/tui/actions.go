@@ -139,8 +139,8 @@ type previewMsg struct {
 	err   error
 }
 
-// busy reports whether a sequence of calls runs.
-func (m *Model) busy() bool { return m.run != nil }
+// busy reports whether a sequence of calls or a commit of chosen changes runs.
+func (m *Model) busy() bool { return m.run != nil || m.chg.ro.running }
 
 // targets are the stacks an action applies to: the ticked ones in list order, or the one under the cursor.
 func (m *Model) targets() (names, engines []string) {
@@ -248,9 +248,9 @@ func (m *Model) confirmDialog(p plan, answers []kittui.Answer) (*kittui.Dialog, 
 	if answers == nil {
 		answers = []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}}
 	}
-	return newDialog(kittui.DialogSpec{Title: info.word, Question: t.Lookup(info.ask, m.subject(p)),
+	return m.newDialog(kittui.DialogSpec{Title: info.word, Question: t.Lookup(info.ask, m.subject(p)),
 		Consequence: m.planConsequence(p), Details: dialogLines(details), Answers: answers, Default: actNo,
-		Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), t)
+		Keys: kittui.DialogKeys{Enter: actEnter}})
 }
 
 // targetDetails lists the stacks of an action that has several, up to maxListedTargets.
@@ -585,9 +585,9 @@ func (m *Model) finish() tea.Cmd {
 		answers = append(answers, kittui.Answer{Action: actShowLog, Label: textAnswerLog})
 	}
 	answers = m.offerChanges(md, answers)
-	dialog, err := newDialog(kittui.DialogSpec{Title: kindTexts[r.plan.kind].word, Question: md.title,
+	dialog, err := m.newDialog(kittui.DialogSpec{Title: kindTexts[r.plan.kind].word, Question: md.title,
 		Consequence: m.text.Lookup(textSummaryNote), Answers: answers, Default: actNo,
-		Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), m.text)
+		Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return m.reloadNow()

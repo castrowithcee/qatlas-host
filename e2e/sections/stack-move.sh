@@ -82,14 +82,15 @@ sm_diagnose() {
 	log "scenario: journal of the deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 60 --no-pager -o cat 2>&1)"
 }
 
-# sm_second_host starts the second host with an engine of its own and qhost from the installer, and sets $host to it.
+# sm_second_host starts the second host with an engine of its own and qhost from the installer, and sets $host to it; $@
+# are further options of docker run.
 sm_second_host() {
 	host=$prefix-move
 	docker volume create --label "$label" "$host-docker" >/dev/null
 	docker volume create --label "$label" "$host-containerd" >/dev/null
 	docker run -d --name "$host" --label "$label" --hostname qhost-e2e-move --network "$net" \
 		--privileged --cgroupns=private --tmpfs /run --tmpfs /run/lock $(host_limits) \
-		-v "$host-docker:/var/lib/docker" -v "$host-containerd:/var/lib/containerd" "$(host_image)" >/dev/null ||
+		-v "$host-docker:/var/lib/docker" -v "$host-containerd:/var/lib/containerd" "$@" "$(host_image)" >/dev/null ||
 		fail 'cannot start the second host'
 	wait_for 'the second host to boot' 90 host_booted
 	docker cp "$work/ctx/certs/ca.crt" "$host:$ca_dir/$prefix-ca.crt"

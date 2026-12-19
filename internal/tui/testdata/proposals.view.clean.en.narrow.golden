@@ -1,6 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
   storage cleanup                                                         p-0040
                                                                                 
@@ -20,5 +20,5 @@
     (action log, service log, release note cache) are deleted for good, as each 
     store would delete them itself at its next write. Entries inside their      
     retention are kept. A deleted entry cannot be restored. Backups, run        
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                       ↑/↓ scroll  18/19

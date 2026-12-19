@@ -1,6 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Runs Containers Proposals | Credentials +4›    
+ (Stacks)Changes Runs Containers Proposals +5›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
   demo-stack                                            
@@ -60,5 +60,5 @@
 │   compose pull failed: registry unreachable          │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Functions ──────────────────────────────────────────╮
-[ o log ] [ u update ] [ B back to before update ]      
+[ l log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

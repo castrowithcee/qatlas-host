@@ -4,7 +4,7 @@ keywords: [Umzug, Umzugsprüfung, Export, Import, anderer Host, Sperren, Warnung
 ---
 # Umzugsprüfung eines Stacks
 
-{movecheck} zeigt, was der Umzug des Stacks auf einen anderen Host mitnehmen würde und was ihn aufhält. Das liest nur: Nichts wird geändert, kopiert oder gestartet. Das Blatt öffnet sich sofort und füllt sich, sobald die Prüfung fertig ist. Mit den Pfeiltasten blätterst du, und {no} oder {enter} schließt es.
+{movecheck} zeigt, was der Umzug des Stacks auf einen anderen Host mitnehmen würde und was ihn aufhält. Das liest nur: Nichts wird geändert, kopiert oder gestartet. Bei einem Stack einer rootless Engine nennt das Blatt zuerst die Engine: Dieser Stack geht nur in eine rootless Engine des anderen Hosts. Das Blatt öffnet sich sofort und füllt sich, sobald die Prüfung fertig ist. Mit den Pfeiltasten blätterst du, und {no} oder {enter} schließt es.
 
 Das Blatt beginnt mit dem Urteil:
 

@@ -1,6 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Runs(Containers)Proposals | Credentials Maintenance window +3›         
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
                                                                                 
 ╭─ Health check ───────────────────────────────────────────────────────────────╮
@@ -20,5 +20,5 @@
 │ 9000/tcp                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
-[ o log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ]                
+[ l log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ]                
 [ a stack detail ] [ W period ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]

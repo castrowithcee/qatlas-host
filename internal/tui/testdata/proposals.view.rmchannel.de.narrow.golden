@@ -1,6 +1,6 @@
 ◆ qhost                                                     v1.2.3  [esc] Zurück
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
 ────────────────────────────────────────────────────────────────────────────────
   Kanal entfernen                                                         p-0050
                                                                                 
@@ -20,5 +20,5 @@
     sich nicht zurückholen. Er sendete an: die im Zugangsspeicher abgelegte     
     Adresse, die hier nicht angezeigt wird. Ein Mensch kann den Kanal wieder    
     anlegen.                                                                    
-[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/19

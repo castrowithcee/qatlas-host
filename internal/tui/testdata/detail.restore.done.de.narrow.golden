@@ -1,6 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
- (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+ (Stacks)Änderungen Läufe Container Vorschläge +5›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
   demo-stack                                            
@@ -20,5 +20,5 @@
 ╭─ Changelog ──────────────────────────────────────────╮
 Backup 20261023T031000Z-4567cdef für den Stack demo-    
 stack eingespielt.                                      
-[ o Log ] [ u update ] [ B zurück auf Stand davor ]     
+[ l Log ] [ u update ] [ B zurück auf Stand davor ]     
 [ s Einstellungen entfernen ] [ ? Hilfe ] [ k Aktionen ]

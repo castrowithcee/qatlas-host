@@ -1,6 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
-  Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
   stack backup                                                            p-0030
                                                                                 
@@ -20,5 +20,5 @@
     Nothing is changed in its files.                                            
     The stack has 2 backups now. Afterwards the backups beyond its retention    
     limits are deleted for good, oldest first.                                  
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                              ↑/↓ scroll

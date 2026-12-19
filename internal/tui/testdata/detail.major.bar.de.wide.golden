@@ -1,6 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                                                                            
@@ -36,5 +36,5 @@
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-[ o Log ] [ u update ] [ N Auf neueste aktualisieren ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ]       
+[ l Log ] [ u update ] [ N Auf neueste aktualisieren ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ]       
 [ G Registries prüfen ] [ e Update-Regeln ] [ b Backup ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]       

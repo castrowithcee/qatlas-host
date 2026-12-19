@@ -28,7 +28,7 @@ func securityOpen(tab, local string, keys ...string) func(*testing.T, *Model) {
 // securityDialogCases are the forms and questions of the assessment and the firewall.
 func securityDialogCases() []screenCase {
 	return []screenCase{
-		{id: "title:title.asaccept", window: true, open: securityOpen("assess", asRootJSON, "a")},
+		{id: "title:title.asaccept", window: true, open: securityOpen("assess", asRootJSON, "y")},
 		{id: "title:title.asreason", window: true, open: securityOpen("assess", asLocalJSON, "down", "down", "down", "F")},
 		{id: "title:title.fwopen", window: true, open: securityOpen("firewall", fwReasonJSON, "n")},
 		{id: "title:title.fwclose", window: true, open: securityOpen("firewall", fwReasonJSON, "d")},

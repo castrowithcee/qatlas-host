@@ -19,6 +19,8 @@ func (m *Model) pageButtons() []kittui.Hint {
 		return nil
 	case m.area == areaControl:
 		return m.controlHints()
+	case m.area == areaChanges:
+		return m.changesPageHints()
 	}
 	return m.areaButtons()
 }

@@ -1,6 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks(Läufe)Container Vorschläge | Zugangsdaten +4›  
+  Stacks Änderungen(Läufe)Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
   Nur Läufe von demo-stack. f zeigt alle Stacks.        
   STACK       START        ERGEBNIS        AUSLÖSER     
@@ -10,5 +10,5 @@
                                                         
                                                         
                                                         
-[ B zurück auf Stand davor ] [ v Dienstlog ]            
+[ B zurück auf Stand davor ] [ l Dienstlog ]            
 [ enter Log ] [ ? Hilfe ] [ k Aktionen ]                

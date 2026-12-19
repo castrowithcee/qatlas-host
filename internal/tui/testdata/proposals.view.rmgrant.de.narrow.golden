@@ -1,6 +1,6 @@
 ◆ qhost                                                     v1.2.3  [esc] Zurück
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
 ────────────────────────────────────────────────────────────────────────────────
   Freigabe entfernen                                                      p-0051
                                                                                 
@@ -20,5 +20,5 @@
     wieder sudo, in der Terminal-Oberfläche, auf der Kommandozeile und über MCP.
     Das gilt auch für jeden Agenten unter diesem Konto.                         
                                                                                 
-[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                            ↑/↓ Scrollen

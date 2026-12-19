@@ -46,11 +46,11 @@ func stateCases() []screenCase {
 		{id: "detail", backend: detailGrantBackend, open: pressKeys("down", "enter")},
 		{id: "detail/pick", backend: detailGrantBackend, open: func(_ *testing.T, m *Model) {
 			m.euid = func() int { return 1000 }
-			send(m, "enter", "x")
+			send(m, "enter", "g")
 		}},
-		{id: "detail/clog", backend: clogBackend, open: pressKeys("down", "enter", "o")},
-		{id: "deployment/containers/clog", backend: clogBackend, open: pressKeys("go:containers", "o")},
-		{id: "deployment/runs/clog", backend: svcBackend, open: pressKeys("go:runs", "v")},
+		{id: "detail/clog", backend: clogBackend, open: pressKeys("down", "enter", "l")},
+		{id: "deployment/containers/clog", backend: clogBackend, open: pressKeys("go:containers", "l")},
+		{id: "deployment/runs/clog", backend: svcBackend, open: pressKeys("go:runs", "l")},
 		{id: "deployment/runs/log", backend: svcBackend, open: pressKeys("go:runs", "enter")},
 		{id: "deployment/stacks/key", backend: func() *fakeBackend { return keyBackend() }, open: pressKeys(toKey...)},
 		{id: "deployment/stacks/changes", backend: changesBackend, open: pressKeys("up", "N")},

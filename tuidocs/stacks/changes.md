@@ -1,10 +1,10 @@
 ---
-title: Uncommitted changes
+title: Changes of a folder
 order: 10
 keywords: [changes, diff, uncommitted, commit, discard, modified, new, deleted]
-screens: [deployment/stacks/changes, title:title.diff, title:title.localchanges]
+screens: [deployment/stacks/changes, title:title.diff]
 ---
-# Uncommitted changes
+# Changes of a folder
 
 The view lists the files of a stack folder that differ from its last commit, each marked modified, new, deleted or, in an open conflict, ! conflict, with its stack, empty for a file outside the stacks.
 
@@ -25,6 +25,6 @@ In the diff:
 
 A list that is cut cannot be committed here.
 
-The view opens from a folder row, from a stack row of the folder and from the file browser of the folder with {changes}, and on a stack row with the files of that stack marked. {commit} there opens the view and asks the commit of all files. A deploy, an update, a change of settings or a proposal that the service refuses for uncommitted changes ends with the answer "show changes", which opens the view; {changes} does the same in the result of an update.
+The view opens with {changes} from a folder row, from the file browser of the folder and from a row of Deployment > Changes, where {back} leads back to. {commit} on a folder row or in the file browser opens it and asks the commit of all files. To commit single stacks, use Deployment > Changes, see "Commit stack by stack".
 
 Details: `qhost help sources`, `man qhost-source-changes`.

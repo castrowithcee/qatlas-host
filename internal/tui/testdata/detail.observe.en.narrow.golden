@@ -1,6 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:00  v1.2.3  [esc] back
   ‹+4 Monitoring Software Network[Deployment]Platform   
- (Stacks)Runs Containers Proposals | Credentials +4›    
+ (Stacks)Changes Runs Containers Proposals +5›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
   mail-relay                                            
@@ -43,5 +43,5 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ No backups.                                          │
-[ o log ] [ s clear settings ] [ G check registries ]   
+[ l log ] [ s clear settings ] [ G check registries ]   
 [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

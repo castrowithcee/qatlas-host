@@ -128,13 +128,13 @@ func hostSettingDialogCases() []screenCase {
 		})},
 		{id: "title:title.freerun", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			toFreeProposal(t, m, demoFreeProposals(t, true))
-			send(m, "A")
+			send(m, "y")
 		})},
 		{id: "title:title.freeresult", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			f := &fakeRoot{report: freeReport, runErr: exitError(t, 1)}
 			m.root = f.hook()
 			toFreeProposal(t, m, demoFreeProposals(t, true))
-			send(m, "A", "y")
+			send(m, "y", "y")
 		})},
 	}
 }

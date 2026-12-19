@@ -648,7 +648,7 @@ scenario_tui() {
 	tui_wait 'own stack demo-stack' 15
 	tui_send Home
 	tui_walk_down "$ctname" tui_ct_cursor_on "$ctname"
-	tui_send o
+	tui_send l
 	tui_wait 'demo tick' 10
 	# The log opens following at its end, so an older container shows its start line, the only one with the
 	# secret, only after Home. Home reaches it while it lies within the 500 lines read first (a container up to
@@ -680,7 +680,7 @@ scenario_tui() {
 	tui_send Home
 	tui_cursor_to demo-stack
 	tui_send Enter
-	tui_send o
+	tui_send l
 	tui_wait 'demo tick' 10
 	tui_send Home
 	tui_wait 'demo started' 10
@@ -778,7 +778,11 @@ scenario_tui() {
 	sleep 0.5
 	tui_has 'previous area' && fail "Tab does not lead from the tab line to the sub-tab line: $(tui_screen)"
 	tui_send Right
+	tui_wait changes 10 tui_page_shown
+	tui_send Right
 	tui_wait 'STARTED' 10
+	tui_send Left
+	tui_wait changes 10 tui_page_shown
 	tui_send Left
 	tui_wait 'CURRENT' 10
 	tui_send Tab
@@ -792,7 +796,9 @@ scenario_tui() {
 	tui_wait 'CURRENT' 10
 	tui_send Home
 	tui_send Up
-	# The sub-tab line has the focus: Right shows the next page, and the list shows no cursor row.
+	# The sub-tab line has the focus: Right shows the next page, the second one is Runs, and the list shows no cursor row.
+	tui_send Right
+	tui_wait changes 10 tui_page_shown
 	tui_send Right
 	tui_wait 'STARTED' 10
 	tui_has 'previous area' && fail "Up from the first row went past the sub-tab line: $(tui_screen)"

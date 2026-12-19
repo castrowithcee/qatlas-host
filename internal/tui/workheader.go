@@ -42,8 +42,9 @@ type workItem struct {
 	label string
 	start time.Time
 	// ref is the stack of a host work, one entry per stack whatever it does; run is the run it names, if any.
-	ref    stackRef
-	run    string
+	ref stackRef
+	run string
+	// update marks a work with a progress view: an update, or a commit of chosen changes.
 	update bool
 }
 
@@ -85,9 +86,12 @@ func (m *Model) workItems() []workItem {
 	if r := m.run; r != nil && m.deployShown() {
 		items = append(items, workItem{label: m.runLabel(r, true), start: r.started, update: r.plan.kind == kindUpdate && !r.container})
 	}
+	if r := &m.chg.ro; r.running && m.deployShown() {
+		items = append(items, workItem{label: m.rolloutLabel(), start: r.started, update: true})
+	}
 	if w := m.set.work; w.on {
 		items = append(items, workItem{label: m.workLabel(w), start: w.start})
-	} else if m.set.busy || m.sys.busy {
+	} else if m.set.busy || m.sys.busy && !m.chg.ro.running {
 		items = append(items, workItem{label: m.text.Lookup(textWorkGeneric)})
 	}
 	return append(items, m.hostItems()...)
@@ -144,6 +148,9 @@ func upperFirst(s string) string {
 // ownStack reports whether the stack belongs to the sequence of the interface under way. A read that answers after
 // the sequence moved on still shows the run of a stack it worked on, so every stack of the plan counts.
 func (m *Model) ownStack(engine, name string) bool {
+	if m.chg.ro.owns(engine, name) {
+		return true
+	}
 	r := m.run
 	if r == nil || r.container {
 		return false
@@ -295,8 +302,8 @@ func (m *Model) workKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	return m.openWorkList(), true
 }
 
-// openWorkList shows every work under way with its running time and the ends still shown; an update of the
-// interface offers its progress view.
+// openWorkList shows every work under way with its running time and the ends still shown; an update and a
+// commit of the interface offer their progress view.
 func (m *Model) openWorkList() tea.Cmd {
 	t := m.text
 	items := m.workItems()
@@ -317,8 +324,8 @@ func (m *Model) openWorkList() tea.Cmd {
 	if update {
 		answers = append(answers, kittui.Answer{Action: actShowLog, Label: textAnswerProgress})
 	}
-	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleWork, Question: t.Lookup(textWorkCount, len(items)),
-		Notice: true, Details: lines, Answers: answers, Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), t)
+	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleWork, Question: t.Lookup(textWorkCount, len(items)),
+		Notice: true, Details: lines, Answers: answers, Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 		return nil
@@ -330,8 +337,13 @@ func (m *Model) openWorkList() tea.Cmd {
 
 var endStyles = map[kittui.StatusKind]kittui.TextStyle{kittui.StatusWarn: kittui.StyleWarn, kittui.StatusFail: kittui.StyleFail, "": kittui.StyleHint}
 
-// showProgress opens the progress view of the update under way in Stacks.
+// showProgress opens the progress view of the update under way in Stacks, or of the commit under way in Changes.
 func (m *Model) showProgress() tea.Cmd {
+	if m.chg.ro.running {
+		cmd := m.showTab(areaDeployment, kittui.TabID(areaChanges), false)
+		m.chg.ro.open = true
+		return cmd
+	}
 	cmd := m.enter(areaStacks)
 	m.sf.progress.open = true
 	return cmd

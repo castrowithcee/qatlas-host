@@ -1,6 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-   Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   legacy-blog-db-1                                                                                                      
                                                                                                                         
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ o Log ] [ s start ] [ n übernehmen ] [ esc Zurück ] [ S stop ] [ ctrl+r restart ] [ m Menü ] [ R Neu laden ]          
+[ l Log ] [ s start ] [ n übernehmen ] [ esc Zurück ] [ S stop ] [ ctrl+r restart ] [ m Menü ] [ R Neu laden ]          
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                    ↑/↓ Scrollen

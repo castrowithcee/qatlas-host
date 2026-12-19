@@ -129,7 +129,7 @@ func TestEscClosesAChoiceBeforeItLeavesTheDetail(t *testing.T) {
 		}
 		send(m, "down")
 	}
-	send(m, "a", "l")
+	send(m, "a", "o")
 	if m.pick == nil {
 		t.Fatal("no choice of a backup")
 	}

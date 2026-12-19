@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+ (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 │     - faster start                                                                                                   │
@@ -46,5 +46,5 @@
 │   Processes  peak 30, usually at most 22, limit 100, 30% used                                                        │
 │                                                                                                                      │
 │ demo-stack-db-1                                                                                                      │
-[ o log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ W period ]             
+[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ W period ]             
 [ e update rules ] [ b backup ] [ p compose ] [ n set secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]         

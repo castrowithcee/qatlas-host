@@ -37,4 +37,4 @@
 │ Anyone on the internet can try passwords against your SSH login day and night. Keys cannot be guessed that way.      │
 │ Fix: qhost runs the host change ssh.harden with sudo, after you confirm. You can undo it in Host > Changes.          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ F fix it ] [ a accept ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                         ↑/↓ choose
+[ F fix it ] [ y accept ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                         ↑/↓ choose

@@ -316,7 +316,7 @@ func (m *Model) fsAskFile(question, consequence string, run fsFileRun, lead []ki
 	if run.danger {
 		spec.Danger = actYes
 	}
-	dialog, err := newDialog(spec, m.pageKeys(), m.text)
+	dialog, err := m.newDialog(spec)
 	if err != nil {
 		run.wipe()
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
@@ -330,8 +330,8 @@ func (m *Model) fsFileNotice(title string, lines []kittui.DialogLine) {
 	if len(lines) == 0 {
 		lines = []kittui.DialogLine{{Text: m.text.Lookup(textFsNothing)}}
 	}
-	dialog, err := newDialog(kittui.DialogSpec{Title: m.fsTitle(), Question: title, Notice: true, Details: lines,
-		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: fsScrollKeys()}, m.pageKeys(), m.text)
+	dialog, err := m.newDialog(kittui.DialogSpec{Title: m.fsTitle(), Question: title, Notice: true, Details: lines,
+		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo, Keys: fsScrollKeys()})
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return

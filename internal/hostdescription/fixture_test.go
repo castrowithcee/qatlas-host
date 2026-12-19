@@ -1,6 +1,7 @@
 package hostdescription
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
@@ -8,6 +9,7 @@ import (
 	"net/netip"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -19,6 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 	"github.com/castrowithcee/qatlas-host/internal/runtimedb"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 var now = time.Date(2030, 1, 31, 12, 0, 0, 0, time.UTC)
@@ -75,6 +78,8 @@ func newFixture(t *testing.T, osRelease string) *fixture {
 	t.Helper()
 	f := &fixture{t: t, root: t.TempDir(), out: map[string]string{}}
 	staging, scratch := t.TempDir(), t.TempDir()
+	// A read that ran out of time goes on in its goroutine; it must end before the temporary folders are removed.
+	t.Cleanup(func() { testwait.Until(t, 30*time.Second, "the reads left behind", func() bool { return !readsRun() }) })
 	first := f.secret()
 	f.write("etc/os-release", osRelease)
 	f.write("etc/machine-id", f.machineID()+"\n")
@@ -121,6 +126,18 @@ func newFixture(t *testing.T, osRelease string) *fixture {
 		t.Fatal("the first secret is what a failing program prints")
 	}
 	return f
+}
+
+// readsRun reports whether a goroutine that value started still runs.
+func readsRun() bool {
+	buf := make([]byte, 1<<20)
+	for {
+		n := runtime.Stack(buf, true)
+		if n < len(buf) {
+			return bytes.Contains(buf[:n], []byte("hostdescription.value["))
+		}
+		buf = make([]byte, 2*len(buf))
+	}
 }
 
 // programs are the answers of the programs every distribution has.

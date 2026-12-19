@@ -28,7 +28,7 @@ func newMoveCheckCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"empty. The first lines say whether the stack can be exported and whether it can be imported into a source that\n" +
 			"exists. It changes nothing: no file is written, no container is touched, nothing is fetched. No value of .env,\n" +
 			"secrets.env or of a command is shown. Blocks: root-stack (only for the import into an existing source),\n" +
-			"recipe-stack, engine-not-system, uncommitted-changes, run-active, outside-bind-mount (as 'service: path': an\n" +
+			"recipe-stack, uncommitted-changes, run-active, outside-bind-mount (as 'service: path': an\n" +
 			"absolute path, a path that leaves the folder with .., ~ or a link that leads out, except the system paths\n" +
 			"named under warnings, and a named volume whose data lies outside or on a network drive such as nfs or cifs), outside-file (env_file,\n" +
 			"label_file, configs, secrets, build context or Dockerfile outside the folder) and stack-unreadable. A part\n" +

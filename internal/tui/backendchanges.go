@@ -8,9 +8,12 @@ import (
 )
 
 // ChangesBackend is what the view of the uncommitted changes of a stack folder needs of a Backend beyond
-// SourceChanges. All but SourceDiff need root, so the interface calls them only as root and after a question; without root
-// it runs the public commands through sudo instead. SourceDiff only reads. Every Backend of the interface has it.
+// SourceChanges. All but SourceChangesAll and SourceDiff, which only read, need root, so the interface calls them only
+// as root and after a question; without root it runs the public commands through sudo instead. Every Backend of the
+// interface has it.
 type ChangesBackend interface {
+	// SourceChangesAll lists the changes of every stack folder of one deploy service, grouped by stack.
+	SourceChangesAll(ctx context.Context) (control.SourceChangesAllResult, error)
 	SourceDiff(ctx context.Context, path, file string) (control.SourceDiffResult, error)
 	SourceDiscard(ctx context.Context, path string, files []string) (control.SourceDiscardResult, error)
 	SourceCommit(ctx context.Context, args control.SourceCommitArgs) (control.SourceCommitResult, error)
@@ -25,6 +28,11 @@ type ChangesBackend interface {
 }
 
 var _ ChangesBackend = (*ChannelBackend)(nil)
+
+func (b *ChannelBackend) SourceChangesAll(ctx context.Context) (res control.SourceChangesAllResult, err error) {
+	err = b.call(ctx, control.SourceChangesAllCommand, nil, &res)
+	return res, err
+}
 
 func (b *ChannelBackend) SourceDiff(ctx context.Context, path, file string) (res control.SourceDiffResult, err error) {
 	err = b.call(ctx, control.SourceDiffCommand, control.SourceDiffArgs{Path: path, File: file}, &res)

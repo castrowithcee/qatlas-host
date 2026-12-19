@@ -76,7 +76,7 @@ func groupDialogCases() []screenCase {
 			send(m, seq(keys("n"), typed("camp"), keys("f2", "y"))...)
 		})},
 		{id: "title:title.stationpair", window: true, open: station(func(_ *testing.T, m *Model) { send(m, "p") })},
-		{id: "title:title.hostproppassword", window: true, open: proposal(propCreate, "A")},
+		{id: "title:title.hostproppassword", window: true, open: proposal(propCreate, "y")},
 		{id: "title:title.hostproposal", window: true, open: proposal(propDocker, "enter")},
 	}
 }

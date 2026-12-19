@@ -109,9 +109,9 @@ func watchDialogCases() []screenCase {
 // as root: the service answers from its fake.
 func proposalDialogCases() []screenCase {
 	return []screenCase{
-		{id: "title:title.propapprove", window: true, backend: approveBackend, open: dialogAsRoot("go:proposals", "enter", "A")},
-		{id: "title:title.propreject", window: true, backend: approveBackend, open: dialogAsRoot("go:proposals", "enter", "N")},
+		{id: "title:title.propapprove", window: true, backend: approveBackend, open: dialogAsRoot("go:proposals", "enter", "y")},
+		{id: "title:title.propreject", window: true, backend: approveBackend, open: dialogAsRoot("go:proposals", "enter", "x")},
 		{id: "title:title.propsecrets", window: true, backend: channelBackend,
-			open: dialogAsRoot(seq(keys("go:proposals"), slices.Repeat(keys("down"), channelHookRow), keys("enter", "A"))...)},
+			open: dialogAsRoot(seq(keys("go:proposals"), slices.Repeat(keys("down"), channelHookRow), keys("enter", "y"))...)},
 	}
 }

@@ -74,10 +74,6 @@ func (x *stackImport) handleCheck(ctx context.Context, raw json.RawMessage) (any
 	}
 	c := &importCheck{stackImport: x, res: control.StackImportCheckResult{Stack: a.Stack, Architecture: "linux/" + runtime.GOARCH,
 		Conflicts: []control.StackMoveIssue{}, Images: []control.StackImportImage{}}}
-	if rootlessEngine(x.moves.engine) {
-		c.conflict(control.StackImportNotSystem, "this deploy service runs a rootless engine, and only the system engine imports stacks", "Import the stack with the deploy service of the system engine.")
-		return c.res, nil
-	}
 	c.names(a)
 	place := c.folder
 	if a.Into != "" {

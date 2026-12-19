@@ -3,31 +3,24 @@ package cli
 import (
 	"context"
 	"fmt"
-	"path/filepath"
-	"slices"
 
-	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/selinux"
 )
 
-// importSource is the folder of the source of the system engine that ref names by its id or its folder.
-func importSource(ctx context.Context, ref string) (string, error) {
-	var list control.SourceListResult
-	if err := stackCall(ctx, client.CallTimeout, control.SourceListCommand, nil, &list); err != nil {
-		return "", err
-	}
-	i := slices.IndexFunc(list.Sources, func(s control.SourceStatus) bool { return s.ID == ref || s.Path == filepath.Clean(ref) })
-	if i < 0 {
-		return "", usageFailure(fmt.Sprintf("%q is neither the id nor the folder of a source of the system engine, and only those take an import", ref),
-			"List the sources with 'qhost source list', or import the stack as a source of its own without --into.")
-	}
-	return list.Sources[i].Path, nil
-}
-
-// resolveInto replaces the source of --into by its folder.
+// resolveInto checks the options that name where the stack goes and replaces the source of --into by its folder.
 func (f *stackImportFlags) resolveInto(ctx context.Context) (err error) {
+	rootless := f.engine != "" && f.engine != control.EngineSystem
+	if rootless && f.enable {
+		return usageFailure("--enable-deploy sets up the deploy service of the system engine only, so it does not go with --engine "+f.engine,
+			"Set up the deploy service of the rootless engine with 'sudo qhost deploy-service setup --rootless <user>', then leave the option out.")
+	}
+	if rootless {
+		if _, err := folders.namedEngine(f.engine); err != nil {
+			return err
+		}
+	}
 	if f.into == "" {
 		return nil
 	}
@@ -35,7 +28,7 @@ func (f *stackImportFlags) resolveInto(ctx context.Context) (err error) {
 		return usageFailure("--into names a source that exists, so neither --folder nor --enable-deploy goes with it",
 			"Leave out --into for a source of its own, or the other option.")
 	}
-	f.into, err = importSource(ctx, f.into)
+	f.into, f.engine, err = importSource(ctx, f.into, f.engine)
 	return err
 }
 

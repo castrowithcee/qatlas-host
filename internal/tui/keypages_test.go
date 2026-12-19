@@ -50,10 +50,10 @@ func TestKeysActOnlyThroughTheirPage(t *testing.T) {
 }
 
 // Only the actions that act on every screen have no page: the moves, the answers of a question, the help keys, the
-// standard actions and the actions of the views of the kit.
+// standard actions and the actions of the doctor view of the kit.
 func TestEveryOwnActionHasItsPages(t *testing.T) {
 	kit := map[kittui.ActionID]bool{}
-	for _, list := range [][]kittui.Action{kittui.StandardActions(), kittui.LogViewActions(), kittui.TextViewActions(), kitview.Actions()} {
+	for _, list := range [][]kittui.Action{kittui.StandardActions(), kitview.Actions()} {
 		for _, a := range list {
 			kit[a.ID] = true
 		}

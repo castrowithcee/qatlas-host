@@ -4,30 +4,31 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 // The texts of exporting a stack from its detail.
 const (
-	textKeyStackExport        kittui.TextID = "key.stackexport"
-	textTitleStackExport      kittui.TextID = "title.stackexport"
-	textTitleStackExportKey   kittui.TextID = "title.stackexportkey"
-	textLeadStackExport       kittui.TextID = "stackexport.lead"
-	textLeadStackExportKey    kittui.TextID = "stackexport.leadkey"
-	textFieldExportFile       kittui.TextID = "stackexport.fieldfile"
-	textHintExportFile        kittui.TextID = "stackexport.hintfile"
-	textFieldExportHow        kittui.TextID = "stackexport.fieldhow"
-	textHintExportHow         kittui.TextID = "stackexport.hinthow"
-	textExportChoiceStop      kittui.TextID = "stackexport.choicestop"
-	textExportChoiceKeep      kittui.TextID = "stackexport.choicekeep"
-	textFieldExportPassphrase kittui.TextID = "stackexport.fieldpass"
-	textProblemExportConfirm  kittui.TextID = "stackexport.problemconfirm"
-	textExportSystemOnly      kittui.TextID = "stackexport.systemonly"
-	textExportNoCheck         kittui.TextID = "stackexport.nocheck"
-	textExportBlocked         kittui.TextID = "stackexport.blocked"
-	textExportUnclear         kittui.TextID = "stackexport.unclear"
-	textExportSeeCheck        kittui.TextID = "stackexport.seecheck"
-	textAskStackExport        kittui.TextID = "stackexport.ask"
-	textAskStackExportStop    kittui.TextID = "stackexport.askstop"
-	textAskStackExportKeep    kittui.TextID = "stackexport.askkeep"
-	textWhatStackExport       kittui.TextID = "stackexport.what"
-	textDoneStackExportStop   kittui.TextID = "stackexport.donestop"
-	textDoneStackExportKeep   kittui.TextID = "stackexport.donekeep"
+	textKeyStackExport         kittui.TextID = "key.stackexport"
+	textTitleStackExport       kittui.TextID = "title.stackexport"
+	textTitleStackExportKey    kittui.TextID = "title.stackexportkey"
+	textLeadStackExport        kittui.TextID = "stackexport.lead"
+	textLeadStackExportKey     kittui.TextID = "stackexport.leadkey"
+	textFieldExportFile        kittui.TextID = "stackexport.fieldfile"
+	textHintExportFile         kittui.TextID = "stackexport.hintfile"
+	textFieldExportHow         kittui.TextID = "stackexport.fieldhow"
+	textHintExportHow          kittui.TextID = "stackexport.hinthow"
+	textExportChoiceStop       kittui.TextID = "stackexport.choicestop"
+	textExportChoiceKeep       kittui.TextID = "stackexport.choicekeep"
+	textFieldExportPassphrase  kittui.TextID = "stackexport.fieldpass"
+	textProblemExportConfirm   kittui.TextID = "stackexport.problemconfirm"
+	textExportNoService        kittui.TextID = "stackexport.noservice"
+	textExportNoCheck          kittui.TextID = "stackexport.nocheck"
+	textExportBlocked          kittui.TextID = "stackexport.blocked"
+	textExportUnclear          kittui.TextID = "stackexport.unclear"
+	textExportSeeCheck         kittui.TextID = "stackexport.seecheck"
+	textAskStackExport         kittui.TextID = "stackexport.ask"
+	textAskStackExportStop     kittui.TextID = "stackexport.askstop"
+	textAskStackExportKeep     kittui.TextID = "stackexport.askkeep"
+	textAskStackExportRootless kittui.TextID = "stackexport.askrootless"
+	textWhatStackExport        kittui.TextID = "stackexport.what"
+	textDoneStackExportStop    kittui.TextID = "stackexport.donestop"
+	textDoneStackExportKeep    kittui.TextID = "stackexport.donekeep"
 )
 
 var stackExportTexts = map[kittui.TextID][2]string{
@@ -36,9 +37,9 @@ var stackExportTexts = map[kittui.TextID][2]string{
 	textTitleStackExportKey: {"Passphrase of the archive of %s", "Passphrase des Archivs von %s"},
 	textLeadStackExport: {
 		"The stack is written into one new file, to move it to another host. The file holds the stack folder with its secrets, its data, its volumes and a fresh dump of its databases, " +
-			"and is encrypted with a passphrase that qhost shows you next. Bring the file to the other host yourself, for example with scp.",
+			"and is encrypted with a passphrase that qhost shows you next. A stack of a rootless engine goes only into a rootless engine of the other host. Bring the file to the other host yourself, for example with scp.",
 		"Der Stack wird in eine neue Datei geschrieben, um ihn auf einen anderen Host zu ziehen. Die Datei enthält den Stack-Ordner mit seinen Geheimnissen, seine Daten, seine Volumes " +
-			"und einen frischen Dump seiner Datenbanken und wird mit einer Passphrase verschlüsselt, die qhost dir als Nächstes zeigt. Bring die Datei selbst auf den anderen Host, zum Beispiel mit scp.",
+			"und einen frischen Dump seiner Datenbanken und wird mit einer Passphrase verschlüsselt, die qhost dir als Nächstes zeigt. Ein Stack einer rootless Engine geht nur in eine rootless Engine des anderen Hosts. Bring die Datei selbst auf den anderen Host, zum Beispiel mit scp.",
 	},
 	textFieldExportFile: {"File", "Datei"},
 	textHintExportFile: {
@@ -63,9 +64,13 @@ var stackExportTexts = map[kittui.TextID][2]string{
 		"This is not the last group of the passphrase. Check what you saved.",
 		"Das ist nicht die letzte Gruppe der Passphrase. Prüfe, was du gesichert hast.",
 	},
-	textExportSystemOnly: {
-		"Only a stack of the system engine can be exported, and only while the deploy service answers.",
-		"Nur ein Stack der System-Engine lässt sich exportieren, und nur solange der Deploy-Dienst antwortet.",
+	textExportNoService: {
+		"A stack can be exported only while the deploy service answers.",
+		"Ein Stack lässt sich nur exportieren, solange der Deploy-Dienst antwortet.",
+	},
+	textAskStackExportRootless: {
+		"It runs in the rootless engine %s: the archive names the range of its user and group IDs, every file must belong to it, and the archive goes only into a rootless engine of the other host.",
+		"Er läuft in der rootless Engine %s: Das Archiv nennt den Bereich ihrer Benutzer- und Gruppen-IDs, jede Datei muss dazu gehören, und das Archiv geht nur in eine rootless Engine des anderen Hosts.",
 	},
 	textExportNoCheck: {
 		"The stack could not be checked for the move: %s",

@@ -42,12 +42,14 @@ const backupImportLong = "import runs the action backup.import-files as root and
 	"belong to the old server, names each with its reason and refuses one named by itself; with --to <folder> they always come\n" +
 	"back. An agent cannot run it."
 
-const backupImportStackLong = "import-stack runs the action backup.import-stack as root and brings a stack of the system engine back from an archive\n" +
+const backupImportStackLong = "import-stack runs the action backup.import-stack as root and brings a stack back from an archive\n" +
 	"file (tar or zip) that holds its data folders, volumes and dumps with their full paths, as an export of a snapshot does. It\n" +
 	"works like 'qhost backup restore-stack': the deploy service names the parts, the archive is checked and unpacked into a\n" +
 	"private folder first, only then the stack stops, its folders and volumes are replaced, the dumps are loaded and the stack\n" +
 	"starts. If a step after the stop fails, the stack stays stopped. Without --confirm the command stops at the sentence with\n" +
-	"exit code 2. The replaced data is not kept. An agent cannot run it."
+	"exit code 2. The replaced data is not kept. For a stack of a rootless engine the archive must be a tar of a whole snapshot,\n" +
+	"which holds the record of the engines; a zip archive has no owners, and a tar that borg exports has no ACLs. An agent\n" +
+	"cannot run it."
 
 func newBackupExportCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate
@@ -137,6 +139,7 @@ func newBackupImportCommand(program *cobracli.Program, secrets *redact.Redactor)
 
 func newBackupImportStackCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate
+	var engine string
 	cmd := &cobra.Command{
 		Use:   "import-stack <file> <stack>",
 		Short: "Restore the data folders, volumes and database dumps of a stack from an archive file, with a stop and start of the stack (needs root)",
@@ -146,14 +149,14 @@ func newBackupImportStackCommand(program *cobracli.Program, secrets *redact.Reda
 			if err := requireRoot("backup import-stack"); err != nil {
 				return err
 			}
-			parts, err := restoreStackParts(c.Context(), args[1])
+			parts, err := partsOfRestore(c, engine, args[1])
 			if err != nil {
-				return &cli.Failure{Code: output.CodeRuntime, Message: err.Error(), Cause: err,
-					NextStep: "Check the stack with 'qhost stack list' and the deploy service with 'qhost status'; nothing was changed."}
+				return err
 			}
 			return runBackupAction(c, program, secrets, gate, hostchange.ActionBackupImportStack, append([]string{args[0], args[1]}, parts...), changeRun{live: c.ErrOrStderr()})
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
+	addEngineFlag(cmd, &engine, stackEngineUsage, restoreEngineNote)
 	return cmd
 }

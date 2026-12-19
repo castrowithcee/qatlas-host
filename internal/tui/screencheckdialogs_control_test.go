@@ -17,12 +17,12 @@ func controlOpen(h func() *fakeHosts, keys ...string) func(*testing.T, *Model) {
 func controlDialogCases() []screenCase {
 	return []screenCase{
 		{id: "title:title.ctlgroup", window: true, open: controlOpen(demoGroupHosts, "end", "g")},
-		{id: "title:title.ctlgrouprename", window: true, open: controlOpen(demoGroupHosts, "home", "b")},
+		{id: "title:title.ctlgrouprename", window: true, open: controlOpen(demoGroupHosts, "home", "r")},
 		{id: "title:title.ctlroute", window: true, open: controlOpen(demoHosts, "end", "o")},
 		{id: "title:title.ctlrecipe", window: true, open: controlOpen(demoProposeHosts, "enter", "p")},
-		{id: "title:title.ctlservice", window: true, open: controlOpen(demoProposeHosts, "enter", "x")},
+		{id: "title:title.ctlservice", window: true, open: controlOpen(demoProposeHosts, "enter", "ctrl+r")},
 		{id: "title:title.ctlupdates", window: true, open: controlOpen(demoProposeHosts, "enter", "u")},
-		{id: "title:title.ctlwithdraw", window: true, open: controlOpen(demoProposeHosts, "enter", "z")},
+		{id: "title:title.ctlwithdraw", window: true, open: controlOpen(demoProposeHosts, "enter", "x")},
 		{id: "title:title.ctlshowkeys", window: true, open: controlOpen(keysHost, "enter", "s")},
 		{id: "title:title.ctlkeysshown", window: true, open: func(t *testing.T, m *Model) {
 			controlOpen(keysHost, "enter")(t, m)

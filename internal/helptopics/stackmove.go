@@ -15,7 +15,7 @@ const stackMoveShort = `A stack moves as a whole through one encrypted file: exp
 - The import also adds the routes of the stack and opens its ports, as the preview lists them. The certificate of a domain needs its DNS record to point to the new host; qhost sets no DNS records.
 - Set up by hand on the new host: webhooks, grants, registry logins, external networks and volumes.
 - When the stack works on the new host, sudo qhost stack remove shop deletes it on the old one.
-- Both hosts need qhost and Docker; only stacks of the system engine move. Agents cannot export or import.
+- Both hosts need qhost and Docker. A stack of the system engine goes into the system engine, one of a rootless engine into a rootless engine. Agents cannot export or import.
 
 Example:
 - sudo qhost stack import /root/shop.tar.age --plan
@@ -41,14 +41,14 @@ const stackMoveTopic = `A stack moves from one host to another as a whole, throu
 4. Import on the new host:
 - sudo qhost stack import <file.tar.age> --confirm does it. The folder is /srv/<stack>, or the one of --folder, and must not exist. It becomes a local source without a remote with the stack at its root; qhost source remote gives it a remote later.
 - On a host without a deploy service add --enable-deploy: that sets the service up and turns the area deploy on first. Both stay when the import is taken back. Docker must be there: sudo qhost software install docker.
-- The files keep their owners as numbers and their modes without setuid and setgid. ACLs and other extended attributes do not move. The folder itself and secrets.env belong to root.
+- The files keep their owners as numbers and their modes without setuid and setgid. ACLs and other extended attributes do not move. The folder itself and secrets.env belong to root. A rootless engine differs, see below.
 - Databases get their dump back; the output of a backup command is not loaded and stays in the archive.
 - The import waits for the first run of the stack. A run whose HTTP check does not answer yet counts as imported, because its address may need a route.
 - A service that gets a route joins the network with the proxy before that run, so no second rollout follows. If it cannot join, the route is added all the same and the import names qhost stack deploy <stack> as the step that is left.
 - Then it adds the routes and opens the ports, each as a change of its own in qhost host journal. It opens only tcp ports that the firewall of the old host had open and that the compose files publish, with the reason of the old host. It looks for conflicts once more right before. What fails is taken back alone and named with the command; the stack runs on.
 
 Into a source that exists:
-- sudo qhost stack import <file.tar.age> --into <id|folder> --confirm puts the stack into a source of the system engine, as a new folder with the name of the stack. qhost source list shows the sources. --folder and --enable-deploy do not go with it.
+- sudo qhost stack import <file.tar.age> --into <id|folder> --confirm puts the stack into that source, as a new folder with the name of the stack. qhost source list shows the sources. --folder and --enable-deploy do not go with it.
 - The folder and the settings file .qatlas/qhost/<stack>.yaml get one commit, named after the person behind sudo. When the source has a remote, the commit is pushed, and the preview says where to. Data and secrets.env are never in it: qhost adds what it leaves out to the .gitignore of the folder.
 - The blocks of qhost source move apply: the source is one root stack or cannot be read, the folder exists in it or overlaps another source, the settings file is there already, the name is taken or the Compose project would get another one, .env holds secret-like keys with a value and the source has a remote (without a remote this is only a note), a bind mount names the old folder with an absolute path.
 - A stack that was the whole folder of its source on the old host cannot join a source; qhost stack move-check names it. Import it as a source of its own.
@@ -62,11 +62,21 @@ Into a source that exists:
 6. Remove it from the old host:
 - sudo qhost stack remove <stack> deletes the stack there with its data; only its history stays. See qhost help stack-removal. To go back instead, remove it on the new host, which also removes its routes there and asks for each of its ports, and start it on the old one with sudo qhost stack start <stack>.
 
+A stack of a rootless engine:
+- The new host needs rootless Docker for a user and its deploy service: sudo qhost deploy-service setup --rootless <user>. The user may have another name and another range of IDs than on the old host.
+- The import takes the only rootless engine with a deploy service and shows it in the preview; with several, name it with --engine rootless:<user>. With --into it takes the engine that has the source. --enable-deploy sets up nothing for a rootless engine.
+- The files of such a stack belong to numbers of the range of its user in /etc/subuid and /etc/subgid. The archive names the old range, and each owner, also in ACLs, gets the number it has in the new one. A number outside the old range, or one the new range has no place for, is a block with an example, and nothing is made. A range as large as the old one always fits.
+- On the old host every file of the stack must belong to the range. A folder that was taken over may still hold files of root: the export names one and stops before it changes anything. Give them to the user of the engine with sudo chown -h <user>: <file>.
+- The folder belongs to the user of the engine. /srv/<stack> fits; a --folder in the home directory of the user fits as well.
+- Its ports are opened as for the system engine. The preview names a port below 1024 when the host does not let users listen on it (net.ipv4.ip_unprivileged_port_start); qhost does not change that. The reverse proxy reaches such a stack only through a port of the host: a route to a port the stack publishes is in the archive, and the preview names the command that adds it.
+- qhost stack remove does not take stacks of a rootless engine. On the old host run docker compose down -v in the folder as the user of the engine, then sudo qhost source remove <folder>, and delete the folder.
+
 If the import fails:
 - A step that fails, or Ctrl-C, before the stack runs makes the import take back everything it made: the run, the source, the folder, the volumes, the dumps, the access of the deploy service and the images it pulled. It then says that nothing is left, or names exactly what is and how to remove it. The archive stays as it is.
 - With --into the source stays with its other stacks and the commits of others. A commit of the import that is on the branch is reverted by another one, pushed when the source has a remote, and the error names both. When the remote refuses the commit there is none to revert. When the remote stops answering during the push, nobody can tell whether it has the commit: if it does not answer again, the stack stays in the source, stopped, and the error says how to remove it.
 - After a kill -9 or a power cut half of an import can be left. Remove it with sudo qhost stack remove <stack>, then sudo qhost source remove <folder>, then delete the folder, and the volumes that are left with sudo docker volume rm <volume>. After --into only the first and the last command apply, and the hidden folder .qhost-import in the source goes as well if it is there. The private folder /var/lib/qhost-host/import is emptied by the next import; delete it by hand if there is none, since it can hold data and secrets of the stack.
 
 Limits:
-- Only stacks of the system engine move, and only into a source of the system engine or one of their own.
+- A stack never changes the kind of its engine: from the system engine it goes only into a system engine, from a rootless engine only into a rootless engine.
+- An archive of a rootless engine needs a qhost on the new host that knows it; an older one refuses it and says that only stacks of the system engine are imported.
 - Export and import are for a person: no grant covers them and no proposal carries them.`

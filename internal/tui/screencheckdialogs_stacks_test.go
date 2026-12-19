@@ -43,7 +43,7 @@ func stackDialogCases() []screenCase {
 				m.ctList.Select(kittui.ItemID("legacy-blog-db-1"))
 				send(m, "n")
 			}},
-		{id: "title:title.cancelrun", window: true, open: dialogAsRoot("end", "up", "!")},
+		{id: "title:title.cancelrun", window: true, open: dialogAsRoot("end", "up", "x")},
 		{id: "title:title.cred", window: true, backend: settingsBackend, open: dialog(seq(toCreds, keys("n"))...)},
 		{id: "title:title.follow", window: true, backend: divergedBackend, open: func(t *testing.T, m *Model) {
 			rootHost(m)
@@ -69,7 +69,7 @@ func stackDialogCases() []screenCase {
 		{id: "title:title.changelog", window: true, backend: updateBackend, open: dialog(seq(toChangelog, keys("enter"))...)},
 		{id: "title:title.datadirs", window: true, backend: dataDirBackend, open: dialogAsRoot(toDataDirs...)},
 		{id: "title:title.grant", window: true, backend: detailGrantBackend, open: dialog(toGrantForm...)},
-		{id: "title:title.grantremove", window: true, backend: detailGrantBackend, open: dialog("enter", "x", "enter")},
+		{id: "title:title.grantremove", window: true, backend: detailGrantBackend, open: dialog("enter", "g", "enter")},
 		{id: "title:title.grantexpiry", window: true, backend: func() *fakeBackend {
 			return grantBackend(grantContent(control.GrantActionStackRestart, "2030-01-31", grantReason))
 		}, open: dialog("go:proposals", "enter", "e")},

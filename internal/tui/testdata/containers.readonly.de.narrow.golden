@@ -1,6 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
-  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
+  Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +4›               
 ────────────────────────────────────────────────────────────────────────────────
 ╔═ Engine system ══════════════════════════════════════════════════════════════╗
 ║       NAME               ZUSTAND   IMAGE                 LAUFZEIT  NEUSTARTS ║
@@ -20,5 +20,5 @@
 │       ────────────────────────────────────────────────────────────────────── │
 │       ghost           ok        example.invalid/ghost:1  20s       0         │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ o Log ] [ ctrl+r restart ] [ S stop ] [ enter Details ] [ / Suchen ]          
+[ l Log ] [ ctrl+r restart ] [ S stop ] [ enter Details ] [ / Suchen ]          
 [ s start ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]            

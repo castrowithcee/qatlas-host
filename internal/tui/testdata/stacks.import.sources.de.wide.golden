@@ -1,6 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Einen Stack importieren                                                                                               
                                                                                                                         
@@ -20,9 +20,9 @@ das ganze Archiv und zeigt dir, was der Import tun würde. Vor deiner Bestätigu
              ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
   Ordner     │ leer                                                                                                    │
              ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+             ╭─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Engine     │ automatisch (wie das Archiv es sagt)                                                                  ▾ │
+             ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
                                                                                                                         

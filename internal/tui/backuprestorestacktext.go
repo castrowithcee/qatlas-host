@@ -34,9 +34,9 @@ var backupRestoreStackTexts = map[kittui.TextID][2]string{
 	textKeyBkRestoreStack:   {"restore stack", "Stack zurückholen"},
 	textTitleBkRestoreStack: {"Restore a stack from the snapshot %s", "Einen Stack aus dem Stand %s wiederherstellen"},
 	textLeadBkRestoreStack: {
-		"Name a stack of the system engine. qhost asks its deploy service for its data folders, its volumes and its databases and shows them before anything happens. " +
+		"Name a stack of the system engine or of a rootless engine; where several engines have the name, choose the engine. qhost asks its deploy service for its data folders, its volumes and its databases and shows them before anything happens. " +
 			"The stack is stopped while its data comes back and started and checked afterwards.",
-		"Nenne einen Stack der System-Engine. qhost fragt seinen Deploy-Dienst nach seinen Datenordnern, Volumes und Datenbanken und zeigt sie, bevor etwas geschieht. " +
+		"Nenne einen Stack der System-Engine oder einer rootless Engine. Haben mehrere Engines den Namen, wähle die Engine. qhost fragt seinen Deploy-Dienst nach seinen Datenordnern, Volumes und Datenbanken und zeigt sie, bevor etwas geschieht. " +
 			"Der Stack wird gestoppt, während seine Daten zurückkommen, und danach gestartet und geprüft.",
 	},
 	textFieldBkrStack: {"Stack", "Stack"},

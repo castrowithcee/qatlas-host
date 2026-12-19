@@ -41,7 +41,7 @@ func channelBackend() *fakeBackend {
 func approveChannelSteps(t *testing.T, m *Model) {
 	t.Helper()
 	hidden := []string{hiddenA, hiddenB}
-	sendHidden(t, m, hidden, "A")
+	sendHidden(t, m, hidden, "y")
 	contains(t, m, "Secret parts of the channel", "Webhook URL", "Signing key")
 	sendHidden(t, m, hidden, typed(hiddenA)...)
 	sendHidden(t, m, hidden, "down")
@@ -140,10 +140,10 @@ func TestChannelOfAnExistingNameCannotBeApproved(t *testing.T) {
 	b.notify = append(b.notify, control.NotifyChannelInfo{Name: "deploy-hook", Type: control.NotifySlack})
 	m := proposalOpen(t, b, true, channelHookRow)
 	contains(t, m, "A channel named deploy-hook exists now", "reject")
-	if strings.Contains(m.render(), "A approve") {
+	if strings.Contains(m.render(), "y approve") {
 		t.Fatal("approve offered")
 	}
-	send(m, "A")
+	send(m, "y")
 	if m.modal != nil || m.set.form != nil || len(b.proposalActs) != 0 {
 		t.Fatal("approving went on")
 	}
@@ -183,7 +183,7 @@ func TestChannelFailedAddIsKeptAsFailedResultWithoutTheSecret(t *testing.T) {
 func TestChannelSecretsAreCheckedLikeTheChannelForm(t *testing.T) {
 	b := channelBackend()
 	m := proposalOpen(t, b, true, channelHookRow)
-	send(m, "A")
+	send(m, "y")
 	send(m, "a", "down", "b", "f2")
 	contains(t, m, "4 to 8192 characters")
 	if m.modal != nil || len(b.proposalActs) != 0 {
@@ -194,7 +194,7 @@ func TestChannelSecretsAreCheckedLikeTheChannelForm(t *testing.T) {
 func TestChannelSMTPAsksForThePasswordOnlyWithAUser(t *testing.T) {
 	b := channelBackend()
 	m := proposalOpen(t, b, true, channelMailRow)
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "Password")
 	sendHidden(t, m, []string{hiddenA}, typed(hiddenA)...)
 	sendHidden(t, m, []string{hiddenA}, "f2", "y")
@@ -207,7 +207,7 @@ func TestChannelSMTPAsksForThePasswordOnlyWithAUser(t *testing.T) {
 		From: "qhost@example.test", To: []string{"ops@example.test"}})
 	b.proposalContents["p-0014"] = string(raw)
 	m = proposalOpen(t, b, true, channelMailRow)
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "Approve proposal p-0014 and add the channel alerts (smtp)?")
 	if m.set.form != nil {
 		t.Fatal("a form without a field")
@@ -221,7 +221,7 @@ func TestChannelSMTPAsksForThePasswordOnlyWithAUser(t *testing.T) {
 func TestChannelProposalRejectWorks(t *testing.T) {
 	b := channelBackend()
 	m := proposalOpen(t, b, true, channelHookRow)
-	send(m, "N", "f2", "y")
+	send(m, "x", "f2", "y")
 	if len(b.proposalRejects) != 1 || b.proposalRejects[0].ID != "p-0013" || len(b.proposalApproves) != 0 || len(b.adds) != 0 {
 		t.Fatalf("rejects = %+v", b.proposalRejects)
 	}

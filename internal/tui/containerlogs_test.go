@@ -39,7 +39,7 @@ func clogBackend() *fakeBackend {
 func openAppLog(t *testing.T, b *fakeBackend) *Model {
 	t.Helper()
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "go:containers", "down", "down", "down", "down", "down", "o")
+	send(m, "go:containers", "down", "down", "down", "down", "down", "l")
 	if !m.clog.open || m.clog.name != clogApp {
 		t.Fatalf("clog = %+v", m.clog)
 	}
@@ -88,7 +88,7 @@ func TestContainerLogReadsFurtherPages(t *testing.T) {
 	b := clogBackend()
 	b.ctLogPage = 2
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "enter", "o") // the stack detail: all five lines of both containers
+	send(m, "enter", "l") // the stack detail: all five lines of both containers
 	if len(b.ctLogArgs) != 3 {
 		t.Fatalf("%d requests, want 3 pages: %+v", len(b.ctLogArgs), b.ctLogArgs)
 	}
@@ -116,7 +116,7 @@ func TestContainerLogStopsAfterClosing(t *testing.T) {
 		t.Fatalf("%d reads after closing", len(b.ctLogArgs)-reads)
 	}
 	// Opened again, the old timer does not start a second chain.
-	send(m, "o")
+	send(m, "l")
 	reads = len(b.ctLogArgs)
 	fireAll(t, m)
 	if len(b.ctLogArgs)-reads > 2 {
@@ -149,7 +149,7 @@ func TestContainerLogFilterReloadsWithTheBounds(t *testing.T) {
 	}
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
 	m.now = func() time.Time { return filterNow }
-	send(m, "go:containers", "down", "down", "down", "down", "down", "o")
+	send(m, "go:containers", "down", "down", "down", "down", "down", "l")
 	if m.clog.view.Len() != 3 {
 		t.Fatalf("lines %d", m.clog.view.Len())
 	}
@@ -196,7 +196,7 @@ func TestContainerLogErrors(t *testing.T) {
 func TestStackLogShowsTheSourceOfEveryLine(t *testing.T) {
 	b := clogBackend()
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "enter", "o")
+	send(m, "enter", "l")
 	if len(b.ctLogArgs) != 1 || b.ctLogArgs[0].Stack != "demo-stack" || b.ctLogArgs[0].Name != "" {
 		t.Fatalf("requests %+v", b.ctLogArgs)
 	}
@@ -217,28 +217,28 @@ func TestStackLogShowsTheSourceOfEveryLine(t *testing.T) {
 func TestContainerLogKeyIsListedInTheFooter(t *testing.T) {
 	m := newTestModel(t, i18n.English, clogBackend(), ctWide, ctWideRows)
 	send(m, "go:containers")
-	contains(t, m, "o log")
+	contains(t, m, "l log")
 	send(m, "enter")
-	contains(t, m, "o log")
+	contains(t, m, "l log")
 	send(m, "esc", "go:stacks", "enter")
-	contains(t, m, "o log")
+	contains(t, m, "l log")
 }
 
 func TestContainerLogDoesNotOpenOnAGroupRow(t *testing.T) {
 	b := clogBackend()
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "go:containers", "home", "o")
+	send(m, "go:containers", "home", "l")
 	if m.clog.open || len(b.ctLogArgs) != 0 {
 		t.Fatalf("a log opened on %v", m.clog)
 	}
 }
 
 func TestGoldenContainerLog(t *testing.T) {
-	goldenContainers(t, "containers.log", clogBackend, "go:containers", "down", "down", "down", "down", "down", "o")
+	goldenContainers(t, "containers.log", clogBackend, "go:containers", "down", "down", "down", "down", "down", "l")
 }
 
 func TestGoldenStackLog(t *testing.T) {
-	goldenContainers(t, "detail.log", clogBackend, "enter", "o")
+	goldenContainers(t, "detail.log", clogBackend, "enter", "l")
 }
 
 func TestGoldenContainerLogError(t *testing.T) {
@@ -246,7 +246,7 @@ func TestGoldenContainerLogError(t *testing.T) {
 		b := clogBackend()
 		b.errs["containerlogs:"+clogApp] = control.NewError(control.CodeDockerUnreachable, "engine message that is not shown")
 		return b
-	}, "go:containers", "down", "down", "down", "down", "down", "o")
+	}, "go:containers", "down", "down", "down", "down", "down", "l")
 }
 
 func chosenStack(m *Model) string {

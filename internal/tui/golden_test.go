@@ -188,8 +188,29 @@ func pressKey(m *Model, k string) tea.Cmd {
 		_, after := m.Update(nil)
 		return tea.Batch(cmd, after)
 	}
+	// A question that comes after the key of yes takes that key only after a pause. Every test that answers one this way
+	// also proves that the press before the pause answers nothing.
+	if md := m.modal; k == "y" && md != nil {
+		guarded := m.yesPressed
+		_, cmd := m.Update(keyMsg(k))
+		if cmd != nil || m.modal != md {
+			if guarded {
+				panic("a double y answered the question " + md.screen)
+			}
+			return cmd
+		}
+		clock := m.now
+		pause(m)
+		defer func() { m.now = clock }()
+	}
 	_, cmd := m.Update(keyMsg(k))
 	return cmd
+}
+
+// pause lets the clock of m run on for a second.
+func pause(m *Model) {
+	now := m.now
+	m.now = func() time.Time { return now().Add(time.Second) }
 }
 
 // send presses keys and runs every command they lead to.

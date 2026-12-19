@@ -25,7 +25,7 @@ func TestKindWindowOfTheSystemServiceChangesTheHostWindow(t *testing.T) {
 	b := windowEnginesBackend(control.EngineSystem)
 	m := proposalOpen(t, b, true, kindWindowRow)
 	contains(t, m, "The maintenance window of the host would change:", "before: \"03:00\"")
-	send(m, "A", "y")
+	send(m, "y", "y")
 	if len(b.hostWindows) != 1 || len(b.windows) != 0 {
 		t.Fatalf("host windows %v, own windows %v", b.hostWindows, b.windows)
 	}
@@ -35,7 +35,7 @@ func TestKindWindowOfARootlessInstanceChangesItsOwnWindow(t *testing.T) {
 	b := windowEnginesBackend(aliceEngine)
 	m := proposalOpen(t, b, true, kindWindowRow)
 	contains(t, m, "The own maintenance window of this instance would change:", "before: \"05:00\"")
-	send(m, "A", "y")
+	send(m, "y", "y")
 	if len(b.windows) != 1 || len(b.hostWindows) != 0 {
 		t.Fatalf("host windows %v, own windows %v", b.hostWindows, b.windows)
 	}
@@ -50,7 +50,7 @@ func TestKindWindowApproveWithoutRootNamesTheEngineOnlyForARootlessInstance(t *t
 		aliceEngine:          append(approveArgsOf("p-0012"), "--engine", aliceEngine),
 	} {
 		m, f := sudoProposalOpen(t, i18n.English, windowEnginesBackend(engine), kindWindowRow, nil)
-		send(m, "A")
+		send(m, "y")
 		showsCommand(t, m, want)
 		if got := shows(m.render(), "--engine"); got != (engine != control.EngineSystem) {
 			t.Fatalf("engine %s: --engine shown = %v", engine, got)

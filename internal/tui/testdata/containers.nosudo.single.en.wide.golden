@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
-   Stacks   Runs  (Containers)  Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+  Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QHOST, 7 D                         
       ─────────────────────────────────────────────────────────────────────────────────────────                         
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
   Engines without a deploy service are shown only with sudo.                                                            
-[ o log ] [ s start ] [ n adopt ] [ enter details ] [ / search ] [ S stop ] [ ctrl+r restart ] [ M adopt several ]      
+[ l log ] [ s start ] [ n adopt ] [ enter details ] [ / search ] [ S stop ] [ ctrl+r restart ] [ M adopt several ]      
 [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                              ↑/↓ choose  1/6
