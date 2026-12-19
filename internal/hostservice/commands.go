@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/logview"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
+	"github.com/castrowithcee/qatlas-host/internal/station"
 )
 
 // call is one request as a handler sees it. A handler that records a change of the host sets change, changeUID
@@ -133,6 +134,10 @@ func (s *server) commandSpecs(st storage) []commandSpec {
 		{control.ControlProposeCommand, auditlog.OperationControlPropose, control.ClassPropose, s.controlPropose},
 		{control.ControlWithdrawCommand, auditlog.OperationControlWithdraw, control.ClassPropose, s.controlWithdraw},
 		{control.ControlProposalsCommand, auditlog.OperationControlProposals, control.ClassRead, s.controlProposals},
+		{control.ControlHandoverStartCommand, auditlog.OperationControlHandoverStart, control.ClassPropose, s.controlHandoverStart},
+		{control.ControlHandoverContinueCommand, auditlog.OperationControlHandoverContinue, control.ClassPropose, s.controlHandover((*station.Station).ContinueHandover)},
+		{control.ControlHandoverShowCommand, auditlog.OperationControlHandoverShow, control.ClassRead, s.controlHandover((*station.Station).ShowHandover)},
+		{control.ControlHandoverCancelCommand, auditlog.OperationControlHandoverCancel, control.ClassPropose, s.controlHandover((*station.Station).CancelHandover)},
 		{control.StorageCommand, auditlog.OperationStorageRead, control.ClassRead, st.overview},
 		{control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, st.cleanup},
 		{control.HostAuthEventsCommand, auditlog.OperationHelperAuthEvents, control.ClassRead, s.authEvents},

@@ -22,6 +22,7 @@ const (
 // coupledCommands are the commands that reach or concern another host, which the server does not offer, the read ones
 // included: those about the proposals on a coupled host and those about the handovers of stacks.
 var coupledCommands = []string{control.ControlProposeCommand, control.ControlProposalsCommand, control.ControlWithdrawCommand,
+	control.ControlHandoverStartCommand, control.ControlHandoverContinueCommand, control.ControlHandoverShowCommand, control.ControlHandoverCancelCommand,
 	control.HandoverListCommand, control.HandoverOpenCommand, control.HandoverBeginCommand, control.HandoverDoneCommand}
 
 func isCoupled(e tools.Entry) bool {
@@ -33,6 +34,9 @@ func isCoupled(e tools.Entry) bool {
 func mcpWay(e tools.Entry) string {
 	if isCoupled(e) && e.Exec == tools.ExecDeployService {
 		return "It belongs to the move of a stack between two hosts, which only a person at a terminal decides and leads."
+	}
+	if strings.HasPrefix(e.Command, "control.handover.") {
+		return "It leads the move of a stack between two other hosts; run it on the command line with 'qhost control handover'."
 	}
 	if isCoupled(e) {
 		return "It reaches another host; run it on the command line with 'qhost control propose', 'qhost control proposals' or 'qhost control withdraw'."

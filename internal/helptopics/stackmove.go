@@ -16,7 +16,7 @@ const stackMoveShort = `A stack moves as a whole through one encrypted file: exp
 - Set up by hand on the new host: webhooks, grants, registry logins, external networks and volumes.
 - When the stack works on the new host, sudo qhost stack remove shop deletes it on the old one.
 - Both hosts need qhost and Docker. A stack of the system engine goes into the system engine, one of a rootless engine into a rootless engine. Agents cannot export or import.
-- A control station of the role propose can lead the move instead: no file and no passphrase to carry, but a person approves the export, the import and the removal on each host with sudo qhost proposal approve. qhost stack handover list shows how it stands.
+- A control station of the role propose can lead the move instead: no file and no passphrase to carry, but a person approves the export, the import and the removal on each host with sudo qhost proposal approve. On the control station qhost control handover start, continue, show and cancel lead it; qhost stack handover list shows it on each host.
 
 Example:
 - sudo qhost stack import /root/shop.tar.age --plan
@@ -79,10 +79,13 @@ If the import fails:
 
 Led by a control station (handover):
 - A control station of the role propose can lead the move. Nobody carries a file or a passphrase: the new host makes a key for this one move, the old host encrypts the archive for it, and the control station passes it on without being able to read it. Each step is a proposal that a person approves with sudo qhost proposal approve <id>; see also qhost help proposals.
+- Control station: qhost control handover start <stack> --from <old host> --to <new host> proposes the export and shows the id. After each approval qhost control handover continue --id <id> --from <old host> --to <new host> does the next step: the transfer, the proposal of the import, the proposal of the removal. --wait 2h goes on by itself until an approval is missing. show tells how it stands, cancel ends it. Both hosts are coupled with the role propose (sudo qhost control invite --role propose).
+- The control station keeps nothing of it and can go on at any time, also after a restart: the transfer goes on where it stopped. Its host service transfers in the background; a person's own control station, as on a PC or a Mac, transfers as long as the command runs.
 - Old host, stack-handover-export: the approval shows the move check, the name of the other host and the fingerprint of its key. Compare it with qhost stack handover list on the new host. The stack stops and stays stopped until the handover ends.
 - New host, stack-handover-import: the approval shows the preview of qhost stack import and takes --folder or --into. Compare the checksum of the archive with qhost stack handover list on the old host. The checks, the steps and the way back are those of the import by hand.
 - Old host, stack-handover-remove, once the new host proved the first run: the approval shows the plan of qhost stack remove and asks for the name of the stack. Without it the stack stays there, stopped. A stack of a rootless engine is not removed this way.
 - When the export, the transfer or the import fails, is rejected or interrupted, or the handover is ended, the old host starts the stack again if it ran before. It does not when it cannot know whether the stack runs on the new host: then the handover has the state needs-admin. Start the stack on the old host with sudo qhost stack start <stack> only when it does not run on the new one.
+- qhost control handover continue and cancel end a failed handover on the new host first, which makes an import impossible, and only then on the old one. When the new host does not answer and may have the whole archive, the old one is left as it is until it answers.
 - An import that broke off half way, for example by a power cut, is needs-admin on the new host. Look at the stack there. If it runs rightly, run sudo qhost stack handover resolve <id> --outcome imported --confirm. Else remove what is left as described above, then run it with --outcome failed, and the old host can start the stack again.
 
 Limits:
