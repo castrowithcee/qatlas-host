@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
+────────────────────────────────────────────────────────────────────────────────
+  Stack-Übergabe: Export                                                  p-0030
+        ╔═ Übergabe: Export ═══════════════════════════════════════════╗        
+  von   ║ ⚠ Vorschlag p-0030 freigeben und den Stack shop jetzt für    ║        
+  einger║   host-b exportieren?                                        ║        
+  läuft ║                                                              ║        
+  Zustan║ Ja führt den gezeigten Befehl aus. Er stoppt den Stack,      ║        
+        ║ exportiert ihn verschlüsselt für den Schlüssel des anderen   ║        
+  Vorges║ Hosts und hält das Archiv für die Leitstelle bereit. Weicht  ║        
+  Stack ║ der Vorschlag oder die Wirkung von dem ab, was du gelesen    ║        
+  andere║ hast, geschieht nichts. Der Fortschritt erscheint im         ║        
+  Schlüs║ Terminal.                                                    ║        
+    Verg║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║in      
+    Depl║   --confirm --expect-effect SHA256:effectfingerprintexample  ║ie      
+    müss║   --output json                                              ║        
+        ║                                                              ║        
+  Wirkun║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+    Die ║ y ja, mit sudo  n/esc/enter abbrechen                        ║n Lauf  
+    mit ╚══════════════════════════════════════════════════════════════╝Plan des
+    Entfernens.                                                                 
+[ ? Hilfe ] [ k Aktionen ]                                                      

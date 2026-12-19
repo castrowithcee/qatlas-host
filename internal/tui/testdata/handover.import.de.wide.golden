@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Den Stack shop vom Host host-a importieren? Lies unten die ganze Wirkung.                                           
+                                                                                                                        
+  Dem Archiv wird nicht vertraut: Es gelten die Vorschau und alle Prüfungen eines Imports von Hand. Vergleiche die SHA- 
+  256-Prüfsumme mit dem anderen Host, bevor du weitermachst.                                                            
+                                                                                                                        
+  SHA-256-Prüfsumme des Archivs                                                                                         
+    abababababababababababababababababababababababababababababababab                                                    
+    Vergleiche sie mit der Prüfsumme, die der andere Host zeigt. Weichen sie ab, lehne den Vorschlag ab: Das Archiv     
+    kommt nicht von dort.                                                                                               
+                                                                                                                        
+  Proposal p-0031, kind stack-handover-import, from station office, submitted 2026-10-30 14:00, expires 2026-11-06      
+  14:00:                                                                                                                
+    handover: m-00000000000000000000000000000002                                                                        
+    stack:    shop                                                                                                      
+    source:   host-a (the name the control station gives it; nothing proves it)                                         
+  Preview of the import:                                                                                                
+    folder: /srv/shop                                                                                                   
+    route: shop.example.test                                                                                            
+    port 8080/tcp                                                                                                       
+    warning: the image shop:1 is pulled again                                                                           
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ y weiter ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]                                           ↑/↓ Scrollen

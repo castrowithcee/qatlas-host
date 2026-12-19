@@ -60,6 +60,7 @@ func screenCases() []screenCase {
 	cases = append(cases, hostDialogCases()...)
 	cases = append(cases, watchDialogCases()...)
 	cases = append(cases, proposalDialogCases()...)
+	cases = append(cases, handoverDialogCases()...)
 	cases = append(cases, vpnDialogCases()...)
 	cases = append(cases, rolloutDialogCases()...)
 	return cases

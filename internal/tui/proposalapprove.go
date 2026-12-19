@@ -114,6 +114,9 @@ func proposalChanged(now proposalMsg, shown *proposalCtx) bool {
 // when approving starts, through sudo, so the folder needs none yet.
 func (m *Model) canApprove() bool {
 	v := &m.pv
+	if isHandoverKind(v.info.Kind) {
+		return m.handoverApprovable()
+	}
 	if !(v.open && v.loaded && v.info.State == control.ProposalOpen && !v.contentBad && v.effectErr == nil) {
 		return false
 	}
@@ -143,6 +146,7 @@ func (m *Model) proposalHints() []kittui.Hint {
 	}
 	hints = append(hints, m.foldHints()...)
 	hints = append(hints, m.grantHints()...)
+	hints = append(hints, m.handoverHints()...)
 	if m.canReject() {
 		hints = append(hints, kittui.Hint{Action: actReject, Label: textKeyReject, Priority: 3})
 	}
@@ -163,6 +167,9 @@ func (m *Model) foldHints() []kittui.Hint {
 
 // proposalAction takes the keys that decide the proposal shown; handled is false for any other.
 func (m *Model) proposalAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
+	if cmd, handled = m.handoverAction(id); handled {
+		return cmd, true
+	}
 	if id == actEdit {
 		return m.grantExpiryAction()
 	}
@@ -186,7 +193,7 @@ func (m *Model) proposalAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case id == actReject:
 		return m.openForm(m.proposalRejectForm()), true
 	case !m.canApprove():
-		m.warn(m.notHere(textPropCannotApprove))
+		m.warn(m.text.Lookup(textPropCannotApprove))
 	default:
 		return m.approveProposal(), true
 	}

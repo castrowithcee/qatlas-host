@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
+────────────────────────────────────────────────────────────────────────────────
+  stack handover: in                          m-00000000000000000000000000000002
+                                                                                
+  stack            shop                                                         
+  other host       host-a                                                       
+  station          office                                                       
+  state            needs-admin                                                  
+  key fingerprint  SHA256:demodemodemodemodemodemodemodemodemodemodem           
+  SHA-256          abababababababababababababababababababababababababababababab…
+  received         2.0 KiB of 2.0 KiB                                           
+  created          10-30 08:00                                                  
+  expires          10-31 08:00                                                  
+                                                                                
+  Compare the fingerprint and the checksum with what the other host shows in    
+  Deployment > Proposals or in 'qhost stack handover list'. They must be the    
+  same.                                                                         
+                                                                                
+  Note: the import broke off                                                    
+                                                                                
+[ esc back ] [ y resolve ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]        
+[ k actions ]                                                  ↑/↓ scroll  18/22

@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+  Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Stack-Übergabe: Export                                                                                          p-0030
+                                                                                                                        
+  von          Leitstelle office                                                                                        
+  eingereicht  10-30 15:00                                                                                              
+  läuft ab     11-13 15:00                                                                                              
+  Zustand      offen                                                                                                    
+                                                                                                                        
+  Vorgeschlagen                                                                                                         
+  Stack         shop                                                                                                    
+  anderer Host  host-b      ╔═ Übergabe: Export ═══════════════════════════════════════════╗                            
+  Schlüssel     SHA256:0+6sm║ ⚠ Vorschlag p-0030 freigeben und den Stack shop jetzt für    ║                            
+    Vergleiche Fingerabdruck║   host-b exportieren?                                        ║osals oder mit 'qhost stack 
+    handover list' zeigt. Si║                                                              ║                            
+                            ║ Ja führt den gezeigten Befehl aus. Er stoppt den Stack,      ║                            
+  Wirkung bei Anwendung jetz║ exportiert ihn verschlüsselt für den Schlüssel des anderen   ║                            
+    Die ganze Wirkung wird b║ Hosts und hält das Archiv für die Leitstelle bereit. Weicht  ║: die Umzugsprüfung, die    
+    Vorschau des Imports ode║ der Vorschlag oder die Wirkung von dem ab, was du gelesen    ║                            
+                            ║ hast, geschieht nichts. Der Fortschritt erscheint im         ║                            
+                            ║ Terminal.                                                    ║                            
+                            ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║                            
+                            ║   --confirm --expect-effect SHA256:effectfingerprintexample  ║                            
+                            ║   --output json                                              ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ ? Hilfe ] [ k Aktionen ]                                                                                              

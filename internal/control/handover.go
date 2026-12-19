@@ -163,6 +163,8 @@ type HandoverInfo struct {
 	Expires     time.Time `json:"expires"`
 	Proposal    string    `json:"proposal,omitempty"`
 	Note        string    `json:"note,omitempty"`
+	// Engine is the engine of the deploy service that keeps the handover; the interface sets it, the service does not.
+	Engine string `json:"engine,omitempty"`
 }
 
 // HandoverArgs name a handover with its stack and, for HandoverBeginCommand, the proposal being approved. Receipt is the

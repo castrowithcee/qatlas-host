@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
+  ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
+────────────────────────────────────────────────────────────────────────────────
+  Stack-Übergabe: ab                          m-00000000000000000000000000000004
+                                                                                
+  Stack         blog                                                            
+  anderer Host  host-c                                                          
+  Station       office                                                          
+  Zustand       needs-admin                                                     
+  angelegt      10-30 07:00                                                     
+  läuft ab      10-31 07:00                                                     
+                                                                                
+  Wartet auf einen Administrator                                                
+    Finde heraus, ob der Stack auf host-c läuft. Wenn nicht, starte ihn hier    
+    mit: sudo qhost stack start blog. Wenn ja, entferne ihn hier mit: sudo qhost
+    stack remove blog. Die Übergabe endet dann von selbst.                      
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+[ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]             
+[ k Aktionen ]                                                      ↑/↓ Scrollen

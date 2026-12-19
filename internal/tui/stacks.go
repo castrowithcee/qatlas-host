@@ -32,6 +32,8 @@ type snapshot struct {
 	// only the Proposals area shows.
 	proposals    control.ProposalListResult
 	proposalsErr error
+	// handovers are the handovers read last; a failed read leaves them empty, as a service that knows none.
+	handovers control.HandoverListResult
 }
 
 // refreshMsg carries a refresh: err is set when the service could not be asked at all, problem when a part
@@ -74,6 +76,9 @@ func fetch(ctx context.Context, b Backend) refreshMsg {
 	msg.snap.runs, err = b.Runs(ctx, "")
 	keep(err)
 	msg.snap.proposals, msg.snap.proposalsErr = b.ProposalList(ctx)
+	if hb, ok := b.(HandoverBackend); ok {
+		msg.snap.handovers, _ = hb.HandoverList(ctx)
+	}
 	return msg
 }
 

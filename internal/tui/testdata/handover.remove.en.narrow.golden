@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host Security Backups Monitoring Software Network[Deployment]Platform
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
+────────────────────────────────────────────────────────────────────────────────
+  ⚠ Remove the stack shop from this host after its handover to host-b? Read the 
+    whole effect below.                                                         
+                                                                                
+  The other host reported the first run of the stack. Look at it there before   
+  you go on. Removing cannot be undone. Next you type the name and decide for   
+  each open port.                                                               
+  Proposal p-0032, kind stack-handover-remove, from station office, submitted   
+  2026-10-30 13:00, expires 2026-11-06 13:00:                                   
+    stack:    shop                                                              
+    target:   host-b (the name the control station gives it; nothing proves it) 
+  Goes:                                                                         
+    container shop-web-1                                                        
+    volume shop-data                                                            
+  Stays:                                                                        
+    port 8080/tcp stays open in the firewall unless you have it closed          
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+[ y continue ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]        ↑/↓ scroll

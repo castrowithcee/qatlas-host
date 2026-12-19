@@ -73,7 +73,7 @@ func (m *Model) helpState() string {
 	case m.area == areaContainers && m.ctState() != "":
 		return m.ctState()
 	case m.area == areaProposals && m.pv.open:
-		return "preview"
+		return m.proposalState()
 	case m.area == areaRuns && m.log.open:
 		return "log"
 	}

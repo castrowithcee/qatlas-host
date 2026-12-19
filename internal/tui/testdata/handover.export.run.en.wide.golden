@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
+  Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups              
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  stack handover: export                                                                                          p-0030
+                                                                                                                        
+  from       control station office                                                                                     
+  submitted  10-30 15:00                                                                                                
+  expires    11-13 15:00                                                                                                
+  state      open                                                                                                       
+                                                                                                                        
+  Proposed                                                                                                              
+  stack            shop                                                                                                 
+  other host       host-b   ╔═ Handover: export ═══════════════════════════════════════════╗                            
+  key fingerprint  SHA256:0+║ ⚠ Approve proposal p-0030 and export the stack shop for      ║                            
+    Compare the fingerprint ║   host-b now?                                                ║Proposals or in 'qhost stack
+    handover list'. They mus║                                                              ║                            
+                            ║ Yes runs the command shown. It stops the stack, exports it   ║                            
+  Effect if applied now     ║ encrypted for the key of the other host and keeps the        ║                            
+    The whole effect is work║ archive for the control station to fetch. If the proposal or ║e check, the preview of the 
+    import or the plan of th║ the effect differs from what you read, nothing is done. The  ║                            
+                            ║ progress shows on the terminal.                              ║                            
+                            ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║                            
+                            ║   --confirm --expect-effect SHA256:effectfingerprintexample  ║                            
+                            ║   --output json                                              ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ ? help ] [ k actions ]                                                                                                

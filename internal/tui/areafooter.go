@@ -36,5 +36,5 @@ func (m *Model) listAreaFooter(common, nav []kittui.Hint) []kittui.Hint {
 	case m.pv.open:
 		return append(append(append([]kittui.Hint{back}, m.proposalHints()...), common...), scrollHints()...)
 	}
-	return m.listFooter(m.propList, len(m.propByID), textKeyDetails, common, nav)
+	return m.listFooter(m.propList, len(m.propByID)+len(m.prop.hov), textKeyDetails, common, nav)
 }
