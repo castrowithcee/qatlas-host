@@ -8,7 +8,7 @@
   Swap          1.0 GiB / 2.0 GiB  50 %                 
   /srv/example  95.0 GiB / 100.0 GiB  95 %              
   Read every 30 s: the host service has no live stream. 
-  Deployment ───────────────────────────────────────────
-  Attention                                             
-> photo-album  rollback                                 
-enter open  esc back  q quit  ? help  k actions         
+                                                        
+                                                        
+[ enter open ] [ esc back ] [ m menu ] [ R reload ]     
+[ q quit ] [ ? help ] [ k actions ]           ↑/↓ choose

@@ -31,10 +31,10 @@
                                    ╭───────────────────────────────────────────────────────────────────────────────────╮
   Erwarteter Status                │ 200                                                                               │
                                    ╰───────────────────────────────────────────────────────────────────────────────────╯
-                                   ╭───────────────────────────────────────────────────────────────────────────────────╮
-  Bereit innerhalb                 │ 5m                                                                                │
-                                   ╰───────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
                                                                                                                         
+                                                                                                                        
+                                                                                                                        
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-← vorherige Seite  → nächste Seite  e Update-Regeln  b Backup  esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Aktionen  
+[ ← vorherige Seite ] [ → nächste Seite ] [ e Update-Regeln ] [ b Backup ] [ p Compose ] [ H Prüfung ] [ esc Zurück ]   
+[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                     

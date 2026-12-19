@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                 [ S stop ] [ ctrl+r restart ] [ o Log ]
       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS  DURCH QHOST, 7 T.                    
       ──────────────────────────────────────────────────────────────────────────────────────────────                    
   ▾ ■ eigener Stack demo-stack (2)                                                                                      
@@ -11,10 +10,11 @@
   ▾ ■ einzelne Container (1)                                                                                            
       example-cache      ok        example.invalid/cache:7    45s       0          -                                    
   ▾ ■ fremdes Projekt legacy-blog (2)                                                                                   
-      legacy-blog-db-1   ges╔═ stop ═══════════════════════════════════════════════════════╗                            
-      legacy-blog-web-1  ok ║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║                            
-  ▾ ■ fremdes Projekt wiki [║   stoppen (stop)?                                            ║                            
-      wiki-app-1         Neu║                                                              ║                            
+      legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0          -                                    
+      legacy-blog-web-1  ok ╔═ stop ═══════════════════════════════════════════════════════╗                            
+  ▾ ■ fremdes Projekt wiki [║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║                            
+      wiki-app-1         Neu║   stoppen (stop)?                                            ║                            
+                            ║                                                              ║                            
                             ║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║                            
                             ║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║                            
                             ║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║                            
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? Hilfe  k Aktionen                                                                                                  1/6
+[ ? Hilfe ] [ k Aktionen ]                                                                                           1/6

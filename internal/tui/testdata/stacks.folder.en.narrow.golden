@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Changes Runs Containers Proposals +5›          
 ────────────────────────────────────────────────────────
-                   [ p pause ] [ u update ] [ a deploy ]
           STACK                    CURRENT  AVAILABLE  S
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/stacks-example (6)  clone               …
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-enter details  / search  space tick  ? help  k actions  
+[ a deploy ] [ u update ] [ p pause ] [ enter details ] 
+[ ? help ] [ k actions ]                                

@@ -3,22 +3,22 @@
  (Allgemein)Zeitplan Host-Kanäle Speicher Bereiche +1›  
 ────────────────────────────────────────────────────────
                      ╔═════════════════════════════════╗
-> Design             ║ catppuccin mocha              ▾ ║
+> Theme              ║ catppuccin mocha              ▾ ║
                      ╚═════════════════════════════════╝
-                     die Farben der Oberfläche          
-                     ╭─────────────────────────────────╮
-  ╔═ Änderungen verwerfen ═══════════════════════════╗ │
-  ║ ⚠ Die Änderungen an diesem Formular verwerfen?   ║─╯
-  ║                                                  ║─╮
-  ║ Die Änderungen, die Sie hier gemacht haben,      ║ │
-  ║ gehen verloren.                                  ║─╯
-  ║                                                  ║─╮
-  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ │
-  ║ y ja, ausführen  n/esc/enter abbrechen           ║─╯
-  ╚══════════════════════════════════════════════════╝─╮
-  Symbole            │ Unicode                       ▾ │
-                     ╰─────────────────────────────────╯
+                     Die Farben der Oberfläche; terminal
+                     übernimmt die Ihres Terminals.     
+  ╔═ Änderungen verwerfen ═══════════════════════════╗─╮
+  ║ ⚠ Die Änderungen an diesem Formular verwerfen?   ║ │
+  ║                                                  ║─╯
+  ║ Die Änderungen, die Sie hier gemacht haben,      ║─╮
+  ║ gehen verloren.                                  ║ │
+  ║                                                  ║─╯
+  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║─╮
+  ║ y ja, ausführen  n/esc/enter abbrechen           ║ │
+  ╚══════════════════════════════════════════════════╝─╯
   …                                                     
                                                         
+                                                        
+                                                        
 [ F2 speichern ]  [ esc Verwerfen ]                     
-? Hilfe  k Aktionen                                     
+[ ? Hilfe ] [ k Aktionen ]                              

@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Changes Runs Containers Proposals +5›          
 ────────────────────────────────────────────────────────
-                [ d release ] [ A add remote ] [ n add ]
           STACK                    CURRENT  AVAILABLE  S
           ──────────────────────────────────────────────
 > ▾ [ ] ■ /srv/local-example (0)   local               …
@@ -21,4 +20,5 @@
 │ poll failed: the working copy has uncommitted        │
 │ changes in demo/compose.yaml                         │
 ╰──────────────────────────────────────────────────────╯
-enter details  / search  space tick  ? help  k actions  
+[ n add ] [ A add remote ] [ d release ]                
+[ enter details ] [ / search ] [ ? help ] [ k actions ] 

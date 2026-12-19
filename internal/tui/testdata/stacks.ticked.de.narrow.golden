@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
-                   [ p pause ] [ u update ] [ a deploy ]
       STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
       ──────────────────────────────────────────────────
   [x] demo-stack   1.4.2    1.5.0      deployt  1 Warnu…
@@ -11,4 +10,5 @@
   [ ] photo-album  2.0.1    Fehler     Rollba…  1 Fehler
 > [ ] web-shop     5.2.0,…  6.0.0 (n…  läuft    keine   
   [x] wiki         1.41.0   ungeprüft  gepinnt  2 Warnu…
-enter Details  / Suchen  ? Hilfe  k Aktionen            
+[ a deploy ] [ u update ] [ p pause ] [ enter Details ] 
+[ ? Hilfe ] [ k Aktionen ]                              

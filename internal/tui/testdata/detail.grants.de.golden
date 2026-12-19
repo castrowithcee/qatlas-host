@@ -3,7 +3,6 @@
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
-                             [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                                                    
                                                                                 
   Modus    automatisch                                                          
@@ -45,4 +44,5 @@
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                                                    │
-G Registries prüfen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                
+[ o Log ] [ u update ] [ B zurück auf Stand davor ]                             
+[ s Einstellungen entfernen ] [ G Registries prüfen ] [ ? Hilfe ] [ k Aktionen ]

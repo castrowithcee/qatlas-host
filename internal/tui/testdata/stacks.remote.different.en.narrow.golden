@@ -20,5 +20,5 @@
   Paths that differ (12)                                
     demo/compose.yaml                                   
     demo/.env                                           
-    wiki/compose.yaml                                   
-y put and push  n/esc/enter cancel  ? help  k actions   
+[ y put and push ] [ n/esc/enter cancel ] [ ? help ]    
+[ k actions ]                          ↑/↓ scroll  18/33

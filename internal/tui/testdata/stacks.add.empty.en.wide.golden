@@ -21,4 +21,4 @@
     No permission changes: the service can write already.                                                               
     The folder is added to the systemd drop-in of the service, which restarts once.                                     
                                                                                                                         
-y create empty  w clone a repository  n/esc/enter cancel  ? help  k actions                                   ↑/↓ scroll
+[ y create empty ] [ w clone a repository ] [ n/esc/enter cancel ] [ ? help ] [ k actions ]                   ↑/↓ scroll

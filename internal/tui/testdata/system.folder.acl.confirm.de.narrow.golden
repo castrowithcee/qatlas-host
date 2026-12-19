@@ -2,23 +2,23 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   Benutzer Gruppen(Ordner)Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
-                                                [ a Zugriffsliste ] [ e ändern ]
 ╭─ /srv/media ─────────────────────────────────────────────────────────────────╮
-│ Art: O╔═ Host ändern ════════════════════════════════════════════════╗       │
-│ Besitz║ ⚠ Ändern, wer /srv/media nutzen darf: für diesen Ordner,     ║       │
-│ Gruppe║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║       │
-│ Alle a║   Danach: nichts (---).                                      ║       │
-│ Modus:║                                                              ║       │
-│ Zusätz║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║       │
-│ Benutz║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║ruppe  │
-│ begren║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║       │
-│ Gruppe║ rückgängig machen.                                           ║       │
-│ Neue D║ $ [builtin] folder-acl-edit /srv/media once                  ║       │
-│ Benutz║   access:user:ben=---                                        ║       │
-│ Mit ei║                                                              ║ag     │
-│ hier k║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║t ist  │
-│ ebenfa║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
-╰───────╚══════════════════════════════════════════════════════════════╝───────╯
+│ Art: Ordner                                                                  │
+│ Besitz╔═ Host ändern ════════════════════════════════════════════════╗       │
+│ Gruppe║ ⚠ Ändern, wer /srv/media nutzen darf: für diesen Ordner,     ║       │
+│ Alle a║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║       │
+│ Modus:║   Danach: nichts (---).                                      ║       │
+│ Zusätz║                                                              ║       │
+│ Benutz║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║ruppe  │
+│ begren║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║       │
+│ Gruppe║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║       │
+│ Neue D║ rückgängig machen.                                           ║       │
+│ Benutz║ $ [builtin] folder-acl-edit /srv/media once                  ║       │
+│ Mit ei║   access:user:ben=---                                        ║ag     │
+│ hier k║                                                              ║t ist  │
+│ ebenfa║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
+╰───────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────╯
+        ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
-? Hilfe  k Aktionen                                                             
+[ ? Hilfe ] [ k Aktionen ]                                                      

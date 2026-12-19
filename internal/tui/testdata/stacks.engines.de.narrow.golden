@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
-                   [ p pause ] [ u update ] [ a deploy ]
 ╔═ Engine system ══════════════════════════════════════╗
 ║           STACK                    VERSION  VERFÜGBA ║
 ║           ────────────────────────────────────────── ║
@@ -23,4 +22,5 @@
                                                         
                                                         
                                                         
-enter Details  / Suchen  ? Hilfe  k Aktionen            
+[ a deploy ] [ u update ] [ p pause ] [ enter Details ] 
+[ ? Hilfe ] [ k Aktionen ]                              

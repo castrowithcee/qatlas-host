@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ N reject ] [ A approve ]
   stack settings                                                          p-0011
                                                                                 
   from       ana (1001)                                                         
@@ -21,4 +20,5 @@
     !! backup.command[2]                                                        
        - before: -                                                              
        + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz
-esc back  space hide content  m menu  R reload  q quit  ? help  k actions  18/41
+[ A approve ] [ N reject ] [ esc back ] [ space hide content ] [ m menu ]       
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]               ↑/↓ scroll  18/41

@@ -2,11 +2,11 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
   ‹+4 Proposals |(Credentials)Maintenance window +3›    
 ────────────────────────────────────────────────────────
-                                  [ d remove ] [ n add ]
   NAME                STORED                            
   ────────────────────────────────────                  
 > registry.docker.io  2026-10-30 09:00                  
   github.com          2026-10-29 09:00                  
+                                                        
   ╔═ Credentials ════════════════════════════════════╗  
   ║ ⚠ Delete the credential registry.docker.io?      ║  
   ║                                                  ║  
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-? help  k actions                                    1/2
+[ ? help ] [ k actions ]                             1/2

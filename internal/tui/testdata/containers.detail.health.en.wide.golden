@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                 [ S stop ] [ ctrl+r restart ] [ o log ]
   demo-stack-app-1                                                                                                      
                                                                                                                         
   group                       own stack demo-stack                                                                      
@@ -37,4 +36,5 @@
 ╭─ Labels ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ com.docker.compose.project=demo-stack                                                                                │
 │ com.docker.compose.service=app                                                                                       │
-esc back  s start  a stack detail  m menu  R reload  q quit  ? help  k actions                         ↑/↓ scroll  34/39
+[ o log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ] [ a stack detail ] [ m menu ] [ R reload ] [ q quit ]  
+[ ? help ] [ k actions ]                                                                               ↑/↓ scroll  34/39

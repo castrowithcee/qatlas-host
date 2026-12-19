@@ -2,7 +2,6 @@
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Users  (Groups)  Folders   Proposals   Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                 [ d delete ] [ r rename ] [ e members ] [ n new group ]
       NAME        GID    MEMBERS                                                                                        
       ──────────────────────────                                                                                        
   ▾ ■ Groups (5)                                                                                                        
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter members  / search  m menu  R reload  q quit  ? help  k actions                                    ↑/↓ choose  1/13
+[ n new group ] [ e/enter members ] [ r rename ] [ d delete ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]
+[ k actions ]                                                                                           ↑/↓ choose  1/13

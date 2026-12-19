@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                          [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack                ╔═ Take over versions ═════════════════════════════════════════╗                            
                             ║ ⚠ Set the image versions of demo-stack to those mail-relay   ║                            
   mode      automatic       ║   runs?                                                      ║                            
@@ -21,4 +20,5 @@
 │ APP_VERSION  1.4.2 -> 1.5.║ [ yes, do it ]  [ enter cancel ]                             ║                           │
 │   source example/app      ║ y yes, do it  n/esc/enter cancel                             ║                           │
 │   1.5.0  Spring release  2╚══════════════════════════════════════════════════════════════╝                           │
-? help  k actions                                                                                                  17/66
+│     Adds a dark theme.                                                                                               │
+[ ? help ] [ k actions ]                                                                                           18/66

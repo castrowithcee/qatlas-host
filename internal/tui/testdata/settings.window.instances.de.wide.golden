@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
 > Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten(Wartungsfenster)Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                     [ I Instanz ] [ n eigenes Fenster ]
   Instanz: system                                                                                                       
 ╭─ system ────────────────────────────────────────────────────────────────────────────────────────────── Host-Fenster ─╮
 │ Tage: so                                                                                                             │
@@ -27,4 +26,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-← vorherige Seite  → nächste Seite  d Host folgen  esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen      
+[ n eigenes Fenster ] [ I Instanz ] [ ← vorherige Seite ] [ → nächste Seite ] [ d Host folgen ] [ esc Zurück ]          
+[ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                     

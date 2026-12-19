@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ N reject ] [ A approve ]
   storage cleanup                                                         p-0040
                                                                                 
   why proposed: disk is filling up                                              
@@ -21,4 +20,5 @@
     (action log, service log, release note cache) are deleted for good, as each 
     store would delete them itself at its next write. Entries inside their      
     retention are kept. A deleted entry cannot be restored. Backups, run        
-esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  18/19
+[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ ? help ] [ k actions ]                                       ↑/↓ scroll  18/19

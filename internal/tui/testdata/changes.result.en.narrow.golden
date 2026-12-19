@@ -19,6 +19,6 @@
   step   run mail-relay at 222222222222 (commit)        
   result rolled-back                                    
                                                         
-                                                        
 [ L on ]  [ / ]  [ w off ]  [ t off ]     lines 1-2 of 2
-enter log  / search  L follow  ? help  k actions        
+[ enter log ] [ / search ] [ L follow ] [ w wrap lines ]
+[ esc close ] [ q quit ] [ ? help ] [ k actions ]       

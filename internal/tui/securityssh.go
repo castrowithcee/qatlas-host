@@ -235,6 +235,8 @@ func (m *Model) submitSecurityForm(f *settingsForm, v map[kittui.FieldID]kittui.
 		return m.submitFsFile(f, v)
 	case formFsFilePassword:
 		return m.submitFsFilePassword(f, v)
+	case formFsProfile:
+		return m.submitFsProfile(f, v)
 	}
 	return m.submitAssessReason(f, v)
 }

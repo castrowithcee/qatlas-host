@@ -1,7 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
-                   [ s show keys ] [ o way ] [ g group ]
   web.example.org                                       
                                                         
 ╭─ State ──────────────────────────────────────────────╮
@@ -45,4 +44,5 @@
 │ This host still accepts only an older key of this    │
 │ control station. It is moved at its next contact     │
 │ while the purpose area control is on, or by the next │
-esc back  m menu  R reload  q quit  ? help  k actions   
+[ g group ] [ o way ] [ s show keys ] [ esc back ]      
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]        

@@ -130,17 +130,13 @@ func TestTheSwitchInGeneralIsSavedAndAMissingKeyMeansOn(t *testing.T) {
 	m := generalModel(t, s)
 	m.prefs.ReleaseCheck = true
 	send(m, toGeneral...)
-	for m.set.form != nil && string(m.set.form.form.Focused()) != fieldRelease {
-		send(m, "down")
-	}
+	toGeneralField(t, m, uiprefs.FieldReleaseCheck)
 	send(m, "right")
 	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].ReleaseCheck || m.prefs.ReleaseCheck {
 		t.Fatalf("saved %+v", s.calls)
 	}
-	saved := s.calls[0]
-	saved.Keys = nil // the schema of qhost has no rebindable keys
-	if err := uiprefs.Save(path, saved, schema); err != nil {
+	if err := uiprefs.Save(path, s.calls[0], schema); err != nil {
 		t.Fatal(err)
 	}
 	if p, w := uiprefs.Load(path, schema); p.ReleaseCheck || len(w) != 0 {

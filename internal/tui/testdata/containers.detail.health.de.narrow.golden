@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +4›               
 ────────────────────────────────────────────────────────────────────────────────
-                                          [ n übernehmen ] [ s start ] [ o Log ]
   legacy-blog-db-1                                                              
                                                                                 
   Gruppe                          fremdes Projekt legacy-blog                   
@@ -21,4 +20,5 @@
 ╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
 │ keine                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  S stop  ctrl+r restart  R Neu laden  q Beenden  ? Hilfe  k Aktionen 
+[ o Log ] [ s start ] [ n übernehmen ] [ esc Zurück ] [ S stop ]                
+[ ctrl+r restart ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     

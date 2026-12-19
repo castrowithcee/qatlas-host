@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster(Benachrichtigungen)Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                       [ F Host folgen ] [ d entfernen ] [ s Test senden ] [ e ändern ] [ n hinzufügen ]
   Diese Instanz sendet über ihre eigenen Kanäle unten, nicht über die des Hosts.                                        
   NAME      TYP      EREIGNISSE          BERICHT  ZIEL                                                                  
   ─────────────────────────────────────────────────────────────────────────────────────────                             
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                       ↑/↓ Auswählen  1/2
+[ n hinzufügen ] [ e ändern ] [ s Test senden ] [ d entfernen ] [ F Host folgen ] [ esc Zurück ] [ m Menü ]             
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                              ↑/↓ Auswählen  1/2

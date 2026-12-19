@@ -2,7 +2,6 @@
   Overview Host Security[Backups]Monitoring Software Network Deployment Platform
    Targets  (Regular backup)                                                    
 ────────────────────────────────────────────────────────────────────────────────
-                                                                 [ E switch on ]
 ╭─ Regular backup ────────────────────────────────────────────── switched off ─╮
 │ Target: none chosen yet                                                      │
 │ Time: sun 01:00 UTC (the backup place of the schedule)                       │
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-I import file  m menu  R reload  q quit  ? help  k actions            ↑/↓ choose
+[ E switch on ] [ I import file ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] 
+[ k actions ]                                                         ↑/↓ choose

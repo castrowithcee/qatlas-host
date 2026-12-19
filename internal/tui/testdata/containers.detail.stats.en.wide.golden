@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                 [ S stop ] [ ctrl+r restart ] [ o log ]
   uptime                      3h2m                                                                                      
   restarts                    0                                                                                         
   restarts by qhost (7 days)  0                                                                                         
@@ -37,4 +36,5 @@
 │ APP_MODE                                                                                                             │
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc back  s start  a stack detail  W period  m menu  R reload  q quit  ? help  k actions               ↑/↓ scroll  39/39
+[ o log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ] [ a stack detail ] [ W period ] [ m menu ] [ R reload ]
+[ q quit ] [ ? help ] [ k actions ]                                                                    ↑/↓ scroll  39/39

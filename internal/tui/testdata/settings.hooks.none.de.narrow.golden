@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
 > ‹+7 Benachrichtigungen(Webhooks)Backups               
 ────────────────────────────────────────────────────────
-                              [ n Empfänger einrichten ]
 ╭─ Webhooks ────────────────────── nicht eingerichtet ─╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er     │
 │ lässt den Aufruf einer geheimen Adresse qhost sofort │
@@ -21,4 +20,5 @@
                                                         
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     
-esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Aktionen 
+[ n Empfänger einrichten ] [ esc Zurück ]               
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

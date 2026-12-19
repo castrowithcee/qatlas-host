@@ -3,7 +3,6 @@
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   ╔═ Zurück auf den Stand davor ═════════════════════╗  
   ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf   ║  
   ║   20261030T140200Z-0000000c zurücksetzen?        ║  
@@ -16,9 +15,10 @@
 ╰─║ Mit Daten: Alles seit diesem Update Geschriebene ║─╯
 ╭─║ geht verloren.                                   ║─╮
 │ ║ Nur Version: Die Daten bleiben, die alte Version ║ │
-│ ║ Zeilen 1-5 von 8                                 ║ │
-╰─║                                                  ║─╯
-╭─║ [ nur Version ]  [ enter abbrechen ]             ║─╮
+│ ║ versteht migrierte Daten womöglich nicht.        ║ │
+╰─║ Zeilen 1-6 von 8                                 ║─╯
+╭─║                                                  ║─╮
+│ ║ [ nur Version ]  [ enter abbrechen ]             ║ │
 │ ║ v nur Version  n/esc/enter abbrechen             ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-? Hilfe  k Aktionen                                17/74
+[ ? Hilfe ] [ k Aktionen ]                         18/74

@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Platform]    
    General   Schedule  (Host channels)  Storage   Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                           [ $ vault ] [ d remove ] [ s send test ] [ e edit ] [ n add ]
     Vault: open. It encrypts the credentials of the host and opens by itself after a restart.                           
   NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
   ──────────────────────────────────────────                                                                            
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? help  k actions                                                                                                    1/1
+                                                                                                                        
+[ ? help ] [ k actions ]                                                                                             1/1

@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                             [ n adopt ]
       NAME               STATE       IMAGE                      UPTIME  RESTARTS  BY QHOST, 7 D                         
       ─────────────────────────────────────────────────────────────────────────────────────────                         
 > ▸ ■ foreign project legacy-blog (2)                                                                                   
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter details  / search  o log  s start  S stop  ctrl+r restart  m menu  R reload  q quit  ? help  k actions            
+[ n adopt ] [ enter details ] [ / search ] [ o log ] [ s start ] [ S stop ] [ ctrl+r restart ] [ M adopt several ]      
+[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                              ↑/↓ choose  1/6

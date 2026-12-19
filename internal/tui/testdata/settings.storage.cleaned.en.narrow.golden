@@ -2,13 +2,13 @@
   ‹+1 Host Security Backups Monitoring Software Network Deployment[Platform]    
    General   Schedule   Host channels  (Storage)  Areas   Profiles              
 ────────────────────────────────────────────────────────────────────────────────
-                                                                  [ u clean up ]
   SERVICE        NAME                    SIZE  OLDEST ENTRY      RETENTION      
   ──────────────────────────────────────────────────────────────────────────────
 > Host           Usage history        3.0 MiB  2026-10-02 03:04  raw 24h, minut…
-  Host  ╔═ Done ═══════════════════════════════════════════════════════╗        
-  Deploy║ Cleaned up. 1.0 KiB given back.                              ║        
-  Deploy║                                                              ║ies     
+  Host           Host change records  4.0 KiB  -                 none           
+  Deploy╔═ Done ═══════════════════════════════════════════════════════╗        
+  Deploy║ Cleaned up. 1.0 KiB given back.                              ║ies     
+        ║                                                              ║        
         ║ Host, Usage history: freed 0 B, the file was not compacted   ║        
         ║ because there is too little free space (the folder has 1.0M  ║        
         ║ free, the file needs 3.0M)                                   ║        
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-? help  k actions                                                            1/4
+[ ? help ] [ k actions ]                                                     1/4

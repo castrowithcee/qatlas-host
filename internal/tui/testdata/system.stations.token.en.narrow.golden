@@ -2,7 +2,6 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
 ────────────────────────────────────────────────────────────────────────────────
-      [ d remove ] [ u replace key ] [ p pair with a host ] [ n invite station ]
   Token for the control station office                                          
                                                                                 
   qhost-pair-eyJ2IjoxLCJhZGRyZXNzIjoiMjAzLjAuMTEzLjciLCJwb3J0IjoyMiwiaG9zdF9rZXl
@@ -21,4 +20,5 @@
   key in the token and then swaps the single-use key for its own.               
                                                                                 
                                                                                 
-n/esc/enter close  k actions                                                    
+                                                                                
+[ n/esc/enter close ] [ k actions ]                                             

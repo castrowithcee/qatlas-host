@@ -3,22 +3,22 @@
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
                                                         
+  Modus    automatisch                                  
   ╔═ Erledigt ═══════════════════════════════════════╗  
   ║ Datenordner für den Stack demo-stack angelegt.   ║  
   ║                                                  ║  
-  ║ angelegt: data/db                                ║  
-╭─║ Elternordner: data                               ║─╮
+╭─║ angelegt: data/db                                ║─╮
+│ ║ Elternordner: data                               ║ │
 │ ║ bereits vorhanden: data/files                    ║ │
 │ ║ Lauf 20261031T100000Z-demo-stack bei Commit      ║ │
 │ ║ 222222222222 gestartet                           ║ │
 │ ║                                                  ║ │
-│ ║ [ enter schließen ]                              ║ │
-╰─║ n/esc/enter schließen                            ║─╯
-╭─╚══════════════════════════════════════════════════╝─╮
-│ APP_VERSION  example/app                             │
+╰─║ [ enter schließen ]                              ║─╯
+╭─║ n/esc/enter schließen                            ║─╮
+│ ╚══════════════════════════════════════════════════╝ │
 │   1.4.2 -> 1.5.0  Update verfügbar                   │
 ╰──────────────────────────────────────────────────────╯
-? Hilfe  k Aktionen                                17/81
+╭─ Container ──────────────────────────────────────────╮
+[ ? Hilfe ] [ k Aktionen ]                         18/81

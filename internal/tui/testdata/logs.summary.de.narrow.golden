@@ -2,7 +2,6 @@
   Übersicht Host Sicherheit Backups[Überwachung]Software Netzwerk Deployment +1›
   (Logs)  Alarme                                                                
 ────────────────────────────────────────────────────────────────────────────────
-                                                                    [ f Filter ]
   Fehler: 2, Warnungen: 1, von 2026-03-01 10:00 bis 2026-03-02 10:00, nach      
   Dienst gruppiert. enter zeigt alle Einträge des markierten Dienstes.          
   Gelesen mit: sudo qhost logs --output json                                    
@@ -21,4 +20,5 @@
 │ Fehler. Das Ergebnis in der Meldung sagt, wie: exit-code (das Programm brach │
 │ mit Fehler ab), signal (es wurde beendet), timeout (es antwortete nicht      │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-enter Einträge  / Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen   
+[ f Filter ] [ enter Einträge ] [ / Suchen ] [ m Menü ] [ R Neu laden ]         
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                      ↑/↓ Auswählen  1/2

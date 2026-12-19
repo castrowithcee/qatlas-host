@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals +5›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-   [ G check registries ] [ s clear settings ] [ o log ]
   mail-relay                                            
                                                         
   mode      manual                                      
@@ -44,4 +43,5 @@
 │   20261028T031000Z-0000000e                          │
 │   qhost/example-host/mail-relay/20261028T031000Z-00… │
 ╰──────────────────────────────────────────────────────╯
-e update rules  R reload  q quit  ? help  k actions     
+[ o log ] [ s clear settings ] [ G check registries ]   
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]        

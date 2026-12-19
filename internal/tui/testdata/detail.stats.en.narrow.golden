@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals +5›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-      [ B back to before update ] [ u update ] [ o log ]
 │ No grants for this stack. z grants a user an action  │
 │ on it.                                               │
 ╰──────────────────────────────────────────────────────╯
@@ -47,4 +46,5 @@
 │   Processes  peak 12, usually at most 10, no limit   │
 │   A limit was reached: memory limit 3 times (2       │
 │   processes ended); 5 new processes refused; CPU     │
-G check registries  R reload  q quit  ? help  k actions 
+[ o log ] [ u update ] [ B back to before update ]      
+[ s clear settings ] [ ? help ] [ k actions ]           

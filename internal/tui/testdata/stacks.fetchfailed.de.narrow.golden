@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
-                    [ F jetzt abrufen ] [ n hinzufügen ]
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   lokal               …
@@ -21,4 +20,5 @@
 Fehler: der Abruf von /srv/stacks-example ist           
 fehlgeschlagen: der Dienst hat die Anfrage abgelehnt:   
 cannot reach git.example.test: connection refused       
-enter Details  / Suchen  ? Hilfe  k Aktionen            
+[ n hinzufügen ] [ F jetzt abrufen ] [ enter Details ]  
+[ ? Hilfe ] [ k Aktionen ]                              

@@ -123,7 +123,7 @@ func (b *fileBuilder) recipeOpen(reg *recipe.Registry, rec recipe.Recipe, do rec
 		return fmt.Sprintf("%s is the reverse proxy already, and only one can run", other)
 	}
 	if !b.hasDocker(reg) {
-		return "it needs Docker; add the recipe " + recipes.DockerRecipeName + " to the file"
+		return "it needs Docker; add the recipe " + recipes.DockerRecipeName
 	}
 	return ""
 }

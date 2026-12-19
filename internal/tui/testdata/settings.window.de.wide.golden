@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
 > Stacks Änderungen Läufe Container Vorschläge | Zugangsdaten(Wartungsfenster)Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                   [ n eigenes Fenster ]
 ╭─ system ────────────────────────────────────────────────────────────────────────────────────────────── Host-Fenster ─╮
 │ Tage: so                                                                                                             │
 │ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC                                                                              │
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-← vorherige Seite  → nächste Seite  d Host folgen  esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen      
+[ n eigenes Fenster ] [ ← vorherige Seite ] [ → nächste Seite ] [ d Host folgen ] [ esc Zurück ] [ m Menü ]             
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                

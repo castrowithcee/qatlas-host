@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ N reject ] [ A approve ]
   maintenance window                                                      p-0012
                                                                                 
   why proposed: Quiet hours for the demo team.                                  
@@ -21,4 +20,5 @@
        - before: "03:00"                                                        
        + after:  "02:30"                                                        
                                                                                 
-esc back  space show content  m menu  R reload  q quit  ? help  k actions  18/19
+[ A approve ] [ N reject ] [ esc back ] [ space show content ] [ m menu ]       
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]               ↑/↓ scroll  18/19

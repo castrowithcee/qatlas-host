@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window +3› 
    ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
-         [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
@@ -21,4 +20,5 @@
 │ demo-stack-db-1  unhealthy                                                   │
 │   example.invalid/db:16  1m                                                  │
 │   command: pg_isready -h localhost                                           │
-G check registries  e update rules  R reload  q quit  ? help  k actions         
+[ o log ] [ u update ] [ B back to before update ] [ s clear settings ]         
+[ G check registries ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]         

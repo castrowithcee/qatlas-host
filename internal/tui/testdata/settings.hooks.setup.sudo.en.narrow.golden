@@ -2,18 +2,18 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
 > ‹+6 Maintenance window Notifications(Webhooks)Backups 
 ────────────────────────────────────────────────────────
-                                   [ n set up receiver ]
 ╭─ Webhooks ────────────────────────────── not set up ─╮
 │ The webhook receiver is not set up. It lets a call   │
+│ of a secret address make qhost check a stack at      │
 │ ╔═ Webhook receiver ═══════════════════════════════╗ │
 │ ║ ⚠ Set up the webhook receiver on 127.0.0.1:8480? ║ │
 │ ║                                                  ║ │
-│ ║ This creates the system user qhost-hook, its     ║ │
-╰─║ configuration and the unit qhost-hook.service    ║─╯
-  ║ and starts it. It changes nothing for the        ║  
-  ║ stacks.                                          ║─╮
-  ║ $ sudo qhost hook-service setup --confirm --yes  ║ │
-  ║   --output json                                  ║─╯
+╰─║ This creates the system user qhost-hook, its     ║─╯
+  ║ configuration and the unit qhost-hook.service    ║  
+  ║ and starts it. It changes nothing for the        ║─╮
+  ║ stacks.                                          ║ │
+  ║ $ sudo qhost hook-service setup --confirm --yes  ║─╯
+  ║   --output json                                  ║  
   ║                                                  ║  
   ║ [ yes, with sudo ]  [ enter cancel ]             ║  
   ║ y yes, with sudo  n/esc/enter cancel             ║  
@@ -21,4 +21,4 @@
                                                         
                                                         
 [ F2 save ]  [ esc discard ]                            
-? help  k actions                                       
+[ ? help ] [ k actions ]                                

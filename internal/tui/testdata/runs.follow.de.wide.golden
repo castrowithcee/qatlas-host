@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen(Läufe)Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                     [ A Log speichern ]
   web-shop                                                                              läuft  20261030T150000Z-0000000b
   step check                                                                                                            
   info compose file is valid                                                                                            
@@ -11,4 +10,5 @@
   step deploy                                                                                                           
   info pull example/shop:5.2.0                                                                                          
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 1-6 von 6
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  R Neu laden  q Beenden  ? Hilfe  k Aktionen       
+[ A Log speichern ] [ / Suchen ] [ L mitlaufen ] [ T Zeitraum ] [ w Zeilen umbrechen ] [ t Zeitstempel ] [ m Menü ]     
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                    ↑/↓ Scrollen

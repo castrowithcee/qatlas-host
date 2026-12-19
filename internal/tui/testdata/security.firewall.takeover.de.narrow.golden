@@ -3,7 +3,6 @@
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
-                                      [ e Port-Grund ] [ n Firewall übernehmen ]
 ╭─ Firewall ──────────────────────────────────────────────────────── nftables ─╮
 │ Firewall: nftables                                                           │
 │ Wer sie führt: ein anderes Werkzeug führt sie, qhost bewertet sie nur        │
@@ -21,4 +20,5 @@
   Drücke N, um nftables in zwei Schritten zu übernehmen, jeder mit eigener      
   Rückfrage. Schritt 1 schaltet ufw mit den Regeln oben ein, während nftables an
   bleibt. Schritt 2 schaltet nftables ab. Meldest du dich nicht neu an und      
-m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen
+[ n Firewall übernehmen ] [ e Port-Grund ] [ m Menü ] [ R Neu laden ]           
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                           ↑/↓ Auswählen

@@ -2,14 +2,14 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log Updates Control stations(Services) 
 ────────────────────────────────────────────────────────────────────────────────
-                                    [ D boot off ] [ ctrl+r restart ] [ S stop ]
   SERVICE             STATE    AT BOOT      DESCRIPTION                         
   ──────────────────────────────────────────────────────────────────────────────
-  demo-b╔═ Change the host ════════════════════════════════════════════╗        
-  demo-w║ ⚠ Stop ssh.service now?                                      ║        
-  qhost-║                                                              ║ceiver …
-> ssh.se║ Stopping SSH can end your own connection if you are          ║        
-  demo-i║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║        
+  demo-batch.service  failed   when needed  Demo nightly batch job              
+  demo-w╔═ Change the host ════════════════════════════════════════════╗        
+  qhost-║ ⚠ Stop ssh.service now?                                      ║ceiver …
+> ssh.se║                                                              ║        
+  demo-i║ Stopping SSH can end your own connection if you are          ║        
+        ║ connected over SSH. On Ubuntu 22.10 and later, ssh.socket    ║        
         ║ starts SSH again at the next connection, so nobody is locked ║        
         ║ out for long. Runs with sudo, goes into the journal and can  ║        
         ║ be undone.                                                   ║        
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-? help  k actions                                                            4/5
+[ ? help ] [ k actions ]                                                     4/5

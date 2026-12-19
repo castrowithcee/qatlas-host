@@ -21,4 +21,4 @@ shows you what the import would do. Nothing is changed before you confirm.
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-F2 save  esc discard  F9 help  F4 actions                                       tab next field  shift+tab previous field
+[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]                          tab next field  shift+tab previous field

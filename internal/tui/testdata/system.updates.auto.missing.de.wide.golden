@@ -2,7 +2,6 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                        [ B Host neu starten ] [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
   Automatische Updates                                                                                                  
   Nicht eingerichtet. Der Dienst des Systems dafür, unattended-upgrades, ist nicht installiert. Das Einrichten          
   installiert ihn nach deiner Bestätigung.                                                                              
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-/ Suchen  e automatische Updates  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                 ↑/↓ Auswählen  1/3
+[ l Liste auffrischen ] [ I alle einspielen ] [ s Sicherheit einspielen ] [ B Host neu starten ]                        
+[ e automatische Updates ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]          1/3

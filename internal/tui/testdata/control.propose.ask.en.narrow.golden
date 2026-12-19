@@ -1,7 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
-            [ p install a recipe ] [ u install updates ]
   web.example.org                                       
                                                         
 ╭─ State ──────────────────────────────────────────────╮
@@ -15,19 +14,19 @@
 │ Load 1/5/15 min       0.50 / 0.40 / 0.30             │
 │ Memory                2.0 GiB / 8.0 GiB  25 %        │
 │ Swap                  0 B / 2.0 GiB  0 %             │
+│ Alerts                2                              │
 │ ╔═ Propose to install updates ═════════════════════╗ │
 │ ║ ⚠ Propose to web.example.org to install all      ║ │
 │ ║   available updates?                             ║ │
 │ ║                                                  ║ │
-│ ║ Nothing changes on web.example.org until an      ║ │
-╰─║ administrator there applies the proposal. That   ║─╯
-╭─║ host checks it with its own rules and may refuse ║─╮
-│ ║ it.                                              ║ │
-╰─║                                                  ║─╯
-╭─║ [ yes, send the proposal ]  [ enter cancel ]     ║─╮
+╰─║ Nothing changes on web.example.org until an      ║─╯
+╭─║ administrator there applies the proposal. That   ║─╮
+│ ║ host checks it with its own rules and may refuse ║ │
+╰─║ it.                                              ║─╯
+╭─║                                                  ║─╮
+│ ║ [ yes, send the proposal ]  [ enter cancel ]     ║ │
 │ ║ y yes, send the proposal  n/esc/enter cancel     ║ │
-│ ╚══════════════════════════════════════════════════╝ │
-╰──────────────────────────────────────────────────────╯
+╰─╚══════════════════════════════════════════════════╝─╯
 ╭─ Pairing ────────────────────────────────────────────╮
 │ Address                         web.example.org      │
 │ Port                            22                   │
@@ -41,4 +40,5 @@
 │ Host key fingerprint                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯
-? help  k actions                                  39/58
+╭─ Backup keys ────────────────────────────────────────╮
+[ ? help ] [ k actions ]                           40/58

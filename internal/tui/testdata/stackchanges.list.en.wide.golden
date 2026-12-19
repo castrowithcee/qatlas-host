@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Uncommitted changes of /srv/stacks-example                                                                            
-  [ diff ]  [ discard ]  [ commit ]                                                                                     
                                                                                                                         
   FILE                     KIND      STACK                                                                              
   ─────────────────────────────────────────────                                                                         
@@ -21,4 +20,5 @@
                                                                                                                         
   A commit takes all files of the list. secrets.env, data folders and new files below a bind mount that holds data      
   belong to the host and are never part of it. New files in a read-only mounted configuration folder are part of it.    
-enter diff  / search  d discard  + commit  esc back  m menu  R reload  q quit  ? help  k actions                        
+[ + commit ] [ d discard ] [ enter diff ] [ / search ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]       
+[ k actions ]                                                                                                           

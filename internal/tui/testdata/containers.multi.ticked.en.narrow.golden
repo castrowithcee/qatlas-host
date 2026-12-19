@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-                                            [ Z move ticked ] [ x tick movable ]
   Target source: /srv/stacks-example                                            
       FOLDER                 ENGINE  RUNNING  STATE                             
       ──────────────────────────────────────────────────────────────────────────
@@ -37,4 +36,5 @@
                                                                                 
                                                                                 
                                                                                 
-enter preview  / search  esc back  space tick  q quit  ? help  k actions        
+[ x tick movable ] [ Z move ticked ] [ enter preview ] [ / search ] [ esc back ]
+[ space tick ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]   1/4

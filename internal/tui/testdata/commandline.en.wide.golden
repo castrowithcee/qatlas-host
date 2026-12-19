@@ -2,13 +2,13 @@
    ◉ Overview   ◎ Host   ▣ S║ : search or run a command…                                   ║Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Contai║                                                              ║bhooks Backups              
 ────────────────────────────║ > go overview    Open the area Overview                      ║────────────────────────────
-                            ║   go host        Open the area Host                          ║ ] [ u update ] [ a deploy ]
-      STACK        CURRENT  ║   go security    Open the area Security                      ║        FINDINGS            
-      ──────────────────────║   go backups     Open the area Backups                       ║──────────────────          
-> [ ] demo-stack   1.4.2    ║   go monitoring  Open the area Monitoring                    ║        1 warning           
-  [ ] mail-relay   3.1      ║   go software    Open the area Software                      ║        none                
-  [ ] old-tool     -        ║   go network     Open the area Network                       ║        none                
-  [ ] photo-album  2.0.1    ║ 1-7 of 140                                                   ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║                                                              ║00      none                
-  [ ] wiki         1.41.0   ║ enter open or confirm  esc back                              ║        2 warnings          
-enter details  / search  spa╚══════════════════════════════════════════════════════════════╝tions        ↑/↓ choose  1/6
+      STACK        CURRENT  ║   go host        Open the area Host                          ║        FINDINGS            
+      ──────────────────────║   go security    Open the area Security                      ║──────────────────          
+> [ ] demo-stack   1.4.2    ║   go backups     Open the area Backups                       ║        1 warning           
+  [ ] mail-relay   3.1      ║   go monitoring  Open the area Monitoring                    ║        none                
+  [ ] old-tool     -        ║   go software    Open the area Software                      ║        none                
+  [ ] photo-album  2.0.1    ║   go network     Open the area Network                       ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║ 1-7 of 140                                                   ║00      none                
+  [ ] wiki         1.41.0   ║                                                              ║        2 warnings          
+[ a deploy ] [ u update ] [ ║ enter open or confirm  esc back                              ║ ] [ / search ]             
+[ space tick ] [ n add ] [ Q╚══════════════════════════════════════════════════════════════╝ons ]        ↑/↓ choose  1/6

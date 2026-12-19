@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
   ‹+6 Maintenance window(Notifications)Webhooks Backups 
 ────────────────────────────────────────────────────────
-       [ d remove ] [ s send test ] [ e edit ] [ n add ]
   This instance sends through its own channels below,   
   not through those of the host.                        
   NAME      TYPE     EVENTS              TARGET         
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-esc back  R reload  q quit  ? help  k actions           
+[ n add ] [ e edit ] [ s send test ] [ d remove ]       
+[ F follow host ] [ esc back ] [ ? help ] [ k actions ] 

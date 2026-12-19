@@ -20,5 +20,5 @@
     Containers of the folder run in the engine system, not in rootless:alice.   
     Deploying would start a second set in rootless:alice and leave the others   
     running; nothing moves them.                                                
-    owner: root, group: root, mode: 0755                                        
-y yes, do it  w with a remote  n/esc/enter cancel  ? help  k actions       19/52
+[ y yes, do it ] [ w with a remote ] [ n/esc/enter cancel ] [ ? help ]          
+[ k actions ]                                                  ↑/↓ scroll  18/52

@@ -36,5 +36,5 @@
       sha256:example-effect-for-tests-only-0000000000000
       000000000000000 --yes --output json --            
       /srv/empty-example                                
-                                                        
-y crea…  w clone…  n/esc/enter cancel  ? help  k actions
+[ y create empty ] [ w clone a repository ]             
+[ n/esc/enter cancel ] [ ? help ] [ k actions ]         

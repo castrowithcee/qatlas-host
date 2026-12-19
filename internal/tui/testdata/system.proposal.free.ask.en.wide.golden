@@ -2,7 +2,6 @@
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                  [ N reject ] [ A run ]
   PROPOSAL  KIND           FROM  REASON                                     SUBMITTED    EXPIRES      STATE             
   ────────────────────────────────────────────────────────────────────────────────────────────────────────────          
   h-0001    host change    ben   Cleo needs to build images for the demo …  10-30 16:00  11-13 16:00  open              
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? help  k actions                                                                                                    5/5
+                                                                                                                        
+[ ? help ] [ k actions ]                                                                                             5/5

@@ -2,13 +2,13 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
   ‹+6 Maintenance window(Notifications)Webhooks Backups 
 ────────────────────────────────────────────────────────
-       [ d remove ] [ s send test ] [ e edit ] [ n add ]
   This instance sends through its own channels below,   
   not through those of the host.                        
   NAME      TYPE     EVENTS              TARGET         
   ──────────────────────────────────────────────────────
-> ╔═ Notifications ══════════════════════════════════╗  
-  ║ ⚠ Send a test message through ops-hook?          ║t…
+> ops-hook  webhook  failed,rolled-back  -              
+  ╔═ Notifications ══════════════════════════════════╗t…
+  ║ ⚠ Send a test message through ops-hook?          ║  
   ║                                                  ║  
   ║ One short message is sent to the channel,        ║  
   ║ without retries.                                 ║  
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-? help  k actions                                    1/2
+[ ? help ] [ k actions ]                             1/2

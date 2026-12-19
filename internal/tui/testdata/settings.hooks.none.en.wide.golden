@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
 > Stacks Changes Runs Containers Proposals | Credentials Maintenance window Notifications(Webhooks)Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                   [ n set up receiver ]
 ╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────────────────── not set up ─╮
 │ The webhook receiver is not set up. It lets a call of a secret address make qhost check a stack at once. A first     │
 │ setup listens only on this host, on 127.0.0.1:8480, unless the address below says otherwise.                         │
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-← previous page  → next page  e address  esc back  m menu  R reload  q quit  ? help  k actions                          
+[ n set up receiver ] [ ← previous page ] [ → next page ] [ e address ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] 
+[ ? help ] [ k actions ]                                                                                                

@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                          [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -37,4 +36,5 @@
 │ No webhook receiver is set up. Set it up under Deployment > Webhooks.                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Grants ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-? help  k actions                                                                                                  33/66
+│ A grant applies to the user and to every agent working under the account of the user.                                │
+[ ? help ] [ k actions ]                                                                                           34/66

@@ -2,7 +2,6 @@
 >  ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                            [ K check all ] [ G check registries ] [ p pause ] [ u update ] [ a deploy ]
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   local                                               poll failed: the working copy ha…
@@ -37,4 +36,5 @@
                                                                                                                         
 warning: 5 open proposals wait for you: 3 under Deployment > Proposals, 2 under Host > Proposals. Open them from the    
 menu (m).                                                                                                               
-enter details  / search  space tick  n add  ← previous area  → next area  tab zone  R reload  q quit  ? help  k actions 
+[ a deploy ] [ u update ] [ p pause ] [ G check registries ] [ K check all ] [ enter details ] [ / search ]             
+[ space tick ] [ n add ] [ ← previous area ] [ → next area ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]           

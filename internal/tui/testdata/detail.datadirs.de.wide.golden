@@ -3,7 +3,6 @@
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-             [ s Einstellungen entfernen ] [ D Datenordner anlegen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -21,4 +20,5 @@
 │   1.4.2 -> 1.5.0  Update verfügbar                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-G Registries prüfen  e Update-Regeln  b Backup  p Compose  R Neu laden  q Beenden  ? Hilfe  k Aktionen                  
+[ o Log ] [ u update ] [ B zurück auf Stand davor ] [ D Datenordner anlegen ] [ s Einstellungen entfernen ]             
+[ G Registries prüfen ] [ e Update-Regeln ] [ b Backup ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]       

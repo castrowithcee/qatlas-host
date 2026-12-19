@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Wartungsfenster                                                         p-0012
                                                                                 
   Begründung: Quiet hours for the demo team.                                    
@@ -21,4 +20,5 @@
        - vorher:  "03:00"                                                       
        + nachher: "02:30"                                                       
                                                                                 
-esc Zurück  space Inhalt zeigen  R Neu laden  q Beenden  ? Hilfe  k Aktionen    
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ space Inhalt zeigen ] [ m Menü ]
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     ↑/↓ Scrollen  18/19

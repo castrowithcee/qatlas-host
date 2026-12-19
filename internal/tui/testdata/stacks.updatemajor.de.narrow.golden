@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten +4›               
 ────────────────────────────────────────────────────────────────────────────────
- [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
       STACK        VERSION      VERFÜGBAR            ZUSTAND   BEFUNDE          
       ────────────────────────────────────────────────────────────────────      
 > [ ] demo-stack   1.4.2        1.5.0 · neuer 2.0.0  deployt   1 Warnung        
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-enter Details  / Suchen  space markieren  q Beenden  ? Hilfe  k Aktionen        
+[ a deploy ] [ u update ] [ p pause ] [ G Registries prüfen ] [ K Alle prüfen ] 
+[ enter Details ] [ / Suchen ] [ space markieren ] [ ? Hilfe ] [ k Aktionen ]   

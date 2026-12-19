@@ -36,5 +36,5 @@
     demo (Ordner demo)                                  
       funktioniert: deploy                              
       funktioniert nicht: backup                        
-      warning secrets-env-not-ignored: secrets.env is   
-y ja, …  w mit …  n/esc/enter abbr…  ? Hilfe  k Aktionen
+[ y ja, ausführen ] [ w mit Remote ]                    
+[ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]    

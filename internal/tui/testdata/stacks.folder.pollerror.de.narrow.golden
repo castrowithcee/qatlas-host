@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
-    [ d lösen ] [ A Remote hinzufügen ] [ n hinzufügen ]
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
 > ▾ [ ] ■ /srv/local-example (0)   lokal               …
@@ -21,4 +20,5 @@
 │ Abruf fehlgeschlagen: the working copy has           │
 │ uncommitted changes in demo/compose.yaml             │
 ╰──────────────────────────────────────────────────────╯
-enter Details  / Suchen  ? Hilfe  k Aktionen            
+[ n hinzufügen ] [ A Remote hinzufügen ] [ d lösen ]    
+[ enter Details ] [ ? Hilfe ] [ k Aktionen ]            

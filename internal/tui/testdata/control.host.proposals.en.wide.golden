@@ -1,7 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ o way ] [ g group ] [ z withdraw ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
 │ Restart needed        yes                                                                                            │
 │ Package list updated  2026-10-28 06:00:00                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -41,4 +40,5 @@
 │ 10-24 09:00  failed: Restart the service worker.service                                                              │
 │ Why a change failed is shown on that host only.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc back  s show keys  m menu  R reload  q quit  ? help  k actions                                     ↑/↓ scroll  55/55
+[ u install updates ] [ p install a recipe ] [ x restart a service ] [ z withdraw ] [ g group ] [ o way ]               
+[ s show keys ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]               ↑/↓ scroll  55/55

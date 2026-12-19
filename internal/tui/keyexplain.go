@@ -60,6 +60,7 @@ var keyNotes = []keyNote{
 	{actShowBans, "Opens the list of blocked addresses on Security > Firewall.", "Öffnet die Liste der gesperrten Adressen unter Sicherheit > Firewall."},
 	{actSkip, "Leaves the offered optional step of the first setup for later. It stays on the list of what is open.", "Lässt den angebotenen optionalen Schritt der Ersteinrichtung für später aus. Er bleibt auf der Liste dessen, was offen ist."},
 	{actFsFile, "Asks for a setup file, checks it against the host and shows what it would do; one confirmation runs it. The file is not stored.", "Fragt nach einer Einrichtungsdatei, prüft sie gegen den Host und zeigt, was sie tun würde. Eine Bestätigung führt sie aus. Die Datei wird nicht gespeichert."},
+	{actFsProfile, "Offers the base and the roles that come with qhost, shows what they would do and runs it after one confirmation. Nothing is stored.", "Bietet die Grundlage und die Rollen an, die qhost mitbringt, zeigt, was sie tun würden, und führt sie nach einer Bestätigung aus. Es wird nichts gespeichert."},
 	{actLogsNext, "Reads the next page of older entries of the system log.", "Liest die nächste Seite älterer Einträge des Systemprotokolls."},
 	{actLogsPrev, "Reads the previous page of newer entries of the system log.", "Liest die vorige Seite neuerer Einträge des Systemprotokolls."},
 	{actRecipeInstall, "Installs the marked tool from its recipe, after the form of its settings and your confirmation.", "Installiert das markierte Werkzeug aus seinem Rezept, nach dem Formular seiner Einstellungen und deiner Bestätigung."},

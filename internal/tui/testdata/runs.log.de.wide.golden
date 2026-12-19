@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen(Läufe)Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                     [ A Log speichern ]
   demo-stack                                                                      erfolgreich  20261030T140200Z-0000000c
   info backup 20261030T140100Z-0123abcd, 12.0 MiB                                                                       
   step deploy                                                                                                           
@@ -11,4 +10,5 @@
   step verify                                                                                                           
   info all services healthy                                                                                             
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 4-9 von 9
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  R Neu laden  q Beenden  ? Hilfe  k Aktionen       
+[ A Log speichern ] [ / Suchen ] [ L mitlaufen ] [ T Zeitraum ] [ w Zeilen umbrechen ] [ t Zeitstempel ] [ m Menü ]     
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                    ↑/↓ Scrollen

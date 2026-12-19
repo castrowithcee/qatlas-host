@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
   Stacks(Changes)Runs Containers Proposals +5›          
 ────────────────────────────────────────────────────────
-               [ N folder ] [ a all ready ] [ + commit ]
   The changes of /srv/local-example could not be read:  
   cannot open the repository                            
       STACK                FILES  STATE                 
@@ -21,4 +20,5 @@
 │ N opens the folder, where a change is discarded and  │
 │ a conflict settled.                                  │
 ╰──────────────────────────────────────────────────────╯
-enter files  / search  space tick  ? help  k actions    
+[ + commit ] [ a all ready ] [ N folder ]               
+[ enter files ] [ / search ] [ ? help ] [ k actions ]   

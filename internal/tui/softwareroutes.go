@@ -265,14 +265,6 @@ func (m *Model) routeHints() []kittui.Hint {
 	return hints
 }
 
-func (m *Model) routeBarActions() []kittui.BarAction {
-	var out []kittui.BarAction
-	for _, h := range m.routeHints() {
-		out = append(out, barButton(h.Action, h.Label))
-	}
-	return out
-}
-
 // markedRoute is the route marked in the list.
 func (m *Model) markedRoute() (routes.Route, bool) {
 	p := &m.sw.rt

@@ -2,14 +2,14 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   Benutzer Gruppen Ordner(Vorschläge)Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A ausführen ]
   VORSCHLAG  ART            VON  BEGRÜNDUNG              EINGEREICHT  ZUSTAND   
   ──────────────────────────────────────────────────────────────────────────────
-  h-0001╔═ Freie Befehle ausführen ════════════════════════════════════╗fen     
-  h-0002║ ⚠ Die 3 Befehle von Vorschlag h-0005 als root ausführen?     ║fen     
-  h-0003║                                                              ║gewendet
-  h-0004║ Der Einreicher hat sie geschrieben und nichts prüft sie. Sie ║gelehnt 
-> h-0005║ laufen nacheinander, der Lauf endet beim ersten, der         ║fen     
+  h-0001     Host-Änderung  ben  Cleo needs to build i…  10-30 16:00  offen     
+  h-0002╔═ Freie Befehle ausführen ════════════════════════════════════╗fen     
+  h-0003║ ⚠ Die 3 Befehle von Vorschlag h-0005 als root ausführen?     ║gewendet
+  h-0004║                                                              ║gelehnt 
+> h-0005║ Der Einreicher hat sie geschrieben und nichts prüft sie. Sie ║fen     
+        ║ laufen nacheinander, der Lauf endet beim ersten, der         ║        
         ║ scheitert, und nichts lässt sich rückgängig machen. Das      ║        
         ║ läuft mit sudo.                                              ║        
         ║ $ sudo qhost proposal run h-0005 --fingerprint fp-h-0005     ║        
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-? Hilfe  k Aktionen                                                          5/5
+[ ? Hilfe ] [ k Aktionen ]                                                   5/5

@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host  [▣ Security]  ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Assessment   SSH   Firewall  (Unusual activity)  First setup                                                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                        [ M mark known ]
   TIME              WHAT HAPPENED           USER   FROM OR DETAIL           KNOWN PLACE                                 
   ─────────────────────────────────────────────────────────────────────────────────────                                 
 > 2026-10-30 09:05  many failed logins             203.0.113.9 12 attempts  no                                          
@@ -34,7 +33,8 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
   Every minute qhost looks for unusual activity on this host: a login from a place it has not seen before, many failed  
   logins, a login as root, a new administrator, a new SSH key or a newly opened port. Each finding is listed here and   
   sent to your notification channels. The first look only learns what is normal and reports nothing.                    
-/ search  m menu  R reload  q quit  ? help  k actions                                                    ↑/↓ choose  1/4
+[ M mark known ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                ↑/↓ choose  1/4

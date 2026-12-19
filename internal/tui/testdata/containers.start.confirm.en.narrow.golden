@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs(Containers)Proposals | Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-                                               [ n adopt ] [ s start ] [ o log ]
       NAME               STATE       IMAGE                      UPTIME  RESTARTS
       ──────────────────────────────────────────────────────────────────────────
   ▾ ■ foreign project legacy-blog (2)                                           
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-? help  k actions                                                            1/6
+                                                                                
+[ ? help ] [ k actions ]                                                     1/6

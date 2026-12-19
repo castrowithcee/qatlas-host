@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                               [ N folder ] [ a all ready ] [ + commit ]
   The changes of /srv/local-example could not be read: cannot open the repository                                       
       STACK                FOLDER               FILES  STATE                                                            
       ──────────────────────────────────────────────────────────────                                                    
@@ -21,4 +20,5 @@
 │ invented detail of run-active                                                                                        │
 │ N opens the folder, where a change is discarded and a conflict settled.                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter files  / search  space tick  m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose  4/5
+[ + commit ] [ a all ready ] [ N folder ] [ enter files ] [ / search ] [ space tick ] [ m menu ] [ R reload ] [ q quit ]
+[ ? help ] [ k actions ]                                                                                 ↑/↓ choose  4/5

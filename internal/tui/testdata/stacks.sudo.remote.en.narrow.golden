@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Changes Runs Containers Proposals +5›          
 ────────────────────────────────────────────────────────
-  The files differ. Yes adds one commit with the files  
   of the host on top of the remote history and pushes   
   it; the remote history is kept and never overwritten. 
                                                         
@@ -37,4 +36,5 @@
       1111111111111111111111111111111111111111 --yes    
       --output json -- /srv/local-example               
       ssh://git.example.test/ops/local-example.git      
-y put and push  n/esc/enter cancel  ? help  k actions   
+[ y put and push ] [ n/esc/enter cancel ] [ ? help ]    
+[ k actions ]                          ↑/↓ scroll  40/40

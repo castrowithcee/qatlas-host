@@ -2,11 +2,11 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Änderungen(Läufe)Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
-            [ v Dienstlog ] [ B zurück auf Stand davor ]
   STACK        START        ERGEBNIS                    
   ─────────────────────────────────────────────────     
-  ╔═ Zurück auf den Stand davor ═════════════════════╗  
-> ║ ⚠ demo-stack auf die Versionen vor dem Update-   ║  
+  web-shop     10-30 15:00  läuft                       
+> ╔═ Zurück auf den Stand davor ═════════════════════╗  
+  ║ ⚠ demo-stack auf die Versionen vor dem Update-   ║  
   ║   Lauf 20261030T140200Z-0000000c zurücksetzen?   ║  
   ║                                                  ║  
   ║ Der Stack wird gestoppt, seine aktuellen Daten   ║  
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-? Hilfe  k Aktionen                                  2/7
+[ ? Hilfe ] [ k Aktionen ]                           2/7

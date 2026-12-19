@@ -2,12 +2,12 @@
 [90m  Overview Host Security Backups Monitoring Software Network Deployment Platform[m
 [90m  Users Groups Folders Proposals Changes Log Updates Control stations Services  [m
 [90m────────────────────────────────────────────────────────────────────────────────[m
-[90m            i  permissions   d  delete   c  copy   r  rename   n  new   e  edit [m
 [90m  root / etc                                                                    [m
 [90m/ hosts                                                                         [m
 [90m  NAME                         SIZE  MODIFIED          RIGHTS     OWNER         [m
-[90m  ──────[m[34m╭─[m[1m Change the host [m[34m────────────────────────────────────────────╮[m[90m        [m
-[90m> hosts [m[34m│[m [1;33m⚠[m [1mWrite the edited file /etc/hosts back in place.[m            [34m│[m[90m        [m
+[90m  ─────────────────────────────────────────────────────────────────────         [m
+[90m> hosts [m[34m╭─[m[1m Change the host [m[34m────────────────────────────────────────────╮[m[90m        [m
+[90m        [m[34m│[m [1;33m⚠[m [1mWrite the edited file /etc/hosts back in place.[m            [34m│[m[90m        [m
 [90m        [m[34m│[m                                                              [34m│[m[90m        [m
 [90m        [m[34m│[m [1;33mThis is a system path: a wrong file here can stop services[m   [34m│[m[90m        [m
 [90m        [m[34m│[m [1;33mor keep the host from starting. Runs with sudo, goes into[m    [34m│[m[90m        [m
@@ -21,4 +21,4 @@
 [90m                                                                                [m
 [90m                                                                                [m
 [90m                                                                                [m
-[90m? help  k actions                                                               [m
+[90m ?  help    k  actions                                                          [m

@@ -15,10 +15,10 @@ nichts.
              ╚═════════════════════════════════════════╝
              Absoluter Pfad des Archivs, einer Datei,   
              die auf .tar.age endet.                    
-             ╭─────────────────────────────────────────╮
-  Passphrase │ leer                                    │
-             ╰─────────────────────────────────────────╯
   …                                                     
                                                         
+                                                        
+                                                        
 [ F2 speichern ]  [ esc Verwerfen ]                     
-F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen      
+[ F2 Speichern ] [ esc verwerfen ] [ F9 Hilfe ]         
+[ F4 Aktionen ]                        tab Nächstes Feld

@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Änderungen(Läufe)Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
-            [ v Dienstlog ] [ B zurück auf Stand davor ]
   ╔═ Zurück auf den Stand davor ═════════════════════╗  
   ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf   ║  
   ║   20261030T140200Z-0000000c zurücksetzen?        ║  
@@ -21,4 +20,5 @@
   ║ [ enter abbrechen ]                              ║  
   ║ d mit Daten  v nur Versi…  n/esc/enter abbrechen ║  
   ╚══════════════════════════════════════════════════╝  
-? Hilfe  k Aktionen                                  2/7
+                                                        
+[ ? Hilfe ] [ k Aktionen ]                           2/7

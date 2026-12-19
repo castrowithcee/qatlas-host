@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                              [ N reject ] [ A approve ]
   channel test                                                                                                    p-0031
                                                                                                                         
   from       ana (1001)                                                                                                 
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc back  m menu  R reload  q quit  ? help  k actions                                                         ↑/↓ scroll
+                                                                                                                        
+[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]           ↑/↓ scroll

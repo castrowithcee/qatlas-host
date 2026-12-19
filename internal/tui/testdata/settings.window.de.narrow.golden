@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
 > ‹+4 Vorschläge | Zugangsdaten(Wartungsfenster)+3›     
 ────────────────────────────────────────────────────────
-                                   [ n eigenes Fenster ]
 ╭─ system ────────────────────────────── Host-Fenster ─╮
 │ Tage: so                                             │
 │ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC              │
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Aktionen 
+[ n eigenes Fenster ] [ esc Zurück ] [ R Neu laden ]    
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                

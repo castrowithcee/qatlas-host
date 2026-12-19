@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment  [⚙ Platform]    
    General   Schedule  (Host channels)  Storage   Areas   Profiles                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                           [ $ vault ] [ d remove ] [ s send test ] [ e edit ] [ n add ]
     Vault: LOCKED, only a person opens it. The credentials of the host cannot be used, so its channels cannot send. $   
     opens it with the passphrase or the recovery key.                                                                   
   NAME       TYPE     EVENTS  REPORT  TARGET                                                                            
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc back  m menu  R reload  q quit  ? help  k actions                                                    ↑/↓ choose  1/1
+[ n add ] [ e edit ] [ s send test ] [ d remove ] [ $ vault ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]
+[ k actions ]                                                                                            ↑/↓ choose  1/1

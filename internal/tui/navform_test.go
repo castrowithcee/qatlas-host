@@ -38,8 +38,8 @@ func TestGeneralSavesTheNavigationAtOnce(t *testing.T) {
 	s := &savedPrefs{}
 	m := generalModel(t, s)
 	send(m, toGeneral...)
-	contains(t, m, "Navigation")
-	send(m, "down", "down", "down", "down", "down") // navigation
+	contains(t, m, "navigation")
+	toGeneralField(t, m, uiprefs.FieldNavigation)
 	send(m, "right")
 	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].Navigation != uiprefs.NavigationPathLine {

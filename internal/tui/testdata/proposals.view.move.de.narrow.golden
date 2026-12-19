@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Umzug in eine Quelle                                                    p-0015
                                                                                 
   von          ana (1001)                                                       
@@ -21,4 +20,5 @@
     bekommt den Ordner /srv/stacks/web.                                         
     Beim Umzug wird es kurz gestoppt und danach aus dem neuen Ordner wieder     
     gestartet. Schlägt ein Schritt fehl, wird alles zurückgenommen.             
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/20
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/20

@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ N reject ] [ A approve ]
   update to a version                                                     p-0030
                                                                                 
   why proposed: The new major version fixes the export we need.                 
@@ -21,4 +20,5 @@
     !! This version is above the ceiling of the stack. The update rules would   
     not take it on their own.                                                   
     !! qhost does not detect changes in how the app is built or configured, such
-esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  18/24
+[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ ? help ] [ k actions ]                                       ↑/↓ scroll  18/24

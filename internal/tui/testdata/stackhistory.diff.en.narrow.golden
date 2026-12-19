@@ -19,6 +19,6 @@
                                                         
                                                         
                                                         
-                                                        
 [ / search ]  [ w off ]  [ # off ]        lines 1-7 of 7
-/ search  esc back  q quit  ? help  k actions           
+[ / search ] [ w wrap lines ] [ # line numbers ]        
+[ esc back ] [ q quit ] [ ? help ] [ k actions ]        

@@ -11,4 +11,4 @@ qhost                                                                           
   Attention                                                                                                             
 > photo-album  rollback                                                                                                 
   demo-stack   ! warnings                                                                                               
-enter open  esc back  m menu  R reload  q quit  ? help  k actions                                         up/down choose
+[ enter open ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                   up/down choose

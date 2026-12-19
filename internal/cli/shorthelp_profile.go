@@ -52,14 +52,25 @@ Example:
 Example:
   sudo qhost profile unassign deviation --confirm`,
 
-	"profile show": `show merges the assigned profiles and prints each building block with the layer it comes from.
+	"profile show": `show merges the assigned profiles and prints each building block with the layer it comes from. With the name of a shipped profile it prints that profile as a file.
 
 - A higher layer that holds a building block replaces it as a whole, so each block has exactly one layer.
 - A profile taken from the profile source also shows its file and commit.
 - A host without an assigned profile prints nothing. It runs without sudo for an administrator in the group qhost.
+- A shipped profile (see profile list) comes out as a commented file in English, or in German with --language de. Save it, change it and assign it.
+
+Examples:
+  qhost profile show --output json
+  qhost profile show secure-base > base.yaml`,
+
+	"profile list": `list prints the profiles that come with qhost: name, layer and a short description.
+
+- The layer says where it fits: base (what every host needs) or role (the purpose of the host).
+- The description is English, or German with --language de.
+- The first setup offers the same profiles; qhost profile show <name> prints one as a file.
 
 Example:
-  qhost profile show --output json`,
+  qhost profile list`,
 
 	"profile compare": `compare shows where this host differs from its assigned profiles.
 

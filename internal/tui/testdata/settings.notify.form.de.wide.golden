@@ -14,11 +14,11 @@
 > Ereignisse ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed  [ ] recovered   ║
              ║  [ ] recovery-failed  [ ] update-available  [ ] patch-available  [ ] not-ready  [ ] ready               ║
              ║  [ ] check-failed  [ ] resource-limit-near (Container nahe an einem Limit)                              ║
-             ║  [ ] recurring-failure (wiederkehrend)                                                                  ║
+             ║  [ ] recurring-failure (wiederkehrend)  [ ] proposal-submitted (Vorschlag)                              ║
              ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-             Leertaste hakt an; nichts angehakt heißt alle                                                              
+             Leertaste hakt an; nichts angehakt heißt alle außer proposal-submitted                                     
                                                                                                                         
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-space Umschalten  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen             tab Nächstes Feld  shift+tab Voriges Feld
+[ space Umschalten ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ] [ k Aktionen ]                     tab Nächstes Feld

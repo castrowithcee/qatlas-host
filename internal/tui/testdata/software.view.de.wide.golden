@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung  [Software]  Netzwerk   Deployment   Plattform                 
   (Rezepte)  Routen                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                     [ d entfernen ] [ e Einstellungen ]
 ╭─ Teststack ──────────────────────────────────────────────────────────────────────────────────────────── installiert ─╮
 │ Betreibt einen Testcontainer als Stack. Nur für Tests.                                                               │
 │                                                                                                                      │
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                            ↑/↓ Auswählen
+                                                                                                                        
+[ e Einstellungen ] [ d entfernen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]  

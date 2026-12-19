@@ -3,7 +3,6 @@
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
 │   compose pull failed: registry unreachable          │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Funktionen ─────────────────────────────────────────╮
@@ -25,4 +24,5 @@
 │   Zu tun: Add the line 'secrets.env' to the          │
 │   .gitignore.                                        │
 ╰──────────────────────────────────────────────────────╯
-R Neu laden  q Beenden  ? Hilfe  k Aktionen             
+[ o Log ] [ u update ] [ B zurück auf Stand davor ]     
+[ s Einstellungen entfernen ] [ ? Hilfe ] [ k Aktionen ]

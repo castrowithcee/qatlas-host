@@ -3,7 +3,6 @@
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
-                                          [ d Port schließen ] [ n Port öffnen ]
 ╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                │
 │ Wer si╔═ Host ändern ════════════════════════════════════════════════╗       │
@@ -21,4 +20,5 @@
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
-? Hilfe  k Aktionen                                                             
+                                                                                
+[ ? Hilfe ] [ k Aktionen ]                                                      

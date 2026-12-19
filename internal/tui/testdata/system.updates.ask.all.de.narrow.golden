@@ -2,7 +2,6 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
-       [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
   ⚠ Alle unten aufgeführten Updates einspielen?                                 
                                                                                 
   Die Updates werden jetzt eingespielt. Das kann mehrere Minuten dauern, und die
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-y ja, mit sudo  n/esc/enter abbrechen  k Aktionen                               
+                                                                                
+[ y ja, mit sudo ] [ n/esc/enter abbrechen ] [ k Aktionen ]                     

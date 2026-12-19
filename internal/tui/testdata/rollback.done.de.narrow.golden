@@ -2,11 +2,11 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Änderungen(Läufe)Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
-            [ v Dienstlog ] [ B zurück auf Stand davor ]
   STACK        START        ERGEBNIS                    
   ─────────────────────────────────────────────────     
-  ╔═ Erledigt ═══════════════════════════════════════╗  
-> ║ Stack demo-stack läuft wieder auf den Versionen  ║  
+  web-shop     10-30 15:00  läuft                       
+> ╔═ Erledigt ═══════════════════════════════════════╗  
+  ║ Stack demo-stack läuft wieder auf den Versionen  ║  
   ║ vor dem Update-Lauf 20261030T140200Z-0000000c.   ║  
   ║                                                  ║  
   ║ Versionen: APP_VERSION 2.0.0 -> 1.9.0            ║  
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-? Hilfe  k Aktionen                                  2/7
+[ ? Hilfe ] [ k Aktionen ]                           2/7

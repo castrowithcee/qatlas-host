@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                            [ K check all ] [ G check registries ] [ p pause ] [ u update ] [ a deploy ]
       STACK        CURRENT      AVAILABLE            MODE          STATE     LAST RUN                     FINDINGS      
       ──────────────────────────────────────────────────────────────────────────────────────────────────────────────    
 > [ ] demo-stack   1.4.2        1.5.0 · newer 2.0.0  auto · minor  deployed  succeeded 10-30 14:02        1 warning     
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter details  / search  space tick  n add  Q import  m menu  R reload  q quit  ? help  k actions        ↑/↓ choose  1/6
+[ a deploy ] [ u update ] [ p pause ] [ G check registries ] [ K check all ] [ enter details ] [ / search ]             
+[ space tick ] [ n add ] [ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        ↑/↓ choose  1/6

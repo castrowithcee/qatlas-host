@@ -3,7 +3,6 @@
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch, Webhook                         
@@ -61,4 +60,5 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Funktionen ─────────────────────────────────────────╮
 │ Deploy  geht                                         │
-? Hilfe  k Aktionen                                57/74
+│   Compose starts the stack from compose.yaml         │
+[ ? Hilfe ] [ k Aktionen ]                         58/74

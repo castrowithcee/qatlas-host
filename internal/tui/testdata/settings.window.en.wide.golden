@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
 > Stacks Changes Runs Containers Proposals | Credentials(Maintenance window)Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                        [ n own window ]
 ╭─ system ─────────────────────────────────────────────────────────────────────────────────────────────── host window ─╮
 │ days: sun                                                                                                            │
 │ start: 03:00, duration: 2h, time zone: UTC                                                                           │
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-← previous page  → next page  d follow host  esc back  m menu  R reload  q quit  ? help  k actions                      
+[ n own window ] [ ← previous page ] [ → next page ] [ d follow host ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]  
+[ ? help ] [ k actions ]                                                                                                

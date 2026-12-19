@@ -114,7 +114,7 @@ const (
 
 // AllEvents lists every event in the order settings and answers show them.
 var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRollbackFailed, EventContainerFailed, EventRecovered,
-	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed, EventResourceLimitNear, EventRecurringFailure}
+	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed, EventResourceLimitNear, EventRecurringFailure, EventProposalSubmitted}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
 var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered,
@@ -221,8 +221,13 @@ func SecretName(channel string) string { return "notify." + channel }
 // KeyName is the credential that holds the signing key of a webhook channel.
 func KeyName(channel string) string { return "notify." + channel + ".key" }
 
+// defaultEvents are the events of all that a channel receives when it selects none: every one but the opt-in events.
+func defaultEvents(all []string) []string {
+	return slices.DeleteFunc(slices.Clone(all), func(e string) bool { return slices.Contains(OptInEvents, e) })
+}
+
 // NormalizeEvents checks the selected events and returns them in canonical order without repeats; none selected
-// means all.
+// means all but the OptInEvents.
 func NormalizeEvents(events []string) ([]string, error) { return normalizeEvents(events, AllEvents) }
 
 // NormalizeHostEvents is NormalizeEvents for a channel of the host, which can also select the events of the host itself.
@@ -232,7 +237,7 @@ func NormalizeHostEvents(events []string) ([]string, error) {
 
 func normalizeEvents(events, all []string) ([]string, error) {
 	if len(events) == 0 {
-		return slices.Clone(all), nil
+		return defaultEvents(all), nil
 	}
 	var out []string
 	for _, e := range all {

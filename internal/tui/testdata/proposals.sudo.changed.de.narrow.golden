@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   ‹+2 Läufe Container(Vorschläge)| Zugangsdaten +4›     
 ────────────────────────────────────────────────────────
-                          [ N ablehnen ] [ A freigeben ]
   Stack-Ordner                                    p-0005
                                                         
   Begründung: The demo stacks live in this folder and   
@@ -14,11 +13,12 @@
   Zustand      offen                                    
                                                         
   Vorgeschlagen                                         
+    Pfad: /srv/files-example                            
   ╔═ Vorschlag freigeben ════════════════════════════╗  
   ║ Der Ordner /srv/files-example oder sein Remote   ║  
   ║ hat sich seit der Prüfung des Vorschlags         ║  
-  ║ geändert. Es wurde nichts angewendet.            ║  
-  ║                                                  ║e 
+  ║ geändert. Es wurde nichts angewendet.            ║e 
+  ║                                                  ║  
   ║ Gib den Vorschlag erneut frei, um ihn im         ║  
   ║ aktuellen Stand zu prüfen.                       ║  
   ║                                                  ║  
@@ -37,4 +37,4 @@
                                                         
                                                         
                                                         
-? Hilfe  k Aktionen                                     
+[ ? Hilfe ] [ k Aktionen ]                              

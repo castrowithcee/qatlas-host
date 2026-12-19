@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +4›               
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ x bewegliche markieren ]
   Zielquelle: /srv/stacks-example                                               
       ORDNER                 ENGINE  LAUFEND  ZUSTAND                           
       ──────────────────────────────────────────────────────────────────────────
@@ -37,4 +36,5 @@
                                                                                 
                                                                                 
                                                                                 
-enter Vorschau  / Suchen  esc Zurück  space markieren  ? Hilfe  k Aktionen      
+[ x bewegliche markieren ] [ enter Vorschau ] [ / Suchen ] [ esc Zurück ]       
+[ space markieren ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]    

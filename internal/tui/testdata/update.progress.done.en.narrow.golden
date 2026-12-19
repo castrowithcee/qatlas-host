@@ -15,12 +15,12 @@
     APP_VERSION: 1.4.2 -> 1.5.0, succeeded              
                                                         
   Log of run 20261031T100000Z-demo-stack                
-  step   backup                                         
   info   backup 20261031T100001Z-0123abcd, 12.0 MiB     
   step   pull                                           
   info   pulling example/app:1.5.0                      
   info   half a line                                    
   step   up                                             
   result succeeded                                      
-[ L on ]  [ / ]  [ w off ]  [ t off ]     lines 3-9 of 9
-enter log  / search  L follow  ? help  k actions        
+[ L on ]  [ / ]  [ w off ]  [ t off ]     lines 4-9 of 9
+[ enter log ] [ / search ] [ L follow ] [ w wrap lines ]
+[ esc close ] [ q quit ] [ ? help ] [ k actions ]       

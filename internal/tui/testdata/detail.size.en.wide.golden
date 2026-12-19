@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                          [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
 │   10-30 14:01  12.0 MiB                                                                                              │
 │ 20261023T031000Z-4567cdef                                                                                            │
 │   10-23 03:10  11.0 MiB                                                                                              │
@@ -21,4 +20,5 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Last runs ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ succeeded  10-30 14:02  update  48s                                                                                  │
-e update rules  b backup  p compose  n set secret  d delete secret  R reload  q quit  ? help  k actions                 
+[ o log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
+[ b backup ] [ p compose ] [ n set secret ] [ d delete secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

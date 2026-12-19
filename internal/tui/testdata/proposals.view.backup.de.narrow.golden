@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Stack sichern                                                           p-0030
                                                                                 
   Begründung: before the release                                                
@@ -21,4 +20,5 @@
     still, das kann lange dauern. An seinen Dateien ändert sich nichts.         
     Der Stack hat jetzt 2 Backups. Danach werden die Backups über seine         
     Aufbewahrungsgrenzen hinaus endgültig gelöscht, die ältesten zuerst.        
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     ↑/↓ Scrollen
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                            ↑/↓ Scrollen

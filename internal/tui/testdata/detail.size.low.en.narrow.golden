@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals +5›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-      [ B back to before update ] [ u update ] [ o log ]
 │ Volume db: at least 2.0 GiB                          │
 │ Images (1): 180.0 MiB, layers that images share      │
 │ count once per image                                 │
@@ -21,4 +20,5 @@
 │ failed  10-29 02:00  poll  850ms                     │
 │   20261029T020000Z-00000010                          │
 │   compose pull failed: registry unreachable          │
-G check registries  R reload  q quit  ? help  k actions 
+[ o log ] [ u update ] [ B back to before update ]      
+[ s clear settings ] [ ? help ] [ k actions ]           

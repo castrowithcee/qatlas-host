@@ -6,14 +6,16 @@ screens: ["platform/general", "title:title.freeswitch", "title:title.history", "
 ---
 # General
 
-This tab is one form with the preferences of this interface: Theme, Start area, Language, Mouse, Icons, Navigation, Editor, Usage line, Footer, Check for new versions and Forget sudo after. Free proposals and Usage history appear too once the host service has answered, and Keep container metrics once a deploy service has. Display name belongs to the host, not to this device, and follows them.
+This tab is one form with the preferences of this interface: the theme, the language, the start view, the navigation, the icons, the mouse, the usage line, the footer, the editor and the check for updates. These fields are the same in every Qatlas tool. Below them stand the fields only qhost has, such as Forget sudo after. Free proposals and Usage history appear too once the host service has answered, and Keep container metrics once a deploy service has. Display name belongs to the host, not to this device, and follows them.
 
 - {next} and {prev} move between the fields.
 - {left} and {right} choose a value in a field with choices. Text fields take typing.
-- {save} stores the values. They apply at once, except the start area, which applies from the next start.
+- {save} stores the values. They apply at once, except the start view, which applies from the next start.
 - {back} discards the changes and returns to the tab line. With unsaved changes it asks first, and {yes} drops them.
 
-Usage line shows or hides the line under the header with CPU, RAM, swap, the fullest disk, GPU and network, measured every two seconds, and measures nothing while it is off. Values from 80 % on are marked as a warning, from 95 % on as a failure. Footer sets one or two lines for the key hints. With two lines, hints give way later. Check for new versions (on by default) lets the interface ask GitHub for a newer stable release at start and then at most once a day, and shows it in the header; `QHOST_NO_UPDATE_CHECK=1` turns the check off whatever the form says.
+With the mouse on, hold Shift to select text as the terminal does.
+
+Usage line shows or hides the line under the header with CPU, RAM, swap, the fullest disk, GPU and network, measured every two seconds, and measures nothing while it is off. Values from 80 % on are marked as a warning, from 95 % on as a failure. Footer sets how many lines the action buttons may take: up to two (the default) or one. What does not fit leaves the footer, and the action overview still lists it. Check for updates (on by default) lets the interface ask GitHub for a newer stable release at start and then at most once a day, and shows it in the header; `QHOST_NO_UPDATE_CHECK=1` turns the check off whatever the form says.
 
 Forget sudo after (5 minutes by default) is the time without a key or mouse input after which qhost runs `sudo -k`, and it runs it when qhost ends too, also on a termination signal. `sudo` remembers the password for a while, for every command in this terminal. Forgetting it means the next action as root asks for the password again, as usual, and nothing new shows on screen. Other terminals keep what they remember. If qhost itself runs as root (`sudo qhost`), there is nothing to forget and the setting does not apply. It is stored as `sudo_forget_minutes` in `~/.qatlas/qhost/tui.yaml`, and an older qhost ignores that key.
 

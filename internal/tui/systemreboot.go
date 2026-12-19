@@ -87,10 +87,10 @@ func (m *Model) askHostReboot() tea.Cmd {
 	return nil
 }
 
-// rebootBarActions is the button of the restart on the updates page, while the host needs one.
-func (m *Model) rebootBarActions() []kittui.BarAction {
+// rebootButtons is the button of the restart on the updates page, while the host needs one.
+func (m *Model) rebootButtons() []kittui.Hint {
 	if m.reboot.read && m.reboot.r.Required {
-		return []kittui.BarAction{{Action: actHostReboot, Label: textKeyHostReboot, Kind: kittui.ButtonDanger}}
+		return []kittui.Hint{dangerButton(actHostReboot, textKeyHostReboot)}
 	}
 	return nil
 }

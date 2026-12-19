@@ -20,5 +20,5 @@
   mail-relay  /srv/stacks-example                       
     mail-relay/.env  geändert                           
                                                         
-  shop, shop-worker  /srv/stacks-example                
-y ja, ausfü…  n/esc/enter abbrechen  ? Hilfe  k Aktionen
+[ y ja, ausführen ] [ n/esc/enter abbrechen ]           
+[ ? Hilfe ] [ k Aktionen ]           ↑/↓ Scrollen  18/34

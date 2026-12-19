@@ -371,14 +371,6 @@ func (m *Model) serviceHints() []kittui.Hint {
 	return hints
 }
 
-func (m *Model) serviceBarActions() []kittui.BarAction {
-	var out []kittui.BarAction
-	for _, h := range m.serviceHints() {
-		out = append(out, barButton(h.Action, h.Label))
-	}
-	return out
-}
-
 // servicesFooter is the key line of the services page.
 func (m *Model) servicesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	p := &m.sys.svc

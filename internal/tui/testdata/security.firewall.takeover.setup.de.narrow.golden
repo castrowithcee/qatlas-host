@@ -3,7 +3,6 @@
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
-                                      [ e Port-Grund ] [ n Firewall übernehmen ]
 ╭─ Firew╔═ Host ändern ════════════════════════════════════════════════╗ables ─╮
 │ Firewa║ ⚠ Firewall von nftables übernehmen, Schritt 1 von 2: ufw mit ║       │
 │ Wer si║   den gezeigten Regeln einschalten?                          ║       │
@@ -16,9 +15,10 @@
 │ nftabl║ muss eine Verbindung vorerst beide Firewalls passieren. Noch ║       │
 │   -> u║ wird nichts abgeschaltet.                                    ║       │
 │ nftabl║ Melde dich vor Ablauf der Frist aus einem anderen Terminal   ║       │
-│   -> n║ Zeilen 1-6 von 13                                            ║       │
-╰───────║                                                              ║───────╯
-  Drücke║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║er      
-  Rückfr║ y ja, mit sudo  n/esc/enter abbrechen                        ║ables an
-  bleibt╚══════════════════════════════════════════════════════════════╝nd      
-? Hilfe  k Aktionen                                                             
+│   -> n║ neu an und führe sudo qhost host confirm <id> aus (die       ║       │
+╰───────║ Zeilen 1-7 von 13                                            ║───────╯
+  Drücke║                                                              ║er      
+  Rückfr║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║ables an
+  bleibt║ y ja, mit sudo  n/esc/enter abbrechen                        ║nd      
+  bestät╚══════════════════════════════════════════════════════════════╝hritt   
+[ ? Hilfe ] [ k Aktionen ]                                                      

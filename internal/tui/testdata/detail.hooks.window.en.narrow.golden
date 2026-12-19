@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals +5›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-      [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                            
                                                         
   mode      automatic                                   
@@ -61,4 +60,5 @@
 │   compose pull failed: registry unreachable          │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Functions ──────────────────────────────────────────╮
-G check registries  R reload  q quit  ? help  k actions 
+[ o log ] [ u update ] [ B back to before update ]      
+[ s clear settings ] [ ? help ] [ k actions ]           

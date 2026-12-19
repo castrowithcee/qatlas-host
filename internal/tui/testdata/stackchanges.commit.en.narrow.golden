@@ -6,8 +6,8 @@
   ╔═ Commit ═════════════════════════════════════════╗  
   ║ ⚠ Commit 2 files of /srv/stacks-example?         ║  
   ║                                                  ║  
-  ║ qhost checks that every stack of the files still ║  
-> ║ loads and that no secret goes along, commits     ║  
+> ║ qhost checks that every stack of the files still ║  
+  ║ loads and that no secret goes along, commits     ║  
   ║ them as they are now and pushes the commit. The  ║  
   ║ normal run then deploys their stacks.            ║  
   ║ demo-stack/.env                                  ║  
@@ -21,4 +21,4 @@
   ║ y yes, with sudo  n/esc/enter cancel             ║  
   ╚══════════════════════════════════════════════════╝  
   folder are part of it.                                
-? help  k actions                                       
+[ ? help ] [ k actions ]                                

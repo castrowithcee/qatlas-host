@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                 [ S stop ] [ ctrl+r restart ] [ o Log ]
       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS  DURCH QHOST, 7 T.                    
       ──────────────────────────────────────────────────────────────────────────────────────────────                    
   ▾ ■ eigener Stack demo-stack (2)                                                                                      
@@ -12,9 +11,10 @@
       example-cache      ok        example.invalid/cache:7    45s       0          -                                    
   ▾ ■ fremdes Projekt legacy-blog (2)                                                                                   
       legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0          -                                    
-      legacy-blog-web-1  ok ╔═ stop ═══════════════════════════════════════════════════════╗                            
-  ▾ ■ fremdes Projekt wiki [║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║                            
-      wiki-app-1         Neu║   stoppen (stop)?                                            ║                            
+      legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0          -                                    
+  ▾ ■ fremdes Projekt wiki [╔═ stop ═══════════════════════════════════════════════════════╗                            
+      wiki-app-1         Neu║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║                            
+                            ║   stoppen (stop)?                                            ║                            
                             ║                                                              ║                            
                             ║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║                            
                             ║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║                            
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? Hilfe  k Aktionen                                                                                                  1/6
+[ ? Hilfe ] [ k Aktionen ]                                                                                           1/6

@@ -3,7 +3,6 @@
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                         [ G Registries prüfen ] [ s Einstellungen entfernen ] [ o Log ]
   mail-relay                                                                                                            
                                                                                                                         
   Modus    manuell                                                                                                      
@@ -44,4 +43,5 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
-e Update-Regeln  b Backup  p Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                   
+[ o Log ] [ s Einstellungen entfernen ] [ G Registries prüfen ] [ e Update-Regeln ] [ b Backup ] [ p Compose ]          
+[ n Geheimnis setzen ] [ d Geheimnis löschen ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                 

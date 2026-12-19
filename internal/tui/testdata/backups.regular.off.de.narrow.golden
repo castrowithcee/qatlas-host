@@ -2,7 +2,6 @@
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
    Ziele  (Regelmäßiges Backup)                                                 
 ────────────────────────────────────────────────────────────────────────────────
-                                                               [ E einschalten ]
 ╭─ Regelmäßiges Backup ──────────────────────────────────────── ausgeschaltet ─╮
 │ Ziel: noch keines gewählt                                                    │
 │ Zeit: sun 01:00 UTC (der Platz „Backup“ des Zeitplans)                       │
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-I Datei einspielen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen         
+[ E einschalten ] [ I Datei einspielen ] [ m Menü ] [ R Neu laden ]             
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                           ↑/↓ Auswählen

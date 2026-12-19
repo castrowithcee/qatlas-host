@@ -1,7 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                   [ s show keys ] [ o way ] [ g group ]
   db.example.org:2222                                                                                                   
                                                                                                                         
 ╭─ State ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -41,4 +40,5 @@
 │ it, also when the host is lost.                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  39/43
+│ This station has the role read on the host, so it can only look. To propose changes, an administrator of that host   │
+[ g group ] [ o way ] [ s show keys ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     40/43

@@ -10,5 +10,5 @@
   every 5 minutes with its own key and asks only fixed  
   read questions: version, load, alerts, last backup,   
   open updates and the encrypted backup keys this       
-  station may keep. It changes nothing on the hosts by  
-m menu  R reload  q quit  ? help  k actions             
+[ m menu ] [ R reload ] [ q quit ] [ ? help ]           
+[ k actions ]                                           

@@ -21,4 +21,4 @@
     gesichert, wenn er Backup-Regeln hat, die Änderung der .env-Datei wird      
     committet und gepusht, dann wird der Stack gestartet und geprüft. Ein       
     Schritt, der fehlschlägt, wird zurückgesetzt.                               
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  19/23
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/23

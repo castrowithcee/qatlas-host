@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks(Changes)Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                               [ N folder ] [ a all ready ] [ + commit ]
   The changes of /srv/local-example could not be read: cannot open the repository                                       
       STACK                        FOLDER               FILES  STATE                                                    
       ──────────────────────────────────────────────────────────────────────                                            
@@ -21,4 +20,5 @@
 │ /srv/stacks-example                                                                                                  │
 │ + commits these files as one commit, pushes it where the folder has a remote, and rolls the stack out.               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter files  / search  space tick  m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose  1/7
+[ + commit ] [ a all ready ] [ N folder ] [ enter files ] [ / search ] [ space tick ] [ m menu ] [ R reload ] [ q quit ]
+[ ? help ] [ k actions ]                                                                                 ↑/↓ choose  1/7

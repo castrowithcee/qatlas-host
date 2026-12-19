@@ -20,5 +20,5 @@
     Eigentümer: root, Gruppe: root, Modus: 0755         
     der Dienst kann ihn schreiben: nein                 
     Rechte werden gesetzt: nein                         
-                                                        
-y leer…  w Repo…  n/esc/enter abbr…  ? Hilfe  k Aktionen
+[ y leer anlegen ] [ w Repository klonen ]              
+[ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]    

@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   Stacks Changes Runs Containers Proposals |(Credentials)Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                   [ I instance ] [ d remove ] [ n add ]
   Instance: system                                                                                                      
   NAME                STORED                                                                                            
   ────────────────────────────────────                                                                                  
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc back  m menu  R reload  q quit  ? help  k actions                                                    ↑/↓ choose  1/1
+                                                                                                                        
+[ n add ] [ d remove ] [ I instance ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]       1/1

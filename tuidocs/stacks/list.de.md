@@ -25,7 +25,7 @@ Auf einer Stack-Zeile:
 - {stackremove} entfernt den gewählten Stack endgültig mit seinen Daten, nachdem du seinen Namen getippt hast. Es wird für Stacks der System-Engine angeboten, auch für einen, der als entfernt markiert ist.
 - {check} fragt die Registries für die markierten Stacks ab, sonst für den gewählten, jeden in seiner Engine. {checkall} fragt sie für alle Stacks aller Engines ab, die du lesen darfst. Beide ändern nichts an den Stacks.
 - Ein Stack, dessen letzte Wartungsfenster mindestens zweimal in Folge übersprungen endeten, zeigt in der Spalte Befunde „N Fenster in Folge übersprungen“ in der Warnfarbe. Seine Details nennen den Grund.
-- Ein Stack, dessen Ordner nicht committete Änderungen hat, zeigt in der Spalte Befunde „nicht committet“ in der Warnfarbe, und der Kopf trägt dieselbe Marke. {changes} öffnet Deployment > Änderungen mit dem Stack angehakt, {commit} fragt dort auch gleich nach seinem Commit, und der Befehl `:diff` ist ein weiterer Name von `:changes`. {changes} steht auch in der Aktionsleiste.
+- Ein Stack, dessen Ordner nicht committete Änderungen hat, zeigt in der Spalte Befunde „nicht committet“ in der Warnfarbe, und der Kopf trägt dieselbe Marke. {changes} öffnet Deployment > Änderungen mit dem Stack angehakt, {commit} fragt dort auch gleich nach seinem Commit, und der Befehl `:diff` ist ein weiterer Name von `:changes`. {changes} steht auch in der Fußzeile.
 
 Auf jeder Zeile:
 

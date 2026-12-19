@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
 > ‹+4 Vorschläge | Zugangsdaten(Wartungsfenster)+3›     
 ────────────────────────────────────────────────────────
-                     [ I Instanz ] [ n eigenes Fenster ]
   Instanz: system                                       
 ╭─ system ────────────────────────────── Host-Fenster ─╮
 │ Tage: so                                             │
@@ -27,4 +26,5 @@
                                                         
                                                         
                                                         
-esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Aktionen 
+[ n eigenes Fenster ] [ I Instanz ] [ esc Zurück ]      
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

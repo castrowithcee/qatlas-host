@@ -2,7 +2,6 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Benutzer  (Gruppen)  Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                       [ d löschen ] [ r umbenennen ] [ e Mitglieder ] [ n neue Gruppe ]
       NAME         GID    MITGLIEDER                                                                                    
       ──────────────────────────────                                                                                    
   ▾ ■ Gruppen (5)                                                                                                       
@@ -13,13 +12,14 @@
       backup-ops   1004                                                                                                 
   ▾ ■ Systemgruppen (8)                                                                                                 
       root         0      root                                                                                          
-      daemon       1      da╔═ Host ändern ════════════════════════════════════════════════╗                            
-      adm          4        ║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║                            
-      sudo         27     ad║   media entfernen.                                           ║                            
-      users        100      ║                                                              ║                            
-      qhost        998    ad║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
-      docker       999    ad║ machen.                                                      ║                            
-      nogroup      65534  no║ $ gpasswd -a ada media                                       ║                            
+      daemon       1      daemon                                                                                        
+      adm          4        ╔═ Host ändern ════════════════════════════════════════════════╗                            
+      sudo         27     ad║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║                            
+      users        100      ║   media entfernen.                                           ║                            
+      qhost        998    ad║                                                              ║                            
+      docker       999    ad║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║                            
+      nogroup      65534  no║ machen.                                                      ║                            
+                            ║ $ gpasswd -a ada media                                       ║                            
                             ║ $ gpasswd -a ben media                                       ║                            
                             ║ $ gpasswd -d cleo media                                      ║                            
                             ║                                                              ║                            
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? Hilfe  k Aktionen                                                                                                 4/13
+[ ? Hilfe ] [ k Aktionen ]                                                                                          4/13

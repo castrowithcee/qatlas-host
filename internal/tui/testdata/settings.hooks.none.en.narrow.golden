@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
 > ‹+6 Maintenance window Notifications(Webhooks)Backups 
 ────────────────────────────────────────────────────────
-                                   [ n set up receiver ]
 ╭─ Webhooks ────────────────────────────── not set up ─╮
 │ The webhook receiver is not set up. It lets a call   │
 │ of a secret address make qhost check a stack at      │
@@ -21,4 +20,5 @@
                                                         
                                                         
 [ F2 save ]  [ esc discard ]                            
-esc back  R reload  q quit  ? help  k actions           
+[ n set up receiver ] [ ← previous page ] [ esc back ]  
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]        

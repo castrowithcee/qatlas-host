@@ -256,7 +256,7 @@ tui_has() {
 	tui_screen | grep -qF -- "$1"
 }
 
-# tui_has_action checks that the action bar offers the hint $1, a key and its label such as 'd release'. The bar
+# tui_has_action checks that the footer offers the hint $1, a key and its label such as 'd release'. A button
 # pads the gap between key and label, so any run of spaces matches and the key must not end a longer word.
 tui_has_action() {
 	tui_screen | grep -qE -- "(^|[^[:alnum:]])$(printf '%s' "$1" | sed 's/  */ +/g')"
@@ -314,7 +314,7 @@ tui_wait() {
 	done
 }
 
-# tui_wait_action waits up to $2 seconds until the action bar offers the hint $1, see tui_has_action.
+# tui_wait_action waits up to $2 seconds until the footer offers the hint $1, see tui_has_action.
 tui_wait_action() {
 	tui_wait "$1" "$2" tui_has_action
 }

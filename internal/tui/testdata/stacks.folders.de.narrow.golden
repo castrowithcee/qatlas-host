@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
 ────────────────────────────────────────────────────────
-                   [ p pause ] [ u update ] [ a deploy ]
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (1)   lokal               …
@@ -15,4 +14,5 @@
       [ ] web-shop                 5.2.0,…  6.0.0 (n…  …
       [ ] wiki                     1.41.0   ungeprüft  …
                                                         
-enter Details  / Suchen  ? Hilfe  k Aktionen            
+[ a deploy ] [ u update ] [ p pause ] [ enter Details ] 
+[ ? Hilfe ] [ k Aktionen ]                              

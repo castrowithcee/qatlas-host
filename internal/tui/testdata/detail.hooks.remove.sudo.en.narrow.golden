@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals +5›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-      [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                            
                                                         
   mode      automatic, webhook                          
@@ -26,19 +25,19 @@
 │                                                      │
 │     - faster start                                   │
 │     - fixes the upload limit                         │
+│   1.4.3  2026-10-20                                  │
 │ ╔═ Remove a webhook ═══════════════════════════════╗ │
 │ ║ ⚠ Remove the webhook h-a1b2c3d0 of the stack     ║ │
-│ ║   demo-stack?                                    ║ │
-╰─║                                                  ║─╯
-╭─║ Its address stops working within ten seconds.    ║─╮
-│ ║ This cannot be undone.                           ║ │
-│ ║ $ sudo qhost hook remove --yes --output json --  ║ │
-╰─║   h-a1b2c3d0                                     ║─╯
+╰─║   demo-stack?                                    ║─╯
 ╭─║                                                  ║─╮
+│ ║ Its address stops working within ten seconds.    ║ │
+│ ║ This cannot be undone.                           ║ │
+╰─║ $ sudo qhost hook remove --yes --output json --  ║─╯
+╭─║   h-a1b2c3d0                                     ║─╮
+│ ║                                                  ║ │
 │ ║ [ yes, with sudo ]  [ enter cancel ]             ║ │
-│ ║ y yes, with sudo  n/esc/enter cancel             ║ │
-╰─╚══════════════════════════════════════════════════╝─╯
-╭─ Grants ─────────────────────────────────────────────╮
+╰─║ y yes, with sudo  n/esc/enter cancel             ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
 │ A grant applies to the user and to every agent       │
 │ working under the account of the user.               │
 │ No grants for this stack. z grants a user an action  │
@@ -61,4 +60,5 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Functions ──────────────────────────────────────────╮
 │ Deploy  works                                        │
-? help  k actions                                  57/74
+│   Compose starts the stack from compose.yaml         │
+[ ? help ] [ k actions ]                           58/74

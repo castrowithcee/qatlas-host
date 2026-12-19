@@ -1,7 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
-                   [ s show keys ] [ o way ] [ g group ]
   web.example.org                                       
                                                         
 ╭─ State ──────────────────────────────────────────────╮
@@ -41,4 +40,5 @@
 │ Host key fingerprint                                 │
 │ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234   │
 ╰──────────────────────────────────────────────────────╯
-esc back  m menu  R reload  q quit  ? help  k actions   
+[ g group ] [ o way ] [ s show keys ] [ esc back ]      
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]        

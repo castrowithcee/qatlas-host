@@ -153,23 +153,13 @@ func (m *Model) openFolderOfChange() (tea.Cmd, bool) {
 	return cmd, true
 }
 
-// changesPageHints are the actions of the page on its rows.
+// changesPageHints are the main actions of the page, which the footer shows as buttons.
 func (m *Model) changesPageHints() []kittui.Hint {
 	c := &m.chg
 	if c.diff != nil || m.shownRollout() != nil || c.list == nil || len(c.groups) == 0 {
 		return nil
 	}
-	return []kittui.Hint{{Action: actCommit, Label: textKeyCommit, Priority: 1}, {Action: actTickReady, Label: textKeyTickReady, Priority: 2},
-		{Action: actChanges, Label: textKeyChgFolder, Priority: 2}}
-}
-
-// changesPageBar are the actions of the page for the action bar.
-func (m *Model) changesPageBar() []kittui.BarAction {
-	var out []kittui.BarAction
-	for _, h := range m.changesPageHints() {
-		out = append(out, barButton(h.Action, h.Label))
-	}
-	return out
+	return []kittui.Hint{pageButton(actCommit, textKeyCommit), pageButton(actTickReady, textKeyTickReady), pageButton(actChanges, textKeyChgFolder)}
 }
 
 // changesPageFooter is the key line of the page.
@@ -187,8 +177,7 @@ func (m *Model) changesPageFooter(common, nav []kittui.Hint) []kittui.Hint {
 	if _, row, ok := m.selectedChangeRow(); ok && row.file != "" {
 		enter = textKeyDiff
 	}
-	own := append([]kittui.Hint{{Action: actToggle, Label: textKeyTick, Priority: 1}}, m.changesPageHints()...)
-	return m.listFooter(c.list, len(c.groups), enter, append(own, common...), nav)
+	return m.listFooter(c.list, len(c.groups), enter, append([]kittui.Hint{{Action: actToggle, Label: textKeyTick, Priority: 1}}, common...), nav)
 }
 
 // changesPagePosition is the position of the marked row, where the list shows.

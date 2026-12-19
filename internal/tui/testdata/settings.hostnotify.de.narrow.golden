@@ -2,7 +2,6 @@
   ‹+5 Software Netzwerk Deployment[Plattform]           
   Allgemein Zeitplan(Host-Kanäle)Speicher Bereiche +1›  
 ────────────────────────────────────────────────────────
-         [ s Test senden ] [ e ändern ] [ n hinzufügen ]
     Tresor: offen. Er verschlüsselt die Zugangsdaten des
     Hosts und öffnet sich nach einem Neustart selbst.   
   NAME       TYP      EREIGNISSE  BERICHT  ZIEL         
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Aktionen 
+[ n hinzufügen ] [ e ändern ] [ s Test senden ]         
+[ d entfernen ] [ $ Tresor ] [ ? Hilfe ] [ k Aktionen ] 

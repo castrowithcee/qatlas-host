@@ -2,11 +2,11 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
   Stacks Changes(Runs)Containers Proposals +5›          
 ────────────────────────────────────────────────────────
-           [ v service log ] [ B back to before update ]
   STACK        STARTED      RESULT           TRIGGER    
   ──────────────────────────────────────────────────    
-  ╔═ Done ═══════════════════════════════════════════╗  
-> ║ Stack demo-stack is back on the versions before  ║  
+  web-shop     10-30 15:00  running          manual     
+> ╔═ Done ═══════════════════════════════════════════╗  
+  ║ Stack demo-stack is back on the versions before  ║  
   ║ the update run 20261030T140200Z-0000000c.        ║  
   ║                                                  ║  
   ║ Versions: APP_VERSION 2.0.0 -> 1.9.0             ║  
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-? help  k actions                                    2/7
+[ ? help ] [ k actions ]                             2/7

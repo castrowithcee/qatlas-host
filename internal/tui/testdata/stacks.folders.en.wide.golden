@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications Webhooks Backups              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                            [ K check all ] [ G check registries ] [ p pause ] [ u update ] [ a deploy ]
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (1)   local                                               polled 2026-10-30 14:25          
@@ -15,4 +14,5 @@
       [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                             
       [ ] wiki                     1.41.0       unchecked      none          pinned    1 error, 2 warnings              
                                                                                                                         
-enter details  / search  space tick  n add  Q import  m menu  R reload  q quit  ? help  k actions        ↑/↓ choose  1/7
+[ a deploy ] [ u update ] [ p pause ] [ G check registries ] [ K check all ] [ enter details ] [ / search ]             
+[ space tick ] [ n add ] [ Q import ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        ↑/↓ choose  1/7

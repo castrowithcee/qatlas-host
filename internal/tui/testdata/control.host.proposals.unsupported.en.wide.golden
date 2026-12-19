@@ -1,7 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-              [ s show keys ] [ o way ] [ g group ] [ x restart a service ] [ p install a recipe ] [ u install updates ]
 │ Memory                2.0 GiB / 8.0 GiB  25 %                                                                        │
 │ Swap                  0 B / 2.0 GiB  0 %                                                                             │
 │ Alerts                2                                                                                              │
@@ -41,4 +40,5 @@
 │ The version of qhost on that host does not know proposals from a control station.                                    │
 │ Next step: Update qhost on that host, then press R.                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  50/50
+[ u install updates ] [ p install a recipe ] [ x restart a service ] [ g group ] [ o way ] [ s show keys ] [ esc back ] 
+[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                            ↑/↓ scroll  50/50

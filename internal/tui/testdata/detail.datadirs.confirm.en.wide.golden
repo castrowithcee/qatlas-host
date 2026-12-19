@@ -21,4 +21,4 @@
                             ║ y yes, do it  n/esc/enter cancel                             ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
 [ F2 save ]  [ esc discard ]                                                                                            
-? help  k actions                                                                                                       
+[ ? help ] [ k actions ]                                                                                                

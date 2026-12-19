@@ -21,4 +21,4 @@
     Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne  
     diese Oberfläche als root oder führe sudo qhost source diff aus.            
                                                                                 
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  19/21
+[ y ja, ausführen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]   19/21

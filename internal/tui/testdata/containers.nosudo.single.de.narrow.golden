@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten +4›               
 ────────────────────────────────────────────────────────────────────────────────
-                                         [ S stop ] [ ctrl+r restart ] [ o Log ]
       NAME               ZUSTAND   IMAGE                     LAUFZEIT  NEUSTARTS
       ──────────────────────────────────────────────────────────────────────────
   ▾ ■ eigener Stack demo-stack (2)                                              
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
   Engines ohne Deploy-Dienst werden nur mit sudo gezeigt.                       
-enter Details  / Suchen  s start  R Neu laden  q Beenden  ? Hilfe  k Aktionen   
+[ o Log ] [ ctrl+r restart ] [ S stop ] [ enter Details ] [ / Suchen ]          
+[ s start ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]            

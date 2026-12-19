@@ -2,23 +2,23 @@
   ‹+4 Monitoring Software Network Deployment[Platform]  
  (General)Schedule Host channels Storage Areas Profiles 
 ────────────────────────────────────────────────────────
-                     ╔═════════════════════════════════╗
-> Theme              ║ catppuccin mocha              ▾ ║
-                     ╚═════════════════════════════════╝
-                     the colors of the interface        
-                     ╭─────────────────────────────────╮
-  ╔═ Discard the changes ════════════════════════════╗ │
-  ║ ⚠ Discard the changes to this form?              ║─╯
+                    ╔══════════════════════════════════╗
+> theme             ║ catppuccin mocha               ▾ ║
+                    ╚══════════════════════════════════╝
+                    The colors of the interface;        
+                    terminal takes those of your        
+  ╔═ Discard the changes ════════════════════════════╗  
+  ║ ⚠ Discard the changes to this form?              ║─╮
+  ║                                                  ║ │
+  ║ The changes you made here are lost.              ║─╯
   ║                                                  ║─╮
-  ║ The changes you made here are lost.              ║ │
-  ║                                                  ║─╯
-  ║ [ yes, do it ]  [ enter cancel ]                 ║─╮
-  ║ y yes, do it  n/esc/enter cancel                 ║ │
-  ╚══════════════════════════════════════════════════╝─╯
-                     ╭─────────────────────────────────╮
-  Icons              │ Unicode                       ▾ │
-                     ╰─────────────────────────────────╯
+  ║ [ yes, do it ]  [ enter cancel ]                 ║ │
+  ║ y yes, do it  n/esc/enter cancel                 ║─╯
+  ╚══════════════════════════════════════════════════╝─╮
+  navigation        │ tabs                           ▾ │
+                    ╰──────────────────────────────────╯
   …                                                     
                                                         
+                                                        
 [ F2 save ]  [ esc discard ]                            
-? help  k actions                                       
+[ ? help ] [ k actions ]                                

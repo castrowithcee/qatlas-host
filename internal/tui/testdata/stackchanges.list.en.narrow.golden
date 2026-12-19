@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals +5›          
 ────────────────────────────────────────────────────────
   Uncommitted changes of /srv/stacks-example            
-  [ diff ]  [ discard ]  [ commit ]                     
                                                         
   FILE                     KIND      STACK              
   ─────────────────────────────────────────────         
@@ -21,4 +20,5 @@
   holds data belong to the host and are never part of   
   it. New files in a read-only mounted configuration    
   folder are part of it.                                
-enter diff  / search  esc back  ? help  k actions       
+[ + commit ] [ d discard ] [ enter diff ] [ / search ]  
+[ esc back ] [ q quit ] [ ? help ] [ k actions ]        

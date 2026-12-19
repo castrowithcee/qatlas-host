@@ -21,4 +21,4 @@
     angelegt und als lokaler Stack-Ordner gebunden. Es wird keine Datei geschrieben.                                    
     Keine Rechteänderung: Der Dienst kann bereits schreiben.                                                            
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-y leer anlegen  w Repository klonen  n/esc/enter abbrechen  ? Hilfe  k Aktionen                             ↑/↓ Scrollen
+[ y leer anlegen ] [ w Repository klonen ] [ n/esc/enter abbrechen ] [ ? Hilfe ] [ k Aktionen ]             ↑/↓ Scrollen

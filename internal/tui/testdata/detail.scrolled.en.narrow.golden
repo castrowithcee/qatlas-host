@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals +5›          
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-      [ B back to before update ] [ u update ] [ o log ]
 │   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────╮
@@ -13,4 +12,5 @@
 ╭─ Changelog ──────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                          │
 │   source example/app                                 │
-G check registries  R reload  q quit  ? help  k actions 
+[ o log ] [ u update ] [ B back to before update ]      
+[ s clear settings ] [ ? help ] [ k actions ]           

@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   ‹+1 Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›  
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Stack-Ordner                                                            p-0005
                                                                                 
   Begründung: The demo stacks live in this folder and should be deployed from   
@@ -21,4 +20,5 @@
                                                                                 
     Ordner: /srv/files-example                                                  
     Fall: files (Dateien ohne Repository; ein erster Commit nimmt die           
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/52
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/52

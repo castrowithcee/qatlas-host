@@ -101,7 +101,7 @@ func contains(t *testing.T, m *Model, want ...string) {
 func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, "go:settings")
-	contains(t, m, "General", "Schedule", "Host channels", "Storage", "Areas", "Profiles", "Theme")
+	contains(t, m, "General", "Schedule", "Host channels", "Storage", "Areas", "Profiles", "theme")
 	send(m, "tab:deployment/credentials")
 	contains(t, m, "Stacks", "Runs", "Containers", "Proposals", "Credentials", "Maintenance window", "Notifications", "Webhooks", "Backups")
 	if screen := m.render(); strings.Contains(screen, "Stack folders") || strings.Contains(screen, "Deploy key") {
@@ -115,8 +115,8 @@ func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 		step string
 		page settingsPage
 		want string
-	}{{"tab:platform/general", pageGeneral, "Theme"}, {"right", pageSchedule, "Anchor"}, {"right", pageHostNotify, "ops-hook"},
-		{"right", pageStorage, "No store could be read"}, {"right", pageAreas, "Deployment"}, {"right", pageProfiles, "Layers"}, {"right", pageGeneral, "Theme"},
+	}{{"tab:platform/general", pageGeneral, "theme"}, {"right", pageSchedule, "Anchor"}, {"right", pageHostNotify, "ops-hook"},
+		{"right", pageStorage, "No store could be read"}, {"right", pageAreas, "Deployment"}, {"right", pageProfiles, "Layers"}, {"right", pageGeneral, "theme"},
 		{"left", pageProfiles, "Layers"}, {"left", pageAreas, "Deployment"}, {"left", pageStorage, "No store could be read"}, {"left", pageHostNotify, "ops-hook"},
 		{"tab:deployment/credentials", pageCreds, "registry.docker.io"}, {"right", pageWindow, "Maintenance window"},
 		{"right", pageNotify, "ops-hook"}, {"right", pageHooks, "not set up"}, {"right", pageBackups, "Before a run"},

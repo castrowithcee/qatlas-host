@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-                                         [ e expiry ] [ N reject ] [ A approve ]
   standing grant                                                          p-0020
                                                                                 
   from       ana (1001)                                                         
@@ -21,4 +20,5 @@
     expiry of the grant: after the end of 2030-01-31 (UTC)                      
     backup of the stack: set up                                                 
     health check of the stack: not set up                                       
-esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  18/20
+[ A approve ] [ N reject ] [ e expiry ] [ esc back ] [ m menu ] [ R reload ]    
+[ q quit ] [ ? help ] [ k actions ]                            ↑/↓ scroll  18/20

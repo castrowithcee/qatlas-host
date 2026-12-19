@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
   Stacks Changes(Runs)Containers Proposals +5›          
 ────────────────────────────────────────────────────────
-     [ f this stack ] [ v service log ] [ ! cancel run ]
   STACK        STARTED      RESULT           TRIGGER    
   ──────────────────────────────────────────────────    
 > web-shop     10-30 15:00  running          manual     
@@ -11,4 +10,5 @@
   photo-album  10-29 03:10  rollback failed  poll       
   demo-stack   10-29 02:00  failed           poll       
   mail-relay   10-28 03:10  succeeded        poll       
-enter log  / search  R reload  q quit  ? help  k actions
+[ ! cancel run ] [ v service log ] [ f this stack ]     
+[ enter log ] [ / search ] [ ? help ] [ k actions ]     

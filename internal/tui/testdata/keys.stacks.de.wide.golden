@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
  (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                         [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
       STACK        V╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗        BEFUNDE     
       ──────────────║ / suchen…                                                                    ║─────────────────── 
 > [ ] demo-stack   1║                                                                              ║        1 Warnung   
@@ -22,19 +21,19 @@
                     ║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des    ║                    
                     ║                                  Bildschirms.                                ║                    
                     ║   Stackzeile                                                                 ║                    
+                    ║   a          deploy              Rollt den Stack sofort aus seinem           ║                    
+                    ║                                  Repository aus.                             ║                    
+                    ║   u          update              Setzt den Stack auf die neuesten Versionen, ║                    
+                    ║                                  die seine Regeln erlauben.                  ║                    
+                    ║   p          pause               Hält den Stack von Updates ab, bis du die   ║                    
+                    ║                                  Pause aufhebst.                             ║                    
+                    ║   G          Registries prüfen   Sucht in den Registries nach neueren Images ║                    
+                    ║                                  des Stacks.                                 ║                    
                     ║   enter      Öffnen oder bestä…  Öffnet den Stack.                           ║                    
                     ║   /          Suchen              Durchsucht den angezeigten Text oder die    ║                    
                     ║                                  Liste.                                      ║                    
                     ║   space      markieren           Setzt oder entfernt das Häkchen am          ║                    
                     ║                                  gewählten Eintrag.                          ║                    
-                    ║   u          update              Setzt den Stack auf die neuesten Versionen, ║                    
-                    ║                                  die seine Regeln erlauben.                  ║                    
-                    ║   a          deploy              Rollt den Stack sofort aus seinem           ║                    
-                    ║                                  Repository aus.                             ║                    
-                    ║   G          Registries prüfen   Sucht in den Registries nach neueren Images ║                    
-                    ║                                  des Stacks.                                 ║                    
-                    ║   p          pause               Hält den Stack von Updates ab, bis du die   ║                    
-                    ║                                  Pause aufhebst.                             ║                    
                     ║   P          unpause             Lässt den Stack wieder aktualisieren.       ║                    
                     ║   y          pin                 Hält den Stack auf seiner aktuellen         ║                    
                     ║                                  Version.                                    ║                    
@@ -44,4 +43,5 @@
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-enter Details  / Suchen  space markieren  n hinzufügen  Q Import  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen   
+[ a deploy ] [ u update ] [ p pause ] [ G Registries prüfen ] [ K Alle prüfen ] [ enter Details ] [ / Suchen ]          
+[ space markieren ] [ n hinzufügen ] [ Q Import ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]   

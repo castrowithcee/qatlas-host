@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                 [ S stop ] [ ctrl+r restart ] [ o Log ]
       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS  DURCH QHOST, 7 T.                    
       ──────────────────────────────────────────────────────────────────────────────────────────────                    
   ▾ ■ eigener Stack demo-stack (2)                                                                                      
@@ -13,8 +12,9 @@
   ▾ ■ fremdes Projekt legacy-blog (2)                                                                                   
       legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0          -                                    
       legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0          -                                    
-  ▾ ■ fremdes Projekt wiki [╔═ restart ════════════════════════════════════════════════════╗                            
-      wiki-app-1         Neu║ ⚠ Container example-cache (einzelner Container) neu starten  ║                            
+  ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner] (1)                                            
+      wiki-app-1         Neu╔═ restart ════════════════════════════════════════════════════╗                            
+                            ║ ⚠ Container example-cache (einzelner Container) neu starten  ║                            
                             ║   (restart)?                                                 ║                            
                             ║                                                              ║                            
                             ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║                            
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? Hilfe  k Aktionen                                                                                                  3/6
+[ ? Hilfe ] [ k Aktionen ]                                                                                           3/6

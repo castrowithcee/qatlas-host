@@ -2,23 +2,23 @@
   ‹+4 Monitoring Software Network Deployment[Platform]  
  (General)Schedule Host channels Storage Areas Profiles 
 ────────────────────────────────────────────────────────
-                     ╔═════════════════════════════════╗
-> Theme              ║ terminal                      ▾ ║
-                     ╚═════════════════════════════════╝
-                     the colors of the interface        
-                     ╭─────────────────────────────────╮
-  Start area         │ Deployment                    ▾ │
-                     ╰─────────────────────────────────╯
-                     ╭─────────────────────────────────╮
-  Language           │ English                       ▾ │
-                     ╰─────────────────────────────────╯
-                     ╭─────────────────────────────────╮
-  Mouse              │ on                            ▾ │
-                     ╰─────────────────────────────────╯
-                     ╭─────────────────────────────────╮
-  Icons              │ Unicode                       ▾ │
-                     ╰─────────────────────────────────╯
+                    ╔══════════════════════════════════╗
+> theme             ║ terminal                       ▾ ║
+                    ╚══════════════════════════════════╝
+                    The colors of the interface;        
+                    terminal takes those of your        
+                    terminal.                           
+                    ╭──────────────────────────────────╮
+  language          │ English                        ▾ │
+                    ╰──────────────────────────────────╯
+                    ╭──────────────────────────────────╮
+  start view        │ Deployment                     ▾ │
+                    ╰──────────────────────────────────╯
+                    ╭──────────────────────────────────╮
+  navigation        │ tabs                           ▾ │
+                    ╰──────────────────────────────────╯
   …                                                     
                                                         
 [ F2 save ]  [ esc discard ]                            
-enter choose  F2 save  esc discard  ? help  k actions   
+[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] 
+[ k actions ]   tab next field  shift+tab previous field

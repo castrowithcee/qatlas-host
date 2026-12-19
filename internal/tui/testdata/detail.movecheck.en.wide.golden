@@ -44,4 +44,4 @@
     Firewall ports: the list could not be read, or the host has none.                                                   
                                                                                                                         
                                                                                                                         
-n/esc/enter close  ? help  k actions                                                                          ↑/↓ scroll
+[ n/esc/enter close ] [ ? help ] [ k actions ]                                                                ↑/↓ scroll

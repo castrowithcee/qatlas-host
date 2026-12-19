@@ -3,7 +3,6 @@
  (Stacks)Changes Runs Containers Proposals | Credentials Maintenance window Notifications +2›      
    ▸Overview   Update rules   Backup   Compose   Check                                             
 ───────────────────────────────────────────────────────────────────────────────────────────────────
-     [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
 │   change                                                                                        │
 │ Backup  works                                                                                   │
 │   a backup saves the data directories data/db                                                   │
@@ -13,4 +12,5 @@
 │   secrets.env is not listed in .gitignore                                                       │
 │   To do: Add the line 'secrets.env' to the .gitignore.                                          │
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯
-e update rules  b backup  p compose  n set secret  R reload  q quit  ? help  k actions             
+[ o log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ]     
+[ e update rules ] [ b backup ] [ p compose ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     

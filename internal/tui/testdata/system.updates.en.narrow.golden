@@ -2,7 +2,6 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-  [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
   Automatic updates: running without qhost. Time of their place: sun at 05:00   
   (UTC).                                                                        
                                                                                 
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-/ search  e automatic updates  m menu  R reload  q quit  ? help  k actions   1/3
+[ l refresh list ] [ I install all ] [ s install security ] [ B restart host ]  
+[ e automatic updates ] [ / search ] [ q quit ] [ ? help ] [ k actions ]        

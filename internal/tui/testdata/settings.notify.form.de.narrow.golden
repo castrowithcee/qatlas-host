@@ -15,10 +15,10 @@
              ║  [ ] ready  [ ] check-failed            ║
              ║  [ ] resource-limit-near (Container nah ║
              ║  [ ] recurring-failure (wiederkehrend)  ║
+             ║  [ ] proposal-submitted (Vorschlag)     ║
              ╚═════════════════════════════════════════╝
              Leertaste hakt an; nichts angehakt heißt   
-             alle                                       
+             alle außer proposal-submitted              
                                                         
-                                                        
-[ F2 speichern ]  [ esc Verwerfen ]                     
-space Umschalten  F2 Speichern  ? Hilfe  k Aktionen     
+[ space Umschalten ] [ F2 Speichern ] [ esc verwerfen ] 
+[ ? Hilfe ] [ k Aktionen ]             tab Nächstes Feld

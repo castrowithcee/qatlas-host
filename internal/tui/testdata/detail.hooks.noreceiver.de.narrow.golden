@@ -3,7 +3,6 @@
  (Stacks)Änderungen Läufe Container Vorschläge +5›      
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch, Webhook                         
@@ -61,4 +60,5 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Funktionen ─────────────────────────────────────────╮
 │ Deploy  geht                                         │
-R Neu laden  q Beenden  ? Hilfe  k Aktionen             
+[ o Log ] [ u update ] [ B zurück auf Stand davor ]     
+[ s Einstellungen entfernen ] [ ? Hilfe ] [ k Aktionen ]

@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ N reject ] [ A approve ]
   rollba╔═ Approve a proposal ═════════════════════════════════════════╗  p-0030
         ║ ⚠ Why proposed: “The update of the demo app broke the        ║        
   why pr║   login.” Approve proposal p-0030 and set the stack demo     ║        
@@ -16,9 +15,10 @@
     stac║ Restore data: the stack is stopped, its current data is      ║        
     upda║ backed up if it has backup rules, and the backup of that     ║        
         ║ update is put back.                                          ║        
-  Effect║ lines 1-3 of 7                                               ║        
-    The ║                                                              ║01.     
-    Thes║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-       A║ y yes, with sudo  n/esc/enter cancel                         ║        
-       D╚══════════════════════════════════════════════════════════════╝        
-? help  k actions                                                          18/22
+  Effect║ !! Restoring discards everything written to the data since   ║        
+    The ║ lines 1-4 of 7                                               ║01.     
+    Thes║                                                              ║        
+       A║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+       D║ y yes, with sudo  n/esc/enter cancel                         ║        
+    Afte╚══════════════════════════════════════════════════════════════╝        
+[ ? help ] [ k actions ]                                                   19/22

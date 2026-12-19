@@ -9,7 +9,6 @@
   rolled back. The versions shown are from the last     
   check, the service asks the registries again.         
                                                         
-  demo-stack                                            
   ╔═ Actions ════════════════════════════════════════╗  
   ║ / search…                                        ║  
   ║                                                  ║  
@@ -44,4 +43,5 @@
                                                         
                                                         
                                                         
-y yes, do it  n/esc/enter cancel  ? help  k actions     
+[ y yes, do it ] [ n/esc/enter cancel ] [ ? help ]      
+[ k actions ]                                 ↑/↓ scroll

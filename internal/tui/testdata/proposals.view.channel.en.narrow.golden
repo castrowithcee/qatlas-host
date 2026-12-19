@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ N reject ] [ A approve ]
   notification channel                                                    p-0014
                                                                                 
   from       ana (1001)                                                         
@@ -21,4 +20,5 @@
     to[0]: "ops@example.test"                                                   
     to[1]: "dev@example.test"                                                   
     type: "smtp"                                                                
-esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  18/23
+[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ ? help ] [ k actions ]                                       ↑/↓ scroll  18/23

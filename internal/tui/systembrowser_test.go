@@ -259,7 +259,7 @@ func TestGitFoldersAreOnlyRead(t *testing.T) {
 	mark(t, m, ".git")
 	send(m, "i")
 	contains(t, m, "Owner cleo may: read and write")
-	if slices.ContainsFunc(m.footer(), func(h kittui.Hint) bool { return h.Action == actEdit }) {
+	if slices.ContainsFunc(m.footerHints(), func(h kittui.Hint) bool { return h.Action == actEdit }) {
 		t.Errorf("the permissions of a .git folder offer a change:\n%s", m.render())
 	}
 	send(m, "e")

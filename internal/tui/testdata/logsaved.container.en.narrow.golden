@@ -7,8 +7,8 @@
   GET /health 200                                       
   token is ***                                          
                                                         
-                                                        
 [ L on ]  [ / ]  [ T all ]  [ w off ]     lines 1-3 of 3
 Log saved to /home/demo/qhost/qhost-container-demo-     
 stack-app-1-20261030-180000.log                         
-/ search  L follow  T period  q quit  ? help  k actions 
+[ / search ] [ L follow ] [ T period ] [ w wrap lines ] 
+[ t timestamps ] [ q quit ] [ ? help ] [ k actions ]    

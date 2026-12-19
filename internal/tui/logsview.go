@@ -261,24 +261,16 @@ func (m *Model) logsFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 
 // logsHints are the keys of the page that act now: the filter, and the pages of the full view.
 func (m *Model) logsHints() []kittui.Hint {
-	var hints []kittui.Hint
-	for _, b := range m.logsBarActions() {
-		hints = append(hints, kittui.Hint{Action: b.Action, Label: b.Label, Priority: 2})
-	}
-	return hints
-}
-
-func (m *Model) logsBarActions() []kittui.BarAction {
 	p := &m.sys.logs
 	if p.shown() == nil {
 		return nil
 	}
-	out := []kittui.BarAction{barButton(actStackOnly, textKeyLogsFilter)}
+	out := []kittui.Hint{pageButton(actStackOnly, textKeyLogsFilter)}
 	if p.showFull && p.full.Page.Page > 1 {
-		out = append(out, barButton(actLogsPrev, textKeyPrevPage))
+		out = append(out, pageButton(actLogsPrev, textKeyPrevPage))
 	}
 	if p.showFull && p.full.Page.Page < p.full.Pages {
-		out = append(out, barButton(actLogsNext, textKeyNextPage))
+		out = append(out, pageButton(actLogsNext, textKeyNextPage))
 	}
 	return out
 }

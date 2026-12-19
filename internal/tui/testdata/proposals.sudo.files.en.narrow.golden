@@ -36,5 +36,5 @@
       does not work: backup                             
       warning secrets-env-not-ignored: secrets.env is   
       not listed in .gitignore                          
-      not resolvable: env_file "${CONF_DIR}/app.env":   
-y yes,…  w with …  n/esc/enter cancel  ? help  k actions
+[ y yes, do it ] [ w with a remote ]                    
+[ n/esc/enter cancel ] [ ? help ] [ k actions ]    34/55

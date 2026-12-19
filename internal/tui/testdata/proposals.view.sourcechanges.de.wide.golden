@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   Stacks Änderungen Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                          [ N ablehnen ] [ A freigeben ]
   lokale Änderungen                                                                                               p-0030
                                                                                                                         
   Begründung: Our bot changed the version of the demo stack.                                                            
@@ -37,4 +36,5 @@
        --- a/demo-stack/compose.yaml                                                                                    
        +++ b/demo-stack/compose.yaml                                                                                    
        @@ -1 +1 @@                                                                                                      
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  34/36
+       -image: web:1                                                                                                    
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]  35/36
