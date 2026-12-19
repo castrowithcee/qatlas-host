@@ -31,7 +31,7 @@ func (m *Model) commands() []kittui.Command {
 			area, page := m.text.Lookup(a.Title), m.text.Lookup(t.Title)
 			cmds = append(cmds, kittui.Command{Name: strings.ToLower(area + " " + page), Kind: kittui.CommandGo,
 				Description: textCmdTab, DescriptionArgs: []any{page, area}, Area: a.ID, Tab: t.ID,
-				Available: m.tabAvailable(a)})
+				Available: kittui.Always})
 		}
 	}
 	for _, r := range commandRows {
@@ -46,7 +46,7 @@ func (m *Model) commands() []kittui.Command {
 var goActions = map[kittui.ActionID]bool{
 	actMenu: true, actDoctor: true, actContainerLogs: true, actServiceLog: true, actStackDetail: true, actFiles: true,
 	actChanges: true, actHistory: true, actShowCommit: true, actRights: true, actBackup: true, actCompose: true,
-	actCheckForm: true, actMoveCheck: true, actAdoptMulti: true, actStackExport: true, actStackImport: true,
+	actCheckForm: true, actMoveCheck: true, actAdoptMulti: true, actStackExport: true, actStackImport: true, actShowBans: true,
 }
 
 func commandKind(id kittui.ActionID) kittui.CommandKind {
@@ -54,16 +54,6 @@ func commandKind(id kittui.ActionID) kittui.CommandKind {
 		return kittui.CommandGo
 	}
 	return kittui.CommandDo
-}
-
-// tabAvailable is where the sub-tabs of area a take a click: while that area is shown.
-func (m *Model) tabAvailable(a kittui.Area) func(kittui.Context) (bool, string) {
-	return func(kittui.Context) (bool, string) {
-		if m.area != areaDetail && m.tabArea() == a.ID {
-			return true, ""
-		}
-		return false, m.text.Lookup(textCmdOpenArea, m.text.Lookup(a.Title))
-	}
 }
 
 // commandAvailable is where the key of action id acts: the key line of the view offers it, as the help lists

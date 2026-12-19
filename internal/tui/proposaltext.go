@@ -61,7 +61,7 @@ func proposalEnglish() map[kittui.TextID]string {
 		textColSubmitted: "submitted",
 		textColExpires:   "expires",
 
-		textPropEmpty:      "No proposals.",
+		textPropEmpty:      "No proposals. People and agents without root submit them with 'qhost proposal submit', and control stations send them.",
 		textPropLoading:    "Reading the proposals…",
 		textPropNotice:     "%d open proposals wait for you. Open %s from the menu (m) to review them.",
 		textPropNoticeOne:  "%d open proposal waits for you. Open %s from the menu (m) to review it.",
@@ -108,7 +108,7 @@ func proposalGerman() map[kittui.TextID]string {
 		textColSubmitted: "eingereicht",
 		textColExpires:   "läuft ab",
 
-		textPropEmpty:      "Keine Vorschläge.",
+		textPropEmpty:      "Keine Vorschläge. Menschen und Agenten ohne Root reichen sie mit „qhost proposal submit“ ein, und Leitstellen senden sie.",
 		textPropLoading:    "Vorschläge werden gelesen…",
 		textPropNotice:     "%d offene Vorschläge warten auf dich. Öffne %s im Menü (m), um sie zu prüfen.",
 		textPropNoticeOne:  "%d offener Vorschlag wartet auf dich. Öffne %s im Menü (m), um ihn zu prüfen.",

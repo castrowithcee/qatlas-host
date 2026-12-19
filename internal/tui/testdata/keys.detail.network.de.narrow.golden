@@ -16,9 +16,9 @@
 ╰─║              Sucht in den Registries nach        ║─╯
 ╭─║              neueren Images des Stacks.          ║─╮
 │ ║   B          zurück auf Stand …                  ║ │
-╰─║              Setzt den Stack auf den Stand vor   ║─╯
-╭─║              seinem letzten Update zurück.       ║─╮
-│ ║   e          ändern                              ║ │
+│ ║              Setzt den Stack auf den Stand vor   ║ │
+╰─║              seinem letzten Update zurück.       ║─╯
+╭─║   e          ändern                              ║─╮
 │ ║              Bearbeitet den gewählten Eintrag.   ║ │
 │ ║   b          Backup                              ║ │
 │ ║              Öffnet die Sicherungseinstellungen  ║ │
@@ -27,9 +27,9 @@
 │ ║              Öffnet die Compose-Einstellungen    ║ │
 │ ║              des Stacks.                         ║ │
 │ ║   H          Prüfung                             ║ │
-╰─║              Öffnet die Prüfungen, die           ║─╯
-╭─║              entscheiden, ob der Stack gut       ║─╮
-│ ║              läuft.                              ║ │
+│ ║              Öffnet die Prüfungen, die           ║ │
+╰─║              entscheiden, ob der Stack gut       ║─╯
+╭─║              läuft.                              ║─╮
 │ ║   s          Einstellungen ent…                  ║ │
 │ ║              Entfernt alle Einstellungen des     ║ │
 │ ║              Stacks, nach Rückfrage.             ║ │
@@ -39,9 +39,9 @@
 │ ║   I          Dateien                             ║ │
 │ ║              Öffnet die Dateien des              ║ │
 │ ║              Stack-Ordners.                      ║ │
-╰─║   n          hinzufügen                          ║─╯
-╭─║ 1-10 von 32                                      ║─╮
-│ ║                                                  ║ │
+│ ║   n          hinzufügen                          ║ │
+╰─║ 1-10 von 32                                      ║─╯
+╭─║                                                  ║─╮
 │ ║ enter ausführen  / Suchen  esc/k Schließen       ║ │
-╰─╚══════════════════════════════════════════════════╝─╯
+│ ╚══════════════════════════════════════════════════╝ │
 R Neu laden  q Beenden  ? Hilfe  k Aktionen             
