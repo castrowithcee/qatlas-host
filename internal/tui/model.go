@@ -269,7 +269,7 @@ func newModel(c config) (*Model, error) {
 	if err != nil {
 		return nil, err
 	}
-	text, err := kittui.NewTranslator(c.lang, catalog(), keys)
+	text, err := translator(c.lang, c.charset, keys)
 	if err != nil {
 		return nil, err
 	}
