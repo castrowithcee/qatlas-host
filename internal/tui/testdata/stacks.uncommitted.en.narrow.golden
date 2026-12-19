@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
-     [ p pause ] [ N changes ] [ u update ] [ a deploy ]
           STACK                    CURRENT  AVAILABLE  S
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   local               …
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-enter details  / search  space tick  ? help  k actions  
+[ a deploy ] [ u update ] [ N changes ] [ p pause ]     
+[ enter details ] [ ? help ] [ k actions ]              

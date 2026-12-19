@@ -2,7 +2,6 @@
   Overview Host[Security]Backups Monitoring Software Network Deployment Platform
   (Assessment)  SSH   Firewall   Unusual activity   First setup                 
 ────────────────────────────────────────────────────────────────────────────────
-                                                       [ a accept ] [ F fix it ]
 ╭─ Assessment ─────────────────────────────────────────────── score 50 of 100 ─╮
 │ Open: 1 critical, 1 important, 0 notes                                       │
 │ Checked 2026-01-02 10:05, with root                                          │
@@ -21,4 +20,5 @@
 │ Fix: qhost runs the host change ssh.harden with sudo, after you confirm. You │
 │ can undo it in Host > Changes.                                               │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose
+[ F fix it ] [ a accept ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]         
+[ k actions ]                                                         ↑/↓ choose

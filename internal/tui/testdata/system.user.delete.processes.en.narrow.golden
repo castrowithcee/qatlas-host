@@ -2,17 +2,17 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
  (Users)Groups Folders Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-                                        [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
-      ──╔═ Change the host ════════════════════════════════════════════╗        
-  ▾ ■ Us║ ⚠ Lock cleo and end its running processes first, which       ║        
-      ad║   cannot be undone. Delete the user cleo. The home and its   ║        
-      be║   files stay.                                                ║        
->     cl║                                                              ║        
-  ▾ ■ Sy║ Runs with sudo. This cannot be undone.                       ║        
-      ro║ Processes to end (1), first by logout, then with SIGTERM:    ║        
-      da║ 4711 sleep 600                                               ║        
-      no║ $ usermod -L -e 1 cleo                                       ║        
+      ─────────────────────────────────────────────────────────────             
+  ▾ ■ Us╔═ Change the host ════════════════════════════════════════════╗        
+      ad║ ⚠ Lock cleo and end its running processes first, which       ║        
+      be║   cannot be undone. Delete the user cleo. The home and its   ║        
+>     cl║   files stay.                                                ║        
+  ▾ ■ Sy║                                                              ║        
+      ro║ Runs with sudo. This cannot be undone.                       ║        
+      da║ Processes to end (1), first by logout, then with SIGTERM:    ║        
+      no║ 4711 sleep 600                                               ║        
+        ║ $ usermod -L -e 1 cleo                                       ║        
 ╭─ cleo ║ $ [builtin] end-processes cleo                               ║───────╮
 │ Home: ║ $ userdel cleo                                               ║       │
 │ Primar║                                                              ║       │
@@ -21,4 +21,4 @@
 │ Login:╚══════════════════════════════════════════════════════════════╝       │
 │ Login state and SSH keys are shown to root only.                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-? help  k actions                                                            3/6
+[ ? help ] [ k actions ]                                                     3/6

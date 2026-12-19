@@ -2,7 +2,6 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                      [ e automatische Updates ] [ l Liste auffrischen ]
   Automatische Updates                                                                                                  
   Laufen hier schon ohne qhost, über den Dienst des Systems unattended-upgrades. Beim Übernehmen bleibt dieser Dienst in
   Gebrauch, und qhost legt seine eigenen Einstellungen darüber. Dateien des Systems bleiben unverändert.                
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-/ Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                              ↑/↓ Auswählen
+[ l Liste auffrischen ] [ e automatische Updates ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]    
+[ k Aktionen ]                                                                                             ↑/↓ Auswählen

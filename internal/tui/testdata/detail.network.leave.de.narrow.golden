@@ -3,7 +3,6 @@
  (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
   ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch                                  
@@ -21,4 +20,5 @@
 ╭─ Netz ───────────────────────────────────────────────╮
 │ qhost-proxy-demo-stack  Datei von qhost              │
 │ Dienste: app                                         │
-? Hilfe  k Aktionen                                17/85
+│ Datei: /var/lib/qhost/join/demo-stack.yaml           │
+[ ? Hilfe ] [ k Aktionen ]                         18/85

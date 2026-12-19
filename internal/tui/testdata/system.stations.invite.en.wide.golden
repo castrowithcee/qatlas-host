@@ -37,4 +37,4 @@ role you choose allows. Nothing happens until you confirm with sudo. The token i
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-F2 save  esc discard  F9 help  F4 actions                                       tab next field  shift+tab previous field
+[ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]                          tab next field  shift+tab previous field

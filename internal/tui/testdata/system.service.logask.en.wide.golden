@@ -2,7 +2,6 @@
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Users   Groups   Folders   Proposals   Changes   Log   Updates   Control stations  (Services)                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                            [ D boot off ] [ ctrl+r restart ] [ S stop ]
 ╭─ demo-web.service ───────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Description: Demo web server                                                                                         │
 │ State: running (systemd: active, running)                                                                            │
@@ -12,6 +11,7 @@
 │ Last log lines                                                                                                       │
 │ Reading the log...                                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                             ╔═ Read as root ═══════════════════════════════════════════════╗                            
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? help  k actions                                                                                                       
+[ ? help ] [ k actions ]                                                                                                

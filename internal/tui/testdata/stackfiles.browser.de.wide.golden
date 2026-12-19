@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                [ d Löschen ] [ c Kopieren ] [ r Umbenennen ] [ n Neu ] [ e bearbeiten ]
   /srv/stacks-example                                                                                                   
   NAME         GRÖßE  GEÄNDERT          RECHTE     BESITZER                                                             
   ─────────────────────────────────────────────────────────                                                             
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter Auswählen  / Suchen  esc Zurück  h Verlauf  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen   ↑ Hoch  ↓ Runter
+[ e bearbeiten ] [ n Neu ] [ r Umbenennen ] [ c Kopieren ] [ d Löschen ] [ enter Auswählen ] [ / Suchen ] [ esc Zurück ]
+[ h Verlauf ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                       ↑ Hoch  ↓ Runter

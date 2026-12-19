@@ -2,7 +2,6 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Benutzer   Gruppen   Ordner  (Vorschläge)  Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                          [ N ablehnen ] [ A ausführen ]
   VORSCHLAG  ART            VON  BEGRÜNDUNG                                 EINGEREICHT  LÄUFT AB     ZUSTAND           
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────        
   h-0001     Host-Änderung  ben  Cleo needs to build images for the demo …  10-30 16:00  11-13 16:00  offen             
@@ -10,6 +9,7 @@
   h-0003     Host-Änderung  ada  -                                          10-29 12:00  11-12 12:00  angewendet        
   h-0004     Host-Änderung  ben  -                                          10-28 08:00  11-11 08:00  abgelehnt         
 > h-0005     freie Befehle  ben  -                                          10-30 18:00  11-13 18:00  offen             
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? Hilfe  k Aktionen                                                                                                  5/5
+[ ? Hilfe ] [ k Aktionen ]                                                                                           5/5

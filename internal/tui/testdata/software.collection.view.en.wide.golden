@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring  [▦ Software]  ◌ Network   ▤ Deployment   ⚙ Platform     
   (Recipes)  Routes                                                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                           [ I install ]
 ╭─ Web host ────────────────────────────────────────────────────────────────────────────────────────── partly present ─╮
 │ Docker, a reverse proxy of your choice (Traefik or Caddy) and fail2ban in one go, in this order. Tools that are      │
 │ already there are taken over, not replaced.                                                                          │
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc back  m menu  R reload  q quit  ? help  k actions                                                         ↑/↓ choose
+                                                                                                                        
+[ I install ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                        ↑/↓ choose

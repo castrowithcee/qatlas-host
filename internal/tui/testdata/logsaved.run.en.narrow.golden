@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
   Stacks(Runs)Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
-                                          [ A save log ]
   demo-stack        succeeded  20261030T140200Z-0000000c
   info pull example/app:1.4.2                           
   info up -d finished                                   
@@ -11,4 +10,5 @@
 [ L on ]  [ / ]  [ T all ]  [ w off ]     lines 6-9 of 9
 Log saved to /home/demo/qhost/qhost-run-                
 20261030T140200Z-0000000c-20261030-180000.log           
-/ search  L follow  T period  q quit  ? help  k actions 
+[ A save log ] [ / search ] [ L follow ] [ T period ]   
+[ w wrap lines ] [ q quit ] [ ? help ] [ k actions ]    

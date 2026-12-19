@@ -3,7 +3,6 @@
   (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
    ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                          [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
 │     - faster start                                                                                                   │
 │     - fixes the upload limit                                                                                         │
 │   1.4.3  2026-10-20                                                                                                  │
@@ -47,4 +46,5 @@
 │   Processes  peak 30, usually at most 22, limit 100, 30% used                                                        │
 │                                                                                                                      │
 │ demo-stack-db-1                                                                                                      │
-W period  e update rules  b backup  p compose  n set secret  d delete secret  R reload  q quit  ? help  k actions       
+[ o log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ W period ]             
+[ e update rules ] [ b backup ] [ p compose ] [ n set secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]         

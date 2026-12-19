@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ N reject ] [ A approve ]
   stack action                                                            p-0024
                                                                                 
   from       ana (1001)                                                         
@@ -21,4 +20,5 @@
     stopped the stack or went further is ROLLED BACK: its data is restored from 
     the backup of the run, and a commit that puts the stack folder back is      
     pushed to the branch. That commit counts as failed, so no automatic run     
-esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  18/20
+[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ ? help ] [ k actions ]                                       ↑/↓ scroll  18/20

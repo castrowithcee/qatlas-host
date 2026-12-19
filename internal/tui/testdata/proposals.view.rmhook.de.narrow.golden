@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Webhook entfernen                                                       h-0060
                                                                                 
   von          ana (1001)                                                       
@@ -21,4 +20,5 @@
     danach nicht mehr. Weitere Webhooks des Stacks, die bleiben: 1.             
                                                                                 
                                                                                 
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     ↑/↓ Scrollen
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                            ↑/↓ Scrollen

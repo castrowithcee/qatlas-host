@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ N reject ] [ A approve ]
   stack backup                                                            p-0030
                                                                                 
   why proposed: before the release                                              
@@ -21,4 +20,5 @@
     Nothing is changed in its files.                                            
     The stack has 2 backups now. Afterwards the backups beyond its retention    
     limits are deleted for good, oldest first.                                  
-esc back  m menu  R reload  q quit  ? help  k actions                 ↑/↓ scroll
+[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ ? help ] [ k actions ]                                              ↑/↓ scroll

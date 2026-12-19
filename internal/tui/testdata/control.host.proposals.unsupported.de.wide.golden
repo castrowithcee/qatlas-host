@@ -1,7 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                [ o Weg ] [ g Gruppe ] [ x Einen Dienst neu starten ] [ p Rezept installieren ] [ u Updates einspielen ]
 │ Last 1/5/15 min          0.50 / 0.40 / 0.30                                                                          │
 │ Speicher                 2.0 GiB / 8.0 GiB  25 %                                                                     │
 │ Swap                     0 B / 2.0 GiB  0 %                                                                          │
@@ -41,4 +40,5 @@
 │ Die qhost-Version auf dem Host kennt keine Vorschläge einer Leitstelle.                                              │
 │ Nächster Schritt: Aktualisiere qhost auf dem Host und drücke dann R.                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  s Schlüssel zeigen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                  ↑/↓ Scrollen  49/49
+[ u Updates einspielen ] [ p Rezept installieren ] [ x Einen Dienst neu starten ] [ g Gruppe ] [ o Weg ]                
+[ s Schlüssel zeigen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]          49/49

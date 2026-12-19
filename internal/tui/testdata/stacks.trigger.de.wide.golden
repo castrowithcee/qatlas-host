@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                         [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
           STACK            VERSION      VERFÜGBAR      MODUS                      ZUSTAND   BEFUNDE                     
           ─────────────────────────────────────────────────────────────────────────────────────────────                 
   ▾ [ ] ■ /srv/stacks (0)  Klon                                                             -                           
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter Details  / Suchen  space markieren  n hinzufügen  Q Import  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen   
+[ a deploy ] [ u update ] [ p pause ] [ G Registries prüfen ] [ K Alle prüfen ] [ enter Details ] [ / Suchen ]          
+[ space markieren ] [ n hinzufügen ] [ Q Import ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]   

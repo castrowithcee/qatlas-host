@@ -244,7 +244,7 @@ func TestChangesOpenFromTheBrowserAndByClick(t *testing.T) {
 	if m.shownChanges() == nil {
 		t.Fatalf("a click on the note in the browser did not open the changes:\n%s", m.render())
 	}
-	clickOn(t, m, "[ commit ]")
+	clickOn(t, m, "commit ]")
 	containsFlat(t, m, "Commit 2 files of "+stackDir+"?")
 	send(m, "n", "esc")
 	if m.shownChanges() != nil || m.shownStackFiles() == nil {

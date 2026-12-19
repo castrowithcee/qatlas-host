@@ -2,7 +2,6 @@
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Bewertung   SSH   Firewall  (Auffälligkeiten)  Ersteinrichtung                                                       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                             [ M als bekannt markieren ]
   ZEIT              WAS GESCHAH                        BENUTZER  VON ODER DETAIL          BEKANNTER ORT                 
   ─────────────────────────────────────────────────────────────────────────────────────────────────────                 
 > 2026-10-30 09:05  viele fehlgeschlagene Anmeldungen            203.0.113.9 12 Versuche  nein                          
@@ -33,8 +32,9 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
   qhost sucht jede Minute nach Auffälligem auf diesem Host: einer Anmeldung von einem Ort, den es noch nicht kennt,     
   vielen fehlgeschlagenen Anmeldungen, einer Anmeldung als root, einem neuen Administrator, einem neuen SSH-Schlüssel   
   oder einem neu geöffneten Port. Jeder Fund steht hier und geht an deine Benachrichtigungskanäle. Beim ersten Blick    
   lernt qhost nur, was normal ist, und meldet nichts.                                                                   
-/ Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                         ↑/↓ Auswählen  1/4
+[ M als bekannt markieren ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]         1/4

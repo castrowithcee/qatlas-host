@@ -414,11 +414,11 @@ func (m *Model) multiHints() []kittui.Hint {
 	return hints
 }
 
-// multiBarActions are the buttons of the table.
-func (m *Model) multiBarActions() []kittui.BarAction {
-	bar := []kittui.BarAction{{Action: actAdoptAll, Label: textKeyMultiAll}}
+// multiButtons are the buttons of the table.
+func (m *Model) multiButtons() []kittui.Hint {
+	bar := []kittui.Hint{{Action: actAdoptAll, Label: textKeyMultiAll}}
 	if len(m.adm.list.Ticked()) > 0 {
-		bar = append(bar, kittui.BarAction{Action: actAdoptRun, Label: textKeyMultiRun})
+		bar = append(bar, kittui.Hint{Action: actAdoptRun, Label: textKeyMultiRun})
 	}
 	return bar
 }

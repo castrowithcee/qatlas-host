@@ -2,23 +2,23 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                         [ S stop ] [ ctrl+r restart ] [ o Log ]
       NAME               ZUSTAND   IMAGE                     LAUFZEIT  NEUSTARTS
-      ──╔═ stop ═══════════════════════════════════════════════════════╗────────
-  ▾ ■ ei║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║        
->     de║   stoppen (stop)?                                            ║        
-      de║                                                              ║        
-  ▾ ■ ei║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
-      ex║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║        
-  ▾ ■ fr║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
+      ──────────────────────────────────────────────────────────────────────────
+  ▾ ■ ei╔═ stop ═══════════════════════════════════════════════════════╗        
+>     de║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║        
+      de║   stoppen (stop)?                                            ║        
+  ▾ ■ ei║                                                              ║        
+      ex║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
+  ▾ ■ fr║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║        
+      le║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
       le║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║        
-      le║ update oder das Wartungsfenster) kann den Container wieder   ║        
-  ▾ ■ fr║ starten.                                                     ║ (1)    
-      wi║ Zustand: ok (running)                                        ║4       
+  ▾ ■ fr║ update oder das Wartungsfenster) kann den Container wieder   ║ (1)    
+      wi║ starten.                                                     ║4       
+        ║ Zustand: ok (running)                                        ║        
         ║                                                              ║        
         ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║        
         ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
-? Hilfe  k Aktionen                                                          1/6
+[ ? Hilfe ] [ k Aktionen ]                                                   1/6

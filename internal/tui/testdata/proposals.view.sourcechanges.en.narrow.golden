@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ N reject ] [ A approve ]
   local changes                                                           p-0030
                                                                                 
   why proposed: Our bot changed the version of the demo stack.                  
@@ -21,4 +20,5 @@
                                                                                 
   Effect if applied now                                                         
     affected stacks: demo-stack                                                 
-esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  18/37
+[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ ? help ] [ k actions ]                                       ↑/↓ scroll  18/37

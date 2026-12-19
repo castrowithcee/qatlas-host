@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
-                                                      [ N reject ] [ A approve ]
   stack promote                                                           p-0020
                                                                                 
   from       ana (1001)                                                         
@@ -21,4 +20,5 @@
     last, not from its working copy. If it deploys another commit before the    
     approval runs, nothing is applied.                                          
     APP_VERSION: 1.4.2 -> 1.5.0                                                 
-esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  18/26
+[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ ? help ] [ k actions ]                                       ↑/↓ scroll  18/26

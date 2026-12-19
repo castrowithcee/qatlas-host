@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
    Stacks  (Läufe)  Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                     [ A Log speichern ]
   demo-stack                                                                      erfolgreich  20261030T140200Z-0000000c
   info middle line                                                                                                      
   info late line                                                                                                        
@@ -11,4 +10,5 @@
                                                                                                                         
                                                                                                                         
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: letzte 2 Std. ]  [ w Zeilen umbrechen aus ]  [ t aus ]    Zeilen 1-2 von 2
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  R Neu laden  q Beenden  ? Hilfe  k Aktionen       
+[ A Log speichern ] [ / Suchen ] [ L mitlaufen ] [ T Zeitraum ] [ w Zeilen umbrechen ] [ t Zeitstempel ] [ m Menü ]     
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                    ↑/↓ Scrollen

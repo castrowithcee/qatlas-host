@@ -2,7 +2,6 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Plattform]                
    Allgemein   Zeitplan  (Host-Kanäle)  Speicher   Bereiche   Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                            [ $ Tresor ] [ d entfernen ] [ s Test senden ] [ e ändern ] [ n hinzufügen ]
     Zugangsdaten ohne Tresor: 2 Zugangsdaten des Hosts liegen unverschlüsselt. $ richtet einen Tresor ein, der sie      
     verschlüsselt.                                                                                                      
   NAME       TYP      EREIGNISSE  BERICHT  ZIEL                                                                         
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                       ↑/↓ Auswählen  1/1
+[ n hinzufügen ] [ e ändern ] [ s Test senden ] [ d entfernen ] [ $ Tresor ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]  
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                              ↑/↓ Auswählen  1/1

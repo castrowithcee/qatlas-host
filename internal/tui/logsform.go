@@ -33,7 +33,7 @@ const logsLevelAll = "all"
 
 // logsAction is the action of a key on the page Logs; nil for a key that is none there or does nothing now.
 func (m *Model) logsAction(id kittui.ActionID) func() tea.Cmd {
-	for _, b := range m.logsBarActions() {
+	for _, b := range m.logsHints() {
 		if b.Action != id {
 			continue
 		}

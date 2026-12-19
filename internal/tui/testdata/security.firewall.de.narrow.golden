@@ -3,7 +3,6 @@
 >  Bewertung   SSH  (Firewall)  Auffälligkeiten   Ersteinrichtung               
    ▸Regeln und Ports   Gesperrte Adressen                                       
 ────────────────────────────────────────────────────────────────────────────────
-                                                               [ n Port öffnen ]
 ╭─ Firewall ───────────────────────────────────────────────────────────── ufw ─╮
 │ Firewall: ufw                                                                │
 │ Wer sie führt: qhost kann sie führen                                         │
@@ -21,4 +20,5 @@
 ╭─ Erreichbare Ports ────────────────────────────────────────────────────── 2 ─╮
 │ und 2 weitere, qhost host firewall listet alle auf                           │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen
+[ n Port öffnen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]          
+[ k Aktionen ]                                                     ↑/↓ Auswählen

@@ -3,7 +3,6 @@
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
    ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -21,4 +20,5 @@
 │ qhost-proxy-demo-stack  Datei von qhost                                                                              │
 │ Dienste: app                                                                                                         │
 │ Datei: /var/lib/qhost/join/demo-stack.yaml                                                                           │
-? Hilfe  k Aktionen                                                                                                17/76
+│ Um den Beitritt stattdessen in der Compose-Datei zu halten, diese Zeilen dort einfügen:                              │
+[ ? Hilfe ] [ k Aktionen ]                                                                                         18/76

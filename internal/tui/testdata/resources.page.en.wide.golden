@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [◷ Monitoring]  ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Logs  (Alerts)                                                                                                       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                            [ e change ]
   The host service measures every 10 seconds. A level applies only after a value stayed beyond its threshold for the    
   time in Held for, and ends after it stayed below as long, so a short peak does not alarm. Critical goes to the        
   channels of the host at once, a warning through their collection (it may wait a few minutes), and a message tells when
@@ -33,8 +32,9 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
 ╭─ Disk space ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ The used share of every file system, each on its own, such as /srv. A full disk stops databases and containers from  │
 │ writing. Warning and critical each apply once the share stayed at or above the threshold for the time held.          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter change  / search  m menu  R reload  q quit  ? help  k actions                                      ↑/↓ choose  1/5
+[ e/enter change ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]              ↑/↓ choose  1/5

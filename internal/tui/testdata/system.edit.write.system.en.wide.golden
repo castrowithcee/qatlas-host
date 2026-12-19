@@ -2,12 +2,12 @@
 [90m   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     [m
 [90m   Users   Groups   Folders   Proposals   Changes   Log   Updates   Control stations   Services                         [m
 [90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
-[90m                                                    i  permissions   d  delete   c  copy   r  rename   n  new   e  edit [m
 [90m  root / etc                                                                                                            [m
 [90m/ hosts                                                                                                                 [m
 [90m  NAME                         SIZE  MODIFIED          RIGHTS     OWNER                                                 [m
 [90m  ─────────────────────────────────────────────────────────────────────                                                 [m
 [90m> hosts                        20 B  2026-11-02 09:00  rw-r--r--  root                                                  [m
+[90m                                                                                                                        [m
 [90m                                                                                                                        [m
 [90m                                                                                                                        [m
 [90m                                                                                                                        [m
@@ -37,4 +37,4 @@
 [90m                                                                                                                        [m
 [90m                                                                                                                        [m
 [90m                                                                                                                        [m
-[90m? help  k actions                                                                                                       [m
+[90m ?  help    k  actions                                                                                                  [m

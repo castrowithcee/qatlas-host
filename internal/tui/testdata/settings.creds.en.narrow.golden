@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
   ‹+3 Proposals |(Credentials)Maintenance window +3›    
 ────────────────────────────────────────────────────────
-                                  [ d remove ] [ n add ]
   NAME                STORED                            
   ────────────────────────────────────                  
 > registry.docker.io  2026-10-30 09:00                  
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-esc back  m menu  R reload  q quit  ? help  k actions   
+[ n add ] [ d remove ] [ esc back ] [ m menu ]          
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]     1/2

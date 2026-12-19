@@ -2,7 +2,6 @@ package tui
 
 import (
 	"cmp"
-	"strings"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -11,69 +10,35 @@ import (
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 )
 
-// The values of the mouse field; the file stores a boolean.
-const (
-	mouseChoiceOn  = "on"
-	mouseChoiceOff = "off"
-)
+// generalSettings are the preferences every tool on the kit offers, with their fields and texts from the kit.
+func (m *Model) generalSettings() (uiprefs.Settings, error) {
+	schema, err := PrefsSchema()
+	return uiprefs.Settings{Schema: schema, Areas: areas(), Editor: true}, err
+}
 
-// fieldEditor is the command line of the external editor, as exteditor.Resolve takes it.
-const fieldEditor = "editor"
-
-// generalForm is the form of the General page. Only the editor is typed; everything else is a finite choice.
+// generalForm is the form of the General page: the common fields of the kit, then those only qhost has.
 func (m *Model) generalForm() *settingsForm {
 	p := m.prefs
 	if p.Theme == "" {
 		p.Theme = m.theme
 	}
-	if p.Start == "" {
-		p.Start = string(areaOverview)
+	settings, err := m.generalSettings()
+	var fields []kittui.FormField
+	if err == nil {
+		fields, err = settings.Fields(p)
 	}
-	if p.Language == "" {
-		p.Language = uiprefs.LanguageEnglish
-	}
-	var themes []kittui.Choice
-	for _, name := range m.themes.Names() {
-		// A theme name is a proper name; the catalog has no text for it, so the name stands as it is.
-		themes = append(themes, choice(name, kittui.TextID(name)))
-	}
-	var starts []kittui.Choice
-	for _, a := range areas() {
-		starts = append(starts, choice(string(a.ID), a.Title))
-	}
-	if p.Icons == "" {
-		p.Icons = uiprefs.IconsUnicode
-	}
-	mouse := mouseChoiceOn
-	if !p.MouseEnabled {
-		mouse = mouseChoiceOff
-	}
-	pick := func(id string, label, hint kittui.TextID, choices []kittui.Choice, value string) kittui.FormField {
-		return kittui.FormField{ID: kittui.FieldID(id), Kind: kittui.FieldChoice, Label: label, Hint: hint, Choices: choices,
-			Value: kittui.FormValue{Choice: kittui.ChoiceID(value)}}
-	}
-	fields := []kittui.FormField{
-		pick("theme", textFieldTheme, textHintTheme, themes, p.Theme),
-		pick("start", textFieldStartArea, textHintStartArea, starts, p.Start),
-		pick("language", textFieldLanguage, textHintLanguage, []kittui.Choice{choice(uiprefs.LanguageEnglish, textLangEnglish),
-			choice(uiprefs.LanguageGerman, textLangGerman), choice(uiprefs.LanguageSystem, textLangSystem)}, p.Language),
-		pick("mouse", textFieldMouse, textHintMouse, []kittui.Choice{choice(mouseChoiceOn, textMouseOn),
-			choice(mouseChoiceOff, textMouseOff)}, mouse),
-		pick("icons", textFieldIcons, textHintIcons, []kittui.Choice{choice(uiprefs.IconsUnicode, textIconsUnicode),
-			choice(uiprefs.IconsNerdFont, textIconsNerdFont), choice(uiprefs.IconsNone, textIconsNone)}, p.Icons),
-		navigationField(p.Navigation),
-		textField(fieldEditor, textFieldEditor, textHintEditor, p.Editor),
+	if err != nil {
+		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+		return nil
 	}
 	// The switch belongs to the host, not to the preferences; it shows once the host service has answered.
 	if m.free.known {
 		fields = append(fields, m.freeSwitchField())
 	}
-	fields = append(fields, m.usageFields()...)
 	fields = append(fields, m.historyFields()...)
 	fields = append(fields, m.metricsFields()...)
 	fields = append(fields, m.displayNameFields()...)
-	fields = append(fields, m.releaseField(), m.sudoField())
-	return m.newSettingsForm(formGeneral, textPageGeneral, fields)
+	return m.newSettingsForm(formGeneral, textPageGeneral, append(fields, m.sudoField()))
 }
 
 // submitGeneral writes the chosen values with the rest of the preferences unchanged. It reaches no service, so
@@ -93,13 +58,16 @@ func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
 		f.problem(cause, t.Lookup(textFormFix))
 		return nil
 	}
-	next := m.prefs
-	next.Theme, next.Start = string(v["theme"].Choice), string(v["start"].Choice)
-	next.Icons, next.Navigation = string(v["icons"].Choice), string(v["navigation"].Choice)
-	next.Editor = strings.TrimSpace(v[fieldEditor].Text)
-	next.Language, next.MouseEnabled = string(v["language"].Choice), v["mouse"].Choice == mouseChoiceOn
-	takeUsageFields(&next, v)
-	next.ReleaseCheck = v[fieldRelease].Choice == mouseChoiceOn
+	settings, err := m.generalSettings()
+	if err != nil {
+		f.problem(err.Error(), t.Lookup(textFormRetry))
+		return nil
+	}
+	next, problems := settings.Take(m.prefs, v, t)
+	if len(problems) > 0 {
+		f.problems(problems...)
+		return nil
+	}
 	oldMinutes := m.sudo.Minutes
 	m.setSudoMinutes(m.takeSudoField(v))
 	if err := m.savePrefs(next); err != nil {

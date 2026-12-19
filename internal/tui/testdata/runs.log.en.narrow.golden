@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
   Stacks(Runs)Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
-                                          [ A save log ]
   demo-stack        succeeded  20261030T140200Z-0000000c
   info backup 20261030T140100Z-0123abcd, 12.0 MiB       
   step deploy                                           
@@ -11,4 +10,5 @@
   step verify                                           
   info all services healthy                             
 [ L on ]  [ / ]  [ T all ]  [ w off ]     lines 4-9 of 9
-/ search  L follow  T period  q quit  ? help  k actions 
+[ A save log ] [ / search ] [ L follow ] [ T period ]   
+[ w wrap lines ] [ q quit ] [ ? help ] [ k actions ]    

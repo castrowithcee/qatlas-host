@@ -2,7 +2,6 @@
   Übersicht[Host]Sicherheit Backups Überwachung Software Netzwerk Deployment +1›
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll Updates(Leitstellen)Dienste
 ────────────────────────────────────────────────────────────────────────────────
-       [ u Schlüssel ersetzen ] [ p mit Host koppeln ] [ n Leitstelle einladen ]
   KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS            LETZTER ZUGRIFF    
   ──────────────────────────────────────────────────────────────────────────────
 > office   lesen     SHA256:AbCdEf0123456789AbCdEf01234567…  2026-10-28 09:30:00
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-/ Suchen  d entfernen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen   1/2
+[ n Leitstelle einladen ] [ p mit Host koppeln ] [ u Schlüssel ersetzen ]       
+[ d entfernen ] [ / Suchen ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]           

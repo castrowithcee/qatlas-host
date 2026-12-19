@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Rückwe╔═ Vorschlag freigeben ════════════════════════════════════════╗  p-0030
         ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║        
   Begrün║   Vorschlag p-0030 freigeben und den Stack demo              ║        
@@ -15,10 +14,11 @@
   Vorges║ Version versteht Daten, die eine neuere migriert hat,        ║        
     Stac║ womöglich nicht.                                             ║        
     Upda║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║        
-        ║ Zeilen 1-6 von 11                                            ║        
-  Wirkun║                                                              ║        
-    Der ║ [ Daten wiederherstellen ]  [ Daten behalten ]               ║gehen.  
-    Dies║ [ enter abbrechen ]                                          ║        
-       A║ d Daten wiederhers…  v Daten behalten  n/esc/enter abbrechen ║        
-       D╚══════════════════════════════════════════════════════════════╝        
-? Hilfe  k Aktionen                                                        18/22
+        ║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║        
+  Wirkun║ Zeilen 1-7 von 11                                            ║        
+    Der ║                                                              ║gehen.  
+    Dies║ [ Daten wiederherstellen ]  [ Daten behalten ]               ║        
+       A║ [ enter abbrechen ]                                          ║        
+       D║ d Daten wiederhers…  v Daten behalten  n/esc/enter abbrechen ║        
+    Dana╚══════════════════════════════════════════════════════════════╝und kein
+[ ? Hilfe ] [ k Aktionen ]                                                 19/22

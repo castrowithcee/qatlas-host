@@ -210,10 +210,10 @@ func (m *Model) autoAction(id kittui.ActionID) func() tea.Cmd {
 	return m.openAutoForm
 }
 
-// autoBarActions is the button of the setup of the automatic updates, while they can be set up.
-func (m *Model) autoBarActions() []kittui.BarAction {
+// autoButtons is the button of the setup of the automatic updates, while they can be set up.
+func (m *Model) autoButtons() []kittui.Hint {
 	if m.autoReady() {
-		return []kittui.BarAction{barButton(actEdit, textKeyAutoUpdates)}
+		return []kittui.Hint{pageButton(actEdit, textKeyAutoUpdates)}
 	}
 	return nil
 }

@@ -3,22 +3,22 @@
  (Stacks)Runs Containers Proposals | Credentials +4›    
    ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
-      [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                            
                                                         
+  mode      automatic                                   
   ╔═ End the join ═══════════════════════════════════╗  
   ║ ⚠ End the join of the stack demo-stack to its    ║  
   ║   proxy network?                                 ║  
-  ║                                                  ║  
-╭─║ The running containers of the stack are          ║─╮
-│ ║ disconnected from the network immediately, and   ║ │
-│ ║ the network is removed. The service keeps its    ║ │
-╰─║ other networks.                                  ║─╯
 ╭─║                                                  ║─╮
+│ ║ The running containers of the stack are          ║ │
+│ ║ disconnected from the network immediately, and   ║ │
+╰─║ the network is removed. The service keeps its    ║─╯
+╭─║ other networks.                                  ║─╮
+│ ║                                                  ║ │
 │ ║ [ yes, do it ]  [ enter cancel ]                 ║ │
-│ ║ y yes, do it  n/esc/enter cancel                 ║ │
-╰─╚══════════════════════════════════════════════════╝─╯
-╭─ Network ────────────────────────────────────────────╮
+╰─║ y yes, do it  n/esc/enter cancel                 ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
 │ qhost-proxy-demo-stack  qhost file                   │
 │ Services: app                                        │
-? help  k actions                                  17/85
+│ File: /var/lib/qhost/join/demo-stack.yaml            │
+[ ? help ] [ k actions ]                           18/85

@@ -2,7 +2,6 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
   (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                         [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN                                                   
       ───────────────────────────────────────────────────────────────                                                   
   ▾ ■ Benutzer (3)                                                                                                      
@@ -29,6 +28,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
 ╭─ root ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Home: /root                                                                                                          │
 │ Primäre Gruppe: root                                                                                                 │
@@ -37,4 +37,4 @@
 │ Login: unbekannt                                                                                                     │
 │ Login-Zustand und SSH-Schlüssel sieht nur root.                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-? Hilfe  k Aktionen                                                                                                  4/6
+[ ? Hilfe ] [ k Aktionen ]                                                                                           4/6

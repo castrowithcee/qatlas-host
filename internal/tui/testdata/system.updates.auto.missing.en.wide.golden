@@ -2,7 +2,6 @@
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                  [ e automatic updates ] [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
   Automatic updates                                                                                                     
   Not set up. The system's service for them, unattended-upgrades, is not installed. Setting them up installs it, after  
   you confirm.                                                                                                          
@@ -37,4 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-/ search  m menu  R reload  q quit  ? help  k actions                                                    ↑/↓ choose  1/3
+[ l refresh list ] [ I install all ] [ s install security ] [ B restart host ] [ e automatic updates ] [ / search ]     
+[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                              ↑/↓ choose  1/3

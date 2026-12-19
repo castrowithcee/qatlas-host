@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
   Stacks(Runs)Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
-           [ v service log ] [ B back to before update ]
   STACK        STARTED      RESULT           TRIGGER    
   ──────────────────────────────────────────────────    
   web-shop     10-30 15:00  running          manual     
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-? help  k actions                                    2/7
+                                                        
+[ ? help ] [ k actions ]                             2/7

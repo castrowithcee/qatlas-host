@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Rückweg                                                                 p-0030
                                                                                 
   Begründung: The update of the demo app broke the login.                       
@@ -21,4 +20,5 @@
     Diese Versionen würden gesetzt:                                             
        APP_VERSION: 2.0.0 -> 1.9.0                                              
        DB_VERSION: 16.2 -> 16.1                                                 
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/22
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/22

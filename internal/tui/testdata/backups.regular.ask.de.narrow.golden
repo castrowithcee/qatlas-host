@@ -2,23 +2,23 @@
   Übersicht Host Sicherheit[Backups]Überwachung Software Netzwerk Deployment +1›
    Ziele  (Regelmäßiges Backup)                                                 
 ────────────────────────────────────────────────────────────────────────────────
-   [ s Stack zurückholen ] [ F zurückholen ] [ b durchsuchen ] [ E einschalten ]
 ╭─ Regelmäßiges Backup ──────────────────────────────────────── eingeschaltet ─╮
-│ Ziel: ╔═ Host ändern ════════════════════════════════════════════════╗       │
-│ Zeit: ║ ⚠ Jetzt ein Backup an das Ziel disk starten, außer der       ║       │
-│ Letzte║   Reihe?                                                     ║8.0    │
-│ GiB, d║                                                              ║       │
-│ Wöchen║ Das System startet die Backup-Unit im Hintergrund. Sie       ║e las  │
-│ 5% der║ wartet auf ihren Platz unter den schweren Aufgaben des Hosts ║her.   │
-│ Jedes ║ und beginnt womöglich später. Sie legt einen Stand an und    ║       │
-│ /var/l║ entfernt die Stände jenseits der Aufbewahrung. Das Ergebnis  ║       │
-│ /var/l║ erscheint hier nach dem Ende, lade die Seite neu, um es zu   ║st-    │
-│ contro║ lesen.                                                       ║       │
-│ propos║ $ systemctl start --no-block -- qhost-backup.service         ║       │
-│ (host.║                                                              ║on     │
+│ Ziel: disk (restic)                                                          │
+│ Zeit: ╔═ Host ändern ════════════════════════════════════════════════╗       │
+│ Letzte║ ⚠ Jetzt ein Backup an das Ziel disk starten, außer der       ║8.0    │
+│ GiB, d║   Reihe?                                                     ║       │
+│ Wöchen║                                                              ║e las  │
+│ 5% der║ Das System startet die Backup-Unit im Hintergrund. Sie       ║her.   │
+│ Jedes ║ wartet auf ihren Platz unter den schweren Aufgaben des Hosts ║       │
+│ /var/l║ und beginnt womöglich später. Sie legt einen Stand an und    ║       │
+│ /var/l║ entfernt die Stände jenseits der Aufbewahrung. Das Ergebnis  ║st-    │
+│ contro║ erscheint hier nach dem Ende, lade die Seite neu, um es zu   ║       │
+│ propos║ lesen.                                                       ║       │
+│ (host.║ $ systemctl start --no-block -- qhost-backup.service         ║on     │
+│ qhost,║                                                              ║       │
   STAND ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
   ──────║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
 > a1b2c3╚══════════════════════════════════════════════════════════════╝        
   e5f6a7b8  2026-03-03 01:00  47.0 GiB  1.0 GiB                                 
   c9d0e1f2  2026-03-02 01:00  -         -                                       
-? Hilfe  k Aktionen                                                             
+[ ? Hilfe ] [ k Aktionen ]                                                      

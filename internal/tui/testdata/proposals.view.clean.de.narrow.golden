@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Speicher aufräumen                                                      p-0040
                                                                                 
   Begründung: disk is filling up                                                
@@ -21,4 +20,5 @@
     Engine (Aktionsprotokoll, Dienstprotokoll, Zwischenspeicher der Release-    
     Notes) werden endgültig gelöscht, so wie jeder Speicher sie bei seinem      
     nächsten Schreiben selbst löschen würde. Einträge innerhalb ihrer           
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/21
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/21

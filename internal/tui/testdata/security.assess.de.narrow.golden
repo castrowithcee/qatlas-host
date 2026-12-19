@@ -2,7 +2,6 @@
   Übersicht Host[Sicherheit]Backups Überwachung Software Netzwerk Deployment +1›
   (Bewertung)  SSH   Firewall   Auffälligkeiten   Ersteinrichtung               
 ────────────────────────────────────────────────────────────────────────────────
-                                                 [ a akzeptieren ] [ F beheben ]
 ╭─ Bewertung ─────────────────────────────────────────── Punktzahl 50 von 100 ─╮
 │ Offen: 1 kritisch, 1 wichtig, 0 Hinweise                                     │
 │ Geprüft am 2026-01-02 10:05, mit root                                        │
@@ -21,4 +20,5 @@
 │ Behebung: qhost führt die Host-Änderung ssh.harden mit sudo aus, nach deiner │
 │ Bestätigung. Du kannst sie unter Host > Änderungen rückgängig machen.        │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                ↑/↓ Auswählen
+[ F beheben ] [ a akzeptieren ] [ m Menü ] [ R Neu laden ] [ q Beenden ]        
+[ ? Hilfe ] [ k Aktionen ]                                         ↑/↓ Auswählen

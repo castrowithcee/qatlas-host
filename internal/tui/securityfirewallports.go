@@ -90,14 +90,6 @@ func (m *Model) firewallHints() []kittui.Hint {
 	return hints
 }
 
-func (m *Model) firewallBarActions() []kittui.BarAction {
-	var out []kittui.BarAction
-	for _, h := range m.firewallHints() {
-		out = append(out, barButton(h.Action, h.Label))
-	}
-	return out
-}
-
 // firewallAction is the action of a key on the Firewall page; nil for a key that is none there.
 func (m *Model) firewallAction(id kittui.ActionID) func() tea.Cmd {
 	if m.bansShown() {

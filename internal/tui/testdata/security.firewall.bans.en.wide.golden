@@ -3,7 +3,6 @@
    Assessment   SSH  (Firewall)  Unusual activity   First setup                                                         
    Rules and ports   ▸Blocked addresses                                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                          [ u lift ban ]
   fail2ban and CrowdSec both run on this host. Both read the same logins, so both can block the same address. Lifting a 
   ban in one tool leaves the ban of the other.                                                                          
   TOOL      JAIL OR SCENARIO      ADDRESS         SINCE             ENDS                                                
@@ -35,6 +34,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
   Every row is an address that fail2ban or CrowdSec blocks on this host right now. Lifting a ban lets the address try   
   again at once, and a later failed login can block it again.                                                           
-/ search  m menu  R reload  q quit  ? help  k actions                                                    ↑/↓ choose  1/4
+[ u lift ban ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                  ↑/↓ choose  1/4

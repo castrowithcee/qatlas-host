@@ -1,7 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                           [ s Schlüssel zeigen ] [ o Weg ] [ g Gruppe ]
   db.example.org:2222                                                                                                   
                                                                                                                         
 ╭─ Zustand ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -41,4 +40,5 @@
 │ Der Host hat nicht geantwortet, darum sind seine Ziele hier nicht bekannt. Was diese Leitstelle schon verwahrt,      │
 │ bleibt: Schlüssel zeigen listet es auf, auch wenn der Host verloren ist.                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  39/44
+[ g Gruppe ] [ o Weg ] [ s Schlüssel zeigen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]       
+[ k Aktionen ]                                                                                       ↑/↓ Scrollen  39/44

@@ -1,7 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                   [ s show keys ] [ o way ] [ g group ]
+│ CPU                   12 %                                                                                           │
 │ Cores                 4                                                                                              │
 │ Load 1/5/15 min       0.50 / 0.40 / 0.30                                                                             │
 │ Memory                2.0 GiB / 8.0 GiB  25 %                                                                        │
@@ -41,4 +41,4 @@
 │ removes this station under Host > Control stations and invites it again with the role propose; then pair again under │
 │ Host > Control stations.                                                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  48/48
+[ g group ] [ o way ] [ s show keys ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]     48/48

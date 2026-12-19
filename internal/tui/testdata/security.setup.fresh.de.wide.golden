@@ -2,7 +2,6 @@
    Übersicht   Host  [Sicherheit]  Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Bewertung   SSH   Firewall   Auffälligkeiten  (Ersteinrichtung)                                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                 [ p Einrichtungsdatei ] [ enter Administrator anlegen ]
 ╭─ Ersteinrichtung ────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Administrator mit SSH-Schlüssel: offen                                                                               │
 │ Anmeldung mit dem Schlüssel getestet: offen                                                                          │
@@ -29,4 +28,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                                        ↑/↓ Auswählen
+[ enter Administrator anlegen ] [ p Einrichtungsdatei ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ]            
+[ k Aktionen ]                                                                                             ↑/↓ Auswählen

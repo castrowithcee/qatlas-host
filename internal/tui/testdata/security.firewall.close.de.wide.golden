@@ -37,4 +37,4 @@ Das löscht die ufw-Regel, die jedem den Zugriff auf den Port erlaubt. Der Port 
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen              tab Nächstes Feld  shift+tab Voriges Feld
+[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ] [ k Aktionen ]                      tab Nächstes Feld

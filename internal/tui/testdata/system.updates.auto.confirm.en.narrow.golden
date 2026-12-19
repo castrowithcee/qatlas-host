@@ -2,7 +2,6 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-  [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
   Automa╔═ Change the host ════════════════════════════════════════════╗        
   Not se║ ⚠ Set up automatic updates: security updates only, with a    ║        
   instal║   restart when an update needs one?                          ║        
@@ -16,9 +15,10 @@
   automa║ qhost writes three files of its own. Files of the system,    ║        
         ║ such as the settings of the package, stay as they are:       ║        
   PACKAG║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║        
-  ──────║ lines 1-5 of 33                                              ║        
-> libdem║                                                              ║        
-  demo-t║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-  demo-s║ y yes, with sudo  n/esc/enter cancel                         ║        
+  ──────║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║        
+> libdem║ lines 1-6 of 33                                              ║        
+  demo-t║                                                              ║        
+  demo-s║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+        ║ y yes, with sudo  n/esc/enter cancel                         ║        
         ╚══════════════════════════════════════════════════════════════╝        
-? help  k actions                                                            1/3
+[ ? help ] [ k actions ]                                                     1/3

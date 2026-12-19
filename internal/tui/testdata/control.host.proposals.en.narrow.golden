@@ -1,7 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   ‹+5 Software Network Deployment[Control]Platform      
 ────────────────────────────────────────────────────────
-            [ p install a recipe ] [ u install updates ]
 ╭─ File systems ───────────────────────────────────────╮
 │ /  40.0 GiB / 100.0 GiB  40 %                        │
 ╰──────────────────────────────────────────────────────╯
@@ -41,4 +40,5 @@
 │ 10-24 09:00  failed: Restart the service worker.ser… │
 │ Why a change failed is shown on that host only.      │
 ╰──────────────────────────────────────────────────────╯
-esc back  z withdraw  q quit  ? help  k actions         
+[ u install updates ] [ p install a recipe ]            
+[ x restart a service ] [ ? help ] [ k actions ]        

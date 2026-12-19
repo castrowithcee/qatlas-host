@@ -59,9 +59,9 @@ func (m *Model) resourcesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	return m.listFooter(p.list, len(resourceRows), textKeyChange, append(own, common...), nav)
 }
 
-func (m *Model) resourcesBarActions() []kittui.BarAction {
+func (m *Model) resourcesButtons() []kittui.Hint {
 	if _, ok := m.selectedResource(); ok {
-		return []kittui.BarAction{barButton(actEdit, textKeyChange)}
+		return []kittui.Hint{pageButton(actEdit, textKeyChange)}
 	}
 	return nil
 }

@@ -2,7 +2,8 @@ package tui
 
 import (
 	"errors"
-	"maps"
+	"os"
+	"reflect"
 	"slices"
 	"testing"
 
@@ -10,6 +11,18 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 )
+
+// toGeneralField moves the focus of the General form down to the field id.
+func toGeneralField(t *testing.T, m *Model, id kittui.FieldID) {
+	t.Helper()
+	for range 30 {
+		if m.set.form.form.Focused() == id {
+			return
+		}
+		send(m, "down")
+	}
+	t.Fatalf("the General form has no field %q", id)
+}
 
 // savedPrefs records what the page saved and answers with err.
 type savedPrefs struct {
@@ -22,12 +35,12 @@ func (s *savedPrefs) save(p uiprefs.Prefs) error {
 	return s.err
 }
 
-// generalModel is a model whose preferences hold values the page does not edit, so a save shows it keeps them.
+// generalModel is a model with saved preferences that are not all the default.
 func generalModel(t *testing.T, s *savedPrefs) *Model {
 	t.Helper()
 	m := newSettingsModel(t, settingsBackend())
 	m.prefs = uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaHost), Icons: uiprefs.IconsNerdFont,
-		Language: uiprefs.LanguageEnglish, MouseEnabled: true, Keys: map[kittui.ActionID]string{"reload": "x"}}
+		Language: uiprefs.LanguageEnglish, Navigation: uiprefs.NavigationTabs, FooterRows: 2, MouseEnabled: true}
 	m.mouseOn = true
 	if s != nil {
 		m.savePrefs = s.save
@@ -37,7 +50,7 @@ func generalModel(t *testing.T, s *savedPrefs) *Model {
 
 // The fields in focus order; right and left change a choice, f2 saves.
 var (
-	toLanguage = keys("down", "down")
+	toLanguage = keys("down")
 	save       = keys("f2")
 )
 
@@ -48,10 +61,10 @@ func TestGeneralPageIsFirstAndShowsTheLoadedValues(t *testing.T) {
 	if m.set.page != pageGeneral {
 		t.Fatalf("the first page is %q", m.set.page)
 	}
-	contains(t, m, "General", "Theme", "Start area", "Language", "Mouse", "terminal", "Host", "English", "off",
-		"the colors of the interface")
-	send(m, "down", "down", "down")
-	contains(t, m, "hold Shift to select text")
+	contains(t, m, "General", "theme", "start view", "language", "mouse", "terminal", "Host", "English", "off",
+		"The colors of the interface")
+	toGeneralField(t, m, uiprefs.FieldMouse)
+	contains(t, m, "Clicks and the wheel in the program.")
 }
 
 func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
@@ -60,10 +73,11 @@ func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
 	old := m.prefs
 	themes := m.themes.Names()
 	send(m, toGeneral...)
-	send(m, "right")         // theme
-	send(m, toLanguage...)   // language
-	send(m, "right", "down") // deutsch, mouse
-	send(m, "right")         // off
+	send(m, "right")       // theme
+	send(m, toLanguage...) // language
+	send(m, "right")       // deutsch
+	toGeneralField(t, m, uiprefs.FieldMouse)
+	send(m, "right") // off
 	send(m, save...)
 	if len(s.calls) != 1 {
 		t.Fatalf("%d saves", len(s.calls))
@@ -73,7 +87,7 @@ func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
 	want.Theme = themes[(slices.Index(themes, old.Theme)+1)%len(themes)]
 	want.Language, want.MouseEnabled = uiprefs.LanguageGerman, false
 	if got.Theme != want.Theme || got.Start != want.Start || got.Icons != want.Icons || got.Language != want.Language ||
-		got.MouseEnabled != want.MouseEnabled || !maps.Equal(got.Keys, want.Keys) {
+		got.MouseEnabled != want.MouseEnabled || got.Navigation != want.Navigation || got.FooterRows != want.FooterRows {
 		t.Fatalf("saved %+v, want %+v", got, want)
 	}
 	if m.theme != want.Theme || m.mouseOn || m.lang != i18n.German || m.prefs.Start != old.Start {
@@ -115,7 +129,8 @@ func mustSelected(t *testing.T, l *kittui.List) kittui.ItemID {
 func TestGeneralMouseOffTakesEffect(t *testing.T) {
 	m := generalModel(t, &savedPrefs{})
 	send(m, toGeneral...)
-	send(m, "down", "down", "down", "right")
+	toGeneralField(t, m, uiprefs.FieldMouse)
+	send(m, "right")
 	send(m, save...)
 	if m.mouseOn {
 		t.Fatal("the mouse is still on")
@@ -139,7 +154,8 @@ func TestGeneralWriteErrorChangesNothing(t *testing.T) {
 func TestGeneralWithoutCallbackSaysItCannotSave(t *testing.T) {
 	m := generalModel(t, nil)
 	send(m, toGeneral...)
-	send(m, "down", "down", "down", "right")
+	toGeneralField(t, m, uiprefs.FieldMouse)
+	send(m, "right")
 	send(m, save...)
 	contains(t, m, "cannot be saved here")
 	if !m.mouseOn {
@@ -152,7 +168,8 @@ func TestGeneralSavesDuringAServiceCall(t *testing.T) {
 	m := generalModel(t, s)
 	send(m, toGeneral...)
 	m.set.busy = true
-	send(m, "down", "down", "down", "right")
+	toGeneralField(t, m, uiprefs.FieldMouse)
+	send(m, "right")
 	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].MouseEnabled || m.mouseOn {
 		t.Fatalf("saves %v, mouse %v", s.calls, m.mouseOn)
@@ -176,7 +193,7 @@ func TestGeneralSavesTheEditorCommandLine(t *testing.T) {
 	s := &savedPrefs{}
 	m := generalModel(t, s)
 	send(m, toGeneral...)
-	send(m, "down", "down", "down", "down", "down", "down")
+	toGeneralField(t, m, uiprefs.FieldEditor)
 	send(m, typed(" micro -demo ")...)
 	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].Editor != "micro -demo" || s.calls[0].Icons != uiprefs.IconsNerdFont {
@@ -184,5 +201,53 @@ func TestGeneralSavesTheEditorCommandLine(t *testing.T) {
 	}
 	if m.prefs.Editor != "micro -demo" {
 		t.Fatalf("the editor %q is not in effect", m.prefs.Editor)
+	}
+}
+
+// A file of an earlier version keeps every value when the page saves it unchanged.
+func TestGeneralSavesAnExistingFileUnchanged(t *testing.T) {
+	schema, err := PrefsSchema()
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := t.TempDir() + "/tui.yaml"
+	const file = "theme: terminal\nstart: system\nicons: none\nlanguage: deutsch\nmouse: false\nnavigation: pathline\nusage: false\nfooter: 1\nrelease_check: false\neditor: micro -demo\n"
+	if err := os.WriteFile(path, []byte(file), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	before, warnings := uiprefs.Load(path, schema)
+	if len(warnings) != 0 || before.Editor != "micro -demo" || before.Start != string(areaHost) || before.FooterRows != 1 {
+		t.Fatalf("loaded %+v with %v", before, warnings)
+	}
+	m := generalModel(t, nil)
+	m.prefs = before
+	m.savePrefs = func(p uiprefs.Prefs) error { return uiprefs.Save(path, p, schema) }
+	send(m, toGeneral...)
+	send(m, save...)
+	after, warnings := uiprefs.Load(path, schema)
+	if len(warnings) != 0 || !reflect.DeepEqual(after, before) {
+		t.Fatalf("after the save %+v with %v, want %+v", after, warnings, before)
+	}
+}
+
+// Every common field comes from the kit with its text, and the fields only qhost has stand below them.
+func TestGeneralTakesTheCommonFieldsOfTheKit(t *testing.T) {
+	m := generalModel(t, &savedPrefs{})
+	settings, err := m.generalSettings()
+	if err != nil {
+		t.Fatal(err)
+	}
+	common, err := settings.Fields(m.prefs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	values := m.generalForm().form.Values()
+	for _, f := range common {
+		if _, ok := values[f.ID]; !ok {
+			t.Errorf("the page lacks the field %s", f.ID)
+		}
+	}
+	if len(common) != 10 || len(values) <= len(common) {
+		t.Errorf("%d common fields of %d", len(common), len(values))
 	}
 }

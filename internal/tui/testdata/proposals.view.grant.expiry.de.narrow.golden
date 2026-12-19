@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                     [ e Ablauf ] [ N ablehnen ] [ A freigeben ]
   Dauerfreigabe                                                           p-0020
                                                                                 
   von          ana (1001)                                                       
@@ -21,4 +20,5 @@
     Ablauf der Freigabe: nach Ende von 2030-01-15 (UTC)                         
     Du hast diesen Ablauf gesetzt, er ist nicht der angefragte.                 
     Backup des Stacks: eingerichtet                                             
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/21
+[ A freigeben ] [ N ablehnen ] [ e Ablauf ] [ esc Zurück ] [ m Menü ]           
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     ↑/↓ Scrollen  18/21

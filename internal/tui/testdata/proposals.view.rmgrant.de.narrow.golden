@@ -2,7 +2,6 @@
   ‹+1 Host Sicherheit Backups Überwachung Software Netzwerk[Deployment]Plattform
   Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
-                                                  [ N ablehnen ] [ A freigeben ]
   Freigabe entfernen                                                      p-0051
                                                                                 
   von          ana (1001)                                                       
@@ -21,4 +20,5 @@
     wieder sudo, in der Terminal-Oberfläche, auf der Kommandozeile und über MCP.
     Das gilt auch für jeden Agenten unter diesem Konto.                         
                                                                                 
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     ↑/↓ Scrollen
+[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                            ↑/↓ Scrollen

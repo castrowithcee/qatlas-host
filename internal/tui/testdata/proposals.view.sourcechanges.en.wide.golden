@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
    Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                              [ N reject ] [ A approve ]
   local changes                                                                                                   p-0030
                                                                                                                         
   why proposed: Our bot changed the version of the demo stack.                                                          
@@ -37,4 +36,5 @@
        --- a/demo-stack/compose.yaml                                                                                    
        +++ b/demo-stack/compose.yaml                                                                                    
        @@ -1 +1 @@                                                                                                      
-esc back  m menu  R reload  q quit  ? help  k actions                                                  ↑/↓ scroll  34/36
+       -image: web:1                                                                                                    
+[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]    ↑/↓ scroll  35/36

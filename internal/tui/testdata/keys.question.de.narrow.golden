@@ -9,7 +9,6 @@
   anderen; ein fehlgeschlagener Schritt wird            
   zurückgerollt. Die gezeigten Versionen stammen aus der
   letzten Prüfung, der Dienst fragt die Registries      
-  erneut ab.                                            
   ╔═ Aktionen ═══════════════════════════════════════╗  
   ║ / suchen…                                        ║  
   ║                                                  ║  
@@ -44,4 +43,5 @@
                                                         
                                                         
                                                         
-y ja, ausfü…  n/esc/enter abbrechen  ? Hilfe  k Aktionen
+[ y ja, ausführen ] [ n/esc/enter abbrechen ]           
+[ ? Hilfe ] [ k Aktionen ]                  ↑/↓ Scrollen

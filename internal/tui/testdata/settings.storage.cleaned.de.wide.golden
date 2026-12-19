@@ -2,13 +2,13 @@
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Plattform]                
    Allgemein   Zeitplan   Host-Kanäle  (Speicher)  Bereiche   Profile                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                         [ u aufräumen ]
   DIENST         NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                                           
   ──────────────────────────────────────────────────────────────────────────────────────────────                        
 > Host           Usage history        3.0 MiB  2026-10-02 03:04  raw 24h, minutes 7d, hours 365d                        
   Host           Host change records  4.0 KiB  -                 keine                                                  
   Deploy system  Action log           2.0 KiB  2026-10-05 03:04  90d                                                    
   Deploy system  Run history             10 B  -                 50 Einträge                                            
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? Hilfe  k Aktionen                                                                                                  1/4
+[ ? Hilfe ] [ k Aktionen ]                                                                                           1/4

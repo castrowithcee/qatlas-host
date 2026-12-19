@@ -2,7 +2,6 @@
   ‹+4 Monitoring Software Network[Deployment]Platform   
  (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
-            [ c copy ] [ r rename ] [ n new ] [ e edit ]
   /srv/stacks-example                                   
   NAME         SIZE  MODIFIED          RIGHTS     OWNER 
   ───────────────────────────────────────────────────── 
@@ -21,4 +20,5 @@
                                                         
                                                         
                                                         
-d delete  enter choose  / search  ? help  k actions     
+[ e edit ] [ n new ] [ r rename ] [ c copy ]            
+[ d delete ] [ enter choose ] [ ? help ] [ k actions ]  

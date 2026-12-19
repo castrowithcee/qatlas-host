@@ -2,7 +2,6 @@
   ‹+4 Überwachung Software Netzwerk[Deployment]Plattform
   Stacks(Läufe)Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
-            [ v Dienstlog ] [ B zurück auf Stand davor ]
   Nur Läufe von demo-stack. f zeigt alle Stacks.        
   STACK       START        ERGEBNIS        AUSLÖSER     
   ─────────────────────────────────────────────────     
@@ -11,4 +10,5 @@
                                                         
                                                         
                                                         
-enter Log  / Suchen  f alle Stacks  ? Hilfe  k Aktionen 
+[ B zurück auf Stand davor ] [ v Dienstlog ]            
+[ enter Log ] [ ? Hilfe ] [ k Aktionen ]                

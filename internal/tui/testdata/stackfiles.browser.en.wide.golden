@@ -2,7 +2,6 @@
    ◉ Overview   ◎ Host   ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network  [▤ Deployment]  ⚙ Platform     
   (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                               [ d delete ] [ c copy ] [ r rename ] [ n new ] [ e edit ]
   /srv/stacks-example                                                                                                   
   NAME         SIZE  MODIFIED          RIGHTS     OWNER                                                                 
   ─────────────────────────────────────────────────────                                                                 
@@ -21,4 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter choose  / search  esc back  h history  m menu  R reload  q quit  ? help  k actions                    ↑ up  ↓ down
+[ e edit ] [ n new ] [ r rename ] [ c copy ] [ d delete ] [ enter choose ] [ / search ] [ esc back ] [ h history ]      
+[ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                                 ↑ up  ↓ down

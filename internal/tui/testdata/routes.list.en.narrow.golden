@@ -2,7 +2,6 @@
   Overview Host Security Backups Monitoring[Software]Network Deployment Platform
 >  Recipes  (Routes)                                                            
 ────────────────────────────────────────────────────────────────────────────────
-                                              [ d remove route ] [ n add route ]
   DOMAIN            GOES TO                               CERTIFICATE           
   ─────────────────────────────────────────────────────────────────────────     
   app.example.org   service web of stack shop, port 8080  made by the proxy     
@@ -21,4 +20,5 @@
   Traefik what to do themselves: qhost shows them and leaves them alone.        
                                                                                 
                                                                                 
-m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose
+[ n add route ] [ d remove route ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]
+[ k actions ]                                                         ↑/↓ choose

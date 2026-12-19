@@ -27,4 +27,4 @@ Closes an open proposal of this station on the host. A proposal that an administ
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-enter choose  F2 save  esc discard  ? help  k actions                           tab next field  shift+tab previous field
+[ enter choose ] [ F2 save ] [ esc discard ] [ ? help ] [ k actions ]           tab next field  shift+tab previous field

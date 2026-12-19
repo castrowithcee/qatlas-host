@@ -2,7 +2,6 @@
   Overview Host[Security]Backups Monitoring Software +3›
   Assessment SSH Firewall Unusual activity(First setup) 
 ────────────────────────────────────────────────────────
-         [ p setup file ] [ enter create administrator ]
 ╭─ First setup ────────────────────────────────────────╮
 │ Administrator with SSH key: open                     │
 │ Login with the key tested: open                      │
@@ -29,4 +28,5 @@
                                                         
                                                         
                                                         
-m menu  R reload  q quit  ? help  k actions   ↑/↓ choose
+[ enter create administrator ] [ p setup file ]         
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]        

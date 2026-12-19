@@ -2,7 +2,6 @@
   Overview[Host]Security Backups Monitoring Software Network Deployment Platform
   Users Groups Folders Proposals Changes Log Updates(Control stations)Services  
 ────────────────────────────────────────────────────────────────────────────────
-                   [ u replace key ] [ p pair with a host ] [ n invite station ]
   No control station is set up. A control station asks this host questions over 
   SSH, either only to read or also to propose changes. Press n to invite one:   
   this host makes a token that the other machine pastes to pair, or press p to  
@@ -21,4 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-m menu  R reload  q quit  ? help  k actions                                     
+[ n invite station ] [ p pair with a host ] [ u replace key ] [ m menu ]        
+[ R reload ] [ q quit ] [ ? help ] [ k actions ]                                
