@@ -229,8 +229,17 @@ tui_screen() {
 }
 
 # tui_send sends Escape as its CSI u sequence: a lone ESC byte waits for a following key and merges with it into
-# Alt+key, which the interface ignores, while the full sequence reads as Escape at once.
+# Alt+key, which the interface ignores, while the full sequence reads as Escape at once. A question that comes after
+# y takes y only after the key was quiet for 0.8 seconds, so a y after a y waits before it answers.
 tui_send() {
+	case "$*" in
+	y*)
+		[ -z "${tui_sent_yes:-}" ] || sleep 1
+		tui_sent_yes=1
+		;;
+	Down | Up | PageDown | PageUp | Home | End) ;;
+	*) tui_sent_yes= ;;
+	esac
 	tui_send_esc=
 	case "${1-}" in -*) ;; *)
 		for tui_send_key in "$@"; do

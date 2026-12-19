@@ -43,5 +43,5 @@
 │ No grants for this stack. z grants a user an action  │
 │ on it.                                               │
 ╰──────────────────────────────────────────────────────╯
-[ o log ] [ u update ] [ B back to before update ]      
+[ l log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

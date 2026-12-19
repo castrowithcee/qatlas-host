@@ -20,5 +20,5 @@
     bekommt den Ordner /srv/stacks/web.                                         
     Beim Umzug wird es kurz gestoppt und danach aus dem neuen Ordner wieder     
     gestartet. Schlägt ein Schritt fehl, wird alles zurückgenommen.             
-[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/20

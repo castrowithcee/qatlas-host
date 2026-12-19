@@ -60,5 +60,5 @@
 │   compose pull failed: registry unreachable          │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Functions ──────────────────────────────────────────╮
-[ o log ] [ u update ] [ B back to before update ]      
+[ l log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

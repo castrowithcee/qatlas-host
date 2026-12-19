@@ -108,7 +108,7 @@ func TestKindSettingsViewWithoutRootReadsAndOffersTheKeys(t *testing.T) {
 func TestKindSettingsApproveReadsAgainApprovesWritesAndKeepsTheResult(t *testing.T) {
 	b := kindsBackend()
 	m := proposalOpen(t, b, true, kindSettingsRow)
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "Approve proposal p-0011 and apply these settings to the stack demo?", "These settings would change:",
 		"!! backup.command[0]", "The backup command runs on the host later")
 	if len(b.proposalActs) != 0 || len(b.settingsSets) != 0 {
@@ -148,7 +148,7 @@ func TestKindSettingsApproveRefusesAChangedProposalOrChangedSettings(t *testing.
 		t.Run(name, func(t *testing.T) {
 			b := kindsBackend()
 			m := proposalOpen(t, b, true, kindSettingsRow)
-			send(m, "A")
+			send(m, "y")
 			change(b)
 			send(m, "y")
 			if len(b.proposalApproves) != 0 || len(b.settingsSets) != 0 || len(b.proposalResults) != 0 {
@@ -168,10 +168,10 @@ func TestKindSettingsOfAnUnknownStackCannotBeApproved(t *testing.T) {
 	b := kindsBackend()
 	m := proposalOpen(t, b, true, kindGhostRow)
 	contains(t, m, "The stack ghost does not exist", "reject")
-	if strings.Contains(m.render(), "A approve") {
+	if strings.Contains(m.render(), "y approve") {
 		t.Fatal("approve offered")
 	}
-	send(m, "A")
+	send(m, "y")
 	if m.modal != nil || len(b.proposalActs) != 0 {
 		t.Fatal("approving went on")
 	}
@@ -181,7 +181,7 @@ func TestKindSettingsFailedWriteIsKeptAsFailedResult(t *testing.T) {
 	b := kindsBackend()
 	b.errs["settingsset:demo"] = control.NewError(control.CodeInvalid, "update.tags.X: does not fit")
 	m := proposalOpen(t, b, true, kindSettingsRow)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	want := []string{"proposalshow:p-0011", "proposalshow:p-0011", "proposalapprove:p-0011", "settingsset:demo",
 		"proposalresult:p-0011", "proposalshow:p-0011"}
 	if got := b.actions(); !slices.Equal(got, want) {
@@ -199,7 +199,7 @@ func TestKindWindowViewAndApprove(t *testing.T) {
 	b := kindsBackend()
 	m := proposalOpen(t, b, true, kindWindowRow)
 	contains(t, m, "maintenance window", "The maintenance window of the host would change:", "days", "start", "before: \"03:00\"", "after:  \"02:30\"")
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "Approve proposal p-0012 and set this maintenance window?", "after:  \"02:30\"")
 	if len(b.hostWindows) != 0 {
 		t.Fatal("the window was set before the answer")
@@ -226,7 +226,7 @@ func TestKindWindowApproveRefusesChangedProposalOrWindowAndKeepsFailedResult(t *
 		t.Run(name, func(t *testing.T) {
 			b := kindsBackend()
 			m := proposalOpen(t, b, true, kindWindowRow)
-			send(m, "A")
+			send(m, "y")
 			change(b)
 			send(m, "y")
 			if len(b.proposalApproves) != 0 || len(b.hostWindows) != 0 {
@@ -240,7 +240,7 @@ func TestKindWindowApproveRefusesChangedProposalOrWindowAndKeepsFailedResult(t *
 	b := kindsBackend()
 	b.errs["hostwindowset:"] = control.NewError(control.CodeInvalid, "the start is not a time")
 	m := proposalOpen(t, b, true, kindWindowRow)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	if len(b.proposalResults) != 1 || b.proposalResults[0].Applied || b.proposalResults[0].Message != "the start is not a time" {
 		t.Fatalf("results = %+v", b.proposalResults)
 	}
@@ -250,7 +250,7 @@ func TestKindProposalRejectWorks(t *testing.T) {
 	for row, id := range map[int]string{kindSettingsRow: "p-0011", kindWindowRow: "p-0012"} {
 		b := kindsBackend()
 		m := proposalOpen(t, b, true, row)
-		send(m, "N", "f2", "y")
+		send(m, "x", "f2", "y")
 		if len(b.proposalRejects) != 1 || b.proposalRejects[0].ID != id || len(b.proposalApproves) != 0 {
 			t.Fatalf("rejects = %+v", b.proposalRejects)
 		}
@@ -343,7 +343,7 @@ func TestKindSettingsBusyWorkingCopyLeavesTheProposalOpenToRetry(t *testing.T) {
 	b := kindsBackend()
 	b.errs["settingsset:demo"] = control.NewError(control.CodeBusy, "the working copy is busy: a run of web is active; try again")
 	m := proposalOpen(t, b, true, kindSettingsRow)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	if len(b.proposalResults) != 1 || b.proposalResults[0].Applied || !b.proposalResults[0].Retry ||
 		!strings.Contains(b.proposalResults[0].Message, "a run of web is active") {
 		t.Fatalf("results = %+v", b.proposalResults)
@@ -352,7 +352,7 @@ func TestKindSettingsBusyWorkingCopyLeavesTheProposalOpenToRetry(t *testing.T) {
 	b = kindsBackend()
 	b.errs["settingsset:demo"] = control.NewError(control.CodeInvalid, "update.tags.X: does not fit")
 	m = proposalOpen(t, b, true, kindSettingsRow)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	if len(b.proposalResults) != 1 || b.proposalResults[0].Retry {
 		t.Fatalf("results = %+v", b.proposalResults)
 	}
@@ -377,7 +377,7 @@ func TestKindSettingsSectionProposalWritesOnlyItsSectionIntoTheCurrentSettings(t
 		Check: &control.StackCheckSettings{HTTP: &control.StackHTTPSettings{URL: "http://demo.example.test/"}}}
 	partialSettings(t, b, b.stackSettings["demo"])
 	m := proposalOpen(t, b, true, kindSettingsRow)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	if len(b.settingsSets) != 1 || b.settingsSets[0].Settings.Update.Mode != "automatic" || b.settingsSets[0].Settings.Check == nil {
 		t.Fatalf("writes = %+v", b.settingsSets)
 	}
@@ -387,7 +387,7 @@ func TestKindSettingsSectionChangedSinceSubmissionFailsForGood(t *testing.T) {
 	b := kindsBackend()
 	partialSettings(t, b, control.StackSettings{Version: 1, Update: &control.StackUpdateSettings{Mode: "automatic", Ceiling: "major"}})
 	m := proposalOpen(t, b, true, kindSettingsRow)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	if len(b.settingsSets) != 0 || len(b.proposalResults) != 1 || b.proposalResults[0].Applied || b.proposalResults[0].Retry ||
 		!strings.Contains(b.proposalResults[0].Message, "section update changed") {
 		t.Fatalf("writes %+v, results %+v", b.settingsSets, b.proposalResults)

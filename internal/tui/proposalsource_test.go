@@ -99,7 +99,7 @@ func TestSourceChangesApproveRunsTheCommandThroughSudo(t *testing.T) {
 	m, f := sudoProposalOpen(t, i18n.English, b, 0, map[string]string{
 		"proposal approve": `{"proposal":"p-0030","path":"` + stackDir + `","commit":"2222222222222222222222222222222222222222","committed":["` + composeFile + `","` + envFile + `"]}`})
 	args := []string{"proposal", "approve", "p-0030", "--fingerprint", "fp-p-0030", "--confirm", "--output", "json"}
-	send(m, "A")
+	send(m, "y")
 	says(t, m, "Approve proposal p-0030 and commit these files?", "affected stacks: demo-stack")
 	showsCommand(t, m, args)
 	if len(f.reqs) != 0 {
@@ -113,7 +113,7 @@ func TestSourceChangesApproveRunsTheCommandThroughSudo(t *testing.T) {
 func TestSourceChangesDiscardApproveSaysItDeletes(t *testing.T) {
 	m, f := sudoProposalOpen(t, i18n.English, sourceBackend(control.SourceChangesDiscard, commitA), 0, map[string]string{
 		"proposal approve": `{"proposal":"p-0030","path":"` + stackDir + `","discarded":["` + composeFile + `"]}`})
-	send(m, "A")
+	send(m, "y")
 	says(t, m, "Approve proposal p-0030 and DELETE the local changes of these files?", "cannot be brought back")
 	send(m, "y")
 	if len(commandsOf(f)) != 1 {
@@ -161,7 +161,7 @@ func TestGoldenProposalsApproveSourceChanges(t *testing.T) {
 		for size, dim := range goldenFormSizes {
 			t.Run(name+"."+size, func(t *testing.T) {
 				m, _ := sudoProposalAt(t, lang, sourceBackend(control.SourceChangesDiscard, commitA), 0, nil, dim[0], dim[1])
-				send(m, "A")
+				send(m, "y")
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, "proposals.approve.sourcechanges."+name+"."+size+".golden", screen+"\n")

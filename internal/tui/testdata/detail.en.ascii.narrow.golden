@@ -11,4 +11,4 @@ qhost            | Run web-shop 0:42  v1.2.3  [esc] back
                                                         
 +- Image versions -------------------------------------+
 | APP_VERSION  example/app                             |
-[ o log ] [ u update ] [ ? help ] [ k actions ]         
+[ l log ] [ u update ] [ ? help ] [ k actions ]         

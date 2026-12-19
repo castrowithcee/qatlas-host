@@ -83,7 +83,7 @@ func TestServiceCmdProposalCannotBeApprovedWhenWhatItNamesIsGone(t *testing.T) {
 			tc.gone(b)
 			m := proposalOpen(t, b, true, tc.row)
 			containsFlat(t, m, tc.shows)
-			send(m, "A")
+			send(m, "y")
 			noProposalChange(t, b)
 			if m.modal != nil {
 				t.Fatalf("a question opened:\n%s", m.render())
@@ -114,7 +114,7 @@ func TestServiceCmdApproveRunsTheCommandWithTheFingerprintShown(t *testing.T) {
 				if root {
 					m.euid = func() int { return 0 }
 				}
-				send(m, "A")
+				send(m, "y")
 				args := approveArgsOf(tc.id)
 				says(t, m, tc.question, "reads the proposal and what it acts on again")
 				showsCommand(t, m, args)
@@ -137,13 +137,13 @@ func TestServiceCmdApproveRunsTheCommandWithTheFingerprintShown(t *testing.T) {
 func TestServiceCmdApproveCancelRunsNothingAndAFailureIsShown(t *testing.T) {
 	b := serviceCmdBackend()
 	m, f := sudoProposalOpen(t, i18n.English, b, actionBackupRow, nil)
-	send(m, "A", "n")
+	send(m, "y", "n")
 	if len(f.reqs) != 0 || m.modal != nil {
 		t.Fatalf("requests %+v", f.reqs)
 	}
 	f.stderr = "qhost: backup-failed: the helper failed\n"
 	f.runErr = exitCode(t, "1")
-	send(m, "A", "y")
+	send(m, "y", "y")
 	contains(t, m, "qhost reported: the helper failed")
 }
 

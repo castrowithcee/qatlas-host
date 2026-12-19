@@ -20,5 +20,5 @@
 │ APP_VERSION  example/app                             │
 │   1.4.2 -> 1.5.0  Update verfügbar                   │
 ╰──────────────────────────────────────────────────────╯
-[ o Log ] [ u update ] [ B zurück auf Stand davor ]     
+[ l Log ] [ u update ] [ B zurück auf Stand davor ]     
 [ D Datenordner anlegen ] [ ? Hilfe ] [ k Aktionen ]    

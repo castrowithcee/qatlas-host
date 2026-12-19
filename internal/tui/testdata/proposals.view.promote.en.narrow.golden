@@ -20,5 +20,5 @@
     last, not from its working copy. If it deploys another commit before the    
     approval runs, nothing is applied.                                          
     APP_VERSION: 1.4.2 -> 1.5.0                                                 
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                       ↑/↓ scroll  18/26

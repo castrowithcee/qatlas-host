@@ -122,7 +122,7 @@ func newTUICommand() *cobra.Command {
 			"change asks to undo it with the sentence and the exact commands, and y runs sudo qhost host undo; a change\n" +
 			"that cannot be undone says why instead. Proposals lists the proposals of administrators for the host, shows\n" +
 			"the sentence, the exact commands and a proposed key, marks Docker rights and changes of root, system\n" +
-			"accounts, groups and paths in red, and A approves through sudo qhost host apply --proposal, N rejects.\n" +
+			"accounts, groups and paths in red, and y approves through sudo qhost host apply --proposal, x rejects.\n" +
 			"Log shows the action log of the host service with the result of\n" +
 			"the check of its chain of hashes; it is read when the page opens for the first time, after a change and on R.\n\n" +
 			"Monitoring > Logs shows the system log of the host: a summary of the errors and warnings per service with\n" +

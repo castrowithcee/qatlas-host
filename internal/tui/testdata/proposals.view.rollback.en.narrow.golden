@@ -20,5 +20,5 @@
     These versions would be set:                                                
        APP_VERSION: 2.0.0 -> 1.9.0                                              
        DB_VERSION: 16.2 -> 16.1                                                 
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                       ↑/↓ scroll  18/22

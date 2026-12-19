@@ -17,12 +17,12 @@ func TestProposalRefusedMessageOutlivesARefreshUntilTheNextKey(t *testing.T) {
 		open    []string
 		change  func(b *fakeBackend)
 	}{
-		"folder": {approveBackend, 0, keys("A"), func(b *fakeBackend) {
+		"folder": {approveBackend, 0, keys("y"), func(b *fakeBackend) {
 			r := b.inspects[filesDir]
 			r.PlannedFiles = append(slices.Clone(r.PlannedFiles), "demo/new-file.yaml")
 			b.inspects[filesDir] = r
 		}},
-		"settings": {kindsBackend, kindSettingsRow, keys("A"), func(b *fakeBackend) { b.proposals[1].Fingerprint = "fp-other" }},
+		"settings": {kindsBackend, kindSettingsRow, keys("y"), func(b *fakeBackend) { b.proposals[1].Fingerprint = "fp-other" }},
 	} {
 		t.Run(name, func(t *testing.T) {
 			b := c.backend()

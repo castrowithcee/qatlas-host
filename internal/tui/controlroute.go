@@ -44,7 +44,7 @@ func (m *Model) controlHostHints() []kittui.Hint {
 // controlOrderAction runs a key that orders or routes the host in focus; handled is false for another key.
 func (m *Model) controlOrderAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	switch id {
-	case actCtlGroup, actCtlGroupRename:
+	case actCtlGroup, actRename:
 		return m.controlGroupAction(id), true
 	case actCtlRoute:
 		return m.openRouteForm(), true

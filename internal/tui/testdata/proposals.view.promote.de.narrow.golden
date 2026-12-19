@@ -20,5 +20,5 @@
     Arbeitskopie. Rollt sie vorher einen anderen Commit aus, wird nichts        
     angewendet.                                                                 
     APP_VERSION: 1.4.2 -> 1.5.0                                                 
-[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/27

@@ -36,5 +36,5 @@
 │ APP_MODE                                                                                                             │
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ o log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ] [ a stack detail ] [ W period ] [ m menu ] [ R reload ]
+[ l log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ] [ a stack detail ] [ W period ] [ m menu ] [ R reload ]
 [ q quit ] [ ? help ] [ k actions ]                                                                    ↑/↓ scroll  39/39

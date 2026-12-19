@@ -46,5 +46,5 @@
 │   Prozesse  Spitze 30, meist höchstens 22, Limit 100, 30 % genutzt                                                   │
 │                                                                                                                      │
 │ demo-stack-db-1                                                                                                      │
-[ o Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ] [ W Zeitraum ]
+[ l Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ] [ W Zeitraum ]
 [ e Update-Regeln ] [ b Backup ] [ p Compose ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                 

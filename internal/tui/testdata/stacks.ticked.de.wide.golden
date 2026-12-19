@@ -10,5 +10,5 @@
   [ ] photo-album  2.0.1        Fehler         auto · major  Rollback  Rollback fehlgeschlagen 10-29 03:10  1 Fehler    
 > [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     zurückgerollt 10-30 12:00            keine       
   [x] wiki         1.41.0       ungeprüft      keiner        gepinnt   erfolgreich 10-27 03:10              2 Warnungen 
-[ a deploy ] [ u update ] [ p pause ] [ ! Lauf abbrechen ] [ G Registries prüfen ] [ K Alle prüfen ] [ enter Details ]  
+[ a deploy ] [ u update ] [ p pause ] [ x Lauf abbrechen ] [ G Registries prüfen ] [ K Alle prüfen ] [ enter Details ]  
 [ / Suchen ] [ space markieren ] [ n hinzufügen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]   

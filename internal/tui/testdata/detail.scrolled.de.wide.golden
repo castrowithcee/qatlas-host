@@ -12,5 +12,5 @@
 │ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
 │   Quelle example/app                                                                                                 │
 │   1.5.0  Spring release  2026-10-29                                                                                  │
-[ o Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
+[ l Log ] [ u update ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ] [ G Registries prüfen ]               
 [ e Update-Regeln ] [ b Backup ] [ p Compose ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                 

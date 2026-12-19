@@ -11,4 +11,4 @@ qhost                                                                           
                                                                                                                         
 +- Image versions -----------------------------------------------------------------------------------------------------+
 | APP_VERSION  example/app                                                                                             |
-[ o log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ ? help ] [ k actions ] 
+[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ ? help ] [ k actions ] 

@@ -49,7 +49,7 @@ func TestHookRefreshProposalViewSaysWhatHappensToTheReceiver(t *testing.T) {
 	b.hook = HookServiceInfo{}
 	m = proposalOpen(t, b, true, cleanRow)
 	containsFlat(t, m, "not set up any more")
-	send(m, "A")
+	send(m, "y")
 	if m.modal != nil {
 		t.Fatalf("a question opened:\n%s", m.render())
 	}
@@ -77,7 +77,7 @@ func TestCleanApproveRunsTheCommandWithTheFingerprintShown(t *testing.T) {
 			addCleanProposal(kind)(b)
 			m, f := sudoProposalOpen(t, i18n.English, b, cleanRow, map[string]string{"proposal approve": tc.reply})
 			m.euid = func() int { return 0 }
-			send(m, "A")
+			send(m, "y")
 			args := approveArgsOf("p-0040")
 			says(t, m, tc.question, "reads the proposal and what it acts on again")
 			showsCommand(t, m, args)

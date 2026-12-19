@@ -36,5 +36,5 @@
 ╭─ Umgebungsvariablen (nur Namen) ─────────────────────────────────────────────────────────────────────────────────────╮
 │ keine                                                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ o Log ] [ s start ] [ n übernehmen ] [ esc Zurück ] [ S stop ] [ ctrl+r restart ] [ m Menü ] [ R Neu laden ]          
+[ l Log ] [ s start ] [ n übernehmen ] [ esc Zurück ] [ S stop ] [ ctrl+r restart ] [ m Menü ] [ R Neu laden ]          
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                                                    ↑/↓ Scrollen

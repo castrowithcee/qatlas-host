@@ -72,7 +72,7 @@ func TestMoveApproveRunsTheCommandWithTheFingerprintShown(t *testing.T) {
 			if root {
 				m.euid = func() int { return 0 }
 			}
-			send(m, "A")
+			send(m, "y")
 			args := approveArgsOf("p-0015")
 			says(t, m, "Approve proposal p-0015 and move the project web now?", "publishes port 80 or 443")
 			showsCommand(t, m, args)
@@ -94,13 +94,13 @@ func TestMoveApproveRunsTheCommandWithTheFingerprintShown(t *testing.T) {
 func TestMoveApproveCancelRunsNothingAndAFailureIsShown(t *testing.T) {
 	b := moveProposalBackend()
 	m, f := sudoProposalOpen(t, i18n.English, b, moveProposalWebRow, nil)
-	send(m, "A", "n")
+	send(m, "y", "n")
 	if len(f.reqs) != 0 || m.modal != nil {
 		t.Fatalf("requests %+v", f.reqs)
 	}
 	f.stderr = "qhost: invalid-request: the folder or the source is not in the state the proposal was submitted with; nothing was applied\n"
 	f.runErr = exitCode(t, "2")
-	send(m, "A", "y")
+	send(m, "y", "y")
 	contains(t, m, "qhost reported: the folder or the source is not in the state")
 }
 

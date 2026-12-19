@@ -130,7 +130,6 @@ var keyNotes = []keyNote{
 	{actCtlShowKeys, "Shows the backup keys this station keeps of the coupled host in plain text, after the sudo password, also when the host cannot be reached.", "Zeigt die Backup-Schlüssel, die diese Leitstelle vom gekoppelten Host verwahrt, im Klartext, nach dem sudo-Passwort, auch wenn der Host nicht erreichbar ist."},
 	{actCtlGroup, "Puts the marked host into a group, takes it out of its group or starts a new group, after you confirm. A group only orders this list.", "Setzt den markierten Host in eine Gruppe, nimmt ihn aus seiner Gruppe oder beginnt eine neue, nachdem du bestätigt hast. Eine Gruppe ordnet nur diese Liste."},
 	{actCtlRoute, "Sets how this host reaches the marked coupled host: directly at its address, over qrelay or both, or takes the way over qrelay away, after you confirm. Nothing is sent to the host.", "Legt fest, wie dieser Host den markierten gekoppelten Host erreicht: direkt unter seiner Adresse, über qrelay oder beides, oder entfernt den Weg über qrelay, nachdem du bestätigt hast. Es wird nichts an den Host gesendet."},
-	{actCtlGroupRename, "Renames the group of the marked host or the marked group, after you confirm.", "Benennt die Gruppe des markierten Hosts oder die markierte Gruppe um, nachdem du bestätigt hast."},
 	{actCtlWithdraw, "Withdraws an open proposal of this station on the coupled host.", "Zieht einen offenen Vorschlag dieser Leitstelle auf dem gekoppelten Host zurück."},
 	{actInstance, "Chooses the deploy service these settings belong to.", "Wählt den Deploy-Dienst, zu dem diese Einstellungen gehören."},
 	{actBackup, "Opens the backup settings of the stack.", "Öffnet die Sicherungseinstellungen des Stacks."},
@@ -208,6 +207,7 @@ var labelNotes = []struct {
 	{actToggle, textKeyExpand, "Shows the whole content of the proposal instead of its differences.", "Zeigt den ganzen Inhalt des Vorschlags statt seiner Unterschiede."},
 	{actToggle, textKeyCollapse, "Shows the differences of the proposal instead of its whole content.", "Zeigt die Unterschiede des Vorschlags statt seines ganzen Inhalts."},
 	{actRemove, textKeyAsWithdraw, "Withdraws the acceptance of the marked finding, so that it counts again, after asking.", "Nimmt die Akzeptanz des markierten Befunds zurück, damit er wieder zählt, nach Rückfrage."},
+	{actRename, textKeyCtlGroupRename, "Renames the group of the marked host or the marked group, after you confirm.", "Benennt die Gruppe des markierten Hosts oder die markierte Gruppe um, nachdem du bestätigt hast."},
 	{actEdit, textKeyEditConflict, "Edits the marked conflict file in the editor, then settles it with the result, after asking.", "Bearbeitet die markierte Konfliktdatei im Editor und löst sie dann mit dem Ergebnis, nach Rückfrage."},
 }
 

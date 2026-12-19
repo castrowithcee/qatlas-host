@@ -42,7 +42,7 @@ func TestProposalApproveFilesShowsApprovesAppliesAndKeepsTheResult(t *testing.T)
 	b.proposals[0].Reason = "" // the reason has its own test; a long one wraps the question
 	m := proposalOpen(t, b, true, 0)
 	contains(t, m, "approve", "reject")
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "Approve proposal p-0005 and apply these changes to "+filesDir+"?", "demo/compose.yaml")
 	noProposalChange(t, b)
 	send(m, "y")
@@ -67,7 +67,7 @@ func TestProposalApproveCloneCarriesTheContextThroughTheHandSteps(t *testing.T) 
 	b := approveBackend()
 	b.proposals[1].Reason = "" // a long reason wraps the question
 	m := proposalOpen(t, b, true, 1)
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "Clone a repository into "+cloneDir)
 	send(m, "y")
 	if m.set.form == nil || m.set.form.kind != formFolderURL || m.area != areaProposals {
@@ -101,7 +101,7 @@ func TestProposalApproveCloneCarriesTheContextThroughTheHandSteps(t *testing.T) 
 func TestProposalApproveTheAddressIsChangeableAndThePathIsNot(t *testing.T) {
 	b := approveBackend()
 	m := proposalOpen(t, b, true, 1)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	other := "ssh://git.example.test/other/stacks.git"
 	send(m, "end")
 	// The field is a text field: clear it with backspaces and type the new address.
@@ -125,31 +125,31 @@ func TestProposalApproveRefusesAChangedProposalOrEffect(t *testing.T) {
 		show string
 	}{
 		{"fingerprint before the first question", 0, func(b *fakeBackend) { b.proposals[0].Fingerprint = "fp-new" }, nil, ""},
-		{"fingerprint at the last question", 0, func(b *fakeBackend) { b.proposals[0].Fingerprint = "fp-new" }, keys("A"), ""},
+		{"fingerprint at the last question", 0, func(b *fakeBackend) { b.proposals[0].Fingerprint = "fp-new" }, keys("y"), ""},
 		{"files at the last question", 0, func(b *fakeBackend) {
 			r := b.inspects[filesDir]
 			r.PlannedFiles = append(slices.Clone(r.PlannedFiles), "demo/new-file.yaml")
 			b.inspects[filesDir] = r
-		}, keys("A"), "demo/new-file.yaml"},
+		}, keys("y"), "demo/new-file.yaml"},
 		{"left out at the last question", 0, func(b *fakeBackend) {
 			r := b.inspects[filesDir]
 			r.Excluded = nil
 			b.inspects[filesDir] = r
-		}, keys("A"), "Left out (0)"},
+		}, keys("y"), "Left out (0)"},
 		{"conflict at the last question", 0, func(b *fakeBackend) {
 			r := b.inspects[filesDir]
 			r.Stacks = []control.SourceStack{{Name: "demo", Folder: "demo"}}
 			b.inspects[filesDir] = r
-		}, keys("A"), ""},
+		}, keys("y"), ""},
 		{"permission plan of a clone", 1, func(b *fakeBackend) {
 			b.host.plans[cloneDir] = NewPermPlan(2, []string{"2 paths change"}, "plan")
-		}, keys("A", "y", "f2", "y"), "2 paths change"},
+		}, keys("y", "y", "f2", "y"), "2 paths change"},
 		{"case at the last question", 1, func(b *fakeBackend) {
 			r := b.inspects[cloneDir]
 			r.Case = control.SourceCaseReject
 			r.Reason = "now a repository of another project"
 			b.inspects[cloneDir] = r
-		}, keys("A", "y", "f2", "y"), "now a repository of another project"},
+		}, keys("y", "y", "f2", "y"), "now a repository of another project"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			b := approveBackend()
@@ -157,7 +157,7 @@ func TestProposalApproveRefusesAChangedProposalOrEffect(t *testing.T) {
 			send(m, c.steps...)
 			c.change(b)
 			if len(c.steps) == 0 {
-				send(m, "A")
+				send(m, "y")
 			} else {
 				send(m, "y")
 			}
@@ -180,7 +180,7 @@ func TestProposalApproveRefusedByTheServiceAppliesNothing(t *testing.T) {
 	b := approveBackend()
 	b.errs = map[string]error{"proposalapprove:p-0005": control.NewError(control.CodeInvalid, "the proposal changed")}
 	m := proposalOpen(t, b, true, 0)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	if len(b.sourceAdds) != 0 || len(b.proposalResults) != 0 || len(b.host.changes()) != 0 {
 		t.Fatalf("applied after a refusal: adds %v, results %v, host %v", b.sourceAdds, b.proposalResults, b.host.changes())
 	}
@@ -193,7 +193,7 @@ func TestProposalApproveFailedApplyKeepsTheFailureOnTheProposal(t *testing.T) {
 	b := approveBackend()
 	b.errs = map[string]error{"sourceadd:" + filesDir: control.NewError(control.CodeInvalid, "the working copy is not clean")}
 	m := proposalOpen(t, b, true, 0)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	if len(b.proposalResults) != 1 {
 		t.Fatalf("results = %+v", b.proposalResults)
 	}
@@ -210,7 +210,7 @@ func TestProposalApproveResultNotKeptIsSaid(t *testing.T) {
 	b := approveBackend()
 	b.errs = map[string]error{"proposalresult:p-0005": errors.New("channel lost")}
 	m := proposalOpen(t, b, true, 0)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	if len(b.sourceAdds) != 1 {
 		t.Fatalf("adds = %v", b.sourceAdds)
 	}
@@ -222,17 +222,17 @@ func TestProposalApproveResultNotKeptIsSaid(t *testing.T) {
 func TestProposalApproveCancelChangesNothing(t *testing.T) {
 	b := approveBackend()
 	m := proposalOpen(t, b, true, 0)
-	send(m, "A", "n")
+	send(m, "y", "n")
 	noProposalChange(t, b)
 	m = proposalOpen(t, b, true, 1)
-	send(m, "A", "y", "esc", "y")
+	send(m, "y", "y", "esc", "y")
 	noProposalChange(t, b)
 }
 
 func TestProposalRejectWithReason(t *testing.T) {
 	b := approveBackend()
 	m := proposalOpen(t, b, true, 0)
-	send(m, "N")
+	send(m, "x")
 	if m.set.form == nil || m.set.form.kind != formProposalReject {
 		t.Fatal("no form")
 	}
@@ -253,13 +253,13 @@ func TestProposalRejectWithReason(t *testing.T) {
 func TestProposalRejectWithoutReasonAndWithTooLongOne(t *testing.T) {
 	b := approveBackend()
 	m := proposalOpen(t, b, true, 0)
-	send(m, "N", "f2", "y")
+	send(m, "x", "f2", "y")
 	if len(b.proposalRejects) != 1 || b.proposalRejects[0].Reason != "" {
 		t.Fatalf("rejects = %+v", b.proposalRejects)
 	}
 	b = approveBackend()
 	m = proposalOpen(t, b, true, 0)
-	send(m, "N")
+	send(m, "x")
 	send(m, typed(strings.Repeat("x", 301))...)
 	send(m, "f2")
 	contains(t, m, "at most 300 characters")
@@ -271,7 +271,7 @@ func TestProposalRejectWithoutReasonAndWithTooLongOne(t *testing.T) {
 func TestProposalRejectDiscardLeavesNothing(t *testing.T) {
 	b := approveBackend()
 	m := proposalOpen(t, b, true, 0)
-	send(m, "N", "esc")
+	send(m, "x", "esc")
 	if m.set.form != nil || !m.pv.open {
 		t.Fatal("the form stayed or the view was left")
 	}
@@ -284,14 +284,14 @@ func TestProposalDecidedProposalOffersNoKeys(t *testing.T) {
 	if screen := m.render(); strings.Contains(screen, "approve") {
 		t.Fatalf("approve offered on a rejected proposal:\n%s", screen)
 	}
-	send(m, "A", "N")
+	send(m, "y", "x")
 	if m.modal != nil || m.set.form != nil {
 		t.Fatal("a decided proposal opened a step")
 	}
 }
 
 func TestGoldenProposalApproveFilesQuestion(t *testing.T) {
-	goldenProposals(t, "proposals.approve.files", true, "go:proposals", "enter", "A")
+	goldenProposals(t, "proposals.approve.files", true, "go:proposals", "enter", "y")
 }
 
 func TestGoldenProposalApproveCloneFinalQuestion(t *testing.T) {
@@ -300,7 +300,7 @@ func TestGoldenProposalApproveCloneFinalQuestion(t *testing.T) {
 			t.Run(name+"."+size, func(t *testing.T) {
 				b := approveBackend()
 				m := proposalModel(t, lang, b, true, dim[0], dim[1])
-				send(m, "go:proposals", "down", "enter", "A", "y", "f2", "y")
+				send(m, "go:proposals", "down", "enter", "y", "y", "f2", "y")
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, "proposals.approve.clone."+name+"."+size+".golden", screen+"\n")

@@ -260,7 +260,7 @@ EOF2
 	tui_wait 'Effect if applied now' 30
 	tui_wait 'The maintenance window of the host would change:' 10
 	tui_wait "after:  \"$ds_start\"" 10
-	tui_send A
+	tui_send y
 	tui_wait 'and set this maintenance window?' 30
 	# The command stands at the end of the sheet, below the window.
 	for _ in 1 2 3 4 5 6 7 8 9 10; do tui_send Down; done
@@ -294,7 +294,7 @@ EOF2
 	tui_wait 'maintenance window' 15
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
-	tui_send N
+	tui_send x
 	tui_wait 'Reject a proposal' 10
 	tui_type 'not this host'
 	tui_send F2

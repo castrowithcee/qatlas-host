@@ -36,5 +36,5 @@
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-[ o Log ] [ u update ] [ N Auf neueste aktualisieren ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ]       
+[ l Log ] [ u update ] [ N Auf neueste aktualisieren ] [ B zurück auf Stand davor ] [ s Einstellungen entfernen ]       
 [ G Registries prüfen ] [ e Update-Regeln ] [ b Backup ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]       

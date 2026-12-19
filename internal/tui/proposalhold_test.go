@@ -51,7 +51,7 @@ func TestHoldViewShowsTheEffectInPlainWords(t *testing.T) {
 func TestHoldApproveRunsTheActionAndKeepsTheResult(t *testing.T) {
 	b := stackHoldBackend()
 	m := proposalOpen(t, b, true, stackHoldPauseRow)
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "Approve proposal p-0020 and run pause on the stack demo?")
 	if slices.Contains(b.actions(), "pause:demo") || len(b.proposalApproves) != 0 {
 		t.Fatal("something changed before the answer")
@@ -70,7 +70,7 @@ func TestHoldApproveRunsTheActionAndKeepsTheResult(t *testing.T) {
 func TestHoldResumeCallsResume(t *testing.T) {
 	b := stackHoldBackend()
 	m := proposalOpen(t, b, true, stackHoldResumeRow)
-	send(m, "A", "y")
+	send(m, "y", "y")
 	if !slices.Contains(b.actions(), "resume:demo") || len(b.proposalResults) != 1 || !b.proposalResults[0].Applied {
 		t.Fatalf("calls %v results %+v", b.actions(), b.proposalResults)
 	}
@@ -81,7 +81,7 @@ func TestHoldCannotBeApprovedWhenTheMarkChangedOrTheStackIsGone(t *testing.T) {
 	b.status.Engine.Stacks[0].OperatorPause = &control.HoldInfo{Since: at(30, 20, 0)}
 	m := proposalOpen(t, b, true, stackHoldPauseRow)
 	contains(t, m, "changed since the proposal was submitted")
-	send(m, "A")
+	send(m, "y")
 	if len(b.proposalApproves) != 0 || slices.Contains(b.actions(), "pause:demo") {
 		t.Fatalf("an approval went through: %v", b.actions())
 	}
@@ -89,7 +89,7 @@ func TestHoldCannotBeApprovedWhenTheMarkChangedOrTheStackIsGone(t *testing.T) {
 	b.status.Engine.Stacks = nil
 	m = proposalOpen(t, b, true, stackHoldPauseRow)
 	contains(t, m, "does not exist")
-	send(m, "A")
+	send(m, "y")
 	if len(b.proposalApproves) != 0 {
 		t.Fatal("an approval went through")
 	}
@@ -98,7 +98,7 @@ func TestHoldCannotBeApprovedWhenTheMarkChangedOrTheStackIsGone(t *testing.T) {
 func TestHoldWithoutRootAsksToRunTheCommandThroughSudo(t *testing.T) {
 	b := stackHoldBackend()
 	m := proposalOpen(t, b, false, stackHoldPauseRow)
-	send(m, "A")
+	send(m, "y")
 	contains(t, m, "Approve proposal p-0020 and run pause on the stack demo?", "proposal approve p-0020 --fingerprint fp-p-0020 --confirm")
 }
 

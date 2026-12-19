@@ -20,5 +20,5 @@
     Eigentümer 999:999 und Modus 0750:                                          
       data/db  Container-Benutzer 999:999, Host-Besitzer 999:999                
       logs  Besitzer 999:999                                                    
-[ A freigeben ] [ N ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
+[ y freigeben ] [ x ablehnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ]        
 [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                     ↑/↓ Scrollen  18/22

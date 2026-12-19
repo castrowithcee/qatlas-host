@@ -20,5 +20,5 @@
                                                                                 
     folder: /srv/new-example                                                    
     case: clone (the folder is missing or empty and gets a clone of a           
-[ A approve ] [ N reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
+[ y approve ] [ x reject ] [ esc back ] [ m menu ] [ R reload ] [ q quit ]      
 [ ? help ] [ k actions ]                                       ↑/↓ scroll  18/30

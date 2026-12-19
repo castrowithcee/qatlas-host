@@ -12,5 +12,5 @@
 ╭─ Changelog ──────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                          │
 │   source example/app                                 │
-[ o log ] [ u update ] [ B back to before update ]      
+[ l log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

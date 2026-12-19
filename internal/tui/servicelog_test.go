@@ -30,7 +30,7 @@ func svcBackend() *fakeBackend {
 func openServiceLog(t *testing.T, b *fakeBackend) *Model {
 	t.Helper()
 	m := newTestModel(t, i18n.English, b, wideWidth, goldenRows)
-	send(m, "go:runs", "v")
+	send(m, "go:runs", "l")
 	if !m.clogShown() || !m.clog.service {
 		t.Fatalf("clog = %+v", m.clog)
 	}
@@ -54,8 +54,8 @@ func TestServiceLogOpensFromRunsWithOneRequest(t *testing.T) {
 func TestServiceLogLevelKeyAsksForTheMinimumLevel(t *testing.T) {
 	b := svcBackend()
 	m := openServiceLog(t, b)
-	send(m, "l") // info
-	send(m, "l") // warn
+	send(m, "o") // info
+	send(m, "o") // warn
 	last := b.svcArgs[len(b.svcArgs)-1]
 	if last.Level != control.LogLevelWarn || last.Cursor != "" || last.Tail != clogTail {
 		t.Fatalf("request %+v", last)
@@ -65,7 +65,7 @@ func TestServiceLogLevelKeyAsksForTheMinimumLevel(t *testing.T) {
 	}
 	contains(t, m, "level from warn", "maintenance window without a bound source", "registry unreachable")
 	noLeak(t, m.render(), "service started", "poll tick")
-	send(m, "l", "l") // error, then all again
+	send(m, "o", "o") // error, then all again
 	if m.clog.level != "" || m.clog.view.Len() != 4 {
 		t.Fatalf("level %q, lines %d", m.clog.level, m.clog.view.Len())
 	}
@@ -116,9 +116,9 @@ func TestServiceLogShowsAFailedRead(t *testing.T) {
 }
 
 func TestGoldenServiceLog(t *testing.T) {
-	goldenScreens(t, "servicelog", goldenRows, svcBackend, "go:runs", "v")
+	goldenScreens(t, "servicelog", goldenRows, svcBackend, "go:runs", "l")
 }
 
 func TestGoldenServiceLogLevel(t *testing.T) {
-	goldenScreens(t, "servicelog.level", goldenRows, svcBackend, "go:runs", "v", "l", "l")
+	goldenScreens(t, "servicelog.level", goldenRows, svcBackend, "go:runs", "l", "o", "o")
 }

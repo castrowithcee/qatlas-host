@@ -20,5 +20,5 @@
 │ 9000/tcp                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
-[ o Log ] [ ctrl+r restart ] [ S stop ] [ esc Zurück ] [ s start ]              
+[ l Log ] [ ctrl+r restart ] [ S stop ] [ esc Zurück ] [ s start ]              
 [ a Stack-Details ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]    

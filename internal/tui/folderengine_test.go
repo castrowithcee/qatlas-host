@@ -245,7 +245,7 @@ func TestProposalApproveShowsTheEngineOfTheSubmissionAndWarnsAboutOthers(t *test
 			t.Fatalf("a read of the proposal went elsewhere: %v", b.proposalEngines)
 		}
 	}
-	send(m, "A")
+	send(m, "y")
 	says(t, m, "engine: rootless:alice", "The folder belongs to the engine rootless:alice.",
 		"Containers of the folder run in the engine system, not in rootless:alice", "demo-web-1")
 	noProposalChange(t, b)
@@ -278,7 +278,7 @@ func TestProposalApproveWithoutRootNamesTheEngineInTheCommands(t *testing.T) {
 	m, f := sudoProposalOpen(t, i18n.English, b, 0, map[string]string{
 		"source inspect": inspectJSON(t, b.inspects[filesDir], false, permsExample)})
 	contains(t, m, aliceEngine)
-	send(m, "A")
+	send(m, "y")
 	inspect := []string{"source", "inspect", "--output", "json", "--engine", aliceEngine, "--", filesDir}
 	wantCommands(t, m, f, inspect)
 	approve := []string{"proposal", "approve", "p-0005", "--fingerprint", "fp-p-0005", "--confirm", "--expect-effect", effectExample,
@@ -288,7 +288,7 @@ func TestProposalApproveWithoutRootNamesTheEngineInTheCommands(t *testing.T) {
 
 	m, f = sudoProposalOpen(t, i18n.English, engineProposals(), 0, map[string]string{
 		"proposal reject": `{"id":"p-0005","kind":"source-add","state":"rejected","submitter":"ana","submitter_uid":1001}`})
-	send(m, "N")
+	send(m, "x")
 	send(m, "f2")
 	send(m, "y")
 	reject := commandsOf(f)
@@ -300,7 +300,7 @@ func TestProposalApproveWithoutRootNamesTheEngineInTheCommands(t *testing.T) {
 func TestProposalRejectIsAddressedToTheEngineOfTheSubmission(t *testing.T) {
 	b := engineProposals()
 	m := proposalOpen(t, b, true, 0)
-	send(m, "N", "f2", "y")
+	send(m, "x", "f2", "y")
 	if !slices.Contains(b.proposalEngines, "reject:p-0005@"+aliceEngine) || len(b.proposalRejects) != 1 {
 		t.Fatalf("calls %v, rejects %v", b.proposalEngines, b.proposalRejects)
 	}
@@ -331,5 +331,5 @@ func TestGoldenFolderEngineConfirmation(t *testing.T) {
 }
 
 func TestGoldenProposalApproveEngineWarning(t *testing.T) {
-	goldenEngineFlow(t, "proposals.approve.engine", engineProposals, func(m *Model) { send(m, "go:proposals", "enter", "A") })
+	goldenEngineFlow(t, "proposals.approve.engine", engineProposals, func(m *Model) { send(m, "go:proposals", "enter", "y") })
 }

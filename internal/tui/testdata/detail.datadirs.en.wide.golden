@@ -20,5 +20,5 @@
 │   1.4.2 -> 1.5.0  update available                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-[ o log ] [ u update ] [ B back to before update ] [ D create data directories ] [ s clear settings ]                   
+[ l log ] [ u update ] [ B back to before update ] [ D create data directories ] [ s clear settings ]                   
 [ G check registries ] [ e update rules ] [ b backup ] [ p compose ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]   

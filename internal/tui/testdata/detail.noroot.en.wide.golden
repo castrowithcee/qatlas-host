@@ -43,5 +43,5 @@
 │   20261030T140200Z-0000000c                                                                                          │
 │ failed  10-29 02:00  poll  850ms                                                                                     │
 │   20261029T020000Z-00000010                                                                                          │
-[ o log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
+[ l log ] [ u update ] [ B back to before update ] [ s clear settings ] [ G check registries ] [ e update rules ]       
 [ b backup ] [ p compose ] [ n set secret ] [ d delete secret ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]        

@@ -27,7 +27,7 @@ func TestRunsActionsOfferOnlyWhatTheMarkedRowAllows(t *testing.T) {
 		t.Fatalf("actions on an update run: %q", got)
 	}
 	screen := m.render()
-	for _, want := range []string{"[ B back to before update ]", "[ v service log ]", "[ f "} {
+	for _, want := range []string{"[ B back to before update ]", "[ l service log ]", "[ f "} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("missing %q\n%s", want, screen)
 		}
@@ -42,7 +42,7 @@ func TestRunsActionsClickRunsTheKeyAction(t *testing.T) {
 	contains(t, m, "Back to the state before", updateRun)
 	send(m, "esc")
 	m.render()
-	clickOn(t, m, "[ v service log ]")
+	clickOn(t, m, "[ l service log ]")
 	if !m.clogShown() || !m.clog.service {
 		t.Fatal("a click on the service log did not open it")
 	}
@@ -59,7 +59,7 @@ func TestRunsActionsOfTheOpenLogIsSave(t *testing.T) {
 		t.Fatalf("actions in the log: %q", got)
 	}
 	contains(t, m, "[ A save log ]")
-	send(m, "esc", "v")
+	send(m, "esc", "l")
 	if got := runsButtonIDs(m); len(got) != 0 {
 		t.Fatalf("actions over the service log: %v", got)
 	}

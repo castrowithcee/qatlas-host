@@ -7,7 +7,7 @@
   ║ / suchen…                                        ║  
   ║                                                  ║  
   ║ Dieser Bildschirm                                ║  
-  ║ > o          Log                                 ║  
+  ║ > l          Log                                 ║  
   ║ >            Zeigt die Ausgabe des Containers    ║  
 ╭─║ >            oder des ganzen Stacks.             ║─╮
 │ ║   u          update                              ║ │
@@ -43,5 +43,5 @@
 │ ║                                                  ║ │
 │ ║ enter ausführen  / Suchen  esc/k Schließen       ║ │
 ╰─╚══════════════════════════════════════════════════╝─╯
-[ o Log ] [ u update ] [ B zurück auf Stand davor ]     
+[ l Log ] [ u update ] [ B zurück auf Stand davor ]     
 [ s Einstellungen entfernen ] [ ? Hilfe ] [ k Aktionen ]

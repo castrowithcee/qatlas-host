@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-[ n add ] [ e edit ] [ s send test ] [ d remove ]       
+[ n add ] [ e edit ] [ t send test ] [ d remove ]       
 [ $ vault ] [ esc back ] [ ? help ] [ k actions ]       

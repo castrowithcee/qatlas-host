@@ -98,7 +98,7 @@ func TestGoldenSettingsNotifyQuestion(t *testing.T) {
 }
 
 func TestGoldenSettingsNotifyTestQuestion(t *testing.T) {
-	goldenScreens(t, "settings.notify.test", settingsRows, settingsBackend, seq(toNotify, keys("s"))...)
+	goldenScreens(t, "settings.notify.test", settingsRows, settingsBackend, seq(toNotify, keys("t"))...)
 }
 
 func TestGoldenSettingsNotifyRemoveQuestion(t *testing.T) {
@@ -122,5 +122,5 @@ func TestGoldenSettingsHostChannelsEmpty(t *testing.T) {
 }
 
 func TestGoldenSettingsHostChannelTestQuestion(t *testing.T) {
-	goldenScreens(t, "settings.hostnotify.test", settingsRows, hostChannelBackend, seq(toHostNotify, keys("s"))...)
+	goldenScreens(t, "settings.hostnotify.test", settingsRows, hostChannelBackend, seq(toHostNotify, keys("t"))...)
 }

@@ -20,5 +20,5 @@
 │ APP_VERSION  1.4.2 -> 1.5.0                                                  │
 warning: The stack demo-stack has no settings. It is already deploy only;       
 nothing was removed.                                                            
-[ o log ] [ u update ] [ B back to before update ] [ s clear settings ]         
+[ l log ] [ u update ] [ B back to before update ] [ s clear settings ]         
 [ G check registries ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]         

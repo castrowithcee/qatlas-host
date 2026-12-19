@@ -27,10 +27,9 @@ const (
 	actBackupShowKey kittui.ActionID = "bkshowkey"
 )
 
-// backupKeys are the actions of the targets. c, C, t and T belong to copy, clone and the time and filter of every log,
-// and ctrl+c to the terminal, so check takes h, the next letter of its name; show key takes s.
+// backupKeys are the actions of the targets. Checking a target is its test, so it takes the t the kit suggests for one.
 func backupKeys() []kittui.Action {
-	return []kittui.Action{act(actBackupCheck, kittui.LevelLetter, textKeyBkCheck, "h"),
+	return []kittui.Action{act(actBackupCheck, kittui.LevelLetter, textKeyBkCheck, "t"),
 		act(actBackupShowKey, kittui.LevelLetter, textKeyBkShowKey, "s"), act(actBackupSnapshots, kittui.LevelLetter, textKeyBkSnapshots, "b")}
 }
 

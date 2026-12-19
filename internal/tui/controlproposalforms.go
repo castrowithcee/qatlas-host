@@ -33,7 +33,7 @@ const (
 
 func controlKeys() []kittui.Action {
 	return []kittui.Action{act(actCtlUpdates, kittui.LevelLetter, textKeyCtlUpdates, "u"), act(actCtlRecipe, kittui.LevelLetter, textKeyCtlRecipe, "p"),
-		act(actCtlService, kittui.LevelLetter, textKeyCtlService, "x"), act(actCtlWithdraw, kittui.LevelLetter, textKeyCtlWithdraw, "z"), controlRouteKey()}
+		act(actCtlService, kittui.LevelCtrl, textKeyCtlService, "ctrl+r"), act(actCtlWithdraw, kittui.LevelLetter, textKeyCtlWithdraw, "x"), controlRouteKey()}
 }
 
 // controlHints are the keys of the open host view that propose; none for a host that gave this station the role read.

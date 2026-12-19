@@ -93,7 +93,7 @@ func TestUpdateApproveRunsTheCommandWithTheFingerprint(t *testing.T) {
 	b := updVersionBackend(updVersionContent("2.1.0", commitA))
 	m, f := sudoProposalOpen(t, i18n.English, b, updVersionRow, map[string]string{
 		"proposal approve": `{"proposal":"p-0030","stack":"demo-stack","variable":"APP_VERSION","version":"2.1.0","result":"updated"}`})
-	send(m, "A")
+	send(m, "y")
 	args := []string{"proposal", "approve", "p-0030", "--fingerprint", "fp-p-0030", "--confirm", "--output", "json"}
 	says(t, m, "Approve proposal p-0030 and update the stack", "above the ceiling", "does not detect changes")
 	showsCommand(t, m, args)
@@ -111,7 +111,7 @@ func TestUpdateApproveRunsTheCommandWithTheFingerprint(t *testing.T) {
 func TestGoldenProposalsViewUpdate(t *testing.T) { goldenUpdateProposal(t, "proposals.view.update") }
 
 func TestGoldenProposalsApproveUpdate(t *testing.T) {
-	goldenUpdateProposal(t, "proposals.approve.update", "A")
+	goldenUpdateProposal(t, "proposals.approve.update", "y")
 }
 
 // goldenUpdateProposal draws the update-version proposal after keys, opened from the list.

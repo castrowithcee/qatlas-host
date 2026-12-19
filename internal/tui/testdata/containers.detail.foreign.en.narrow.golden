@@ -20,5 +20,5 @@
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Health check ───────────────────────────────────────────────────────────────╮
 │ no health check                                                              │
-[ o log ] [ s start ] [ n adopt ] [ esc back ] [ S stop ] [ ctrl+r restart ]    
+[ l log ] [ s start ] [ n adopt ] [ esc back ] [ S stop ] [ ctrl+r restart ]    
 [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]    ↑/↓ scroll  18/34

@@ -20,5 +20,5 @@
 │       ────────────────────────────────────────────────────────────────────── │
 │       ghost           ok        example.invalid/ghost:1  20s       0         │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-[ o Log ] [ ctrl+r restart ] [ S stop ] [ enter Details ] [ / Suchen ]          
+[ l Log ] [ ctrl+r restart ] [ S stop ] [ enter Details ] [ / Suchen ]          
 [ s start ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]            

@@ -54,7 +54,7 @@ const hostTUIShort = `Host in the terminal interface shows the users and groups 
 - Every change shows a sentence, the exact commands and y or n; y hands the terminal to sudo qhost host apply, which asks for the password itself.
 - Passwords and SSH keys are typed into a hidden field and reach the command on standard input only.
 - Changes shows the latest 50 changes and undoes one; Log shows the latest 200 entries of the action log with the result of qhost audit verify.
-- Proposals lists proposals of administrators; A approves and N rejects after a question.
+- Proposals lists proposals of administrators; y approves and x rejects after a question.
 
 Example:
 - sudo qhost tui

@@ -20,5 +20,5 @@
 │ fehlgeschlagen  10-29 02:00  poll  850ms             │
 │   20261029T020000Z-00000010                          │
 │   compose pull failed: registry unreachable          │
-[ o Log ] [ u update ] [ B zurück auf Stand davor ]     
+[ l Log ] [ u update ] [ B zurück auf Stand davor ]     
 [ s Einstellungen entfernen ] [ ? Hilfe ] [ k Aktionen ]

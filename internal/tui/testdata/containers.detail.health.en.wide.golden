@@ -36,5 +36,5 @@
 ╭─ Labels ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ com.docker.compose.project=demo-stack                                                                                │
 │ com.docker.compose.service=app                                                                                       │
-[ o log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ] [ a stack detail ] [ m menu ] [ R reload ] [ q quit ]  
+[ l log ] [ ctrl+r restart ] [ S stop ] [ esc back ] [ s start ] [ a stack detail ] [ m menu ] [ R reload ] [ q quit ]  
 [ ? help ] [ k actions ]                                                                               ↑/↓ scroll  34/39

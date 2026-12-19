@@ -20,5 +20,5 @@
 ╭─ Changelog ──────────────────────────────────────────╮
 Backup 20261023T031000Z-4567cdef restored for the stack 
 demo-stack.                                             
-[ o log ] [ u update ] [ B back to before update ]      
+[ l log ] [ u update ] [ B back to before update ]      
 [ s clear settings ] [ ? help ] [ k actions ]           

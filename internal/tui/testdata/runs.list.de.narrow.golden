@@ -10,5 +10,5 @@
   photo-album  10-29 03:10  Rollback fehlgeschlagen     
   demo-stack   10-29 02:00  fehlgeschlagen              
   mail-relay   10-28 03:10  erfolgreich                 
-[ ! Lauf abbrechen ] [ v Dienstlog ] [ f dieser Stack ] 
+[ x Lauf abbrechen ] [ l Dienstlog ] [ f dieser Stack ] 
 [ enter Log ] [ / Suchen ] [ ? Hilfe ] [ k Aktionen ]   
