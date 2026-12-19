@@ -159,6 +159,12 @@ func (m *Model) fsFileKey() bool {
 	return m.fsFileOK(p)
 }
 
+// fsProfileKey says the page offers the shipped profiles now.
+func (m *Model) fsProfileKey() bool {
+	p, _ := m.fsNext()
+	return m.fsProfileOK(p)
+}
+
 // fsSkippable says the page offers an optional step, which s leaves for later.
 func (m *Model) fsSkippable() bool {
 	p, _ := m.fsNext()
@@ -176,11 +182,14 @@ func (m *Model) fsHints() []kittui.Hint {
 	if m.fsFileKey() {
 		hints = append(hints, kittui.Hint{Action: actFsFile, Label: textKeyFsFile, Priority: 4})
 	}
+	if m.fsProfileKey() {
+		hints = append(hints, kittui.Hint{Action: actFsProfile, Label: textKeyFsProfile, Priority: 4})
+	}
 	return hints
 }
 
 // fsAction is a key on the page: enter runs the next step where this session has one, s leaves an optional one, p
-// asks for a setup file.
+// asks for a setup file, P for a shipped profile.
 func (m *Model) fsAction(id kittui.ActionID) func() tea.Cmd {
 	switch {
 	case id == actEnter && m.fsKey() != "":
@@ -189,6 +198,8 @@ func (m *Model) fsAction(id kittui.ActionID) func() tea.Cmd {
 		return m.fsSkip
 	case id == actFsFile && m.fsFileKey():
 		return m.fsFileForm
+	case id == actFsProfile && m.fsProfileKey():
+		return m.fsProfileForm
 	}
 	return nil
 }

@@ -64,8 +64,8 @@ func digestText(ps []pending, settled, n int, lead string) string {
 	if n < len(ps) {
 		b.WriteString("\n… and " + strconv.Itoa(len(ps)-n) + " more")
 	}
-	if settled > 0 {
-		b.WriteString("\n\n" + settledNote(settled))
+	if note := digestNote(ps, settled, "\n\n"); note != "" {
+		b.WriteString("\n\n" + note)
 	}
 	return b.String()
 }
@@ -84,6 +84,8 @@ func stateOf(ev Event) string {
 		s = failurePhrase(ev.Kind) + causeNote(ev.Cause)
 	case ev.Type == EventResourceLimitNear:
 		s = "near its " + ev.Resource + " limit"
+	case ev.Type == EventProposalSubmitted:
+		return proposalState(ev)
 	case s == "":
 		s = ev.Type
 	}

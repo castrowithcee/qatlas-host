@@ -41,6 +41,9 @@ const (
 	// important finding or note, collected.
 	NotifyEventSecurityAlert   = "security-alert"
 	NotifyEventSecurityFinding = "security-finding"
+	// NotifyEventProposalSubmitted is a new proposal of an agent or a control station. A channel receives it only
+	// when it selects it: selecting no events does not include it.
+	NotifyEventProposalSubmitted = "proposal-submitted"
 )
 
 // The values of the report setting of a channel of the host.

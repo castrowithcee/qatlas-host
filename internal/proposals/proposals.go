@@ -79,7 +79,9 @@ type Store struct {
 	// prefix starts every id of the store; idRe is the form of its ids.
 	prefix string
 	idRe   *regexp.Regexp
-	mu     sync.Mutex
+	// onSubmitted, if set, is told of every proposal the store kept.
+	onSubmitted func(Submission)
+	mu          sync.Mutex
 }
 
 // Option changes a store from its defaults.

@@ -169,7 +169,7 @@ func TestNotifyChannelCommands(t *testing.T) {
 		t.Fatalf("add webhook = %+v, %v", added, err)
 	}
 	if err := h.call(control.NotifyAddCommand, control.NotifyAddArgs{Name: "chat", Type: control.NotifySlack, Secret: rcv.url("/ok")}, &added); err != nil ||
-		!slices.Equal(added.Events, notifier.AllEvents) {
+		!slices.Equal(added.Events, defaultInstanceEvents()) {
 		t.Fatalf("add slack = %+v, %v", added, err)
 	}
 	if err := h.call(control.NotifyAddCommand, control.NotifyAddArgs{
