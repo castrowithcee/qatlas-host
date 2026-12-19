@@ -1,17 +1,19 @@
 ---
 title: Allgemein
-keywords: [Allgemein, neue Versionen, Update-Prüfung, Auslastungszeile, Fußzeile, Design, Sprache, Maus, Symbole, Editor, Navigation, Freie Vorschläge, Verlauf der Auslastung, Container-Metriken, Anzeigename, Hostname, Aufbewahrung, sudo, Passwort]
+keywords: [Allgemein, neue Versionen, Update-Prüfung, Auslastungszeile, Fußzeile, Theme, Design, Sprache, Maus, Symbole, Editor, Navigation, Freie Vorschläge, Verlauf der Auslastung, Container-Metriken, Anzeigename, Hostname, Aufbewahrung, sudo, Passwort]
 ---
 # Allgemein
 
-Dieser Reiter ist ein Formular mit den Voreinstellungen dieser Oberfläche: Design, Startbereich, Sprache, Maus, Symbole, Navigation, Editor, Auslastungszeile, Fußzeile, Auf neue Versionen prüfen und sudo vergessen nach. Freie Vorschläge und Verlauf der Auslastung erscheinen ebenfalls, sobald der Host-Dienst geantwortet hat, und Container-Metriken behalten, sobald ein Deploy-Dienst geantwortet hat. Anzeigename gehört zum Host, nicht zu diesem Gerät, und folgt ihnen.
+Dieser Reiter ist ein Formular mit den Voreinstellungen dieser Oberfläche: Theme, Sprache, Startansicht, Navigation, Symbole, Maus, Auslastungszeile, Fußzeile, Editor und die Prüfung auf Updates. Diese Felder sind in jedem Qatlas-Werkzeug gleich. Darunter stehen die Felder, die nur qhost hat, etwa sudo vergessen nach. Freie Vorschläge und Verlauf der Auslastung erscheinen ebenfalls, sobald der Host-Dienst geantwortet hat, und Container-Metriken behalten, sobald ein Deploy-Dienst geantwortet hat. Anzeigename gehört zum Host, nicht zu diesem Gerät, und folgt ihnen.
 
 - {next} und {prev} wechseln zwischen den Feldern.
 - {left} und {right} wählen einen Wert in einem Feld mit Auswahl. Textfelder nehmen Eingaben.
-- {save} speichert die Werte. Sie gelten sofort, außer dem Startbereich, der ab dem nächsten Start gilt.
+- {save} speichert die Werte. Sie gelten sofort, außer der Startansicht, die ab dem nächsten Start gilt.
 - {back} verwirft die Änderungen und führt zur Reiterzeile zurück. Bei ungespeicherten Änderungen fragt es vorher, und {yes} wirft sie weg.
 
-Auslastungszeile zeigt oder blendet die Zeile unter dem Kopf mit CPU, RAM, Swap, der vollsten Platte, GPU und Netzwerk aus, alle zwei Sekunden gemessen, und misst nichts, solange sie aus ist. Werte ab 80 % sind als Warnung markiert, ab 95 % als Fehler. Fußzeile legt fest, wie viele Zeilen die Schaltflächen der Aktionen belegen dürfen: bis zu zwei (Vorgabe) oder eine. Was nicht passt, verlässt die Fußzeile und steht weiter in der Aktionsübersicht. Auf neue Versionen prüfen (standardmäßig an) lässt die Oberfläche beim Start und danach höchstens einmal am Tag bei GitHub nach einem neueren stabilen Release fragen und zeigt es im Kopf an; `QHOST_NO_UPDATE_CHECK=1` schaltet die Prüfung ab, was das Formular auch sagt.
+Bei eingeschalteter Maus markierst du Text wie im Terminal mit gedrückter Umschalttaste.
+
+Auslastungszeile zeigt oder blendet die Zeile unter dem Kopf mit CPU, RAM, Swap, der vollsten Platte, GPU und Netzwerk aus, alle zwei Sekunden gemessen, und misst nichts, solange sie aus ist. Werte ab 80 % sind als Warnung markiert, ab 95 % als Fehler. Fußzeile legt fest, wie viele Zeilen die Schaltflächen der Aktionen belegen dürfen: bis zu zwei (Vorgabe) oder eine. Was nicht passt, verlässt die Fußzeile und steht weiter in der Aktionsübersicht. Auf Updates prüfen (standardmäßig an) lässt die Oberfläche beim Start und danach höchstens einmal am Tag bei GitHub nach einem neueren stabilen Release fragen und zeigt es im Kopf an; `QHOST_NO_UPDATE_CHECK=1` schaltet die Prüfung ab, was das Formular auch sagt.
 
 sudo vergessen nach (standardmäßig 5 Minuten) ist die Zeit ohne Tasten- oder Mauseingabe, nach der qhost `sudo -k` aufruft, und es ruft es auch beim Beenden von qhost auf, ebenso bei einem Beenden-Signal. `sudo` merkt sich das Passwort eine Weile, für jeden Befehl in diesem Terminal. Vergessen heißt: Die nächste Aktion mit root fragt wie gewohnt wieder nach dem Passwort, und auf dem Bildschirm erscheint nichts Neues. Andere Terminals behalten, was sie sich gemerkt haben. Läuft qhost selbst mit root (`sudo qhost`), gibt es nichts zu vergessen, und die Einstellung gilt nicht. Sie steht als `sudo_forget_minutes` in `~/.qatlas/qhost/tui.yaml`, und ein älteres qhost ignoriert den Schlüssel.
 

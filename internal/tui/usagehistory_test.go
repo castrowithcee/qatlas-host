@@ -35,7 +35,12 @@ func toHistoryField(t *testing.T, m *Model, h *fakeUsageHistory) {
 	m.hostProps = h
 	drain(m, m.readFreeSwitch())
 	m.savePrefs = func(uiprefs.Prefs) error { return nil }
-	send(m, "go:settings", "down", "down", "down", "down", "down", "down", "down", "down", "down", "down")
+	send(m, "go:settings")
+	if h.err != nil {
+		toGeneralField(t, m, fieldFreeCmds) // the broken line below takes no focus
+		return
+	}
+	toGeneralField(t, m, fieldHistory)
 }
 
 func clearAndType(n int, text string) []string {
@@ -52,7 +57,8 @@ func TestGoldenSettingsUsageHistoryQuestion(t *testing.T) {
 		if m.lang == i18n.German { // saving the form applies its language
 			m.prefs.Language = uiprefs.LanguageGerman
 			m.set.form = m.generalForm()
-			send(m, "go:settings", "down", "down", "down", "down", "down", "down", "down", "down", "down", "down")
+			send(m, "go:settings")
+			toGeneralField(t, m, fieldHistory)
 		}
 		send(m, "right", "down", "down", "down")
 		send(m, clearAndType(4, "730d")...)
@@ -67,7 +73,8 @@ func TestGoldenSettingsUsageHistoryBroken(t *testing.T) {
 			"Fix or remove the file; until then the host service runs without a history")
 		m.hostProps = h
 		drain(m, m.readFreeSwitch())
-		send(m, "go:settings", "down", "down", "down", "down", "down", "down", "down", "down", "down", "down")
+		send(m, "go:settings")
+		toGeneralField(t, m, fieldFreeCmds)
 	})
 }
 
@@ -174,7 +181,7 @@ func TestUsageHistoryTextsExistInBothLanguages(t *testing.T) {
 func bothChanged(t *testing.T, m *Model, h *fakeUsageHistory) {
 	t.Helper()
 	toHistoryField(t, m, h)
-	send(m, "right", "up", "up", "up", "left", "f2") // the usage line and the footer stand between
+	send(m, "right", "up", "left", "f2")
 }
 
 func TestSavingBothSwitchesAsksForEachAndRunsBoth(t *testing.T) {

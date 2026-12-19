@@ -21,12 +21,6 @@ import (
 // takes them.
 const liveLoadEvery = 2 * time.Second
 
-// The fields of the usage line and the footer in the General form.
-const (
-	fieldUsage  = "usage"
-	fieldFooter = "footer"
-)
-
 // sampler measures the host once; Run takes hostmetrics.Sampler.Sample, a test an invented source.
 type sampler func(context.Context) (hostmetrics.Snapshot, error)
 
@@ -157,34 +151,6 @@ func usageOf(mem *usage.Memory) hostmetrics.Usage {
 		u.Percent = float64(mem.UsedBytes) / float64(mem.TotalBytes) * 100
 	}
 	return u
-}
-
-// usageFields are the General fields of the usage line and the footer.
-func (m *Model) usageFields() []kittui.FormField {
-	usage, footer := mouseChoiceOff, "2"
-	if m.prefs.UsageLine {
-		usage = mouseChoiceOn
-	}
-	if m.prefs.FooterRows == 1 {
-		footer = "1"
-	}
-	return []kittui.FormField{
-		{ID: fieldUsage, Kind: kittui.FieldChoice, Label: textFieldUsage, Hint: textHintUsage,
-			Choices: []kittui.Choice{choice(mouseChoiceOn, kittui.TextValueOn), choice(mouseChoiceOff, kittui.TextValueOff)},
-			Value:   kittui.FormValue{Choice: kittui.ChoiceID(usage)}},
-		{ID: fieldFooter, Kind: kittui.FieldChoice, Label: textFieldFooter, Hint: textHintFooter,
-			Choices: []kittui.Choice{choice("1", textFooterOne), choice("2", textFooterTwo)},
-			Value:   kittui.FormValue{Choice: kittui.ChoiceID(footer)}},
-	}
-}
-
-// takeUsageFields sets the two preferences from the submitted form values.
-func takeUsageFields(p *uiprefs.Prefs, v map[kittui.FieldID]kittui.FormValue) {
-	p.UsageLine = v[fieldUsage].Choice == mouseChoiceOn
-	p.FooterRows = 1
-	if v[fieldFooter].Choice == "2" {
-		p.FooterRows = 2
-	}
 }
 
 // toggleUsage is the command usage: it switches the line, saves the choice and starts or ends the measuring.

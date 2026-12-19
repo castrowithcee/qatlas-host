@@ -2,21 +2,21 @@
   ‹+1 Host Security Backups Monitoring Software Network Deployment[Platform]    
   (General)  Schedule   Host channels   Storage   Areas   Profiles              
 ────────────────────────────────────────────────────────────────────────────────
-                         ╔═════════════════════════════════════════════════════╗
-> Theme                  ║ terminal                                          ▾ ║
+                    ╔══════════════════════════════════════════════════════════╗
+> theme             ║ terminal                                               ▾ ║
         ╔═ Usage history ══════════════════════════════════════════════╗═══════╝
-        ║ ⚠ Change the settings of the usage history?                  ║        
+        ║ ⚠ Change the settings of the usage history?                  ║ your   
+        ║                                                              ║        
+        ║ The host service follows at once. Turned off, it stops       ║───────╮
+  langua║ measuring and writing, and existing data is deleted as it    ║     ▾ │
+        ║ ages past its retention. A shorter retention deletes the     ║───────╯
+        ║ surplus within the hour. Runs with sudo.                     ║───────╮
+  start ║ $ sudo qhost host usage-history-settings set --enabled=false ║     ▾ │
+        ║   --hours 730d --output json                                 ║───────╯
         ║                                                              ║───────╮
-  Start ║ The host service follows at once. Turned off, it stops       ║     ▾ │
-        ║ measuring and writing, and existing data is deleted as it    ║───────╯
-        ║ ages past its retention. A shorter retention deletes the     ║───────╮
-  Langua║ surplus within the hour. Runs with sudo.                     ║     ▾ │
-        ║ $ sudo qhost host usage-history-settings set --enabled=false ║───────╯
-        ║   --hours 730d --output json                                 ║───────╮
-  Mouse ║                                                              ║     ▾ │
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║───────╯
-  …     ║ y yes, with sudo  n/esc/enter cancel                         ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+  naviga║ [ yes, with sudo ]  [ enter cancel ]                         ║     ▾ │
+        ║ y yes, with sudo  n/esc/enter cancel                         ║───────╯
+  …     ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    

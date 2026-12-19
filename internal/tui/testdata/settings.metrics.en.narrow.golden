@@ -16,9 +16,9 @@
   Display name           │ empty                                               │
                          ╰─────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────╮
-  Check for new versions │ off                                               ▾ │
+  Forget sudo after      │ 5 min                                             ▾ │
                          ╰─────────────────────────────────────────────────────╯
-  …                                                                             
+                                                                                
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    
 [ F2 save ] [ esc discard ] [ F9 help ] [ F4 actions ]            tab next field

@@ -96,11 +96,12 @@ func TestGeneralIconsFieldSavesAndTakesEffectAtOnce(t *testing.T) {
 	m := generalModel(t, s)
 	m.prefs.Icons = uiprefs.IconsUnicode
 	send(m, toGeneral...)
-	contains(t, m, "Icons", "Unicode")
+	contains(t, m, "icons", "Unicode")
 	if !strings.Contains(m.render(), unicodeIcons.areas[areaDeployment]+" Deployment") {
 		t.Fatalf("the unicode icons are not shown before the change:\n%s", m.render())
 	}
-	send(m, "down", "down", "down", "down", "right") // nerd font
+	toGeneralField(t, m, uiprefs.FieldIcons)
+	send(m, "right") // nerd font
 	send(m, save...)
 	if len(s.calls) != 1 || s.calls[0].Icons != uiprefs.IconsNerdFont {
 		t.Fatalf("saved %+v", s.calls)

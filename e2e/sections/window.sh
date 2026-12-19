@@ -769,7 +769,7 @@ scenario_tui() {
 	tui_wait 'previous area' 10
 	tui_has 'CURRENT' || fail "the Stacks page is not shown with the focus on the tab line: $(tui_screen)"
 	tui_send Right
-	tui_wait 'Start area' 10
+	tui_wait 'start view' 10
 	tui_send Left
 	tui_wait 'CURRENT' 10
 	tui_has 'previous area' || fail "the tab line lost the focus while switching: $(tui_screen)"
@@ -816,11 +816,11 @@ scenario_tui() {
 
 	step 'Platform > General: Deutsch is saved and the interface switches at once, keeps it after a restart, and English is saved back'
 	tui_area platform/general
-	tui_wait 'Start area' 10
+	tui_wait 'start view' 10
 	# The language names stand only in the language field, so they are matched without its frame.
 	tui_wait 'English' 10
-	tui_send Tab Tab
-	tui_wait '> Language' 10
+	tui_send Tab
+	tui_wait '> language' 10
 	tui_send Right
 	tui_wait 'Deutsch' 10
 	tui_send F2
@@ -843,8 +843,8 @@ scenario_tui() {
 	tui_wait 'Überwachung' 30
 	tui_wait_action 'q Beenden' 10
 	tui_area platform/general
-	tui_wait 'Startbereich' 10
-	tui_send Tab Tab
+	tui_wait 'Startansicht' 10
+	tui_send Tab
 	tui_wait '> Sprache' 10
 	tui_send Left
 	tui_wait 'English' 10
@@ -860,8 +860,8 @@ scenario_tui() {
 	step 'the navigation form chosen on Platform > General applies at once, stays after a restart and tabs come back'
 	# Opening Platform > General from the menu puts the focus on the first field of the page.
 	tui_area_menu platform/general
-	tui_wait '> Theme' 10
-	tui_walk_down 'the Navigation field' grep -qF '> Navigation'
+	tui_wait '> theme' 10
+	tui_walk_down 'the Navigation field' grep -qF '> navigation'
 	tui_send Right
 	tui_wait '│ path line' 10
 	tui_send F2
@@ -878,8 +878,8 @@ scenario_tui() {
 	tui_wait 'Monitoring' 30
 	tui_area_menu platform/general
 	tui_wait 'Platform ▾ ›' 10
-	tui_wait '> Theme' 10
-	tui_walk_down 'the Navigation field' grep -qF '> Navigation'
+	tui_wait '> theme' 10
+	tui_walk_down 'the Navigation field' grep -qF '> navigation'
 	tui_wait '│ path line' 10
 	tui_send Left
 	tui_wait '│ tabs' 10
