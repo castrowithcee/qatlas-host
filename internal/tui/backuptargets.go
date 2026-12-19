@@ -285,11 +285,11 @@ func (m *Model) showBackupKey(name string) func(sudoRun) tea.Cmd {
 			m.hostNotice(t.Lookup(textBkKeyFailed, name), []kittui.DialogLine{{Text: why, Style: kittui.StyleWarn}})
 			return nil
 		}
-		dialog, err := newDialog(kittui.DialogSpec{Title: textTitleBkKeyShown, Question: t.Lookup(textBkKeyShownFor, name), Notice: true,
+		dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleBkKeyShown, Question: t.Lookup(textBkKeyShownFor, name), Notice: true,
 			Details: []kittui.DialogLine{{Prefix: "  ", Text: kittui.Escape(rep.Key), Style: kittui.StyleText}, {},
 				{Text: t.Lookup(textBkKeyShownNote), Style: kittui.StyleHint}},
 			Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
-			Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), m.text)
+			Keys: kittui.DialogKeys{Enter: actEnter}})
 		if err != nil {
 			m.failure = t.Lookup(kittui.TextError, err.Error())
 			return nil

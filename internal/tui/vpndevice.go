@@ -141,10 +141,10 @@ func (m *Model) showDeviceConfig(name string, conf []byte, saved string) {
 	if saved != "" {
 		lines = append(lines, kittui.DialogLine{}, kittui.DialogLine{Text: t.Lookup(textVPNDeviceSaved, kittui.Escape(saved)), Style: kittui.StyleHint})
 	}
-	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleVPNDeviceShown, Question: t.Lookup(textVPNDeviceShown, kittui.Escape(name)),
+	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleVPNDeviceShown, Question: t.Lookup(textVPNDeviceShown, kittui.Escape(name)),
 		Notice: true, Details: lines, Default: actNo, Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose},
 			{Action: actYes, Label: textAnswerVPNDeviceFile}},
-		Keys: kittui.DialogKeys{Enter: actEnter, Up: actUp, Down: actDown, PageUp: actPageUp, PageDown: actPageDown}}, m.pageKeys(), t)
+		Keys: kittui.DialogKeys{Enter: actEnter, Up: actUp, Down: actDown, PageUp: actPageUp, PageDown: actPageDown}})
 	if err != nil {
 		clear(conf)
 		m.failure = t.Lookup(kittui.TextError, err.Error())
@@ -163,9 +163,9 @@ func (m *Model) askDeviceFile(name string, conf []byte, problem string) {
 	if problem != "" {
 		question = t.Lookup(textVPNDeviceFileAgain, kittui.Escape(problem)) + " " + question
 	}
-	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleVPNDeviceFile, Question: question, Input: &kittui.DialogInput{},
+	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleVPNDeviceFile, Question: question, Input: &kittui.DialogInput{},
 		Answers: []kittui.Answer{{Action: actEnter, Label: textAnswerVPNDeviceWrite}, {Action: actNo, Label: textAnswerCancel}},
-		Default: actEnter, Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), t)
+		Default: actEnter, Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
 		m.showDeviceConfig(name, conf, "")
 		m.failure = t.Lookup(kittui.TextError, err.Error())

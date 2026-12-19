@@ -196,10 +196,10 @@ func (m *Model) askLocalChanges(text, stack string) bool {
 	if !ok {
 		return false
 	}
-	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleLocalChange, Question: m.text.Lookup(textRefusedLocal), Notice: true,
+	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleLocalChange, Question: m.text.Lookup(textRefusedLocal), Notice: true,
 		Details: dialogLines([]string{text}),
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}, {Action: actShowChanges, Label: textAnswerChanges}},
-		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), m.text)
+		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
 		return false
 	}

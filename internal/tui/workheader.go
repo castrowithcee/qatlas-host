@@ -317,8 +317,8 @@ func (m *Model) openWorkList() tea.Cmd {
 	if update {
 		answers = append(answers, kittui.Answer{Action: actShowLog, Label: textAnswerProgress})
 	}
-	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleWork, Question: t.Lookup(textWorkCount, len(items)),
-		Notice: true, Details: lines, Answers: answers, Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), t)
+	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleWork, Question: t.Lookup(textWorkCount, len(items)),
+		Notice: true, Details: lines, Answers: answers, Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}})
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 		return nil

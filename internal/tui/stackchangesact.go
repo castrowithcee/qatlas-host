@@ -216,10 +216,10 @@ func decodeCommit(r sudoRun, forced bool) (any, bool) {
 // finish says what was committed and offers the runs it starts.
 func (c committed) finish(m *Model, _ func(string, ...string)) tea.Cmd {
 	t := m.text
-	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleCommit,
+	dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleCommit,
 		Question:    t.Lookup(textDoneCommitted, len(c.Committed), short(c.Commit)),
 		Consequence: t.Lookup(textCommitRuns), Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter},
-		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}, {Action: actShowLog, Label: textAnswerRuns}}}, m.pageKeys(), m.text)
+		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}, {Action: actShowLog, Label: textAnswerRuns}}})
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 	} else {
