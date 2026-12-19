@@ -18,7 +18,7 @@ import (
 // The id comes from the forced command of the line sshd accepted the login with, so the right is holding the old
 // key and the id only finds that line. The service cannot write the key file, which belongs to root: the root helper
 // does, and checks the line and the key again.
-func (s *server) stationRekey(fields auditlog.Fields, account stationAccount, req stationRequest) (auditlog.Fields, string, control.Response, bool) {
+func (s *server) stationRekey(fields auditlog.Fields, account stationkeys.Account, req control.StationRequest) (auditlog.Fields, string, control.Response, bool) {
 	fields.Action = auditlog.OperationControlRekey
 	fail := func(e *control.Error) (auditlog.Fields, string, control.Response, bool) {
 		return fields, e.Code, failure(e), false
@@ -60,8 +60,8 @@ func (s *server) stationRekey(fields auditlog.Fields, account stationAccount, re
 // rekeyable returns why the station id may not swap its key for key now, or nil. The key file of the account must hold
 // exactly one line of the id, with an ssh-ed25519 key and its role as pairing writes it, and key may be no key of any
 // key file of the stations, an invitation and the own key included. Any doubt about a file means no station.
-func (s *server) rekeyable(account stationAccount, id, key string) *control.Error {
-	keys, _, err := s.stationKeys(account)
+func (s *server) rekeyable(account stationkeys.Account, id, key string) *control.Error {
+	keys, _, err := s.stations.Keys(account)
 	own := slices.DeleteFunc(slices.Clone(keys), func(k stationkeys.Key) bool { return k.ID != id })
 	if err != nil || len(own) == 0 {
 		return control.ErrNotAllowed()
@@ -69,8 +69,8 @@ func (s *server) rekeyable(account stationAccount, id, key string) *control.Erro
 	if _, paired := own[0].Paired(account.Role); len(own) > 1 || own[0].Type != "ssh-ed25519" || !paired {
 		return control.ErrNotRekeyable()
 	}
-	for _, a := range s.stations {
-		keys, invs, err := s.stationKeysOrNone(a)
+	for _, a := range s.stations.List {
+		keys, invs, err := s.stations.KeysOrNone(a)
 		switch {
 		case err != nil:
 			return control.ErrNotAllowed()

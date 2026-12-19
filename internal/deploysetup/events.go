@@ -79,13 +79,16 @@ func (h Host) EventsFolders(extra ...string) ([]byte, []string, error) {
 // folder, since the host service lists its parent and needs no restart.
 func eventsUnit(dir string) string { return folderDeployUnit(dir, EventsDir) }
 
-// planFolders adds the folders of the webhook receiver and the drop folders for events of the instance that is
-// being set up, which the deploy service needs before it starts.
+// planFolders adds the folders of the webhook receiver, the drop folders for events and the channels for the control
+// stations of the instance that is being set up, which the deploy service needs before it starts.
 func (h Host) planFolders(ctx context.Context, plan *Plan, instance string) error {
 	if err := h.planHookInstances(ctx, plan, instance); err != nil {
 		return err
 	}
-	return h.planEvents(ctx, plan, instance)
+	if err := h.planEvents(ctx, plan, instance); err != nil {
+		return err
+	}
+	return h.planStations(ctx, plan, instance)
 }
 
 // planEvents adds the steps for the drop folders of the instances of the host and the one being set up. It comes

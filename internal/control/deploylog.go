@@ -23,6 +23,8 @@ type DeployLogEntry struct {
 	Grant string `json:"grant,omitempty"`
 	// Override names the lock the request overrode, an Override value; empty when it overrode none.
 	Override string `json:"override,omitempty"`
+	// Station is the id of the control station behind the request; empty for any other.
+	Station string `json:"station,omitempty"`
 	// Caller is what the client claimed about itself; display only.
 	Caller
 }

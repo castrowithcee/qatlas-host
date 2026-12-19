@@ -63,7 +63,7 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"the account allows one forced command only, which answers a fixed list of questions and can swap the key of that\n" +
 			"station for a new one it sends, in its own line and nothing else. Each role has its own account, key file and\n" +
 			"channel: " + control.StationUser + " for the role read, whose stations ask for the status, load, alerts,\n" +
-			"last backup and open updates of this host, and\n" +
+			"last backup, open updates and stacks of this host, and\n" +
 			control.StationProposeUser + " for the role propose, whose stations may also send proposals of the kind host-change, list\n" +
 			"them and withdraw them, each station its own only; an administrator of this host decides on them as on any other\n" +
 			"('qhost help proposals'). The role comes from the account alone. The host service records every request with the\n" +
@@ -77,7 +77,8 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"service starts and every hour after. Both are in the action log. remove ends the access of a station at once,\n" +
 			"also for a session that is open. invite and remove need sudo and are changes of the host with the sentence, the\n" +
 			"commands, a confirmation, the journal and undo of 'qhost host apply' (actions control.invite and\n" +
-			"control.remove). redeem is the other side: it takes the token of another host, checks its host key against the\n" +
+			"control.remove). Each deploy service answers for its stacks itself; that of a user who is no administrator does\n" +
+			"so only after stacks-access switched it on (needs sudo). redeem is the other side: it takes the token of another host, checks its host key against the\n" +
 			"token and couples this host to it (needs sudo). hosts shows the coupled hosts with the latest result of the host\n" +
 			"service (state, version, load, alerts, last backup, open updates, kept backup keys) while the purpose area control is on.\n" +
 			"backup-keys shows the keys of the backup targets this host keeps of its coupled hosts, also of one that is lost\n" +
@@ -93,7 +94,7 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(newControlListCommand(program, state), newControlRemoveCommand(program, state, secrets),
-		newControlInviteCommand(program, state, secrets), newControlPairCommand(), newControlServeCommand())
+		newControlInviteCommand(program, state, secrets), newControlStacksAccessCommand(program, state), newControlPairCommand(), newControlServeCommand())
 	group.AddCommand(controlCommands(program, state, secrets)...)
 	return group
 }
@@ -111,6 +112,9 @@ func newControlServeCommand() *cobra.Command {
 				return errors.New("the id of the control station is not valid")
 			}
 			ask := func(ctx context.Context, command string, args any) (json.RawMessage, error) {
+				if command == control.StationStacksCommand {
+					return json.Marshal(controlserve.Stacks(client.WithStation(ctx, id), stationStackSources(ownStationAccount())))
+				}
 				var out json.RawMessage
 				err := client.Do(client.WithStation(ctx, id), ownStationEndpoint(), controlserve.AskTimeout, command, args, &out)
 				return out, err

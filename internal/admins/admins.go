@@ -38,6 +38,21 @@ type Database struct {
 // AdminGroup, each as a supplementary or the primary group. Root is no exception here; callers decide about
 // root. An unreadable database is an error, never access.
 func (db Database) Admin(uid uint32) (bool, error) {
+	return db.memberOf(uid, control.ServiceGroup, AdminGroup)
+}
+
+// InAdminGroup reports whether the user called name belongs to AdminGroup, per the database as it is now. The owner
+// of a rootless engine that has a deploy service of its own is never in control.ServiceGroup, so Admin does not tell
+// for that user.
+func (db Database) InAdminGroup(name string) (bool, error) {
+	uid, ok, err := db.UID(name)
+	if err != nil || !ok {
+		return false, err
+	}
+	return db.memberOf(uid, AdminGroup)
+}
+
+func (db Database) memberOf(uid uint32, names ...string) (bool, error) {
 	group, err := os.Open(cmp.Or(db.Group, DefaultGroupFile))
 	if err != nil {
 		return false, err
@@ -48,7 +63,7 @@ func (db Database) Admin(uid uint32) (bool, error) {
 		return false, err
 	}
 	defer passwd.Close()
-	return InDatabase(group, passwd, uid)
+	return inGroups(group, passwd, uid, names)
 }
 
 // UID returns the user ID of the user called name, per the passwd file as it is now; the first entry of a name
@@ -99,11 +114,16 @@ type groupEntry struct {
 // files read from group and passwd. A missing group, an unknown uid or an unreadable database yields false or
 // an error, never access.
 func InDatabase(group, passwd io.Reader, uid uint32) (bool, error) {
+	return inGroups(group, passwd, uid, []string{control.ServiceGroup, AdminGroup})
+}
+
+// inGroups is InDatabase for the groups called names.
+func inGroups(group, passwd io.Reader, uid uint32, names []string) (bool, error) {
 	groups := map[string]groupEntry{}
 	sc := scanner(group)
 	for sc.Scan() {
 		f := strings.Split(sc.Text(), ":")
-		if len(f) < 4 || f[0] != control.ServiceGroup && f[0] != AdminGroup {
+		if len(f) < 4 || !slices.Contains(names, f[0]) {
 			continue
 		}
 		if _, seen := groups[f[0]]; !seen { // the first entry of a name decides, as getgrnam does
@@ -113,7 +133,7 @@ func InDatabase(group, passwd io.Reader, uid uint32) (bool, error) {
 	if err := sc.Err(); err != nil {
 		return false, err
 	}
-	if len(groups) != 2 {
+	if len(groups) != len(names) {
 		return false, nil
 	}
 	want := strconv.FormatUint(uint64(uid), 10)
@@ -125,7 +145,7 @@ func InDatabase(group, passwd io.Reader, uid uint32) (bool, error) {
 		}
 		// The first entry of the uid decides, as getpwuid does.
 		member := func(g groupEntry) bool { return g.gid != "" && f[3] == g.gid || slices.Contains(g.members, f[0]) }
-		return f[0] != "" && member(groups[control.ServiceGroup]) && member(groups[AdminGroup]), nil
+		return f[0] != "" && !slices.ContainsFunc(names, func(n string) bool { return !member(groups[n]) }), nil
 	}
 	return false, sc.Err()
 }

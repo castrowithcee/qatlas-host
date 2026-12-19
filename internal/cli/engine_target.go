@@ -24,7 +24,7 @@ import (
 )
 
 // rootlessPrefix starts the engine id of the rootless engine of a user.
-const rootlessPrefix = "rootless:"
+const rootlessPrefix = control.RootlessEngine
 
 // engineTarget is the Docker engine a stack folder is taken over into, and with it the deploy service that
 // serves the engine. The zero value is the system engine.

@@ -96,6 +96,7 @@ func TestDeployUnitAllowsOnlyItsOwnDropFolderAndKeepsTheLock(t *testing.T) {
 		t.Fatal("the shipped unit lacks its drop folder")
 	}
 	for _, extra := range []string{"ReadWritePaths=-/var/spool/qhost-events", "ReadWritePaths=-/var/spool/qhost-events/alice",
+		"ReadWritePaths=-/run/qhost-stations", "ReadWritePaths=-/run/qhost-stations/read/rootless-alice",
 		"ReadWritePaths=/run/qhost", "ReadWritePaths=/var/lib/qhost", "ReadWritePaths=-/var/spool/qhost-events/system/.."} {
 		unit := strings.Replace(string(packaging.DeployUnit), own, own+extra+"\n", 1)
 		if err := ValidateDeployUnit([]byte(unit)); err == nil {

@@ -43,6 +43,14 @@ func kernelPeer(conn net.Conn) (uint32, error) {
 	return uid, nil
 }
 
+// peerCheck is the PeerCheck of cfg, kernelPeer where it has none.
+func peerCheck(cfg Config) PeerCheck {
+	if cfg.PeerCheck != nil {
+		return cfg.PeerCheck
+	}
+	return kernelPeer
+}
+
 // reading, changing and proposing mark a handler with the class its command needs and the scope deploy; see
 // control.Class. inStack narrows the scope to one stack read by stack.
 func reading(h control.Handler) control.Command {
@@ -101,17 +109,24 @@ type server struct {
 	runHolds func(stack string) bool
 	log      *slog.Logger
 	audit    auditSink
+	// limit bounds the connections served at once.
+	limit int
 
 	mu    sync.Mutex
 	conns map[net.Conn]struct{}
 	wg    sync.WaitGroup
 }
 
-// serve accepts connections on l until ctx ends, then closes l and every open connection and waits for the
-// handlers. It owns l.
+// serve serves the channel for administrators on l until ctx ends. It owns l.
 // grant may be nil: then no change runs without root.
 func serve(ctx context.Context, l net.Listener, registry *control.Registry, check PeerCheck, authorize authorizer, grant grantCheck, runHolds func(string) bool, log *slog.Logger, audit auditSink) {
-	s := &server{registry: registry, check: check, authorize: authorize, grant: grant, runHolds: runHolds, log: log, audit: audit, conns: map[net.Conn]struct{}{}}
+	s := &server{registry: registry, check: check, authorize: authorize, grant: grant, runHolds: runHolds, log: log, audit: audit, limit: maxConns, conns: map[net.Conn]struct{}{}}
+	s.accept(ctx, l, s.handle)
+}
+
+// accept hands every connection on l to handle until ctx ends, then closes l and every open connection and waits
+// for the handlers. It owns l and closes a connection once it is handled.
+func (s *server) accept(ctx context.Context, l net.Listener, handle func(ctx context.Context, conn net.Conn)) {
 	stop := context.AfterFunc(ctx, func() {
 		_ = l.Close()
 		s.mu.Lock()
@@ -128,12 +143,12 @@ func serve(ctx context.Context, l net.Listener, registry *control.Registry, chec
 			var refused *localipc.PeerError
 			switch {
 			case errors.As(err, &refused):
-				log.Warn("refused peer", "pid", refused.PID)
+				s.log.Warn("refused peer", "pid", refused.PID)
 				continue
 			case ctx.Err() != nil || errors.Is(err, net.ErrClosed):
 				return
 			}
-			log.Error("accept failed", "error", err)
+			s.log.Error("accept failed", "error", err)
 			select {
 			case <-ctx.Done():
 				return
@@ -145,14 +160,14 @@ func serve(ctx context.Context, l net.Listener, registry *control.Registry, chec
 			_ = conn.Close()
 			continue
 		}
-		go s.handle(ctx, conn)
+		go func() { defer s.untrack(conn); handle(ctx, conn) }()
 	}
 }
 
 func (s *server) track(conn net.Conn) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if len(s.conns) >= maxConns {
+	if len(s.conns) >= s.limit {
 		return false
 	}
 	s.conns[conn] = struct{}{}
@@ -160,14 +175,15 @@ func (s *server) track(conn net.Conn) bool {
 	return true
 }
 
+func (s *server) untrack(conn net.Conn) {
+	s.mu.Lock()
+	delete(s.conns, conn)
+	s.mu.Unlock()
+	_ = conn.Close()
+	s.wg.Done()
+}
+
 func (s *server) handle(ctx context.Context, conn net.Conn) {
-	defer s.wg.Done()
-	defer func() {
-		s.mu.Lock()
-		delete(s.conns, conn)
-		s.mu.Unlock()
-		_ = conn.Close()
-	}()
 	start := time.Now()
 	uid, err := s.check(conn)
 	if err != nil {
@@ -178,10 +194,7 @@ func (s *server) handle(ctx context.Context, conn net.Conn) {
 		err = s.authorize(uid, control.Access{Class: control.ClassRead, Scope: control.ScopeDeploy})
 	}
 	if err != nil {
-		ce := peerRefusal(err)
-		s.record(deploylog.Fields{ClientUID: uid}, start, ce.Code)
-		s.respond(conn, errorResponse(ce))
-		linger(conn)
+		s.refuse(conn, uid, start, peerRefusal(err))
 		return
 	}
 	br := bufio.NewReaderSize(conn, 4096)
@@ -194,17 +207,7 @@ func (s *server) handle(ctx context.Context, conn net.Conn) {
 		raw, err := control.ReadFrame(br, control.MaxRequestBytes)
 		start := time.Now()
 		if err != nil {
-			var e *control.Error
-			if errors.Is(err, control.ErrTooLarge) {
-				e = control.NewError(control.CodeTooLarge, "request is too large")
-			} else if !errors.Is(err, io.EOF) && ctx.Err() == nil && !errors.Is(err, os.ErrDeadlineExceeded) {
-				e = control.NewError(control.CodeBadRequest, "request is incomplete")
-			}
-			if e != nil {
-				s.record(deploylog.Fields{ClientUID: uid}, start, e.Code)
-				s.respond(conn, errorResponse(e))
-				linger(conn)
-			}
+			s.readFailed(ctx, conn, uid, start, err)
 			return
 		}
 		resp, keep := s.dispatch(ctx, uid, raw, start)
@@ -216,6 +219,26 @@ func (s *server) handle(ctx context.Context, conn net.Conn) {
 			return
 		}
 	}
+}
+
+// readFailed answers a request that could not be read, unless the peer or the service just ended the connection.
+func (s *server) readFailed(ctx context.Context, conn net.Conn, uid uint32, start time.Time, err error) {
+	var e *control.Error
+	if errors.Is(err, control.ErrTooLarge) {
+		e = control.NewError(control.CodeTooLarge, "request is too large")
+	} else if !errors.Is(err, io.EOF) && ctx.Err() == nil && !errors.Is(err, os.ErrDeadlineExceeded) {
+		e = control.NewError(control.CodeBadRequest, "request is incomplete")
+	}
+	if e != nil {
+		s.refuse(conn, uid, start, e)
+	}
+}
+
+// refuse records the refusal of a peer, answers it with e and ends the answer.
+func (s *server) refuse(conn net.Conn, uid uint32, start time.Time, e *control.Error) {
+	s.record(deploylog.Fields{ClientUID: uid}, start, e.Code)
+	s.respond(conn, errorResponse(e))
+	linger(conn)
 }
 
 // peerRefusal is the answer to a refused peer; an error without a fixed answer refuses all access.

@@ -22,7 +22,8 @@ func newPostInstallCommand(program *cobracli.Program) *cobra.Command {
 			"installation and on an update with the installer. It does what 'qhost update migrate' does, with the same\n" +
 			"transitions, the root helper units and the control station account, and it needs no earlier state. If a\n" +
 			"transition was applied in this run, it then restarts qhost.service, because the host service opens the\n" +
-			"channel of the control stations only if its directory exists at its start. A repeated run changes nothing\n" +
+			"channel of the control stations only if its directory exists at its start, and the deploy services too if the\n" +
+			"run gave them their channels for the control stations. A repeated run changes nothing\n" +
 			"and does not restart. Needs root.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -38,6 +39,7 @@ func newPostInstallCommand(program *cobracli.Program) *cobra.Command {
 				return &cli.Failure{Code: output.CodeRuntime, Cause: err, Message: "update " + postInstallCommand + ": " + err.Error(),
 					NextStep: "Run 'sudo systemctl restart " + programName + "'."}
 			}
+			restartForStationChannels(c.Context(), selfUpdate.root, applied, c.ErrOrStderr())
 			return nil
 		},
 	}

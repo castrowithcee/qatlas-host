@@ -134,7 +134,7 @@ func newDeployRunCommand() *cobra.Command {
 			}
 			cfg.Sizes, deployer.Space = sizes, sizes.Warn
 			cfg.DockerSocket, cfg.Engine, cfg.HookDir, cfg.EventDir, cfg.HeavyLine = target.socket, target.engine, target.hookDir, target.eventDir, heavy.DefaultName
-			return service.Run(ctx, log, cfg)
+			return service.Run(ctx, log, withStationChannels(cfg))
 		},
 	}
 	cmd.Flags().StringVar(&instance, "instance", "", "run the instance for the rootless engine of this user")

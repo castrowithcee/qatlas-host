@@ -40,6 +40,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 	"github.com/castrowithcee/qatlas-host/internal/station"
+	"github.com/castrowithcee/qatlas-host/internal/stationkeys"
 )
 
 // DefaultStateDir is the state directory of the host service under systemd's StateDirectory convention.
@@ -136,7 +137,7 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 		ticker: cfg.ticker, inviteTicker: cfg.inviteTicker, newSampler: cfg.sampler,
 		db:       admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
 		conns:    map[net.Conn]bool{},
-		stations: stationAccounts(cfg.stationHomes), stationOwner: cfg.stationOwner, stationConns: map[string]int{},
+		stations: stationkeys.NewAccounts(admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile}, cfg.stationHomes, cfg.stationOwner), stationConns: map[string]int{},
 	}
 	s.recipes = cmp.Or(cfg.recipes, recipes.Default())
 	s.recipeState, s.cscliPath = cmp.Or(cfg.recipeState, recipe.StatePath), cmp.Or(cfg.cscliPath, "/usr/bin/cscli")
@@ -188,11 +189,10 @@ type server struct {
 	history *collector
 	now     func() time.Time
 	db      admins.Database
-	// stations are the accounts of the control stations with their key files, which stationOwner must own.
-	stations     []stationAccount
-	stationOwner uint32
-	commands     *control.Registry
-	actions      map[string]string
+	// stations are the accounts of the control stations with their key files.
+	stations stationkeys.Accounts
+	commands *control.Registry
+	actions  map[string]string
 	// notify is nil while the channels of the host cannot be used, vault while the credential store cannot.
 	notify *hostNotify
 	// alerts is the watch for failed services and kills for lack of memory; nil while it does not run.
@@ -316,7 +316,7 @@ func (s *server) handle(ctx context.Context, conn net.Conn, channel string) {
 	// A control station account and its role are told by its user ID alone, and it never counts as an administrator;
 	// its channel serves nobody else, the account of the other role included.
 	uid, err := s.peer(conn)
-	account, isStation := s.stationOf(uid)
+	account, isStation := s.stations.Of(uid)
 	switch {
 	case err != nil:
 		s.refuse(conn, noUID, time.Now(), control.ErrNoAccess())

@@ -36,11 +36,11 @@ func (s *server) stationBackupKeys(role string) func(*call) (any, error) {
 // backupKeyRecipient is what the backup keys are encrypted to for the station id, empty when it keeps none. Two lines
 // with one id, which only a person writes, do not tell which one asks.
 func (s *server) backupKeyRecipient(role, id string) (string, error) {
-	i := slices.IndexFunc(s.stations, func(a stationAccount) bool { return a.Role == role })
+	i := slices.IndexFunc(s.stations.List, func(a stationkeys.Account) bool { return a.Role == role })
 	if i < 0 {
 		return "", errors.New("the role has no account")
 	}
-	keys, _, err := s.stationKeys(s.stations[i])
+	keys, _, err := s.stations.Keys(s.stations.List[i])
 	if err != nil {
 		return "", fmt.Errorf("read the key file of the control stations: %w", err)
 	}

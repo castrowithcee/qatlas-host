@@ -25,7 +25,7 @@ var repairable = map[string]bool{
 	"hook-unit":   true, "hook-active": true, "hook-rule": true, "hook-config-dir": true, "hook-folders": true,
 
 	"hook-config": true,
-	"events-rule": true, "events-folders": true,
+	"events-rule": true, "events-folders": true, "stations-rule": true, "stations-folders": true,
 	"selinux": true,
 }
 

@@ -1,6 +1,6 @@
 // Package controlserve is the forced command of the control station accounts: it reads the questions of a control
-// station as JSON lines from standard input, asks the host service for those of the fixed lists, or to swap the key
-// of the station, and writes each answer as one JSON line to standard output. Whether the role of the station may
+// station as JSON lines from standard input, asks the host service for those of the fixed lists, the deploy services for
+// the stacks, or the host service to swap the key of the station, and writes each answer as one JSON line to standard output. Whether the role of the station may
 // ask a question about proposals is left to the host service, which takes the role from the account and logs a
 // refusal. The control station is not trusted: a request is decoded strictly and bounded in size, a session in
 // questions and time, and no answer carries a path, an error text of this host or anything about another control
@@ -56,9 +56,9 @@ const (
 // maxAnswerBytes bounds one answer line: an answer of the host service with the frame around it.
 const maxAnswerBytes = control.MaxResponseBytes + 1<<10
 
-// Ask asks the host service one question, a command of control.StationQuestion or control.StationProposalQuestion or
-// control.StationBackupKeysCommand, with its arguments, nil for none, and returns its result. A refusal of the service
-// is a *control.Error.
+// Ask asks the service that answers it one question, a command of control.StationQuestion or
+// control.StationProposalQuestion, control.StationBackupKeysCommand or control.StationStacksCommand, with its
+// arguments, nil for none, and returns its result. A refusal of the service is a *control.Error.
 type Ask func(ctx context.Context, command string, args any) (json.RawMessage, error)
 
 type line struct {
@@ -129,7 +129,7 @@ func answer(ctx context.Context, raw []byte, ask Ask, rekey Register) (resp cont
 	if req.Question == control.StationRekeyCommand {
 		return rekeyAnswer(ctx, req.Key, rekey), true
 	}
-	if !control.StationQuestion(req.Question) && req.Question != control.StationBackupKeysCommand && !control.StationProposalQuestion(req.Question) {
+	if !known(req.Question) {
 		return failure(control.CodeNotAllowed, control.ErrNotAllowed().Message), false
 	}
 	args, ok := arguments(req)
@@ -149,6 +149,12 @@ func answer(ctx context.Context, raw []byte, ask Ask, rekey Register) (resp cont
 		return failure(CodeUnavailable, "the host service is not available"), false
 	}
 	return control.Response{V: control.Version, OK: true, Result: result}, false
+}
+
+// known reports whether question is one of the fixed lists.
+func known(question string) bool {
+	return control.StationQuestion(question) || control.StationProposalQuestion(question) ||
+		question == control.StationBackupKeysCommand || question == control.StationStacksCommand
 }
 
 // arguments decodes the arguments of req strictly, so nothing but their fields reaches the host service.

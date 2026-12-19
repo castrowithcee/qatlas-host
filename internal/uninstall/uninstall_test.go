@@ -59,6 +59,8 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		"/usr/local/lib/systemd/system/qhost-helper@.service",
 		"/etc/tmpfiles.d/qhost-events.conf",
 		"/var/spool/qhost-events/system",
+		"/etc/tmpfiles.d/qhost-stations.conf",
+		"/run/qhost-stations",
 		"/usr/local/bin/qhost-control-shell",
 		"/etc/tmpfiles.d/qhost-control.conf",
 		"/run/qhost-control",
@@ -86,7 +88,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 
 func TestPagesThatAreNotManpagesOfTheProgramAreIgnored(t *testing.T) {
 	got := Targets(false, []string{"../../etc/passwd", "qhost.1", "qhost-/x.1", "other.1", "qhost-a.1/..", "qhost.1"})
-	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 42 {
+	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 44 {
 		t.Fatalf("targets = %q", got)
 	}
 }
@@ -202,6 +204,7 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 	writeStation(t, f.root, write)
 	write("/run/qhost-hook/system/marker", "invented")
 	write("/var/spool/qhost-events/system/1.json", "invented")
+	write(deploysetup.StationsDir+"/read/system/control.sock", "invented")
 	write("/etc/qhost-hook/config.json", "{}")
 	write("/etc/qhost-deploy/window.json", "{}")
 	write("/var/lib/qhost/state.json", "invented")
@@ -259,7 +262,7 @@ func TestUninstallLeavesALinkForSudoThatIsNotItsOwn(t *testing.T) {
 
 // isDirectoryTarget reports whether the target is a directory or a socket path that newHost fills by hand.
 func isDirectoryTarget(p string) bool {
-	return filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || strings.HasPrefix(p, "/var/cache") || p == channelDir || strings.HasPrefix(p, "/run/qhost-control") || p == control.StationShell || p == sudolink.Path || p == deploysetup.HookRunDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == ""
+	return filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || strings.HasPrefix(p, "/var/cache") || p == channelDir || strings.HasPrefix(p, "/run/qhost-control") || p == control.StationShell || p == sudolink.Path || p == deploysetup.HookRunDir || p == deploysetup.StationsDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == ""
 }
 
 func tree(t *testing.T, root string) []string {
@@ -300,7 +303,7 @@ func apply(t *testing.T, f *fakeHost, purge bool, keep ...string) Plan {
 func assertOnlyTargetsVanished(t *testing.T, before, after []string, purge bool) {
 	t.Helper()
 	targets := Targets(purge, testPages)
-	dirs := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir()}
+	dirs := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(), deploysetup.StationsDir}
 	for _, a := range control.StationAccounts() {
 		dirs = append(dirs, stationDirs(a)...)
 	}
@@ -705,6 +708,9 @@ func TestUninstallRemovesTheControlStationAccountAndItsFilesAlways(t *testing.T)
 	}
 	// The rule goes before the directory, so that nothing makes it again at boot.
 	cmds := plan.Commands()
+	if rule := slices.Index(cmds, "rm "+deploysetup.StationsTmpfilesConf); rule < 0 || rule > slices.Index(cmds, "rm -r "+deploysetup.StationsDir) {
+		t.Errorf("commands = %q", cmds)
+	}
 	for _, a := range control.StationAccounts() {
 		if slices.Index(cmds, "rm "+a.TmpfilesConf()) > slices.Index(cmds, "rm -r "+a.Endpoint().Dir) {
 			t.Errorf("commands = %q", cmds)

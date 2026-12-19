@@ -21,6 +21,11 @@ var RegistryCredentialFrom = registryCredentialFrom
 // SeeRegistry makes Run hand its registry to f once every command is registered.
 func SeeRegistry(cfg *Config, f func(*control.Registry)) { cfg.registryHook = f }
 
+// StationsIn makes the service read the key files of the control stations below homes, by role, as files of owner.
+func StationsIn(cfg *Config, homes map[string]string, owner uint32) {
+	cfg.stationHomes, cfg.stationOwner = homes, owner
+}
+
 // SeeStackChecks makes Run tell passed the clock time each pass of the regular registry check began at, once
 // the check waits for its next pass, and returns its CheckStack for use once Run has started.
 func SeeStackChecks(cfg *Config, passed func(time.Time)) func(ctx context.Context, name string) {

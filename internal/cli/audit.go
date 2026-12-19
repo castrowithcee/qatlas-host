@@ -35,7 +35,7 @@ func newAuditCommand(program *cobracli.Program, state *notRunning) *cobra.Comman
 			"not the log of the service itself ('qhost service log') and not the protocol of a run ('qhost stack log').\n\n" +
 			"--service deploy shows the log of a deploy service instead: one entry per request and per refusal, with time,\n" +
 			"the user ID of the client, the command, its class and scope, the stack of a command for one stack, the\n" +
-			"result with its error code, the duration and the origin (cli, tui, mcp or unknown) the client claimed, which\n" +
+			"result with its error code, the control station behind a request (station), the duration and the origin (cli, tui, mcp or unknown) the client claimed, which\n" +
 			"is for display only, as are sudo_uid, terminal and agent. --action then shows one command, such as stack.restart. --engine chooses the deploy\n" +
 			"service: " + instanceRule + " Every deploy service keeps its own log, readable only by its service user. The\n" +
 			"machine-readable output names the service and the engine.\n\n" +
@@ -240,7 +240,7 @@ func auditDeployList(c *cobra.Command, program *cobracli.Program, state *notRunn
 			"seq": int64(e.Seq), "time": e.Time.UTC().Format(time.RFC3339Nano), "result": e.Result,
 			"duration_ms": e.DurationMS, "origin": e.Origin,
 		}
-		for k, v := range map[string]string{"command": e.Command, "class": e.Class, "scope": e.Scope, "stack": e.Stack, "error_code": e.ErrorCode, "grant": e.Grant, "override": e.Override} {
+		for k, v := range map[string]string{"command": e.Command, "class": e.Class, "scope": e.Scope, "stack": e.Stack, "error_code": e.ErrorCode, "grant": e.Grant, "override": e.Override, "station": e.Station} {
 			if v != "" {
 				row[k] = v
 			}
@@ -253,7 +253,7 @@ func auditDeployList(c *cobra.Command, program *cobracli.Program, state *notRunn
 		rows = append(rows, row)
 	}
 	return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
-		Columns: target.columns("seq", "time", "client_uid", "command", "class", "scope", "stack", "result", "error_code", "duration_ms", "origin", "grant", "override", "sudo_uid", "terminal", "agent"),
+		Columns: target.columns("seq", "time", "client_uid", "command", "class", "scope", "stack", "result", "error_code", "duration_ms", "origin", "grant", "override", "station", "sudo_uid", "terminal", "agent"),
 		Rows:    rows})
 }
 

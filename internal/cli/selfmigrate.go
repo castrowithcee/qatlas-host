@@ -163,6 +163,9 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 			"host service opens at its next start. An account or group of that name that differs stops the step. The transition\n" +
 			"control-propose-account sets up qhost-control-propose for the role propose the same way, with its own home\n" +
 			"/var/lib/qhost-control-propose, key file, rule and directory /run/qhost-control-propose.\n" +
+			"The transition station-stack-channels then gives every deploy service that is set up its channels for the control\n" +
+			"stations: the rule /etc/tmpfiles.d/qhost-stations.conf with the folders below /run/qhost-stations, and the units\n" +
+			"where they differ from those of this program; the services open the channels at the restart that follows.\n" +
 			"The deploy service runs its own transitions in the start step of its unit with the same log, so a transition\n" +
 			"runs once, in whichever comes first. Securing the .git of stack folders that an earlier release shared with\n" +
 			"its service account runs only in that start step, after the service of the earlier release has stopped (see\n" +

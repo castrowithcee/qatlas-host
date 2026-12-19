@@ -227,7 +227,8 @@ func TestMigrateRemovesTheOldDeployAccountOnlyAfterTheServiceRestartedAsRoot(t *
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
 	// The first reload is that of the unit of the heavy turn, which the transitions install.
-	want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "systemctl daemon-reload", "systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
+	want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "systemctl daemon-reload",
+		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-stations.conf", "systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
 		"systemctl daemon-reload", "systemctl try-restart qhost-deploy", "systemctl is-active --quiet qhost-deploy", "userdel qhost-deploy"}
 	// The setup of the root helper follows the transitions.
 	if len(*commands) < len(want) || !slices.Equal((*commands)[:len(want)], want) {
@@ -261,7 +262,7 @@ func TestMigrateOnAHostWithoutTheDeployServiceOnlyInstallsTheHeavyTurnUnitSetsUp
 	useControlHost(t, h.dir)
 	code, stdout, stderr := run(t, "update", "migrate", "--output", "json")
 	if code != 0 || !strings.HasPrefix(stderr, "transition deploy-service-as-root: already present, recorded\n") ||
-		strings.ReplaceAll(stdout, " ", "") != `{"transitions":12,"applied":"heavy-turn-unit,control-station-account,control-propose-account"}`+"\n" {
+		strings.ReplaceAll(stdout, " ", "") != `{"transitions":13,"applied":"heavy-turn-unit,control-station-account,control-propose-account"}`+"\n" {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	useTestTransition(t, nil)

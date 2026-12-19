@@ -130,7 +130,7 @@ func (p Plan) Commands() []string {
 // Sentence says in plain words what the removal does and what stays.
 func (p Plan) Sentence() string {
 	s := "Remove qhost and the deploy service from this host: both services are stopped and disabled, and the program, " +
-		"the units, the drop-ins of the deploy unit and of the vault key, the files of the automatic updates and the timer and service of the regular backup where set up, the rule of its channel, its drop folder for events and the manpages are deleted."
+		"the units, the drop-ins of the deploy unit and of the vault key, the files of the automatic updates and the timer and service of the regular backup where set up, the rule of its channel, its drop folder for events, the channels in /run/qhost-stations with their rule and the manpages are deleted."
 	deploy := p.removesDeployAccount()
 	if deploy && !p.Purge {
 		s += " The system user and group qhost-deploy of an earlier setup are deleted too."
@@ -193,6 +193,7 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	out = append(out, tmpfilesPath, channelDir,
 		deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
 		deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
+		deploysetup.StationsTmpfilesConf, deploysetup.StationsDir,
 		control.StationShell)
 	for _, a := range control.StationAccounts() {
 		out = append(append(out, a.TmpfilesConf()), stationDirs(a)...)
@@ -232,7 +233,7 @@ func validPages(pages []string) []string {
 // guardKept refuses a removal whose directories, which go with everything in them, would reach a stack folder of
 // keep.
 func guardKept(instances, purged []deploysetup.Instance, purge bool, keep []string) error {
-	recursive := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir()}
+	recursive := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(), deploysetup.StationsDir}
 	for _, a := range control.StationAccounts() {
 		recursive = append(recursive, stationDirs(a)...)
 	}
