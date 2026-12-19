@@ -60,6 +60,18 @@ func TestBackupDescribeEndsWellWhenNothingCanBeRead(t *testing.T) {
 	}
 }
 
+func TestBackupDescribeNamesWhatCannotBeReadInEveryFormat(t *testing.T) {
+	useHostFixture(t, 0)
+	useRegularBackupActions(t)
+	file := useDescribeHost(t, t.TempDir())
+	for _, format := range []string{"table", "compact", "toon", "json"} {
+		code, stdout, stderr := run(t, "backup", "describe", "--output", format)
+		if code != 0 || stderr != "" || !strings.Contains(stdout, file) || !strings.Contains(stdout, "system.hostname") || !strings.Contains(stdout, "needs.host") {
+			t.Errorf("%s: code %d, stdout %q, stderr %q", format, code, stdout, stderr)
+		}
+	}
+}
+
 func TestBackupDescribeNeedsRootAndARunningBackup(t *testing.T) {
 	useRegularBackupActions(t)
 	file := useDescribeHost(t, filepath.Join(t.TempDir(), "none"))
