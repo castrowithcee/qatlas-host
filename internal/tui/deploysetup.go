@@ -107,7 +107,7 @@ func (m *Model) beginSetup() tea.Cmd {
 	spec := kittui.DialogSpec{Title: textSetupTitle, Question: m.text.Lookup(textAskSetupWhich), Consequence: m.text.Lookup(textWhatSetupWhich),
 		Answers: []kittui.Answer{{Action: actYes, Label: textAnswerSetupSystem}, {Action: actRootless, Label: textAnswerSetupRootless},
 			{Action: actNo, Label: textAnswerCancel}},
-		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}
+		Default: actNo, Keys: fsScrollKeys()}
 	dialog, err := m.newDialog(spec)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
@@ -187,7 +187,7 @@ func (m *Model) askSetup(user string) tea.Cmd {
 	}
 	spec := kittui.DialogSpec{Title: textSetupTitle, Question: question, Consequence: consequence, Details: details,
 		Answers: []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}},
-		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}
+		Default: actNo, Keys: fsScrollKeys()}
 	dialog, err := m.newDialog(spec)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())

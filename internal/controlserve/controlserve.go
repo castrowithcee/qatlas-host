@@ -68,8 +68,8 @@ type line struct {
 }
 
 // Serve answers questions from in on out until in ends, a request cannot be read, a limit is reached, the key of the
-// station was swapped through rekey or ctx ends. role is that of the account this process runs as and only bounds the
-// size of a request. It returns only an error of writing out.
+// station was swapped through rekey or ctx ends. role is that of the account this process runs as; it bounds the
+// size of a request and refuses the role read the questions about proposals for stacks and handovers. It returns only an error of writing out.
 func Serve(ctx context.Context, in io.Reader, out io.Writer, role string, ask Ask, rekey Register) error {
 	ctx, cancel := context.WithTimeout(ctx, SessionTimeout)
 	defer cancel()
@@ -170,11 +170,12 @@ func answer(ctx context.Context, raw []byte, role string, ask Ask, rekey Registe
 	return control.Response{V: control.Version, OK: true, Result: result}, sessionGoesOn
 }
 
-// known reports whether question is one of the fixed lists. One about a handover is none for the role read, whatever engine
+// known reports whether question is one of the fixed lists. One about a proposal for a stack
+// or a handover is none for the role read, whatever engine
 // it names, since the refusals of the deploy services would tell which engines there are.
 func known(question, role string) bool {
 	return control.StationQuestion(question) || control.StationProposalQuestion(question) ||
-		control.StationStackProposalQuestion(question) || role == control.StationRolePropose && control.StationHandoverQuestion(question) ||
+		role == control.StationRolePropose && (control.StationStackProposalQuestion(question) || control.StationHandoverQuestion(question)) ||
 		question == control.StationBackupKeysCommand || question == control.StationStacksCommand
 }
 
