@@ -1007,7 +1007,7 @@ scenario_tui_stack_changes() {
 }
 
 # scenario_tui_commit_stacks proves Deployment > Changes in the interface started without sudo: three stacks of a folder
-# of their own are ticked and committed with one question through one sudo qhost source rollout. The second gets a
+# of their own are ticked and committed with one question and one password through one sudo qhost source rollout. The second gets a
 # version whose healthcheck fails, so it is rolled back by a revert commit, and the third goes on all the same: the
 # history then holds a commit for each stack and the revert. The folder is released and removed with its containers.
 scenario_tui_commit_stacks() {
@@ -1016,6 +1016,8 @@ scenario_tui_commit_stacks() {
 	cs_base=/srv/qd-commit
 	cs_stacks='commit-a commit-b commit-c'
 	cs_image=registry.$domain/demo/app
+	cs_login=E2e-admin-Login-6129
+	printf '%s:%s\n' "$admin" "$cs_login" | docker exec -i "$host" chpasswd || fail "cannot give $admin a password"
 
 	step 'a folder with three stacks is bound, and each runs at 1.0.0'
 	docker exec "$host" sh -ec "rm -rf '$cs_base' && mkdir -p '$cs_base'" || fail "cannot create $cs_base"
@@ -1049,6 +1051,7 @@ EOF2
 		fail 'cannot change commit-b'
 
 	step 'the page lists the three stacks as ready, and one question names them with their files and the one command'
+	docker exec -u "$admin" "$host" sudo -K || fail "cannot remove the sudo timestamp of $admin"
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
@@ -1071,6 +1074,10 @@ EOF2
 
 	step 'the stacks are committed and rolled out one after the other; the second is rolled back and the third runs'
 	tui_send y
+	# sudo -v asks for the password whatever the rule says; nothing answers a second prompt.
+	tui_wait "[sudo] password for $admin" 30
+	tui_type "$cs_login"
+	tui_send Enter
 	tui_wait 'finished: 2 succeeded, 1 not' 600
 	tui_excerpt 'finished:' 12
 	for cs_want in 'commit-a +succeeded' 'commit-b +rolled back' 'commit-c +succeeded'; do
@@ -1096,6 +1103,8 @@ EOF2
 		docker exec "$host" sh -ec "cd '$cs_base/$cs_stack' && docker compose down" >/dev/null 2>&1 || fail "cannot shut down $cs_stack"
 	done
 	docker exec "$host" rm -rf "$cs_base"
+	docker exec "$host" usermod -p '!' "$admin" || fail "cannot lock the password of $admin again"
+	docker exec -u "$admin" "$host" sudo -K || fail "cannot remove the sudo timestamp of $admin"
 	wait_for 'the deploy service to answer' 30 qd status
 }
 
