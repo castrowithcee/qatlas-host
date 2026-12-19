@@ -159,6 +159,8 @@ scenario_stack_handover() {
 	step 'a second host with a deploy service and a control station without Docker join, and the station is coupled with both hosts'
 	sm_second_host
 	host=$sm_first
+	# Both hosts start from one image, and a station tells its hosts apart by their SSH host keys.
+	docker exec "$sh_b" sh -ec 'rm -f /etc/ssh/ssh_host_* && ssh-keygen -A >/dev/null && systemctl restart ssh' || fail 'cannot renew the host keys of the second host'
 	sh_on "$sh_b" as_admin 'sudo qhost deploy-service setup --confirm --yes && sudo qhost area on deploy' >/dev/null 2>&1 || fail 'cannot set up the deploy service of the second host'
 	sh_on "$sh_b" load_backup_helper
 	sh_on "$sh_b" use_backup_image
