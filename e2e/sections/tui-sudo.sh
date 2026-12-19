@@ -1,8 +1,8 @@
 #!/bin/sh
 # Section tui-sudo: the terminal interface without sudo asks for a deploy, a container restart and a change of the
 # maintenance window and runs each through the real sudo, which asks for the password; a Ctrl-C there changes nothing.
-# Nested data folders, the forms with a secret, the file browser over a stack folder, its uncommitted changes and the
-# folders that need sudo follow.
+# Nested data folders, the forms with a secret, the file browser over a stack folder, its uncommitted changes, the
+# commit of several stacks one after the other and the folders that need sudo follow.
 # Needs deploy: the bound /opt/stacks with demo-stack and demo-cache; the choice of the engine in
 # scenario_tui_folder_sudo needs the rootless instance, which deploy needs.
 # Sourced by run.sh; defines only functions and constants.
@@ -909,8 +909,8 @@ scenario_tui_stack_files() {
 # scenario_tui_stack_changes proves the view of the uncommitted changes of a stack folder in the interface started
 # without sudo. compose.yaml and .env of demo-stack are changed on the host beforehand: scenario_tui_stack_files proves
 # the edit through the browser, this one what follows it. The rule of $admin stays, so the commands through sudo ask
-# for no password. = on the row of /opt/stacks lists both files, enter shows the diff of .env through sudo qhost source
-# diff, > commits both through sudo qhost source commit, the remote gets the commit and its run deploys demo-stack.
+# for no password. N on the row of /opt/stacks lists both files, enter shows the diff of .env through sudo qhost source
+# diff, + commits both through sudo qhost source commit, the remote gets the commit and its run deploys demo-stack.
 # A further change of .env is discarded through sudo qhost source discard. The commit is reverted through the clone
 # of the administrator at the end, so the files and the clone are as before and the later sections build on them.
 scenario_tui_stack_changes() {
@@ -1004,6 +1004,99 @@ scenario_tui_stack_changes() {
 	qd stack log "$sc_run" | grep -q ' result succeeded' || fail "the run $sc_run did not succeed: $(qd stack log "$sc_run")"
 	[ "$(docker exec "$host" cat "$sc_env")" = "$sc_env_before" ] && [ "$(docker exec "$host" cat "$sc_compose")" = "$sc_compose_before" ] ||
 		fail 'the files of demo-stack differ from before the scenario'
+}
+
+# scenario_tui_commit_stacks proves Deployment > Changes in the interface started without sudo: three stacks of a folder
+# of their own are ticked and committed with one question through one sudo qhost source rollout. The second gets a
+# version whose healthcheck fails, so it is rolled back by a revert commit, and the third goes on all the same: the
+# history then holds a commit for each stack and the revert. The folder is released and removed with its containers.
+scenario_tui_commit_stacks() {
+	tui_log=$work/tui-commit-stacks-screens.log
+	: >"$tui_log"
+	cs_base=/srv/qd-commit
+	cs_stacks='commit-a commit-b commit-c'
+	cs_image=registry.$domain/demo/app
+
+	step 'a folder with three stacks is bound, and each runs at 1.0.0'
+	docker exec "$host" sh -ec "rm -rf '$cs_base' && mkdir -p '$cs_base'" || fail "cannot create $cs_base"
+	for cs_stack in $cs_stacks; do
+		docker exec "$host" mkdir "$cs_base/$cs_stack" || fail "cannot create the folder of $cs_stack"
+		cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$cs_base/$cs_stack/compose.yaml'"
+name: $cs_stack
+
+services:
+  app:
+    image: $cs_image:\${DEMO_APP_VERSION}
+    restart: unless-stopped
+    environment:
+      DEMO_NAME: $cs_stack
+      DEMO_VERSION: \${DEMO_APP_VERSION}
+      DEMO_HEALTH: \${DEMO_HEALTH}
+EOF2
+		printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$cs_base/$cs_stack/.env'"
+	done
+	out=$(qd --output json source add "$cs_base" --yes) || fail "source add of $cs_base failed: $out"
+	wait_for 'the deploy service to answer' 30 qd status
+	for cs_stack in $cs_stacks; do
+		wait_for "the first run of $cs_stack" 240 stack_settled "$cs_stack" succeeded
+		[ "$(stack_images "$cs_stack")" = "$cs_image:1.0.0" ] || fail "$cs_stack does not run 1.0.0: $(stack_images "$cs_stack")"
+	done
+	cs_head=$(docker exec "$host" git -C "$cs_base" rev-parse HEAD) || fail "cannot read the head of $cs_base"
+	for cs_stack in commit-a commit-c; do
+		docker exec "$host" sed -i 's/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=1.1.0/' "$cs_base/$cs_stack/.env" || fail "cannot change $cs_stack"
+	done
+	docker exec "$host" sed -i 's/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=2.0.0/; s/^DEMO_HEALTH=.*/DEMO_HEALTH=fail/' "$cs_base/commit-b/.env" ||
+		fail 'cannot change commit-b'
+
+	step 'the page lists the three stacks as ready, and one question names them with their files and the one command'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area deployment/changes
+	for cs_stack in $cs_stacks; do tui_wait "$cs_stack" 30; done
+	tui_send a
+	tui_wait '[x]' 10
+	# The column of the engine stands between the folder and the number of files while the rootless instance runs.
+	for cs_stack in $cs_stacks; do
+		tui_screen | grep -Eq "\[x\] [^ ]+ $cs_stack +$cs_base +(system +)?1 +ready" || fail "$cs_stack is not ticked as ready: $(tui_screen)"
+	done
+	tui_send -l '+'
+	tui_wait 'Commit 3 changes one after the other and roll each out?' 15
+	for cs_stack in $cs_stacks; do
+		tui_has "$cs_stack/.env" || fail "the question does not name the file of $cs_stack: $(tui_screen)"
+	done
+	tui_has 'sudo qhost source rollout' || fail "the question does not show the command: $(tui_screen)"
+	[ "$(docker exec "$host" git -C "$cs_base" rev-parse HEAD)" = "$cs_head" ] || fail 'something was committed before the answer'
+
+	step 'the stacks are committed and rolled out one after the other; the second is rolled back and the third runs'
+	tui_send y
+	tui_wait 'finished: 2 succeeded, 1 not' 600
+	tui_excerpt 'finished:' 12
+	for cs_want in 'commit-a +succeeded' 'commit-b +rolled back' 'commit-c +succeeded'; do
+		tui_screen | grep -Eq "$cs_want" || fail "the result does not say '$cs_want': $(tui_screen)"
+	done
+	cs_log=$(docker exec "$host" git -C "$cs_base" log --reverse --format=commit --name-only "$cs_head..HEAD" | grep . | tr '\n' ' ')
+	[ "$cs_log" = 'commit commit-a/.env commit commit-b/.env commit commit-b/.env commit commit-c/.env ' ] ||
+		fail "the history does not hold a commit for each stack and the revert of the second: $cs_log"
+	[ "$(docker exec "$host" git -C "$cs_base" log --format=%s "$cs_head..HEAD" | grep -c '^Revert')" = 1 ] ||
+		fail "the history does not hold one revert: $(docker exec "$host" git -C "$cs_base" log --format=%s "$cs_head..HEAD")"
+	for cs_want in commit-a:1.1.0 commit-b:1.0.0 commit-c:1.1.0; do
+		[ "$(stack_images "${cs_want%%:*}")" = "$cs_image:${cs_want##*:}" ] || fail "${cs_want%%:*} runs $(stack_images "${cs_want%%:*}"), want ${cs_want##*:}"
+	done
+	tui_send Escape
+	tui_wait 'No uncommitted changes.' 30
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	log 'scenario: the interface committed three stacks with one question, rolled back the second and went on with the third'
+
+	step 'the folder is released, and its containers and files are removed'
+	out=$(qd --output json source remove "$cs_base" --yes) || fail "source remove of $cs_base failed: $out"
+	if list_has_path "$cs_base"; then fail "source list still shows $cs_base"; fi
+	for cs_stack in $cs_stacks; do
+		docker exec "$host" sh -ec "cd '$cs_base/$cs_stack' && docker compose down" >/dev/null 2>&1 || fail "cannot shut down $cs_stack"
+	done
+	docker exec "$host" rm -rf "$cs_base"
+	wait_for 'the deploy service to answer' 30 qd status
 }
 
 # scenario_tui_stack_network proves that the stack detail joins a service to the proxy network and ends the join in

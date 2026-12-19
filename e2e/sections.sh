@@ -97,6 +97,7 @@ tui-sudo       scenario_datadir_nested
 tui-sudo       scenario_tui_secrets
 tui-sudo       scenario_tui_stack_files
 tui-sudo       scenario_tui_stack_changes
+tui-sudo       scenario_tui_commit_stacks
 tui-sudo       scenario_tui_stack_network
 tui-sudo       scenario_tui_folder_sudo
 backups        scenario_backup_target_tui
