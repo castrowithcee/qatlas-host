@@ -74,7 +74,7 @@ func TestBackupTargetListShowsNoSecretAndOffersTheActions(t *testing.T) {
 	m, _ := backupModel(t, i18n.English, wideWidth, 40, testBackupTargets(t), placeholderBackupKey)
 	screen := flat(m.render())
 	for _, want := range []string{"disk folder restic /mnt/backup/restic none", "offsite SFTP restic sftp:u100@192.0.2.10:restic password",
-		"h check", "s show key", "d remove"} {
+		"t check", "s show key", "d remove"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the list lacks %q:\n%s", want, screen)
 		}
@@ -237,7 +237,7 @@ func TestBackupTargetCheckShowsWhatTheCheckReported(t *testing.T) {
 	m.hostReg = r
 	f.report = appliedReport(hostchange.ActionBackupCheckTarget)
 	f.stderr = "Size Used Avail Mounted on\n 916G 210G 660G /mnt/backup\n"
-	send(m, "h")
+	send(m, "t")
 	if m.modal == nil || !strings.Contains(flat(m.render()), "Check the backup target disk") {
 		t.Fatalf("no question:\n%s", m.render())
 	}

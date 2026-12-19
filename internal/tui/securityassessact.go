@@ -12,7 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/security/assess"
 )
 
-// The actions on the marked finding: F fixes it, a accepts it with a reason, x withdraws the acceptance. Each ends in
+// The actions on the marked finding: F fixes it, y accepts it with a reason, d withdraws the acceptance. Each ends in
 // the question of a root action that shows the exact command, as every change of the host does. A fix that needs a
 // reason of the person, such as why a port is open, and an acceptance open a form for it first.
 
@@ -24,9 +24,10 @@ const (
 	actAssessAccept kittui.ActionID = "assessaccept"
 )
 
-// assessKeys are the own actions of the page: F for fix, a for accept; f belongs to the filter of every list.
+// assessKeys are the own actions of the page: F for fix, as f belongs to the filter of every list, and for accept the
+// y the kit suggests for an approval.
 func assessKeys() []kittui.Action {
-	return []kittui.Action{act(actAssessFix, kittui.LevelLetter, textKeyAsFix, "F"), act(actAssessAccept, kittui.LevelLetter, textKeyAsAccept, "a")}
+	return []kittui.Action{act(actAssessFix, kittui.LevelLetter, textKeyAsFix, "F"), act(actAssessAccept, kittui.LevelLetter, textKeyAsAccept, "y")}
 }
 
 // assessForm is what a reason form of the page is about: the finding, and whether it accepts it or fixes it.

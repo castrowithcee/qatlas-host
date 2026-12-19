@@ -40,5 +40,5 @@
 │ Die qhost-Version auf dem Host kennt keine Vorschläge einer Leitstelle.                                              │
 │ Nächster Schritt: Aktualisiere qhost auf dem Host und drücke dann R.                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ u Updates einspielen ] [ p Rezept installieren ] [ x Einen Dienst neu starten ] [ g Gruppe ] [ o Weg ]                
+[ u Updates einspielen ] [ p Rezept installieren ] [ ctrl+r Einen Dienst neu starten ] [ g Gruppe ] [ o Weg ]           
 [ s Schlüssel zeigen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]          49/49

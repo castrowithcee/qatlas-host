@@ -59,18 +59,18 @@ func TestRollbackProposalMasksControlCharacters(t *testing.T) {
 func TestRollbackApproveWithoutAChoiceChangesNothing(t *testing.T) {
 	b := rollbackBackend()
 	m := proposalOpen(t, b, true, rollbackRow)
-	send(m, "A")
+	send(m, "y")
 	says(t, m, "Keep data", "Restore data", "Cancel")
 	send(m, "enter") // the default is Cancel, restoring is never preselected
 	if m.modal != nil || len(b.proposalApproves) != 0 || len(b.returns) != 0 {
 		t.Fatalf("modal %v, approves %v, returns %v", m.modal, b.proposalApproves, b.returns)
 	}
-	send(m, "A", "esc")
+	send(m, "y", "esc")
 	if len(b.proposalApproves) != 0 || len(b.returns) != 0 {
 		t.Fatal("closing the dialog approved")
 	}
 	// The confirmation can be cancelled as well.
-	send(m, "A", "d", "n")
+	send(m, "y", "d", "n")
 	if len(b.proposalApproves) != 0 || len(b.returns) != 0 {
 		t.Fatal("cancelling the confirmation approved")
 	}
@@ -79,7 +79,7 @@ func TestRollbackApproveWithoutAChoiceChangesNothing(t *testing.T) {
 func TestRollbackApproveKeepRunsTheReturnWithTheChosenData(t *testing.T) {
 	b := rollbackBackend()
 	m := proposalOpen(t, b, true, rollbackRow)
-	send(m, "A", "v")
+	send(m, "y", "v")
 	says(t, m, "Keep data: the data stays as it is")
 	if len(b.returns) != 0 {
 		t.Fatal("ran before the confirmation")
@@ -99,7 +99,7 @@ func TestRollbackApproveKeepRunsTheReturnWithTheChosenData(t *testing.T) {
 func TestRollbackApproveRestoreWarnsWhatIsLost(t *testing.T) {
 	b := rollbackBackend()
 	m := proposalOpen(t, b, true, rollbackRow)
-	send(m, "A")
+	send(m, "y")
 	says(t, m, "Restore data: the stack is stopped", "Restoring discards everything written to the data since that update")
 	send(m, "d")
 	says(t, m, "Restoring discards everything written to the data since that update", "cannot be undone")
@@ -113,7 +113,7 @@ func TestRollbackWithoutBackupOffersOnlyKeepData(t *testing.T) {
 	b := rollbackBackend()
 	b.noRestore = true
 	m := proposalOpen(t, b, true, rollbackRow)
-	send(m, "A")
+	send(m, "y")
 	says(t, m, "Only Keep data is possible", "Keep data")
 	if shows(m.render(), "Restore data") {
 		t.Fatalf("restoring is offered:\n%s", m.render())
@@ -127,7 +127,7 @@ func TestRollbackWithoutBackupOffersOnlyKeepData(t *testing.T) {
 func TestRollbackApproveRefusesWhenTheHeadMovedAfterItWasShown(t *testing.T) {
 	b := rollbackBackend()
 	m := proposalOpen(t, b, true, rollbackRow)
-	send(m, "A", "v")
+	send(m, "y", "v")
 	b.returnHead = "0123abc"
 	send(m, "y")
 	if len(b.proposalApproves) != 0 || len(b.returns) != 0 {
@@ -160,7 +160,7 @@ func TestRollbackApproveWithoutRootShowsTheCommandWithTheChosenData(t *testing.T
 		b := rollbackBackend()
 		m, f := sudoProposalOpen(t, i18n.English, b, rollbackRow, map[string]string{
 			"proposal approve": `{"proposal":"p-0030","stack":"demo","update_run":"r-0001","data":"keep","versions":"APP_VERSION 2.0.0 -> 1.9.0","run":"r-9","result":"succeeded"}`})
-		send(m, "A")
+		send(m, "y")
 		if len(f.reqs) != 0 {
 			t.Fatal("sudo ran before a choice")
 		}
@@ -184,11 +184,11 @@ func TestGoldenProposalsViewRollback(t *testing.T) {
 }
 
 func TestGoldenProposalsRollbackChoice(t *testing.T) {
-	goldenRollback(t, "proposals.approve.rollback", true, "A")
+	goldenRollback(t, "proposals.approve.rollback", true, "y")
 }
 
 func TestGoldenProposalsRollbackRestore(t *testing.T) {
-	goldenRollback(t, "proposals.approve.rollback.restore", false, "A", "d")
+	goldenRollback(t, "proposals.approve.rollback.restore", false, "y", "d")
 }
 
 // goldenRollback draws the open rollback proposal after keys, as root or through sudo.

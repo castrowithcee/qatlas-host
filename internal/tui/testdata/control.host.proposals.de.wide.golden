@@ -40,5 +40,5 @@
 │ 10-24 09:00  fehlgeschlagen: Den Dienst worker.service neu starten                                                   │
 │ Warum eine Änderung fehlschlug, zeigt nur der Host selbst.                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[ u Updates einspielen ] [ p Rezept installieren ] [ x Einen Dienst neu starten ] [ z Zurückziehen ] [ g Gruppe ]       
+[ u Updates einspielen ] [ p Rezept installieren ] [ ctrl+r Einen Dienst neu starten ] [ x Zurückziehen ] [ g Gruppe ]  
 [ o Weg ] [ s Schlüssel zeigen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     

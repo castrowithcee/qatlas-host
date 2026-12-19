@@ -26,7 +26,7 @@ func TestContainerActionAndLogGoToTheEngineOfTheMarkedRow(t *testing.T) {
 			}
 			send(m, "enter") // closes the summary
 			selectIn(t, m, tt.engine, "example-cache")
-			send(m, "o")
+			send(m, "l")
 			if len(b.ctLogEngines) == 0 || b.ctLogEngines[0] != tt.engine || b.ctLogArgs[0].Name != "example-cache" {
 				t.Fatalf("log engines %v, args %+v", b.ctLogEngines, b.ctLogArgs)
 			}

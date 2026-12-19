@@ -180,7 +180,7 @@ func TestEveryPageOfAnotherSubtabKeepsItsActions(t *testing.T) {
 	m := newSubtabModel(t)
 	m.backend = b
 	send(m, toNotify...)
-	send(m, "s", "y")
+	send(m, "t", "y")
 	send(m, "enter")
 	if got := b.actions(); len(got) != 1 || got[0] != "notifytest:ops-hook" {
 		t.Fatalf("calls %v", got)

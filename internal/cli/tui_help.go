@@ -25,20 +25,20 @@ const tuiLongMore = "\n\n" +
 	"section for each engine, the cursor passing from one to the next; an engine whose deploy service cannot be\n" +
 	"asked appears as a note. Q on a folder opens its files (see qhost help host-tui), as Q in the stack detail does\n" +
 	"at the folder of the stack; = opens its uncommitted changes to show, commit or discard them (see qhost help\n" +
-	"sources) and @ its history (commits, files, diff). In Deployment > Runs, v opens the log of the service and ! chooses its\n" +
+	"sources) and @ its history (commits, files, diff). In Deployment > Runs, l opens the log of the service and o chooses its\n" +
 	"minimum level.\n\n" +
 	"The stack detail sets and deletes the secrets of the stack (the value is hidden) and restores an older backup.\n" +
 	"Its Webhooks section lists the hooks of the stack with their ids: h adds a hook through sudo qhost hook add and\n" +
 	"shows its secret address once in a dialog (it is kept nowhere), j removes the hook you choose after a question\n" +
 	"through sudo qhost hook remove. Its Grants section lists the grants of the stack with their state: z grants an\n" +
-	"action to a user and x withdraws the grant you choose, each after a question through sudo qhost grant add or\n" +
+	"action to a user and g withdraws the grant you choose, each after a question through sudo qhost grant add or\n" +
 	"remove (an action a grant covers needs no sudo). It says when the update trigger window leaves a hook without\n" +
 	"effect or the receiver is not set up.\n\n" +
 	"Deployment > Containers lists every container of the host by own stack, foreign project and single container with state\n" +
 	"and a detail, and reads again every 5 seconds while it is shown; the stack detail lists the containers of its\n" +
 	"stack. S, X and Z start, stop and restart the container on the cursor or in the detail after a question, also a\n" +
 	"foreign or single one, and a on a foreign project takes it over as a stack folder or moves it into a source that\n" +
-	"exists (see qhost help sources). o opens the output of the container on the cursor, or in the stack detail of\n" +
+	"exists (see qhost help sources). l opens the output of the container on the cursor, or in the stack detail of\n" +
 	"all containers of the stack; it follows once a second and takes a period with T and a search with /.\n\n" +
 	"U on every page updates qhost itself: it checks for a newer release, asks, and installs it through sudo qhost\n" +
 	"update (without sudo as root). The interface then reports the new version and offers to quit; it does not\n" +

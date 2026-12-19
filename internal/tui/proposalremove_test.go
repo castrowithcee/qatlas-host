@@ -133,7 +133,7 @@ func TestRemoveProposalCannotBeApprovedWhenWhatItNamesIsGone(t *testing.T) {
 			tc.gone(b)
 			m := proposalOpen(t, b, true, tc.row)
 			containsFlat(t, m, tc.shows)
-			send(m, "A")
+			send(m, "y")
 			noProposalChange(t, b)
 			if m.modal != nil {
 				t.Fatalf("a question opened:\n%s", m.render())
@@ -164,7 +164,7 @@ func TestRemoveApproveRunsTheCommandWithTheFingerprintShown(t *testing.T) {
 				if root {
 					m.euid = func() int { return 0 }
 				}
-				send(m, "A")
+				send(m, "y")
 				args := approveArgsOf(tc.id)
 				says(t, m, tc.question, "reads the proposal and what it acts on again")
 				showsCommand(t, m, args)

@@ -45,7 +45,7 @@ func TestPromoteApproveRunsTheCommandThroughSudoBoundToTheShownCommit(t *testing
 	b := stackKindBackend()
 	m, f := sudoProposalOpen(t, i18n.English, b, stackKindFirstRow, map[string]string{
 		"proposal approve": `{"proposal":"p-0020","stack":"demo","source":"mail-relay","run":"20261101T040000Z-00000003","result":"succeeded"}`})
-	send(m, "A")
+	send(m, "y")
 	args := approveArgsOf("p-0020")
 	says(t, m, "Approve proposal p-0020 and promote the versions of mail-relay to the stack demo?", promoteCommit, "APP_VERSION: 1.4.2 -> 1.5.0")
 	showsCommand(t, m, args)
@@ -65,7 +65,7 @@ func TestPromoteCannotBeApprovedWithNothingToSet(t *testing.T) {
 	b.promoteCheck = &control.PromoteCheckResult{Stack: "demo", Source: "mail-relay", SourceCommit: promoteCommit}
 	m := proposalOpen(t, b, true, stackKindFirstRow)
 	contains(t, m, "already has the versions of the source")
-	send(m, "A")
+	send(m, "y")
 	if len(b.proposalApproves) != 0 {
 		t.Fatal("an approval went through")
 	}
@@ -85,7 +85,7 @@ func TestDatadirApproveRunsTheCommandThroughSudo(t *testing.T) {
 	b := stackKindBackend()
 	m, f := sudoProposalOpen(t, i18n.English, b, stackKindFirstRow+1, map[string]string{
 		"proposal approve": `{"proposal":"p-0021","stack":"demo","owner":"999:999","mode":"0750","created":"logs, data/db","run":"20261101T040000Z-00000003"}`})
-	send(m, "A")
+	send(m, "y")
 	args := approveArgsOf("p-0021")
 	says(t, m, "Approve proposal p-0021 and create the missing data directories as 999:999 with mode 0750 and deploy the stack demo?")
 	showsCommand(t, m, args)
@@ -102,7 +102,7 @@ func TestDatadirCannotBeApprovedWithoutADirectoryOrAnOwner(t *testing.T) {
 	b.status.Engine.Stacks[0].Findings = nil
 	m := proposalOpen(t, b, true, stackKindFirstRow+1)
 	contains(t, m, "no missing data directory now")
-	send(m, "A")
+	send(m, "y")
 	if len(b.proposalApproves) != 0 {
 		t.Fatal("an approval went through")
 	}
@@ -111,7 +111,7 @@ func TestDatadirCannotBeApprovedWithoutADirectoryOrAnOwner(t *testing.T) {
 	b.status.Engine.Stacks[0].Findings[0].Dirs[0].Owner = "1000:1000"
 	m = proposalOpen(t, b, true, stackKindFirstRow+1)
 	contains(t, m, "proposes no single owner")
-	send(m, "A")
+	send(m, "y")
 	if len(b.proposalApproves) != 0 {
 		t.Fatal("an approval went through")
 	}
