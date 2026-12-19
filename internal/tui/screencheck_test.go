@@ -42,7 +42,17 @@ func screenCases() []screenCase {
 			cases = append(cases, screenCase{id: string(a.ID) + "/" + string(tab.ID), settings: a.ID == areaPlatform && tab.ID == "general"})
 		}
 	}
-	return append(cases, stateCases()...)
+	cases = append(cases, stateCases()...)
+	cases = append(cases, actionDialogCases()...)
+	cases = append(cases, changeDialogCases()...)
+	cases = append(cases, stackDialogCases()...)
+	cases = append(cases, systemDialogCases()...)
+	cases = append(cases, hostSettingDialogCases()...)
+	cases = append(cases, backupDialogCases()...)
+	cases = append(cases, controlDialogCases()...)
+	cases = append(cases, securityDialogCases()...)
+	cases = append(cases, setupDialogCases()...)
+	return cases
 }
 
 // openPlace leads the model to the area or the sub-tab the screen ID of a page names.
@@ -162,6 +172,25 @@ func (m *Model) shownHints() []kittui.Hint {
 	return append(m.footer(), m.helpHint())
 }
 
+// screenRunSetup replaces what the interface writes or draws at random for the whole run of the screens: the files it
+// saves, the folder of the profiles, the key of a new backup target and the archive the import reads.
+func screenRunSetup(t *testing.T) {
+	t.Helper()
+	saveDiagnoseTo(t, nil)
+	saveLog := saveLogFile
+	saveLogFile = func(name string, _ []byte) (string, error) { return "/home/demo/qhost/" + name, nil }
+	profiles := profilesDir
+	noProfiles := t.TempDir()
+	profilesDir = func() string { return noProfiles }
+	newKey := newBackupKey
+	newBackupKey = func() (string, error) { return placeholderBackupKey, nil }
+	screenArchive = testArchive(t, "etc/hosts", "srv/app/a")
+	screenEditor = fakeEditor(t, "demo-edit")
+	password := newFilePassword
+	newFilePassword = func() (string, error) { return fsFilePassword, nil }
+	t.Cleanup(func() { saveLogFile, profilesDir, newBackupKey, newFilePassword = saveLog, profiles, newKey, password })
+}
+
 // screensChecked says TestScreens ran in this process.
 var screensChecked bool
 
@@ -171,14 +200,7 @@ func TestScreens(t *testing.T) {
 		t.Skip("the screens were checked in this process already")
 	}
 	screensChecked = true
-	// The three places the interface writes files or reads folders of the host name are replaced for the whole run.
-	saveDiagnoseTo(t, nil)
-	saveLog := saveLogFile
-	saveLogFile = func(name string, _ []byte) (string, error) { return "/home/demo/qhost/" + name, nil }
-	profiles := profilesDir
-	noProfiles := t.TempDir()
-	profilesDir = func() string { return noProfiles }
-	t.Cleanup(func() { saveLogFile, profilesDir = saveLog, profiles })
+	screenRunSetup(t)
 	var screens []tuitest.Screen
 	for _, c := range screenCases() {
 		screens = append(screens, tuitest.Screen{ID: c.id, Open: c.openIn, Window: c.window, Settings: c.settings})
@@ -213,12 +235,30 @@ func TestEveryHelpScreenIsChecked(t *testing.T) {
 		}
 		listed[id] = true
 	}
+	checkNotScreens(t, table, checked, listed)
 	for _, id := range table {
 		if !checked[id] && !listed[id] {
-			t.Errorf("screen %q is neither in screenCases nor in uncheckedScreens: add a case that opens it", id)
+			t.Errorf("screen %q is in none of screenCases, uncheckedScreens and notScreens: add a case that opens it", id)
 		}
 	}
 	if !slices.IsSorted(uncheckedScreens) {
 		t.Error("uncheckedScreens is not sorted")
+	}
+}
+
+// checkNotScreens holds notScreens to the table of the help: each has a reason, is no checked screen and is no screen
+// of the table twice. The IDs join listed.
+func checkNotScreens(t *testing.T, table []string, checked, listed map[string]bool) {
+	t.Helper()
+	for id, reason := range notScreens {
+		switch {
+		case reason == "":
+			t.Errorf("notScreens lists %q without a reason", id)
+		case checked[id] || listed[id]:
+			t.Errorf("notScreens lists %q, which is checked or in uncheckedScreens too", id)
+		case !slices.Contains(table, id):
+			t.Errorf("notScreens lists %q, which is no screen of the help; remove it", id)
+		}
+		listed[id] = true
 	}
 }

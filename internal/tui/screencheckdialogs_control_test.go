@@ -1,0 +1,34 @@
+package tui
+
+import "testing"
+
+// controlOpen opens the Control area on the invented hosts h as a person without root and presses keys.
+func controlOpen(h func() *fakeHosts, keys ...string) func(*testing.T, *Model) {
+	return func(_ *testing.T, m *Model) {
+		personHost(m)
+		hosts := h()
+		m.hosts, m.ctl.on = hosts, true
+		send(m, "go:control")
+		send(m, keys...)
+	}
+}
+
+// controlDialogCases are the forms and questions of the Control area, over invented hosts that nothing is sent to.
+func controlDialogCases() []screenCase {
+	return []screenCase{
+		{id: "title:title.ctlgroup", window: true, open: controlOpen(demoGroupHosts, "end", "g")},
+		{id: "title:title.ctlgrouprename", window: true, open: controlOpen(demoGroupHosts, "home", "b")},
+		{id: "title:title.ctlroute", window: true, open: controlOpen(demoHosts, "end", "o")},
+		{id: "title:title.ctlrecipe", window: true, open: controlOpen(demoProposeHosts, "enter", "p")},
+		{id: "title:title.ctlservice", window: true, open: controlOpen(demoProposeHosts, "enter", "x")},
+		{id: "title:title.ctlupdates", window: true, open: controlOpen(demoProposeHosts, "enter", "u")},
+		{id: "title:title.ctlwithdraw", window: true, open: controlOpen(demoProposeHosts, "enter", "z")},
+		{id: "title:title.ctlshowkeys", window: true, open: controlOpen(keysHost, "enter", "s")},
+		{id: "title:title.ctlkeysshown", window: true, open: func(t *testing.T, m *Model) {
+			controlOpen(keysHost, "enter")(t, m)
+			m.root = (&fakeRoot{report: `[{"host":"web.example.org","target":"disk","key":"` + placeholderBackupKey +
+				`","kept_at":"2026-11-20T08:00:00Z","coupled":true,"host_key_fingerprint":"SHA256:demo"}]`}).hook()
+			send(m, "s", "y")
+		}},
+	}
+}
