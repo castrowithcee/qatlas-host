@@ -17,7 +17,8 @@ import (
 
 const backupExportLong = "export runs the action backup.export as root and writes a snapshot of a target, or one folder of it, as an archive file\n" +
 	"on this host. The suffix of the file chooses the format: .tar or .zip. restic writes both itself; borg writes tar and\n" +
-	"qhost turns its stream into zip (a hard link becomes a symbolic link, and zip keeps no owners). The file is new:\n" +
+	"qhost turns its stream into zip (a hard link becomes a symbolic link, and zip keeps no owners).\n" +
+	"Devices and pipes are left out. The file is new:\n" +
 	"it is created with the mode 0600 and the user that ran sudo as its owner, written under a hidden temporary name in the\n" +
 	"same folder and only when complete put under its name, so an interrupted run leaves no half file. An existing file is\n" +
 	"never overwritten and no link is followed. The folder must exist. --path names a folder: the tool writes a single file as it is, not as an archive, and the export is refused. The archive holds the files of the snapshot in plain, with the\n" +
@@ -36,8 +37,8 @@ const backupImportLong = "import runs the action backup.import-files as root and
 	"unpacks the selection into a private folder (0700, root) and refuses an entry outside it, a device, a pipe and more data than\n" +
 	"half the free space; setuid and setgid bits are dropped. Only when everything is there is each path copied over the old\n" +
 	"one, file by file with the owner and mode of a tar archive (a zip archive has no owners, so its files belong to root);\n" +
-	"files that are not in the archive stay. The sentence lists every path; without --confirm the command stops there with exit\n" +
-	"code 2 and changes nothing. The overwritten files are not kept and the change cannot be undone. An archive counts as from this server only when its /etc/machine-id is the one of this\n" +
+	"files that are not in the archive stay. Under SELinux they get the labels of their place.\n" +
+	"The sentence lists every path; without --confirm the command stops there with exit code 2 and changes nothing. The overwritten files are not kept and the change cannot be undone. An archive counts as from this server only when its /etc/machine-id is the one of this\n" +
 	"host; a different or missing one counts as another server's. Then an import to the old place leaves out the parts of /etc that\n" +
 	"belong to the old server, names each with its reason and refuses one named by itself; with --to <folder> they always come\n" +
 	"back. An agent cannot run it."

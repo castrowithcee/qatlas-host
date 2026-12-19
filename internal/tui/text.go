@@ -2,6 +2,7 @@ package tui
 
 import (
 	"maps"
+	"sync"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -211,7 +212,36 @@ const (
 	textStepSkipped   kittui.TextID = "done.skipped"
 )
 
-func catalog() i18n.Catalogs[kittui.TextID] {
+// catalog is the texts of the interface, built once: nothing changes them afterwards.
+var catalog = sync.OnceValue(buildCatalog)
+
+var (
+	translatorMu sync.Mutex
+	translators  = map[translatorKey]kittui.Translator{}
+)
+
+type translatorKey struct {
+	lang    i18n.Lang
+	charset kittui.CharsetMode
+}
+
+// translator is the translator of a language, built once for each character set: building one checks every text, and
+// the labels of the keys depend on the character set alone.
+func translator(lang i18n.Lang, charset kittui.CharsetMode, keys kittui.KeyLabels) (kittui.Translator, error) {
+	translatorMu.Lock()
+	defer translatorMu.Unlock()
+	id := translatorKey{lang, charset}
+	if t, ok := translators[id]; ok {
+		return t, nil
+	}
+	t, err := kittui.NewTranslator(lang, catalog(), keys)
+	if err == nil {
+		translators[id] = t
+	}
+	return t, err
+}
+
+func buildCatalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
 	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish(), notifyLookEnglish(), notifyReportEnglish(), releaseEnglish(), sudoForgetEnglish(), notifyFollowEnglish(), vaultEnglish(), hostAlertsEnglish(), tailscaleEnglish(), softwareEnglish(), recipeActEnglish(), collectionEnglish(), controlEnglish(), controlReadingsEnglish(), controlProposalsEnglish(), controlGroupsEnglish(), controlRouteEnglish(), routesEnglish(), failureResourcesEnglish()))
 	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman(), notifyLookGerman(), notifyReportGerman(), releaseGerman(), sudoForgetGerman(), notifyFollowGerman(), vaultGerman(), hostAlertsGerman(), tailscaleGerman(), softwareGerman(), recipeActGerman(), collectionGerman(), controlGerman(), controlReadingsGerman(), controlProposalsGerman(), controlGroupsGerman(), controlRouteGerman(), routesGerman(), failureResourcesGerman()))

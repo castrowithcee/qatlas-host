@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -115,8 +114,8 @@ func (s restoredStack) create(ctx context.Context, volumes []string) error {
 	return nil
 }
 
-// replaceStackData empties dest and copies the folder src into it with owner and mode. dest must not be or lead
-// through a link; a missing dest is created.
+// replaceStackData empties dest and copies the folder src into it with owner and mode, under the SELinux label dest has.
+// dest must not be or lead through a link; a missing dest is created.
 func replaceStackData(ctx context.Context, src, dest string) error {
 	if info, err := os.Lstat(src); err != nil || !info.IsDir() {
 		return fmt.Errorf("%s is not a folder of the snapshot", dest)
@@ -141,8 +140,12 @@ func replaceStackData(ctx context.Context, src, dest string) error {
 			return fmt.Errorf("empty %s: %w", dest, err)
 		}
 	}
-	if out, err := exec.CommandContext(ctx, "cp", "-a", "-T", "--", src, dest).CombinedOutput(); err != nil {
-		return fmt.Errorf("copy %s into %s: %v: %s", src, dest, err, strings.TrimSpace(string(out)))
+	label, err := restoreLabels.PlaceLabel(dest)
+	if err != nil {
+		return err
 	}
-	return nil
+	if err := runCopy(ctx, []string{"cp", "-a", "-T", "--", src, dest}); err != nil {
+		return err
+	}
+	return restoreLabels.SetTree(ctx, dest, label)
 }

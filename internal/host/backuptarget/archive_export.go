@@ -15,11 +15,10 @@ import (
 	"syscall"
 )
 
-// NativeArchive tells whether the tool of the target writes the format itself: restic writes tar and zip, borg only
-// tar. A zip archive of borg is made from its tar stream (TarToZip).
-func (t Target) NativeArchive(format string) bool {
-	return format == FormatTar || t.Program() == ToolRestic
-}
+// NativeArchive tells whether the output of the tool of the target is the archive as an import takes it. restic writes
+// tar and zip without devices and pipes. borg writes only tar and with them, such as the marks of deleted files in the
+// image layers of a container engine, so its stream goes through CopyTar or TarToZip.
+func (t Target) NativeArchive() bool { return t.Program() == ToolRestic }
 
 // WriteExport creates the file dest with the mode 0600 for the owner uid (negative keeps the caller), lets produce fill
 // it and only then puts it under its name, so that a failed or interrupted run leaves nothing under it. It never
@@ -75,23 +74,56 @@ func WriteExport(dest string, uid int, produce func(w io.Writer) error, check fu
 	return nil
 }
 
+// CopyTar writes the entries of a tar stream as a tar archive, without its devices and pipes.
+func CopyTar(w io.Writer, r io.Reader) error {
+	tw := tar.NewWriter(w)
+	err := eachEntry(r, func(tr io.Reader, h *tar.Header) error {
+		if err := tw.WriteHeader(h); err != nil {
+			return fmt.Errorf("write %q: %w", h.Name, err)
+		}
+		_, err := io.Copy(tw, tr)
+		return err
+	})
+	if err != nil {
+		return err
+	}
+	return tw.Close()
+}
+
 // TarToZip writes the entries of a tar stream as a zip archive: files, folders and symbolic links. A zip archive has
-// no owners, so they are lost; a hard link becomes a symbolic link to the file it joined, since zip has none. A
-// device, pipe or other special entry ends the run.
+// no owners, so they are lost; a hard link becomes a symbolic link to the file it joined, since zip has none. Devices
+// and pipes are left out; any other special entry ends the run.
 func TarToZip(w io.Writer, r io.Reader) error {
-	tr, zw := tar.NewReader(r), zip.NewWriter(w)
+	zw := zip.NewWriter(w)
+	if err := eachEntry(r, func(tr io.Reader, h *tar.Header) error { return zipEntry(zw, tr, h) }); err != nil {
+		return err
+	}
+	return zw.Close()
+}
+
+// eachEntry calls entry for each entry of the tar stream but devices, pipes and the hard links to them.
+func eachEntry(r io.Reader, entry func(tr io.Reader, h *tar.Header) error) error {
+	tr, left := tar.NewReader(r), map[string]bool{}
 	for {
 		h, err := tr.Next()
 		if errors.Is(err, io.EOF) {
-			return zw.Close()
+			return nil
 		}
 		if err != nil {
 			return fmt.Errorf("read the tar stream: %w", err)
 		}
-		if h.Typeflag == tar.TypeXGlobalHeader {
+		switch h.Typeflag {
+		case tar.TypeXGlobalHeader:
 			continue
+		case tar.TypeChar, tar.TypeBlock, tar.TypeFifo:
+			left[path.Clean(h.Name)] = true
+			continue
+		case tar.TypeLink:
+			if left[path.Clean(h.Linkname)] {
+				continue
+			}
 		}
-		if err := zipEntry(zw, tr, h); err != nil {
+		if err := entry(tr, h); err != nil {
 			return err
 		}
 	}

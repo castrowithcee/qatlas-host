@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"testing/fstest"
 	"time"
@@ -19,6 +20,8 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
 var update = flag.Bool("update", false, "rewrite the golden files")
@@ -49,25 +52,30 @@ func newTestModel(t *testing.T, lang i18n.Lang, b Backend, width, height int) *M
 	return newTestModelIn(t, lang, b, width, height, kittui.CharsetUnicode)
 }
 
-// newTestModelIn is newTestModel with the character set of the terminal.
-func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, charset kittui.CharsetMode) *Model {
-	t.Helper()
+// testConfig is the configuration of a test model on b: Unicode symbols unless charset says otherwise, no colour.
+func testConfig(lang i18n.Lang, b Backend, charset kittui.CharsetMode) config {
 	var host Folders
 	if fb, ok := b.(*fakeBackend); ok && fb.host != nil {
 		host = fb.host
 	}
-	m, err := newModel(config{ctx: context.Background(), backend: b, folders: host, lang: lang, theme: kittui.ThemeTerminal,
+	return config{ctx: context.Background(), backend: b, folders: host, lang: lang, theme: kittui.ThemeTerminal,
 		profile: kittui.ProfileNone, charset: charset, start: areaDeployment, loc: time.UTC, rel: releaseState{version: "v1.2.3"},
 		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaDeployment), Icons: uiprefs.IconsUnicode,
 			Language: uiprefs.LanguageEnglish, MouseEnabled: true},
 		// The System area reads the invented account files and has no way to run anything as root.
-		accounts: testAccounts(false), hostStorage: hostStorageOf(b)})
+		accounts: testAccounts(false), hostStorage: hostStorageOf(b)}
+}
+
+// newTestModelIn is newTestModel with the character set of the terminal.
+func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, charset kittui.CharsetMode) *Model {
+	t.Helper()
+	m, err := newModel(testConfig(lang, b, charset))
 	if err != nil {
 		t.Fatal(err)
 	}
 	// The System area reads the processes of an empty table, not those of the machine.
-	procDir = t.TempDir()
-	t.Cleanup(func() { procDir = "/proc" })
+	m.sys.proc = t.TempDir()
+	useDemoSystem(m)
 	m.Update(tea.WindowSizeMsg{Width: width, Height: height})
 	fixTimers(t, m)
 	load(t, m)
@@ -79,13 +87,27 @@ func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, 
 // testNow is the clock of a test model: 42 seconds into the active run of the demo backend.
 var testNow = time.Date(2026, 10, 30, 15, 0, 42, 0, time.UTC)
 
+// useDemoSystem lets the System area read the invented updates and services, not the package manager and systemd of
+// the machine, which take seconds.
+func useDemoSystem(m *Model) {
+	m.updatesSrc = func(context.Context) (pkgmgr.Overview, error) { return demoUpdates(), nil }
+	m.autoSrc = autoSource(demoAutoForeign(), nil)
+	m.sys.svc.reader = hostservices.Reader{Exec: (&fakeServices{}).exec}
+}
+
 // fixTimers makes the model record its timers and read the fixed clock testNow.
 func fixTimers(t *testing.T, m *Model) {
 	t.Helper()
 	timersOf[m] = &timers{}
 	// The map would keep every model of the run alive.
 	t.Cleanup(func() { delete(timersOf, m) })
-	m.after, m.pulse, m.edge.after = timersOf[m].start, timersOf[m].startPulse, timersOf[m].startEdge
+	useTimers(m, timersOf[m])
+}
+
+// useTimers makes m record its timers in r and read the fixed clock testNow. It touches no global state, so models
+// of tests that run at the same time can use it.
+func useTimers(m *Model, r *timers) {
+	m.after, m.pulse, m.edge.after = r.start, r.startPulse, r.startEdge
 	m.now = func() time.Time { return testNow }
 }
 
@@ -205,10 +227,18 @@ func pause(m *Model) {
 // send presses keys and runs every command they lead to.
 func send(m *Model, keys ...string) {
 	for _, k := range keys {
+		_, lazy := undrawn.Load(m)
+		inForm := m.set.form != nil && (len(k) == 1 || k == "backspace" || k == "down")
 		drain(m, pressKey(m, k))
-		m.render() // a key such as page down reads the size of the last drawing
+		if !lazy || !inForm {
+			m.render() // a key such as page down reads the size of the last drawing
+		}
 	}
 }
+
+// undrawn holds the models that send does not draw after typing in a form or moving down it: the screens of
+// TestScreens open thousands of times, and drawing each of these steps took half of the run.
+var undrawn sync.Map
 
 // testKeyNames are the keys of the tests that have no text.
 var testKeyNames = map[string]tea.KeyPressMsg{

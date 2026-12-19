@@ -18,8 +18,9 @@ const backupRestoreLong = "restore runs the action backup.restore-files as root 
 	"Each path is absolute and clean, without a wildcard. Without --to they return to their old place, with --to <folder> below\n" +
 	"that folder, each with its full path (/etc/hosts becomes <folder>/etc/hosts). Nothing is overwritten before the whole\n" +
 	"selection is extracted into a private folder and read again against the repository; then each path is copied over the\n" +
-	"old one with its owner and mode, file by file, and files that are not in the snapshot stay. The sentence lists every\n" +
-	"path; without --confirm the command stops there with exit code 2 and changes nothing. The overwritten files are not kept\n" +
+	"old one with its owner and mode, file by file, and files that are not in the snapshot stay. Under SELinux they\n" +
+	"get the labels of their place. The sentence lists every path; without --confirm the command stops there with exit\n" +
+	"code 2 and changes nothing. The overwritten files are not kept\n" +
 	"and the change cannot be undone. A snapshot counts as from this server only when its /etc/machine-id is the one of this\n" +
 	"host; a different or missing one counts as another server's, whatever the host name. Then a restore to the old place leaves\n" +
 	"out the parts of /etc that belong to the old server (disks, network, machine-id, cloud, boot, accounts, credentials, packages,\n" +

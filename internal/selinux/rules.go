@@ -55,7 +55,7 @@ const StackFolderDepth = 3
 // container_file_t. The rule gives the folder that type without a category, as the option z of a bind mount does;
 // a file that the option Z gave a private category keeps it, because restorecon leaves a customizable type alone.
 func StackFolderRule(dir string) Rule {
-	r := TreeRule(dir, "container_file_t", "containers use the folders they bind from it")
+	r := TreeRule(dir, containerType, "containers use the folders they bind from it")
 	r.Depth = StackFolderDepth
 	return r
 }

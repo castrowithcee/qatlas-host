@@ -32,6 +32,10 @@ func (m *Model) helpScreens() []string {
 	if m.modal != nil && m.modal.screen != "" {
 		ids = append(ids, m.modal.screen)
 	}
+	// An open list editor is a screen of its own over its form.
+	if m.formShown() && m.set.form.editor != nil {
+		ids = append(ids, titleScreen(m.set.form.editor.spec.title))
+	}
 	// The General form is the page of its tab, not a form of its own.
 	if m.formShown() && !m.set.form.tabPage() {
 		ids = append(ids, titleScreen(m.set.form.title))

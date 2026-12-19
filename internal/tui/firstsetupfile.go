@@ -134,12 +134,15 @@ func (m *Model) fsFilePasswordForm() tea.Cmd {
 	return m.openForm(f)
 }
 
+// newFilePassword makes the random password of the administrator of a setup file; tests replace it with a fixed one.
+var newFilePassword = firstsetup.RandomPassword
+
 func (m *Model) submitFsFilePassword(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	s := &m.sec.setup
 	password, random := v[fieldUserFirst].Text, false
 	if password == "" && v[fieldUserRepeat].Text == "" {
 		var err error
-		if password, err = firstsetup.RandomPassword(); err != nil {
+		if password, err = newFilePassword(); err != nil {
 			f.problem(err.Error(), m.text.Lookup(textFormFix))
 			return nil
 		}

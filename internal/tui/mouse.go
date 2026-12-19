@@ -99,7 +99,12 @@ func (m *Model) textPart(scroll func(steps int), width, height, y int) {
 // moved to their place on the screen.
 func (m *Model) partTargets(room kittui.Rect) (targets []kittui.Target, parts []mousePart) {
 	for _, p := range m.parts {
-		targets = append(targets, kittui.OffsetTargets(p.targets, room.X, room.Y+p.rect.Y)...)
+		// A part taller than the room, as a list under a long text, takes no click below it: the footer lies there.
+		for _, t := range kittui.OffsetTargets(p.targets, room.X, room.Y+p.rect.Y) {
+			if t.Rect.Y < room.Y+room.Height {
+				targets = append(targets, t)
+			}
+		}
 		p.rect.X += room.X
 		p.rect.Y += room.Y
 		parts = append(parts, p)
@@ -215,6 +220,11 @@ func (m *Model) modalMouse(res kittui.MouseResult) tea.Cmd {
 			md.wheel(res.WheelSteps)
 		}
 		return nil
+	}
+	if res.Action == actHelp {
+		if key, ok := m.keyOf(res.Action); ok {
+			return m.press(key)
+		}
 	}
 	if answer, _ := md.dialog.Click(res); answer != "" {
 		m.notice, m.result = "", ""

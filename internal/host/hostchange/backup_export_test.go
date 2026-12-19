@@ -76,7 +76,7 @@ func TestExportOfBorgAsZipMakesTheZipItself(t *testing.T) {
 		t.Errorf("%s", line)
 	}
 	tarPlan := exportPlan(t, "vault", "qhost-2030-01-01", filepath.Join(t.TempDir(), "out.tar"))
-	if !strings.Contains(tarPlan.Commands[0].Display(), exportNative) {
+	if !strings.Contains(tarPlan.Commands[0].Display(), exportTarToTar) {
 		t.Errorf("%s", tarPlan.Commands[0].Display())
 	}
 }
