@@ -64,6 +64,13 @@ func checkExportStack(name string) error {
 	return nil
 }
 
+func validExportFile(a control.StackExportArgs) bool {
+	if a.Handover {
+		return a.File == ""
+	}
+	return filepath.IsAbs(a.File) && filepath.Clean(a.File) == a.File
+}
+
 func (x *stackExport) handlePrepare(ctx context.Context, raw json.RawMessage) (any, error) {
 	var a control.StackExportArgs
 	if err := decodeArgs(raw, &a); err != nil {
@@ -72,7 +79,7 @@ func (x *stackExport) handlePrepare(ctx context.Context, raw json.RawMessage) (a
 	if err := checkExportStack(a.Stack); err != nil {
 		return nil, err
 	}
-	if !filepath.IsAbs(a.File) || filepath.Clean(a.File) != a.File {
+	if !validExportFile(a) {
 		return nil, control.NewError(control.CodeInvalid, "the file of the archive is not an absolute, clean path")
 	}
 	if x.engine == nil || x.stopper == nil || x.d.exec == nil || !filepath.IsAbs(x.dumps.store.Dir) {
@@ -145,8 +152,10 @@ func (x *stackExport) parts(ctx context.Context, a control.StackExportArgs, held
 	if res.Volumes, err = x.volumes(ctx, st); err != nil {
 		return res, st, err
 	}
-	if err := x.checkFile(a.File, res.Volumes); err != nil {
-		return res, st, err
+	if !a.Handover {
+		if err := x.checkFile(a.File, res.Volumes); err != nil {
+			return res, st, err
+		}
 	}
 	for _, img := range res.Check.Images {
 		// An image the engine does not have has no fingerprint.

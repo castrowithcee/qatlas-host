@@ -125,7 +125,11 @@ func sameArchive(p stackimport.Preview, r hostchange.StackImportRequest) error {
 }
 
 func importOptions(ctx context.Context, r hostchange.StackImportRequest, passphrase string) stackimport.Options {
-	return stackimport.Options{File: r.File, Passphrase: passphrase, Folder: r.Folder, Into: r.Into, Engine: importEngine(ctx, cmp.Or(r.Engine, control.EngineSystem))}
+	o := stackimport.Options{File: r.File, Passphrase: passphrase, Folder: r.Folder, Into: r.Into, Engine: importEngine(ctx, cmp.Or(r.Engine, control.EngineSystem))}
+	if r.Handover {
+		o.Passphrase, o.Identity = "", passphrase
+	}
+	return o
 }
 
 func (stackImporter) Ready(ctx context.Context) error { return deployReady(ctx) }

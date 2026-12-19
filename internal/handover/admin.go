@@ -83,7 +83,7 @@ func (m *Manager) Begin(ctx context.Context, a control.HandoverArgs) (control.Ha
 		return control.HandoverWork{}, err
 	}
 	to := working[r.State]
-	if to == "" {
+	if to == "" || a.Receipt != "" && to != control.HandoverImporting {
 		return control.HandoverWork{}, wrongState(r)
 	}
 	if st, err := m.Proposals.State(r.Proposal); err != nil || a.Proposal != r.Proposal || st != control.ProposalApproving {
@@ -101,7 +101,7 @@ func (m *Manager) Begin(ctx context.Context, a control.HandoverArgs) (control.Ha
 	if err != nil {
 		return control.HandoverWork{}, m.internal("begin the work", err)
 	}
-	r.Began = m.now()
+	r.Began, r.Receipt = m.now(), a.Receipt
 	if err := m.move(&r, to); err != nil {
 		return control.HandoverWork{}, err
 	}
@@ -230,13 +230,17 @@ func (m *Manager) stopped(ctx context.Context, r record, at time.Time) (time.Tim
 func (m *Manager) imported(r *record, a control.HandoverDoneArgs) error {
 	switch a.Outcome {
 	case control.HandoverOutcomeRetry:
+		r.Receipt = ""
 		return m.move(r, control.HandoverImportProposed)
 	case control.HandoverOutcomeFailed:
-		r.Note = proposals.Printable(a.Message)
+		r.Receipt, r.Note = "", proposals.Printable(a.Message)
 		return m.move(r, control.HandoverFailed)
 	}
+	if a.Receipt == "" {
+		a.Receipt = r.Receipt
+	}
 	if !control.ValidHandoverSum(a.Receipt) {
-		return control.NewError(control.CodeInvalid, "a finished import names the receipt of the archive")
+		return control.NewError(control.CodeInvalid, "a finished import names the receipt of the archive, and the service has none")
 	}
 	r.Receipt, r.Note = a.Receipt, ""
 	return m.move(r, control.HandoverImported)

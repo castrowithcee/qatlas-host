@@ -36,6 +36,10 @@ type approveOptions struct {
 	expires string
 	// keepData and restoreData are the data choice of a rollback proposal; the person makes it with the approval.
 	keepData, restoreData bool
+	// folder and into are where the import of a handover puts the stack, confirmStack and closePorts the confirmation and
+	// the ports of its removal.
+	folder, into, confirmStack string
+	closePorts                 []string
 }
 
 // asks says the person is asked at the terminal.

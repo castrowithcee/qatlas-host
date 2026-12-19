@@ -239,19 +239,28 @@ func (r *stackRemove) confirm(v stackRemoveView) ([]stackRemoveOpening, error) {
 	return ports, nil
 }
 
-// apply carries the plan out: first the deploy service, whose commit is what can still be refused without any
-// change, then the routes, webhooks and ports, which it may not touch, then the service once more for what had to wait
-// for them.
+// apply carries the plan out and prints the result.
 func (r *stackRemove) apply(v stackRemoveView, ports []stackRemoveOpening) error {
+	res, err := r.carryOut(v, ports)
+	if err != nil {
+		return err
+	}
+	return r.finish(res)
+}
+
+// carryOut carries the plan out: first the deploy service, whose commit is what can still be refused without any
+// change, then the routes, webhooks and ports, which it may not touch, then the service once more for what had to wait
+// for them. An error means that nothing was removed, unless the deploy service did not answer.
+func (r *stackRemove) carryOut(v stackRemoveView, ports []stackRemoveOpening) (control.StackRemoveResult, error) {
 	res := control.StackRemoveResult{Stack: r.stack, Complete: true}
 	if !v.Nothing {
 		if err := r.removeBy(v.Fingerprint, false, &res); err != nil {
-			return err
+			return res, err
 		}
 	}
 	if res.Halted {
 		res.Parts = append(res.Parts, v.hostParts(control.StackPartSkipped, "an earlier part failed")...)
-		return r.finish(res)
+		return res, nil
 	}
 	host := r.removeRoutes(v.Routes)
 	host = append(host, r.removeWebhooks(v.Webhooks)...)
@@ -259,7 +268,7 @@ func (r *stackRemove) apply(v stackRemoveView, ports []stackRemoveOpening) error
 	if err != nil {
 		res.Parts = append(append(res.Parts, host...), control.StackRemovePart{Part: control.StackPartPort, State: control.StackPartFailed,
 			Detail: "the rest of the plan cannot be read: " + err.Error()})
-		return r.finish(res)
+		return res, nil
 	}
 	host = append(host, r.closePorts(again, ports)...)
 	done := !slices.ContainsFunc(host, unfinished)
@@ -280,7 +289,7 @@ func (r *stackRemove) apply(v stackRemoveView, ports []stackRemoveOpening) error
 		}
 	}
 	res.Parts = append(res.Parts, host...)
-	return r.finish(res)
+	return res, nil
 }
 
 func (r *stackRemove) removeBy(fingerprint string, finish bool, res *control.StackRemoveResult) error {
@@ -318,14 +327,19 @@ func mergeParts(first, second []control.StackRemovePart) []control.StackRemovePa
 	return out
 }
 
-// finish prints the result and fails when a part is not done, so that nobody takes it for removed.
-func (r *stackRemove) finish(res control.StackRemoveResult) error {
+func (r *stackRemove) unfinishedParts(res control.StackRemoveResult) []string {
 	var open []string
 	for _, p := range res.Parts {
 		if unfinished(p) {
 			open = append(open, plainText(p.Part+" ("+p.Detail+")"))
 		}
 	}
+	return open
+}
+
+// finish prints the result and fails when a part is not done, so that nobody takes it for removed.
+func (r *stackRemove) finish(res control.StackRemoveResult) error {
+	open := r.unfinishedParts(res)
 	res.Complete = len(open) == 0
 	if err := r.report(res); err != nil {
 		return err

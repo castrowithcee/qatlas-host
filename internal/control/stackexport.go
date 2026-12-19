@@ -18,10 +18,12 @@ const StackExportFinishCommand = "stack.export.finish"
 const StackExportTimeout = BackupDumpsTimeout
 
 // StackExportArgs are the arguments of StackExportPrepareCommand. File is the archive the caller will write, an
-// absolute path without a link. CheckOnly runs every check and changes nothing; the answer then has no Dumps.
+// absolute path without a link. Handover says that the caller writes it into the folder of a handover of the service;
+// File is empty then. CheckOnly runs every check and changes nothing; the answer then has no Dumps.
 type StackExportArgs struct {
 	Stack       string `json:"stack"`
 	File        string `json:"file"`
+	Handover    bool   `json:"handover,omitempty"`
 	KeepRunning bool   `json:"keep_running,omitempty"`
 	CheckOnly   bool   `json:"check_only,omitempty"`
 }

@@ -53,6 +53,7 @@ Example:
 - Only a person at a terminal may approve: there is no --yes, and --agent and input that is no terminal are refused. Run it with sudo. A proposal of the host is applied with 'sudo qhost host apply --proposal <id>' instead.
 - --fingerprint approves without a question, bound to the proposal as you reviewed it with 'proposal show'. Without --confirm it shows the effect and stops with exit code 2, taking no approval.
 - --url replaces the proposed address, --expires sets the last day of a grant, --keep-data or --restore-data is the data choice a rollback needs, --engine picks the window of an engine.
+- The handover of a stack to another host: the export stops the stack and encrypts it for the key shown; the import shows the preview of 'stack import' and takes --folder or --into; the removal asks for the name of the stack like 'stack remove' and takes --close-port. Compare the fingerprint and the checksum with 'qhost stack handover list' on the other host.
 
 Example:
   sudo qhost proposal approve <id>`,

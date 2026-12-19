@@ -3,6 +3,7 @@ package handover
 import (
 	"context"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -433,6 +434,39 @@ func TestWorkThatBrokeOffIsEnded(t *testing.T) {
 	x.ok(err)
 	x.pass(workGrace)
 	x.wantBack(control.HandoverKept, 0)
+}
+
+func TestAnImportNobodyReportedKeepsItsReceiptForAnAdministrator(t *testing.T) {
+	x := delivered(t)
+	_, err := x.b.Import(context.Background(), office, x.id)
+	x.ok(err)
+	a := x.b.approve(x.id)
+	a.Receipt = x.receipt
+	_, err = x.b.Begin(context.Background(), a)
+	x.ok(err)
+	if h, err := x.b.Status(office, x.id); err != nil || h.Receipt != "" {
+		t.Errorf("the station has the receipt before the import ended: %+v, %v", h, err)
+	}
+	if l, err := x.b.List(""); err != nil || strings.Contains(fmt.Sprintf("%+v", l), x.receipt) || strings.Contains(x.b.log.String(), x.receipt) {
+		t.Errorf("the receipt is shown: %v", err)
+	}
+	x.pass(workGrace)
+	x.b.Sweep(context.Background())
+	x.b.wantState(x.id, control.HandoverNeedsAdmin)
+	_, err = x.b.Done(context.Background(), control.HandoverDoneArgs{ID: x.id, Stack: "shop", Outcome: control.HandoverOutcomeDone})
+	x.ok(err)
+	x.b.wantState(x.id, control.HandoverImported)
+	x.ok(x.remove())
+
+	// Without a receipt nobody can say that it runs, and a failure leaves none.
+	x = delivered(t)
+	x.begin()
+	_, err = x.b.Done(context.Background(), control.HandoverDoneArgs{ID: x.id, Stack: "shop", Outcome: control.HandoverOutcomeDone})
+	wantCode(t, err, control.CodeInvalid)
+	x.importDone(control.HandoverOutcomeFailed)
+	if r := x.b.wantState(x.id, control.HandoverFailed); r.Receipt != "" {
+		t.Error("a failed import keeps its receipt")
+	}
 }
 
 func TestAStackThatDoesNotStartIsTriedAgain(t *testing.T) {

@@ -186,7 +186,7 @@ func (m *Model) proposalAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case id == actReject:
 		return m.openForm(m.proposalRejectForm()), true
 	case !m.canApprove():
-		m.warn(m.text.Lookup(textPropCannotApprove))
+		m.warn(m.notHere(textPropCannotApprove))
 	default:
 		return m.approveProposal(), true
 	}

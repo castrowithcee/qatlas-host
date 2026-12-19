@@ -165,11 +165,14 @@ type HandoverInfo struct {
 	Note        string    `json:"note,omitempty"`
 }
 
-// HandoverArgs name a handover with its stack and, for HandoverBeginCommand, the proposal being approved.
+// HandoverArgs name a handover with its stack and, for HandoverBeginCommand, the proposal being approved. Receipt is the
+// one of the archive that an import begins with: the service keeps it, so that an administrator can still report an import
+// whose end nobody reported.
 type HandoverArgs struct {
 	ID       string `json:"id"`
 	Stack    string `json:"stack"`
 	Proposal string `json:"proposal,omitempty"`
+	Receipt  string `json:"receipt,omitempty"`
 }
 
 // HandoverWork answers HandoverBeginCommand. Dir is the private folder of the handover, File the archive in it, which the
@@ -201,7 +204,8 @@ const (
 )
 
 // HandoverDoneArgs are the arguments of HandoverDoneCommand. A finished export names Size and SHA256 of the encrypted
-// archive and the SHA-256 checksum of the receipt; a finished import the receipt from the manifest. Restarted says that a
+// archive and the SHA-256 checksum of the receipt; a finished import the receipt from the manifest, or none for the one it
+// began with. Restarted says that a
 // failed export left the stack as it was before; otherwise the service starts it when it ran. Message is the reason of a
 // failure for the administrators.
 type HandoverDoneArgs struct {

@@ -25,6 +25,8 @@ type removeFixture struct {
 	order   []string
 	fail    map[string]error
 	hook    string
+	// handlers are those of the deploy service.
+	handlers fakeHandlers
 }
 
 func shopPlan() control.StackRemovePlan {
@@ -67,6 +69,7 @@ func newRemoveFixture(t *testing.T) *removeFixture {
 		f.results = f.results[1:]
 		return r
 	}
+	f.handlers = handlers
 	startFakeService(t, handlers)
 	useHookHostRoot(t, 0)
 	acceptLocalRecords(t)

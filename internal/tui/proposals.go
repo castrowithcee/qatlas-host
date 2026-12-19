@@ -389,7 +389,7 @@ func (m *Model) proposalLines(width int) []string {
 		return m.kindProposalLines(lines, width)
 	}
 	if p.Kind != control.ProposalKindSourceAdd {
-		return append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textPropKindUnknown), width)...)
+		return append(lines, m.wrapped(detailIndent, kittui.StyleHint, m.notHere(textPropKindUnknown), width)...)
 	}
 	if v.contentBad {
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropContentBad), width)...)

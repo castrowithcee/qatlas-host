@@ -162,8 +162,34 @@ Example:
 See 'qhost help stack-move'.`,
 }
 
-// stackConfigShortHelp is the short form of the commands under 'stack secret' and 'stack settings'.
+// stackConfigShortHelp is the short form of the commands under 'stack handover', 'stack secret' and 'stack settings'.
 var stackConfigShortHelp = map[string]string{
+	"stack handover": `A control station of the role propose can lead the handover of a stack from one host to another. Each step on a host is a proposal that a person approves there.
+
+- The archive goes through the control station encrypted for a key of the target, so the station cannot read it.
+- See 'qhost help stack-move'.
+
+Example:
+  qhost stack handover list`,
+
+	"stack handover list": `list shows the handovers of stacks to (side source) or from (side target) this host, newest first.
+
+- The fingerprint of the key and the checksum of the archive must be the same on both hosts: compare them before you approve a proposal.
+- needs-admin waits for a person. On the source, start the stack with 'sudo qhost stack start' only when it does not run on the target; on the target see 'stack handover resolve'.
+- It shows no key or receipt. It needs no sudo for an administrator in the group qhost.
+
+Example:
+  qhost stack handover list`,
+
+	"stack handover resolve": `resolve says on the target how an import ended that nobody reported, for a handover in the state needs-admin.
+
+- --outcome imported: the stack runs rightly on this host. It is refused when the stack is not set up here or is stopped.
+- --outcome failed: nothing of the stack is left here, so the old host starts it again. It is refused as long as the stack is set up here.
+- Without --confirm it changes nothing (exit code 2). Run it with sudo. An agent cannot run it.
+
+Example:
+  sudo qhost stack handover resolve <id> --outcome imported --confirm`,
+
 	"stack secret": `The secrets of a stack live in its secrets.env, which exists on this host only and is never versioned.
 
 - A key should stand in secrets.env or in .env, not in both: secrets.env wins at deploy. Values are never shown or logged.

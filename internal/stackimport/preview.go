@@ -88,6 +88,8 @@ type Preview struct {
 	HostChecked bool `json:"host_checked"`
 	// Versioned are the files of the stack folder Git tracked on the old host.
 	Versioned []string `json:"-"`
+	// Receipt is the receipt of the archive of a handover, which is shown nowhere.
+	Receipt string `json:"-"`
 	// secretKeys are the secret-like keys with a value in .env.
 	secretKeys []string
 	// volumeDir is where the engine keeps its volumes.

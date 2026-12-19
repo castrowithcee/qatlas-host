@@ -59,7 +59,7 @@ var commandSteps = map[string]func(Command) error{stepStationRemove: runStationS
 	stepStackRestoreStart: runStackRestoreStep, stepStackRestoreCreate: runStackRestoreStep, stepStackRestoreFirst: runStackRestoreStep,
 	stepVPNTakeOver: runVPNTakeOverStep,
 	stepOwnersCheck: runOwnersStep, stepOwnersStage: runOwnersStep, stepOwnersData: runOwnersStep, stepOwnersClear: runOwnersStep,
-	stepBackupExport: runBackupExportStep, stepBackupUnpack: runBackupUnpackStep, stepBackupUnpackACLs: runBackupUnpackStep, stepRestoreCopy: runRestoreCopyStep, stepStackExport: runStackExportStep}
+	stepBackupExport: runBackupExportStep, stepBackupUnpack: runBackupUnpackStep, stepBackupUnpackACLs: runBackupUnpackStep, stepRestoreCopy: runRestoreCopyStep}
 
 func runBuiltin(c Command, lookup accountLookup) error {
 	switch {

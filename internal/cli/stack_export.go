@@ -19,6 +19,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/handover"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/stackarchive"
@@ -155,9 +156,12 @@ var prepareExport = func(ctx context.Context, r hostchange.StackExportRequest, c
 	if checkOnly {
 		limit = remoteCallLimit
 	}
+	if r.Recipient != "" {
+		r.File = ""
+	}
 	var res control.StackExportParts
 	err := stackCall(ctx, limit, control.StackExportPrepareCommand,
-		control.StackExportArgs{Stack: r.Stack, File: r.File, KeepRunning: r.KeepRunning, CheckOnly: checkOnly}, &res)
+		control.StackExportArgs{Stack: r.Stack, File: r.File, Handover: r.Recipient != "", KeepRunning: r.KeepRunning, CheckOnly: checkOnly}, &res)
 	return res, err
 }
 
@@ -218,6 +222,13 @@ func (e stackExporter) Prepare(ctx context.Context, r hostchange.StackExportRequ
 			_, err := stackarchive.Decrypt(io.Discard, r, passphrase)
 			return err
 		}}
+	if r.Recipient != "" {
+		out.Archive = func(flag int) (*os.File, error) { return handover.OpenArchive(filepath.Dir(r.File), flag) }
+		out.Write = func(ctx context.Context, w io.Writer, receipt string) error {
+			content.Manifest.Receipt = receipt
+			return stackarchive.WriteFor(ctx, w, r.Recipient, content)
+		}
+	}
 	for _, v := range res.Volumes {
 		if !v.Missing {
 			out.Volumes = append(out.Volumes, hostchange.StackVolume{Name: v.Name, Mountpoint: v.Mountpoint})

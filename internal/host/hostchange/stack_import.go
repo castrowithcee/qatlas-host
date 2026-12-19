@@ -15,7 +15,7 @@ import (
 const (
 	// ActionStackImport makes a stack of an archive of stack.export a source of its own on this host, or a folder of a
 	// source that exists: <file> <folder> <sha256 of the file> [enable-deploy | into=<source>]
-	// [engine=rootless:<user>]. Its secret input is StackImportInput. It runs what a file from elsewhere says, so it cannot
+	// [engine=rootless:<user>] [handover]; the last says the archive is that of a handover (stack_handover.go). Its secret input is StackImportInput. It runs what a file from elsewhere says, so it cannot
 	// be proposed.
 	ActionStackImport = "stack.import"
 
@@ -39,18 +39,24 @@ const (
 
 var (
 	stackImportSum     = regexp.MustCompile(`^[0-9a-f]{64}$`)
-	stackImportPreview = []byte(`{"passphrase":"preview-only-passphrase"}`)
+	stackImportPreview = []byte(`{"passphrase":"preview-only-passphrase","identity":"AGE-SECRET-KEY-1` + strings.Repeat("Q", 58) + `"}`)
 )
 
-// StackImportInput is the secret input of stack.import.
+// StackImportInput is the secret input of stack.import: the passphrase, or for the archive of a handover the private key
+// that opens it, in the text form of age.
 type StackImportInput struct {
-	Passphrase string `json:"passphrase"`
+	Passphrase string `json:"passphrase,omitempty"`
+	Identity   string `json:"identity,omitempty"`
 }
 
 // StackImportRequest is one import: the archive, the folder of the stack, and the checksum of the archive the person saw
 // the preview of. The folder becomes a source with the stack at its root, or lies in the source Into when that is set.
-// Engine is the rootless engine it goes into, empty for the system engine.
-type StackImportRequest struct{ File, Folder, SHA256, Into, Engine string }
+// Engine is the rootless engine it goes into, empty for the system engine. Handover says the archive is that of a handover;
+// its private key then takes the place of the passphrase everywhere.
+type StackImportRequest struct {
+	File, Folder, SHA256, Into, Engine string
+	Handover                           bool
+}
 
 // Source is the folder of the source that has the stack after the import.
 func (r StackImportRequest) Source() string { return cmp.Or(r.Into, r.Folder) }
@@ -164,13 +170,17 @@ func parseStackImport(args []string) (r StackImportRequest, enable bool, err err
 	if enable, err = r.extras(args[3:]); err != nil {
 		return r, false, err
 	}
-	if enable && r.Into+r.Engine != "" {
+	if enable && (r.Into+r.Engine != "" || r.Handover) {
 		return r, false, bad
 	}
 	if !stackImportSum.MatchString(r.SHA256) {
 		return r, false, Argf("%s is not a SHA-256 checksum; 'qhost stack import --plan' shows the one of the archive", r.SHA256)
 	}
-	if err := checkCleanPath(r.File); err != nil {
+	check := checkCleanPath
+	if r.Handover {
+		check = checkHandoverFile
+	}
+	if err := check(r.File); err != nil {
 		return r, false, err
 	}
 	if err := checkStackFolder(r.Folder); err != nil {
@@ -202,6 +212,8 @@ func (r *StackImportRequest) extras(args []string) (enable bool, err error) {
 			r.Engine = engine
 		case x == StackImportEnableDeploy && !enable:
 			enable = true
+		case x == StackImportHandover && !r.Handover:
+			r.Handover = true
 		default:
 			return false, Argf("%s does not take %q here", ActionStackImport, x)
 		}
@@ -214,9 +226,9 @@ func planStackImport(args []string, secret []byte) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
-	var in StackImportInput
-	if json.Unmarshal(secret, &in) != nil || in.Passphrase == "" {
-		return Plan{}, Argf(`the input is JSON {"passphrase": "..."} with the passphrase of the archive`)
+	opens, label, err := r.secret(secret)
+	if err != nil {
+		return Plan{}, err
 	}
 	setup := []Command{
 		{Argv: []string{qhostProgram, "deploy-service", "setup", "--confirm", "--yes"}},
@@ -229,18 +241,21 @@ func planStackImport(args []string, secret []byte) (Plan, error) {
 	if r.Engine != "" {
 		argv = append(argv, StackImportEngine+r.Engine)
 	}
-	step := Command{Argv: argv, Builtin: true, Secret: []byte(in.Passphrase), SecretLabel: stackImportPassphrase}
+	if r.Handover {
+		argv = append(argv, StackImportHandover)
+	}
+	step := Command{Argv: argv, Builtin: true, Secret: []byte(opens), SecretLabel: label}
 	preview := []Command{step}
 	if enable {
 		preview = append(setup, step)
 	}
 	needSetup := false
 	return Plan{
-		Sentence:  stackImportSentence(r, enable),
+		Sentence:  r.forHandover(stackImportSentence(r, enable)),
 		Commands:  preview,
 		Live:      true,
 		TakesBack: true,
-		Redact:    [][]byte{[]byte(in.Passphrase)},
+		Redact:    [][]byte{[]byte(opens)},
 
 		NotReversible: stackImportUndone(r),
 		Resolve: func(context.Context) ([]Command, error) {
@@ -250,10 +265,25 @@ func planStackImport(args []string, secret []byte) (Plan, error) {
 			return []Command{step}, nil
 		},
 		Capture: func(ctx context.Context) (_ json.RawMessage, err error) {
-			needSetup, err = captureStackImport(ctx, r, enable, in.Passphrase)
+			needSetup, err = captureStackImport(ctx, r, enable, opens)
 			return nil, err
 		},
 	}, nil
+}
+
+// secret reads what opens the archive from the input of the action, with the label that stands for it.
+func (r StackImportRequest) secret(input []byte) (opens, label string, err error) {
+	var in StackImportInput
+	err = json.Unmarshal(input, &in)
+	switch {
+	case r.Handover && (err != nil || !stackIdentity.MatchString(in.Identity)):
+		return "", "", Argf(`the input is JSON {"identity": "..."} with the private key of the handover`)
+	case r.Handover:
+		return in.Identity, stackImportKey, nil
+	case err != nil || in.Passphrase == "":
+		return "", "", Argf(`the input is JSON {"passphrase": "..."} with the passphrase of the archive`)
+	}
+	return in.Passphrase, stackImportPassphrase, nil
 }
 
 func stackImportUndone(r StackImportRequest) string {
@@ -272,6 +302,11 @@ func stackImportUndone(r StackImportRequest) string {
 // captureStackImport refuses an import that would fail, before anything is made, and tells whether the deploy service has
 // to be set up first.
 func captureStackImport(ctx context.Context, r StackImportRequest, enable bool, passphrase string) (needSetup bool, err error) {
+	if r.Handover {
+		if err := needsHandover(ctx); err != nil {
+			return false, err
+		}
+	}
 	if r.Engine != "" {
 		return false, captureRootlessImport(ctx, r, passphrase)
 	}
