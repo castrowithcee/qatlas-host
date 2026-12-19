@@ -58,6 +58,18 @@ func backupKeysCell(k control.HostBackupKeys) string {
 	return cell
 }
 
+// stacksCell is the stacks of a host in one cell: their number, a plus when more were left out, and how many are failing.
+func stacksCell(s control.HostStacks) string {
+	cell := fmt.Sprintf("%d", len(s.Stacks))
+	if s.More {
+		cell += "+"
+	}
+	if s.Unanswered {
+		cell += " (incomplete)"
+	}
+	return cell + fmt.Sprintf(", %d failing", s.Failing)
+}
+
 // fillReadings sets the cells of the readings the host gave.
 func fillReadings(row output.Row, h control.HostEntry) {
 	if h.Version.Available {
@@ -74,6 +86,9 @@ func fillReadings(row output.Row, h control.HostEntry) {
 	}
 	if h.BackupKeys.Available {
 		row["backup_keys"] = backupKeysCell(h.BackupKeys.Value)
+	}
+	if h.Stacks.Available {
+		row["stacks"] = stacksCell(h.Stacks.Value)
 	}
 	if h.Usage.Available {
 		u := h.Usage.Value

@@ -33,7 +33,7 @@ type fixture struct {
 func newFixture(t *testing.T, answer func(question string) string) fixture {
 	t.Helper()
 	signer, _ := pairclienttest.NewKey(t)
-	host := pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), MaxLines: 6, Answer: func(line string) []byte {
+	host := pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), MaxLines: 7, Answer: func(line string) []byte {
 		if strings.Contains(line, `"status"`) {
 			return []byte(answer("status"))
 		}
@@ -48,6 +48,9 @@ func newFixture(t *testing.T, answer func(question string) string) fixture {
 		}
 		if strings.Contains(line, `"station.backup-keys"`) {
 			return []byte(answer("keys"))
+		}
+		if strings.Contains(line, `"station.stacks"`) {
+			return []byte(answer("stacks"))
 		}
 		return []byte(answer("usage"))
 	}})
@@ -66,7 +69,7 @@ func byQuestion(status, usage string) func(string) string {
 			return backupOK
 		case "updates":
 			return updatesOK
-		case "keys":
+		case "keys", "stacks":
 			return refused
 		}
 		return usage
@@ -255,7 +258,7 @@ func TestAHostIsAskedAsTheAccountOfTheRoleOfItsPairing(t *testing.T) {
 		want          State
 	}{{"propose", "propose", StateReachable}, {"read", "read", StateReachable}, {"", "read", StateReachable},
 		{"read", "propose", StateUnreachable}, {"propose", "read", StateUnreachable}} {
-		host := pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), Role: c.host, MaxLines: 6, Answer: func(line string) []byte {
+		host := pairclienttest.Start(t, pairclienttest.Options{Invite: signer.PublicKey(), Role: c.host, MaxLines: 7, Answer: func(line string) []byte {
 			switch {
 			case strings.Contains(line, `"status"`):
 				return []byte(statusOK)

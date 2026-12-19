@@ -98,8 +98,8 @@ func changeOf(a control.ControlProposeArgs) (control.StationProposeArgs, error) 
 		}
 	}
 	switch {
-	case named != 1:
-		return out, control.NewError(control.CodeInvalid, "a proposal names exactly one change: the updates, a recipe or the restart of a service")
+	case named != 1 || a.Engine != "" || a.StackAction != "":
+		return out, control.NewError(control.CodeInvalid, "a proposal names exactly one change: the updates, a recipe, the restart of a service or an action on a stack")
 	case utf8.RuneCountInString(a.Reason) > control.ProposalMaxReasonChars:
 		return out, control.NewError(control.CodeInvalid, fmt.Sprintf("the reason may hold at most %d characters", control.ProposalMaxReasonChars))
 	case a.Recipe != "" && !recipeName.MatchString(a.Recipe):

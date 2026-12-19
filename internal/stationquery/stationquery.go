@@ -91,6 +91,9 @@ type Result struct {
 	OpenUpdates Reading[control.HostUpdatesResult]
 	// BackupKeys are encrypted to this station; nothing but their form is checked.
 	BackupKeys Reading[control.StationBackupKeysResult]
+	// Stacks are checked, by name and engine. A host of an earlier release does not know the question, and whatever is wrong
+	// with its answer leaves only this reading unavailable.
+	Stacks Reading[control.StationStacksResult]
 }
 
 // Name is how a host is called: its address, with the port when it is not 22, or without one its machine and person in
@@ -256,7 +259,9 @@ func converse(client *ssh.Client, res *Result) error {
 	if br.Buffered() > 0 {
 		return reasonError(ReasonInvalidAnswer)
 	}
-	askBackupKeys(in, br, res)
+	if askBackupKeys(in, br, res) {
+		askStacks(in, br, res)
+	}
 	return nil
 }
 

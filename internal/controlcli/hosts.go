@@ -48,6 +48,8 @@ func newHostsCommand(program *cobracli.Program, env Env) *cobra.Command {
 			"backup_keys is 'off' when the host was coupled without letting this host keep its backup keys, 'no target' when it has\n" +
 			"none, or how many keys this host keeps and, as open, the targets whose key it does not keep; for those run\n" +
 			"'sudo qhost backup target keep-keys' on that host. 'sudo qhost control backup-keys' shows the kept keys.\n" +
+			"stacks is the number of stacks the host has and how many of them are failing, or '" + notAvailable + "' for a host that does\n" +
+			"not answer the question, for instance an older version; 'qhost control stacks' lists them.\n" +
 			"The host service logs in to each host over SSH every 5 minutes, but only while the purpose area control is on\n" +
 			"('sudo qhost area on control'), and sends it the fixed read questions only. --refresh asks the hosts now and waits\n" +
 			"up to 30 seconds for the answers. key_swap is open for a host that does not hold the current key of this host yet after\n" +
@@ -142,10 +144,10 @@ func byGroup(hosts []control.HostEntry) []control.HostEntry {
 
 func hostsCollection(hosts []control.HostEntry) output.Collection {
 	hosts = byGroup(hosts)
-	out := output.Collection{Columns: []string{"name", "group", "state", "reason", "version", "cpu", "memory", "disk", "alerts", "last_backup", "open_updates", "backup_keys", "checked", "key_swap", "route", "relay"}}
+	out := output.Collection{Columns: []string{"name", "group", "state", "reason", "version", "cpu", "memory", "disk", "alerts", "last_backup", "open_updates", "backup_keys", "stacks", "checked", "key_swap", "route", "relay"}}
 	for _, h := range hosts {
 		row := output.Row{"name": h.Name, "group": h.Group, "state": h.State, "reason": "", "version": notAvailable, "cpu": notAvailable, "memory": notAvailable,
-			"disk": notAvailable, "alerts": notAvailable, "last_backup": notAvailable, "open_updates": notAvailable, "backup_keys": notAvailable, "checked": "never", "key_swap": "", "route": h.Route, "relay": relayCell(h.Relay)}
+			"disk": notAvailable, "alerts": notAvailable, "last_backup": notAvailable, "open_updates": notAvailable, "backup_keys": notAvailable, "stacks": notAvailable, "checked": "never", "key_swap": "", "route": h.Route, "relay": relayCell(h.Relay)}
 		if h.KeySwapOpen {
 			row["key_swap"] = "open"
 		}

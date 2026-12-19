@@ -145,16 +145,36 @@ func validStationVersion(v string) bool {
 	return stationTag.MatchString(v) && (ok || shortVersion.MatchString(v))
 }
 
+// ValidStationEngine reports whether engine is EngineSystem or "rootless:<user>" with a user of the form of one.
+func ValidStationEngine(engine string) bool {
+	user, ok := strings.CutPrefix(engine, RootlessEngine)
+	return engine == EngineSystem || (ok && engineUser.MatchString(user))
+}
+
 // Checked returns r as the answer of the deploy service of engine with nothing but values of the form they must have:
 // a stack without one is left out, and so is any other value. The answer of a rootless instance comes from its user,
 // who is not trusted.
 func (r StationStacksResult) Checked(engine string) StationStacksResult {
+	return r.checked(func(string) (string, bool) { return engine, true })
+}
+
+// CheckedHost is Checked for the answer of a host, which names the engine of each stack itself: a stack whose engine is
+// none of ValidStationEngine is left out, and a name that an engine has twice is kept once.
+func (r StationStacksResult) CheckedHost() StationStacksResult {
+	return r.checked(func(engine string) (string, bool) { return engine, ValidStationEngine(engine) })
+}
+
+// checked is Checked with the engine of each stack from engineOf, which says whether the stack has a valid one.
+func (r StationStacksResult) checked(engineOf func(string) (string, bool)) StationStacksResult {
 	out := StationStacksResult{Stacks: []StationStack{}, Unanswered: r.Unanswered, More: r.More}
+	seen := map[[2]string]bool{}
 	for _, s := range r.Stacks {
-		if !stationStackName.MatchString(s.Name) || !slices.Contains(stationStackStates, s.State) {
+		engine, ok := engineOf(s.Engine)
+		if !ok || !stationStackName.MatchString(s.Name) || !slices.Contains(stationStackStates, s.State) || seen[[2]string{engine, s.Name}] {
 			continue
 		}
-		st := StationStack{Name: s.Name, Engine: engine, State: s.State, LastRun: s.LastRun}
+		seen[[2]string{engine, s.Name}] = true
+		st := StationStack{Name: s.Name, Engine: engine, State: s.State, LastRun: plausibleStationTime(s.LastRun)}
 		if stationResult.MatchString(s.LastResult) {
 			st.LastResult = s.LastResult
 		}
@@ -170,6 +190,26 @@ func (r StationStacksResult) Checked(engine string) StationStacksResult {
 		out.Stacks = append(out.Stacks, st)
 	}
 	return out.bounded()
+}
+
+// plausibleStationTime returns t in UTC, or nil when it is none or lies out of a plausible range.
+func plausibleStationTime(t *time.Time) *time.Time {
+	if t == nil || t.Year() < 2000 || t.After(time.Now().Add(24*time.Hour)) {
+		return nil
+	}
+	utc := t.UTC()
+	return &utc
+}
+
+// Failing is the number of stacks in the state StationStackFailing.
+func (r StationStacksResult) Failing() int {
+	n := 0
+	for _, s := range r.Stacks {
+		if s.State == StationStackFailing {
+			n++
+		}
+	}
+	return n
 }
 
 // Join adds the stacks of other to r.

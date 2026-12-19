@@ -2,7 +2,7 @@ package controlcli
 
 // ShortHelp is the short form of the commands of a control station, keyed by their path in 'qhost'.
 var ShortHelp = map[string]string{
-	"control hosts": `hosts shows each host this host is coupled to: its state (reachable, unreachable with the reason, or not checked yet), version, CPU, memory and disk of / in percent, and the time of the latest query. Alerts lists the processes the host ended for lack of memory in the last 24 hours with time, program and service, or none, and shows not available for a host that does not answer the question. Last backup shows off, none yet, or the time of the last run with ok, failed or incomplete (and too old when it is overdue). Open updates shows the number, how many are security updates and whether a restart is needed, or unsupported. Both show not available for a host that does not answer the question. Backup keys shows how many keys of its backup targets are kept here and which are open (run sudo qhost backup target keep-keys there), or off.
+	"control hosts": `hosts shows each host this host is coupled to: its state (reachable, unreachable with the reason, or not checked yet), version, CPU, memory and disk of / in percent, and the time of the latest query. Alerts lists the processes the host ended for lack of memory in the last 24 hours with time, program and service, or none, and shows not available for a host that does not answer the question. Last backup shows off, none yet, or the time of the last run with ok, failed or incomplete (and too old when it is overdue). Open updates shows the number, how many are security updates and whether a restart is needed, or unsupported. Both and stacks show not available for a host that does not answer. Backup keys shows how many keys of its backup targets are kept here and which are open, or off. Stacks shows how many exist and fail.
 
 - While the purpose area control is on, the host service logs in to each host over SSH every 5 minutes and sends the fixed read questions only. With the area off it asks nobody.
 - --refresh asks the hosts now and waits up to 30 seconds.
@@ -14,6 +14,16 @@ var ShortHelp = map[string]string{
 Examples:
   qhost control hosts --refresh --output json
   qhost control hosts --group Family`,
+
+	"control stacks": `stacks lists the stacks of a host this host is coupled to, as the latest query showed them: name, engine (system or rootless:<user>), state, the versions of the image variables, the update within the update rule that the last check found, and the result and time of the last run.
+
+- State is running, pending, failing, blocked, stopped, paused, busy, removed or not-deployed. No path, address, log or error text is shown.
+- A host that does not answer the question, as one of an earlier release, shows not available and stays reachable.
+- A deploy service of a user who is no administrator of that host answers only after an administrator there allows it.
+- --host is the name qhost control hosts shows. --refresh asks the host now.
+
+Example:
+  qhost control stacks --host 198.51.100.7 --output json`,
 
 	"control backup-keys": `backup-keys shows in plain text the keys of the backup targets that this host keeps of its coupled hosts, so that the backups can still be read when such a host is lost. Hosts that are no longer coupled and targets that are gone there are shown as well.
 
@@ -101,7 +111,7 @@ Examples:
 Example:
   sudo qhost control rekey --confirm`,
 
-	"control propose": `propose sends a proposal from this host, as a control station, to a host it is coupled to: updates installs all available updates, recipe installs a software recipe, restart-service restarts one service. Restarting the host itself cannot be proposed.
+	"control propose": `propose sends a proposal from this host, as a control station, to a host it is coupled to: updates installs all available updates, recipe installs a software recipe, restart-service restarts one service, and restart-stack, update-stack and deploy-stack act on one stack. Restarting the host itself cannot be proposed.
 
 - Nothing changes on that host until an administrator there applies the proposal.
 - If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
@@ -141,15 +151,53 @@ Example:
 Example:
   qhost control propose restart-service nginx.service --host 198.51.100.7`,
 
-	"control proposals": `proposals lists the proposals this host sent to a coupled host, the newest first, with their state: open, approving, applied, failed, rejected with the reason in message, withdrawn, expired, or unknown for a state this version does not know. Why a change failed is shown on that host only.
+	"control propose restart-stack": `restart-stack <stack> proposes on a coupled host to do this when the proposal is applied: it restarts the containers of one stack.
 
+- Nothing changes on that host until an administrator there applies the proposal; it then runs only if the stack is still as proposed.
+- --engine is system or rootless:<user>. Without it the system engine is meant when it has the stack or no engine has it; if the stack lies in other engines, the command stops and names them.
+- If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
+- A host of an earlier release takes no such proposal; the command says so, and nothing was sent.
+- --reason says why, in at most 500 characters.
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
+
+Example:
+  qhost control propose restart-stack web --host 198.51.100.7 --engine system`,
+
+	"control propose update-stack": `update-stack <stack> proposes on a coupled host to do this when the proposal is applied: it updates one stack to the version its update rule allows and the last check found; qhost control stacks shows it as update. That host refuses the proposal when no update is offered and says so.
+
+- Nothing changes on that host until an administrator there applies the proposal; it then runs only if the stack is still as proposed.
+- --engine is system or rootless:<user>. Without it the system engine is meant when it has the stack or no engine has it; if the stack lies in other engines, the command stops and names them.
+- If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
+- A host of an earlier release takes no such proposal; the command says so, and nothing was sent.
+- --reason says why, in at most 500 characters.
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
+
+Example:
+  qhost control propose update-stack web --host 198.51.100.7 --engine system`,
+
+	"control propose deploy-stack": `deploy-stack <stack> proposes on a coupled host to do this when the proposal is applied: it deploys one stack from its source as it is.
+
+- Nothing changes on that host until an administrator there applies the proposal; it then runs only if the stack is still as proposed.
+- --engine is system or rootless:<user>. Without it the system engine is meant when it has the stack or no engine has it; if the stack lies in other engines, the command stops and names them.
+- If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
+- A host of an earlier release takes no such proposal; the command says so, and nothing was sent.
+- --reason says why, in at most 500 characters.
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
+
+Example:
+  qhost control propose deploy-stack web --host 198.51.100.7 --engine system`,
+
+	"control proposals": `proposals lists the proposals this host sent to a coupled host, for the host and for its stacks together, the newest first, with their state: open, approving, applied, failed, rejected with the reason in message, withdrawn, expired, or unknown for a state this version does not know. Why a change failed is shown on that host only.
+
+- For a proposal for a stack, action is stack.restart, stack.update or stack.deploy and engine and stack name the stack.
+- A host of an earlier release has no proposals for stacks: the list says they are not available and stays complete for the host.
 - --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
 - The list always comes from that host; nothing of it is kept here.
 
 Example:
   qhost control proposals --host 198.51.100.7 --output json`,
 
-	"control withdraw": `withdraw closes an open proposal this host sent to a coupled host; qhost control proposals shows the ids. A proposal that is decided already stays as it is.
+	"control withdraw": `withdraw closes an open proposal this host sent to a coupled host; qhost control proposals shows the ids. An id that starts with h- goes to the host, one that starts with p- to the deploy service of the engine the list names; one the list does not show is refused. A proposal that is decided already stays as it is.
 
 - --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
 - If no clear answer comes back, look with qhost control proposals.

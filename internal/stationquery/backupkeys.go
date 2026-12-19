@@ -9,18 +9,19 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/keyescrow"
 )
 
-// askBackupKeys asks for the backup keys encrypted to this station, as the last question of the session: whatever is
-// wrong with the answer then leaves this reading unavailable and nothing else. Whether a key can be read is left to
-// the caller, which has the key of this station for it.
-func askBackupKeys(in io.Writer, br *bufio.Reader, res *Result) {
+// askBackupKeys asks for the backup keys encrypted to this station, after the fixed questions: whatever is wrong with the
+// answer leaves this reading unavailable and nothing else. Whether a key can be read is left to the caller, which has the
+// key of this station for it. It reports whether the answer was a line of its own, so that the next question can be asked.
+func askBackupKeys(in io.Writer, br *bufio.Reader, res *Result) bool {
 	raw, err := roundTrip(in, br, control.StationBackupKeysCommand)
 	if err != nil || raw == nil {
-		return
+		return err == nil
 	}
 	var k control.StationBackupKeysResult
 	if json.Unmarshal(raw, &k) == nil && br.Buffered() == 0 && plausibleBackupKeys(k) {
 		res.BackupKeys = Reading[control.StationBackupKeysResult]{Available: true, Value: k}
 	}
+	return true
 }
 
 // plausibleBackupKeys reports whether k is within bounds and names each target once and in the form of a target.

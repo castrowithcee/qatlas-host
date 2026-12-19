@@ -71,6 +71,19 @@ type HostEntry struct {
 
 	// BackupKeys is what this station keeps, never a key.
 	BackupKeys HostReading[HostBackupKeys] `json:"backup_keys"`
+
+	// Stacks is what the deploy services of the host answered, unavailable for a host of an earlier release.
+	Stacks HostReading[HostStacks] `json:"stacks"`
+}
+
+// HostStacks are the stacks of a host as its latest answer gave them, checked, by name and engine. Failing is the number
+// of those in the state StationStackFailing, so that every view counts alike; Unanswered and More are those of
+// StationStacksResult.
+type HostStacks struct {
+	Stacks     []StationStack `json:"stacks"`
+	Failing    int            `json:"failing"`
+	Unanswered bool           `json:"unanswered,omitempty"`
+	More       bool           `json:"more,omitempty"`
 }
 
 // HostReading is one piece of information of a host; Available is false when the host does not give it.

@@ -3,6 +3,8 @@ package controlcli
 import (
 	"errors"
 	"fmt"
+	"slices"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -31,10 +33,11 @@ const proposeHelp = " Nothing changes on that host until an administrator there 
 func newProposeCommand(program *cobracli.Program, env Env) *cobra.Command {
 	group := &cobra.Command{
 		Use:   "propose",
-		Short: "Propose a change to a host this host is coupled to: its updates, a recipe or the restart of a service",
-		Long: "propose sends a proposal from this host, as a control station, to a host it is coupled to. There are three: updates\n" +
-			"installs all available updates, recipe installs a software recipe, restart-service restarts one service. Restarting the\n" +
-			"host itself cannot be proposed." + proposeHelp,
+		Short: "Propose a change to a host this host is coupled to: its updates, a recipe, a service or a stack",
+		Long: "propose sends a proposal from this host, as a control station, to a host it is coupled to. There are six: updates\n" +
+			"installs all available updates, recipe installs a software recipe, restart-service restarts one service, and restart-stack,\n" +
+			"update-stack and deploy-stack restart, update within its update rule or deploy one stack. Restarting the host itself cannot be\n" +
+			"proposed." + proposeHelp,
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(
@@ -58,8 +61,45 @@ func newProposeCommand(program *cobracli.Program, env Env) *cobra.Command {
 			Short: "Propose to restart a service on a coupled host",
 			Long: "restart-service proposes to restart one service on a coupled host, named by its full unit name such as nginx.service.\n" +
 				"The service stops and starts again when the proposal is applied. It does not restart the host." + proposeHelp},
-			func(a *control.ControlProposeArgs, args []string) error { a.RestartService = args[0]; return nil }))
+			func(a *control.ControlProposeArgs, args []string) error { a.RestartService = args[0]; return nil }),
+		proposeStackCommand(program, env, "restart-stack", control.StackActionRestart, "restarts the containers of the stack"),
+		proposeStackCommand(program, env, "update-stack", control.StackActionUpdate,
+			"updates the stack to the version its update rule allows and that the last check found ('qhost control stacks' shows it as update); "+
+				"that host refuses it when none is offered, and says so"),
+		proposeStackCommand(program, env, "deploy-stack", control.StackActionDeploy, "deploys the stack from its source as it is"))
 	return group
+}
+
+// proposeStackCommand is the command that proposes action for one stack of a coupled host.
+func proposeStackCommand(program *cobracli.Program, env Env, name string, action, does string) *cobra.Command {
+	var a control.ControlProposeArgs
+	var engine string
+	c := &cobra.Command{Use: name + " <stack>", Args: cobra.ExactArgs(1),
+		Short: "Propose to " + strings.Replace(name, "-stack", "", 1) + " a stack on a coupled host",
+		Long: name + " proposes that the deploy service of a coupled host, when the proposal is applied, " + does + ". The stack is named as 'qhost control stacks'\n" +
+			"shows it. Without --engine the system engine is meant when it has the stack or no engine has it; when the stack lies in\n" +
+			"another engine, or in several, the command stops and names them." + proposeHelp}
+	c.RunE = func(c *cobra.Command, args []string) error {
+		a.Stack, a.StackAction = args[0], action
+		b, err := env.openCoupled(c, name, a.Host, nil)
+		if err != nil {
+			return err
+		}
+		defer b.Close()
+		if a.Engine, err = stackEngine(c.Context(), b, a.Host, a.Stack, engine); err != nil {
+			return err
+		}
+		var res control.StationStackProposal
+		if err := coupledCall(c, b, a.Host, control.ControlProposeCommand, a, &res); err != nil {
+			return err
+		}
+		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Proposed to %s. Nothing changes there until an administrator of that host applies it.\n", a.Host)
+		return output.Encode(c.OutOrStdout(), program.Format(), stackProposalObject(program.Format(), a.Host, res))
+	}
+	addCoupledHostFlag(c, &a.Host)
+	c.Flags().StringVar(&engine, "engine", "", engineUsage)
+	c.Flags().StringVar(&a.Reason, "reason", "", "why the change is proposed, at most 500 characters (optional)")
+	return c
 }
 
 // proposeCommand completes c, whose change set fills in from the arguments of the command line.
@@ -88,7 +128,9 @@ func newProposalsCommand(program *cobracli.Program, env Env) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "proposals",
 		Short: "List the proposals of this host on a host it is coupled to, with their state",
-		Long: "proposals asks a coupled host for the proposals this host sent it and lists them, the newest first. state is open until an\n" +
+		Long: "proposals asks a coupled host for the proposals this host sent it, for the host and for its stacks, and lists them together, the newest\n" +
+			"first; for a proposal for a stack, action is stack.restart, stack.update or stack.deploy and engine and stack name the stack.\n" +
+			"state is open until an\n" +
 			"administrator there decides, then rejected (message is the reason given), approving, applied or failed; withdrawn and\n" +
 			"expired are proposals nobody decides any more, and unknown is a state this version does not know. Why a change failed is\n" +
 			"shown on that host only." + coupledHelp,
@@ -99,14 +141,20 @@ func newProposalsCommand(program *cobracli.Program, env Env) *cobra.Command {
 				return err
 			}
 			defer b.Close()
-			var res control.StationProposalsResult
+			var res control.ControlProposalsResult
 			if err := coupledCall(c, b, host, control.ControlProposalsCommand, control.ControlProposalsArgs{Host: host}, &res); err != nil {
 				return err
 			}
-			if res.More {
-				_, _ = fmt.Fprintln(c.ErrOrStderr(), "Older proposals are left out.")
+			w := c.ErrOrStderr()
+			if res.More || res.StackMore {
+				_, _ = fmt.Fprintln(w, "Older proposals are left out.")
 			}
-			return output.Encode(c.OutOrStdout(), program.Format(), coupledProposals(program.Format(), res.Proposals))
+			if res.StacksUnavailable {
+				_, _ = fmt.Fprintln(w, "The proposals for stacks are "+notAvailable+": that host did not answer the question, as a host of an earlier release; the others are complete.")
+			} else if res.StackUnanswered {
+				_, _ = fmt.Fprintln(w, "A deploy service did not answer in time, so proposals for its stacks may be missing.")
+			}
+			return output.Encode(c.OutOrStdout(), program.Format(), coupledProposals(program.Format(), res.Merged()))
 		},
 	}
 	addCoupledHostFlag(c, &host)
@@ -118,8 +166,9 @@ func newWithdrawCommand(program *cobracli.Program, env Env) *cobra.Command {
 	c := &cobra.Command{
 		Use:   "withdraw <id>",
 		Short: "Withdraw an open proposal of this host on a host it is coupled to",
-		Long: "withdraw closes an open proposal this host sent to a coupled host; 'qhost control proposals' shows the ids. A proposal that\n" +
-			"is decided already stays as it is." + coupledHelp,
+		Long: "withdraw closes an open proposal this host sent to a coupled host; 'qhost control proposals' shows the ids. An id that\n" +
+			"starts with h- is a proposal to the host, one that starts with p- a proposal for a stack, which goes to the deploy service of\n" +
+			"its engine; the list names the engine. A proposal that is decided already stays as it is." + coupledHelp,
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			b, err := env.openCoupled(c, "withdraw", host, nil)
@@ -127,6 +176,9 @@ func newWithdrawCommand(program *cobracli.Program, env Env) *cobra.Command {
 				return err
 			}
 			defer b.Close()
+			if strings.HasPrefix(args[0], control.DeployProposalIDPrefix) {
+				return withdrawStack(c, program, b, host, args[0])
+			}
 			var res control.StationProposal
 			if err := coupledCall(c, b, host, control.ControlWithdrawCommand, control.ControlWithdrawArgs{Host: host, ID: args[0]}, &res); err != nil {
 				return err
@@ -136,6 +188,24 @@ func newWithdrawCommand(program *cobracli.Program, env Env) *cobra.Command {
 	}
 	addCoupledHostFlag(c, &host)
 	return c
+}
+
+// withdrawStack withdraws the proposal for a stack id: the list of the coupled host names its engine.
+func withdrawStack(c *cobra.Command, program *cobracli.Program, b Backend, host, id string) error {
+	var list control.ControlProposalsResult
+	if err := coupledCall(c, b, host, control.ControlProposalsCommand, control.ControlProposalsArgs{Host: host}, &list); err != nil {
+		return err
+	}
+	i := slices.IndexFunc(list.StackProposals, func(p control.StationStackProposal) bool { return p.ID == id })
+	if i < 0 {
+		return clitext.UsageFailure("no proposal for a stack of this host has the id "+clitext.Plain(id),
+			"List them with 'qhost control proposals --host "+clitext.Plain(host)+"'; a proposal that is gone there cannot be withdrawn.")
+	}
+	var res control.StationStackProposal
+	if err := coupledCall(c, b, host, control.ControlWithdrawCommand, control.ControlWithdrawArgs{Host: host, ID: id, Engine: list.StackProposals[i].Engine}, &res); err != nil {
+		return err
+	}
+	return output.Encode(c.OutOrStdout(), program.Format(), stackProposalObject(program.Format(), host, res))
 }
 
 func addCoupledHostFlag(c *cobra.Command, host *string) {
@@ -222,17 +292,21 @@ func coupledFailure(b Backend, err error, host string) error {
 
 var coupledColumns = []string{"id", "state", "action", "args", "reason", "submitted", "expires", "decided", "message"}
 
-func coupledRow(format output.Format, p control.StationProposal, reason string) output.Row {
+// listColumns are those of the list, which has proposals for stacks as well.
+var listColumns = []string{"id", "state", "action", "args", "engine", "stack", "reason", "submitted", "expires", "decided", "message"}
+
+func coupledRow(format output.Format, p control.CoupledProposal, reason string) output.Row {
 	args := make([]string, len(p.Args))
 	for i, a := range p.Args {
 		args[i] = clitext.Text(format, a)
 	}
 	return output.Row{"id": clitext.Text(format, p.ID), "state": clitext.Text(format, p.State), "action": clitext.Text(format, p.Action), "args": clitext.ListValue(format, args, " "),
+		"engine": clitext.Text(format, p.Engine), "stack": clitext.Text(format, p.Stack),
 		"reason": reason, "submitted": clitext.Time(p.Submitted), "expires": clitext.Time(p.Expires), "decided": clitext.Time(p.Decided), "message": clitext.Text(format, p.Message)}
 }
 
-func coupledProposals(format output.Format, list []control.StationProposal) output.Collection {
-	out := output.Collection{Columns: coupledColumns}
+func coupledProposals(format output.Format, list []control.CoupledProposal) output.Collection {
+	out := output.Collection{Columns: listColumns}
 	for _, p := range list {
 		out.Rows = append(out.Rows, coupledRow(format, p, clitext.ReasonCell(format, p.Reason)))
 	}
@@ -240,9 +314,20 @@ func coupledProposals(format output.Format, list []control.StationProposal) outp
 }
 
 func coupledProposalObject(format output.Format, host string, p control.StationProposal) output.Object {
+	merged := control.ControlProposalsResult{StationProposalsResult: control.StationProposalsResult{Proposals: []control.StationProposal{p}}}.Merged()
+	return proposalObject(format, host, merged[0], coupledColumns)
+}
+
+// stackProposalObject is a proposal for a stack, with the engine and the stack.
+func stackProposalObject(format output.Format, host string, p control.StationStackProposal) output.Object {
+	merged := control.ControlProposalsResult{StackProposals: []control.StationStackProposal{p}}.Merged()
+	return proposalObject(format, host, merged[0], listColumns)
+}
+
+func proposalObject(format output.Format, host string, p control.CoupledProposal, columns []string) output.Object {
 	row := coupledRow(format, p, clitext.Text(format, p.Reason))
 	fields := []output.Field{{Name: "host", Value: clitext.Text(format, host)}}
-	for _, name := range coupledColumns {
+	for _, name := range columns {
 		fields = append(fields, output.Field{Name: name, Value: row[name]})
 	}
 	return output.Object{Fields: fields}

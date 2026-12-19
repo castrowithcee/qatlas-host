@@ -129,9 +129,25 @@ func stationText(s string, limit int) string {
 
 // Checked returns r as the answer of the deploy service of engine with the proposals that pass StationStackProposal.Checked.
 func (r StationStackProposalsResult) Checked(engine string) StationStackProposalsResult {
+	return r.checked(func(string) (string, bool) { return engine, true })
+}
+
+// CheckedHost is Checked for the answer of a host, which names the engine of each proposal itself: a proposal whose engine
+// is none of ValidStationEngine is left out, and so is one that an engine lists twice.
+func (r StationStackProposalsResult) CheckedHost() StationStackProposalsResult {
+	return r.checked(func(engine string) (string, bool) { return engine, ValidStationEngine(engine) })
+}
+
+func (r StationStackProposalsResult) checked(engineOf func(string) (string, bool)) StationStackProposalsResult {
 	out := StationStackProposalsResult{Proposals: []StationStackProposal{}, More: r.More, Unanswered: r.Unanswered}
+	seen := map[[2]string]bool{}
 	for _, p := range r.Proposals {
+		engine, ok := engineOf(p.Engine)
+		if !ok || seen[[2]string{engine, p.ID}] {
+			continue
+		}
 		if p, ok := p.Checked(engine); ok {
+			seen[[2]string{engine, p.ID}] = true
 			out.Proposals = append(out.Proposals, p)
 		}
 	}
