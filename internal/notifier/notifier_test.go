@@ -62,7 +62,7 @@ func TestValidate(t *testing.T) {
 			t.Errorf("%s: %v", g.c.Name, err)
 			continue
 		}
-		if !slices.Equal(got.Events, notifier.AllEvents) {
+		if !slices.Equal(got.Events, slices.DeleteFunc(slices.Clone(notifier.AllEvents), func(e string) bool { return slices.Contains(notifier.OptInEvents, e) })) {
 			t.Errorf("%s: events = %v, want all", g.c.Name, got.Events)
 		}
 	}

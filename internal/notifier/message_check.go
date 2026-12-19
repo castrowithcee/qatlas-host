@@ -26,6 +26,8 @@ func laterMessage(ev Event) (string, []string) {
 		return limitMessage(ev)
 	case EventRecurringFailure:
 		return recurringMessage(ev)
+	case EventProposalSubmitted:
+		return proposalMessage(ev)
 	case EventBackupFailed, EventBackupDone, EventBackupCheckFailed:
 		return backupMessage(ev)
 	case EventCheckFailed:
