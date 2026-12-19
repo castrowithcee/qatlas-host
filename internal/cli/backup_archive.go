@@ -37,8 +37,8 @@ const backupImportLong = "import runs the action backup.import-files as root and
 	"unpacks the selection into a private folder (0700, root) and refuses an entry outside it, a device, a pipe and more data than\n" +
 	"half the free space; setuid and setgid bits are dropped. Only when everything is there is each path copied over the old\n" +
 	"one, file by file with the owner and mode of a tar archive (a zip archive has no owners, so its files belong to root);\n" +
-	"files that are not in the archive stay. The sentence lists every path; without --confirm the command stops there with exit\n" +
-	"code 2 and changes nothing. The overwritten files are not kept and the change cannot be undone. An archive counts as from this server only when its /etc/machine-id is the one of this\n" +
+	"files that are not in the archive stay. Under SELinux they get the labels of their place.\n" +
+	"The sentence lists every path; without --confirm the command stops there with exit code 2 and changes nothing. The overwritten files are not kept and the change cannot be undone. An archive counts as from this server only when its /etc/machine-id is the one of this\n" +
 	"host; a different or missing one counts as another server's. Then an import to the old place leaves out the parts of /etc that\n" +
 	"belong to the old server, names each with its reason and refuses one named by itself; with --to <folder> they always come\n" +
 	"back. An agent cannot run it."

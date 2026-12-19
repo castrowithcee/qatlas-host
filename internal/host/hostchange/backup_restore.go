@@ -266,8 +266,7 @@ func stagedRestore(extract Command, items []restoreItem, guardDropIn bool) []Com
 		cmds = append(cmds, Command{Argv: []string{"sh", "-c", `[ -e "$1" ] || rm -f -- "$2"`, "sh", vaultKeyPath, RestoreStage + VaultDropIn}})
 	}
 	for _, it := range items {
-		cmds = append(cmds, Command{Argv: []string{"mkdir", "-p", "--", path.Dir(it.Dest)}},
-			Command{Argv: []string{"cp", "-a", "--remove-destination", "-T", "--", path.Join(RestoreStage, it.Path), it.Dest}})
+		cmds = append(cmds, Command{Argv: []string{"mkdir", "-p", "--", path.Dir(it.Dest)}}, restoreCopy(it))
 	}
 	return append(cmds, Command{Argv: []string{"rm", "-rf", "--", RestoreStage}})
 }
