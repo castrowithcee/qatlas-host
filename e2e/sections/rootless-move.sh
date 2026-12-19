@@ -505,9 +505,28 @@ em_leave_first() {
 		out=$(as_admin "sudo qhost backup target remove $t --confirm 2>&1") || fail "backup target remove $t failed: $out"
 	done
 	em_tools remove
-	docker exec "$host" sh -ec "rm -f /home/$admin/move.tar.age '$em_dropins/20-e2e-backup-image.conf' '$em_dropins/10-stack-folders.conf' /etc/qhost/backup.json /etc/qhost/backup-regular.json
+	docker exec "$host" sh -ec "rm -f /home/$admin/move.tar.age /etc/qhost/backup.json /etc/qhost/backup-regular.json
 		rm -rf $em_private $em_repo $em_borg_repo /var/lib/qhost-backup /var/cache/qhost-backup /var/lib/qhost-backup-check /var/cache/qhost-backup-check
 		cd /etc/systemd/system; rm -f qhost-backup.service qhost-backup.timer qhost-backup-check.service qhost-backup-check.timer" || fail 'cannot remove the files of the scenario'
+	em_restore_instance
+}
+
+# em_keep_instance notes what the first host has of the deploy service of the engine in use, which em_restore_instance
+# puts back: the tmpfiles rule that tells whether the section made the service, and the drop-in of the stack folders.
+em_keep_instance() {
+	em_rule=/etc/tmpfiles.d/$instance_service-$rootless_user.conf
+	if docker exec "$host" test -e "$em_rule"; then em_made=; else em_made=yes; fi
+	em_dropin_saved=$work/rootless-move-stack-folders.conf
+	rm -f "$em_dropin_saved"
+	if docker exec "$host" test -e "$em_dropins/10-stack-folders.conf"; then
+		docker exec "$host" cat "$em_dropins/10-stack-folders.conf" >"$em_dropin_saved" || fail 'cannot keep the stack folders drop-in'
+	fi
+}
+
+# em_restore_instance puts the deploy service of the engine in use back as em_keep_instance found it: the drop-ins the
+# sections made go, the one of the stack folders returns, and a service the section made goes with its state.
+em_restore_instance() {
+	docker exec "$host" rm -f "$em_dropins/20-e2e-backup-image.conf" "$em_dropins/10-stack-folders.conf" || fail 'cannot remove the drop-ins of the scenario'
 	if [ -e "$em_dropin_saved" ]; then
 		docker exec -i "$host" sh -c "cat >'$em_dropins/10-stack-folders.conf'" <"$em_dropin_saved" || fail 'cannot put the stack folders drop-in back'
 	fi
@@ -535,13 +554,7 @@ scenario_rootless_move() {
 	step 'a stack with a database, a data folder with ACLs and a secret runs in the rootless engine of the first host'
 	em_use "$host" "$rootless_user" "$rootless_uid"
 	em_first_subuid=$em_subuid
-	em_rule=/etc/tmpfiles.d/$instance_service-$rootless_user.conf
-	if docker exec "$host" test -e "$em_rule"; then em_made=; else em_made=yes; fi
-	em_dropin_saved=$work/rootless-move-stack-folders.conf
-	rm -f "$em_dropin_saved"
-	if docker exec "$host" test -e "$em_dropins/10-stack-folders.conf"; then
-		docker exec "$host" cat "$em_dropins/10-stack-folders.conf" >"$em_dropin_saved" || fail 'cannot keep the stack folders drop-in'
-	fi
+	em_keep_instance
 	trap em_diagnose EXIT
 	em_instance
 	em_make_stack

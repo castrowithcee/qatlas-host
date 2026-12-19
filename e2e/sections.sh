@@ -81,6 +81,7 @@ stack-remove   scenario_stack_remove
 stack-move     scenario_stack_move
 stack-handover scenario_stack_handover
 rootless-move  scenario_rootless_move
+rootless-handover scenario_rootless_handover
 heal           scenario_repair_start
 heal           scenario_repair_attempt
 heal           scenario_container_monitor
@@ -194,6 +195,7 @@ stack-remove   deploy
 stack-move     install
 stack-handover install
 rootless-move  install
+rootless-handover install
 access         deploy
 tui-sudo       deploy
 backups        install
