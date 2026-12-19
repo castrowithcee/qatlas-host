@@ -163,12 +163,13 @@ func TestFilterTakesLettersAsText(t *testing.T) {
 func TestReloadReadsAgainWithoutRefreshingRegistries(t *testing.T) {
 	b := demoBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, goldenRows)
+	before := len(m.marks())
 	cmd := press(m, "R")
 	if cmd == nil || press(m, "R") != nil {
 		t.Fatal("reload did not start exactly one refresh")
 	}
-	if !strings.Contains(m.render(), "refreshing") {
-		t.Fatal("the header does not say that a refresh runs")
+	if len(m.marks()) != before {
+		t.Fatalf("a refresh asks for no reaction, but the header shows %+v", m.marks())
 	}
 	m.Update(cmd())
 	if b.called("status") != 2 || b.called("updates") != 2 || b.called("refresh") != 0 {

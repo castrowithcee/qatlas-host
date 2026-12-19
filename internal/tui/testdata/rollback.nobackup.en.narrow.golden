@@ -16,9 +16,9 @@
 ╰─║ With data: Everything written since this update  ║─╯
 ╭─║ is lost.                                         ║─╮
 │ ║ Version only: The data stays, the old version    ║ │
-╰─║ lines 1-5 of 8                                   ║─╯
-╭─║                                                  ║─╮
-│ ║ [ version only ]  [ enter cancel ]               ║ │
+│ ║ lines 1-5 of 8                                   ║ │
+╰─║                                                  ║─╯
+╭─║ [ version only ]  [ enter cancel ]               ║─╮
 │ ║ v version only  n/esc/enter cancel               ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-? help  k actions                                  17/72
+? help  k actions                                  17/74

@@ -136,7 +136,7 @@ func TestHookSectionStates(t *testing.T) {
 		backend func() *fakeBackend
 		want    string
 	}{
-		{"no hooks", hookStackFor(hookRunning, nil, "webhook"), "No webhook for this stack."},
+		{"no hooks", hookStackFor(hookRunning, nil, "webhook"), "adds one."},
 		{"no receiver", hookStackFor(HookServiceInfo{}, nil, "webhook"), "No webhook receiver is set up. Set it up under Deployment > Webhooks."},
 		{"window", hookStackFor(hookRunning, oneHook, "window"), "a hook acts only with the trigger Polling or Webhook only"},
 		{"default trigger is the window", hookStackFor(hookRunning, nil, ""), "The update trigger is Maintenance window"},

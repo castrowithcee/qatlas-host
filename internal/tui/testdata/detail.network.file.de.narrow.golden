@@ -15,7 +15,8 @@
 │   1.4.2 -> 1.5.0  Update verfügbar                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────╮
-│ Keine Container dieses Stacks.                       │
+│ Keine Container dieses Stacks. Sein Deploy legt sie  │
+│ an.                                                  │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Netz ───────────────────────────────────────────────╮
 │ qhost-proxy-demo-stack  Datei von qhost              │
@@ -43,5 +44,4 @@
 ╭─ Geheimnisse ────────────────────────────────────────╮
 │ API_SIGNING_KEY                                      │
 │ DB_PASSWORD                                          │
-╰──────────────────────────────────────────────────────╯
 R Neu laden  q Beenden  ? Hilfe  k Aktionen             
