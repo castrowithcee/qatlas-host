@@ -48,11 +48,11 @@ sh_couple() {
 }
 
 # sh_ask runs qhost control handover $1 about the handover $sh_move with the further arguments and keeps its JSON in
-# sh_stand. It keeps the exit status.
+# sh_stand. It keeps the exit status. A handover between rootless engines sets sh_engine_args to --engine and --to-engine.
 sh_ask() {
 	sh_verb=$1
 	shift
-	sh_stand=$(docker exec -u "$admin" "$sh_station" qhost --output json control handover "$sh_verb" --id "$sh_move" --from "$sh_a" --to "$sh_b" "$@" 2>"$work/handover.err")
+	sh_stand=$(docker exec -u "$admin" "$sh_station" qhost --output json control handover "$sh_verb" --id "$sh_move" --from "$sh_a" --to "$sh_b" ${sh_engine_args:-} "$@" 2>"$work/handover.err")
 }
 
 # sh_is fails unless the field $1 of the last answer is $2.
@@ -83,18 +83,19 @@ stack_healthy_db() { [ "$(sm_sql 'select note from e2e_move' 2>/dev/null)" = "$s
 sh_stopped() { [ -z "$(docker exec "$host" docker ps -q --filter "label=com.docker.compose.project=$sm_stack")" ]; }
 
 # sh_approve approves the waiting proposal of the handover on the host $1 as root, first for its effect and then bound to it,
-# with the further options. It keeps the exit status, the output in sh_out and the effect in sh_effect.
+# with the further options. It keeps the exit status, the output in sh_out and the effect in sh_effect. A handover between
+# rootless engines sets sh_engine to the engine whose deploy service stores the proposal.
 sh_approve() {
 	sh_at=$1
 	shift
 	sh_prop=$(sh_field "$sh_at" proposal)
-	sh_fp=$(docker exec -u "$admin" "$sh_at" qhost --output json proposal show "$sh_prop" | jq -er .fingerprint) || fail "the proposal $sh_prop has no fingerprint"
-	docker exec -u "$admin" "$sh_at" script -qec "sudo qhost --output json proposal approve $sh_prop --fingerprint $sh_fp $* >/dev/null 2>/tmp/e2e-effect" /dev/null >/dev/null || true
+	sh_fp=$(docker exec -u "$admin" "$sh_at" qhost --output json proposal show "$sh_prop" ${sh_engine:+--engine "$sh_engine"} | jq -er .fingerprint) || fail "the proposal $sh_prop has no fingerprint"
+	docker exec -u "$admin" "$sh_at" script -qec "sudo qhost --output json proposal approve $sh_prop --fingerprint $sh_fp ${sh_engine:+--engine $sh_engine} $* >/dev/null 2>/tmp/e2e-effect" /dev/null >/dev/null || true
 	sh_effect=$(docker exec "$sh_at" cat /tmp/e2e-effect)
 	sh_bound=$(printf '%s\n' "$sh_effect" | sed -n 's/^Effect fingerprint: //p' | tr -d '\r')
 	[ -n "$sh_bound" ] || fail "the effect of $sh_prop cannot be approved: $sh_effect"
 	sh_code=0
-	docker exec -u "$admin" "$sh_at" script -qec "sudo qhost --output json proposal approve $sh_prop --fingerprint $sh_fp --confirm --expect-effect $sh_bound $* >/tmp/e2e-approve 2>&1" /dev/null >/dev/null || sh_code=$?
+	docker exec -u "$admin" "$sh_at" script -qec "sudo qhost --output json proposal approve $sh_prop --fingerprint $sh_fp --confirm --expect-effect $sh_bound ${sh_engine:+--engine $sh_engine} $* >/tmp/e2e-approve 2>&1" /dev/null >/dev/null || sh_code=$?
 	sh_out=$(docker exec "$sh_at" cat /tmp/e2e-approve)
 	return "$sh_code"
 }
