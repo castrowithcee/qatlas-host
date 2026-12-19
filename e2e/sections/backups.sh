@@ -407,7 +407,7 @@ scenario_backup_adopt() {
 	printf '%s' "$ba_key" | docker exec -i "$host" sh -c "umask 077; cat >$ba_pass" || fail 'cannot write the key file'
 	docker exec -e RESTIC_PASSWORD="$ba_key" "$host" restic init -q -r "$ba_repo" >/dev/null 2>&1 || fail 'restic init failed'
 	docker exec "$host" sh -ec "printf '[Service]\nType=oneshot\nExecStart=$ba_restic -r $ba_repo --password-file $ba_pass backup /etc/hostname\n' >/etc/systemd/system/$ba_unit.service
-		printf '[Timer]\nOnCalendar=daily\nPersistent=true\n[Install]\nWantedBy=timers.target\n' >/etc/systemd/system/$ba_unit.timer
+		printf '[Timer]\nOnCalendar=yearly\nPersistent=true\n[Install]\nWantedBy=timers.target\n' >/etc/systemd/system/$ba_unit.timer
 		printf '17 3 * * * root $ba_restic -r $ba_repo.cron --password-file $ba_pass backup /etc/hostname\n' >$ba_cron
 		systemctl daemon-reload; systemctl enable --now $ba_unit.timer" >/dev/null 2>&1 || fail 'cannot set up the old timer'
 
@@ -485,8 +485,25 @@ br_finished() {
 	br_status | jq -r '.last_finished // empty'
 }
 
-# br_run starts the regular backup out of its place with sudo and waits up to $2 seconds for a new result $1.
+# br_idle succeeds when neither the regular backup nor the weekly check runs or waits for its turn, which both show as a
+# job of systemd.
+br_idle() {
+	br_jobs=$(docker exec "$host" systemctl list-jobs --no-legend --no-pager) || return 1
+	case $br_jobs in *qhost-backup.service* | *qhost-backup-check.service*) return 1 ;; esac
+}
+
+# br_hold stops the timers of the regular backup and the weekly check, so that at their time of day no run starts amid
+# the steps that count or damage the snapshots, and waits for a run they had started. They stay enabled; backup enable
+# starts them again.
+br_hold() {
+	docker exec "$host" systemctl stop qhost-backup.timer qhost-backup-check.timer || fail 'cannot stop the timers of the regular backup'
+	wait_for 'the runs of the timers of the regular backup to end' 300 br_idle
+}
+
+# br_run starts the regular backup out of its place with sudo and waits up to $2 seconds for a new result $1. From then on
+# only the scenario starts a run (br_hold).
 br_run() {
+	br_hold
 	br_before=$(br_finished)
 	out=$(as_admin 'sudo qhost backup run --confirm 2>&1') || fail "backup run failed: $out"
 	wait_for "a new $1 result of the regular backup" "$2" br_result_is "$1" "$br_before"
@@ -800,7 +817,7 @@ bb_adopt() {
 	out=$(docker exec -e BORG_PASSPHRASE="$bba_key" "$host" sh -ec "borg init --encryption=repokey $bba_repo; borg create $bba_repo::old-1 /etc/hostname" 2>&1) ||
 		fail "cannot make the old borg repository with an archive: $(printf '%s' "$out" | sed "s/$bba_key/<passphrase>/g")"
 	docker exec "$host" sh -ec "printf '[Service]\nType=oneshot\nEnvironment=BORG_PASSCOMMAND=\"cat $bba_pass\"\nExecStart=$bba_borg create $bba_repo::old-{now} /etc/hostname\n' >/etc/systemd/system/$bba_unit.service
-		printf '[Timer]\nOnCalendar=daily\n[Install]\nWantedBy=timers.target\n' >/etc/systemd/system/$bba_unit.timer
+		printf '[Timer]\nOnCalendar=yearly\n[Install]\nWantedBy=timers.target\n' >/etc/systemd/system/$bba_unit.timer
 		systemctl daemon-reload; systemctl enable --now $bba_unit.timer" >/dev/null 2>&1 || fail 'cannot set up the old borg timer'
 	bba_id=$(ba_found_id "$bba_unit.timer")
 	[ -n "$bba_id" ] || fail "backup found does not list $bba_unit.timer: $(as_admin 'qhost --output json backup found 2>&1')"
