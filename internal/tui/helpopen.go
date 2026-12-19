@@ -75,21 +75,28 @@ func (m *Model) helpScreen() []kittui.Hint {
 	if m.focus() != kittui.ZoneTabs && m.zones()[0] != kittui.ZoneForm {
 		hints = append(hints, kittui.Hint{Action: actNext, Label: textKeyZone, Priority: 3})
 	}
-	if m.stackRowsShown() && len(m.rows) > 0 {
-		_, onFolder := m.selectedFolder()
-		for _, h := range m.moreActionHints() {
-			// Without ticked stacks only the check of all acts on a folder row: the other actions need a stack.
-			if onFolder && len(m.tickedStacks()) == 0 && h.Action != actCheckAll {
-				continue
-			}
-			if !slices.ContainsFunc(hints, func(have kittui.Hint) bool { return have.Action == h.Action }) {
-				hints = append(hints, h)
-			}
-		}
-	}
+	hints = m.withMoreStackActions(hints)
 	// The host key of a remote folder is named by the help only, so the key line keeps its room for navigation.
 	if f, ok := m.selectedFolder(); ok && m.stackRowsShown() && m.modal == nil && f.Kind == control.SourceKindRemote {
 		hints = append(hints, kittui.Hint{Action: actRekey, Label: textKeyRekey})
+	}
+	return hints
+}
+
+// withMoreStackActions adds the stack actions that act on the list, which an open form covers.
+func (m *Model) withMoreStackActions(hints []kittui.Hint) []kittui.Hint {
+	if !m.stackRowsShown() || m.set.form != nil || len(m.rows) == 0 {
+		return hints
+	}
+	_, onFolder := m.selectedFolder()
+	for _, h := range m.moreActionHints() {
+		// Without ticked stacks only the check of all acts on a folder row: the other actions need a stack.
+		if onFolder && len(m.tickedStacks()) == 0 && h.Action != actCheckAll {
+			continue
+		}
+		if !slices.ContainsFunc(hints, func(have kittui.Hint) bool { return have.Action == h.Action }) {
+			hints = append(hints, h)
+		}
 	}
 	return hints
 }

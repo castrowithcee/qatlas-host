@@ -1267,10 +1267,10 @@ func (m *Model) render() string {
 	frameTargets := targets
 	if m.modal != nil {
 		// Nothing of the screen beneath takes a click while a question or a sheet is open; a sheet keeps the
-		// answers of its footer.
+		// answers and the help key of its footer.
 		targets = nil
 		if m.modal.sheet() {
-			targets = answerTargets(m.modal.dialog.Hints(), frameTargets)
+			targets = answerTargets(append(m.modal.dialog.Hints(), m.helpHint()), frameTargets)
 		}
 	}
 	if m.modal != nil && !m.modal.sheet() {
