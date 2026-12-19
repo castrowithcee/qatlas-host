@@ -3,19 +3,20 @@
 # name, another ID and another range of subordinate IDs. The stack has PostgreSQL in a named volume, a data folder with
 # files of users of its containers and with ACLs that name such users, a secrets.env, and a link to a file of root.
 # First host: the export refuses a file of another account and a volume whose folder was swapped for a link to a folder of
-# root, names each and leaves the stack running; then it writes the archive. The regular backup with restic saves the host.
+# root, names each and leaves the stack running; then it writes the archive. The regular backup saves the host with restic
+# and with borg.
 # Second host: the archive does not go into the system engine. An import whose first run fails, because the external
 # network is missing, leaves the engine with the same containers, volumes, networks and images as before and nothing of
 # the stack, both as a source of its own and with --into a source that exists, whose commit is reverted. With the network
-# both imports work. The repository of the backup is set up there as a target: restore-stack brings the stack back into the
-# rootless engine, and so does import-stack from a tar of the snapshot. After each of the four ways the database has its row,
+# both imports work. The repository of each tool is set up there as a target: restore-stack brings the stack back into the
+# rootless engine, and so does import-stack from a tar of the snapshot. After each of the six ways the database has its row,
 # every owner and ACL has exactly the number it has in the range of the new engine, nothing in the folder and the volume
-# belongs to a number outside of it, and nothing of the file of root arrived. A tar with a file of a number outside the old
-# range, a snapshot without the record of the engines and an engine with too small a range are refused with the reason,
-# while the stack runs on.
+# belongs to a number outside of it, and nothing of the file of root arrived; only a tar of borg carries no ACLs. A tar
+# with a file of a number outside the old range, a snapshot without the record of the engines and an engine with too small
+# a range are refused with the reason, while the stack runs on.
 # Needs install: the deploy service of the first host and the test release the second host installs. It sets up the deploy
 # service of the rootless engine itself when the section instance did not. It uses the helpers of the sections stack-move
-# (the second host and the import) and backups (restic, the key on the screen, the regular backup).
+# (the second host and the import) and backups (the key on the screen, the regular backup).
 # Leaves the first host as before and removes the second one. Debian only, as the second host is not prepared for others.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -29,6 +30,7 @@ em_net=e2e-rootless-shared
 # A folder only root can read, with one file, to which the links of the stack lead.
 em_private=/root/e2e-rootless-move-private
 em_repo=/mnt/e2e-rootless-move-repo
+em_borg_repo=/mnt/e2e-rootless-move-borg
 em_out=/srv/e2e-rootless-move-out
 # The homes of the users of the second host lie on a volume, since an engine cannot keep its images on the layers of a
 # container.
@@ -104,7 +106,7 @@ em_outside() {
 }
 
 # em_data fails unless the stack in the folder $1 runs with the data, the secret, the owners and the ACLs of the stack of
-# the first host, each number in the range of the engine here; $2 says after what.
+# the first host, each number in the range of the engine here; $2 says after what. With $3 the data has no ACLs.
 em_data() {
 	wait_for "the database to answer after $2" 120 em_sql 'select 1'
 	[ "$(em_sql 'select note from e2e_move')" = "$em_row" ] || fail "the database lacks the row after $2"
@@ -113,7 +115,9 @@ em_data() {
 	em_want="$(em_hostuid 12345):$(em_hostgid 12346):640"
 	[ "$(docker exec "$host" stat -c %u:%g:%a "$1/data/note.txt")" = "$em_want" ] ||
 		fail "the file of the data folder has the owner $(docker exec "$host" stat -c %u:%g:%a "$1/data/note.txt") after $2, want $em_want"
-	[ "$(em_acls "$1")" = "$(em_acls_want)" ] || fail "the ACLs are '$(em_acls "$1")' after $2, want '$(em_acls_want)'"
+	em_want=
+	[ -n "${3:-}" ] || em_want=$(em_acls_want)
+	[ "$(em_acls "$1")" = "$em_want" ] || fail "the ACLs are '$(em_acls "$1")' after $2, want '$em_want'"
 	em_dir=$(em_volume) || fail "the engine lacks the volume of the database after $2"
 	em_want="$(em_hostuid 70):$(em_hostgid 70)"
 	[ "$(docker exec "$host" stat -c %u:%g "$em_dir/PG_VERSION")" = "$em_want" ] ||
@@ -222,27 +226,29 @@ EOF
 	em_data "$em_source/$em_stack" 'the first deployment'
 }
 
-# em_restic installs or removes ($1) the restic of the distribution by its recipe.
-em_restic() {
+# em_tools installs or removes ($1) the restic and the borg of the distribution by their recipes.
+em_tools() {
 	bt_source || fail 'cannot refresh the local package source'
-	out=$(as_admin "sudo qhost --output json software $1 restic --confirm 2>&1") || fail "software $1 restic failed: $out"
+	for s in restic borg; do
+		out=$(as_admin "sudo qhost --output json software $1 $s --confirm 2>&1") || fail "software $1 $s failed: $out"
+	done
 	bt_source_reset || fail 'cannot reset the package source'
 }
 
-# em_target_add sets up the repository as the backup target $1 in a terminal: a new one, whose key goes to $em_key, or the
-# one that exists with the key $2.
+# em_target_add sets up the repository $2 of the tool $3 as the backup target $1 in a terminal: a new one, whose key goes to
+# $em_new_key, or the one that exists with the key $4.
 em_target_add() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
-	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost backup target add $1 local path=$em_repo ${2:+--existing} --confirm; echo add-exit=\$?; sleep 600'" ||
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost backup target add $1 local path=$2 --tool $3 ${4:+--existing} --confirm; echo add-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for backup target add'
-	if [ -n "${2:-}" ]; then
+	if [ -n "${4:-}" ]; then
 		tui_wait 'Key of the backups in the repository' 30
-		tui_type "$2"
+		tui_type "$4"
 	else
 		tui_wait 'Type the last group of the key' 30
-		em_key=$(bt_key_on_screen)
-		[ -n "$em_key" ] || fail "backup target add shows no key of the backups: $(tui_screen)"
-		tui_type "${em_key##*-}"
+		em_new_key=$(bt_key_on_screen)
+		[ -n "$em_new_key" ] || fail "backup target add shows no key of the backups: $(tui_screen)"
+		tui_type "${em_new_key##*-}"
 	fi
 	tui_send Enter
 	tui_wait 'add-exit=' 180
@@ -250,21 +256,31 @@ em_target_add() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 }
 
-# em_backup saves the first host by the regular backup and keeps the snapshot in $em_snap. $em_bare is a snapshot of the
-# stack folder without the record of the engines, as an earlier release made them.
+# em_save saves the first host by the regular backup with the tool $3 to the new repository $2 as the target $1, whose key
+# goes to $em_new_key, and the snapshot to $em_new_snap.
+em_save() {
+	docker exec "$host" test ! -e "$2" || fail "the first host has $2 already"
+	em_target_add "$1" "$2" "$3"
+	out=$(as_admin "sudo qhost backup enable $1 --confirm 2>&1") || fail "backup enable $1 failed: $out"
+	br_run ok 600
+	em_new_snap=$(as_admin 'qhost --output json backup snapshots 2>/dev/null' | jq -r '[.. | objects | select(has("id"))][0].id // empty')
+	[ -n "$em_new_snap" ] || fail "backup snapshots shows no snapshot of $3"
+}
+
+# em_backup saves the first host with both tools, restic as $em_snap and borg as $em_borg_snap. $em_bare is a snapshot of
+# the stack folder without the record of the engines, as an earlier release made them.
 em_backup() {
 	br_status | jq -e '.enabled == false' >/dev/null || fail "the regular backup of the first host is on before the scenario: $(br_status)"
-	em_restic install
-	docker exec "$host" test ! -e "$em_repo" || fail "the first host has $em_repo already"
-	em_target_add e2e-move-first
-	out=$(as_admin 'sudo qhost backup enable e2e-move-first --confirm 2>&1') || fail "backup enable failed: $out"
-	br_run ok 600
-	em_snap=$(as_admin 'qhost --output json backup snapshots 2>/dev/null' | jq -r '[.. | objects | select(has("id"))][0].id // empty')
-	[ -n "$em_snap" ] || fail 'backup snapshots shows no snapshot'
+	em_tools install
+	em_save e2e-move-first "$em_repo" restic
+	em_key=$em_new_key em_snap=$em_new_snap
 	docker exec -e RESTIC_PASSWORD="$em_key" "$host" restic --no-cache -q -r "$em_repo" backup --tag qhost --tag e2e-bare "$em_source/$em_stack" /etc/machine-id >/dev/null ||
 		fail 'cannot save a snapshot without the record of the engines'
 	em_bare=$(docker exec -e RESTIC_PASSWORD="$em_key" "$host" restic --no-cache -r "$em_repo" snapshots --tag e2e-bare --json | jq -r '.[0].short_id // empty')
 	[ -n "$em_bare" ] || fail 'the repository lacks the snapshot without the record of the engines'
+	em_save e2e-move-borg "$em_borg_repo" borg
+	em_borg_key=$em_new_key em_borg_snap=$em_new_snap
+	case $em_borg_snap in qhost-*) ;; *) fail "the snapshot $em_borg_snap is no archive of borg" ;; esac
 	out=$(as_admin 'sudo qhost backup disable --confirm 2>&1') || fail "backup disable failed: $out"
 }
 
@@ -399,12 +415,29 @@ em_stack_refused() {
 	em_data "$em_source/$em_stack" "the refusal of $1"
 }
 
-# em_restore brings the stack back on the second host from the snapshot of the first one and from a tar of it.
+# em_repo_copy brings the repository $2 of the tool $3 from the first host and sets it up as the target $1 with the key $4.
+em_repo_copy() {
+	docker exec "$em_first" tar -C "${2%/*}" -cf - "${2##*/}" | docker exec -i "$host" tar -C "${2%/*}" -xf - || fail "cannot copy the repository $2"
+	em_target_add "$1" "$2" "$3" "$4"
+}
+
+# em_lose takes data of the running stack away and adds a file that no backup has.
+em_lose() {
+	em_sql 'drop table e2e_move' >/dev/null || fail 'cannot drop the table'
+	docker exec "$host" sh -ec "cd $em_source/$em_stack/data; rm note.txt; printf 'new\n' >late.txt; chown $rootless_uid:$em_gid late.txt" || fail 'cannot change the data'
+}
+
+# em_back is em_data for the stack that em_lose changed and $1 brought back; $2 is $3 of em_data.
+em_back() {
+	em_data "$em_source/$em_stack" "$1" "${2:-}"
+	docker exec "$host" test ! -e "$em_source/$em_stack/data/late.txt" || fail "$1 kept a file the backup does not have"
+}
+
+# em_restore brings the stack back on the second host from the restic snapshot of the first one and from a tar of it.
 em_restore() {
 	step 'the second host sets up the copied repository of the first one as a target and gets the stack folder without its data'
-	em_restic install
-	docker exec "$em_first" tar -C "${em_repo%/*}" -cf - "${em_repo##*/}" | docker exec -i "$host" tar -C "${em_repo%/*}" -xf - || fail 'cannot copy the repository'
-	em_target_add e2e-move-copy "$em_key"
+	em_tools install
+	em_repo_copy e2e-move-copy "$em_repo" restic "$em_key"
 	out=$(as_admin "sudo qhost backup restore e2e-move-copy $em_snap $em_source --confirm 2>&1") || fail "the restore of the folder failed: $out"
 	docker exec "$host" sh -ec "rm -r -- '${em_source:?}/${em_stack:?}/data'; chown -R $rootless_uid:$em_gid '$em_source'" || fail 'cannot give the folder to the user of the engine'
 	out=$(qd source add "$em_source" --engine "$em_engine" --stopped --yes) || fail "source add --stopped of $em_source failed: $out"
@@ -420,11 +453,9 @@ em_restore() {
 	step 'import-stack brings lost data back from a tar of the snapshot'
 	docker exec "$host" sh -ec "mkdir -p $em_out; chown $admin $em_out" || fail 'cannot make the folder of the archive'
 	out=$(as_admin "sudo qhost backup export e2e-move-copy $em_snap $em_out/host.tar --confirm 2>&1") || fail "the export of the snapshot failed: $out"
-	em_sql 'drop table e2e_move' >/dev/null || fail 'cannot drop the table'
-	docker exec "$host" sh -ec "cd $em_source/$em_stack/data; rm note.txt; printf 'new\n' >late.txt; chown $rootless_uid:$em_gid late.txt" || fail 'cannot change the data'
+	em_lose
 	out=$(as_admin "sudo qhost backup import-stack $em_out/host.tar $em_stack --confirm 2>&1") || fail "import-stack failed: $out"
-	em_data "$em_source/$em_stack" import-stack
-	docker exec "$host" test ! -e "$em_source/$em_stack/data/late.txt" || fail 'import-stack kept a file the archive does not have'
+	em_back import-stack
 
 	step 'a file outside the old range and a snapshot without the record of the engines are refused while the stack runs on'
 	docker exec "$host" sh -ec "cd $em_out; d=${em_source#/}/$em_stack/data; mkdir -p tree/\$d; printf 'foreign\n' >tree/\$d/foreign; chown 5:5 tree/\$d/foreign
@@ -433,6 +464,21 @@ em_restore() {
 		"sudo qhost backup import-stack $em_out/host.tar $em_stack --confirm"
 	em_stack_refused 'a snapshot without the record of the engines' 'does not say which IDs the rootless engine of the stack had' \
 		"sudo qhost backup restore-stack e2e-move-copy $em_bare $em_stack --confirm"
+}
+
+# em_restore_borg brings lost data of the stack back from the borg archive of the first host and from a tar of it.
+em_restore_borg() {
+	step 'restore-stack brings lost data back from the copied borg repository of the first host, with every owner and ACL'
+	em_repo_copy e2e-move-copy-borg "$em_borg_repo" borg "$em_borg_key"
+	em_lose
+	out=$(as_admin "sudo qhost backup restore-stack e2e-move-copy-borg $em_borg_snap $em_stack --confirm 2>&1") || fail "restore-stack from borg failed: $out"
+	em_back 'restore-stack from borg'
+
+	step 'import-stack brings lost data back from a tar of the borg archive, which carries the owners but no ACLs'
+	out=$(as_admin "sudo qhost backup export e2e-move-copy-borg $em_borg_snap $em_out/borg.tar --confirm 2>&1") || fail "the export of the borg archive failed: $out"
+	em_lose
+	out=$(as_admin "sudo qhost backup import-stack $em_out/borg.tar $em_stack --confirm 2>&1") || fail "import-stack from a tar of borg failed: $out"
+	em_back 'import-stack from a tar of borg' without-acls
 }
 
 # em_too_small offers the archive to an engine whose range has no place for a number of the stack.
@@ -449,16 +495,18 @@ em_too_small() {
 	em_nothing 'the refused import into too small a range'
 }
 
-# em_leave_first puts the first host back: the stack, its images, the backup, restic and the deploy service of the engine.
+# em_leave_first puts the first host back: the stack, its images, the backup, its tools and the deploy service of the engine.
 em_leave_first() {
 	em_remove "$em_source" "$em_stack"
 	# A run of the dumps without the stack removes its dump. It needs the helper image.
 	out=$(qd backup dumps) || fail "backup dumps failed: $out"
 	as_rootless "docker network rm $em_net && docker rmi $test_postgres_image registry.$domain/demo/app:1.0.0 $backup_image" >/dev/null || fail 'cannot remove the network and the images'
-	out=$(as_admin 'sudo qhost backup target remove e2e-move-first --confirm 2>&1') || fail "backup target remove failed: $out"
-	em_restic remove
+	for t in e2e-move-first e2e-move-borg; do
+		out=$(as_admin "sudo qhost backup target remove $t --confirm 2>&1") || fail "backup target remove $t failed: $out"
+	done
+	em_tools remove
 	docker exec "$host" sh -ec "rm -f /home/$admin/move.tar.age '$em_dropins/20-e2e-backup-image.conf' '$em_dropins/10-stack-folders.conf' /etc/qhost/backup.json /etc/qhost/backup-regular.json
-		rm -rf $em_private $em_repo /var/lib/qhost-backup /var/cache/qhost-backup /var/lib/qhost-backup-check /var/cache/qhost-backup-check
+		rm -rf $em_private $em_repo $em_borg_repo /var/lib/qhost-backup /var/cache/qhost-backup /var/lib/qhost-backup-check /var/cache/qhost-backup-check
 		cd /etc/systemd/system; rm -f qhost-backup.service qhost-backup.timer qhost-backup-check.service qhost-backup-check.timer" || fail 'cannot remove the files of the scenario'
 	if [ -e "$em_dropin_saved" ]; then
 		docker exec -i "$host" sh -c "cat >'$em_dropins/10-stack-folders.conf'" <"$em_dropin_saved" || fail 'cannot put the stack folders drop-in back'
@@ -498,7 +546,7 @@ scenario_rootless_move() {
 	em_instance
 	em_make_stack
 
-	step 'the regular backup with restic saves the first host with the record of its rootless engine'
+	step 'the regular backup saves the first host with restic and with borg, with the record of its rootless engine'
 	em_backup
 
 	step 'the export refuses a file of another account and a volume that was swapped for a link, and the stack runs on'
@@ -533,6 +581,7 @@ scenario_rootless_move() {
 	em_import_own
 	em_import_into
 	em_restore
+	em_restore_borg
 	em_too_small
 
 	step 'the second host goes, and the first is as before'
@@ -541,5 +590,5 @@ scenario_rootless_move() {
 	em_use "$em_first" "$em_first_user" "$em_first_uid"
 	em_leave_first
 	trap - EXIT
-	log "scenario: $em_stack came from $em_first_user with the IDs from $em_first_subuid to the rootless engine of another user and range, by export and import, from the regular backup and from its tar, each time with its data, owners and ACLs"
+	log "scenario: $em_stack came from $em_first_user with the IDs from $em_first_subuid to the rootless engine of another user and range, by export and import, from the regular backup with restic and with borg and from a tar of each, each time with its data, owners and ACLs"
 }

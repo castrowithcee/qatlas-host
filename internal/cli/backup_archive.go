@@ -17,7 +17,8 @@ import (
 
 const backupExportLong = "export runs the action backup.export as root and writes a snapshot of a target, or one folder of it, as an archive file\n" +
 	"on this host. The suffix of the file chooses the format: .tar or .zip. restic writes both itself; borg writes tar and\n" +
-	"qhost turns its stream into zip (a hard link becomes a symbolic link, and zip keeps no owners). The file is new:\n" +
+	"qhost turns its stream into zip (a hard link becomes a symbolic link, and zip keeps no owners).\n" +
+	"Devices and pipes are left out. The file is new:\n" +
 	"it is created with the mode 0600 and the user that ran sudo as its owner, written under a hidden temporary name in the\n" +
 	"same folder and only when complete put under its name, so an interrupted run leaves no half file. An existing file is\n" +
 	"never overwritten and no link is followed. The folder must exist. --path names a folder: the tool writes a single file as it is, not as an archive, and the export is refused. The archive holds the files of the snapshot in plain, with the\n" +

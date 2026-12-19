@@ -342,14 +342,43 @@ func TestTarToZipKeepsFilesFoldersAndLinks(t *testing.T) {
 	if got, _ := os.Readlink(filepath.Join(dest, "srv/sub/h")); got != "../a" {
 		t.Errorf("the hard link became %q", got)
 	}
-	if err := TarToZip(io.Discard, bytes.NewReader(tarBytes(t, item{name: "f", typ: tar.TypeFifo}))); err == nil {
-		t.Error("a pipe was written to zip")
+}
+
+func TestAStreamOfBorgLosesOnlyDevicesPipesAndTheirLinks(t *testing.T) {
+	src := tarBytes(t, item{name: "srv/", typ: tar.TypeDir, mode: 0o750}, item{name: "srv/mark", typ: tar.TypeChar}, item{name: "srv/pipe", typ: tar.TypeFifo},
+		item{name: "srv/mark2", typ: tar.TypeLink, link: "srv/mark"}, item{name: "srv/a", mode: 0o640, data: "hello"}, item{name: "srv/b", typ: tar.TypeLink, link: "srv/a"})
+	for suffix, convert := range map[string]func(io.Writer, io.Reader) error{".tar": CopyTar, ".zip": TarToZip} {
+		var out bytes.Buffer
+		if err := convert(&out, bytes.NewReader(src)); err != nil {
+			t.Fatal(err)
+		}
+		name := filepath.Join(t.TempDir(), "x"+suffix)
+		if err := os.WriteFile(name, out.Bytes(), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		l, err := InspectArchive(name, bigLimits)
+		if err != nil {
+			t.Fatalf("%s: %v", suffix, err)
+		}
+		var got []string
+		for _, e := range l.Entries {
+			got = append(got, e.Path)
+			if suffix == ".tar" && (e.UID != 1234 || e.GID != 5678 || e.Time.Unix() != 1700000000) {
+				t.Errorf("%s lost its owner or time: %+v", e.Path, e)
+			}
+		}
+		if want := []string{"srv", "srv/a", "srv/b"}; !slices.Equal(got, want) {
+			t.Errorf("%s holds %q, want %q", suffix, got, want)
+		}
+	}
+	if err := CopyTar(io.Discard, strings.NewReader("no tar stream")); err == nil {
+		t.Error("a broken stream was taken")
 	}
 }
 
 func TestNativeArchive(t *testing.T) {
-	if !(Target{}).NativeArchive(FormatZip) || (Target{Tool: ToolBorg}).NativeArchive(FormatZip) || !(Target{Tool: ToolBorg}).NativeArchive(FormatTar) {
-		t.Error("native formats")
+	if !(Target{}).NativeArchive() || (Target{Tool: ToolBorg}).NativeArchive() {
+		t.Error("native archives")
 	}
 }
 
