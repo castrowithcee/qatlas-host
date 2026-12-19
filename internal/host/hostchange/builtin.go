@@ -42,7 +42,7 @@ var builtinSteps = map[string]bool{
 	stepStackRestoreStop: true, stepStackRestoreData: true, stepStackDumpLoad: true, stepStackRestoreStart: true,
 	stepStackRestoreCreate: true, stepStackRestoreFirst: true,
 	stepOwnersCheck: true, stepOwnersStage: true, stepOwnersData: true, stepOwnersClear: true,
-	stepBackupExport: true, stepBackupUnpack: true, stepBackupUnpackACLs: true, stepBackupOrigin: true, stepStackExport: true, stepStackImport: true,
+	stepBackupExport: true, stepBackupUnpack: true, stepBackupUnpackACLs: true, stepBackupOrigin: true, stepRestoreCopy: true, stepStackExport: true, stepStackImport: true,
 }
 
 // accountLookup resolves the user a built-in step works for.
@@ -59,7 +59,7 @@ var commandSteps = map[string]func(Command) error{stepStationRemove: runStationS
 	stepStackRestoreStart: runStackRestoreStep, stepStackRestoreCreate: runStackRestoreStep, stepStackRestoreFirst: runStackRestoreStep,
 	stepVPNTakeOver: runVPNTakeOverStep,
 	stepOwnersCheck: runOwnersStep, stepOwnersStage: runOwnersStep, stepOwnersData: runOwnersStep, stepOwnersClear: runOwnersStep,
-	stepBackupExport: runBackupExportStep, stepBackupUnpack: runBackupUnpackStep, stepBackupUnpackACLs: runBackupUnpackStep, stepStackExport: runStackExportStep}
+	stepBackupExport: runBackupExportStep, stepBackupUnpack: runBackupUnpackStep, stepBackupUnpackACLs: runBackupUnpackStep, stepRestoreCopy: runRestoreCopyStep, stepStackExport: runStackExportStep}
 
 func runBuiltin(c Command, lookup accountLookup) error {
 	switch {

@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuprun"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/selinux"
 	"github.com/castrowithcee/qatlas-host/internal/tui"
 )
 
@@ -36,7 +37,8 @@ const backupRestoreStackLong = "restore-stack runs the action backup.restore-sta
 	"settings of the stack, else data/ and the data mounts that exist and the volumes the stack declares), and the dump\n" +
 	"of each database the deploy service knows by its image. First the whole selection is extracted into a private folder,\n" +
 	"read again against the repository and looked for; only then does the deploy service stop the stack, and each folder\n" +
-	"and volume is emptied and filled from the snapshot with owner and mode. Then each database container starts alone and\n" +
+	"and volume is emptied and filled from the snapshot with owner and mode, under SELinux\n" +
+	"with the label of its place. Then each database container starts alone and\n" +
 	"its dump is loaded with the tool of its image (psql, mariadb or mysql, mongorestore --drop, the data file of Redis),\n" +
 	"with the credentials of the container, never on a command line. Last the deploy service starts the stack and checks\n" +
 	"it. On a host that has no container of the stack or lacks one of its volumes the deploy service first creates them as the\n" +
@@ -181,7 +183,10 @@ func rootlessEngineHint() string {
 // stackRestore lets the restore of a stack reach the deploy service of its engine.
 type stackRestore struct{}
 
-func init() { hostchange.SetStackRestore(stackRestore{}) }
+func init() {
+	hostchange.SetStackRestore(stackRestore{})
+	hostchange.SetRestoreLabels(selinux.Host{})
+}
 
 // at is ctx for the calls to the deploy service of the engine, which is empty for the system engine.
 func (stackRestore) at(ctx context.Context, engine string) (context.Context, engineTarget, error) {
