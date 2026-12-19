@@ -79,6 +79,7 @@ proxy-network  scenario_proxy_compose
 proxy-network  scenario_proxy_leave
 stack-remove   scenario_stack_remove
 stack-move     scenario_stack_move
+stack-handover scenario_stack_handover
 rootless-move  scenario_rootless_move
 heal           scenario_repair_start
 heal           scenario_repair_attempt
@@ -191,6 +192,7 @@ deploy         base instance
 proxy-network  deploy
 stack-remove   deploy
 stack-move     install
+stack-handover install
 rootless-move  install
 access         deploy
 tui-sudo       deploy
