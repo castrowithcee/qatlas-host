@@ -120,7 +120,6 @@ func newDeployRunCommand() *cobra.Command {
 			ctx, stop := signal.NotifyContext(c.Context(), syscall.SIGTERM, syscall.SIGINT)
 			defer stop()
 			backups := backup.NewManager(filepath.Join(target.stateDir, "backups"), target.stateDir, target.socket)
-			// The executor of the backups also reads the range of the engine for the record of a backup.
 			backups.Image, backups.Exec.HelperImage = backupImage, backupImage
 			deployer := compose.New(backups.ForRuns(), target.stateDir, target.socket)
 			deployer.Exec.HelperImage, deployer.Checker.Rootless = backupImage, target.engine != control.EngineSystem
