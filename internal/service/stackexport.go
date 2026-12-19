@@ -365,29 +365,12 @@ func (x *stackExport) dumpAll(ctx context.Context, stack string, all []docker.Co
 // state returns the containers of the stack and whether it runs. A stack the operator stopped does not, also when one of
 // its containers was started by hand.
 func (x *stackExport) state(ctx context.Context, stack string) ([]docker.Container, bool, error) {
-	all, err := x.containers(ctx, stack)
+	all, err := x.d.c.stackContainers(ctx, stack)
 	if err != nil {
 		return nil, false, err
 	}
 	cur, _, err := x.d.c.eng.Stack(stack)
 	return all, cur.Stopped == nil && slices.ContainsFunc(all, isUp), err
-}
-
-// containers are the containers of the own stack, in the order of their services.
-func (x *stackExport) containers(ctx context.Context, stack string) ([]docker.Container, error) {
-	all, err := x.d.c.docker.List(ctx)
-	if err != nil {
-		return nil, x.d.c.dockerAnswer(err)
-	}
-	dirs := x.d.c.stackDirs()
-	all = slices.DeleteFunc(all, func(ct docker.Container) bool {
-		class, _ := classify(ct.Labels[projectLabel], ct.Labels["com.docker.compose.project.working_dir"], dirs)
-		return class != control.ContainerKindOwn || ct.Labels[projectLabel] != stack
-	})
-	slices.SortStableFunc(all, func(a, b docker.Container) int {
-		return strings.Compare(a.Labels[serviceLabel], b.Labels[serviceLabel])
-	})
-	return all, nil
 }
 
 func isUp(ct docker.Container) bool {
@@ -475,7 +458,7 @@ func (x *stackExport) unchanged(ctx context.Context, a control.StackExportFinish
 	if a.KeepRunning {
 		return nil
 	}
-	all, err := x.containers(ctx, a.Stack)
+	all, err := x.d.c.stackContainers(ctx, a.Stack)
 	if err == nil && slices.ContainsFunc(all, isUp) {
 		err = control.NewError(control.CodeStackAction, "the stack was started while the archive was written, so its data did not stand still; export it again")
 	}

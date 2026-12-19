@@ -23,6 +23,9 @@ const maxWorkFactor = 18
 // ErrPassphrase is an archive the passphrase does not open.
 var ErrPassphrase = errors.New("the passphrase does not open the archive")
 
+// ErrKey is an archive the private key does not open.
+var ErrKey = errors.New("the key does not open the archive")
+
 var errNoManifest = errors.New("the archive does not start with a manifest")
 
 // Decrypt opens the archive in r with passphrase, writes the plain tar into w and returns the manifest. It reads to the
@@ -34,10 +37,24 @@ func Decrypt(w io.Writer, r io.Reader, passphrase string) (Manifest, error) {
 		return Manifest{}, ErrPassphrase
 	}
 	id.SetMaxWorkFactor(maxWorkFactor)
+	return decrypt(w, r, id, ErrPassphrase)
+}
+
+// DecryptWith is Decrypt for an archive of WriteFor. identity is the private key in the text form of age.
+func DecryptWith(w io.Writer, r io.Reader, identity string) (Manifest, error) {
+	id, err := age.ParseX25519Identity(identity)
+	if err != nil {
+		return Manifest{}, ErrKey
+	}
+	return decrypt(w, r, id, ErrKey)
+}
+
+// decrypt opens r with id; mismatch is the error of an archive that id does not open.
+func decrypt(w io.Writer, r io.Reader, id age.Identity, mismatch error) (Manifest, error) {
 	plain, err := age.Decrypt(r, id)
 	var wrong *age.NoIdentityMatchError
 	if errors.As(err, &wrong) {
-		return Manifest{}, ErrPassphrase
+		return Manifest{}, mismatch
 	}
 	if err != nil {
 		return Manifest{}, fmt.Errorf("the file is no stack archive of qhost or is damaged: %w", err)

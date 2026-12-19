@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"slices"
 	"time"
@@ -56,7 +57,16 @@ func stationStackWithdraw(store *proposals.Store) control.Handler {
 		if err := decodeArgs(raw, &a); err != nil {
 			return nil, err
 		}
-		p, err := store.WithdrawOwn(proposals.SubmitterOf(ctx), a.ID)
+		by := proposals.SubmitterOf(ctx)
+		// The proposal of a handover ends with the handover alone.
+		own, err := store.ListOwn(by)
+		if err != nil {
+			return nil, err
+		}
+		if !slices.ContainsFunc(own, func(o proposals.Owned) bool { return o.ID == a.ID && o.Kind == control.ProposalKindStackAction }) {
+			return nil, control.NewError(control.CodeNotFound, "no such proposal")
+		}
+		p, err := store.WithdrawOwn(by, a.ID)
 		if err != nil {
 			return nil, err
 		}
@@ -103,16 +113,15 @@ func stationStackProposal(o proposals.Owned) (control.StationStackProposal, erro
 	return p, nil
 }
 
-// endRemovedStations ends the proposals of every control station of the role propose that has proposals of its own and
-// no key in the key file any more, so a station that gets the same id later neither sees nor withdraws them. A key
-// file that cannot be read safely ends nothing, a missing one lists none. The file is read only when a station has
-// proposals.
+// endRemovedStations ends the proposals and the handovers of every control station of the role propose that has some of its
+// own and no key in the key file any more, so a station that gets the same id later neither sees nor withdraws them. A key
+// file that cannot be read safely ends nothing, a missing one lists none. The file is read only when a station has any.
 func (s *stationService) endRemovedStations() {
 	if s.proposals == nil {
 		return
 	}
 	ids, err := s.proposals.Stations()
-	if err != nil || len(ids) == 0 {
+	if handovers := s.handovers.Any(); (err != nil || len(ids) == 0) && !handovers {
 		return
 	}
 	var listed []string
@@ -128,14 +137,15 @@ func (s *stationService) endRemovedStations() {
 			listed = append(listed, k.ID)
 		}
 	}
+	gone := func(id string) bool { return !slices.Contains(listed, id) }
+	err = s.handovers.EndStations(gone)
 	for _, id := range ids {
-		if slices.Contains(listed, id) {
-			continue
+		if gone(id) {
+			err = errors.Join(err, s.proposals.EndStation(id))
 		}
-		if err := s.proposals.EndStation(id); err != nil {
-			s.log.Warn("the proposals of a removed control station could not be ended", "error", err.Error())
-			return
-		}
+	}
+	if err != nil {
+		s.log.Warn("the proposals and handovers of a removed control station could not be ended", "error", err.Error())
 	}
 }
 

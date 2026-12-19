@@ -76,6 +76,7 @@ var stores = []store{
 	{"proposals", "proposals/store.go", "proposals/<id>.json", "schema", true, number{Const: "recordSchema", Current: 3, Older: []int{1, 2}, Tests: map[int]string{1: "TestProposalsOfFormats1And2AreStillRead", 2: "TestProposalsOfFormats1And2AreStillRead"}}},
 	{"proposals", "proposals/switch.go", "proposal-commands.json", "schema", true, number{Const: "commandSwitchSchema", Current: 1}},
 	{"service", "service/stationaccess.go", "station-access.json", "schema", true, number{Const: "stationAccessSchema", Current: 1}},
+	{"handover", "handover/store.go", "handover/<id>/record.json", "format", true, number{Const: "recordFormat", Current: 1}},
 	{"grants", "grants/grants.go", "grants.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 	{"hostchange", "host/hostchange/journal.go", "journal/<id>.json", "schema", true, number{Const: "journalSchema", Current: 1}},
 	{"service", "service/logstore.go", "service-log/<id>.jsonl (first line)", "schema", true, number{Const: "logSchema", Current: 1}},

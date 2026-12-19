@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/admins"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploylog"
+	"github.com/castrowithcee/qatlas-host/internal/handover"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 	"github.com/castrowithcee/qatlas-host/internal/stationkeys"
 )
@@ -43,6 +44,9 @@ type stationService struct {
 	commands  map[string]stationCommand
 	// proposals holds the proposals of the control stations; nil answers none.
 	proposals *proposals.Store
+	// handovers keeps the handovers of stacks they lead, and stacks is what it knows of the stacks.
+	handovers *handover.Manager
+	stacks    *handoverStacks
 	check     PeerCheck
 	log       *slog.Logger
 	// audit is set before run; nil records nothing.
@@ -56,9 +60,13 @@ func newStationService(cfg Config, db groupDB, eng *sourceSet, props *proposals.
 		commands: map[string]stationCommand{
 			control.StationStacksCommand: {[]string{control.StationRoleRead, control.StationRolePropose}, reading(stationStacks(eng, cfg.Engine))},
 		},
-		proposals: props,
+		proposals: props, stacks: &handoverStacks{eng: eng},
 	}
+	now, _ := clockNows(cfg.Clock)
+	s.handovers = handover.New(handover.Config{StateDir: cfg.StateDir, Rootless: rootlessEngine(cfg.Engine), Stacks: s.stacks,
+		Proposals: handoverProposals{props}, Now: now, Log: log})
 	maps.Copy(s.commands, stationProposalCommands(props))
+	maps.Copy(s.commands, s.handoverCommands())
 	return s
 }
 
@@ -68,13 +76,13 @@ func (s *stationService) register(r *control.Registry, stateDir string) (err err
 	if s.access, err = openStationAccess(stateDir); err != nil {
 		return err
 	}
-	return errors.Join(r.Register(control.StationAccessShowCommand, reading(s.handleAccessShow)),
+	return errors.Join(registerHandoverCommands(r, s.handovers), r.Register(control.StationAccessShowCommand, reading(s.handleAccessShow)),
 		r.Register(control.StationAccessSetCommand, changing(s.handleAccessSet)))
 }
 
 // run opens the channels and serves them until ctx ends.
 func (s *stationService) run(ctx context.Context) {
-	serving := []func(context.Context){s.syncStations}
+	serving := []func(context.Context){s.syncStations, s.handovers.Run}
 	for _, a := range s.accounts.List {
 		if ep, ok := s.endpoints[a.Role]; ok {
 			serving = append(serving, func(ctx context.Context) { s.serveChannel(ctx, a.Role, ep) })
@@ -120,18 +128,18 @@ func (s *stationService) handle(ctx context.Context, srv *server, role string, c
 			wait = control.ReadTimeout
 		}
 		_ = conn.SetReadDeadline(time.Now().Add(wait))
-		raw, err := control.ReadFrame(br, control.StationMaxRequest(role))
+		raw, err := control.ReadFrame(br, control.StationMaxFrame(role))
 		start = time.Now()
 		if err != nil {
 			srv.readFailed(ctx, conn, uid, start, err)
 			return
 		}
 		fields, resp, keep := s.dispatch(ctx, srv, uid, role, raw)
-		code := ""
 		if resp.Error != nil {
-			code = resp.Error.Code
+			srv.record(fields, start, resp.Error.Code)
+		} else if !laterPiece(raw, fields.Command) {
+			srv.record(fields, start, "")
 		}
-		srv.record(fields, start, code)
 		if !srv.respond(conn, resp) {
 			return
 		}
@@ -162,6 +170,9 @@ func (s *stationService) dispatch(ctx context.Context, srv *server, uid uint32, 
 	command, ok := s.commands[req.Command]
 	if !ok || !slices.Contains(command.roles, role) {
 		return fields, errorResponse(control.ErrNotAllowed()), true
+	}
+	if len(raw) > control.StationMaxQuestion(role, req.Command) {
+		return fields, errorResponse(control.NewError(control.CodeTooLarge, "request is too large")), false
 	}
 	access := command.AccessFor(req.Args)
 	fields.Command, fields.Class, fields.Scope = req.Command, access.Class, access.Scope

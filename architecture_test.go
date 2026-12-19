@@ -248,9 +248,15 @@ func commandRules() []archtest.Rule {
 	}
 }
 
-// stationRules keep one place that connects a control station to a host.
+// stationRules keep one place that connects a control station to a host, and what it leads apart from the service.
 func stationRules() []archtest.Rule {
 	return []archtest.Rule{
+		{
+			Name:  "handover-knows-the-proposals-and-the-archive-only",
+			Files: archtest.Files{Under: []string{"internal/handover"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/control", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/nofollow", "internal/proposals"),
+			Hint:  "the handovers sit below the service, which hands them the stacks and the store of the proposals, so root uses their files without the service",
+		},
 		{
 			Name:  "stationdial-knows-the-ways-to-a-host-only",
 			Files: archtest.Files{Under: []string{"internal/stationdial"}},

@@ -335,3 +335,58 @@ func TestWriteRefusesWhatNoImportTakesAndLinksInThePath(t *testing.T) {
 		t.Errorf("an ended context: %v", err)
 	}
 }
+
+// packFor writes the archive of c for a new key, which it returns, and for nobody else.
+func packFor(t *testing.T, c Content) (archive []byte, key *age.X25519Identity) {
+	t.Helper()
+	key, err := age.GenerateX25519Identity()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var b bytes.Buffer
+	if err := WriteFor(context.Background(), &b, key.Recipient().String(), c); err != nil {
+		t.Fatal(err)
+	}
+	return b.Bytes(), key
+}
+
+func TestAnArchiveForAHostOpensWithItsKeyAlone(t *testing.T) {
+	c := demo(t)
+	c.Manifest.Receipt = "demo-receipt"
+	data, key := packFor(t, c)
+	_, other := packFor(t, c)
+	var plain bytes.Buffer
+	m, err := DecryptWith(&plain, bytes.NewReader(data), key.String())
+	if err != nil || m.Receipt != "demo-receipt" || m.Stack != "shop" || entriesOf(t, plain.Bytes())["stack/secrets.env"] == nil {
+		t.Fatalf("%+v, %v", m, err)
+	}
+	if bytes.Contains(data, []byte("demo-receipt")) {
+		t.Error("the receipt is readable in the archive")
+	}
+	for _, identity := range []string{other.String(), "nothing", passphrase(t)} {
+		if _, err := DecryptWith(io.Discard, bytes.NewReader(data), identity); !errors.Is(err, ErrKey) {
+			t.Errorf("another key: %v", err)
+		}
+	}
+	if _, err := DecryptWith(io.Discard, bytes.NewReader(data[:len(data)-1]), key.String()); err == nil {
+		t.Error("an archive that is cut off was taken")
+	}
+	if _, err := Decrypt(io.Discard, bytes.NewReader(data), passphrase(t)); !errors.Is(err, ErrPassphrase) {
+		t.Errorf("a passphrase: %v", err)
+	}
+}
+
+func TestOnlyAnArchiveForAHostHasAReceiptAndNeedsOne(t *testing.T) {
+	c, pass := demo(t), passphrase(t)
+	_, key := packFor(t, func() Content { c := c; c.Manifest.Receipt = "demo-receipt"; return c }())
+	if err := WriteFor(context.Background(), io.Discard, key.Recipient().String(), c); err == nil {
+		t.Error("an archive without a receipt was written")
+	}
+	c.Manifest.Receipt = "demo-receipt"
+	if err := WriteFor(context.Background(), io.Discard, "age1nobody", c); err == nil || ValidRecipient("age1nobody") || !ValidRecipient(key.Recipient().String()) {
+		t.Error("a recipient that is no key was taken")
+	}
+	if m, err := Decrypt(io.Discard, bytes.NewReader(pack(t, c, pass)), pass); err != nil || m.Receipt != "" {
+		t.Errorf("an archive with a passphrase: %q, %v", m.Receipt, err)
+	}
+}

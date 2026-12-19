@@ -65,7 +65,7 @@ func newControlCommand(program *cobracli.Program, state *notRunning, secrets *re
 			"channel: " + control.StationUser + " for the role read, whose stations ask for the status, load, alerts,\n" +
 			"last backup, open updates and stacks of this host, and\n" +
 			control.StationProposeUser + " for the role propose, whose stations may also send proposals of the kind host-change and, to the\n" +
-			"deploy services, restart, update (within the update rule) or deploy of a stack, list them and withdraw them, each station its own only; an administrator of this host decides on them as on any other\n" +
+			"deploy services, restart, update (within the update rule) or deploy of a stack, list them and withdraw them, each station its own only, or lead the handover of a stack to or from this host; an administrator of this host decides on them as on any other\n" +
 			"('qhost help proposals'). The role comes from the account alone. The host service records every request with the\n" +
 			"id of the station in the action log ('qhost audit'). list shows the stations of both key files with their role,\n" +
 			"the fingerprint of their key and the time of their latest request; it needs no sudo for an administrator. invite\n" +
@@ -117,6 +117,8 @@ func newControlServeCommand() *cobra.Command {
 					return json.Marshal(controlserve.Stacks(client.WithStation(ctx, id), stationStackSources(ownStationAccount())))
 				case control.StationStackProposalQuestion(command):
 					return controlserve.StackProposals(client.WithStation(ctx, id), command, args, stationStackSources(ownStationAccount()))
+				case control.StationHandoverQuestion(command):
+					return controlserve.Handovers(client.WithStation(ctx, id), command, args, stationStackSources(ownStationAccount()))
 				}
 				var out json.RawMessage
 				err := client.Do(client.WithStation(ctx, id), ownStationEndpoint(), controlserve.AskTimeout, command, args, &out)

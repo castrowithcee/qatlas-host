@@ -54,6 +54,36 @@ type Content struct {
 // Write writes the archive of c, encrypted with passphrase, into w. It reads everything once before it writes, so a name
 // no import accepts ends it early and the manifest names what is left out.
 func Write(ctx context.Context, w io.Writer, passphrase string, c Content) error {
+	to, err := age.NewScryptRecipient(passphrase)
+	if err != nil {
+		return err
+	}
+	to.SetWorkFactor(workFactor)
+	// Whoever has the passphrase is trusted with it; only a handover proves its import with a receipt.
+	c.Manifest.Receipt = ""
+	return writeTo(ctx, w, to, c)
+}
+
+// WriteFor is Write for the one host whose public key recipient is, an X25519 recipient of age in its text form. The
+// manifest must carry the receipt of the handover.
+func WriteFor(ctx context.Context, w io.Writer, recipient string, c Content) error {
+	to, err := age.ParseX25519Recipient(recipient)
+	if err != nil {
+		return errors.New("the recipient of the archive is no public key of age")
+	}
+	if c.Manifest.Receipt == "" {
+		return errors.New("an archive for a recipient needs a receipt")
+	}
+	return writeTo(ctx, w, to, c)
+}
+
+// ValidRecipient reports whether WriteFor takes recipient.
+func ValidRecipient(recipient string) bool {
+	_, err := age.ParseX25519Recipient(recipient)
+	return err == nil
+}
+
+func writeTo(ctx context.Context, w io.Writer, to age.Recipient, c Content) error {
 	c.Manifest.Format, c.Manifest.IDs = manifestFormat, c.Rootless
 	scan, err := look(ctx, c)
 	if err != nil {
@@ -67,11 +97,6 @@ func Write(ctx context.Context, w io.Writer, passphrase string, c Content) error
 	if len(data) > maxManifest {
 		return errors.New("the stack has too many files for the manifest of an archive")
 	}
-	to, err := age.NewScryptRecipient(passphrase)
-	if err != nil {
-		return err
-	}
-	to.SetWorkFactor(workFactor)
 	enc, err := age.Encrypt(w, to)
 	if err != nil {
 		return fmt.Errorf("start the encryption: %w", err)

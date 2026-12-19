@@ -19,17 +19,21 @@ const (
 	codeNotExecutable   = "not-executable"
 )
 
-// coupledCommands are the commands about the proposals on a coupled host, which the server does not offer, the read
-// one included.
-var coupledCommands = []string{control.ControlProposeCommand, control.ControlProposalsCommand, control.ControlWithdrawCommand}
+// coupledCommands are the commands that reach or concern another host, which the server does not offer, the read ones
+// included: those about the proposals on a coupled host and those about the handovers of stacks.
+var coupledCommands = []string{control.ControlProposeCommand, control.ControlProposalsCommand, control.ControlWithdrawCommand,
+	control.HandoverListCommand, control.HandoverOpenCommand, control.HandoverBeginCommand, control.HandoverDoneCommand}
 
 func isCoupled(e tools.Entry) bool {
-	return e.Exec == tools.ExecHostService && slices.Contains(coupledCommands, e.Command)
+	return slices.Contains(coupledCommands, e.Command)
 }
 
 // mcpWay says how a function gets done that the user may not run through the server. It is empty for one that every
 // user with access may run.
 func mcpWay(e tools.Entry) string {
+	if isCoupled(e) && e.Exec == tools.ExecDeployService {
+		return "It belongs to the move of a stack between two hosts, which only a person at a terminal decides and leads."
+	}
 	if isCoupled(e) {
 		return "It reaches another host; run it on the command line with 'qhost control propose', 'qhost control proposals' or 'qhost control withdraw'."
 	}

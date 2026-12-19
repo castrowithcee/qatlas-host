@@ -330,7 +330,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
-	grantSvc.containerStack, upd.grants, upd.changelog.waits.now, containers.history = containers.ownStack, grantSvc, grantNow, metrics.history
+	grantSvc.containerStack, upd.grants, upd.changelog.waits.now, containers.history, stations.stacks.containers = containers.ownStack, grantSvc, grantNow, metrics.history, containers.stackContainers
 	eng.history.Store(metrics.history)
 	projects, _ := cfg.Deployer.(projectRunner)
 	if err := errors.Join(registerInspectCommands(registry, repo, dock, projects, log, hooks), registerRemoveCommands(registry, eng, cfg, containers, grantStore, metrics.store)); err != nil {
