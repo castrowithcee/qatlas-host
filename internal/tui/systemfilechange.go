@@ -105,7 +105,7 @@ func (m *Model) fileKey(v *fileView, id kittui.ActionID) func() tea.Cmd {
 		return func() tea.Cmd { return m.fileEditKey(v) }
 	case v.preview != nil:
 		return nil
-	case id == actAdd, id == actRename, id == actCopy, id == actRemove:
+	case id == actAdd, id == actRename, id == actCopy, id == actRemove, id == actRights && v.rules.rights != nil:
 		return func() tea.Cmd {
 			if b := m.fileBrowser(v); b != nil {
 				r, _ := b.Act(id)

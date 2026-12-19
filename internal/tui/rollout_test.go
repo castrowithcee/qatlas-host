@@ -44,6 +44,12 @@ type heldRollout struct {
 func startHeld(t *testing.T, b *fakeBackend, stacks ...string) *heldRollout {
 	t.Helper()
 	m, f := pageModel(t, i18n.English, b, false, wideWidth, 40)
+	return holdRollout(t, m, f, stacks...)
+}
+
+// holdRollout is startHeld on a model that shows the page and runs commands through f.
+func holdRollout(t *testing.T, m *Model, f *fakeRoot, stacks ...string) *heldRollout {
+	t.Helper()
 	m.now = func() time.Time { return progressNow }
 	h := &heldRollout{m: m, f: f}
 	m.root.bg = func(cmd *exec.Cmd) error {
