@@ -62,7 +62,7 @@ func registerDumpCommand(r *control.Registry, c *containerService, cfg Config, m
 	for name, cmd := range map[string]control.Command{
 		control.BackupDumpsCommand: changing(d.handle), control.BackupDumpsLastCommand: reading(d.handleLast),
 		control.BackupRestorePartsCommand: reading(d.handleParts), control.BackupDumpLoadCommand: changing(d.handleLoad),
-		control.BackupRestoreCreateCommand: changing(d.handleCreate),
+		control.BackupRestoreCreateCommand: changing(d.handleCreate), control.BackupEngineCommand: reading(d.handleEngine),
 	} {
 		if err := r.Register(name, cmd); err != nil {
 			return err

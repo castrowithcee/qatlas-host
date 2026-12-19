@@ -18,25 +18,33 @@ type fakeRestore struct {
 	calls             []string
 }
 
-func (f *fakeRestore) Parts(context.Context, string) (StackParts, error) { return f.parts, nil }
-func (f *fakeRestore) Stop(_ context.Context, stack string) error {
-	f.calls = append(f.calls, "stop "+stack)
+// stackAt names the stack with its engine, when it is not the system engine.
+func stackAt(engine, stack string) string {
+	if engine == "" {
+		return stack
+	}
+	return stack + "@" + engine
+}
+
+func (f *fakeRestore) Parts(context.Context, string, string) (StackParts, error) { return f.parts, nil }
+func (f *fakeRestore) Stop(_ context.Context, engine, stack string) error {
+	f.calls = append(f.calls, "stop "+stackAt(engine, stack))
 	return nil
 }
-func (f *fakeRestore) Start(_ context.Context, stack string) error {
-	f.calls = append(f.calls, "start "+stack)
+func (f *fakeRestore) Start(_ context.Context, engine, stack string) error {
+	f.calls = append(f.calls, "start "+stackAt(engine, stack))
 	return f.startErr
 }
-func (f *fakeRestore) Create(_ context.Context, stack string) ([]StackVolume, error) {
-	f.calls = append(f.calls, "create "+stack)
+func (f *fakeRestore) Create(_ context.Context, engine, stack string) ([]StackVolume, error) {
+	f.calls = append(f.calls, "create "+stackAt(engine, stack))
 	return f.created, nil
 }
-func (f *fakeRestore) FirstRun(_ context.Context, stack string) error {
-	f.calls = append(f.calls, "first-run "+stack)
+func (f *fakeRestore) FirstRun(_ context.Context, engine, stack string) error {
+	f.calls = append(f.calls, "first-run "+stackAt(engine, stack))
 	return f.startErr
 }
-func (f *fakeRestore) LoadDump(_ context.Context, stack, service string) error {
-	f.calls = append(f.calls, "load "+stack+" "+service)
+func (f *fakeRestore) LoadDump(_ context.Context, engine, stack, service string) error {
+	f.calls = append(f.calls, "load "+stackAt(engine, stack)+" "+service)
 	return f.loadErr
 }
 

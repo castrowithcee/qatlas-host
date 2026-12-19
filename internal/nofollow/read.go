@@ -12,13 +12,21 @@ const maxLink = 4096
 
 // Stat describes the folder itself, with the owner and all mode bits in Sys.
 func (d *Dir) Stat() (fs.FileInfo, error) {
+	f, err := d.File()
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	return f.Stat()
+}
+
+// File opens the folder itself once more, for what a Dir does not read.
+func (d *Dir) File() (*os.File, error) {
 	fd, err := unix.Openat(d.fd, ".", dirFlags, 0)
 	if err != nil {
 		return nil, &Error{"stat", d.path, err}
 	}
-	f := os.NewFile(uintptr(fd), d.path)
-	defer f.Close()
-	return f.Stat()
+	return os.NewFile(uintptr(fd), d.path), nil
 }
 
 // Readlink returns the target of the child link name as it is written; nothing follows it.

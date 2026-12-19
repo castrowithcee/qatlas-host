@@ -23,6 +23,7 @@ const (
 	textHeadMovePorts     kittui.TextID = "movecheck.head.ports"
 	textHeadMoveImages    kittui.TextID = "movecheck.head.images"
 	textHeadMoveUnchecked kittui.TextID = "movecheck.head.unchecked"
+	textMcEngine          kittui.TextID = "movecheck.engine"
 	textMcExport          kittui.TextID = "movecheck.export"
 	textMcImport          kittui.TextID = "movecheck.import"
 	textMcExportOK        kittui.TextID = "movecheck.export.ok"
@@ -57,11 +58,6 @@ var moveIssueTexts = map[string][4]string{
 		"Install the recipe on the other host instead of moving the stack.",
 		"Der Stack gehört zu einem Rezept von qhost, das ihn auf jedem Host selbst einrichtet.",
 		"Installiere das Rezept auf dem anderen Host, statt den Stack zu verschieben."},
-	control.StackMoveNotSystem: {
-		"The stack runs in a rootless engine, and only stacks of the system engine can move.",
-		"Move only stacks of the system engine.",
-		"Der Stack läuft in einer Rootless-Engine, und nur Stacks der System-Engine lassen sich verschieben.",
-		"Verschiebe nur Stacks der System-Engine."},
 	control.StackMoveUncommitted: {
 		"The stack folder has changes that are not committed, and the move takes only the committed state.",
 		"Commit the changes or discard them.",
@@ -177,6 +173,7 @@ func moveCheckEnglish() map[kittui.TextID]string {
 		textHeadMovePorts:     "Ports the stack publishes (%d)",
 		textHeadMoveImages:    "Images (%d)",
 		textHeadMoveUnchecked: "Could not be checked (%d)",
+		textMcEngine:          "Rootless engine",
 		textMcExport:          "Export to another host",
 		textMcImport:          "Import into a source that exists",
 		textMcExportOK:        "possible",
@@ -222,6 +219,7 @@ func moveCheckGerman() map[kittui.TextID]string {
 		textHeadMovePorts:     "Ports, die der Stack veröffentlicht (%d)",
 		textHeadMoveImages:    "Images (%d)",
 		textHeadMoveUnchecked: "Konnte nicht geprüft werden (%d)",
+		textMcEngine:          "Rootless Engine",
 		textMcExport:          "Export auf einen anderen Host",
 		textMcImport:          "Import in eine bestehende Quelle",
 		textMcExportOK:        "möglich",

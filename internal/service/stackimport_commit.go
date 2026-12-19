@@ -31,8 +31,8 @@ func (x *stackImport) handleCommit(ctx context.Context, raw json.RawMessage) (an
 		return nil, err
 	}
 	src := x.d.c.eng.byPath(a.Source)
-	if src == nil || rootlessEngine(x.moves.engine) {
-		return nil, control.NewError(control.CodeNoSuchSource, "no source of the system engine is bound to this folder")
+	if src == nil {
+		return nil, control.NewError(control.CodeNoSuchSource, "no source is bound to this folder")
 	}
 	staged := filepath.Join(src.conf.Path, control.StackImportPlace, a.Stack)
 	if info, err := os.Lstat(staged); err != nil || !info.IsDir() {

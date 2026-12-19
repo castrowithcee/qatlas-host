@@ -68,6 +68,7 @@ var overview = map[string]struct {
 	"removals/<stack>.json":                                                             {Reason: "the record of an unfinished removal, a few lines that go when the removal is complete"},
 	"dumps/result.json":                                                                 {Reason: "the last dump of each database and the result of the run, replaced by the next run; no storage view lists it yet"},
 	"/var/lib/qhost-backup/dumps (host service)":                                        {Reason: "a summary of the last dumps that the backup unit hands to the host service, a few lines that no list or storage view shows"},
+	"engines.json of the last backup and of the running one":                            {Reason: "a record of a few lines for the restore on another host, which the regular backup keeps for root only and no service can read"},
 	"<file>.tar.age (manifest.json, its first entry)":                                   {Reason: "a file the admin names and carries to another host, not in a state folder"},
 	"control-key.json":                                                                  {Reason: "the permanent SSH key of this instance as a control station; it is never listed or measured"},
 	"control-backup-keys.json":                                                          {Reason: "the backup keys of the coupled hosts, encrypted; nothing trims them, because a key is needed just when its host is lost"},

@@ -120,9 +120,9 @@ func (msg archiveMsg) applyTo(m *Model) {
 		return
 	}
 	l := msg.listing
-	pick := m.newSettingsForm(formBackupImportPick, textTitleBkImportPick, []kittui.FormField{
-		choiceField("path", textFieldBkiPath, textHintBkiPath, archiveChoices(l), "/"),
-		textField("to", textFieldBkrTo, textHintBkrTo, "/"), textField("stack", textFieldBkiStack, textHintBkiStack, "")})
+	fields := []kittui.FormField{choiceField("path", textFieldBkiPath, textHintBkiPath, archiveChoices(l), "/"),
+		textField("to", textFieldBkrTo, textHintBkrTo, "/"), textField("stack", textFieldBkiStack, textHintBkiStack, "")}
+	pick := m.newSettingsForm(formBackupImportPick, textTitleBkImportPick, append(fields, m.restoreEngineFields()...))
 	if pick == nil {
 		return
 	}
@@ -154,7 +154,7 @@ func (m *Model) submitBackupImportPick(f *settingsForm, v map[kittui.FieldID]kit
 		to = "/"
 	}
 	if stack != "" {
-		return m.importStackParts(f, file, stack)
+		return m.importStackParts(f, v, file, stack)
 	}
 	where := string(v["path"].Choice)
 	place := m.text.Lookup(textBkrPlaceOld)
@@ -183,13 +183,16 @@ type importStackMsg struct {
 
 // importStackParts asks the deploy service for the parts of the stack. The planner names them after a target and a
 // snapshot that it does not read for the parts, so placeholders stand in for both.
-func (m *Model) importStackParts(f *settingsForm, file, stack string) tea.Cmd {
+func (m *Model) importStackParts(f *settingsForm, v map[kittui.FieldID]kittui.FormValue, file, stack string) tea.Cmd {
 	plan := m.bk.reg.stackArgs
 	if plan == nil {
 		f.problem(m.text.Lookup(textBkrStackUnavailable), m.text.Lookup(textFormFix))
 		return nil
 	}
-	ctx := m.ctx
+	ctx, ok := m.restoreCtx(f, v, stack)
+	if !ok {
+		return nil
+	}
 	return func() tea.Msg { return stackPartsOf(ctx, plan, file, stack) }
 }
 

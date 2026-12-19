@@ -6,7 +6,7 @@ screens: ["title:title.movecheck"]
 ---
 # Move check of a stack
 
-{movecheck} shows what moving the stack to another host would take along and what stops it. It only reads: nothing is changed, copied or started. The sheet opens at once and fills as soon as the check is done. Scroll it with the arrow keys, and {no} or {enter} closes it.
+{movecheck} shows what moving the stack to another host would take along and what stops it. It only reads: nothing is changed, copied or started. For a stack of a rootless engine the sheet names the engine first: that stack goes only into a rootless engine of the other host. The sheet opens at once and fills as soon as the check is done. Scroll it with the arrow keys, and {no} or {enter} closes it.
 
 The sheet starts with the verdict:
 

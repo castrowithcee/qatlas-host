@@ -10,11 +10,6 @@ import (
 // importIssueTexts are the words of each code of a block of the import: the reason and the fix, English then German. A
 // code this version does not know shows the words of the service.
 var importIssueTexts = map[string][4]string{
-	control.StackImportNotSystem: {
-		"The stack ran in a rootless engine, and only stacks of the system engine are imported.",
-		"Export the stack from the system engine.",
-		"Der Stack lief in einer Rootless-Engine, und nur Stacks der System-Engine werden importiert.",
-		"Exportiere den Stack aus der System-Engine."},
 	control.StackImportNameTaken: {
 		"A stack of this name exists already on this host.",
 		"Remove or rename the other stack first.",

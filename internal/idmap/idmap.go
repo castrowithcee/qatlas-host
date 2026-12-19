@@ -103,6 +103,78 @@ func (a Map) Outside(id uint64) (uint64, bool) {
 	return 0, false
 }
 
+// Inside returns the namespace ID that stands for the ID id of the parent namespace, and false when no range covers it.
+func (a Map) Inside(id uint64) (uint64, bool) {
+	for _, r := range a {
+		if id >= r.Outside && id-r.Outside < r.Count {
+			return r.Inside + (id - r.Outside), true
+		}
+	}
+	return 0, false
+}
+
+// maxID is one above the highest ID there is; the kernel reads 1<<32-1 as no ID.
+const maxID = 1<<32 - 1
+
+// Check normalizes a mapping that comes from a file or an argument. It refuses one that is empty, reaches beyond the
+// 32 bits of an ID, or overlaps on either side, so each ID has one counterpart at most.
+func Check(in Map) (Map, error) {
+	if len(in) == 0 {
+		return nil, errors.New("id map is empty")
+	}
+	for _, r := range in {
+		if r.Count == 0 || r.Count > maxID || r.Inside > maxID-r.Count || r.Outside > maxID-r.Count {
+			return nil, errors.New("id map has a range that is empty or beyond 32 bits")
+		}
+	}
+	turned := make(Map, len(in))
+	for i, r := range in {
+		turned[i] = Range{Inside: r.Outside, Outside: r.Inside, Count: r.Count}
+	}
+	if _, err := Normalize(turned); err != nil {
+		return nil, err
+	}
+	return Normalize(in)
+}
+
+// Covers reports whether every parent ID the mapping b stands for lies in a range of own, each given as its first ID
+// and its count in Outside and Count.
+func Covers(own []Range, b Map) bool {
+	for _, r := range b {
+		for next, end := r.Outside, r.Outside+r.Count; next < end; {
+			found := false
+			for _, o := range own {
+				if next >= o.Outside && next-o.Outside < o.Count {
+					next, found = o.Outside+o.Count, true
+					break
+				}
+			}
+			if !found {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+// Arg writes the mapping as one argument, "<inside>:<outside>:<count>" for each range, separated by commas.
+func (a Map) Arg() string {
+	parts := make([]string, len(a))
+	for i, r := range a {
+		parts[i] = fmt.Sprintf("%d:%d:%d", r.Inside, r.Outside, r.Count)
+	}
+	return strings.Join(parts, ",")
+}
+
+// ParseArg reads what Arg wrote and checks it as Check does.
+func ParseArg(s string) (Map, error) {
+	m, err := Parse(strings.NewReplacer(":", " ", ",", "\n").Replace(s))
+	if err != nil {
+		return nil, err
+	}
+	return Check(m)
+}
+
 // String is the map as the kernel prints it, one range per line.
 func (a Map) String() string {
 	var b strings.Builder

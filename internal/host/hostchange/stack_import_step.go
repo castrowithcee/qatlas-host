@@ -7,7 +7,6 @@ import (
 	"io"
 	"io/fs"
 	"os"
-	"os/exec"
 	"os/signal"
 	"path"
 	"slices"
@@ -20,29 +19,21 @@ type importHost struct {
 	// stage, dumps and volumes are StackImportStage, DeployStageDir and dockerVolumes.
 	stage, dumps, volumes string
 	// run runs a program and returns its standard output; the error holds what it said.
-	run    func(ctx context.Context, argv ...string) (string, error)
+	run func(ctx context.Context, argv ...string) (string, error)
+	// runAs is run for the engine of a user, with the rights of that user.
+	runAs  func(uid, gid int) func(ctx context.Context, argv ...string) (string, error)
 	chown  func(name string, uid, gid int) error
 	mounts func() ([]string, error)
 }
 
-var importEnv = importHost{stage: StackImportStage, dumps: DeployStageDir, volumes: dockerVolumes, run: runImportCommand, chown: os.Lchown, mounts: mountPoints}
+var importEnv = importHost{stage: StackImportStage, dumps: DeployStageDir, volumes: dockerVolumes, run: runImportCommand, runAs: runAsUser, chown: os.Lchown, mounts: mountPoints}
 
 // runImportCommand runs a program in a process group of its own, so that Ctrl-C reaches the step, which takes the
 // import back, and not the program it needs for that.
 func runImportCommand(ctx context.Context, argv ...string) (string, error) {
 	cmd := systemCommand(ctx, Command{Argv: argv})
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
-	out, err := cmd.Output()
-	var exit *exec.ExitError
-	if errors.As(err, &exit) {
-		if text := strings.TrimSpace(string(exit.Stderr)); text != "" {
-			err = fmt.Errorf("%s: %w: %s", argv[0], err, text)
-		}
-	}
-	if ctx.Err() != nil {
-		err = ctx.Err()
-	}
-	return string(out), err
+	return importOutput(ctx, cmd)
 }
 
 // importRun is one import with what it made so far, which is what a failure takes back.
@@ -52,6 +43,13 @@ type importRun struct {
 	passphrase string
 	progress   io.Writer
 	parts      StackImportParts
+	// ctx reaches the deploy service of the engine of the import, also when it is taken back.
+	ctx context.Context
+	// eng is the rootless engine, nil for the system engine, and uid and gid are who gets what belongs to nobody else: its
+	// user, or root. byRoot says that root made the folder for that user.
+	eng      *RootlessEngine
+	uid, gid int
+	byRoot   bool
 
 	// parents are the folders made above the folder, the topmost first; folder is the one the import made.
 	parents []string
@@ -84,7 +82,17 @@ func runStackImportStep(ctx context.Context, c Command) error {
 	// The signals stay caught until everything is taken back.
 	defer stop()
 	x := &importRun{h: importEnv, r: r, passphrase: string(c.Secret), progress: liveOf(ctx)}
-	return x.run(signals)
+	run := signals
+	if r.Engine != "" {
+		var eng *RootlessEngine
+		if run, eng, err = stackImport.Engine(signals, r.Engine); err == nil {
+			err = x.attach(eng)
+		}
+		if err != nil {
+			return fmt.Errorf("the engine %s cannot be used; nothing was imported: %w", r.Engine, err)
+		}
+	}
+	return x.run(run)
 }
 
 type importStep struct {
@@ -107,6 +115,7 @@ func (x *importRun) steps() []importStep {
 }
 
 func (x *importRun) run(ctx context.Context) error {
+	x.ctx = ctx
 	defer os.RemoveAll(x.h.stage)
 	for _, s := range x.steps() {
 		_, _ = fmt.Fprintln(x.progress, s.text+" ...")
@@ -121,7 +130,7 @@ func (x *importRun) run(ctx context.Context) error {
 			return x.undo(err)
 		}
 	}
-	_ = os.RemoveAll(path.Join(x.h.dumps, x.parts.Stack))
+	_ = x.remove(context.WithoutCancel(ctx), path.Join(x.h.dumps, x.parts.Stack))
 	x.setUp(ctx)
 	return nil
 }
@@ -151,7 +160,7 @@ func (x *importRun) unpack(ctx context.Context) error {
 		return errors.New("the archive names a stack, a volume or a dump that cannot be used")
 	}
 	x.parts = p
-	return nil
+	return x.checkStage(ctx)
 }
 
 // look checks once more, with everything unpacked, that nothing the import makes is there, and notes the images.
@@ -216,16 +225,17 @@ const (
 	composeVolumeLabel  = "com.docker.compose.volume"
 )
 
-// own gives an entry to root, without write permission for anybody else: the number of an owner from the old host may
-// be another account here.
+// own gives an entry to root or to the user of the rootless engine, without write permission for anybody else: the number
+// of an owner from the old host may be another account here.
 func (x *importRun) own(name string, mode fs.FileMode) error {
-	if err := x.h.chown(name, 0, 0); err != nil {
+	if err := x.h.chown(name, x.uid, x.gid); err != nil {
 		return err
 	}
 	return os.Chmod(name, mode)
 }
 
-// stackFolder gives the stack folder in the private folder and its secrets.env to root and returns it.
+// stackFolder gives the stack folder in the private folder and its secrets.env to the owner of the import (own) and
+// returns it.
 func (x *importRun) stackFolder() (string, error) {
 	from := path.Join(x.h.stage, "stack")
 	info, err := os.Lstat(from)
@@ -246,6 +256,12 @@ func (x *importRun) files(ctx context.Context) error {
 	}
 	if err := x.settings(from); err != nil {
 		return err
+	}
+	if x.eng != nil {
+		if err := x.makeEngineFolder(); err != nil {
+			return err
+		}
+		return x.placeFolder(ctx, from)
 	}
 	if err := x.makeFolder(); err != nil {
 		return err
@@ -345,7 +361,7 @@ func (x *importRun) fillVolumes(ctx context.Context) error {
 		if strings.TrimSpace(out) != to {
 			return fmt.Errorf("the volume %s lies at %s; only volumes in %s can be filled", v.Name, strings.TrimSpace(out), x.h.volumes)
 		}
-		if err := x.copy(ctx, path.Join(x.h.stage, "volumes", v.Key), to); err != nil {
+		if err := x.fill(ctx, path.Join(x.h.stage, "volumes", v.Key), to); err != nil {
 			return err
 		}
 	}
@@ -353,7 +369,10 @@ func (x *importRun) fillVolumes(ctx context.Context) error {
 }
 
 // placeDumps puts the dumps where the deploy service reads them.
-func (x *importRun) placeDumps(context.Context) error {
+func (x *importRun) placeDumps(ctx context.Context) error {
+	if x.eng != nil {
+		return x.placeEngineDumps(ctx)
+	}
 	dir := path.Join(x.h.dumps, x.parts.Stack)
 	if len(x.parts.Dumps) > 0 {
 		x.dumps = true

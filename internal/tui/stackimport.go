@@ -3,6 +3,7 @@ package tui
 import (
 	"encoding/json"
 	"errors"
+	"maps"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -36,6 +37,7 @@ const (
 	fieldImportPass   = "passphrase"
 	fieldImportFolder = "folder"
 	fieldImportInto   = "into"
+	fieldImportEngine = "engine"
 	// importOwn is the choice of a stack folder of its own, in place of a source that exists.
 	importOwn = "own"
 )
@@ -67,24 +69,40 @@ func (m *Model) openStackImport() tea.Cmd {
 	if targets := m.importTargets(); len(targets) > 0 {
 		fields = append(fields, m.importIntoField(targets))
 	}
-	f := m.newSettingsForm(formStackImport, textTitleStackImport, append(fields,
-		textField(fieldImportFolder, textFieldImportFolder, textHintImportFolder, "")))
+	fields = append(fields, textField(fieldImportFolder, textFieldImportFolder, textHintImportFolder, ""))
+	f := m.newSettingsForm(formStackImport, textTitleStackImport, append(fields, m.importEngineFields()...))
 	if f != nil {
 		f.form.SetLead(textLeadStackImport)
 	}
 	return m.openForm(f)
 }
 
-// importTargets are the sources of the system engine the stack can go into, by path. Rootless sources are left out, as
-// only a stack of the system engine is imported. The service decides again.
-func (m *Model) importTargets() []control.SourceStatus {
-	var out []control.SourceStatus
-	for _, s := range m.set.folderData {
-		if s.Engine == "" || s.Engine == control.EngineSystem {
-			out = append(out, s)
-		}
+// importEngineFields is the field for the engine of the import; a host with one engine has none.
+func (m *Model) importEngineFields() []kittui.FormField {
+	if !m.multiEngine() {
+		return nil
 	}
-	slices.SortFunc(out, func(a, b control.SourceStatus) int { return strings.Compare(a.Path, b.Path) })
+	choices := []kittui.Choice{choice(engineAuto, textImportEngineAuto)}
+	for _, e := range m.offeredEngines() {
+		choices = append(choices, kittui.Choice{ID: kittui.ChoiceID(e), Label: dataLabel(e)})
+	}
+	return []kittui.FormField{choiceField(fieldImportEngine, textFieldImportEngine, textHintImportEngine, choices, engineAuto)}
+}
+
+// importTargets are the sources the stack can go into, of every engine: those of the system engine first, each by path.
+// The preview blocks a source of an engine the archive does not fit, and the service decides again.
+func (m *Model) importTargets() []control.SourceStatus {
+	out := slices.Collect(maps.Values(m.set.folderData))
+	system := func(s control.SourceStatus) bool { return s.Engine == "" || s.Engine == control.EngineSystem }
+	slices.SortFunc(out, func(a, b control.SourceStatus) int {
+		if system(a) != system(b) {
+			if system(a) {
+				return -1
+			}
+			return 1
+		}
+		return strings.Compare(a.Path, b.Path)
+	})
 	return out
 }
 
@@ -99,7 +117,11 @@ func (m *Model) importIntoField(targets []control.SourceStatus) kittui.FormField
 		if s.Kind == control.SourceKindRemote {
 			id = textImportIntoRemote
 		}
-		field.Choices = append(field.Choices, choice(s.Path, kittui.TextID(kittui.Escape(t.Lookup(id, s.Path)))))
+		label := t.Lookup(id, s.Path)
+		if s.Engine != "" && s.Engine != control.EngineSystem {
+			label = t.Lookup(textImportIntoEngine, label, s.Engine)
+		}
+		field.Choices = append(field.Choices, choice(s.Path, kittui.TextID(kittui.Escape(label))))
 	}
 	return field
 }
@@ -136,6 +158,9 @@ func (m *Model) submitStackImport(f *settingsForm, v map[kittui.FieldID]kittui.F
 	f.imp = &d
 	f.form.SetLead(textLeadImportLoading)
 	ctx := m.ctx
+	if engine := string(v[fieldImportEngine].Choice); engine != "" && engine != engineAuto {
+		ctx = m.engineCtx(engine)
+	}
 	return func() tea.Msg {
 		p, err := b.StackImportPreview(ctx, d.file, d.passphrase, d.folder, d.into)
 		return importPreviewMsg{f: f, d: d, p: p, err: err}
@@ -186,7 +211,7 @@ func (m *Model) askImport(d importDraft, p stackimport.Preview) tea.Cmd {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 		return nil
 	}
-	args := []string{p.File, p.Folder, p.SHA256}
+	args := p.ActionArgs(!p.HostChecked)
 	note := ""
 	ask, askArgs := textAskImport, []any{kittui.Escape(p.Stack), kittui.Escape(p.Folder)}
 	switch {
@@ -194,11 +219,11 @@ func (m *Model) askImport(d importDraft, p stackimport.Preview) tea.Cmd {
 		m.failure = t.Lookup(kittui.TextError, t.Lookup(textImportIntoNoService))
 		return nil
 	case p.Into.Path != "":
-		args = append(args, hostchange.StackImportInto+p.Into.Path)
 		ask, askArgs = textAskImportInto, append(askArgs, kittui.Escape(p.Into.Path))
-	case !p.HostChecked:
-		args = append(args, hostchange.StackImportEnableDeploy)
+	case !p.HostChecked && !p.Rootless():
 		note = t.Lookup(textAskImportDeploy)
+	case p.Rootless():
+		note = t.Lookup(textAskImportRootless, kittui.Escape(p.Engine))
 	}
 	a := hostAsk{id: hostchange.ActionStackImport, args: args, secret: secret, mask: [][]byte{[]byte(d.passphrase)}, danger: true, live: true,
 		question: t.Lookup(ask, askArgs...), note: note, final: t.Lookup(textWhatImport),

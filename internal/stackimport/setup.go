@@ -41,6 +41,7 @@ const (
 	RouteService     = "route-service"
 	RouteNoProxy     = "route-no-proxy"
 	RouteUnreadable  = "route-unreadable"
+	RouteRootless    = "route-rootless"
 	PortThere        = "port-there"
 	PortClosed       = "port-closed"
 	PortUnknown      = "port-unknown"
@@ -90,14 +91,16 @@ func (r Route) LooksUpDNS() bool {
 func (o Outcome) pending() bool { return o.State == StateSetUp || o.State == StateUnchecked }
 
 var outcomes = map[string]Outcome{
-	RouteThere:       {State: StateThere, Why: "this host has the same route already", Fix: "If the domain does not reach the stack, remove the route and add it again."},
-	RouteTaken:       {State: StateConflict, Why: "the domain has another route on this host", Fix: "Remove that route or give it another domain, then add this one."},
-	RouteLabels:      {State: StateConflict, Why: "the labels of another stack or container on this host lead the domain elsewhere", Fix: "Remove the labels, then add the route."},
-	RouteInvalid:     {State: StateNotPossible, Why: "the archive names no usable domain, service, port or certificate for it", Fix: "Look at the route on the old host and add it by hand with 'sudo qhost route add'."},
-	RouteNoPort:      {State: StateNotPossible, Why: "the archive does not name the port or the certificate of the route", Fix: "Look them up on the old host with 'qhost route list', then add the route with its port."},
-	RouteService:     {State: StateNotPossible, Why: "the compose files of the stack have no such service", Fix: "Add a route to a service the stack has with 'sudo qhost route add'."},
-	RouteNoProxy:     {State: StateNotPossible, Why: "this host has no reverse proxy of qhost", Fix: "Install one with 'sudo qhost software install traefik' or 'sudo qhost software install caddy', before the import or after it, then add the route."},
-	RouteUnreadable:  {State: StateUnchecked, Why: "the list of routes of this host cannot be read, so nobody can tell whether the domain is free", Fix: "The import looks again as root before it adds the route."},
+	RouteThere:      {State: StateThere, Why: "this host has the same route already", Fix: "If the domain does not reach the stack, remove the route and add it again."},
+	RouteTaken:      {State: StateConflict, Why: "the domain has another route on this host", Fix: "Remove that route or give it another domain, then add this one."},
+	RouteLabels:     {State: StateConflict, Why: "the labels of another stack or container on this host lead the domain elsewhere", Fix: "Remove the labels, then add the route."},
+	RouteInvalid:    {State: StateNotPossible, Why: "the archive names no usable domain, service, port or certificate for it", Fix: "Look at the route on the old host and add it by hand with 'sudo qhost route add'."},
+	RouteNoPort:     {State: StateNotPossible, Why: "the archive does not name the port or the certificate of the route", Fix: "Look them up on the old host with 'qhost route list', then add the route with its port."},
+	RouteService:    {State: StateNotPossible, Why: "the compose files of the stack have no such service", Fix: "Add a route to a service the stack has with 'sudo qhost route add'."},
+	RouteNoProxy:    {State: StateNotPossible, Why: "this host has no reverse proxy of qhost", Fix: "Install one with 'sudo qhost software install traefik' or 'sudo qhost software install caddy', before the import or after it, then add the route."},
+	RouteUnreadable: {State: StateUnchecked, Why: "the list of routes of this host cannot be read, so nobody can tell whether the domain is free", Fix: "The import looks again as root before it adds the route."},
+	RouteRootless: {State: StateNotPossible, Why: "the stack goes into a rootless engine, which the reverse proxy reaches only through a port of the host",
+		Fix: "Add the route to the port by hand once the stack runs."},
 	PortThere:        {State: StateThere, Why: "the firewall of this host has the port open already"},
 	PortClosed:       {State: StateClosed, Why: "the firewall of the old host did not have it open, so it stays as it is"},
 	PortUnknown:      {State: StateNotPossible, Why: "the export could not read whether the firewall of the old host had it open", Fix: "Open the port by hand if it has to be reached from outside."},
@@ -164,10 +167,15 @@ func (p *Preview) route(a stackarchive.Route) Route {
 		port = "<port>"
 	}
 	r.Command = "sudo qhost route add " + r.Domain + " stack " + p.Stack + " " + r.Service + " " + port + " --cert " + good.Cert + " --confirm && sudo qhost stack deploy " + p.Stack
+	if p.Rootless() {
+		r.Command = "sudo qhost route add " + r.Domain + " host " + port + " --cert " + good.Cert + " --confirm"
+	}
 	switch {
 	case !slices.Contains(p.services, r.Service):
 		r.set(RouteService, "")
 		r.Command = ""
+	case p.Rootless():
+		r.set(RouteRootless, "")
 	case lacks:
 		r.set(RouteNoPort, "")
 	}
@@ -215,6 +223,8 @@ type Host struct {
 	Firewall error
 	Open     []hostfirewall.OpenPort
 	OpenErr  error
+	// Unprivileged is the first port a user without rights may listen on.
+	Unprivileged int
 	// Listening are the sockets of the host and the ports of its containers.
 	Listening []firewall.Port
 }
@@ -237,7 +247,22 @@ func (p Preview) AddHost(h Host) Preview {
 		}
 	}
 	p.takenPorts(h.Listening)
+	p.lowPorts(h.Unprivileged)
 	return p.clean()
+}
+
+// lowPorts names the ports that a rootless engine publishes only when the host lets its user, which qhost never changes.
+func (p *Preview) lowPorts(first int) {
+	if !p.Rootless() {
+		return
+	}
+	var low []string
+	for _, b := range p.bindings {
+		if b.From < first && b.From > 0 {
+			low = append(low, fmt.Sprintf("%s: port %d/%s", b.Service, b.From, b.Protocol))
+		}
+	}
+	p.unclear("low-ports", fmt.Sprintf("this host lets users listen only on ports from %d on (net.ipv4.ip_unprivileged_port_start), so the rootless engine may not be able to publish these", first), low)
 }
 
 // AddDNS adds the lookups of the domains whose route LooksUpDNS.

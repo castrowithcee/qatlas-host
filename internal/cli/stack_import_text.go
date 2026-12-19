@@ -23,6 +23,7 @@ func importText(p stackimport.Preview) string {
 		}
 	}
 	fmt.Fprintf(&b, "Import of the stack %s into %s\n%s\n", plainText(p.Stack), plainText(p.Folder), importSourceText(p))
+	b.WriteString(importEngineText(p))
 	still := "it stood still meanwhile"
 	if !p.Stopped {
 		still = "it kept running meanwhile, so its files need not fit together"
@@ -71,6 +72,24 @@ func importText(p stackimport.Preview) string {
 	return b.String()
 }
 
+// importEngineText names the rootless engine and what becomes of the owners, nothing for the system engine.
+func importEngineText(p stackimport.Preview) string {
+	if !p.Rootless() {
+		return ""
+	}
+	user, from, to := strings.TrimPrefix(p.Engine, rootlessPrefix), p.Owners.From, p.Owners.To
+	return fmt.Sprintf("It goes into the rootless engine of %s. The folder belongs to that user, and every owner in the archive, also in ACLs, gets the number it has in the range of the engine here:\n"+
+		"user IDs %s instead of %s, group IDs %s instead of %s (inside:outside:count).\n", user, to.UID.Arg(), from.UID.Arg(), to.GID.Arg(), from.GID.Arg())
+}
+
+// fullControl is what a container gets that reaches the engine itself.
+func fullControl(p stackimport.Preview) string {
+	if p.Rootless() {
+		return "full control over the engine and everything its user has"
+	}
+	return "full control over this host"
+}
+
 // importSourceText says what becomes of the folder, and that the import pushes when it does.
 func importSourceText(p stackimport.Preview) string {
 	switch into := p.Into; {
@@ -87,9 +106,10 @@ func importSourceText(p stackimport.Preview) string {
 
 func importRights(p stackimport.Preview) []string {
 	var out []string
+	full := fullControl(p)
 	for _, r := range p.Rights {
 		if r.Key == "privileged" || r.Key == "use_api_socket" {
-			out = append(out, "!! "+r.Service+": "+r.Key+" "+r.Value+" (full control over this host)")
+			out = append(out, "!! "+r.Service+": "+r.Key+" "+r.Value+" ("+full+")")
 		}
 	}
 	for _, m := range p.Mounts {
@@ -101,7 +121,7 @@ func importRights(p stackimport.Preview) []string {
 			line += " (read-only)"
 		}
 		if m.Socket {
-			line = "!! " + line + " (reaches the socket of the container engine: full control over this host)"
+			line = "!! " + line + " (reaches the socket of the container engine: " + full + ")"
 		}
 		out = append(out, line)
 	}

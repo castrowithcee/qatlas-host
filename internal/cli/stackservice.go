@@ -21,8 +21,20 @@ func init() {
 	hostchange.SetRouteGateway(routes.ProxyGateway)
 }
 
+type stackEngineKey struct{}
+
+// callStacksOf makes the deploy service of the engine t the one stackCall reaches. Only a step that was given its engine
+// says so; every other one belongs to the system engine, whatever engine the command was routed to.
+func callStacksOf(ctx context.Context, t engineTarget) context.Context {
+	return context.WithValue(ctx, stackEngineKey{}, t)
+}
+
 func stackCall(ctx context.Context, limit time.Duration, command string, args, result any) error {
-	err := callFor(ctx, limit, serviceEndpoint(), command, args, result)
+	t, _ := ctx.Value(stackEngineKey{}).(engineTarget)
+	err := callFor(ctx, limit, t.endpoint(), command, args, result)
+	if t.inst != nil && errors.Is(err, client.ErrNotRunning) {
+		return fmt.Errorf("the deploy service for the rootless engine of %s is not running; start it with 'sudo systemctl start %s'", t.inst.User(), t.inst.Unit())
+	}
 	if errors.Is(err, client.ErrNotRunning) {
 		return errors.New("the deploy service is not running; set it up with 'sudo qhost deploy-service setup' and turn the area on with 'sudo qhost area enable deploy'")
 	}

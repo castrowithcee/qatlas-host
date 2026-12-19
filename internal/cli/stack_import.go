@@ -28,7 +28,7 @@ const stackImportLong = "import runs the action stack.import as root and sets up
 	"another host. The stack gets a folder of its own, /srv/<stack> or the one of --folder, which the import makes: a local\n" +
 	"source without a remote with the stack at its root, also when it was one of several stacks before. Give the folder\n" +
 	"the name of the stack unless its compose files or .env set one, or the stack does not find its volumes.\n" +
-	"With --into the stack joins a source of the system engine that exists, named by its id or folder, as a new folder with\n" +
+	"With --into the stack joins a source that exists, named by its id or folder, as a new folder with\n" +
 	"the name of the stack. The folder and the settings file get one commit, named after you, which is pushed when the\n" +
 	"source has a remote; the preview says so. The files that were versioned on the old host are versioned again, but not\n" +
 	"data, secrets.env or the file of a secret. The blocks of 'qhost source move' apply as well: the source is one root\n" +
@@ -52,7 +52,8 @@ const stackImportLong = "import runs the action stack.import as root and sets up
 	"The import then unpacks the archive into a private folder and checks that it is the file of the preview, copies the\n" +
 	"stack folder with the owners as numbers and the modes (setuid and setgid are dropped), sets secrets.env to 0600 for\n" +
 	"root, creates and fills the named volumes, commits the files that define the stack, pulls the images, loads the dumps\n" +
-	"into the databases, starts the stack and waits for its first run. ACLs and other extended attributes do not move. The\n" +
+	"into the databases, starts the stack and waits for its first run. ACLs and other extended attributes do not move, but for\n" +
+	"the ACLs between rootless engines. The\n" +
 	"output of a backup command is not loaded. Webhooks, grants, registry logins and external networks and volumes are not\n" +
 	"set up; a stack whose HTTP check needs a route counts as imported once it runs.\n" +
 	"A service that gets a route joins the network with the proxy before the first run. Once the stack runs, the import adds\n" +
@@ -74,10 +75,25 @@ const stackImportLong = "import runs the action stack.import as root and sets up
 	"and delete the hidden folder .qhost-import in the source if it is there.\n" +
 	"The import needs Docker and the deploy service of the system engine. --enable-deploy sets the service up first when it\n" +
 	"is missing and turns the area deploy on; both stay when the import is taken back, and the conflicts with stacks and\n" +
-	"volumes are then checked right after that. An agent cannot run the import. See 'qhost help stack-move'."
+	"volumes are then checked right after that. An agent cannot run the import. See 'qhost help stack-move'.\n" +
+	stackImportRootless
+
+const stackImportRootless = "A stack that ran in a rootless engine goes only into a rootless engine, one of the system engine only into the system\n" +
+	"engine. --engine rootless:<user> names the engine; without it the import takes the only rootless engine of the host that\n" +
+	"has a deploy service, and the one that has the source of --into, and the preview shows it. With several it asks for the\n" +
+	"option, with none it says how to set one up; --enable-deploy sets up nothing for a rootless engine.\n" +
+	"The archive names the range of the old engine. Every owner, also in the named entries of ACLs, gets the number it has in\n" +
+	"the range of the engine here; a number outside the old range, or one the range here has no place for, is a block with an\n" +
+	"example, before anything is made. The folder belongs to the user of the engine. /srv/<stack> is made by root; a --folder\n" +
+	"that user could make, such as one in the home directory, is made with the rights of the engine. Root itself never writes\n" +
+	"or deletes in the folder and the volumes, also not when the import is taken back: a process with the rights of the engine\n" +
+	"does, and Docker is asked as its user. The reverse proxy reaches such a stack only through a port of the host, so routes\n" +
+	"are only named with their command, and a port below 1024 is named when the host does not let users listen on it. 'qhost\n" +
+	"stack remove' does not take stacks of a rootless engine: after a kill -9 remove what is left as that user with 'docker\n" +
+	"compose -p <stack> down -v', then run 'sudo qhost source remove <folder>' and delete the folder."
 
 type stackImportFlags struct {
-	folder, into            string
+	folder, into, engine    string
 	enable, stdin, planOnly bool
 }
 
@@ -85,7 +101,7 @@ func newStackImportCommand(program *cobracli.Program, secrets *redact.Redactor) 
 	var gate *cobracli.Gate
 	var f stackImportFlags
 	cmd := &cobra.Command{
-		Use:   "import <file" + stackarchive.Suffix + "> [--folder <dir> | --into <source>] [--enable-deploy]",
+		Use:   "import <file" + stackarchive.Suffix + "> [--folder <dir> | --into <source>] [--engine <engine>] [--enable-deploy]",
 		Short: "Set up a stack from an encrypted archive of another host, after a preview (needs root)",
 		Long:  stackImportLong,
 		Args: func(_ *cobra.Command, args []string) error {
@@ -99,8 +115,9 @@ func newStackImportCommand(program *cobracli.Program, secrets *redact.Redactor) 
 		},
 	}
 	cmd.Flags().StringVar(&f.folder, "folder", "", "folder the import makes for the stack; /srv/<stack> without it")
-	cmd.Flags().StringVar(&f.into, "into", "", "id or folder of a source of the system engine the stack joins as a new folder, instead of a source of its own")
-	cmd.Flags().BoolVar(&f.enable, "enable-deploy", false, "on a host without a deploy service: set it up first and turn the area deploy on, as part of the import")
+	cmd.Flags().StringVar(&f.into, "into", "", "id or folder of a source the stack joins as a new folder, instead of a source of its own")
+	cmd.Flags().StringVar(&f.engine, "engine", "", "Docker engine the stack goes into: "+engineIDs+" (default: the kind it ran in, for a rootless one the only instance)")
+	cmd.Flags().BoolVar(&f.enable, "enable-deploy", false, "on a host without a deploy service of the system engine: set it up first and turn the area deploy on, as part of the import")
 	cmd.Flags().BoolVar(&f.stdin, "passphrase-stdin", false, "read the passphrase of the archive from standard input")
 	cmd.Flags().BoolVar(&f.planOnly, "plan", false, "show the preview and change nothing")
 	gate = program.AddGate(cmd, cobracli.Gates{Question: true, Change: true})
@@ -131,7 +148,7 @@ func runStackImport(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 	}
 	secrets.Add(passphrase)
 	_, _ = fmt.Fprintln(c.ErrOrStderr(), "Reading and checking the archive ...")
-	p, err := readImportPreview(c.Context(), stackimport.Options{File: file, Passphrase: passphrase, Folder: f.folder, Into: f.into})
+	p, err := readImportPreview(c.Context(), stackimport.Options{File: file, Passphrase: passphrase, Folder: f.folder, Into: f.into, Engine: importEngine(c.Context(), f.engine)})
 	if err != nil {
 		return importUnreadable(err)
 	}
@@ -142,11 +159,15 @@ func runStackImport(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 	if p.Blocked() {
 		return &cli.Failure{Code: codeChangeRefused, Message: refusedImport(p, p.HostChecked).Error(), NextStep: "Resolve what the preview names first, then run the command again."}
 	}
+	if !p.HostChecked && p.Rootless() {
+		return &cli.Failure{Code: codeChangeRefused, Message: "the import needs the deploy service of the engine " + p.Engine + ", which does not answer; nothing was changed",
+			NextStep: "Run 'qhost doctor' to find the cause, then run the command again."}
+	}
 	if !p.HostChecked && !f.enable {
 		return &cli.Failure{Code: codeChangeRefused, Message: "the import needs the deploy service of the system engine, which does not answer; nothing was changed",
 			NextStep: "If it is not set up, run the command again with --enable-deploy, which sets it up first; else start it with 'sudo systemctl start " + serviceAccount + "'."}
 	}
-	action := importAction(p, f.enable)
+	action := append([]string{hostchange.ActionStackImport}, p.ActionArgs(f.enable)...)
 	if unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil }); unconfirmed != nil {
 		return applyChange(c, program, secrets, action, 0, unconfirmed)
 	}
@@ -159,21 +180,9 @@ func runStackImport(c *cobra.Command, program *cobracli.Program, gate *cobracli.
 	return gate.Run(cobracli.Request{Question: "Import the stack " + p.Stack + " and let it do on this host what the preview lists?", Changes: true}, func() error {
 		return applyChangeTo(c, program, secrets, action, 0, nil,
 			changeRun{live: c.ErrOrStderr(), secret: input, fields: func() []output.Field {
-				return []output.Field{{Name: "stack", Value: p.Stack}, {Name: "folder", Value: p.Folder}, {Name: "source", Value: cmp.Or(p.Into.Path, p.Folder)}, importSetupField(program.Format(), done)}
+				return []output.Field{{Name: "stack", Value: p.Stack}, {Name: "folder", Value: p.Folder}, {Name: "source", Value: cmp.Or(p.Into.Path, p.Folder)}, {Name: "engine", Value: p.Engine}, importSetupField(program.Format(), done)}
 			}})
 	})
-}
-
-// importAction is the action that carries out the import of the preview.
-func importAction(p stackimport.Preview, enable bool) []string {
-	action := []string{hostchange.ActionStackImport, p.File, p.Folder, p.SHA256}
-	switch {
-	case p.Into.Path != "":
-		return append(action, hostchange.StackImportInto+p.Into.Path)
-	case enable:
-		return append(action, hostchange.StackImportEnableDeploy)
-	}
-	return action
 }
 
 func importUnreadable(err error) error {
@@ -227,12 +236,14 @@ var _ tui.StackImportBackend = (*engineBackend)(nil)
 
 // StackImportPreview is the preview of 'qhost stack import' for the user of the interface, who needs the right to read
 // the file. An empty folder is /srv/<stack>; into, when set, is the id or the folder of the source the stack joins, and
-// folder must be empty then. The import itself is the action stack.import.
+// folder must be empty then. The engine the interface named for ctx is the one of --engine. The import itself is the
+// action stack.import.
 func (b *engineBackend) StackImportPreview(ctx context.Context, file, passphrase, folder, into string) (p stackimport.Preview, err error) {
+	engine := tui.EngineOf(ctx)
 	if into != "" {
-		if into, err = importSource(ctx, into); err != nil {
+		if into, engine, err = importSource(ctx, into, engine); err != nil {
 			return p, err
 		}
 	}
-	return previewImport(ctx, stackimport.Options{File: file, Passphrase: passphrase, Folder: folder, Into: into})
+	return previewImport(ctx, stackimport.Options{File: file, Passphrase: passphrase, Folder: folder, Into: into, Engine: importEngine(ctx, engine)})
 }

@@ -41,7 +41,8 @@ var builtinSteps = map[string]bool{
 	stepRouteApply: true, stepRouteRestore: true,
 	stepStackRestoreStop: true, stepStackRestoreData: true, stepStackDumpLoad: true, stepStackRestoreStart: true,
 	stepStackRestoreCreate: true, stepStackRestoreFirst: true,
-	stepBackupExport: true, stepBackupUnpack: true, stepBackupOrigin: true, stepStackExport: true, stepStackImport: true,
+	stepOwnersCheck: true, stepOwnersStage: true, stepOwnersData: true, stepOwnersClear: true,
+	stepBackupExport: true, stepBackupUnpack: true, stepBackupUnpackACLs: true, stepBackupOrigin: true, stepStackExport: true, stepStackImport: true,
 }
 
 // accountLookup resolves the user a built-in step works for.
@@ -56,8 +57,9 @@ func systemAccount(name string) (hostadmin.Account, error) {
 var commandSteps = map[string]func(Command) error{stepStationRemove: runStationStep, stepStationInvite: runStationStep, stepVPNHub: runVPNHubStep, stepVPNMember: runVPNMemberStep,
 	stepStackRestoreStop: runStackRestoreStep, stepStackRestoreData: runStackRestoreStep, stepStackDumpLoad: runStackRestoreStep,
 	stepStackRestoreStart: runStackRestoreStep, stepStackRestoreCreate: runStackRestoreStep, stepStackRestoreFirst: runStackRestoreStep,
-	stepVPNTakeOver:  runVPNTakeOverStep,
-	stepBackupExport: runBackupExportStep, stepBackupUnpack: runBackupUnpackStep, stepStackExport: runStackExportStep}
+	stepVPNTakeOver: runVPNTakeOverStep,
+	stepOwnersCheck: runOwnersStep, stepOwnersStage: runOwnersStep, stepOwnersData: runOwnersStep, stepOwnersClear: runOwnersStep,
+	stepBackupExport: runBackupExportStep, stepBackupUnpack: runBackupUnpackStep, stepBackupUnpackACLs: runBackupUnpackStep, stepStackExport: runStackExportStep}
 
 func runBuiltin(c Command, lookup accountLookup) error {
 	switch {

@@ -23,7 +23,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
-// exportVolumes is where the system engine keeps its volumes, and the only place an export reads one from.
+// exportVolumes is where the system engine keeps its volumes, and the only place an export reads one from. The caller of a
+// rootless engine knows the folder of its volumes and checks it.
 const exportVolumes = "/var/lib/docker/volumes"
 
 // exportEngine is what the export of a stack asks the container engine; the engine of the size measurement answers it.
@@ -227,7 +228,11 @@ func (x *stackExport) volumes(ctx context.Context, st stacks.Stack) ([]control.S
 		return nil, x.d.restoreFailed(st.Name, "the volumes of the stack cannot be read", err)
 	}
 	out := []control.StackExportVolume{}
+	dir := exportVolumes
 	for _, v := range all {
+		if rootlessEngine(x.moves.engine) {
+			dir = path.Dir(path.Dir(v.Mountpoint))
+		}
 		if v.External {
 			continue
 		}
@@ -242,8 +247,8 @@ func (x *stackExport) volumes(ctx context.Context, st stacks.Stack) ([]control.S
 			continue
 		case v.Driver != "local" || v.Options:
 			return nil, refuse("has a driver or driver options of its own, so its data may lie elsewhere; only plain local volumes can be exported")
-		case v.Mountpoint != path.Join(exportVolumes, v.Name, "_data"):
-			return nil, refuse("lies at " + printable(v.Mountpoint) + "; only volumes in " + exportVolumes + " can be exported")
+		case v.Mountpoint != path.Join(dir, v.Name, "_data"):
+			return nil, refuse("lies at " + printable(v.Mountpoint) + "; only volumes in " + dir + " can be exported")
 		}
 		out = append(out, control.StackExportVolume{Key: v.Key, Name: v.Name, Mountpoint: v.Mountpoint})
 	}

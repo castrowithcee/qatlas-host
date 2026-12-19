@@ -48,6 +48,8 @@ var newStackPassphrase = hostchange.NewStackPassphrase
 type exportDraft struct {
 	stack, file, passphrase string
 	keep                    bool
+	// engine is the rootless engine of the stack, empty for the system engine.
+	engine string
 }
 
 // exportCheckMsg carries the move check of the stack of an export, read off the event loop.
@@ -57,14 +59,14 @@ type exportCheckMsg struct {
 	err error
 }
 
-// openStackExport opens the form of the export for the stack of the detail; only a stack of the system engine goes.
+// openStackExport opens the form of the export for the stack of the detail, of the system engine or a rootless one.
 func (m *Model) openStackExport() tea.Cmd {
 	stack, ok := m.detailStack()
 	if !ok || m.detailBusy() {
 		return nil
 	}
-	if _, can := m.backend.(MoveCheckBackend); !can || (m.detail.engine != "" && m.detail.engine != control.EngineSystem) {
-		m.warn(m.text.Lookup(textExportSystemOnly))
+	if _, can := m.backend.(MoveCheckBackend); !can {
+		m.warn(m.text.Lookup(textExportNoService))
 		return nil
 	}
 	suggest := stack + stackarchive.Suffix
@@ -99,6 +101,9 @@ func (m *Model) submitStackFileForm(f *settingsForm, v map[kittui.FieldID]kittui
 // submitStackExport checks the file as the action will, then asks the move check; the passphrase comes after it.
 func (m *Model) submitStackExport(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	d := exportDraft{stack: f.titleArg, file: strings.TrimSpace(v[fieldExportFile].Text), keep: v[fieldExportHow].Choice == exportKeep}
+	if strings.HasPrefix(m.detail.engine, hostchange.RootlessPrefix) {
+		d.engine = m.detail.engine
+	}
 	if d.file == "" {
 		f.problems(m.bad(fieldExportFile, textProblemRequired))
 		return nil
@@ -112,7 +117,7 @@ func (m *Model) submitStackExport(f *settingsForm, v map[kittui.FieldID]kittui.F
 	}
 	b, ok := m.backend.(MoveCheckBackend)
 	if !ok {
-		f.problem(m.text.Lookup(textExportSystemOnly), m.text.Lookup(textFormFix))
+		f.problem(m.text.Lookup(textExportNoService), m.text.Lookup(textFormFix))
 		return nil
 	}
 	f.xp = &d
@@ -127,6 +132,9 @@ func exportArgs(d exportDraft) []string {
 	args := []string{d.stack, d.file}
 	if d.keep {
 		args = append(args, hostchange.StackExportKeepRunning)
+	}
+	if d.engine != "" {
+		args = append(args, hostchange.StackExportEngine+d.engine)
 	}
 	return args
 }
@@ -199,8 +207,12 @@ func (m *Model) submitStackExportKey(f *settingsForm, v map[kittui.FieldID]kittu
 	if d.keep {
 		how, done = textAskStackExportKeep, textDoneStackExportKeep
 	}
+	note := t.Lookup(how)
+	if d.engine != "" {
+		note = t.Lookup(textAskStackExportRootless, kittui.Escape(d.engine)) + " " + note
+	}
 	a := hostAsk{id: hostchange.ActionStackExport, args: exportArgs(*d), secret: secret, mask: [][]byte{[]byte(d.passphrase)},
-		question: t.Lookup(textAskStackExport, d.stack, kittui.Escape(d.file)), note: t.Lookup(how), final: t.Lookup(textWhatStackExport),
+		question: t.Lookup(textAskStackExport, d.stack, kittui.Escape(d.file)), note: note, final: t.Lookup(textWhatStackExport),
 		doneNote: t.Lookup(done, kittui.Escape(d.file), d.stack),
 		then:     func(bool) tea.Cmd { return m.reloadNow() }}
 	if m.askHost(a, f) {

@@ -27,7 +27,7 @@ func (s *removeService) handleRemove(ctx context.Context, raw json.RawMessage) (
 	if err := decodeArgs(raw, &a); err != nil {
 		return nil, err
 	}
-	if err := s.check(a.Stack); err != nil {
+	if err := s.check(a.Stack, a.Imported); err != nil {
 		return nil, err
 	}
 	// No grant has this command; this keeps it so whatever the grants learn.
