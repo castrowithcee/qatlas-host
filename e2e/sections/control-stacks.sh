@@ -27,8 +27,16 @@ stacks_offered() {
 	control_on_station stacks --refresh | jq -e --arg v "$1" '.[] | select(.name == "demo-stack" and .engine == "system") | .update | tostring | contains($v)' >/dev/null
 }
 
-# scenario_control_stacks_read runs while the second host has the role read.
+# scenario_control_stacks_read runs while the second host has the role read. It puts the deploy service back that
+# selfupdate set aside; control_session_ended sets it aside again for uninstall.
 scenario_control_stacks_read() {
+	step 'the deploy service of the first host is back, and its setup gives it the channels for the control stations'
+	docker exec "$host" sh -ec 'mv /root/qhost-deploy.service.aside /usr/local/lib/systemd/system/qhost-deploy.service
+		systemctl daemon-reload' || fail 'cannot put the deploy service back'
+	out=$(as_admin 'sudo qhost deploy-service setup --confirm --yes 2>&1') || fail "the setup of the deploy service failed: $out"
+	docker exec "$host" systemctl enable --now qhost-deploy || fail 'cannot start the deploy service'
+	wait_service
+
 	step 'a station of the role read reads the stacks of the first host without a path or an image, and may not propose a change'
 	for d in read propose; do
 		[ "$(docker exec "$host" stat -c '%U %a' "/run/qhost-stations/$d/system")" = 'root 2750' ] || fail "the channel of the role $d is not set up"
@@ -114,10 +122,14 @@ control_open_session() {
 	wait_for 'the answer in the open session' 30 grep -q '"ok":true' "$work/session.out"
 }
 
-# control_session_ended runs after the removal of the station and requires that the open session got no second answer.
+# control_session_ended runs after the removal of the station and requires that the open session got no second answer. It
+# also sets the deploy service aside again.
 control_session_ended() {
 	: >"$work/session.go"
 	wait "$cs_session" || true
 	[ "$(grep -c '"ok":true' "$work/session.out")" = 1 ] || fail "a removed station still got the stacks in an open session: $(cat "$work/session.out")"
 	rm -f "$work/session.go" "$work/session.out"
+	docker exec "$host" sh -ec 'systemctl disable --now qhost-deploy
+		mv /usr/local/lib/systemd/system/qhost-deploy.service /root/qhost-deploy.service.aside
+		systemctl daemon-reload' || fail 'cannot set the deploy service aside again'
 }

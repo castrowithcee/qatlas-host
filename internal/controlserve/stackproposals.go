@@ -46,7 +46,11 @@ func StackProposals(ctx context.Context, question string, args any, sources []St
 		}
 		return checkedProposal(p, a.Engine)
 	}
-	return json.Marshal(listStackProposals(ctx, sources))
+	list, err := listStackProposals(ctx, sources)
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(list)
 }
 
 // checkPropose refuses what no deploy service accepts, before the engine is looked at, so the refusal tells nothing
@@ -96,25 +100,28 @@ func checkedProposal(p control.StationStackProposal, engine string) (json.RawMes
 
 // listStackProposals asks every source at the same time and joins what they answer. A source that does not answer in
 // time marks the result as incomplete; one that does not answer control stations leaves no trace.
-func listStackProposals(ctx context.Context, sources []StackSource) control.StationStackProposalsResult {
+func listStackProposals(ctx context.Context, sources []StackSource) (control.StationStackProposalsResult, error) {
+	ctx, ended := context.WithCancelCause(ctx)
+	defer ended(nil)
 	ctx, cancel := context.WithTimeout(ctx, StacksTimeout)
 	defer cancel()
 	answers := make(chan control.StationStackProposalsResult, len(sources))
 	for _, s := range sources {
-		go func() { answers <- listFrom(ctx, s) }()
+		go func() { answers <- listFrom(ctx, s, ended) }()
 	}
 	out := control.StationStackProposalsResult{Proposals: []control.StationStackProposal{}}
 	for range sources {
 		out = out.Join(<-answers)
 	}
-	return out
+	return out, refusedStation(ctx)
 }
 
-func listFrom(ctx context.Context, s StackSource) control.StationStackProposalsResult {
+func listFrom(ctx context.Context, s StackSource, ended context.CancelCauseFunc) control.StationStackProposalsResult {
 	if s.Call == nil {
 		return control.StationStackProposalsResult{}
 	}
 	raw, err := s.Call(ctx, control.StationStackProposalsCommand, nil)
+	notCoupled(s, err, ended)
 	var res control.StationStackProposalsResult
 	if err == nil {
 		err = json.Unmarshal(raw, &res)

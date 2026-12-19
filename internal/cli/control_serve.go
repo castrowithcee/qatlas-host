@@ -114,7 +114,11 @@ func newControlServeCommand() *cobra.Command {
 			ask := func(ctx context.Context, command string, args any) (json.RawMessage, error) {
 				switch {
 				case command == control.StationStacksCommand:
-					return json.Marshal(controlserve.Stacks(client.WithStation(ctx, id), stationStackSources(ownStationAccount())))
+					res, err := controlserve.Stacks(client.WithStation(ctx, id), stationStackSources(ownStationAccount()))
+					if err != nil {
+						return nil, err
+					}
+					return json.Marshal(res)
 				case control.StationStackProposalQuestion(command):
 					return controlserve.StackProposals(client.WithStation(ctx, id), command, args, stationStackSources(ownStationAccount()))
 				case control.StationHandoverQuestion(command):
