@@ -1,10 +1,12 @@
 package control
 
 import (
+	"encoding/json"
 	"fmt"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestTheChannelsOfTheDeployServicesLieApartByRoleAndEngine(t *testing.T) {
@@ -84,5 +86,34 @@ func TestAnAnswerKeepsItsLimitAndSaysSo(t *testing.T) {
 	got = got.Join(b.Checked("rootless:alice"))
 	if len(got.Stacks) != MaxStationStacks || !got.More || got.Stacks[0].Engine != "rootless:alice" || got.Stacks[1].Engine != EngineSystem {
 		t.Fatalf("%d stacks, more %v, first %+v", len(got.Stacks), got.More, got.Stacks[:2])
+	}
+}
+
+func TestOnlyProposalsOfTheirFormPassACheckedAnswer(t *testing.T) {
+	good := StationStackProposal{ID: "p-0123456789abcdef", State: ProposalRejected, Stack: "web", Action: StackActionUpdate,
+		Reason: "why\x1b[31m", Message: "no\nthanks"}
+	bad := []StationStackProposal{good, good, good, good}
+	bad[0].ID, bad[1].State, bad[2].Stack, bad[3].Action = "x", "done", "../web", "stop"
+	got := StationStackProposalsResult{Proposals: append(bad, good)}.Checked("rootless:alice")
+	if len(got.Proposals) != 1 || got.Proposals[0].Engine != "rootless:alice" || got.Proposals[0].Reason != "why [31m" || got.Proposals[0].Message != "no thanks" {
+		t.Fatalf("%+v", got)
+	}
+	applied := good
+	applied.State = ProposalFailed
+	if p, ok := applied.Checked("system"); !ok || p.Message != "" {
+		t.Errorf("a failed proposal holds %q", p.Message)
+	}
+}
+
+func TestTheListOfProposalsIsBoundedByItsSize(t *testing.T) {
+	var all StationStackProposalsResult
+	for i := range 3000 {
+		all.Proposals = append(all.Proposals, StationStackProposal{ID: fmt.Sprintf("p-%016x", i), State: ProposalOpen, Stack: "web", Action: StackActionRestart,
+			Reason: strings.Repeat("a", ProposalMaxReasonChars), Submitted: time.Unix(int64(i), 0)})
+	}
+	got := all.Bounded()
+	raw, _ := json.Marshal(got)
+	if !got.More || len(raw) > MaxResponseBytes || got.Proposals[0].ID != fmt.Sprintf("p-%016x", 2999) {
+		t.Fatalf("more %v, %d bytes, first %s", got.More, len(raw), got.Proposals[0].ID)
 	}
 }

@@ -1,11 +1,13 @@
 package cli
 
 import (
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"slices"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -16,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/backup"
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/engine"
 )
 
 // approveStackAction reviews and applies a proposal of the kind stack-action: it shows what the action does to
@@ -33,8 +36,8 @@ func approveStackAction(c *cobra.Command, program *cobracli.Program, state *notR
 	}
 	notice := c.ErrOrStderr()
 	_, _ = fmt.Fprintf(notice, "Proposal %s, kind %s, from %s, submitted %s, expires %s:\n",
-		plainText(first.ID), shortText(first.Kind), shortText(first.SubmitterName), proposalTime(first.Submitted), proposalTime(first.Expires))
-	shownEffect, err := stackActionEffect(c, state, content)
+		plainText(first.ID), shortText(first.Kind), shortText(submitterOf(first.ProposalInfo)), proposalTime(first.Submitted), proposalTime(first.Expires))
+	shownEffect, err := stackActionEffect(c, state, content, first.Reason)
 	if err != nil {
 		return err
 	}
@@ -56,7 +59,7 @@ func approveStackAction(c *cobra.Command, program *cobracli.Program, state *notR
 		return usageFailure("the proposal changed since it was shown; nothing was applied",
 			"Run 'sudo qhost proposal approve "+id+"' again and review it.")
 	}
-	again, err := stackActionEffect(c, state, content)
+	again, err := stackActionEffect(c, state, content, first.Reason)
 	if err != nil {
 		return err
 	}
@@ -74,6 +77,17 @@ func approveStackAction(c *cobra.Command, program *cobracli.Program, state *notR
 func runStackAction(c *cobra.Command, state *notRunning, id string, content control.ProposalStackAction) ([]output.Field, error) {
 	fields := []output.Field{{Name: "proposal", Value: plainText(id)}, {Name: "stack", Value: content.Stack}, {Name: "action", Value: content.Action}}
 	switch content.Action {
+	case control.StackActionUpdate:
+		var res control.UpdateRunResult
+		err := remoteCall(c, state, updateCallLimit, control.UpdateRunCommand, control.UpdateRunArgs{Stacks: []string{content.Stack}}, &res)
+		if err == nil {
+			err = updateRunFailure(res)
+		}
+		var result any
+		if rows, _, _ := updateRunRows(res, false); len(rows) > 0 {
+			result = rows[len(rows)-1]["result"]
+		}
+		return append(fields, output.Field{Name: "result", Value: result}), err
 	case control.StackActionDeploy:
 		var res control.DeployResult
 		err := credentialCall(c, state, control.DeployCommand, control.DeployArgs{Stack: content.Stack}, &res)
@@ -98,7 +112,7 @@ func runStackAction(c *cobra.Command, state *notRunning, id string, content cont
 
 // readActionContent reads the content of a stack-action proposal.
 func readActionContent(first control.ProposalShowResult) (content control.ProposalStackAction, err error) {
-	if json.Unmarshal(first.Content, &content) != nil || !slices.Contains(control.StackActions, content.Action) ||
+	if json.Unmarshal(first.Content, &content) != nil || !(slices.Contains(control.StackActions, content.Action) || content.Action == control.StackActionUpdate) ||
 		!backup.ValidStack(content.Stack) {
 		return content, usageFailure("the content of the proposal cannot be read", "Reject it with 'sudo qhost proposal reject "+first.ID+"'.")
 	}
@@ -107,7 +121,7 @@ func readActionContent(first control.ProposalShowResult) (content control.Propos
 
 // stackActionEffect reads the stacks and renders what the action does to the stack. It refuses a stack that is
 // gone. It reads only.
-func stackActionEffect(c *cobra.Command, state *notRunning, content control.ProposalStackAction) (string, error) {
+func stackActionEffect(c *cobra.Command, state *notRunning, content control.ProposalStackAction, reason string) (string, error) {
 	var st control.StatusResult
 	if err := credentialCall(c, state, control.StatusCommand, nil, &st); err != nil {
 		return "", err
@@ -117,14 +131,45 @@ func stackActionEffect(c *cobra.Command, state *notRunning, content control.Prop
 			"Reject the proposal with 'sudo qhost proposal reject <id>'.")
 	}
 	out := "  stack:    " + shortText(content.Stack) + "\n  action:   " + content.Action + "\n"
-	if content.Reason != "" {
-		out += "  reason:   " + shortText(content.Reason) + "\n"
+	if reason = cmp.Or(content.Reason, reason); reason != "" {
+		out += "  reason:   " + shortText(reason) + "\n"
+	}
+	if content.Action == control.StackActionUpdate {
+		moves, err := pendingUpdates(c, state, content.Stack)
+		if err != nil {
+			return "", err
+		}
+		out += moves
 	}
 	return out + "Effect: " + stackActionSentence(content.Action) + "\n", nil
 }
 
+// pendingUpdates lists the versions an update of the stack takes now according to the stored check, one per line. It
+// refuses a stack for which the check offers none. It reads only.
+func pendingUpdates(c *cobra.Command, state *notRunning, stack string) (string, error) {
+	var list control.UpdatesResult
+	if err := credentialCall(c, state, control.UpdatesListCommand, control.UpdatesArgs{Stack: stack}, &list); err != nil {
+		return "", err
+	}
+	var out strings.Builder
+	for _, su := range list.Stacks {
+		for _, it := range su.Items {
+			if it.Status == engine.UpdateAvailable && it.Selected != "" {
+				writeWrapped(&out, "  move:     ", shortText(it.Variable)+" "+shortText(it.Current)+" -> "+shortText(it.Selected))
+			}
+		}
+	}
+	if out.Len() == 0 {
+		return "", usageFailure("the stored update check offers no update within the rule of the stack; nothing was applied",
+			"Reject the proposal with 'sudo qhost proposal reject <id>'.")
+	}
+	return out.String(), nil
+}
+
 func stackActionSentence(action string) string {
 	switch action {
+	case control.StackActionUpdate:
+		return "the stack would be updated within its update rule like 'qhost stack update' does: one step per version, each pulls the new version, stops and backs up the stack if it has backup rules, pushes the .env commit, then starts and checks it; a failed step is rolled back."
 	case control.StackActionStart:
 		return "the existing, stopped containers of the stack would be started, the stopped mark cleared and the check of the stack run. No container is created: a stack that was never deployed fails."
 	case control.StackActionStop:

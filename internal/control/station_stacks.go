@@ -129,7 +129,8 @@ type StationStackVersion struct {
 }
 
 var (
-	stationStackName = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,63}$`)
+	// stationStackName is the form of a stack name a deploy service accepts.
+	stationStackName = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,62}$`)
 	stationVariable  = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]{0,63}$`)
 	stationResult    = regexp.MustCompile(`^[a-z][a-z-]{0,31}$`)
 	stationTag       = regexp.MustCompile(`^[A-Za-z0-9_][A-Za-z0-9_.-]{0,63}$`)

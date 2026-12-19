@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"encoding/json"
 	"strings"
 	"testing"
@@ -8,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
 
 func TestTheStateOfAStackIsOneWord(t *testing.T) {
@@ -67,5 +69,39 @@ func TestAStackOfAControlStationHoldsVersionsAndNoTextOfTheHost(t *testing.T) {
 		if strings.Contains(string(raw), s) {
 			t.Errorf("the answer holds %q", s)
 		}
+	}
+}
+
+func TestTheAnswerAboutAProposalHoldsNoTextOfAFailure(t *testing.T) {
+	for state, wantMessage := range map[string]string{control.ProposalFailed: "", control.ProposalApplied: "", control.ProposalRejected: "not now"} {
+		o := proposals.Owned{ProposalShowResult: control.ProposalShowResult{
+			ProposalInfo: control.ProposalInfo{ID: "p-0123456789abcdef", State: state, Message: "not now"},
+			Content:      json.RawMessage(`{"stack":"web","action":"restart"}`)}}
+		if state == control.ProposalFailed {
+			o.Message = "/srv/example/stacks/web: no such file"
+		}
+		p, err := stationStackProposal(o)
+		if err != nil || p.Message != wantMessage {
+			t.Errorf("%s: %+v, %v", state, p, err)
+		}
+	}
+}
+
+func TestOnlyAControlStationProposesAnUpdateAndOnlyWhenOneIsOffered(t *testing.T) {
+	check := &engine.UpdateCheck{Items: []engine.UpdateItem{{Variable: "APP_VERSION", Current: "1.0.0", Selected: "1.1.0", Status: engine.UpdateAvailable}}}
+	h := &proposalHooks{stackKnown: func(string) bool { return true }}
+	h.updateBase = func(string) (*engine.UpdateCheck, string, error) { return check, "c0ffee", nil }
+	content := json.RawMessage(`{"stack":"web","action":"update"}`)
+	station := proposals.WithSubmitter(context.Background(), proposals.Submitter{UID: 4301, Station: "office"})
+	user := proposals.WithSubmitter(context.Background(), proposals.Submitter{UID: 4100})
+	if _, err := h.normalizeStackAction(station, content); err != nil {
+		t.Errorf("station with an update offered: %v", err)
+	}
+	if _, err := h.normalizeStackAction(user, content); err == nil {
+		t.Error("a user of the host proposed an update")
+	}
+	check.Items[0].Status = engine.UpdateCurrent
+	if _, err := h.normalizeStackAction(station, content); err == nil {
+		t.Error("an update was proposed with none offered")
 	}
 }

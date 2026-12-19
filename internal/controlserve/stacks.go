@@ -2,6 +2,7 @@ package controlserve
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"time"
 
@@ -19,6 +20,8 @@ type StackSource struct {
 	Private bool
 	// Ask asks it for its stacks; a refusal is a *control.Error.
 	Ask func(ctx context.Context) (control.StationStacksResult, error)
+	// Call sends it a question about proposals for stacks and returns its answer; a refusal is a *control.Error.
+	Call func(ctx context.Context, command string, args any) (json.RawMessage, error)
 }
 
 // Stacks asks every source at the same time and joins what they answer, of which only checked values pass. A source

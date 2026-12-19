@@ -293,14 +293,15 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc,
 		currentSettings: eng.currentSettings, stackStatus: eng.stackStatus, updateBase: eng.updateBase, rollbackCheck: eng.rollbackCheck, bindChanges: eng.sourceBindings(), ownWindow: win.ownWindow, credentialKnown: credentialKnown(store), submitted: notifier.submit}
-	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
+	props := proposalStore(cfg.StateDir, db.passwd, proposalNow, hooks)
+	if err := props.Register(registry); err != nil {
 		return err
 	}
 	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, rootlessEngine(cfg.Engine), secrets.Apply, log); err != nil {
 		return err
 	}
 	moves := newMoveCheck(eng, store, grantStore, cfg.Engine, cfg.Sizes, log)
-	stations := newStationService(cfg, db, eng, log)
+	stations := newStationService(cfg, db, eng, props, log)
 	if err := errors.Join(registerGrantCommands(registry, grantSvc), registerMoveCheckCommand(registry, moves), stations.register(registry, cfg.StateDir)); err != nil {
 		return err
 	}

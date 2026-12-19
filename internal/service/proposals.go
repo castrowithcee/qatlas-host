@@ -52,7 +52,12 @@ type proposalHooks struct {
 // registerProposalCommands keeps the proposals of the service in a store below stateDir and registers its
 // commands.
 func registerProposalCommands(r *control.Registry, stateDir, passwd string, now func() time.Time, h *proposalHooks) error {
-	return proposals.New(stateDir, passwd, now, h.log, h.normalize, proposals.OnSubmitted(h.notifySubmission)).Register(r)
+	return proposalStore(stateDir, passwd, now, h).Register(r)
+}
+
+// proposalStore keeps the proposals of the service below stateDir.
+func proposalStore(stateDir, passwd string, now func() time.Time, h *proposalHooks) *proposals.Store {
+	return proposals.New(stateDir, passwd, now, h.log, h.normalize, proposals.OnSubmitted(h.notifySubmission))
 }
 
 // notifySubmission tells the channels of a proposal the store kept. It sends nothing of its reason or content.
@@ -74,7 +79,6 @@ var proposalNormalizers = map[string]func(p *proposalHooks, content json.RawMess
 	control.ProposalKindWindow:           (*proposalHooks).normalizeWindow,
 	control.ProposalKindNotifyChannel:    (*proposalHooks).normalizeNotifyChannel,
 	control.ProposalKindStackHold:        (*proposalHooks).normalizeStackHold,
-	control.ProposalKindStackAction:      (*proposalHooks).normalizeStackAction,
 	control.ProposalKindStackPromote:     (*proposalHooks).normalizeStackPromote,
 	control.ProposalKindStackDatadir:     (*proposalHooks).normalizeStackDatadir,
 	control.ProposalKindUpdateVersion:    (*proposalHooks).normalizeUpdateVersion,
@@ -90,6 +94,9 @@ var proposalNormalizers = map[string]func(p *proposalHooks, content json.RawMess
 func (p *proposalHooks) normalize(ctx context.Context, kind string, content json.RawMessage) (any, *control.Error) {
 	if kind == control.ProposalKindGrant {
 		return p.normalizeGrant(ctx, content)
+	}
+	if kind == control.ProposalKindStackAction {
+		return p.normalizeStackAction(ctx, content)
 	}
 	if kind == control.ProposalKindSourceMove {
 		return p.normalizeSourceMove(ctx, content)

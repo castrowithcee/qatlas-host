@@ -23,7 +23,7 @@ import (
 
 // Request is one question of a control station, such as {"v":1,"question":"status"}. Key is the new public key of
 // the question control.StationRekeyCommand, in the form of PairRequest.Key, and refuses any other question. Args are
-// the arguments of control.StationProposeCommand and control.StationWithdrawCommand and refuse any other question.
+// the arguments of the questions about proposals that take some and refuse any other question.
 type Request struct {
 	V        int             `json:"v"`
 	Question string          `json:"question"`
@@ -154,7 +154,7 @@ func answer(ctx context.Context, raw []byte, ask Ask, rekey Register) (resp cont
 // known reports whether question is one of the fixed lists.
 func known(question string) bool {
 	return control.StationQuestion(question) || control.StationProposalQuestion(question) ||
-		question == control.StationBackupKeysCommand || question == control.StationStacksCommand
+		control.StationStackProposalQuestion(question) || question == control.StationBackupKeysCommand || question == control.StationStacksCommand
 }
 
 // arguments decodes the arguments of req strictly, so nothing but their fields reaches the host service.
@@ -168,6 +168,14 @@ func arguments(req Request) (args any, ok bool) {
 		var a control.ProposalIDArgs
 		err := control.DecodeStrict(req.Args, &a)
 		return a, err == nil
+	case control.StationStackProposeCommand:
+		var a control.StationStackProposeArgs
+		err := control.DecodeStrict(req.Args, &a)
+		return a, err == nil
+	case control.StationStackWithdrawCommand:
+		var a control.StationStackWithdrawArgs
+		err := control.DecodeStrict(req.Args, &a)
+		return a, err == nil
 	}
 	return nil, len(req.Args) == 0
 }
@@ -176,6 +184,18 @@ func arguments(req Request) (args any, ok bool) {
 // is ours, but for what the check of a proposal says about it: that check reads nothing from the host.
 func refusal(question string, e *control.Error) control.Response {
 	code := codeOf(e.Code)
+	if control.StationStackProposalQuestion(question) {
+		switch code {
+		case control.CodeInvalid, control.CodeProposalLimit:
+			return failure(code, proposals.Printable(e.Message))
+		case control.CodeNoSuchStack:
+			return failure(code, noSuchStackText)
+		case control.CodeNotFound:
+			return failure(code, noSuchProposal)
+		case control.CodeNotAllowed:
+			return failure(code, control.ErrNotAllowed().Message)
+		}
+	}
 	if control.StationProposalQuestion(question) {
 		switch code {
 		case control.CodeInvalid, control.CodeProposalLimit:

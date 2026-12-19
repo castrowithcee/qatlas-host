@@ -2,6 +2,8 @@ package cli
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"strings"
@@ -56,6 +58,17 @@ func stationStackSources(account control.StationAccount) []controlserve.StackSou
 			Ask: func(ctx context.Context) (res control.StationStacksResult, err error) {
 				err = client.Do(ctx, ep, controlserve.StacksTimeout, control.StationStacksCommand, nil, &res)
 				return res, err
+			},
+			Call: func(ctx context.Context, command string, args any) (out json.RawMessage, err error) {
+				ctx, cancel := context.WithTimeout(ctx, controlserve.AskTimeout)
+				defer cancel()
+				conn, err := client.Dial(ctx, ep)
+				if err != nil {
+					return nil, errors.Join(controlserve.ErrNotConnected, err)
+				}
+				defer conn.Close()
+				err = conn.Call(ctx, command, args, &out)
+				return out, err
 			}})
 	}
 	return out
