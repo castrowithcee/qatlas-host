@@ -25,11 +25,12 @@ const (
 	maxProcessLines = 8
 )
 
-// procDir is the process file system System reads for the processes of a user; tests replace it.
-var procDir = "/proc"
-
 func (m *Model) userHost() hostchange.UserHost {
-	return hostchange.UserHost{Accounts: m.accountsReader(), Proc: procDir}
+	proc := m.proc
+	if proc == "" {
+		proc = "/proc"
+	}
+	return hostchange.UserHost{Accounts: m.accountsReader(), Proc: proc}
 }
 
 // userProcesses lists the processes the chain would end; none for a user whose processes are not ended here, or

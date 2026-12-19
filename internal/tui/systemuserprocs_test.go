@@ -16,7 +16,7 @@ import (
 // runningProcess puts a process of uid with a command line into the fake process table of the model.
 func runningProcess(t *testing.T, m *Model, pid, uid int, name, cmdline string) {
 	t.Helper()
-	dir := filepath.Join(procDir, strconv.Itoa(pid))
+	dir := filepath.Join(m.proc, strconv.Itoa(pid))
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}

@@ -49,25 +49,29 @@ func newTestModel(t *testing.T, lang i18n.Lang, b Backend, width, height int) *M
 	return newTestModelIn(t, lang, b, width, height, kittui.CharsetUnicode)
 }
 
-// newTestModelIn is newTestModel with the character set of the terminal.
-func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, charset kittui.CharsetMode) *Model {
-	t.Helper()
+// testConfig is the configuration of a test model on b: Unicode symbols unless charset says otherwise, no colour.
+func testConfig(lang i18n.Lang, b Backend, charset kittui.CharsetMode) config {
 	var host Folders
 	if fb, ok := b.(*fakeBackend); ok && fb.host != nil {
 		host = fb.host
 	}
-	m, err := newModel(config{ctx: context.Background(), backend: b, folders: host, lang: lang, theme: kittui.ThemeTerminal,
+	return config{ctx: context.Background(), backend: b, folders: host, lang: lang, theme: kittui.ThemeTerminal,
 		profile: kittui.ProfileNone, charset: charset, start: areaDeployment, loc: time.UTC, rel: releaseState{version: "v1.2.3"},
 		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaDeployment), Icons: uiprefs.IconsUnicode,
 			Language: uiprefs.LanguageEnglish, MouseEnabled: true},
 		// The System area reads the invented account files and has no way to run anything as root.
-		accounts: testAccounts(false), hostStorage: hostStorageOf(b)})
+		accounts: testAccounts(false), hostStorage: hostStorageOf(b)}
+}
+
+// newTestModelIn is newTestModel with the character set of the terminal.
+func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, charset kittui.CharsetMode) *Model {
+	t.Helper()
+	m, err := newModel(testConfig(lang, b, charset))
 	if err != nil {
 		t.Fatal(err)
 	}
 	// The System area reads the processes of an empty table, not those of the machine.
-	procDir = t.TempDir()
-	t.Cleanup(func() { procDir = "/proc" })
+	m.proc = t.TempDir()
 	m.Update(tea.WindowSizeMsg{Width: width, Height: height})
 	fixTimers(t, m)
 	load(t, m)
@@ -85,7 +89,13 @@ func fixTimers(t *testing.T, m *Model) {
 	timersOf[m] = &timers{}
 	// The map would keep every model of the run alive.
 	t.Cleanup(func() { delete(timersOf, m) })
-	m.after, m.pulse, m.edge.after = timersOf[m].start, timersOf[m].startPulse, timersOf[m].startEdge
+	useTimers(m, timersOf[m])
+}
+
+// useTimers makes m record its timers in r and read the fixed clock testNow. It touches no global state, so models
+// of tests that run at the same time can use it.
+func useTimers(m *Model, r *timers) {
+	m.after, m.pulse, m.edge.after = r.start, r.startPulse, r.startEdge
 	m.now = func() time.Time { return testNow }
 }
 

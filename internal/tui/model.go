@@ -200,6 +200,8 @@ type Model struct {
 	// euid and makeDirs are the user the interface runs as and the creation of data directories; tests replace them.
 	euid     func() int
 	makeDirs func(datadir.Request) (datadir.Result, error)
+	// proc is the process file system System reads for the processes of a user; empty is /proc, tests set their own.
+	proc     string
 	help     *kittui.Help
 	actionOv *kittui.ActionOverview
 	// pnav is the overview or choice the path navigation opened; nil, or closed, when none shows.
