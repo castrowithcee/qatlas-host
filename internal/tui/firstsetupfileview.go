@@ -48,7 +48,7 @@ func (m *Model) fsOverviewLead(plan firstsetup.FilePlan, acts []firstsetup.Actio
 		}
 	}
 	if plan.Wait != firstsetup.WaitNone || len(acts) < len(plan.Actions) {
-		lead = append(lead, kittui.DialogLine{}, kittui.DialogLine{Text: t.Lookup(textFsFileLater), Style: kittui.StyleWarn})
+		lead = append(lead, kittui.DialogLine{}, kittui.DialogLine{Text: m.fsWording(textFsFileLater, textFsProfileLater), Style: kittui.StyleWarn})
 	}
 	if open := m.fsOpenTexts(plan.Open); len(open) > 0 {
 		lead = append(lead, kittui.DialogLine{})
@@ -62,7 +62,7 @@ func (m *Model) fsOverviewLead(plan firstsetup.FilePlan, acts []firstsetup.Actio
 // fsEntryLines are the entries of the file, each with what the setup does with it, and the note on a password.
 func (m *Model) fsEntryLines(plan firstsetup.FilePlan) []kittui.DialogLine {
 	t := m.text
-	lines := []kittui.DialogLine{{Text: t.Lookup(textFsFileEntries)}}
+	lines := []kittui.DialogLine{{Text: m.fsWording(textFsFileEntries, textFsProfileEntries)}}
 	for _, e := range plan.Entries {
 		text := t.Lookup(textFsFileEntry, e.Name, t.Lookup(fsEntryStatus[e.Status]))
 		if e.Reason != "" {
@@ -88,8 +88,7 @@ func (m *Model) fsOpenTexts(open []firstsetup.OpenPoint) []string {
 	if len(open) == 0 {
 		return nil
 	}
-	t := m.text
-	out := []string{t.Lookup(textFsFileStillOpen)}
+	out := []string{m.fsWording(textFsFileStillOpen, textFsProfileStillOpen)}
 	for _, o := range open {
 		line := "- " + m.fsOpenWay(o)
 		if o.Reason != "" {
