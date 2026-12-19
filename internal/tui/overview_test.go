@@ -455,7 +455,7 @@ func TestOverviewOnlyReads(t *testing.T) {
 	send(m, "enter", "R", "esc", "go:runs", "enter", "L", "R", "esc", "esc")
 	for name := range b.calls {
 		switch name {
-		case "status", "stacks", "check", "updates", "runs", "log", "changelog", "backups", "secrets", "containers", "proposals", "grantlist", "settings":
+		case "status", "stacks", "check", "updates", "runs", "log", "changelog", "backups", "secrets", "containers", "proposals", "handovers", "grantlist", "settings":
 		default:
 			t.Errorf("unexpected call %s", name)
 		}
