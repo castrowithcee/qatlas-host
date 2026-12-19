@@ -147,3 +147,13 @@ func TestAPrivateServiceThatCannotBeReachedIsAnUnknownEngine(t *testing.T) {
 		}
 	}
 }
+
+func TestTheRoleReadAsksNoDeployServiceAboutAProposal(t *testing.T) {
+	h := &fakeHost{}
+	for _, engine := range []string{"system", "rootless:alice"} {
+		answers := serveRole(t, h, control.StationRoleRead, asked(control.StationStackProposeCommand, `{"stack":"web","engine":"`+engine+`","action":"restart"}`))
+		if len(answers) != 1 || answers[0].Error == nil || answers[0].Error.Code != control.CodeNotAllowed || len(h.asked) != 0 {
+			t.Errorf("%s: %+v, asked %v", engine, answers, h.asked)
+		}
+	}
+}

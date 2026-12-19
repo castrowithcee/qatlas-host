@@ -67,8 +67,8 @@ type line struct {
 }
 
 // Serve answers questions from in on out until in ends, a request cannot be read, a limit is reached, the key of the
-// station was swapped through rekey or ctx ends. role is that of the account this process runs as and only bounds the
-// size of a request. It returns only an error of writing out.
+// station was swapped through rekey or ctx ends. role is that of the account this process runs as; it bounds the
+// size of a request and refuses the role read the questions about proposals for stacks. It returns only an error of writing out.
 func Serve(ctx context.Context, in io.Reader, out io.Writer, role string, ask Ask, rekey Register) error {
 	ctx, cancel := context.WithTimeout(ctx, SessionTimeout)
 	defer cancel()
@@ -94,7 +94,7 @@ func Serve(ctx context.Context, in io.Reader, out io.Writer, role string, ask As
 		case l.err != nil:
 			return write(out, failure(control.CodeBadRequest, "the request is incomplete"))
 		}
-		resp, last := answer(ctx, l.raw, ask, rekey)
+		resp, last := answer(ctx, l.raw, role, ask, rekey)
 		if err := write(out, resp); err != nil || last || n >= MaxQuestions {
 			return err
 		}
@@ -118,7 +118,7 @@ func read(ctx context.Context, in io.Reader, limit int, lines chan<- line) {
 }
 
 // answer answers one request line and reports whether it ends the session.
-func answer(ctx context.Context, raw []byte, ask Ask, rekey Register) (resp control.Response, last bool) {
+func answer(ctx context.Context, raw []byte, role string, ask Ask, rekey Register) (resp control.Response, last bool) {
 	var req Request
 	if control.DecodeStrict(raw, &req) != nil || (req.Key != nil && req.Question != control.StationRekeyCommand) {
 		return failure(control.CodeBadRequest, "the request is not a valid question"), false
@@ -129,7 +129,7 @@ func answer(ctx context.Context, raw []byte, ask Ask, rekey Register) (resp cont
 	if req.Question == control.StationRekeyCommand {
 		return rekeyAnswer(ctx, req.Key, rekey), true
 	}
-	if !known(req.Question) {
+	if !known(req.Question, role) {
 		return failure(control.CodeNotAllowed, control.ErrNotAllowed().Message), false
 	}
 	args, ok := arguments(req)
@@ -151,10 +151,11 @@ func answer(ctx context.Context, raw []byte, ask Ask, rekey Register) (resp cont
 	return control.Response{V: control.Version, OK: true, Result: result}, false
 }
 
-// known reports whether question is one of the fixed lists.
-func known(question string) bool {
+// known reports whether question is one of the fixed lists. One about a proposal for a stack is none for the role read,
+// whatever engine it names, since the refusals of the deploy services would tell which engines there are.
+func known(question, role string) bool {
 	return control.StationQuestion(question) || control.StationProposalQuestion(question) ||
-		control.StationStackProposalQuestion(question) || question == control.StationBackupKeysCommand || question == control.StationStacksCommand
+		role == control.StationRolePropose && control.StationStackProposalQuestion(question) || question == control.StationBackupKeysCommand || question == control.StationStacksCommand
 }
 
 // arguments decodes the arguments of req strictly, so nothing but their fields reaches the host service.
