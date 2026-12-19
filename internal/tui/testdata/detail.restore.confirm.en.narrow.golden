@@ -15,10 +15,10 @@
 ╰─║ 10-23 03:10                                      ║─╯
 ╭─║ 11.0 MiB                                         ║─╮
 │ ║                                                  ║ │
-╰─║ [ yes, do it ]  [ enter cancel ]                 ║─╯
-╭─║ y yes, do it  n/esc/enter cancel                 ║─╮
-│ ╚══════════════════════════════════════════════════╝ │
+│ ║ [ yes, do it ]  [ enter cancel ]                 ║ │
+╰─║ y yes, do it  n/esc/enter cancel                 ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+│ APP_VERSION  1.4.2 -> 1.5.0                          │
 │   source example/app                                 │
 │   1.5.0  Spring release  2026-10-29                  │
-│     Adds a dark theme.                               │
-[ ? help ] [ k actions ]                           18/72
+[ ? help ] [ k actions ]                           18/74

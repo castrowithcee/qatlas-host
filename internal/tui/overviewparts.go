@@ -88,7 +88,9 @@ func (m *Model) lineSection(title, empty kittui.TextID, lines []ovLine, rows, wi
 		b.lines = append(b.lines, "  "+m.styles.Render(kittui.StyleTitle, m.text.Lookup(title)))
 	}
 	if len(lines) == 0 && empty != "" {
-		b.lines = append(b.lines, "  "+m.styles.Render(kittui.StyleHint, kittui.Clip(m.text.Lookup(empty), max(width-2, 1))))
+		for _, l := range kittui.Wrap(m.text.Lookup(empty), max(width-2, 1)) {
+			b.lines = append(b.lines, "  "+m.styles.Render(kittui.StyleHint, l))
+		}
 		return b
 	}
 	lines = lines[:min(len(lines), rows)]

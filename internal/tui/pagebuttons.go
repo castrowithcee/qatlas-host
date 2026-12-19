@@ -114,6 +114,9 @@ func (m *Model) actionClick(id kittui.ActionID) tea.Cmd {
 	if cmd, ok := m.browserClick(id); ok {
 		return cmd
 	}
+	if cmd, ok := m.markClick(id); ok {
+		return cmd
+	}
 	if key, ok := m.keyOf(id); ok {
 		return m.press(key)
 	}
