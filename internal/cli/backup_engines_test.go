@@ -231,6 +231,7 @@ func TestBackupDumpsKeepsARecordOfTheEnginesOfAnotherRelease(t *testing.T) {
 }
 
 func TestTheStepInsideAnEngineRefusesToRunOnTheHost(t *testing.T) {
+	useHostFixture(t, 0)
 	dest := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dest, "x"), nil, 0o600); err != nil {
 		t.Fatal(err)
