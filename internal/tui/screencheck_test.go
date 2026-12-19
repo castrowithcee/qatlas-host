@@ -3,6 +3,9 @@ package tui
 import (
 	"context"
 	"errors"
+	"flag"
+	"fmt"
+	"maps"
 	"slices"
 	"testing"
 
@@ -32,8 +35,7 @@ type screenCase struct {
 	window, settings bool
 }
 
-// screenCases are the screens that run through tuitest.Check, in the order of the screen table of the help. A screen
-// with an entry here must not stand in uncheckedScreens.
+// screenCases are the screens that run through tuitest.Check.
 func screenCases() []screenCase {
 	var cases []screenCase
 	for _, a := range areas() {
@@ -52,6 +54,16 @@ func screenCases() []screenCase {
 	cases = append(cases, controlDialogCases()...)
 	cases = append(cases, securityDialogCases()...)
 	cases = append(cases, setupDialogCases()...)
+	cases = append(cases, detailDialogCases()...)
+	cases = append(cases, folderDialogCases()...)
+	cases = append(cases, moveDialogCases()...)
+	cases = append(cases, settingsDialogCases()...)
+	cases = append(cases, userDialogCases()...)
+	cases = append(cases, groupDialogCases()...)
+	cases = append(cases, hostDialogCases()...)
+	cases = append(cases, watchDialogCases()...)
+	cases = append(cases, proposalDialogCases()...)
+	cases = append(cases, vpnDialogCases()...)
 	return cases
 }
 
@@ -138,6 +150,9 @@ func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
 		backend = demoBackend
 	}
 	m := newScreenModel(tt, env, backend())
+	m.render()
+	undrawn.Store(m, true)
+	defer undrawn.Delete(m)
 	if c.open != nil {
 		c.open(tt, m)
 	} else {
@@ -153,10 +168,26 @@ func (c screenCase) openIn(t testing.TB, env tuitest.Env) *tuitest.Program {
 		Hints:    func(m tea.Model) []kittui.Hint { return m.(*Model).shownHints() },
 		Input:    func(m tea.Model) kittui.InputFocus { return m.(*Model).input() },
 		Overview: func(m tea.Model) *kittui.ActionOverview { return m.(*Model).actionOv },
+		State:    screenState,
 		Look:     func(m tea.Model) string { return m.(*Model).theme + " " + string(m.(*Model).lang) },
 		// The timers are recorded, so none sends a message; the refresh of the model never starts.
 		Ticks: func(msg tea.Msg) bool { _, tick := msg.(tickMsg); return tick },
 	})
+}
+
+// screenState is the view and, under an open form, its values and focus: at the smallest size a form does not fit, so
+// a key that changes it leaves no mark on the screen, and a program that took such a key is not the untouched one.
+func screenState(tm tea.Model) string {
+	m := tm.(*Model)
+	state := m.View().Content
+	if m.formShown() {
+		f := m.set.form
+		state += fmt.Sprint(f.form.Values(), f.form.Focused(), f.editor != nil)
+		for _, id := range slices.Sorted(maps.Keys(f.lists)) {
+			state += f.lists[id].summary()
+		}
+	}
+	return state
 }
 
 // shownHints are the hints of what the person sees: of the part on top, else of the footer.
@@ -176,6 +207,8 @@ func (m *Model) shownHints() []kittui.Hint {
 // saves, the folder of the profiles, the key of a new backup target and the archive the import reads.
 func screenRunSetup(t *testing.T) {
 	t.Helper()
+	// The check types into path inputs and confirms: a relative path lands in a temporary folder, never in the repo.
+	t.Chdir(t.TempDir())
 	saveDiagnoseTo(t, nil)
 	saveLog := saveLogFile
 	saveLogFile = func(name string, _ []byte) (string, error) { return "/home/demo/qhost/" + name, nil }
@@ -186,20 +219,21 @@ func screenRunSetup(t *testing.T) {
 	newBackupKey = func() (string, error) { return placeholderBackupKey, nil }
 	screenArchive = testArchive(t, "etc/hosts", "srv/app/a")
 	screenEditor = fakeEditor(t, "demo-edit")
+	passphrase := newStackPassphrase
+	newStackPassphrase = func() (string, error) { return exportPassphrase, nil }
 	password := newFilePassword
 	newFilePassword = func() (string, error) { return fsFilePassword, nil }
-	t.Cleanup(func() { saveLogFile, profilesDir, newBackupKey, newFilePassword = saveLog, profiles, newKey, password })
+	t.Cleanup(func() {
+		saveLogFile, profilesDir, newBackupKey, newFilePassword, newStackPassphrase = saveLog, profiles, newKey, password, passphrase
+	})
 }
 
-// screensChecked says TestScreens ran in this process.
-var screensChecked bool
-
 func TestScreens(t *testing.T) {
-	// One run opens every screen hundreds of times and fails when two openings differ, so -count adds only minutes.
-	if screensChecked {
-		t.Skip("the screens were checked in this process already")
+	// One run opens every screen hundreds of times and fails when two openings differ, so repeating it only adds
+	// minutes; the single run of the whole suite checks it.
+	if flag.Lookup("test.count").Value.String() != "1" {
+		t.Skip("the screens are checked by a single run, not by a repeated one")
 	}
-	screensChecked = true
 	screenRunSetup(t)
 	var screens []tuitest.Screen
 	for _, c := range screenCases() {
@@ -212,53 +246,41 @@ func TestScreens(t *testing.T) {
 }
 
 // TestEveryHelpScreenIsChecked holds the screens of the help against the screens of TestScreens: every ID has a case
-// or stands in uncheckedScreens, and the list names nothing that is checked or no screen. To check a dialog or a
-// form, add a screenCase with its ID and remove the ID from uncheckedScreens.
+// or a reason in notScreens, and notScreens names nothing that is checked or no screen. A new dialog or form needs a
+// screenCase with its ID.
 func TestEveryHelpScreenIsChecked(t *testing.T) {
 	table := helpScreenTable()
 	checked := map[string]bool{}
 	for _, c := range screenCases() {
+		if checked[c.id] {
+			t.Errorf("screenCases opens %q twice", c.id)
+		}
 		checked[c.id] = true
 		if !slices.Contains(table, c.id) {
 			t.Errorf("screenCases opens %q, which is no screen of the help", c.id)
 		}
 	}
-	listed := map[string]bool{}
-	for _, id := range uncheckedScreens {
-		switch {
-		case listed[id]:
-			t.Errorf("uncheckedScreens lists %q twice", id)
-		case checked[id]:
-			t.Errorf("uncheckedScreens lists %q, which screenCases checks; remove it", id)
-		case !slices.Contains(table, id):
-			t.Errorf("uncheckedScreens lists %q, which is no screen of the help; remove it", id)
-		}
-		listed[id] = true
-	}
-	checkNotScreens(t, table, checked, listed)
+	checkNotScreens(t, table, checked)
 	for _, id := range table {
-		if !checked[id] && !listed[id] {
-			t.Errorf("screen %q is in none of screenCases, uncheckedScreens and notScreens: add a case that opens it", id)
+		_, not := notScreens[id]
+		if !checked[id] && !not {
+			t.Errorf("screen %q is in neither screenCases nor notScreens: add a case that opens it", id)
 		}
-	}
-	if !slices.IsSorted(uncheckedScreens) {
-		t.Error("uncheckedScreens is not sorted")
 	}
 }
 
-// checkNotScreens holds notScreens to the table of the help: each has a reason, is no checked screen and is no screen
-// of the table twice. The IDs join listed.
-func checkNotScreens(t *testing.T, table []string, checked, listed map[string]bool) {
+// checkNotScreens holds notScreens to the table of the help: each has a reason, is no checked screen and is a screen
+// of the table.
+func checkNotScreens(t *testing.T, table []string, checked map[string]bool) {
 	t.Helper()
 	for id, reason := range notScreens {
 		switch {
 		case reason == "":
 			t.Errorf("notScreens lists %q without a reason", id)
-		case checked[id] || listed[id]:
-			t.Errorf("notScreens lists %q, which is checked or in uncheckedScreens too", id)
+		case checked[id]:
+			t.Errorf("notScreens lists %q, which screenCases checks too", id)
 		case !slices.Contains(table, id):
 			t.Errorf("notScreens lists %q, which is no screen of the help; remove it", id)
 		}
-		listed[id] = true
 	}
 }

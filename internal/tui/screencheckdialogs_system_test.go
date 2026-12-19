@@ -117,7 +117,14 @@ func hostSettingDialogCases() []screenCase {
 		})},
 		{id: "title:title.freeswitch", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			readSwitch(m, demoFreeProposals(t, false))
-			send(m, "go:settings", "down", "down", "down", "down", "down", "down", "down", "left", "f2")
+			send(m, "go:settings")
+			for range 40 {
+				if m.set.form.form.Focused() == fieldFreeCmds {
+					break
+				}
+				send(m, "down")
+			}
+			send(m, "left", "f2")
 		})},
 		{id: "title:title.freerun", window: true, open: systemOpen(func(t *testing.T, m *Model) {
 			toFreeProposal(t, m, demoFreeProposals(t, true))

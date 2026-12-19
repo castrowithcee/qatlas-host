@@ -6,7 +6,9 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"os"
 	"os/exec"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -29,9 +31,13 @@ func flat(screen string) string {
 	return strings.Join(strings.Fields(strings.ReplaceAll(screen, "║", " ")), " ")
 }
 
+// packageDir is the folder of the package; TestScreens runs in another one.
+var packageDir, _ = os.Getwd()
+
 // testAccounts are the invented account files of testdata/host; nothing of the machine is read.
 func testAccounts(privileged bool) *hostadmin.Host {
-	return &hostadmin.Host{PasswdPath: "testdata/host/passwd", GroupPath: "testdata/host/group", ShadowPath: "testdata/host/shadow",
+	dir := filepath.Join(packageDir, "testdata", "host")
+	return &hostadmin.Host{PasswdPath: filepath.Join(dir, "passwd"), GroupPath: filepath.Join(dir, "group"), ShadowPath: filepath.Join(dir, "shadow"),
 		Privileged: privileged, Now: func() time.Time { return time.Date(2026, 11, 2, 9, 0, 0, 0, time.UTC) },
 		ProtectedRoots: []string{"/", "/etc", "/usr", "/boot", "/proc", "/sys"}}
 }

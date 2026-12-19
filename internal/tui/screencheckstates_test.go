@@ -83,4 +83,13 @@ func stateCases() []screenCase {
 }
 
 var screenDeviations = []tuitest.Deviation(nil)
-var screenExceptions = []tuitest.Exception(nil)
+
+// screenExceptions are the findings that stay, each with its reason.
+var screenExceptions = []tuitest.Exception{
+	{Rule: tuitest.RuleAnswer, Screen: "title:title.vpndevicefile", Item: "enter", Reason: textInputReason},
+	{Rule: tuitest.RuleAnswer, Screen: "title:title.vpndevicefile", Item: "no", Reason: textInputReason},
+}
+
+// textInputReason is why the answers of a dialog with a text input take no click: the mouse is off while the input has
+// the focus, so that the terminal can select and paste into it, and the keys answer.
+const textInputReason = "a dialog with a text input leaves the mouse to the terminal, which selects and pastes into the input; the answers are keys"

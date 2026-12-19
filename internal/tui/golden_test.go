@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"testing/fstest"
 	"time"
@@ -194,10 +195,18 @@ func pressKey(m *Model, k string) tea.Cmd {
 // send presses keys and runs every command they lead to.
 func send(m *Model, keys ...string) {
 	for _, k := range keys {
+		_, lazy := undrawn.Load(m)
+		inForm := m.set.form != nil && (len(k) == 1 || k == "backspace" || k == "down")
 		drain(m, pressKey(m, k))
-		m.render() // a key such as page down reads the size of the last drawing
+		if !lazy || !inForm {
+			m.render() // a key such as page down reads the size of the last drawing
+		}
 	}
 }
+
+// undrawn holds the models that send does not draw after typing in a form or moving down it: the screens of
+// TestScreens open thousands of times, and drawing each of these steps took half of the run.
+var undrawn sync.Map
 
 // testKeyNames are the keys of the tests that have no text.
 var testKeyNames = map[string]tea.KeyPressMsg{
