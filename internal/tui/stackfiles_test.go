@@ -202,7 +202,7 @@ func TestSecretsEnvValuesAreMasked(t *testing.T) {
 func TestSecretsMaskCoversEveryValue(t *testing.T) {
 	text := "# note\n\nA=one\n  export B = 'two'\nC=\"three\nfour=five\"\nbroken line\n"
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
-	tv, err := kittui.NewTextView(kittui.TextViewSpec{Keys: textKeys()}, m.keys, m.text)
+	tv, err := kittui.NewTextView(kittui.TextViewSpec{Keys: textKeys()}, m.keys.Page(onStacks), m.text)
 	if err != nil {
 		t.Fatal(err)
 	}
