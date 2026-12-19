@@ -9,13 +9,13 @@ import (
 )
 
 // The purpose area Deployment is shown or hidden as a whole. Hiding it only takes it and its screens out of the
-// interface: Stacks, Runs, Containers, Proposals and the settings of the deploy service instances. No service stops
+// interface: Stacks, Changes, Runs, Containers, Proposals and the settings of the deploy service instances. No service stops
 // and nothing is removed. The choice is the file only root writes (see DeploySetup); without a deploy setup in the
 // model, as in tests of other screens, Deployment is always shown.
 
 // deployAreas are Deployment and its screens, the stack detail among them; deployPages are its Settings pages.
 var (
-	deployAreas = []kittui.AreaID{areaDeployment, areaStacks, areaRuns, areaContainers, areaProposals, areaDetail}
+	deployAreas = []kittui.AreaID{areaDeployment, areaStacks, areaChanges, areaRuns, areaContainers, areaProposals, areaDetail}
 	deployPages = []settingsPage{pageCreds, pageWindow, pageNotify, pageHooks, pageBackups}
 )
 

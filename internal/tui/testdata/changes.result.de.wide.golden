@@ -1,0 +1,24 @@
+◆ qhost         ⠋ Lauf web-shop 19:00:30  ● Committen 3 Änderungen: gescheitert  v1.2.3  ● nicht committet  [esc] Zurück
+   Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
+  Stacks(Änderungen)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Committen und ausrollen                                                                beendet: 1 erfolgreich, 2 nicht
+                                                                                                                        
+  STACK        ERGEBNIS        BEGRÜNDUNG                                                                               
+  ──────────────────────────────────────────────────────────                                                            
+  demo-stack   erfolgreich                                                                                              
+> mail-relay   zurückgerollt   the container exited                                                                     
+  shop         nicht begonnen  changed since it was selected                                                            
+╭─ mail-relay ───────────────────────────────────────────────────────────────────────────────────────── zurückgerollt ─╮
+│ /srv/stacks-example                                                                                                  │
+│ Commit 222222222222                                                                                                  │
+│ Lauf 20261031T100100Z-mail-relay                                                                                     │
+│ the container exited                                                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  Log des Laufs 20261031T100100Z-mail-relay                                                                             
+  step   run mail-relay at 222222222222 (commit)                                                                        
+  result rolled-back                                                                                                    
+                                                                                                                        
+[ L mitlaufend ]  [ / Suchen ]  [ w Zeilen umbrechen aus ]  [ t Zeitstempel aus ]                       Zeilen 1-2 von 2
+[ enter Log ] [ / Suchen ] [ L mitlaufen ] [ w Zeilen umbrechen ] [ t Zeitstempel ] [ esc schließen ] [ m Menü ]        
+[ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]                                     ↑/↓ Scrollen  ↑/↓ Auswählen

@@ -42,6 +42,8 @@ func (m *Model) independentView(width, height int) (string, bool) {
 		return m.softwareView(width, height), true
 	case areaControl:
 		return m.controlView(width, height), true
+	case areaChanges:
+		return m.changesPageView(width, height), true
 	}
 	return "", false
 }

@@ -2,6 +2,8 @@ package engine
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"path"
 	"slices"
 	"strings"
@@ -22,10 +24,12 @@ const (
 // ChangeGroup is the local changes that belong together: those of one stack, of several stacks that share a
 // changed file, or, with no stack, those of the folder that belong to none. Held is empty when the group can
 // be committed, otherwise the first reason why not; HeldBy names the stack or path it is about, empty for an
-// operation open in the whole folder, and Cause is the text of a stack that does not load.
+// operation open in the whole folder, and Cause is the text of a stack that does not load. State is a hash of the
+// paths, kinds and contents of the changes, independent of the head, and empty when one of them cannot be hashed.
 type ChangeGroup struct {
 	Stacks  []string
 	Changes []Change
+	State   string
 	Held    string
 	HeldBy  string
 	Cause   string
@@ -74,8 +78,30 @@ func (e *Engine) GroupedChanges(ctx context.Context) (GroupedChanges, error) {
 	out.Groups = groupChanges(all, list)
 	for i := range out.Groups {
 		e.judge(&out.Groups[i], list, conflict.Operation, unfit)
+		out.Groups[i].State = groupState(b.Dir, out.Groups[i])
 	}
 	return out, nil
+}
+
+// maxStateChanges is the most changes whose state is read: the number one commit takes.
+const maxStateChanges = 200
+
+// groupState hashes the changes of a group as BindChanges does for a discard, so a link is hashed by its target.
+// A change that cannot be hashed (too large, gone, no regular file) leaves it empty, as does a group of more
+// changes than one commit takes.
+func groupState(dir string, g ChangeGroup) string {
+	if len(g.Changes) > maxStateChanges {
+		return ""
+	}
+	sum := sha256.New()
+	for _, c := range g.Changes {
+		h, err := hashChange(dir, c.Path, c.Kind, false)
+		if err != nil {
+			return ""
+		}
+		sum.Write([]byte(c.Path + "\x00" + c.Kind + "\x00" + h + "\n"))
+	}
+	return hex.EncodeToString(sum.Sum(nil))
 }
 
 // groupChanges joins the changes by the stacks they belong to; a change that belongs to several stacks joins

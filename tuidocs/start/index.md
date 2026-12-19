@@ -14,7 +14,7 @@ The interface has a main point for each job on the host. Deployment and Control 
 - Monitoring shows the system log in plain words and warns when disk, memory or CPU run short.
 - Software installs and sets up tools from recipes and shows which domain leads to which app.
 - Network shows your own VPN, the VPN clients and the addresses of the host.
-- Deployment rolls out the stacks: stacks, runs, containers and proposals, then the settings of the deploy service.
+- Deployment rolls out the stacks: stacks, changes to commit, runs, containers and proposals, then the settings of the deploy service.
 - Control shows the hosts this host is coupled to, when it is a control station.
 - Platform holds what applies to the whole host and this device, such as language, schedule, storage and areas.
 

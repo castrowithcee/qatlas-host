@@ -1,6 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk  [Deployment]  Plattform                 
-  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+ (Stacks)Änderungen Läufe Container Vorschläge | Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups       
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Soll es mit dem Stack demo-stack weitergehen, im Ordner /srv/stacks-example/demo-stack, nachdem du gelesen hast, was
     er auf diesem Host darf?                                                                                            

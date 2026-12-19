@@ -13,7 +13,7 @@ Die Oberfläche hat einen Hauptpunkt für jede Aufgabe am Host. Deployment und L
 - Überwachung zeigt das Systemprotokoll in verständlichen Worten und warnt, wenn Speicherplatz, Arbeitsspeicher oder CPU knapp werden.
 - Software installiert Werkzeuge aus Rezepten, richtet sie ein und zeigt, welche Domain zu welcher App führt.
 - Netzwerk zeigt dein eigenes VPN, die VPN-Clients und die Adressen des Hosts.
-- Deployment rollt die Stacks aus: Stacks, Läufe, Container und Vorschläge, dann die Einstellungen des Deploy-Dienstes.
+- Deployment rollt die Stacks aus: Stacks, Änderungen zum Committen, Läufe, Container und Vorschläge, dann die Einstellungen des Deploy-Dienstes.
 - Leitstelle zeigt die Hosts, mit denen dieser Host als Leitstelle gekoppelt ist.
 - Plattform hält, was für den ganzen Host und dieses Gerät gilt, etwa Sprache, Zeitplan, Speicher und Bereiche.
 

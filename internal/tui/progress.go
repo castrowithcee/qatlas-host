@@ -29,14 +29,49 @@ type updateProgress struct {
 	runs [][]progressRun
 	// outcomes are the answers of the stacks once the update ended; while it runs they are those of the sequence.
 	outcomes []outcome
-	view     *kittui.LogView
-	// shown is the run whose log the view holds, consumed the part of that log it holds: complete lines only while
-	// the run is active.
-	shown    runRef
-	consumed string
-	err      error
+	logTail
+	err error
 	// busy is set while a read is under way, pending while the timer of the next read runs.
 	busy, pending bool
+}
+
+// logTail is the log of one run below a progress: shown is the run whose log the view holds, consumed the part of that
+// log it holds, complete lines only while the run is active.
+type logTail struct {
+	view     *kittui.LogView
+	shown    runRef
+	consumed string
+}
+
+// newLogTail returns an empty log view with the keys of the page.
+func (m *Model) newLogTail() (logTail, error) {
+	keys := logKeys()
+	// The view follows one run; a period would only hide its lines.
+	keys.Filter = ""
+	view, err := kittui.NewLogView(kittui.LogViewSpec{Lines: logBufferLines, Keys: keys, Now: m.now}, m.pageKeys(), m.text)
+	return logTail{view: view}, err
+}
+
+// follow shows the log of run; when that is another run than before, the view starts over with it.
+func (l *logTail) follow(run runRef) {
+	if run.id != l.shown.id {
+		l.view.Clear()
+		l.shown, l.consumed = run, ""
+	}
+}
+
+// feed hands the view what is new in the log of the run it shows; live keeps a line still being written out.
+func (l *logTail) feed(m *Model, text string, live bool) {
+	text = completeLines(text, live)
+	if !strings.HasPrefix(text, l.consumed) {
+		// The log was rewritten; start over rather than guess what is new.
+		l.view.Clear()
+		l.consumed = ""
+	}
+	if delta := text[len(l.consumed):]; delta != "" {
+		l.consumed = text
+		l.view.Append(m.logLines(delta)...)
+	}
 }
 
 // progressRun is one run of an update as its log tells it.
@@ -89,15 +124,12 @@ func (m *Model) startProgress() tea.Cmd {
 	if r == nil || r.plan.kind != kindUpdate {
 		return nil
 	}
-	keys := logKeys()
-	// The view follows one run; a period would only hide its lines.
-	keys.Filter = ""
-	view, err := kittui.NewLogView(kittui.LogViewSpec{Lines: logBufferLines, Keys: keys, Now: m.now}, m.pageKeys(), m.text)
+	tail, err := m.newLogTail()
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil
 	}
-	m.sf.progress = updateProgress{open: true, gen: r.gen, plan: r.plan, runs: make([][]progressRun, len(r.plan.stacks)), view: view}
+	m.sf.progress = updateProgress{open: true, gen: r.gen, plan: r.plan, runs: make([][]progressRun, len(r.plan.stacks)), logTail: tail}
 	m.setZone(kittui.ZoneRows)
 	return m.readProgress()
 }
@@ -280,23 +312,9 @@ func (m *Model) feedProgress(read progressRead) {
 		return
 	}
 	r := p.runs[i][len(p.runs[i])-1]
-	if r.id != p.shown.id {
-		p.view.Clear()
-		p.shown, p.consumed = runRef{id: r.id, stack: p.plan.stacks[i], engine: p.plan.engineAt(i)}, ""
-	}
-	text, ok := read.logs[r.id]
-	if !ok {
-		return
-	}
-	text = completeLines(text, r.live())
-	if !strings.HasPrefix(text, p.consumed) {
-		// The log was rewritten; start over rather than guess what is new.
-		p.view.Clear()
-		p.consumed = ""
-	}
-	if delta := text[len(p.consumed):]; delta != "" {
-		p.consumed = text
-		p.view.Append(m.logLines(delta)...)
+	p.follow(runRef{id: r.id, stack: p.plan.stacks[i], engine: p.plan.engineAt(i)})
+	if text, ok := read.logs[r.id]; ok {
+		p.feed(m, text, r.live())
 	}
 }
 

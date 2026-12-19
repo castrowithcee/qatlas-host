@@ -8,7 +8,7 @@ screens: [title:title.quit]
 
 {quit} and {forcequit} end the interface at once. Only when quitting would lose something does a question come first. In a text field only {forcequit} quits, since {quit} types a letter there.
 
-- The question names what would be lost: a form with unsaved changes, also a page form whose focus is on the tab line, stacks of an action still to start one after another, or a command as root or a change started here that is still under way.
+- The question names what would be lost: a form with unsaved changes, also a page form whose focus is on the tab line, stacks of an action or a commit still to start one after another, or a command as root or a change started here that is still under way.
 - {yes} quits anyway, {no} and {enter} stay. {forcequit} in the question quits at once.
 - Drag the mouse over text to copy it: the interface hands the selection to the terminal for the clipboard. {forcequit} does not copy, it quits.
 

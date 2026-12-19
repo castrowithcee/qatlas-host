@@ -10,6 +10,7 @@ const (
 	onPlatform      = string(areaPlatform) + "/"
 	onStacks        = onDeploy + string(areaStacks)
 	onDetail        = string(areaDetail)
+	onChanges       = onDeploy + string(areaChanges)
 	onRuns          = onDeploy + string(areaRuns)
 	onContainers    = onDeploy + string(areaContainers)
 	onProposals     = onDeploy + string(areaProposals)
@@ -55,7 +56,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actStackStart:   {onStacks, onContainers},
 	actStackStop:    {onStacks, onContainers},
 	actStackRestart: {onStacks, onContainers},
-	actSetupDeploy:  {onStacks, onDetail, onRuns, onContainers, onProposals},
+	actSetupDeploy:  {onStacks, onChanges, onDetail, onRuns, onContainers, onProposals},
 	actCancelRun:    {onStacks, onDetail, onRuns},
 	actStackRemove:  {onStacks, onDetail},
 	actFiles:        {onStacks, onDetail},
@@ -66,8 +67,9 @@ var actionPages = map[kittui.ActionID][]string{
 	actMerge:        {onStacks},
 	actRekey:        {onStacks},
 	actSecure:       {onStacks},
-	actChanges:      {onStacks},
-	actCommit:       {onStacks},
+	actChanges:      {onStacks, onChanges},
+	actCommit:       {onStacks, onChanges},
+	actTickReady:    {onChanges},
 	actHistory:      {onStacks},
 	actShowCommit:   {onStacks},
 	actAbort:        {onStacks},

@@ -273,8 +273,11 @@ func (m *Model) findingWhy(f assess.Finding) string {
 	return f.Why
 }
 
-// listKey is a key of the list of Software or of the Assessment page.
+// listKey is a key of the list of Software, of the Changes or of the Assessment page.
 func (m *Model) listKey(id kittui.ActionID, msg tea.KeyPressMsg) (tea.Cmd, bool) {
+	if cmd, handled := m.changesPageKey(id, msg); handled {
+		return cmd, true
+	}
 	if cmd, handled := m.softwareKey(id, msg); handled {
 		return cmd, true
 	}
