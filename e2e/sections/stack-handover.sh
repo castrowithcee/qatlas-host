@@ -138,8 +138,8 @@ sh_back() {
 # sh_end_bare sends the end of the handover to the source as a control station that has no proof of the target, over SSH
 # with the key of the station, and keeps the answer in sh_stand.
 sh_end_bare() {
-	docker exec "$sh_station" sh -ec 'umask 077; jq -r .private_key /var/lib/qhost/control-key.json >/tmp/e2e-station-key' ||
-		fail 'cannot read the key of the control station'
+	docker exec "$sh_station" cat /var/lib/qhost/control-key.json | jq -r .private_key |
+		docker exec -i "$sh_station" sh -ec 'umask 077; cat >/tmp/e2e-station-key' || fail 'cannot read the key of the control station'
 	sh_stand=$(printf '{"v":1,"question":"station.handover.end","args":{"id":"%s","engine":"system"}}\n' "$sh_move" |
 		docker exec -i "$sh_station" ssh -i /tmp/e2e-station-key -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no \
 			-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10 "qhost-control-propose@$sh_a" 2>&1)
