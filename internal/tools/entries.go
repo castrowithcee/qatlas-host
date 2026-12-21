@@ -437,6 +437,8 @@ var entries = []Entry{
 		nameArg, "backup target check"),
 	local("backup.target.remove", ClassRoot, ScopeHost, "Remove a backup target and its encrypted key and access from the host, as the action backup.remove-target of host.apply. The repository at the target stays.",
 		nameArg, "backup target remove"),
+	local("backup.compare", ClassRoot, ScopeHost, "Compare a snapshot of a backup target with this server and plan what a restore does with each part, changing nothing: findings with two levels (possible conflict, info), what fits, and per part take, merge, recreate or skip with the reason. It reads the description of the old host in the snapshot as foreign input and decrypts the key of the target, so it needs root.",
+		object([]string{"target", "snapshot"}, props{"target": str(), "snapshot": str()}), "backup compare"),
 	local("backup.enable", ClassRoot, ScopeHost, "Switch the regular backup of the host on to a backup target at the backup place of the schedule, as the action backup.enable of host.apply: the system runs restic from a timer and a sandboxed service, not qhost.",
 		object([]string{"target"}, props{"target": str()}), "backup enable"),
 	local("backup.disable", ClassRoot, ScopeHost, "Switch the regular backup of the host off, as the action backup.disable of host.apply. Settings, targets and snapshots stay.",

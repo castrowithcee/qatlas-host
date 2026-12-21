@@ -30,7 +30,8 @@ const (
 	// StationHandoverRemoveCommand hands the receipt of the target to the source and proposes to remove the stack there. Its
 	// arguments are StationHandoverRemoveArgs.
 	StationHandoverRemoveCommand = "station.handover.remove"
-	// StationHandoverEndCommand ends the handover on either side, the target first. Its arguments are StationHandoverArgs.
+	// StationHandoverEndCommand ends the handover on either side, the target first. Its arguments are
+	// StationHandoverEndArgs.
 	StationHandoverEndCommand = "station.handover.end"
 )
 
@@ -115,21 +116,35 @@ type StationHandoverRemoveArgs struct {
 	Receipt string `json:"receipt"`
 }
 
-// StationHandoverPiece is a piece of an archive, at most HandoverPieceBytes long, with the size and the SHA-256 checksum
-// of the whole archive. It is the answer of the source and, unchanged but for the engine, the arguments for the target. The
-// target takes the pieces in their order without a gap; one it has already is no error.
-type StationHandoverPiece struct {
+// StationHandoverEndArgs end a handover. On the source, once the target may have the whole archive, Proof is the EndProof
+// of the target, without which the source does not start the stack again by itself.
+type StationHandoverEndArgs struct {
 	ID     string `json:"id"`
 	Engine string `json:"engine"`
-	Offset int64  `json:"offset"`
-	Size   int64  `json:"size"`
-	SHA256 string `json:"sha256"`
-	Data   []byte `json:"data"`
+	Proof  string `json:"proof,omitempty"`
 }
+
+// StationHandoverPiece is a piece of an archive, at most HandoverPieceBytes long, with the size and the SHA-256 checksum
+// of the whole archive. It is the answer of the source and, unchanged but for the engine, the arguments for the target. The
+// target takes the pieces in their order without a gap; one it has already is no error. EndSeal is the secret of the end of
+// the handover, encrypted for the recipient by the source, which the station cannot read.
+type StationHandoverPiece struct {
+	ID      string `json:"id"`
+	Engine  string `json:"engine"`
+	Offset  int64  `json:"offset"`
+	Size    int64  `json:"size"`
+	SHA256  string `json:"sha256"`
+	Data    []byte `json:"data"`
+	EndSeal []byte `json:"end_seal,omitempty"`
+}
+
+// maxHandoverSealBytes bounds the EndSeal of a piece.
+const maxHandoverSealBytes = 1 << 10
 
 // StationHandover is one side of a handover as the control station that began it sees it. State is one of the Handover
 // states. Size and SHA256 are those of the whole encrypted archive, zero and empty until the side knows them, and Received
-// is how much of it the target has. Receipt is set by the target in the state HandoverImported alone.
+// is how much of it the target has. Receipt is set by the target in the state HandoverImported alone, EndProof, the secret
+// of EndSeal, by the target in a state of HandoverOver alone.
 type StationHandover struct {
 	ID        string    `json:"id"`
 	Engine    string    `json:"engine"`
@@ -140,6 +155,7 @@ type StationHandover struct {
 	Received  int64     `json:"received,omitempty"`
 	Expires   time.Time `json:"expires"`
 	Receipt   string    `json:"receipt,omitempty"`
+	EndProof  string    `json:"end_proof,omitempty"`
 }
 
 // The codes of the refusals of a handover. A control station gets the text of StationHandoverText with them and nothing of
@@ -231,6 +247,7 @@ func (a StationHandoverExportArgs) Target() (engine, id string) { return a.Engin
 func (a StationHandoverArgs) Target() (engine, id string)       { return a.Engine, a.ID }
 func (a StationHandoverReadArgs) Target() (engine, id string)   { return a.Engine, a.ID }
 func (a StationHandoverRemoveArgs) Target() (engine, id string) { return a.Engine, a.ID }
+func (a StationHandoverEndArgs) Target() (engine, id string)    { return a.Engine, a.ID }
 func (a StationHandoverPiece) Target() (engine, id string)      { return a.Engine, a.ID }
 
 func (a StationHandoverOpenArgs) Valid() bool {
@@ -251,9 +268,13 @@ func (a StationHandoverRemoveArgs) Valid() bool {
 	return ValidHandoverID(a.ID) && ValidHandoverSum(a.Receipt)
 }
 
+func (a StationHandoverEndArgs) Valid() bool {
+	return ValidHandoverID(a.ID) && (a.Proof == "" || ValidHandoverSum(a.Proof))
+}
+
 func (a StationHandoverPiece) Valid() bool {
 	return ValidHandoverID(a.ID) && ValidHandoverSum(a.SHA256) && validHandoverSize(a.Size) && a.Offset >= 0 && a.Offset < a.Size &&
-		len(a.Data) > 0 && len(a.Data) <= HandoverPieceBytes && int64(len(a.Data)) <= a.Size-a.Offset
+		len(a.Data) > 0 && len(a.Data) <= HandoverPieceBytes && int64(len(a.Data)) <= a.Size-a.Offset && len(a.EndSeal) <= maxHandoverSealBytes
 }
 
 // DecodeStationHandover decodes the arguments of a question of StationHandoverQuestion strictly; false for anything else.
@@ -269,7 +290,9 @@ func DecodeStationHandover(question string, raw []byte) (StationHandoverCall, bo
 		return decodeHandover[StationHandoverPiece](raw)
 	case StationHandoverRemoveCommand:
 		return decodeHandover[StationHandoverRemoveArgs](raw)
-	case StationHandoverStatusCommand, StationHandoverImportCommand, StationHandoverEndCommand:
+	case StationHandoverEndCommand:
+		return decodeHandover[StationHandoverEndArgs](raw)
+	case StationHandoverStatusCommand, StationHandoverImportCommand:
 		return decodeHandover[StationHandoverArgs](raw)
 	}
 	return nil, false
@@ -286,7 +309,7 @@ func decodeHandover[T StationHandoverCall](raw []byte) (StationHandoverCall, boo
 // from its user, who is not trusted.
 func (h StationHandover) Checked(engine, id string) (StationHandover, bool) {
 	if !ValidHandoverID(h.ID) || id != "" && h.ID != id || !slices.Contains(handoverStates, h.State) || !ValidHandoverRecipient(h.Recipient) ||
-		h.Expires.Year() < 2000 || !h.validArchive() || !h.validReceipt() {
+		h.Expires.Year() < 2000 || !h.validArchive() || !h.validReceipt() || !h.validProof() {
 		return StationHandover{}, false
 	}
 	h.Engine, h.Expires = engine, h.Expires.UTC()
@@ -303,6 +326,10 @@ func (h StationHandover) validReceipt() bool {
 		return ValidHandoverSum(h.Receipt)
 	}
 	return h.Receipt == ""
+}
+
+func (h StationHandover) validProof() bool {
+	return h.EndProof == "" || HandoverOver(h.State) && ValidHandoverSum(h.EndProof)
 }
 
 // Checked returns p as the answer of the deploy service of engine to a, which nothing else may be.

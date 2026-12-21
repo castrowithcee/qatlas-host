@@ -99,15 +99,20 @@ func (h *handover) act(v view) error {
 		_, err = h.ask(control.HandoverSource, control.StationHandoverRemoveCommand,
 			control.StationHandoverRemoveArgs{ID: h.args.ID, Engine: h.args.SourceEngine, Receipt: v.receipt})
 	case control.HandoverNextEnd:
-		return h.end(v.On)
+		return h.end(v.On, v.proof)
 	}
 	side := v.On
 	return h.wording(side, err, what)
 }
 
-// end ends the handover on side. Whoever calls it for the source knows that the target cannot have the stack.
-func (h *handover) end(side string) error {
-	_, err := h.ask(side, control.StationHandoverEndCommand, h.call(side))
+// end ends the handover on side. Whoever calls it for the source knows that the target cannot have the stack. proof is the
+// one of the target; only the source gets it, and without it the source does not start the stack by itself.
+func (h *handover) end(side, proof string) error {
+	call := control.StationHandoverEndArgs{ID: h.args.ID, Engine: h.args.TargetEngine}
+	if side == control.HandoverSource {
+		call.Engine, call.Proof = h.args.SourceEngine, proof
+	}
+	_, err := h.ask(side, control.StationHandoverEndCommand, call)
 	return h.wording(side, err, "the end of the handover")
 }
 
@@ -126,14 +131,14 @@ func (s *Station) CancelHandover(a control.ControlHandoverArgs, named func(id st
 	var failed error
 	done := map[string]bool{}
 	if st := v.Target.State; st != "" && st != control.HandoverUnknownToHost && !control.HandoverOver(st) {
-		failed = h.end(control.HandoverTarget)
+		failed = h.end(control.HandoverTarget, "")
 		h.log("cancel target", failed)
 		if v, err = h.look(); err != nil {
 			return control.ControlHandover{}, err
 		}
 	}
 	if sourceMayEnd(v.Source.State, v.Target.State) {
-		failed = h.end(control.HandoverSource)
+		failed = h.end(control.HandoverSource, v.proof)
 		h.log("cancel source", failed)
 		done[control.HandoverNextEnd+" "+control.HandoverSource] = true
 		if v, err = h.look(); err != nil {

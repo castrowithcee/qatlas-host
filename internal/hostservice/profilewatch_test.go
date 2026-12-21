@@ -7,18 +7,25 @@ import (
 	"path/filepath"
 	"sync/atomic"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/host/profile"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // startProfileService starts a host service for the administrator with an invented host whose automatic updates are
-// on or off as active says; reads counts the reads of it. It returns the folder of the profiles.
-func startProfileService(t *testing.T, uid uint32, active *atomic.Bool, reads *atomic.Int32) (env, string) {
+// on or off as active says; reads counts the reads of it. A non-empty profile is in place before the start, and the
+// call returns once the first comparison of the service reads the host, so that it cannot see a later change. It
+// returns the folder of the profiles.
+func startProfileService(t *testing.T, uid uint32, active *atomic.Bool, reads *atomic.Int32, profileText string) (env, string) {
 	t.Helper()
 	dir := filepath.Join(t.TempDir(), "profile")
+	if profileText != "" {
+		writeProfile(t, dir, profileText)
+	}
 	pe := profile.Env{
 		Updates: func(context.Context) (pkgmgr.AutoUpdates, error) {
 			reads.Add(1)
@@ -29,6 +36,10 @@ func startProfileService(t *testing.T, uid uint32, active *atomic.Bool, reads *a
 		},
 	}
 	e := startWith(t, func(net.Conn) (uint32, error) { return uid, nil }, func(c *Config) { c.profileDir, c.profileEnv = dir, &pe })
+	if profileText != "" {
+		// The comparison holds the watch while it reads, so every later request waits for its result.
+		testwait.Until(t, 10*time.Second, "the first comparison", func() bool { return reads.Load() > 0 })
+	}
 	return e, dir
 }
 
@@ -54,7 +65,7 @@ func compareProfiles(t *testing.T, e env, refresh bool) control.ProfileCompareRe
 func TestProfileCompareStaysSilentWithoutAProfileAndNamesADifference(t *testing.T) {
 	var active atomic.Bool
 	var reads atomic.Int32
-	e, dir := startProfileService(t, 4100, &active, &reads)
+	e, dir := startProfileService(t, 4100, &active, &reads, "")
 	if res := compareProfiles(t, e, true); len(res.Blocks) != 0 || res.Problem != "" || reads.Load() != 0 {
 		t.Fatalf("without a profile: %+v, %d reads", res, reads.Load())
 	}
@@ -77,8 +88,7 @@ func TestProfileCompareStaysSilentWithoutAProfileAndNamesADifference(t *testing.
 func TestAChangeOfTheHostMakesTheNextReadCompareAgain(t *testing.T) {
 	var active atomic.Bool
 	var reads atomic.Int32
-	e, dir := startProfileService(t, 0, &active, &reads)
-	writeProfile(t, dir, "format: 1\nupdates: {automatic: true}\n")
+	e, _ := startProfileService(t, 0, &active, &reads, "format: 1\nupdates: {automatic: true}\n")
 	var res control.ProfileCompareResult
 	if err := e.do(control.ProfileCompareCommand, control.ProfileCompareArgs{Refresh: true}, &res); err != nil {
 		t.Fatal(err)
@@ -96,8 +106,7 @@ func TestAChangeOfTheHostMakesTheNextReadCompareAgain(t *testing.T) {
 func TestProfileCompareAnswersTheLastResultUntilARefresh(t *testing.T) {
 	var active atomic.Bool
 	var reads atomic.Int32
-	e, dir := startProfileService(t, 4100, &active, &reads)
-	writeProfile(t, dir, "format: 1\nupdates: {automatic: true}\n")
+	e, dir := startProfileService(t, 4100, &active, &reads, "format: 1\nupdates: {automatic: true}\n")
 	res := compareProfiles(t, e, true)
 	active.Store(true)
 	if res = compareProfiles(t, e, false); res.Blocks[0].Status != string(profile.StatusDiffers) {

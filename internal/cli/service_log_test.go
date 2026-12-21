@@ -58,12 +58,23 @@ func TestServiceLogShowsTheStartOfTheService(t *testing.T) {
 func TestServiceLogJSON(t *testing.T) {
 	startPlainService(t)
 	code, out, stderr := run(t, "service", "log", "--output", "json", "--level", "info")
-	var first struct{ Time, Level, Source, Message string }
-	line, _, _ := strings.Cut(out, "\n")
-	if err := json.Unmarshal([]byte(line), &first); code != 0 || err != nil || first.Message != "service started" ||
-		first.Level != "info" || first.Source != "qhost" || first.Time == "" {
-		t.Fatalf("json: %d %q %s %v", code, out, stderr, err)
+	if code != 0 {
+		t.Fatalf("json: %d %q %s", code, out, stderr)
 	}
+	// Other lines, such as warnings of the start, may come first.
+	for line := range strings.Lines(out) {
+		var e struct{ Time, Level, Source, Message string }
+		if err := json.Unmarshal([]byte(line), &e); err != nil {
+			t.Fatalf("json: %q %v", line, err)
+		}
+		if e.Message == "service started" {
+			if e.Level != "info" || e.Source != "qhost" || e.Time == "" {
+				t.Fatalf("json: %q", line)
+			}
+			return
+		}
+	}
+	t.Fatalf("json: no start in %q %s", out, stderr)
 }
 
 func TestServiceLogArgumentErrors(t *testing.T) {

@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 )
 
 // stepBackupOrigin runs after a restore to the old place has filled the private folder: it compares the machine-id in
@@ -105,13 +107,22 @@ func originPaths(items []restoreItem) []string {
 	return ps
 }
 
-// originExtract adds the machine-id to the paths a restore extracts, so that the origin can be told whatever the
-// person named.
-func originExtract(paths []string, items []restoreItem) []string {
+// originExtract makes the machine-id come with a restore, so that the origin can be told whatever the person named.
+// restic takes it with the paths, since it reports success for a path the snapshot lacks. borg warns with exit code 1
+// for a pattern that matches nothing, which would fail the whole extract, so borg gets a command of its own after the
+// extract that tolerates exactly that warning: a snapshot without the file then counts as another server's.
+func originExtract(name string, t backuptarget.Target, snapshot string, paths []string, items []restoreItem) ([]string, []Command) {
 	if len(originPaths(items)) == 0 {
-		return paths
+		return paths, nil
 	}
-	return append(append([]string{}, paths...), machineIDPath)
+	if t.Program() != backuptarget.ToolBorg {
+		return append(append([]string{}, paths...), machineIDPath), nil
+	}
+	argv := backuptarget.UnitArgv(name, t, "restore", func(r backuptarget.Repo) []string { return r.Extract(snapshot, RestoreStage, machineIDPath) })
+	// shortcut: the warning is told by its text, so a borg that words it differently aborts the restore, which is safe.
+	const script = `e=$("$@" 2>&1); rc=$?; printf '%s\n' "$e"; [ "$rc" -eq 0 ] && exit 0; ` +
+		`[ "$rc" -eq 1 ] && printf '%s' "$e" | grep -q 'never matched' && exit 0; exit "$rc"`
+	return paths, []Command{{Argv: append([]string{"sh", "-c", script, "sh"}, argv...)}}
 }
 
 // originSteps is the step after the extract that holds back the parts of another server; none for a restore that touches no locked part.

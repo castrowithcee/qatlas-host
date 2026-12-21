@@ -135,6 +135,17 @@ Examples:
 Example:
   sudo qhost backup run --confirm`,
 
+	"backup compare": `compare shows how a snapshot of a target fits this server and what a restore would do with each part; it changes nothing.
+
+- It compares what the old host needed (peaks of memory and CPU, size of the data), not the size of the old server, with what this server has.
+- Each finding is possible-conflict or info, with what could happen and what you can do. No finding stops a restore.
+- The plan names for each part: take, merge, recreate or skip, why, and whether it is chosen. Parts that cannot work here are not chosen.
+- A snapshot without a description, or with a damaged one, is compared with what it shows itself, and a sentence says what is missing.
+- It reads the repository with the key of the target, so it needs sudo; find the snapshot with 'qhost backup snapshots'.
+
+Example:
+  sudo qhost backup compare offsite 3f9a1c2b`,
+
 	"backup status": `status shows whether the regular backup is on, its target and schedule and the result of its last run.
 
 - It reads through the host service, without sudo: when the last run ended, how long it took, size, new data, the failed step, the error and the stacks whose dump failed (last_dumps_failed).

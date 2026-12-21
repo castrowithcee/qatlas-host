@@ -313,11 +313,11 @@ func TestAHandoverGoesFromTheSourceToTheTarget(t *testing.T) {
 	_, err = x.a.Done(context.Background(), control.HandoverDoneArgs{ID: x.id, Stack: "shop", Outcome: control.HandoverOutcomeDone})
 	x.ok(err)
 	x.a.wantState(x.id, control.HandoverRemoved)
-	x.wantNoSecret(strings.TrimSpace(key))
+	x.wantNoSecret(strings.TrimSpace(key), x.b.record(x.id).EndProof)
 }
 
-// wantNoSecret checks that neither the key nor the receipt is in a log, a proposal or a list.
-func (x *trip) wantNoSecret(key string) {
+// wantNoSecret checks that neither the receipt nor one of the secrets, such as the key, is in a log, a proposal or a list.
+func (x *trip) wantNoSecret(secrets ...string) {
 	x.t.Helper()
 	seen := x.a.log.String() + x.b.log.String()
 	for _, s := range []*side{x.a, x.b} {
@@ -329,8 +329,10 @@ func (x *trip) wantNoSecret(key string) {
 			seen += c
 		}
 	}
-	if len(key) < 60 || strings.Contains(seen, key) || strings.Contains(seen, x.receipt) {
-		x.t.Errorf("the key or the receipt is shown: %s", seen)
+	for _, s := range append(secrets, x.receipt) {
+		if len(s) < 60 || strings.Contains(seen, s) {
+			x.t.Errorf("a secret is shown: %s", seen)
+		}
 	}
 }
 
@@ -428,7 +430,7 @@ func TestAHandoverBelongsToItsStation(t *testing.T) {
 		wantCode(t, err, control.CodeNotFound)
 		_, err = x.b.Write(by, control.StationHandoverPiece{ID: x.id, Size: 1, Data: []byte("x")})
 		wantCode(t, err, control.CodeNotFound)
-		_, err = x.a.End(by, x.id)
+		_, err = x.a.End(by, control.StationHandoverEndArgs{ID: x.id})
 		wantCode(t, err, control.CodeNotFound)
 		_, err = x.a.Export(context.Background(), by, control.StationHandoverExportArgs{ID: x.id, Stack: "blog", Recipient: x.a.record(x.id).Recipient, TargetName: "new"})
 		wantCode(t, err, control.CodeHandoverState)
@@ -452,7 +454,7 @@ func TestAStationHasFewOpenHandovers(t *testing.T) {
 	if _, err := open(Owner{UID: office.UID, Station: "branch"}); err != nil {
 		t.Fatalf("the limit of one station binds another: %v", err)
 	}
-	_, err = x.b.End(office, last.ID)
+	_, err = x.b.End(office, control.StationHandoverEndArgs{ID: last.ID})
 	x.ok(err)
 	_, err = open(office)
 	x.ok(err)

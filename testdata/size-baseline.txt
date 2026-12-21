@@ -206,7 +206,6 @@ cx internal/service/monitor.go:containerMonitor.detect 19
 cx internal/service/monitor.go:containerMonitor.evaluate 42
 cx internal/service/monitor_observe_test.go:TestMonitorHaltsWhenTheBackupOfTheUpdateIsMissing 17
 cx internal/service/monitor_repair_test.go:TestMonitorRepairRestartsContainersThenTheStackAndHaltsAfterThree 43
-cx internal/service/monitor_service_test.go:TestMonitorInServiceQhostStopIsNoFailureButAnExitIs 17
 cx internal/service/notify_test.go:TestNotifyChannelCommands 33
 cx internal/service/notify_test.go:TestNotifyTestDeliversAndReportsFailuresWithKitCodes 16
 cx internal/service/notify_test.go:TestRunEventsReachTheChannelsThatSelectedThem 18
@@ -429,7 +428,6 @@ len internal/service/inspect_refs_test.go:TestInspectPlansOnlyWhatTheStacksRefer
 len internal/service/locks_test.go:TestReadsAnswerWhileRepoFetchWaits 62
 len internal/service/monitor.go:containerMonitor.evaluate 112
 len internal/service/monitor_repair_test.go:TestMonitorRepairRestartsContainersThenTheStackAndHaltsAfterThree 79
-len internal/service/monitor_service_test.go:TestMonitorInServiceQhostStopIsNoFailureButAnExitIs 63
 len internal/service/notify_test.go:TestNotifyChannelCommands 103
 len internal/service/read_access_test.go:TestReadAnswersHoldNoSecretValue 121
 len internal/service/repo.go:repoService.handleSet 77

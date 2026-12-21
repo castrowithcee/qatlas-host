@@ -245,6 +245,9 @@ func (r *record) answer() control.StationHandover {
 	if r.State == control.HandoverImported {
 		out.Receipt = r.Receipt
 	}
+	if control.HandoverOver(r.State) {
+		out.EndProof = r.EndProof
+	}
 	return out
 }
 
