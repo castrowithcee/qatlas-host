@@ -42,7 +42,7 @@ scenario_firewalld_ssh() {
 
 	step 'nobody confirms: the root helper takes the change back at the deadline'
 	wait_for 'the change of the port to be taken back' 150 ssh_port_closed "$fws_port"
-	wait_for "the journal to show $fws_id as undone" 30 ssh_port_undone "$fws_id"
+	wait_for "the journal to show $fws_id as undone" 30 journal_undone "$fws_id"
 	if docker exec "$host" test -e "$fws_conf"; then fail "the take-back left $fws_conf"; fi
 
 	step "a login on port $fws_port confirms a second change and finishes it, and firewall.close 22 removes the service ssh"

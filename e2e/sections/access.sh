@@ -292,7 +292,11 @@ scenario_firewall_revert() {
 	units_a=$(docker exec "$host" journalctl -u "qhost-revert-$fwr_a_id.service" --no-pager -o cat 2>&1)
 	units_b=$(docker exec "$host" journalctl -u "qhost-revert-$fwr_b_id.service" --no-pager -o cat 2>&1)
 	failed=$(docker exec "$host" systemctl list-units --failed --plain --no-legend 'qhost-revert-*' 2>&1)
-	journal_out=$(as_admin 'sudo qhost --output json host journal 2>&1')
+	# Waited for before the clean-up, which a failure must not skip, and checked after it.
+	undone=yes
+	for id in "$fwr_a_id" "$fwr_b_id"; do
+		(wait_for "the journal to show $id as undone" 30 journal_undone "$id") || undone=''
+	done
 	docker exec "$host" sh -c "systemctl stop qhost-revert-$fwr_a_id.timer qhost-revert-$fwr_b_id.timer >/dev/null 2>&1
 		rm -f /etc/systemd/system/qhost-revert-$fwr_a_id.* /etc/systemd/system/qhost-revert-$fwr_b_id.* \
 			/etc/systemd/system/timers.target.wants/qhost-revert-$fwr_a_id.timer /etc/systemd/system/timers.target.wants/qhost-revert-$fwr_b_id.timer
@@ -310,10 +314,7 @@ scenario_firewall_revert() {
 		! printf '%s' "$u" | grep -q 'Failed with result' || fail "a revert service failed: $u"
 	done
 	[ -z "$failed" ] || fail "a revert service is in the failed state: $failed"
-	for id in "$fwr_a_id" "$fwr_b_id"; do
-		printf '%s' "$journal_out" | jq -e --arg id "$id" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null ||
-			fail "the journal does not show $id as undone: $journal_out"
-	done
+	[ -n "$undone" ] || fail "the journal does not show $fwr_a_id and $fwr_b_id as undone"
 	log "scenario: the deadline reverts closed $fwr_a in ufw and opened $fwr_b again with its reason, the list is as before, the services ended without an error"
 }
 
@@ -389,7 +390,8 @@ EOF
 		fail "the step that turned nftables off was not taken back: $diagnosis"
 	fi
 	status_after=$(docker exec "$host" ufw status 2>&1)
-	journal_out=$(as_admin 'sudo qhost --output json host journal 2>&1')
+	undone=yes
+	(wait_for "the journal to show $fwt_off_id as undone" 30 journal_undone "$fwt_off_id") || undone=''
 	# fwt_restore clears the ids, so the checks below keep their own copy.
 	off_id=$fwt_off_id
 	fwt_restore
@@ -399,8 +401,7 @@ EOF
 	done
 	! printf '%s' "$chain_off" | grep -qF 'tcp dport 18090' || fail "the chain of nftables still held its rule after step 2: $chain_off"
 	printf '%s' "$status_after" | grep -q '^Status: active' || fail "ufw is not on after the revert of step 2, which must leave step 1 as it was: $status_after"
-	printf '%s' "$journal_out" | jq -e --arg id "$off_id" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null ||
-		fail "the journal does not show $off_id as undone: $journal_out"
+	[ -n "$undone" ] || fail "the journal does not show $off_id as undone"
 	docker exec "$host" sh -c '! nft list table inet qhost_e2e' >/dev/null 2>&1 || fail 'the nftables table of the test is still there'
 	docker exec "$host" ufw status 2>&1 | grep -q '^Status: inactive' || fail 'ufw is not off again after the scenario'
 	log "scenario: the nftables rules were taken over as $setup_args, step 2 ($off_id) was taken back at its deadline"
