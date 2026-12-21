@@ -1,7 +1,6 @@
 package hostdescription
 
 import (
-	"bytes"
 	"context"
 	"errors"
 	"io/fs"
@@ -100,18 +99,6 @@ func (h Host) network(c *collector, n *Network) {
 	for _, p := range report.Ports {
 		n.Ports = append(n.Ports, Port{Protocol: p.Protocol, Address: p.Address, Port: p.Port, Origin: p.Origin, Account: p.User, Reach: string(p.Reach)})
 	}
-}
-
-// ufwComment is the comment at the end of a rule in the list of ufw, free text of an admin.
-var ufwComment = regexp.MustCompile(`(?m)\s+# .*$`)
-
-// runFirewall is Run without the comments of ufw, which the reader of its rules would take for a part of the sender.
-func (h Host) runFirewall(ctx context.Context, name string, args ...string) ([]byte, error) {
-	out, err := h.Run(ctx, name, args...)
-	if name == "ufw" {
-		out = ufwComment.ReplaceAll(bytes.ReplaceAll(out, []byte("\r"), nil), nil)
-	}
-	return out, err
 }
 
 func (h Host) qhost(c *collector, q *Qhost) {
