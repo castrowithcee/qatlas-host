@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 
@@ -70,7 +71,17 @@ func newBackupCompareCommand(program *cobracli.Program) *cobra.Command {
 	}
 }
 
-var compareColumns = []string{"kind", "topic", "status", "selected", "text", "advice"}
+// id is the rule of a finding or the ID of a plan part and values, a JSON list, fill the text of a rule, so a screen can
+// word them in another language.
+var compareColumns = []string{"kind", "topic", "status", "selected", "text", "advice", "id", "values"}
+
+func compareValues(v []string) string {
+	if len(v) == 0 {
+		return ""
+	}
+	b, _ := json.Marshal(v)
+	return string(b)
+}
 
 func compareYesNo(b bool) string {
 	if b {
@@ -81,13 +92,13 @@ func compareYesNo(b bool) string {
 
 // compareRows flattens the report into one table: a summary row, the findings, what fits and the plan.
 func compareRows(r backupcompare.Report) []output.Row {
-	summary := fmt.Sprintf("possible conflicts: %d, notes: %d, origin: %s", r.Conflicts(), len(r.Findings)-r.Conflicts(), r.Origin)
+	summary, id := fmt.Sprintf("possible conflicts: %d, notes: %d, origin: %s", r.Conflicts(), len(r.Findings)-r.Conflicts(), r.Origin), ""
 	if !r.Described {
-		summary = r.Missing
+		summary, id = r.Missing, "missing"
 	}
-	rows := []output.Row{{"kind": "summary", "topic": "", "status": string(r.Origin), "selected": "", "text": summary, "advice": ""}}
+	rows := []output.Row{{"kind": "summary", "topic": "", "status": string(r.Origin), "selected": "", "text": summary, "advice": "", "id": id}}
 	for _, f := range r.Findings {
-		rows = append(rows, output.Row{"kind": "finding", "topic": f.Topic, "status": string(f.Level), "selected": "", "text": f.Text, "advice": f.Advice})
+		rows = append(rows, output.Row{"kind": "finding", "topic": f.Topic, "status": string(f.Level), "selected": "", "text": f.Text, "advice": f.Advice, "id": f.Rule, "values": compareValues(f.Values)})
 	}
 	for _, f := range r.Fits {
 		rows = append(rows, output.Row{"kind": "fit", "topic": "", "status": "fits", "selected": "", "text": f, "advice": ""})
@@ -97,7 +108,7 @@ func compareRows(r backupcompare.Report) []output.Row {
 		if !p.Selectable {
 			status += " (fixed)"
 		}
-		rows = append(rows, output.Row{"kind": "plan", "topic": p.Name, "status": status, "selected": compareYesNo(p.Selected), "text": p.Reason, "advice": ""})
+		rows = append(rows, output.Row{"kind": "plan", "topic": p.Name, "status": status, "selected": compareYesNo(p.Selected), "text": p.Reason, "advice": "", "id": p.ID})
 	}
 	return rows
 }
