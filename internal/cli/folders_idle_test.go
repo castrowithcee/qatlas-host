@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/channeltest"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/runwait"
 	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
@@ -83,5 +84,44 @@ func TestGrantAndRevokeLeaveTheDropInWhileARunIsInProgress(t *testing.T) {
 	d.runErr = nil
 	if err := folders.revoke(ctx, first, folderAccess{dropIn: true}); err != nil || strings.Contains(d.dropIn(t), first) || len(d.cmds) != 2 {
 		t.Fatalf("revoke: %v, drop-in %q, commands %v", err, d.dropIn(t), d.cmds)
+	}
+}
+
+func TestBusyLooksOnceAndNamesTheStack(t *testing.T) {
+	var looks atomic.Int32
+	startFakeService(t, statusOfRuns(1, &looks))
+	if got := runwait.Busy(context.Background(), serviceEndpoint()); got != "web" {
+		t.Fatalf("busy = %q", got)
+	}
+	if got := runwait.Busy(context.Background(), serviceEndpoint()); got != "" || looks.Load() != 2 {
+		t.Fatalf("busy = %q after %d looks", got, looks.Load())
+	}
+	if got := runwait.Busy(context.Background(), channeltest.Absent(t)); got != "" {
+		t.Fatalf("busy without a service = %q", got)
+	}
+}
+
+// A service that takes the connection but answers nothing, as a deploy service that fails at its start.
+func TestWaitAnsweredDoesNotHoldARepairBackWhenTheServiceDoesNotAnswer(t *testing.T) {
+	ep := channeltest.Endpoint(t)
+	l, err := ep.Listen()
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = l.Close() })
+	go func() {
+		for {
+			c, err := l.Accept()
+			if err != nil {
+				return
+			}
+			_ = c.Close()
+		}
+	}()
+	if err := runwait.WaitAnswered(context.Background(), ep, testwait.Scale(10*time.Second), io.Discard); err != nil {
+		t.Fatalf("answered: %v", err)
+	}
+	if err := runwait.Wait(context.Background(), ep, time.Second, io.Discard); err == nil || !strings.Contains(err.Error(), "does not tell") {
+		t.Fatalf("strict: %v", err)
 	}
 }

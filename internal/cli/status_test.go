@@ -87,7 +87,7 @@ func useDeploySetupDone(t *testing.T) {
 func useDeploySetupRoot(t *testing.T, root string) {
 	t.Helper()
 	old := deploySetup
-	deploySetup.host = deploysetup.Host{Root: root}
+	deploySetup.host = deploysetup.Host{Root: root, WaitNoRun: noWaitDeploy}
 	t.Cleanup(func() { deploySetup = old })
 }
 

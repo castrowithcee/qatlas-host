@@ -43,7 +43,7 @@ func useOrphanHost(t *testing.T, passwd, groups string) *orphanHost {
 	writeTestFile(t, filepath.Join(o.root, "var/lib/qhost-deploy/sources.json"), sourcesJSON("/srv/stacks"))
 	o.set("etc/qhost-deploy", 996, 996)
 	old := deploySetup
-	deploySetup = deploySetupHost{euid: func() int { return 0 }, host: deploysetup.Host{Root: o.root,
+	deploySetup = deploySetupHost{euid: func() int { return 0 }, host: deploysetup.Host{Root: o.root, WaitNoRun: noWaitDeploy,
 		Lstat: func(p string) (os.FileInfo, error) {
 			info, err := os.Lstat(p)
 			if err != nil {

@@ -62,6 +62,10 @@ func (h Host) RefreshInstances(ctx context.Context) (Refresh, error) {
 		if templateShadowed || h.shadows(i.Unit()) {
 			res.Shadowed = append(res.Shadowed, i.Unit())
 		}
+		if err := h.waitNoRun(ctx, i.Endpoint()); err != nil {
+			errs = append(errs, fmt.Errorf("%s was not restarted: %w", i.Unit(), err))
+			continue
+		}
 		if err := h.run(ctx, "systemctl", "restart", i.Unit()); err != nil {
 			errs = append(errs, fmt.Errorf("systemctl restart %s: %w", i.Unit(), err))
 			continue

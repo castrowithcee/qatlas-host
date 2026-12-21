@@ -216,7 +216,7 @@ func (h Host) command(name string, args ...string) Step {
 }
 
 func (h Host) restartSteps() []Step {
-	return []Step{h.command("systemctl", "daemon-reload"), h.command("systemctl", "try-restart", Service)}
+	return []Step{h.command("systemctl", "daemon-reload"), h.tryRestart(Service)}
 }
 
 func (h Host) accountSteps() []Step {

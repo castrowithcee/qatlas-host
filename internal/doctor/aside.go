@@ -52,6 +52,9 @@ func (e Env) asideRepair(file, service string) *kit.Repair {
 		Display:   []string{"qhost host apply " + hostchange.ActionStateAside + " " + file + " " + name, "systemctl restart " + service},
 		NeedsRoot: true,
 		Run: func(ctx context.Context) error {
+			if err := e.waitNoRun(ctx, service); err != nil {
+				return err
+			}
 			if err := e.SetAside(ctx, file, name); err != nil {
 				return err
 			}

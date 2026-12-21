@@ -33,7 +33,7 @@ func useStationChannelsHost(t *testing.T, root string) *[]string {
 	commands := new([]string)
 	old := deploySetup
 	t.Cleanup(func() { deploySetup = old })
-	deploySetup = deploySetupHost{euid: func() int { return 0 }, host: deploysetup.Host{Root: root,
+	deploySetup = deploySetupHost{euid: func() int { return 0 }, host: deploysetup.Host{Root: root, WaitNoRun: noWaitDeploy,
 		Run: func(_ context.Context, name string, args ...string) error {
 			*commands = append(*commands, name+" "+strings.Join(args, " "))
 			if name == "systemd-tmpfiles" {

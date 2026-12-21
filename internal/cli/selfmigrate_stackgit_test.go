@@ -30,7 +30,7 @@ func useStackGitHost(t *testing.T, groups string, dirs ...string) (root string, 
 	writeTestFile(t, filepath.Join(root, "var/lib/qhost-deploy/sources.json"), sourcesJSON(dirs...))
 	d = useFolderHost(t)
 	old := deploySetup
-	deploySetup = deploySetupHost{euid: func() int { return 0 }, host: deploysetup.Host{Root: root}}
+	deploySetup = deploySetupHost{euid: func() int { return 0 }, host: deploysetup.Host{Root: root, WaitNoRun: noWaitDeploy}}
 	t.Cleanup(func() { deploySetup = old })
 	return root, d
 }
