@@ -913,6 +913,26 @@ scenario_backup_borg() {
 	[ "$(docker exec "$host" find /var/cache/qhost-backup-check -mindepth 1 -maxdepth 1 -name 'restore*' | wc -l)" = 0 ] || fail 'the weekly check left restored files behind'
 	bt_secret_absent "$bb_key" "the key of $bb_name"
 
+	step 'an archive without /etc/machine-id counts as another server: a part of /etc comes back with the notice, a locked part is refused with its reason'
+	bb_locked=/etc/default/grub
+	bb_keep=/etc/default/e2e-borg-keep
+	docker exec "$host" test ! -e "$bb_locked" || fail "the simulated host has $bb_locked already"
+	docker exec "$host" sh -ec "mkdir -p /etc/default && printf 'locked\n' >$bb_locked && printf 'keep\n' >$bb_keep" || fail "cannot write $bb_locked"
+	bb_nomid=qhost-e2e-nomid-$(date +%s)
+	bb_run borg create "::$bb_nomid" /etc/default || fail 'cannot save an archive without /etc/machine-id'
+	bb_borg list --short "::$bb_nomid" | grep -qxF etc/machine-id && fail "the archive $bb_nomid holds /etc/machine-id"
+	docker exec "$host" rm -f "$bb_locked" "$bb_keep"
+	out=$(as_admin "sudo qhost backup restore $bb_name $bb_nomid /etc/default --confirm 2>&1") || fail "the restore of /etc/default from an archive without /etc/machine-id failed: $out"
+	printf '%s' "$out" | grep -qF "left out $bb_locked" || fail "the restore does not name $bb_locked as left out: $out"
+	[ "$(docker exec "$host" cat "$bb_keep")" = keep ] || fail "$bb_keep is not back after the restore"
+	docker exec "$host" test ! -e "$bb_locked" || fail "$bb_locked came back to its old place from an archive of another server"
+	out=$(as_admin "sudo qhost backup restore $bb_name $bb_nomid $bb_locked --confirm 2>&1") && fail "the restore of $bb_locked by itself from another server succeeded: $out"
+	printf '%s' "$out" | grep -qF 'not restored to its old place' || fail "the refusal of $bb_locked has no reason: $out"
+	docker exec "$host" test ! -e "$bb_locked" || fail "$bb_locked came back by itself from another server"
+	docker exec "$host" test ! -e /var/lib/qhost-host/restore || fail 'the private folder of the restore is still there'
+	docker exec "$host" rm -f "$bb_locked" "$bb_keep"
+	bb_borg delete "::$bb_nomid" || fail "cannot delete the archive $bb_nomid"
+
 	step 'another host saves to the borg repository: the retention keeps its archive and gives an old archive of this host the host in its name'
 	bb_own=$(docker exec "$host" hostname -s) || fail 'cannot read the name of the host'
 	case $bb_last in "qhost-$bb_own-"*) ;; *) fail "the archive $bb_last does not name the host $bb_own" ;; esac
