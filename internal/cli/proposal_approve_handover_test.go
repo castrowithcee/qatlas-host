@@ -381,7 +381,7 @@ func TestAnExportOfAHandoverTheServiceDoesNotTakeGivesTheStackBack(t *testing.T)
 
 	// The station ended the handover meanwhile.
 	e = newSourceEnv(t)
-	e.during = func() { _, _ = e.m.End(stationOffice, e.id) }
+	e.during = func() { _, _ = e.m.End(stationOffice, control.StationHandoverEndArgs{ID: e.id}) }
 	code, out, errOut := e.approve("y\n")
 	if code != 0 || decode(t, out)["state"] != control.HandoverReturning || !strings.Contains(errOut, "ended the handover meanwhile") {
 		t.Errorf("ended: code %d, stdout %q, stderr %q", code, out, errOut)

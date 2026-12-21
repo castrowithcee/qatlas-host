@@ -2,10 +2,13 @@ package hostchange
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 )
 
 const (
@@ -280,5 +283,54 @@ func TestOriginStepTakesAFileOverADanglingLinkOfThisHost(t *testing.T) {
 	writeOrigin(t, stage+machineIDPath, idOther+"\n")
 	if _, err := runBackupOriginStep(Command{Argv: []string{stepBackupOrigin, "/etc"}, Builtin: true}); err != nil {
 		t.Error(err)
+	}
+}
+
+func TestBorgFetchesTheMachineIDInACommandOfItsOwn(t *testing.T) {
+	restoreTargets(t)
+	plan, err := planBackupRestoreFiles([]string{"vault", "qhost-2030-01-02T03:04:05", "/", "/etc"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	lines := displays(plan.Commands)
+	var main, own = -1, -1
+	for i, l := range lines {
+		switch {
+		case strings.Contains(l, "extract ::qhost-2030-01-02T03:04:05 pp:etc") && !strings.Contains(l, "machine-id"):
+			main = i
+		case strings.Contains(l, "pp:etc/machine-id"):
+			own = i
+		}
+	}
+	if main < 0 || own != main+1 {
+		t.Errorf("the extract of the paths is at %d, that of the machine-id at %d:\n%s", main, own, strings.Join(lines, "\n"))
+	}
+}
+
+func TestBorgTakesOnlyTheWarningOfAMissingMachineID(t *testing.T) {
+	target, err := backuptarget.ParseArgs("local", []string{"path=/mnt/backups/b", "tool=borg"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	items := []restoreItem{{Path: "/etc", Dest: "/etc"}}
+	_, cmds := originExtract("vault", target, "qhost-x", []string{"/etc"}, items)
+	if len(cmds) != 1 || cmds[0].Argv[0] != "sh" {
+		t.Fatalf("commands: %v", cmds)
+	}
+	for _, c := range []struct {
+		name, fake string
+		ok         bool
+	}{
+		{"extracted", "exit 0", true},
+		{"pattern never matched", "echo \"Include pattern 'pp:etc/machine-id' never matched.\" >&2; exit 1", true},
+		{"other warning", "echo 'file changed while reading' >&2; exit 1", false},
+		{"unreachable repository", "echo 'Failed to create/acquire the lock' >&2; exit 2", false},
+		{"never matched with an error code", "echo 'never matched' >&2; exit 2", false},
+	} {
+		argv := append(append([]string{}, cmds[0].Argv[:4]...), "sh", "-c", c.fake)
+		err := exec.Command(argv[0], argv[1:]...).Run()
+		if (err == nil) != c.ok {
+			t.Errorf("%s: err %v, want ok %v", c.name, err, c.ok)
+		}
 	}
 }

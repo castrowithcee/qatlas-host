@@ -76,6 +76,11 @@ type record struct {
 	// Receipt is the receipt on the target, ReceiptSHA256 its checksum on the source.
 	Receipt       string `json:"receipt,omitempty"`
 	ReceiptSHA256 string `json:"receipt_sha256,omitempty"`
+	// EndSHA256 is the checksum of the secret of the end on the source and EndSeal that secret encrypted for the recipient;
+	// EndProof is the secret on the target.
+	EndSHA256 string `json:"end_sha256,omitempty"`
+	EndSeal   []byte `json:"end_seal,omitempty"`
+	EndProof  string `json:"end_proof,omitempty"`
 	// Ran says the stack ran before the export and StoppedAt is the time of the stopped mark the export left.
 	Ran       bool      `json:"ran,omitempty"`
 	StoppedAt time.Time `json:"stopped_at,omitzero"`

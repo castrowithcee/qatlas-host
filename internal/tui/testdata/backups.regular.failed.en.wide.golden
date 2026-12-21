@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-[ E switch on ] [ b browse ] [ F restore files ] [ s restore stack ] [ B run now ] [ D switch off ] [ X export ]        
-[ I import file ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                                 ↑/↓ choose
+[ E switch on ] [ b browse ] [ F restore files ] [ s restore stack ] [ P compare ] [ B run now ] [ D switch off ]       
+[ X export ] [ I import file ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]                    ↑/↓ choose

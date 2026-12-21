@@ -311,6 +311,48 @@ func TestTheStackRunsAgainAfterTheStationEndedTheHandover(t *testing.T) {
 	}
 }
 
+func TestTheSourceStartsTheStackAgainOnlyWithTheProofOfTheTarget(t *testing.T) {
+	a, b := startHandover(t), startHandover(t)
+	open := b.must(control.StationHandoverOpenCommand, control.StationHandoverOpenArgs{Stack: handoverStack, Engine: "system", SourceName: "old host"}, control.HandoverOpen)
+	a.must(control.StationHandoverExportCommand, control.StationHandoverExportArgs{ID: open.ID, Stack: handoverStack, Engine: "system", Recipient: open.Recipient, TargetName: "new host"}, control.HandoverExportProposed)
+	work, done := a.approve(control.ProposalKindStackHandoverExport)
+	a.root(control.StackStopCommand, control.StackActionArgs{Stack: handoverStack}, nil)
+	data := []byte("an archive")
+	if err := os.WriteFile(work.File, data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(data)
+	done.Size, done.SHA256, done.ReceiptSHA256 = int64(len(data)), hex.EncodeToString(sum[:]), handover.ReceiptSum(handover.NewReceipt())
+	a.root(control.HandoverDoneCommand, done, nil)
+	carry(t, a, b, open.ID, int64(len(data)))
+	end := control.StationHandoverEndArgs{ID: open.ID, Engine: "system"}
+	if h := b.must(control.StationHandoverImportCommand, end, control.HandoverImportProposed); h.EndProof != "" {
+		t.Fatal("the target gives the proof while it may import")
+	}
+	a.must(control.StationHandoverEndCommand, end, control.HandoverNeedsAdmin)
+	if a.host.runs() {
+		t.Fatal("the stack runs without the proof of the target")
+	}
+	b.root(control.ProposalRejectCommand, control.ProposalRejectArgs{ID: b.info().Proposal, Reason: "not now"}, nil)
+	ended := b.must(control.StationHandoverEndCommand, end, control.HandoverRejected)
+	if ended.EndProof == "" {
+		t.Fatal("the target gives no proof of its end")
+	}
+	end.Proof = ended.EndProof
+	a.must(control.StationHandoverEndCommand, end, control.HandoverReturning)
+	for deadline := testwait.Deadline(5 * time.Second); a.info().State != control.HandoverEnded; time.Sleep(10 * time.Millisecond) {
+		if time.Now().After(deadline) {
+			t.Fatalf("%+v", a.info())
+		}
+	}
+	if !a.host.runs() {
+		t.Error("the stack does not run")
+	}
+	for _, r := range []*handoverRig{a, b} {
+		r.wantHidden(ended.EndProof, ended.EndProof, r.state)
+	}
+}
+
 func TestTheHandoversOfARemovedStationEnd(t *testing.T) {
 	r := startHandover(t)
 	args := r.exported()
