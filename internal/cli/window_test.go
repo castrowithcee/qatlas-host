@@ -162,12 +162,16 @@ func TestWindowSetOfTheHostNeedsRoot(t *testing.T) {
 
 func TestWindowSetAdoptsTheWindowTheServiceKeptBefore(t *testing.T) {
 	file := useHostWindow(t)
-	dir := startServiceLogged(t, func(net.Conn) (uint32, error) { return 0, nil }, io.Discard)
-	// the window of an earlier version: stored by the system service, no host file yet
+	dir := useStateDir(t)
+	// the window of an earlier version: stored by the system service, no host file yet; in place before the service starts
 	legacy := `{"schema":1,"days":["fri"],"start":"01:15","duration":"3h","zone":"UTC"}`
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		t.Fatal(err)
+	}
 	if err := os.WriteFile(filepath.Join(dir, "window.json"), []byte(legacy), 0o600); err != nil {
 		t.Fatal(err)
 	}
+	startServiceIn(t, dir, func(net.Conn) (uint32, error) { return 0, nil }, io.Discard)
 	code, out, stderr := run(t, "window", "set", "--duration", "1h", "--output", "json")
 	if code != 0 {
 		t.Fatalf("set: %d %s", code, stderr)

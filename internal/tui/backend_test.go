@@ -20,11 +20,13 @@ import (
 // startBackendService runs a service on a temporary state directory until the test ends.
 func startBackendService(t *testing.T) (context.Context, localipc.ServiceEndpoint) {
 	ep := channeltest.Endpoint(t)
+	// created before the goroutine starts, so cleanup cannot remove them while the service still runs
+	stateDir, displayName := filepath.Join(t.TempDir(), "state"), filepath.Join(t.TempDir(), "display-name.json")
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan error, 1)
 	go func() {
 		done <- service.Run(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)), service.Config{Version: "9.9.9",
-			Endpoint: ep, StateDir: filepath.Join(t.TempDir(), "state"), DisplayNameFile: filepath.Join(t.TempDir(), "display-name.json"), PeerCheck: func(net.Conn) (uint32, error) { return 0, nil }})
+			Endpoint: ep, StateDir: stateDir, DisplayNameFile: displayName, PeerCheck: func(net.Conn) (uint32, error) { return 0, nil }})
 	}()
 	t.Cleanup(func() { cancel(); <-done })
 	channeltest.WaitReady(t, ep)

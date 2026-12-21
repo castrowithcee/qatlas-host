@@ -115,15 +115,22 @@ func startService(t *testing.T, check service.PeerCheck) {
 // startServiceLogged starts the service with its log on logOut and returns once the channel exists.
 func startServiceLogged(t *testing.T, check service.PeerCheck, logOut io.Writer) string {
 	t.Helper()
+	return startServiceIn(t, useStateDir(t), check, logOut)
+}
+
+// startServiceIn is startServiceLogged on a state directory the caller already prepared.
+func startServiceIn(t *testing.T, dir string, check service.PeerCheck, logOut io.Writer) string {
+	t.Helper()
 	ep := channeltest.Endpoint(t)
 	useEndpoint(t, ep)
-	dir := useStateDir(t)
 	hostWindow := windowHostFile()
+	// created before the goroutine starts, so cleanup cannot remove it while the service still runs
+	displayName := filepath.Join(t.TempDir(), "display-name.json")
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan error, 1)
 	go func() {
 		done <- service.Run(ctx, slog.New(slog.NewTextHandler(logOut, &slog.HandlerOptions{Level: slog.LevelDebug})),
-			service.Config{DisplayNameFile: filepath.Join(t.TempDir(), "display-name.json"), Version: "9.9.9", Endpoint: ep, StateDir: dir, WindowHostFile: hostWindow, WindowHostPoll: 20 * time.Millisecond, PeerCheck: check, Git: testGit, Deployer: testDeployer, Backups: testBackups, Sizes: testSizes, Registry: testRegistry, Changelog: testChangelog, Docker: dockerForTest(), GroupFile: testGroupFile, PasswdFile: testPasswdFile,
+			service.Config{DisplayNameFile: displayName, Version: "9.9.9", Endpoint: ep, StateDir: dir, WindowHostFile: hostWindow, WindowHostPoll: 20 * time.Millisecond, PeerCheck: check, Git: testGit, Deployer: testDeployer, Backups: testBackups, Sizes: testSizes, Registry: testRegistry, Changelog: testChangelog, Docker: dockerForTest(), GroupFile: testGroupFile, PasswdFile: testPasswdFile,
 				HostBackupOff: func() bool { return testHostBackupOff.Load() }})
 	}()
 	t.Cleanup(func() { cancel(); <-done })
