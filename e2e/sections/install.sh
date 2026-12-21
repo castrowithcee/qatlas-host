@@ -381,9 +381,8 @@ $hook_signing_value
 	revert_key_present $rv_user "$rv_blob_b" || fail 'the confirmed key was taken back'
 	if hook_has /notify change-taken-back "\\\"journal_id\\\":\\\"$rv_b\\\""; then fail 'the channel heard of the take-back of the confirmed change'; fi
 	if docker exec "$host" test -e "/etc/systemd/system/qhost-revert-$rv_a.timer"; then fail "the order of $rv_a is left after the take-back"; fi
+	wait_for "the journal to show $rv_a as undone" 30 journal_undone "$rv_a"
 	out=$(as_admin 'sudo qhost --output json host journal 2>&1') || fail "sudo qhost host journal failed: $out"
-	printf '%s' "$out" | jq -e --arg id "$rv_a" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null ||
-		fail "the journal does not show $rv_a as undone: $out"
 	printf '%s' "$out" | jq -e --arg id "$rv_b" '[.. | objects | select(.id? == $id)][0] | .result == "applied" and ((.confirmed_at // "") != "")' >/dev/null ||
 		fail "the journal does not show $rv_b as applied and confirmed: $out"
 	out=$(as_admin 'qhost audit verify 2>&1') || fail "qhost audit verify failed after the take-back: $out"

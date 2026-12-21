@@ -78,7 +78,9 @@ scenario_firewalld() {
 	failed=$(docker exec "$host" systemctl list-units --failed --plain --no-legend 'qhost-revert-*' 2>&1)
 	rev_gone=$(fwd_ports; fwd_ports permanent)
 	rev_list=$(docker exec "$host" cat /etc/qhost-deploy/firewall-ports.json 2>&1) || true
-	journal_out=$(as_admin 'sudo qhost --output json host journal 2>&1') || true
+	# Waited for before the clean-up, which a failure must not skip, and checked after it.
+	undone=yes
+	(wait_for "the journal to show $rev_id as undone" 30 journal_undone "$rev_id") || undone=''
 	fwd_restore
 	fwd_after=$(docker exec "$host" systemctl is-active firewalld 2>&1) || true
 
@@ -114,8 +116,7 @@ scenario_firewalld() {
 		fail "the list of open ports still holds the port taken back: $rev_list"
 	# The revert removes its own unit file while it runs, so systemd may not log a line of success; a failure it logs.
 	! printf '%s' "$units" | grep -q 'Failed with result' || fail "the revert service failed: $units"
-	printf '%s' "$journal_out" | jq -e --arg id "$rev_id" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null ||
-		fail "the journal does not show $rev_id as undone: $journal_out"
+	[ -n "$undone" ] || fail "the journal does not show $rev_id as undone"
 	[ -z "$failed" ] || fail "a revert service is in the failed state: $failed"
 	[ "$fwd_after" = inactive ] || fail "firewalld was not put back to stopped: $fwd_after"
 	log "scenario: firewall.open put $fwd_port in both configurations of firewalld with its reason, the closing and the undo restored it, the deadline took $fwd_rev back"
