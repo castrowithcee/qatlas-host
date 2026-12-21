@@ -24,12 +24,40 @@ type originFiles struct {
 // sourceOutput runs a command that reads a snapshot and returns what it prints; tests replace it.
 var sourceOutput = func(ctx context.Context, argv []string) ([]byte, error) {
 	cmd := systemCommand(ctx, Command{Argv: argv})
-	out, err := cmd.Output()
-	var exit *exec.ExitError
-	if errors.As(err, &exit) {
-		return nil, fmt.Errorf("%w: %s", err, strings.TrimSpace(string(exit.Stderr)))
+	var out cappedBuffer
+	var stderr bytes.Buffer
+	cmd.Stdout, cmd.Stderr = &out, &stderr
+	if err := cmd.Run(); err != nil {
+		if errors.Is(out.err, ErrSourceTooLarge) {
+			return nil, ErrSourceTooLarge
+		}
+		var exit *exec.ExitError
+		if errors.As(err, &exit) {
+			return nil, fmt.Errorf("%w: %s", err, strings.TrimSpace(stderr.String()))
+		}
+		return nil, err
 	}
-	return out, err
+	return out.buf.Bytes(), nil
+}
+
+// maxSourceOutput bounds what a read of a snapshot may print: a snapshot is foreign, so a file in it may be any size.
+const maxSourceOutput = 8 << 20
+
+// ErrSourceTooLarge is the error of a read of a snapshot that prints more than maxSourceOutput.
+var ErrSourceTooLarge = errors.New("the answer is too large")
+
+// cappedBuffer keeps what is written up to maxSourceOutput and fails the writer beyond it, which ends the command.
+type cappedBuffer struct {
+	buf bytes.Buffer
+	err error
+}
+
+func (c *cappedBuffer) Write(p []byte) (int, error) {
+	if c.buf.Len()+len(p) > maxSourceOutput {
+		c.err = ErrSourceTooLarge
+		return 0, ErrSourceTooLarge
+	}
+	return c.buf.Write(p)
 }
 
 // snapshotFiles reads the record out of a snapshot. The listing tells a snapshot without one from one that cannot be
@@ -38,7 +66,7 @@ func snapshotFiles(ctx context.Context, name string, t backuptarget.Target, snap
 	read := func(ctx context.Context, op func(backuptarget.Repo) []string) ([]byte, error) {
 		out, err := sourceOutput(ctx, backuptarget.UnitArgv(name, t, "browse", op))
 		if err == nil && len(out) > backuprun.MaxEngines {
-			err = errors.New("the answer is too large")
+			err = ErrSourceTooLarge
 		}
 		return out, because("read the snapshot "+snapshot+" of the backup target "+name, err)
 	}

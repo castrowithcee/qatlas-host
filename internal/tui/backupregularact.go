@@ -54,6 +54,7 @@ func (m *Model) backupRegularFooter(common, nav []kittui.Hint) []kittui.Hint {
 		own = append(own, kittui.Hint{Action: actBackupBrowse, Label: textKeyBkBrowse, Priority: 2},
 			kittui.Hint{Action: actBackupRestore, Label: textKeyBkRestore, Priority: 2},
 			kittui.Hint{Action: actBackupRestoreStack, Label: textKeyBkRestoreStack, Priority: 2},
+			kittui.Hint{Action: actBackupCompare, Label: textKeyBkCompare, Priority: 2},
 			kittui.Hint{Action: actBackupExport, Label: textKeyBkExport, Priority: 2})
 	}
 	own = append(own, kittui.Hint{Action: actBackupImport, Label: textKeyBkImport, Priority: 2})
@@ -71,7 +72,7 @@ func (m *Model) backupRegularButtons() []kittui.Hint {
 	out := []kittui.Hint{pageButton(actBackupOn, textKeyBkOn)}
 	if _, list := m.bk.reg.listed(); len(list) > 0 {
 		out = append(out, pageButton(actBackupBrowse, textKeyBkBrowse), pageButton(actBackupRestore, textKeyBkRestore),
-			pageButton(actBackupRestoreStack, textKeyBkRestoreStack))
+			pageButton(actBackupRestoreStack, textKeyBkRestoreStack), pageButton(actBackupCompare, textKeyBkCompare))
 	}
 	if len(m.bk.reg.foreign.Findings) > 0 {
 		out = append(out, pageButton(actBackupAdopt, textKeyBkAdopt))
@@ -96,6 +97,9 @@ func (m *Model) backupRegularAction(id kittui.ActionID) (cmd tea.Cmd, handled bo
 		return m.openBackupRestore(), true
 	case actBackupRestoreStack:
 		return m.openBackupRestoreStack(), true
+	case actBackupCompare:
+		m.askBackupCompare()
+		return nil, true
 	case actBackupExport:
 		return m.openBackupExport(), true
 	case actBackupImport:

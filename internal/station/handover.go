@@ -101,6 +101,8 @@ type view struct {
 	control.ControlHandover
 	// receipt is the one of the target. It goes to the source and nowhere else.
 	receipt string
+	// proof is the end proof of the target. It goes to the source and nowhere else.
+	proof string
 }
 
 // look asks both hosts at the same time how the handover stands.
@@ -118,7 +120,7 @@ func (h *handover) look() (view, error) {
 			return view{}, own // a mistake of this station or its user, which no host can mend
 		}
 	}
-	v := view{receipt: got[1].Receipt}
+	v := view{receipt: got[1].Receipt, proof: got[1].EndProof}
 	v.ID = h.args.ID
 	v.Source, v.Target = h.side(control.HandoverSource, got[0], errs[0]), h.side(control.HandoverTarget, got[1], errs[1])
 	if v.Source.State == control.HandoverUnknownToHost && v.Target.State == control.HandoverUnknownToHost {

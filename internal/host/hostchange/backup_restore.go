@@ -243,19 +243,20 @@ func restoreFilesCommands(name string, t backuptarget.Target, snapshot string, i
 	for i, it := range items {
 		paths[i] = it.Path
 	}
-	paths = originExtract(paths, items)
+	paths, idExtract := originExtract(name, t, snapshot, paths, items)
 	extract := Command{Argv: backuptarget.UnitArgv(name, t, "restore", func(r backuptarget.Repo) []string { return r.Extract(snapshot, RestoreStage, paths...) })}
-	return stagedRestore(extract, items, guardDropIn)
+	return stagedRestore(extract, items, guardDropIn, idExtract...)
 }
 
-// stagedRestore deletes and creates the private folder, runs the command that fills it, looks for each item in it,
+// stagedRestore deletes and creates the private folder, runs the command that fills it and the commands after it, looks for each item in it,
 // copies each over its place and deletes the folder.
-func stagedRestore(extract Command, items []restoreItem, guardDropIn bool) []Command {
+func stagedRestore(extract Command, items []restoreItem, guardDropIn bool, afterExtract ...Command) []Command {
 	cmds := []Command{
 		{Argv: []string{"rm", "-rf", "--", RestoreStage}},
 		{Argv: []string{"mkdir", "-p", "-m", "0700", "--", RestoreStage}},
 		extract,
 	}
+	cmds = append(cmds, afterExtract...)
 	for _, it := range items {
 		// The tools report success for a path that is not in the snapshot, so each one is looked for.
 		cmds = append(cmds, Command{Argv: []string{"find", path.Join(RestoreStage, it.Path), "-maxdepth", "0"}})

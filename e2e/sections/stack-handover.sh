@@ -1,8 +1,10 @@
 #!/bin/sh
 # Section stack-handover: a control station without Docker leads the handover of the stack of stack-move, which has a
 # PostgreSQL database, from one simulated host to another; nobody carries a file or a passphrase. Each host approves its
-# steps as root. The first handover is rejected on the target once the archive is there, and the stack runs on the source
-# again. In the second the host service of the station restarts during the transfer, which goes on where it stopped; the
+# steps as root. In the first handover an end without the proof of the target, sent to the source by hand while the
+# import is proposed, does not start the stack there, and the source waits for an administrator. The import is then
+# rejected on the target once the archive is there, and the station ends the handover with the proof of the target, so the
+# stack runs on the source again. In the second the host service of the station restarts during the transfer, which goes on where it stopped; the
 # import then fails at its first run, leaves nothing on the target, and the stack runs on the source again. The third
 # moves the stack with its data, secret and owners. Until its removal is approved the stack stays on the source, stopped,
 # and a cancel does not start it there. The fingerprint of the key and the checksum of the archive are the same on both
@@ -133,6 +135,17 @@ sh_back() {
 	if docker exec "$sh_b" test -e "$sh_archive"; then fail 'the archive is still on the second host'; fi
 }
 
+# sh_end_bare sends the end of the handover to the source as a control station that has no proof of the target, over SSH
+# with the key of the station, and keeps the answer in sh_stand.
+sh_end_bare() {
+	docker exec "$sh_station" cat /var/lib/qhost/control-key.json | jq -r .private_key |
+		docker exec -i "$sh_station" sh -ec 'umask 077; cat >/tmp/e2e-station-key' || fail 'cannot read the key of the control station'
+	sh_stand=$(printf '{"v":1,"question":"station.handover.end","args":{"id":"%s","engine":"system"}}\n' "$sh_move" |
+		docker exec -i "$sh_station" ssh -i /tmp/e2e-station-key -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no \
+			-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10 "qhost-control-propose@$sh_a" 2>&1)
+	docker exec "$sh_station" rm -f /tmp/e2e-station-key
+}
+
 # sh_diagnose logs what shows why the handover did not behave.
 sh_diagnose() {
 	log 'scenario: the handover of the stack did not behave as expected; its diagnosis follows'
@@ -175,6 +188,12 @@ scenario_stack_handover() {
 	sh_begin
 	sh_export
 	sh_carry
+
+	step 'an end without the proof of the target does not start the stack on the first host while the import is proposed'
+	sh_end_bare
+	[ "$(printf '%s' "$sh_stand" | jq -r '.result.state // empty')" = needs-admin ] || fail "the first host did not wait for an administrator: $sh_stand"
+	sh_stopped || fail 'the first host started the stack without the proof of the target'
+	[ "$(sh_field "$sh_b" state)" = import-proposed ] || fail 'the import is no longer proposed on the second host'
 
 	step 'the second host rejects the import, and the stack runs on the first host again'
 	docker exec -t -u "$admin" "$sh_b" sudo qhost proposal reject "$(sh_field "$sh_b" proposal)" --reason 'e2e: not here' >"$work/handover.err" 2>&1 ||
