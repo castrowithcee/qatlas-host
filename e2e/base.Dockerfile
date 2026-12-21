@@ -313,8 +313,12 @@ RUN set -eu; \
 	chmod -R a+rX /srv/e2e-crowdsec
 
 # RHEL gives newuidmap and newgidmap file capabilities, which do not take effect in the simulated host; the setuid
-# bit, as on Debian, lets the rootless engine map its sub-IDs.
-RUN chmod u+s /usr/bin/newuidmap /usr/bin/newgidmap
+# bit, as on Debian, lets the rootless engine map its sub-IDs. The capabilities go first: newer shadow-utils cannot
+# open the map when a binary carries both.
+RUN set -eu; for f in /usr/bin/newuidmap /usr/bin/newgidmap; do \
+		if [ -n "$(getcap "$f")" ]; then setcap -r "$f"; fi; \
+		chmod u+s "$f"; \
+	done
 
 RUN mkdir -p /etc/docker \
 	&& echo '{"registry-mirrors": ["https://registry.qhoste2e.test"]}' >/etc/docker/daemon.json
