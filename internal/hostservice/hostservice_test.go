@@ -218,11 +218,13 @@ func TestAUserWhoIsNoAdministratorIsToldSoAndLearnsNothing(t *testing.T) {
 
 func TestAPeerWithoutCredentialsIsRefused(t *testing.T) {
 	endpoint := channeltest.Endpoint(t)
+	// created before the goroutine starts, so cleanup cannot remove them while the service still runs
+	stateDir, displayName := filepath.Join(t.TempDir(), "state"), filepath.Join(t.TempDir(), "display-name.json")
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan error, 1)
 	go func() {
 		done <- Run(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)), Config{Endpoint: endpoint, History: &usagehistory.Config{},
-			StateDir: filepath.Join(t.TempDir(), "state"), DisplayNameFile: filepath.Join(t.TempDir(), "display-name.json"), peerUID: func(net.Conn) (uint32, error) { return 0, errors.New("unknown") }})
+			StateDir: stateDir, DisplayNameFile: displayName, peerUID: func(net.Conn) (uint32, error) { return 0, errors.New("unknown") }})
 	}()
 	defer func() { cancel(); <-done }()
 	channeltest.WaitReady(t, endpoint)
