@@ -49,7 +49,7 @@ func useHostRoot(t *testing.T, euid int) (string, *[]string) {
 	old := deploySetup
 	var mu sync.Mutex
 	var ran []string
-	deploySetup = deploySetupHost{euid: func() int { return euid }, host: deploysetup.Host{Root: root,
+	deploySetup = deploySetupHost{euid: func() int { return euid }, host: deploysetup.Host{Root: root, WaitNoRun: noWaitDeploy,
 		Lstat: func(p string) (os.FileInfo, error) {
 			info, err := os.Lstat(p)
 			if err == nil && p == filepath.Join(root, "run", "qhost-deploy") {

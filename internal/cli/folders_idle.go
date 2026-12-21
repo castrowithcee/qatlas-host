@@ -2,81 +2,22 @@ package cli
 
 import (
 	"context"
-	"errors"
-	"fmt"
 	"io"
 	"time"
 
-	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/localipc"
-	"github.com/castrowithcee/qatlas-kit/output"
 
-	"github.com/castrowithcee/qatlas-host/internal/client"
-	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/runwait"
 )
 
-const (
-	// idleWait bounds the wait for the runs before a restart of the deploy service.
-	idleWait = 10 * time.Minute
-	// idleLook is the time between two looks. Two in a row must find no run, because the run of a commit made just
-	// before starts only with the next poll.
-	idleLook = 500 * time.Millisecond
-)
+// idleWait bounds the wait for the runs before a restart of the deploy service.
+const idleWait = runwait.Limit
 
-// waitForNoRun returns once the deploy service has no run in progress, or does not run itself. A restart during a run
-// cuts it off in the middle, and the stack then stays paused until a person resumes it.
+// waitForNoRun returns once the deploy service has no run in progress, or does not run itself.
 func waitForNoRun(ctx context.Context, notice io.Writer) error {
 	return waitForNoRunAt(ctx, targetOf(ctx).endpoint(), idleWait, notice)
 }
 
 func waitForNoRunAt(ctx context.Context, ep localipc.ServiceEndpoint, limit time.Duration, notice io.Writer) error {
-	ctx, cancel := context.WithTimeout(ctx, limit)
-	defer cancel()
-	stack, told := "", false
-	for idle := 0; ; {
-		var res control.StatusResult
-		err := client.Do(ctx, ep, 2*time.Second, control.StatusCommand, nil, &res)
-		var remote *control.Error
-		switch {
-		case errors.Is(err, client.ErrNotRunning), errors.Is(err, client.ErrNoAccess), errors.As(err, &remote):
-			return nil
-		case err != nil:
-			idle = 0
-		default:
-			if stack = runningStack(res); stack != "" {
-				idle = 0
-				if !told {
-					told = true
-					_, _ = fmt.Fprintf(notice, "Waiting for the run of the stack %s to end, because the deploy service has to restart.\n", stack)
-				}
-			} else if idle++; idle == 2 {
-				return nil
-			}
-		}
-		select {
-		case <-ctx.Done():
-			return stillRunning(stack, ctx.Err())
-		case <-time.After(idleLook):
-		}
-	}
-}
-
-// runningStack names a stack with a run in progress, empty when none has one.
-func runningStack(res control.StatusResult) string {
-	for _, s := range res.Engine.Stacks {
-		if s.ActiveRun != "" {
-			return s.Name
-		}
-	}
-	return ""
-}
-
-func stillRunning(stack string, cause error) error {
-	if stack == "" {
-		return &cli.Failure{Code: output.CodeUnreachable, Message: "the deploy service does not tell whether a run is in progress, so it was not restarted",
-			Cause: cause, NextStep: "Run 'qhost doctor' to find the cause, then run the command again."}
-	}
-	return &cli.Failure{Code: output.CodeRuntime, Cause: cause,
-		Message:  fmt.Sprintf("the deploy service has to restart, and a run of the stack %s is still in progress", stack),
-		NextStep: fmt.Sprintf("Run the command again when the run has ended, see 'qhost stack runs %s'; 'sudo qhost stack cancel %s' ends it.", stack, stack)}
+	return runwait.Wait(ctx, ep, limit, notice)
 }

@@ -16,7 +16,7 @@ func refreshRoot(t *testing.T, fail string, users ...string) (Host, *[]string) {
 	t.Helper()
 	root := t.TempDir()
 	var ran []string
-	h := Host{Root: root, Run: func(_ context.Context, name string, args ...string) error {
+	h := Host{Root: root, WaitNoRun: noWait, Run: func(_ context.Context, name string, args ...string) error {
 		call := name + " " + strings.Join(args, " ")
 		ran = append(ran, call)
 		if fail != "" && strings.HasSuffix(call, fail) {

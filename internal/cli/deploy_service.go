@@ -167,9 +167,9 @@ func newRefreshInstancesCommand(program *cobracli.Program) *cobra.Command {
 		Long: "refresh-instances is run by 'qhost update' in the newly installed program, because only that program knows its\n" +
 			"template unit. If deploy service instances for rootless engines are set up, it replaces\n" +
 			"qhost-deploy@.service where it differs from the one built into this program, runs systemctl daemon-reload and\n" +
-			"restarts every instance; before that it makes the drop folders for events of the instances and their tmpfiles rule; it warns about an instance whose unit or template an administrator overrides in\n" +
+			"restarts every instance, each after the run it works on has ended, up to 10 minutes; before that it makes the drop folders for events of the instances and their tmpfiles rule; it warns about an instance whose unit or template an administrator overrides in\n" +
 			"/etc/systemd/system. Before the restart it makes a window the system deploy service holds the host window if the host\n" +
-			"has none, so that the instances follow it. Without an instance it changes nothing. A failed restart does not stop the others and\n" +
+			"has none, so that the instances follow it. Without an instance it changes nothing. A failed restart, also one that a run holds back, does not stop the others and\n" +
 			"makes the command fail. Needs root.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {

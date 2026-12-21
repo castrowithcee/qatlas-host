@@ -19,6 +19,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
+	"github.com/castrowithcee/qatlas-kit/localipc"
 	"github.com/castrowithcee/qatlas-kit/release/releasetest"
 	"github.com/castrowithcee/qatlas-kit/sysservice"
 
@@ -182,6 +183,7 @@ func useFakeHost(t *testing.T, f *fakeReleases, signer ssh.Signer, running strin
 		euid:       func() int { return 0 },
 		executable: func() (string, error) { return h.exe, nil },
 		root:       h.dir,
+		waitNoRun:  func(context.Context, localipc.ServiceEndpoint, io.Writer) error { return nil },
 		systemctl: func(_ context.Context, args ...string) error {
 			h.calls = append(h.calls, strings.Join(args, " "))
 			return nil

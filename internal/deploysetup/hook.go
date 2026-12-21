@@ -427,8 +427,7 @@ func (h Host) addFolderRule(ctx context.Context, plan *Plan, conf string, rule [
 			do: func(ctx context.Context) error { return h.run(ctx, "systemd-tmpfiles", args...) }})
 	}
 	for _, unit := range restart {
-		plan.Steps = append(plan.Steps, Step{Command: "systemctl try-restart " + unit,
-			do: func(ctx context.Context) error { return h.run(ctx, "systemctl", "try-restart", unit) }})
+		plan.Steps = append(plan.Steps, h.tryRestart(unit))
 	}
 }
 

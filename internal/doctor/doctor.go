@@ -14,6 +14,7 @@ import (
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 	"github.com/castrowithcee/qatlas-kit/doctor/syscheck"
+	"github.com/castrowithcee/qatlas-kit/localipc"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
@@ -68,6 +69,9 @@ type Env struct {
 	Redactor *redact.Redactor
 	// Run runs the commands of a repair without a shell. Nil runs the real ones.
 	Run syscheck.Runner
+	// WaitNoRun returns once the deploy service at ep has no run in progress that a restart would cut off. Nil
+	// waits for real, up to runwait.Limit, and tells on standard error what it waits for.
+	WaitNoRun func(ctx context.Context, ep localipc.ServiceEndpoint) error
 	// ApplyTransition makes the transition of the register with this name, as the update does. Nil means the
 	// repair of transitions is not offered.
 	ApplyTransition func(ctx context.Context, name string) error

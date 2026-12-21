@@ -58,7 +58,7 @@ func newFakeHost(t *testing.T, groups, passwd string) *fakeHost {
 	f := &fakeHost{t: t, root: t.TempDir(), channel: rightChannel}
 	f.put("/etc/group", groups)
 	f.put("/etc/passwd", passwd)
-	f.host = Host{Root: f.root, Run: f.run, Lstat: f.lstat}
+	f.host = Host{Root: f.root, Run: f.run, Lstat: f.lstat, WaitNoRun: noWait}
 	return f
 }
 

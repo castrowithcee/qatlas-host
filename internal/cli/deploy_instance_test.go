@@ -45,7 +45,7 @@ func useRootlessHost(t *testing.T, euid int) (string, *[]string) {
 	old := deploySetup
 	var mu sync.Mutex
 	var ran []string
-	deploySetup = deploySetupHost{euid: func() int { return euid }, host: deploysetup.Host{Root: root,
+	deploySetup = deploySetupHost{euid: func() int { return euid }, host: deploysetup.Host{Root: root, WaitNoRun: noWaitDeploy,
 		Run: func(_ context.Context, name string, args ...string) error {
 			mu.Lock()
 			defer mu.Unlock()

@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/channeltest"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/runwait"
 	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
@@ -83,5 +84,19 @@ func TestGrantAndRevokeLeaveTheDropInWhileARunIsInProgress(t *testing.T) {
 	d.runErr = nil
 	if err := folders.revoke(ctx, first, folderAccess{dropIn: true}); err != nil || strings.Contains(d.dropIn(t), first) || len(d.cmds) != 2 {
 		t.Fatalf("revoke: %v, drop-in %q, commands %v", err, d.dropIn(t), d.cmds)
+	}
+}
+
+func TestBusyLooksOnceAndNamesTheStack(t *testing.T) {
+	var looks atomic.Int32
+	startFakeService(t, statusOfRuns(1, &looks))
+	if got := runwait.Busy(context.Background(), serviceEndpoint()); got != "web" {
+		t.Fatalf("busy = %q", got)
+	}
+	if got := runwait.Busy(context.Background(), serviceEndpoint()); got != "" || looks.Load() != 2 {
+		t.Fatalf("busy = %q after %d looks", got, looks.Load())
+	}
+	if got := runwait.Busy(context.Background(), channeltest.Absent(t)); got != "" {
+		t.Fatalf("busy without a service = %q", got)
 	}
 }

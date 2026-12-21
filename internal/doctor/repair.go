@@ -83,6 +83,10 @@ func (e Env) restartAfter(c kit.Check, service string) kit.Check {
 			r.Display = append(slices.Clone(r.Display), "systemctl restart "+service)
 			inner := f.Repair.Run
 			r.Run = func(ctx context.Context) error {
+				// Before the repair, so that a run that holds the restart back leaves everything as it was.
+				if err := e.waitNoRun(ctx, service); err != nil {
+					return err
+				}
 				if err := inner(ctx); err != nil {
 					return err
 				}
@@ -139,7 +143,7 @@ func (e Env) transitionRepair(t Transition) *kit.Repair {
 			Summary:   "Restart the deploy service, whose start step runs the transition " + t.Name,
 			Display:   []string{"systemctl restart " + deploysetup.Service},
 			NeedsRoot: true,
-			Run:       func(ctx context.Context) error { return e.runner()(ctx, "systemctl", "restart", deploysetup.Service) },
+			Run:       func(ctx context.Context) error { return e.restart(ctx, deploysetup.Service) },
 		}
 	}
 	if e.ApplyTransition == nil {

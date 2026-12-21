@@ -282,7 +282,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"setup' does; it then runs the repairs, runs the checks again and writes the report of that run. A repair\n" +
 	"that needs root is not run without it. Every repair that ran is written to the journal of the changes\n" +
 	"of the host and to the action log of the host service; with the host service not running that is a\n" +
-	"warning, and the repair stands. The repairs:\n" +
+	"warning, and the repair stands. A repair that restarts a deploy service first waits up to 10 minutes for its\n" +
+	"run to end, and changes nothing if a run still works then. The repairs:\n" +
 	"  deploy service   the steps 'deploy-service setup' plans: unit, tmpfiles rule, channel directory,\n" +
 	"                   settings directory, and the user and group of earlier setups with their state; the\n" +
 	"                   state directory gets owner and mode\n" +
