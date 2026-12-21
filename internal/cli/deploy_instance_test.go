@@ -247,7 +247,7 @@ func TestStatusShowsEveryInstance(t *testing.T) {
 	done := make(chan error, 1)
 	go func() {
 		done <- service.Run(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)), service.Config{DisplayNameFile: filepath.Join(t.TempDir(), "display-name.json"), Version: "7.7.7", Endpoint: ep,
-			StateDir: filepath.Join(t.TempDir(), "state"), PeerCheck: func(net.Conn) (uint32, error) { return 0, nil }})
+			StateDir: filepath.Join(t.TempDir(), "state"), Docker: &fakeEngine{}, PeerCheck: func(net.Conn) (uint32, error) { return 0, nil }})
 	}()
 	t.Cleanup(func() { cancel(); <-done })
 	channeltest.WaitReady(t, ep)

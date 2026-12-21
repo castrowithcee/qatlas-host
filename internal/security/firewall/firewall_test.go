@@ -111,6 +111,23 @@ func TestUFWApplicationProfileIsUnclear(t *testing.T) {
 	}
 }
 
+func TestUFWCommentIsNoPartOfTheSender(t *testing.T) {
+	for _, c := range []struct {
+		line           string
+		scoped, wantV6 bool
+	}{
+		{"22/tcp                     ALLOW IN    Anywhere                   # demo", false, false},
+		{"22/tcp (v6)                ALLOW IN    Anywhere (v6)              # demo", false, true},
+		{"22/tcp                     ALLOW IN    192.0.2.7                  # demo", true, false},
+		{"22/tcp                     ALLOW IN    Anywhere                   # demo (v6)", false, false},
+	} {
+		ru, isV6, ok := parseUFWRule(c.line)
+		if !ok || !ru.accept || ru.unclear || ru.scoped != c.scoped || isV6 != c.wantV6 || len(ru.ports) != 1 || ru.ports[0].lo != 22 {
+			t.Errorf("%q: %+v, v6 %v, ok %v", c.line, ru, isV6, ok)
+		}
+	}
+}
+
 func TestUFWWithoutRootSaysTheRulesNeedRoot(t *testing.T) {
 	f := ufwHost(false)
 	r := Read(context.Background(), f.env(), nil)

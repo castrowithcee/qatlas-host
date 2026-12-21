@@ -20,6 +20,8 @@ func ufwRules(ctx context.Context, env Env) (*rulesets, error) {
 var (
 	ufwRuleLine = regexp.MustCompile(`^(\S.*?)\s{2,}(ALLOW|DENY|REJECT|LIMIT)(?: (IN|OUT|FWD))?\s{2,}(\S.*)$`)
 	ufwDefault  = regexp.MustCompile(`(\w+) \(incoming\)`)
+	// ufwComment is the comment ufw prints at the end of a rule, free text that would otherwise read as part of the sender.
+	ufwComment = regexp.MustCompile(`\s+# .*$`)
 )
 
 func parseUFW(text string) *rulesets {
@@ -53,7 +55,7 @@ func parseUFW(text string) *rulesets {
 
 // parseUFWRule reads one line of the rule list. Rules for outgoing or forwarded traffic are skipped.
 func parseUFWRule(line string) (ru rule, isV6, ok bool) {
-	m := ufwRuleLine.FindStringSubmatch(line)
+	m := ufwRuleLine.FindStringSubmatch(ufwComment.ReplaceAllString(line, ""))
 	if m == nil || m[3] == "OUT" || m[3] == "FWD" {
 		return rule{}, false, false
 	}
