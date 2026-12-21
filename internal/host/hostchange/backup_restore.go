@@ -210,6 +210,7 @@ func planBackupRestoreFiles(args []string, _ []byte) (Plan, error) {
 		NotReversible: "the files that are overwritten are not kept",
 		// The parts held back from another server are named as the step runs, so the output is shown.
 		Live: len(originPaths(items)) > 0,
+		Seal: sealRestoreStage,
 		Capture: func(context.Context) (json.RawMessage, error) {
 			if err := requireListedTarget(name); err != nil {
 				return nil, err
@@ -270,4 +271,10 @@ func stagedRestore(extract Command, items []restoreItem, guardDropIn bool, after
 		cmds = append(cmds, Command{Argv: []string{"mkdir", "-p", "--", path.Dir(it.Dest)}}, restoreCopy(it))
 	}
 	return append(cmds, Command{Argv: []string{"rm", "-rf", "--", RestoreStage}})
+}
+
+// sealRestoreStage removes the private folder after a restore of files, also after a failed step such as a refusal of
+// the origin check, so that the files of another host never stay behind.
+func sealRestoreStage(context.Context) (json.RawMessage, error) {
+	return nil, because("remove the private folder of the restore", os.RemoveAll(unpackStage))
 }

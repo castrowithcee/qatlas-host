@@ -280,6 +280,9 @@ func TestRestoreGuardRunsOnlyWhenTheKeyIsGone(t *testing.T) {
 func TestRestoreLeavesAJournalEntryWithTargetSnapshotPathsAndResult(t *testing.T) {
 	f := newBackupFixture(t)
 	withKeyFile(t, true)
+	oldStage := unpackStage
+	unpackStage = filepath.Join(t.TempDir(), "stage") // the seal removes it
+	t.Cleanup(func() { unpackStage = oldStage })
 	r, err := backuptarget.ParseArgs("local", []string{"path=/mnt/backups/a"})
 	if err != nil {
 		t.Fatal(err)

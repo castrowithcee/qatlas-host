@@ -111,6 +111,7 @@ scenario_backup_archive() {
 	docker exec "$host" rm -f $ba_locked
 	out=$(as_admin "sudo qhost backup import '$ba_origin/other.tar' /etc/fstab --confirm 2>&1") && fail "a locked part of another server was imported by itself: $out"
 	printf '%s' "$out" | grep -q 'is not restored to its old place.*another folder' || fail "the refusal does not name the way into another folder: $out"
+	docker exec "$host" test ! -e /var/lib/qhost-host/restore || fail 'the refused import of a locked part left the private folder behind'
 	out=$(as_admin "sudo qhost backup import '$ba_origin/other.tar' /etc --confirm 2>&1") || fail "the import of /etc of another server failed: $out"
 	[ "$(docker exec "$host" cat /etc/e2e-origin-keep)" = other ] || fail 'the import of /etc of another server did not bring the other files back'
 	docker exec "$host" test ! -e $ba_locked || fail 'the import of /etc of another server brought a locked part back'

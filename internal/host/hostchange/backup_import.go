@@ -142,6 +142,7 @@ func planBackupImportFiles(args []string, _ []byte) (Plan, error) {
 		Commands:      stagedRestore(unpackCommand(file, paths), items, guard),
 		Live:          len(originPaths(items)) > 0,
 		NotReversible: "the files that are overwritten are not kept",
+		Seal:          sealRestoreStage,
 		Capture: func(context.Context) (json.RawMessage, error) {
 			if err := checkImportSource(file, paths); err != nil {
 				return nil, err

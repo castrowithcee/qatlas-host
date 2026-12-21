@@ -929,8 +929,8 @@ scenario_backup_borg() {
 	out=$(as_admin "sudo qhost backup restore $bb_name $bb_nomid $bb_locked --confirm 2>&1") && fail "the restore of $bb_locked by itself from another server succeeded: $out"
 	printf '%s' "$out" | grep -qF 'not restored to its old place' || fail "the refusal of $bb_locked has no reason: $out"
 	docker exec "$host" test ! -e "$bb_locked" || fail "$bb_locked came back by itself from another server"
-	# A refused restore keeps its private folder; the next restore empties it.
-	docker exec "$host" rm -rf "$bb_locked" "$bb_keep" /var/lib/qhost-host/restore
+	docker exec "$host" test ! -e /var/lib/qhost-host/restore || fail 'the refused restore left the private folder behind'
+	docker exec "$host" rm -rf "$bb_locked" "$bb_keep"
 	bb_borg delete "::$bb_nomid" || fail "cannot delete the archive $bb_nomid"
 
 	step 'another host saves to the borg repository: the retention keeps its archive and gives an old archive of this host the host in its name'
