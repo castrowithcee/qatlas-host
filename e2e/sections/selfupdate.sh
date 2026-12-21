@@ -18,6 +18,7 @@
 # After the repeated transitions the account of the control stations is proved (scenario_control_station), then the
 # security watch: a login from an address that never logged in before is reported once, listed by host security
 # show and on Security > Unusual activity, and the page marks its origin as known through sudo.
+# The first update starts while a run of a stack waits for its HTTP check: it waits for the run, which ends succeeded.
 # Needs deploy: the running rootless instance and the bound /opt/stacks with demo-stack for the webhook.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -314,6 +315,39 @@ scenario_heavy_turn() {
 		systemctl daemon-reload"
 }
 
+# scenario_update_run_start deploys update-wait with an HTTP check and updates it to 1.2.0, whose /ready turns green
+# 75 seconds after its start, within a wait of 150 seconds. It returns once the run waits in its check step; the id of
+# the run is in $uw_run. scenario_update_run_end follows the update that starts meanwhile.
+scenario_update_run_start() {
+	step 'update-wait is deployed with an HTTP check and its update waits for the check'
+	ready_stack update-wait 18184 ''
+	restart_service
+	wait_for 'the first run of update-wait' 240 stack_settled update-wait succeeded
+	uw_prev=$(newest_run update-wait)
+	as_admin 'cd ~/stacks && sed -i "s/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=1.2.0/" update-wait/.env &&
+		sed -i "s/ready_within: 5s/ready_within: 150s/" .qatlas/qhost/update-wait.yaml &&
+		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -am "Update update-wait to a slow version" && git push -q origin main'
+	restart_service
+	uw_run=$(next_run update-wait "$uw_prev") || fail 'no run of update-wait started for the update commit'
+	wait_for "the check step of the run $uw_run" 120 sh -c "docker exec $host qhost stack log $uw_run | grep -q ' step check\$'"
+}
+
+# scenario_update_run_end proves that the update, which began while the run of update-wait waited for its check,
+# waited for the run: it said so, the run ended succeeded on 1.2.0 and was not cut off or paused, and the stack
+# leaves the repository. $1 is the output of the update.
+scenario_update_run_end() {
+	step 'the update waited for the run of update-wait, which ended succeeded'
+	printf '%s' "$1" | grep -q 'Waiting for the run of the stack update-wait' || fail "the update did not wait for the run of update-wait: $1"
+	wait_for "the run $uw_run" 120 run_finished update-wait "$uw_run"
+	uw_log=$(qd stack log "$uw_run")
+	printf '%s' "$uw_log" | grep -q ' result succeeded' || fail "the run of update-wait did not end succeeded: $uw_log"
+	if printf '%s' "$uw_log" | grep -q 'service stopped during the run'; then fail "the update cut the run of update-wait off: $uw_log"; fi
+	[ "$(stack_images update-wait)" = "registry.$domain/demo/ready:1.2.0" ] || fail "update-wait does not run 1.2.0: $(stack_images update-wait)"
+	as_admin 'cd ~/stacks && git pull -q --ff-only && git rm -r -q update-wait .qatlas/qhost/update-wait.yaml &&
+		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -m "Remove the update-wait stack" && git push -q origin main'
+	log 'scenario: the update waited for the run of update-wait, which ended succeeded'
+}
+
 # scenario_selfupdate updates the installed services to a newer signed test release and refuses tampered ones.
 # The simulated host has the deploy service set up and the instance of scenario_rootless_instance running; every
 # update renews its template from the new program and restarts it. At the end the update runs once more on the same
@@ -354,6 +388,8 @@ scenario_selfupdate() {
 	printf '%s' "$out" | grep -q -- '--confirm' || fail "update without --confirm does not name the flag: $out"
 	[ "$(installed_sum)" = "$before" ] || fail 'a refused update changed the installation'
 
+	scenario_update_run_start
+
 	step 'sudo qhost update installs the newer release, replaces both units, restarts both services, renews the template of the instance, restarts the instance and warns about its overriding unit'
 	# The units of v0.2.0 equal the installed ones, so both are made stale first; only a replacement removes the mark.
 	docker exec "$host" sh -ec 'for u in qhost qhost-deploy; do printf "# stale\n" >>/usr/local/lib/systemd/system/$u.service; done; systemctl daemon-reload' ||
@@ -370,6 +406,7 @@ scenario_selfupdate() {
 	hpid=$(service_pid qhost) hentered=$(service_entered qhost) pid=$(service_pid) entered=$(service_entered)
 	ipid=$(service_pid "$su_unit") ientered=$(service_entered "$su_unit")
 	out=$(as_admin 'sudo qhost update --yes --confirm 2>&1') || fail "update failed: $out"
+	scenario_update_run_end "$out"
 	wait_for 'the updated services' 60 service_serving
 	[ "$(service_pid qhost)" != "$hpid" ] && [ "$(service_entered qhost)" != "$hentered" ] || fail 'the host service was not restarted by the update'
 	[ "$(service_pid)" != "$pid" ] && [ "$(service_entered)" != "$entered" ] || fail 'the deploy service was not restarted by the update'

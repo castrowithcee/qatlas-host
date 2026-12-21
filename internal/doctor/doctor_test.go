@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
+	"github.com/castrowithcee/qatlas-kit/localipc"
 
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
@@ -44,7 +45,8 @@ func newFixture(t *testing.T) *fixture {
 		t.Fatal(err)
 	}
 	f.env = Env{
-		Root: f.root, IsRoot: func() bool { return f.root0 }, ProcRoot: f.proc,
+		WaitNoRun: func(context.Context, localipc.ServiceEndpoint) error { return nil },
+		Root:      f.root, IsRoot: func() bool { return f.root0 }, ProcRoot: f.proc,
 		LookupUser:    func(string) (uint32, error) { return uint32(os.Getuid()), nil },
 		LookupGroup:   func(string) (uint32, error) { return uint32(os.Getgid()), nil },
 		UserIDExists:  func(id uint32) (bool, error) { return id == uint32(os.Getuid()), nil },

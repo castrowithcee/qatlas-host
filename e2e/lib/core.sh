@@ -6,6 +6,11 @@ as_admin() {
 	docker exec -i -u "${admin:-}" "${host:-}" sh -ec "$*"
 }
 
+# journal_undone succeeds when the journal shows the change $1 as undone.
+journal_undone() {
+	as_admin 'sudo qhost --output json host journal' | jq -e --arg id "$1" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null
+}
+
 # as_user runs a command on the host as the test user $1.
 as_user() {
 	user=$1

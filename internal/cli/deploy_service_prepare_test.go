@@ -33,7 +33,7 @@ func useOldDeployHost(t *testing.T, euid int) (root string, commands, chowns *[]
 		t.Fatal(err)
 	}
 	old := deploySetup
-	deploySetup = deploySetupHost{euid: func() int { return euid }, host: deploysetup.Host{Root: root,
+	deploySetup = deploySetupHost{euid: func() int { return euid }, host: deploysetup.Host{Root: root, WaitNoRun: noWaitDeploy,
 		Chown: func(p string, _, _ int) error { *chowns = append(*chowns, p); return nil },
 		Run: func(_ context.Context, name string, args ...string) error {
 			line := name + " " + strings.Join(args, " ")

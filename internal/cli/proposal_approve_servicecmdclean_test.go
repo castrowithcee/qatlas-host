@@ -94,7 +94,7 @@ func useHookReceiver(t *testing.T, unit []byte) *[]string {
 	root := t.TempDir()
 	var ran []string
 	old := deploySetup
-	deploySetup = deploySetupHost{euid: func() int { return 0 }, host: deploysetup.Host{Root: root,
+	deploySetup = deploySetupHost{euid: func() int { return 0 }, host: deploysetup.Host{Root: root, WaitNoRun: noWaitDeploy,
 		Run: func(_ context.Context, name string, args ...string) error {
 			ran = append(ran, name+" "+strings.Join(args, " "))
 			return nil

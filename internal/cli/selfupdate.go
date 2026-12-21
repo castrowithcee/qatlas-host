@@ -16,6 +16,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/cobracli"
+	"github.com/castrowithcee/qatlas-kit/localipc"
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/selfupdate"
 	"github.com/castrowithcee/qatlas-kit/sysservice"
@@ -57,6 +58,8 @@ type selfUpdateHost struct {
 	// refreshHook runs the internal command of the newly installed program that renews the unit of the webhook
 	// receiver and restarts it; nil starts that program.
 	refreshHook func(ctx context.Context, exe string, stderr io.Writer) error
+	// waitNoRun returns once the deploy service at ep has no run in progress; nil waits for real.
+	waitNoRun func(ctx context.Context, ep localipc.ServiceEndpoint, notice io.Writer) error
 }
 
 var selfUpdate = selfUpdateHost{
@@ -261,6 +264,8 @@ const selfUpdateLong = "update replaces the installed program, its systemd unit 
 	"installs an older release.\n" +
 	"The signature over the release's checksums.txt is verified against the release key built into\n" +
 	"qhost, then the archive's SHA-256 checksum; any failure leaves the installation unchanged.\n" +
+	"Before it replaces a file, it waits up to 10 minutes for the runs of the deploy services to end, because a restart\n" +
+	"would cut a run off and pause its stack; if a run still works then, it changes nothing and names the stack.\n" +
 	"Installing needs root. The service restarts afterwards. It first shows on standard error what it would\n" +
 	"replace and restart, without asking the release server; without --confirm it stops there with exit\n" +
 	"code 2 and changes nothing. With --confirm it asks for confirmation on a terminal, and --yes answers\n" +
@@ -384,6 +389,10 @@ func installSelfUpdate(c *cobra.Command, program *cobracli.Program, updater *sel
 		return selfUpdateFailure(err)
 	}
 	if err := checkRequirements(prepared); err != nil {
+		return err
+	}
+	// Before the first file is replaced, so that a run that works past the limit leaves the installation unchanged.
+	if err := selfUpdate.waitNoRuns(ctx, stderr); err != nil {
 		return err
 	}
 	updater.TransitionStderr = stderr

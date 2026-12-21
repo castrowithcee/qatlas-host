@@ -23,6 +23,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/rootless"
+	"github.com/castrowithcee/qatlas-host/internal/runwait"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/tui"
 )
@@ -57,6 +58,8 @@ type folderHost struct {
 	// waitNoRun returns once the service has no run in progress that a restart would cut off, and says on notice
 	// what it waits for.
 	waitNoRun func(ctx context.Context, notice io.Writer) error
+	// busyStack names the stack of the system engine with a run in progress, empty when none has one. It never waits.
+	busyStack func(ctx context.Context) string
 	// readOnly reports whether the file system of a path lies read-only.
 	readOnly func(path string) (bool, error)
 	// sameFS reports whether two existing paths lie on the same file system, as a rename between them needs.
@@ -83,6 +86,7 @@ var folders = folderHost{
 	},
 	waitService: waitForService,
 	waitNoRun:   waitForNoRun,
+	busyStack:   func(ctx context.Context) string { return runwait.Busy(ctx, engineTarget{}.endpoint()) },
 	readOnly:    pathOnReadOnlyFS,
 	sameFS:      pathsOnSameFS,
 	lchown:      os.Lchown,
@@ -298,6 +302,12 @@ func (h folderHost) repairBound(ctx context.Context, notice io.Writer) error {
 			continue
 		}
 		_, _ = fmt.Fprintf(notice, "Notice: the bound stack folder %s has no write grant for the service yet.\n", dir)
+		// A restart would cut the run off, and this runs before every command, so it does not wait: the entry stays
+		// open until the next command as root.
+		if stack := h.busyStack(ctx); stack != "" {
+			_, _ = fmt.Fprintf(notice, "The grant waits for the next command as root, because a run of the stack %s is in progress and the service must not restart.\n", stack)
+			return nil
+		}
 		added, err := h.addToDropIn(engineTarget{}, dir)
 		if err != nil {
 			return err

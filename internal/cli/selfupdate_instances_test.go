@@ -44,7 +44,7 @@ func setUpInstances(t *testing.T, root string, users ...string) {
 func useRefresh(t *testing.T, h *fakeHost, failRestart string) (ran *[]string, called *bool) {
 	t.Helper()
 	ran, called = new([]string), new(bool)
-	host := deploysetup.Host{Root: h.dir, Run: func(_ context.Context, _ string, args ...string) error {
+	host := deploysetup.Host{Root: h.dir, WaitNoRun: noWaitDeploy, Run: func(_ context.Context, _ string, args ...string) error {
 		*ran = append(*ran, strings.Join(args, " "))
 		if failRestart != "" && slices.Equal(args, []string{"restart", failRestart}) {
 			return errors.New("exit status 1")

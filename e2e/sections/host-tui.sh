@@ -1712,9 +1712,7 @@ scenario_ssh_harden() {
 	step 'nobody confirms: the root helper takes the hardening back at the deadline'
 	wait_for 'the hardening to be taken back' 150 ssh_dropin_gone
 	wait_for 'the server to offer the password again' 30 ssh_password_offered
-	out=$(as_admin 'sudo qhost --output json host journal 2>&1') || fail "sudo qhost host journal failed: $out"
-	printf '%s' "$out" | jq -e --arg id "$sh_id" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null ||
-		fail "the journal does not show $sh_id as undone: $out"
+	wait_for "the journal to show $sh_id as undone" 30 journal_undone "$sh_id"
 
 	as_admin "sed -i '/e2e-ssh-harden/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$sh_dir'"
 	log "scenario: ssh.harden left keys only, the key logged in, and $sh_id was taken back at its deadline without a confirmation"
@@ -1732,11 +1730,6 @@ ssh_port_ufw_has() { docker exec "$host" ufw status | grep -Eq "^$1/tcp[[:space:
 ssh_port_login() {
 	docker exec -u "$admin" "$host" ssh -tt -p "$2" -i "$1" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=no \
 		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR "$admin@127.0.0.1" "$3" </dev/null 2>&1
-}
-
-# ssh_port_undone succeeds when the journal shows the change $1 as undone.
-ssh_port_undone() {
-	as_admin 'sudo qhost --output json host journal' | jq -e --arg id "$1" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null
 }
 
 # scenario_ssh_port proves the move of SSH to another port on Debian, where ssh.service runs SSH, with ufw turned on:
@@ -1781,7 +1774,7 @@ scenario_ssh_port() {
 
 	step 'nobody confirms: the root helper takes the change back at the deadline, and only port 22 listens'
 	wait_for 'the change of the port to be taken back' 150 ssh_port_closed "$sp_port"
-	wait_for "the journal to show $sp_id as undone" 30 ssh_port_undone "$sp_id"
+	wait_for "the journal to show $sp_id as undone" 30 journal_undone "$sp_id"
 	ssh_port_listens 22 || fail 'SSH does not listen on port 22 after the take-back'
 	if docker exec "$host" test -e "$sp_conf"; then fail "the take-back left $sp_conf"; fi
 

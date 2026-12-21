@@ -106,6 +106,7 @@ func useFolderHost(t *testing.T) *hostDouble {
 			d.idleWaits++
 			return d.runErr
 		},
+		busyStack: func(context.Context) string { return "" },
 		readOnly: func(path string) (bool, error) {
 			d.checked = append(d.checked, path)
 			return d.readOnlyFS, nil

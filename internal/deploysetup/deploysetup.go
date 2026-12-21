@@ -17,6 +17,7 @@ import (
 	"strings"
 	"syscall"
 
+	"github.com/castrowithcee/qatlas-kit/localipc"
 	"github.com/castrowithcee/qatlas-kit/sysservice"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -62,6 +63,9 @@ type Host struct {
 	// SELinux reads the mode of SELinux and the policy module and installs it; its Root is replaced by Root. The zero
 	// value is the real host.
 	SELinux selinux.Host
+	// WaitNoRun returns once the deploy service at ep has no run in progress that a restart would cut off; nil
+	// waits for real, up to runwait.Limit, and tells on standard error what it waits for.
+	WaitNoRun func(ctx context.Context, ep localipc.ServiceEndpoint) error
 }
 
 // UnitPath is the path of the installed unit on the host.
