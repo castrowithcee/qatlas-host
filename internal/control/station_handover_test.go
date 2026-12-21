@@ -23,6 +23,11 @@ func TestAnAnswerAboutAHandoverHasNothingButItsForms(t *testing.T) {
 	if _, ok := done.Checked(EngineSystem, ""); !ok {
 		t.Error("an imported handover with its receipt is refused")
 	}
+	over := good
+	over.State, over.EndProof = HandoverRejected, strings.Repeat("ef", 32)
+	if _, ok := over.Checked(EngineSystem, ""); !ok {
+		t.Error("a rejected handover with its proof of the end is refused")
+	}
 	for name, change := range map[string]func(*StationHandover){
 		"id":              func(h *StationHandover) { h.ID = "/etc/passwd" },
 		"another id":      func(h *StationHandover) { h.ID = "m-" + strings.Repeat("0b", 16) },
@@ -34,6 +39,11 @@ func TestAnAnswerAboutAHandoverHasNothingButItsForms(t *testing.T) {
 		"time":            func(h *StationHandover) { h.Expires = time.Time{} },
 		"receipt early":   func(h *StationHandover) { h.Receipt = strings.Repeat("cd", 32) },
 		"receipt missing": func(h *StationHandover) { h.State = HandoverImported },
+		"proof early":     func(h *StationHandover) { h.EndProof = strings.Repeat("ef", 32) },
+		"proof imported": func(h *StationHandover) {
+			h.State, h.Receipt, h.EndProof = HandoverImported, strings.Repeat("cd", 32), strings.Repeat("ef", 32)
+		},
+		"proof form": func(h *StationHandover) { h.State, h.EndProof = HandoverEnded, "/srv/example" },
 	} {
 		h := good
 		change(&h)
@@ -56,6 +66,7 @@ func TestAPieceIsTheOneThatWasAskedFor(t *testing.T) {
 		"empty":  func(p *StationHandoverPiece) { p.Data = nil },
 		"large":  func(p *StationHandoverPiece) { p.Size, p.Data = 1<<30, make([]byte, HandoverPieceBytes+1) },
 		"id":     func(p *StationHandoverPiece) { p.ID = "x" },
+		"seal":   func(p *StationHandoverPiece) { p.EndSeal = make([]byte, maxHandoverSealBytes+1) },
 	} {
 		p := good
 		change(&p)
@@ -67,7 +78,7 @@ func TestAPieceIsTheOneThatWasAskedFor(t *testing.T) {
 
 func TestTheLargestPieceFitsARequestAndAnAnswer(t *testing.T) {
 	p := StationHandoverPiece{ID: exampleHandover().ID, Engine: RootlessEngine + strings.Repeat("a", 32), Offset: HandoverMaxBytes - HandoverPieceBytes,
-		Size: HandoverMaxBytes, SHA256: exampleHandover().SHA256, Data: make([]byte, HandoverPieceBytes)}
+		Size: HandoverMaxBytes, SHA256: exampleHandover().SHA256, Data: make([]byte, HandoverPieceBytes), EndSeal: make([]byte, maxHandoverSealBytes)}
 	if !p.Valid() {
 		t.Fatal("not valid")
 	}
@@ -91,6 +102,16 @@ func TestEveryHandoverQuestionDecodesItsArgumentsStrictly(t *testing.T) {
 		}
 		if call, _ := DecodeStationHandover(q, []byte(`{"engine":"system"}`)); call.Valid() {
 			t.Errorf("%s takes empty arguments", q)
+		}
+	}
+}
+
+func TestTheEndTakesAProofOfItsForm(t *testing.T) {
+	id := exampleHandover().ID
+	for proof, want := range map[string]bool{"": true, strings.Repeat("ef", 32): true, "/srv/example": false, strings.Repeat("EF", 32): false} {
+		call, ok := DecodeStationHandover(StationHandoverEndCommand, []byte(`{"id":"`+id+`","engine":"system","proof":"`+proof+`"}`))
+		if !ok || call.Valid() != want {
+			t.Errorf("proof %q: decoded %v, valid %v", proof, ok, call != nil && call.Valid())
 		}
 	}
 }

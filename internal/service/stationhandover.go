@@ -54,13 +54,13 @@ func (s *stationService) handleHandover(question string) control.Handler {
 			ctx, cancel := context.WithTimeout(ctx, handoverLook)
 			defer cancel()
 			return s.handovers.Remove(ctx, by, a)
+		case control.StationHandoverEndArgs:
+			return s.handovers.End(by, a)
 		}
 		_, id := call.Target()
 		switch question {
 		case control.StationHandoverImportCommand:
 			return s.handovers.Import(ctx, by, id)
-		case control.StationHandoverEndCommand:
-			return s.handovers.End(by, id)
 		}
 		return s.handovers.Status(by, id)
 	}
