@@ -161,12 +161,12 @@ func (h *HandoverHost) ask(question string, args json.RawMessage) (any, error) {
 		return h.Manager.Write(by, a)
 	case control.StationHandoverRemoveArgs:
 		return h.Manager.Remove(ctx, by, a)
+	case control.StationHandoverEndArgs:
+		return h.Manager.End(by, a)
 	}
 	switch question {
 	case control.StationHandoverImportCommand:
 		return h.Manager.Import(ctx, by, id)
-	case control.StationHandoverEndCommand:
-		return h.Manager.End(by, id)
 	}
 	return h.Manager.Status(by, id)
 }
@@ -289,4 +289,14 @@ func (p handoverProposals) Close(id string) error {
 		p.h.proposals[id] = control.ProposalWithdrawn
 	}
 	return nil
+}
+
+// EndWithoutProof ends the handover id as a control station that sends no proof of the target does, and returns the state.
+func (h *HandoverHost) EndWithoutProof(id string) string {
+	h.t.Helper()
+	got, err := h.Manager.End(handover.Owner{UID: 4301, Station: "office"}, control.StationHandoverEndArgs{ID: id, Engine: h.Engine})
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	return got.State
 }

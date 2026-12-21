@@ -39,14 +39,14 @@ func (x *trip) wantBack(state string, starts int) {
 
 func TestTheSourceStartsTheStackWhenTheHandoverEnds(t *testing.T) {
 	x := delivered(t)
-	h, err := x.b.End(office, x.id)
+	h, err := x.b.End(office, control.StationHandoverEndArgs{ID: x.id})
 	x.ok(err)
-	if h.State != control.HandoverEnded || x.b.has(x.id, identityFile) || x.b.has(x.id, ArchiveFile) {
+	if h.State != control.HandoverEnded || h.EndProof == "" || x.b.has(x.id, identityFile) || x.b.has(x.id, ArchiveFile) {
 		t.Fatalf("the target: %+v", h)
 	}
 	_, err = x.b.Import(context.Background(), office, x.id)
 	wantCode(t, err, control.CodeHandoverState)
-	h, err = x.a.End(office, x.id)
+	h, err = x.a.End(office, control.StationHandoverEndArgs{ID: x.id, Proof: h.EndProof})
 	x.ok(err)
 	if h.State != control.HandoverReturning {
 		t.Fatalf("the source: %+v", h)
@@ -55,7 +55,7 @@ func TestTheSourceStartsTheStackWhenTheHandoverEnds(t *testing.T) {
 	x.a.restart(x.a.StateDir)
 	x.wantBack(control.HandoverEnded, 1)
 	x.wantBack(control.HandoverEnded, 1)
-	if h, err := x.a.End(office, x.id); err != nil || h.State != control.HandoverEnded {
+	if h, err := x.a.End(office, control.StationHandoverEndArgs{ID: x.id}); err != nil || h.State != control.HandoverEnded {
 		t.Fatalf("a second end: %+v, %v", h, err)
 	}
 	_, err = x.a.Remove(context.Background(), office, control.StationHandoverRemoveArgs{ID: x.id, Receipt: x.receipt})
@@ -74,7 +74,7 @@ func TestAStackThatDidNotRunIsNotStarted(t *testing.T) {
 	if x.a.stacks.mark.IsZero() {
 		t.Error("the stack has no stopped mark while its archive is on the way")
 	}
-	_, err = x.a.End(office, x.id)
+	_, err = x.a.End(office, control.StationHandoverEndArgs{ID: x.id})
 	x.ok(err)
 	x.wantBack(control.HandoverEnded, 0)
 }
@@ -122,7 +122,7 @@ func (x *trip) wantUp(starts int) {
 func TestTheEndOfAHandoverClosesItsProposal(t *testing.T) {
 	x := newTrip(t)
 	x.propose()
-	_, err := x.a.End(office, x.id)
+	_, err := x.a.End(office, control.StationHandoverEndArgs{ID: x.id})
 	x.ok(err)
 	r := x.a.wantState(x.id, control.HandoverEnded)
 	if x.a.props.states[r.Proposal] != control.ProposalWithdrawn {
@@ -221,7 +221,7 @@ func TestAnEndDuringTheExportTakesEffectAfterIt(t *testing.T) {
 	x := newTrip(t)
 	x.propose()
 	done := x.export(false)
-	if h, err := x.a.End(office, x.id); err != nil || h.State != control.HandoverExporting {
+	if h, err := x.a.End(office, control.StationHandoverEndArgs{ID: x.id}); err != nil || h.State != control.HandoverExporting {
 		t.Fatalf("%+v, %v", h, err)
 	}
 	info, err := x.a.Done(context.Background(), done)
@@ -235,7 +235,7 @@ func TestAnEndDuringTheExportTakesEffectAfterIt(t *testing.T) {
 func TestTheTargetDoesNotEndWhileItImports(t *testing.T) {
 	x := delivered(t)
 	x.begin()
-	_, err := x.b.End(office, x.id)
+	_, err := x.b.End(office, control.StationHandoverEndArgs{ID: x.id})
 	wantCode(t, err, control.CodeHandoverImporting)
 	x.pass(lifetime + time.Hour)
 	release, err := Hold(x.b.store.dir(x.id))
@@ -244,7 +244,7 @@ func TestTheTargetDoesNotEndWhileItImports(t *testing.T) {
 	x.b.wantState(x.id, control.HandoverImporting)
 	x.importDone(control.HandoverOutcomeDone)
 	release()
-	_, err = x.b.End(office, x.id)
+	_, err = x.b.End(office, control.StationHandoverEndArgs{ID: x.id})
 	wantCode(t, err, control.CodeHandoverImported)
 	// The source waited longer than the handover lives, and the receipt still counts.
 	x.a.Sweep(context.Background())
@@ -257,10 +257,11 @@ func TestAFailedImportLetsBothSidesEnd(t *testing.T) {
 	x := delivered(t)
 	x.begin()
 	x.importDone(control.HandoverOutcomeFailed)
-	if h, err := x.b.End(office, x.id); err != nil || h.State != control.HandoverFailed || h.Receipt != "" {
+	h, err := x.b.End(office, control.StationHandoverEndArgs{ID: x.id})
+	if err != nil || h.State != control.HandoverFailed || h.Receipt != "" || h.EndProof == "" {
 		t.Fatalf("%+v, %v", h, err)
 	}
-	_, err := x.a.End(office, x.id)
+	_, err = x.a.End(office, control.StationHandoverEndArgs{ID: x.id, Proof: h.EndProof})
 	x.ok(err)
 	x.wantBack(control.HandoverEnded, 1)
 }
@@ -294,9 +295,9 @@ func TestTheTimeOfAHandoverRunsOut(t *testing.T) {
 	x = delivered(t)
 	x.pass(lifetime)
 	x.a.Sweep(context.Background())
-	_, err := x.b.End(office, x.id)
+	h, err := x.b.End(office, control.StationHandoverEndArgs{ID: x.id})
 	x.ok(err)
-	_, err = x.a.End(office, x.id)
+	_, err = x.a.End(office, control.StationHandoverEndArgs{ID: x.id, Proof: h.EndProof})
 	x.ok(err)
 	x.wantBack(control.HandoverEnded, 1)
 }
@@ -372,7 +373,7 @@ func TestAStationThatEndsTheRemovalKeepsTheStackStopped(t *testing.T) {
 	x.begin()
 	x.importDone(control.HandoverOutcomeDone)
 	x.ok(x.remove())
-	_, err := x.a.End(office, x.id)
+	_, err := x.a.End(office, control.StationHandoverEndArgs{ID: x.id})
 	x.ok(err)
 	x.wantBack(control.HandoverKept, 0)
 }
@@ -418,7 +419,7 @@ func TestWorkThatBrokeOffIsEnded(t *testing.T) {
 		x.b.Sweep(context.Background())
 		x.b.wantState(x.id, want)
 		if known {
-			_, err := x.b.End(office, x.id)
+			_, err := x.b.End(office, control.StationHandoverEndArgs{ID: x.id})
 			wantCode(t, err, control.CodeHandoverImporting)
 			x.importDone(control.HandoverOutcomeFailed)
 			x.b.wantState(x.id, control.HandoverFailed)
@@ -474,7 +475,7 @@ func TestAStackThatDoesNotStartIsTriedAgain(t *testing.T) {
 	x.propose()
 	x.export(true)
 	x.a.stacks.startErr = errors.New("the engine is not there yet")
-	_, err := x.a.End(office, x.id)
+	_, err := x.a.End(office, control.StationHandoverEndArgs{ID: x.id})
 	x.ok(err)
 	x.a.Sweep(context.Background())
 	x.a.Sweep(context.Background())
@@ -495,7 +496,7 @@ func TestAStackThatDoesNotStartIsTriedAgain(t *testing.T) {
 	}
 	x.a.wantState(x.id, control.HandoverNeedsAdmin)
 	x.a.stacks.startErr, x.a.stacks.checkFails = nil, true
-	_, err = x.a.End(office, x.id)
+	_, err = x.a.End(office, control.StationHandoverEndArgs{ID: x.id})
 	x.ok(err)
 	x.a.Sweep(context.Background())
 	x.a.wantState(x.id, control.HandoverEnded)
@@ -511,7 +512,7 @@ func TestAStackAnAdministratorTookOverIsLeftAlone(t *testing.T) {
 	x.ok(x.a.stacks.Start(context.Background(), "shop"))
 	x.pass(time.Minute)
 	x.ok(x.a.stacks.Stop(context.Background(), "shop"))
-	_, err := x.a.End(office, x.id)
+	_, err := x.a.End(office, control.StationHandoverEndArgs{ID: x.id})
 	x.ok(err)
 	x.a.Sweep(context.Background())
 	x.a.wantState(x.id, control.HandoverEnded)
@@ -523,7 +524,7 @@ func TestAStackAnAdministratorTookOverIsLeftAlone(t *testing.T) {
 func TestOldRecordsGo(t *testing.T) {
 	x := newTrip(t)
 	x.propose()
-	_, err := x.b.End(office, x.id)
+	_, err := x.b.End(office, control.StationHandoverEndArgs{ID: x.id})
 	x.ok(err)
 	x.b.Sweep(context.Background())
 	x.b.wantState(x.id, control.HandoverEnded)
