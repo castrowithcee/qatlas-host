@@ -94,7 +94,7 @@ func (h Host) fs() fs.FS { return os.DirFS(h.path("/")) }
 func (h Host) packages() pkgmgr.Env { return pkgmgr.Env{Run: h.Run, FS: h.fs(), Now: h.Now} }
 
 func (h Host) firewall() hostfirewall.Env {
-	return hostfirewall.Env{FS: h.fs(), Run: h.runFirewall, IsRoot: func() bool { return true }}
+	return hostfirewall.Env{FS: h.fs(), Run: h.Run, IsRoot: func() bool { return true }}
 }
 
 // Collect reads the description. It always returns one: what cannot be read in time is named in Unavailable.

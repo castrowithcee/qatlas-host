@@ -36,6 +36,8 @@ func (s *syncBuffer) String() string {
 }
 
 func TestRunEndsCleanlyOnSignal(t *testing.T) {
+	// An absent socket keeps the engine of the machine out of the test.
+	absentSocket := filepath.Join(t.TempDir(), "docker.sock")
 	for _, svc := range []struct {
 		name string
 		args []string
@@ -50,7 +52,7 @@ func TestRunEndsCleanlyOnSignal(t *testing.T) {
 			protectMemory = func() error { return nil }
 			t.Cleanup(func() { hostEndpoint, hostStateDir, hostEventDrops, protectMemory = old, oldDir, oldDrops, oldProtect })
 		}},
-		{"deploy", []string{"deploy-service", "run"}, func(t *testing.T) {
+		{"deploy", []string{"deploy-service", "run", "--docker-socket", absentSocket}, func(t *testing.T) {
 			useEndpoint(t, channeltest.Endpoint(t))
 			useStateDir(t)
 		}},
