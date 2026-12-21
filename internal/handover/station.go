@@ -110,7 +110,7 @@ func (m *Manager) Read(by Owner, a control.StationHandoverReadArgs) (control.Sta
 			return control.StationHandoverPiece{}, err
 		}
 	}
-	return control.StationHandoverPiece{ID: r.ID, Offset: a.Offset, Size: r.Size, SHA256: r.SHA256, Data: data}, nil
+	return control.StationHandoverPiece{ID: r.ID, Offset: a.Offset, Size: r.Size, SHA256: r.SHA256, Data: data, EndSeal: r.EndSeal}, nil
 }
 
 // Write stores a piece of the archive, which must follow the last one. With the last piece the checksum must be right.
@@ -140,6 +140,11 @@ func (m *Manager) Write(by Owner, p control.StationHandoverPiece) (control.Stati
 	}
 	if p.Offset != r.Received {
 		return control.StationHandover{}, control.ErrHandover(control.CodeHandoverOffset)
+	}
+	if r.EndProof == "" && len(p.EndSeal) > 0 {
+		if r.EndProof, err = m.unseal(r.ID, p.EndSeal); err != nil {
+			return control.StationHandover{}, err
+		}
 	}
 	return m.take(f, r, p)
 }
@@ -297,11 +302,11 @@ func (m *Manager) still(ctx context.Context, r record) (bool, error) {
 }
 
 // End ends the handover. The target refuses it once the import runs. The source starts the stack again when it ran, unless
-// it has the receipt of the target.
-func (m *Manager) End(by Owner, id string) (control.StationHandover, error) {
+// it has the receipt of the target, and once the target may have the whole archive only with the proof of the target.
+func (m *Manager) End(by Owner, a control.StationHandoverEndArgs) (control.StationHandover, error) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	r, err := m.own(by, id)
+	r, err := m.own(by, a.ID)
 	if err != nil {
 		return control.StationHandover{}, err
 	}
@@ -323,12 +328,17 @@ func (m *Manager) End(by Owner, id string) (control.StationHandover, error) {
 		r.Note = note + "; the stack runs on the other host and stays here, stopped"
 		err = m.move(&r, control.HandoverKept)
 	case control.HandoverNeedsAdmin:
-		if r.Side == control.HandoverTarget {
+		switch {
+		case r.Side == control.HandoverTarget:
 			err = control.ErrHandover(control.CodeHandoverImporting)
-			break
+		case r.After != "": // the handover gave the stack back before, and it did not start
+			err = m.giveBack(&r, control.HandoverEnded, note)
+		default:
+			err = m.endDelivered(&r, a.Proof, note)
 		}
-		err = m.giveBack(&r, control.HandoverEnded, note)
-	case control.HandoverReady, control.HandoverDelivered:
+	case control.HandoverDelivered:
+		err = m.endDelivered(&r, a.Proof, note)
+	case control.HandoverReady:
 		err = m.giveBack(&r, control.HandoverEnded, note)
 	}
 	if err != nil {

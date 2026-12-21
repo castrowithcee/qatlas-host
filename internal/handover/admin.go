@@ -110,7 +110,8 @@ func (m *Manager) Begin(ctx context.Context, a control.HandoverArgs) (control.Ha
 		MaxBytes: control.HandoverMaxBytes}, nil
 }
 
-// beginExport notes whether the stack runs and makes the empty archive, so that it belongs to the user of the service.
+// beginExport notes whether the stack runs, makes the secret of the end and the empty archive, so that it belongs to the
+// user of the service.
 func (m *Manager) beginExport(ctx context.Context, r *record) error {
 	at, err := m.Stacks.StoppedAt(r.Stack)
 	if err != nil {
@@ -121,6 +122,9 @@ func (m *Manager) beginExport(ctx context.Context, r *record) error {
 		return err
 	}
 	r.Ran = up && at.IsZero()
+	if r.EndSHA256, r.EndSeal, err = newEndSeal(r.Recipient); err != nil {
+		return err
+	}
 	f, err := m.store.archive(r.ID, os.O_WRONLY|os.O_CREATE|os.O_TRUNC)
 	if err != nil {
 		return err
