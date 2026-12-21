@@ -26,8 +26,18 @@ const (
 )
 
 // Wait returns once the deploy service at ep has no run in progress, or does not run itself. After limit it
-// returns a failure that names the stack that still runs.
+// returns a failure that names the stack that still runs, or that the service did not tell.
 func Wait(ctx context.Context, ep localipc.ServiceEndpoint, limit time.Duration, notice io.Writer) error {
+	return wait(ctx, ep, limit, notice, false)
+}
+
+// WaitAnswered is Wait for a restart that repairs or updates the service: a service that does not answer has no
+// run known to be cut off, and holding the restart back would keep it broken, so it returns at once.
+func WaitAnswered(ctx context.Context, ep localipc.ServiceEndpoint, limit time.Duration, notice io.Writer) error {
+	return wait(ctx, ep, limit, notice, true)
+}
+
+func wait(ctx context.Context, ep localipc.ServiceEndpoint, limit time.Duration, notice io.Writer, silentIsIdle bool) error {
 	ctx, cancel := context.WithTimeout(ctx, limit)
 	defer cancel()
 	stack, told := "", false
@@ -37,6 +47,8 @@ func Wait(ctx context.Context, ep localipc.ServiceEndpoint, limit time.Duration,
 		var remote *control.Error
 		switch {
 		case errors.Is(err, client.ErrNotRunning), errors.Is(err, client.ErrNoAccess), errors.As(err, &remote):
+			return nil
+		case err != nil && silentIsIdle:
 			return nil
 		case err != nil:
 			idle = 0

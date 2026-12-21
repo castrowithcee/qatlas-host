@@ -346,9 +346,16 @@ tag_rejected_seen() {
 	qd --output json status | grep -q 'tag-rejected'
 }
 
+# no_run_in_progress succeeds when no stack of the deploy service has a run in progress.
+no_run_in_progress() {
+	! qd --output json status | grep -q '\.active_run":'
+}
+
 scenario_deploy() {
 	# Here every stack runs its newest commit, so the poll at the restart of the repair has nothing to run.
 	step 'a bound installation without the grant gets it at the next root client command'
+	# The grant restarts the service, so a run in progress would hold it back until a later command.
+	wait_for 'no run in progress' 120 no_run_in_progress
 	docker exec "$host" sh -ec 'rm -f /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf && systemctl daemon-reload' ||
 		fail 'cannot remove the stack folder grant'
 	if docker exec "$host" systemctl show -p ReadWritePaths qhost-deploy | grep -qF /opt/stacks; then fail 'the grant is still active after its removal'; fi
@@ -356,7 +363,7 @@ scenario_deploy() {
 	out=$(qd status) || fail "qhost status failed without the grant: $out"
 	printf '%s' "$out" | grep -qF 'has no write grant' || fail "no notice about the missing grant: $out"
 	docker exec "$host" grep -qx 'ReadWritePaths=-/opt/stacks' /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf ||
-		fail 'the grant was not written again'
+		fail "the grant was not written again: $out"
 	docker exec "$host" systemctl show -p ReadWritePaths qhost-deploy | grep -qF /opt/stacks || fail 'the service has no write access after the repair'
 	wait_for 'the service after the repair' 60 service_serving
 	[ "$(service_pid)" != "$pid" ] || fail 'the repair did not restart the service'

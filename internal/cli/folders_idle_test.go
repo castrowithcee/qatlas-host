@@ -100,3 +100,28 @@ func TestBusyLooksOnceAndNamesTheStack(t *testing.T) {
 		t.Fatalf("busy without a service = %q", got)
 	}
 }
+
+// A service that takes the connection but answers nothing, as a deploy service that fails at its start.
+func TestWaitAnsweredDoesNotHoldARepairBackWhenTheServiceDoesNotAnswer(t *testing.T) {
+	ep := channeltest.Endpoint(t)
+	l, err := ep.Listen()
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = l.Close() })
+	go func() {
+		for {
+			c, err := l.Accept()
+			if err != nil {
+				return
+			}
+			_ = c.Close()
+		}
+	}()
+	if err := runwait.WaitAnswered(context.Background(), ep, testwait.Scale(10*time.Second), io.Discard); err != nil {
+		t.Fatalf("answered: %v", err)
+	}
+	if err := runwait.Wait(context.Background(), ep, time.Second, io.Discard); err == nil || !strings.Contains(err.Error(), "does not tell") {
+		t.Fatalf("strict: %v", err)
+	}
+}

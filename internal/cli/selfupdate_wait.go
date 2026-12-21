@@ -17,7 +17,7 @@ func (h selfUpdateHost) waitNoRuns(ctx context.Context, notice io.Writer) error 
 	wait := h.waitNoRun
 	if wait == nil {
 		wait = func(ctx context.Context, ep localipc.ServiceEndpoint, notice io.Writer) error {
-			return runwait.Wait(ctx, ep, runwait.Limit, notice)
+			return runwait.WaitAnswered(ctx, ep, runwait.Limit, notice)
 		}
 	}
 	var eps []localipc.ServiceEndpoint

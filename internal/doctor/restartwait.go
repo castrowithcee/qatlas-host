@@ -26,5 +26,5 @@ func (e Env) waitNoRun(ctx context.Context, unit string) error {
 	if e.WaitNoRun != nil {
 		return e.WaitNoRun(ctx, ep)
 	}
-	return runwait.Wait(ctx, ep, runwait.Limit, os.Stderr)
+	return runwait.WaitAnswered(ctx, ep, runwait.Limit, os.Stderr)
 }

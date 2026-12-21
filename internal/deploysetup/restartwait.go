@@ -16,7 +16,7 @@ func (h Host) waitNoRun(ctx context.Context, ep localipc.ServiceEndpoint) error 
 	if h.WaitNoRun != nil {
 		return h.WaitNoRun(ctx, ep)
 	}
-	return runwait.Wait(ctx, ep, runwait.Limit, os.Stderr)
+	return runwait.WaitAnswered(ctx, ep, runwait.Limit, os.Stderr)
 }
 
 // tryRestart is the step that restarts the deploy service unit if it runs, after the run it works on has ended.
