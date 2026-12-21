@@ -23,7 +23,7 @@ const (
 
 func backupRestoreKeys() []kittui.Action {
 	return []kittui.Action{act(actBackupBrowse, kittui.LevelLetter, textKeyBkBrowse, "b"),
-		act(actBackupRestore, kittui.LevelLetter, textKeyBkRestore, "F"), act(actBackupRestoreStack, kittui.LevelLetter, textKeyBkRestoreStack, "s")}
+		act(actBackupRestore, kittui.LevelLetter, textKeyBkRestore, "F"), act(actBackupRestoreStack, kittui.LevelLetter, textKeyBkRestoreStack, "s"), act(actBackupCompare, kittui.LevelLetter, textKeyBkCompare, "P")}
 }
 
 func backupRestoreKeysAll() []kittui.Action {

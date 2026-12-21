@@ -48,6 +48,8 @@ type backupState struct {
 	reg  regularBackup
 	// kept is the file of the kept backup keys, for the column of each target.
 	kept keptKeysState
+	// compare is the snapshot last compared with this server.
+	compare *compareView
 }
 
 // backupTargetsMsg carries a read of the list.

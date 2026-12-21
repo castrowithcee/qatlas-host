@@ -87,6 +87,10 @@ func backupDialogCases() []screenCase {
 			standInRestoreStack(t, m, []string{"way=dump", "folder=/srv/stacks/shop/data", "volume=shop_db", "dump=postgresql/db/db.sql"}, nil)
 			send(m, "s")
 		})},
+		{id: "title:title.bkcompare", window: true, open: backupsOpen(testBackupTargets, &on, func(t *testing.T, m *Model) {
+			m.root = (&fakeRoot{report: compareReport}).hook()
+			send(m, "P", "y")
+		})},
 		{id: "title:title.bkrestore", window: true, open: backupsOpen(testBackupTargets, &on, func(t *testing.T, m *Model) {
 			standInRestore(t, m)
 			send(m, "F")
