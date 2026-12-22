@@ -27,3 +27,13 @@ func TestServicesLeavesOutByDefaultAndNeverTakesTheRest(t *testing.T) {
 		t.Errorf("entries: %+v", entries[2:])
 	}
 }
+
+func TestDataShowsTheWholeReason(t *testing.T) {
+	entries, err := Data(context.Background(), func(context.Context) ([]hostchange.DataCheck, error) {
+		return []hostchange.DataCheck{{Path: "/root/.ssh", Here: true, Notes: []string{"holds\x1b the keys that root uses to reach other servers"}}}, nil
+	})
+	want := "left out by default: add it with --add /root/.ssh; here already: only what is missing is added; holds\uFFFD the keys that root uses to reach other servers"
+	if err != nil || len(entries) != 1 || entries[0].Reason != want {
+		t.Errorf("%+v, %v", entries, err)
+	}
+}

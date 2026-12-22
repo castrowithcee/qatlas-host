@@ -36,7 +36,7 @@ func Data(ctx context.Context, check CheckData) ([]Entry, error) {
 			e.Selected = false
 			notes = append([]string{"left out by default: add it with --add " + id}, notes...)
 		}
-		e.Reason = backupcompare.Mask(strings.Join(notes, "; "))
+		e.Reason = maskWords(strings.Join(notes, "; "))
 		if d.Problem != "" || id != d.Path {
 			e.State, e.Selected, e.Detail, e.Reason = Unusable, false, "", d.Problem
 			if d.Problem == "" {

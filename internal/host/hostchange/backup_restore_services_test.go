@@ -249,8 +249,9 @@ func TestRestoreServicesPackagedServiceIsTakenBackWhenItsCheckFails(t *testing.T
 func TestRestoreServicesMergesRulesHostsAndCrontabs(t *testing.T) {
 	spool := "/var/spool/cron/crontabs/"
 	snapshot := map[string]string{"/etc/sudoers.d/anna": "User_Alias OPS = anna\nOPS ALL=(ALL) ALL\n", "/etc/sudoers.d/ghost": "anna, ghost ALL=(ALL) ALL\n",
-		"/etc/hosts":   "127.0.0.1 localhost\n127.0.1.1 oldbox\n10.0.0.5 db.example.test db\n10.0.0.6 taken\n",
-		spool + "anna": "anna job\n", spool + "setup": "old job\n", spool + "nobody-here": "x\n"}
+		"/etc/hostname": "oldbox\n",
+		"/etc/hosts":    "127.0.0.1 localhost\n127.0.1.1 oldbox\n192.0.2.7 oldbox.example.test oldbox\n10.0.0.5 db.example.test db\n10.0.0.6 taken\n",
+		spool + "anna":  "anna job\n", spool + "setup": "old job\n", spool + "nobody-here": "x\n"}
 	w := newServicesWorld(t, snapshot)
 	w.write(t, "/etc/hosts", "127.0.0.1 localhost\n10.9.9.9 taken\n")
 	w.write(t, spool+"setup", "new job\n")

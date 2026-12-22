@@ -112,14 +112,16 @@ func (s *serviceRestore) restoreSudo(ctx context.Context, p string) {
 	s.report(p, placed, err, "admin rights")
 }
 
-// ownHostLines are the lines of the old hosts file that are not the usual ones of a system.
-func ownHostLines(data string) [][]string {
+// ownHostLines are the lines of the old hosts file that are not the usual ones of a system. The line with the name of
+// the old server, which providers write with its address, would lead that name to the old address.
+func ownHostLines(data, oldName string) [][]string {
+	short, _, _ := strings.Cut(oldName, ".")
 	var out [][]string
 	for _, line := range strings.Split(data, "\n") {
 		line, _, _ = strings.Cut(line, "#")
 		f := strings.Fields(line)
 		if len(f) < 2 || f[0] == "127.0.1.1" || slices.ContainsFunc(f[1:], func(n string) bool {
-			return strings.HasPrefix(n, "localhost") || strings.HasPrefix(n, "ip6-")
+			return strings.HasPrefix(n, "localhost") || strings.HasPrefix(n, "ip6-") || short != "" && (n == oldName || n == short)
 		}) {
 			continue
 		}
@@ -135,6 +137,7 @@ func (s *serviceRestore) restoreHosts(_ context.Context, p string) {
 		s.done(p, RestoreSkipped, "the snapshot does not hold it as a file")
 		return
 	}
+	oldName, _ := os.ReadFile(unpackStage + etcDir + "/hostname")
 	have, _ := hostFile(p)
 	known := map[string][]string{}
 	for _, line := range strings.Split(string(have), "\n") {
@@ -146,7 +149,7 @@ func (s *serviceRestore) restoreHosts(_ context.Context, p string) {
 		}
 	}
 	var add, differ []string
-	for _, f := range ownHostLines(string(old)) {
+	for _, f := range ownHostLines(string(old), strings.TrimSpace(string(oldName))) {
 		var missing []string
 		for _, n := range f[1:] {
 			switch {
