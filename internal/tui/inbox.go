@@ -61,7 +61,7 @@ func (m *Model) newInboxList(text kittui.Translator) (*kittui.List, error) {
 	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
 		{Title: textColArea}, {Title: textColKindHost, Tone: tone}, {Title: textColSubmitter}, {Title: textColReason, Flex: true},
 		{Title: textColExpires}, {Title: textColState, Tone: tone}},
-		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textInboxEmpty}, m.keys.Page(onInbox), text)
+		Keys: stackListKeys(), Search: kittui.SearchByKey, Ticks: true, Empty: textInboxEmpty}, m.keys.Page(onInbox), text)
 	if err == nil {
 		l.SetFocused(true)
 	}
@@ -178,6 +178,7 @@ func (m *Model) fillInbox() {
 	if follow {
 		in.list.Select(in.top)
 	}
+	m.applyTicks(string(areaInbox))
 }
 
 // inboxPending says one of the two lists was not read yet.
@@ -259,6 +260,7 @@ func (m *Model) inboxView(width, height int) string {
 	if len(head) > 0 {
 		head = append(head, "")
 	}
+	head = append(head, m.tickedHead(width)...)
 	head = head[:min(len(head), max(height-minListRows, 0))]
 	return strings.Join(append(head, m.listView(m.inbox.list, width, max(height-len(head), 1), len(head))), "\n")
 }
@@ -285,6 +287,9 @@ func (m *Model) openInboxRow(id kittui.ItemID) tea.Cmd {
 // inboxDecisions are the keys that decide the marked row right in the list, which a proposal of the host takes as on
 // Host > Proposals.
 func (m *Model) inboxDecisions() []kittui.Hint {
+	if m.tickedCount() > 0 {
+		return m.batchHints()
+	}
 	r, ok := m.selectedInbox()
 	if !ok || !r.ref.host || m.inbox.list.Searching() {
 		return nil
@@ -301,6 +306,7 @@ func (m *Model) inboxFilterHints() []kittui.Hint {
 
 func (m *Model) inboxFooter(common, nav []kittui.Hint) []kittui.Hint {
 	own := append(m.inboxFilterHints(), common...)
+	own = append(own, m.tickHint())
 	for _, h := range m.inboxDecisions() {
 		h.Priority = 3
 		own = append(own, h)
@@ -315,6 +321,9 @@ func (m *Model) inboxAction(id kittui.ActionID) (tea.Cmd, bool) {
 	}
 	if id == actStackOnly {
 		return m.openForm(m.inboxFilterForm()), true
+	}
+	if act := m.tickedAction(id); act != nil {
+		return act(), true
 	}
 	r, ok := m.selectedInbox()
 	if !ok || !r.ref.host || id != actApprove && id != actReject {

@@ -97,7 +97,7 @@ func newHostProposalList(keys *kittui.Keymap, text kittui.Translator, tones map[
 	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
 		{Title: textColProposal}, {Title: textColKindHost, Tone: tone}, {Title: textColSubmitter}, {Title: textColReason, Flex: true}, {Title: textColSubmitted},
 		{Title: textColExpires, Optional: true}, {Title: textColState, Tone: tone}},
-		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textHostPropEmpty}, keys, text)
+		Keys: stackListKeys(), Search: kittui.SearchByKey, Ticks: true, Empty: textHostPropEmpty}, keys, text)
 	if err != nil {
 		return nil, err
 	}
@@ -168,6 +168,7 @@ func (m *Model) fillHostProposals() {
 	if err := p.list.SetItems(items); err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 	}
+	m.applyTicks(tickPageHost)
 }
 
 // hostProposalError is the sentence of a failed call to the host service.
@@ -206,6 +207,7 @@ func (m *Model) hostProposalsView(width, height int) string {
 	if len(head) > 0 {
 		head = append(head, "")
 	}
+	head = append(head, m.tickedHead(width)...)
 	head = head[:min(len(head), max(height-minListRows, 0))]
 	view := m.listView(p.list, width, max(height-len(head), 1), len(head))
 	return strings.Join(append(head, view), "\n")
@@ -222,16 +224,26 @@ func (m *Model) hostProposalFooter(own, common, nav []kittui.Hint) []kittui.Hint
 	}
 	own = append(own, kittui.Hint{Action: actEnter, Label: textKeyDetails},
 		kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
-	if info, ok := m.selectedHostProposal(); ok {
-		for _, h := range m.hostDecisionHints(info) {
-			h.Priority = 3
-			own = append(own, h)
-		}
+	own = append(own, m.tickHint())
+	for _, h := range m.hostListDecisions() {
+		h.Priority = 3
+		own = append(own, h)
 	}
 	if p.list.Query() != "" {
 		own = append(own, kittui.Hint{Action: actBack, Label: textFilterClear})
 	}
 	return append(append(own, common...), nav...)
+}
+
+// hostListDecisions are the keys that decide in the list: the ticked proposals, or else the one under the cursor.
+func (m *Model) hostListDecisions() []kittui.Hint {
+	if m.tickedCount() > 0 {
+		return m.batchHints()
+	}
+	if info, ok := m.selectedHostProposal(); ok {
+		return m.hostDecisionHints(info)
+	}
+	return nil
 }
 
 // selectedHostProposal is the proposal under the cursor.

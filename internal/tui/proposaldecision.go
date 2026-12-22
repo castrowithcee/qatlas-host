@@ -51,7 +51,7 @@ func (m *Model) proposalsPageButtons() []kittui.Hint {
 	case m.area == areaInbox:
 		return append(m.inboxDecisions(), m.inboxFilterHints()...)
 	}
-	return nil
+	return m.batchHints()
 }
 
 func (m *Model) proposalsPageAction(id kittui.ActionID) (tea.Cmd, bool) {
@@ -61,6 +61,9 @@ func (m *Model) proposalsPageAction(id kittui.ActionID) (tea.Cmd, bool) {
 	case m.pv.open:
 		return m.proposalAction(id)
 	}
+	if act := m.tickedAction(id); act != nil {
+		return act(), true
+	}
 	return nil, false
 }
 
@@ -69,6 +72,8 @@ func (m *Model) submitProposalForm(f *settingsForm, v map[kittui.FieldID]kittui.
 	switch f.kind {
 	case formPropFilter:
 		return m.submitInboxFilter(v)
+	case formBatchReject:
+		return m.submitBatchReason(f, strings.TrimSpace(v["reason"].Text))
 	case formProposalReject:
 		return m.submitProposalReject(f, strings.TrimSpace(v["reason"].Text))
 	}

@@ -2,9 +2,9 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-  KIND            FROM  REASON  SUBMITTED    EXPIRES      STATE                 
-  ─────────────────────────────────────────────────────────────                 
-> standing grant  ana   -       10-30 18:00  11-13 18:00  open                  
+      KIND            FROM  REASON  SUBMITTED    EXPIRES      STATE             
+      ─────────────────────────────────────────────────────────────             
+> [ ] standing grant  ana   -       10-30 18:00  11-13 18:00  open              
                                                                                 
                                                                                 
                                                                                 
@@ -20,5 +20,5 @@
                                                                                 
 warning: 1 open proposal waits for you. Open Overview > Proposals from the menu 
 (m) to review it.                                                               
-[ enter details ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]    
-[ k actions ]                                                    ↑/↓ choose  1/1
+[ enter details ] [ / search ] [ space tick ] [ m menu ] [ R reload ] [ q quit ]
+[ ? help ] [ k actions ]                                         ↑/↓ choose  1/1

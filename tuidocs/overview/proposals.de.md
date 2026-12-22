@@ -12,6 +12,7 @@ Offene Vorschläge stehen zuerst, der früher ablaufende oben. Eine Zeile zeigt 
 - {enter} öffnet den Vorschlag so wie in seinem Bereich.
 - {filter} grenzt die Liste auf Host oder Deployment und auf einen Benutzer oder eine Leitstelle ein.
 - {approve} und {reject} entscheiden den markierten offenen Vorschlag zum Host direkt in der Liste. Ein Vorschlag eines Deploy-Dienstes wird in seiner Ansicht entschieden.
+- {toggle} hakt einen offenen Vorschlag an. Mit Haken entscheiden {approve} und {reject} sie zusammen. Eine Zeile über der Liste nennt ihre Zahl.
 - {reload} liest die Vorschläge neu.
 
 Nach einer Entscheidung öffnet sich der nächste offene Vorschlag der Liste in ihrer Reihenfolge und Filterung. Ist keiner mehr offen, schließt die Ansicht mit einem Satz.

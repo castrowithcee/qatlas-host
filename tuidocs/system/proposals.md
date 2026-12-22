@@ -12,6 +12,7 @@ Administrators and agents can propose a change of the host. The list shows each 
 - {enter} shows the proposal with its change and commands.
 - {approve} goes on to the approval of an open proposal. For a notification channel of the host it asks for the secret parts of the channel first; the proposal holds none.
 - {reject} asks to reject an open proposal. {yes} rejects with sudo and {no} drops it.
+- {toggle} ticks an open proposal. With ticks, {approve} and {reject} decide them together. A line above the list says how many are ticked.
 - {reload} reads the proposals again.
 
 Only open proposals can be decided. After a decision the next open proposal of the list opens. Overview > Proposals lists them together with those of the deploy services.

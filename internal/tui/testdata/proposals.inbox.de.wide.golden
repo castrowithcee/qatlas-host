@@ -2,14 +2,14 @@
   [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Übersicht  (Vorschläge (4))                                                                                          
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  BEREICH                      ART              VON  BEGRÜNDUNG                                 LÄUFT AB     ZUSTAND    
-  ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> Deployment (rootless:alice)  Wartungsfenster  ana  -                                          11-12 12:00  offen      
-  Host                         Host-Änderung    ada  -                                          11-13 09:00  offen      
-  Deployment (system)          Wartungsfenster  ana  -                                          11-13 12:00  offen      
-  Host                         Host-Änderung    ben  Cleo needs to build images for the demo …  11-13 16:00  offen      
-  Host                         Host-Änderung    ada  -                                          11-12 12:00  angewendet 
-  Host                         Host-Änderung    ben  -                                          11-11 08:00  abgelehnt  
+      BEREICH                      ART              VON  BEGRÜNDUNG                              LÄUFT AB     ZUSTAND   
+      ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> [ ] Deployment (rootless:alice)  Wartungsfenster  ana  -                                       11-12 12:00  offen     
+  [ ] Host                         Host-Änderung    ada  -                                       11-13 09:00  offen     
+  [ ] Deployment (system)          Wartungsfenster  ana  -                                       11-13 12:00  offen     
+  [ ] Host                         Host-Änderung    ben  Cleo needs to build images for the de…  11-13 16:00  offen     
+  [ ] Host                         Host-Änderung    ada  -                                       11-12 12:00  angewendet
+  [ ] Host                         Host-Änderung    ben  -                                       11-11 08:00  abgelehnt 
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ f filtern ] [ enter Details ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     1/6
+[ f filtern ] [ enter Details ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ space markieren ] [ ? Hilfe ]   
+[ k Aktionen ]                                                                                        ↑/↓ Auswählen  1/6

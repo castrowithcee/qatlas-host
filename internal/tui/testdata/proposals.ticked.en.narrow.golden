@@ -1,0 +1,24 @@
+◆ qhost                                                       v1.2.3  [esc] back
+ [Overview]Host Security Backups Monitoring Software Network Deployment Platform
+   Overview  (Proposals (4))                                                    
+────────────────────────────────────────────────────────────────────────────────
+  3 selected · open a proposal to see its full effect                           
+      AREA                         KIND     FROM  REASON        EXPIRES  STATE  
+      ──────────────────────────────────────────────────────────────────────────
+  [x] Deployment (rootless:alice)  mainte…  ana   -             11-12 …  open   
+  [x] Host                         host c…  ada   -             11-13 …  open   
+> [x] Deployment (system)          mainte…  ana   -             11-13 …  open   
+  [ ] Host                         host c…  ben   Cleo needs …  11-13 …  open   
+  [ ] Host                         host c…  ada   -             11-12 …  applied
+  [ ] Host                         host c…  ben   -             11-11 …  reject…
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+[ y approve ] [ x reject ] [ f filter ] [ enter details ] [ / search ]          
+[ m menu ] [ R reload ] [ q quit ] [ space tick ] [ ? help ] [ k actions ]   3/6
