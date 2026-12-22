@@ -69,9 +69,9 @@ order_turn_off() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 }
 
-# order_permits succeeds when the first host permits the station something.
+# order_permits succeeds when the first host permits the station the group $1, or something without one.
 order_permits() {
-	as_admin 'sudo qhost --output json control permission list' | jq -e --arg id "$cp_prop" 'any(.[]; .id == $id)' >/dev/null
+	as_admin 'sudo qhost --output json control permission list' | jq -e --arg id "$cp_prop" --arg g "${1:-}" 'any(.[]; .id == $id and ($g == "" or .group == $g))' >/dev/null
 }
 
 scenario_control_own_server() {
@@ -93,7 +93,9 @@ scenario_control_own_server() {
 
 	step 'an invitation with --own-server lets the station restart the service at once'
 	order_pair --own-server
-	order_permits || fail 'the invitation with --own-server permits nothing'
+	for co_group in services updates recipes; do
+		order_permits "$co_group" || fail "the invitation with --own-server does not permit the group $co_group"
+	done
 	out=$(order_station "propose restart-service $co_unit --confirm" sudo) || fail "the direct restart failed: $out $(cat "$work/order.err")"
 	printf '%s' "$out" | jq -e '.run == "direct" and .state == "done"' >/dev/null || fail "the restart did not run directly: $out $(cat "$work/order.err")"
 	co_second=$(order_pid)
@@ -101,7 +103,12 @@ scenario_control_own_server() {
 
 	step 'turned off in the interface of the first host, the restart is a proposal again'
 	order_turn_off
-	if order_permits; then fail 'the permission is still there after it was turned off'; fi
+	if order_permits services; then fail 'the permission is still there after it was turned off'; fi
+	for co_group in updates recipes; do
+		order_permits "$co_group" || fail "turning services off also turned $co_group off"
+		out=$(as_admin "sudo qhost control permission remove $cp_prop $co_group --confirm 2>&1") || fail "permission remove $co_group failed: $out"
+	done
+	if order_permits; then fail 'a permission is left after every group was turned off'; fi
 	out=$(order_station "propose restart-service $co_unit --confirm" sudo) || fail "the restart failed: $out $(cat "$work/order.err")"
 	order_proposed "$out"
 	[ "$(order_pid)" = "$co_second" ] || fail 'the service was restarted after the permission was turned off'
