@@ -59,7 +59,7 @@ func RegisterFirewallActions(r *Registry, h FirewallHost) error {
 	if err := r.Register(Definition{ID: ActionFirewallClose, Plan: h.planClose, Inverse: h.inverse(false)}); err != nil {
 		return err
 	}
-	if err := r.Register(Definition{ID: ActionFirewallEnable, Plan: h.planEnable, Inverse: h.inverseEnable}); err != nil {
+	if err := r.Register(Definition{ID: ActionFirewallEnable, Plan: h.planEnable, Inverse: h.inverseEnable, CutOff: cutOff(h.cutOffEnable)}); err != nil {
 		return err
 	}
 	return r.Register(Definition{ID: ActionFirewallContainers, Plan: h.planContainers, Inverse: h.inverseContainers})
@@ -346,6 +346,7 @@ func (c *firewallChange) capture(ctx context.Context) (json.RawMessage, error) {
 		if err := c.captureFirewalld(ctx); err != nil {
 			return nil, err
 		}
+		c.recordWrites(ctx)
 		return json.Marshal(c.st)
 	}
 	ports, err := ufwPorts{c.h.Env}.openPorts()
@@ -372,6 +373,7 @@ func (c *firewallChange) capture(ctx context.Context) (json.RawMessage, error) {
 	if on {
 		c.st.Rules = files
 	}
+	c.recordWrites(ctx)
 	return json.Marshal(c.st)
 }
 
@@ -481,20 +483,4 @@ func (h FirewallHost) leading() string {
 		return fwFirewalld
 	}
 	return fwUFW
-}
-
-func sortedPorts(p []hostfirewall.OpenPort) []hostfirewall.OpenPort {
-	slices.SortStableFunc(p, func(a, b hostfirewall.OpenPort) int {
-		if a.Port != b.Port {
-			return a.Port - b.Port
-		}
-		switch {
-		case a.Protocol < b.Protocol:
-			return -1
-		case a.Protocol > b.Protocol:
-			return 1
-		}
-		return 0
-	})
-	return p
 }

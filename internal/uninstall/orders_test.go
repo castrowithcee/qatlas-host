@@ -75,7 +75,9 @@ func TestUninstallEndsTheDeadlineOfTheOpenEntries(t *testing.T) {
 	now := time.Now().UTC()
 	open := hostchange.Entry{ID: "20300102T030405.000000Z-abcdef", Time: now, Result: hostchange.ResultApplied, RevertAt: now.Add(time.Hour)}
 	confirmed := hostchange.Entry{ID: "20300102T030406.000000Z-123456", Time: now, Result: hostchange.ResultApplied, RevertAt: now.Add(time.Hour), ConfirmedAt: now}
-	for _, e := range []hostchange.Entry{open, confirmed} {
+	// The process of this one ended before the change did.
+	unfinished := hostchange.Entry{ID: "20300102T030408.000000Z-a1b2c3", Time: now, Result: hostchange.ResultPending, RevertAt: now.Add(time.Hour)}
+	for _, e := range []hostchange.Entry{open, confirmed, unfinished} {
 		if err := j.Write(e); err != nil {
 			t.Fatal(err)
 		}
@@ -88,9 +90,11 @@ func TestUninstallEndsTheDeadlineOfTheOpenEntries(t *testing.T) {
 	if !strings.Contains(plan.Sentence(), "not taken back any more") {
 		t.Errorf("sentence %q", plan.Sentence())
 	}
-	got, err := j.Get(open.ID)
-	if err != nil || got.RevertEndedAt.IsZero() || got.RevertOpen() {
-		t.Errorf("open entry %+v, err %v", got, err)
+	for _, id := range []string{open.ID, unfinished.ID} {
+		got, err := j.Get(id)
+		if err != nil || got.RevertEndedAt.IsZero() || got.RevertOpen() {
+			t.Errorf("open entry %+v, err %v", got, err)
+		}
 	}
 	if got, err := j.Get(confirmed.ID); err != nil || !got.RevertEndedAt.IsZero() {
 		t.Errorf("confirmed entry %+v, err %v", got, err)

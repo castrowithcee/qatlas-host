@@ -155,15 +155,22 @@ func ufwCovers(r hostfirewall.UFWRule, proto string, lo, hi int) bool {
 // seal records which rules of iptables are gone, so that an undo after a step that failed inserts only those. A
 // chain of nftables comes back by a script that also holds over a chain that is still there.
 func (c *takeoverOff) seal(ctx context.Context) (json.RawMessage, error) {
-	now, err := c.h.read(ctx, c.kind)
-	if err != nil {
+	if err := c.h.sealOff(ctx, c.st); err != nil {
 		return nil, err
 	}
-	c.st.Removed = make([]bool, len(c.st.Remove))
-	for i, r := range c.st.Remove {
-		c.st.Removed[i] = !slices.ContainsFunc(now.Remove, r.Same)
-	}
 	return json.Marshal(c.st)
+}
+
+func (h TakeoverHost) sealOff(ctx context.Context, st *takeoverOffState) error {
+	now, err := h.read(ctx, st.Kind)
+	if err != nil {
+		return err
+	}
+	st.Removed = make([]bool, len(st.Remove))
+	for i, r := range st.Remove {
+		st.Removed[i] = !slices.ContainsFunc(now.Remove, r.Same)
+	}
+	return nil
 }
 
 func (c *takeoverOff) check(ctx context.Context) error {

@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"encoding/json"
+	"slices"
 	"strings"
 	"testing"
 
@@ -62,7 +63,7 @@ func TestBackupRestoreFirewallListsConfirmsAndNamesTheDeadline(t *testing.T) {
 		t.Errorf("preview: stderr %q, ran %v", stderr, f.w.calls)
 	}
 	code, stdout, stderr = run(t, append(args, "--skip", "8080/tcp", "--confirm")...)
-	if code != 0 || len(f.w.calls) == 0 || f.w.calls[0] != "demo-set 443/tcp alpha" ||
+	if code != 0 || !slices.Contains(f.w.calls, "demo-set 443/tcp alpha") ||
 		!strings.Contains(stdout, hostchange.RestoreApplied) || !strings.Contains(stderr, "sudo qhost host confirm ") {
 		t.Errorf("code %d, ran %v, stdout %q, stderr %q", code, f.w.calls, stdout, stderr)
 	}

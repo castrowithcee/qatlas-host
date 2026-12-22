@@ -44,7 +44,7 @@ func RegisterFirewallTakeoverActions(r *Registry, h TakeoverHost) error {
 	if err := r.Register(Definition{ID: ActionFirewallTakeoverSetup, Plan: h.planSetup, Inverse: h.inverseSetup}); err != nil {
 		return err
 	}
-	return r.Register(Definition{ID: ActionFirewallTakeoverOff, Plan: h.planOff, Inverse: h.inverseOff})
+	return r.Register(Definition{ID: ActionFirewallTakeoverOff, Plan: h.planOff, Inverse: h.inverseOff, CutOff: cutOff(h.sealOff)})
 }
 
 // unitState is how systemctl reports a unit: is-enabled and is-active.

@@ -64,6 +64,28 @@ func (h FirewallHost) inverseOpenings(prev json.RawMessage) (Plan, error) {
 	}, nil
 }
 
+// cutOffOpenings completes the state of a change that did not finish. The undo closes only what is open, so just a rule of
+// ufw that somebody else made for one of the ports, which its comment tells, has to drop out.
+func (h FirewallHost) cutOffOpenings(_ context.Context, st *openingsState) error {
+	if tuples, err := hostfirewall.ReadUFWTuples(h.Env.FS); err == nil && st.Firewall == fwUFW {
+		st.Openings = slices.DeleteFunc(st.Openings, func(o opening) bool {
+			return !slices.ContainsFunc(tuples, func(t hostfirewall.UFWTuple) bool {
+				return t.Everyone && t.Comment == o.Reason && t.Protocol == o.allow().Protocol &&
+					len(t.Ports) == 1 && t.Ports[0].Low == o.allow().Low && t.Ports[0].High == o.allow().High
+			})
+		})
+	}
+	for _, f := range []*fileState{st.List, st.Reasons} {
+		if f == nil {
+			continue
+		}
+		if err := f.settle(nil); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // recordedOpeningsUsable says an undo can use the recorded state: nothing in it reaches a command unchecked.
 func (h FirewallHost) recordedOpeningsUsable(st openingsState) bool {
 	if !st.fitsFirewall() || h.checkRecordedRules(st.Rules) != nil {
@@ -149,11 +171,12 @@ func (h FirewallHost) sshPortsForUndo(ctx context.Context) ([]int, error) {
 // chooseClosed sorts the openings that are still there into those to close and those that stay for SSH.
 func (c *openingsChange) chooseClosed(view openingView, ssh []int) {
 	rest := view.without(c.st.Openings)
-	c.todo = nil
+	c.todo, c.gone = nil, nil
 	for _, o := range c.st.Openings {
 		layers := view.holds(o)
 		switch {
 		case len(layers) == 0:
+			c.gone = append(c.gone, o)
 			continue
 		case slices.ContainsFunc(ssh, func(p int) bool { return o.allow().Covers("tcp", p) && !rest.lets(p) }):
 			c.stay = append(c.stay, o.Port)

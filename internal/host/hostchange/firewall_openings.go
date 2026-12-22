@@ -43,7 +43,8 @@ type openingsState struct {
 
 // openingsChange is one run. todo is what its commands open or close; list and table are the files after it, nil while
 // they stay, and reasons is the step that writes the file of reasons. containers says that the block of the firewall for
-// containers is on. stay are the ports an undo leaves open, because SSH needs them.
+// containers is on. stay are the ports an undo leaves open, because SSH needs them, and gone the openings that are closed
+// already, as after an undo that stopped halfway.
 type openingsChange struct {
 	h           FirewallHost
 	open        bool
@@ -54,6 +55,7 @@ type openingsChange struct {
 	wantReasons []byte
 	containers  bool
 	stay        []string
+	gone        []opening
 }
 
 func (c *openingsChange) portCommands() []Command {
@@ -148,6 +150,11 @@ func (c *openingsChange) captureOpen(ctx context.Context, reason func(hostfirewa
 	if err := c.filesAfter(view); err != nil {
 		return nil, err
 	}
+	for f, content := range map[*fileState][]byte{c.st.List: c.list, c.st.Reasons: c.wantReasons} {
+		if f != nil {
+			f.writes(ctx, content)
+		}
+	}
 	c.st.Openings = slices.Clone(c.todo)
 	return json.Marshal(c.st)
 }
@@ -229,17 +236,16 @@ func (c *openingsChange) reasonsAfter() ([]hostfirewall.PortReason, error) {
 		return nil, Refusef("%v. qhost leaves it as it is", err)
 	}
 	changed := false
-	for i := range c.todo {
-		o := &c.todo[i]
+	for i, o := range slices.Concat(c.todo, c.gone) {
 		a := o.allow()
 		if a.Low != a.High {
 			continue
 		}
 		current, want := hostfirewall.ReasonOf(reasons, a.Protocol, a.Low), o.Kept
 		if c.open {
-			o.Kept, want = current, o.Reason
+			c.todo[i].Kept, want = current, o.Reason
 		}
-		if want == current {
+		if want == current || i >= len(c.todo) && current != o.Reason {
 			continue
 		}
 		changed = true

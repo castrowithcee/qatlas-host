@@ -126,7 +126,7 @@ func (p *progress) settle(j Journal, running bool, now time.Time) error {
 }
 
 // cutOff settles a step whose run ended without a word. A change with a deadline may stand nevertheless, and then its
-// deadline runs.
+// deadline runs. One that did not finish cannot be confirmed and is taken back.
 func (p *progress) cutOff(r *record, s Step, j Journal) error {
 	r.State, r.Cause, r.Again = Open, Interrupted, true
 	if !s.Deadline {
@@ -137,7 +137,7 @@ func (p *progress) cutOff(r *record, s Step, j Journal) error {
 		return fmt.Errorf("read the journal: %w", err)
 	}
 	for _, e := range list {
-		if e.Action == s.Action && !e.Time.Before(r.Started) && !e.RevertAt.IsZero() && e.UndoOf == "" &&
+		if e.Action == s.Action && !e.Time.Before(r.Started) && !e.RevertAt.IsZero() && e.UndoOf == "" && e.Result != hostchange.ResultPending &&
 			len(e.Args) > 2 && e.Args[0] == p.Target && sameSnapshot(e.Args[1], p.Snapshot) {
 			r.State, r.Cause, r.Again = Waiting, "", false
 			r.Entries = append(r.Entries, e.ID)
