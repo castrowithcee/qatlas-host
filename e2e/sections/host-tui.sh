@@ -1602,6 +1602,13 @@ scenario_tui_netbird() {
 	docker exec "$host" grep -q '^MANAGEMENT_URL=https://api.netbird.io$' "$nb_dir/.env" || fail 'the default management server is not in the .env of the stack'
 	docker exec "$host" grep -q 'network_mode: host' "$nb_dir/compose.yaml" || fail 'the stack does not use the network of the host'
 	wait_for 'the NetBird client container to run' 180 nb_running
+	nb_module=/etc/modules-load.d/qhost-wireguard.conf
+	if [ "$host_os" = rocky9 ]; then
+		docker exec "$host" grep -qx wireguard "$nb_module" || fail 'the recipe did not write the file that loads the WireGuard module'
+		docker exec "$host" grep -qx -e '-- wireguard' /var/log/e2e-modprobe || fail 'the recipe did not load the WireGuard module'
+	else
+		docker exec "$host" test ! -e "$nb_module" || fail "the recipe wrote $nb_module on the host $host_os"
+	fi
 
 	step 'the Network area says that the host is not connected and names the command that gives the setup key'
 	tn_start
@@ -1639,6 +1646,7 @@ scenario_tui_netbird() {
 	wait_for 'the run of the stack netbird to end' 180 stack_free netbird
 	out=$(as_admin 'sudo qhost software remove netbird --confirm 2>&1') || fail "software remove netbird failed: $out"
 	docker exec "$host" sh -c 'ip link del wt0'
+	docker exec "$host" test ! -e "$nb_module" || fail "the removal left $nb_module"
 	wait_for 'no NetBird client container to run' 120 nb_stopped
 	docker exec "$host" test -e "$nb_dir/secrets.env" || fail 'the removal deleted secrets.env, which is data of the stack'
 	tn_start
