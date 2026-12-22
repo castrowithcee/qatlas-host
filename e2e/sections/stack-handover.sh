@@ -163,9 +163,6 @@ scenario_stack_handover() {
 	sm_secret=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
 	sm_row=row-$(date +%s)
 	step 'the stack with its database runs on the first host'
-	sm_dropin_saved=$work/stack-handover-stack-folders.conf
-	rm -f "$sm_dropin_saved"
-	if docker exec "$host" test -e "$sm_dropin"; then docker exec "$host" cat "$sm_dropin" >"$sm_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
 	sm_make_stack
 	# Random data keeps the transfer busy long enough to break it off.
 	docker exec "$host" sh -c "head -c 200000000 /dev/urandom >'$sm_source/$sm_stack/data/blob'" || fail 'cannot write the large file'

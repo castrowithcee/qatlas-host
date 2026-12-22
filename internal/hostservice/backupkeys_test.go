@@ -11,12 +11,14 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 	"github.com/castrowithcee/qatlas-host/internal/keyescrow"
 	"github.com/castrowithcee/qatlas-host/internal/pairings"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 func seal(t *testing.T, k keyescrow.Key, target, key string) string {
@@ -134,6 +136,18 @@ func (f *hostsFixture) kept(t *testing.T, host string) control.ControlBackupKeys
 	return res
 }
 
+// answerBackupKeys makes the host give answer from now on and returns the host once the station has it. A refresh joins
+// a round that already runs, and that round may still hold the answer of an older host.
+func (f *hostsFixture) answerBackupKeys(t *testing.T, answer string) (h control.HostEntry) {
+	t.Helper()
+	f.backupKeys.Store(answer)
+	testwait.Until(t, 10*time.Second, "the answer with the backup keys", func() bool {
+		h = f.hosts(t, true).Hosts[0]
+		return h.BackupKeys.Available
+	})
+	return h
+}
+
 // startKept is a station that kept the key of the target disk of its one host, whose name and key it returns. The host
 // also sent a key for another station and has a target without one.
 func startKept(t *testing.T) (f *hostsFixture, name, key string) {
@@ -144,14 +158,13 @@ func startKept(t *testing.T) (f *hostsFixture, name, key string) {
 		t.Fatal(err)
 	}
 	key = "invented " + newRecipient(t)
-	f.backupKeys.Store(keysAnswer(t, control.StationBackupKey{Target: "disk", Sealed: seal(t, own, "disk", key)},
+	h := f.answerBackupKeys(t, keysAnswer(t, control.StationBackupKey{Target: "disk", Sealed: seal(t, own, "disk", key)},
 		control.StationBackupKey{Target: "foreign", Sealed: seal(t, newEscrowKey(t), "foreign", key)}, control.StationBackupKey{Target: "nas"}))
-	h := f.hosts(t, true).Hosts[0]
 	got := ""
 	for _, k := range h.BackupKeys.Value.Targets {
 		got += fmt.Sprintf("%s %v,", k.Target, k.KeptAt != nil)
 	}
-	if !h.BackupKeys.Available || !h.BackupKeys.Value.Kept || got != "disk true,foreign false,nas false," {
+	if !h.BackupKeys.Value.Kept || got != "disk true,foreign false,nas false," {
 		t.Fatalf("backup keys = %+v", h.BackupKeys)
 	}
 	return f, h.Name, key
@@ -162,8 +175,7 @@ func TestTheListSaysWhetherAHostGivesItsBackupKeys(t *testing.T) {
 	if k := f.hosts(t, true).Hosts[0].BackupKeys; k.Available {
 		t.Fatalf("an older host: %+v", k)
 	}
-	f.backupKeys.Store(`{"v":1,"ok":true,"result":{"kept":false}}` + "\n")
-	if k := f.hosts(t, true).Hosts[0].BackupKeys; !k.Available || k.Value.Kept {
+	if k := f.answerBackupKeys(t, `{"v":1,"ok":true,"result":{"kept":false}}`+"\n").BackupKeys; k.Value.Kept {
 		t.Fatalf("a host that gives none: %+v", k)
 	}
 	if res := f.kept(t, ""); len(res.Keys) != 0 {

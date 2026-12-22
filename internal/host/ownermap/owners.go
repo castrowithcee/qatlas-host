@@ -1,6 +1,7 @@
 package ownermap
 
 import (
+	"encoding/binary"
 	"errors"
 	"fmt"
 	"strings"
@@ -102,4 +103,26 @@ func (p *Problems) Err() error {
 		return nil
 	}
 	return errors.New(strings.Join(p.List(), "; "))
+}
+
+// MapACL returns the ACL raw, as the kernel keeps it, with the number that number gives for each named user and group.
+// An entry it has none for is left out; dropped counts those.
+func MapACL(raw []byte, number func(group bool, id uint32) (uint32, bool)) (out []byte, dropped int, err error) {
+	if len(raw) < aclHeader || (len(raw)-aclHeader)%aclEntry != 0 || binary.LittleEndian.Uint32(raw) != aclVersion {
+		return nil, 0, errors.New("the ACL is not in a form qhost understands")
+	}
+	out = append(out, raw[:aclHeader]...)
+	for p := aclHeader; p < len(raw); p += aclEntry {
+		e := append([]byte(nil), raw[p:p+aclEntry]...)
+		if tag := binary.LittleEndian.Uint16(e); tag == aclUserNamed || tag == aclGroupName {
+			id, ok := number(tag == aclGroupName, binary.LittleEndian.Uint32(e[4:]))
+			if !ok {
+				dropped++
+				continue
+			}
+			binary.LittleEndian.PutUint32(e[4:], id)
+		}
+		out = append(out, e...)
+	}
+	return out, dropped, nil
 }

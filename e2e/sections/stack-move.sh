@@ -111,6 +111,9 @@ sm_localtime() {
 
 # sm_make_stack makes the source with the stack on the first host and waits for its first run.
 sm_make_stack() {
+	sm_dropin_saved=$work/stack-move-stack-folders.conf
+	rm -f "$sm_dropin_saved"
+	if docker exec "$host" test -e "$sm_dropin"; then docker exec "$host" cat "$sm_dropin" >"$sm_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
 	sm_localtime_made=$(sm_localtime) || fail 'cannot make /etc/localtime on the first host'
 	docker exec "$host" sh -ec "rm -rf '$sm_source' && mkdir -p '$sm_source/$sm_stack/data' '$sm_source/.qatlas/qhost'" || fail 'cannot create the source'
 	cat <<EOF | docker exec -i "$host" sh -ec "cat >'$sm_source/$sm_stack/compose.yaml'"
@@ -170,6 +173,22 @@ EOF
 	wait_for 'the database to answer' 60 sm_sql 'select 1'
 	sm_sql "create table e2e_move (note text); insert into e2e_move values ('$sm_row')" >/dev/null || fail 'cannot write the row'
 	docker exec "$host" sh -ec "printf 'kept in a volume\n' >/var/lib/docker/volumes/${sm_stack}_state/_data/state.txt" || fail 'cannot write into the volume'
+}
+
+# sm_remove_stack takes away what sm_make_stack made on the first host, which is $host again.
+sm_remove_stack() {
+	if [ "$sm_localtime_made" = made ]; then docker exec "$host" rm -f /etc/localtime; fi
+	docker exec "$host" docker compose -p "$sm_stack" down --remove-orphans -v >/dev/null 2>&1 || true
+	docker exec "$host" docker network rm "$sm_net" >/dev/null || fail 'cannot remove the external network'
+	out=$(qd --output json source remove "$sm_source" --yes) || fail "source remove of $sm_source failed: $out"
+	docker exec "$host" rm -rf "$sm_source"
+	if [ -e "$sm_dropin_saved" ]; then
+		docker exec -i "$host" sh -c "cat >'$sm_dropin'" <"$sm_dropin_saved" || fail 'cannot put the stack folders drop-in back'
+	else
+		docker exec "$host" rm -f "$sm_dropin" || fail 'cannot remove the stack folders drop-in'
+	fi
+	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
+	restart_service
 }
 
 # sm_make_routes gives the stack of the first host three routes, one of them to its second service, and opens its port. The first host has no proxy, so the list
@@ -385,9 +404,6 @@ scenario_stack_move() {
 	# A passphrase in the form qhost makes: eight groups of four of a-z and 2-7.
 	sm_passphrase=$(LC_ALL=C tr -dc 'a-z2-7' </dev/urandom | head -c 32 | sed 's/..../&-/g; s/-$//')
 	step 'a stack with a database, a data folder, volumes, settings, a secret, three routes to two services and an open port runs on the first host'
-	sm_dropin_saved=$work/stack-move-stack-folders.conf
-	rm -f "$sm_dropin_saved"
-	if docker exec "$host" test -e "$sm_dropin"; then docker exec "$host" cat "$sm_dropin" >"$sm_dropin_saved" || fail 'cannot keep the stack folders drop-in'; fi
 	sm_make_stack
 	sm_make_routes
 
@@ -469,17 +485,6 @@ scenario_stack_move() {
 	host=$sm_first
 	rm -f "$work/move.tar.age"
 	docker exec "$host" rm -f "/home/$admin/move.tar.age"
-	if [ "$sm_localtime_made" = made ]; then docker exec "$host" rm -f /etc/localtime; fi
-	docker exec "$host" docker compose -p "$sm_stack" down --remove-orphans -v >/dev/null 2>&1 || true
-	docker exec "$host" docker network rm "$sm_net" >/dev/null || fail 'cannot remove the external network'
-	out=$(qd --output json source remove "$sm_source" --yes) || fail "source remove of $sm_source failed: $out"
-	docker exec "$host" rm -rf "$sm_source"
-	if [ -e "$sm_dropin_saved" ]; then
-		docker exec -i "$host" sh -c "cat >'$sm_dropin'" <"$sm_dropin_saved" || fail 'cannot put the stack folders drop-in back'
-	else
-		docker exec "$host" rm -f "$sm_dropin" || fail 'cannot remove the stack folders drop-in'
-	fi
-	docker exec "$host" systemctl daemon-reload || fail 'systemctl daemon-reload failed'
-	restart_service
+	sm_remove_stack
 	log "scenario: $sm_stack moved to a second host with its database, data, volumes, settings, secret, route and port; a failed import left nothing, also in a source that existed, and an import into a source with a remote was pushed"
 }

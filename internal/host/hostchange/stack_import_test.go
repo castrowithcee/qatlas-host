@@ -14,6 +14,8 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // importWorld is a host in a temporary folder: the deploy service, Docker and the folders of the import. fail names the
@@ -30,7 +32,7 @@ type importWorld struct {
 	calls   []string
 	fail    string
 	at      func(step string)
-	running context.Context // of the import since its first run; an interrupt ends it
+	running context.Context // of the import since it unpacks; an interrupt ends it
 	parts   StackImportParts
 	ready   error
 	checked []bool
@@ -70,6 +72,12 @@ func (w *importWorld) step(name string) error {
 	return nil
 }
 
+// interrupt sends the signal and returns once the import has it.
+func (w *importWorld) interrupt() {
+	_ = syscall.Kill(os.Getpid(), syscall.SIGTERM)
+	testwait.Until(w.t, 10*time.Second, "the interrupt of the import", func() bool { return w.running.Err() != nil })
+}
+
 func (w *importWorld) Ready(context.Context) error { return w.ready }
 func (w *importWorld) Check(_ context.Context, r StackImportRequest, pass string, service bool) error {
 	w.checked = append(w.checked, service)
@@ -79,7 +87,8 @@ func (w *importWorld) Check(_ context.Context, r StackImportRequest, pass string
 	return w.step("check")
 }
 
-func (w *importWorld) Unpack(_ context.Context, _ StackImportRequest, _, dir string) (StackImportParts, error) {
+func (w *importWorld) Unpack(ctx context.Context, _ StackImportRequest, _, dir string) (StackImportParts, error) {
+	w.running = ctx
 	for name, body := range map[string]string{"stack/compose.yaml": "services: {}\n", "stack/secrets.env": "A=1\n", "stack/data/rows": "rows", "settings.yaml": "version: 2\n",
 		"volumes/db/f": "v", "dumps/db.sql": "select 1;"} {
 		name = filepath.Join(dir, name)
@@ -111,8 +120,7 @@ func (w *importWorld) Load(context.Context, StackImportParts) error {
 	return w.step("load")
 }
 
-func (w *importWorld) Start(ctx context.Context, _ string) (string, error) {
-	w.running = ctx
+func (w *importWorld) Start(context.Context, string) (string, error) {
 	return "a demo note", w.step("start")
 }
 
@@ -331,8 +339,7 @@ func TestStackImportTakesEverythingBackAfterASignal(t *testing.T) {
 		w := newImportWorld(t)
 		w.at = func(s string) {
 			if s == step {
-				_ = syscall.Kill(os.Getpid(), syscall.SIGTERM)
-				time.Sleep(50 * time.Millisecond)
+				w.interrupt()
 				if step == "start" {
 					w.fail = "start"
 				}

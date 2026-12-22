@@ -263,3 +263,19 @@ func (r Repo) List(snapshot, path string) []string {
 	}
 	return r.run([]string{"ls", "--long", snapshot, path}, nil)
 }
+
+// ListTree prints everything below the absolute paths of the snapshot, one JSON object per entry and line with its
+// path, type and size. borg names the paths without the first slash and ends with 1 when the snapshot lacks one of
+// them, which is no failure.
+func (r Repo) ListTree(snapshot string, paths ...string) []string {
+	if r.Target.Program() == ToolBorg {
+		r.ReadOnly = true
+		argv := []string{"/bin/sh", "-c", `"$@"; rc=$?; if [ "$rc" -eq 1 ]; then exit 0; fi; exit "$rc"`, "borg-list"}
+		argv = append(append(argv, r.Base()...), "list", "--json-lines", "::"+snapshot)
+		for _, p := range paths {
+			argv = append(argv, "pp:"+strings.TrimPrefix(p, "/"))
+		}
+		return argv
+	}
+	return append(append(r.Base(), "ls", "--json", "--recursive", snapshot), paths...)
+}

@@ -71,3 +71,24 @@ func TestBackupRestoreAccountsShowsTheRights(t *testing.T) {
 		t.Errorf("the keys are taken without being asked for: %q", stderr)
 	}
 }
+
+func TestBackupRestoreDataLeavesRootOutAndNamesTheNextStep(t *testing.T) {
+	useHostFixture(t, 0)
+	old := restoreData
+	t.Cleanup(func() { restoreData = old })
+	restoreData = func(context.Context, string, string) ([]hostchange.DataCheck, error) {
+		return []hostchange.DataCheck{{Path: "/root/.ssh"}, {Path: "/srv/app", Files: 2}, {Path: "/opt/containerd", Problem: "it belongs to a package"}}, nil
+	}
+	code, stdout, _ := run(t, "backup", "restore-data", "disk", "0123abcd", "--output", "json")
+	for _, want := range []string{"left out by default: add it with --add /root/.ssh", "2 files", "it belongs to a package"} {
+		if code != 2 || !strings.Contains(stdout, want) {
+			t.Errorf("code %d, stdout lacks %q: %q", code, want, stdout)
+		}
+	}
+	restoreData = func(context.Context, string, string) ([]hostchange.DataCheck, error) {
+		return nil, hostchange.Refusef("run 'sudo qhost backup restore-accounts disk 0123abcd' first")
+	}
+	if code, _, stderr := run(t, "backup", "restore-data", "disk", "0123abcd", "--confirm"); code == 0 || !strings.Contains(stderr, "restore-accounts") {
+		t.Errorf("without accounts: code %d, stderr %q", code, stderr)
+	}
+}
