@@ -85,7 +85,7 @@ func TestRecordsOfAStationAreBounded(t *testing.T) {
 	claim := func() error {
 		w.pass(time.Second)
 		o := stationorder.New(w.host, "desk", "service.restart", []string{web}, w.clock())
-		c, err := w.runner.Records.Claim(o, o.Args)
+		c, err := w.runner.Records.Claim(o, o.Args, 0)
 		if err != nil {
 			return err
 		}
@@ -101,7 +101,7 @@ func TestRecordsOfAStationAreBounded(t *testing.T) {
 		t.Fatalf("one too many: %v", err)
 	}
 	w.told(numbers[0])
-	w.pass(stationorder.Lifetime)
+	w.pass(maxGap)
 	if err := claim(); err != nil {
 		t.Fatalf("with one that is told: %v", err)
 	}
@@ -116,7 +116,7 @@ func TestRecordsOfAStationAreBounded(t *testing.T) {
 func TestOnlyAnEndedOrderIsNoted(t *testing.T) {
 	w := newWorld(t)
 	o := stationorder.New(w.host, "desk", "service.restart", []string{web}, w.clock())
-	c, err := w.runner.Records.Claim(o, o.Args)
+	c, err := w.runner.Records.Claim(o, o.Args, 0)
 	if err != nil {
 		t.Fatal(err)
 	}

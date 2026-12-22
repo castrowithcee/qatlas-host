@@ -16,7 +16,8 @@ import (
 
 const (
 	// ActionPermissionAdd lets a control station of the role propose run the actions of one group without an approval.
-	// Its arguments are the id of the station, the group and optionally the last day (YYYY-MM-DD, UTC).
+	// Its arguments are the id of the station, the group, the SHA256 fingerprint of its key as the station itself shows it,
+	// and optionally the last day (YYYY-MM-DD, UTC).
 	ActionPermissionAdd = "control.permission-add"
 	// ActionPermissionRemove takes that back. Its arguments are the id of the station and the group.
 	ActionPermissionRemove = "control.permission-remove"
@@ -39,8 +40,10 @@ var permissionSteps = map[string]func(args []string) error{
 // permissionsFile is the file the actions change; a variable so that tests can point it at a temporary file.
 var permissionsFile = stationperms.FilePath
 
-// unknownStationKey stands for the key of a station in a preview when its key cannot be read; such a plan never runs.
-const unknownStationKey = "<key of the station>"
+// PermissionKeySource says where the fingerprint for a permission comes from. The key this host holds can be swapped
+// through the host service, so its own list proves nothing about the station.
+const PermissionKeySource = "Take the fingerprint from the control station itself: it is station_key in the output of " +
+	"'qhost control allowed' there. Do not take it from 'qhost control list' on this host, which shows only the key this host holds now."
 
 func registerPermissionActions(r *Registry) error {
 	if err := r.Register(Definition{ID: ActionPermissionAdd, Plan: planPermissionAdd, Inverse: inverseFileWrite}); err != nil {
@@ -102,15 +105,29 @@ func proposingStationKey(id string) (string, error) {
 	return ssh.FingerprintSHA256(pub), nil
 }
 
-func parsePermissionArgs(action string, args []string, dates int) (stationperms.Permission, error) {
-	if len(args) < 2 || len(args) > 2+dates || !stationIDPattern.MatchString(args[0]) || !stationIDPattern.MatchString(args[1]) {
+func parsePermissionArgs(action string, args []string, more int) (stationperms.Permission, error) {
+	if len(args) < 2 || len(args) > 2+more || !stationIDPattern.MatchString(args[0]) || !stationIDPattern.MatchString(args[1]) {
 		return stationperms.Permission{}, Argf("%s needs the id of one control station and a group of actions: %s", action, strings.Join(stationperms.Groups(), ", "))
 	}
 	return stationperms.Permission{Station: args[0], Group: args[1]}, nil
 }
 
+func otherPermissionKey(want stationperms.Permission) error {
+	return Refusef("this host holds another key of the control station %s than %s, so nothing is changed: the fingerprint is mistyped, "+
+		"or the key was swapped on this host. %s If it is right, remove the station and invite it again", want.Station, want.Key, PermissionKeySource)
+}
+
+// checkPermissionKey refuses a permission for a key that is not the one the station has on this host right now.
+func checkPermissionKey(want stationperms.Permission) error {
+	key, err := proposingStationKey(want.Station)
+	if err == nil && key != want.Key {
+		err = otherPermissionKey(want)
+	}
+	return err
+}
+
 func planPermissionAdd(args []string, _ []byte) (Plan, error) {
-	want, err := parsePermissionArgs(ActionPermissionAdd, args, 1)
+	want, err := parsePermissionArgs(ActionPermissionAdd, args, 2)
 	if err != nil {
 		return Plan{}, err
 	}
@@ -118,18 +135,21 @@ func planPermissionAdd(args []string, _ []byte) (Plan, error) {
 	if len(actions) == 0 {
 		return Plan{}, Argf("there is no group %s; the groups are %s", want.Group, strings.Join(stationperms.Groups(), ", "))
 	}
+	if len(args) < 3 || !stationperms.ValidKey(args[2]) {
+		return Plan{}, Argf("%s needs the fingerprint of the key of the station (SHA256:...) behind the group. %s", ActionPermissionAdd, PermissionKeySource)
+	}
+	want.Key = args[2]
 	end := "It holds until it is removed."
-	if len(args) == 3 {
-		want.Expires = args[2]
+	if len(args) == 4 {
+		want.Expires = args[3]
 		if _, err := stationperms.ParseDate(want.Expires); err != nil {
 			return Plan{}, Argf("the last day of a permission has the form YYYY-MM-DD")
 		}
 		end = "It ends with the day " + want.Expires + " (UTC)."
 	}
-	// The key is read here, so that the person sees which one the permission is for; without it the change is refused.
-	key, keyErr := proposingStationKey(want.Station)
-	if want.Key = key; keyErr != nil {
-		want.Key = unknownStationKey
+	// Another key is refused in the preview already; a station that cannot be read is refused before the change.
+	if key, err := proposingStationKey(want.Station); err == nil && key != want.Key {
+		return Plan{}, otherPermissionKey(want)
 	}
 	argv := []string{stepPermissionAdd, want.Station, want.Group, want.Key}
 	if want.Expires != "" {
@@ -140,9 +160,10 @@ func planPermissionAdd(args []string, _ []byte) (Plan, error) {
 			"holds for the key %s only: a station that swaps its key, or that is removed and invited again, starts without it.",
 			want.Station, want.Group, strings.Join(actions, ", "), end, want.Key),
 		func(list []stationperms.Permission) error {
+			if err := checkPermissionKey(want); err != nil {
+				return err
+			}
 			switch {
-			case keyErr != nil:
-				return keyErr
 			case want.Expired(inviteNow()):
 				return Refusef("the day %s is over; name a later one", want.Expires)
 			case slices.Contains(list, want):
@@ -231,12 +252,8 @@ func runPermissionAdd(args []string) error {
 	if len(args) == 4 {
 		p.Expires = args[3]
 	}
-	key, err := proposingStationKey(p.Station)
-	if err != nil {
+	if err := checkPermissionKey(p); err != nil {
 		return err
-	}
-	if key != p.Key {
-		return fmt.Errorf("the control station %s has another key now; nothing is changed", p.Station)
 	}
 	return editPermissions(func(list []stationperms.Permission) []stationperms.Permission {
 		return append(slices.DeleteFunc(list, p.Same), p)

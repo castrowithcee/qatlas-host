@@ -35,33 +35,49 @@ func demoPermissionActions(t *testing.T) {
 	}
 }
 
+var demoStationKey = "SHA256:" + strings.Repeat("A", 43)
+
 func TestControlPermissionAddAndRemoveRunTheirActionsAsRoot(t *testing.T) {
 	f := newChangeFixture(t, 0)
 	demoPermissionActions(t)
-	if code, _, errOut := run(t, "control", "permission", "add", "desk", "services"); code != 2 || !strings.Contains(errOut, "Change the permissions of desk.") || len(f.w.calls) != 0 {
+	if code, _, errOut := run(t, "control", "permission", "add", "desk", "services", "--key", demoStationKey); code != 2 || !strings.Contains(errOut, "Change the permissions of desk.") || len(f.w.calls) != 0 {
 		t.Fatalf("without --confirm: code %d, stderr %q, ran %v", code, errOut, f.w.calls)
 	}
-	for _, args := range [][]string{{"add", "desk", "services", "--expires", "2030-12-31"}, {"add", "desk", "services"}, {"remove", "desk", "services"}} {
+	for _, args := range [][]string{{"add", "desk", "services", "--key", demoStationKey, "--expires", "2030-12-31"}, {"add", "desk", "services", "--key", demoStationKey}, {"remove", "desk", "services"}} {
 		if code, _, errOut := run(t, append(append([]string{"control", "permission"}, args...), "--confirm")...); code != 0 {
 			t.Fatalf("%v: code %d, stderr %q", args, code, errOut)
 		}
 	}
-	want := "control.permission-add desk services 2030-12-31;control.permission-add desk services;control.permission-remove desk services"
+	want := "control.permission-add desk services " + demoStationKey + " 2030-12-31;control.permission-add desk services " + demoStationKey + ";control.permission-remove desk services"
 	if got := strings.Join(f.w.calls, ";"); got != want {
 		t.Fatalf("ran %s", got)
 	}
-	for _, args := range [][]string{{"add", "desk"}, {"add", "Desk", "services"}, {"remove"}, {"remove", "a;b", "services"}} {
+	for _, args := range [][]string{{"add", "desk", "--key", demoStationKey}, {"add", "Desk", "services", "--key", demoStationKey}, {"remove", "desk", "services", "--key", demoStationKey}, {"remove"}, {"remove", "a;b", "services"}} {
 		if code, _, _ := run(t, append(append([]string{"control", "permission"}, args...), "--confirm")...); code == 0 {
 			t.Errorf("%v accepted", args)
 		}
 	}
 }
 
+func TestControlPermissionAddNeedsTheKeyTheStationShows(t *testing.T) {
+	f := newChangeFixture(t, 0)
+	demoPermissionActions(t)
+	for _, args := range [][]string{nil, {"--key", ""}, {"--key", "SHA256:short"}} {
+		code, _, errOut := run(t, append([]string{"control", "permission", "add", "desk", "services", "--confirm"}, args...)...)
+		if code != 2 || !strings.Contains(errOut, "'qhost control allowed' there") || !strings.Contains(errOut, "Do not take it from 'qhost control list'") {
+			t.Errorf("%v: code %d, stderr %q", args, code, errOut)
+		}
+	}
+	if len(f.w.calls) != 0 {
+		t.Fatalf("ran %v", f.w.calls)
+	}
+}
+
 func TestControlPermissionChangesNeedRootAndAPerson(t *testing.T) {
 	f := newChangeFixture(t, 1000)
 	demoPermissionActions(t)
-	for _, verb := range []string{"add", "remove"} {
-		if code, _, errOut := run(t, "control", "permission", verb, "desk", "services", "--confirm"); code != 1 || !strings.Contains(errOut, "sudo") {
+	for verb, more := range map[string][]string{"add": {"--key", demoStationKey}, "remove": nil} {
+		if code, _, errOut := run(t, append([]string{"control", "permission", verb, "desk", "services", "--confirm"}, more...)...); code != 1 || !strings.Contains(errOut, "sudo") {
 			t.Errorf("%s without root: code %d, stderr %q", verb, code, errOut)
 		}
 		if !rootGuarded()["control permission "+verb] {

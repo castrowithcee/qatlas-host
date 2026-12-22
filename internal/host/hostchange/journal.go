@@ -27,8 +27,12 @@ const DefaultJournalDir = "/var/lib/qhost-host/journal"
 // journalSchema is the format number of a journal entry.
 const journalSchema = 1
 
-// KeepEntries is the number of latest changes the journal keeps.
+// KeepEntries is the number of latest changes the journal keeps, counted apart for those the orders of control stations
+// made, so that a station never pushes the change of an administrator out.
 const KeepEntries = 50
+
+// MaxEntries is how many entries the journal holds in all.
+const MaxEntries = 2 * KeepEntries
 
 // Results of a change.
 const (
@@ -343,13 +347,29 @@ func (j *Journal) List() ([]Entry, error) {
 	return entries, nil
 }
 
-// Prune removes the oldest entries beyond keep. An entry with a format number this version does not read stays
-// and counts toward keep, as does one whose deadline is open, because the root helper still needs it.
+// Prune removes the oldest entries beyond keep, those of control stations and all others each on their own. An
+// entry with a format number this version does not read stays and counts toward keep, as does one whose deadline is open,
+// because the root helper still needs it.
 func (j *Journal) Prune(keep int) error {
 	ids, err := j.ids()
 	if err != nil {
 		return err
 	}
+	if len(ids) <= keep {
+		return nil
+	}
+	var stations, others []string
+	for _, id := range ids {
+		if e, err := j.Get(id); err == nil && e.Station != "" {
+			stations = append(stations, id)
+		} else {
+			others = append(others, id)
+		}
+	}
+	return errors.Join(j.pruneOldest(others, keep), j.pruneOldest(stations, keep))
+}
+
+func (j *Journal) pruneOldest(ids []string, keep int) error {
 	left := len(ids)
 	for _, id := range ids {
 		if left <= keep {

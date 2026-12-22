@@ -83,7 +83,8 @@ const (
 	CodeOrderNeedsApproval = "order-needs-approval"
 	// CodeOrderRefused: a protection rule of the host refuses the action, which a proposal does not change.
 	CodeOrderRefused = "order-refused"
-	// CodeOrderBusy: another change of the host is running or too many orders of the station are open.
+	// CodeOrderBusy: another change of the host is running, too many orders of the station are open, or an order did the same
+	// a short while ago. The number is still unused.
 	CodeOrderBusy = "order-busy"
 	// CodeOrderUnavailable: this host cannot run orders now. It needs a proposal.
 	CodeOrderUnavailable = "order-unavailable"
@@ -93,6 +94,9 @@ const (
 	CodeOrderUnknown = "order-unknown"
 )
 
+// StationGroupServices is the name every host gives the group that restarts services.
+const StationGroupServices = "services"
+
 var orderTexts = map[string]string{
 	CodeOrderInvalid:       "the order is not valid on this host",
 	CodeOrderExpired:       "the order has expired, or the clocks of the control station and this host differ",
@@ -100,7 +104,7 @@ var orderTexts = map[string]string{
 	CodeOrderNotPermitted:  "this host does not permit the control station this action without an approval",
 	CodeOrderNeedsApproval: "this action needs an approval for this target as it is now",
 	CodeOrderRefused:       "a protection rule of this host refuses the action",
-	CodeOrderBusy:          "this host is busy with another change; nothing was run",
+	CodeOrderBusy:          "this host is busy with another change, or an order did the same a short while ago; nothing was run",
 	CodeOrderUnavailable:   "this host cannot run orders of control stations now; nothing was run",
 	CodeOrderUnclear:       "the order was handed over, but it is unclear whether it runs",
 	CodeOrderUnknown:       "this host knows no such order of the control station",

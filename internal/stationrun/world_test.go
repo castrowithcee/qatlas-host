@@ -7,6 +7,7 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -98,7 +99,7 @@ func signer(t *testing.T) ssh.Signer {
 
 func unit(active, sub string) map[string]string {
 	return map[string]string{"LoadState": "loaded", "ActiveState": active, "SubState": sub, "Type": "simple", "UnitFileState": "enabled",
-		"SuccessAction": "none", "FailureAction": "none", "StartLimitAction": "none", "JobTimeoutAction": "none"}
+		"SuccessAction": "none", "FailureAction": "none", "StartLimitAction": "none", "JobTimeoutAction": "none", "StartLimitIntervalUSec": "10s"}
 }
 
 func (w *world) clock() time.Time {
@@ -120,23 +121,26 @@ func (w *world) permit(list ...stationperms.Permission) {
 	}
 }
 
-// show is 'systemctl show' of the invented systemd; an alias answers with the service it names.
+// show is 'systemctl show' of the invented systemd for the units behind "--"; an alias answers with the service it names.
 func (w *world) show(_ context.Context, argv []string) ([]byte, []byte, error) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
-	name := argv[len(argv)-1]
-	p, ok := w.units[name]
-	if !ok {
-		return []byte("Id=" + name + "\nNames=" + name + "\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n"), nil, nil
+	var blocks []string
+	for _, name := range argv[slices.Index(argv, "--")+1:] {
+		p, ok := w.units[name]
+		if !ok {
+			p = map[string]string{"LoadState": "not-found", "ActiveState": "inactive", "SubState": "dead"}
+		}
+		block := ""
+		for k, v := range p {
+			block += k + "=" + v + "\n"
+		}
+		if p["Id"] == "" {
+			block += "Id=" + name + "\nNames=" + name + "\n"
+		}
+		blocks = append(blocks, block)
 	}
-	var out strings.Builder
-	for k, v := range p {
-		out.WriteString(k + "=" + v + "\n")
-	}
-	if p["Id"] == "" {
-		out.WriteString("Id=" + name + "\nNames=" + name + "\n")
-	}
-	return []byte(out.String()), nil, nil
+	return []byte(strings.Join(blocks, "\n")), nil, nil
 }
 
 // Run stands in for every command of an action, so no test reaches the real systemctl.

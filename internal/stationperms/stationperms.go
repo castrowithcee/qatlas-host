@@ -60,6 +60,9 @@ var (
 	keyPattern  = regexp.MustCompile(`^SHA256:[A-Za-z0-9+/]{43}$`)
 )
 
+// ValidKey reports whether s has the form of the SHA256 fingerprint of a key, as a control station shows it.
+func ValidKey(s string) bool { return keyPattern.MatchString(s) }
+
 // ParseDate reads the last day of a permission and returns the moment it ends.
 func ParseDate(s string) (end time.Time, err error) {
 	day, err := time.ParseInLocation(DateLayout, s, time.UTC)
@@ -81,7 +84,7 @@ func (p Permission) valid() bool {
 			return false
 		}
 	}
-	return namePattern.MatchString(p.Station) && namePattern.MatchString(p.Group) && keyPattern.MatchString(p.Key)
+	return namePattern.MatchString(p.Station) && namePattern.MatchString(p.Group) && ValidKey(p.Key)
 }
 
 // Same reports whether p and o are the permission of one station for one group; the file holds one of them.

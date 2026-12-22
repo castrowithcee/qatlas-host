@@ -344,7 +344,8 @@ func newHostJournalCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{
 		Use:   "journal",
 		Short: "List the latest changes of the host (needs root)",
-		Long: fmt.Sprintf("Lists the latest %d changes, newest first, with what an undo of each would do. revert_at is the deadline\n"+
+		Long: fmt.Sprintf("Lists the latest %d changes, and beside them as many that control stations made without an approval,\n"+
+			"newest first, with what an undo of each would do. revert_at is the deadline\n"+
 			"after which the root helper takes a change back, confirmed_at when a new login confirmed it; both are empty\n"+
 			"when they do not apply. The journal is readable by root only.", hostchange.KeepEntries),
 		Args: cobra.NoArgs,

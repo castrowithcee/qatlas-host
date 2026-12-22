@@ -44,11 +44,13 @@ func newControlPermissionCommand(program *cobracli.Program, secrets *redact.Reda
 			"station: when its key is swapped, or when it is removed and invited again, it starts without one, and an undo of\n" +
 			"a removal brings it back without one. The permissions are the file " + stationperms.FilePath + ",\n" +
 			"which only root writes; a file that is damaged or that others can write allows nothing.\n" +
-			"A service is restarted without an approval only while it runs or after it failed. One that is stopped, that runs\n" +
-			"once and ends, whose restart can restart the host or that opens a console on it needs an approval all the same,\n" +
-			"and the services of qhost cannot be restarted this way. Each run is in the action log and the journal with the id\n" +
-			"of the station, and the channels of the host tell of it (event station-action). list needs no sudo for\n" +
-			"an administrator in the group qhost; add and remove need sudo and cannot be proposed.",
+			"A service is restarted without an approval only while it runs or after it failed, and at most once a minute or in\n" +
+			"the time in which systemd counts its starts. One that is stopped, that runs once and ends, whose restart can\n" +
+			"restart the host, that opens a console or a session on it or that belongs to SSH, a VPN, the firewall, fail2ban\n" +
+			"or CrowdSec needs an approval all the same, and so does one whose restart reaches such a service. The services of\n" +
+			"qhost cannot be restarted this way. Each run is in the action log and the journal with the id of the station, and\n" +
+			"the channels of the host tell of it (event station-action). list needs no sudo for an administrator in the group\n" +
+			"qhost; add and remove need sudo and cannot be proposed.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(newPermissionList(program), newPermissionAdd(program, secrets), newPermissionRemove(program, secrets))
@@ -100,26 +102,33 @@ func listPermissions() (output.Collection, error) {
 
 func newPermissionAdd(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var gate *cobracli.Gate
-	var expires string
+	var key, expires string
 	cmd := &cobra.Command{
-		Use:   "add <station-id> <group> [--expires YYYY-MM-DD]",
+		Use:   "add <station-id> <group> --key SHA256:... [--expires YYYY-MM-DD]",
 		Short: "Allow a control station a group of actions without an approval (needs root)",
 		Long: "Runs the action control.permission-add of 'qhost host apply' as root. The station must be coupled with the role\n" +
-			"propose; the permission holds for the key it has now, whose SHA256 fingerprint the sentence names, so compare it\n" +
-			"with the station before you confirm. --expires is the last day of the permission in UTC; without it the\n" +
-			"permission holds until it is removed. Adding a permission again replaces its last day and its key. It first\n" +
-			"shows the sentence and the exact commands on standard error; without --confirm it stops there with exit code 2.\n" +
+			"propose. The permission holds for the key whose SHA256 fingerprint --key names, and only if this host holds that\n" +
+			"key of the station; with another one nothing is changed. Take the fingerprint from the control station: it is\n" +
+			"station_key in the output of 'qhost control allowed' there. Do not take it from 'qhost control list' on this\n" +
+			"host, which shows only the key this host holds now, whoever put it there. --expires is the last day of the\n" +
+			"permission in UTC; without it the permission holds until it is removed. Adding a permission again replaces its\n" +
+			"last day and its key. It first shows the sentence and the exact commands on standard error; without --confirm\n" +
+			"it stops there with exit code 2.\n" +
 			"'qhost host undo' takes the change back while the permissions are unchanged since. An agent cannot run it.",
-		Args:    permissionArgs("add"),
+		Args:    permissionArgs("add", " --key SHA256:..."),
 		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
 		RunE: func(c *cobra.Command, args []string) error {
-			action := []string{hostchange.ActionPermissionAdd, args[0], args[1]}
+			if !stationperms.ValidKey(key) {
+				return usageFailure("--key with the fingerprint of the key of the control station (SHA256:...) is missing or has another form", hostchange.PermissionKeySource)
+			}
+			action := []string{hostchange.ActionPermissionAdd, args[0], args[1], key}
 			if c.Flags().Changed("expires") {
 				action = append(action, expires)
 			}
 			return changePermission(c, program, secrets, gate, "control permission add", action)
 		},
 	}
+	cmd.Flags().StringVar(&key, "key", "", "SHA256 fingerprint of the key of the station, as 'qhost control allowed' shows it on the control station (required)")
 	cmd.Flags().StringVar(&expires, "expires", "", "last day the permission holds, as YYYY-MM-DD (UTC); without it the permission does not end")
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
@@ -135,7 +144,7 @@ func newPermissionRemove(program *cobracli.Program, secrets *redact.Redactor) *c
 			"the sentence and the exact commands on standard error; without --confirm it stops there with exit code 2. To end\n" +
 			"the access of the station as a whole, use 'sudo qhost control remove <station-id>', which also removes its\n" +
 			"permissions.",
-		Args:    permissionArgs("remove"),
+		Args:    permissionArgs("remove", ""),
 		PreRunE: func(*cobra.Command, []string) error { return hostEnv.requireAdmin() },
 		RunE: func(c *cobra.Command, args []string) error {
 			return changePermission(c, program, secrets, gate, "control permission remove", []string{hostchange.ActionPermissionRemove, args[0], args[1]})
@@ -145,11 +154,11 @@ func newPermissionRemove(program *cobracli.Program, secrets *redact.Redactor) *c
 	return cmd
 }
 
-func permissionArgs(verb string) cobra.PositionalArgs {
+func permissionArgs(verb, more string) cobra.PositionalArgs {
 	return func(_ *cobra.Command, args []string) error {
 		if len(args) != 2 {
 			return usageFailure("control permission "+verb+" takes the id of a control station and a group",
-				"Run 'sudo qhost control permission "+verb+" <station-id> <group>'; the groups are "+strings.Join(stationperms.Groups(), ", ")+".")
+				"Run 'sudo qhost control permission "+verb+" <station-id> <group>"+more+"'; the groups are "+strings.Join(stationperms.Groups(), ", ")+".")
 		}
 		return nil
 	}

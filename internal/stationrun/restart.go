@@ -2,8 +2,10 @@ package stationrun
 
 import (
 	"context"
+	"fmt"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
@@ -12,79 +14,66 @@ import (
 )
 
 // direct holds for each action what must be true of its target for an order to run it, on top of the rules the plan of
-// the action has. It returns the arguments the action runs with. An action that is missing here never runs.
-var direct = map[string]func(ctx context.Context, rd hostservices.Reader, args []string) ([]string, error){
+// the action has. It returns the arguments the action runs with and how long no other order may do the same again. An
+// action that is missing here never runs.
+var direct = map[string]func(ctx context.Context, rd hostservices.Reader, args []string) (run []string, gap time.Duration, err error){
 	hostchange.ActionServiceRestart: directRestart,
 }
 
 // restartProperties are read of a service before an order restarts it.
-var restartProperties = slices.Concat([]string{"Id", "Names", "LoadState", "ActiveState", "SubState", "Type"}, systemActions, relations)
+var restartProperties = slices.Concat([]string{"Id", "Type", "StartLimitIntervalUSec"}, reachProperties)
 
-var (
-	// systemActions name what systemd does with the whole host when the service ends, fails or starts too often.
-	systemActions = []string{"SuccessAction", "FailureAction", "StartLimitAction", "JobTimeoutAction"}
-	// relations name the units that a restart of the service or its failure starts, stops or restarts along with it.
-	relations = []string{"Requires", "Requisite", "Wants", "BindsTo", "Upholds", "OnSuccess", "OnFailure", "PropagatesStopTo",
-		"RequiredBy", "BoundBy", "ConsistsOf"}
-)
-
-// sensitive are the units whose restart can restart or stop the host, open a console or a session on it, open its
-// firewall for a moment, or takes the message bus from everything that runs. A template stands for all its instances.
-var sensitive = map[string]bool{
-	"systemd-reboot.service": true, "systemd-poweroff.service": true, "systemd-halt.service": true, "systemd-kexec.service": true,
-	"systemd-soft-reboot.service": true, "systemd-exit.service": true, "systemd-suspend.service": true, "systemd-hibernate.service": true,
-	"systemd-hybrid-sleep.service": true, "systemd-suspend-then-hibernate.service": true,
-	"reboot.target": true, "poweroff.target": true, "halt.target": true, "kexec.target": true, "soft-reboot.target": true, "exit.target": true,
-	"ctrl-alt-del.target": true, "suspend.target": true, "hibernate.target": true, "hybrid-sleep.target": true, "suspend-then-hibernate.target": true,
-	"rescue.target": true, "emergency.target": true, "rescue.service": true, "emergency.service": true, "debug-shell.service": true,
-	"initrd-switch-root.service": true,
-
-	"getty@.service": true, "serial-getty@.service": true, "container-getty@.service": true, "autovt@.service": true, "kmsconvt@.service": true,
-	"console-getty.service": true, "display-manager.service": true,
-
-	// A watchdog or a fence that is not fed in time restarts the host.
-	"watchdog.service": true, "wd_keepalive.service": true, "sbd.service": true, "corosync.service": true, "pacemaker.service": true,
-
-	"firewalld.service": true,
-
-	"dbus.service": true, "dbus-broker.service": true,
-}
-
-func isSensitive(unit string) bool {
-	if at := strings.IndexByte(unit, '@'); at >= 0 {
-		unit = unit[:at+1] + unit[strings.LastIndexByte(unit, '.'):]
-	}
-	return sensitive[unit]
-}
-
-func directRestart(ctx context.Context, rd hostservices.Reader, args []string) ([]string, error) {
+func directRestart(ctx context.Context, rd hostservices.Reader, args []string) ([]string, time.Duration, error) {
 	if len(args) != 1 || hostservices.ValidUnit(args[0]) != nil {
-		return nil, &Error{control.CodeOrderInvalid}
+		return nil, 0, &Error{control.CodeOrderInvalid}
 	}
 	p, err := rd.Properties(ctx, args[0], restartProperties...)
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
 	// Every name counts, since systemd restarts the same service for an alias.
+	names, err := hostservices.UnitNames(p["Names"])
+	if err != nil {
+		return nil, 0, needsApproval(err)
+	}
 	id := p["Id"]
-	names := append(strings.Fields(p["Names"]), id, args[0])
+	names = append(names, id, args[0])
 	switch {
 	case slices.ContainsFunc(names, ownunits.Is):
-		return nil, &Error{control.CodeOrderRefused}
+		return nil, 0, &Error{control.CodeOrderRefused}
 	case p["LoadState"] != "loaded", hostservices.ValidUnit(id) != nil, !restartable(p), slices.ContainsFunc(names, isSensitive):
-		return nil, &Error{control.CodeOrderNeedsApproval}
+		return nil, 0, &Error{control.CodeOrderNeedsApproval}
 	}
-	for _, name := range systemActions {
-		if v := p[name]; v != "" && v != "none" {
-			return nil, &Error{control.CodeOrderNeedsApproval}
-		}
+	gap, err := restartGap(p["StartLimitIntervalUSec"])
+	if err == nil {
+		err = checkReach(ctx, rd, id, p)
 	}
-	for _, name := range relations {
-		if slices.ContainsFunc(strings.Fields(p[name]), isSensitive) {
-			return nil, &Error{control.CodeOrderNeedsApproval}
-		}
+	if err != nil {
+		return nil, 0, needsApproval(err)
 	}
-	return []string{id}, nil
+	return []string{id}, gap, nil
+}
+
+// needsApproval is the refusal of an order that may be fine but was not shown to be, with the reason for the log.
+func needsApproval(reason error) error {
+	return fmt.Errorf("%w: %w", &Error{control.CodeOrderNeedsApproval}, reason)
+}
+
+const (
+	minGap = time.Minute
+	// maxGap is how long the record of an order is kept at least, so a longer gap cannot be told from the records.
+	maxGap = time.Hour
+)
+
+// restartGap is how long a service is not restarted by another order: the time in which systemd counts its starts, so
+// that orders never use up the starts it allows and leave the service down. limit is that time as systemd prints it.
+func restartGap(limit string) (time.Duration, error) {
+	// Days and more, "infinity" and a property this systemd does not have are no duration here and fail.
+	d, err := time.ParseDuration(strings.ReplaceAll(strings.ReplaceAll(limit, "min", "m"), " ", ""))
+	if err != nil || d > maxGap {
+		return 0, fmt.Errorf("its starts are counted within %q", limit)
+	}
+	return max(d, minGap), nil
 }
 
 // restartable reports whether a service has a process now, waits for its next start after a crash or has failed. A

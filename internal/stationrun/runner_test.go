@@ -85,7 +85,7 @@ func TestClaimIsExclusiveWithoutTheLockOfTheJournal(t *testing.T) {
 	won := make(chan *claim, 8)
 	for range 8 {
 		wg.Go(func() {
-			if c, err := w.runner.Records.Claim(o, o.Args); err == nil {
+			if c, err := w.runner.Records.Claim(o, o.Args, 0); err == nil {
 				won <- c
 			} else if !errors.Is(err, errUsed) {
 				t.Errorf("claim: %v", err)
@@ -132,7 +132,7 @@ func TestACrashAfterTheClaimIsUnclearAndNeverRunsAgain(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	c, err := w.runner.Records.Claim(o, o.Args)
+	c, err := w.runner.Records.Claim(o, o.Args, 0)
 	if err != nil {
 		t.Fatal(err)
 	}

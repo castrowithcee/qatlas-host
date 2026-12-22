@@ -1,6 +1,6 @@
 #!/bin/sh
 # Part of scenario_control_propose: the second host, as a station of the role propose, restarts a service of the first
-# host. Without a permission it becomes a proposal. Once an administrator of the first host permits the group Services for
+# host. Without a permission it becomes a proposal. Once an administrator of the first host permits the group services for
 # the key the station shows, the restart runs at once through the station runner under real systemd, and both logs, the
 # journal of the host changes and the journal of the unit name the station. After the permission is removed it is a
 # proposal again; removing the station ends a permission. The service is one of its own, and it is removed again.
@@ -52,10 +52,10 @@ scenario_control_orders() {
 	printf '%s' "$out" | jq -e --arg k "$co_key" '.permitted == "none" and .station_key == $k' >/dev/null || fail "allowed: $out"
 	[ "$(order_pid)" = "$co_first" ] || fail 'the service was restarted without a permission'
 
-	step 'the administrator permits the station the group Services, and it sees that'
-	out=$(as_admin "sudo qhost control permission add $cp_prop Services --key '$co_key' --confirm 2>&1") || fail "permission add failed: $out"
+	step 'the administrator permits the station the group services, and it sees that'
+	out=$(as_admin "sudo qhost control permission add $cp_prop services --key '$co_key' --confirm 2>&1") || fail "permission add failed: $out"
 	out=$(order_station allowed) || fail "allowed failed: $out $(cat "$work/order.err")"
-	printf '%s' "$out" | jq -e '.permitted == "some" and (.groups | index("Services"))' >/dev/null || fail "allowed after the permission: $out"
+	printf '%s' "$out" | jq -e '.permitted == "some" and (.groups | index("services"))' >/dev/null || fail "allowed after the permission: $out"
 
 	step 'without --confirm nothing is sent'
 	if out=$(order_station "propose restart-service $co_unit" sudo); then fail "the restart ran without --confirm: $out"; fi
@@ -81,13 +81,13 @@ scenario_control_orders() {
 		fail 'the journal of the station runner does not name the order'
 
 	step 'after the permission is removed the restart is a proposal again and nothing restarts'
-	out=$(as_admin "sudo qhost control permission remove $cp_prop Services --confirm 2>&1") || fail "permission remove failed: $out"
+	out=$(as_admin "sudo qhost control permission remove $cp_prop services --confirm 2>&1") || fail "permission remove failed: $out"
 	out=$(order_station "propose restart-service $co_unit --confirm" sudo) || fail "the restart failed: $out $(cat "$work/order.err")"
 	order_proposed "$out"
 	[ "$(order_pid)" = "$co_second" ] || fail 'the service was restarted after the permission was removed'
 
 	# Given again, so that the removal of the station can be seen to end it.
-	out=$(as_admin "sudo qhost control permission add $cp_prop Services --key '$co_key' --confirm 2>&1") || fail "permission add failed: $out"
+	out=$(as_admin "sudo qhost control permission add $cp_prop services --key '$co_key' --confirm 2>&1") || fail "permission add failed: $out"
 	docker exec "$host" sh -ec "systemctl stop $co_unit
 		rm -f /etc/systemd/system/$co_unit
 		systemctl daemon-reload" || fail "cannot remove $co_unit"

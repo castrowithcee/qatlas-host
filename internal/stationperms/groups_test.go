@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
@@ -19,6 +20,13 @@ var grouped = map[string]string{
 // accessAreas are the areas of the actions that decide who reaches the host with which rights or that hold secrets,
 // and host, whose action restarts it. None of them is ever in a group.
 var accessAreas = []string{"user", "group", "ssh", "firewall", "vpn", "control", "file", "folder", "security", "backup", "host", "state"}
+
+// A control station prints the command that permits it something with the name of the group.
+func TestTheGroupAControlStationNamesIsOneOfAHost(t *testing.T) {
+	if !slices.Contains(stationperms.Actions(control.StationGroupServices), hostchange.ActionServiceRestart) {
+		t.Errorf("no host knows a group %q that restarts services", control.StationGroupServices)
+	}
+}
 
 func TestOnlyTheNamedActionsAreInAGroup(t *testing.T) {
 	registry := hostchange.Default()

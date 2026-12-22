@@ -69,8 +69,8 @@ func (e Env) journalEntries() []syscheck.PathSpec {
 		}
 	}
 	sort.Strings(ids)
-	if len(ids) > hostchange.KeepEntries {
-		ids = ids[len(ids)-hostchange.KeepEntries:]
+	if len(ids) > hostchange.MaxEntries {
+		ids = ids[len(ids)-hostchange.MaxEntries:]
 	}
 	slugs := slugger{}
 	var specs []syscheck.PathSpec

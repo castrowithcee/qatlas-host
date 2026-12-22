@@ -33,8 +33,8 @@ func newStationRunnerCommand() *cobra.Command {
 			"this host and for a moment that is not over, if 'qhost control permission' allows the station the action, and if\n" +
 			"its number was never used. All of that is read from files that only root writes; who hands the order over does\n" +
 			"not count, although only root and the user of the host service may connect. A service is restarted only while\n" +
-			"it runs or after it failed; the services of qhost and those whose restart can restart the host or open an access\n" +
-			"to it never are. The action then goes through the journal and the rules of 'qhost host apply'.\n" +
+			"it runs or after it failed and not twice within a minute; the services of qhost and those whose restart can\n" +
+			"restart the host or touches an access to it never are. The action then goes through the journal and the rules of 'qhost host apply'.\n" +
 			"The number is on disk below " + stationrun.DefaultDir + " before the action starts,\n" +
 			"so an order whose run breaks off is unclear and never runs again. Needs root.",
 		Args: cobra.NoArgs,

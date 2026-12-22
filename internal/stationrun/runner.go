@@ -145,7 +145,7 @@ func (r *Runner) order(ctx context.Context, req request) (_ State, run func(), e
 	if !ok {
 		return State{}, nil, &Error{control.CodeOrderNeedsApproval}
 	}
-	args, err := ready(ctx, r.Services, o.Args)
+	args, gap, err := ready(ctx, r.Services, o.Args)
 	if err != nil {
 		return State{}, nil, err
 	}
@@ -153,7 +153,7 @@ func (r *Runner) order(ctx context.Context, req request) (_ State, run func(), e
 	if _, err := changes.Registry.Preview(o.Action, args); err != nil {
 		return State{}, nil, err
 	}
-	c, err := r.Records.Claim(o, args)
+	c, err := r.Records.Claim(o, args, gap)
 	if err != nil {
 		return State{}, nil, err
 	}
@@ -222,7 +222,7 @@ var codes = map[error]string{
 	stationorder.ErrExpired: control.CodeOrderExpired, stationorder.ErrTooFar: control.CodeOrderExpired, errRemoved: control.CodeOrderExpired,
 	stationgate.ErrNotAllowed: control.CodeOrderNotPermitted,
 	errUsed:                   control.CodeOrderUsed,
-	errFull:                   control.CodeOrderBusy, hostchange.ErrBusy: control.CodeOrderBusy,
+	errFull:                   control.CodeOrderBusy, hostchange.ErrBusy: control.CodeOrderBusy, errRecent: control.CodeOrderBusy,
 	errUnknown: control.CodeOrderUnknown,
 }
 

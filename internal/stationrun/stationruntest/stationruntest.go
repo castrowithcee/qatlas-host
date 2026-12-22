@@ -85,7 +85,7 @@ func check(_ context.Context, data []byte) (o stationorder.Order, err error) {
 
 func show(_ context.Context, argv []string) ([]byte, []byte, error) {
 	name := argv[len(argv)-1]
-	return []byte("Id=" + name + "\nNames=" + name + "\nLoadState=loaded\nActiveState=active\nSubState=running\nType=simple\nUnitFileState=enabled\n"), nil, nil
+	return []byte("Id=" + name + "\nNames=" + name + "\nLoadState=loaded\nActiveState=active\nSubState=running\nType=simple\nUnitFileState=enabled\nStartLimitIntervalUSec=10s\n"), nil, nil
 }
 
 // Run stands in for every command, as hostchange.Executor.

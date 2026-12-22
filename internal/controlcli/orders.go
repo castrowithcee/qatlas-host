@@ -139,8 +139,8 @@ func writeKeyHint(w io.Writer, host, key string) {
 	if key == "" {
 		return
 	}
-	_, _ = fmt.Fprintf(w, "To permit it, an administrator on %s runs 'sudo qhost control permission add <id> Services --key %s', where <id> is this station in 'qhost control list' there.\n",
-		clitext.Plain(host), clitext.Plain(key))
+	_, _ = fmt.Fprintf(w, "To permit it, an administrator on %s runs 'sudo qhost control permission add <id> %s --key %s', where <id> is this station in 'qhost control list' there.\n",
+		clitext.Plain(host), control.StationGroupServices, clitext.Plain(key))
 }
 
 func writePermissions(w io.Writer, host string, res control.StationPermissionsResult) {

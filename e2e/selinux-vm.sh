@@ -376,7 +376,7 @@ check_station_login() {
 }
 
 # check_station_runner couples the host service of the VM with the VM itself as a control station of the role propose,
-# permits it the group Services and requires that its order restarts a harmless service, which runs the station runner
+# permits it the group services and requires that its order restarts a harmless service, which runs the station runner
 # and its unit under SELinux. The station, the area control and the service are removed again.
 check_station_runner() {
 	id=selinux-vm-order unit=e2e-restart.service
@@ -394,7 +394,7 @@ check_station_runner() {
 	[ -n "$name" ] || fail 'the VM lists no coupled host'
 	key=$(vm "qhost --output json control allowed --host '$name'" | sed -n 's/.*"station_key": *"\([^"]*\)".*/\1/p')
 	[ -n "$key" ] || fail 'the VM shows no key of its station'
-	out=$(vm "qhost control permission add $id Services --key '$key' --confirm 2>&1") || fail "permission add failed: $out"
+	out=$(vm "qhost control permission add $id services --key '$key' --confirm 2>&1") || fail "permission add failed: $out"
 	out=$(vm "qhost --output json control propose restart-service $unit --host '$name' --confirm 2>&1") ||
 		fail "the order did not restart $unit: $out
 $(vm "journalctl --no-pager -n 30 -u 'qhost-station-runner@*'" 2>&1)"

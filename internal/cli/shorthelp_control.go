@@ -67,7 +67,7 @@ Administrators, users, SSH keys and settings, the firewall, the VPN, secrets, co
 
 Examples:
   qhost control permission list
-  sudo qhost control permission add desk services --expires 2030-12-31 --confirm
+  sudo qhost control permission add desk services --key SHA256:... --expires 2030-12-31 --confirm
   sudo qhost control permission remove desk services --confirm`,
 
 	"control permission list": `list shows each permission with the station, the group, its actions, the last day and the state. Only valid allows anything; expired is past its last day, key-changed means the station holds another key now, not-coupled that no station of the role propose has the id.
@@ -80,14 +80,15 @@ Example:
 
 	"control permission add": `add runs the action control.permission-add of host apply as root: the station may run the actions of the group without an approval from its next order on.
 
-- The station must have the role propose. The sentence names the fingerprint of its key; compare it with the station before you confirm.
+- The station must have the role propose.
+- --key is the fingerprint of its key and is required. Take it from the control station (station_key of qhost control allowed there), not from qhost control list on this host. If this host holds another key, nothing changes.
 - --expires is the last day as YYYY-MM-DD (UTC); without it the permission holds until it is removed. Adding it again replaces the last day and the key.
 - Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
 - sudo qhost host undo <journal-id> takes it back while the permissions are unchanged since.
 - An agent cannot run it.
 
 Example:
-  sudo qhost control permission add desk services --confirm`,
+  sudo qhost control permission add desk services --key SHA256:... --confirm`,
 
 	"control permission remove": `remove runs the action control.permission-remove of host apply as root: the next order of the station needs an approval again. An action that runs already ends as usual.
 

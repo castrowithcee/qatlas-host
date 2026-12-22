@@ -50,6 +50,7 @@ var (
 	errUsed    = errors.New("the order was used before")
 	errRemoved = errors.New("the order ends before one whose record was removed; the clock of this host may have been set back")
 	errFull    = errors.New("too many orders are kept that have not ended yet")
+	errRecent  = errors.New("another order did the same a short while ago")
 	// errUnknown: there is no such record for the station that asks.
 	errUnknown = errors.New("no such order")
 )
@@ -74,6 +75,14 @@ type Record struct {
 	// Logged and Reported say that the host service has the outcome in its action log and told the channels.
 	Logged   bool `json:"logged,omitempty"`
 	Reported bool `json:"reported,omitempty"`
+}
+
+// last is the latest known time at which the run did something.
+func (rec Record) last() time.Time {
+	if rec.Ended.After(rec.Started) {
+		return rec.Ended
+	}
+	return rec.Started
 }
 
 type mark struct {
@@ -122,8 +131,9 @@ func (c *claim) release() { _ = c.lock.Close() }
 
 // Claim makes o the order of this run alone: when it returns without an error, the record is on disk, and every other
 // claim of the number fails from then on. An order that ends before the end of a removed record is refused, so no clock
-// that is set back makes a removed number new again.
-func (r Records) Claim(o stationorder.Order, args []string) (*claim, error) {
+// that is set back makes a removed number new again. Within gap after an order of any station did the same, the order is
+// refused and its number stays unused; the lock of the folder holds that check and the claim together.
+func (r Records) Claim(o stationorder.Order, args []string, gap time.Duration) (*claim, error) {
 	dir, done, err := r.open()
 	if err != nil {
 		return nil, err
@@ -142,7 +152,16 @@ func (r Records) Claim(o stationorder.Order, args []string) (*claim, error) {
 	if o.Expires <= until {
 		return nil, errRemoved
 	}
-	if err := r.makeRoom(dir, o.Station, until); err != nil {
+	recs, unreadable, err := readAll(dir)
+	if err != nil {
+		return nil, err
+	}
+	if slices.ContainsFunc(recs, func(rec Record) bool {
+		return rec.Action == o.Action && slices.Equal(rec.Args, args) && r.Now().Sub(rec.last()) < gap
+	}) {
+		return nil, errRecent
+	}
+	if err := r.makeRoom(dir, recs, unreadable, o.Station, until); err != nil {
 		return nil, err
 	}
 	rec := Record{Schema: recordSchema, Number: o.Number, Station: o.Station, Action: o.Action, Args: args, Expires: o.Expires,
@@ -275,13 +294,9 @@ func (r Records) Note(numbers []string, reported bool) error {
 	return nil
 }
 
-// makeRoom removes the records nobody needs any longer, see surplus. It stores the end of the latest removed order before
-// it removes one.
-func (r Records) makeRoom(dir *nofollow.Dir, station string, until int64) error {
-	recs, unreadable, err := readAll(dir)
-	if err != nil {
-		return err
-	}
+// makeRoom removes those of recs that nobody needs any longer, see surplus. It stores the end of the latest removed order
+// before it removes one.
+func (r Records) makeRoom(dir *nofollow.Dir, recs []Record, unreadable int, station string, until int64) error {
 	gone, full := surplus(recs, unreadable, station, r.Now())
 	if full {
 		return errFull
@@ -304,8 +319,8 @@ func (r Records) makeRoom(dir *nofollow.Dir, station string, until int64) error 
 }
 
 // surplus returns the records to remove for one more of station: those older than keepFor, and the oldest that are told
-// where the station or all together have too many. An order that has not expired or still runs is never one of them. full
-// says that there is no room even so.
+// where the station or all together have too many. An order that has not expired, still runs or ended within maxGap is
+// never one of them. full says that there is no room even so.
 func surplus(recs []Record, unreadable int, station string, now time.Time) (gone []Record, full bool) {
 	own, all := 0, len(recs)+unreadable
 	for _, rec := range recs {
@@ -315,7 +330,7 @@ func surplus(recs []Record, unreadable int, station string, now time.Time) (gone
 	}
 	for _, rec := range recs {
 		mine := rec.Station == station
-		if rec.State == stateRunning || rec.Expires >= now.Unix() {
+		if rec.State == stateRunning || rec.Expires >= now.Unix() || now.Sub(rec.last()) <= maxGap {
 			continue
 		}
 		if now.Sub(rec.Started) <= keepFor && !(rec.Reported && (all >= maxRecords || mine && own >= maxPerStation)) {

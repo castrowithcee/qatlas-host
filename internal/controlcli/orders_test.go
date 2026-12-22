@@ -17,7 +17,7 @@ import (
 const inventedKey = "SHA256:invented-station-key"
 
 func permitted() control.StationPermissionsResult {
-	return control.StationPermissionsResult{Groups: []control.StationPermission{{Group: "Services", Actions: []string{restartAction}}}}
+	return control.StationPermissionsResult{Groups: []control.StationPermission{{Group: control.StationGroupServices, Actions: []string{restartAction}}}}
 }
 
 func restartFake(own bool, permissions control.StationPermissionsResult, state string) fakeBackend {
@@ -62,7 +62,7 @@ func TestRestartRunsDirectlyOnlyWhenPermittedAndConfirmed(t *testing.T) {
 	quicken(t)
 	b := restartFake(false, permitted(), control.StationOrderRunning)
 	code, out, stderr := restart(t, b, "--confirm", "--output", "json")
-	if code != 0 || !strings.Contains(stderr, "Services") || !strings.Contains(stderr, "runs directly") ||
+	if code != 0 || !strings.Contains(stderr, "the group "+control.StationGroupServices) || !strings.Contains(stderr, "runs directly") ||
 		!strings.Contains(out, `"run":"direct"`) && !strings.Contains(out, `"run": "direct"`) || !strings.Contains(out, control.StationOrderDone) {
 		t.Fatalf("direct: %d\n%s\n%s", code, out, stderr)
 	}
@@ -98,7 +98,7 @@ func TestRestartAnnouncedAsProposalNeverRunsDirectly(t *testing.T) {
 			sent(b, control.ControlOrderCommand) != 0 || sent(b, control.ControlProposeCommand) != 1 {
 			t.Errorf("%s: %d\n%s\n%s\n%v", name, code, out, stderr, *b.asked)
 		}
-		if lacking := name != "asked for"; !strings.Contains(out, inventedKey) || strings.Contains(stderr, "--key "+inventedKey) != lacking {
+		if lacking := name != "asked for"; !strings.Contains(out, inventedKey) || strings.Contains(stderr, "permission add <id> "+control.StationGroupServices+" --key "+inventedKey) != lacking {
 			t.Errorf("%s: the key of the station: %s\n%s", name, out, stderr)
 		}
 	}
@@ -200,7 +200,7 @@ func TestOwnStationRunsDirectlyWithoutSudo(t *testing.T) {
 		t.Fatalf("%d\n%s\n%s", code, out, stderr)
 	}
 	code, out, _ = runControl(t, b, terminalOf(), "allowed", "--host", coupledName, "--output", "json")
-	if code != 0 || !strings.Contains(out, "Services") {
+	if code != 0 || !strings.Contains(out, control.StationGroupServices) {
 		t.Fatalf("allowed: %d %s", code, out)
 	}
 	code, out, _ = runControl(t, b, terminalOf(), "order", "0123456789abcdef0123456789abcdef", "--host", coupledName, "--output", "json")

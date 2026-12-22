@@ -266,7 +266,7 @@ var coupledRefusals = map[string]refusal{
 	control.CodeOrderInvalid:       {code: output.CodeRuntime, next: "Nothing ran. Check both versions of qhost and the key of this station ('qhost control rekey')."},
 	control.CodeOrderExpired:       {code: output.CodeRuntime, next: "Nothing ran. Check the clocks of both hosts, then run the command again."},
 	control.CodeOrderRefused:       {code: output.CodeInvalidRequest, next: "Nothing ran. A protection rule of that host refuses the action."},
-	control.CodeOrderBusy:          {code: output.CodeRuntime, next: "Nothing ran. Run the command again in a moment."},
+	control.CodeOrderBusy:          {code: output.CodeRuntime, next: "Nothing ran. Run the command again in a few minutes, or send a proposal with --as-proposal."},
 	control.CodeOrderUnavailable:   {code: output.CodeRuntime, next: "Nothing ran. Check that host with 'qhost doctor', or send a proposal with --as-proposal."},
 	control.CodeOrderUnknown:       {code: output.CodeNotFound, next: "Check the number. An order that was just sent may still arrive: ask again in a moment."},
 	control.CodeInvalid:            {code: output.CodeInvalidRequest, usage: true, next: "Fix the argument and run the command again."},
