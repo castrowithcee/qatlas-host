@@ -325,3 +325,33 @@ func TestGoldenInbox(t *testing.T) {
 		}
 	}
 }
+
+// The lists of the services arrive one after the other: the cursor nobody moved ends on the first row in any order.
+func TestInboxStartsOnTheFirstRow(t *testing.T) {
+	for _, hostFirst := range []bool{true, false} {
+		m := inboxModel(t, newInboxBackend(), demoHostProposals(t))
+		host, deploy := m.sys.prop.items, m.snap.proposals.Proposals
+		m.inbox.top, m.inbox.settled = "", false
+		m.sys.prop.items, m.sys.prop.read, m.prop.list, m.prop.loaded = nil, false, nil, false
+		m.fillInbox()
+		fills := []func(){
+			func() { m.sys.prop.items, m.sys.prop.read = host, true; m.fillInbox() },
+			func() { m.snap.proposals.Proposals = deploy; m.fillProposals() },
+		}
+		if !hostFirst {
+			slices.Reverse(fills)
+		}
+		for _, fill := range fills {
+			fill()
+		}
+		if got, _ := m.inbox.list.Selected(); got != m.inbox.list.Shown()[0] {
+			t.Fatalf("host first %v: the cursor is on %s, the first row is %s", hostFirst, got, m.inbox.list.Shown()[0])
+		}
+		m.inbox.list.Select(m.inbox.list.Shown()[1])
+		want, _ := m.inbox.list.Selected()
+		m.fillInbox()
+		if got, _ := m.inbox.list.Selected(); got != want {
+			t.Fatalf("a later read moved the cursor from %s to %s", want, got)
+		}
+	}
+}
