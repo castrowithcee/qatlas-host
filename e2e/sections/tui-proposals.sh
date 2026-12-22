@@ -204,6 +204,11 @@ scenario_tui_proposals() {
 	log "scenario: proposal $id1 was approved in the interface and applied; proposal $id2 was refused after its folder changed"
 }
 
+# prop_two_windows_open tells whether the list shows two open proposals of the maintenance window.
+prop_two_windows_open() {
+	[ "$(tui_screen | grep -cE 'maintenance window .* open( |$)')" = 2 ]
+}
+
 # scenario_tui_proposal_kinds proves approving the proposals of the kinds stack-settings, window and notify-channel
 # in the interface. An administrator without sudo proposes a changed update ceiling for demo-stack, a new window and
 # a webhook channel; a person approves each under sudo, one proposal at a time. The channel carries no secret: the
@@ -348,8 +353,11 @@ scenario_tui_proposal_kinds() {
 	[ -n "$id2" ] || fail 'the second proposal to reject has no id'
 	tui_area overview/proposals
 	tui_send R
-	tui_wait 'Proposals (2)' 15
+	tui_wait 'two open proposals of a window in the list' 15 prop_two_windows_open
+	tui_cursor_shown
+	tui_send Home
 	tui_send Space
+	tui_wait '1 selected' 10
 	tui_send Down
 	tui_send Space
 	tui_wait '2 selected' 10
