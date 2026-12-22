@@ -25,22 +25,32 @@ type placement struct {
 	// template names the file that a file at this path of the server was made from, empty without one. A file that is
 	// still as its template was never changed here, so the old one replaces it.
 	template func(p string) string
+	// may says that a file or link here at this path of the server may be replaced, after save has kept it; nil
+	// replaces nothing beyond template.
+	may  func(p string) bool
+	save func(p string) error
+	// paths are the places of this server that were added.
+	paths []string
 }
 
 // place adds the copy of the path p of the snapshot at its place below restoreRoot.
 func (c *ownedCopy) place(ctx context.Context, p string, template func(string) string) (placement, error) {
 	out := placement{template: template}
+	return out, c.placeInto(ctx, p, &out)
+}
+
+// placeInto is place with the rules of what it may replace.
+func (c *ownedCopy) placeInto(ctx context.Context, p string, out *placement) error {
 	if _, err := os.Lstat(c.Dir); err != nil {
-		return out, nil // all of it was left out
+		return nil // all of it was left out
 	}
 	dest := path.Join(restoreRoot, p)
 	dir, name, err := openParentDir(dest)
 	if err != nil {
-		return out, err
+		return err
 	}
 	defer unix.Close(dir)
-	err = out.add(ctx, c.Dir, dir, name, dest)
-	return out, err
+	return out.add(ctx, c.Dir, dir, name, dest)
 }
 
 // add puts src at name in the open folder dir; dest is its path, for the labels and the messages.
@@ -68,6 +78,8 @@ func (p *placement) add(ctx context.Context, src string, dir int, name, dest str
 	case same:
 		return nil
 	case p.untouched(want.Mode&unix.S_IFMT, dir, name, have.Mode&unix.S_IFMT, dest):
+		return p.replace(ctx, src, dir, name, dest)
+	case p.allowed(want.Mode&unix.S_IFMT, have.Mode&unix.S_IFMT, dest):
 		return p.replace(ctx, src, dir, name, dest)
 	}
 	p.conflicts = append(p.conflicts, p.serverPath(dest))
@@ -110,11 +122,22 @@ func (p *placement) untouched(kind uint32, dir int, name string, here uint32, de
 	return err == nil && same
 }
 
+// allowed reports a file or link here that may takes the place of.
+func (p *placement) allowed(kind, here uint32, dest string) bool {
+	single := func(k uint32) bool { return k == unix.S_IFREG || k == unix.S_IFLNK }
+	return p.may != nil && single(kind) && single(here) && p.may(p.serverPath(dest))
+}
+
 // replace puts src over the file at name in one step, which replaces a link there and never follows it.
 func (p *placement) replace(ctx context.Context, src string, dir int, name, dest string) error {
 	label, err := restoreLabels.PlaceLabel(dest)
 	if err != nil {
 		return err
+	}
+	if p.save != nil {
+		if err := p.save(p.serverPath(dest)); err != nil {
+			return fmt.Errorf("keep %s before it is replaced: %w", dest, err)
+		}
 	}
 	err = unix.Renameat(unix.AT_FDCWD, src, dir, name)
 	if errors.Is(err, unix.EXDEV) {
@@ -159,6 +182,7 @@ func (p *placement) move(ctx context.Context, src string, dir int, name, dest st
 		return fmt.Errorf("add %s: %w", dest, err)
 	}
 	p.added++
+	p.paths = append(p.paths, p.serverPath(dest))
 	return restoreLabels.SettleTree(ctx, dest, label)
 }
 

@@ -72,6 +72,7 @@ var notFunctions = map[string]string{
 	"backup restore-packages": "installs packages and their sources from a snapshot as root; only a person decides it, the action backup.restore-packages is not proposable",
 	"backup restore-recipes":  "installs software and writes the settings of Docker from a snapshot as root; only a person decides it, the action backup.restore-recipes is not proposable",
 	"backup restore-accounts": "creates accounts, administrators included, from a snapshot as root; only a person decides it, the action backup.restore-accounts is not proposable",
+	"backup restore-services": "writes units, jobs and admin rules of a snapshot as root and starts them; only a person decides it, the action backup.restore-services is not proposable",
 	"backup restore-data":     "writes the files of a snapshot into the folders of the host as root; only a person decides it, the action backup.restore-data is not proposable",
 	"backup restore-stack":    "replaces the data of a stack with a snapshot as root; only a person decides it, the action backup.restore-stack is not proposable",
 	"backup adopt":            "a person takes over a backup by typing the key of its repository; an agent never sees the key",

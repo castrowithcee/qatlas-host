@@ -11,11 +11,12 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/backuptarget"
 )
 
-// snapshotEntry is one entry of a snapshot: Path is absolute, File says that it is a regular file of Size bytes.
+// snapshotEntry is one entry of a snapshot: Path is absolute, File says that it is a regular file of Size bytes, Dir
+// that it is a folder.
 type snapshotEntry struct {
-	Path string
-	File bool
-	Size int64
+	Path      string
+	File, Dir bool
+	Size      int64
 }
 
 const (
@@ -75,7 +76,8 @@ func walkSnapshot(ctx context.Context, name string, t backuptarget.Target, snaps
 		if json.Unmarshal(line, &e) != nil || e.Path == "" || e.Type == "" {
 			return nil
 		}
-		visit(snapshotEntry{Path: "/" + strings.TrimPrefix(e.Path, "/"), File: e.Type == "file" || e.Type == "-", Size: max(e.Size, 0)})
+		visit(snapshotEntry{Path: "/" + strings.TrimPrefix(e.Path, "/"), File: e.Type == "file" || e.Type == "-",
+			Dir: e.Type == "dir" || e.Type == "d", Size: max(e.Size, 0)})
 		return nil
 	})
 	return because("list the files of the snapshot "+snapshot+" of the backup target "+name, err)

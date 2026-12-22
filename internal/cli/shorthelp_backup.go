@@ -230,6 +230,15 @@ Restore the accounts first, so every file gets the right owner. Only what is mis
 
 Example:
   sudo qhost backup restore-data offsite 1a2b3c4d --add /root/.ssh --confirm`,
+	"backup restore-services": `restore-services brings the jobs, own systemd units, kernel values, time zone, host lines and crontabs of the old server back from a snapshot.
+Restore accounts and data first, so units find their programs and crontabs their owners.
+
+- Without --confirm it lists every entry and what stays out, and changes nothing (exit code 2); --skip and --add change the choice.
+- Left out by default: sudo rules (admin rights), WireGuard (the old server must be off), the host name, settings of packaged services such as /etc/nginx, and the crontabs of root and of the administrator of the first setup.
+- A file that differs here stays and is named, unless its package still has it unchanged. Firewall and SSH are not part of it. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-services offsite 1a2b3c4d --add /etc/nginx --confirm`,
 	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
 
 - Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.

@@ -87,7 +87,7 @@ var templates = []template{
 	{"cron", "Cron jobs and timers of accounts", ActionTake, kindPlain, "account by account", false},
 	{"sysctl", "Kernel values and limits", ActionTake, kindPlain, "sysctl.d and limits.d", false},
 	{"timezone", "Time zone and language", ActionTake, kindPlain, "so scheduled jobs keep their clock times", false},
-	{"sudo", "sudo rules", ActionMerge, kindPlain, "file by file, checked with visudo, only for accounts that exist", false},
+	{"sudo", "sudo rules", ActionMerge, kindPlain, "file by file, checked with visudo, only for accounts that exist", true},
 	{"hosts", "Own lines of /etc/hosts", ActionMerge, kindPlain, "own lines only", false},
 	{"hostname", "Host name", ActionSkip, kindPlain, "the name of this server stays unless you want the old one", true},
 	{"qhost-state", "State of qhost", ActionTake, kindPlain, "restored with the service stopped and the owner set to the account of this server", false},
