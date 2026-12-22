@@ -30,9 +30,15 @@ type coupledFixture struct {
 // startCoupled starts the station with a pairing of role to a host that answers with answer.
 func startCoupled(t *testing.T, areaOn bool, role string, answer func(line string) []byte, mutate func(*pairings.Pairing)) coupledFixture {
 	t.Helper()
+	return startCoupledAs(t, 4100, areaOn, role, answer, mutate)
+}
+
+// startCoupledAs is startCoupled with the account of uid as the peer.
+func startCoupledAs(t *testing.T, uid uint32, areaOn bool, role string, answer func(line string) []byte, mutate func(*pairings.Pairing)) coupledFixture {
+	t.Helper()
 	var f coupledFixture
 	area := areaFile(t, areaOn)
-	f.env = startCfg(t, func(net.Conn) (uint32, error) { return 4100, nil }, func(stateDir string, c *Config) {
+	f.env = startCfg(t, func(net.Conn) (uint32, error) { return uid, nil }, func(stateDir string, c *Config) {
 		if err := os.MkdirAll(stateDir, 0o700); err != nil {
 			t.Fatal(err)
 		}

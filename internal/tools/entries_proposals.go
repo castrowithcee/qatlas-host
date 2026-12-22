@@ -11,5 +11,13 @@ func init() {
 		hostCmd("control.proposals", ClassRead, "List the proposals this host sent as a control station to a coupled host, for the host and for its stacks, newest first, with their state. Asks that host over SSH each time.",
 			object([]string{"host"}, props{"host": str()}), "control proposals"),
 		hostCmd("control.withdraw", ClassPropose, "Withdraw an open proposal this host sent as a control station to a coupled host. An id of a proposal for a stack (p-) needs the engine control.proposals names.",
-			object([]string{"host", "id"}, props{"host": str(), "id": str(), "engine": str()}), "control withdraw"))
+			object([]string{"host", "id"}, props{"host": str(), "id": str(), "engine": str()}), "control withdraw"),
+		hostCmd("control.permissions", ClassRead, "Show which groups of actions a coupled host lets this host, as a control station, run without an approval. Asks that host over SSH each time.",
+			object([]string{"host"}, props{"host": str()}), "control allowed"),
+		hostCmd("control.station-key", ClassRead, "Show the fingerprint of the key of this host that a coupled host holds, which an administrator there names to permit something. Asks no one.",
+			object([]string{"host"}, props{"host": str()}), "control allowed"),
+		hostCmd("control.order", ClassChange, "Run the restart of a service on a coupled host without an approval, where that host permits it. Signed with the key of this station and sent once; number is 32 random hexadecimal digits.",
+			object([]string{"host", "restart_service", "number"}, props{"host": str(), "restart_service": str(), "number": str()}), "control propose restart-service"),
+		hostCmd("control.order-status", ClassRead, "Show how an order of this host stands on a coupled host: running, done, failed or unclear.",
+			object([]string{"host", "number"}, props{"host": str(), "number": str()}), "control order"))
 }

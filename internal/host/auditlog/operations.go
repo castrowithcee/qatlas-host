@@ -37,6 +37,11 @@ const (
 	OperationControlPropose   = "control.propose"
 	OperationControlWithdraw  = "control.withdraw"
 	OperationControlProposals = "control.proposals"
+	// OperationControlPermissions, OperationControlOrder and OperationControlOrderStatus are what this host, as a
+	// control station, asks and orders a coupled host to run without an approval.
+	OperationControlPermissions = "control.permissions"
+	OperationControlOrder       = "control.order"
+	OperationControlOrderStatus = "control.order-status"
 	// The steps of a handover of a stack this host, as a control station, leads between two coupled hosts. The entry names
 	// the id of the station on the source, on the target when the source is not coupled, never the stack, a host, the key
 	// or the receipt.
@@ -137,6 +142,7 @@ var knownOperations = map[string]bool{
 	OperationControlRedeem: true, OperationControlRekey: true, OperationControlGroup: true, OperationControlRoute: true, OperationControlBackupKeys: true,
 	OperationProfileSourceRead: true, OperationProfileSourceChange: true, OperationProfileSourceFetch: true,
 	OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
+	OperationControlPermissions: true, OperationControlOrder: true, OperationControlOrderStatus: true,
 	OperationControlHandoverStart: true, OperationControlHandoverContinue: true, OperationControlHandoverShow: true, OperationControlHandoverCancel: true,
 }
 
@@ -144,6 +150,7 @@ var knownOperations = map[string]bool{
 // they are no access of a station of that id here.
 var stationSide = map[string]bool{
 	OperationControlRedeem: true, OperationControlPropose: true, OperationControlWithdraw: true, OperationControlProposals: true,
+	OperationControlPermissions: true, OperationControlOrder: true, OperationControlOrderStatus: true,
 	OperationControlHandoverStart: true, OperationControlHandoverContinue: true, OperationControlHandoverShow: true, OperationControlHandoverCancel: true,
 }
 

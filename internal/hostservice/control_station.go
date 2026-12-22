@@ -137,6 +137,42 @@ func (s *server) controlProposals(c *call) (any, error) {
 	return s.station.Proposals(a, c.atStation)
 }
 
+// controlPermissions asks a coupled host what it permits this host.
+func (s *server) controlPermissions(c *call) (any, error) {
+	var a control.ControlPermissionsArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.Permissions(a, c.atStation)
+}
+
+// controlStationKey names the key of this host that a coupled host holds.
+func (s *server) controlStationKey(c *call) (any, error) {
+	var a control.ControlPermissionsArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.StationKey(a, c.atStation)
+}
+
+// controlOrder signs an order for a coupled host and sends it once.
+func (s *server) controlOrder(c *call) (any, error) {
+	var a control.ControlOrderArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.Order(a, c.atStation)
+}
+
+// controlOrderStatus asks a coupled host how an order of this host stands.
+func (s *server) controlOrderStatus(c *call) (any, error) {
+	var a control.ControlOrderStatusArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.OrderStatus(a, c.atStation)
+}
+
 // atStation names the id of this host on a coupled host in the entry of the action log.
 func (c *call) atStation(id string) { c.station = id }
 
