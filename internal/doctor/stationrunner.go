@@ -56,9 +56,26 @@ func (e Env) stationCouplings(context.Context) ([]kit.Finding, error) {
 			Cause: "no grant of a control station counts and none can be invited: " + e.strip(err),
 			NextStep: "Set the file aside with 'sudo qhost doctor --fix', which keeps it, then grant again with 'qhost grant add'. If the " +
 				"folder is the cause, give it to root and take the right to write from everybody else.",
-			Repair: e.asideRepair(stationperms.CouplingsPath, "")}}, nil
+			Repair: e.couplingsRepair(owner)}}, nil
 	}
 	return nil, nil
+}
+
+// couplingsRepair sets the file aside and starts a new one: without any, a grant that has no mark would count again.
+func (e Env) couplingsRepair(owner uint32) *kit.Repair {
+	rep := e.asideRepair(stationperms.CouplingsPath, "")
+	if rep == nil {
+		return nil
+	}
+	aside := rep.Run
+	rep.Summary = "Move the file " + stationperms.CouplingsPath + " aside, which keeps it, and start a new one, so that every grant of a control station ends"
+	rep.Run = func(ctx context.Context) error {
+		if err := aside(ctx); err != nil {
+			return err
+		}
+		return stationperms.RestartCouplings(filepath.Join(e.Root, stationperms.CouplingsPath), owner)
+	}
+	return rep
 }
 
 func (e Env) stationPermissions(context.Context) ([]kit.Finding, error) {

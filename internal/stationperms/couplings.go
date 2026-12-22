@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
+	"github.com/castrowithcee/qatlas-host/internal/nofollow"
 )
 
 const (
@@ -28,9 +29,11 @@ var ErrCouplings = errors.New("the file of the couplings of the control stations
 
 // couplings holds a random mark for each id of a control station. Every invitation and every removal gives the id a new one,
 // also when the station comes back with the same key or by an undo, so what was given to it before is not given again. An
-// id without one was coupled by an earlier release and not removed since.
+// id without one was coupled by an earlier release and not removed since. Base is the mark of every id without one after a
+// damaged file was set aside, when nobody knows any more which ids had one.
 type couplings struct {
 	Schema    int               `json:"schema"`
+	Base      string            `json:"base,omitempty"`
 	Couplings map[string]string `json:"couplings"`
 }
 
@@ -38,28 +41,42 @@ type couplings struct {
 // folder included; empty when the id has none or the file is missing. Read it after the key file, never before.
 func Coupling(path string, owner uint32, station string) (string, error) {
 	c, err := readCouplings(path, owner)
-	return c.Couplings[station], err
+	if mark, ok := c.Couplings[station]; ok {
+		return mark, err
+	}
+	return c.Base, err
 }
 
-// RenewCoupling gives the id a new mark. A host without the folder has no deploy service and gets no file. A file that
-// cannot be used is kept, and the error is ErrCouplings or that of its format number.
+// RenewCoupling gives the id a new mark. It makes the folder when it is missing, as on a host with rootless instances only. A
+// file that cannot be used is kept, and the error is ErrCouplings or that of its format number.
 func RenewCoupling(path string, owner uint32, station string) error {
 	c, err := readCouplings(path, owner)
 	if err != nil {
 		return err
 	}
-	dir, err := OpenFolder(filepath.Dir(path), owner)
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil
+	if c.Couplings == nil {
+		c.Couplings = map[string]string{}
 	}
+	c.Couplings[station] = rand.Text()
+	return writeCouplings(path, owner, c)
+}
+
+// RestartCouplings writes a new file in place of a missing one, which gives every id a new mark and so ends every grant of a
+// control station.
+func RestartCouplings(path string, owner uint32) error {
+	return writeCouplings(path, owner, couplings{Base: rand.Text(), Couplings: map[string]string{}})
+}
+
+func writeCouplings(path string, owner uint32, c couplings) error {
+	if err := makeFolder(filepath.Dir(path)); err != nil {
+		return err
+	}
+	dir, err := OpenFolder(filepath.Dir(path), owner)
 	if err != nil {
 		return err
 	}
 	defer func() { _ = dir.Close() }()
-	if c.Couplings == nil {
-		c.Couplings = map[string]string{}
-	}
-	c.Schema, c.Couplings[station] = couplingSchema, rand.Text()
+	c.Schema = couplingSchema
 	data, err := json.MarshalIndent(c, "", "  ")
 	if err != nil {
 		return err
@@ -69,6 +86,29 @@ func RenewCoupling(path string, owner uint32, station string) error {
 		return fmt.Errorf("the new coupling is not written: %w", err)
 	}
 	return replace(dir, filepath.Base(path), data)
+}
+
+// makeFolder makes the folder at path, which every deploy service may read, unless there is one.
+func makeFolder(path string) error {
+	parent, err := nofollow.Open(filepath.Dir(path), "")
+	if err != nil {
+		return err
+	}
+	defer func() { _ = parent.Close() }()
+	if _, err := parent.Lstat(filepath.Base(path)); !errors.Is(err, fs.ErrNotExist) {
+		return err
+	}
+	dir, err := parent.MkdirSub(filepath.Base(path), 0o755)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = dir.Close() }()
+	f, err := dir.File()
+	if err != nil {
+		return err
+	}
+	defer func() { _ = f.Close() }()
+	return f.Chmod(0o755) // whatever the umask took away
 }
 
 func readCouplings(path string, owner uint32) (couplings, error) {

@@ -2,9 +2,9 @@ package stationperms
 
 import (
 	"errors"
-	"io/fs"
 	"os"
 	"path/filepath"
+	"syscall"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum/formatnumtest"
@@ -51,11 +51,39 @@ func TestRenewingACouplingChangesTheMarkOfThatStationOnly(t *testing.T) {
 	if info, err := os.Stat(path); err != nil || info.Mode().Perm() != 0o644 {
 		t.Errorf("%v, %v: the instances of users must read it", info, err)
 	}
-	if err := RenewCoupling(filepath.Join(filepath.Dir(path), "missing", "f.json"), owner, "desk"); err != nil {
-		t.Errorf("a host without a deploy service: %v", err)
+}
+
+// A host with rootless instances only has no folder of the deploy services, and a grant without a mark must end there too.
+func TestRenewingACouplingMakesTheMissingFolder(t *testing.T) {
+	path, owner := couplingsAt(t)
+	path = filepath.Join(filepath.Dir(path), "missing", "f.json")
+	defer syscall.Umask(syscall.Umask(0o077))
+	if err := RenewCoupling(path, owner, "desk"); err != nil {
+		t.Fatal(err)
 	}
-	if _, err := os.Stat(filepath.Join(filepath.Dir(path), "missing")); !errors.Is(err, fs.ErrNotExist) {
-		t.Errorf("the folder was made: %v", err)
+	if mark, err := Coupling(path, owner, "desk"); err != nil || mark == "" {
+		t.Errorf("mark %q, %v", mark, err)
+	}
+	if info, err := os.Stat(filepath.Dir(path)); err != nil || info.Mode().Perm() != 0o755 {
+		t.Errorf("%v, %v: the instances of users must read it", info, err)
+	}
+}
+
+func TestRestartedCouplingsEndWhatHadNoMark(t *testing.T) {
+	path, owner := couplingsAt(t)
+	if err := RestartCouplings(path, owner); err != nil {
+		t.Fatal(err)
+	}
+	base, err := Coupling(path, owner, "desk")
+	if err != nil || base == "" {
+		t.Fatalf("mark %q, %v", base, err)
+	}
+	if err := RenewCoupling(path, owner, "desk"); err != nil {
+		t.Fatal(err)
+	}
+	desk, _ := Coupling(path, owner, "desk")
+	if lab, _ := Coupling(path, owner, "lab"); desk == base || desk == "" || lab != base {
+		t.Errorf("desk %q, lab %q, base %q", desk, lab, base)
 	}
 }
 
