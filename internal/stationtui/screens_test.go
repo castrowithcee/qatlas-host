@@ -72,7 +72,7 @@ func screens(t *testing.T) []tuitest.Screen {
 	window := func(id, dir string, unlock bool, keys ...string) tuitest.Screen {
 		return tuitest.Screen{ID: "title:title." + id, Open: at("title."+id, dir, unlock, keys...), Window: true}
 	}
-	return []tuitest.Screen{
+	return append([]tuitest.Screen{
 		page("start", absent, false), page("start/locked", existing, false, "esc"),
 		page("control", existing, true), page("control/host", existing, true, "enter"), page("control/group", existing, true, "home"),
 		{ID: "platform", Open: at("", absent, false, "up", "right", "down"), Settings: true},
@@ -88,7 +88,7 @@ func screens(t *testing.T) []tuitest.Screen {
 		window("ctlrecipeset", existing, true, "enter", "p", "right", "down", "right", "f2"), window("ctlwithdraw", existing, true, "enter", "x"),
 		window("ctlstrestart", existing, true, "enter", "ctrl+r"), window("ctlstupdate", existing, true, "enter", "u"),
 		window("ctlstdeploy", existing, true, "enter", "a"),
-	}
+	}, permitted("ctlstrunrestart", "ctrl+r"), permitted("ctlstrunupdate", "u"), permitted("ctlstcontainer", "t"), permitted("ctlstcheck", "G"))
 }
 
 func TestScreens(t *testing.T) {

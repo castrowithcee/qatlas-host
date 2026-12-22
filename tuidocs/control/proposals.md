@@ -2,7 +2,7 @@
 title: Proposals
 order: 20
 keywords: [proposal, propose, updates, recipe, restart service, stack, restart stack, update stack, deploy stack, withdraw, role propose, reason, control station]
-screens: ["title:title.ctlupdates", "title:title.ctldirectupdates", "title:title.ctlrecipe", "title:title.ctlrecipeset", "title:title.ctlservice", "title:title.ctldirectservice", "title:title.ctlwithdraw", "title:title.ctlstrestart", "title:title.ctlstupdate", "title:title.ctlstdeploy"]
+screens: ["title:title.ctlupdates", "title:title.ctldirectupdates", "title:title.ctlrecipe", "title:title.ctlrecipeset", "title:title.ctlservice", "title:title.ctldirectservice", "title:title.ctlwithdraw", "title:title.ctlstrestart", "title:title.ctlstupdate", "title:title.ctlstrunrestart", "title:title.ctlstrunupdate", "title:title.ctlstcontainer", "title:title.ctlstcheck", "title:title.ctlstdeploy"]
 ---
 # Proposals
 
@@ -13,7 +13,7 @@ A proposal changes nothing by itself. An administrator on that host reads it, wi
 The keys appear only when the host gave this station the role propose:
 
 - {ctlupdates} installs all available updates or only refreshes the package list: directly where the host permits it, else as a proposal. Security updates alone are offered only where the host permits them, because they have no proposal. The host is never restarted.
-- {stackrestart} proposes to restart all containers of a stack, {stackupdate} to update a stack to the versions its update rule allows, and {deploy} to roll a stack out from its repository. The form lists the stacks the host reported, with their engine when it is not the system one. Update offers only stacks for which the host reports an update, and is missing while there is none. The keys are those of the same actions in Deployment > Stacks.
+- {stackrestart} restarts all containers of a stack and {stackupdate} updates a stack to the versions its update rule allows, directly where the host permits it (see Actions on stacks), else as a proposal; {deploy} proposes to roll a stack out from its repository. The form lists the stacks the host reported, with their engine when it is not the system one. Update offers only stacks for which the host reports an update, and is missing while there is none. The keys are those of the same actions in Deployment > Stacks.
 - {ctlrecipe} installs a software recipe or sets up the one that is installed on the host. A recipe with settings shows them in a second form. Secret ones never appear, an administrator enters them on the host. A recipe marked as direct runs directly, every other one becomes a proposal.
 - {ctlservice} restarts one service, by its full name such as nginx.service: directly where the host permits it (see Permissions), else as a proposal. It does not restart the host.
 - {ctlwithdraw} closes an open proposal of this station, of either kind. One that an administrator decided stays as it is.
@@ -35,6 +35,15 @@ When you install a recipe, a setting you leave at its default is not sent, and t
 The form and the question say before anything is sent whether the action runs directly or becomes a proposal. A direct action asks first and then runs the `sudo qhost control propose` command it shows with `--confirm`. It is sent once, and the view waits for the outcome, up to 2 minutes for a service and up to 15 minutes for updates and recipes. The host decides again: if it wants an approval after all, a proposal is sent and a message says so. Security updates alone are then not sent at all. If the outcome is unclear, look in the list or at the host before you send it again. Where a proposal was announced, nothing runs directly.
 
 The section Proposals also lists the direct actions the host still keeps for this station, for up to 7 days: running, done, failed or unclear, with a short reason where there is one, the ports a recipe needs and whether the host needed a restart. More about a failure is shown on that host only.
+
+## Actions on stacks
+
+An administrator of a host, with sudo, can permit this station single actions on a stack, or all of them for every stack of the system engine with the group stacks. An admin with sudo on a rootless instance allows the stacks of that instance. The panel Stacks names under each stack what runs there directly, and `qhost control allowed` does so on the command line.
+
+- {stackrestart} restarts a stack and {stackupdate} updates it within its update rule. The view reads again from the host what it permits, and the question says whether the action runs directly or becomes a proposal. {deploy} is always a proposal.
+- {ctlcontainer} restarts one container, chosen among the names the host gives, and {ctlcheck} checks a stack for updates again. Both appear only where the host permits them, because they have no proposal.
+
+A direct action asks first, is sent once and is followed until it ends, up to 15 minutes for an update. It is never repeated or turned into a proposal by itself: if the host refuses it, nothing ran. An accepted action can still fail because the permission is gone when its turn comes. If the outcome is unclear, look in the list or at the host before you send it again. A host of an earlier version permits nothing on stacks.
 
 A note under the list says when the host does not list proposals for stacks (an older version), when older ones are left out or when a deploy service did not answer, so the list may be incomplete.
 

@@ -103,6 +103,8 @@ const (
 	formCtlRestart
 	formCtlUpdate
 	formCtlDeploy
+	formCtlContainer
+	formCtlCheck
 	formCtlGroup
 	formCtlGroupRename
 	formCtlRoute

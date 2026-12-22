@@ -30,7 +30,7 @@ func newStacksCommand(program *cobracli.Program, env Env) *cobra.Command {
 		Long: "stacks lists the stacks the deploy services of a coupled host have, as the latest query of the host service showed them: name,\n" +
 			"engine (" + engineIDs + "), state (running, pending, failing, blocked, stopped, paused, busy, removed or not-deployed),\n" +
 			"the version of each image variable, the update within the update rule of the stack that the last check found, and the result and time of the\n" +
-			"last run. It shows no path, address, log or error text. For a host that does not answer the question, for instance an older\n" +
+			"last run; direct names the actions this station may run on the stack without an approval. It shows no path, address, log or error text. For a host that does not answer the question, for instance an older\n" +
 			"version, the stacks are '" + notAvailable + "'; the host stays reachable. A deploy service of a user who is no administrator of\n" +
 			"that host answers only after an administrator there allows it. --refresh asks the host now and waits up to 30 seconds.\n" +
 			"--host is the name 'qhost control hosts' shows." + ownHelp,
@@ -71,7 +71,11 @@ func showStacks(c *cobra.Command, program *cobracli.Program, env Env, host strin
 	if h.Stacks.Available && h.Stacks.Value.More {
 		fmt.Fprintln(w, "More stacks than shown are left out.")
 	}
-	return output.Encode(c.OutOrStdout(), program.Format(), stacksCollection(program.Format(), h.Stacks.Value.Stacks))
+	var allowed control.StationStackAllowedResult
+	if h.Role == control.StationRolePropose && h.State == control.HostReachable && len(h.Stacks.Value.Stacks) > 0 {
+		allowed = allowedStacks(c, b, h.Name)
+	}
+	return output.Encode(c.OutOrStdout(), program.Format(), stacksCollection(program.Format(), h.Stacks.Value.Stacks, allowed))
 }
 
 func hostNamed(hosts []control.HostEntry, name string) (control.HostEntry, bool) {
@@ -82,8 +86,8 @@ func hostNamed(hosts []control.HostEntry, name string) (control.HostEntry, bool)
 	return hosts[i], true
 }
 
-func stacksCollection(format output.Format, stacks []control.StationStack) output.Collection {
-	out := output.Collection{Columns: []string{"name", "engine", "state", "versions", "update", "last_run"}}
+func stacksCollection(format output.Format, stacks []control.StationStack, allowed control.StationStackAllowedResult) output.Collection {
+	out := output.Collection{Columns: []string{"name", "engine", "state", "versions", "update", "last_run", "direct"}}
 	for _, s := range stacks {
 		var versions, updates []string
 		for _, v := range s.Versions {
@@ -96,8 +100,15 @@ func stacksCollection(format output.Format, stacks []control.StationStack) outpu
 		if s.LastRun != nil {
 			last = strings.TrimSpace(clitext.Time(*s.LastRun) + " " + last)
 		}
+		var direct []string
+		for _, a := range allowed.Stacks {
+			if a.Engine == s.Engine && a.Stack == s.Name {
+				direct = a.Actions
+			}
+		}
 		out.Rows = append(out.Rows, output.Row{"name": clitext.Text(format, s.Name), "engine": clitext.Text(format, s.Engine), "state": clitext.Text(format, s.State),
-			"versions": clitext.ListValue(format, clitextAll(format, versions), "; "), "update": clitext.ListValue(format, clitextAll(format, updates), "; "), "last_run": last})
+			"versions": clitext.ListValue(format, clitextAll(format, versions), "; "), "update": clitext.ListValue(format, clitextAll(format, updates), "; "), "last_run": last,
+			"direct": clitext.ListValue(format, clitextAll(format, direct), " ")})
 	}
 	return out
 }
