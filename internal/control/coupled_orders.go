@@ -17,6 +17,9 @@ const (
 	// ControlOrderStatusCommand asks a coupled host how an order of this station stands. Its arguments are
 	// ControlOrderStatusArgs, its answer is a StationOrderResult.
 	ControlOrderStatusCommand = "control.order-status"
+	// ControlOrdersCommand asks a coupled host for the latest orders of this station. Its arguments are
+	// ControlPermissionsArgs, its answer is a StationOrdersResult.
+	ControlOrdersCommand = "control.orders"
 )
 
 // ControlPermissionsArgs names the coupled host, as HostEntry.Name.

@@ -192,6 +192,15 @@ func (s *server) controlOrderStatus(c *call) (any, error) {
 	return s.station.OrderStatus(a, c.atStation)
 }
 
+// controlOrders asks a coupled host for the latest orders of this host.
+func (s *server) controlOrders(c *call) (any, error) {
+	var a control.ControlPermissionsArgs
+	if err := decodeArgs(c.args, &a); err != nil {
+		return nil, err
+	}
+	return s.station.Orders(a, c.atStation)
+}
+
 // atStation names the id of this host on a coupled host in the entry of the action log.
 func (c *call) atStation(id string) { c.station = id }
 

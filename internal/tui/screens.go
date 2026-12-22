@@ -110,6 +110,8 @@ func (m *Model) systemState() string {
 	switch {
 	case s.changes != nil:
 		return "pick"
+	case s.page == pageStations && s.stn.open != nil:
+		return "permissions"
 	case s.page == pageFolders && s.loaded && s.fold.asked != "":
 		return "rights"
 	case s.page == pageFolders && s.loaded:

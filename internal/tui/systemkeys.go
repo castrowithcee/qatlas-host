@@ -31,6 +31,10 @@ func (m *Model) systemTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 		return m.askUndo(), true
 	case s.page == pageProposals:
 		return m.askHostProposal(false), true
+	case s.page == pageStations && s.stn.open != nil:
+		return m.openStationPermOn(), true
+	case s.page == pageStations:
+		return m.openStationPerms(), true
 	case s.page == pageServices:
 		return m.openService(), true
 	case s.page == pageLogs:
@@ -95,6 +99,10 @@ func (m *Model) systemBack(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		if s.page == pageServices && s.svc.open != nil {
 			s.svc.open = nil
+			return nil
+		}
+		if s.page == pageStations && s.stn.open != nil {
+			s.stn.open = nil
 			return nil
 		}
 		if s.page == pageLogs && m.logsBack(msg) {

@@ -47,6 +47,9 @@ func (m *View) controlHostLines(width int) []string {
 	panel(textCtlPanelStacks, func(w int) []string { return m.controlStackPanel(h, w) })
 	panel(textCtlPanelPairing, func(w int) []string { return m.controlPairingLines(h, w) })
 	panel(textCtlPanelBackupKeys, func(w int) []string { return m.controlBackupKeyLines(h, w) })
+	if canPropose(h) && m.permitter() != nil {
+		panel(textCtlPanelPermissions, func(w int) []string { return m.controlPermissionLines(w) })
+	}
 	panel(textCtlPanelProposals, func(w int) []string { return m.controlProposalLines(h, w) })
 	return lines
 }

@@ -21,6 +21,12 @@ func controlDialogCases() []screenCase {
 		{id: "title:title.ctlroute", window: true, open: controlOpen(demoHosts, "end", "o")},
 		{id: "title:title.ctlrecipe", window: true, open: controlOpen(demoProposeHosts, "enter", "p")},
 		{id: "title:title.ctlservice", window: true, open: controlOpen(demoProposeHosts, "enter", "S")},
+		{id: "title:title.ctldirectservice", window: true, open: func(t *testing.T, m *Model) {
+			personHost(m)
+			m.hosts, m.ctl.on = demoPermHosts(), true
+			send(m, "go:control")
+			send(m, "enter", "S")
+		}},
 		{id: "title:title.ctlupdates", window: true, open: controlOpen(demoProposeHosts, "enter", "I")},
 		{id: "title:title.ctlstrestart", window: true, open: controlOpen(demoProposeHosts, "enter", "ctrl+r")},
 		{id: "title:title.ctlstupdate", window: true, open: controlOpen(demoProposeHosts, "enter", "u")},

@@ -10,6 +10,7 @@ Auf dem Host, der geführt werden soll, öffnet {new} die Einladung:
 
 - Kennung: der Name der Leitstelle hier. Leer erzeugt eine.
 - Rolle: Lesen, die Vorgabe, lässt die Leitstelle Zustand, Auslastung, Alarme, letztes Backup, offene Updates und die Stacks sehen und nichts ändern. Anfragen lässt sie dasselbe sehen und zusätzlich Änderungen vorschlagen: Updates einspielen, ein Rezept oder den Neustart eines Dienstes sowie Neustart, Update oder Deploy eines Stacks. Ausführen kann sie nur ein Admin auf diesem Host, in den Listen der Vorschläge.
+- Freigabe: Jede Änderung freigeben, die Vorgabe, oder mit der Rolle anfragen Eigener Server, der alle Berechtigungen einschaltet. Die Rückfrage nennt sie und die Folge.
 - Gültig für: etwa 30m oder 1h, höchstens 24h. Vorgabe ist 1h.
 - Adresse: womit sich die Leitstelle verbindet. Leer nimmt die erste globale Adresse dieses Hosts.
 - Backup-Schlüssel verwahren: Ja, die Vorgabe, lässt die Leitstelle eine Kopie des Schlüssels jedes Backup-Ziels dieses Hosts verwahren, so verschlüsselt, dass nur sie sie lesen kann. Geht dieser Host verloren, zeigt die Leitstelle die Schlüssel, und die Backups lassen sich wieder lesen. Zu den Zielen selbst bekommt sie keinen Zugang. Nein verwahrt keinen. Die Frage nennt die Wahl. Kopplungen von vor dieser Version verwahren keine Backup-Schlüssel: Entferne die Leitstelle unter Host > Leitstellen und lade sie neu ein.

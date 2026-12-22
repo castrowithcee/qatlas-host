@@ -17,6 +17,7 @@ import (
 
 	"golang.org/x/sys/unix"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/nofollow"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
@@ -258,6 +259,33 @@ func (r Records) Find(station, number string) (Record, error) {
 		return Record{}, errUnknown
 	}
 	return rec, err
+}
+
+// maxListBytes bounds the orders of one list; the arguments of an order may be large.
+const maxListBytes = 64 << 10
+
+// List returns the latest orders of station that are not older than keepFor, the newest first.
+func (r Records) List(station string) ([]control.StationOrder, error) {
+	dir, done, err := r.open()
+	if err != nil {
+		return nil, err
+	}
+	defer done()
+	recs, _, err := readAll(dir)
+	orders, size := []control.StationOrder{}, 0
+	for _, rec := range slices.Backward(recs) {
+		if rec.Station != station || r.Now().Sub(rec.Started) > keepFor {
+			continue
+		}
+		for _, a := range rec.Args {
+			size += len(a)
+		}
+		if len(orders) == control.StationMaxOrders || size > maxListBytes {
+			break
+		}
+		orders = append(orders, control.StationOrder{Number: rec.Number, Action: rec.Action, Args: rec.Args, State: rec.State, Started: rec.Started})
+	}
+	return orders, err
 }
 
 // Open returns the records whose outcome the host service has not told yet, the oldest first.

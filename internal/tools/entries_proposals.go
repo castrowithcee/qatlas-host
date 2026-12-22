@@ -20,6 +20,8 @@ func init() {
 			"Exactly one of restart_service, updates and recipe; settings (key=value) and configure go with recipe. Signed with the key of this station and sent once; number is 32 random hexadecimal digits.",
 			object([]string{"host", "number"}, props{"host": str(), "restart_service": str(), "updates": str(), "recipe": str(), "settings": strList(), "configure": boolean(), "number": str()}),
 			"control propose restart-service", "control propose updates", "control propose recipe"),
+		hostCmd("control.orders", ClassRead, "List the latest orders of this host that a coupled host still keeps, newest first: action, target, state and start. Asks that host over SSH each time.",
+			object([]string{"host"}, props{"host": str()}), "control order"),
 		hostCmd("control.order-status", ClassRead, "Show how an order of this host stands on a coupled host: running, done, failed or unclear, with a fixed reason where it has one, the ports the software needs open and whether the host needs a restart.",
 			object([]string{"host", "number"}, props{"host": str(), "number": str()}), "control order"))
 }

@@ -10,6 +10,7 @@ A control station is another machine that asks this host questions over SSH. Wit
 
 - {up} and {down} mark a station, {search} filters the list. {back} clears the filter.
 - {delete} asks to remove the marked station. The question shows the exact commands. {yes} runs them with sudo and {no} drops the change.
+- {enter} opens Permissions of the marked station: what it may run without an approval, explained on the page Permissions.
 - {new} invites a station: it makes a token for the other machine. {pair} pairs this host with another one by a token. Both are explained on the page Pairing. {rekeystation} replaces the key of this host as a control station on every coupled host without pairing again, also explained there.
 - {stationaccess} appears only when this host has a rootless instance of a user who is no administrator. Such an instance answers control stations about its stacks only after you switch it on, because it does not belong to the administrators of the host. The page then lists each such instance, with yes when it answers. {stationaccess} asks to switch one, after the exact command `sudo qhost control stacks-access` with `--engine rootless:<user>`. Until it is on, no control station learns that the instance exists. The deploy service of the system engine and the instances of administrators always answer.
 - {reload} reads the list again.

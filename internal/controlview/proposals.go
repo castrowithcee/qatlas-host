@@ -35,6 +35,7 @@ type ctlProps struct {
 	sending bool
 	err     error
 	list    []control.CoupledProposal
+	direct  ctlDirect
 	// more says older proposals are left out; stacksGone, stacksMore and stacksPart say the same of the proposals for
 	// stacks: the host gave none, left older ones out, or a deploy service did not answer.
 	more, stacksGone, stacksMore, stacksPart bool
@@ -75,7 +76,7 @@ func (m *View) startProposals() tea.Cmd {
 	m.props = ctlProps{gen: m.props.gen + 1}
 	if h, ok := m.openHostEntry(); ok && canPropose(h) {
 		m.props.host = h.Name
-		return m.readProposals()
+		return tea.Batch(m.readProposals(), m.readDirect())
 	}
 	return nil
 }
@@ -243,6 +244,7 @@ func (m *View) controlProposalLines(h control.HostEntry, w int) []string {
 		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textCtlPropRead), w)
 	}
 	out := m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlPropNote), w)
+	out = append(out, m.ctlOrderRows(w)...)
 	if pr.err != nil {
 		why, next := m.ctlFailure(pr.err)
 		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleFail, why, w)...)

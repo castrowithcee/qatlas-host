@@ -15,7 +15,7 @@ Example:
 
 - If the VPN stops working afterwards, nobody can log in over the network: only the console of your provider gets you back in.
 - It is taken back after 10 minutes (--revert-after sets another time) unless you confirm it: open a new SSH login through the VPN and run 'sudo qhost host confirm <journal-id>' there.
-- Needs the hub or a member of your VPN and ufw as the firewall; the network comes from /etc/qhost/vpn.json.
+- Needs the hub or a member of your VPN and ufw or firewalld as the firewall; the network comes from /etc/qhost/vpn.json.
 - Without --confirm it shows what it does and nothing changes (exit code 2).
 
 Example:
@@ -23,7 +23,7 @@ Example:
 
 	"vpn ssh open": `open lets everyone reach SSH again.
 
-- It adds the ufw rule for everyone and deletes the rule that only let the VPN in. It has no deadline and needs no confirmation.
+- It adds the firewall rule for everyone and deletes the rule that only let the VPN in. It has no deadline and needs no confirmation.
 - --network names the network of that rule when the VPN is gone.
 - Without --confirm it shows what it does and nothing changes (exit code 2).
 

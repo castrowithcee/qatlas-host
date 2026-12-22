@@ -287,6 +287,8 @@ func askOrder(s *station.Station, command string, raw json.RawMessage) (any, err
 		return decoded(raw, func(a control.ControlPermissionsArgs) (any, error) { return s.StationKey(a, none) })
 	case control.ControlOrderCommand:
 		return decoded(raw, func(a control.ControlOrderArgs) (any, error) { return s.Order(a, none) })
+	case control.ControlOrdersCommand:
+		return decoded(raw, func(a control.ControlPermissionsArgs) (any, error) { return s.Orders(a, none) })
 	case control.ControlOrderStatusCommand:
 		return decoded(raw, func(a control.ControlOrderStatusArgs) (any, error) { return s.OrderStatus(a, none) })
 	}

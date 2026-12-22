@@ -38,3 +38,12 @@ func (s *Station) OrderStatus(a control.ControlOrderStatusArgs, named func(id st
 	}
 	return s.Hosts.OrderStatus(p, a.Number)
 }
+
+// Orders asks a coupled host for the latest orders of this station.
+func (s *Station) Orders(a control.ControlPermissionsArgs, named func(id string)) (control.StationOrdersResult, error) {
+	p, err := s.coupled(a.Host, named)
+	if err != nil {
+		return control.StationOrdersResult{}, err
+	}
+	return s.Hosts.Orders(p)
+}

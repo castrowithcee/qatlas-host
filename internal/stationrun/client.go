@@ -42,6 +42,13 @@ func (c Client) State(ctx context.Context, station, number string) (State, error
 	return res, err
 }
 
+// List asks for the latest orders of station.
+func (c Client) List(ctx context.Context, station string) (control.StationOrdersResult, error) {
+	var res control.StationOrdersResult
+	err := c.call(ctx, request{Task: TaskList, Station: station}, &res)
+	return res, err
+}
+
 // Open asks for the outcomes that are not told yet.
 func (c Client) Open(ctx context.Context) ([]Outcome, error) {
 	var res outcomes

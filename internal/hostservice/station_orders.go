@@ -88,6 +88,16 @@ func (o *stationOrders) status(c *call) (any, error) {
 	return state, nil
 }
 
+// list tells the latest orders of the control station of c.
+func (o *stationOrders) list(c *call) (any, error) {
+	res, err := o.runner.List(context.Background(), c.station)
+	if err != nil {
+		o.s.log.Warn("the station runner did not list orders", "error", err.Error())
+		return nil, orderError(control.CodeOrderUnavailable)
+	}
+	return res, nil
+}
+
 // permissions lists what the control station of c may run without an approval right now. It is for display: the runner
 // decides about each order itself.
 func (o *stationOrders) permissions(c *call) (any, error) {

@@ -104,7 +104,7 @@ func TestStationInviteKeepsTheBackupKeysUnlessTheFormSaysNo(t *testing.T) {
 		t.Fatalf("the question does not name the default:\n%s", screen)
 	}
 	send(m, "n")
-	send(m, seq(keys("n"), typed("camp"), keys("down", "down", "down", "down", "right", "f2"))...)
+	send(m, seq(keys("n"), typed("camp"), keys("down", "down", "down", "down", "down", "right", "f2"))...)
 	if screen := flat(m.render()); !strings.Contains(screen, "--keep-backup-keys=false") || !strings.Contains(screen, "keeps no key of the backups") {
 		t.Fatalf("the question does not name the choice:\n%s", screen)
 	}

@@ -167,11 +167,11 @@ func (u person) proposes(*pairclienttest.Invited) {
 	u.p.Press("enter", "I")
 	paste(u.p, "monthly")
 	u.p.Press("f2", "y")
-	u.p.Press("esc")
+	u.p.Press("esc", "end")
 	u.sees("Install all available updates", "open")
 	u.p.Press("x")
 	u.p.Press("f2", "y")
-	u.p.Press("esc")
+	u.p.Press("esc", "end")
 	u.sees("withdrawn")
 }
 

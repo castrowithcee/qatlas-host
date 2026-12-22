@@ -27,6 +27,8 @@ const (
 	TaskRun = "run"
 	// TaskState answers the State of the order Number of Station.
 	TaskState = "state"
+	// TaskList answers the latest orders of Station that are still kept.
+	TaskList = "list"
 	// TaskOpen answers the Outcomes the host service has not told yet, with the orders that still run.
 	TaskOpen = "open"
 	// TaskLogged and TaskReported mark the outcomes of Numbers as written to the action log and as told to the channels.

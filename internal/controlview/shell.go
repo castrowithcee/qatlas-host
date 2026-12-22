@@ -83,6 +83,8 @@ type Command struct {
 	Args []string
 	// Secret is its standard input. The shell overwrites it once the command ended or the answer was not yes.
 	Secret []byte
+	// Live shows what the command says while it runs, for one that takes a while.
+	Live bool
 	// Done gets what it printed and the error it ended with.
 	Done func(out []byte, err error) tea.Cmd
 }

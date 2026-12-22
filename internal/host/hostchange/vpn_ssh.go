@@ -7,6 +7,7 @@ import (
 	"net/netip"
 	"os"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
@@ -18,8 +19,8 @@ import (
 // Closing adds a ufw rule (firewall_from.go) for the network of the VPN on the port of the SSH server, with a reason, and then
 // deletes the rule that lets everyone in on that port; opening does the same the other way round, so that there is
 // always a rule that lets a login in. The port is the one sshd reports, and the network comes from the state of the VPN
-// (vpnhub.StatePath): the argument must equal it. Both need ufw to lead the firewall: firewalld has no rule for one
-// network that qhost makes. Closing runs only with a deadline and is confirmed only from a login through the VPN.
+// (vpnhub.StatePath): the argument must equal it. Where firewalld leads, vpn_ssh_firewalld.go does the same in its
+// default zone. Closing runs only with a deadline and is confirmed only from a login through the VPN.
 const (
 	// ActionSSHCloseExternal is "ssh.close-external <network>", the network being that of the VPN of this host.
 	ActionSSHCloseExternal = "ssh.close-external"
@@ -84,7 +85,9 @@ type sshExternal struct {
 	h       VPNHost
 	closing bool
 	network string
-	comp    *composed
+	// firewalld says the plan is for firewalld and not for ufw.
+	firewalld bool
+	comp      *composed
 }
 
 func (h VPNHost) planSSHExternal(closing bool) func([]string, []byte) (Plan, error) {
@@ -99,7 +102,7 @@ func (h VPNHost) planSSHExternal(closing bool) func([]string, []byte) (Plan, err
 		if _, err := parseFromRule(args[0], "22", "tcp"); err != nil {
 			return Plan{}, err
 		}
-		c := &sshExternal{h: h, closing: closing, network: args[0], comp: &composed{}}
+		c := &sshExternal{h: h, closing: closing, network: args[0], firewalld: h.Firewall.leading() == fwFirewalld, comp: &composed{}}
 		parts := c.parts(22)
 		var cmds []Command
 		for _, p := range parts {
@@ -129,6 +132,10 @@ func previewPort(cmds []Command) []Command {
 		}
 		out[i].Argv = slices.Clone(c.Argv)
 		for j, a := range out[i].Argv {
+			// The arguments of firewall-cmd hold the port inside them.
+			a = strings.ReplaceAll(a, `port="22"`, `port="`+sshPortPlaceholder+`"`)
+			a = strings.ReplaceAll(a, "-port=22/tcp", "-port="+sshPortPlaceholder+"/tcp")
+			out[i].Argv[j] = a
 			switch a {
 			case "22":
 				out[i].Argv[j] = sshPortPlaceholder
@@ -141,6 +148,9 @@ func previewPort(cmds []Command) []Command {
 }
 
 func (c *sshExternal) sentence() string {
+	if c.firewalld {
+		return c.zoneSentence()
+	}
 	if !c.closing {
 		return fmt.Sprintf("Open SSH to everyone again: qhost adds the ufw rule that lets everyone in on the port of the SSH server, with the "+
 			"reason %q, and then deletes the rule that lets only the network %s in, and writes the list of open ports. Nothing waits for a "+
@@ -152,8 +162,24 @@ func (c *sshExternal) sentence() string {
 		c.network, SSHCloseReason, SSHCloseExternalNote.EN)
 }
 
+func (c *sshExternal) zoneSentence() string {
+	if !c.closing {
+		return fmt.Sprintf("Open SSH to everyone again: qhost adds the port of the SSH server to the default zone of firewalld and then removes "+
+			"the rich rule that lets only the network %s in, in the running firewall and in the permanent configuration, saves the reason %q "+
+			"and writes the list of open ports. Nothing waits for a confirmation and there is no deadline. Undo closes SSH to the outside again.",
+			c.network, SSHPortReason)
+	}
+	return fmt.Sprintf("Close SSH to the outside, so that only the network of your VPN (%s) can reach the SSH server. qhost adds a rich rule to "+
+		"the default zone of firewalld that lets that network in on the port of the SSH server, and then removes that port and the service ssh "+
+		"from the zone, in the running firewall and in the permanent configuration, saves the reason %q and writes the list of open ports. "+
+		"Logins that are open stay open. %s Undo opens SSH to everyone again.", c.network, SSHCloseReason, SSHCloseExternalNote.EN)
+}
+
 // parts are the rules of the change for the port, in the order they run: the rule that lets a login in comes first.
 func (c *sshExternal) parts(port int) []recipePart {
+	if c.firewalld {
+		return []recipePart{{sshPartZone, c.zonePart(port)}}
+	}
 	fw := c.h.Firewall
 	rule := fromRule{CIDR: c.network, Port: port, Protocol: "tcp", SSH: true}
 	world := &firewallState{Port: port, Protocol: "tcp", SSH: true}
@@ -191,8 +217,12 @@ func (c *sshExternal) check(ctx context.Context) error {
 // guard returns the port of the SSH server after it made sure the change fits this host.
 func (c *sshExternal) guard(ctx context.Context) (int, error) {
 	fw := c.h.Firewall
-	if err := fw.ufwLeads(ctx); err != nil {
-		return 0, Refusef("%v: the rule for one network exists for ufw only, so SSH stays open to everyone", err)
+	leads := fw.ufwLeads
+	if c.firewalld {
+		leads = fw.firewalldLeads
+	}
+	if err := leads(ctx); err != nil {
+		return 0, Refusef("%v, so SSH stays as it is", err)
 	}
 	ports, err := fw.SSHPorts(ctx)
 	switch {
@@ -206,24 +236,35 @@ func (c *sshExternal) guard(ctx context.Context) (int, error) {
 		if err := c.checkVPN(); err != nil {
 			return 0, err
 		}
+	}
+	if c.firewalld {
+		return port, c.guardZone(ctx, port)
+	}
+	return port, c.guardUFW(port)
+}
+
+// guardUFW is the part of guard that ufw answers.
+func (c *sshExternal) guardUFW(port int) error {
+	fw := c.h.Firewall
+	if c.closing {
 		open, err := ufwPorts{fw.Env}.openPorts()
 		if err != nil {
-			return 0, Refusef("the rules of the firewall cannot be read: %v", err)
+			return Refusef("the rules of the firewall cannot be read: %v", err)
 		}
 		if !slices.ContainsFunc(open, func(o hostfirewall.OpenPort) bool { return o.Port == port && o.Protocol == "tcp" }) {
-			return 0, Refusef("ufw has no rule that lets everyone in on port %d (tcp), the port of the SSH server, so there is nothing to close: SSH is closed to the outside already, or another rule lets it in", port)
+			return Refusef("ufw has no rule that lets everyone in on port %d (tcp), the port of the SSH server, so there is nothing to close: SSH is closed to the outside already, or another rule lets it in", port)
 		}
-		return port, nil
+		return nil
 	}
 	rules, err := fw.readFromRules()
 	if err != nil {
-		return 0, Refusef("the rules of the firewall cannot be read: %v", err)
+		return Refusef("the rules of the firewall cannot be read: %v", err)
 	}
 	rule, found := findFromRule(rules, fromRule{CIDR: c.network, Port: port, Protocol: "tcp"})
 	if !found || rule.Reason != SSHCloseReason {
-		return 0, Refusef("ufw has no rule %q for %s on port %d (tcp): qhost did not close SSH to the outside, so there is nothing to open", SSHCloseReason, c.network, port)
+		return Refusef("ufw has no rule %q for %s on port %d (tcp): qhost did not close SSH to the outside, so there is nothing to open", SSHCloseReason, c.network, port)
 	}
-	return port, nil
+	return nil
 }
 
 // checkVPN refuses unless this host is on the VPN, the argument is its network and the interface is up.
@@ -290,6 +331,8 @@ func (h VPNHost) inverseSSHPart(ps recipePartState) (Plan, error) {
 		return h.Firewall.inverse(true)(ps.State)
 	case sshPartWorldClose:
 		return h.Firewall.inverse(false)(ps.State)
+	case sshPartZone:
+		return h.Firewall.inverseSSHZone(ps.State)
 	}
 	return Plan{}, fmt.Errorf("the recorded part %q is not known", ps.Kind)
 }

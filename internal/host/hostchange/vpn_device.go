@@ -124,7 +124,7 @@ func (h VPNHost) planDeviceAdd(args []string, _ []byte) (Plan, error) {
 	sentence := deviceSentence(st, d, addr)
 	if egress {
 		parts = append(parts, h.egressParts(addr.Masked(), true)...)
-		sentence += egressSentence(addr.Masked(), true)
+		sentence += h.egressSentence(addr.Masked(), true)
 	}
 	return composePlan(sentence, guard, parts), nil
 }
