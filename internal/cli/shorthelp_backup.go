@@ -275,6 +275,15 @@ Example:
 
 Example:
   sudo qhost backup restore-firewall offsite 1a2b3c4d --skip 8080/tcp --confirm`,
+	"backup restore-ssh": `restore-ssh takes the SSH keys and SSH settings of the old server over. Run it after the other steps.
+
+- Without --confirm it lists the keys with their fingerprints and each setting with what becomes of it, and changes nothing (exit code 2). --skip and --add change the choice.
+- The keys come by default. Leave them out with --skip host-keys unless the old server is off and no attacker had access to it.
+- What this server sets itself stays, above all its hardening and its port. A setting that could lock somebody out is only listed.
+- All of it is one change: log in anew and run 'sudo qhost host confirm <id>', or it is taken back after 10 minutes (--revert-after). An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-ssh offsite 1a2b3c4d --skip setting:LogLevel --confirm`,
 	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
 
 - Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.

@@ -42,7 +42,7 @@ var builtinSteps = map[string]bool{
 	stepStackRestoreStop: true, stepStackRestoreData: true, stepStackDumpLoad: true, stepStackRestoreStart: true,
 	stepStackRestoreCreate: true, stepStackRestoreFirst: true,
 	stepOwnersCheck: true, stepOwnersStage: true, stepOwnersData: true, stepOwnersClear: true,
-	stepBackupExport: true, stepBackupUnpack: true, stepBackupUnpackACLs: true, stepBackupOrigin: true, stepRestorePackages: true, stepRestoreRecipes: true, stepRestoreAccounts: true, stepRestoreData: true, stepRestoreServices: true, stepRestoreQhost: true, stepRestoreDeploy: true, stepRestoreStacks: true, stepRestoreCopy: true, stepStackExport: true, stepStackImport: true,
+	stepBackupExport: true, stepBackupUnpack: true, stepBackupUnpackACLs: true, stepBackupOrigin: true, stepRestorePackages: true, stepRestoreRecipes: true, stepRestoreAccounts: true, stepRestoreData: true, stepRestoreServices: true, stepRestoreQhost: true, stepRestoreDeploy: true, stepRestoreStacks: true, stepRestoreSSHKeys: true, stepRestoreCopy: true, stepStackExport: true, stepStackImport: true,
 }
 
 // accountLookup resolves the user a built-in step works for.

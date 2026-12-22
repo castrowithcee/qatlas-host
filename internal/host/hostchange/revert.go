@@ -120,8 +120,12 @@ func (r *Runner) Confirm(journalID string, loginStart func() (time.Time, error))
 		return Entry{}, err
 	}
 	e.ConfirmedAt = r.Now().UTC()
+	forget := forgetConfirmedKeys(&e)
 	if err := r.Journal.Write(e); err != nil {
 		return Entry{}, err
+	}
+	if err := forget(); err != nil {
+		return Entry{}, fmt.Errorf("the change is confirmed and stays, but its private folder does not go: %w", err)
 	}
 	return e, nil
 }
