@@ -356,10 +356,11 @@ rg_base() {
 	rg_keys Enter
 }
 
-# rg_untick_here takes the tick off every folder that this server has already, but for the programs in /usr/local/bin.
+# rg_untick_here takes the tick off every folder that this server has already, but for the programs in /usr/local/bin and
+# the homes, which the step of the accounts made empty.
 rg_untick_here() {
 	for rg_n in $(seq 60); do
-		rg_row=$(rg_ui tui_screen | sed -n 's/^.*\[x\] \(\/[^ ]*\) .*here already.*$/\1/p' | grep -vx /usr/local/bin | head -n 1)
+		rg_row=$(rg_ui tui_screen | sed -n 's/^.*\[x\] \(\/[^ ]*\) .*here already.*$/\1/p' | grep -vxE '/usr/local/bin|/home/e2e-st-(app|peer)' | head -n 1)
 		[ -n "$rg_row" ] || return 0
 		rg_ui tui_walk_down "$rg_row" grep -Eq "^> .*\[[x ]\] $rg_row "
 		rg_keys Space
