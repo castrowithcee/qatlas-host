@@ -11,6 +11,14 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
+// restoreRecipeState keeps the recipes of this host below the temporary folder.
+func restoreRecipeState(t *testing.T, w *restoreWorld) {
+	t.Helper()
+	old := recipeStatePath
+	recipeStatePath = w.root + "/recipes.json"
+	t.Cleanup(func() { recipeStatePath = old })
+}
+
 func TestRestoreDockerConfig(t *testing.T) {
 	old := `{"data-root": "/srv/docker", "log-driver": "journald"}`
 	for _, c := range []struct {
@@ -27,6 +35,7 @@ func TestRestoreDockerConfig(t *testing.T) {
 		{name: "relative data-root", old: `{"data-root": "x"}`, want: RestoreSkipped},
 	} {
 		w := newRestoreWorld(t)
+		restoreRecipeState(t, w)
 		w.snapshot = map[string]string{dockerConfigPath: c.old}
 		if c.here != "" {
 			w.write(t, dockerConfigPath, c.here)
@@ -60,9 +69,7 @@ func TestRestoreDockerConfig(t *testing.T) {
 
 func TestCheckRestoreRecipes(t *testing.T) {
 	w := newRestoreWorld(t)
-	oldState := recipeStatePath
-	recipeStatePath = w.root + "/recipes.json"
-	t.Cleanup(func() { recipeStatePath = oldState })
+	restoreRecipeState(t, w)
 	st := recipe.NewState()
 	for n, settings := range map[string]map[string]string{
 		recipes.DockerRecipeName: nil, recipes.WireGuardRecipeName: nil, "unheard-of": nil, "tmux": nil,

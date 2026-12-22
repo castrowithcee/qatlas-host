@@ -7,6 +7,8 @@ import (
 	"path"
 	"strings"
 	"testing"
+
+	"github.com/castrowithcee/qatlas-host/internal/formatnum/formatnumtest"
 )
 
 const (
@@ -216,5 +218,15 @@ func TestNumbersWithoutAnOldNameStayWhereNobodyHoldsThem(t *testing.T) {
 	// A stored file says nothing about this server until At has looked at it.
 	if _, ok := (Numbers{}).UID(999); ok {
 		t.Error("kept without knowing this server")
+	}
+}
+
+func TestLoadRefusesAnotherFormat(t *testing.T) {
+	for name, doc := range formatnumtest.Cases("format", numbersFormat, `"users":[],"groups":[]`) {
+		file := path.Join(t.TempDir(), name, "numbers.json")
+		formatnumtest.Seed(t, file, doc)
+		_, err := Load(file)
+		formatnumtest.Refused(t, err, file)
+		formatnumtest.Unchanged(t, file, doc)
 	}
 }
