@@ -70,7 +70,8 @@ func (f *firewalldWorld) change(layer, option string) {
 	case "--add-service=ssh":
 		f.ssh = append(f.ssh, layer)
 	}
-	if p, ok := strings.CutPrefix(option, "--add-port="); ok && !slices.Contains(f.ports[layer], p) {
+	// firewalld takes a port inside a range without adding it.
+	if p, ok := strings.CutPrefix(option, "--add-port="); ok && !slices.Contains(f.ports[layer], p) && !inRange(f.ports[layer], p) {
 		f.ports[layer] = append(f.ports[layer], p)
 	}
 	if p, ok := strings.CutPrefix(option, "--remove-port="); ok {
