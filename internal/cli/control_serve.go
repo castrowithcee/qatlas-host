@@ -153,10 +153,10 @@ func newControlPairCommand() *cobra.Command {
 			if !control.ValidStationID(id) {
 				return errors.New("the id of the control station is not valid")
 			}
-			register := func(ctx context.Context, key, recipient string) (json.RawMessage, error) {
+			register := func(ctx context.Context, key, recipient, voucher string) (json.RawMessage, error) {
 				var out json.RawMessage
 				err := client.Do(client.WithStation(ctx, id), ownStationEndpoint(), controlserve.PairTimeout, control.StationPairCommand,
-					control.StationPairArgs{Key: key, Escrow: recipient}, &out)
+					control.StationPairArgs{Key: key, Escrow: recipient, Voucher: voucher}, &out)
 				return out, err
 			}
 			return controlserve.Pair(c.Context(), c.InOrStdin(), c.OutOrStdout(), register)

@@ -232,7 +232,7 @@ func TestAnInvitationUnderAnUsedIDStartsWithoutPermissions(t *testing.T) {
 	blob := strings.Fields(strings.TrimPrefix(lab, StationLinePrefix("lab")))[1]
 	args[0] = "lab"
 	mustApply(t, f, ActionControlInvite, args...)
-	if err := PairStation("lab", blob, StationRolePropose, "", inviteNowFixed); err != nil {
+	if err := PairStation("lab", blob, StationRolePropose, "", "", inviteNowFixed); err != nil {
 		t.Fatal(err)
 	}
 	wantAllowed(t)

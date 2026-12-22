@@ -191,10 +191,12 @@ type StationListResult struct {
 const StationPairCommand = "station.pair"
 
 // StationPairArgs carries the base64 blob of the ssh-ed25519 public key of the station and the recipient it wants the
-// backup keys of this host encrypted to; a station of an earlier release names none.
+// backup keys of this host encrypted to; a station of an earlier release names none. Voucher proves that the holder of
+// the token chose the key; it comes only with an invitation that allows the station actions without an approval.
 type StationPairArgs struct {
-	Key    string `json:"key"`
-	Escrow string `json:"escrow,omitempty"`
+	Key     string `json:"key"`
+	Escrow  string `json:"escrow,omitempty"`
+	Voucher string `json:"voucher,omitempty"`
 }
 
 // StationPairResult answers StationPairCommand with the id the key is registered under. Escrow says that the

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -63,6 +64,25 @@ func TestAPairingWithAnUnusableRecipientIsRefused(t *testing.T) {
 	if len(seen) != 0 {
 		t.Fatal("the helper was asked")
 	}
+}
+
+func TestAPairingPassesTheVoucherOnAndRefusesAnotherForm(t *testing.T) {
+	inv := stationkeys.Invitation{ID: "office", Expires: serviceNow.Add(time.Hour), Key: newBlob(t)}
+	e, seen := startPairing(t, inv.Line()+"\n", result(t, struct{}{}), make(chan time.Time))
+	voucher := strings.Repeat("A", 86) + "=="
+	err := ask(context.Background(), e.endpoint, "office", control.StationPairCommand, control.StationPairArgs{Key: newBlob(t), Voucher: "x"}, nil)
+	wantCode(t, err, control.CodeBadKey)
+	if len(seen) != 0 {
+		t.Fatal("the helper was asked")
+	}
+	if err := ask(context.Background(), e.endpoint, "office", control.StationPairCommand, control.StationPairArgs{Key: newBlob(t), Voucher: voucher}, nil); err != nil {
+		t.Fatal(err)
+	}
+	var args map[string]string
+	if req := <-seen; json.Unmarshal(req.Args, &args) != nil || args["voucher"] != voucher {
+		t.Fatalf("helper request = %s", req.Args)
+	}
+	logHoldsNone(t, e, voucher)
 }
 
 func TestAStationThatKeepsTheBackupKeysSwapsItsKey(t *testing.T) {

@@ -68,21 +68,21 @@ func TestPairingTakesTheRecipientOnlyWithAnInvitationThatAllowsIt(t *testing.T) 
 	before := keepInvite(t, "office", StationRoleRead) + plain + keepInvite(t, "older", StationRoleRead)
 	_, path := stationFixture(t, before)
 	to, key, older := newRecipient(t), newBlob(t), newBlob(t)
-	if err := PairStation("plain", newBlob(t), StationRoleRead, to, inviteNowFixed); !errors.Is(err, ErrNoInvitation) {
+	if err := PairStation("plain", newBlob(t), StationRoleRead, to, "", inviteNowFixed); !errors.Is(err, ErrNoInvitation) {
 		t.Fatalf("an invitation without the backup keys: %v", err)
 	}
 	var ae *ArgumentError
 	for _, bad := range []string{"yes", strings.ToUpper(to), to + " x", to + "\n"} {
-		if err := PairStation("office", key, StationRoleRead, bad, inviteNowFixed); !errors.As(err, &ae) {
+		if err := PairStation("office", key, StationRoleRead, bad, "", inviteNowFixed); !errors.As(err, &ae) {
 			t.Errorf("recipient %q: %v", bad, err)
 		}
 	}
 	wantFile(t, path, before)
-	if err := PairStation("office", key, StationRoleRead, to, inviteNowFixed); err != nil {
+	if err := PairStation("office", key, StationRoleRead, to, "", inviteNowFixed); err != nil {
 		t.Fatal(err)
 	}
 	// A station of an earlier release names no recipient.
-	if err := PairStation("older", older, StationRoleRead, "", inviteNowFixed); err != nil {
+	if err := PairStation("older", older, StationRoleRead, "", "", inviteNowFixed); err != nil {
 		t.Fatal(err)
 	}
 	wantFile(t, path, stationLine("office", "ssh-ed25519 "+key+" role=read escrow="+to)+plain+readLine("older", older))

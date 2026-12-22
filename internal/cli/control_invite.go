@@ -25,6 +25,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/pairtoken"
 	"github.com/castrowithcee/qatlas-host/internal/sshdinfo"
 	"github.com/castrowithcee/qatlas-host/internal/stationkeys"
+	"github.com/castrowithcee/qatlas-host/internal/stationperms"
 )
 
 const defaultInviteLifetime = time.Hour
@@ -92,28 +93,10 @@ func newControlInviteCommand(program *cobracli.Program, state *notRunning, secre
 	var gate *cobracli.Gate
 	var o inviteOptions
 	cmd := &cobra.Command{
-		Use:   "invite [--id <station-id>] [--role read|propose] [--expires <duration>] [--address <host>] [--keep-backup-keys=false]",
+		Use:   "invite [--id <station-id>] [--role read|propose] [--own-server[=<group>,...]] [--expires <duration>] [--address <host>] [--keep-backup-keys=false]",
 		Short: "Invite a control station: print a token that lets it couple once (needs root)",
-		Long: "Runs the action control.invite of 'qhost host apply' as root and prints a token, once. The token is one line to\n" +
-			"paste into the control station. It holds the address and SSH port of this host, the type and SHA256 fingerprint\n" +
-			"of its host key, the id and role the station gets, the end of the invitation and the private key of a single-use\n" +
-			"login. The action adds the public part of that key to the key file of the account of the role, " + control.StationUser + " or\n" +
-			control.StationProposeUser + ". The key allows one forced command that registers the permanent key of the station and\n" +
-			"nothing else, and sshd refuses it after the end time; it is not a control station and answers no question. The\n" +
-			"token is not stored and not logged, and cannot be shown again: invite again if it is lost. --role is read, the\n" +
-			"default, for a station that only asks for the status, load, alerts, last backup, open updates and stacks\n" +
-			"of this host, or propose for one that may also\n" +
-			"send proposals, which change nothing until an administrator of this host applies them. --expires is a duration,\n" +
-			"default 1h, at most 24h. --address is what the station connects to, by default the first global address of this\n" +
-			"host. By default the station also keeps the keys of the backup targets of this host, so that the backups can still\n" +
-			"be read when this host is lost: each key is encrypted so that only the station reads it, and the station gets\n" +
-			"neither the address of a target nor the access to it. --keep-backup-keys=false leaves that out. It holds for the\n" +
-			"pairing, so a station that is coupled already changes it only by coupling again: remove it here and invite it\n" +
-			"anew. For targets that are set up already, run 'sudo qhost backup target keep-keys' once the station is coupled.\n" +
-			"It first shows the sentence and the exact commands on standard error; without --confirm it stops there\n" +
-			"with exit code 2. The journal keeps the previous key file, so that 'qhost host undo' takes the invitation back.\n" +
-			"It needs the account set up by 'sudo qhost update migrate'. An agent cannot run it.",
-		Args: cobra.NoArgs,
+		Long:  controlInviteLong,
+		Args:  cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := requireRoot("control invite"); err != nil {
 				return err
@@ -136,15 +119,60 @@ func newControlInviteCommand(program *cobracli.Program, state *notRunning, secre
 	cmd.Flags().DurationVar(&o.lifetime, "expires", defaultInviteLifetime, "how long the token stays valid, at most 24h")
 	cmd.Flags().StringVar(&o.address, "address", "", "address the station connects to (default: first global address of this host)")
 	cmd.Flags().BoolVar(&o.keepKeys, "keep-backup-keys", true, "let the station keep the keys of the backup targets of this host; =false for none")
+	cmd.Flags().StringVar(&o.ownServer, "own-server", "", "with --role propose: let the station run these groups of actions on this host without an approval, all when no group is named")
+	cmd.Flags().Lookup("own-server").NoOptDefVal = allGroups
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
 }
+
+const controlInviteLong = "Runs the action control.invite of 'qhost host apply' as root and prints a token, once. The token is one line to\n" +
+	"paste into the control station. It holds the address and SSH port of this host, the type and SHA256 fingerprint\n" +
+	"of its host key, the id and role the station gets, the end of the invitation and the private key of a single-use\n" +
+	"login. The action adds the public part of that key to the key file of the account of the role, " + control.StationUser + " or\n" +
+	control.StationProposeUser + ". The key allows one forced command that registers the permanent key of the station and\n" +
+	"nothing else, and sshd refuses it after the end time; it is not a control station and answers no question. The\n" +
+	"token is not stored and not logged, and cannot be shown again: invite again if it is lost. --role is read, the\n" +
+	"default, for a station that only asks for the status, load, alerts, last backup, open updates and stacks of this\n" +
+	"host, or propose for one that may also send proposals, which change nothing until an administrator of this host\n" +
+	"applies them.\n" +
+	"A station needs an approval for every change unless --own-server is given, for a station that is yours as this host\n" +
+	"is: with --role propose it then runs the groups of actions of 'qhost control permission' on this host without an\n" +
+	"approval from the start, all of them or those named as --own-server=<group>,<group>. Whoever takes over that\n" +
+	"control station can do all of this on this host. The invitation gives the groups it shows, a later version of qhost\n" +
+	"adds none, and only the key that the holder of the token couples gets them. An invitation that ends unused or is\n" +
+	"taken back gives nothing. 'qhost control permission' lists and changes the permissions. The station needs a release\n" +
+	"of qhost that knows such a token; an earlier one refuses it before it connects.\n" +
+	"--expires is a duration, default 1h, at most 24h. --address is what the station connects to, by default the first\n" +
+	"global address of this host. By default the station also keeps the keys of the backup targets of this host, so that the backups can still\n" +
+	"be read when this host is lost: each key is encrypted so that only the station reads it, and the station gets\n" +
+	"neither the address of a target nor the access to it. --keep-backup-keys=false leaves that out. It holds for the\n" +
+	"pairing, so a station that is coupled already changes it only by coupling again: remove it here and invite it\n" +
+	"anew. For targets that are set up already, run 'sudo qhost backup target keep-keys' once the station is coupled.\n" +
+	"It first shows the sentence and the exact commands on standard error; without --confirm it stops there\n" +
+	"with exit code 2. The journal keeps the previous key file, so that 'qhost host undo' takes the invitation back.\n" +
+	"It needs the account set up by 'sudo qhost update migrate'. An agent cannot run it."
 
 // inviteOptions are the options of control invite.
 type inviteOptions struct {
 	id, role, address string
 	lifetime          time.Duration
 	keepKeys          bool
+	// ownServer is allGroups, a list of groups with commas, or empty for an approval of every change.
+	ownServer string
+}
+
+// allGroups stands for every group of this version in --own-server.
+const allGroups = "all"
+
+// groups are the groups --own-server gives.
+func (o inviteOptions) groups() []string {
+	switch o.ownServer {
+	case "":
+		return nil
+	case allGroups:
+		return stationperms.Groups()
+	}
+	return strings.Split(o.ownServer, ",")
 }
 
 func checkInviteOptions(o *inviteOptions) error {
@@ -160,6 +188,8 @@ func checkInviteOptions(o *inviteOptions) error {
 		return usageFailure("the id of a control station has 1 to 32 lowercase letters, digits and dashes", "Choose another --id.")
 	case o.role != pairtoken.RoleRead && o.role != pairtoken.RolePropose:
 		return usageFailure("the role of a control station is read or propose", "Leave out --role for read, or use --role propose.")
+	case o.ownServer != "" && o.role != pairtoken.RolePropose:
+		return usageFailure("--own-server needs --role propose: a station of the role read runs nothing on this host", "Add --role propose, or leave out --own-server.")
 	case o.lifetime <= 0 || o.lifetime > hostchange.MaxInviteLifetime:
 		return usageFailure("--expires must be more than 0 and at most 24h", "Use a duration such as 30m, 1h or 24h.")
 	case o.address != "" && !control.ValidHostAddress(o.address):
@@ -203,7 +233,7 @@ func invite(c *cobra.Command, program *cobracli.Program, secrets *redact.Redacto
 	}
 	expires := changeEnv.now().UTC().Truncate(time.Second).Add(o.lifetime)
 	token, err := pairtoken.Encode(pairtoken.Token{Address: o.address, Port: info.Port, HostKeyType: info.KeyType,
-		HostKeyFingerprint: info.Fingerprint, ID: o.id, Role: o.role, Expires: expires, Key: private})
+		HostKeyFingerprint: info.Fingerprint, ID: o.id, Role: o.role, Expires: expires, Key: private, OwnServer: o.ownServer != ""})
 	if err != nil {
 		return changeFailed(err)
 	}
@@ -213,11 +243,15 @@ func invite(c *cobra.Command, program *cobracli.Program, secrets *redact.Redacto
 		o.address, info.Port, info.KeyType, info.Fingerprint, o.id, o.role, expires.Format("2006-01-02 15:04:05"))
 	unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 	args := []string{hostchange.ActionControlInvite, o.id, expires.Format(stationkeys.ExpiryLayout), blob}
-	switch {
-	case o.keepKeys:
-		args = append(args, o.role, hostchange.InviteKeepKeys)
-	case o.role != pairtoken.RoleRead:
+	if o.keepKeys || o.role != pairtoken.RoleRead {
 		args = append(args, o.role)
+	}
+	if o.keepKeys {
+		args = append(args, hostchange.InviteKeepKeys)
+	}
+	if o.ownServer != "" {
+		args = append(append(args, hostchange.InviteOwnServer, info.Fingerprint), o.groups()...)
+		_, _ = fmt.Fprintln(c.ErrOrStderr(), "The control station needs a release of qhost that knows a token for an own server; an earlier one refuses it before it connects.")
 	}
 	if unconfirmed == nil {
 		_, _ = fmt.Fprintln(c.ErrOrStderr(), "The token is shown only once and cannot be read again.")

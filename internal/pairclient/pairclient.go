@@ -23,6 +23,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/pairings"
 	"github.com/castrowithcee/qatlas-host/internal/pairtoken"
 	"github.com/castrowithcee/qatlas-host/internal/stationdial"
+	"github.com/castrowithcee/qatlas-host/internal/stationorder"
 )
 
 // Limit bounds the whole exchange: the limit of the other host for a pairing and a little more, so that its answer
@@ -57,6 +58,13 @@ func Redeem(ctx context.Context, tok pairtoken.Token, relay *pairings.Relay, key
 	if err != nil || key.Type() != ssh.KeyAlgoED25519 || !known {
 		return Result{}, control.NewError(control.CodeTokenInvalid, "the token holds a key or a host key type this program cannot use")
 	}
+	req := controlserve.PairRequest{V: control.Version, Key: strings.TrimSpace(string(ssh.MarshalAuthorizedKey(key)))}
+	// Only the host of such a token knows the field; every other one refuses it.
+	if tok.OwnServer {
+		if req.Voucher, err = stationorder.Vouch(signer, tok.HostKeyFingerprint, tok.ID, strings.TrimPrefix(req.Key, ssh.KeyAlgoED25519+" ")); err != nil {
+			return Result{}, control.NewError(control.CodeTokenInvalid, "the single-use key of the token cannot vouch for the key of this program")
+		}
+	}
 	ctx, cancel := context.WithTimeout(ctx, limit)
 	defer cancel()
 	attempt := func(recipient string) (Result, error) {
@@ -65,7 +73,8 @@ func Redeem(ctx context.Context, tok pairtoken.Token, relay *pairings.Relay, key
 			return Result{}, err
 		}
 		defer conn.Close()
-		return exchange(conn.Client, tok, key, recipient)
+		req.Escrow = recipient
+		return exchange(conn.Client, tok.ID, req)
 	}
 	res, err := attempt(recipient)
 	if errors.Is(err, errFieldUnknown) {
@@ -104,9 +113,8 @@ var errUnclear = control.NewError(control.CodePairUnclear,
 	"the key was sent, but no valid answer came back; the other host may be paired already")
 
 // exchange sends the request line and reads the one answer line.
-func exchange(client *ssh.Client, tok pairtoken.Token, key ssh.PublicKey, recipient string) (Result, error) {
-	line, err := json.Marshal(controlserve.PairRequest{V: control.Version, Key: strings.TrimSpace(string(ssh.MarshalAuthorizedKey(key))),
-		Escrow: recipient})
+func exchange(client *ssh.Client, id string, req controlserve.PairRequest) (Result, error) {
+	line, err := json.Marshal(req)
 	if err != nil {
 		return Result{}, err
 	}
@@ -127,7 +135,7 @@ func exchange(client *ssh.Client, tok pairtoken.Token, key ssh.PublicKey, recipi
 	if err != nil || len(raw) > maxAnswer {
 		return Result{}, errUnclear
 	}
-	return parseAnswer(raw, tok.ID, recipient != "")
+	return parseAnswer(raw, id, req.Escrow != "")
 }
 
 type answer struct {

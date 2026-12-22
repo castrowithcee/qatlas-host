@@ -1,7 +1,8 @@
 // Package stationorder signs and checks the order of a control station: one action it wants a host to run without an
 // approval. The station signs with the key the host holds of it, so the order proves who gave it, no matter who hands
 // it over. An order names the one host it is for, ends after a short time and carries a number of its own, so that
-// whoever runs it can refuse a second use. Whether the action is allowed is not decided here.
+// whoever runs it can refuse a second use. Whether the action is allowed is not decided here. The package also makes
+// and checks the voucher by which an invitation passes what it allows on to the key of the station; see Vouch.
 package stationorder
 
 import (

@@ -23,7 +23,8 @@ func Groups() []string { return slices.Sorted(maps.Keys(groups)) }
 func Actions(group string) []string { return slices.Clone(groups[group]) }
 
 // Allowed reports whether a permission of list lets the station, which holds the key with the SHA256 fingerprint key
-// right now, run action at now.
+// right now, run action at now. A permission of an invitation allows nothing here before its Key is set to the one the
+// invitation vouched for.
 func Allowed(list []Permission, station, key, action string, now time.Time) bool {
 	return key != "" && slices.ContainsFunc(list, func(p Permission) bool {
 		return p.Station == station && p.Key == key && !p.Expired(now) && slices.Contains(groups[p.Group], action)
