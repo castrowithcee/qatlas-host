@@ -9,7 +9,21 @@ import (
 	"github.com/castrowithcee/qatlas-kit/i18n"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/controlview"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 )
+
+// TestAStationAndAHostKnowTheSameServiceNames keeps the check of the form alike to that of the host, whose package does
+// not build for every system the form runs on.
+func TestAStationAndAHostKnowTheSameServiceNames(t *testing.T) {
+	template := "getty@.service"
+	for _, name := range []string{"nginx.service", strings.Replace(template, "@", "@tty1", 1), template, "ssh.socket", "nginx", "", "-x.service", "a b.service",
+		strings.Repeat("a", 247) + ".service", strings.Repeat("a", 248) + ".service"} {
+		if own, host := controlview.ValidUnit(name), hostservices.ValidUnit(name) == nil; own != host {
+			t.Errorf("%q: the form says %v, the host %v", name, own, host)
+		}
+	}
+}
 
 // demoProposals are proposals of invented values in every state the list words.
 func demoProposals() []control.StationProposal {
@@ -103,7 +117,7 @@ func TestControlProposeRecipeOffersOnlyWhatCanBeProposed(t *testing.T) {
 	h := demoProposeHosts()
 	m := proposeModel(t, i18n.English, h, wideWidth, 80)
 	send(m, "p")
-	if m.set.form == nil || m.set.form.kind != formCtlRecipe {
+	if m.set.form == nil || m.set.form.title != "title.ctlrecipe" {
 		t.Fatal("the recipe form did not open")
 	}
 	send(m, "f2", "y")
@@ -160,28 +174,6 @@ func TestControlWithdrawOffersOpenProposalsOnly(t *testing.T) {
 	}
 }
 
-// ctlCodes are every code of the commands about the proposals on a coupled host.
-var ctlCodes = []string{control.CodeControlAreaOff, control.CodeNotCoupled, control.CodeCoupledReadOnly, control.CodeCoupledUnreachable,
-	control.CodeCoupledRejected, control.CodeCoupledTimeout, control.CodeCoupledInvalid, control.CodeCoupledUnsupported,
-	control.CodeCoupledRefused, control.CodeCoupledUnclear, control.CodeHostKeyMismatch}
-
-func TestControlEveryCodeHasATextAndANextStepInBothLanguages(t *testing.T) {
-	for _, lang := range []i18n.Lang{i18n.English, i18n.German} {
-		m := proposeModel(t, lang, demoProposeHosts(), wideWidth, 80)
-		for _, code := range ctlCodes {
-			why, next := m.ctlFailure(&control.Error{Code: code, Message: "host said so"})
-			if why == "" || next == "" || strings.Contains(why+next, "%!") || strings.Contains(why+next, "{") {
-				t.Errorf("%s %s: why %q next %q", lang, code, why, next)
-			}
-		}
-	}
-	m := proposeModel(t, i18n.English, demoProposeHosts(), wideWidth, 80)
-	_, next := m.ctlFailure(&control.Error{Code: control.CodeCoupledUnclear})
-	if !strings.Contains(next, "list") || !strings.Contains(next, "never sent again by itself") {
-		t.Fatalf("unclear points to %q", next)
-	}
-}
-
 func TestControlUnclearSendIsNotRepeatedAndReadsTheList(t *testing.T) {
 	h := demoProposeHosts()
 	h.sendErr = &control.Error{Code: control.CodeCoupledUnclear, Message: "no valid answer"}
@@ -218,34 +210,4 @@ func TestControlProposalListShowsWhyItCannotBeRead(t *testing.T) {
 	h.listErr = errors.New("boom")
 	send(m, "R")
 	contains(t, m, "boom")
-}
-
-func TestControlAnswersOfAClosedOrChangedViewAreDropped(t *testing.T) {
-	h := demoProposeHosts()
-	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	gen := m.ctl.props.gen
-	send(m, "esc")
-	m.Update(ctlPropListMsg{gen: gen, host: "web.example.org", res: control.ControlProposalsResult{StationProposalsResult: control.StationProposalsResult{Proposals: demoProposals()}}})
-	m.Update(ctlSentMsg{ctlPropListMsg: ctlPropListMsg{gen: gen, host: "web.example.org"}})
-	if m.modal != nil || m.ctl.props.read || m.ctl.props.list != nil {
-		t.Fatalf("an answer of a closed view was taken: %+v", m.ctl.props)
-	}
-	m.Update(ctlSentMsg{ctlPropListMsg: ctlPropListMsg{gen: gen, host: "web.example.org"}, err: &control.Error{Code: control.CodeCoupledUnclear}})
-	if m.modal != nil || !strings.Contains(m.notice, "web.example.org") || !strings.Contains(m.notice, "may have arrived") {
-		t.Fatalf("the result of a proposal is lost after the view closed: %q", m.notice)
-	}
-	send(m, "enter")
-	m.Update(ctlPropListMsg{gen: gen, host: "web.example.org"})
-	if len(m.ctl.props.list) != len(demoProposals())+len(demoStackProposals()) {
-		t.Fatal("an answer of an earlier view replaced the list")
-	}
-}
-
-func TestControlProposalListIsNotStartedTwice(t *testing.T) {
-	h := demoProposeHosts()
-	m := proposeModel(t, i18n.English, h, wideWidth, 80)
-	m.ctl.props.reading = true
-	if cmd := m.readProposals(); cmd != nil {
-		t.Fatal("a second read started while one is under way")
-	}
 }

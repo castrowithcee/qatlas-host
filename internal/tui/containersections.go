@@ -10,6 +10,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // With more than one engine the Containers area has one section per engine, drawn as the sections of the Stacks
@@ -260,7 +261,7 @@ func (m *Model) ctUpdate(msg tea.KeyPressMsg) (open kittui.ItemID, handled bool)
 // ctSectionsView draws the sections one below the other in height rows.
 func (m *Model) ctSectionsView(width, height int) string {
 	t := m.text
-	inner := max(width-panelChrome, 1)
+	inner := max(width-tuiparts.PanelChrome, 1)
 	secs := m.ct.secs
 	need, keep := make([]int, len(secs)), make([]int, len(secs))
 	notes := make([][]string, len(secs))

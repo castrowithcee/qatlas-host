@@ -4,6 +4,8 @@ import (
 	kitview "github.com/castrowithcee/qatlas-kit/doctor/doctorview"
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/controlview"
 )
 
 // keyNote is the one-sentence explanation, English and German, of an own action of the key table. Standard
@@ -126,14 +128,7 @@ var keyNotes = []keyNote{
 	{actTest, "Sends a test message through the chosen channel.", "Sendet eine Testnachricht über den gewählten Kanal."},
 	{actPair, "Pairs this host with another one: the token that host made is pasted and traded for a permanent key.", "Koppelt diesen Host mit einem anderen: Das Token jenes Hosts wird eingefügt und gegen einen dauerhaften Schlüssel getauscht."},
 	{actStationRekey, "Replaces the key this host uses as a control station on every coupled host, without pairing again.", "Ersetzt den Schlüssel, mit dem dieser Host als Leitstelle auftritt, auf jedem gekoppelten Host, ohne neu zu koppeln."},
-	{actCtlUpdates, "Proposes to the coupled host to install all available updates; an administrator there decides.", "Schlägt dem gekoppelten Host vor, alle verfügbaren Updates einzuspielen. Ein Admin dort entscheidet."},
-	{actCtlRecipe, "Proposes to the coupled host to install a software recipe; an administrator there decides.", "Schlägt dem gekoppelten Host vor, ein Software-Rezept zu installieren. Ein Admin dort entscheidet."},
-	{actCtlService, "Proposes to the coupled host to restart one service; an administrator there decides.", "Schlägt dem gekoppelten Host vor, einen Dienst neu zu starten. Ein Admin dort entscheidet."},
-	{actCtlShowKeys, "Shows the backup keys this station keeps of the coupled host in plain text, after the sudo password, also when the host cannot be reached.", "Zeigt die Backup-Schlüssel, die diese Leitstelle vom gekoppelten Host verwahrt, im Klartext, nach dem sudo-Passwort, auch wenn der Host nicht erreichbar ist."},
-	{actCtlGroup, "Puts the marked host into a group, takes it out of its group or starts a new group, after you confirm. A group only orders this list.", "Setzt den markierten Host in eine Gruppe, nimmt ihn aus seiner Gruppe oder beginnt eine neue, nachdem du bestätigt hast. Eine Gruppe ordnet nur diese Liste."},
-	{actCtlRoute, "Sets how this host reaches the marked coupled host: directly at its address, over qrelay or both, or takes the way over qrelay away, after you confirm. Nothing is sent to the host.", "Legt fest, wie dieser Host den markierten gekoppelten Host erreicht: direkt unter seiner Adresse, über qrelay oder beides, oder entfernt den Weg über qrelay, nachdem du bestätigt hast. Es wird nichts an den Host gesendet."},
 	{actStationAccess, "Switches whether the deploy service of a rootless instance of a user who is no administrator answers control stations about its stacks, after you confirm and the sudo password.", "Schaltet um, ob der Deploy-Dienst einer rootless Instanz eines Benutzers ohne Admin-Recht Leitstellen über seine Stacks antwortet, nach deiner Bestätigung und dem sudo-Passwort."},
-	{actCtlWithdraw, "Withdraws an open proposal of this station on the coupled host.", "Zieht einen offenen Vorschlag dieser Leitstelle auf dem gekoppelten Host zurück."},
 	{actInstance, "Chooses the deploy service these settings belong to.", "Wählt den Deploy-Dienst, zu dem diese Einstellungen gehören."},
 	{actBackup, "Opens the backup settings of the stack.", "Öffnet die Sicherungseinstellungen des Stacks."},
 	{actCompose, "Opens the compose file settings of the stack.", "Öffnet die Compose-Einstellungen des Stacks."},
@@ -185,13 +180,26 @@ var keyNotes = []keyNote{
 	{actShowChanges, "Opens the uncommitted changes of the stack folder.", "Öffnet die nicht committeten Änderungen des Stack-Ordners."},
 }
 
-// labelNotes are the sentences of an action that does something else on a screen than its own sentence says,
-// by the label its hint carries there.
-var labelNotes = []struct {
+// The view of a control station explains its own actions.
+func init() {
+	for a, text := range controlview.Notes {
+		keyNotes = append(keyNotes, keyNote{a, text[0], text[1]})
+	}
+	for _, n := range controlview.SharedNotes {
+		labelNotes = append(labelNotes, labelNote{n.Action, n.Label, n.Text[0], n.Text[1]})
+	}
+}
+
+// labelNote is the sentence of an action under one label of a hint.
+type labelNote struct {
 	action kittui.ActionID
 	label  kittui.TextID
 	en, de string
-}{
+}
+
+// labelNotes are the sentences of an action that does something else on a screen than its own sentence says,
+// by the label its hint carries there.
+var labelNotes = []labelNote{
 	{actNext, textKeyZone, "Moves the focus to the next part of the screen.", "Setzt den Fokus auf den nächsten Teil des Bildschirms."},
 	{actPrev, textKeyZone, "Moves the focus to the previous part of the screen.", "Setzt den Fokus auf den vorigen Teil des Bildschirms."},
 	{actNext, kittui.TextKeyComplete, "Completes the path typed in the field.", "Ergänzt den im Feld getippten Pfad."},
@@ -213,10 +221,6 @@ var labelNotes = []struct {
 	{actToggle, textKeyExpand, "Shows the whole content of the proposal instead of its differences.", "Zeigt den ganzen Inhalt des Vorschlags statt seiner Unterschiede."},
 	{actToggle, textKeyCollapse, "Shows the differences of the proposal instead of its whole content.", "Zeigt die Unterschiede des Vorschlags statt seines ganzen Inhalts."},
 	{actRemove, textKeyAsWithdraw, "Withdraws the acceptance of the marked finding, so that it counts again, after asking.", "Nimmt die Akzeptanz des markierten Befunds zurück, damit er wieder zählt, nach Rückfrage."},
-	{actStackRestart, textKeyCtlStRestart, "Proposes to the coupled host to restart the stack you choose; nothing happens there until an administrator approves.", "Schlägt dem gekoppelten Host vor, den gewählten Stack neu zu starten. Dort geschieht nichts, bis ein Admin freigibt."},
-	{actUpdate, textKeyCtlStUpdate, "Proposes to the coupled host to update the stack you choose within its update rule; nothing happens there until an administrator approves.", "Schlägt dem gekoppelten Host vor, den gewählten Stack innerhalb seiner Update-Regel zu aktualisieren. Dort geschieht nichts, bis ein Admin freigibt."},
-	{actDeploy, textKeyCtlStDeploy, "Proposes to the coupled host to roll out the stack you choose from its repository; nothing happens there until an administrator approves.", "Schlägt dem gekoppelten Host vor, den gewählten Stack aus seinem Repository auszurollen. Dort geschieht nichts, bis ein Admin freigibt."},
-	{actRename, textKeyCtlGroupRename, "Renames the group of the marked host or the marked group, after you confirm.", "Benennt die Gruppe des markierten Hosts oder die markierte Gruppe um, nachdem du bestätigt hast."},
 	{actEdit, textKeyEditConflict, "Edits the marked conflict file in the editor, then settles it with the result, after asking.", "Bearbeitet die markierte Konfliktdatei im Editor und löst sie dann mit dem Ergebnis, nach Rückfrage."},
 }
 

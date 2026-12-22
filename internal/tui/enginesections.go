@@ -2,6 +2,7 @@ package tui
 
 import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"slices"
 	"strings"
 
@@ -275,7 +276,7 @@ const listHead = 2
 // needs; when they do not suffice, each keeps a few and the marked one gets the rest.
 func (m *Model) stackSectionsView(width, height int) string {
 	t := m.text
-	inner := max(width-panelChrome, 1)
+	inner := max(width-tuiparts.PanelChrome, 1)
 	need := make([]int, len(m.secs))
 	notes := make([][]string, len(m.secs))
 	for i, s := range m.secs {

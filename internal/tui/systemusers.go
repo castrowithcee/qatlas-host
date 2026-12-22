@@ -14,6 +14,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // Users are created, changed and deleted on Host > Users with a, e (or enter) and x. Each form collects one
@@ -71,14 +72,13 @@ func yesNoChoices() []kittui.Choice {
 }
 
 func choiceField(id string, label, hint kittui.TextID, choices []kittui.Choice, value string) kittui.FormField {
-	return kittui.FormField{ID: kittui.FieldID(id), Kind: kittui.FieldChoice, Label: label, Hint: hint, Choices: choices,
-		Value: kittui.FormValue{Choice: kittui.ChoiceID(value)}}
+	return tuiparts.ChoiceField(id, label, hint, choices, value)
 }
 
 // dataLabel turns a name of the host into a choice label: the catalog has no text for it, so it stands as it is,
 // with no brace a key placeholder could take.
 func dataLabel(s string) kittui.TextID {
-	return kittui.TextID(strings.NewReplacer("{", "(", "}", ")").Replace(s))
+	return tuiparts.DataLabel(s)
 }
 
 // groupChoices are the further groups a user may be put into, by name: existing and without a switch of their

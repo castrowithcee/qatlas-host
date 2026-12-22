@@ -23,8 +23,7 @@ func (m *Model) newLists(text kittui.Translator) (err error) {
 	if m.inbox.list, err = m.newInboxList(text); err != nil {
 		return err
 	}
-	m.ctl.list, err = newHostList(m.keys.Page(string(areaControl)+"/"+string(areaControl)), text)
-	return err
+	return m.buildControl(text)
 }
 
 // refillLists sets the rows of the lists again from what was read, after the lists were built anew.
@@ -42,7 +41,9 @@ func (m *Model) refillLists() {
 		m.fillChangesPage()
 	}
 	m.fillInbox()
-	m.refillHosts()
+	if err := m.buildControl(m.text); err != nil {
+		m.failure = m.text.Lookup(kittui.TextError, err.Error())
+	}
 }
 
 // reloadPlain asks the coupled hosts now when Control is shown, and the changes when their page is.
@@ -51,7 +52,7 @@ func (m *Model) reloadPlain() tea.Cmd {
 		return m.readChangesPage()
 	}
 	if m.area == areaControl {
-		return tea.Batch(m.readHosts(true), m.readProposals())
+		return m.ctl.Reload()
 	}
 	return nil
 }
@@ -72,9 +73,8 @@ func (m *Model) listTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	case m.area == areaInbox && !m.pv.open:
 		open, handled := m.inbox.list.Update(msg)
 		return m.openInboxRow(open), handled
-	case m.area == areaControl && !m.ctl.open:
-		open, handled := m.ctl.list.Update(msg)
-		return m.openHost(open), handled
+	case m.area == areaControl && !m.ctl.Open():
+		return m.ctl.Update(msg)
 	}
 	return nil, false
 }
@@ -82,5 +82,5 @@ func (m *Model) listTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 // scrolls reports whether the screen shows a text that scrolls, which gets a position counter.
 func (m *Model) scrolls() bool {
 	return m.area == areaDetail || m.area == areaContainers && m.ctv.open || (m.area == areaProposals || m.area == areaInbox) && m.pv.open ||
-		m.area == areaControl && m.ctl.open || m.modal != nil && m.modal.sheet()
+		m.area == areaControl && m.ctl.Open() || m.modal != nil && m.modal.sheet()
 }

@@ -1,6 +1,10 @@
 package tui
 
-import kittui "github.com/castrowithcee/qatlas-kit/tui"
+import (
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
+)
 
 // The texts of Host > Changes and Host > Log. The sentences and commands of the journal and the action words of
 // the action log are what the root command and the host service report; they come in as arguments in English.
@@ -36,8 +40,8 @@ const (
 	textLogReading      kittui.TextID = "hostlog.reading"
 	textLogEmpty        kittui.TextID = "hostlog.empty"
 	textLogNoChannel    kittui.TextID = "hostlog.nochannel"
-	textLogNotRunning   kittui.TextID = "hostlog.notrunning"
-	textLogNoAccess     kittui.TextID = "hostlog.noaccess"
+	textLogNotRunning                 = tuiparts.TextServiceDown
+	textLogNoAccess                   = tuiparts.TextServiceNoAccess
 	textLogFailed       kittui.TextID = "hostlog.failed"
 	textLogStale        kittui.TextID = "hostlog.stale"
 	textLogSuccess      kittui.TextID = "hostlog.success"
@@ -87,11 +91,10 @@ func changesEnglish() map[kittui.TextID]string {
 		textUndoNote:       "Runs with sudo and goes into the journal. The undo itself cannot be undone.",
 		textUndoDone:       "Journal entry %s. An undo is not undone.",
 
-		textLogReading:      "Reading the action log...",
-		textLogEmpty:        "The action log holds no entry yet.",
-		textLogNoChannel:    "The action log cannot be read here: the interface has no way to reach the host service.",
-		textLogNotRunning:   "The host service is not running. Start it with sudo systemctl start qhost.",
-		textLogNoAccess:     "qhost is reserved for administrators (sudo).",
+		textLogReading:   "Reading the action log...",
+		textLogEmpty:     "The action log holds no entry yet.",
+		textLogNoChannel: "The action log cannot be read here: the interface has no way to reach the host service.",
+
 		textLogFailed:       "The action log cannot be read: %s",
 		textLogStale:        "The host was changed since the action log was read. Press {reload} to read it again.",
 		textLogSuccess:      "success",
@@ -142,11 +145,10 @@ func changesGerman() map[kittui.TextID]string {
 		textUndoNote:       "Läuft mit sudo und steht im Journal. Das Rückgängigmachen selbst lässt sich nicht rückgängig machen.",
 		textUndoDone:       "Journaleintrag %s. Ein Rückgängigmachen wird nicht rückgängig gemacht.",
 
-		textLogReading:      "Das Aktionsprotokoll wird gelesen...",
-		textLogEmpty:        "Das Aktionsprotokoll enthält noch keinen Eintrag.",
-		textLogNoChannel:    "Das Aktionsprotokoll lässt sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
-		textLogNotRunning:   "Der Host-Dienst läuft nicht. Starte ihn mit sudo systemctl start qhost.",
-		textLogNoAccess:     "qhost ist Administratoren vorbehalten (sudo).",
+		textLogReading:   "Das Aktionsprotokoll wird gelesen...",
+		textLogEmpty:     "Das Aktionsprotokoll enthält noch keinen Eintrag.",
+		textLogNoChannel: "Das Aktionsprotokoll lässt sich hier nicht lesen: Die Oberfläche erreicht den Host-Dienst nicht.",
+
 		textLogFailed:       "Das Aktionsprotokoll lässt sich nicht lesen: %s",
 		textLogStale:        "Der Host wurde geändert, seit das Aktionsprotokoll gelesen wurde. Drücke {reload}, um es neu zu lesen.",
 		textLogSuccess:      "Erfolg",

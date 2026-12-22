@@ -1,19 +1,23 @@
 package tui
 
-import kittui "github.com/castrowithcee/qatlas-kit/tui"
+import (
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
+)
 
 // The constructors of the fields the forms are built from.
 
 func choice(id string, label kittui.TextID) kittui.Choice {
-	return kittui.Choice{ID: kittui.ChoiceID(id), Label: label}
+	return tuiparts.Choice(id, label)
 }
 
 func textField(id string, label, hint kittui.TextID, value string) kittui.FormField {
-	return kittui.FormField{ID: kittui.FieldID(id), Kind: kittui.FieldText, Label: label, Hint: hint, Value: kittui.FormValue{Text: value}}
+	return tuiparts.TextField(id, label, hint, value)
 }
 
 func maskedField(id string, label, hint kittui.TextID) kittui.FormField {
-	return kittui.FormField{ID: kittui.FieldID(id), Kind: kittui.FieldMasked, Label: label, Hint: hint}
+	return tuiparts.MaskedField(id, label, hint)
 }
 
 // pathField is a path field of a form; priority are the entries it offers first.
