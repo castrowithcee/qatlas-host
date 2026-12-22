@@ -251,7 +251,7 @@ scenario_read_access() {
 	ensure_user e2e-viewer
 	ensure_user e2e-outsider
 	docker exec "$host" usermod -aG qhost e2e-viewer || fail 'cannot add e2e-viewer to the group qhost'
-	if docker exec "$host" id -nG e2e-viewer | tr ' ' '\n' | grep -qx sudo; then fail 'e2e-viewer is in the group sudo'; fi
+	if docker exec "$host" id -nG e2e-viewer | tr ' ' '\n' | grep -qx "$(admin_group)"; then fail "e2e-viewer is in the group $(admin_group)"; fi
 	if docker exec "$host" id -nG e2e-outsider | tr ' ' '\n' | grep -qx qhost; then fail 'e2e-outsider is in the group qhost'; fi
 	for cmd in 'qhost status' 'qhost stack list' 'qhost stack runs' "qhost stack log $run" "qhost container logs $name"; do
 		if out=$(as_user e2e-viewer "$cmd 2>&1"); then fail "'$cmd' succeeded for e2e-viewer: $out"; fi

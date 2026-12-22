@@ -10,11 +10,11 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
-	"charm.land/lipgloss/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // containerInterval is how often the Containers area reads the container engine again while it is shown.
@@ -365,16 +365,11 @@ type field struct {
 
 // fieldLines draws the fields with the labels aligned.
 func (m *Model) fieldLines(fields []field, width int) []string {
-	labelWidth := 0
-	for _, f := range fields {
-		labelWidth = max(labelWidth, lipgloss.Width(kittui.Escape(f.label)))
-	}
-	out := make([]string, len(fields))
+	all := make([]tuiparts.Field, len(fields))
 	for i, f := range fields {
-		out[i] = "  " + m.styles.Render(kittui.StyleHint, kittui.Pad(kittui.Escape(f.label), labelWidth)) + "  " +
-			m.styles.Render(f.tone, m.styles.Truncate(kittui.Escape(f.value), max(width-labelWidth-4, 1)))
+		all[i] = tuiparts.Field{Label: f.label, Value: f.value, Tone: f.tone}
 	}
-	return out
+	return tuiparts.FieldLines(m.styles, all, width)
 }
 
 func (m *Model) containerLines(width int) []string {

@@ -11,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/controlview"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
@@ -121,23 +122,12 @@ func (m *Model) fillStations() {
 		if s.KeepsBackupKeys {
 			keeps = t.Lookup(textYes)
 		}
-		items[i] = kittui.ListItem{ID: id, Cells: []string{shown[i], m.stationRoleWord(s.Role), fingerprint, keeps, last}}
+		items[i] = kittui.ListItem{ID: id, Cells: []string{shown[i], controlview.RoleWord(t, s.Role), fingerprint, keeps, last}}
 		p.byID[id] = s
 	}
 	if err := p.list.SetItems(items); err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 	}
-}
-
-// stationRoleWord is the role of a station in words; a role this version does not know stands as the host reported it.
-func (m *Model) stationRoleWord(role string) string {
-	switch role {
-	case control.StationRoleRead:
-		return m.text.Lookup(textRoleRead)
-	case control.StationRolePropose:
-		return m.text.Lookup(textRolePropose)
-	}
-	return kittui.Escape(role)
 }
 
 // stationKeysFile is the key file that holds the stations of role.
@@ -216,8 +206,8 @@ func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	if p.list.Searching() {
 		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
 	}
-	own = append(append(own, m.stationAccessHints()...), kittui.Hint{Action: actAdd, Label: textKeyInvite, Priority: 3}, kittui.Hint{Action: actPair, Label: textKeyPair, Priority: 3},
-		kittui.Hint{Action: actStationRekey, Label: textKeyStationRekey, Priority: 3})
+	own = append(append(own, m.stationAccessHints()...), kittui.Hint{Action: actAdd, Label: textKeyInvite, Priority: 3}, kittui.Hint{Action: actPair, Label: controlview.TextKeyPair, Priority: 3},
+		kittui.Hint{Action: actStationRekey, Label: controlview.TextKeyRekey, Priority: 3})
 	if len(p.items) == 0 {
 		return append(own, common...)
 	}
@@ -232,7 +222,7 @@ func (m *Model) stationFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 }
 
 func (m *Model) stationButtons() []kittui.Hint {
-	out := []kittui.Hint{pageButton(actAdd, textKeyInvite), pageButton(actPair, textKeyPair), pageButton(actStationRekey, textKeyStationRekey)}
+	out := []kittui.Hint{pageButton(actAdd, textKeyInvite), pageButton(actPair, controlview.TextKeyPair), pageButton(actStationRekey, controlview.TextKeyRekey)}
 	if len(m.sys.stn.access) > 0 {
 		out = append(out, pageButton(actStationAccess, textKeyStationAccess))
 	}

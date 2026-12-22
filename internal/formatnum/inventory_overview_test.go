@@ -68,6 +68,7 @@ var overview = map[string]struct {
 	"station-orders/<number>.json":                                                      {Reason: "the used orders are below /var/lib/qhost-host, root 0700, which no service may read; their number is bounded"},
 	"station-orders/removed-until.json":                                                 {Reason: "one number below /var/lib/qhost-host, root 0700, which no service may read"},
 	"journal/<id>.json":                                                                 {Reason: "the journal is below /var/lib/qhost-host, root 0700, which no service may read"},
+	"restore-accounts/<snapshot>.json":                                                  {Reason: "in the folder of the host changes, which only root reads"},
 	"stacks-repo.json (earlier format, read for the transition)":                        {Reason: "a format of an earlier release that is only read"},
 	"control-pairings.json":                                                             {Reason: "the hosts this instance is coupled to; no list or storage view shows them yet"},
 	"removals/<stack>.json":                                                             {Reason: "the record of an unfinished removal, a few lines that go when the removal is complete"},

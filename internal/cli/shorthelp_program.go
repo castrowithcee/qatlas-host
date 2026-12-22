@@ -36,6 +36,7 @@ Example:
 - Its main points are switched with the left and right keys on the tab line or with the menu (m): Overview, Host, Security, Monitoring, Network (only where a Tailscale or NetBird client is found), Deployment and Platform. ? opens the help, R reads the service again, q quits.
 - Every action first asks; the mouse works too, with a click doing what the key does.
 - It needs a terminal on standard input and output. Root and administrators in the group qhost may open it; without sudo a change shows its sudo command and runs it after y.
+- On a computer without a service of qhost, a user who is not root first gets the interface of the own control station, with only Control and the settings of the device; "manage this host" there leads to the full interface.
 - Device preferences are in ~/.qatlas/qhost/tui.yaml, changed under Platform > General.
 - The header shows the version; "<version> available" beside it starts the update when clicked. QHOST_NO_UPDATE_CHECK=1 turns the check off.
 

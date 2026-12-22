@@ -90,6 +90,12 @@ type User struct {
 	SSHKeys      []SSHKey `json:"ssh_keys"`
 }
 
+// CompleteAdmin reports an administrator as the first setup of a host leaves one: a regular account in the admin group
+// with a password, not ended and with at least one SSH key. What only root can read counts as missing when unknown.
+func (u User) CompleteAdmin() bool {
+	return u.UID != 0 && !u.System && u.Admin && u.Locked != nil && !*u.Locked && u.Expired != nil && !*u.Expired && len(u.SSHKeys) > 0
+}
+
 // Group is one local group. Members include the users whose primary group it is.
 type Group struct {
 	Name    string   `json:"name"`

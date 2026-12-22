@@ -9,6 +9,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	hostareas "github.com/castrowithcee/qatlas-host/internal/areas"
+	"github.com/castrowithcee/qatlas-host/internal/controlview"
 	"github.com/castrowithcee/qatlas-host/internal/host/firstsetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
@@ -133,7 +134,7 @@ func fail2banDefault(key string) string {
 var areaChoices = []struct {
 	area  string
 	label kittui.TextID
-}{{hostareas.Deploy, textAreaDeployment}, {hostareas.Control, textAreaControl}}
+}{{hostareas.Deploy, textAreaDeployment}, {hostareas.Control, controlview.TextArea}}
 
 // fsAreaOn is whether the area is shown now.
 func (m *Model) fsAreaOn(area string) bool {

@@ -11,7 +11,7 @@ import (
 )
 
 func TestArchitecture(t *testing.T) {
-	archtest.Check(t, os.DirFS("."), append(slices.Concat(hostRules(), commandRules(), stationRules()), []archtest.Rule{
+	archtest.Check(t, os.DirFS("."), append(slices.Concat(hostRules(), commandRules(), interfaceRules(), stationRules()), []archtest.Rule{
 		{
 			Name:  "service-stays-below-the-command-surface",
 			Files: archtest.Files{Under: []string{"internal/service"}, Tests: archtest.WithTests},
@@ -180,8 +180,8 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "hostchange-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostchange"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/ownermap", "internal/idmap", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/hostfirewall", "internal/host/hostsecurity", "internal/host/profile", "internal/host/backuptarget", "internal/host/backuprun", "internal/host/vpnhub", "internal/host/netshow", "internal/backupforeign", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/keyescrow", "internal/stationperms", "internal/formatnum", "internal/formatnum/formatnumtest"),
-			Hint:  "the host changes read the host through hostadmin, hostservices, pkgmgr, hostfirewall, hostsecurity, profile and backupforeign, turn the recipes of internal/software, the backup targets, the regular backup, the VPN hub and the network display into actions, encrypt backup keys for a control station, write what a control station may run without an approval, move the owners of a rootless engine into the range of another with their ID mappings and import no other package of the module",
+			Check: archtest.AllowImports("internal/host/ownermap", "internal/host/oldaccounts", "internal/idmap", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/hostfirewall", "internal/host/hostsecurity", "internal/host/profile", "internal/host/backuptarget", "internal/host/backuprun", "internal/host/vpnhub", "internal/host/netshow", "internal/backupforeign", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/keyescrow", "internal/stationperms", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Hint:  "the host changes read the host through hostadmin, hostservices, pkgmgr, hostfirewall, hostsecurity, profile and backupforeign, turn the recipes of internal/software, the backup targets, the regular backup, the VPN hub and the network display into actions, encrypt backup keys for a control station, write what a control station may run without an approval, move the owners of a rootless engine into the range of another with their ID mappings, compare the accounts of an old server with those here and import no other package of the module",
 		},
 		{
 			Name:  "host-service-reads-the-tool-table-in-tests-only",
@@ -210,7 +210,7 @@ func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
 	pkgs := []string{"./internal/control", "./internal/client", "./internal/stationquery", "./internal/pairclient", "./internal/pairings",
 		"./internal/pairtoken", "./internal/hostwatch", "./internal/station", "./internal/stationdial", "./internal/stationorder", "./internal/ownstation"}
 	// The commands of the station also reach the software recipes, to refuse a recipe for another host that needs a person.
-	commands := []string{"./internal/controlcli", "./internal/clitext"}
+	commands := []string{"./internal/controlcli", "./internal/clitext", "./internal/tuiparts", "./internal/controlview", "./internal/stationtui", "./tuidocs/own"}
 	run := func(args ...string) string {
 		cmd := exec.Command("go", args...)
 		cmd.Env = append(os.Environ(), "GOOS=darwin", "CGO_ENABLED=0")
@@ -244,6 +244,19 @@ func commandRules() []archtest.Rule {
 			Check: archtest.AllowImports("internal/areas", "internal/client", "internal/clitext", "internal/control", "internal/ownstation", "internal/pairclient/pairclienttest",
 				"internal/pairtoken", "internal/software/recipes", "internal/station"),
 			Hint: "the commands of a control station also run in the program for macOS, so they reach the host service only through the backend they are given and know no package of the host administration or of the command surface of a host",
+		},
+	}
+}
+
+// interfaceRules keep the interface of a control station, which also runs on macOS, free of what administers a host.
+func interfaceRules() []archtest.Rule {
+	return []archtest.Rule{
+		{
+			Name:  "station-interface-builds-for-every-system",
+			Files: archtest.Files{Under: []string{"internal/tuiparts", "internal/controlview", "internal/stationtui"}},
+			Check: archtest.AllowImports("internal/client", "internal/control", "internal/controlcli", "internal/controlview", "internal/displayname", "internal/host/usage",
+				"internal/ownstation", "internal/pairings", "internal/pairtoken", "internal/software/recipes", "internal/tuiparts", "tuidocs/own"),
+			Hint: "the page Control and the interface of an own control station also run in the program for macOS, so they reach a station only through the reader they are given and know neither internal/tui nor a package of the host administration",
 		},
 	}
 }
@@ -290,13 +303,13 @@ func stationRules() []archtest.Rule {
 		},
 		{
 			Name:  "stations-start-a-program-in-stationdial-only",
-			Files: archtest.Files{Under: []string{"internal/stationquery", "internal/pairclient", "internal/hostwatch", "internal/station", "internal/ownstation", "internal/pairings", "internal/controlcli"}, Except: []string{"internal/pairclient/pairclienttest"}},
+			Files: archtest.Files{Under: []string{"internal/stationquery", "internal/pairclient", "internal/hostwatch", "internal/station", "internal/ownstation", "internal/pairings", "internal/controlcli", "internal/controlview", "internal/stationtui"}, Except: []string{"internal/pairclient/pairclienttest"}},
 			Check: archtest.ForbidImportPaths(archtest.Exact("os/exec")),
 			Hint:  "qrelay is the one program a control station starts, and stationdial passes it checked names as single arguments",
 		},
 		{
 			Name:  "stations-reach-a-host-through-stationdial-only",
-			Files: archtest.Files{Under: []string{"internal/stationquery", "internal/pairclient", "internal/hostwatch", "internal/station", "internal/ownstation", "internal/controlcli"}, Except: []string{"internal/pairclient/pairclienttest"}},
+			Files: archtest.Files{Under: []string{"internal/stationquery", "internal/pairclient", "internal/hostwatch", "internal/station", "internal/ownstation", "internal/controlcli", "internal/controlview", "internal/stationtui"}, Except: []string{"internal/pairclient/pairclienttest"}},
 			Check: archtest.ForbidSelectors("golang.org/x/crypto/ssh", "Dial", "NewClientConn", "InsecureIgnoreHostKey"),
 			Hint:  "stationdial checks the host key on every way to a host and decides about the next way, so no other package of a control station opens a connection",
 		},

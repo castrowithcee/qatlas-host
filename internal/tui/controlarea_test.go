@@ -158,15 +158,15 @@ func TestControlRefreshDoesNotBlock(t *testing.T) {
 	h := demoHosts()
 	m := controlModel(t, i18n.English, h, wideWidth, 20)
 	cmd := m.reloadAll()
-	if cmd == nil || !m.ctl.refresh {
+	if cmd == nil {
 		t.Fatal("the refresh did not start")
 	}
 	contains(t, m, "Asking the hosts now", "web.example.org")
-	if again := m.readHosts(true); again != nil {
+	if again := m.ctl.Read(true); again != nil {
 		t.Fatal("a second refresh started while one is under way")
 	}
 	drain(m, cmd)
-	if m.ctl.refresh || strings.Contains(m.render(), "Asking the hosts now") {
+	if strings.Contains(m.render(), "Asking the hosts now") {
 		t.Fatal("the note stays after the answer")
 	}
 }
@@ -220,7 +220,7 @@ func TestControlHostViewShowsEveryField(t *testing.T) {
 		}
 	}
 	send(m, "esc")
-	if m.ctl.open {
+	if m.ctl.Open() {
 		t.Fatal("esc did not close the view")
 	}
 }
@@ -274,12 +274,16 @@ func TestControlHostViewDrawsForeignTextAsText(t *testing.T) {
 
 func TestControlHostViewScrollsAndKeepsAfterRefresh(t *testing.T) {
 	m := controlModel(t, i18n.English, demoHosts(), narrowWidth, 12)
-	send(m, "enter", "pgdown")
-	if m.ctl.top == 0 {
+	send(m, "enter")
+	m.render()
+	top := m.scrollNote
+	send(m, "pgdown")
+	m.render()
+	if top == "" || m.scrollNote == top {
 		t.Fatal("the view did not scroll")
 	}
 	send(m, "R")
-	if !m.ctl.open {
+	if !m.ctl.Open() {
 		t.Fatal("a reload closed the view")
 	}
 }

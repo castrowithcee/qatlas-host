@@ -33,9 +33,9 @@ func (m *Model) hostPageAction(id kittui.ActionID) func() tea.Cmd {
 	case m.sys.page == pageStations && id == actAdd:
 		return m.openStationInvite
 	case m.sys.page == pageStations && id == actPair:
-		return m.openStationPair
+		return m.ctl.OpenPair
 	case m.sys.page == pageStations && id == actStationRekey:
-		return m.askStationRekey
+		return m.ctl.AskRekey
 	case m.sys.page == pageStations && id == actStationAccess:
 		return m.openStationAccess
 	}

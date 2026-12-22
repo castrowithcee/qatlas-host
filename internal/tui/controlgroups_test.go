@@ -42,9 +42,6 @@ func TestControlSearchFindsTheGroupName(t *testing.T) {
 func TestControlGroupRowOffersOnlyRename(t *testing.T) {
 	m := controlModel(t, i18n.English, demoGroupHosts(), wideWidth, 30)
 	send(m, "home")
-	if _, ok := m.ctl.list.SelectedGroup(); !ok {
-		t.Fatalf("home does not mark a group row:\n%s", m.render())
-	}
 	if s := m.render(); strings.Contains(s, "[ g group ]") || !strings.Contains(s, "[ r rename group ]") {
 		t.Fatalf("bar on a group row:\n%s", s)
 	}
@@ -53,7 +50,7 @@ func TestControlGroupRowOffersOnlyRename(t *testing.T) {
 		t.Fatal("the group form opened without a host")
 	}
 	send(m, "r")
-	if m.set.form == nil || m.set.form.kind != formCtlGroupRename {
+	if m.set.form == nil || m.set.form.title != "title.ctlgrouprename" {
 		t.Fatal("the rename form did not open")
 	}
 	// The group without a name cannot be renamed.
@@ -66,7 +63,7 @@ func TestControlGroupRowOffersOnlyRename(t *testing.T) {
 func TestControlGroupSetAsksWithTheExactCommand(t *testing.T) {
 	m := controlModel(t, i18n.English, demoGroupHosts(), 170, 40)
 	send(m, "end", "g")
-	if m.set.form == nil || m.set.form.kind != formCtlGroup {
+	if m.set.form == nil || m.set.form.title != "title.ctlgroup" {
 		t.Fatal("the group form did not open")
 	}
 	send(m, "right", "f2")

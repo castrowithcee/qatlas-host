@@ -12,6 +12,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 	"github.com/castrowithcee/qatlas-host/internal/updategroup"
 )
 
@@ -114,29 +115,12 @@ func (m *Model) scrollDetail(id kittui.ActionID) {
 
 // scrolled is the first shown line after a scroll key, kept inside a text of total lines shown in rows lines.
 func scrolled(top, total, rows int, id kittui.ActionID) int {
-	page := max(rows-1, 1)
-	switch id {
-	case actUp:
-		top--
-	case actDown:
-		top++
-	case actPageUp:
-		top -= page
-	case actPageDown:
-		top += page
-	case actFirst:
-		top = 0
-	case actLast:
-		top = total
-	default:
-		return top
-	}
-	return max(min(top, total-rows), 0)
+	return tuiparts.Scrolled(top, total, rows, id)
 }
 
 // wheeled is the first shown line after steps notches of the wheel, kept inside the text like a key.
 func wheeled(top, total, rows, steps int) int {
-	return max(min(top+steps*kittui.WheelTextLines, total-rows), 0)
+	return tuiparts.Wheeled(top, total, rows, steps)
 }
 
 // detailView is the stack chosen in Stacks: its versions, changelogs, backups, last runs and functions,
@@ -165,42 +149,24 @@ func (m *Model) detailView(width, height int) string {
 
 // line is text in a style at an indent, cut to the width.
 func (m *Model) line(indent int, style kittui.TextStyle, text string, width int) string {
-	return strings.Repeat(" ", indent) + m.styles.Render(style, m.styles.Truncate(kittui.Escape(text), max(width-indent, 1)))
+	return tuiparts.Line(m.styles, indent, style, text, width)
 }
 
 // wrapped is escaped text broken into lines of the width at an indent; line breaks of the text stay.
 func (m *Model) wrapped(indent int, style kittui.TextStyle, text string, width int) []string {
-	var out []string
-	for _, l := range strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n") {
-		for _, piece := range kittui.Wrap(kittui.Escape(l), max(width-indent, 1)) {
-			out = append(out, strings.Repeat(" ", indent)+m.styles.Render(style, piece))
-		}
-	}
-	return out
+	return tuiparts.Wrapped(m.styles, indent, style, text, width)
 }
 
 func (m *Model) heading(key kittui.TextID, width int) string {
 	return m.line(detailMargin, kittui.StyleActive, m.text.Lookup(key), width)
 }
 
-// panelChrome is what a panel takes of its width: a border and a cell of padding on each side.
-const panelChrome = 4
-
 // framed draws one section in a panel of width cells; the height follows the content, and rows above zero is
 // the most it may take. build lays the content out for the width it is given: the builders indent their
 // lines by detailIndent, so they get that much more than the inside of the panel and the indent is taken off
 // again, which keeps nested indents relative to the inside.
 func (m *Model) framed(title, note string, width, rows int, build func(width int) []string) []string {
-	inner := max(width-panelChrome, 1)
-	body := build(inner + detailIndent)
-	for i, l := range body {
-		body[i] = strings.TrimPrefix(l, strings.Repeat(" ", detailIndent))
-	}
-	height := len(body) + 2
-	if rows > 0 {
-		height = min(height, rows)
-	}
-	return m.styles.Panel(title, note, body, width, height, false)
+	return tuiparts.Framed(m.styles, title, note, width, rows, build)
 }
 
 // detailLines is the whole detail of a stack in width cells.

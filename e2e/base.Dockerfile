@@ -195,6 +195,7 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 	&& dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo \
 	&& dnf install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin docker-ce-rootless-extras \
 		shadow-utils iproute iptables-nft procps-ng slirp4netns which hostname cronie acl perl-interpreter \
+		jq e2fsprogs iputils \
 	&& dnf clean all \
 	&& systemctl enable docker containerd sshd
 
