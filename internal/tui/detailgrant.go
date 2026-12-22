@@ -11,6 +11,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/stationperms"
 )
 
 // The Grants section of the stack detail lists the standing grants of the stack, grants one and withdraws one. Both
@@ -24,11 +25,45 @@ type grantSetup struct{ backup, check bool }
 // grantAdded and grantRemoved are the answers of the two commands.
 type (
 	grantAdded struct {
-		user, action, stack string
-		replaced            bool
+		// Of the grant only what the message names: the user or the station, the action, the stack or all stacks.
+		grant    control.Grant
+		replaced bool
 	}
-	grantRemoved struct{ user, action, stack string }
+	grantRemoved struct{ grant control.Grant }
+	// grantSetupRead are the settings a grant form opens with and the control stations it offers.
+	grantSetupRead struct {
+		res         control.StackSettingsResult
+		stations    []string
+		stationsErr error
+	}
 )
+
+// finish opens the grant form, unless the person moved on meanwhile.
+func (r grantSetupRead) finish(m *Model, _ func(string, ...string)) tea.Cmd {
+	if !m.detailTabTakes(opStackSettingsGrant) {
+		return nil
+	}
+	return m.grantFormFor(r)
+}
+
+// grantStationPrefix marks a control station in the choice of who gets a grant; no user name has a colon.
+const grantStationPrefix = "station:"
+
+// grantHolderText names who has a grant; a control station is never shown as a user.
+func (m *Model) grantHolderText(g control.Grant) string {
+	if g.Station != "" {
+		return m.text.Lookup(textGrantStation, kittui.Escape(g.Station))
+	}
+	return kittui.Escape(g.User)
+}
+
+// grantWhatText is the action of a grant and, for one of all stacks, what that covers.
+func (m *Model) grantWhatText(g control.Grant) string {
+	if g.AllStacks {
+		return m.text.Lookup(textGrantAll)
+	}
+	return m.grantActionText(g.Action)
+}
 
 type grantsMsg struct {
 	stack string
@@ -93,7 +128,8 @@ func (m *Model) grantLeadText(expires string) string {
 // grantStateText is "valid" or the reason the grant does not apply.
 func (m *Model) grantStateText(g control.GrantInfo) string {
 	id, ok := map[string]kittui.TextID{"": textGrantValid, control.GrantExpired: textGrantExpired,
-		control.GrantStackMissing: textGrantStackMissing, control.GrantUserChanged: textGrantUserChanged}[g.Invalid]
+		control.GrantStackMissing: textGrantStackMissing, control.GrantUserChanged: textGrantUserChanged,
+		control.GrantKeyChanged: textGrantKeyChanged, control.GrantNotCoupled: textGrantNotCoupled}[g.Invalid]
 	if !ok {
 		return g.Invalid
 	}
@@ -106,6 +142,9 @@ func (m *Model) grantSectionLines(width int) []string {
 		return note
 	}
 	out := m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textGrantsNote), width)
+	if slices.ContainsFunc(d.grants.Grants, func(g control.GrantInfo) bool { return g.Station != "" }) {
+		out = append(out, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textGrantsNoteStation), width)...)
+	}
 	if d.grants.Problem != "" {
 		out = append(out, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textGrantsProblem, d.grants.Problem), width)...)
 	}
@@ -114,8 +153,8 @@ func (m *Model) grantSectionLines(width int) []string {
 	}
 	userWidth, actionWidth, expiryWidth := 0, 0, 0
 	for _, g := range d.grants.Grants {
-		userWidth = max(userWidth, lipgloss.Width(g.User))
-		actionWidth = max(actionWidth, lipgloss.Width(m.grantActionText(g.Action)))
+		userWidth = max(userWidth, lipgloss.Width(m.grantHolderText(g.Grant)))
+		actionWidth = max(actionWidth, lipgloss.Width(m.grantWhatText(g.Grant)))
 		expiryWidth = max(expiryWidth, lipgloss.Width(m.grantExpiryText(g.Expires)))
 	}
 	for _, g := range d.grants.Grants {
@@ -123,9 +162,14 @@ func (m *Model) grantSectionLines(width int) []string {
 		if g.Invalid != "" {
 			style = kittui.StyleWarn
 		}
-		row := strings.Join([]string{kittui.Pad(g.User, userWidth), kittui.Pad(m.grantActionText(g.Action), actionWidth),
-			kittui.Pad(m.grantExpiryText(g.Expires), expiryWidth), m.grantStateText(g)}, "  ")
-		out = append(out, m.line(detailIndent, style, row, width))
+		row := strings.Join([]string{kittui.Pad(m.grantHolderText(g.Grant), userWidth), kittui.Pad(m.grantWhatText(g.Grant), actionWidth),
+			kittui.Pad(m.grantExpiryText(g.Expires), expiryWidth)}, "  ")
+		// The state says whether the grant counts, so it goes below the row rather than being cut off.
+		if state := m.grantStateText(g); detailIndent+lipgloss.Width(row+"  "+state) <= width {
+			out = append(out, m.line(detailIndent, style, row+"  "+state, width))
+		} else {
+			out = append(out, m.line(detailIndent, style, row, width), m.line(detailIndent+2, style, state, width))
+		}
 	}
 	return out
 }
@@ -150,8 +194,8 @@ func (m *Model) grantUsers() []string {
 	return names
 }
 
-// openGrantForm reads the settings of the stack, which say whether it has a backup and a check; the form opens when
-// they arrive.
+// openGrantForm reads the settings of the stack, which say whether it has a backup and a check, and the control
+// stations; the form opens when they arrive.
 func (m *Model) openGrantForm() tea.Cmd {
 	stack, ok := m.detailStack()
 	if !ok || m.detailBusy() {
@@ -161,22 +205,48 @@ func (m *Model) openGrantForm() tea.Cmd {
 		m.warn(m.text.Lookup(textDetailLoading))
 		return nil
 	}
-	if len(m.grantUsers()) == 0 {
+	stations, hostCtx := m.hostStations, m.ctx
+	if stations == nil && len(m.grantUsers()) == 0 {
 		m.warn(m.text.Lookup(textGrantsNoUsers))
 		return nil
 	}
 	ctx := m.engineCtx(m.stackEngineOf(stack))
-	return m.writeCall(opStackSettingsGrant, stack, func(b Backend) (any, error) { return b.StackSettings(ctx, stack) })
+	return m.writeCall(opStackSettingsGrant, stack, func(b Backend) (any, error) {
+		res, err := b.StackSettings(ctx, stack)
+		out := grantSetupRead{res: res}
+		if err != nil || stations == nil {
+			return out, err
+		}
+		list, stationsErr := stations.StationList(hostCtx)
+		out.stationsErr = stationsErr
+		for _, s := range list.Stations {
+			if s.Role == control.StationRolePropose && control.ValidStationID(s.ID) {
+				out.stations = append(out.stations, s.ID)
+			}
+		}
+		return out, nil
+	})
 }
 
-func (m *Model) grantFormFor(res control.StackSettingsResult) tea.Cmd {
+func (m *Model) grantFormFor(read grantSetupRead) tea.Cmd {
+	res := read.res
 	stack, ok := m.detailStack()
 	if !ok || stack != res.Stack || m.set.form != nil || m.modal != nil {
 		return nil
 	}
-	var users, actions []kittui.Choice
+	var who, actions []kittui.Choice
 	for _, n := range m.grantUsers() {
-		users = append(users, kittui.Choice{ID: kittui.ChoiceID(n), Label: dataLabel(n)})
+		who = append(who, kittui.Choice{ID: kittui.ChoiceID(n), Label: dataLabel(n)})
+	}
+	for _, id := range read.stations {
+		who = append(who, kittui.Choice{ID: kittui.ChoiceID(grantStationPrefix + id), Label: dataLabel(m.text.Lookup(textGrantStation, id))})
+	}
+	if read.stationsErr != nil {
+		m.warn(m.text.Lookup(textGrantsStationsUnread, read.stationsErr.Error()))
+	}
+	if len(who) == 0 {
+		m.warn(m.text.Lookup(textGrantsNoUsers))
+		return nil
 	}
 	for _, a := range control.GrantActions {
 		actions = append(actions, kittui.Choice{ID: kittui.ChoiceID(a), Label: dataLabel(m.grantActionText(a))})
@@ -185,11 +255,16 @@ func (m *Model) grantFormFor(res control.StackSettingsResult) tea.Cmd {
 		return kittui.FormField{ID: kittui.FieldID(id), Kind: kittui.FieldChoice, Label: label, Hint: hint, Choices: cs,
 			Value: kittui.FormValue{Choice: cs[0].ID}}
 	}
-	f := m.newSettingsForm(formGrant, textTitleGrant, []kittui.FormField{
-		pick("user", textFieldGrantUser, textHintGrantUser, users),
+	fields := []kittui.FormField{
+		pick("user", textFieldGrantUser, textHintGrantUser, who),
 		pick("action", textFieldGrantAction, textHintGrantAction, actions),
 		textField("expires", textFieldDetailGrantExpires, textHintDetailGrantExpires, ""),
-	})
+	}
+	// The fingerprint is typed from what the station shows, never taken from this host.
+	if len(read.stations) > 0 {
+		fields = append(fields, textField("key", textFieldPermKey, textHintGrantKey, ""))
+	}
+	f := m.newSettingsForm(formGrant, textTitleGrant, fields)
 	if f == nil {
 		return nil
 	}
@@ -199,15 +274,28 @@ func (m *Model) grantFormFor(res control.StackSettingsResult) tea.Cmd {
 }
 
 func (m *Model) submitGrant(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
-	user, action := string(v["user"].Choice), string(v["action"].Choice)
-	expires := strings.TrimSpace(v["expires"].Text)
+	who, action := string(v["user"].Choice), string(v["action"].Choice)
+	expires, key := strings.TrimSpace(v["expires"].Text), strings.TrimSpace(v["key"].Text)
+	var ps []kittui.FormProblem
 	if expires != "" {
 		if _, err := time.Parse(control.GrantExpiresLayout, expires); err != nil {
-			f.problems(m.bad("expires", textProblemDetailGrantExpires))
-			return nil
+			ps = append(ps, m.bad("expires", textProblemDetailGrantExpires))
 		}
 	}
-	m.askGrantAdd(f.stack, user, action, expires, *f.setup)
+	grant := control.Grant{User: who, Action: action, Stack: f.stack, Expires: expires}
+	if id, ok := strings.CutPrefix(who, grantStationPrefix); ok {
+		grant.User, grant.Station, grant.Key = "", id, key
+		if !stationperms.ValidKey(key) {
+			ps = append(ps, m.bad("key", textProblemPermKey))
+		}
+	} else if key != "" {
+		ps = append(ps, m.bad("key", textProblemGrantKeyUser))
+	}
+	if len(ps) > 0 {
+		f.problems(ps...)
+		return nil
+	}
+	m.askGrantAdd(grant, *f.setup)
 	return nil
 }
 
@@ -229,26 +317,37 @@ func (m *Model) grantSetupText(action string, s grantSetup) string {
 	return text
 }
 
-func (m *Model) askGrantAdd(stack, user, action, expires string, s grantSetup) {
-	engine := m.stackEngineOf(stack)
+func (m *Model) askGrantAdd(g control.Grant, setup grantSetup) {
+	engine := m.stackEngineOf(g.Stack)
 	args := []string{"grant", "add"}
-	if expires != "" {
-		args = append(args, "--expires", expires)
+	if g.Expires != "" {
+		args = append(args, "--expires", g.Expires)
 	}
-	args = m.engineArgs(engine, append(args, "--confirm", "--output", "json", "--", user, action, stack))
-	m.askDetailGrantSudo(sudoAsk{title: textTitleGrant,
-		question:    m.text.Lookup(textAskGrantAdd, kittui.Escape(user), m.grantActionText(action), stack),
-		consequence: m.grantSetupText(action, s), lead: dialogLines([]string{m.grantLeadText(expires)}), args: args},
-		opGrantAdd, user, func(r sudoRun) (any, bool) {
-			var v struct {
-				ID       string `json:"id"`
-				Replaced bool   `json:"replaced"`
-			}
-			if !r.decode(&v) || v.ID == "" {
-				return nil, false
-			}
-			return grantAdded{user: user, action: action, stack: stack, replaced: v.Replaced}, true
-		})
+	question := m.text.Lookup(textAskGrantAdd, kittui.Escape(g.User), m.grantActionText(g.Action), g.Stack)
+	lead := []string{m.grantLeadText(g.Expires)}
+	words := []string{g.User, g.Action, g.Stack}
+	if g.Station != "" {
+		args = append(args, "--station", g.Station, "--key", g.Key)
+		question = m.text.Lookup(textAskGrantAddStation, kittui.Escape(g.Station), m.grantActionText(g.Action), g.Stack)
+		lead = append(lead, m.text.Lookup(textGrantLeadKey, g.Key))
+		words = words[1:]
+	}
+	args = m.engineArgs(engine, append(args, "--confirm", "--output", "json", "--"))
+	m.askDetailGrantSudo(sudoAsk{title: textTitleGrant, question: question, consequence: m.grantSetupText(g.Action, setup),
+		lead: dialogLines(lead), args: append(args, words...)}, opGrantAdd, g.Stack, decodeGrantAdded(g))
+}
+
+func decodeGrantAdded(g control.Grant) func(sudoRun) (any, bool) {
+	return func(r sudoRun) (any, bool) {
+		var v struct {
+			ID       string `json:"id"`
+			Replaced bool   `json:"replaced"`
+		}
+		if !r.decode(&v) || v.ID == "" {
+			return nil, false
+		}
+		return grantAdded{grant: g, replaced: v.Replaced}, true
+	}
 }
 
 // askDetailGrantSudo asks with the command and gives the answer of the run to applySetting, as askSetting does without
@@ -288,9 +387,9 @@ func (m *Model) openGrantPick() tea.Cmd {
 	}
 	items := make([]kittui.ListItem, len(d.grants.Grants))
 	for i, g := range d.grants.Grants {
-		items[i] = kittui.ListItem{ID: kittui.ItemID(g.ID), Cells: []string{g.User, m.grantActionText(g.Action), m.grantExpiryText(g.Expires)}}
+		items[i] = kittui.ListItem{ID: kittui.ItemID(g.ID), Cells: []string{m.grantHolderText(g.Grant), m.grantWhatText(g.Grant), m.grantExpiryText(g.Expires)}}
 	}
-	m.pick = m.newPicker(pickGrant, stack, textTitleGrantRemove, []kittui.Column{{Title: textColUser}, {Title: textColAction},
+	m.pick = m.newPicker(pickGrant, stack, textTitleGrantRemove, []kittui.Column{{Title: textColGrantHolder}, {Title: textColAction},
 		{Title: textColExpires, Flex: true}}, textGrantsNoneToRemove, items)
 	return nil
 }
@@ -301,19 +400,29 @@ func (m *Model) askGrantRemove(stack, id string) {
 	if i < 0 {
 		return
 	}
-	g := m.detail.grants.Grants[i]
-	args := m.engineArgs(m.stackEngineOf(stack), []string{"grant", "remove", "--confirm", "--output", "json", "--", id})
-	m.askDetailGrantSudo(sudoAsk{title: textTitleGrantRemove,
-		question:    m.text.Lookup(textAskGrantRemove, kittui.Escape(g.User), m.grantActionText(g.Action), stack),
-		consequence: m.text.Lookup(textWhatGrantRemove), danger: true, args: args},
-		opGrantRemove, id, func(r sudoRun) (any, bool) {
+	m.askGrantWithdraw(m.detail.grants.Grants[i].Grant, m.stackEngineOf(stack), m.engineArgs)
+}
+
+// askGrantWithdraw asks to withdraw the grant of the deploy service of engine; flag adds --engine to the command.
+func (m *Model) askGrantWithdraw(g control.Grant, engine string, flag func(string, []string) []string) {
+	question := m.text.Lookup(textAskGrantRemove, kittui.Escape(g.User), m.grantActionText(g.Action), g.Stack)
+	what := textWhatGrantRemove
+	switch {
+	case g.AllStacks:
+		question, what = m.text.Lookup(textAskGrantRemoveAll, kittui.Escape(g.Station), engine), textWhatGrantRemoveStation
+	case g.Station != "":
+		question, what = m.text.Lookup(textAskGrantRemoveStation, kittui.Escape(g.Station), m.grantActionText(g.Action), g.Stack), textWhatGrantRemoveStation
+	}
+	args := flag(engine, []string{"grant", "remove", "--confirm", "--output", "json", "--", g.ID})
+	m.askDetailGrantSudo(sudoAsk{title: textTitleGrantRemove, question: question, consequence: m.text.Lookup(what), danger: true, args: args},
+		opGrantRemove, g.ID, func(r sudoRun) (any, bool) {
 			var v struct {
 				Removed bool `json:"removed"`
 			}
 			if !r.decode(&v) || !v.Removed {
 				return nil, false
 			}
-			return grantRemoved{user: g.User, action: g.Action, stack: stack}, true
+			return grantRemoved{grant: g}, true
 		})
 }
 
@@ -325,14 +434,26 @@ func (m *Model) grantAction(id kittui.ActionID) tea.Cmd {
 	return m.openGrantPick()
 }
 
-// grantAddedDone tells that a grant is stored, or that it replaced one, and reads the list again.
+// grantAddedDone tells that a grant is stored, or that it replaced one, and reads the lists again.
 func (m *Model) grantAddedDone(res grantAdded, done func(string, ...string)) tea.Cmd {
-	text := textDoneGrantAdded
-	if res.replaced {
-		text = textDoneGrantReplaced
+	g := res.grant
+	switch {
+	case g.AllStacks:
+		done(m.text.Lookup(textDoneGrantAll, kittui.Escape(g.Station)))
+	case g.Station != "":
+		text := textDoneGrantAddedStation
+		if res.replaced {
+			text = textDoneGrantReplacedStation
+		}
+		done(m.text.Lookup(text, kittui.Escape(g.Station), m.grantActionText(g.Action), g.Stack))
+	default:
+		text := textDoneGrantAdded
+		if res.replaced {
+			text = textDoneGrantReplaced
+		}
+		done(m.text.Lookup(text, kittui.Escape(g.User), m.grantActionText(g.Action), g.Stack))
 	}
-	done(m.text.Lookup(text, kittui.Escape(res.user), m.grantActionText(res.action), res.stack))
-	return m.readGrants()
+	return tea.Batch(m.readGrants(), m.readStationView())
 }
 
 func (g grantAdded) finish(m *Model, done func(string, ...string)) tea.Cmd {
@@ -343,8 +464,16 @@ func (g grantRemoved) finish(m *Model, done func(string, ...string)) tea.Cmd {
 	return m.grantRemovedDone(g, done)
 }
 
-// grantRemovedDone tells that a grant is withdrawn and reads the list again.
+// grantRemovedDone tells that a grant is withdrawn and reads the lists again.
 func (m *Model) grantRemovedDone(res grantRemoved, done func(string, ...string)) tea.Cmd {
-	done(m.text.Lookup(textDoneGrantRemoved, kittui.Escape(res.user), m.grantActionText(res.action), res.stack))
-	return m.readGrants()
+	g := res.grant
+	switch {
+	case g.AllStacks:
+		done(m.text.Lookup(textDoneGrantRemovedAll, kittui.Escape(g.Station)))
+	case g.Station != "":
+		done(m.text.Lookup(textDoneGrantRemovedStation, kittui.Escape(g.Station), m.grantActionText(g.Action), g.Stack))
+	default:
+		done(m.text.Lookup(textDoneGrantRemoved, kittui.Escape(g.User), m.grantActionText(g.Action), g.Stack))
+	}
+	return tea.Batch(m.readGrants(), m.readStationView())
 }

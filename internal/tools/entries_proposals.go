@@ -23,5 +23,15 @@ func init() {
 		hostCmd("control.orders", ClassRead, "List the latest orders of this host that a coupled host still keeps, newest first: action, target, state and start. Asks that host over SSH each time.",
 			object([]string{"host"}, props{"host": str()}), "control order"),
 		hostCmd("control.order-status", ClassRead, "Show how an order of this host stands on a coupled host: running, done, failed or unclear, with a fixed reason where it has one, the ports the software needs open and whether the host needs a restart.",
-			object([]string{"host", "number"}, props{"host": str(), "number": str()}), "control order"))
+			object([]string{"host", "number"}, props{"host": str(), "number": str()}), "control order"),
+		hostCmd("control.stack.allowed", ClassRead, "Show what a coupled host lets this host, as a control station, run on its stacks without an approval, by stack and engine. Asks that host over SSH each time.",
+			object([]string{"host"}, props{"host": str()}), "control allowed", "control stacks"),
+		hostCmd("control.stack.order", ClassChange, "Run one action on a stack of a coupled host without an approval, where that host permits it: stack.restart, container.restart (with container), update.check or update.run (within the update rule). "+
+			"Signed with the key of this station and sent once; number is 32 random hexadecimal digits.",
+			object([]string{"host", "number", "action", "engine", "stack"}, props{"host": str(), "number": str(), "action": str(), "engine": str(), "stack": str(), "container": str()}),
+			"control propose restart-stack", "control propose update-stack", "control propose restart-container", "control propose check-stack"),
+		hostCmd("control.stack.orders", ClassRead, "List the latest orders of this host for stacks of a coupled host, newest first: action, engine, stack, state and start. Asks that host over SSH each time.",
+			object([]string{"host"}, props{"host": str()}), "control order"),
+		hostCmd("control.stack.order-status", ClassRead, "Show how an order of this host for a stack stands on a coupled host: running, done, failed or unclear, with a fixed reason where it has one.",
+			object([]string{"host", "engine", "number"}, props{"host": str(), "engine": str(), "number": str()}), "control order"))
 }

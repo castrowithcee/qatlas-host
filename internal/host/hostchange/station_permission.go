@@ -148,6 +148,9 @@ func checkPermissionKey(want stationperms.Permission) error {
 	return err
 }
 
+// rootlessStacksNote is what the group stacks leaves out, said wherever it is given.
+const rootlessStacksNote = "Stacks of rootless instances are no part of it: an admin with sudo allows them on that instance."
+
 func planPermissionAdd(args []string, _ []byte) (Plan, error) {
 	want, err := parsePermissionArgs(ActionPermissionAdd, args, 2)
 	if err != nil {
@@ -176,6 +179,9 @@ func planPermissionAdd(args []string, _ []byte) (Plan, error) {
 	argv := []string{stepPermissionAdd, want.Station, want.Group, want.Key}
 	if want.Expires != "" {
 		argv = append(argv, want.Expires)
+	}
+	if want.Group == stationperms.GroupStacks {
+		end += " " + rootlessStacksNote
 	}
 	return permissionPlan(want.Station, Command{Argv: argv, Builtin: true},
 		fmt.Sprintf("Allow the control station %s to run the actions of the group %s on this host without an approval: %s. %s It "+

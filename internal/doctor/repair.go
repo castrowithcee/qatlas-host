@@ -20,7 +20,7 @@ var repairable = map[string]bool{
 	"transitions":     true,
 	"host-journal":    true,
 	"binary-replaced": true, "binary-replaced-deploy": true,
-	"helper-unit": true, "station-runner-unit": true, "station-permissions": true,
+	"helper-unit": true, "station-runner-unit": true, "station-permissions": true, "station-couplings": true,
 	"sudo-link": true,
 	"hook-unit": true, "hook-active": true, "hook-rule": true, "hook-config-dir": true, "hook-folders": true,
 

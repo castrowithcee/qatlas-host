@@ -9,6 +9,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
+	"github.com/castrowithcee/qatlas-host/internal/stationrecords"
 )
 
 // check is what must be true of the target of an action for an order to run it, on top of the rules the plan of the
@@ -87,10 +88,17 @@ func (r *Runner) restartNeeded(action string) bool {
 }
 
 // stateOf is what a control station gets to know about an order.
-func stateOf(rec Record) State {
-	s := State{Number: rec.Number, State: rec.State, Reason: rec.Reason, RestartNeeded: rec.RestartNeeded}
-	if (rec.Action == hostchange.ActionRecipeInstall || rec.Action == hostchange.ActionRecipeConfigure) && len(rec.Args) > 0 {
-		s.Ports, _ = recipes.Direct(rec.Args[0])
-	}
+func stateOf(rec stationrecords.Record) State {
+	s := rec.Answer()
+	s.Ports = portsOf(rec.Action, rec.Args)
 	return s
+}
+
+// portsOf returns the ports the software of an order needs open.
+func portsOf(action string, args []string) []string {
+	if action != hostchange.ActionRecipeInstall && action != hostchange.ActionRecipeConfigure || len(args) == 0 {
+		return nil
+	}
+	ports, _ := recipes.Direct(args[0])
+	return ports
 }

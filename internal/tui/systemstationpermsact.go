@@ -22,6 +22,9 @@ func (m *Model) openStationPermOn() tea.Cmd {
 		m.warnNotAllowable()
 		return nil
 	}
+	if r, ok := m.markedStationRow(); ok {
+		return m.openStationAllStacks(r)
+	}
 	h, _ := m.markedPermission()
 	f := m.newSettingsForm(formStationPerm, textTitleStationPerm, []kittui.FormField{
 		textField("key", textFieldPermKey, textHintPermKey, ""),
@@ -69,6 +72,10 @@ func (m *Model) submitStationPerm(f *settingsForm, values map[kittui.FieldID]kit
 		return nil
 	}
 	group := f.station
+	if engine, ok := strings.CutPrefix(group, offerRowPrefix); ok {
+		m.askStationAllStacks(f, v.id, engine, key, expires)
+		return nil
+	}
 	args := []string{v.id, group, key}
 	if expires != "" {
 		args = append(args, expires)
@@ -85,6 +92,10 @@ func (m *Model) submitStationPerm(f *settingsForm, values map[kittui.FieldID]kit
 // askStationPermOff asks to take the permission of the marked group back.
 func (m *Model) askStationPermOff() tea.Cmd {
 	if !m.canWithdraw() {
+		return nil
+	}
+	if r, ok := m.markedStationRow(); ok {
+		m.askGrantWithdraw(r.grant.Grant, r.engine, func(e string, a []string) []string { return withEngineFlag(a, e) })
 		return nil
 	}
 	h, _ := m.markedPermission()

@@ -65,8 +65,12 @@ func (a inviteArgs) permissionsSentence() string {
 	for _, g := range a.groups {
 		each = append(each, g+" ("+strings.Join(stationperms.Actions(g), ", ")+")")
 	}
+	note := ""
+	if slices.Contains(a.groups, stationperms.GroupStacks) {
+		note = " " + rootlessStacksNote
+	}
 	return "Own server: once the station is coupled, it may run these actions on this host without an approval: " + strings.Join(each, "; ") +
-		". Whoever takes over this control station can do all of this on this host. Only the key that is coupled with this token gets the " +
+		"." + note + " Whoever takes over this control station can do all of this on this host. Only the key that is coupled with this token gets the " +
 		"permissions, and a swap of that key ends them; an invitation that ends unused gives nothing. What an earlier station of this id " +
 		"held is removed. "
 }

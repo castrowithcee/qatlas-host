@@ -65,7 +65,7 @@ func TestHealthyDeployService(t *testing.T) {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if _, ok := r.Find("deploy-setup"); ok || len(r.Findings) != 41 {
+	if _, ok := r.Find("deploy-setup"); ok || len(r.Findings) != 42 {
 		t.Fatalf("findings %v", severities(r))
 	}
 }
@@ -212,7 +212,7 @@ func TestEveryRefusalOfTheStoredStateIsAFinding(t *testing.T) {
 	r := f.run()
 	want := map[string][]string{
 		"/var/lib/qhost-deploy/sources.json":     {"format number 99", "reads 2"},
-		"/var/lib/qhost-deploy/grants.json":      {"format number 7", "reads 1"},
+		"/var/lib/qhost-deploy/grants.json":      {"format number 7", "reads 2"},
 		"/var/lib/qhost-deploy/stacks-repo.json": {"no format number", "reads 1"},
 		"/etc/qhost-hook/config.json":            {"format number 5", "reads 2"},
 		"/var/lib/qhost-deploy/runtime.db":       {"no format number", "reads 1363694129"},

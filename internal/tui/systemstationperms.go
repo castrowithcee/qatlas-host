@@ -25,6 +25,9 @@ type StationGrants interface {
 	Groups(station string) ([]stationgate.Held, error)
 }
 
+// stationBelowRows is what a long list leaves below it for the sentence of the marked row and the first runs.
+const stationBelowRows = 8
+
 // accessRow is the row of the access rights, which no permission ever covers; no group has a name like it.
 const accessRow kittui.ItemID = "-access"
 
@@ -36,8 +39,12 @@ type stationView struct {
 	gen      int
 	read     bool
 	err      error
-	runs     []control.HostLogEntry
-	runsErr  error
+	// runs and deploy are the two sources of what the station ran: the host log and the deploy services.
+	runs      []control.HostLogEntry
+	runsErr   error
+	grants    StationStacks
+	grantsErr error
+	rows      map[kittui.ItemID]stationRow
 }
 
 type stationViewMsg struct {
@@ -46,6 +53,8 @@ type stationViewMsg struct {
 	err     error
 	runs    []control.HostLogEntry
 	runsErr error
+	stacks  StationStacks
+	stacksE error
 }
 
 func newStationPermList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, error) {
@@ -92,9 +101,10 @@ func (m *Model) readStationView() tea.Cmd {
 		return nil
 	}
 	v.gen++
-	gen, id, grants, log, ctx := v.gen, v.id, m.stationGrants, m.hostLog, m.ctx
+	gen, id, grants, log, ctx, b := v.gen, v.id, m.stationGrants, m.hostLog, m.ctx, m.backend
 	return func() tea.Msg {
 		msg := stationViewMsg{gen: gen, err: errNoHostStations, runsErr: errNoHostStations}
+		msg.stacks, msg.stacksE = b.StationStacks(ctx, id)
 		if grants != nil {
 			msg.held, msg.err = grants.Groups(id)
 		}
@@ -113,6 +123,7 @@ func (msg stationViewMsg) applyTo(m *Model) {
 		return
 	}
 	v.read, v.err, v.runs, v.runsErr = true, msg.err, msg.runs, msg.runsErr
+	v.grants, v.grantsErr = msg.stacks, msg.stacksE
 	if msg.err == nil {
 		m.fillStationView(v, msg.held)
 	}
@@ -135,6 +146,7 @@ func (m *Model) fillStationView(v *stationView, held []stationgate.Held) {
 		items = append(items, kittui.ListItem{ID: id, Cells: []string{kittui.Escape(h.Group), m.permState(h.State), until}})
 	}
 	items = append(items, kittui.ListItem{ID: accessRow, Cells: []string{t.Lookup(textPermAccess), t.Lookup(textPermNever), t.Lookup(textNoValue)}})
+	items = append(items, m.stationGrantRows(v)...)
 	if err := v.list.SetItems(items); err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 	}
@@ -164,14 +176,20 @@ func (m *Model) markedPermission() (stationgate.Held, bool) {
 	return h, ok && found
 }
 
-// canAllow reports whether the marked group can be switched on: only a station of the role propose runs anything, and
+// canAllow reports whether the marked row can be switched on: only a station of the role propose runs anything, and
 // what is on already is switched off first.
 func (m *Model) canAllow() bool {
+	if r, ok := m.markedStationRow(); ok {
+		return r.offer && m.sys.stn.open.role == control.StationRolePropose
+	}
 	h, ok := m.markedPermission()
 	return ok && m.sys.stn.open.role == control.StationRolePropose && h.State != stationgate.StateValid && slices.Contains(stationperms.Groups(), h.Group)
 }
 
 func (m *Model) canWithdraw() bool {
+	if r, ok := m.markedStationRow(); ok {
+		return !r.offer
+	}
 	h, ok := m.markedPermission()
 	return ok && h.State != stationgate.StateOff
 }
@@ -223,10 +241,12 @@ func (m *Model) permissionRows(v *stationView, head []string, width, height int)
 		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textPermRoleRead), width)...)
 	}
 	head = append(head, "")
-	// The list takes its column titles, the line below them and a row for each group and for Access.
-	view := m.listView(v.list, width, max(min(len(v.held)+3, height-len(head)), 1), len(head))
+	// The list takes its column titles, the line below them and a row for each entry; a long one scrolls and leaves
+	// room for the sentence and the runs.
+	view := m.listView(v.list, width, max(min(len(v.held)+len(v.rows)+3, height-len(head)-stationBelowRows), 4), len(head))
 	out := append(append(head, view), "")
 	out = append(out, m.permissionSentence(v, width)...)
+	out = append(out, m.stationUnasked(v, width)...)
 	return append(append(out, ""), m.stationRunLines(v, width)...)
 }
 
@@ -235,6 +255,9 @@ func (m *Model) permissionSentence(v *stationView, width int) []string {
 	id, ok := v.list.Selected()
 	if !ok {
 		return nil
+	}
+	if r, ok := v.rows[id]; ok {
+		return m.wrapped(detailIndent, kittui.StyleHint, m.stationRowSentence(r), width)
 	}
 	text := textPermAccessWhy
 	if id != accessRow {

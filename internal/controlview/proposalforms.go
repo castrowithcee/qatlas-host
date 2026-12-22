@@ -37,6 +37,7 @@ func (m *View) controlProposeHints() []kittui.Hint {
 	hints := []kittui.Hint{{Action: ActCtlUpdates, Label: textKeyCtlUpdates, Priority: 3}, {Action: ActCtlRecipe, Label: textKeyCtlRecipe, Priority: 3},
 		{Action: ActCtlService, Label: textKeyCtlService, Priority: 3}}
 	hints = append(hints, m.controlStackHints()...)
+	hints = append(hints, m.stackDirectHints()...)
 	if len(m.openProposals()) > 0 {
 		hints = append(hints, kittui.Hint{Action: ActCtlWithdraw, Label: textKeyCtlWithdraw, Priority: 2})
 	}
@@ -44,7 +45,7 @@ func (m *View) controlProposeHints() []kittui.Hint {
 }
 
 // proposeActions are the keys of the open host view that open a proposal or a withdrawal.
-var proposeActions = []kittui.ActionID{ActCtlUpdates, ActCtlRecipe, ActCtlService, ActCtlWithdraw, actUpdate, actDeploy, actStackRestart}
+var proposeActions = []kittui.ActionID{ActCtlUpdates, ActCtlRecipe, ActCtlService, ActCtlWithdraw, actUpdate, actDeploy, actStackRestart, ActCtlContainer, ActCtlCheck}
 
 // openProposals are the proposals the host lists as open.
 func (m *View) openProposals() []control.CoupledProposal {
@@ -78,6 +79,8 @@ func (m *View) Action(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	switch id {
 	case actUpdate, actDeploy, actStackRestart:
 		return m.openCtlStack(id), true
+	case ActCtlContainer, ActCtlCheck:
+		return m.openStackDirect(id), true
 	case ActCtlUpdates:
 		return m.openCtlUpdates(), true
 	case ActCtlRecipe:
@@ -138,6 +141,10 @@ func (m *View) submitCtlForm(f *Form, v map[kittui.FieldID]kittui.FormValue) tea
 	switch f.kind {
 	case formCtlWithdraw:
 		return m.askCtlWithdraw(f, string(v["proposal"].Choice))
+	case formCtlContainer:
+		return m.submitStackDirect(f, string(v["container"].Choice))
+	case formCtlCheck:
+		return m.submitStackDirect(f, string(v["stack"].Choice))
 	case formCtlUpdates:
 		return m.askChange(f, m.updatesChange(a, string(v["what"].Choice)))
 	case formCtlRecipe:
@@ -153,6 +160,9 @@ func (m *View) submitCtlForm(f *Form, v map[kittui.FieldID]kittui.FormValue) tea
 		return m.askChange(f, c)
 	}
 	question := m.ctlStackArgs(f.kind, string(v["stack"].Choice), &a)
+	if action := stackGrant[f.kind]; action != "" && m.stacksKnown() && validCtlReason(a.Reason) {
+		return m.askStack(stackOrder{title: f.Title, action: action, engine: a.Engine, stack: a.Stack, proposal: &a, question: question})
+	}
 	return m.askChange(f, ctlChange{args: a, question: question})
 }
 

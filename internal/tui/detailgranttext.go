@@ -1,6 +1,10 @@
 package tui
 
-import kittui "github.com/castrowithcee/qatlas-kit/tui"
+import (
+	"maps"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+)
 
 // The texts of the Grants section of the stack detail.
 const (
@@ -47,12 +51,12 @@ const (
 )
 
 func detailGrantEnglish() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	texts := map[kittui.TextID]string{
 		textDetailGrants:              "Grants",
 		textGrantsNote:                "A grant applies to the user and to every agent working under the account of the user.",
-		textGrantsNone:                "No grants for this stack. {grantadd} grants a user an action on it.",
+		textGrantsNone:                "No grants for this stack. {grantadd} grants an action on it.",
 		textGrantsProblem:             "The grants cannot be read, so none of them counts: %s",
-		textGrantsNoUsers:             "No user has access to qhost. Give a user access under Host > Users.",
+		textGrantsNoUsers:             "No user has access to qhost and no control station has the role propose. Give a user access under Host > Users.",
 		textGrantsNoneToRemove:        "This stack has no grant to withdraw.",
 		textGrantNoExpiry:             "no expiry",
 		textGrantUntil:                "until %s",
@@ -75,10 +79,10 @@ func detailGrantEnglish() map[kittui.TextID]string {
 		textKeyGrantRemove:            "withdraw grant",
 		textTitleGrant:                "Grant an action",
 		textTitleGrantRemove:          "Withdraw a grant",
-		textFieldGrantUser:            "User",
-		textHintGrantUser:             "Users with access to qhost.",
+		textFieldGrantUser:            "Who",
+		textHintGrantUser:             "A user with access to qhost, or a control station with the role propose.",
 		textFieldGrantAction:          "Action",
-		textHintGrantAction:           "What the user may do for this stack without sudo.",
+		textHintGrantAction:           "What may be done for this stack without sudo, or without an approval.",
 		textFieldDetailGrantExpires:   "Last day",
 		textHintDetailGrantExpires:    "YYYY-MM-DD, valid until the end of that day (UTC). Empty: no expiry.",
 		textProblemDetailGrantExpires: "Give the day as YYYY-MM-DD, or leave it empty.",
@@ -89,15 +93,17 @@ func detailGrantEnglish() map[kittui.TextID]string {
 		textDoneGrantReplaced:         "The expiry of the grant of %s to %s (%s) was replaced.",
 		textDoneGrantRemoved:          "The grant of %s to %s (%s) was withdrawn.",
 	}
+	maps.Copy(texts, stationGrantEnglish())
+	return texts
 }
 
 func detailGrantGerman() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	texts := map[kittui.TextID]string{
 		textDetailGrants:              "Freigaben",
 		textGrantsNote:                "Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.",
-		textGrantsNone:                "Keine Freigaben für diesen Stack. {grantadd} gibt einem Benutzer eine Aktion darauf frei.",
+		textGrantsNone:                "Keine Freigaben für diesen Stack. {grantadd} gibt eine Aktion darauf frei.",
 		textGrantsProblem:             "Die Freigaben sind nicht lesbar, deshalb zählt keine: %s",
-		textGrantsNoUsers:             "Kein Benutzer hat Zugang zu qhost. Gib einem Benutzer Zugang unter Host > Benutzer.",
+		textGrantsNoUsers:             "Kein Benutzer hat Zugang zu qhost und keine Leitstelle hat die Rolle anfragen. Gib einem Benutzer Zugang unter Host > Benutzer.",
 		textGrantsNoneToRemove:        "Dieser Stack hat keine Freigabe zum Entziehen.",
 		textGrantNoExpiry:             "ohne Ablauf",
 		textGrantUntil:                "bis %s",
@@ -120,10 +126,10 @@ func detailGrantGerman() map[kittui.TextID]string {
 		textKeyGrantRemove:            "Freigabe entziehen",
 		textTitleGrant:                "Aktion freigeben",
 		textTitleGrantRemove:          "Freigabe entziehen",
-		textFieldGrantUser:            "Benutzer",
-		textHintGrantUser:             "Benutzer mit Zugang zu qhost.",
+		textFieldGrantUser:            "Wer",
+		textHintGrantUser:             "Ein Benutzer mit Zugang zu qhost oder eine Leitstelle mit der Rolle anfragen.",
 		textFieldGrantAction:          "Aktion",
-		textHintGrantAction:           "Was der Benutzer für diesen Stack ohne sudo tun darf.",
+		textHintGrantAction:           "Was für diesen Stack ohne sudo oder ohne Freigabe getan werden darf.",
 		textFieldDetailGrantExpires:   "Letzter Tag",
 		textHintDetailGrantExpires:    "JJJJ-MM-TT, gültig bis zum Ende dieses Tages (UTC). Leer: kein Ablauf.",
 		textProblemDetailGrantExpires: "Gib den Tag als JJJJ-MM-TT an oder lass das Feld leer.",
@@ -134,4 +140,6 @@ func detailGrantGerman() map[kittui.TextID]string {
 		textDoneGrantReplaced:         "Der Ablauf der Freigabe von %s für %s (%s) wurde ersetzt.",
 		textDoneGrantRemoved:          "Die Freigabe von %s für %s (%s) wurde entzogen.",
 	}
+	maps.Copy(texts, stationGrantGerman())
+	return texts
 }

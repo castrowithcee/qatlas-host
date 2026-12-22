@@ -4,12 +4,13 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Berechtigungen der Leitstelle lab                                                                                     
                                                                                                                         
-  GRUPPE    ZUSTAND  BIS                                                                                                
-  ──────────────────────                                                                                                
-> recipes   aus      -                                                                                                  
-  services  aus      -                                                                                                  
-  updates   aus      -                                                                                                  
-  Zugang    nie      -                                                                                                  
+  BERECHTIGUNG  ZUSTAND  BIS                                                                                            
+  ──────────────────────────                                                                                            
+> recipes       aus      -                                                                                              
+  services      aus      -                                                                                              
+  stacks        aus      -                                                                                              
+  updates       aus      -                                                                                              
+  Zugang        nie      -                                                                                              
                                                                                                                         
     Software aus einer festen Liste mit root-Rechten installieren und einstellen. Nie mit einem Geheimnis, kein Port    
     wird geöffnet.                                                                                                      
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ enter einschalten ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]             1/4
+[ enter einschalten ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]             1/5

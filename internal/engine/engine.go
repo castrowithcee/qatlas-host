@@ -1133,7 +1133,7 @@ func (e *Engine) WithStack(ctx context.Context, name, label string,
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	defer context.AfterFunc(e.base, cancel)()
-	return fn(stacks.WithDeployedTag(ctx, cur.Deployed, cur.DeployedTag), st, cur.Deployed)
+	return ordered(fn)(stacks.WithDeployedTag(ctx, cur.Deployed, cur.DeployedTag), st, cur.Deployed)
 }
 
 // CheckFormat checks the format number of the engine state below stateDir, the state directory the engine is

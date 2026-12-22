@@ -38,8 +38,8 @@
 ╭─ Freigaben ──────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden    │
 │ Agenten, der unter seinem Konto arbeitet.            │
-│ Keine Freigaben für diesen Stack. z gibt einem       │
-│ Benutzer eine Aktion darauf frei.                    │
+│ Keine Freigaben für diesen Stack. z gibt eine Aktion │
+│ darauf frei.                                         │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ Keine Backups.                                       │

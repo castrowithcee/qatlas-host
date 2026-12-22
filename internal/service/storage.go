@@ -24,6 +24,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/handover"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/runtimedb"
+	"github.com/castrowithcee/qatlas-host/internal/stationrecords"
 )
 
 // The keys of the stores of an instance, as the inventory of stored formats names them below the state
@@ -153,6 +154,9 @@ func (s *storageService) overview() (any, error) {
 		if fi, err := os.Stat(filepath.Join(s.stateDir, f.key)); err == nil && fi.Mode().IsRegular() {
 			out.Stores = append(out.Stores, storeInfo(f.key, f.name, fi.Size(), time.Time{}, control.StorageRetention{}))
 		}
+	}
+	if size, oldest := treeUsage(filepath.Join(s.stateDir, stationOrdersDir)); size > 0 {
+		out.Stores = append(out.Stores, storeInfo(stationOrdersDir, "Orders of control stations", size, oldest, control.StorageRetention{Seconds: int64(stationrecords.KeepFor / time.Second)}))
 	}
 	if size, oldest := treeUsage(filepath.Join(s.stateDir, storeHandover)); size > 0 {
 		out.Stores = append(out.Stores, storeInfo(storeHandover, "Stack handovers", size, oldest, control.StorageRetention{Detail: "until the handover ends"}))

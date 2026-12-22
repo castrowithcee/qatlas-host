@@ -35,6 +35,8 @@ func runsAnswer(err error) error {
 		return control.NewError(control.CodeNoDeployer, "deployments are not available in this version")
 	case errors.Is(err, engine.ErrNoRepo):
 		return control.NewError(control.CodeNoRepo, wayNoRepo)
+	case errors.Is(err, engine.ErrOrderEnded):
+		return control.NewError(control.CodeOrderNotPermitted, "the control station that ordered it may not do it any more")
 	case errors.Is(err, engine.ErrStopped):
 		return control.NewError(control.CodeBusy, "the service is stopping")
 	}

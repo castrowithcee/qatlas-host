@@ -32,12 +32,12 @@ const proposeHelp = " Nothing changes on that host until an administrator there 
 func newProposeCommand(program *cobracli.Program, env Env) *cobra.Command {
 	group := &cobra.Command{
 		Use:   "propose",
-		Short: "Propose a change to a host this host is coupled to: its updates, a recipe, a service or a stack",
+		Short: "Change a host this host is coupled to: as a proposal, or directly where that host permits it",
 		Long: "propose sends a proposal from this host, as a control station, to a host it is coupled to. There are six: updates\n" +
 			"installs updates or refreshes the package list, recipe installs or sets up a software recipe, restart-service restarts one service, and restart-stack,\n" +
 			"update-stack and deploy-stack restart, update within its update rule or deploy one stack. Restarting the host itself cannot be\n" +
-			"proposed. Where a coupled host permits this station the restart of services, the updates or the recipes, restart-service,\n" +
-			"updates and recipe run at once." + proposeHelp,
+			"proposed. Where a coupled host permits this station the change, restart-service, updates, recipe, restart-stack and\n" +
+			"update-stack run at once; restart-container and check-stack only run directly and have no proposal." + proposeHelp,
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(
@@ -45,44 +45,16 @@ func newProposeCommand(program *cobracli.Program, env Env) *cobra.Command {
 		proposeRecipeCommand(program, env),
 		directCommand(program, env, cobra.Command{Use: "restart-service <unit>", Args: cobra.ExactArgs(1),
 			Short: "Restart a service on a coupled host, directly where it permits that, else as a proposal", Long: restartLong}, restartOf),
-		proposeStackCommand(program, env, "restart-stack", control.StackActionRestart, "restarts the containers of the stack"),
+		proposeStackCommand(program, env, "restart-stack", control.StackActionRestart, "restarts the containers of the stack", "restart"),
 		proposeStackCommand(program, env, "update-stack", control.StackActionUpdate,
 			"updates the stack to the version its update rule allows and that the last check found ('qhost control stacks' shows it as update); "+
-				"that host refuses it when none is offered, and says so"),
-		proposeStackCommand(program, env, "deploy-stack", control.StackActionDeploy, "deploys the stack from its source as it is"))
+				"that host refuses it when none is offered, and says so", "update"),
+		proposeStackCommand(program, env, "deploy-stack", control.StackActionDeploy, "deploys the stack from its source as it is", ""),
+		directOnlyStackCommand(program, env, cobra.Command{Use: "restart-container <stack> [container]", Args: cobra.RangeArgs(1, 2),
+			Short: "Restart a container of a stack on a coupled host that permits it", Long: restartContainerLong}, control.GrantActionContainerRestart),
+		directOnlyStackCommand(program, env, cobra.Command{Use: "check-stack <stack>", Args: cobra.ExactArgs(1),
+			Short: "Check a stack of a coupled host for updates, where it permits that", Long: checkStackLong}, control.GrantActionUpdateCheck))
 	return group
-}
-
-// proposeStackCommand is the command that proposes action for one stack of a coupled host.
-func proposeStackCommand(program *cobracli.Program, env Env, name string, action, does string) *cobra.Command {
-	var a control.ControlProposeArgs
-	var engine string
-	c := &cobra.Command{Use: name + " <stack>", Args: cobra.ExactArgs(1),
-		Short: "Propose to " + strings.Replace(name, "-stack", "", 1) + " a stack on a coupled host",
-		Long: name + " proposes that the deploy service of a coupled host, when the proposal is applied, " + does + ". The stack is named as 'qhost control stacks'\n" +
-			"shows it. Without --engine the system engine is meant when it has the stack or no engine has it; when the stack lies in\n" +
-			"another engine, or in several, the command stops and names them." + proposeHelp}
-	c.RunE = func(c *cobra.Command, args []string) error {
-		a.Stack, a.StackAction = args[0], action
-		b, err := env.openCoupled(c, name, a.Host, nil)
-		if err != nil {
-			return err
-		}
-		defer b.Close()
-		if a.Engine, err = stackEngine(c.Context(), b, a.Host, a.Stack, engine); err != nil {
-			return err
-		}
-		var res control.StationStackProposal
-		if err := coupledCall(c, b, a.Host, control.ControlProposeCommand, a, &res); err != nil {
-			return err
-		}
-		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Proposed to %s. Nothing changes there until an administrator of that host applies it.\n", a.Host)
-		return output.Encode(c.OutOrStdout(), program.Format(), stackProposalObject(program.Format(), a.Host, res))
-	}
-	addCoupledHostFlag(c, &a.Host)
-	c.Flags().StringVar(&engine, "engine", "", engineUsage)
-	c.Flags().StringVar(&a.Reason, "reason", "", "why the change is proposed, at most 500 characters (optional)")
-	return c
 }
 
 func newProposalsCommand(program *cobracli.Program, env Env) *cobra.Command {

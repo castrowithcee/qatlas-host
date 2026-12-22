@@ -138,7 +138,8 @@ const controlInviteLong = "Runs the action control.invite of 'qhost host apply' 
 	"A station needs an approval for every change unless --own-server is given, for a station that is yours as this host\n" +
 	"is: with --role propose it then runs the groups of actions of 'qhost control permission' on this host without an\n" +
 	"approval from the start, all of them or those named as --own-server=<group>,<group>. Whoever takes over that\n" +
-	"control station can do all of this on this host. The invitation gives the groups it shows, a later version of qhost\n" +
+	"control station can do all of this on this host. Stacks of rootless instances are no part of the group stacks: an\n" +
+	"admin with sudo allows them on that instance. The invitation gives the groups it shows, a later version of qhost\n" +
 	"adds none, and only the key that the holder of the token couples gets them. An invitation that ends unused or is\n" +
 	"taken back gives nothing. 'qhost control permission' lists and changes the permissions. The station needs a release\n" +
 	"of qhost that knows such a token; an earlier one refuses it before it connects.\n" +

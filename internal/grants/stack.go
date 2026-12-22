@@ -8,8 +8,18 @@ import (
 
 // RemoveStack deletes every grant on the stack and returns them. A file without one is not written.
 func (s *Store) RemoveStack(stack string) ([]control.Grant, error) {
+	return s.removeAll(func(g control.Grant) bool { return !g.AllStacks && g.Stack == stack })
+}
+
+// RemoveStations deletes every grant of a control station that gone reports and returns them. A file without one is not
+// written.
+func (s *Store) RemoveStations(gone func(control.Grant) bool) ([]control.Grant, error) {
+	return s.removeAll(func(g control.Grant) bool { return g.Station != "" && gone(g) })
+}
+
+func (s *Store) removeAll(match func(control.Grant) bool) ([]control.Grant, error) {
 	list, err := s.List()
-	if err != nil || !slices.ContainsFunc(list, func(g control.Grant) bool { return g.Stack == stack }) {
+	if err != nil || !slices.ContainsFunc(list, match) {
 		return nil, err
 	}
 	var gone []control.Grant
@@ -17,10 +27,10 @@ func (s *Store) RemoveStack(stack string) ([]control.Grant, error) {
 		gone = nil
 		d.Schema = fileSchema
 		d.Grants = slices.DeleteFunc(slices.Clone(d.Grants), func(g control.Grant) bool {
-			if g.Stack == stack {
+			if match(g) {
 				gone = append(gone, g)
 			}
-			return g.Stack == stack
+			return match(g)
 		})
 		return d, nil
 	})

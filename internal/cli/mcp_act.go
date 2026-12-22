@@ -76,7 +76,7 @@ func (m *mcpHost) mcpGrants(ctx context.Context) map[string]bool {
 			continue
 		}
 		for _, g := range res.Grants {
-			if g.Invalid == "" && int(g.UID) == mcpUID() {
+			if g.Invalid == "" && g.Station == "" && int(g.UID) == mcpUID() {
 				granted[g.Action] = true
 			}
 		}

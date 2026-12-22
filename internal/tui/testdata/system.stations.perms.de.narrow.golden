@@ -4,12 +4,13 @@
 ────────────────────────────────────────────────────────────────────────────────
   Berechtigungen der Leitstelle lab                                             
                                                                                 
-  GRUPPE    ZUSTAND  BIS                                                        
-  ──────────────────────                                                        
-> recipes   aus      -                                                          
-  services  aus      -                                                          
-  updates   aus      -                                                          
-  Zugang    nie      -                                                          
+  BERECHTIGUNG  ZUSTAND  BIS                                                    
+  ──────────────────────────                                                    
+> recipes       aus      -                                                      
+  services      aus      -                                                      
+  stacks        aus      -                                                      
+  updates       aus      -                                                      
+  Zugang        nie      -                                                      
                                                                                 
     Software aus einer festen Liste mit root-Rechten installieren und           
     einstellen. Nie mit einem Geheimnis, kein Port wird geöffnet.               
@@ -19,6 +20,5 @@
     2026-10-26 08:15  service.restart  unklar                                   
                                                                                 
                                                                                 
-                                                                                
 [ enter einschalten ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]   
-[ ? Hilfe ] [ k Aktionen ]                                    ↑/↓ Auswählen  1/4
+[ ? Hilfe ] [ k Aktionen ]                                    ↑/↓ Auswählen  1/5

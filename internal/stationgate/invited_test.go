@@ -157,3 +157,13 @@ func TestGroupsNamesEveryGroupAlsoWithoutAPermission(t *testing.T) {
 		}
 	}
 }
+
+func TestAVoucherCountsForTheKeyOfItsOwnReadingOnly(t *testing.T) {
+	w := newInvited(t)
+	comment := stationkeys.RoleComment(control.StationRolePropose) + " voucher=" + w.voucher(w.single, w.pairing.HostKeyFingerprint, "desk", w.own())
+	real := stationkeys.Key{ID: "desk", Type: ssh.KeyAlgoED25519, Key: blobOf(w.own()), Comment: comment}.Line() + "\n"
+	thief := newSigner(t)
+	w.couple(line("desk", thief))
+	w.swapping(real)
+	w.refused("signed with a key that was in the file for a moment", w.sign(thief, "desk", "service.restart", "nginx.service"), ErrNotAllowed)
+}

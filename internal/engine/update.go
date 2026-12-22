@@ -110,9 +110,10 @@ func (e *Engine) Update(ctx context.Context, name string, steps []VersionStep) (
 	return e.UpdateWhile(ctx, name, steps, nil)
 }
 
-// UpdateWhile is Update that asks proceed before each step, and again after a step waited for its turn in the
-// queue, and attempts no further step once it answers false, as if the step before had failed: the steps done
-// stay deployed. A step that has begun always runs to its end. A nil proceed always goes on.
+// UpdateWhile is Update that asks proceed before each step, and again when the turn of a step in the
+// queue came, and attempts no further step once it answers false, as if the step before had failed: the steps done
+// stay deployed. A step that has begun always runs to its end. A nil proceed goes on
+// while OrderStands.
 func (e *Engine) UpdateWhile(ctx context.Context, name string, steps []VersionStep, proceed func() bool) ([]StepResult, error) {
 	if e.cfg.Deployer == nil {
 		return nil, ErrNoDeployer
@@ -124,6 +125,9 @@ func (e *Engine) UpdateWhile(ctx context.Context, name string, steps []VersionSt
 	st, deployed, err := e.takeTarget(ctx, b, name, "update", steps)
 	if err != nil {
 		return nil, err
+	}
+	if proceed == nil {
+		proceed = func() bool { return OrderStands(ctx) }
 	}
 	held, slotFree := true, false
 	defer func() {
@@ -148,6 +152,9 @@ func (e *Engine) UpdateWhile(ctx context.Context, name string, steps []VersionSt
 			break
 		}
 		r.held, r.change = held, &steps[i]
+		if o, ok := ctx.Value(orderKey{}).(order); ok {
+			r.log.Printf("ordered by %s", o.by)
+		}
 		out := r.perform()
 		held = r.held
 		// The last step, or a failing one that ends the update, gives up the slot with its result; the steps
