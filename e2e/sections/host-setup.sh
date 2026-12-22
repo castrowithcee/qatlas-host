@@ -135,13 +135,13 @@ hs_skip_all() {
 }
 
 # hs_offer waits for the offer of the optional step whose text is $1 and skips the steps that this run does not take:
-# the port, and the firewall for containers where Docker runs.
+# the port, the firewall for containers where Docker runs, and the restore from a backup.
 hs_offer() {
 	hs_n=0
 	until tui_has "$1"; do
 		hs_n=$((hs_n + 1))
 		[ "$hs_n" -le 60 ] || fail "the setup does not offer '$1': $(tui_screen)"
-		if tui_has 'Optional: move SSH' || tui_has 'Docker opens the ports of containers'; then
+		if tui_has 'Optional: move SSH' || tui_has 'Docker opens the ports of containers' || tui_has 'Does this server replace another one?'; then
 			tui_send s
 			sleep 1
 		fi

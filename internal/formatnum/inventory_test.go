@@ -155,6 +155,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"gitrepo/remote.go", "git metadata in the working copy, git's format"},
 	{"gitrepo/unfit.go", "opens changed files of the working copy for reading only"},
 	{"hookservice/service.go", "empty marker files, which hold no content"},
+	{"hostrestore/guided/marker.go", "an empty marker file, which holds no content"},
 	{"hostservice/instanceevents.go", "removes the event files of the deploy instances after reading them and writes none"},
 	{"hostservice/profilesource_read.go", "the deploy key of the profile source in OpenSSH format, in a file only while git runs, and the copy of the repository, git's format"},
 	{"hostdescription/write.go", "host.json, the description of the host for the regular backup; it holds the number hostdescription.Format, and qhost never reads it back"},
