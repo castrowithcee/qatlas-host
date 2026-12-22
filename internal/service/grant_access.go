@@ -5,10 +5,12 @@ import (
 	"context"
 	"encoding/json"
 	"slices"
+	"sync/atomic"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/backup"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/grants"
 )
 
@@ -26,6 +28,39 @@ func withGrant(ctx context.Context, g control.Grant) context.Context {
 func grantOf(ctx context.Context) (control.Grant, bool) {
 	g, ok := ctx.Value(grantKey{}).(control.Grant)
 	return g, ok
+}
+
+// grantTurn remembers that the right of a request under a grant ended before all of it began; nil for a request without one.
+type grantTurn struct{ ended atomic.Bool }
+
+func (t *grantTurn) over() bool { return t != nil && t.ended.Load() }
+
+// answer is resp in the words of a grant when the end of the grant stopped the request.
+func (t *grantTurn) answer(resp control.Response) control.Response {
+	if t.over() && resp.Error != nil && resp.Error.Code == control.CodeOrderNotPermitted {
+		return errorResponse(control.NewError(control.CodeNotRoot, wayGrantEnded))
+	}
+	return resp
+}
+
+// underGrant returns ctx for the request req of uid that runs under g. The engine decides it once more, as dispatch did,
+// before each thing it begins, since a request can wait long for its turn. One refusal ends the request for good.
+func (s *server) underGrant(ctx context.Context, uid uint32, access control.Access, req control.Request, g control.Grant) (context.Context, *grantTurn) {
+	ctx, t := withGrant(ctx, g), &grantTurn{}
+	return engine.OrderedBy(ctx, "the user "+printable(g.User), func() bool {
+		if t.over() {
+			return false
+		}
+		err := s.authorize(uid, access)
+		stands := err == nil
+		if !stands && peerRefusal(err).Code == control.CodeNotRoot {
+			_, stands = s.grant(ctx, uid, req.Command, req.Args)
+		}
+		if !stands {
+			t.ended.Store(true)
+		}
+		return stands
+	}), t
 }
 
 // cover is the grantCheck of the service. The request must have the one narrow form of a grantable action, and
