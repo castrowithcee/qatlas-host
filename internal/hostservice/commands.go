@@ -137,7 +137,7 @@ func (s *server) commandSpecs(st storage) []commandSpec {
 		{control.ControlPermissionsCommand, auditlog.OperationControlPermissions, control.ClassRead, s.controlPermissions},
 		{control.ControlStationKeyCommand, auditlog.OperationControlPermissions, control.ClassRead, s.controlStationKey},
 		{control.ControlOrderCommand, auditlog.OperationControlOrder, control.ClassChange, s.controlOrder},
-		{control.ControlOrderStatusCommand, auditlog.OperationControlOrderStatus, control.ClassRead, s.controlOrderStatus},
+		{control.ControlOrderStatusCommand, auditlog.OperationControlOrderStatus, control.ClassRead, s.controlOrderStatus}, {control.ControlOrdersCommand, auditlog.OperationControlOrderStatus, control.ClassRead, s.controlOrders},
 		{control.ControlHandoverStartCommand, auditlog.OperationControlHandoverStart, control.ClassPropose, s.controlHandoverStart},
 		{control.ControlHandoverContinueCommand, auditlog.OperationControlHandoverContinue, control.ClassPropose, s.controlHandover((*station.Station).ContinueHandover)},
 		{control.ControlHandoverShowCommand, auditlog.OperationControlHandoverShow, control.ClassRead, s.controlHandover((*station.Station).ShowHandover)},

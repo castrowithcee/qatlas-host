@@ -1,0 +1,44 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ ID of this station on the host  office                                                                               │
+│ Role                            propose                                                                              │
+│ Paired since                    2026-10-20 08:00:00                                                                  │
+│ Group                           -                                                                                    │
+│ Host key fingerprint                                                                                                 │
+│ SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Backup keys ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ This host is of an older version and does not offer to keep its backup keys. After its update, remove this station   │
+│ on that host and invite it again.                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Permissions ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ These run directly, without an approval on the host. Everything else becomes a proposal.                             │
+│ services  restart services                                                                                           │
+│                                                                                                                      │
+│ Key of this station, which the administrator of the host enters to turn a group on under Host > Control stations >   │
+│ Permissions:                                                                                                         │
+│ SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Proposals ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Nothing changes on the host until an administrator there applies a proposal. The state comes from the host each      │
+│ time.                                                                                                                │
+│                                                                                                                      │
+│ Direct actions:                                                                                                      │
+│ 10-28 09:04  running: Restart the service demo-app.service                                                           │
+│ 10-28 09:03  done: Restart the service demo-app.service                                                              │
+│ 10-28 09:02  failed: Restart the service demo-app.service                                                            │
+│ 10-28 09:01  unclear: Restart the service demo-app.service                                                           │
+│                                                                                                                      │
+│ 10-28 10:00  open: Update the stack web                                                                              │
+│ 10-28 09:00  open: Restart the service demo-app.service                                                              │
+│ 10-27 09:00  applied: Install all available updates                                                                  │
+│ 10-26 09:00  applied: Restart the stack blog (rootless:alice)                                                        │
+│ 10-26 09:00  rejected: Install the recipe fail2ban                                                                   │
+│   Reason of the administrator: Not before the maintenance window.                                                    │
+│ 10-25 09:00  withdrawn: Install all available updates                                                                │
+│ 10-24 09:00  failed: Restart the service worker.service                                                              │
+│ Why a change failed is shown on that host only.                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[ I install updates ] [ p install a recipe ] [ S restart a service ] [ ctrl+r restart stack ] [ u update stack ]        
+[ a deploy stack ] [ x withdraw ] [ g group ] [ o way ] [ s show keys ] [ esc back ] [ q quit ] [ ? help ] [ k actions ]

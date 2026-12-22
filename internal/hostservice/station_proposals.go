@@ -33,6 +33,7 @@ func (s *server) stationCommand(role, name string) (control.Command, bool) {
 		control.StationOrderCommand:       s.orders.run,
 		control.StationOrderStatusCommand: s.orders.status,
 		control.StationPermissionsCommand: s.orders.permissions,
+		control.StationOrdersCommand:      s.orders.list,
 	}[name]
 	return control.Command{Class: control.ClassPropose, Scope: control.ScopeHost, Handle: handler(handle)}, ok
 }
@@ -63,7 +64,7 @@ func (s *server) stationAction(command string) string {
 		return auditlog.OperationBackupKeysRead
 	case control.StationOrderCommand:
 		return auditlog.OperationStationOrder
-	case control.StationOrderStatusCommand:
+	case control.StationOrderStatusCommand, control.StationOrdersCommand:
 		return auditlog.OperationStationOrderStatus
 	case control.StationPermissionsCommand:
 		return auditlog.OperationStationPermissions

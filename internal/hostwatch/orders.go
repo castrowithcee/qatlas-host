@@ -57,6 +57,16 @@ func (w *Watch) OrderStatus(p pairings.Pairing, number string) (control.StationO
 	return res, orderError(p, err, "the question")
 }
 
+// Orders asks the host of p for the latest orders of this station.
+func (w *Watch) Orders(p pairings.Pairing) (control.StationOrdersResult, error) {
+	keys, err := w.keys()
+	if err != nil {
+		return control.StationOrdersResult{}, err
+	}
+	res, err := stationquery.Orders(w.ctx, p, keys)
+	return res, proposalError(p, err, "the question")
+}
+
 // orderError is proposalError, with the refusals of a host about orders under their own codes.
 func orderError(p pairings.Pairing, err error, what string) error {
 	var e *stationquery.ProposalError

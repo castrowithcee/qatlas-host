@@ -45,6 +45,21 @@ func (h *HostChannel) ControlWithdraw(ctx context.Context, args control.ControlW
 	return res, err
 }
 
+func (h *HostChannel) ControlPermissions(ctx context.Context, host string) (res control.StationPermissionsResult, err error) {
+	err = client.Do(ctx, h.endpoint, control.CoupledTimeout, control.ControlPermissionsCommand, control.ControlPermissionsArgs{Host: host}, &res)
+	return res, err
+}
+
+func (h *HostChannel) ControlStationKey(ctx context.Context, host string) (res control.ControlStationKeyResult, err error) {
+	err = client.Do(ctx, h.endpoint, control.CoupledTimeout, control.ControlStationKeyCommand, control.ControlPermissionsArgs{Host: host}, &res)
+	return res, err
+}
+
+func (h *HostChannel) ControlOrders(ctx context.Context, host string) (res control.StationOrdersResult, err error) {
+	err = client.Do(ctx, h.endpoint, control.CoupledTimeout, control.ControlOrdersCommand, control.ControlPermissionsArgs{Host: host}, &res)
+	return res, err
+}
+
 // controlState is the view with what decides whether it is shown. areaSrc reads the choice of the purpose area; nil
 // keeps the area hidden.
 type controlState struct {
@@ -136,7 +151,7 @@ func (s controlShell) Confirm(q controlview.Question, yes func() tea.Cmd) {
 func (s controlShell) AskCommand(q controlview.Question, c controlview.Command) {
 	s.m.askSudo(sudoAsk{title: q.Title, question: q.Text, consequence: q.Consequence, lead: q.Lead, args: c.Args,
 		drop: func() { zeroAll(c.Secret) },
-		run:  func() tea.Cmd { return s.m.runHost(HostRequest{Args: c.Args, Secret: c.Secret}, c.Done) }})
+		run:  func() tea.Cmd { return s.m.runHost(HostRequest{Args: c.Args, Secret: c.Secret, Live: c.Live}, c.Done) }})
 }
 
 func (s controlShell) Notice(title string, lines []kittui.DialogLine) { s.m.hostNotice(title, lines) }

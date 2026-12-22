@@ -57,6 +57,21 @@ func (s *Session) ControlWithdraw(ctx context.Context, a control.ControlWithdraw
 	return res, err
 }
 
+func (s *Session) ControlPermissions(ctx context.Context, host string) (res control.StationPermissionsResult, err error) {
+	err = s.Run(ctx, control.CoupledTimeout, control.ControlPermissionsCommand, control.ControlPermissionsArgs{Host: host}, &res)
+	return res, err
+}
+
+func (s *Session) ControlStationKey(ctx context.Context, host string) (res control.ControlStationKeyResult, err error) {
+	err = s.Run(ctx, control.CoupledTimeout, control.ControlStationKeyCommand, control.ControlPermissionsArgs{Host: host}, &res)
+	return res, err
+}
+
+func (s *Session) ControlOrders(ctx context.Context, host string) (res control.StationOrdersResult, err error) {
+	err = s.Run(ctx, control.CoupledTimeout, control.ControlOrdersCommand, control.ControlPermissionsArgs{Host: host}, &res)
+	return res, err
+}
+
 // Command runs a command of 'qhost control' in this process, args beginning with control, and hands it secret as standard
 // input. It returns what the command printed, and its failure, a *cli.Failure with a next step.
 func (s *Session) Command(args []string, secret []byte) (out []byte, err error) {

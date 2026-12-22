@@ -1,0 +1,44 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+5 Software Network Deployment[Control]Platform      
+────────────────────────────────────────────────────────
+  web.example.org                                       
+                                                        
+╭─ State ──────────────────────────────────────────────╮
+│ State         reachable                              │
+│ Last checked  2026-10-28 09:30:00                    │
+╰──────────────────────────────────────────────────────╯
+╭─ Readings ───────────────────────────────────────────╮
+│ Version               v1.4.0                         │
+│ CPU                   12 %                           │
+│ Cores                 4                              │
+│ Load 1/5/15 min       0.50 / 0.40 / 0.30             │
+│ Memory                2.0 GiB / 8.0 GiB  25 %        │
+│ Swap                  0 B / 2.0 GiB  0 %             │
+│ ╔═ Restart a service ══════════════════════════════╗ │
+│ ║ ⚠ Restart the service demo-app.service on        ║ │
+│ ║   web.example.org now?                           ║ │
+│ ║                                                  ║ │
+│ ║ It runs directly on web.example.org, without an  ║ │
+╰─║ approval there. It is sent once.                 ║─╯
+╭─║ $ sudo qhost control propose restart-service     ║─╮
+│ ║   demo-app.service --host=web.example.org        ║ │
+╰─║   --confirm --output json                        ║─╯
+╭─║                                                  ║─╮
+│ ║ [ yes, with sudo ]  [ enter cancel ]             ║ │
+│ ║ y yes, with sudo  n/esc/enter cancel             ║ │
+╰─╚══════════════════════════════════════════════════╝─╯
+╭─ Stacks ─────────────────────────────────────────────╮
+│ shop  failing                                        │
+│   APP_IMAGE 2.0.1; DB_IMAGE 16.1, update to 16.2;    │
+│   last run: failed 10-28 03:05                       │
+│ web  running                                         │
+│   1.2.3, update to 1.3.0; last run: ok 10-28 03:05   │
+│ blog  rootless:alice  paused                         │
+│ mail  rootless:alice  blocked                        │
+│   4.1                                                │
+╰──────────────────────────────────────────────────────╯
+╭─ Pairing ────────────────────────────────────────────╮
+│ Address                         web.example.org      │
+│ Port                            22                   │
+│ Over qrelay                     -                    │
+[ ? help ] [ k actions ]                           40/86

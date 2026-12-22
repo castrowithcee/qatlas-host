@@ -29,7 +29,7 @@ func SharedKeys() []kittui.Action {
 var Notes = map[kittui.ActionID]tuiparts.Pair{
 	ActCtlUpdates:  {"Proposes to the coupled host to install all available updates; an administrator there decides.", "Schlägt dem gekoppelten Host vor, alle verfügbaren Updates einzuspielen. Ein Admin dort entscheidet."},
 	ActCtlRecipe:   {"Proposes to the coupled host to install a software recipe; an administrator there decides.", "Schlägt dem gekoppelten Host vor, ein Software-Rezept zu installieren. Ein Admin dort entscheidet."},
-	ActCtlService:  {"Proposes to the coupled host to restart one service; an administrator there decides.", "Schlägt dem gekoppelten Host vor, einen Dienst neu zu starten. Ein Admin dort entscheidet."},
+	ActCtlService:  {"Restarts one service on the coupled host: directly where that host permits it, else as a proposal an administrator there decides.", "Startet einen Dienst auf dem gekoppelten Host neu: direkt, wo der Host es erlaubt, sonst als Vorschlag, über den ein Admin dort entscheidet."},
 	ActCtlShowKeys: {"Shows the backup keys this station keeps of the coupled host in plain text, after the sudo password, also when the host cannot be reached.", "Zeigt die Backup-Schlüssel, die diese Leitstelle vom gekoppelten Host verwahrt, im Klartext, nach dem sudo-Passwort, auch wenn der Host nicht erreichbar ist."},
 	ActCtlGroup:    {"Puts the marked host into a group, takes it out of its group or starts a new group, after you confirm. A group only orders this list.", "Setzt den markierten Host in eine Gruppe, nimmt ihn aus seiner Gruppe oder beginnt eine neue, nachdem du bestätigt hast. Eine Gruppe ordnet nur diese Liste."},
 	ActCtlRoute:    {"Sets how this host reaches the marked coupled host: directly at its address, over qrelay or both, or takes the way over qrelay away, after you confirm. Nothing is sent to the host.", "Legt fest, wie dieser Host den markierten gekoppelten Host erreicht: direkt unter seiner Adresse, über qrelay oder beides, oder entfernt den Weg über qrelay, nachdem du bestätigt hast. Es wird nichts an den Host gesendet."},
@@ -54,9 +54,9 @@ var SharedNotes = []SharedNote{
 // Texts are the texts of the view in lang. The program adds the shared ones of tuiparts.
 func Texts(lang i18n.Lang) map[kittui.TextID]string {
 	all := tuiparts.Pick(backupKeysTexts, lang)
-	parts := []func() map[kittui.TextID]string{controlEnglish, controlReadingsEnglish, ctlFormsEnglish, ctlViewEnglish, ctlStacksEnglish, controlGroupsEnglish, controlRouteEnglish, pairEnglish, rekeyEnglish}
+	parts := []func() map[kittui.TextID]string{controlEnglish, controlReadingsEnglish, ctlFormsEnglish, ctlViewEnglish, ctlStacksEnglish, controlGroupsEnglish, controlRouteEnglish, pairEnglish, rekeyEnglish, ctlDirectEnglish}
 	if lang == i18n.German {
-		parts = []func() map[kittui.TextID]string{controlGerman, controlReadingsGerman, ctlFormsGerman, ctlViewGerman, ctlStacksGerman, controlGroupsGerman, controlRouteGerman, pairGerman, rekeyGerman}
+		parts = []func() map[kittui.TextID]string{controlGerman, controlReadingsGerman, ctlFormsGerman, ctlViewGerman, ctlStacksGerman, controlGroupsGerman, controlRouteGerman, pairGerman, rekeyGerman, ctlDirectGerman}
 	}
 	for _, part := range parts {
 		maps.Copy(all, part())

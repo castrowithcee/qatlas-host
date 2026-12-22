@@ -447,6 +447,7 @@ scenario_control_propose() {
 		fail "the second host could not withdraw $cp_wid: $(cat "$work/invite.err")"
 	[ "$(station_listed "$cp_wid" state)" = withdrawn ] || fail "the list of the second host does not show $cp_wid as withdrawn"
 	[ "$(prop_state "$cp_wid")" = withdrawn ] || fail "the proposal $cp_wid is $(prop_state "$cp_wid") on the first host, want withdrawn"
+	scenario_control_own_server
 	scenario_control_orders
 	scenario_control_stacks
 	if [ "$cp_area_was" = off ]; then
