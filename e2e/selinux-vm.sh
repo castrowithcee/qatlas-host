@@ -30,8 +30,6 @@ set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/.." && pwd)
-# The denials, also of the policy server (USER_AVC) and of invalid contexts.
-avc_types=AVC,USER_AVC,SELINUX_ERR,USER_SELINUX_ERR
 # Names the test release key that lib/host.sh makes.
 prefix=qhost-selinux-vm
 # The stack folder of the run with its stack web, whose container writes into its bound data folder. The image comes
@@ -57,138 +55,10 @@ host_arch() {
 }
 
 . "$here/lib/host.sh"
+. "$here/lib/vm.sh"
 . "$here/lib/selinux-web.sh"
 
-vm() {
-	ssh -n -F "$work/ssh_config" vm "$@"
-}
-
-# wait_vm runs the command $3 in the VM once a second until it succeeds, at most $2 times.
-wait_vm() {
-	i=0
-	until vm "$3" >/dev/null 2>&1; do
-		i=$((i + 1))
-		[ "$i" -lt "$2" ] || fail "timeout waiting for $1"
-		sleep 1
-	done
-}
-
-# publish copies the test release $1 into the releases fake in the VM.
-publish() {
-	scp -q -r -F "$work/ssh_config" "$work/releases/$1" vm:/srv/releases/ || fail "cannot publish the test release $1"
-}
-
-# fetch_image downloads the newest GenericCloud image of the release and checks it against the published checksum.
-fetch_image() {
-	url=https://dl.rockylinux.org/pub/rocky/$rocky/images/x86_64
-	curl -fsSL --retry 3 -o "$work/CHECKSUM" "$url/CHECKSUM" || fail "cannot download $url/CHECKSUM"
-	image=$(sed -n "s/^SHA256 (\(Rocky-$rocky-GenericCloud-Base-[0-9][^)]*\.x86_64\.qcow2\)) = [0-9a-f]\{64\}\$/\1/p" \
-		"$work/CHECKSUM" | sort -V | tail -n 1)
-	[ -n "$image" ] || fail "$url/CHECKSUM lists no GenericCloud-Base image"
-	log "downloading $image"
-	curl -fsSL --retry 3 -o "$work/$image" "$url/$image" || fail "cannot download $url/$image"
-	(cd "$work" && grep -F "SHA256 ($image) = " CHECKSUM | sha256sum -c --strict --quiet -) ||
-		fail "$image does not match its published checksum"
-}
-
-# build_test_files builds the two signed test releases, the releases fake, and the certificate it serves for
-# github.com and api.github.com, signed by a test CA the VM trusts.
-build_test_files() {
-	mkdir -p "$work/keys" "$work/certs"
-	log 'building the test releases v0.1.0 and v0.2.0'
-	release_build v0.1.0
-	release_build v0.2.0
-	(cd "$root" && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 GOPROXY=off GOTOOLCHAIN=local \
-		go build -tags e2efakes -trimpath -o "$work/fakes" ./e2e/fakes) || fail 'cannot build the fakes'
-	openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 2 \
-		-subj '/CN=qhost selinux-vm test CA' -keyout "$work/keys/ca.key" -out "$work/certs/ca.crt" 2>/dev/null
-	openssl req -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -subj '/CN=qhost selinux-vm releases fake' \
-		-keyout "$work/certs/server.key" -out "$work/keys/server.csr" 2>/dev/null
-	printf 'subjectAltName = DNS:github.com, DNS:api.github.com\nextendedKeyUsage = serverAuth\n' >"$work/keys/server.ext"
-	openssl x509 -req -in "$work/keys/server.csr" -CA "$work/certs/ca.crt" -CAkey "$work/keys/ca.key" -CAcreateserial \
-		-days 2 -extfile "$work/keys/server.ext" -out "$work/certs/server.crt" 2>/dev/null || fail 'cannot make the certificates'
-}
-
-# make_seed writes the NoCloud seed: root logs in with a key made for this run, and the host key is fixed in advance,
-# so SSH checks it.
-make_seed() {
-	ssh-keygen -q -t ed25519 -N '' -C qhost-selinux-vm -f "$work/keys/login"
-	ssh-keygen -q -t ed25519 -N '' -C qhost-selinux-vm-host -f "$work/keys/host"
-	printf 'qhost-selinux-vm %s\n' "$(cut -d ' ' -f 1,2 "$work/keys/host.pub")" >"$work/known_hosts"
-	mkdir "$work/seed"
-	printf 'instance-id: qhost-selinux-vm\nlocal-hostname: qhost-selinux-vm\npublic-keys:\n  - %s\n' \
-		"$(cat "$work/keys/login.pub")" >"$work/seed/meta-data"
-	{
-		printf '#cloud-config\ndisable_root: false\nssh_pwauth: false\nssh_keys:\n  ed25519_private: |\n'
-		sed 's/^/    /' "$work/keys/host"
-		printf '  ed25519_public: %s\n' "$(cat "$work/keys/host.pub")"
-		printf 'write_files:\n  - path: /etc/ssh/sshd_config.d/00-qhost-e2e.conf\n    content: |\n      PermitRootLogin prohibit-password\n'
-	} >"$work/seed/user-data"
-	genisoimage -quiet -output "$work/seed.iso" -volid cidata -joliet -rock "$work/seed/user-data" "$work/seed/meta-data" ||
-		fail 'cannot write the seed image'
-}
-
-free_port() {
-	python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])'
-}
-
-boot() {
-	port=$(free_port)
-	new_port=$(free_port)
-	cat >"$work/ssh_config" <<EOF
-Host vm
-	HostName 127.0.0.1
-	Port $port
-	User root
-	IdentityFile $work/keys/login
-	IdentitiesOnly yes
-	BatchMode yes
-	ConnectTimeout 5
-	HostKeyAlias qhost-selinux-vm
-	HostKeyAlgorithms ssh-ed25519
-	UserKnownHostsFile $work/known_hosts
-	# A master connection of check_vpn is used while it stands, so the check keeps a login when SSH is closed.
-	ControlPath $work/ssh-master
-	StrictHostKeyChecking yes
-	LogLevel ERROR
-EOF
-	qemu-img create -q -f qcow2 -F qcow2 -b "$work/$image" "$work/disk.qcow2" 20G || fail 'cannot create the disk'
-	# -cpu host: Rocky Linux 10 needs x86-64-v3.
-	qemu-system-x86_64 -name qhost-selinux-vm -machine q35,accel=kvm -cpu host -smp 2 -m 3072 \
-		-drive "file=$work/disk.qcow2,if=virtio,format=qcow2" \
-		-drive "file=$work/seed.iso,if=virtio,format=raw,readonly=on" \
-		-netdev "user,id=net0,hostfwd=tcp:127.0.0.1:$port-:22,hostfwd=tcp:127.0.0.1:$new_port-:$ssh_new" -device virtio-net-pci,netdev=net0 \
-		-display none -serial "file:$work/console.log" -daemonize -pidfile "$work/qemu.pid" || fail 'cannot start the VM'
-	log "VM started, SSH on 127.0.0.1:$port"
-	# slirp accepts the connection before the guest listens, so a try can hang in the banner exchange.
-	deadline=$(($(date +%s) + 300))
-	until timeout 15 ssh -n -F "$work/ssh_config" vm true 2>/dev/null; do
-		if [ "$(date +%s)" -ge "$deadline" ]; then
-			tail -n 40 "$work/console.log" >&2 || true
-			fail 'timeout waiting for SSH in the VM'
-		fi
-		sleep 1
-	done
-	ssh_ready=1
-	log "cloud-init: $(vm 'cloud-init status --wait 2>&1 | tail -n 1')"
-	log "VM: $(vm 'cat /etc/rocky-release; uname -r' | tr '\n' ' ')"
-}
-
-# prepare_vm checks that SELinux enforces and the audit daemon records, then starts the releases fake and points
-# github.com and api.github.com at it.
-# reboot_vm restarts the VM and waits until SSH answers from the new boot.
-reboot_vm() {
-	boot_id=$(vm 'cat /proc/sys/kernel/random/boot_id')
-	vm 'systemctl reboot' 2>/dev/null || true
-	deadline=$(($(date +%s) + 300))
-	until [ "$(timeout 15 ssh -n -F "$work/ssh_config" vm 'cat /proc/sys/kernel/random/boot_id' 2>/dev/null)" != "$boot_id" ] &&
-		timeout 120 ssh -n -F "$work/ssh_config" vm 'systemctl is-system-running --wait >/dev/null; true' 2>/dev/null; do
-		[ "$(date +%s)" -lt "$deadline" ] || fail 'timeout waiting for the VM after the reboot'
-		sleep 2
-	done
-	log "VM rebooted: $(vm 'uname -r')"
-}
-
+# prepare_vm checks that SELinux enforces and the audit daemon records, installs Docker CE, then starts the releases fake.
 prepare_vm() {
 	[ "$(vm getenforce)" = Enforcing ] || fail "SELinux is not enforcing in the VM: $(vm getenforce)"
 	[ "$(vm systemctl is-active auditd)" = active ] || fail 'the audit daemon does not run in the VM'
@@ -209,49 +79,7 @@ prepare_vm() {
 	else
 		log 'semanage is not on the image with Docker CE (package policycoreutils-python-utils is not installed)'
 	fi
-	vm 'mkdir -p /certs /srv/releases' || fail 'cannot prepare the releases fake'
-	scp -q -F "$work/ssh_config" "$work/certs/server.crt" "$work/certs/server.key" vm:/certs/ &&
-		scp -q -F "$work/ssh_config" "$work/certs/ca.crt" vm:/etc/pki/ca-trust/source/anchors/qhost-e2e-ca.crt &&
-		scp -q -F "$work/ssh_config" "$work/fakes" vm:/usr/local/sbin/qhost-e2e-fakes || fail 'cannot copy the releases fake'
-	vm 'update-ca-trust && printf "127.0.0.1 github.com api.github.com\n" >>/etc/hosts &&
-		systemd-run --quiet --unit=qhost-e2e-releases /usr/local/sbin/qhost-e2e-fakes releases' ||
-		fail 'cannot start the releases fake'
-	wait_vm 'the releases fake' 30 'curl -fsS https://api.github.com/repos/castrowithcee/qatlas-host/releases'
-}
-
-# avc_new prints the SELinux records of the audit log after the last one it printed, on its first call all since the
-# boot.
-# ausearch reads standard input instead of the log when that is not a terminal, as over ssh -n; --input-logs prevents it.
-avc_new() {
-	out=$(vm "ausearch --input-logs -m $avc_types -i ${avc_since:-} --checkpoint /root/qhost-e2e-avc.checkpoint 2>&1; echo rc=\$?") ||
-		fail 'cannot read the audit log'
-	rc=${out##*rc=}
-	out=${out%rc=*}
-	case $rc in
-	0) printf '%s\n' "$out" ;;
-	1) printf '%s' "$out" | grep -q '<no matches>' || fail "ausearch: $out" ;;
-	*) fail "ausearch failed with the code $rc: $out" ;;
-	esac
-}
-
-# check_avc_detection provokes one denial and requires the audit check to see it, so a clean result means something.
-# The record can reach the log a moment later, so the check reads until it is there. Records of the window that runcon
-# did not cause are violations as well.
-check_avc_detection() {
-	avc_new >>"$work/violations"
-	if vm 'runcon system_u:system_r:httpd_t:s0 /usr/bin/true' 2>/dev/null; then
-		fail 'runcon entered httpd_t with the entry point /usr/bin/true, so SELinux does not enforce'
-	fi
-	: >"$work/provoked"
-	i=0
-	until grep -q 'proctitle=runcon system_u:system_r:httpd_t:s0' "$work/provoked"; do
-		i=$((i + 1))
-		[ "$i" -le 10 ] || fail "the audit log does not show the denial provoked with runcon: $(cat "$work/provoked")"
-		[ "$i" -eq 1 ] || sleep 1
-		avc_new >>"$work/provoked"
-	done
-	awk 'BEGIN { RS = "----" } NF && !/proctitle=runcon system_u:system_r:httpd_t:s0/' "$work/provoked" >>"$work/violations"
-	log 'the audit check sees a provoked denial'
+	serve_releases /etc/pki/ca-trust/source/anchors update-ca-trust
 }
 
 status_json() {
@@ -788,7 +616,7 @@ check_firewall_containers() {
 		fail "host apply firewall.containers failed: $out"
 	avc_new >>"$work/violations"
 	reboot_vm
-	vm 'rm -f /root/qhost-e2e-avc.checkpoint'
+	vm "rm -f $avc_checkpoint"
 	avc_since='-ts boot'
 	i=0
 	until vm 'systemctl is-active -q qhost-firewall-containers.service' || [ "$i" -ge 60 ]; do
@@ -823,36 +651,27 @@ cleanup() {
 		log 'journal of the qhost units:'
 		vm 'journalctl --no-pager -n 60 -u qhost -u qhost-deploy -u "qhost-station-runner@*"' || true
 	fi
-	if [ -f "$work/qemu.pid" ]; then
-		qpid=$(cat "$work/qemu.pid")
-		kill "$qpid" 2>/dev/null || true
-		i=0
-		while kill -0 "$qpid" 2>/dev/null && [ "$i" -lt 20 ]; do
-			sleep 0.5
-			i=$((i + 1))
-		done
-	fi
+	stop_vms
 	rm -rf "$work"
 	exit "$rc"
 }
 
 rocky=${1:-}
 case $rocky in 9 | 10) ;; *) fail 'usage: e2e/selinux-vm.sh 9|10' ;; esac
-for tool in qemu-system-x86_64 qemu-img genisoimage go ssh scp ssh-keygen openssl curl sha256sum python3; do
-	command -v "$tool" >/dev/null 2>&1 || fail "$tool is required"
-done
-[ -r /dev/kvm ] && [ -w /dev/kvm ] || fail '/dev/kvm is missing or not usable by this user'
+vm_require
 
 work=$(mktemp -d "${TMPDIR:-/tmp}/qhost-selinux-vm.XXXXXX")
 trap cleanup EXIT
 trap 'exit 1' HUP INT TERM
 : >"$work/violations"
 
-fetch_image
+fetch_image "rocky$rocky"
 web_images
-build_test_files
-make_seed
-boot
+build_test_files v0.1.0 v0.2.0
+make_seed vm 00-qhost-e2e.conf
+port=$(free_port)
+new_port=$(free_port)
+boot vm 3072 "hostfwd=tcp:127.0.0.1:$new_port-:$ssh_new"
 prepare_vm
 check_avc_detection
 install_qhost
