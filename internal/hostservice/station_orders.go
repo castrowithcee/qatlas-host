@@ -35,11 +35,11 @@ func newStationOrders(cfg Config, s *server) *stationOrders {
 	gate.Home = cmp.Or(cfg.stationHomes[control.StationRolePropose], gate.Home)
 	gate.Owner, gate.Permissions = cfg.stationOwner, cmp.Or(cfg.stationPermissions, gate.Permissions)
 	gate.Now = func() time.Time { return s.now() }
-	return &stationOrders{s: s, runner: stationrun.Client{Socket: cfg.stationRunnerSocket}, gate: gate, wake: make(chan struct{}, 1),
+	return &stationOrders{s: s, runner: stationrun.Client{Socket: cfg.stationRunnerSocket, NetSocket: cfg.stationRunnerNetSocket}, gate: gate, wake: make(chan struct{}, 1),
 		poll: cmp.Or(cfg.orderPoll, time.Second), told: map[string]bool{}, logged: map[string]bool{}}
 }
 
-// run hands the signed order of the control station of c to the station runner as it came.
+// run hands the signed order of the control station of c to the station runner of its action as it came.
 func (o *stationOrders) run(c *call) (any, error) {
 	var a control.StationOrderArgs
 	if control.DecodeStrict(c.args, &a) != nil {
@@ -59,7 +59,7 @@ func (o *stationOrders) run(c *call) (any, error) {
 		o.s.log.Warn("the station runner did not answer an order", "error", err.Error())
 		return nil, orderError(control.CodeOrderUnclear)
 	}
-	return control.StationOrderResult{Number: state.Number, State: state.State}, nil
+	return state, nil
 }
 
 // orderError is the refusal of an order with a code of the runner, which ran nothing.
@@ -85,7 +85,7 @@ func (o *stationOrders) status(c *call) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	return control.StationOrderResult{Number: state.Number, State: state.State}, nil
+	return state, nil
 }
 
 // permissions lists what the control station of c may run without an approval right now. It is for display: the runner

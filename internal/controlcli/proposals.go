@@ -14,7 +14,6 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/clitext"
 	"github.com/castrowithcee/qatlas-host/internal/control"
-	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // coupledHelp ends the long help of every command about the proposals on a coupled host.
@@ -37,27 +36,17 @@ func newProposeCommand(program *cobracli.Program, env Env) *cobra.Command {
 		Long: "propose sends a proposal from this host, as a control station, to a host it is coupled to. There are six: updates\n" +
 			"installs all available updates, recipe installs a software recipe, restart-service restarts one service, and restart-stack,\n" +
 			"update-stack and deploy-stack restart, update within its update rule or deploy one stack. Restarting the host itself cannot be\n" +
-			"proposed. Where a coupled host permits this station the restart of services, restart-service runs it at once." + proposeHelp,
+			"proposed. Where a coupled host permits this station the restart of services, the updates or the recipes, restart-service,\n" +
+			"updates and recipe run at once." + proposeHelp,
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(
-		proposeCommand(program, env, cobra.Command{Use: "updates", Args: cobra.NoArgs,
-			Short: "Propose to install all available updates on a coupled host",
-			Long:  "updates proposes to install all updates that are available on a coupled host when the proposal is applied." + proposeHelp},
-			func(a *control.ControlProposeArgs, _ []string) error { a.Updates = true; return nil }),
-		proposeCommand(program, env, cobra.Command{Use: "recipe <name>", Args: cobra.ExactArgs(1),
-			Short: "Propose to install a software recipe on a coupled host",
-			Long: "recipe proposes to install the software recipe <name> on a coupled host with its default settings. 'qhost software list'\n" +
-				"shows the recipes this host knows; a recipe that needs settings or a secret is refused here, because an administrator\n" +
-				"gives them on that host. A name this host does not know is sent, since the version of qhost there may know it." + proposeHelp},
-			func(a *control.ControlProposeArgs, args []string) error {
-				if err := recipes.CheckElsewhere(args[0]); err != nil {
-					return clitext.UsageFailure(err.Error(), "Install it on that host with 'sudo qhost software install "+args[0]+"'.")
-				}
-				a.Recipe = args[0]
-				return nil
-			}),
-		newRestartServiceCommand(program, env),
+		directCommand(program, env, cobra.Command{Use: "updates", Args: cobra.NoArgs,
+			Short: "Install all available updates on a coupled host, directly where it permits that, else as a proposal", Long: updatesLong}, updatesOf),
+		directCommand(program, env, cobra.Command{Use: "recipe <name>", Args: cobra.ExactArgs(1),
+			Short: "Install a software recipe on a coupled host, directly where it permits that, else as a proposal", Long: recipeLong}, recipeOf),
+		directCommand(program, env, cobra.Command{Use: "restart-service <unit>", Args: cobra.ExactArgs(1),
+			Short: "Restart a service on a coupled host, directly where it permits that, else as a proposal", Long: restartLong}, restartOf),
 		proposeStackCommand(program, env, "restart-stack", control.StackActionRestart, "restarts the containers of the stack"),
 		proposeStackCommand(program, env, "update-stack", control.StackActionUpdate,
 			"updates the stack to the version its update rule allows and that the last check found ('qhost control stacks' shows it as update); "+
@@ -96,27 +85,6 @@ func proposeStackCommand(program *cobracli.Program, env Env, name string, action
 	c.Flags().StringVar(&engine, "engine", "", engineUsage)
 	c.Flags().StringVar(&a.Reason, "reason", "", "why the change is proposed, at most 500 characters (optional)")
 	return c
-}
-
-// proposeCommand completes c, whose change set fills in from the arguments of the command line.
-func proposeCommand(program *cobracli.Program, env Env, c cobra.Command, set func(*control.ControlProposeArgs, []string) error) *cobra.Command {
-	var a control.ControlProposeArgs
-	c.RunE = func(c *cobra.Command, args []string) error {
-		b, err := env.openCoupled(c, "propose", a.Host, func() error { return set(&a, args) })
-		if err != nil {
-			return err
-		}
-		defer b.Close()
-		var res control.StationProposal
-		if err := coupledCall(c, b, a.Host, control.ControlProposeCommand, a, &res); err != nil {
-			return err
-		}
-		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Proposed to %s. Nothing changes there until an administrator of that host applies it.\n", a.Host)
-		return output.Encode(c.OutOrStdout(), program.Format(), coupledProposalObject(program.Format(), a.Host, res))
-	}
-	addCoupledHostFlag(&c, &a.Host)
-	c.Flags().StringVar(&a.Reason, "reason", "", "why the change is proposed, at most 500 characters (optional)")
-	return &c
 }
 
 func newProposalsCommand(program *cobracli.Program, env Env) *cobra.Command {

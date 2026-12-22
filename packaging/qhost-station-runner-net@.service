@@ -1,0 +1,53 @@
+[Unit]
+Description=qhost station runner with network, one order for updates or a recipe for one connection
+# At a shutdown a run ends before the network goes.
+After=network.target
+# needrestart runs inside a run of apt and restarts every unit whose programs use an old library, this one included. A
+# restart would end the package run in the middle. 'systemctl kill' still ends one that hangs.
+RefuseManualStop=yes
+
+[Service]
+ExecStart=/usr/local/bin/qhost station-runner --network
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+# A package run that is broken off leaves the host half updated, so the limit ends only a run that hangs. It is above
+# the time the program gives a run.
+RuntimeMaxSec=6h 15min
+# At a shutdown only the program gets the signal, which it ignores during a run, and the package run has the time that
+# the update service of Debian gives its own.
+KillMode=mixed
+TimeoutStopSec=15min
+# A program of a package that runs out of memory fails alone and does not end the run.
+OOMPolicy=continue
+StateDirectory=qhost-host/journal qhost-host/station-orders
+StateDirectoryMode=0700
+# Files that a package script makes must stay readable for everybody.
+UMask=0022
+
+# Package scripts run in here as root and change the whole system, so little can be taken away. What can: the restart of
+# the host and its clock, the console and kernel log, the limits of other services and system calls no package needs.
+CapabilityBoundingSet=~CAP_SYS_BOOT CAP_SYS_TIME
+SystemCallFilter=~@clock @cpu-emulation @debug @obsolete @raw-io @reboot @swap
+SystemCallErrorNumber=EPERM
+# AF_NETLINK is for name lookups, udev and nft, AF_ALG for the cryptsetup part of an initramfs.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK AF_ALG
+PrivateTmp=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+LockPersonality=yes
+
+# Left out on purpose, with what would fail:
+# PrivateNetwork: downloads of packages.
+# NoNewPrivileges: rpm runs package scripts in an SELinux domain of their own.
+# ProtectSystem, ReadOnlyPaths: packages own files in /usr, /etc, /boot and /var.
+# ProtectHome: packages own /root, /home and files in them.
+# RestrictSUIDSGID: packages install programs such as sudo and passwd.
+# PrivateDevices, DevicePolicy, ProtectClock (which limits the devices): boot loaders and initramfs read the disks.
+# ProtectKernelModules: kernel packages write /usr/lib/modules.
+# ProtectKernelTunables: package scripts trigger udev, set sysctl values and load AppArmor profiles.
+# RestrictNamespaces: newer rpm and triggers of desktop packages isolate their scripts.
+# MemoryDenyWriteExecute: scripts in Java, and programs that compile regular expressions.
+# SystemCallArchitectures: packages of a second architecture.

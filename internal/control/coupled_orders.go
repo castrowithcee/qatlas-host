@@ -29,14 +29,24 @@ type ControlStationKeyResult struct {
 	KeyFingerprint string `json:"key_fingerprint"`
 }
 
-// ControlOrderArgs names the coupled host, as HostEntry.Name, and the one change an order can be for so far. Number is
-// the number of the order, 32 random hexadecimal digits that the caller chooses, so that it can ask for the order even
-// when the answer is lost.
+// ControlOrderArgs names the coupled host, as HostEntry.Name, and exactly one change: the restart of a service, one of
+// the OrderUpdates words, or the install of a recipe with its default settings. Number is the number of the order, 32
+// random hexadecimal digits that the caller chooses, so that it can ask for the order even when the answer is lost.
 type ControlOrderArgs struct {
 	Host           string `json:"host"`
-	RestartService string `json:"restart_service"`
+	RestartService string `json:"restart_service,omitempty"`
+	Updates        string `json:"updates,omitempty"`
+	Recipe         string `json:"recipe,omitempty"`
 	Number         string `json:"number"`
 }
+
+// What an order does with the updates of a host.
+const (
+	OrderUpdatesAll      = "all"
+	OrderUpdatesSecurity = "security"
+	// OrderUpdatesRefresh loads the list of packages and installs nothing.
+	OrderUpdatesRefresh = "refresh"
+)
 
 // ControlOrderStatusArgs names the coupled host and the order.
 type ControlOrderStatusArgs struct {

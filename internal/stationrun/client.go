@@ -1,6 +1,7 @@
 package stationrun
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -9,6 +10,8 @@ import (
 	"net"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/stationorder"
+	"github.com/castrowithcee/qatlas-host/internal/stationperms"
 )
 
 // ErrNotSent is wrapped by the error of a request that did not reach the runner, so nothing was run.
@@ -16,15 +19,19 @@ var ErrNotSent = errors.New("the station runner cannot be reached")
 
 // Client sends one request per connection to the runner.
 type Client struct {
-	// Socket is the path of the socket; empty means DefaultSocket.
-	Socket string
+	// Socket and NetSocket are the paths of the sockets; empty means DefaultSocket and DefaultNetSocket.
+	Socket, NetSocket string
 }
 
 // Run hands over the signed order of station as it is. An *Error or ErrNotSent means that nothing was run; with any
-// other error it is unclear.
+// other error it is unclear. The order goes to the runner its action belongs to, which checks that again.
 func (c Client) Run(ctx context.Context, station string, order []byte) (State, error) {
+	socket := cmp.Or(c.Socket, DefaultSocket)
+	if stationperms.NeedsNetwork(stationorder.ActionOf(order)) {
+		socket = cmp.Or(c.NetSocket, DefaultNetSocket)
+	}
 	var res State
-	err := c.call(ctx, request{Task: TaskRun, Station: station, Order: order}, &res)
+	err := call(ctx, socket, request{Task: TaskRun, Station: station, Order: order}, &res)
 	return res, err
 }
 
@@ -52,6 +59,10 @@ func (c Client) Reported(ctx context.Context, number string) error {
 }
 
 func (c Client) call(ctx context.Context, req request, result any) error {
+	return call(ctx, cmp.Or(c.Socket, DefaultSocket), req, result)
+}
+
+func call(ctx context.Context, socket string, req request, result any) error {
 	data, err := json.Marshal(req)
 	if err == nil && len(data) > maxRequest {
 		err = errors.New("the request is too large")
@@ -61,10 +72,6 @@ func (c Client) call(ctx context.Context, req request, result any) error {
 	}
 	ctx, cancel := context.WithTimeout(ctx, AnswerTimeout)
 	defer cancel()
-	socket := c.Socket
-	if socket == "" {
-		socket = DefaultSocket
-	}
 	var d net.Dialer
 	conn, err := d.DialContext(ctx, "unix", socket)
 	if err != nil {

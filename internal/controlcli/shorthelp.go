@@ -113,7 +113,7 @@ Example:
 
 	"control propose": `propose sends a proposal from this host, as a control station, to a host it is coupled to: updates installs all available updates, recipe installs a software recipe, restart-service restarts one service, and restart-stack, update-stack and deploy-stack act on one stack. Restarting the host itself cannot be proposed.
 
-- Nothing changes on that host until an administrator there applies the proposal; restart-service runs directly where that host permits it.
+- Nothing changes on that host until an administrator there applies the proposal; restart-service, updates and recipe run directly where that host permits it.
 - If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
 - --reason says why, in at most 500 characters.
 - --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
@@ -121,9 +121,11 @@ Example:
 Example:
   qhost control propose updates --host 198.51.100.7`,
 
-	"control propose updates": `updates proposes to install all updates that are available on a coupled host when the proposal is applied.
+	"control propose updates": `updates installs all updates that are available on a coupled host when the change runs. It never restarts the host; the output says when a restart is needed. It first says what that host permits this station and whether the updates run directly or become a proposal.
 
-- Nothing changes on that host until an administrator there applies the proposal.
+- Direct only where an administrator there permits it (sudo qhost control permission add), with --confirm, with sudo here (not for your own control station) and never with --agent.
+- Where a proposal is announced, nothing runs directly, and nothing changes there until an administrator applies it. --as-proposal always sends one.
+- A direct order is followed for up to 15 minutes and never sent again by itself; qhost control order asks later.
 - If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
 - --reason says why, in at most 500 characters.
 - --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
@@ -131,9 +133,12 @@ Example:
 Example:
   qhost control propose updates --host 198.51.100.7 --reason "monthly maintenance"`,
 
-	"control propose recipe": `recipe proposes to install a software recipe on a coupled host with its default settings. A recipe that needs settings or a secret is refused here; a name this host does not know is sent, since that host may know it.
+	"control propose recipe": `recipe installs a software recipe on a coupled host with its default settings. A recipe that needs settings or a secret is refused here; a name this host does not know is sent as a proposal, since that host may know it. It first says what that host permits this station and whether the install runs directly or becomes a proposal.
 
-- Nothing changes on that host until an administrator there applies the proposal.
+- Direct only where an administrator there permits it (sudo qhost control permission add), with --confirm, with sudo here (not for your own control station) and never with --agent. Docker and a recipe for bans or a VPN are always a proposal.
+- Where a proposal is announced, nothing runs directly, and nothing changes there until an administrator applies it. --as-proposal always sends one.
+- It opens no port: it names the ports the software needs, and an administrator there opens them. A file changed by hand is never replaced.
+- A direct order is followed for up to 15 minutes and never sent again by itself; qhost control order asks later.
 - If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
 - --reason says why, in at most 500 characters.
 - --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
@@ -209,9 +214,10 @@ Example:
 Example:
   qhost control allowed --host 198.51.100.7`,
 
-	"control order": `order <number> shows how an order stands that qhost control propose restart-service sent to a coupled host: running, done, failed or unclear. It never sends it again.
+	"control order": `order <number> shows how an order stands that qhost control propose sent to a coupled host: running, done, failed or unclear. It never sends it again.
 
-- Why one failed is shown on that host only.
+- reason is changed-by-hand or refused when nothing was changed for that reason, and nothing-to-do; everything else about a failure is shown on that host only.
+- ports are those the software needs open, which no order opens. restart_needed says that the host needs a restart.
 - --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control) and a pairing with the role propose.
 
 Example:

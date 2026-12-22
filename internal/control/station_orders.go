@@ -1,6 +1,7 @@
 package control
 
 import (
+	"regexp"
 	"slices"
 	"time"
 )
@@ -41,10 +42,51 @@ type StationOrderStatusArgs struct {
 	Number string `json:"number"`
 }
 
-// StationOrderResult is how an order stands, one of the StationOrder states. Why one failed stays on the host.
+// StationOrderResult is how an order stands, one of the StationOrder states. The host tells what else it says in fixed
+// words only; everything more about a failure stays there.
 type StationOrderResult struct {
 	Number string `json:"number"`
 	State  string `json:"state"`
+	// Reason is one of the OrderReason words where the host has one.
+	Reason string `json:"reason,omitempty"`
+	// Ports are the ports of the host, such as 443/tcp, that the software of a recipe needs open. An order never opens one.
+	Ports []string `json:"ports,omitempty"`
+	// RestartNeeded: the host needs a restart to use the updates. An order never restarts it.
+	RestartNeeded bool `json:"restart_needed,omitempty"`
+}
+
+// The reasons of StationOrderResult.
+const (
+	// OrderReasonChanged: a file the order would have written was changed by hand, so nothing was changed.
+	OrderReasonChanged = "changed-by-hand"
+	// OrderReasonRefused: a rule of the host or its state refuses the action, so nothing was changed.
+	OrderReasonRefused = "refused"
+	// OrderReasonNothing: the order is done, there was nothing to do.
+	OrderReasonNothing = "nothing-to-do"
+)
+
+var (
+	orderReasons = []string{OrderReasonChanged, OrderReasonRefused, OrderReasonNothing}
+	orderPort    = regexp.MustCompile(`^[1-9][0-9]{0,4}/(tcp|udp)$`)
+)
+
+// maxOrderPorts bounds the ports of one answer.
+const maxOrderPorts = 16
+
+// Bounded returns r without a reason this version does not know and without anything that is no port, for the control
+// station, which trusts no text of a host.
+func (r StationOrderResult) Bounded() StationOrderResult {
+	if !slices.Contains(orderReasons, r.Reason) {
+		r.Reason = ""
+	}
+	var ports []string
+	for _, p := range r.Ports[:min(len(r.Ports), maxOrderPorts)] {
+		if orderPort.MatchString(p) {
+			ports = append(ports, p)
+		}
+	}
+	r.Ports = ports
+	return r
 }
 
 // The states of an order. An order runs once at most, whatever its state.
@@ -94,8 +136,12 @@ const (
 	CodeOrderUnknown = "order-unknown"
 )
 
-// StationGroupServices is the name every host gives the group that restarts services.
-const StationGroupServices = "services"
+// The names every host gives the groups of actions a control station can order.
+const (
+	StationGroupServices = "services"
+	StationGroupUpdates  = "updates"
+	StationGroupRecipes  = "recipes"
+)
 
 var orderTexts = map[string]string{
 	CodeOrderInvalid:       "the order is not valid on this host",

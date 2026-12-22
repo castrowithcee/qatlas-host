@@ -16,8 +16,10 @@ func init() {
 			object([]string{"host"}, props{"host": str()}), "control allowed"),
 		hostCmd("control.station-key", ClassRead, "Show the fingerprint of the key of this host that a coupled host holds, which an administrator there names to permit something. Asks no one.",
 			object([]string{"host"}, props{"host": str()}), "control allowed"),
-		hostCmd("control.order", ClassChange, "Run the restart of a service on a coupled host without an approval, where that host permits it. Signed with the key of this station and sent once; number is 32 random hexadecimal digits.",
-			object([]string{"host", "restart_service", "number"}, props{"host": str(), "restart_service": str(), "number": str()}), "control propose restart-service"),
-		hostCmd("control.order-status", ClassRead, "Show how an order of this host stands on a coupled host: running, done, failed or unclear.",
+		hostCmd("control.order", ClassChange, "Run one change on a coupled host without an approval, where that host permits it: the restart of a service, its updates (all, security, or refresh for the list only) or the install of a recipe. "+
+			"Exactly one of restart_service, updates and recipe. Signed with the key of this station and sent once; number is 32 random hexadecimal digits.",
+			object([]string{"host", "number"}, props{"host": str(), "restart_service": str(), "updates": str(), "recipe": str(), "number": str()}),
+			"control propose restart-service", "control propose updates", "control propose recipe"),
+		hostCmd("control.order-status", ClassRead, "Show how an order of this host stands on a coupled host: running, done, failed or unclear, with a fixed reason where it has one, the ports the software needs open and whether the host needs a restart.",
 			object([]string{"host", "number"}, props{"host": str(), "number": str()}), "control order"))
 }

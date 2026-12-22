@@ -1,5 +1,7 @@
 package notifier
 
+import "strings"
+
 // EventStationAction is an action a control station ran on this host without an approval, by a permission an
 // administrator gave it. Only the channels of the host select it; it comes from the host service once for each order,
 // after its run ended, also when that failed or broke off.
@@ -15,7 +17,7 @@ const (
 var stationActionStates = map[string]string{"": "done", CauseActionFailed: "failed", CauseActionUnclear: "unclear"}
 
 func stationActionMessage(ev Event) (string, []string) {
-	what := ev.Action + " " + ev.Unit
+	what := strings.TrimSpace(ev.Action + " " + ev.Unit)
 	text := map[string]string{
 		"":                 "The control station " + ev.Station + " ran " + what + " without an approval, as you permitted it.",
 		CauseActionFailed:  "The control station " + ev.Station + " started " + what + " without an approval, as you permitted it, and it failed.",

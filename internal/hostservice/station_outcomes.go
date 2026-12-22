@@ -96,7 +96,8 @@ func (o *stationOrders) settle(ctx context.Context, out stationrun.Outcome) bool
 	logged := out.Logged || o.logged[out.Number]
 	_, told := o.told[out.Number]
 	o.mu.Unlock()
-	if !logged {
+	// The action log holds changes, and an order that found nothing to do made none.
+	if !logged && out.Reason != control.OrderReasonNothing {
 		if err := o.s.audit.Append(o.entry(out)); err != nil {
 			o.s.log.Warn("cannot write the action log", "error", err.Error())
 			return false
@@ -140,10 +141,20 @@ func (o *stationOrders) entry(out stationrun.Outcome) auditlog.Fields {
 	return f
 }
 
+// targetOf is what the action ran on, as the channels name it. The settings of a recipe, such as an e-mail address, stay
+// on the host.
+func targetOf(out stationrun.Outcome) string {
+	args := out.Args
+	if strings.HasPrefix(out.Action, "recipe.") {
+		args = args[:min(len(args), 1)]
+	}
+	return strings.Join(args, " ")
+}
+
 // tell hands the outcome to the channels of the host. One that no channel wants counts as told, and so does one whose
 // delivery failed, which the dispatcher logs, unless it failed because the service stops: the next start tells that one.
 func (o *stationOrders) tell(ctx context.Context, out stationrun.Outcome) {
-	ev := notifier.Event{Type: notifier.EventStationAction, Station: out.Station, Action: out.Action, Unit: strings.Join(out.Args, " "),
+	ev := notifier.Event{Type: notifier.EventStationAction, Station: out.Station, Action: out.Action, Unit: targetOf(out),
 		JournalID: out.JournalID, Time: out.Ended}
 	switch out.State {
 	case control.StationOrderDone:

@@ -137,6 +137,34 @@ func TestStationRunnerUnitsOpenAsLittleAsTheRunnerNeeds(t *testing.T) {
 	}
 }
 
+// The runner with network runs package scripts as root, so what it keeps is little; what it leaves out has its reason in
+// the unit. A package run must not be ended in the middle, neither by needrestart nor by a shutdown.
+func TestStationRunnerWithNetworkKeepsWhatPackagesAllow(t *testing.T) {
+	socket, service := unitLines(StationRunnerNetSocketUnit), unitLines(StationRunnerNetServiceUnit)
+	for _, want := range []string{"ListenStream=/run/qhost-station-runner-net.sock", "Accept=yes", "SocketUser=qhost", "SocketGroup=qhost", "SocketMode=0600"} {
+		if !socket[want] {
+			t.Errorf("the socket has no %s", want)
+		}
+	}
+	for _, want := range []string{"ExecStart=/usr/local/bin/qhost station-runner --network", "StandardInput=socket", "StandardError=journal", "UMask=0022",
+		"StateDirectory=qhost-host/journal qhost-host/station-orders", "StateDirectoryMode=0700", "RefuseManualStop=yes", "KillMode=mixed", "OOMPolicy=continue",
+		"CapabilityBoundingSet=~CAP_SYS_BOOT CAP_SYS_TIME", "SystemCallErrorNumber=EPERM", "PrivateTmp=yes", "ProtectControlGroups=yes"} {
+		if !service[want] {
+			t.Errorf("the service has no %s", want)
+		}
+	}
+	text := string(StationRunnerNetServiceUnit)
+	for l := range unitLines(StationRunnerServiceUnit) {
+		name, _, _ := strings.Cut(l, "=")
+		if strings.HasPrefix(l, "[") || strings.HasPrefix(l, "#") || strings.Contains(text, "\n"+name+"=") {
+			continue
+		}
+		if !strings.Contains(text, name) {
+			t.Errorf("the unit drops %s of the runner without network and says no reason", name)
+		}
+	}
+}
+
 // The machine key reaches the service through a drop-in that exists only while the key does: LoadCredential= on a
 // missing file stops the start of the unit, and a fresh host or one without a vault has no key. The key lies apart
 // from the state, the configuration and the channel of the service, which backups and copies take along, and

@@ -18,11 +18,14 @@ import (
 func TestStationRunnerUnitsAreRepairedByThePlanOfTheUpdate(t *testing.T) {
 	f := newFixture(t)
 	f.want("station-runner-unit", kit.SeverityOK)
-	_ = os.Remove(filepath.Join(f.root, deploysetup.StationRunnerSocketPath()))
-	f.want("station-runner-unit.content", kit.SeverityError)
-	_, rep := f.repair("station-runner-unit.content")
-	if len(rep.Display) < 2 || !strings.HasPrefix(rep.Display[0], "write "+deploysetup.StationRunnerSocketPath()) || rep.Display[1] != "systemctl daemon-reload" {
-		t.Fatalf("display %v", rep.Display)
+	for _, r := range deploysetup.StationRunners() {
+		_ = os.Remove(filepath.Join(f.root, r.SocketPath))
+		f.want("station-runner-unit.content", kit.SeverityError)
+		_, rep := f.repair("station-runner-unit.content")
+		if !strings.Contains(strings.Join(rep.Display, "|"), "write "+r.SocketPath+" (mode 0644)|systemctl daemon-reload|") {
+			t.Fatalf("display %v", rep.Display)
+		}
+		f.write(r.SocketPath, r.SocketUnit, 0o644)
 	}
 }
 

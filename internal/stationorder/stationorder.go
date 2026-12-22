@@ -119,6 +119,17 @@ func Sign(key ssh.Signer, o Order) ([]byte, error) {
 	return data, nil
 }
 
+// ActionOf returns the action the signed order in data names, unchecked and empty when there is none. It only helps to
+// choose who gets the order; Verifier.Open decides what it is worth.
+func ActionOf(data []byte) string {
+	var s signed
+	var o Order
+	if len(data) > MaxSize || decode(data, &s) != nil || decode(s.Order, &o) != nil {
+		return ""
+	}
+	return o.Action
+}
+
 func message(order []byte) []byte { return append([]byte(purpose), order...) }
 
 // Verifier is what a host knows itself, from files only root writes, to check an order.

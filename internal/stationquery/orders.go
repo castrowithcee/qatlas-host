@@ -48,7 +48,7 @@ func OrderStatus(ctx context.Context, p pairings.Pairing, keys pairings.Keys, nu
 
 func readOrder(raw json.RawMessage, number string) (got control.StationOrderResult, ok bool) {
 	ok = json.Unmarshal(raw, &got) == nil && got.Number == number && slices.Contains(orderStates, got.State)
-	return got, ok
+	return got.Bounded(), ok
 }
 
 // The bounds of what a host may claim about its permissions.

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"sync"
 	"testing"
@@ -24,7 +25,7 @@ func TestAnOrderRunsOnceThroughTheJournal(t *testing.T) {
 	w := newWorld(t)
 	data, number := w.restart(web)
 	code, state := w.ask(request{Task: TaskRun, Station: "desk", Order: data})
-	if code != "" || state != (State{number, stateRunning}) || w.commands() != restartWeb {
+	if code != "" || !reflect.DeepEqual(state, State{Number: number, State: stateRunning}) || w.commands() != restartWeb {
 		t.Fatalf("code %q, state %+v, ran %q", code, state, w.commands())
 	}
 	if got := w.state("desk", number); got != stateDone {

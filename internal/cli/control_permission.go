@@ -49,7 +49,10 @@ func newControlPermissionCommand(program *cobracli.Program, secrets *redact.Reda
 			"the time in which systemd counts its starts. One that is stopped, that runs once and ends, whose restart can\n" +
 			"restart the host, that opens a console or a session on it or that belongs to SSH, a VPN, the firewall, fail2ban\n" +
 			"or CrowdSec needs an approval all the same, and so does one whose restart reaches such a service. The services of\n" +
-			"qhost cannot be restarted this way. Each run is in the action log and the journal with the id of the station, and\n" +
+			"qhost cannot be restarted this way. Updates never restart the host. A recipe runs without an approval only when it\n" +
+			"has no secret and changes neither the firewall, a VPN, bans nor who is worth root (tmux, mc, fzf, micro, restic, borg,\n" +
+			"traefik and caddy); it opens no port and never replaces a file that was changed by hand. Updates and recipes run as\n" +
+			"root with the network, so give them only to a station you trust with that. Each run is in the action log and the journal with the id of the station, and\n" +
 			"the channels of the host tell of it (event station-action). list needs no sudo for an administrator in the group\n" +
 			"qhost; add and remove need sudo and cannot be proposed.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
