@@ -60,6 +60,13 @@ type ownedCopy struct {
 // restoreChown gives an entry of the private folder its owner; tests replace it.
 var restoreChown = os.Lchown
 
+// endCutOff ends the extract of a run that was cut off, as when its login died: systemd runs it on, so it still holds the
+// name of the unit and fills the private folder. The caller holds the lock of the journal, so no other run needs it.
+// Without such a unit the stop fails, which says nothing.
+func endCutOff(ctx context.Context, name string) {
+	_, _ = sourceOutput(ctx, []string{"systemctl", "stop", backuptarget.UnitName(name, "restore") + ".service"})
+}
+
 // fetch extracts the path p and gives everything in it the owners of this server. The private folder is made anew, so
 // only one copy exists at a time; the caller removes it. With only, just these paths below p are extracted, which the
 // snapshot must hold.
@@ -67,6 +74,7 @@ func (f restoreFrom) fetch(ctx context.Context, p string, rules copyRules, only 
 	if len(only) == 0 {
 		only = []string{p}
 	}
+	endCutOff(ctx, f.name)
 	if err := os.RemoveAll(unpackStage); err != nil {
 		return nil, err
 	}
