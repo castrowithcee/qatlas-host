@@ -180,8 +180,8 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "hostchange-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostchange"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/ownermap", "internal/idmap", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/hostfirewall", "internal/host/hostsecurity", "internal/host/profile", "internal/host/backuptarget", "internal/host/backuprun", "internal/host/vpnhub", "internal/host/netshow", "internal/backupforeign", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/keyescrow", "internal/formatnum", "internal/formatnum/formatnumtest"),
-			Hint:  "the host changes read the host through hostadmin, hostservices, pkgmgr, hostfirewall, hostsecurity, profile and backupforeign, turn the recipes of internal/software, the backup targets, the regular backup, the VPN hub and the network display into actions, encrypt backup keys for a control station, move the owners of a rootless engine into the range of another with their ID mappings and import no other package of the module",
+			Check: archtest.AllowImports("internal/host/ownermap", "internal/idmap", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/hostfirewall", "internal/host/hostsecurity", "internal/host/profile", "internal/host/backuptarget", "internal/host/backuprun", "internal/host/vpnhub", "internal/host/netshow", "internal/backupforeign", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/keyescrow", "internal/stationperms", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Hint:  "the host changes read the host through hostadmin, hostservices, pkgmgr, hostfirewall, hostsecurity, profile and backupforeign, turn the recipes of internal/software, the backup targets, the regular backup, the VPN hub and the network display into actions, encrypt backup keys for a control station, write what a control station may run without an approval, move the owners of a rootless engine into the range of another with their ID mappings and import no other package of the module",
 		},
 		{
 			Name:  "host-service-reads-the-tool-table-in-tests-only",
@@ -208,7 +208,7 @@ func TestArchitecture(t *testing.T) {
 // the packages that change a host out of them, so a station can run on a PC.
 func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
 	pkgs := []string{"./internal/control", "./internal/client", "./internal/stationquery", "./internal/pairclient", "./internal/pairings",
-		"./internal/pairtoken", "./internal/hostwatch", "./internal/station", "./internal/stationdial", "./internal/ownstation"}
+		"./internal/pairtoken", "./internal/hostwatch", "./internal/station", "./internal/stationdial", "./internal/stationorder", "./internal/ownstation"}
 	// The commands of the station also reach the software recipes, to refuse a recipe for another host that needs a person.
 	commands := []string{"./internal/controlcli", "./internal/clitext"}
 	run := func(args ...string) string {
@@ -251,6 +251,24 @@ func commandRules() []archtest.Rule {
 // stationRules keep one place that connects a control station to a host, and what it leads apart from the service.
 func stationRules() []archtest.Rule {
 	return []archtest.Rule{
+		{
+			Name:  "stationorder-imports-nothing-of-the-module",
+			Files: archtest.Files{Under: []string{"internal/stationorder"}},
+			Check: archtest.AllowImports(),
+			Hint:  "the station signs an order and the host checks it with the same package, which knows neither side and needs no root",
+		},
+		{
+			Name:  "stationperms-knows-its-file-only",
+			Files: archtest.Files{Under: []string{"internal/stationperms"}},
+			Check: archtest.AllowImports("internal/formatnum", "internal/nofollow"),
+			Hint:  "the permissions of the control stations sit below the actions of the host; only the tests hold the actions of a group to the registry",
+		},
+		{
+			Name:  "stationgate-trusts-files-of-root-only",
+			Files: archtest.Files{Under: []string{"internal/stationgate"}},
+			Check: archtest.AllowImports("internal/control", "internal/sshdinfo", "internal/stationkeys", "internal/stationorder", "internal/stationperms"),
+			Hint:  "whether an order runs without an approval is decided from what only root writes, never from an answer of a service",
+		},
 		{
 			Name:  "handover-knows-the-proposals-and-the-archive-only",
 			Files: archtest.Files{Under: []string{"internal/handover"}, Tests: archtest.WithTests},
@@ -297,8 +315,8 @@ func hostRules() []archtest.Rule {
 		{
 			Name:  "host-part-imports-only-its-own-packages",
 			Files: archtest.Files{Under: []string{"internal/host"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/...", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/backupforeign", "internal/keyescrow", "internal/idmap", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
-			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part; the software recipes are the one package family it reads, to turn them into actions, and the read model of the backups that exist without qhost the one other, to take one over; the encryption of backup keys for a control station and the ID mapping of a user namespace know no package at all",
+			Check: archtest.AllowImports("internal/host/...", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/backupforeign", "internal/keyescrow", "internal/stationperms", "internal/idmap", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
+			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part; the software recipes are the one package family it reads, to turn them into actions, and the read model of the backups that exist without qhost the one other, to take one over; the encryption of backup keys for a control station and the ID mapping of a user namespace know no package at all, and the permissions of the control stations are a file only root writes",
 		},
 		{
 			Name:  "software-recipes-sit-below-the-host-changes",

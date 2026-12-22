@@ -4,13 +4,13 @@ package cli
 var controlShortHelp = map[string]string{
 	"control": `A control station reaches this host over SSH as an account without a shell: qhost-control for the role read, qhost-control-propose for the role propose. Its key allows one forced command that answers a fixed list of questions and can swap the key of that station in its own line, nothing else. The role comes from the account alone.
 
-- list shows the stations with their role and latest request; it needs no sudo for administrators.
+- list shows the stations with role and latest request; no sudo.
 - invite prints a token, once, that a control station pastes to couple with this host; it needs root.
-- remove ends the access of a station; it and stacks-access need root.
+- remove ends the access of a station; permission lets it run fixed actions without an approval; these and stacks-access need root.
 - redeem takes the token of another host and couples this host to it; it needs root and asks for the token without echo.
 - hosts shows the hosts this host is coupled to with state, version, load, alerts, last backup, open updates and stacks; it needs the purpose area control (sudo qhost area on control) and no sudo for administrators.
 - rekey swaps the key of this host on every coupled host without a new token; backup-keys shows the kept backup keys of the coupled hosts, also of a lost one; both need root.
-- group puts the coupled hosts into named groups that only order the list; route sets how a host is reached, directly or over qrelay. Both need root.
+- group sorts the coupled hosts into named groups; route sets how a host is reached, directly or over qrelay; both need root.
 - propose, proposals and withdraw send a coupled host a proposal, list the sent ones and take one back; no sudo.
 - Every request is in the action log with the id of the station.
 
@@ -47,12 +47,53 @@ Examples:
   qhost control stacks-access --engine rootless:alice
   sudo qhost control stacks-access on --engine rootless:alice --confirm`,
 
-	"control remove": `remove runs the action control.remove of host apply as root: it deletes the lines of the station from the key file that holds it, that of the account qhost-control or qhost-control-propose, so its key is not accepted any more, also not in an open session. Other lines stay.
+	"control remove": `remove runs the action control.remove of host apply as root: it deletes the lines of the station from the key file that holds it, that of the account qhost-control or qhost-control-propose, so its key is not accepted any more, also not in an open session. Other lines stay. Its permissions are removed too.
 
 - Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
 - An id that is in neither file changes nothing.
-- The journal keeps the previous file; sudo qhost host undo <journal-id> brings the station back.
+- The journal keeps the previous file; sudo qhost host undo <journal-id> brings the station back, without permissions.
 
 Example:
   sudo qhost control remove office --confirm`,
+
+	"control permission": `A permission lets one control station of the role propose run a group of fixed actions on this host without an approval. A host allows nothing until an administrator adds a permission. The groups:
+
+- services: service.restart
+
+Administrators, users, SSH keys and settings, the firewall, the VPN, secrets, control stations, free commands and the restart of the host are in no group and always need an approval.
+
+- A permission holds for one key of the station: after a swap of its key, or when it is removed and invited again, it has none.
+- list needs no sudo for administrators; add and remove need root and are for a person.
+
+Examples:
+  qhost control permission list
+  sudo qhost control permission add desk services --expires 2030-12-31 --confirm
+  sudo qhost control permission remove desk services --confirm`,
+
+	"control permission list": `list shows each permission with the station, the group, its actions, the last day and the state. Only valid allows anything; expired is past its last day, key-changed means the station holds another key now, not-coupled that no station of the role propose has the id.
+
+- A permission that is not valid stays listed until it is removed or added again.
+- A file that is damaged or that others than root can write allows nothing; list then fails and says why.
+
+Example:
+  qhost control permission list --output json`,
+
+	"control permission add": `add runs the action control.permission-add of host apply as root: the station may run the actions of the group without an approval from its next order on.
+
+- The station must have the role propose. The sentence names the fingerprint of its key; compare it with the station before you confirm.
+- --expires is the last day as YYYY-MM-DD (UTC); without it the permission holds until it is removed. Adding it again replaces the last day and the key.
+- Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
+- sudo qhost host undo <journal-id> takes it back while the permissions are unchanged since.
+- An agent cannot run it.
+
+Example:
+  sudo qhost control permission add desk services --confirm`,
+
+	"control permission remove": `remove runs the action control.permission-remove of host apply as root: the next order of the station needs an approval again. An action that runs already ends as usual.
+
+- Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
+- To end the access of the station as a whole, use sudo qhost control remove <id>.
+
+Example:
+  sudo qhost control permission remove desk services --confirm`,
 }

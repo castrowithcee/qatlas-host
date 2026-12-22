@@ -22,7 +22,7 @@ var HostCommands = []string{"agent-guide", "area", "audit", "backup", "container
 
 // HostControlCommands are the commands of 'qhost control' that concern the host that is led: its stations, its
 // invitations and the forced command of a station.
-var HostControlCommands = []string{"list", "invite", "remove", "stacks-access", "serve", "pair"}
+var HostControlCommands = []string{"list", "invite", "remove", "stacks-access", "permission", "serve", "pair"}
 
 // Run is the program for macOS: 'qhost control' with the own control station of the user, and nothing that administers a
 // host. It returns the exit code.
