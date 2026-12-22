@@ -7,6 +7,8 @@ import (
 	"path"
 	"strings"
 	"testing"
+
+	"github.com/castrowithcee/qatlas-host/internal/formatnum/formatnumtest"
 )
 
 const (
@@ -191,5 +193,15 @@ func TestRangesNeverOverlap(t *testing.T) {
 		if got := len(a.AddUIDs) > 0; got != taken || got != (len(a.AddGIDs) > 0) || !taken && len(a.Notes) == 0 {
 			t.Errorf("%q: %+v %q", file, a.AddUIDs, a.Notes)
 		}
+	}
+}
+
+func TestLoadRefusesAnotherFormat(t *testing.T) {
+	for name, doc := range formatnumtest.Cases("format", numbersFormat, `"users":[],"groups":[]`) {
+		file := path.Join(t.TempDir(), name, "numbers.json")
+		formatnumtest.Seed(t, file, doc)
+		_, err := Load(file)
+		formatnumtest.Refused(t, err, file)
+		formatnumtest.Unchanged(t, file, doc)
 	}
 }
