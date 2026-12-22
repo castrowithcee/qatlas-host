@@ -77,7 +77,7 @@ func newHostBackupCommand(program *cobracli.Program, state *notRunning, secrets 
 	group.AddCommand(newBackupRegularCommands(program, state, secrets)...)
 	group.AddCommand(newBackupFoundCommand(program), newBackupAdoptCommand(program, secrets),
 		newBackupBrowseCommand(program, secrets), newBackupCompareCommand(program), newBackupRestoreCommand(program, secrets), newBackupRestorePackagesCommand(program),
-		newBackupRestoreRecipesCommand(program),
+		newBackupRestoreRecipesCommand(program), newBackupRestoreAccountsCommand(program),
 		newBackupRestoreStackCommand(program, secrets), newBackupExportCommand(program, secrets), newBackupArchiveCommand(program),
 		newBackupImportCommand(program, secrets), newBackupImportStackCommand(program, secrets))
 	return group

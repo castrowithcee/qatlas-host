@@ -8,6 +8,7 @@ import (
 	"testing/fstest"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/oldaccounts"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/hostdescription"
 )
@@ -48,5 +49,25 @@ func TestBackupRestoreRecipesShowsTheDataRoot(t *testing.T) {
 		if code != 2 || !strings.Contains(stdout, want) {
 			t.Errorf("code %d, stdout lacks %q: %q", code, want, stdout)
 		}
+	}
+}
+
+func TestBackupRestoreAccountsShowsTheRights(t *testing.T) {
+	useHostFixture(t, 0)
+	old := restoreAccounts
+	t.Cleanup(func() { restoreAccounts = old })
+	restoreAccounts = func(context.Context, string, string) (hostchange.AccountChecks, error) {
+		return hostchange.AccountChecks{Plan: oldaccounts.Plan{Accounts: []oldaccounts.AccountPlan{
+			{Account: oldaccounts.Account{Name: "anna"}, Number: 1002, Rights: []string{"the group sudo"}}}},
+			Keys: []hostchange.KeyCheck{{Name: "anna", Keys: []string{"ssh-ed25519 made-up"}}}}, nil
+	}
+	code, stdout, stderr := run(t, "backup", "restore-accounts", "disk", "0123abcd", "--output", "json")
+	for _, want := range []string{"user:anna", "ADMINISTRATOR RIGHTS here through the group sudo", "keys:anna", "left out by default"} {
+		if code != 2 || !strings.Contains(stdout, want) {
+			t.Errorf("code %d, stdout lacks %q: %q", code, want, stdout)
+		}
+	}
+	if strings.Contains(stderr, "keys:anna") {
+		t.Errorf("the keys are taken without being asked for: %q", stderr)
 	}
 }

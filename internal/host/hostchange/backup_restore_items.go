@@ -29,7 +29,7 @@ type RestoreOutcome struct{ ID, Status, Reason string }
 const maxRestoreFile = 1 << 20
 
 // maxRestoreReason bounds the reason of an outcome, which can hold what a program printed.
-const maxRestoreReason = 300
+const maxRestoreReason = 800
 
 // formatOutcomes writes the outcomes as the output of a step, one line "status<TAB>id<TAB>reason" each.
 func formatOutcomes(list []RestoreOutcome) []byte {
@@ -68,19 +68,37 @@ func oneLine(s string) string {
 
 // snapshotFile reads one file of a snapshot; ok is false when the snapshot lacks it. p is checked by the caller.
 func snapshotFile(ctx context.Context, name string, t backuptarget.Target, snapshot, p string) (data []byte, ok bool, err error) {
+	files, err := snapshotFolder(ctx, name, t, snapshot, path.Dir(p), path.Base(p))
+	data, ok = files[path.Base(p)]
+	return data, ok, err
+}
+
+// snapshotFolder reads files of one folder of a snapshot by their names; one the snapshot lacks is not in the result.
+func snapshotFolder(ctx context.Context, name string, t backuptarget.Target, snapshot, dir string, files ...string) (map[string][]byte, error) {
 	read := func(op func(backuptarget.Repo) []string) ([]byte, error) {
 		out, err := sourceOutput(ctx, backuptarget.UnitArgv(name, t, "browse", op))
 		return out, because("read the snapshot "+snapshot+" of the backup target "+name, err)
 	}
-	list, err := read(func(r backuptarget.Repo) []string { return r.List(snapshot, path.Dir(p)) })
-	if err != nil || !lists(list, p) {
-		return nil, false, err
+	list, err := read(func(r backuptarget.Repo) []string { return r.List(snapshot, dir) })
+	if err != nil {
+		return nil, err
 	}
-	data, err = read(func(r backuptarget.Repo) []string { return r.Cat(snapshot, p) })
-	if err == nil && len(data) > maxRestoreFile {
-		err = ErrSourceTooLarge
+	out := map[string][]byte{}
+	for _, f := range files {
+		p := path.Join(dir, f)
+		if !lists(list, p) {
+			continue
+		}
+		data, err := read(func(r backuptarget.Repo) []string { return r.Cat(snapshot, p) })
+		if err != nil {
+			return nil, err
+		}
+		if len(data) > maxRestoreFile {
+			return nil, ErrSourceTooLarge
+		}
+		out[f] = data
 	}
-	return data, err == nil, err
+	return out, nil
 }
 
 // restoreRoot is put before the paths of this host that a step of a restore reads and writes; tests replace it.

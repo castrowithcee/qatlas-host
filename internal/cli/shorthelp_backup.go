@@ -210,6 +210,17 @@ Example:
 Example:
   sudo qhost backup restore-recipes offsite 1a2b3c4d --confirm`,
 
+	"backup restore-accounts": `restore-accounts creates the accounts and groups of the old server that are missing here, with their old numbers and passwords.
+
+- Without --confirm it lists every entry with its number, groups and rights and whether it is taken over, and changes nothing (exit code 2); --skip and --add change the choice.
+- An account that was an administrator there becomes one here only through a group of the same name; the list says ADMINISTRATOR RIGHTS.
+- An account or group that is here stays as it is. A number that is taken here is replaced by a free one, and qhost keeps the old and the new number for the files.
+- Old SSH keys are left out unless you name them, for example with --add keys:anna. The administrator of the first setup and root are never changed.
+- Each entry ends as applied, present or skipped with the reason. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-accounts offsite 1a2b3c4d --confirm`,
+
 	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
 
 - Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.
