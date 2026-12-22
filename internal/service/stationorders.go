@@ -425,7 +425,7 @@ func updateOutcome(raw json.RawMessage) (state, reason, code string) {
 		switch {
 		case step.Result == "" && step.Error == "" && i == 0: // not begun: the order did not stand any more
 			return control.StationOrderFailed, control.OrderReasonRefused, control.CodeOrderNotPermitted
-		case step.Result == "" && step.Error == "":
+		case step.Result == "" && (step.Error == "" || step.Error == wayRightEnded):
 			return control.StationOrderFailed, "", control.CodeOrderNotPermitted
 		}
 		if step.Result != engine.ResultSucceeded {

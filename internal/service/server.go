@@ -254,10 +254,13 @@ func peerRefusal(err error) *control.Error {
 // trusted any longer or the user lost all access.
 func (s *server) dispatch(ctx context.Context, uid uint32, raw []byte, start time.Time) (resp control.Response, keep bool) {
 	fields := deploylog.Fields{ClientUID: uid}
+	var turn *grantTurn
 	defer func() {
 		code := ""
 		if resp.Error != nil {
 			code = resp.Error.Code
+		} else if turn.over() { // a part of it is done, which the answer tells
+			code = control.CodeNotRoot
 		}
 		s.record(fields, start, code)
 	}()
@@ -293,13 +296,13 @@ func (s *server) dispatch(ctx context.Context, uid uint32, raw []byte, start tim
 			return errorResponse(ce), ce.Code != control.CodeNoAccess
 		}
 		fields.Grant = g.ID
-		ctx = withGrant(ctx, g)
+		ctx, turn = s.underGrant(ctx, uid, access, req, g)
 	}
 	if !ok {
 		return errorResponse(control.NewError(control.CodeUnknownCommand, "unknown command")), true
 	}
 	fields.Override = overrideOf(req.Command, req.Args)
-	return s.run(control.WithPeer(ctx, uid), s.withRunHint(command.Handle, fields.Stack), req.Args), true
+	return turn.answer(s.run(control.WithPeer(ctx, uid), s.withRunHint(command.Handle, fields.Stack), req.Args)), true
 }
 
 // withRunHint names the cancel in the run-active refusal of a command on a stack that a run holds, for every

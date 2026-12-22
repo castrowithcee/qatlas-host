@@ -241,7 +241,6 @@ cx internal/service/sources_test.go:TestFurtherSourceHasItsOwnKeyStateAndFetch 2
 cx internal/service/sources_test.go:TestLegacyBindingBecomesTheFirstSource 30
 cx internal/service/sources_test.go:TestNameCollisionKeepsTheDeployedStack 37
 cx internal/service/update_test.go:TestUpdateRunsStacksOneAfterAnotherAndReportsEach 25
-cx internal/service/updates.go:updatesService.handleRun 16
 cx internal/service/updates_test.go:TestUpdatesNeverCheckedThenRefreshThenStored 28
 cx internal/service/window_test.go:TestWindowFollowsTheHostFileUntilItHasAnOwnWindow 22
 cx internal/service/window_test.go:TestWindowShowAndSetValidateEveryPart 26
