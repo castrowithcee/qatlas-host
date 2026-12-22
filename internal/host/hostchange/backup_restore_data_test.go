@@ -82,14 +82,20 @@ func (w *dataWorld) list(_ context.Context, argv []string, line func([]byte) err
 
 // extract stands for both programs: it lists and prints single files and extracts a path into the stage.
 func (w *dataWorld) extract(ctx context.Context, argv []string) ([]byte, error) {
-	i := slices.Index(argv, "--include")
-	if i < 0 {
+	if !slices.Contains(argv, "--include") {
 		return w.source(ctx, argv)
 	}
-	want := argv[i+1]
+	wanted := func(name string) bool {
+		for i, a := range argv {
+			if a == "--include" && lexicallyUnder(argv[i+1], name) {
+				return true
+			}
+		}
+		return false
+	}
 	for f, content := range w.snapshot {
 		name, link := strings.CutSuffix(f, "->")
-		if !lexicallyUnder(want, name) {
+		if !wanted(name) {
 			continue
 		}
 		full := w.stage + name

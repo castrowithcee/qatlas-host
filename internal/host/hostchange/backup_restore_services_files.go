@@ -38,9 +38,9 @@ func (s *serviceRestore) takeOver(ctx context.Context, p string, may func(string
 }
 
 // keep saves the file or link at p of this server before it is replaced; the first one saved stays.
-func (s *serviceRestore) keep(p string) error {
+func (f restoreFrom) keep(p string) error {
 	from := path.Join(restoreRoot, p)
-	to := path.Join(restoreRoot, replacedDir, s.snapshot, p)
+	to := path.Join(restoreRoot, replacedDir, f.snapshot, p)
 	if _, err := os.Lstat(to); !errors.Is(err, fs.ErrNotExist) {
 		return err
 	}
@@ -160,7 +160,7 @@ func serviceCheckCommand(service string) []string {
 }
 
 // takeBack removes what a placement added and puts back what it replaced.
-func (s *serviceRestore) takeBack(placed placement) error {
+func (f restoreFrom) takeBack(placed placement) error {
 	var errs []error
 	for _, p := range placed.paths {
 		errs = append(errs, os.RemoveAll(path.Join(restoreRoot, p)))
@@ -171,7 +171,7 @@ func (s *serviceRestore) takeBack(placed placement) error {
 			errs = append(errs, err)
 			continue
 		}
-		errs = append(errs, copyOne(path.Join(restoreRoot, replacedDir, s.snapshot, p), dest))
+		errs = append(errs, copyOne(path.Join(restoreRoot, replacedDir, f.snapshot, p), dest))
 	}
 	return errors.Join(errs...)
 }

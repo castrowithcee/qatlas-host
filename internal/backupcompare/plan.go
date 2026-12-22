@@ -93,7 +93,7 @@ var templates = []template{
 	{"qhost-state", "State of qhost", ActionTake, kindPlain, "restored with the service stopped and the owner set to the account of this server", false},
 	{"vault", "Vault of qhost", ActionTake, kindPlain, "opens with the passphrase; the machine key is generated anew", false},
 	{"qhost-config", "Configuration of qhost", ActionMerge, kindPlain, "schedule, areas, domains, reasons and accepted findings; recipes and VPN only with their recipe", false},
-	{"deploy-state", "State of the deploy services", ActionMerge, kindPlain, "sources, credentials and settings, not the history of runs", false},
+	{"deploy-state", "State of the deploy services", ActionMerge, kindPlain, "sources with their stacks stopped, credentials and settings, not the history of runs or rights", false},
 	{"deploy-dumps", "Database dumps of the stacks", ActionTake, kindPlain, "only as the source of restore-stack", false},
 	{"metrics-copy", "History of load (metrics)", ActionTake, kindPlain, "history only; it needs the service stopped", true},
 	{"control-keys", "Keys of control stations", ActionTake, kindPlain, "open invitations are left out; without them each station pairs again", false},

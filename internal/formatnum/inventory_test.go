@@ -114,6 +114,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"host/backuptarget/archive_unpack.go", "the entries of a tar or zip archive, unpacked as they are into a private folder for a restore"},
 	{"host/hostchange/backup_restore_docker.go", "/etc/docker/daemon.json, the file of Docker in Docker's own format"},
 	{"host/hostchange/backup_restore_items.go", "files of the old server as its snapshot holds them, such as package sources and their keys"},
+	{"host/hostchange/backup_restore_qhost_step.go", "files of the configuration of another host as its snapshot holds them, in a private folder until their readers accept them"},
 	{"host/hostchange/backup_restore_services_files.go", "files of /etc as they were here before a restore replaced them, byte for byte"},
 	{"host/hostchange/backup_restore_services_system.go", "/etc/hosts, a file of the system in its own format"},
 	{"host/hostchange/stack_import_into.go", "the files of an imported stack and an ignore file in git's format, in a hidden folder of its source until the deploy service takes them"},

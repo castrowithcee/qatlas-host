@@ -55,7 +55,7 @@ var unitSuffixes = []string{".service", ".timer", ".socket", ".path", ".target",
 // otherSteps are parts of /etc that another step or the last one brings.
 var otherSteps = map[string]string{
 	"apt": "restore-packages", "yum.repos.d": "restore-packages", "pki": "restore-packages", "docker": "restore-recipes",
-	"qhost": "the configuration of qhost", "qhost-deploy": "the configuration of qhost",
+	"qhost": "restore-qhost", "qhost-deploy": "restore-qhost",
 	"ssh": "SSH comes last", "ufw": "firewall comes last", "firewalld": "firewall comes last", "nftables.conf": "firewall comes last",
 }
 

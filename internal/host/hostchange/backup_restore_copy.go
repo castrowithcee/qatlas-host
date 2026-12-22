@@ -61,8 +61,12 @@ type ownedCopy struct {
 var restoreChown = os.Lchown
 
 // fetch extracts the path p and gives everything in it the owners of this server. The private folder is made anew, so
-// only one copy exists at a time; the caller removes it.
-func (f restoreFrom) fetch(ctx context.Context, p string, rules copyRules) (*ownedCopy, error) {
+// only one copy exists at a time; the caller removes it. With only, just these paths below p are extracted, which the
+// snapshot must hold.
+func (f restoreFrom) fetch(ctx context.Context, p string, rules copyRules, only ...string) (*ownedCopy, error) {
+	if len(only) == 0 {
+		only = []string{p}
+	}
 	if err := os.RemoveAll(unpackStage); err != nil {
 		return nil, err
 	}
@@ -72,7 +76,7 @@ func (f restoreFrom) fetch(ctx context.Context, p string, rules copyRules) (*own
 	argv := backuptarget.UnitArgv(f.name, f.target, "restore", func(r backuptarget.Repo) []string {
 		// borg would otherwise translate the owners by name, before the numbers are rewritten here.
 		r.NumericIDs = true
-		return r.Extract(f.snapshot, unpackStage, p)
+		return r.Extract(f.snapshot, unpackStage, only...)
 	})
 	if _, err := sourceOutput(ctx, argv); err != nil {
 		return nil, because("extract it from the snapshot", err)

@@ -66,6 +66,9 @@ func liveOf(ctx context.Context) io.Writer {
 // runSystemBuiltin runs a built-in step on the host; the reader steps of CrowdSec need the context for the vault, that of
 // the backup keys for systemd-creds, and the steps of the devices and of the move of the hub return output.
 func runSystemBuiltin(ctx context.Context, c Command) ([]byte, error) {
+	if run := hostRestoreStep(c.Argv[0]); run != nil {
+		return run(ctx, c)
+	}
 	switch c.Argv[0] {
 	case stepCrowdSecReaderAdd, stepCrowdSecReaderDelete:
 		return nil, runCrowdSecStep(ctx, c)
@@ -75,16 +78,6 @@ func runSystemBuiltin(ctx context.Context, c Command) ([]byte, error) {
 		return nil, runStackImportStep(ctx, c)
 	case stepBackupKeys:
 		return nil, runBackupKeysStep(ctx, c, decryptBackupKey, systemFileOps)
-	case stepRestorePackages:
-		return runRestorePackagesStep(ctx, c)
-	case stepRestoreRecipes:
-		return runRestoreRecipesStep(ctx, c)
-	case stepRestoreAccounts:
-		return runRestoreAccountsStep(ctx, c)
-	case stepRestoreData:
-		return runRestoreDataStep(ctx, c)
-	case stepRestoreServices:
-		return runRestoreServicesStep(ctx, c)
 	case stepBackupOrigin:
 		return runBackupOriginStep(c)
 	case stepVPNDevice:
@@ -93,6 +86,29 @@ func runSystemBuiltin(ctx context.Context, c Command) ([]byte, error) {
 		return runVPNMoveStep(c)
 	}
 	return nil, runBuiltin(c, systemAccount)
+}
+
+// hostRestoreStep is the step of the restore of a host with this name, nil for another one. Each returns its outcomes.
+func hostRestoreStep(name string) func(context.Context, Command) ([]byte, error) {
+	switch name {
+	case stepRestorePackages:
+		return runRestorePackagesStep
+	case stepRestoreRecipes:
+		return runRestoreRecipesStep
+	case stepRestoreAccounts:
+		return runRestoreAccountsStep
+	case stepRestoreData:
+		return runRestoreDataStep
+	case stepRestoreServices:
+		return runRestoreServicesStep
+	case stepRestoreQhost:
+		return runRestoreQhostStep
+	case stepRestoreDeploy:
+		return runRestoreDeployStep
+	case stepRestoreStacks:
+		return runRestoreStacksStep
+	}
+	return nil
 }
 
 func systemCommand(ctx context.Context, c Command) *exec.Cmd {
