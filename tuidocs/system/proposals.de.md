@@ -12,7 +12,7 @@ Administratoren und Agenten können eine Änderung des Hosts vorschlagen. Die Li
 - {reject} fragt, ob ein offener Vorschlag abgelehnt wird. {yes} lehnt mit sudo ab, {no} verwirft.
 - {reload} liest die Vorschläge neu.
 
-Nur offene Vorschläge lassen sich entscheiden.
+Nur offene Vorschläge lassen sich entscheiden. Nach einer Entscheidung öffnet sich der nächste offene Vorschlag der Liste. Übersicht > Vorschläge zeigt sie zusammen mit denen der Deploy-Dienste.
 Ein Vorschlag freier Befehle lässt sich nur ausführen, solange Freie Vorschläge unter Plattform > Allgemein an ist.
 Hat sich der Host oder ein Vorschlag seit dem Lesen der Liste geändert, bittet die Seite, {reload} zu drücken.
 

@@ -212,10 +212,8 @@ func (m *Model) submitForm() tea.Cmd {
 		return m.submitFolderEngine(v)
 	case formAdoptTarget, formAdoptMulti:
 		return m.submitAdoptTarget(v)
-	case formProposalReject:
-		return m.submitProposalReject(f, text("reason"))
-	case formProposalSecrets:
-		return m.submitProposalSecrets(f, v)
+	case formPropFilter, formProposalReject, formProposalSecrets:
+		return m.submitProposalForm(f, v)
 	case formGrantExpiry:
 		return m.submitGrantExpiry(f, text("expires"))
 	case formCred:

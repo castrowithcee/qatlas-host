@@ -23,7 +23,7 @@ const (
 
 func areas() []kittui.Area {
 	return []kittui.Area{
-		{ID: areaOverview, Title: textAreaOverview},
+		{ID: areaOverview, Title: textAreaOverview, Tabs: overviewTabs()},
 		{ID: areaHost, Title: textAreaHost, Tabs: systemTabs(false)},
 		{ID: areaSecurity, Title: textAreaSecurity, Tabs: securityTabs()},
 		{ID: areaBackups, Title: textAreaBackups, Tabs: backupTabs()},
@@ -34,6 +34,11 @@ func areas() []kittui.Area {
 		{ID: areaControl, Title: textAreaControl},
 		{ID: areaPlatform, Title: textAreaPlatform, Tabs: platformTabs()},
 	}
+}
+
+// overviewTabs are the sub-tabs of the Overview: the overview itself and the proposals of all services.
+func overviewTabs() []kittui.Tab {
+	return []kittui.Tab{{ID: kittui.TabID(areaOverview), Title: textAreaOverview}, {ID: kittui.TabID(areaProposals), Title: textAreaProposals}}
 }
 
 type deployList struct {
@@ -79,6 +84,8 @@ func (m *Model) place(area, page kittui.TextID) string {
 // areaOf is the area of the tab line the screen stands under.
 func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 	switch screen {
+	case areaInbox:
+		return areaOverview
 	case areaOverview, areaSecurity, areaBackups, areaSoftware, areaNetwork, areaControl:
 		return screen
 	case areaSystem:
@@ -98,6 +105,10 @@ func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 // screenOf is the screen that shows the sub-tab tab of area.
 func screenOf(area kittui.AreaID, tab kittui.TabID) kittui.AreaID {
 	switch area {
+	case areaOverview:
+		if tab == kittui.TabID(areaProposals) {
+			return areaInbox
+		}
 	case areaHost, areaMonitoring:
 		return areaSystem
 	case areaPlatform:
@@ -132,7 +143,7 @@ func (m *Model) readOwnArea() tea.Cmd {
 
 // keepTab notes the sub-tab shown, before the screen changes, so its area opens on it again.
 func (m *Model) keepTab() {
-	if m.area == areaDetail || m.area == areaOverview {
+	if m.area == areaDetail {
 		return
 	}
 	if m.lastTab == nil {

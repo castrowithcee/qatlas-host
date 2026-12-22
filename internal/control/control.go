@@ -1927,6 +1927,8 @@ type ProposalListResult struct {
 	Proposals []ProposalInfo `json:"proposals"`
 	// Unreadable lists the proposal files this version cannot read, which are not among Proposals.
 	Unreadable []UnreadableInfo `json:"unreadable,omitempty"`
+	// NotChecked is set as in StatusResult.
+	NotChecked []EngineNotChecked `json:"engines_not_checked,omitempty"`
 }
 
 // ProposalIDArgs are the arguments of ProposalShowCommand and ProposalWithdrawCommand.

@@ -39,6 +39,9 @@ type proposalState struct {
 type proposalView struct {
 	open, loading, loaded bool
 	id                    string
+	// src is the engine that stores the proposal as the list named it, and home the page the view was opened on.
+	src  string
+	home kittui.AreaID
 	// engine is the engine of the deploy service that stores the proposal; empty on a host with one engine.
 	engine string
 	// gen tells the answer of the proposal that was left from that of the current one.
@@ -212,6 +215,7 @@ func (m *Model) fillProposals() {
 	if err := m.propList.SetItems(append(items, m.handoverItems()...)); err != nil {
 		m.prop.err = err
 	}
+	m.fillInbox()
 }
 
 // noteProposals tells the person once about the open proposals of both services, when both have answered. A
@@ -233,21 +237,11 @@ func (m *Model) noteProposals() {
 	if n == 0 || m.notice != "" {
 		return
 	}
-	var text string
-	switch {
-	case deploy > 0 && host > 0:
-		text = m.text.Lookup(textPropNoticeBoth, n, deploy, m.place(textAreaDeployment, textAreaProposals), host, m.place(textAreaHost, textPageProposals))
-	default:
-		id, area := textPropNotice, m.place(textAreaDeployment, textAreaProposals)
-		if n == 1 {
-			id = textPropNoticeOne
-		}
-		if deploy == 0 {
-			area = m.place(textAreaHost, textPageProposals)
-		}
-		text = m.text.Lookup(id, n, area)
+	id := textPropNotice
+	if n == 1 {
+		id = textPropNoticeOne
 	}
-	m.notice = m.text.Lookup(kittui.TextWarning, text)
+	m.notice = m.text.Lookup(kittui.TextWarning, m.text.Lookup(id, n, m.place(textAreaOverview, textAreaProposals)))
 }
 
 func (m *Model) proposalTime(t time.Time) string {
@@ -266,7 +260,13 @@ func (m *Model) openProposal(id kittui.ItemID) tea.Cmd {
 	if !ok {
 		return nil
 	}
-	m.pv = proposalView{open: true, loading: true, id: p.ID, engine: m.flowEngine(p.Engine), gen: m.pv.gen + 1}
+	return m.showProposal(p)
+}
+
+// showProposal opens the view of the proposal p of a deploy service, read at once.
+func (m *Model) showProposal(p control.ProposalInfo) tea.Cmd {
+	m.pv = proposalView{open: true, loading: true, id: p.ID, engine: m.flowEngine(p.Engine), src: p.Engine, home: m.area,
+		gen: m.pv.gen + 1}
 	return m.readProposal()
 }
 

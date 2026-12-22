@@ -14,7 +14,7 @@ Administrators and agents can propose a change of the host. The list shows each 
 - {reject} asks to reject an open proposal. {yes} rejects with sudo and {no} drops it.
 - {reload} reads the proposals again.
 
-Only open proposals can be decided.
+Only open proposals can be decided. After a decision the next open proposal of the list opens. Overview > Proposals lists them together with those of the deploy services.
 A proposal of free commands can be run only while Free proposals is on in Platform > General.
 If the host or a proposal changed since the list was read, the page asks you to press {reload}.
 

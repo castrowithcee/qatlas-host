@@ -25,6 +25,7 @@ const (
 	onJournal       = onHost + string(pageChanges)
 	onHostProposals = onHost + string(pageProposals)
 	onHostLog       = onHost + string(pageLog)
+	onInbox         = string(areaOverview) + "/" + string(areaProposals)
 	onStations      = onHost + string(pageStations)
 	onUpdates       = onHost + string(pageUpdates)
 	onServices      = onHost + string(pageServices)
@@ -112,9 +113,9 @@ var actionPages = map[kittui.ActionID][]string{
 	actMoveUp:         {onDetail},
 	actMoveDown:       {onDetail},
 	actACL:            {onFolders},
-	actApprove:        {onProposals, onHostProposals},
+	actApprove:        {onProposals, onHostProposals, onInbox},
 	actHostReboot:     {onUpdates},
-	actReject:         {onProposals, onHostProposals},
+	actReject:         {onProposals, onHostProposals, onInbox},
 	// The proposals to a coupled host act in the view of a host in Control only.
 	actCtlUpdates: {onControl}, actCtlRecipe: {onControl}, actCtlService: {onControl}, actCtlWithdraw: {onControl}, actCtlShowKeys: {onControl},
 	// Groups of the hosts act on the list and the view of a host in Control.
@@ -187,9 +188,9 @@ func newKeymaps(charset kittui.CharsetMode) (*kittui.Keymap, error) {
 }
 
 // page is the page of the key table the screen belongs to: the area of the tab line and its sub-tab, or the
-// Overview or the stack detail alone.
+// stack detail alone.
 func (m *Model) page() string {
-	if m.area == areaOverview || m.area == areaDetail {
+	if m.area == areaDetail {
 		return string(m.area)
 	}
 	return string(m.tabArea()) + "/" + string(m.activeTab())
