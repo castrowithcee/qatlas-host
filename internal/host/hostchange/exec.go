@@ -107,6 +107,10 @@ func hostRestoreStep(name string) func(context.Context, Command) ([]byte, error)
 		return runRestoreDeployStep
 	case stepRestoreStacks:
 		return runRestoreStacksStep
+	case stepRestoreSSHKeys:
+		return runRestoreSSHKeysStep
+	case stepRestoreStations:
+		return runRestoreStationsStep
 	}
 	return nil
 }

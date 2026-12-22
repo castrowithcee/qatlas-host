@@ -54,16 +54,22 @@ func ReadReasons(fsys fs.FS) (reasons []PortReason, ok bool, err error) {
 	if err != nil {
 		return nil, false, err
 	}
+	reasons, err = ParseReasons(data)
+	return reasons, err == nil, err
+}
+
+// ParseReasons reads the content of the file, as ReadReasons does.
+func ParseReasons(data []byte) ([]PortReason, error) {
 	if err := formatnum.CheckJSON(ReasonsFile, "format", data, ReasonsFormat); err != nil {
-		return nil, false, err
+		return nil, err
 	}
 	var d reasonsDoc
 	dec := json.NewDecoder(bytes.NewReader(data))
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&d); err != nil {
-		return nil, false, fmt.Errorf("%s is malformed: %w", ReasonsFile, err)
+		return nil, fmt.Errorf("%s is malformed: %w", ReasonsFile, err)
 	}
-	return d.Reasons, true, nil
+	return d.Reasons, nil
 }
 
 // ReasonOf returns the reason of the port, or "" when the list has none.

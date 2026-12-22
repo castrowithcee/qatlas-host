@@ -114,6 +114,7 @@ backup-archive scenario_backup_archive
 backup-archive scenario_backup_fresh
 restore-host   scenario_restore_host
 restore-state  scenario_restore_state
+restore-access scenario_restore_access
 update         scenario_backup
 update         scenario_backup_space
 update         scenario_updates
@@ -206,6 +207,7 @@ backups        install
 backup-archive backups
 restore-host   backups
 restore-state  backups
+restore-access backups
 heal           deploy
 update         deploy
 window         update
@@ -245,6 +247,7 @@ backups
 backup-archive
 restore-host
 restore-state
+restore-access
 host-tui
 vpn
 host-resources

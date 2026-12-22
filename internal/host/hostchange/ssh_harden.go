@@ -66,6 +66,7 @@ func RegisterSSHActions(r *Registry, h SSHHost) error {
 		{ID: ActionSSHHarden, Plan: h.planHarden, Inverse: h.inverseHarden},
 		{ID: ActionSSHPort, Plan: h.planPort(false), Inverse: h.inversePort},
 		{ID: ActionSSHPortFinish, Plan: h.planPort(true), Inverse: h.inversePort},
+		{ID: ActionBackupRestoreSSH, Plan: h.planRestore, Inverse: h.inverseRestoreSSH},
 	} {
 		if err := r.Register(d); err != nil {
 			return err

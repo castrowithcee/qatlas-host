@@ -122,6 +122,9 @@ func registerStationActions(r *Registry) error {
 	if err := registerPermissionActions(r); err != nil {
 		return err
 	}
+	if err := r.Register(Definition{ID: ActionBackupRestoreStations, Plan: planRestoreStations, Inverse: inverseRestoreStations}); err != nil {
+		return err
+	}
 	return r.Register(Definition{ID: ActionControlInvite, Plan: planStationInvite, Inverse: inverseStationInvite})
 }
 
