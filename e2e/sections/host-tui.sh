@@ -1723,14 +1723,15 @@ scenario_ssh_harden() {
 	wait_for 'the server to offer the password again' 30 ssh_password_offered
 	wait_for "the journal to show $sh_id as undone" 30 journal_undone "$sh_id"
 
+	# On Rocky Linux sleep is a script of coreutils, so only the end of its command line is the same everywhere.
 	step 'ssh.harden is killed while it reloads SSH: the root helper takes it back at the deadline all the same'
 	sh_hold=/run/systemd/system/$(ssh_unit).service.d/e2e-hold.conf
 	docker exec "$host" sh -ec "mkdir -p '${sh_hold%/*}'; printf '[Service]\nExecReload=\nExecReload=/bin/sleep 613\n' >'$sh_hold'; systemctl daemon-reload" ||
 		fail 'cannot make the reload of SSH wait'
 	docker exec -d -u "$admin" "$host" sudo qhost host apply ssh.harden --revert-after 1m --confirm || fail 'cannot start ssh.harden'
-	wait_for 'ssh.harden to reload SSH' 60 docker exec "$host" pgrep -xf '/bin/sleep 613'
+	wait_for 'ssh.harden to reload SSH' 60 docker exec "$host" pgrep -f 'sleep 613'
 	docker exec "$host" pkill -KILL -f '^(sudo )?(/usr/local/bin/)?qhost host apply ssh.harden' || fail 'cannot kill ssh.harden'
-	docker exec "$host" sh -ec "rm '$sh_hold'; rmdir --ignore-fail-on-non-empty '${sh_hold%/*}'; systemctl daemon-reload; pkill -xf '/bin/sleep 613'" ||
+	docker exec "$host" sh -ec "rm '$sh_hold'; rmdir --ignore-fail-on-non-empty '${sh_hold%/*}'; systemctl daemon-reload; pkill -f 'slee[p] 613'" ||
 		fail 'cannot let SSH reload again'
 	if ssh_dropin_gone; then fail 'the drop-in is not there after ssh.harden was killed'; fi
 	sh_cut=$(as_admin 'sudo qhost --output json host journal' | jq -r '[.. | objects | select(.action? == "ssh.harden" and .result? == "pending")][0].id // empty')
