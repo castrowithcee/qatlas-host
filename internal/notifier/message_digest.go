@@ -86,6 +86,8 @@ func stateOf(ev Event) string {
 		s = "near its " + ev.Resource + " limit"
 	case ev.Type == EventProposalSubmitted:
 		return proposalState(ev)
+	case ev.Type == EventStationAction:
+		return stationActionState(ev)
 	case s == "":
 		s = ev.Type
 	}

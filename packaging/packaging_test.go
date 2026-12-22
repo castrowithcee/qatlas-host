@@ -115,6 +115,28 @@ func TestHelperUnitOpensOnlyTheKeyFoldersOfTheControlStations(t *testing.T) {
 	}
 }
 
+// The station runner is root for orders that come from outside: it writes its two folders only, has no capability and
+// no network, and nobody but the host service and root may connect.
+func TestStationRunnerUnitsOpenAsLittleAsTheRunnerNeeds(t *testing.T) {
+	socket, service := unitLines(StationRunnerSocketUnit), unitLines(StationRunnerServiceUnit)
+	for _, want := range []string{"Accept=yes", "SocketUser=qhost", "SocketGroup=qhost", "SocketMode=0600"} {
+		if !socket[want] {
+			t.Errorf("the socket has no %s", want)
+		}
+	}
+	for _, want := range []string{"StandardInput=socket", "StandardError=journal", "CapabilityBoundingSet=", "NoNewPrivileges=yes", "ProtectSystem=strict",
+		"PrivateNetwork=yes", "RestrictAddressFamilies=AF_UNIX", "StateDirectory=qhost-host/journal qhost-host/station-orders", "StateDirectoryMode=0700"} {
+		if !service[want] {
+			t.Errorf("the service has no %s", want)
+		}
+	}
+	for l := range service {
+		if strings.HasPrefix(l, "ReadWritePaths=") || strings.HasPrefix(l, "User=") || strings.HasPrefix(l, "AmbientCapabilities=") {
+			t.Errorf("the service has %s", l)
+		}
+	}
+}
+
 // The machine key reaches the service through a drop-in that exists only while the key does: LoadCredential= on a
 // missing file stops the start of the unit, and a fresh host or one without a vault has no key. The key lies apart
 // from the state, the configuration and the channel of the service, which backups and copies take along, and

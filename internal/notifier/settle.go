@@ -25,6 +25,9 @@ func subjectOf(ev Event) Subject {
 		return Subject{Area: "host", Name: "restart"}
 	case EventChangeTakenBack:
 		return Subject{Area: "host", Name: "change " + ev.JournalID}
+	case EventStationAction:
+		// No event settles it, so every action stays in the digest.
+		return Subject{Area: "service", Name: ev.Unit}
 	case EventProposalSubmitted:
 		// No event settles it, so every proposal stays in the digest.
 		return proposalSubject(ev)

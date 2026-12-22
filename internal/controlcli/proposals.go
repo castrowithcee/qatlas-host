@@ -37,7 +37,7 @@ func newProposeCommand(program *cobracli.Program, env Env) *cobra.Command {
 		Long: "propose sends a proposal from this host, as a control station, to a host it is coupled to. There are six: updates\n" +
 			"installs all available updates, recipe installs a software recipe, restart-service restarts one service, and restart-stack,\n" +
 			"update-stack and deploy-stack restart, update within its update rule or deploy one stack. Restarting the host itself cannot be\n" +
-			"proposed." + proposeHelp,
+			"proposed. Where a coupled host permits this station the restart of services, restart-service runs it at once." + proposeHelp,
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(
@@ -57,11 +57,7 @@ func newProposeCommand(program *cobracli.Program, env Env) *cobra.Command {
 				a.Recipe = args[0]
 				return nil
 			}),
-		proposeCommand(program, env, cobra.Command{Use: "restart-service <unit>", Args: cobra.ExactArgs(1),
-			Short: "Propose to restart a service on a coupled host",
-			Long: "restart-service proposes to restart one service on a coupled host, named by its full unit name such as nginx.service.\n" +
-				"The service stops and starts again when the proposal is applied. It does not restart the host." + proposeHelp},
-			func(a *control.ControlProposeArgs, args []string) error { a.RestartService = args[0]; return nil }),
+		newRestartServiceCommand(program, env),
 		proposeStackCommand(program, env, "restart-stack", control.StackActionRestart, "restarts the containers of the stack"),
 		proposeStackCommand(program, env, "update-stack", control.StackActionUpdate,
 			"updates the stack to the version its update rule allows and that the last check found ('qhost control stacks' shows it as update); "+
@@ -267,6 +263,12 @@ var coupledRefusals = map[string]refusal{
 	control.CodeCoupledRejected:    {code: output.CodeAuth, next: "The access of this host was removed there. " + coupleAgain},
 	control.CodeCoupledInvalid:     {code: output.CodeRuntime, next: "Check the version and the state of qhost on that host with 'qhost doctor' there, then run the command again."},
 	control.CodeCoupledUnsupported: {code: output.CodeRuntime, next: "Update qhost on that host, then run the command again."},
+	control.CodeOrderInvalid:       {code: output.CodeRuntime, next: "Nothing ran. Check both versions of qhost and the key of this station ('qhost control rekey')."},
+	control.CodeOrderExpired:       {code: output.CodeRuntime, next: "Nothing ran. Check the clocks of both hosts, then run the command again."},
+	control.CodeOrderRefused:       {code: output.CodeInvalidRequest, next: "Nothing ran. A protection rule of that host refuses the action."},
+	control.CodeOrderBusy:          {code: output.CodeRuntime, next: "Nothing ran. Run the command again in a few minutes, or send a proposal with --as-proposal."},
+	control.CodeOrderUnavailable:   {code: output.CodeRuntime, next: "Nothing ran. Check that host with 'qhost doctor', or send a proposal with --as-proposal."},
+	control.CodeOrderUnknown:       {code: output.CodeNotFound, next: "Check the number. An order that was just sent may still arrive: ask again in a moment."},
 	control.CodeInvalid:            {code: output.CodeInvalidRequest, usage: true, next: "Fix the argument and run the command again."},
 }
 

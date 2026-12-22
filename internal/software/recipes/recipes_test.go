@@ -2,6 +2,7 @@ package recipes
 
 import (
 	"bytes"
+	"io/fs"
 	"net/url"
 	"regexp"
 	"strconv"
@@ -39,7 +40,7 @@ func TestTestStackRecipeRendersItsSettingsIntoTheStack(t *testing.T) {
 	}
 	files, err := rec.Files("apt", values)
 	if err != nil || len(files) != 2 || files[1].Path != "/srv/qhost/stacks/test-stack/.env" ||
-		string(files[1].Content) != "# Written by qhost.\nIMAGE=registry.example.test/demo/app:1.0.0\nGREETING=hi\n" {
+		string(files[1].Content) != recipe.Head+"IMAGE=registry.example.test/demo/app:1.0.0\nGREETING=hi\n" {
 		t.Fatalf("%+v %v", files, err)
 	}
 	if _, err := rec.Check(map[string]string{"greeting": "hi there\nX=1"}); err == nil {
@@ -57,7 +58,7 @@ func TestTestRecipeIsValidAndUsableWhenAsked(t *testing.T) {
 		t.Fatal("the test recipe is missing")
 	}
 	files, err := rec.Files("apt", map[string]string{"greeting": "hi", "mode": "loud"})
-	if err != nil || len(files) != 1 || string(files[0].Content) != "# Written by qhost.\ngreeting = hi\nmode = loud\n" {
+	if err != nil || len(files) != 1 || string(files[0].Content) != recipe.Head+"greeting = hi\nmode = loud\n" {
 		t.Fatalf("%v %v", files, err)
 	}
 }
@@ -222,6 +223,23 @@ func TestWireGuardInstallsThePackageOfTheDistributionOnBothFamilies(t *testing.T
 	for _, backend := range []string{"apt", "dnf"} {
 		if files, err := rec.Files(backend, nil); !rec.InstallableOn(backend) || err != nil || len(files) != 0 {
 			t.Errorf("%s: %v %v", backend, files, err)
+		}
+	}
+}
+
+func TestEveryFileOfARecipeSaysWhatHappensToAChangeByHand(t *testing.T) {
+	entries, err := fs.ReadDir(templates, "templates")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range entries {
+		// JSON has no comment, and the merge into it keeps what others wrote.
+		if !strings.HasSuffix(e.Name(), ".tmpl") || e.Name() == "docker-daemon.json.tmpl" {
+			continue
+		}
+		data, err := fs.ReadFile(templates, "templates/"+e.Name())
+		if err != nil || !bytes.HasPrefix(data, []byte("# Written by qhost.")) || !bytes.Contains(data, []byte(recipe.ChangeNotice)) {
+			t.Errorf("%s has no head: %v", e.Name(), err)
 		}
 	}
 }

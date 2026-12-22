@@ -73,7 +73,7 @@ func TestCrowdSecThatIsThereIsForeign(t *testing.T) {
 
 func TestCrowdSecSourceAndKeyArePinned(t *testing.T) {
 	files := crowdsecFiles(t, nil)
-	want := "Types: deb\nURIs: https://packagecloud.io/crowdsec/crowdsec/debian\nSuites: bookworm\nComponents: main\n" +
+	want := recipe.Head + "Types: deb\nURIs: https://packagecloud.io/crowdsec/crowdsec/debian\nSuites: bookworm\nComponents: main\n" +
 		"Signed-By: /etc/apt/keyrings/qhost-crowdsec.asc\n"
 	if got := files["/etc/apt/sources.list.d/qhost-crowdsec.sources"]; got != want {
 		t.Errorf("%q", got)
@@ -95,7 +95,7 @@ func TestCrowdSecRPMSourceAndKeyArePinned(t *testing.T) {
 	if err != nil || len(files) < 2 || files[0].Path != "/etc/yum.repos.d/qhost-crowdsec.repo" || files[1].Path != "/etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-crowdsec" {
 		t.Fatalf("%v %v", files, err)
 	}
-	want := "[qhost-crowdsec]\nname=qhost crowdsec\nbaseurl=https://packagecloud.io/crowdsec/crowdsec/rpm_any/rpm_any/$basearch\nenabled=1\ngpgcheck=1\n" +
+	want := recipe.Head + "[qhost-crowdsec]\nname=qhost crowdsec\nbaseurl=https://packagecloud.io/crowdsec/crowdsec/rpm_any/rpm_any/$basearch\nenabled=1\ngpgcheck=1\n" +
 		"gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-crowdsec\n"
 	if got := string(files[0].Content); got != want {
 		t.Errorf("%q", got)

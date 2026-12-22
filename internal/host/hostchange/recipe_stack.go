@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
-	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
@@ -183,8 +182,8 @@ func stackNames(st recipe.Stack) []string {
 	return names
 }
 
-func (a recipeActions) stackInstallParts(rec recipe.Recipe, values map[string]string, enable bool) ([]recipePart, error) {
-	files, names, err := stackOf(rec, "", values)
+func stackInstallParts(rec recipe.Recipe, values map[string]string, enable bool, files *recipeFiles) ([]recipePart, error) {
+	rendered, names, err := stackOf(rec, "", values)
 	if err != nil {
 		return nil, err
 	}
@@ -205,8 +204,8 @@ func (a recipeActions) stackInstallParts(rec recipe.Recipe, values map[string]st
 		}
 	}
 	parts := []recipePart{head, folder}
-	for _, f := range files {
-		p, err := stackFilePart(f)
+	for _, r := range rendered {
+		p, err := files.writePart(r, true) // the folder is new or empty, or the capture of its part refuses
 		if err != nil {
 			return nil, err
 		}
@@ -249,19 +248,16 @@ func stackHaltPlan(name string, files []string) Plan {
 // stackConfigureParts rewrites the files of the stack from the new settings and lets the deploy service commit
 // them; the stack then rolls out again by itself. The first part only holds the undo, which commits the files as
 // the undo puts them back.
-func (a recipeActions) stackConfigureParts(rec recipe.Recipe, st recipe.Stack, values map[string]string) ([]recipePart, error) {
-	files, err := fileParts(rec, st, pkgmgr.BackendName(a.env), values, false)
+func stackConfigureParts(rec recipe.Recipe, st recipe.Stack, values map[string]string, files *recipeFiles) ([]recipePart, error) {
+	writes, err := files.stepParts(st, values)
 	if err != nil {
 		return nil, err
 	}
-	_, names, err := stackOf(rec, "", values)
-	if err != nil {
-		return nil, err
-	}
+	names := stackNames(st)
 	head := Plan{Capture: func(context.Context) (json.RawMessage, error) {
 		return json.Marshal(stackHeadState{Recipe: rec.Name, Files: names})
 	}}
-	parts := append([]recipePart{{partStackHead, head}}, files...)
+	parts := append([]recipePart{{partStackHead, head}}, writes...)
 	parts = append(parts, stackCommitPart(rec.Name, names))
 	if sp, ok := stackSecretsPart(rec); ok {
 		parts = append(parts, sp)
@@ -378,28 +374,6 @@ func stackFolderPart(name string, run *stackRun) (recipePart, error) {
 		return check(ctx)
 	}
 	return recipePart{partStackFolder, plan}, nil
-}
-
-// stackFilePart writes one new file. Its capture needs no read: the stack folder is new or empty, and may not
-// exist yet.
-func stackFilePart(f recipe.RenderedFile) (recipePart, error) {
-	plan, err := planFileWrite(FileArgs(f.Path), f.Content)
-	if err != nil {
-		return recipePart{}, err
-	}
-	state := fileState{Path: f.Path}
-	plan.Capture = func(context.Context) (json.RawMessage, error) { return json.Marshal(state) }
-	plan.Seal = func(context.Context) (json.RawMessage, error) {
-		after, err := resultOf(f.Path)
-		if err != nil {
-			return nil, err
-		}
-		state.After = &after
-		return json.Marshal(state)
-	}
-	plan.Check = func(context.Context) error { return checkWritten(state, f.Content) }
-	plan.Sentence = fmt.Sprintf("Write %s from the recipe.", f.Path)
-	return recipePart{partFile, plan}, nil
 }
 
 func stackCommitPart(name string, files []string) recipePart {

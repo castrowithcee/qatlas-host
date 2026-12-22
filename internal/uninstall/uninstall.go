@@ -192,6 +192,7 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	out := append(append([]string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir}, autoTargets()...), backupUnits()...)
 	out = append(out, tmpfilesPath, channelDir,
 		deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
+		deploysetup.StationRunnerSocketPath(), deploysetup.StationRunnerTemplatePath(), stationPermissions,
 		deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
 		deploysetup.StationsTmpfilesConf, deploysetup.StationsDir,
 		control.StationShell)
@@ -320,9 +321,9 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		return nil
 	}
 
-	// The socket of the root helper stops first, so that no new helper process starts while the rest goes.
+	// The sockets of the root processes stop first, so that no new one starts while the rest goes.
 	units := map[string]string{hostService: hostUnitPath, deployService: deployUnitPath, hookService: deploysetup.HookUnitPath(),
-		deploysetup.HelperSocket: deploysetup.HelperSocketPath()}
+		deploysetup.HelperSocket: deploysetup.HelperSocketPath(), deploysetup.StationRunnerSocket: deploysetup.StationRunnerSocketPath()}
 	var reload bool
 	// The turn units are started by a service of the system and stopped with it; stop what runs before the file goes.
 	if ok, err := exists(deploysetup.HeavyTurnUnitPath()); err != nil {
@@ -331,7 +332,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		command("systemctl", "stop", "qhost-heavy-turn@*.service")
 		reload = true
 	}
-	for _, name := range []string{deploysetup.HelperSocket, hookService, deployService, hostService} {
+	for _, name := range []string{deploysetup.StationRunnerSocket, deploysetup.HelperSocket, hookService, deployService, hostService} {
 		ok, err := exists(units[name])
 		if err != nil {
 			return Plan{}, err
@@ -344,7 +345,8 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 	if err := h.planOrders(&plan, exists, file); err != nil {
 		return Plan{}, err
 	}
-	for _, p := range []string{hostUnitPath, deployUnitPath, deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath()} {
+	for _, p := range []string{hostUnitPath, deployUnitPath, deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(),
+		deploysetup.StationRunnerSocketPath(), deploysetup.StationRunnerTemplatePath()} {
 		if err := file(p); err != nil {
 			return Plan{}, err
 		}
@@ -489,10 +491,4 @@ func (h Host) names(p string) (map[string]bool, error) {
 		}
 	}
 	return out, sc.Err()
-}
-
-// overlaps reports whether a and b are the same path or one lies inside the other.
-func overlaps(a, b string) bool {
-	a, b = filepath.Clean(a), filepath.Clean(b)
-	return a == b || strings.HasPrefix(a, b+"/") || strings.HasPrefix(b, a+"/")
 }

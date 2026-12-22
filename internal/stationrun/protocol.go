@@ -1,0 +1,100 @@
+// Package stationrun runs the signed orders of control stations. systemd starts it as root for each connection of its
+// socket, apart from the root helper, and it ends once its one request is done. It trusts nothing it is told: the host
+// service hands an order over, and only the signature in it, checked against files root alone writes, can make it run.
+// A run stays inside the fixed actions of the groups of internal/stationperms and never runs a command of a caller. The
+// number of an order is on disk before its action starts, so an order runs once at most.
+package stationrun
+
+import (
+	"encoding/json"
+	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/stationorder"
+)
+
+// DefaultSocket is where systemd listens for the runner.
+const DefaultSocket = "/run/qhost-station-runner.sock"
+
+// The tasks of a request.
+const (
+	// TaskRun checks and runs Order, which must be of Station. It answers a State once the number is on disk, before the
+	// action starts, and the run goes on without the connection.
+	TaskRun = "run"
+	// TaskState answers the State of the order Number of Station.
+	TaskState = "state"
+	// TaskOpen answers the Outcomes the host service has not told yet, with the orders that still run.
+	TaskOpen = "open"
+	// TaskLogged and TaskReported mark the outcomes of Numbers as written to the action log and as told to the channels.
+	TaskLogged   = "logged"
+	TaskReported = "reported"
+)
+
+// The states of an order.
+const (
+	stateRunning = control.StationOrderRunning
+	stateDone    = control.StationOrderDone
+	stateFailed  = control.StationOrderFailed
+	stateUnclear = control.StationOrderUnclear
+)
+
+var states = []string{stateRunning, stateDone, stateFailed, stateUnclear}
+
+const (
+	// maxRequest bounds a request: a signed order in base64 or the numbers of maxOpen outcomes, with the frame around it.
+	maxRequest = 2 * stationorder.MaxSize
+	// maxResponse bounds an answer.
+	maxResponse = 1 << 20
+	// maxOpen bounds the outcomes of one answer; the oldest go first, so the rest follows once they are told.
+	maxOpen = 50
+
+	// AnswerTimeout bounds a request until its answer. It is above the wait for another change of the host.
+	AnswerTimeout = 25 * time.Second
+	// lockWait is how long a run waits for another change of the host before it gives up without running anything.
+	lockWait = 10 * time.Second
+	// RunTimeout bounds a whole run; the unit ends the process a little later.
+	RunTimeout = 10 * time.Minute
+)
+
+type request struct {
+	Task    string   `json:"task"`
+	Order   []byte   `json:"order,omitempty"`
+	Station string   `json:"station,omitempty"`
+	Number  string   `json:"number,omitempty"`
+	Numbers []string `json:"numbers,omitempty"`
+}
+
+type response struct {
+	Result json.RawMessage `json:"result,omitempty"`
+	Error  string          `json:"error,omitempty"`
+}
+
+// State is how an order stands.
+type State struct {
+	Number string `json:"number"`
+	State  string `json:"state"`
+}
+
+// Outcome is an order the host service has not told yet. Its texts come from the order, which an allowed station signed.
+type Outcome struct {
+	Number  string    `json:"number"`
+	Station string    `json:"station"`
+	Action  string    `json:"action"`
+	Args    []string  `json:"args"`
+	State   string    `json:"state"`
+	Started time.Time `json:"started"`
+	Ended   time.Time `json:"ended,omitzero"`
+	// JournalID and Result are those of the journal of the host changes, empty when the run left none.
+	JournalID string `json:"journal_id,omitempty"`
+	Result    string `json:"result,omitempty"`
+	Logged    bool   `json:"logged,omitempty"`
+}
+
+type outcomes struct {
+	Outcomes []Outcome `json:"outcomes"`
+}
+
+// Error is a refusal of the runner by one of the control.CodeOrder codes: nothing was run.
+type Error struct{ Code string }
+
+func (e *Error) Error() string { return "station runner: " + e.Code }

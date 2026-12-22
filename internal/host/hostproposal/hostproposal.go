@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"maps"
 	"slices"
+	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
@@ -42,6 +43,8 @@ var notProposable = map[string]string{
 	hostchange.ActionRecipeTmuxConfig:      "a tmux configuration is free content that a person imports; it is never part of a proposal",
 	hostchange.ActionControlRemove:         "the access of a control station is ended by a person; a proposal never touches who may reach the host",
 	hostchange.ActionControlInvite:         "the access of a control station is given by a person; a proposal never touches who may reach the host",
+	hostchange.ActionPermissionAdd:         "what a control station may run without an approval is decided by a person; a proposal never widens it",
+	hostchange.ActionPermissionRemove:      "what a control station may run without an approval is decided by a person",
 	hostchange.ActionFirewallTakeoverSetup: "taking the firewall over from another tool is decided by a person; it changes which firewall leads the host",
 	hostchange.ActionFirewallTakeoverOff:   "turning the other firewall off is decided by a person; a mistake there can cut off every remote login",
 	hostchange.ActionBackupAddTarget:       "a backup target is set up by a person, who saves its key and gives its access",
@@ -132,14 +135,24 @@ func refuseByArgs(action string, args []string) error {
 		return errors.New("user.create cannot be proposed with the admin switch: administrator rights are given by a person")
 	case action == hostchange.ActionUpdatesAutoSetup && len(args) > 1 && args[1] == hostchange.WordReboot:
 		return errors.New("updates.auto-setup cannot be proposed with the automatic restart: a restart stops every service and stack, so a person switches it on")
-	case slices.Contains(args, hostchange.OptionPermanent):
-		return fmt.Errorf("%s cannot be proposed with the option %s: only a person as root skips the checks of an exact undo",
-			action, hostchange.OptionPermanent)
 	case (action == hostchange.ActionRecipeInstall || action == hostchange.ActionRecipeRemove) && len(args) > 0 && makesSecret(args[0]):
 		return fmt.Errorf("%s of %s cannot be proposed: it makes or deletes a key in the vault of the host service, which a person does", action, args[0])
 	case action == hostchange.ActionGroupSetMembers && len(args) > 0 && slices.Contains(accessGroups(), args[0]):
 		return fmt.Errorf("the members of %s cannot be proposed: membership in %s and %s is administrator access, given by a person",
 			args[0], hostadmin.GroupAdmin, hostadmin.GroupQhost)
+	}
+	return refuseOptions(action, args)
+}
+
+// refuseOptions refuses the options of a change that skip a protection.
+func refuseOptions(action string, args []string) error {
+	switch {
+	case slices.Contains(args, hostchange.OptionPermanent):
+		return fmt.Errorf("%s cannot be proposed with the option %s: only a person as root skips the checks of an exact undo",
+			action, hostchange.OptionPermanent)
+	case slices.ContainsFunc(args, func(a string) bool { return strings.HasPrefix(a, hostchange.OptionReplaceChanged) }):
+		return fmt.Errorf("%s cannot be proposed with the option %s: only a person who has seen the difference gives up a change made by hand",
+			action, strings.TrimSuffix(hostchange.OptionReplaceChanged, "="))
 	}
 	return nil
 }

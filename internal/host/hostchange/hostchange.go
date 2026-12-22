@@ -148,8 +148,13 @@ func (e *ArgumentError) Error() string { return e.Msg }
 func Argf(format string, a ...any) error { return &ArgumentError{fmt.Sprintf(format, a...)} }
 
 // RefusedError marks a change that a protection rule or the state of the host refuses before anything runs.
-// Override names the option that lifts the refusal; empty means nothing does.
-type RefusedError struct{ Msg, Override string }
+// Override names the option that lifts the refusal; empty means nothing does. Changed are the files that the change
+// would overwrite or remove although they were changed by hand; the option of each one (FileChange.Option) lifts the
+// refusal for that content.
+type RefusedError struct {
+	Msg, Override string
+	Changed       []FileChange
+}
 
 func (e *RefusedError) Error() string { return e.Msg }
 

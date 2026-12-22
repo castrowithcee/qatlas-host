@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   [Übersicht]  Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
+  (Übersicht)  Vorschläge                                                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Wartet auf deine Bestätigung                                                                                          
@@ -9,6 +10,5 @@
 > Änderung 10-30 14:50  wird gerade zurückgenommen                                                                      
   Überwachung ──────────────────────────────────────────────────────────────────────────────────────────────────────────
   Die Auslastung des Hosts kann nicht gelesen werden.                                                                   
-                                                                                                                        
                                                                                                                         
 [ enter öffnen ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]        ↑/↓ Auswählen

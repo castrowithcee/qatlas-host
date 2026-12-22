@@ -27,14 +27,14 @@ func (m *Model) setMouse(targets []kittui.Target) {
 // formShown reports whether a form of the Settings, Stacks, Proposals or System area or of the detail is open.
 func (m *Model) pageFormArea() bool {
 	switch m.area {
-	case areaStacks, areaContainers, areaProposals, areaSystem, areaSecurity:
+	case areaStacks, areaContainers, areaProposals, areaInbox, areaSystem, areaSecurity:
 		return true
 	}
 	return false
 }
 
 func (m *Model) formShown() bool {
-	return (m.area == areaSettings || m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals ||
+	return (m.area == areaSettings || m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals || m.area == areaInbox ||
 		m.area == areaSystem || m.area == areaControl || m.area == areaBackups || m.area == areaSoftware || m.area == areaSecurity || m.area == areaNetwork) && m.set.form != nil
 }
 

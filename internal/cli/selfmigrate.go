@@ -15,6 +15,8 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 	"github.com/castrowithcee/qatlas-kit/selfupdate"
 	kittransition "github.com/castrowithcee/qatlas-kit/transition"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 )
 
 // migrateCommand is the internal subcommand of 'qhost update' that the update runs in the newly installed program.
@@ -121,6 +123,11 @@ func (l *undoList) run(ctx context.Context, _ kittransition.Host) error {
 	return errors.Join(errs...)
 }
 
+// migrateStationRunnerHelp is what the help of migrate says about the station runner.
+var migrateStationRunnerHelp = "It does the same for the units of the station runner, qhost-station-runner.socket\n" +
+	"and " + ownunits.Template(ownunits.StationRunner) + ", which run the orders that 'qhost control permission' allows; that\n" +
+	"permits nothing by itself. "
+
 func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{
 		Use:    migrateCommand + " [previous-version]",
@@ -145,7 +152,7 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 			"afterwards. It then makes the drop folders for events below /var/spool/qhost-events and their tmpfiles rule for the\n" +
 			"services that are set up, which the update does before they restart; a failure there is a warning. It then writes the units of the root helper, qhost-helper.socket and qhost-helper@.service, where\n" +
 			"they are missing or differ, reloads systemd and enables and starts the socket, restarting it when a unit changed; a\n" +
-			"failure there is a warning too. On the RHEL family, where sudo does not search /usr/local/bin, it then makes the link\n" +
+			"failure there is a warning too. " + migrateStationRunnerHelp + "On the RHEL family, where sudo does not search /usr/local/bin, it then makes the link\n" +
 			"/usr/bin/qhost to /usr/local/bin/qhost if nothing is there; something else there stays and is a warning. Where SELinux is active (enforcing or permissive), it then installs the policy\n" +
 			"module qhost where it is missing or differs (semodule --install), which lets the deploy services start the docker\n" +
 			"client under NoNewPrivileges, and sets the permanent rule\n" +
@@ -214,6 +221,7 @@ func runMigrate(c *cobra.Command, program *cobracli.Program) ([]string, error) {
 			NextStep: "Fix the cause named in the message, then run 'sudo qhost update " + migrateCommand + "' again."}
 	}
 	reportHelper(ctx, root, stderr)
+	reportStationRunner(ctx, root, stderr)
 	reportSudoLink(root, stderr)
 	reportSELinux(ctx, root, stderr)
 	reportManpages(program, root, stderr)

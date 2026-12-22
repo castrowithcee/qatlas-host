@@ -61,7 +61,7 @@ func TestDockerSourceUsesTheReleaseOfTheHostAndTheKeyIsPinned(t *testing.T) {
 		if err != nil || len(files) != 3 {
 			t.Fatalf("%s: %v %v", distro, files, err)
 		}
-		want := "Types: deb\nURIs: https://download.docker.com/linux/" + distro + "\nSuites: " + codename +
+		want := recipe.Head + "Types: deb\nURIs: https://download.docker.com/linux/" + distro + "\nSuites: " + codename +
 			"\nComponents: stable\nSigned-By: /etc/apt/keyrings/qhost-docker.asc\n"
 		if files[0].Path != "/etc/apt/sources.list.d/qhost-docker.sources" || string(files[0].Content) != want {
 			t.Errorf("%s: %q", distro, files[0].Content)
@@ -84,7 +84,7 @@ func TestDockerSourceOnRHELUsesTheRepositoryOfRHELAndItsOwnPinnedKey(t *testing.
 	if err != nil || len(files) != 3 {
 		t.Fatalf("%v %v", files, err)
 	}
-	want := "[qhost-docker]\nname=qhost docker\nbaseurl=https://download.docker.com/linux/rhel/$releasever/$basearch/stable\n" +
+	want := recipe.Head + "[qhost-docker]\nname=qhost docker\nbaseurl=https://download.docker.com/linux/rhel/$releasever/$basearch/stable\n" +
 		"enabled=1\ngpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-docker\n"
 	if files[0].Path != "/etc/yum.repos.d/qhost-docker.repo" || string(files[0].Content) != want {
 		t.Errorf("%s: %q", files[0].Path, files[0].Content)

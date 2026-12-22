@@ -180,8 +180,8 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "hostchange-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostchange"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/ownermap", "internal/host/oldaccounts", "internal/idmap", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/hostfirewall", "internal/host/hostsecurity", "internal/host/profile", "internal/host/backuptarget", "internal/host/backuprun", "internal/host/vpnhub", "internal/host/netshow", "internal/backupforeign", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/keyescrow", "internal/formatnum", "internal/formatnum/formatnumtest"),
-			Hint:  "the host changes read the host through hostadmin, hostservices, pkgmgr, hostfirewall, hostsecurity, profile and backupforeign, turn the recipes of internal/software, the backup targets, the regular backup, the VPN hub and the network display into actions, encrypt backup keys for a control station, move the owners of a rootless engine into the range of another with their ID mappings, compare the accounts of an old server with those here and import no other package of the module",
+			Check: archtest.AllowImports("internal/host/ownermap", "internal/host/oldaccounts", "internal/idmap", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/host/hostfirewall", "internal/host/hostsecurity", "internal/host/profile", "internal/host/backuptarget", "internal/host/backuprun", "internal/host/vpnhub", "internal/host/netshow", "internal/backupforeign", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/keyescrow", "internal/stationperms", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Hint:  "the host changes read the host through hostadmin, hostservices, pkgmgr, hostfirewall, hostsecurity, profile and backupforeign, turn the recipes of internal/software, the backup targets, the regular backup, the VPN hub and the network display into actions, encrypt backup keys for a control station, write what a control station may run without an approval, move the owners of a rootless engine into the range of another with their ID mappings, compare the accounts of an old server with those here and import no other package of the module",
 		},
 		{
 			Name:  "host-service-reads-the-tool-table-in-tests-only",
@@ -208,7 +208,7 @@ func TestArchitecture(t *testing.T) {
 // the packages that change a host out of them, so a station can run on a PC.
 func TestControlStationBuildsWithoutHostAdministration(t *testing.T) {
 	pkgs := []string{"./internal/control", "./internal/client", "./internal/stationquery", "./internal/pairclient", "./internal/pairings",
-		"./internal/pairtoken", "./internal/hostwatch", "./internal/station", "./internal/stationdial", "./internal/ownstation"}
+		"./internal/pairtoken", "./internal/hostwatch", "./internal/station", "./internal/stationdial", "./internal/stationorder", "./internal/ownstation"}
 	// The commands of the station also reach the software recipes, to refuse a recipe for another host that needs a person.
 	commands := []string{"./internal/controlcli", "./internal/clitext"}
 	run := func(args ...string) string {
@@ -252,6 +252,31 @@ func commandRules() []archtest.Rule {
 func stationRules() []archtest.Rule {
 	return []archtest.Rule{
 		{
+			Name:  "stationorder-imports-nothing-of-the-module",
+			Files: archtest.Files{Under: []string{"internal/stationorder"}},
+			Check: archtest.AllowImports(),
+			Hint:  "the station signs an order and the host checks it with the same package, which knows neither side and needs no root",
+		},
+		{
+			Name:  "stationperms-knows-its-file-only",
+			Files: archtest.Files{Under: []string{"internal/stationperms"}},
+			Check: archtest.AllowImports("internal/formatnum", "internal/nofollow"),
+			Hint:  "the permissions of the control stations sit below the actions of the host; only the tests hold the actions of a group to the registry",
+		},
+		{
+			Name:  "stationgate-trusts-files-of-root-only",
+			Files: archtest.Files{Under: []string{"internal/stationgate"}},
+			Check: archtest.AllowImports("internal/control", "internal/sshdinfo", "internal/stationkeys", "internal/stationorder", "internal/stationperms"),
+			Hint:  "whether an order runs without an approval is decided from what only root writes, never from an answer of a service",
+		},
+		{
+			Name:  "stationrun-runs-only-the-journaled-actions-of-a-checked-order",
+			Files: archtest.Files{Under: []string{"internal/stationrun"}, Tests: archtest.SkipTests},
+			Check: archtest.AllowImports("internal/control", "internal/formatnum", "internal/host/hostchange", "internal/host/hostservices", "internal/host/ownunits", "internal/stationrun",
+				"internal/nofollow", "internal/stationgate", "internal/stationorder", "internal/stationperms"),
+			Hint: "the station runner is root for an order it did not write: it knows the check of the order, the registered actions with their journal and the reader of the services, and no service or network",
+		},
+		{
 			Name:  "handover-knows-the-proposals-and-the-archive-only",
 			Files: archtest.Files{Under: []string{"internal/handover"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/control", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/nofollow", "internal/proposals"),
@@ -291,20 +316,20 @@ func hostRules() []archtest.Rule {
 			Name:  "control-station-knows-neither-a-service-nor-a-surface",
 			Files: archtest.Files{Under: []string{"internal/station", "internal/ownstation", "internal/hostwatch", "internal/pairings"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/control", "internal/formatnum", "internal/hostwatch", "internal/keyescrow", "internal/pairclient", "internal/pairclient/pairclienttest",
-				"internal/pairings", "internal/pairtoken", "internal/station", "internal/stationquery", "internal/testwait"),
+				"internal/pairings", "internal/pairtoken", "internal/station", "internal/stationorder", "internal/stationquery", "internal/testwait"),
 			Hint: "the host service and the own control station of a person share what a control station does, so it knows neither the host service, the purpose areas of a host nor the command surface",
 		},
 		{
 			Name:  "host-part-imports-only-its-own-packages",
 			Files: archtest.Files{Under: []string{"internal/host"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/...", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/backupforeign", "internal/keyescrow", "internal/idmap", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
-			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part; the software recipes are the one package family it reads, to turn them into actions, and the read model of the backups that exist without qhost the one other, to take one over; the encryption of backup keys for a control station and the ID mapping of a user namespace know no package at all",
+			Check: archtest.AllowImports("internal/host/...", "internal/software/recipe", "internal/software/recipes", "internal/software/routes", "internal/backupforeign", "internal/keyescrow", "internal/stationperms", "internal/idmap", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
+			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part; the software recipes are the one package family it reads, to turn them into actions, and the read model of the backups that exist without qhost the one other, to take one over; the encryption of backup keys for a control station and the ID mapping of a user namespace know no package at all, and the permissions of the control stations are a file only root writes",
 		},
 		{
 			Name:  "software-recipes-sit-below-the-host-changes",
 			Files: archtest.Files{Under: []string{"internal/software"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/software/...", "internal/host/pkgmgr", "internal/formatnum", "internal/formatnum/formatnumtest"),
-			Hint:  "recipes are plain data that the host changes turn into actions: they know the package name check and the format number refusal and no host change, service or command surface",
+			Check: archtest.AllowImports("internal/software/...", "internal/host/pkgmgr", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/version"),
+			Hint:  "recipes are plain data that the host changes turn into actions: they know the package name check, the format number refusal and the order of image versions and no host change, service or command surface",
 		},
 		{
 			Name:  "host-part-does-not-touch-the-container-engine",
@@ -321,9 +346,10 @@ func hostRules() []archtest.Rule {
 				"internal/security/assess", "internal/host/pkgmgr", "internal/host/profile", "internal/host/profilehost", "internal/schedule", "internal/window", "internal/heavy",
 				"internal/software/recipe", "internal/software/recipes",
 				"internal/pairclient", "internal/pairclient/pairclienttest", "internal/pairings", "internal/keyescrow", "internal/pairtoken", "internal/station", "internal/stationquery", "internal/hostwatch", "internal/areas", "internal/displayname",
+				"internal/stationrun", "internal/stationrun/stationruntest", "internal/stationgate", "internal/stationorder", "internal/stationperms",
 				"internal/gitrepo", "internal/hostkey", "internal/hostkey/hostkeytest", "internal/host/profile"),
 			Hint: "the host service knows the wire protocol, the administrator check, the action log with its shared log views, the shared proposal store, the check of host proposals, the usage history store, " +
-				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, the client of the root helper, the reader of the system services, the reader of the accounts, the store of the security watch, the reader of the listening ports, the files the regular backup leaves, the list of the backup targets with their keys encrypted for control stations, the security assessment with the reader of the updates, the schedule of the host with its window and the line of heavy tasks for the security report, the key file of the control stations, the encryption of backup keys to a station, the software recipes whose secret settings its vault takes, the pairing with another host and its records, the rounds that query the paired hosts with what a control station does with them, the purpose area switch, the display name of the host, the reader of Git repositories with the check of a server's host key and the profile format for the profile source, which it only reads, the assigned profiles with their comparison with the host, and nothing else of the deploy part or the command surface; " +
+				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, the client of the root helper, the reader of the system services, the reader of the accounts, the store of the security watch, the reader of the listening ports, the files the regular backup leaves, the list of the backup targets with their keys encrypted for control stations, the security assessment with the reader of the updates, the schedule of the host with its window and the line of heavy tasks for the security report, the key file of the control stations with what they may run without an approval, the client of the station runner, the encryption of backup keys to a station, the software recipes whose secret settings its vault takes, the pairing with another host and its records, the rounds that query the paired hosts with what a control station does with them, the purpose area switch, the display name of the host, the reader of Git repositories with the check of a server's host key and the profile format for the profile source, which it only reads, the assigned profiles with their comparison with the host, and nothing else of the deploy part or the command surface; " +
 				"it reaches the actions of the host only through that check, never the runner",
 		},
 		{
