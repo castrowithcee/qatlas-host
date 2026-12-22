@@ -108,9 +108,10 @@ func startCfg(t *testing.T, peer func(net.Conn) (uint32, error), tweak func(stat
 	cfg := Config{
 		stationHomes: map[string]string{control.StationRoleRead: home, control.StationRolePropose: e.proposeHome}, stationOwner: uint32(os.Getuid()),
 		Version: "v9.9.9", Endpoint: e.endpoint, StateDir: e.stateDir, GroupFile: e.group, PasswdFile: passwd,
-		Now:     func() time.Time { return time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC) },
-		History: &usagehistory.Config{},
-		peerUID: peer,
+		Now:                 func() time.Time { return time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC) },
+		History:             &usagehistory.Config{},
+		peerUID:             peer,
+		stationRunnerSocket: filepath.Join(dir, "no-runner.sock"), stationPermissions: filepath.Join(dir, "station-permissions.json"),
 		// Neither exists, so no test reads the recipes or the CrowdSec of the machine it runs on.
 		recipeState: filepath.Join(dir, "recipes.json"), cscliPath: filepath.Join(dir, "cscli"),
 		profileDir: filepath.Join(dir, "profile"), DisplayNameFile: filepath.Join(dir, "display-name.json"),

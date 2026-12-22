@@ -170,12 +170,12 @@ func answer(ctx context.Context, raw []byte, role string, ask Ask, rekey Registe
 	return control.Response{V: control.Version, OK: true, Result: result}, sessionGoesOn
 }
 
-// known reports whether question is one of the fixed lists. One about a proposal for a stack
+// known reports whether question is one of the fixed lists. One about an order, a proposal for a stack
 // or a handover is none for the role read, whatever engine
 // it names, since the refusals of the deploy services would tell which engines there are.
 func known(question, role string) bool {
 	return control.StationQuestion(question) || control.StationProposalQuestion(question) ||
-		role == control.StationRolePropose && (control.StationStackProposalQuestion(question) || control.StationHandoverQuestion(question)) ||
+		role == control.StationRolePropose && (control.StationStackProposalQuestion(question) || control.StationHandoverQuestion(question) || control.StationOrderQuestion(question)) ||
 		question == control.StationBackupKeysCommand || question == control.StationStacksCommand
 }
 
@@ -191,6 +191,14 @@ func arguments(req Request) (args any, ok bool) {
 		return a, err == nil
 	case control.StationWithdrawCommand:
 		var a control.ProposalIDArgs
+		err := control.DecodeStrict(req.Args, &a)
+		return a, err == nil
+	case control.StationOrderCommand:
+		var a control.StationOrderArgs
+		err := control.DecodeStrict(req.Args, &a)
+		return a, err == nil
+	case control.StationOrderStatusCommand:
+		var a control.StationOrderStatusArgs
 		err := control.DecodeStrict(req.Args, &a)
 		return a, err == nil
 	case control.StationStackProposeCommand:
@@ -211,6 +219,9 @@ func refusal(question string, e *control.Error) control.Response {
 	code := codeOf(e.Code)
 	if control.StationHandoverQuestion(question) {
 		return handoverRefusal(question, code)
+	}
+	if e, ok := control.ErrOrder(code); ok && control.StationOrderQuestion(question) {
+		return failure(e.Code, e.Message)
 	}
 	if control.StationStackProposalQuestion(question) {
 		switch code {

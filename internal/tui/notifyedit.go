@@ -57,7 +57,7 @@ var hostOnlyEvents = map[string]bool{control.NotifyEventRebootRequired: true, co
 	control.NotifyEventAdminAdded: true, control.NotifyEventSSHKeyAdded: true, control.NotifyEventPortOpened: true,
 	control.NotifyEventBackupFailed: true, control.NotifyEventBackupDone: true, control.NotifyEventBackupCheckFailed: true,
 	control.NotifyEventResourceWarning: true, control.NotifyEventResourceCritical: true, control.NotifyEventResourceResolved: true,
-	control.NotifyEventSecurityAlert: true, control.NotifyEventSecurityFinding: true}
+	control.NotifyEventSecurityAlert: true, control.NotifyEventSecurityFinding: true, control.NotifyEventStationAction: true}
 
 // channelEvents are the events the channels of the page shown can receive, in the order of the notifier. Only the
 // channels of the host get the events of the host itself.

@@ -153,6 +153,12 @@ func (c *takeoverSetup) commands(unit bool) []Command {
 	return out
 }
 
+// FirewallUnits are the services that set the rules of a firewall qhost knows.
+func FirewallUnits() []string {
+	return []string{"ufw.service", "nftables.service", "netfilter-persistent.service", "iptables.service", "ip6tables.service",
+		"psa-firewall.service", "firewalld.service"}
+}
+
 func (c *takeoverSetup) capture(ctx context.Context) (json.RawMessage, error) {
 	h := c.h
 	if err := h.refuseLeader(ctx, c.kind); err != nil {
@@ -179,8 +185,7 @@ func (c *takeoverSetup) capture(ctx context.Context) (json.RawMessage, error) {
 		return nil, err
 	}
 	c.st = &takeoverSetupState{Kind: c.kind, Allows: c.allows, Sources: t.Sources, Policies: t.Policies, Units: map[string]unitState{}}
-	for _, u := range []string{"ufw.service", "nftables.service", "netfilter-persistent.service", "iptables.service", "ip6tables.service",
-		"psa-firewall.service", "firewalld.service"} {
+	for _, u := range FirewallUnits() {
 		c.st.Units[u] = h.unit(ctx, u)
 	}
 	u := c.st.Units["ufw.service"]

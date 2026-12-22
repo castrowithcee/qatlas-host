@@ -9,6 +9,8 @@ import (
 	"strings"
 
 	"golang.org/x/sys/unix"
+
+	"github.com/castrowithcee/qatlas-host/internal/stationperms"
 )
 
 // ActionStateAside renames a stored state file of qhost next to itself, so that a service that refuses the file
@@ -32,10 +34,14 @@ func registerStateAsideAction(r *Registry) error {
 
 // isStateFile reports whether path is a file below one of the state directories of the deploy service
 // (/var/lib/qhost-deploy and /var/lib/qhost-deploy-<user>) or the configuration directories /etc/qhost-deploy and
-// /etc/qhost-hook.
+// /etc/qhost-hook, or the file of what the control stations may run without an approval, which permits nothing once it
+// is gone.
 func isStateFile(path string) bool {
 	if !strings.HasPrefix(path, stateAsideRoot+"/") {
 		return false
+	}
+	if path == stateAsideRoot+stationperms.FilePath {
+		return true
 	}
 	parts := strings.Split(strings.TrimPrefix(path, stateAsideRoot+"/"), "/")
 	switch parts[0] {

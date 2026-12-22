@@ -347,7 +347,8 @@ func newHostJournalCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{
 		Use:   "journal",
 		Short: "List the latest changes of the host (needs root)",
-		Long: fmt.Sprintf("Lists the latest %d changes, newest first, with what an undo of each would do. revert_at is the deadline\n"+
+		Long: fmt.Sprintf("Lists the latest %d changes, and beside them as many that control stations made without an approval,\n"+
+			"newest first, with what an undo of each would do. revert_at is the deadline\n"+
 			"after which the root helper takes a change back, confirmed_at when a new login confirmed it; both are empty\n"+
 			"when they do not apply. The journal is readable by root only.", hostchange.KeepEntries),
 		Args: cobra.NoArgs,
@@ -365,13 +366,13 @@ func newHostJournalCommand(program *cobracli.Program) *cobra.Command {
 			}
 			registry := changeEnv.registry()
 			result := output.Collection{Columns: []string{"id", "time", "action", "sentence", "result", "reversible",
-				"sudo_uid", "undo_sentence", "undo_commands", "revert_at", "confirmed_at"}}
+				"sudo_uid", "station", "undo_sentence", "undo_commands", "revert_at", "confirmed_at"}}
 			for _, e := range entries {
 				reversible := e.Reversible && e.Result == hostchange.ResultApplied && e.UndoneBy == ""
 				undoSentence, undoCommands := undoPlan(registry, e, reversible)
 				result.Rows = append(result.Rows, output.Row{
 					"id": e.ID, "time": e.Time.UTC().Format(time.RFC3339), "action": e.Action, "sentence": e.Sentence,
-					"result": e.Result, "reversible": reversible, "sudo_uid": int64(e.SudoUID),
+					"result": e.Result, "reversible": reversible, "sudo_uid": int64(e.SudoUID), "station": e.Station,
 					"undo_sentence": undoSentence, "undo_commands": listValueSep(program.Format(), undoCommands, "; "),
 					"revert_at": timeField(e.RevertAt), "confirmed_at": timeField(e.ConfirmedAt),
 				})

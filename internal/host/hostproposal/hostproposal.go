@@ -43,6 +43,8 @@ var notProposable = map[string]string{
 	hostchange.ActionRecipeTmuxConfig:      "a tmux configuration is free content that a person imports; it is never part of a proposal",
 	hostchange.ActionControlRemove:         "the access of a control station is ended by a person; a proposal never touches who may reach the host",
 	hostchange.ActionControlInvite:         "the access of a control station is given by a person; a proposal never touches who may reach the host",
+	hostchange.ActionPermissionAdd:         "what a control station may run without an approval is decided by a person; a proposal never widens it",
+	hostchange.ActionPermissionRemove:      "what a control station may run without an approval is decided by a person",
 	hostchange.ActionFirewallTakeoverSetup: "taking the firewall over from another tool is decided by a person; it changes which firewall leads the host",
 	hostchange.ActionFirewallTakeoverOff:   "turning the other firewall off is decided by a person; a mistake there can cut off every remote login",
 	hostchange.ActionBackupAddTarget:       "a backup target is set up by a person, who saves its key and gives its access",

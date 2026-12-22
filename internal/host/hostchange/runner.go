@@ -30,6 +30,8 @@ type AuditEntry struct {
 	// sentence of that change.
 	Deadline  bool   `json:"deadline,omitempty"`
 	TakenBack string `json:"taken_back,omitempty"`
+	// Station is the id of the control station whose order made the change, see Runner.Station.
+	Station string `json:"station,omitempty"`
 }
 
 // Recorder hands a finished change to the audit log. A failure never undoes the change.
@@ -51,6 +53,8 @@ type Runner struct {
 	Now      func() time.Time
 	// SudoUID is the human behind the sudo call, 0 when unknown.
 	SudoUID int
+	// Station is the id of the control station whose signed order this run carries out; empty for a run by hand.
+	Station string
 	Record  Recorder
 	// RevertAfter is the deadline the admin chose for this change; zero keeps the one of the plan.
 	RevertAfter time.Duration
@@ -79,6 +83,16 @@ func (r *Runner) Apply(ctx context.Context, id string, args []string, secret []b
 		return Result{}, err
 	}
 	return r.run(ctx, j)
+}
+
+// ApplyHeld is Apply for a caller that holds the lock of the journal, so that what it checked under the lock still
+// holds.
+func (r *Runner) ApplyHeld(ctx context.Context, id string, args []string) (Result, error) {
+	j, err := r.jobOf(id, args, nil)
+	if err != nil {
+		return Result{}, err
+	}
+	return r.runLocked(ctx, j)
 }
 
 // jobOf plans an action and refuses what Apply refuses before it looks at the host.
@@ -283,7 +297,7 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 	scrub = scrubber(j.plan.Commands, j.plan.Redact, j.secret)
 	e := Entry{
 		ID: id, Time: now, Action: j.action, Args: j.args, Sentence: j.plan.Sentence,
-		Commands: displays(j.plan.Commands), Result: ResultPending, SudoUID: r.SudoUID,
+		Commands: displays(j.plan.Commands), Result: ResultPending, SudoUID: r.SudoUID, Station: r.Station,
 		Reversible: j.reversible && j.undoOf == "", NotReversible: j.plan.NotReversible, Previous: prev,
 		Check: CheckNone, UndoOf: j.undoOf,
 	}
@@ -317,7 +331,7 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 		audit := AuditEntry{
 			ID: e.ID, Time: e.Time, Action: e.Action, Sentence: e.Sentence, Commands: e.Commands,
 			Result: e.Result, SudoUID: e.SudoUID, Reversible: e.Reversible, UndoOf: e.UndoOf,
-			Deadline: j.byDeadline, TakenBack: j.takenBack,
+			Deadline: j.byDeadline, TakenBack: j.takenBack, Station: e.Station,
 		}
 		if err := r.Record(audit); err != nil {
 			res.Warning = joinWarning(res.Warning, "the audit entry is missing: "+scrub(err.Error()))
