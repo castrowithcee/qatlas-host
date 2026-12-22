@@ -224,6 +224,11 @@ func (c *ServiceCheck) checkHere(ctx context.Context, listed servicesListing, ad
 		if c.Here {
 			c.Notes = append(c.Notes, "replaces the one here, which is kept below "+replacedDir)
 		}
+	case ServiceGroupHosts:
+		// The template of cloud-init says so in the file it makes.
+		if here, _ := hostFile(c.Path); strings.Contains(string(here), "'manage_etc_hosts'") {
+			c.Notes = append(c.Notes, "cloud-init writes this file anew at every start here: add the lines to its template in /etc/cloud/templates too, or they are gone after a restart")
+		}
 	case ServiceGroupPackaged:
 		if !c.Here || !packageOwns(ctx, c.Path) {
 			c.Problem = "its package is not installed here: install it, then run the step again"
