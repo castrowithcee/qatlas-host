@@ -103,9 +103,9 @@ var vpnDeviceTexts = map[kittui.TextID][2]string{
 	},
 	textNoteVPNDeviceNet: {
 		"This host then forwards the internet traffic of the device and translates its addresses (NAT), so it appears on the internet with the address of this host. " +
-			"The first such device adds a ufw route rule and NAT lines to the configuration of qhost0, the last one removed takes them away.",
+			"The first such device adds the forwarding to the outside and the NAT, the last one removed takes them away.",
 		"Dieser Host leitet dann den Internetverkehr des Geräts weiter und übersetzt seine Adressen (NAT), sodass er mit der Adresse dieses Hosts im Internet erscheint. " +
-			"Das erste solche Gerät fügt eine ufw-Routenregel und NAT-Zeilen zur Konfiguration von qhost0 hinzu, das letzte entfernte nimmt sie wieder weg.",
+			"Das erste solche Gerät fügt die Weiterleitung nach außen und die NAT hinzu, das letzte entfernte nimmt sie wieder weg.",
 	},
 	textAskVPNDeviceRemove: {
 		"Remove the device %s from the VPN: take it off the interface qhost0 and out of the configuration and the list, so it can no longer reach the hub or the other members. The configuration in its app stays.",

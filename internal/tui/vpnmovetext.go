@@ -118,20 +118,20 @@ var vpnMoveTexts = map[kittui.TextID][2]string{
 	textAskVPNMoveImport: {
 		"Move the hub %s to this host from the package: network %s, port %s (UDP), %d hosts and %d devices, %d of them with internet. " +
 			"qhost puts the private key of the old hub into /etc/wireguard/qhost0.conf (root only, never shown) with these members as peers, turns on forwarding, " +
-			"adds one ufw rule inside the network, opens the port in ufw and starts the interface qhost0 now and at every boot. For devices with internet it also adds the ufw route rule and the NAT lines. " +
+			"adds a firewall rule inside the network, opens the port and starts the interface qhost0 now and at every boot. For devices with internet it also adds the forwarding to the outside and the NAT. " +
 			"No host and no device changes. The old hub keeps running until you remove it.",
 		"Die Zentrale %s aus dem Paket auf diesen Host umziehen: Netz %s, Port %s (UDP), %d Hosts und %d Geräte, davon %d mit Internet. " +
 			"qhost legt den privaten Schlüssel der alten Zentrale mit diesen Teilnehmern als Gegenstellen in /etc/wireguard/qhost0.conf ab (nur für root, nie angezeigt), schaltet die Weiterleitung ein, " +
-			"fügt eine ufw-Regel im Netz hinzu, öffnet den Port in ufw und startet die Schnittstelle qhost0 jetzt und bei jedem Start. Für Geräte mit Internet kommen die ufw-Route-Regel und die NAT-Zeilen dazu. " +
+			"fügt eine Firewall-Regel im Netz hinzu, öffnet den Port und startet die Schnittstelle qhost0 jetzt und bei jedem Start. Für Geräte mit Internet kommen die Weiterleitung nach außen und die NAT dazu. " +
 			"Kein Host und kein Gerät ändert sich. Die alte Zentrale läuft weiter, bis du sie entfernst.",
 	},
 	textAskVPNMoveImportWG: {
 		"WireGuard is not installed. Install it (the package wireguard-tools), then move the hub %s to this host from the package: network %s, port %s (UDP), %d hosts and %d devices, %d of them with internet. " +
 			"qhost puts the private key of the old hub into /etc/wireguard/qhost0.conf (root only, never shown) with these members as peers, turns on forwarding, " +
-			"adds one ufw rule inside the network, opens the port in ufw and starts the interface qhost0. No host and no device changes. The old hub keeps running until you remove it.",
+			"adds a firewall rule inside the network, opens the port and starts the interface qhost0. No host and no device changes. The old hub keeps running until you remove it.",
 		"WireGuard ist nicht installiert. Es wird installiert (das Paket wireguard-tools), dann wird die Zentrale %s aus dem Paket auf diesen Host umgezogen: Netz %s, Port %s (UDP), %d Hosts und %d Geräte, davon %d mit Internet. " +
 			"qhost legt den privaten Schlüssel der alten Zentrale mit diesen Teilnehmern als Gegenstellen in /etc/wireguard/qhost0.conf ab (nur für root, nie angezeigt), schaltet die Weiterleitung ein, " +
-			"fügt eine ufw-Regel im Netz hinzu, öffnet den Port in ufw und startet die Schnittstelle qhost0. Kein Host und kein Gerät ändert sich. Die alte Zentrale läuft weiter, bis du sie entfernst.",
+			"fügt eine Firewall-Regel im Netz hinzu, öffnet den Port und startet die Schnittstelle qhost0. Kein Host und kein Gerät ändert sich. Die alte Zentrale läuft weiter, bis du sie entfernst.",
 	},
 	textVPNMoveWritten: {"The moving package is written to %s", "Das Umzugspaket ist nach %s geschrieben"},
 	textVPNMoveHolds: {

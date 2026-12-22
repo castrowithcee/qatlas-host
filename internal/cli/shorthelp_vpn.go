@@ -15,10 +15,10 @@ Example:
 
 	"vpn hub": `The hub is the host that the members of your WireGuard network connect to, reachable by a DNS name so that a move of the hub does not touch the devices.
 
-- setup installs WireGuard if it is missing, makes the key of the hub, opens the port in ufw and starts the interface qhost0.
+- setup installs WireGuard if it is missing, makes the key of the hub, opens the port in the firewall and starts the interface qhost0.
 - show reads the state without root. remove takes the hub away.
 - export, import and dns move the hub to another host: the members and devices connect again without a change.
-- Only ufw is supported as the firewall. qhost sets no DNS record: the name must point to this host.
+- ufw or firewalld must be on as the firewall. qhost sets no DNS record: the name must point to this host.
 
 Example:
   sudo qhost vpn hub setup vpn.example.org`,
@@ -28,7 +28,7 @@ Example:
 - It installs the recipe wireguard first when WireGuard is missing. Each step shows its sentence and commands; without --confirm nothing changes (exit code 2).
 - The network defaults to 10.99.0.0/24 and must not overlap a route of this host. The port defaults to 51820/udp.
 - The private key of the hub is made here, kept only in /etc/wireguard/qhost0.conf (root only) and never shown.
-- Admins: it turns on IPv4 forwarding in /etc/sysctl.d, adds one ufw route rule inside the network, opens the port with the reason WireGuard, starts wg-quick@qhost0 and writes /etc/qhost/vpn.json.
+- Admins: it turns on IPv4 forwarding in /etc/sysctl.d, adds one ufw route rule inside the network, or the policy qhost-vpn where firewalld leads the firewall, opens the port with the reason WireGuard, starts wg-quick@qhost0 and writes /etc/qhost/vpn.json.
 - 'sudo qhost host undo' takes the setup back. Run it with sudo.
 
 Example:
@@ -44,7 +44,7 @@ Example:
 
 	"vpn hub remove": `remove takes the hub away from this host.
 
-- It stops the interface, deletes the ufw forwarding rule, closes the port and deletes the configuration with the private key and the state file. A rule you removed by hand is skipped, and a port that was open before a takeover stays open.
+- It stops the interface, deletes the forwarding rule of the firewall, closes the port and deletes the configuration with the private key and the state file. A rule you removed by hand is skipped, and a port that was open before a takeover stays open.
 - Forwarding stays on and WireGuard stays installed. Members can no longer connect, unless the hub was moved first with export and import and the DNS name points to the new host; a new hub makes a new key.
 - It cannot be undone. Without --confirm it shows the plan and exits with code 2. Run it with sudo.
 
@@ -135,7 +135,7 @@ Example:
 - By default qhost makes the key of the device and shows the configuration once, as a QR code and as text; --file also writes it to a new file that belongs to you. qhost keeps no copy: delete the file once the device has it.
 - With --key the app of the device made its key; qhost adds only the public key and shows the configuration without a private key.
 - Only the traffic for the network goes through the hub. --internet --dns <ip> sends all traffic through the hub, which then forwards the internet traffic of such devices and translates their addresses (NAT); the device asks the DNS server you name.
-- Admins: it adds the peer to /etc/wireguard/qhost0.conf, reloads wg-quick@qhost0 and records the device in /etc/qhost/vpn.json. The first device with --internet adds a ufw route rule from qhost0 to the outside, an iptables MASQUERADE rule and its PostUp and PreDown lines; removing the last one takes them away. 'sudo qhost host undo' takes it back. Run it with sudo.
+- Admins: it adds the peer to /etc/wireguard/qhost0.conf, reloads wg-quick@qhost0 and records the device in /etc/qhost/vpn.json. The first device with --internet adds a ufw route rule from qhost0 to the outside, an iptables MASQUERADE rule and its PostUp and PreDown lines, or with firewalld two rules in the policy qhost-vpn; removing the last one takes them away. 'sudo qhost host undo' takes it back. Run it with sudo.
 
 Example:
   sudo qhost vpn devices add phone-anna --file ./phone-anna.conf`,
@@ -178,7 +178,7 @@ Example:
 
 - It fits when it is a hub on the first address of a private IPv4 network with peers of single addresses, or a member with the hub at a DNS name as its only peer. 'qhost vpn detect' says whether it does.
 - A hub needs --dns-name. Key, address, port and peers stay; the configuration moves to /etc/wireguard/qhost0.conf and wg-quick@qhost0 starts, so the VPN is down for a moment.
-- A hub gets forwarding, the ufw rule and the open port like setup, and its peers become members. A port that is open already stays as it is, also when the hub is removed.
+- A hub gets forwarding, the firewall rule and the open port like setup, and its peers become members. A port that is open already stays as it is, also when the hub is removed.
 - Peers that the running interface has but its file does not hold are refused: save them first with wg-quick save <interface>.
 - Without --confirm it shows the plan and exits with code 2. 'sudo qhost host undo' puts the old name and unit back. Run it with sudo.
 

@@ -29,7 +29,7 @@ const (
 	Unit = unitTemplate + Interface + ".service"
 	// FirewallReason is the reason of the rule that opens the port.
 	FirewallReason = "WireGuard"
-	// RouteComment is the comment of the forwarding rule in ufw.
+	// RouteComment is the comment of the forwarding rule in ufw and the description of the policy in firewalld.
 	RouteComment = "WireGuard VPN forwarding"
 )
 

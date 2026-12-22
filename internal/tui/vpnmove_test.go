@@ -154,7 +154,7 @@ func TestVPNMoveImportOpensThePackageAsksWithItsContentAndChecksTheDNSName(t *te
 	movePackage(t, path)
 	fillImport(m, path, movePassword)
 	s := flat(m.render())
-	for _, w := range []string{"vpn.example.org", "10.99.0.0/24", "port 51820", "NAT lines"} {
+	for _, w := range []string{"vpn.example.org", "10.99.0.0/24", "port 51820", "to the outside and the NAT"} {
 		if m.modal == nil || !strings.Contains(s, w) {
 			t.Fatalf("the question lacks %q:\n%s", w, s)
 		}
