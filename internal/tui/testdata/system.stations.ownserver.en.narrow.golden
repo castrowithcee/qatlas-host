@@ -16,9 +16,9 @@
   secret, and no port is opened.                                                
   services: Restart services, except those for access and protection, such as   
   SSH.                                                                          
+  stacks: Restart all stacks of the system engine and update them within their  
+  rule, also later ones. No rootless stacks.                                    
   updates: Install updates as root. Never a restart of the host. Automatic      
   updates stay a proposal.                                                      
-  $ sudo qhost control invite --confirm --output json --expires=1h --id=camp    
-    --role=propose --own-server=recipes,services,updates --keep-backup-keys=true
-                                                                                
+  lines 1-8 of 11                                                               
 [ y yes, with sudo ] [ n/esc/enter cancel ] [ k actions ]                       

@@ -16,9 +16,9 @@
   recipes: Software aus einer festen Liste mit root-Rechten installieren und    
   einstellen. Nie mit einem Geheimnis, kein Port wird geöffnet.                 
   services: Dienste neu starten, außer denen für Zugang und Schutz, etwa SSH.   
+  stacks: Alle Stacks der System-Engine neu starten und nach ihrer Regel        
+  aktualisieren, auch spätere. Keine rootless Stacks.                           
   updates: Updates mit root-Rechten einspielen. Nie ein Neustart des Hosts.     
   Automatische Updates bleiben ein Vorschlag.                                   
-  $ sudo qhost control invite --confirm --output json --expires=1h --id=camp    
-    --role=propose --own-server=recipes,services,updates --keep-backup-keys=true
-                                                                                
+  Zeilen 1-7 von 10                                                             
 [ y ja, mit sudo ] [ n/esc/enter abbrechen ] [ k Aktionen ]                     

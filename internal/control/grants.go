@@ -47,6 +47,10 @@ const (
 	CodeNoSuchGrant      = "no-such-grant"
 	CodeGrantLimit       = "grant-limit"
 	CodeGrantsUnreadable = "grants-unreadable"
+	// CodeNoSuchStation: no single control station of the role propose has the id.
+	CodeNoSuchStation = "no-such-station"
+	// CodeStationKey: the control station holds another key than the one named.
+	CodeStationKey = "station-key-differs"
 )
 
 // The reasons a stored grant is invalid. A grant with one of them is listed, never applied.
@@ -55,15 +59,26 @@ const (
 	GrantStackMissing = "stack-missing"
 	// GrantUserChanged means the user ID belongs to another name today, or to nobody.
 	GrantUserChanged = "user-changed"
+	// GrantKeyChanged means the control station holds another key today than the one the grant is for.
+	GrantKeyChanged = "key-changed"
+	// GrantNotCoupled means no single control station of the role propose has the id of the grant today.
+	GrantNotCoupled = "not-coupled"
 )
 
-// Grant is one standing grant. User is the name the user ID had when the grant was made.
+// Grant is one standing grant, of a user or of a control station. User is the name the user ID had when the grant was
+// made; both are empty for a control station.
 type Grant struct {
 	ID     string `json:"id"`
 	User   string `json:"user"`
 	UID    uint32 `json:"uid"`
 	Action string `json:"action"`
 	Stack  string `json:"stack"`
+	// Station is the id of the control station that has the grant, and Key the SHA256 fingerprint of the key it is for.
+	Station string `json:"station,omitempty"`
+	Key     string `json:"key,omitempty"`
+	// AllStacks: the control station may run every action a grant can name on every stack of the instance, also on later
+	// ones. Action and Stack are empty then. Only an instance for a rootless engine has such a grant.
+	AllStacks bool `json:"all_stacks,omitempty"`
 	// Expires is a date in GrantExpiresLayout; empty means the grant does not expire.
 	Expires   string    `json:"expires,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
@@ -71,7 +86,9 @@ type Grant struct {
 	CreatedBy uint32 `json:"created_by"`
 }
 
-// GrantAddArgs are the arguments of GrantAddCommand. Without Confirm nothing is stored: the answer is the plan.
+// GrantAddArgs are the arguments of GrantAddCommand. Without Confirm nothing is stored: the answer is the plan. The grant is
+// for User or for Station with its Key, the fingerprint a person read on the control station; AllStacks takes the place of
+// Action and Stack, see Grant.
 // SudoUID is the person behind the sudo call; only root reaches the command, so the field is as trustworthy as
 // the caller.
 type GrantAddArgs struct {
@@ -79,13 +96,19 @@ type GrantAddArgs struct {
 	Action  string `json:"action"`
 	Stack   string `json:"stack"`
 	Expires string `json:"expires,omitempty"`
+
+	Station   string `json:"station,omitempty"`
+	Key       string `json:"key,omitempty"`
+	AllStacks bool   `json:"all_stacks,omitempty"`
+
 	SudoUID uint32 `json:"sudo_uid,omitempty"`
 	Confirm bool   `json:"confirm,omitempty"`
 }
 
 // GrantAddResult answers GrantAddCommand. Grant is the grant as it is or would be stored. Replaced is true when an
-// equal grant existed and only its expiry changes; Applied is false for a plan. Backup and Check tell whether
-// the stack has a backup and a health check set up, Settings whether it has settings at all.
+// equal grant existed and only its expiry, or the key of its control station, changes; Applied is false for a plan. Backup
+// and Check tell whether the stack has a backup and a health check set up, Settings whether it has settings at all; all are
+// false for AllStacks.
 type GrantAddResult struct {
 	Grant    Grant `json:"grant"`
 	Applied  bool  `json:"applied"`
@@ -108,10 +131,12 @@ type GrantRemoveResult struct {
 	Grant Grant `json:"grant"`
 }
 
-// GrantListArgs are the arguments of GrantListCommand; an empty field does not filter. User is a name.
+// GrantListArgs are the arguments of GrantListCommand; an empty field does not filter. User is a name. A
+// grant with AllStacks passes every filter by stack.
 type GrantListArgs struct {
-	Stack string `json:"stack,omitempty"`
-	User  string `json:"user,omitempty"`
+	Stack   string `json:"stack,omitempty"`
+	User    string `json:"user,omitempty"`
+	Station string `json:"station,omitempty"`
 }
 
 // GrantInfo is a stored grant with its state today. Invalid holds one of the Grant reasons, empty for a valid

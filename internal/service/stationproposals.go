@@ -113,15 +113,15 @@ func stationStackProposal(o proposals.Owned) (control.StationStackProposal, erro
 	return p, nil
 }
 
-// endRemovedStations ends the proposals and the handovers of every control station of the role propose that has some of its
-// own and no key in the key file any more, so a station that gets the same id later neither sees nor withdraws them. A key
+// endRemovedStations ends the proposals, the handovers and the grants of every control station of the role propose that has some of its
+// own and no key in the key file any more, so a station that gets the same id later neither sees nor withdraws them and starts without a grant. A key
 // file that cannot be read safely ends nothing, a missing one lists none. The file is read only when a station has any.
 func (s *stationService) endRemovedStations() {
 	if s.proposals == nil {
 		return
 	}
 	ids, err := s.proposals.Stations()
-	if handovers := s.handovers.Any(); (err != nil || len(ids) == 0) && !handovers {
+	if handovers := s.handovers.Any(); (err != nil || len(ids) == 0) && !handovers && !s.orders.grants.hasStations() {
 		return
 	}
 	var listed []string
@@ -138,14 +138,14 @@ func (s *stationService) endRemovedStations() {
 		}
 	}
 	gone := func(id string) bool { return !slices.Contains(listed, id) }
-	err = s.handovers.EndStations(gone)
+	err = errors.Join(s.handovers.EndStations(gone), s.orders.grants.endStations(gone))
 	for _, id := range ids {
 		if gone(id) {
 			err = errors.Join(err, s.proposals.EndStation(id))
 		}
 	}
 	if err != nil {
-		s.log.Warn("the proposals and handovers of a removed control station could not be ended", "error", err.Error())
+		s.log.Warn("the proposals, handovers and grants of a removed control station could not be ended", "error", err.Error())
 	}
 }
 

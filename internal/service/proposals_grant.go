@@ -50,8 +50,8 @@ func (p *proposalHooks) normalizeGrant(ctx context.Context, content json.RawMess
 		return nil, control.NewError(control.CodeInternal, "internal error")
 	}
 	for _, x := range list {
-		if x.UID == uid && x.Action == c.Action && x.Stack == c.Stack &&
-			grants.Invalid(x, g.time(), g.stackKnown, g.nameOf) == "" {
+		if ofUser(x, uid) && x.Action == c.Action && x.Stack == c.Stack &&
+			grants.Invalid(x, g.time(), g.known()) == "" {
 			return nil, invalid("a valid grant of this action for this user and stack exists already")
 		}
 	}

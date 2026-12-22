@@ -148,6 +148,9 @@ func (e *Engine) UpdateWhile(ctx context.Context, name string, steps []VersionSt
 			break
 		}
 		r.held, r.change = held, &steps[i]
+		if by, ok := ctx.Value(orderedByKey{}).(string); ok {
+			r.log.Printf("ordered by %s", by)
+		}
 		out := r.perform()
 		held = r.held
 		// The last step, or a failing one that ends the update, gives up the slot with its result; the steps
@@ -163,6 +166,13 @@ func (e *Engine) UpdateWhile(ctx context.Context, name string, steps []VersionSt
 		deployed, st = out.at, r.st
 	}
 	return results, nil
+}
+
+type orderedByKey struct{}
+
+// OrderedBy returns ctx for an update that by ordered; its run logs name it.
+func OrderedBy(ctx context.Context, by string) context.Context {
+	return context.WithValue(ctx, orderedByKey{}, by)
 }
 
 // updatable reads the stack from the working copy and refuses it when it or the working copy has local

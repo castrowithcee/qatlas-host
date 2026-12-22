@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/backup"
@@ -35,7 +36,13 @@ type grantService struct {
 	stackSetup func(ctx context.Context, name string) (settings, backup, check bool)
 	// containerStack returns the stack of this instance a container belongs to; nil knows none.
 	containerStack func(ctx context.Context, ref string) (string, bool)
-	log            *slog.Logger
+	// stationKey returns the fingerprint of the key the host holds of a control station of the role propose, empty for none,
+	// and rootless tells that the instance is for a rootless engine.
+	stationKey func(id string) string
+	rootless   bool
+	// mu keeps a grant from changing while an order of a control station is accepted.
+	mu  sync.Mutex
+	log *slog.Logger
 }
 
 // registerGrantCommands registers grant.add, grant.remove and grant.list. None of them is offered as a grant
@@ -74,35 +81,33 @@ func (g *grantService) handleAdd(ctx context.Context, raw json.RawMessage) (any,
 		return nil, err
 	}
 	now := g.time()
-	if err := g.checkShape(a.Action, a.Stack, a.Expires, now); err != nil {
-		return nil, err
-	}
-	uid, name, err := g.grantee(a.User)
+	want, err := g.wanted(a, now)
 	if err != nil {
 		return nil, err
 	}
-	if !g.stackKnown(a.Stack) {
+	if !a.AllStacks && !g.stackKnown(a.Stack) {
 		return nil, control.NewError(control.CodeNoSuchStack, "this instance has no such stack")
 	}
 	list, err := g.load()
 	if err != nil {
 		return nil, err
 	}
-	want := control.Grant{User: name, UID: uid, Action: a.Action, Stack: a.Stack, Expires: a.Expires, CreatedAt: now, CreatedBy: a.SudoUID}
 	res := control.GrantAddResult{Grant: want}
-	if i := slices.IndexFunc(list, func(x control.Grant) bool {
-		return x.UID == uid && x.Action == a.Action && x.Stack == a.Stack
-	}); i >= 0 {
+	if i := slices.IndexFunc(list, func(x control.Grant) bool { return grants.Same(x, want) }); i >= 0 {
 		res.Replaced = true
 		res.Grant = list[i]
-		res.Grant.User, res.Grant.Expires = name, a.Expires
+		res.Grant.User, res.Grant.Key, res.Grant.Expires = want.User, want.Key, want.Expires
 	} else if len(list) >= control.GrantMax {
 		return nil, control.NewError(control.CodeGrantLimit, "the instance has the most grants it may have; remove one first")
 	}
-	res.Settings, res.Backup, res.Check = g.stackSetup(ctx, a.Stack)
+	if !a.AllStacks {
+		res.Settings, res.Backup, res.Check = g.stackSetup(ctx, a.Stack)
+	}
 	if !a.Confirm {
 		return res, nil
 	}
+	g.mu.Lock()
+	defer g.mu.Unlock()
 	stored, replaced, err := g.store.Upsert(want)
 	switch {
 	case errors.Is(err, grants.ErrFull):
@@ -111,9 +116,23 @@ func (g *grantService) handleAdd(ctx context.Context, raw json.RawMessage) (any,
 		return nil, err
 	}
 	res.Grant, res.Replaced, res.Applied = stored, replaced, true
-	g.log.Info("grant added", "id", stored.ID, "user", printable(name), "action", stored.Action, "target", printable(stored.Stack),
-		"expires", stored.Expires, "replaced", replaced, "by", a.SudoUID)
+	g.log.Info("grant added", "id", stored.ID, "user", printable(holder(stored)), "action", stored.Action, "target", printable(stored.Stack),
+		"all_stacks", stored.AllStacks, "expires", stored.Expires, "replaced", replaced, "by", a.SudoUID)
 	return res, nil
+}
+
+// wanted returns the grant a asks for, of a user or of a control station.
+func (g *grantService) wanted(a control.GrantAddArgs, now time.Time) (want control.Grant, err error) {
+	if a.Station != "" || a.Key != "" || a.AllStacks {
+		want, err = g.stationGrant(a, now)
+	} else if ce := g.checkShape(a.Action, a.Stack, a.Expires, now); ce != nil {
+		return want, ce
+	} else {
+		want = control.Grant{Action: a.Action, Stack: a.Stack}
+		want.UID, want.User, err = g.grantee(a.User)
+	}
+	want.Expires, want.CreatedAt, want.CreatedBy = a.Expires, now, a.SudoUID
+	return want, err
 }
 
 // checkShape checks what a grant names, before any state is read: the action, the form of the stack name and
@@ -126,6 +145,10 @@ func (g *grantService) checkShape(action, stack, expires string, now time.Time) 
 	if !backup.ValidStack(stack) {
 		return control.NewError(control.CodeInvalid, "the stack name is not valid")
 	}
+	return checkExpires(expires, now)
+}
+
+func checkExpires(expires string, now time.Time) *control.Error {
 	if expires != "" {
 		day, err := grants.ParseExpires(expires)
 		if err != nil {
@@ -171,6 +194,8 @@ func (g *grantService) handleRemove(_ context.Context, raw json.RawMessage) (any
 	if a.Stack != "" && !slices.ContainsFunc(list, func(x control.Grant) bool { return x.ID == a.ID && x.Stack == a.Stack }) {
 		return nil, control.NewError(control.CodeNoSuchGrant, "no grant has this ID")
 	}
+	g.mu.Lock()
+	defer g.mu.Unlock()
 	gone, err := g.store.Remove(a.ID)
 	switch {
 	case errors.Is(err, grants.ErrNotFound):
@@ -178,7 +203,7 @@ func (g *grantService) handleRemove(_ context.Context, raw json.RawMessage) (any
 	case err != nil:
 		return nil, err
 	}
-	g.log.Info("grant removed", "id", gone.ID, "user", printable(gone.User), "action", gone.Action, "target", printable(gone.Stack))
+	g.log.Info("grant removed", "id", gone.ID, "user", printable(holder(gone)), "action", gone.Action, "target", printable(gone.Stack))
 	return control.GrantRemoveResult{Grant: gone}, nil
 }
 
@@ -196,15 +221,15 @@ func (g *grantService) handleList(_ context.Context, raw json.RawMessage) (any, 
 	}
 	now := g.now()
 	for _, x := range list {
-		if a.Stack != "" && x.Stack != a.Stack || a.User != "" && x.User != a.User {
+		if a.Stack != "" && x.Stack != a.Stack && !x.AllStacks || a.User != "" && x.User != a.User || a.Station != "" && x.Station != a.Station {
 			continue
 		}
-		info := control.GrantInfo{Grant: x, Invalid: grants.Invalid(x, now, g.stackKnown, g.nameOf)}
+		info := control.GrantInfo{Grant: x, Invalid: grants.Invalid(x, now, g.known())}
 		info.User, info.Stack = printable(x.User), printable(x.Stack)
 		res.Grants = append(res.Grants, info)
 	}
 	slices.SortFunc(res.Grants, func(x, y control.GrantInfo) int {
-		return cmp.Or(strings.Compare(x.Stack, y.Stack), strings.Compare(x.User, y.User), strings.Compare(x.Action, y.Action))
+		return cmp.Or(strings.Compare(x.Stack, y.Stack), strings.Compare(x.User, y.User), strings.Compare(x.Station, y.Station), strings.Compare(x.Action, y.Action))
 	})
 	return res, nil
 }

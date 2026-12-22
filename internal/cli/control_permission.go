@@ -52,8 +52,12 @@ func newControlPermissionCommand(program *cobracli.Program, secrets *redact.Reda
 			"qhost cannot be restarted this way. Updates never restart the host. A recipe runs without an approval only when it\n" +
 			"has no secret and changes neither the firewall, a VPN, bans nor who is worth root (tmux, mc, fzf, micro, restic, borg,\n" +
 			"traefik and caddy); it opens no port and never replaces a file that was changed by hand. Updates and recipes run as\n" +
-			"root with the network, so give them only to a station you trust with that. Each run is in the action log and the journal with the id of the station, and\n" +
-			"the channels of the host tell of it (event station-action). list needs no sudo for an administrator in the group\n" +
+			"root with the network, so give them only to a station you trust with that. The group stacks holds for every stack of\n" +
+			"the system engine, also for later ones, and its deploy service runs these orders: a restart of a stack or of one of\n" +
+			"its containers, an update check, and an update within the update rule of the stack, never to a chosen version. A\n" +
+			"stack of a rootless engine is allowed by a grant at its own deploy service only. These runs are in the action log of the\n" +
+			"deploy service; each run of another group is in the action log of the host and the journal, with the id of the station,\n" +
+			"and the channels of the host tell of it (event station-action). list needs no sudo for an administrator in the group\n" +
 			"qhost; add and remove need sudo and cannot be proposed.",
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}

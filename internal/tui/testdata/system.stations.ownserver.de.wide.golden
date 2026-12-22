@@ -2,11 +2,10 @@
    Übersicht  [Host]  Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment   Plattform                 
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates  (Leitstellen)  Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  KENNUNG  ROLLE     FINGERABDRUCK DES SCHLÜSSELS                        SCHLÜSSEL VERWAHRT  LETZTER ZUGRIFF            
-  ──────────────────────────╔═ Host ändern ════════════════════════════════════════════════╗────────────────────        
-> office   lesen     SHA256:║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║ 2026-10-28 09:30:00        
-  lab      anfragen  SHA256:║   gültig für 1h)?                                            ║ nie                        
-                            ║                                                              ║                            
+  KENNUNG  ROLLE     FINGERA╔═ Host ändern ════════════════════════════════════════════════╗ LETZTER ZUGRIFF            
+  ──────────────────────────║ ⚠ Eine Leitstelle einladen (Kennung: camp, Rolle: anfragen,  ║────────────────────        
+> office   lesen     SHA256:║   gültig für 1h)?                                            ║ 2026-10-28 09:30:00        
+  lab      anfragen  SHA256:║                                                              ║ nie                        
                             ║ Wer diese Leitstelle übernimmt, kann alles unten Aufgeführte ║                            
                             ║ auf diesem Host tun. Dieser Host erzeugt einen Einmal-       ║                            
                             ║ Schlüssel und trägt dessen öffentlichen Teil in              ║                            
@@ -24,17 +23,18 @@
                             ║ Port wird geöffnet.                                          ║                            
                             ║ services: Dienste neu starten, außer denen für Zugang und    ║                            
                             ║ Schutz, etwa SSH.                                            ║                            
+                            ║ stacks: Alle Stacks der System-Engine neu starten und nach   ║                            
+                            ║ ihrer Regel aktualisieren, auch spätere. Keine rootless      ║                            
+                            ║ Stacks.                                                      ║                            
                             ║ updates: Updates mit root-Rechten einspielen. Nie ein        ║                            
                             ║ Neustart des Hosts. Automatische Updates bleiben ein         ║                            
                             ║ Vorschlag.                                                   ║                            
                             ║ $ sudo qhost control invite --confirm --output json          ║                            
                             ║   --expires=1h --id=camp --role=propose                      ║                            
-                            ║   --own-server=recipes,services,updates                      ║                            
+                            ║   --own-server=recipes,services,stacks,updates               ║                            
                             ║   --keep-backup-keys=true                                    ║                            
                             ║                                                              ║                            
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
 [ ? Hilfe ] [ k Aktionen ]                                                                                           1/2

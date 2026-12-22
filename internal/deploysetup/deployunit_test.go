@@ -26,6 +26,22 @@ func TestDeployUnitWithoutALineOfTheSandboxIsRefused(t *testing.T) {
 	}
 }
 
+// The service reads the permissions of the control stations in /etc/qhost; the unit of an earlier release hides the folder
+// and still passes, and the update replaces it.
+func TestDeployUnitReadsTheFolderOfThePermissions(t *testing.T) {
+	const lock = "InaccessiblePaths=-/etc/qhost\n"
+	if strings.Contains(string(packaging.DeployUnit), lock) {
+		t.Error("the shipped unit hides the permissions of the control stations")
+	}
+	earlier := []byte(strings.Replace(string(packaging.DeployUnit), "[Service]\n", "[Service]\n"+lock, 1))
+	if err := ValidateDeployUnit(earlier); err != nil {
+		t.Errorf("the unit of an earlier release: %v", err)
+	}
+	if err := ValidateDeployUnit([]byte(strings.Replace(string(packaging.DeployUnit), "[Service]\n", "[Service]\nReadWritePaths=-/etc/qhost\n", 1))); err == nil {
+		t.Error("a unit that may write the permissions passed")
+	}
+}
+
 func TestDeployUnitWithAnAccountOrGroupIsRefused(t *testing.T) {
 	for _, extra := range []string{"User=root", "User=qhost-deploy", "Group=root", "Group=qhost-deploy",
 		"SupplementaryGroups=docker", "AmbientCapabilities=CAP_CHOWN", "DynamicUser=yes"} {

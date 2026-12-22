@@ -267,3 +267,51 @@ func TestTwoLinesOfOneStationHoldNoKey(t *testing.T) {
 	w.couple(line("desk", newSigner(t)), line("desk", keys.Current))
 	w.refused("two lines", data, stationorder.ErrStation)
 }
+
+func TestOpenReadsAnOrderBeforeAnyPermissionAndAllowedDecidesAboutTheAction(t *testing.T) {
+	w := newWorld(t)
+	w.permit()
+	data := w.order("stack.restart", "system", "web")
+	o, err := w.gate.Open(t.Context(), data)
+	if err != nil || o.Station != "desk" || o.Action != "stack.restart" {
+		t.Fatalf("%+v, %v", o, err)
+	}
+	if allowed, err := w.gate.Allowed("desk", "stack.restart"); allowed || err != nil {
+		t.Errorf("without a permission: %v, %v", allowed, err)
+	}
+	w.permit(stationperms.Permission{Station: "desk", Key: w.pairing.KeyFingerprint, Group: stationperms.GroupStacks})
+	for action, want := range map[string]bool{"stack.restart": true, "stack.stop": false, "service.restart": false} {
+		if allowed, err := w.gate.Allowed("desk", action); allowed != want || err != nil {
+			t.Errorf("%s: %v, %v", action, allowed, err)
+		}
+	}
+	if allowed, _ := w.gate.Allowed("lab", "stack.restart"); allowed {
+		t.Error("another station is allowed")
+	}
+	if err := os.WriteFile(w.gate.Permissions, []byte("{"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if allowed, err := w.gate.Allowed("desk", "stack.restart"); allowed || err == nil {
+		t.Errorf("a damaged file: %v, %v", allowed, err)
+	}
+}
+
+func TestKeyIsTheOneOfASingleStation(t *testing.T) {
+	w := newWorld(t)
+	want := func(name, id, key string) {
+		t.Helper()
+		if got, err := w.gate.Key(id); err != nil || got != key {
+			t.Errorf("%s: %q, %v", name, got, err)
+		}
+	}
+	want("desk", "desk", w.pairing.KeyFingerprint)
+	want("unknown", "attic", "")
+	w.couple(line("desk", newSigner(t)), line("desk", newSigner(t)))
+	want("two lines", "desk", "")
+	if err := os.Chmod(w.keyFile(), 0o666); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := w.gate.Key("desk"); err == nil || got != "" {
+		t.Errorf("a file others write: %q, %v", got, err)
+	}
+}

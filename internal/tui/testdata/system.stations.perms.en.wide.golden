@@ -8,6 +8,7 @@
   ──────────────────────                                                                                                
 > recipes   off    -                                                                                                    
   services  off    -                                                                                                    
+  stacks    off    -                                                                                                    
   updates   off    -                                                                                                    
   Access    never  -                                                                                                    
                                                                                                                         
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ enter turn on ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]               ↑/↓ choose  1/4
+[ enter turn on ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]               ↑/↓ choose  1/5

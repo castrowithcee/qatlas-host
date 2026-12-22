@@ -7,6 +7,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/registrylogin"
+	"github.com/castrowithcee/qatlas-host/internal/stationgate"
 )
 
 // Test hooks for the pure parts of the registry login lookup.
@@ -25,6 +26,9 @@ func SeeRegistry(cfg *Config, f func(*control.Registry)) { cfg.registryHook = f 
 func StationsIn(cfg *Config, homes map[string]string, owner uint32) {
 	cfg.stationHomes, cfg.stationOwner = homes, owner
 }
+
+// StationGate changes the check of the orders of the control stations.
+func StationGate(cfg *Config, f func(*stationgate.Gate)) { cfg.stationGate = f }
 
 // SeeStackChecks makes Run tell passed the clock time each pass of the regular registry check began at, once
 // the check waits for its next pass, and returns its CheckStack for use once Run has started.

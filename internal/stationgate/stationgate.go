@@ -40,24 +40,44 @@ type Gate struct {
 // System is the gate of this host.
 func System() Gate {
 	account, _ := control.StationAccountOf(control.StationRolePropose)
-	return Gate{Home: account.Home(), Permissions: stationperms.FilePath, Now: time.Now,
-		HostKeys: func(ctx context.Context) ([]string, error) {
-			out, err := sshdinfo.Config(ctx)
-			if err != nil {
-				return nil, err
-			}
-			return sshdinfo.HostKeys(out, 0), nil
-		}}
+	return Gate{Home: account.Home(), Permissions: stationperms.FilePath, Now: time.Now, HostKeys: HostKeys}
 }
+
+// HostKeys are the host keys of the SSH server of this host by its configuration, which only root can read.
+func HostKeys(ctx context.Context) ([]string, error) {
+	out, err := sshdinfo.Config(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return sshdinfo.HostKeys(out, 0), nil
+}
+
+// UsualHostKeys are the host keys in the files the SSH server uses unless its configuration names others, for a service
+// that is not root. On a host that names others none matches, and no order runs.
+func UsualHostKeys(context.Context) ([]string, error) { return sshdinfo.UsualHostKeys(0), nil }
 
 // Check returns the order in data if a control station of the role propose signed it for this host, it has not ended
 // and a permission of that station covers its action. The caller refuses a number it has seen before.
 func (g Gate) Check(ctx context.Context, data []byte) (stationorder.Order, error) {
+	order, err := g.Open(ctx, data)
+	if err != nil {
+		return stationorder.Order{}, err
+	}
+	if allowed, err := g.Allowed(order.Station, order.Action); err != nil {
+		return stationorder.Order{}, err
+	} else if !allowed {
+		return stationorder.Order{}, ErrNotAllowed
+	}
+	return order, nil
+}
+
+// Open is Check without the permission: whether the station may give the order is still open.
+func (g Gate) Open(ctx context.Context, data []byte) (stationorder.Order, error) {
 	keys, _, err := g.keys()
 	if err != nil {
 		return stationorder.Order{}, err
 	}
-	order, err := stationorder.Verifier{
+	return stationorder.Verifier{
 		Key: func(station string) ssh.PublicKey { return keyOf(keys, station) },
 		Host: func(fingerprint string) (bool, error) {
 			own, err := g.HostKeys(ctx)
@@ -65,20 +85,32 @@ func (g Gate) Check(ctx context.Context, data []byte) (stationorder.Order, error
 		},
 		Now: g.Now,
 	}.Open(data)
+}
+
+// Allowed reports whether a permission of the control station of the role propose covers action right now.
+func (g Gate) Allowed(station, action string) (bool, error) {
+	keys, _, err := g.keys()
 	if err != nil {
-		return stationorder.Order{}, err
+		return false, err
 	}
 	list, err := stationperms.Read(g.Permissions, g.Owner)
 	if err != nil {
-		return stationorder.Order{}, err
+		return false, err
 	}
 	for i := range list {
 		list[i] = vouched(list[i], keys)
 	}
-	if !stationperms.Allowed(list, order.Station, fingerprint(keyOf(keys, order.Station)), order.Action, g.Now()) {
-		return stationorder.Order{}, ErrNotAllowed
+	return stationperms.Allowed(list, station, fingerprint(keyOf(keys, station)), action, g.Now()), nil
+}
+
+// Key returns the SHA256 fingerprint of the key by which this host checks the orders of the control station, empty when no
+// single one of the role propose has the id.
+func (g Gate) Key(station string) (string, error) {
+	keys, _, err := g.keys()
+	if err != nil {
+		return "", err
 	}
-	return order, nil
+	return fingerprint(keyOf(keys, station)), nil
 }
 
 // The states of a permission; only StateValid allows anything.

@@ -63,7 +63,7 @@ func (c *moveRun) grantsAndPromotes() {
 	var items []string
 	for _, g := range list {
 		if g.Stack == name {
-			items = append(items, g.User+": "+g.Action)
+			items = append(items, holder(g)+": "+g.Action)
 		}
 	}
 	c.warn(control.StackMoveGrants, "grants name this stack; they belong to this host and do not move",

@@ -111,6 +111,9 @@ func stationRunnerActions(network bool, services hostservices.Reader) (*hostchan
 	err := errors.Join(hostchange.RegisterServiceActions(all, services), hostchange.RegisterPackageActions(all, pkgmgr.SystemEnv()),
 		hostchange.RegisterRecipeActions(all, hostchange.RecipeHost{Env: pkgmgr.SystemEnv(), Services: services, Recipes: recipes.Default()}))
 	for _, g := range stationperms.Groups() {
+		if g == stationperms.GroupStacks {
+			continue // the deploy service runs these
+		}
 		for _, id := range stationperms.Actions(g) {
 			d, ok := all.Lookup(id)
 			switch {

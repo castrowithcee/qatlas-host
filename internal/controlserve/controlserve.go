@@ -175,7 +175,7 @@ func answer(ctx context.Context, raw []byte, role string, ask Ask, rekey Registe
 // it names, since the refusals of the deploy services would tell which engines there are.
 func known(question, role string) bool {
 	return control.StationQuestion(question) || control.StationProposalQuestion(question) ||
-		role == control.StationRolePropose && (control.StationStackProposalQuestion(question) || control.StationHandoverQuestion(question) || control.StationOrderQuestion(question)) ||
+		role == control.StationRolePropose && (control.StationStackProposalQuestion(question) || control.StationHandoverQuestion(question) || control.StationOrderQuestion(question) || control.StationStackOrderQuestion(question)) ||
 		question == control.StationBackupKeysCommand || question == control.StationStacksCommand
 }
 
@@ -201,6 +201,14 @@ func arguments(req Request) (args any, ok bool) {
 		var a control.StationOrderStatusArgs
 		err := control.DecodeStrict(req.Args, &a)
 		return a, err == nil
+	case control.StationStackOrderCommand:
+		var a control.StationStackOrderArgs
+		err := control.DecodeStrict(req.Args, &a)
+		return a, err == nil
+	case control.StationStackOrderStatusCommand:
+		var a control.StationStackOrderStatusArgs
+		err := control.DecodeStrict(req.Args, &a)
+		return a, err == nil
 	case control.StationStackProposeCommand:
 		var a control.StationStackProposeArgs
 		err := control.DecodeStrict(req.Args, &a)
@@ -220,7 +228,7 @@ func refusal(question string, e *control.Error) control.Response {
 	if control.StationHandoverQuestion(question) {
 		return handoverRefusal(question, code)
 	}
-	if e, ok := control.ErrOrder(code); ok && control.StationOrderQuestion(question) {
+	if e, ok := control.ErrOrder(code); ok && (control.StationOrderQuestion(question) || control.StationStackOrderQuestion(question)) {
 		return failure(e.Code, e.Message)
 	}
 	if control.StationStackProposalQuestion(question) {

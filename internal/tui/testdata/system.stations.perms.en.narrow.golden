@@ -8,6 +8,7 @@
   ──────────────────────                                                        
 > recipes   off    -                                                            
   services  off    -                                                            
+  stacks    off    -                                                            
   updates   off    -                                                            
   Access    never  -                                                            
                                                                                 
@@ -19,6 +20,5 @@
     2026-10-26 08:15  service.restart  unclear                                  
                                                                                 
                                                                                 
-                                                                                
 [ enter turn on ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]    
-[ k actions ]                                                    ↑/↓ choose  1/4
+[ k actions ]                                                    ↑/↓ choose  1/5

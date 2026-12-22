@@ -12,6 +12,8 @@ import (
 	"testing"
 	"time"
 
+	"golang.org/x/crypto/ssh"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
@@ -320,13 +322,28 @@ func TestClientTellsWhetherAnOrderWasSent(t *testing.T) {
 	}
 }
 
-// Every action a permission can hold must have its own check of the target, else no order could ever run it.
+// Every action a permission can hold must have its own check of the target, else no order could ever run it. Those on stacks
+// have none: only a deploy service runs them.
 func TestEveryActionOfAGroupHasItsCheck(t *testing.T) {
 	for _, g := range stationperms.Groups() {
 		for _, action := range stationperms.Actions(g) {
-			if direct[action] == nil {
+			if (direct[action] == nil) != (g == stationperms.GroupStacks) {
 				t.Errorf("%s of %s has no check", action, g)
 			}
 		}
+	}
+}
+
+// Orders for stacks belong to the deploy services, which check them themselves; the runner has no way to run one.
+func TestTheRunnerRunsNoOrderForAStack(t *testing.T) {
+	w := newWorld(t)
+	w.permit(stationperms.Permission{Station: "desk", Key: ssh.FingerprintSHA256(w.keys["desk"].PublicKey()), Group: stationperms.GroupStacks})
+	for _, action := range control.GrantActions {
+		args := []string{control.EngineSystem, "web"}
+		if action == control.GrantActionContainerRestart {
+			args = append(args, "web-app-1")
+		}
+		data, _ := w.order("desk", action, args...)
+		w.refused(action, data, control.CodeOrderNeedsApproval)
 	}
 }
