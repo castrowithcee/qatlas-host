@@ -142,6 +142,18 @@ func TestHandingTheBackupKeysToControlStationsIsNoProposal(t *testing.T) {
 	}
 }
 
+func TestAProposalNeverGivesUpAChangeMadeByHand(t *testing.T) {
+	option := hostchange.FileChange{Path: "/etc/demo.conf", Version: strings.Repeat("0", 32)}.Option()
+	for action, args := range map[string][]string{
+		hostchange.ActionRecipeConfigure: {"fail2ban", option}, hostchange.ActionRecipeRemove: {"fail2ban", option},
+		hostchange.ActionRecipeInstall: {"fail2ban", option}, hostchange.ActionProxySwitch: {"caddy", option},
+	} {
+		if _, err := checker(t).Check(action, args, nil); err == nil || !strings.Contains(err.Error(), "cannot be proposed with the option --replace-changed") {
+			t.Errorf("%s: %v", action, err)
+		}
+	}
+}
+
 func TestRefusedProposals(t *testing.T) {
 	c := checker(t)
 	key := testKey(t, "demo"+at+"example.test")

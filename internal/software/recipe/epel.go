@@ -64,7 +64,7 @@ func (e EPEL) render(r Recipe, backend string, values map[string]string) ([]Rend
 		return nil, ErrNoEPELKey
 	}
 	// Packages and the key are checked: gpgcheck=1 refuses a package that the key does not sign.
-	repo := fmt.Sprintf("[qhost-%s]\nname=qhost %s\nmetalink=%s\nenabled=1\ngpgcheck=1\ngpgkey=file://%s\n",
+	repo := Head + fmt.Sprintf("[qhost-%s]\nname=qhost %s\nmetalink=%s\nenabled=1\ngpgcheck=1\ngpgkey=file://%s\n",
 		EPELName, EPELName, EPELMetalink(major), RPMKeyPath(EPELName))
 	return []RenderedFile{{RepoPath(EPELName), []byte(repo)}, {RPMKeyPath(EPELName), []byte(strings.TrimRight(key, "\n") + "\n")}}, nil
 }

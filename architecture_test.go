@@ -303,8 +303,8 @@ func hostRules() []archtest.Rule {
 		{
 			Name:  "software-recipes-sit-below-the-host-changes",
 			Files: archtest.Files{Under: []string{"internal/software"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/software/...", "internal/host/pkgmgr", "internal/formatnum", "internal/formatnum/formatnumtest"),
-			Hint:  "recipes are plain data that the host changes turn into actions: they know the package name check and the format number refusal and no host change, service or command surface",
+			Check: archtest.AllowImports("internal/software/...", "internal/host/pkgmgr", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/version"),
+			Hint:  "recipes are plain data that the host changes turn into actions: they know the package name check, the format number refusal and the order of image versions and no host change, service or command surface",
 		},
 		{
 			Name:  "host-part-does-not-touch-the-container-engine",
