@@ -414,8 +414,35 @@ func TestFailedTakeBackOfAnUnfinishedChangeDoesNotRepeatIt(t *testing.T) {
 	if err != nil || res.Entry.Result != ResultFailed || !slices.Equal(f.w.calls, []string{"demo-set alpha old"}) {
 		t.Fatalf("%+v %v, ran %v", res.Entry, err, f.w.calls)
 	}
+	if e, err := f.journal.Get(e.ID); err != nil || e.RevertOpen() {
+		t.Errorf("the deadline is still open: %+v %v", e, err)
+	}
 	f.w.failOn = ""
 	if _, err := f.runner.Undo(context.Background(), e.ID); err != nil || f.w.values["alpha"] != "old" {
 		t.Errorf("the undo by hand: %v %v", err, f.w.values)
+	}
+}
+
+// A take-back that finds nothing to undo ends the deadline, so that the same change can run again.
+func TestRefusedTakeBackOfAnUnfinishedChangeDoesNotHoldBackTheNext(t *testing.T) {
+	w, r, _ := restoreFirewallFixture(t, fwUFW, fwUFW)
+	r.OrderRevert = func(context.Context, string, time.Time) error { return nil }
+	if _, err := r.Apply(t.Context(), ActionFirewallOpen, []string{"9444", "tcp", "demo admin panel"}, nil); err != nil {
+		t.Fatal(err)
+	}
+	before := files(t, w.root)
+	r.RevertAfter = 10 * time.Minute
+	args := []string{"9444", "tcp"}
+	if !stopAt(r, 0, func() { _, _ = r.Apply(t.Context(), ActionFirewallClose, args, nil) }) {
+		t.Fatal("not stopped")
+	}
+	e, now := newest(t, r), r.Now
+	r.Now = func() time.Time { return e.RevertAt }
+	if _, err := r.RevertDue(t.Context(), e.ID); !isRefused(err, "already open") || files(t, w.root) != before {
+		t.Fatalf("take-back: %v", err)
+	}
+	r.Now = now
+	if res, err := r.Apply(t.Context(), ActionFirewallClose, args, nil); err != nil || res.Entry.Result != ResultApplied {
+		t.Errorf("the next run: %+v %v", res.Entry, err)
 	}
 }

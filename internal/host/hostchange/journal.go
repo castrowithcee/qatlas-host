@@ -94,8 +94,8 @@ type Entry struct {
 	RevertOrderedAt time.Time `json:"revert_ordered_at,omitzero"`
 	// ConfirmedAt is when a new login confirmed the change, so that it is not taken back; zero means not confirmed.
 	ConfirmedAt time.Time `json:"confirmed_at,omitzero"`
-	// RevertEndedAt is when the deadline ended without a take-back because the order was removed with the program;
-	// zero means it was not. The change stays as it is.
+	// RevertEndedAt is when the deadline ended without a take-back, because the order was removed with the program or
+	// the take-back of a change that did not finish failed; zero means it was not. The change stays as it is.
 	RevertEndedAt time.Time `json:"revert_ended_at,omitzero"`
 }
 

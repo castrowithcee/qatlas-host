@@ -126,6 +126,13 @@ func (r *Runner) RevertDue(ctx context.Context, journalID string) (Result, error
 	if err != nil {
 		r.recordRevertError(e)
 	}
+	if e.unfinished() && (err != nil || res.Entry.Result != ResultApplied) {
+		// The order ends here, so the entry must not hold back the same change for ever; it can still be undone by hand.
+		e.RevertEndedAt = r.Now().UTC()
+		if werr := r.Journal.Write(e); werr != nil {
+			err = errors.Join(err, fmt.Errorf("note that the deadline ended: %w", werr))
+		}
+	}
 	return res, err
 }
 

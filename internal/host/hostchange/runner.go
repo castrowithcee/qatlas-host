@@ -174,7 +174,7 @@ func (r *Runner) undoPlan(ctx context.Context, journalID string) (Entry, Definit
 	switch {
 	case orig.Action == ActionProposalRun:
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("change %s cannot be undone: %s", orig.ID, orig.NotReversible)
-	case orig.Result != ResultApplied && !(orig.unfinished() && orig.RevertOpen()):
+	case orig.Result != ResultApplied && !orig.unfinished():
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("change %s has the result %q and cannot be undone", orig.ID, orig.Result)
 	case !orig.Reversible:
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("change %s cannot be undone: %s", orig.ID, orig.NotReversible)
