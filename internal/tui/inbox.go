@@ -40,6 +40,10 @@ type inboxState struct {
 	all []inboxRow
 	// area and sender are the filter; empty shows everything.
 	area, sender string
+	// top is the first row; until both lists were read (settled) the cursor on it stays on the first row, since the
+	// lists arrive one after the other.
+	top     kittui.ItemID
+	settled bool
 }
 
 type inboxRow struct {
@@ -134,6 +138,8 @@ func (m *Model) inboxAreaWord(ref propRef) string {
 // fillInbox sets the rows of the page from both lists read last.
 func (m *Model) fillInbox() {
 	in := &m.inbox
+	marked, _ := in.list.Selected()
+	follow := !in.settled && marked == in.top
 	clear(in.tones)
 	clear(in.rows)
 	in.all = m.inboxProposals()
@@ -165,7 +171,19 @@ func (m *Model) fillInbox() {
 	if err := in.list.SetItems(items); err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 	}
+	in.top, in.settled = "", !m.inboxPending()
+	if len(items) > 0 {
+		in.top = items[0].ID
+	}
+	if follow {
+		in.list.Select(in.top)
+	}
 	m.applyTicks(string(areaInbox))
+}
+
+// inboxPending says one of the two lists was not read yet.
+func (m *Model) inboxPending() bool {
+	return !m.sys.prop.read || m.deployShown() && !m.notSetUp && m.down == downNone && !m.prop.loaded
 }
 
 // inboxMatches says the filter of the page keeps the row.
@@ -236,8 +254,7 @@ func (m *Model) inboxView(width, height int) string {
 	for _, s := range m.silentServices() {
 		head = append(head, m.wrapped(detailMargin, kittui.StyleFail, s, width)...)
 	}
-	deployPending := m.deployShown() && !m.notSetUp && m.down == downNone && !m.prop.loaded
-	if len(m.inbox.all) == 0 && (!m.sys.prop.read || deployPending) {
+	if len(m.inbox.all) == 0 && m.inboxPending() {
 		return strings.Join(append(head, m.line(detailMargin, kittui.StyleHint, m.text.Lookup(textPropLoading), width)), "\n")
 	}
 	if len(head) > 0 {

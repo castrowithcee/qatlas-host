@@ -7,8 +7,8 @@
                                                                                 
       BEREICH              ART         VON  BEGRÜNDUNG    LÄUFT AB    ZUSTAND   
       ──────────────────────────────────────────────────────────────────────────
-  [ ] Host                 Host-Ände…  ada  -             11-13 09:…  offen     
-> [ ] Deployment (system)  Wartungsf…  ana  -             11-13 12:…  offen     
+> [ ] Host                 Host-Ände…  ada  -             11-13 09:…  offen     
+  [ ] Deployment (system)  Wartungsf…  ana  -             11-13 12:…  offen     
   [ ] Host                 Host-Ände…  ben  Cleo needs …  11-13 16:…  offen     
   [ ] Host                 Host-Ände…  ada  -             11-12 12:…  angewendet
   [ ] Host                 Host-Ände…  ben  -             11-11 08:…  abgelehnt 
@@ -20,5 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-[ f filtern ] [ enter Details ] [ / Suchen ] [ m Menü ] [ R Neu laden ]         
-[ q Beenden ] [ space markieren ] [ ? Hilfe ] [ k Aktionen ]  ↑/↓ Auswählen  2/5
+[ y freigeben ] [ x ablehnen ] [ f filtern ] [ enter Details ] [ / Suchen ]     
+[ R Neu laden ] [ q Beenden ] [ space markieren ] [ ? Hilfe ] [ k Aktionen ]    
