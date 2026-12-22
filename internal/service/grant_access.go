@@ -54,7 +54,8 @@ func (s *server) underGrant(ctx context.Context, uid uint32, access control.Acce
 		err := s.authorize(uid, access)
 		stands := err == nil
 		if !stands && peerRefusal(err).Code == control.CodeNotRoot {
-			_, stands = s.grant(ctx, uid, req.Command, req.Args)
+			now, granted := s.grant(ctx, uid, req.Command, req.Args)
+			stands = granted && now.Stack == g.Stack // a container name can move to another stack meanwhile
 		}
 		if !stands {
 			t.ended.Store(true)
