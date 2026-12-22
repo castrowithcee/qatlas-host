@@ -292,6 +292,22 @@ func askOrder(s *station.Station, command string, raw json.RawMessage) (any, err
 	case control.ControlOrderStatusCommand:
 		return decoded(raw, func(a control.ControlOrderStatusArgs) (any, error) { return s.OrderStatus(a, none) })
 	}
+	return askStackOrder(s, command, raw)
+}
+
+// askStackOrder is ask for the commands about orders for stacks, and hands on the rest.
+func askStackOrder(s *station.Station, command string, raw json.RawMessage) (any, error) {
+	none := func(string) {}
+	switch command {
+	case control.ControlStackAllowedCommand:
+		return decoded(raw, func(a control.ControlPermissionsArgs) (any, error) { return s.StackAllowed(a, none) })
+	case control.ControlStackOrderCommand:
+		return decoded(raw, func(a control.ControlStackOrderArgs) (any, error) { return s.StackOrder(a, none) })
+	case control.ControlStackOrderStatusCommand:
+		return decoded(raw, func(a control.ControlStackOrderStatusArgs) (any, error) { return s.StackOrderStatus(a, none) })
+	case control.ControlStackOrdersCommand:
+		return decoded(raw, func(a control.ControlPermissionsArgs) (any, error) { return s.StackOrders(a, none) })
+	}
 	return askHandover(s, command, raw)
 }
 

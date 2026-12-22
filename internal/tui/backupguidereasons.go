@@ -72,6 +72,7 @@ var guideReasonsDE = map[string]string{
 	"firewall comes last":                   "die Firewall kommt zuletzt",
 	"firewalld keeps no reason for a range": "firewalld speichert keinen Grund für einen Bereich",
 	"gives admin rights: only on your choice, and only for accounts that are here": "gibt Admin-Rechte: nur auf deine Wahl und nur für Konten, die hier sind",
+	"give the permissions and grants of control stations again":                    "erteile die Rechte und Freigaben der Leitstellen neu",
 	"give the permissions of control stations again":                               "erteile die Rechte der Leitstellen neu",
 	"group %s":      "Gruppe %s",
 	"has there: %s": "hat dort: %s",

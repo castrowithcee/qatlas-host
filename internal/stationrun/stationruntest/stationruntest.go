@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/stationgate"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
+	"github.com/castrowithcee/qatlas-host/internal/stationrecords"
 	"github.com/castrowithcee/qatlas-host/internal/stationrun"
 )
 
@@ -24,7 +25,7 @@ import (
 // restarts a service, so it proves nothing about the check of an order.
 type Host struct {
 	Socket  string
-	Records stationrun.Records
+	Records stationrecords.Records
 
 	mu   sync.Mutex
 	ran  []string
@@ -40,7 +41,7 @@ func New(t *testing.T) *Host {
 		t.Fatal(err)
 	}
 	h := &Host{Socket: filepath.Join(root, "r.sock"),
-		Records: stationrun.Records{Dir: filepath.Join(root, "orders"), Owner: uint32(os.Getuid()), Now: time.Now}}
+		Records: stationrecords.Records{Dir: filepath.Join(root, "orders"), Owner: uint32(os.Getuid()), Now: time.Now}}
 	services := hostservices.Reader{Exec: show}
 	reg := hostchange.NewRegistry()
 	if err := hostchange.RegisterServiceActions(reg, services); err != nil {

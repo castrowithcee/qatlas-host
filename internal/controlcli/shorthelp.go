@@ -15,7 +15,7 @@ Examples:
   qhost control hosts --refresh --output json
   qhost control hosts --group Family`,
 
-	"control stacks": `stacks lists the stacks of a host this host is coupled to, as the latest query showed them: name, engine (system or rootless:<user>), state, the versions of the image variables, the update within the update rule that the last check found, and the result and time of the last run.
+	"control stacks": `stacks lists the stacks of a host this host is coupled to, as the latest query showed them: name, engine (system or rootless:<user>), state, the versions of the image variables, the update within the update rule that the last check found, result and time of the last run, and as direct the actions this station may run on the stack without an approval.
 
 - State is running, pending, failing, blocked, stopped, paused, busy, removed or not-deployed. No path, address, log or error text is shown.
 - A host that does not answer the question, as one of an earlier release, shows not available and stays reachable.
@@ -111,9 +111,9 @@ Examples:
 Example:
   sudo qhost control rekey --confirm`,
 
-	"control propose": `propose sends a proposal from this host, as a control station, to a host it is coupled to: updates installs updates or refreshes the package list, recipe installs or sets up a software recipe, restart-service restarts one service, and restart-stack, update-stack and deploy-stack act on one stack. Restarting the host itself cannot be proposed.
+	"control propose": `propose sends a proposal from this host, as a control station, to a host it is coupled to: updates installs updates or refreshes the package list, recipe installs or sets up a software recipe, restart-service restarts one service, and restart-stack, update-stack and deploy-stack act on one stack. restart-container and check-stack only run directly. Restarting the host itself cannot be proposed.
 
-- Nothing changes on that host until an administrator there applies the proposal; restart-service, updates and recipe run directly where that host permits it.
+- Nothing changes on that host until an administrator there applies the proposal; restart-service, updates, recipe, restart-stack and update-stack run directly where that host permits it.
 - If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
 - --reason says why, in at most 500 characters.
 - --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
@@ -161,29 +161,53 @@ Examples:
   qhost control propose restart-service nginx.service --host 198.51.100.7
   sudo qhost control propose restart-service nginx.service --host 198.51.100.7 --confirm`,
 
-	"control propose restart-stack": `restart-stack <stack> proposes on a coupled host to do this when the proposal is applied: it restarts the containers of one stack.
+	"control propose restart-stack": `restart-stack <stack> restarts the containers of one stack. It first says whether it runs directly on the coupled host or becomes a proposal.
 
-- Nothing changes on that host until an administrator there applies the proposal; it then runs only if the stack is still as proposed.
+- Direct only where an administrator there permits it (sudo qhost grant add --station, or the group stacks of qhost control permission add), with --confirm, with sudo here (not for your own control station) and never with --agent.
+- Where a proposal is announced, nothing runs directly, and nothing changes there until an administrator applies it. --as-proposal always sends one, --direct-only never.
+- A direct order is sent once and never turned into a proposal; qhost control order asks later.
 - --engine is system or rootless:<user>. Without it the system engine is meant when it has the stack or no engine has it; if the stack lies in other engines, the command stops and names them.
-- If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
-- A host of an earlier release takes no such proposal; the command says so, and nothing was sent.
-- --reason says why, in at most 500 characters.
-- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
+- --reason says why, in at most 500 characters; a direct run has none.
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control) and a pairing with the role propose.
+
+Examples:
+  qhost control propose restart-stack web --host 198.51.100.7
+  sudo qhost control propose restart-stack web --host 198.51.100.7 --confirm`,
+
+	"control propose restart-container": `restart-container <stack> [container] restarts one container of a stack on a coupled host. Without a container it names those that host gives.
+
+- It runs directly or not at all: there is no proposal. An administrator there permits it first (sudo qhost grant add --station, or the group stacks of qhost control permission add).
+- It needs --confirm, with sudo here (not for your own control station), and never runs with --agent.
+- A direct order is sent once; qhost control order asks later.
+- --engine is system or rootless:<user>.
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control) and a pairing with the role propose.
 
 Example:
-  qhost control propose restart-stack web --host 198.51.100.7 --engine system`,
+  sudo qhost control propose restart-container web web-app-1 --host 198.51.100.7 --confirm`,
 
-	"control propose update-stack": `update-stack <stack> proposes on a coupled host to do this when the proposal is applied: it updates one stack to the version its update rule allows and the last check found; qhost control stacks shows it as update. That host refuses the proposal when no update is offered and says so.
+	"control propose update-stack": `update-stack <stack> updates one stack to the version its update rule allows and the last check found; qhost control stacks shows it as update. It first says whether it runs directly on the coupled host or becomes a proposal.
 
-- Nothing changes on that host until an administrator there applies the proposal; it then runs only if the stack is still as proposed.
+- Direct only where an administrator there permits it (sudo qhost grant add --station, or the group stacks of qhost control permission add), with --confirm, with sudo here (not for your own control station) and never with --agent.
+- Where a proposal is announced, nothing runs directly, and nothing changes there until an administrator applies it. --as-proposal always sends one, --direct-only never.
+- A direct order is sent once and never turned into a proposal; qhost control order asks later.
 - --engine is system or rootless:<user>. Without it the system engine is meant when it has the stack or no engine has it; if the stack lies in other engines, the command stops and names them.
-- If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
-- A host of an earlier release takes no such proposal; the command says so, and nothing was sent.
-- --reason says why, in at most 500 characters.
-- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
+- --reason says why, in at most 500 characters; a direct run has none.
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control) and a pairing with the role propose.
+
+Examples:
+  qhost control propose update-stack web --host 198.51.100.7
+  sudo qhost control propose update-stack web --host 198.51.100.7 --confirm`,
+
+	"control propose check-stack": `check-stack <stack> makes the coupled host check the registries for a stack again, without the wait between two checks.
+
+- It runs directly or not at all: there is no proposal. An administrator there permits it first (sudo qhost grant add --station, or the group stacks of qhost control permission add).
+- It needs --confirm, with sudo here (not for your own control station), and never runs with --agent.
+- A direct order is sent once; qhost control order asks later.
+- --engine is system or rootless:<user>.
+- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control) and a pairing with the role propose.
 
 Example:
-  qhost control propose update-stack web --host 198.51.100.7 --engine system`,
+  sudo qhost control propose check-stack web --host 198.51.100.7 --confirm`,
 
 	"control propose deploy-stack": `deploy-stack <stack> proposes on a coupled host to do this when the proposal is applied: it deploys one stack from its source as it is.
 
@@ -209,20 +233,22 @@ Example:
 
 	"control allowed": `allowed shows which groups of actions a coupled host permits this host to run without an approval, with their actions and last day, and station_key, the fingerprint of the key that host holds of this station.
 
-- An administrator there gives a group with sudo qhost control permission add, naming the fingerprint with --key.
+- stacks shows what is permitted on single stacks, by engine. An administrator there gives a group with sudo qhost control permission add, or a single stack with sudo qhost grant add --station, naming the fingerprint with --key.
 - permitted is some, none when every action needs an approval, or unknown when the host does not answer; station_key is shown in each case.
 - --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control) and a pairing with the role propose.
 
 Example:
   qhost control allowed --host 198.51.100.7`,
 
-	"control order": `order <number> shows how an order stands that qhost control propose sent to a coupled host: running, done, failed or unclear. It never sends it again.
+	"control order": `order [number] lists the latest direct actions this host ran on a coupled host, or shows how one of them stands: running, done, failed or unclear. It never sends it again.
 
 - reason is changed-by-hand or refused when nothing was changed for that reason, and nothing-to-do; everything else about a failure is shown on that host only.
 - ports are those the software needs open, which no order opens. restart_needed says that the host needs a restart.
+- --engine names the engine of an order for a stack; without it the list of that host says it.
 - --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control) and a pairing with the role propose.
 
-Example:
+Examples:
+  qhost control order --host 198.51.100.7
   qhost control order 0123456789abcdef0123456789abcdef --host 198.51.100.7`,
 
 	"control withdraw": `withdraw closes an open proposal this host sent to a coupled host; qhost control proposals shows the ids. An id that starts with h- goes to the host, one that starts with p- to the deploy service of the engine the list names; one the list does not show is refused. A proposal that is decided already stays as it is.

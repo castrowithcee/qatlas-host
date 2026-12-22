@@ -38,7 +38,8 @@ type fakeStation struct {
 	closed   bool
 	commands [][]string
 	proposed []control.ControlProposeArgs
-	// permits says the hosts permit the restart of services and updates without an approval.
+	// permits says the hosts permit the restart of services, updates and every action on the stack shop without an
+	// approval; without it they are of an earlier release, which knows no stack permissions.
 	permits bool
 }
 
@@ -101,6 +102,18 @@ func (s *fakeStation) ControlPermissions(context.Context, string) (control.Stati
 
 func (s *fakeStation) ControlStationKey(context.Context, string) (control.ControlStationKeyResult, error) {
 	return control.ControlStationKeyResult{KeyFingerprint: "SHA256:" + strings.Repeat("Zy9", 14) + "Z"}, nil
+}
+
+func (s *fakeStation) ControlStackAllowed(context.Context, string) (control.StationStackAllowedResult, error) {
+	if !s.permits {
+		return control.StationStackAllowedResult{}, &control.Error{Code: control.CodeCoupledUnsupported, Message: "unsupported"}
+	}
+	return control.StationStackAllowedResult{Stacks: []control.StationStackAllowed{{Engine: control.EngineSystem, Stack: "shop",
+		Actions: control.GrantActions, Containers: []string{"shop-app-1"}}}}, nil
+}
+
+func (s *fakeStation) ControlStackOrders(context.Context, string) (control.StationStackOrdersResult, error) {
+	return control.StationStackOrdersResult{}, nil
 }
 
 func (s *fakeStation) ControlOrders(context.Context, string) (control.StationOrdersResult, error) {

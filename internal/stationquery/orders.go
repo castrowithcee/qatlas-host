@@ -19,7 +19,11 @@ var orderStates = []string{control.StationOrderRunning, control.StationOrderDone
 // every other reason nothing was run. ReasonUnsupported is a host of an earlier release, and ReasonRefused carries one
 // of the control.CodeOrder codes.
 func SendOrder(ctx context.Context, p pairings.Pairing, keys pairings.Keys, number string, order []byte) (control.StationOrderResult, error) {
-	raw, err := askOnce(ctx, p, keys, control.StationOrderCommand, control.StationOrderArgs{Order: order}, true)
+	return sendOrder(ctx, p, keys, control.StationOrderCommand, control.StationOrderArgs{Order: order}, number)
+}
+
+func sendOrder(ctx context.Context, p pairings.Pairing, keys pairings.Keys, question string, args any, number string) (control.StationOrderResult, error) {
+	raw, err := askOnce(ctx, p, keys, question, args, true)
 	if err != nil {
 		var e *ProposalError
 		if errors.As(err, &e) && e.Reason == ReasonRefused && e.Code == control.CodeOrderUnclear {
@@ -36,7 +40,11 @@ func SendOrder(ctx context.Context, p pairings.Pairing, keys pairings.Keys, numb
 
 // OrderStatus asks the host of p how the order number of this station stands. The error is a *ProposalError.
 func OrderStatus(ctx context.Context, p pairings.Pairing, keys pairings.Keys, number string) (control.StationOrderResult, error) {
-	raw, err := askOnce(ctx, p, keys, control.StationOrderStatusCommand, control.StationOrderStatusArgs{Number: number}, false)
+	return orderStatus(ctx, p, keys, control.StationOrderStatusCommand, control.StationOrderStatusArgs{Number: number}, number)
+}
+
+func orderStatus(ctx context.Context, p pairings.Pairing, keys pairings.Keys, question string, args any, number string) (control.StationOrderResult, error) {
+	raw, err := askOnce(ctx, p, keys, question, args, false)
 	if err != nil {
 		return control.StationOrderResult{}, err
 	}

@@ -22,6 +22,18 @@ var grouped = map[string]string{
 	"recipe.configure":          stationperms.GroupRecipes,
 }
 
+// The actions on stacks are those a person may grant a user at a deploy service, and no action of the host administration.
+func TestTheGroupStacksHoldsTheGrantableActionsOnly(t *testing.T) {
+	if got := stationperms.Actions(control.StationGroupStacks); !slices.Equal(got, control.GrantActions) {
+		t.Errorf("the group holds %v, a grant can name %v", got, control.GrantActions)
+	}
+	for _, action := range stationperms.Actions(stationperms.GroupStacks) {
+		if _, ok := hostchange.Default().Lookup(action); ok || stationperms.NeedsNetwork(action) {
+			t.Errorf("a station runner could run %s", action)
+		}
+	}
+}
+
 // accessAreas are the areas of the actions that decide who reaches the host with which rights or that hold secrets,
 // and host, whose action restarts it. None of them is ever in a group.
 var accessAreas = []string{"user", "group", "ssh", "firewall", "vpn", "control", "file", "folder", "security", "backup", "host", "state"}
@@ -36,7 +48,8 @@ func TestTheGroupAControlStationNamesIsOneOfAHost(t *testing.T) {
 func TestOnlyTheNamedActionsAreInAGroup(t *testing.T) {
 	registry := hostchange.Default()
 	groupOf := map[string]string{}
-	for _, g := range stationperms.Groups() {
+	hostGroups := slices.DeleteFunc(stationperms.Groups(), func(g string) bool { return g == stationperms.GroupStacks })
+	for _, g := range hostGroups {
 		for _, action := range stationperms.Actions(g) {
 			groupOf[action] = g
 			d, ok := registry.Lookup(action)

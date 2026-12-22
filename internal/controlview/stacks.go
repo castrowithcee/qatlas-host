@@ -107,6 +107,9 @@ func (m *View) controlStackLines(h control.HostEntry, w int) []string {
 	for _, st := range s.Value.Stacks {
 		out = append(out, m.controlStackBlock(st, w)...)
 	}
+	if a := m.props.direct.allowed; a.Unanswered || a.More {
+		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlStDirectPartly), w)...)
+	}
 	return append(out, m.controlStackNotes(s.Value, w)...)
 }
 
@@ -146,6 +149,9 @@ func (m *View) controlStackBlock(st control.StationStack, w int) []string {
 		head = m.line(detailIndent, tone, plain, w)
 	}
 	out := []string{head}
+	if granted := stackOf(m.props.direct.allowed, st.Engine, st.Name).Actions; len(granted) > 0 {
+		out = append(out, m.wrapped(detailIndent+2, kittui.StyleOK, t.Lookup(textCtlStDirect, m.grantedWords(granted)), w)...)
+	}
 	var detail []string
 	if v := m.stackVersions(st); v != "" {
 		detail = append(detail, v)

@@ -24,6 +24,8 @@ type Permitter interface {
 	ControlPermissions(ctx context.Context, host string) (control.StationPermissionsResult, error)
 	ControlStationKey(ctx context.Context, host string) (control.ControlStationKeyResult, error)
 	ControlOrders(ctx context.Context, host string) (control.StationOrdersResult, error)
+	ControlStackAllowed(ctx context.Context, host string) (control.StationStackAllowedResult, error)
+	ControlStackOrders(ctx context.Context, host string) (control.StationStackOrdersResult, error)
 }
 
 // The actions of a host that may run without an approval, as its permissions name them.
@@ -100,6 +102,10 @@ type ctlDirect struct {
 	key           string
 	orders        []control.StationOrder
 	ordersErr     error
+	allowed       control.StationStackAllowedResult
+	allowedErr    error
+	stackOrders   control.StationStackOrdersResult
+	stackErr      error
 }
 
 func (m *View) permitter() Permitter {
@@ -135,6 +141,11 @@ func (m *View) readDirect() tea.Cmd {
 		if got.ordersErr == nil {
 			got.orders = orders.Orders
 		}
+		var allowed control.StationStackAllowedResult
+		if allowed, got.allowedErr = p.ControlStackAllowed(ctx, host); got.allowedErr == nil {
+			got.allowed = allowed
+		}
+		got.stackOrders, got.stackErr = p.ControlStackOrders(ctx, host)
 		return m.Deliver(func() {
 			if (ctlPropListMsg{gen: gen, host: host}).current(m) {
 				m.props.direct = got
@@ -166,6 +177,8 @@ func (m *View) controlPermissionLines(w int) []string {
 	case d.permsErr != nil:
 		why, _ := m.ctlFailure(d.permsErr)
 		out = append(note(kittui.StyleFail, why), note(kittui.StyleText, t.Lookup(textCtlPermAllProposed))...)
+	case len(d.perms) == 0 && len(d.allowed.Stacks) > 0:
+		out = note(kittui.StyleText, t.Lookup(textCtlPermStacksOnly))
 	case len(d.perms) == 0:
 		out = note(kittui.StyleText, t.Lookup(textCtlPermNone))
 	default:

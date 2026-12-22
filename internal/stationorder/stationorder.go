@@ -122,12 +122,18 @@ func Sign(key ssh.Signer, o Order) ([]byte, error) {
 // ActionOf returns the action the signed order in data names, unchecked and empty when there is none. It only helps to
 // choose who gets the order; Verifier.Open decides what it is worth.
 func ActionOf(data []byte) string {
+	action, _ := TargetOf(data)
+	return action
+}
+
+// TargetOf is ActionOf with the arguments of the order, for a log that tells what was asked for.
+func TargetOf(data []byte) (action string, args []string) {
 	var s signed
 	var o Order
 	if len(data) > MaxSize || decode(data, &s) != nil || decode(s.Order, &o) != nil {
-		return ""
+		return "", nil
 	}
-	return o.Action
+	return o.Action, o.Args
 }
 
 func message(order []byte) []byte { return append([]byte(purpose), order...) }

@@ -25,6 +25,8 @@ type DeployLogEntry struct {
 	Override string `json:"override,omitempty"`
 	// Station is the id of the control station behind the request; empty for any other.
 	Station string `json:"station,omitempty"`
+	// Action is one of the GrantActions when the entry is about an order of the control station.
+	Action string `json:"action,omitempty"`
 	// Caller is what the client claimed about itself; display only.
 	Caller
 }

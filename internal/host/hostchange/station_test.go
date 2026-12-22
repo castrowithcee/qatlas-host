@@ -43,11 +43,15 @@ func stationFixture(t *testing.T, content string) (*fileFixture, string) {
 	if err := os.WriteFile(path, []byte(content), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	old, oldPermissions, oldOwner := stationKeysFiles, permissionsFile, stationKeysOwner
+	old, oldPermissions, oldCouplings, oldOwner := stationKeysFiles, permissionsFile, couplingsFile, stationKeysOwner
 	stationKeysFiles = map[string]string{StationRoleRead: path, StationRolePropose: filepath.Join(f.root, "propose", "authorized_keys")}
 	mkdir(t, filepath.Join(f.root, "etc"), 0o755)
 	permissionsFile, stationKeysOwner = filepath.Join(f.root, "etc", "station-permissions.json"), os.Getuid()
-	t.Cleanup(func() { stationKeysFiles, permissionsFile, stationKeysOwner = old, oldPermissions, oldOwner })
+	mkdir(t, filepath.Join(f.root, "deploy"), 0o755)
+	couplingsFile = filepath.Join(f.root, "deploy", "station-couplings.json")
+	t.Cleanup(func() {
+		stationKeysFiles, permissionsFile, couplingsFile, stationKeysOwner = old, oldPermissions, oldCouplings, oldOwner
+	})
 	return f, path
 }
 

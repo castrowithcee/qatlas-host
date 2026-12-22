@@ -87,7 +87,7 @@ var commandRows = []commandRow{
 	{actCancelRun, "", "cancel run", "Cancel the run of the marked stack that is going", "lauf abbrechen|cancel run",
 		"Den laufenden Lauf des markierten Stacks abbrechen"},
 	{actHookRemove, areaDetail, "remove hook", "Remove a webhook of the stack", "hook entfernen|remove hook", "Einen Webhook des Stacks entfernen"},
-	{actGrantAdd, areaDetail, "grant", "Grant an action on the stack to a user", "freigabe erteilen|grant", "Einem Benutzer eine Aktion auf dem Stack freigeben"},
+	{actGrantAdd, areaDetail, "grant", "Grant an action on the stack to a user or a control station", "freigabe erteilen|grant", "Einem Benutzer oder einer Leitstelle eine Aktion auf dem Stack freigeben"},
 	{actGrantRemove, areaDetail, "withdraw grant", "Withdraw a grant on the stack", "freigabe entziehen|withdraw grant", "Eine Freigabe auf dem Stack entziehen"},
 	{actNetJoin, areaDetail, "join network", "Join a service of the stack to its proxy network", "netz beitreten|join network", "Einen Dienst des Stacks seinem Proxy-Netz beitreten lassen"},
 	{actNetLeave, areaDetail, "end join", "End the join of the stack to its proxy network", "beitritt beenden|end join", "Den Beitritt des Stacks zu seinem Proxy-Netz beenden"},

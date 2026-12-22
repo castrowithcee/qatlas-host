@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
+	"github.com/castrowithcee/qatlas-host/internal/stationrecords"
 	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
@@ -199,7 +200,7 @@ func TestOtherOrdersDoNotMakeAStationForgetARestart(t *testing.T) {
 		t.Fatal(code)
 	}
 	w.told(number)
-	for range maxPerStation - 1 {
+	for range stationrecords.MaxPerStation - 1 {
 		o := stationorder.New(w.host, "desk", "service.restart", []string{"demo-db.service"}, w.clock())
 		c, err := w.runner.Records.Claim(o, o.Args, 0)
 		if err != nil {

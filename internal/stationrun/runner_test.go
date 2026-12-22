@@ -12,10 +12,13 @@ import (
 	"testing"
 	"time"
 
+	"golang.org/x/crypto/ssh"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
+	"github.com/castrowithcee/qatlas-host/internal/stationrecords"
 	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
@@ -25,7 +28,7 @@ func TestAnOrderRunsOnceThroughTheJournal(t *testing.T) {
 	w := newWorld(t)
 	data, number := w.restart(web)
 	code, state := w.ask(request{Task: TaskRun, Station: "desk", Order: data})
-	if code != "" || !reflect.DeepEqual(state, State{Number: number, State: stateRunning}) || w.commands() != restartWeb {
+	if code != "" || !reflect.DeepEqual(state, State{Number: number, State: control.StationOrderRunning}) || w.commands() != restartWeb {
 		t.Fatalf("code %q, state %+v, ran %q", code, state, w.commands())
 	}
 	if got := w.state("desk", number); got != stateDone {
@@ -66,7 +69,7 @@ func TestTheSameOrderAtTheSameTimeRunsOnce(t *testing.T) {
 		})
 	}
 	wg.Wait()
-	if codes[stateRunning] != 1 || codes[control.CodeOrderUsed] != 7 {
+	if codes[control.StationOrderRunning] != 1 || codes[control.CodeOrderUsed] != 7 {
 		t.Errorf("answers %v", codes)
 	}
 	testwait.Until(t, 5*time.Second, "the end of the order", func() bool { return w.state("desk", number) == stateDone })
@@ -83,12 +86,12 @@ func TestClaimIsExclusiveWithoutTheLockOfTheJournal(t *testing.T) {
 		t.Fatal(err)
 	}
 	var wg sync.WaitGroup
-	won := make(chan *claim, 8)
+	won := make(chan *stationrecords.Claimed, 8)
 	for range 8 {
 		wg.Go(func() {
 			if c, err := w.runner.Records.Claim(o, o.Args, 0); err == nil {
 				won <- c
-			} else if !errors.Is(err, errUsed) {
+			} else if !errors.Is(err, stationrecords.ErrUsed) {
 				t.Errorf("claim: %v", err)
 			}
 		})
@@ -97,7 +100,7 @@ func TestClaimIsExclusiveWithoutTheLockOfTheJournal(t *testing.T) {
 	if len(won) != 1 {
 		t.Fatalf("%d claims", len(won))
 	}
-	(<-won).release()
+	(<-won).Release()
 }
 
 // The answer comes while the action still runs, and the run needs nobody to wait for it.
@@ -107,10 +110,10 @@ func TestTheRunGoesOnWithoutTheConnection(t *testing.T) {
 	w.onRun = func(context.Context) error { <-release; return nil }
 	client := w.socket()
 	data, number := w.restart(web)
-	if s, err := client.Run(t.Context(), "desk", data); err != nil || s.State != stateRunning {
+	if s, err := client.Run(t.Context(), "desk", data); err != nil || s.State != control.StationOrderRunning {
 		t.Fatalf("%+v, %v", s, err)
 	}
-	if s, err := client.State(t.Context(), "desk", number); err != nil || s.State != stateRunning {
+	if s, err := client.State(t.Context(), "desk", number); err != nil || s.State != control.StationOrderRunning {
 		t.Errorf("%+v, %v", s, err)
 	}
 	w.runner.LockWait = time.Millisecond
@@ -137,10 +140,10 @@ func TestACrashAfterTheClaimIsUnclearAndNeverRunsAgain(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := w.state("desk", number); got != stateRunning {
+	if got := w.state("desk", number); got != control.StationOrderRunning {
 		t.Errorf("state before the crash %s", got)
 	}
-	c.release()
+	c.Release()
 	if got := w.state("desk", number); got != stateUnclear {
 		t.Errorf("state after the crash %s", got)
 	}
@@ -319,13 +322,28 @@ func TestClientTellsWhetherAnOrderWasSent(t *testing.T) {
 	}
 }
 
-// Every action a permission can hold must have its own check of the target, else no order could ever run it.
+// Every action a permission can hold must have its own check of the target, else no order could ever run it. Those on stacks
+// have none: only a deploy service runs them.
 func TestEveryActionOfAGroupHasItsCheck(t *testing.T) {
 	for _, g := range stationperms.Groups() {
 		for _, action := range stationperms.Actions(g) {
-			if direct[action] == nil {
+			if (direct[action] == nil) != (g == stationperms.GroupStacks) {
 				t.Errorf("%s of %s has no check", action, g)
 			}
 		}
+	}
+}
+
+// Orders for stacks belong to the deploy services, which check them themselves; the runner has no way to run one.
+func TestTheRunnerRunsNoOrderForAStack(t *testing.T) {
+	w := newWorld(t)
+	w.permit(stationperms.Permission{Station: "desk", Key: ssh.FingerprintSHA256(w.keys["desk"].PublicKey()), Group: stationperms.GroupStacks})
+	for _, action := range control.GrantActions {
+		args := []string{control.EngineSystem, "web"}
+		if action == control.GrantActionContainerRestart {
+			args = append(args, "web-app-1")
+		}
+		data, _ := w.order("desk", action, args...)
+		w.refused(action, data, control.CodeOrderNeedsApproval)
 	}
 }

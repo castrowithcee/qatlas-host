@@ -87,6 +87,17 @@ func (r *run) abandon(err error) {
 	e.unslot(r.rec.Stack)
 }
 
+// awaitStep is await for a step of the stack that asks proceed once more when its turn came, since the answer from before
+// can be old by then.
+func (e *Engine) awaitStep(ctx context.Context, stack string, proceed func() bool) (string, error) {
+	waited, err := e.await(ctx, e.cfg.Queue.enqueue(stack), proceed, nil)
+	if err == nil && proceed != nil && !proceed() {
+		e.cfg.Queue.leave()
+		return "", errNotBegun
+	}
+	return waited, err
+}
+
 // queuedStep waits for the turn of an update step or a promotion and prepares its run like stepRun; a return
 // joins at once, see Queue. It begins nothing once the engine closes or proceed, when set, answers false, before
 // or after the wait (errNotBegun). The run that is returned holds the turn; perform gives it up. A step that
@@ -105,7 +116,7 @@ func (e *Engine) queuedStep(b Binding, st stacks.Stack, deployed, trigger string
 	case trigger == TriggerReturn:
 		e.cfg.Queue.join()
 	default:
-		waited, err = e.await(stop.ctx, e.cfg.Queue.enqueue(st.Name), proceed, nil)
+		waited, err = e.awaitStep(stop.ctx, st.Name, proceed)
 	}
 	unbegun := e.cancelledInLine(stop.ctx, err)
 	if err != nil && !unbegun {

@@ -40,8 +40,7 @@
 ╭─ Grants ─────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent       │
 │ working under the account of the user.               │
-│ No grants for this stack. z grants a user an action  │
-│ on it.                                               │
+│ No grants for this stack. z grants an action on it.  │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                            │
@@ -61,4 +60,5 @@
 ╭─ Functions ──────────────────────────────────────────╮
 │ Deploy  works                                        │
 │   Compose starts the stack from compose.yaml         │
-[ ? help ] [ k actions ]                           58/74
+│ Update  works, automatic                             │
+[ ? help ] [ k actions ]                           58/73

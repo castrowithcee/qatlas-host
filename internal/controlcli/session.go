@@ -72,6 +72,16 @@ func (s *Session) ControlOrders(ctx context.Context, host string) (res control.S
 	return res, err
 }
 
+func (s *Session) ControlStackAllowed(ctx context.Context, host string) (res control.StationStackAllowedResult, err error) {
+	err = s.Run(ctx, control.CoupledTimeout, control.ControlStackAllowedCommand, control.ControlPermissionsArgs{Host: host}, &res)
+	return res, err
+}
+
+func (s *Session) ControlStackOrders(ctx context.Context, host string) (res control.StationStackOrdersResult, err error) {
+	err = s.Run(ctx, control.CoupledTimeout, control.ControlStackOrdersCommand, control.ControlPermissionsArgs{Host: host}, &res)
+	return res, err
+}
+
 // Command runs a command of 'qhost control' in this process, args beginning with control, and hands it secret as standard
 // input. It returns what the command printed, and its failure, a *cli.Failure with a next step.
 func (s *Session) Command(args []string, secret []byte) (out []byte, err error) {

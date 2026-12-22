@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"regexp"
+	"slices"
 	"time"
 
 	kit "github.com/castrowithcee/qatlas-kit/auditlog"
@@ -68,6 +69,9 @@ type Entry struct {
 	Override string `json:"override,omitempty"`
 	// Station is the id of the control station a request on a channel for the control stations named.
 	Station string `json:"station,omitempty"`
+	// Action is the action of an order of a control station, one of control.GrantActions; for a refused order it is what the
+	// order claimed.
+	Action string `json:"action,omitempty"`
 	// Caller is what the client claimed about the process behind the request; display only.
 	control.Caller
 }
@@ -91,6 +95,8 @@ type Fields struct {
 	Override string
 	// Station is the id of the control station behind the request, empty for none.
 	Station string
+	// Action is that of an order of a control station, empty for none.
+	Action string
 	// Caller is copied as the client sent it.
 	Caller control.Caller
 }
@@ -100,7 +106,7 @@ func (f Fields) entry() Entry {
 	e := Entry{
 		Format: EntryFormat, ClientUID: &uid, Command: f.Command, Stack: f.Stack, ErrorCode: f.ErrorCode,
 		Result: ResultSuccess, DurationMS: f.Duration.Milliseconds(), Origin: control.NormalizeOrigin(f.Origin),
-		Grant: f.Grant, Override: f.Override, Station: f.Station, Caller: f.Caller,
+		Grant: f.Grant, Override: f.Override, Station: f.Station, Action: f.Action, Caller: f.Caller,
 	}
 	if f.Class != 0 {
 		e.Class = f.Class.String()
@@ -169,6 +175,8 @@ func (e Entry) validateMarks() error {
 		return errors.New("override is not a known value")
 	case e.Station != "" && !control.ValidStationID(e.Station):
 		return errors.New("station has an invalid form")
+	case e.Action != "" && !slices.Contains(control.GrantActions, e.Action):
+		return errors.New("action is not a known value")
 	}
 	return nil
 }

@@ -49,28 +49,64 @@ func (m *View) orderNotes(r control.StationOrderResult) []string {
 	return out
 }
 
-// ctlOrderRows are the direct actions the host keeps, the newest first; empty where there are none.
+// ctlOrderRows are the direct actions the host keeps, on the host and on its stacks, the newest first; empty where there
+// are none.
 func (m *View) ctlOrderRows(w int) []string {
 	t, d := m.Text(), &m.props.direct
-	if d.ordersErr != nil {
-		if unsupported(d.ordersErr) && !unsupported(d.permsErr) {
-			return append([]string{""}, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlOrdersUnsupported), w)...)
-		}
-		return nil
+	note := func(style kittui.TextStyle, text string) []string { return m.wrapped(detailIndent, style, text, w) }
+	var rows []control.StationOrder
+	var out []string
+	if d.ordersErr == nil {
+		rows = append(rows, d.orders...)
+	} else if unsupported(d.ordersErr) && !unsupported(d.permsErr) {
+		out = append([]string{""}, note(kittui.StyleHint, t.Lookup(textCtlOrdersUnsupported))...)
 	}
-	if len(d.orders) == 0 {
-		return nil
+	if d.stackErr == nil {
+		rows = append(rows, d.stackOrders.Orders...)
 	}
-	out := append([]string{""}, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlOrders), w)...)
-	for _, o := range d.orders {
+	slices.SortStableFunc(rows, func(a, b control.StationOrder) int { return b.Started.Compare(a.Started) })
+	if len(rows) > 0 {
+		out = append(append(out, ""), note(kittui.StyleHint, t.Lookup(textCtlOrders))...)
+	}
+	for _, o := range rows {
 		state := orderWords[o.State]
-		kind := m.ctlKind(control.CoupledProposal{Action: o.Action, Args: o.Args})
+		kind, notes := m.orderKind(o), m.orderNotes(control.StationOrderResult{State: o.State, Reason: o.Reason, Ports: o.Ports, RestartNeeded: o.RestartNeeded})
 		out = append(out, m.panelFields([]field{{m.proposalTime(o.Started), t.Lookup(state.word) + ": " + kind, state.tone}}, w)...)
-		for _, note := range m.orderNotes(control.StationOrderResult{State: o.State, Reason: o.Reason, Ports: o.Ports, RestartNeeded: o.RestartNeeded}) {
-			out = append(out, m.wrapped(detailIndent+2, kittui.StyleText, note, w)...)
+		if _, stack := control.StackOrderOf(o.Action, o.Args); stack && o.State == control.StationOrderFailed && o.Reason == control.OrderReasonRefused {
+			notes = []string{t.Lookup(textCtlStRefused)}
+		}
+		for _, n := range notes {
+			out = append(out, m.wrapped(detailIndent+2, kittui.StyleText, n, w)...)
+		}
+	}
+	if d.stackErr == nil {
+		if d.stackOrders.Unanswered {
+			out = append(out, note(kittui.StyleHint, t.Lookup(textCtlStOrdersPartly))...)
+		}
+		if d.stackOrders.More {
+			out = append(out, note(kittui.StyleHint, t.Lookup(textCtlStOrdersMore))...)
 		}
 	}
 	return out
+}
+
+// orderKind is what an order ran, in words.
+func (m *View) orderKind(o control.StationOrder) string {
+	t := m.Text()
+	s, ok := control.StackOrderOf(o.Action, o.Args)
+	if !ok {
+		return m.ctlKind(control.CoupledProposal{Action: o.Action, Args: o.Args})
+	}
+	stack := stackLabel(s.Stack, s.Engine)
+	switch s.Action {
+	case control.GrantActionContainerRestart:
+		return t.Lookup(textCtlKindContainer, kittui.Escape(s.Container), stack)
+	case control.GrantActionUpdateCheck:
+		return t.Lookup(textCtlKindCheck, stack)
+	case control.GrantActionUpdateRun:
+		return t.Lookup(textCtlKindUpdate, stack)
+	}
+	return t.Lookup(textCtlKindRestart, stack)
 }
 
 // askDirect asks about a change that runs without an approval; only yes runs the command, which sends the order once.

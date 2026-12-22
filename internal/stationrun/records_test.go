@@ -10,6 +10,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
+	"github.com/castrowithcee/qatlas-host/internal/stationrecords"
 )
 
 func (w *world) file(name string) string { return filepath.Join(w.runner.Records.Dir, name) }
@@ -28,14 +29,14 @@ func TestAClockSetBackMakesNoRemovedNumberNewAgain(t *testing.T) {
 		t.Fatal(code)
 	}
 	w.told(number)
-	w.pass(keepFor + time.Hour)
+	w.pass(stationrecords.KeepFor + time.Hour)
 	if next, _ := w.restart(web); w.send(next) != "" {
 		t.Fatal("the next order does not run")
 	}
 	if _, err := os.Stat(w.file(number + ".json")); !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("the old record is still there: %v", err)
 	}
-	w.pass(-keepFor - time.Hour)
+	w.pass(-stationrecords.KeepFor - time.Hour)
 	w.refused("the removed order at its own time", old, control.CodeOrderExpired)
 	w.pass(-time.Hour)
 	earlier, _ := w.restart(web)
@@ -49,10 +50,10 @@ func TestAnUnreadableEndOfTheRemovedOrdersRefusesEveryOrder(t *testing.T) {
 		t.Fatal(code)
 	}
 	for _, text := range []string{"{", `{"schema":2,"until":0}`, `{"schema":1,"until":0,"x":1}`} {
-		if err := os.WriteFile(w.file(markFile), []byte(text), 0o600); err != nil {
+		if err := os.WriteFile(w.file(stationrecords.MarkFile), []byte(text), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		if err := CheckMark(w.runner.Records.Dir); err == nil {
+		if err := stationrecords.CheckMark(w.runner.Records.Dir); err == nil {
 			t.Errorf("%s passes the check", text)
 		}
 		data, _ := w.restart(web)
@@ -70,7 +71,7 @@ func TestARecordThatCannotBeReadStillBlocksItsNumber(t *testing.T) {
 		t.Fatal(err)
 	}
 	w.refused("damaged record", data, control.CodeOrderUsed)
-	w.pass(keepFor + time.Hour)
+	w.pass(stationrecords.KeepFor + time.Hour)
 	if next, _ := w.restart(web); w.send(next) != "" {
 		t.Error("a damaged record blocks other orders")
 	}
@@ -92,16 +93,16 @@ func TestRecordsOfAStationAreBounded(t *testing.T) {
 		numbers = append(numbers, o.Number)
 		return w.runner.Records.Finish(c, stateDone, "", "")
 	}
-	for range maxPerStation {
+	for range stationrecords.MaxPerStation {
 		if err := claim(); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if err := claim(); !errors.Is(err, errFull) {
+	if err := claim(); !errors.Is(err, stationrecords.ErrFull) {
 		t.Fatalf("one too many: %v", err)
 	}
 	w.told(numbers[0])
-	w.pass(maxGap)
+	w.pass(stationrecords.MaxGap)
 	if err := claim(); err != nil {
 		t.Fatalf("with one that is told: %v", err)
 	}
@@ -124,7 +125,7 @@ func TestOnlyAnEndedOrderIsNoted(t *testing.T) {
 	if err := w.runner.Records.Finish(c, stateDone, "20300102T030405Z-ab", "applied"); err != nil {
 		t.Fatal(err)
 	}
-	open := func() []Record {
+	open := func() []stationrecords.Record {
 		recs, err := w.runner.Records.Open()
 		if err != nil {
 			t.Fatal(err)

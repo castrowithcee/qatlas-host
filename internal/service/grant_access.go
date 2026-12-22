@@ -44,7 +44,7 @@ func (g *grantService) cover(ctx context.Context, uid uint32, command string, ra
 	}
 	now := g.now()
 	for _, x := range list {
-		if x.UID == uid && x.Action == action && x.Stack == stack && grants.Invalid(x, now, g.stackKnown, g.nameOf) == "" {
+		if ofUser(x, uid) && x.Action == action && x.Stack == stack && grants.Invalid(x, now, g.known()) == "" {
 			return x, true
 		}
 	}

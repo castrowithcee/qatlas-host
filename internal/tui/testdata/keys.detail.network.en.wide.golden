@@ -28,8 +28,8 @@
 ╰───────────────────║   d          remove              Deletes the selected item, after asking.    ║───────────────────╯
 ╭─ Changelog ───────║   o          restore backup      Brings back the data of a backup of the     ║───────────────────╮
 │ APP_VERSION  1.4.2║                                  stack.                                      ║                   │
-│   source example/a║   z          grant               Allows a user to run an action on the       ║                   │
-│   1.5.0  Spring re║                                  stack.                                      ║                   │
+│   source example/a║   z          grant               Allows a user or a control station to run   ║                   │
+│   1.5.0  Spring re║                                  an action on the stack.                     ║                   │
 │     Adds a dark th║   X          move check          Shows what moving the stack to another host ║                   │
 │                   ║                                  takes along and what stops it. It only      ║                   │
 │     - faster start║                                  reads.                                      ║                   │

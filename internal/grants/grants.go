@@ -9,9 +9,9 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"io/fs"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"time"
 
@@ -24,7 +24,9 @@ import (
 const (
 	fileName = "grants.json"
 	// fileSchema is the format number of the grants file.
-	fileSchema = 1
+	fileSchema = 2
+	// userSchema is the format number of an earlier release, whose grants are those of users only.
+	userSchema = 1
 )
 
 var (
@@ -49,15 +51,18 @@ func Open(stateDir string) (*Store, error) {
 	path := filepath.Join(stateDir, fileName)
 	st, err := configfile.NewStore(path, configfile.Codec[document]{
 		Validate: func(d document) error {
-			if err := formatnum.Check(path, "schema", d.Schema, fileSchema); err != nil {
+			if err := formatnum.Check(path, "schema", d.Schema, fileSchema, userSchema); err != nil {
 				return err
+			}
+			if d.Schema == userSchema && slices.ContainsFunc(d.Grants, ofStation) {
+				return errors.New("a grant of a control station in a file of the format for users")
 			}
 			return validate(d.Grants)
 		},
 		Encode: func(d document) ([]byte, error) { return json.MarshalIndent(d, "", "  ") },
 		Decode: func(b []byte) (document, error) {
 			var d document
-			if err := formatnum.CheckJSON(path, "schema", b, fileSchema); err != nil {
+			if err := formatnum.CheckJSON(path, "schema", b, fileSchema, userSchema); err != nil {
 				return d, err
 			}
 			dec := json.NewDecoder(bytes.NewReader(b))
@@ -73,28 +78,53 @@ func Open(stateDir string) (*Store, error) {
 
 // CheckFormat checks the format number of the grants file in stateDir without changing it.
 func CheckFormat(stateDir string) error {
-	return formatnum.CheckFile(filepath.Join(stateDir, fileName), "schema", fileSchema)
+	return formatnum.CheckFile(filepath.Join(stateDir, fileName), "schema", fileSchema, userSchema)
 }
 
-// validate checks the shape of every grant: the form of its parts and the uniqueness of its ID and of its
-// user, action and stack. What the parts mean is the business of the caller.
+// ofStation reports whether g carries anything of a grant of a control station.
+func ofStation(g control.Grant) bool {
+	return g.Station != "" || g.Key != "" || g.Coupling != "" || g.AllStacks
+}
+
+// Same reports whether two grants are for the same holder, action and stack, so that only one of them is stored. The key of
+// a control station does not make another grant.
+func Same(a, b control.Grant) bool {
+	return a.UID == b.UID && a.Station == b.Station && a.AllStacks == b.AllStacks && a.Action == b.Action && a.Stack == b.Stack
+}
+
+var keyPattern = regexp.MustCompile(`^SHA256:[A-Za-z0-9+/]{43}$`)
+
+// ValidKey reports whether key has the form of the SHA256 fingerprint of a key.
+func ValidKey(key string) bool { return keyPattern.MatchString(key) }
+
+// shaped reports whether g is a grant of one user or of one control station, never of both or of neither, for one action on
+// one stack or, for a control station, on all of them.
+func shaped(g control.Grant) bool {
+	if ofStation(g) && (g.User != "" || g.UID != 0 || !control.ValidStationID(g.Station) || !ValidKey(g.Key)) || !ofStation(g) && g.User == "" {
+		return false
+	}
+	if g.AllStacks {
+		return g.Action == "" && g.Stack == ""
+	}
+	return slices.Contains(control.GrantActions, g.Action) && g.Stack != ""
+}
+
+// validate checks the shape of every grant: the form of its parts and the uniqueness of its ID and, by Same, of what it
+// is for. What the parts mean is the business of the caller.
 func validate(list []control.Grant) error {
 	if len(list) > control.GrantMax {
 		return errors.New("too many grants")
 	}
 	ids := map[string]bool{}
-	keys := map[string]bool{}
-	for _, g := range list {
+	for i, g := range list {
 		if !control.ValidGrantID(g.ID) || ids[g.ID] {
 			return errors.New("invalid or repeated grant ID")
 		}
 		ids[g.ID] = true
-		key := fmt.Sprintf("%d\x00%s\x00%s", g.UID, g.Action, g.Stack)
-		if keys[key] {
+		if slices.ContainsFunc(list[:i], func(x control.Grant) bool { return Same(x, g) }) {
 			return errors.New("grant stored twice")
 		}
-		keys[key] = true
-		if !slices.Contains(control.GrantActions, g.Action) || g.User == "" || g.Stack == "" {
+		if !shaped(g) {
 			return errors.New("invalid grant")
 		}
 		if g.Expires != "" {
@@ -124,14 +154,14 @@ func (s *Store) List() ([]control.Grant, error) {
 	return d.Grants, nil
 }
 
-// Upsert stores g. A grant with the same user ID, action and stack is the same grant: it keeps its ID and its
-// origin and takes the user name and the expiry of g, and replaced is true. A new grant gets a new ID.
+// Upsert stores g. A grant that is the same by Same keeps its ID and its origin and takes the user name, the key and the
+// coupling of the control station and the expiry of g, and replaced is true. A new grant gets a new ID.
 func (s *Store) Upsert(g control.Grant) (stored control.Grant, replaced bool, err error) {
 	_, err = s.store.Update(func(d document) (document, error) {
 		d.Schema = fileSchema
 		for i, x := range d.Grants {
-			if x.UID == g.UID && x.Action == g.Action && x.Stack == g.Stack {
-				d.Grants[i].User, d.Grants[i].Expires = g.User, g.Expires
+			if Same(x, g) {
+				d.Grants[i].User, d.Grants[i].Key, d.Grants[i].Coupling, d.Grants[i].Expires = g.User, g.Key, g.Coupling, g.Expires
 				stored, replaced = d.Grants[i], true
 				return d, nil
 			}
@@ -184,21 +214,40 @@ func newID(taken []control.Grant) (string, error) {
 	return "", errors.New("no free grant ID")
 }
 
+// Known is what the instance and the host know today of what a grant names.
+type Known struct {
+	// Stack tells whether the instance has the stack.
+	Stack func(string) bool
+	// User returns the name the user ID has and false for nobody.
+	User func(uint32) (string, bool)
+	// Station returns the SHA256 fingerprint of the key the host holds of a control station of the role propose, empty for
+	// none, and the mark of its coupling.
+	Station func(id string) (key, coupling string)
+}
+
 // Invalid returns why g does not hold at now, one of the control.Grant reasons, or "" for a valid grant. The
-// first reason that applies is named: expired, then stack missing, then user changed. stackKnown tells whether
-// the instance has the stack; nameOf returns the name the user ID has today and false for nobody.
-func Invalid(g control.Grant, now time.Time, stackKnown func(string) bool, nameOf func(uint32) (string, bool)) string {
+// first reason that applies is named: expired, then stack missing, then that of its holder.
+func Invalid(g control.Grant, now time.Time, known Known) string {
 	if g.Expires != "" {
 		day, err := ParseExpires(g.Expires)
 		if err != nil || !now.UTC().Before(day.AddDate(0, 0, 1)) {
 			return control.GrantExpired
 		}
 	}
-	if !stackKnown(g.Stack) {
+	if !g.AllStacks && !known.Stack(g.Stack) {
 		return control.GrantStackMissing
 	}
-	if name, ok := nameOf(g.UID); !ok || name != g.User {
-		return control.GrantUserChanged
+	if g.Station == "" {
+		if name, ok := known.User(g.UID); !ok || name != g.User {
+			return control.GrantUserChanged
+		}
+		return ""
+	}
+	switch key, coupling := known.Station(g.Station); {
+	case key == "" || key == g.Key && coupling != g.Coupling:
+		return control.GrantNotCoupled
+	case key != g.Key:
+		return control.GrantKeyChanged
 	}
 	return ""
 }

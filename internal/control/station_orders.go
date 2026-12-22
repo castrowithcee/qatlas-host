@@ -166,6 +166,7 @@ const (
 	StationGroupServices = "services"
 	StationGroupUpdates  = "updates"
 	StationGroupRecipes  = "recipes"
+	StationGroupStacks   = "stacks"
 )
 
 var orderTexts = map[string]string{

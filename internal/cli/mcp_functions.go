@@ -23,6 +23,7 @@ const (
 // included: those about the proposals on a coupled host and those about the handovers of stacks.
 var coupledCommands = []string{control.ControlProposeCommand, control.ControlProposalsCommand, control.ControlWithdrawCommand,
 	control.ControlPermissionsCommand, control.ControlStationKeyCommand, control.ControlOrderCommand, control.ControlOrderStatusCommand, control.ControlOrdersCommand,
+	control.ControlStackAllowedCommand, control.ControlStackOrderCommand, control.ControlStackOrderStatusCommand, control.ControlStackOrdersCommand,
 	control.ControlHandoverStartCommand, control.ControlHandoverContinueCommand, control.ControlHandoverShowCommand, control.ControlHandoverCancelCommand,
 	control.HandoverListCommand, control.HandoverOpenCommand, control.HandoverBeginCommand, control.HandoverDoneCommand}
 

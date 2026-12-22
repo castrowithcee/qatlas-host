@@ -1,6 +1,7 @@
 package stationrun
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -19,13 +20,14 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stationgate"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
+	"github.com/castrowithcee/qatlas-host/internal/stationrecords"
 )
 
 // Runner answers one request. Its fields are the only ways to the host, so tests replace them.
 type Runner struct {
 	// Check returns the order in data if its station signed it for this host and may run its action right now.
 	Check   func(ctx context.Context, data []byte) (stationorder.Order, error)
-	Records Records
+	Records stationrecords.Records
 	// Network says that this is the runner with network. It runs the orders that need one and nothing else, and the other
 	// runner never runs those.
 	Network bool
@@ -88,13 +90,11 @@ func (r *Runner) serve(ctx context.Context, in io.Reader) (resp response, run fu
 	case TaskRun:
 		result, run, err = r.order(ctx, req)
 	case TaskState:
-		var rec Record
+		var rec stationrecords.Record
 		rec, err = r.Records.Find(req.Station, req.Number)
 		result = stateOf(rec)
 	case TaskList:
-		var orders []control.StationOrder
-		orders, err = r.Records.List(req.Station)
-		result = control.StationOrdersResult{Orders: orders}
+		result, err = r.list(req.Station)
 	case TaskOpen:
 		result, err = r.open()
 	case TaskLogged, TaskReported:
@@ -114,6 +114,14 @@ func (r *Runner) serve(ctx context.Context, in io.Reader) (resp response, run fu
 		return response{Error: control.CodeOrderUnavailable}, run
 	}
 	return response{Result: data}, run
+}
+
+func (r *Runner) list(station string) (control.StationOrdersResult, error) {
+	orders, err := r.Records.List(station)
+	for i, o := range orders {
+		orders[i].Ports = portsOf(o.Action, o.Args)
+	}
+	return control.StationOrdersResult{Orders: orders}, err
 }
 
 func (r *Runner) open() (outcomes, error) {
@@ -172,7 +180,7 @@ func (r *Runner) order(ctx context.Context, req request) (_ State, run func(), e
 	if err != nil {
 		return State{}, nil, err
 	}
-	return stateOf(c.rec), func() { defer unlock(); r.carryOut(ctx, changes, c) }, nil
+	return stateOf(c.Rec), func() { defer unlock(); r.carryOut(ctx, changes, c) }, nil
 }
 
 // permitted checks the order of req, which must be of the station the request names and for this runner, and stores it
@@ -196,31 +204,31 @@ func (r *Runner) permitted(ctx context.Context, req request, o *stationorder.Ord
 
 // carryOut runs the action of a claimed order and stores how it went. A run that was broken off is unclear: its command
 // may have reached systemd.
-func (r *Runner) carryOut(ctx context.Context, changes *hostchange.Runner, c *claim) {
-	res, nothing, err := r.apply(ctx, changes, c.rec)
+func (r *Runner) carryOut(ctx context.Context, changes *hostchange.Runner, c *stationrecords.Claimed) {
+	res, nothing, err := r.apply(ctx, changes, c.Rec)
 	state := stateFailed
 	switch {
 	case nothing:
-		state, c.rec.Reason = stateDone, control.OrderReasonNothing
+		state, c.Rec.Reason = stateDone, control.OrderReasonNothing
 	case err == nil && res.Entry.Result == hostchange.ResultApplied:
 		state = stateDone
 	case ctx.Err() != nil:
 		state = stateUnclear
 	default:
-		c.rec.Reason = reasonOf(err)
+		c.Rec.Reason = reasonOf(err)
 	}
-	c.rec.RestartNeeded = r.restartNeeded(c.rec.Action)
-	r.logf("order of the control station %s: %s %q: %s, journal entry %q", c.rec.Station, c.rec.Action, c.rec.Args, state, res.Entry.ID)
+	c.Rec.RestartNeeded = r.restartNeeded(c.Rec.Action)
+	r.logf("order of the control station %s: %s %q: %s, journal entry %q", c.Rec.Station, c.Rec.Action, c.Rec.Args, state, res.Entry.ID)
 	if err != nil || res.Entry.Error != "" || res.Warning != "" {
-		r.logf("order of the control station %s: error %v, %s, warning %s", c.rec.Station, err, res.Entry.Error, res.Warning)
+		r.logf("order of the control station %s: error %v, %s, warning %s", c.Rec.Station, err, res.Entry.Error, res.Warning)
 	}
 	if err := r.Records.Finish(c, state, res.Entry.ID, res.Entry.Result); err != nil {
-		r.logf("order of the control station %s: the outcome cannot be stored and reads as unclear: %v", c.rec.Station, err)
+		r.logf("order of the control station %s: the outcome cannot be stored and reads as unclear: %v", c.Rec.Station, err)
 	}
 }
 
 // apply runs the action of rec. nothing says that there was nothing to do.
-func (r *Runner) apply(ctx context.Context, changes *hostchange.Runner, rec Record) (res hostchange.Result, nothing bool, err error) {
+func (r *Runner) apply(ctx context.Context, changes *hostchange.Runner, rec stationrecords.Record) (res hostchange.Result, nothing bool, err error) {
 	args := rec.Args
 	if allSecurity(rec.Action, args) {
 		if args, err = r.securityUpdates(ctx); err != nil || len(args) == 0 {
@@ -255,23 +263,12 @@ func codeOf(err error) string {
 		return control.CodeOrderRefused
 	case errors.As(err, &args):
 		return control.CodeOrderInvalid
+	case errors.Is(err, stationgate.ErrNotAllowed):
+		return control.CodeOrderNotPermitted
+	case errors.Is(err, hostchange.ErrBusy):
+		return control.CodeOrderBusy
 	}
-	for known, code := range codes {
-		if errors.Is(err, known) {
-			return code
-		}
-	}
-	return control.CodeOrderUnavailable
-}
-
-var codes = map[error]string{
-	stationorder.ErrDamaged: control.CodeOrderInvalid, stationorder.ErrStation: control.CodeOrderInvalid,
-	stationorder.ErrSignature: control.CodeOrderInvalid, stationorder.ErrHost: control.CodeOrderInvalid,
-	stationorder.ErrExpired: control.CodeOrderExpired, stationorder.ErrTooFar: control.CodeOrderExpired, errRemoved: control.CodeOrderExpired,
-	stationgate.ErrNotAllowed: control.CodeOrderNotPermitted,
-	errUsed:                   control.CodeOrderUsed,
-	errFull:                   control.CodeOrderBusy, hostchange.ErrBusy: control.CodeOrderBusy, errRecent: control.CodeOrderBusy,
-	errUnknown: control.CodeOrderUnknown,
+	return cmp.Or(stationrecords.CodeOf(err), control.CodeOrderUnavailable)
 }
 
 func (r *Runner) logf(format string, args ...any) {

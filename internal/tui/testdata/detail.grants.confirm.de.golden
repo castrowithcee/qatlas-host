@@ -6,16 +6,16 @@
   Aktion freigeben                                                              
                                                                                 
               ╔════════════════════════════════════════════════════════════════╗
-> Benutz╔═ Aktion freigeben ═══════════════════════════════════════════╗     ▾ ║
+> Wer   ╔═ Aktion freigeben ═══════════════════════════════════════════╗     ▾ ║
         ║ ⚠ ada erlauben: Stack neu starten (demo-stack), ohne sudo?   ║═══════╝
-        ║                                                              ║        
-        ║ Der Stack hat weder Backup noch Prüfung eingerichtet.        ║───────╮
-  Aktion║ Die Freigabe läuft nicht ab.                                 ║     ▾ │
-        ║ $ sudo qhost grant add --confirm --output json -- ada        ║───────╯
-        ║   stack.restart demo-stack                                   ║───────╮
-  Letzte║                                                              ║       │
-        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────╯
-        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+        ║                                                              ║der     
+        ║ Der Stack hat weder Backup noch Prüfung eingerichtet.        ║        
+        ║ Die Freigabe läuft nicht ab.                                 ║───────╮
+  Aktion║ $ sudo qhost grant add --confirm --output json -- ada        ║     ▾ │
+        ║   stack.restart demo-stack                                   ║───────╯
+        ║                                                              ║───────╮
+  Letzte║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
+        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────╯
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 

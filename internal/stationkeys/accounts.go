@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"errors"
 	"io/fs"
+	"os"
 	"slices"
 
 	"github.com/castrowithcee/qatlas-host/internal/admins"
@@ -51,6 +52,15 @@ func (l Accounts) Of(uid uint32) (Account, bool) {
 		return Account{}, false
 	}
 	return found[0], true
+}
+
+// UID returns the user ID of the account of role, that of this process when the account cannot be found.
+func (l Accounts) UID(role string) uint32 {
+	account, _ := control.StationAccountOf(role)
+	if id, ok, err := l.db.UID(account.User); ok && err == nil {
+		return id
+	}
+	return uint32(os.Geteuid())
 }
 
 // Listed reports whether the control station id has a line in the key file of the account right now; an invitation is

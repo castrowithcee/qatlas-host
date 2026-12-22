@@ -89,7 +89,16 @@ func (m *View) openCtlStack(id kittui.ActionID) tea.Cmd {
 		word, _ := m.stackWord(s.State)
 		choices[i] = kittui.Choice{ID: stackChoiceID(s), Label: dataLabel(stackLabel(s.Name, s.Engine) + ", " + word)}
 	}
-	return m.openCtlForm(p.kind, p.title, p.lead,
+	title, lead := p.title, p.lead
+	if m.stacksKnown() {
+		switch p.kind {
+		case formCtlRestart:
+			title, lead = textTitleCtlStRunRestart, textLeadCtlStRunRestart
+		case formCtlUpdate:
+			title, lead = textTitleCtlStRunUpdate, textLeadCtlStRunUpdate
+		}
+	}
+	return m.openCtlForm(p.kind, title, lead,
 		[]kittui.FormField{choiceField("stack", textFieldCtlStack, textHintCtlStack, choices, string(choices[0].ID))})
 }
 

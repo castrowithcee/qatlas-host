@@ -30,15 +30,15 @@
 │ APP_VERSION  1.4.2║                                  Rückfrage.                                  ║                   │
 │   Quelle example/a║   o          Backup einspielen   Stellt die Daten einer Sicherung des Stacks ║                   │
 │   1.5.0  Spring re║                                  wieder her.                                 ║                   │
-│     Adds a dark th║   z          freigeben           Erlaubt einem Benutzer, eine Aktion auf dem ║                   │
-│                   ║                                  Stack auszuführen.                          ║                   │
-│     - faster start║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen   ║                   │
-│     - fixes the up║                                  anderen Host mitnimmt und was ihn aufhält.  ║                   │
-│   1.4.3  2026-10-2║                                  Das liest nur.                              ║                   │
-│     Fixes a crash ║   Q          Export              Schreibt den Stack in eine neue             ║                   │
-│   mehr unter https║                                  verschlüsselte Datei, um ihn auf einen      ║                   │
-╰───────────────────║                                  anderen Host zu ziehen: fragt nach der      ║───────────────────╯
-╭─ Geheimnisse ─────║                                  Datei, prüft den Stack, zeigt einmal eine   ║───────────────────╮
+│     Adds a dark th║   z          freigeben           Erlaubt einem Benutzer oder einer           ║                   │
+│                   ║                                  Leitstelle, eine Aktion auf dem Stack       ║                   │
+│     - faster start║                                  auszuführen.                                ║                   │
+│     - fixes the up║   X          Umzugsprüfung       Zeigt, was der Umzug des Stacks auf einen   ║                   │
+│   1.4.3  2026-10-2║                                  anderen Host mitnimmt und was ihn aufhält.  ║                   │
+│     Fixes a crash ║                                  Das liest nur.                              ║                   │
+│   mehr unter https║   Q          Export              Schreibt den Stack in eine neue             ║                   │
+╰───────────────────║                                  verschlüsselte Datei, um ihn auf einen      ║───────────────────╯
+╭─ Geheimnisse ─────║                                  anderen Host zu ziehen: fragt nach der      ║───────────────────╮
 │ API_SIGNING_KEY   ║ 1-15 von 32                                                                  ║                   │
 │ DB_PASSWORD       ║                                                                              ║                   │
 ╰───────────────────║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║───────────────────╯

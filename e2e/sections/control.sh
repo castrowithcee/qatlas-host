@@ -38,7 +38,8 @@
 # it as rejected with that reason. A proposal for the updates is withdrawn with qhost control withdraw, the first host
 # shows it as withdrawn and nothing applied it. The area control of the second host goes back to what it was.
 # It restarts a service there, as a proposal or at once where permitted; see control-orders.sh.
-# The station also sees the stacks of the first host and proposes changes to them; see control-stacks.sh.
+# The station also sees the stacks of the first host and proposes changes to them; see control-stacks.sh. Where the
+# first host grants it, it acts on them at once; see control-stack-orders.sh.
 # Then a user of the second host without root couples an own control station; see control-own.sh.
 # Then the second host couples the first over a stand-in for qrelay and reaches it by that way; see control-relay.sh.
 # The second host runs only for this section, without the volumes of the first host.
@@ -450,6 +451,7 @@ scenario_control_propose() {
 	scenario_control_own_server
 	scenario_control_orders
 	scenario_control_stacks
+	scenario_control_stack_orders
 	if [ "$cp_area_was" = off ]; then
 		docker exec -u "$admin" "$cp_station" sudo qhost area off control >/dev/null || fail 'cannot turn the area control off on the second host'
 	fi

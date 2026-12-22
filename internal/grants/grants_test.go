@@ -159,7 +159,7 @@ func TestInvalidReasons(t *testing.T) {
 	} {
 		g := base
 		tc.edit(&g)
-		if got := Invalid(g, tc.now, known, nameOf); got != tc.want {
+		if got := Invalid(g, tc.now, Known{Stack: known, User: nameOf}); got != tc.want {
 			t.Errorf("%s: Invalid = %q, want %q", tc.name, got, tc.want)
 		}
 	}
