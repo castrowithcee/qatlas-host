@@ -255,8 +255,8 @@ ra_second_setup() {
 	ra_action firewall.enable
 	ra_fw=$ra_id
 	wait_for 'Docker to run with the firewall on' 60 docker exec "$host" docker info
-	ra_action ssh.harden
-	ra_confirm e2e-own "$ra_fw" "$ra_id"
+	ra_action ssh.harden # it has no deadline, so only the firewall waits for a confirmation
+	ra_confirm e2e-own "$ra_fw"
 	ra_no_orders || fail 'a change of the setup of the second host still waits for its confirmation'
 
 	docker exec "$host" systemd-run --quiet --unit=e2e-ra-listen systemd-socket-activate \
@@ -352,6 +352,8 @@ ra_confirmed() {
 # ra_no_private_keys fails when a part of a private SSH key of either host is in an output, a journal or a file of qhost.
 ra_no_private_keys() {
 	rs_no_secrets
+	# qhost writes a key with shorter lines than ssh-keygen, so the keys are looked for in both forms.
+	ra_secrets >>"$work/restore-access-secrets"
 	docker exec "$host" cat /etc/ssh/ssh_host_ed25519_key | grep -qFf "$work/restore-access-secrets" || fail 'the search would not find a private key'
 	if grep -qFf "$work/restore-access-secrets" "$work/restore-host-journals.log"; then fail 'a private SSH key is in an output or a journal'; fi
 	ra_rc=0
