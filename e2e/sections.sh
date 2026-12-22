@@ -216,11 +216,12 @@ uninstall      selfupdate rootless backups
 old-release
 '
 
-# The sections that also run on the simulated Rocky Linux hosts (E2E_HOST=rocky9 or rocky10 in run.sh). Every other
-# section assumes a Debian host: the group sudo, apt, the Debian image of the backup helper. The final check runs
-# these on both Rocky releases; a section joins this list when it runs there.
+# The sections that also run on the simulated Rocky Linux hosts (E2E_HOST=rocky9 or rocky10 in run.sh). The final check
+# runs these on both Rocky releases; a section joins this list when it runs there.
 scenario_rhel='
+base
 install
+profiles
 packages
 firewalld
 firewalld-containers
@@ -235,6 +236,27 @@ crowdsec
 backups
 backup-archive
 host-tui
+host-resources
+docker-stack
+instance
+deploy
+proxy-network
+stack-remove
+heal
+host-key
+rootless
+tui-proposals
+sources
+source-local
+source-git
+update
+window
+tui-sudo
+first-setup
+selfupdate
+control
+access
+uninstall
 '
 
 # scenario_sections prints the names of all sections.

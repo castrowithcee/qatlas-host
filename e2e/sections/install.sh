@@ -32,6 +32,11 @@ admin_group() {
 	case $host_os in rocky*) echo wheel ;; *) echo sudo ;; esac
 }
 
+# ssh_unit prints the unit of the SSH server: sshd on the RHEL family, ssh on Debian.
+ssh_unit() {
+	case $host_os in rocky*) echo sshd ;; *) echo ssh ;; esac
+}
+
 # scenario_host_service proves the access to the host service and its action log: an administrator of the group qhost
 # reads the state of the host service and the log without sudo, a user of the group without sudo is told not-admin, a
 # user outside the group is turned away at the channel, a revoked administrator is refused at the next request, and

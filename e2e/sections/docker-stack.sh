@@ -5,7 +5,7 @@
 # setting and its secret (the secret is in secrets.env, not in Git). Removing stops the stack, removes the files with a
 # commit and keeps secrets.env. Installed again with the same settings the stack runs again; the source is released
 # afterwards, so later sections see the host as before.
-# Debian only. Needs install: the host service and the release with the recipe; the helpers of the section software.
+# Needs install: the host service and the release with the recipe; the helpers of the section software.
 # Sourced by run.sh; defines only functions and constants.
 
 # recipe_stack_git runs git in the local source of the container recipes as root, which owns its .git.
