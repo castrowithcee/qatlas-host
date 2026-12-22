@@ -46,8 +46,17 @@ func newBackupRestorePackagesCommand(program *cobracli.Program) *cobra.Command {
 
 // newRestoreStepCommand is the command of one step of the restore of a host: it lists the entries of the step with the
 // choice of the person and, when confirmed, runs the action with the chosen ones.
-func newRestoreStepCommand(program *cobracli.Program, use, short, long, actionID string,
-	step func(ctx context.Context, target, snapshot string) ([]hostrestore.Entry, error)) *cobra.Command {
+func newRestoreStepCommand(program *cobracli.Program, use, short, long, actionID string, step restoreStep) *cobra.Command {
+	return newSecretRestoreStepCommand(program, use, short, long, actionID, step, nil)
+}
+
+// restoreStep lists the entries of a step.
+type restoreStep func(ctx context.Context, target, snapshot string) ([]hostrestore.Entry, error)
+
+// newSecretRestoreStepCommand is newRestoreStepCommand for an action with a secret input, which secret reads for the
+// chosen entries once the run is confirmed; nil means the action takes none.
+func newSecretRestoreStepCommand(program *cobracli.Program, use, short, long, actionID string, step restoreStep,
+	secret func(c *cobra.Command, chosen []string) ([]byte, error)) *cobra.Command {
 	var gate *cobracli.Gate
 	var choice hostrestore.Selection
 	cmd := &cobra.Command{
@@ -79,7 +88,13 @@ func newRestoreStepCommand(program *cobracli.Program, use, short, long, actionID
 				def, _ := changeEnv.registry().Lookup(action[0])
 				return previewChange(c, program, def, action, 0, unconfirmed)
 			}
-			return runRestoreStep(c, program, action, entries)
+			var input []byte
+			if secret != nil {
+				if input, err = secret(c, chosen); err != nil {
+					return err
+				}
+			}
+			return runRestoreStep(c, program, action, input, entries)
 		},
 	}
 	cmd.Flags().StringArrayVar(&choice.Skip, "skip", nil, "leave out the entry with this id (repeatable)")
@@ -112,13 +127,13 @@ func restoreReadFailure(err error) error {
 }
 
 // runRestoreStep runs the action of a step of the restore of a host and reports each entry.
-func runRestoreStep(c *cobra.Command, program *cobracli.Program, action []string, entries []hostrestore.Entry) error {
+func runRestoreStep(c *cobra.Command, program *cobracli.Program, action []string, secret []byte, entries []hostrestore.Entry) error {
 	journal, err := changeEnv.openJournal()
 	if err != nil {
 		return changeFailed(fmt.Errorf("%s: %w", action[0], err))
 	}
 	var out bytes.Buffer
-	res, err := changeEnv.liveRunner(journal, &out).Apply(c.Context(), action[0], action[1:], nil)
+	res, err := changeEnv.liveRunner(journal, &out).Apply(c.Context(), action[0], action[1:], secret)
 	if err != nil {
 		if refused, ok := refusedChange(c, program, action[0], err); ok {
 			return refused

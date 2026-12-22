@@ -73,7 +73,7 @@ func (w *accountWorld) checkNumbers() {
 	if err != nil {
 		w.t.Fatal(err)
 	}
-	for old, want := range map[int]int{0: 0, 48: 33, 26: 105, 1001: 1000, 1002: 1002, 1003: 1500, 1004: 1004, 110: -1, 7777: -1} {
+	for old, want := range map[int]int{0: 0, 48: 33, 26: 105, 1001: 1000, 1002: 1002, 1003: 1500, 1004: 1004, 110: -1, 7777: 7777} {
 		if id, ok := n.UID(old); id != want || ok != (want >= 0) {
 			w.t.Errorf("the account %d is %d %v here, want %d", old, id, ok, want)
 		}

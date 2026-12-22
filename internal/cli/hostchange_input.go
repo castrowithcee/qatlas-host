@@ -34,6 +34,12 @@ func readActionSecret(id string, secrets *redact.Redactor) ([]byte, error) {
 			secrets.Add(string(v))
 		}
 	}
+	addSealedSecrets(id, secret, secrets)
+	return secret, nil
+}
+
+// addSealedSecrets hands over what opens an export, an import or the vault of a snapshot.
+func addSealedSecrets(id string, secret []byte, secrets *redact.Redactor) {
 	var export hostchange.StackExportInput
 	if id == hostchange.ActionStackExport && json.Unmarshal(secret, &export) == nil {
 		secrets.Add(export.Passphrase)
@@ -44,7 +50,10 @@ func readActionSecret(id string, secrets *redact.Redactor) ([]byte, error) {
 		secrets.Add(imported.Passphrase)
 		secrets.Add(imported.Identity)
 	}
-	return secret, nil
+	var vault hostchange.RestoreVaultInput
+	if id == hostchange.ActionBackupRestoreQhost && json.Unmarshal(secret, &vault) == nil {
+		secrets.Add(vault.Passphrase, vault.RecoveryKey)
+	}
 }
 
 func readChangeSecret(in io.Reader) ([]byte, error) {
