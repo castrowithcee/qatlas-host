@@ -1,6 +1,9 @@
 package backuprun
 
-import "slices"
+import (
+	"slices"
+	"strings"
+)
 
 // DefaultInclude is what every regular backup saves: enough to build the host again on a fresh server, whose
 // system comes from its installation. The state of qhost is its own state, that of every deploy service (with *,
@@ -61,7 +64,18 @@ func (s Settings) ExcludeAll() []string { return append(slices.Clone(FixedExclud
 // every backup, so the packages can be installed again on a fresh server. dpkg --set-selections reads the first.
 var packageLists = map[string][]string{
 	"apt": {"dpkg", "--get-selections"},
-	"dnf": {"rpm", "--query", "--all"},
+	"dnf": {"/bin/sh", "-c", keepDomainScript, "packages", "rpm", "--query", "--all"},
+}
+
+// keepDomainScript runs its arguments in the domain of the shell where SELinux runs. The service has NoNewPrivileges, so
+// SELinux refuses the move of rpm into its own domain and logs a denial, then runs it in the domain of the caller; runcon
+// asks for that domain up front, which needs no permission of the policy.
+const keepDomainScript = `if selinuxenabled 2>/dev/null; then exec runcon "$(id -Z)" "$@"; fi; exec "$@"`
+
+// KeepsPackageDomain reports whether the content of a service unit lists rpm packages without a denial of SELinux; a
+// unit an earlier release wrote does not.
+func KeepsPackageDomain(unit string) bool {
+	return !strings.Contains(unit, "rpm --query --all") || strings.Contains(unit, "runcon")
 }
 
 // PackageList is the command that lists the installed packages with the package manager of that name, nil when
