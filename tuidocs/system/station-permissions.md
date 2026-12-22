@@ -9,6 +9,9 @@ screens: [host/stations/permissions, "title:title.stationperm"]
 Permissions shows what one control station may run on this host without an approval. Open it with {enter} on a station under Host > Control stations. Everything that is not on stays a proposal that an admin here approves.
 
 - The list shows every group with its state and its last day. The sentence below says what the marked group allows.
+- services restarts services, except those the access to this host or its protection depends on, such as SSH, a VPN or the firewall.
+- updates installs updates and refreshes the package list. It never restarts the host, and turning automatic updates on or off stays a proposal.
+- recipes installs and sets up software from a fixed list of qhost, such as tmux, restic or the reverse proxies Traefik and Caddy. It never takes a secret, never opens a port and never overwrites a file that was changed by hand. Updates and recipes install software that runs with root rights.
 - {enter} turns a group on. It asks for the fingerprint of the station key and, if you like, a last day. {delete} turns a group off. Both ask before sudo runs the exact command.
 - Access is listed but cannot be turned on: admins, users, SSH keys and settings, the firewall, the VPN, secrets and control stations always need an approval.
 - A station with the role read only looks, so nothing can be turned on.

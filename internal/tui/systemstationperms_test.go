@@ -173,7 +173,7 @@ func TestStationInviteWithOwnServerNamesEveryGroupAndTheConsequence(t *testing.T
 	send(m, seq(keys("n"), typed("camp"), keys("down", "right", "down", "right", "f2"))...)
 	screen := flat(m.render())
 	want := "--own-server=" + strings.Join(stationperms.Groups(), ",")
-	for _, w := range []string{want, "Whoever takes over this control station", "Restart services of this host"} {
+	for _, w := range []string{want, "Whoever takes over this control station", "Restart services, except", "Install updates as root", "software from a fixed list"} {
 		if !strings.Contains(screen, w) {
 			t.Fatalf("the question lacks %q:\n%s", w, screen)
 		}

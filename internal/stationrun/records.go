@@ -283,7 +283,9 @@ func (r Records) List(station string) ([]control.StationOrder, error) {
 		if len(orders) == control.StationMaxOrders || size > maxListBytes {
 			break
 		}
-		orders = append(orders, control.StationOrder{Number: rec.Number, Action: rec.Action, Args: rec.Args, State: rec.State, Started: rec.Started})
+		s := stateOf(rec)
+		orders = append(orders, control.StationOrder{Number: rec.Number, Action: rec.Action, Args: rec.Args, State: rec.State, Started: rec.Started,
+			Reason: s.Reason, Ports: s.Ports, RestartNeeded: s.RestartNeeded})
 	}
 	return orders, err
 }

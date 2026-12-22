@@ -3,18 +3,18 @@
 ────────────────────────────────────────────────────────
   Vorschlag: Updates einspielen                         
                                                         
-Schlägt vor, alle Updates einzuspielen, die auf dem Host
-bereitstehen, sobald ein Admin dort den Vorschlag       
-übernimmt.                                              
+Schlägt vor, den Host zu aktualisieren, sobald ein Admin
+dort den Vorschlag übernimmt. Sicherheitsupdates allein 
+stehen nicht zur Wahl, weil sie nur direkt laufen und   
+der Host das nicht erlaubt.                             
                                                         
                    ╔═══════════════════════════════════╗
-> Grund (optional) ║ _                                 ║
+> Updates          ║ alle Updates                    ▾ ║
                    ╚═══════════════════════════════════╝
-                   Warum du es vorschlägst, höchstens   
-                   500 Zeichen. Der Admin des Hosts     
-                   liest ihn zuerst.                    
-                                                        
-                                                        
+                   Der Host wird nie neu gestartet.     
+                   ╭───────────────────────────────────╮
+  Grund (optional) │ leer                              │
+                   ╰───────────────────────────────────╯
                                                         
                                                         
                                                         
@@ -26,5 +26,5 @@ bereitstehen, sobald ein Admin dort den Vorschlag
                                                         
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     
-[ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]          
-[ k Aktionen ] tab Nächstes Feld  shift+tab Voriges Feld
+[ enter Auswählen ] [ F2 Speichern ] [ esc verwerfen ]  
+[ ? Hilfe ] [ k Aktionen ]             tab Nächstes Feld

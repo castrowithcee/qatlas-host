@@ -46,6 +46,22 @@ func TestSettingsForAnotherHost(t *testing.T) {
 	}
 }
 
+func TestElsewhereSaysWhatIsAccepted(t *testing.T) {
+	for _, name := range append(Default().Names(), "demo-unknown") {
+		install, configure := Elsewhere(name)
+		if _, known := Default().Get(name); known && install != (CheckElsewhereSettings(name, nil, false) == nil) || !known && install {
+			t.Errorf("%s: install %v", name, install)
+		}
+		var all []string
+		for _, s := range ElsewhereFields(name) {
+			all = append(all, s.Key+"="+s.Default)
+		}
+		if configure != (len(all) > 0) || configure && CheckElsewhereSettings(name, all, true) != nil {
+			t.Errorf("%s: configure %v with %q", name, configure, all)
+		}
+	}
+}
+
 func TestARequiredSettingOrSecretForAnotherHost(t *testing.T) {
 	rec := recipe.Recipe{Name: "demo", Settings: []recipe.Setting{{Key: "domain", Kind: tui.FieldText, Required: true}}}
 	if checkElsewhere(rec, nil, false) == nil || checkElsewhere(rec, []string{"domain=example.com"}, false) != nil {

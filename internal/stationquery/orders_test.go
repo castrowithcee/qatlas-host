@@ -83,3 +83,16 @@ func TestPermissionsAreCleanedAndBounded(t *testing.T) {
 	_, err = Permissions(context.Background(), p, keys)
 	wantReason(t, err, ReasonInvalidAnswer)
 }
+
+func TestTheEndOfAListedOrderIsBounded(t *testing.T) {
+	keys := newKeys(t)
+	_, p := proposeFixture(t, []byte(okAnswer(`{"orders":[{"number":"`+testNumber+`","action":"recipe.install","args":["caddy"],"state":"done","started":"2030-01-11T00:00:00Z",`+
+		`"reason":"/srv/secret-path","ports":["80/tcp","\u001b[31m"],"restart_needed":true}]}`)), keys.Current)
+	got, err := Orders(context.Background(), p, keys)
+	if err != nil || len(got.Orders) != 1 {
+		t.Fatalf("%+v, %v", got, err)
+	}
+	if o := got.Orders[0]; o.Reason != "" || len(o.Ports) != 1 || o.Ports[0] != "80/tcp" || !o.RestartNeeded {
+		t.Errorf("%+v", o)
+	}
+}

@@ -1,20 +1,20 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Propose to install a recipe                                                                                           
+  Install or set up a recipe                                                                                            
                                                                                                                         
-Proposes to install a software recipe with its default settings.                                                        
+Proposes to install a software recipe, or to set up the one that is installed on the host.                              
                                                                                                                         
                     ╔══════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Recipe            ║ borg                                                                                           ▾ ║
                     ╚══════════════════════════════════════════════════════════════════════════════════════════════════╝
-                    Only recipes that can be installed without settings are offered.                                    
+                    Only recipes that can be installed or set up from here are offered.                                 
+                    ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Action            │ install                                                                                        ▾ │
+                    ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
                     ╭──────────────────────────────────────────────────────────────────────────────────────────────────╮
   Reason (optional) │ empty                                                                                            │
                     ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

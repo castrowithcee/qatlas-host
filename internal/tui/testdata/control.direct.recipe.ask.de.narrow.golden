@@ -1,0 +1,44 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+────────────────────────────────────────────────────────
+  web.example.org                                       
+                                                        
+╭─ Zustand ────────────────────────────────────────────╮
+│ Zustand            erreichbar                        │
+│ Zuletzt abgefragt  2026-10-28 09:30:00               │
+╰──────────────────────────────────────────────────────╯
+╭─ Messwerte ──────────────────────────────────────────╮
+│ Version                  v1.4.0                      │
+│ CPU                      12 %                        │
+│ Kerne                    4                           │
+│ ╔═ Einstellungen eines Rezepts ════════════════════╗ │
+│ ║ ⚠ Das Rezept caddy auf web.example.org jetzt     ║ │
+│ ║   einstellen?                                    ║ │
+│ ║                                                  ║ │
+│ ║ Es läuft direkt auf web.example.org, ohne        ║ │
+│ ║ Genehmigung dort. Es wird genau einmal gesendet. ║ │
+│ ║ acme-email: leer                                 ║ │
+│ ║ Diese Werte ersetzen jede Einstellung auf dem    ║ │
+╰─║ Host, was auch immer dort gerade gilt.           ║─╯
+╭─║ Geheimnisse bleiben, wie sie sind.               ║─╮
+│ ║ Es braucht 80/tcp, 443/tcp offen auf dem Host.   ║ │
+╰─║ Kein Port wird geöffnet.                         ║─╯
+╭─║ $ sudo qhost control propose recipe caddy        ║─╮
+│ ║   acme-email= --configure --host=web.example.org ║ │
+│ ║   --confirm --output json                        ║ │
+╰─║                                                  ║─╯
+╭─║ [ ja, mit sudo ]  [ enter abbrechen ]            ║─╮
+│ ║ y ja, mit sudo  n/esc/enter abbrechen            ║ │
+│ ╚══════════════════════════════════════════════════╝ │
+│   letzter Lauf: failed 10-28 03:05                   │
+│ web  läuft                                           │
+│   1.2.3, Update auf 1.3.0; letzter Lauf: ok 10-28    │
+│   03:05                                              │
+│ blog  rootless:alice  pausiert                       │
+│ mail  rootless:alice  gesperrt                       │
+│   4.1                                                │
+╰──────────────────────────────────────────────────────╯
+╭─ Kopplung ───────────────────────────────────────────╮
+│ Adresse                                 web.example… │
+│ Port                                    22           │
+[ ? Hilfe ] [ k Aktionen ]                        40/104

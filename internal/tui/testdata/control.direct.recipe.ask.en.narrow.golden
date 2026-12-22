@@ -1,0 +1,44 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  ‹+5 Software Network Deployment[Control]Platform      
+────────────────────────────────────────────────────────
+  web.example.org                                       
+                                                        
+╭─ State ──────────────────────────────────────────────╮
+│ State         reachable                              │
+│ Last checked  2026-10-28 09:30:00                    │
+╰──────────────────────────────────────────────────────╯
+╭─ Readings ───────────────────────────────────────────╮
+│ Version               v1.4.0                         │
+│ CPU                   12 %                           │
+│ Cores                 4                              │
+│ ╔═ Settings of a recipe ═══════════════════════════╗ │
+│ ║ ⚠ Set up the recipe caddy on web.example.org     ║ │
+│ ║   now?                                           ║ │
+│ ║                                                  ║ │
+│ ║ It runs directly on web.example.org, without an  ║ │
+│ ║ approval there. It is sent once.                 ║ │
+│ ║ acme-email: empty                                ║ │
+│ ║ These values replace every setting on the host,  ║ │
+╰─║ whatever is set there now. Secrets stay as they  ║─╯
+╭─║ are.                                             ║─╮
+│ ║ It needs 80/tcp, 443/tcp open on the host. No    ║ │
+╰─║ port is opened.                                  ║─╯
+╭─║ $ sudo qhost control propose recipe caddy        ║─╮
+│ ║   acme-email= --configure --host=web.example.org ║ │
+│ ║   --confirm --output json                        ║ │
+╰─║                                                  ║─╯
+╭─║ [ yes, with sudo ]  [ enter cancel ]             ║─╮
+│ ║ y yes, with sudo  n/esc/enter cancel             ║ │
+│ ╚══════════════════════════════════════════════════╝ │
+│   last run: failed 10-28 03:05                       │
+│ web  running                                         │
+│   1.2.3, update to 1.3.0; last run: ok 10-28 03:05   │
+│ blog  rootless:alice  paused                         │
+│ mail  rootless:alice  blocked                        │
+│   4.1                                                │
+╰──────────────────────────────────────────────────────╯
+╭─ Pairing ────────────────────────────────────────────╮
+│ Address                         web.example.org      │
+│ Port                            22                   │
+│ Over qrelay                     -                    │
+[ ? help ] [ k actions ]                           40/99

@@ -112,6 +112,14 @@ func (w *netWorld) ends(name string, want State, action string, args ...string) 
 	if got := w.outcome(number); !reflect.DeepEqual(got, want) {
 		w.t.Errorf("%s: %+v, want %+v", name, got, want)
 	}
+	list, err := w.local.Records.List("desk")
+	if err != nil || len(list) == 0 {
+		w.t.Fatalf("%s: list %+v, %v", name, list, err)
+	}
+	listed := State{Number: list[0].Number, State: list[0].State, Reason: list[0].Reason, Ports: list[0].Ports, RestartNeeded: list[0].RestartNeeded}
+	if !reflect.DeepEqual(listed, want) {
+		w.t.Errorf("%s: listed %+v, want %+v", name, listed, want)
+	}
 	w.pass(minGap)
 }
 

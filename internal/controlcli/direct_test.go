@@ -135,3 +135,21 @@ func TestASettingThatCannotBeSentIsRefusedBeforeAnything(t *testing.T) {
 		}
 	}
 }
+
+func TestAValueThatLooksLikeAnOptionOrHoldsASpaceStaysOneValue(t *testing.T) {
+	quicken(t)
+	mail := "-ops" + string('@') + "example.org"
+	for _, c := range []struct {
+		args []string
+		sent string
+	}{
+		{[]string{"recipe", "caddy", "acme-email=" + mail, "--configure"}, `"settings":["acme-email=` + mail + `"]`},
+		{[]string{"recipe", "fail2ban", "ignoreip=192.0.2.10 192.0.2.11"}, `"settings":["ignoreip=192.0.2.10 192.0.2.11"]`},
+	} {
+		b := directFake(control.StationOrderResult{})
+		code, _, stderr := propose(t, b, append(c.args, "--confirm")...)
+		if all := strings.Join(*b.asked, "\n"); code != 0 || !strings.Contains(all, c.sent) {
+			t.Errorf("%q: %d %s %s", c.args, code, stderr, all)
+		}
+	}
+}

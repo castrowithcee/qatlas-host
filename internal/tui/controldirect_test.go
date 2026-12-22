@@ -51,6 +51,24 @@ func demoPermHosts() *fakePermHosts {
 	return f
 }
 
+// demoAllPermHosts permits every group and keeps one order of each kind that ended with more than a state.
+func demoAllPermHosts() *fakePermHosts {
+	f := &fakePermHosts{fakeHosts: demoProposeHosts(), perms: control.StationPermissionsResult{Groups: []control.StationPermission{
+		{Group: "services", Actions: []string{"service.restart"}},
+		{Group: "updates", Actions: []string{"packages.refresh", "packages.upgrade", "packages.upgrade-security"}},
+		{Group: "recipes", Actions: []string{"recipe.install", "recipe.configure"}}}}}
+	for i, o := range []control.StationOrder{
+		{Action: "packages.upgrade", State: control.StationOrderDone, RestartNeeded: true},
+		{Action: "packages.upgrade-security", State: control.StationOrderDone, Reason: control.OrderReasonNothing},
+		{Action: "recipe.install", Args: []string{"caddy", "acme-email="}, State: control.StationOrderDone, Ports: []string{"80/tcp", "443/tcp"}},
+		{Action: "recipe.configure", Args: []string{"caddy", "acme-email="}, State: control.StationOrderFailed, Reason: control.OrderReasonChanged, Ports: []string{"80/tcp", "443/tcp"}},
+	} {
+		o.Number, o.Started = strings.Repeat("b", 31)+string(rune('0'+i)), at(28, 9, 4-i)
+		f.orders = append(f.orders, o)
+	}
+	return f
+}
+
 func directModel(t *testing.T, lang i18n.Lang, h HostsReader, width, rows int) (*Model, *fakeRoot) {
 	t.Helper()
 	m := newTestModel(t, lang, demoBackend(), width, rows)
@@ -119,14 +137,21 @@ func TestControlDirectAnnouncedProposalNeverRuns(t *testing.T) {
 func TestGoldenControlDirect(t *testing.T) {
 	for name, lang := range goldenLangs {
 		for size, width := range goldenSizes {
-			for prefix, ask := range map[string]bool{"control.host.permissions": false, "control.direct.ask": true} {
+			for prefix, c := range map[string]struct {
+				hosts func() *fakePermHosts
+				keys  []string
+			}{
+				"control.host.permissions":  {demoPermHosts, keys("end")},
+				"control.direct.ask":        {demoPermHosts, seq(keys("S"), typed("demo-app.service"), keys("f2"))},
+				"control.host.permits.all":  {demoAllPermHosts, keys("end")},
+				"control.direct.updates":    {demoAllPermHosts, keys("I")},
+				"control.direct.recipe":     {demoAllPermHosts, keys("p")},
+				"control.direct.recipe.set": {demoAllPermHosts, seq(chooseRecipe("caddy", true), keys("f2"))},
+				"control.direct.recipe.ask": {demoAllPermHosts, seq(chooseRecipe("caddy", true), keys("f2", "f2"))},
+			} {
 				t.Run(prefix+"."+name+"."+size, func(t *testing.T) {
-					m, _ := directModel(t, lang, demoPermHosts(), width, 44)
-					if ask {
-						askRestart(m)
-					} else {
-						send(m, "end")
-					}
+					m, _ := directModel(t, lang, c.hosts(), width, 44)
+					send(m, c.keys...)
 					screen := m.render()
 					checkScreen(t, screen, width, 44)
 					checkGolden(t, prefix+"."+name+"."+size+".golden", screen+"\n")

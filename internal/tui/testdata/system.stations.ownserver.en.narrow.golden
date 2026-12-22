@@ -12,13 +12,13 @@
   kept nowhere. The Changes tab takes the invitation back. The station can also 
   keep the keys of the backups of this host, each encrypted so that only the    
   station reads it. A station that pairs without this stays without them.       
-  services: Restart services of this host, except those the access to it or its 
-  protection depends on, such as SSH, a VPN or the firewall.                    
+  recipes: Install and set up software from a fixed list, as root. Never with a 
+  secret, and no port is opened.                                                
+  services: Restart services, except those for access and protection, such as   
+  SSH.                                                                          
+  updates: Install updates as root. Never a restart of the host. Automatic      
+  updates stay a proposal.                                                      
   $ sudo qhost control invite --confirm --output json --expires=1h --id=camp    
-    --role=propose --own-server=services --keep-backup-keys=true                
-                                                                                
-                                                                                
-                                                                                
-                                                                                
+    --role=propose --own-server=recipes,services,updates --keep-backup-keys=true
                                                                                 
 [ y yes, with sudo ] [ n/esc/enter cancel ] [ k actions ]                       

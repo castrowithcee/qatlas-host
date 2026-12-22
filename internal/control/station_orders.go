@@ -105,6 +105,10 @@ type StationOrder struct {
 	Args    []string  `json:"args"`
 	State   string    `json:"state"`
 	Started time.Time `json:"started"`
+	// Reason, Ports and RestartNeeded are those of StationOrderResult.
+	Reason        string   `json:"reason,omitempty"`
+	Ports         []string `json:"ports,omitempty"`
+	RestartNeeded bool     `json:"restart_needed,omitempty"`
 }
 
 // StationMaxOrders bounds the orders of one list.

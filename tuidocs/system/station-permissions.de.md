@@ -7,6 +7,9 @@ keywords: [Permissions, Berechtigung, Leitstelle, Eigener Server, erlauben, Frei
 Berechtigungen zeigt, was eine Leitstelle auf diesem Host ohne Freigabe ausführen darf. Öffne die Ansicht mit {enter} auf einer Station unter Host > Leitstellen. Alles, was nicht an ist, bleibt ein Vorschlag, den ein Admin hier freigibt.
 
 - Die Liste zeigt jede Gruppe mit Stand und letztem Tag. Der Satz darunter sagt, was die markierte Gruppe erlaubt.
+- services startet Dienste neu, außer denen, von denen der Zugang zu diesem Host oder sein Schutz abhängt, etwa SSH, ein VPN oder die Firewall.
+- updates spielt Updates ein und frischt die Paketliste auf. Der Host wird dabei nie neu gestartet, und automatische Updates ein- oder auszuschalten bleibt ein Vorschlag.
+- recipes installiert Software aus einer festen Liste von qhost und stellt sie ein, etwa tmux, restic oder die Reverse Proxys Traefik und Caddy. Es nimmt nie ein Geheimnis an, öffnet nie einen Port und überschreibt nie eine Datei, die von Hand geändert wurde. Updates und Rezepte installieren Software, die mit root-Rechten läuft.
 - {enter} schaltet eine Gruppe ein. Gefragt werden der Fingerabdruck des Station-Schlüssels und, wenn du willst, ein letzter Tag. {delete} schaltet eine Gruppe aus. Beides fragt nach, bevor sudo den genauen Befehl ausführt.
 - Zugang steht in der Liste, lässt sich aber nicht einschalten: Admins, Benutzer, SSH-Schlüssel und -Einstellungen, Firewall, VPN, Secrets und Leitstellen brauchen immer eine Freigabe.
 - Eine Station mit der Rolle lesen schaut nur zu, deshalb lässt sich nichts einschalten.

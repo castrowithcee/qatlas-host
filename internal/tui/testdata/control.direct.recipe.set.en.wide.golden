@@ -1,0 +1,44 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   Overview   Host   Security   Backups   Monitoring   Software   Network   Deployment  [Control]  Platform             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Settings of a recipe                                                                                                  
+                                                                                                                        
+This station does not know what is set for caddy on the host now. The fields show the defaults, and what you save       
+replaces every setting there. It runs directly, because the host permits it.                                            
+                                                                                                                        
+                           ╔═══════════════════════════════════════════════════════════════════════════════════════════╗
+> E-mail for Let's Encrypt ║ _                                                                                         ║
+                           ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+                           Let's Encrypt writes to this address when a certificate is about to expire and was not       
+                           renewed. It is not a secret and stands in the Caddyfile of the stack. Leave it empty to      
+                           register without an address.                                                                 
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+[ F2 save ] [ esc discard ] [ ? help ] [ k actions ]                            tab next field  shift+tab previous field

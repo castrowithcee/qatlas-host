@@ -5,9 +5,7 @@
   STATION  ROLE     KEY FINGERPRINT                                     KEYS KEPT  LAST ACCESS                          
   ────────────────────────────────────────────────────────────────────────────────────────────────────                  
 > office   read     SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  no         2026-10-28 09:30:00                  
-  lab      propose  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  no         never                                
-                                                                                                                        
-                            ╔═ Change the host ════════════════════════════════════════════╗                            
+  lab      propose  SHA256:Z╔═ Change the host ════════════════════════════════════════════╗                            
                             ║ ⚠ Invite a control station (id: camp, role: propose, valid   ║                            
                             ║   for 1h)?                                                   ║                            
                             ║                                                              ║                            
@@ -22,18 +20,20 @@
                             ║ keys of the backups of this host, each encrypted so that     ║                            
                             ║ only the station reads it. A station that pairs without this ║                            
                             ║ stays without them.                                          ║                            
-                            ║ services: Restart services of this host, except those the    ║                            
-                            ║ access to it or its protection depends on, such as SSH, a    ║                            
-                            ║ VPN or the firewall.                                         ║                            
+                            ║ recipes: Install and set up software from a fixed list, as   ║                            
+                            ║ root. Never with a secret, and no port is opened.            ║                            
+                            ║ services: Restart services, except those for access and      ║                            
+                            ║ protection, such as SSH.                                     ║                            
+                            ║ updates: Install updates as root. Never a restart of the     ║                            
+                            ║ host. Automatic updates stay a proposal.                     ║                            
                             ║ $ sudo qhost control invite --confirm --output json          ║                            
                             ║   --expires=1h --id=camp --role=propose                      ║                            
-                            ║   --own-server=services --keep-backup-keys=true              ║                            
+                            ║   --own-server=recipes,services,updates                      ║                            
+                            ║   --keep-backup-keys=true                                    ║                            
                             ║                                                              ║                            
                             ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
                             ║ y yes, with sudo  n/esc/enter cancel                         ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -16,8 +16,12 @@ func ElsewhereFields(name string) []recipe.Setting {
 	return slices.DeleteFunc(slices.Clone(rec.Settings), recipe.Setting.Secret)
 }
 
-// CheckElsewhere is CheckElsewhereSettings for the install of the recipe name with its default settings.
-func CheckElsewhere(name string) error { return CheckElsewhereSettings(name, nil, false) }
+// Elsewhere reports whether the recipe name can be installed on another host and whether one that is installed there can
+// be set up, with values CheckElsewhereSettings accepts. Both are false for a recipe this program does not know.
+func Elsewhere(name string) (install, configure bool) {
+	rec, ok := Default().Get(name)
+	return ok && len(rec.MadeSecrets()) == 0 && rec.RequireSecrets(nil) == nil, len(ElsewhereFields(name)) > 0
+}
 
 // CheckElsewhereSettings refuses to send the install of the recipe name, or with configure its settings, to another host
 // when this program knows that what is given cannot work there. Settings have the form key=value and hold no secret and

@@ -38,7 +38,7 @@ type fakeStation struct {
 	closed   bool
 	commands [][]string
 	proposed []control.ControlProposeArgs
-	// permits says the hosts permit the restart of services without an approval.
+	// permits says the hosts permit the restart of services and updates without an approval.
 	permits bool
 }
 
@@ -95,7 +95,8 @@ func (s *fakeStation) ControlPermissions(context.Context, string) (control.Stati
 	if !s.permits {
 		return control.StationPermissionsResult{}, nil
 	}
-	return control.StationPermissionsResult{Groups: []control.StationPermission{{Group: "services", Actions: []string{"service.restart"}}}}, nil
+	return control.StationPermissionsResult{Groups: []control.StationPermission{{Group: "services", Actions: []string{"service.restart"}},
+		{Group: "updates", Actions: []string{"packages.upgrade", "packages.upgrade-security"}}}}, nil
 }
 
 func (s *fakeStation) ControlStationKey(context.Context, string) (control.ControlStationKeyResult, error) {
