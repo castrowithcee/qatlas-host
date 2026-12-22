@@ -50,8 +50,8 @@ var vpnTexts = map[kittui.TextID][2]string{
 			"host does not touch them. Nothing has changed on this host yet.\n" +
 			"Setting it up makes this host the hub. Behind the confirmation, qhost installs WireGuard (wireguard-tools) if it is missing, " +
 			"makes the private key of the hub on this host and keeps it only in /etc/wireguard/qhost0.conf (readable by root only, never shown), " +
-			"turns on forwarding of IPv4, adds one ufw rule that forwards traffic only inside the VPN network, opens the UDP port in ufw, and " +
-			"starts the interface qhost0 now and at every boot. It needs ufw as the firewall, and the DNS name must already point to this host: " +
+			"turns on forwarding of IPv4, adds a firewall rule that forwards traffic only inside the VPN network, opens the UDP port in the firewall, and " +
+			"starts the interface qhost0 now and at every boot. It needs ufw or firewalld as the firewall, and the DNS name must already point to this host: " +
 			"qhost sets no DNS record. The confirmation shows every command, and the setup can be undone.\n" +
 			"If another host is the hub already and is moving here, import its moving package instead: the key and the members come with it, so no host and no device changes.",
 		"Ein VPN verbindet deine eigenen Hosts und Geräte über ein privates Netz, das nur du betreibst, ohne Dritte. Ein Host ist die Zentrale: " +
@@ -59,8 +59,8 @@ var vpnTexts = map[kittui.TextID][2]string{
 			"der Zentrale auf einen anderen Host berührt sie also nicht. Auf diesem Host hat sich noch nichts geändert.\n" +
 			"Das Einrichten macht diesen Host zur Zentrale. Hinter der Bestätigung installiert qhost WireGuard (wireguard-tools), falls es fehlt, " +
 			"erzeugt den privaten Schlüssel der Zentrale auf diesem Host und legt ihn nur in /etc/wireguard/qhost0.conf ab (nur für root lesbar, " +
-			"nie angezeigt), schaltet die Weiterleitung von IPv4 ein, fügt eine ufw-Regel hinzu, die Verkehr nur innerhalb des VPN-Netzes weiterleitet, " +
-			"öffnet den UDP-Port in ufw und startet die Schnittstelle qhost0 jetzt und bei jedem Start. Es braucht ufw als Firewall, und der DNS-Name " +
+			"nie angezeigt), schaltet die Weiterleitung von IPv4 ein, fügt eine Firewall-Regel hinzu, die Verkehr nur innerhalb des VPN-Netzes weiterleitet, " +
+			"öffnet den UDP-Port in der Firewall und startet die Schnittstelle qhost0 jetzt und bei jedem Start. Es braucht ufw oder firewalld als Firewall, und der DNS-Name " +
 			"muss schon auf diesen Host zeigen: qhost setzt keinen DNS-Eintrag. Die Bestätigung zeigt jeden Befehl, und das Einrichten lässt sich zurücknehmen.\n" +
 			"Zieht eine andere Zentrale hierher um, spiele stattdessen ihr Umzugspaket ein: Schlüssel und Teilnehmer kommen mit, es ändert sich also kein Host und kein Gerät.",
 	},
@@ -112,25 +112,25 @@ var vpnTexts = map[kittui.TextID][2]string{
 	},
 	textAskVPNSetup: {
 		"Make this host the hub of your own WireGuard network at %s: network %s, port %s (UDP). It makes the key of the hub, " +
-			"turns on forwarding, adds one ufw rule inside the network, opens the port in ufw and starts the interface qhost0.",
+			"turns on forwarding, adds a firewall rule inside the network, opens the port and starts the interface qhost0.",
 		"Diesen Host zur Zentrale deines eigenen WireGuard-Netzes unter %s machen: Netz %s, Port %s (UDP). Er erzeugt den Schlüssel der Zentrale, " +
-			"schaltet die Weiterleitung ein, fügt eine ufw-Regel im Netz hinzu, öffnet den Port in ufw und startet die Schnittstelle qhost0.",
+			"schaltet die Weiterleitung ein, fügt eine Firewall-Regel im Netz hinzu, öffnet den Port und startet die Schnittstelle qhost0.",
 	},
 	textAskVPNSetupWG: {
 		"WireGuard is not installed. Install it (the package wireguard-tools), then make this host the hub of your own WireGuard network at %s: " +
-			"network %s, port %s (UDP). It makes the key of the hub, turns on forwarding, adds one ufw rule inside the network, opens the port in ufw " +
+			"network %s, port %s (UDP). It makes the key of the hub, turns on forwarding, adds a firewall rule inside the network, opens the port " +
 			"and starts the interface qhost0.",
 		"WireGuard ist nicht installiert. Es wird installiert (das Paket wireguard-tools), dann wird dieser Host zur Zentrale deines eigenen " +
 			"WireGuard-Netzes unter %s: Netz %s, Port %s (UDP). Er erzeugt den Schlüssel der Zentrale, schaltet die Weiterleitung ein, fügt eine " +
-			"ufw-Regel im Netz hinzu, öffnet den Port in ufw und startet die Schnittstelle qhost0.",
+			"Firewall-Regel im Netz hinzu, öffnet den Port und startet die Schnittstelle qhost0.",
 	},
 	textLeadVPNInstall: {
 		"One confirmation covers both steps. They run in this order, the install first:",
 		"Eine Bestätigung deckt beide Schritte ab. Sie laufen in dieser Reihenfolge, zuerst die Installation:",
 	},
 	textAskVPNRemove: {
-		"Remove the WireGuard hub %s from this host: stop the interface, delete the ufw rule, close the port and delete the configuration with the private key.",
-		"Die WireGuard-Zentrale %s von diesem Host entfernen: die Schnittstelle stoppen, die ufw-Regel löschen, den Port schließen und die Konfiguration mit dem privaten Schlüssel löschen.",
+		"Remove the WireGuard hub %s from this host: stop the interface, delete the firewall rule, close the port and delete the configuration with the private key.",
+		"Die WireGuard-Zentrale %s von diesem Host entfernen: die Schnittstelle stoppen, die Firewall-Regel löschen, den Port schließen und die Konfiguration mit dem privaten Schlüssel löschen.",
 	},
 	textWhatVPNRemove: {
 		"Runs with sudo and cannot be undone. Members can no longer connect. The private key is deleted and not kept: a new hub makes a new key that every member has to learn. Forwarding stays on and WireGuard stays installed. If you are moving the hub, remove it only once the DNS name points to the new host, or hosts and devices lose their hub.",

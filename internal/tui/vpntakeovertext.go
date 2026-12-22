@@ -75,10 +75,10 @@ var vpnTakeOverTexts = map[kittui.TextID][2]string{
 	textAskVPNTakeOverHub: {
 		"Take over the WireGuard %s as the hub of your own network at %s: it keeps its key, its address %s, its port %s (UDP) and its %s peers, which become members. " +
 			"The configuration moves to qhost0, the old service stops and wg-quick@qhost0 starts, so the VPN is down for a moment. qhost turns on forwarding, " +
-			"adds one ufw rule inside the network and opens the port in ufw where no rule opens it yet.",
+			"adds a firewall rule inside the network and opens the port where no rule opens it yet.",
 		"Das WireGuard %s als Zentrale deines eigenen Netzes unter %s übernehmen: Es behält seinen Schlüssel, seine Adresse %s, seinen Port %s (UDP) und seine %s Gegenstellen, die Teilnehmer werden. " +
 			"Die Konfiguration zieht nach qhost0 um, der alte Dienst stoppt und wg-quick@qhost0 startet, das VPN ist also kurz unterbrochen. qhost schaltet die Weiterleitung ein, " +
-			"fügt eine ufw-Regel im Netz hinzu und öffnet den Port in ufw, wo ihn noch keine Regel öffnet.",
+			"fügt eine Firewall-Regel im Netz hinzu und öffnet den Port, wo ihn noch keine Regel öffnet.",
 	},
 	textAskVPNTakeOverMember: {
 		"Take over the WireGuard %s as a member of the hub %s: it keeps its key, its address %s and the hub as its peer. The configuration moves to qhost0, " +

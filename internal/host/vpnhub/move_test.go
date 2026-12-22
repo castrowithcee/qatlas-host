@@ -83,7 +83,7 @@ func checkMoveState(t *testing.T, got Move, st State) {
 func checkMoveConfig(t *testing.T, got Move, st State) {
 	t.Helper()
 	private := got.PrivateKey
-	conf, err := got.Config()
+	conf, err := got.Config(true)
 	if err != nil {
 		t.Fatal(err)
 	}

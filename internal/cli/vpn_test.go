@@ -56,10 +56,10 @@ func TestVPNHubSetupInstallsTheRecipeFirstAndShowsBothPlans(t *testing.T) {
 
 func TestVPNHubSetupOnAHostWithoutUFWInstallsNothing(t *testing.T) {
 	f := useVPNFixture(t, false, "")
-	vpnEnv.hubFirewall = func(context.Context) error { return hostchange.Refusef("the hub needs ufw") }
+	vpnEnv.hubFirewall = func(context.Context) error { return hostchange.Refusef("the hub needs firewalld") }
 	for _, confirm := range [][]string{nil, {"--confirm"}} {
 		code, _, errOut := run(t, append([]string{"vpn", "hub", "setup", "vpn.example.org"}, confirm...)...)
-		if code == 0 || !strings.Contains(errOut, "the hub needs ufw") || strings.Contains(errOut, "recipe.install") || len(f.w.calls) != 0 {
+		if code == 0 || !strings.Contains(errOut, "the hub needs firewalld") || strings.Contains(errOut, "recipe.install") || len(f.w.calls) != 0 {
 			t.Errorf("%v: code %d, stderr %q, ran %v", confirm, code, errOut, f.w.calls)
 		}
 	}
