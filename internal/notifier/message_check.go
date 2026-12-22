@@ -12,6 +12,8 @@ func laterMessage(ev Event) (string, []string) {
 		return rebootMessage(ev)
 	case EventChangeTakenBack:
 		return takenBackMessage(ev)
+	case EventStationAction:
+		return stationActionMessage(ev)
 	case EventOOMKilled, EventServiceFailed, EventServiceRecovered:
 		return hostAlertMessage(ev)
 	case EventResourceWarning, EventResourceCritical, EventResourceResolved:
@@ -31,9 +33,12 @@ func laterMessage(ev Event) (string, []string) {
 	case EventBackupFailed, EventBackupDone, EventBackupCheckFailed:
 		return backupMessage(ev)
 	case EventCheckFailed:
-	default:
-		return readinessMessage(ev)
+		return checkFailedMessage(ev)
 	}
+	return readinessMessage(ev)
+}
+
+func checkFailedMessage(ev Event) (string, []string) {
 	text := "The registry check of stack " + ev.Stack + " failed in the maintenance window, also after the repeats within it, so its versions were not checked and it was not updated in this window."
 	if ev.SkippedInRow >= 2 {
 		text += " It is the " + strconv.Itoa(ev.SkippedInRow) + ". window in a row that skipped the stack."

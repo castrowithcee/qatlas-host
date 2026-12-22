@@ -742,7 +742,7 @@ func (b *engineBackend) ProposalList(ctx context.Context) (control.ProposalListR
 	if err != nil {
 		return control.ProposalListResult{}, err
 	}
-	var res control.ProposalListResult
+	res := control.ProposalListResult{NotChecked: g.notChecked}
 	for _, r := range g.ok {
 		for _, p := range r.value.Proposals {
 			p.Engine = r.target.id()

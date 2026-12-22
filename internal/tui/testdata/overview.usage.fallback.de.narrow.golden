@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
  [Übersicht]Host Sicherheit Backups Überwachung +4›     
+  (Übersicht)  Vorschläge                               
 ────────────────────────────────────────────────────────
   Überwachung ──────────────────────────────────────────
   CPU              42 %                                 
@@ -8,7 +9,6 @@
   Swap             1.0 GiB / 2.0 GiB  50 %              
   /srv/example     95.0 GiB / 100.0 GiB  95 %           
   Alle 30 s gelesen: Der Host-Dienst hat keinen Live-Str
-                                                        
                                                         
 [ enter öffnen ] [ esc Zurück ] [ m Menü ]              
 [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]

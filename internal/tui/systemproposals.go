@@ -97,7 +97,7 @@ func newHostProposalList(keys *kittui.Keymap, text kittui.Translator, tones map[
 	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
 		{Title: textColProposal}, {Title: textColKindHost, Tone: tone}, {Title: textColSubmitter}, {Title: textColReason, Flex: true}, {Title: textColSubmitted},
 		{Title: textColExpires, Optional: true}, {Title: textColState, Tone: tone}},
-		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textHostPropEmpty}, keys, text)
+		Keys: stackListKeys(), Search: kittui.SearchByKey, Ticks: true, Empty: textHostPropEmpty}, keys, text)
 	if err != nil {
 		return nil, err
 	}
@@ -134,6 +134,7 @@ func (m *Model) applyHostProposals(msg hostProposalsMsg) {
 		m.fillHostProposals()
 	}
 	m.prop.hostDone = true
+	m.fillInbox()
 	m.noteProposals()
 }
 
@@ -167,6 +168,7 @@ func (m *Model) fillHostProposals() {
 	if err := p.list.SetItems(items); err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 	}
+	m.applyTicks(tickPageHost)
 }
 
 // hostProposalError is the sentence of a failed call to the host service.
@@ -205,6 +207,7 @@ func (m *Model) hostProposalsView(width, height int) string {
 	if len(head) > 0 {
 		head = append(head, "")
 	}
+	head = append(head, m.tickedHead(width)...)
 	head = head[:min(len(head), max(height-minListRows, 0))]
 	view := m.listView(p.list, width, max(height-len(head), 1), len(head))
 	return strings.Join(append(head, view), "\n")
@@ -221,19 +224,26 @@ func (m *Model) hostProposalFooter(own, common, nav []kittui.Hint) []kittui.Hint
 	}
 	own = append(own, kittui.Hint{Action: actEnter, Label: textKeyDetails},
 		kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
-	if info, ok := m.selectedHostProposal(); ok && info.State == control.ProposalOpen {
-		switch {
-		case info.Kind != control.ProposalKindCommand:
-			own = append(own, kittui.Hint{Action: actApprove, Label: textKeyApprove, Priority: 3})
-		case m.free.enabled:
-			own = append(own, kittui.Hint{Action: actApprove, Label: textFreeKeyRun, Priority: 3})
-		}
-		own = append(own, kittui.Hint{Action: actReject, Label: textKeyReject, Priority: 3})
+	own = append(own, m.tickHint())
+	for _, h := range m.hostListDecisions() {
+		h.Priority = 3
+		own = append(own, h)
 	}
 	if p.list.Query() != "" {
 		own = append(own, kittui.Hint{Action: actBack, Label: textFilterClear})
 	}
 	return append(append(own, common...), nav...)
+}
+
+// hostListDecisions are the keys that decide in the list: the ticked proposals, or else the one under the cursor.
+func (m *Model) hostListDecisions() []kittui.Hint {
+	if m.tickedCount() > 0 {
+		return m.batchHints()
+	}
+	if info, ok := m.selectedHostProposal(); ok {
+		return m.hostDecisionHints(info)
+	}
+	return nil
 }
 
 // selectedHostProposal is the proposal under the cursor.
@@ -250,19 +260,14 @@ func (m *Model) selectedHostProposal() (control.ProposalInfo, bool) {
 // askHostProposal reads the proposal under the cursor again for a view or, with approve, for its approval.
 func (m *Model) askHostProposal(approve bool) tea.Cmd {
 	info, ok := m.selectedHostProposal()
-	if !ok {
+	switch {
+	case !ok:
 		m.warn(m.text.Lookup(textChooseOne))
 		return nil
+	case approve:
+		return m.askHostApprove(info)
 	}
-	if approve && info.State != control.ProposalOpen {
-		m.warn(m.text.Lookup(textPropNotOpen))
-		return nil
-	}
-	if approve && info.Kind == control.ProposalKindCommand && !m.free.enabled {
-		m.warn(m.text.Lookup(textFreeSwitchOff))
-		return nil
-	}
-	return m.readHostProposal(info.ID, approve)
+	return m.readHostProposal(info.ID, false)
 }
 
 func (m *Model) readHostProposal(id string, approve bool) tea.Cmd {
@@ -509,6 +514,7 @@ func (m *Model) hostProposalRisk(action string, args []string) string {
 // approveHostProposal goes on to the approval of a proposal: the initial password of a new user is asked first,
 // then the confirmation of the change.
 func (m *Model) approveHostProposal(d hostProposalDetail) tea.Cmd {
+	m.decide(propRef{host: true, id: d.info.ID})
 	if d.isFree {
 		return m.askFreeRun(d)
 	}
@@ -584,18 +590,11 @@ func (m *Model) confirmHostProposal(d hostProposalDetail, password string) strin
 // askHostProposalReject asks to reject the proposal under the cursor; y runs `proposal reject` through sudo.
 func (m *Model) askHostProposalReject() tea.Cmd {
 	info, ok := m.selectedHostProposal()
-	switch {
-	case !ok:
+	if !ok {
 		m.warn(m.text.Lookup(textChooseOne))
 		return nil
-	case info.State != control.ProposalOpen:
-		m.warn(m.text.Lookup(textPropNotOpen))
-		return nil
 	}
-	t, id := m.text, info.ID
-	m.askChange(t.Lookup(textAskProposalReject, kittui.Escape(proposalShort(id))), t.Lookup(textWhatHostPropReject), false, false, nil,
-		[]string{"qhost proposal reject " + id}, func() tea.Cmd { return m.runHostProposalReject(id) }, nil)
-	return nil
+	return m.askHostReject(info)
 }
 
 func (m *Model) runHostProposalReject(id string) tea.Cmd {
@@ -605,7 +604,7 @@ func (m *Model) runHostProposalReject(id string) tea.Cmd {
 		} else {
 			m.result = m.text.Lookup(textHostPropRejected, kittui.Escape(proposalShort(id)))
 		}
-		m.sys.prop.stale = true
-		return m.showSystemPage()
+		m.decided()
+		return m.rereadHostProposals()
 	})
 }

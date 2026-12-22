@@ -91,10 +91,11 @@ func planStationInvite(args []string, _ []byte) (Plan, error) {
 		Sentence: fmt.Sprintf("Invite the control station %s: one line with a single-use SSH key is added to the key file %s. "+
 			"The key works until %s UTC at the latest, can only register the permanent key of the station (%s role, "+
 			"no shell, no other command) and is not a control station for the host service, so it answers no question. %s"+
-			"Other lines of the file stay as they are. The private part of the key is in the token you are shown once; "+
+			"Other lines of the file stay as they are. The station starts without a permission to run actions without an approval; "+
+			"what an earlier station of this id held is removed. The private part of the key is in the token you are shown once; "+
 			"the journal keeps the previous file, so that undo takes the invitation back while the file is unchanged since.",
 			id, path, expiry.Format("2006-01-02 15:04:05"), role, keepKeysSentence(keep)),
-		Commands: []Command{{Argv: inviteArgv(role, keep, args[0], args[1], args[2]), Builtin: true}},
+		Commands: []Command{{Argv: inviteArgv(role, keep, args[0], args[1], args[2]), Builtin: true}, clearPermissions(id)},
 		Capture: func(context.Context) (json.RawMessage, error) {
 			st, err := captureFile(path)
 			if err != nil {
@@ -105,6 +106,10 @@ func planStationInvite(args []string, _ []byte) (Plan, error) {
 				return nil, err
 			}
 			if err := checkInvitable(st, other, id, args[2], expiry); err != nil {
+				return nil, err
+			}
+			// What a file that cannot be read says about the id would count again once somebody repairs the file.
+			if _, err := readPermissions(); err != nil {
 				return nil, err
 			}
 			state, want = st, sha256Hex(appendLine(st.Content, InviteLine(id, args[1], args[2], role, keep)))

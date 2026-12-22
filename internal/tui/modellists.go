@@ -20,6 +20,9 @@ func (m *Model) newLists(text kittui.Translator) (err error) {
 	if m.propList, err = m.newProposalList(text); err != nil {
 		return err
 	}
+	if m.inbox.list, err = m.newInboxList(text); err != nil {
+		return err
+	}
 	m.ctl.list, err = newHostList(m.keys.Page(string(areaControl)+"/"+string(areaControl)), text)
 	return err
 }
@@ -38,6 +41,7 @@ func (m *Model) refillLists() {
 	if m.chg.read.loaded {
 		m.fillChangesPage()
 	}
+	m.fillInbox()
 	m.refillHosts()
 }
 
@@ -65,6 +69,9 @@ func (m *Model) listTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	case m.area == areaProposals && !m.pv.open:
 		open, handled := m.propList.Update(msg)
 		return m.openProposal(open), handled
+	case m.area == areaInbox && !m.pv.open:
+		open, handled := m.inbox.list.Update(msg)
+		return m.openInboxRow(open), handled
 	case m.area == areaControl && !m.ctl.open:
 		open, handled := m.ctl.list.Update(msg)
 		return m.openHost(open), handled
@@ -74,6 +81,6 @@ func (m *Model) listTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 
 // scrolls reports whether the screen shows a text that scrolls, which gets a position counter.
 func (m *Model) scrolls() bool {
-	return m.area == areaDetail || m.area == areaContainers && m.ctv.open || m.area == areaProposals && m.pv.open ||
+	return m.area == areaDetail || m.area == areaContainers && m.ctv.open || (m.area == areaProposals || m.area == areaInbox) && m.pv.open ||
 		m.area == areaControl && m.ctl.open || m.modal != nil && m.modal.sheet()
 }

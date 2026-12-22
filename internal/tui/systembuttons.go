@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"github.com/castrowithcee/qatlas-host/internal/control"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
@@ -86,16 +85,5 @@ func (m *Model) groupButtons() []kittui.Hint {
 }
 
 func (m *Model) hostProposalButtons() []kittui.Hint {
-	info, ok := m.selectedHostProposal()
-	if !ok || info.State != control.ProposalOpen {
-		return nil
-	}
-	var out []kittui.Hint
-	switch {
-	case info.Kind != control.ProposalKindCommand:
-		out = append(out, pageButton(actApprove, textKeyApprove))
-	case m.free.enabled:
-		out = append(out, pageButton(actApprove, textFreeKeyRun))
-	}
-	return append(out, pageButton(actReject, textKeyReject))
+	return m.hostListDecisions()
 }

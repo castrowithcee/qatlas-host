@@ -2,13 +2,13 @@
    ◉ Overview  [◎ Host]  ▣ Security   ◈ Backups   ◷ Monitoring   ▦ Software   ◌ Network   ▤ Deployment   ⚙ Platform     
    Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  PROPOSAL  KIND           FROM  REASON                                     SUBMITTED    EXPIRES      STATE             
-  ────────────────────────────────────────────────────────────────────────────────────────────────────────────          
-  h-0001    host change    ben   Cleo needs to build images for the demo …  10-30 16:00  11-13 16:00  open              
-  h-0002    host change    ada   -                                          10-30 09:00  11-13 09:00  open              
-  h-0003    host change    ada   -                                          10-29 12:00  11-12 12:00  applied           
-  h-0004    host change    ben   -                                          10-28 08:00  11-11 08:00  rejected          
-> h-0005    free commands  ben   -                                          10-30 18:00  11-13 18:00  open              
+      PROPOSAL  KIND           FROM  REASON                                     SUBMITTED    EXPIRES      STATE         
+      ────────────────────────────────────────────────────────────────────────────────────────────────────────────      
+  [ ] h-0001    host change    ben   Cleo needs to build images for the demo …  10-30 16:00  11-13 16:00  open          
+  [ ] h-0002    host change    ada   -                                          10-30 09:00  11-13 09:00  open          
+  [ ] h-0003    host change    ada   -                                          10-29 12:00  11-12 12:00  applied       
+  [ ] h-0004    host change    ben   -                                          10-28 08:00  11-11 08:00  rejected      
+> [ ] h-0005    free commands  ben   -                                          10-30 18:00  11-13 18:00  open          
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ y run ] [ x reject ] [ enter details ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ] [ k actions ]    5/5
+[ y run ] [ x reject ] [ enter details ] [ / search ] [ space tick ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]      
+[ k actions ]                                                                                            ↑/↓ choose  5/5

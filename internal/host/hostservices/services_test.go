@@ -128,6 +128,35 @@ func TestShowRefusesAnInvalidNameBeforeAnyCommand(t *testing.T) {
 	}
 }
 
+func TestUnitPropertiesReadsSeveralUnitsOfAnyTypeUnderEveryName(t *testing.T) {
+	const disk = `dev-disk-by\x2duuid-demo.device`
+	var asked []string
+	r := Reader{Exec: func(_ context.Context, argv []string) ([]byte, []byte, error) {
+		asked = argv
+		return []byte("Id=-.mount\nNames=-.mount\nActiveState=active\n\n" +
+			"Id=demo.service\nNames=demo.service demo-alias.service\nActiveState=failed\n\n" +
+			"Id=" + disk + "\nNames=\"dev-disk-by\\\\x2duuid-demo.device\"\nActiveState=inactive\n"), nil, nil
+	}}
+	got, err := r.UnitProperties(t.Context(), []string{"-.mount", "demo-alias.service", disk, "gone.target"}, "ActiveState")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for unit, state := range map[string]string{"-.mount": "active", "demo.service": "failed", "demo-alias.service": "failed", disk: "inactive", "gone.target": ""} {
+		if got[unit]["ActiveState"] != state {
+			t.Errorf("%s: %q, want %q", unit, got[unit]["ActiveState"], state)
+		}
+	}
+	if !strings.HasSuffix(strings.Join(asked, " "), "--property=Id,Names,ActiveState -- -.mount demo-alias.service "+disk+" gone.target") {
+		t.Errorf("asked %q", asked)
+	}
+	for _, bad := range []string{"", "demo", "--help", "a b.service", "*.service"} {
+		asked = nil
+		if _, err := r.UnitProperties(t.Context(), []string{bad}, "ActiveState"); err == nil || asked != nil {
+			t.Errorf("%q: %v, asked %q", bad, err, asked)
+		}
+	}
+}
+
 func TestLogReturnsLinesWithoutMarkers(t *testing.T) {
 	f := &fake{t: t}
 	lines, err := Reader{Exec: f.exec}.Log(context.Background(), "demo-web.service", 500)

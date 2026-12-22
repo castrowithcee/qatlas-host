@@ -1,5 +1,6 @@
 # Written by qhost. How long CrowdSec remembers its alerts and their decisions, and the address of its local API;
 # local_api_credentials.yaml.local and bouncers/crowdsec-firewall-bouncer.yaml.local name the same address.
+# If you change this file by hand, qhost shows the difference and asks before it replaces or removes it.
 db_config:
   flush:
     max_age: {{seconds .memory}}

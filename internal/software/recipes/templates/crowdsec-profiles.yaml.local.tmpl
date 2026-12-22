@@ -1,5 +1,6 @@
 # Written by qhost. How long CrowdSec blocks an address. CrowdSec reads this profile before those of profiles.yaml,
 # which still decide about everything but single addresses.
+# If you change this file by hand, qhost shows the difference and asks before it replaces or removes it.
 name: qhost_ip_remediation
 filters:
  - Alert.Remediation == true && Alert.GetScope() == "Ip"

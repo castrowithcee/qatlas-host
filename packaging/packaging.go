@@ -44,3 +44,12 @@ var HelperServiceUnit []byte
 //
 //go:embed qhost-heavy-turn@.service
 var HeavyTurnUnit []byte
+
+// StationRunnerSocketUnit is the socket unit of the runner of the orders of control stations, StationRunnerServiceUnit
+// the template unit it starts for each connection. The program writes both, as those of the root helper.
+//
+//go:embed qhost-station-runner.socket
+var StationRunnerSocketUnit []byte
+
+//go:embed qhost-station-runner@.service
+var StationRunnerServiceUnit []byte

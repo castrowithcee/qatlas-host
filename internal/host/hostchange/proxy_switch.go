@@ -10,7 +10,8 @@ import (
 
 // ActionProxySwitch is "proxy.switch <traefik|caddy>": the reverse proxy that qhost leads is replaced by the other
 // recipe. The list of routes and the networks of the app stacks stay as they are; the new proxy gets a file for every
-// route and joins the same networks. Its argument is one of two fixed names, so a proposal may name it.
+// route and joins the same networks. Its argument is one of two fixed names, so a proposal may name it. It also takes OptionReplaceChanged
+// for the files of the old proxy.
 const ActionProxySwitch = "proxy.switch"
 
 // partProxyDown is the part that takes the containers and networks of the old proxy away; it has no undo, because
@@ -70,6 +71,10 @@ func refuseSecondProxyNow(rec recipe.Recipe) error {
 // the removal of the containers in between and the files of the routes written before the new stack is committed,
 // because its containers start only when it is.
 func (a recipeActions) planSwitchProxy(args []string) (Plan, error) {
+	args, replace, err := cutReplaceChanged(args)
+	if err != nil {
+		return Plan{}, err
+	}
 	if len(args) != 1 {
 		return Plan{}, Argf("%s takes the recipe of the new reverse proxy: traefik or caddy", ActionProxySwitch)
 	}
@@ -103,11 +108,13 @@ func (a recipeActions) planSwitchProxy(args []string) (Plan, error) {
 	if err != nil {
 		return Plan{}, Argf("%v", err)
 	}
-	parts, err := a.switchParts(oldRec, old, newRec, target, values)
+	oldFiles, newFiles := a.filesOf(oldRec, replace), a.filesOf(newRec, nil)
+	parts, err := switchParts(oldFiles, old, newFiles, target, values)
 	if err != nil {
 		return Plan{}, err
 	}
-	return composePlan(switchSentence(old, target, values, parts), a.switchGuard(oldRec, newRec, target), parts), nil
+	guard := newFiles.checked(oldFiles.checked(a.switchGuard(oldRec, newRec, target)))
+	return composePlan(switchSentence(old, target, values, parts), guard, parts), nil
 }
 
 // switchGuard refuses at capture what the state of the host does not allow: the new proxy led or foreign already, the
@@ -132,25 +139,25 @@ func (a recipeActions) switchGuard(oldRec, newRec recipe.Recipe, target proxy) f
 
 // switchParts are the parts of the switch in their order: the old proxy stops, its containers go, its files go; the new
 // stack is written, with the routes committed together with it; the state file changes once.
-func (a recipeActions) switchParts(oldRec recipe.Recipe, old proxy, newRec recipe.Recipe, target proxy, values map[string]string) ([]recipePart, error) {
-	removeOld := stackRemoveParts(oldRec)
+func switchParts(oldFiles *recipeFiles, old proxy, newFiles *recipeFiles, target proxy, values map[string]string) ([]recipePart, error) {
+	removeOld := stackRemoveParts(oldFiles.rec, oldFiles)
 	down := proxyDownPart(old, fmt.Sprintf("Take the containers and the network of %s away with 'docker compose down' (no -v: volumes stay), so that its ports and "+
 		"its network range are free for %s.", old.title, target.title))
-	install, err := a.stackInstallParts(newRec, values, false)
+	install, err := stackInstallParts(newFiles.rec, values, false, newFiles)
 	if err != nil {
 		return nil, err
 	}
 	parts := append([]recipePart{removeOld[0], down}, removeOld[1:]...)
 	parts = append(parts, install...)
-	state, err := switchStatePart(old, target, values)
+	state, err := switchStatePart(old, target, values, newFiles)
 	return append(parts, state), err
 }
 
 // switchStatePart is one part for both changes of the state file: it is captured before and sealed after both, so the
 // undo restores the file once.
-func switchStatePart(old, target proxy, values map[string]string) (recipePart, error) {
+func switchStatePart(old, target proxy, values map[string]string, files *recipeFiles) (recipePart, error) {
 	set, err := statePlan(stateSet, target.recipe, "", func(ctx context.Context) recipeStateInput {
-		return recipeStateInput{Origin: recipe.OriginInstalled, Journal: EntryID(ctx), Settings: values}
+		return recipeStateInput{Origin: recipe.OriginInstalled, Journal: EntryID(ctx), Settings: values, Files: files.marks()}
 	})
 	if err != nil {
 		return recipePart{}, err

@@ -15,6 +15,8 @@ const (
 	// HeavyTurn is the template that holds a turn in the line of heavy tasks for a service of the system; its
 	// instance is the kind of the task.
 	HeavyTurn = "qhost-heavy-turn"
+	// StationRunner is the template that runs one order of a control station; its socket has the same name.
+	StationRunner = "qhost-station-runner"
 )
 
 // BackupCheckTurn is the instance of HeavyTurn for the weekly check of the backups: a turn of its own in the line, so

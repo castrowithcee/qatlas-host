@@ -739,6 +739,10 @@ scenario_root_helper() {
 	[ "$(docker exec "$host" systemctl is-enabled qhost-helper.socket)" = enabled ] || fail 'the socket of the root helper is not enabled'
 	[ "$(docker exec "$host" stat -c %U:%G:%a /run/qhost-helper.sock)" = qhost:qhost:600 ] ||
 		fail "the helper socket is $(docker exec "$host" stat -c %U:%G:%a /run/qhost-helper.sock), want qhost:qhost:600"
+	[ "$(docker exec "$host" systemctl is-active qhost-station-runner.socket)" = active ] || fail 'the socket of the station runner is not active after the update'
+	[ "$(docker exec "$host" systemctl is-enabled qhost-station-runner.socket)" = enabled ] || fail 'the socket of the station runner is not enabled'
+	[ "$(docker exec "$host" stat -c %U:%G:%a /run/qhost-station-runner.sock)" = qhost:qhost:600 ] || fail 'the socket of the station runner is not of qhost alone'
+	if docker exec "$host" test -e /etc/qhost/station-permissions.json; then fail 'the update permits a control station something'; fi
 	if helper_raw "$admin" '{"task":"ssh-keys"}' >/dev/null 2>&1; then fail 'a user outside root and qhost reached the root helper'; fi
 
 	step 'the helper refuses an unknown task and input outside the schema of its task'

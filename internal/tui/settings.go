@@ -410,7 +410,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		cmds = append(cmds, m.kindDone(res, done)...)
 	case control.ProposalInfo:
 		done(t.Lookup(textDonePropRejected, kittui.Escape(proposalShort(res.ID))))
-		cmds = append(cmds, m.reloadNow(), m.readProposal())
+		cmds = append(cmds, m.reloadNow(), m.readDecided())
 	case moveResult:
 		more, stop := res.applyMove(m, done)
 		if stop {
