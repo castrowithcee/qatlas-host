@@ -111,7 +111,7 @@ Examples:
 Example:
   sudo qhost control rekey --confirm`,
 
-	"control propose": `propose sends a proposal from this host, as a control station, to a host it is coupled to: updates installs all available updates, recipe installs a software recipe, restart-service restarts one service, and restart-stack, update-stack and deploy-stack act on one stack. Restarting the host itself cannot be proposed.
+	"control propose": `propose sends a proposal from this host, as a control station, to a host it is coupled to: updates installs updates or refreshes the package list, recipe installs or sets up a software recipe, restart-service restarts one service, and restart-stack, update-stack and deploy-stack act on one stack. Restarting the host itself cannot be proposed.
 
 - Nothing changes on that host until an administrator there applies the proposal; restart-service, updates and recipe run directly where that host permits it.
 - If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
@@ -121,10 +121,11 @@ Example:
 Example:
   qhost control propose updates --host 198.51.100.7`,
 
-	"control propose updates": `updates installs all updates that are available on a coupled host when the change runs. It never restarts the host; the output says when a restart is needed. It first says what that host permits this station and whether the updates run directly or become a proposal.
+	"control propose updates": `updates installs all updates that are available on a coupled host when the change runs; --security installs the security updates only and --refresh only loads the package list. It never restarts the host; the output says when a restart is needed. It first says what that host permits this station and whether the updates run directly or become a proposal.
 
 - Direct only where an administrator there permits it (sudo qhost control permission add), with --confirm, with sudo here (not for your own control station) and never with --agent.
 - Where a proposal is announced, nothing runs directly, and nothing changes there until an administrator applies it. --as-proposal always sends one.
+- --security has no proposal: a host takes one only with package names, so without a direct run nothing is sent.
 - A direct order is followed for up to 15 minutes and never sent again by itself; qhost control order asks later.
 - If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
 - --reason says why, in at most 500 characters.
@@ -133,18 +134,19 @@ Example:
 Example:
   qhost control propose updates --host 198.51.100.7 --reason "monthly maintenance"`,
 
-	"control propose recipe": `recipe installs a software recipe on a coupled host with its default settings. A recipe that needs settings or a secret is refused here; a name this host does not know is sent as a proposal, since that host may know it. It first says what that host permits this station and whether the install runs directly or becomes a proposal.
+	"control propose recipe": `recipe installs a software recipe on a coupled host, or with --configure sets up the installed one, with settings as key=value. It first says what that host permits this station and whether the change runs directly or becomes a proposal.
 
-- Direct only where an administrator there permits it (sudo qhost control permission add), with --confirm, with sudo here (not for your own control station) and never with --agent. Docker and a recipe for bans or a VPN are always a proposal.
-- Where a proposal is announced, nothing runs directly, and nothing changes there until an administrator applies it. --as-proposal always sends one.
-- It opens no port: it names the ports the software needs, and an administrator there opens them. A file changed by hand is never replaced.
-- A direct order is followed for up to 15 minutes and never sent again by itself; qhost control order asks later.
-- If no clear answer comes back, the proposal may have arrived: look with qhost control proposals before you send it again.
-- --reason says why, in at most 500 characters.
-- --host is the name qhost control hosts shows. It needs the purpose area control (sudo qhost area on control), a pairing with the role propose, and no sudo for administrators.
+- A setting that is not named takes its default, also with --configure; only a configure that names all of them runs directly.
+- Secret settings, options and a recipe that needs or makes a secret are refused here. An unknown recipe is proposed without settings.
+- Direct only where permitted there (sudo qhost control permission add), with --confirm, with sudo here (not for your own control station), never with --agent. Docker and recipes for bans or a VPN are always a proposal.
+- It opens no port and names the ports the software needs. A file changed by hand is never replaced.
+- A direct order is followed for up to 15 minutes; qhost control order asks later. A lost answer: look with qhost control proposals.
+- --reason says why; --as-proposal always sends a proposal.
+- --host is a name of qhost control hosts; it needs sudo qhost area on control and a pairing with the role propose.
 
-Example:
-  qhost control propose recipe restic --host 198.51.100.7`,
+Examples:
+  qhost control propose recipe restic --host 198.51.100.7
+  qhost control propose recipe traefik acme-email=admin@example.com --host 198.51.100.7`,
 
 	"control propose restart-service": `restart-service restarts one service on a coupled host, named by its full unit name. It does not restart the host. It first says what that host permits this station and whether the restart runs directly or becomes a proposal.
 

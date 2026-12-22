@@ -121,6 +121,10 @@ func sendOrder(c *cobra.Command, program *cobracli.Program, b Backend, a control
 		res.State = control.StationOrderUnclear
 	case remote.Code == control.CodeOrderNotPermitted || remote.Code == control.CodeOrderNeedsApproval ||
 		remote.Code == control.CodeCoupledUnsupported:
+		if ch.noProposal != "" {
+			writeKeyHint(c.ErrOrStderr(), a.Host, ch.group, key)
+			return noProposal(a.Host, ch, clitext.Plain(remote.Message))
+		}
 		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Nothing ran: %s. The change is sent as a proposal instead.\n", clitext.Plain(remote.Message))
 		writeKeyHint(c.ErrOrStderr(), a.Host, ch.group, key)
 		return sendProposal(c, program, b, a, key)
@@ -137,6 +141,9 @@ func sendOrder(c *cobra.Command, program *cobracli.Program, b Backend, a control
 	target := []string{}
 	if ch.target != "" {
 		target = append(target, clitext.Text(program.Format(), ch.target))
+	}
+	for _, s := range ch.settings {
+		target = append(target, clitext.Text(program.Format(), s))
 	}
 	out.Fields = append(out.Fields,
 		output.Field{Name: "action", Value: ch.action},

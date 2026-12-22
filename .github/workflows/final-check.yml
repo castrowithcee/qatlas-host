@@ -50,7 +50,7 @@ jobs:
           - part: e2e-tui
             sections: tui-sudo access host-key host-tui host-resources profiles software epel tailscale packages backups backup-archive
           - part: e2e-docker
-            sections: docker docker-stack crowdsec web-host
+            sections: docker docker-stack crowdsec web-host control-software
           - part: e2e-rootless
             sections: rootless tui-proposals host-setup
           - part: e2e-sources
@@ -71,10 +71,10 @@ jobs:
             sections: old-release
           - part: e2e-rocky9
             host: rocky9
-            sections: install packages firewalld firewalld-containers host-setup software epel tailscale docker traefik-routes fail2ban crowdsec
+            sections: install packages firewalld firewalld-containers host-setup software control-software epel tailscale docker traefik-routes fail2ban crowdsec
           - part: e2e-rocky10
             host: rocky10
-            sections: install packages firewalld firewalld-containers host-setup software epel tailscale docker traefik-routes fail2ban crowdsec
+            sections: install packages firewalld firewalld-containers host-setup software control-software epel tailscale docker traefik-routes fail2ban crowdsec
           - part: e2e-rocky9-backups
             host: rocky9
             sections: backups backup-archive

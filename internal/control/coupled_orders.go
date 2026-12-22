@@ -30,14 +30,18 @@ type ControlStationKeyResult struct {
 }
 
 // ControlOrderArgs names the coupled host, as HostEntry.Name, and exactly one change: the restart of a service, one of
-// the OrderUpdates words, or the install of a recipe with its default settings. Number is the number of the order, 32
+// the OrderUpdates words, or a recipe, which is installed or with Configure set up again, with Settings as key=value
+// and the default for every other. Number is the number of the order, 32
 // random hexadecimal digits that the caller chooses, so that it can ask for the order even when the answer is lost.
 type ControlOrderArgs struct {
 	Host           string `json:"host"`
 	RestartService string `json:"restart_service,omitempty"`
 	Updates        string `json:"updates,omitempty"`
 	Recipe         string `json:"recipe,omitempty"`
-	Number         string `json:"number"`
+	// Settings and Configure go with Recipe only.
+	Settings  []string `json:"settings,omitempty"`
+	Configure bool     `json:"configure,omitempty"`
+	Number    string   `json:"number"`
 }
 
 // What an order does with the updates of a host.

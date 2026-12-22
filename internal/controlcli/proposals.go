@@ -34,17 +34,15 @@ func newProposeCommand(program *cobracli.Program, env Env) *cobra.Command {
 		Use:   "propose",
 		Short: "Propose a change to a host this host is coupled to: its updates, a recipe, a service or a stack",
 		Long: "propose sends a proposal from this host, as a control station, to a host it is coupled to. There are six: updates\n" +
-			"installs all available updates, recipe installs a software recipe, restart-service restarts one service, and restart-stack,\n" +
+			"installs updates or refreshes the package list, recipe installs or sets up a software recipe, restart-service restarts one service, and restart-stack,\n" +
 			"update-stack and deploy-stack restart, update within its update rule or deploy one stack. Restarting the host itself cannot be\n" +
 			"proposed. Where a coupled host permits this station the restart of services, the updates or the recipes, restart-service,\n" +
 			"updates and recipe run at once." + proposeHelp,
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	group.AddCommand(
-		directCommand(program, env, cobra.Command{Use: "updates", Args: cobra.NoArgs,
-			Short: "Install all available updates on a coupled host, directly where it permits that, else as a proposal", Long: updatesLong}, updatesOf),
-		directCommand(program, env, cobra.Command{Use: "recipe <name>", Args: cobra.ExactArgs(1),
-			Short: "Install a software recipe on a coupled host, directly where it permits that, else as a proposal", Long: recipeLong}, recipeOf),
+		proposeUpdatesCommand(program, env),
+		proposeRecipeCommand(program, env),
 		directCommand(program, env, cobra.Command{Use: "restart-service <unit>", Args: cobra.ExactArgs(1),
 			Short: "Restart a service on a coupled host, directly where it permits that, else as a proposal", Long: restartLong}, restartOf),
 		proposeStackCommand(program, env, "restart-stack", control.StackActionRestart, "restarts the containers of the stack"),

@@ -38,13 +38,16 @@ func orderOf(a control.ControlOrderArgs) (action string, args []string, err erro
 		}
 	}
 	switch {
-	case !orderNumber.MatchString(a.Number) || named != 1:
+	case !orderNumber.MatchString(a.Number) || named != 1 || a.Recipe == "" && (a.Configure || len(a.Settings) > 0):
 	case serviceName.MatchString(a.RestartService):
 		return "service.restart", []string{a.RestartService}, nil
 	case updateActions[a.Updates] != "":
 		return updateActions[a.Updates], nil, nil
 	case recipeName.MatchString(a.Recipe):
-		return "recipe.install", []string{a.Recipe}, nil
+		if !settingsShaped(a.Settings) {
+			break
+		}
+		return recipeAction(a.Configure), append([]string{a.Recipe}, a.Settings...), nil
 	}
 	return "", nil, control.NewError(control.CodeInvalid, "an order names one change, the full name of a service such as nginx.service, "+
 		"the updates or a recipe, and a number of 32 hexadecimal digits")

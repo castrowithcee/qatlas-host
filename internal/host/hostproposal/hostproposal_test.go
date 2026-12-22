@@ -324,3 +324,20 @@ func TestARecipeForAnotherHostIsRefusedOnlyForWhatItNeeds(t *testing.T) {
 		}
 	}
 }
+
+func TestTheUpdateAndRecipeProposalsAControlStationSends(t *testing.T) {
+	for _, c := range []struct {
+		action string
+		args   []string
+		ok     bool
+	}{
+		{"packages.refresh", nil, true},
+		{"packages.upgrade-security", nil, false},
+		{"recipe.configure", []string{"caddy", "acme-email="}, true},
+		{"recipe.configure", []string{"caddy", "colour=blue"}, false},
+	} {
+		if _, err := Default().Check(c.action, c.args, nil); (err == nil) != c.ok {
+			t.Errorf("%s %q: %v", c.action, c.args, err)
+		}
+	}
+}

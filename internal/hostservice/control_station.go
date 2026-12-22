@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/hostwatch"
 	"github.com/castrowithcee/qatlas-host/internal/pairings"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 	"github.com/castrowithcee/qatlas-host/internal/station"
 )
 
@@ -116,6 +117,9 @@ func (s *server) controlPropose(c *call) (any, error) {
 	if err := decodeArgs(c.args, &a); err != nil {
 		return nil, err
 	}
+	if err := checkRecipeElsewhere(a.Recipe, a.Settings, a.Configure); err != nil {
+		return nil, err
+	}
 	return s.station.ProposeChange(a, c.atStation)
 }
 
@@ -161,7 +165,22 @@ func (s *server) controlOrder(c *call) (any, error) {
 	if err := decodeArgs(c.args, &a); err != nil {
 		return nil, err
 	}
+	if err := checkRecipeElsewhere(a.Recipe, a.Settings, a.Configure); err != nil {
+		return nil, err
+	}
 	return s.station.Order(a, c.atStation)
+}
+
+// checkRecipeElsewhere keeps a secret or a setting that cannot work from leaving this host, also from a caller that did
+// not check it.
+func checkRecipeElsewhere(name string, settings []string, configure bool) error {
+	if name == "" {
+		return nil
+	}
+	if err := recipes.CheckElsewhereSettings(name, settings, configure); err != nil {
+		return control.NewError(control.CodeInvalid, err.Error())
+	}
+	return nil
 }
 
 // controlOrderStatus asks a coupled host how an order of this host stands.

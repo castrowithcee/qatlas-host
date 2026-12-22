@@ -78,3 +78,60 @@ func TestUpdatesAndRecipesStayProposalsWithoutTheirGroup(t *testing.T) {
 		}
 	}
 }
+
+func TestUpdateVariantsAndRecipeSettingsAreSentAsAsked(t *testing.T) {
+	quicken(t)
+	groups := control.StationPermissionsResult{Groups: []control.StationPermission{
+		{Group: control.StationGroupUpdates, Actions: []string{upgradeAction, securityAction, refreshAction}},
+		{Group: control.StationGroupRecipes, Actions: []string{installAction, configureAction}}}}
+	for _, c := range []struct {
+		args            []string
+		order, proposal string
+	}{
+		{[]string{"updates", "--refresh"}, `"updates":"refresh"`, `"refresh":true`},
+		{[]string{"updates", "--security"}, `"updates":"security"`, ""},
+		{[]string{"recipe", "caddy", "acme-email="}, `"settings":["acme-email="]`, `"settings":["acme-email="]`},
+		{[]string{"recipe", "caddy", "acme-email=", "--configure"}, `"configure":true`, `"configure":true`},
+	} {
+		for _, direct := range []bool{true, false} {
+			b := restartFake(false, groups, control.StationOrderRunning)
+			args := append(c.args, "--confirm")
+			command, want := control.ControlOrderCommand, c.order
+			if !direct {
+				args, command, want = append(args, "--as-proposal"), control.ControlProposeCommand, c.proposal
+			}
+			code, out, stderr := propose(t, b, args...)
+			if want == "" {
+				if code == 0 || !strings.Contains(stderr, "nothing was sent") || sent(b, control.ControlOrderCommand)+sent(b, control.ControlProposeCommand) != 0 {
+					t.Errorf("%q: %d %s %v", args, code, stderr, *b.asked)
+				}
+				continue
+			}
+			if code != 0 || sent(b, command) != 1 || !strings.Contains(strings.Join(*b.asked, "\n"), want) {
+				t.Errorf("%q: %d %s %s %v", args, code, out, stderr, *b.asked)
+			}
+		}
+	}
+}
+
+func TestSecurityUpdatesNeverBecomeAProposal(t *testing.T) {
+	quicken(t)
+	for _, b := range []fakeBackend{restartFake(false, permitted(), ""), directFake(control.StationOrderResult{})} {
+		b.failures[control.ControlOrderCommand] = control.NewError(control.CodeOrderNotPermitted, "not permitted")
+		if code, _, stderr := propose(t, b, "updates", "--security", "--confirm"); code == 0 || !strings.Contains(stderr, "nothing was sent") || sent(b, control.ControlProposeCommand) != 0 {
+			t.Errorf("%d %s %v", code, stderr, *b.asked)
+		}
+	}
+}
+
+func TestASettingThatCannotBeSentIsRefusedBeforeAnything(t *testing.T) {
+	for _, args := range [][]string{
+		{"recipe", "netbird", "setup-key=invented"}, {"recipe", "caddy", "colour=blue"}, {"recipe", "caddy", "--configure"},
+	} {
+		b := directFake(control.StationOrderResult{})
+		code, _, stderr := propose(t, b, append(args, "--confirm")...)
+		if code == 0 || !strings.Contains(stderr, "sudo qhost software") || strings.Contains(stderr, "invented") || len(*b.asked) != 0 {
+			t.Errorf("%q: %d %s %v", args, code, stderr, *b.asked)
+		}
+	}
+}

@@ -83,7 +83,9 @@ func (w *Watch) keys() (pairings.Keys, error) {
 // The forms of what goes to another host. That host checks the proposal with its own rules, so a name this station
 // does not know passes.
 var (
-	recipeName  = regexp.MustCompile(`^[a-z][a-z0-9-]{0,39}$`)
+	recipeName = regexp.MustCompile(`^[a-z][a-z0-9-]{0,39}$`)
+	// The frontends check the values and keep secrets out; the other host checks again.
+	settingName = regexp.MustCompile(`^[a-z][a-z0-9-]*=`)
 	serviceName = regexp.MustCompile(`^[A-Za-z0-9:_.\\@][A-Za-z0-9:_.\\@-]{0,246}\.service$`)
 )
 
@@ -92,28 +94,48 @@ var (
 func changeOf(a control.ControlProposeArgs) (control.StationProposeArgs, error) {
 	out := control.StationProposeArgs{Reason: a.Reason}
 	named := 0
-	for _, set := range []bool{a.Updates, a.Recipe != "", a.RestartService != ""} {
+	for _, set := range []bool{a.Updates, a.Refresh, a.Recipe != "", a.RestartService != ""} {
 		if set {
 			named++
 		}
 	}
 	switch {
-	case named != 1 || a.Engine != "" || a.StackAction != "":
+	case named != 1 || a.Recipe == "" && (a.Configure || len(a.Settings) > 0) || a.Engine != "" || a.StackAction != "":
 		return out, control.NewError(control.CodeInvalid, "a proposal names exactly one change: the updates, a recipe, the restart of a service or an action on a stack")
 	case utf8.RuneCountInString(a.Reason) > control.ProposalMaxReasonChars:
 		return out, control.NewError(control.CodeInvalid, fmt.Sprintf("the reason may hold at most %d characters", control.ProposalMaxReasonChars))
-	case a.Recipe != "" && !recipeName.MatchString(a.Recipe):
-		return out, control.NewError(control.CodeInvalid, "this is not the name of a recipe, such as restic")
+	case a.Recipe != "" && (!recipeName.MatchString(a.Recipe) || !settingsShaped(a.Settings)):
+		return out, control.NewError(control.CodeInvalid, "this is not the name of a recipe, such as restic, with settings as key=value")
 	case a.RestartService != "" && !serviceName.MatchString(a.RestartService):
 		return out, control.NewError(control.CodeInvalid, "this is not the full name of a service: give it with .service, such as nginx.service")
-	case a.Updates:
-		out.Action = "packages.upgrade"
-	case a.Recipe != "":
-		out.Action, out.Args = "recipe.install", []string{a.Recipe}
 	default:
-		out.Action, out.Args = "service.restart", []string{a.RestartService}
+		out.Action, out.Args = changeAction(a)
 	}
 	return out, nil
+}
+
+// changeAction is the action and arguments of the one change a names.
+func changeAction(a control.ControlProposeArgs) (action string, args []string) {
+	switch {
+	case a.Updates:
+		return "packages.upgrade", nil
+	case a.Refresh:
+		return "packages.refresh", nil
+	case a.Recipe != "":
+		return recipeAction(a.Configure), append([]string{a.Recipe}, a.Settings...)
+	}
+	return "service.restart", []string{a.RestartService}
+}
+
+func settingsShaped(settings []string) bool {
+	return !slices.ContainsFunc(settings, func(s string) bool { return !settingName.MatchString(s) })
+}
+
+func recipeAction(configure bool) string {
+	if configure {
+		return "recipe.configure"
+	}
+	return "recipe.install"
 }
 
 // proposalError is the answer for err of a question about proposals, nil for nil; what names what was sent.
