@@ -96,7 +96,7 @@ func validEngine(engine string) bool {
 // oldEngines are the engines whose deploy service the old server had: the system engine when the snapshot has its
 // state, and the rootless ones its record names.
 func (f restoreFrom) oldEngines(ctx context.Context) ([]string, error) {
-	files, err := snapshotFiles(ctx, f.name, f.target, f.snapshot)
+	files, err := snapshotFiles(ctx, f.name, f.target, f.snapshot, jobRead)
 	if err != nil {
 		return nil, err
 	}

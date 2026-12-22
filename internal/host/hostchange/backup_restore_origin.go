@@ -61,10 +61,10 @@ func (c *cappedBuffer) Write(p []byte) (int, error) {
 }
 
 // snapshotFiles reads the record out of a snapshot. The listing tells a snapshot without one from one that cannot be
-// read.
-func snapshotFiles(ctx context.Context, name string, t backuptarget.Target, snapshot string) (originFiles, error) {
+// read. The job is jobBrowse for a caller that holds the lock of the journal, else jobRead.
+func snapshotFiles(ctx context.Context, name string, t backuptarget.Target, snapshot, job string) (originFiles, error) {
 	read := func(ctx context.Context, op func(backuptarget.Repo) []string) ([]byte, error) {
-		out, err := sourceOutput(ctx, backuptarget.UnitArgv(name, t, "browse", op))
+		out, err := sourceOutput(ctx, backuptarget.UnitArgv(name, t, job, op))
 		if err == nil && len(out) > backuprun.MaxEngines {
 			err = ErrSourceTooLarge
 		}

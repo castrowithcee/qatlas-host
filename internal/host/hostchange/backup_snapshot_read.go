@@ -23,7 +23,7 @@ func ReadSnapshotRecord(ctx context.Context, target, snapshot string) (SnapshotR
 	if err != nil {
 		return SnapshotRecord{}, err
 	}
-	files, err := snapshotFiles(ctx, name, t, snapshot)
+	files, err := snapshotFiles(ctx, name, t, snapshot, jobRead)
 	rec := SnapshotRecord{Engines: files.engines}
 	if err != nil {
 		return rec, err
@@ -32,7 +32,7 @@ func ReadSnapshotRecord(ctx context.Context, target, snapshot string) (SnapshotR
 		return rec, err
 	}
 	read := func(op func(backuptarget.Repo) []string) ([]byte, error) {
-		out, err := sourceOutput(ctx, backuptarget.UnitArgv(name, t, "browse", op))
+		out, err := sourceOutput(ctx, backuptarget.UnitArgv(name, t, jobRead, op))
 		return out, because("read the snapshot "+snapshot+" of the backup target "+name, err)
 	}
 	list, err := read(func(r backuptarget.Repo) []string { return r.List(snapshot, backuprun.StagingDir) })

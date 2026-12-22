@@ -121,7 +121,12 @@ func planBackupRestoreStack(args []string, _ []byte) (Plan, error) {
 			})}
 		},
 		check: func([]string) error { return requireListedTarget(name) },
-		files: func(ctx context.Context) (originFiles, error) { return snapshotFiles(ctx, name, t, snapshot) },
+		files: func(ctx context.Context) (originFiles, error) {
+			if _, err := sourceOutput(ctx, backuptarget.StopArgv(jobBrowse)); err != nil {
+				return originFiles{}, because("end the reading of a run that was cut off", err)
+			}
+			return snapshotFiles(ctx, name, t, snapshot, jobBrowse)
+		},
 	}
 	if t.Program() == backuptarget.ToolBorg {
 		src.foreign = func(ctx context.Context) (bool, error) { return fromAnotherHost(ctx, src.files) }
@@ -261,11 +266,7 @@ func stackRestoreSentence(src stackSource, stack string, p stackParts) string {
 // filled, the dumps loaded and the stack started.
 func restoreStackCommands(src stackSource, stack string, p stackParts) []Command {
 	paths := restoredPaths(stack, p)
-	cmds := []Command{
-		{Argv: []string{"rm", "-rf", "--", RestoreStage}},
-		{Argv: []string{"mkdir", "-p", "-m", "0700", "--", RestoreStage}},
-		src.extract(paths, src.numeric),
-	}
+	cmds := append(freshStage(RestoreStage), src.extract(paths, src.numeric))
 	for _, x := range paths {
 		// The tools report success for a path that is not in the snapshot, so each one is looked for.
 		cmds = append(cmds, Command{Argv: []string{"find", RestoreStage + x, "-maxdepth", "0"}})

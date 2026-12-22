@@ -240,19 +240,19 @@ func TestTheSnapshotTellsTheOldEngine(t *testing.T) {
 	}
 	for _, target := range []string{"disk", "vault"} {
 		*record, *fail = bobRecord(t, "0:1000:1", "0:1000:1"), nil
-		files, err := snapshotFiles(context.Background(), target, st.Targets[target], "0123abcd")
+		files, err := snapshotFiles(context.Background(), target, st.Targets[target], "0123abcd", jobBrowse)
 		if err != nil || !bytes.Equal(files.engines, *record) {
 			t.Errorf("%s: %s, %v", target, files.engines, err)
 		}
 		*record = nil
-		if files, err = snapshotFiles(context.Background(), target, st.Targets[target], "0123abcd"); err != nil || files.engines != nil {
+		if files, err = snapshotFiles(context.Background(), target, st.Targets[target], "0123abcd", jobBrowse); err != nil || files.engines != nil {
 			t.Errorf("%s without a record: %v", target, err)
 		}
 		if id, err := files.machineID(context.Background()); err != nil || id != "" {
 			t.Errorf("%s without a machine-id: %q, %v", target, id, err)
 		}
 		*fail = errors.New("connection lost")
-		if _, err = snapshotFiles(context.Background(), target, st.Targets[target], "0123abcd"); err == nil {
+		if _, err = snapshotFiles(context.Background(), target, st.Targets[target], "0123abcd", jobBrowse); err == nil {
 			t.Errorf("%s: a snapshot that cannot be read counts as one without a record", target)
 		}
 	}
@@ -265,7 +265,7 @@ func TestBorgKeepsTheNumbersOfTheOldHost(t *testing.T) {
 		t.Fatal(err)
 	}
 	plan, err := planBackupRestoreStack(append([]string{"vault", "0123abcd", "shop"}, parts...), nil)
-	if err != nil || !strings.Contains(displays(plan.Commands)[2], " extract --numeric-ids ::0123abcd ") {
+	if err != nil || !strings.Contains(displays(plan.Commands)[3], " extract --numeric-ids ::0123abcd ") {
 		t.Errorf("borg would give the files to accounts of this host by name: %v", err)
 	}
 }

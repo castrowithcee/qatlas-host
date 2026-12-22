@@ -100,7 +100,7 @@ func TestRestoreStackChecksEverythingBeforeTheStopAndLoadsTheDumpAfterTheData(t 
 	lines := displays(plan.Commands)
 	checkStackOrder(t, lines)
 	for _, p := range []string{"/srv/stacks/shop/data", dockerVolumes + "/demo-shop_db/_data", shopDump} {
-		if !strings.Contains(lines[2], "--include "+p) || !slices.Contains(lines, "find "+RestoreStage+p+" -maxdepth 0") {
+		if !strings.Contains(lines[3], "--include "+p) || !slices.Contains(lines, "find "+RestoreStage+p+" -maxdepth 0") {
 			t.Errorf("%s is not extracted and looked for:\n%s", p, strings.Join(lines, "\n"))
 		}
 	}
@@ -134,7 +134,7 @@ func TestRestoreStackWithOnlyADumpLoadsItAndSaysTheAnonymousVolumesStay(t *testi
 	}
 	order := []int{idx("systemd-run"), idx("find " + RestoreStage + shopDump), idx("cp -- " + RestoreStage + shopDump),
 		idx(builtinPrefix + "stack-restore-stop shop"), idx(builtinPrefix + "stack-dump-load shop db"), idx(builtinPrefix + "stack-restore-start shop")}
-	if slices.Contains(order, -1) || !slices.IsSorted(order) || strings.Contains(all, "stack-restore-data") || !strings.Contains(lines[2], "--include "+shopDump) {
+	if slices.Contains(order, -1) || !slices.IsSorted(order) || strings.Contains(all, "stack-restore-data") || !strings.Contains(lines[3], "--include "+shopDump) {
 		t.Errorf("commands:\n%s", all)
 	}
 	for _, want := range []string{"restores the dumps of its databases into", "postgresql in db", "anonymous volumes", "they are not restored"} {

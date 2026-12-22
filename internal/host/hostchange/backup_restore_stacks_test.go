@@ -52,8 +52,8 @@ func TestRestoreStacksGoesOnAfterAStackThatFails(t *testing.T) {
 	if err != nil || res.Entry.Result != ResultApplied {
 		t.Fatalf("%+v %v", res.Entry, err)
 	}
-	if !slices.Equal(*calls, []string{stopCutOff}) {
-		t.Errorf("an extract that was cut off is not ended first: %q", *calls)
+	if !slices.Equal(*calls, []string{stopRestores, stopRestores}) {
+		t.Errorf("an extract that was cut off is not ended at the start and at the end: %q", *calls)
 	}
 	got := ParseRestoreOutcomes([]byte(live.String()))
 	if len(got) != 2 || got[0].Status != RestoreSkipped || !strings.Contains(got[0].Reason, "exit status 1") || got[1].Status != RestoreApplied {
@@ -107,8 +107,8 @@ func TestRestoreStackTakesTheOwnersOfAnotherHostByNumber(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if got := strings.Contains(displays(cmds)[2], "--numeric-ids"); got != c.numeric {
-			t.Errorf("%s from %q: by number %v, want %v: %s", c.target, c.old, got, c.numeric, displays(cmds)[2])
+		if got := strings.Contains(displays(cmds)[3], "--numeric-ids"); got != c.numeric {
+			t.Errorf("%s from %q: by number %v, want %v: %s", c.target, c.old, got, c.numeric, displays(cmds)[3])
 		}
 	}
 }

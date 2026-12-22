@@ -37,6 +37,13 @@ const (
 // vaultKeyPath is where the machine key lies; tests replace it.
 var vaultKeyPath = VaultKey
 
+// The jobs that read a snapshot. Only a run that holds the lock of the journal reads as jobBrowse, so it may end a unit
+// of that name as one that was cut off. jobRead can belong to a check or a comparison, which take no lock.
+const (
+	jobBrowse = "browse"
+	jobRead   = "read"
+)
+
 // maxRestorePaths bounds the paths of one restore, so that the question stays readable.
 const maxRestorePaths = 50
 
@@ -104,8 +111,12 @@ func planBackupBrowse(args []string, _ []byte) (Plan, error) {
 	return Plan{
 		Sentence: fmt.Sprintf("List the files of the snapshot %s of the backup target %s at %s below %s: the %s reads the repository with the key and prints them.",
 			snapshot, name, t.Repository(), where, t.Program()),
-		Commands: []Command{{Argv: backuptarget.UnitArgv(name, t, "browse", func(r backuptarget.Repo) []string { return r.List(snapshot, where) })}},
-		Live:     true, NotReversible: "it only reads the target and changes nothing",
+		Commands: []Command{
+			// A listing whose login died runs on and holds the name of the unit.
+			{Argv: backuptarget.StopArgv(jobBrowse)},
+			{Argv: backuptarget.UnitArgv(name, t, jobBrowse, func(r backuptarget.Repo) []string { return r.List(snapshot, where) })},
+		},
+		Live: true, NotReversible: "it only reads the target and changes nothing",
 		Capture: func(context.Context) (json.RawMessage, error) { return nil, requireListedTarget(name) },
 	}, nil
 }
@@ -257,14 +268,10 @@ func restoreFilesCommands(name string, t backuptarget.Target, snapshot string, i
 	return stagedRestore(extract, items, guardDropIn, idExtract...)
 }
 
-// stagedRestore deletes and creates the private folder, runs the command that fills it and the commands after it, looks for each item in it,
+// stagedRestore makes the private folder anew, runs the command that fills it and the commands after it, looks for each item in it,
 // copies each over its place and deletes the folder.
 func stagedRestore(extract Command, items []restoreItem, guardDropIn bool, afterExtract ...Command) []Command {
-	cmds := []Command{
-		{Argv: []string{"rm", "-rf", "--", RestoreStage}},
-		{Argv: []string{"mkdir", "-p", "-m", "0700", "--", RestoreStage}},
-		extract,
-	}
+	cmds := append(freshStage(RestoreStage), extract)
 	cmds = append(cmds, afterExtract...)
 	for _, it := range items {
 		// The tools report success for a path that is not in the snapshot, so each one is looked for.
@@ -283,6 +290,6 @@ func stagedRestore(extract Command, items []restoreItem, guardDropIn bool, after
 
 // sealRestoreStage removes the private folder after a restore of files, also after a failed step such as a refusal of
 // the origin check, so that the files of another host never stay behind.
-func sealRestoreStage(context.Context) (json.RawMessage, error) {
-	return nil, because("remove the private folder of the restore", os.RemoveAll(unpackStage))
+func sealRestoreStage(ctx context.Context) (json.RawMessage, error) {
+	return nil, because("remove the private folder of the restore", dropStage(ctx))
 }
