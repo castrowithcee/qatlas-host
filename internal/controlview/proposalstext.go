@@ -1,4 +1,4 @@
-package tui
+package controlview
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
@@ -99,10 +99,6 @@ const (
 	textCtlNextFix        kittui.TextID = "ctlp.next.fix"
 )
 
-func controlProposalsEnglish() map[kittui.TextID]string {
-	return joinTexts(ctlFormsEnglish(), ctlViewEnglish(), ctlStacksEnglish())
-}
-
 func ctlFormsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyCtlUpdates: "install updates", textKeyCtlRecipe: "install a recipe", textKeyCtlService: "restart a service", textKeyCtlWithdraw: "withdraw",
@@ -187,10 +183,6 @@ func ctlViewEnglish() map[kittui.TextID]string {
 		textCtlNextKey:        "Check that host before you trust it. If its key changed on purpose, pair again under Host > Control stations.",
 		textCtlNextFix:        "Correct the entries and try again.",
 	}
-}
-
-func controlProposalsGerman() map[kittui.TextID]string {
-	return joinTexts(ctlFormsGerman(), ctlViewGerman(), ctlStacksGerman())
 }
 
 func ctlFormsGerman() map[kittui.TextID]string {

@@ -11,6 +11,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/controlview"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 )
 
@@ -80,6 +81,8 @@ type settingsForm struct {
 	// rcp is the recipe a form of Software sets up.
 	rcp *recipeForm
 	as  *assessForm // the finding a reason form of the Assessment page is about
+	// ctl is the form of the view of the control station it shows.
+	ctl *controlview.Form
 }
 
 // input is the input focus of the form, or of the editor that is open in it.

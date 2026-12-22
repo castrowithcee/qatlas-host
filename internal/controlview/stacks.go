@@ -1,4 +1,4 @@
-package tui
+package controlview
 
 import (
 	"fmt"
@@ -29,18 +29,18 @@ var stackStates = map[string]struct {
 }
 
 // stackWord is the state of a stack in words and its tone; a state this version does not know shows as it came.
-func (m *Model) stackWord(state string) (string, kittui.TextStyle) {
+func (m *View) stackWord(state string) (string, kittui.TextStyle) {
 	if s, ok := stackStates[state]; ok {
-		return m.text.Lookup(s.word), s.tone
+		return m.Text().Lookup(s.word), s.tone
 	}
 	return kittui.Escape(state), kittui.StyleHint
 }
 
 // failingCell is the cell of the list for the stacks of a host in the state failing: "not available" where the host
 // gave no stacks, and a number that stands out only above zero.
-func (m *Model) failingCell(h control.HostEntry) string {
+func (m *View) failingCell(h control.HostEntry) string {
 	if !h.Stacks.Available {
-		return m.text.Lookup(textCtlNotAvail)
+		return m.Text().Lookup(textCtlNotAvail)
 	}
 	return fmt.Sprint(h.Stacks.Value.Failing)
 }
@@ -67,8 +67,8 @@ func engineTag(engine string) string {
 }
 
 // stackVersions is the versions of a stack in one line: a lone variable without its name, several by name.
-func (m *Model) stackVersions(s control.StationStack) string {
-	t := m.text
+func (m *View) stackVersions(s control.StationStack) string {
+	t := m.Text()
 	parts := make([]string, len(s.Versions))
 	for i, v := range s.Versions {
 		parts[i] = v.Version
@@ -83,17 +83,17 @@ func (m *Model) stackVersions(s control.StationStack) string {
 }
 
 // controlStackPanel is the panel Stacks; a station that may only read is told how to get the role to propose.
-func (m *Model) controlStackPanel(h control.HostEntry, w int) []string {
+func (m *View) controlStackPanel(h control.HostEntry, w int) []string {
 	out := m.controlStackLines(h, w)
 	if h.Stacks.Available && len(h.Stacks.Value.Stacks) > 0 && !canPropose(h) {
-		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleHint, m.text.Lookup(textCtlStReadRole), w)...)
+		out = append(append(out, ""), m.wrapped(detailIndent, kittui.StyleHint, m.Text().Lookup(textCtlStReadRole), w)...)
 	}
 	return out
 }
 
 // controlStackLines is the stacks of the panel: a note where the host gives none, else one block per stack.
-func (m *Model) controlStackLines(h control.HostEntry, w int) []string {
-	t, s := m.text, h.Stacks
+func (m *View) controlStackLines(h control.HostEntry, w int) []string {
+	t, s := m.Text(), h.Stacks
 	switch {
 	case h.State != control.HostReachable && !s.Available:
 		return m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlStNoAnswer), w)
@@ -111,8 +111,8 @@ func (m *Model) controlStackLines(h control.HostEntry, w int) []string {
 }
 
 // controlStackNotes say that the list is not complete.
-func (m *Model) controlStackNotes(s control.HostStacks, w int) []string {
-	t := m.text
+func (m *View) controlStackNotes(s control.HostStacks, w int) []string {
+	t := m.Text()
 	var out []string
 	for _, n := range []struct {
 		on bool
@@ -127,8 +127,8 @@ func (m *Model) controlStackNotes(s control.HostStacks, w int) []string {
 
 // controlStackBlock is one stack: its name, engine and state, below it the versions and the last run. The engine is
 // marked only where it is not the system one.
-func (m *Model) controlStackBlock(st control.StationStack, w int) []string {
-	t := m.text
+func (m *View) controlStackBlock(st control.StationStack, w int) []string {
+	t := m.Text()
 	word, tone := m.stackWord(st.State)
 	name, engine := kittui.Escape(st.Name), kittui.Escape(engineTag(st.Engine))
 	plain := name + "  " + word
@@ -137,11 +137,11 @@ func (m *Model) controlStackBlock(st control.StationStack, w int) []string {
 	}
 	var head string
 	if len(plain)+detailIndent <= w {
-		head = strings.Repeat(" ", detailIndent) + m.styles.Render(kittui.StyleText, name) + "  "
+		head = strings.Repeat(" ", detailIndent) + m.Styles().Render(kittui.StyleText, name) + "  "
 		if engine != "" {
-			head += m.styles.Render(kittui.StyleWarn, engine) + "  "
+			head += m.Styles().Render(kittui.StyleWarn, engine) + "  "
 		}
-		head += m.styles.Render(tone, word)
+		head += m.Styles().Render(tone, word)
 	} else {
 		head = m.line(detailIndent, tone, plain, w)
 	}
@@ -153,7 +153,7 @@ func (m *Model) controlStackBlock(st control.StationStack, w int) []string {
 	if st.LastResult != "" {
 		last := kittui.Escape(st.LastResult)
 		if st.LastRun != nil {
-			last += " " + st.LastRun.In(m.loc).Format(lastRunLayout)
+			last += " " + st.LastRun.In(m.Loc()).Format(lastRunLayout)
 		}
 		detail = append(detail, t.Lookup(textCtlStLast, last))
 	}

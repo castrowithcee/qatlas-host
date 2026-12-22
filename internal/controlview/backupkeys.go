@@ -1,4 +1,4 @@
-package tui
+package controlview
 
 import (
 	"time"
@@ -13,24 +13,20 @@ import (
 // The view of a coupled host in Control shows which backup keys of the host this station keeps, and shows them in
 // plain text through `sudo qhost control backup-keys`, as Backups shows the key of a target again.
 
-// actCtlShowKeys asks to show the backup keys kept of the open host.
-const actCtlShowKeys kittui.ActionID = "ctlshowkeys"
-
-func controlKeysKeys() []kittui.Action {
-	return []kittui.Action{act(actCtlShowKeys, kittui.LevelLetter, textKeyCtlShowKeys, "s")}
-}
+// ActCtlShowKeys asks to show the backup keys kept of the open host.
+const ActCtlShowKeys kittui.ActionID = "ctlshowkeys"
 
 // controlKeysHints is the key of the view that shows the kept keys; any open host has it, reachable or not.
-func (m *Model) controlKeysHints() []kittui.Hint {
+func (m *View) controlKeysHints() []kittui.Hint {
 	if _, ok := m.openHostEntry(); !ok {
 		return nil
 	}
-	return []kittui.Hint{{Action: actCtlShowKeys, Label: textKeyCtlShowKeys, Priority: 2}}
+	return []kittui.Hint{{Action: ActCtlShowKeys, Label: textKeyCtlShowKeys, Priority: 2}}
 }
 
 // controlBackupKeyLines is the panel of the kept keys of host h: what its answer says, never a key.
-func (m *Model) controlBackupKeyLines(h control.HostEntry, w int) []string {
-	t := m.text
+func (m *View) controlBackupKeyLines(h control.HostEntry, w int) []string {
+	t := m.Text()
 	k := h.BackupKeys
 	switch {
 	case h.State != control.HostReachable:
@@ -48,7 +44,7 @@ func (m *Model) controlBackupKeyLines(h control.HostEntry, w int) []string {
 	for i, target := range k.Value.Targets {
 		f := field{kittui.Escape(target.Target), t.Lookup(textCtlKeysOpen), kittui.StyleWarn}
 		if target.KeptAt != nil {
-			f.value, f.tone = t.Lookup(textCtlKeysKept, target.KeptAt.In(m.loc).Format("2006-01-02 15:04:05")), kittui.StyleText
+			f.value, f.tone = t.Lookup(textCtlKeysKept, target.KeptAt.In(m.Loc()).Format("2006-01-02 15:04:05")), kittui.StyleText
 		} else {
 			open = true
 		}
@@ -62,23 +58,23 @@ func (m *Model) controlBackupKeyLines(h control.HostEntry, w int) []string {
 }
 
 // controlKeysAction runs the key of the view that shows the kept keys; handled is false for another key.
-func (m *Model) controlKeysAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
+func (m *View) controlKeysAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	h, ok := m.openHostEntry()
-	if id != actCtlShowKeys || !ok {
+	if id != ActCtlShowKeys || !ok {
 		return nil, false
 	}
-	t := m.text
-	m.askSudo(sudoAsk{title: textTitleCtlShowKeys, question: t.Lookup(textAskCtlShowKeys, kittui.Escape(h.Name)), consequence: t.Lookup(textWhatCtlShowKeys),
-		args: []string{"control", "backup-keys", "--output", "json", "--host=" + h.Name}, done: m.showHostKeys(h.Name)})
+	t := m.Text()
+	m.AskCommand(Question{Title: textTitleCtlShowKeys, Text: t.Lookup(textAskCtlShowKeys, kittui.Escape(h.Name)), Consequence: t.Lookup(textWhatCtlShowKeys)},
+		Command{Args: []string{"control", "backup-keys", "--output", "json", "--host=" + h.Name}, Done: m.showHostKeys(h.Name)})
 	return nil, true
 }
 
 // showHostKeys shows the keys of the answer in a message that is the only holder: the output is overwritten at once and
 // closing the message ends the keys, as for the key of a target.
-func (m *Model) showHostKeys(host string) func(sudoRun) tea.Cmd {
-	return func(r sudoRun) tea.Cmd {
-		defer clear(r.out)
-		t := m.text
+func (m *View) showHostKeys(host string) func([]byte, error) tea.Cmd {
+	return func(out []byte, err error) tea.Cmd {
+		defer clear(out)
+		t := m.Text()
 		var rows []struct {
 			Target      string `json:"target"`
 			Key         string `json:"key"`
@@ -86,8 +82,8 @@ func (m *Model) showHostKeys(host string) func(sudoRun) tea.Cmd {
 			Coupled     bool   `json:"coupled"`
 			Fingerprint string `json:"host_key_fingerprint"`
 		}
-		if !r.decode(&rows) {
-			m.hostNotice(t.Lookup(textCtlKeysFailed), []kittui.DialogLine{{Text: r.problem, Style: kittui.StyleWarn}})
+		if !decode(out, &rows) {
+			m.Notice(t.Lookup(textCtlKeysFailed), []kittui.DialogLine{{Text: m.Problem(out, err), Style: kittui.StyleWarn}})
 			return nil
 		}
 		var lines []kittui.DialogLine
@@ -101,20 +97,13 @@ func (m *Model) showHostKeys(host string) func(sudoRun) tea.Cmd {
 			}
 			lines = append(lines, kittui.DialogLine{Text: kittui.Escape(row.Target), Style: kittui.StyleText},
 				kittui.DialogLine{Prefix: "  ", Text: key, Style: kittui.StyleText},
-				kittui.DialogLine{Prefix: "  ", Text: t.Lookup(textCtlKeysShownLine, keptTime(row.KeptAt, m.loc), kittui.Escape(row.Fingerprint)), Style: kittui.StyleHint})
+				kittui.DialogLine{Prefix: "  ", Text: t.Lookup(textCtlKeysShownLine, keptTime(row.KeptAt, m.Loc()), kittui.Escape(row.Fingerprint)), Style: kittui.StyleHint})
 		}
 		if len(rows) == 0 {
 			lines = append(lines, kittui.DialogLine{Text: t.Lookup(textCtlKeysShownNone), Style: kittui.StyleHint})
 		}
 		lines = append(lines, kittui.DialogLine{}, kittui.DialogLine{Text: t.Lookup(textCtlKeysShownNote), Style: kittui.StyleHint})
-		dialog, err := m.newDialog(kittui.DialogSpec{Title: textTitleCtlKeysShown, Question: t.Lookup(textCtlKeysShownFor, kittui.Escape(host)), Notice: true,
-			Details: lines, Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
-			Keys: kittui.DialogKeys{Enter: actEnter}})
-		if err != nil {
-			m.failure = t.Lookup(kittui.TextError, err.Error())
-			return nil
-		}
-		m.modal = &modal{kind: modalAsk, screen: titleScreen(textTitleCtlKeysShown), dialog: dialog, full: true}
+		m.Show(textTitleCtlKeysShown, t.Lookup(textCtlKeysShownFor, kittui.Escape(host)), lines)
 		return nil
 	}
 }

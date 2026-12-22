@@ -1,4 +1,4 @@
-package tui
+package controlview
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 

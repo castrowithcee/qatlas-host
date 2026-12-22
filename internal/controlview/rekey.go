@@ -1,4 +1,4 @@
-package tui
+package controlview
 
 import (
 	"strings"
@@ -8,6 +8,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // Host > Control stations replaces the key of this host as a control station with `sudo qhost control rekey`. It
@@ -25,22 +26,21 @@ type rekeyRow struct {
 	Reason  string `json:"reason"`
 }
 
-func (m *Model) askStationRekey() tea.Cmd {
-	m.askSudo(sudoAsk{title: textTitleHostChange, question: m.text.Lookup(textAskStationRekey), consequence: m.text.Lookup(textWhatStationRekey),
-		lead: dialogLines([]string{m.text.Lookup(textStationRekeyLost)}), args: stationRekeyArgs,
-		run: func() tea.Cmd {
-			return m.runStationCommand(HostRequest{Args: stationRekeyArgs}, textStationRekeyFailed, m.stationRekeyed)
-		}})
+func (m *View) AskRekey() tea.Cmd {
+	t := m.Text()
+	m.AskCommand(Question{Title: tuiparts.TextTitleHostChange, Text: t.Lookup(textAskStationRekey), Consequence: t.Lookup(textWhatStationRekey),
+		Lead: dialogLines([]string{t.Lookup(textStationRekeyLost)})},
+		Command{Args: stationRekeyArgs, Done: m.changed(textStationRekeyFailed, m.stationRekeyed)})
 	return nil
 }
 
 // stationRekeyed shows the result of the swap; false when the command printed no list of hosts.
-func (m *Model) stationRekeyed(out []byte) bool {
+func (m *View) stationRekeyed(out []byte) bool {
 	var rows []rekeyRow
-	if !(sudoRun{out: out}).decode(&rows) {
+	if !decode(out, &rows) {
 		return false
 	}
-	t := m.text
+	t := m.Text()
 	var open []rekeyRow
 	for _, r := range rows {
 		if r.Result != "swapped" {
@@ -48,7 +48,7 @@ func (m *Model) stationRekeyed(out []byte) bool {
 		}
 	}
 	if len(rows) == 0 {
-		m.hostNotice(t.Lookup(textStationRekeyNone), dialogLines([]string{t.Lookup(textStationRekeyNoneNote)}))
+		m.Notice(t.Lookup(textStationRekeyNone), dialogLines([]string{t.Lookup(textStationRekeyNoneNote)}))
 		return true
 	}
 	lines := dialogLines([]string{t.Lookup(textStationRekeyDone, len(rows)-len(open), len(rows))})
@@ -60,14 +60,14 @@ func (m *Model) stationRekeyed(out []byte) bool {
 				kittui.DialogLine{Text: t.Lookup(textCtlNextStep, next), Style: kittui.StyleHint})
 		}
 	}
-	m.hostNotice(t.Lookup(textStationRekeyTitle), append(lines, kittui.DialogLine{}, kittui.DialogLine{Text: t.Lookup(textStationRekeyLost), Style: kittui.StyleHint}))
+	m.Notice(t.Lookup(textStationRekeyTitle), append(lines, kittui.DialogLine{}, kittui.DialogLine{Text: t.Lookup(textStationRekeyLost), Style: kittui.StyleHint}))
 	return true
 }
 
 // rekeyReason is the cause and the next step of an open host, from the reason of the command, "refused (code)" for
 // a refusal; the words are those of the command line.
-func (m *Model) rekeyReason(reason string) (cause, next string) {
-	t := m.text
+func (m *View) rekeyReason(reason string) (cause, next string) {
+	t := m.Text()
 	word, code, _ := strings.Cut(strings.TrimSuffix(reason, ")"), " (")
 	id := map[string][2]kittui.TextID{
 		"no-connection": {textRkWhyNoConn, textRkNextAgain}, "timeout": {textRkWhyTimeout, textRkNextAgain},

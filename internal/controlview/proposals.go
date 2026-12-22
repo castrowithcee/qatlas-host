@@ -1,15 +1,15 @@
-package tui
+package controlview
 
 import (
 	"context"
 	"errors"
 	"strings"
+	"time"
 
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/pairtoken"
 )
@@ -17,27 +17,12 @@ import (
 // The section Proposals of the view of a coupled host lists what this station proposed there. The host answers the
 // list each time, nothing is kept here. The list is read when the view opens and on reload, never twice at once.
 
-// StationProposer asks a coupled host about the proposals of this station through the host service. A HostsReader
+// Proposer asks a coupled host about the proposals of this station through the host service. A HostsReader
 // may implement it; the view of a host offers proposals only then.
-type StationProposer interface {
+type Proposer interface {
 	ControlProposals(ctx context.Context, host string) (control.ControlProposalsResult, error)
 	ControlPropose(ctx context.Context, args control.ControlProposeArgs) (control.StationProposal, error)
 	ControlWithdraw(ctx context.Context, args control.ControlWithdrawArgs) (control.StationProposal, error)
-}
-
-func (h *HostChannel) ControlProposals(ctx context.Context, host string) (res control.ControlProposalsResult, err error) {
-	err = client.Do(ctx, h.endpoint, control.CoupledTimeout, control.ControlProposalsCommand, control.ControlProposalsArgs{Host: host}, &res)
-	return res, err
-}
-
-func (h *HostChannel) ControlPropose(ctx context.Context, args control.ControlProposeArgs) (res control.StationProposal, err error) {
-	err = client.Do(ctx, h.endpoint, control.CoupledTimeout, control.ControlProposeCommand, args, &res)
-	return res, err
-}
-
-func (h *HostChannel) ControlWithdraw(ctx context.Context, args control.ControlWithdrawArgs) (res control.StationProposal, err error) {
-	err = client.Do(ctx, h.endpoint, control.CoupledTimeout, control.ControlWithdrawCommand, args, &res)
-	return res, err
 }
 
 // ctlProps is what the open host view holds of its proposals. gen changes whenever a view opens or closes, so an
@@ -71,8 +56,8 @@ type ctlSentMsg struct {
 	listed    bool
 }
 
-func (m *Model) proposer() StationProposer {
-	p, _ := m.hosts.(StationProposer)
+func (m *View) proposer() Proposer {
+	p, _ := m.Source().(Proposer)
 	return p
 }
 
@@ -80,25 +65,24 @@ func (m *Model) proposer() StationProposer {
 func canPropose(h control.HostEntry) bool { return h.Role == pairtoken.RolePropose }
 
 // openHostEntry is the host whose view is open.
-func (m *Model) openHostEntry() (control.HostEntry, bool) {
-	h, ok := m.ctl.byID[m.ctl.openID]
-	return h, ok && m.ctl.open
+func (m *View) openHostEntry() (control.HostEntry, bool) {
+	h, ok := m.byID[m.openID]
+	return h, ok && m.open
 }
 
 // startProposals begins the state of a view that was just opened and reads the list of a host that may propose.
-func (m *Model) startProposals() tea.Cmd {
-	c := &m.ctl
-	c.props = ctlProps{gen: c.props.gen + 1}
+func (m *View) startProposals() tea.Cmd {
+	m.props = ctlProps{gen: m.props.gen + 1}
 	if h, ok := m.openHostEntry(); ok && canPropose(h) {
-		c.props.host = h.Name
+		m.props.host = h.Name
 		return m.readProposals()
 	}
 	return nil
 }
 
 // readProposals reads the list off the event loop; one under way is not started twice.
-func (m *Model) readProposals() tea.Cmd {
-	p, pr := m.proposer(), &m.ctl.props
+func (m *View) readProposals() tea.Cmd {
+	p, pr := m.proposer(), &m.props
 	if pr.reading || pr.host == "" {
 		return nil
 	}
@@ -107,29 +91,29 @@ func (m *Model) readProposals() tea.Cmd {
 		return nil
 	}
 	pr.reading = true
-	gen, host, ctx := pr.gen, pr.host, m.ctx
+	gen, host, ctx := pr.gen, pr.host, m.Ctx()
 	return func() tea.Msg {
 		res, err := p.ControlProposals(ctx, host)
-		return ctlPropListMsg{gen: gen, host: host, res: res, err: err}
+		return m.Deliver(func() { ctlPropListMsg{gen: gen, host: host, res: res, err: err}.applyTo(m) })
 	}
 }
 
 // current says an answer belongs to the host view that is open now.
-func (msg ctlPropListMsg) current(m *Model) bool {
+func (msg ctlPropListMsg) current(m *View) bool {
 	h, ok := m.openHostEntry()
-	return ok && msg.gen == m.ctl.props.gen && msg.host == h.Name
+	return ok && msg.gen == m.props.gen && msg.host == h.Name
 }
 
-func (msg ctlPropListMsg) applyTo(m *Model) {
+func (msg ctlPropListMsg) applyTo(m *View) {
 	if !msg.current(m) {
 		return
 	}
-	m.ctl.props.reading = false
+	m.props.reading = false
 	m.takeList(msg)
 }
 
-func (m *Model) takeList(msg ctlPropListMsg) {
-	pr := &m.ctl.props
+func (m *View) takeList(msg ctlPropListMsg) {
+	pr := &m.props
 	pr.read, pr.err = true, msg.err
 	if msg.err == nil {
 		pr.list, pr.more = msg.res.Merged(), msg.res.More
@@ -137,8 +121,8 @@ func (m *Model) takeList(msg ctlPropListMsg) {
 	}
 }
 
-func (msg ctlSentMsg) applyTo(m *Model) {
-	t, host := m.text, kittui.Escape(msg.host)
+func (msg ctlSentMsg) applyTo(m *View) {
+	t, host := m.Text(), kittui.Escape(msg.host)
 	title, note := textCtlSentTitle, textCtlSentNote
 	if msg.withdrawn {
 		title, note = textCtlWithdrawnTitle, textCtlWithdrawnNote
@@ -146,24 +130,24 @@ func (msg ctlSentMsg) applyTo(m *Model) {
 	if !msg.current(m) {
 		// The view is gone, so the result shows in the status line and never over what is open now.
 		if msg.err == nil {
-			m.notice = t.Lookup(title, host)
+			m.Note(t.Lookup(title, host))
 			return
 		}
 		why, _ := m.ctlFailure(msg.err)
-		m.warn(t.Lookup(textCtlFailTitle, host) + " " + why)
+		m.Warn(t.Lookup(textCtlFailTitle, host) + " " + why)
 		return
 	}
-	m.ctl.props.sending = false
+	m.props.sending = false
 	if msg.listed {
-		m.ctl.props.reading = false
+		m.props.reading = false
 		m.takeList(msg.ctlPropListMsg)
 	}
 	if msg.err != nil {
 		why, next := m.ctlFailure(msg.err)
-		m.hostNotice(t.Lookup(textCtlFailTitle, host), []kittui.DialogLine{{Text: why, Style: kittui.StyleWarn}, {Text: next, Style: kittui.StyleHint}})
+		m.Notice(t.Lookup(textCtlFailTitle, host), []kittui.DialogLine{{Text: why, Style: kittui.StyleWarn}, {Text: next, Style: kittui.StyleHint}})
 		return
 	}
-	m.hostNotice(t.Lookup(title, host), dialogLines([]string{t.Lookup(note)}))
+	m.Notice(t.Lookup(title, host), dialogLines([]string{t.Lookup(note)}))
 }
 
 // ctlReason is the explanation and the next step of a code of the commands about the proposals on a coupled host.
@@ -189,8 +173,8 @@ var ctlReasons = map[string]ctlReason{
 }
 
 // ctlFailure is the explanation and the next step of a failed call. A text of the host is escaped.
-func (m *Model) ctlFailure(err error) (why, next string) {
-	t := m.text
+func (m *View) ctlFailure(err error) (why, next string) {
+	t := m.Text()
 	var remote *control.Error
 	if !errors.As(err, &remote) || remote.Code == control.CodeNotAdmin || remote.Code == control.CodeNoAccess {
 		return m.controlError(err), t.Lookup(textCtlPropNextReload)
@@ -206,8 +190,8 @@ func (m *Model) ctlFailure(err error) (why, next string) {
 }
 
 // ctlKind is the change of a proposal in words.
-func (m *Model) ctlKind(p control.CoupledProposal) string {
-	t, arg := m.text, ""
+func (m *View) ctlKind(p control.CoupledProposal) string {
+	t, arg := m.Text(), ""
 	if len(p.Args) > 0 {
 		arg = kittui.Escape(p.Args[0])
 	}
@@ -230,7 +214,7 @@ var stackKinds = map[string]kittui.TextID{"stack." + control.StackActionRestart:
 	"stack." + control.StackActionUpdate: textCtlKindUpdate, "stack." + control.StackActionDeploy: textCtlKindDeploy}
 
 // ctlState is the state of a proposal in words and its tone.
-func (m *Model) ctlState(state string) (string, kittui.TextStyle) {
+func (m *View) ctlState(state string) (string, kittui.TextStyle) {
 	id, tone := textCtlStateUnknown, kittui.StyleHint
 	switch state {
 	case control.ProposalOpen:
@@ -248,13 +232,13 @@ func (m *Model) ctlState(state string) (string, kittui.TextStyle) {
 	case control.ProposalExpired:
 		id = textCtlStateExpired
 	}
-	return m.text.Lookup(id), tone
+	return m.Text().Lookup(id), tone
 }
 
 // controlProposalLines is the section Proposals: the list of a host that may propose, one sentence for a host that
 // may not.
-func (m *Model) controlProposalLines(h control.HostEntry, w int) []string {
-	t, pr := m.text, &m.ctl.props
+func (m *View) controlProposalLines(h control.HostEntry, w int) []string {
+	t, pr := m.Text(), &m.props
 	if !canPropose(h) {
 		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textCtlPropRead), w)
 	}
@@ -276,8 +260,8 @@ func (m *Model) controlProposalLines(h control.HostEntry, w int) []string {
 
 // ctlProposalRows lists the proposals, the newest first as the host answers: time, change and state, and below a
 // rejected one the reason of the administrator.
-func (m *Model) ctlProposalRows(w int) []string {
-	t, pr := m.text, &m.ctl.props
+func (m *View) ctlProposalRows(w int) []string {
+	t, pr := m.Text(), &m.props
 	var out []string
 	failed := false
 	for _, p := range pr.list {
@@ -298,16 +282,23 @@ func (m *Model) ctlProposalRows(w int) []string {
 	return out
 }
 
+func (m *View) proposalTime(t time.Time) string {
+	if t.IsZero() {
+		return m.Text().Lookup(textNoValue)
+	}
+	return t.In(m.Loc()).Format(lastRunLayout)
+}
+
 // ctlProposalNotes say that the list is not complete.
-func (m *Model) ctlProposalNotes(w int) []string {
-	pr := &m.ctl.props
+func (m *View) ctlProposalNotes(w int) []string {
+	pr := &m.props
 	var out []string
 	for _, n := range []struct {
 		on bool
 		id kittui.TextID
 	}{{pr.more, textCtlPropMore}, {pr.stacksGone, textCtlPropNoStacks}, {pr.stacksMore, textCtlPropStacksMore}, {pr.stacksPart, textCtlPropStacksPart}} {
 		if n.on {
-			out = append(out, m.wrapped(detailIndent, kittui.StyleHint, m.text.Lookup(n.id), w)...)
+			out = append(out, m.wrapped(detailIndent, kittui.StyleHint, m.Text().Lookup(n.id), w)...)
 		}
 	}
 	return out

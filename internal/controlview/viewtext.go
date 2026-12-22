@@ -1,10 +1,10 @@
-package tui
+package controlview
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 // The texts of the Control area: the list of the coupled hosts and the view of one host.
 const (
-	textAreaControl kittui.TextID = "area.control"
+	TextArea kittui.TextID = "area.control"
 
 	textColCtlHost    kittui.TextID = "control.col.host"
 	textColCtlState   kittui.TextID = "control.col.state"
@@ -75,7 +75,7 @@ const (
 
 func controlEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textAreaControl: "Control",
+		TextArea: "Control",
 
 		textColCtlHost: "Host", textColCtlState: "State", textColCtlVersion: "Version", textColCtlCPU: "CPU",
 		textColCtlMemory: "Memory", textColCtlDisk: "Disk /", textColCtlAlerts: "Alerts", textColCtlBackup: "Last backup",
@@ -126,7 +126,7 @@ func controlEnglish() map[kittui.TextID]string {
 
 func controlGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textAreaControl: "Leitstelle",
+		TextArea: "Leitstelle",
 
 		textColCtlHost: "Host", textColCtlState: "Zustand", textColCtlVersion: "Version", textColCtlCPU: "CPU",
 		textColCtlMemory: "Speicher", textColCtlDisk: "Platte /", textColCtlAlerts: "Alarme", textColCtlBackup: "Letztes Backup",

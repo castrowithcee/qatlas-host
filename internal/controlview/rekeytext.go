@@ -1,4 +1,4 @@
-package tui
+package controlview
 
 import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -7,7 +7,7 @@ import (
 // The texts of replacing the key of this host as a control station, and of the mark of a host that still holds an
 // older key.
 const (
-	textKeyStationRekey kittui.TextID = "key.stationrekey"
+	TextKeyRekey kittui.TextID = "key.stationrekey"
 
 	textAskStationRekey    kittui.TextID = "ask.stationrekey"
 	textWhatStationRekey   kittui.TextID = "what.stationrekey"
@@ -45,9 +45,9 @@ const (
 	textCtlSwapList   kittui.TextID = "control.swap.list"
 )
 
-func stationRekeyEnglish() map[kittui.TextID]string {
+func rekeyEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyStationRekey: "replace key",
+		TextKeyRekey: "replace key",
 
 		textAskStationRekey: "Replace the key of this host as a control station on every coupled host?",
 		textWhatStationRekey: "This host makes a new key and saves it first, keeping the old one. Then it logs in to each coupled host with the old key over the usual connection, " +
@@ -91,9 +91,9 @@ func stationRekeyEnglish() map[kittui.TextID]string {
 	}
 }
 
-func stationRekeyGerman() map[kittui.TextID]string {
+func rekeyGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyStationRekey: "Schlüssel ersetzen",
+		TextKeyRekey: "Schlüssel ersetzen",
 
 		textAskStationRekey: "Den Schlüssel dieses Hosts als Leitstelle auf jedem gekoppelten Host ersetzen?",
 		textWhatStationRekey: "Dieser Host erzeugt einen neuen Schlüssel und speichert ihn zuerst, den alten behält er. Dann meldet er sich bei jedem gekoppelten Host mit dem alten Schlüssel über die gewohnte Verbindung an, " +

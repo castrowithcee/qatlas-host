@@ -1,4 +1,4 @@
-package tui
+package controlview
 
 import (
 	"slices"
@@ -52,7 +52,7 @@ func stackKindAction(kind formKind) (kittui.ActionID, bool) {
 }
 
 // offeredStacks are the stacks of the open host that the action may be proposed for.
-func (m *Model) offeredStacks(id kittui.ActionID) []control.StationStack {
+func (m *View) offeredStacks(id kittui.ActionID) []control.StationStack {
 	h, ok := m.openHostEntry()
 	if !ok || !h.Stacks.Available {
 		return nil
@@ -61,7 +61,7 @@ func (m *Model) offeredStacks(id kittui.ActionID) []control.StationStack {
 }
 
 // controlStackHints are the keys of the proposals for a stack; Update only where the host offers one.
-func (m *Model) controlStackHints() []kittui.Hint {
+func (m *View) controlStackHints() []kittui.Hint {
 	var hints []kittui.Hint
 	for _, id := range stackProposalActions {
 		if len(m.offeredStacks(id)) > 0 {
@@ -77,11 +77,11 @@ func stackChoiceID(s control.StationStack) kittui.ChoiceID {
 }
 
 // openCtlStack opens the form of a proposal for a stack; without a stack it offers, it says so.
-func (m *Model) openCtlStack(id kittui.ActionID) tea.Cmd {
+func (m *View) openCtlStack(id kittui.ActionID) tea.Cmd {
 	p := stackProposals[id]
 	stacks := m.offeredStacks(id)
 	if len(stacks) == 0 {
-		m.warn(m.text.Lookup(p.none))
+		m.Warn(m.Text().Lookup(p.none))
 		return nil
 	}
 	choices := make([]kittui.Choice, len(stacks))
@@ -94,9 +94,9 @@ func (m *Model) openCtlStack(id kittui.ActionID) tea.Cmd {
 }
 
 // ctlStackArgs fills the arguments of a proposal for the stack of choice and returns the question that names it.
-func (m *Model) ctlStackArgs(kind formKind, choice string, a *control.ControlProposeArgs) string {
+func (m *View) ctlStackArgs(kind formKind, choice string, a *control.ControlProposeArgs) string {
 	id, _ := stackKindAction(kind)
 	engine, name, _ := strings.Cut(choice, " ")
 	a.Stack, a.Engine, a.StackAction = name, engine, stackProposals[id].action
-	return m.text.Lookup(stackProposals[id].ask, kittui.Escape(a.Host), stackLabel(name, engine))
+	return m.Text().Lookup(stackProposals[id].ask, kittui.Escape(a.Host), stackLabel(name, engine))
 }

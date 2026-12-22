@@ -17,10 +17,12 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/controlview"
 	"github.com/castrowithcee/qatlas-host/internal/datadir"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // defaultEuid and defaultMakeDirs are what a new model uses; tests replace them for the models they cannot reach.
@@ -362,7 +364,7 @@ func (m *Model) Init() tea.Cmd {
 		cmds = append(cmds, m.showSecurity())
 	}
 	if m.area == areaControl {
-		cmds = append(cmds, m.showControl())
+		cmds = append(cmds, m.ctl.Read(false))
 	}
 	if m.themes.AsksTerminalColors(m.theme, m.profile) {
 		cmds = append(cmds, tea.RequestForegroundColor, tea.RequestBackgroundColor)
@@ -742,7 +744,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actTickReady, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actProfileSource, actProfileSourceRemove, actProfileTake, actHostReboot, actACL, actPair, actStationRekey, actStationAccess, actCtlUpdates, actCtlRecipe, actCtlService, actCtlWithdraw, actCtlGroup, actCtlRoute, actCtlShowKeys, actBackupKeepKeys,
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actStatsPeriod, actDataDirs, actOpenPort, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actMoveCheck, actAdoptMulti, actAdoptAll, actAdoptRun, actTickReady, actStackExport, actStackImport, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStackRemove, actStorageClean, actProfileSource, actProfileSourceRemove, actProfileTake, actHostReboot, actACL, actPair, actStationRekey, actStationAccess, controlview.ActCtlUpdates, controlview.ActCtlRecipe, controlview.ActCtlService, controlview.ActCtlWithdraw, controlview.ActCtlGroup, controlview.ActCtlRoute, controlview.ActCtlShowKeys, actBackupKeepKeys,
 			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity, actRecipeInstall, actRecipeTakeOver, actBackupCheck, actBackupSnapshots, actBackupShowKey, actLogsNext, actLogsPrev, actKnown, actUnban, actShowBans, actAssessFix, actAssessAccept, actBackupOn, actBackupOff, actBackupNow, actBackupAdopt, actSkip, actFsFile, actFsProfile, actVPNJoin, actVPNAccept, actVPNMemberRemove, actVPNDevice, actVPNTakeOver, actSSHVPN, actVPNMove, actVPNImport, actVPNDNS, actBackupBrowse, actBackupRestore, actBackupRestoreStack, actBackupCompare, actBackupExport, actBackupImport, actRights:
 			if cmd, handled := m.pageAction(id); handled {
 				return cmd
@@ -804,7 +806,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 				m.back(m.propList, msg)
 				return nil
 			case areaControl:
-				m.controlBack(msg)
+				m.ctl.Escape(msg)
 				return nil
 			}
 		}
@@ -824,8 +826,8 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			m.ctv.top = scrolled(m.ctv.top, m.ctv.total, m.ctv.rows, id)
 			return nil
 		}
-		if m.area == areaControl && m.ctl.open {
-			m.controlScroll(id)
+		if m.area == areaControl && m.ctl.Open() {
+			m.ctl.Scroll(id)
 			return nil
 		}
 		if m.area == areaProposals && m.pv.open {
@@ -858,10 +860,10 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		open, handled := m.propList.Update(msg)
 		m.topEdge(handled, msg)
 		return m.openProposal(open)
-	case m.area == areaControl && !m.ctl.open:
-		open, handled := m.ctl.list.Update(msg)
+	case m.area == areaControl && !m.ctl.Open():
+		cmd, handled := m.ctl.Update(msg)
 		m.topEdge(handled, msg)
-		return m.openHost(open)
+		return cmd
 	case m.area == areaSettings && m.focus() != kittui.ZoneTabs && m.focus() != kittui.ZoneSubtabs:
 		cmd, handled := m.settingsTyped(msg)
 		m.topEdge(handled, msg)
@@ -979,8 +981,8 @@ func (m *Model) readArea(area kittui.AreaID) tea.Cmd {
 	case areaNetwork, areaBackups, areaSoftware:
 		return m.readOwnArea()
 	case areaControl:
-		m.closeHost()
-		return m.showControl()
+		m.ctl.Close()
+		return m.ctl.Read(false)
 	}
 	return nil
 }
@@ -993,7 +995,7 @@ func (m *Model) screenZones() []kittui.FocusZone {
 		return m.set.form.pageZones()
 	case m.formShown():
 		return []kittui.FocusZone{kittui.ZoneForm}
-	case m.area == areaControl && m.ctl.open:
+	case m.area == areaControl && m.ctl.Open():
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneDetail}
 	case m.area == areaOverview, m.area == areaControl:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
@@ -1021,7 +1023,7 @@ func (m *Model) focus() kittui.FocusZone {
 // setZone moves the focus; a list shows its marked row as focused only outside the tab and sub-tab lines.
 func (m *Model) setZone(z kittui.FocusZone) {
 	m.zone = z
-	lists := append(m.stackLists(), m.runsList, m.ctList, m.propList, m.ctl.list, m.sec.an.list, m.sec.bn.list)
+	lists := append(m.stackLists(), m.runsList, m.ctList, m.propList, m.sec.an.list, m.sec.bn.list)
 	if m.set != nil {
 		lists = append(lists, m.set.credList, m.set.notifyList)
 	}
@@ -1031,11 +1033,13 @@ func (m *Model) setZone(z kittui.FocusZone) {
 	if m.pick != nil {
 		lists = append(lists, m.pick.list)
 	}
+	inside := z != kittui.ZoneTabs && z != kittui.ZoneSubtabs && z != kittui.ZoneSections
 	for _, l := range lists {
 		if l != nil {
-			l.SetFocused(z != kittui.ZoneTabs && z != kittui.ZoneSubtabs && z != kittui.ZoneSections)
+			l.SetFocused(inside)
 		}
 	}
+	m.ctl.SetFocused(inside)
 	// Of the engine sections only the marked one shows its cursor, so the screen never shows two.
 	for _, s := range m.secs {
 		if s.list != nil && s.list != m.list {
@@ -1141,10 +1145,7 @@ func containerLogsHint() kittui.Hint {
 }
 
 func scrollHints() []kittui.Hint {
-	return []kittui.Hint{
-		{Action: actUp, Label: kittui.TextHelpScroll, Kind: kittui.HintNavigation},
-		{Action: actDown, Label: kittui.TextHelpScroll, Kind: kittui.HintNavigation},
-	}
+	return tuiparts.ScrollHints()
 }
 
 func (m *Model) stackOnlyHint() kittui.Hint {
@@ -1157,23 +1158,7 @@ func (m *Model) stackOnlyHint() kittui.Hint {
 
 // listFooter is the key line of a screen that is a list: enter opens the marked row.
 func (m *Model) listFooter(list *kittui.List, rows int, enter kittui.TextID, common, nav []kittui.Hint) []kittui.Hint {
-	if rows == 0 {
-		return common
-	}
-	if list.Searching() {
-		return []kittui.Hint{
-			{Action: actEnter, Label: textFilterKeep},
-			{Action: actBack, Label: textFilterClear},
-		}
-	}
-	hints := []kittui.Hint{
-		{Action: actEnter, Label: enter},
-		{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1},
-	}
-	if list.Query() != "" {
-		hints = append(hints, kittui.Hint{Action: actBack, Label: textFilterClear})
-	}
-	return append(append(hints, common...), nav...)
+	return tuiparts.ListHints(list, rows, enter, common, nav)
 }
 
 func (m *Model) message() *kittui.Message {

@@ -1,6 +1,10 @@
 package tui
 
-import kittui "github.com/castrowithcee/qatlas-kit/tui"
+import (
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/controlview"
+)
 
 // The pages of the key table, as page names them. An action with pages acts there only, and its key is free on
 // every other page; an action without pages acts on every screen.
@@ -115,10 +119,6 @@ var actionPages = map[kittui.ActionID][]string{
 	actApprove:        {onProposals, onHostProposals},
 	actHostReboot:     {onUpdates},
 	actReject:         {onProposals, onHostProposals},
-	// The proposals to a coupled host act in the view of a host in Control only.
-	actCtlUpdates: {onControl}, actCtlRecipe: {onControl}, actCtlService: {onControl}, actCtlWithdraw: {onControl}, actCtlShowKeys: {onControl},
-	// Groups of the hosts act on the list and the view of a host in Control.
-	actCtlGroup: {onControl}, actCtlRoute: {onControl},
 	// Pairing acts on Host > Control stations only.
 	actPair: {onStations}, actStationRekey: {onStations}, actStationAccess: {onStations},
 	// The pages that choose an instance ask for it before a test as well.
@@ -175,6 +175,9 @@ var (
 func withPages(table []kittui.Action) []kittui.Action {
 	for i, a := range table {
 		table[i].Pages = actionPages[a.ID]
+		if _, own := controlview.Notes[a.ID]; own {
+			table[i].Pages = []string{onControl}
+		}
 	}
 	return table
 }

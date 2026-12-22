@@ -1,4 +1,4 @@
-package tui
+package controlview
 
 import (
 	"fmt"
@@ -43,8 +43,8 @@ func controlReadingsGerman() map[kittui.TextID]string {
 }
 
 // backupText is the last backup of a host; layout is the form of the time, a date alone in the list.
-func (m *Model) backupText(b control.StationBackupResult, layout string) string {
-	t := m.text
+func (m *View) backupText(b control.StationBackupResult, layout string) string {
+	t := m.Text()
 	if !b.Enabled {
 		return t.Lookup(textCtlBkOff)
 	}
@@ -55,7 +55,7 @@ func (m *Model) backupText(b control.StationBackupResult, layout string) string 
 	if word == "" {
 		word = textCtlBkFailed
 	}
-	out := b.Last.Finished.In(m.loc).Format(layout) + " " + t.Lookup(word)
+	out := b.Last.Finished.In(m.Loc()).Format(layout) + " " + t.Lookup(word)
 	if b.Notice == control.BackupNoticeStale {
 		out += ", " + t.Lookup(textCtlBkTooOld)
 	}
@@ -63,8 +63,8 @@ func (m *Model) backupText(b control.StationBackupResult, layout string) string 
 }
 
 // updatesText is the open updates of a host: the count, the security part and whether a restart is needed.
-func (m *Model) updatesText(u control.HostUpdatesResult) string {
-	t := m.text
+func (m *View) updatesText(u control.HostUpdatesResult) string {
+	t := m.Text()
 	if !u.Supported {
 		return t.Lookup(textCtlUpUnsup)
 	}
@@ -91,23 +91,23 @@ func readingTone(text kittui.Translator) func(string) kittui.TextStyle {
 }
 
 // backupCell and updatesCell are the cells of the list: "not available" when the host does not answer.
-func (m *Model) backupCell(h control.HostEntry) string {
+func (m *View) backupCell(h control.HostEntry) string {
 	if !h.LastBackup.Available {
-		return m.text.Lookup(textCtlNotAvail)
+		return m.Text().Lookup(textCtlNotAvail)
 	}
 	return m.backupText(h.LastBackup.Value, "2006-01-02")
 }
 
-func (m *Model) updatesCell(h control.HostEntry) string {
+func (m *View) updatesCell(h control.HostEntry) string {
 	if !h.OpenUpdates.Available {
-		return m.text.Lookup(textCtlNotAvail)
+		return m.Text().Lookup(textCtlNotAvail)
 	}
 	return m.updatesText(h.OpenUpdates.Value)
 }
 
 // controlBackupUpdateFields are the fields of the view of a host for the last backup and the open updates.
-func (m *Model) controlBackupUpdateFields(h control.HostEntry) []field {
-	t := m.text
+func (m *View) controlBackupUpdateFields(h control.HostEntry) []field {
+	t := m.Text()
 	hint := func(label kittui.TextID) field {
 		return field{t.Lookup(label), t.Lookup(textCtlNotAvail), kittui.StyleHint}
 	}
@@ -130,7 +130,7 @@ func (m *Model) controlBackupUpdateFields(h control.HostEntry) []field {
 			}
 			listed := t.Lookup(textNoValue)
 			if u.ListUpdated != nil {
-				listed = u.ListUpdated.In(m.loc).Format("2006-01-02 15:04:05")
+				listed = u.ListUpdated.In(m.Loc()).Format("2006-01-02 15:04:05")
 			}
 			fields = append(fields, field{t.Lookup(textCtlFRestart), restart, kittui.StyleText}, field{t.Lookup(textCtlFListUpdated), listed, kittui.StyleText})
 		}
