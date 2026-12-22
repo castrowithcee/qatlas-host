@@ -11,7 +11,8 @@ release_template=$instance_service@.service
 # release carries the recipe for it; no other build does.
 test_recipe_package=qhost-e2e-recipe
 # test_stack_image is the image of the container test recipe: a small one from the registry of the environment.
-# selinux-vm.sh sources this file without $domain and installs no recipe, so there both images name no reachable registry.
+# selinux-vm.sh and restore-vm.sh source this file without $domain and never run a test recipe, so there both images name no
+# reachable registry.
 test_stack_image=registry.${domain:-}/demo/app:1.0.0
 # test_traefik_image is the real Traefik image in the registry of the environment (run.sh pushes it, traefik_test_path).
 test_traefik_image=registry.${domain:-}/e2e/traefik:test

@@ -146,9 +146,9 @@ boot() {
 	shift 3
 	ssh_host "$vm_name" root "$work/keys/login" "$prefix-$vm_name"
 	qemu-img create -q -f qcow2 -F qcow2 -b "$work/$image" "$work/$vm_name.qcow2" 20G || fail 'cannot create the disk'
-	# -cpu host: Rocky Linux 10 needs x86-64-v3.
+	# -cpu host: Rocky Linux 10 needs x86-64-v3. bootindex: the firmware tries only one disk, which can be a further one.
 	qemu-system-x86_64 -name "$prefix-$vm_name" -machine q35,accel=kvm -cpu host -smp 2 -m "$memory" \
-		-drive "file=$work/$vm_name.qcow2,if=virtio,format=qcow2" \
+		-drive "file=$work/$vm_name.qcow2,if=none,id=system,format=qcow2" -device virtio-blk-pci,drive=system,bootindex=1 \
 		-drive "file=$work/$vm_name.iso,if=virtio,format=raw,readonly=on" \
 		-netdev "user,id=net0,hostfwd=tcp:127.0.0.1:$port-:22${forwards:+,$forwards}" -device "virtio-net-pci,netdev=net0${vm_mac:+,mac=$vm_mac}" \
 		-display none -serial "file:$work/$vm_name.console" -daemonize -pidfile "$work/$vm_name.pid" "$@" || fail 'cannot start the VM'

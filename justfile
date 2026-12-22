@@ -3,7 +3,7 @@ set positional-arguments
 
 run := "scripts/test-run"
 
-# Downloads the Go modules and builds the e2e base images; with test-ext and test-selinux the only recipes with internet.
+# Downloads the Go modules and builds the e2e base images; with test-ext, test-selinux and test-restore-vm the only recipes with internet.
 deps:
     @go mod download
     @e2e/run.sh deps
@@ -33,6 +33,11 @@ test-ext:
 # The SELinux check in a virtual machine of Rocky Linux 9 or 10 under KVM (e2e/selinux-vm.sh); downloads the cloud image.
 test-selinux *args:
     @TEST_KIND=e2e TEST_NET=1 {{run}} e2e/selinux-vm.sh "$@"
+
+# The restore of a whole server from one virtual machine to another under KVM (e2e/restore-vm.sh) on debian, ubuntu, rocky9
+# or rocky10; downloads the cloud image.
+test-restore-vm *args:
+    @TEST_KIND=e2e TEST_NET=1 {{run}} e2e/restore-vm.sh "$@"
 
 # Rewrites the golden files of the terminal interface and the HTML of emails; review the diff like code.
 snap-update:
