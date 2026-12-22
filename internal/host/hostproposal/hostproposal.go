@@ -56,6 +56,7 @@ var notProposable = map[string]string{
 	hostchange.ActionBackupRestorePackages: "a restore of packages installs what a snapshot names and decrypts the key of the target, which only a person decides",
 	hostchange.ActionBackupRestoreRecipes:  "a restore of recipes installs software and writes the settings of Docker from a snapshot, which only a person decides",
 	hostchange.ActionBackupRestoreAccounts: "a restore of accounts creates accounts with the password and the groups of a snapshot, administrators included, which only a person decides",
+	hostchange.ActionBackupRestoreData:     "a restore of data writes the files of a snapshot into the folders of this server, which only a person decides",
 	hostchange.ActionBackupRestoreStack:    "restoring a stack replaces its data and stops it, which only a person decides",
 	hostchange.ActionBackupExport:          "an archive holds every secret of the host in one file, which only a person lets be written",
 	hostchange.ActionBackupImportFiles:     "restoring from an archive file overwrites files, and its content is not trusted, which only a person decides",

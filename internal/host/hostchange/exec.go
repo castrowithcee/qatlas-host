@@ -81,6 +81,8 @@ func runSystemBuiltin(ctx context.Context, c Command) ([]byte, error) {
 		return runRestoreRecipesStep(ctx, c)
 	case stepRestoreAccounts:
 		return runRestoreAccountsStep(ctx, c)
+	case stepRestoreData:
+		return runRestoreDataStep(ctx, c)
 	case stepBackupOrigin:
 		return runBackupOriginStep(c)
 	case stepVPNDevice:

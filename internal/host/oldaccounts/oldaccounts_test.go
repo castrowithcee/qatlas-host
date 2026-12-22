@@ -193,3 +193,28 @@ func TestRangesNeverOverlap(t *testing.T) {
 		}
 	}
 }
+
+func TestNumbersWithoutAnOldNameStayWhereNobodyHoldsThem(t *testing.T) {
+	old := Databases{Accounts: []Account{{Name: "gone", UID: 1500}}, Groups: []Group{{Name: "gone", GID: 1500}},
+		SubUIDs: []Range{{Owner: "gone", Start: 100000, Count: 10}}}
+	here := Databases{Accounts: []Account{{Name: "other", UID: 12345}}, Groups: []Group{{Name: "other", GID: 777}},
+		SubUIDs: []Range{{Owner: "other", Start: 200000, Count: 10}}}
+	n := numbersOf(old, here)
+	for _, tt := range []struct {
+		uid  int
+		want bool
+	}{{999, true}, {777, true}, {0, true}, {12345, false}, {200005, false}, {100005, false}, {1500, false}} {
+		if id, ok := n.UID(tt.uid); ok != tt.want || ok && id != tt.uid {
+			t.Errorf("UID %d: %d %v", tt.uid, id, ok)
+		}
+	}
+	for gid, want := range map[int]bool{999: true, 12345: true, 100005: true, 777: false, 1500: false} {
+		if id, ok := n.GID(gid); ok != want || ok && id != gid {
+			t.Errorf("GID %d: %d %v", gid, id, ok)
+		}
+	}
+	// A stored file says nothing about this server until At has looked at it.
+	if _, ok := (Numbers{}).UID(999); ok {
+		t.Error("kept without knowing this server")
+	}
+}

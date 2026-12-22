@@ -220,7 +220,16 @@ Example:
 
 Example:
   sudo qhost backup restore-accounts offsite 1a2b3c4d --confirm`,
+	"backup restore-data": `restore-data brings the files of /home, /srv, /opt, /usr/local and, on your choice, /root back from a snapshot.
+Restore the accounts first, so every file gets the right owner. Only what is missing is added.
 
+- Without --confirm it lists every folder and file with its size and changes nothing (exit code 2); --skip and --add change the choice.
+- A file that differs here stays and is named; only unchanged files of /etc/skel in a home are replaced.
+- A file whose old owner is not here, or whose number is taken here, goes to root, closed to others.
+- authorized_keys and the home of the administrator of the first setup never come. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-data offsite 1a2b3c4d --add /root/.ssh --confirm`,
 	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
 
 - Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.
