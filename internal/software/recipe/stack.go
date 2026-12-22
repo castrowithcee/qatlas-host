@@ -22,8 +22,8 @@ type StackFile struct {
 }
 
 // Stack makes the recipe a Compose stack of the deployment: its files go to StackDir(recipe name), and the deploy
-// service commits and rolls them out. A recipe with a Stack step is a container recipe: it has no other step, so
-// it installs no package and the host needs Docker. Only non-secret settings reach its templates.
+// service commits and rolls them out. A recipe with a Stack step is a container recipe: besides KernelModule steps it
+// has no other step, so it installs no package and the host needs Docker. Only non-secret settings reach its templates.
 type Stack struct {
 	Files []StackFile
 	// Conflict, when set, is asked before an install changes anything; an error refuses the install, for a tool of
@@ -81,14 +81,19 @@ func (s Stack) render(r Recipe, backend string, values map[string]string) ([]Ren
 	return out, nil
 }
 
-// check refuses what a container recipe may not have: any other step than the one Stack.
+// check refuses what a container recipe may not have: any step but one Stack and kernel modules.
 func (Stack) check(r Recipe) error {
+	stacks := 0
 	for _, s := range r.Steps {
-		if _, ok := s.(Stack); !ok {
-			return fmt.Errorf("a container recipe has the Stack step only")
+		switch s.(type) {
+		case Stack:
+			stacks++
+		case KernelModule:
+		default:
+			return fmt.Errorf("a container recipe has the Stack step and kernel modules only")
 		}
 	}
-	if len(r.Steps) != 1 {
+	if stacks != 1 {
 		return fmt.Errorf("a container recipe has exactly one Stack step")
 	}
 	return nil

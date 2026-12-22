@@ -161,6 +161,9 @@ func (c fileCheck) file(file *recipeFile) (*FileChange, error) {
 		return nil, nil
 	}
 	if f.install && !c.known(path) {
+		if _, container := f.rec.Stack(); container {
+			return nil, Refusef("%s exists already and qhost did not write it; move it away, then try again", path)
+		}
 		return nil, Refusef("%s exists already; it belongs to a tool qhost does not lead, so take that over instead", path)
 	}
 	version := sha256Hex([]byte(stamp + "\n" + string(st.Content)))[:32]

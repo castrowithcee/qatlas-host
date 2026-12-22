@@ -234,6 +234,7 @@ tailscale
 docker
 traefik-routes
 fail2ban
+web-host
 crowdsec
 backups
 backup-archive

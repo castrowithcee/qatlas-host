@@ -46,6 +46,8 @@ func (w *recipeWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 		return nil, runStackStep(c)
 	case c.Argv[0] == qhostProgram:
 		return nil, w.qhostCall(c.Argv)
+	case c.Argv[0] == "modprobe":
+		return nil, nil
 	case c.Builtin && c.Argv[0] == stepRecipeState:
 		return nil, runRecipeState(c, fileOps{chown: func(int, int, int) error { return nil }})
 	case c.Builtin:
@@ -493,6 +495,8 @@ func isBlockCommand(c Command) bool {
 	case c.Argv[0] == qhostProgram:
 		// the Stack block binds its folder as a source, and with --enable-deploy sets up the service and the area first
 		return slicesContains([]string{"source add", "deploy-service setup", "area on"}, strings.Join(c.Argv[1:3], " "))
+	case c.Argv[0] == "modprobe":
+		return len(c.Argv) == 3 && c.Argv[1] == "--" // the KernelModule block
 	case c.Argv[0] == "tailscale":
 		// the TailscaleUp block: the key comes on standard input, never as an argument
 		return strings.Join(c.Argv[:3], " ") == "tailscale up --auth-key=file:/dev/stdin" && len(c.Secret) > 0

@@ -244,6 +244,7 @@ func (h FirewallHost) checkRecorded(st firewallState) error {
 // list of open ports; Resolve puts the list as it will be after the change into the commands, so that an undo writes the
 // current list and not a stale copy. wantReasons is the file of reasons after the change under firewalld, nil when it
 // does not change, and wantTable the file of the table of the firewall for containers, nil when it is not set up.
+// pastRanges lets a closing go on in one configuration of firewalld while a range holds the port in the other.
 type firewallChange struct {
 	h           FirewallHost
 	open        bool
@@ -251,6 +252,7 @@ type firewallChange struct {
 	want        []byte
 	wantReasons []byte
 	wantTable   []byte
+	pastRanges  bool
 }
 
 func (c *firewallChange) plan(sentence string) Plan {

@@ -8,6 +8,7 @@ import (
 	"os"
 	"slices"
 	"strconv"
+	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
 )
@@ -179,6 +180,31 @@ func (c *firewallChange) captureFirewalld(ctx context.Context) error {
 	}
 	st.Rules = nil
 	return nil
+}
+
+// refuseRange refuses a port that a range of the zone holds: firewalld would add no port of its own, and removing the
+// port would split the range, which qhost did not make. An undo looks at the configurations its change touched only.
+func (c *firewallChange) refuseRange(ports map[string][]string) error {
+	st := c.st
+	if c.pastRanges || st.Service != "" {
+		return nil
+	}
+	var in []string
+	for _, l := range []struct{ layer, name string }{{layerRuntime, "running firewall"}, {layerPermanent, "permanent configuration"}} {
+		r := hostfirewall.FirewalldRangeOf(ports[l.layer], st.Port, st.Protocol)
+		if r != "" && (len(st.Layers) == 0 || slices.Contains(st.Layers, l.layer)) {
+			in = append(in, r+" in the "+l.name)
+		}
+	}
+	switch {
+	case len(in) == 0:
+		return nil
+	case c.open:
+		return Refusef("port %d (%s) is already open in the zone %s of firewalld as part of a range (%s); qhost leaves the range as it is",
+			st.Port, st.Protocol, st.Zone, strings.Join(in, ", "))
+	}
+	return Refusef("a range of the zone %s of firewalld opens port %d (%s): %s; qhost never splits a range, so change it in firewalld yourself",
+		st.Zone, st.Port, st.Protocol, strings.Join(in, ", "))
 }
 
 // layersToChange are the configurations whose port differs from what the change wants; an undo keeps to the

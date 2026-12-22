@@ -89,11 +89,20 @@ func FirewalldZoneOf(zones []FirewalldObject, iface string) string {
 // FirewalldInRange says a range of ports in the list, such as "6000-6010/udp", holds the port. firewalld then adds no
 // port of its own, and removing the port would split the range.
 func FirewalldInRange(ports []string, port int, proto string) bool {
-	return slices.ContainsFunc(ports, func(p string) bool {
+	return FirewalldRangeOf(ports, port, proto) != ""
+}
+
+// FirewalldRangeOf returns the range of ports in the list that holds the port, empty when none does.
+func FirewalldRangeOf(ports []string, port int, proto string) string {
+	i := slices.IndexFunc(ports, func(p string) bool {
 		span, pr, _ := strings.Cut(p, "/")
 		lo, hi, ranged := strings.Cut(span, "-")
 		a, errA := strconv.Atoi(lo)
 		b, errB := strconv.Atoi(hi)
 		return ranged && pr == proto && errA == nil && errB == nil && a <= port && port <= b
 	})
+	if i < 0 {
+		return ""
+	}
+	return ports[i]
 }
