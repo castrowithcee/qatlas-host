@@ -74,8 +74,17 @@ func TestARedeemedInvitationGivesItsGroupsToTheKeyItVouchedFor(t *testing.T) {
 	w.accepted(data)
 	w.refused("an action of no group", w.order("service.stop", "nginx.service"), ErrNotAllowed)
 	list, err := w.gate.Groups("desk")
-	if err != nil || len(list) != len(stationperms.Groups()) || list[0].State != StateValid || list[0].Key != pairings.Fingerprint(w.own()) {
+	if err != nil || len(list) != len(stationperms.Groups()) {
 		t.Fatalf("%+v, %v", list, err)
+	}
+	for _, h := range list {
+		state, key := StateOff, ""
+		if h.Group == "services" {
+			state, key = StateValid, pairings.Fingerprint(w.own())
+		}
+		if h.State != state || h.Key != key {
+			t.Errorf("%+v", h)
+		}
 	}
 }
 
@@ -138,7 +147,11 @@ func TestGroupsNamesEveryGroupAlsoWithoutAPermission(t *testing.T) {
 			t.Fatalf("%s: %+v, %v", id, list, err)
 		}
 		for i, h := range list {
-			if h.Station != id || h.Group != stationperms.Groups()[i] || h.State != want {
+			state := want
+			if h.Group != "services" {
+				state = StateOff
+			}
+			if h.Station != id || h.Group != stationperms.Groups()[i] || h.State != state {
 				t.Errorf("%s: %+v", id, h)
 			}
 		}

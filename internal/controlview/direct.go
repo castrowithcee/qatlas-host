@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"slices"
-	"strings"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -12,6 +11,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // A change a coupled host permits this station runs directly, everything else is proposed. The host answers what it
@@ -26,22 +26,70 @@ type Permitter interface {
 	ControlOrders(ctx context.Context, host string) (control.StationOrdersResult, error)
 }
 
-const actionRestartService = "service.restart"
+// The actions of a host that may run without an approval, as its permissions name them.
+const (
+	actionRestartService = "service.restart"
+	actionUpgrade        = "packages.upgrade"
+	actionSecurity       = "packages.upgrade-security"
+	actionRefresh        = "packages.refresh"
+	actionInstall        = "recipe.install"
+	actionConfigure      = "recipe.configure"
+)
 
-// directChange is a change that may run directly: the action the permissions of a host name and the command of
-// 'qhost control' that runs it.
-type directChange struct {
-	action, target string
-	args           []string
+// ctlChange is a change of a coupled host a form names.
+type ctlChange struct {
+	args control.ControlProposeArgs
+	// security stands for the security updates alone, which args has no field for: they have no proposal.
+	security bool
+	// question asks whether to propose the change, empty for one without a proposal.
+	question string
+	// lead are the lines both questions show with it.
+	lead     []string
+	problems []kittui.FormProblem
 }
 
-// directOf is the one place that says which changes may run directly; further actions join here. The target is checked
-// by the form before, so it is no option of the command.
-func directOf(a control.ControlProposeArgs) (directChange, bool) {
-	if a.RestartService != "" {
-		return directChange{actionRestartService, a.RestartService, []string{"control", "propose", "restart-service", a.RestartService}}, true
+// directChange is how a change runs directly: the action the permissions of a host name, the question before it and the
+// arguments of 'qhost control propose' that run it.
+type directChange struct {
+	action, question string
+	args             []string
+}
+
+// directOf is the one place that says which changes may run directly; further actions join here. The form checks each
+// value before, so none is taken for an option of the command.
+func (m *View) directOf(c ctlChange) (directChange, bool) {
+	t, a := m.Text(), c.args
+	host := kittui.Escape(a.Host)
+	switch {
+	case a.RestartService != "":
+		return directChange{actionRestartService, t.Lookup(textAskCtlDirectService, kittui.Escape(a.RestartService), host), []string{"restart-service", a.RestartService}}, true
+	case c.security:
+		return directChange{actionSecurity, t.Lookup(textAskCtlDirectSecurity, host), []string{"updates", "--security"}}, true
+	case a.Updates:
+		return directChange{actionUpgrade, t.Lookup(textAskCtlDirectUpdates, host), []string{"updates"}}, true
+	case a.Refresh:
+		return directChange{actionRefresh, t.Lookup(textAskCtlDirectRefresh, host), []string{"updates", "--refresh"}}, true
+	case a.Recipe == "" || recipes.CheckDirect(append([]string{a.Recipe}, a.Settings...), a.Configure) != nil:
+		return directChange{}, false
+	case a.Configure:
+		return directChange{actionConfigure, t.Lookup(textAskCtlDirectSet, a.Recipe, host), recipeArgs(a)}, true
 	}
-	return directChange{}, false
+	return directChange{actionInstall, t.Lookup(textAskCtlDirectRecipe, a.Recipe, host), recipeArgs(a)}, true
+}
+
+// mayRun says action runs directly: the host permitted it when f was opened, which said so, and still does. A form that
+// announced a proposal never runs anything directly.
+func (m *View) mayRun(f *Form, action string) bool {
+	return slices.Contains(f.direct, action) && m.permitted(action)
+}
+
+// permittedActions are the actions the host permits this station, as far as they were read.
+func (m *View) permittedActions() []string {
+	var out []string
+	for _, g := range m.props.direct.perms {
+		out = append(out, g.Actions...)
+	}
+	return out
 }
 
 // ctlDirect is what the open host view holds of the permissions and orders of the host.
@@ -61,7 +109,7 @@ func (m *View) permitter() Permitter {
 
 // permitted says the host permits this station action, as far as it was read.
 func (m *View) permitted(action string) bool {
-	return slices.ContainsFunc(m.props.direct.perms, func(g control.StationPermission) bool { return slices.Contains(g.Actions, action) })
+	return slices.Contains(m.permittedActions(), action)
 }
 
 // readDirect reads the permissions, the key and the orders off the event loop; a read under way is not started twice.
@@ -102,7 +150,8 @@ func unsupported(err error) bool {
 }
 
 // actionWords are the actions of the permissions in words; one this version does not know shows as it came.
-var actionWords = map[string]kittui.TextID{actionRestartService: textCtlDoRestartService}
+var actionWords = map[string]kittui.TextID{actionRestartService: textCtlDoRestartService, actionUpgrade: textCtlDoUpgrade,
+	actionSecurity: textCtlDoSecurity, actionRefresh: textCtlDoRefresh, actionInstall: textCtlDoInstall, actionConfigure: textCtlDoConfigure}
 
 // controlPermissionLines is the section Permissions: what runs without an approval, and the key an administrator names.
 func (m *View) controlPermissionLines(w int) []string {
@@ -120,23 +169,8 @@ func (m *View) controlPermissionLines(w int) []string {
 	case len(d.perms) == 0:
 		out = note(kittui.StyleText, t.Lookup(textCtlPermNone))
 	default:
-		fields := make([]field, 0, len(d.perms))
-		for _, g := range d.perms {
-			words := make([]string, len(g.Actions))
-			for i, a := range g.Actions {
-				if id, ok := actionWords[a]; ok {
-					words[i] = t.Lookup(id)
-				} else {
-					words[i] = kittui.Escape(a)
-				}
-			}
-			value := strings.Join(words, ", ")
-			if g.Expires != nil {
-				value = t.Lookup(textCtlPermUntil, value, g.Expires.UTC().Format(time.DateOnly))
-			}
-			fields = append(fields, field{kittui.Escape(g.Group), value, kittui.StyleOK})
-		}
-		out = append(note(kittui.StyleText, t.Lookup(textCtlPermSome)), m.panelFields(fields, w)...)
+		out = note(kittui.StyleText, t.Lookup(textCtlPermSome))
+		out = append(out, m.panelFields(m.permissionFields(d.perms), w)...)
 	}
 	if d.key != "" {
 		// The fingerprint is long and is compared by a person, so it wraps instead of being cut.
@@ -146,81 +180,22 @@ func (m *View) controlPermissionLines(w int) []string {
 	return out
 }
 
-var orderWords = map[string]struct {
-	word kittui.TextID
-	tone kittui.TextStyle
-}{
-	control.StationOrderRunning: {textCtlOrderRunning, kittui.StyleWarn},
-	control.StationOrderDone:    {textCtlOrderDone, kittui.StyleOK},
-	control.StationOrderFailed:  {textCtlOrderFailed, kittui.StyleFail},
-	control.StationOrderUnclear: {textCtlOrderUnclear, kittui.StyleWarn},
-}
-
-// ctlOrderRows are the direct actions the host keeps, the newest first; empty where there are none.
-func (m *View) ctlOrderRows(w int) []string {
-	t, d := m.Text(), &m.props.direct
-	if d.ordersErr != nil {
-		if unsupported(d.ordersErr) && !unsupported(d.permsErr) {
-			return append([]string{""}, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlOrdersUnsupported), w)...)
-		}
-		return nil
-	}
-	if len(d.orders) == 0 {
-		return nil
-	}
-	fields := make([]field, len(d.orders))
-	for i, o := range d.orders {
-		state := orderWords[o.State]
-		kind := m.ctlKind(control.CoupledProposal{Action: o.Action, Args: o.Args})
-		fields[i] = field{m.proposalTime(o.Started), t.Lookup(state.word) + ": " + kind, state.tone}
-	}
-	out := append([]string{""}, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textCtlOrders), w)...)
-	return append(out, m.panelFields(fields, w)...)
-}
-
-// askDirect asks about a change that runs without an approval; only yes runs the command, which sends the order once.
-func (m *View) askDirect(a control.ControlProposeArgs, d directChange) tea.Cmd {
-	t, host := m.Text(), kittui.Escape(a.Host)
-	m.DropForm()
-	args := append(d.args, "--host="+a.Host, "--confirm", "--output", "json")
-	if a.Reason != "" {
-		args = append(args, "--reason="+a.Reason)
-	}
-	m.AskCommand(Question{Title: textTitleCtlDirectService, Text: t.Lookup(textAskCtlDirectService, kittui.Escape(d.target), host),
-		Consequence: t.Lookup(textWhatCtlDirect, host), Answer: textAnswerCtlDirect},
-		Command{Args: args, Live: true, Done: m.directDone(a.Host)})
-	return nil
-}
-
-// directDone shows how the command of a direct change ended and reads the proposals and orders again.
-func (m *View) directDone(host string) func([]byte, error) tea.Cmd {
-	return func(out []byte, err error) tea.Cmd {
-		var v struct {
-			Run   string `json:"run"`
-			State string `json:"state"`
-		}
-		t, shown := m.Text(), kittui.Escape(host)
-		switch {
-		case !decode(out, &v) || v.Run == "":
-			m.CommandFailed(textCtlDirectFailed, out, err)
-		case v.Run == "proposal":
-			m.Notice(t.Lookup(textCtlSentTitle, shown), dialogLines([]string{t.Lookup(textCtlFellBack), t.Lookup(textCtlSentNote)}))
-		default:
-			title := textCtlRanUnclear
-			switch v.State {
-			case control.StationOrderDone:
-				title = textCtlRanDone
-			case control.StationOrderFailed:
-				title = textCtlRanFailed
-			case control.StationOrderRunning:
-				title = textCtlRanRunning
+// permissionFields are the groups with one row for each action and one for the last day.
+func (m *View) permissionFields(perms []control.StationPermission) []field {
+	t, fields := m.Text(), []field(nil)
+	for _, g := range perms {
+		label := kittui.Escape(g.Group)
+		for _, a := range g.Actions {
+			word := kittui.Escape(a)
+			if id, ok := actionWords[a]; ok {
+				word = t.Lookup(id)
 			}
-			note := textCtlRanNote
-			if title == textCtlRanUnclear {
-				note = textCtlRanUnclearNote
-			}
-			m.Notice(t.Lookup(title, shown), dialogLines([]string{t.Lookup(note)}))
+			fields = append(fields, field{label, word, kittui.StyleOK})
+			label = ""
 		}
-		return tea.Batch(m.readProposals(), m.readDirect())
+		if g.Expires != nil {
+			fields = append(fields, field{label, t.Lookup(textCtlPermUntil, g.Expires.UTC().Format(time.DateOnly)), kittui.StyleText})
+		}
 	}
+	return fields
 }

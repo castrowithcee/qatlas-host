@@ -2,7 +2,7 @@
 title: Proposals
 order: 40
 keywords: [proposal, propose, updates, recipe, restart service, stack, withdraw, role propose, reason]
-screens: ["title:title.ctlupdates", "title:title.ctlrecipe", "title:title.ctlservice", "title:title.ctldirectservice", "title:title.ctlwithdraw", "title:title.ctlstrestart", "title:title.ctlstupdate", "title:title.ctlstdeploy"]
+screens: ["title:title.ctlupdates", "title:title.ctldirectupdates", "title:title.ctlrecipe", "title:title.ctlrecipeset", "title:title.ctlservice", "title:title.ctldirectservice", "title:title.ctlwithdraw", "title:title.ctlstrestart", "title:title.ctlstupdate", "title:title.ctlstdeploy"]
 ---
 # Proposals
 
@@ -12,9 +12,9 @@ A proposal changes nothing by itself. An administrator on that host reads it wit
 
 The keys appear only when the host gave this control station the role propose:
 
-- {ctlupdates} proposes to install all available updates.
+- {ctlupdates} installs all available updates or only refreshes the package list: directly where the host permits it, else as a proposal. Security updates alone are offered only where the host permits them. The host is never restarted.
 - {stackrestart}, {stackupdate} and {deploy} propose to restart a stack, to update it within its update rule or to roll it out from its repository. Update is missing while the host reports none.
-- {ctlrecipe} proposes to install a software recipe with its default settings.
+- {ctlrecipe} installs a software recipe or sets up the one that is installed on the host. A recipe with settings shows them in a second form, never a secret one. A recipe marked as direct runs directly, every other one becomes a proposal.
 - {ctlservice} restarts one service, by its full name such as nginx.service: directly where the host permits it, else as a proposal.
 - {ctlwithdraw} closes an open proposal of this control station.
 
@@ -22,10 +22,12 @@ Each form has an optional reason. It leads to a question that names the host. On
 
 ## Permissions and direct actions
 
-The view of a host shows what that host lets this control station run without an approval, and the fingerprint of the key of this control station, which an administrator there enters under Host > Control stations > Permissions to turn a group on. A host of an earlier version knows no permissions. So far only the restart of a service can be permitted.
+The view of a host shows what that host lets this control station run without an approval, and the fingerprint of the key of this control station, which an administrator there enters under Host > Control stations > Permissions to turn a group on. A host of an earlier version knows no permissions. The groups are services (restart services), updates (install updates) and recipes (install and set up recipes from a fixed list of qhost). No port is opened, and the message at the end names the ports a recipe needs.
 
-The form and the question say before anything is sent whether the action runs directly or becomes a proposal. A direct action asks first, is sent once and waits up to 2 minutes for the outcome. If the host wants an approval after all, a proposal is sent and a message says so. If the outcome is unclear, look in the list or at the host before you send it again.
+When you set up a recipe, this control station does not know what is set on the host now. The form shows the defaults, all of them are sent, and they replace every setting there. If a file of the recipe was changed by hand on the host, a direct run changes nothing and says so.
 
-The section Proposals also lists the direct actions the host still keeps, for up to 7 days.
+The form and the question say before anything is sent whether the action runs directly or becomes a proposal. A direct action asks first, is sent once and waits for the outcome, up to 2 minutes for a service and up to 15 minutes for updates and recipes. If the host wants an approval after all, a proposal is sent and a message says so. Security updates alone are then not sent at all. If the outcome is unclear, look in the list or at the host before you send it again.
+
+The section Proposals also lists the direct actions the host still keeps, for up to 7 days, with a short reason where there is one, the ports a recipe needs and whether the host needed a restart.
 
 With the role read, this control station can only look. An administrator of the host removes it there under Host > Control stations and invites it again with the role propose. Then pair again.

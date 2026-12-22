@@ -25,6 +25,8 @@ type Reader interface {
 // Shell is the interface around the view: what it is drawn with, and the forms, questions and commands it asks for.
 type Shell interface {
 	Text() kittui.Translator
+	// Lang is the language of Text, for texts that are in no catalog.
+	Lang() string
 	Styles() kittui.Styles
 	Loc() *time.Location
 	Now() time.Time
@@ -95,6 +97,7 @@ type formKind int
 const (
 	formCtlUpdates formKind = iota
 	formCtlRecipe
+	formCtlRecipeSet
 	formCtlService
 	formCtlWithdraw
 	formCtlRestart
@@ -111,6 +114,9 @@ type Form struct {
 	kind        formKind
 	Title, Lead kittui.TextID
 	Fields      []kittui.FormField
+	// direct are the actions the host permitted when the form was opened, args what an earlier form gave.
+	direct []string
+	args   control.ControlProposeArgs
 }
 
 // ask opens a form.

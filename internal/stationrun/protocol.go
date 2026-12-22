@@ -13,8 +13,12 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
 )
 
-// DefaultSocket is where systemd listens for the runner.
-const DefaultSocket = "/run/qhost-station-runner.sock"
+const (
+	// DefaultSocket is where systemd listens for the runner without network, which also answers every question.
+	DefaultSocket = "/run/qhost-station-runner.sock"
+	// DefaultNetSocket is that of the runner with network, which only runs the orders that need one.
+	DefaultNetSocket = "/run/qhost-station-runner-net.sock"
+)
 
 // The tasks of a request.
 const (
@@ -56,6 +60,9 @@ const (
 	lockWait = 10 * time.Second
 	// RunTimeout bounds a whole run; the unit ends the process a little later.
 	RunTimeout = 10 * time.Minute
+	// NetRunTimeout is RunTimeout for the runner with network. It ends only a run that hangs, because a package run that
+	// is broken off leaves the host half updated.
+	NetRunTimeout = 6 * time.Hour
 )
 
 type request struct {
@@ -71,11 +78,8 @@ type response struct {
 	Error  string          `json:"error,omitempty"`
 }
 
-// State is how an order stands.
-type State struct {
-	Number string `json:"number"`
-	State  string `json:"state"`
-}
+// State is how an order stands, in the fixed words of a control station.
+type State = control.StationOrderResult
 
 // Outcome is an order the host service has not told yet. Its texts come from the order, which an allowed station signed.
 type Outcome struct {
@@ -89,7 +93,9 @@ type Outcome struct {
 	// JournalID and Result are those of the journal of the host changes, empty when the run left none.
 	JournalID string `json:"journal_id,omitempty"`
 	Result    string `json:"result,omitempty"`
-	Logged    bool   `json:"logged,omitempty"`
+	// Reason is one of the control.OrderReason words, empty where there is none.
+	Reason string `json:"reason,omitempty"`
+	Logged bool   `json:"logged,omitempty"`
 }
 
 type outcomes struct {

@@ -49,7 +49,7 @@ func OrderStatus(ctx context.Context, p pairings.Pairing, keys pairings.Keys, nu
 
 func readOrder(raw json.RawMessage, number string) (got control.StationOrderResult, ok bool) {
 	ok = json.Unmarshal(raw, &got) == nil && got.Number == number && slices.Contains(orderStates, got.State)
-	return got, ok
+	return got.Bounded(), ok
 }
 
 var orderNumber = regexp.MustCompile(`^[0-9a-f]{32}$`)
@@ -70,7 +70,9 @@ func Orders(ctx context.Context, p pairings.Pairing, keys pairings.Keys) (contro
 		if !orderNumber.MatchString(o.Number) || !slices.Contains(orderStates, o.State) {
 			return control.StationOrdersResult{}, &ProposalError{Reason: ReasonInvalidAnswer}
 		}
-		out := control.StationOrder{Number: o.Number, State: o.State, Action: cleanText(o.Action), Args: []string{}, Started: plausibleTime(o.Started)}
+		end := control.StationOrderResult{Reason: o.Reason, Ports: o.Ports, RestartNeeded: o.RestartNeeded}.Bounded()
+		out := control.StationOrder{Number: o.Number, State: o.State, Action: cleanText(o.Action), Args: []string{}, Started: plausibleTime(o.Started),
+			Reason: end.Reason, Ports: end.Ports, RestartNeeded: end.RestartNeeded}
 		for _, a := range o.Args[:min(len(o.Args), maxActions)] {
 			out.Args = append(out.Args, cleanText(a))
 		}

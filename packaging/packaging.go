@@ -53,3 +53,12 @@ var StationRunnerSocketUnit []byte
 
 //go:embed qhost-station-runner@.service
 var StationRunnerServiceUnit []byte
+
+// StationRunnerNetSocketUnit and StationRunnerNetServiceUnit are those of the runner for the orders that need the
+// network, updates and recipes. The first runner stays without one.
+//
+//go:embed qhost-station-runner-net.socket
+var StationRunnerNetSocketUnit []byte
+
+//go:embed qhost-station-runner-net@.service
+var StationRunnerNetServiceUnit []byte

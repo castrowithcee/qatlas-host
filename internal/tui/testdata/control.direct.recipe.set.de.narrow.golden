@@ -1,0 +1,44 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+5 Software Netzwerk Deployment[Leitstelle]Plattform 
+────────────────────────────────────────────────────────
+  Einstellungen eines Rezepts                           
+                                                        
+Diese Leitstelle weiß nicht, was für caddy auf dem Host 
+gerade eingestellt ist. Die Felder zeigen die           
+Voreinstellungen, und was du speicherst, ersetzt dort   
+jede Einstellung. Es läuft direkt, weil der Host es     
+erlaubt.                                                
+                                                        
+                     ╔═════════════════════════════════╗
+> E-Mail für Let's   ║ _                               ║
+  Encrypt            ║                                 ║
+                     ╚═════════════════════════════════╝
+                     An diese Adresse schreibt Let's    
+                     Encrypt, wenn ein Zertifikat       
+                     abläuft und nicht erneuert wurde.  
+                     Sie ist kein Geheimnis und steht im
+                     Caddyfile des Stacks. Leer lassen, 
+                     um ohne Adresse zu registrieren.   
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                     
+[ F2 Speichern ] [ esc verwerfen ] [ ? Hilfe ]          
+[ k Aktionen ] tab Nächstes Feld  shift+tab Voriges Feld

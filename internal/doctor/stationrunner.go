@@ -14,19 +14,20 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/stationperms"
 	"github.com/castrowithcee/qatlas-host/internal/stationrun"
-	"github.com/castrowithcee/qatlas-host/packaging"
 )
 
 const areaStationRunner = "station runner"
 
-// registerStationRunner checks the units of the station runner as registerHelper does those of the root helper, and
+// registerStationRunner checks the units of the station runners as registerHelper does those of the root helper, and
 // that its files can be read. A file in doubt permits nothing, so it never makes the host less safe; the control
 // stations then only propose.
 func registerStationRunner(reg *kit.Registry, env Env) error {
+	var want []unitContent
+	for _, r := range deploysetup.StationRunners() {
+		want = append(want, unitContent{r.SocketPath, r.SocketUnit}, unitContent{r.TemplatePath, r.TemplateUnit})
+	}
 	units := kit.Check{ID: "station-runner-unit", Title: "units of the station runner", Area: areaStationRunner,
-		Run: env.socketUnits("station-runner-unit.content", "the unit is missing, so every order of a control station needs an approval",
-			unitContent{deploysetup.StationRunnerSocketPath(), packaging.StationRunnerSocketUnit},
-			unitContent{deploysetup.StationRunnerTemplatePath(), packaging.StationRunnerServiceUnit})}
+		Run: env.socketUnits("station-runner-unit.content", "the unit is missing, so every order of a control station that needs it needs an approval", want...)}
 	return register(reg, withPlan(units, "Bring the units of the station runner to this release",
 		func(ctx context.Context) (deploysetup.Plan, error) { return env.deployHost().PlanStationRunner(ctx) }),
 		kit.Check{ID: "station-permissions", Title: "what the control stations may run without an approval", Area: areaStationRunner,

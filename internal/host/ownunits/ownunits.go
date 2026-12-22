@@ -17,6 +17,8 @@ const (
 	HeavyTurn = "qhost-heavy-turn"
 	// StationRunner is the template that runs one order of a control station; its socket has the same name.
 	StationRunner = "qhost-station-runner"
+	// StationRunnerNet is the same with network, for the orders that install packages or a recipe.
+	StationRunnerNet = "qhost-station-runner-net"
 )
 
 // BackupCheckTurn is the instance of HeavyTurn for the weekly check of the backups: a turn of its own in the line, so

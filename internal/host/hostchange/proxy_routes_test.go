@@ -168,3 +168,29 @@ func TestInstallProxyTakesLeftoversOfAnEarlierVersionAway(t *testing.T) {
 	w.mustApply(ActionRecipeInstall, recipe.TraefikRecipeName)
 	w.wantRouteFiles("after the install", traefikProxy, "qhost-new.example.org.yml", "compose.override.yaml")
 }
+
+// Nobody read which files an order of a control station would replace.
+func TestAnOrderOfAControlStationKeepsAChangedFileOfARoute(t *testing.T) {
+	w, _, _ := newSwitchWorld(t)
+	name := filepath.Join(w.root, traefikDir, "dynamic", "qhost-app.example.org.yml")
+	ours := w.file(traefikDir + "dynamic/qhost-app.example.org.yml")
+	w.mustApply(ActionRecipeRemove, recipe.TraefikRecipeName)
+	if err := os.MkdirAll(filepath.Dir(name), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(name, []byte(ours+"# by hand\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	w.runner.Station = "desk"
+	_, err := w.runner.Apply(context.Background(), ActionRecipeInstall, []string{recipe.TraefikRecipeName}, nil)
+	if ref, ok := isRefusal(err); !ok || len(ref.Changed) != 1 || !strings.HasSuffix(ref.Changed[0].Path, "dynamic/qhost-app.example.org.yml") {
+		t.Fatalf("error %v", err)
+	}
+	if got, _ := os.ReadFile(name); string(got) != ours+"# by hand\n" {
+		t.Errorf("the file is now %q", got)
+	}
+	if err := os.WriteFile(name, []byte(ours), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	w.mustApply(ActionRecipeInstall, recipe.TraefikRecipeName)
+}

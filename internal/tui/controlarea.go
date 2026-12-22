@@ -92,6 +92,7 @@ func (msg controlMsg) applyTo(*Model) { msg.apply() }
 type controlShell struct{ m *Model }
 
 func (s controlShell) Text() kittui.Translator           { return s.m.text }
+func (s controlShell) Lang() string                      { return string(s.m.lang) }
 func (s controlShell) Styles() kittui.Styles             { return s.m.styles }
 func (s controlShell) Loc() *time.Location               { return s.m.loc }
 func (s controlShell) Now() time.Time                    { return s.m.now() }

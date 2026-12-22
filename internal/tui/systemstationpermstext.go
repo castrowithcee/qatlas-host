@@ -68,10 +68,11 @@ func stationPermsEnglish() map[kittui.TextID]string {
 			"always need an approval, because whoever may grant access can give itself every other right.",
 		textPermRoleRead: "This control station has the role read and only looks, so nothing can be turned on. To change that, remove it and " +
 			"invite it again with the role propose.",
-		textPermUnreadable: "The permissions cannot be read: %s",
-		permGroupText("services"): "Restart services of this host, except those the access to it or its protection depends on, such as SSH, " +
-			"a VPN or the firewall.",
-		textRunsTitle: "Run without an approval", textRunsNone: "Nothing yet.", textRunsUnreadable: "The action log cannot be read: %s",
+		textPermUnreadable:        "The permissions cannot be read: %s",
+		permGroupText("services"): "Restart services, except those for access and protection, such as SSH.",
+		permGroupText("updates"):  "Install updates as root. Never a restart of the host. Automatic updates stay a proposal.",
+		permGroupText("recipes"):  "Install and set up software from a fixed list, as root. Never with a secret, and no port is opened.",
+		textRunsTitle:             "Run without an approval", textRunsNone: "Nothing yet.", textRunsUnreadable: "The action log cannot be read: %s",
 		textRunDone: "done", textRunFailed: "failed", textRunRestored: "restored", textRunUnclear: "unclear",
 		textTitleStationPerm: "Turn on a permission",
 		textLeadStationPerm: "The control station may then run the actions of this group on this host without an approval. Nothing happens until " +
@@ -106,10 +107,11 @@ func stationPermsGerman() map[kittui.TextID]string {
 			"Leitstellen brauchen immer eine Freigabe, denn wer Zugang vergeben darf, kann sich jedes andere Recht selbst holen.",
 		textPermRoleRead: "Diese Leitstelle hat die Rolle lesen und schaut nur zu, deshalb lässt sich nichts einschalten. Zum Ändern " +
 			"entferne sie und lade sie mit der Rolle anfragen neu ein.",
-		textPermUnreadable: "Die Berechtigungen lassen sich nicht lesen: %s",
-		permGroupText("services"): "Dienste dieses Hosts neu starten, außer denen, von denen der Zugang zu ihm oder sein Schutz abhängt, " +
-			"etwa SSH, ein VPN oder die Firewall.",
-		textRunsTitle: "Ohne Freigabe ausgeführt", textRunsNone: "Noch nichts.", textRunsUnreadable: "Das Protokoll lässt sich nicht lesen: %s",
+		textPermUnreadable:        "Die Berechtigungen lassen sich nicht lesen: %s",
+		permGroupText("services"): "Dienste neu starten, außer denen für Zugang und Schutz, etwa SSH.",
+		permGroupText("updates"):  "Updates mit root-Rechten einspielen. Nie ein Neustart des Hosts. Automatische Updates bleiben ein Vorschlag.",
+		permGroupText("recipes"):  "Software aus einer festen Liste mit root-Rechten installieren und einstellen. Nie mit einem Geheimnis, kein Port wird geöffnet.",
+		textRunsTitle:             "Ohne Freigabe ausgeführt", textRunsNone: "Noch nichts.", textRunsUnreadable: "Das Protokoll lässt sich nicht lesen: %s",
 		textRunDone: "erledigt", textRunFailed: "gescheitert", textRunRestored: "zurückgesetzt", textRunUnclear: "unklar",
 		textTitleStationPerm: "Berechtigung einschalten",
 		textLeadStationPerm: "Die Leitstelle darf dann die Aktionen dieser Gruppe auf diesem Host ohne Freigabe ausführen. Erst nach deiner " +

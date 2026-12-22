@@ -103,7 +103,8 @@ func TestTheOwnStationIsMadeByTheFirstCouplingAndOpenedByTheNextCommands(t *test
 	r.redeem()
 	name := r.hosts()
 	code, stdout, stderr := r.run("", []string{passphrase}, "propose", "updates", "--host", name, "--output", "json")
-	if code != 0 || !strings.Contains(stdout, "open") || strings.Contains(stderr, "sudo") {
+	// The one sudo is what an administrator runs on the other host to permit it.
+	if code != 0 || !strings.Contains(stdout, "open") || strings.Count(stderr, "sudo") != 1 || !strings.Contains(stderr, "an administrator on "+name+" runs 'sudo ") {
 		t.Fatalf("propose: code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	r.refusals()

@@ -118,3 +118,20 @@ func overlaps(a, b string) bool {
 	a, b = filepath.Clean(a), filepath.Clean(b)
 	return a == b || strings.HasPrefix(a, b+"/") || strings.HasPrefix(b, a+"/")
 }
+
+// stationRunnerUnits are the unit files of the station runners.
+func stationRunnerUnits() (out []string) {
+	for _, r := range deploysetup.StationRunners() {
+		out = append(out, r.SocketPath, r.TemplatePath)
+	}
+	return out
+}
+
+// stationSockets adds the sockets of the station runners with their files to units and returns their names.
+func stationSockets(units map[string]string) (names []string) {
+	for _, r := range deploysetup.StationRunners() {
+		units[r.Socket] = r.SocketPath
+		names = append(names, r.Socket)
+	}
+	return names
+}

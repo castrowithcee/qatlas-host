@@ -34,7 +34,10 @@ func proxyRoutesCommand(verb string, p proxy, stackFiles []string) Command {
 // the routes before that commit.
 func proxyCommitPart(commit recipePart, p proxy, names []string) recipePart {
 	commit.kind = partProxyRoutes
-	commit.plan.Capture = func(context.Context) (json.RawMessage, error) {
+	commit.plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
+		if err := p.keepDiffering(ctx); err != nil {
+			return nil, err
+		}
 		return json.Marshal(stackHeadState{Recipe: p.recipe})
 	}
 	commit.plan.Sentence = fmt.Sprintf("Write the file of each route for %s and the file that joins it to the network of each stack a route leads to, "+
@@ -56,22 +59,39 @@ func proxyLeavePart(commit recipePart, p proxy, names []string) recipePart {
 // differing names the files with the mark of qhost that do not match the list of routes, for the person who confirms
 // that they are replaced or removed; empty when there are none or the list cannot be read.
 func (p proxy) differing() string {
-	l, err := routeList()
-	if err != nil {
+	files := p.differingFiles()
+	if len(files) == 0 {
 		return ""
 	}
-	var files []string
+	return fmt.Sprintf(" These files in %s carry the mark of qhost but differ from the list of routes, for example because they were changed by hand, "+
+		"and that difference is lost: %s.", p.stackDir(), strings.Join(files, ", "))
+}
+
+func (p proxy) differingFiles() (files []string) {
+	l, err := routeList()
+	if err != nil {
+		return nil
+	}
 	for _, n := range p.format.Differing(p.routesDir(), l, routeGateway) {
 		files = append(files, p.dir+"/"+n)
 	}
 	if routes.OverrideDiffers(p.stackDir(), p.recipe, l) {
 		files = append(files, routes.OverrideFile)
 	}
-	if len(files) == 0 {
-		return ""
+	return files
+}
+
+// keepDiffering refuses to lose the files of differing in the order of a control station, which no person confirmed
+// after reading that sentence.
+func (p proxy) keepDiffering(ctx context.Context) error {
+	if r, ok := ctx.Value(runnerKey{}).(*Runner); !ok || r.Station == "" {
+		return nil
 	}
-	return fmt.Sprintf(" These files in %s carry the mark of qhost but differ from the list of routes, for example because they were changed by hand, "+
-		"and that difference is lost: %s.", p.stackDir(), strings.Join(files, ", "))
+	var changed []FileChange
+	for _, f := range p.differingFiles() {
+		changed = append(changed, FileChange{Path: p.stackDir() + "/" + f})
+	}
+	return refuseChanged(changed)
 }
 
 func routeList() (routes.List, error) {

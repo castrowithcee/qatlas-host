@@ -125,8 +125,9 @@ func (l *undoList) run(ctx context.Context, _ kittransition.Host) error {
 
 // migrateStationRunnerHelp is what the help of migrate says about the station runner.
 var migrateStationRunnerHelp = "It does the same for the units of the station runner, qhost-station-runner.socket\n" +
-	"and " + ownunits.Template(ownunits.StationRunner) + ", which run the orders that 'qhost control permission' allows; that\n" +
-	"permits nothing by itself. "
+	"and " + ownunits.Template(ownunits.StationRunner) + ", and of the one with network for updates and recipes,\n" +
+	"qhost-station-runner-net.socket and " + ownunits.Template(ownunits.StationRunnerNet) + ". They run the orders that\n" +
+	"'qhost control permission' allows; that permits nothing by itself. "
 
 func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{

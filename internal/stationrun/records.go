@@ -73,6 +73,9 @@ type Record struct {
 	// JournalID and Result are those of the entry in the journal of the host changes, empty when none was completed.
 	JournalID string `json:"journal_id,omitempty"`
 	Result    string `json:"result,omitempty"`
+	// Reason and RestartNeeded are what the control station gets to know beside State.
+	Reason        string `json:"reason,omitempty"`
+	RestartNeeded bool   `json:"restart_needed,omitempty"`
 	// Logged and Reported say that the host service has the outcome in its action log and told the channels.
 	Logged   bool `json:"logged,omitempty"`
 	Reported bool `json:"reported,omitempty"`
@@ -280,7 +283,9 @@ func (r Records) List(station string) ([]control.StationOrder, error) {
 		if len(orders) == control.StationMaxOrders || size > maxListBytes {
 			break
 		}
-		orders = append(orders, control.StationOrder{Number: rec.Number, Action: rec.Action, Args: rec.Args, State: rec.State, Started: rec.Started})
+		s := stateOf(rec)
+		orders = append(orders, control.StationOrder{Number: rec.Number, Action: rec.Action, Args: rec.Args, State: rec.State, Started: rec.Started,
+			Reason: s.Reason, Ports: s.Ports, RestartNeeded: s.RestartNeeded})
 	}
 	return orders, err
 }

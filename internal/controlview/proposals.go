@@ -200,14 +200,28 @@ func (m *View) ctlKind(p control.CoupledProposal) string {
 		return t.Lookup(id, stackLabel(p.Stack, p.Engine))
 	}
 	switch {
-	case p.Action == "packages.upgrade":
+	case p.Action == actionUpgrade:
 		return t.Lookup(textCtlKindUpdates)
-	case p.Action == "recipe.install" && arg != "":
-		return t.Lookup(textCtlKindRecipe, arg)
-	case p.Action == "service.restart" && arg != "":
+	case p.Action == actionSecurity && arg == "":
+		return t.Lookup(textCtlKindSecurity)
+	case p.Action == actionRefresh:
+		return t.Lookup(textCtlKindRefresh)
+	case p.Action == actionInstall && arg != "":
+		return m.withSettings(t.Lookup(textCtlKindRecipe, arg), p.Args[1:])
+	case p.Action == actionConfigure && arg != "":
+		return m.withSettings(t.Lookup(textCtlKindRecipeSet, arg), p.Args[1:])
+	case p.Action == actionRestartService && arg != "":
 		return t.Lookup(textCtlKindService, arg)
 	}
 	return t.Lookup(textCtlKindOther, kittui.Escape(p.Action+" "+strings.Join(p.Args, " ")))
+}
+
+// withSettings adds the settings of a recipe to its change in words.
+func (m *View) withSettings(kind string, settings []string) string {
+	if len(settings) == 0 {
+		return kind
+	}
+	return kind + " (" + kittui.Escape(strings.Join(settings, ", ")) + ")"
 }
 
 // stackKinds are the changes of a proposal for a stack, by the action Merged gives it.

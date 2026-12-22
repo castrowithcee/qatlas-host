@@ -15,8 +15,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/stationgate"
 	"github.com/castrowithcee/qatlas-host/internal/stationorder"
+	"github.com/castrowithcee/qatlas-host/internal/stationperms"
 )
 
 // Runner answers one request. Its fields are the only ways to the host, so tests replace them.
@@ -24,8 +26,12 @@ type Runner struct {
 	// Check returns the order in data if its station signed it for this host and may run its action right now.
 	Check   func(ctx context.Context, data []byte) (stationorder.Order, error)
 	Records Records
-	// Services reads the services of the host.
+	// Network says that this is the runner with network. It runs the orders that need one and nothing else, and the other
+	// runner never runs those.
+	Network bool
+	// Services reads the services of the host and Packages its packages.
 	Services hostservices.Reader
+	Packages pkgmgr.Env
 	// Journal opens the journal of the host changes and Changes the runner on it for an order of station.
 	Journal func() (*hostchange.Journal, error)
 	Changes func(j *hostchange.Journal, station string) *hostchange.Runner
@@ -74,6 +80,9 @@ func (r *Runner) serve(ctx context.Context, in io.Reader) (resp response, run fu
 	if err != nil || len(raw) > maxRequest || control.DecodeStrict(raw, &req) != nil {
 		return response{Error: control.CodeOrderInvalid}, nil
 	}
+	if r.Network && req.Task != TaskRun {
+		return response{Error: control.CodeOrderInvalid}, nil
+	}
 	var result any = struct{}{}
 	switch req.Task {
 	case TaskRun:
@@ -81,7 +90,7 @@ func (r *Runner) serve(ctx context.Context, in io.Reader) (resp response, run fu
 	case TaskState:
 		var rec Record
 		rec, err = r.Records.Find(req.Station, req.Number)
-		result = State{Number: rec.Number, State: rec.State}
+		result = stateOf(rec)
 	case TaskList:
 		var orders []control.StationOrder
 		orders, err = r.Records.List(req.Station)
@@ -112,7 +121,7 @@ func (r *Runner) open() (outcomes, error) {
 	out := outcomes{Outcomes: []Outcome{}}
 	for _, rec := range recs[:min(len(recs), maxOpen)] {
 		out.Outcomes = append(out.Outcomes, Outcome{Number: rec.Number, Station: rec.Station, Action: rec.Action, Args: rec.Args,
-			State: rec.State, Started: rec.Started, Ended: rec.Ended, JournalID: rec.JournalID, Result: rec.Result, Logged: rec.Logged})
+			State: rec.State, Started: rec.Started, Ended: rec.Ended, JournalID: rec.JournalID, Result: rec.Result, Reason: rec.Reason, Logged: rec.Logged})
 	}
 	return out, err
 }
@@ -149,22 +158,25 @@ func (r *Runner) order(ctx context.Context, req request) (_ State, run func(), e
 	if !ok {
 		return State{}, nil, &Error{control.CodeOrderNeedsApproval}
 	}
-	args, gap, err := ready(ctx, r.Services, o.Args)
+	args, gap, err := ready(ctx, r, o.Args)
 	if err != nil {
 		return State{}, nil, err
 	}
 	changes := r.Changes(journal, o.Station)
-	if _, err := changes.Registry.Preview(o.Action, args); err != nil {
-		return State{}, nil, err
+	if !allSecurity(o.Action, args) {
+		if _, err := changes.Registry.Preview(o.Action, args); err != nil {
+			return State{}, nil, err
+		}
 	}
 	c, err := r.Records.Claim(o, args, gap)
 	if err != nil {
 		return State{}, nil, err
 	}
-	return State{Number: o.Number, State: stateRunning}, func() { defer unlock(); r.carryOut(ctx, changes, c) }, nil
+	return stateOf(c.rec), func() { defer unlock(); r.carryOut(ctx, changes, c) }, nil
 }
 
-// permitted checks the order of req, which must be of the station the request names, and stores it in o.
+// permitted checks the order of req, which must be of the station the request names and for this runner, and stores it
+// in o.
 func (r *Runner) permitted(ctx context.Context, req request, o *stationorder.Order) error {
 	got, err := r.Check(ctx, req.Order)
 	if err != nil {
@@ -172,6 +184,9 @@ func (r *Runner) permitted(ctx context.Context, req request, o *stationorder.Ord
 	}
 	if got.Station != req.Station {
 		return stationorder.ErrStation
+	}
+	if stationperms.NeedsNetwork(got.Action) != r.Network {
+		return fmt.Errorf("%w: %s belongs to the other runner", &Error{control.CodeOrderUnavailable}, got.Action)
 	}
 	if o != nil {
 		*o = got
@@ -182,14 +197,19 @@ func (r *Runner) permitted(ctx context.Context, req request, o *stationorder.Ord
 // carryOut runs the action of a claimed order and stores how it went. A run that was broken off is unclear: its command
 // may have reached systemd.
 func (r *Runner) carryOut(ctx context.Context, changes *hostchange.Runner, c *claim) {
-	res, err := changes.ApplyHeld(ctx, c.rec.Action, c.rec.Args)
+	res, nothing, err := r.apply(ctx, changes, c.rec)
 	state := stateFailed
 	switch {
+	case nothing:
+		state, c.rec.Reason = stateDone, control.OrderReasonNothing
 	case err == nil && res.Entry.Result == hostchange.ResultApplied:
 		state = stateDone
 	case ctx.Err() != nil:
 		state = stateUnclear
+	default:
+		c.rec.Reason = reasonOf(err)
 	}
+	c.rec.RestartNeeded = r.restartNeeded(c.rec.Action)
 	r.logf("order of the control station %s: %s %q: %s, journal entry %q", c.rec.Station, c.rec.Action, c.rec.Args, state, res.Entry.ID)
 	if err != nil || res.Entry.Error != "" || res.Warning != "" {
 		r.logf("order of the control station %s: error %v, %s, warning %s", c.rec.Station, err, res.Entry.Error, res.Warning)
@@ -197,6 +217,30 @@ func (r *Runner) carryOut(ctx context.Context, changes *hostchange.Runner, c *cl
 	if err := r.Records.Finish(c, state, res.Entry.ID, res.Entry.Result); err != nil {
 		r.logf("order of the control station %s: the outcome cannot be stored and reads as unclear: %v", c.rec.Station, err)
 	}
+}
+
+// apply runs the action of rec. nothing says that there was nothing to do.
+func (r *Runner) apply(ctx context.Context, changes *hostchange.Runner, rec Record) (res hostchange.Result, nothing bool, err error) {
+	args := rec.Args
+	if allSecurity(rec.Action, args) {
+		if args, err = r.securityUpdates(ctx); err != nil || len(args) == 0 {
+			return res, err == nil, err
+		}
+	}
+	res, err = changes.ApplyHeld(ctx, rec.Action, args)
+	return res, false, err
+}
+
+// reasonOf is the fixed word for an action that a rule stopped before it changed anything, empty for every other failure.
+func reasonOf(err error) string {
+	var refused *hostchange.RefusedError
+	switch {
+	case !errors.As(err, &refused):
+		return ""
+	case len(refused.Changed) > 0:
+		return control.OrderReasonChanged
+	}
+	return control.OrderReasonRefused
 }
 
 // codeOf is the fixed code of an error; only the log of the unit holds its text, which can name paths.

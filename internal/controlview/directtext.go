@@ -32,6 +32,7 @@ const (
 	textCtlRanRunning         kittui.TextID = "ctld.ran.running"
 	textCtlRanUnclear         kittui.TextID = "ctld.ran.unclear"
 	textCtlRanNote            kittui.TextID = "ctld.ran.note"
+	textCtlRanFailedNote      kittui.TextID = "ctld.ran.failednote"
 	textCtlRanUnclearNote     kittui.TextID = "ctld.ran.unclearnote"
 )
 
@@ -43,7 +44,7 @@ func ctlDirectEnglish() map[kittui.TextID]string {
 		textCtlPermAllProposed:  "Every action becomes a proposal.",
 		textCtlPermNone:         "This host permits nothing without an approval. Every action becomes a proposal.",
 		textCtlPermSome:         "These run directly, without an approval on the host. Everything else becomes a proposal.",
-		textCtlPermUntil:        "%s, until %s",
+		textCtlPermUntil:        "until %s",
 		textCtlPermKey: "Key of this station, which the administrator of the host enters to turn a group on under " +
 			"Host > Control stations > Permissions:",
 		textCtlDoRestartService: "restart services", textCtlOrders: "Direct actions:",
@@ -61,7 +62,8 @@ func ctlDirectEnglish() map[kittui.TextID]string {
 		textCtlRanFailed:          "The action failed on %s.",
 		textCtlRanRunning:         "The action is still running on %s.",
 		textCtlRanUnclear:         "Outcome unclear on %s.",
-		textCtlRanNote:            "The list shows the outcome. Why an action failed is shown on that host only.",
+		textCtlRanNote:            "The list shows the outcome.",
+		textCtlRanFailedNote:      "Why it failed is shown on that host only.",
 		textCtlRanUnclearNote:     "It is unclear whether the action ran. Do not send it again before you know.",
 	}
 }
@@ -74,7 +76,7 @@ func ctlDirectGerman() map[kittui.TextID]string {
 		textCtlPermAllProposed:  "Jede Aktion wird ein Vorschlag.",
 		textCtlPermNone:         "Dieser Host erlaubt nichts ohne Genehmigung. Jede Aktion wird ein Vorschlag.",
 		textCtlPermSome:         "Das läuft direkt, ohne Genehmigung auf dem Host. Alles andere wird ein Vorschlag.",
-		textCtlPermUntil:        "%s, bis %s",
+		textCtlPermUntil:        "bis %s",
 		textCtlPermKey: "Schlüssel dieser Leitstelle, den der Admin des Hosts zum Einschalten einer Gruppe unter " +
 			"Host > Leitstellen > Berechtigungen eingibt:",
 		textCtlDoRestartService: "Dienste neu starten", textCtlOrders: "Direkte Aktionen:",
@@ -82,7 +84,7 @@ func ctlDirectGerman() map[kittui.TextID]string {
 		textCtlOrderRunning:      "läuft", textCtlOrderDone: "erledigt", textCtlOrderFailed: "fehlgeschlagen", textCtlOrderUnclear: "unklar",
 
 		textTitleCtlDirectService: "Dienst neu starten",
-		textLeadCtlDirectService:  "Startet einen Dienst direkt neu, weil der Host es erlaubt. Die Begründung geht nur mit einem Vorschlag mit.",
+		textLeadCtlDirectService:  "Startet einen Dienst direkt neu, weil der Host es erlaubt. Der Grund geht nur mit einem Vorschlag mit.",
 		textAskCtlDirectService:   "Den Dienst %s auf %s jetzt neu starten?",
 		textWhatCtlDirect:         "Es läuft direkt auf %s, ohne Genehmigung dort. Es wird genau einmal gesendet.",
 		textAnswerCtlDirect:       "ja, jetzt ausführen",
@@ -92,7 +94,8 @@ func ctlDirectGerman() map[kittui.TextID]string {
 		textCtlRanFailed:          "Die Aktion ist auf %s fehlgeschlagen.",
 		textCtlRanRunning:         "Die Aktion läuft auf %s noch.",
 		textCtlRanUnclear:         "Ausgang auf %s unklar.",
-		textCtlRanNote:            "Die Liste zeigt den Ausgang. Warum eine Aktion fehlschlug, zeigt nur dieser Host.",
+		textCtlRanNote:            "Die Liste zeigt den Ausgang.",
+		textCtlRanFailedNote:      "Warum sie fehlschlug, zeigt nur dieser Host.",
 		textCtlRanUnclearNote:     "Es ist unklar, ob die Aktion gelaufen ist. Sende sie nicht erneut, bevor du es weißt.",
 	}
 }

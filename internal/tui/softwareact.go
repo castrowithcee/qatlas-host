@@ -12,6 +12,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+	"github.com/castrowithcee/qatlas-host/internal/tuiparts"
 )
 
 // The actions on a recipe. Install, take over and the settings open the form of the settings of the recipe first,
@@ -130,24 +131,8 @@ func (m *Model) openRecipeForm(r recipeRow, a recipeAct) tea.Cmd {
 	fields := make([]kittui.FormField, 0, len(r.rec.Settings))
 	secret := false
 	for _, s := range r.rec.Settings {
-		f := kittui.FormField{ID: kittui.FieldID(s.Key), Kind: kittui.FieldText, Label: dataLabel(s.Label.In(lang)), Hint: dataLabel(s.Help.In(lang))}
-		value := m.storedOrDefault(r, s)
-		switch {
-		case s.Secret():
-			f.Kind, secret = s.Kind, true
-		case s.Kind == kittui.FieldChoice:
-			f.Kind = kittui.FieldChoice
-			for _, c := range s.Choices {
-				f.Choices = append(f.Choices, kittui.Choice{ID: kittui.ChoiceID(c), Text: c})
-			}
-			if value == "" {
-				value = s.Choices[0]
-			}
-			f.Value.Choice = kittui.ChoiceID(value)
-		default:
-			f.Value.Text = value
-		}
-		fields = append(fields, f)
+		secret = secret || s.Secret()
+		fields = append(fields, tuiparts.SettingField(s.Kind, s.Key, s.Label.In(lang), s.Help.In(lang), m.storedOrDefault(r, s), s.Choices))
 	}
 	form := m.newSettingsForm(formRecipe, textTitleRecipe, fields)
 	if form == nil {
@@ -187,10 +172,8 @@ func (m *Model) submitRecipe(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 		switch {
 		case s.Secret() && val.Text != "":
 			secret[s.Key] = val.Text
-		case s.Kind == kittui.FieldChoice:
-			plain[s.Key] = string(val.Choice)
-		case !s.Secret() && strings.TrimSpace(val.Text) != "":
-			plain[s.Key] = strings.TrimSpace(val.Text)
+		case !s.Secret() && tuiparts.SettingValue(s.Kind, val) != "":
+			plain[s.Key] = tuiparts.SettingValue(s.Kind, val)
 		}
 	}
 	check := r.rec.CheckSecrets

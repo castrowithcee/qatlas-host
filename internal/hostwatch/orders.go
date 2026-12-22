@@ -23,17 +23,48 @@ func (w *Watch) Permissions(p pairings.Pairing) (control.StationPermissionsResul
 	return res, proposalError(p, err, "the question")
 }
 
-// SendOrder signs the order for the restart of a service for the host of p and no other, and sends it once.
+// updateActions are the actions of the host administration behind the OrderUpdates words. Security updates are ordered
+// without a name, and the host takes those it has.
+var updateActions = map[string]string{
+	control.OrderUpdatesAll: "packages.upgrade", control.OrderUpdatesSecurity: "packages.upgrade-security", control.OrderUpdatesRefresh: "packages.refresh",
+}
+
+// orderOf translates a into the action it stands for.
+func orderOf(a control.ControlOrderArgs) (action string, args []string, err error) {
+	named := 0
+	for _, v := range []string{a.RestartService, a.Updates, a.Recipe} {
+		if v != "" {
+			named++
+		}
+	}
+	switch {
+	case !orderNumber.MatchString(a.Number) || named != 1 || a.Recipe == "" && (a.Configure || len(a.Settings) > 0):
+	case serviceName.MatchString(a.RestartService):
+		return "service.restart", []string{a.RestartService}, nil
+	case updateActions[a.Updates] != "":
+		return updateActions[a.Updates], nil, nil
+	case recipeName.MatchString(a.Recipe):
+		if !settingsShaped(a.Settings) {
+			break
+		}
+		return recipeAction(a.Configure), append([]string{a.Recipe}, a.Settings...), nil
+	}
+	return "", nil, control.NewError(control.CodeInvalid, "an order names one change, the full name of a service such as nginx.service, "+
+		"the updates or a recipe, and a number of 32 hexadecimal digits")
+}
+
+// SendOrder signs the order of a for the host of p and no other, and sends it once.
 func (w *Watch) SendOrder(p pairings.Pairing, a control.ControlOrderArgs) (control.StationOrderResult, error) {
 	var none control.StationOrderResult
-	if !serviceName.MatchString(a.RestartService) || !orderNumber.MatchString(a.Number) {
-		return none, control.NewError(control.CodeInvalid, "an order names the full name of a service, such as nginx.service, and a number of 32 hexadecimal digits")
+	action, args, err := orderOf(a)
+	if err != nil {
+		return none, err
 	}
 	keys, err := w.keys()
 	if err != nil {
 		return none, err
 	}
-	order := stationorder.New(p.HostKeyFingerprint, p.ID, "service.restart", []string{a.RestartService}, time.Now())
+	order := stationorder.New(p.HostKeyFingerprint, p.ID, action, args, time.Now())
 	order.Number = a.Number
 	signed, err := stationorder.Sign(keys.Find(p.KeyFingerprint), order)
 	if err != nil {

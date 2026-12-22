@@ -6,11 +6,13 @@
                                                                                 
   GRUPPE    ZUSTAND  BIS                                                        
   ──────────────────────                                                        
-> services  aus      -                                                          
+> recipes   aus      -                                                          
+  services  aus      -                                                          
+  updates   aus      -                                                          
   Zugang    nie      -                                                          
                                                                                 
-    Dienste dieses Hosts neu starten, außer denen, von denen der Zugang zu ihm  
-    oder sein Schutz abhängt, etwa SSH, ein VPN oder die Firewall.              
+    Software aus einer festen Liste mit root-Rechten installieren und           
+    einstellen. Nie mit einem Geheimnis, kein Port wird geöffnet.               
                                                                                 
   Ohne Freigabe ausgeführt                                                      
     2026-10-27 08:15  service.restart  erledigt                                 
@@ -18,7 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
-                                                                                
 [ enter einschalten ] [ esc Zurück ] [ m Menü ] [ R Neu laden ] [ q Beenden ]   
-[ ? Hilfe ] [ k Aktionen ]                                    ↑/↓ Auswählen  1/2
+[ ? Hilfe ] [ k Aktionen ]                                    ↑/↓ Auswählen  1/4

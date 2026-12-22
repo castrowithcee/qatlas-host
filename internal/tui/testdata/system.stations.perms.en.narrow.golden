@@ -6,11 +6,13 @@
                                                                                 
   GROUP     STATE  UNTIL                                                        
   ──────────────────────                                                        
-> services  off    -                                                            
+> recipes   off    -                                                            
+  services  off    -                                                            
+  updates   off    -                                                            
   Access    never  -                                                            
                                                                                 
-    Restart services of this host, except those the access to it or its         
-    protection depends on, such as SSH, a VPN or the firewall.                  
+    Install and set up software from a fixed list, as root. Never with a secret,
+    and no port is opened.                                                      
                                                                                 
   Run without an approval                                                       
     2026-10-27 08:15  service.restart  done                                     
@@ -18,7 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
-                                                                                
 [ enter turn on ] [ esc back ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]    
-[ k actions ]                                                    ↑/↓ choose  1/2
+[ k actions ]                                                    ↑/↓ choose  1/4

@@ -1,20 +1,20 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    Übersicht   Host   Sicherheit   Backups   Überwachung   Software   Netzwerk   Deployment  [Leitstelle]  Plattform    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Vorschlag: Rezept installieren                                                                                        
+  Rezept installieren oder einstellen                                                                                   
                                                                                                                         
-Schlägt vor, ein Software-Rezept mit seinen Standardeinstellungen zu installieren.                                      
+Schlägt vor, ein Software-Rezept zu installieren oder das auf dem Host installierte einzustellen.                       
                                                                                                                         
                    ╔═══════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Rezept           ║ borg                                                                                            ▾ ║
                    ╚═══════════════════════════════════════════════════════════════════════════════════════════════════╝
-                   Angeboten werden nur Rezepte, die sich ohne Einstellungen installieren lassen.                       
+                   Angeboten werden nur Rezepte, die sich von hier installieren oder einstellen lassen.                 
+                   ╭───────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Aktion           │ installieren                                                                                    ▾ │
+                   ╰───────────────────────────────────────────────────────────────────────────────────────────────────╯
                    ╭───────────────────────────────────────────────────────────────────────────────────────────────────╮
   Grund (optional) │ leer                                                                                              │
                    ╰───────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

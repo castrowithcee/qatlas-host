@@ -14,15 +14,15 @@
 │ Last 1/5/15 min          0.50 / 0.40 / 0.30          │
 │ Speicher                 2.0 GiB / 8.0 GiB  25 %     │
 │ Swap                     0 B / 2.0 GiB  0 %          │
-│ Alarme                   2                           │
 │ ╔═ Vorschlag: Updates einspielen ══════════════════╗ │
 │ ║ ⚠ Dem Host web.example.org vorschlagen, alle     ║ │
 │ ║   verfügbaren Updates einzuspielen?              ║ │
 │ ║                                                  ║ │
-╰─║ Auf web.example.org ändert sich nichts, bis dort ║─╯
-╭─║ ein Admin den Vorschlag übernimmt. Der Host      ║─╮
-│ ║ prüft ihn mit seinen eigenen Regeln und kann ihn ║ │
-╰─║ ablehnen.                                        ║─╯
+│ ║ Auf web.example.org ändert sich nichts, bis dort ║ │
+╰─║ ein Admin den Vorschlag übernimmt. Der Host      ║─╯
+╭─║ prüft ihn mit seinen eigenen Regeln und kann ihn ║─╮
+│ ║ ablehnen.                                        ║ │
+╰─║ Der Host wird nicht neu gestartet.               ║─╯
 ╭─║                                                  ║─╮
 │ ║ [ ja, Vorschlag senden ]  [ enter abbrechen ]    ║ │
 │ ║ y ja, Vorschlag senden  n/esc/enter abbrechen    ║ │

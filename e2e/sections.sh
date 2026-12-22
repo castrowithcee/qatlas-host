@@ -47,6 +47,7 @@ host-setup     scenario_host_setup_file
 host-setup     scenario_host_setup_recipes
 host-resources scenario_host_resources
 software       scenario_software
+control-software scenario_control_software
 epel           scenario_epel
 tailscale      scenario_tailscale
 docker         scenario_docker
@@ -181,6 +182,7 @@ host-tui       install
 host-setup     install
 host-resources install
 software       install
+control-software install
 epel           install
 tailscale      install
 docker         install
@@ -231,6 +233,7 @@ firewalld
 firewalld-containers
 host-setup
 software
+control-software
 epel
 tailscale
 docker

@@ -13,12 +13,12 @@
   Der Reiter Änderungen nimmt die Einladung zurück. Die Leitstelle kann außerdem
   die Schlüssel der Backups dieses Hosts verwahren, jeden so verschlüsselt, dass
   nur sie ihn liest. Koppelt sie ohne dies, bleibt sie ohne die Schlüssel.      
-  services: Dienste dieses Hosts neu starten, außer denen, von denen der Zugang 
-  zu ihm oder sein Schutz abhängt, etwa SSH, ein VPN oder die Firewall.         
+  recipes: Software aus einer festen Liste mit root-Rechten installieren und    
+  einstellen. Nie mit einem Geheimnis, kein Port wird geöffnet.                 
+  services: Dienste neu starten, außer denen für Zugang und Schutz, etwa SSH.   
+  updates: Updates mit root-Rechten einspielen. Nie ein Neustart des Hosts.     
+  Automatische Updates bleiben ein Vorschlag.                                   
   $ sudo qhost control invite --confirm --output json --expires=1h --id=camp    
-    --role=propose --own-server=services --keep-backup-keys=true                
-                                                                                
-                                                                                
-                                                                                
+    --role=propose --own-server=recipes,services,updates --keep-backup-keys=true
                                                                                 
 [ y ja, mit sudo ] [ n/esc/enter abbrechen ] [ k Aktionen ]                     

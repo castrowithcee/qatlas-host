@@ -39,9 +39,9 @@ func (o orderAnswer) MarshalJSON() ([]byte, error) {
 
 func quicken(t *testing.T) {
 	t.Helper()
-	poll, wait := orderPoll, orderWait
-	orderPoll, orderWait = time.Millisecond, 100*time.Millisecond
-	t.Cleanup(func() { orderPoll, orderWait = poll, wait })
+	poll, wait, long := orderPoll, orderWait, longOrderWait
+	orderPoll, orderWait, longOrderWait = time.Millisecond, 100*time.Millisecond, 100*time.Millisecond
+	t.Cleanup(func() { orderPoll, orderWait, longOrderWait = poll, wait, long })
 }
 
 func restart(t *testing.T, b fakeBackend, args ...string) (code int, stdout, stderr string) {

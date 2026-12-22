@@ -3,6 +3,7 @@ package stationtui
 import (
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -164,7 +165,7 @@ func (u person) changesGroupAndWay(*pairclienttest.Invited) {
 
 func (u person) proposes(*pairclienttest.Invited) {
 	u.Helper()
-	u.p.Press("enter", "I")
+	u.p.Press("enter", "I", "down")
 	paste(u.p, "monthly")
 	u.p.Press("f2", "y")
 	u.p.Press("esc", "end")
@@ -279,7 +280,7 @@ func TestEveryProposalReachesTheStation(t *testing.T) {
 		if c.want.Recipe != "" && got.Recipe != "" {
 			got.Recipe = c.want.Recipe
 		}
-		if got != c.want {
+		if !reflect.DeepEqual(got, c.want) {
 			t.Errorf("%s sent %+v, want %+v", c.key, got, c.want)
 		}
 		if u.model().windows.Active() {
