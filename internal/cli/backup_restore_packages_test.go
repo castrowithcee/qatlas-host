@@ -31,3 +31,22 @@ func TestBackupRestorePackagesShowsTheEntriesAndChangesNothingUnconfirmed(t *tes
 		t.Errorf("adding what is never taken: code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 }
+
+func TestBackupRestoreRecipesShowsTheDataRoot(t *testing.T) {
+	useHostFixture(t, 0)
+	data, _ := json.Marshal(hostdescription.Description{Format: 1,
+		Software: hostdescription.Software{Recipes: []hostdescription.Recipe{{Name: "docker", Status: "installed"}, {Name: "restic", Status: "installed"}}}})
+	useCompare(t, hostchange.SnapshotRecord{Description: data}, nil)
+	old := restoreRecipes
+	t.Cleanup(func() { restoreRecipes = old })
+	restoreRecipes = func(context.Context, string, string) (hostchange.RecipeChecks, error) {
+		return hostchange.RecipeChecks{Recipes: []hostchange.RecipeCheck{{Name: "docker"}},
+			Docker: &hostchange.DockerConfigCheck{DataRoot: "/srv/docker", Keys: []string{"data-root"}}}, nil
+	}
+	code, stdout, _ := run(t, "backup", "restore-recipes", "disk", "0123abcd", "--output", "json")
+	for _, want := range []string{"recipe:docker", "data-root /srv/docker", "recipe:restic", "holds no settings"} {
+		if code != 2 || !strings.Contains(stdout, want) {
+			t.Errorf("code %d, stdout lacks %q: %q", code, want, stdout)
+		}
+	}
+}

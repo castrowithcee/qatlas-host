@@ -200,6 +200,16 @@ Example:
 Example:
   sudo qhost backup restore-packages offsite 1a2b3c4d --confirm`,
 
+	"backup restore-recipes": `restore-recipes installs the software recipes of the old server with their settings and gives Docker its old daemon.json.
+
+- Without --confirm it lists every entry with its state and whether it is taken over, and changes nothing (exit code 2); --skip and --add change the choice.
+- A recipe or a daemon.json that is here is never replaced; Docker comes first and takes the old file only before it holds containers or volumes.
+- A data-root in that file moves images, containers and volumes there; the list shows it. Secrets of settings are not in the backup.
+- Each entry ends as applied, present or skipped with the reason. Each installed recipe has its own journal entry to undo. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-recipes offsite 1a2b3c4d --confirm`,
+
 	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
 
 - Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.

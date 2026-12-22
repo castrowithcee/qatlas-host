@@ -40,18 +40,26 @@ const backupRestorePackagesLong = "restore-packages brings the package sources a
 	"snapshot counts as foreign input; an agent cannot run this command."
 
 func newBackupRestorePackagesCommand(program *cobracli.Program) *cobra.Command {
+	return newRestoreStepCommand(program, "restore-packages", "Set up the package sources and packages of the old server from a snapshot (needs root)",
+		backupRestorePackagesLong, hostchange.ActionBackupRestorePackages, packageStep)
+}
+
+// newRestoreStepCommand is the command of one step of the restore of a host: it lists the entries of the step with the
+// choice of the person and, when confirmed, runs the action with the chosen ones.
+func newRestoreStepCommand(program *cobracli.Program, use, short, long, actionID string,
+	step func(ctx context.Context, target, snapshot string) ([]hostrestore.Entry, error)) *cobra.Command {
 	var gate *cobracli.Gate
 	var choice hostrestore.Selection
 	cmd := &cobra.Command{
-		Use:   "restore-packages <target> <snapshot> [--skip <id>]... [--add <id>]...",
-		Short: "Set up the package sources and packages of the old server from a snapshot (needs root)",
-		Long:  backupRestorePackagesLong,
+		Use:   use + " <target> <snapshot> [--skip <id>]... [--add <id>]...",
+		Short: short,
+		Long:  long,
 		Args:  cobra.ExactArgs(2),
 		RunE: func(c *cobra.Command, args []string) error {
-			if err := requireRoot("backup restore-packages"); err != nil {
+			if err := requireRoot("backup " + use); err != nil {
 				return err
 			}
-			entries, err := packageStep(c.Context(), args[0], args[1])
+			entries, err := step(c.Context(), args[0], args[1])
 			if err != nil {
 				return restoreReadFailure(err)
 			}
@@ -60,7 +68,7 @@ func newBackupRestorePackagesCommand(program *cobracli.Program) *cobra.Command {
 			}
 			chosen := hostrestore.Chosen(entries)
 			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			action := append([]string{hostchange.ActionBackupRestorePackages, args[0], args[1]}, chosen...)
+			action := append([]string{actionID, args[0], args[1]}, chosen...)
 			switch {
 			case len(chosen) == 0:
 				return printRestoreResults(c, program, hostrestore.Results(entries, nil))

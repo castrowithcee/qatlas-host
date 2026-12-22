@@ -46,6 +46,7 @@ func registerBackupRestoreActions(r *Registry) error {
 		{ID: ActionBackupRestoreFiles, Plan: planBackupRestoreFiles},
 		{ID: ActionBackupRestoreStack, Plan: planBackupRestoreStack},
 		{ID: ActionBackupRestorePackages, Plan: planBackupRestorePackages},
+		{ID: ActionBackupRestoreRecipes, Plan: planBackupRestoreRecipes},
 	} {
 		if err := r.Register(d); err != nil {
 			return err
