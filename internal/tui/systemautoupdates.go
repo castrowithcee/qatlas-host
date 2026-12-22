@@ -18,7 +18,7 @@ import (
 // installed only when the person confirmed that question.
 
 // formAutoUpdates is the form that chooses the updates and the restart.
-const formAutoUpdates formKind = formStationPair + 1
+const formAutoUpdates formKind = formControl + 1
 
 const (
 	fieldAutoSelect = "select"

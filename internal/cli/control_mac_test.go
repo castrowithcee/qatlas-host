@@ -22,7 +22,7 @@ func TestTheProgramForMacOSNamesEveryCommandItLacks(t *testing.T) {
 	var top, control []string
 	for _, c := range root.Commands() {
 		switch {
-		case topics[c.Name()] || c.Name() == "version" || c.Name() == "help" || c.Name() == "completion":
+		case topics[c.Name()] || c.Name() == "version" || c.Name() == "help" || c.Name() == "completion" || c.Name() == "tui":
 		case c.Name() == "control":
 			for _, sub := range c.Commands() {
 				control = append(control, sub.Name())

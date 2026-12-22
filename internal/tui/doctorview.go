@@ -77,7 +77,7 @@ func (m *Model) coverInput() (kittui.InputFocus, bool) {
 	case m.clogShown():
 		return m.clog.view.Input(), true
 	case m.area == areaControl:
-		return m.controlInput(), true
+		return m.ctl.Input(), true
 	case m.area == areaChanges:
 		return m.changesPageInput(), true
 	case (m.area == areaBackups || m.area == areaSecurity) && m.set.form != nil:
