@@ -65,11 +65,18 @@ func (o *own) Open(c *cobra.Command, first bool) error {
 	return nil
 }
 
+func (e Env) refuseAgent() error {
+	if e.agent == nil || !e.agent() {
+		return nil
+	}
+	return &cli.Failure{Code: output.CodePermission, Message: "the control station of a person is not for an agent",
+		NextStep: "Ask the person who owns this computer to run the command."}
+}
+
 // begin refuses an agent and starts the network of the station, which waits for the command.
 func (o *own) begin(c *cobra.Command) (vault.State, error) {
-	if o.env.agent != nil && o.env.agent() {
-		return vault.StateAbsent, &cli.Failure{Code: output.CodePermission, Message: "the control station of a person is not for an agent",
-			NextStep: "Ask the person who owns this computer to run the command."}
+	if err := o.env.refuseAgent(); err != nil {
+		return vault.StateAbsent, err
 	}
 	o.ctx, o.stop = signal.NotifyContext(c.Context(), os.Interrupt)
 	// What the command asks and runs from here on ends with Ctrl-C.

@@ -99,7 +99,8 @@ func (e Env) open(c *cobra.Command, name, action string, root bool) (Backend, er
 const ownHelp = "\n\nWhere the host service is not the control station of this computer, or there is none, your own control station answers\n" +
 	"instead, without root and without sudo: its keys, the hosts it is coupled to and the backup keys it keeps lie in a vault\n" +
 	"in ~/.qatlas/qhost/control that a passphrase asked at the terminal opens ('qhost control passphrase' changes it), on\n" +
-	"Linux and on macOS. The first 'qhost control redeem' makes it and shows its recovery key once."
+	"Linux and on macOS. The interface that 'qhost' opens or the first\n" +
+	"'qhost control redeem' makes it and shows its recovery key once."
 
 // onThisHost says in the text of a command what holds for the own station of a person: no sudo and no service. A command
 // that runs on a coupled host keeps its sudo, so only what runs here is named.
