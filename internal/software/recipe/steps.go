@@ -58,7 +58,12 @@ func (s Source) hasRPM() bool { return s.RPMBaseURL != "" || s.RPMKey != "" }
 type File struct {
 	Path     string
 	Template string
+	// Backend, when set, has the step write only on a host of that package manager ("apt" or "dnf").
+	Backend string
 }
+
+// hostBackend is the word by which a template tells the package manager of the host; no setting can have it.
+const hostBackend = "host.backend"
 
 // Service starts a service now and at every boot; on configure it restarts the service if it runs.
 type Service struct{ Unit string }
@@ -223,7 +228,10 @@ func (f File) validate() error {
 	return checkPath(f.Path)
 }
 func (f File) files() []string { return []string{f.Path} }
-func (f File) render(r Recipe, _ string, values map[string]string) ([]RenderedFile, error) {
+func (f File) render(r Recipe, backend string, values map[string]string) ([]RenderedFile, error) {
+	if f.Backend != "" && f.Backend != backend {
+		return nil, nil
+	}
 	raw, err := fsReadFile(r, f.Template)
 	if err != nil {
 		return nil, err
@@ -233,7 +241,7 @@ func (f File) render(r Recipe, _ string, values map[string]string) ([]RenderedFi
 		return nil, fmt.Errorf("template %s: %w", f.Template, err)
 	}
 	// Only the non-secret settings are data: a template naming a secret fails here, on a missing key.
-	data := map[string]string{}
+	data := map[string]string{hostBackend: backend}
 	for _, s := range r.Settings {
 		if v, ok := values[s.Key]; ok && !s.Secret() {
 			data[s.Key] = v

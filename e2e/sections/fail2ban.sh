@@ -12,8 +12,8 @@
 # sudo (a password prompt is answered when sudo asks one): fail2ban no longer bans the address and the list is empty.
 # With a short first block set with software configure, the second ban of the same address lasts twice as long.
 # Removing the recipe ends the section, and what the packages leave is purged, so the host has the packages it had before.
-# On the Rocky Linux hosts the packages come from the copy of EPEL that the section epel serves: the recipe sets EPEL up
-# and installs fail2ban-server without fail2ban-firewalld, so that firewalld stays out of every jail.
+# On the Rocky Linux hosts the jail bans through the own action of qhost, and the packages come from the copy of EPEL that
+# the section epel serves: the recipe sets EPEL up and installs fail2ban-server without fail2ban-firewalld, so that firewalld stays out of every jail.
 # Needs install: the host service, the release and the journal of the host changes. The root helper, which alone
 # reads the bans, comes with an update only; the section sets it up with the repair of the doctor. It uses the
 # helpers of the sections software and epel.
@@ -232,15 +232,17 @@ scenario_fail2ban() {
 		[ -z "$(package_version fail2ban-firewalld)" ] || fail 'software install fail2ban brought fail2ban-firewalld'
 		;;
 	esac
+	# On the RHEL family the jail bans through the own action of qhost, which has no grep -P.
+	case $host_os in rocky*) f2b_action=qhost-nftables ;; *) f2b_action=nftables-multiport ;; esac
 	conf=$(docker exec "$host" cat /etc/fail2ban/jail.d/qhost.local) || fail 'software install did not write jail.d/qhost.local'
-	for want in '[sshd]' 'enabled = true' 'banaction = nftables-multiport' 'backend = systemd' 'bantime = 5m' 'bantime.increment = true' 'maxretry = 3' \
+	for want in '[sshd]' 'enabled = true' "banaction = $f2b_action" 'backend = systemd' 'bantime = 5m' 'bantime.increment = true' 'maxretry = 3' \
 		'ignoreip = 127.0.0.1/8 ::1'; do
 		printf '%s\n' "$conf" | grep -qxF "$want" || fail "jail.d/qhost.local lacks the line '$want': $conf"
 	done
 	[ "$(software_status fail2ban)" = installed ] || fail "software list shows $(software_status fail2ban) after software install, want installed"
 	wait_for 'the jail sshd' 30 docker exec "$host" fail2ban-client status sshd
 	out=$(docker exec "$host" fail2ban-client get sshd actions 2>&1)
-	printf '%s\n' "$out" | grep -qx 'nftables-multiport' || fail "the jail sshd does not ban with nftables-multiport: $out"
+	printf '%s\n' "$out" | grep -qx "$f2b_action" || fail "the jail sshd does not ban with $f2b_action: $out"
 	[ "$(docker exec "$host" fail2ban-client get sshd maxretry)" = 3 ] || fail 'the jail sshd does not take maxretry from the file of qhost'
 
 	step 'failed SSH logins from another container of the test network get its address banned'

@@ -64,6 +64,8 @@ func Fail2ban() recipe.Recipe {
 			recipe.Space{Dir: "/var/lib/fail2ban", Setting: recipe.BanMemory, BytesPerDay: 2 << 20},
 			epelStep(),
 			recipe.Package{Names: []string{"fail2ban", "python3-systemd", "nftables"}, RPMNames: []string{"fail2ban-server", "python3-systemd", "nftables"}},
+			// The jail of qhost names its own action on the RHEL family, where SELinux denies fail2ban what grep -P needs.
+			recipe.File{Path: "/etc/fail2ban/action.d/qhost-nftables.conf", Template: "fail2ban-nftables.conf.tmpl", Backend: "dnf"},
 			recipe.File{Path: "/etc/fail2ban/jail.d/qhost.local", Template: "fail2ban-qhost.local.tmpl"},
 			recipe.File{Path: "/etc/fail2ban/fail2ban.d/qhost.local", Template: "fail2ban-memory.local.tmpl"},
 			recipe.Service{Unit: "fail2ban.service"},
