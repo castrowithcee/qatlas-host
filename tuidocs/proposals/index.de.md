@@ -9,6 +9,7 @@ Vorschläge sind Änderungen, die Menschen ohne Root zur Prüfung eingereicht ha
 - {up} und {down} wählen eine Zeile.
 - {enter} öffnet den Vorschlag, damit du Inhalt und Wirkung liest.
 - {search} filtert die Zeilen nach deiner Eingabe. {back} hebt den Filter auf.
+- {toggle} hakt einen offenen Vorschlag an. Mit Haken entscheiden {approve} und {reject} sie zusammen. Eine Zeile über der Liste nennt ihre Zahl.
 - {reload} liest die Liste neu.
 - {menu} wechselt in einen anderen Bereich und {quit} beendet.
 

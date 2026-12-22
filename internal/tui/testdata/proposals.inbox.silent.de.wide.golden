@@ -4,13 +4,13 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Der Deploy-Dienst rootless:alice antwortet nicht, seine Vorschläge fehlen: no answer                                  
                                                                                                                         
-  BEREICH              ART              VON  BEGRÜNDUNG                                 LÄUFT AB     ZUSTAND            
-  ─────────────────────────────────────────────────────────────────────────────────────────────────────────────         
-  Host                 Host-Änderung    ada  -                                          11-13 09:00  offen              
-> Deployment (system)  Wartungsfenster  ana  -                                          11-13 12:00  offen              
-  Host                 Host-Änderung    ben  Cleo needs to build images for the demo …  11-13 16:00  offen              
-  Host                 Host-Änderung    ada  -                                          11-12 12:00  angewendet         
-  Host                 Host-Änderung    ben  -                                          11-11 08:00  abgelehnt          
+      BEREICH              ART              VON  BEGRÜNDUNG                                 LÄUFT AB     ZUSTAND        
+      ─────────────────────────────────────────────────────────────────────────────────────────────────────────────     
+  [ ] Host                 Host-Änderung    ada  -                                          11-13 09:00  offen          
+> [ ] Deployment (system)  Wartungsfenster  ana  -                                          11-13 12:00  offen          
+  [ ] Host                 Host-Änderung    ben  Cleo needs to build images for the demo …  11-13 16:00  offen          
+  [ ] Host                 Host-Änderung    ada  -                                          11-12 12:00  angewendet     
+  [ ] Host                 Host-Änderung    ben  -                                          11-11 08:00  abgelehnt      
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-[ f filtern ] [ enter Details ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ ? Hilfe ] [ k Aktionen ]     2/5
+[ f filtern ] [ enter Details ] [ / Suchen ] [ m Menü ] [ R Neu laden ] [ q Beenden ] [ space markieren ] [ ? Hilfe ]   
+[ k Aktionen ]                                                                                        ↑/↓ Auswählen  2/5

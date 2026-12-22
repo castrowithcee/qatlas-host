@@ -85,9 +85,5 @@ func (m *Model) groupButtons() []kittui.Hint {
 }
 
 func (m *Model) hostProposalButtons() []kittui.Hint {
-	info, ok := m.selectedHostProposal()
-	if !ok {
-		return nil
-	}
-	return m.hostDecisionHints(info)
+	return m.hostListDecisions()
 }

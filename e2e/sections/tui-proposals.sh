@@ -339,5 +339,27 @@ scenario_tui_proposal_kinds() {
 	done
 	out=$(qd notify remove --engine system prop-hook --yes) || fail "notify remove prop-hook failed: $out"
 	if qd --output json notify list --engine system | grep -q '"prop-hook"'; then fail 'the channel prop-hook remains'; fi
+
+	step 'two proposals are ticked in Overview > Proposals and rejected together'
+	id=$(prop_submit_kind window '{"start":"03:00"}')
+	[ -n "$id" ] || fail 'the first proposal to reject has no id'
+	prop_tui
+	id2=$(prop_submit_kind window '{"start":"04:00"}')
+	[ -n "$id2" ] || fail 'the second proposal to reject has no id'
+	tui_area overview/proposals
+	tui_send R
+	tui_wait 'Proposals (2)' 15
+	tui_send Space
+	tui_send Down
+	tui_send Space
+	tui_wait '2 selected' 10
+	tui_send x
+	tui_wait 'Reject proposals' 10
+	tui_send F2
+	tui_wait 'Reject 2 proposals?' 30
+	tui_send y
+	tui_wait 'The sequence has ended.' 60
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	[ "$(prop_state "$id")" = rejected ] && [ "$(prop_state "$id2")" = rejected ] || fail 'the two proposals are not rejected'
 	log "scenario: the proposals of a stack's settings, the window and a webhook channel were approved in the interface and applied; settings and window are back, the channel is removed"
 }

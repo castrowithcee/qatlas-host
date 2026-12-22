@@ -256,6 +256,10 @@ type Model struct {
 	send     func(tea.Msg)
 	ov       overviewState
 	inbox    inboxState
+	// ticks are the ticked proposals of each list with their fingerprint; batch decides them together.
+	ticks    map[string]map[propRef]string
+	batch    *propBatch
+	batchGen int
 	// decision is the decision about a proposal under way, after which the next open one is shown.
 	decision *propDecision
 	// dv is the findings view of the doctor.
@@ -291,6 +295,7 @@ func newModel(c config) (*Model, error) {
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
 		inbox: inboxState{tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]inboxRow{}},
+		ticks: map[string]map[propRef]string{},
 		euid:  defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, hosts: c.hosts, ctl: controlState{areaSrc: c.controlArea}, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}, orders: c.orders}
 	if m.ctx == nil {
 		m.ctx = context.Background()

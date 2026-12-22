@@ -2,13 +2,13 @@
   Overview Host Security Backups Monitoring Software Network[Deployment]Platform
   Stacks Changes Runs Containers(Proposals)| Credentials Maintenance window +3› 
 ────────────────────────────────────────────────────────────────────────────────
-  KIND          FROM  REASON                  SUBMITTED    EXPIRES      STATE   
-  ──────────────────────────────────────────────────────────────────────────────
-> stack folder  ana   The demo stacks live …  10-30 16:00  11-13 16:00  open    
-  stack folder  ben   Clone the shared demo…  10-30 09:00  11-13 09:00  open    
-  network-rule  ana   -                       10-29 12:00  11-12 12:00  open    
-  stack folder  ben   -                       10-28 08:00  11-11 08:00  rejected
-  stack folder  ana   -                       10-27 15:00  11-10 15:00  failed  
+      KIND          FROM  REASON              SUBMITTED    EXPIRES      STATE   
+      ──────────────────────────────────────────────────────────────────────────
+> [ ] stack folder  ana   The demo stacks l…  10-30 16:00  11-13 16:00  open    
+  [ ] stack folder  ben   Clone the shared …  10-30 09:00  11-13 09:00  open    
+  [ ] network-rule  ana   -                   10-29 12:00  11-12 12:00  open    
+  [ ] stack folder  ben   -                   10-28 08:00  11-11 08:00  rejected
+  [ ] stack folder  ana   -                   10-27 15:00  11-10 15:00  failed  
                                                                                 
                                                                                 
                                                                                 
@@ -20,5 +20,5 @@
                                                                                 
 warning: 3 open proposals wait for you. Open Overview > Proposals from the menu 
 (m) to review them.                                                             
-[ enter details ] [ / search ] [ m menu ] [ R reload ] [ q quit ] [ ? help ]    
-[ k actions ]                                                    ↑/↓ choose  1/5
+[ enter details ] [ / search ] [ space tick ] [ m menu ] [ R reload ] [ q quit ]
+[ ? help ] [ k actions ]                                         ↑/↓ choose  1/5

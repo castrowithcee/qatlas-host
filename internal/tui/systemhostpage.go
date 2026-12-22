@@ -26,10 +26,8 @@ func (m *Model) showHostProposals() tea.Cmd {
 // on Proposals, invite, pair and remove on Control stations; nil for any other key.
 func (m *Model) hostPageAction(id kittui.ActionID) func() tea.Cmd {
 	switch {
-	case m.sys.page == pageProposals && id == actApprove:
-		return func() tea.Cmd { return m.askHostProposal(true) }
-	case m.sys.page == pageProposals && id == actReject:
-		return m.askHostProposalReject
+	case m.sys.page == pageProposals:
+		return m.hostProposalKey(id)
 	case m.sys.page == pageStations && id == actRemove:
 		return m.askStationRemove
 	case m.sys.page == pageStations && id == actAdd:
@@ -40,6 +38,20 @@ func (m *Model) hostPageAction(id kittui.ActionID) func() tea.Cmd {
 		return m.askStationRekey
 	case m.sys.page == pageStations && id == actStationAccess:
 		return m.openStationAccess
+	}
+	return nil
+}
+
+// hostProposalKey approves or rejects on Host > Proposals: the ticked proposals, or else the one under the cursor.
+func (m *Model) hostProposalKey(id kittui.ActionID) func() tea.Cmd {
+	if act := m.tickedAction(id); act != nil {
+		return act
+	}
+	switch id {
+	case actApprove:
+		return func() tea.Cmd { return m.askHostProposal(true) }
+	case actReject:
+		return m.askHostProposalReject
 	}
 	return nil
 }

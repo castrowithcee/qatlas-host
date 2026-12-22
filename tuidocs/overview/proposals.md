@@ -14,6 +14,7 @@ Open proposals come first, the one that expires earlier on top. A row shows the 
 - {enter} opens the proposal the way its area does.
 - {filter} narrows the list to Host or Deployment and to one user or control station.
 - {approve} and {reject} decide the marked open proposal of the host right in the list. A proposal of a deploy service is decided in its view.
+- {toggle} ticks an open proposal. With ticks, {approve} and {reject} decide them together. A line above the list says how many are ticked.
 - {reload} reads the proposals again.
 
 After a decision the next open proposal of the list opens, in its order and filtering. When none is left the view closes and says so.

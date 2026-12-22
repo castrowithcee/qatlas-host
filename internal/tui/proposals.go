@@ -98,7 +98,7 @@ func proposalColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []k
 }
 
 func (m *Model) newProposalList(text kittui.Translator) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: proposalColumns(text, m.propTones), Keys: listKeys(),
+	l, err := kittui.NewList(kittui.ListSpec{Columns: proposalColumns(text, m.propTones), Keys: stackListKeys(), Ticks: true,
 		Search: kittui.SearchByKey, Empty: textPropEmpty}, m.keys.Page(onProposals), text)
 	if err == nil {
 		l.SetFocused(true)
@@ -215,6 +215,7 @@ func (m *Model) fillProposals() {
 	if err := m.propList.SetItems(append(items, m.handoverItems()...)); err != nil {
 		m.prop.err = err
 	}
+	m.applyTicks(string(areaProposals))
 	m.fillInbox()
 }
 
@@ -354,7 +355,8 @@ func (m *Model) proposalsView(width, height int) string {
 	case m.prop.err != nil:
 		return strings.Join(m.wrapped(2, kittui.StyleFail, m.errorText(m.prop.err), width), "\n")
 	}
-	return m.listView(m.propList, width, height, 0)
+	head := m.tickedHead(width)
+	return strings.Join(append(head, m.listView(m.propList, width, max(height-len(head), 1), len(head))), "\n")
 }
 
 func (m *Model) proposalDetailView(width, height int) string {
