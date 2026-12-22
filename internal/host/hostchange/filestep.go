@@ -341,6 +341,9 @@ func runRestoreStep(path string, input []byte, ops fileOps) error {
 }
 
 func restoreFile(st fileState, ops fileOps) error {
+	if st.Left {
+		return nil
+	}
 	if !st.Existed {
 		return restoreAbsentFile(st)
 	}

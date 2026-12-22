@@ -56,11 +56,13 @@ type sshPortState struct {
 	Socket bool  `json:"socket"`
 	// Service is the unit of SSH, sshd on the RHEL family; empty is ssh. Label says the change gave the port the SELinux
 	// type of SSH.
-	Service string     `json:"service,omitempty"`
-	Label   bool       `json:"selinux_label,omitempty"`
-	NewDir  bool       `json:"new_dir,omitempty"`
-	Config  fileState  `json:"config"`
-	Unit    *fileState `json:"unit,omitempty"`
+	Service string `json:"service,omitempty"`
+	Label   bool   `json:"selinux_label,omitempty"`
+	// Labels says, from before the change, that it gives the port that type, which the port does not have.
+	Labels bool       `json:"selinux_labels,omitempty"`
+	NewDir bool       `json:"new_dir,omitempty"`
+	Config fileState  `json:"config"`
+	Unit   *fileState `json:"unit,omitempty"`
 }
 
 // sshPortChange is one run of a port action: Capture fills in what the host is, Resolve turns it into commands.
@@ -198,7 +200,7 @@ func (c *sshPortChange) capture(ctx context.Context) (json.RawMessage, error) {
 	if err != nil {
 		return nil, err
 	}
-	return c.captureFiles()
+	return c.captureFiles(ctx)
 }
 
 func (c *sshPortChange) startTarget(ctx context.Context) error {
@@ -230,7 +232,10 @@ func (c *sshPortChange) finishTarget(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	if e, ok := PortTrial(entries); ok {
+	switch e, ok := PortTrial(entries); {
+	case ok && e.unfinished():
+		return refuseUnfinished(e)
+	case ok:
 		return Refusef("the change %s of the SSH port still waits for its confirmation; confirm it first with "+
 			"'sudo qhost host confirm %s' from a new login on port %d", e.ID, e.ID, p)
 	}
@@ -255,7 +260,7 @@ func PortTrial(entries []Entry) (Entry, bool) {
 }
 
 // captureFiles builds the drop-ins for the ports wanted and records both as they are.
-func (c *sshPortChange) captureFiles() (json.RawMessage, error) {
+func (c *sshPortChange) captureFiles(ctx context.Context) (json.RawMessage, error) {
 	var b strings.Builder
 	b.WriteString("# Written by qhost: the ports of SSH. Remove this file and reload ssh to go back.\n")
 	for _, p := range c.want {
@@ -266,6 +271,7 @@ func (c *sshPortChange) captureFiles() (json.RawMessage, error) {
 	if c.st.Config, err = captureFile(c.h.Root + SSHPortDropIn); err != nil {
 		return nil, err
 	}
+	c.st.Config.writes(ctx, c.config)
 	if c.st.Socket {
 		b.Reset()
 		b.WriteString("# Written by qhost: where ssh.socket listens for SSH. Remove this file, run systemctl daemon-reload and " +
@@ -282,8 +288,10 @@ func (c *sshPortChange) captureFiles() (json.RawMessage, error) {
 		if err != nil {
 			return nil, err
 		}
+		unit.writes(ctx, c.unit)
 		c.st.Unit = &unit
 	}
+	c.st.Labels = len(c.label) > 0
 	return json.Marshal(c.st)
 }
 
@@ -300,7 +308,7 @@ func (c *sshPortChange) seal(ctx context.Context) (json.RawMessage, error) {
 		}
 		c.st.Unit.After = &after
 	}
-	c.sealLabel(ctx)
+	c.h.sealLabel(ctx, &c.st)
 	return json.Marshal(c.st)
 }
 

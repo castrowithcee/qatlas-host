@@ -22,7 +22,12 @@ type rhelWorld struct {
 	failOn string
 }
 
-const zoneFile = "etc/firewalld/zones/public.xml"
+const (
+	zoneFile        = "etc/firewalld/zones/public.xml"
+	shippedZoneFile = "usr/lib/firewalld/zones/public.xml"
+	shippedZone     = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<zone>\n  <!-- comes with firewalld -->\n  <short>Public</short>\n" +
+		"  <service name=\"cockpit\"/>\n</zone>\n"
+)
 
 func (w *rhelWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 	if c.Builtin {
@@ -33,6 +38,9 @@ func (w *rhelWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 	if w.failOn != "" && strings.HasPrefix(line, w.failOn) {
 		return nil, errors.New("exit status 1")
 	}
+	if _, err := os.Stat(w.path("usr/sbin/firewalld")); err != nil && strings.Contains(line, "-- firewalld") {
+		return nil, errors.New("Unit firewalld.service not loaded")
+	}
 	switch {
 	case strings.HasPrefix(line, "dnf -y install"):
 		return nil, w.install()
@@ -42,7 +50,7 @@ func (w *rhelWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 		for _, l := range []string{layerRuntime, layerPermanent} {
 			w.firewalld.change(l, c.Argv[2])
 		}
-		return nil, os.WriteFile(w.path(zoneFile), []byte("<zone/>\n"), 0o600)
+		return nil, w.addToZone(c.Argv[2])
 	case line == "systemctl start -- firewalld":
 		w.kind = fwFirewalld
 	case line == "systemctl stop -- firewalld":
@@ -55,11 +63,28 @@ func (w *rhelWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 	return nil, nil
 }
 
+// addToZone writes the whole zone anew, as firewalld does, with what the option opens.
+func (w *rhelWorld) addToZone(option string) error {
+	zone, err := os.ReadFile(w.path(zoneFile))
+	if err != nil {
+		zone, _ = os.ReadFile(w.path(shippedZoneFile))
+	}
+	entry := "  <service name=\"ssh\"/>\n"
+	if p, ok := strings.CutPrefix(option, "--add-port="); ok {
+		entry = "  <port port=\"" + strings.TrimSuffix(p, "/tcp") + "\" protocol=\"tcp\"/>\n"
+	}
+	text := strings.Replace(strings.Replace(string(zone), "  <!-- comes with firewalld -->\n", "", 1), "</zone>", entry+"</zone>", 1)
+	return os.WriteFile(w.path(zoneFile), []byte(text), 0o600)
+}
+
 func (w *rhelWorld) install() error {
-	for _, d := range []string{"usr/sbin", "etc/firewalld/zones"} {
+	for _, d := range []string{"usr/sbin", "etc/firewalld/zones", "usr/lib/firewalld/zones"} {
 		if err := os.MkdirAll(w.path(d), 0o755); err != nil {
 			return err
 		}
+	}
+	if err := os.WriteFile(w.path(shippedZoneFile), []byte(shippedZone), 0o644); err != nil {
+		return err
 	}
 	return os.WriteFile(w.path("usr/sbin/firewalld"), nil, 0o755)
 }
@@ -131,7 +156,7 @@ func TestFirewalldEnableInstallsOpensSSHBeforeTheStartAndItsUndoRemovesAll(t *te
 	if err != nil || u.Entry.Result != ResultApplied {
 		t.Fatalf("undo: %v %+v", err, u.Entry)
 	}
-	wantCalls(t, w.commands(), "systemctl stop -- firewalld", "dnf -y --setopt=clean_requirements_on_remove=0 remove firewalld", "systemctl restart -- docker")
+	wantCalls(t, w.commands(), "systemctl stop -- firewalld", "systemctl restart -- docker", "dnf -y --setopt=clean_requirements_on_remove=0 remove firewalld")
 	for _, f := range []string{zoneFile, "etc/qhost/port-reasons.json", "etc/qhost-deploy/firewall-ports.json"} {
 		if _, err := os.Stat(w.path(f)); !errors.Is(err, os.ErrNotExist) {
 			t.Errorf("the undo left %s: %v", f, err)

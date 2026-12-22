@@ -94,10 +94,10 @@ func (c *sshPortChange) captureLabel(ctx context.Context) error {
 }
 
 // sealLabel records the label only once it is there, so that the way back of a change that failed before removes none.
-func (c *sshPortChange) sealLabel(ctx context.Context) {
-	if len(c.label) > 0 {
-		types, _ := c.h.portTypes(ctx, c.st.Port)
-		c.st.Label = slices.Contains(types, sshPortType)
+func (h SSHHost) sealLabel(ctx context.Context, st *sshPortState) {
+	if st.Labels {
+		types, _ := h.portTypes(ctx, st.Port)
+		st.Label = slices.Contains(types, sshPortType)
 	}
 }
 

@@ -165,7 +165,8 @@ func oldSSHOnly(a hostfirewall.Allow, reason string, there, here []int) bool {
 
 // RegisterFirewallRestoreAction adds the action, changing the firewall through h.
 func RegisterFirewallRestoreAction(r *Registry, h FirewallHost) error {
-	return r.Register(Definition{ID: ActionBackupRestoreFirewall, Plan: h.planRestore, Inverse: h.inverseOpenings})
+	return r.Register(Definition{ID: ActionBackupRestoreFirewall, Plan: h.planRestore, Inverse: h.inverseOpenings,
+		CutOff: cutOff(h.cutOffOpenings)})
 }
 
 func parseOpenings(args []string) ([]opening, error) {
@@ -207,6 +208,8 @@ func (h FirewallHost) planRestore(args []string, _ []byte) (Plan, error) {
 			switch e, waits, err := waitingChange(ctx, ActionFirewallEnable); {
 			case err != nil:
 				return nil, err
+			case waits && e.unfinished():
+				return nil, refuseUnfinished(e)
 			case waits:
 				return nil, Refusef("the change %s that turned the firewall on still waits for its confirmation. Confirm it first with "+
 					"'sudo qhost host confirm %s' from a new login", e.ID, e.ID)

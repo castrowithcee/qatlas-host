@@ -1,6 +1,7 @@
 package hostchange
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -27,6 +28,17 @@ func (h SSHHost) portFiles(st sshPortState) ([]fileState, error) {
 		}
 	}
 	return files, nil
+}
+
+// cutOffPort completes the state of a move of the port that did not finish.
+func (h SSHHost) cutOffPort(ctx context.Context, st *sshPortState) error {
+	h.sealLabel(ctx, st)
+	if err := st.Config.settle(nil); err != nil || st.Unit == nil {
+		return err
+	}
+	err := st.Unit.settle(nil)
+	st.NewDir = st.NewDir && !st.Unit.Left
+	return err
 }
 
 func (h SSHHost) inversePort(prev json.RawMessage) (Plan, error) {

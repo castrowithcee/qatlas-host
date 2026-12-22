@@ -7,6 +7,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
 // applyWithRevert makes a change with a deadline in the change fixture, whose clock starts at 2030-01-02 03:04:05,
@@ -92,5 +94,23 @@ func TestHostConfirmIsForAPersonAtATerminal(t *testing.T) {
 	}
 	if _, err := os.Stat(orderTimer(id)); err != nil || journalRow(t)["confirmed_at"] != "" {
 		t.Fatalf("a refused confirmation removed the order or marked the entry: %v", err)
+	}
+}
+
+func TestHostConfirmRefusesAChangeThatDidNotFinish(t *testing.T) {
+	f := newChangeFixture(t, 0)
+	useControllingTerminal(t, true)
+	const id = "20300102T030405.000000Z-abcdef"
+	j, err := changeEnv.openJournal()
+	if err != nil {
+		t.Fatal(err)
+	}
+	e := hostchange.Entry{ID: id, Action: "demo.set", Result: hostchange.ResultPending, RevertAt: time.Date(2030, 1, 2, 3, 14, 5, 0, time.UTC)}
+	if err := j.Write(e); err != nil {
+		t.Fatal(err)
+	}
+	code, _, errOut := run(t, "host", "confirm", id)
+	if code == 0 || !strings.Contains(errOut, "did not finish") || !strings.Contains(errOut, "sudo qhost host undo "+id) || len(f.w.calls) != 0 {
+		t.Errorf("code %d, stderr %q, ran %v", code, errOut, f.w.calls)
 	}
 }

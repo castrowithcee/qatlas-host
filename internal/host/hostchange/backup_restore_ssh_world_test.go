@@ -17,6 +17,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -40,6 +41,20 @@ type restoreSSHWorld struct {
 	afterStep            func(Command)
 }
 
+// demoRSAKeys are more keys than one test uses; making one takes long.
+var demoRSAKeys = sync.OnceValues(func() ([]*rsa.PrivateKey, error) {
+	keys := make([]*rsa.PrivateKey, 4)
+	for i := range keys {
+		var err error
+		if keys[i], err = rsa.GenerateKey(rand.Reader, 2048); err != nil {
+			return nil, err
+		}
+	}
+	return keys, nil
+})
+
+var demoRSANext int
+
 // demoHostKey makes a key pair of the type as ssh-keygen writes it.
 func demoHostKey(t *testing.T, typ string) (private, public string) {
 	t.Helper()
@@ -47,7 +62,11 @@ func demoHostKey(t *testing.T, typ string) (private, public string) {
 	var err error
 	switch typ {
 	case "rsa":
-		key, err = rsa.GenerateKey(rand.Reader, 2048)
+		var keys []*rsa.PrivateKey
+		if keys, err = demoRSAKeys(); err == nil {
+			key = keys[demoRSANext%len(keys)]
+			demoRSANext++
+		}
 	case "ecdsa":
 		key, err = ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	default:

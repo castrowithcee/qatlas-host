@@ -34,6 +34,9 @@ func (w *enableWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 		return w.fwWorld.Run(ctx, c)
 	}
 	line := strings.Join(c.Argv, " ")
+	if !w.installed && (c.Argv[0] == "ufw" || c.Argv[0] == "systemctl" || slices.Contains(c.Argv, "remove")) {
+		return nil, errors.New("ufw is not installed")
+	}
 	switch {
 	case strings.Contains(line, "apt-get") && slices.Contains(c.Argv, "install"):
 		w.calls = append(w.calls, c.Display())
@@ -154,7 +157,7 @@ func TestFirewallEnableInstallsOpensSSHAndTurnsOn(t *testing.T) {
 	if got := w.list(t); len(got) != 1 || got[0] != (hostfirewall.OpenPort{Port: 2222, Protocol: "tcp", Reason: SSHPortReason}) {
 		t.Errorf("list %+v", got)
 	}
-	if len(w.orders) != 1 || w.orders[0] < FirewallEnableRevertAfter-time.Minute {
+	if len(w.orders) != 2 || w.orders[1] < FirewallEnableRevertAfter-time.Minute {
 		t.Errorf("revert orders %v", w.orders)
 	}
 }

@@ -155,6 +155,20 @@ func (h FirewallHost) inverseFrom(wasOpen bool) func(json.RawMessage) (Plan, err
 	}
 }
 
+// madeFromRule says that ufw has the recorded rule with its reason. Where the rules cannot be read it counts as made.
+func (h FirewallHost) madeFromRule(state json.RawMessage) (bool, error) {
+	var want fromRule
+	if err := decodeState(state, &want); err != nil {
+		return false, err
+	}
+	rules, err := h.readFromRules()
+	if err != nil {
+		return true, nil
+	}
+	got, found := findFromRule(rules, want)
+	return found && got.Reason == want.Reason, nil
+}
+
 // checkFromRule validates a rule read back from the journal.
 func checkFromRule(r fromRule) error {
 	if _, err := parseFromRule(r.CIDR, strconv.Itoa(r.Port), r.Protocol); err != nil {

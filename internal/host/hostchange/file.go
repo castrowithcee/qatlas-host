@@ -195,6 +195,10 @@ type fileState struct {
 	// Wrote is the hash of the content the change writes, set where a file is written only in the state the change
 	// read: taking a failed change back then leaves a file alone that somebody else wrote meanwhile.
 	Wrote string `json:"wrote,omitempty"`
+	// Writes is the content the change writes, recorded for a change with a deadline only (see settle). Left says that
+	// somebody else wrote the file since, so that a restore leaves it.
+	Writes []byte `json:"writes,omitempty"`
+	Left   bool   `json:"left,omitempty"`
 }
 
 func planFileWrite(args []string, content []byte) (Plan, error) {
@@ -365,7 +369,7 @@ func inverseFileWrite(prev json.RawMessage) (Plan, error) {
 
 func checkFileState(st fileState) error {
 	bad := errors.New("the recorded state of the file is not usable")
-	if checkFilePath(st.Path) != nil || len(st.Content) > MaxUndoBytes {
+	if checkFilePath(st.Path) != nil || len(st.Content) > MaxUndoBytes || len(st.Writes) > MaxFileContent {
 		return bad
 	}
 	if st.Existed != (st.Meta != nil) || (!st.Existed && len(st.Content) > 0) {

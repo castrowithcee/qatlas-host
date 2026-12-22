@@ -154,7 +154,6 @@ cx internal/host/hostchange/folder.go:restoreCommands 17
 cx internal/host/hostchange/folder_test.go:TestRecursiveCaptureAndUndoRestoreEveryEntry 26
 cx internal/host/hostchange/group_members.go:userActions.guardMembers 19
 cx internal/host/hostchange/group_members.go:userActions.membersPlan 34
-cx internal/host/hostchange/runner.go:Runner.runLocked 22
 cx internal/host/hostchange/shell_test.go:TestRunCommandsKeepsExitCodesAndHidesSecrets 23
 cx internal/host/hostchange/users.go:parseCreateArgs 16
 cx internal/host/hostchange/users.go:userActions.inverseCreate 16
@@ -396,7 +395,6 @@ len internal/host/hostchange/filetree_test.go:TestFileRemoveAndUndo 64
 len internal/host/hostchange/filetree_test.go:TestFileRenameAndUndo 78
 len internal/host/hostchange/folder.go:folderActions.planSetPermissions 92
 len internal/host/hostchange/group_members.go:userActions.membersPlan 98
-len internal/host/hostchange/runner.go:Runner.runLocked 80
 len internal/host/hostchange/users.go:userActions.membershipPlan 67
 len internal/host/hostchange/users.go:userActions.planCreate 101
 len internal/host/hostchange/users_delete_test.go:TestDeleteWithHomeLeavesTheRisksToTheAdmin 65

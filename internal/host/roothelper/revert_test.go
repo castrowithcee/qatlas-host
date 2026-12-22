@@ -24,13 +24,22 @@ type revertHost struct {
 	values  map[string]string
 	calls   []string
 	failCtl string
+	// failSet makes setting this value fail, and kill ends the process right after a value was set.
+	failSet string
+	kill    bool
 }
 
 func (h *revertHost) Run(_ context.Context, c hostchange.Command) ([]byte, error) {
 	h.calls = append(h.calls, c.Display())
 	switch c.Argv[0] {
 	case "demo-set":
+		if h.failSet == c.Argv[2] {
+			return nil, errors.New("exit status 1")
+		}
 		h.values[c.Argv[1]] = c.Argv[2]
+		if h.kill {
+			panic("killed")
+		}
 	case "systemctl":
 		if c.Argv[1] == h.failCtl {
 			return []byte("simulated"), errors.New("exit status 1")
@@ -93,7 +102,7 @@ func (f *revertFixture) runner(t *testing.T) *hostchange.Runner {
 		t.Fatal(err)
 	}
 	return &hostchange.Runner{Registry: reg, Journal: j, Exec: f.host, Now: func() time.Time { return f.clock },
-		OrderRevert: f.orders().Add}
+		OrderRevert: f.orders().Add, CancelRevert: f.orders().Remove}
 }
 
 func (f *revertFixture) helper(t *testing.T) *Helper {
@@ -142,7 +151,7 @@ func TestOrderSurvivesARestartAndTakesTheChangeBack(t *testing.T) {
 	if target, err := os.Readlink(wants); err != nil || target != timer {
 		t.Errorf("the timer is not started at boot: %q %v", target, err)
 	}
-	if got := strings.Join(f.host.calls, "|"); got != "demo-set alpha new|systemctl daemon-reload|systemctl start "+name+".timer" {
+	if got := strings.Join(f.host.calls, "|"); got != "systemctl daemon-reload|systemctl restart "+name+".timer|demo-set alpha new|systemctl daemon-reload|systemctl restart "+name+".timer" {
 		t.Errorf("calls %s", got)
 	}
 
@@ -189,25 +198,125 @@ func TestRevertRefusesAnEntryWithoutOpenDeadline(t *testing.T) {
 func TestRevertBeforeTheDeadlineKeepsTheOrder(t *testing.T) {
 	f := newRevertFixture(t)
 	e := f.apply(t)
-	if err := f.helper(t).Revert(context.Background(), e.ID); !errors.Is(err, hostchange.ErrRevertNotDue) {
-		t.Fatalf("before the deadline: %v", err)
+	if err := f.helper(t).Revert(context.Background(), e.ID); err != nil || !strings.Contains(f.log.String(), "stays: the deadline") {
+		t.Fatalf("before the deadline: %v, log %s", err, f.log.String())
 	}
 	if f.host.values["alpha"] != "new" || len(f.orderFiles(e.ID)) != 3 {
 		t.Errorf("values %v, order files %v", f.host.values, f.orderFiles(e.ID))
 	}
 }
 
-func TestFailedOrderLeavesNoFilesAndTakesTheChangeBack(t *testing.T) {
+func TestFailedOrderLeavesNoFilesAndRunsNothing(t *testing.T) {
 	f := newRevertFixture(t)
-	f.host.failCtl = "start"
+	f.host.failCtl = "restart"
+	r := f.runner(t)
+	r.RevertAfter = 10 * time.Minute
+	if _, err := r.Apply(context.Background(), "demo.set", []string{"new"}, nil); err == nil || f.host.values["alpha"] != "old" {
+		t.Fatalf("%v, values %v", err, f.host.values)
+	}
+	if left, _ := filepath.Glob(f.units + "/*/*"); len(left) != 0 {
+		t.Errorf("order files left: %v", left)
+	}
+	if left, _ := filepath.Glob(f.units + "/qhost*"); len(left) != 0 {
+		t.Errorf("order files left: %v", left)
+	}
+}
+
+// An order that is there still fires when it cannot be moved.
+func TestOrderIsMovedAndStaysWhenMovingFails(t *testing.T) {
+	f := newRevertFixture(t)
+	const id = "20300102T030405.000000Z-abcdef"
+	for _, failCtl := range []string{"", "", "restart"} {
+		f.host.failCtl = failCtl
+		if err := f.orders().Add(context.Background(), id, testNow.Add(time.Hour)); (err != nil) != (failCtl != "") {
+			t.Fatalf("%q: %v", failCtl, err)
+		}
+		if got := f.orderFiles(id); len(got) != 3 {
+			t.Errorf("%q: order files %v", failCtl, got)
+		}
+	}
+}
+
+func TestFailedChangeLeavesNoOrder(t *testing.T) {
+	f := newRevertFixture(t)
+	f.host.failSet = "new"
 	r := f.runner(t)
 	r.RevertAfter = 10 * time.Minute
 	res, err := r.Apply(context.Background(), "demo.set", []string{"new"}, nil)
-	if err != nil || res.Entry.Result != hostchange.ResultRestored || f.host.values["alpha"] != "old" {
-		t.Fatalf("%+v %v", res.Entry, err)
+	if err != nil || res.Entry.Result != hostchange.ResultFailed || res.Warning != "" {
+		t.Fatalf("%+v %v", res, err)
 	}
 	if left := f.orderFiles(res.Entry.ID); len(left) != 0 {
 		t.Errorf("order files left: %v", left)
+	}
+}
+
+// killed ends a change like the end of its process: after its command and before anything else.
+func (f *revertFixture) killed(t *testing.T) hostchange.Entry {
+	t.Helper()
+	r := f.runner(t)
+	r.RevertAfter = 10 * time.Minute
+	f.host.kill = true
+	func() {
+		defer func() { _ = recover() }()
+		_, _ = r.Apply(context.Background(), "demo.set", []string{"new"}, nil)
+	}()
+	f.host.kill = false
+	list, err := r.Journal.List()
+	if err != nil || len(list) != 1 || list[0].Result != hostchange.ResultPending || f.host.values["alpha"] != "new" {
+		t.Fatalf("%+v %v, values %v", list, err, f.host.values)
+	}
+	return list[0]
+}
+
+func TestChangeWhoseProcessEndedIsTakenBackAlsoAfterARestart(t *testing.T) {
+	f := newRevertFixture(t)
+	e := f.killed(t)
+	if left := f.orderFiles(e.ID); len(left) != 3 {
+		t.Fatalf("order files %v", left)
+	}
+	f.clock = testNow.Add(3 * time.Hour)
+	if err := f.helper(t).Revert(context.Background(), e.ID); err != nil || f.host.values["alpha"] != "old" {
+		t.Fatalf("%v, values %v", err, f.host.values)
+	}
+	if left := f.orderFiles(e.ID); len(left) != 0 {
+		t.Errorf("order files left: %v", left)
+	}
+}
+
+// The deadline can pass while the change still runs. The order must then outlive this run of the helper, the end of the
+// host included: the timer fires again, and its stamp no longer says that it fired.
+func TestRevertWhileAChangeRunsKeepsTheOrder(t *testing.T) {
+	f := newRevertFixture(t)
+	e := f.killed(t)
+	stamp := f.orders().stamp(e.ID)
+	if err := os.WriteFile(stamp, nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	f.clock = testNow.Add(time.Hour)
+	unlock, err := f.runner(t).Journal.Lock()
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := f.helper(t)
+	h.Changes = func() (*hostchange.Runner, error) {
+		r := f.runner(t)
+		r.LockWait = time.Millisecond
+		return r, nil
+	}
+	if err := h.Revert(context.Background(), e.ID); err != nil || f.host.values["alpha"] != "new" || len(f.orderFiles(e.ID)) != 4 {
+		t.Fatalf("%v, values %v, order files %v", err, f.host.values, f.orderFiles(e.ID))
+	}
+	if fi, err := os.Stat(stamp); err != nil || !fi.ModTime().Before(e.Time) {
+		t.Errorf("stamp %v %v", fi, err)
+	}
+	_, timer, _ := f.orders().paths(e.ID)
+	if text, _ := os.ReadFile(timer); !strings.Contains(string(text), "\nOnUnitInactiveSec=5min\n") {
+		t.Errorf("the timer fires only once:\n%s", text)
+	}
+	unlock()
+	if err := h.Revert(context.Background(), e.ID); err != nil || f.host.values["alpha"] != "old" || len(f.orderFiles(e.ID)) != 0 {
+		t.Fatalf("%v, values %v, order files %v", err, f.host.values, f.orderFiles(e.ID))
 	}
 }
 

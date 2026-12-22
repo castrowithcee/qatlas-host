@@ -303,6 +303,20 @@ func TestAChangeWithADeadlineFollowsTheJournal(t *testing.T) {
 	}
 }
 
+// A change that did not finish waits for no confirmation; once taken back it shows as that.
+func TestAChangeThatDidNotFinishIsInterrupted(t *testing.T) {
+	w := started(t)
+	run := w.begin(StepFirewall, hostrestore.Selection{})
+	e := w.stands(StepFirewall, 10*time.Minute)
+	e.Result = hostchange.ResultPending
+	w.must(w.journal.Write(e))
+	run.die()
+	w.want(StepFirewall, Open, Interrupted)
+	e.Result, e.UndoneBy = hostchange.ResultUndone, "20300102T030405.000000Z-ffffff"
+	w.must(w.journal.Write(e))
+	w.want(StepFirewall, Failed, TakenBack)
+}
+
 func TestAChangeThatWaitsIsNotForgottenByASecondRun(t *testing.T) {
 	w := started(t)
 	run := w.begin(StepSSH, hostrestore.Selection{})
