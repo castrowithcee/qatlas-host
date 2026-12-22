@@ -1691,7 +1691,8 @@ ssh_key_login() {
 # scenario_ssh_harden proves the hardening of SSH: sudo qhost host apply ssh.harden with a deadline of one minute
 # writes the drop-in, after which the server offers keys only (no password, no keyboard-interactive login) and a
 # key still logs in. Nobody confirms, so the root helper takes the hardening back at the deadline: the drop-in is
-# gone, the password is offered again and the journal shows the change as undone.
+# gone, the password is offered again and the journal shows the change as undone. The same happens to a hardening whose
+# process is killed after it wrote the drop-in and before it finished.
 scenario_ssh_harden() {
 	sh_dir=/home/$admin/.e2e-ssh-harden
 	as_admin "rm -rf '$sh_dir' && mkdir '$sh_dir' && ssh-keygen -q -t ed25519 -N '' -C e2e-ssh-harden -f '$sh_dir/key' &&
@@ -1722,8 +1723,24 @@ scenario_ssh_harden() {
 	wait_for 'the server to offer the password again' 30 ssh_password_offered
 	wait_for "the journal to show $sh_id as undone" 30 journal_undone "$sh_id"
 
+	step 'ssh.harden is killed while it reloads SSH: the root helper takes it back at the deadline all the same'
+	sh_hold=/run/systemd/system/$(ssh_unit).service.d/e2e-hold.conf
+	docker exec "$host" sh -ec "mkdir -p '${sh_hold%/*}'; printf '[Service]\nExecReload=\nExecReload=/bin/sleep 613\n' >'$sh_hold'; systemctl daemon-reload" ||
+		fail 'cannot make the reload of SSH wait'
+	docker exec -d -u "$admin" "$host" sudo qhost host apply ssh.harden --revert-after 1m --confirm || fail 'cannot start ssh.harden'
+	wait_for 'ssh.harden to reload SSH' 60 docker exec "$host" pgrep -xf '/bin/sleep 613'
+	docker exec "$host" pkill -KILL -f '^(sudo )?(/usr/local/bin/)?qhost host apply ssh.harden' || fail 'cannot kill ssh.harden'
+	docker exec "$host" sh -ec "rm '$sh_hold'; rmdir --ignore-fail-on-non-empty '${sh_hold%/*}'; systemctl daemon-reload; pkill -xf '/bin/sleep 613'" ||
+		fail 'cannot let SSH reload again'
+	if ssh_dropin_gone; then fail 'the drop-in is not there after ssh.harden was killed'; fi
+	sh_cut=$(as_admin 'sudo qhost --output json host journal' | jq -r '[.. | objects | select(.action? == "ssh.harden" and .result? == "pending")][0].id // empty')
+	[ -n "$sh_cut" ] || fail 'the journal does not show the killed ssh.harden as pending'
+	wait_for 'the killed hardening to be taken back' 150 ssh_dropin_gone
+	wait_for 'the server to offer the password again' 30 ssh_password_offered
+	wait_for "the journal to show $sh_cut as undone" 30 journal_undone "$sh_cut"
+
 	as_admin "sed -i '/e2e-ssh-harden/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$sh_dir'"
-	log "scenario: ssh.harden left keys only, the key logged in, and $sh_id was taken back at its deadline without a confirmation"
+	log "scenario: ssh.harden left keys only, the key logged in, and $sh_id was taken back at its deadline without a confirmation, as was $sh_cut, which was killed"
 }
 
 # ssh_port_listens succeeds when something on the host listens on the TCP port $1, ssh_port_closed when nothing does.

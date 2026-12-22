@@ -88,7 +88,7 @@ func (e changeEnvironment) liveRunner(j *hostchange.Journal, w io.Writer) *hostc
 func (e changeEnvironment) runner(j *hostchange.Journal) *hostchange.Runner {
 	return &hostchange.Runner{
 		Registry: e.registry(), Journal: j, Exec: e.exec, Now: e.now, SudoUID: e.sudoUID(), Record: e.record, Vault: e.vault,
-		OrderRevert: e.orders().Add, LoginPort: e.loginPort, LoginAddr: e.loginAddr,
+		OrderRevert: e.orders().Add, CancelRevert: e.orders().Remove, LoginPort: e.loginPort, LoginAddr: e.loginAddr,
 	}
 }
 
@@ -125,8 +125,9 @@ const hostApplyLong = "Runs one registered action as root: records the previous 
 	"error; without --confirm it stops there with exit code 2 and changes nothing, and a secret input is not\n" +
 	"read. With --confirm there is no question. See 'qhost help host-admin' for the actions.\n\n" +
 	"With --revert-after, for example 10m, a change that can be undone exactly is taken back after that time\n" +
-	"unless it is confirmed from a new login with 'sudo qhost host confirm <journal-id>': once it stands, its order\n" +
-	"goes to the root helper as a systemd timer that also fires after a restart. It takes 1m to 24h.\n\n" +
+	"unless it is confirmed from a new login with 'sudo qhost host confirm <journal-id>': before the first command its\n" +
+	"order goes to the root helper as a systemd timer that also fires after a restart, so a change that is cut off,\n" +
+	"for example with the SSH session, is taken back too. The time counts from the end of the change. It takes 1m to 24h.\n\n" +
 	"With --proposal it applies an open proposal of the host service instead (kind host-change): it reads the\n" +
 	"proposal, checks it again with the rules of proposals, shows the sentence and the commands on standard\n" +
 	"error, reads the proposal once more right before the change and applies nothing if it differs from what\n" +

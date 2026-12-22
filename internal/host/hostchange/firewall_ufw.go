@@ -1,6 +1,7 @@
 package hostchange
 
 import (
+	"slices"
 	"strconv"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostfirewall"
@@ -25,4 +26,20 @@ func (ufwPorts) closeCommand(port int, proto string) Command {
 func (u ufwPorts) openPorts() ([]hostfirewall.OpenPort, error) {
 	rules, err := hostfirewall.ReadUFWRules(u.env.FS)
 	return hostfirewall.OpenPorts(rules), err
+}
+
+func sortedPorts(p []hostfirewall.OpenPort) []hostfirewall.OpenPort {
+	slices.SortStableFunc(p, func(a, b hostfirewall.OpenPort) int {
+		if a.Port != b.Port {
+			return a.Port - b.Port
+		}
+		switch {
+		case a.Protocol < b.Protocol:
+			return -1
+		case a.Protocol > b.Protocol:
+			return 1
+		}
+		return 0
+	})
+	return p
 }

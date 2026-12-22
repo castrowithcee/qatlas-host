@@ -149,6 +149,7 @@ func (c *sshRestoreChange) captureSettings(ctx context.Context, settings []sshSe
 	}
 	// In front of what is there: a Match in it would hold back what follows.
 	c.content = []byte(lines + strings.TrimPrefix(string(st.Content), restoredSSHHead))
+	st.writes(ctx, c.content)
 	c.st.File = &st
 	return nil
 }
@@ -208,6 +209,14 @@ func (c *sshRestoreChange) notice() string {
 	}
 	return "this server shows the SSH keys of the old server now: " + strings.Join(names, ", ") +
 		". A client that refuses because it knows the previous key forgets that with 'ssh-keygen -R <address>'"
+}
+
+// cutOffRestoreSSH completes the state of a change that did not finish. What became of the keys the undo sees itself.
+func cutOffRestoreSSH(_ context.Context, st *sshRestoreState) error {
+	if st.File == nil {
+		return nil
+	}
+	return st.File.settle(nil)
 }
 
 // inverseRestoreSSH puts the previous keys and settings back. Its Commands are also the way back from a change that
@@ -274,27 +283,42 @@ func (u *sshRestoreUndo) commands() []Command {
 	return cmds
 }
 
-// capture drops what somebody changed since, so that it does not hold back the rest.
+// capture drops what somebody changed since, so that it does not hold back the rest, and what the change did not reach.
 func (u *sshRestoreUndo) capture(context.Context) (json.RawMessage, error) {
 	prev, err := json.Marshal(u.st)
 	if err != nil {
 		return nil, err
 	}
-	if u.st.File != nil && !u.st.File.unchanged() {
-		u.left, u.st.File = append(u.left, SSHRestoredDropIn), nil
+	if f := u.st.File; f != nil && !f.unchanged() {
+		if f.Left || f.Existed || f.After == nil || f.After.Exists {
+			u.left = append(u.left, SSHRestoredDropIn)
+		}
+		u.st.File = nil
 	}
 	var back []keptKey
 	for _, k := range u.st.Keys {
-		here, err := readHereKey(k.Type)
-		_, kept := os.Lstat(previousKeysPath(u.st.ID) + "/" + hostKeyName(k.Type))
-		if err != nil || here.fingerprint != k.New || k.Private != nil && kept != nil {
+		switch ours, done := u.keyOf(k); {
+		case done:
+		case !ours:
 			u.left = append(u.left, "the "+k.Type+" key of this server")
-			continue
+		default:
+			back = append(back, k)
 		}
-		back = append(back, k)
 	}
 	u.st.Keys = back
 	return prev, nil
+}
+
+// keyOf says whether the key here is still that of the change or of before it, and whether it is that of before for good:
+// never replaced, or back already.
+func (u *sshRestoreUndo) keyOf(k keptKey) (ours, done bool) {
+	here, err := readHereKey(k.Type)
+	if err != nil {
+		return false, false
+	}
+	_, kept := os.Lstat(previousKeysPath(u.st.ID) + "/" + hostKeyName(k.Type))
+	lost := k.Private != nil && kept != nil
+	return !lost && (here.fingerprint == k.New || here.fingerprint == k.Old), lost && here.fingerprint == k.Old
 }
 
 func (u *sshRestoreUndo) check(context.Context) error {

@@ -5,9 +5,12 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 type order struct {
@@ -26,18 +29,26 @@ func withOrders(f *fixture, after time.Duration, fail error) *[]order {
 	return &orders
 }
 
-func TestRevertIsOrderedOnlyAfterTheChangeStands(t *testing.T) {
+func TestRevertIsOrderedBeforeTheFirstCommandAndCountsFromTheEnd(t *testing.T) {
 	f := newFixture(t, false)
 	orders := withOrders(f, 10*time.Minute, nil)
+	order := f.runner.OrderRevert
+	var calls []int
+	f.runner.OrderRevert = func(ctx context.Context, id string, at time.Time) error {
+		if calls = append(calls, len(f.w.calls)); len(calls) == 1 {
+			f.clock = f.clock.Add(time.Hour) // the change takes long
+		}
+		return order(ctx, id, at)
+	}
 	res, err := f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil)
 	if err != nil || res.Entry.Result != ResultApplied {
 		t.Fatalf("%+v %v", res, err)
 	}
-	if len(*orders) != 1 || (*orders)[0].id != res.Entry.ID {
-		t.Fatalf("orders %+v for entry %s", *orders, res.Entry.ID)
+	if !slices.Equal(calls, []int{0, 2}) || (*orders)[0].id != res.Entry.ID || (*orders)[1].id != res.Entry.ID {
+		t.Fatalf("orders %+v after %v commands for entry %s", *orders, calls, res.Entry.ID)
 	}
-	at := (*orders)[0].at
-	if at.Before(res.Entry.Time.Add(10*time.Minute)) || at.Nanosecond() != 0 || at.Location() != time.UTC {
+	at := (*orders)[1].at
+	if at.Before(res.Entry.Time.Add(time.Hour+10*time.Minute)) || at.Nanosecond() != 0 || at.Location() != time.UTC {
 		t.Errorf("deadline %v for a change at %v", at, res.Entry.Time)
 	}
 	stored, err := f.journal.Get(res.Entry.ID)
@@ -46,21 +57,49 @@ func TestRevertIsOrderedOnlyAfterTheChangeStands(t *testing.T) {
 	}
 }
 
-func TestNoRevertIsOrderedForAFailedChange(t *testing.T) {
+func TestNoOrderIsLeftOfAFailedChange(t *testing.T) {
 	failing := newFixture(t, false)
 	failing.w.failOn = "demo-set alpha-copy 'it'\\''s new'"
 	for name, f := range map[string]*fixture{"failed check": newFixture(t, true), "failed command": failing} {
 		orders := withOrders(f, 10*time.Minute, nil)
+		var cancelled []string
+		f.runner.CancelRevert = func(_ context.Context, id string) error {
+			if e, err := f.journal.Get(id); err != nil || e.Result == ResultPending {
+				t.Errorf("%s: the order went before the entry was complete: %+v %v", name, e, err)
+			}
+			cancelled = append(cancelled, id)
+			return nil
+		}
 		res, err := f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil)
-		if err != nil || res.Entry.Result == ResultApplied || len(*orders) != 0 || !res.Entry.RevertAt.IsZero() {
-			t.Errorf("%s: result %q, orders %+v, %v", name, res.Entry.Result, *orders, err)
+		if err != nil || res.Entry.Result == ResultApplied || len(*orders) != 1 || !res.Entry.RevertAt.IsZero() || !slices.Equal(cancelled, []string{res.Entry.ID}) {
+			t.Errorf("%s: result %q, orders %+v, cancelled %v, %v", name, res.Entry.Result, *orders, cancelled, err)
 		}
 	}
 }
 
-func TestFailedOrderTakesTheChangeBack(t *testing.T) {
+func TestFailedOrderRunsNothing(t *testing.T) {
 	f := newFixture(t, false)
 	withOrders(f, 10*time.Minute, errors.New("systemctl failed"))
+	_, err := f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil)
+	if err == nil || !strings.Contains(err.Error(), "systemctl failed") || len(f.w.calls) != 0 {
+		t.Fatalf("%v, ran %v", err, f.w.calls)
+	}
+	if list, _ := f.journal.List(); len(list) != 0 {
+		t.Errorf("entries %+v", list)
+	}
+}
+
+func TestDeadlineThatCannotMoveTakesTheChangeBack(t *testing.T) {
+	f := newFixture(t, false)
+	orders := withOrders(f, 10*time.Minute, nil)
+	order := f.runner.OrderRevert
+	f.runner.OrderRevert = func(ctx context.Context, id string, at time.Time) error {
+		_ = order(ctx, id, at)
+		if len(*orders) > 1 {
+			return errors.New("systemctl failed")
+		}
+		return nil
+	}
 	res, err := f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -235,5 +274,148 @@ func TestTakeBackThatFailsBeforeAnEntryExistsIsRecorded(t *testing.T) {
 	last := audits[len(audits)-1]
 	if !last.Deadline || last.Result != ResultFailed || last.UndoOf != res.Entry.ID || last.Action != "gone.action" || !ValidID(last.ID) {
 		t.Fatalf("audit %+v", last)
+	}
+}
+
+// slowExec runs a change that reached its command and waits there; what it gets on goOn decides whether the process then
+// ends.
+type slowExec struct {
+	Executor
+	reached chan struct{}
+	goOn    chan bool
+	once    bool
+}
+
+func (s *slowExec) Run(ctx context.Context, c Command) ([]byte, error) {
+	if !s.once {
+		s.once = true
+		close(s.reached)
+		if !<-s.goOn {
+			panic(stopped{})
+		}
+	}
+	return s.Executor.Run(ctx, c)
+}
+
+// slowChange starts a change with a deadline of ten minutes and returns when its first command runs. Its process has a
+// clock and an open journal of its own, like the root helper beside it.
+func slowChange(t *testing.T, f *fixture) (goOn chan<- bool, done <-chan Result) {
+	t.Helper()
+	exec := &slowExec{Executor: f.w, reached: make(chan struct{}), goOn: make(chan bool)}
+	clock := f.clock
+	r := *f.runner
+	r.Exec, r.RevertAfter, r.Record = exec, 10*time.Minute, nil
+	r.Now = func() time.Time { clock = clock.Add(time.Second); return clock }
+	r.OrderRevert = func(context.Context, string, time.Time) error { clock = clock.Add(time.Hour); return nil }
+	results := make(chan Result, 1)
+	go func() {
+		defer close(results)
+		defer func() { _ = recover() }()
+		if res, err := r.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil); err == nil {
+			results <- res
+		}
+	}()
+	<-exec.reached
+	return exec.goOn, results
+}
+
+func TestDeadlineThatPassesWhileTheChangeRunsMovesToItsEnd(t *testing.T) {
+	f := newFixture(t, false)
+	goOn, done := slowChange(t, f)
+	e := newest(t, f.runner)
+	f.clock = e.RevertAt
+	f.runner.LockWait = time.Millisecond
+	if _, err := f.runner.RevertDue(context.Background(), e.ID); !errors.Is(err, ErrBusy) || len(f.w.calls) != 0 {
+		t.Fatalf("beside the change: %v, ran %v", err, f.w.calls)
+	}
+	goOn <- true
+	res := <-done
+	if res.Entry.Result != ResultApplied || !res.Entry.RevertAt.After(e.RevertAt) {
+		t.Fatalf("%+v, first deadline %v", res.Entry, e.RevertAt)
+	}
+	if _, err := f.runner.RevertDue(context.Background(), e.ID); !errors.Is(err, ErrRevertNotDue) || f.w.values["alpha"] != "new" {
+		t.Fatalf("at the first deadline: %v %v", err, f.w.values)
+	}
+	f.clock = res.Entry.RevertAt
+	if _, err := f.runner.RevertDue(context.Background(), e.ID); err != nil || f.w.values["alpha"] != "old" {
+		t.Fatalf("at the second deadline: %v %v", err, f.w.values)
+	}
+}
+
+func TestDeadlineThatPassedIsKeptWhenTheChangeThenDies(t *testing.T) {
+	f := newFixture(t, false)
+	goOn, done := slowChange(t, f)
+	f.w.values["alpha"] = "half done"
+	e := newest(t, f.runner)
+	f.clock = e.RevertAt
+	f.runner.LockWait = testwait.Scale(time.Minute)
+	taken := make(chan error, 1)
+	go func() {
+		_, err := f.runner.RevertDue(context.Background(), e.ID)
+		taken <- err
+	}()
+	goOn <- false
+	<-done
+	if err := <-taken; err != nil || f.w.values["alpha"] != "old" {
+		t.Fatalf("%v %v", err, f.w.values)
+	}
+}
+
+// An unfinished change is undone by hand only once its process is gone, and the same action does not run on top of it.
+func TestUnfinishedChangeIsUndoneByHandAndHoldsBackTheNext(t *testing.T) {
+	f := newFixture(t, false)
+	withOrders(f, 10*time.Minute, nil)
+	apply := func() (Result, error) {
+		return f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil)
+	}
+	if !stopAt(f.runner, 1, func() { _, _ = apply() }) || f.w.values["alpha"] != "new" {
+		t.Fatalf("not stopped: %v", f.w.values)
+	}
+	e := newest(t, f.runner)
+	if _, err := apply(); !isRefused(err, "qhost host undo "+e.ID) {
+		t.Fatalf("second run: %v", err)
+	}
+	if _, err := f.runner.PreviewUndo(e.ID); err != nil {
+		t.Fatal(err)
+	}
+	if res, err := f.runner.Undo(context.Background(), e.ID); err != nil || res.Entry.UndoOf != e.ID || f.w.values["alpha"] != "old" {
+		t.Fatalf("%+v %v %v", res.Entry, err, f.w.values)
+	}
+	if _, err := apply(); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// A change without a deadline that did not finish, as every one of an earlier release, is neither taken back nor undone.
+func TestUnfinishedChangeWithoutADeadlineStaysAsItWas(t *testing.T) {
+	f := newFixture(t, false)
+	if !stopAt(f.runner, 1, func() {
+		_, _ = f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil)
+	}) {
+		t.Fatal("not stopped")
+	}
+	e := newest(t, f.runner)
+	if _, err := f.runner.RevertDue(context.Background(), e.ID); !errors.Is(err, ErrNoOpenRevert) || e.RevertOpen() {
+		t.Errorf("%+v %v", e, err)
+	}
+	if _, err := f.runner.Undo(context.Background(), e.ID); err == nil {
+		t.Error("undone")
+	}
+}
+
+// A take-back of an unfinished change that fails does not make the change again.
+func TestFailedTakeBackOfAnUnfinishedChangeDoesNotRepeatIt(t *testing.T) {
+	f := newFixture(t, false)
+	withOrders(f, 10*time.Minute, nil)
+	stopAt(f.runner, 1, func() { _, _ = f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil) })
+	e := newest(t, f.runner)
+	f.clock, f.w.calls, f.w.failOn = e.RevertAt, nil, "demo-set alpha old"
+	res, err := f.runner.RevertDue(context.Background(), e.ID)
+	if err != nil || res.Entry.Result != ResultFailed || !slices.Equal(f.w.calls, []string{"demo-set alpha old"}) {
+		t.Fatalf("%+v %v, ran %v", res.Entry, err, f.w.calls)
+	}
+	f.w.failOn = ""
+	if _, err := f.runner.Undo(context.Background(), e.ID); err != nil || f.w.values["alpha"] != "old" {
+		t.Errorf("the undo by hand: %v %v", err, f.w.values)
 	}
 }

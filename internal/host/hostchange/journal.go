@@ -86,8 +86,8 @@ type Entry struct {
 	// UndoOf names the entry an undo reverts; UndoneBy names the undo that reverted this entry.
 	UndoOf   string `json:"undo_of,omitempty"`
 	UndoneBy string `json:"undone_by,omitempty"`
-	// RevertAt is the deadline after which the root helper takes the change back; zero means none. Earlier entries
-	// have no such field and read as before.
+	// RevertAt is the deadline after which the root helper takes the change back; zero means none. It is there before
+	// the first command runs and moves when the change stands. Earlier entries have no such field and read as before.
 	RevertAt time.Time `json:"revert_at,omitzero"`
 	// RevertOrderedAt is when the change stood and its deadline was ordered; a login that confirms the change must
 	// begin after it.
@@ -99,12 +99,16 @@ type Entry struct {
 	RevertEndedAt time.Time `json:"revert_ended_at,omitzero"`
 }
 
-// RevertOpen reports whether the change still waits for its deadline: it stands, has one and is neither confirmed,
-// undone nor ended.
+// RevertOpen reports whether the change still waits for its deadline: it stands or has not finished, has one and is
+// neither confirmed, undone nor ended.
 func (e Entry) RevertOpen() bool {
-	return !e.RevertAt.IsZero() && e.Result == ResultApplied && e.UndoneBy == "" && e.ConfirmedAt.IsZero() &&
-		e.RevertEndedAt.IsZero()
+	return !e.RevertAt.IsZero() && (e.Result == ResultApplied || e.Result == ResultPending) && e.UndoneBy == "" &&
+		e.ConfirmedAt.IsZero() && e.RevertEndedAt.IsZero()
 }
+
+// unfinished reports whether the change has a deadline and did not finish. For the holder of the lock of the journal, which
+// every change holds until it ends, this means that its process is gone.
+func (e Entry) unfinished() bool { return e.Result == ResultPending && !e.RevertAt.IsZero() }
 
 var entryID = regexp.MustCompile(`^[0-9]{8}T[0-9]{6}\.[0-9]{6}Z-[0-9a-f]{6}$`)
 

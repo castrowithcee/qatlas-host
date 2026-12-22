@@ -117,6 +117,7 @@ func (c *enableFirewalld) capture(ctx context.Context) (json.RawMessage, error) 
 	if c.ports, err = h.portsToKeep(ctx); err != nil {
 		return nil, err
 	}
+	c.st.SSH = c.ports
 	c.st.Installed, c.st.Zone = !h.hasFirewalld(), firewalldFirstZone
 	c.st.Docker = hostfirewall.ServiceActive(ctx, h.Env, "docker")
 	var listed, services []string
@@ -135,7 +136,7 @@ func (c *enableFirewalld) capture(ctx context.Context) (json.RawMessage, error) 
 			c.opens, listed = append(c.opens, "--add-port="+spec), append(listed, spec)
 		}
 	}
-	if err := c.captureFiles(listed); err != nil {
+	if err := c.captureFiles(ctx, listed); err != nil {
 		return nil, err
 	}
 	return json.Marshal(c.st)
@@ -170,7 +171,7 @@ func (c *enableFirewalld) readOff(ctx context.Context) (ports, services []string
 
 // captureFiles records the files before the change and makes the reasons and the list after it. ports are those of the
 // zone once firewalld runs.
-func (c *enableFirewalld) captureFiles(ports []string) error {
+func (c *enableFirewalld) captureFiles(ctx context.Context, ports []string) error {
 	h := c.h
 	reasons, _, err := hostfirewall.ReadReasons(h.Env.FS)
 	if err != nil {
@@ -200,6 +201,12 @@ func (c *enableFirewalld) captureFiles(ports []string) error {
 		f, err := captureFileOrMissingFolder(p)
 		if err != nil {
 			return err
+		}
+		switch p {
+		case h.reasonsPath():
+			f.writes(ctx, c.wantReasons)
+		case h.listPath():
+			f.writes(ctx, c.wantList)
 		}
 		c.st.Files = append(c.st.Files, f)
 	}
@@ -258,7 +265,10 @@ func (h FirewallHost) inverseEnableFirewalld(st enableState) (Plan, error) {
 	if !h.recordedFirewalldUsable(st) {
 		return Plan{}, bad
 	}
-	cmds := []Command{{Argv: []string{"systemctl", "stop", "--", fwFirewalld}}}
+	var cmds []Command
+	if !st.Missing {
+		cmds = append(cmds, Command{Argv: []string{"systemctl", "stop", "--", fwFirewalld}})
+	}
 	if st.Unit == "disabled" {
 		cmds = append(cmds, Command{Argv: []string{"systemctl", "disable", "--", fwFirewalld}})
 	}
@@ -273,6 +283,11 @@ func (h FirewallHost) inverseEnableFirewalld(st enableState) (Plan, error) {
 		cmds = append(cmds, restore)
 	}
 	sentence := "Take the change back: turn firewalld off and put its zone, the reasons and the list of open ports back as they were."
+	// Before the removal, so that a take-back that stops after it left nothing to do.
+	if st.Docker {
+		cmds = append(cmds, restartDocker())
+		sentence += " Restart Docker, so that its containers keep their network."
+	}
 	if st.Installed {
 		_, remove, err := pkgmgr.Commands(pkgmgr.Env{FS: h.Env.FS}, pkgmgr.OpRemove, []string{fwFirewalld})
 		if err != nil || len(remove) != 1 {
@@ -280,10 +295,6 @@ func (h FirewallHost) inverseEnableFirewalld(st enableState) (Plan, error) {
 		}
 		cmds = append(cmds, Command{Argv: remove[0]})
 		sentence += " Remove the package firewalld, which the change installed."
-	}
-	if st.Docker {
-		cmds = append(cmds, restartDocker())
-		sentence += " Restart Docker, so that its containers keep their network."
 	}
 	return Plan{Sentence: sentence, Commands: cmds, Check: func(ctx context.Context) error {
 		if hostfirewall.ServiceActive(ctx, h.Env, fwFirewalld) {

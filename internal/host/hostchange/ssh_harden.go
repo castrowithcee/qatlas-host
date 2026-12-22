@@ -63,10 +63,10 @@ func DefaultSSHHost() SSHHost {
 // RegisterSSHActions adds the SSH actions, reading the host through h.
 func RegisterSSHActions(r *Registry, h SSHHost) error {
 	for _, d := range []Definition{
-		{ID: ActionSSHHarden, Plan: h.planHarden, Inverse: h.inverseHarden},
-		{ID: ActionSSHPort, Plan: h.planPort(false), Inverse: h.inversePort},
-		{ID: ActionSSHPortFinish, Plan: h.planPort(true), Inverse: h.inversePort},
-		{ID: ActionBackupRestoreSSH, Plan: h.planRestore, Inverse: h.inverseRestoreSSH},
+		{ID: ActionSSHHarden, Plan: h.planHarden, Inverse: h.inverseHarden, CutOff: cutOff(cutOffHarden)},
+		{ID: ActionSSHPort, Plan: h.planPort(false), Inverse: h.inversePort, CutOff: cutOff(h.cutOffPort)},
+		{ID: ActionSSHPortFinish, Plan: h.planPort(true), Inverse: h.inversePort, CutOff: cutOff(h.cutOffPort)},
+		{ID: ActionBackupRestoreSSH, Plan: h.planRestore, Inverse: h.inverseRestoreSSH, CutOff: cutOff(cutOffRestoreSSH)},
 	} {
 		if err := r.Register(d); err != nil {
 			return err
@@ -136,6 +136,7 @@ func (h SSHHost) captureHarden(ctx context.Context, path string, state *sshState
 	if err != nil {
 		return nil, err
 	}
+	fst.writes(ctx, []byte(sshDropInContent))
 	if fst.Existed && string(fst.Content) == sshDropInContent {
 		return nil, Refusef("SSH is already hardened by qhost: %s has this content", SSHDropIn)
 	}
@@ -224,6 +225,8 @@ func includesDropIn(conf, path string) bool {
 	}
 	return false
 }
+
+func cutOffHarden(_ context.Context, st *sshState) error { return st.File.settle(nil) }
 
 func (h SSHHost) inverseHarden(prev json.RawMessage) (Plan, error) {
 	var st sshState

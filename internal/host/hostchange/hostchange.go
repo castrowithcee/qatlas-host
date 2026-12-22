@@ -113,7 +113,8 @@ type Plan struct {
 	// runner adds nothing to it.
 	TakesBack bool
 	// RevertAfter, when set, is the deadline after which the root helper takes the change back unless it is
-	// confirmed; the runner orders this only once the change stands. Only a reversible change can have one.
+	// confirmed. The runner orders this before the first command and moves the deadline once the change stands. Only a
+	// reversible change can have one.
 	RevertAfter time.Duration
 	// NeedsRevertAfter refuses the change without a deadline: it is safe only when the root helper takes it back
 	// unless a new login confirms it.
@@ -137,6 +138,10 @@ type Definition struct {
 	Plan func(args []string, secret []byte) (Plan, error)
 	// Inverse builds the plan that returns to the captured state; nil means the action is never reversible.
 	Inverse func(previous json.RawMessage) (Plan, error)
+	// CutOff completes the captured state of a change whose process ended before Seal, so that Inverse takes back what
+	// stands of it: it reads the host and changes nothing. It must also hold after a take-back that stopped halfway. nil
+	// hands Inverse the state as it is.
+	CutOff func(ctx context.Context, previous json.RawMessage) (json.RawMessage, error)
 }
 
 // ArgumentError marks arguments an action refuses.

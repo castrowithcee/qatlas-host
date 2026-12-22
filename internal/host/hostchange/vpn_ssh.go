@@ -53,10 +53,12 @@ var SSHCloseExternalNote = hostservices.Note{
 
 // RegisterSSHExternalActions adds the two actions, reading the host through h.
 func RegisterSSHExternalActions(r *Registry, h VPNHost) error {
-	if err := r.Register(Definition{ID: ActionSSHCloseExternal, Plan: h.planSSHExternal(true), Inverse: h.inverseSSHExternal(true)}); err != nil {
+	if err := r.Register(Definition{ID: ActionSSHCloseExternal, Plan: h.planSSHExternal(true), Inverse: h.inverseSSHExternal(true),
+		CutOff: cutOff(h.cutOffSSHExternal)}); err != nil {
 		return err
 	}
-	return r.Register(Definition{ID: ActionSSHOpenExternal, Plan: h.planSSHExternal(false), Inverse: h.inverseSSHExternal(false)})
+	return r.Register(Definition{ID: ActionSSHOpenExternal, Plan: h.planSSHExternal(false), Inverse: h.inverseSSHExternal(false),
+		CutOff: cutOff(h.cutOffSSHExternal)})
 }
 
 // SSHExternalNetwork is the network of the VPN of this host, from its state: that of the hub, or the network of the
@@ -319,6 +321,36 @@ func (h VPNHost) inverseSSHExternal(closing bool) func(json.RawMessage) (Plan, e
 		}
 		return plan, nil
 	}
+}
+
+// cutOffSSHExternal completes the state of a change that did not finish. A rule for the network of the VPN that the change
+// did not make drops out; adding a rule that is there and deleting one that is not are no error in ufw and firewalld.
+func (h VPNHost) cutOffSSHExternal(_ context.Context, js *recipeJournalState) error {
+	var parts []recipePartState
+	for _, p := range js.Parts {
+		var err error
+		stands := true
+		switch p.Kind {
+		case sshPartVPNAdd:
+			stands, err = h.Firewall.madeFromRule(p.State)
+		case sshPartWorldOpen, sshPartWorldClose:
+			p.State, err = settlePart(p.State, (*firewallState).settleFiles)
+		case sshPartZone:
+			p.State, err = settlePart(p.State, func(st *sshZoneState) error { return st.Files.settleFiles() })
+		}
+		if err != nil {
+			return err
+		}
+		if stands {
+			parts = append(parts, p)
+		}
+	}
+	js.Parts = parts
+	return nil
+}
+
+func settlePart[T any](state json.RawMessage, settle func(*T) error) (json.RawMessage, error) {
+	return cutOff(func(_ context.Context, st *T) error { return settle(st) })(context.Background(), state)
 }
 
 func (h VPNHost) inverseSSHPart(ps recipePartState) (Plan, error) {

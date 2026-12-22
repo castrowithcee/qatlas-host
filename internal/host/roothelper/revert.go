@@ -51,13 +51,15 @@ CapabilityBoundingSet=CAP_AUDIT_WRITE CAP_CHOWN CAP_DAC_OVERRIDE CAP_DAC_READ_SE
 RestrictAddressFamilies=AF_UNIX AF_NETLINK
 `
 
-// revertTimer fires once at the deadline as an absolute time. Persistent=true fires it at the next start when the
-// host was down at the deadline.
+// revertTimer fires at the deadline as an absolute time. Persistent=true fires it at the next start when the host was down
+// at the deadline. OnUnitInactiveSec= fires it again after each run that left the order: one that met the change still
+// running or that was killed. It means nothing before the first run.
 const revertTimer = `[Unit]
 Description=qhost: deadline of change %[1]s
 
 [Timer]
 OnCalendar=%[2]s
+OnUnitInactiveSec=5min
 Persistent=true
 AccuracySec=1s
 
@@ -116,13 +118,15 @@ func OrderID(name string) (string, bool) {
 	return id, id != rest && hostchange.ValidID(id)
 }
 
-// Add writes the order of the change with the journal id for the time at and starts its timer. On failure it takes
-// back what it wrote.
+// Add writes the order of the change with the journal id for the time at and starts its timer, or moves the order that is
+// there. On failure it takes back what it wrote, but never an order that was there: that one still fires, at the earlier
+// or the later time.
 func (o Orders) Add(ctx context.Context, id string, at time.Time) error {
 	if !hostchange.ValidID(id) {
 		return fmt.Errorf("invalid journal id %q", id)
 	}
 	service, timer, wants := o.paths(id)
+	_, missing := os.Lstat(timer)
 	err := writeUnit(service, fmt.Sprintf(revertService, id))
 	if err == nil {
 		err = writeUnit(timer, fmt.Sprintf(revertTimer, id, at.UTC().Format(orderTimeLayout)))
@@ -131,16 +135,29 @@ func (o Orders) Add(ctx context.Context, id string, at time.Time) error {
 		err = os.MkdirAll(filepath.Dir(wants), 0o755)
 	}
 	if err == nil {
-		err = os.Symlink(timer, wants)
+		if err = os.Symlink(timer, wants); errors.Is(err, fs.ErrExist) {
+			err = nil
+		}
 	}
 	if err == nil {
 		err = o.systemctl(ctx, "daemon-reload")
 	}
 	if err == nil {
-		err = o.systemctl(ctx, "start", filepath.Base(timer))
+		// A timer that fired already reads its new time only when it starts again.
+		err = o.systemctl(ctx, "restart", filepath.Base(timer))
 	}
-	if err != nil {
+	if err != nil && missing != nil {
 		return errors.Join(err, o.Remove(ctx, id))
+	}
+	return err
+}
+
+// rewind sets the last run of the timer back, so that Persistent=true fires it again at the next start of the host if this
+// one ends before the order is removed.
+func (o Orders) rewind(id string) error {
+	past := time.Unix(1, 0) // systemd takes 0 for no time
+	if err := os.Chtimes(o.stamp(id), past, past); !errors.Is(err, fs.ErrNotExist) {
+		return err
 	}
 	return nil
 }
@@ -237,7 +254,8 @@ func writeUnit(path, text string) error {
 // Revert is the task revert: it takes back the change of one journal entry whose deadline has passed and that was not
 // confirmed, then removes the order. Only the unit of that order starts it, with the journal id as its one argument;
 // the socket does not offer it, so the host service cannot take a change back early. It refuses an entry without an
-// open deadline and one whose deadline lies ahead; the order stays only in the second case.
+// open deadline. The order stays, and fires again, only when there is nothing to do yet: the deadline moved because the
+// change ended after this run began, or the change still runs.
 func (h *Helper) Revert(ctx context.Context, id string) error {
 	if !hostchange.ValidID(id) {
 		h.logf("task %s: %s", TaskRevert, CodeInvalidRequest)
@@ -247,11 +265,16 @@ func (h *Helper) Revert(ctx context.Context, id string) error {
 		h.logf("task %s failed: lowering the capabilities: %v", TaskRevert, err)
 		return err
 	}
+	if err := h.Orders.rewind(id); err != nil {
+		h.logf("task %s: a restart of the host would end the order of change %s: %v", TaskRevert, id, err)
+	}
 	err := h.revert(ctx, id)
-	if !errors.Is(err, hostchange.ErrRevertNotDue) {
-		if rerr := h.Orders.Remove(ctx, id); rerr != nil {
-			h.logf("task %s: the order of change %s was not removed: %v", TaskRevert, id, rerr)
-		}
+	if errors.Is(err, hostchange.ErrRevertNotDue) || errors.Is(err, hostchange.ErrBusy) {
+		h.logf("task %s: the order of change %s stays: %v", TaskRevert, id, err)
+		return nil
+	}
+	if rerr := h.Orders.Remove(ctx, id); rerr != nil {
+		h.logf("task %s: the order of change %s was not removed: %v", TaskRevert, id, rerr)
 	}
 	if err != nil {
 		h.logf("task %s for change %s refused or failed: %v", TaskRevert, id, err)

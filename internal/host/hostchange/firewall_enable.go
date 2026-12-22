@@ -45,6 +45,10 @@ type enableState struct {
 	Firewall string `json:"firewall,omitempty"`
 	Zone     string `json:"zone,omitempty"`
 	Docker   bool   `json:"docker,omitempty"`
+	// SSH are the ports the change opens. Missing says that it did not get as far as installing the package, so that
+	// nothing of the firewall is there.
+	SSH     []int `json:"ssh_ports,omitempty"`
+	Missing bool  `json:"missing,omitempty"`
 }
 
 func (h FirewallHost) enableFiles() []string {
@@ -126,6 +130,7 @@ func (c *enableChange) capture(ctx context.Context) (json.RawMessage, error) {
 	if c.ports, err = h.portsToKeep(ctx); err != nil {
 		return nil, err
 	}
+	c.st.SSH = c.ports
 	c.st.Installed = !hostfirewall.PackageInstalled(h.Env.FS, ufwPackage)
 	if !c.st.Installed {
 		out, _ := h.Env.Run(ctx, "systemctl", "is-enabled", ufwPackage)
@@ -133,7 +138,7 @@ func (c *enableChange) capture(ctx context.Context) (json.RawMessage, error) {
 			c.st.Unit = u
 		}
 	}
-	if err := c.captureFiles(); err != nil {
+	if err := c.captureFiles(ctx); err != nil {
 		return nil, err
 	}
 	return json.Marshal(c.st)
@@ -151,7 +156,7 @@ func (h FirewallHost) portsToKeep(ctx context.Context) ([]int, error) {
 }
 
 // captureFiles reads the files before the change and, where the folder of the list exists, builds the list after it.
-func (c *enableChange) captureFiles() error {
+func (c *enableChange) captureFiles(ctx context.Context) error {
 	for _, p := range c.h.enableFiles() {
 		if p == c.h.listPath() {
 			if _, err := os.Stat(c.h.Root + firewallDir); err != nil {
@@ -184,6 +189,7 @@ func (c *enableChange) captureFiles() error {
 			}
 		}
 		c.want = hostfirewall.PortsFileContent(sortedPorts(ports), on)
+		c.st.Files[len(c.st.Files)-1].writes(ctx, c.want)
 	}
 	return nil
 }
@@ -299,7 +305,7 @@ func (h FirewallHost) inverseEnableUFW(st enableState) (Plan, error) {
 	if st.Unit != "" && st.Unit != "enabled" && st.Unit != "disabled" || st.Installed && st.Unit != "" || len(st.Files) == 0 {
 		return Plan{}, bad
 	}
-	cmds, err := h.restoreEnableFiles(st.Files)
+	cmds, err := h.restoreEnableFiles(st)
 	if err != nil {
 		return Plan{}, err
 	}
@@ -324,10 +330,13 @@ func (h FirewallHost) inverseEnableUFW(st enableState) (Plan, error) {
 }
 
 // restoreEnableFiles are the steps that turn ufw off and put the recorded files back.
-func (h FirewallHost) restoreEnableFiles(files []fileState) ([]Command, error) {
-	cmds := []Command{{Argv: []string{"ufw", "--force", "disable"}}}
+func (h FirewallHost) restoreEnableFiles(st enableState) ([]Command, error) {
+	var cmds []Command
+	if !st.Missing {
+		cmds = append(cmds, Command{Argv: []string{"ufw", "--force", "disable"}})
+	}
 	known := h.enableFiles()
-	for _, f := range files {
+	for _, f := range st.Files {
 		if !slices.Contains(known, f.Path) || checkFileState(f) != nil {
 			return nil, fmt.Errorf("the recorded state of ufw is not usable")
 		}

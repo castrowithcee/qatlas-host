@@ -87,6 +87,7 @@ func (c *sshExternal) zonePart(port int) Plan {
 			if err := c.captureZone(ctx, st, files); err != nil {
 				return nil, err
 			}
+			files.recordWrites(ctx)
 			return json.Marshal(st)
 		},
 		Resolve: func(context.Context) ([]Command, error) { return commands(*st, files.want), nil },

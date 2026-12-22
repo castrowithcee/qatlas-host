@@ -463,12 +463,11 @@ func TestRestoreSSHStopsAtAnyPoint(t *testing.T) {
 		if err != nil || here.fingerprint == "" || here.private.Mode != 0o640 {
 			t.Errorf("stop %d: %+v %v", stop, here, err)
 		}
-		// The previous keys stay until a change can no longer need them.
-		w.snapshot[sshConfig] += "UseDNS yes\n"
+		// The previous keys stay until the change is taken back, and nothing comes on top of it before.
 		w.addOldKey(t, "rsa")
-		w.apply(t, RestoreSSHKeys)
-		if len(w.kept(t)) != 2 {
-			t.Errorf("stop %d: kept %v", stop, w.kept(t))
+		again := []string{"disk", "0123abcd", RestoreSSHKeys}
+		if _, err := w.r.Apply(t.Context(), ActionBackupRestoreSSH, again, nil); !isRefused(err, "did not finish") || len(w.kept(t)) != 1 {
+			t.Errorf("stop %d: %v, kept %v", stop, err, w.kept(t))
 		}
 	}
 }

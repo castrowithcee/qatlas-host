@@ -58,9 +58,13 @@ type Runner struct {
 	Record  Recorder
 	// RevertAfter is the deadline the admin chose for this change; zero keeps the one of the plan.
 	RevertAfter time.Duration
-	// OrderRevert sets up the order that takes back the change of a journal id at the given time; a change with a
-	// deadline is refused without it.
+	// OrderRevert sets up the order that takes back the change of a journal id at the given time, or moves the one that is
+	// there; a change with a deadline is refused without it.
 	OrderRevert func(ctx context.Context, journalID string, at time.Time) error
+	// CancelRevert removes the order of a change that does not stand; with nil it stays and removes itself at its deadline.
+	CancelRevert func(ctx context.Context, journalID string) error
+	// LockWait is how long RevertDue waits for a change that runs, which may be the one to take back; zero is revertLockWait.
+	LockWait time.Duration
 	// Vault is the vault of the host service for the secrets that recipe steps make on the host; nil where this
 	// program cannot reach the host service, and a step that needs it then refuses.
 	Vault RecipeVault
@@ -157,12 +161,12 @@ func applyWithin(ctx context.Context, id string, args ...string) error {
 // PreviewUndo builds the plan of the undo of a journal entry without locking or changing anything. It refuses
 // what Undo refuses.
 func (r *Runner) PreviewUndo(journalID string) (Plan, error) {
-	_, _, plan, err := r.undoPlan(journalID)
+	_, _, plan, err := r.undoPlan(context.Background(), journalID)
 	return plan, err
 }
 
 // undoPlan reads the entry and builds the plan of its inverse; an error means the entry cannot be undone.
-func (r *Runner) undoPlan(journalID string) (Entry, Definition, Plan, error) {
+func (r *Runner) undoPlan(ctx context.Context, journalID string) (Entry, Definition, Plan, error) {
 	orig, err := r.Journal.Get(journalID)
 	if err != nil {
 		return Entry{}, Definition{}, Plan{}, err
@@ -170,7 +174,7 @@ func (r *Runner) undoPlan(journalID string) (Entry, Definition, Plan, error) {
 	switch {
 	case orig.Action == ActionProposalRun:
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("change %s cannot be undone: %s", orig.ID, orig.NotReversible)
-	case orig.Result != ResultApplied:
+	case orig.Result != ResultApplied && !(orig.unfinished() && orig.RevertOpen()):
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("change %s has the result %q and cannot be undone", orig.ID, orig.Result)
 	case !orig.Reversible:
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("change %s cannot be undone: %s", orig.ID, orig.NotReversible)
@@ -181,7 +185,13 @@ func (r *Runner) undoPlan(journalID string) (Entry, Definition, Plan, error) {
 	if !ok || def.Inverse == nil {
 		return Entry{}, Definition{}, Plan{}, fmt.Errorf("action %q is not known to this build", orig.Action)
 	}
-	plan, err := def.Inverse(orig.Previous)
+	prev := orig.Previous
+	if def.CutOff != nil && (orig.unfinished() || r.undoStopped(orig.ID)) {
+		if prev, err = def.CutOff(ctx, prev); err != nil {
+			return Entry{}, Definition{}, Plan{}, fmt.Errorf("read what stands of the change: %w", err)
+		}
+	}
+	plan, err := def.Inverse(prev)
 	return orig, def, plan, err
 }
 
@@ -197,7 +207,7 @@ func (r *Runner) Undo(ctx context.Context, journalID string) (Result, error) {
 
 // undoLocked undoes the entry; byDeadline marks the audit entry as the take-back after a deadline.
 func (r *Runner) undoLocked(ctx context.Context, journalID string, byDeadline bool) (Result, error) {
-	orig, def, plan, err := r.undoPlan(journalID)
+	orig, def, plan, err := r.undoPlan(ctx, journalID)
 	if err != nil {
 		return Result{}, err
 	}
@@ -205,6 +215,9 @@ func (r *Runner) undoLocked(ctx context.Context, journalID string, byDeadline bo
 	res, err := r.runLocked(ctx, job{
 		action: orig.Action, args: orig.Args, plan: plan, undoOf: orig.ID, byDeadline: byDeadline, takenBack: orig.Sentence,
 		restore: func(json.RawMessage) (Plan, error) {
+			if orig.unfinished() {
+				return Plan{}, errors.New("the change did not finish, so it is not made again")
+			}
 			// The forward plan again; a secret input is not kept, so such a change cannot be redone here.
 			if def.WantsSecret {
 				return Plan{}, errors.New("the change needs a secret and cannot be redone from the journal")
@@ -284,12 +297,15 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 		}
 	}
 	scrub := scrubber(j.plan.Commands, j.plan.Redact, j.secret)
+	if err := r.refuseBesideUnfinished(j); err != nil {
+		return Result{}, err
+	}
 	now := r.Now().UTC()
 	id, err := newID(now)
 	if err != nil {
 		return Result{}, err
 	}
-	ctx = withEntryID(ctx, id)
+	ctx = withDeadline(withEntryID(ctx, id), j.plan.RevertAfter > 0)
 	prev, err := j.capture(ctx, scrub)
 	if err != nil {
 		return Result{}, err
@@ -301,9 +317,9 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 		Reversible: j.reversible && j.undoOf == "", NotReversible: j.plan.NotReversible, Previous: prev,
 		Check: CheckNone, UndoOf: j.undoOf,
 	}
-	// The previous state is on disk before the first command runs; if this fails, nothing has changed.
-	if err := r.Journal.Write(e); err != nil {
-		return Result{}, fmt.Errorf("write the journal: %w", err)
+	// The previous state and the way back are on disk before the first command runs; if this fails, nothing has changed.
+	if err := r.secure(ctx, j.plan, &e, scrub); err != nil {
+		return Result{}, err
 	}
 
 	problem, failed := r.runCommands(ctx, j.plan.Commands, scrub, j.plan.Live)
@@ -320,77 +336,7 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 		problem = r.verify(ctx, j.plan, &e, scrub)
 	}
 	r.settle(ctx, j, &e, problem, failed, scrub)
-	res := Result{Entry: e, Warning: scrub(j.plan.notice(e))}
-	if err := r.Journal.Write(e); err != nil {
-		res.Warning = joinWarning(res.Warning, "the journal entry could not be completed: "+err.Error())
-	}
-	if err := r.Journal.Prune(KeepEntries); err != nil {
-		res.Warning = joinWarning(res.Warning, "the journal could not be pruned: "+err.Error())
-	}
-	if r.Record != nil {
-		audit := AuditEntry{
-			ID: e.ID, Time: e.Time, Action: e.Action, Sentence: e.Sentence, Commands: e.Commands,
-			Result: e.Result, SudoUID: e.SudoUID, Reversible: e.Reversible, UndoOf: e.UndoOf,
-			Deadline: j.byDeadline, TakenBack: j.takenBack, Station: e.Station,
-		}
-		if err := r.Record(audit); err != nil {
-			res.Warning = joinWarning(res.Warning, "the audit entry is missing: "+scrub(err.Error()))
-		}
-	}
-	return res, nil
-}
-
-// settle sets the result of a run: without a problem the change stands, else it is taken back from the previous state of
-// the entry. failed is the index of the command that failed.
-func (r *Runner) settle(ctx context.Context, j job, e *Entry, problem string, failed int, scrub func(string) string) {
-	e.Result = ResultApplied
-	switch {
-	case problem == "":
-	case j.plan.TakesBack:
-		e.Error, e.Result = problem, ResultFailed
-	case failed == 0 && !j.plan.PartialSteps:
-		// No step of this plan stood, so there is nothing of this run to take back. Restoring anyway could
-		// act on a state this run did not make, such as an account of the same name that appeared since
-		// the previous state was recorded.
-		e.Error = problem + "; nothing was taken back because no step of this change completed"
-		e.Result = ResultFailed
-	default:
-		e.Error, e.Result = problem, ResultFailed
-		if rerr := r.restore(ctx, j, e.Previous, scrub); rerr != "" {
-			e.Error += "; restore failed: " + rerr
-		} else {
-			e.Restored, e.Result = true, ResultRestored
-		}
-	}
-}
-
-// notice is the Notice of the plan for the entry e of a change that stands.
-func (p Plan) notice(e Entry) string {
-	if e.Result != ResultApplied || p.Notice == nil {
-		return ""
-	}
-	return p.Notice()
-}
-
-// verify runs the check of the plan and then orders taking the change back after its deadline. It returns the
-// problem that keeps the change from standing, or "".
-func (r *Runner) verify(ctx context.Context, plan Plan, e *Entry, scrub func(string) string) string {
-	if plan.Check != nil {
-		if err := plan.Check(ctx); err != nil {
-			e.Check, e.CheckError = CheckFailed, scrub(err.Error())
-			return "the check failed: " + e.CheckError
-		}
-		e.Check = CheckPassed
-	}
-	if plan.RevertAfter > 0 {
-		now := r.Now().UTC()
-		at := revertTime(now, plan.RevertAfter)
-		if err := r.OrderRevert(ctx, e.ID, at); err != nil {
-			return "set up taking the change back after its deadline: " + scrub(err.Error())
-		}
-		e.RevertAt, e.RevertOrderedAt = at, now
-	}
-	return ""
+	return r.finish(ctx, j, e, scrub), nil
 }
 
 // restore returns an empty string when the previous state is back, otherwise the reason it is not.

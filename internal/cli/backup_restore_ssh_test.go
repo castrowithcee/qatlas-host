@@ -59,7 +59,7 @@ func TestBackupRestoreSSHTakesOnlyWhatMayCome(t *testing.T) {
 		t.Errorf("a setting that never comes: code %d, ran %v", code, f.w.calls)
 	}
 	code, stdout, stderr := run(t, append(args, "--confirm")...)
-	if code != 0 || len(f.w.calls) == 0 || f.w.calls[0] != "demo-set host-keys alpha" ||
+	if code != 0 || !slices.Contains(f.w.calls, "demo-set host-keys alpha") ||
 		!strings.Contains(stdout, hostchange.RestoreApplied) || !strings.Contains(stderr, "sudo qhost host confirm ") {
 		t.Errorf("code %d, ran %v, stdout %q, stderr %q", code, f.w.calls, stdout, stderr)
 	}

@@ -72,9 +72,9 @@ func newRootHelperRevertCommand() *cobra.Command {
 		Short:  "Take back a change whose deadline has passed",
 		Hidden: true,
 		Long: "revert is what the order of a change with a deadline starts as root when the deadline has passed. It takes\n" +
-			"back the change of that journal entry the same way as 'host undo', unless the entry has no open deadline or\n" +
-			"its deadline lies ahead, and then removes the order. It writes its outcome to standard error, which is the\n" +
-			"service log. Needs root.",
+			"back the change of that journal entry the same way as 'host undo', unless the entry has no open deadline, and\n" +
+			"then removes the order. While the deadline lies ahead or a change still runs it does nothing and the order\n" +
+			"stays. It writes its outcome to standard error, which is the service log. Needs root.",
 		Args: exactlyOne("journal id"),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireRoot("root-helper revert"); err != nil {

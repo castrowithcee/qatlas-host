@@ -42,7 +42,7 @@ func TestSSHUnderFirewalldClosesOpensAndUndoes(t *testing.T) {
 			before := world.snapshot()
 			e := f.apply(t, ActionSSHCloseExternal)
 			checkZoneSSH(t, "closed", world, true)
-			if e.RevertAt.IsZero() || len(f.orders) != 1 || strings.Contains(e.Sentence, "ufw") ||
+			if e.RevertAt.IsZero() || len(f.orders) != 2 || strings.Contains(e.Sentence, "ufw") ||
 				!strings.HasPrefix(e.Commands[0], "firewall-cmd --zone=public '--add-rich-rule=") {
 				t.Errorf("%+v", e)
 			}

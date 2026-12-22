@@ -23,8 +23,11 @@ func TestHostApplyWithRevertAfterOrdersTheRevert(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(changeEnv.unitDir, "qhost-revert-"+id+".timer")); err != nil {
 		t.Errorf("no order: %v", err)
 	}
-	if got := strings.Join(f.w.calls, "|"); !strings.HasSuffix(got, "|systemctl start qhost-revert-"+id+".timer") {
+	if got := strings.Join(f.w.calls, "|"); !strings.HasSuffix(got, "|systemctl restart qhost-revert-"+id+".timer") {
 		t.Errorf("calls %s", got)
+	}
+	if got := strings.Join(f.w.calls, "|"); !strings.HasPrefix(got, "systemctl daemon-reload|systemctl restart qhost-revert-"+id+".timer|demo-set ") {
+		t.Errorf("the order comes after the first command: %s", got)
 	}
 }
 

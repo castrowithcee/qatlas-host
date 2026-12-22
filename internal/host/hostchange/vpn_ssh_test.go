@@ -121,7 +121,7 @@ func TestSSHCloseExternalAllowsTheNetworkOfTheVPNOnly(t *testing.T) {
 			t.Errorf("the port is still listed as open for everyone: %+v", p)
 		}
 	}
-	if !e.Reversible || e.RevertAt.IsZero() || len(f.orders) != 1 || !f.orders[0].Equal(e.RevertAt) {
+	if !e.Reversible || e.RevertAt.IsZero() || len(f.orders) != 2 || !f.orders[1].Equal(e.RevertAt) {
 		t.Fatalf("no deadline ordered: %+v orders %v", e, f.orders)
 	}
 	if got := e.RevertAt.Sub(e.RevertOrderedAt); got < SSHCloseRevertAfter || got > SSHCloseRevertAfter+2*time.Second {

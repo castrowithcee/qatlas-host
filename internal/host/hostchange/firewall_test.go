@@ -69,7 +69,7 @@ func (w *fwWorld) Run(_ context.Context, c Command) ([]byte, error) {
 		if len(c.Argv) == 5 {
 			line += " comment=" + hex.EncodeToString([]byte(c.Argv[4]))
 		}
-		data = append(data, line+"\n"...)
+		data = addUFWLine(data, line)
 	case c.Argv[1] == "--force" && c.Argv[2] == "delete":
 		spec := strings.Split(c.Argv[4], "/")
 		prefix := fmt.Sprintf("### tuple ### allow %s %s 0.0.0.0/0 any 0.0.0.0/0 in", spec[1], spec[0]) // ufw deletes the rule for everyone only
@@ -82,6 +82,14 @@ func (w *fwWorld) Run(_ context.Context, c Command) ([]byte, error) {
 		data = []byte(strings.Join(keep, "\n") + "\n")
 	}
 	return nil, os.WriteFile(rules, data, 0o600)
+}
+
+// addUFWLine adds a rule at the end; ufw skips one that is there.
+func addUFWLine(rules []byte, line string) []byte {
+	if strings.Contains("\n"+string(rules), "\n"+line+"\n") {
+		return rules
+	}
+	return append(rules, line+"\n"...)
 }
 
 func (w *fwWorld) host() FirewallHost {
