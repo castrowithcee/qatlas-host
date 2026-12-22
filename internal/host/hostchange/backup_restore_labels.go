@@ -41,6 +41,22 @@ func (noLabels) PlaceLabel(string) (string, error)                { return "", n
 func (noLabels) SetTree(context.Context, string, string) error    { return nil }
 func (noLabels) SettleTree(context.Context, string, string) error { return nil }
 
+// settleNew gives files or folders that a step created the types of their place, since a new one can inherit another
+// type from its folder than the policy sets.
+func settleNew(ctx context.Context, paths ...string) error {
+	for _, p := range paths {
+		full := path.Join(restoreRoot, p)
+		label, err := restoreLabels.PlaceLabel(full)
+		if err != nil {
+			return err
+		}
+		if err := restoreLabels.SettleTree(ctx, full, label); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // restoreCopy copies the item from the private folder over its place.
 func restoreCopy(it restoreItem) Command {
 	from := path.Join(RestoreStage, it.Path)

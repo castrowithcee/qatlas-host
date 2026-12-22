@@ -127,7 +127,13 @@ func TestRestorePackagesStep(t *testing.T) {
 	}
 	w.installed, w.offered, w.failInstall = []string{"curl"}, []string{"htop", "conflicting"}, "conflicting"
 	entries := []string{"source:" + demo, "source:" + broken, "package:curl", "package:htop", "package:gone", "package:conflicting"}
+	labels := useFakeLabels(t)
 	got := w.step(t, entries...)
+	for _, p := range []string{demo, "/etc/apt/keyrings/demo.asc"} {
+		if !slices.Contains(labels.set, "settle "+path.Join(w.root, p)+" label of "+path.Base(p)) {
+			t.Errorf("%s was not settled: %q", p, labels.set)
+		}
+	}
 	for id, want := range map[string]string{"source:" + demo: RestoreApplied, "source:" + broken: RestoreSkipped, "package:curl": RestorePresent,
 		"package:htop": RestoreApplied, "package:gone": RestoreSkipped, "package:conflicting": RestoreSkipped} {
 		if got[id].Status != want {

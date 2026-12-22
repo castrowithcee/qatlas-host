@@ -153,6 +153,9 @@ func (s *packageRestore) sources(ctx context.Context, files []string) error {
 			continue
 		}
 		created, err := c.write()
+		if err == nil {
+			err = settleNew(ctx, created...)
+		}
 		if err != nil {
 			removeCreated(created)
 			s.done(id, RestoreSkipped, "it could not be written: "+err.Error())

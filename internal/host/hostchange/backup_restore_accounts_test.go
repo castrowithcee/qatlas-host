@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -191,10 +192,18 @@ func TestRestoreAccountsKeys(t *testing.T) {
 		!strings.Contains(status["shared"].Keys[0], second.fp+" second (with options)") {
 		t.Errorf("%q %+v", checks.SetupAdmin, status)
 	}
+	labels := useFakeLabels(t)
 	got := w.step("user:anna", "keys:setup", "keys:shared", "keys:anna")
 	w.want(got, "keys:setup", RestoreSkipped, "the administrator of the first setup stays as it is")
 	w.want(got, "keys:shared", RestoreApplied, "some lines of the file are no keys")
 	w.want(got, "keys:anna", RestoreApplied, "")
+	// The file that was here is settled alone, a new folder as a whole.
+	for _, p := range []string{"/home/shared/.ssh/authorized_keys", "/home/anna/.ssh"} {
+		full := path.Join(w.root, p)
+		if !slices.Contains(labels.set, "settle "+full+" label of "+path.Base(p)) {
+			t.Errorf("%s was not settled: %q", p, labels.set)
+		}
+	}
 	if have := w.read("/home/shared/.ssh/authorized_keys"); have != mine.line+"\n"+first.line+"\n"+`command="/bin/true",no-pty `+second.line+"\n" {
 		t.Errorf("the keys here are %q", have)
 	}

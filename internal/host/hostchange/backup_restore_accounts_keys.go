@@ -3,6 +3,7 @@ package hostchange
 import (
 	"context"
 	"errors"
+	"os"
 	"path"
 	"slices"
 	"strings"
@@ -190,11 +191,31 @@ func (r *accountRestore) keys(ctx context.Context, name string) error {
 	case k.Status != "":
 		r.done(id, k.Status, k.Reason)
 	default:
-		if err := addKeyLines(r.account(name, a.Number), []byte(strings.Join(k.lines, "\n")+"\n")); err != nil {
+		account := r.account(name, a.Number)
+		_, missing := os.Lstat(path.Join(account.Home, ".ssh"))
+		if err := addKeyLines(account, []byte(strings.Join(k.lines, "\n")+"\n")); err != nil {
 			r.done(id, RestoreSkipped, "not added: "+err.Error())
+			return nil
+		}
+		if err := settleKeys(ctx, account.Home, missing != nil); err != nil {
+			r.done(id, RestoreSkipped, "added, but sshd may not read them until their SELinux label is set with restorecon: "+err.Error())
 			return nil
 		}
 		r.done(id, RestoreApplied, k.Reason)
 	}
 	return nil
+}
+
+// settleKeys gives the key file in home, or the whole folder that was made for it, the types of the policy, without
+// which sshd cannot read the keys under SELinux.
+func settleKeys(ctx context.Context, home string, newFolder bool) error {
+	p := path.Join(home, ".ssh")
+	if !newFolder {
+		p = path.Join(p, "authorized_keys")
+	}
+	label, err := restoreLabels.PlaceLabel(p)
+	if err != nil {
+		return err
+	}
+	return restoreLabels.SettleTree(ctx, p, label)
 }
