@@ -284,6 +284,15 @@ Example:
 
 Example:
   sudo qhost backup restore-ssh offsite 1a2b3c4d --skip setting:LogLevel --confirm`,
+	"backup restore-stations": `restore-stations couples the control stations of the old server to this one.
+
+- Without --confirm it lists each station with name, rights and fingerprint and each line that is left out, and changes nothing (exit code 2). --skip and --add change the choice.
+- Only lines exactly as qhost writes them come. Open invitations are left out, and permissions to run actions do not come along.
+- Take the SSH keys of the server over with restore-ssh too, else each station warns about another host key.
+- It can be undone with 'sudo qhost host undo <id>'. An agent cannot run it.
+
+Example:
+  sudo qhost backup restore-stations offsite 1a2b3c4d --confirm`,
 	"backup restore": `restore brings files and folders of a snapshot back, to their old place or into a folder.
 
 - Paths are absolute and clean, without a wildcard. With --to <folder> each lands below it with its full path.

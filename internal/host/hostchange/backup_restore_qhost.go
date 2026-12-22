@@ -234,7 +234,7 @@ func (l qhostListing) checks(snapshot string) []RestoreCheck {
 	}
 	out = append(out, infoRow("never-taken-over", "never taken over, this server has its own", l.left)...)
 	out = append(out, infoRow("not-covered", "not taken over, no step of the restore covers them", l.unknown)...)
-	return append(out, infoRow("control-station", "not taken over, the backup does not hold it", map[string]bool{"the keys of a control station of this host (/var/lib/qhost-control*)": true})...)
+	return append(out, infoRow("control-station", "not taken over by this step, restore-stations brings it back", map[string]bool{"the keys of a control station of this host (/var/lib/qhost-control*)": true})...)
 }
 
 // stateNotes say what the state brings and what of this server it replaces.
